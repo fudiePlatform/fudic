@@ -687,7 +687,7 @@
   "examples/vista-errores/vista-errores.fud": {
     "kind": "route",
     "reactive": true,
-    "hydration": "gesture",
+    "hydration": "eager",
     "hydrates": [
       "app-pieza"
     ]

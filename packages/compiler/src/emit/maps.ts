@@ -27,6 +27,7 @@ import {
   isReactiveRoute,
   routeHydration,
   runsOnLoad,
+  setsElementPropertyIn,
   templateOf,
   walkElements,
 } from './level.js';
@@ -236,7 +237,10 @@ export function eagerTags(
     ...new Set([
       ...[...formAssociatedTags(graph)].filter((tag) => hydratable.has(tag)),
       ...allComponents(graph).flatMap((comp) =>
-        hydratable.has(comp.tag) && runsOnLoad(codeOf(comp)) ? [comp.tag] : [],
+        // A native element's property is assigned on load or never (finding 60).
+        hydratable.has(comp.tag) && (runsOnLoad(codeOf(comp)) || setsElementPropertyIn(comp.source, templateOf(comp)))
+          ? [comp.tag]
+          : [],
       ),
       // The route is in the list under its own NAME, which is how the runtime names it
       // everywhere else: it has no tag to be listed by.

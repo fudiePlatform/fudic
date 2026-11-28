@@ -214,6 +214,8 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
 - **Cómo se resolvió en la web.** El ejemplo del capítulo 2 usa la función intermedia.
 - **Qué debería hacer.** Compilar `@onPick(option)` delegado igual que `@pick(option)`. Es la
   forma natural de escribirlo, y `FUD0202` la propone tal cual para un callback.
+- **Resuelto el 2026-11-28.** El handler delegado sustituye la fila en los argumentos antes de leer la
+  celda de la prop: `@onPick(option)` sale `onPick()($z0())`.
 
 ## 8. Una ruta no puede pasar una prop función a un componente
 
@@ -225,6 +227,8 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
 - **Cómo se resolvió en la web.** El capítulo 2 enseña la prop función desde un componente.
 - **Qué debería hacer.** Lo mismo que en un componente: en el servidor una prop función no se
   evalúa (no hay nada que pintar con ella), y en el navegador cruza por referencia.
+- **Resuelto el 2026-11-28.** El servidor de una ruta declara la función que pasa por referencia como un
+  stub inerte, igual que un componente; en el navegador cruza la de verdad.
 
 ## 9. Un booleano en un atributo `aria-*` sale como atributo booleano de HTML
 
@@ -955,6 +959,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   hidratable la página, con un script mínimo que la asigne.
 - **Decidido el 2026-11-28.** La segunda: si quien escribe la página enlaza una propiedad, es que
   la quiere asignada, así que la página se hidrata con lo justo para asignarla.
+- **Resuelto el 2026-11-28.** Un `.prop` en un elemento nativo hace hidratable su página o su componente,
+  al cargar, y el cliente asigna la propiedad al hidratar y en cada actualización (antes no la
+  asignaba nunca, ni en un componente hidratado).
 
 ## 61. El spread de un objeto en una página llega vacío al componente, sin diagnóstico
 
@@ -970,6 +977,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que el spread en una ruta pase las props igual que en un componente, y
   que un objeto literal sin tipo del contrato en el `@code` de una ruta dé `FUD1143`, como dice
   el plan de los tutoriales.
+- **Resuelto el 2026-11-28.** El spread de una ruta pasa las props que declara el hijo, como en un
+  componente. La segunda parte no se toca: un literal que solo tiene datos es válido por diseño, y
+  `FUD1143` es para los que no lo son.
 
 ## 62. Un `.fudapi` nuevo no se ve hasta reiniciar `fudic dev`
 

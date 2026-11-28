@@ -28,7 +28,8 @@ import { inParts, MarkupEmitter, renderName, tpl } from './markup.js';
 import { stampOption } from './source-locations.js';
 import { AssetLinker } from './assets.js';
 import { STYLE_POLYFILL_MIN } from './polyfill.min.js';
-import { bridgeIds, formAssociatedTags, hydratableTags, shadowOptions } from './level.js';
+import { bridgeIds, entryHalf, formAssociatedTags, hydratableTags, shadowOptions } from './level.js';
+import { childTargets, entryCellSlots } from './state.js';
 import { hasDependencyInjection } from './di.js';
 import { needsRuntime, packIo, routeBlocksOf, writeMapConstants, writeHydrationBlocks, writePartsOpen } from './maps.js';
 import type { DocumentGraph, ResolvedLayout } from './resolve.js';
@@ -355,6 +356,9 @@ function buildRouteModule(
     isFormAssociated: (t) => formAssociated.has(t),
     field: apiFields(graph),
   });
+  // What each child declares (finding 61): a spread passes the keys the child asks for, so
+  // without it `<app-prod ...keyboard>` in a page handed the child nothing.
+  const declared = childTargets(graph);
   const em = new MarkupEmitter({
     source,
     ...stamp,
@@ -363,6 +367,7 @@ function buildRouteModule(
     linker,
     slots: SLOTS,
     hydratable,
+    declared,
     ioc,
     formAssociated,
     bridges,
@@ -393,6 +398,7 @@ function buildRouteModule(
     linker,
     slots: SLOTS,
     hydratable,
+    declared,
     ioc,
     formAssociated,
     bridges,
@@ -515,6 +521,14 @@ function buildRouteModule(
   // head, the body, each section — is a closure over this scope, and the layout calls them
   // from inside `layout(...)`, so a name declared here is in scope for all of them.
   writeEntryCode(w, code);
+  // A callback the page hands a child by reference lives where the server never evaluates it,
+  // exactly as a component's does (BUG-24 §4.6), and the server needs only its identity: the
+  // body hands it over and the route's state registers it. Stubbed as a component stubs it
+  // (finding 8: `chosen is not defined` in the prerender).
+  const entry = entryHalf(graph);
+  for (const cell of entry === undefined ? [] : entryCellSlots(graph, entry)) {
+    if (cell.kind === 'fn') w.line(`const ${cell.name} = () => {}; // inert callback (SSR)`);
+  }
   if (parted) w.line(`let ${PARTS};`);
   w.line('yield* layout(data, io, {');
   w.indent();

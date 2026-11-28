@@ -17,7 +17,7 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 24 | 7 | 1 | 16 |
+| @fudic/compiler | 24 | 11 | 1 | 12 |
 | @fudic/language-core: proyección y tipos | 4 |  |  | 4 |
 | @fudic/typecheck | 1 |  |  | 1 |
 | @fudic/vite | 21 | 2 |  | 19 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 2 |  |  | 2 |
 | Documentación | 12 | 1 |  | 11 |
-| **Total** | **150** | **12** | **1** | **137** |
+| **Total** | **150** | **16** | **1** | **133** |
 
 ## Cómo se arreglan
 
@@ -96,8 +96,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 |---|---|
 | ✅ 3 | `<link href>` con nombre de paquete; `@@` en un atributo del head |
 | 6 | `style:prop` se acepta y no se emite (→ documentación: los mensajes de FUD0915 y FUD0132) |
-| 7 | Handler delegado que llama a una prop función: el chunk sale roto |
-| 8 | Una ruta no puede pasar una prop función |
+| ✅ 7 | Handler delegado que llama a una prop función: el chunk sale roto |
+| ✅ 8 | Una ruta no puede pasar una prop función |
 | ✅ 9 | Booleano en `aria-*` (→ `dom` en el cliente) |
 | 10 | `@evento` en el tag de un hijo recibe el `CustomEvent`, pieza 1 (→ `language-core`) |
 | ✅ 11 | `@import` en el `<head>`: error de Oxc y sin escape |
@@ -105,8 +105,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 51 | `@@` en una propiedad cuenta como concatenación |
 | 54 | FUD1440 en los snippets (→ `testing`: `renderSnippet`) |
 | 59 | Encabezado dentro de un componente: sin aviso, y la bombilla lo afianza |
-| 60 | Propiedad del DOM en una página estática: no se asigna nunca (la página se hidrata para asignarla) |
-| 61 | Spread en una ruta: llega vacío |
+| ✅ 60 | Propiedad del DOM en una página estática: no se asigna nunca (la página se hidrata para asignarla) |
+| ✅ 61 | Spread en una ruta: llega vacío |
 | 65 | FUD1440 pide la hoja de la otra lista para un `<li>` |
 | 66 | `bus:` que nadie anuncia: sin aviso |
 | 68 | Un componente que solo lee un store no se hidrata (→ `core`) |

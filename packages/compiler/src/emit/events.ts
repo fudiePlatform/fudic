@@ -265,7 +265,10 @@ export function delegatedHandler(
   const tables = [...new Set(reads.map((read) => read.table))];
   const getters = tables.map((_, i) => `$z${i}`);
   const getterOf = (table: string): string => getters[tables.indexOf(table)]!;
-  let call = withCellRead(source.slice(at.start, at.end), at, root!, ctx);
+  // The row's reads first, on the text as written: their offsets are the source's. The cell read
+  // of a prop callee goes in afterwards — it inserts `()` after the callee, which comes before
+  // every argument, so doing it first shifted each read by two (finding 7: `onPick($z0()on)`).
+  let call = source.slice(at.start, at.end);
   const spliced = [...reads].sort((a, b) => b.at.start - a.at.start);
   for (const read of spliced) {
     const start = read.at.start - at.start;
@@ -273,6 +276,7 @@ export function delegatedHandler(
     const value = `${read.shorthand ? `${read.name}: ` : ''}${getterOf(read.table)}()`;
     call = call.slice(0, start) + value + call.slice(read.at.end - at.start);
   }
+  call = withCellRead(call, at, root!, ctx);
 
   const guard = getters.map((g) => `${g} === undefined`).join(' || ');
   if (value === undefined) {

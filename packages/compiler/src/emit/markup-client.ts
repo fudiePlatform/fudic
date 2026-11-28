@@ -725,6 +725,24 @@ export class ClientMarkupEmitter {
     };
   }
 
+  /**
+   * The `.prop`s of a native element: `<input type="checkbox" .indeterminate=@partial>`.
+   *
+   * A property is the one value no HTML says, so the server paints nothing of it and `h` has to
+   * assign it as well as `$a` (finding 60): until then the browser only ever heard of it through
+   * a component's prop. `$a` keeps it in step on every update, as any other value.
+   */
+  #elementProps(el: ElementNode, v: string): void {
+    for (const attr of el.attributes) {
+      const b = classifyAttribute(attr, this.#source).value;
+      if (b.type !== 'property') continue;
+      const name = JSON.stringify(b.name);
+      const expr = b.value.length === 0 ? 'true' : crossingExpr(this.#source, attr, b.value, this.#scope.signals);
+      const slot = this.#applyValue([expr], ($v) => `$dom.setProp(${v}, ${name}, ${$v});`);
+      this.#adopt.line(`$w[${slot}] = ${expr}; $dom.setProp(${v}, ${name}, $w[${slot}]);`);
+    }
+  }
+
   /** What `attrs.ts` needs to know about the element it is writing: see `HostContext`. */
   #host(isComponent: boolean, tag?: string): HostContext {
     const declared = tag === undefined ? undefined : this.#scope.declared(tag);
@@ -1249,6 +1267,7 @@ export class ClientMarkupEmitter {
         this.#sinkFor(),
         this.#literal,
       );
+      this.#elementProps(el, v);
       // The `aria-describedby` of a bound control — written by the emit and never by the
       // runtime, and written on BOTH branches with the same value (SDD-34 §4.3). The
       // `aria-invalid` is not here: on the client it follows the errors, so it belongs to the

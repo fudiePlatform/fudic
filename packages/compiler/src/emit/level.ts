@@ -135,6 +135,24 @@ export function passesFunctionIn(source: string, roots: readonly HtmlContent[], 
   return found;
 }
 
+/**
+ * Whether a run of markup sets a property of a native element:
+ * `<input type="checkbox" .indeterminate=@partial>`. A property exists only in the browser — no
+ * HTML says it — so the only way it is ever assigned is that its owner hydrates, and on load: it
+ * cannot wait for a gesture (finding 60). A `.prop` on a tag with a hyphen is a component's prop,
+ * which the server hands over and the child paints: every such tag is a `.fud` (`FUD0191`).
+ */
+export function setsElementPropertyIn(source: string, roots: readonly HtmlContent[]): boolean {
+  let found = false;
+  walkElements(roots, (el) => {
+    if (el.name.includes('-')) return;
+    for (const attr of el.attributes) {
+      if (classifyAttribute(attr, source).value.type === 'property') found = true;
+    }
+  });
+  return found;
+}
+
 /** Whether a run of markup carries a `control` binding — what comes up at install (§4.6). */
 export function hasControlIn(source: string, roots: readonly HtmlContent[]): boolean {
   let found = false;
@@ -181,7 +199,8 @@ export function isIntrinsicallyHydratable(comp: ResolvedComponent): boolean {
     code.clientRuns ||
     code.di.some((d) => d.kind === 'inject') ||
     hasHookup(comp) ||
-    passesFunctionIn(comp.source, comp.doc.host === undefined ? templateOf(comp) : [comp.doc.host], code.clientFunctions)
+    passesFunctionIn(comp.source, comp.doc.host === undefined ? templateOf(comp) : [comp.doc.host], code.clientFunctions) ||
+    setsElementPropertyIn(comp.source, templateOf(comp))
   );
 }
 
@@ -454,7 +473,8 @@ export function isReactiveRoute(graph: ComponentGraph): boolean {
     entry.code.clientRuns ||
     layouts.some((l) => codeOfDocument(l.source, l.doc).client.body.length > 0) ||
     hasHookupIn(graph.entrySource, entry.roots) ||
-    passesFunctionIn(graph.entrySource, entry.roots, entry.code.clientFunctions)
+    passesFunctionIn(graph.entrySource, entry.roots, entry.code.clientFunctions) ||
+    setsElementPropertyIn(graph.entrySource, entry.roots)
   );
 }
 
@@ -476,7 +496,8 @@ export function routeHydration(graph: ComponentGraph): 'gesture' | 'eager' {
   const eager =
     runsOnLoad(entry.code) ||
     layouts.some((l) => runsOnLoad(codeOfDocument(l.source, l.doc))) ||
-    hasControlIn(graph.entrySource, entry.roots);
+    hasControlIn(graph.entrySource, entry.roots) ||
+    setsElementPropertyIn(graph.entrySource, entry.roots);
   return eager ? 'eager' : 'gesture';
 }
 
