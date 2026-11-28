@@ -53,6 +53,24 @@ describe('classifyKeyword (§4.2)', () => {
   });
 });
 
+describe('a reserved word after `@` (finding 11)', () => {
+  it('is FUD0058 over `@` and the word, and still resolves as an implicit expression', () => {
+    const result = resolveTrigger('@import flattened', 0);
+    expect(result.value.kind).toBe('implicit');
+    expect(result.diagnostics.map((d) => [d.code, d.span])).toEqual([['FUD0058', span(0, 7)]]);
+    expect(result.diagnostics[0]!.message).toContain('write `@@import`');
+  });
+
+  it('a name that only starts like one is a name: `@imported`, `@newsletter`', () => {
+    expect(resolveTrigger('@imported', 0).diagnostics).toEqual([]);
+    expect(resolveTrigger('@newsletter.title', 0).diagnostics).toEqual([]);
+  });
+
+  it('`this`, `true`, `false` and `null` are values, not reserved here', () => {
+    for (const word of ['this', 'true', 'false', 'null']) expect(resolveTrigger(`@${word}`, 0).diagnostics).toEqual([]);
+  });
+});
+
 describe('implicit expressions (§6.2, §6.3)', () => {
   it('resolves a bare identifier', () => {
     const { value } = scanImplicitExpression('@title', 0);

@@ -25,6 +25,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD0055: ['error', "No parser injected for a construct"],
   FUD0056: ['error', "Unquoted attribute value"],
   FUD0057: ['error', "Unknown character reference"],
+  FUD0058: ['error', "Reserved word after `@`"],
   FUD0070: ['error', "Missing `(` after a control keyword"],
   FUD0071: ['error', "Missing `{` to open a block"],
   FUD0072: ['error', "Unclosed block"],

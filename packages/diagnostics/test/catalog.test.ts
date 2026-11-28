@@ -53,8 +53,11 @@ describe('the folder is the catalogue (criterion 2)', () => {
 /** A JSDoc block (`/** … *\/`) anywhere in a source. */
 const JSDOC = /\/\*\*[\s\S]*?\*\//gu;
 
-/** The internal documents a maintainer reads; a reader of the `.md` never does. */
-const ORIGIN = /\b(SDD|BUG)-\d+/u;
+/**
+ * The internal documents a maintainer reads; a reader of the `.md` never does. Since 2026-11-28 a
+ * code may also be born from a finding of the website (`docs/web/hallazgos-*.md`).
+ */
+const ORIGIN = /\b(?:SDD|BUG)-\d+|\bfinding (?:CLI-)?\d+/u;
 
 describe('every .md has the closed shape (SDD-62 §3.1, criterion 1)', () => {
   for (const code of md) {
@@ -94,7 +97,7 @@ describe('every .ts names its origin in its JSDoc (criterion 2)', () => {
   for (const code of ts) {
     it(code, () => {
       const docs = read(`${code}.ts`).match(JSDOC) ?? [];
-      expect(docs.some((d) => ORIGIN.test(d)), `${code}: no SDD-nn or BUG-nn in a JSDoc`).toBe(true);
+      expect(docs.some((d) => ORIGIN.test(d)), `${code}: no SDD-nn, BUG-nn or finding nn in a JSDoc`).toBe(true);
     });
   }
 });

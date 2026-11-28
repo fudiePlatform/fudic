@@ -634,11 +634,17 @@ export function writeElementAttrs(
       const write = guardsUrl(source, el.name, written.name, written.value)
         ? ($v: string): string => `$dom.setUrl(${v}, ${name}, ${$v})`
         : ($v: string): string => `$dom.setAttr(${v}, ${name}, String(${$v}))`;
+      // An ARIA state is an enumeration, `"true"` or `"false"` (finding 9): HTML's boolean rule —
+      // `true` empty, `false` none — writes `aria-checked=""` or no state at all. Only `null` and
+      // `undefined` take it off.
+      const aria = /^aria-/iu.test(written.name);
       values.bound(
         crossingExpr(source, attr, written.value, host.signals),
-        ($v) =>
-          `if (${$v} === true) $dom.setAttr(${v}, ${name}, ''); ` +
-          `else if (${$v} !== false && ${$v} != null) ${write($v)};${clear}`,
+        aria
+          ? ($v) => `if (${$v} != null) ${write($v)};${clear}`
+          : ($v) =>
+              `if (${$v} === true) $dom.setAttr(${v}, ${name}, ''); ` +
+              `else if (${$v} !== false && ${$v} != null) ${write($v)};${clear}`,
       );
     }
   }

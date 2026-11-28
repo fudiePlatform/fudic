@@ -17,7 +17,7 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 24 | 2 | 1 | 21 |
+| @fudic/compiler | 24 | 7 | 1 | 16 |
 | @fudic/language-core: proyección y tipos | 4 |  |  | 4 |
 | @fudic/typecheck | 1 |  |  | 1 |
 | @fudic/vite | 21 | 2 |  | 19 |
@@ -25,7 +25,7 @@ aparece.
 | @fudic/server | 4 |  |  | 4 |
 | @fudic/transport | 5 |  |  | 5 |
 | @fudic/core | 3 |  |  | 3 |
-| @fudic/dom | 2 |  |  | 2 |
+| @fudic/dom | 2 | 1 |  | 1 |
 | @fudic/api | 5 |  |  | 5 |
 | @fudic/forms | 4 |  |  | 4 |
 | @fudic/http | 3 |  |  | 3 |
@@ -37,8 +37,8 @@ aparece.
 | @fudic/language-server | 3 |  |  | 3 |
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 2 |  |  | 2 |
-| Documentación | 12 |  |  | 12 |
-| **Total** | **150** | **5** | **1** | **144** |
+| Documentación | 12 | 1 |  | 11 |
+| **Total** | **150** | **12** | **1** | **137** |
 
 ## Cómo se arreglan
 
@@ -98,9 +98,9 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 6 | `style:prop` se acepta y no se emite (→ documentación: los mensajes de FUD0915 y FUD0132) |
 | 7 | Handler delegado que llama a una prop función: el chunk sale roto |
 | 8 | Una ruta no puede pasar una prop función |
-| 9 | Booleano en `aria-*` (→ `dom` en el cliente) |
+| ✅ 9 | Booleano en `aria-*` (→ `dom` en el cliente) |
 | 10 | `@evento` en el tag de un hijo recibe el `CustomEvent`, pieza 1 (→ `language-core`) |
-| 11 | `@import` en el `<head>`: error de Oxc y sin escape |
+| ✅ 11 | `@import` en el `<head>`: error de Oxc y sin escape |
 | 50 | Script en línea con nonce para el tema (→ `server`: CSP) |
 | ✅ 51 | `@@` en una propiedad cuenta como concatenación |
 | 54 | FUD1440 en los snippets (→ `testing`: `renderSnippet`) |
@@ -111,12 +111,12 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 66 | `bus:` que nadie anuncia: sin aviso |
 | 68 | Un componente que solo lee un store no se hidrata (→ `core`) |
 | ◐ 73 | `summary` en una ruta: `summaryEntriesOf` sin importar (→ `vite`: el error del render, con el 78) |
-| 82 | `fud-data` no sale si solo el `@code` lee `data` |
+| ✅ 82 | `fud-data` no sale si solo el `@code` lee `data` |
 | 84 | Un signal dentro de un servicio inyectado no repinta la plantilla |
 | 85 | `FUD0680` y `FUD0684` no salen en el editor; el span de `FUD0680` cae en la página (→ `vite`: la pila) |
 | 91 | Una página no puede usar un custom element que no sea un `.fud` (se hace; la forma, al implementarlo) |
-| 94 | `FUD0907` sobre `window`: un mensaje propio para los globales del navegador (→ documentación: `FUD0907.md`) |
-| 97 | Un `<script src>` en el cuerpo sale sin nonce (lleva el nonce siempre) |
+| ✅ 94 | `FUD0907` sobre `window`: un mensaje propio para los globales del navegador (→ documentación: `FUD0907.md`) |
+| ✅ 97 | Un `<script src>` en el cuerpo sale sin nonce (lleva el nonce siempre) |
 | 108 | Marcadores `fudic:guide` (con `?inline`) y `fudic:favicon` en el layout (→ `vite`) |
 
 ### @fudic/language-core: proyección y tipos (4)
@@ -201,7 +201,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 9 | Serializar `aria-*` en el cliente |
+| ✅ 9 | Serializar `aria-*` en el cliente |
 | 40 | El tipo `html` pierde su marca de confianza (→ `api`) |
 
 ### @fudic/api (5)
@@ -345,7 +345,7 @@ Son textos que no cambian lo que hace el código:
 | 43 | El `.md` de FUD1063 |
 | 6 | Los mensajes de FUD0915 y FUD0132, que proponen `style:` mientras no se emita |
 | 93 | El mensaje de FUD1548 y el comentario de `sw.headers` que escribe `fudic new`: el service worker se instala, pero no pinta |
-| 94 | Una línea en `FUD0907.md` sobre los globales del navegador |
+| ✅ 94 | Una línea en `FUD0907.md` sobre los globales del navegador |
 
 ## Decisiones pendientes
 

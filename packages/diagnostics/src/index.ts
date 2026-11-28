@@ -53,6 +53,7 @@ export * from './codes/FUD0054.js';
 export * from './codes/FUD0055.js';
 export * from './codes/FUD0056.js';
 export * from './codes/FUD0057.js';
+export * from './codes/FUD0058.js';
 export * from './codes/FUD0070.js';
 export * from './codes/FUD0071.js';
 export * from './codes/FUD0072.js';

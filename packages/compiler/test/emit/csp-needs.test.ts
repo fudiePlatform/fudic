@@ -87,6 +87,25 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
     expect(plain).toContain('<script type="module" src="/main.js"></script>');
   });
 
+  it('a script in the BODY of the page carries it as in the head (finding 97)', async () => {
+    const files = {
+      ...page(''),
+      '/home.fud': [
+        '<link rel="layout" href="./_layout.fud">',
+        '<p>x</p>',
+        '<script type="module" src="/hello.js"></script>',
+        '<script type="application/ld+json">{"@type":"Thing"}</script>',
+      ].join('\n'),
+    };
+    const render = await pageModuleOf(routeGraph(files));
+    const html = await drain(render({}, { ...minimalSsr(), nonce: 'N2' }));
+    expect(html).toContain('<script type="module" src="/hello.js" nonce="N2"></script>');
+    // JSON-LD is read, never run: no nonce, as in the head.
+    expect(html).toContain('<script type="application/ld+json">');
+    const plain = await drain(render({}, minimalSsr()));
+    expect(plain).not.toContain('nonce');
+  });
+
   it('a script of the head with an interpolated attribute carries it too', async () => {
     // The interpolated head is the route's own: the layout's head reads no `data`.
     const files = {

@@ -764,9 +764,15 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
     clientRuns: clientStatements.some((stmt) => stmt.type === 'ExpressionStatement'),
     // The template's reads too: a reactive route repaints it in the browser, and a
     // `@foreach (const p of data.users)` there iterates what `fud-data` brought — or nothing.
+    // And the neutral zone's, which runs on both ends (finding 82): a `task(…, { initial:
+    // data.products })` there found `undefined` in the browser when the view never named `data`.
     dataAccess: withAwaited(
       readDataAccess(
-        [...clientStatements, ...[...fragments.values()].flatMap((id) => result.value.ast(id))],
+        [
+          ...neutralStatements,
+          ...clientStatements,
+          ...[...fragments.values()].flatMap((id) => result.value.ast(id)),
+        ],
         map,
       ),
       awaitedReads(templateRootsOf(doc), source),

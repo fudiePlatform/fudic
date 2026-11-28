@@ -244,6 +244,8 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   `app-tabs` de `examples/basic`, `aria-selected=@(active() === 1)` pinta `aria-selected=""`, y
   `attribute role:tab/"Tab B" aria-selected "true"` falla con `actual aria-selected=""`. Con el
   ternario pasa en verde, y así lo escribe la página «El workbench». Se apuntó por error como nº 29.
+- **Resuelto el 2026-11-28.** Un `aria-*` con expresión escribe `"true"` o `"false"`, y solo `null` o
+  `undefined` lo quitan; en el servidor, en el cliente y en un spread.
 
 ## 10. Un `@evento` en el tag de un hijo recibe el `CustomEvent` de `emit`, y los tipos no lo ven
 
@@ -284,6 +286,8 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   palabra reservada tras `@` (`@import`, `@class`, `@new`…) sea un diagnóstico con código y span
   en el `.fud`, como ya lo es `@sheet` con `FUD0907`, en vez de un error de Oxc sobre el código
   generado.
+- **Resuelto el 2026-11-28.** `@@` sale como `@` en cualquier atributo del `<head>` (con el nº 3), y una
+  palabra reservada tras `@` da `FUD0058` en el `.fud`, con la propuesta de escribir `@@`.
 
 ## 12. El arranque en Node del ejemplo sirve la página de error en vez de un fichero estático
 
@@ -1291,6 +1295,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Cómo se resolvió en el tutorial.** La página pinta «4 products in the shop.» con `data`.
 - **Qué debería hacer.** Mandar `fud-data` cuando el `@code` lee `data`, no solo cuando la lee la
   vista.
+- **Resuelto el 2026-11-28.** La zona neutra del `@code` cuenta como lectura de `data`, así que la página
+  manda `fud-data` aunque la vista no la nombre.
 
 ## 83. En una app con `base`, la preview sirve el runtime sin las cabeceras de `assets.headers` — Resuelto el 2026-11-27
 
@@ -1544,6 +1550,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Un mensaje propio para `window`, `document`, `navigator` y el resto de
   globales del navegador: «``window`` exists only in the browser: give the signal a fixed value and
   set it in afterHydrate or an effect», y una línea más en la ficha.
+- **Resuelto el 2026-11-28.** `FUD0907` tiene un mensaje propio para `window`, `document`, `navigator`,
+  `localStorage` y el resto de globales del navegador, y la ficha lo cuenta.
 
 ## 95. La plantilla no trae `X-Content-Type-Options`, y HTTP Observatory la echa en falta
 
@@ -1628,6 +1636,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   nonce, con una acción que lo mueva al `<head>`. O que le ponga el nonce, como al del `<head>`.
 - **Decidido el 2026-11-28.** Lleva el nonce siempre, esté donde esté: es una válvula de escape y
   cubre muchos casos.
+- **Resuelto el 2026-11-28.** Un `<script>` de código en el cuerpo de una página o de un layout lleva el
+  nonce de la respuesta, como en el `<head>`.
 
 ## 98. `FUD1547` no ofrece quitar lo que debilita la política
 

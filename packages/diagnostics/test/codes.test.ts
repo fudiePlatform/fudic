@@ -72,6 +72,13 @@ describe('FUD0907 says why for the names React gives', () => {
     );
   });
 
+  it('a browser global: set it after hydrating, not in `@code` or `load()` (finding 94)', () => {
+    expect(catalogue.FUD0907({ ...at, name: 'window' }).message).toBe(
+      'this name is not available to the view: `window` exists only in the browser: start with a fixed value and set the real one in `afterHydrate` or an `effect`',
+    );
+    expect(catalogue.FUD0907({ ...at, name: 'localStorage' }).message).toContain('`localStorage` exists only in the browser');
+  });
+
   it('any other name, or none, keeps the general reason', () => {
     const general = 'this name is not available to the view: the only global is `undefined`; declare or import the rest in `@code`';
     expect(catalogue.FUD0907({ ...at, name: 'Math' }).message).toBe(general);

@@ -48,6 +48,8 @@ type Guard = (tag: string, name: string, value: unknown) => string;
 
 /** The text an attribute is written with, or `undefined` when the value writes none. */
 function textOf(tag: string, name: string, value: unknown, guard: Guard): string | undefined {
+  // An ARIA state is `"true"` or `"false"`, not an HTML boolean (finding 9).
+  if (typeof value === 'boolean' && /^aria-/iu.test(name)) return String(value);
   if (value === true) return '';
   const url = isUrlAttribute(tag, name);
   if (url && isTrustedUrl(value)) return guard(tag, name, value);

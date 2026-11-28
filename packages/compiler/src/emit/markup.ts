@@ -44,6 +44,7 @@ import { adoptListOf, type ProjectAdopt } from './project-styles.js';
 import { awaitedField, blocksOf, loopHead, rawChild, type LoopNode } from './constructs.js';
 import { EMPTY_CONTROLS, type ControlPlan, type MarkerSite } from './controls.js';
 import { writeStamp, type SourceStamp } from './source-locations.js';
+import { headScriptNeeds } from './parts.js';
 
 /** `render` + PascalCase of a `prefix-name` tag: `app-button` → `renderAppButton`. */
 export const renderName = (tag: string): string =>
@@ -625,6 +626,12 @@ export class MarkupEmitter {
       this.#w.line(`const ${v} = $dom.element(${JSON.stringify(el.name)});`);
       writeStamp(this.#w, this.#stamp, el, v);
       this.#elementAttrs(el, v, false);
+      // A `<script>` the page runs carries the response's nonce in the body as in the head
+      // (finding 97): under `'strict-dynamic'` one without it does not load. A route and a layout
+      // render with `io` in scope; a component does not, and a script in a shadow root never runs.
+      if (this.#slots !== undefined && headScriptNeeds(el) !== null) {
+        this.#w.line(`if (io.nonce) $dom.setAttr(${v}, 'nonce', io.nonce);`);
+      }
       this.#controlAttrs(el, v);
       this.#markerAttrs(el, v);
       if (early) attach();
