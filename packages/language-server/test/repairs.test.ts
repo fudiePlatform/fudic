@@ -48,15 +48,23 @@ const UI = `@snippet card(title: string, tone: "a" | "b" = "a") {
 }
 `;
 
-// The project's style guide (SDD-79): one piece, `h1`, which a component may adopt.
+// The project's style guide (SDD-79): one piece, `button`, which a component may adopt.
 const GUIDE_FILES: Readonly<Record<string, string>> = {
   '/p/fudic.json': JSON.stringify({ kind: 'app', id: 'p', guide: { sheet: 'guide.css' } }),
-  '/p/guide.css': '@import "./h1.css";',
-  '/p/h1.css': ':where(h1) { margin: 0; }',
+  '/p/guide.css': '@import "./button.css";',
+  '/p/button.css': ':where(button) { margin: 0; }',
 };
+
+/** A component that listens to `cart-add` on the bus, which `app-product` emits (finding 66). */
+const CART =
+  '@code {\n  function added(x: string) {}\n}\n' +
+  '<app-cart>\n  <template shadowrootmode="open"><p bus:cart-add=@added>0</p></template>\n</app-cart>\n';
 
 const FILES: Readonly<Record<string, string>> = {
   '/p/components/app-badge.fud': component('app-badge'),
+  '/p/components/app-product.fud':
+    '@code {\n  import { emit } from "@fudic/dom";\n  function add() { emit("cart-add", "x"); }\n}\n' +
+    '<app-product>\n  <template shadowrootmode="open"><p @click=@add>+</p></template>\n</app-product>\n',
   ...GUIDE_FILES,
   '/p/layouts/_layout.fud': LAYOUT,
   '/p/layouts/_frame.fud': FRAME_LAYOUT,
@@ -321,10 +329,14 @@ describe('repairsFor answers what the editor offers, with no server (criterion 9
       source: `${frame}<link rel="snippet" href="../snippets/ui.fud">\n@code {\n  const name = 'x';\n  const on = true;\n}\n@section top {}\n@section bottom {}\n<p>@render card(name, tone: on ? "a" : "b")</p>\n`,
     },
     FUD1160: { source: `${layout}<div className="card"></div>\n` },
-    // The guide's two (SDD-79): an h1 its piece is not adopted for, and the piece with no h1.
-    FUD1440: { source: component('app-head').replace('<span>', '<h1>t</h1><span>'), path: '/p/components/app-head.fud' },
+    // The guide's two (SDD-79): a button its piece is not adopted for, and the piece with no button.
+    FUD1440: { source: component('app-head').replace('<span>', '<button>t</button><span>'), path: '/p/components/app-head.fud' },
+    // A heading in the shadow root becomes a slot (finding 59).
+    FUD1445: { source: component('app-head').replace('<span>', '<h2>t</h2><span>'), path: '/p/components/app-head.fud' },
+    // A bus: nobody emits takes the close name app-product does (finding 66).
+    FUD0295: { source: CART.replace('cart-add', 'cart-ad'), path: '/p/components/app-cart.fud' },
     FUD1441: {
-      source: component('app-head').replace('shadowrootmode="open"', 'shadowrootmode="open" shadowrootadoptedstylesheets="h1"'),
+      source: component('app-head').replace('shadowrootmode="open"', 'shadowrootmode="open" shadowrootadoptedstylesheets="button"'),
       path: '/p/components/app-head.fud',
     },
     // A file input against its field (SDD-81 criterion 29).

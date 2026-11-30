@@ -852,6 +852,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Vuelto a comprobar** (2026-11-26) con las imágenes de la portada de tutoriales: el test de
   `categoryArt` en `apps/tutorials/src/snippets/home.fud` avisa `FUD1440: <svg> is styled by the
   guide's "svg", which this component does not adopt` en cada uno de sus 16 `<svg>` en línea.
+- **Resuelto el 2026-11-30.** `FUD1440` no mira el markup que trae un `@render`, igual que el editor,
+  que no expande los snippets: `renderSnippet` ya no avisa en sus `<a>`, `<dt>`, `<dd>` ni `<svg>`.
 
 ## 55. Los ejemplos de código no se colorean (pospuesto, después de todos los hallazgos)
 
@@ -944,6 +946,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Un aviso propio para `h1`–`h6` dentro del shadow DOM de un componente,
   con la acción de pasarlo a un slot, y que `FUD1440` no proponga adoptar la hoja de un
   encabezado.
+- **Resuelto el 2026-11-30.** `FUD1445` avisa de cada `h1`–`h6` del shadow DOM de un componente, en el
+  build, en `fudic dev` y en el editor, con la bombilla que lo cambia por `<slot name="heading">`.
+  `FUD1440` y el autocompletado ya no proponen la hoja de un encabezado.
 
 ## 60. Una propiedad del DOM en una página estática no se asigna nunca, y no avisa
 
@@ -1042,6 +1047,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Vuelto a comprobar** el 2026-11-26, con una tienda de prueba para el capítulo Términos propios:
   con `"button p ul"`, `FUD1440` pide `ol` para el `<li>`; con `"button ol p ul"`, `FUD1441` dice
   que `"ol"` no estiliza nada.
+- **Resuelto el 2026-11-30.** `FUD1440` lee el padre o el ancestro que pide el selector (`ul > li`):
+  un `<li>` de una `<ol>` pide solo `ol`, y la bombilla y el autocompletado añaden la hoja de su lista.
 
 ## 66. Un `bus:` que nadie anuncia no avisa
 
@@ -1052,6 +1059,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Cómo se resolvió en el tutorial.** No se enseña.
 - **Qué debería hacer.** Un aviso cuando un `bus:` escucha un nombre que ningún componente de la app
   anuncia con `emit`, con la acción de cambiarlo por el nombre parecido que sí existe.
+- **Resuelto el 2026-11-30.** `FUD0295` avisa en `fudic dev`, el build y el editor cuando ningún `.fud`
+  de la app ni de sus librerías emite el nombre, y propone el parecido («did you mean "cart-add"?»),
+  con la bombilla que lo cambia. Calla si algún `emit` lleva un nombre que no es un literal.
 
 ## 67. `fudic dev` se queda con un `.fud` a medio escribir
 

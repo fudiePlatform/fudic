@@ -31,7 +31,20 @@ cd "$dir"
     name=$(node -p "require(process.argv[1]).name" "$pkg")
     case "$name" in @fudic/*) echo "  '$name': 'link:$(dirname "$pkg")'" ;; esac
   done
+  # vitest and happy-dom from the repo too: @fudic/testing, linked, imports the repo's vitest, and
+  # a second copy in the project would be another `expect` without the matchers it registers.
+  for dep in vitest happy-dom; do
+    real=$(cd "$repo/packages/testing/node_modules/$dep" && (pwd -P -W 2>/dev/null || pwd -P))
+    echo "  '$dep': 'link:$real'"
+  done
 } > pnpm-workspace.yaml
+# happy-dom is the environment the project's vitest loads, so the project has to see it.
+node - <<'JS'
+const fs = require('fs');
+const p = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+p.devDependencies = { ...p.devDependencies, 'happy-dom': '0.0.0' };
+fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + String.fromCharCode(10));
+JS
 pnpm install --silent
 # Kept: without it a later `pnpm install` would undo the links. The CLI may then believe it is in
 # a workspace; for these examples that does not matter.

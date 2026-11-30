@@ -201,8 +201,21 @@ describe('writing an element adds its piece (criterion 19)', () => {
       card('<template shadowrootmode="open" shadowrootadoptedstylesheets="cards"><p>x</p><|</template>'),
     );
     expect(apply(document, edits('button'))).toContain('shadowrootadoptedstylesheets="cards button"');
-    expect(apply(document, edits('li'))).toContain('shadowrootadoptedstylesheets="cards ul ol"');
+    // An li at the root of the shadow root is in no list: no list's piece styles it.
+    expect(edits('li')).toBeUndefined();
     expect(edits('div')).toBeUndefined();
+  });
+
+  it('an li takes the piece of the list it is written in (finding 65)', async () => {
+    const inOl = await complete(card('<template shadowrootmode="open"><ol><|</ol></template>'));
+    expect(apply(inOl.document, inOl.edits('li'))).toContain('shadowrootadoptedstylesheets="ol"');
+    const inUl = await complete(card('<template shadowrootmode="open" shadowrootadoptedstylesheets="ol"><ul><|</ul></template>'));
+    expect(apply(inUl.document, inUl.edits('li'))).toContain('shadowrootadoptedstylesheets="ol ul"');
+  });
+
+  it('a heading brings no piece: it goes to the page (finding 59)', async () => {
+    const { edits } = await complete(card('<template shadowrootmode="open"><|</template>'), [{ label: 'h1' }]);
+    expect(edits('h1')).toBeUndefined();
   });
 
   it('creates the attribute when there is none', async () => {
@@ -249,12 +262,38 @@ describe('writing an element adds its piece (criterion 19)', () => {
 });
 
 describe('the two warnings, and their repairs (criteria 20–22)', () => {
-  it('FUD1440 over an h1 whose piece is not adopted; its repair adopts it', async () => {
-    const marked = card('<template shadowrootmode="open" shadowrootadoptedstylesheets="cards"><h1 class="card">t</h1></template>');
-    expect(await diagnostics(marked)).toEqual([{ code: 'FUD1440', at: 'h1' }]);
+  it('FUD1440 over a button whose piece is not adopted; its repair adopts it', async () => {
+    const marked = card('<template shadowrootmode="open" shadowrootadoptedstylesheets="cards"><button class="card">t</button></template>');
+    expect(await diagnostics(marked)).toEqual([{ code: 'FUD1440', at: 'button' }]);
     const { document, found } = await actions(marked);
-    const adopt = found.find((a) => a.title === "Adopt the guide's sheet for <h1>")!;
-    expect(applied(document, adopt)).toContain('shadowrootadoptedstylesheets="cards h1"');
+    const adopt = found.find((a) => a.title === "Adopt the guide's sheet for <button>")!;
+    expect(applied(document, adopt)).toContain('shadowrootadoptedstylesheets="cards button"');
+  });
+
+  it('the repair of an li adopts the sheet of its own list, and no warning is left (finding 65)', async () => {
+    const marked = card('<template shadowrootmode="open" shadowrootadoptedstylesheets="ul"><ol><li>a</li></ol></template>');
+    expect(await diagnostics(marked)).toEqual([
+      { code: 'FUD1440', at: 'li' },
+      { code: 'FUD1441', at: 'ul' },
+    ]);
+    const { document, found } = await actions(marked);
+    const adopt = found.find((a) => a.title === "Adopt the guide's sheet for <li>")!;
+    const adopted = applied(document, adopt);
+    expect(adopted).toContain('shadowrootadoptedstylesheets="ul ol"');
+    const second = await actions(adopted);
+    const dropped = applied(second.document, second.found.find((a) => a.title === 'Stop adopting ul')!);
+    expect(await diagnostics(dropped)).toEqual([]);
+  });
+
+  it('FUD1445 over a heading, and its repair makes it a slot (finding 59)', async () => {
+    const marked = card('<template shadowrootmode="open"><div><h2>t</h2></div></template>');
+    const { service, document, text } = open(marked);
+    const found = (await service.provideDiagnostics?.(document, TOKEN)) ?? [];
+    expect(found.map((d) => [d.code, text.slice(document.offsetAt(d.range.start), document.offsetAt(d.range.end))])).toEqual([
+      ['FUD1445', 'h2'],
+    ]);
+    const bulb = (await actions(marked)).found.find((a) => a.title === "Replace <h2> with a slot for the page's heading")!;
+    expect(applied(document, bulb)).toContain('<div><slot name="heading"></slot></div>');
   });
 
   it('FUD1441 over an adopted h1 with no <h1>; its repair takes it away, the attribute too when alone', async () => {
@@ -329,7 +368,7 @@ describe('adoptionEditFor: only where it can add cleanly', () => {
 
 describe('repairsFor without the pieces', () => {
   it('FUD1440 has no repair when the input carries no pieces', async () => {
-    const { cached, service, document } = open(card('<template shadowrootmode="open"><h1>t</h1></template>'));
+    const { cached, service, document } = open(card('<template shadowrootmode="open"><button>t</button></template>'));
     const found = (await service.provideDiagnostics?.(document, TOKEN)) ?? [];
     const d = found.find((x) => x.code === 'FUD1440')!;
     const diagnostic = {

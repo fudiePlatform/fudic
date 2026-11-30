@@ -343,3 +343,42 @@ describe('the @render of a document, as the build checks them (SDD-62)', () => {
     expect(fudicDiagnostics(document, blind).map((d) => d.code)).toContain('FUD0828');
   });
 });
+
+describe('FUD0295: a bus: nobody in the project emits (finding 66)', () => {
+  const PRODUCT =
+    '@code {\n  import { emit } from "@fudic/dom";\n  function add() { emit("cart-add", "x"); }\n}\n' +
+    '<app-product>\n  <template shadowrootmode="open"><button @click=@add>+</button></template>\n</app-product>\n';
+  const cart = (name: string): string =>
+    '@code {\n  function added(x: string) {}\n}\n' +
+    `<app-cart>\n  <template shadowrootmode="open"><p bus:${name}=@added>0</p></template>\n</app-cart>\n`;
+  const CART = '/p/components/app-cart.fud';
+
+  it('over the name, with the close one the project emits', () => {
+    const { index, document } = projected(CART, cart('cart-ad'), { '/p/components/app-product.fud': PRODUCT });
+    const found = fudicDiagnostics(document, index).filter((d) => d.code === 'FUD0295');
+    expect(found.map((d) => [document.source.slice(d.span.start, d.span.end), d.message])).toEqual([
+      ['cart-ad', 'no component emits "cart-ad", so bus:cart-ad never fires; did you mean "cart-add"?'],
+    ]);
+  });
+
+  it('nothing when a component emits it, or emits a name that is not a literal', () => {
+    const heard = projected(CART, cart('cart-add'), { '/p/components/app-product.fud': PRODUCT });
+    expect(fudicDiagnostics(heard.document, heard.index).map((d) => d.code)).not.toContain('FUD0295');
+    const any = PRODUCT.replace('emit("cart-add", "x")', 'emit(String(Date.now()))');
+    const { index, document } = projected(CART, cart('cart-ad'), { '/p/components/app-product.fud': any });
+    expect(index.busNames()).toBeNull();
+    expect(fudicDiagnostics(document, index).map((d) => d.code)).not.toContain('FUD0295');
+  });
+
+  it('busNames is gathered again when a file changes', () => {
+    const { index } = projected(CART, cart('cart-add'), { '/p/components/app-product.fud': PRODUCT });
+    expect([...index.busNames()!]).toEqual(['cart-add']);
+    expect(index.busNames()).toBe(index.busNames());
+  });
+
+  it('nothing from an index that cannot tell', () => {
+    const { index, document } = projected(CART, cart('cart-ad'));
+    const blind = { resolve: index.resolve.bind(index), failure: index.failure.bind(index) };
+    expect(fudicDiagnostics(document, blind).map((d) => d.code)).not.toContain('FUD0295');
+  });
+});

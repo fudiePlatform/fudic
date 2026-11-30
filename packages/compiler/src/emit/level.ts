@@ -39,13 +39,18 @@ import { apiForms } from './api-links.js';
  * A `@section` is not walked because a component cannot declare one: sections belong to a
  * route, and SDD-10 reports one written here before the emit ever sees it.
  */
-export function walkElements(nodes: readonly HtmlContent[], visit: (el: ElementNode) => void): void {
+export function walkElements(
+  nodes: readonly HtmlContent[],
+  /** `ancestors`: the elements around `el` in the walk, nearest first. */
+  visit: (el: ElementNode, ancestors: readonly ElementNode[]) => void,
+  ancestors: readonly ElementNode[] = [],
+): void {
   for (const node of nodes) {
     switch (node.type) {
       case 'element': {
         const el = node as ElementNode;
-        visit(el);
-        walkElements(el.children, visit);
+        visit(el, ancestors);
+        walkElements(el.children, visit, [el, ...ancestors]);
         break;
       }
       case 'if':
@@ -55,7 +60,7 @@ export function walkElements(nodes: readonly HtmlContent[], visit: (el: ElementN
       case 'while':
       case 'await':
         for (const branch of blocksOf(node)) {
-          walkElements(branch.body, visit);
+          walkElements(branch.body, visit, ancestors);
         }
         break;
       default:

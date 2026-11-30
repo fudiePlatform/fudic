@@ -12,7 +12,7 @@
  */
 
 import type * as ts from 'typescript';
-import { adoptedStylesOf, span, type GuidePiece, type RouteDocument, type Span } from '@fudic/compiler';
+import { adoptedStylesOf, closestName, span, walkBlocks, type ElementNode, type GuidePiece, type RouteDocument, type Span } from '@fudic/compiler';
 import type { FudCode, SourceDiagnostic } from '@fudic/diagnostics';
 import type { OxcNode } from '@fudic/compiler';
 import { missingSections } from '@fudic/typecheck';
@@ -238,6 +238,31 @@ const dropPiece: Repairer = ({ cached }, diagnostic) => {
   return [{ title, manual: true, edits: [{ span: span(start, end), newText: '' }] }];
 };
 
+/**
+ * `FUD1445` — a heading in the component's shadow root: the heading becomes a slot. Manual: the
+ * heading's text has to be written in the page, inside the component's tag, and only the author
+ * can do that half.
+ */
+const headingToSlot: Repairer = ({ cached }, diagnostic) => {
+  const template = cached.document.type === 'component-document' ? cached.document.template : undefined;
+  let heading: ElementNode | undefined;
+  walkBlocks(template?.children ?? [], (el) => {
+    if (el.openSpan.start + 1 === diagnostic.span.start) heading = el;
+  });
+  if (heading === undefined) return [];
+  const edit = { span: heading.span, newText: '<slot name="heading"></slot>' };
+  return [{ title: `Replace <${heading.name}> with a slot for the page's heading`, manual: true, edits: [edit] }];
+};
+
+/** `FUD0295` — a `bus:` nobody emits: the closest name the project does emit, when there is one. */
+const emittedName: Repairer = ({ cached, index }, diagnostic) => {
+  const names = index.busNames();
+  const name = cached.source.slice(diagnostic.span.start, diagnostic.span.end);
+  const near = names === null ? undefined : closestName(name, names);
+  if (near === undefined) return [];
+  return [{ title: `Change to ${near}`, edits: [{ span: diagnostic.span, newText: near }] }];
+};
+
 /** A diagnostic code, and what repairs it. A code that is not here has no repair. */
 const REPAIRS: ReadonlyMap<FudCode, Repairer> = new Map<FudCode, Repairer>([
   ['FUD0894', addArgumentAt],
@@ -248,6 +273,8 @@ const REPAIRS: ReadonlyMap<FudCode, Repairer> = new Map<FudCode, Repairer>([
   ['FUD1160', htmlName],
   ['FUD1440', adoptPiece],
   ['FUD1441', dropPiece],
+  ['FUD1445', headingToSlot],
+  ['FUD0295', emittedName],
   ['FUD1484', ({ cached }, diagnostic) => removeMultiple(cached, diagnostic)],
   ['FUD1485', ({ cached }, diagnostic) => addMultiple(cached, diagnostic)],
   ['FUD1486', ({ cached }, diagnostic) => fieldInputType(cached, diagnostic)],

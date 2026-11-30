@@ -38,6 +38,7 @@ import {
   inlineRuntimeMarker,
   adoptedStylesOf,
   guideAdoptionDiagnostics,
+  headingDiagnostics,
   shadowSurface,
   type Diagnostic,
   type GuidePiece,
@@ -223,7 +224,14 @@ function adoptDiagnostics(graph: DocumentGraph, styles: ProjectStyles): readonly
       .names.filter(({ name }) => !choosable.has(name))
       .map(({ name, span }) => FUD0744({ span, name, choosable: [...choosable.keys()] })),
     // `FUD1440`/`FUD1441`: the guide's pieces it needs and does not adopt, and the reverse.
-    ...guideAdoptionDiagnostics(own.doc.template, styles.piecesFor(own.path), shadowSurface(graph, own.tag)),
+    ...guideAdoptionDiagnostics(
+      own.doc.template,
+      styles.piecesFor(own.path),
+      shadowSurface(graph, own.tag),
+      graph.entryMap,
+    ),
+    // `FUD1445`: a heading in its shadow root, which the page's outline does not count.
+    ...headingDiagnostics(own.doc.template, graph.entryMap),
   ];
 }
 

@@ -63,15 +63,16 @@ describe('readGuide over the template (criterion 2)', () => {
 
   it('every element the pieces paint is found by its tag (§4.5)', () => {
     const pieces = read.value.pieces;
-    expect(piecesForTag(pieces, 'button')).toEqual(['button']);
-    expect(piecesForTag(pieces, 'li')).toEqual(['ul', 'ol']);
-    expect(piecesForTag(pieces, 'summary')).toEqual(['details']);
-    expect(piecesForTag(pieces, 'kbd')).toEqual(['code']);
-    expect(piecesForTag(pieces, 'td')).toEqual(['table']);
-    expect(piecesForTag(pieces, 'sup')).toEqual(['sub']);
+    expect(piecesForTag(pieces, 'button', [])).toEqual(['button']);
+    expect(piecesForTag(pieces, 'li', ['ul'])).toEqual(['ul']);
+    expect(piecesForTag(pieces, 'li', ['ol'])).toEqual(['ol']);
+    expect(piecesForTag(pieces, 'summary', ['details'])).toEqual(['details']);
+    expect(piecesForTag(pieces, 'kbd', [])).toEqual(['code']);
+    expect(piecesForTag(pieces, 'td', ['tr', 'tbody', 'table'])).toEqual(['table']);
+    expect(piecesForTag(pieces, 'sup', [])).toEqual(['sub']);
     // `[popover]` paints no element by its tag: it is adopted by hand (§8.2.16).
-    expect(pieces.filter((p) => p.name === 'popover').flatMap((p) => piecesForTag([p], 'div'))).toEqual([]);
-    expect(piecesForTag(pieces, 'div')).toEqual([]);
+    expect(pieces.filter((p) => p.name === 'popover').flatMap((p) => piecesForTag([p], 'div', []))).toEqual([]);
+    expect(piecesForTag(pieces, 'div', [])).toEqual([]);
   });
 });
 
@@ -173,29 +174,48 @@ describe('piecesForTag (criterion 5)', () => {
   ];
 
   it('gives the pieces whose rules have the tag in their subject', () => {
-    expect(piecesForTag(pieces, 'button')).toEqual(['button']);
-    expect(piecesForTag(pieces, 'li')).toEqual(['ul', 'ol']);
-    expect(piecesForTag(pieces, 'ul')).toEqual(['ul']);
+    expect(piecesForTag(pieces, 'button', [])).toEqual(['button']);
+    expect(piecesForTag(pieces, 'li', ['ol', 'div'])).toEqual(['ol']);
+    expect(piecesForTag(pieces, 'li', ['ul', 'ol'])).toEqual(['ul', 'ol']);
+    expect(piecesForTag(pieces, 'ul', [])).toEqual(['ul']);
   });
 
   it('a class or the universal selector styles no tag', () => {
-    expect(piecesForTag(pieces, 'div')).toEqual([]);
-    expect(piecesForTag(pieces, 'p')).toEqual([]);
+    expect(piecesForTag(pieces, 'div', [])).toEqual([]);
+    expect(piecesForTag(pieces, 'p', [])).toEqual([]);
   });
 
   it(':where() and :is() count, inside an at-rule too', () => {
-    expect(piecesForTag(pieces, 'summary')).toEqual(['details']);
-    expect(piecesForTag(pieces, 'details')).toEqual(['details']);
+    expect(piecesForTag(pieces, 'summary', [])).toEqual(['details']);
+    expect(piecesForTag(pieces, 'details', [])).toEqual(['details']);
   });
 
   it('a selector it cannot read, a rule with no block, an at-rule with declarations: no tag', () => {
     const odd = piece('odd', '@charset "utf-8";\n@font-face { font-family: X; }\np:::nope { color: red; }\nem { color: red; }');
-    expect(piecesForTag([odd], 'p')).toEqual([]);
-    expect(piecesForTag([odd], 'em')).toEqual(['odd']);
+    expect(piecesForTag([odd], 'p', [])).toEqual([]);
+    expect(piecesForTag([odd], 'em', [])).toEqual(['odd']);
+  });
+
+  it('the parent or ancestor a rule asks for, when it can be read (finding 65)', () => {
+    const lists = piece('lists', ':where(ul, ol) > li {}');
+    const nav = piece('nav', 'nav a {}');
+    const nested = piece('nested', ':where(dl > dt) {}');
+    const loose = piece('loose', '.menu > li {}\nh2 + p {}\n:is(.a, b) > em {}');
+    expect(piecesForTag([lists], 'li', ['ol'])).toEqual(['lists']);
+    expect(piecesForTag([lists], 'li', ['menu'])).toEqual([]);
+    expect(piecesForTag([lists], 'li', [])).toEqual([]);
+    expect(piecesForTag([nav], 'a', ['span', 'NAV'])).toEqual(['nav']);
+    expect(piecesForTag([nav], 'a', ['span'])).toEqual([]);
+    expect(piecesForTag([nested], 'dt', ['dl'])).toEqual(['nested']);
+    expect(piecesForTag([nested], 'dt', ['div'])).toEqual([]);
+    // A class, a sibling or a list that is not all types asks nothing it can read: styled.
+    expect(piecesForTag([loose], 'li', [])).toEqual(['loose']);
+    expect(piecesForTag([loose], 'p', [])).toEqual(['loose']);
+    expect(piecesForTag([loose], 'em', [])).toEqual(['loose']);
   });
 
   it('reads the tag without regard to case, and a piece once', () => {
-    expect(piecesForTag(pieces, 'BUTTON')).toEqual(['button']);
-    expect(piecesForTag(pieces, 'button')).toEqual(['button']);
+    expect(piecesForTag(pieces, 'BUTTON', [])).toEqual(['button']);
+    expect(piecesForTag(pieces, 'button', [])).toEqual(['button']);
   });
 });

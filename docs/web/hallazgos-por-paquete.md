@@ -17,7 +17,7 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 24 | 11 | 1 | 12 |
+| @fudic/compiler | 24 | 15 | 1 | 8 |
 | @fudic/language-core: proyección y tipos | 4 |  |  | 4 |
 | @fudic/typecheck | 1 |  |  | 1 |
 | @fudic/vite | 21 | 2 |  | 19 |
@@ -30,7 +30,7 @@ aparece.
 | @fudic/forms | 4 |  |  | 4 |
 | @fudic/http | 3 |  |  | 3 |
 | @fudic/di | 1 |  |  | 1 |
-| @fudic/testing | 7 |  |  | 7 |
+| @fudic/testing | 7 | 1 |  | 6 |
 | @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
 | @fudic/cli | 35 | 1 |  | 34 |
 | @fudic/mcp | 4 |  |  | 4 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 2 |  |  | 2 |
 | Documentación | 12 | 1 |  | 11 |
-| **Total** | **150** | **16** | **1** | **133** |
+| **Total** | **150** | **21** | **1** | **128** |
 
 ## Cómo se arreglan
 
@@ -103,12 +103,12 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 11 | `@import` en el `<head>`: error de Oxc y sin escape |
 | 50 | Script en línea con nonce para el tema (→ `server`: CSP) |
 | ✅ 51 | `@@` en una propiedad cuenta como concatenación |
-| 54 | FUD1440 en los snippets (→ `testing`: `renderSnippet`) |
-| 59 | Encabezado dentro de un componente: sin aviso, y la bombilla lo afianza |
+| ✅ 54 | FUD1440 en los snippets (también en `testing`: `renderSnippet` ya no avisa) |
+| ✅ 59 | Encabezado dentro de un componente: sin aviso, y la bombilla lo afianza |
 | ✅ 60 | Propiedad del DOM en una página estática: no se asigna nunca (la página se hidrata para asignarla) |
 | ✅ 61 | Spread en una ruta: llega vacío |
-| 65 | FUD1440 pide la hoja de la otra lista para un `<li>` |
-| 66 | `bus:` que nadie anuncia: sin aviso |
+| ✅ 65 | FUD1440 pide la hoja de la otra lista para un `<li>` |
+| ✅ 66 | `bus:` que nadie anuncia: sin aviso |
 | 68 | Un componente que solo lee un store no se hidrata (→ `core`) |
 | ◐ 73 | `summary` en una ruta: `summaryEntriesOf` sin importar (→ `vite`: el error del render, con el 78) |
 | ✅ 82 | `fud-data` no sale si solo el `@code` lee `data` |
@@ -241,7 +241,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 54 | `renderSnippet` compila el snippet como si fuera un componente |
+| ✅ 54 | `renderSnippet` compila el snippet como si fuera un componente (resuelto en el compiler) |
 | 70 | `mount` con `via: 'client'` sigue pasando por el servidor; un fixture sin una prop obligatoria |
 | 86 | `mount` de un componente que inyecta un servicio provisto da `FUD0680` aunque el test dé `providers` (→ `cli`: el test de `fudic g component` y el de `fudic g service`) |
 | 88 | `visit('/')` en una app con varios idiomas dice que no hay ruta (→ `cli`: `fudic add i18n` y los tests que ya existen) (decisión) |

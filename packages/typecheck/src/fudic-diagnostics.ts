@@ -19,6 +19,7 @@ import {
   fileInputDiagnostics,
   propChannelDiagnostics,
   SnippetRegistry,
+  unheardBusDiagnostics,
   type ComponentRegistry,
   type Diagnostic,
   type LayoutDocument,
@@ -160,7 +161,19 @@ export function fudicDiagnostics(document: ProjectedFud, index: LinkIndex, basel
     ...reservedDollarDiagnostics(document),
     ...fileInputs(document),
     ...errorPageDiagnostics(document, index),
+    ...busDiagnostics(document, index),
   ];
+}
+
+/**
+ * `FUD0295` (finding 66): a `bus:` that listens to a name nothing in the project emits. Nothing
+ * when an index cannot tell, or one emitted name cannot be read.
+ */
+function busDiagnostics(document: ProjectedFud, index: LinkIndex): readonly Diagnostic[] {
+  if (!document.source.includes('bus:')) return [];
+  const names = index.busNames?.();
+  if (names === undefined || names === null) return [];
+  return unheardBusDiagnostics(document.source, document.document, names);
 }
 
 /**

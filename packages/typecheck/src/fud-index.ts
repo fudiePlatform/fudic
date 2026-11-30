@@ -18,6 +18,7 @@
 import { API_EXTENSION, formFields, parseApi, type Decl } from '@fudic/api';
 import {
   documentRoots,
+  emittedBusNames,
   span,
   walk,
   type ProjectModule,
@@ -53,6 +54,8 @@ export interface IndexedFud extends LinkTarget {
    * depends on files indexed after this one, so `usesOf` asks the index at query time.
    */
   readonly uses: readonly TagUse[];
+  /** The bus names its `emit` calls send (finding 66); `null` when one of them is not a literal. */
+  readonly emits: readonly string[] | null;
 }
 
 /** One element written with a component tag. */
@@ -83,6 +86,8 @@ export function describeFud(input: DescribeInput): IndexedFud {
     holes: holesOf(input.document),
     external: input.external,
     uses: usesIn(input.document),
+    // Oxc only for a file that calls `emit` at all, which most do not.
+    emits: input.source.includes('emit(') ? emittedBusNames(input.source, input.document) : [],
   };
 }
 
@@ -113,6 +118,8 @@ export class FudIndex<E extends IndexedFud = IndexedFud> implements LinkIndex, F
   /** The modules of the project last read, by path: the same object back while the text is. */
   readonly #modules = new Map<string, ProjectModule>();
   #revision = 0;
+  /** `busNames`, for the revision it was gathered at. */
+  #busNames: { readonly revision: number; readonly names: ReadonlySet<string> | null } | undefined;
 
   constructor(fs: CheckFs, describe: (input: DescribeInput) => E) {
     this.fs = fs;
@@ -128,6 +135,24 @@ export class FudIndex<E extends IndexedFud = IndexedFud> implements LinkIndex, F
    */
   get revision(): number {
     return this.#revision;
+  }
+
+  /**
+   * Every bus name the indexed `.fud` emit — the projects swept and their libraries — or `null`
+   * when one of them emits a name that is not a literal and could be any (finding 66).
+   */
+  busNames(): ReadonlySet<string> | null {
+    if (this.#busNames?.revision === this.#revision) return this.#busNames.names;
+    let names: Set<string> | null = new Set<string>();
+    for (const entry of this.#entries.values()) {
+      if (entry.emits === null) {
+        names = null;
+        break;
+      }
+      for (const name of entry.emits) names.add(name);
+    }
+    this.#busNames = { revision: this.#revision, names };
+    return names;
   }
 
   /**

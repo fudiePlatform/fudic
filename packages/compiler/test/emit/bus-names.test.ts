@@ -1,0 +1,71 @@
+/**
+ * Finding 66 — a `bus:` that listens to a name nobody emits: the names each document sends
+ * (`emittedBusNames`), and `FUD0295` over the bindings the union does not hold.
+ */
+
+import { describe, expect, it } from 'vitest';
+import { closestName, emittedBusNames, unheardBusDiagnostics } from '../../src/emit/index.js';
+import { parse } from './_support.js';
+
+const component = (code: string, body: string): string =>
+  `@code {\n${code}\n}\n<x-a>\n  <template shadowrootmode="open">${body}</template>\n</x-a>\n`;
+
+describe('emittedBusNames', () => {
+  it('the literal names, once each and in order', () => {
+    const source = component(
+      'import { emit } from "@fudic/dom";\nfunction a() { emit("cart-add", 1); emit("cleared"); emit("cart-add", 2); }',
+      '<p>x</p>',
+    );
+    expect(emittedBusNames(source, parse(source))).toEqual(['cart-add', 'cleared']);
+  });
+
+  it('null when one name is not a literal: it could be any', () => {
+    const source = component('import { emit } from "@fudic/dom";\nfunction a(n: string) { emit(n); }', '<p>x</p>');
+    expect(emittedBusNames(source, parse(source))).toBeNull();
+  });
+
+  it('nothing from a file of snippets', () => {
+    const source = '@snippet s() {\n  <p>x</p>\n}\n';
+    expect(emittedBusNames(source, parse(source))).toEqual([]);
+  });
+});
+
+describe('FUD0295', () => {
+  const check = (body: string, emitted: readonly string[]) => {
+    const source = component('function added(x: string) {}', body);
+    return unheardBusDiagnostics(source, parse(source), new Set(emitted)).map((d) => ({
+      at: source.slice(d.span.start, d.span.end),
+      message: d.message,
+      severity: d.severity,
+    }));
+  };
+
+  it('over the name nobody emits, a warning that offers the close one', () => {
+    expect(check('<p bus:cart-ad=@added>x</p>', ['cart-add'])).toEqual([
+      {
+        at: 'cart-ad',
+        message: 'no component emits "cart-ad", so bus:cart-ad never fires; did you mean "cart-add"?',
+        severity: 'warning',
+      },
+    ]);
+  });
+
+  it('no suggestion when nothing is close', () => {
+    expect(check('<p bus:checkout=@added>x</p>', ['cart-add']).map((d) => d.message)).toEqual([
+      'no component emits "checkout", so bus:checkout never fires',
+    ]);
+  });
+
+  it('nothing for a name that is emitted, nor for a bus:(expression)', () => {
+    expect(check('<p bus:cart-add=@added>x</p>', ['cart-add'])).toEqual([]);
+    expect(check('<p bus:(name)=@added>x</p>', [])).toEqual([]);
+  });
+});
+
+describe('closestName', () => {
+  it('within two edits and a third of the length, the cheapest first', () => {
+    expect(closestName('cart-ad', ['cart-add', 'card-ad'])).toBe('card-ad');
+    expect(closestName('ab', ['abc'])).toBeUndefined();
+    expect(closestName('picked', ['chosen'])).toBeUndefined();
+  });
+});
