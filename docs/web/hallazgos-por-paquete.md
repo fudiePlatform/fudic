@@ -17,7 +17,7 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 24 | 15 | 1 | 8 |
+| @fudic/compiler | 24 | 16 | 1 | 7 |
 | @fudic/language-core: proyección y tipos | 4 |  |  | 4 |
 | @fudic/typecheck | 1 |  |  | 1 |
 | @fudic/vite | 21 | 2 |  | 19 |
@@ -37,8 +37,8 @@ aparece.
 | @fudic/language-server | 3 |  |  | 3 |
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 2 |  |  | 2 |
-| Documentación | 12 | 1 |  | 11 |
-| **Total** | **150** | **21** | **1** | **128** |
+| Documentación | 12 | 2 |  | 10 |
+| **Total** | **150** | **23** | **1** | **126** |
 
 ## Cómo se arreglan
 
@@ -95,7 +95,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | Nº | Hallazgo |
 |---|---|
 | ✅ 3 | `<link href>` con nombre de paquete; `@@` en un atributo del head |
-| 6 | `style:prop` se acepta y no se emite (→ documentación: los mensajes de FUD0915 y FUD0132) |
+| ✅ 6 | `style:prop` se acepta y no se emite (→ documentación: los mensajes de FUD0915 y FUD0132) |
 | ✅ 7 | Handler delegado que llama a una prop función: el chunk sale roto |
 | ✅ 8 | Una ruta no puede pasar una prop función |
 | ✅ 9 | Booleano en `aria-*` (→ `dom` en el cliente) |
@@ -343,7 +343,7 @@ Son textos que no cambian lo que hace el código:
 | 20 | `packages/mcp/guide/config.md:53` |
 | 30 | El README de `@fudic/history`, si se decide decir quién apunta las ejecuciones |
 | 43 | El `.md` de FUD1063 |
-| 6 | Los mensajes de FUD0915 y FUD0132, que proponen `style:` mientras no se emita |
+| ✅ 6 | Los mensajes de FUD0915 y FUD0132, que proponen `style:` mientras no se emita |
 | 93 | El mensaje de FUD1548 y el comentario de `sw.headers` que escribe `fudic new`: el service worker se instala, pero no pinta |
 | ✅ 94 | Una línea en `FUD0907.md` sobre los globales del navegador |
 

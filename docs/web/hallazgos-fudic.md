@@ -202,6 +202,10 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   paquetes instalados desde tarballs en un proyecto nuevo: `style="color: @color"` da `FUD0915`,
   cuya explicación propone `style:prop`, y `<p style:color=@color>` compila limpio y sale
   `<p>Overdue</p>`. El tutorial usa `class:`.
+- **Resuelto el 2026-11-30.** `style:prop=@valor` escribe su propiedad: en el servidor, dentro del
+  atributo `style`, detrás de lo estático; en el navegador, con `style.setProperty`. `null`,
+  `undefined` o `false` la quitan, y un valor con `url(…)`, `;` o llaves no se escribe. Los mensajes
+  de `FUD0915` y `FUD0132` ya proponen algo que funciona.
 
 ## 7. Un handler delegado que llama directamente a una prop función no compila
 

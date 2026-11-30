@@ -252,7 +252,7 @@ declare function $busOnAny(name: unknown, h: (detail: any) => unknown): void;
 declare function $busEventAny(name: unknown, h: (ev: CustomEvent<any>) => unknown): void;
 declare function $section<T extends string>(name: T): void;
 declare function $cls(v: boolean): void;
-declare function $sty(v: string): void;
+declare function $sty(v: string | number | false | null | undefined): void;
 declare function $slot(): void;
 declare function $intoSlot<T extends string>(name: T): void;
 declare function $ref<E extends Element>(): E;

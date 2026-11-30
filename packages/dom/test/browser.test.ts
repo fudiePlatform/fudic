@@ -91,6 +91,34 @@ describe('browserDom classes: only their own tokens move', () => {
   });
 });
 
+describe('browserDom setStyle: one property, the others stay (finding 6)', () => {
+  it('sets, replaces and takes off its property; an unsafe value takes it off', () => {
+    const el = dom.element('div') as HTMLElement;
+    dom.setAttr(el, 'style', 'font-weight: bold');
+    dom.setStyle(el, 'color', 'red');
+    dom.setStyle(el, '--done', '30%');
+    expect(el.style.getPropertyValue('color')).toBe('red');
+    expect(el.style.getPropertyValue('--done')).toBe('30%');
+    dom.setStyle(el, 'color', 'url(x)');
+    expect(el.style.getPropertyValue('color')).toBe('');
+    dom.setStyle(el, '--done', null);
+    expect(el.style.getPropertyValue('--done')).toBe('');
+    expect(el.style.getPropertyValue('font-weight')).toBe('bold');
+  });
+
+  it('a value that changes nothing does not touch the attribute', () => {
+    const el = dom.element('div') as HTMLElement;
+    dom.setStyle(el, 'color', null);
+    expect(el.hasAttribute('style')).toBe(false);
+    dom.setStyle(el, 'color', 'red');
+    const observer = new MutationObserver(() => undefined);
+    observer.observe(el, { attributes: true });
+    dom.setStyle(el, 'color', 'red');
+    expect(observer.takeRecords()).toEqual([]);
+    observer.disconnect();
+  });
+});
+
 describe('browserDom mutation', () => {
   it('sets and removes attributes', () => {
     const el = dom.element('button') as Element;

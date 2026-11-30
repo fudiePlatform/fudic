@@ -650,6 +650,14 @@ export function writeElementAttrs(
   }
   // With no swap, the toggles go last: after every literal, the static class included (rule 2).
   if (!swapped) writeToggles();
+  // `style:` (finding 6) last too, after the static `style` it adds its property to: each one
+  // owns its property and leaves the rest of the attribute as it was.
+  for (const attr of el.attributes) {
+    const b = classifyAttribute(attr, source).value;
+    if (b.type !== 'style') continue;
+    const property = JSON.stringify(b.property);
+    values.bound(crossingExpr(source, attr, [b.value], host.signals), ($v) => `$dom.setStyle(${v}, ${property}, ${$v});`);
+  }
 }
 
 /**

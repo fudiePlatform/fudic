@@ -214,6 +214,22 @@ describe('SsrDom classes: a list of tokens written as `class`', () => {
   });
 });
 
+describe('SsrDom setStyle: one declaration of `style` (finding 6)', () => {
+  it('goes behind the static declarations; off, or unsafe, it is taken out, and nothing left is no attribute', () => {
+    const d = new SsrDom();
+    const el = d.element('p');
+    d.setAttr(el, 'style', 'font-weight: bold');
+    d.setStyle(el, 'color', 'red');
+    expect(renderToString(el)).toBe('<p style="font-weight: bold; color: red"></p>');
+    d.setStyle(el, 'color', 'red; background: url(x)');
+    expect(renderToString(el)).toBe('<p style="font-weight: bold"></p>');
+    const bare = d.element('p');
+    d.setStyle(bare, '--done', '30%');
+    d.setStyle(bare, '--done', false);
+    expect(renderToString(bare)).toBe('<p></p>');
+  });
+});
+
 describe('SsrDom — the instance collector (SDD-15 §3.1, §3.3)', () => {
   /** One claimed host with its shadow, the shape the emit produces. */
   function instance(d: SsrDom, tag: string): { host: SsrNode; shadow: SsrNode } {
