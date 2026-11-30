@@ -74,7 +74,7 @@ Write `&#160;` for a non-breaking space.
 | `className`, `htmlFor` | `class`, `for` | `FUD1160` |
 | `value={x}` | `.value=@x`, `title="@x"`, `@click=@save` | `FUD1161` |
 | `{items.map(…)}` or `{open && …}` in the markup | `@foreach (…) key (…) { … }`, `@if (…) { … }` | `FUD1162` |
-| A `<script>` with code in its body | `<script type="module" src="/app.js"></script>` | `FUD0161` |
+| A `<script>` with code in its body inside a component, a snippet or a block | the script in the route or layout, or `<script type="module" src="/app.js"></script>` | `FUD0161` |
 | `href="javascript:…"`, `srcdoc`, a dynamic `style="…"` | a plain URL, a component, `style:width=@w` | `FUD0915` |
 | `.innerHTML=@html` | render it with the template; every value is escaped | `FUD0916` |
 | `data-fud-id` and other `data-fud-*` names | your own `data-*` name | `FUD0294` |

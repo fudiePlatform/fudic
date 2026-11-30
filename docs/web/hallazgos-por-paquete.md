@@ -17,12 +17,12 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 24 | 17 | 1 | 6 |
+| @fudic/compiler | 24 | 18 | 1 | 5 |
 | @fudic/language-core: proyección y tipos | 4 | 1 |  | 3 |
 | @fudic/typecheck | 1 |  |  | 1 |
 | @fudic/vite | 21 | 2 |  | 19 |
 | @fudic/config | 5 |  |  | 5 |
-| @fudic/server | 4 |  |  | 4 |
+| @fudic/server | 4 | 1 |  | 3 |
 | @fudic/transport | 5 |  |  | 5 |
 | @fudic/core | 4 | 1 |  | 3 |
 | @fudic/dom | 2 | 1 |  | 1 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 2 |  |  | 2 |
 | Documentación | 12 | 2 |  | 10 |
-| **Total** | **151** | **26** | **1** | **124** |
+| **Total** | **151** | **28** | **1** | **122** |
 
 ## Cómo se arreglan
 
@@ -101,7 +101,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 9 | Booleano en `aria-*` (→ `dom` en el cliente) |
 | ✅ 10 | `@evento` en el tag de un hijo recibe el `CustomEvent`, pieza 1 (→ `language-core`) |
 | ✅ 11 | `@import` en el `<head>`: error de Oxc y sin escape |
-| 50 | Script en línea con nonce para el tema (→ `server`: CSP) |
+| ✅ 50 | Script en línea con nonce para el tema (→ `server`: CSP) |
 | ✅ 51 | `@@` en una propiedad cuenta como concatenación |
 | ✅ 54 | FUD1440 en los snippets (también en `testing`: `renderSnippet` ya no avisa) |
 | ✅ 59 | Encabezado dentro de un componente: sin aviso, y la bombilla lo afianza |
@@ -176,7 +176,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 |---|---|
 | 12 | Una función que monte las tres piezas en su orden (→ documentación) |
 | 16 | `paramFallback: 'notFound'` no se respeta en el servidor |
-| 50 | El nonce del script en línea en la CSP (→ `compiler`) |
+| ✅ 50 | El nonce del script en línea en la CSP (→ `compiler`) |
 | 107 | Ninguna respuesta da un `304`: sin `ETag`, y con el nonce de por medio |
 
 ### @fudic/transport (5)

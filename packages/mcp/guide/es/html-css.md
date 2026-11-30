@@ -74,7 +74,7 @@ Escribe `&#160;` para un espacio de no separación.
 | `className`, `htmlFor` | `class`, `for` | `FUD1160` |
 | `value={x}` | `.value=@x`, `title="@x"`, `@click=@save` | `FUD1161` |
 | `{items.map(…)}` o `{open && …}` en el markup | `@foreach (…) key (…) { … }`, `@if (…) { … }` | `FUD1162` |
-| Un `<script>` con código en su cuerpo | `<script type="module" src="/app.js"></script>` | `FUD0161` |
+| Un `<script>` con código en su cuerpo dentro de un componente, un snippet o un bloque | el script en la ruta o el layout, o `<script type="module" src="/app.js"></script>` | `FUD0161` |
 | `href="javascript:…"`, `srcdoc`, un `style="…"` dinámico | una URL normal, un componente, `style:width=@w` | `FUD0915` |
 | `.innerHTML=@html` | renderízalo con la plantilla; todo valor se escapa | `FUD0916` |
 | `data-fud-id` y otros nombres `data-fud-*` | tu propio nombre `data-*` | `FUD0294` |

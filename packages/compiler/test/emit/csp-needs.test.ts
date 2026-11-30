@@ -106,6 +106,24 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
     expect(plain).not.toContain('nonce');
   });
 
+  it('an inline script of the layout and of the route runs with its body and the nonce (finding 50)', async () => {
+    const files = {
+      ...page('<script>document.documentElement.dataset.a = "1";</script>'),
+      '/home.fud': [
+        '<link rel="layout" href="./_layout.fud">',
+        '<head><script>window.b = 2 < 3;</script></head>',
+        '<p>x</p>',
+        '<script>window.c = "@x";</script>',
+      ].join('\n'),
+    };
+    const render = await pageModuleOf(routeGraph(files));
+    const html = await drain(render({}, { ...minimalSsr(), nonce: 'N3' }));
+    expect(html).toContain('<script nonce="N3">document.documentElement.dataset.a = "1";</script>');
+    expect(html).toContain('<script nonce="N3">window.b = 2 < 3;</script>');
+    // The body as written: not escaped, and a `@` is the character, never Razor.
+    expect(html).toContain('<script nonce="N3">window.c = "@x";</script>');
+  });
+
   it('a script of the head with an interpolated attribute carries it too', async () => {
     // The interpolated head is the route's own: the layout's head reads no `data`.
     const files = {

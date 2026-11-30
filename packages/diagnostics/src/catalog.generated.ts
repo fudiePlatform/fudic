@@ -56,7 +56,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD0158: ['error', "`shadowrootmode` is not `open`"],
   FUD0159: ['error', "More than one `<style>`"],
   FUD0160: ['error', "`host` attribute in source"],
-  FUD0161: ['error', "Inline body in a code `<script>`"],
+  FUD0161: ['error', "Inline body in a code `<script>` where it cannot run"],
   FUD0170: ['error', "JavaScript/TypeScript syntax error"],
   FUD0190: ['error', "Duplicate attribute"],
   FUD0191: ['error', "Undeclared component"],

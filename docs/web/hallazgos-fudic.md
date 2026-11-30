@@ -802,6 +802,12 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   emita con el nonce (o con su hash en la CSP de una página estática), para lo que tiene que pasar
   antes del primer pintado. O un soporte de tema de serie: que Fudic lea una cookie en el servidor
   y escriba `color-scheme` en el HTML.
+- **Resuelto el 2026-11-30.** Un `<script>` con código en línea vale en una ruta, una página o un
+  layout, en el `<head>` o en el cuerpo, fuera de los bloques: sale tal cual, con el nonce de la
+  respuesta, y se ejecuta antes del primer pintado. La CSP no cambia. En un componente, un snippet
+  o dentro de un `@if`/`@foreach` sigue siendo `FUD0161`, con un mensaje que dice dónde sí vale.
+  Queda para cuando haya despliegue estático sin servidor Fudic poner su hash en la CSP en vez del
+  nonce.
 
 
 ## 51. Una `@@` en el valor de una propiedad cuenta como concatenación

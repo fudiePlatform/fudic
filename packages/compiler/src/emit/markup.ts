@@ -640,8 +640,11 @@ export class MarkupEmitter {
       // do this: `raw-text` knows the element it belongs to and not its `type`, and the `type`
       // is the whole question. So the element decides, which is also what keeps `<style>` out
       // of it — a `<style>` body is the component's stylesheet and travels by another door.
-      if (dataScriptType(el) !== undefined) this.#rawBody(el, v);
-      else this.#content(el, v);
+      // So does a script of a route or a layout (finding 50): `script-body` lets one carry a body
+      // only there, outside every block, and it runs inline with the nonce written above.
+      if (dataScriptType(el) !== undefined || (this.#slots !== undefined && headScriptNeeds(el) !== null)) {
+        this.#rawBody(el, v);
+      } else this.#content(el, v);
       this.#markerText(el, v);
     }
     this.#at = outer;
