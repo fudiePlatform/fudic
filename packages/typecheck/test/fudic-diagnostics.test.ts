@@ -382,3 +382,48 @@ describe('FUD0295: a bus: nobody in the project emits (finding 66)', () => {
     expect(fudicDiagnostics(document, blind).map((d) => d.code)).not.toContain('FUD0295');
   });
 });
+
+describe('FUD0680 and FUD0684 on save, in the editor and the dev typecheck (finding 85)', () => {
+  const PANEL = '/p/components/app-panel.fud';
+  const panel = (code = ''): string =>
+    "@code {\n  import { inject, provide } from '@fudic/di';\n  import { Cart } from '../services/cart';\n" +
+    `  const cart = inject(Cart);\n${code}}\n` +
+    '<app-panel>\n  <template shadowrootmode="open"><p>@(cart.id)</p></template>\n</app-panel>\n';
+  const SERVICE = { '/p/services/cart.ts': 'export class Cart {\n  readonly id = 1;\n}\n' };
+  const codes = (source: string, files: Record<string, string>) => {
+    const { index, document } = projected(PANEL, source, files);
+    return fudicDiagnostics(document, index)
+      .filter((d) => d.code === 'FUD0680' || d.code === 'FUD0684')
+      .map((d) => [d.code, document.source.slice(d.span.start, d.span.end)]);
+  };
+
+  it('FUD0680 over the class its module never registers', () => {
+    expect(codes(panel(), SERVICE)).toEqual([['FUD0680', 'Cart']]);
+  });
+
+  it('nothing once the module registers it, or a `.fud` of the project provides it', () => {
+    expect(codes(panel(), { '/p/services/cart.ts': 'export class Cart {}\nService(Cart);\n' })).toEqual([]);
+    const OWNER =
+      "@code {\n  import { provide } from '@fudic/di';\n  import { Cart } from '../services/cart';\n  provide(Cart, () => new Cart());\n}\n" +
+      '<app-owner>\n  <template shadowrootmode="open"><slot></slot></template>\n</app-owner>\n';
+    expect(codes(panel(), { ...SERVICE, '/p/components/app-owner.fud': OWNER })).toEqual([]);
+  });
+
+  it('FUD0684 over the second provide', () => {
+    const twice = panel('  provide(Cart, () => new Cart());\n  provide(Cart, () => new Cart());\n');
+    // It provides Cart itself, so the inject resolves: only the double registration is said.
+    expect(codes(twice, SERVICE)).toEqual([['FUD0684', 'Cart']]);
+  });
+
+  it('an index that cannot read modules or list providers still says FUD0684, and not FUD0680', () => {
+    const twice = panel('  provide(Cart, () => new Cart());\n  provide(Cart, () => new Cart());\n');
+    const { index, document } = projected(PANEL, twice, SERVICE);
+    const blind = { resolve: index.resolve.bind(index), failure: index.failure.bind(index) };
+    expect(fudicDiagnostics(document, blind).map((d) => d.code).filter((c) => c.startsWith('FUD068'))).toEqual(['FUD0684']);
+    expect(index.providers()).toBe(index.providers());
+  });
+
+  it('nothing for a file that neither injects nor provides', () => {
+    expect(codes('<app-panel>\n  <template shadowrootmode="open"><p>x</p></template>\n</app-panel>\n', SERVICE)).toEqual([]);
+  });
+});

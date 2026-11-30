@@ -17,6 +17,7 @@
 
 import { API_EXTENSION, formFields, parseApi, type Decl } from '@fudic/api';
 import {
+  codeOfDocument,
   documentRoots,
   emittedBusNames,
   span,
@@ -56,6 +57,8 @@ export interface IndexedFud extends LinkTarget {
   readonly uses: readonly TagUse[];
   /** The bus names its `emit` calls send (finding 66); `null` when one of them is not a literal. */
   readonly emits: readonly string[] | null;
+  /** The providers its `@code` registers with `provide` (finding 85): who owns them below it. */
+  readonly provides: readonly string[];
 }
 
 /** One element written with a component tag. */
@@ -78,6 +81,12 @@ export interface DescribeInput {
   readonly external: boolean;
 }
 
+/** The providers a document's `@code` registers; a file of snippets has none. */
+function providesIn(source: string, document: StructuredDocument): readonly string[] {
+  if (document.type === 'snippet-document') return [];
+  return codeOfDocument(source, document).di.flatMap((call) => (call.kind === 'provide' ? [call.provider] : []));
+}
+
 /** The entry every index starts from: path, tag, holes, and whether it is a library's. */
 export function describeFud(input: DescribeInput): IndexedFud {
   return {
@@ -88,6 +97,8 @@ export function describeFud(input: DescribeInput): IndexedFud {
     uses: usesIn(input.document),
     // Oxc only for a file that calls `emit` at all, which most do not.
     emits: input.source.includes('emit(') ? emittedBusNames(input.source, input.document) : [],
+    // The same: Oxc only for a file that calls `provide`.
+    provides: input.source.includes('provide(') ? providesIn(input.source, input.document) : [],
   };
 }
 
@@ -120,6 +131,8 @@ export class FudIndex<E extends IndexedFud = IndexedFud> implements LinkIndex, F
   #revision = 0;
   /** `busNames`, for the revision it was gathered at. */
   #busNames: { readonly revision: number; readonly names: ReadonlySet<string> | null } | undefined;
+  /** `providers`, for the revision it was gathered at. */
+  #providers: { readonly revision: number; readonly names: ReadonlySet<string> } | undefined;
 
   constructor(fs: CheckFs, describe: (input: DescribeInput) => E) {
     this.fs = fs;
@@ -152,6 +165,15 @@ export class FudIndex<E extends IndexedFud = IndexedFud> implements LinkIndex, F
       for (const name of entry.emits) names.add(name);
     }
     this.#busNames = { revision: this.#revision, names };
+    return names;
+  }
+
+  /** Every provider some indexed `.fud` registers with `provide` (finding 85). */
+  providers(): ReadonlySet<string> {
+    if (this.#providers?.revision === this.#revision) return this.#providers.names;
+    const names = new Set<string>();
+    for (const entry of this.#entries.values()) for (const name of entry.provides) names.add(name);
+    this.#providers = { revision: this.#revision, names };
     return names;
   }
 

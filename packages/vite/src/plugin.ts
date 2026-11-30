@@ -188,6 +188,7 @@ import {
   type RenderModule,
 } from './serve.js';
 import { asError, NO_LIVE_CHECK, startLiveCheck } from './dev-typecheck.js';
+import { oneVoice, overlayHtml, refused, refusedPage, toOverlay } from './dev-errors.js';
 import { resilientChecker, startLiveChecker } from './live-checker.js';
 import {
   WRAPPER_PREFIX,
@@ -1064,6 +1065,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           checker.dispose();
         });
         live = started;
+        oneVoice(server, started);
       }
       // Dev serves the bootstraps at stable root URLs (so the SW would register at root
       // scope), but registers nothing unless `sw.json` says `"dev": "preview"` (§4.11).
@@ -1138,6 +1140,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         ...serveOptions(Boolean(server.config?.server?.https)),
         // What is not an `HttpError` is a bug of the app: to the overlay.
         onError: (error) => toOverlay(server, error),
+        // And in the page, for a client that was not there yet to hear it (finding 73).
+        errorHtml: (error) => overlayHtml(server, error),
         // A page whose graph has an error is not served (SDD-35 §4.5): the overlay goes in its
         // place, with the same position and message the editor shows. A check in flight is
         // waited for, so a save followed by a reload never sees the previous verdict.
@@ -1147,6 +1151,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           if (blocked === undefined) return;
           const error = asError(blocked);
           server.ssrFixStacktrace(error);
+          refused.add(error);
           throw error;
         },
         // The dev client, injected by Vite. A streamed page shows Vite only its head, closed so
@@ -1225,7 +1230,20 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // for what nothing answered, `_error.fud` as a `404` (SDD-73 §4.3). Registered with `post`
       // so it runs after Vite's own middlewares, and every file Vite serves is served first.
       return () => {
-        server.middlewares.use(nodeMiddleware(devServer, { notFound: true }));
+        const pages = nodeMiddleware(devServer, { notFound: true });
+        server.middlewares.use((req, res, next) => {
+          pages(req, res, (error?: unknown) => {
+            // A page the live check refused: the check already wrote why in the terminal, and the
+            // page is its overlay, without Vite writing it a second time (finding 85).
+            if (error instanceof Error && refused.has(error)) {
+              res.statusCode = 500;
+              res.setHeader('content-type', 'text/html; charset=utf-8');
+              res.end(refusedPage(server, error));
+              return;
+            }
+            next(error);
+          });
+        });
       };
     },
 
@@ -2738,21 +2756,6 @@ export function originRuntime(outDir: string) {
 export function errorPageLine(discovered: Pick<DiscoverResult, 'errorPage' | 'errorPageFrom'>, root: string): string | undefined {
   if (discovered.errorPageFrom === undefined || discovered.errorPage === undefined) return undefined;
   return `fudic: error page from ${discovered.errorPageFrom} (${slash(relative(root, discovered.errorPage.absPath))})`;
-}
-
-/**
- * An error of the app's own code, in Vite's overlay — while the page still answers with its
- * status (SDD-56 §4.8): the overlay is for the developer, the error page for the visitor.
- */
-function toOverlay(server: ViteDevServer, error: unknown): void {
-  if (error instanceof Error) server.ssrFixStacktrace(error);
-  server.ws.send({
-    type: 'error',
-    err: {
-      message: error instanceof Error ? error.message : String(error),
-      stack: error instanceof Error ? (error.stack ?? '') : '',
-    },
-  });
 }
 
 /** How many sheets the project at `root` declares that only its components can use. */

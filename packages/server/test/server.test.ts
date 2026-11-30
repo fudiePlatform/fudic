@@ -357,6 +357,10 @@ describe('a route (step 8)', () => {
     expect(response!.status).toBe(200);
     expect(await response!.text()).toBe('<html><head></head><body>');
     expect(onError).toHaveBeenCalledWith(late);
+    // Dev says why right behind what was sent (finding 73).
+    const errorHtml = (error: unknown): string => `<p>${(error as Error).message}</p>`;
+    const told = await createServer(testApp({ routes: [{ pattern: '/', module: mod }] }), { errorHtml }).fetch(navigate('/'));
+    expect(await told!.text()).toBe('<html><head></head><body><p>late</p>');
   });
 
   it('a browser that goes away stops the render', async () => {
@@ -432,6 +436,17 @@ describe('a failure of load or layout', () => {
     expect(onError).toHaveBeenCalledOnce();
     const dev = await createServer(testApp({ routes: [{ pattern: '/', module: mod }], errorPages: { '': errorModule() } }), { dev: true }).fetch(navigate('/'));
     expect(await dev!.text()).toContain('secret detail');
+    // And dev's own word at the end of the error page, in place of a length that no longer holds (finding 73).
+    const errorHtml = vi.fn((error: unknown): string => `<i>${(error as Error).message}</i>`);
+    const told = await createServer(testApp({ routes: [{ pattern: '/', module: mod }], errorPages: { '': errorModule() } }), { dev: true, errorHtml }).fetch(navigate('/'));
+    expect(told!.status).toBe(500);
+    expect(told!.headers.get('content-length')).toBeNull();
+    expect((await told!.text()).endsWith('<i>secret detail</i>')).toBe(true);
+    // An expected failure is the page's own, and dev adds nothing.
+    errorHtml.mockClear();
+    const gone = { render: () => failing(httpError(410, 'Gone', 'it went')) };
+    await createServer(testApp({ routes: [{ pattern: '/', module: gone }], errorPages: { '': errorModule() } }), { dev: true, errorHtml }).fetch(navigate('/'));
+    expect(errorHtml).not.toHaveBeenCalled();
   });
 });
 

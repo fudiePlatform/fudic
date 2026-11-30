@@ -53,4 +53,9 @@ export interface LinkIndex {
    * (finding 66). Optional: an index that cannot tell leaves `FUD0295` unsaid.
    */
   busNames?(): ReadonlySet<string> | null;
+  /**
+   * Every provider a `.fud` of the project registers with `provide` (finding 85). Optional: an
+   * index that cannot tell leaves `FUD0680` unsaid, since any component might own the service.
+   */
+  providers?(): ReadonlySet<string>;
 }

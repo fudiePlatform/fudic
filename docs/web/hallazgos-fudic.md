@@ -1203,6 +1203,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto en el compilador el 2026-11-28.** El módulo de una ruta importa `summaryEntriesOf`
   cuando la página pinta un `summary`, en el cuerpo o en una sección. Queda la parte de `vite`: que
   el error del render salga en la terminal y en la página (va con el 78).
+- **Resuelto en vite el 2026-11-30.** En `fudic dev`, un error del render sale en la terminal, una vez,
+  y en la página: el overlay de Vite va dentro del propio HTML, detrás de lo que llegó a enviarse o al
+  final de la página de error, y no depende de que el cliente ya esté conectado.
 
 ## 74. Un texto de `messages` con `{min}` y `{max}` pinta el nombre del tipo
 
@@ -1280,6 +1283,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Y otra vez** con un `load`, en el tutorial `error-page` (2026-11-26): `throw new Error('cannot
   reach db.internal:5432')` da la página de error con un 500, con el mensaje en `fudic dev` y sin él
   en `fudic preview`, que es lo correcto. Pero ninguna de las dos terminales escribe nada.
+- **En parte, con el 73 (2026-11-30).** La excepción de un `load` ya sale en la terminal de
+  `fudic dev`. Quedan el handler de una función y `fudic preview`.
 
 ## 79. `@fudic/http` publica sus `.map` sin los fuentes, y Vite avisa en cada arranque
 
@@ -1430,6 +1435,10 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   pedir la página da un 500 con `Error when evaluating SSR module` y la pila; `pnpm build` falla con el
   mismo error. Aquí el span sí es bueno: el `Cart` del segundo `provide`. «Dueños y subárboles» decía
   que sale en el editor; corregida.
+- **Resuelto el 2026-11-30.** `FUD0680` y `FUD0684` salen al guardar, en el editor y en el typecheck
+  de `fudic dev`. `FUD0680` señala el `Cart` del `inject(Cart)` en el fichero del componente, también
+  en el build; el editor no lo da si algún `.fud` del proyecto provee el servicio. En `fudic dev` cada
+  error sale una vez y sin la pila del plugin, y la página que el typecheck rechaza muestra el overlay.
 
 ## 86. Un componente que inyecta un servicio provisto no se puede montar solo en un test
 

@@ -93,6 +93,12 @@ export interface ServerOptions {
   /** Told about every error that is not an `HttpError`: in dev, the overlay. */
   readonly onError?: (error: unknown) => void;
   /**
+   * HTML that tells the developer about an error of the page's own render, added where the page
+   * goes out — after what was streamed, or at the end of the error page (finding 73). Dev puts
+   * its overlay here, so the page shows the error even before its client has connected.
+   */
+  readonly errorHtml?: (error: unknown) => string;
+  /**
    * Before a page is rendered. Dev refuses a page whose graph has errors by throwing here, and
    * the throw is `fetch`'s rejection: the page is not served at all.
    */

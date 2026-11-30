@@ -17,7 +17,7 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 24 | 20 | 1 | 3 |
+| @fudic/compiler | 24 | 22 |  | 2 |
 | @fudic/language-core: proyección y tipos | 4 | 1 |  | 3 |
 | @fudic/typecheck | 1 |  |  | 1 |
 | @fudic/vite | 21 | 2 |  | 19 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 2 |  |  | 2 |
 | Documentación | 12 | 2 |  | 10 |
-| **Total** | **151** | **30** | **1** | **120** |
+| **Total** | **151** | **32** |  | **119** |
 
 ## Cómo se arreglan
 
@@ -110,10 +110,10 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 65 | FUD1440 pide la hoja de la otra lista para un `<li>` |
 | ✅ 66 | `bus:` que nadie anuncia: sin aviso |
 | ✅ 68 | Un componente que solo lee un store no se hidrata (→ `core`) |
-| ◐ 73 | `summary` en una ruta: `summaryEntriesOf` sin importar (→ `vite`: el error del render, con el 78) |
+| ✅ 73 | `summary` en una ruta: `summaryEntriesOf` sin importar (→ `vite`: el error del render, con el 78) |
 | ✅ 82 | `fud-data` no sale si solo el `@code` lee `data` |
 | ✅ 84 | Un signal dentro de un servicio inyectado no repinta la plantilla |
-| 85 | `FUD0680` y `FUD0684` no salen en el editor; el span de `FUD0680` cae en la página (→ `vite`: la pila) |
+| ✅ 85 | `FUD0680` y `FUD0684` no salen en el editor; el span de `FUD0680` cae en la página (→ `vite`: la pila) |
 | 91 | Una página no puede usar un custom element que no sea un `.fud` (se hace; la forma, al implementarlo) |
 | ✅ 94 | `FUD0907` sobre `window`: un mensaje propio para los globales del navegador (→ documentación: `FUD0907.md`) |
 | ✅ 97 | Un `<script src>` en el cuerpo sale sin nonce (lleva el nonce siempre) |

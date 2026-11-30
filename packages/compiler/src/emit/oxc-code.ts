@@ -1367,7 +1367,7 @@ function rootIdentifier(node: OxcNode): string | undefined {
  * `FUD0684` — the same provider registered twice. The second registration silently replaces
  * the first, so one of the two factories is dead code and the author cannot tell which.
  */
-function checkDuplicateProviders(di: readonly DiCall[], out: Diagnostic[]): void {
+export function checkDuplicateProviders(di: readonly DiCall[], out: Diagnostic[]): void {
   const provided = new Set<string>();
   for (const call of di) {
     if (call.kind !== 'provide' || call.provider === '') continue;

@@ -75,7 +75,12 @@ function benchCriterionOf(request: Request): string | undefined {
 const underBase = (base: string, path: string): string => `${base}${path}`.replace(/\/{2,}/gu, '/');
 
 /** A stream that sends `head`, then `rest` as it comes; an error after the first byte is reported. */
-function pageBody(head: string, opened: OpenedPage, onError: ((error: unknown) => void) | undefined): ReadableStream<Uint8Array> {
+function pageBody(
+  head: string,
+  opened: OpenedPage,
+  onError: ((error: unknown) => void) | undefined,
+  errorHtml: ((error: unknown) => string) | undefined,
+): ReadableStream<Uint8Array> {
   const rest = opened.rest[Symbol.asyncIterator]();
   return new ReadableStream<Uint8Array>({
     start(controller) {
@@ -89,6 +94,8 @@ function pageBody(head: string, opened: OpenedPage, onError: ((error: unknown) =
       } catch (error) {
         // After the first byte the status is out (SDD-70 §3.4): what fails now is only reported.
         onError?.(error);
+        // What was sent stays, cut where the render failed; dev says why right behind it.
+        if (errorHtml !== undefined) controller.enqueue(new TextEncoder().encode(errorHtml(error)));
         controller.close();
       }
     },
@@ -240,6 +247,8 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
     const pending = pendingResponse(settings);
     let hints: readonly string[] = [];
     let failure: PageError;
+    /** What dev adds to the error page about an error of the render itself (finding 73). */
+    let tail: string | undefined;
     try {
       // The `103` before `load` runs (SDD-73 §4.1): that is its whole point.
       hints = await route.hints();
@@ -250,10 +259,13 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
       if (opened.whole) return new Response(await transformed(url, opened.head, true), { status: pending.status, headers });
       // What decides the status has run once the head is in; the rest goes out as it is rendered.
       const head = await transformed(url, opened.head, false);
-      return new Response(pageBody(head, opened, options.onError), { status: pending.status, headers });
+      return new Response(pageBody(head, opened, options.onError, options.errorHtml), { status: pending.status, headers });
     } catch (error) {
       failure = classifyError(error, dev);
-      if (failure.kind === 'error' && failure.unexpected) options.onError?.(error);
+      if (failure.kind === 'error' && failure.unexpected) {
+        options.onError?.(error);
+        tail = options.errorHtml?.(error);
+      }
     }
     // What `load` or `layout` threw (SDD-56 §4.8), with what it wrote before (SDD-69 §4.2).
     if (failure.kind === 'redirect') {
@@ -262,7 +274,11 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
       return new Response(null, { status: failure.status, headers });
     }
     const origin = pageOriginOf(request, app.base, false);
-    return errorPage(request, url, failure.problem, origin, localeOfPath(pathname, locales), hooks, new Headers(pending.headers), false);
+    const shown = await errorPage(request, url, failure.problem, origin, localeOfPath(pathname, locales), hooks, new Headers(pending.headers), false);
+    if (tail === undefined) return shown;
+    const headers = new Headers(shown.headers);
+    headers.delete('content-length');
+    return new Response(`${await shown.text()}${tail}`, { status: shown.status, headers });
   };
 
   const refererPath = (request: Request): string | undefined => {

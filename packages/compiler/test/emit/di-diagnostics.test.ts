@@ -13,8 +13,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { resolveComponents } from '../../src/emit/index.js';
-import { injectionDiagnostics } from '../../src/emit/di-diagnostics.js';
-import { memoryIo } from './_support.js';
+import { duplicateProviders, injectionDiagnostics, unregisteredInjections } from '../../src/emit/di-diagnostics.js';
+import { memoryIo, parse } from './_support.js';
 
 /** A route that links every component of `files` and instantiates `body`. */
 function page(links: readonly string[], body: string): string {
@@ -74,6 +74,8 @@ describe('FUD0680 — inject of something nobody registers', () => {
     // The span covers the PROVIDER, which is the word the author has to do something about.
     const source = files({})['/app/x-panel.fud']!;
     expect(source.slice(first!.span.start, first!.span.end)).toBe('Cart');
+    // In the component's own file, not the page that renders it (finding 85).
+    expect(first?.file).toBe('/app/x-panel.fud');
   });
 
   it('says nothing when asked of a component on its own: it has no tree to look up', () => {
@@ -310,3 +312,36 @@ describe('an entry with nothing to inject says nothing', () => {
     expect(injectionDiagnostics(resolveComponents('/app/x-panel.fud', io), io)).toEqual([]);
   });
 });
+
+describe('the same rules over one document, for the editor and the dev typecheck (finding 85)', () => {
+  const source = files({})['/app/x-panel.fud']!;
+  const doc = parse(source);
+  if (doc.type === 'snippet-document') throw new Error('a component');
+  const reading = (text: string | undefined) => (specifier: string) =>
+    specifier === './services/cart' ? text : undefined;
+
+  it('FUD0680 over the provider, unless a component owns it or the module registers it', () => {
+    const found = unregisteredInjections(source, doc, reading('export class Cart {}\n'), () => false);
+    expect(found.map((d) => [d.code, source.slice(d.span.start, d.span.end)])).toEqual([['FUD0680', 'Cart']]);
+    expect(unregisteredInjections(source, doc, reading('export class Cart {}\n'), (p) => p === 'Cart')).toEqual([]);
+    expect(unregisteredInjections(source, doc, reading('export class Cart {}\nService(Cart);\n'), () => false)).toEqual([]);
+    // A module the host cannot read says nothing.
+    expect(unregisteredInjections(source, doc, reading(undefined), () => false)).toEqual([]);
+  });
+
+  it('FUD0684 over the second provide of one provider', () => {
+    const twice = component(
+      'x-owner',
+      "@code {\n  import { provide } from '@fudic/di';\n  import { Cart } from './services/cart';\n" +
+        '  provide(Cart, () => new Cart());\n  provide(Cart, () => new Cart());\n}',
+      '<p>x</p>',
+    );
+    const owner = parse(twice);
+    if (owner.type === 'snippet-document') throw new Error('a component');
+    const found = duplicateProviders(twice, owner);
+    expect(found.map((d) => d.code)).toEqual(['FUD0684']);
+    expect(found[0]!.span.start).toBe(twice.lastIndexOf('Cart, () =>'));
+    expect(duplicateProviders(source, doc)).toEqual([]);
+  });
+});
+

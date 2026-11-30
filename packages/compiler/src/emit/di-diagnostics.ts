@@ -38,7 +38,7 @@
 import { parseSync } from 'oxc-parser';
 import type { Diagnostic } from '../types/index.js';
 import { FUD0680 } from '@fudic/diagnostics';
-import { codeOf } from './oxc-code.js';
+import { checkDuplicateProviders, codeOf, codeOfDocument, type CodeDocument, type DiCall } from './oxc-code.js';
 import { allComponents, type ComponentGraph, type ResolveIo } from './resolve.js';
 
 /**
@@ -161,21 +161,60 @@ function unregisteredProviders(graph: ComponentGraph, io: ResolveIo, out: Diagno
   const facts = new Map<string, ModuleFacts | null>();
 
   for (const comp of allComponents(graph)) {
-    for (const call of codeOf(comp).di) {
-      if (call.kind !== 'inject') continue;
-      if (call.from === undefined || owned.has(call.provider)) continue;
-      const key = `${comp.path}\u0000${call.from}`;
-      let known = facts.get(key);
-      if (known === undefined) {
-        const text = moduleText(io, comp.path, call.from);
-        known = text === undefined ? null : factsOf(text);
-        facts.set(key, known);
-      }
-      if (known === null) continue;
-      // Only a class: everything else this module exports may reach the injector through the
-      // seed, and a rule that cannot tell those apart would report the seed as an error.
-      if (!known.classes.has(call.provider) || known.registered.has(call.provider)) continue;
-      out.push(FUD0680({ span: call.providerSpan, provider: call.provider }));
+    const read = (specifier: string): string | undefined => moduleText(io, comp.path, specifier);
+    // In the component's own file, over its `inject(Cart)` (finding 85): that is what to fix,
+    // and the page that renders it is only where the build happened to ask.
+    for (const d of unregisteredIn(codeOf(comp).di, read, (p) => owned.has(p), facts, comp.path)) {
+      out.push({ ...d, file: comp.path });
     }
   }
+}
+
+/**
+ * `FUD0680` for the `inject` calls of ONE document, for a host that reads its files another way
+ * (the editor, `fudic dev`'s typecheck — finding 85). `read` answers a specifier written in the
+ * file with that module's text, and `owned` whether some component declares the provider: the
+ * build asks the page's graph, the editor the whole project.
+ */
+export function unregisteredInjections(
+  source: string,
+  doc: CodeDocument,
+  read: (specifier: string) => string | undefined,
+  owned: (provider: string) => boolean,
+): readonly Diagnostic[] {
+  return unregisteredIn(codeOfDocument(source, doc).di, read, owned, new Map(), '');
+}
+
+function unregisteredIn(
+  di: readonly DiCall[],
+  read: (specifier: string) => string | undefined,
+  owned: (provider: string) => boolean,
+  facts: Map<string, ModuleFacts | null>,
+  path: string,
+): readonly Diagnostic[] {
+  const out: Diagnostic[] = [];
+  for (const call of di) {
+    if (call.kind !== 'inject') continue;
+    if (call.from === undefined || owned(call.provider)) continue;
+    const key = `${path}\u0000${call.from}`;
+    let known = facts.get(key);
+    if (known === undefined) {
+      const text = read(call.from);
+      known = text === undefined ? null : factsOf(text);
+      facts.set(key, known);
+    }
+    if (known === null) continue;
+    // Only a class: everything else this module exports may reach the injector through the
+    // seed, and a rule that cannot tell those apart would report the seed as an error.
+    if (!known.classes.has(call.provider) || known.registered.has(call.provider)) continue;
+    out.push(FUD0680({ span: call.providerSpan, provider: call.provider }));
+  }
+  return out;
+}
+
+/** `FUD0684` for one document: a provider its `@code` registers twice (finding 85, the editor's door). */
+export function duplicateProviders(source: string, doc: CodeDocument): readonly Diagnostic[] {
+  const out: Diagnostic[] = [];
+  checkDuplicateProviders(codeOfDocument(source, doc).di, out);
+  return out;
 }
