@@ -167,6 +167,12 @@ describe('ancestorTagsAt: the elements around an offset, nearest first', () => {
     expect(ancestorTagsAt(template, source.indexOf('a</li>') + 1)).toEqual(['li', 'ul']);
     expect(ancestorTagsAt(template, source.indexOf('<p>'))).toEqual([]);
   });
+
+  it('a void element has no content to be inside of', () => {
+    const { template, source } = templateOf('<p><img src="x.png"><b>y</b></p>');
+    expect(ancestorTagsAt(template, source.indexOf('src='))).toEqual(['p']);
+    expect(ancestorTagsAt(template, source.indexOf('y</b>') + 1)).toEqual(['b', 'p']);
+  });
 });
 
 describe('the url() of an adopted sheet resolve from its file (§4.6, criterion 14)', () => {

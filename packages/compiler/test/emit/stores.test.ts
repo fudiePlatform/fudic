@@ -84,6 +84,11 @@ describe('what may hold state, read off the module', () => {
     expect(['a', 'bee', 'c', 'default'].map(m)).toEqual([false, false, true, false]);
     expect(exports('export default make();\n')('default')).toBe(true);
     expect(exports('export default "x";\n')('default')).toBe(false);
+    // A name written as a string, on either side of `as`.
+    const quoted = exports('const a = 1;\nconst c = make();\nexport { a as "a-b", "c" as "c-d" };\n');
+    expect(['a-b', 'c-d'].map(quoted)).toEqual([false, true]);
+    expect(quoted('*')).toBe(true);
+    expect(exports('const a = 1;\nexport { a as "a-b" };\n')('*')).toBe(false);
   });
 
   it('a re-export may hold anything, and a namespace holds state when any export may', () => {

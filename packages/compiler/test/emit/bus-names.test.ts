@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseSync } from 'oxc-parser';
 import { closestName, emittedBusNames, emittedNamesIn, unheardBusDiagnostics } from '../../src/emit/index.js';
-import type { OxcNode } from '../../src/index.js';
+import type { OxcNode, StructuredDocument } from '../../src/index.js';
 import { parse } from './_support.js';
 
 const component = (code: string, body: string): string =>
@@ -26,9 +26,21 @@ describe('emittedBusNames', () => {
     expect(emittedBusNames(source, parse(source))).toBeNull();
   });
 
-  it('nothing from a file of snippets', () => {
+  it('nothing from a component with no @code, nor from a file of snippets', () => {
     const source = '@snippet s() {\n  <p>x</p>\n}\n';
     expect(emittedBusNames(source, parse(source))).toEqual([]);
+    // A file of snippets has no `@code` to emit from: what the host read it as is enough.
+    const snippets = { type: 'snippet-document' } as unknown as StructuredDocument;
+    expect(emittedBusNames(source, snippets)).toEqual([]);
+  });
+
+  it('a route and a layout emit too', () => {
+    const route = '<link rel="layout" href="./_layout.fud">\n@code {\n  import { emit } from "@fudic/dom";\n  function a() { emit("saved"); }\n}\n<p>x</p>\n';
+    expect(emittedBusNames(route, parse(route))).toEqual(['saved']);
+    const layout =
+      '@code {\n  import { emit } from "@fudic/dom";\n  function a() { emit("opened"); }\n}\n' +
+      '<!DOCTYPE html><html><head></head><body>@RenderBody()</body></html>\n';
+    expect(emittedBusNames(layout, parse(layout))).toEqual(['opened']);
   });
 });
 

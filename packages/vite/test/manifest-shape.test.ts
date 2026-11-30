@@ -134,6 +134,9 @@ describe('the published manifest', () => {
     const bytes = Buffer.byteLength(JSON.stringify(parsed), 'utf8');
     // The budget is about what a ROUTE costs: names, not URLs. A hydrating component also names
     // the `trusted` chunk, the one `fudic` Trusted Types policy its runtime paints through (SDD-84).
-    expect(bytes).toBeLessThanOrEqual(260);
+    // The chunk the runtime shares with the components is named after ONE of the `@fudic/dom`
+    // modules it holds, and the bundler picks which: since `style:` (finding 6) it is `styles`, a
+    // byte longer than before, for the same file. A few bytes of room for a name nobody chooses.
+    expect(bytes).toBeLessThanOrEqual(264);
   });
 });

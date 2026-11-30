@@ -188,7 +188,7 @@ import {
   type RenderModule,
 } from './serve.js';
 import { asError, NO_LIVE_CHECK, startLiveCheck } from './dev-typecheck.js';
-import { oneVoice, overlayHtml, refused, refusedPage, toOverlay } from './dev-errors.js';
+import { oneVoice, overlayHtml, refused, toOverlay } from './dev-errors.js';
 import { resilientChecker, startLiveChecker } from './live-checker.js';
 import {
   WRAPPER_PREFIX,
@@ -1230,20 +1230,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // for what nothing answered, `_error.fud` as a `404` (SDD-73 §4.3). Registered with `post`
       // so it runs after Vite's own middlewares, and every file Vite serves is served first.
       return () => {
-        const pages = nodeMiddleware(devServer, { notFound: true });
-        server.middlewares.use((req, res, next) => {
-          pages(req, res, (error?: unknown) => {
-            // A page the live check refused: the check already wrote why in the terminal, and the
-            // page is its overlay, without Vite writing it a second time (finding 85).
-            if (error instanceof Error && refused.has(error)) {
-              res.statusCode = 500;
-              res.setHeader('content-type', 'text/html; charset=utf-8');
-              res.end(refusedPage(server, error));
-              return;
-            }
-            next(error);
-          });
-        });
+        server.middlewares.use(nodeMiddleware(devServer, { notFound: true }));
       };
     },
 

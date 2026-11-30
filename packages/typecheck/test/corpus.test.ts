@@ -86,6 +86,8 @@ describe('every .fud of the repository is in a project of the net', () => {
       (path) =>
         path !== '' &&
         !path.startsWith('experiments/') &&
+        // The public web and its tutorials: each is an app of its own, checked by its own build.
+        !['web/', 'tutorials/', 'docs/web/'].some((own) => path.startsWith(own)) &&
         ![...ROOTS, BENCH, ERRORS, PAIRS].some((root) => path.startsWith(`${root}/`)),
     );
     expect(loose).toEqual([]);

@@ -139,7 +139,7 @@ export class BuildReporter {
       message,
       // No frames (finding 85): they are this plugin's, and Vite prints them under an error of
       // the author's source, which the message already places — file, line and the code.
-      stack: message,
+      stack: `Error: ${message}`,
       fudic: { diagnostics: errors.map((e) => wireOf(e, this.#root)) },
     });
     context.error(error);

@@ -77,15 +77,18 @@ export function busReceivers(
     element(el) {
       for (const attr of el.attributes) {
         const binding = classifyAttribute(attr, source).value;
-        const child = binding.type === 'event' && el.name.includes('-') && !binding.name.startsWith('fudic:');
-        if (!child && (binding.type !== 'bus' || typeof binding.eventName !== 'string')) continue;
-        if (binding.type !== 'bus' && binding.type !== 'event') continue;
+        let name: string;
+        let tag: string | undefined;
+        if (binding.type === 'bus' && typeof binding.eventName === 'string') name = binding.eventName;
+        else if (binding.type === 'event' && el.name.includes('-') && !binding.name.startsWith('fudic:')) {
+          name = binding.name;
+          tag = el.name;
+        } else continue;
         const root = rootOf(ast(binding.value.expr));
         if (handlerShape(root) !== 'reference' || root?.type !== 'Identifier') continue;
         const handler = String(root['name']);
         if (!topLevel.has(handler) || isHidden(handler)) continue;
-        if (binding.type === 'bus') out.push({ name: binding.eventName as string, handler });
-        else out.push({ name: binding.name, handler, tag: el.name });
+        out.push(tag === undefined ? { name, handler } : { name, handler, tag });
       }
     },
   });

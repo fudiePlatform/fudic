@@ -426,4 +426,14 @@ describe('FUD0680 and FUD0684 on save, in the editor and the dev typecheck (find
   it('nothing for a file that neither injects nor provides', () => {
     expect(codes('<app-panel>\n  <template shadowrootmode="open"><p>x</p></template>\n</app-panel>\n', SERVICE)).toEqual([]);
   });
+
+  it('nothing for a module that is not there, and a file of snippets provides nothing', () => {
+    // A snippet file whose text says `provide(` — in a comment — has no `@code` to provide from.
+    const snippets = { '/p/snippets/ui.fud': '@* provide(Cart) is the owner`s *@\n@snippet row() { <p>x</p> }\n' };
+    expect(codes(panel().replace("'../services/cart'", "'../services/gone'"), { ...SERVICE, ...snippets })).toEqual([]);
+    // Nor for one of a package: its registrations are not the build's to resolve by joining paths.
+    expect(codes(panel().replace("'../services/cart'", "'@acme/services'"), SERVICE)).toEqual([]);
+    const { index } = projected(PANEL, panel(), { ...SERVICE, ...snippets });
+    expect([...index.providers()]).toEqual([]);
+  });
 });

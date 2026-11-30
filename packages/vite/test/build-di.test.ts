@@ -221,8 +221,9 @@ describe('the same app with no DI at all', () => {
     const withDi = new Set(unhashed(output));
     // And `element`, since an instance the browser creates resolves through `live` (SDD-85): the
     // chunks that inject reach that module too, and Rollup puts `FudicElement` with it.
-    const shared = new Set(['assets/url.js', 'assets/html.js', 'assets/attrs.js', 'assets/element.js']);
-    for (const file of unhashed(plain)) if (!shared.has(file)) expect(withDi.has(file)).toBe(true);
+    // And `styles`, the one a `style:` writes through on both sides (finding 6).
+    const shared = new Set(['assets/url.js', 'assets/html.js', 'assets/attrs.js', 'assets/element.js', 'assets/styles.js']);
+    for (const file of unhashed(plain)) if (!shared.has(file)) expect(withDi.has(file), file).toBe(true);
     expect(unhashed(plain).some((name) => name.includes('.ioc'))).toBe(false);
     expect(plain.length).toBeLessThan(output.length);
   });

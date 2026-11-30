@@ -29,7 +29,9 @@ export function toOverlay(server: ViteDevServer, error: unknown): void {
  * Vite's own error middleware shows it the same way.
  */
 export function overlayHtml(server: ViteDevServer, error: unknown): string {
-  const client = `${server.config.base.replace(/\/?$/u, '/')}@vite/client`;
+  // A server built by hand may have no base: the root's, as Vite's own default.
+  const base = (server.config.base as string | undefined) ?? '/';
+  const client = `${base.replace(/\/?$/u, '/')}@vite/client`;
   const err = JSON.stringify(overlayError(error)).replace(/</gu, '\\u003c');
   return `<script type="module">import { ErrorOverlay } from ${JSON.stringify(client)}; document.body.appendChild(new ErrorOverlay(${err}));</script>`;
 }
@@ -38,11 +40,6 @@ function overlayError(error: unknown): { readonly message: string; readonly stac
   if (!(error instanceof Error)) return { message: String(error), stack: '' };
   // A compile error's stack is the plugin's own frames: the message already says where it is.
   return { message: error.message, stack: isCompileError(error) ? '' : (error.stack ?? '') };
-}
-
-/** The page in place of one the live check refuses: its overlay alone (finding 85). */
-export function refusedPage(server: ViteDevServer, error: Error): string {
-  return `<!doctype html><html><head><meta charset="utf-8"></head><body>${overlayHtml(server, error)}</body></html>`;
 }
 
 /** The errors Vite already wrote, when a module failed to load: `toOverlay` does not repeat them. */
@@ -61,6 +58,9 @@ export function oneVoice(server: ViteDevServer, live: LiveCheck): void {
   const write = logger.error.bind(logger);
   logger.error = (message, options) => {
     const error = options?.error as { readonly fudic?: { readonly diagnostics: readonly WireDiagnostic[] } } | undefined;
+    // A page the live check refused goes to Vite's overlay through `next`, which writes it
+    // again: the check already did, at this very place.
+    if (error !== undefined && refused.has(error as Error)) return;
     if (error?.fudic === undefined) {
       if (typeof error === 'object' && error !== null) written.add(error);
       write(message, options);

@@ -6,7 +6,7 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import type { ViteDevServer } from 'vite';
-import { oneVoice, overlayHtml, refusedPage, toOverlay } from '../src/dev-errors.js';
+import { oneVoice, overlayHtml, refused, toOverlay } from '../src/dev-errors.js';
 import type { LiveCheck } from '../src/dev-typecheck.js';
 
 function devServer(base = '/') {
@@ -66,10 +66,15 @@ describe('the overlay inside the page (finding 73)', () => {
     expect(overlayHtml(devServer('/').server, 'x')).toContain('from "/@vite/client"');
   });
 
-  it('a refused page is that overlay alone', () => {
-    const page = refusedPage(devServer().server, compileError());
-    expect(page).toMatch(/^<!doctype html>/u);
-    expect(page).toContain('new ErrorOverlay({"message":"FUD0680: Nothing registers `Cart`","stack":""})');
+  it('a compile error shows its message without frames', () => {
+    const html = overlayHtml(devServer().server, compileError());
+    expect(html).toContain('new ErrorOverlay({"message":"FUD0680: Nothing registers `Cart`","stack":""})');
+  });
+
+  it('a server with no base takes the root`s', () => {
+    const { server } = devServer();
+    delete (server.config as { base?: string }).base;
+    expect(overlayHtml(server, 'x')).toContain('from "/@vite/client"');
   });
 });
 
@@ -95,5 +100,14 @@ describe('oneVoice: a compile error is written once (finding 85)', () => {
     expect(write.mock.calls.map((c) => c[0])).toEqual(['vite says cannot load', 'a line with no error']);
     toOverlay(server, failed);
     expect(write).toHaveBeenCalledTimes(2);
+  });
+
+  it('nothing for a page the live check refused: Vite`s overlay shows it, the check already wrote it', () => {
+    const { server, error } = devServer();
+    oneVoice(server, checked([]));
+    const blocked = new Error('TS2322: nope');
+    refused.add(blocked);
+    server.config.logger.error('Internal server error: TS2322: nope', { error: blocked });
+    expect(error).not.toHaveBeenCalled();
   });
 });

@@ -126,7 +126,8 @@ describe('vite build — a public file named by its own URL', () => {
   });
 
   it('leaves a public file the markup references to the runtime cache', () => {
-    expect(htmlOf(built)).toContain('<script src="/probe.js">');
+    // With the response's nonce, as every script the page runs (finding 97).
+    expect(htmlOf(built)).toMatch(/<script[^>]*\ssrc="\/probe\.js"/u);
     expect(precachedBy(built)).not.toContain('/probe.js');
   });
 });

@@ -14,7 +14,7 @@ import { TextDocument } from 'vscode-languageserver-textdocument';
 import ts from 'typescript';
 import { URI } from 'vscode-uri';
 import { span, type GuidePiece } from '@fudic/compiler';
-import { FUD0056, FUD1160, type SourceDiagnostic } from '@fudic/diagnostics';
+import { FUD0056, FUD0295, FUD1160, FUD1445, type SourceDiagnostic } from '@fudic/diagnostics';
 import { clientFileName, GLOBALS_DTS } from '@fudic/language-core';
 import { fudicDiagnostics, portableTypeDiagnostics } from '@fudic/typecheck';
 import { DocumentCache, type CachedDocument } from '../src/document-cache.js';
@@ -399,6 +399,23 @@ describe('repairsFor answers what the editor offers, with no server (criterion 9
     const s = setup(`${layout}<p>x</p>\n`);
     expect(repairsFor(inputOf(s), { ...FUD0056({ span: span(0, 0) }), code: 'FUD9999' as never })).toEqual([]);
     expect(repairsFor(inputOf(s), FUD0056({ span: span(0, 0) }))).toEqual([]);
+  });
+
+  it('FUD1445 with no heading where it points, or outside a component, repairs nothing', () => {
+    const page = setup(`${layout}<p>x</p>\n`);
+    expect(repairsFor(inputOf(page), FUD1445({ span: span(0, 2), tag: 'h2' }))).toEqual([]);
+    const head = setup(component('app-head'), '/p/components/app-head.fud');
+    expect(repairsFor(inputOf(head), FUD1445({ span: span(0, 2), tag: 'h2' }))).toEqual([]);
+  });
+
+  it('FUD0295 with no close name, or from an index that cannot tell, repairs nothing', () => {
+    const source = CART.replace('cart-add', 'checkout');
+    const s = setup(source, '/p/components/app-cart.fud');
+    const at = source.indexOf('checkout');
+    const unheard = FUD0295({ span: span(at, at + 'checkout'.length), name: 'checkout' });
+    expect(repairsFor(inputOf(s), unheard)).toEqual([]);
+    const blind = { ...inputOf(s), index: Object.assign(Object.create(s.index) as WorkspaceIndex, { busNames: () => null }) };
+    expect(repairsFor(blind, unheard)).toEqual([]);
   });
 });
 

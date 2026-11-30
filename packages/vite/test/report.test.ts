@@ -257,7 +257,7 @@ describe('SDD-64 criterion 20 — the error of a .fud that does not compile carr
     expect(thrown.message.match(/error FUD0051/gu)).toHaveLength(3);
     // No frames of this plugin under an error of the author's source (finding 85): Vite prints
     // the `at …` lines of a stack, and there are none.
-    expect(thrown.stack).toBe(thrown.message);
+    expect(thrown.stack).toBe(`Error: ${thrown.message}`);
   });
 
   it('a diagnostic with no place travels with null file, line and column', () => {

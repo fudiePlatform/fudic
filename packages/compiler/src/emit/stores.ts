@@ -133,8 +133,8 @@ export function exportsIn(path: string, text: string): Exports {
   for (const stmt of body) {
     const decl = stmt.type === 'ExportNamedDeclaration' ? (stmt['declaration'] as Node | null) : stmt;
     if (decl !== null && decl.type === 'FunctionDeclaration') {
-      const id = decl['id'] as Node | null;
-      if (id !== null) declared.set(String(id['name']), true);
+      // At the top of a module a function always has its name: only `export default` may omit it.
+      declared.set(String((decl['id'] as Node)['name']), true);
     } else if (decl !== null && decl.type === 'VariableDeclaration') {
       for (const d of decl['declarations'] as readonly Node[]) {
         const id = d['id'] as Node;
@@ -191,8 +191,8 @@ function namesOf(decl: Node): readonly string[] {
       return id.type === 'Identifier' ? [String(id['name'])] : ['\u0000pattern'];
     });
   }
-  const id = decl['id'] as Node | null | undefined;
-  return id == null ? [] : [String(id['name'])];
+  // A class, an interface, an enum: named, as everything a named export declares.
+  return [String((decl['id'] as Node)['name'])];
 }
 
 function declares(decl: Node, name: string): boolean {
