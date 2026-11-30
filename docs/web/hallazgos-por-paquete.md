@@ -17,14 +17,14 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 24 | 16 | 1 | 7 |
-| @fudic/language-core: proyección y tipos | 4 |  |  | 4 |
+| @fudic/compiler | 24 | 17 | 1 | 6 |
+| @fudic/language-core: proyección y tipos | 4 | 1 |  | 3 |
 | @fudic/typecheck | 1 |  |  | 1 |
 | @fudic/vite | 21 | 2 |  | 19 |
 | @fudic/config | 5 |  |  | 5 |
 | @fudic/server | 4 |  |  | 4 |
 | @fudic/transport | 5 |  |  | 5 |
-| @fudic/core | 3 |  |  | 3 |
+| @fudic/core | 4 | 1 |  | 3 |
 | @fudic/dom | 2 | 1 |  | 1 |
 | @fudic/api | 5 |  |  | 5 |
 | @fudic/forms | 4 |  |  | 4 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 2 |  |  | 2 |
 | Documentación | 12 | 2 |  | 10 |
-| **Total** | **150** | **23** | **1** | **126** |
+| **Total** | **151** | **26** | **1** | **124** |
 
 ## Cómo se arreglan
 
@@ -99,7 +99,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 7 | Handler delegado que llama a una prop función: el chunk sale roto |
 | ✅ 8 | Una ruta no puede pasar una prop función |
 | ✅ 9 | Booleano en `aria-*` (→ `dom` en el cliente) |
-| 10 | `@evento` en el tag de un hijo recibe el `CustomEvent`, pieza 1 (→ `language-core`) |
+| ✅ 10 | `@evento` en el tag de un hijo recibe el `CustomEvent`, pieza 1 (→ `language-core`) |
 | ✅ 11 | `@import` en el `<head>`: error de Oxc y sin escape |
 | 50 | Script en línea con nonce para el tema (→ `server`: CSP) |
 | ✅ 51 | `@@` en una propiedad cuenta como concatenación |
@@ -123,7 +123,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 10 | Tipar el handler de un `@evento` (pieza 2) |
+| ✅ 10 | Tipar el handler de un `@evento` (pieza 2) |
 | 56 | Los argumentos con nombre de un snippet acaban en el parámetro equivocado |
 | 58 | Errores con los tipos internos `$Missing`, `$Slots` y `$Scalar` |
 | 64 | Leer un `ref` en la plantilla da un error que manda al `.fudapi` |
@@ -189,13 +189,14 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 20 | ¿Los patrones de `sw.json` llevan el `base`? (→ `cli`; → documentación: la guía del MCP) |
 | 81 | Una página `sw` guarda los datos por ruta y no por URL |
 
-### @fudic/core (3)
+### @fudic/core (4)
 
 | Nº | Hallazgo |
 |---|---|
 | 22 | `strategy()` sigue exportado y nadie lo usa (el resto del 22, en documentación) |
 | 39 | `Task.progress` no vuelve a `null` al terminar una llamada |
 | 87 | Sin un componente dueño, la semilla `fud-di` no llega a la raíz (→ `compiler`: un token declarado en el `@code` no va al módulo IoC) |
+| ✅ 109 | Un emisor dentro de otro componente no levanta a sus receptores del bus |
 
 ### @fudic/dom (2)
 

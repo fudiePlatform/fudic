@@ -15,6 +15,10 @@
  * export {};
  * ```
  *
+ * A `@name=@f` on a component's tag registers too, when that component emits `name` (finding 10):
+ * the same `emit` feeds it, so it receives the same datum. Whether it emits it is the other file's
+ * `FudicEmits` entry, so the entry is written conditionally, as `$ChildReceiver`.
+ *
  * Only a reference to a top-level name registers: `typeof` is written at the end of the module,
  * where a loop variable, a snippet parameter or an import renamed in a block does not exist. A
  * lambda, a call and a `bus:(expr)` register nothing.
@@ -41,6 +45,8 @@ import type { VirtualWriter } from './writer.js';
 export interface BusReceiver {
   readonly name: string;
   readonly handler: string;
+  /** The component tag a `@name` sits on, when the receiver is one. */
+  readonly tag?: string;
 }
 
 /** The typed receivers of a document, in source order. */
@@ -71,11 +77,15 @@ export function busReceivers(
     element(el) {
       for (const attr of el.attributes) {
         const binding = classifyAttribute(attr, source).value;
-        if (binding.type !== 'bus' || typeof binding.eventName !== 'string') continue;
+        const child = binding.type === 'event' && el.name.includes('-') && !binding.name.startsWith('fudic:');
+        if (!child && (binding.type !== 'bus' || typeof binding.eventName !== 'string')) continue;
+        if (binding.type !== 'bus' && binding.type !== 'event') continue;
         const root = rootOf(ast(binding.value.expr));
         if (handlerShape(root) !== 'reference' || root?.type !== 'Identifier') continue;
         const handler = String(root['name']);
-        if (topLevel.has(handler) && !isHidden(handler)) out.push({ name: binding.eventName, handler });
+        if (!topLevel.has(handler) || isHidden(handler)) continue;
+        if (binding.type === 'bus') out.push({ name: binding.eventName as string, handler });
+        else out.push({ name: binding.name, handler, tag: el.name });
       }
     },
   });
@@ -93,7 +103,13 @@ export function emitBusReceivers(
   w.scaffold('declare global {\n  interface FudicBusReceivers {\n');
   receivers.forEach((receiver, i) => {
     const key = JSON.stringify(`${file}#${String(i)}`);
-    w.scaffold(`    ${key}: readonly [${JSON.stringify(receiver.name)}, $BusParam<typeof ${receiver.handler}>];\n`);
+    const name = JSON.stringify(receiver.name);
+    const param = `$BusParam<typeof ${receiver.handler}>`;
+    const entry =
+      receiver.tag === undefined
+        ? `readonly [${name}, ${param}]`
+        : `$ChildReceiver<${JSON.stringify(receiver.tag)}, ${name}, ${param}>`;
+    w.scaffold(`    ${key}: ${entry};\n`);
   });
   // `declare global` is only valid in a module, and a `@code` with no import is not one.
   w.scaffold('  }\n}\nexport {};\n');

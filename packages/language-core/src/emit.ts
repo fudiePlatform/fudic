@@ -16,6 +16,7 @@ import {
   documentRoots,
   reactiveNames,
   topLevelBindings,
+  emittedNamesIn,
   walk,
   type FragmentId,
   type JsBatchResult,
@@ -120,6 +121,7 @@ function statementsOf(result: JsBatchResult, id: FragmentId): readonly OxcNode[]
 function templateJs(js: EmitJs, source: string): TemplateJs {
   const reactives = new Set<string>();
   const topLevel = new Set<string>();
+  const all: OxcNode[] = [];
   // The `@code` is browser code, all of it (SDD-60 §4.8): its `signal(...)` are reactive
   // wherever they sit, exactly as the compiler reads them.
   for (const id of js.code) {
@@ -128,12 +130,15 @@ function templateJs(js: EmitJs, source: string): TemplateJs {
     // The props are the parent's, not this file's: a callback cell is not a receiver whose
     // parameter is a contract of the bus.
     for (const name of topLevelBindings(statements.filter((s) => !declaresProps(s)))) topLevel.add(name);
+    all.push(...statements);
   }
-  if (js.ast === undefined) return { reactives, topLevel };
+  const emits = emittedNamesIn(all);
+  if (js.ast === undefined) return { reactives, topLevel, emits };
   const ast = (at: Span): FragmentAst | undefined => js.ast?.(at);
   return {
     reactives,
     topLevel,
+    emits,
     ast,
     pipes: (at) => pipesOf(ast(at), (a, b) => js.result.mapSpan(a, b), source),
   };

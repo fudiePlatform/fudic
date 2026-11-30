@@ -80,6 +80,7 @@ import {
   busHandler,
   delegatedHandler,
   eventHandler,
+  isDatumEvent,
   type HookupContext,
 } from './events.js';
 import { FUD0291 } from '@fudic/diagnostics';
@@ -314,6 +315,11 @@ export interface ClientScope {
    * composed, the channel when each value in it is written.
    */
   declared(tag: string): PropTarget | undefined;
+  /**
+   * Whether the child `tag` emits `name`: then a `@name` on its tag receives the datum, as a
+   * `bus:name` does (finding 10).
+   */
+  emits(tag: string, name: string): boolean;
   /**
    * The CELL a callback of this component publishes, by the author's name for it — `$pK`, or
    * `undefined` when the name has none (BUG-24 §4.6).
@@ -1538,7 +1544,13 @@ export class ClientMarkupEmitter {
         delegated !== undefined
           ? delegatedHandler(this.#source, at, this.#hookup, delegated, this.#hookup.delegation.values.get(attr))
           : b.type === 'event'
-            ? eventHandler(this.#source, at, this.#hookup, b.name, this.#hookup.delegation.values.get(attr))
+            ? eventHandler(
+                this.#source,
+                at,
+                this.#hookup,
+                isDatumEvent(b.name) || this.#scope.emits(el.name, b.name),
+                this.#hookup.delegation.values.get(attr),
+              )
             : busHandler(this.#source, at, this.#hookup);
       if (handler === undefined) {
         // The emit does not throw (§5): the binding is dropped and the page still emits.

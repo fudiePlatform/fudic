@@ -33,7 +33,7 @@ import { planControls } from './controls.js';
 import { isFormAssociated, shadowOptionsOf } from '../binding/index.js';
 import { formAssociatedTags, memberSources, movingNames, templateOf } from './level.js';
 import { rootContext } from './display.js';
-import { cellSlots, childTargets, reactiveScope, type CellSlot } from './state.js';
+import { cellSlots, childEmits, childTargets, reactiveScope, type CellSlot } from './state.js';
 import { projectAdoptOf } from './project-styles.js';
 import { stampOption } from './source-locations.js';
 import {
@@ -236,6 +236,7 @@ function buildComponentClientModule(
       return child === undefined ? undefined : codeOf(child).props;
     },
     declared: childTargets(graph),
+    emits: childEmits(graph),
     // The cell of a callback, looked up by the author's name. Only a `fn` cell answers: a
     // signal's cell and its declaration are the same object after `withCells`, so asking for
     // it would hand back a name the walk already had.

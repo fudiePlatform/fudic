@@ -1012,6 +1012,24 @@ function emitBinding(statements: readonly OxcNode[]): string | undefined {
   return undefined;
 }
 
+/**
+ * The names `statements` emit, once each and in source order: the literal first argument of each
+ * `emit(…)`. `null` when one is not a literal, since it could be any name. It is what the editor
+ * registers for a component's tag, so a `@name` on that tag is typed like a `bus:` (finding 10).
+ */
+export function emittedNamesIn(statements: readonly OxcNode[]): readonly string[] | null {
+  const binding = emitBinding(statements);
+  if (binding === undefined) return [];
+  const calls: EmitCall[] = [];
+  collectEmitCalls(statements, binding, (offset) => offset, calls, 0);
+  const names: string[] = [];
+  for (const call of calls) {
+    if (call.name === undefined) return null;
+    if (!names.includes(call.name)) names.push(call.name);
+  }
+  return names;
+}
+
 /** The ESTree node types a JSDoc is written before: every statement and every declaration. */
 const STATEMENT = /(?:Statement|Declaration)$/u;
 

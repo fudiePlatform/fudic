@@ -4,7 +4,9 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { closestName, emittedBusNames, unheardBusDiagnostics } from '../../src/emit/index.js';
+import { parseSync } from 'oxc-parser';
+import { closestName, emittedBusNames, emittedNamesIn, unheardBusDiagnostics } from '../../src/emit/index.js';
+import type { OxcNode } from '../../src/index.js';
 import { parse } from './_support.js';
 
 const component = (code: string, body: string): string =>
@@ -67,5 +69,19 @@ describe('closestName', () => {
     expect(closestName('cart-ad', ['cart-add', 'card-ad'])).toBe('card-ad');
     expect(closestName('ab', ['abc'])).toBeUndefined();
     expect(closestName('picked', ['chosen'])).toBeUndefined();
+  });
+});
+
+describe('emittedNamesIn (finding 10)', () => {
+  const names = (code: string) =>
+    emittedNamesIn(parseSync('x.ts', code).program.body as unknown as readonly OxcNode[]);
+
+  it('the literal names of the statements, once each; null for one that is not a literal', () => {
+    expect(names('import { emit as fire } from "@fudic/dom";\nfunction a() { fire("b"); fire("a", 1); fire("b"); }')).toEqual(['b', 'a']);
+    expect(names('import { emit } from "@fudic/dom";\nfunction a(n: string) { emit(n); }')).toBeNull();
+  });
+
+  it('nothing without the import from @fudic/dom', () => {
+    expect(names('function emit(n: string) {}\nemit("a");')).toEqual([]);
   });
 });

@@ -30,7 +30,7 @@ import { codeScope, hookupContext, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
 import { planControls } from './controls.js';
 import { NO_BOXES, rootContext } from './display.js';
-import { childTargets, entryCellSlots, entryReactiveScope, type CellSlot } from './state.js';
+import { childEmits, childTargets, entryCellSlots, entryReactiveScope, type CellSlot } from './state.js';
 import { entryHalf, entryMoving, formAssociatedTags, isReactiveRoute, memberSources, refreshesData } from './level.js';
 import {
   authorCode,
@@ -202,6 +202,7 @@ function buildRouteClientModule(
       return child === undefined ? undefined : codeOf(child).props;
     },
     declared: childTargets(graph),
+    emits: childEmits(graph),
     cellOf: (name: string): string | undefined => {
       const cell = cells.find((c) => c.name === name && c.kind === 'fn');
       return cell === undefined ? undefined : cellName(cell);

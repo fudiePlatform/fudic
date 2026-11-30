@@ -249,6 +249,22 @@ type $BusParam<F> = import('@fudic/dom').BusParam<F>;
 declare function $busOn<K extends string>(name: K, h: (detail: $BusDetail<K>) => unknown): void;
 declare function $busEvent<K extends string>(name: K, h: (ev: CustomEvent<$BusDetail<K>>) => unknown): void;
 declare function $busOnAny(name: unknown, h: (detail: any) => unknown): void;
+/**
+ * What each component emits, by its tag (finding 10): every \`.fud\` of the program adds its
+ * literal \`emit\` names with \`declare global\`. A \`@name\` on the tag of a component that emits
+ * \`name\` receives the datum like a \`bus:name\` (decision 173); any other name is an event as on
+ * any element, a custom one with a hyphen checked as a function only.
+ */
+interface FudicEmits {}
+type $EmitsOf<T extends string> = T extends keyof FudicEmits ? FudicEmits[T] : never;
+type $ChildName<T extends string> = keyof $Events | $EmitsOf<T> | \`\${string}-\${string}\`;
+type $ChildEv<K> = K extends keyof $Events ? $Events[K] : never;
+declare function $onChild<T extends string>(): <K extends $ChildName<T>>(
+  name: K, h: K extends $EmitsOf<T> ? (detail: $BusDetail<K & string>) => unknown : (ev: $ChildEv<K>) => unknown) => void;
+declare function $onChildEvent<T extends string>(): <K extends $ChildName<T>>(
+  name: K, h: K extends $EmitsOf<T> ? (ev: CustomEvent<$BusDetail<K & string>>) => unknown : (ev: $ChildEv<K>) => unknown) => void;
+/** A \`bus:\` receiver that a \`@name\` on a child's tag adds, when the child emits \`name\`. */
+type $ChildReceiver<T extends string, K extends string, P> = K extends $EmitsOf<T> ? readonly [K, P] : never;
 declare function $busEventAny(name: unknown, h: (ev: CustomEvent<any>) => unknown): void;
 declare function $section<T extends string>(name: T): void;
 declare function $cls(v: boolean): void;

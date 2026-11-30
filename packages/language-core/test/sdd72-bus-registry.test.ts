@@ -109,3 +109,22 @@ describe('the registry of bus receivers (§4.4)', () => {
     expect(entries(text)).toEqual(['"x.fud#0": readonly ["alta", $BusParam<typeof alta>]']);
   });
 });
+
+describe('a @name on a component tag, and the names a component emits (finding 10)', () => {
+  it('a reference on a child tag registers on condition that the child emits the name', () => {
+    const { text } = emitClient(
+      bus('  function picked(p: string) {}', '<x-kid @picked=@picked @fudic:result=@picked></x-kid><p @click=@picked></p>'),
+      'src/x.fud',
+    );
+    expect(text).toContain('    "src/x.fud#0": $ChildReceiver<"x-kid", "picked", $BusParam<typeof picked>>;\n');
+    expect(text).not.toContain('#1');
+  });
+
+  it('a component registers its literal emit names for its tag; nothing when one is not a literal', () => {
+    const emits = (code: string) =>
+      emitClient(bus(`  import { emit } from "@fudic/dom";\n${code}`, '<p>x</p>')).text.match(/"x-bus": .*;/u)?.[0];
+    expect(emits('  function a() { emit("a"); emit("b", 1); }')).toBe('"x-bus": "a" | "b";');
+    expect(emits('  function a(n: string) { emit(n); }')).toBeUndefined();
+    expect(emits('  function a() {}')).toBeUndefined();
+  });
+});

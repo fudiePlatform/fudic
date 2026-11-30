@@ -274,6 +274,11 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   2. Tipar el handler en la proyección: hoy un `@picked=@f` con `f(option: string)` no da error
      aunque reciba un `CustomEvent`. Con la pieza 1, el tipo es el `detail` del contrato; sin
      ella, `CustomEvent<detail>`.
+- **Resuelto el 2026-11-30.** Un `@nombre` en el tag de un hijo que emite `nombre` con un literal
+  recibe el dato, como `bus:`: la referencia y la lambda reciben lo que se pasó a `emit`, y la
+  llamada sigue con `$event`. El editor lo tipa como un receptor del bus: si el handler pide otro
+  tipo, sale en rojo el argumento del `emit` del hijo, y un nombre que el hijo no emite ni es un
+  evento del DOM sale en rojo en el tag.
 
 ## 11. Una `@` en un atributo del `<head>` de una página: ni se escapa ni se diagnostica
 
@@ -1828,3 +1833,15 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `<link rel="icon" href="fudic:favicon">`, que la app pueda cambiar por el suyo. Y resolver un
   `href` con nombre de paquete en cualquier `<link>` (nº 3), para apuntar a un favicon o una
   fuente de una librería. Toca el compilador y el plugin de Vite: va con un SDD propio.
+
+## 109. Un emisor dentro de otro componente no levanta a sus receptores del bus
+
+- **Qué pasó.** Al probar el nº 10 sobre el tutorial `event-bus`, con `<myapp-product>` dentro de
+  un `<myapp-shelf>`: el clic en «Add to cart» levanta la estantería y su subárbol, pero el
+  carrito, que escucha `bus:cart-add`, no se descarga y su contador no sube. El mapa `fud-bus`
+  era correcto (`{"myapp-product":["myapp-cart"]}`): el runtime solo miraba los receptores del
+  componente que recibe el clic, no los de los emisores de su subárbol.
+- **Qué debería hacer.** Levantar antes del clic los receptores de todo el subárbol (`fud-tree`)
+  que va a levantar la cascada.
+- **Resuelto el 2026-11-30.** `preHydrateBus` reúne los receptores del componente y de todos los de
+  su subárbol, y deja a la cascada los que ya están dentro.

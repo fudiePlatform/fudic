@@ -720,6 +720,10 @@ function emitBehaviour(
         emitFormEvent(ctx, el, attr, binding.name, binding.value);
         return;
       }
+      if (isComponent(el.name)) {
+        emitChildEvent(ctx, el, attr, binding.name, binding.value);
+        return;
+      }
       // A hyphen means a custom event, which has no entry in `HTMLElementEventMap`; `as
       // never` keeps the handler checked as a function while giving up on the event type
       // (decision 28). A standard name stays typed, so `e` is a `MouseEvent` in `@click`.
@@ -853,6 +857,28 @@ function emitFormEvent(
       ctx.w.scaffold(`${send ?? 'undefined'}, `);
     }
   }
+  emitHandler(ctx, attr, value);
+  ctx.w.scaffold(');\n');
+}
+
+/**
+ * An `@name` on a component's tag (finding 10). When the component emits `name` — its entry in
+ * `FudicEmits` says so — a reference or a lambda receives the datum, typed as a `bus:name` is,
+ * and a call gets `$event`; any other name is an event as on any element:
+ *
+ * ```ts
+ * $onChild<'site-choice'>()('picked', onPicked);           // onPicked: (option: …) => …
+ * $onChildEvent<'site-choice'>()('picked', ($event) => …); // $event: CustomEvent<…>
+ * ```
+ *
+ * Curried because the tag is written and the name is inferred: TypeScript takes all the type
+ * arguments of one call or none.
+ */
+function emitChildEvent(ctx: TemplateContext, el: ElementNode, attr: Attribute, name: string, value: RazorExpression): void {
+  const call = handlerShape(rootAt(ctx, value.expr)) === 'call';
+  ctx.w.scaffold(`${call ? '$onChildEvent' : '$onChild'}<${JSON.stringify(el.name)}>()(`, attr.span);
+  emitEventName(ctx, attr, name);
+  ctx.w.scaffold(', ');
   emitHandler(ctx, attr, value);
   ctx.w.scaffold(');\n');
 }

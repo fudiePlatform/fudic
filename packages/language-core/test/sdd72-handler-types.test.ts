@@ -289,3 +289,41 @@ describe('the bus — typed by its receivers (criteria 17–25)', () => {
     expect(diags.some((d) => /Cannot find name/u.test(d.message))).toBe(false);
   });
 });
+
+describe('a @name on the tag of a component that emits it (finding 10)', () => {
+  /** A component that listens on `<bus-sender>` with `markup`, declaring `code`. */
+  const parent = (code: string, markup: string): string =>
+    '<link rel="component" href="./bus-sender.fud">\n\n' +
+    another('bus-parent', `  type Person = { readonly id: number; readonly name: string };\n${code}`, markup);
+
+  /**
+   * What the author sees: `<bus-sender>` declares no props, so its empty props object is red on
+   * scaffolding that maps to nothing, and the editor never shows it.
+   */
+  const mapped = (files: Record<string, string>): string[] => added(files).filter((d) => !d.endsWith('@<unmapped>'));
+
+  it('a reference receives what was emitted: the emit has to send what it takes', () => {
+    const ok = parent('  function onAlta(p: Person) { void p; }', '<bus-sender @alta=@onAlta></bus-sender>');
+    expect(mapped(busCorpus({ 'bus-parent': ok, 'bus-sender': emitter('emit("alta", persona)') }))).toEqual([]);
+    const wrong = parent('  function onAlta(n: number) { void n; }', '<bus-sender @alta=@onAlta></bus-sender>');
+    expect(mapped(busCorpus({ 'bus-parent': wrong, 'bus-sender': emitter('emit("alta", persona)') }))).toEqual([
+      'components/bus-sender.fud 2345 @persona',
+    ]);
+  });
+
+  it('a lambda gets the datum typed, a call gets the CustomEvent', () => {
+    const lambda = parent('', '<bus-sender @alta=@(p => p.name.toUpperCase())></bus-sender>');
+    const call = parent('  function log(e: CustomEvent<Person>) { void e; }', '<bus-sender @alta=@log($event)></bus-sender>');
+    const files = { 'bus-alta': ALTA, 'bus-sender': emitter('emit("alta", persona)') };
+    expect(mapped(busCorpus({ ...files, 'bus-parent': lambda }))).toEqual([]);
+    expect(mapped(busCorpus({ ...files, 'bus-parent': call }))).toEqual([]);
+  });
+
+  it('a name it does not emit is an event as on any element: a native one typed, a custom one free, another red', () => {
+    const files = { 'bus-sender': emitter('emit("alta", persona)') };
+    const native = parent('', '<bus-sender @click=@(e => e.clientX) @my-thing=@(e => e)></bus-sender>');
+    expect(mapped(busCorpus({ ...files, 'bus-parent': native }))).toEqual([]);
+    const typo = parent('  function onAlta(p: Person) { void p; }', '<bus-sender @alto=@onAlta></bus-sender>');
+    expect(mapped(busCorpus({ ...files, 'bus-parent': typo }))).toEqual(['components/bus-parent.fud 2345 @alto']);
+  });
+});

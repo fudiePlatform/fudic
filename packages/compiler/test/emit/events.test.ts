@@ -8,11 +8,12 @@
  */
 import { describe, expect, it } from 'vitest';
 import { extractCode } from '../../src/emit/oxc-code.js';
-import { busHandler, eventHandler, hookupContext } from '../../src/emit/events.js';
+import { busHandler, eventHandler, hookupContext, isDatumEvent } from '../../src/emit/events.js';
 import { classifyAttribute } from '../../src/binding/index.js';
 import type { ComponentDocument } from '../../src/document/index.js';
 import type { ElementNode } from '../../src/html/index.js';
-import { parse } from './_support.js';
+import { emitComponentClientModule, resolveComponents } from '../../src/emit/index.js';
+import { memoryIo, parse } from './_support.js';
 
 /**
  * One `<button @click="…">` in a component, taken apart the way the emit does. `event` is the
@@ -38,7 +39,7 @@ function handlers(
   if (binding.type !== 'event') throw new Error('expected an event binding');
   const ctx = hookupContext(template, [], callbacks);
   return {
-    event: eventHandler(source, binding.value.expr, ctx, event),
+    event: eventHandler(source, binding.value.expr, ctx, isDatumEvent(event)),
     bus: busHandler(source, binding.value.expr, ctx),
     diagnostics: diagnostics.length,
   };
@@ -143,5 +144,37 @@ describe('fudic:result and fudic:error — the handler receives the datum (SDD-7
     expect(handlers('@cb', 'click', new Set(['cb'])).event).toBe('($event) => cb()($event)');
     // Another fudic event that does not carry THE datum keeps the event (§7).
     expect(handlers('@f', 'fudic:data-stale').event).toBe('f');
+  });
+});
+
+describe('a @name on the tag of a child that emits it (finding 10)', () => {
+  const child =
+    '@code {\n  import { emit } from "@fudic/dom";\n  function go() { emit("picked", "a"); }\n}\n' +
+    '<x-kid>\n  <template shadowrootmode="open"><button @click=@go>go</button></template>\n</x-kid>\n';
+  const client = (markup: string): string => {
+    const graph = resolveComponents(
+      '/page.fud',
+      memoryIo({
+        '/page.fud': '<link rel="component" href="./x-box.fud">\n<html><head></head><body><x-box></x-box></body></html>\n',
+        '/x-box.fud':
+          '<link rel="component" href="./x-kid.fud">\n@code {\n  function onPicked(v: string) {}\n}\n' +
+          `<x-box>\n  <template shadowrootmode="open">${markup}</template>\n</x-box>\n`,
+        '/x-kid.fud': child,
+      }),
+    );
+    return emitComponentClientModule(graph, graph.components.get('x-box')!);
+  };
+
+  it('a reference and a lambda receive the detail; a call keeps $event', () => {
+    const module = client(
+      '<x-kid @picked=@onPicked></x-kid><x-kid @picked=@(v => onPicked(v))></x-kid><x-kid @picked=@onPicked($event)></x-kid>',
+    );
+    expect(module).toContain('"picked", ($event) => onPicked($event.detail))');
+    expect(module).toContain('"picked", ($event) => (v => onPicked(v))($event.detail))');
+    expect(module).toContain('"picked", ($event) => onPicked($event))');
+  });
+
+  it('a name the child does not emit is an event as before', () => {
+    expect(client('<x-kid @other=@onPicked></x-kid>')).toContain('"other", onPicked)');
   });
 });

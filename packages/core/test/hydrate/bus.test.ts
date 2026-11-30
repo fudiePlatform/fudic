@@ -116,4 +116,21 @@ describe('directed hydration: the receivers, before the emitter', () => {
 
     expect(h.reported).toEqual(['bus:bus-twice#1']);
   });
+
+  it('the receivers of an emitter inside the subtree come up too, but not one inside it (finding 109)', async () => {
+    publish({
+      bus: { 'bus-product': ['bus-cart', 'bus-inner'] },
+      tree: { 'bus-shelf': ['bus-row', 'bus-inner'], 'bus-row': ['bus-product', 'bus-shelf'] },
+      state: [[0, 0, 0, 0], []],
+    });
+    const shelf = host('bus-shelf', 0);
+    host('bus-product', 1, shelf.shadowRoot!);
+    host('bus-inner', 2, shelf.shadowRoot!);
+    host('bus-cart', 3);
+
+    const h = harness();
+    await h.preHydrateBus('bus-shelf');
+
+    expect(h.reported).toEqual(['bus:bus-cart#3']);
+  });
 });
