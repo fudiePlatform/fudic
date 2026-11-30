@@ -26,6 +26,7 @@ import {
   painted,
   signal,
   subscribe,
+  subscribeIf,
   written,
   writtenIf,
   type Controller,
@@ -114,6 +115,7 @@ export function clientFactory(graph: ComponentGraph, tag: string): FudicElementC
       'computed',
       'effect',
       '$sub',
+      '$subIf',
       '$written',
       '$writtenIf',
       '$live',
@@ -123,7 +125,7 @@ export function clientFactory(graph: ComponentGraph, tag: string): FudicElementC
       'emit',
       'customElements',
       body,
-    )(FudicElement, signal, computed, effect, subscribe, written, writtenIf, live, owned, hooks, painted, emit, registry);
+    )(FudicElement, signal, computed, effect, subscribe, subscribeIf, written, writtenIf, live, owned, hooks, painted, emit, registry);
     factory = captured!;
     ofGraph.set(tag, factory);
   }

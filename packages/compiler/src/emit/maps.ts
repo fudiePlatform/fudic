@@ -29,9 +29,11 @@ import {
   runsOnLoad,
   setsElementPropertyIn,
   templateOf,
+  viewReadsIn,
   walkElements,
 } from './level.js';
 import { entryCellSlots } from './state.js';
+import { storeImports, storeModules } from './stores.js';
 import { dataShapeOf, laterFieldsOf } from './api-links.js';
 import { awaitedReads } from './constructs.js';
 
@@ -165,14 +167,33 @@ export function fudBus(graph: ComponentGraph): TagMap {
   }
 
   const out: Record<string, string[]> = {};
+  const edge = (from: string, to: string): void => {
+    if (to === from) return;
+    const deps = (out[from] ??= []);
+    if (!deps.includes(to)) deps.push(to);
+  };
   for (const [tag, names] of emitted) {
-    const deps: string[] = [];
     for (const name of names) {
-      for (const listener of listeners.get(name) ?? []) {
-        if (listener !== tag && !deps.includes(listener)) deps.push(listener);
-      }
+      for (const listener of listeners.get(name) ?? []) edge(tag, listener);
     }
-    if (deps.length > 0) out[tag] = deps;
+  }
+  // A store is a bus with no names (finding 68): whoever imports a module may write its state,
+  // and whoever shows what it imports has to be alive before that write, or it keeps painting
+  // what the server painted. Raising one importer raises the readers of the same module first.
+  const importers = new Map<string, string[]>();
+  const readers = new Set<string>();
+  for (const comp of allComponents(graph)) {
+    // Only what may hold state: a module of helpers shares nothing that changes.
+    const stores = storeImports(comp);
+    if (viewReadsIn(comp.source, templateOf(comp), stores)) readers.add(comp.tag);
+    for (const key of storeModules(comp)) {
+      const tags = importers.get(key) ?? [];
+      if (!tags.includes(comp.tag)) tags.push(comp.tag);
+      importers.set(key, tags);
+    }
+  }
+  for (const tags of importers.values()) {
+    for (const from of tags) for (const to of tags) if (readers.has(to)) edge(from, to);
   }
   return out;
 }

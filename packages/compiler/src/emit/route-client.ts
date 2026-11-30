@@ -31,7 +31,7 @@ import { planDelegation } from '../semantic/delegation.js';
 import { planControls } from './controls.js';
 import { NO_BOXES, rootContext } from './display.js';
 import { childEmits, childTargets, entryCellSlots, entryReactiveScope, type CellSlot } from './state.js';
-import { entryHalf, entryMoving, formAssociatedTags, isReactiveRoute, memberSources, refreshesData } from './level.js';
+import { entryHalf, entryMoving, formAssociatedTags, isReactiveRoute, memberSources, refreshesData, viewLocals } from './level.js';
 import {
   authorCode,
   cellNameAt,
@@ -235,7 +235,7 @@ function buildRouteClientModule(
   for (const table of delegation.tables) bodies.decls.line(`const ${table} = new WeakMap();`);
   const ids = nodeIds();
   const usage = coreUsage();
-  const imported = [...new Set([...code.clientImports, ...apiForms(graph)])];
+  const imported = [...new Set([...code.clientImports, ...apiForms(graph), ...viewLocals(code, source, roots)])];
   const watched = [...new Set([...imported, ...scope.through])];
   // A route has no `c` of its own, and no root template: only its blocks have one (SDD-85 §4.1).
   const templates = new Templates();

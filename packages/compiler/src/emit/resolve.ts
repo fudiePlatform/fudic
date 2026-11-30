@@ -27,6 +27,7 @@ import { FUD0423, FUD0435, FUD0761, FUD1111, FUD1114, FUD1115 } from '@fudic/dia
 import { expandDocument, type DraggedLink, type OffsetMap } from '../expand/index.js';
 import { holeContractDiagnostics } from '../layout/index.js';
 import { lowerPortable, type LoweredSource } from './lower.js';
+import { rememberIo } from './stores.js';
 import { type ParseResult, ok, withDiagnostics } from '../types/index.js';
 
 /**
@@ -140,6 +141,8 @@ export function entryComponent(graph: ComponentGraph): ResolvedComponent | undef
     doc: entry,
     deps: graph.entryDeps,
   };
+  const io = graphIos.get(graph);
+  if (io !== undefined) rememberIo(comp, io);
   entryComponents.set(graph, comp);
   return comp;
 }
@@ -303,7 +306,7 @@ export function resolveComponents(entryPath: string, io: ResolveIo): ComponentGr
   visitDragged(loaded.dragged, walk);
   const entryDeps = entry.links.map(linkHref).filter((h): h is string => h !== undefined);
   const entryLinkTags = linkTags(entry.links, entryPath, io, walk.byPath);
-  return {
+  const graph: ComponentGraph = {
     entry,
     entryPath,
     entrySource: loaded.source,
@@ -314,7 +317,12 @@ export function resolveComponents(entryPath: string, io: ResolveIo): ComponentGr
     entryLinkTags,
     snippetFiles: [...new Set([...loaded.snippetFiles, ...walk.snippetFiles])],
   };
+  graphIos.set(graph, io);
+  return graph;
 }
+
+/** The io each graph was resolved with: its entry component reads its imports with it too. */
+const graphIos = new WeakMap<ComponentGraph, Io>();
 
 /**
  * Which tag each `<link rel="component">` of a document declares.
@@ -454,7 +462,9 @@ function visitComponent(path: string, at: Span, walk: Walk): void {
     if (walk.components.has(doc.name)) return;
     walk.definedBy.set(doc.name, path);
     const deps = doc.links.map(linkHref).filter((h): h is string => h !== undefined);
-    walk.components.set(doc.name, { tag: doc.name, path, source, doc, deps });
+    const comp: ResolvedComponent = { tag: doc.name, path, source, doc, deps };
+    rememberIo(comp, walk.io);
+    walk.components.set(doc.name, comp);
     for (const dep of targetsOf(doc.links)) {
       visitComponent(walk.io.resolve(path, dep.href), dep.at, walk);
     }

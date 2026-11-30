@@ -434,6 +434,12 @@ export interface ExtractedCode {
    */
   readonly clientImports: readonly string[];
   /**
+   * Where each of those names comes from: the module as written (`./stores/cart.js`) and the
+   * name it exports (`default`, `*` for a namespace). Two components that import one module
+   * share its state, and whether a name can hold state is the module's to say (finding 68).
+   */
+  readonly clientImportSources: readonly ImportedBinding[];
+  /**
    * The top-level names bound to a `task(…)` (SDD-68 §3.1): names that move, and that the
    * pass subscribes to through what the view reads of them.
    */
@@ -752,6 +758,7 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
     clientFunctions: topLevelFunctions(sliced ? allStatements : clientStatements),
     setCalls: setCalls(clientStatements),
     clientImports: importedBindings(allStatements),
+    clientImportSources: importedSources(allStatements),
     tasks: topLevelTasks(sliced ? allStatements : clientStatements),
     clientEffects: clientStatements.some((stmt) => effectCalls(stmt).length > 0),
     declared: topLevelBindings(allStatements),
@@ -980,17 +987,49 @@ const FRAMEWORK_SCOPE = '@fudic/';
  */
 function importedBindings(statements: readonly OxcNode[]): readonly string[] {
   const out: string[] = [];
-  for (const stmt of statements) {
-    if (!is(stmt, 'ImportDeclaration')) continue;
-    if (stmt['importKind'] === 'type') continue;
-    const from = field(stmt, 'source')!['value'];
-    if (typeof from === 'string' && from.startsWith(FRAMEWORK_SCOPE)) continue;
+  for (const stmt of valueImports(statements)) {
     for (const spec of fieldArray(stmt, 'specifiers')) {
       if (spec['importKind'] === 'type') continue;
       out.push(name(field(spec, 'local')!));
     }
   }
   return out;
+}
+
+/** One imported value: its local name, the module as written and the name that module exports. */
+export interface ImportedBinding {
+  readonly local: string;
+  readonly from: string;
+  readonly imported: string;
+}
+
+/** The sources of `importedBindings`, in the same order. */
+function importedSources(statements: readonly OxcNode[]): readonly ImportedBinding[] {
+  const out: ImportedBinding[] = [];
+  for (const stmt of valueImports(statements)) {
+    const from = field(stmt, 'source')!['value'] as string;
+    for (const spec of fieldArray(stmt, 'specifiers')) {
+      if (spec['importKind'] === 'type') continue;
+      const imported = field(spec, 'imported');
+      const kind = spec.type === 'ImportDefaultSpecifier' ? 'default' : spec.type === 'ImportNamespaceSpecifier' ? '*' : undefined;
+      out.push({ local: name(field(spec, 'local')!), from, imported: kind ?? moduleName(imported!) });
+    }
+  }
+  return out;
+}
+
+/** An import or export name: an identifier, or a string literal (`import { "a-b" as c }`). */
+function moduleName(node: OxcNode): string {
+  return is(node, 'Literal') ? String(node['value']) : name(node);
+}
+
+/** The imports of values from the author's own modules: neither type-only nor the framework's. */
+function valueImports(statements: readonly OxcNode[]): readonly OxcNode[] {
+  return statements.filter((stmt) => {
+    if (!is(stmt, 'ImportDeclaration') || stmt['importKind'] === 'type') return false;
+    const from = field(stmt, 'source')!['value'];
+    return !(typeof from === 'string' && from.startsWith(FRAMEWORK_SCOPE));
+  });
 }
 
 /**

@@ -31,7 +31,7 @@ import { codeScope, hookupContext, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
 import { planControls } from './controls.js';
 import { isFormAssociated, shadowOptionsOf } from '../binding/index.js';
-import { formAssociatedTags, memberSources, movingNames, templateOf } from './level.js';
+import { formAssociatedTags, memberSources, movingNames, templateOf, viewLocals } from './level.js';
 import { rootContext } from './display.js';
 import { cellSlots, childEmits, childTargets, reactiveScope, type CellSlot } from './state.js';
 import { projectAdoptOf } from './project-styles.js';
@@ -305,7 +305,10 @@ function buildComponentClientModule(
   const ids = nodeIds();
   const usage = coreUsage();
   // The forms of a linked `.fudapi` are such modules too (SDD-60 §3.14): before, the `@code` imported them.
-  const imported = [...new Set([...clientImports, ...apiForms(graph)])];
+  // And the names of its own `@code` that hold a source it cannot see, a service's (finding 84).
+  const imported = [
+    ...new Set([...clientImports, ...apiForms(graph), ...viewLocals(codeOf(comp), comp.source, comp.doc.template!.children)]),
+  ];
   // What a walk watches a member of: those, and the forms it binds (`ClientScope.through`).
   const watched = [...new Set([...imported, ...scope.through])];
   const templates = new Templates();

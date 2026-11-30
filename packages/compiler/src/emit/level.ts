@@ -25,7 +25,8 @@
 import { allComponents, componentOf, type ComponentGraph, type DocumentGraph, type ResolvedComponent } from './resolve.js';
 import type { ElementNode, HtmlContent } from '../html/index.js';
 import { bridgeOf, classifyAttribute, isFormAssociated, shadowOptionsOf, type ShadowOptions } from '../binding/index.js';
-import { blocksOf } from './constructs.js';
+import { blocksOf, collectTemplateJs } from './constructs.js';
+import { storeImports } from './stores.js';
 import { codeOf, codeOfDocument, type ExtractedCode } from './oxc-code.js';
 import { readsMoving, spreadReadsMoving, valueReadsMember } from './attrs.js';
 import { apiForms } from './api-links.js';
@@ -205,8 +206,61 @@ export function isIntrinsicallyHydratable(comp: ResolvedComponent): boolean {
     code.di.some((d) => d.kind === 'inject') ||
     hasHookup(comp) ||
     passesFunctionIn(comp.source, comp.doc.host === undefined ? templateOf(comp) : [comp.doc.host], code.clientFunctions) ||
-    setsElementPropertyIn(comp.source, templateOf(comp))
+    setsElementPropertyIn(comp.source, templateOf(comp)) ||
+    viewReadsIn(comp.source, templateOf(comp), storeImports(comp))
   );
+}
+
+/**
+ * Whether an expression of the view reads one of `names` (finding 68). An imported name is a
+ * store in practice, which another component may write: a view that shows it has to be able to
+ * follow it, so it hydrates. A helper read the same way hydrates too, the cheap side of the doubt.
+ */
+export function viewReadsIn(source: string, roots: readonly HtmlContent[], names: readonly string[]): boolean {
+  if (names.length === 0) return false;
+  // Read means called, `count()`, or read through, `cart.items`: a source is read no other way,
+  // and a constant shown as it is, `@TITLE`, moves nothing.
+  const pattern = new RegExp(
+    `(?<![\\w$.])(?:${names.map((n) => n.replace(/\$/gu, '\\$')).join('|')})\\s*(?:\\(|\\??\\.)`,
+    'u',
+  );
+  let reads = false;
+  collectTemplateJs(roots, (_kind, at) => {
+    reads ||= pattern.test(source.slice(at.start, at.end));
+  });
+  return reads;
+}
+
+/**
+ * The names of the `@code` the view reads whose sources the emit cannot see (finding 84): a
+ * service from `inject`, an alias of a signal it holds (`const items = cart.items`), a `computed`
+ * over one. They are watched as an import is — `$subIf` on the name, and an expression that reads
+ * a member of one is followed through whatever it reads — so a view that shows a service's state
+ * repaints with it. Signals, props, tasks and functions have their own channel, or need none.
+ */
+export function viewLocals(code: ExtractedCode, source: string, roots: readonly HtmlContent[]): readonly string[] {
+  const own = new Set([
+    ...code.signals.flatMap((s) => (s.kind === 'signal' ? [s.name] : [])),
+    ...code.props.flatMap((p) => (p.rest === undefined ? [p.name] : [p.name, p.rest])),
+    ...code.tasks,
+    ...code.clientFunctions,
+    ...code.clientImports,
+    // A `let` the code reassigns, a `ref` among them: what it holds is not known when `$s` runs.
+    ...code.mutable,
+  ]);
+  const signals = new Set(code.signals.flatMap((s) => (s.kind === 'signal' ? [s.name] : [])));
+  // A `computed` over the file's own signals already repaints through them: only one that reads
+  // something else of the file, or an import, is a source the emit cannot see.
+  const outside = [...code.declared, ...code.clientImports].filter((name) => !signals.has(name));
+  const derived = new Set(
+    code.signals.flatMap((s) => (s.kind === 'computed' && !readsAny(s.init, outside) ? [s.name] : [])),
+  );
+  return code.declared.filter((name) => !own.has(name) && !derived.has(name) && viewReadsIn(source, roots, [name]));
+}
+
+/** Whether `text` mentions one of `names` as an identifier of its own. */
+function readsAny(text: string, names: readonly string[]): boolean {
+  return names.some((name) => new RegExp(`(?<![\\w$.])${name.replace(/\$/gu, '\\$')}(?![\\w$])`, 'u').test(text));
 }
 
 /**

@@ -565,13 +565,15 @@ describe('BUG-42 — a view that reads through an imported form (§4.3)', () => 
     expect(client).toContain('subscribe as $sub');
   });
 
-  it('leaves a bare imported name to `$subIf`, and a member of a local alone', () => {
+  it('leaves a bare imported name to `$subIf`, and follows a member of a local (finding 84)', () => {
     const { client } = emit(
       '<p>@(count())</p><p>@(local.x)</p>',
       "  import { count } from './store.js';\n  const local = { x: 1 };",
     );
     expect(client).toContain('$d.push($subIf(count, $u));');
-    expect(client).not.toContain('$sub(() =>');
+    expect(client).not.toContain('$sub(() => ((count()))');
+    // A local may hold a service's signals, which the emit cannot see: what reads through it is followed.
+    expect(client).toContain("$d.push($sub(() => (String((local.x) ?? '')), $u));");
   });
 
   // SDD-80 §8.2.34: «Comprobando…» never showed on leaving the field — nothing but the value of

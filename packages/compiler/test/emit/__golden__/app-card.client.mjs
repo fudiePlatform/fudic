@@ -194,7 +194,7 @@ customElements.define("app-card", class extends FudicElement {
         if ($i !== null) { $i.c(); $i.m(); $i.s(); $k1.push($i); }
       };
       const $s = () => {
-        $n3 && $d.push($dom.event($n3, "press", toggle));
+        $n3 && $d.push($dom.event($n3, "press", ($event) => toggle($event.detail)));
         $d.push($sub(expanded, $u));
         if ($written(expanded)) $u();
       };

@@ -1114,6 +1114,12 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que leer un signal importado de un módulo marque al componente como
   hidratable, y que una escritura en el store despierte a los componentes que lo leen, como hace
   el bus con sus receptores.
+- **Resuelto el 2026-11-30.** Un componente cuya vista lee un store importado se hidrata, y al
+  levantarse cualquier componente que importa ese módulo (el que escribe, también a través de una
+  función como `add`) se levantan antes los que lo leen, con el mismo mapa que el bus. El
+  compilador lee el módulo: una función, una constante literal o un objeto de literales no tienen
+  estado, y un componente que solo muestra eso sigue sin hidratarse. El runtime de `core` ya
+  levantaba los receptores del subárbol (nº 109): no hizo falta tocarlo.
 
 ## 69. En `fudic dev`, un componente creado en el navegador no adopta su propio `<style>`
 
@@ -1398,6 +1404,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que la plantilla siga a los signals que lee a través de un servicio, por
   ejemplo envolviendo `$a` en un `effect` que registre lo que lee, o suscribiéndose a los signals
   de la instancia inyectada. Un servicio con estado reactivo es el motivo habitual para tener uno.
+- **Resuelto el 2026-11-30.** La plantilla sigue a lo que lee a través de un nombre del `@code`
+  cuyo origen el compilador no ve: el servicio (`@cart.items()`), un alias de uno de sus signals
+  (`const items = cart.items`) y un `computed` sobre él, también en las condiciones de `@if` y las
+  listas de `@foreach`. Un `computed` sobre los signals del propio fichero sigue sin suscribirse
+  aparte.
 
 ## 85. `FUD0680` no sale en el editor, y en la terminal señala otro sitio
 
