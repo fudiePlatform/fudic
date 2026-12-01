@@ -573,6 +573,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   única aparición de `isr` en los paquetes.
 - **Qué debería hacer.** Ofrecer `ssg`, `ssr` y `sw`. Mejor aún, que no proponga ninguno por
   defecto, porque sin modo se deduce.
+- **Resuelto el 2026-12-01.** El snippet `load` ya no propone modo (`load` y un campo): sin modo se deduce, y la completion tras `load ` ofrece `ssg`, `ssr` y `sw`.
 
 ## 34. Quitar la orden «Fudic: Toggle Comment» de la extensión
 
@@ -590,6 +591,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
     `test/commands/commands.test.ts`, `test/commands/_deps.ts`, `test/extension.test.ts`,
     `test/manifest.test.ts`, `test/vscode-shape.test.ts` y `test/acceptance/criteria.test.ts`.
   - Comprobar que `language-configuration.json` sigue dando a `Ctrl+/` el comentario de VS Code.
+- **Resuelto el 2026-12-01.** La orden, su atajo `Ctrl+/` y su código ya no están en la extensión, ni la petición `fudic/commentSyntax` que solo existía para ella en el language server. `Ctrl+/` vuelve a ser el comentario de VS Code. Falta probarlo en VS Code con la extensión reinstalada.
 
 ## 35. Los diez tests end-to-end de `/ciclo` fallan
 
@@ -1724,6 +1726,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **De paso.** Sin `'nonce-{nonce}'`, el build da un solo `FUD1545` (el del `<script>` del
   `<head>`) y el editor dos (también el del registro del service worker). La Documentación dice que
   nombra lo que dejaría de cargar «como el runtime»; el mensaje no nombra el runtime.
+- **Resuelto en language-server el 2026-12-01.** Sobre un valor, la bombilla de `FUD1547` empieza por «Remove 'unsafe-eval'» (o el valor que sea); sobre una directiva que falta no hay nada que quitar. Queda el «de paso» (un `FUD1545` en el build y dos en el editor, y el mensaje que no nombra el runtime).
 
 ## 99. `FUD1555` no ofrece explicarse ni arreglarse
 
@@ -1739,6 +1742,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **De paso.** `signal(trustedHtml(""))` en un componente da `FUD1140` («`trustedHtml(…)` does not
   port»), mientras `const message = trustedHtml("…")` compila. El tutorial usa la constante y un
   signal booleano.
+- **Resuelto en language-server el 2026-12-01.** La bombilla de un `FUD1555` en un `.fud` empieza por «Use textContent» (sobre una asignación a `innerHTML`) y trae «Explain FUD1555»; ahora todo código que se ve en un `.fud` ofrece «Explain», también los del pase tipado, Baseline y Trusted Types. Queda en compiler el `FUD1140` de `signal(trustedHtml(""))`.
 
 ## 100. Un `baseline` mal escrito trae además un `FUD0726` falso
 

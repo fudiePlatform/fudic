@@ -21,7 +21,6 @@ import {
 } from '@volar/language-server/node.js';
 import type { LanguageServicePlugin } from '@volar/language-service';
 import type { SpecFs } from '@fudic/spec';
-import { commentSyntaxOf } from '@fudic/compiler';
 import { CONFIG_FILE, CSP_NEEDS_FILE } from '@fudic/config';
 import { create as createTypeScriptServices } from 'volar-service-typescript';
 import { silenceLibraryFiles } from './services/read-only.js';
@@ -54,8 +53,6 @@ import { ProjectConfigs } from './project-config.js';
 import {
   AUTO_CLOSE_TAG_REQUEST,
   autoCloseTagPayload,
-  COMMENT_SYNTAX_REQUEST,
-  commentSyntaxPayload,
   COMPONENT_REGISTRY_REQUEST,
   componentRegistryPayload,
   VIRTUAL_FILES_REQUEST,
@@ -459,18 +456,6 @@ export function createFudicServer(
     ({ uri, offset }: { uri: string; offset: number }) => {
       const document = documentOf(uri);
       return document === undefined ? '' : autoCloseTagPayload(document, offset);
-    },
-  );
-
-  connection.onRequest(
-    COMMENT_SYNTAX_REQUEST,
-    ({ uri, offset }: { uri: string; offset: number }) => {
-      const document = documentOf(uri);
-      // A file the server cannot see is markup as far as this is concerned: it is what an
-      // empty `.fud` is, and answering nothing would leave the editor with no way to comment.
-      return document === undefined
-        ? commentSyntaxOf('markup')
-        : commentSyntaxPayload(document, offset);
     },
   );
 

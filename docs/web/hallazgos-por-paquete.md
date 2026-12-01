@@ -34,11 +34,11 @@ aparece.
 | @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
 | @fudic/cli | 36 | 1 |  | 35 |
 | @fudic/mcp | 4 |  |  | 4 |
-| @fudic/language-server | 3 |  |  | 3 |
-| @fudic/vscode | 1 |  |  | 1 |
+| @fudic/language-server | 3 | 1 | 2 | 0 |
+| @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 3 |  | 9 |
-| **Total** | **153** | **50** |  | **103** |
+| **Total** | **153** | **52** | **2** | **99** |
 
 ## Cómo se arreglan
 
@@ -313,15 +313,15 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 33 | El snippet `load` ofrece `isr` |
-| 98 | `FUD1547` no ofrece quitar lo que debilita la política; `FUD1545` sale una vez en el build y dos en el editor |
-| 99 | `FUD1555` no ofrece «Explain» ni «Use textContent» (→ `compiler`: `FUD1140` con `signal(trustedHtml(""))`) |
+| ✅ 33 | El snippet `load` ofrece `isr` |
+| ◐ 98 | `FUD1547` no ofrece quitar lo que debilita la política (→ build: `FUD1545` sale una vez en el build y dos en el editor) |
+| ◐ 99 | `FUD1555` no ofrece «Explain» ni «Use textContent» (→ `compiler`: `FUD1140` con `signal(trustedHtml(""))`) |
 
 ### @fudic/vscode (1)
 
 | Nº | Hallazgo |
 |---|---|
-| 34 | Quitar «Toggle Comment» |
+| ✅ 34 | Quitar «Toggle Comment» |
 
 ### examples/basic (3)
 

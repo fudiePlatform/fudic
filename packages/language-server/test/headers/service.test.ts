@@ -123,6 +123,19 @@ describe('what the reader says, while it is written (criterion 33)', () => {
     expect(await page(`Content-Security-Policy:\n  script-src 'nonce-{nonce}' 'strict-dynamic'\n${rest}`)).toEqual(['FUD1547 Content-Security-Policy']);
   });
 
+  it('the bulb of a FUD1547 on a source removes it, first and before the comments; a missing directive has none', async () => {
+    const rest = "  object-src 'none'\n  base-uri 'none'\n  frame-ancestors 'none'\n";
+    const doc = docOf('page.headers', `Content-Security-Policy:\n  script-src 'self' 'unsafe-eval' 'nonce-{nonce}'\n${rest}`);
+    const [found] = (await serviceOver().provideDiagnostics!(doc, TOKEN)) as Diagnostic[];
+    expect(found!.code).toBe('FUD1547');
+    const actions = await bulbs(serviceOver(), doc, found!.range);
+    expect(actions[0]!.title).toBe("Remove 'unsafe-eval'");
+    expect(applied(doc, actions[0]!)).toContain("  script-src 'self' 'nonce-{nonce}'\n");
+    const missing = docOf('page.headers', `Content-Security-Policy:\n  script-src 'nonce-{nonce}'\n  object-src 'none'\n  base-uri 'none'\n`);
+    const [whole] = (await serviceOver().provideDiagnostics!(missing, TOKEN)) as Diagnostic[];
+    expect((await bulbs(serviceOver(), missing, whole!.range)).map((a) => a.title).filter((t) => t.startsWith('Remove'))).toEqual([]);
+  });
+
   it('a referrer policy that leaves back empty is FUD1549, and this project raises it (criterion 16)', async () => {
     const doc = docOf('page.headers', 'Referrer-Policy: no-referrer\n');
     const found = (await serviceOver().provideDiagnostics!(doc, TOKEN)) as Diagnostic[];

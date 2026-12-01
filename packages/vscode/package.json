@@ -148,10 +148,6 @@
         "title": "Fudic: Format Document"
       },
       {
-        "command": "fudic.toggleComment",
-        "title": "Fudic: Toggle Comment"
-      },
-      {
         "command": "fudic.openWorkbench",
         "title": "Fudic: Open Workbench",
         "icon": "$(open-preview)"
@@ -182,12 +178,6 @@
       }
     ],
     "keybindings": [
-      {
-        "command": "fudic.toggleComment",
-        "key": "ctrl+/",
-        "mac": "cmd+/",
-        "when": "editorTextFocus && !editorReadonly && editorLangId == fudic"
-      },
       {
         "command": "fudic.openWorkbench",
         "key": "ctrl+k v",

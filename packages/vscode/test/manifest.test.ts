@@ -167,13 +167,12 @@ describe('settings', () => {
 });
 
 describe('commands', () => {
-  it('contributes the twelve commands with their titles', () => {
+  it('contributes the eleven commands with their titles', () => {
     expect(at(manifest, 'contributes', 'commands')).toEqual([
       { command: 'fudic.restartServer', title: 'Fudic: Restart Language Server' },
       { command: 'fudic.showVirtualFiles', title: 'Fudic: Show Virtual Files' },
       { command: 'fudic.showRegistry', title: 'Fudic: Show Component Registry' },
       { command: 'fudic.formatDocument', title: 'Fudic: Format Document' },
-      { command: 'fudic.toggleComment', title: 'Fudic: Toggle Comment' },
       { command: 'fudic.openWorkbench', title: 'Fudic: Open Workbench', icon: '$(open-preview)' },
       // The .fudapi ones (SDD-75 criterion 17).
       { command: 'fudic.api.showTypes', title: 'Fudic: Show API Types' },
@@ -185,17 +184,10 @@ describe('commands', () => {
     ]);
   });
 
-  it('takes Ctrl+/ over, and only inside a .fud (BUG-22 §5)', () => {
-    // Scoped by `editorLangId`, so every other file in the window keeps the editor's own
-    // toggle. Without the `when` this would be a global keybinding shipped by a language
-    // extension, which is the rudest thing an extension can do.
+  it('binds only the workbench, scoped to its files: Ctrl+/ is the toggle of the editor', () => {
+    // Commenting is VS Code's, with the delimiters of language-configuration.json: no command
+    // of the extension takes Ctrl+/ over.
     expect(at(manifest, 'contributes', 'keybindings')).toEqual([
-      {
-        command: 'fudic.toggleComment',
-        key: 'ctrl+/',
-        mac: 'cmd+/',
-        when: 'editorTextFocus && !editorReadonly && editorLangId == fudic',
-      },
       {
         command: 'fudic.openWorkbench',
         key: 'ctrl+k v',

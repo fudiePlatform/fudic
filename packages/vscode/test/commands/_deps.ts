@@ -9,7 +9,6 @@
 import type { CommandDeps } from '../../src/commands/index.js';
 import type { FudicSession } from '../../src/activate.js';
 import type { FudicSettings } from '../../src/settings.js';
-import type { CommentSelection, LineReplacement } from '../../src/ports.js';
 import { IDLE } from '../../src/workbench.js';
 
 export interface CommandRecording {
@@ -19,8 +18,6 @@ export interface CommandRecording {
   readonly requests: { method: string; params: unknown }[];
   readonly formatted: number[];
   readonly restarts: number[];
-  /** Every line replacement the comment toggle asked for. */
-  readonly replacements: LineReplacement[];
   /** Every file the workbench was asked to open (SDD-32). */
   readonly workbenchOpens: string[];
   /** What went well, said (SDD-75). */
@@ -48,8 +45,6 @@ export const commandFixture = (options: {
   rejects?: readonly string[];
   /** Whether `restart()` reports the server as up afterwards. */
   restartSucceeds?: boolean;
-  /** What the editor says is selected. Absent means the focus is not on a `.fud`. */
-  selection?: CommentSelection;
   /** The active `.fud` or `.fudspec`, as the workbench command reads it. */
   workbenchFile?: string;
 }): CommandFixture => {
@@ -63,7 +58,6 @@ export const commandFixture = (options: {
   const requests: { method: string; params: unknown }[] = [];
   const formatted: number[] = [];
   const restarts: number[] = [];
-  const replacements: LineReplacement[] = [];
   const workbenchOpens: string[] = [];
   const infos: string[] = [];
   const updated: { name: string; text: string }[] = [];
@@ -129,13 +123,7 @@ export const commandFixture = (options: {
         closeAll: () => undefined,
       },
       logger: { info: (message) => log.push(message) },
-      selection: {
-        current: () => options.selection,
-        replaceLines: async (replacement) => {
-          replacements.push(replacement);
-        },
-      },
     },
-    recording: { warnings, log, opened, requests, formatted, restarts, replacements, workbenchOpens, infos, updated, files },
+    recording: { warnings, log, opened, requests, formatted, restarts, workbenchOpens, infos, updated, files },
   };
 };

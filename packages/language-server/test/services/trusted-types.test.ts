@@ -5,7 +5,7 @@
  * error is a fudic error that silences TypeScript.
  */
 
-import type { LanguageServiceContext, LanguageServicePlugin } from '@volar/language-service';
+import type { CodeAction, LanguageServiceContext, LanguageServicePlugin } from '@volar/language-service';
 import { clientFileName } from '@fudic/language-core';
 import { describe, expect, it } from 'vitest';
 import type { Diagnostic } from 'vscode-languageserver-protocol';
@@ -34,8 +34,8 @@ const SOURCE = `@code {
 
 const APP = '{"id":"p"}';
 
-/** The `FUD1555` the editor publishes over `SOURCE`, as the text under each. */
-async function published(files: Readonly<Record<string, string>>, typescript = true): Promise<string[]> {
+/** The service over `SOURCE` with `files` around it, and its document. */
+function serviceOver(files: Readonly<Record<string, string>>, typescript = true) {
   const fs = memoryFs({ ...files, [PATH]: SOURCE });
   const index = new WorkspaceIndex(fs);
   index.scan('/p');
@@ -46,7 +46,20 @@ async function published(files: Readonly<Record<string, string>>, typescript = t
   const service = createFudicService({ index, stats: new RequestStats(), typescript: true, configs: new ProjectConfigs(fs) }).create(
     fakeServiceContext({ [uri]: cached }, () => undefined, provided),
   );
-  const document = TextDocument.create(uri, 'fud', 1, SOURCE);
+  return { service, document: TextDocument.create(uri, 'fud', 1, SOURCE) };
+}
+
+/** The bulbs over the first `text` of `SOURCE`. */
+async function bulbsAt(files: Readonly<Record<string, string>>, text: string): Promise<CodeAction[]> {
+  const { service, document } = serviceOver(files);
+  const start = SOURCE.indexOf(text);
+  const range = { start: document.positionAt(start), end: document.positionAt(start + text.length) };
+  return ((await service.provideCodeActions?.(document, range, { diagnostics: [] }, TOKEN)) ?? []) as CodeAction[];
+}
+
+/** The `FUD1555` the editor publishes over `SOURCE`, as the text under each. */
+async function published(files: Readonly<Record<string, string>>, typescript = true): Promise<string[]> {
+  const { service, document } = serviceOver(files, typescript);
   const found = ((await service.provideDiagnostics?.(document, TOKEN)) ?? []) as Diagnostic[];
   return found.filter((d) => d.code === 'FUD1555').map((d) => SOURCE.slice(document.offsetAt(d.range.start), document.offsetAt(d.range.end)));
 }
@@ -60,6 +73,16 @@ describe('FUD1555 in the editor (criterion 31)', () => {
     expect(await published({ '/p/fudic.json': APP, '/p/page.headers': "Content-Security-Policy: default-src 'self'\n" })).toEqual([]);
     expect(await published({ '/p/fudic.json': '{"kind":"lib","prefix":"app"}' })).toEqual([]);
     expect(await published({})).toEqual([]);
+  });
+
+  it('its bulb: «Use textContent» first, then «Explain FUD1555», then the comments', { timeout: 60_000 }, async () => {
+    const actions = await bulbsAt({ '/p/fudic.json': APP }, 'el.innerHTML = text');
+    const titles = actions.map((a) => a.title);
+    expect(titles.slice(0, 2)).toEqual(['Use textContent', 'Explain FUD1555']);
+    expect(titles).toContain('Silence FUD1555 on this line');
+    const edit = actions[0]!.edit!.changes![URI.file(PATH).toString()]![0]!;
+    const document = TextDocument.create('x', 'fud', 1, SOURCE);
+    expect(TextDocument.applyEdits(document, [edit])).toContain('el.textContent = text;');
   });
 
   it('with no program, nothing is judged', async () => {

@@ -24,7 +24,6 @@ import { handlePanelRequest, panelHtml, startingHtml, themeOf } from './workbenc
 import {
   bundledServerPath,
   caretAtOf,
-  commentSelectionOf,
   folderPaths,
   fudapiUriOf,
   fudUriOf,
@@ -34,7 +33,6 @@ import {
   marginIcon,
   marginLines,
   problemLines,
-  replaceLines,
   typedTextOf,
   viewsOf,
   vscodeTsdkPath,
@@ -395,16 +393,6 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       },
       logger: { info: (message) => output.appendLine(message) },
       workbenches,
-      selection: {
-        current: () => commentSelectionOf(vscode.window.activeTextEditor),
-        replaceLines: (replacement) =>
-          replaceLines(
-            vscode.window.activeTextEditor,
-            replacement,
-            (startLine, startChar, endLine, endChar) =>
-              new vscode.Range(startLine, startChar, endLine, endChar),
-          ),
-      },
     },
   );
   // A saved `.fudapi`: its open module views show what it generates now (SDD-75 §4.3).
