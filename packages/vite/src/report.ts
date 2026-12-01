@@ -101,7 +101,7 @@ export class BuildReporter {
   rememberCheck(report: CheckReport): void {
     if (!this.#remember) return;
     for (const problem of report.problems) {
-      this.#said.add(keyOf(problem.file, problem.span.start, problem.span.end, problem.code));
+      this.#said.add(keyOf(problem.file, problem.span.start, problem.span.end, problem.code, problem.message));
       if (problem.severity !== 'error') continue;
       const file = toPosix(problem.file);
       this.#spoken.set(file, [...(this.#spoken.get(file) ?? []), problem.span]);
@@ -118,7 +118,7 @@ export class BuildReporter {
     for (const located of this.#governed(diagnostics.map((diagnostic) => locate(diagnostic, module)))) {
       if (located.file !== undefined && located.span !== undefined) {
         const file = resolve(this.#root, located.file);
-        const key = keyOf(file, located.span.start, located.span.end, located.code);
+        const key = keyOf(file, located.span.start, located.span.end, located.code, located.message);
         if (this.#said.has(key)) continue;
         // One fact, one voice: the check spoke first, at this very place — an error the
         // expansion's code repeats, `FUD0170` over a snippet's substituted argument.
@@ -243,8 +243,13 @@ function wireOf(diagnostic: FudDiagnostic, root: string): WireDiagnostic {
   };
 }
 
-function keyOf(file: string, start: number, end: number, code: string): string {
-  return `${toPosix(file)}|${start}|${end}|${code}`;
+/**
+ * What makes a diagnostic the same one: its place, its code and its message. The message too,
+ * because one code can say several things at one place — a `FUD1545` per piece the directive
+ * blocks, all on the directive's name — and each is a fact of its own.
+ */
+function keyOf(file: string, start: number, end: number, code: string, message: string): string {
+  return `${toPosix(file)}|${start}|${end}|${code}|${message}`;
 }
 
 function locate(diagnostic: FudDiagnostic, module: string | undefined): FudDiagnostic {

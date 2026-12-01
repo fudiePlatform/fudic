@@ -1731,6 +1731,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `<head>`) y el editor dos (también el del registro del service worker). La Documentación dice que
   nombra lo que dejaría de cargar «como el runtime»; el mensaje no nombra el runtime.
 - **Resuelto en language-server el 2026-12-01.** Sobre un valor, la bombilla de `FUD1547` empieza por «Remove 'unsafe-eval'» (o el valor que sea); sobre una directiva que falta no hay nada que quitar. Queda el «de paso» (un `FUD1545` en el build y dos en el editor, y el mensaje que no nombra el runtime).
+- **Resuelto el 2026-12-01.** El «de paso» estaba en el build: calculaba un `FUD1545` por pieza, pero el reporter los daba por repetidos al caer todos sobre la misma directiva. Ahora los dice todos, como el editor, y uno de ellos nombra el runtime («script-src blocks the runtime and its preloads»).
 
 ## 99. `FUD1555` no ofrece explicarse ni arreglarse
 

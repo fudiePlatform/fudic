@@ -151,6 +151,20 @@ describe('BuildReporter — every diagnostic of a batch, positioned, once', () =
     expect(log!.message).toContain('src/a.fud:3:1 - error FUD0051');
   });
 
+  it('one code that says two things at one place says both: a FUD1545 per piece, on one directive', () => {
+    const ctx = context();
+    const reporter = new BuildReporter(root, { remember: true });
+    const polyfill = at(8, 12, { severity: 'warning', message: 'script-src blocks the style polyfill' });
+    const runtime = at(8, 12, { severity: 'warning', message: 'script-src blocks the runtime and its preloads' });
+    reporter.report(ctx, [polyfill, runtime], file);
+    // And the same one again is still said once.
+    reporter.report(ctx, [polyfill], file);
+    expect(ctx.warnings.map((w) => w.message.split('\n')[0])).toEqual([
+      'src/a.fud:2:3 - warning FUD0051: script-src blocks the style polyfill',
+      'src/a.fud:2:3 - warning FUD0051: script-src blocks the runtime and its preloads',
+    ]);
+  });
+
   it('a diagnostic that names its own file is reported there, not in the module', () => {
     const other = join(root, 'src', 'b.fud');
     writeFileSync(other, '<p>\n</p>\n');
