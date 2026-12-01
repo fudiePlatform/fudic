@@ -1748,6 +1748,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   port»), mientras `const message = trustedHtml("…")` compila. El tutorial usa la constante y un
   signal booleano.
 - **Resuelto en language-server el 2026-12-01.** La bombilla de un `FUD1555` en un `.fud` empieza por «Use textContent» (sobre una asignación a `innerHTML`) y trae «Explain FUD1555»; ahora todo código que se ve en un `.fud` ofrece «Explain», también los del pase tipado, Baseline y Trusted Types. Queda en compiler el `FUD1140` de `signal(trustedHtml(""))`.
+- **Resuelto en compiler el 2026-12-01.** `signal(trustedHtml("…"))` y `signal(trustedUrl(…))` compilan, como la constante: la marca porta y lo que marca se juzga.
 
 ## 100. Un `baseline` mal escrito trae además un `FUD0726` falso
 

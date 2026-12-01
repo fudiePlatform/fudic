@@ -34,11 +34,11 @@ aparece.
 | @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
 | @fudic/cli | 36 | 1 |  | 35 |
 | @fudic/mcp | 4 |  |  | 4 |
-| @fudic/language-server | 3 | 2 | 1 | 0 |
+| @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 3 |  | 9 |
-| **Total** | **153** | **57** | **1** | **95** |
+| **Total** | **153** | **58** |  | **95** |
 
 ## Cómo se arreglan
 
@@ -315,7 +315,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 |---|---|
 | ✅ 33 | El snippet `load` ofrece `isr` |
 | ✅ 98 | `FUD1547` no ofrece quitar lo que debilita la política; `FUD1545` sale una vez en el build y dos en el editor |
-| ◐ 99 | `FUD1555` no ofrece «Explain» ni «Use textContent» (→ `compiler`: `FUD1140` con `signal(trustedHtml(""))`) |
+| ✅ 99 | `FUD1555` no ofrece «Explain» ni «Use textContent» (→ `compiler`: `FUD1140` con `signal(trustedHtml(""))`) |
 
 ### @fudic/vscode (1)
 

@@ -54,6 +54,9 @@ const CATALOGUE: ReadonlySet<string> = new Set([
   'list',
 ]);
 
+/** The marks of the catalogue: a value the author vouches for, which ports as what it wraps. */
+const MARKS: ReadonlySet<string> = new Set(['trustedUrl', 'trustedHtml']);
+
 /** Where fudic's own packages live, and the prefix of a `.fudapi`'s types. */
 const FUDIC_PACKAGE = '@fudic/';
 const FUDAPI = 'fudic:';
@@ -403,6 +406,11 @@ class ServerCut {
       if (arg.type === 'CallExpression' && catalogueCall(unit.view, arg) === 'now' && children(arg, 'arguments').length === 0) {
         // A store is evaluated once per process on the server: its clock would stop (§3.12).
         if (unit.file !== undefined) this.#report(unit, FUD0912({ span: this.#span(unit, arg) }), use);
+        continue;
+      }
+      // `signal(trustedHtml(""))`: the mark ports, as it does in a `const`; what it marks is judged.
+      if (arg.type === 'CallExpression' && MARKS.has(catalogueCall(unit.view, arg) ?? '')) {
+        this.#arguments(unit, children(arg, 'arguments'), use);
         continue;
       }
       if (!isDataLiteral(arg)) values.push(arg);
