@@ -66,8 +66,12 @@ const ERRORS = 'examples/vista-errores';
 /** The broken/fixed pairs of SDD-62 §4.2: each one a project of its own, which `@fudic/cli` checks. */
 const PAIRS = 'packages/diagnostics/fixtures';
 
-/** The codes of the view: SDD-51's range with the template's `$` (FUD0461), and SDD-61's. */
-const VIEW = /^FUD09[01]\d$|^FUD0461$|^FUD11[45]\d$/u;
+/**
+ * The codes of the view: SDD-51's range with the template's `$` (FUD0461), and SDD-61's. Not
+ * FUD1154–FUD1157: those are TypeScript's errors of the projection in fudic's words (a missing
+ * prop, a slot, a signal, an element), which this net never counted as TypeScript either.
+ */
+const VIEW = /^FUD09[01]\d$|^FUD0461$|^FUD114\d$|^FUD115[0-3]$/u;
 
 /** The view's codes in `report`, as `file: CODE text`, the file from `root`. */
 function viewProblems(report: CheckReport, root: string): readonly string[] {

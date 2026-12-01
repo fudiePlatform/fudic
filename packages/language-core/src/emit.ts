@@ -200,6 +200,10 @@ function ownBatch(source: string, doc: StructuredDocument): EmitJs {
   // names those are needs an AST for each fragment, headers and conditions included. Only the
   // bodies, so a file with no declaration registers exactly what it registered before.
   for (const snippet of doc.snippets) {
+    // And its signature: the names and the order a call by name is projected onto.
+    if (snippet.signature.end > snippet.signature.start) {
+      fragments.set(spanKey(snippet.signature), batch.add('params', snippet.signature));
+    }
     collectTemplateJs(snippet.children, (kind, at) => {
       const key = spanKey(at);
       if (at.end > at.start && !fragments.has(key)) fragments.set(key, batch.add(kind, at));

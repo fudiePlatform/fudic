@@ -18,8 +18,8 @@ aparece.
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
 | @fudic/compiler | 25 | 23 |  | 2 |
-| @fudic/language-core: proyección y tipos | 4 | 1 |  | 3 |
-| @fudic/typecheck | 1 |  |  | 1 |
+| @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
+| @fudic/typecheck | 1 | 1 |  | 0 |
 | @fudic/vite | 21 | 2 |  | 19 |
 | @fudic/config | 5 |  |  | 5 |
 | @fudic/server | 4 | 1 |  | 3 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 3 |  | 9 |
-| **Total** | **153** | **52** | **2** | **99** |
+| **Total** | **153** | **56** | **2** | **95** |
 
 ## Cómo se arreglan
 
@@ -125,15 +125,15 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | Nº | Hallazgo |
 |---|---|
 | ✅ 10 | Tipar el handler de un `@evento` (pieza 2) |
-| 56 | Los argumentos con nombre de un snippet acaban en el parámetro equivocado |
-| 58 | Errores con los tipos internos `$Missing`, `$Slots` y `$Scalar` |
-| 64 | Leer un `ref` en la plantilla da un error que manda al `.fudapi` |
+| ✅ 56 | Los argumentos con nombre de un snippet acaban en el parámetro equivocado |
+| ✅ 58 | Errores con los tipos internos `$Missing`, `$Slots` y `$Scalar` |
+| ✅ 64 | Leer un `ref` en la plantilla da un error que manda al `.fudapi` |
 
 ### @fudic/typecheck (1)
 
 | Nº | Hallazgo |
 |---|---|
-| 57 | FUD1152 con `<` sobre un `const` cuyo tipo es un literal |
+| ✅ 57 | FUD1152 con `<` sobre un `const` cuyo tipo es un literal |
 
 ### @fudic/vite (21)
 

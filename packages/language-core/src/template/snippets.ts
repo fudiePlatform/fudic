@@ -17,7 +17,7 @@
  * as everything else, which is what gives a tag inside a snippet its contract.
  */
 
-import { freeReferences, type RenderCallNode, type SnippetDeclNode, type StructuredDocument } from '@fudic/compiler';
+import { freeReferences, type OxcNode, type RenderCallNode, type SnippetDeclNode, type StructuredDocument } from '@fudic/compiler';
 import { DIAGNOSTIC_ONLY_CAPS, USER_UNCOLOURED_CAPS } from '../caps.js';
 import type { TemplateContext } from './context.js';
 
@@ -61,6 +61,58 @@ function emitSnippet(ctx: TemplateContext, snippet: SnippetDeclNode): void {
   // slot of a component this file cannot see. The build checks it after the expansion.
   ctx.emitUnhosted(snippet.children);
   w.scaffold('}\n');
+  emitNamedForms(ctx, snippet);
+}
+
+/** One parameter of a signature, as a call by name sees it. */
+interface NamedParam {
+  /** `''` for a destructuring pattern, which no argument can name. */
+  readonly name: string;
+  /** Neither `?` nor a default: a call has to give it. */
+  readonly required: boolean;
+}
+
+/** The parameters of a signature, from the AST the file's batch registered for it. */
+function paramsOf(ctx: TemplateContext, snippet: SnippetDeclNode): readonly NamedParam[] | undefined {
+  // `()` registers nothing: there is no list to parse, and it declares no parameter.
+  if (snippet.signature.end <= snippet.signature.start) return [];
+  const root = ctx.ast?.(snippet.signature);
+  const params = root === undefined || Array.isArray(root) ? undefined : (root as OxcNode)['params'];
+  if (!Array.isArray(params)) return undefined;
+  return (params as readonly OxcNode[]).map((param) => {
+    const defaulted = param.type === 'AssignmentPattern';
+    const bound = defaulted ? (param['left'] as OxcNode) : param;
+    const name = bound.type === 'Identifier' ? String(bound['name']) : '';
+    return { name, required: !defaulted && bound['optional'] !== true };
+  });
+}
+
+/**
+ * The forms a call with named arguments is projected onto: `card.$2(a, b, { count, href })`
+ * for a call that gives two arguments by position and the rest by name. TypeScript has no
+ * named arguments, so each count of positionals gets its own function, whose last parameter is
+ * an object with the parameters left: required where the signature requires them, each typed
+ * as the signature types it. A call by name then lands every argument on its own parameter, as
+ * the expansion binds it, and a skipped one takes its default.
+ *
+ * A property of the snippet's own function, so the name in the call is still the snippet's:
+ * hover and go-to-definition answer for it as for a call by position. The object takes any
+ * other key too: a name the snippet does not declare is `FUD0830`'s to say, once.
+ */
+function emitNamedForms(ctx: TemplateContext, snippet: SnippetDeclNode): void {
+  const params = paramsOf(ctx, snippet);
+  if (params === undefined) return;
+  const type = (i: number): string => `Parameters<typeof ${snippet.name}>[${i}]`;
+  for (let k = 0; k <= params.length; k++) {
+    const positional = params.slice(0, k).map((_, i) => `$${i}: ${type(i)}, `).join('');
+    const named = params
+      .map((param, i) => ({ param, i }))
+      .slice(k)
+      .filter(({ param }) => param.name !== '')
+      .map(({ param, i }) => `${param.name}${param.required ? '' : '?'}: ${type(i)}; `)
+      .join('');
+    ctx.w.scaffold(`${snippet.name}.$${k} = (${positional}$named: { ${named}[key: string]: unknown }): void => {};\n`);
+  }
 }
 
 /**
@@ -102,9 +154,8 @@ function freeNamesOf(ctx: TemplateContext, snippet: SnippetDeclNode): readonly s
  *
  * The namespace and the name are mapped onto the pieces of `$Sn0.card`, so hovering either
  * half answers and go-to-definition on the name opens the declaration in the file that wrote
- * it. A named argument is projected as its VALUE: TypeScript has no named arguments, the name
- * is checked by `FUD0830` where it belongs, and what the author wants from the editor here is
- * the type of the expression they are writing.
+ * it. A call with named arguments goes to the form of the declaration that takes as many by
+ * position, and the names in an object (`emitNamedForms`), so each lands on its parameter.
  */
 export function emitRenderCall(ctx: TemplateContext, call: RenderCallNode): void {
   const w = ctx.w;
@@ -115,10 +166,25 @@ export function emitRenderCall(ctx: TemplateContext, call: RenderCallNode): void
   }
   // The name's colour is the server's: through `$Sn0.` TypeScript would call it a property.
   w.projected(ctx.source.slice(call.nameSpan.start, call.nameSpan.end), call.nameSpan, USER_UNCOLOURED_CAPS);
+  const positional = call.args.filter((arg) => arg.type === 'positional-arg');
+  const named = call.args.filter((arg) => arg.type === 'named-arg');
+  // By name: the form of the declaration that takes this many positionals and an object.
+  if (named.length > 0) w.scaffold(`.$${positional.length}`);
   w.scaffold('(');
-  call.args.forEach((arg, i) => {
+  positional.forEach((arg, i) => {
     if (i > 0) w.scaffold(', ');
     w.copy(arg.value);
   });
+  if (named.length > 0) {
+    w.scaffold(positional.length > 0 ? ', { ' : '{ ');
+    named.forEach((arg, i) => {
+      if (i > 0) w.scaffold(', ');
+      // The author's name: a value of the wrong type is reported on it.
+      w.copy(arg.nameSpan);
+      w.scaffold(': ');
+      w.copy(arg.value);
+    });
+    w.scaffold(' }');
+  }
   w.scaffold(');\n');
 }

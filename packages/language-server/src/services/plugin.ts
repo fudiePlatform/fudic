@@ -67,7 +67,7 @@ import { emmetCompletions } from './emmet.js';
 import { formattedText } from './formatting.js';
 import { apiHrefCompletions, hrefCompletions, relCompletions, type ApiFiles } from './href.js';
 import { codeActions, explainAction } from './actions.js';
-import { trustedTypesActions } from './trusted-types-actions.js';
+import { signalActions, trustedTypesActions } from './typed-actions.js';
 import { baselineFeatureActions, supportsFixes } from './baseline-actions.js';
 import {
   codeCompletionList,
@@ -958,6 +958,7 @@ export function createFudicService(deps: FudicServiceContext): LanguageServicePl
               const explains = [...new Set(here.map((d) => d.code))].map(explainAction).filter((action) => !explained.has(action.title));
               return [
                 ...trustedTypesActions(cached.source, document, here, rangeOf),
+                ...signalActions(cached.source, document, here, rangeOf),
                 ...repairs,
                 ...explains,
                 ...baselineActions(cached, document, here),

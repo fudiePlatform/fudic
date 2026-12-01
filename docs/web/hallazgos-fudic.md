@@ -931,6 +931,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   (`"beginner intermediate"`) y `levels.includes(…)`, que la vista no admite (`FUD1140`).
 - **Qué debería hacer.** Que el typecheck asigne cada argumento con nombre a su parámetro, como
   hace el render, y que los saltados tomen su valor por defecto.
+- **Resuelto el 2026-12-01.** El fichero que declara el snippet proyecta una variante por cada número de argumentos posicionales, con el resto en un objeto, y una llamada con nombres va a la suya: `category("Eventos", "…", 4, beginner: true)` compila, y un valor del tipo equivocado sale sobre su nombre. También a través de un `<link rel="snippet">`.
 
 ## 57. `<` sobre un `const` numérico da FUD1152 si su tipo es un literal
 
@@ -944,6 +945,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   tutorial explica el `TS2367`, no el `FUD1152`.
 - **Qué debería hacer.** Que un tipo literal numérico (o de texto) cuente como su tipo base para
   los operadores de la vista, y que el mensaje no mande a `load()` un valor que ya es un número.
+- **Resuelto el 2026-12-01.** No era el literal: tras `stock === 0`, TypeScript estrecha `stock` a `never` en el `else`, y el pase tipado lo tomaba por un tipo que no porta. Un `never` ya no se juzga como operando; `const stock = 0` con `@if (stock === 0) … else if (stock < 5)` compila.
 
 ## 58. Una prop obligatoria que falta da un error con el tipo interno `$Missing`
 
@@ -963,6 +965,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Y con un signal sin paréntesis**, en el tutorial `signals`: `<output>@count</output>` da
   «Argument of type 'Signal<number>' is not assignable to parameter of type '$Scalar'», sin
   acción en la bombilla.
+- **Resuelto el 2026-12-01.** Tres diagnósticos propios, en el build y en el editor, y TypeScript callado debajo: `FUD1154` «<myapp-alert> needs the prop `text`» sobre el tag, `FUD1155` «no slot "titel" in the component it goes into: its slots are "title", "footer"» sobre el nombre, y `FUD1156` «`count` is a signal: write `count()` to read its value», con la bombilla «Call count()». Las bombillas de props y slots siguen.
 
 ## 59. Un encabezado dentro de un componente no avisa, y la bombilla lo afianza
 
@@ -1060,6 +1063,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Un diagnóstico propio cuando la plantilla lee una variable que es
   destino de un `ref`: «`dialog` is an element, set by `ref` in the browser: read it in a handler
   or an effect».
+- **Resuelto el 2026-12-01.** `<p>@dialog</p>` da `FUD1157` «`dialog` is an element, set by `ref` in the browser: read it in a handler or an effect» sobre la lectura, sin el `TS2345` de `$Scalar`, y la declaración ya no da `FUD1153`.
 
 ## 65. `FUD1440` pide para un `<li>` la hoja de la otra lista
 

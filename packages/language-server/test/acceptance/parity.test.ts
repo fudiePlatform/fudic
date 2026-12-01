@@ -275,10 +275,10 @@ describe('SDD-35 §6.3 — parity between the editor and the build', () => {
     expect(codes(set)).toContain('FUD0460');
   });
 
-  describe('the cases FUD0197–FUD0199 used to report, now TypeScript’s (SDD-35 §4.7)', () => {
-    it('a required prop nobody passes (was FUD0197)', async () => {
+  describe('the cases FUD0197–FUD0199 used to report: TypeScript’s (SDD-35 §4.7), said in fudic’s words where its message named an internal type', () => {
+    it('a required prop nobody passes (was FUD0197): FUD1154, not a TS2345 about $Missing', async () => {
       const set = await parity({ [NAV]: replace(`props<{ current?: string }>()`, `props<{ current?: string; label: string }>()`) });
-      expect(codes(set)).toEqual(['TS2345']);
+      expect(codes(set)).toEqual(['FUD1154']);
     });
 
     it('a prop that does not exist (was FUD0198)', async () => {
@@ -286,9 +286,9 @@ describe('SDD-35 §6.3 — parity between the editor and the build', () => {
       expect(codes(set)).toEqual(['TS2353']);
     });
 
-    it('a slot the child does not declare (was FUD0199)', async () => {
+    it('a slot the child does not declare (was FUD0199): FUD1155, not a TS2345 about $Slots', async () => {
       const set = await parity({ [SLUG]: replace('>@data.tag</app-badge>', '><b slot="meta">x</b></app-badge>') });
-      expect(codes(set)).toEqual(['TS2345']);
+      expect(codes(set)).toEqual(['FUD1155']);
     });
   });
 });
