@@ -463,6 +463,7 @@ describe('createRouter — the page cache holds renders, not documents (BUG-02)'
     await r.invalidate('/blog/x');
     expect(await h.stores.pages.keys()).toEqual([]);
     expect(await h.stores.data.keys()).toEqual([]);
+    await r.invalidate('/about'); // a route without data: only its page
   });
 
   it('falls back to the network if the page was evicted after the decision', async () => {
