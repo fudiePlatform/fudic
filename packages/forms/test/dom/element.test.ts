@@ -17,7 +17,7 @@
 
 import { beforeEach, describe, expect, it } from 'vitest';
 import { control, form } from '../../src/contract/index.js';
-import { FudicControlElement } from '../../src/element.js';
+import { FudicControlElement, formValueOf } from '../../src/element.js';
 import type { Controller } from '@fudic/core';
 
 /**
@@ -190,6 +190,29 @@ describe('the internals follow the control', () => {
     // `null` is the empty a form model uses; it is not the string "null".
     f.title.set(null as unknown as string);
     expect(seen).toEqual(['hola', null]);
+  });
+
+  it('hallazgo 25: a file, a list, a false and a date go as a native field would send them', () => {
+    const photo = new File(['x'], 'a.png', { type: 'image/png' });
+    const f = form({ photo: control<File | null>(null), tags: control<string[]>([]), news: control(false), born: control<Date | null>(null) });
+    const el = mount();
+    el.setAttribute('name', 'tags');
+    const seen: unknown[] = [];
+    el.c([f.tags]);
+    el.seenInternals.setFormValue = (v: unknown): void => void seen.push(v);
+    f.tags.set(['a', 'b']);
+    const entries = seen.at(-1) as FormData;
+    expect(entries).toBeInstanceOf(FormData);
+    expect(entries.getAll('tags')).toEqual(['a', 'b']);
+
+    expect(formValueOf(photo, 'photo')).toBe(photo);
+    expect(formValueOf(false, 'news')).toBeNull();
+    expect(formValueOf(true, 'news')).toBe('true');
+    expect(formValueOf(new Date(0), 'born')).toBe('1970-01-01T00:00:00.000Z');
+    expect((formValueOf([photo], 'files') as FormData).get('files')).toBeInstanceOf(File);
+    // A list on a host with no name has nowhere to go, as a nameless native field.
+    expect(formValueOf(['a'], null)).toBeNull();
+    expect(formValueOf(3, 'n')).toBe('3');
   });
 
   it('`setValidity` follows the errors, which is what gives a real `:invalid`', () => {

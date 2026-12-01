@@ -16,6 +16,7 @@
  */
 
 import { ERROR_PREFIX } from '@fudic/conventions';
+import { navigate } from './client/navigate.js';
 import { join } from './client/url.js';
 import { HttpError, Redirect, ValidationError } from './errors.js';
 import type { ClientStep } from './types.js';
@@ -29,11 +30,6 @@ const isAbort = (e: unknown): boolean => e instanceof DOMException && e.name ===
 function keptByForm(args: unknown, status: number): boolean {
   const form = args as { readonly $catches?: (status: number) => boolean } | null | undefined;
   return typeof form?.$catches === 'function' && form.$catches(status);
-}
-
-function navigate(url: string): Promise<never> {
-  globalThis.location.assign(url);
-  return new Promise<never>(() => {});
 }
 
 /**

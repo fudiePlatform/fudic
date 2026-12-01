@@ -40,6 +40,8 @@ import { checkRules } from './rules.js';
 import { conformAll, fromText, unmarked, type Ty } from './wire.js';
 
 // The workbench's hooks (SDD-82 §3.8): the route wrapper of dev puts the services in its root.
+// What a test run installs so a rule the server runs validates in memory (hallazgo 104).
+export { ruleChains } from './rule-route.js';
 // What the render of a page marks its `data` with (hallazgo 40): the wire carries text.
 export { markFields } from '../wire/html.js';
 export { BENCH_KEY, benchHooks, benchRoot, type BenchCall, type BenchHooks, type Held, type Recorded } from './bench.js';

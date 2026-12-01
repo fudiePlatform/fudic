@@ -492,6 +492,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   nativa sin marcar no envía nada.
 - **Qué debería hacer.** Lo que admite `setFormValue`: el `File` tal cual, un `FormData` con una
   entrada por elemento para las listas, y `null` para un `bool` en `false`.
+- **Resuelto el 2026-12-01.** `setFormValue` recibe lo que enviaría un campo nativo: el `File` tal cual, una lista como un `FormData` con una entrada por elemento bajo el `name` del host, nada para un `false` y una fecha en ISO.
 
 ## 26. ~~Un formulario con `form:=` no envía nada sin JavaScript~~ (descartado)
 
@@ -1266,6 +1267,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   depender de un middleware, o que la Documentación diga que hace falta `error-pages` y que
   `routes` sea opcional.
 - **Decidido el 2026-12-01.** El cliente de las funciones sigue la redirección por su cuenta, sin `error-pages`.
+- **Resuelto el 2026-12-01.** La llamada sigue un `throw redirect()` por su cuenta, con `error-pages` en la cadena o sin él; solo lo devuelve si la función lo guarda para quien llama (`catches`). `routes` sigue siendo obligatorio: el `.fudapi` no tiene forma de declarar opcional un parámetro `map`, y ya no hace falta para esto.
 
 ## 77. `FUD1080` dice «unknown rule `required`» cuando falta `@fudic/forms`
 
@@ -1813,6 +1815,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que `$validate({ server: true })` en un test pregunte al servidor en memoria,
   como hace el navegador, o que una regla remota que no se puede ejecutar lo diga en vez de pasar.
 - **Decidido el 2026-12-01.** En un test, `$validate({ server: true })` pregunta al servidor en memoria, como hace el navegador.
+- **Resuelto el 2026-12-01.** El entorno de `@fudic/testing` instala al arrancar el ejecutor de cadenas que el servidor instala antes de validar, y `$validate({ server: true })` ejecuta la regla remota en memoria, con su texto.
 
 ## 105. El primer `fudic spec` de un proyecto nuevo acaba en error
 

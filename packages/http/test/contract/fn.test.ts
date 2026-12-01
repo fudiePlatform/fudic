@@ -504,13 +504,30 @@ describe('criterion 7: a problem in fud-bin is the class the server threw', () =
     expect((e as ValidationError).summary).toBeNull();
   });
 
-  it('a Redirect keeps its location', async () => {
+  it('hallazgo 76: a Redirect takes the page to its location, with no error-pages in the chain', async () => {
     const server = fn(plain());
+    server.handle(() => {
+      throw redirect('/thanks');
+    });
+    served(server);
+    const assigned: string[] = [];
+    vi.stubGlobal('location', { origin: ORIGIN, pathname: '/', assign: (url: string) => void assigned.push(url) });
+    let settled = false;
+    void stub<never, unknown, void>(plain())().finally(() => (settled = true));
+    await vi.waitFor(() => expect(assigned).toEqual(['/thanks']));
+    // The page is going away: the call never settles, so the code after its `await` never runs.
+    await Promise.resolve();
+    expect(settled).toBe(false);
+  });
+
+  it('a Redirect the function keeps for its caller is thrown, with its location', async () => {
+    const spec = plain({ catches: [303] });
+    const server = fn(spec);
     server.handle(() => {
       throw redirect('/login');
     });
     served(server);
-    const e = await stub<never, unknown, void>(plain())().catch((x: unknown) => x);
+    const e = await stub<never, unknown, void>(spec)().catch((x: unknown) => x);
     expect(e).toBeInstanceOf(Redirect);
     expect((e as Redirect).location).toBe('/login');
   });

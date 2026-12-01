@@ -47,6 +47,26 @@ function isControl(value: unknown): value is Control<unknown> {
   return typeof candidate.set === 'function' && typeof candidate.touch === 'function';
 }
 
+/**
+ * A control's value as the platform takes it in `setFormValue` (hallazgo 25), so an outside
+ * `<form>` gets what a native field would have sent: a file as the `File`, a list as one entry
+ * per element under the host's `name`, a `false` as nothing (an unticked box sends nothing), a
+ * date as ISO text, and anything else as its text.
+ */
+export function formValueOf(value: unknown, name: string | null): File | string | FormData | null {
+  if (value === null || value === undefined || value === false) return null;
+  if (value instanceof File) return value;
+  if (value instanceof Date) return value.toISOString();
+  if (Array.isArray(value)) {
+    // Without a name a list has nowhere to go, as a nameless native field sends nothing.
+    if (name === null) return null;
+    const entries = new FormData();
+    for (const item of value) entries.append(name, item instanceof File ? item : String(item));
+    return entries;
+  }
+  return String(value);
+}
+
 export abstract class FudicControlElement extends FudicElement {
   /** Read by the browser when the class is defined — which is why the marker is compile-time. */
   static readonly formAssociated = true;
@@ -184,7 +204,7 @@ export abstract class FudicControlElement extends FudicElement {
     this.control = control;
     const offValue = effect(() => {
       const value = control();
-      this.internals.setFormValue(value === null || value === undefined ? null : String(value));
+      this.internals.setFormValue(formValueOf(value, this.getAttribute('name')));
     });
     const offValidity = effect(() => {
       // Worded as the author's marker words it: a `<form>` fudic does not bind still validates

@@ -42,6 +42,10 @@ onCleanup(() => {
 // the file fails before any test of it runs. It gets a limit of its own.
 beforeAll(async () => {
   await serverRoot();
+  // A rule the server runs, a `runs remote` one among them, validates in memory as the browser's
+  // question would (hallazgo 104): `$validate({ server: true })` runs it through its chain, with
+  // the runner the server installs before it validates a submit.
+  (await import('@fudic/http/contract/server')).ruleChains();
 }, SERVER_LOAD_TIMEOUT);
 afterEach(cleanup);
 afterAll(closeClientGraphs);

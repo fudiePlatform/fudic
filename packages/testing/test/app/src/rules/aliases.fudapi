@@ -4,3 +4,9 @@ rule alias-taken
   runs server
   async
   fails alias-taken
+
+# The same question, asked while the user types: a test asks the in-memory server (hallazgo 104).
+rule alias-held
+  on field str
+  runs remote
+  fails alias-held

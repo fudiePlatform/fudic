@@ -15,6 +15,7 @@ import { FN_PREFIX } from '@fudic/conventions';
 import { decode } from '../client/codec.js';
 import { join, pageParams } from '../client/url.js';
 import { isForm } from '../client/form.js';
+import { navigate } from '../client/navigate.js';
 import { announceStale, invalidate } from '../client/invalidate.js';
 import type { Download } from '../client/download.js';
 import { runPipeline } from '../client/pipeline.js';
@@ -22,7 +23,7 @@ import { send } from '../client/send.js';
 import { STAGES } from '../client/stages/index.js';
 import type { Upload } from '../client/upload.js';
 import { run } from '../compose.js';
-import { ValidationError } from '../errors.js';
+import { Redirect, ValidationError } from '../errors.js';
 import type { CallOptions, ClientContext, Method, ServerContext, ServerFunction } from '../types.js';
 import type { Wire } from '../wire/wire.js';
 import { compose, type Level } from './middleware.js';
@@ -219,6 +220,11 @@ export function stub<C, R, A>(spec: FnSpec): Contract<C, R, A> {
         // Whatever it came to, the call moves no more bytes (SDD-81 §3.4).
         options.onProgress?.(null);
       }
+    }).catch((e: unknown) => {
+      // `throw redirect()` takes the page there, with `error-pages` in the chain or without it
+      // (hallazgo 76); a status the function keeps for its caller stays the caller's.
+      if (e instanceof Redirect && !ctx.catches.includes(e.status)) return navigate(e.location);
+      throw e;
     });
     async function network(c: ClientContext): Promise<unknown> {
       const target = new URL(c.url);

@@ -27,8 +27,8 @@ aparece.
 | @fudic/core | 4 | 3 |  | 1 |
 | @fudic/dom | 2 | 2 |  | 0 |
 | @fudic/api | 5 | 5 |  | 0 |
-| @fudic/forms | 3 | 1 |  | 2 |
-| @fudic/http | 3 | 2 |  | 1 |
+| @fudic/forms | 3 | 3 |  | 0 |
+| @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 1 |  | 6 |
 | @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 3 |  | 9 |
-| **Total** | **153** | **46** |  | **107** |
+| **Total** | **153** | **49** |  | **104** |
 
 ## Cómo se arreglan
 
@@ -220,16 +220,16 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 25 | `setFormValue(String(value))` para un `File`, una lista o un `bool` |
+| ✅ 25 | `setFormValue(String(value))` para un `File`, una lista o un `bool` |
 | ✅ 41 | `Progress` y `Patch` no se exportan |
-| 104 | Una regla `runs remote` no se ejecuta en un test con el formulario solo: pregunta al servidor en memoria |
+| ✅ 104 | Una regla `runs remote` no se ejecuta en un test con el formulario solo: pregunta al servidor en memoria (→ `testing`, `http`) |
 
 ### @fudic/http (3)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 42 | `ClientStep` y `ServerStep` se exportan y nadie los usa |
-| 76 | `throw redirect()` no navega sin `error-pages`: el cliente la sigue solo |
+| ✅ 76 | `throw redirect()` no navega sin `error-pages`: el cliente la sigue solo |
 | ✅ 79 | Publica los `.map` sin `impl/` |
 
 ### @fudic/di (1)
