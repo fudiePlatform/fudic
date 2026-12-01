@@ -75,17 +75,22 @@ function pick<T>(url: string, what: string, group: Readonly<Record<string, T>> |
 /**
  * Begin the visit of `url` to the page `rb` as a criterion of the bench, with the lines of the
  * route's fixture; answers the cookie its requests carry, or `undefined` when no line is given.
+ *
+ * `data` of a route with `load` is a line too: what `load` returns, handed as a fixture's `data`
+ * is, so its `later` fields settle as the handler's do — a value or a promise (finding 106).
  */
 export async function applyFixture(url: string, rb: RouteBuild, lines: FixtureLines, data: unknown): Promise<string | undefined> {
   const names = lines.fixture === undefined ? [] : typeof lines.fixture === 'string' ? [lines.fixture] : lines.fixture;
+  const given = data !== undefined && rb.analysis.hasLoad;
   // A visit is one criterion: what an earlier visit of the same test began, this one does not carry.
   document.cookie = `${BENCH_COOKIE}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-  if (names.length === 0 && lines.answers === undefined && lines.services === undefined) return undefined;
+  if (!given && names.length === 0 && lines.answers === undefined && lines.services === undefined) return undefined;
   if (names.length > 0 && data !== undefined) throw new Error(`visit('${url}'): \`data\` and \`fixture\` both say what load returns — give one`);
   if (names.length > 0 && !rb.analysis.hasLoad) throw new Error(`visit('${url}'): the route declares no load, so a fixture's data has nothing to replace`);
   const path = fixturePathOf(rb.absPath).replace(/\\/gu, '/');
-  if (!existsSync(path)) throw new Error(`visit('${url}'): the route has no fixture — write ${path}`);
-  const fixture = ((await import(/* @vite-ignore */ path)) as { readonly default?: PageFixture }).default ?? {};
+  const named = names.length > 0 || lines.answers !== undefined || lines.services !== undefined;
+  if (named && !existsSync(path)) throw new Error(`visit('${url}'): the route has no fixture — write ${path}`);
+  const fixture = named ? (((await import(/* @vite-ignore */ path)) as { readonly default?: PageFixture }).default ?? {}) : {};
 
   const answers = Object.assign({}, ...pick(url, 'calls group', fixture.calls, lines.answers ?? [], path)) as Record<string, unknown>;
   const [services] = pick(url, 'services group', fixture.services, lines.services === undefined ? [] : [lines.services], path);
@@ -94,7 +99,7 @@ export async function applyFixture(url: string, rb: RouteBuild, lines: FixtureLi
   criteria.push(id);
   bench.begin(id, {
     ...(rb.analysis.api !== undefined ? { route: rb.analysis.api } : {}),
-    data: pick(url, 'data', fixture.data, names, path),
+    data: given ? [data] : pick(url, 'data', fixture.data, names, path),
     answers,
     ...(services !== undefined ? { services } : {}),
     dir: dirname(path),

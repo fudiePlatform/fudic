@@ -94,15 +94,15 @@ expect(t.query("output")).toHaveTextContent("3");</code></pre>
 <pre><code>visit(url: string, options?: VisitOptions): Promise&lt;Visited&gt;</code></pre>
 </ui-code>
 
-<p>Pinta una ruta como la pinta <code>fudic dev</code>, con su <code>load</code> de verdad y su layout. Si <code>load</code> lanza, pinta <code>_error.fud</code> con su status.</p>
+<p>Pinta una ruta como la pinta <code>fudic dev</code>, con su <code>load</code> de verdad y su layout. Si <code>load</code> lanza, pinta <code>_error.fud</code> con su status, y una URL que no es de ninguna ruta, con un <code>404</code>.</p>
 
 <ul>
-  <li><strong><code>data</code></strong>: ocupa el lugar de lo que devuelve <code>load</code>. <code>layout</code> se ejecuta igual.</li>
+  <li><strong><code>data</code></strong>: ocupa el lugar de lo que devuelve <code>load</code>, con su mismo tipo. Un campo <code>later</code> va como valor o como promesa. <code>layout</code> se ejecuta igual.</li>
   <li><strong><code>fixture</code></strong>: uno o varios nombres del grupo <code>data</code> de la fixture de la ruta. El primero es para la página, y los siguientes para cada vez que pide sus datos otra vez. No se combina con la opción <code>data</code>.</li>
   <li><strong><code>answers</code></strong> y <strong><code>services</code></strong>: nombres de los grupos <code>calls</code> y <code>services</code> de la fixture, respectivamente.</li>
 </ul>
 
-<p>Devuelve un <code>Visited</code>: las consultas y los gestos, <code>document</code> y <code>status</code>. Una redirección lanza un error que dice adónde.</p>
+<p>Devuelve un <code>Visited</code>: las consultas y los gestos, <code>document</code> y <code>status</code>. Una redirección lanza un error que dice adónde. En una app con varios idiomas, una página sin el prefijo del idioma también es una redirección: <code>visit('/')</code> dice que vayas a <code>/en/</code>, el primero de la lista.</p>
 
 <ui-code>
 <pre><code>const page = await visit("/blog/hello", &#123; data: &#123; title: "Hello", lang: "en" &#125; &#125;);
@@ -132,7 +132,9 @@ renderSnippet(file: string, call: string, options?: SnippetOptions): Promise&lt;
 <ul>
   <li><strong><code>getByRole(role, options?)</code></strong>, <strong><code>getByLabelText(text)</code></strong> y <strong><code>getByText(text)</code></strong>: exactamente un elemento, o lanza un error.</li>
   <li><strong><code>queryByRole(role, options?)</code></strong>: el elemento, o <code>null</code>.</li>
-  <li><strong><code>query(selector)</code></strong>: un selector CSS que también entra en los shadow roots.</li>
+  <li><strong><code>getAllByRole</code></strong>, <strong><code>getAllByLabelText</code></strong> y <strong><code>getAllByText</code></strong>: todos los elementos, al menos uno, o lanza un error.</li>
+  <li><strong><code>queryAllByRole</code></strong>, <strong><code>queryAllByLabelText</code></strong> y <strong><code>queryAllByText</code></strong>: todos los elementos, o una lista vacía.</li>
+  <li><strong><code>query(selector)</code></strong>: un selector CSS que también entra en los shadow roots. <strong><code>queryAll(selector)</code></strong>, todos los que encuentra.</li>
   <li><strong><code>errorOf(label)</code></strong>: el texto del error del campo con esa etiqueta, o <code>null</code>.</li>
 </ul>
 

@@ -450,6 +450,12 @@ declare module "fudic:routes/blog/[slug]" {
   }
 
   export { person, PersonValue } from "fudic:forms/person";
+
+  global {
+    interface FudicRouteData {
+      "/blog/:slug": LoadData;
+    }
+  }
 }
 "
 `;
@@ -525,6 +531,12 @@ declare module "fudic:routes/usuarios" {
     readonly calls?: Readonly<Record<string, Calls>>;
     /** The services each criterion puts in place of the real ones, by name. */
     readonly services?: Readonly<Record<string, readonly ServiceOverride[]>>;
+  }
+
+  global {
+    interface FudicRouteData {
+      "/usuarios": LoadData;
+    }
   }
 }
 "

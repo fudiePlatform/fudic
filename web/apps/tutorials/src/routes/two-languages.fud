@@ -239,7 +239,7 @@ dist/es/index.html                                 0.79 kB │ gzip: 0.45 kB</co
 
 <p>En una página estática no hay servidor que mire el idioma del navegador, así que <code>dist/index.html</code> lleva siempre al primero de la lista, <code>/en/</code>.</p>
 
-<p>Falta el test. El que generó <code>fudic new</code> visita <code>/</code>, y <code>pnpm test</code> falla con <code>visit('/'): no route matches /</code>: esa dirección ya no es una página, solo una redirección. Cámbialo por uno que visite cada idioma:</p>
+<p>Falta el test. El que generó <code>fudic new</code> visita <code>/</code>, y <code>pnpm test</code> falla con <code>visit('/'): redirected with 302 to /en/ — visit that URL instead</code>: esa dirección ya no es una página, solo una redirección. Cámbialo por uno que visite cada idioma:</p>
 
 <ui-code .path="src/routes/index.test.ts">
 <pre><code>import &#123; expect, test &#125; from 'vitest';

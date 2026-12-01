@@ -3,7 +3,7 @@
 // `tsc` (BUG-50 §6.5).
 /// <reference types="@testing-library/jest-dom/vitest" preserve="true" />
 export { mount, renderToHtml, type FudModule, type Mounted, type MountOptions } from './mount.js';
-export { visit, type Visited, type VisitOptions } from './visit.js';
+export { visit, type DataOf, type Visited, type VisitOptions } from './visit.js';
 export { renderLayout, type LayoutOptions } from './layout.js';
 export { renderSnippet, type SnippetOptions } from './snippet.js';
 export type { TemplateAttributes } from './matchers.js';

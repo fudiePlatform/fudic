@@ -46,7 +46,7 @@ const t = await mount(AppCounter, { props: { start: 2 } });
 - An app with `"locales"` mounts in its first locale: pipes format and `t()` translates.
 - Lifecycle hooks run as in the browser: `via: 'ssr'` runs `beforeHydrate`, `afterHydrate` and `onConnect`; `via: 'client'` runs `beforeCreate`, `afterCreate` and `onConnect`. `t.unmount()` runs `onDisconnect` at once, and `onDispose` and the cleanups in the next microtask: `await t.settled()` before asserting on them.
 
-**Queries** reach into every shadow root below: `getByRole(role, { name })`, `getByLabelText(text)`, `getByText(text)` (throw unless exactly one), `queryByRole(role, { name })` (`null` when none), `query(selector)` (CSS, first match or `null`), `errorOf(label)` (the text of a form control's error slot, or `null`).
+**Queries** reach into every shadow root below: `getByRole(role, { name })`, `getByLabelText(text)`, `getByText(text)` (throw unless exactly one), `queryByRole(role, { name })` (`null` when none), `getAllByRole` / `getAllByLabelText` / `getAllByText` (every match, at least one), `queryAllByRole` / `queryAllByLabelText` / `queryAllByText` (every match, `[]` when none), `query(selector)` (CSS, first match or `null`), `queryAll(selector)` (every match), `errorOf(label)` (the text of a form control's error slot, or `null`).
 
 **Gestures** resolve once everything they started has finished (requests to the in-memory server, chunks, signals): `click(el)`, `type(el, text)`, `clear(el)`, `blur(el)`, `upload(el, file | files)` (chooses files in a file input, as its dialog does: `t.upload(t.getByLabelText("Photo"), new File([bytes], "me.png", { type: "image/png" }))`), `submit(form?)` (the one form under the root when none is given). There is no keyboard or focus gesture: that is a criterion.
 
@@ -322,7 +322,7 @@ test('answers /', async () => {
 });
 ```
 
-- `visit(url)` runs the page's `load` through the test's module graph; `visit(url, { data: { … } })` skips `load`. It gives `page.status`, `page.document` and the same queries and gestures. A `load` that throws renders `_error.fud` with its status; a redirect makes `visit` throw and name the target.
+- `visit(url)` runs the page's `load` through the test's module graph; `visit(url, { data: { … } })` skips `load`, typed as what `load` returns (a `later` field as a value or a promise). It gives `page.status`, `page.document` and the same queries and gestures. A `load` that throws renders `_error.fud` with its status, and a URL no route matches, with `404`; a redirect makes `visit` throw and name the target — in an app with locales, a page asked without its prefix too.
 - `renderLayout(Layout, { body: '<p>body</p>', sections: { nav: '<a href="/">Home</a>' } })` renders a layout around that HTML; read it in `page.document`.
 - `renderSnippet('./ui.fud', 'card("Hi", tone: "info")')` expands a snippet, written as after `@render`, from a file relative to the test; `{ scope: { item: { id: 1 } } }` gives names its arguments can read (`'row(@item)'`).
 

@@ -30,7 +30,7 @@ aparece.
 | @fudic/forms | 3 | 3 |  | 0 |
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 1 | 1 |  | 0 |
-| @fudic/testing | 7 | 1 |  | 6 |
+| @fudic/testing | 7 | 4 | 1 | 2 |
 | @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
 | @fudic/cli | 36 | 2 |  | 34 |
 | @fudic/mcp | 5 |  |  | 5 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 5 |  | 7 |
-| **Total** | **154** | **68** |  | **86** |
+| **Total** | **154** | **71** | **1** | **82** |
 
 ## Cómo se arreglan
 
@@ -245,10 +245,10 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 54 | `renderSnippet` compila el snippet como si fuera un componente (resuelto en el compiler) |
 | 70 | `mount` con `via: 'client'` sigue pasando por el servidor; un fixture sin una prop obligatoria |
 | 86 | `mount` de un componente que inyecta un servicio provisto da `FUD0680` aunque el test dé `providers` (→ `cli`: el test de `fudic g component` y el de `fudic g service`) |
-| 88 | `visit('/')` en una app con varios idiomas dice que no hay ruta (→ `cli`: `fudic add i18n` y los tests que ya existen) (decisión) |
-| 102 | `visit` lanza con una URL que no existe, en vez de pintar el 404 |
-| 103 | Faltan `getAll…` y `queryAll…`; `data` de `visit` no está tipado |
-| 106 | `visit` con `data` da 500 si la página tiene un campo `later` |
+| ◐ 88 | `visit('/')` en una app con varios idiomas dice que no hay ruta (→ `cli`: `fudic add i18n` y los tests que ya existen) |
+| ✅ 102 | `visit` lanza con una URL que no existe, en vez de pintar el 404 |
+| ✅ 103 | Faltan `getAll…` y `queryAll…`; `data` de `visit` no está tipado |
+| ✅ 106 | `visit` con `data` da 500 si la página tiene un campo `later` |
 
 ### @fudic/spec y @fudic/workbench (4)
 
@@ -357,7 +357,6 @@ Son textos que no cambian lo que hace el código:
 |---|---|---|
 | 45 | `spec` | ¿Se ejecuta `selfTest` o se deja de exigir? |
 | 46 | `workbench` | ¿Un `pass: false` para el criterio? |
-| 88 | `testing` | ¿`visit('/')` con varios idiomas responde como una redirección, o acepta el idioma como opción? |
 | 95 | `server` | ¿Avisar cuando llegan cabeceras de un proxy y `trustProxy` está apagado? |
 | 100 | `config` | ¿`"2024"` entre comillas vale como año, o lo dice `FUD0725`? |
 | CLI-11 | `cli` | ¿Hay un `fudic build`, o el build sigue siendo el script de Vite? |

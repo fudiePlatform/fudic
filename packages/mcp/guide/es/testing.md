@@ -46,7 +46,7 @@ const t = await mount(AppCounter, { props: { start: 2 } });
 - Una app con `"locales"` se monta en su primer locale: los pipes formatean y `t()` traduce.
 - Los hooks del ciclo de vida se ejecutan como en el navegador: `via: 'ssr'` ejecuta `beforeHydrate`, `afterHydrate` y `onConnect`; `via: 'client'`, `beforeCreate`, `afterCreate` y `onConnect`. `t.unmount()` ejecuta `onDisconnect` en el acto, y `onDispose` y las limpiezas en la microtarea siguiente: `await t.settled()` antes de comprobarlos.
 
-**Las queries** llegan a todos los shadow roots de debajo: `getByRole(role, { name })`, `getByLabelText(text)`, `getByText(text)` (lanzan salvo que haya exactamente uno), `queryByRole(role, { name })` (`null` si no hay ninguno), `query(selector)` (CSS, la primera coincidencia o `null`), `errorOf(label)` (el texto del slot de error de un control de formulario, o `null`).
+**Las queries** llegan a todos los shadow roots de debajo: `getByRole(role, { name })`, `getByLabelText(text)`, `getByText(text)` (lanzan salvo que haya exactamente uno), `queryByRole(role, { name })` (`null` si no hay ninguno), `getAllByRole` / `getAllByLabelText` / `getAllByText` (todas las coincidencias, al menos una), `queryAllByRole` / `queryAllByLabelText` / `queryAllByText` (todas, `[]` si no hay ninguna), `query(selector)` (CSS, la primera coincidencia o `null`), `queryAll(selector)` (todas), `errorOf(label)` (el texto del slot de error de un control de formulario, o `null`).
 
 **Los gestos** se resuelven cuando todo lo que iniciaron ha terminado (peticiones al servidor en memoria, chunks, signals): `click(el)`, `type(el, text)`, `clear(el)`, `blur(el)`, `upload(el, file | files)` (elige ficheros en un input de fichero, como su diálogo: `t.upload(t.getByLabelText("Foto"), new File([bytes], "yo.png", { type: "image/png" }))`), `submit(form?)` (el único formulario bajo el root si no se indica ninguno). No hay gesto de teclado ni de foco: eso es un criterio.
 
@@ -322,7 +322,7 @@ test('answers /', async () => {
 });
 ```
 
-- `visit(url)` ejecuta el `load` de la página a través del grafo de módulos del test; `visit(url, { data: { … } })` se salta el `load`. Da `page.status`, `page.document` y las mismas queries y gestos. Un `load` que lanza renderiza `_error.fud` con su status; una redirección hace que `visit` lance y nombre el destino.
+- `visit(url)` ejecuta el `load` de la página a través del grafo de módulos del test; `visit(url, { data: { … } })` se salta el `load`, con el tipo de lo que devuelve (un campo `later`, como valor o como promesa). Da `page.status`, `page.document` y las mismas queries y gestos. Un `load` que lanza renderiza `_error.fud` con su status, y una URL que no casa con ninguna ruta, con `404`; una redirección hace que `visit` lance y nombre el destino — en una app con idiomas, también una página pedida sin su prefijo.
 - `renderLayout(Layout, { body: '<p>body</p>', sections: { nav: '<a href="/">Home</a>' } })` renderiza un layout alrededor de ese HTML; léelo en `page.document`.
 - `renderSnippet('./ui.fud', 'card("Hi", tone: "info")')` expande un snippet, escrito como tras `@render`, desde un fichero relativo al test; `{ scope: { item: { id: 1 } } }` da nombres que sus argumentos pueden leer (`'row(@item)'`).
 

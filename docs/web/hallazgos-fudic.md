@@ -1544,6 +1544,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   cualquier otra redirección («redirected … to /en/ — visit that URL instead»), o que acepte el
   idioma del navegador como opción. Y que `fudic add i18n` reescriba los tests de las rutas que ya
   existen, o avise de que dejan de pasar.
+- **Resuelto en testing el 2026-12-01.** `visit('/')` responde como `fudic dev`, con una redirección
+  al primer idioma: `visit('/'): redirected with 302 to /en/ — visit that URL instead`. Queda la
+  parte de la CLI: que `fudic add i18n` reescriba los tests que ya existen, o avise.
 
 ## 89. `fudic dev` no ve un catálogo que no existía cuando compiló la página
 
@@ -1812,6 +1815,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Cómo se resolvió en el tutorial.** No prueba el 404 de una URL que no existe.
 - **Qué debería hacer.** Que `visit` responda como `fudic dev`: `status` 404 y el `_error.fud` del
   proyecto, para que la página de error de «no encontrado» se pueda probar.
+- **Resuelto el 2026-12-01.** Una URL sin ruta da `status` 404 con el `_error.fud` del proyecto, o
+  con la página mínima de `fudic dev` si no tiene.
 
 ## 103. Las búsquedas de un test no traen `getAll…`, y `data` de `visit` no está tipado
 
@@ -1826,6 +1831,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   no dice nada del tipo de `data`.
 - **Qué debería hacer.** Añadir `getAllByRole` (y su `queryAll`), y tipar `data` con el `load` de la
   ruta, como ya se tipan los fixtures.
+- **Resuelto el 2026-12-01.** Hay `getAll…` y `queryAll…` de rol, etiqueta y texto, y `queryAll`
+  con un selector. El `.d.ts` de cada ruta con `load` añade su patrón a `FudicRouteData`, y `visit`
+  tipa `data` con la ruta a la que llega la URL: `{ bookz: [] }` es un error de tipos.
 
 ## 104. Una regla `runs remote` no se puede probar con el formulario solo
 
@@ -1876,6 +1884,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `visit` y el servicio simulado; el test con `data` se queda en `/books`, que no tiene `later`.
 - **Qué debería hacer.** Aceptar en `data` un campo `later` como valor o como promesa, igual que lo
   devuelve el handler.
+- **Resuelto el 2026-12-01.** `data` llega a `load` por el mismo camino que los datos de un fixture,
+  y un campo `later` vale como valor o como promesa. De paso, el banco ya no convierte en `{}` una
+  promesa o una fecha de los datos de un fixture.
 
 ## 107. Ninguna respuesta da un `304`: no hay `ETag` ni `If-None-Match`
 

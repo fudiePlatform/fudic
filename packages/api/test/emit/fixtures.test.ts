@@ -51,6 +51,16 @@ const CTX: Readonly<Record<string, ApiContext>> = {
 };
 const dts = (id: string): string => emitDeclarations(sources[id]!, index, CTX[id] ?? {});
 
+describe('FudicRouteData: what visit types its data with (finding 103)', () => {
+  it('a route with load adds its pattern to the global, from inside its module', () => {
+    expect(dts('routes/gente').endsWith('\n\n  global {\n    interface FudicRouteData {\n      "/gente": LoadData;\n    }\n  }\n}\n')).toBe(true);
+  });
+
+  it('nothing for a route without load, the error page, or a file that is no route', () => {
+    for (const id of ['routes/blog/[slug]', 'routes/_error', 'components/user-card']) expect(dts(id)).not.toContain('FudicRouteData');
+  });
+});
+
 describe('Calls and Fixtures in the .d.ts of a route (SDD-82 §3.4)', () => {
   const gente = dts('routes/gente');
 

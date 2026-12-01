@@ -65,8 +65,23 @@ describe('what a test cannot visit', () => {
     await expect(visit('/moved')).rejects.toThrow("visit('/moved'): redirected with 302 to /blog/x");
   });
 
-  test('a URL no route matches throws', async () => {
-    await expect(visit('/nowhere?q=1')).rejects.toThrow("visit('/nowhere?q=1'): no route matches /nowhere");
+});
+
+describe('a URL no route matches (finding 102)', () => {
+  test('is a 404 with the _error.fud of the app, as the dev server answers it', async () => {
+    const page = await visit('/nowhere?q=1');
+    expect(page.status).toBe(404);
+    expect(page.document.title).toBe('Error 404');
+  });
+});
+
+describe('data, as load would return it (finding 106)', () => {
+  test('a later field given as a value or as a promise', async () => {
+    for (const total of [7, Promise.resolve(7)]) {
+      const page = await visit('/espera', { data: { total } });
+      expect(page.status).toBe(200);
+      expect(page.query('.total')).toHaveTextContent('7');
+    }
   });
 });
 

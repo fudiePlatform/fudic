@@ -155,7 +155,8 @@ const isObject = (value: unknown): value is Record<string, unknown> => typeof va
 /** Every `file(…)` in `value` as the `File` it names, read beside the fixture. */
 function withFiles(value: unknown, dir: string): unknown {
   if (Array.isArray(value)) return value.map((item) => withFiles(item, dir));
-  if (!isObject(value)) return value;
+  // Only a plain object is walked: a `Promise` or a `Date` rebuilt from its entries would be `{}`.
+  if (!isObject(value) || (Object.getPrototypeOf(value) !== Object.prototype && Object.getPrototypeOf(value) !== null)) return value;
   if (typeof value['$file'] === 'string') {
     const path = resolve(dir, value['$file']);
     const name = typeof value['name'] === 'string' ? value['name'] : basename(path);
