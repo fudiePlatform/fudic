@@ -1361,6 +1361,10 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   cambian con cada petición.
 - **Qué debería hacer.** Guardar los datos por URL completa, con su query string, o avisar en el
   build (como `FUD1300` con la sesión) de que un `load` `sw` lee `ctx.url.searchParams`.
+- **Resuelto el 2026-12-01.** El Service Worker pide los datos con la query string de la página y
+  los guarda por URL completa, igual que la página con `page persist`; `invalidate` borra todas las
+  variantes. Comprobado en Chrome: `/tags?tag=guides` y `?tag=news` salen del Service Worker cada uno
+  con sus datos.
 
 ## 82. Los datos de la página no llegan al navegador si solo los lee el `@code`
 

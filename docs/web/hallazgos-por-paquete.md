@@ -23,7 +23,7 @@ aparece.
 | @fudic/vite | 21 | 2 |  | 19 |
 | @fudic/config | 5 |  |  | 5 |
 | @fudic/server | 4 | 3 |  | 1 |
-| @fudic/transport | 5 | 3 |  | 2 |
+| @fudic/transport | 5 | 4 |  | 1 |
 | @fudic/core | 4 | 4 |  | 0 |
 | @fudic/dom | 2 | 2 |  | 0 |
 | @fudic/api | 5 | 5 |  | 0 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 4 |  | 8 |
-| **Total** | **154** | **64** |  | **90** |
+| **Total** | **154** | **65** |  | **89** |
 
 ## Cómo se arreglan
 
@@ -188,7 +188,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 17 | Un fallo de datos sin red marca la ruta como rota |
 | ✅ 18 | `network-only` guarda igualmente las respuestas `200` |
 | 20 | ¿Los patrones de `sw.json` llevan el `base`? (→ `cli`; → documentación: la guía del MCP) |
-| 81 | Una página `sw` guarda los datos por ruta y no por URL |
+| ✅ 81 | Una página `sw` guarda los datos por ruta y no por URL |
 
 ### @fudic/core (4)
 

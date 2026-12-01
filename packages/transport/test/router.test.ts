@@ -445,6 +445,26 @@ describe('createRouter — the page cache holds renders, not documents (BUG-02)'
     await r.invalidate('/nope'); // unknown route: no-op
   });
 
+  it('each query string is a page of its own, with its own data, and invalidate drops them all (finding 81)', async () => {
+    const h = harness();
+    h.data.set(`${ORIGIN}_fudic/data/blog/x?tag=a`, '{"data":{"n":1}}');
+    h.data.set(`${ORIGIN}_fudic/data/blog/x?tag=b`, '{"data":{"n":2}}');
+    const r = persistRouter(h);
+    await r.warm('/blog/x');
+    const painted: string[] = [];
+    for (const url of ['blog/x?tag=a', 'blog/x?tag=b', 'blog/x', 'blog/x?tag=a']) {
+      const event = fetchEvent(`${ORIGIN}${url}`);
+      r.handle(event);
+      painted.push(await readAll((await event.responded!).body!));
+      await settle();
+    }
+    expect(painted.map((html) => /x:(\d+)/u.exec(html)?.[1])).toEqual(['1', '2', '42', '1']);
+    expect([...(await h.stores.pages.keys())].sort()).toEqual([`${ORIGIN}blog/x`, `${ORIGIN}blog/x?tag=a`, `${ORIGIN}blog/x?tag=b`]);
+    await r.invalidate('/blog/x');
+    expect(await h.stores.pages.keys()).toEqual([]);
+    expect(await h.stores.data.keys()).toEqual([]);
+  });
+
   it('falls back to the network if the page was evicted after the decision', async () => {
     const h = harness();
     const r = await withPersistedPage(h);

@@ -207,6 +207,13 @@ export interface Router {
   invalidatePattern(pattern: string): Promise<void>;
 }
 
+/** Delete every entry of `store` at `path`, whatever its query string. */
+async function dropPath(store: Store, path: string): Promise<void> {
+  for (const key of await store.keys()) {
+    if (new URL(key).pathname === path) await store.delete(key);
+  }
+}
+
 /** The data endpoint answered with an error: the network serves the navigation (SDD-56 §4.8). */
 class DataUnavailable extends Error {}
 
@@ -242,9 +249,10 @@ export function createRouter(config: RouterConfig): Router {
    * The key of the page cache is the URL THE USER VISITS — the only one the fetch
    * handler has in front of it when it decides. It used to be derived from the record's
    * prerendered-HTML template, which is what turned `pages` into a document cache
-   * (BUG-02 §4.4).
+   * (BUG-02 §4.4). Its query string included: `load` may read it, and `?tag=news` is another
+   * page (finding 81).
    */
-  const pageUrlOf = (pathname: string): string => abs(pathname);
+  const pageUrlOf = (url: URL): string => abs(`${url.pathname}${url.search}`);
   /**
    * Where server functions answer, `base` included (SDD-56 §4.10). Nothing under it is this
    * worker's: not cached, not intercepted, whatever `sw.json` says.
@@ -296,6 +304,7 @@ export function createRouter(config: RouterConfig): Router {
   const fetchData = async (
     record: RouteRecord,
     params: Readonly<Record<string, string>>,
+    search: string,
     chunk: RouteChunk,
   ): Promise<{ data: unknown; layout?: unknown; private?: true }> => {
     // `dataPolicy` IS the "this route resolves something" signal: it is emitted exactly when
@@ -307,7 +316,9 @@ export function createRouter(config: RouterConfig): Router {
     // Data that does not arrive (no network, and no copy to fall back on) is this URL's failure,
     // not the route's: the route still renders the next one (finding 17).
     const response = await stores.data
-      .get(abs(fillParams(table.urls.dataUrl(record.pattern), params)), dataPolicy.policy, dataPolicy.ttl)
+      // With the page's query string: `load` reads `ctx.url.searchParams`, and each query is data
+      // of its own, kept under its own key (finding 81).
+      .get(abs(`${fillParams(table.urls.dataUrl(record.pattern), params)}${search}`), dataPolicy.policy, dataPolicy.ttl)
       .catch(() => {
         throw new DataUnavailable();
       });
@@ -337,7 +348,7 @@ export function createRouter(config: RouterConfig): Router {
         (record.deps ?? []).map((name) => abs(table.urls.depUrl(name))),
       );
       const chunk = exports as unknown as RouteChunk;
-      const { data, layout, private: personal } = await fetchData(record, params, chunk);
+      const { data, layout, private: personal } = await fetchData(record, params, url.search, chunk);
       // The chunk renders with the TOKEN, not with this response's nonce: the same bytes
       // may be persisted and served again, and a nonce is per response (§4.5).
       const ctx: RenderContext = {
@@ -356,7 +367,7 @@ export function createRouter(config: RouterConfig): Router {
       if (record.page?.cache === 'persist' && personal !== true) {
         // The surviving shape of SDD-19's incremental mode: render once per concrete
         // URL and keep the HTML. Opt-in, and its TTL is the data's — never a second one.
-        const pageUrl = pageUrlOf(url.pathname);
+        const pageUrl = pageUrlOf(url);
         const [toResponse, toCache] = stream.tee();
         stream = toResponse;
         void stores.pages
@@ -565,7 +576,7 @@ export function createRouter(config: RouterConfig): Router {
     }
 
     const nonce = asksNonce ? nonceOf() : undefined;
-    const pageUrl = pageUrlOf(url.pathname);
+    const pageUrl = pageUrlOf(url);
     if (pages.has(pageUrl)) {
       return servePage(pageUrl, record.page?.ttl ?? null, nonce, request);
     }
@@ -653,13 +664,14 @@ export function createRouter(config: RouterConfig): Router {
       if (hit === null) {
         return;
       }
-      const pageUrl = pageUrlOf(pathname);
-      pages.delete(pageUrl);
-      await stores.pages.delete(pageUrl);
+      // The page and its data under every query string they were kept with (finding 81).
+      const path = new URL(abs(pathname)).pathname;
+      for (const page of [...pages]) {
+        if (new URL(page).pathname === path) pages.delete(page);
+      }
+      await dropPath(stores.pages, path);
       if (hit.record.dataPolicy !== undefined) {
-        await stores.data.delete(
-          abs(fillParams(table.urls.dataUrl(hit.record.pattern), hit.params)),
-        );
+        await dropPath(stores.data, new URL(abs(fillParams(table.urls.dataUrl(hit.record.pattern), hit.params))).pathname);
       }
     },
 
