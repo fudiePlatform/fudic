@@ -47,7 +47,7 @@ describe('emitRenderChunk — the edge variant', () => {
     expect(code).toContain('export function render(ctx) {');
     expect(code).toContain('return htmlToByteStream(');
     expect(code).toContain('async function* ()');
-    expect(code).toContain('yield* flushHead(page(data, io(ctx), undefined, layout));');
+    expect(code).toContain('yield* flushHead(page($markFields($load.spec.fields, data), io(ctx), undefined, layout));');
   });
 
   it('imports page, the ssr streaming io, and load/paths from fudic:<id>', () => {
@@ -59,7 +59,7 @@ describe('emitRenderChunk — the edge variant', () => {
     expect(code).toContain('import { markPrivate, pageContext, withRequest } from "@fudic/http/server";');
     expect(code).toContain('import { ready as $ready } from "fudic:$root/server";');
     expect(code).toContain('import { load as $load, paths as $paths } from "fudic:routes/customer/[id]";');
-    expect(code).toContain('import { implementation as $impl, runLoad as $runLoad } from "@fudic/http/contract/server";');
+    expect(code).toContain('import { implementation as $impl, runLoad as $runLoad, markFields as $markFields } from "@fudic/http/contract/server";');
   });
 
   it('passes the response nonce through io, for the inline style polyfill', () => {
@@ -152,7 +152,7 @@ describe('emitRenderChunk — the layout resolver (SDD-40)', () => {
   });
 
   it('hands what it resolved to the page, behind the container', () => {
-    expect(edge).toContain('yield* flushHead(page(data, io(ctx), undefined, layout));');
+    expect(edge).toContain('yield* flushHead(page($markFields($load.spec.fields, data), io(ctx), undefined, layout));');
   });
 
   it('the endpoint answers with the two halves in ONE response (§6.10)', () => {
@@ -195,7 +195,7 @@ describe('emitRenderChunk — the layout resolver (SDD-40)', () => {
     expect(withDi).toContain('$runLoad($load, $ctx, false, false)');
     expect(withDi).toContain('withRequest($root, () => layoutProps($ctx, data))');
     expect(withDi).not.toContain('withDi');
-    expect(withDi).toContain('yield* flushHead(page(data, io(ctx), $root, layout));');
+    expect(withDi).toContain('yield* flushHead(page($markFields($load.spec.fields, data), io(ctx), $root, layout));');
   });
 
   it('a route that resolves nothing still hands the layout what the caller passed', () => {

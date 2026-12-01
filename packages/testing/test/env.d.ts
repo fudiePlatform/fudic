@@ -37,3 +37,6 @@ declare module 'fudic:routes/gente' {
   export const rename: import('@fudic/http').ServerFunction<void, string>;
   export const clock: import('@fudic/http').ServerFunction<void, string>;
 }
+declare module 'fudic:forms/held' {
+  export const heldForm: import('@fudic/forms/contract').Form<{ alias: import('@fudic/forms/contract').Str }>;
+}

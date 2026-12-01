@@ -104,7 +104,7 @@ describe('the render wrapper', () => {
     // be built twice for one response. `load` runs inside the request of that container
     // (SDD-56 §4.6), so a bare `inject()` finds it: its ctx carries none.
     expect(code).toContain('withRequest($root, () => $ready.then(() => $runLoad($load, $ctx, false, false)))');
-    expect(code).toContain('yield* flushHead(page(data, io(ctx), $root, layout));');
+    expect(code).toContain('yield* flushHead(page($markFields($load.spec.fields, data), io(ctx), $root, layout));');
   });
 
   it('names nothing of the injector on a route without a single DI call', () => {
@@ -125,7 +125,7 @@ describe('the render wrapper', () => {
     expect(code).toContain('const $root = iocRoot();');
     expect(code).not.toContain('withDi');
     expect(code).not.toContain('publishedSeed');
-    expect(code).toContain('yield* flushHead(page(data, io(ctx), undefined, layout));');
+    expect(code).toContain('yield* flushHead(page($markFields($load.spec.fields, data), io(ctx), undefined, layout));');
   });
 });
 
