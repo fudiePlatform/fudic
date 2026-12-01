@@ -488,16 +488,17 @@ código que corren dev y preview. En Node, con `@fudic/server`:
 ```js
 import { createServer as listen } from 'node:http';
 import { createServer } from '@fudic/server';
-import { diskSpool, nodeMiddleware, staticPages } from '@fudic/server/node';
+import { diskSpool, nodeApp, staticPages } from '@fudic/server/node';
 import { config, createApp } from './.fudic/edge/server.mjs';
 
 const app = createApp({ prerendered: staticPages('dist') });
-const serve = nodeMiddleware(createServer(app, { ...config, spool: diskSpool, secret: process.env.FUDIC_SECRET }), { notFound: true });
-listen((req, res) => serve(req, res, () => res.writeHead(404).end())).listen(3000);
+const server = createServer(app, { ...config, spool: diskSpool, secret: process.env.FUDIC_SECRET });
+listen(nodeApp(server, 'dist')).listen(3000);
 ```
 
-- `fetch` responde `null` a lo que no es de la app (un fichero de `dist`): sírvelos antes, o pon
-  los ficheros estáticos delante.
+- `nodeApp` sirve las páginas, después los ficheros de `dist` y, al final, `_error.fud` con un
+  `404` para la navegación a la que nadie respondió. Montado a mano, el orden es el mismo:
+  `nodeMiddleware(server)`, `staticFiles(dir)` y `nodeMiddleware(server, { notFound: true })` el último.
 - Opciones: `secureCookies` (por defecto `true`), `trustProxy` (lee `Forwarded` /
   `X-Forwarded-*` para la URL pública, detrás de un proxy del que te fías; también
   `"serve": { "trustProxy": true }` en `fudic.json`), `secret` (firma el token de CSRF), `uploads`

@@ -389,6 +389,38 @@ describe('a route (step 8)', () => {
   });
 });
 
+describe("paramFallback: 'notFound' (finding 16)", () => {
+  const data: RenderModule = { render: () => streamOf('<p>rendered</p>'), data: async () => streamOf('frame') };
+  const app = (prerenderedOnly: boolean) =>
+    createServer(testApp({ routes: [{ pattern: '/blog/:slug', module: data, prerenderedOnly }], pages: { '/blog/hello': '<p>hello</p>' } }));
+
+  it('a value the build prerendered is served, page and data', async () => {
+    expect(await (await app(true).fetch(navigate('/blog/hello')))!.text()).toBe('<p>hello</p>');
+    expect(await (await app(true).fetch(new Request('http://app.test/_fudic/data/blog/hello')))!.text()).toBe('frame');
+  });
+
+  it('any other value is not the app’s, page or data: the host’s 404', async () => {
+    expect(await app(true).fetch(navigate('/blog/other'))).toBeNull();
+    expect(await app(true).fetch(new Request('http://app.test/_fudic/data/blog/other'))).toBeNull();
+  });
+
+  it('without it, the same value is rendered on demand', async () => {
+    expect(await (await app(false).fetch(navigate('/blog/other')))!.text()).toBe('<p>rendered</p>');
+    expect(await (await app(false).fetch(new Request('http://app.test/_fudic/data/blog/other')))!.text()).toBe('frame');
+  });
+
+  it('in the workbench’s own build, a criterion’s request is still painted on demand', async () => {
+    const key = Symbol.for('fudic.bench');
+    (globalThis as Record<symbol, unknown>)[key] = { criterionOf: () => 'r-1.c' };
+    try {
+      const benched = createServer(testApp({ routes: [{ pattern: '/blog/:slug', module: data, prerenderedOnly: true }] }), { bench: true });
+      expect(await (await benched.fetch(navigate('/blog/other')))!.text()).toBe('<p>rendered</p>');
+    } finally {
+      delete (globalThis as Record<symbol, unknown>)[key];
+    }
+  });
+});
+
 describe('a failure of load or layout', () => {
   it('a Redirect: its status and Location, with what load wrote', async () => {
     const mod: RenderModule = {

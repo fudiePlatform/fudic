@@ -5,7 +5,7 @@
 
 <head>
   <title>&#64;fudic/server · Fudic</title>
-  <meta name="description" content="Referencia de &#64;fudic/server: createServer y sus opciones, FudicServer, y el adaptador de Node con nodeMiddleware, staticPages, staticFiles y diskSpool.">
+  <meta name="description" content="Referencia de &#64;fudic/server: createServer y sus opciones, FudicServer, y el adaptador de Node con nodeApp, nodeMiddleware, staticPages, staticFiles y diskSpool.">
   <link rel="canonical" href="https://fudic.dev/docs/reference/server">
   <meta property="og:type" content="article">
   <meta property="og:title" content="&#64;fudic/server · Fudic">
@@ -74,8 +74,9 @@
 <p><code>@@fudic/server/node</code> lo monta en un servidor de Node, o como middleware de Connect, Express o Vite. Guía: <a href="/docs/server/running#node">Ponerlo en marcha</a>.</p>
 
 <ui-code>
-<pre><code>import &#123; createServer &#125; from "@@fudic/server";
-import &#123; diskSpool, nodeMiddleware, staticFiles, staticPages &#125; from "@@fudic/server/node";
+<pre><code>import &#123; createServer as listen &#125; from "node:http";
+import &#123; createServer &#125; from "@@fudic/server";
+import &#123; diskSpool, nodeApp, staticPages &#125; from "@@fudic/server/node";
 import &#123; config, createApp &#125; from "./.fudic/edge/server.mjs";
 
 const app = createApp(&#123; prerendered: staticPages("dist") &#125;);
@@ -84,14 +85,14 @@ const server = createServer(app, &#123;
   spool: diskSpool,
   secret: process.env.FUDIC_SECRET,
 &#125;);
-const serve = nodeMiddleware(server, &#123; notFound: true &#125;);
-const files = staticFiles("dist");</code></pre>
+listen(nodeApp(server, "dist")).listen(3000);</code></pre>
 </ui-code>
 
 <ul>
+  <li><strong><code>nodeApp(server, dir)</code></strong>: la app entera, en su orden: las páginas, después los ficheros de <code>dir</code> y, al final, la página de error con un <code>404</code> para la navegación a la que nadie respondió. Sirve como manejador de <code>node:http</code> o como middleware <code>(req, res, next)</code>; con <code>next</code>, le pasa lo que queda sin responder.</li>
   <li><strong><code>nodeMiddleware(server, &#123; notFound? &#125;)</code></strong>: un middleware <code>(req, res, next)</code>. Envía el <code>103 Early Hints</code> en HTTP/2. Con <code>notFound: true</code>, una petición a la que nada respondió recibe la página de error; si no, pone las cabeceras de los estáticos y llama a <code>next()</code>.</li>
   <li><strong><code>staticPages(dir)</code></strong>: lee las páginas que pintó el build, los <code>index.html</code> de <code>dist</code>.</li>
-  <li><strong><code>staticFiles(dir)</code></strong>: sirve los ficheros de <code>dist</code> con su tipo.</li>
+  <li><strong><code>staticFiles(dir)</code></strong>: sirve los ficheros de <code>dist</code> con su tipo. Para montarlo a mano, va entre <code>nodeMiddleware(server)</code> y <code>nodeMiddleware(server, &#123; notFound: true &#125;)</code>, como hace <code>nodeApp</code>.</li>
   <li id="disk-spool"><strong><code>diskSpool</code></strong>: los ficheros subidos esperan en ficheros temporales, que se borran al terminar.</li>
 </ul>
 

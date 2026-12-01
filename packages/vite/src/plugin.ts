@@ -2519,7 +2519,14 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           files: { manifest: `/${manifestFileName}`, ...(swConfig === null ? {} : { worker: `/${DEV_SW_URL}` }) },
           routes: file.routes.map((record) => {
             const chunk = edge.entries.get(record.pattern);
-            return { pattern: record.pattern, hints: record.hints ?? [], ...(chunk !== undefined ? { file: chunk } : {}) };
+            return {
+              pattern: record.pattern,
+              hints: record.hints ?? [],
+              ...(chunk !== undefined ? { file: chunk } : {}),
+              // `ssg` is what the build wrote and nothing else: with params, `paramFallback:
+              // 'notFound'` (finding 16), whose other values are a 404 on the server too.
+              ...(record.mode === 'ssg' ? { prerenderedOnly: true } : {}),
+            };
           }),
           errorPages: errorPages.flatMap((page) => {
             const chunk = chunkOf(page.route.pattern);

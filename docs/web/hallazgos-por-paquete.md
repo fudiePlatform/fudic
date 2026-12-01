@@ -22,7 +22,7 @@ aparece.
 | @fudic/typecheck | 1 | 1 |  | 0 |
 | @fudic/vite | 21 | 2 |  | 19 |
 | @fudic/config | 5 |  |  | 5 |
-| @fudic/server | 4 | 1 |  | 3 |
+| @fudic/server | 4 | 3 |  | 1 |
 | @fudic/transport | 5 |  |  | 5 |
 | @fudic/core | 4 | 4 |  | 0 |
 | @fudic/dom | 2 | 2 |  | 0 |
@@ -33,12 +33,12 @@ aparece.
 | @fudic/testing | 7 | 1 |  | 6 |
 | @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
 | @fudic/cli | 36 | 1 |  | 35 |
-| @fudic/mcp | 4 |  |  | 4 |
+| @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
-| Documentación | 12 | 3 |  | 9 |
-| **Total** | **153** | **58** |  | **95** |
+| Documentación | 12 | 4 |  | 8 |
+| **Total** | **154** | **61** |  | **93** |
 
 ## Cómo se arreglan
 
@@ -175,8 +175,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 12 | Una función que monte las tres piezas en su orden (→ documentación) |
-| 16 | `paramFallback: 'notFound'` no se respeta en el servidor |
+| ✅ 12 | Una función que monte las tres piezas en su orden (→ documentación) |
+| ✅ 16 | `paramFallback: 'notFound'` no se respeta en el servidor |
 | ✅ 50 | El nonce del script en línea en la CSP (→ `compiler`) |
 | 107 | Ninguna respuesta da un `304`: sin `ETag`, y con el nonce de por medio |
 
@@ -300,7 +300,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | CLI-33 | La página que crea `fudic new` es un «Home» vacío |
 | CLI-34 | `fudic test` y `fudic spec` no ejecutan nada en una app con `pnpm-workspace.yaml` |
 
-### @fudic/mcp (4)
+### @fudic/mcp (5)
 
 | Nº | Hallazgo |
 |---|---|
@@ -308,6 +308,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 48 | El hash del aspecto no incluye las hojas de la guía ni los tokens |
 | 49 | Solo encuentra el proyecto por la carpeta en la que arranca |
 | 101 | `fudic_generate` acepta un nombre sin el prefijo; un test cambiado en la fase `view` sin aviso |
+| 112 | El ejemplo de `shadowOf` del tema «testing» espera la hoja `base` y el componente no la adopta |
 
 ### @fudic/language-server (3)
 
@@ -341,7 +342,7 @@ Son textos que no cambian lo que hace el código:
 | ✅ 22 | Diagnósticos desfasados (FUD0392, FUD0397, FUD0398, FUD1340, FUD1097), comentarios de `@fudic/vite` y de `bootstrap.ts` (`strategy()` ya salió de `@fudic/core`) |
 | 38 | TSDoc que no dice lo que hace el código: `date`, `tracking`, `emit`, `Task.progress`, `Control.dirty`, `Validator`, `token()`, `CookieOptions.secure` |
 | 27 | `/formularios` y el README de `@fudic/forms` |
-| 12 | El orden de los middlewares en `node-server.mjs` y en el README de `@fudic/server` |
+| ✅ 12 | El orden de los middlewares en `node-server.mjs` y en el README de `@fudic/server` |
 | 46 | El comentario de `terms/given/route.js` y el README de `@fudic/terms` |
 | 20 | `packages/mcp/guide/config.md:53` |
 | 30 | El README de `@fudic/history`, si se decide decir quién apunta las ejecuciones |
@@ -387,7 +388,7 @@ Estimado a partir del texto de cada hallazgo, sin haber abierto el código de ca
   - Generadores nuevos: CLI-7, CLI-11, CLI-12, CLI-20.
   - La página de bienvenida de `fudic new`: CLI-33.
   - Otros: 4, 17, 30, 47, 48, 69, 70, 72, 87, 92, 97, 101, 104, CLI-23.
-  - Hay que investigar antes de saber cuánto cuestan: 35, 52, 75, 105.
+  - Hay que investigar antes de saber cuánto cuestan: 35, 52, 75, 105, 112.
 - **Difíciles** (tocan el diseño): 6, 10, 15, 50, 53, 55, 68, 81, 84, 91, 107, 108, CLI-27.
 
 ## Por qué los tests al 100 % no los cazaron

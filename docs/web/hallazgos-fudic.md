@@ -318,6 +318,9 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   (la app, los ficheros, la página de error), sin copiar el código del ejemplo.
 - **Qué debería hacer.** Corregir el orden en el ejemplo y en el README. Mejor aún, una función de
   `@fudic/server/node` que monte las tres piezas en su orden, para que nadie tenga que acertarlo.
+- **Resuelto el 2026-12-01.** `nodeApp(server, dir)` de `@fudic/server/node` monta la app, los
+  ficheros de `dir` y la página de error en ese orden, como manejador de `node:http` o como
+  middleware. El ejemplo, el README, la guía del MCP y la web lo usan.
 
 ## 13. Los diagnósticos de `sw.json` no salen nunca
 
@@ -364,6 +367,9 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   remite la opción al capítulo del plugin de Vite.
 - **Qué debería hacer.** Que el servidor responda `404` para un valor fuera de `paths` cuando la
   opción lo pide.
+- **Resuelto el 2026-12-01.** `server.mjs` marca las rutas `ssg` con `prerenderedOnly`, y el
+  servidor solo sirve de ellas lo que el build prerenderizó: otro valor, página o datos, cae en el
+  `404`. En la preview y en Node.
 
 ## 17. Sin red, unos datos que no llegan marcan la ruta como rota hasta reiniciar
 
@@ -1926,3 +1932,13 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Llevar los dos encabezados al light DOM: un `<slot name="title">` en el
   componente y el `<h2 slot="title">` (o `<h3>`) en cada página que lo usa (`index.fud`,
   `blog/index.fud`, `vista.fud` y `di.fud`).
+
+## 112. El ejemplo de `shadowOf` del tema «testing» de la guía del MCP falla
+
+- **Qué pasó.** Arreglando el 12 (2026-12-01), al pasar `test/guide-examples.test.ts` de
+  `@fudic/mcp`: «the unit tests the testing topic shows pass» falla, con o sin los cambios de ese
+  arreglo. El test de `app-button` que enseña el tema (`packages/mcp/guide/testing.md:170` y
+  `packages/mcp/guide/es/testing.md:170`) espera `adoptedStyleSheets: ['base', 'self']` y el
+  componente adopta solo `['self']`, tanto `via: 'ssr'` como `via: 'client'`.
+- **Qué debería hacer.** Averiguar cuál de los dos está mal: si un componente sin la guía ya no
+  adopta `base`, corregir el ejemplo en las dos guías; si debería adoptarla, es del runtime.

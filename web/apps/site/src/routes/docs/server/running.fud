@@ -60,15 +60,15 @@ const response = await server.fetch(request);</code></pre>
 
 <h2 id="node">En producción, en Node</h2>
 
-<p><code>@@fudic/server/node</code> trae las piezas para montarlo sobre <code>node:http</code>:</p>
+<p><code>@@fudic/server/node</code> trae lo necesario para montarlo sobre <code>node:http</code>:</p>
 
 <ul>
-  <li><code>nodeMiddleware(server)</code>: pasa cada petición a la app, y a la siguiente pieza si no es suya.</li>
-  <li><code>staticPages(dir)</code> y <code>staticFiles(dir)</code>: las páginas prerenderizadas y el resto de ficheros del build.</li>
+  <li><code>nodeApp(server, dir)</code>: la app entera. Responde con las páginas, después con los ficheros del build y, al final, con la página de error para lo que nadie ha respondido.</li>
+  <li><code>staticPages(dir)</code>: las páginas que el build dejó prerenderizadas.</li>
   <li><code>diskSpool()</code>: guarda en disco los ficheros que se suben, en vez de en memoria.</li>
 </ul>
 
-<p>El orden importa: primero la app, después los ficheros del build y, al final, la página de error para lo que nadie ha respondido.</p>
+<p>El orden de <code>nodeApp</code> es el único que funciona: con la página de error antes que los ficheros, una pestaña abierta en <code>/logo.svg</code> pide HTML y recibe la página de error. Si montas las piezas a mano (<a href="/docs/reference/server#node">Referencia</a>), respeta ese orden.</p>
 
 <p>El puerto y el secreto de <code>csrf</code> vienen del entorno. El secreto solo hace falta con <code>token true</code>, y suele ir en <code>FUDIC_SECRET</code>.</p>
 

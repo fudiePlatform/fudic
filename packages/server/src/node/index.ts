@@ -9,8 +9,10 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { isAbsolute, join, relative } from 'node:path';
 import type { EarlyHints, FetchHooks, FudicServer } from '../types.js';
 
+import { staticFiles } from './files.js';
+
 export { diskSpool } from './spool.js';
-export { staticFiles } from './files.js';
+export { staticFiles };
 
 /**
  * A Node request as a `Request`, whose `signal` aborts when the client goes away before the
@@ -241,6 +243,34 @@ export function nodeMiddleware(server: FudicServer, options: NodeMiddlewareOptio
         return sendResponse(res, response);
       })
       .catch(next);
+  };
+}
+
+/**
+ * The whole app on Node, its three pieces in the only order that works (finding 12): the app
+ * (`fetch`), then the build's files under `dir`, then `_error.fud` as a `404` for a navigation
+ * nothing answered. The error page last: before the files, a tab opened on `/logo.svg` asks for
+ * HTML and would get it instead of the file.
+ *
+ * A request listener for `node:http` as it is, or a Connect middleware: with a `next`, what is
+ * still unanswered goes on to it; without one, it ends as a bare `404`, and an error as a `500`.
+ */
+export function nodeApp(
+  server: FudicServer,
+  dir: string,
+): (req: IncomingMessage, res: ServerResponse, next?: (error?: unknown) => void) => void {
+  const pages = nodeMiddleware(server);
+  const files = staticFiles(dir);
+  const notFound: NodeMiddleware = (req, res, next) => {
+    server
+      .notFound(toRequest(req, res), hooksFor(req, res))
+      .then((response) => (response === null ? next() : sendResponse(res, response)))
+      .catch(next);
+  };
+  return (req, res, next = (error) => void res.writeHead(error === undefined ? 404 : 500).end()) => {
+    // Each piece hands an error straight to `next`, and only what it left unanswered to the next piece.
+    const then = (step: () => void) => (error?: unknown) => (error === undefined ? step() : next(error));
+    pages(req, res, then(() => files(req, res, then(() => notFound(req, res, next)))));
   };
 }
 

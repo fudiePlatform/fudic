@@ -239,8 +239,9 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
     const benched = options.bench === true && route.renders && benchCriterionOf(request) !== undefined;
     const served = benched ? null : await prerenderedPage(route, pathname, request, hooks);
     if (served !== null) return served;
-    // No prerendered file and nothing to render it with: this route produced nothing to serve.
-    if (!route.renders) return null;
+    // No prerendered file and nothing to render it with, or a path the route does not own: this
+    // route produced nothing to serve.
+    if (!route.renders || (route.prerenderedOnly === true && !benched)) return null;
     const nonce = nonceFor();
     // A page dev refuses is not served at all: `fetch` rejects, and the host shows why.
     await options.prepare?.(route);
@@ -307,7 +308,10 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
     if (pathname.startsWith(DATA_PREFIX)) {
       const routePath = pathname.slice(DATA_PREFIX.length) || '/';
       const route = matchRoute(routes, routePath);
-      return route === null || !route.renders ? null : data(route, routePath, request);
+      if (route === null || !route.renders) return null;
+      // A path the build did not prerender is not the route's, its data neither.
+      if (route.prerenderedOnly === true && (await app.prerendered(routePath)) === null) return null;
+      return data(route, routePath, request);
     }
 
     // `_error.fud`'s own URL, where `errorPages` sends a call that failed (SDD-56 §4.8), in the

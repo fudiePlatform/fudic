@@ -13,6 +13,11 @@ export interface AppRoute {
   readonly pattern: string;
   /** Whether the server can render it on demand: it has a render module. */
   readonly renders: boolean;
+  /**
+   * Only the paths the build prerendered are its own: any other value of its params is not the
+   * app's, page or data (`paramFallback: 'notFound'`, finding 16). Absent: false.
+   */
+  readonly prerenderedOnly?: boolean;
   /** Its `Link` values, for the `103` and the final response (SDD-73). */
   hints(): Promise<readonly string[]>;
 }

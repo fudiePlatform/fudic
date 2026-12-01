@@ -51,6 +51,7 @@ export interface RouteSpec {
   readonly module?: RenderModule;
   readonly hints?: readonly string[];
   readonly prerendered?: string;
+  readonly prerenderedOnly?: boolean;
 }
 
 export interface AppSpec {
@@ -64,6 +65,8 @@ export interface AppSpec {
   readonly routes?: readonly RouteSpec[];
   readonly errorPages?: Readonly<Record<string, ErrorPage>>;
   readonly functions?: (options: FunctionsOptions) => Handler;
+  /** Prerendered pages by concrete path, for a route with params. */
+  readonly pages?: Readonly<Record<string, string>>;
 }
 
 /** The app `spec` describes. A route without a module does not render; one with `prerendered` has a page. */
@@ -72,6 +75,7 @@ export function testApp(spec: AppSpec = {}): ServerApp {
   const table: AppRoute[] = routes.map((r) => ({
     pattern: r.pattern,
     renders: r.module !== undefined,
+    ...(r.prerenderedOnly === true ? { prerenderedOnly: true } : {}),
     hints: async () => r.hints ?? [],
   }));
   return {
@@ -86,7 +90,7 @@ export function testApp(spec: AppSpec = {}): ServerApp {
     routes: () => table,
     module: async (pattern) => routes.find((r) => r.pattern === pattern)!.module!,
     errorPage: async (locale) => spec.errorPages?.[locale ?? ''] ?? null,
-    prerendered: async (pathname) => routes.find((r) => r.prerendered !== undefined && r.pattern === pathname)?.prerendered ?? null,
+    prerendered: async (pathname) => spec.pages?.[pathname] ?? routes.find((r) => r.prerendered !== undefined && r.pattern === pathname)?.prerendered ?? null,
     ...(spec.functions !== undefined ? { functions: spec.functions } : {}),
   };
 }
