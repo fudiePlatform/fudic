@@ -166,6 +166,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   the old /_fudic/0.0.1-9f3ea82f/dom/trusted.js in the browser: its name has no hash». Se
   reproduce, pues, fuera de este worktree. La página «Las cachés del navegador» enseñaba el runtime
   en `/_fudic/0.0.1/…`, sin el hash del paquete, y no nombraba `/fudic-boot-*.js`; corregida.
+- **Resuelto el 2026-12-01.** La plantilla da un año de caché a todo lo que el build nombra con hash: `/assets/**`, `/_fudic/**`, `/fudic-main-*.js` y `/fudic-boot-*.js`, en un solo bloque, porque varias rutas seguidas en columna 0 comparten las cabeceras de debajo. Una ruta sin cabeceras es `FUD1540`, una ruta con coma da `FUD1557`, `isHashedName` cuenta el hash de una carpeta (el runtime ya no da el `FUD1552` falso) y esas rutas de Fudic no dan `FUD1553` cuando una app no tiene alguna.
 
 ## 6. No hay forma de escribir un estilo en línea que cambie
 
@@ -1742,6 +1743,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `assets.headers` (como el service worker); `nosniff` solo cuenta en scripts y hojas. Queda la
   plantilla de `fudic new` y la línea en `KNOWN` (con el resto de la CLI), y volver a medir con
   Observatory cuando Fudic sirva HTTPS en local (SDD-90).
+- **Resuelto en config, cli y language-server el 2026-12-01.** `fudic new` escribe `X-Content-Type-Options: nosniff` en `page.headers` y en el `/**` de `assets.headers`; la cabecera está en `KNOWN` (el editor completa `nosniff`, da `FUD1543` con otro valor y su hover enlaza a MDN). Los `page.headers` y `assets.headers` de `tutorials/` la llevan, y el tutorial `observatory` ya no tiene el paso de añadirla: medido de nuevo, B+ (80) de entrada y A+ (120, 12 de 12) con `trustProxy`. Queda en vite la pila del «de paso», y la decisión del aviso de `trustProxy`.
 
 ## 96. `Permissions-Policy` solo se comprueba por su sintaxis
 
@@ -1757,6 +1759,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `none`, que es lo que quiere decir quien lo escribe.
 - **De paso.** Con un `FUD1543` en `page.headers`, `fudic dev` escribe el error pero sigue mandando
   el valor que no vale; `pnpm build` sí se para.
+- **Resuelto en config el 2026-12-01.** Se comprueban también los miembros de la lista: solo `*`, `self`, `src` y orígenes entre comillas. `camera=none` es `FUD1543` con «expected camera=() to allow it nowhere». Queda en vite el «de paso»: con el servidor en marcha, `fudic dev` dice el error y sigue mandando el valor.
 
 ## 97. Un `<script src>` en el cuerpo de una página sale sin nonce, y nadie avisa
 
@@ -1822,6 +1825,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Con `fudic.json` inválido, dar solo el error de lo que falla y no seguir
   con comprobaciones que dependen de él. Y aceptar `"2024"` como año, o decir en `FUD0725` que va
   sin comillas.
+- **Resuelto el 2026-12-01.** Decidido: el año va sin comillas, y `FUD0725` lo dice («"2024" is a string: write the year without quotes, 2024»). Con `fudic.json` inválido el build da solo ese error: `FUD0726` no sale (el `id` no falta, no se leyó) y el typecheck no arranca, así que no hay `FUD1524` contra el nivel por defecto.
 
 ## 101. Con el MCP, un componente puede nacer sin el prefijo y un test cambiar sin que nadie avise
 
@@ -2010,3 +2014,14 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   componente adopta solo `['self']`, tanto `via: 'ssr'` como `via: 'client'`.
 - **Qué debería hacer.** Averiguar cuál de los dos está mal: si un componente sin la guía ya no
   adopta `base`, corregir el ejemplo en las dos guías; si debería adoptarla, es del runtime.
+
+## 113. Con un error en un `.headers`, `fudic dev` no arranca y vuelca el error como objeto
+
+- **Qué pasó.** Arreglando el 96 (2026-12-01), con `Permissions-Policy: camera=none` en
+  `page.headers` antes de arrancar, `fudic dev` dice «error when starting dev server:» y vuelca el
+  objeto entero del error: `[Error: page.headers:18:21 - error FUD1543: …] { id: '…', loc: { file,
+  line, column }, frame: '…', fudic: { diagnostics: [ [Object] ] }, plugin: 'fudic' }`. El mismo
+  error escrito con el servidor en marcha sale en dos líneas limpias y el servidor sigue.
+- **Qué debería hacer.** Arrancar igual en los dos casos: o no arranca y lo dice en sus dos líneas,
+  o arranca y lo dice como al guardar. Hoy el mismo fichero da dos comportamientos según cuándo se
+  escriba.

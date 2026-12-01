@@ -70,6 +70,14 @@ describe('vite build — fudic.json and the id', () => {
     expect(failure).toContain('FUD0726');
   }, 180000);
 
+  it('a malformed fudic.json with an id stops on what is wrong, not on a missing id', async () => {
+    const failure = await buildProject({ sw: true, config: JSON.stringify({ id: 'shop', baseline: { target: '2024' } }) });
+
+    expect(failure).toContain('FUD0725');
+    expect(failure).toContain('write the year without quotes');
+    expect(failure).not.toContain('FUD0726');
+  }, 180000);
+
   it('a project without sw.json and without an id builds green (criterion 12)', async () => {
     expect(await buildProject({})).toBeNull();
   }, 180000);
@@ -92,10 +100,10 @@ describe('readProject — a broken fudic.json breaks the build (SDD-50 §4.6)', 
     expect(result.errors.map((d) => [d.code, d.severity])).toEqual([['FUD0725', 'error']]);
   });
 
-  it('a malformed file under a Service Worker is also missing an id', () => {
+  it('a malformed file under a Service Worker is only malformed: its id was not read, not missing', () => {
     const result = readProject('/p', true, io);
 
-    expect(result.errors.map((d) => d.code)).toEqual(['FUD0725', 'FUD0726']);
+    expect(result.errors.map((d) => d.code)).toEqual(['FUD0725']);
   });
 
   it('a good id under a Service Worker is nothing at all', () => {

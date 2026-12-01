@@ -104,13 +104,17 @@ X-Custom: anything
 - `# fud-disable-next-line FUD1547: por qué` silencia un warning en la línea siguiente, como en
   cualquier fichero.
 
-`assets.headers` abre un bloque por ruta, con sus cabeceras sangradas debajo:
+`assets.headers` abre un bloque por ruta, con sus cabeceras sangradas debajo. Varias rutas, una debajo de otra, comparten un bloque:
 
 ```text path=assets.headers
 /**
   Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
 
 /assets/**
+/_fudic/**
+/fudic-main-*.js
+/fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable
 
 /legacy.js
@@ -121,6 +125,9 @@ X-Custom: anything
 - **Gana la ruta más específica, cabecera por cabecera**: una ruta sin comodines gana a cualquier
   patrón; entre patrones, el que tiene más caracteres literales; si empatan, el primero.
 - Un valor vacío no envía esa cabecera a los ficheros del bloque.
+- Una ruta sin nada sangrado debajo es `FUD1540`; una coma no separa rutas (`FUD1557`).
+- La plantilla da un año a todo lo que el build nombra con hash: `/assets/**`, el runtime
+  (`/_fudic/**`) y los scripts de cada página (`/fudic-main-*.js`, `/fudic-boot-*.js`).
 
 La plantilla de `page.headers` es la CSP estricta que pide Lighthouse:
 
@@ -137,6 +144,7 @@ Content-Security-Policy:
   trusted-types fudic
 Referrer-Policy: strict-origin-when-cross-origin
 Cross-Origin-Opener-Policy: same-origin
+X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 ```
 
@@ -157,7 +165,7 @@ Estas las envía fudic, y escribirlas es `FUD1542`: `Content-Type`, `Content-Len
 
 | Código | Qué hacer |
 |---|---|
-| `FUD1540` | Una línea que no es cabecera: escribe `Nombre: valor`, sangra la continuación, dale su ruta en `assets.headers`. |
+| `FUD1540` | Una línea que no es cabecera: escribe `Nombre: valor`, sangra la continuación, dale su ruta en `assets.headers`, pon cabeceras bajo una ruta. |
 | `FUD1541` | Una cabecera repetida, o un nombre o valor fuera de ASCII imprimible: deja una, renómbrala. |
 | `FUD1542` | Esa cabecera la envía fudic: quita la línea. |
 | `FUD1543` | La cabecera no admite ese valor: escribe uno de los que da el mensaje. En `page.headers` y `sw.headers`, quita la cabecera en vez de dejarla vacía. |
@@ -174,6 +182,7 @@ Estas las envía fudic, y escribirlas es `FUD1542`: `Content-Type`, `Content-Len
 | `FUD1554` | Un fichero de cabeceras que no se aplica a nada: una librería no se sirve, y `sw.headers` necesita `sw.json`. Bórralo. |
 | `FUD1555` | Trusted Types rechazará el string que se pasa a ese sumidero: construye el HTML con el DOM, o pasa un `TrustedHTML`. |
 | `FUD1556` | La política guarda una fuente que fudic ya no necesita: quítala. |
+| `FUD1557` | Una ruta de `assets.headers` con una coma: escribe cada ruta en su línea. |
 
 `FUD1545`, `FUD1548`, `FUD1551`–`FUD1553` y `FUD1556` necesitan la salida: los dice el build, y el
 editor después de un build. `fudic_check` dice todos los demás.

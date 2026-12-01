@@ -283,10 +283,15 @@ describe('the bulbs (§3.8)', () => {
     const block = await bulbs(serviceOver(), assetsDoc, rangeOf(assetsDoc, '/fudic-sw.js'));
     expect(applied(assetsDoc, block.find((a) => a.title === 'Remove the line')!)).toBe('/**\n  Cache-Control: no-cache\n');
 
-    const empty = '/fudic-routes.json\n/**\n  Cache-Control: no-cache\n';
-    const emptyDoc = docOf('assets.headers', empty);
-    const alone = await bulbs(serviceOver(), emptyDoc, rangeOf(emptyDoc, '/fudic-routes.json'));
-    expect(applied(emptyDoc, alone.find((a) => a.title === 'Remove the line')!)).toBe('/**\n  Cache-Control: no-cache\n');
+    // A path that shares its block with the path below: only its line goes, the headers stay the other's.
+    const shared = '/fudic-routes.json\n/**\n  Cache-Control: no-cache\n';
+    const sharedDoc = docOf('assets.headers', shared);
+    const alone = await bulbs(serviceOver(), sharedDoc, rangeOf(sharedDoc, '/fudic-routes.json'));
+    expect(applied(sharedDoc, alone.find((a) => a.title === 'Remove the line')!)).toBe('/**\n  Cache-Control: no-cache\n');
+    const last = '/**\n/fudic-routes.json\n  Cache-Control: no-cache\n';
+    const lastDoc = docOf('assets.headers', last);
+    const below = await bulbs(serviceOver(), lastDoc, rangeOf(lastDoc, '/fudic-routes.json'));
+    expect(applied(lastDoc, below.find((a) => a.title === 'Remove the line')!)).toBe('/**\n  Cache-Control: no-cache\n');
 
     const nested = '/**\n  Content-Type: x\n';
     const nestedDoc = docOf('assets.headers', nested);

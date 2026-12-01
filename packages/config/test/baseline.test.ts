@@ -62,6 +62,8 @@ describe('baseline in fudic.json', () => {
     [['widely'], 'it is neither a level nor an object'],
     [{ target: 'widely', only: [] }, '"only" is neither "target" nor "allow"'],
     [{ target: 'soon' }, '"target": "soon" is not "widely", "newly" or a year from 2015 to 2026'],
+    [{ target: '2024' }, '"target": "2024" is a string: write the year without quotes, 2024'],
+    ['2024', '"2024" is a string: write the year without quotes, 2024'],
     [{ allow: 'popover' }, '"allow" is not an array'],
     [{ allow: ['popover', 3] }, '"allow" holds 3, which is not a feature id'],
   ])('%j is FUD0725 with the problem baseline, on the key (criterion 15)', (value, reason) => {

@@ -101,13 +101,17 @@ X-Custom: anything
   Without it there is no nonce: the server does not make one and the HTML carries none.
 - `# fud-disable-next-line FUD1547: why` silences a warning on the next line, as in any file.
 
-`assets.headers` opens a block per path, its headers indented below:
+`assets.headers` opens a block per path, its headers indented below. Several paths one under the other share one block:
 
 ```text path=assets.headers
 /**
   Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
 
 /assets/**
+/_fudic/**
+/fudic-main-*.js
+/fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable
 
 /legacy.js
@@ -118,6 +122,9 @@ X-Custom: anything
 - **The most specific path wins, header by header**: a path without wildcards beats any pattern;
   between patterns, the one with more literal characters; on a tie, the first one.
 - An empty value sends nothing to the files of that block.
+- A path with nothing indented below it is `FUD1540`; a comma does not separate paths (`FUD1557`).
+- The template gives a year to everything the build names with a hash: `/assets/**`, the runtime
+  (`/_fudic/**`) and the scripts of each page (`/fudic-main-*.js`, `/fudic-boot-*.js`).
 
 The template of `page.headers` is the strict CSP Lighthouse asks for:
 
@@ -134,6 +141,7 @@ Content-Security-Policy:
   trusted-types fudic
 Referrer-Policy: strict-origin-when-cross-origin
 Cross-Origin-Opener-Policy: same-origin
+X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 ```
 
@@ -154,7 +162,7 @@ fudic sends these itself, and writing them is `FUD1542`: `Content-Type`, `Conten
 
 | Code | What to do |
 |---|---|
-| `FUD1540` | A line that is no header: write `Name: value`, indent a continuation, give `assets.headers` its path. |
+| `FUD1540` | A line that is no header: write `Name: value`, indent a continuation, give `assets.headers` its path, put headers under a path. |
 | `FUD1541` | A header written twice, or a name or value out of printable ASCII: keep one, rename it. |
 | `FUD1542` | fudic sends that header itself: remove the line. |
 | `FUD1543` | The header does not take that value: write one the message lists. In `page.headers` and `sw.headers`, remove a header instead of leaving it empty. |
@@ -171,6 +179,7 @@ fudic sends these itself, and writing them is `FUD1542`: `Content-Type`, `Conten
 | `FUD1554` | A headers file that applies to nothing: a library is not served, and `sw.headers` needs a `sw.json`. Delete it. |
 | `FUD1555` | Trusted Types will refuse a string handed to that sink: build the HTML with the DOM, or pass a `TrustedHTML`. |
 | `FUD1556` | The policy keeps a source fudic no longer needs: remove it. |
+| `FUD1557` | A path of `assets.headers` with a comma: write each path on its own line. |
 
 `FUD1545`, `FUD1548`, `FUD1551`–`FUD1553` and `FUD1556` need the output: the build says them, and
 the editor after a build. `fudic_check` says every other one.

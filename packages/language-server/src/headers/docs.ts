@@ -36,6 +36,10 @@ export const HEADER_DOCS: Readonly<Record<string, { readonly name: string; reado
     name: 'Referrer-Policy',
     text: 'What the `Referer` of a request says. `back` reads the path within the origin: `no-referrer`, `origin` and `strict-origin` leave it empty.',
   },
+  'x-content-type-options': {
+    name: 'X-Content-Type-Options',
+    text: '`nosniff`: the browser trusts the `Content-Type` and does not guess it, so a script or a stylesheet served as something else is refused. Also in `assets.headers`, on `/**`.',
+  },
 };
 
 /** By name: every CSP3 directive. */

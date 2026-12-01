@@ -233,6 +233,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   creada: con `curl -sI` sobre `fudic preview`, `/assets/guide-…css` sale con `immutable` y
   `/fudic-boot-321ca934.js`, con hash, con `no-cache`. El tutorial añade a mano el bloque de
   `/fudic-boot-*.js`, y deja fuera `/_fudic/**` por el falso `FUD1552`.
+- **Resuelto el 2026-12-01.** Con el 5: la plantilla nace con los cuatro patrones en un solo bloque, y además con `nosniff` en `/**` (nº 95 de hallazgos-fudic).
 
 ## 10. No hay generador para una hoja que los componentes eligen (`styles`)
 

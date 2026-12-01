@@ -82,7 +82,8 @@ function directiveEnd(policy: CspPolicy, name: Span): number {
 
 /**
  * What «Remove the line» removes for a diagnostic at `at`: the header that starts on its line with
- * its continuations, the block whose path is on it with its headers, or else that line alone.
+ * its continuations, the block whose path is on it with its headers (only the path, when other paths
+ * share them), or else that line alone.
  */
 function lineExtent(file: HeadersFile, at: number): Span {
   const { text } = file;
@@ -94,7 +95,9 @@ function lineExtent(file: HeadersFile, at: number): Span {
   const here = (span: Span): boolean => span.start >= start && span.start < lineEnd(start);
   const spans = file.entries.flatMap((entry): Span[] => {
     if ('pattern' in entry) {
-      const last = entry.headers.at(-1);
+      // Paths one under the other share their headers: removing one of them leaves the rest theirs.
+      const shared = file.entries.some((other) => other !== entry && 'pattern' in other && other.headers === entry.headers);
+      const last = shared ? undefined : entry.headers.at(-1);
       return [{ start: entry.span.start, end: last?.span.end ?? entry.span.end }, ...entry.headers.map((h) => h.span)];
     }
     return [entry.span];

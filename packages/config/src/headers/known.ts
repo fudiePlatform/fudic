@@ -7,6 +7,7 @@
 import {
   cacheControl,
   COOP_VALUES,
+  NOSNIFF_VALUES,
   oneOf,
   permissionsPolicy,
   REFERRER_VALUES,
@@ -34,6 +35,7 @@ const TABLE: readonly KnownHeader[] = [
   { name: 'Strict-Transport-Security', check: strictTransportSecurity },
   { name: 'Cross-Origin-Opener-Policy', check: oneOf(COOP_VALUES), values: COOP_VALUES },
   { name: 'Referrer-Policy', check: referrerPolicy, values: REFERRER_VALUES },
+  { name: 'X-Content-Type-Options', check: oneOf(NOSNIFF_VALUES), values: NOSNIFF_VALUES },
 ];
 
 /** By lower-case name. */
@@ -51,3 +53,10 @@ export const FUDIC_HEADERS: Readonly<Record<HeadersKind, ReadonlySet<string>>> =
 
 /** The files fudic serves with its own headers: a block of `assets.headers` for one is `FUD1542`. */
 export const FUDIC_PATHS: readonly string[] = ['/fudic-sw.js', '/fudic-routes.json'];
+
+/**
+ * What the build emits with a hash outside `assetsDir`: the runtime, with the hash in its folder, and
+ * the scripts of each page. The template caches them a year. Whether a build has each one depends
+ * on the app (no page that hydrates, no `fudic-main`), so a path of these that matches nothing is no typo.
+ */
+export const FUDIC_HASHED_PATHS: readonly string[] = ['/_fudic/**', '/fudic-main-*.js', '/fudic-boot-*.js'];

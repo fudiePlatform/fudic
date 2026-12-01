@@ -19,6 +19,9 @@ export const REFERRER_VALUES = [
   'unsafe-url',
 ] as const;
 
+/** `X-Content-Type-Options` has one value. */
+export const NOSNIFF_VALUES = ['nosniff'] as const;
+
 /** The referrer policies that do not send the path within the origin, which `back` reads. */
 const REFERRER_WITHOUT_PATH: ReadonlySet<string> = new Set(['no-referrer', 'origin', 'strict-origin']);
 
@@ -113,11 +116,28 @@ const INNER = `\\((?:\\s*${ITEM})*\\s*\\)`;
 const PARAMS = `(?:;${KEY}(?:=${ITEM})?)*`;
 const MEMBER = new RegExp(`^${KEY}(?:=(?:${INNER}|${ITEM}))?${PARAMS}$`, 'u');
 
-/** `Permissions-Policy`: a structured dictionary (RFC 8941), `feature=(allowlist)`. */
+/** What an allowlist holds: `*`, `self`, `src` or an origin between double quotes. */
+const ALLOWED = /^(?:\*|self|src|"[^"\\]*")$/u;
+
+/**
+ * `Permissions-Policy`: a structured dictionary (RFC 8941), `feature=(allowlist)`. The syntax is not
+ * enough: `camera=none` is a valid dictionary, but `none` is no member of an allowlist, and the
+ * browser drops the feature's line, so the camera is not turned off.
+ */
 export function permissionsPolicy(ctx: ValueCtx): readonly FileDiagnostic[] {
-  return partsOf(ctx.segments, ',')
-    .filter((part) => !MEMBER.test(part.text))
-    .map((part) => wrong(ctx, part, 'feature=(allowlist), such as camera=() or geolocation=(self)'));
+  return partsOf(ctx.segments, ',').flatMap((part) => {
+    if (!MEMBER.test(part.text)) return [wrong(ctx, part, 'feature=(allowlist), such as camera=() or geolocation=(self)')];
+    const [feature = '', value] = part.text.split(';')[0]!.split(/=(.*)/su);
+    if (value === undefined) return [];
+    const items = value.startsWith('(') ? (value.slice(1, -1).match(/"[^"\\]*"|\S+/gu) ?? []) : [value];
+    const bad = items.find((item) => !ALLOWED.test(item));
+    if (bad === undefined) return [];
+    const expected =
+      bad === 'none'
+        ? `${feature}=() to allow it nowhere`
+        : `*, self, src or "https://origin" in ${feature}=(…), or ${feature}=() to allow it nowhere`;
+    return [wrong(ctx, part, expected)];
+  });
 }
 
 function wrong(ctx: ValueCtx, part: Piece, expected: string): FileDiagnostic {

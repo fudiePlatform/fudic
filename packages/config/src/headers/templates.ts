@@ -23,6 +23,7 @@ Content-Security-Policy:
   trusted-types fudic
 Referrer-Policy: strict-origin-when-cross-origin
 Cross-Origin-Opener-Policy: same-origin
+X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 `,
   sw: `# The headers of /fudic-sw.js. A Service Worker does not inherit the page's policy.
@@ -34,11 +35,18 @@ Content-Security-Policy:
 `,
   assets: `# The headers of the app's static files, by path without the base.
 # The most specific path wins, header by header. An empty value sends nothing.
+# Several paths one under the other share the headers below them.
 
 /**
   Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
 
+# What the build names with a hash: a new version is a new name, so the old one can stay.
+# /_fudic/ is the runtime, /fudic-main-*.js and /fudic-boot-*.js the scripts of each page.
 /assets/**
+/_fudic/**
+/fudic-main-*.js
+/fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable
 `,
 };

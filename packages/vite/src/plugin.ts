@@ -1304,8 +1304,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // In a child process, WHILE the build bundles (`startBackgroundCheck`): it used to block
       // here for one to two seconds before anything was compiled. The verdict is still the
       // first thing the build says — `report` waits for it before any batch that has something
-      // to say, and `buildEnd` before the build is allowed to finish.
-      if (!isDev) {
+      // to say, and `buildEnd` before the build is allowed to finish. Not with a malformed
+      // `fudic.json`, which stops the build below: the check would judge the project against
+      // the defaults (a `FUD1524` at `widely`) and speak before the error that matters.
+      if (!isDev && !project.errors.some((d) => d.severity === 'error')) {
         const check = startBackgroundCheck(root);
         runningCheck = check;
         verdict = check.report.then((report) => {

@@ -46,12 +46,12 @@ describe('what the manifest carries', () => {
     expect(headers.page['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
     expect(headers.page['Content-Security-Policy']).toContain("script-src 'nonce-{nonce}' 'strict-dynamic'");
     expect(headers.sw).toEqual({ 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-eval'" });
-    expect(headers.assets.map((rule) => rule.pattern)).toEqual(['/assets/**', '/**']);
+    expect(headers.assets.map((rule) => rule.pattern)).toEqual(['/fudic-main-*.js', '/fudic-boot-*.js', '/assets/**', '/_fudic/**', '/**']);
   });
 
   it('dev, without the page CSP nor HSTS; the rest as it is (criterion 28)', () => {
     const headers = devHeadersOf(manifestHeadersOf(app().config));
-    expect(Object.keys(headers.page)).toEqual(['Referrer-Policy', 'Cross-Origin-Opener-Policy']);
+    expect(Object.keys(headers.page)).toEqual(['Referrer-Policy', 'Cross-Origin-Opener-Policy', 'X-Content-Type-Options']);
     expect(headers.sw).toEqual(manifestHeadersOf(app().config).sw);
   });
 
@@ -127,6 +127,15 @@ describe('assets.headers against the build (§3.4)', () => {
     expect(isHashedName('assets/app-adjuntos-CXRWQ5TD.js.map')).toBe(true);
     expect(isHashedName('assets/h/di-owner.ioc-Cgv3q_WR.js')).toBe(true);
     expect(isHashedName('logo.svg')).toBe(false);
+    // The runtime keeps its names under a folder with the hash: that folder changes instead.
+    expect(isHashedName('_fudic/0.0.1-689426ec/core/effect.js')).toBe(true);
+    expect(isHashedName('_fudic/0.0.1/core/effect.js')).toBe(false);
+  });
+
+  it("the runtime under /_fudic/** takes immutable without FUD1552, and fudic's paths this build lacks are no FUD1553", () => {
+    const runtime = builtFilesOf(['_fudic/0.0.1-689426ec/core/effect.js', 'assets/main-1a2B3c4D.js'], []);
+    expect(checkAssets(rules(HEADERS_TEMPLATES.assets), runtime, null)).toEqual([]);
+    expect(codes(checkAssets(rules('/nada-*.js\n  X-A: 1\n/fudic-main-*.js\n  X-A: 1\n'), runtime, null))).toEqual(['FUD1553']);
   });
 
   it('the template says nothing', () => {

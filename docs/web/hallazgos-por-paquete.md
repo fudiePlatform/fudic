@@ -20,8 +20,8 @@ aparece.
 | @fudic/compiler | 25 | 23 |  | 2 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 21 | 2 |  | 19 |
-| @fudic/config | 5 |  |  | 5 |
+| @fudic/vite | 22 | 3 |  | 19 |
+| @fudic/config | 5 | 3 | 1 | 1 |
 | @fudic/server | 4 | 3 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 37 | 2 |  | 35 |
+| @fudic/cli | 37 | 2 | 1 | 34 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **156** | **80** |  | **76** |
+| **Total** | **157** | **84** | **2** | **71** |
 
 ## Cómo se arreglan
 
@@ -136,13 +136,13 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 57 | FUD1152 con `<` sobre un `const` cuyo tipo es un literal |
 | ✅ 70 | Un fixture que no da una prop obligatoria no es un error: `$Props` llega como `any` a los `.ts` (desde `testing`) |
 
-### @fudic/vite (21)
+### @fudic/vite (22)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 1 | La preview no comprime |
 | 4 | Precargar las fuentes de la guía (→ `config`) |
-| 5 | Falso positivo de FUD1552 en `isHashedName`; que `/_fudic/` sea de Fudic (→ `config`) |
+| ✅ 5 | Falso positivo de FUD1552 en `isHashedName`; que `/_fudic/` sea de Fudic (→ `config`) |
 | 13 | Los diagnósticos de `sw.json` se pierden |
 | 15 | `"dev": "preview"` no pinta |
 | 19 | Cualquier opción de `load` anula los `defaults`; nadie lee la opción `prerender` |
@@ -161,16 +161,17 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 83 | `originRuntime` no aplica `assets.headers` en una app con `base` |
 | 89 | No ve un catálogo que no existía cuando compiló la página |
 | 92 | El id del build no cambia con la línea `load` ni con `sw.headers` |
+| 113 | Con un error en un `.headers`, `fudic dev` no arranca y vuelca el error como objeto |
 
 ### @fudic/config (5)
 
 | Nº | Hallazgo |
 |---|---|
 | 4 | `"guide": { "preload": [...] }` |
-| 5 | Plantilla de `assets.headers`, varias rutas por bloque, bloque vacío como error, aviso por la coma |
-| CLI-9 | `assets.headers` de `fudic new` deja sin caché lo que emite Fudic (se arregla con el 5) |
-| 96 | `Permissions-Policy` solo se comprueba por su sintaxis (→ `vite`: `fudic dev` manda el valor con `FUD1543`) |
-| 100 | Un `baseline` mal escrito trae un `FUD0726` falso; `"2024"` entre comillas (→ `vite`: el `FUD1524` de antes de fallar) |
+| ✅ 5 | Plantilla de `assets.headers`, varias rutas por bloque, bloque vacío como error, aviso por la coma |
+| ✅ CLI-9 | `assets.headers` de `fudic new` deja sin caché lo que emite Fudic (se arregla con el 5) |
+| ◐ 96 | `Permissions-Policy` solo se comprueba por su sintaxis (→ `vite`: `fudic dev` sigue mandando el valor tras el `FUD1543`) |
+| ✅ 100 | Un `baseline` mal escrito trae un `FUD0726` falso; `"2024"` entre comillas (→ `vite`: el `FUD1524` de antes de fallar) |
 
 ### @fudic/server (4)
 
@@ -267,7 +268,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 20 | `fudic g app` escribe `"/assets/**"` sin el `base` |
 | 30 | `fudic spec` y `fudic test` no escriben en el `.fudlog` (→ `history`) |
 | 90 | `fudic translate` no avisa de un `t()` con una variable, y borra su traducción |
-| 95 | La plantilla de `page.headers` y `assets.headers` sin `X-Content-Type-Options: nosniff` (→ `config`: la línea en `KNOWN`; → `vite`: la pila de `FUD1543` en el build) |
+| ◐ 95 | La plantilla de `page.headers` y `assets.headers` sin `X-Content-Type-Options: nosniff` (→ `vite`: la pila de `FUD1543` en el build) |
 | CLI-1 | `fudic new` dentro de un repo git hace su propio `git init` |
 | CLI-2 | `fudic new --workspace` dentro de un workspace pnpm crea uno anidado |
 | CLI-3 | Sin Service Worker, el README y `page.headers` siguen hablando de él (→ `config`: `headers/templates.ts`) |
@@ -358,7 +359,6 @@ Son textos que no cambian lo que hace el código:
 | Nº | Paquete | Qué hay que decidir |
 |---|---|---|
 | 95 | `server` | ¿Avisar cuando llegan cabeceras de un proxy y `trustProxy` está apagado? |
-| 100 | `config` | ¿`"2024"` entre comillas vale como año, o lo dice `FUD0725`? |
 | CLI-11 | `cli` | ¿Hay un `fudic build`, o el build sigue siendo el script de Vite? |
 | CLI-20 | `cli` | ¿Una opción de `fudic new` o un `fudic add agent <entorno>`? ¿Para qué agentes? |
 | CLI-23 | `cli` | ¿La guía trae la fuente recortada, o la del sistema? |

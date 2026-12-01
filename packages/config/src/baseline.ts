@@ -136,6 +136,10 @@ function readTarget(value: unknown): Target | { readonly reason: string } {
   if (value === 'widely' || value === 'newly') return value;
   const last = lastYear();
   if (typeof value === 'number' && Number.isInteger(value) && value >= FIRST_YEAR && value <= last) return value;
+  // A year is a number, as `widely` is a word: the quotes are the mistake, so they are what it says.
+  if (typeof value === 'string' && /^\d+$/u.test(value)) {
+    return { reason: `${JSON.stringify(value)} is a string: write the year without quotes, ${value}` };
+  }
   return { reason: `${JSON.stringify(value)} is not "widely", "newly" or a year from ${FIRST_YEAR} to ${last}` };
 }
 
