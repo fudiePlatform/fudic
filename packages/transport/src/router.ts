@@ -27,7 +27,7 @@ import {
   type RouteTable,
   type CachePolicy,
 } from './manifest.js';
-import { isPrivate, type Store } from './store.js';
+import { isFresh, isPrivate, type Store } from './store.js';
 import { hydrateNameOf } from './urls.js';
 import { readFrames, typesOfShape, type FramesShape } from '@fudic/http/wire/frames';
 
@@ -153,6 +153,8 @@ export interface RouterConfig {
   readonly runtime?: { readonly prefix: string; readonly store: Store };
   /** Injected for tests; defaults to 128 random bits per response. */
   readonly nonce?: () => string;
+  /** The clock a persisted page's age is read with. Injected for tests; defaults to `Date.now`. */
+  readonly now?: () => number;
   /** Base for resolving manifest paths. Defaults to the SW's own location. */
   readonly origin?: string;
   /** The rescue network (§4.13). Injected so the fallback path is testable. */
@@ -217,6 +219,7 @@ function defaultOrigin(): string {
 export function createRouter(config: RouterConfig): Router {
   const { table, linker, stores } = config;
   const nonceOf = config.nonce ?? newNonce;
+  const now = config.now ?? ((): number => Date.now());
   // No `{nonce}` in `page.headers`, no nonce: none is made and none is written (SDD-84 §4.7).
   const asksNonce = wantsNonce(table.headers);
   const net = config.net ?? ((request: Request): Promise<Response> => fetch(request));
@@ -268,12 +271,16 @@ export function createRouter(config: RouterConfig): Router {
    * Nothing enters `pages` by download; what is there was produced by `render` and
    * carries `NONCE_TOKEN`, not a literal nonce — a reused nonce is not a nonce. So the
    * substitution happens HERE, with the nonce of THIS response (§4.5).
+   *
+   * Its TTL is its data's (`ttl`): past it, the page is dropped and the network serves this one,
+   * as if it had never been kept (finding 14). The next visit renders it again, with new data.
    */
-  const servePage = async (url: string, nonce: string | undefined, request: Request): Promise<Response> => {
+  const servePage = async (url: string, ttl: number | null, nonce: string | undefined, request: Request): Promise<Response> => {
     const cached = await stores.pages.match(url);
-    if (cached === undefined) {
+    if (cached === undefined || !isFresh(cached, ttl, now())) {
       pages.delete(url);
-      return net(request); // evicted between the decision and here
+      if (cached !== undefined) await stores.pages.delete(url);
+      return net(request); // evicted between the decision and here, or expired
     }
     const html = await cached.text();
     return new Response(nonce === undefined ? html : applyNonce(html, nonce), { headers: pageHeaders(nonce) });
@@ -297,11 +304,13 @@ export function createRouter(config: RouterConfig): Router {
     if (dataPolicy === undefined) {
       return { data: {} };
     }
-    const response = await stores.data.get(
-      abs(fillParams(table.urls.dataUrl(record.pattern), params)),
-      dataPolicy.policy,
-      dataPolicy.ttl,
-    );
+    // Data that does not arrive (no network, and no copy to fall back on) is this URL's failure,
+    // not the route's: the route still renders the next one (finding 17).
+    const response = await stores.data
+      .get(abs(fillParams(table.urls.dataUrl(record.pattern), params)), dataPolicy.policy, dataPolicy.ttl)
+      .catch(() => {
+        throw new DataUnavailable();
+      });
     // A `load` that threw: a 404, a redirect, a 500. Not this worker's to paint — the server
     // answers the navigation with its error page or its `Location` (SDD-56 §4.8).
     if (!response.ok) throw new DataUnavailable();
@@ -558,7 +567,7 @@ export function createRouter(config: RouterConfig): Router {
     const nonce = asksNonce ? nonceOf() : undefined;
     const pageUrl = pageUrlOf(url.pathname);
     if (pages.has(pageUrl)) {
-      return servePage(pageUrl, nonce, request);
+      return servePage(pageUrl, record.page?.ttl ?? null, nonce, request);
     }
     // Capability, not label: a record with no chunk cannot be rendered here, whatever
     // its mode says. That is also what removes the `record.chunk!` assertion (§4.6.3).

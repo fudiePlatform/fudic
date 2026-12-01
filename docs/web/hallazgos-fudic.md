@@ -344,6 +344,8 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
 - **Cómo se resolvió en la web.** La página «Datos y páginas en caché» cuenta la regla como está
   diseñada.
 - **Qué debería hacer.** Comprobar la edad del HTML guardado contra `page.ttl` antes de servirlo.
+- **Resuelto el 2026-12-01.** `servePage` mira la edad de la página guardada contra `page.ttl`:
+  pasada, la borra y la sirve la red; la siguiente visita la vuelve a pintar con datos nuevos.
 
 ## 15. `"dev": "preview"` registra el Service Worker, pero nunca pinta
 
@@ -381,6 +383,8 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   - El rescate por la red también falla, porque no hay conexión.
 - **Qué debería hacer.** Distinguir un fallo de datos de uno de enlace: el primero no debe matar la
   ruta.
+- **Resuelto el 2026-12-01.** Unos datos que no llegan cuentan como los de un `load` que falla: la
+  navegación va a la red, sin `link-error`, y la ruta sigue viva. Comprobado en Chrome sin red.
 
 ## 18. `network-only` guarda igualmente las respuestas `200`
 
@@ -390,6 +394,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   - La copia no se lee nunca, pero ocupa espacio, y la guía del MCP dice «nunca se guarda».
   - SDD-69 §1 lo señaló, y solo se arregló el caso privado.
 - **Qué debería hacer.** No escribir en la caché con `network-only`.
+- **Resuelto el 2026-12-01.** Con `network-only`, `Store.get` ya no escribe la respuesta en la caché.
 
 ## 19. Una opción cualquiera en la línea de `load` anula los `defaults` del plugin
 

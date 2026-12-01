@@ -171,7 +171,7 @@ export function isPrivate(response: Response): boolean {
 }
 
 /** A cached response is fresh when it has no TTL, or its stamp is within it. */
-function isFresh(response: Response, ttl: number | null, now: number): boolean {
+export function isFresh(response: Response, ttl: number | null, now: number): boolean {
   if (ttl === null) {
     return true;
   }
@@ -188,8 +188,11 @@ export function createStore(config: StoreConfig): Store {
     await config.cache.put(url, seal(response, now()));
   };
 
-  /** One network request per URL at a time; every caller gets its own clone. */
-  const fromNetwork = async (target: Request | string, key: string): Promise<Response> => {
+  /**
+   * One network request per URL at a time; every caller gets its own clone. `keep: false` is
+   * `network-only`: the copy would never be read, so it is never written (finding 18).
+   */
+  const fromNetwork = async (target: Request | string, key: string, keep = true): Promise<Response> => {
     let pending = inFlight.get(key);
     if (pending === undefined) {
       pending = net(typeof target === 'string' ? new Request(target) : target).finally(() => {
@@ -208,7 +211,7 @@ export function createStore(config: StoreConfig): Store {
     // `cache.put` THROWS on a 206 and a `<video>` with a `Range` is enough to hit it; and
     // the `catch` so that an exhausted quota cannot turn a good response into a network
     // error (BUG-04 §4.4).
-    if (master.status === 200) {
+    if (keep && master.status === 200) {
       await put(key, master.clone()).catch(() => undefined);
     }
     return master.clone();
@@ -218,7 +221,7 @@ export function createStore(config: StoreConfig): Store {
     async get(target: Request | string, policy: CachePolicy, ttl: number | null): Promise<Response> {
       const key = keyOf(target);
       if (policy === 'network-only') {
-        return fromNetwork(target, key);
+        return fromNetwork(target, key, false);
       }
       const cached = await config.cache.match(key, QUERY);
 

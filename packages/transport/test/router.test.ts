@@ -322,6 +322,54 @@ describe('createRouter.handle — the synchronous decision', () => {
     expect(await h.stores.pages.keys()).toEqual([`${ORIGIN}blog/x`]);
   });
 
+  it('a persisted page expires with its data: past its ttl it is dropped and the network serves it (finding 14)', async () => {
+    const h = harness();
+    const routes = FILE.routes.map((route) =>
+      route.pattern === '/blog/:slug' ? { ...route, page: { cache: 'persist' as const, ttl: 1000 } } : route,
+    );
+    let later = 0;
+    const r = router(h, { table: compileManifest({ ...FILE, routes }), now: () => Date.now() + later });
+    await r.warm('/blog/x');
+    const first = fetchEvent(`${ORIGIN}blog/x`);
+    r.handle(first);
+    await readAll((await first.responded!).body!);
+    await settle();
+    // Within its ttl: from the page cache, no request.
+    const kept = fetchEvent(`${ORIGIN}blog/x`);
+    r.handle(kept);
+    await readAll((await kept.responded!).body!);
+    expect(h.network.filter((url) => url === `${ORIGIN}blog/x`)).toEqual([]);
+    // Past it: the network, and the page is gone.
+    later = 2000;
+    const expired = fetchEvent(`${ORIGIN}blog/x`);
+    r.handle(expired);
+    await expired.responded;
+    expect(h.network.filter((url) => url === `${ORIGIN}blog/x`)).toEqual([`${ORIGIN}blog/x`]);
+    expect(await h.stores.pages.keys()).toEqual([]);
+  });
+
+  it('data that does not arrive (offline) leaves the navigation to the network, and the route alive (finding 17)', async () => {
+    const h = harness();
+    let offline = true;
+    const net = async (request: Request): Promise<Response> => {
+      if (offline && request.url.includes('/_fudic/data/')) throw new TypeError('Failed to fetch');
+      return h.net(request);
+    };
+    const dead: string[] = [];
+    const r = router(h, { onDead: (p: string) => dead.push(p), stores: { ...h.stores, data: createStore({ cache: fakeCache().cache, net }) } });
+    await r.warm('/blog/x');
+    const failed = fetchEvent(`${ORIGIN}blog/x`);
+    r.handle(failed);
+    const rescued = await failed.responded!;
+    expect(rescued.headers.get('x-fudic-fallback')).toBeNull();
+    expect(dead).toEqual([]);
+    // Back online, the worker still renders the route.
+    offline = false;
+    const next = fetchEvent(`${ORIGIN}blog/x`);
+    r.handle(next);
+    expect(await readAll((await next.responded!).body!)).toContain('x:42');
+  });
+
   it('SDD-69 criterion 16: a page painted with data that came private is served and not persisted', async () => {
     const h = harness();
     const net = async (request: Request): Promise<Response> =>
