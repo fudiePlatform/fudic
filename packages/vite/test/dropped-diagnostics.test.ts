@@ -222,14 +222,12 @@ describe('the nested passes', () => {
 
   it('a diagnostic the host already said is not said again by a pass', async () => {
     // The host compiled the route first and reported its FUD0051; the passes compile it again
-    // with the same reporter, and the same file, span and code is the same diagnostic.
+    // with the same reporter, and the same file, span, code and message is the same diagnostic.
     const reporter = new BuildReporter(root);
     const file = join(root, 'routes', 'broken.fud');
     const host = context();
-    const span = analyzePage(BROKEN_PAGE).diagnostics[0]!.span;
-    expect(() =>
-      reporter.report(host, [{ severity: 'error', code: 'FUD0051', message: 'stray', span }], file),
-    ).toThrow();
+    const said = analyzePage(BROKEN_PAGE).diagnostics[0]!;
+    expect(() => reporter.report(host, [said], file)).toThrow();
     await expect(
       runLinkPass(root, '/', [broken()], nodeIo(), { sourcemap: false, minify: false }, undefined, undefined, undefined, reporter),
     ).resolves.toBeDefined();
