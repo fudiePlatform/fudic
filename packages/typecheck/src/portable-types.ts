@@ -152,18 +152,17 @@ class PortableTypes {
 
   /** `$required<$C0, 'a'>(⟨tag⟩)`: the props its type still asks for are the missing ones (`FUD1154`). */
   #required(arg: ts.Expression): void {
-    const at = stretchOf(this.client.mappings, arg.getStart(this.file), arg.getEnd());
-    const wanted = this.#checker.getContextualType(arg);
-    if (at === undefined || wanted === undefined) return;
-    const props = this.#checker.getPropertiesOfType(wanted).map((prop) => prop.name);
+    // The projection writes it as one stretch over the tag, and the call gives it its type.
+    const at = stretchOf(this.client.mappings, arg.getStart(this.file), arg.getEnd())!;
+    const props = this.#checker.getPropertiesOfType(this.#checker.getContextualType(arg)!).map((prop) => prop.name);
     if (props.length > 0) this.#report(FUD1154({ span: at, tag: this.document.source.slice(at.start, at.end), props }));
   }
 
   /** `$intoSlot<$S0>('titel')`: a name the parent's slots do not have (`FUD1155`). */
   #intoSlot(arg: ts.Expression, slots: ts.TypeNode): void {
-    const literal = arg as Partial<ts.StringLiteral>;
-    if (typeof literal.text !== 'string' || literal.text === '') return;
-    // One stretch, quotes included, over the name the author wrote.
+    // Always a literal: one stretch, quotes included, over the name the author wrote. None for
+    // `slot=""`, whose literal is the anchor of the completion and holds no name.
+    const literal = arg as ts.StringLiteral;
     const at = stretchOf(this.client.mappings, arg.getStart(this.file), arg.getEnd());
     if (at === undefined) return;
     const type = this.#checker.getTypeFromTypeNode(slots);

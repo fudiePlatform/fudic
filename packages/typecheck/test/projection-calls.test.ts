@@ -49,7 +49,7 @@ ${markup}
 
 const CASES: Readonly<Record<string, string>> = {
   missing: user('', '<app-alert></app-alert>\n<app-alert .tone="info"></app-alert>\n<app-alert .text="hola"></app-alert>'),
-  slot: user('', '<app-alert .text="x"><h2 slot="titel">t</h2><p slot="footer">f</p></app-alert>\n<div><b slot="nada">x</b></div>'),
+  slot: user('', '<app-alert .text="x"><h2 slot="titel">t</h2><p slot="footer">f</p></app-alert>\n<div><b slot="nada">x</b></div>\n<app-alert .text="y"><i slot="">i</i></app-alert>'),
   signal: user('const count = signal(0);', '<output>@count</output> <output>@count()</output> <output>@(count)</output>'),
   ref: user('let dialog: HTMLDialogElement | null = null;', '<dialog ref="@dialog"></dialog>\n<p>@dialog</p>'),
   narrowed: user('const stock = 0;', '@if (stock === 0) { <p>none</p> } else if (stock < 5) { <p>few</p> }'),
