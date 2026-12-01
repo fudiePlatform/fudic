@@ -261,6 +261,8 @@ export function createRouter(config: RouterConfig): Router {
   /** The CSRF token of a page (SDD-81 §3.13): per user, so never cached and never intercepted. */
   const csrfPath = new URL(abs(table.urls.assetUrl(CSRF_PATH.slice(1)))).pathname;
   const notMine = (url: URL): boolean => url.pathname.startsWith(fnPrefix) || url.pathname === csrfPath;
+  /** The app's `base` as a path, with its trailing slash: `/admin/`, or `/`. */
+  const appRoot = new URL(abs(table.urls.assetUrl(''))).pathname;
 
   /**
    * The headers of a page this worker paints: all of `page.headers` but HSTS, which a browser
@@ -403,10 +405,16 @@ export function createRouter(config: RouterConfig): Router {
    * also matched a shell entry would serve it from `data-<build>` and leave the
    * precached copy unread forever — which is exactly the bug (BUG-01 §4.1).
    */
-  /** The class a path belongs to, or `null` when no rule claims it. */
+  /**
+   * The class a path belongs to, or `null` when no rule claims it. A pattern of `sw.json` is
+   * written without the app's `base`, as `assets.headers` is (finding 20): `/assets/**` of an
+   * app under `/admin/` claims `/admin/assets/…`. What is outside the app is no class's.
+   */
   const ruleFor = (pathname: string): ResourceRule | null => {
+    if (!pathname.startsWith(appRoot)) return null;
+    const local = pathname.slice(appRoot.length - 1);
     for (const rule of config.resources ?? []) {
-      if (globMatches(rule.pattern, pathname)) {
+      if (globMatches(rule.pattern, local)) {
         return rule;
       }
     }
@@ -679,11 +687,10 @@ export function createRouter(config: RouterConfig): Router {
       // The concrete URLs this worker holds anything for: every persisted page, and every
       // data entry read back to the page it belongs to.
       const dataRoot = new URL(abs(table.urls.dataUrl(''))).pathname;
-      const root = new URL(abs(table.urls.assetUrl(''))).pathname;
       const held = new Set<string>([...pages].map((page) => new URL(page).pathname));
       for (const key of await stores.data.keys()) {
         const path = new URL(key).pathname;
-        if (path.startsWith(dataRoot)) held.add(`${root}${path.slice(dataRoot.length)}`.replace(/\/{2,}/gu, '/'));
+        if (path.startsWith(dataRoot)) held.add(`${appRoot}${path.slice(dataRoot.length)}`.replace(/\/{2,}/gu, '/'));
       }
       for (const path of held) {
         // The comparison the stub uses too, to tell the page its own data is stale.

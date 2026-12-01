@@ -99,7 +99,7 @@
 
 <p>Los ficheros de <code>/assets/</code> llevan un hash en el nombre: un contenido nuevo es un nombre nuevo, así que nunca caducan. Por eso la entrada de la plantilla es <code>cache-first</code> sin <code>ttl</code>.</p>
 
-<p>El patrón se compara con la ruta entera de la URL, <code>base</code> incluido: en una app servida en <code>/admin/</code>, es <code>/admin/assets/**</code>.</p>
+<p>El patrón se escribe sin el <code>base</code> de la app, como las rutas de <code>assets.headers</code>: en una app servida en <code>/admin/</code>, <code>/assets/**</code> se aplica a <code>/admin/assets/…</code>.</p>
 
 <h2 id="dev"><code>dev</code></h2>
 

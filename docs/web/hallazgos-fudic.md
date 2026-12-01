@@ -418,6 +418,10 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
 - **Cómo se resolvió en la web.** La página «Configuración» cuenta lo que hace el router: con `base`.
 - **Qué debería hacer.** Decidir una regla. Sin `base` sería coherente con `assets.headers`, que va
   «by path without the base».
+- **Resuelto el 2026-12-01.** Sin `base`: el router compara el patrón con la ruta dentro de la app,
+  y lo que queda fuera de ella no es de ninguna clase. Así la plantilla de `g app` y la guía del MCP
+  ya estaban bien; cambian `examples/workspace/apps/admin/sw.json` y la página «sw.json» de la web.
+  Comprobado en Chrome con una app en `/admin/`.
 
 ## 21. `paths` solo admite textos en su tipo, aunque el prerender acepta objetos
 

@@ -689,6 +689,29 @@ describe('createRouter — the shell has a policy (BUG-01)', () => {
 });
 
 describe('createRouter — resources, ready and invalidate', () => {
+  it('a sw.json pattern is written without the base: /assets/** of an app under /admin/ (finding 20)', async () => {
+    const h = harness();
+    h.data.set(`${ORIGIN}admin/assets/app.js`, 'app');
+    const r = router(h, {
+      table: compileManifest({ ...FILE, base: '/admin/' }),
+      resources: [{ pattern: '/assets/**', policy: 'cache-first', ttl: null }],
+    });
+    const inside = fetchEvent(`${ORIGIN}admin/assets/app.js`, { mode: 'no-cors' });
+    r.handle(inside);
+    expect(await (await inside.responded!).text()).toBe('app');
+    // Outside the app, and the base written in the pattern, claim nothing.
+    const outside = fetchEvent(`${ORIGIN}assets/app.js`, { mode: 'no-cors' });
+    r.handle(outside);
+    expect(outside.responded).toBeNull();
+    const withBase = router(h, {
+      table: compileManifest({ ...FILE, base: '/admin/' }),
+      resources: [{ pattern: '/admin/assets/**', policy: 'cache-first', ttl: null }],
+    });
+    const twice = fetchEvent(`${ORIGIN}admin/assets/app.js`, { mode: 'no-cors' });
+    withBase.handle(twice);
+    expect(twice.responded).toBeNull();
+  });
+
   it('applies a sw.json resource rule to a non-navigation request', async () => {
     const h = harness();
     h.data.set(`${ORIGIN}api/items`, '[]');

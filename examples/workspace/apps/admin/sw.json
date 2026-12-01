@@ -2,7 +2,7 @@
   "shell": [],
   "resources": {
     "assets": {
-      "pattern": "/admin/assets/**",
+      "pattern": "/assets/**",
       "policy": "cache-first",
       "ttl": null,
       "maxEntries": 200

@@ -23,7 +23,7 @@ aparece.
 | @fudic/vite | 21 | 2 |  | 19 |
 | @fudic/config | 5 |  |  | 5 |
 | @fudic/server | 4 | 3 |  | 1 |
-| @fudic/transport | 5 | 4 |  | 1 |
+| @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
 | @fudic/dom | 2 | 2 |  | 0 |
 | @fudic/api | 5 | 5 |  | 0 |
@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 1 |  | 6 |
 | @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
-| @fudic/cli | 36 | 1 |  | 35 |
+| @fudic/cli | 36 | 2 |  | 34 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
-| Documentación | 12 | 4 |  | 8 |
-| **Total** | **154** | **65** |  | **89** |
+| Documentación | 12 | 5 |  | 7 |
+| **Total** | **154** | **68** |  | **86** |
 
 ## Cómo se arreglan
 
@@ -187,7 +187,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 14 | El HTML de `page persist` no caduca nunca |
 | ✅ 17 | Un fallo de datos sin red marca la ruta como rota |
 | ✅ 18 | `network-only` guarda igualmente las respuestas `200` |
-| 20 | ¿Los patrones de `sw.json` llevan el `base`? (→ `cli`; → documentación: la guía del MCP) |
+| ✅ 20 | ¿Los patrones de `sw.json` llevan el `base`? (→ `cli`; → documentación: la guía del MCP) |
 | ✅ 81 | Una página `sw` guarda los datos por ruta y no por URL |
 
 ### @fudic/core (4)
@@ -263,7 +263,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 20 | `fudic g app` escribe `"/assets/**"` sin el `base` |
+| ✅ 20 | `fudic g app` escribe `"/assets/**"` sin el `base` |
 | 30 | `fudic spec` y `fudic test` no escriben en el `.fudlog` (→ `history`) |
 | 90 | `fudic translate` no avisa de un `t()` con una variable, y borra su traducción |
 | 95 | La plantilla de `page.headers` y `assets.headers` sin `X-Content-Type-Options: nosniff` (→ `config`: la línea en `KNOWN`; → `vite`: la pila de `FUD1543` en el build) |
@@ -344,7 +344,7 @@ Son textos que no cambian lo que hace el código:
 | 27 | `/formularios` y el README de `@fudic/forms` |
 | ✅ 12 | El orden de los middlewares en `node-server.mjs` y en el README de `@fudic/server` |
 | 46 | El comentario de `terms/given/route.js` y el README de `@fudic/terms` |
-| 20 | `packages/mcp/guide/config.md:53` |
+| ✅ 20 | `packages/mcp/guide/config.md:53` |
 | 30 | El README de `@fudic/history`, si se decide decir quién apunta las ejecuciones |
 | 43 | El `.md` de FUD1063 |
 | ✅ 6 | Los mensajes de FUD0915 y FUD0132, que proponen `style:` mientras no se emita |
@@ -355,7 +355,6 @@ Son textos que no cambian lo que hace el código:
 
 | Nº | Paquete | Qué hay que decidir |
 |---|---|---|
-| 20 | `transport` | ¿Los patrones de `sw.json` van con `base` o sin él? |
 | 45 | `spec` | ¿Se ejecuta `selfTest` o se deja de exigir? |
 | 46 | `workbench` | ¿Un `pass: false` para el criterio? |
 | 88 | `testing` | ¿`visit('/')` con varios idiomas responde como una redirección, o acepta el idioma como opción? |
