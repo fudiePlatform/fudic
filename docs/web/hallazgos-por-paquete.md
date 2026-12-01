@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
-| @fudic/cli | 36 | 2 |  | 34 |
+| @fudic/cli | 37 | 2 |  | 35 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 5 |  | 7 |
-| **Total** | **155** | **75** |  | **80** |
+| **Total** | **156** | **75** |  | **81** |
 
 ## Cómo se arreglan
 
@@ -260,7 +260,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 46 | Guardar `bench.js` no vuelve a ejecutar; `pass: false` en un `given` o un `when` no para el criterio |
 | 105 | El primer `fudic spec` de un proyecto nuevo acaba en error (Vite optimiza a mitad de la ejecución) |
 
-### @fudic/cli (36)
+### @fudic/cli (37)
 
 | Nº | Hallazgo |
 |---|---|
@@ -300,6 +300,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | CLI-32 | `fudic g showcase` en una app dice «Showcase of  in» |
 | CLI-33 | La página que crea `fudic new` es un «Home» vacío |
 | CLI-34 | `fudic test` y `fudic spec` no ejecutan nada en una app con `pnpm-workspace.yaml` |
+| CLI-35 | Once tests de la suite fallan: pares de `diagnostics/fixtures` que faltan o se han quedado atrás, y la instantánea de `fudic new` |
 
 ### @fudic/mcp (5)
 

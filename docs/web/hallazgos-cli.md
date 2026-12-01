@@ -555,3 +555,21 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué debería hacer.** Saltarse la raíz solo cuando su script es el mismo `fudic test` (o
   `fudic spec`), o cuando el fichero declara `packages`; si no, ejecutarla como cualquier
   proyecto.
+
+## 35. Once tests de la suite de `@fudic/cli` fallan sin que nadie los haya tocado
+
+- **Qué pasó.** Cerrando `testing` (2026-12-01), `pnpm --filter @fudic/cli coverage`: 16 fallos, de
+  los que 11 fallan también solos (los otros cinco, `FUD0890`, `FUD0855`, `FUD0904`, `FUD0909` y
+  `node-deps`, pasan solos: fallaban por la carga de otra suite a la vez). Ninguno toca lo que se
+  cambió ese día:
+  - `test/fixes-*.test.ts`, los pares roto/arreglado de cada código: no hay par en
+    `packages/diagnostics/fixtures/` para `FUD0058`, `FUD0295`, `FUD1154`, `FUD1155`, `FUD1156` ni
+    `FUD1445`; el arreglado de `FUD0096` y `FUD0097` da el aviso `FUD0295` («no component emits
+    "cart-changed"»), y el de `FUD0991` da `FUD1445` (un `<h2>` en `app-card.fud`); el roto de
+    `FUD0161` ya no da `FUD0161`.
+  - `test/workspace/new-compat.test.ts`: la instantánea de `fudic new` no tiene lo que
+    `fudic-globals.d.ts` ganó con los `emits` del bus (`FudicEmits`, `$onChild`…) ni el tipo nuevo
+    de `$sty`.
+- **Qué debería hacer.** Un par en `diagnostics/fixtures` por cada código nuevo, los pares de
+  `FUD0096`, `FUD0097`, `FUD0991` y `FUD0161` al día con los avisos de ahora, y la instantánea
+  regenerada después de mirar el diff.
