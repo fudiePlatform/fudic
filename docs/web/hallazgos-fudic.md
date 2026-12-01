@@ -1502,6 +1502,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   (`const NOTHING = token<number>("nothing"); provide(NOTHING, () => 0);`) compila limpio, pero el
   módulo IoC del componente no lleva la declaración, y el navegador da `NOTHING is not defined` al
   instalar la página. Con el token en un módulo `.ts` importado, funciona.
+- **Resuelto el 2026-12-01.** Una página con `fud-di` y sin dueños monta el árbol con la raíz sola y la siembra: el `Session` del navegador saluda a Ana (comprobado en Chrome). Y el módulo IoC de un componente se lleva las declaraciones de su `@code` que nombra lo que registra, como `const NOTHING = token(…)`.
 
 ## 88. En una app con varios idiomas, `visit('/')` dice que no hay ruta
 

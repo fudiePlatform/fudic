@@ -68,13 +68,19 @@ export function containerOf(node?: number | Container): Container {
 
 const NOTHING = (): void => {};
 
+/** The map of a page with no owner: the root, and no tag. */
+const ROOT_ALONE: IocMap = [[-1], ['']];
+
 /** What the page printed: the parent of each owning node, and the tag that owns it. */
 export type IocMap = readonly [nodes: IocNodes, tags: readonly string[]];
 
 /** What starting the injection of a route takes (SDD-45 §3.4). */
 export interface PageTreeOptions {
-  /** The map, already parsed: where a document keeps its blocks is the document's business. */
-  readonly map: IocMap;
+  /**
+   * The map, already parsed: where a document keeps its blocks is the document's business.
+   * `null` for a page with no owner that still published a seed: the root alone (hallazgo 87).
+   */
+  readonly map: IocMap | null;
   /** The URL of a chunk, derived the one way this application derives them. */
   readonly resolveChunk: (tag: string) => string;
   /** What the server published for the root container, when the route published anything. */
@@ -101,11 +107,8 @@ interface IocModule {
  * Nothing here reads the DOM either. The map arrives parsed, and this package still has no
  * opinion about where a page keeps it.
  */
-export async function installPage({
-  map: [nodes, tags],
-  resolveChunk,
-  seed,
-}: PageTreeOptions): Promise<readonly Container[]> {
+export async function installPage({ map, resolveChunk, seed }: PageTreeOptions): Promise<readonly Container[]> {
+  const [nodes, tags] = map ?? ROOT_ALONE;
   // One module per OWNING tag, by URL — the same arithmetic a hydration chunk uses, so there
   // is no second resolver and nothing new in the manifest. Deduped: a tag that owns three
   // nodes is still one module.

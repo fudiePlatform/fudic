@@ -1482,12 +1482,27 @@ function zoneCode(
   rewritten: ReadonlySet<string> = new Set(),
 ): ZoneCode {
   const imports: OxcNode[] = [];
-  const kept: OxcNode[] = [];
+  const own: OxcNode[] = [];
   for (const stmt of statements) {
     if (is(stmt, 'ImportDeclaration')) imports.push(stmt);
-    else if (keep(stmt)) kept.push(stmt);
+    else own.push(stmt);
   }
-  if (kept.length === 0) return { imports: [], body: [] };
+  const chosen = new Set(own.filter(keep));
+  if (chosen.size === 0) return { imports: [], body: [] };
+  // What the kept statements name and the zone declares comes with them, in source order
+  // (hallazgo 87): `const NOTHING = token(…); provide(NOTHING, …)` registered a token the IoC
+  // module never declared, and the browser stopped at `NOTHING is not defined`.
+  for (let grew = true; grew; ) {
+    grew = false;
+    const named = new Set(freeReferences([...chosen]));
+    for (const stmt of own) {
+      if (!chosen.has(stmt) && topLevelBindings([stmt]).some((name) => named.has(name))) {
+        chosen.add(stmt);
+        grew = true;
+      }
+    }
+  }
+  const kept = own.filter((stmt) => chosen.has(stmt));
   // The names the rewrite consumed do not count as references: `inject(Cart)` became
   // `injectFrom($ioc, Cart)`, so the author's `import { inject }` covers nothing the emitted
   // text says, and the emit writes the import it does need itself.

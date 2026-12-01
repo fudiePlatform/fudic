@@ -24,7 +24,7 @@ aparece.
 | @fudic/config | 5 |  |  | 5 |
 | @fudic/server | 4 | 1 |  | 3 |
 | @fudic/transport | 5 |  |  | 5 |
-| @fudic/core | 4 | 3 |  | 1 |
+| @fudic/core | 4 | 4 |  | 0 |
 | @fudic/dom | 2 | 2 |  | 0 |
 | @fudic/api | 5 | 5 |  | 0 |
 | @fudic/forms | 3 | 3 |  | 0 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 3 |  | 9 |
-| **Total** | **153** | **49** |  | **104** |
+| **Total** | **153** | **50** |  | **103** |
 
 ## Cómo se arreglan
 
@@ -196,7 +196,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 |---|---|
 | ✅ 22 | `strategy()` sigue exportado y nadie lo usa (y los textos, en documentación) |
 | ✅ 39 | `Task.progress` no vuelve a `null` al terminar una llamada |
-| 87 | Sin un componente dueño, la semilla `fud-di` no llega a la raíz (→ `compiler`: un token declarado en el `@code` no va al módulo IoC) |
+| ✅ 87 | Sin un componente dueño, la semilla `fud-di` no llega a la raíz (→ `compiler`: un token declarado en el `@code` no va al módulo IoC) |
 | ✅ 109 | Un emisor dentro de otro componente no levanta a sus receptores del bus |
 
 ### @fudic/dom (2)

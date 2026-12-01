@@ -294,6 +294,14 @@ describe('hydration part by part (§6.18, §6.19)', () => {
     expect(r.injected).toEqual([[[[0, 1]], undefined]]);
   });
 
+  it('hallazgo 87: a seed with no owner on the page still reaches the root', async () => {
+    block(0, { di: { user: 'Ana' } });
+    end();
+    const r = run({ inject: true });
+    await settle();
+    expect(r.injected).toEqual([[null, { user: 'Ana' }]]);
+  });
+
   it('a page that published no container tree injects nothing', async () => {
     block(0, {});
     end();

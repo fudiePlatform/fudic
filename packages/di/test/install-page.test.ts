@@ -43,6 +43,23 @@ describe('installPage', () => {
     expect(await marksOf('panel.ioc')).toEqual([(tree[2] as Container).label]);
   });
 
+  it('hallazgo 87: with no map, the root alone, seeded with what the server published', async () => {
+    const USER = token<string>('user');
+    const asked: string[] = [];
+    const tree = await installPage({
+      map: null,
+      seed: { user: 'Ana' },
+      resolveChunk: (name) => {
+        asked.push(name);
+        return resolveChunk(name);
+      },
+    });
+
+    expect(tree).toHaveLength(1);
+    expect(asked).toEqual([]);
+    expect(injectFrom(tree[0] as Container, USER)).toBe('Ana');
+  });
+
   it('asks once for a tag that owns three nodes', async () => {
     const asked: string[] = [];
     const tree = await installPage({
