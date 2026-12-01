@@ -11,7 +11,7 @@
  */
 
 import { isDeepStrictEqual } from 'node:util';
-import { graphRegistry } from '@fudic/compiler';
+import { graphRegistry, type ComponentDeclaredProps } from '@fudic/compiler';
 import { cached } from './cache.js';
 import { FILE_EXPORT } from './constants.js';
 import { hostAttribute, pageShell, showPage } from './document.js';
@@ -64,18 +64,22 @@ interface ComponentElement extends HTMLElement {
 /** The slots before the props in the payload `u` takes: the DOM adapter and the shadow root. */
 const PAYLOAD_OFFSET = 2;
 
-/** The names of the props `tag` declares, in the order its payload carries them. */
-function propOrder(file: string, tag: string): readonly string[] {
+/** The props `tag` declares, in the order its payload carries them. */
+function declaredProps(file: string, tag: string): readonly ComponentDeclaredProps[] {
   // `file` is `tag`'s own module, so its registry always knows it.
-  return graphRegistry(graphOf(file)).propsOf!(tag)!.map((prop) => prop.name);
+  return graphRegistry(graphOf(file)).propsOf!(tag)!;
 }
 
-/** The position of each prop of `props`, or an error naming the one `tag` does not declare. */
-function positions(tag: string, order: readonly string[], props: object): [number, unknown][] {
+/**
+ * The position of each prop of `props`, with its value as a parent hands it — a callback as the
+ * cell that reads it, `() => fn`, which is what the child calls to reach it (finding 70) — or an
+ * error naming the one `tag` does not declare.
+ */
+function positions(tag: string, declared: readonly ComponentDeclaredProps[], props: object): [number, unknown][] {
   return Object.entries(props).map(([name, value]) => {
-    const at = order.indexOf(name);
+    const at = declared.findIndex((prop) => prop.name === name);
     if (at === -1) throw new Error(`<${tag}> declares no prop "${name}"`);
-    return [at, value];
+    return [at, declared[at]!.channel === 'fn' ? () => value : value];
   });
 }
 
@@ -112,10 +116,23 @@ function assertJson(tag: string, name: string, value: unknown): void {
  * The host page of `component` with `props` named on it, painted to HTML: one page per
  * component and set of prop names, compiled once, whatever values each test hands it — the page
  * takes them from its `data`. Its components are noted, so their server functions answer.
+ *
+ * `signals`: the props that cross as a `Signal`, handed by name, as a parent hands its own — a
+ * `signal` of the page with the value the test's holds now (finding 70). Only the client road
+ * names them, and keeps nothing the server painted inside the host: on the server road they are
+ * no JSON, and `mount` has said so already.
  */
-async function paintHost(component: MountTarget, props: object, url: string): Promise<string> {
+async function paintHost(component: MountTarget, props: object, url: string, signals: ReadonlySet<string> = new Set()): Promise<string> {
   const { tag } = component;
-  const attrs = Object.keys(props).map((name) => ` .${name}=@(data[${JSON.stringify(name)}])`);
+  const local = (name: string): string => `prop_${name}$`;
+  const attrs = Object.keys(props).map((name) =>
+    signals.has(name) ? ` .${name}=@${local(name)}` : ` .${name}=@(data[${JSON.stringify(name)}])`,
+  );
+  const named = [...signals].filter((name) => Object.hasOwn(props, name));
+  const code =
+    named.length === 0
+      ? undefined
+      : ['import { signal } from "@fudic/core";', ...named.map((name) => `const ${local(name)} = signal(data[${JSON.stringify(name)}]());`)].join('\n');
   // The layout every host page links, beside it in the cache (SDD-88), named by its content:
   // a project that changes its language gets a new one rather than a stale file.
   const layout = cached(HOST_LAYOUT_NAME, 'fud', hostLayout(projectOf().lang));
@@ -123,7 +140,7 @@ async function paintHost(component: MountTarget, props: object, url: string): Pr
     'mount',
     'fud',
     hostPage(
-      { links: [{ rel: 'component', href: component[FILE_EXPORT] }], body: `<${tag}${attrs.join('')}></${tag}>` },
+      { links: [{ rel: 'component', href: component[FILE_EXPORT] }], ...(code === undefined ? {} : { code }), body: `<${tag}${attrs.join('')}></${tag}>` },
       layout.slice(layout.lastIndexOf('/') + 1),
     ),
   );
@@ -148,14 +165,19 @@ async function viaClient(
   component: MountTarget,
   props: object,
   url: string,
-  order: readonly string[],
+  declared: readonly ComponentDeclaredProps[],
   chunks: ChunkMap,
   providers: readonly ProviderOverride[],
 ): Promise<ComponentElement> {
   const { tag } = component;
-  // The page around it, without its props: its `<head>` carries the stylesheets the component
-  // adopts by specifier, and the host the server painted says which ones (`data-fud-adopt`).
-  const html = await paintHost(component, {}, url);
+  // The page around it: its `<head>` carries the stylesheets the component adopts by specifier,
+  // and the host the server painted says which ones (`data-fud-adopt`). Painted with the props as
+  // they are, in this process — without them a required one, a `Signal`, breaks the paint — but
+  // a callback, which a paint never calls; nothing painted inside the host is kept (finding 70).
+  const byName = new Map(declared.map((prop) => [prop.name, prop.channel]));
+  const painted = Object.fromEntries(Object.entries(props).filter(([name]) => byName.get(name) !== 'fn'));
+  const signals = new Set(declared.filter((prop) => prop.channel === 'signal').map((prop) => prop.name));
+  const html = await paintHost(component, painted, url, signals);
   const body = pageShell(html);
   // The runtime every page has, over a page that painted nothing: what a child this component
   // creates is raised with — its definition, asked for by its tag — and the container tree, which
@@ -164,8 +186,8 @@ async function viaClient(
   await settled();
   // Every component has a `?client` chunk, and importing it defines the tag.
   await track(import(/* @vite-ignore */ chunks.get(tag)!));
-  const payload: unknown[] = Array.from({ length: order.length });
-  for (const [at, value] of positions(tag, order, props)) payload[at] = value;
+  const payload: unknown[] = Array.from({ length: declared.length });
+  for (const [at, value] of positions(tag, declared, props)) payload[at] = value;
   // As a parent creates a child (SDD-17, entry point 2): the element, the sheets it adopts, and
   // its props in the order it declares them.
   const host = document.createElement(tag) as ComponentElement;
@@ -185,15 +207,15 @@ export async function mount<P extends object = Record<string, unknown>>(
   const url = options.url ?? '/';
   const providers = enterWorld(options, url);
   await serverRoot();
-  const order = propOrder(component[FILE_EXPORT], component.tag);
+  const declared = declaredProps(component[FILE_EXPORT], component.tag);
   // Checked before anything is painted: a prop the component does not declare is the test's
   // mistake, whichever road it takes.
-  positions(component.tag, order, props);
+  positions(component.tag, declared, props);
   const page = graphOf(component[FILE_EXPORT]).components.values();
   const chunks = chunkMap([{ tag: component.tag, path: component[FILE_EXPORT] }, ...page]);
   const host =
     options.via === 'client'
-      ? await viaClient(component, props, url, order, chunks, providers)
+      ? await viaClient(component, props, url, declared, chunks, providers)
       : await viaSsr(component, props, url, chunks, providers);
   await settled();
   const root = host.shadowRoot!;
@@ -203,7 +225,7 @@ export async function mount<P extends object = Record<string, unknown>>(
     root,
     async props(next: Partial<P>) {
       const payload: unknown[] = [];
-      for (const [at, value] of positions(component.tag, order, next)) payload[PAYLOAD_OFFSET + at] = value;
+      for (const [at, value] of positions(component.tag, declared, next)) payload[PAYLOAD_OFFSET + at] = value;
       host.u(payload);
       await settled();
     },
@@ -223,7 +245,7 @@ export async function renderToHtml<P extends object = Record<string, unknown>>(
   options: { readonly props?: P; readonly url?: string } = {},
 ): Promise<string> {
   const props: object = options.props ?? {};
-  positions(component.tag, propOrder(component[FILE_EXPORT], component.tag), props);
+  positions(component.tag, declaredProps(component[FILE_EXPORT], component.tag), props);
   for (const [name, value] of Object.entries(props)) assertJson(component.tag, name, value);
   return paintHost(component, props, options.url ?? '/');
 }

@@ -120,9 +120,11 @@ interface FudicOptions {
 - **`edgeDir`** — where the server bundle is written and the preview reads it. A second build of
   the same root (with `sw: false`, to compare) names its own.
 
-Three more are for tools, not apps: `liveCheck` (dev's live typecheck, off in `@fudic/testing`),
-`serverReload` (reload on a server-graph edit, off in the workbench) and `sourceLocations`
-(`data-fud-src` on every element in dev, on in the workbench).
+Four more are for tools, not apps: `liveCheck` (dev's live typecheck, off in `@fudic/testing`),
+`serverReload` (reload on a server-graph edit, off in the workbench), `sourceLocations`
+(`data-fud-src` on every element in dev, on in the workbench) and `providedByHost` (the pages
+whose services their host provides, so an `inject` nothing in them registers is no `FUD0680`:
+the host pages `@fudic/testing` mounts components in).
 
 ## Dev, build and preview
 

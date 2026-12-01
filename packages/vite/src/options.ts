@@ -62,6 +62,12 @@ export interface FudicOptions {
    * overwrites the bundle the first one's preview serves.
    */
   readonly edgeDir?: string;
+  /**
+   * The pages whose root registry the host that mounts them fills, by path: `@fudic/testing`'s
+   * host pages, whose services the test gives as `providers` (finding 86). `FUD0680` — an
+   * `inject` nothing registers — is not asked of them: what registers is not in the page.
+   */
+  readonly providedByHost?: RegExp;
 }
 
 export interface ResolvedOptions {

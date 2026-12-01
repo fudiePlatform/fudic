@@ -1,0 +1,18 @@
+@code {
+  import { computed, type Signal } from "@fudic/core";
+
+  const { value, onReset } = props<{ value: Signal<number>; onReset: () => void }>();
+  const double = computed(() => value() * 2);
+
+  function reset() {
+    value.set(0);
+    onReset();
+  }
+}
+
+<x-meter>
+  <template shadowrootmode="open">
+    <p>@value() and @double()</p>
+    <button type="button" @click=@reset>Reset</button>
+  </template>
+</x-meter>

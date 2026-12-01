@@ -19,7 +19,7 @@ aparece.
 |---|---|---|---|---|
 | @fudic/compiler | 25 | 23 |  | 2 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
-| @fudic/typecheck | 1 | 1 |  | 0 |
+| @fudic/typecheck | 2 | 1 |  | 1 |
 | @fudic/vite | 21 | 2 |  | 19 |
 | @fudic/config | 5 |  |  | 5 |
 | @fudic/server | 4 | 3 |  | 1 |
@@ -30,7 +30,7 @@ aparece.
 | @fudic/forms | 3 | 3 |  | 0 |
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 1 | 1 |  | 0 |
-| @fudic/testing | 7 | 4 | 1 | 2 |
+| @fudic/testing | 7 | 4 | 3 | 0 |
 | @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
 | @fudic/cli | 36 | 2 |  | 34 |
 | @fudic/mcp | 5 |  |  | 5 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 5 |  | 7 |
-| **Total** | **154** | **71** | **1** | **82** |
+| **Total** | **155** | **71** | **3** | **81** |
 
 ## Cómo se arreglan
 
@@ -58,7 +58,7 @@ Tres cosas a tener en cuenta:
   principal, y la otra parte se marca con →. No se da por resuelto hasta cerrar todas sus partes:
   5 (`config` y `vite`), 9 (`compiler` y `dom`), 10 (`compiler` y `language-core`),
   20 (`transport`, `cli` y la guía del MCP), 40 (`api` y `dom`), 50 (`compiler` y `server`),
-  54 (`compiler` y `testing`), 68 (`compiler` y `core`), 73 (`compiler` y `vite`), 85 (`compiler` y `vite`), 86 (`testing`
+  54 (`compiler` y `testing`), 70 (`testing` y `typecheck`), 68 (`compiler` y `core`), 73 (`compiler` y `vite`), 85 (`compiler` y `vite`), 86 (`testing`
   y `cli`), 87 (`core` y `compiler`), 88 (`testing` y `cli`), 95 (`cli`, `config` y `vite`),
   96 (`config` y `vite`), 108 (`compiler` y `vite`), 99 (`language-server` y `compiler`), 100 (`config` y `vite`), CLI-3
   (`cli` y `config`), CLI-26 (`cli` y `forms`) y CLI-30 (`cli` y `vite`).
@@ -129,11 +129,12 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 58 | Errores con los tipos internos `$Missing`, `$Slots` y `$Scalar` |
 | ✅ 64 | Leer un `ref` en la plantilla da un error que manda al `.fudapi` |
 
-### @fudic/typecheck (1)
+### @fudic/typecheck (2)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 57 | FUD1152 con `<` sobre un `const` cuyo tipo es un literal |
+| 70 | Un fixture que no da una prop obligatoria no es un error: `$Props` llega como `any` a los `.ts` (desde `testing`) |
 
 ### @fudic/vite (21)
 
@@ -243,8 +244,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | Nº | Hallazgo |
 |---|---|
 | ✅ 54 | `renderSnippet` compila el snippet como si fuera un componente (resuelto en el compiler) |
-| 70 | `mount` con `via: 'client'` sigue pasando por el servidor; un fixture sin una prop obligatoria |
-| 86 | `mount` de un componente que inyecta un servicio provisto da `FUD0680` aunque el test dé `providers` (→ `cli`: el test de `fudic g component` y el de `fudic g service`) |
+| ◐ 70 | `mount` con `via: 'client'` sigue pasando por el servidor; un fixture sin una prop obligatoria (→ `typecheck`) |
+| ◐ 86 | `mount` de un componente que inyecta un servicio provisto da `FUD0680` aunque el test dé `providers` (→ `cli`: el test de `fudic g component` y el de `fudic g service`) |
 | ◐ 88 | `visit('/')` en una app con varios idiomas dice que no hay ruta (→ `cli`: `fudic add i18n` y los tests que ya existen) |
 | ✅ 102 | `visit` lanza con una URL que no existe, en vez de pintar el 404 |
 | ✅ 103 | Faltan `getAll…` y `queryAll…`; `data` de `visit` no está tipado |

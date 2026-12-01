@@ -1,9 +1,12 @@
 import { describe, expect, test } from 'vitest';
-import { HYDRATED_EVENT } from '@fudic/core';
+import { HYDRATED_EVENT, signal } from '@fudic/core';
 import { mount, renderToHtml } from '../src/index.js';
 import * as XCounter from './fixtures/x-counter.fud';
 import * as XGreeting from './fixtures/x-greeting.fud';
 import * as XLabel from './fixtures/x-label.fud';
+import * as XMeter from './fixtures/x-meter.fud';
+import * as XShelf from './fixtures/x-shelf.fud';
+import { Basket } from './fixtures/basket';
 import fixtures from './fixtures/x-greeting.fixture';
 import { GREETING } from './fixtures/greeting';
 import * as XInjected from './fixtures/x-injected.fud';
@@ -102,6 +105,23 @@ describe('via client', () => {
     expect(t.root.querySelector('output')!.textContent).toBe('6');
   });
 
+  test('a required Signal prop and a callback, handed as they are (finding 70)', async () => {
+    const value = signal(2);
+    const resets: number[] = [];
+    const t = await mount(XMeter, { via: 'client', props: { value, onReset: () => resets.push(value()) } });
+    expect(t.query('p')).toHaveTextContent('2 and 4');
+    value.set(3);
+    await t.settled();
+    expect(t.query('p')).toHaveTextContent('3 and 6');
+    await t.click(t.getByRole('button', { name: 'Reset' }));
+    expect([value(), resets]).toEqual([0, [0]]);
+    expect(t.query('p')).toHaveTextContent('0 and 0');
+    // A new callback, as a parent would hand it.
+    await t.props({ onReset: () => resets.push(-1) });
+    await t.click(t.getByRole('button', { name: 'Reset' }));
+    expect(resets).toEqual([0, -1]);
+  });
+
   test('takes a prop that is not JSON', async () => {
     const label = { toString: () => 'object' };
     const t = await mount(XLabel, { via: 'client', props: { label } });
@@ -173,4 +193,15 @@ describe('renderToHtml', () => {
     expect(document.body.childElementCount).toBe(0);
     await expect(renderToHtml(XGreeting, { props: { name: () => 'x' } })).rejects.toThrow('prop "name" is not JSON');
   });
+});
+
+describe('a component that injects a service an ancestor provides (finding 86)', () => {
+  for (const via of ['ssr', 'client'] as const) {
+    test(`mounts alone via ${via}, with the service the test provides`, async () => {
+      const basket = new Basket();
+      const t = await mount(XShelf, { via, providers: [{ provide: Basket, use: () => basket }] });
+      await t.click(t.getByRole('button', { name: 'Add' }));
+      expect([basket.items, t.query('output')?.textContent]).toEqual([['tea'], '1']);
+    });
+  }
 });

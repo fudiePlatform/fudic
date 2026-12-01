@@ -1179,6 +1179,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   con su signal.
 - **Qué debería hacer.** Que `via: 'client'` monte de verdad en el cliente con la prop tal cual, y
   que el fixture que no da una prop obligatoria sea un error.
+- **Resuelto en testing el 2026-12-01.** `mount` con `via: 'client'` monta el componente con la
+  `Signal` tal cual, y con una prop función como la pasa un padre (también en `t.props()`). Queda la
+  otra mitad, del typecheck: en un `.ts`, `$Props` de un `.fud` es `any` (`fudic-env.d.ts`), así que
+  ni el build ni `tsc` ven que un fixture no da una prop obligatoria; y `fudic g component` lo deja
+  en `base: {}` porque una `Signal` no se escribe como literal.
 
 ## 71. Las hojas de `fudic.json` no se ven en `fudic dev` hasta reiniciarlo
 
@@ -1502,6 +1507,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que `FUD0680` no salte en la envoltura de `mount` cuando el test da
   `providers` (o nunca en ella: quien registra es el test), y que `fudic g component` no deje un
   test que falla en un componente que inyecta un servicio provisto.
+- **Resuelto en testing el 2026-12-01.** Las páginas del arnés (`node_modules/.fudic-test`) no dan
+  `FUD0680`: `fudicTest()` se lo dice al plugin con su opción `providedByHost`, y el componente se
+  monta con los `providers` del test, por el servidor y por el cliente. Queda la parte de la CLI: el
+  test que generan `fudic g component` (sin `providers`) y `fudic g service` (`new Session()` con un
+  `inject()` en un campo).
 
 ## 87. Sin un componente dueño en la página, el navegador tira lo que publicó el servidor
 

@@ -169,6 +169,7 @@ import {
   FUD0391,
   FUD0399,
   FUD0620,
+  FUD0680,
   FUD1027,
   FUD0622,
   FUD0742,
@@ -182,6 +183,8 @@ import {
 
 /** The code of two error pages in the chain, read off its function: no code is written by hand. */
 const AMBIGUOUS_ERROR_PAGE = FUD1570({ file: '', libraries: [] }).code;
+/** The code of an `inject` nothing registers, the same way. */
+const UNREGISTERED = FUD0680({ file: '', span: { start: 0, end: 0 }, provider: '' }).code;
 import { devUrl, devManifest, devClientTag, devClientPrefix, withInlineSourceMap } from './dev.js';
 import {
   documentFiles,
@@ -1891,7 +1894,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // then every error of this file in one failure. A diagnostic that names another file
       // says so: a snippet's body is reported in the snippet's file. What the typecheck
       // already said is not said again.
-      await report(this, [...diagnostics, ...result.diagnostics], path);
+      // A page the host fills the registry of answers no `FUD0680`: the host registers (finding 86).
+      const hosted = userOptions.providedByHost?.test(path) === true;
+      await report(this, [...diagnostics, ...result.diagnostics.filter((d) => !hosted || d.code !== UNREGISTERED)], path);
       // Already stripped, for the same reason as `?ioc` and `?client`: since SDD-34 the
       // neutral zone of `@code` reaches this module verbatim, so a `const f: Form<Post> =
       // form(schema)` makes it TypeScript. The `.fud` map went IN as `inMap`, so the map

@@ -1,0 +1,19 @@
+@code {
+  import { signal } from "@fudic/core";
+  import { inject } from "@fudic/di";
+  import { Basket } from "./basket";
+
+  const basket = inject(Basket);
+  const count = signal(0);
+
+  function add() {
+    count.set(basket.add("tea"));
+  }
+}
+
+<x-shelf>
+  <template shadowrootmode="open">
+    <button type="button" @click=@add>Add</button>
+    <output>@count()</output>
+  </template>
+</x-shelf>
