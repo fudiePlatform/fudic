@@ -50,28 +50,28 @@
 
 <h2 id="headers">Configurarla: <code>assets.headers</code></h2>
 
-<p>Las cabeceras de los ficheros estáticos se escriben en <code>assets.headers</code>, en la raíz de la app, por ruta:</p>
+<p>Las cabeceras de los ficheros estáticos se escriben en <code>assets.headers</code>, en la raíz de la app, por ruta. Una app nueva nace con este:</p>
 
 <ui-code>
 <pre><code>/**
   Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
 
 /assets/**
-  Cache-Control: public, max-age=31536000, immutable
-
 /_fudic/**
-  Cache-Control: public, max-age=31536000, immutable
-
 /fudic-main-*.js
+/fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable</code></pre>
 </ui-code>
 
 <ul>
   <li><strong>Por defecto, <code>no-cache</code></strong>: lo que no tiene hash se comprueba siempre.</li>
   <li><strong><code>/assets/**</code></strong> es lo que emite el build con hash.</li>
-  <li><strong><code>/_fudic/**</code></strong> es el runtime de Fudic, que lleva la versión en la URL.</li>
-  <li><strong><code>/fudic-main-*.js</code></strong> es el arranque de cada página, también con hash. Con Service Worker, la app tiene además <code>/fudic-boot-*.js</code>, que necesita su propio bloque.</li>
+  <li><strong><code>/_fudic/**</code></strong> es el runtime de Fudic, que lleva la versión y un hash en la URL.</li>
+  <li><strong><code>/fudic-main-*.js</code> y <code>/fudic-boot-*.js</code></strong> son el arranque de cada página, también con hash.</li>
 </ul>
+
+<p>Varias rutas, una debajo de otra, comparten las cabeceras que van sangradas debajo de la última. Así, todo lo que lleva hash se guarda un año sin repetir el bloque.</p>
 
 <p>Si varios patrones casan con un fichero, cada cabecera sale del patrón más concreto que la define. El mismo <code>assets.headers</code> vale en <code>fudic dev</code>, en la preview y en el servidor de Fudic.</p>
 

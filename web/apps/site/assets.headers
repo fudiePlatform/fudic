@@ -1,16 +1,15 @@
 # The headers of the app's static files, by path without the base.
 # The most specific path wins, header by header. An empty value sends nothing.
+# Several paths one under the other share the headers below them.
 
 /**
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff
 
+# What the build names with a hash: a new version is a new name, so the old one can stay.
+# /_fudic/ is the runtime, /fudic-main-*.js and /fudic-boot-*.js the scripts of each page.
 /assets/**
-  Cache-Control: public, max-age=31536000, immutable
-
 /_fudic/**
-  Cache-Control: public, max-age=31536000, immutable
-
-# The per-route coordinator: fudic-main-<hash>-<build>.js, at the root and outside /assets/.
 /fudic-main-*.js
+/fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable

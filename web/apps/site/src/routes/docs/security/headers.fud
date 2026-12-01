@@ -67,21 +67,23 @@ Content-Security-Policy:
   <li><strong><code>#</code></strong> empieza un comentario, en su propia línea.</li>
 </ul>
 
-<p>En <code>assets.headers</code>, una ruta en la primera columna abre un bloque y sus cabeceras van sangradas debajo. Si varias rutas casan, gana la más concreta, cabecera a cabecera. Una cabecera con el valor vacío no se envía.</p>
+<p>En <code>assets.headers</code>, una ruta en la primera columna abre un bloque y sus cabeceras van sangradas debajo. Varias rutas, una debajo de otra, comparten el mismo bloque; una ruta sin cabeceras debajo es un error, y una coma no separa rutas: <code>/assets/**,/_fudic/**</code> es una sola ruta, y da un aviso. Si varias rutas casan, gana la más concreta, cabecera a cabecera. Una cabecera con el valor vacío no se envía.</p>
 
 <h2 id="page">Lo que trae <code>page.headers</code></h2>
 
-<p>Además de la CSP, que tiene su página (<a href="/docs/security/csp">La CSP</a>), la plantilla trae tres cabeceras:</p>
+<p>Además de la CSP, que tiene su página (<a href="/docs/security/csp">La CSP</a>), la plantilla trae cuatro cabeceras:</p>
 
 <ui-code>
 <pre><code>Referrer-Policy: strict-origin-when-cross-origin
 Cross-Origin-Opener-Policy: same-origin
+X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload</code></pre>
 </ui-code>
 
 <ul>
   <li><strong><code>Referrer-Policy</code></strong>: con ella, el navegador solo le dice a otra web de qué origen viene el usuario, no de qué página. Dentro de tu web sí manda la ruta, y Fudic la usa para saber a dónde vuelve <code>back</code> en la <a href="/docs/routing/error-page#data">página de error</a>.</li>
   <li><strong><code>Cross-Origin-Opener-Policy</code></strong>: una ventana de otra web que abras desde la tuya, o que abra la tuya, no puede tocar tu página por <code>window.opener</code>.</li>
+  <li><strong><code>X-Content-Type-Options</code></strong>: con <code>nosniff</code>, el navegador se fía del <code>Content-Type</code> y no adivina el tipo de un fichero, así que no ejecuta como script algo que no se sirvió como tal. Cuenta sobre todo en los scripts y las hojas de estilo, y por eso <code>assets.headers</code> también la trae, en <code>/**</code>.</li>
   <li id="hsts"><strong><code>Strict-Transport-Security</code></strong>: durante dos años, el navegador solo entra por HTTPS, también en los subdominios. Con <code>preload</code>, puedes apuntar el dominio en la <a href="https://hstspreload.org/" target="_blank" rel="noopener">lista de precarga</a> que traen los navegadores, y así ni la primera visita va por HTTP. Fudic solo la manda en las respuestas por HTTPS. Detrás de un proxy que habla HTTPS con el navegador y HTTP con tu app, como Cloudflare, Fudic solo sabe que la petición llegó por HTTPS si activas <code>serve.trustProxy</code> (<a href="/docs/server/running#serve">El servidor</a>).</li>
 </ul>
 
@@ -92,6 +94,8 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains; preload</code></
 <ui-code>
 <pre><code>Permissions-Policy: camera=(), geolocation=()</code></pre>
 </ui-code>
+
+<p>Los paréntesis vacíos son «nadie». Dentro solo caben <code>*</code>, <code>self</code>, <code>src</code> y orígenes entre comillas dobles, como <code>"https://example.com"</code>. Escribir <code>camera=none</code> no apaga la cámara, porque el navegador descarta lo que no entiende: es un error, y el mensaje propone <code>camera=()</code>.</p>
 
 <p>El editor conoce las cabeceras de seguridad más habituales: comprueba su valor, completa los que son de una lista cerrada y avisa de lo que debilita la página. Una cabecera que no conoce también vale: de ella solo comprueba el nombre.</p>
 
