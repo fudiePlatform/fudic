@@ -50,7 +50,7 @@
     <tr><td><code>f32</code> <code>f64</code></td><td><code>number</code></td><td>números con decimales</td></tr>
     <tr><td><code>date</code></td><td><code>Date</code></td><td>un instante</td></tr>
     <tr><td><code>uuid</code></td><td><code>string</code></td><td>un UUID</td></tr>
-    <tr><td><code>html</code></td><td><code>TrustedHTML</code></td><td>HTML como texto: <a href="/docs/template-syntax/ref-and-raw#raw"><code>@@raw</code></a> lo escapa, porque la marca de confianza no viaja</td></tr>
+    <tr><td><code>html</code></td><td><code>TrustedHTML</code></td><td>HTML del que responde el servidor: llega marcado y <a href="/docs/template-syntax/ref-and-raw#raw"><code>@@raw</code></a> lo escribe como HTML. El handler lo puede devolver como texto</td></tr>
     <tr><td><code>file</code></td><td><code>File</code></td><td>un fichero (abajo)</td></tr>
   </tbody>
 </table>

@@ -189,14 +189,29 @@ function addsOf(level: FnDecl | LoadDecl | RuleDecl, c: DeclCtx): string {
 
 const params = (c: DeclCtx): string => pageParams(c.api.route?.params ?? []);
 
+/** Types that cannot hold an `html` value: what a handler returns for them is them. */
+const NO_HTML = /^(?:void|string|number|boolean|File|Date)$/u;
+
+/**
+ * What a handler may return for `R`: `R` with its `html` values also taken as text (hallazgo 40),
+ * written only where `R` can hold one.
+ */
+function served(R: string, c: DeclCtx): string {
+  if (NO_HTML.test(R)) return R;
+  c.http.add('Served');
+  return `Served<${R}>`;
+}
+
 function loadDecl(d: LoadDecl, c: DeclCtx): string {
   c.http.add('PageContext');
   c.http.add('PagePiece');
   c.http.add('BrowserLoadPiece');
+  c.http.add('Served');
   const lines = [
     `${I}export interface LoadData ${fieldsType(d.fields, c)}`,
     `${I}export type LoadCtx = PageContext<${params(c)}>${addsOf(d, c)};`,
-    `${I}export type LoadHandler = (ctx: LoadCtx) => LoadData | Promise<LoadData>;`,
+    // What the handler returns may hold an `html` field as text (hallazgo 40).
+    `${I}export type LoadHandler = (ctx: LoadCtx) => Served<LoadData> | Promise<Served<LoadData>>;`,
     // `fetch` is the browser module's: what the route's chunk asks the server with (SDD-68 §3.4).
     `${I}export const load: PagePiece<LoadHandler> & BrowserLoadPiece<LoadData>;`,
   ];
@@ -320,7 +335,7 @@ function fnDecl(d: FnDecl, c: DeclCtx): string {
   const linkable = d.verb === 'get' ? ` & Linkable<${call}>` : '';
   const lines = [
     `${I}export type ${prefix}Ctx = ${ctx}${addsOf(d, c)};`,
-    `${I}export type ${prefix}Handler = (ctx: ${prefix}Ctx) => ${R} | Promise<${R}>;`,
+    `${I}export type ${prefix}Handler = (ctx: ${prefix}Ctx) => ${served(R, c)} | Promise<${served(R, c)}>;`,
     `${I}export const ${d.name.text}: Contract<${prefix}Ctx, ${R}, ${call}>${linkable};`,
   ];
   if (d.fails.length > 0) lines.push(`${I}export const ${prefix}Fails: ${failsType(d.fails, c)};`);

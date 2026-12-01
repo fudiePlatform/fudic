@@ -96,8 +96,28 @@ export type FnContext<P, Q, A> = Omit<ServerContext<A>, 'params'> & { readonly p
 /** The `ctx` of a handler of a function with `form`. */
 export type FormContext<P, Q, F> = FnContext<P, Q, undefined> & { readonly form: F };
 
+/**
+ * What a handler may return for a value of the contract: the same, with every `TrustedHTML`
+ * also taken as its text (hallazgo 40). An `html` field is the server's to answer for, and what
+ * the view gets is marked either way, so the handler does not have to mark it.
+ *
+ * `TrustedHTML` is read by its shape, as everywhere in this package: it does not depend on the
+ * DOM one.
+ */
+export type Served<T> = T extends { readonly fudicTrustedHtml: string }
+  ? string | T
+  : T extends Date | Blob | RegExp
+    ? T
+    : T extends Promise<infer U>
+      ? Promise<Served<U>>
+      : T extends readonly (infer E)[]
+        ? readonly Served<E>[]
+        : T extends object
+          ? { readonly [K in keyof T]: Served<T[K]> }
+          : T;
+
 /** What a handler is given and returns. */
-export type Handler<C, R> = (ctx: C) => R | Promise<R>;
+export type Handler<C, R> = (ctx: C) => Served<R> | Promise<Served<R>>;
 
 /** The name of a function, on both sides: what the browser calls, what `src/server` completes. */
 export interface Contract<C, R, A = void> extends ServerFunction<A, R> {

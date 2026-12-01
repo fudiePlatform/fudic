@@ -176,7 +176,7 @@ export function emitRenderChunk(options: RenderChunkOptions): string {
     const tagged = (id: string): string => (api.locale === undefined ? id : withLocale(id, api.locale));
     lines.push(`import { ready as $ready } from ${JSON.stringify(tagged(api.root))};`);
     lines.push(`import { ${pieces.join(', ')} } from ${JSON.stringify(tagged(`fudic:${api.id}`))};`);
-    lines.push('import { implementation as $impl, runLoad as $runLoad } from "@fudic/http/contract/server";');
+    lines.push('import { implementation as $impl, runLoad as $runLoad, markFields as $markFields } from "@fudic/http/contract/server";');
     lines.push('');
     // The same names the rest of this module reads, on the registry. Each one waits for the
     // implementations: a duplicate or a wrong folder fails here, with its own message.
@@ -270,7 +270,9 @@ export function emitRenderChunk(options: RenderChunkOptions): string {
     lines.push('    return [data, layout];');
     lines.push('    })().finally(() => markPrivate($ctx.response));');
   }
-  lines.push(`    yield* flushHead(page(data, io(ctx), ${hasDi ? '$root' : 'undefined'}, layout));`);
+  // An `html` field of the contract reaches `@raw` marked (hallazgo 40); the wire stays text.
+  const painted = edgeLoad ? '$markFields($load.spec.fields, data)' : 'data';
+  lines.push(`    yield* flushHead(page(${painted}, io(ctx), ${hasDi ? '$root' : 'undefined'}, layout));`);
   lines.push(options.buffer === undefined ? '  })());' : `  })(), { highWaterMark: ${options.buffer} });`);
   lines.push('}');
   lines.push('');

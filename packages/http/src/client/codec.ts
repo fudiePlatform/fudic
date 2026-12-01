@@ -6,6 +6,7 @@
  */
 
 import { CODE_HEADER, HttpError, Redirect, ValidationError, type Problem } from '../errors.js';
+import { markHtml } from '../wire/html.js';
 import type { Ty } from '../wire/ty.js';
 import type { Wire } from '../wire/wire.js';
 import type { Download } from './download.js';
@@ -40,7 +41,8 @@ export async function decode(response: Response, spec: Returns): Promise<unknown
     // `-> file`, or a value that carries files (SDD-81 §3.3).
     const withFiles = spec.download?.read(response, spec.returns, spec.wire);
     if (withFiles !== undefined) return withFiles;
-    return spec.wire.decodeValue(spec.returns, await bytesOf(response));
+    // What the contract calls `html` reaches the page marked, as the data of a `load` does (hallazgo 40).
+    return markHtml(spec.returns, spec.wire.decodeValue(spec.returns, await bytesOf(response)));
   }
   const problem = await problemOf(response, spec.wire);
   // The server names the failure by its code; the words are the page's, in its language.

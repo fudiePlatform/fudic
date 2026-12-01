@@ -13,18 +13,19 @@
 
 <h1>@("@raw(html)")</h1>
 <p class="lede">
-  Pinta HTML en vez de texto, con dos condiciones. El valor tiene que venir de
-  <code>trustedHtml(…)</code>, y <code>@("@raw")</code> tiene que ser el único contenido de su
-  elemento. Si el valor no lleva la marca, se escapa como cualquier
-  <code>@("@expr")</code>.
+  Pinta HTML en vez de texto, con dos condiciones. El valor tiene que venir marcado, con
+  <code>trustedHtml(…)</code> o por ser un campo <code>html</code> del <code>.fudapi</code>, y
+  <code>@("@raw")</code> tiene que ser el único contenido de su elemento. Si el valor no lleva la
+  marca, se escapa como cualquier <code>@("@expr")</code>.
 </p>
 
-<raw-demo .falsa=@data.falsa></raw-demo>
+<raw-demo .servidor=@data.servidor></raw-demo>
 
 <h2>Qué comprobar</h2>
 <p>
   El recuadro sólido muestra el primer post como HTML: un título, cursiva y un enlace.
   «Cambiar post» lo sustituye por el segundo, que trae una lista, y al volver a pulsar regresa.
-  El recuadro discontinuo enseña las etiquetas como texto, porque ese valor no está marcado.
+  El recuadro discontinuo enseña en negrita el HTML que manda el servidor, porque su campo es
+  <code>html</code> en el <code>.fudapi</code>.
   El «+1» de debajo sigue funcionando: la hidratación no se ha perdido por el camino.
 </p>

@@ -32,6 +32,13 @@ describe('decode, fud-bin', () => {
     expect(await decode(binValue(ty, { a: 1 }), { ...BIN, returns: ty })).toEqual({ a: 1 });
   });
 
+  it('hallazgo 40: an html field of what a function returns reaches the page marked', async () => {
+    const ty: Ty = { fields: () => ({ title: 'str', body: 'html' }) };
+    const value = (await decode(binValue(ty, { title: '<i>t</i>', body: '<p>x</p>' }), { ...BIN, returns: ty })) as Record<string, unknown>;
+    expect(value['title']).toBe('<i>t</i>');
+    expect((value['body'] as Record<symbol, unknown>)[Symbol.for('fudic.trustedHtml')]).toBe('<p>x</p>');
+  });
+
   it('a 201 is a value too', async () => {
     expect(await decode(binValue({ list: 'u8' }, [1], 201), { ...BIN, returns: { list: 'u8' } })).toEqual([1]);
   });

@@ -673,6 +673,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Decidir si un campo `html` del contrato llega marcado, porque el servidor
   responde de él, o quitar el tipo y decir cómo se pinta HTML del servidor.
 - **Decidido el 2026-12-01.** Un campo `html` del contrato llega marcado como de confianza y `@raw` lo pinta. Curar ese HTML es responsabilidad de quien lo sirve.
+- **Resuelto el 2026-12-01.** Un campo `html` llega marcado a la vista y `@raw` lo pinta como HTML: en el render del servidor, en lo que lee el navegador o el Service Worker del endpoint de datos (`readFrames`) y en lo que devuelve una función. El cable sigue llevando texto. El handler puede devolverlo como texto (`Served<…>` en su tipo).
 
 ## 41. Tipos de `@fudic/forms` que se usan y no se exportan
 
@@ -1900,3 +1901,14 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Suscribirse también a `error()` y `progress()`.
 - **Resuelto el 2026-12-01.** La vista se suscribe a `value()`, `state()`, `error()` y
   `progress()` de cada `task`.
+
+## 111. `examples/basic` no compila: dos componentes tienen encabezados dentro
+
+- **Qué pasó.** Probando el nº 40 con los e2e de `/raw` (2026-12-01): `vite build` en
+  `examples/basic` falla con dos `FUD1445`, que ese proyecto sube a error
+  (`"diagnostics": { "warnings": "error" }`): el `<h2>` de `src/components/app-card.fud:45` y el
+  `<h3>` de `src/components/di-owner.fud:35`. Como `pnpm build` construye los ejemplos, el build
+  del repo entero falla, y los e2e corren contra un `dist` viejo sin avisar.
+- **Qué debería hacer.** Llevar los dos encabezados al light DOM: un `<slot name="title">` en el
+  componente y el `<h2 slot="title">` (o `<h3>`) en cada página que lo usa (`index.fud`,
+  `blog/index.fud`, `vista.fud` y `di.fud`).

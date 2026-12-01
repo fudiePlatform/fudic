@@ -89,7 +89,7 @@ isTrustedHtml(value: unknown): value is TrustedHTML</code></pre>
 </ui-code>
 
 <ul>
-  <li><strong>La marca está en el valor</strong> y JSON no la lleva: un HTML que llega del servidor o de una petición nunca es de confianza, y <code>@@raw</code> lo escapa. Solo vale el que se marca en el <code>@@code</code>.</li>
+  <li><strong>La marca está en el valor</strong>: la pone <code>trustedHtml</code> en el <code>@@code</code>, o el tipo <code>html</code> de un campo del <code>.fudapi</code>, que llega marcado. Cualquier otro texto que llegue del servidor o de una petición se escapa.</li>
   <li><strong><code>@@raw</code> es el único contenido</strong> de su elemento (<a href="/docs/reference/diagnostics/FUD0990"><code>FUD0990</code></a>).</li>
   <li><strong>En el navegador</strong> se escribe por la política de <a href="/docs/security/trusted-types">Trusted Types</a> de Fudic.</li>
 </ul>
