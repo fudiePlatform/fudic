@@ -203,9 +203,19 @@ function loadDecl(d: LoadDecl, c: DeclCtx): string {
   return lines.join('\n');
 }
 
+/**
+ * One entry of `paths`, as the prerender reads it: the value of the sole param of the route,
+ * or an object with every param by name when there are several (`[lang]/docs/[page]`).
+ */
+const pathsEntry = (c: DeclCtx): string => {
+  const names = c.api.route?.params ?? [];
+  return names.length > 1 ? pageParams(names) : 'string';
+};
+
 function pathsDecl(_d: PathsDecl, c: DeclCtx): string {
   c.http.add('PagePiece');
-  return `${I}export type PathsHandler = () => readonly string[] | Promise<readonly string[]>;\n${I}export const paths: PagePiece<PathsHandler>;`;
+  const entries = `readonly ${pathsEntry(c)}[]`;
+  return `${I}export type PathsHandler = () => ${entries} | Promise<${entries}>;\n${I}export const paths: PagePiece<PathsHandler>;`;
 }
 
 function layoutDecl(_d: LayoutDecl, c: DeclCtx): string {
@@ -232,7 +242,7 @@ function fixturesDecl(c: DeclCtx): string {
   for (const name of ['ServiceOverride', ...(load ? ['FixtureOf', 'Failed', 'Redirected'] : [])]) c.http.add(name);
   const members = [
     ...(load ? [`/** What load returns, by name. */`, `readonly data?: Readonly<Record<string, FixtureOf<LoadData> | Failed | Redirected>>;`] : []),
-    ...(decls.some((d) => d.kind === 'paths') ? [`/** What paths gives. */`, `readonly paths?: readonly string[];`] : []),
+    ...(decls.some((d) => d.kind === 'paths') ? [`/** What paths gives. */`, `readonly paths?: readonly ${pathsEntry(c)}[];`] : []),
     `/** What each function or remote rule answers, by name of the group. A function that is not here runs for real. */`,
     `readonly calls?: Readonly<Record<string, Calls>>;`,
     `/** The services each criterion puts in place of the real ones, by name. */`,

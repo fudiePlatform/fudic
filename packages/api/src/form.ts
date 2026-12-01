@@ -50,7 +50,7 @@ function validateOn(node: LineNode, c: Ctx): ValidateOnOption | undefined {
   const [keyword] = node.tokens as [Token];
   const events = node.tokens.slice(1);
   if (events.length === 0) {
-    c.out.push(FUD1063({ span: keyword.span, keyword: keyword.raw }));
+    c.out.push(FUD1063({ span: keyword.span, keyword: keyword.raw, values: EVENTS }));
     return undefined;
   }
   const known = events.filter((e) => {
@@ -66,7 +66,7 @@ function validity(node: LineNode, c: Ctx): ValidityOption | undefined {
   leaf(node, c);
   const [keyword, value] = node.tokens as [Token, Token?];
   if (value === undefined) {
-    c.out.push(FUD1063({ span: keyword.span, keyword: keyword.raw }));
+    c.out.push(FUD1063({ span: keyword.span, keyword: keyword.raw, values: VALIDITY }));
     return undefined;
   }
   trailing(node, 2, c);

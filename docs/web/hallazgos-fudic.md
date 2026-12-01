@@ -419,6 +419,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
 - **Cómo se resolvió en la web.** «Los datos de la página» enseña `paths` con un solo parámetro.
 - **Qué debería hacer.** Generar el tipo según los parámetros de la ruta: `string[]` con uno, y
   objetos con sus nombres con varios.
+- **Resuelto el 2026-12-01.** El tipo de `paths` sale de los parámetros de la ruta: `string[]` con uno, y objetos con cada parámetro por nombre con varios (`{ lang, page }`). Lo mismo en el `paths` de las fixtures.
 
 ## 22. Textos de diagnósticos desfasados
 
@@ -463,6 +464,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
 - **Cómo se resolvió en la web.** «Middlewares y cadena» dice que los parámetros van en camelCase.
 - **Qué debería hacer.** `FUD1070` también en la declaración, y `FUD1076` para un argumento que se
   llama como una cláusula.
+- **Resuelto el 2026-12-01.** Un parámetro o un campo en kebab-case da `FUD1070`, que dice la forma que toca. Un argumento llamado como `use` o `skip` (`use  str`) da `FUD1076`.
 
 ## 24. SDD con texto superado y sin nota de corrección
 
@@ -697,6 +699,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   - Un sufijo de tamaño vale en cualquier número: `max-length 80kb` es válido y vale 81920.
 - **Qué debería hacer.** Un código propio, o ampliar el `.md` de `FUD1063`. Aceptar `kb`, `mb` y
   `gb` solo donde se espera un tamaño.
+- **Resuelto el 2026-12-01.** `validate-on` y `validity` sin valor dan `FUD1063` con los valores que admiten, y su `.md` lo cuenta. `kb`, `mb` y `gb` solo valen en una regla sobre ficheros; en otra, como `max-length 80kb`, dan el nuevo `FUD1489`.
 
 ## 44. `destroy` de `@fudic/di` no alcanza a los hijos
 
@@ -1223,6 +1226,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Cómo se resolvió en el tutorial.** El texto de `range` va en el campo.
 - **Qué debería hacer.** Rellenar `{min}` y `{max}` con los límites del tipo también en
   `messages`, o rechazar esos huecos ahí con `FUD1085`.
+- **Resuelto el 2026-12-01.** En `messages`, `{min}` y `{max}` de un error de rango son los límites del tipo, como en el texto puesto en el campo («Between 0 and 255.»). El arreglo está en `@fudic/forms`.
 
 ## 75. Quitar un `required` con `fudic dev` en marcha corta la página
 
@@ -1276,6 +1280,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   y la llamada con 25 caracteres pasa sin comprobar. La Documentación (Tipos, «Un argumento puede
   llevar además reglas de validación») no dice que haga falta `@fudic/forms`. El tutorial no usa
   reglas: comprueba con los tipos (`argument price is not a valid f64`).
+- **Resuelto el 2026-12-01.** Una regla de serie sin `@fudic/forms` da «rule `required` comes with @fudic/forms, which is not installed: run `fudic add forms`», también bajo un argumento.
 
 ## 78. Una excepción en el handler de una función no sale en la terminal
 

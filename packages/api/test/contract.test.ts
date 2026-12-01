@@ -151,6 +151,9 @@ describe('functions', () => {
     ['an argument with a bare map', 'get f\n  m  map', ['FUD1067']],
     ['an argument whose map key is not a type', 'get f\n  m  map [ str', ['FUD1067']],
     ['an argument in the wrong shape', 'get f\n  1x  str', ['FUD1065']],
+    // Hallazgo 23: an argument called like a clause is reserved, not an unknown middleware.
+    ['an argument called `use`', 'get f\n  use  str', ['FUD1076']],
+    ['an argument called `skip`', 'get f\n  skip  str[]', ['FUD1076']],
   ];
   for (const [what, source, expected] of broken) {
     it(`reports ${what}`, () => {

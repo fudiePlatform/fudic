@@ -4,7 +4,7 @@ import { intRange } from './range.js';
 import { typed } from './typed.js';
 import type { AnyValidator, ControlOptions, TypedControl } from '../types.js';
 
-const check = intRange('u16', 0, 65_535);
+const check = intRange('u16');
 
 export const u16 = (
   initial?: number | null,

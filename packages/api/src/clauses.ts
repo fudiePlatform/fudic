@@ -11,6 +11,7 @@ import {
   FUD1070,
   FUD1071,
   FUD1075,
+  FUD1076,
   FUD1324,
   span,
   type FUD1070Shape,
@@ -31,6 +32,7 @@ import type {
 } from './ast.js';
 import type { LineNode, Token } from './line.js';
 import { cover, literal, readType, stringLiteral, wholeNumber } from './type.js';
+import { PRIMITIVES } from './types-check.js';
 
 /** What a builder reads from and reports into. */
 export interface Ctx {
@@ -108,6 +110,10 @@ export function useClause(node: LineNode, c: Ctx): UseClause | undefined {
     c.out.push(FUD1063({ span: keyword.span, keyword: keyword.raw }));
     return undefined;
   }
+  if (namesAType(names)) {
+    c.out.push(FUD1076({ span: keyword.span, name: keyword.raw }));
+    return undefined;
+  }
   const args: MiddlewareArg[] = node.children.map((child) => ({
     name: shaped(child.tokens[0]!, 'identifier', 'parameter', c),
     values: child.tokens.slice(1).map(literal),
@@ -120,6 +126,18 @@ export function useClause(node: LineNode, c: Ctx): UseClause | undefined {
   return { kind: 'use', keyword: keyword.span, middlewares, span: blockSpan(node) };
 }
 
+/**
+ * Whether the words after a keyword read as a type rather than as names: a field or an argument
+ * called like the keyword (`use  str`, `skip  Person[]`). A middleware is never a primitive, a
+ * list or an optional, so any of them gives the line away; `use Auth` stays a misspelt
+ * middleware (`FUD1070`).
+ */
+function namesAType(words: readonly Token[]): boolean {
+  const first = words[0]!.raw;
+  const base = first.replace(/(\[\]|\?)+$/u, '');
+  return base !== first || PRIMITIVES.has(base);
+}
+
 /** `skip <mw>+` or `skip *`. */
 export function skipClause(node: LineNode, c: Ctx): SkipClause | undefined {
   const keyword = node.tokens[0]!;
@@ -127,6 +145,10 @@ export function skipClause(node: LineNode, c: Ctx): SkipClause | undefined {
   leaf(node, c);
   if (rest.length === 0) {
     c.out.push(FUD1063({ span: keyword.span, keyword: keyword.raw }));
+    return undefined;
+  }
+  if (namesAType(rest)) {
+    c.out.push(FUD1076({ span: keyword.span, name: keyword.raw }));
     return undefined;
   }
   if (rest[0]!.raw === '*') {
@@ -250,10 +272,12 @@ export function typedField(
   laterAllowed = false,
 ): TypedField | undefined {
   const [first] = node.tokens as [Token];
-  if (node.tokens.length < 2 || !isShape(first, 'identifier')) {
+  if (node.tokens.length < 2 || !(isShape(first, 'identifier') || isShape(first, 'kebab'))) {
     unexpected(node, parent, expected, c);
     return undefined;
   }
+  // `per-minute  u16`: a name in the wrong shape, not a line the parent does not take.
+  shaped(first, 'identifier', expected.some((e) => e.startsWith('<param>')) ? 'parameter' : 'field', c);
   leaf(node, c);
   const { type, used } = readType(node.tokens.slice(1), c.out);
   const { later, used: marked } = laterWord(node, 1 + used, laterAllowed, c);

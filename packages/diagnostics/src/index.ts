@@ -460,6 +460,7 @@ export * from './codes/FUD1485.js';
 export * from './codes/FUD1486.js';
 export * from './codes/FUD1487.js';
 export * from './codes/FUD1488.js';
+export * from './codes/FUD1489.js';
 export * from './codes/FUD1500.js';
 export * from './codes/FUD1501.js';
 export * from './codes/FUD1502.js';

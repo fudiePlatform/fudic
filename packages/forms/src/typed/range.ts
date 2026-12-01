@@ -15,12 +15,25 @@ import type { RangeCheck } from './typed.js';
 
 const fail = (tag: TypeTag): Errors => ({ range: tag });
 
+/**
+ * What each integer width holds: the `{min}` and `{max}` a text of `range` reads when the error
+ * carries only the tag (`messages` of the project, where no field says which type it is).
+ */
+export const INTEGER_RANGES: Readonly<Record<string, readonly [number, number]>> = {
+  u8: [0, 255],
+  i8: [-128, 127],
+  u16: [0, 65_535],
+  i16: [-32_768, 32_767],
+  u32: [0, 4_294_967_295],
+  i32: [-2_147_483_648, 2_147_483_647],
+};
+
 /** The largest magnitude a 32-bit float can hold. */
 export const F32_MAX = 3.4028234663852886e38;
 
-export const intRange =
-  (tag: TypeTag, low: number, high: number): RangeCheck =>
-  (v) => {
+export const intRange = (tag: TypeTag): RangeCheck => {
+  const [low, high] = INTEGER_RANGES[tag]!;
+  return (v) => {
     if (v === null) {
       return null;
     }
@@ -29,6 +42,7 @@ export const intRange =
     }
     return null;
   };
+};
 
 /**
  * Finite and within the magnitude of the declared width. NOT "exactly

@@ -72,6 +72,8 @@ export interface StringLiteral {
 export interface NumberLiteral {
   readonly kind: 'number';
   readonly value: number;
+  /** As written, when it is a size with its unit (`2mb`): only a rule that measures files takes one. */
+  readonly size?: string;
   readonly span: Span;
 }
 

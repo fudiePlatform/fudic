@@ -80,6 +80,17 @@ describe('Calls and Fixtures in the .d.ts of a route (SDD-82 §3.4)', () => {
     expect(blog).not.toContain('FixtureOf');
   });
 
+  it('hallazgo 21: a route of several params gives paths as objects by name, one of one param as texts', () => {
+    const docs = app('routes/[lang]/docs/[page]', lines('paths'));
+    const text = emitDeclarations(docs, createApiIndex([...BUILT_INS, docs]), {
+      route: { params: ['lang', 'page'], pattern: '/:lang/docs/:page' },
+    });
+    const entry = '{ readonly lang: string; readonly page: string }';
+    expect(text).toContain(`export type PathsHandler = () => readonly ${entry}[] | Promise<readonly ${entry}[]>;`);
+    expect(text).toContain(`readonly paths?: readonly ${entry}[];`);
+    expect(dts('routes/blog/[slug]')).toContain('export type PathsHandler = () => readonly string[] | Promise<readonly string[]>;');
+  });
+
   it('no Fixtures for the error page, nor for a file that is not a route', () => {
     expect(dts('routes/_error')).not.toContain('Fixtures');
     expect(dts('components/user-card')).not.toContain('Fixtures');

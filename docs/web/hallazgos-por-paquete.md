@@ -26,7 +26,7 @@ aparece.
 | @fudic/transport | 5 |  |  | 5 |
 | @fudic/core | 4 | 3 |  | 1 |
 | @fudic/dom | 2 | 1 |  | 1 |
-| @fudic/api | 5 |  |  | 5 |
+| @fudic/api | 5 | 5 |  | 0 |
 | @fudic/forms | 3 | 1 |  | 2 |
 | @fudic/http | 3 | 2 |  | 1 |
 | @fudic/di | 1 | 1 |  | 0 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 2 |  |  | 2 |
 | Documentación | 12 | 3 |  | 9 |
-| **Total** | **152** | **40** |  | **112** |
+| **Total** | **152** | **45** |  | **107** |
 
 ## Cómo se arreglan
 
@@ -210,11 +210,11 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 21 | El tipo de `paths` solo admite textos |
-| 23 | Parámetros en kebab-case y argumentos que se llaman como una cláusula |
-| 43 | FUD1063 sin valor; los sufijos de tamaño valen en cualquier número |
-| 74 | `{min}` y `{max}` en `messages` pintan el nombre del tipo |
-| 77 | FUD1080 dice «unknown rule» cuando falta `@fudic/forms` |
+| ✅ 21 | El tipo de `paths` solo admite textos |
+| ✅ 23 | Parámetros en kebab-case y argumentos que se llaman como una cláusula |
+| ✅ 43 | FUD1063 sin valor; los sufijos de tamaño valen en cualquier número |
+| ✅ 74 | `{min}` y `{max}` en `messages` pintan el nombre del tipo |
+| ✅ 77 | FUD1080 dice «unknown rule» cuando falta `@fudic/forms` |
 
 ### @fudic/forms (3)
 

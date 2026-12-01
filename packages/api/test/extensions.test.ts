@@ -123,6 +123,8 @@ describe('middlewares (SDD §3.8)', () => {
     ['a lone word under `adds`', 'middleware m\n  client\n  adds\n    a', ['FUD1065']],
     ['an empty `fails`', 'middleware m\n  client\n  fails', ['FUD1063']],
     ['a lone word', 'middleware m\n  client\n  frob', ['FUD1065']],
+    // Hallazgo 23: the shape is what is wrong, as `FUD1070` says it in the `use`.
+    ['a parameter in kebab-case', 'middleware m\n  client\n  per-minute  u16', ['FUD1070']],
   ];
   for (const [what, source, expected] of broken) {
     it(`reports ${what}`, () => {

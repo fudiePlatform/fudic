@@ -8,6 +8,11 @@ export type FUD1080Params = SourceInput & {
   readonly what: string;
   /** The names it may have meant; empty when none is close. */
   readonly candidates: readonly string[];
+  /**
+   * When the name is one Fudic ships and its package is not installed: the package and the
+   * command that adds it (`@fudic/forms`, `fudic add forms`).
+   */
+  readonly missing?: { readonly pkg: string; readonly add: string };
 };
 
 function suggest(candidates: readonly string[]): string {
@@ -16,4 +21,11 @@ function suggest(candidates: readonly string[]): string {
 
 /** A `.fudapi` name that nothing in the project declares (SDD-60). */
 export const FUD1080 = (p: FUD1080Params): SourceDiagnostic =>
-  source('FUD1080', 'error', `unknown ${p.what} \`${p.name}\`${suggest(p.candidates)}`, p);
+  source(
+    'FUD1080',
+    'error',
+    p.missing === undefined
+      ? `unknown ${p.what} \`${p.name}\`${suggest(p.candidates)}`
+      : `${p.what} \`${p.name}\` comes with ${p.missing.pkg}, which is not installed: run \`${p.missing.add}\``,
+    p,
+  );
