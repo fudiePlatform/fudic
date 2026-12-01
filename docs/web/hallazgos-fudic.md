@@ -1518,6 +1518,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   monta con los `providers` del test, por el servidor y por el cliente. Queda la parte de la CLI: el
   test que generan `fudic g component` (sin `providers`) y `fudic g service` (`new Session()` con un
   `inject()` en un campo).
+- **Resuelto el 2026-12-01.** El test de `fudic g component` ya pasa: el componente se monta aunque
+  el test no dé `providers`. El de `fudic g service` construye el servicio con un contenedor de
+  `@fudic/di`, como `inject()`: `injectFrom(createRoot(), Cart)`, o con `provideIn` si es
+  `--provided`, así que un `inject()` en un campo encuentra uno. Las soluciones de `providers` y
+  `services` llevan el test nuevo.
 
 ## 87. Sin un componente dueño en la página, el navegador tira lo que publicó el servidor
 
@@ -1563,6 +1568,10 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto en testing el 2026-12-01.** `visit('/')` responde como `fudic dev`, con una redirección
   al primer idioma: `visit('/'): redirected with 302 to /en/ — visit that URL instead`. Queda la
   parte de la CLI: que `fudic add i18n` reescriba los tests que ya existen, o avise.
+- **Resuelto el 2026-12-01.** `fudic add i18n`, al pasar de un idioma a dos o más, lleva cada
+  `visit('…')` literal sin prefijo al primer idioma (`/` → `/en/`) y lo dice por fichero; y
+  `fudic g page` en una app con varios idiomas escribe su test ya con el prefijo
+  (`visit('/en/about')`). Actualizados `two-languages`, `localized-urls` y la página de `fudic add`.
 
 ## 89. `fudic dev` no ve un catálogo que no existía cuando compiló la página
 

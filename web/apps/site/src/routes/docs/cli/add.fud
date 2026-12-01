@@ -58,7 +58,7 @@
   </thead>
   <tbody>
     <tr><td><code>--project &lt;name&gt;</code></td><td>La app o la librería a la que se añade. Por defecto, la que tiene la carpeta en la que estás.</td></tr>
-    <tr><td><code>--locales &lt;a,b&gt;</code></td><td>Con <code>i18n</code>, los idiomas de la app. El primero es el idioma en el que está escrito el código.</td></tr>
+    <tr><td><code>--locales &lt;a,b&gt;</code></td><td>Con <code>i18n</code>, los idiomas de la app. El primero es el idioma en el que está escrito el código. Si la app pasa de un idioma a dos o más, cada página gana el prefijo de su idioma, y los tests que visitan una página sin él pasan a visitarla en el primero: <code>visit('/')</code> queda <code>visit('/es/')</code>.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
   </tbody>
 </table>
@@ -79,10 +79,11 @@ fudic add i18n --locales es,en</code></pre>
 dry run — nothing written
   modify  package.json
   modify  fudic.json
+  modify  src/routes/index.test.ts
   run     pnpm install (in .)
 --- package.json
 +++ package.json
-@@@@ line 14 @@@@
+@@@@ line 13 @@@@
 +    "@@fudic/i18n": "0.0.1",
 --- fudic.json
 +++ fudic.json
@@ -90,7 +91,12 @@ dry run — nothing written
 +  "locales": [
 +    "es",
 +    "en"
-+  ]</code></pre>
++  ]
+--- src/routes/index.test.ts
++++ src/routes/index.test.ts
+@@@@ line 5 @@@@
+-  const page = await visit('/');
++  const page = await visit('/es/');</code></pre>
 </ui-code>
 
 <h2 id="guide">En la guía</h2>

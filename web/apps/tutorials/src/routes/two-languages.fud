@@ -60,9 +60,10 @@ npx fudic add i18n --locales en,es</code></pre>
 
 <pre class="output"><code>Added @@fudic/i18n 0.0.1 to my-app
   Installed dependencies (pnpm)
-  locales en, es in fudic.json: fudic translate writes their catalogs</code></pre>
+  locales en, es in fudic.json: fudic translate writes their catalogs
+  src/routes/index.test.ts: its visits go to /en/, the first locale</code></pre>
 
-<p>El comando instala <code>@@fudic/i18n</code> y escribe <code>"locales": ["en", "es"]</code> en <code>fudic.json</code>. El orden importa. El primero es el idioma en que escribes el código, así que los textos de tus <code>.fud</code> van en inglés, y el español es su traducción.</p>
+<p>El comando instala <code>@@fudic/i18n</code> y escribe <code>"locales": ["en", "es"]</code> en <code>fudic.json</code>. Con dos idiomas, cada página tiene el prefijo del suyo, así que también cambia el test que generó <code>fudic new</code>: visitaba <code>/</code>, y ahora visita <code>/en/</code>. El orden importa. El primero es el idioma en que escribes el código, así que los textos de tus <code>.fud</code> van en inglés, y el español es su traducción.</p>
 
 <h2 id="page">2. Escribe la página</h2>
 
@@ -239,7 +240,7 @@ dist/es/index.html                                 0.79 kB │ gzip: 0.45 kB</co
 
 <p>En una página estática no hay servidor que mire el idioma del navegador, así que <code>dist/index.html</code> lleva siempre al primero de la lista, <code>/en/</code>.</p>
 
-<p>Falta el test. El que generó <code>fudic new</code> visita <code>/</code>, y <code>pnpm test</code> falla con <code>visit('/'): redirected with 302 to /en/ — visit that URL instead</code>: esa dirección ya no es una página, solo una redirección. Cámbialo por uno que visite cada idioma:</p>
+<p>Falta el test del español. El de <code>fudic new</code>, que <code>fudic add i18n</code> pasó a <code>/en/</code>, solo mira que la portada responde. <code>/</code> ya no es una página, solo una redirección: <code>visit('/')</code> diría <code>visit('/'): redirected with 302 to /en/ — visit that URL instead</code>. Cámbialo por uno que visite cada idioma y mire su título:</p>
 
 <ui-code .path="src/routes/index.test.ts">
 <pre><code>import &#123; expect, test &#125; from 'vitest';

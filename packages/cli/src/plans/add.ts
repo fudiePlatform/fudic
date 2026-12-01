@@ -20,7 +20,7 @@ import { librarySpecifier } from '../workspace/link.js';
 import { MODULES, dependOn, dependOnModule, installFor, projectName, withoutDependency } from '../workspace/modules.js';
 import { GUIDE_PACKAGE } from './guide-files.js';
 import { resolveTarget, type Target } from '../workspace/target.js';
-import { nodeReadIo, walkFud, type ReadIo } from '../io.js';
+import { nodeReadIo, walkFiles, walkFud, type ReadIo } from '../io.js';
 import { EMPTY_PLAN, type AddOptions, type FileChange, type Plan } from '../types.js';
 
 export function planAdd(module: string, opts: AddOptions, io: ReadIo = nodeReadIo()): Promise<Plan> {
@@ -47,8 +47,17 @@ function addModule(module: string, pkg: string, target: Target, opts: AddOptions
     lines.push(`  ${HTTP_FILE}: the chain every server function goes through`);
   }
   if (module === 'i18n' && opts.locales.length > 0) {
-    changes.push(configChange(target, { ...readConfigObject(target, io), locales: opts.locales }, io));
+    const config = readConfigObject(target, io);
+    changes.push(configChange(target, { ...config, locales: opts.locales }, io));
     lines.push(`  locales ${opts.locales.join(', ')} in fudic.json: fudic translate writes their catalogs`);
+    // From one language to two: every page gains its prefix, and a test that visits it without
+    // one would only be told it redirects (finding 88).
+    const before = Array.isArray(config['locales']) ? config['locales'].length : 0;
+    if (before < 2 && opts.locales.length >= 2) {
+      const moved = prefixedVisits(target, opts.locales, opts.cwd, io);
+      changes.push(...moved.changes);
+      lines.push(...moved.lines);
+    }
   }
 
   if (changes.length === 0) return { ...EMPTY_PLAN, report: ['', `${name} already has ${pkg}`] };
@@ -63,6 +72,37 @@ function addModule(module: string, pkg: string, target: Target, opts: AddOptions
       ...lines,
     ],
   };
+}
+
+/** `visit('/about')` with its path written as a literal: what a generated test asks for. */
+const VISIT = /\bvisit\((['"`])(\/[^'"`]*)\1/gu;
+
+/**
+ * The tests of `target` with every literal `visit` of a path without a locale prefix sent to the
+ * same page in the first locale — where the dev server redirects it, with no `Accept-Language` —
+ * and a line for each file that changed.
+ */
+function prefixedVisits(
+  target: Target,
+  locales: readonly string[],
+  cwd: string,
+  io: ReadIo,
+): { readonly changes: readonly FileChange[]; readonly lines: readonly string[] } {
+  const first = locales[0]!;
+  // Its first segment is a locale: `/en`, `/en/`, `/en/about`, `/en?x`.
+  const prefixed = (path: string): boolean => locales.includes(path.slice(1).split(/[/?#]/u)[0]!);
+  const changes: FileChange[] = [];
+  const lines: string[] = [];
+  for (const file of walkFiles(target.path, io, '.test.ts')) {
+    const text = io.read(joinPosix(target.path, file));
+    const next = text.replace(VISIT, (call: string, quote: string, path: string) =>
+      prefixed(path) ? call : `visit(${quote}/${first}${path}${quote}`,
+    );
+    if (next === text) continue;
+    changes.push(targetChange(cwd, joinPosix(target.dir, file), next, true, io).change as FileChange);
+    lines.push(`  ${file}: its visits go to /${first}/, the first locale`);
+  }
+  return { changes, lines };
 }
 
 function addLibrary(module: string, target: Target, opts: AddOptions, io: ReadIo): Plan {

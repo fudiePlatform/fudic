@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest';
+import { createRoot, injectFrom } from '@fudic/di';
 import { {{class}} } from './{{name}}.service';
 
+// Built by a container, as inject({{class}}) builds it: an inject() in one of its fields finds one.
 test('creates a {{class}}', () => {
-  expect(new {{class}}()).toBeInstanceOf({{class}});
+  expect(injectFrom(createRoot(), {{class}})).toBeInstanceOf({{class}});
 });

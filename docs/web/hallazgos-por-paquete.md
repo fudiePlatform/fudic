@@ -30,7 +30,7 @@ aparece.
 | @fudic/forms | 3 | 3 |  | 0 |
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 1 | 1 |  | 0 |
-| @fudic/testing | 7 | 5 | 2 | 0 |
+| @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
 | @fudic/cli | 36 | 2 |  | 34 |
 | @fudic/mcp | 5 |  |  | 5 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 5 |  | 7 |
-| **Total** | **155** | **73** | **2** | **80** |
+| **Total** | **155** | **75** |  | **80** |
 
 ## Cómo se arreglan
 
@@ -245,8 +245,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 |---|---|
 | ✅ 54 | `renderSnippet` compila el snippet como si fuera un componente (resuelto en el compiler) |
 | ✅ 70 | `mount` con `via: 'client'` sigue pasando por el servidor; un fixture sin una prop obligatoria (y en `typecheck`) |
-| ◐ 86 | `mount` de un componente que inyecta un servicio provisto da `FUD0680` aunque el test dé `providers` (→ `cli`: el test de `fudic g component` y el de `fudic g service`) |
-| ◐ 88 | `visit('/')` en una app con varios idiomas dice que no hay ruta (→ `cli`: `fudic add i18n` y los tests que ya existen) |
+| ✅ 86 | `mount` de un componente que inyecta un servicio provisto da `FUD0680` aunque el test dé `providers` (→ `cli`: el test de `fudic g component` y el de `fudic g service`) |
+| ✅ 88 | `visit('/')` en una app con varios idiomas dice que no hay ruta (→ `cli`: `fudic add i18n` y los tests que ya existen) |
 | ✅ 102 | `visit` lanza con una URL que no existe, en vez de pintar el 404 |
 | ✅ 103 | Faltan `getAll…` y `queryAll…`; `data` de `visit` no está tipado |
 | ✅ 106 | `visit` con `data` da 500 si la página tiene un campo `later` |

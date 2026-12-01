@@ -111,12 +111,19 @@ chain
 
   it('add i18n --locales writes the app\'s languages to fudic.json; again, only updates them', async () => {
     const fs = await shop();
+    // A test of a page already in a locale, and one whose URL is no literal: neither is touched.
+    const other = "import { visit } from '@fudic/testing';\nawait visit('/es/about?tab=1');\nawait visit(`/${'x'}`);\n";
+    fs.write(`${SHOP}/apps/web/src/routes/other.test.ts`, other);
     const first = await ok(fs, 'add', 'i18n', '--locales', 'es,en', '--project', 'web', '--cwd', SHOP);
     expect(first.out).toBe(`
 Added @fudic/i18n 0.0.1 to web
   Installed dependencies (pnpm)
   locales es, en in fudic.json: fudic translate writes their catalogs
+  src/routes/index.test.ts: its visits go to /es/, the first locale
 `);
+    // From one language to two, the page the test visits gained its prefix (finding 88).
+    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("visit('/es/')");
+    expect(fs.at('shop/apps/web/src/routes/other.test.ts')).toBe(other);
     expect(json(fs, 'shop/apps/web/fudic.json')).toEqual({ id: 'web', kind: 'app', prefix: 'web', server: 'src/server', browser: 'src/browser', baseline: 'widely', locales: ['es', 'en'] });
 
     const second = await ok(fs, 'add', 'i18n', '--locales', 'fr', '--project', 'web', '--cwd', SHOP);
@@ -232,10 +239,28 @@ export class Cart {}
 Service(Cart);
 `);
     expect(fs.at('shop/apps/web/src/services/cart.service.test.ts')).toBe(`import { expect, test } from 'vitest';
+import { createRoot, injectFrom } from '@fudic/di';
 import { Cart } from './cart.service';
 
+// Built by a container, as inject(Cart) builds it: an inject() in one of its fields finds one.
 test('creates a Cart', () => {
-  expect(new Cart()).toBeInstanceOf(Cart);
+  expect(injectFrom(createRoot(), Cart)).toBeInstanceOf(Cart);
+});
+`);
+  });
+
+  it('--provided: its test provides it in a container, as a component does (finding 86)', async () => {
+    const fs = await shop();
+    await ok(fs, 'g', 'service', 'session', '--provided', '--project', 'web', '--cwd', SHOP);
+    expect(fs.at('shop/apps/web/src/services/session.service.test.ts')).toBe(`import { expect, test } from 'vitest';
+import { createRoot, injectFrom, provideIn } from '@fudic/di';
+import { Session } from './session.service';
+
+// Provided as a component provides it: an inject() in one of its fields finds the container.
+test('creates a Session', () => {
+  const root = createRoot();
+  provideIn(root, Session, () => new Session());
+  expect(injectFrom(root, Session)).toBeInstanceOf(Session);
 });
 `);
   });

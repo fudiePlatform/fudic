@@ -56,7 +56,7 @@ export function planService(name: string, opts: ServiceOptions, io: ReadIo = nod
       what: opts.provided
         ? `class ${symbol}, provided by a component: provide(${symbol}) for its subtree`
         : `class ${symbol}, registered in the root: inject(${symbol}) anywhere`,
-      test: opts.test ? renderTemplate('service/test.ts.tmpl', { class: symbol, name }) : null,
+      test: opts.test ? renderTemplate(opts.provided ? 'service/test-provided.ts.tmpl' : 'service/test.ts.tmpl', { class: symbol, name }) : null,
       pkg: '@fudic/di',
     },
     io,

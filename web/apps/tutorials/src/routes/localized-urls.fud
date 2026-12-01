@@ -171,7 +171,7 @@ location: /es/about</code></pre>
 
 <p>El navegador dice qué idiomas prefiere en la cabecera estándar <code>Accept-Language</code>, y Fudic elige el que mejor encaja: el mismo idioma y región, después el mismo idioma y, si no hay ninguno, el primero de <code>locales</code>. Con <code>fr-FR</code>, la misma petición lleva a <code>/en/about</code>, porque no hay francés y el inglés va primero. Una dirección con prefijo nunca redirige: <code>/en/about</code> responde <code>200</code> aunque el navegador prefiera el español, porque quien la pidió eligió ese idioma.</p>
 
-<p>Como en <a href="/tutorials/two-languages">Tu app en dos idiomas</a>, los tests que generó la CLI visitan <code>/</code> y <code>/about</code> sin prefijo y fallan. Los de la solución visitan <code>/en/</code>, <code>/es/</code> y <code>/es/about</code>. Lo que no recibe prefijo, como un enlace a un fichero, está en <a href="/docs/i18n/urls">Idiomas y URLs</a>.</p>
+<p>Los tests que generó la CLI ya visitan cada página con su prefijo: <code>fudic add i18n</code> pasó el de la portada a <code>/en/</code>, y <code>fudic g page about</code>, en una app con dos idiomas, escribió el suyo con <code>/en/about</code>. Los de la solución visitan además <code>/es/</code> y <code>/es/about</code>. Lo que no recibe prefijo, como un enlace a un fichero, está en <a href="/docs/i18n/urls">Idiomas y URLs</a>.</p>
 
 <h2 id="solution">Solución</h2>
 

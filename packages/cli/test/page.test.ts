@@ -168,6 +168,16 @@ describe('g page', () => {
     expect(contentsOf(plan.changes[0])).toContain('<link rel="layout" href="../frame/main.fud">');
   });
 
+  it('in an app with two languages its test visits the page in the first; with one, as it is (finding 88)', async () => {
+    const test = async (locales: readonly string[]): Promise<string> => {
+      const fs = projectFs({ 'src/layouts/_layout.fud': LAYOUT }, CWD, { id: 'demo', kind: 'app', locales });
+      const plan = await planPage('about', options(), fs);
+      return contentsOf(plan.changes.find((c) => c.path.endsWith('.test.ts')));
+    };
+    expect(await test(['es', 'en'])).toContain("visit('/es/about')");
+    expect(await test(['es'])).toContain("visit('/about')");
+  });
+
   it('--dir outside src/ writes where it is told (§6.6)', async () => {
     // The escape hatch of §3.3: `src/` is the convention, not a cage. A project that keeps
     // the old layout says so once per command and nothing else changes.
