@@ -452,6 +452,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   `fudic g form signup`, sin ninguna página que lo use, `fudic test` falla en todos los ficheros del
   proyecto con «Cannot find package '@fudic/http/contract' imported from fudic-root.server.js». El
   tutorial pide `pnpm add @fudic/http@0.0.1` justo después, como `first-form`.
+- **Decidido el 2026-12-01.** `g form` y `add forms` añaden también `@fudic/http`. Que `@fudic/forms` la declare no vale: `@fudic/http` ya depende de `@fudic/forms` y sería un ciclo.
 
 ## 27. `fudic preview` no puede enseñar las early hints, y se cuelga si la app sirve HTTPS
 

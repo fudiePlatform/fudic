@@ -450,6 +450,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   `RouteMode` y `CachePolicy` están repetidos en `@fudic/transport`, de donde los toma el plugin.
   La referencia de `@fudic/core` no documenta `strategy()`.
 - **Resuelto en `@fudic/core` el 2026-12-01.** `strategy()`, `StrategyDecl`, `RouteMode` y `CachePolicy` ya no salen de `@fudic/core`, y los comentarios que lo citaban se han corregido. Quedan los textos de los diagnósticos y los comentarios de `@fudic/vite` y de `bootstrap.ts`.
+- **Resuelto el 2026-12-01.** Los textos también: `FUD0392` y `FUD0397` hablan de la línea `load` del `.fudapi`, `FUD0398` de `paths` y de que la ruta pasa al Service Worker o, sin él, al servidor, `FUD1340` pone de ejemplo `on date f64` y `FUD1097` cita `runs remote`. Los comentarios de `@fudic/vite` ya no citan `strategy()`, y el de `bootstrap.ts` ya no existe.
 
 ## 23. Nombres de parámetro y palabras clave en el `.fudapi`
 
@@ -490,7 +491,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
 - **Qué debería hacer.** Lo que admite `setFormValue`: el `File` tal cual, un `FormData` con una
   entrada por elemento para las listas, y `null` para un `bool` en `false`.
 
-## 26. Un formulario con `form:=` no envía nada sin JavaScript
+## 26. ~~Un formulario con `form:=` no envía nada sin JavaScript~~ (descartado)
 
 - **Qué pasó.** El `<form>` de `/entrar` sale del servidor como `<form novalidate="">`, y sus
   campos sin `name` (`examples/basic/dist/entrar/index.html`). Sin JavaScript, enviarlo hace un
@@ -499,6 +500,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
 - **Cómo se resolvió en la web.** La página «Enviar al servidor» lo dice tal cual.
 - **Qué debería hacer.** Decidir si `form:=` debe tener un respaldo sin JavaScript (`method`,
   `action` hacia la función y `name` en cada campo) o documentar que no lo tiene.
+- **Descartado el 2026-12-01.** `form:=` es el formulario de Fudic, y funciona con JavaScript: para enviarlo sin él, el servidor tendría que entender otro formato. Quien quiera un formulario sin JavaScript escribe un `<form action>` normal y lo envía donde quiera. La web ya lo dice así.
 
 ## 27. Textos desfasados en `/formularios` y en el README de `@fudic/forms`
 
@@ -668,6 +670,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `@code` y no viaja. La página de Diagnósticos parte el texto en trozos en vez de usar `@raw`.
 - **Qué debería hacer.** Decidir si un campo `html` del contrato llega marcado, porque el servidor
   responde de él, o quitar el tipo y decir cómo se pinta HTML del servidor.
+- **Decidido el 2026-12-01.** Un campo `html` del contrato llega marcado como de confianza y `@raw` lo pinta. Curar ese HTML es responsabilidad de quien lo sirve.
 
 ## 41. Tipos de `@fudic/forms` que se usan y no se exportan
 
@@ -1257,6 +1260,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que el cliente de las funciones siga una redirección por su cuenta, sin
   depender de un middleware, o que la Documentación diga que hace falta `error-pages` y que
   `routes` sea opcional.
+- **Decidido el 2026-12-01.** El cliente de las funciones sigue la redirección por su cuenta, sin `error-pages`.
 
 ## 77. `FUD1080` dice «unknown rule `required`» cuando falta `@fudic/forms`
 
@@ -1802,6 +1806,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   texto con `page.errorOf('Alias')`.
 - **Qué debería hacer.** Que `$validate({ server: true })` en un test pregunte al servidor en memoria,
   como hace el navegador, o que una regla remota que no se puede ejecutar lo diga en vez de pasar.
+- **Decidido el 2026-12-01.** En un test, `$validate({ server: true })` pregunta al servidor en memoria, como hace el navegador.
 
 ## 105. El primer `fudic spec` de un proyecto nuevo acaba en error
 

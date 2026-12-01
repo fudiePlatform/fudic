@@ -86,7 +86,7 @@ function dataPolicyOf(rb: RouteBuild, out: FileDiagnostic[]): DataPolicy {
   }
   const ttl = parseTtl(declared.ttl);
   if (ttl === undefined) {
-    out.push(FUD0392({ file: rb.absPath, where: 'strategy', ttl: declared.ttl }));
+    out.push(FUD0392({ file: rb.absPath, where: 'load', ttl: declared.ttl }));
     return DEFAULT_DATA_POLICY;
   }
   return { policy: (declared.policy ?? 'cache-first') as CachePolicy, ttl };

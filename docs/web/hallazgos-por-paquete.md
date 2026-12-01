@@ -24,10 +24,10 @@ aparece.
 | @fudic/config | 5 |  |  | 5 |
 | @fudic/server | 4 | 1 |  | 3 |
 | @fudic/transport | 5 |  |  | 5 |
-| @fudic/core | 4 | 2 | 1 | 1 |
+| @fudic/core | 4 | 3 |  | 1 |
 | @fudic/dom | 2 | 1 |  | 1 |
 | @fudic/api | 5 |  |  | 5 |
-| @fudic/forms | 4 | 1 |  | 3 |
+| @fudic/forms | 3 | 1 |  | 2 |
 | @fudic/http | 3 | 2 |  | 1 |
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 1 |  | 6 |
@@ -37,8 +37,8 @@ aparece.
 | @fudic/language-server | 3 |  |  | 3 |
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 2 |  |  | 2 |
-| Documentación | 12 | 2 |  | 10 |
-| **Total** | **153** | **38** | **1** | **114** |
+| Documentación | 12 | 3 |  | 9 |
+| **Total** | **152** | **40** |  | **112** |
 
 ## Cómo se arreglan
 
@@ -66,7 +66,7 @@ Tres cosas a tener en cuenta:
 - **Orden.** Primero un paquete pequeño, para fijar el ritmo (`api` o `transport`). Después `vite`,
   que es lo que más se nota en los tutoriales.
 
-No cuentan: el 2 y el 32 (descartados), el 28 y el 29 (duplicados del 5 y del 9), el 37 (resuelto) y el
+No cuentan: el 2, el 26 y el 32 (descartados), el 28 y el 29 (duplicados del 5 y del 9), el 37 (resuelto) y el
 CLI-14 (resuelto). Del CLI-20 solo queda la parte que no se resolvió.
 
 ## Prioridad para el lanzamiento
@@ -194,7 +194,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| ◐ 22 | `strategy()` sigue exportado y nadie lo usa (→ documentación: el resto del 22) |
+| ✅ 22 | `strategy()` sigue exportado y nadie lo usa (y los textos, en documentación) |
 | ✅ 39 | `Task.progress` no vuelve a `null` al terminar una llamada |
 | 87 | Sin un componente dueño, la semilla `fud-di` no llega a la raíz (→ `compiler`: un token declarado en el `@code` no va al módulo IoC) |
 | ✅ 109 | Un emisor dentro de otro componente no levanta a sus receptores del bus |
@@ -204,7 +204,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | Nº | Hallazgo |
 |---|---|
 | ✅ 9 | Serializar `aria-*` en el cliente |
-| 40 | El tipo `html` pierde su marca de confianza (→ `api`) |
+| 40 | El tipo `html` pierde su marca de confianza: llega marcado y `@raw` lo pinta (→ `api`) |
 
 ### @fudic/api (5)
 
@@ -216,21 +216,20 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 74 | `{min}` y `{max}` en `messages` pintan el nombre del tipo |
 | 77 | FUD1080 dice «unknown rule» cuando falta `@fudic/forms` |
 
-### @fudic/forms (4)
+### @fudic/forms (3)
 
 | Nº | Hallazgo |
 |---|---|
 | 25 | `setFormValue(String(value))` para un `File`, una lista o un `bool` |
-| 26 | `form:=` no envía nada sin JavaScript (decisión) |
 | ✅ 41 | `Progress` y `Patch` no se exportan |
-| 104 | Una regla `runs remote` no se ejecuta en un test con el formulario solo (decisión) |
+| 104 | Una regla `runs remote` no se ejecuta en un test con el formulario solo: pregunta al servidor en memoria |
 
 ### @fudic/http (3)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 42 | `ClientStep` y `ServerStep` se exportan y nadie los usa |
-| 76 | `throw redirect()` no navega sin `error-pages`; `routes` debería ser opcional |
+| 76 | `throw redirect()` no navega sin `error-pages`: el cliente la sigue solo |
 | ✅ 79 | Publica los `.map` sin `impl/` |
 
 ### @fudic/di (1)
@@ -291,7 +290,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | CLI-23 | La guía de `fudic new` trae una fuente de 344 KB y su cursiva de 379 KB |
 | CLI-24 | `g api` y `g page --server` instalan `@fudic/http` sin decirlo |
 | CLI-25 | `g style` deja la hoja en la raíz del proyecto; «Created … in » |
-| CLI-26 | `g form` y `add forms` no añaden `@fudic/http` (→ `forms`: o que la declare) |
+| CLI-26 | `g form` y `add forms` no añaden `@fudic/http`: los dos la añaden |
 | CLI-27 | `fudic preview` no sirve HTTP/2 ni HTTPS, y se cuelga si la app sirve HTTPS |
 | CLI-28 | El proxy de `fudic dev` y `fudic preview` no aborta la petición cuando el navegador la cancela |
 | CLI-29 | `fudic add i18n` deja el `lang="en"` del layout |
@@ -338,7 +337,7 @@ Son textos que no cambian lo que hace el código:
 | Nº | Qué |
 |---|---|
 | 24 | SDD con texto superado y sin la nota «Corregido por…»: 56, 60, 68, 69 y 20 |
-| 22 | Diagnósticos desfasados (FUD0392, FUD0397, FUD0398, FUD1340, FUD1097), comentarios de `@fudic/vite` y de `bootstrap.ts` (`strategy()` ya salió de `@fudic/core`) |
+| ✅ 22 | Diagnósticos desfasados (FUD0392, FUD0397, FUD0398, FUD1340, FUD1097), comentarios de `@fudic/vite` y de `bootstrap.ts` (`strategy()` ya salió de `@fudic/core`) |
 | 38 | TSDoc que no dice lo que hace el código: `date`, `tracking`, `emit`, `Task.progress`, `Control.dirty`, `Validator`, `token()`, `CookieOptions.secure` |
 | 27 | `/formularios` y el README de `@fudic/forms` |
 | 12 | El orden de los middlewares en `node-server.mjs` y en el README de `@fudic/server` |
@@ -355,19 +354,14 @@ Son textos que no cambian lo que hace el código:
 | Nº | Paquete | Qué hay que decidir |
 |---|---|---|
 | 20 | `transport` | ¿Los patrones de `sw.json` van con `base` o sin él? |
-| 26 | `forms` | ¿`form:=` tiene respaldo sin JavaScript? |
-| 40 | `api` y `dom` | ¿Un campo `html` llega marcado como de confianza? |
 | 45 | `spec` | ¿Se ejecuta `selfTest` o se deja de exigir? |
 | 46 | `workbench` | ¿Un `pass: false` para el criterio? |
-| 76 | `http` | ¿El cliente sigue la redirección solo, o hace falta `error-pages`? |
 | 88 | `testing` | ¿`visit('/')` con varios idiomas responde como una redirección, o acepta el idioma como opción? |
 | 95 | `server` | ¿Avisar cuando llegan cabeceras de un proxy y `trustProxy` está apagado? |
 | 100 | `config` | ¿`"2024"` entre comillas vale como año, o lo dice `FUD0725`? |
-| 104 | `forms` | ¿`$validate({ server: true })` en un test pregunta al servidor en memoria, o la regla remota avisa de que no se ejecuta? |
 | CLI-11 | `cli` | ¿Hay un `fudic build`, o el build sigue siendo el script de Vite? |
 | CLI-20 | `cli` | ¿Una opción de `fudic new` o un `fudic add agent <entorno>`? ¿Para qué agentes? |
 | CLI-23 | `cli` | ¿La guía trae la fuente recortada, o la del sistema? |
-| CLI-26 | `cli` y `forms` | ¿`g form` añade `@fudic/http`, o `@fudic/forms` la declara como dependencia? |
 | CLI-27 | `cli` | ¿`fudic preview` sirve HTTPS y HTTP/2, o solo detecta el backend en HTTPS y lo dice? |
 
 ## Esfuerzo estimado

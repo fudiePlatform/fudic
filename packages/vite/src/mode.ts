@@ -5,7 +5,7 @@
  *  - `ssg`  prerendered at build time. Zero route JavaScript.
  *  - `sw`   rendered locally by the Service Worker from its linked chunk.
  *
- * `strategy()` in the page wins (§4.8.2); the config's `defaults` only fills in for
+ * The mode on the route's `load` line wins (§4.8.2); the config's `defaults` only fills in for
  * routes that declare nothing. When nothing is declared at all, the filesystem facts
  * decide (§4.8.3) — we know them, so `ssr` as a universal default would be a worse
  * answer. `ssr` is never inferred: a route with session or permissions says so.

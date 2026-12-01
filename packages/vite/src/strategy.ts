@@ -23,9 +23,8 @@ export interface StrategyAnalysis {
 export const NO_STRATEGY: StrategyAnalysis = { declared: false, strategy: {} };
 
 /**
- * The strategy a route's `.fudapi` declares on its `load` line (SDD-60 §3.4, §4.5): the line is
- * `strategy({ … })` entire, already checked by the parser (`FUD1074`), so it says nothing of
- * its own. Without a `load`, or a `load` with no option, the route declares nothing.
+ * The strategy a route's `.fudapi` declares on its `load` line (SDD-60 §3.4, §4.5), already
+ * checked by the parser (`FUD1074`), so it says nothing of its own. Without a `load`, or a `load` with no option, the route declares nothing.
  */
 export function strategyOfLoad(load: LoadDecl | undefined): StrategyAnalysis {
   if (load === undefined) return NO_STRATEGY;

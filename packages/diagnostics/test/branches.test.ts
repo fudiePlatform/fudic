@@ -42,7 +42,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0390({ file: F, problem: 'not-json', reason: 'eof' }), `${F} is not valid JSON: eof`],
   [c.FUD0390({ file: F, problem: 'no-shell' }), 'must be an object with a "shell" array'],
   [c.FUD0390({ file: F, problem: 'resource', name: 'img' }), 'resource "img" needs a pattern and a valid policy'],
-  [c.FUD0392({ file: F, where: 'strategy', ttl: 'x' }), 'strategy().data.ttl "x" is invalid'],
+  [c.FUD0392({ file: F, where: 'load', ttl: 'x' }), 'the ttl "x" of the load line is invalid'],
   [c.FUD0392({ file: F, where: 'resource', name: 'img', ttl: 3 }), 'resource "img" has an invalid ttl "3"'],
   [c.FUD0420({ span: S, role: 'route' }), 'A route declares exactly one layout'],
   [c.FUD0420({ span: S, role: 'document' }), 'A document declares at most one layout'],
