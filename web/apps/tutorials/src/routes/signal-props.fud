@@ -169,6 +169,18 @@ npx fudic g component display --in src/components/myapp-counter/myapp-counter.fu
 <pre><code>    &lt;myapp-display .value=@@count&gt;&lt;/myapp-display&gt;</code></pre>
 </ui-code>
 
+<p>El fixture del hijo, que generó la CLI sin props, también tiene que darle ahora su signal, o el typecheck lo marca con un <code>TS2322</code>:</p>
+
+<ui-code .path="src/components/myapp-display/myapp-display.fixture.ts">
+<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+import &#123; signal &#125; from '@@fudic/core';
+import type &#123; $Props &#125; from './myapp-display.fud';
+
+export default &#123;
+  base: &#123; value: signal(2) &#125;,
+&#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
+</ui-code>
+
 <p>Pulsa +1 tres veces: «The child sees 3, and its double is 6». Padre e hijo comparten el mismo signal, sin copia. Lo que cruza lo decide el tipo que declara el hijo.</p>
 
 <h2 id="write">5. El hijo escribe</h2>

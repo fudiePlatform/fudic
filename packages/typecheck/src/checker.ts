@@ -310,8 +310,16 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       problems.push(...own);
     }
 
-    // A handler of `src/server` or `src/browser`, in its own `.ts` (SDD-60 §4.6).
-    for (const file of state.implementations.sources) {
+    // A handler of `src/server` or `src/browser`, in its own `.ts` (SDD-60 §4.6). And a component's
+    // fixture, beside its `.fud`: it is the component's contract too, and the program types its
+    // `$Props` from the `.fud` itself — a prop it does not give, or gives wrong, is an error here,
+    // as in the editor, and not only when a criterion mounts it (finding 70).
+    const fixtures = state.index
+      .all()
+      .filter((entry) => !entry.external)
+      .map((entry) => `${entry.path.slice(0, -'.fud'.length)}.fixture.ts`)
+      .filter((file) => program.getSourceFile(file) !== undefined);
+    for (const file of [...state.implementations.sources, ...fixtures]) {
       const sourceFile = program.getSourceFile(file);
       if (sourceFile === undefined) continue;
       for (const diagnostic of [...program.getSyntacticDiagnostics(sourceFile), ...program.getSemanticDiagnostics(sourceFile)]) {

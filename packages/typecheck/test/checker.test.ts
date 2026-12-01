@@ -456,3 +456,33 @@ describe('createProjectChecker — what TypeScript says, filtered', () => {
     expect(createProjectChecker({ root }, flaky).check().problems).toEqual([]);
   });
 });
+
+describe('a component\'s fixture is checked, typed by its .fud (finding 70)', () => {
+  const ALERT = `@code {
+  const { text } = props<{ text: string }>();
+}
+
+<app-alert>
+  <template shadowrootmode="open"><p>@text</p></template>
+</app-alert>
+`;
+  const fixture = (base: string): string => `import type { $Props } from './app-alert.fud';
+type Fixtures<P> = Record<string, P & { readonly $content?: string }>;
+export default { base: ${base} } satisfies Fixtures<$Props>;
+`;
+
+  it('a required prop it does not give is an error in the fixture', () => {
+    const root = project({ 'src/components/app-alert.fud': ALERT, 'src/components/app-alert.fixture.ts': fixture('{}') });
+    const report = createProjectChecker({ root }).check();
+    expect(shown(report, root)).toEqual(['src/components/app-alert.fixture.ts TS2322 base']);
+  });
+
+  it('one that gives every required prop is clean, and a .fud without a fixture asks nothing', () => {
+    const root = project({
+      'src/components/app-alert.fud': ALERT,
+      'src/components/app-alert.fixture.ts': fixture(`{ text: 'Saved.' }`),
+      ...BASE,
+    });
+    expect(createProjectChecker({ root }).check().problems).toEqual([]);
+  });
+});

@@ -79,6 +79,17 @@ npx fudic g component counter</code></pre>
 &lt;/myapp-counter&gt;</code></pre>
 </ui-code>
 
+<p><code>start</code> es obligatoria, así que el fixture que generó la CLI, que lo monta sin props, ya no vale: dale un valor, o el typecheck lo marca con un <code>TS2322</code>.</p>
+
+<ui-code .path="src/components/myapp-counter/myapp-counter.fixture.ts">
+<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+import type &#123; $Props &#125; from './myapp-counter.fud';
+
+export default &#123;
+  base: &#123; start: 1 &#125;,
+&#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
+</ui-code>
+
 <p>Ponlo dos veces en la página, cada uno con su valor:</p>
 
 <ui-code .path="src/routes/index.fud">
@@ -141,6 +152,17 @@ npx fudic g component counter</code></pre>
     &lt;/div&gt;
   &lt;/template&gt;
 &lt;/myapp-panel&gt;</code></pre>
+</ui-code>
+
+<p>Su fixture, con las dos props obligatorias:</p>
+
+<ui-code .path="src/components/myapp-panel/myapp-panel.fixture.ts">
+<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+import type &#123; $Props &#125; from './myapp-panel.fud';
+
+export default &#123;
+  base: &#123; label: 'Visits today', start: 100 &#125;,
+&#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
 </ui-code>
 
 <p>Añádelo a la página, después de los dos contadores, con su <code>&lt;link rel="component"&gt;</code> arriba:</p>

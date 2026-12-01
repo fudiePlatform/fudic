@@ -96,6 +96,17 @@ npx fudic dev</code></pre>
 &lt;/myapp-field&gt;</code></pre>
 </ui-code>
 
+<p><code>label</code> es obligatoria, así que el fixture que generó la CLI, que monta el campo sin props, tiene que darla, o el typecheck lo marca con un <code>TS2322</code>:</p>
+
+<ui-code .path="src/components/myapp-field/myapp-field.fixture.ts">
+<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+import type &#123; $Props &#125; from './myapp-field.fud';
+
+export default &#123;
+  base: &#123; label: 'Name', placeholder: 'Ana', required: true, maxlength: 20 &#125;,
+&#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
+</ui-code>
+
 <p>El campo solo usa <code>label</code> por su nombre. Las otras tres props llegan reunidas en <code>rest</code>, y <code>&lt;input ...rest&gt;</code> las escribe en el input. Úsalo en la página, debajo del título:</p>
 
 <ui-code .path="src/routes/index.fud">
@@ -145,6 +156,17 @@ npx fudic g component shop --in src/routes/index.fud</code></pre>
     &lt;/div&gt;
   &lt;/template&gt;
 &lt;/myapp-product&gt;</code></pre>
+</ui-code>
+
+<p>Y su fixture, con el nombre, que es obligatorio:</p>
+
+<ui-code .path="src/components/myapp-product/myapp-product.fixture.ts">
+<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+import type &#123; $Props &#125; from './myapp-product.fud';
+
+export default &#123;
+  base: &#123; name: 'Keyboard', price: 49, badge: 'Sale' &#125;,
+&#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
 </ui-code>
 
 <p>La tienda tiene una lista de productos. Un objeto en la plantilla necesita un tipo que entienda cualquier servidor, no solo uno de JavaScript, así que el tipo del producto se declara en un fichero <code>.fudapi</code> junto al componente. Créalo:</p>

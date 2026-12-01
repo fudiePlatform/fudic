@@ -76,7 +76,7 @@ npx fudic dev</code></pre>
   myapp-alert.fixture.ts  the props the criteria mount it with
   linked from src/routes/index.fud</code></pre>
 
-<p>Qué es cada fichero lo cuenta <a href="/tutorials/first-component">Tu primer componente</a>. Aquí solo tocas <code>myapp-alert.fud</code>.</p>
+<p>Qué es cada fichero lo cuenta <a href="/tutorials/first-component">Tu primer componente</a>. Aquí tocas <code>myapp-alert.fud</code> y, cuando tenga una prop obligatoria, <code>myapp-alert.fixture.ts</code>.</p>
 
 <h2 id="declare">3. Declara sus props</h2>
 
@@ -120,6 +120,19 @@ npx fudic dev</code></pre>
   <li><strong>Con <code>?</code>, es opcional</strong>, y su valor por defecto va en la desestructuración: si nadie pasa <code>tone</code>, vale <code>"info"</code>.</li>
   <li><strong>El comentario <code>/** … */</code></strong> de cada prop lo enseña el editor al escribir el tag.</li>
 </ul>
+
+<p>Al guardar, la terminal de <code>fudic dev</code> marca <code>myapp-alert.fixture.ts</code> con un <code>TS2322</code>: el fixture que generó la CLI monta el aviso sin props, y ahora <code>text</code> es obligatoria. Dale un texto:</p>
+
+<ui-code .path="src/components/myapp-alert/myapp-alert.fixture.ts">
+<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+import type &#123; $Props &#125; from './myapp-alert.fud';
+
+export default &#123;
+  base: &#123; text: 'Your changes are saved.' &#125;,
+&#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
+</ui-code>
+
+<p>El fixture es con lo que los criterios de <code>myapp-alert.fudspec</code> montan el componente, y se comprueba con el tipo de sus props, como la página.</p>
 
 <h2 id="pass">4. Pásaselas desde la página</h2>
 

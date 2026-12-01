@@ -1184,6 +1184,12 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   otra mitad, del typecheck: en un `.ts`, `$Props` de un `.fud` es `any` (`fudic-env.d.ts`), así que
   ni el build ni `tsc` ven que un fixture no da una prop obligatoria; y `fudic g component` lo deja
   en `base: {}` porque una `Signal` no se escribe como literal.
+- **Resuelto el 2026-12-01.** El typecheck revisa también el `<tag>.fixture.ts` de cada componente,
+  con el `$Props` real del `.fud`: una prop obligatoria que falta es un `TS2322` en el fixture, en el
+  build, en `fudic dev` y en el editor. `Fixtures<never>` acepta `{}` para un componente sin props.
+  `fudic g component` sigue escribiendo `base: {}`, que es lo correcto al nacer sin props; al añadir
+  una obligatoria, el error dice cuál falta. Corregidos los seis fixtures de los tutoriales
+  `page-maps`, `props`, `signal-props` y `spread-and-rest`, con el paso en sus páginas.
 
 ## 71. Las hojas de `fudic.json` no se ven en `fudic dev` hasta reiniciarlo
 
