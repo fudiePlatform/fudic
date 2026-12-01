@@ -2,9 +2,9 @@
 <link rel="component" href="/proj/src/components/app-card.fud">
 @code {
   import fixtures from "/proj/src/components/app-card.fixture";
-  const { title, href } = fixtures.minima;
+  const { title, href } = fixtures.minimal;
 }
 <head>
-  <title>app-card · altura-minima</title>
+  <title>app-card · min-height</title>
 </head>
 <app-card .title=@title .href=@href></app-card>

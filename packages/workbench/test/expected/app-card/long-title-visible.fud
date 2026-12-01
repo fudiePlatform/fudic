@@ -2,9 +2,9 @@
 <link rel="component" href="/proj/src/components/app-card.fud">
 @code {
   import fixtures from "/proj/src/components/app-card.fixture";
-  const { title, href, variant } = fixtures.destacada;
+  const { title, href } = fixtures["long-title"];
 }
 <head>
-  <title>app-card · destacada-al-cambiar-variante</title>
+  <title>app-card · long-title-visible</title>
 </head>
-<app-card .title=@title .href=@href .variant=@variant></app-card>
+<app-card .title=@title .href=@href></app-card>

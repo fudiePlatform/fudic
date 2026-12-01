@@ -64,15 +64,15 @@ describe('planBench — criterion 3, the example app-card', () => {
   it('plans three criteria, one page each under the tag, in the order of the .fudspec', () => {
     const plan = planBench({ target: TARGET, spec: source, fixtures, dir: DIR });
     expect(plan.criteria.map((c) => [c.id, c.route, c.fixture])).toEqual([
-      ['altura-minima', '/app-card/altura-minima', 'minima'],
-      ['titulo-largo-visible', '/app-card/titulo-largo-visible', 'titulo-largo'],
-      ['destacada-al-cambiar-variante', '/app-card/destacada-al-cambiar-variante', 'destacada'],
+      ['min-height', '/app-card/min-height', 'minimal'],
+      ['long-title-visible', '/app-card/long-title-visible', 'long-title'],
+      ['featured-on-variant-change', '/app-card/featured-on-variant-change', 'featured'],
     ]);
     expect([...plan.files.keys()]).toEqual([
       MOUNT,
-      'routes/app-card/altura-minima.fud',
-      'routes/app-card/titulo-largo-visible.fud',
-      'routes/app-card/destacada-al-cambiar-variante.fud',
+      'routes/app-card/min-height.fud',
+      'routes/app-card/long-title-visible.fud',
+      'routes/app-card/featured-on-variant-change.fud',
     ]);
     expect(plan.diagnostics).toEqual([]);
     expect(plan.criteria.every((c) => c.error === undefined)).toBe(true);
@@ -80,7 +80,7 @@ describe('planBench — criterion 3, the example app-card', () => {
 
   it('writes each page exactly as expected', () => {
     const plan = planBench({ target: TARGET, spec: source, fixtures, dir: DIR });
-    for (const id of ['altura-minima', 'titulo-largo-visible', 'destacada-al-cambiar-variante']) {
+    for (const id of ['min-height', 'long-title-visible', 'featured-on-variant-change']) {
       expect(plan.files.get(`routes/app-card/${id}.fud`)).toBe(expected(id));
     }
   });
@@ -89,11 +89,11 @@ describe('planBench — criterion 3, the example app-card', () => {
     const plan = planBench({
       target: TARGET,
       spec: source,
-      fixtures: { ...fixtures, minima: { href: '/', extra: 1, title: 'A' } },
+      fixtures: { ...fixtures, minimal: { href: '/', extra: 1, title: 'A' } },
       dir: DIR,
     });
-    const page = plan.files.get('routes/app-card/altura-minima.fud');
-    expect(page).toContain('const { href, extra, title } = fixtures.minima;');
+    const page = plan.files.get('routes/app-card/min-height.fud');
+    expect(page).toContain('const { href, extra, title } = fixtures.minimal;');
     expect(page).toContain('<app-card .href=@href .extra=@extra .title=@title>');
   });
 });
