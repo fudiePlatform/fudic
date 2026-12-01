@@ -636,11 +636,16 @@ function buildComponentClientModule(
 
 /**
  * A `task` repaints the view (SDD-68 §3.1): the pass subscribes to what its accessors read —
- * `value()` and `state()`, and `pending()`/`error()` move only when `state()` does. Into `$d`,
- * so the subscription goes with the instance.
+ * `value()`, `state()`, `error()` and `progress()`. `pending()` moves only when `state()` does
+ * and `message()` only when `error()` does; `error()` does not follow `state()`, because a
+ * `queue` call that fails behind another stays `pending` and still writes its error, and
+ * `progress()` moves on its own while the call is in flight (SDD-81 §3.4). Into `$d`, so the
+ * subscription goes with the instance.
  */
 export function watchTasks(tasks: readonly string[], hook: CodeWriter, usage: { subscribes: boolean }): void {
-  for (const name of tasks) hook.line(`$d.push($sub(() => (${name}.value(), ${name}.state()), $u));`);
+  for (const name of tasks) {
+    hook.line(`$d.push($sub(() => (${name}.value(), ${name}.state(), ${name}.error(), ${name}.progress()), $u));`);
+  }
   if (tasks.length > 0) usage.subscribes = true;
 }
 

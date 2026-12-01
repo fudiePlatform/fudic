@@ -151,6 +151,82 @@ describe('criterion 12 — a component takes its task and its effect with it', (
   });
 });
 
+describe('hallazgo 110 — the view of a task repaints with progress() and error()', () => {
+  type Report = (p: { loaded: number; total: number | null; phase: 'up' | 'down' } | null) => void;
+
+  it('a bar the call moves appears, follows it, and goes when the call is over', async () => {
+    const reports: Report[] = [];
+    const finish: (() => void)[] = [];
+    const fn: Callable<void, string> = (_args, { onProgress }) =>
+      new Promise<string>((resolve) => {
+        reports.push(onProgress!);
+        finish.push(() => resolve('ok'));
+      });
+    const source = [
+      '@code {',
+      '  import { task } from "@fudic/core";',
+      '  import { slow, probe } from "./api.js";',
+      '  const job = task(slow);',
+      '  probe.job = job;',
+      '}',
+      '<x-bar>',
+      '  <template shadowrootmode="open">@if (job.progress() !== null) {<i>@job.progress()?.loaded</i>}</template>',
+      '</x-bar>',
+      '',
+    ].join('\n');
+    const probe: { job?: Task<void, string> } = {};
+    mountComponent('x-bar', source, { '@fudic/core': core, './api.js': { slow: fn, probe } });
+    const shadow = document.querySelector('x-bar')!.shadowRoot!;
+
+    void probe.job!.run();
+    await flush();
+    expect(shadow.querySelector('i')).toBeNull();
+    reports[0]!({ loaded: 40, total: 100, phase: 'down' });
+    await flush();
+    expect(shadow.querySelector('i')?.textContent).toBe('40');
+    reports[0]!({ loaded: 80, total: 100, phase: 'down' });
+    await flush();
+    expect(shadow.querySelector('i')?.textContent).toBe('80');
+    finish[0]!();
+    await flush();
+    expect(shadow.querySelector('i')).toBeNull();
+  });
+
+  it('a queued call that fails behind another paints its message while the task stays pending', async () => {
+    const calls: { reject: (e: unknown) => void }[] = [];
+    const fn = Object.assign(
+      (): Promise<string> =>
+        new Promise<string>((_resolve, reject) => {
+          calls.push({ reject });
+        }),
+      { method: 'POST' },
+    ) as Callable<void, string>;
+    const source = [
+      '@code {',
+      '  import { task } from "@fudic/core";',
+      '  import { save, probe } from "./api.js";',
+      '  const saving = task(save);',
+      '  probe.saving = saving;',
+      '}',
+      '<x-queue>',
+      '  <template shadowrootmode="open"><b>@saving.message()</b></template>',
+      '</x-queue>',
+      '',
+    ].join('\n');
+    const probe: { saving?: Task<void, string> } = {};
+    mountComponent('x-queue', source, { '@fudic/core': core, './api.js': { save: fn, probe } });
+    const shadow = document.querySelector('x-queue')!.shadowRoot!;
+
+    void probe.saving!.run();
+    void probe.saving!.run();
+    await flush();
+    calls[0]!.reject(new Error('refused'));
+    await flush();
+    expect(probe.saving!.state()).toBe('pending');
+    expect(shadow.querySelector('b')?.textContent).toBe('refused');
+  });
+});
+
 describe('criterion 13 — app-clock removed stops updating its signal', () => {
   // The example's own file, not a copy: the clock this criterion names is that one.
   const CLOCK = readFileSync(resolve(fixturesDir, '../../..', 'examples/basic/src/components/app-clock.fud'), 'utf8');
