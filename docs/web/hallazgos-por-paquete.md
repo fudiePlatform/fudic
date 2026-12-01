@@ -17,28 +17,28 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 24 | 22 |  | 2 |
+| @fudic/compiler | 25 | 23 |  | 2 |
 | @fudic/language-core: proyección y tipos | 4 | 1 |  | 3 |
 | @fudic/typecheck | 1 |  |  | 1 |
 | @fudic/vite | 21 | 2 |  | 19 |
 | @fudic/config | 5 |  |  | 5 |
 | @fudic/server | 4 | 1 |  | 3 |
 | @fudic/transport | 5 |  |  | 5 |
-| @fudic/core | 4 | 1 |  | 3 |
+| @fudic/core | 4 | 2 | 1 | 1 |
 | @fudic/dom | 2 | 1 |  | 1 |
 | @fudic/api | 5 |  |  | 5 |
-| @fudic/forms | 4 |  |  | 4 |
-| @fudic/http | 3 |  |  | 3 |
-| @fudic/di | 1 |  |  | 1 |
+| @fudic/forms | 4 | 1 |  | 3 |
+| @fudic/http | 3 | 2 |  | 1 |
+| @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 1 |  | 6 |
 | @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
-| @fudic/cli | 35 | 1 |  | 34 |
+| @fudic/cli | 36 | 1 |  | 35 |
 | @fudic/mcp | 4 |  |  | 4 |
 | @fudic/language-server | 3 |  |  | 3 |
 | @fudic/vscode | 1 |  |  | 1 |
 | examples/basic | 2 |  |  | 2 |
 | Documentación | 12 | 2 |  | 10 |
-| **Total** | **151** | **32** |  | **119** |
+| **Total** | **153** | **38** | **1** | **114** |
 
 ## Cómo se arreglan
 
@@ -90,7 +90,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 ## Clasificación
 
-### @fudic/compiler (24)
+### @fudic/compiler (25)
 
 | Nº | Hallazgo |
 |---|---|
@@ -118,6 +118,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 94 | `FUD0907` sobre `window`: un mensaje propio para los globales del navegador (→ documentación: `FUD0907.md`) |
 | ✅ 97 | Un `<script src>` en el cuerpo sale sin nonce (lleva el nonce siempre) |
 | 108 | Marcadores `fudic:guide` (con `?inline`) y `fudic:favicon` en el layout (→ `vite`) |
+| ✅ 110 | La vista de un `task` no se repinta con `progress()` ni con un `error()` en cola |
 
 ### @fudic/language-core: proyección y tipos (4)
 
@@ -193,8 +194,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 22 | `strategy()` sigue exportado y nadie lo usa (el resto del 22, en documentación) |
-| 39 | `Task.progress` no vuelve a `null` al terminar una llamada |
+| ◐ 22 | `strategy()` sigue exportado y nadie lo usa (→ documentación: el resto del 22) |
+| ✅ 39 | `Task.progress` no vuelve a `null` al terminar una llamada |
 | 87 | Sin un componente dueño, la semilla `fud-di` no llega a la raíz (→ `compiler`: un token declarado en el `@code` no va al módulo IoC) |
 | ✅ 109 | Un emisor dentro de otro componente no levanta a sus receptores del bus |
 
@@ -221,22 +222,22 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 |---|---|
 | 25 | `setFormValue(String(value))` para un `File`, una lista o un `bool` |
 | 26 | `form:=` no envía nada sin JavaScript (decisión) |
-| 41 | `Progress` y `Patch` no se exportan |
+| ✅ 41 | `Progress` y `Patch` no se exportan |
 | 104 | Una regla `runs remote` no se ejecuta en un test con el formulario solo (decisión) |
 
 ### @fudic/http (3)
 
 | Nº | Hallazgo |
 |---|---|
-| 42 | `ClientStep` y `ServerStep` se exportan y nadie los usa |
+| ✅ 42 | `ClientStep` y `ServerStep` se exportan y nadie los usa |
 | 76 | `throw redirect()` no navega sin `error-pages`; `routes` debería ser opcional |
-| 79 | Publica los `.map` sin `impl/` |
+| ✅ 79 | Publica los `.map` sin `impl/` |
 
 ### @fudic/di (1)
 
 | Nº | Hallazgo |
 |---|---|
-| 44 | `destroy` no llega a los hijos |
+| ✅ 44 | `destroy` no llega a los hijos |
 
 ### @fudic/testing (7)
 
@@ -259,7 +260,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 46 | Guardar `bench.js` no vuelve a ejecutar; `pass: false` en un `given` o un `when` no para el criterio |
 | 105 | El primer `fudic spec` de un proyecto nuevo acaba en error (Vite optimiza a mitad de la ejecución) |
 
-### @fudic/cli (35)
+### @fudic/cli (36)
 
 | Nº | Hallazgo |
 |---|---|
@@ -298,6 +299,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | CLI-31 | `fudic preview` anuncia un puerto que otro proceso tiene en IPv6 |
 | CLI-32 | `fudic g showcase` en una app dice «Showcase of  in» |
 | CLI-33 | La página que crea `fudic new` es un «Home» vacío |
+| CLI-34 | `fudic test` y `fudic spec` no ejecutan nada en una app con `pnpm-workspace.yaml` |
 
 ### @fudic/mcp (4)
 
@@ -336,7 +338,7 @@ Son textos que no cambian lo que hace el código:
 | Nº | Qué |
 |---|---|
 | 24 | SDD con texto superado y sin la nota «Corregido por…»: 56, 60, 68, 69 y 20 |
-| 22 | Diagnósticos desfasados (FUD0392, FUD0397, FUD0398, FUD1340, FUD1097), comentarios de `@fudic/vite` y de `bootstrap.ts`, TSDoc de `StrategyDecl.page` |
+| 22 | Diagnósticos desfasados (FUD0392, FUD0397, FUD0398, FUD1340, FUD1097), comentarios de `@fudic/vite` y de `bootstrap.ts` (`strategy()` ya salió de `@fudic/core`) |
 | 38 | TSDoc que no dice lo que hace el código: `date`, `tracking`, `emit`, `Task.progress`, `Control.dirty`, `Validator`, `token()`, `CookieOptions.secure` |
 | 27 | `/formularios` y el README de `@fudic/forms` |
 | 12 | El orden de los middlewares en `node-server.mjs` y en el README de `@fudic/server` |

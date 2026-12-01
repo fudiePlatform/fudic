@@ -35,9 +35,9 @@ const factoryOf = (el: FudicElement): FudicElementCtor =>
  *
  * `extends HTMLElement` is evaluated when the MODULE is, not when a component is defined,
  * so on a server this file threw `HTMLElement is not defined` before anything could use it
- * — and it takes the whole entry point of `@fudic/core` down with it, including `strategy`,
- * which is server-side by definition. A route with `import { strategy } from '@fudic/core'`
- * inside `@server` therefore failed to render at all.
+ * — and it takes the whole entry point of `@fudic/core` down with it, including what a server
+ * render imports from it (signals, pipes). A route that imported anything from `@fudic/core`
+ * therefore failed to render at all.
  *
  * The production build hid it: Rollup tree-shakes a class the server render never mentions,
  * so the line was dropped before Node saw it. The dev server evaluates the module whole, and

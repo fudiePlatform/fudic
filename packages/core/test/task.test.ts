@@ -809,6 +809,22 @@ describe('SDD-81 criterion 24: progress()', () => {
     expect(t.progress()).toBeNull();
   });
 
+  it('hallazgo 39: null when the call is over, even when fn never said so', async () => {
+    const { fn, calls } = reporting();
+    const t = task(fn);
+    const run = t.run(1);
+    calls[0]!.onProgress({ loaded: 100, total: 100, phase: 'down' });
+    calls[0]!.resolve('ok');
+    await run;
+    expect(t.progress()).toBeNull();
+
+    const failing = t.run(2);
+    calls[1]!.onProgress({ loaded: 30, total: 100, phase: 'up' });
+    calls[1]!.reject(new Error('no'));
+    await failing;
+    expect(t.progress()).toBeNull();
+  });
+
   it('tracked: an effect that reads it runs again as it moves', async () => {
     const { fn, calls } = reporting();
     const t = task(fn);

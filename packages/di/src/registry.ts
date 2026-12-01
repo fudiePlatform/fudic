@@ -1,4 +1,4 @@
-import { state, type Entry } from './container.js';
+import { live, type Entry } from './container.js';
 import type { Container, Provider, ProvideOptions } from './types.js';
 
 /**
@@ -53,7 +53,7 @@ export function provideIn<T>(
   factory: () => T,
   options?: ProvideOptions,
 ): void {
-  state(container).registry.set(provider, {
+  live(container).registry.set(provider, {
     factory,
     transient: options?.transient === true,
   });

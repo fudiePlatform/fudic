@@ -539,3 +539,18 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Cómo se resolvió en la web.** No aplica: la web reemplaza esa página.
 - **Qué debería hacer.** Una página de bienvenida que enseñe lo que es Fudic y que mantenga el
   100 en las cuatro categorías de Lighthouse en móvil. Es la primera página que alguien medirá.
+
+## 34. `fudic test` y `fudic spec` no ejecutan nada en una app con `pnpm-workspace.yaml`
+
+- **Qué pasó.** Preparando el ejemplo de los arreglos del runtime (2026-12-01): una app sola, con
+  un `pnpm-workspace.yaml` que solo trae `overrides`, y su script `"test": "vitest run"`.
+  `npx fudic test` en su raíz dice «no project here has a "test" script — nothing to run», y
+  `npx vitest run` pasa sus tres tests.
+- **Por qué.** `planCheck` (`packages/cli/src/plans/check.ts:65`) trata la carpeta del
+  `pnpm-workspace.yaml` como raíz de un monorepo y se salta el proyecto que vive en ella, porque
+  da por hecho que su `test` es el propio `fudic test`. pnpm 11 guarda en ese fichero sus ajustes
+  (`overrides`, `allowBuilds`, `catalog`…), así que una app sola lo puede tener sin ser un
+  workspace con proyectos.
+- **Qué debería hacer.** Saltarse la raíz solo cuando su script es el mismo `fudic test` (o
+  `fudic spec`), o cuando el fichero declara `packages`; si no, ejecutarla como cualquier
+  proyecto.

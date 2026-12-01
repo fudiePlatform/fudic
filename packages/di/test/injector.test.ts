@@ -8,6 +8,7 @@ import {
   injectFrom,
   provide,
   provideIn,
+  publishIn,
   Service,
   token,
 } from '../src/index.js';
@@ -168,6 +169,29 @@ describe('destroy', () => {
     destroy(child);
 
     expect(() => injectFrom(child, Panel)).toThrowError('container "child" is destroyed');
+  });
+
+  it('hallazgo 44: reaches the children and the grandchildren, and leaves the parent alive', () => {
+    const root = createRoot();
+    const child = createChild(root, 'child');
+    const grandchild = createChild(child, 'grandchild');
+    provideIn(grandchild, Panel, () => new Panel());
+    injectFrom(grandchild, Panel);
+
+    destroy(child);
+
+    expect(() => injectFrom(grandchild, Panel)).toThrowError('container "grandchild" is destroyed');
+    expect(() => injectFrom(createChild(root, 'sibling'), Panel)).toThrowError('no registration for Panel');
+  });
+
+  it('hallazgo 44: a destroyed container takes no child, no registration and no publication', () => {
+    const LINES = token<string>('lines');
+    const dead = createChild(createRoot(), 'dead');
+    destroy(dead);
+
+    expect(() => createChild(dead, 'late')).toThrowError('container "dead" is destroyed');
+    expect(() => provideIn(dead, Panel, () => new Panel())).toThrowError('container "dead" is destroyed');
+    expect(() => publishIn(dead, LINES, 'x')).toThrowError('container "dead" is destroyed');
   });
 });
 

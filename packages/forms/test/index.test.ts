@@ -10,8 +10,9 @@
  * `./contract`, which only what is generated from a `.fudapi` imports.
  */
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 import * as forms from '../src/index.js';
+import type { Patch, Progress } from '../src/index.js';
 import * as contract from '../src/contract/index.js';
 import * as dom from '../src/dom/index.js';
 
@@ -84,5 +85,12 @@ describe('the entry point', () => {
     f.$patch({ title: 'abc', seo: { canonical: 'https://x' } });
     expect(await f.$validate()).toBe(true);
     expect(f.$value()).toEqual({ title: 'abc', qty: 1, seo: { canonical: 'https://x' } });
+  });
+});
+
+describe('hallazgo 41: the types an author names are in the entry', () => {
+  it('`Progress`, what `$progress()` holds, and `Patch`, what `$patch` takes', () => {
+    expectTypeOf<Progress>().toHaveProperty('loaded');
+    expectTypeOf<Patch<{ title: forms.Control<string> }>>().toEqualTypeOf<{ title?: string }>();
   });
 });

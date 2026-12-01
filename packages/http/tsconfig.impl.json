@@ -9,6 +9,7 @@
     "noEmit": false,
     "declaration": false,
     "sourceMap": true,
+    "inlineSources": true,
     "paths": {}
   },
   "include": ["impl"],

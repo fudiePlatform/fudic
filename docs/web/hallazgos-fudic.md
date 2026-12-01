@@ -449,6 +449,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   `StrategyDecl.page` dice que no tiene `ttl` propio y el tipo lo tiene (`strategy.ts:24`), y
   `RouteMode` y `CachePolicy` están repetidos en `@fudic/transport`, de donde los toma el plugin.
   La referencia de `@fudic/core` no documenta `strategy()`.
+- **Resuelto en `@fudic/core` el 2026-12-01.** `strategy()`, `StrategyDecl`, `RouteMode` y `CachePolicy` ya no salen de `@fudic/core`, y los comentarios que lo citaban se han corregido. Quedan los textos de los diagnósticos y los comentarios de `@fudic/vite` y de `bootstrap.ts`.
 
 ## 23. Nombres de parámetro y palabras clave en el `.fudapi`
 
@@ -653,6 +654,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   función propia que no lo haga deja la barra llena.
 - **Cómo se resolvió en la web.** La Referencia dice «o `null`» sin precisar cuándo.
 - **Qué debería hacer.** Ponerlo a `null` al terminar cualquier llamada, como dice su TSDoc.
+- **Resuelto el 2026-12-01.** Al terminar cualquier llamada, bien o con error, `progress()` vuelve a `null`, la mande o no la propia función.
 
 ## 40. El tipo `html` del `.fudapi` no se puede pintar como HTML
 
@@ -673,6 +675,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   salen de `@fudic/forms` (`src/index.ts:34-57`): no se pueden nombrar. `ValidateOn`, `Validity` y
   `setMessages` solo salen de `./contract`, que es interno.
 - **Qué debería hacer.** Exportar `Progress` y `Patch` desde la entrada pública.
+- **Resuelto el 2026-12-01.** `Progress`, `Patch` y `PatchOf` salen de la entrada pública de `@fudic/forms`.
 
 ## 42. `ClientStep` y `ServerStep` se exportan y nadie los usa
 
@@ -681,6 +684,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `ServerHalf` de `./contract`, y el módulo generado exporta `<Name>Client` y `<Name>Server`.
 - **Cómo se resolvió en la web.** La Referencia recomienda `<Name>Server` y `<Name>Client`.
 - **Qué debería hacer.** Quitarlos, o que sean los tipos de las mitades.
+- **Resuelto el 2026-12-01.** Ya no salen de `@fudic/http`; `ClientStep` queda como tipo interno de `error-pages`, y la Referencia ya no los cita.
 
 ## 43. Detalles del `.fudapi`
 
@@ -697,6 +701,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `inject()` y `publishIn` no miran si está vivo; solo `injectFrom` lanza
   (`packages/di/src/container.ts:89`, `resolve.ts`).
 - **Qué debería hacer.** Que `destroy` llegue a los hijos, y que todas las entradas lo comprueben.
+- **Resuelto el 2026-12-01.** Cada contenedor guarda sus hijos y `destroy` los alcanza a todos. `injectFrom`, `inject`, `createChild`, `provideIn` y `publishIn` lanzan «container … is destroyed» sobre uno destruido.
 
 ## 45. `selfTest` se exige y nadie lo ejecuta
 
@@ -1301,6 +1306,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `@fudic/forms` como dependencia), `fudic test` imprime 98 avisos «Sourcemap
   for … points to missing source files» antes del resultado, de `@fudic/http/dist/contract/` y de
   casi todo `@fudic/forms/dist/`. El tutorial cita solo las líneas del test que falla.
+- **Resuelto el 2026-12-01.** Los `.map` de `@fudic/http` y de `@fudic/forms`, los de `dist/` y los de `impl/`, llevan dentro el fuente (`inlineSources`), como ya hacían `history`, `mcp` y `testing`. Ni `vite build` ni `vitest` avisan ya.
 
 ## 80. Una URL que no existe, pedida sin `Accept: text/html`, responde el «Cannot GET» de Connect
 
@@ -1871,3 +1877,16 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   que va a levantar la cascada.
 - **Resuelto el 2026-11-30.** `preHydrateBus` reúne los receptores del componente y de todos los de
   su subárbol, y deja a la cascada los que ya están dentro.
+
+## 110. La vista de un `task` no se repinta con `progress()` ni con un `error()` en cola
+
+- **Qué pasó.** Probando el nº 39 (2026-12-01): una ruta con `job = task(slow)`, donde `slow`
+  avisa con `onProgress` cinco veces, y un `@if (job.progress() !== null)` con un `<progress>`.
+  La barra no aparece nunca: la vista pasa de `idle` a `pending` y a `done` sin pintarla.
+- **Por qué.** `watchTasks` (`packages/compiler/src/emit/client.ts`) suscribe la vista solo a
+  `value()` y `state()`, y da por hecho que lo demás se mueve con `state()`. `progress()` cambia
+  sola durante la llamada, y en modo `queue` una llamada que falla con otra detrás escribe su
+  `error()` sin que `state()` deje de ser `pending`.
+- **Qué debería hacer.** Suscribirse también a `error()` y `progress()`.
+- **Resuelto el 2026-12-01.** La vista se suscribe a `value()`, `state()`, `error()` y
+  `progress()` de cada `task`.

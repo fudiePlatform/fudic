@@ -220,7 +220,6 @@ deleteCookie(ctx: ServerContext, name: string, options?: &#123; path?; domain?; 
 <ul>
   <li><strong><code>serializeCookie</code></strong> da el texto del <code>Set-Cookie</code> sin <code>ctx</code>.</li>
   <li><strong><code>ErrorRoutes</code></strong> es el tipo de <code>routes</code> en <code>use error-pages</code>: de status a ruta.</li>
-  <li><strong><code>ClientStep</code> y <code>ServerStep</code></strong> son la forma de una mitad de middleware sin sus parámetros. Para tipar una, mejor <code>&lt;Name&gt;Server</code> y <code>&lt;Name&gt;Client</code>.</li>
   <li><strong>Los subpaths</strong> <code>@@fudic/http/contract</code>, <code>/server</code>, <code>/client</code> y <code>/wire</code> los usan el código generado, el plugin y los adaptadores.</li>
 </ul>
 
