@@ -15,5 +15,3 @@ export async function run(ctx, { times }) {
   }
   return { pass: true, evidence: `clicked +1 ${times} times` };
 }
-
-export const selfTest = [];

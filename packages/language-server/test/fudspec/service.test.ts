@@ -68,7 +68,7 @@ describe('diagnostics (criterion 21)', () => {
 
   it('points a broken module’s problem into the module', async () => {
     const path = `${WS_TERMS}/then/broken.js`;
-    const module = "export const meta = { name: 'other', block: 'then', params: [] };\nexport function run() {}\nexport const selfTest = [];";
+    const module = "export const meta = { name: 'other', block: 'then', params: [] };\nexport function run() {}";
     const [d] = await diagnostics('component fud-button\ncriterion a\n  then\n    broken\n',{ ...FILES, [path]: module });
     expect(d?.code).toBe('FUD0942');
     expect(d?.relatedInformation).toEqual([

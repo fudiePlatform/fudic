@@ -107,7 +107,7 @@ export class BenchConsole {
 
 /** A step that made the criterion fail or stop. */
 function isBad(step: StepResult): boolean {
-  return 'error' in step || (step.block === 'then' && !step.pass);
+  return 'error' in step || !step.pass;
 }
 
 /** What a failed step has to say: its error, or what it expected against what it got. */

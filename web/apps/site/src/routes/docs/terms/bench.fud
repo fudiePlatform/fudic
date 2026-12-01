@@ -74,9 +74,7 @@ export default defineExtension(&#123;
 export async function run(ctx) &#123;
   const actual = await ctx.cart().getByRole('listitem').count();
   return &#123; pass: actual === 0, evidence: &#123; expected: '0', actual: String(actual) &#125; &#125;;
-&#125;
-
-export const selfTest = [];</code></pre>
+&#125;</code></pre>
 </ui-code>
 
 <p><code>negative: true</code> dice que el término comprueba que algo no está. Fudic lo lee una sola vez, porque esperar 5 segundos no cambia que un carrito vacío esté vacío.</p>
@@ -109,7 +107,7 @@ export const selfTest = [];</code></pre>
 <ul>
   <li><strong>Uno por persona.</strong> Un criterio con <code>as luis</code> le da a Luis su propio navegador, y <code>setup</code> y <code>context</code> se ejecutan también para él.</li>
   <li><strong>Si <code>bench.js</code> lanza</strong> al cargarse, en <code>setup</code> o en <code>context</code>, cada criterio se detiene con <a href="/docs/reference/diagnostics/FUD1206"><code>FUD1206</code></a>.</li>
-  <li><strong>Al guardar <code>bench.js</code></strong>, el workbench lo lee en la siguiente recarga, no en el momento.</li>
+  <li><strong>Al guardar <code>bench.js</code></strong>, el workbench vuelve a ejecutar los criterios, como al guardar un término.</li>
   <li><strong>El <code>ctx</code> que trae Fudic</strong>, miembro a miembro, está en <a href="/docs/terms/anatomy#ctx">Referencia de un término</a>.</li>
 </ul>
 

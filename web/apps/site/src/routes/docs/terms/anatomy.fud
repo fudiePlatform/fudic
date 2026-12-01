@@ -24,7 +24,6 @@
       <ul>
         <li><a href="#meta"><code>meta</code></a></li>
         <li><a href="#run"><code>run</code></a></li>
-        <li><a href="#self-test"><code>selfTest</code></a></li>
         <li><a href="#ctx">El <code>ctx</code></a></li>
         <li><a href="#blocks">Cómo se ejecuta cada bloque</a></li>
         <li><a href="#workbench">Lo que enseña el workbench</a></li>
@@ -35,7 +34,7 @@
 
 <h1>Referencia de un término</h1>
 
-<p>Todo lo que puede llevar un término, campo a campo. Para escribir el primero no hace falta nada de esto: basta con <a href="/docs/terms">Tus propios pasos</a>. Un término vive en <code>fudic/terms/&lt;block&gt;/&lt;name&gt;.js</code> y exporta <code>meta</code>, <code>run</code> y <code>selfTest</code>.</p>
+<p>Todo lo que puede llevar un término, campo a campo. Para escribir el primero no hace falta nada de esto: basta con <a href="/docs/terms">Tus propios pasos</a>. Un término vive en <code>fudic/terms/&lt;block&gt;/&lt;name&gt;.js</code> y exporta <code>meta</code> y <code>run</code>.</p>
 
 <h2 id="meta"><code>meta</code></h2>
 
@@ -61,10 +60,6 @@
 </ul>
 
 <p>El módulo lo carga Vite, así que puede importar otros módulos de tu proyecto.</p>
-
-<h2 id="self-test"><code>selfTest</code></h2>
-
-<p>Un término del proyecto tiene que exportar <code>selfTest</code>, aunque sea vacío (<a href="/docs/reference/diagnostics/FUD0946"><code>FUD0946</code></a>). <code>fudic g term</code> lo escribe así, y se deja como está.</p>
 
 <h2 id="ctx">El <code>ctx</code></h2>
 
@@ -93,7 +88,7 @@
 
 <p>Después de un <code>then</code> puede venir otro <code>when</code>. Un <code>then</code> que falla no para el criterio: siguen los pasos, y el informe enseña el primero en rojo.</p>
 
-<p>Solo un <code>then</code> decide si el criterio pasa. Un <code>given</code> o un <code>when</code> que no puede hacer su trabajo lanza un error: el criterio se detiene con <a href="/docs/reference/diagnostics/FUD1204"><code>FUD1204</code></a> y el mensaje, en vez de seguir sobre una página que no es la que crees.</p>
+<p>Un <code>given</code> o un <code>when</code> que no puede hacer su trabajo tiene dos salidas. Si devuelve <code>pass: false</code>, el criterio falla en ese paso, con su evidencia. Si lanza un error, el criterio se detiene con <a href="/docs/reference/diagnostics/FUD1204"><code>FUD1204</code></a> y el mensaje. En los dos casos no sigue sobre una página que no es la que crees.</p>
 
 <h2 id="workbench">Lo que enseña el workbench</h2>
 

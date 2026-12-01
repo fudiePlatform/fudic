@@ -31,14 +31,14 @@ aparece.
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
-| @fudic/spec y @fudic/workbench | 4 |  |  | 4 |
+| @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
 | @fudic/cli | 37 | 2 |  | 35 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
-| Documentación | 12 | 5 |  | 7 |
-| **Total** | **156** | **75** |  | **81** |
+| Documentación | 12 | 6 |  | 6 |
+| **Total** | **156** | **80** |  | **76** |
 
 ## Cómo se arreglan
 
@@ -255,10 +255,10 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 31 | El workbench se queda con un `.fudspec` a medio escribir |
-| 45 | `selfTest` se exige y no se ejecuta |
-| 46 | Guardar `bench.js` no vuelve a ejecutar; `pass: false` en un `given` o un `when` no para el criterio |
-| 105 | El primer `fudic spec` de un proyecto nuevo acaba en error (Vite optimiza a mitad de la ejecución) |
+| ✅ 31 | El workbench se queda con un `.fudspec` a medio escribir |
+| ✅ 45 | `selfTest` se exige y no se ejecuta: deja de exigirse, `FUD0946` retirado |
+| ✅ 46 | Guardar `bench.js` no vuelve a ejecutar; `pass: false` en un `given` o un `when` no para el criterio |
+| ✅ 105 | El primer `fudic spec` de un proyecto nuevo acaba en error (Vite optimiza a mitad de la ejecución) |
 
 ### @fudic/cli (37)
 
@@ -345,7 +345,7 @@ Son textos que no cambian lo que hace el código:
 | 38 | TSDoc que no dice lo que hace el código: `date`, `tracking`, `emit`, `Task.progress`, `Control.dirty`, `Validator`, `token()`, `CookieOptions.secure` |
 | 27 | `/formularios` y el README de `@fudic/forms` |
 | ✅ 12 | El orden de los middlewares en `node-server.mjs` y en el README de `@fudic/server` |
-| 46 | El comentario de `terms/given/route.js` y el README de `@fudic/terms` |
+| ✅ 46 | El comentario de `terms/given/route.js` y el README de `@fudic/terms` |
 | ✅ 20 | `packages/mcp/guide/config.md:53` |
 | 30 | El README de `@fudic/history`, si se decide decir quién apunta las ejecuciones |
 | 43 | El `.md` de FUD1063 |
@@ -357,8 +357,6 @@ Son textos que no cambian lo que hace el código:
 
 | Nº | Paquete | Qué hay que decidir |
 |---|---|---|
-| 45 | `spec` | ¿Se ejecuta `selfTest` o se deja de exigir? |
-| 46 | `workbench` | ¿Un `pass: false` para el criterio? |
 | 95 | `server` | ¿Avisar cuando llegan cabeceras de un proxy y `trustProxy` está apagado? |
 | 100 | `config` | ¿`"2024"` entre comillas vale como año, o lo dice `FUD0725`? |
 | CLI-11 | `cli` | ¿Hay un `fudic build`, o el build sigue siendo el script de Vite? |

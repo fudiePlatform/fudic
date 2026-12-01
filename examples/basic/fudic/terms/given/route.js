@@ -1,5 +1,6 @@
-// The page the component lives in. The workbench mounts the component alone and never navigates:
-// the line documents where it is used, and the evidence says it was not opened.
+// The page the component lives in. A component's criterion mounts it alone and does not navigate
+// (a page or a flow criterion opens its own route): the line documents where the component is
+// used, and the evidence says that page was not opened.
 export const meta = {
   name: 'route',
   block: 'given',
@@ -10,5 +11,3 @@ export const meta = {
 export async function run(_ctx, { path }) {
   return { pass: true, evidence: `mounted alone, not at ${path}` };
 }
-
-export const selfTest = [{ args: { path: '/' }, expect: 'pass' }];

@@ -19,7 +19,7 @@ const TSCONFIG = JSON.stringify({
 const CARD = (props: string): string =>
   `@code {\n  const { title } = props<{ ${props} }>();\n}\n\n<app-card>\n  <template shadowrootmode="open">\n    <h2>@title</h2>\n  </template>\n</app-card>\n`;
 
-const TERM = "export const meta = { name: 'shown', block: 'then', params: [] };\nexport async function run(ctx) {}\nexport const selfTest = [];\n";
+const TERM = "export const meta = { name: 'shown', block: 'then', params: [] };\nexport async function run(ctx) {}\n";
 
 const SPEC = 'component app-card\n\ncriterion shows-the-title\n  then\n    shown\n';
 

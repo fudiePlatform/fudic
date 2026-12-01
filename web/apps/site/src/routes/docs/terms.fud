@@ -79,12 +79,10 @@ criterion adding-a-book
 /** @@type &#123;import('@@fudic/terms').Term&lt;string&gt;['run']&#125; */
 export async function run(ctx, &#123; count &#125;) &#123;
   return &#123; pass: false, evidence: 'not implemented' &#125;;
-&#125;
-
-export const selfTest = [];</code></pre>
+&#125;</code></pre>
 </ui-code>
 
-<p><code>meta</code> dice cómo se escribe el paso y <code>run</code> dice qué hace. La línea del comentario le da tipos a <code>run</code> para que el editor complete lo que escribes, y <code>selfTest</code> se deja como está. Recién creado, el término falla siempre, para que nunca pase por accidente:</p>
+<p><code>meta</code> dice cómo se escribe el paso y <code>run</code> dice qué hace. La línea del comentario le da tipos a <code>run</code> para que el editor complete lo que escribes. Recién creado, el término falla siempre, para que nunca pase por accidente:</p>
 
 <pre class="output"><code>  ✗ adding-a-book  6080 ms
       then cart-has 1

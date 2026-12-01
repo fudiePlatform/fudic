@@ -501,14 +501,12 @@ export async function run(ctx, { target, name }) {
     evidence: { expected: `class "${name}"`, actual: `classes "${classes.join(' ')}"` },
   };
 }
-
-export const selfTest = [{ args: { target: 'article', name: 'highlight' }, expect: 'pass' }];
 ```
 
 - `meta` se lee sin ejecutar el módulo: `name`, `block` y `params` son literales (`FUD0941`), `name` es el nombre del fichero (`FUD0942`) y `block` su carpeta (`FUD0943`).
 - `run(ctx, args)` recibe los argumentos por nombre de parámetro (un `number` llega como número). Un `then` devuelve `{ pass, evidence: { expected, actual } }`, ambos como texto que lee una persona; es lo que muestra un informe en rojo. Un `when` o un `given` devuelve una frase con lo que hizo.
 - `ctx.page` es la página de Playwright; `ctx.locate(ref)`, un locator que debe coincidir con un elemento; `ctx.act(target, gesture)` ejecuta un gesto y espera hasta que la página lo haya atendido (todo `when` que toca la página pasa por él); `ctx.text(target)`, el texto que ve una persona.
-- Un término del proyecto exporta `selfTest` (`FUD0946`) y `run` (`FUD0945`).
+- Un término exporta `run` (`FUD0945`).
 
 ## Ejecutarlo
 
@@ -519,7 +517,7 @@ export const selfTest = [{ args: { target: 'article', name: 'highlight' }, expec
 Solo se detalla lo que no pasó: el criterio y su posición en el `.fudspec`, el paso en rojo con lo que esperaba y lo que obtuvo, el elemento que localizó, de vuelta en el `.fud` (`source`, `quote`), una captura en `.fudic/runs/` y los errores de la página.
 
 - **pass**: todos los `then` pasaron.
-- **fail**: un `then` dijo que no. Antes de que exista la vista, este es el rojo correcto: el criterio se ejecuta y no encuentra nada (`actual: not there`).
+- **fail**: un `then` dijo que no, o un `given` o un `when` respondió `pass: false`, que para el criterio ahí. Antes de que exista la vista, este es el rojo correcto: el criterio se ejecuta y no encuentra nada (`actual: not there`).
 - **error**: el criterio no pudo llegar a un veredicto: la página no cargó (`FUD1200`), un término desconocido (`FUD1201`), un paso fuera de tiempo (`FUD1202`), una referencia que coincide con varios elementos (`FUD1203`), un término que lanzó (`FUD1204`), un error en la página (`FUD1205`), `fudic/bench.js` falló (`FUD1206`), cualquier otra cosa (`FUD1207`). Un error nunca es el rojo correcto: arréglalo antes de seguir.
 
 Un `.fudspec` con diagnósticos no ejecuta nada; `fudic_check` los informa como en cualquier otro fichero. Tras editar el `.fud`, ejecuta primero `fudic_test` (milisegundos) y después `fudic_spec_run` para confirmar (segundos).

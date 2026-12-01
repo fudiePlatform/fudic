@@ -558,6 +558,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   que pase trabajando, pero sí con herramientas o agentes que escriben por partes.
 - **Qué debería hacer.** Volver a leer el fichero tras el último evento del watcher, o esperar a que
   deje de cambiar antes de ejecutar.
+- **Resuelto el 2026-12-01.** Un cambio en el `.fudspec`, el fixture, un término o `bench.js` se lee
+  cuando el fichero lleva 150 ms sin cambiar. Comprobado: `cat > fichero` daba un solo evento, con el
+  fichero aún vacío, y ninguno después.
 
 ## 32. ~~La regla de `img` de la guía hace que Chrome avise de cada imagen con `loading="lazy"`~~ (descartado)
 
@@ -739,6 +742,10 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   comprueba que exista. La página propia que se había propuesto no se escribió.
 - **Qué debería hacer.** Ejecutarlo (`fudic spec`, o el workbench al guardar el término) o dejar de
   exigirlo.
+- **Resuelto el 2026-12-01.** Se deja de exigir: un `selfTest` no se puede ejecutar sin una página, y
+  lo que prueba un término son los criterios que lo usan. `FUD0946` queda retirado, `fudic g term` ya
+  no lo escribe, y la web, los tutoriales, la guía del MCP y el README de `@fudic/terms` dejan de
+  nombrarlo. Los SDD 32, 52, 53 y 59 lo siguen citando (como en el 24).
 
 ## 46. Detalles de los términos y del workbench
 
@@ -755,6 +762,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   código.
 - **Qué debería hacer.** Volver a ejecutar al guardar `bench.js`; decidir si un `when` con
   `pass: false` debe parar el criterio; poner al día el comentario y el README.
+- **Resuelto el 2026-12-01.** Guardar `fudic/bench.js` vuelve a ejecutar los criterios abiertos. Un
+  `given` o un `when` que devuelve `pass: false` hace fallar el criterio en ese paso, sin ejecutar el
+  resto; `fudic spec` y la tarjeta del workbench enseñan su evidencia. El comentario de `route.js` y
+  el README de `@fudic/terms` dicen lo que hace el código. Guardar un término sigue ejecutando todos
+  los criterios abiertos, como decide SDD-32.
 
 ## 47. Detalles del MCP, de una conversación real
 
@@ -1898,6 +1910,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   acaban en `!` la primera vez y pasan la segunda.
 - **Qué debería hacer.** Que `fudic spec` optimice las dependencias antes de abrir el navegador, o
   que reintente el criterio cuando lo que falla es la carga de un módulo.
+- **Resuelto el 2026-12-01.** Un criterio que acaba en error porque un módulo no cargó se ejecuta una
+  vez más, y cuenta el segundo resultado. Comprobado con un proyecto instalado desde el registro local
+  y `node_modules/.vite` borrado: tres de tres en verde a la primera. El tutorial ya no avisa.
 
 ## 106. `visit` con `data` da 500 si la página tiene un campo `later`
 
@@ -1981,6 +1996,10 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Llevar los dos encabezados al light DOM: un `<slot name="title">` en el
   componente y el `<h2 slot="title">` (o `<h3>`) en cada página que lo usa (`index.fud`,
   `blog/index.fud`, `vista.fud` y `di.fud`).
+- **Vuelto a comprobar** al cerrar `@fudic/workbench` (2026-12-01): por el mismo `FUD1445`, la página
+  de cada criterio de `app-card` responde `500`, y fallan seis tests del workbench que ejecutan el
+  ejemplo: tres de `test/browser/example.test.ts`, dos de `test/browser/example-green.test.ts` y uno
+  de `test/browser/run.test.ts`. Tras arreglar el 111 hay que volver a pasarlos.
 
 ## 112. El ejemplo de `shadowOf` del tema «testing» de la guía del MCP falla
 

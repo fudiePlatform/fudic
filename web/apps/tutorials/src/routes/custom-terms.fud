@@ -105,8 +105,6 @@ criterion adds-three
   ✓ adds-three  1318 ms
 1 criteria · 1 pass · 0 fail · 0 error · 2.5 s · chrome</code></pre>
 
-<p>Hoy, en un proyecto recién creado, la primera ejecución puede acabar en <code>!</code> con «Failed to fetch dynamically imported module». Vuelve a ejecutarlo y pasará.</p>
-
 <h2 id="say-it">2. Escríbelo como lo dirías</h2>
 
 <p>El criterio funciona, pero dice cómo está hecha la pantalla: tres clics en un botón y el texto de un <code>&lt;output&gt;</code>. Quien pidió el contador diría «suma 3 y enseña 3». Escríbelo así:</p>
@@ -156,9 +154,7 @@ export async function run(ctx, &#123; times &#125;) &#123;
     await ctx.act(button, () =&gt; button.click());
   &#125;
   return &#123; pass: true, evidence: `clicked +1 $&#123;times&#125; times` &#125;;
-&#125;
-
-export const selfTest = [];</code></pre>
+&#125;</code></pre>
 </ui-code>
 
 <ul>
@@ -190,9 +186,7 @@ export const selfTest = [];</code></pre>
 export async function run(ctx, &#123; count &#125;) &#123;
   const actual = await ctx.text(ctx.locate('output'));
   return &#123; pass: actual === String(count), evidence: &#123; expected: String(count), actual &#125; &#125;;
-&#125;
-
-export const selfTest = [];</code></pre>
+&#125;</code></pre>
 </ui-code>
 
 <p>Ejecuta <code>npx fudic spec</code> y el criterio vuelve a pasar:</p>

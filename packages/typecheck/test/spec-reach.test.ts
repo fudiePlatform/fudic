@@ -88,7 +88,7 @@ function project(files: Readonly<Record<string, string>>): string {
 }
 
 const TERM = (name: string, params: string): string =>
-  `export const meta = { name: '${name}', block: 'then', params: [${params}] };\nexport async function run(ctx) {}\nexport const selfTest = [];\n`;
+  `export const meta = { name: '${name}', block: 'then', params: [${params}] };\nexport async function run(ctx) {}\n`;
 
 describe('the check validates what a page can call (FUD1506, FUD1507, FUD1513)', () => {
   it('reports a function out of reach, a field it does not take and lists on a route without paths', () => {

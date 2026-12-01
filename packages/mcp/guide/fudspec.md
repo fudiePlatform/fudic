@@ -501,14 +501,12 @@ export async function run(ctx, { target, name }) {
     evidence: { expected: `class "${name}"`, actual: `classes "${classes.join(' ')}"` },
   };
 }
-
-export const selfTest = [{ args: { target: 'article', name: 'highlight' }, expect: 'pass' }];
 ```
 
 - `meta` is read without running the module: `name`, `block` and `params` are literals (`FUD0941`), `name` is the file name (`FUD0942`) and `block` its folder (`FUD0943`).
 - `run(ctx, args)` gets the arguments by parameter name (a `number` arrives as a number). A `then` returns `{ pass, evidence: { expected, actual } }`, both as text a person reads; that is what a red report shows. A `when` or `given` returns a sentence of what it did.
 - `ctx.page` is the Playwright page; `ctx.locate(ref)` a locator that must match one element; `ctx.act(target, gesture)` runs a gesture and waits until the page served it (every `when` that touches the page goes through it); `ctx.text(target)` the text a person sees.
-- A project term exports `selfTest` (`FUD0946`) and `run` (`FUD0945`).
+- A term exports `run` (`FUD0945`).
 
 ## Running it
 
@@ -519,7 +517,7 @@ export const selfTest = [{ args: { target: 'article', name: 'highlight' }, expec
 Only what did not pass is detailed: the criterion and its place in the `.fudspec`, the red step with what it expected and what it got, the element it located back in the `.fud` (`source`, `quote`), a screenshot under `.fudic/runs/`, and the errors of the page.
 
 - **pass**: every `then` passed.
-- **fail**: a `then` said no. Before the view exists, this is the right red: the criterion runs and finds nothing (`actual: not there`).
+- **fail**: a `then` said no, or a `given` or a `when` answered `pass: false`, which stops the criterion there. Before the view exists, this is the right red: the criterion runs and finds nothing (`actual: not there`).
 - **error**: the criterion could not reach a verdict: the page did not load (`FUD1200`), an unknown term (`FUD1201`), a step out of time (`FUD1202`), a reference matching several elements (`FUD1203`), a term that threw (`FUD1204`), an error in the page (`FUD1205`), `fudic/bench.js` failed (`FUD1206`), anything else (`FUD1207`). An error is never the right red: fix it before going on.
 
 A `.fudspec` with diagnostics runs nothing; `fudic_check` reports them like any other file. After an edit of the `.fud`, run `fudic_test` first (milliseconds), then `fudic_spec_run` to confirm (seconds).

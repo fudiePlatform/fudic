@@ -427,7 +427,7 @@ function diff(e) {
 function isPair(e) { return !!e && typeof e === 'object' && 'expected' in e && 'actual' in e; }
 
 /**
- * What a step got, next to what it says: a passing then gets ✓, a failing one ✗ and what it got;
+ * What a step got, next to what it says: a passing then gets ✓, a failing step ✗ and what it got;
  * an evidence the text already says is not repeated.
  */
 function paintEvidence(card, m) {
@@ -448,7 +448,8 @@ function paintEvidence(card, m) {
     const e = s.evidence;
     const said = e === null || e === undefined || isPair(e) ? '' : asText(e);
     const repeated = said === '' || text.includes(said);
-    if (s.block === 'then') {
+    // A given or a when that answered false stopped the criterion: it reads as a failed then.
+    if (s.block === 'then' || !s.pass) {
       li.classList.add(s.pass ? 'passed' : 'bad');
       mark.textContent = s.pass ? '✓' : '✗';
       mark.className = 'mark ' + (s.pass ? 'ok' : 'ko');

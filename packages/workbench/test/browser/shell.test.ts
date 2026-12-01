@@ -554,6 +554,19 @@ describe('the steps — criterion 13', () => {
     expect(await has(p, '.card[data-id=a] .diff')).toBe(false);
   }, 60_000);
 
+  it('a when that answered false is ✗ with what it got; the then after it, which never ran, is blank', async () => {
+    const p = await shell();
+    await deliver(p, session(['a']));
+    await deliver(
+      p,
+      result('a', 'fail', { steps: [{ block: 'when', term: 'click', layer: 'workspace', args: [], pass: false, evidence: 'no link to click' }] }),
+    );
+    expect(await all(p, '.card[data-id=a] .steps li', '(li) => [li.className, li.querySelector(".mark").textContent, li.querySelector(".evidence").textContent]')).toEqual([
+      ['when bad', '✗', '→ no link to click'],
+      ['then', '', ''],
+    ]);
+  }, 60_000);
+
   it('a step in error is ✗ with why; a step without result is blank; no step is badged', async () => {
     const p = await shell();
     await deliver(p, session(['a']));

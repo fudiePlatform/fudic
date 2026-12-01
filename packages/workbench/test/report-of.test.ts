@@ -107,7 +107,13 @@ describe('reportOf — the first red then (criteria 1, 2 and 7)', () => {
     expect(reportOf(bare, result({ verdict: 'fail', steps: [CLICKED, red('x')] })).failed).toMatchObject({ expected: 'then  emitted press 0' });
   });
 
-  it('a fail without any red then, or without its planned step, names none', () => {
+  it('a when that answered false and stopped the criterion is the step named', () => {
+    const missed = { ...CLICKED, pass: false, evidence: 'missed acme-button' } as const;
+    const report = reportOf(session(), result({ verdict: 'fail', steps: [missed] }));
+    expect(report.failed).toEqual({ step: 'when  click acme-button', at: at(5, 5), expected: 'when  click acme-button', actual: 'missed acme-button' });
+  });
+
+  it('a fail without any red step, or without its planned step, names none', () => {
     expect(reportOf(session(), result({ verdict: 'fail', steps: [CLICKED] }))).not.toHaveProperty('failed');
     const unplanned = { ...session(), criteria: [{ ...CRITERION, steps: [] }] };
     expect(reportOf(unplanned, result({ verdict: 'fail', steps: [red('1')] }))).not.toHaveProperty('failed');

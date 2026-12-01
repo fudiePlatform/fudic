@@ -59,7 +59,6 @@ describe('validateSpec — terms', () => {
     expect(diagnostics.map((d) => [d.code, source.slice(d.span.start, d.span.end)])).toEqual([
       ['FUD0942', 'min-height'],
       ['FUD0945', 'min-height'],
-      ['FUD0946', 'min-height'],
     ]);
     const [first] = diagnostics;
     expect(first?.file).toBeUndefined();

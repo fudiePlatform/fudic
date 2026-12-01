@@ -106,17 +106,21 @@ describe('HumanReport — criterion 12', () => {
     expect(long.lines[6]).toBe('        got  undefined');
   });
 
-  it('a then that passed and a when that did not are not failures', () => {
+  it('a then that passed is no failure; a when that answered false is, with what it got', () => {
     const { lines, human } = report();
     human.message(SESSION);
+    human.message(result('altura-minima', 'pass', [{ ...step, pass: true, evidence: 'ok' }]));
     human.message(
-      result('altura-minima', 'pass', [
-        { block: 'when', term: 'click', layer: 'workspace', args: [], pass: false, evidence: 'missed' },
-        { ...step, pass: true, evidence: 'ok' },
-      ]),
+      result('destacada', 'fail', [{ block: 'when', term: 'click', layer: 'workspace', args: [], pass: false, evidence: 'missed' }]),
     );
     human.done('app-card');
-    expect(lines).toEqual(['app-card', '  ✓ altura-minima         252 ms']);
+    expect(lines).toEqual([
+      'app-card',
+      '  ✓ altura-minima         252 ms',
+      '  ✗ destacada             252 ms',
+      '      when click role:link/"Featured"',
+      '        got  missed',
+    ]);
   });
 
   it('prints the diagnostics of a session under its tag, with their place when they have one', () => {

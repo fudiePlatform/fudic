@@ -33,7 +33,6 @@ const term = (name: string, block: string, params: string, describe = ''): strin
   [
     `export const meta = { name: '${name}', block: '${block}', params: [${params}]${describe} };`,
     'export async function run(ctx) {}',
-    'export const selfTest = [];',
   ].join('\n');
 
 const ELEMENT = "{ name: 'target', type: 'element' }";

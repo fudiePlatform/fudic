@@ -78,9 +78,7 @@ export async function run(ctx, &#123; user &#125;) &#123;
     &#123; name: 'session', value: String(user), url: new URL('/', ctx.url).href &#125;,
   ]);
   return &#123; pass: true, evidence: `session cookie for $&#123;user&#125;` &#125;;
-&#125;
-
-export const selfTest = [];</code></pre>
+&#125;</code></pre>
 </ui-code>
 
 <p><code>ctx.page</code> es la <a href="https://playwright.dev/docs/api/class-page" target="_blank" rel="noopener">página de Playwright</a>, que todavía no ha navegado. <code>ctx.url</code> es la dirección donde se abrirá. La cookie va a <code>/</code> para que viaje con todas las peticiones de la tienda.</p>
@@ -104,9 +102,7 @@ export async function run(ctx, &#123; product &#125;) &#123;
   const button = ctx.locate(`role:article/"$&#123;product&#125;"&gt;role:button/"Add to cart"`);
   await ctx.act(button, () =&gt; button.click());
   return &#123; pass: true, evidence: `added $&#123;product&#125;` &#125;;
-&#125;
-
-export const selfTest = [];</code></pre>
+&#125;</code></pre>
 </ui-code>
 
 <p>La referencia al botón está aquí y no en cada criterio. Si el botón cambia de texto, se cambia esta línea. <code>ctx.act</code> recibe el elemento y el gesto, y espera a las peticiones que lanza el clic, al código que pinta el resultado y a que el componente se active si era su primer clic.</p>
@@ -116,7 +112,7 @@ export const selfTest = [];</code></pre>
 
 <h2 id="failing">Cuando no puede hacer su trabajo</h2>
 
-<p>En un <code>given</code> o un <code>when</code>, <code>pass</code> no cuenta: solo un <code>then</code> decide si el criterio pasa. Si un <code>given</code> o un <code>when</code> no puede hacer su trabajo, lanza un error, y el criterio se detiene en ese paso. Con <code>add-to-cart "Emma"</code>, un libro que la tienda no tiene, el clic espera 5 segundos al botón y lanza:</p>
+<p>Un <code>given</code> o un <code>when</code> que no puede hacer su trabajo para el criterio en ese paso. Si devuelve <code>pass: false</code>, el criterio falla con la evidencia del paso. Si lanza un error, el criterio no puede terminar. Con <code>add-to-cart "Emma"</code>, un libro que la tienda no tiene, el clic espera 5 segundos al botón y lanza:</p>
 
 <pre class="output"><code>page-shop
   ! adding-a-book  5967 ms

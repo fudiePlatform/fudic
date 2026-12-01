@@ -39,13 +39,12 @@ export interface ParamSpec {
   readonly type: string;
 }
 
-/** The source of a sound term module, with `run` and `selfTest`. */
+/** The source of a sound term module, with `meta` and `run`. */
 export function termSource(name: string, block: string, params: readonly ParamSpec[] = []): string {
   const list = params.map((p) => `{ name: '${p.name}', type: '${p.type}' }`).join(', ');
   return [
     `export const meta = { name: '${name}', block: '${block}', params: [${list}] };`,
     'export async function run(ctx) {}',
-    'export const selfTest = [];',
   ].join('\n');
 }
 

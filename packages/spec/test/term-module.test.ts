@@ -24,7 +24,6 @@ describe('readTermModule — a sound module', () => {
       '  describe: ({ target, px }) => `${target} ${px}px`,',
       '};',
       'export async function run(ctx) {}',
-      'export const selfTest = [];',
     ].join('\n');
     expect(read(source, 'workspace')).toEqual({
       layer: 'workspace',
@@ -149,9 +148,9 @@ describe('readTermModule — coherence (criterion 15)', () => {
     expect(module.diagnostics.map((d) => [d.code, d.span])).toEqual([['FUD0945', { start: 0, end: 0 }]]);
   });
 
-  it('FUD0946 — no selfTest in the workspace layer only', () => {
+  it('asks no selfTest of a workspace term (FUD0946 is retired)', () => {
     const source = `${meta("name: 'min-height', block: 'then', params: []")}${TAIL}`;
-    expect(problems(source, 'workspace')).toEqual([['FUD0946', '']]);
+    expect(problems(source, 'workspace')).toEqual([]);
     expect(problems(source, 'framework')).toEqual([]);
   });
 
@@ -168,7 +167,7 @@ describe('readTermModule — coherence (criterion 15)', () => {
 
   it('every diagnostic names the module file', () => {
     const module = read('export const meta = 1;', 'workspace');
-    expect(module.diagnostics.map((d) => d.code)).toEqual(['FUD0941', 'FUD0945', 'FUD0946']);
+    expect(module.diagnostics.map((d) => d.code)).toEqual(['FUD0941', 'FUD0945']);
     expect(module.diagnostics.every((d) => d.file === PATH)).toBe(true);
   });
 });

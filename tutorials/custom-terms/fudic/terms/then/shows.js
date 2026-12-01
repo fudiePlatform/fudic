@@ -12,5 +12,3 @@ export async function run(ctx, { count }) {
   const actual = await ctx.text(ctx.locate('output'));
   return { pass: actual === String(count), evidence: { expected: String(count), actual } };
 }
-
-export const selfTest = [];

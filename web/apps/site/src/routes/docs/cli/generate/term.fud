@@ -92,9 +92,7 @@ fudic g t when log-in</code></pre>
 /** @@type &#123;import('@@fudic/terms').Term&lt;string&gt;['run']&#125; */
 export async function run(ctx, &#123; count &#125;) &#123;
   return &#123; pass: false, evidence: 'not implemented' &#125;;
-&#125;
-
-export const selfTest = [];</code></pre>
+&#125;</code></pre>
 </ui-code>
 
 <h2 id="guide">En la guía</h2>
