@@ -107,8 +107,20 @@ describe('the app of a workspace and a standalone app', () => {
       .filter((path) => path.startsWith('ws/apps/demo/'))
       .map((path) => path.slice('ws/apps/demo/'.length));
 
-    // The repository's files: the workspace keeps them at its root, once.
-    expect(standaloneFiles.filter((file) => !appFiles.includes(file))).toEqual(['.gitattributes', '.mcp.json', 'AGENTS.md', 'CLAUDE.md', GLOBALS_FILE_NAME]);
+    // The repository's files: the workspace keeps them at its root, once. And the brand: the
+    // workspace keeps it in libs/brand, which every app depends on (SDD-89 §3.2).
+    expect(standaloneFiles.filter((file) => !appFiles.includes(file))).toEqual([
+      '.gitattributes',
+      '.mcp.json',
+      'AGENTS.md',
+      'CLAUDE.md',
+      GLOBALS_FILE_NAME,
+      'src/brand/favicon.svg',
+      'src/brand/fonts.css',
+      'src/brand/fonts/OFL-InterTight.txt',
+      'src/brand/fonts/inter-tight-wght-400-600.woff2',
+    ]);
+    expect(workspace.paths()).toContain('ws/libs/brand/src/fonts.css');
     expect(workspace.paths()).toContain('ws/.gitattributes');
     expect(appFiles.filter((file) => !standaloneFiles.includes(file))).toEqual([]);
 
@@ -119,6 +131,10 @@ describe('the app of a workspace and a standalone app', () => {
     const differing = appFiles.filter(
       (file) => workspace.at(`ws/apps/demo/${file}`) !== standalone.at(`demo/${file}`),
     );
-    expect(differing).toEqual(['README.md', 'package.json', 'tsconfig.json']);
+    // And the layout, which links the brand by relative path in one and by package name in the
+    // other: ../brand/favicon.svg, @@ws/brand/favicon.svg.
+    expect(differing).toEqual(['README.md', 'package.json', 'src/layouts/_layout.fud', 'tsconfig.json']);
+    const layout = (fs: MemoryFs, path: string): string => fs.at(path).replaceAll('@@ws/brand', '../brand');
+    expect(layout(workspace, 'ws/apps/demo/src/layouts/_layout.fud')).toBe(standalone.at('demo/src/layouts/_layout.fud'));
   });
 });

@@ -69,6 +69,10 @@ Maintain
   fmt [path…]                     format .fud and .fudspec files
   translate                       extract the texts to translate into src/locales/
 
+Style guide
+  guide list                      the pieces of the guide, and where each comes from
+  guide eject [piece…]            copy pieces into the project to change them
+
 History of a piece
   approve <piece>                 approve its criteria and props
   accept <piece> "<text>"         record that the client accepted it, and tag the commit
@@ -263,7 +267,7 @@ describe('a usage error (§6.8)', () => {
   it('points an unknown command at the general help', () => {
     const parsed = parseArgs(['frobnicate']);
     expect(parsed.kind === 'error' && formatUsageError(parsed)).toBe(
-      '\nerror  unknown command "frobnicate"\n       the commands are: new, generate (g), add, dev, preview, test, spec, fmt, translate, approve, accept, history\n\n"fudic --help" for more.\n',
+      '\nerror  unknown command "frobnicate"\n       the commands are: new, generate (g), add, dev, preview, test, spec, fmt, translate, guide, approve, accept, history\n\n"fudic --help" for more.\n',
     );
   });
 

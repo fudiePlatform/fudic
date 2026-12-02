@@ -50,8 +50,16 @@ describe('fudic new --workspace', () => {
       'tienda/.mcp.json',
       'tienda/AGENTS.md',
       'tienda/CLAUDE.md',
-      // No library yet, and no style guide among them: libs/ stays in git with a placeholder.
-      'tienda/libs/.gitkeep',
+      // The brand is the first library (SDD-89 §3.2): its favicon, its font, and the folder where
+      // the workspace extracts its pieces of the guide.
+      'tienda/libs/brand/package.json',
+      'tienda/libs/brand/fudic.json',
+      'tienda/libs/brand/README.md',
+      'tienda/libs/brand/src/guide/.gitkeep',
+      'tienda/libs/brand/src/favicon.svg',
+      'tienda/libs/brand/src/fonts.css',
+      'tienda/libs/brand/src/fonts/OFL-InterTight.txt',
+      'tienda/libs/brand/src/fonts/inter-tight-wght-400-600.woff2',
       'tienda/apps/tienda/package.json',
       'tienda/apps/tienda/vite.config.ts',
       'tienda/apps/tienda/vitest.config.ts',
@@ -147,11 +155,11 @@ describe('fudic new --workspace', () => {
     expect(plan.errors[0]?.code).toBe('FUD0443');
   });
 
-  it('the root is not a fudic project: findProjects sees the app, never the root (criterion 3)', async () => {
+  it('the root is not a fudic project: findProjects sees the app and the brand, never the root (criterion 3)', async () => {
     const fs = new MemoryFs({}, CWD);
     await apply(await planWorkspace('tienda', options(), fs), options(), fs, new RecordingRunner());
 
     expect(fs.paths()).not.toContain('tienda/fudic.json');
-    expect(findProjects(`${CWD}/tienda`, fs).map((project) => project.name)).toEqual(['tienda']);
+    expect(findProjects(`${CWD}/tienda`, fs).map((project) => project.name)).toEqual(['tienda', 'brand']);
   });
 });

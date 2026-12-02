@@ -51,6 +51,7 @@ const domDist = fileURLToPath(new URL('../../../dom/dist/index.js', import.meta.
 
 describe('a generated workspace builds (criterion 13)', () => {
   let output: { fileName: string; code?: string; source?: string }[];
+  let backOutput: { fileName: string; code?: string; source?: string }[];
   let ws: string;
   let appPkg: Record<string, unknown>;
   let webPkg: Record<string, unknown>;
@@ -139,14 +140,32 @@ describe('a generated workspace builds (criterion 13)', () => {
     // `node_modules` to the library. A junction, so it needs no privilege on Windows.
     mkdirSync(join(ws, 'apps/web/node_modules/@mi-tienda'), { recursive: true });
     symlinkSync(join(ws, 'libs/ui'), join(ws, 'apps/web/node_modules/@mi-tienda/ui'), 'junction');
-    // And to the style guide every app and library of the workspace depends on, @fudic/guide (SDD-79).
-    for (const project of ['apps/web', 'libs/ui']) {
+    // And to the style guide every app and library of the workspace depends on, @fudic/guide
+    // (SDD-79), and to the workspace's brand, libs/brand (SDD-89 §3.2), which depends on the guide.
+    for (const project of ['apps/web', 'apps/back', 'libs/ui', 'libs/brand']) {
       mkdirSync(join(ws, project, 'node_modules/@fudic'), { recursive: true });
       symlinkSync(guidePackage, join(ws, project, 'node_modules/@fudic/guide'), 'junction');
     }
+    for (const project of ['apps/web', 'apps/back', 'libs/ui']) {
+      mkdirSync(join(ws, project, 'node_modules/@mi-tienda'), { recursive: true });
+      symlinkSync(join(ws, 'libs/brand'), join(ws, project, 'node_modules/@mi-tienda/brand'), 'junction');
+    }
+    mkdirSync(join(ws, 'apps/back/node_modules/@mi-tienda'), { recursive: true });
+    symlinkSync(join(ws, 'libs/ui'), join(ws, 'apps/back/node_modules/@mi-tienda/ui'), 'junction');
 
+    // Criterion 7: the second app writes its own favicon in its layout, in place of the brand's.
+    const backLayout = join(ws, 'apps/back/src/layouts/_layout.fud');
+    write.write(backLayout, io.read(backLayout).replace('href="@@mi-tienda/brand/favicon.svg"', 'href="./favicon.svg"'));
+    write.write(join(ws, 'apps/back/src/layouts/favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"><rect id="back"/></svg>');
+
+    output = await buildApp('apps/web');
+    backOutput = await buildApp('apps/back');
+  }, 180_000);
+
+  /** A real `vite build` of one app of the workspace. */
+  async function buildApp(app: string): Promise<{ fileName: string; code?: string; source?: string }[]> {
     const result = (await build({
-      root: join(ws, 'apps/web'),
+      root: join(ws, app),
       logLevel: 'silent',
       // The generated `vite.config.ts` is not loaded, for the reason the header gives: its own
       // `vite` and `@fudic/vite` imports would need the install this test replaces. Its content
@@ -158,8 +177,8 @@ describe('a generated workspace builds (criterion 13)', () => {
       plugins: [fudic()],
       build: { write: false, minify: false },
     })) as unknown as { output: { fileName: string; code?: string; source?: string }[] };
-    output = result.output;
-  }, 180_000);
+    return result.output;
+  }
 
   it('prerenders the app, with the LIBRARY component in its HTML', () => {
     const html = output.find((file) => file.fileName === 'index.html');
@@ -174,16 +193,27 @@ describe('a generated workspace builds (criterion 13)', () => {
     expect(text).toMatch(/<ui-card[^>]*><template shadowrootmode=/u);
   });
 
-  it('links @fudic/guide and its favicon, and the library component adopts its base (SDD-79 criterion 26)', () => {
+  it('puts @fudic/guide in the page, links the brand by package name, and the library component adopts its base', () => {
     const text = String(output.find((file) => file.fileName === 'index.html')!.source);
-    const guide = /<link rel="stylesheet" href="\/assets\/(guide-[\w-]+\.css)">/u.exec(text)?.[1];
-    expect(guide, text).toBeDefined();
-    const css = String(output.find((file) => file.fileName === `assets/${guide}`)!.source);
-    expect(css).toContain('color-scheme');
-    expect(text).toMatch(/<link rel="icon" href="\/assets\/logo-[\w-]+\.svg">/u);
+    const style = /<style nonce="[^"]*">([\s\S]*?)<\/style>/u.exec(text)?.[1];
+    expect(style, text).toBeDefined();
+    expect(style).toContain('color-scheme');
+    expect(style).toContain('@font-face');
+    expect(text).toMatch(/<link rel="icon" href="\/assets\/favicon-[\w-]+\.svg">/u);
+    expect(text).toMatch(/<link rel="preload" href="\/assets\/inter-tight-wght-400-600-[\w-]+\.woff2" as="font"/u);
+    expect(text).not.toContain('@@mi-tienda');
     expect(text).toMatch(/<ui-card[^>]*><template shadowrootmode="open"[^>]*shadowrootadoptedstylesheets="base[ "]/u);
-    expect(webPkg['dependencies']).toMatchObject({ '@fudic/guide': FUDIC_VERSION });
-    expect(appPkg['dependencies']).toMatchObject({ '@fudic/guide': FUDIC_VERSION });
+    expect(webPkg['dependencies']).toMatchObject({ '@fudic/guide': FUDIC_VERSION, '@mi-tienda/brand': 'workspace:*' });
+    expect(appPkg['dependencies']).toMatchObject({ '@fudic/guide': FUDIC_VERSION, '@mi-tienda/brand': 'workspace:*' });
+  });
+
+  it('SDD-89 criterion 7: an app that links its own favicon publishes it, not the brand\'s', () => {
+    const text = String(backOutput.find((file) => file.fileName === 'index.html')!.source);
+    const icon = /<link rel="icon" href="([^"]+)">/u.exec(text)?.[1];
+    expect(icon, text).toMatch(/^\/assets\/favicon-[\w-]+\.svg$/u);
+    const published = backOutput.find((file) => icon!.endsWith(file.fileName));
+    expect(String(published?.source)).toContain('id="back"');
+    expect(text.match(/rel="icon"/gu)).toHaveLength(1);
   });
 
   it('emits the client chunk of the library component', () => {

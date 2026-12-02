@@ -1,0 +1,8 @@
+<link rel="layout" href="../layouts/_layout.fud">
+
+<head>
+  <title>Home</title>
+  <link rel="stylesheet" href="fudic:css">
+</head>
+
+<h1>Home</h1>

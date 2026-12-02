@@ -315,7 +315,7 @@ describe('generated files carry no design comments (§4.8, §6.14)', () => {
     await cli(all, 'g', 'service', 'session', '--provided', '--project', 'web', '--cwd', SHOP);
     await cli(all, 'g', 'form', 'person', '--project', 'web', '--cwd', SHOP);
     await cli(all, 'g', 'page', 'news/:id', '--server', '--project', 'web', '--cwd', SHOP);
-    await cli(all, 'g', 'guide', 'guia', '--cwd', SHOP);
+    await cli(all, 'g', 'guide', '--cwd', SHOP);
     await cli(all, 'g', 'style', 'ui', '--project', 'ui', '--cwd', SHOP);
     await cli(all, 'g', 'style', 'theme', '--project', 'web', '--cwd', SHOP);
 
@@ -338,8 +338,8 @@ describe('generated files carry no design comments (§4.8, §6.14)', () => {
       'shop/apps/web/src/forms/person.test.ts',
       'shop/apps/web/src/routes/news/[id].fudapi',
       'shop/apps/web/src/server/routes/news/[id].ts',
-      'shop/libs/guia/tokens.css',
-      'shop/libs/guia/README.md',
+      'shop/libs/brand/src/fonts.css',
+      'shop/libs/brand/README.md',
       'shop/libs/ui/ui.css',
       'shop/apps/web/theme.css',
       'mono/libs/kit/package.json',
@@ -347,9 +347,10 @@ describe('generated files carry no design comments (§4.8, §6.14)', () => {
       expect(paths, path).toContain(path);
     }
 
-    // The style guide's files are @fudic/guide's, copied byte for byte: its comments are that
-    // package's, not text the CLI writes. What the CLI writes beside them is still checked.
-    const copied = (path: string): boolean => path.startsWith('shop/libs/guia/') && !/\/(README\.md|package\.json|fudic\.json)$/u.test(path);
+    // The brand's files and the pieces extracted beside them are copies, byte for byte, of the
+    // brand template and of @fudic/guide: their comments are not text the CLI writes. What the CLI
+    // writes beside them (the README, package.json, fudic.json) is still checked.
+    const copied = (path: string): boolean => /^[^/]+\/(libs\/brand\/src|src\/brand)\//u.test(path);
     const offenders: string[] = [];
     for (const path of paths) {
       const text = all.at(path);

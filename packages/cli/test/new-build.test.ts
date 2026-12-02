@@ -11,7 +11,7 @@
 
 import { describe, expect, it, beforeAll } from 'vitest';
 import { build } from 'vite';
-import { mkdirSync, mkdtempSync, symlinkSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -116,16 +116,36 @@ describe('fudic new → vite build (§6.1)', () => {
     expect(text).not.toContain('"/fudic-main.js"');
   });
 
-  it('links @fudic/guide, pruned, with its font and its favicon (SDD-79 criterion 25)', () => {
+  it('puts @fudic/guide and the brand\'s fonts.css in the page, pruned, in one <style> (SDD-89 criteria 2, 18)', () => {
     const text = String(output.find((file) => file.fileName === 'index.html')!.source);
-    const guide = /<link rel="stylesheet" href="\/assets\/(guide-[\w-]+\.css)">/u.exec(text)?.[1];
-    expect(guide, text).toBeDefined();
-    const css = String(output.find((file) => file.fileName === `assets/${guide}`)!.source);
-    expect(css).toContain('light-dark(');
-    // The page writes text, so it names the font: the face comes, from the published copy.
-    expect(css).toMatch(/url\("?\/assets\/inter-tight-wght-400-600-[\w-]+\.woff2"?\)/u);
-    expect(output.some((file) => /^assets\/inter-tight-wght-400-600-[\w-]+\.woff2$/u.test(file.fileName))).toBe(true);
-    expect(text).toMatch(/<link rel="icon" href="\/assets\/logo-[\w-]+\.svg">/u);
+    expect(text).not.toContain('fudic:css');
+    expect(text).not.toMatch(/<link rel="stylesheet" href="\/assets\/guide-/u);
+    const style = /<style nonce="[^"]*">([\s\S]*?)<\/style>/u.exec(text)?.[1];
+    expect(style, text).toBeDefined();
+    expect(style).toContain('light-dark(');
+    // The page writes text, so the guide names the font, and the brand's face stays (§4.2).
+    expect(style).toContain('@font-face');
+  });
+
+  it('publishes the favicon and the font with a hash; the preload and the url() name the same file (SDD-89 criterion 3)', () => {
+    const text = String(output.find((file) => file.fileName === 'index.html')!.source);
+    expect(text).toMatch(/<link rel="icon" href="\/assets\/favicon-[\w-]+\.svg">/u);
+    const font = /<link rel="preload" href="(\/assets\/inter-tight-wght-400-600-[\w-]+\.woff2)" as="font" type="font\/woff2" crossorigin>/u.exec(text)?.[1];
+    expect(font, text).toBeDefined();
+    expect(text).toContain(`url(${font})`);
+    expect(output.some((file) => font!.endsWith(file.fileName))).toBe(true);
+    expect(output.some((file) => /^assets\/favicon-[\w-]+\.svg$/u.test(file.fileName))).toBe(true);
+  });
+
+  it('hints the font with as=font, its type and crossorigin, and never the favicon (SDD-89 criterion 3)', () => {
+    const manifest = JSON.parse(String(output.find((file) => file.fileName === 'fudic-routes.json')!.source)) as {
+      routes: { pattern: string; hints?: string[] }[];
+    };
+    const hints = manifest.routes.find((r) => r.pattern === '/')!.hints ?? [];
+    expect(hints.some((h) => /^<\/assets\/inter-tight-wght-400-600-[\w-]+\.woff2>; rel=preload; as=font; type="font\/woff2"; crossorigin$/u.test(h))).toBe(true);
+    expect(hints.join('\n')).not.toContain('favicon');
+    // The sheet is in the page: no hint of one.
+    expect(hints.some((h) => h.includes('as=style'))).toBe(false);
   });
 
   it('publishes the route in the manifest', () => {
@@ -145,4 +165,64 @@ describe('fudic new → vite build (§6.1)', () => {
     // run is inert, not something the emit chokes on.
     expect(output.some((file) => /^assets\/h\/app-button-.*\.js$/u.test(file.fileName))).toBe(true);
   });
+});
+
+describe('fudic new, without its font (SDD-89 criterion 4)', () => {
+  it('deleting src/brand/fonts/, fonts.css and their two lines builds with no warning, in the system font', async () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'fudic-new-nofont-'));
+    const opts: NewOptions = {
+      cwd,
+      force: false,
+      id: 'demo',
+      prefix: 'app',
+      pm: 'pnpm',
+      install: false,
+      git: false,
+      sw: true,
+      layout: { own: '_layout' },
+      target: 'static',
+    };
+    const plan = await planNew('demo', opts, nodeReadIo());
+    await apply(plan, opts, nodeWriteIo(), new RecordingRunner());
+    const root = join(cwd, 'demo');
+    mkdirSync(join(root, 'node_modules', '@fudic'), { recursive: true });
+    symlinkSync(guidePackage, join(root, 'node_modules', '@fudic', 'guide'), 'junction');
+
+    rmSync(join(root, 'src', 'brand', 'fonts'), { recursive: true });
+    rmSync(join(root, 'src', 'brand', 'fonts.css'));
+    const layoutFile = join(root, 'src', 'layouts', '_layout.fud');
+    const layout = readFileSync(layoutFile, 'utf8');
+    const without = layout
+      .split('\n')
+      .filter((line) => !line.includes('fonts/inter-tight') && !line.includes('fonts.css'))
+      .join('\n');
+    expect(layout.split('\n').length - without.split('\n').length).toBe(2);
+    writeFileSync(layoutFile, without);
+
+    const warnings: string[] = [];
+    const noop = (): void => {};
+    const result = (await build({
+      root,
+      logLevel: 'warn',
+      customLogger: {
+        info: noop,
+        warn: (m: string) => warnings.push(m),
+        warnOnce: (m: string) => warnings.push(m),
+        error: (m: string) => warnings.push(m),
+        clearScreen: noop,
+        hasErrorLogged: () => false,
+        hasWarned: false,
+      },
+      configFile: false,
+      resolve: { alias: { '@fudic/ssr': ssrDist, '@fudic/transport': transportDist, '@fudic/core': coreDist, '@fudic/dom': domDist } },
+      plugins: [fudic()],
+      build: { write: false, minify: false },
+    })) as unknown as { output: { fileName: string; source?: string }[] };
+    expect(warnings.filter((w) => /FUD\d{4}/u.test(w) && !w.includes('FUD0870'))).toEqual([]);
+    const text = String(result.output.find((file) => file.fileName === 'index.html')!.source);
+    expect(text).not.toContain('@font-face');
+    expect(text).not.toContain('woff2');
+    // The guide still names the font, and falls back to the system's.
+    expect(text).toMatch(/--guide-font-sans:\s*"Inter Tight",\s*"Inter Tight Fallback",[^;]*sans-serif/u);
+  }, 120_000);
 });
