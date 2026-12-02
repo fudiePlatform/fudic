@@ -149,6 +149,18 @@ export function piecesForTag(
     .map((piece) => piece.name);
 }
 
+/**
+ * What a file of the guide paints, for `fudic guide list` (SDD-89 §4.5): the element types its
+ * rules' subjects name — `input`, `ul, ol` — or, for a file that names none (`tokens.css`,
+ * `base.css`), the selectors of its rules as written: `:root`, `*, *::before, *::after`.
+ */
+export function paintsOf(css: string): readonly string[] {
+  const tags = [...styledTags({ name: '', path: '', css }).keys()];
+  if (tags.length > 0) return tags;
+  const rules = parseCssRules(css).value.rules.filter((rule) => rule.type === 'style-rule');
+  return [...new Set(rules.map((rule) => css.slice(rule.prelude.start, rule.prelude.end).trim().replace(/\s+/gu, ' ')))];
+}
+
 function holds(context: Context | null, ancestors: readonly string[]): boolean {
   if (context === null) return true;
   if (context.combinator === '>') return ancestors.length > 0 && context.types.has(ancestors[0]!);

@@ -11,7 +11,7 @@ import { COMMANDS, GENERATES, type UsageError } from './help/usage.js';
 import { prefixOf } from './tag.js';
 import type { CheckKind } from './plans/check.js';
 import { FRONT_PORT, type ServeKind } from './serve/workspace.js';
-import { APPS_DIR, GUIDE_NAME, LIBS_DIR, SNIPPETS_DIR } from './dirs.js';
+import { APPS_DIR, LIBS_DIR, SNIPPETS_DIR } from './dirs.js';
 import type {
   AppLayout,
   AppOptions,
@@ -19,7 +19,7 @@ import type {
   ComponentOptions,
   ErrorPageOptions,
   FmtOptions,
-  GuideOptions,
+  GuideEjectOptions,
   LayoutOptions,
   NewOptions,
   PackageManager,
@@ -59,7 +59,6 @@ export type ParsedCommand =
   | { readonly kind: 'form'; readonly name: string; readonly opts: FormOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'pipe'; readonly name: string; readonly opts: PipeOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'style'; readonly name: string; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
-  | { readonly kind: 'guide'; readonly name: string; readonly opts: GuideOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'add'; readonly module: string; readonly opts: AddOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'component'; readonly tag: string; readonly opts: ComponentOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'page'; readonly route: string; readonly opts: PageOptions; readonly flags: GlobalFlags }
@@ -78,6 +77,8 @@ export type ParsedCommand =
   | { readonly kind: 'approve'; readonly piece: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'accept'; readonly piece: string; readonly text: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'history'; readonly piece: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'guide-list'; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'guide-eject'; readonly names: readonly string[]; readonly opts: GuideEjectOptions; readonly flags: GlobalFlags }
   /** `topic: null` is the general help. */
   | { readonly kind: 'help'; readonly topic: Topic | null }
   | ({ readonly kind: 'error' } & UsageError);
@@ -138,6 +139,7 @@ function topicOf(positionals: readonly string[]): Topic | null {
   if (command === 'new' || command === 'fmt' || command === 'translate') return command;
   if (command === 'dev' || command === 'preview' || command === 'test' || command === 'spec' || command === 'add') return command;
   if (command === 'approve' || command === 'accept' || command === 'history') return command;
+  if (command === 'guide') return 'guide';
   if (command !== 'generate' && command !== 'g') return null;
   const canonical = type === undefined ? undefined : GENERATE_TYPES[type];
   return canonical === undefined ? 'generate' : `generate ${canonical}`;
@@ -256,6 +258,7 @@ export function parseArgs(argv: readonly string[]): ParsedCommand {
   if (command === 'new') return parseNew(tokens, rest, { cwd, force }, flags);
   if (command === 'generate' || command === 'g') return parseGenerate(tokens, rest, { cwd, force }, flags);
   if (command === 'add') return parseAdd(tokens, rest, { cwd, force }, flags);
+  if (command === 'guide') return parseGuide(tokens, rest, { cwd, force }, flags);
   if (command === 'approve' || command === 'accept' || command === 'history') {
     return parseHistory(command, tokens, rest, { cwd, force }, flags);
   }
@@ -385,6 +388,26 @@ function parseHistory(
   return { kind: 'accept', piece, text, opts: base, flags };
 }
 
+/**
+ * `fudic guide list` and `fudic guide eject [name…] [--all]` (SDD-89 §3.7). `eject` with no names
+ * and no `--all` is not an error here: in a terminal it asks, and `run` decides that.
+ */
+function parseGuide(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
+  const [action, ...names] = rest;
+  if (action === 'list') {
+    const unknown = unknownFlag(tokens, [...GLOBAL, 'project'], 'guide');
+    if (unknown !== null) return unknown;
+    if (names[0] !== undefined) return fail({ problem: 'unexpected-argument', command: 'guide list', value: names[0] }, 'guide', 'fudic guide list takes no name');
+    return { kind: 'guide-list', opts: { ...base, ...target(tokens) }, flags };
+  }
+  if (action === 'eject') {
+    const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'all'], 'guide');
+    if (unknown !== null) return unknown;
+    return { kind: 'guide-eject', names, opts: { ...base, ...target(tokens), all: bool(tokens, 'all') }, flags };
+  }
+  return fail({ problem: 'needs-argument', command: 'guide', what: 'list or eject' }, 'guide', 'fudic guide list   the pieces of the guide', 'fudic guide eject input tokens   make them your own');
+}
+
 /** A numeric flag, or `undefined` when what was given is not one. */
 function number(tokens: Tokens, name: string, fallback: number): number | undefined {
   const raw = single(tokens, name, String(fallback));
@@ -477,11 +500,13 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
     if (unknown !== null) return unknown;
     return { kind: 'showcase', opts: { ...base, ...(name === undefined ? {} : { library: name }), app: single(tokens, 'app', 'showcase') }, flags };
   }
-  // `g guide` alone is the library `guide`, or the app's own guide: its name is optional too.
+  // `g guide` is `fudic guide eject --all` (SDD-89 §3.7): every file of the guide, made the
+  // project's own, and the dependency on @fudic/guide kept. It takes no name.
   if (type === 'guide') {
-    const unknown = unknownFlag(tokens, [...GLOBAL, 'dir'], topic);
+    const unknown = unknownFlag(tokens, [...GLOBAL, 'project'], topic);
     if (unknown !== null) return unknown;
-    return { kind: 'guide', name: name ?? GUIDE_NAME, opts: { ...base, dir: single(tokens, 'dir', LIBS_DIR) }, flags };
+    if (name !== undefined) return fail({ problem: 'unexpected-argument', command: 'generate guide', value: name }, topic, 'fudic g guide takes no name: it extracts every file of the guide');
+    return { kind: 'guide-eject', names: [], opts: { ...base, ...target(tokens), all: true }, flags };
   }
   // `g error-page` has no name: a project has one error page, in a place fixed by its kind (SDD-87).
   if (type === 'error-page') {

@@ -6,7 +6,7 @@
 > documentación y el tutorial `style-guide`
 > **Rama:** `sdd-89-guia-abierta`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 14 / 24 — `En curso`. Tests: fases 1 y 2 en verde; fase 3 en curso y la tarea 13 después, en la otra sesión.
+> **Progreso:** 17 / 24 — `En curso`. Tests: fases 1 y 2 en verde; fase 3 en curso y la tarea 13 después, en la otra sesión.
 
 **Dos sesiones.** Esta sesión implementa y no se para entre fases; la sesión de tests escribe
 los tests de cada fase en cuanto la fase tiene commit, sobre los criterios del SDD (§6). Cada
@@ -148,11 +148,11 @@ arregla la implementación. La tarea queda `[x]` cuando su código está commite
     `@@<scope>/brand/…`.
   - *Tests:* criterios 6 y 7.
   - *Paquete:* `cli`.
-- [ ] **16. `fudic guide list`.**
+- [x] **16. `fudic guide list`.**
   - El comando, su ayuda, la salida del SDD §4.5 y `--json`.
   - *Tests:* criterio 8.
   - *Paquete:* `cli`.
-- [ ] **17. `fudic guide eject`.**
+- [x] **17. `fudic guide eject`.**
   - Las piezas nombradas o `--all`, con lo que nombran sus `url()`; el fichero que gana hoy; la
     carpeta del proyecto, la librería del workspace con `guide.pieces` o `--project`; `guide.pieces`
     en el `fudic.json` si no tiene `guide`; colisión sin `--force`; `--dry-run`; `FUD1593`,
@@ -162,7 +162,7 @@ arregla la implementación. La tarea queda `[x]` cuando su código está commite
     inyecta, para probarla sin una.
   - *Tests:* criterios 9, 10, 12, 14, 15, 16 y 17.
   - *Paquete:* `cli`.
-- [ ] **18. `g guide` y `add <guía>`.**
+- [x] **18. `g guide` y `add <guía>`.**
   - `g guide` es `guide eject --all` y no toca el `package.json`; `fudic add <guía>` sigue
     cambiando `@fudic/guide` por la otra guía (SDD §8.1.5). `templates/guide/` desaparece si ya no
     lo usa nadie.

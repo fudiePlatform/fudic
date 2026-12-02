@@ -43,6 +43,10 @@ Maintain
   fmt [path…]                     format .fud and .fudspec files
   translate                       extract the texts to translate into src/locales/
 
+Style guide
+  guide list                      the pieces of the guide, and where each comes from
+  guide eject [piece…]            copy pieces into the project to change them
+
 History of a piece
   approve <piece>                 approve its criteria and props
   accept <piece> "<text>"         record that the client accepted it, and tag the commit

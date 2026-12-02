@@ -296,8 +296,9 @@ export interface ServeOptions extends TargetedOptions {
 export type LibOptions = ProjectOptions;
 
 /** `fudic g guide [name]`: where its library goes in a workspace (`--dir`, `libs` by default). */
-export interface GuideOptions extends BaseOptions {
-  readonly dir: string;
+/** `fudic guide eject` (SDD-89 §3.7): every file of the guide with `--all`. */
+export interface GuideEjectOptions extends TargetedOptions {
+  readonly all: boolean;
 }
 
 /** `fudic add <module>` (BUG-50 §4.6). */

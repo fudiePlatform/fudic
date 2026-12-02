@@ -34,7 +34,8 @@ export type Topic =
   | 'translate'
   | 'approve'
   | 'accept'
-  | 'history';
+  | 'history'
+  | 'guide';
 
 interface CommandHelp {
   readonly usage: string;
@@ -206,17 +207,13 @@ with what it needs to test them. It is not served.`,
     examples: ['fudic g lib ui', 'fudic g lib forms --uses ui'],
   },
   'generate guide': {
-    usage: 'fudic generate guide [name]',
-    about: `Copies @fudic/guide, the style guide fudic.dev uses, for you to change: tokens with
-a dark mode, a font, a favicon and one sheet per element. In a workspace it is a
-library under libs/ that fudic add puts in place of @fudic/guide. In an app it
-goes in src/guide/, and the app stops depending on @fudic/guide.`,
-    args: [['[name]', 'the folder and the name of the library   (default: guide)']],
-    options: [
-      ['--dir <path>', 'another folder of the workspace   (default: libs)'],
-      DRY_RUN,
-    ],
-    examples: ['fudic g guide', 'fudic g guide brand'],
+    usage: 'fudic generate guide',
+    about: `The same as fudic guide eject --all: every file of @fudic/guide copied into the
+project's folder of pieces, to change. The project keeps depending on @fudic/guide:
+each copy replaces the file of the same name.`,
+    args: [],
+    options: [['--project <name>', 'the project to extract into, in a workspace'], DRY_RUN],
+    examples: ['fudic g guide', 'fudic g guide --project web'],
   },
   'generate service': {
     usage: 'fudic generate service <name>',
@@ -457,6 +454,24 @@ you are on as accepted/<name>/<date>.`,
     ],
     options: [DRY_RUN],
     examples: ['fudic accept src/components/acme-button "Client accepted it"', 'fudic accept src/routes/blog "Approved in the demo" --dry-run'],
+  },
+  guide: {
+    usage: 'fudic guide list | fudic guide eject [piece…]',
+    about: `The style guide a project receives, file by file. list shows each piece of
+@fudic/guide, what it paints and where it comes from. eject copies pieces into the
+project's folder of pieces (src/guide/ unless its fudic.json names another), with the
+icons they name: each copy replaces the guide's file of the same name, in the page and
+in every component, and the rest keep coming from @fudic/guide. Without names, in a
+terminal, it lets you choose. In a workspace it extracts into the library that declares
+"guide": { "pieces" } (libs/brand), unless --project names another.`,
+    args: [['[piece…]', 'the names fudic guide list shows: input, tokens, base, guide…']],
+    options: [
+      ['--all', 'every file of the guide'],
+      ['--project <name>', 'the project to list or extract into'],
+      ['--json', 'list: the files as JSON'],
+      DRY_RUN,
+    ],
+    examples: ['fudic guide list', 'fudic guide eject input tokens', 'fudic guide eject', 'fudic guide eject --all --project web'],
   },
   history: {
     usage: 'fudic history <piece>',
