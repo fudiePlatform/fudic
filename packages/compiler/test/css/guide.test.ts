@@ -10,7 +10,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { piecesForTag, readGuide, type GuidePiece } from '../../src/css/guide.js';
+import { paintsOf, piecesForTag, readGuide, type GuidePiece } from '../../src/css/guide.js';
 
 const TEMPLATE = fileURLToPath(new URL('../../../guide/', import.meta.url));
 
@@ -245,5 +245,22 @@ describe('piecesForTag (criterion 5)', () => {
   it('reads the tag without regard to case, and a piece once', () => {
     expect(piecesForTag(pieces, 'BUTTON', [])).toEqual(['button']);
     expect(piecesForTag(pieces, 'button', [])).toEqual(['button']);
+  });
+});
+
+describe('paintsOf, for fudic guide list (SDD-89 §4.5)', () => {
+  it('the element types its rules\' subjects name, once each', () => {
+    expect(paintsOf(':where(input) { a: 1; }\n:where(input):focus { b: 2; }')).toEqual(['input']);
+    expect(paintsOf(':where(ul) > :where(li) { a: 1; }\n:where(ol) > :where(li) { b: 2; }')).toEqual(['li']);
+  });
+
+  it('for a file that names no element, its selectors as written, spaces folded, once each', () => {
+    expect(paintsOf(':root { --a: 1; }\n:root { --b: 2; }')).toEqual([':root']);
+    expect(paintsOf('*,\n  *::before,   *::after { box-sizing: border-box; }')).toEqual(['*, *::before, *::after']);
+  });
+
+  it('nothing for a file of at-rules only, or an empty one', () => {
+    expect(paintsOf('@font-face { font-family: "X"; src: url(./x.woff2); }')).toEqual([]);
+    expect(paintsOf('')).toEqual([]);
   });
 });
