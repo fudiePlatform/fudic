@@ -10,6 +10,7 @@ import {
   ancestorTagsAt,
   entryComponent,
   guideAdoptionDiagnostics,
+  ownStyleCss,
   headingDiagnostics,
   resolveDocument,
   shadowSurface,
@@ -187,5 +188,43 @@ describe('the url() of an adopted sheet resolve from its file (§4.6, criterion 
     const css = 'a { background: url(./i.svg); }';
     expect(projectCss({ specifier: 'a', css, spec: '../lib/a.css' })).toBe('a { background: url(../lib/i.svg); }');
     expect(projectCss({ specifier: 'a', css })).toBe(css);
+  });
+});
+
+describe('FUD1440 and the component\'s own <style> (SDD-89 §3.9, criterion 24)', () => {
+  const ownCheck = (body: string, own: string, adopt?: string) => {
+    const { template, source } = templateOf(body, adopt);
+    return guideAdoptionDiagnostics(template, PIECES, templateSurface(template.children), undefined, own).map((d) => [
+      d.code,
+      source.slice(d.span.start, d.span.end),
+    ]);
+  };
+
+  it('an element its own <style> paints with a type selector in the subject lacks no piece', () => {
+    expect(ownCheck('<button>a</button>', ':where(button) { padding: 0; }')).toEqual([]);
+    expect(ownCheck('<ul><li>a</li></ul>', ':where(ul) > :where(li) { margin: 0; }')).toEqual([]);
+  });
+
+  it('a rule that paints something else, or names the tag only as an ancestor, does not count', () => {
+    expect(ownCheck('<button>a</button>', '.x { padding: 0; }')).toEqual([['FUD1440', 'button']]);
+    expect(ownCheck('<button>a</button>', 'button .x { padding: 0; }')).toEqual([['FUD1440', 'button']]);
+    // An li of an <ol> is not painted by a rule for the li of a <ul>.
+    expect(ownCheck('<ol><li>a</li></ol>', ':where(ul) > :where(li) { margin: 0; }')).toEqual([['FUD1440', 'li']]);
+  });
+
+  it('with no <style> of its own, as before', () => {
+    expect(ownCheck('<button>a</button>', '')).toEqual([['FUD1440', 'button']]);
+  });
+});
+
+describe('ownStyleCss', () => {
+  const headOf = (source: string): ElementNode | undefined => (parse(source) as ComponentDocument).head as ElementNode | undefined;
+
+  it('the text of the <style> of the component\'s <head>, or nothing', () => {
+    const withStyle = '<head><style>button { padding: 0; }</style></head>\n<x-a>\n  <template shadowrootmode="open"></template>\n</x-a>\n';
+    expect(ownStyleCss(headOf(withStyle), withStyle)).toBe('button { padding: 0; }');
+    const noStyle = '<head><title>t</title></head>\n<x-a>\n  <template shadowrootmode="open"></template>\n</x-a>\n';
+    expect(ownStyleCss(headOf(noStyle), noStyle)).toBe('');
+    expect(ownStyleCss(undefined, '')).toBe('');
   });
 });
