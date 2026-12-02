@@ -51,7 +51,7 @@
     <tr><td><a href="/docs/cli/generate/layout"><code>layout</code></a> <code>l</code></td><td>Un layout y su test unitario.</td></tr>
     <tr><td><a href="/docs/cli/generate/app"><code>app</code></a> <code>a</code></td><td>Otra app en el workspace.</td></tr>
     <tr><td><a href="/docs/cli/generate/lib"><code>lib</code></a></td><td>Una librería de componentes en el workspace.</td></tr>
-    <tr><td><a href="/docs/cli/generate/guide"><code>guide</code></a></td><td>La guía de estilos: tokens, una fuente, un favicon y una hoja por elemento.</td></tr>
+    <tr><td><a href="/docs/cli/generate/guide"><code>guide</code></a></td><td>Una copia de la guía de estilos entera, para cambiarla. Es <code>fudic guide eject --all</code>.</td></tr>
     <tr><td><a href="/docs/cli/generate/service"><code>service</code></a></td><td>Un servicio que se pide con <code>inject()</code>.</td></tr>
     <tr><td><a href="/docs/cli/generate/form"><code>form</code></a></td><td>Un formulario y su test unitario.</td></tr>
     <tr><td><a href="/docs/cli/generate/pipe"><code>pipe</code></a></td><td>Un pipe: su contrato, su implementación y su test unitario.</td></tr>

@@ -6,11 +6,11 @@
 
 <head>
   <title>La guía de estilos · Fudic</title>
-  <meta name="description" content="La guía de estilos de Fudic: el aspecto de partida de una app, en CSS estándar. Una hoja por elemento, reglas en :where() y colores con light-dark().">
+  <meta name="description" content="La guía de estilos de Fudic es el paquete &#64;fudic/guide: una hoja de CSS estándar por elemento, que se puede hacer propia pieza a pieza con fudic guide eject.">
   <link rel="canonical" href="https://fudic.dev/docs/styles/guide">
   <meta property="og:type" content="article">
   <meta property="og:title" content="La guía de estilos · Fudic">
-  <meta property="og:description" content="Una hoja por elemento, reglas en :where() y colores con light-dark().">
+  <meta property="og:description" content="Una hoja por elemento, reglas en :where(), y cada pieza se puede hacer propia sin perder las demás.">
   <meta property="og:url" content="https://fudic.dev/docs/styles/guide">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -23,10 +23,16 @@
   <ui-toc>
     <details class="toggle"><summary>En esta página</summary></details>
       <ul>
+        <li><a href="#package">Un paquete del que dependes</a></li>
         <li><a href="#pieces">Una hoja por elemento</a></li>
         <li><a href="#where">Siempre pierde</a></li>
         <li><a href="#tokens">Modo oscuro</a></li>
+        <li><a href="#list">Las piezas de tu proyecto</a></li>
+        <li><a href="#eject">Hacer tuya una pieza</a></li>
+        <li><a href="#who-wins">Quién gana</a></li>
+        <li><a href="#editor">Desde el editor</a></li>
         <li><a href="#sheet">Lo que traerá @@sheet</a></li>
+        <li><a href="#details">Detalles</a></li>
         <li><a href="#mdn">El estándar, en MDN</a></li>
       </ul>
   </ui-toc>
@@ -34,28 +40,22 @@
 
 <h1>La guía de estilos</h1>
 
-<p>La guía de estilos es el aspecto de partida de una app: colores, espacios, una fuente, un favicon y el estilo de cada elemento HTML (encabezados, enlaces, botones, tablas, formularios…). <code>fudic new</code> la crea con el proyecto.</p>
+<p>La guía de estilos es el aspecto de partida de una app: colores, espacios y el estilo de cada elemento HTML. Viene en el paquete <code>@@fudic/guide</code>, y cualquier pieza de la guía se puede copiar al proyecto para cambiarla sin perder las demás.</p>
 
-<p>Es una librería del workspace, y una app la usa con solo depender de ella. El <code>fudic.json</code> de la guía dice cuál es su hoja de entrada y su favicon:</p>
+<h2 id="package">Un paquete del que dependes</h2>
 
-<ui-code>
-<pre><code>{
-  "kind": "lib",
-  "globalStyles": { "base": "base.css" },
-  "guide": { "sheet": "guide.css", "icon": "logo.svg" }
-}</code></pre>
-</ui-code>
+<p><code>fudic new</code> añade <code>@@fudic/guide</code> a las dependencias de la app. Con esa dependencia basta: toda página recibe la guía sin escribir ningún <code>&lt;link&gt;</code>, podada a lo que la página usa.</p>
 
-<p>Toda página de la app recibe <code>guide.css</code> sin escribir ningún <code>&lt;link&gt;</code>.</p>
+<p>La guía no trae fuente ni favicon. Esos dos ficheros son la marca del proyecto, viven en tu proyecto y los enlaza el layout. Se explica en <a href="/docs/styles/brand">La marca</a>.</p>
 
 <h2 id="pieces">Una hoja por elemento</h2>
 
-<p>La guía es un fichero por elemento (<code>h1.css</code>, <code>button.css</code>, <code>table.css</code>…), y <code>guide.css</code> los importa todos. El motivo es el shadow DOM:</p>
+<p>La guía es un fichero por elemento (<code>h1.css</code>, <code>button.css</code>, <code>table.css</code>…), y <code>guide.css</code> los importa todos. Cada uno de esos ficheros es una <strong>pieza</strong>. El motivo de partirla así es el shadow DOM:</p>
 
 <ul>
   <li>La página recibe la guía entera, pero esa hoja no entra en los componentes.</li>
   <li>Dar la guía entera a cada componente sería enviar las reglas de las tablas para pintar un botón.</li>
-  <li>Así que cada componente adopta solo las hojas de los elementos que pinta. Cada hoja se llama como su fichero: <code>button.css</code> es <code>button</code>.</li>
+  <li>Así que cada componente adopta solo las piezas de los elementos que pinta. Cada pieza se llama como su fichero: <code>button.css</code> es <code>button</code>.</li>
 </ul>
 
 <p>Las notas de esta web solo tienen párrafos, y adoptan solo <code>p</code>:</p>
@@ -68,59 +68,160 @@
 &lt;/ui-note&gt;</code></pre>
 </ui-code>
 
-<p>No tienes que llevar la lista a mano. El editor añade la hoja al escribir el elemento, y avisa si falta una (<a href="/docs/reference/diagnostics/FUD1440"><code>FUD1440</code></a>) o si sobra (<a href="/docs/reference/diagnostics/FUD1441"><code>FUD1441</code></a>). Las que sobran nunca las quita: puede que un script cree ese elemento más tarde.</p>
+<p>No tienes que llevar la lista a mano. El editor añade la pieza al escribir el elemento, y avisa si falta una (<a href="/docs/reference/diagnostics/FUD1440"><code>FUD1440</code></a>) o si sobra (<a href="/docs/reference/diagnostics/FUD1441"><code>FUD1441</code></a>). Las que sobran nunca las quita: puede que un script cree ese elemento más tarde.</p>
 
 <h2 id="where">Siempre pierde</h2>
 
 <p>La guía da valores por defecto, y un valor por defecto debe perder ante cualquier regla tuya. Por eso todas sus reglas van dentro de <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:where" target="_blank" rel="noopener"><code>:where()</code></a>, que tiene especificidad cero:</p>
 
 <ui-code>
-<pre><code>:where(button) {
+<pre><code>:where(button) &#123;
   background: var(--guide-accent);
-}</code></pre>
+&#125;</code></pre>
 </ui-code>
 
-<p>Un simple <code>button { … }</code> en tu componente le gana, sin <code>!important</code> y sin importar el orden de las hojas.</p>
+<p>Un simple <code>button &#123; … &#125;</code> en tu componente le gana, sin <code>!important</code> y sin importar el orden de las hojas.</p>
 
 <h2 id="tokens">Modo oscuro</h2>
 
-<p>Los colores de la guía son tokens escritos con <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark" target="_blank" rel="noopener"><code>light-dark()</code></a>: un valor para el modo claro y otro para el oscuro.</p>
+<p>Los colores de la guía son tokens, custom properties de <code>tokens.css</code> escritas con <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark" target="_blank" rel="noopener"><code>light-dark()</code></a>: un valor para el modo claro y otro para el oscuro.</p>
 
-<ui-code>
-<pre><code>:root {
+<ui-code .path="tokens.css">
+<pre><code>:root &#123;
   color-scheme: light dark;
   --guide-ink: light-dark(#141413, #eeece4);
   --guide-accent: light-dark(#a9472a, #e99a7e);
-}</code></pre>
+&#125;</code></pre>
 </ui-code>
 
 <ul>
   <li>El modo lo elige el sistema. Para fijarlo en una zona, basta con <code>color-scheme</code>.</li>
   <li>Los colores de texto cumplen el contraste de <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">WCAG 2.2 AA</a> en los dos modos.</li>
-  <li>Para cambiar el aspecto de la app, cambias los tokens, no las hojas.</li>
+  <li>Para cambiar el aspecto de la app, cambias los tokens, no las piezas.</li>
 </ul>
 
-<p>La fuente está en el mismo <code>tokens.css</code>, con <code>@@font-face</code>. Es de código abierto y se sirve desde tu propio origen, sin pedir nada a terceros.</p>
+<h2 id="list">Las piezas de tu proyecto</h2>
+
+<p><code>fudic guide list</code> enseña cada fichero de la guía que recibe el proyecto, qué pinta y de dónde sale:</p>
+
+<ui-code>
+<pre><code>fudic guide list
+piece       paints                                           from
+tokens      :root                                            @@fudic/guide
+document    html, body                                       @@fudic/guide
+base        *, *::before, *::after                           @@fudic/guide
+h1          h1                                               @@fudic/guide
+…
+input       input                                            @@fudic/guide
+select      select, optgroup, option                         @@fudic/guide
+…
+guide       42 pieces                                        @@fudic/guide</code></pre>
+</ui-code>
+
+<p>Además de las piezas, la lista tiene cuatro ficheros que no pinta ningún elemento concreto: <code>tokens</code>, <code>document</code> (el <code>html</code> y el <code>body</code>), <code>base</code> (el <code>box-sizing</code>, que adoptan todos los componentes) y <code>guide</code>, la hoja que importa a las demás.</p>
+
+<h2 id="eject">Hacer tuya una pieza</h2>
+
+<p><code>fudic guide eject</code> copia al proyecto las piezas que nombras:</p>
+
+<ui-code>
+<pre><code>fudic guide eject input tokens
+Extracted input, tokens into src/guide
+
+  each file replaces the guide's of the same name, in the page and in every component
+  the pieces you did not extract keep coming from the guide
+  fudic.json: "guide": &#123; "pieces": "src/guide" &#125;</code></pre>
+</ui-code>
+
+<p>Desde ese momento, <code>src/guide/input.css</code> sustituye entero al <code>input.css</code> de <code>@@fudic/guide</code>, en la página y en cada componente que adopta <code>input</code>. Las piezas que no copiaste siguen llegando del paquete, y se actualizan con él. En la lista, <code>from</code> dice ya <code>src/guide/input.css</code>.</p>
+
+<p>La carpeta la declara el campo <code>guide.pieces</code> de <code>fudic.json</code>, que el comando añade la primera vez:</p>
+
+<ui-code .path="fudic.json">
+<pre><code>&#123;
+  "guide": &#123; "pieces": "src/guide" &#125;
+&#125;</code></pre>
+</ui-code>
+
+<p>Sin nombres, en una terminal, <code>fudic guide eject</code> enseña la lista numerada, con las piezas que ya copiaste marcadas, y eliges por número o por nombre:</p>
+
+<ui-code>
+<pre><code>fudic guide eject
+     piece       paints                                           from
+  1  tokens      :root                                            src/guide/tokens.css   (extracted)
+  2  document    html, body                                       @@fudic/guide
+…
+ 33  input       input                                            src/guide/input.css   (extracted)
+ 34  select      select, optgroup, option                         @@fudic/guide
+…
+Pieces to extract (numbers or names, separated by spaces; empty to cancel): button 34</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>--all</code></strong> copia todos los ficheros de la guía. <code>fudic g guide</code> hace lo mismo. El proyecto sigue dependiendo de <code>@@fudic/guide</code>, y la página se ve igual que antes de copiar.</li>
+  <li><strong><code>guide</code></strong> copia <code>guide.css</code>, que es la lista de piezas. Quitar un <code>@@import</code> quita la pieza; añadir <code>@@import "./tag.css"</code> crea una pieza <code>tag</code> nueva, en la misma carpeta, que un componente puede adoptar.</li>
+  <li><strong>Los iconos viajan con su pieza.</strong> <code>select.css</code> dibuja su flecha con <code>url(./icons/arrow.svg)</code>, y <code>eject select</code> copia también <code>icons/arrow.svg</code>.</li>
+</ul>
+
+<p>Todas las opciones están en <a href="/docs/cli/guide"><code>fudic guide</code></a>.</p>
+
+<h2 id="who-wins">Quién gana</h2>
+
+<p>Una página recibe siempre una sola guía: la de <code>@@fudic/guide</code>, con las piezas copiadas encima. Si dos paquetes copian la misma pieza, gana el que depende del otro: la app gana a la librería, y la librería gana a <code>@@fudic/guide</code>.</p>
+
+<p>En un workspace, la marca es la librería <code>libs/brand</code>, de la que dependen todas las apps y librerías. Por eso <code>fudic guide eject</code> copia ahí por defecto, y la pieza cambia en todo el workspace:</p>
+
+<ui-code>
+<pre><code>fudic guide eject input
+Extracted input into libs/brand/src/guide
+…</code></pre>
+</ui-code>
+
+<p>Con <code>--project web</code>, la pieza se copia solo a esa app, y gana a la de <code>libs/brand</code>.</p>
+
+<p>Un componente de una librería que adopta <code>input</code> recibe, en una página de la app, el <code>input</code> que ganó en esa app, igual que el resto de la página.</p>
+
+<h2 id="editor">Desde el editor</h2>
+
+<p>La extensión de VS Code ofrece lo mismo como acciones de código (la bombilla, o Ctrl+.):</p>
+
+<ul>
+  <li><strong>En una pieza de la guía</strong>, la que abre «Ir a la definición» desde un componente: <em>Extract input.css into src/guide/ of this project</em>. Hace lo mismo que <code>fudic guide eject input</code> y abre la copia.</li>
+  <li><strong>En una página o un layout</strong>, sobre un elemento que pinta una pieza, como un <code>&lt;input&gt;</code>: <em>Copy the guide's styles for &lt;input&gt; into this page</em>. Copia las reglas de la pieza al <code>&lt;style&gt;</code> de la página, y lo crea si no existe. La guía sigue llegando, y esa página la pisa.</li>
+  <li><strong>En un componente</strong>, sobre un nombre de <code>shadowrootadoptedstylesheets</code>: <em>Copy the guide's input into this component and stop adopting it</em>. Quita <code>input</code> del atributo y copia sus reglas al <code>&lt;style&gt;</code> del componente, delante de las suyas.</li>
+</ul>
+
+<p>Las dos últimas acciones no sustituyen la pieza: suman reglas en un solo sitio. Para cambiarla en todo el proyecto, se copia el fichero con la primera.</p>
 
 <h2 id="sheet">Lo que traerá <code>@@sheet</code></h2>
 
 <p>La guía es un fichero por elemento porque hoy el estándar no permite nombrar varias hojas dentro de un fichero. La propuesta <a href="https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/AtSheet/explainer.md" target="_blank" rel="noopener"><code>@@sheet</code></a> lo permitiría:</p>
 
 <ui-code>
-<pre><code>@@sheet button { :where(button) { … } }
-@@sheet input  { :where(input) { … } }</code></pre>
+<pre><code>@@sheet button &#123; :where(button) &#123; … &#125; &#125;
+@@sheet input  &#123; :where(input) &#123; … &#125; &#125;</code></pre>
 </ui-code>
 
 <ui-note>
   <p><code>@@sheet</code> aún no es estándar: el CSS Working Group acordó incorporarla en 2025 (<a href="https://github.com/w3c/csswg-drafts/issues/11509" target="_blank" rel="noopener">w3c/csswg-drafts#11509</a>), pero ningún navegador la implementa. Cuando llegue, la guía podrá ser un solo fichero.</p>
 </ui-note>
 
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li>Una pieza copiada no se actualiza con <code>@@fudic/guide</code>: es tuya.</li>
+  <li>Un fichero de la carpeta de piezas que no sustituye a ninguno de la guía, ni lo importa un <code>guide.css</code> copiado, no llega a ninguna página (<a href="/docs/reference/diagnostics/FUD1590"><code>FUD1590</code></a>).</li>
+  <li>Dos librerías que copian la misma pieza, sin que una dependa de la otra, no tienen ganadora (<a href="/docs/reference/diagnostics/FUD1592"><code>FUD1592</code></a>). Cópiala en la app que depende de las dos.</li>
+  <li>Una pieza que ya está en la carpeta no se sobrescribe sin <code>--force</code> (<a href="/docs/reference/diagnostics/FUD0443"><code>FUD0443</code></a>).</li>
+  <li>Una librería con su propia guía completa declara <code>guide.sheet</code> en vez de <code>guide.pieces</code>. <code>fudic add</code> la instala y quita <code>@@fudic/guide</code>, porque dos guías completas en la misma app chocan (<a href="/docs/reference/diagnostics/FUD0741"><code>FUD0741</code></a>).</li>
+</ul>
+
 <h2 id="mdn">El estándar, en MDN</h2>
 
 <ul>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity" target="_blank" rel="noopener">La especificidad</a>: por qué la guía siempre pierde.</li>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme" target="_blank" rel="noopener"><code>color-scheme</code></a>: el modo claro y el oscuro.</li>
-  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@font-face" target="_blank" rel="noopener"><code>@@font-face</code></a>: la fuente autoalojada.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@import" target="_blank" rel="noopener"><code>@@import</code></a>: cómo <code>guide.css</code> reúne sus piezas.</li>
 </ul>
 
-@render pager(prev: "/docs/styles/shared", prevTitle: "Hojas compartidas", next: "/docs/styles/delivery", nextTitle: "Cómo llega el CSS")
+@render pager(prev: "/docs/styles/shared", prevTitle: "Hojas compartidas", next: "/docs/styles/brand", nextTitle: "La marca")

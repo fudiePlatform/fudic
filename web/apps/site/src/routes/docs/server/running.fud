@@ -68,7 +68,7 @@ const response = await server.fetch(request);</code></pre>
   <li><code>diskSpool()</code>: guarda en disco los ficheros que se suben, en vez de en memoria.</li>
 </ul>
 
-<p>El orden de <code>nodeApp</code> es el único que funciona: con la página de error antes que los ficheros, una pestaña abierta en <code>/logo.svg</code> pide HTML y recibe la página de error. Si montas las piezas a mano (<a href="/docs/reference/server#node">Referencia</a>), respeta ese orden.</p>
+<p>El orden de <code>nodeApp</code> es el único que funciona: con la página de error antes que los ficheros, una pestaña abierta en <code>/robots.txt</code> pide HTML y recibe la página de error. Si montas las piezas a mano (<a href="/docs/reference/server#node">Referencia</a>), respeta ese orden.</p>
 
 <p>El puerto y el secreto de <code>csrf</code> vienen del entorno. El secreto solo hace falta con <code>token true</code>, y suele ir en <code>FUDIC_SECRET</code>.</p>
 

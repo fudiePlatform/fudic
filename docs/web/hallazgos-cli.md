@@ -128,6 +128,9 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Y otra vez** con las dos páginas de Conectarlo de la sección MCP (`connect`, `connect/chat`), el
   2026-11-24: revienta con `--layout @web/ui/layouts/docs.fud`; con la ruta relativa, el `href`
   frágil y los títulos «Connect» y «Chat», corregidos a mano.
+- **Y otra vez** el 2026-12-02 con `fudic g page docs/styles/brand` y `fudic g page docs/cli/guide`
+  en `web/apps/site`, sin `--layout`: el mismo `ENOENT`. Se generaron en una app de prueba fuera
+  del monorepo y se trajo el `.test.ts`; el `.fud` se escribió con el esqueleto de la web.
 - **Y otra vez** con la app de Tutoriales, el 2026-11-25: dentro del monorepo,
   `fudic g app tutorials --uses ui --layout @web/ui/layouts/docs.fud --no-sw` termina con el mismo
   `ENOENT` sobre `examples\vista-errores\package.json`, incluso con `--dry-run`. Mismo rodeo que
@@ -313,6 +316,8 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué pasó.** `fudic g page about --force --dry-run` con la página recién generada lista
   `modify src/routes/about.fud` y `modify src/routes/about.test.ts`, cada uno con una cabecera de
   diff (`@@ line 9 @@`) y ninguna línea debajo.
+- **Vuelto a comprobar** el 2026-12-02 con `fudic guide eject input --force --dry-run` sobre una
+  pieza ya copiada e idéntica: `modify src/guide/input.css` con `@@ line 47 @@` y nada debajo.
 - **Qué debería hacer.** No listar como cambio un fichero que queda igual.
 
 ## 18. `fudic accept --dry-run` dice `(in )`
@@ -575,3 +580,18 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué debería hacer.** Un par en `diagnostics/fixtures` por cada código nuevo, los pares de
   `FUD0096`, `FUD0097`, `FUD0991` y `FUD0161` al día con los avisos de ahora, y la instantánea
   regenerada después de mirar el diff.
+
+## 36. La ayuda de `fudic guide` y de `g guide` no está al día
+
+- **Qué pasó.** Escribiendo la página de `fudic guide` (2026-12-02):
+  - `fudic --help` lista `generate guide [name]  a copy of @fudic/guide, the style guide, to make your own`,
+    pero `fudic g guide brand` responde que el comando no admite nombre, y ya no es una copia del
+    paquete: es `fudic guide eject --all`.
+  - `fudic guide --help` no lista `--force`, aunque `eject` lo acepta y el error de colisión
+    (`FUD0443`) lo pide.
+  - `FUD1444.md` dice que `fudic g guide` escribe una guía en una app suelta; hoy salta cuando el
+    proyecto declara `guide.sheet`.
+- **Cómo se resolvió en la web.** Las páginas cuentan lo que hace el código: `g guide` sin nombre y
+  `--force` en la tabla de opciones de `fudic guide`.
+- **Qué debería hacer.** `generate guide` sin `[name]` y con «every file of the guide, to change»;
+  `--force` en la ayuda de `guide`; el texto de `FUD1444` al día.

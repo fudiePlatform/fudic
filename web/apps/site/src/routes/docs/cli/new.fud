@@ -5,11 +5,11 @@
 
 <head>
   <title>fudic new · Fudic</title>
-  <meta name="description" content="fudic new crea una app o un workspace: su guía de estilos, sus dependencias y el primer commit. Todas sus opciones.">
+  <meta name="description" content="fudic new crea una app o un workspace: su marca, sus dependencias y el primer commit. Todas sus opciones.">
   <link rel="canonical" href="https://fudic.dev/docs/cli/new">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic new · Fudic">
-  <meta property="og:description" content="fudic new crea una app o un workspace: su guía de estilos, sus dependencias y el primer commit. Todas sus opciones.">
+  <meta property="og:description" content="fudic new crea una app o un workspace: su marca, sus dependencias y el primer commit. Todas sus opciones.">
   <meta property="og:url" content="https://fudic.dev/docs/cli/new">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -33,7 +33,7 @@
 
 <h1><code>fudic new</code></h1>
 
-<p>Crea una app en una carpeta nueva, con su guía de estilos en <code>src/guide/</code>, instala sus dependencias y hace el primer commit. Con <code>--workspace</code> crea un workspace en lugar de una app. Es un solo repo con <code>apps/</code> y <code>libs/</code>, con la guía en <code>libs/guide</code> y con las apps y librerías que nombres.</p>
+<p>Crea una app en una carpeta nueva, con su marca en <code>src/brand/</code>, instala sus dependencias y hace el primer commit. La app depende de <code>@@fudic/guide</code>, la guía de estilos. Con <code>--workspace</code> crea un workspace en lugar de una app: un solo repo con <code>apps/</code> y <code>libs/</code>, con la marca en la librería <code>libs/brand</code> y con las apps y librerías que nombres.</p>
 
 <ui-code>
 <pre><code>fudic new &lt;name&gt;</code></pre>
@@ -57,7 +57,7 @@
     <tr><th scope="col">Opción</th><th scope="col">Qué hace</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>--workspace</code></td><td>Crea un workspace en vez de una app: <code>apps/</code>, <code>libs/</code> y la guía de estilos en <code>libs/guide</code>.</td></tr>
+    <tr><td><code>--workspace</code></td><td>Crea un workspace en vez de una app: <code>apps/</code>, <code>libs/</code> y la marca en <code>libs/brand</code>, de la que dependen todas las apps y librerías.</td></tr>
     <tr><td><code>--app &lt;name&gt;</code></td><td>Con <code>--workspace</code>, la primera app del workspace, que se sirve en <code>/</code>.</td></tr>
     <tr><td><code>--lib &lt;name&gt;</code></td><td>Con <code>--workspace</code>, una librería en <code>libs/</code>. Se repite para crear varias.</td></tr>
     <tr><td><code>--uses &lt;lib&gt;</code></td><td>Con <code>--app</code>, crea también esa librería y hace que la app la use. Se repite.</td></tr>
@@ -95,7 +95,6 @@ dry run — nothing written
   create  shop/vite.config.ts
   …
   create  shop/fudic.json
-  create  shop/src/guide/a.css
   …
   create  shop/sw.json
   create  shop/page.headers
@@ -106,13 +105,17 @@ dry run — nothing written
   create  shop/src/routes/index.fud
   create  shop/src/routes/index.test.ts
   …
+  create  shop/src/brand/favicon.svg
+  create  shop/src/brand/fonts.css
+  create  shop/src/brand/fonts/OFL-InterTight.txt
+  create  shop/src/brand/fonts/inter-tight-wght-400-600.woff2 (22.2 KB)
   run     pnpm install (in shop)
   run     git init -b main (in shop)
   run     git add -A (in shop)
   run     git commit -m chore: create app shop (in shop)</code></pre>
 </ui-code>
 
-<p>Lo que hay en cada fichero está en <a href="/docs/configuration/generated">Lo que genera Fudic</a>.</p>
+<p>El layout enlaza la marca y pone el CSS de la página dentro del HTML con <code>fudic:css?inline</code>. Lo explican <a href="/docs/styles/brand">La marca</a> y <a href="/docs/styles/delivery#one-sheet">Una hoja por página</a>. Lo que hay en el resto de ficheros está en <a href="/docs/configuration/generated">Lo que genera Fudic</a>.</p>
 
 <h2 id="guide">En la guía</h2>
 

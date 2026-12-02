@@ -48,15 +48,13 @@
 <ul>
   <li><strong><code>globalStyles</code></strong>: las hojas que adoptan todos los componentes del proyecto, en el orden escrito y delante de las suyas. Cada una lleva un nombre y una ruta desde la raíz del proyecto. Pon aquí muy poco, porque llega a todos (<a href="/docs/styles/shared#styles">Hojas para los componentes</a>).</li>
   <li><strong><code>styles</code></strong>: las hojas que un componente puede adoptar si las nombra en el <code>shadowrootadoptedstylesheets</code> de su <code>&lt;template&gt;</code>. Se aplican después de las globales y antes del CSS del propio componente.</li>
-  <li><strong><code>css</code></strong>: cómo llega el CSS de los componentes. <code>"inline"</code>, por defecto, lo escribe dentro del HTML, una vez por página; <code>"link"</code> lo entrega como ficheros, con un <code>&lt;link rel="stylesheet"&gt;</code> (<a href="/docs/styles/delivery#inline-or-link">Dentro del HTML o como fichero</a>).</li>
-  <li><strong><code>guide</code></strong>: solo en la librería que es la guía de estilos. <code>sheet</code> es la hoja de entrada, que reciben todas las páginas de la app que usa esa librería. <code>icon</code> es el favicon de esas páginas, y es opcional (<a href="/docs/styles/guide">La guía de estilos</a>).</li>
+  <li><strong><code>css</code></strong>: cómo llega el CSS de los componentes. <code>"inline"</code>, por defecto, lo escribe dentro del HTML, una vez por página; <code>"link"</code> lo entrega como ficheros, con un <code>&lt;link rel="stylesheet"&gt;</code> (<a href="/docs/styles/delivery#inline-or-link">El CSS de los componentes</a>).</li>
+  <li><strong><code>guide</code></strong>: la guía de estilos, con uno de dos campos. <code>pieces</code> es la carpeta de las piezas que el proyecto copió de la guía con <code>fudic guide eject</code>: cada fichero sustituye al de la guía con el mismo nombre. <code>sheet</code> va solo en una librería que es una guía completa, y es la hoja de entrada que reciben todas las páginas de la app que la usa. Los dos campos a la vez son un error (<a href="/docs/styles/guide#eject">Hacer tuya una pieza</a>).</li>
 </ul>
 
 <ui-code>
 <pre><code>&#123;
-  "kind": "lib",
-  "globalStyles": &#123; "base": "base.css" &#125;,
-  "guide": &#123; "sheet": "guide.css", "icon": "logo.svg" &#125;
+  "guide": &#123; "pieces": "src/guide" &#125;
 &#125;</code></pre>
 </ui-code>
 
