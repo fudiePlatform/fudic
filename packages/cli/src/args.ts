@@ -81,6 +81,8 @@ export type ParsedCommand =
   | { readonly kind: 'guide-eject'; readonly names: readonly string[]; readonly opts: GuideEjectOptions; readonly flags: GlobalFlags }
   /** `topic: null` is the general help. */
   | { readonly kind: 'help'; readonly topic: Topic | null }
+  /** `fudic --version` / `fudic -v`: the version alone. */
+  | { readonly kind: 'version' }
   | ({ readonly kind: 'error' } & UsageError);
 
 export type GenerateType = 'component' | 'page' | 'layout' | 'app' | 'lib' | 'guide' | 'service' | 'form' | 'pipe' | 'style' | 'snippet' | 'spec' | 'flow' | 'term' | 'api' | 'showcase' | 'error-page';
@@ -244,6 +246,8 @@ export function parseArgs(argv: readonly string[]): ParsedCommand {
   if (tokens.missing !== undefined) {
     return fail({ problem: 'flag-needs-value', name: tokens.missing }, topic, `write it as --${tokens.missing} <value>`);
   }
+  // Like any CLI: the version alone, not the help it heads (CLI-15).
+  if (tokens.positionals.length === 0 && !bool(tokens, 'help') && (bool(tokens, 'version') || bool(tokens, 'v'))) return { kind: 'version' };
   if (bool(tokens, 'help') || tokens.positionals.length === 0) return { kind: 'help', topic };
 
   const flags: GlobalFlags = { dryRun: bool(tokens, 'dry-run'), json: bool(tokens, 'json') };

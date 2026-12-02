@@ -94,6 +94,15 @@ describe('run()', () => {
     expect(fs.at('src/components/app-card.fud')).not.toContain('app-icon');
   });
 
+  it('--force --dry-run over files that would stay the same lists no change (CLI-17)', async () => {
+    const fs = projectFs({ 'src/layouts/_layout.fud': LAYOUT }, CWD);
+    expect(await run(['g', 'page', 'about', '--cwd', CWD], deps(fs))).toBe(0);
+    const d = deps(fs);
+    expect(await run(['g', 'page', 'about', '--cwd', CWD, '--force', '--dry-run'], d)).toBe(0);
+    expect(d.capture.stdout()).not.toContain('modify');
+    expect(d.capture.stdout()).not.toContain('@@');
+  });
+
   it('--json puts JSON and only JSON on stdout (§6.12)', async () => {
     const fs = projectFs({}, CWD);
     const d = deps(fs);

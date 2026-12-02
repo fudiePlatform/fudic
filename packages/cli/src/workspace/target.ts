@@ -55,7 +55,7 @@ function byName(project: string, cwd: string, io: ReadIo): TargetResolution {
       errors: [FUD0782({ project, names })],
     };
   }
-  return { target: { dir: relativeTo(cwd, found.path), path: found.path, config: found.config }, errors: [] };
+  return { target: { dir: relativeTo(cwd, found.path) || '.', path: found.path, config: found.config }, errors: [] };
 }
 
 /** The nearest `fudic.json` at or above `cwd`, which is what makes `cd apps/x` enough. */
@@ -74,7 +74,7 @@ function byWalkingUp(cwd: string, io: ReadIo): TargetResolution {
     // under a name its author did not choose. Saying which file, and why, beats both.
     return { errors: diagnostics };
   }
-  return { target: { dir: relativeTo(cwd, dir), path: dir, config }, errors: [] };
+  return { target: { dir: relativeTo(cwd, dir) || '.', path: dir, config }, errors: [] };
 }
 
 /**

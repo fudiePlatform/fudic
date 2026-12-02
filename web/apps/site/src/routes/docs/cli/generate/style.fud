@@ -33,7 +33,7 @@
 
 <h1><code>fudic generate style</code></h1>
 
-<p>Crea la hoja <code>&lt;name&gt;.css</code> en el proyecto y la añade a <code>globalStyles</code> de <code>fudic.json</code>: todos los componentes del proyecto la adoptan, después de las hojas de sus librerías.</p>
+<p>Crea la hoja <code>&lt;name&gt;.css</code> en <code>src/styles/</code>, junto al resto del CSS del proyecto, y la añade a <code>globalStyles</code> de <code>fudic.json</code>: todos los componentes del proyecto la adoptan, después de las hojas de sus librerías.</p>
 
 <ui-code>
 <pre><code>fudic generate style &lt;name&gt;</code></pre>
@@ -46,7 +46,7 @@
     <tr><th scope="col">Argumento</th><th scope="col">Qué es</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>&lt;name&gt;</code></td><td>Letras, dígitos y <code>_</code>, sin guion: <code>theme</code> es <code>theme.css</code>.</td></tr>
+    <tr><td><code>&lt;name&gt;</code></td><td>Letras, dígitos y <code>_</code>, sin guion: <code>theme</code> es <code>src/styles/theme.css</code>.</td></tr>
   </tbody>
 </table>
 
@@ -77,14 +77,14 @@ fudic g style ui --project ui</code></pre>
 <ui-code>
 <pre><code>fudic g style theme --dry-run
 dry run — nothing written
-  create  theme.css
+  create  src/styles/theme.css
   modify  fudic.json
 --- fudic.json
 +++ fudic.json
 …
 +  "baseline": "widely",
 +  "globalStyles": &#123;
-+    "theme": "theme.css"
++    "theme": "src/styles/theme.css"
 +  &#125;
 +&#125;</code></pre>
 </ui-code>

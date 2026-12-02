@@ -55,7 +55,7 @@ export function planErrorPage(opts: ErrorPageOptions, io: ReadIo = nodeReadIo())
     changes: [written.change!],
     report: [
       '',
-      `Created ${file} in ${target.dir}`,
+      `Created ${file} in ${projectName(target)}`,
       `  layout     ${layoutHref}`,
       ...(library ? [`  every app that depends on ${packageName(target.path, projectName(target), io)} and has no _error.fud of its own paints with it`] : replaces(before)),
     ],

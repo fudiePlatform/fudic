@@ -274,6 +274,16 @@ describe('criterion 4: what has no server of its own', () => {
     expect(fs.paths()).toEqual(before);
   });
 
+  it('a piece that does not exist is FUD1240 with the command that creates it (CLI-16)', async () => {
+    const fs = project();
+    const page = await cli(fs, 'g', 'api', 'src/routes/blog/news.fud', '--cwd', CWD);
+    expect(page.out).toContain('src/routes/blog/news.fud does not exist: create it first with fudic g page blog/news');
+    const component = await cli(fs, 'g', 'api', 'src/components/acme-card', '--cwd', CWD);
+    expect(component.out).toContain('create it first with fudic g component acme-card');
+    const other = await cli(fs, 'g', 'api', 'src/layouts/nope.fud', '--cwd', CWD);
+    expect(other.out).toContain('src/layouts/nope.fud is not a route or a component');
+  });
+
   it('a folder without its .fud, or a .fud that does not exist, is FUD1240', async () => {
     const fs = project();
     fs.write(`${CWD}/src/components/acme-empty/notes.md`, 'nothing here\n');

@@ -149,7 +149,8 @@ describe('fudic accept (criterion 13)', () => {
     const { code, out, runner } = await cli(['accept', PIECE, 'Client accepted it', '--dry-run'], fs);
     expect(code).toBe(0);
     expect(out).toContain('dry run');
-    expect(out).toContain('git tag accepted/acme-button/2026-10-22');
+    // From the project's root, its folder is `.`, never an empty one (CLI-18).
+    expect(out).toContain('git tag accepted/acme-button/2026-10-22 (in .)');
     expect(fs.paths()).not.toContain(`${BUTTON}.fudlog`);
     expect(runner.commands).toEqual([]);
   });

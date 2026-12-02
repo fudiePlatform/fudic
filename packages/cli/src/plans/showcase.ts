@@ -19,6 +19,7 @@ import { absolute, dirname, hrefBetween, joinPosix, relativeTo, toPosix } from '
 import { servedApps } from '../workspace/bases.js';
 import { findProjects, workspaceRoot, type Project } from '../workspace/discover.js';
 import { resolveTarget, routeRefusal } from '../workspace/target.js';
+import { projectName } from '../workspace/modules.js';
 import { FUD0455 } from '@fudic/diagnostics';
 import { prefixOf } from '../tag.js';
 import { EMPTY_PLAN, type CliError, type FileChange, type Plan, type ShowcaseOptions } from '../types.js';
@@ -134,7 +135,7 @@ export async function planShowcase(
     // A library has no routes to show its components in: its showcase is an app that uses it.
     const refusal = routeRefusal(resolved.target);
     if (refusal !== null) return refuse([refusal]);
-    source = { name: resolved.target.dir, path: resolved.target.path, config: resolved.target.config };
+    source = { name: projectName(resolved.target), path: resolved.target.path, config: resolved.target.config };
     app = { path: resolved.target.path, plan: EMPTY_PLAN };
     pages = joinPosix(ROUTES_DIR, HOSTS);
     const root = resolved.target.path;

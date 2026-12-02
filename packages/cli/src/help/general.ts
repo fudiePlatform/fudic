@@ -23,6 +23,7 @@ Add to a project
   generate guide                  every file of the style guide, to change (guide eject --all)
   generate service <name>         a service you can inject
   generate form <name>            a form and its unit test
+  generate pipe <name>            a pipe: its contract, its implementation and its unit test
   generate style <name>           a global stylesheet of the project
   generate snippet <file> <name>  a snippet in a file of snippets, and its unit test
   generate spec <component|route> the .fudspec criteria of a component or a page and their fixture
@@ -40,7 +41,7 @@ Run
   spec                            run the .fudspec criteria in a browser
 
 Maintain
-  fmt [path…]                     format .fud and .fudspec files
+  fmt [path…]                     format .fud, .fudspec and .fudapi files
   translate                       extract the texts to translate into src/locales/
 
 Style guide
@@ -64,5 +65,5 @@ Examples
   fudic g lib ui
   fudic g component button --project ui
 
-"fudic <command> --help" shows its options. g = generate.
+"fudic <command> --help" shows its options. g = generate. fudic --version prints the version.
 `;

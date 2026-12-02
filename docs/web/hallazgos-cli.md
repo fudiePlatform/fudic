@@ -283,6 +283,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Vuelto a comprobar (Herramientas), el 2026-11-23.** Sigue sin `generate pipe`. Además, la línea
   de `fmt` dice «format .fud and .fudspec files», y `fudic fmt` formatea también los `.fudapi`
   (su propia ayuda sí lo dice).
+- **Resuelto el 2026-12-02.** La ayuda general lista `generate pipe`, y `fmt` nombra los `.fudapi`. El `check` de `run.ts` no es un comando: es el plan de `fudic test` y `fudic spec`.
 
 ## 14. Los diagnósticos enlazan a `http://localhost:8080/diagnostic`
 
@@ -303,6 +304,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   versión en la primera línea, y sale con 0.
 - **Cómo se resolvió en la web.** La documentación no lo menciona.
 - **Qué debería hacer.** `fudic --version` y `fudic -v` imprimen solo la versión, como cualquier CLI.
+- **Resuelto el 2026-12-02.** `fudic --version` y `fudic -v` escriben solo la versión y salen con 0; la ayuda general lo dice en su última línea.
 
 ## 16. `fudic g api` sobre un fichero que no existe dice que no es una ruta
 
@@ -311,6 +313,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   que pasa es que no existe.
 - **Cómo se resolvió en la web.** El ejemplo se ejecutó con la página ya creada.
 - **Qué debería hacer.** Decir que el fichero no existe, y cómo crearlo (`fudic g page about`).
+- **Resuelto el 2026-12-02.** Sobre un fichero que no existe, `FUD1240` dice que no existe y el comando que lo crea («create it first with fudic g page about»).
 
 ## 17. `--force --dry-run` sobre un fichero idéntico enseña un cambio vacío
 
@@ -320,6 +323,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Vuelto a comprobar** el 2026-12-02 con `fudic guide eject input --force --dry-run` sobre una
   pieza ya copiada e idéntica: `modify src/guide/input.css` con `@@ line 47 @@` y nada debajo.
 - **Qué debería hacer.** No listar como cambio un fichero que queda igual.
+- **Resuelto el 2026-12-02.** Un fichero que quedaría igual sale del plan: `--force --dry-run` no lo lista ni enseña su diff.
 
 ## 18. `fudic accept --dry-run` dice `(in )`
 
@@ -328,6 +332,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   `(in .)`.
 - **Cómo se resolvió en la web.** La página de `fudic accept` no cita la salida; lo dice en prosa.
 - **Qué debería hacer.** `(in .)`, como los demás.
+- **Resuelto el 2026-12-02.** La carpeta del proyecto en el que estás es `.`: `(in .)`, como los demás.
 
 ## 19. `fudic g api` añade `@fudic/http` con versión fija dentro de un workspace
 
@@ -385,7 +390,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Vuelto a comprobar** en una app, con el tutorial `error-page` (2026-11-26): sin `--layout`
   funciona, pero sigue diciendo «Created src/routes/_error.fud in » con el hueco vacío, y su salida
   no tiene la forma `create  …` de los demás generadores.
-
+- **Resuelto en parte el 2026-12-02.** «Created src/routes/_error.fud in my-app»: nombra el proyecto. Queda resolver `--layout` siempre igual.
 
 ## 23. La guía de `fudic new` trae una fuente de 344 KB, y su cursiva de 379 KB — Resuelto el 2026-12-02
 
@@ -442,6 +447,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Cómo se resolvió.** El tutorial deja `theme.css` donde la pone la CLI.
 - **Qué debería hacer.** Crearla en `src/styles/` (o junto a la guía), y nombrar el proyecto en el
   mensaje.
+- **Resuelto el 2026-12-02.** La hoja va a `src/styles/<name>.css` y el mensaje nombra el proyecto («Created src/styles/theme.css in my-app»). En una librería que ya publica `src`, `files` no cambia.
 
 ## 26. `fudic g form` no añade `@fudic/http`, y el formulario revienta en `fudic dev`
 
@@ -537,6 +543,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   vez que cambia un fixture», que se lee como que lo hace solo. Con `fudic dev` en marcha, añadir un
   caso al fixture no cambia el showcase hasta ejecutar otra vez `fudic g showcase`. Corregida.
 - **Qué debería hacer.** Escribir el nombre de la app, o quitar «of» cuando no hay librería.
+- **Resuelto el 2026-12-02.** Nombra la app («Showcase of my-app in src/routes/showcase/»).
 
 ## 33. La página que crea `fudic new` es un «Home» vacío
 

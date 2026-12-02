@@ -150,12 +150,14 @@ dry run — nothing written
 
 <ul>
   <li><strong><code>--project &lt;name&gt;</code></strong>: el proyecto sobre el que actúa. Sin ella, actúa sobre el proyecto del <code>fudic.json</code> más cercano, buscando hacia arriba desde donde estás. Nunca elige uno por su cuenta.</li>
-  <li><strong><code>--dry-run</code></strong>: enseña los ficheros que crearía, cambiaría o borraría, con el diff de los que cambian, y no escribe nada.</li>
+  <li><strong><code>--dry-run</code></strong>: enseña los ficheros que crearía, cambiaría o borraría, con el diff de los que cambian, y no escribe nada. Un fichero que quedaría igual no sale.</li>
   <li><strong><code>--force</code></strong>: sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.</li>
   <li><strong><code>--json</code></strong>: lo que haría, en JSON y con el contenido de cada fichero, para que lo lea otro programa. Los mensajes para personas van entonces a la salida de error.</li>
   <li><strong><code>--cwd &lt;path&gt;</code></strong>: ejecuta el comando como si estuvieras en esa carpeta.</li>
   <li><strong><code>--help</code></strong>: la ayuda del comando.</li>
 </ul>
+
+<p><code>fudic --version</code> (o <code>fudic -v</code>) escribe solo la versión de la CLI.</p>
 
 <h2 id="errors">Cuando algo falla</h2>
 

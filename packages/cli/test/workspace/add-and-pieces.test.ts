@@ -350,27 +350,27 @@ describe('fudic g style (§6.13; the style library of §4.7 is `g guide` since S
     const fs = await shop();
     const { out, commands } = await ok(fs, 'g', 'style', 'ui', '--project', 'ui', '--cwd', SHOP);
     expect(out).toBe(`
-Created ui.css in libs/ui
+Created src/styles/ui.css in ui
   adopted by every component of ui, after the sheets of the libraries it uses
 `);
     expect(commands).toEqual([]);
-    expect(fs.at('shop/libs/ui/ui.css')).toBe('/* Adopted inside every component of ui: write :host, not body. */\n:host {\n}\n');
-    expect(json(fs, 'shop/libs/ui/fudic.json')['globalStyles']).toEqual({ ui: 'ui.css' });
+    expect(fs.at('shop/libs/ui/src/styles/ui.css')).toBe('/* Adopted inside every component of ui: write :host, not body. */\n:host {\n}\n');
+    expect(json(fs, 'shop/libs/ui/fudic.json')['globalStyles']).toEqual({ ui: 'src/styles/ui.css' });
     const pkg = json(fs, 'shop/libs/ui/package.json');
-    expect(pkg['files']).toContain('ui.css');
-    expect(pkg['exports']).toMatchObject({ './ui.css': './ui.css' });
+    // A library publishes its `src`, and the sheet goes with it.
+    expect(pkg['files']).toEqual(['src', 'fudic.json']);
+    expect(pkg['exports']).toMatchObject({ './src/styles/ui.css': './src/styles/ui.css' });
 
     // A second sheet keeps the first, and lists itself once.
     await ok(fs, 'g', 'style', 'print', '--project', 'ui', '--cwd', SHOP);
-    expect(json(fs, 'shop/libs/ui/fudic.json')['globalStyles']).toEqual({ ui: 'ui.css', print: 'print.css' });
-    expect((json(fs, 'shop/libs/ui/package.json')['files'] as string[]).filter((file) => file === 'ui.css')).toHaveLength(1);
+    expect(json(fs, 'shop/libs/ui/fudic.json')['globalStyles']).toEqual({ ui: 'src/styles/ui.css', print: 'src/styles/print.css' });
   });
 
   it('in an app: the sheet and fudic.json, its package.json untouched', async () => {
     const fs = await shop();
     const before = fs.at('shop/apps/web/package.json');
     await ok(fs, 'g', 'style', 'theme', '--project', 'web', '--cwd', SHOP);
-    expect(json(fs, 'shop/apps/web/fudic.json')['globalStyles']).toEqual({ theme: 'theme.css' });
+    expect(json(fs, 'shop/apps/web/fudic.json')['globalStyles']).toEqual({ theme: 'src/styles/theme.css' });
     expect(fs.at('shop/apps/web/package.json')).toBe(before);
   });
 
@@ -379,7 +379,7 @@ Created ui.css in libs/ui
     fs.write(`${SHOP}/libs/bare/fudic.json`, '{"kind":"lib"}');
     fs.write(`${SHOP}/libs/bare/package.json`, '{"name":"@shop/bare"}');
     await ok(fs, 'g', 'style', 'bare', '--project', 'bare', '--cwd', SHOP);
-    expect(json(fs, 'shop/libs/bare/package.json')).toEqual({ name: '@shop/bare', files: ['bare.css'], exports: { './bare.css': './bare.css' } });
+    expect(json(fs, 'shop/libs/bare/package.json')).toEqual({ name: '@shop/bare', files: ['src/styles/bare.css'], exports: { './src/styles/bare.css': './src/styles/bare.css' } });
   });
 
   it('FUD0456 for a name a style cannot have, and for one the project already has', async () => {
@@ -396,7 +396,7 @@ Created ui.css in libs/ui
 
   it('refuses a sheet that is there without being declared, and the project errors', async () => {
     const fs = await shop();
-    fs.write(`${SHOP}/apps/web/theme.css`, 'mine');
+    fs.write(`${SHOP}/apps/web/src/styles/theme.css`, 'mine');
     expect((await cli(fs, 'g', 'style', 'theme', '--project', 'web', '--cwd', SHOP)).out).toContain('FUD0443');
     expect((await cli(fs, 'g', 'style', 'theme', '--project', 'nope', '--cwd', SHOP)).out).toContain('FUD0782');
   });
@@ -432,10 +432,13 @@ describe('the corners of what they say and write', () => {
     expect(fs.paths()).not.toContain('shop/apps/web/src/forms/person.form.test.ts');
   });
 
-  it('g style in a library that already lists the sheet in files lists it once', async () => {
+  it('g style in a library that already publishes the sheet, or its folder, lists it once', async () => {
     const fs = await shop();
-    fs.write(`${SHOP}/libs/ui/package.json`, JSON.stringify({ name: '@shop/ui', files: ['src', 'ui.css'], exports: {} }));
+    fs.write(`${SHOP}/libs/ui/package.json`, JSON.stringify({ name: '@shop/ui', files: ['src/'], exports: {} }));
     await ok(fs, 'g', 'style', 'ui', '--project', 'ui', '--cwd', SHOP);
-    expect(json(fs, 'shop/libs/ui/package.json')['files']).toEqual(['src', 'ui.css']);
+    expect(json(fs, 'shop/libs/ui/package.json')['files']).toEqual(['src/']);
+    fs.write(`${SHOP}/libs/ui/package.json`, JSON.stringify({ name: '@shop/ui', files: ['dist', 'src/styles/print.css'], exports: {} }));
+    await ok(fs, 'g', 'style', 'print', '--project', 'ui', '--cwd', SHOP);
+    expect(json(fs, 'shop/libs/ui/package.json')['files']).toEqual(['dist', 'src/styles/print.css']);
   });
 });

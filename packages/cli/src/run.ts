@@ -15,6 +15,7 @@ import { parseArgs } from './args.js';
 import { commandHelp } from './help/commands.js';
 import { GENERAL_HELP } from './help/general.js';
 import { formatUsageError } from './help/usage.js';
+import { VERSION } from './version.js';
 import { apply } from './apply.js';
 import { format, type FudCode } from '@fudic/diagnostics';
 import { commandFailed } from './diagnostics.js';
@@ -38,7 +39,7 @@ import type { ShowcaseKit } from './plans/showcase.js';
 const BROKEN_SOURCE: ReadonlySet<FudCode> = new Set<FudCode>(['FUD0445', 'FUD0450']);
 
 /** A parsed command that is a plan: not help, not an error, not a server, not a history read. */
-export type PlannedCommand = Exclude<ReturnType<typeof parseArgs>, { kind: 'help' } | { kind: 'error' } | { kind: 'serve' } | { kind: 'history' } | { kind: 'guide-list' }>;
+export type PlannedCommand = Exclude<ReturnType<typeof parseArgs>, { kind: 'help' } | { kind: 'version' } | { kind: 'error' } | { kind: 'serve' } | { kind: 'history' } | { kind: 'guide-list' }>;
 
 /** Output seam: tests capture, the binary writes to the real streams. */
 export interface Streams {
@@ -94,6 +95,11 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
     deps.streams.out(command.topic === null ? GENERAL_HELP : commandHelp(command.topic));
     return 0;
   }
+  if (command.kind === 'version') {
+    deps.streams.out(`${VERSION}
+`);
+    return 0;
+  }
   if (command.kind === 'error') {
     deps.streams.err(formatUsageError(command));
     return 1;
@@ -121,7 +127,7 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
     if (names.length === 0) return 0;
     return execute([...argv, ...names], deps);
   }
-  const plan = await planOf(command, deps);
+  const plan = unchangedOut(await planOf(command, deps));
   const { flags } = command;
   const human = flags.json ? deps.streams.err : deps.streams.out;
 
@@ -176,6 +182,15 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
     return 1;
   }
   return closing(plan, human);
+}
+
+/**
+ * The plan without the files it would leave as they are: a `--force` over a file that already
+ * says the same is not a change, and `--dry-run` would show it as an empty diff (CLI-17).
+ */
+function unchangedOut(plan: Plan): Plan {
+  const changes = plan.changes.filter((change) => change.kind !== 'modify' || change.before !== change.contents);
+  return changes.length === plan.changes.length ? plan : { ...plan, changes };
 }
 
 /** The runner that puts every project in one vitest: `runner/`, beside `src/` and `dist/`. */

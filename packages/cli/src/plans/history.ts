@@ -151,7 +151,7 @@ export async function planAccept(
   const event: HistoryEvent = { kind: 'accepted', by: await personOf(piece.root, deps), text, tag };
   return {
     changes: [await appendLine(piece, event, opts, io, history)],
-    commands: [{ command: 'git', args: ['tag', tag], dir: relativeTo(absolute(opts.cwd, '.'), piece.root) }],
+    commands: [{ command: 'git', args: ['tag', tag], dir: relativeTo(absolute(opts.cwd, '.'), piece.root) || '.' }],
     diagnostics: [],
     errors: [],
   };

@@ -186,7 +186,7 @@ describe('the report (criterion 22)', () => {
   it('in a library: every app that depends on it and has none of its own paints with it', async () => {
     const fs = await shop();
     const { ran } = await added(fs, 'g', 'error-page', '--project', 'ui', '--cwd', SHOP);
-    expect(ran.out).toContain('Created src/_error.fud in libs/ui');
+    expect(ran.out).toContain('Created src/_error.fud in ui');
     expect(ran.out).toContain('  layout     ./layouts/_layout.fud');
     expect(ran.out).toContain('every app that depends on @shop/ui and has no _error.fud of its own paints with it');
   });
@@ -205,7 +205,7 @@ describe('the report (criterion 22)', () => {
   it('in an app whose chain brings none: no such line', async () => {
     const fs = await shop();
     const { ran } = await added(fs, 'g', 'error-page', '--project', 'admin', '--cwd', SHOP);
-    expect(ran.out).toContain('Created src/routes/_error.fud in apps/admin');
+    expect(ran.out).toContain('Created src/routes/_error.fud in admin');
     expect(ran.out).toContain('  layout     ../layouts/_layout.fud');
     expect(ran.out).not.toContain('replaces');
     expect(ran.out).not.toContain('every app');

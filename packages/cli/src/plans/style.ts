@@ -1,7 +1,7 @@
 /**
  * `fudic g style <name>` (BUG-50 §4.7): a global stylesheet of the project — `<name>.css` in its
- * root and `"globalStyles": { "<name>": "<name>.css" }` in its `fudic.json`. Every component of
- * the project adopts it, after the sheets of the libraries it uses.
+ * `src/styles/` and `"globalStyles": { "<name>": "src/styles/<name>.css" }` in its `fudic.json`.
+ * Every component of the project adopts it, after the sheets of the libraries it uses.
  *
  * In a library the sheet is part of what it publishes, so its `package.json` lists it in
  * `files` and `exports` as well: an app that uses the library reads it from there.
@@ -18,6 +18,9 @@ import { resolveTarget, type Target } from '../workspace/target.js';
 import { nodeReadIo, type ReadIo } from '../io.js';
 import { EMPTY_PLAN, type CliError, type FileChange, type Plan, type TargetedOptions } from '../types.js';
 
+/** Where a global stylesheet goes, relative to the project's root. */
+const STYLES_DIR = 'src/styles';
+
 export function planStyle(name: string, opts: TargetedOptions, io: ReadIo = nodeReadIo()): Promise<Plan> {
   if (!STYLE_NAME_PATTERN.test(name)) return Promise.resolve({ ...EMPTY_PLAN, errors: [FUD0456({ problem: 'name', name })] });
   const resolved = resolveTarget(opts, io);
@@ -29,7 +32,8 @@ export function planStyle(name: string, opts: TargetedOptions, io: ReadIo = node
   const taken = styles[name];
   if (taken !== undefined) return Promise.resolve({ ...EMPTY_PLAN, errors: [FUD0456({ problem: 'taken', name, path: taken })] });
 
-  const file = `${name}.css`;
+  // Beside the rest of the project's CSS, in `src/`, and not in its root (CLI-25).
+  const file = `${STYLES_DIR}/${name}.css`;
   const project = projectName(target);
   const changes: FileChange[] = [];
   const errors: CliError[] = [];
@@ -43,7 +47,7 @@ export function planStyle(name: string, opts: TargetedOptions, io: ReadIo = node
     ...EMPTY_PLAN,
     changes,
     errors,
-    report: ['', `Created ${file} in ${target.dir}`, `  adopted by every component of ${project}, after the sheets of the libraries it uses`],
+    report: ['', `Created ${file} in ${project}`, `  adopted by every component of ${project}, after the sheets of the libraries it uses`],
   });
 }
 
@@ -56,7 +60,8 @@ function published(target: Target, file: string, io: ReadIo): FileChange {
   const exports = (manifest['exports'] ?? {}) as Record<string, unknown>;
   const next = {
     ...manifest,
-    files: files.includes(file) ? files : [...files, file],
+    // A folder it already publishes (`src`) takes the sheet in with it.
+    files: files.some((entry) => file === entry || file.startsWith(`${entry.replace(/\/$/u, '')}/`)) ? files : [...files, file],
     exports: { ...exports, [`./${file}`]: `./${file}` },
   };
   return { kind: 'modify', path: joinPosix(target.dir, 'package.json'), contents: `${JSON.stringify(next, null, 2)}\n`, before };
