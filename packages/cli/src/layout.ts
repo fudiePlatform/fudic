@@ -4,7 +4,9 @@
  * fs-free*: the edge is a `<link rel="layout" href>` written by hand. The CLI does see the
  * disk, so it supplies exactly what the compiler is barred from, with a local rule:
  *
- *   1. `--layout <path>` always wins (and must be a real layout, else FUD0449);
+ *   1. `--layout <path>` always wins (and must be a real layout, else FUD0449). A path is read
+ *      from where the command runs, always (CLI-22); a library's layout given by path is
+ *      linked by its package specifier, never by a path that climbs out of the page's package;
  *   2. otherwise the nearest `_layout.fud` walking up from the new page's directory;
  *   3. otherwise the layout the home page links; and with none of these, `FUD1582` — every
  *      page links a layout (SDD-88), so the CLI refuses rather than write a page without one.
@@ -15,10 +17,10 @@
 
 import { linkHref } from '@fudic/compiler';
 import { FUD0449, FUD1582 } from '@fudic/diagnostics';
-import { hrefKind } from '@fudic/resolve';
-import { absolute, dirname, joinPosix, relativeTo } from './paths.js';
+import { hrefKind, owningPackage } from '@fudic/resolve';
+import { absolute, dirname, joinPosix, relativeTo, toPosix } from './paths.js';
 import { parseFud } from './parse.js';
-import { workspaceFile } from './workspace/link.js';
+import { librarySpecifier, packageFs, workspaceFile } from './workspace/link.js';
 import type { ReadIo } from './io.js';
 import type { CliError, PlanDiagnostic } from './types.js';
 
@@ -114,6 +116,21 @@ export function locateLayout(href: string, cwd: string, io: ReadIo): Located | u
   return found === undefined ? undefined : { path: found.file, specifier: href };
 }
 
+/**
+ * How the page at `pageFile` links a layout given by path (CLI-6): when the layout is another
+ * package's and that package exports it, by its specifier (`@web/ui/layouts/docs.fud`), as the
+ * editor and the build resolve it; a path otherwise.
+ */
+function linkedFrom(pageFile: string, layout: Located, cwd: string, io: ReadIo): Located {
+  if (layout.specifier !== undefined) return layout;
+  const fs = packageFs(io);
+  const page = owningPackage(toPosix(absolute(cwd, pageFile)), fs);
+  const owner = owningPackage(toPosix(absolute(cwd, layout.path)), fs);
+  if (page === undefined || owner === undefined || page === owner) return layout;
+  const specifier = librarySpecifier(layout.path, cwd, io);
+  return specifier === undefined ? layout : { ...layout, specifier };
+}
+
 /** What a page links once its layout is chosen, with that layout's sections. */
 function chosen(cwd: string, layout: Located, io: ReadIo): LayoutResolution {
   const collected = collectSections(cwd, layout.path, io);
@@ -158,15 +175,14 @@ export function resolveLayout(
 ): LayoutResolution {
   if (explicit !== undefined) {
     const located = locateLayout(explicit, opts.cwd, io);
-    if (located === undefined || !isLayout(opts.cwd, located.path, io)) {
-      return {
-        path: null,
-        sections: [],
-        diagnostics: [],
-        errors: [FUD0449({ file: explicit })],
-      };
+    // No such file is not "not a layout" (CLI-22): it says where the path is read from.
+    if (located === undefined || !io.exists(absolute(opts.cwd, located.path))) {
+      return { path: null, sections: [], diagnostics: [], errors: [FUD0449({ file: explicit, missing: true })] };
     }
-    return chosen(opts.cwd, located, io);
+    if (!isLayout(opts.cwd, located.path, io)) {
+      return { path: null, sections: [], diagnostics: [], errors: [FUD0449({ file: explicit })] };
+    }
+    return chosen(opts.cwd, linkedFrom(pageFile, located, opts.cwd, io), io);
   }
 
   const searched = candidates(pageFile, opts.routesDir, opts.layoutsDir);

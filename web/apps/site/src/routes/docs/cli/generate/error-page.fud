@@ -36,7 +36,7 @@
 <p>Escribe la página de error del proyecto, una página que enlaza un layout como cualquier otra.</p>
 
 <ui-code>
-<pre><code>fudic generate error-page [--layout &lt;href&gt;]</code></pre>
+<pre><code>fudic generate error-page [--layout &lt;path|href&gt;]</code></pre>
 </ui-code>
 
 <h2 id="options">Opciones</h2>
@@ -47,7 +47,7 @@
   </thead>
   <tbody>
     <tr><td><code>--project &lt;name&gt;</code></td><td>La app o la librería donde se crea. Por defecto, en la que estás.</td></tr>
-    <tr><td><code>--layout &lt;path|href&gt;</code></td><td>Usa este layout en lugar del que elegiría el comando. Uno de una librería se pasa por su href, como <code>@@shop/ui/layouts/main.fud</code>.</td></tr>
+    <tr><td><code>--layout &lt;path|href&gt;</code></td><td>Usa este layout en lugar del que elegiría el comando. La ruta se lee desde la carpeta donde ejecutas el comando. Uno de una librería se puede pasar por su href, como <code>@@shop/ui/layouts/main.fud</code>, o por su ruta: la página lo enlaza igualmente por el href.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
     <tr><td><code>--force</code></td><td>Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.</td></tr>
   </tbody>

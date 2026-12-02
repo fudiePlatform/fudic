@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 38 | 22 |  | 16 |
+| @fudic/cli | 38 | 24 |  | 14 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **157** | **125** |  | **32** |
+| **Total** | **157** | **127** |  | **30** |
 
 ## Cómo se arreglan
 
@@ -273,7 +273,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | CLI-3 | Sin Service Worker, el README y `page.headers` siguen hablando de él (→ `config`: `headers/templates.ts`) |
 | CLI-4 | Recomienda `pnpm dev` y no sus comandos; con `--pm npm`, `npm dev` |
 | ✅ CLI-5 | `--project` escoge un proyecto de otro workspace; valida proyectos que el comando no toca |
-| CLI-6 | `g page --layout @web/ui/…` revienta con `ENOENT`; la ruta relativa escribe un `href` frágil; títulos como «Getting-started» |
+| ✅ CLI-6 | `g page --layout @web/ui/…` revienta con `ENOENT`; la ruta relativa escribe un `href` frágil; títulos como «Getting-started» |
 | CLI-7 | No hay generador para la hoja de un layout |
 | ✅ CLI-8 | `fudic preview` y `fudic dev` en una app sirven todas las del monorepo |
 | CLI-10 | No hay generador para una hoja de `styles` |
@@ -287,7 +287,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-19 | `g api` añade `@fudic/http` con versión fija dentro de un workspace, y fuera de orden |
 | CLI-20 | `fudic new` solo configura el MCP para Claude Code (la parte que queda) |
 | ✅ CLI-21 | `g component` y `g page` no aceptan `--purpose` |
-| CLI-22 | `g error-page --layout` resuelve la ruta de tres formas (el «Created … in », resuelto) |
+| ✅ CLI-22 | `g error-page --layout` resuelve la ruta de tres formas (el «Created … in », resuelto) |
 | ✅ CLI-23 | La guía de `fudic new` trae una fuente de 344 KB y su cursiva de 379 KB |
 | ✅ CLI-24 | `g api` y `g page --server` instalan `@fudic/http` sin decirlo |
 | ✅ CLI-25 | `g style` deja la hoja en la raíz del proyecto; «Created … in » |

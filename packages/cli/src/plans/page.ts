@@ -115,10 +115,11 @@ function chooseSections(
   return requested.filter((name) => available.includes(name));
 }
 
-/** A human title from the route: `/` → Home, `blog/:slug` → Blog. */
+/** A human title from the route: `/` → Home, `blog/:slug` → Blog, `getting-started` → Getting started. */
 function titleOf(route: string): string {
   const segments = route.split('/').filter((part) => part !== '' && !part.startsWith(':') && !part.startsWith('['));
   const last = segments.at(-1);
   if (last === undefined) return 'Home';
-  return last.charAt(0).toUpperCase() + last.slice(1);
+  const words = last.replaceAll(/[-_]+/gu, ' ').trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }

@@ -149,7 +149,7 @@ The file is src/routes/about.fud, src/routes/blog/[slug].fud, src/routes/index.f
     options: [
       IN_APP,
       ['--dir <path>', 'another folder for the routes   (default: src/routes)'],
-      ['--layout <path|href>', "this layout instead of the nearest one; a library's by its href, e.g. @shop/ui/layouts/main.fud"],
+      ['--layout <path|href>', "this layout instead of the nearest one: a path from where you run the command, or a library's href, e.g. @shop/ui/layouts/main.fud"],
       ['--server', 'with a load declared in its .fudapi and implemented in src/server'],
       ['--sections <a,b>', 'fill only these sections of the layout   (default: all)'],
       ['--skip-test', 'no unit test'],
@@ -326,7 +326,7 @@ src/routes/showcase. Run it again whenever a fixture changes: it rewrites its ow
     examples: ['fudic g showcase ui', 'fudic g showcase'],
   },
   'generate error-page': {
-    usage: 'fudic generate error-page [--layout <href>]',
+    usage: 'fudic generate error-page [--layout <path|href>]',
     about: `Writes the error page of the project, a page that links a layout like every other.
 In an app it is src/routes/_error.fud and links the layout g page would choose for it;
 in a library, src/_error.fud, linking the library's src/layouts/_layout.fud: every app
@@ -335,7 +335,7 @@ With no layout to link, it writes nothing and says how to create one.`,
     args: [],
     options: [
       IN_PROJECT,
-      ['--layout <path|href>', "this layout instead; a library's by its href, e.g. @shop/ui/layouts/main.fud"],
+      ['--layout <path|href>', "this layout instead: a path from where you run the command, or a library's href, e.g. @shop/ui/layouts/main.fud"],
       DRY_RUN,
       FORCE,
     ],

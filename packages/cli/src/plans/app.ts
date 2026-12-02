@@ -62,7 +62,8 @@ function asNewOptions(opts: AppOptions): NewOptions {
 function layoutLibrary(layout: AppLayout, cwd: string, io: ReadIo): { readonly library?: string; readonly error?: CliError } {
   if (!('href' in layout)) return {};
   const found = workspaceFile(layout.href, cwd, io);
-  if (found === undefined || !isLayout(cwd, found.file, io)) return { error: FUD0449({ file: layout.href }) };
+  if (found === undefined || !io.exists(absolute(cwd, found.file))) return { error: FUD0449({ file: layout.href, missing: true }) };
+  if (!isLayout(cwd, found.file, io)) return { error: FUD0449({ file: layout.href }) };
   return { library: found.project };
 }
 

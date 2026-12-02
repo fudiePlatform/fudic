@@ -174,9 +174,12 @@ function mapped(subpath: string, exports: unknown): string | undefined {
   return best?.path;
 }
 
-/** The `name` of the `package.json` at `root`, or its folder name when it declares none. */
+/** The `name` of the `package.json` at `root`, or its folder name when it declares none or there is none. */
 export function packageName(root: string, io: ReadIo): string {
-  const declared = (parse(io.read(joinPosix(root, 'package.json'))) as { name?: unknown }).name;
+  // A folder of the workspace with no `package.json` (CLI-6) is named by its folder, like one
+  // that declares no name: it is nobody's dependency, and reading it would throw.
+  const manifest = joinPosix(root, 'package.json');
+  const declared = io.exists(manifest) ? (parse(io.read(manifest)) as { name?: unknown }).name : undefined;
   return typeof declared === 'string' && declared !== '' ? declared : root.slice(root.lastIndexOf('/') + 1);
 }
 

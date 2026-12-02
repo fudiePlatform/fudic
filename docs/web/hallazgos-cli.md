@@ -189,6 +189,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   página, corregidos a mano.
 - **De paso.** El `<title>` y el `<h1>` generados dicen «Getting-started»: la CLI pone en mayúscula
   la primera letra del segmento, pero deja el guion.
+- **Resuelto el 2026-12-02.** Una carpeta del workspace sin `package.json` ya no tumba el comando: se nombra por su carpeta. Un layout de otro paquete dado por ruta se enlaza por el `href` de la librería (`@web/ui/layouts/docs.fud`) cuando sus `exports` lo publican, y el título de «getting-started» es «Getting started».
 
 ## 7. No hay generador para la hoja de estilos de un layout
 
@@ -394,6 +395,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   funciona, pero sigue diciendo «Created src/routes/_error.fud in » con el hueco vacío, y su salida
   no tiene la forma `create  …` de los demás generadores.
 - **Resuelto en parte el 2026-12-02.** «Created src/routes/_error.fud in my-app»: nombra el proyecto. Queda resolver `--layout` siempre igual.
+- **Resuelto el 2026-12-02.** `--layout` se lee siempre desde la carpeta donde se ejecuta el comando, y la ayuda de `g page` y `g error-page` lo dice. Si no hay fichero en esa ruta ni librería que publique ese `href`, `FUD0449` dice «no such file» en vez de «is not a layout».
 
 ## 23. La guía de `fudic new` trae una fuente de 344 KB, y su cursiva de 379 KB — Resuelto el 2026-12-02
 

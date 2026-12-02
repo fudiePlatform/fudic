@@ -51,6 +51,8 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0421({ span: S, kind: 'nested-section' }), '@section must be a top-level node of the route'],
   [c.FUD0423({ span: S, path: '/l.fud' }), 'a layout must contain @RenderBody(): /l.fud'],
   [c.FUD0423({ span: S }), 'where does the route go?'],
+  [c.FUD0449({ file: 'l.fud' }), '"l.fud" is not a layout'],
+  [c.FUD0449({ file: 'l.fud', missing: true }), '--layout l.fud: no such file (a path from where the command runs'],
   [c.FUD0433({ span: S, problem: 'section-name' }), '@RenderSection(name) expects a bare identifier'],
   [c.FUD0433({ span: S, problem: 'missing-name' }), '@section expects a name'],
   [c.FUD0433({ span: S, problem: 'arguments', directive: '@RenderBody', allowed: [] }), '@RenderBody() takes no arguments'],

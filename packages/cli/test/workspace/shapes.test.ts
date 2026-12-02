@@ -137,6 +137,16 @@ describe('fudic g app: its frame', () => {
     const { code, out: err } = await cli(fs, 'g', 'app', 'web', '--layout', '@shop/ui/layouts/nope.fud', '--cwd', SHOP);
     expect(code).toBe(1);
     expect(err).toContain('FUD0449');
+    expect(err).toContain('no such file');
+    expect(fs.paths()).not.toContain('shop/apps/web/fudic.json');
+  });
+
+  it('refuses an href to a file of the library that is no layout (FUD0449)', async () => {
+    const fs = await withLibraryLayout();
+    fs.write(`${SHOP}/libs/ui/src/layouts/plain.fud`, '<p>plain</p>\n');
+    const { code, out: err } = await cli(fs, 'g', 'app', 'web', '--layout', '@shop/ui/layouts/plain.fud', '--cwd', SHOP);
+    expect(code).toBe(1);
+    expect(err).toContain('is not a layout');
     expect(fs.paths()).not.toContain('shop/apps/web/fudic.json');
   });
 
@@ -224,6 +234,45 @@ describe('fudic g page: the layout it renders inside', () => {
       expect(err, href).toContain('FUD0449');
     }
   });
+
+  // CLI-6: a path climbing out of the app is a link the editor and the build cannot follow.
+  it('a library layout given by path is linked by its href, and the title reads as words', async () => {
+    const fs = await withLibraryLayout();
+    await cli(fs, 'g', 'app', 'web', '--cwd', SHOP);
+    const ran = await cli(fs, 'g', 'page', 'getting-started', '--project', 'web', '--layout', 'libs/ui/src/layouts/main.fud', '--cwd', SHOP);
+    expect(ran.code).toBe(0);
+    expect(firstLine(fs, 'getting-started.fud')).toBe(`<link rel="layout" href="${MAIN}">`);
+    expect(fs.at('shop/apps/web/src/routes/getting-started.fud')).toContain('<title>Getting started</title>');
+  });
+
+  it('a layout of the app itself given by path stays a path', async () => {
+    const fs = await withLibraryLayout();
+    await cli(fs, 'g', 'app', 'web', '--cwd', SHOP);
+    await cli(fs, 'g', 'page', 'about', '--project', 'web', '--layout', 'apps/web/src/layouts/_layout.fud', '--cwd', SHOP);
+    expect(firstLine(fs, 'about.fud')).toBe('<link rel="layout" href="../layouts/_layout.fud">');
+  });
+
+  it('a folder of the workspace with no package.json does not stop it (CLI-6)', async () => {
+    const fs = await withLibraryLayout();
+    await cli(fs, 'g', 'app', 'web', '--cwd', SHOP);
+    fs.write(`${SHOP}/apps/loose/fudic.json`, fs.at('shop/apps/web/fudic.json'));
+    const ran = await cli(fs, 'g', 'page', 'about', '--project', 'web', '--layout', MAIN, '--cwd', SHOP);
+    expect(ran.code).toBe(0);
+    expect(firstLine(fs, 'about.fud')).toBe(`<link rel="layout" href="${MAIN}">`);
+  });
+
+  // CLI-22: a path is read from where the command runs, and a file that is not there says so.
+  it.each(['layouts/main.fud', './src/layouts/main.fud', '@shop/ui/layouts/nope.fud'])(
+    '--layout %s, from the workspace root, names no file: FUD0449 says so',
+    async (layout) => {
+      const fs = await withLibraryLayout();
+      await cli(fs, 'g', 'app', 'web', '--cwd', SHOP);
+      const { code, out } = await cli(fs, 'g', 'page', 'about', '--project', 'web', '--layout', layout, '--cwd', SHOP);
+      expect(code).toBe(1);
+      expect(out).toContain(`FUD0449: --layout ${layout}: no such file`);
+      expect(fs.paths()).not.toContain('shop/apps/web/src/routes/about.fud');
+    },
+  );
 
   it('refuses a library href outside a workspace (FUD0449)', async () => {
     const fs = new MemoryFs({}, ROOT);
