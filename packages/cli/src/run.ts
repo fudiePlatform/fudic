@@ -408,6 +408,10 @@ export async function planOf(
       return (await import('./plans/piece.js')).planForm(command.name, command.opts, io);
     case 'pipe':
       return (await import('./plans/pipe.js')).planPipe(command.name, command.opts, io);
+    case 'middleware':
+      return (await import('./plans/middleware.js')).planMiddleware(command.name, command.opts, io);
+    case 'rule':
+      return (await import('./plans/rule.js')).planRule(command.name, command.opts, io);
     case 'style':
       return (await import('./plans/style.js')).planStyle(command.name, command.opts, io);
     case 'error-page':

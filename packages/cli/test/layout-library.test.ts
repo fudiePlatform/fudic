@@ -60,6 +60,7 @@ describe('a new library exports its layouts', () => {
 Created layout main in libs/ui/src/layouts/
 
   main.fud                the layout
+  ../styles/main.css      its stylesheet: the pages' header, columns, footer
   main.test.ts            unit test               fudic test --project ui
 
 Use it from a page of an app that uses this library
@@ -140,10 +141,19 @@ describe('a layout of an app', () => {
 Created layout docs in apps/web/src/layouts/
 
   docs.fud                the layout
+  ../styles/docs.css      its stylesheet: the pages' header, columns, footer
 
 Use it from a page of src/routes
   <link rel="layout" href="../layouts/docs.fud">
 `);
+  });
+
+  it('--no-style: no sheet of its own, and no link to one (CLI-7)', async () => {
+    const fs = await shop();
+    const { out } = await cli(fs, 'g', 'layout', 'bare', '--project', 'web', '--no-style', '--skip-test', '--cwd', SHOP);
+    expect(out).not.toContain('stylesheet');
+    expect(fs.exists(`${SHOP}/apps/web/src/styles/bare.css`)).toBe(false);
+    expect(fs.read(`${SHOP}/apps/web/src/layouts/bare.fud`)).not.toContain('styles/bare.css');
   });
 
   it('outside a workspace, runs its test with pnpm test', async () => {

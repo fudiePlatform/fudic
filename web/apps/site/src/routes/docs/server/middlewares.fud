@@ -129,6 +129,7 @@ middleware auth
 <h2 id="details">Detalles</h2>
 
 <ul>
+  <li><code>fudic g middleware name</code> escribe la declaración y sus mitades vacías en su sitio (<a href="/docs/cli/generate/middleware"><code>fudic generate middleware</code></a>).</li>
   <li id="compress"><code>compress gzip 200</code>, en la cadena o en una función, comprime lo que sube el navegador cuando pasa de 200 bytes. Solo lo manda comprimido si sale más pequeño. <code>compress off</code> lo quita. Un formulario con ficheros nunca se comprime.</li>
   <li>Un middleware puede declarar sus propios <code>fails</code>, como una función.</li>
   <li>Una librería añade los suyos igual, en su carpeta <code>fudapi/</code>.</li>

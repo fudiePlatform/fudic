@@ -1,0 +1,101 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>fudic generate rule · Fudic</title>
+  <meta name="description" content="fudic generate rule declara una regla de validación en un .fudapi y escribe su check donde se ejecuta. Todas sus opciones.">
+  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/rule">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="fudic generate rule · Fudic">
+  <meta property="og:description" content="fudic generate rule declara una regla de validación en un .fudapi y escribe su check donde se ejecuta. Todas sus opciones.">
+  <meta property="og:url" content="https://fudic.dev/docs/cli/generate/rule">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("cli")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#arguments">Argumentos</a></li>
+        <li><a href="#options">Opciones</a></li>
+        <li><a href="#examples">Ejemplos</a></li>
+        <li><a href="#output">Lo que escribe</a></li>
+        <li><a href="#guide">En la guía</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1><code>fudic generate rule</code></h1>
+
+<p>Declara una regla de validación en <code>src/rules/&lt;name&gt;.fudapi</code>, sobre un campo de texto y con su propio nombre como código de error, y escribe su <code>check</code> donde se ejecuta: en <code>src/browser</code> si la ejecutan los dos lados, en <code>src/server</code> si solo la ejecuta el servidor. Un campo de un formulario la usa con el texto de su error: <code>&lt;name&gt; "…"</code>.</p>
+
+<ui-code>
+<pre><code>fudic generate rule &lt;name&gt; [--runs both|server|remote]</code></pre>
+</ui-code>
+
+<h2 id="arguments">Argumentos</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Argumento</th><th scope="col">Qué es</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>&lt;name&gt;</code></td><td>En minúsculas y con guiones: <code>alias-taken</code> es <code>src/rules/alias-taken.fudapi</code>, y su <code>check</code> se llama <code>aliasTaken</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="options">Opciones</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Opción</th><th scope="col">Qué hace</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--runs &lt;where&gt;</code></td><td>Dónde se ejecuta. <code>both</code>: en el navegador mientras se escribe y en el servidor al enviar. <code>server</code>: solo en el servidor, al enviar. <code>remote</code>: en el servidor, y el navegador se la pregunta mientras se escribe. Por defecto, <code>both</code>.</td></tr>
+    <tr><td><code>--project &lt;name&gt;</code></td><td>La app donde se crea. Por defecto, en la que estás. En una librería no se genera todavía.</td></tr>
+    <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
+    <tr><td><code>--force</code></td><td>Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.</td></tr>
+  </tbody>
+</table>
+
+<p>Sirven además las opciones de todos los comandos: <code>--json</code>, <code>--cwd</code> y <code>--help</code>. Están explicadas en <a href="/docs/cli#global">Opciones de todos los comandos</a>.</p>
+
+<h2 id="examples">Ejemplos</h2>
+
+<ui-code>
+<pre><code>fudic g rule no-spaces
+fudic g rule alias-taken --runs remote</code></pre>
+</ui-code>
+
+<h2 id="output">Lo que escribe</h2>
+
+<p>La declaración y el <code>check</code> que escribe <code>fudic g rule alias-taken --runs remote</code>. Si la app no tiene <code>@@fudic/forms</code>, lo añade e instala; si la regla la ejecuta el servidor, también <code>@@fudic/http</code>:</p>
+
+<ui-code>
+<pre><code># What alias-taken checks. A field of a form uses it with the text of its error: alias-taken  "…".
+rule alias-taken
+  on field str
+  runs remote
+  fails alias-taken</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>import &#123; aliasTaken &#125; from 'fudic:rules/alias-taken';
+
+// Whether the value is valid: true lets it through, false fails it with alias-taken.
+aliasTaken.check((value) =&gt; value !== '');</code></pre>
+</ui-code>
+
+<h2 id="guide">En la guía</h2>
+
+<ul>
+  <li><a href="/docs/server/rules">Reglas y patrones</a>: dónde se ejecuta una regla, sus parámetros y las que trae Fudic.</li>
+</ul>
+
+@render pager(prev: "/docs/cli/generate/middleware", prevTitle: "fudic generate middleware", next: "/docs/cli/generate/style", nextTitle: "fudic generate style")

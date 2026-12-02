@@ -202,6 +202,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   tenga una opción para una hoja de página.
 - **Vuelto a comprobar (portada), el 2026-11-24.** `fudic g layout home --project ui` crea el
   layout sin hoja; `web/libs/ui/src/styles/home.css` y su enlace se escribieron a mano.
+- **Resuelto el 2026-12-02.** `fudic g layout <n>` crea `src/styles/<n>.css` (la de `_layout` es `layout.css`) y la enlaza en el `<head>`, antes del marcador `fudic:css`; `--no-style` la omite.
 
 ## 8. `fudic preview` en una app sirve todas las del monorepo — Resuelto el 2026-11-27
 
@@ -278,6 +279,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   vacía en su sitio, como `g pipe`.
 - **Vuelto a comprobar (tutorial `custom-rules`), el 2026-11-25.** Sigue igual: el tutorial crea a
   mano `src/rules/aliases.fudapi` y `src/server/rules.ts`.
+- **Resuelto el 2026-12-02.** `fudic g middleware <n> [--client] [--server]` escribe `src/middlewares/<n>.fudapi` y cada mitad en `src/server/middlewares/` o `src/browser/middlewares/` (sin opciones, la de servidor). `fudic g rule <n> [--runs both|server|remote]` escribe `src/rules/<n>.fudapi` y su `check` en `src/browser/rules/` (`both`) o en `src/server/rules/`. Los dos añaden el módulo que necesitan; en una librería responden `FUD1241`, como `g api`.
 
 ## 13. La ayuda general no lista `generate pipe` ni `check`
 

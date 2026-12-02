@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 38 | 26 |  | 12 |
+| @fudic/cli | 38 | 28 |  | 10 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **157** | **129** |  | **28** |
+| **Total** | **157** | **131** |  | **26** |
 
 ## Cómo se arreglan
 
@@ -274,11 +274,11 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | CLI-4 | Recomienda `pnpm dev` y no sus comandos; con `--pm npm`, `npm dev` (los generadores, resuelto; queda `fudic new`) |
 | ✅ CLI-5 | `--project` escoge un proyecto de otro workspace; valida proyectos que el comando no toca |
 | ✅ CLI-6 | `g page --layout @web/ui/…` revienta con `ENOENT`; la ruta relativa escribe un `href` frágil; títulos como «Getting-started» |
-| CLI-7 | No hay generador para la hoja de un layout |
+| ✅ CLI-7 | No hay generador para la hoja de un layout |
 | ✅ CLI-8 | `fudic preview` y `fudic dev` en una app sirven todas las del monorepo |
 | ✅ CLI-10 | No hay generador para una hoja de `styles` |
 | CLI-11 | No hay `fudic build` (y con él, sin la pila de Vite tras un error del build) |
-| CLI-12 | No hay generador para un middleware ni para una regla |
+| ✅ CLI-12 | No hay generador para un middleware ni para una regla |
 | ✅ CLI-13 | La ayuda general no lista `generate pipe` ni `check`; `fmt` no nombra los `.fudapi` |
 | ✅ CLI-15 | `fudic --version` enseña la ayuda entera |
 | ✅ CLI-16 | `g api` sobre un fichero que no existe dice que no es una ruta |

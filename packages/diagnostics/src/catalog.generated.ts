@@ -118,7 +118,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD0454: ['error', "Nothing built to preview"],
   FUD0455: ['error', "Nothing to add by that name"],
   FUD0456: ['error', "Unusable stylesheet name"],
-  FUD0457: ['error', "Unusable service or form name"],
+  FUD0457: ['error', "Unusable name for a generated piece"],
   FUD0458: ['error', "Unusable snippet or snippet file name"],
   FUD0459: ['error', "The snippet file cannot take the snippet"],
   FUD0460: ['error', "Link `href` resolves to no file"],

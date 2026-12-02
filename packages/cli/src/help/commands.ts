@@ -17,6 +17,8 @@ export type Topic =
   | 'generate service'
   | 'generate form'
   | 'generate pipe'
+  | 'generate middleware'
+  | 'generate rule'
   | 'generate style'
   | 'generate spec'
   | 'generate flow'
@@ -95,6 +97,8 @@ the app and the libraries you name, each depending on @fudic/guide.`,
       ['service', 'a service you can inject'],
       ['form', 'a form and its unit test'],
       ['pipe', 'a pipe: its contract, its implementation and its unit test'],
+      ['middleware', 'a middleware: its .fudapi and the halves it declares'],
+      ['rule', 'a validation rule: its .fudapi and its check'],
       ['style', 'a global stylesheet of the project'],
       ['snippet', 'a snippet in a file of snippets, and its unit test'],
       ['spec', 'the .fudspec criteria of a component or a page   (s)'],
@@ -163,14 +167,16 @@ The file is src/routes/about.fud, src/routes/blog/[slug].fud, src/routes/index.f
     usage: 'fudic generate layout <name>',
     alias: 'fudic g l',
     about: `Creates a layout under src/layouts, the frame the pages under it are written
-into, and its unit test. In a library, the apps that use it link it by the package
-name: <link rel="layout" href="@shop/ui/layouts/main.fud">.`,
+into, its stylesheet in src/styles, which it links, and its unit test. In a library,
+the apps that use it link it by the package name:
+<link rel="layout" href="@shop/ui/layouts/main.fud">.`,
     args: [['<name>', '"docs" becomes src/layouts/docs.fud']],
     options: [
       IN_PROJECT,
       ['--dir <path>', 'another folder for the layouts   (default: src/layouts)'],
       ['--sections <a,b>', 'the named sections its pages can fill'],
       ['--no-head', 'its pages cannot add to the <head>'],
+      ['--no-style', 'no stylesheet of its own'],
       ['--skip-test', 'no unit test'],
       DRY_RUN,
       FORCE,
@@ -258,6 +264,36 @@ A view uses it as @(value | name).`,
       FORCE,
     ],
     examples: ['fudic g pipe truncate', 'fudic g pipe initials --on Person --project ui'],
+  },
+  'generate middleware': {
+    usage: 'fudic generate middleware <name> [--client] [--server]',
+    about: `Declares a middleware in src/middlewares/<name>.fudapi and writes each half it
+declares, letting the call go on: the server half in src/server, around the handler;
+the client half in src/browser, around the request. A chain uses it as use <name>.`,
+    args: [['<name>', '"auth" becomes src/middlewares/auth.fudapi']],
+    options: [
+      ['--server', 'a server half   (the default, without --client)'],
+      ['--client', 'a client half; with --server, both'],
+      IN_PROJECT,
+      DRY_RUN,
+      FORCE,
+    ],
+    examples: ['fudic g middleware auth', 'fudic g middleware log --client --server'],
+  },
+  'generate rule': {
+    usage: 'fudic generate rule <name> [--runs both|server|remote]',
+    about: `Declares a validation rule in src/rules/<name>.fudapi, on a field of text and
+failing with its own name, and writes its check: in src/browser when it runs at both
+ends, in src/server when only the server runs it. A field of a form uses it as
+<name> "the text of its error".`,
+    args: [['<name>', '"alias-taken" becomes src/rules/alias-taken.fudapi']],
+    options: [
+      ['--runs <where>', 'both: the browser as you type and the server; server: only on submit; remote: on the server, asked as you type   (default: both)'],
+      IN_PROJECT,
+      DRY_RUN,
+      FORCE,
+    ],
+    examples: ['fudic g rule no-spaces', 'fudic g rule alias-taken --runs remote'],
   },
   'generate style': {
     usage: 'fudic generate style <name> [--chosen]',

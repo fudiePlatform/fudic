@@ -102,6 +102,7 @@ rule alias-taken
 <h2 id="details">Detalles</h2>
 
 <ul>
+  <li><code>fudic g rule name</code> escribe la declaración y su <code>check</code> en la carpeta que toca según <code>runs</code> (<a href="/docs/cli/generate/rule"><code>fudic generate rule</code></a>).</li>
   <li id="params">Una regla puede recibir parámetros con su tipo (<code>low i32</code>) y citarlos en su código: <code>fails between low high</code>. El texto los usa como <code>&#123;low&#125;</code>.</li>
   <li id="scope"><code>on field</code> valida un campo; <code>on group</code>, un grupo de campos, como «las dos contraseñas coinciden»; <code>on form</code>, el formulario entero. Los errores de las de grupo y de formulario van en el <code>summary</code> del formulario (<a href="/docs/forms/validation#summary">Validación y validez</a>).</li>
   <li>Con <code>messages</code> se declara el texto por defecto de un código para todo el proyecto (<a href="/docs/forms/validation#messages">Los textos</a>).</li>

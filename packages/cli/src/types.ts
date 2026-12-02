@@ -264,6 +264,8 @@ export interface LayoutOptions extends TargetedOptions {
   readonly head: boolean;
   /** Write its unit test beside it; `--skip-test` is `false` (BUG-50 §4.4). */
   readonly test: boolean;
+  /** Write its stylesheet in `src/styles/` and link it; `--no-style` is `false` (CLI-7). */
+  readonly style: boolean;
 }
 
 /**
@@ -333,6 +335,21 @@ export interface FormOptions extends TargetedOptions {
 export interface PipeOptions extends TargetedOptions {
   /** What it formats, the type of its `on` line: `--on`, `str` when not given. */
   readonly on: string;
+}
+
+/** `fudic g middleware` (CLI-12): the halves it declares; neither given ⇒ the server's. */
+export interface MiddlewareOptions extends TargetedOptions {
+  readonly client: boolean;
+  readonly server: boolean;
+}
+
+/** Where a rule runs, as its `runs` line says. */
+export type RuleRuns = 'both' | 'server' | 'remote';
+
+/** `fudic g rule` (CLI-12). */
+export interface RuleOptions extends TargetedOptions {
+  /** `--runs`, `both` when not given. */
+  readonly runs: RuleRuns;
 }
 
 /** `fudic g showcase [<library>]` (SDD-66 §3.2). */

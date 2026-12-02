@@ -30,6 +30,8 @@ import type {
   SnippetOptions,
   FormOptions,
   PipeOptions,
+  MiddlewareOptions,
+  RuleOptions,
   AddOptions,
   SpecOptions,
   ShowcaseOptions,
@@ -59,6 +61,8 @@ export type ParsedCommand =
   | { readonly kind: 'service'; readonly name: string; readonly opts: ServiceOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'form'; readonly name: string; readonly opts: FormOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'pipe'; readonly name: string; readonly opts: PipeOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'middleware'; readonly name: string; readonly opts: MiddlewareOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'rule'; readonly name: string; readonly opts: RuleOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'style'; readonly name: string; readonly opts: StyleOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'add'; readonly module: string; readonly opts: AddOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'component'; readonly tag: string; readonly opts: ComponentOptions; readonly flags: GlobalFlags; readonly purpose?: string }
@@ -86,7 +90,7 @@ export type ParsedCommand =
   | { readonly kind: 'version' }
   | ({ readonly kind: 'error' } & UsageError);
 
-export type GenerateType = 'component' | 'page' | 'layout' | 'app' | 'lib' | 'guide' | 'service' | 'form' | 'pipe' | 'style' | 'snippet' | 'spec' | 'flow' | 'term' | 'api' | 'showcase' | 'error-page';
+export type GenerateType = 'component' | 'page' | 'layout' | 'app' | 'lib' | 'guide' | 'service' | 'form' | 'pipe' | 'middleware' | 'rule' | 'style' | 'snippet' | 'spec' | 'flow' | 'term' | 'api' | 'showcase' | 'error-page';
 
 /** Every spelling of a type `fudic generate` takes, aliases included. */
 export const GENERATE_TYPES: Readonly<Record<string, GenerateType>> = {
@@ -106,6 +110,8 @@ export const GENERATE_TYPES: Readonly<Record<string, GenerateType>> = {
   service: 'service',
   form: 'form',
   pipe: 'pipe',
+  middleware: 'middleware',
+  rule: 'rule',
   style: 'style',
   snippet: 'snippet',
   term: 'term',
@@ -128,6 +134,8 @@ const EXAMPLE: Readonly<Record<GenerateType, string>> = {
   service: 'cart',
   form: 'person',
   pipe: 'truncate',
+  middleware: 'auth',
+  rule: 'alias-taken',
   style: 'theme',
   snippet: 'ui productCard',
   term: 'then cart-has',
@@ -159,7 +167,7 @@ interface Tokens {
 function tokenize(argv: readonly string[]): Tokens {
   const positionals: string[] = [];
   const flags = new Map<string, string[]>();
-  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site', 'purpose']);
+  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site', 'purpose', 'runs']);
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i] ?? '';
@@ -591,6 +599,22 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
       return { kind: 'pipe', name, opts: { ...base, ...target(tokens), on: single(tokens, 'on', 'str') }, flags };
     }
 
+    case 'middleware': {
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'client', 'server'], topic);
+      if (unknown !== null) return unknown;
+      return { kind: 'middleware', name, opts: { ...base, ...target(tokens), client: bool(tokens, 'client'), server: bool(tokens, 'server') }, flags };
+    }
+
+    case 'rule': {
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'runs'], topic);
+      if (unknown !== null) return unknown;
+      const runs = single(tokens, 'runs', 'both');
+      if (runs !== 'both' && runs !== 'server' && runs !== 'remote') {
+        return fail({ problem: 'rule-runs', value: runs }, topic, 'use --runs both, server or remote');
+      }
+      return { kind: 'rule', name, opts: { ...base, ...target(tokens), runs }, flags };
+    }
+
     case 'style': {
       const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'chosen'], topic);
       if (unknown !== null) return unknown;
@@ -630,7 +654,7 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
     }
 
     case 'layout': {
-      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'sections', 'no-head', 'skip-test'], topic);
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'sections', 'no-head', 'no-style', 'skip-test'], topic);
       if (unknown !== null) return unknown;
       const opts: LayoutOptions = {
         ...base,
@@ -639,6 +663,7 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
         sections: list(tokens, 'sections') ?? [],
         head: !bool(tokens, 'no-head'),
         test: !bool(tokens, 'skip-test'),
+        style: !bool(tokens, 'no-style'),
       };
       return { kind: 'layout', name, opts, flags };
     }

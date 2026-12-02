@@ -78,13 +78,15 @@
 <ul>
   <li><a href="/docs/cli/generate/component"><code>generate component</code></a>: un componente en su carpeta, con su test unitario, sus criterios y su fixture.</li>
   <li><a href="/docs/cli/generate/page"><code>generate page</code></a>: una página y su test unitario.</li>
-  <li><a href="/docs/cli/generate/layout"><code>generate layout</code></a>: un layout y su test unitario.</li>
+  <li><a href="/docs/cli/generate/layout"><code>generate layout</code></a>: un layout, su hoja y su test unitario.</li>
   <li><a href="/docs/cli/generate/app"><code>generate app</code></a>: otra app en el workspace.</li>
   <li><a href="/docs/cli/generate/lib"><code>generate lib</code></a>: una librería de componentes en el workspace.</li>
   <li><a href="/docs/cli/generate/guide"><code>generate guide</code></a>: copia al proyecto la guía de estilos entera, para cambiarla.</li>
   <li><a href="/docs/cli/generate/service"><code>generate service</code></a>: un servicio que se pide con <code>inject()</code>.</li>
   <li><a href="/docs/cli/generate/form"><code>generate form</code></a>: un formulario y su test unitario.</li>
   <li><a href="/docs/cli/generate/pipe"><code>generate pipe</code></a>: un pipe, con su contrato y su implementación.</li>
+  <li><a href="/docs/cli/generate/middleware"><code>generate middleware</code></a>: un middleware, con su declaración y sus mitades.</li>
+  <li><a href="/docs/cli/generate/rule"><code>generate rule</code></a>: una regla de validación, con su declaración y su <code>check</code>.</li>
   <li><a href="/docs/cli/generate/style"><code>generate style</code></a>: una hoja del proyecto, global o para los componentes que la eligen.</li>
   <li><a href="/docs/cli/generate/snippet"><code>generate snippet</code></a>: un snippet en un fichero de snippets.</li>
   <li><a href="/docs/cli/generate/spec"><code>generate spec</code></a>: los criterios <code>.fudspec</code> de un componente o de una página.</li>

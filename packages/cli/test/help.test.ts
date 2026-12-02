@@ -50,6 +50,8 @@ Add to a project
   generate service <name>         a service you can inject
   generate form <name>            a form and its unit test
   generate pipe <name>            a pipe: its contract, its implementation and its unit test
+  generate middleware <name>      a middleware: its .fudapi and the halves it declares
+  generate rule <name>            a validation rule: its .fudapi and its check
   generate style <name>           a global stylesheet of the project
   generate snippet <file> <name>  a snippet in a file of snippets, and its unit test
   generate spec <component|route> the .fudspec criteria of a component or a page and their fixture
@@ -123,7 +125,7 @@ Examples
 const GENERATE_TEST = `
 error  fudic does not generate "test" on its own
        a component comes with its unit test:   fudic g component button
-       it generates: component, page, layout, app, lib, guide, service, form, pipe, style, snippet, spec, flow, term, api, showcase, error-page
+       it generates: component, page, layout, app, lib, guide, service, form, pipe, middleware, rule, style, snippet, spec, flow, term, api, showcase, error-page
 
 "fudic generate --help" for more.
 `;
@@ -210,6 +212,8 @@ describe('fudic <command> --help (§6.6)', () => {
     'generate lib',
     'generate spec',
     'generate pipe',
+    'generate middleware',
+    'generate rule',
     'generate term',
     'generate error-page',
     'fmt',
@@ -303,8 +307,8 @@ describe('a usage error (§6.8)', () => {
       [['translate', 'es'], 'translate', 'fudic translate takes no argument: "es"', 'it translates the app you are in, or the one --project names'],
       [['new'], 'new', 'fudic new needs a project name', 'e.g. fudic new shop'],
       [['new', 'shop', '--pm', 'bun'], 'new', 'unknown package manager "bun"', 'use --pm pnpm, npm or yarn'],
-      [['g'], 'generate', 'fudic generate needs to know what to generate', 'it generates: component, page, layout, app, lib, guide, service, form, pipe, style, snippet, spec, flow, term, api, showcase, error-page'],
-      [['g', 'widget', 'x'], 'generate', 'fudic does not generate "widget"', 'it generates: component, page, layout, app, lib, guide, service, form, pipe, style, snippet, spec, flow, term, api, showcase, error-page'],
+      [['g'], 'generate', 'fudic generate needs to know what to generate', 'it generates: component, page, layout, app, lib, guide, service, form, pipe, middleware, rule, style, snippet, spec, flow, term, api, showcase, error-page'],
+      [['g', 'widget', 'x'], 'generate', 'fudic does not generate "widget"', 'it generates: component, page, layout, app, lib, guide, service, form, pipe, middleware, rule, style, snippet, spec, flow, term, api, showcase, error-page'],
       [['g', 'c'], 'generate component', 'fudic generate component needs a name', 'e.g. fudic g component button'],
       [['g', 'p'], 'generate page', 'fudic generate page needs a name', 'e.g. fudic g page about'],
       [['g', 'l'], 'generate layout', 'fudic generate layout needs a name', 'e.g. fudic g layout docs'],
@@ -312,6 +316,9 @@ describe('a usage error (§6.8)', () => {
       [['g', 'lib'], 'generate lib', 'fudic generate lib needs a name', 'e.g. fudic g lib ui'],
       [['g', 's'], 'generate spec', 'fudic generate spec needs a name', 'e.g. fudic g spec button'],
       [['g', 'pipe'], 'generate pipe', 'fudic generate pipe needs a name', 'e.g. fudic g pipe truncate'],
+      [['g', 'middleware'], 'generate middleware', 'fudic generate middleware needs a name', 'e.g. fudic g middleware auth'],
+      [['g', 'rule'], 'generate rule', 'fudic generate rule needs a name', 'e.g. fudic g rule alias-taken'],
+      [['g', 'rule', 'x', '--runs', 'nope'], 'generate rule', 'unknown place to run "nope"', 'use --runs both, server or remote'],
       [['g', 't'], 'generate term', 'fudic generate term needs a name', 'e.g. fudic g term then cart-has'],
       [['g', 't', 'when'], 'generate term', 'fudic generate term needs a name', 'e.g. fudic g term when cart-has'],
       [['g', 'api'], 'generate api', 'fudic generate api needs', 'e.g. fudic g api src/components/button'],
@@ -329,9 +336,11 @@ describe('a usage error (§6.8)', () => {
     const cases: readonly (readonly [readonly string[], Topic, string])[] = [
       [['g', 'c', 'x', '--zz'], 'generate component', '--project, --dir, --in, --no-style, --slot, --skip-test, --skip-spec, --purpose, --dry-run, --force'],
       [['g', 'p', 'x', '--zz'], 'generate page', '--project, --dir, --layout, --server, --sections, --skip-test, --purpose, --dry-run, --force'],
-      [['g', 'l', 'x', '--zz'], 'generate layout', '--project, --dir, --sections, --no-head, --skip-test, --dry-run, --force'],
+      [['g', 'l', 'x', '--zz'], 'generate layout', '--project, --dir, --sections, --no-head, --no-style, --skip-test, --dry-run, --force'],
       [['g', 'a', 'x', '--zz'], 'generate app', '--dir, --id, --prefix, --no-sw, --uses, --base, --layout, --locale, --dry-run, --force'],
       [['g', 'pipe', 'x', '--zz'], 'generate pipe', '--project, --on, --dry-run, --force'],
+      [['g', 'middleware', 'x', '--zz'], 'generate middleware', '--project, --client, --server, --dry-run, --force'],
+      [['g', 'rule', 'x', '--zz'], 'generate rule', '--project, --runs, --dry-run, --force'],
       [['g', 'lib', 'x', '--zz'], 'generate lib', '--dir, --prefix, --uses, --dry-run, --force'],
       [['g', 's', 'x', '--zz'], 'generate spec', '--project, --dry-run, --force'],
       [['g', 't', 'then', 'x', '--zz'], 'generate term', '--project, --param, --dry-run, --force'],

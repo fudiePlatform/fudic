@@ -91,6 +91,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0448({ problem: 'unknown-type', type: 'zz' }), 'fudic does not generate "zz"'],
   [c.FUD0448({ problem: 'generate-test' }), 'fudic does not generate "test" on its own'],
   [c.FUD0448({ problem: 'term-block', value: 'thn' }), 'unknown block "thn": expected given, when or then'],
+  [c.FUD0448({ problem: 'rule-runs', value: 'nope' }), 'unknown place to run "nope": expected both, server or remote'],
   [c.FUD0448({ problem: 'flow-name', value: 'Alta' }), 'invalid flow name "Alta": lowercase words joined by hyphens, like alta-de-usuario'],
   [c.FUD0448({ problem: 'route-segment', part: '[', route: '/a/[' }), 'invalid route segment "[" in "/a/["'],
   [c.FUD0448({ problem: 'unexpected-argument', command: 'translate', value: 'x' }), 'fudic translate takes no argument: "x"'],

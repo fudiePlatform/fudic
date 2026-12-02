@@ -24,6 +24,8 @@ Add to a project
   generate service <name>         a service you can inject
   generate form <name>            a form and its unit test
   generate pipe <name>            a pipe: its contract, its implementation and its unit test
+  generate middleware <name>      a middleware: its .fudapi and the halves it declares
+  generate rule <name>            a validation rule: its .fudapi and its check
   generate style <name>           a global stylesheet of the project
   generate snippet <file> <name>  a snippet in a file of snippets, and its unit test
   generate spec <component|route> the .fudspec criteria of a component or a page and their fixture

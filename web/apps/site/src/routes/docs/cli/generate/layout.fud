@@ -5,11 +5,11 @@
 
 <head>
   <title>fudic generate layout · Fudic</title>
-  <meta name="description" content="fudic generate layout crea un layout, el marco de las páginas de debajo, y su test unitario. Todas sus opciones.">
+  <meta name="description" content="fudic generate layout crea un layout, el marco de las páginas de debajo, su hoja y su test unitario. Todas sus opciones.">
   <link rel="canonical" href="https://fudic.dev/docs/cli/generate/layout">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate layout · Fudic">
-  <meta property="og:description" content="fudic generate layout crea un layout, el marco de las páginas de debajo, y su test unitario. Todas sus opciones.">
+  <meta property="og:description" content="fudic generate layout crea un layout, el marco de las páginas de debajo, su hoja y su test unitario. Todas sus opciones.">
   <meta property="og:url" content="https://fudic.dev/docs/cli/generate/layout">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -34,7 +34,7 @@
 
 <h1><code>fudic generate layout</code></h1>
 
-<p>Crea un layout en <code>src/layouts</code>, y su test unitario. Un layout es el marco en el que se escriben las páginas que tiene debajo.</p>
+<p>Crea un layout en <code>src/layouts</code>, su hoja en <code>src/styles</code>, que el layout enlaza, y su test unitario. Un layout es el marco en el que se escriben las páginas que tiene debajo, y su hoja estiliza lo que tienen fuera de los componentes: la cabecera, las columnas, el pie.</p>
 
 <ui-code>
 <pre><code>fudic generate layout &lt;name&gt;</code></pre>
@@ -64,6 +64,7 @@
     <tr><td><code>--dir &lt;path&gt;</code></td><td>Otra carpeta para los layouts. Por defecto, <code>src/layouts</code>.</td></tr>
     <tr><td><code>--sections &lt;a,b&gt;</code></td><td>Las secciones con nombre que sus páginas pueden rellenar, como <code>nav</code> o <code>aside</code>.</td></tr>
     <tr><td><code>--no-head</code></td><td>Sus páginas no pueden añadir nada al <code>&lt;head&gt;</code>.</td></tr>
+    <tr><td><code>--no-style</code></td><td>Sin hoja propia.</td></tr>
     <tr><td><code>--skip-test</code></td><td>Sin test unitario.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
     <tr><td><code>--force</code></td><td>Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.</td></tr>
@@ -81,7 +82,7 @@ fudic g l docs --sections nav,aside</code></pre>
 
 <h2 id="output">Lo que escribe</h2>
 
-<p>El layout que escribe <code>fudic g layout docs --sections nav,aside</code>:</p>
+<p>El layout que escribe <code>fudic g layout docs --sections nav,aside</code> en una app hecha con <code>fudic new</code>:</p>
 
 <ui-code>
 <pre><code>&lt;!DOCTYPE html&gt;
@@ -89,6 +90,14 @@ fudic g l docs --sections nav,aside</code></pre>
   &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
     &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    @@* The brand: its favicon, and its font fetched with the HTML instead of after the CSS. *@@
+    &lt;link rel="icon" href="../brand/favicon.svg"&gt;
+    &lt;link rel="preload" href="../brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin&gt;
+    &lt;link rel="stylesheet" href="../brand/fonts.css"&gt;
+    @@* The pages' own stylesheet: header, columns, footer. Components do not see it. *@@
+    &lt;link rel="stylesheet" href="../styles/docs.css"&gt;
+    @@* The page's one stylesheet, in the page: the style guide and every sheet above, pruned. *@@
+    &lt;link rel="stylesheet" href="fudic:css?inline"&gt;
     @@* Keep this line: fudic puts its scripts here. *@@
     &lt;script type="module" src="fudic:runtime"&gt;&lt;/script&gt;
     @@RenderHead()
@@ -103,6 +112,8 @@ fudic g l docs --sections nav,aside</code></pre>
 </ui-code>
 
 <h2 id="details">Detalles</h2>
+
+<p>La hoja de <code>_layout</code> es <code>src/styles/layout.css</code>. Va antes del marcador <code>fudic:css</code>, que la junta con el resto del CSS de la página (<a href="/docs/styles/delivery#one-sheet">Una hoja por página</a>).</p>
 
 <p>Si el layout está en una librería, las apps que lo usan lo enlazan por el nombre del paquete: <code>&lt;link rel="layout" href="@@shop/ui/layouts/main.fud"&gt;</code>.</p>
 

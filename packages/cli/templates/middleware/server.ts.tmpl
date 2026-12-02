@@ -1,0 +1,5 @@
+import { {{symbol}} } from 'fudic:{{id}}';
+
+// Around the handler of each call that uses {{name}}: refuse it with a throw, or leave something
+// in ctx (declare it under `adds`) and let it go on.
+{{symbol}}.server((ctx, next) => next(ctx));

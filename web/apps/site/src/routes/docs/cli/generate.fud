@@ -48,14 +48,16 @@
   <tbody>
     <tr><td><a href="/docs/cli/generate/component"><code>component</code></a> <code>c</code></td><td>Un componente en su carpeta, con su test unitario, sus criterios y su fixture.</td></tr>
     <tr><td><a href="/docs/cli/generate/page"><code>page</code></a> <code>p</code></td><td>Una página y su test unitario.</td></tr>
-    <tr><td><a href="/docs/cli/generate/layout"><code>layout</code></a> <code>l</code></td><td>Un layout y su test unitario.</td></tr>
+    <tr><td><a href="/docs/cli/generate/layout"><code>layout</code></a> <code>l</code></td><td>Un layout, su hoja y su test unitario.</td></tr>
     <tr><td><a href="/docs/cli/generate/app"><code>app</code></a> <code>a</code></td><td>Otra app en el workspace.</td></tr>
     <tr><td><a href="/docs/cli/generate/lib"><code>lib</code></a></td><td>Una librería de componentes en el workspace.</td></tr>
     <tr><td><a href="/docs/cli/generate/guide"><code>guide</code></a></td><td>Una copia de la guía de estilos entera, para cambiarla. Es <code>fudic guide eject --all</code>.</td></tr>
     <tr><td><a href="/docs/cli/generate/service"><code>service</code></a></td><td>Un servicio que se pide con <code>inject()</code>.</td></tr>
     <tr><td><a href="/docs/cli/generate/form"><code>form</code></a></td><td>Un formulario y su test unitario.</td></tr>
     <tr><td><a href="/docs/cli/generate/pipe"><code>pipe</code></a></td><td>Un pipe: su contrato, su implementación y su test unitario.</td></tr>
-    <tr><td><a href="/docs/cli/generate/style"><code>style</code></a></td><td>Una hoja global del proyecto.</td></tr>
+    <tr><td><a href="/docs/cli/generate/middleware"><code>middleware</code></a></td><td>Un middleware: su <code>.fudapi</code> y las mitades que declara.</td></tr>
+    <tr><td><a href="/docs/cli/generate/rule"><code>rule</code></a></td><td>Una regla de validación: su <code>.fudapi</code> y su <code>check</code>.</td></tr>
+    <tr><td><a href="/docs/cli/generate/style"><code>style</code></a></td><td>Una hoja del proyecto, global o para los componentes que la eligen.</td></tr>
     <tr><td><a href="/docs/cli/generate/snippet"><code>snippet</code></a></td><td>Un snippet en un fichero de snippets, y su test unitario.</td></tr>
     <tr><td><a href="/docs/cli/generate/spec"><code>spec</code></a> <code>s</code></td><td>Los criterios <code>.fudspec</code> de un componente o de una página.</td></tr>
     <tr><td><a href="/docs/cli/generate/flow"><code>flow</code></a></td><td>Los criterios <code>.fudspec</code> de un flujo entre páginas.</td></tr>

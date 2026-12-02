@@ -66,6 +66,20 @@ componente; falta verlo en el navegador.
 Comprobado con un servidor de prueba detrás del proxy y un cliente que cancela; falta verlo con
 la app y el navegador.
 
+### CLI-12. Un middleware y una regla generados funcionan en el navegador
+
+1. En una copia de `tutorials/custom-rules`, `npx fudic g rule no-spaces` y cambia su `check`
+   por `(value) => !value.includes(' ')`. En `src/forms/signup.fudapi`, añade al campo `alias`
+   la línea `no-spaces  "No spaces."`.
+2. `npx fudic dev`, abre el formulario y escribe «a b»: sale «No spaces.» mientras escribes.
+3. `npx fudic g middleware stamp --client` y, en `src/browser/middlewares/stamp.ts`, pon antes
+   del `next(ctx)` un `console.info(ctx.name)`. Añade `use stamp` al `chain` de
+   `src/http.fudapi` (créalo si no está). Al enviar el formulario, la consola del navegador dice
+   el nombre de la llamada.
+
+Comprobado: los ficheros generados pasan `tsc` y el build los mete en el servidor; falta verlos
+ejecutarse en el navegador, en una página que los use.
+
 ## Pendientes de antes
 
 ### 34. `Ctrl+/` comenta con el de VS Code

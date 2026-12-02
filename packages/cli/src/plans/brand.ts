@@ -93,10 +93,16 @@ export function brandLibFiles(dir: string, pkgName: string): readonly ScaffoldFi
 /**
  * The lines of a layout's `<head>` that link the brand from `base` — `../brand` in a standalone
  * app, `@@scope/brand` in a workspace — and the marker of the page's stylesheet. With no brand
- * (`base` absent: a project made before SDD-89), the marker alone.
+ * (`base` absent: a project made before SDD-89), the marker alone. With `sheet`, the layout's own
+ * stylesheet goes before the marker, which takes it in with the rest (CLI-7).
  */
-export function brandHead(base: string | undefined): string {
+export function brandHead(base: string | undefined, sheet?: string): string {
+  const own =
+    sheet === undefined
+      ? []
+      : ["    @* The pages' own stylesheet: header, columns, footer. Components do not see it. *@", `    <link rel="stylesheet" href="${sheet}">`];
   const marker = [
+    ...own,
     "    @* The page's one stylesheet, in the page: the style guide and every sheet above, pruned. *@",
     '    <link rel="stylesheet" href="fudic:css?inline">',
   ];

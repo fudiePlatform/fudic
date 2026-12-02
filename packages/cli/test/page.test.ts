@@ -234,7 +234,7 @@ describe('g page', () => {
 describe('g layout', () => {
   it('emits one @RenderSection per name, a single @RenderBody and a @RenderHead', async () => {
     const fs = projectFs();
-    const plan = await planLayout('_layout', { cwd: CWD, force: false, dir: 'layouts', sections: ['nav', 'aside'], head: true, test: true }, fs);
+    const plan = await planLayout('_layout', { cwd: CWD, force: false, dir: 'layouts', sections: ['nav', 'aside'], head: true, test: true, style: false }, fs);
     const change = plan.changes[0]!;
     expect(change.path).toBe('layouts/_layout.fud');
 
@@ -249,10 +249,32 @@ describe('g layout', () => {
 
   it('--no-head omits @RenderHead()', async () => {
     const fs = projectFs();
-    const plan = await planLayout('_layout', { cwd: CWD, force: false, dir: 'layouts', sections: [], head: false, test: true }, fs);
+    const plan = await planLayout('_layout', { cwd: CWD, force: false, dir: 'layouts', sections: [], head: false, test: true, style: false }, fs);
     const parsed = parseFud(contentsOf(plan.changes[0]));
     expect(parsed.doc.type).toBe('layout-document');
     if (parsed.doc.type !== 'layout-document') return;
     expect(parsed.doc.renderHead).toBeUndefined();
+  });
+
+  // CLI-7: the light DOM of its pages is styled by a sheet the layout links.
+  it.each([
+    ['docs', 'src/layouts', 'src/styles/docs.css', '../styles/docs.css', '  ../styles/docs.css      '],
+    ['_layout', 'src/frames', 'src/styles/layout.css', '../styles/layout.css', '  ../styles/layout.css    '],
+  ])('%s in %s writes %s and links it before the marker', async (name, dir, sheet, href, row) => {
+    const fs = projectFs();
+    const plan = await planLayout(name, { cwd: CWD, force: false, dir, sections: [], head: true, test: false, style: true }, fs);
+    expect(plan.errors).toEqual([]);
+    expect(plan.changes.map((change) => change.path)).toEqual([`${dir}/${name}.fud`, sheet]);
+    const layout = contentsOf(plan.changes[0]);
+    expect(layout.indexOf(`<link rel="stylesheet" href="${href}">`)).toBeLessThan(layout.indexOf('fudic:css'));
+    expect(parseFud(layout).diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    expect(contentsOf(plan.changes[1])).toBe(`/* The pages of ${name}.fud: header, columns, footer. Components do not see it: they have their own sheets. */\nbody {\n}\n`);
+    expect(plan.report).toContain(`${row}its stylesheet: the pages' header, columns, footer`);
+  });
+
+  it('a sheet already there: FUD0443, as any file it would overwrite', async () => {
+    const fs = projectFs({ 'src/styles/docs.css': 'body {}\n' });
+    const plan = await planLayout('docs', { cwd: CWD, force: false, dir: 'src/layouts', sections: [], head: true, test: false, style: true }, fs);
+    expect(plan.errors.map((e) => e.code)).toEqual(['FUD0443']);
   });
 });
