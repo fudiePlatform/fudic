@@ -381,7 +381,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   no tiene la forma `create  …` de los demás generadores.
 
 
-## 23. La guía de `fudic new` trae una fuente de 344 KB, y su cursiva de 379 KB
+## 23. La guía de `fudic new` trae una fuente de 344 KB, y su cursiva de 379 KB — Resuelto el 2026-12-02
 
 - **Qué pasó.** Lo vio Pedro al medir con Lighthouse (2026-11-25): la guía que crea la CLI
   (`packages/cli/templates/guide/`) carga `InterVariable.woff2`, de 352.240 bytes, y
@@ -400,6 +400,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   cinco pasadas, alguna da 89–91); con una imagen y un párrafo, 90 en todas, con el primer pintado en
   2,8 s. Quitando los dos `@font-face`, `"Inter"` y `fonts/`, 100 en todas (0,9 s). La frase de
   arriba, «ninguna app recién creada saca 100», vale en cuanto la página tiene texto.
+- **Resuelto el 2026-12-02.** `@fudic/guide` ya no trae la fuente: `fudic new` escribe la marca en `src/brand/` con Inter Tight recortada (unos 23 KB, sin cursiva) y su licencia, y el layout la enlaza. Quitarla es borrar `fonts.css`, `fonts/` y sus dos líneas (SDD-89).
 
 ## 24. `fudic g api` instala una dependencia sin decirlo
 

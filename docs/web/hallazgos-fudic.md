@@ -92,7 +92,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   está junto al `.fud` se resuelve como paquete, por sus `exports` (`@@fudic/guide/fonts/…` en el
   layout de la documentación); y `FUD0363` se dice aunque el fichero sea de una librería.
 
-## 4. La guía no puede pedir que se precargue su fuente
+## 4. La guía no puede pedir que se precargue su fuente — Resuelto el 2026-12-02
 
 - **Qué pasó.** Lighthouse en móvil daba **92** en `/docs/getting-started` (FCP 2,6 s) frente al
   100 de `examples/basic/hidratacion` (`preview:nosw`). Medido factor a factor, la causa eran las
@@ -110,6 +110,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   `<link rel="preload" as="font" type="font/woff2" crossorigin>` y su Early Hint en cada página
   que enlaza la guía. Si la CLI llega a instalar fuentes (algo como `fudic add font`), que
   automatice el recorte: el usuario no debería tocar Python.
+- **Resuelto el 2026-12-02.** Con SDD-89 la fuente es de la marca del proyecto (`src/brand/`, o `libs/brand` en un workspace) y la precarga la escribe el layout que crea la CLI. Un `<link rel="preload" as="font">` del `<head>` entra en las early hints de la ruta, detrás de la hoja y con su `type` y su `crossorigin`. No hace falta un campo `guide.preload`.
 
 ## 5. `assets.headers` no cubre los ficheros que Fudic emite, y no deja agrupar rutas
 
@@ -1947,7 +1948,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   responder `304` cuando coincide, sin romper la CSP. Queda por comprobar qué hacen los ficheros
   estáticos que salen con `no-cache` en el servidor de Node.
 
-## 108. La guía y el favicon no tienen marcador en el layout, y la guía no puede ir en línea
+## 108. La guía y el favicon no tienen marcador en el layout, y la guía no puede ir en línea — Resuelto el 2026-12-02
 
 - **Qué pasó.** Lo propuso Pedro (2026-11-27), al pasar la guía a `@fudic/guide`. Hoy la guía se
   enlaza sola por ser una dependencia, y el favicon solo puede venir de su campo `guide.icon`:
@@ -1964,6 +1965,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `<link rel="icon" href="fudic:favicon">`, que la app pueda cambiar por el suyo. Y resolver un
   `href` con nombre de paquete en cualquier `<link>` (nº 3), para apuntar a un favicon o una
   fuente de una librería. Toca el compilador y el plugin de Vite: va con un SDD propio.
+- **Resuelto el 2026-12-02.** Con SDD-89, `fudic:css` en el `<head>` del layout junta la guía y todas las hojas de la página, podadas, en una sola hoja: enlazada, o en un `<style>` con nonce con `fudic:css?inline`. El favicon y el manifest se escriben con un `<link>` normal, sin marcador. fudic.dev ya va así.
 
 ## 109. Un emisor dentro de otro componente no levanta a sus receptores del bus
 

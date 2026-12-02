@@ -17,11 +17,11 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 25 | 23 |  | 2 |
+| @fudic/compiler | 25 | 24 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 22 | 3 |  | 19 |
-| @fudic/config | 5 | 3 | 1 | 1 |
+| @fudic/vite | 22 | 4 |  | 18 |
+| @fudic/config | 5 | 4 | 1 | 0 |
 | @fudic/server | 4 | 3 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 37 | 2 | 1 | 34 |
+| @fudic/cli | 37 | 3 | 1 | 33 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **157** | **84** | **2** | **71** |
+| **Total** | **157** | **88** | **2** | **67** |
 
 ## Cómo se arreglan
 
@@ -117,7 +117,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 91 | Una página no puede usar un custom element que no sea un `.fud` (se hace; la forma, al implementarlo) |
 | ✅ 94 | `FUD0907` sobre `window`: un mensaje propio para los globales del navegador (→ documentación: `FUD0907.md`) |
 | ✅ 97 | Un `<script src>` en el cuerpo sale sin nonce (lleva el nonce siempre) |
-| 108 | Marcadores `fudic:guide` (con `?inline`) y `fudic:favicon` en el layout (→ `vite`) |
+| ✅ 108 | Marcadores `fudic:guide` (con `?inline`) y `fudic:favicon` en el layout (→ `vite`) |
 | ✅ 110 | La vista de un `task` no se repinta con `progress()` ni con un `error()` en cola |
 
 ### @fudic/language-core: proyección y tipos (4)
@@ -141,7 +141,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | Nº | Hallazgo |
 |---|---|
 | ✅ 1 | La preview no comprime |
-| 4 | Precargar las fuentes de la guía (→ `config`) |
+| ✅ 4 | Precargar las fuentes de la guía (→ `config`) |
 | ✅ 5 | Falso positivo de FUD1552 en `isHashedName`; que `/_fudic/` sea de Fudic (→ `config`) |
 | 13 | Los diagnósticos de `sw.json` se pierden |
 | 15 | `"dev": "preview"` no pinta |
@@ -167,7 +167,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 4 | `"guide": { "preload": [...] }` |
+| ✅ 4 | `"guide": { "preload": [...] }` |
 | ✅ 5 | Plantilla de `assets.headers`, varias rutas por bloque, bloque vacío como error, aviso por la coma |
 | ✅ CLI-9 | `assets.headers` de `fudic new` deja sin caché lo que emite Fudic (se arregla con el 5) |
 | ◐ 96 | `Permissions-Policy` solo se comprueba por su sintaxis (→ `vite`: `fudic dev` sigue mandando el valor tras el `FUD1543`) |
@@ -289,7 +289,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | CLI-20 | `fudic new` solo configura el MCP para Claude Code (la parte que queda) |
 | CLI-21 | `g component` y `g page` no aceptan `--purpose` |
 | CLI-22 | `g error-page --layout` resuelve la ruta de tres formas; «Created … in » |
-| CLI-23 | La guía de `fudic new` trae una fuente de 344 KB y su cursiva de 379 KB |
+| ✅ CLI-23 | La guía de `fudic new` trae una fuente de 344 KB y su cursiva de 379 KB |
 | CLI-24 | `g api` y `g page --server` instalan `@fudic/http` sin decirlo |
 | CLI-25 | `g style` deja la hoja en la raíz del proyecto; «Created … in » |
 | CLI-26 | `g form` y `add forms` no añaden `@fudic/http`: los dos la añaden |
