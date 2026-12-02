@@ -10,6 +10,16 @@ describe('linkValue', () => {
     expect(linkValue({ href: '/assets/a.css', rel: 'preload', as: 'style' })).toBe('</assets/a.css>; rel=preload; as=style');
     expect(linkValue({ href: '/m.js', rel: 'modulepreload' })).toBe('</m.js>; rel=modulepreload');
   });
+
+  it('a font carries its type and its CORS mode (SDD-89 §3.4)', () => {
+    const font = { href: '/assets/f.woff2', rel: 'preload', as: 'font', type: 'font/woff2' } as const;
+    expect(linkValue({ ...font, crossorigin: '' })).toBe('</assets/f.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin');
+    expect(linkValue({ ...font, crossorigin: 'anonymous' })).toBe('</assets/f.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin');
+    expect(linkValue({ ...font, crossorigin: 'use-credentials' })).toBe(
+      '</assets/f.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin="use-credentials"',
+    );
+    expect(linkValue({ href: '/f.woff2', rel: 'preload', as: 'font' })).toBe('</f.woff2>; rel=preload; as=font');
+  });
 });
 
 describe('routeHints', () => {

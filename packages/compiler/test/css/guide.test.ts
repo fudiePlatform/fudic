@@ -56,7 +56,9 @@ describe('readGuide over the template (criterion 2)', () => {
     const css = read.value.sheet.css;
     expect(css).not.toContain('@import');
     expect(css).toContain(':root');
-    expect(css).toContain('@font-face');
+    // The font is the brand's, not the guide's (SDD-89 §3.1): the guide names it and declares none.
+    expect(css).toContain('"Inter Tight"');
+    expect(css).not.toContain('@font-face');
     expect(css).toContain('box-sizing: border-box');
     expect(css).toContain(':where(button)');
   });
