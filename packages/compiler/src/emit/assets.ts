@@ -122,6 +122,17 @@ export class AssetLinker {
   }
 
   /**
+   * The published URL of a linkable, existing asset when the host names it — or `null`: what a
+   * hint before the page needs, which is a constant and never a binding (SDD-89 §3.4). It records
+   * nothing: the element that names the asset is what reports it missing.
+   */
+  urlOf(spec: string, origin: AssetOrigin = 'head'): string | null {
+    if (!this.#enabled || this.#url === undefined || !AssetLinker.linkable(spec)) return null;
+    if (this.#exists && !this.#exists(AssetLinker.filePath(spec))) return null;
+    return this.#url(spec, origin);
+  }
+
+  /**
    * The binding for a linkable, existing asset — or `null` to keep the literal. `null`
    * means: linking off, an already-final URL, or a missing file (recorded for FUD0363,
    * left as a literal so the build does not abort — §4.5/§6.13).

@@ -329,6 +329,10 @@ acción 3, el componente no avisa de que le falta `input`.
 4. El aplanado (SDD-49) resuelve cada `@import "./x.css"` al fichero que ganó.
 5. La poda sigue igual, con los trozos adoptables que SDD-79 §4.3 define, leídos de los ficheros
    que ganaron. La entrega la decide el marcador (§3.6).
+6. En una página, un nombre de pieza es **una** hoja: la de la cadena de la página. Un componente
+   de una librería que adopta `button` en una página de la app recibe el `button` que extrajo la
+   app, igual que la guía de documento de esa página. Fuera de la app (el banco de la librería, su
+   propio build) recibe el de su cadena.
 
 ### 4.2. La fuente no se poda por estar en otra hoja
 

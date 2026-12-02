@@ -8,7 +8,7 @@
  */
 
 import type { AttributeValuePart, ElementNode, HtmlContent } from '../html/index.js';
-import { isComponentLink, isLayoutLink, isServerLink, isSnippetLink } from '../document/index.js';
+import { cssMarkerForm, isComponentLink, isLayoutLink, isServerLink, isSnippetLink } from '../document/index.js';
 import type { Span } from '../types/index.js';
 import type { StyleNode } from '../css/index.js';
 import type { ComponentGraph, ResolvedComponent, ResolvedLayout } from './resolve.js';
@@ -44,6 +44,7 @@ export const HEAD_NEEDS = {
   styleModules: [{ loads: 'inline-style', piece: 'the style modules' }],
   headStyle: [{ loads: 'inline-style', piece: 'a <style> of the head' }],
   embeddedSheet: [{ loads: 'inline-style', piece: 'an embedded stylesheet' }],
+  pageSheet: [{ loads: 'inline-style', piece: "the page's stylesheet" }],
   headScript: [{ loads: 'script', piece: 'a <script src> of the head' }],
   importMap: [{ loads: 'inline-script', piece: 'the import map' }],
 } as const satisfies Readonly<Record<string, readonly CspNeed[]>>;
@@ -149,6 +150,30 @@ export function deliveredSheet(
   return prunableHref(el, linker, resolve) !== null;
 }
 
+/** The attributes a `<link>` may carry and still join the page's stylesheet: `media` becomes `@media`. */
+const MERGEABLE_ATTRS = new Set(['rel', 'href', 'media']);
+
+/**
+ * Whether this element of a `<head>` joins the page's one stylesheet at `fudic:css` (SDD-89
+ * §4.3): a `<style>` whose attributes carry no `@`, or a sheet the route prunes whose only
+ * attributes are `rel`, `href` and `media`. A sheet of another origin or of `public/` is not
+ * pruned, and a `title` or a `disabled` say something CSS cannot: both stay where they are.
+ */
+export function mergeableSheet(
+  el: ElementNode,
+  linker: AssetLinker,
+  resolve: (href: string) => string = (href) => href,
+): boolean {
+  if (el.name === 'style') return !interpolatesAttrs(el);
+  if (!el.attributes.every((a) => typeof a.name === 'string' && MERGEABLE_ATTRS.has(a.name.toLowerCase()))) return false;
+  return prunableHref(el, linker, resolve) !== null;
+}
+
+/** The `media` of a `<link>` that joins the page's stylesheet, or `null` when it has none. */
+export function mergedMedia(el: ElementNode): string | null {
+  return el.name === 'link' ? literalAttr(el, 'media') : null;
+}
+
 /**
  * The `href` of a `<link rel="stylesheet">` the page links as the author wrote it, to hint
  * before the page (SDD-73 §3.4), or `null`: a root-absolute file of `public/` or a sheet of
@@ -207,6 +232,27 @@ function headStyleExpr(source: string, el: ElementNode, linker: AssetLinker): st
     `'<style' + $nonce + ${JSON.stringify(attrs)} + '>' + ` +
     `${linker.cssTemplate(compactStyleCss(body))} + '</style>'`
   );
+}
+
+/**
+ * The sheets of a `<head>` that join the page's stylesheet, as they are, for a build that does
+ * not prune (the dev server, SDD-89 §4.3): `fudic:css` only fixes where they go, each in its
+ * own element so a change reloads one file. One JS expression, `''` with none.
+ */
+export function joinedSheetsExpr(
+  source: string,
+  head: ElementNode | undefined,
+  linker: AssetLinker,
+): { readonly expr: string; readonly joined: ReadonlySet<ElementNode>; readonly needs: readonly CspNeed[] } {
+  const joined = (head?.children ?? []).filter(
+    (c): c is ElementNode => c.type === 'element' && !isFrameworkLink(c) && mergeableSheet(c, linker),
+  );
+  const parts = joined.map((el) => headStyleExpr(source, el, linker) ?? headElementExpr(source, el, linker));
+  return {
+    expr: parts.length === 0 ? "''" : parts.join(' + '),
+    joined: new Set(joined),
+    needs: joined.some((el) => el.name === 'style') ? HEAD_NEEDS.headStyle : [],
+  };
 }
 
 /**
@@ -707,6 +753,12 @@ export function writeHeadElements(
      */
     readonly onRuntime?: (form: RuntimeForm) => void;
     /**
+     * What the `fudic:css` marker becomes here (SDD-89 §3.6): a layout writes a call to the
+     * route's `css()` slot, because the page's stylesheet is pruned for the page. Absent, the
+     * marker is not honoured.
+     */
+    readonly onCss?: () => void;
+    /**
      * What a prunable stylesheet becomes here (SDD-49 §4.6): a JS expression for its element,
      * or `null` for one this head writes as it always did. Absent — no pruning — and every
      * sheet is written as the author wrote it.
@@ -745,6 +797,10 @@ export function writeHeadElements(
     // for the rest, which is what stops a misplaced one (FUD0438) from being published as
     // an asset by a build that recovered from the error and carried on.
     if (isFrameworkLink(child)) continue;
+    if (options.onCss !== undefined && cssMarkerForm(child) !== null) {
+      options.onCss();
+      continue;
+    }
     const pruned = options.sheet?.(child) ?? null;
     if (pruned !== null) {
       w.line(`head += ${pruned};`);

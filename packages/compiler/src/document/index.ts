@@ -11,6 +11,16 @@ export type {
   SnippetDocument,
   SnippetHost,
 } from './nodes.js';
-export { structureDocument, isComponentLink, isLayoutLink, isSnippetLink, isServerLink } from './structure.js';
+export {
+  structureDocument,
+  isComponentLink,
+  isLayoutLink,
+  isSnippetLink,
+  isServerLink,
+  cssMarkerForm,
+  cssFormOf,
+  CSS_MARKER,
+  type CssForm,
+} from './structure.js';
 export { alreadyLinked, componentLinkAnchor, componentLinkTag, type LinkAnchor } from './anchor.js';
 export { fudComments, type FudComment } from './comments.js';
