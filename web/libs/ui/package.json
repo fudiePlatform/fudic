@@ -12,7 +12,8 @@
     "./*.fixture": "./src/components/*/*.fixture.ts",
     "./layouts/*.fud": "./src/layouts/*.fud",
     "./snippets/*.fud": "./src/snippets/*.fud",
-    "./pipes/*": "./src/pipes/*.ts"
+    "./pipes/*": "./src/pipes/*.ts",
+    "./brand/*": "./src/brand/*"
   },
   "scripts": {
     "test": "vitest run",

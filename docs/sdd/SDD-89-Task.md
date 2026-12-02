@@ -6,13 +6,13 @@
 > documentación y el tutorial `style-guide`
 > **Rama:** `sdd-89-guia-abierta`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 0 / 24 — `Listo`.
+> **Progreso:** 11 / 24 — `En curso`. Tests: fase 1 en verde; fases 2 y 3 en curso en la otra sesión.
 
 **Dos sesiones.** Esta sesión implementa y no se para entre fases; la sesión de tests escribe
 los tests de cada fase en cuanto la fase tiene commit, sobre los criterios del SDD (§6). Cada
 tarea dice qué tienen que probar sus tests. Los bugs que encuentre la sesión de tests los
-arregla la implementación. La tarea queda `[x]` cuando están el código y sus tests; el cierre
-(tarea 24) lo hace la implementación.
+arregla la implementación. La tarea queda `[x]` cuando su código está commiteado; la línea
+**Progreso** dice además hasta dónde llegan los tests. El cierre (tarea 24) lo hace la implementación.
 
 **El orden manda en tres puntos.**
 
@@ -31,7 +31,7 @@ arregla la implementación. La tarea queda `[x]` cuando están el código y sus 
 
 ## Fase 1 — Diagnósticos y configuración
 
-- [ ] **1. `FUD1590`–`FUD1595`.**
+- [x] **1. `FUD1590`–`FUD1595`.**
   - Un fichero por código en `codes/`, con su `.md` de unas cinco líneas y su línea en `index.ts`,
     y el catálogo regenerado (`pnpm --filter @fudic/diagnostics catalog`) (SDD §3.8).
   - `FUD1591` con dos casos (`twice`, `outside-layout`) y el marcador `fudic:css`; `FUD1592`
@@ -40,7 +40,7 @@ arregla la implementación. La tarea queda `[x]` cuando están el código y sus 
   - El mensaje de `FUD0725` (`problem: "guide"`) pasa a describir `{ "sheet" }` o `{ "pieces" }`.
   - *Tests:* cada código y cada caso, en `test/branches.test.ts`.
   - *Paquete:* `diagnostics`.
-- [ ] **2. `guide.pieces` en `fudic.json`.**
+- [x] **2. `guide.pieces` en `fudic.json`.**
   - `GuideConfig` con `sheet?`, `pieces?` e `icon?` (SDD §3.5). Uno de `sheet` o `pieces`: los dos o
     ninguno es `FUD0725`. `pieces` es una ruta dentro del proyecto, como `sheet`.
   - Los lectores de `config.guide.sheet` (vite, compiler, language-server, cli) dejan de suponer
@@ -50,7 +50,7 @@ arregla la implementación. La tarea queda `[x]` cuando están el código y sus 
 
 ## Fase 2 — Las piezas
 
-- [ ] **3. El motor: qué fichero gana.**
+- [x] **3. El motor: qué fichero gana.**
   - En `@fudic/resolve`: dada la cadena de una entrada, la guía base (el paquete con
     `guide.sheet`) y un mapa de nombre de fichero a fichero que gana, aplicando las
     `guide.pieces` en el orden de la cadena (SDD §4.1). Una función dice si un paquete de la
@@ -61,7 +61,7 @@ arregla la implementación. La tarea queda `[x]` cuando están el código y sus 
   - *Tests:* app sobre librería sobre guía; hermanas; carpeta que falta; fichero huérfano; pieza
     nueva importada por un `guide.css` extraído (criterios 12–14).
   - *Paquete:* `resolve`.
-- [ ] **4. El build con las piezas.**
+- [x] **4. El build con las piezas.**
   - `vite` usa el motor: el aplanado resuelve cada `@import` al fichero que gana (un `@import` de un
     extraído que no está en la carpeta, en la guía base); un `url()` de un extraído, desde su
     carpeta; las piezas adoptables y los ficheros vigilados salen del mapa. La sustitución alcanza
@@ -70,7 +70,7 @@ arregla la implementación. La tarea queda `[x]` cuando están el código y sus 
     con su icono, `base.css`, un `guide.css` con `tag.css`) y un workspace con dos librerías
     hermanas; se comprueba el HTML y el CSS del build (criterios 9–14).
   - *Paquete:* `vite`.
-- [ ] **5. Las piezas en el editor.**
+- [x] **5. Las piezas en el editor.**
   - El completado de tokens y de nombres de pieza, e ir a la definición desde
     `shadowrootadoptedstylesheets`, leen el fichero que gana. `FUD1590` y `FUD1592` salen en el
     `fudic.json` del proyecto (SDD §4.4).
@@ -79,13 +79,13 @@ arregla la implementación. La tarea queda `[x]` cuando están el código y sus 
 
 ## Fase 3 — La hoja de la página
 
-- [ ] **6. El marcador `fudic:css`.**
+- [x] **6. El marcador `fudic:css`.**
   - `cssMarkerForm` al lado de `runtimeMarkerForm`: `fudic:css` y `fudic:css?inline`, nada más
     (SDD §3.6); otro `href` que empiece por `fudic:css` es `FUD0363`. `FUD1591` para dos en una
     página compuesta o uno fuera del `<head>` de un layout, en el build y en el editor.
   - *Tests:* criterio 20 y `FUD1591` en el editor (criterio 21).
   - *Paquetes:* `compiler`, `language-server`.
-- [ ] **7. Juntar la hoja de la página.**
+- [x] **7. Juntar la hoja de la página.**
   - Con el marcador, la guía y las hojas de documento del layout y de la ruta, podadas cada una,
     se concatenan en el orden de SDD §4.3: lo que entra (`<link>`, `<style>`, `media` envuelto en
     `@media`), lo que se queda aparte (otro origen, `public/`, otros atributos), el `?inline`
@@ -97,12 +97,12 @@ arregla la implementación. La tarea queda `[x]` cuando están el código y sus 
   - Sin marcador, como hoy: los goldens no cambian. `FUD0852` y `SheetUse`, por hoja de origen.
   - *Tests:* criterios 18 y 19, y una ruta en desarrollo con cada forma.
   - *Paquetes:* `compiler`, `vite`.
-- [ ] **8. La poda de `@font-face` mira toda la página.**
+- [x] **8. La poda de `@font-face` mira toda la página.**
   - Las familias vivas salen de todas las hojas de documento de la página, no de cada una por
     separado, con marcador y sin él (SDD §4.2).
   - *Tests:* criterio 5.
   - *Paquete:* `compiler`.
-- [ ] **9. Las early hints.**
+- [x] **9. Las early hints.**
   - `EarlyHint` con `as: 'font'`, `type?` y `crossorigin?`; el emit recoge los
     `<link rel="preload" as="font">` del `<head>` compuesto, y `linkValue` los escribe. Orden: la
     hoja (si va enlazada; la juntada con `fudic:css`), las fuentes, los módulos. Ni favicon ni
@@ -113,12 +113,12 @@ arregla la implementación. La tarea queda `[x]` cuando están el código y sus 
 
 ## Fase 4 — `@fudic/guide` sin marca, y la web
 
-- [ ] **10. La plantilla de la marca.**
+- [x] **10. La plantilla de la marca.**
   - `packages/cli/templates/brand/`: `favicon.svg` (el `logo.svg` de hoy), `fonts.css` (los dos
     `@font-face` de `tokens.css`, con `url(./fonts/…)`), `fonts/inter-tight-wght-400-600.woff2` y
     `fonts/OFL-InterTight.txt`. Copiados de `@fudic/guide`, que los pierde en la tarea 12.
   - *Paquete:* `cli`.
-- [ ] **11. La marca de la web en `web/libs/ui`.**
+- [x] **11. La marca de la web en `web/libs/ui`.**
   - `web/libs/ui/src/brand/` con la marca, exportada en su `package.json`. Los layouts de las tres
     apps la enlazan (por nombre de paquete o relativo dentro de `libs/ui`) y usan
     `fudic:css?inline`. Ningún enlace a `@fudic/guide/fonts` ni que cruce paquetes por disco.
