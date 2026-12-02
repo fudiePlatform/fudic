@@ -6,7 +6,7 @@
 > documentación y el tutorial `style-guide`
 > **Rama:** `sdd-89-guia-abierta`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 22 / 24 — `En curso`. Implementación, tests (fases 1–6, en verde), documentación y tutorial hechos. Tarea 23: hallazgos resueltos; falta el SDD a `Hecho` en el cierre. El cierre (24) lo hace otra sesión: ver «Para el cierre».
+> **Progreso:** 23 / 24 — `Hecho`. Implementación, tests (fases 1–6, en verde), documentación, tutorial, hallazgos e índice. Queda el cierre (24), en otra sesión: ver «Para el cierre».
 
 **Dos sesiones.** Esta sesión implementa y no se para entre fases; la sesión de tests escribe
 los tests de cada fase en cuanto la fase tiene commit, sobre los criterios del SDD (§6). Cada
@@ -199,7 +199,7 @@ arregla la implementación. La tarea queda `[x]` cuando su código está commite
     la guía de estilos, de las hojas de la página y de la CLI (`new`, `generate guide`, `guide`
     nueva). El tutorial `style-guide` rehecho, con su solución en `tutorials/style-guide/` sacada
     de una ejecución real (SDD §4.7).
-- [ ] **23. Los hallazgos y el índice.**
+- [x] **23. Los hallazgos y el índice.**
   - «Resuelto el …» en los hallazgos 4 y 108 y en el CLI-23, y sus filas en
     `hallazgos-por-paquete.md` y la tabla «Avance». El SDD a `Hecho` y su fila de `INDEX.md`.
 - [ ] **24. El cierre.**

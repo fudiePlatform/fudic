@@ -1,7 +1,7 @@
 # SDD-89 — La guía abierta: la marca en el proyecto, piezas que se extraen y el CSS de la página en su sitio
 
-> **Estado:** `Listo` (revisado el 2026-12-01; rehecho el 2026-12-02 con `fudic:css` y las
-> acciones del editor).
+> **Estado:** `Hecho` (2026-12-02; revisado el 2026-12-01 y rehecho el 2026-12-02 con `fudic:css`
+> y las acciones del editor).
 > **Paquetes:** `@fudic/guide` · `@fudic/config` · `@fudic/compiler` · `@fudic/vite` ·
 > `@fudic/cli` · `@fudic/language-server` · `@fudic/diagnostics` · `web/` · documentación y el
 > tutorial `style-guide`
