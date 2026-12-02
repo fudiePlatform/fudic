@@ -187,10 +187,10 @@ export function copyToPageActions(
   const doc = cached.document;
   if (doc.type !== 'route-document' && doc.type !== 'layout-document') return [];
   const chain = elementChainAt(cached.html.children, offset);
-  const el = chain.at(-1);
-  if (el === undefined || el.name === 'head' || el.name === 'html' || el.name === 'body') return [];
+  const element = chain.at(-1);
+  if (element === undefined || element.name === 'head' || element.name === 'html' || element.name === 'body') return [];
   const ancestors = chain.slice(0, -1).reverse().map((a) => a.name);
-  return piecesForTag(pieces, el.name, ancestors).flatMap((name): CodeAction[] => {
+  return piecesForTag(pieces, element.name, ancestors).flatMap((name): CodeAction[] => {
     const piece = pieces.find((p) => p.name === name)!;
     const css = rebased(piece, cached.path, fs);
     const place =
@@ -202,7 +202,7 @@ export function copyToPageActions(
     const at = document.positionAt(place.at);
     return [
       {
-        title: `Copy the guide's styles for <${el.name}> into this page (${name})`,
+        title: `Copy the guide's styles for <${element.name}> into this page (${name})`,
         kind: 'refactor',
         edit: { changes: { [document.uri]: [{ range: { start: at, end: at }, newText: place.text }] } },
       },
@@ -239,7 +239,7 @@ export function copyToComponentActions(
   // The whole attribute rewritten: what stays, or nothing when it was the only name.
   const removal =
     rest.length === 0
-      ? { start: cached.source[attribute.span.start - 1] === ' ' ? attribute.span.start - 1 : attribute.span.start, end: attribute.span.end, text: '' }
+      ? { start: cached.source.slice(0, attribute.span.start).trimEnd().length, end: attribute.span.end, text: '' }
       : { start: attribute.span.start, end: attribute.span.end, text: `shadowrootadoptedstylesheets="${rest.join(' ')}"` };
   const pos = (n: number): { line: number; character: number } => document.positionAt(n);
   return [
