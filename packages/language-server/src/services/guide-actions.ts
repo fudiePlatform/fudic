@@ -145,8 +145,17 @@ function packageOf(root: string, fs: FileSystemScanner): Pick<FudicPackage, 'nam
 function elementChainAt(nodes: readonly HtmlContent[], offset: number): readonly ElementNode[] {
   for (const node of nodes) {
     if (node.type !== 'element') {
-      const children = (node as { children?: readonly HtmlContent[] }).children;
-      if (children !== undefined && node.span.start <= offset && offset < node.span.end) return elementChainAt(children, offset);
+      // A Razor construct (`@if`, `@foreach`, …) keeps its branches in fields of its own: every
+      // list of nodes it holds is walked, as the compiler's visitors walk them.
+      if (offset < node.span.start || offset >= node.span.end) continue;
+      for (const value of Object.values(node) as unknown[]) {
+        const lists = Array.isArray(value) ? [value] : typeof value === 'object' && value !== null ? Object.values(value).filter(Array.isArray) : [];
+        for (const list of lists as unknown[][]) {
+          const nodes = list.filter((n): n is HtmlContent => typeof n === 'object' && n !== null && 'type' in n && 'span' in n);
+          const found = elementChainAt(nodes, offset);
+          if (found.length > 0) return found;
+        }
+      }
       continue;
     }
     if (offset < node.span.start || offset >= node.span.end) continue;
