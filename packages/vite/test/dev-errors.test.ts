@@ -6,7 +6,7 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import type { ViteDevServer } from 'vite';
-import { oneVoice, overlayHtml, refused, toOverlay } from '../src/dev-errors.js';
+import { oneVoice, overlayHtml, refused, toOverlay, toTerminal } from '../src/dev-errors.js';
 import type { LiveCheck } from '../src/dev-typecheck.js';
 
 function devServer(base = '/') {
@@ -31,6 +31,24 @@ const checked = (problems: readonly { code: string; message: string; file: strin
   current: () => Promise.resolve({ problems: problems.map((p) => ({ ...p, span: { start: 0, end: 1 }, severity: 'error' as const })), project: [], inputs: [] }),
   blocking: () => Promise.resolve(undefined),
   dispose: () => undefined,
+});
+
+describe('toTerminal: what the preview writes (finding 78)', () => {
+  it('the stack of an error, its message when it has none, and anything else as text', () => {
+    const error = vi.fn();
+    const say = toTerminal({ error });
+    const thrown = new Error('cannot reach db');
+    say(thrown);
+    const bare = new Error('no stack');
+    delete (bare as { stack?: string }).stack;
+    say(bare);
+    say('a string');
+    expect(error.mock.calls).toEqual([
+      [thrown.stack, { timestamp: true }],
+      ['no stack', { timestamp: true }],
+      ['a string', { timestamp: true }],
+    ]);
+  });
 });
 
 describe('toOverlay: the overlay and the terminal (finding 73)', () => {

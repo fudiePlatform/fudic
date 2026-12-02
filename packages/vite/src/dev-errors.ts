@@ -3,10 +3,18 @@
  * terminal, Vite's overlay and the page itself — and that each is said once.
  */
 
-import type { ViteDevServer } from 'vite';
+import type { Logger, ViteDevServer } from 'vite';
 import type { WireDiagnostic } from '@fudic/diagnostics';
 import { toPosix } from '@fudic/typecheck/problems';
 import type { LiveCheck } from './dev-typecheck.js';
+
+/**
+ * What a handler or a `load` threw, in the terminal of `fudic preview` (finding 78): with its
+ * stack, as the overlay would show it in dev. The page keeps it to itself.
+ */
+export function toTerminal(logger: Pick<Logger, 'error'>): (error: unknown) => void {
+  return (error) => logger.error(error instanceof Error ? (error.stack ?? error.message) : String(error), { timestamp: true });
+}
 
 /**
  * An error of the app's own code, in Vite's overlay — while the page still answers with its

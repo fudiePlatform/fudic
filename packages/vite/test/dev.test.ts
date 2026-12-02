@@ -238,8 +238,10 @@ describe('dev — what is wrong before it starts (findings 13, 80, 96 and 113)',
     writeFileSync(join(dir, 'sw.json'), '{ shell');
     writeFileSync(join(dir, 'page.headers'), 'Permissions-Policy: camera=none\nX-Custom: 1\n');
     const errors: string[] = [];
+    const warnings: string[] = [];
     const logger = createLogger('silent');
     logger.error = (message) => void errors.push(message);
+    logger.warn = (message) => void warnings.push(message);
     const dev = await createServer({
       root: dir,
       customLogger: logger,
@@ -252,6 +254,7 @@ describe('dev — what is wrong before it starts (findings 13, 80, 96 and 113)',
       const at = `http://127.0.0.1:${(dev.httpServer!.address() as AddressInfo).port}`;
       expect(errors.some((e) => e.startsWith('page.headers:1:21 - error FUD1543'))).toBe(true);
       expect(errors.some((e) => e.includes('error FUD0390'))).toBe(true);
+      expect(warnings).toEqual([]);
       const page = await fetch(`${at}/`, { headers: { accept: 'text/html' } });
       expect(page.status).toBe(200);
       expect(page.headers.get('x-custom')).toBe('1');
@@ -261,6 +264,32 @@ describe('dev — what is wrong before it starts (findings 13, 80, 96 and 113)',
       expect([curl.status, curl.headers.get('content-type')]).toEqual([404, 'text/html; charset=utf-8']);
       const json = await fetch(`${at}/nope`, { headers: { accept: 'application/json' } });
       expect([json.status, json.headers.get('content-type')]).toEqual([404, 'application/problem+json']);
+    } finally {
+      await dev.close();
+    }
+  });
+
+  it('a warning of sw.json is said as a warning, and the worker keeps the rest', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fudic-dev-warn-'));
+    writeTypecheckConfig(dir);
+    mkdirSync(join(dir, 'src', 'routes'), { recursive: true });
+    writeFileSync(join(dir, 'src', 'routes', '_layout.fud'), LAYOUT);
+    writeFileSync(join(dir, 'src', 'routes', 'index.fud'), '<link rel="layout" href="./_layout.fud">\n<head><title>Home</title></head>\n<p>home</p>\n');
+    writeFileSync(join(dir, 'fudic.json'), JSON.stringify({ id: 'test' }));
+    writeFileSync(join(dir, 'sw.json'), JSON.stringify({ shell: [], resources: { a: { pattern: '/a/**', policy: 'cache-first', ttl: 'forever' } } }));
+    const warnings: string[] = [];
+    const logger = createLogger('silent');
+    logger.warn = (message) => void warnings.push(message);
+    const dev = await createServer({
+      root: dir,
+      customLogger: logger,
+      resolve: { alias: { ...runtimeAlias } },
+      plugins: [fudic({ liveCheck: false })],
+      server: { port: 0, host: '127.0.0.1' },
+    });
+    try {
+      await dev.listen();
+      expect(warnings.some((w) => w.includes('warning FUD0392') && w.includes('"forever"'))).toBe(true);
     } finally {
       await dev.close();
     }

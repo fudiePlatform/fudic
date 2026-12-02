@@ -919,7 +919,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-11-30.** `FUD1440` no mira el markup que trae un `@render`, igual que el editor,
   que no expande los snippets: `renderSnippet` ya no avisa en sus `<a>`, `<dt>`, `<dd>` ni `<svg>`.
 
-## 55. Los ejemplos de código no se colorean (pospuesto, después de todos los hallazgos)
+## 55. ~~Los ejemplos de código no se colorean~~ (descartado)
 
 - **Qué pasó.** Lo vio Pedro (2026-11-25): la portada colorea su ejemplo con `<span class="at">`
   y `<span class="str">` escritos a mano, y el resto de la web enseña el código sin color. Son
@@ -947,6 +947,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que Fudic coloree los bloques de código al compilar con sus propias
   gramáticas (por ejemplo, un `<pre><code data-lang="fud">` que el plugin de Vite resuelva), para
   que una web hecha con Fudic no tenga que montar el coloreado por su cuenta.
+- **Descartado el 2026-12-02.** En el framework, no: colorear el código solo lo necesitan la web y los tutoriales de este repo, y meterlo en `@fudic/vite` daría a todas las apps una dependencia (Shiki) y un `data-lang` que nadie más ha pedido. Si se hace, será una pieza de `web/` (un plugin en su `vite.config.ts` o un script antes del build) con las gramáticas de `packages/vscode/syntaxes/`, y con lo que cuenta «Lo que costaría».
 
 ## 56. El typecheck asigna mal los argumentos con nombre de un snippet si se salta uno
 

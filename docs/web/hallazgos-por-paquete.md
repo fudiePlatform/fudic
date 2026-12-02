@@ -20,7 +20,7 @@ aparece.
 | @fudic/compiler | 25 | 24 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 22 | 21 |  | 1 |
+| @fudic/vite | 21 | 21 |  | 0 |
 | @fudic/config | 5 | 5 |  | 0 |
 | @fudic/server | 4 | 3 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **158** | **108** |  | **50** |
+| **Total** | **157** | **108** |  | **49** |
 
 ## Cómo se arreglan
 
@@ -66,7 +66,7 @@ Tres cosas a tener en cuenta:
 - **Orden.** Primero un paquete pequeño, para fijar el ritmo (`api` o `transport`). Después `vite`,
   que es lo que más se nota en los tutoriales.
 
-No cuentan: el 2, el 26 y el 32 (descartados), el 28 y el 29 (duplicados del 5 y del 9), el 37 (resuelto) y el
+No cuentan: el 2, el 26, el 32 y el 55 (descartados; el 55, colorear el código, queda como tarea de `web/` si se quiere), el 28 y el 29 (duplicados del 5 y del 9), el 37 (resuelto) y el
 CLI-14 (resuelto). Del CLI-20 solo queda la parte que no se resolvió.
 
 ## Prioridad para el lanzamiento
@@ -136,7 +136,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 57 | FUD1152 con `<` sobre un `const` cuyo tipo es un literal |
 | ✅ 70 | Un fixture que no da una prop obligatoria no es un error: `$Props` llega como `any` a los `.ts` (desde `testing`) |
 
-### @fudic/vite (22)
+### @fudic/vite (21)
 
 | Nº | Hallazgo |
 |---|---|
@@ -148,7 +148,6 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 19 | Cualquier opción de `load` anula los `defaults`; nadie lee la opción `prerender` |
 | ✅ 52 | `window is not defined` si se lanza vite por su ruta |
 | ✅ 53 | Los componentes de `_error.fud` no se activan en el build |
-| 55 | Colorear el código (pospuesto) |
 | ✅ 62 | Un `.fudapi` nuevo no se ve hasta reiniciar |
 | ✅ 63 | Componentes nuevos dan errores falsos hasta reiniciar |
 | ✅ 67 | Se queda con un `.fud` o un `.fudapi` a medio escribir |

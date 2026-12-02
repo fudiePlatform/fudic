@@ -159,7 +159,7 @@ import {
   publicFilesOf,
   type EmittedNeeds,
 } from './headers.js';
-import { BuildReporter, reportText, type ReportContext } from './report.js';
+import { BuildReporter, reportText, type PluginLog, type ReportContext } from './report.js';
 import { startBackgroundCheck, type BackgroundCheck } from './background-check.js';
 import { summarize } from './typecheck.js';
 import {
@@ -192,7 +192,7 @@ import {
   type RenderModule,
 } from './serve.js';
 import { asError, NO_LIVE_CHECK, startLiveCheck } from './dev-typecheck.js';
-import { oneVoice, overlayHtml, refused, toOverlay } from './dev-errors.js';
+import { oneVoice, overlayHtml, refused, toOverlay, toTerminal } from './dev-errors.js';
 import { resilientChecker, startLiveChecker } from './live-checker.js';
 import {
   WRAPPER_PREFIX,
@@ -583,6 +583,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   const serverApi = (id: string): string | undefined => generatedText(id, 'server');
   /** The browser variant, as the link pass serves it to the pages the Service Worker renders. */
   const browserApi = (id: string): string | undefined => generatedText(id, 'browser');
+  /**
+   * What the link pass is handed for `fudic:<id>`: any generated module, a library's pipe
+   * included (SDD-71 §4.5), and not only when the app declares a `.fudapi` of its own.
+   */
+  const linkApi = (): typeof browserApi | undefined => (api.sources.length > 0 ? browserApi : undefined);
   const linkCheckIo = nodeLinkCheckIo();
   const runtimeFs = nodeRuntimeFs();
   /**
@@ -865,7 +870,18 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     diagnostics: readonly FudDiagnostic[],
     module?: string,
   ): Promise<void> => {
-    if (diagnostics.length > 0) await settleCheck(context);
+    const failure = diagnostics.length > 0 && verdict !== undefined ? await verdict : undefined;
+    if (failure !== undefined) {
+      // The typecheck stops the build, and what this batch had to say is said all the same: a
+      // `FUD0740` (the folder of pieces is not there) is the cause of the `FUD0744` the check
+      // found, and a build that only names the consequence sends the author to the wrong file.
+      const log = (line: PluginLog): never => {
+        logger?.error(line.message);
+        return undefined as never;
+      };
+      reporter.report({ warn: (line) => logger?.warn(line.message), error: log }, diagnostics, module);
+      context.error({ message: failure });
+    }
     reporter.report(context, diagnostics, module);
   };
 
@@ -1292,12 +1308,13 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           }),
           reporter,
           localeContext(),
-          api.sources.length > 0 ? browserApi : undefined,
+          linkApi(),
         );
         const rename = planRename(link.chunks.map((chunk) => chunk.fileName), DEV_BUILD);
-        const files = new Map(
-          link.chunks.map((chunk) => [rename.files.get(chunk.fileName) ?? chunk.fileName, rewriteReferences(chunk.code, rename.files)]),
-        );
+        // Two chunks that would take one name keep neither (`FUD0501` in a build): the worker asks
+        // for neither by a name it could find.
+        const code = new Map(link.chunks.map((chunk) => [chunk.fileName, chunk.code]));
+        const files = new Map([...rename.files].map(([from, to]) => [to, rewriteReferences(code.get(from)!, rename.files)]));
         return { files, link };
       };
       const devLinkOf = (): Promise<DevLink> => (devLink ??= linkNow());
@@ -1316,7 +1333,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
                   base: '/',
                   headers: devHeaders(),
                   serviceWorker: true,
-                  depsOf: (rb) => (link.entries.has(rb.route.pattern) ? chunkNamesOf(link.deps.get(rb.route.pattern) ?? []) : null),
+                  // Asked only of a route the link pass links (`isLinkable`), and it gave each one its deps.
+                  depsOf: (rb) => chunkNamesOf(link.deps.get(rb.route.pattern)!),
                 });
                 res.setHeader('Content-Type', 'application/json');
                 res.end(JSON.stringify(file));
@@ -1397,7 +1415,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
                 // (SDD-81 §8.2.10). An adapter in production is given one.
                 secret: process.env['FUDIC_SECRET'] ?? randomUUID(),
                 // What a handler or a `load` throws, in the terminal with its stack (finding 78).
-                onError: (error) => server.config.logger.error(error instanceof Error ? (error.stack ?? error.message) : String(error), { timestamp: true }),
+                onError: toTerminal(server.config.logger),
               }),
             ));
       const mount = (notFound: boolean) => (req: IncomingMessage, res: ServerResponse, next: (error?: unknown) => void): void => {
@@ -2099,9 +2117,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
               runtimeEntriesFor,
               reporter,
               localeContext(),
-              // Any generated module, a library's pipe included (SDD-71 §4.5): not only when the
-              // app declares a `.fudapi` of its own.
-              api.sources.length > 0 ? browserApi : undefined,
+              linkApi(),
             );
       // A nested build's output is emitted as an ASSET, so nothing writes its `.map` or
       // appends its `sourceMappingURL` unless we do (BUG-05 §4.3).

@@ -68,7 +68,8 @@ function recorder(warnings: string[]): Logger {
     info: noop,
     warn: (message: string) => warnings.push(message),
     warnOnce: (message: string) => warnings.push(message),
-    error: noop,
+    // What a failing typecheck prints, and what the build says before it stops with its count.
+    error: (message: string) => warnings.push(message),
     clearScreen: noop,
     hasErrorLogged: () => false,
     hasWarned: false,

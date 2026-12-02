@@ -69,6 +69,11 @@ describe('vite dev — "dev": "preview" (finding 15)', () => {
     // A name it never made goes on to the rest of the server.
     expect((await fetch(`${origin}/sw/c/nope-dev.js`)).status).toBe(404);
   }, 60_000);
+
+  it('a page the link pass cannot compile is an error of the server, not a manifest', async () => {
+    writeFileSync(join(root, 'src/routes/index.fud'), '<link rel="layout" href="./_layout.fud">\n<p>@(</p>\n');
+    await expect.poll(async () => (await fetch(`${origin}/fudic-routes.json`)).status, { timeout: 30_000, interval: 200 }).toBe(500);
+  }, 60_000);
 });
 
 describe('vite dev — "dev": "off"', () => {

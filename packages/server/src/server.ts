@@ -116,7 +116,10 @@ function pageBody(
 export function createServer(app: ServerApp, given: ServerOptions = {}): FudicServer {
   // An error that is not an `HttpError` is a bug of the app, and a 500 nobody hears of is a bug
   // nobody fixes (finding 78): without a listener of its own, it goes to the process's stderr.
-  const options: ServerOptions = { onError: (error) => console.error(error), ...given };
+  const options: ServerOptions & Required<Pick<ServerOptions, 'onError'>> = {
+    ...given,
+    onError: given.onError ?? ((error) => console.error(error)),
+  };
   const dev = options.dev === true;
   const secret = options.secret ?? (dev ? randomSecret() : undefined);
   const settings: ServerSettings = {
@@ -130,7 +133,7 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     ...(options.bench === true ? { bench: true } : {}),
     secureCookies: settings.secureCookies,
     ...(secret !== undefined ? { secret } : {}),
-    ...(options.onError !== undefined ? { onError: options.onError } : {}),
+    onError: options.onError,
     ...(options.uploads !== undefined ? { uploads: options.uploads } : {}),
     ...(options.spool !== undefined ? { spool: options.spool } : {}),
   });

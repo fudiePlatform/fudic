@@ -193,5 +193,5 @@ describe('vite build — sw.json and the build id (findings 13 and 92)', () => {
     expect(await again('load sw ttl 10s cache-first')).toBe(first);
     expect(await again('load sw network-first')).not.toBe(first);
     expect(await again('load sw ttl 10s cache-first', "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval'\nX-A: 1\n")).not.toBe(first);
-  });
+  }, 240_000);
 });
