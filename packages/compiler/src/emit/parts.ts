@@ -812,6 +812,11 @@ export function writeHeadElements(
       needs.push(...HEAD_NEEDS.headStyle);
       continue;
     }
+    // A `fudic:` reference that is no marker is a typo for one, and a link to nothing (FUD0363).
+    const framework = fudicReference(child);
+    if (framework !== null && cssMarkerForm(child) === null && runtimeMarkerForm(child) === null) {
+      options.linker.unknownMarker(framework);
+    }
     const form = options.onRuntime === undefined ? null : runtimeMarkerForm(child);
     if (options.onRuntime !== undefined && form !== null) {
       options.onRuntime(form);
@@ -830,6 +835,12 @@ export function writeHeadElements(
   guide();
   if (!injected && options.onInject !== undefined) options.onInject();
   return needs;
+}
+
+/** The literal `href` of a `<link>` or `src` of a `<script>` when it starts with `fudic:`, else `null`. */
+function fudicReference(el: ElementNode): string | null {
+  const value = el.name === 'link' ? literalAttr(el, 'href') : el.name === 'script' ? literalAttr(el, 'src') : null;
+  return value !== null && value.startsWith('fudic:') ? value : null;
 }
 
 /** A `<style>`, or a `<link>` whose `rel` names a stylesheet: what the guide goes before. */

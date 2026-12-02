@@ -116,6 +116,15 @@ export class AssetLinker {
     return this.#text(AssetLinker.filePath(spec));
   }
 
+  /**
+   * A `fudic:` reference of a `<head>` that is no marker (`fudic:cssx`, `fudic:runtimeish`): a
+   * typo, which names no file. Recorded as missing so the plugin says `FUD0363` (SDD-89 §3.6)
+   * instead of the page silently linking nothing.
+   */
+  unknownMarker(spec: string): void {
+    this.#missing.push(spec);
+  }
+
   /** Linkable specifiers that did not resolve to a file — the plugin reports them as FUD0363. */
   missing(): readonly string[] {
     return this.#missing;
