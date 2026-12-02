@@ -45,15 +45,16 @@ function wholeRange(text: string): { start: { line: number; character: number };
  * `node_modules` holds it, or — in a workspace, whose install is at the root — the library that
  * declares `guide.pieces`. `undefined` for a file that is not installed.
  */
-function consumerOf(file: string, fs: FileSystemScanner): string | undefined {
+function consumerOf(file: string, fs: FileSystemScanner): { readonly dir: string; readonly configText: string } | undefined {
   const at = file.indexOf('/node_modules/');
   if (at === -1) return undefined;
   const root = file.slice(0, at);
-  if (fs.readFile(`${root}/${CONFIG_FILE}`) !== undefined) return root;
+  const own = fs.readFile(`${root}/${CONFIG_FILE}`);
+  if (own !== undefined) return { dir: root, configText: own };
   for (const folder of ['libs', 'packages']) {
     for (const name of fs.readDirectory?.(`${root}/${folder}`) ?? []) {
       const text = fs.readFile(`${root}/${folder}/${name}/${CONFIG_FILE}`);
-      if (text !== undefined && /"pieces"\s*:/u.test(text)) return `${root}/${folder}/${name}`;
+      if (text !== undefined && /"pieces"\s*:/u.test(text)) return { dir: `${root}/${folder}/${name}`, configText: text };
     }
   }
   return undefined;
@@ -63,15 +64,15 @@ function consumerOf(file: string, fs: FileSystemScanner): string | undefined {
 export function extractPieceActions(path: string, fs: FileSystemScanner): CodeAction[] {
   const file = toPosix(path);
   if (!file.endsWith('.css')) return [];
-  const target = consumerOf(file, fs);
-  if (target === undefined) return [];
+  const consumer = consumerOf(file, fs);
+  if (consumer === undefined) return [];
+  const { dir: target, configText } = consumer;
   const gfs = guideFsOf(fs);
   const root = fs.realPath(target);
   const guide = chainGuide(dependencyChain(root, gfs), gfs, CONFIG_FILE);
   const name = file.slice(file.lastIndexOf('/') + 1);
   const wins = guide?.fileFor(name);
   if (wins === undefined || fs.realPath(wins.path) !== fs.realPath(file) || wins.from.root === root) return [];
-  const configText = fs.readFile(`${target}/${CONFIG_FILE}`) ?? '{}';
   const config = JSON.parse(configText) as { guide?: { pieces?: string; sheet?: string } };
   if (config.guide?.sheet !== undefined) return [];
   const folder = `${target}/${config.guide?.pieces ?? PIECES_DIR}`;
@@ -133,11 +134,12 @@ function rebased(piece: GuidePiece, at: string, fs: FileSystemScanner): string {
   });
 }
 
-/** A package root as `specifierOf` takes it, with the name its manifest declares. */
+/**
+ * A package root as `specifierOf` takes it, with the name its manifest declares. `root` is an
+ * answer of `owningPackage`, which only names a folder whose `package.json` it could read.
+ */
 function packageOf(root: string, fs: FileSystemScanner): Pick<FudicPackage, 'name' | 'root'> | undefined {
-  const text = fs.readFile(`${root}/package.json`);
-  if (text === undefined) return undefined;
-  const name = (JSON.parse(text) as { name?: unknown }).name;
+  const name = (JSON.parse(fs.readFile(`${root}/package.json`)!) as { name?: unknown }).name;
   return typeof name === 'string' ? { name, root } : undefined;
 }
 
@@ -228,10 +230,12 @@ export function copyToComponentActions(
   const piece = name === undefined ? undefined : pieces.find((p) => p.name === name.name);
   if (name === undefined || piece === undefined) return [];
   const css = rebased(piece, cached.path, fs);
-  const place =
-    intoHead(doc.head, css, true) ??
-    (doc.host === undefined ? undefined : { at: doc.host.span.start, text: `<head>\n  <style>\n${css.trim()}\n  </style>\n</head>\n\n` });
-  if (place === undefined) return [];
+  // A component with a template has its host: the template is the host's child. And its <head>,
+  // when it has one, is closed: one left open swallows the host, and then there is no template.
+  const place = intoHead(doc.head, css, true) ?? {
+    at: doc.host!.span.start,
+    text: `<head>\n  <style>\n${css.trim()}\n  </style>\n</head>\n\n`,
+  };
   const attribute = doc.template.attributes.find(
     (a) => typeof a.name === 'string' && a.name.toLowerCase() === 'shadowrootadoptedstylesheets',
   )!;

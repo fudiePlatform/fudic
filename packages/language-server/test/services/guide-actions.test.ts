@@ -357,6 +357,14 @@ describe('the edges of the actions', () => {
     expect(out).toContain('url(../../vendor/v.svg)');
   });
 
+  it('copy into a page whose <head> is left open: a layout has nowhere to write; a route writes a <head> after its layout link', () => {
+    const layout = open(`${APP}/src/layouts/_layout.fud`, '<!DOCTYPE html>\n<html>\n<head>@RenderHead()\n<body><but|ton>b</button>@RenderBody()</body>\n</html>\n');
+    expect(copyToPageActions(layout.cached, layout.document, layout.offset, layout.pieces, layout.fs)).toEqual([]);
+    const route = open(ROUTE, `${LINK}\n<head><title>t</title>\n<but|ton>b</button>\n`);
+    const [action] = copyToPageActions(route.cached, route.document, route.offset, route.pieces, route.fs);
+    expect(apply(route.text, Object.values(action!.edit!.changes!)[0]!)).toContain(`${LINK}\n<head>\n  <style>\n:where(button) { padding: 0; }`);
+  });
+
   it('copy into a component: the only name after a line break takes the attribute alone', () => {
     const o = open(COMPONENT, '<app-x>\n  <template shadowrootmode="open"\nshadowrootadoptedstylesheets="but|ton"><button>b</button></template>\n</app-x>\n');
     const out = apply(o.text, Object.values(copyToComponentActions(o.cached, o.document, o.offset, o.pieces, o.fs)[0]!.edit!.changes!)[0]!);
