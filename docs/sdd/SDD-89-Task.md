@@ -6,7 +6,7 @@
 > documentación y el tutorial `style-guide`
 > **Rama:** `sdd-89-guia-abierta`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 21 / 24 — `En curso`. Implementación, documentación y tutorial hechos. Tarea 23: hallazgos 4, 108, CLI-23 y CLI-36 resueltos; falta pasar el SDD a `Hecho` en el cierre. Tests: fases 1, 2, 3 y 6 en verde; 4 (tarea 13) y 5 en la otra sesión. El cierre (24) lo hace otra sesión.
+> **Progreso:** 22 / 24 — `En curso`. Implementación, tests (fases 1–6, en verde), documentación y tutorial hechos. Tarea 23: hallazgos resueltos; falta el SDD a `Hecho` en el cierre. El cierre (24) lo hace otra sesión: ver «Para el cierre».
 
 **Dos sesiones.** Esta sesión implementa y no se para entre fases; la sesión de tests escribe
 los tests de cada fase en cuanto la fase tiene commit, sobre los criterios del SDD (§6). Cada
@@ -129,7 +129,7 @@ arregla la implementación. La tarea queda `[x]` cuando su código está commite
   - Fuera `fonts/`, `logo.svg`, los `@font-face` de `tokens.css` y `guide.icon`; `files` y
     `exports` sin ellos; el README como dice el SDD §3.1 (criterio 1).
   - *Paquete:* `guide`.
-- [ ] **13. Lo que esperaba la marca dentro de la guía.**
+- [x] **13. Lo que esperaba la marca dentro de la guía.**
   - Los tests de `vite`, `compiler` y `workbench` que contaban con el favicon o la fuente de
     `@fudic/guide` pasan a contar con su ausencia, o con una marca en su fixture. Es de la sesión
     de tests; la implementación arregla el código si algo falla por él.
@@ -203,6 +203,15 @@ arregla la implementación. La tarea queda `[x]` cuando su código está commite
   - «Resuelto el …» en los hallazgos 4 y 108 y en el CLI-23, y sus filas en
     `hallazgos-por-paquete.md` y la tabla «Avance». El SDD a `Hecho` y su fila de `INDEX.md`.
 - [ ] **24. El cierre.**
+  - *Para el cierre (2026-12-02).* Cobertura medida por la sesión de tests: diagnostics, config y
+    resolve 100×4; compiler 99,60/99,04/99,64/99,82 (suelo 99,61/99,03/99,63/99,82: statements a
+    0,01 por ramas defensivas de `rejectMisplacedCss` en `document/structure.ts`); vite
+    99,40/96,98/99,55/99,62 (sobre su suelo); language-server 99,94/99,85/100/100, bajo su 100 por
+    ramas inalcanzables de `services/guide-actions.ts` (`configText ?? {}`, `packageOf` sin
+    `package.json`, `place` indefinido en página y componente): quitarlas o comentarlas; cli
+    98,4/96,3 (umbral 80/75), con `brand.ts` al 100 salvo una rama de la línea 135. Fallos ajenos a
+    SDD-89 en `pnpm test`: pares de fixes sin crear o rotos (FUD0058, 0096, 0097, 0161, 0295,
+    0991, 1154, 1155, 1156, 1445).
   - `pnpm typecheck`, `pnpm test`, `pnpm build` (con los ejemplos y la web) y la cobertura de cada
     paquete tocado: al 100 los que nacieron al 100, y `compiler` y `vite` sin bajar de lo que tenían
     (criterio 26). Las coberturas de una en una: bajo carga fallan por tiempo dos tests que no
