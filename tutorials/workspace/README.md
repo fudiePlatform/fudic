@@ -8,8 +8,8 @@ share, in one repo.
 - `libs/`: components your apps use. A library is not served.
 - The style guide is `@fudic/guide`, the one fudic.dev uses. Every app and library depends on it:
   every page links it, and a component adopts its pieces by name
-  (`shadowrootadoptedstylesheets="button"`). `libs/brand` holds the favicon, the font and the
-  pieces you extract: `fudic guide eject <piece>` copies one there to make it yours.
+  (`shadowrootadoptedstylesheets="button"`). `fudic guide list` shows its pieces and
+  `fudic guide eject <piece> --project <name>` makes one yours.
 
 ```sh
 pnpm dev        # every app on one port, each under its base URL
