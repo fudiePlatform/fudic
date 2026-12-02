@@ -85,6 +85,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   `workspace:*`. Además se quitó `"locales": ["es"]`, que `--locale es` escribe y la web aún no
   usa. **Qué debería hacer, además:** validar solo los proyectos que toca el comando, y no
   tratar como proyecto una carpeta que el `pnpm-workspace.yaml` no incluye.
+- **Resuelto el 2026-12-02.** Solo cuentan como proyectos las carpetas que lista el `packages` del `pnpm-workspace.yaml` (los fixtures y los tutoriales ya no). Con dos proyectos del mismo nombre, `--project` toma el más cercano al directorio actual; si ninguno lo es, `FUD0786` lista sus rutas y no elige. `FUD0782` nombra cada proyecto una vez.
 
 ## 6. `fudic g page --layout @web/ui/…` revienta, y la alternativa escribe una ruta frágil
 

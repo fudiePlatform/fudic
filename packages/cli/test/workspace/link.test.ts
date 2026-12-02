@@ -63,7 +63,7 @@ describe('fudic g component --project <lib> --in <a file of an app>', () => {
     expect(contentsOf(route)).toContain('<link rel="component" href="@mi-tienda/ui/ui-card.fud">');
     const manifest = plan.changes.find((change) => change.path === 'apps/web/package.json');
     expect(contentsOf(manifest)).toBe(
-      '{\n  "name": "@mi-tienda/web",\n  "dependencies": {\n    "@mi-tienda/ui": "workspace:*",\n    "@fudic/core": "1.0.0"\n  }\n}\n',
+      '{\n  "name": "@mi-tienda/web",\n  "dependencies": {\n    "@fudic/core": "1.0.0",\n    "@mi-tienda/ui": "workspace:*"\n  }\n}\n',
     );
     expect(JSON.parse(contentsOf(manifest))).toBeTruthy();
   });

@@ -149,7 +149,7 @@ dry run — nothing written
 <h2 id="global">Opciones de todos los comandos</h2>
 
 <ul>
-  <li><strong><code>--project &lt;name&gt;</code></strong>: el proyecto sobre el que actúa. Sin ella, actúa sobre el proyecto del <code>fudic.json</code> más cercano, buscando hacia arriba desde donde estás. Nunca elige uno por su cuenta.</li>
+  <li><strong><code>--project &lt;name&gt;</code></strong>: el proyecto sobre el que actúa, por el nombre de su carpeta. Solo cuentan las carpetas que lista el <code>packages</code> del <code>pnpm-workspace.yaml</code>. Si dos proyectos se llaman igual, gana el más cercano a donde estás; si ninguno lo es, no elige y dice dónde está cada uno. Sin ella, actúa sobre el proyecto del <code>fudic.json</code> más cercano, buscando hacia arriba desde donde estás. Nunca elige uno por su cuenta.</li>
   <li><strong><code>--dry-run</code></strong>: enseña los ficheros que crearía, cambiaría o borraría, con el diff de los que cambian, y no escribe nada. Un fichero que quedaría igual no sale.</li>
   <li><strong><code>--force</code></strong>: sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.</li>
   <li><strong><code>--json</code></strong>: lo que haría, en JSON y con el contenido de cada fichero, para que lo lea otro programa. Los mensajes para personas van entonces a la salida de error.</li>

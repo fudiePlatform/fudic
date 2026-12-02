@@ -74,7 +74,60 @@ export function workspaceRoot(cwd: string, io: ReadIo): string | null {
 }
 
 /**
+ * The `packages` of the `pnpm-workspace.yaml` at `root`: the globs pnpm takes its projects
+ * from, `!` ones included. `null` when there is no such file or it declares no `packages` — the
+ * file of an app alone that only keeps pnpm's settings (`overrides`, `allowBuilds`).
+ *
+ * Read by hand, as the rest of the CLI reads what it needs of a file: the list is either a
+ * block of `- 'glob'` lines or a flow `[a, b]`, and nothing else in the file matters here.
+ */
+export function workspacePackages(root: string, io: ReadIo): readonly string[] | null {
+  const file = joinPosix(root, WORKSPACE_FILE);
+  if (!io.exists(file)) return null;
+  const lines = io.read(file).split(/\r?\n/u);
+  const at = lines.findIndex((line) => /^packages\s*:/u.test(line));
+  if (at === -1) return null;
+  const unquote = (glob: string): string => glob.trim().replace(/^(['"])(.*)\1$/u, '$2');
+  const inline = /^packages\s*:\s*\[(.*)\]/u.exec(lines[at]!);
+  if (inline !== null) return inline[1]!.split(',').map(unquote).filter((glob) => glob !== '');
+  const globs: string[] = [];
+  for (const line of lines.slice(at + 1)) {
+    if (/^\s*(#.*)?$/u.test(line)) continue;
+    const item = /^\s+-\s+(.+?)\s*(?:#.*)?$/u.exec(line);
+    if (item === null) break;
+    globs.push(unquote(item[1]!));
+  }
+  return globs;
+}
+
+/**
+ * A pnpm glob as a test of a path relative to the root: `*` is any part of one segment, `**`
+ * any number of segments.
+ */
+function globTest(glob: string): RegExp {
+  const segments = glob.replace(/^\.\//u, '').replace(/\/+$/u, '').split('/');
+  const source = segments
+    .map((segment) => (segment === '**' ? '.*' : segment.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/gu, '\\$&')).join('[^/]*')))
+    .join('/');
+  return new RegExp(`^${source}$`, 'u');
+}
+
+/**
+ * Whether the directory at `relative` (to the root, `''` the root itself) is one of the
+ * workspace's packages. The root always is, as pnpm counts it; with no `packages`, every one.
+ */
+function inWorkspace(relative: string, globs: readonly string[] | null): boolean {
+  if (relative === '' || globs === null) return true;
+  const included = globs.filter((glob) => !glob.startsWith('!')).some((glob) => globTest(glob).test(relative));
+  return included && !globs.filter((glob) => glob.startsWith('!')).some((glob) => globTest(glob.slice(1)).test(relative));
+}
+
+/**
  * Every fudic project under `root`. Empty outside a workspace; never throws.
+ *
+ * Only the folders pnpm takes as packages (CLI-5): a fixture or a tutorial that lives in the
+ * repo with a `fudic.json` and outside `packages` is not a project of this workspace, and a
+ * name it shares with one is not a second candidate for `--project`.
  *
  * `node_modules` and `dist` are pruned exactly as `walkFud` prunes them: an installed
  * dependency that happens to be a fudic library is not a project of THIS workspace, and a
@@ -87,8 +140,10 @@ export function workspaceRoot(cwd: string, io: ReadIo): string | null {
 export function findProjects(root: string, io: ReadIo): readonly Project[] {
   const found: Project[] = [];
 
+  const top = normalize(root);
+  const globs = workspacePackages(top, io);
   const visit = (dir: string): void => {
-    const { config } = readProjectConfig(dir, io);
+    const { config } = inWorkspace(dir.slice(top.length + 1), globs) ? readProjectConfig(dir, io) : { config: null };
     if (config !== null) found.push({ name: nameOf(dir), path: dir, config });
     // Sorted, so the order a command reports projects in does not depend on the order the
     // filesystem happens to hand back its entries.
@@ -99,8 +154,39 @@ export function findProjects(root: string, io: ReadIo): readonly Project[] {
     }
   };
 
-  visit(normalize(root));
+  visit(top);
   return found;
+}
+
+/** What `--project <name>` finds: the project, several equally near, or none. */
+export type Named =
+  | { readonly project: Project }
+  | { readonly ambiguous: readonly Project[] }
+  | { readonly none: true };
+
+/** How many directories `a` and `b`, absolute POSIX, share from the top. */
+function shared(a: string, b: string): number {
+  const left = a.split('/');
+  const right = b.split('/');
+  let n = 0;
+  while (n < left.length && left[n] === right[n]) n += 1;
+  return n;
+}
+
+/**
+ * The project of `projects` named `name`, as `--project` means it. Two projects may share a
+ * folder name — `ui` in an example and in the website of one repo —: the nearer to `cwd` wins,
+ * the one whose path shares more of `cwd`'s, and when none is nearer there is no answer to pick
+ * (CLI-5). Picking the first would write into a package the user never meant.
+ */
+export function projectNamed(projects: readonly Project[], name: string, cwd: string): Named {
+  const named = projects.filter((candidate) => candidate.name === name);
+  if (named.length === 0) return { none: true };
+  const here = normalize(cwd);
+  const nearness = named.map((candidate) => shared(candidate.path, here));
+  const best = Math.max(...nearness);
+  const nearest = named.filter((_, i) => nearness[i] === best);
+  return nearest.length === 1 ? { project: nearest[0]! } : { ambiguous: nearest };
 }
 
 /**
@@ -120,7 +206,8 @@ export function targetProject(
     // From the workspace root, so `--project ui` reaches the library from inside an app.
     // Outside a workspace there is nothing above to sweep, and `cwd` is the whole world.
     const root = workspaceRoot(cwd, io) ?? cwd;
-    return findProjects(root, io).find((candidate) => candidate.name === project) ?? null;
+    const named = projectNamed(findProjects(root, io), project, cwd);
+    return 'project' in named ? named.project : null;
   }
 
   const dir = nearestWith(cwd, CONFIG_FILE, io);

@@ -183,6 +183,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD0783: ['error', "Route in a library"],
   FUD0784: ['error', "Project already exists"],
   FUD0785: ['error', "`--uses` is not a library"],
+  FUD0786: ['error', "Ambiguous `--project`"],
   FUD0787: ['error', "the component cannot be linked from another package"],
   FUD0800: ['error', "Library written for another compiler"],
   FUD0801: ['error', "Runtime piece missing"],

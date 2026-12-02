@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 38 | 21 |  | 17 |
+| @fudic/cli | 38 | 22 |  | 16 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **157** | **124** |  | **33** |
+| **Total** | **157** | **125** |  | **32** |
 
 ## Cómo se arreglan
 
@@ -272,7 +272,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | CLI-2 | `fudic new --workspace` dentro de un workspace pnpm crea uno anidado |
 | CLI-3 | Sin Service Worker, el README y `page.headers` siguen hablando de él (→ `config`: `headers/templates.ts`) |
 | CLI-4 | Recomienda `pnpm dev` y no sus comandos; con `--pm npm`, `npm dev` |
-| CLI-5 | `--project` escoge un proyecto de otro workspace; valida proyectos que el comando no toca |
+| ✅ CLI-5 | `--project` escoge un proyecto de otro workspace; valida proyectos que el comando no toca |
 | CLI-6 | `g page --layout @web/ui/…` revienta con `ENOENT`; la ruta relativa escribe un `href` frágil; títulos como «Getting-started» |
 | CLI-7 | No hay generador para la hoja de un layout |
 | ✅ CLI-8 | `fudic preview` y `fudic dev` en una app sirven todas las del monorepo |

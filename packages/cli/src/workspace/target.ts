@@ -11,9 +11,9 @@
  */
 
 import { CONFIG_FILE, readProjectConfig, type ProjectConfig } from '@fudic/config';
-import { FUD0781, FUD0782, FUD0783 } from '@fudic/diagnostics';
+import { FUD0781, FUD0782, FUD0783, FUD0786 } from '@fudic/diagnostics';
 import { relativeTo } from '../paths.js';
-import { findProjects, nearestWith, workspaceRoot } from './discover.js';
+import { findProjects, nearestWith, projectNamed, workspaceRoot } from './discover.js';
 import type { ReadIo } from '../io.js';
 import type { BaseOptions, CliError } from '../types.js';
 
@@ -48,13 +48,17 @@ function byName(project: string, cwd: string, io: ReadIo): TargetResolution {
   // from the root. Outside a workspace there is nothing above, and `cwd` is the whole world.
   const root = workspaceRoot(cwd, io) ?? cwd;
   const projects = findProjects(root, io);
-  const found = projects.find((candidate) => candidate.name === project);
-  if (found === undefined) {
-    const names = projects.map((candidate) => candidate.name);
+  const named = projectNamed(projects, project, cwd);
+  if ('none' in named) {
+    const names = [...new Set(projects.map((candidate) => candidate.name))];
     return {
       errors: [FUD0782({ project, names })],
     };
   }
+  if ('ambiguous' in named) {
+    return { errors: [FUD0786({ project, paths: named.ambiguous.map((candidate) => relativeTo(cwd, candidate.path)) })] };
+  }
+  const found = named.project;
   return { target: { dir: relativeTo(cwd, found.path) || '.', path: found.path, config: found.config }, errors: [] };
 }
 
