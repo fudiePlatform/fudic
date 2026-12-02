@@ -358,9 +358,10 @@ quedaría vacío. Vale con marcador y sin él: la poda es por hoja de origen en 
   hash es del contenido.
 - **Lo que se informa no cambia.** `FUD0852` y los datos de cada hoja (`SheetUse`) se siguen
   calculando por hoja de origen, antes de juntar.
-- **Sin poda** (el servidor de desarrollo, que no poda): el marcador solo fija el sitio. Cada
-  hoja sale en su propio `<link>`, en el orden de arriba, para que la recarga en caliente siga
-  yendo por fichero; con `?inline` también.
+- **En desarrollo** se poda como en el build (ya lo hacía antes de este SDD), así que el servidor
+  sirve la misma hoja juntada. Solo una emisión sin host que pode (un render suelto, un golden)
+  no junta: ahí el marcador fija el sitio y cada hoja sale en su propio elemento, en el orden de
+  arriba.
 - **`css: "link"`** (SDD-73) ya no saca a un fichero los `<style>` que se juntan: van en la hoja
   juntada.
 

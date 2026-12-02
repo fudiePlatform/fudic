@@ -93,9 +93,10 @@ arregla la implementación. La tarea queda `[x]` cuando su código está commite
   - `fudic:css`: un `<link>` a un asset con hash (`<ruta>-<hash>.css`). `fudic:css?inline`: un
     `<style>` con nonce, `url()` reescritos con `base`, y la necesidad
     `{ "loads": "inline-style", "piece": "the page's stylesheet" }` en `.fudic/csp-needs.json`.
-  - Sin poda (desarrollo): cada hoja en su `<link>`, en ese orden, en el sitio del marcador.
+  - En desarrollo se poda y se junta como en el build; sin host que pode (render suelto), cada hoja
+    en su elemento, en ese orden, en el sitio del marcador.
   - Sin marcador, como hoy: los goldens no cambian. `FUD0852` y `SheetUse`, por hoja de origen.
-  - *Tests:* criterios 18 y 19, y una ruta en desarrollo con cada forma.
+  - *Tests:* criterios 18 y 19, una ruta en desarrollo (la misma hoja juntada) y un render sin poda.
   - *Paquetes:* `compiler`, `vite`.
 - [x] **8. La poda de `@font-face` mira toda la página.**
   - Las familias vivas salen de todas las hojas de documento de la página, no de cada una por
