@@ -621,3 +621,16 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué debería hacer.** `generate guide` sin `[name]` y con «every file of the guide, to change»;
   `--force` en la ayuda de `guide`; el texto de `FUD1444` al día.
 - **Resuelto el 2026-12-02.** `fudic --help` dice `generate guide` sin nombre, como alias de `guide eject --all`; `fudic guide --help` lista `--force`; `FUD1444.md` explica que salta en un proyecto con `guide.sheet`.
+
+## 37. `fudic g app` desde `web/apps/site` crea la app en el `apps/` de la raíz del repo
+
+- **Qué pasó.** Arreglando el CLI-11 (2026-12-02): en este repo el workspace de pnpm es la raíz, y
+  la web tiene sus apps y sus librerías más abajo (`web/apps/*`, `web/libs/*`), con su
+  `tsconfig.base.json` y su scope `@web`. `fudic g app zz --dry-run` desde `web/apps/site` creaba
+  `../../../apps/zz`: un `apps/` nuevo en la raíz, con el scope de la raíz (`@fudic/zz`) y un
+  `tsconfig.json` que extendía el de la raíz. Lo mismo `g lib`.
+- **Qué debería hacer.** Crear la app junto a las de la web.
+- **Resuelto el 2026-12-02.** `g app` y `g lib` cuelgan la carpeta (`apps/`, `libs/` o la de
+  `--dir`) de la más cercana a donde se ejecutan que ya la tiene, y toman de ahí el scope y el
+  `tsconfig.base.json`; si no hay ninguna, de la raíz, como antes. El `pnpm install` sigue en la
+  raíz del workspace.

@@ -104,6 +104,8 @@ dry run — nothing written
 
 <p>Solo funciona dentro de un workspace. Fuera, dice que crees uno con <code>fudic new &lt;name&gt; --workspace</code>.</p>
 
+<p>La carpeta <code>apps/</code> es la más cercana a donde ejecutas el comando. Si el workspace tiene un grupo de apps más abajo, por ejemplo en <code>web/apps/</code>, la app nueva se crea con ellas: con su <code>tsconfig.base.json</code> y su scope de npm. Si no hay ninguna, se crea en la raíz.</p>
+
 <h2 id="guide">En la guía</h2>
 
 <ul>

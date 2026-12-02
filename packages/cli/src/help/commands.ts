@@ -187,8 +187,8 @@ the apps that use it link it by the package name:
   'generate app': {
     usage: 'fudic generate app <name>',
     alias: 'fudic g a',
-    about: `Creates another app in the workspace, under apps/, served at its own base URL,
-and installs its dependencies.`,
+    about: `Creates another app in the workspace, under the apps/ nearest to where it runs (the
+root's when there is none), served at its own base URL, and installs its dependencies.`,
     args: [['<name>', 'the folder and the name of the app']],
     options: [
       ['--base <path>', 'the URL it is served at   (default: /<name>/)'],
@@ -205,8 +205,9 @@ and installs its dependencies.`,
   },
   'generate lib': {
     usage: 'fudic generate lib <name>',
-    about: `Creates a library in the workspace, under libs/: components your apps use,
-with what it needs to test them. It is not served.`,
+    about: `Creates a library in the workspace, under the libs/ nearest to where it runs (the
+root's when there is none): components your apps use, with what it needs to test them. It
+is not served.`,
     args: [['<name>', 'the folder and the name of the library']],
     options: [
       ['--prefix <p>', 'what turns "button" into <p-button>   (default: <name>)'],

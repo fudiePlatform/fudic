@@ -92,6 +92,8 @@ dry run — nothing written
 
 <h2 id="details">Detalles</h2>
 
+<p>La carpeta <code>libs/</code> es la más cercana a donde ejecutas el comando, como el <code>apps/</code> de <a href="/docs/cli/generate/app"><code>fudic g app</code></a>; si no hay ninguna, la de la raíz.</p>
+
 <p>Para que una app use la librería, ejecuta <code>fudic add ui --project web</code>. Si la app aún no existe, créala con <code>fudic g app admin --uses ui</code>. Sus componentes se crean con <code>fudic g component button --project ui</code>.</p>
 
 <h2 id="guide">En la guía</h2>

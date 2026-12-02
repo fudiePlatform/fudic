@@ -154,6 +154,50 @@ describe('fudic g app (criterion 4)', () => {
   });
 });
 
+describe('fudic g app and g lib in a set of apps further down (CLI-37)', () => {
+  /** The repo's own packages at the root, and a site with apps/ and libs/ of its own in web/. */
+  function nested(): MemoryFs {
+    return new MemoryFs(
+      {
+        'pnpm-workspace.yaml': "packages:\n  - 'packages/*'\n  - 'web/apps/*'\n  - 'web/libs/*'\n",
+        'package.json': '{"name":"fudic","private":true}',
+        'packages/core/package.json': '{"name":"@fudic/core"}',
+        'web/package.json': '{"name":"web","private":true}',
+        'web/tsconfig.base.json': '{}',
+        'web/apps/site/fudic.json': '{"id":"site","kind":"app","prefix":"site"}',
+        'web/apps/site/package.json': '{"name":"@web/site"}',
+        'web/libs/ui/fudic.json': '{"id":"ui","kind":"lib","prefix":"ui"}',
+        'web/libs/ui/package.json': '{"name":"@web/ui"}',
+      },
+      ROOT,
+    );
+  }
+
+  it('puts the app beside the one it is run from, under its scope and its tsconfig', async () => {
+    const fs = nested();
+    const plan = await planApp('docs', appOptions({ cwd: `${ROOT}/web/apps/site` }), fs);
+    expect(plan.errors).toEqual([]);
+    expect(plan.changes.every((change) => change.path.startsWith('../docs/'))).toBe(true);
+    await apply(plan, { cwd: `${ROOT}/web/apps/site`, force: false }, fs, new RecordingRunner());
+
+    expect(JSON.parse(fs.at('web/apps/docs/package.json')).name).toBe('@web/docs');
+    expect(JSON.parse(fs.at('web/apps/docs/tsconfig.json')).extends).toBe('../../tsconfig.base.json');
+    // The install is still the workspace's, from its root.
+    expect(plan.commands[0]?.dir).toBe('../../..');
+  });
+
+  it('puts a library in the libs/ of the site it is run from', async () => {
+    const plan = await planLib('kit', libOptions({ cwd: `${ROOT}/web` }), nested());
+    expect(plan.errors).toEqual([]);
+    expect(plan.changes.every((change) => change.path.startsWith('libs/kit/'))).toBe(true);
+  });
+
+  it('keeps the root when no folder up from where it runs has one', async () => {
+    const plan = await planApp('docs', appOptions({ cwd: `${ROOT}/packages/core` }), nested());
+    expect(plan.changes.every((change) => change.path.startsWith('../../apps/docs/'))).toBe(true);
+  });
+});
+
 describe('fudic g lib (criterion 5)', () => {
   it('publishes the .fud sources: exports and files point at them, never at a dist', async () => {
     const fs = workspace();
