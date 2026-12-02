@@ -1509,6 +1509,11 @@
     "tag": "x-label",
     "hydrates": true
   },
+  "packages/testing/test/fixtures/x-meter.fud": {
+    "kind": "component",
+    "tag": "x-meter",
+    "hydrates": true
+  },
   "packages/testing/test/fixtures/x-owner.fud": {
     "kind": "component",
     "tag": "x-owner",
@@ -1518,6 +1523,11 @@
     "kind": "component",
     "tag": "x-pair",
     "hydrates": false
+  },
+  "packages/testing/test/fixtures/x-shelf.fud": {
+    "kind": "component",
+    "tag": "x-shelf",
+    "hydrates": true
   },
   "packages/testing/test/lib-workspace/apps/admin/src/layouts/_layout.fud": {
     "kind": "route",
@@ -1605,25 +1615,25 @@
     "tag": "app-badge",
     "hydrates": false
   },
-  "packages/workbench/test/expected/app-card/altura-minima.fud": {
-    "kind": "route",
-    "reactive": false,
-    "hydration": "gesture",
-    "hydrates": []
-  },
   "packages/workbench/test/expected/app-card/bare.fud": {
     "kind": "route",
     "reactive": false,
     "hydration": "gesture",
     "hydrates": []
   },
-  "packages/workbench/test/expected/app-card/destacada-al-cambiar-variante.fud": {
+  "packages/workbench/test/expected/app-card/featured-on-variant-change.fud": {
     "kind": "route",
     "reactive": false,
     "hydration": "gesture",
     "hydrates": []
   },
-  "packages/workbench/test/expected/app-card/titulo-largo-visible.fud": {
+  "packages/workbench/test/expected/app-card/long-title-visible.fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
+  "packages/workbench/test/expected/app-card/min-height.fud": {
     "kind": "route",
     "reactive": false,
     "hydration": "gesture",
