@@ -404,7 +404,40 @@ describe('ProjectStyleChains with extracted pieces (SDD-89 §4.1)', () => {
     const inLib = chains.choosableFor(`${LIB_A}/src/x-a.fud`);
     expect(inLib.get('button')?.file).toBe(`${LIB_A}/src/guide/button.css`);
     expect(inLib.get('h1')?.file).toBe(`${GUIDE}/h1.css`);
+    // The app's chain holds the library too: what both read is said once.
+    chains.choosableFor(ROUTE);
     const stray = chains.diagnostics.filter((d) => d.code === 'FUD1590');
     expect(stray.map((d) => d.file)).toEqual(['@acme/a/src/guide/odd.css']);
+  });
+
+  it('a library with no name is named by its folder', () => {
+    const LIB_A = `${APP}/node_modules/@acme/a`;
+    const chains = new ProjectStyleChains(
+      APP,
+      fs({
+        ...WORKSPACE,
+        [`${APP}/package.json`]: json({ name: '@acme/tienda', dependencies: { '@acme/a': '*' } }),
+        [`${LIB_A}/package.json`]: json({ dependencies: { '@acme/guide': '*' } }),
+        [`${LIB_A}/fudic.json`]: json({ kind: 'lib', guide: { pieces: 'src/guide' } }),
+        [`${LIB_A}/src/guide/odd.css`]: 'p {}',
+      }),
+    );
+    chains.choosableFor(ROUTE);
+    expect(chains.diagnostics.filter((d) => d.code === 'FUD1590').map((d) => d.file)).toEqual([`${LIB_A}/src/guide/odd.css`]);
+  });
+
+  it('an extracted base.css that cannot be read keeps the guide\'s text', () => {
+    const files = {
+      ...WORKSPACE,
+      [`${APP}/fudic.json`]: json({ kind: 'app', id: 'tienda', guide: { pieces: 'src/guide' } }),
+      [`${APP}/src/guide/base.css`]: '* { margin: 0; }',
+    };
+    const io = fs(files);
+    const chains = new ProjectStyleChains(APP, {
+      ...io,
+      readFile: (path) => (path.replace(/\\/gu, '/').endsWith('/src/guide/base.css') ? undefined : io.readFile(path)),
+    });
+    const base = chains.chainFor(`${APP}/src/components/x.fud`).find((s) => s.specifier === 'base');
+    expect(base).toMatchObject({ file: `${APP}/src/guide/base.css`, css: '* { box-sizing: border-box; }' });
   });
 });
