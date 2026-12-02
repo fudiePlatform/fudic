@@ -16,6 +16,7 @@ import {
   adoptedStylesOf,
   ancestorTagsAt,
   guideAdoptionDiagnostics,
+  ownStyleCss,
   headingDiagnostics,
   isHeading,
   piecesForTag,
@@ -131,7 +132,9 @@ export function guidePieceDiagnostics(cached: CachedDocument, pieces: readonly G
   if (template === undefined) return [];
   const text = cached.source.slice(template.span.start, template.span.end);
   const surface = /@render\b/u.test(text) ? null : templateSurface(template.children);
-  return [...guideAdoptionDiagnostics(template, pieces, surface), ...headingDiagnostics(template)];
+  // What the component paints itself does not lack a piece (SDD-89 §3.9).
+  const own = ownStyleCss(cached.document.head, cached.source);
+  return [...guideAdoptionDiagnostics(template, pieces, surface, undefined, own), ...headingDiagnostics(template)];
 }
 
 /**

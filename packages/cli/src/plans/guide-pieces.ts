@@ -48,10 +48,20 @@ export function guideFs(io: ReadIo): GuideFs {
   };
 }
 
-/** The guide `target` receives, or `undefined` when its chain holds none. */
-function guideOf(target: Target, io: ReadIo): ChainGuide | undefined {
+/**
+ * The guide `target` receives, or `undefined` when its chain holds none. With `withoutOwn`, the
+ * guide it would receive without its own pieces: what `eject` copies, so `--force` restores the
+ * file of the guide (or of a library) instead of copying a project's file onto itself.
+ */
+function guideOf(target: Target, io: ReadIo, withoutOwn = false): ChainGuide | undefined {
   const fs = guideFs(io);
-  return chainGuide(dependencyChain(target.path, fs), fs, CONFIG_FILE);
+  const root = io.realPath(target.path);
+  const chain = dependencyChain(target.path, fs).map((pkg) => {
+    if (!withoutOwn || pkg.root !== root || pkg.config.guide?.pieces === undefined) return pkg;
+    const { guide: _own, ...config } = pkg.config;
+    return { ...pkg, config };
+  });
+  return chainGuide(chain, fs, CONFIG_FILE);
 }
 
 /** The relative `@import`s of a sheet, in order: the files of the guide, by name. */
@@ -141,7 +151,7 @@ export function planGuideEject(names: readonly string[], opts: GuideEjectOptions
   const target = resolved.target;
   const declared = target.config.guide;
   if (declared?.sheet !== undefined) return { ...EMPTY_PLAN, errors: [FUD1444({ sheet: declared.sheet })] };
-  const guide = guideOf(target, io);
+  const guide = guideOf(target, io, true);
   const entries = guide === undefined ? [] : guideEntries(target, guide, io);
   const known = entries.map((e) => e.name);
   const wanted = opts.all ? known : names;

@@ -125,6 +125,8 @@ import {
   templateAttributeAt,
   templateAttributeOffers,
 } from './template-attrs.js';
+import { copyToComponentActions, copyToPageActions } from './guide-actions.js';
+import type { FileSystemScanner } from '../types.js';
 import { typeScriptService } from './ts-service.js';
 import { interpolates, scopeNames, templateScope } from './template-scope.js';
 import { styleClassNames } from './classes.js';
@@ -153,6 +155,8 @@ const EXPRESSION_PREFIX = '@';
 /** What the service needs from the server around it. */
 export interface FudicServiceContext {
   readonly index: WorkspaceIndex;
+  /** The disk, for the actions that copy a piece of the guide (SDD-89 §3.9). Without it, none. */
+  readonly fs?: FileSystemScanner;
   readonly stats: RequestStats;
   /**
    * Whether a TypeScript service is mounted alongside this one.
@@ -976,7 +980,17 @@ export function createFudicService(deps: FudicServiceContext): LanguageServicePl
               // handed: the typed pass's, Baseline's, Trusted Types'.
               const explained = new Set(repairs.map((action) => action.title));
               const explains = [...new Set(here.map((d) => d.code))].map(explainAction).filter((action) => !explained.has(action.title));
+              // Make a piece of the guide the page's or the component's own (SDD-89 §3.9).
+              const at = document.offsetAt(range.start);
+              const copies =
+                deps.fs === undefined
+                  ? []
+                  : [
+                      ...copyToPageActions(cached, document, at, pieces, deps.fs),
+                      ...copyToComponentActions(cached, document, at, pieces, deps.fs),
+                    ];
               return [
+                ...copies,
                 ...trustedTypesActions(cached.source, document, here, rangeOf),
                 ...signalActions(cached.source, document, here, rangeOf),
                 ...repairs,
