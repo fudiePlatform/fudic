@@ -469,6 +469,7 @@ terminal, it lets you choose. In a workspace it extracts into the library that d
       ['--all', 'every file of the guide'],
       ['--project <name>', 'the project to list or extract into'],
       ['--json', 'list: the files as JSON'],
+      ['--force', 'eject: overwrite a piece already extracted'],
       DRY_RUN,
     ],
     examples: ['fudic guide list', 'fudic guide eject input tokens', 'fudic guide eject', 'fudic guide eject --all --project web'],

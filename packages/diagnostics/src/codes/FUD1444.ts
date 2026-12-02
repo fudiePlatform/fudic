@@ -7,6 +7,6 @@ export interface FUD1444Params {
   readonly sheet: string;
 }
 
-/** `fudic g guide` in an app that already has a style guide (SDD-79). */
+/** `fudic guide eject` in a project that declares a whole guide of its own, `guide.sheet` (SDD-79, SDD-89). */
 export const FUD1444 = (p: FUD1444Params): ProjectDiagnostic =>
   project('FUD1444', 'error', `the project already has a style guide (${p.sheet}): one per project`);

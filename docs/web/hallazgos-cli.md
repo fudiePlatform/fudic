@@ -581,7 +581,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   `FUD0096`, `FUD0097`, `FUD0991` y `FUD0161` al día con los avisos de ahora, y la instantánea
   regenerada después de mirar el diff.
 
-## 36. La ayuda de `fudic guide` y de `g guide` no está al día
+## 36. La ayuda de `fudic guide` y de `g guide` no está al día — Resuelto el 2026-12-02
 
 - **Qué pasó.** Escribiendo la página de `fudic guide` (2026-12-02):
   - `fudic --help` lista `generate guide [name]  a copy of @fudic/guide, the style guide, to make your own`,
@@ -595,3 +595,4 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   `--force` en la tabla de opciones de `fudic guide`.
 - **Qué debería hacer.** `generate guide` sin `[name]` y con «every file of the guide, to change»;
   `--force` en la ayuda de `guide`; el texto de `FUD1444` al día.
+- **Resuelto el 2026-12-02.** `fudic --help` dice `generate guide` sin nombre, como alias de `guide eject --all`; `fudic guide --help` lista `--force`; `FUD1444.md` explica que salta en un proyecto con `guide.sheet`.
