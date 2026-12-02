@@ -877,6 +877,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `preview`, que es donde hace falta para no dejar huérfanos.
 - **Qué debería hacer.** Dar igual cómo se lance vite; y si el prerender falla, nombrar la ruta y
   el módulo que tocó `window`.
+- **Resuelto el 2026-12-02.** Eran dos fallos. El prerender ejecutaba los chunks del servidor desde una carpeta temporal del sistema, y desde ahí un `require.resolve` de `src/server` (el de `@fudic/diagnostics` de la web) no encontraba los paquetes del proyecto; con `npx` sí, por el entorno de npm. Ahora se ejecutan dentro de `.fudic/` del proyecto, como la preview, y la carpeta se borra al acabar. Y el ayudante de precarga que Vite pone en cada `import()` tocaba `window` y tapaba ese error: el build del servidor lo quita, y el build dice el error de verdad (`Cannot find module …`). Comprobado: `web/apps/site` construye con `node node_modules/vite/bin/vite.js build`.
 
 ## 53. En el build, los componentes de la página de error no se activan nunca
 
@@ -894,6 +895,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que el build dé a cada `_error.fud` su entrada de cliente, como a una
   ruta, para que sus componentes se activen igual que en desarrollo; y que una entrada vacía sea
   un diagnóstico del build y no un `src=""` en producción.
+- **Resuelto el 2026-12-02.** El build trata `_error.fud` como una página más para el cliente: tiene su coordinador y los chunks de sus componentes, aunque ninguna ruta los use. El `404` de `fudic preview` lleva `src="/fudic-main-….js"` y los componentes se hidratan. Comprobado con un `_error.fud` que pinta un componente que se hidrata. Un `src=""` ya no puede salir: toda página que se pinta y se hidrata tiene coordinador.
 
 ## 54. `renderSnippet` avisa FUD1440 en cada `<a>` de un snippet
 

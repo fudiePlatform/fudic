@@ -209,4 +209,20 @@ describe('runEdgePass', () => {
     // wrapper — with the shared answer rather than with none.
     expect(plugin.load(`${EDGE_PREFIX}/about`)).toContain('export');
   });
+
+  it('leaves each dynamic import alone, without the preload helper that touches window (finding 52)', async () => {
+    const { edgePlugin, unwrapPreload } = await import('../src/edge.js');
+    const code = [
+      'const a = () => __vitePreload(() => import("./a-1.js"), []);',
+      "const b = () => __vitePreload( () => import('./b-2.js'), [], import.meta.url );",
+    ].join('\n');
+    const unwrapped = ['const a = () => import("./a-1.js");', "const b = () => import('./b-2.js');"].join('\n');
+    expect(unwrapPreload(code)).toBe(unwrapped);
+    // In the bundle, once every chunk is rendered; an asset is not touched.
+    /* eslint-disable @typescript-eslint/no-explicit-any */
+    const plugin = edgePlugin([], nodeIo(), '/') as any;
+    const bundle = { 'c.js': { type: 'chunk', code }, 'x.map': { type: 'asset', source: 'm' } };
+    plugin.generateBundle.handler({}, bundle);
+    expect(bundle).toEqual({ 'c.js': { type: 'chunk', code: unwrapped }, 'x.map': { type: 'asset', source: 'm' } });
+  });
 });

@@ -20,7 +20,7 @@ aparece.
 | @fudic/compiler | 25 | 24 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 22 | 18 |  | 4 |
+| @fudic/vite | 22 | 20 |  | 2 |
 | @fudic/config | 5 | 5 |  | 0 |
 | @fudic/server | 4 | 3 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **158** | **105** |  | **53** |
+| **Total** | **158** | **107** |  | **51** |
 
 ## Cómo se arreglan
 
@@ -146,8 +146,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 13 | Los diagnósticos de `sw.json` se pierden |
 | 15 | `"dev": "preview"` no pinta |
 | ✅ 19 | Cualquier opción de `load` anula los `defaults`; nadie lee la opción `prerender` |
-| 52 | `window is not defined` si se lanza vite por su ruta |
-| 53 | Los componentes de `_error.fud` no se activan en el build |
+| ✅ 52 | `window is not defined` si se lanza vite por su ruta |
+| ✅ 53 | Los componentes de `_error.fud` no se activan en el build |
 | 55 | Colorear el código (pospuesto) |
 | ✅ 62 | Un `.fudapi` nuevo no se ve hasta reiniciar |
 | ✅ 63 | Componentes nuevos dan errores falsos hasta reiniciar |

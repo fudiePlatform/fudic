@@ -11,7 +11,6 @@
 import { existsSync, readFileSync, realpathSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { tmpdir } from 'node:os';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { dirname, join, relative, resolve as resolvePath, sep } from 'node:path';
 import { type EnvironmentModuleGraph, type Logger, type Plugin, type ViteDevServer, transformWithOxc } from 'vite';
@@ -301,6 +300,17 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   let builds: readonly RouteBuild[] = [];
   /** `_error.fud`, out of the route table (SDD-56 §4.8): one per locale (SDD-58 §4.5). */
   let errorPages: readonly RouteBuild[] = [];
+  /**
+   * Every page whose components reach the browser: the routes and `_error.fud` (finding 53). The
+   * error page has no URL of its own, and still it renders components that hydrate — a theme
+   * toggle, a menu — so it gets its coordinator and its client chunks like a route. It is out of
+   * the route table (`excluded`), so here it goes as what it is to the browser: a page rendered
+   * when it is asked for.
+   */
+  const pages = (): readonly RouteBuild[] => [
+    ...builds,
+    ...errorPages.map((page) => ({ ...page, decision: { ...page.decision, mode: 'ssr' as const } })),
+  ];
   let swConfig: ResolvedSwConfig | null = null;
   /** What is wrong in `sw.json`: reported in `buildStart`, with the rest of the project's files. */
   let swDiagnostics: readonly FileDiagnostic[] = [];
@@ -784,14 +794,14 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     const localized = (id: string): string => (locale === undefined ? id : withLocale(id, locale));
     const isIoc = named.endsWith(IOC_SUFFIX);
     const bare = isIoc ? named.slice(0, -IOC_SUFFIX.length) : named;
-    const comp = discoverComponents(builds, io).find((c) => c.tag === bare);
+    const comp = discoverComponents(pages(), io).find((c) => c.tag === bare);
     if (comp !== undefined) {
       return localized(isIoc ? iocId(comp.path) : clientId(comp.path));
     }
     // A ROUTE's chunk lives at the same stable prefix under its own name (SDD-39 §4.12): dev
     // builds nothing, so the derivation is the one the bootstrap baked in and the server
     // publishes the `?client` module at that URL.
-    const route = discoverReactiveRoutes(builds, io).find((r) => r.name === bare);
+    const route = discoverReactiveRoutes(pages(), io).find((r) => r.name === bare);
     return route === undefined ? undefined : localized(clientId(route.path));
   };
 
@@ -1494,7 +1504,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       if (!isDev) {
         const { missing } = coordinatorParams({ mode: 'build', base });
         await report(this, missing.map((name) => FUD0801({ name })));
-        for (const rb of builds) {
+        for (const rb of pages()) {
           if (rb.decision.mode === 'excluded') continue;
           // A locale's coordinator resolves its chunks under the locale's directory (SDD-58).
           const dir = chunkDir(rb.locale, locales);
@@ -1547,7 +1557,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         builds.length > 0 &&
         styleChains !== null &&
         ownSheets(styleChains, root) > 0 &&
-        discoverComponents(builds, io).length === 0
+        discoverComponents(pages(), io).length === 0
       ) {
         await report(this, [FUD0742()]);
       }
@@ -1592,7 +1602,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         locale === undefined ? id : withLocale(id, locale);
       for (const locale of chunkLocales) {
         const dir = chunkDir(locale, locales);
-        for (const comp of discoverComponents(builds, io)) {
+        for (const comp of discoverComponents(pages(), io)) {
           this.emitFile({
             type: 'chunk',
             id: localized(clientId(comp.path), locale),
@@ -1621,8 +1631,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //
       // A route IS filtered, unlike a component, and the asymmetry is the level rule: nobody
       // hands a route a prop, so what it says about itself is the whole answer.
-      const tags = new Set(discoverComponents(builds, io).map((c) => c.tag));
-      const reactiveRoutes = discoverReactiveRoutes(builds, io);
+      const tags = new Set(discoverComponents(pages(), io).map((c) => c.tag));
+      const reactiveRoutes = discoverReactiveRoutes(pages(), io);
       // Two files that would be written to one name (§3.5). A pattern does not normally
       // produce a valid tag — `blog-slug` has no reason to be anybody's element — but
       // «normally» is not a guarantee, and a silent overwrite is a page that hydrates as
@@ -1757,7 +1767,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         const coordinator = coordinatorFor(
           {
             hydrates: true,
-            injects: discoverComponents(builds, io).some((c) => c.usesDi),
+            injects: discoverComponents(pages(), io).some((c) => c.usesDi),
             // One coordinator for every page in dev: it reads parts when any route has them. On
             // a page without, the reader finds no marker and the end blocks are read as ever.
             parted: builds.some((rb) => routeInParts(rb.absPath, io)),
@@ -2315,12 +2325,12 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //     as the filesystem spells it and Vite hands it back with forward slashes.
       const slashes = (path: string): string => path.replace(/\\/gu, '/');
       const tagOfFacade = new Map([
-        ...discoverComponents(builds, io).map(
+        ...discoverComponents(pages(), io).map(
           (comp) => [slashes(clientId(comp.path)), comp.tag] as const,
         ),
         // A route's chunk has imports to warm exactly as a component's does, and it is filed
         // under its NAME because that is what the runtime asks by (SDD-39 §4.7).
-        ...discoverReactiveRoutes(builds, io).map(
+        ...discoverReactiveRoutes(pages(), io).map(
           (route) => [slashes(clientId(route.path)), route.name] as const,
         ),
       ]);
@@ -2639,7 +2649,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // Every route that broke, and not only the first: one build tells all of them (SDD-35).
       const prerenderDiagnostics: FudDiagnostic[] = [];
       if (prerenders.length > 0 || edge.root !== undefined) {
-        const dir = mkdtempSync(join(tmpdir(), 'fudic-prerender-'));
+        // Inside the project, as the preview runs `.fudic/edge` (finding 52): from a folder of the
+        // system's, what `src/server` resolves at run time — a `require.resolve` of a package — found
+        // nothing, or found it only when `npx` happened to lend its own paths.
+        mkdirSync(join(root, '.fudic'), { recursive: true });
+        const dir = mkdtempSync(join(root, '.fudic', 'prerender-'));
         try {
           materializeBundle(bundle as unknown as Record<string, BundleItem>, dir);
           // The wrapper it runs is the EDGE one, which is no longer in the bundle: it is

@@ -104,6 +104,14 @@ interface BundleOutputLike {
  * The plugin of the nested build. It serves the wrappers, the generated modules of the
  * `.fudapi` and `functions.mjs`, and compiles `.fud`.
  */
+/** `__vitePreload(() => import("…"), [])`, with or without its `import.meta.url`. */
+const VITE_PRELOAD = /__vitePreload\(\s*\(\)\s*=>\s*(import\((?:"[^"]*"|'[^']*')\))\s*,\s*\[\]\s*(?:,\s*import\.meta\.url\s*)?\)/gu;
+
+/** A chunk's code with Vite's preload helper taken off every dynamic `import()`. */
+export function unwrapPreload(code: string): string {
+  return code.replace(VITE_PRELOAD, '$1');
+}
+
 export function edgePlugin(
   builds: readonly RouteBuild[],
   io: ResolveIo,
@@ -124,6 +132,19 @@ export function edgePlugin(
   if (extras.functions !== undefined) fixed.set(FUNCTIONS_ID, extras.functions);
   return {
     name: 'fudic:edge',
+    // Vite wraps every dynamic `import()` of a client build in its preload helper, even with
+    // `modulePreload: false`, and that helper answers a failed import with `window.dispatchEvent`:
+    // under Node, a handler module that does not load said «window is not defined» and nothing
+    // else (finding 52). Node needs the `import()` alone. Last, after Vite has written it, and on
+    // the same lines, so the map still holds.
+    generateBundle: {
+      order: 'post',
+      handler(_options, bundle) {
+        for (const item of Object.values(bundle)) {
+          if (item.type === 'chunk') item.code = unwrapPreload(item.code);
+        }
+      },
+    },
     resolveId(id) {
       return id.startsWith(EDGE_PREFIX) || fixed.has(idWithoutLocale(id)) || extras.api?.(id) !== undefined ? id : null;
     },
