@@ -267,6 +267,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué debería hacer.** Un `fudic build` que construya las apps del workspace, o de una con
   `--project`, igual que `dev` y `preview` las sirven. Así el ciclo entero se hace con la CLI.
 - **Vuelto a comprobar el 2026-12-02.** Además de construir con la CLI, un `fudic build` es lo que quita la pila de Rolldown y Vite que sigue a un error del build (el «de paso» del 95 y el `FUD1027` del CLI-30): `vite build` la imprime siempre, y el plugin no puede evitarlo.
+- **Resuelto el 2026-12-02.** Decidido con Pedro: hay `fudic build`. Construye la app en la que estás, la que nombra `--project` o, desde la raíz, todas las del workspace, una detrás de otra, como `fudic test`. Con el `vite build` de serie lo hace por la API de Vite: el mismo `dist` y el mismo servidor, y tras un error solo el diagnóstico, sin la pila. Una librería no tiene nada que construir y lo dice.
 
 ## 12. No hay generador para un middleware ni para una regla
 

@@ -34,7 +34,7 @@
 
 <h1>El build y la preview</h1>
 
-<p><code>pnpm build</code> ejecuta <code>vite build</code>: comprueba los tipos de todo el proyecto, prerenderiza las páginas <code>ssg</code> y deja el servidor listo para desplegar. <code>fudic preview</code> sirve el resultado igual que producción.</p>
+<p><code>fudic build</code> ejecuta <code>vite build</code> en cada app: comprueba los tipos de todo el proyecto, prerenderiza las páginas <code>ssg</code> y deja el servidor listo para desplegar. <code>fudic preview</code> sirve el resultado igual que producción.</p>
 
 <h2 id="types">Primero, los tipos</h2>
 
@@ -65,7 +65,7 @@
 <h2 id="preview">La preview</h2>
 
 <ui-code>
-<pre><code>pnpm build
+<pre><code>fudic build
 fudic preview                # port 4173</code></pre>
 </ui-code>
 

@@ -30,6 +30,7 @@ export type Topic =
   | 'add'
   | 'dev'
   | 'preview'
+  | 'build'
   | 'test'
   | 'spec'
   | 'fmt'
@@ -429,13 +430,22 @@ work on them: "/" is one app, "/admin/" another. In an app, that app alone.`,
   preview: {
     usage: 'fudic preview',
     about: `The same as fudic dev, with each app's build: what you would deploy. Build first
-with pnpm build.`,
+with fudic build.`,
     args: [],
     options: [
       ['--project <name>', 'only that app'],
       ['--port <n>', 'the port   (default: 4173)'],
     ],
-    examples: ['fudic preview', 'pnpm build && fudic preview', 'fudic preview --port 8080'],
+    examples: ['fudic preview', 'fudic build && fudic preview', 'fudic preview --port 8080'],
+  },
+  build: {
+    usage: 'fudic build',
+    about: `Builds the app you are in into its dist/, or every app of the workspace from its
+root, one after another. A library is built by the apps that use it. When the build
+fails, it says why and where, without the stack of Vite.`,
+    args: [],
+    options: [['--project <name>', 'only that app']],
+    examples: ['fudic build', 'fudic build --project admin'],
   },
   test: {
     usage: 'fudic test',

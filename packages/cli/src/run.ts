@@ -23,7 +23,7 @@ import { absolute } from './paths.js';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { CheckKind, CheckPlan } from './plans/check.js';
+import { SCAFFOLD_BUILD_SCRIPT, type CheckCommand, type CheckKind, type CheckPlan } from './plans/check.js';
 import { duration, nodeServeDeps, serveWorkspace, type ServeDeps } from './serve/workspace.js';
 import { formatDiff, formatError, formatDiagnostic, formatPlan, planToJson } from './report.js';
 import { nodeCommandRunner, nodeReadIo, nodeWriteIo, type CommandRunner, type ReadIo, type WriteIo } from './io.js';
@@ -58,6 +58,8 @@ export interface RunDeps {
   readonly clock?: () => number;
   /** Where the vitest a project installed is (its `dist/node.js`); the real lookup when absent. */
   readonly vitestOf?: (dir: string) => string | undefined;
+  /** Where the vite of a project is, for `fudic build`; tests stub it. */
+  readonly viteOf?: (dir: string) => string | undefined;
   /** The clock, git and the user of `approve`, `accept` and `history`; the real ones when absent. */
   readonly history?: HistoryDeps;
   /** The @fudic/workbench a project installed, for `g showcase`; the real lookup when absent. */
@@ -201,6 +203,18 @@ function unchangedOut(plan: Plan): Plan {
 /** The runner that puts every project in one vitest: `runner/`, beside `src/` and `dist/`. */
 const VITEST_PROJECTS = new URL('../runner/vitest-projects.mjs', import.meta.url);
 
+/** The runner of one `vite build` through Vite's API, which says an error without its stack (CLI-11). */
+const VITE_BUILD = new URL('../runner/vite-build.mjs', import.meta.url);
+
+/** The `dist/node/index.js` of the vite the project at `dir` installed, or `undefined` without one. */
+function viteOf(dir: string): string | undefined {
+  try {
+    return join(dirname(createRequire(join(dir, 'package.json')).resolve('vite/package.json')), 'dist', 'node', 'index.js');
+  } catch {
+    return undefined;
+  }
+}
+
 /** The `dist/node.js` of the vitest the project at `dir` installed, or `undefined` without one. */
 function vitestOf(dir: string): string | undefined {
   try {
@@ -211,12 +225,27 @@ function vitestOf(dir: string): string | undefined {
 }
 
 /**
- * `fudic test` / `fudic spec`: each project under a heading of its own, one after another, and a
+ * One project's command. A build on the scaffold's `vite build` goes through Vite's API, which
+ * says what failed without the stack Vite's command line adds (CLI-11); any other script, or a
+ * project with no vite of its own, runs as it is written.
+ */
+function runOne(kind: CheckKind, command: CheckCommand, dir: string, deps: RunDeps): number | null {
+  const vite = kind === 'build' && command.script === SCAFFOLD_BUILD_SCRIPT ? (deps.viteOf ?? viteOf)(dir) : undefined;
+  if (vite === undefined) return deps.runner.run(command.command, command.args, dir);
+  return deps.runner.run(process.execPath, [fileURLToPath(VITE_BUILD), vite, dir], dir);
+}
+
+/**
+ * `fudic test` / `fudic spec` / `fudic build`: each project under a heading of its own, one after another, and a
  * last line with how many passed and which failed. Exit 1 when one did — or when none has the
  * script, which is a command that checked nothing.
  */
 function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: RunDeps): number {
-  const what = kind === 'test' ? 'unit tests' : 'specs';
+  const what = kind === 'test' ? 'unit tests' : kind === 'spec' ? 'specs' : 'build';
+  if (plan.library !== undefined) {
+    deps.streams.out(`fudic build: ${plan.library} is a library — the apps that use it compile its .fud; nothing to build\n`);
+    return 0;
+  }
   if (plan.commands.length === 0) {
     deps.streams.err(`fudic ${kind}: no project here has a "${kind}" script — nothing to run\n`);
     return 1;
@@ -238,7 +267,7 @@ function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: RunDeps)
   for (const command of plan.commands) {
     deps.streams.out(`\n▸ ${command.label}  ${what} · ${command.dir}\n`);
     const at = clock();
-    const status = deps.runner.run(command.command, command.args, absolute(cwd, command.dir));
+    const status = runOne(kind, command, absolute(cwd, command.dir), deps);
     if (status !== 0) failed.push(command.label);
     deps.streams.out(`  ${command.label}  ${status === 0 ? 'passed' : 'FAILED'} in ${duration(clock() - at)}\n`);
   }

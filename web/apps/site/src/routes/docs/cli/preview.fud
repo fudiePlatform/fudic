@@ -31,7 +31,7 @@
 
 <h1><code>fudic preview</code></h1>
 
-<p>Hace lo mismo que <code>fudic dev</code>, pero sirve el build de cada app, que es lo que desplegarías. Antes hay que construir con <code>pnpm build</code>.</p>
+<p>Hace lo mismo que <code>fudic dev</code>, pero sirve el build de cada app, que es lo que desplegarías. Antes hay que construir con <a href="/docs/cli/build"><code>fudic build</code></a>.</p>
 
 <ui-code>
 <pre><code>fudic preview</code></pre>
@@ -55,7 +55,7 @@
 
 <ui-code>
 <pre><code>fudic preview
-pnpm build &amp;&amp; fudic preview
+fudic build &amp;&amp; fudic preview
 fudic preview --port 8080</code></pre>
 </ui-code>
 
@@ -65,4 +65,4 @@ fudic preview --port 8080</code></pre>
   <li><a href="/docs/vite/build#preview">La preview</a>: lo que sirve y lo que se prueba en ella.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/dev", prevTitle: "fudic dev", next: "/docs/cli/test", nextTitle: "fudic test")
+@render pager(prev: "/docs/cli/dev", prevTitle: "fudic dev", next: "/docs/cli/build", nextTitle: "fudic build")

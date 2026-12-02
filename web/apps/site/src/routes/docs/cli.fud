@@ -103,6 +103,7 @@
 <ul>
   <li><a href="/docs/cli/dev"><code>fudic dev</code></a>: sirve todas las apps en un solo puerto, cada una en su URL base.</li>
   <li><a href="/docs/cli/preview"><code>fudic preview</code></a>: lo mismo, con el build de cada app.</li>
+  <li><a href="/docs/cli/build"><code>fudic build</code></a>: construye cada app, o la que estás, en su <code>dist/</code>.</li>
   <li><a href="/docs/cli/test"><code>fudic test</code></a>: ejecuta los tests unitarios.</li>
   <li><a href="/docs/cli/spec"><code>fudic spec</code></a>: ejecuta los criterios <code>.fudspec</code> en un navegador.</li>
 </ul>
@@ -178,7 +179,7 @@ error  fudic generate component needs a name
 
 <h2 id="build">El build y los tipos</h2>
 
-<p>El build lo hace Vite con <code>pnpm build</code>. Antes de empaquetar, comprueba los tipos de todo el proyecto; lo explica <a href="/docs/vite/build">El build y la preview</a>. En desarrollo, los mismos tipos se comprueban en vivo, como cuenta <a href="/docs/vite/dev">En desarrollo</a>. El aviso de lo que aún no está en Baseline se configura en <a href="/docs/configuration/baseline">Baseline</a>.</p>
+<p>El build lo hace Vite, y se lanza con <code>fudic build</code>. Antes de empaquetar, comprueba los tipos de todo el proyecto; lo explica <a href="/docs/vite/build">El build y la preview</a>. En desarrollo, los mismos tipos se comprueban en vivo, como cuenta <a href="/docs/vite/dev">En desarrollo</a>. El aviso de lo que aún no está en Baseline se configura en <a href="/docs/configuration/baseline">Baseline</a>.</p>
 
 <h2 id="mdn">El estándar, en MDN</h2>
 

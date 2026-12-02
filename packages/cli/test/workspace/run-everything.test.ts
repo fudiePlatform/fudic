@@ -649,3 +649,75 @@ describe('the first library takes the place of libs/.gitkeep', () => {
     });
   }
 });
+
+describe('fudic build (CLI-11)', () => {
+  const VITE = '/v/vite/dist/node/index.js';
+
+  /** A shop with a second app, and a library with no build script, as `g lib` writes it. */
+  async function bigShop(): Promise<MemoryFs> {
+    const fs = await shop();
+    expect((await cli(fs, 'g', 'app', 'admin', '--cwd', SHOP)).code).toBe(0);
+    expect((await cli(fs, 'g', 'lib', 'ui', '--cwd', SHOP)).code).toBe(0);
+    return fs;
+  }
+
+  /** The command lines, with the drive of Windows and its separators out. */
+  const lines = (runner: RecordingRunner): string[] =>
+    runner.commands.map((one) => one.replace(/\\/gu, '/').replace(/(^| )[A-Za-z]:\//gu, '$1/'));
+
+  async function build(fs: MemoryFs, runner: RecordingRunner, viteOf: (dir: string) => string | undefined, ...argv: string[]): Promise<Ran & { lines: string[] }> {
+    const capture = captureStreams();
+    const code = await run(['build', ...argv], { readIo: fs, writeIo: fs, runner, streams: capture.streams, clock: () => 0, viteOf });
+    return { code, out: capture.stdout(), err: capture.stderr(), commands: runner.commands, lines: lines(runner) };
+  }
+
+  it('at the root, builds every app through Vite, one after another; the library is left out', async () => {
+    const fs = await bigShop();
+    const { code, out, lines: ran } = await build(fs, new RecordingRunner(), () => VITE, '--cwd', SHOP);
+    expect(code).toBe(0);
+    expect(ran).toHaveLength(2);
+    for (const app of ['admin', 'web']) {
+      expect(ran.some((line) => line.includes(`/runner/vite-build.mjs ${VITE} /w/shop/apps/${app} @ /w/shop/apps/${app}`))).toBe(true);
+    }
+    expect(out).toContain('\n▸ web  build · apps/web\n');
+    expect(out).toContain('fudic build · 2 projects · 2 passed · ');
+  });
+
+  it('a build script of its own, or no vite installed, runs as it is written', async () => {
+    const fs = await shop();
+    const manifest = `${SHOP}/apps/web/package.json`;
+    const own = await build(fs, new RecordingRunner(), () => undefined, '--project', 'web', '--cwd', SHOP);
+    expect(own.lines).toEqual(['pnpm --silent run build @ /w/shop/apps/web']);
+    fs.write(manifest, fs.read(manifest).replace('"build": "vite build"', '"build": "vite build && node prerender.js"'));
+    const custom = await build(fs, new RecordingRunner(), () => VITE, '--project', 'web', '--cwd', SHOP);
+    expect(custom.lines).toEqual(['pnpm --silent run build @ /w/shop/apps/web']);
+  });
+
+  it('a build that fails is FAILED, and the end says which, exit 1', async () => {
+    const fs = await shop();
+    const failing = new (class extends RecordingRunner {
+      override run(command: string, args: readonly string[], dir: string): number | null {
+        super.run(command, args, dir);
+        return 1;
+      }
+    })();
+    const { code, out } = await build(fs, failing, () => VITE, '--cwd', `${SHOP}/apps/web`);
+    expect(code).toBe(1);
+    expect(out).toContain('  web  FAILED in ');
+    expect(out).toContain('fudic build · 1 project · 0 passed · 1 failed: web · ');
+  });
+
+  it('--project on a library: nothing to build, and it says why', async () => {
+    const fs = await bigShop();
+    const { code, out, commands } = await build(fs, new RecordingRunner(), () => VITE, '--project', 'ui', '--cwd', SHOP);
+    expect(code).toBe(0);
+    expect(out).toBe('fudic build: ui is a library — the apps that use it compile its .fud; nothing to build\n');
+    expect(commands).toEqual([]);
+  });
+
+  it('takes --project, and no argument', () => {
+    expect(parseArgs(['build', '--project', 'web'])).toMatchObject({ kind: 'check', check: 'build', opts: { project: 'web' } });
+    expect(parseArgs(['build', 'web'])).toMatchObject({ kind: 'error', topic: 'build' });
+    expect(commandHelp('build')).toContain('fudic build --project admin');
+  });
+});

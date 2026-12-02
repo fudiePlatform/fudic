@@ -39,6 +39,7 @@ Add to a project
 Run
   dev                             serve every app on one port, each under its base URL
   preview                         the same, with each app's build
+  build                           build every app, or the one you are in, into its dist/
   test                            run the unit tests
   spec                            run the .fudspec criteria in a browser
 

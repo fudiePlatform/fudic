@@ -55,7 +55,7 @@ const response = await server.fetch(request);</code></pre>
 
 <ul>
   <li><strong><code>fudic dev</code></strong> arranca todas las apps del workspace en un puerto (5173), pinta cada página en cada petición y enseña los errores de los handlers en el navegador, con la línea de tu <code>.ts</code>.</li>
-  <li id="preview"><strong><code>vite build</code> y después <code>fudic preview</code></strong> sirven lo construido igual que producción. Es donde se mide de verdad, con Lighthouse por ejemplo.</li>
+  <li id="preview"><strong><code>fudic build</code> y después <code>fudic preview</code></strong> sirven lo construido igual que producción. Es donde se mide de verdad, con Lighthouse por ejemplo.</li>
 </ul>
 
 <h2 id="node">En producción, en Node</h2>

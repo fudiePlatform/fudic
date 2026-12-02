@@ -148,7 +148,7 @@ const EXAMPLE: Readonly<Record<GenerateType, string>> = {
 function topicOf(positionals: readonly string[]): Topic | null {
   const [command, type] = positionals;
   if (command === 'new' || command === 'fmt' || command === 'translate') return command;
-  if (command === 'dev' || command === 'preview' || command === 'test' || command === 'spec' || command === 'add') return command;
+  if (command === 'dev' || command === 'preview' || command === 'test' || command === 'spec' || command === 'build' || command === 'add') return command;
   if (command === 'approve' || command === 'accept' || command === 'history') return command;
   if (command === 'guide') return 'guide';
   if (command !== 'generate' && command !== 'g') return null;
@@ -276,7 +276,7 @@ export function parseArgs(argv: readonly string[]): ParsedCommand {
   if (command === 'fmt') return parseFmt(tokens, rest, { cwd, force }, flags);
   if (command === 'translate') return parseTranslate(tokens, rest, { cwd, force }, flags);
   if (command === 'dev' || command === 'preview') return parseServe(command, tokens, rest, { cwd, force }, flags);
-  if (command === 'test' || command === 'spec') return parseCheck(command, tokens, rest, { cwd, force }, flags);
+  if (command === 'test' || command === 'spec' || command === 'build') return parseCheck(command, tokens, rest, { cwd, force }, flags);
   if (command === 'new') return parseNew(tokens, rest, { cwd, force }, flags);
   if (command === 'generate' || command === 'g') return parseGenerate(tokens, rest, { cwd, force }, flags);
   if (command === 'add') return parseAdd(tokens, rest, { cwd, force }, flags);
@@ -375,7 +375,7 @@ function parseAdd(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
   return { kind: 'add', module, opts: { ...base, ...target(tokens), locales: locales ?? [], ...(site === undefined ? {} : { site }) }, flags };
 }
 
-/** `fudic test` and `fudic spec` (BUG-50 §3.1): no argument; `--project`. */
+/** `fudic test`, `fudic spec` (BUG-50 §3.1) and `fudic build` (CLI-11): no argument; `--project`. */
 function parseCheck(check: CheckKind, tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
   const unknown = unknownFlag(tokens, [...GLOBAL, 'project'], check);
   if (unknown !== null) return unknown;

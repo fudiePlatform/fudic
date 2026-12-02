@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 38 | 28 |  | 10 |
+| @fudic/cli | 38 | 29 |  | 9 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **157** | **131** |  | **26** |
+| **Total** | **157** | **132** |  | **25** |
 
 ## Cómo se arreglan
 
@@ -277,7 +277,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-7 | No hay generador para la hoja de un layout |
 | ✅ CLI-8 | `fudic preview` y `fudic dev` en una app sirven todas las del monorepo |
 | ✅ CLI-10 | No hay generador para una hoja de `styles` |
-| CLI-11 | No hay `fudic build` (y con él, sin la pila de Vite tras un error del build) |
+| ✅ CLI-11 | No hay `fudic build` (y con él, sin la pila de Vite tras un error del build) |
 | ✅ CLI-12 | No hay generador para un middleware ni para una regla |
 | ✅ CLI-13 | La ayuda general no lista `generate pipe` ni `check`; `fmt` no nombra los `.fudapi` |
 | ✅ CLI-15 | `fudic --version` enseña la ayuda entera |
@@ -359,7 +359,6 @@ Son textos que no cambian lo que hace el código:
 | Nº | Paquete | Qué hay que decidir |
 |---|---|---|
 | 95 | `server` | ¿Avisar cuando llegan cabeceras de un proxy y `trustProxy` está apagado? |
-| CLI-11 | `cli` | ¿Hay un `fudic build`, o el build sigue siendo el script de Vite? |
 | CLI-20 | `cli` | ¿Una opción de `fudic new` o un `fudic add agent <entorno>`? ¿Para qué agentes? |
 | CLI-27 | `cli` | ¿`fudic preview` sirve HTTPS y HTTP/2, o solo detecta el backend en HTTPS y lo dice? |
 
