@@ -292,6 +292,11 @@ export class LinkedAssets {
     return url;
   }
 
+  /** Whether a document linked the file at `absPath` (a forward-slash path): its bytes are cached here. */
+  reads(absPath: string): boolean {
+    return this.#urls.has(slashes(absPath));
+  }
+
   /** Every file that has to be published, under the name the documents already carry. */
   files(): ReadonlyMap<string, Uint8Array> {
     return this.#files;

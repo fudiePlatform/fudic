@@ -124,14 +124,17 @@ export function startLiveCheck(server: ViteDevServer, root: string, checker: Che
     timer = setTimeout(() => void run(), SETTLE_MS);
   };
 
-  const onFile = (event: string, path: string): void => {
+  const onFile = (_event: string, path: string): void => {
     const posix = toPosix(path);
     const relevant =
       inputs.has(keyOf(posix)) ||
-      // A `.fud` that appears or goes away changes the program even if nobody read it yet; so
-      // does a `.fudapi` or a `.fudspec`, and a term module the criteria may now resolve.
-      (/\.(fud|fudapi|fudspec)$/u.test(posix) && event !== 'change') ||
+      // A `.fud`, a `.fudapi` or a `.fudspec` changes the program even if nobody read it yet: one
+      // that appears, goes away — or was written in two steps, empty first, and only now says the
+      // tag the index has to know (finding 67). So does a term module the criteria may now resolve.
+      /\.(fud|fudapi|fudspec)$/u.test(posix) ||
       /(^|\/)fudic\/terms\//u.test(posix) ||
+      // Its `baseline` decides what a sheet or a component may use (finding 71): read on every check.
+      /(^|\/)fudic\.json$/u.test(posix) ||
       /(^|\/)tsconfig(\.[^/]*)?\.json$/u.test(posix);
     if (!relevant) return;
     checker.invalidate(posix);

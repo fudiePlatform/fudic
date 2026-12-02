@@ -1060,6 +1060,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   sin explicar por qué.
 - **Qué debería hacer.** Que el watcher detecte un `.fudapi` nuevo y regenere sus tipos, como hace
   al cambiar uno que ya existe.
+- **Resuelto el 2026-12-02.** Con `fudic dev` en marcha, crear `index.fudapi`, su handler con `import { load } from "fudic:routes/index"` y enlazarlo desde la página da cero errores y la página con sus datos, sin reiniciar. Y si el `.fudapi` se escribe en dos veces (vacío primero), el typecheck vuelve a mirarlo al completarse (lo del 67).
 
 ## 63. Componentes generados con `fudic dev` en marcha dan errores falsos hasta reiniciarlo
 
@@ -1079,6 +1080,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **De paso.** `<strong>@name</strong> · $@price` deja `price` sin leer (la `@` detrás de un
   carácter se toma como texto, como en un email), y solo el editor lo insinúa, con
   `TS6133 'price' is declared but its value is never read`. `fudic dev` no dice nada.
+- **Resuelto el 2026-12-02.** El typecheck de `fudic dev` vuelve a mirar cualquier `.fud`, `.fudapi` o `.fudspec` que cambia, aunque el programa aún no lo hubiera leído: un componente que nace con la plantilla de `fudic g component` (o vacío) y se reescribe después entra en el índice con lo que dice ahora, y desaparecen los `FUD0191`, `FUD0949` y `FUD0953` falsos. Comprobado con los componentes de `spread-and-rest` creados con el servidor en marcha.
 
 ## 64. Leer un `ref` en la plantilla da un error que manda al `.fudapi`
 
@@ -1148,6 +1150,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Vuelto a comprobar** con el tutorial `isomorphic` (2026-11-26): un componente reescrito con
   `cat >` y un `FUD0907` de verdad dio además `FUD0949`, `FUD0953` y `FUD0191` en su `.fudspec` y
   en la página («4 errors in 3 files»). Tras un `touch`, solo el `FUD0907` («1 error in 1 file»).
+- **Resuelto el 2026-12-02.** Un `.fud`, un `.fudapi` o un `.fudspec` escrito en dos veces (vacío y luego completo) se vuelve a comprobar en cuanto se completa: el `FUD0156` del primer guardado se va solo, el typecheck dice «clean again» y la página sale, sin `touch`. Antes, un cambio de un fichero que el programa no había leído se ignoraba.
 
 ## 68. Un componente que solo lee un store no se actualiza nunca
 
@@ -1237,6 +1240,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   layout sí se ve al momento. El tutorial pide parar y arrancar `fudic dev` en cada paso.
 - **Qué debería hacer.** Vigilar `fudic.json`, la guía y las hojas de `globalStyles` y `styles`, y
   recargar las páginas y los componentes que las usan, como hace con su `<style>`.
+- **Resuelto el 2026-12-02.** `fudic dev` vigila `fudic.json`, toda hoja `.css` (de `globalStyles`, de `styles`, de la guía y de sus piezas) y los ficheros que enlaza un `.fud` (el favicon, una fuente): al cambiar uno, lee otra vez las hojas, compila de nuevo cada `.fud` y recarga la página. Comprobado con `style-guide` (tokens, `input.css` con `fudic:css?inline`, el favicon) y con `global-styles` (añadir `theme`, cambiar su color, declarar `panel`). Y el typecheck vuelve a comprobar al cambiar `fudic.json`: el `FUD1524` se va al añadir un `allow` y vuelve al quitarlo.
 
 ## 72. `FUD0744` en `fudic dev` solo sale al pedir la página, y con la pila de Vite
 
@@ -1612,6 +1616,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   reinician `fudic dev` después de traducir, y lo explican.
 - **Qué debería hacer.** Vigilar `src/locales/` entero, o al menos la ruta del catálogo de cada
   fichero fuente aunque aún no exista, e invalidar la página cuando se cree.
+- **Resuelto el 2026-12-02.** `fudic dev` vigila `src/locales/`: un catálogo que aparece (o se borra) compila de nuevo las páginas y recarga, y desde entonces cada página vigila el catálogo que ya tiene. Comprobado con `two-languages`: `/es/` pasa a español al copiar los catálogos, sin reiniciar.
 
 ## 90. `fudic translate` no avisa de un `t()` con una variable, y borra su traducción
 

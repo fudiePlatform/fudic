@@ -91,6 +91,7 @@ import {
 import {
   BROWSER_DIR,
   DEFAULT_LOCALE,
+  LOCALES_DIR,
   PIPES_DIR,
   SERVER_DIR,
   RUNTIME_CACHE_PREFIX,
@@ -442,6 +443,18 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     } catch (error) {
       log.error((error as Error).message);
     }
+  };
+  /** The registry of linked files, empty: dev names them from `/` (see `configResolved`). */
+  const newLinked = (): LinkedAssets =>
+    new LinkedAssets(isDev ? '/' : base, publicDir, isDev ? DEV_SHEET_DIR : 'assets', project.config?.css === 'link');
+  /** The sheets of `fudic.json` and the guide, read through the chain reader (SDD-43 §4.6). */
+  const readSheets = (): void => {
+    const chains = new ProjectStyleChains(root, nodeGuideFs());
+    const resolvedStyles = chains.own(root);
+    projectStyles = chains;
+    styleChains = chains;
+    styleErrors = resolvedStyles.errors;
+    styleWarnings = resolvedStyles.warnings;
   };
   let writeToDisk = true;
   /** Vite's logger: where the typecheck prints every problem before the build fails once. */
@@ -971,12 +984,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // root-absolute URL of the HTML: written with it already, a guide sheet or an icon of an app
       // under `/admin/` came out as `/admin/admin/…` and 404'd. So dev names them from `/`, and the
       // middleware below answers them with the `base` or without (a URL a script writes has none).
-      linked = new LinkedAssets(
-        isDev ? '/' : config.base,
-        publicDir,
-        isDev ? DEV_SHEET_DIR : 'assets',
-        project.config?.css === 'link',
-      );
+      linked = newLinked();
       api = new ApiProject(root);
       appId = project.config?.id ?? '';
       // Every app has a language (SDD-71 §3.1), also one without `fudic.json`: one language
@@ -997,12 +1005,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // project's sheets are the ones below, and a component that comes from a library
       // adopts that library's chain instead. Its own diagnostics are this project's; the
       // libraries' are collected and reported in `buildStart` with the rest.
-      const chains = new ProjectStyleChains(root, nodeGuideFs());
-      const resolvedStyles = chains.own(root);
-      projectStyles = chains;
-      styleChains = chains;
-      styleErrors = resolvedStyles.errors;
-      styleWarnings = resolvedStyles.warnings;
+      readSheets();
     },
 
     // A page is rendered by the server, so an edit in its SERVER graph — a route with no
@@ -1046,6 +1049,47 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         }
         server.environments.client.hot.send({ type: 'full-reload', path: '*' });
       };
+      // The sheets a compile reads without Vite (finding 71): `fudic.json` and its `globalStyles`
+      // and `styles`, the guide and its pieces, and every file a `.fud` links (an icon, a font).
+      // All of them were read once, at start, and cached: a change is a fresh read of the lot,
+      // every `.fud` compiled again, and the page reloaded.
+      const onSheetFile = (file: string): void => {
+        const path = slash(file);
+        const name = path.slice(path.lastIndexOf('/') + 1);
+        if (name !== CONFIG_FILE && !path.endsWith('.css') && !linked.reads(path)) return;
+        project = readProject(root, swConfig !== null, nodeConfigIo());
+        linked = newLinked();
+        readSheets();
+        for (const environment of Object.values(server.environments)) {
+          const graph = environment.moduleGraph;
+          for (const mod of graph.idToModuleMap.values()) {
+            if (mod.id?.startsWith(WRAPPER_PREFIX) === true || mod.file?.endsWith('.fud') === true) graph.invalidateModule(mod);
+          }
+        }
+        sayInDev(server.config.logger, [...styleErrors, ...styleWarnings]);
+        server.environments.client.hot.send({ type: 'full-reload', path: '*' });
+      };
+      for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, onSheetFile);
+      // A catalog that appears or goes away (finding 89): the module compiled before it existed did
+      // not watch it — a file that is not there cannot be — so every module is compiled again, and
+      // from then on it watches the catalog it now has. A change to one that was there already
+      // goes through the module's own watch (`addWatchFile` in `transform`).
+      const localesDir = `${slash(join(root, LOCALES_DIR))}/`;
+      const onCatalogFile = (file: string): void => {
+        const path = slash(file);
+        if (!path.startsWith(localesDir) || !path.endsWith('.json')) return;
+        for (const environment of Object.values(server.environments)) {
+          const graph = environment.moduleGraph;
+          for (const mod of graph.idToModuleMap.values()) {
+            if (mod.id?.startsWith(WRAPPER_PREFIX) === true || localeOf(mod.id ?? '') !== undefined || mod.file?.endsWith('.fud') === true) {
+              graph.invalidateModule(mod);
+            }
+          }
+        }
+        server.environments.client.hot.send({ type: 'full-reload', path: '*' });
+      };
+      server.watcher.on('add', onCatalogFile);
+      server.watcher.on('unlink', onCatalogFile);
       server.watcher.on('add', onApiFile);
       server.watcher.on('change', onApiFile);
       server.watcher.on('unlink', onApiFile);

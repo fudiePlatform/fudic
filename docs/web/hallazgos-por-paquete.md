@@ -20,7 +20,7 @@ aparece.
 | @fudic/compiler | 25 | 24 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 22 | 9 |  | 13 |
+| @fudic/vite | 22 | 14 |  | 8 |
 | @fudic/config | 5 | 5 |  | 0 |
 | @fudic/server | 4 | 3 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **158** | **96** |  | **62** |
+| **Total** | **158** | **101** |  | **57** |
 
 ## Cómo se arreglan
 
@@ -149,17 +149,17 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 52 | `window is not defined` si se lanza vite por su ruta |
 | 53 | Los componentes de `_error.fud` no se activan en el build |
 | 55 | Colorear el código (pospuesto) |
-| 62 | Un `.fudapi` nuevo no se ve hasta reiniciar |
-| 63 | Componentes nuevos dan errores falsos hasta reiniciar |
-| 67 | Se queda con un `.fud` o un `.fudapi` a medio escribir |
+| ✅ 62 | Un `.fudapi` nuevo no se ve hasta reiniciar |
+| ✅ 63 | Componentes nuevos dan errores falsos hasta reiniciar |
+| ✅ 67 | Se queda con un `.fud` o un `.fudapi` a medio escribir |
 | 69 | Un componente creado en el navegador no adopta su `<style>` en dev |
-| 71 | Las hojas de `fudic.json` y de la guía no se recargan |
+| ✅ 71 | Las hojas de `fudic.json` y de la guía no se recargan |
 | 72 | FUD0744 y FUD0890 solo salen al pedir la página, con la pila de Vite |
 | 75 | Quitar un `required` corta la página sin decir nada |
 | 78 | La excepción de un handler o de un `load` no sale en la terminal (con la parte del 73) |
 | ✅ 80 | «Cannot GET» de Connect sin `Accept: text/html` |
 | ✅ 83 | `originRuntime` no aplica `assets.headers` en una app con `base` |
-| 89 | No ve un catálogo que no existía cuando compiló la página |
+| ✅ 89 | No ve un catálogo que no existía cuando compiló la página |
 | ✅ 92 | El id del build no cambia con la línea `load` ni con `sw.headers` |
 | ✅ 113 | Con un error en un `.headers`, `fudic dev` no arranca y vuelca el error como objeto |
 

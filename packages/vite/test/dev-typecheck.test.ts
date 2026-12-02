@@ -222,11 +222,30 @@ describe('startLiveCheck — which file events start a check', () => {
   it('a change to a file nobody read is ignored', async () => {
     const { watcher, checker, live } = await started();
     watcher.emit('all', 'change', `${root}/src/unrelated.css`);
-    // Not even a `.fud`: a `.fud` the program did not read only matters when it comes or goes.
-    watcher.emit('all', 'change', `${root}/src/nobody.fud`);
+    watcher.emit('all', 'change', `${root}/src/fudic.json.bak`);
     await settle();
     expect(checker.invalidate).not.toHaveBeenCalled();
     expect(checker.check).not.toHaveBeenCalled();
+    live.dispose();
+  });
+
+  it('a .fud, .fudapi or .fudspec that changes re-checks, read or not: it may have been written empty first (finding 67)', async () => {
+    const { watcher, checker, live } = await started();
+    watcher.emit('all', 'change', `${root}/src/nobody.fud`);
+    watcher.emit('all', 'change', `${root}/src/routes/unread.fudapi`);
+    watcher.emit('all', 'change', `${root}/src/unread.fudspec`);
+    expect(checker.invalidate).toHaveBeenCalledTimes(3);
+    await settle();
+    expect(checker.check).toHaveBeenCalledTimes(1);
+    live.dispose();
+  });
+
+  it('fudic.json re-checks: its baseline is what a sheet may use (finding 71)', async () => {
+    const { watcher, checker, live } = await started();
+    watcher.emit('all', 'change', `${root}/fudic.json`);
+    expect(checker.invalidate).toHaveBeenCalledWith(`${root}/fudic.json`);
+    await settle();
+    expect(checker.check).toHaveBeenCalledTimes(1);
     live.dispose();
   });
 
@@ -253,10 +272,6 @@ describe('startLiveCheck — which file events start a check', () => {
       'src/components/app-x/app-x.fudspec',
       'src/components/app-y/app-y.fudspec',
     ]);
-    // A change to one nobody read is not news: the check that read it would list it.
-    watcher.emit('all', 'change', `${root}/src/routes/unread.fudapi`);
-    watcher.emit('all', 'change', `${root}/src/unread.fudspec`);
-    expect(checker.invalidate).toHaveBeenCalledTimes(4);
     await settle();
     expect(checker.check).toHaveBeenCalledTimes(1);
     live.dispose();
