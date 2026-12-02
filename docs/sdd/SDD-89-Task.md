@@ -6,7 +6,7 @@
 > documentación y el tutorial `style-guide`
 > **Rama:** `sdd-89-guia-abierta`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 11 / 24 — `En curso`. Tests: fase 1 en verde; fases 2 y 3 en curso en la otra sesión.
+> **Progreso:** 12 / 24 — `En curso`. Tests: fase 1 en verde; fases 2 y 3 en curso en la otra sesión.
 
 **Dos sesiones.** Esta sesión implementa y no se para entre fases; la sesión de tests escribe
 los tests de cada fase en cuanto la fase tiene commit, sobre los criterios del SDD (§6). Cada
@@ -124,7 +124,7 @@ arregla la implementación. La tarea queda `[x]` cuando su código está commite
     `fudic:css?inline`. Ningún enlace a `@fudic/guide/fonts` ni que cruce paquetes por disco.
   - Se comprueba con `pnpm build` y `pnpm preview` desde `web/`: las tres apps responden `200`, con
     la fuente, el favicon y la hoja en línea (criterio 25).
-- [ ] **12. `@fudic/guide` sin marca.**
+- [x] **12. `@fudic/guide` sin marca.**
   - Fuera `fonts/`, `logo.svg`, los `@font-face` de `tokens.css` y `guide.icon`; `files` y
     `exports` sin ellos; el README como dice el SDD §3.1 (criterio 1).
   - *Paquete:* `guide`.
