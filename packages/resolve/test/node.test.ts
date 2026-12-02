@@ -153,3 +153,21 @@ describe('nodePackageFs — what walking a dependency graph needs of a disk', ()
     expect(fs.realPath('/nowhere/at/all')).toBe('/nowhere/at/all');
   });
 });
+
+describe('nodeGuideFs (SDD-89 §4.1)', () => {
+  it('lists the .css files directly in a folder, sorted, and undefined for anything else', async () => {
+    const { nodeGuideFs } = await import('../src/node.js');
+    const dir = mkdtempSync(join(tmpdir(), 'fudic-pieces-'));
+    mkdirSync(join(dir, 'icons'));
+    writeFileSync(join(dir, 'tokens.css'), ':root{}');
+    writeFileSync(join(dir, 'input.css'), 'input{}');
+    writeFileSync(join(dir, 'notes.md'), '');
+    writeFileSync(join(dir, 'icons', 'nested.css'), '');
+    mkdirSync(join(dir, 'folder.css'));
+    const io = nodeGuideFs();
+    expect(io.cssFiles(dir)).toEqual(['input.css', 'tokens.css']);
+    expect(io.cssFiles(join(dir, 'input.css'))).toBeUndefined();
+    expect(io.cssFiles(join(dir, 'missing'))).toBeUndefined();
+    expect(io.readFile(join(dir, 'input.css'))).toBe('input{}');
+  });
+});

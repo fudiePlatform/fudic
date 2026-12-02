@@ -154,6 +154,32 @@ describe('readGuide over guides of a few files', () => {
     expect(read.value.pieces).toEqual([{ name: 'h1', path: '../libs/guide/h1.css', css: 'h1 {}' }]);
   });
 
+  it('reads each import through the redirect: an extracted piece from its folder (SDD-89 §4.1)', () => {
+    const files = {
+      './node_modules/g/guide.css': '@import "./input.css";\n@import "./select.css";\n@import "./button.css";',
+      './node_modules/g/input.css': 'input { border: 1px; }',
+      './node_modules/g/select.css': 'select { background: url(./icons/arrow.svg); }',
+      './node_modules/g/button.css': 'button {}',
+      './src/guide/input.css': 'input { border: 2px; }',
+      './src/guide/select.css': 'select { background: url(./icons/arrow.svg); }',
+    };
+    const extracted: Record<string, string> = {
+      './node_modules/g/input.css': './src/guide/input.css',
+      './node_modules/g/select.css': './src/guide/select.css',
+    };
+    const read = readGuide('./node_modules/g/guide.css', reader(files), new Set(), (s) => extracted[s] ?? s);
+    expect(read.value.pieces).toEqual([
+      { name: 'input', path: './src/guide/input.css', css: 'input { border: 2px; }' },
+      { name: 'select', path: './src/guide/select.css', css: 'select { background: url(./icons/arrow.svg); }' },
+      { name: 'button', path: './node_modules/g/button.css', css: 'button {}' },
+    ]);
+    // The page's sheet holds the extracted text, and its url() resolves from the extracted folder.
+    expect(read.value.sheet.css).toContain('border: 2px');
+    expect(read.value.sheet.css).not.toContain('border: 1px');
+    expect(read.value.sheet.css).toContain('url(./src/guide/icons/arrow.svg)');
+    expect(read.value.sheet.files).toContain('./src/guide/input.css');
+  });
+
   it('a guide that cannot be read is an empty guide', () => {
     const read = readGuide('./guide.css', reader({}), new Set());
     expect(read.value.pieces).toEqual([]);

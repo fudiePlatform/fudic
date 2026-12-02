@@ -5,18 +5,25 @@
  * level; the build of a real workspace is `build-guide.test.ts`.
  */
 
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { PackageFs } from '@fudic/resolve';
+import type { GuideFs } from '@fudic/resolve';
 import { entryGuide, readPackageGuide, specFrom } from '../src/guide.js';
 import { ProjectStyleChains } from '../src/styles.js';
 
 const APP = '/ws/apps/tienda';
 const GUIDE = `${APP}/node_modules/@acme/guide`;
 
-const fs = (files: Readonly<Record<string, string>>): PackageFs => ({
+const fs = (files: Readonly<Record<string, string>>): GuideFs => ({
   // As node spells it on any platform: the build resolves the guide's imports with `path.resolve`.
   readFile: (path) => files[path.replace(/\\/gu, '/').replace(/^[A-Za-z]:/u, '')],
   realPath: (path) => path,
+  // The .css files directly in `dir`, sorted; a folder exists when some file lives in it.
+  cssFiles: (dir) => {
+    const inside = Object.keys(files).filter((p) => p.startsWith(`${dir}/`));
+    if (inside.length === 0) return undefined;
+    return inside.map((p) => p.slice(dir.length + 1)).filter((n) => !n.includes('/') && n.endsWith('.css')).sort();
+  },
 });
 
 const json = (value: unknown): string => JSON.stringify(value);
@@ -226,7 +233,7 @@ describe('readPackageGuide', () => {
 
 describe('entryGuide and specFrom', () => {
   it('flattens the guide from the entry\'s folder', () => {
-    const guide = { sheet: '/g/guide.css', globals: ['/g/base.css'], pieces: [], reads: [] };
+    const guide = { sheet: '/g/guide.css', globals: ['/g/base.css'], redirect: (p: string) => p, pieces: [], reads: [] };
     const files = fs({ '/g/guide.css': '@import "./h1.css";', '/g/h1.css': 'h1 { background: url(./x.png); }' });
     const sheet = entryGuide(guide, '/app/src/index.fud', files);
     expect(sheet.spec).toBe('../../g/guide.css');
@@ -236,5 +243,168 @@ describe('entryGuide and specFrom', () => {
   it('writes a sibling with ./ and a cousin with ../', () => {
     expect(specFrom('/a', '/a/b.css')).toBe('./b.css');
     expect(specFrom('/a/x', '/a/b.css')).toBe('../b.css');
+  });
+});
+
+/**
+ * The same workspace under a real absolute root: `resolve('/ws')`, which on Windows carries the
+ * drive letter. Pieces are matched by folder, and the build compares the folders `path.resolve`
+ * gives with the roots of the chain, so the two have to be spelled the same way.
+ */
+function rebased(): {
+  readonly APP: string;
+  readonly GUIDE: string;
+  readonly ROUTE: string;
+  readonly WORKSPACE: Readonly<Record<string, string>>;
+  readonly fs: (files: Readonly<Record<string, string>>) => GuideFs;
+} {
+  const base = resolve('/ws').replace(/\\/gu, '/');
+  const at = (path: string): string => `${base}${path.slice('/ws'.length)}`;
+  const plain = fs;
+  return {
+    APP: at(APP),
+    GUIDE: at(GUIDE),
+    ROUTE: at(ROUTE),
+    WORKSPACE: Object.fromEntries(Object.entries(WORKSPACE).map(([k, v]) => [at(k), v])),
+    fs: (files) => {
+      const inner = plain(files);
+      return { ...inner, readFile: (path) => files[path.replace(/\\/gu, '/')] };
+    },
+  };
+}
+
+describe('ProjectStyleChains with extracted pieces (SDD-89 §4.1)', () => {
+  const { APP, GUIDE, ROUTE, WORKSPACE, fs } = rebased();
+  /** The workspace with the app extracting `pieces` into `src/guide`. */
+  const withPieces = (pieces: Readonly<Record<string, string>>, extra: Readonly<Record<string, string>> = {}): GuideFs =>
+    fs({
+      ...WORKSPACE,
+      [`${APP}/fudic.json`]: json({ kind: 'app', id: 'tienda', guide: { pieces: 'src/guide' } }),
+      ...Object.fromEntries(Object.entries(pieces).map(([name, css]) => [`${APP}/src/guide/${name}`, css])),
+      ...extra,
+    });
+
+  it('criterion 9: an extracted piece and tokens win; the rest still comes from the guide', () => {
+    const chains = new ProjectStyleChains(
+      APP,
+      withPieces({ 'h1.css': 'h1 { color: red; }', 'tokens.css': ':root { --ink: #222; }' }),
+    );
+    expect(chains.diagnostics).toEqual([]);
+    const choosable = chains.choosableFor(ROUTE);
+    expect(choosable.get('h1')).toMatchObject({ file: `${APP}/src/guide/h1.css`, css: 'h1 { color: red; }' });
+    expect(choosable.get('button')?.file).toBe(`${GUIDE}/button.css`);
+    const [guide] = chains.guidesFor(ROUTE);
+    expect(guide?.sheet.css).toContain('--ink: #222');
+    expect(guide?.sheet.css).not.toContain('--ink: #111');
+    expect(guide?.sheet.css).toContain('h1 { color: red; }');
+  });
+
+  it('criterion 10: the url() of an extracted piece resolves from its folder', () => {
+    const chains = new ProjectStyleChains(
+      APP,
+      withPieces({ 'button.css': 'button { background: url(./icons/b.svg); }' }, { [`${APP}/src/guide/icons/b.svg`]: '<svg/>' }),
+    );
+    expect(chains.choosableFor(ROUTE).get('button')?.file).toBe(`${APP}/src/guide/button.css`);
+    expect(chains.guidesFor(ROUTE)[0]?.sheet.css).toContain('url(../guide/icons/b.svg)');
+  });
+
+  it('criterion 11: an extracted base.css replaces the global sheet of the guide too', () => {
+    const chains = new ProjectStyleChains(APP, withPieces({ 'base.css': '* { margin: 0; }' }));
+    const base = chains.chainFor(`${APP}/src/components/x.fud`).find((s) => s.specifier === 'base');
+    expect(base).toMatchObject({ file: `${APP}/src/guide/base.css`, css: '* { margin: 0; }' });
+    expect(chains.guidesFor(ROUTE)[0]?.sheet.css).toContain('* { margin: 0; }');
+    // Still a global, so still not a piece.
+    expect(chains.piecesFor(ROUTE).map((p) => p.name)).toEqual(['h1', 'button']);
+  });
+
+  it('criterion 12: an extracted guide.css adds a new piece and keeps importing the rest from the guide', () => {
+    const chains = new ProjectStyleChains(
+      APP,
+      withPieces({
+        'guide.css': '@import "./tokens.css";\n@import "./base.css";\n@import "./h1.css";\n@import "./button.css";\n@import "./tag.css";',
+        'tag.css': 'mark { padding: 0; }',
+      }),
+    );
+    expect(chains.diagnostics).toEqual([]);
+    expect(chains.piecesFor(ROUTE).map((p) => p.name)).toEqual(['h1', 'button', 'tag']);
+    expect(chains.choosableFor(ROUTE).get('tag')?.file).toBe(`${APP}/src/guide/tag.css`);
+    expect(chains.choosableFor(ROUTE).get('h1')?.file).toBe(`${GUIDE}/h1.css`);
+  });
+
+  it('criterion 12: removing an @import from an extracted guide.css removes the piece', () => {
+    const chains = new ProjectStyleChains(APP, withPieces({ 'guide.css': '@import "./tokens.css";\n@import "./h1.css";' }));
+    expect(chains.piecesFor(ROUTE).map((p) => p.name)).toEqual(['h1']);
+  });
+
+  it('criterion 13: a file of the folder that replaces nothing and nothing imports is FUD1590, said once', () => {
+    const chains = new ProjectStyleChains(APP, withPieces({ 'h1.css': 'h1 {}', 'stray.css': 'p {}' }));
+    chains.guidesFor(ROUTE);
+    chains.piecesFor(`${APP}/src/components/x.fud`);
+    const stray = chains.diagnostics.filter((d) => d.code === 'FUD1590');
+    expect(stray).toHaveLength(1);
+    expect(stray[0]).toMatchObject({ severity: 'warning', file: 'src/guide/stray.css' });
+    expect(stray[0]!.message).toContain('"src/guide"');
+  });
+
+  it('criterion 13: a pieces folder that is not there is FUD0740 on the project', () => {
+    const chains = new ProjectStyleChains(
+      APP,
+      fs({ ...WORKSPACE, [`${APP}/fudic.json`]: json({ kind: 'app', id: 'tienda', guide: { pieces: 'src/guide' } }) }),
+    );
+    expect(chains.own(APP).errors.map((d) => [d.code, d.file])).toEqual([['FUD0740', 'fudic.json']]);
+    // The guide still arrives untouched.
+    expect(chains.choosableFor(ROUTE).get('h1')?.file).toBe(`${GUIDE}/h1.css`);
+  });
+
+  it('criterion 14: the piece of the app wins over its library, and two sibling libraries are FUD1592', () => {
+    const LIB_A = `${APP}/node_modules/@acme/a`;
+    const LIB_B = `${APP}/node_modules/@acme/b`;
+    const lib = (root: string, name: string): Record<string, string> => ({
+      [`${root}/package.json`]: json({ name, dependencies: { '@acme/guide': '*' } }),
+      [`${root}/fudic.json`]: json({ kind: 'lib', guide: { pieces: 'src/guide' } }),
+      [`${root}/src/guide/h1.css`]: `h1 { color: ${name}; }`,
+    });
+    const files = {
+      ...WORKSPACE,
+      ...lib(LIB_A, '@acme/a'),
+      ...lib(LIB_B, '@acme/b'),
+      [`${APP}/package.json`]: json({ name: '@acme/tienda', dependencies: { '@acme/a': '*', '@acme/b': '*' } }),
+    };
+    const siblings = new ProjectStyleChains(APP, fs(files));
+    expect(siblings.choosableFor(ROUTE).get('h1')?.file).toBe(`${LIB_B}/src/guide/h1.css`);
+    const clash = siblings.diagnostics.filter((d) => d.code === 'FUD1592');
+    expect(clash).toHaveLength(1);
+    expect(clash[0]).toMatchObject({ file: 'fudic.json' });
+
+    const own = new ProjectStyleChains(
+      APP,
+      fs({
+        ...files,
+        [`${APP}/fudic.json`]: json({ kind: 'app', id: 'tienda', guide: { pieces: 'src/guide' } }),
+        [`${APP}/src/guide/h1.css`]: 'h1 { color: app; }',
+      }),
+    );
+    expect(own.choosableFor(ROUTE).get('h1')).toMatchObject({ file: `${APP}/src/guide/h1.css`, css: 'h1 { color: app; }' });
+  });
+
+  it('a component of a library receives the pieces of its library, not the app\'s; FUD1590 there names the package', () => {
+    const LIB_A = `${APP}/node_modules/@acme/a`;
+    const files = {
+      ...WORKSPACE,
+      [`${APP}/package.json`]: json({ name: '@acme/tienda', dependencies: { '@acme/a': '*' } }),
+      [`${APP}/fudic.json`]: json({ kind: 'app', id: 'tienda', guide: { pieces: 'src/guide' } }),
+      [`${APP}/src/guide/h1.css`]: 'h1 { color: app; }',
+      [`${LIB_A}/package.json`]: json({ name: '@acme/a', dependencies: { '@acme/guide': '*' } }),
+      [`${LIB_A}/fudic.json`]: json({ kind: 'lib', guide: { pieces: 'src/guide' } }),
+      [`${LIB_A}/src/guide/button.css`]: 'button { color: a; }',
+      [`${LIB_A}/src/guide/odd.css`]: 'p {}',
+      [`${LIB_A}/src/x-a.fud`]: '',
+    };
+    const chains = new ProjectStyleChains(APP, fs(files));
+    const inLib = chains.choosableFor(`${LIB_A}/src/x-a.fud`);
+    expect(inLib.get('button')?.file).toBe(`${LIB_A}/src/guide/button.css`);
+    expect(inLib.get('h1')?.file).toBe(`${GUIDE}/h1.css`);
+    const stray = chains.diagnostics.filter((d) => d.code === 'FUD1590');
+    expect(stray.map((d) => d.file)).toEqual(['@acme/a/src/guide/odd.css']);
   });
 });
