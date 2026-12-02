@@ -1,0 +1,158 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>La marca · Fudic</title>
+  <meta name="description" content="La marca de una app de Fudic es su favicon y su fuente: ficheros del proyecto que el layout enlaza con un link estándar. Cómo cambiarlos, quitar la fuente o recortar otra.">
+  <link rel="canonical" href="https://fudic.dev/docs/styles/brand">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="La marca · Fudic">
+  <meta property="og:description" content="El favicon y la fuente, ficheros del proyecto: cambiarlos, quitar la fuente o recortar otra.">
+  <meta property="og:url" content="https://fudic.dev/docs/styles/brand">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("styles-brand")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#files">Dónde vive</a></li>
+        <li><a href="#favicon">Cambiar el favicon</a></li>
+        <li><a href="#font">La fuente</a></li>
+        <li><a href="#drop-font">Quitar la fuente</a></li>
+        <li><a href="#other-font">Otra fuente</a></li>
+        <li><a href="#workspace">En un workspace</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>La marca</h1>
+
+<p>La marca de una app es su favicon y su fuente. Son ficheros de tu proyecto, no de la <a href="/docs/styles/guide">guía de estilos</a>: el layout los enlaza con <code>&lt;link&gt;</code> estándar, y los cambias o los quitas como cualquier otro fichero.</p>
+
+<h2 id="files">Dónde vive</h2>
+
+<p><code>fudic new</code> escribe la marca en <code>src/brand/</code>:</p>
+
+<ui-code>
+<pre><code>src/brand/
+  favicon.svg
+  fonts.css
+  fonts/inter-tight-wght-400-600.woff2
+  fonts/OFL-InterTight.txt</code></pre>
+</ui-code>
+
+<p>El layout que crea <code>fudic new</code> la enlaza con tres líneas:</p>
+
+<ui-code .path="src/layouts/_layout.fud">
+<pre><code>&lt;head&gt;
+  &lt;link rel="icon" href="../brand/favicon.svg"&gt;
+  &lt;link rel="preload" href="../brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin&gt;
+  &lt;link rel="stylesheet" href="../brand/fonts.css"&gt;
+  &lt;link rel="stylesheet" href="fudic:css?inline"&gt;
+  …
+&lt;/head&gt;</code></pre>
+</ui-code>
+
+<p>Los <code>href</code> son relativos al layout. En el build, cada fichero se publica con un hash en el nombre y el <code>href</code> se reescribe a esa URL. <code>fonts.css</code> no llega como un fichero aparte: <code>fudic:css</code> lo junta con la guía en la hoja de la página, como explica <a href="/docs/styles/delivery#one-sheet">Cómo llega el CSS</a>.</p>
+
+<h2 id="favicon">Cambiar el favicon</h2>
+
+<p>Para cambiar el favicon, cambia el fichero <code>src/brand/favicon.svg</code>. Si tu icono es otro formato, como un PNG, pon el fichero en <code>src/brand/</code> y cambia el <code>href</code> del <code>&lt;link rel="icon"&gt;</code>.</p>
+
+<p>El favicon es un <code>&lt;link&gt;</code> como cualquier otro: Fudic no lo genera ni lo añade por su cuenta. Es el mismo en todas las páginas, y el navegador lo guarda en su caché.</p>
+
+<h2 id="font">La fuente</h2>
+
+<p>La fuente de partida es <a href="https://github.com/google/fonts/tree/main/ofl/intertight" target="_blank" rel="noopener">Inter Tight</a>, de código abierto, servida desde tu propio origen. Está recortada para pesar unos 22 KB:</p>
+
+<ul>
+  <li>El eje de peso va de 400 a 600, los tres pesos que nombran los tokens de la guía.</li>
+  <li>Los caracteres son los de Latin-1 y la puntuación tipográfica. Para cualquier otro, el navegador usa la fuente del sistema, y <code>unicode-range</code> se lo dice antes de descargar nada.</li>
+  <li>No hay cursiva: el navegador inclina las pocas letras que la piden.</li>
+</ul>
+
+<p><code>fonts.css</code> declara dos <code>@@font-face</code>. El primero es la fuente. El segundo, <code>Inter Tight Fallback</code>, es Arial ajustada a las medidas de Inter Tight con <code>size-adjust</code> y los <code>*-override</code>, para que el texto no se mueva cuando llega la fuente:</p>
+
+<ui-code .path="src/brand/fonts.css">
+<pre><code>@@font-face &#123;
+  font-family: "Inter Tight";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(./fonts/inter-tight-wght-400-600.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, …;
+&#125;
+
+@@font-face &#123;
+  font-family: "Inter Tight Fallback";
+  src: local("Arial");
+  size-adjust: 96.39%;
+  …
+&#125;</code></pre>
+</ui-code>
+
+<p>La guía nombra las dos familias en su token <code>--guide-font-sans</code>, y termina en <code>Arial, sans-serif</code>. El <code>&lt;link rel="preload"&gt;</code> del layout pide la fuente con el HTML, en vez de esperar a que llegue el CSS. Fudic, además, la anuncia en las early hints de cada página.</p>
+
+<h2 id="drop-font">Quitar la fuente</h2>
+
+<p>Para quitar la fuente, borra <code>src/brand/fonts/</code> y <code>src/brand/fonts.css</code>, y sus dos líneas del layout: el <code>preload</code> y el <code>stylesheet</code>. La app se ve con la fuente del sistema, y la primera visita descarga 22 KB menos.</p>
+
+<h2 id="other-font">Otra fuente</h2>
+
+<p>Otra fuente se pone en el mismo sitio: el fichero en <code>src/brand/fonts/</code>, su <code>@@font-face</code> en <code>fonts.css</code> y su nombre en el <code>preload</code> del layout. Para que la guía la use, redefine el token en el mismo <code>fonts.css</code>:</p>
+
+<ui-code .path="src/brand/fonts.css">
+<pre><code>:root &#123;
+  --guide-font-sans: "Brand Sans", Arial, sans-serif;
+&#125;</code></pre>
+</ui-code>
+
+<p>Ese <code>:root</code> gana al de la guía porque va después en la hoja de la página, y ninguno de los dos pesa más que el otro.</p>
+
+<p>Una fuente variable entera suele pesar más de 300 KB. Para recortarla como Inter Tight se usa <a href="https://fonttools.readthedocs.io/en/latest/" target="_blank" rel="noopener">fontTools</a> (<code>pip install fonttools brotli</code>). El primer comando limita el eje de peso; el segundo deja solo los caracteres que usas y escribe el WOFF2:</p>
+
+<ui-code>
+<pre><code>fonttools varLib.instancer InterTight[wght].ttf wght=400:600 -o inst.ttf
+pyftsubset inst.ttf --flavor=woff2 --no-hinting --desubroutinize \
+  --layout-features=kern,liga,calt,ccmp,locl,mark,mkmk \
+  --unicodes="U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2190-2193,U+2212" \
+  --output-file=inter-tight-wght-400-600.woff2</code></pre>
+</ui-code>
+
+<ul>
+  <li>Un peso fuera del rango que dejaste, o un carácter fuera de <code>--unicodes</code>, exige recortar la fuente otra vez.</li>
+  <li>El <code>unicode-range</code> del <code>@@font-face</code> tiene que decir lo mismo que <code>--unicodes</code>.</li>
+  <li>Los valores de la fuente de respaldo salen de las medidas de cada fuente: con otra fuente, se recalculan.</li>
+</ul>
+
+<h2 id="workspace">En un workspace</h2>
+
+<p>En un workspace, la marca es de todo el workspace. <code>fudic new --workspace</code> la crea como la librería <code>libs/brand</code>, y todas las apps y librerías dependen de ella. Los layouts la enlazan por nombre de paquete, que en un <code>.fud</code> se escribe con <code>@@@@</code>:</p>
+
+<ui-code .path="apps/web/src/layouts/_layout.fud">
+<pre><code>&lt;link rel="icon" href="@@@@acme/brand/favicon.svg"&gt;
+&lt;link rel="preload" href="@@@@acme/brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin&gt;
+&lt;link rel="stylesheet" href="@@@@acme/brand/fonts.css"&gt;</code></pre>
+</ui-code>
+
+<p><code>libs/brand</code> es también donde el workspace guarda las piezas de la guía que hace suyas. Lo explica <a href="/docs/styles/guide#who-wins">Quién gana</a>.</p>
+
+<p>Una app con otra marca enlaza la suya en su propio layout. Es el layout el que decide qué marca lleva cada página.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel#icon" target="_blank" rel="noopener"><code>rel="icon"</code></a>: el favicon.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload" target="_blank" rel="noopener"><code>rel="preload"</code></a>: por qué una fuente precargada necesita <code>crossorigin</code>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@font-face" target="_blank" rel="noopener"><code>@@font-face</code></a> y su <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@font-face/unicode-range" target="_blank" rel="noopener"><code>unicode-range</code></a>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@font-face/size-adjust" target="_blank" rel="noopener"><code>size-adjust</code></a>: la fuente de respaldo con las medidas de la otra.</li>
+</ul>
+
+@render pager(prev: "/docs/styles/guide", prevTitle: "La guía de estilos", next: "/docs/styles/delivery", nextTitle: "Cómo llega el CSS")

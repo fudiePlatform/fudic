@@ -4,196 +4,215 @@
 > **Paquetes:** `@fudic/diagnostics` · `@fudic/config` · `@fudic/resolve` · `@fudic/compiler` ·
 > `@fudic/vite` · `@fudic/language-server` · `@fudic/guide` · `@fudic/cli` · `web/` ·
 > documentación y el tutorial `style-guide`
-> **Rama:** `sdd-89-guia-abierta`, desde `main`.
-> **Progreso:** 0 / 22 — `Listo`.
+> **Rama:** `sdd-89-guia-abierta`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
+> en `web-publica`. Commit y push por fase.
+> **Progreso:** 23 / 24 — `Hecho`. Implementación, tests (fases 1–6, en verde), documentación, tutorial, hallazgos e índice. Queda el cierre (24), en otra sesión: ver «Para el cierre».
+
+**Dos sesiones.** Esta sesión implementa y no se para entre fases; la sesión de tests escribe
+los tests de cada fase en cuanto la fase tiene commit, sobre los criterios del SDD (§6). Cada
+tarea dice qué tienen que probar sus tests. Los bugs que encuentre la sesión de tests los
+arregla la implementación. La tarea queda `[x]` cuando su código está commiteado; la línea
+**Progreso** dice además hasta dónde llegan los tests. El cierre (tarea 24) lo hace la implementación.
 
 **El orden manda en tres puntos.**
 
 - **Primero lo que lee las piezas y el marcador (fases 1 a 3).** `@fudic/guide` todavía trae su
-  fuente y su favicon: nada cambia para quien no use `guide.pieces` ni `fudic:guide`.
-- **La web se pasa a la marca antes de vaciar `@fudic/guide` (tarea 12 antes que la 13).** La web
+  fuente y su favicon: nada cambia para quien no use `guide.pieces` ni `fudic:css`.
+- **La web se pasa a la marca antes de vaciar `@fudic/guide` (tarea 11 antes que la 12).** La web
   precarga `@@fudic/guide/fonts/…`: si la fuente se va antes, su build da `FUD0363`.
 - **La CLI va después de vaciar la guía (fase 5).** `fudic new` copia la marca de
   `templates/brand/`, que sale de los ficheros que deja la guía.
+
+**Un motor, dos clientes (SDD §4.6).** Qué fichero de la guía gana para un proyecto vive en
+`@fudic/resolve`, del que dependen `vite`, `cli` y `language-server`. Lo que necesita leer CSS
+(`paints`, piezas adoptables) lo calcula el cliente con `@fudic/compiler`.
 
 ---
 
 ## Fase 1 — Diagnósticos y configuración
 
-- [ ] **1. `FUD1590`–`FUD1594`.**
+- [x] **1. `FUD1590`–`FUD1595`.**
   - Un fichero por código en `codes/`, con su `.md` de unas cinco líneas y su línea en `index.ts`,
     y el catálogo regenerado (`pnpm --filter @fudic/diagnostics catalog`) (SDD §3.8).
-  - `FUD1591` con dos casos (`twice`, `outside-layout`); `FUD1592` nombra la pieza y los dos
-    paquetes; `FUD1593` nombra el nombre y las piezas que hay; `FUD1594` dice que se use
-    `--project`.
+  - `FUD1591` con dos casos (`twice`, `outside-layout`) y el marcador `fudic:css`; `FUD1592`
+    nombra el fichero y los dos paquetes; `FUD1593` nombra el nombre y las piezas que hay;
+    `FUD1594` dice que se use `--project`; `FUD1595` dice que se den nombres o `--all`.
   - El mensaje de `FUD0725` (`problem: "guide"`) pasa a describir `{ "sheet" }` o `{ "pieces" }`.
-  - *Depende de:* —.
+  - *Tests:* cada código y cada caso, en `test/branches.test.ts`.
   - *Paquete:* `diagnostics`.
-  - *Ficheros:* `src/codes/FUD1590.ts`–`FUD1594.ts` y sus `.md`, `src/codes/FUD0725.ts`,
-    `src/index.ts`, `src/catalog.generated.ts`, `test/branches.test.ts`.
-- [ ] **2. `guide.pieces` en `fudic.json`.**
+- [x] **2. `guide.pieces` en `fudic.json`.**
   - `GuideConfig` con `sheet?`, `pieces?` e `icon?` (SDD §3.5). Uno de `sheet` o `pieces`: los dos o
     ninguno es `FUD0725`. `pieces` es una ruta dentro del proyecto, como `sheet`.
   - Los lectores de `config.guide.sheet` (vite, compiler, language-server, cli) dejan de suponer
     que está: `typecheck` lo encuentra.
-  - *Depende de:* 1.
+  - *Tests:* `pieces` solo, `sheet` solo, los dos, ninguno, ruta fuera del proyecto (criterio 13).
   - *Paquete:* `config`.
-  - *Ficheros:* `src/read.ts`, su test.
 
 ## Fase 2 — Las piezas
 
-- [ ] **3. La guía de una entrada, con sus sustituciones.**
-  - `readPackageGuide` lee la guía base, y una función nueva aplica las `guide.pieces` de la cadena
-    en su orden (SDD §4.1): un mapa de nombre de fichero a fichero que gana. El aplanado, las piezas
-    adoptables y los `reads` salen de ese mapa.
-  - Un `@import` de un fichero extraído que no está en la carpeta resuelve en la guía base; un
-    `url()` de un fichero extraído, desde su carpeta.
-  - La sustitución alcanza el `globalStyles` del paquete de la guía: `base.css` extraído llega a
-    cada componente (criterio 11).
+- [x] **3. El motor: qué fichero gana.**
+  - En `@fudic/resolve`: dada la cadena de una entrada, la guía base (el paquete con
+    `guide.sheet`) y un mapa de nombre de fichero a fichero que gana, aplicando las
+    `guide.pieces` en el orden de la cadena (SDD §4.1). Una función dice si un paquete de la
+    cadena depende de otro.
   - `FUD0740` para una carpeta `pieces` que no existe; `FUD1590` para un fichero que no sustituye
-    nada; `FUD1592` para dos paquetes hermanos que extraen el mismo fichero (una función de
-    `@fudic/resolve` dice si un paquete de la cadena depende de otro).
-  - *Depende de:* 2.
-  - *Paquetes:* `vite`, `resolve`.
-  - *Ficheros:* `vite/src/guide.ts`, `vite/src/styles.ts`, `resolve/src/libraries.ts`, sus tests.
-- [ ] **4. Los criterios 9 a 14 en un build.**
-  - Un proyecto de test con `@fudic/guide` y una carpeta `src/guide` (`input.css`, `tokens.css`,
-    `select.css` con su icono, `base.css`, un `guide.css` con `tag.css`), y un workspace con dos
-    librerías hermanas. Se comprueba el HTML y el CSS del build.
-  - *Depende de:* 3.
+    nada ni lo importa un `guide.css` extraído; `FUD1592` para dos paquetes hermanos que extraen
+    el mismo fichero (gana el último de la cadena).
+  - *Tests:* app sobre librería sobre guía; hermanas; carpeta que falta; fichero huérfano; pieza
+    nueva importada por un `guide.css` extraído (criterios 12–14).
+  - *Paquete:* `resolve`.
+- [x] **4. El build con las piezas.**
+  - `vite` usa el motor: el aplanado resuelve cada `@import` al fichero que gana (un `@import` de un
+    extraído que no está en la carpeta, en la guía base); un `url()` de un extraído, desde su
+    carpeta; las piezas adoptables y los ficheros vigilados salen del mapa. La sustitución alcanza
+    el `globalStyles` del paquete de la guía (`base.css`).
+  - *Tests:* un proyecto con `@fudic/guide` y `src/guide` (`input.css`, `tokens.css`, `select.css`
+    con su icono, `base.css`, un `guide.css` con `tag.css`) y un workspace con dos librerías
+    hermanas; se comprueba el HTML y el CSS del build (criterios 9–14).
   - *Paquete:* `vite`.
-  - *Ficheros:* `test/guide-pieces.test.ts` y su fixture.
-- [ ] **5. Las piezas en el editor.**
+- [x] **5. Las piezas en el editor.**
   - El completado de tokens y de nombres de pieza, e ir a la definición desde
     `shadowrootadoptedstylesheets`, leen el fichero que gana. `FUD1590` y `FUD1592` salen en el
-    `fudic.json` del proyecto (SDD §4.3).
-  - *Depende de:* 3.
+    `fudic.json` del proyecto (SDD §4.4).
+  - *Tests:* criterio 21 (la parte de piezas).
   - *Paquete:* `language-server`.
-  - *Ficheros:* `src/project-config.ts`, `src/services/guide-pieces.ts` y los del completado de
-    estilos, sus tests.
 
-## Fase 3 — El marcador, la fuente y las early hints
+## Fase 3 — La hoja de la página
 
-- [ ] **6. El marcador `fudic:guide`.**
-  - `guideMarkerForm` al lado de `runtimeMarkerForm`: `fudic:guide` y `fudic:guide?inline`, y nada
-    más (SDD §3.6). `FUD1591` para dos en una página compuesta o uno fuera del `<head>` de un layout.
-  - *Depende de:* 1.
-  - *Paquete:* `compiler`.
-  - *Ficheros:* `src/emit/parts.ts`, `src/emit/layout.ts`, `src/document/structure.ts`, sus tests.
-- [ ] **7. La guía en su sitio, enlazada o en línea.**
-  - El emit pone la guía donde está el marcador: `<link>` o `<style nonce>`, con los `url()`
-    reescritos a la URL pública con `base`. Sin marcador, como hoy (los goldens no cambian).
-  - Con la guía en línea, la necesidad `{ "loads": "inline-style", "piece": "the style guide" }`
-    va a `.fudic/csp-needs.json`.
-  - *Depende de:* 6.
+- [x] **6. El marcador `fudic:css`.**
+  - `cssMarkerForm` al lado de `runtimeMarkerForm`: `fudic:css` y `fudic:css?inline`, nada más
+    (SDD §3.6); otro `href` que empiece por `fudic:css` es `FUD0363`. `FUD1591` para dos en una
+    página compuesta o uno fuera del `<head>` de un layout, en el build y en el editor.
+  - *Tests:* criterio 20 y `FUD1591` en el editor (criterio 21).
+  - *Paquetes:* `compiler`, `language-server`.
+- [x] **7. Juntar la hoja de la página.**
+  - Con el marcador, la guía y las hojas de documento del layout y de la ruta, podadas cada una,
+    se concatenan en el orden de SDD §4.3: lo que entra (`<link>`, `<style>`, `media` envuelto en
+    `@media`), lo que se queda aparte (otro origen, `public/`, otros atributos), el `?inline`
+    propio que deja de decidir, y `css: "link"` que no saca los `<style>` juntados.
+  - `fudic:css`: un `<link>` a un asset con hash (`<ruta>-<hash>.css`). `fudic:css?inline`: un
+    `<style>` con nonce, `url()` reescritos con `base`, y la necesidad
+    `{ "loads": "inline-style", "piece": "the page's stylesheet" }` en `.fudic/csp-needs.json`.
+  - En desarrollo se poda y se junta como en el build; sin host que pode (render suelto), cada hoja
+    en su elemento, en ese orden, en el sitio del marcador.
+  - Sin marcador, como hoy: los goldens no cambian. `FUD0852` y `SheetUse`, por hoja de origen.
+  - *Tests:* criterios 18 y 19, una ruta en desarrollo (la misma hoja juntada) y un render sin poda.
   - *Paquetes:* `compiler`, `vite`.
-  - *Ficheros:* `compiler/src/emit/page-sheets.ts`, `compiler/src/emit/layout.ts`,
-    `vite/src/plugin.ts`, sus tests y los goldens de una ruta con cada forma.
-- [ ] **8. La poda de `@font-face` mira toda la página.**
+- [x] **8. La poda de `@font-face` mira toda la página.**
   - Las familias vivas salen de todas las hojas de documento de la página, no de cada una por
-    separado (SDD §4.2, criterio 5).
-  - *Depende de:* —.
+    separado, con marcador y sin él (SDD §4.2).
+  - *Tests:* criterio 5.
   - *Paquete:* `compiler`.
-  - *Ficheros:* `src/emit/prune.ts`, `src/emit/page-sheets.ts`, sus tests.
-- [ ] **9. La early hint de la fuente.**
-  - `EarlyHint` con `type?` y `crossorigin?`; el emit recoge los `<link rel="preload" as="font">`
-    del `<head>` compuesto, y `linkValue` los escribe (SDD §3.4).
-  - *Depende de:* —.
+- [x] **9. Las early hints.**
+  - `EarlyHint` con `as: 'font'`, `type?` y `crossorigin?`; el emit recoge los
+    `<link rel="preload" as="font">` del `<head>` compuesto, y `linkValue` los escribe. Orden: la
+    hoja (si va enlazada; la juntada con `fudic:css`), las fuentes, los módulos. Ni favicon ni
+    manifest (SDD §3.4).
+  - *Tests:* criterio 3 (la parte de la hint) y el 18 (la hint de la hoja juntada, ninguna en
+    línea).
   - *Paquetes:* `compiler`, `vite`.
-  - *Ficheros:* `compiler/src/emit/page-sheets.ts`, `vite/src/hints.ts`, sus tests.
-- [ ] **10. `FUD1591` en el editor.**
-  - El language server lo dice como el build, sobre el marcador.
-  - *Depende de:* 6.
-  - *Paquete:* `language-server`.
-  - *Ficheros:* lo que ya publica los diagnósticos del compilador; su test.
 
 ## Fase 4 — `@fudic/guide` sin marca, y la web
 
-- [ ] **11. La plantilla de la marca.**
+- [x] **10. La plantilla de la marca.**
   - `packages/cli/templates/brand/`: `favicon.svg` (el `logo.svg` de hoy), `fonts.css` (los dos
     `@font-face` de `tokens.css`, con `url(./fonts/…)`), `fonts/inter-tight-wght-400-600.woff2` y
-    `fonts/OFL-InterTight.txt`. Copiados de `@fudic/guide`, que los pierde en la tarea 13.
-  - *Depende de:* —.
+    `fonts/OFL-InterTight.txt`. Copiados de `@fudic/guide`, que los pierde en la tarea 12.
   - *Paquete:* `cli`.
-  - *Ficheros:* `templates/brand/*`, `package.json` (`files`).
-- [ ] **12. La marca de la web en `web/libs/ui`.**
+- [x] **11. La marca de la web en `web/libs/ui`.**
   - `web/libs/ui/src/brand/` con la marca, exportada en su `package.json`. Los layouts de las tres
-    apps la enlazan con `@@web/ui/brand/…` (o relativo, dentro de `libs/ui`) y usan
-    `fudic:guide?inline`. Ningún enlace a `@fudic/guide/fonts` ni que cruce paquetes por disco.
+    apps la enlazan (por nombre de paquete o relativo dentro de `libs/ui`) y usan
+    `fudic:css?inline`. Ningún enlace a `@fudic/guide/fonts` ni que cruce paquetes por disco.
   - Se comprueba con `pnpm build` y `pnpm preview` desde `web/`: las tres apps responden `200`, con
-    la fuente, el favicon y la guía en línea (criterio 19).
-  - *Depende de:* 7, 8, 9, 11.
-  - *Ficheros:* `web/libs/ui/src/brand/*`, `web/libs/ui/package.json`, los layouts de
-    `web/libs/ui/src/layouts/` y los de las apps que los tengan.
-- [ ] **13. `@fudic/guide` sin marca.**
+    la fuente, el favicon y la hoja en línea (criterio 25).
+- [x] **12. `@fudic/guide` sin marca.**
   - Fuera `fonts/`, `logo.svg`, los `@font-face` de `tokens.css` y `guide.icon`; `files` y
     `exports` sin ellos; el README como dice el SDD §3.1 (criterio 1).
-  - *Depende de:* 12.
   - *Paquete:* `guide`.
-  - *Ficheros:* `packages/guide/*`.
-- [ ] **14. Lo que esperaba la marca dentro de la guía.**
+- [x] **13. Lo que esperaba la marca dentro de la guía.**
   - Los tests de `vite`, `compiler` y `workbench` que contaban con el favicon o la fuente de
-    `@fudic/guide` pasan a contar con su ausencia, o con una marca en su fixture.
-  - *Depende de:* 13.
-  - *Paquetes:* los que fallen en `pnpm test`.
+    `@fudic/guide` pasan a contar con su ausencia, o con una marca en su fixture. Es de la sesión
+    de tests; la implementación arregla el código si algo falla por él.
 
 ## Fase 5 — La CLI
 
-- [ ] **15. `fudic new` con la marca.**
-  - `src/brand/` desde `templates/brand/` y el layout del SDD §3.2, con `fudic:guide?inline`
-    (criterios 2, 3 y 4). El snapshot de `new-compat` se regenera.
-  - *Depende de:* 11, 13.
+- [x] **14. `fudic new` con la marca.**
+  - `src/brand/` desde `templates/brand/` y el layout del SDD §3.2, con `fudic:css?inline`. El
+    snapshot de `new-compat` se regenera.
+  - *Tests:* criterios 2, 3 y 4.
   - *Paquete:* `cli`.
-  - *Ficheros:* `src/plans/scaffold.ts`, `src/plans/new.ts`, `templates/layout*.fud`, sus tests.
-- [ ] **16. `fudic new --workspace` con `libs/brand`.**
+- [x] **15. `fudic new --workspace` con `libs/brand`.**
   - `libs/brand` con su `package.json` (exports, dependencia de `@fudic/guide`), su `fudic.json`
     con `guide.pieces` y `src/guide/.gitkeep`. Cada app y librería que crea la CLI, en ese momento o
     después con `g app` / `g lib`, depende de `@<scope>/brand`, y sus layouts la enlazan con
-    `@@<scope>/brand/…` (criterios 6 y 7).
-  - *Depende de:* 15.
+    `@@<scope>/brand/…`.
+  - *Tests:* criterios 6 y 7.
   - *Paquete:* `cli`.
-  - *Ficheros:* `src/plans/workspace.ts`, `src/plans/app.ts`, `src/plans/lib.ts`, sus tests.
-- [ ] **17. `fudic guide list`.**
-  - El comando, su ayuda, la salida del SDD §4.4 y `--json` (criterio 8).
-  - *Depende de:* 3.
+- [x] **16. `fudic guide list`.**
+  - El comando, su ayuda, la salida del SDD §4.5 y `--json`.
+  - *Tests:* criterio 8.
   - *Paquete:* `cli`.
-  - *Ficheros:* `src/args.ts`, `src/run.ts`, `src/plans/guide-list.ts`, `src/help/*`, sus tests.
-- [ ] **18. `fudic guide eject`.**
+- [x] **17. `fudic guide eject`.**
   - Las piezas nombradas o `--all`, con lo que nombran sus `url()`; el fichero que gana hoy; la
     carpeta del proyecto, la librería del workspace con `guide.pieces` o `--project`; `guide.pieces`
-    en el `fudic.json` si no tiene `guide`; colisión sin `--force`; `--dry-run`; `FUD1593` y
-    `FUD1594` (criterios 9, 10, 12, 14, 15 y 16).
-  - *Depende de:* 3, 17.
+    en el `fudic.json` si no tiene `guide`; colisión sin `--force`; `--dry-run`; `FUD1593`,
+    `FUD1594`.
+  - Sin nombres, en una terminal: la lista de `guide list` para elegir varias, con las extraídas
+    marcadas; elegir ninguna sale con 0. Sin terminal: `FUD1595`. La lectura de la terminal se
+    inyecta, para probarla sin una.
+  - *Tests:* criterios 9, 10, 12, 14, 15, 16 y 17.
   - *Paquete:* `cli`.
-  - *Ficheros:* `src/plans/guide.ts`, `src/plans/guide-files.ts`, `src/args.ts`, `src/run.ts`,
-    `src/help/*`, sus tests.
-- [ ] **19. `g guide` y `add <guía>`.**
+- [x] **18. `g guide` y `add <guía>`.**
   - `g guide` es `guide eject --all` y no toca el `package.json`; `fudic add <guía>` sigue
     cambiando `@fudic/guide` por la otra guía (SDD §8.1.5). `templates/guide/` desaparece si ya no
     lo usa nadie.
-  - *Depende de:* 18.
+  - *Tests:* criterio 17 con `g guide`; `add` sin cambios.
   - *Paquete:* `cli`.
-  - *Ficheros:* `src/plans/guide.ts`, `src/plans/add.ts`, `templates/guide/*`, sus tests.
 
-## Fase 6 — Documentación y cierre
+## Fase 6 — Las acciones del editor
 
-- [ ] **20. La documentación y el tutorial.**
-  - La marca (con el recorte de una fuente), `fudic guide list` y `eject`, el orden de las piezas,
-    el marcador y la early hint de la fuente, en las páginas de la guía de estilos y de la CLI
-    (`new`, `generate guide`, `guide` nueva). El tutorial `style-guide` rehecho, con su solución en
-    `tutorials/style-guide/` sacada de una ejecución real (SDD §4.5).
-  - *Depende de:* 15–19.
-  - *Ficheros:* `web/apps/site/src/routes/docs/…`, `web/apps/tutorials/src/routes/style-guide.fud`,
-    `tutorials/style-guide/`.
-- [ ] **21. Los hallazgos y el índice.**
+- [x] **19. Extraer una pieza desde su hoja.**
+  - La acción «Extraer `<pieza>.css` al proyecto» en una hoja de la guía que gana para el
+    proyecto: lo mismo que `eject` de esa pieza, con el mismo motor, y abre la copia (SDD §3.9.1).
+  - *Tests:* criterio 22.
+  - *Paquete:* `language-server` (y lo que haga falta compartir con `cli`).
+- [x] **20. Copiar una pieza a una página.**
+  - Sobre un elemento del markup de una ruta o un layout que una pieza pinta: copia las reglas de
+    la pieza que gana al `<style>` del `<head>`, y lo crea si no lo hay; `url()` reescritos
+    (SDD §3.9.2).
+  - *Tests:* criterio 23.
+  - *Paquete:* `language-server`.
+- [x] **21. Copiar una pieza a un componente, y `FUD1440`.**
+  - Sobre un nombre de `shadowrootadoptedstylesheets`: lo quita (y el atributo si queda vacío) y
+    copia las reglas al `<style>` del componente, delante de las suyas; lo crea si no lo hay
+    (SDD §3.9.3).
+  - `FUD1440` no salta por un elemento que el `<style>` propio del componente pinta con un
+    selector de tipo en el sujeto de una regla (`guide-adoption.ts`).
+  - *Tests:* criterio 24.
+  - *Paquetes:* `language-server`, `compiler`.
+
+## Fase 7 — Documentación y cierre
+
+- [x] **22. La documentación y el tutorial.**
+  - La marca (con el recorte de una fuente), `fudic guide list` y `eject` (con y sin nombres), las
+    acciones del editor, el orden de las piezas, `fudic:css` y las early hints, en las páginas de
+    la guía de estilos, de las hojas de la página y de la CLI (`new`, `generate guide`, `guide`
+    nueva). El tutorial `style-guide` rehecho, con su solución en `tutorials/style-guide/` sacada
+    de una ejecución real (SDD §4.7).
+- [x] **23. Los hallazgos y el índice.**
   - «Resuelto el …» en los hallazgos 4 y 108 y en el CLI-23, y sus filas en
     `hallazgos-por-paquete.md` y la tabla «Avance». El SDD a `Hecho` y su fila de `INDEX.md`.
-  - *Depende de:* 20.
-  - *Ficheros:* `docs/web/hallazgos-fudic.md`, `docs/web/hallazgos-cli.md`,
-    `docs/web/hallazgos-por-paquete.md`, `docs/sdd/INDEX.md`, este fichero.
-- [ ] **22. El cierre.**
+- [ ] **24. El cierre.**
+  - *Para el cierre (2026-12-02).* Cobertura medida por la sesión de tests: diagnostics, config y
+    resolve 100×4; compiler 99,60/99,04/99,64/99,82 (suelo 99,61/99,03/99,63/99,82: statements a
+    0,01 por ramas defensivas de `rejectMisplacedCss` en `document/structure.ts`); vite
+    99,40/96,98/99,55/99,62 (sobre su suelo); language-server 100×4 (6313a1c1: las ramas
+    inalcanzables de `services/guide-actions.ts`, fuera o comentadas; las de un `<head>` sin
+    cerrar, con test); cli
+    98,4/96,3 (umbral 80/75), con `brand.ts` al 100 salvo una rama de la línea 135. Fallos ajenos a
+    SDD-89 en `pnpm test`: pares de fixes sin crear o rotos (FUD0058, 0096, 0097, 0161, 0295,
+    0991, 1154, 1155, 1156, 1445).
   - `pnpm typecheck`, `pnpm test`, `pnpm build` (con los ejemplos y la web) y la cobertura de cada
     paquete tocado: al 100 los que nacieron al 100, y `compiler` y `vite` sin bajar de lo que tenían
-    (criterio 20). Las coberturas de una en una: bajo carga fallan por tiempo dos tests que no
-    tienen que ver.
-  - *Depende de:* todas.
+    (criterio 26). Las coberturas de una en una: bajo carga fallan por tiempo dos tests que no
+    tienen que ver. Merge de `sdd-89-guia-abierta` en `web-publica`.

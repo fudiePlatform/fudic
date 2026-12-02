@@ -22,6 +22,7 @@ import { placeProject } from '../workspace/place.js';
 import type { Project } from '../workspace/discover.js';
 import { appUses, packageOf, usesErrors } from '../workspace/uses.js';
 import { hasOwnGuide, withGuides } from './lib.js';
+import { brandPackageHref } from './brand.js';
 import { nodeReadIo, type ReadIo } from '../io.js';
 import { EMPTY_PLAN, type AppLayout, type AppOptions, type CliError, type NewOptions, type Plan } from '../types.js';
 import { isLayout } from '../layout.js';
@@ -112,7 +113,7 @@ export function planApp(name: string, opts: AppOptions, io: ReadIo = nodeReadIo(
 
   const built = scaffoldChanges(
     opts,
-    appFiles({ dir, pkgName: packageOf(scope, name), up, uses: appUses(scope, uses, (lib) => declaredName(projects.find((project) => project.name === lib)!, io) ?? packageOf(scope, lib)), guide: !hasOwnGuide(projects), serve: { base, port } }, asNew),
+    appFiles({ dir, pkgName: packageOf(scope, name), up, uses: appUses(scope, uses, (lib) => declaredName(projects.find((project) => project.name === lib)!, io) ?? packageOf(scope, lib)), guide: !hasOwnGuide(projects), serve: { base, port }, ...brandOf(projects, io) }, asNew),
     io,
   );
 
@@ -169,6 +170,16 @@ function appReport(r: AppReport): readonly string[] {
 /** The report's line about the frame of its pages, when it is not a layout of its own. */
 function layoutLine(layout: AppLayout): readonly string[] {
   return 'href' in layout ? [`  layout     ${layout.href}`] : [];
+}
+
+/**
+ * Where a new app's layout links the workspace's brand from (SDD-89 §3.2): the library that
+ * declares `guide.pieces`, by package name. None in a workspace made before it.
+ */
+function brandOf(projects: readonly Project[], io: ReadIo): { readonly brand?: string } {
+  const lib = projects.find((project) => project.config.kind === 'lib' && project.config.guide?.pieces !== undefined);
+  const name = lib === undefined ? undefined : declaredName(lib, io);
+  return name === undefined ? {} : { brand: brandPackageHref(name) };
 }
 
 /**

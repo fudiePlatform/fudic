@@ -57,7 +57,7 @@
 &lt;/head&gt;</code></pre>
 </ui-code>
 
-<p>El <code>href</code> es relativo al <code>.fud</code>. El <code>&lt;style&gt;</code> del <code>&lt;head&gt;</code> de una página o de un layout también es CSS de la página.</p>
+<p>El <code>href</code> es relativo al <code>.fud</code>. El <code>&lt;style&gt;</code> del <code>&lt;head&gt;</code> de una página o de un layout también es CSS de la página. Con <code>fudic:css</code> en el layout, todas esas hojas llegan juntas en una sola (<a href="/docs/styles/delivery#one-sheet">Una hoja por página</a>).</p>
 
 <h2 id="styles">Hojas para los componentes</h2>
 
@@ -87,7 +87,7 @@
 
 <p>El compilador añade las de <code>globalStyles</code> delante y la hoja del propio componente al final, para que gane: <code>"base panel app-counter"</code>.</p>
 
-<p>Pon muy poco en <code>globalStyles</code>, porque llega a todos los componentes. En la guía que genera Fudic solo está <code>base</code>, con el <code>box-sizing</code>.</p>
+<p>Pon muy poco en <code>globalStyles</code>, porque llega a todos los componentes. En <code>@@fudic/guide</code> solo está <code>base</code>, con el <code>box-sizing</code>.</p>
 
 <h2 id="tokens">Los tokens, en la página</h2>
 
@@ -116,7 +116,7 @@
   <li>Las <code>globalStyles</code> de las librerías van antes que las del proyecto.</li>
   <li>Un nombre que no existe (<a href="/docs/reference/diagnostics/FUD0744"><code>FUD0744</code></a>) o repetido (<a href="/docs/reference/diagnostics/FUD0741"><code>FUD0741</code></a>) es un error.</li>
   <li>Una hoja de componente no puede tener <code>@@import</code> (<a href="/docs/reference/diagnostics/FUD0854"><code>FUD0854</code></a>): el estándar no lo carga en una hoja adoptada.</li>
-  <li>Con <code>href="./site.css?inline"</code>, la hoja de la página va dentro del HTML, en un <code>&lt;style&gt;</code>.</li>
+  <li>En un layout sin <code>fudic:css</code>, <code>href="./site.css?inline"</code> pone la hoja de la página dentro del HTML, en un <code>&lt;style&gt;</code>. Con el marcador, lo decide el marcador.</li>
 </ul>
 
 <h2 id="mdn">El estándar, en MDN</h2>

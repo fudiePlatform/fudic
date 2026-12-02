@@ -392,6 +392,10 @@ describe('a layout in another folder (rebaseSpec)', () => {
     expect(rebaseSpec('../a.css','C:\\app\\l\\_layout.fud', 'C:\\app\\p\\index.fud')).toBe('../a.css');
     expect(rebaseSpec('./a.css', 'C:\\app\\l\\_layout.fud', 'C:\\app\\p\\index.fud')).toBe('../l/a.css');
   });
+
+  it('a file named by its package is the same specifier from anywhere (SDD-89 §3.2)', () => {
+    expect(rebaseSpec('@acme/brand/fonts.css', '/app/layouts/_layout.fud', '/app/routes/deep/index.fud')).toBe('@acme/brand/fonts.css');
+  });
 });
 
 describe('`@import` in a component’s `<style>` — `FUD0855` (criterion 30)', () => {

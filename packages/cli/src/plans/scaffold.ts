@@ -17,6 +17,7 @@ import { FUDIC_VERSION, targetChange, TYPESCRIPT_VERSION, VITE_VERSION, VITEST_V
 import { layoutTest, localesField, pageTest, prefixField, renderSectionBlocks, renderTemplate, viteSettings } from '../templates.js';
 import { ENV_DECLARATION, ENV_FILE } from './spec.js';
 import { GUIDE_PACKAGE } from './guide-files.js';
+import { BRAND_DIR, brandFiles, brandHead } from './brand.js';
 import type { ReadIo } from '../io.js';
 import type { AppLayout, BaseOptions, CliError, FileChange, NewOptions } from '../types.js';
 
@@ -57,6 +58,11 @@ export interface ProjectSite {
    * a standalone app and for the first app of a workspace: `/` on Vite's port.
    */
   readonly serve?: { readonly base: string; readonly port: number };
+  /**
+   * Where its layout links the brand from in a workspace (SDD-89 §3.2): `@@scope/brand`. A
+   * standalone app has its own, in `src/brand/`; absent in a workspace with no brand library.
+   */
+  readonly brand?: string;
 }
 
 /**
@@ -141,6 +147,8 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
   // `scaffoldRefusal` already refused one that is not a tag.
   const locale = opts.locale === undefined ? undefined : canonicalLocale(opts.locale);
   const lang = locale ?? DEFAULT_LOCALE;
+  // The brand: its own in a standalone app, the workspace's library otherwise.
+  const brand = site.up === null ? '../brand' : site.brand;
 
   return [
     [
@@ -217,6 +225,7 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
             joinPosix(site.dir, LAYOUTS_DIR, `${frame.own}.fud`),
             renderTemplate('layout.fud', {
               lang,
+              brand: brandHead(brand),
               renderHead: '    @RenderHead()',
               sections: renderSectionBlocks([]),
             }),
@@ -232,6 +241,7 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
     // (SDD-60 §3.15): empty, and named in `fudic.json` so moving them is one line.
     [joinPosix(site.dir, SERVER_DIR, KEEP), ''],
     [joinPosix(site.dir, BROWSER_DIR, KEEP), ''],
+    ...(site.up === null ? brandFiles(joinPosix(site.dir, BRAND_DIR)) : []),
   ];
 }
 
@@ -253,7 +263,7 @@ export const GUIDE_DEPENDENCY = `${JSON.stringify(GUIDE_PACKAGE)}: ${JSON.string
 function guideLine(site: ProjectSite): string {
   const adopt = 'a component adopts its pieces by name, `shadowrootadoptedstylesheets="button"`';
   return site.guide
-    ? `- The style guide is \`${GUIDE_PACKAGE}\`, the one fudic.dev uses: every page links it; ${adopt}. \`fudic g guide\` makes a copy of your own.`
+    ? `- The style guide is \`${GUIDE_PACKAGE}\`, the one fudic.dev uses: every page receives it; ${adopt}. \`fudic guide list\` shows its pieces and \`fudic guide eject <piece>\` makes one your own.`
     : `- The style guide is the workspace's own copy of \`${GUIDE_PACKAGE}\`: every page links it; ${adopt}.`;
 }
 

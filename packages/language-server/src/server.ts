@@ -60,6 +60,7 @@ import {
 } from './requests.js';
 import { createFudicService, createFudicTagService } from './services/plugin.js';
 import { createFudicTokenService, TokenCache, withoutTokenEchoes } from './services/tokens.js';
+import { createGuideExtractService } from './services/guide-actions.js';
 import { embeddedOnly } from './services/embedded-css.js';
 import { silenceOwnedPositions } from './services/owned.js';
 import { redirectServerDefinitions } from './services/server-definition.js';
@@ -236,7 +237,7 @@ export function createFudicServer(
     const plugins: LanguageServicePlugin[] = [
       // Ours goes first: where two services answer the same position — an `href`, a
       // `@section `, a `class:` — §4.1 gives this one the answer, and Volar asks them in order.
-      createFudicService({ index, stats, typescript: withTypeScript, configs, translations, apis }),
+      createFudicService({ index, stats, typescript: withTypeScript, configs, translations, apis, fs: deps.fileSystem }),
       // The whole `.fud` is the HTML document: its markup is HTML with `@` in it, and the
       // native tags and attributes have to come from somewhere (§4.1, §6.4).
       //
@@ -253,6 +254,8 @@ export function createFudicServer(
       withoutTokenEchoes(embeddedOnly(createCssService()), tokens),
       // The tokens of the project and its libraries, wherever CSS is written (SDD-63 §3.5).
       createFudicTokenService(tokens),
+      // In a file of the style guide: extract it into the project (SDD-89 §3.9).
+      createGuideExtractService(deps.fileSystem),
       // The one position where this server ADDS instead of deciding: after a `<`, the workspace
       // components are a voice next to the native tags rather than in place of them. It is
       // additional, so it neither claims the position nor is silenced by the service above it

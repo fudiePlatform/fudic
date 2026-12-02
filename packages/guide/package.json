@@ -1,7 +1,7 @@
 {
   "name": "@fudic/guide",
   "version": "0.0.1",
-  "description": "Fudic's style guide: design tokens with a dark mode, one small self-hosted font, a favicon and a stylesheet per element. The same guide as fudic.dev.",
+  "description": "Fudic's style guide: design tokens with a dark mode and a stylesheet per element, each one a piece a project can extract and make its own. The same guide as fudic.dev.",
   "type": "module",
   "license": "MIT",
   "author": "Pedro Hurtado",
@@ -23,18 +23,14 @@
   ],
   "files": [
     "*.css",
-    "fonts",
     "icons",
-    "logo.svg",
     "fudic.json",
     "README.md"
   ],
   "exports": {
     "./fudic.json": "./fudic.json",
     "./*.css": "./*.css",
-    "./fonts/*": "./fonts/*",
-    "./icons/*": "./icons/*",
-    "./logo.svg": "./logo.svg"
+    "./icons/*": "./icons/*"
   },
   "publishConfig": {
     "access": "public"

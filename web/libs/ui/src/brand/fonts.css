@@ -1,0 +1,28 @@
+/* The brand's font: Inter Tight, cut to what a page uses so it weighs ~23 KB.
+   - The weight axis keeps 400–600, the three weights the guide's tokens name.
+   - The characters are Latin-1 plus typographic punctuation; anything else falls back to the
+     system font, which unicode-range tells the browser before it downloads.
+   - No italic face: the few italic glyphs are synthesized.
+   The layout preloads this file, so it is fetched with the HTML instead of after the CSS.
+   To drop it: delete this file, fonts/, and their two lines in the layout. */
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(./fonts/inter-tight-wght-400-600.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A,
+    U+20AC, U+2122, U+2190-2193, U+2212;
+}
+
+/* A system font shaped like the web font, so the text does not move when the web font arrives.
+   The overrides come from the font's metrics (Capsize): size-adjust matches the average width,
+   the rest the vertical metrics at that size. */
+@font-face {
+  font-family: "Inter Tight Fallback";
+  src: local("Arial");
+  size-adjust: 96.39%;
+  ascent-override: 100.51%;
+  descent-override: 25.03%;
+  line-gap-override: 0%;
+}

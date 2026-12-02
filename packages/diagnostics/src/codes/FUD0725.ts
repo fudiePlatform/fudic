@@ -63,7 +63,7 @@ export type FUD0725Problem =
   | { readonly problem: 'early-hints' }
   /** `css` that is neither `"inline"` nor `"link"` (SDD-73 §3.5). */
   | { readonly problem: 'css' }
-  /** `guide` that is not `{ sheet, icon? }` with paths inside the project (SDD-79 §3.1). */
+  /** `guide` that is not `{ sheet }` or `{ pieces }`, with `icon?` and paths inside the project (SDD-89 §3.5). */
   | {
       readonly problem: 'guide';
       /** What is wrong with it: not an object, no sheet, or a path that is not one or leaves. */
@@ -122,7 +122,10 @@ function describe(p: FUD0725Problem): string {
     case 'css':
       return 'fudic.json "css" must be "inline" (the CSS inside the page) or "link" (a file per sheet)';
     case 'guide':
-      return `fudic.json "guide" must be { "sheet": "guide.css", "icon"?: "logo.svg" } with paths inside the project: ${p.reason}`;
+      return (
+        'fudic.json "guide" must be { "sheet": "guide.css" } (a whole guide) or { "pieces": "src/guide" } ' +
+        `(files that replace the guide's), with an optional "icon" and paths inside the project: ${p.reason}`
+      );
     case 'diagnostics':
       return `fudic.json "diagnostics" must be an object of "FUDnnnn" or "warnings" to "off", "hint", "info", "warning" or "error": ${p.reason}`;
     case 'baseline':

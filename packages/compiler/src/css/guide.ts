@@ -20,7 +20,7 @@ import { STYLE_NAME_PATTERN } from '@fudic/config';
 import { FUD1442 } from '@fudic/diagnostics';
 import type { Diagnostic } from '../types/index.js';
 import { withDiagnostics, type ParseResult } from '../types/index.js';
-import { flattenImports, isRelative, joinSpec, parseImport, type FlatSheet } from './flatten.js';
+import { flattenImports, isRelative, joinSpec, parseImport, type CssRedirect, type FlatSheet } from './flatten.js';
 import { parseCssRules, type CssRule } from './rules.js';
 import { parseSelectorList, type Combinator, type ComplexSelector, type CompoundSelector } from './selectors.js';
 
@@ -54,10 +54,12 @@ export function readGuide(
   textOf: (path: string) => string | undefined,
   /** Files the same project declares in `globalStyles`: never pieces. */
   globals: ReadonlySet<string>,
+  /** Where a file of the guide is really read from: an extracted piece, in its folder (SDD-89). */
+  redirect: CssRedirect = (s) => s,
 ): ParseResult<Guide> {
   const read = (spec: string): string | null => textOf(spec) ?? null;
   const css = textOf(sheetPath) ?? '';
-  const sheet = flattenImports(sheetPath, css, read);
+  const sheet = flattenImports(sheetPath, css, read, redirect);
   const diagnostics: Diagnostic[] = [];
   const pieces: GuidePiece[] = [];
   const root = joinSpec('./x', sheetPath);
@@ -65,7 +67,7 @@ export function readGuide(
     if (rule.type !== 'at-statement' || rule.name !== 'import') continue;
     const imp = parseImport(css.slice(rule.prelude.start, rule.prelude.end));
     if (imp === null || !isRelative(imp.url)) continue;
-    const path = joinSpec(root, imp.url);
+    const path = redirect(joinSpec(root, imp.url));
     const text = textOf(path);
     if (text === undefined || globals.has(path) || !adoptable(text)) continue;
     const name = basename(path);
@@ -145,6 +147,18 @@ export function piecesForTag(
   return pieces
     .filter((piece) => styledTags(piece).get(wanted)?.some((context) => holds(context, around)) === true)
     .map((piece) => piece.name);
+}
+
+/**
+ * What a file of the guide paints, for `fudic guide list` (SDD-89 §4.5): the element types its
+ * rules' subjects name — `input`, `ul, ol` — or, for a file that names none (`tokens.css`,
+ * `base.css`), the selectors of its rules as written: `:root`, `*, *::before, *::after`.
+ */
+export function paintsOf(css: string): readonly string[] {
+  const tags = [...styledTags({ name: '', path: '', css }).keys()];
+  if (tags.length > 0) return tags;
+  const rules = parseCssRules(css).value.rules.filter((rule) => rule.type === 'style-rule');
+  return [...new Set(rules.map((rule) => css.slice(rule.prelude.start, rule.prelude.end).trim().replace(/\s+/gu, ' ')))];
 }
 
 function holds(context: Context | null, ancestors: readonly string[]): boolean {

@@ -16,6 +16,7 @@ import {
   adoptedStylesOf,
   ancestorTagsAt,
   guideAdoptionDiagnostics,
+  ownStyleCss,
   headingDiagnostics,
   isHeading,
   piecesForTag,
@@ -92,6 +93,18 @@ export const TEMPLATE_ATTRIBUTES: readonly TemplateAttribute[] = [
 ];
 
 /**
+ * The name of `shadowrootadoptedstylesheets` under `offset`, with its span: what «go to
+ * definition» opens (SDD-89 §4.4). `undefined` off the attribute, and in a page.
+ */
+export function adoptedStyleAt(
+  cached: CachedDocument,
+  offset: number,
+): { readonly name: string; readonly span: Span } | undefined {
+  if (cached.document.type !== 'component-document') return undefined;
+  return adoptedStylesOf(cached.document.template).names.find(({ span }) => span.start <= offset && offset <= span.end);
+}
+
+/**
  * `FUD0744`: every name the root template chooses that its project's `styles` does not
  * declare. The build reports the same thing; here it is underlined as it is typed.
  */
@@ -119,7 +132,9 @@ export function guidePieceDiagnostics(cached: CachedDocument, pieces: readonly G
   if (template === undefined) return [];
   const text = cached.source.slice(template.span.start, template.span.end);
   const surface = /@render\b/u.test(text) ? null : templateSurface(template.children);
-  return [...guideAdoptionDiagnostics(template, pieces, surface), ...headingDiagnostics(template)];
+  // What the component paints itself does not lack a piece (SDD-89 §3.9).
+  const own = ownStyleCss(cached.document.head, cached.source);
+  return [...guideAdoptionDiagnostics(template, pieces, surface, undefined, own), ...headingDiagnostics(template)];
 }
 
 /**

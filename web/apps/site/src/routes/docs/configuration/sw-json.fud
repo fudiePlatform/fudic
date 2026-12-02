@@ -64,7 +64,7 @@
 <p>Las URLs que el Service Worker descarga al instalarse y que después sirve siempre desde su caché. Es el único campo obligatorio, y una lista vacía vale.</p>
 
 <ui-code>
-<pre><code>"shell": ["/logo.svg", "/offline.css"]</code></pre>
+<pre><code>"shell": ["/offline.svg", "/offline.css"]</code></pre>
 </ui-code>
 
 <p>El manifiesto de rutas y el JavaScript de arranque ya los añade Fudic. Aquí van tus propios ficheros que tienen que estar disponibles desde el primer momento, como una imagen que se ve sin conexión. Son URLs exactas, sin patrones.</p>

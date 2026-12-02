@@ -51,9 +51,9 @@ Created workspace shop
   shop/
     README.md          what apps/ and libs/ are, and the commands below
     apps/web/          app web, served at /
-    libs/              empty — fudic g lib <name>
+    libs/brand/        the brand: favicon, font, and the pieces of the guide you extract
 
-  style guide: @fudic/guide, the one fudic.dev uses — fudic g guide makes a copy of your own
+  style guide: @fudic/guide, the one fudic.dev uses — fudic guide list shows its pieces, fudic guide eject <piece> makes one yours
 
   Installed dependencies (pnpm)
   Committed: "chore: create workspace shop"
@@ -85,7 +85,7 @@ Next
     expect(pkg['devDependencies']).toEqual({ '@fudic/cli': FUDIC_VERSION, '@fudic/mcp': FUDIC_VERSION, typescript: TYPESCRIPT_VERSION });
   });
 
-  it('writes a README of apps/, libs/ and those commands, and keeps an empty libs/ in git', async () => {
+  it('writes a README of apps/, libs/ and those commands; libs/ starts with the brand', async () => {
     const fs = await shop();
     const readme = fs.at('shop/README.md');
     expect(readme).toContain('- `apps/`: what you serve.');
@@ -93,8 +93,17 @@ Next
     for (const script of ['dev', 'preview', 'build', 'test', 'spec']) expect(readme).toContain(`pnpm ${script} `);
     expect(readme).toContain('fudic add ui --project <app>');
     expect(readme).toContain('The style guide is `@fudic/guide`');
-    // No library yet, and the guide is a dependency, not a library: a placeholder keeps libs/.
-    expect(fs.paths().filter((path) => path.startsWith('shop/libs/'))).toEqual(['shop/libs/.gitkeep']);
+    // The brand is a library (SDD-89 §3.2): no placeholder is needed to keep libs/ in git.
+    expect(fs.paths().filter((path) => path.startsWith('shop/libs/'))).toEqual([
+      'shop/libs/brand/README.md',
+      'shop/libs/brand/fudic.json',
+      'shop/libs/brand/package.json',
+      'shop/libs/brand/src/favicon.svg',
+      'shop/libs/brand/src/fonts.css',
+      'shop/libs/brand/src/fonts/OFL-InterTight.txt',
+      'shop/libs/brand/src/fonts/inter-tight-wght-400-600.woff2',
+      'shop/libs/brand/src/guide/.gitkeep',
+    ]);
   });
 
   it('serves its first app at / on Vite\'s port: its vite.config.ts says nothing of either', async () => {
@@ -205,7 +214,7 @@ describe('fudic g app admin --uses ui (§6.4)', () => {
 Created app admin in apps/admin
 
   base URL   /admin/     web is at /. Change it with --base
-  uses       ui
+  uses       ui, brand
 
   Installed dependencies (pnpm)
 
@@ -233,8 +242,8 @@ Next
     expect(out).toContain('  base URL   /store/     web is at /, admin is at /admin/. Change it with --base\n');
     expect(out).toContain('every app:  http://localhost:5173/  ·  /admin/  ·  /store/\n');
     expect(out).toContain('only shopfront: http://localhost:5175/store/\n');
-    // Nothing named with --uses, and @fudic/guide is no library of the workspace: no line.
-    expect(out).not.toContain('  uses ');
+    // Nothing named with --uses: the brand alone, which every app of the workspace uses.
+    expect(out).toContain('  uses       brand\n');
   });
 
   it('puts the first app of a workspace that has none at /', async () => {
@@ -550,6 +559,7 @@ describe('fudic new shop --workspace --uses ui', () => {
     expect(out).toContain(`  shop/
     README.md          what apps/ and libs/ are, and the commands below
     apps/web/          app web, served at /
+    libs/brand/        the brand: favicon, font, and the pieces of the guide you extract
     libs/ui/           library ui, used by web
     libs/kit/          library kit, used by web
 `);
@@ -595,13 +605,13 @@ describe('g app, among apps whose bases are as long', () => {
 });
 
 describe('the first library takes the place of libs/.gitkeep', () => {
-  // `new --workspace` writes it when it creates no library.
+  // A workspace made before SDD-89, whose `new --workspace` wrote it when it created no library.
   const older = async (): Promise<MemoryFs> => {
     const fs = await shop();
     fs.write(`${SHOP}/libs/.gitkeep`, '');
     return fs;
   };
-  for (const command of ['lib', 'guide'] as const) {
+  for (const command of ['lib'] as const) {
     const kind = `g ${command}`;
 
     it(`${kind} removes it when it is there, and only then`, async () => {

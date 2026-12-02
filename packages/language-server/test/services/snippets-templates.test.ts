@@ -55,6 +55,11 @@ describe('the skeletons are the CLI templates', () => {
     expect(bodyOf('layout')).toBe(
       renderTemplate('layout.fud', {
         lang: '${1:en}',
+        // A snippet knows no brand (SDD-89 §3.2): the head carries the marker of the page's sheet
+        // alone, as `fudic g layout` writes it in a project with no brand.
+        brand:
+          "    @* The page's one stylesheet, in the page: the style guide and every sheet above, pruned. *@\n" +
+          '    <link rel="stylesheet" href="fudic:css?inline">\n',
         renderHead: '    @RenderHead()',
         sections: renderSectionBlocks(['${2:nav}']),
       }),

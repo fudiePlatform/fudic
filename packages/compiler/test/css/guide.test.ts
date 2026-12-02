@@ -10,7 +10,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { piecesForTag, readGuide, type GuidePiece } from '../../src/css/guide.js';
+import { paintsOf, piecesForTag, readGuide, type GuidePiece } from '../../src/css/guide.js';
 
 const TEMPLATE = fileURLToPath(new URL('../../../guide/', import.meta.url));
 
@@ -56,7 +56,9 @@ describe('readGuide over the template (criterion 2)', () => {
     const css = read.value.sheet.css;
     expect(css).not.toContain('@import');
     expect(css).toContain(':root');
-    expect(css).toContain('@font-face');
+    // The font is the brand's, not the guide's (SDD-89 §3.1): the guide names it and declares none.
+    expect(css).toContain('"Inter Tight"');
+    expect(css).not.toContain('@font-face');
     expect(css).toContain('box-sizing: border-box');
     expect(css).toContain(':where(button)');
   });
@@ -154,6 +156,32 @@ describe('readGuide over guides of a few files', () => {
     expect(read.value.pieces).toEqual([{ name: 'h1', path: '../libs/guide/h1.css', css: 'h1 {}' }]);
   });
 
+  it('reads each import through the redirect: an extracted piece from its folder (SDD-89 §4.1)', () => {
+    const files = {
+      './node_modules/g/guide.css': '@import "./input.css";\n@import "./select.css";\n@import "./button.css";',
+      './node_modules/g/input.css': 'input { border: 1px; }',
+      './node_modules/g/select.css': 'select { background: url(./icons/arrow.svg); }',
+      './node_modules/g/button.css': 'button {}',
+      './src/guide/input.css': 'input { border: 2px; }',
+      './src/guide/select.css': 'select { background: url(./icons/arrow.svg); }',
+    };
+    const extracted: Record<string, string> = {
+      './node_modules/g/input.css': './src/guide/input.css',
+      './node_modules/g/select.css': './src/guide/select.css',
+    };
+    const read = readGuide('./node_modules/g/guide.css', reader(files), new Set(), (s) => extracted[s] ?? s);
+    expect(read.value.pieces).toEqual([
+      { name: 'input', path: './src/guide/input.css', css: 'input { border: 2px; }' },
+      { name: 'select', path: './src/guide/select.css', css: 'select { background: url(./icons/arrow.svg); }' },
+      { name: 'button', path: './node_modules/g/button.css', css: 'button {}' },
+    ]);
+    // The page's sheet holds the extracted text, and its url() resolves from the extracted folder.
+    expect(read.value.sheet.css).toContain('border: 2px');
+    expect(read.value.sheet.css).not.toContain('border: 1px');
+    expect(read.value.sheet.css).toContain('url(./src/guide/icons/arrow.svg)');
+    expect(read.value.sheet.files).toContain('./src/guide/input.css');
+  });
+
   it('a guide that cannot be read is an empty guide', () => {
     const read = readGuide('./guide.css', reader({}), new Set());
     expect(read.value.pieces).toEqual([]);
@@ -217,5 +245,22 @@ describe('piecesForTag (criterion 5)', () => {
   it('reads the tag without regard to case, and a piece once', () => {
     expect(piecesForTag(pieces, 'BUTTON', [])).toEqual(['button']);
     expect(piecesForTag(pieces, 'button', [])).toEqual(['button']);
+  });
+});
+
+describe('paintsOf, for fudic guide list (SDD-89 §4.5)', () => {
+  it('the element types its rules\' subjects name, once each', () => {
+    expect(paintsOf(':where(input) { a: 1; }\n:where(input):focus { b: 2; }')).toEqual(['input']);
+    expect(paintsOf(':where(ul) > :where(li) { a: 1; }\n:where(ol) > :where(li) { b: 2; }')).toEqual(['li']);
+  });
+
+  it('for a file that names no element, its selectors as written, spaces folded, once each', () => {
+    expect(paintsOf(':root { --a: 1; }\n:root { --b: 2; }')).toEqual([':root']);
+    expect(paintsOf('*,\n  *::before,   *::after { box-sizing: border-box; }')).toEqual(['*, *::before, *::after']);
+  });
+
+  it('nothing for a file of at-rules only, or an empty one', () => {
+    expect(paintsOf('@font-face { font-family: "X"; src: url(./x.woff2); }')).toEqual([]);
+    expect(paintsOf('')).toEqual([]);
   });
 });

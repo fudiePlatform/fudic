@@ -48,9 +48,9 @@ Created workspace shop
   shop/
     README.md          what apps/ and libs/ are, and the commands below
     apps/              empty — fudic g app <name>
-    libs/              empty — fudic g lib <name>
+    libs/brand/        the brand: favicon, font, and the pieces of the guide you extract
 
-  style guide: @fudic/guide, the one fudic.dev uses — fudic g guide makes a copy of your own
+  style guide: @fudic/guide, the one fudic.dev uses — fudic guide list shows its pieces, fudic guide eject <piece> makes one yours
 
   Installed dependencies (pnpm)
   Committed: "chore: create workspace shop"
@@ -63,7 +63,17 @@ Next
   pnpm spec          .fudspec criteria of every project
 `);
     expect(files(fs, 'shop/apps/')).toEqual(['shop/apps/.gitkeep']);
-    expect(files(fs, 'shop/libs/')).toEqual(['shop/libs/.gitkeep']);
+    // libs/ starts with the brand (SDD-89 §3.2), so it needs no placeholder.
+    expect(files(fs, 'shop/libs/')).toEqual([
+      'shop/libs/brand/README.md',
+      'shop/libs/brand/fudic.json',
+      'shop/libs/brand/package.json',
+      'shop/libs/brand/src/favicon.svg',
+      'shop/libs/brand/src/fonts.css',
+      'shop/libs/brand/src/fonts/OFL-InterTight.txt',
+      'shop/libs/brand/src/fonts/inter-tight-wght-400-600.woff2',
+      'shop/libs/brand/src/guide/.gitkeep',
+    ]);
   });
 
   it('with --lib, that library and no app', async () => {
@@ -99,7 +109,7 @@ describe('fudic g app: its frame', () => {
     const fs = await withLibraryLayout();
     const { code, out } = await cli(fs, 'g', 'app', 'web', '--layout', MAIN, '--cwd', SHOP);
     expect(code).toBe(0);
-    expect(out).toContain('  uses       ui\n  layout     @shop/ui/layouts/main.fud\n');
+    expect(out).toContain('  uses       ui, brand\n  layout     @shop/ui/layouts/main.fud\n');
     expect(fs.at('shop/apps/web/src/routes/index.fud').split('\n')[0]).toBe(`<link rel="layout" href="${MAIN}">`);
     expect(fs.at('shop/apps/web/package.json')).toContain('"@shop/ui": "workspace:*"');
     expect(files(fs, 'shop/apps/web/src/layouts/')).toEqual([]);
@@ -118,7 +128,8 @@ describe('fudic g app: its frame', () => {
   it('does not name the library twice when --uses already does', async () => {
     const fs = await withLibraryLayout();
     const { out } = await cli(fs, 'g', 'app', 'web', '--uses', 'ui', '--layout', MAIN, '--cwd', SHOP);
-    expect(out).toContain('  uses       ui\n');
+    // ui once, and the brand every app of the workspace uses.
+    expect(out).toContain('  uses       ui, brand\n');
   });
 
   it('refuses an href that names no layout of the workspace (FUD0449)', async () => {

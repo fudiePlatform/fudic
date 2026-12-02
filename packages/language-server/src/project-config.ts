@@ -11,10 +11,11 @@
  */
 
 import { posix } from 'node:path';
-import { readGuide, type GuidePiece } from '@fudic/compiler';
+import type { GuidePiece } from '@fudic/compiler';
 import { baselineContextOf, readProjectConfig, tagOf, type BaselineJudged, type ProjectConfig } from '@fudic/config';
 import type { Policy } from '@fudic/diagnostics';
-import { dependencyChain, owningPackage } from '@fudic/resolve';
+import { dependencyChain, owningPackage, type ChainGuide } from '@fudic/resolve';
+import { guideFsOf, readPackageGuideAt, replacedGuideOf } from './services/guide-pieces.js';
 import { requiresTrustedTypes, toPosix } from '@fudic/typecheck';
 import type { ConfigFile } from './services/suppressions.js';
 import type { FileSystemScanner } from './types.js';
@@ -162,9 +163,11 @@ export class ProjectConfigs {
     if (links.length === 0) return null;
     const names: string[] = [];
     const pieces: GuidePiece[] = [];
+    // The pieces the chain extracts replace the base guide's, as in the build (SDD-89 §4.1).
+    const replaced = chain.length > 0 ? replacedGuideOf(chain, guideFsOf(this.#scanner)) : undefined;
     for (const { root, config } of links) {
       for (const style of config.styles) if (!names.includes(style.name)) names.push(style.name);
-      for (const piece of this.#piecesOf(root, config)) {
+      for (const piece of this.#piecesOf(root, config, replaced)) {
         if (names.includes(piece.name)) continue;
         names.push(piece.name);
         pieces.push(piece);
@@ -175,15 +178,14 @@ export class ProjectConfigs {
     return choice;
   }
 
-  /** The pieces of the guide one package declares, read from its folder. */
-  #piecesOf(root: string, config: ProjectConfig): readonly GuidePiece[] {
-    if (config.guide === undefined) return [];
-    const local = (path: string): string => `./${posix.normalize(path)}`;
-    return readGuide(
-      local(config.guide.sheet),
-      (spec) => this.#scanner.readFile(posix.join(root, spec)),
-      new Set(config.globalStyles.map((style) => local(style.path))),
-    ).value.pieces;
+  /**
+   * The pieces of the guide one package declares, read from its folder — through the files that
+   * win when `replaced` is the guide of the chain and this package is its base.
+   */
+  #piecesOf(root: string, config: ProjectConfig, replaced: ChainGuide | undefined): readonly GuidePiece[] {
+    if (config.guide?.sheet === undefined) return [];
+    const fs = guideFsOf(this.#scanner);
+    return readPackageGuideAt(root, config, fs, replaced?.base.root === root ? replaced : undefined).pieces;
   }
 
   /** Directory → the nearest `fudic.json` at or above it, with its folder. Cleared on change. */

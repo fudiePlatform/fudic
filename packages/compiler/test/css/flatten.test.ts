@@ -429,3 +429,31 @@ describe('plainSheet', () => {
     expect(plainSheet('./s.css', '').regions).toEqual([]);
   });
 });
+
+describe('the redirect of an extracted guide file (SDD-89 §4.1)', () => {
+  it('reads an import where the redirect sends it, and that file\'s imports and url()s from there', () => {
+    const files = {
+      './g/input.css': 'input { a: 1; }',
+      './p/input.css': '@import "./tokens.css";\ninput { b: url(./icons/x.svg); }',
+      './g/tokens.css': ':root { --t: 1; }',
+    };
+    const { read, asked } = host(files);
+    // input.css was extracted into ./p; tokens.css was not, so an import of it from ./p goes back to ./g.
+    const redirect = (s: string): string =>
+      s === './g/input.css' ? './p/input.css' : s === './p/tokens.css' ? './g/tokens.css' : s;
+    const sheet = flattenImports('./g/guide.css', '@import "./input.css";', read, redirect);
+    expect(sheet.diagnostics).toEqual([]);
+    expect(asked).toEqual(['./p/input.css', './g/tokens.css']);
+    expect(sheet.files).toEqual(['./g/guide.css', './p/input.css', './g/tokens.css']);
+    expect(sheet.css).toContain(':root { --t: 1; }');
+    expect(sheet.css).toContain('url(./p/icons/x.svg)');
+    expect(sheet.css).not.toContain('a: 1');
+  });
+
+  it('a redirect onto a file already on the stack is a cycle (FUD0856)', () => {
+    const files = { './p/a.css': '@import "./b.css";' };
+    const redirect = (s: string): string => (s === './p/b.css' ? './p/a.css' : s);
+    const sheet = flattenImports('./g/main.css', '@import "../p/a.css";', host(files).read, redirect);
+    expect(sheet.diagnostics.map((d) => d.diagnostic.code)).toEqual(['FUD0856']);
+  });
+});

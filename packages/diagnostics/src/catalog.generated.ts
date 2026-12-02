@@ -490,6 +490,12 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1581: ['error', "The error page links no layout"],
   FUD1582: ['error', "No layout to link"],
   FUD1583: ['error', "The runtime is the layout's"],
+  FUD1590: ['warning', "A piece that replaces nothing"],
+  FUD1591: ['error', "Where the page's stylesheet goes"],
+  FUD1592: ['error', "Two sibling packages extract the same piece"],
+  FUD1593: ['error', "The guide has no such piece"],
+  FUD1594: ['error', "Where to extract in this workspace"],
+  FUD1595: ['error', "Which pieces to extract"],
 };
 
 /** Every retired code: its title and the codes that replaced it. */

@@ -21,7 +21,7 @@
  */
 
 import type { ElementNode, HtmlContent } from '../html/index.js';
-import type { RouteDocument } from '../document/index.js';
+import { cssFormOf, type RouteDocument } from '../document/index.js';
 import type { SectionNode } from '../layout/index.js';
 import { CodeWriter } from './writer.js';
 import { inParts, MarkupEmitter, renderName, tpl } from './markup.js';
@@ -47,6 +47,7 @@ import type { Diagnostic } from '../types/index.js';
 import {
   deliveredSheet,
   headEmbedsAsset,
+  joinedSheetsExpr,
   quoteSpecifier,
   sheetKey,
   specifierResolver,
@@ -169,14 +170,21 @@ function buildLayoutModule(
   // shared and cannot know which page it paints. It asks by key — its depth, always 0 since a
   // layout names no layout (FUD0439), and the sheet's place among the prunable ones.
   let ordinal = 0;
-  const sheet =
-    options.pruneStyles === true
-      ? (el: ElementNode): string | null =>
-          deliveredSheet(el, linker, options.componentSheet !== undefined)
-            ? `${SLOTS}.sheet(${JSON.stringify(sheetKey(0, ordinal++))})`
-            : null
-      : undefined;
-  const needs = writeHeadElements(
+  // With `fudic:css` (SDD-89 §3.6) the page's sheets join one, the route's to write at the
+  // marker: pruned, they come back from `route.sheet(key)` as nothing; not pruned, they leave
+  // their place here and go to the marker as they are.
+  const cssForm = cssFormOf([doc.head]);
+  const prunes = options.pruneStyles === true;
+  const devJoined = cssForm !== null && !prunes ? joinedSheetsExpr(source, doc.head, linker) : undefined;
+  const sheet = prunes
+    ? (el: ElementNode): string | null =>
+        deliveredSheet(el, linker, options.componentSheet !== undefined || cssForm !== null)
+          ? `${SLOTS}.sheet(${JSON.stringify(sheetKey(0, ordinal++))})`
+          : null
+    : devJoined === undefined
+      ? undefined
+      : (el: ElementNode): string | null => (devJoined.joined.has(el) ? "''" : null);
+  const headNeeds = writeHeadElements(
     source,
     doc.head,
     {
@@ -193,13 +201,18 @@ function buildLayoutModule(
       // A layout is compiled once and shared, so the answer cannot be baked into the route.
       onRuntime: (form) => headW.line(`head += ${SLOTS}.runtime(${form === 'inline'});`),
       ...(sheet === undefined ? {} : { sheet }),
+      // The page's one stylesheet is the route's, and the guide goes in it.
+      ...(cssForm === null
+        ? {}
+        : { onCss: () => headW.line(`head += ${SLOTS}.css?.(${devJoined?.expr ?? "''"}) ?? '';`) }),
       // The guide is the route's too: it is pruned for the page, and only the route knows it.
-      ...((options.guides?.length ?? 0) > 0 || options.icon !== undefined
+      ...(cssForm === null && ((options.guides?.length ?? 0) > 0 || options.icon !== undefined)
         ? { onGuide: () => headW.line(`head += ${SLOTS}.guide?.() ?? '';`) }
         : {}),
     },
     headW,
   );
+  const needs = [...headNeeds, ...(devJoined?.needs ?? [])];
 
   const w = new CodeWriter();
   writeImports(w, em.used, specifierResolver(graph, options.componentSpecifier, ext), linker);
@@ -311,6 +324,10 @@ function buildRouteModule(
   // the whole page, so the route decides — for its own head, for its layout's and for the
   // project's guide. Before the linker's imports are flushed, like the guide below.
   const sheets = planPageSheets(graph, options, linker);
+  // The layout's `fudic:css` (SDD-89 §3.6): the page's one stylesheet goes where it says.
+  const cssForm = cssFormOf(graph.layouts.map((l) => l.doc.head));
+  // Not pruned, the route's own sheets leave their place too and go to the marker as they are.
+  const devJoined = cssForm !== null && sheets === null && route.head !== undefined ? joinedSheetsExpr(source, route.head, linker) : undefined;
   // The style guides and the icon, built now for the same reason as the project's sheets.
   const guide = guideOf(graph, options, linker, sheets);
   const guideExpr = guide.expr;
@@ -426,11 +443,20 @@ function buildRouteModule(
       ...writeHeadElements(
         source,
         route.head,
-        { skip: new Set<HtmlContent>(), linker, ...(sheets === null ? {} : { sheet: sheets.own }) },
+        {
+          skip: new Set<HtmlContent>(),
+          linker,
+          ...(sheets !== null
+            ? { sheet: sheets.own }
+            : devJoined === undefined
+              ? {}
+              : { sheet: (el: ElementNode) => (devJoined.joined.has(el) ? "''" : null) }),
+        },
         headW,
       ),
     );
   }
+  needs.push(...(devJoined?.needs ?? []));
   needs.push(...writeSharedHead(headW, moduled.size > 0, projectStylesLine !== null));
 
 
@@ -544,6 +570,19 @@ function buildRouteModule(
     w.line('guide() {');
     w.indent();
     w.line(`return ${guideExpr};`);
+    w.dedent();
+    w.line('},');
+  }
+  // What the layout's `fudic:css` marker becomes for THIS page (SDD-89 §3.6): its one sheet,
+  // pruned and joined; not pruned, the guide, the layout's sheets and its own, each as it is.
+  if (cssForm !== null) {
+    const css =
+      sheets !== null
+        ? sheets.css!
+        : `${guideExpr ?? "''"} + $layout + ${devJoined?.expr ?? "''"}`;
+    w.line(`css($layout) {`);
+    w.indent();
+    w.line(`return ${css};`);
     w.dedent();
     w.line('},');
   }

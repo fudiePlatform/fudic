@@ -86,7 +86,7 @@ export async function showcaseCurrent(root: string, cli: Cli): Promise<boolean> 
   const command = cli.parseArgs(['g', 'showcase', library.name, '--cwd', workspace]);
   // The parser answers a plan for `g showcase <name>`; the narrow is for the type.
   /* v8 ignore next */
-  if (command.kind === 'error' || command.kind === 'help' || command.kind === 'serve' || command.kind === 'history') return false;
+  if (command.kind === 'error' || command.kind === 'help' || command.kind === 'serve' || command.kind === 'history' || command.kind === 'guide-list') return false;
   const plan = await cli.planOf(command, { readIo: io, writeIo: cli.nodeWriteIo(), runner: { run: () => 0 }, streams: { out: () => undefined, err: () => undefined } });
   return plan.errors.length === 0 && plan.changes.length === 0 && (plan.deletions ?? []).length === 0;
 }

@@ -1,31 +1,23 @@
 # @fudic/guide
 
-Fudic's style guide, the same one [fudic.dev](https://fudic.dev) uses: design tokens with a dark mode, one self-hosted font
-(Inter Tight for headings and text, under the SIL Open Font License in
-`fonts/OFL-InterTight.txt`; code uses the system's monospace), a favicon, and one stylesheet
-per element the browser styles.
+Fudic's style guide, the same one [fudic.dev](https://fudic.dev) uses: design tokens with a dark
+mode and one stylesheet per element the browser styles. Each of those files is a **piece**, and
+any piece can be extracted into your project and made your own while the rest keep coming from
+this package.
 
-**The font is cut small.** `fonts/inter-tight-wght-400-600.woff2` is Inter Tight with
-its weight axis limited to 400–600 and its characters to Latin-1 plus typographic
-punctuation, about 23 KB. Made with fontTools from the upstream variable font:
+**No brand inside.** The font and the favicon are your project's, not the guide's: `fudic new`
+writes them into `src/brand/` (in a workspace, into the library `libs/brand`) and the layout links
+them. `--guide-font-sans` names `"Inter Tight"` and its metric fallback first and ends in the
+system font, so a project that declares no font is drawn with the system's.
 
-```sh
-fonttools varLib.instancer InterTight[wght].ttf wght=400:600 -o inst.ttf
-pyftsubset inst.ttf --flavor=woff2 --no-hinting --desubroutinize \
-  --layout-features=kern,liga,calt,ccmp,locl,mark,mkmk \
-  --unicodes="U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2190-2193,U+2212" \
-  --output-file=inter-tight-wght-400-600.woff2
-```
-
-A weight outside 400–600 or a character outside that range needs the font made again, and
-the `unicode-range` in `tokens.css` kept in step.
-
-**The page gets all of it.** Every page of a project that depends on this package links
+**The page gets all of it.** Every page of a project that depends on this package receives
 `guide.css` — tokens, the document's reset and every piece — pruned to what the page uses. No
-`<link>` to write: the dependency is enough. `fudic new` adds it to every app it creates.
+`<link>` to write: the dependency is enough. With `<link rel="stylesheet" href="fudic:css">` in the
+layout's `<head>`, the guide and every sheet of the page are joined there into one stylesheet;
+`fudic:css?inline` puts it inside the page.
 
-**A component gets the pieces it names.** A shadow root sees only what it adopts, so a
-component lists the pieces it needs, named after their files:
+**A component gets the pieces it names.** A shadow root sees only what it adopts, so a component
+lists the pieces it needs, named after their files:
 
 ```html
 <template shadowrootmode="open" shadowrootadoptedstylesheets="button input">
@@ -35,8 +27,14 @@ The editor adds a piece when you write its element, and warns both ways — a pi
 element, and a piece that styles nothing. It never removes one for you: a script may create what
 it styles.
 
-**Changing it.** This package does not change: to make the guide your own, `fudic g guide`
-writes a copy of it into the project, and the project depends on that copy instead. In the copy,
-the tokens are on `:root` in `tokens.css`, and every colour is
-`light-dark(light, dark)`; a zone of a page forces a mode with `color-scheme: dark`. Pieces are
-plain CSS, written with the tokens. Remove a piece by deleting its `@import`, and its file.
+**Changing it, piece by piece.** `fudic guide list` shows every file of the guide your project
+receives and where each comes from. `fudic guide eject input tokens` copies those files (and the
+icons their `url()`s name) into `src/guide/` and adds `"guide": { "pieces": "src/guide" }` to your
+`fudic.json`; from then on your copy replaces this package's file of the same name, in the page
+and in every component that adopts it. `fudic guide eject` with no names lets you choose from the
+list, and `--all` copies every file. Extracting `guide.css` gives you the list of pieces: delete
+an `@import` to drop a piece, add one to add a piece of your own. The editor can do the same from
+the file of a piece.
+
+In the tokens, every colour is `light-dark(light, dark)`, on `:root` in `tokens.css`; a zone of a
+page forces a mode with `color-scheme: dark`. Pieces are plain CSS, written with the tokens.

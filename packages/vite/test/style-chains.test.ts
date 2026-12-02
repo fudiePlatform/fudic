@@ -10,7 +10,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import type { PackageFs } from '@fudic/resolve';
+import type { GuideFs } from '@fudic/resolve';
 import { ProjectStyleChains } from '../src/styles.js';
 
 const APP = '/ws/apps/tienda';
@@ -18,10 +18,11 @@ const APP = '/ws/apps/tienda';
 const manifest = (name: string, deps: Readonly<Record<string, string>> = {}): string =>
   JSON.stringify({ name, dependencies: deps });
 
-/** A `PackageFs` over a flat map: no disk, and a path is its own real name. */
-const fs = (files: Readonly<Record<string, string>>): PackageFs => ({
+/** A `GuideFs` over a flat map: no disk, a path is its own real name, and no folder of pieces. */
+const fs = (files: Readonly<Record<string, string>>): GuideFs => ({
   readFile: (path) => files[path],
   realPath: (path) => path,
+  cssFiles: () => undefined,
 });
 
 const config = (fields: Record<string, unknown>): string => JSON.stringify(fields);
@@ -142,12 +143,13 @@ describe('ProjectStyleChains — the global sheets', () => {
 
   it('reads each package once, however many files ask', () => {
     const reads: string[] = [];
-    const io: PackageFs = {
+    const io: GuideFs = {
       readFile: (path) => {
         reads.push(path);
         return WORKSPACE[path];
       },
       realPath: (path) => path,
+      cssFiles: () => undefined,
     };
     const chains = new ProjectStyleChains(APP, io);
     for (const file of ['a.fud', 'b.fud', 'c.fud']) {

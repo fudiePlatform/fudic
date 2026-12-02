@@ -82,10 +82,11 @@ dry run — nothing written
 --- fudic.json
 +++ fudic.json
 …
++  "baseline": "widely",
 +  "globalStyles": &#123;
-+    "base": "src/guide/base.css",
 +    "theme": "theme.css"
-+  &#125;,</code></pre>
++  &#125;
++&#125;</code></pre>
 </ui-code>
 
 <h2 id="guide">En la guía</h2>

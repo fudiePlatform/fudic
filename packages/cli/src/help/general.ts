@@ -20,7 +20,7 @@ Add to a project
   generate layout <name>          a layout and its unit test
   generate app <name>             another app in the workspace
   generate lib <name>             a component library in the workspace
-  generate guide [name]           a copy of @fudic/guide, the style guide, to make your own
+  generate guide                  every file of the style guide, to change (guide eject --all)
   generate service <name>         a service you can inject
   generate form <name>            a form and its unit test
   generate style <name>           a global stylesheet of the project
@@ -42,6 +42,10 @@ Run
 Maintain
   fmt [path…]                     format .fud and .fudspec files
   translate                       extract the texts to translate into src/locales/
+
+Style guide
+  guide list                      the pieces of the guide, and where each comes from
+  guide eject [piece…]            copy pieces into the project to change them
 
 History of a piece
   approve <piece>                 approve its criteria and props

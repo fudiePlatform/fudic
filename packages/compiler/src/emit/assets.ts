@@ -116,9 +116,29 @@ export class AssetLinker {
     return this.#text(AssetLinker.filePath(spec));
   }
 
+  /**
+   * A `fudic:` reference of a `<head>` that is no marker (`fudic:cssx`, `fudic:runtimeish`): a
+   * typo, which names no file. Recorded as missing so the plugin says `FUD0363` (SDD-89 §3.6)
+   * instead of the page silently linking nothing.
+   */
+  unknownMarker(spec: string): void {
+    this.#missing.push(spec);
+  }
+
   /** Linkable specifiers that did not resolve to a file — the plugin reports them as FUD0363. */
   missing(): readonly string[] {
     return this.#missing;
+  }
+
+  /**
+   * The published URL of a linkable, existing asset when the host names it — or `null`: what a
+   * hint before the page needs, which is a constant and never a binding (SDD-89 §3.4). It records
+   * nothing: the element that names the asset is what reports it missing.
+   */
+  urlOf(spec: string, origin: AssetOrigin = 'head'): string | null {
+    if (!this.#enabled || this.#url === undefined || !AssetLinker.linkable(spec)) return null;
+    if (this.#exists && !this.#exists(AssetLinker.filePath(spec))) return null;
+    return this.#url(spec, origin);
   }
 
   /**

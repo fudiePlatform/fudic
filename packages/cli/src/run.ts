@@ -26,7 +26,8 @@ import type { CheckKind, CheckPlan } from './plans/check.js';
 import { duration, nodeServeDeps, serveWorkspace, type ServeDeps } from './serve/workspace.js';
 import { formatDiff, formatError, formatDiagnostic, formatPlan, planToJson } from './report.js';
 import { nodeCommandRunner, nodeReadIo, nodeWriteIo, type CommandRunner, type ReadIo, type WriteIo } from './io.js';
-import type { BaseOptions, Plan, TranslatePlan } from './types.js';
+import type { BaseOptions, Plan, TargetedOptions, TranslatePlan } from './types.js';
+import { FUD1595 } from '@fudic/diagnostics';
 import type { HistoryDeps } from './plans/history.js';
 import type { ShowcaseKit } from './plans/showcase.js';
 
@@ -37,7 +38,7 @@ import type { ShowcaseKit } from './plans/showcase.js';
 const BROKEN_SOURCE: ReadonlySet<FudCode> = new Set<FudCode>(['FUD0445', 'FUD0450']);
 
 /** A parsed command that is a plan: not help, not an error, not a server, not a history read. */
-export type PlannedCommand = Exclude<ReturnType<typeof parseArgs>, { kind: 'help' } | { kind: 'error' } | { kind: 'serve' } | { kind: 'history' }>;
+export type PlannedCommand = Exclude<ReturnType<typeof parseArgs>, { kind: 'help' } | { kind: 'error' } | { kind: 'serve' } | { kind: 'history' } | { kind: 'guide-list' }>;
 
 /** Output seam: tests capture, the binary writes to the real streams. */
 export interface Streams {
@@ -60,6 +61,11 @@ export interface RunDeps {
   readonly history?: HistoryDeps;
   /** The @fudic/workbench a project installed, for `g showcase`; the real lookup when absent. */
   readonly workbenchOf?: (dir: string) => Promise<ShowcaseKit>;
+  /**
+   * One line read from the person at the terminal after `question`, or `null` when there is no
+   * terminal to ask in (CI, a pipe): what `fudic guide eject` with no names asks (SDD-89 §3.7).
+   */
+  readonly ask?: (question: string) => Promise<string | null>;
 }
 
 function nodeStreams(): Streams {
@@ -106,6 +112,15 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
   }
   // Not a plan either: it changes nothing, it says what the history says.
   if (command.kind === 'history') return showHistory(command.piece, command.opts, command.flags.json, deps);
+  // Not a plan either: the guide the project receives, file by file (SDD-89 §4.5).
+  if (command.kind === 'guide-list') return showGuide(command.opts, command.flags.json, deps);
+  // `eject` with no names asks, in a terminal; without one it cannot (FUD1595).
+  if (command.kind === 'guide-eject' && command.names.length === 0 && !command.opts.all) {
+    const names = await chooseGuidePieces(command.opts, deps);
+    if (names === null) return 1;
+    if (names.length === 0) return 0;
+    return execute([...argv, ...names], deps);
+  }
   const plan = await planOf(command, deps);
   const { flags } = command;
   const human = flags.json ? deps.streams.err : deps.streams.out;
@@ -246,6 +261,59 @@ async function showHistory(piece: string, opts: BaseOptions, json: boolean, deps
   return 0;
 }
 
+/** `fudic guide list`: a line per file of the guide, or the same list as JSON. */
+async function showGuide(opts: TargetedOptions, json: boolean, deps: RunDeps): Promise<number> {
+  const { listGuide, formatGuideList } = await import('./plans/guide-pieces.js');
+  const { entries, errors } = listGuide(opts, deps.readIo);
+  if (errors.length > 0) {
+    for (const error of errors) deps.streams.err(`${formatError(error)}\n`);
+    return 1;
+  }
+  if (json) deps.streams.out(`${JSON.stringify(entries.map(({ name, paints, from }) => ({ name, paints, from })), null, 2)}\n`);
+  else deps.streams.out(formatGuideList(entries));
+  return 0;
+}
+
+/**
+ * The pieces the person picks from `fudic guide list`, by number or by name; `[]` when they pick
+ * none, `null` when it could not ask — no terminal (`FUD1595`) or no project to list.
+ */
+async function chooseGuidePieces(opts: TargetedOptions, deps: RunDeps): Promise<readonly string[] | null> {
+  const { listGuide, formatGuideList } = await import('./plans/guide-pieces.js');
+  const ask = deps.ask ?? nodeAsk;
+  const { entries, errors } = listGuide(opts, deps.readIo, true);
+  if (errors.length > 0) {
+    for (const error of errors) deps.streams.err(`${formatError(error)}\n`);
+    return null;
+  }
+  // One line per entry, the header first: each numbered, and the extracted ones marked.
+  const lines = formatGuideList(entries).trimEnd().split('\n');
+  const numbered = lines.map((line, i) =>
+    i === 0 ? `     ${line}` : `${String(i).padStart(3)}  ${line}${entries[i - 1]?.own === true ? '   (extracted)' : ''}`,
+  );
+  const answer = await ask(`${numbered.join('\n')}\n\nPieces to extract (numbers or names, separated by spaces; empty to cancel): `);
+  if (answer === null) {
+    deps.streams.err(`${formatError(FUD1595())}\n`);
+    return null;
+  }
+  return answer
+    .split(/[\s,]+/u)
+    .filter((word) => word !== '')
+    .map((word) => (/^\d+$/u.test(word) ? (entries[Number(word) - 1]?.name ?? word) : word));
+}
+
+/** A line from the terminal, or `null` when stdin or stdout is not one. */
+async function nodeAsk(question: string): Promise<string | null> {
+  if (process.stdin.isTTY !== true || process.stdout.isTTY !== true) return null;
+  const { createInterface } = await import('node:readline/promises');
+  const line = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    return await line.question(question);
+  } finally {
+    line.close();
+  }
+}
+
 /** The text a diagnostic's span refers to, when it can still be read. */
 function sourceOf(cwd: string, file: string, io: ReadIo): string | undefined {
   const path = absolute(cwd, file);
@@ -317,8 +385,8 @@ export async function planOf(
       return (await import('./plans/style.js')).planStyle(command.name, command.opts, io);
     case 'error-page':
       return (await import('./plans/error-page.js')).planErrorPage(command.opts, io);
-    case 'guide':
-      return (await import('./plans/guide.js')).planGuide(command.name, command.opts, io);
+    case 'guide-eject':
+      return (await import('./plans/guide-pieces.js')).planGuideEject(command.names, command.opts, io);
     case 'translate':
       return (await import('./plans/translate.js')).planTranslate(command.opts, io);
   }

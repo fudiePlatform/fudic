@@ -84,4 +84,4 @@ dry run — nothing written
   <li><a href="/docs/testing/history#approve">Aprobar los criterios</a>: qué guarda la aprobación y cuándo caduca.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/translate", prevTitle: "fudic translate", next: "/docs/cli/accept", nextTitle: "fudic accept")
+@render pager(prev: "/docs/cli/guide", prevTitle: "fudic guide", next: "/docs/cli/accept", nextTitle: "fudic accept")

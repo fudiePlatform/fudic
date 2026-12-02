@@ -14,7 +14,7 @@
 
 import type { ElementNode } from '../html/index.js';
 import type { Span } from '../types/index.js';
-import { isComponentLink, isLayoutLink, isSnippetLink } from '../document/index.js';
+import { cssFormOf, isComponentLink, isLayoutLink, isSnippetLink, type CssForm } from '../document/index.js';
 import type { AssetLinker } from './assets.js';
 import { flattenImports, plainSheet, type FileDiagnostic, type FlatSheet } from '../css/index.js';
 import type { EmitOptions } from './module.js';
@@ -25,6 +25,8 @@ import {
   HEAD_NEEDS,
   hasIcon,
   linkWithHref,
+  mergeableSheet,
+  mergedMedia,
   prunableHref,
   sheetKey,
 } from './parts.js';
@@ -109,8 +111,15 @@ export interface PageSheets {
   readonly uses: readonly SheetUse[];
   /** The copies its head links, to hint before the page (SDD-70 §3.10), in document order. */
   readonly hints: readonly EarlyHint[];
+  /** The fonts its heads preload (SDD-89 §3.4): hinted after every sheet. */
+  readonly fonts: readonly EarlyHint[];
   /** The guides' elements and the guide's icon, as one JS expression; `null` with neither. */
   readonly guide: string | null;
+  /**
+   * With `fudic:css` in the layout (SDD-89 §3.6): the page's one stylesheet and the guide's
+   * icon, as one JS expression — what `route.css()` returns. `null` without the marker.
+   */
+  readonly css: string | null;
 }
 
 /**
@@ -126,6 +135,28 @@ export function guideOf(
   if (sheets !== null) return { expr: sheets.guide, needs: sheets.needs };
   const guide = pageGuide(graph, options, linker, (i) => compactProjectCss(options.guides![i]!.sheet.css));
   return { expr: guide.expr, needs: guide.needs };
+}
+
+/** The guide's icon, when no `<head>` of the page links one: a JS expression, or `null`. */
+function pageIcon(graph: DocumentGraph, options: EmitOptions, linker: AssetLinker): string | null {
+  const heads = [...graph.layouts.map((l) => l.doc.head), 'head' in graph.entry ? graph.entry.head : undefined];
+  if (options.icon === undefined || heads.some(hasIcon)) return null;
+  const href = linker.maybeRef(options.icon, 'head') ?? JSON.stringify(options.icon);
+  return `'<link rel="icon" href="' + ${href} + '">'`;
+}
+
+/** The page's one stylesheet as an element: a `<link>` to its copy, or a `<style>` in the page. */
+function pageSheetElement(
+  graph: DocumentGraph,
+  css: string,
+  form: CssForm,
+  linker: AssetLinker,
+): { readonly expr: string; readonly hint?: EarlyHint; readonly embeds?: true } {
+  if (css === '') return { expr: "''" };
+  // Named after the route that receives it: two routes that join the same CSS share the file.
+  const url = form === 'file' ? linker.sheetRef(`./${fudName(graph.entryPath)}.css`, linker.cssLinked(css)) : null;
+  if (url === null) return { expr: `'<style' + $nonce + '>' + ${linker.cssTemplate(css)} + '</style>'`, embeds: true };
+  return { expr: JSON.stringify(`<link rel="stylesheet" href="${url}">`), hint: { href: url, rel: 'preload', as: 'style' } };
 }
 
 /**
@@ -179,8 +210,12 @@ function dirSegments(file: string): string[] {
  * The route reads its layout's sheets through its OWN linker, which resolves against the
  * route's directory — and the author wrote them against the layout's. Plain segment arithmetic
  * over the two absolute paths the graph already holds: the compiler has no `node:path`.
+ *
+ * A file named by its package (`@acme/brand/fonts.css`, written `@@acme/…`) is the same
+ * specifier from anywhere: it resolves through the package's `exports`, not through a folder.
  */
 export function rebaseSpec(spec: string, from: string, to: string): string {
+  if (spec.startsWith('@')) return spec;
   const q = spec.indexOf('?');
   const path = q === -1 ? spec : spec.slice(0, q);
   const query = q === -1 ? '' : spec.slice(q);
@@ -250,8 +285,55 @@ function sitesOf(sheet: LinkedSheet): SheetSite[] {
 export interface EarlyHint {
   readonly href: string;
   readonly rel: 'preload' | 'modulepreload';
-  /** `style` for a stylesheet; a module needs none. */
-  readonly as?: 'style';
+  /** `style` for a stylesheet, `font` for a font (SDD-89 §3.4); a module needs none. */
+  readonly as?: 'style' | 'font';
+  /** The MIME type a font preload declares: `font/woff2`. */
+  readonly type?: string;
+  /** A font preload is CORS: `''` for a bare `crossorigin`, or the value it was given. */
+  readonly crossorigin?: string;
+}
+
+/**
+ * The fonts the heads of the page preload (SDD-89 §3.4): each `<link rel="preload" as="font">`
+ * of the layout and the route, in document order, under the URL the page asks for — the
+ * published copy of a file of the project, or the URL as written for `public/` and another
+ * origin. An interpolated `href`, and one no host names, cannot be hinted before the page.
+ */
+export function fontHintsOf(graph: DocumentGraph, linker: AssetLinker): readonly EarlyHint[] {
+  const entryHead = 'head' in graph.entry ? graph.entry.head : undefined;
+  const heads = [
+    ...graph.layouts.map((l) => ({ head: l.doc.head, path: l.path })),
+    ...(entryHead === undefined ? [] : [{ head: entryHead, path: graph.entryPath }]),
+  ];
+  return heads.flatMap(({ head, path }) =>
+    head.children.flatMap((child): EarlyHint[] => {
+      if (child.type !== 'element' || child.name !== 'link') return [];
+      const attr = (name: string): string | null | undefined => {
+        const found = child.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === name);
+        if (found === undefined) return undefined;
+        return found.value.every((v) => v.type === 'attribute-text')
+          ? found.value.map((v) => (v as { value: string }).value).join('')
+          : null;
+      };
+      const href = attr('href');
+      if (attr('rel')?.toLowerCase() !== 'preload' || attr('as')?.toLowerCase() !== 'font') return [];
+      if (href === undefined || href === null) return [];
+      const fixed = href.startsWith('/') || /^https?:\/\//iu.test(href);
+      const url = fixed ? href : linker.urlOf(rebaseSpec(href, path, graph.entryPath));
+      if (url === null) return [];
+      const type = attr('type');
+      const crossorigin = attr('crossorigin');
+      return [
+        {
+          href: url,
+          rel: 'preload',
+          as: 'font',
+          ...(typeof type === 'string' ? { type } : {}),
+          ...(typeof crossorigin === 'string' ? { crossorigin } : {}),
+        },
+      ];
+    }),
+  );
 }
 
 /**
@@ -296,6 +378,9 @@ export function planPageSheets(
   if (options.pruneStyles !== true) return null;
   const entryHead = 'head' in graph.entry ? graph.entry.head : undefined;
   const linkCss = options.componentSheet !== undefined;
+  // With the marker every sheet of the page joins one (SDD-89 §4.3), a `<style>` too.
+  const form = cssFormOf(graph.layouts.map((l) => l.doc.head));
+  const delivers = linkCss || form !== null;
 
   // The layouts' sheets. A layout names no layout (FUD0439), so the chain is at most one
   // deep and its only layout has no ancestor: depth 0.
@@ -305,7 +390,7 @@ export function planPageSheets(
       layout.source,
       layout.path,
       linker,
-      linkCss,
+      delivers,
       (ordinal) => sheetKey(graph.layouts.length - 1 - i, ordinal),
       (href) => rebaseSpec(href, layout.path, graph.entryPath),
     ),
@@ -313,7 +398,7 @@ export function planPageSheets(
   const ownSheets =
     entryHead === undefined
       ? []
-      : linkedSheets(entryHead, graph.entrySource, graph.entryPath, linker, linkCss, (ordinal) => `head:${ordinal}`, (h) => h);
+      : linkedSheets(entryHead, graph.entrySource, graph.entryPath, linker, delivers, (ordinal) => `head:${ordinal}`, (h) => h);
 
   const document = documentSurface(graph);
   const linked = [...layoutSheets, ...ownSheets];
@@ -341,10 +426,16 @@ export function planPageSheets(
   const cssOf = new Map(pruned.value.map((s) => [s.key, s.css]));
   const contributingOf = new Map(pruned.value.map((s) => [s.key, s.contributing]));
 
+  // The sheets that join the page's one, in cascade order: the layout's, then the route's.
+  const merged = new Set(
+    form === null
+      ? []
+      : linked.filter((s) => mergeableSheet(s.el, linker, (href) => rebaseSpec(href, s.path, graph.entryPath))),
+  );
   // In document order: the layout's head goes out first, and its sheets with it.
   const elements = linked.map((s) => ({
     sheet: s,
-    ...sheetElement(s, cssOf.get(s.key)!, linker, options.componentSheet),
+    ...(merged.has(s) ? { expr: "''" } : sheetElement(s, cssOf.get(s.key)!, linker, options.componentSheet)),
   }));
   const layout = new Map(elements.filter((e) => layoutSheets.includes(e.sheet)).map((e) => [e.sheet.key, e.expr]));
   const own = new Map(elements.filter((e) => ownSheets.includes(e.sheet)).map((e) => [e.sheet.el, e.expr]));
@@ -380,6 +471,29 @@ export function planPageSheets(
       css: adopted.get(s.specifier) ? cssOf.get(`project:${s.specifier}`)! : '',
     })),
   ];
+  const embeds = elements.some((e) => e.embeds === true);
+  if (form !== null) {
+    // The guide first, then each joined sheet as the page had it: the cascade it always had.
+    const css = [
+      ...guides.map((_, i) => cssOf.get(`guide:${i}`)!),
+      ...[...merged].map((s) => withMedia(cssOf.get(s.key)!, mergedMedia(s.el))),
+    ]
+      .filter((part) => part !== '')
+      .join('\n');
+    const sheet = pageSheetElement(graph, css, form, linker);
+    const icon = pageIcon(graph, options, linker);
+    return {
+      layout,
+      own: (el) => own.get(el) ?? null,
+      projectStyles,
+      uses,
+      hints: [...(sheet.hint === undefined ? [] : [sheet.hint]), ...hints],
+      fonts: fontHintsOf(graph, linker),
+      guide: null,
+      css: icon === null ? sheet.expr : `${sheet.expr} + ${icon}`,
+      needs: [...(sheet.embeds === true ? HEAD_NEEDS.pageSheet : []), ...(embeds ? HEAD_NEEDS.embeddedSheet : [])],
+    };
+  }
   const guide = pageGuide(graph, options, linker, (i) => cssOf.get(`guide:${i}`)!);
   return {
     layout,
@@ -387,7 +501,14 @@ export function planPageSheets(
     projectStyles,
     uses,
     hints: [...guide.hints, ...hints],
+    fonts: fontHintsOf(graph, linker),
     guide: guide.expr,
-    needs: guide.needs.length > 0 || elements.some((e) => e.embeds === true) ? HEAD_NEEDS.embeddedSheet : [],
+    css: null,
+    needs: guide.needs.length > 0 || embeds ? HEAD_NEEDS.embeddedSheet : [],
   };
+}
+
+/** A joined sheet's CSS under the `media` its `<link>` had: `@media print { … }`. */
+function withMedia(css: string, media: string | null): string {
+  return media === null || css === '' ? css : `@media ${media} {\n${css}\n}`;
 }

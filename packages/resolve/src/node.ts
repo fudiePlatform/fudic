@@ -10,10 +10,11 @@
  * Nothing here throws. A resolution that fails comes back as a reason.
  */
 
-import { existsSync, readFileSync, realpathSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve as resolvePath } from 'node:path';
 import { packageNameOf } from './specifier.js';
+import type { GuideFs } from './guide-pieces.js';
 import type { PackageFs } from './libraries.js';
 import type { PackageLookup, ResolveFs } from './resolve.js';
 
@@ -98,4 +99,18 @@ function isInstalled(name: string, fromPath: string): boolean {
     if (parent === dir) return false;
     dir = parent;
   }
+}
+
+/** The real filesystem, narrowed to what reading a guide's pieces needs (SDD-89 §4.1). */
+export function nodeGuideFs(): GuideFs {
+  return {
+    ...nodePackageFs(),
+    cssFiles: (dir) =>
+      existsSync(dir) && statSync(dir).isDirectory()
+        ? readdirSync(dir, { withFileTypes: true })
+            .filter((entry) => entry.isFile() && entry.name.endsWith('.css'))
+            .map((entry) => entry.name)
+            .sort()
+        : undefined,
+  };
 }

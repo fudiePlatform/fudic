@@ -5,7 +5,7 @@
 
 <head>
   <title>La CLI · Fudic</title>
-  <meta name="description" content="La CLI de Fudic crea proyectos, les añade piezas y los ejecuta. Nunca pregunta nada, así que funciona igual en un script o en la integración continua. Todos sus comandos.">
+  <meta name="description" content="La CLI de Fudic crea proyectos, les añade piezas y los ejecuta. Si le falta algo, lo dice y sale con un código de error, así que funciona igual en un script o en la integración continua. Todos sus comandos.">
   <link rel="canonical" href="https://fudic.dev/docs/cli">
   <meta property="og:type" content="article">
   <meta property="og:title" content="La CLI · Fudic">
@@ -36,7 +36,7 @@
 
 <h1>La CLI</h1>
 
-<p><code>fudic</code> crea proyectos, les añade piezas y los ejecuta. Nunca pregunta nada: si le falta algo, lo dice en una línea y sale con un código de error, así que funciona igual en la terminal, en un script o en la integración continua.</p>
+<p><code>fudic</code> crea proyectos, les añade piezas y los ejecuta. Si le falta algo, lo dice en una línea y sale con un código de error, así que funciona igual en la terminal, en un script o en la integración continua. Solo pregunta en un caso: <code>fudic guide eject</code> sin nombres, en una terminal.</p>
 
 <h2 id="start">Arrancar</h2>
 
@@ -81,7 +81,7 @@
   <li><a href="/docs/cli/generate/layout"><code>generate layout</code></a>: un layout y su test unitario.</li>
   <li><a href="/docs/cli/generate/app"><code>generate app</code></a>: otra app en el workspace.</li>
   <li><a href="/docs/cli/generate/lib"><code>generate lib</code></a>: una librería de componentes en el workspace.</li>
-  <li><a href="/docs/cli/generate/guide"><code>generate guide</code></a>: la guía de estilos.</li>
+  <li><a href="/docs/cli/generate/guide"><code>generate guide</code></a>: copia al proyecto la guía de estilos entera, para cambiarla.</li>
   <li><a href="/docs/cli/generate/service"><code>generate service</code></a>: un servicio que se pide con <code>inject()</code>.</li>
   <li><a href="/docs/cli/generate/form"><code>generate form</code></a>: un formulario y su test unitario.</li>
   <li><a href="/docs/cli/generate/pipe"><code>generate pipe</code></a>: un pipe, con su contrato y su implementación.</li>
@@ -110,6 +110,12 @@
 <ul>
   <li><a href="/docs/cli/fmt"><code>fudic fmt</code></a>: formatea los <code>.fud</code>, <code>.fudspec</code> y <code>.fudapi</code>.</li>
   <li><a href="/docs/cli/translate"><code>fudic translate</code></a>: extrae a <code>src/locales/</code> los textos que hay que traducir.</li>
+</ul>
+
+<h3 id="commands-guide">La guía de estilos</h3>
+
+<ul>
+  <li><a href="/docs/cli/guide"><code>fudic guide</code></a>: <code>list</code> enseña las piezas de la guía y de dónde sale cada una; <code>eject</code> copia al proyecto las que quieras cambiar.</li>
 </ul>
 
 <h3 id="commands-history">El historial de una pieza</h3>

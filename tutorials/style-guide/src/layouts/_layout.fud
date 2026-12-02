@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @* The brand: its favicon. *@
+    <link rel="icon" href="../brand/favicon.svg">
+    @* The page's one stylesheet, in the page: the style guide and every sheet above, pruned. *@
+    <link rel="stylesheet" href="fudic:css?inline">
     @* Keep this line: fudic puts its scripts here. *@
     <script type="module" src="fudic:runtime"></script>
     @RenderHead()

@@ -141,7 +141,7 @@ export {
   type PrunedSheet,
 } from './prune.js';
 // Whether a component adopts the pieces of the style guide it needs (SDD-79).
-export { ancestorTagsAt, guideAdoptionDiagnostics } from './guide-adoption.js';
+export { ancestorTagsAt, guideAdoptionDiagnostics, ownStyleCss } from './guide-adoption.js';
 export { headingDiagnostics, isHeading } from './headings.js';
 export { closestName, emittedBusNames, unheardBusDiagnostics } from './bus-names.js';
 export { formFieldsOf, type FieldOf } from './file-fields.js';

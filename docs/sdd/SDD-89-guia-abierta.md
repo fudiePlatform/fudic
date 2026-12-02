@@ -1,7 +1,7 @@
 # SDD-89 — La guía abierta: la marca en el proyecto, piezas que se extraen y el CSS de la página en su sitio
 
-> **Estado:** `Listo` (revisado el 2026-12-01; rehecho el 2026-12-02 con `fudic:css` y las
-> acciones del editor).
+> **Estado:** `Hecho` (2026-12-02; revisado el 2026-12-01 y rehecho el 2026-12-02 con `fudic:css`
+> y las acciones del editor).
 > **Paquetes:** `@fudic/guide` · `@fudic/config` · `@fudic/compiler` · `@fudic/vite` ·
 > `@fudic/cli` · `@fudic/language-server` · `@fudic/diagnostics` · `web/` · documentación y el
 > tutorial `style-guide`
@@ -329,6 +329,10 @@ acción 3, el componente no avisa de que le falta `input`.
 4. El aplanado (SDD-49) resuelve cada `@import "./x.css"` al fichero que ganó.
 5. La poda sigue igual, con los trozos adoptables que SDD-79 §4.3 define, leídos de los ficheros
    que ganaron. La entrega la decide el marcador (§3.6).
+6. En una página, un nombre de pieza es **una** hoja: la de la cadena de la página. Un componente
+   de una librería que adopta `button` en una página de la app recibe el `button` que extrajo la
+   app, igual que la guía de documento de esa página. Fuera de la app (el banco de la librería, su
+   propio build) recibe el de su cadena.
 
 ### 4.2. La fuente no se poda por estar en otra hoja
 
@@ -354,9 +358,10 @@ quedaría vacío. Vale con marcador y sin él: la poda es por hoja de origen en 
   hash es del contenido.
 - **Lo que se informa no cambia.** `FUD0852` y los datos de cada hoja (`SheetUse`) se siguen
   calculando por hoja de origen, antes de juntar.
-- **Sin poda** (el servidor de desarrollo, que no poda): el marcador solo fija el sitio. Cada
-  hoja sale en su propio `<link>`, en el orden de arriba, para que la recarga en caliente siga
-  yendo por fichero; con `?inline` también.
+- **En desarrollo** se poda como en el build (ya lo hacía antes de este SDD), así que el servidor
+  sirve la misma hoja juntada. Solo una emisión sin host que pode (un render suelto, un golden)
+  no junta: ahí el marcador fija el sitio y cada hoja sale en su propio elemento, en el orden de
+  arriba.
 - **`css: "link"`** (SDD-73) ya no saca a un fichero los `<style>` que se juntan: van en la hoja
   juntada.
 

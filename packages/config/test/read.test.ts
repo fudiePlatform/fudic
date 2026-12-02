@@ -375,11 +375,29 @@ describe('guide (SDD-79 §3.1, criterion 1)', () => {
     expect(readProjectConfig(ROOT, io('{"id":"a"}')).config).not.toHaveProperty('guide');
   });
 
+  it('reads pieces alone, as a folder of the project (SDD-89 §3.5)', () => {
+    const result = readProjectConfig(ROOT, io('{"id":"a","guide":{"pieces":"./src\\\\guide/"}}'));
+    expect(result.diagnostics).toEqual([]);
+    expect(result.config?.guide).toEqual({ pieces: 'src/guide' });
+  });
+
+  it('reads pieces with an icon', () => {
+    const result = readProjectConfig(ROOT, io('{"kind":"lib","guide":{"pieces":"src/guide","icon":"favicon.svg"}}'));
+    expect(result.diagnostics).toEqual([]);
+    expect(result.config?.guide).toEqual({ pieces: 'src/guide', icon: 'favicon.svg' });
+  });
+
   it.each([
     ['a text', '"x"', 'it is not an object'],
     ['null', 'null', 'it is not an object'],
     ['a list', '["guide.css"]', 'it is not an object'],
-    ['no sheet', '{}', '"sheet" is missing'],
+    ['neither sheet nor pieces', '{}', '"sheet" or "pieces" is missing'],
+    ['only an icon', '{"icon":"x.svg"}', '"sheet" or "pieces" is missing'],
+    ['both sheet and pieces', '{"sheet":"g.css","pieces":"src/guide"}', 'it has both "sheet" and "pieces"'],
+    ['pieces out of the project', '{"pieces":"../guide"}', '"pieces": it leaves the project'],
+    ['absolute pieces', '{"pieces":"/guide"}', '"pieces": it is absolute'],
+    ['pieces that is a number', '{"pieces":2}', '"pieces": 2 is not a path'],
+    ['pieces with an icon out of the project', '{"pieces":"src/guide","icon":"../x.svg"}', '"icon": it leaves the project'],
     ['a sheet that is a number', '{"sheet":1}', '"sheet": 1 is not a path'],
     ['a sheet out of the project', '{"sheet":"../g.css"}', '"sheet": it leaves the project'],
     ['an absolute sheet', '{"sheet":"/g.css"}', '"sheet": it is absolute'],
@@ -391,7 +409,10 @@ describe('guide (SDD-79 §3.1, criterion 1)', () => {
     expect(result.config).toBeNull();
     const d = result.diagnostics[0]!;
     expect(d.code).toBe('FUD0725');
-    expect(d.message).toContain('"guide" must be { "sheet": "guide.css", "icon"?: "logo.svg" } with paths inside the project');
+    expect(d.message).toContain(
+      '"guide" must be { "sheet": "guide.css" } (a whole guide) or { "pieces": "src/guide" } ' +
+        '(files that replace the guide\'s), with an optional "icon" and paths inside the project',
+    );
     expect(d.message).toContain(reason);
     expect(text.slice(d.span!.start, d.span!.end)).toBe('"guide"');
   });

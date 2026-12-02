@@ -89,12 +89,17 @@ describe('vite build — the headers of the app (SDD-84)', () => {
       'Content-Security-Policy',
       'Referrer-Policy',
       'Cross-Origin-Opener-Policy',
+      'X-Content-Type-Options',
       'Strict-Transport-Security',
     ]);
     expect(manifest.headers.sw).toEqual({ 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-eval'" });
+    const immutable = { 'Cache-Control': 'public, max-age=31536000, immutable' };
     expect(manifest.headers.assets).toEqual([
-      { pattern: '/assets/**', headers: { 'Cache-Control': 'public, max-age=31536000, immutable' } },
-      { pattern: '/**', headers: { 'Cache-Control': 'no-cache' } },
+      { pattern: '/fudic-main-*.js', headers: immutable },
+      { pattern: '/fudic-boot-*.js', headers: immutable },
+      { pattern: '/assets/**', headers: immutable },
+      { pattern: '/_fudic/**', headers: immutable },
+      { pattern: '/**', headers: { 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' } },
     ]);
     const server = readFileSync(join(template.root, '.fudic', 'edge', 'server.mjs'), 'utf8');
     expect(server).toContain(`headers: ${JSON.stringify(manifest.headers)},`);

@@ -12,6 +12,7 @@ import { workspaceRoot } from '../workspace/discover.js';
 import { libraryExport } from '../workspace/link.js';
 import { layoutTest, renderSectionBlocks, renderTemplate } from '../templates.js';
 import { nodeReadIo, type ReadIo } from '../io.js';
+import { brandBaseFor, brandHead } from './brand.js';
 import type { CliError, FileChange, LayoutOptions, Plan } from '../types.js';
 
 export function planLayout(name: string, opts: LayoutOptions, io: ReadIo = nodeReadIo()): Promise<Plan> {
@@ -31,6 +32,8 @@ export function planLayout(name: string, opts: LayoutOptions, io: ReadIo = nodeR
     // The project's first language (SDD-71 §3.6): the reader fills `DEFAULT_LOCALE` when it
     // declares none, and never leaves the list empty.
     lang: project.config.locales[0]!,
+    // The brand and the page's stylesheet, as every layout the CLI writes (SDD-89 §3.2).
+    brand: brandHead(brandBaseFor(project, file, io)),
     renderHead: opts.head ? '    @RenderHead()' : '',
     sections: renderSectionBlocks(opts.sections),
   });
