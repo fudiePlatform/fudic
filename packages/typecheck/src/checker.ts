@@ -40,7 +40,8 @@ import {
   type BaselinePackage,
   type BaselineSite,
 } from './baseline-project.js';
-import { findLibraries } from '@fudic/resolve';
+import { findLibraries, type GuideFs } from '@fudic/resolve';
+import { adoptedStyleDiagnostics, styleChoiceOf, type StyleChoice } from './style-choice.js';
 import { governFile, projectPolicies } from './govern.js';
 import { headersDiagnostics } from './headers.js';
 import { mountGlobals } from './globals.js';
@@ -252,6 +253,19 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       if (!trusted.has(project.root)) trusted.set(project.root, requiresTrustedTypes(project, (path) => fs.readFile(path)));
       return trusted.get(project.root)!;
     };
+    // What each package's components may adopt (`FUD0744`, finding 72), once per package per check.
+    const guideFs: GuideFs = {
+      readFile: (path) => fs.readFile(path),
+      realPath: (path) => fs.realPath(path),
+      cssFiles: (dir) => fs.readDirectory?.(dir).filter((name) => name.endsWith('.css')).sort(),
+    };
+    const choices = new Map<string, StyleChoice>();
+    const adopted = (entry: { readonly path: string }, document: ProjectedFud): readonly Diagnostic[] => {
+      const project = policies.projectOf(entry.path);
+      const nearest = project === null || project.config === null ? null : { root: project.root, config: project.config };
+      const choice = styleChoiceOf(entry.path, guideFs, nearest, choices);
+      return choice === null ? [] : adoptedStyleDiagnostics(document.document, choice.names);
+    };
     for (const entry of state.index.all()) {
       // A library's file is in the program for its types and is not the author's to fix (§4.2).
       if (entry.external) continue;
@@ -274,6 +288,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
           ...portableTypeDiagnostics(program, root.document),
           ...fudBaselineDiagnostics(program, root.document, baseline),
           ...(requiresTrusted(entry.path) ? fudTrustedTypesDiagnostics(program, root.document) : []),
+          ...adopted(entry, root.document),
         ],
         policies.policyOf(entry.path),
         { parsed: root.document, complete: true },

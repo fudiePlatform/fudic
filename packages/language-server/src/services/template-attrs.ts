@@ -29,7 +29,7 @@ import {
   type Region,
   type Span,
 } from '@fudic/compiler';
-import { FUD0744 } from '@fudic/diagnostics';
+import { adoptedStyleDiagnostics as typecheckAdoptedStyles } from '@fudic/typecheck';
 import type { CachedDocument } from '../document-cache.js';
 import { nativeGapContextAt } from './position.js';
 
@@ -112,11 +112,8 @@ export function adoptedStyleDiagnostics(
   cached: CachedDocument,
   choosable: readonly string[],
 ): readonly Diagnostic[] {
-  if (cached.document.type !== 'component-document') return [];
-  const known = new Set(choosable);
-  return adoptedStylesOf(cached.document.template)
-    .names.filter(({ name }) => !known.has(name))
-    .map(({ name, span }) => FUD0744({ span, name, choosable }));
+  // The typecheck of `dev` and the build asks the same function (finding 72).
+  return typecheckAdoptedStyles(cached.document, choosable);
 }
 
 /**

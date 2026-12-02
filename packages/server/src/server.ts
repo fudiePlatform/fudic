@@ -113,7 +113,10 @@ function pageBody(
   });
 }
 
-export function createServer(app: ServerApp, options: ServerOptions = {}): FudicServer {
+export function createServer(app: ServerApp, given: ServerOptions = {}): FudicServer {
+  // An error that is not an `HttpError` is a bug of the app, and a 500 nobody hears of is a bug
+  // nobody fixes (finding 78): without a listener of its own, it goes to the process's stderr.
+  const options: ServerOptions = { onError: (error) => console.error(error), ...given };
   const dev = options.dev === true;
   const secret = options.secret ?? (dev ? randomSecret() : undefined);
   const settings: ServerSettings = {
@@ -339,15 +342,16 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
   const notFound = async (incoming: Request, hooks?: FetchHooks): Promise<Response | null> => {
     const request = options.trustProxy === true ? publicRequest(incoming) : incoming;
     if (request.method !== 'GET' && request.method !== 'HEAD') return null;
-    // Whatever asked, the answer is the app's and not the host's default page (finding 80): the
-    // error page for a navigation, or for a client that takes anything (`curl`); a
-    // problem for one that asks for JSON; a bare 404 for an image, a script or a sheet.
-    const accept = (request.headers.get('accept') ?? '').trim();
-    if (!accept.includes('text/html') && accept !== '' && accept !== '*/*') {
-      return accept.includes('json') ? problemNotFound() : new Response(null, { status: 404 });
-    }
+    // The app's answer and not the host's default page (finding 80): the error page for a
+    // navigation, and for a client that takes anything (`curl`, or no `Accept`) asking for a path
+    // without an extension; a problem for one that asks for JSON. A file — an image, a script,
+    // which a browser asks for with `*/*` — is the host's, as before.
     const url = new URL(request.url);
     const pathname = pathOf(url);
+    const accept = (request.headers.get('accept') ?? '').trim();
+    if (accept.includes('json') && !accept.includes('text/html')) return problemNotFound();
+    const anything = accept === '' || accept === '*/*';
+    if (!accept.includes('text/html') && !(anything && !/\.[^/]*$/u.test(pathname))) return null;
     const origin = pageOriginOf(request, app.base, false);
     return errorPage(request, `${pathname}${url.search}`, problemOfStatus(404), origin, localeOfPath(pathname, locales), hooks);
   };

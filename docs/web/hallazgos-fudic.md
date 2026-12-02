@@ -1185,6 +1185,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Cómo se resolvió en el tutorial.** El componente mide un `<p>` interior con `ref` y no
   necesita CSS propio. `client-components` tampoco lo usa.
 - **Qué debería hacer.** Que en desarrollo el componente creado adopte su hoja, como en el build.
+- **Resuelto el 2026-12-02.** Con `fudic dev` en marcha, al guardar un `.fud` se compilan otra vez todos los módulos hechos desde un `.fud`, no solo el suyo: cada uno lleva dentro su árbol, y el de la página escribe el `data-fud-adopt` de los hijos que crea el navegador. Un componente que gana su `<style>` lo adopta enseguida, también el que nace dentro de un `@if`. Comprobado con `lifecycle`: el módulo de cliente de la página pasa a `base output p myapp-width` sin reiniciar.
 
 ## 70. `mount` no puede montar un componente con una prop `Signal` obligatoria
 
@@ -1257,6 +1258,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   sección que su layout marca `required: true`. El editor lo subraya al momento, `fudic dev` solo
   dice `page reload`, y al abrir la página da un 500 con `Error when evaluating SSR module` y la
   pila de `@fudic/vite` y Vite.
+- **Resuelto el 2026-12-02.** El typecheck de `fudic dev` y del build da `FUD0744` al guardar, una vez y sin pila, y la página muestra el overlay. Lo que un componente puede adoptar (los `styles` y las piezas de la guía de su cadena) lo calcula una sola función de `@fudic/typecheck`, la misma que usa el editor. El `FUD0890` ya salía así (comprobado con `alternate-layouts`).
 
 ## 73. Un `summary` en una página da un 500 sin mensaje
 
@@ -1306,6 +1308,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   reiniciar, todo funciona. El tutorial pide parar `fudic dev` antes de declararla.
 - **Qué debería hacer.** Recargar bien cualquier cambio del `.fudapi`, y que un fallo del render
   salga en la terminal (lo mismo que el nº 73).
+- **Resuelto el 2026-12-02.** Ya no se reproduce: quitar el `required` de `alias` en `validation`, o declarar con el servidor en marcha la regla `remote` de `custom-rules` con su `rules.ts` y usarla en el formulario, recarga la página entera, sin reiniciar. Y si un render falla, sale en la terminal y en la página (lo del 73).
 
 ## 76. `throw redirect()` en una función de un formulario no navega sin `error-pages`
 
@@ -1362,6 +1365,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   en `fudic preview`, que es lo correcto. Pero ninguna de las dos terminales escribe nada.
 - **En parte, con el 73 (2026-11-30).** La excepción de un `load` ya sale en la terminal de
   `fudic dev`. Quedan el handler de una función y `fudic preview`.
+- **Resuelto el 2026-12-02.** `fudic preview` escribe en la terminal, con su pila, lo que lanza un handler o un `load`, y la página sigue sin enseñar el mensaje. `fudic dev` ya lo hacía (con el 73). Y `@fudic/server` lo escribe por defecto con `console.error` cuando nadie le da un `onError`, así que un servidor en producción tampoco calla un `500`.
 
 ## 79. `@fudic/http` publica sus `.map` sin los fuentes, y Vite avisa en cada arranque
 
@@ -1390,7 +1394,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Cómo se resolvió en el tutorial.** No afecta: el tutorial se sigue en el navegador.
 - **Qué debería hacer.** Responder la página de error de la app, o un problema JSON si se pide
   JSON, pero no la página por defecto de Connect, que además dice qué servidor hay detrás.
-- **Resuelto el 2026-12-02.** Lo que nadie responde lo responde la app, en `fudic dev` y en `fudic preview`: la página de error a una navegación, a `*/*` (como `curl`) o sin `Accept`; un problema JSON (`application/problem+json`) a quien pide JSON; y un `404` sin cuerpo a una imagen, un script o una hoja. El «Cannot GET» de Connect ya no sale. El cambio está en `notFound` de `@fudic/server`.
+- **Resuelto el 2026-12-02.** Lo que nadie responde lo responde la app, en `fudic dev` y en `fudic preview`: la página de error a una navegación, y a `*/*` (como `curl`) o sin `Accept` cuando la ruta no tiene extensión; un problema JSON (`application/problem+json`) a quien pide JSON; y un `404` sin cuerpo a lo demás (una imagen, un script que el navegador pide con `*/*`). El «Cannot GET» de Connect ya no sale. Los cambios están en `notFound` de `@fudic/server` y en el último middleware del plugin.
 
 ## 81. Una página `sw` pinta cualquier query string con los datos de la primera
 

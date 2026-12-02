@@ -8,10 +8,9 @@
  */
 
 import { posix } from 'node:path';
-import { readGuide, type Guide } from '@fudic/compiler';
-import { CONFIG_FILE, type ProjectConfig } from '@fudic/config';
 import { FUD1590, type FileDiagnostic } from '@fudic/diagnostics';
-import { chainGuide, type ChainGuide, type FudicPackage, type GuideFs, type PackageFs } from '@fudic/resolve';
+import { type FudicPackage, type GuideFs, type PackageFs } from '@fudic/resolve';
+import { readPackageGuideAt, replacedGuideOf } from '@fudic/typecheck';
 import type { FileSystemScanner } from '../types.js';
 
 /**
@@ -23,39 +22,6 @@ export function guideFsOf(fs: PackageFs & Pick<FileSystemScanner, 'readDirectory
     readFile: (path) => fs.readFile(path),
     realPath: (path) => fs.realPath(path),
     cssFiles: (dir) => (fs.readDirectory?.(dir) ?? []).filter((name) => name.endsWith('.css')).sort(),
-  };
-}
-
-/** The guide of a chain when some package of it extracts files; `undefined` when untouched. */
-export function replacedGuideOf(chain: readonly FudicPackage[], fs: GuideFs): ChainGuide | undefined {
-  const guide = chainGuide(chain, fs, CONFIG_FILE);
-  return guide === undefined || guide.extracted.size === 0 ? undefined : guide;
-}
-
-/**
- * The guide `config` declares at `root`, read: with `replaced`, through the files that win, so
- * each piece's `path` is the file the build adopts. Every path absolute.
- */
-export function readPackageGuideAt(
-  root: string,
-  config: ProjectConfig,
-  fs: GuideFs,
-  replaced?: ChainGuide,
-): Guide {
-  const redirect = replaced?.redirect ?? ((path: string): string => path);
-  const local = (path: string): string => {
-    const rel = posix.relative(root, path);
-    return rel.startsWith('..') ? rel : `./${rel}`;
-  };
-  const read = readGuide(
-    local(redirect(`${root}/${config.guide!.sheet!}`)),
-    (spec) => fs.readFile(posix.join(root, spec)),
-    new Set(config.globalStyles.map((style) => local(redirect(`${root}/${posix.normalize(style.path)}`)))),
-    (spec) => local(redirect(posix.join(root, spec))),
-  ).value;
-  return {
-    sheet: { ...read.sheet, files: read.sheet.files.map((f) => posix.join(root, f)) },
-    pieces: read.pieces.map((p) => ({ ...p, path: posix.join(root, p.path) })),
   };
 }
 

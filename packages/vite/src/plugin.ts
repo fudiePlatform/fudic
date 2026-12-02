@@ -1053,6 +1053,15 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // and `styles`, the guide and its pieces, and every file a `.fud` links (an icon, a font).
       // All of them were read once, at start, and cached: a change is a fresh read of the lot,
       // every `.fud` compiled again, and the page reloaded.
+      /** Every module compiled from a `.fud`, in every environment: each one embeds its whole tree. */
+      const invalidateFud = (): void => {
+        for (const environment of Object.values(server.environments)) {
+          const graph = environment.moduleGraph;
+          for (const mod of graph.idToModuleMap.values()) {
+            if (mod.id?.startsWith(WRAPPER_PREFIX) === true || mod.file?.endsWith('.fud') === true) graph.invalidateModule(mod);
+          }
+        }
+      };
       const onSheetFile = (file: string): void => {
         const path = slash(file);
         const name = path.slice(path.lastIndexOf('/') + 1);
@@ -1060,16 +1069,18 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         project = readProject(root, swConfig !== null, nodeConfigIo());
         linked = newLinked();
         readSheets();
-        for (const environment of Object.values(server.environments)) {
-          const graph = environment.moduleGraph;
-          for (const mod of graph.idToModuleMap.values()) {
-            if (mod.id?.startsWith(WRAPPER_PREFIX) === true || mod.file?.endsWith('.fud') === true) graph.invalidateModule(mod);
-          }
-        }
+        invalidateFud();
         sayInDev(server.config.logger, [...styleErrors, ...styleWarnings]);
         server.environments.client.hot.send({ type: 'full-reload', path: '*' });
       };
       for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, onSheetFile);
+      // A `.fud` that changes is compiled into every module whose tree reaches it — a page writes
+      // its children's hosts, `data-fud-adopt` and all (finding 69) — and Vite only drops the
+      // module of the file itself. So every one is compiled again; the page reloads anyway.
+      const onFudFile = (file: string): void => {
+        if (slash(file).endsWith('.fud')) invalidateFud();
+      };
+      for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, onFudFile);
       // A catalog that appears or goes away (finding 89): the module compiled before it existed did
       // not watch it — a file that is not there cannot be — so every module is compiled again, and
       // from then on it watches the catalog it now has. A change to one that was there already
@@ -1289,6 +1300,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // so it runs after Vite's own middlewares, and every file Vite serves is served first.
       return () => {
         server.middlewares.use(nodeMiddleware(devServer, { notFound: true }));
+        server.middlewares.use(bareNotFound);
       };
     },
 
@@ -1309,6 +1321,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
                 // Preview is a local check: without `FUDIC_SECRET` it signs with one of its own
                 // (SDD-81 §8.2.10). An adapter in production is given one.
                 secret: process.env['FUDIC_SECRET'] ?? randomUUID(),
+                // What a handler or a `load` throws, in the terminal with its stack (finding 78).
+                onError: (error) => server.config.logger.error(error instanceof Error ? (error.stack ?? error.message) : String(error), { timestamp: true }),
               }),
             ));
       const mount = (notFound: boolean) => (req: IncomingMessage, res: ServerResponse, next: (error?: unknown) => void): void => {
@@ -1336,6 +1350,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // middlewares, so everything `dist` holds is still served as a file.
       return () => {
         server.middlewares.use(mount(true));
+        server.middlewares.use(bareNotFound);
       };
     },
 
@@ -2829,6 +2844,16 @@ export function errorPageLine(discovered: Pick<DiscoverResult, 'errorPage' | 'er
 }
 
 /** How many sheets the project at `root` declares that only its components can use. */
+/**
+ * The last answer of dev and preview (finding 80): what neither a file nor the app answered — an
+ * image, a script — is a `404` with no body, and never Connect's «Cannot GET», which says what
+ * server is behind.
+ */
+function bareNotFound(_req: IncomingMessage, res: ServerResponse): void {
+  res.statusCode = 404;
+  res.end();
+}
+
 function ownSheets(chains: ProjectStyleChains, root: string): number {
   const own = chains.own(root);
   const guided = chains.guidedSheets(root);

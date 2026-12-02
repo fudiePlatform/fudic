@@ -59,7 +59,7 @@ describe('functions, remote rules and the CSRF token (step 2)', () => {
     answering.mockClear();
     createServer(testApp({ functions: answering }));
     expect(answering).toHaveBeenCalledOnce();
-    expect(answering.mock.calls[0]![0]).toEqual({ base: '/', dev: false, secureCookies: true });
+    expect(answering.mock.calls[0]![0]).toEqual({ base: '/', dev: false, secureCookies: true, onError: expect.any(Function) });
   });
 
   it('and every option it was given', () => {
@@ -466,8 +466,12 @@ describe('a failure of load or layout', () => {
     expect(prod!.status).toBe(500);
     expect(await prod!.text()).not.toContain('secret detail');
     expect(onError).toHaveBeenCalledOnce();
+    // Without a listener of its own, the process's stderr hears it, stack and all (finding 78).
+    const stderr = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const dev = await createServer(testApp({ routes: [{ pattern: '/', module: mod }], errorPages: { '': errorModule() } }), { dev: true }).fetch(navigate('/'));
     expect(await dev!.text()).toContain('secret detail');
+    expect(stderr).toHaveBeenCalledWith(expect.objectContaining({ message: 'secret detail' }));
+    stderr.mockRestore();
     // And dev's own word at the end of the error page, in place of a length that no longer holds (finding 73).
     const errorHtml = vi.fn((error: unknown): string => `<i>${(error as Error).message}</i>`);
     const told = await createServer(testApp({ routes: [{ pattern: '/', module: mod }], errorPages: { '': errorModule() } }), { dev: true, errorHtml }).fetch(navigate('/'));
@@ -550,8 +554,10 @@ describe('notFound (criterion 42)', () => {
     }
     const json = (await server.notFound(new Request('http://app.test/nope', { headers: { accept: 'application/json' } })))!;
     expect([json.status, json.headers.get('content-type'), await json.text()]).toEqual([404, 'application/problem+json', '{"status":404,"title":"Not Found"}']);
-    const image = (await server.notFound(new Request('http://app.test/x.png', { headers: { accept: 'image/*' } })))!;
-    expect([image.status, await image.text()]).toEqual([404, '']);
+    // A file is the host's: an image, and a script a browser asks for with `*/*`.
+    expect(await server.notFound(new Request('http://app.test/x.png', { headers: { accept: 'image/*' } }))).toBeNull();
+    expect(await server.notFound(new Request('http://app.test/x.js', { headers: { accept: '*/*' } }))).toBeNull();
+    expect(await server.notFound(new Request('http://app.test/x.png'))).toBeNull();
   });
 
   it('behind a trusted proxy, the public URL', async () => {

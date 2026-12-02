@@ -95,7 +95,10 @@ export interface ServerOptions {
   readonly uploads?: Partial<UploadLimits>;
   /** Where an upload waits while its handler runs (SDD-81 §3.5). Default: memory. */
   readonly spool?: () => Spool;
-  /** Told about every error that is not an `HttpError`: in dev, the overlay. */
+  /**
+   * Told about every error that is not an `HttpError`, with its stack: in dev, the overlay and the
+   * terminal. Default: `console.error`.
+   */
   readonly onError?: (error: unknown) => void;
   /**
    * HTML that tells the developer about an error of the page's own render, added where the page
@@ -134,8 +137,9 @@ export interface FudicServer {
   fetch(request: Request, hooks?: FetchHooks): Promise<Response | null>;
   /**
    * The `404` of a URL nothing answered — the host calls it after its own files: `_error.fud` for
-   * a navigation or a client that takes any type (or sends no `Accept`), a problem for one that asks
-   * for JSON, a bare `404` otherwise. `null` for anything that is not a `GET` or `HEAD`.
+   * a navigation, or for a client that takes any type (or sends no `Accept`) asking for a path with
+   * no extension; a problem for one that asks for JSON. `null` for anything else, and for what is
+   * not a `GET` or `HEAD`: a file is the host's.
    */
   notFound(request: Request, hooks?: FetchHooks): Promise<Response | null>;
   /**

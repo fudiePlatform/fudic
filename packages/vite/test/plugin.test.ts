@@ -484,7 +484,8 @@ describe('configureServer — the page and the live typecheck (SDD-35 §4.5)', (
     };
     const post = (await setup('serve').configureServer(server)) as () => void;
     post();
-    return { handle: handlers[handlers.length - 1]!, parts, close: () => onClose?.() };
+    // The app's middleware, before the bare 404 that ends the chain (finding 80).
+    return { handle: handlers.at(-2)!, parts, close: () => onClose?.() };
   }
 
   const page = (url: string): Req => ({ url, method: 'GET', headers: { accept: 'text/html' } });
@@ -643,6 +644,7 @@ describe('configurePreviewServer middleware', () => {
   interface Preview {
     readonly app: Middleware;
     readonly notFound: Middleware;
+    readonly last: Middleware;
   }
 
   function withPreview(outDir: string, previewRoot: string, https = false): Preview {
@@ -655,9 +657,20 @@ describe('configurePreviewServer middleware', () => {
       middlewares: { use: (fn: Middleware) => used.push(fn) },
     }) as () => void;
     after();
-    // The compression goes first (finding 1 of the website); the app and the 404 are the last two.
-    return { app: used.at(-2)!, notFound: used.at(-1)! };
+    // The compression goes first (finding 1 of the website); the app and its 404 come last, before
+    // the bare 404 that ends the chain (finding 80).
+    expect(used.at(-1)!.name).toBe('bareNotFound');
+    return { app: used.at(-3)!, notFound: used.at(-2)!, last: used.at(-1)! };
   }
+
+  it('what nothing answered ends as a 404 with no body, never Connect’s «Cannot GET» (finding 80)', async () => {
+    const empty = mkdtempSync(join(tmpdir(), 'fudic-bare-'));
+    const { last } = withPreview(join(empty, 'dist'), empty);
+    const res = endingRes();
+    last({ url: '/x.png', method: 'GET', headers: { accept: 'image/*' } }, res, () => expect.unreachable('the last one'));
+    await res.ended;
+    expect([res.statusCode, res.body]).toEqual([404, '']);
+  });
 
   const navigation = (url: string): Req => ({ url, method: 'GET', headers: { accept: 'text/html,application/xhtml+xml', host: 'localhost:4173' } });
 

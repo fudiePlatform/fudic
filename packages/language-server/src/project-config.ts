@@ -10,13 +10,11 @@
  * what the prefix is, so this one calls `readProjectConfig` like the other two.
  */
 
-import { posix } from 'node:path';
 import type { GuidePiece } from '@fudic/compiler';
 import { baselineContextOf, readProjectConfig, tagOf, type BaselineJudged, type ProjectConfig } from '@fudic/config';
 import type { Policy } from '@fudic/diagnostics';
-import { dependencyChain, owningPackage, type ChainGuide } from '@fudic/resolve';
-import { guideFsOf, readPackageGuideAt, replacedGuideOf } from './services/guide-pieces.js';
-import { requiresTrustedTypes, toPosix } from '@fudic/typecheck';
+import { guideFsOf } from './services/guide-pieces.js';
+import { requiresTrustedTypes, styleChoiceOf, toPosix, type StyleChoice } from '@fudic/typecheck';
 import type { ConfigFile } from './services/suppressions.js';
 import type { FileSystemScanner } from './types.js';
 
@@ -152,40 +150,7 @@ export class ProjectConfigs {
    * nearest `fudic.json` alone. `null` when no `fudic.json` governs the file.
    */
   #choiceFor(file: string): StyleChoice | null {
-    const owner = owningPackage(file, this.#scanner);
-    const nearest = this.#nearest(file);
-    const key = owner ?? nearest?.root;
-    if (key === undefined) return null;
-    const cached = this.#choiceByRoot.get(key);
-    if (cached !== undefined) return cached;
-    const chain = owner === undefined ? [] : dependencyChain(owner, this.#scanner);
-    const links = chain.length > 0 ? chain : nearest === null ? [] : [nearest];
-    if (links.length === 0) return null;
-    const names: string[] = [];
-    const pieces: GuidePiece[] = [];
-    // The pieces the chain extracts replace the base guide's, as in the build (SDD-89 §4.1).
-    const replaced = chain.length > 0 ? replacedGuideOf(chain, guideFsOf(this.#scanner)) : undefined;
-    for (const { root, config } of links) {
-      for (const style of config.styles) if (!names.includes(style.name)) names.push(style.name);
-      for (const piece of this.#piecesOf(root, config, replaced)) {
-        if (names.includes(piece.name)) continue;
-        names.push(piece.name);
-        pieces.push(piece);
-      }
-    }
-    const choice = { names, pieces };
-    this.#choiceByRoot.set(key, choice);
-    return choice;
-  }
-
-  /**
-   * The pieces of the guide one package declares, read from its folder — through the files that
-   * win when `replaced` is the guide of the chain and this package is its base.
-   */
-  #piecesOf(root: string, config: ProjectConfig, replaced: ChainGuide | undefined): readonly GuidePiece[] {
-    if (config.guide?.sheet === undefined) return [];
-    const fs = guideFsOf(this.#scanner);
-    return readPackageGuideAt(root, config, fs, replaced?.base.root === root ? replaced : undefined).pieces;
+    return styleChoiceOf(file, guideFsOf(this.#scanner), this.#nearest(file), this.#choiceByRoot);
   }
 
   /** Directory → the nearest `fudic.json` at or above it, with its folder. Cleared on change. */
@@ -235,12 +200,6 @@ interface ConfigAt {
   readonly config: ProjectConfig;
   /** The file as it was read, for the bulbs that write in it. */
   readonly text: string;
-}
-
-/** What a component may name in `shadowrootadoptedstylesheets`, and which of those are pieces. */
-interface StyleChoice {
-  readonly names: readonly string[];
-  readonly pieces: readonly GuidePiece[];
 }
 
 /** POSIX, and without the trailing slash a workspace folder URI sometimes carries. */
