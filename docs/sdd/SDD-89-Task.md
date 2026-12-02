@@ -6,7 +6,7 @@
 > documentación y el tutorial `style-guide`
 > **Rama:** `sdd-89-guia-abierta`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 12 / 24 — `En curso`. Tests: fase 1 en verde; fases 2 y 3 en curso en la otra sesión.
+> **Progreso:** 14 / 24 — `En curso`. Tests: fases 1 y 2 en verde; fase 3 en curso y la tarea 13 después, en la otra sesión.
 
 **Dos sesiones.** Esta sesión implementa y no se para entre fases; la sesión de tests escribe
 los tests de cada fase en cuanto la fase tiene commit, sobre los criterios del SDD (§6). Cada
@@ -135,12 +135,12 @@ arregla la implementación. La tarea queda `[x]` cuando su código está commite
 
 ## Fase 5 — La CLI
 
-- [ ] **14. `fudic new` con la marca.**
+- [x] **14. `fudic new` con la marca.**
   - `src/brand/` desde `templates/brand/` y el layout del SDD §3.2, con `fudic:css?inline`. El
     snapshot de `new-compat` se regenera.
   - *Tests:* criterios 2, 3 y 4.
   - *Paquete:* `cli`.
-- [ ] **15. `fudic new --workspace` con `libs/brand`.**
+- [x] **15. `fudic new --workspace` con `libs/brand`.**
   - `libs/brand` con su `package.json` (exports, dependencia de `@fudic/guide`), su `fudic.json`
     con `guide.pieces` y `src/guide/.gitkeep`. Cada app y librería que crea la CLI, en ese momento o
     después con `g app` / `g lib`, depende de `@<scope>/brand`, y sus layouts la enlazan con

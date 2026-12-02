@@ -14,6 +14,7 @@
 import { GLOBALS_DTS, GLOBALS_FILE_NAME } from '@fudic/language-core';
 import { agentFiles, appFiles, scaffoldChanges, scaffoldRefusal, type ScaffoldFile } from './scaffold.js';
 import { libFiles } from './lib.js';
+import { BRAND_LIB, brandLibFiles, brandPackage, brandPackageHref } from './brand.js';
 import { GUIDE_PACKAGE } from './guide-files.js';
 import { setupCommands, setupReport } from './new.js';
 import { joinPosix } from '../paths.js';
@@ -41,13 +42,15 @@ function rootFiles(name: string, opts: WorkspaceOptions): readonly ScaffoldFile[
     [joinPosix(name, '.gitignore'), renderTemplate('gitignore.tmpl', {})],
     [joinPosix(name, '.gitattributes'), renderTemplate('gitattributes.tmpl', {})],
     ...agentFiles(name),
+    // The brand is a library of the workspace (SDD-89 §3.2): its favicon and its font, and the
+    // folder where the workspace extracts its pieces of `@fudic/guide`. Every app and library
+    // depends on both.
+    ...brandLibFiles(joinPosix(name, LIBS_DIR, BRAND_LIB), brandPackage(`@${name}`)),
     // `libs/` and `apps/` exist from the start, so the tree says where each goes: what `--lib` and
-    // `--uses` asked for, or a placeholder that keeps the folder in git. The style guide is no
-    // library of the workspace: every app and library depends on `@fudic/guide`.
+    // `--uses` asked for, or a placeholder that keeps `apps/` in git.
     ...libraries(opts).flatMap((lib) =>
-      libFiles({ dir: joinPosix(name, LIBS_DIR, lib), up: '../..', scope: `@${name}`, name: lib, prefix: prefixOf(lib), uses: [], guide: true }),
+      libFiles({ dir: joinPosix(name, LIBS_DIR, lib), up: '../..', scope: `@${name}`, name: lib, prefix: prefixOf(lib), uses: [BRAND_LIB], guide: true }),
     ),
-    ...(libraries(opts).length === 0 ? ([[joinPosix(name, LIBS_DIR, '.gitkeep'), '']] as const) : []),
     ...(opts.app === undefined ? ([[joinPosix(name, APPS_DIR, '.gitkeep'), '']] as const) : []),
   ];
 }
@@ -79,8 +82,9 @@ export function planWorkspace(
               dir: joinPosix(name, APPS_DIR, app),
               pkgName: `@${name}/${app}`,
               up: '../..',
-              uses: appUses(`@${name}`, opts.uses),
+              uses: appUses(`@${name}`, [...opts.uses, BRAND_LIB]),
               guide: true,
+              brand: brandPackageHref(brandPackage(`@${name}`)),
             },
             opts,
           )),
@@ -106,10 +110,10 @@ export function planWorkspace(
       app === undefined
         ? `    ${`${APPS_DIR}/`.padEnd(19)}empty — fudic g app <name>`
         : `    ${`${APPS_DIR}/${app}/`.padEnd(19)}app ${app}, served at /`,
-      ...(libraries(opts).length === 0 ? [`    ${`${LIBS_DIR}/`.padEnd(19)}empty — fudic g lib <name>`] : []),
+      `    ${`${LIBS_DIR}/${BRAND_LIB}/`.padEnd(19)}the brand: favicon, font, and the pieces of the guide you extract`,
       ...libraries(opts).map((lib) => `    ${`${LIBS_DIR}/${lib}/`.padEnd(19)}library ${lib}${opts.uses.includes(lib) ? `, used by ${app}` : ''}`),
       '',
-      `  style guide: ${GUIDE_PACKAGE}, the one fudic.dev uses — fudic g guide makes a copy of your own`,
+      `  style guide: ${GUIDE_PACKAGE}, the one fudic.dev uses — fudic guide list shows its pieces, fudic guide eject <piece> makes one yours`,
       ...setupReport(opts, message),
       '',
       'Next',

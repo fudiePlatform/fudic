@@ -84,7 +84,12 @@ export const TEMPLATES: readonly TemplateSpec[] = [
   {
     file: 'layout.fud',
     role: 'layout-document',
-    sample: { lang: 'en', renderHead: '    @RenderHead()', sections: renderSectionBlocks(['nav']) },
+    sample: {
+      lang: 'en',
+      brand: '    <link rel="icon" href="../brand/favicon.svg">\n    <link rel="stylesheet" href="fudic:css?inline">\n',
+      renderHead: '    @RenderHead()',
+      sections: renderSectionBlocks(['nav']),
+    },
   },
   {
     file: 'snippet.fud',
