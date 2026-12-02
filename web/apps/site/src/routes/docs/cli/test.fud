@@ -63,6 +63,7 @@ fudic test --project ui</code></pre>
 <ul>
   <li>Desde la raíz ejecuta el script <code>test</code> de cada proyecto que lo tiene, en el orden del workspace. No para en el primero que falla: al final dice cómo fue cada uno.</li>
   <li>Si todos usan el <code>vitest run</code> que escribe <code>fudic new</code>, un solo Vitest los ejecuta juntos.</li>
+  <li>Cómo salieron los tests de cada pieza queda en su <code>.fudlog</code>, y <a href="/docs/cli/history"><code>fudic history</code></a> lo enseña. Con un script <code>test</code> propio no se apunta.</li>
 </ul>
 
 <h2 id="guide">En la guía</h2>

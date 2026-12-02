@@ -4,7 +4,7 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -92,5 +92,24 @@ describe('runner/vitest-projects.mjs', () => {
   it('exits 1 when a test of any of them fails', () => {
     const { root, dirs } = projects([true, false]);
     expect(runIt(root, dirs).status).toBe(1);
+  }, 60_000);
+
+  it('with --outcomes, writes how each test file did: an assertion fails, a throw or a file that does not load is broken (30)', () => {
+    const { root, dirs } = projects([true]);
+    const dir = dirs[0]!;
+    writeFileSync(
+      join(dir, 'two.test.mjs'),
+      "import { expect, test } from 'vitest';\ntest('says no', () => { expect(1).toBe(2); });\ntest('throws', () => { throw new Error('boom'); });\n",
+    );
+    writeFileSync(join(dir, 'three.test.mjs'), "import './missing.mjs';\n");
+    const outcomes = join(root, 'outcomes.json');
+    const result = spawnSync(process.execPath, [RUNNER, '--outcomes', outcomes, VITEST, root, dir], { cwd: root, encoding: 'utf8', timeout: 60_000 });
+    expect(result.status).toBe(1);
+    const files = (JSON.parse(readFileSync(outcomes, 'utf8')) as { file: string }[]).sort((a, b) => a.file.localeCompare(b.file));
+    expect(files.map((f) => ({ ...f, file: f.file.slice(f.file.lastIndexOf('/') + 1) }))).toEqual([
+      { file: 'one.test.mjs', pass: 1, fail: 0, broken: 0 },
+      { file: 'three.test.mjs', pass: 0, fail: 0, broken: 1 },
+      { file: 'two.test.mjs', pass: 0, fail: 1, broken: 1 },
+    ]);
   }, 60_000);
 });

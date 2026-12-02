@@ -21,7 +21,10 @@ import { format, type FudCode } from '@fudic/diagnostics';
 import { commandFailed } from './diagnostics.js';
 import { absolute } from './paths.js';
 import { createRequire } from 'node:module';
+import { rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import type { HistoryIo } from '@fudic/history';
 import { fileURLToPath } from 'node:url';
 import { SCAFFOLD_BUILD_SCRIPT, type CheckCommand, type CheckKind, type CheckPlan } from './plans/check.js';
 import { duration, nodeServeDeps, serveWorkspace, type ServeDeps } from './serve/workspace.js';
@@ -224,6 +227,13 @@ function vitestOf(dir: string): string | undefined {
   }
 }
 
+/** The history of the project at a directory, through the CLI's reads, as `fudic history` reads it. */
+async function historyOfDir(deps: RunDeps): Promise<(dir: string) => HistoryIo> {
+  const { historyIo, nodeHistoryDeps } = await import('./plans/history.js');
+  const world = deps.history ?? nodeHistoryDeps();
+  return (dir) => historyIo(dir, deps.readIo, world);
+}
+
 /**
  * One project's command. A build on the scaffold's `vite build` goes through Vite's API, which
  * says what failed without the stack Vite's command line adds (CLI-11); any other script, or a
@@ -240,7 +250,7 @@ function runOne(kind: CheckKind, command: CheckCommand, dir: string, deps: RunDe
  * last line with how many passed and which failed. Exit 1 when one did — or when none has the
  * script, which is a command that checked nothing.
  */
-function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: RunDeps): number {
+async function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: RunDeps): Promise<number> {
   const what = kind === 'test' ? 'unit tests' : kind === 'spec' ? 'specs' : 'build';
   if (plan.library !== undefined) {
     deps.streams.out(`fudic build: ${plan.library} is a library — the apps that use it compile its .fud; nothing to build\n`);
@@ -257,9 +267,17 @@ function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: RunDeps)
   // Every project still on the scaffold's `vitest run`: one vitest for all of them, which starts
   // once and shares its workers, instead of one pnpm and one vitest per project.
   const vitest = plan.shared ? (deps.vitestOf ?? vitestOf)(absolute(cwd, plan.commands[0]!.dir)) : undefined;
+  const runs = await import('./runs.js');
+  const historyOf = await historyOfDir(deps);
   if (vitest !== undefined) {
     deps.streams.out(`\n▸ ${labels.join(', ')}  ${what} · one vitest\n`);
-    const status = deps.runner.run(process.execPath, [fileURLToPath(VITEST_PROJECTS), vitest, cwd, ...plan.commands.map((c) => absolute(cwd, c.dir))], cwd);
+    const dirs = plan.commands.map((c) => absolute(cwd, c.dir));
+    // The runner writes how each test file did, and the history of each piece keeps it (30).
+    const befores = await runs.beforeRuns('test', dirs, deps.readIo, historyOf);
+    const outcomes = join(tmpdir(), `fudic-test-${process.pid}-${started}.json`);
+    const status = deps.runner.run(process.execPath, [fileURLToPath(VITEST_PROJECTS), '--outcomes', outcomes, vitest, cwd, ...dirs], cwd);
+    await runs.recordTests(befores, outcomes, deps.readIo);
+    rmSync(outcomes, { force: true });
     deps.streams.out(`\nfudic ${kind} · ${projects} · ${status === 0 ? 'passed' : 'FAILED'} · ${duration(clock() - started)}\n`);
     return status === 0 ? 0 : 1;
   }
@@ -267,7 +285,11 @@ function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: RunDeps)
   for (const command of plan.commands) {
     deps.streams.out(`\n▸ ${command.label}  ${what} · ${command.dir}\n`);
     const at = clock();
-    const status = runOne(kind, command, absolute(cwd, command.dir), deps);
+    const dir = absolute(cwd, command.dir);
+    // The workbench leaves its report in the project, and the history of each piece keeps it (30).
+    const before = kind === 'spec' ? (await runs.beforeRuns('spec', [dir], deps.readIo, historyOf))[0] : undefined;
+    const status = runOne(kind, command, dir, deps);
+    if (before !== undefined) await runs.recordSpecs(before, deps.readIo);
     if (status !== 0) failed.push(command.label);
     deps.streams.out(`  ${command.label}  ${status === 0 ? 'passed' : 'FAILED'} in ${duration(clock() - at)}\n`);
   }

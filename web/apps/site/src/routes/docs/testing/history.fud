@@ -79,7 +79,7 @@
 <h2 id="details">Detalles</h2>
 
 <ul>
-  <li><strong>Las ejecuciones</strong> las apunta el servidor MCP de Fudic, cuando un agente ejecuta los tests o los criterios con él. La aprobación y la aceptación las apuntan las órdenes de arriba.</li>
+  <li><strong>Las ejecuciones</strong> las apuntan <a href="/docs/cli/test"><code>fudic test</code></a> y <a href="/docs/cli/spec"><code>fudic spec</code></a>, y el servidor MCP de Fudic cuando un agente ejecuta los tests o los criterios con él. La aprobación y la aceptación las apuntan las órdenes de arriba.</li>
   <li><strong>Dos ramas que añaden líneas</strong> se juntan sin conflicto con <code>*.fudlog merge=union</code> en <code>.gitattributes</code>. <code>fudic new</code> ya lo pone.</li>
   <li><strong>Los paquetes publicados</strong> no entran en el hash; las librerías del workspace, sí. Los finales de línea no lo cambian.</li>
   <li><strong><code>--dry-run</code></strong> en <code>approve</code> y <code>accept</code> enseña la línea y la etiqueta sin escribirlas, y <code>fudic history --json</code> da el estado entero.</li>

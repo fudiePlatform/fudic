@@ -101,7 +101,7 @@ declare module '*.fud' &#123;
 
 <h2 id="fudlog"><code>.fudlog</code></h2>
 
-<p>El historial de una pieza, junto a su <code>.fud</code> y con el mismo nombre: los criterios que se ejecutaron y lo que se aprobó. Lo escriben <code>fudic approve</code>, <code>fudic accept</code> y el servidor MCP, y lo leen el editor y el workbench (<a href="/docs/testing/history">Historial y aprobación</a>).</p>
+<p>El historial de una pieza, junto a su <code>.fud</code> y con el mismo nombre: los criterios que se ejecutaron y lo que se aprobó. Lo escriben <code>fudic approve</code>, <code>fudic accept</code>, <code>fudic test</code>, <code>fudic spec</code> y el servidor MCP, y lo leen el editor y el workbench (<a href="/docs/testing/history">Historial y aprobación</a>).</p>
 
 <p>Va en git: es la memoria de la pieza, y sirve a quien llegue después.</p>
 

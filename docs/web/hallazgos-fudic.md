@@ -554,6 +554,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   apunten su ejecución, o decir en el README quién la apunta.
 - **Vuelto a comprobar** con el tutorial `history` (2026-11-26): tras `fudic approve` y dos
   `fudic spec` en verde, `fudic history` sigue diciendo `spec not run`.
+- **Resuelto el 2026-12-02.** `fudic test` y `fudic spec` apuntan cada ejecución en el `.fudlog` de
+  cada pieza, con el hash de antes, como el MCP: el runner de Vitest de la CLI dice cómo salió cada
+  fichero de test, y de los criterios se lee el informe que deja el workbench. Un script `test`
+  propio no se apunta. El README de `@fudic/history`, «Historial y aprobación» y las páginas de
+  `fudic test` y `fudic spec` lo cuentan. El workbench del editor sigue sin apuntar.
 
 ## 31. El workbench se queda con un `.fudspec` a medio escribir
 

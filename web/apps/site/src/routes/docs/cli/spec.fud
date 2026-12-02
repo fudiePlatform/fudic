@@ -62,6 +62,7 @@ fudic spec --project ui</code></pre>
 
 <ul>
   <li>Desde la raíz, ejecuta los proyectos uno detrás de otro, porque cada uno abre un navegador. No se detiene en el primero que falla.</li>
+  <li>Cómo salieron los criterios de cada pieza queda en su <code>.fudlog</code>, y <a href="/docs/cli/history"><code>fudic history</code></a> lo enseña.</li>
   <li>Mientras escribes, los mismos criterios se ejecutan en el workbench del editor en cada guardado. <code>fudic spec</code> es para la terminal y la integración continua.</li>
 </ul>
 

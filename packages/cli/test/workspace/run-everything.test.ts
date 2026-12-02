@@ -445,7 +445,8 @@ describe('fudic test · fudic spec', () => {
       expect(asked.map((dir) => dir.replace(/^[A-Za-z]:/u, ''))).toEqual(['/w/shop/apps/admin']);
       expect(commands).toHaveLength(1);
       const [line] = commands.map((one) => one.replace(/\\/gu, '/').replace(/ [A-Za-z]:\//gu, ' /'));
-      expect(line).toContain('/runner/vitest-projects.mjs /v/vitest/dist/node.js /w/shop /w/shop/apps/admin /w/shop/apps/web /w/shop/libs/ui @ ');
+      // Before vitest, the file where the runner writes how each test file did, for the history (30).
+      expect(line).toMatch(/\/runner\/vitest-projects\.mjs --outcomes \S+\.json \/v\/vitest\/dist\/node\.js \/w\/shop \/w\/shop\/apps\/admin \/w\/shop\/apps\/web \/w\/shop\/libs\/ui @ /u);
       expect(line!.startsWith(process.execPath.replace(/\\/gu, '/'))).toBe(true);
       expect(out).toBe('\n▸ admin, web, ui  unit tests · one vitest\n\nfudic test · 3 projects · passed · 2.1 s\n');
     });

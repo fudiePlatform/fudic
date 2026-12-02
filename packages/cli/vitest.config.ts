@@ -31,6 +31,8 @@ export default defineConfig({
         // The style guide (SDD-79): the command, and the files it writes.
         'src/plans/guide.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         'src/plans/guide-files.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // New code is born at 100 (CLAUDE.md): the runs of fudic test and fudic spec in the history (30).
+        'src/runs.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
       },
     },
   },

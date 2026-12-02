@@ -47,6 +47,10 @@ are in. Line endings and path separators do not change a hash.
 
 ## Recording runs
 
+Two tools record them, the same way: the MCP server's `fudic_test` and `fudic_spec_run`, and the
+CLI's `fudic test` and `fudic spec`. A project whose `test` script is not the `vitest run`
+`fudic new` writes has its specs recorded, not its tests.
+
 ```ts
 import { recordSpecRun, recordTestRun, snapshot } from '@fudic/history';
 import { runTests } from '@fudic/testing/run';

@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 39 | 30 |  | 9 |
+| @fudic/cli | 39 | 31 |  | 8 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
-| Documentación | 12 | 6 |  | 6 |
-| **Total** | **158** | **133** |  | **25** |
+| Documentación | 12 | 7 |  | 5 |
+| **Total** | **158** | **135** |  | **23** |
 
 ## Cómo se arreglan
 
@@ -260,12 +260,12 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 46 | Guardar `bench.js` no vuelve a ejecutar; `pass: false` en un `given` o un `when` no para el criterio |
 | ✅ 105 | El primer `fudic spec` de un proyecto nuevo acaba en error (Vite optimiza a mitad de la ejecución) |
 
-### @fudic/cli (38)
+### @fudic/cli (39)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 20 | `fudic g app` escribe `"/assets/**"` sin el `base` |
-| 30 | `fudic spec` y `fudic test` no escriben en el `.fudlog` (→ `history`) |
+| ✅ 30 | `fudic spec` y `fudic test` no escriben en el `.fudlog` (→ `history`) |
 | ✅ 90 | `fudic translate` no avisa de un `t()` con una variable, y borra su traducción |
 | ✅ 95 | La plantilla de `page.headers` y `assets.headers` sin `X-Content-Type-Options: nosniff` (la pila de `FUD1543` en el build pasa al CLI-11) |
 | CLI-1 | `fudic new` dentro de un repo git hace su propio `git init` |
@@ -349,7 +349,7 @@ Son textos que no cambian lo que hace el código:
 | ✅ 12 | El orden de los middlewares en `node-server.mjs` y en el README de `@fudic/server` |
 | ✅ 46 | El comentario de `terms/given/route.js` y el README de `@fudic/terms` |
 | ✅ 20 | `packages/mcp/guide/config.md:53` |
-| 30 | El README de `@fudic/history`, si se decide decir quién apunta las ejecuciones |
+| ✅ 30 | El README de `@fudic/history`, si se decide decir quién apunta las ejecuciones |
 | 43 | El `.md` de FUD1063 |
 | ✅ 6 | Los mensajes de FUD0915 y FUD0132, que proponen `style:` mientras no se emita |
 | 93 | El mensaje de FUD1548 y el comentario de `sw.headers` que escribe `fudic new`: el service worker se instala, pero no pinta |
