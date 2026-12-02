@@ -177,7 +177,7 @@ export class ProjectConfigs {
 
   /** The pieces of the guide one package declares, read from its folder. */
   #piecesOf(root: string, config: ProjectConfig): readonly GuidePiece[] {
-    if (config.guide === undefined) return [];
+    if (config.guide?.sheet === undefined) return [];
     const local = (path: string): string => `./${posix.normalize(path)}`;
     return readGuide(
       local(config.guide.sheet),

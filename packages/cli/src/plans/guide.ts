@@ -55,7 +55,7 @@ function inApp(opts: GuideOptions, io: ReadIo): Plan {
   const resolved = resolveTarget(opts, io);
   if (resolved.target === undefined) return { ...EMPTY_PLAN, errors: resolved.errors };
   const target = resolved.target;
-  if (target.config.guide !== undefined) {
+  if (target.config.guide?.sheet !== undefined) {
     return { ...EMPTY_PLAN, errors: [FUD1444({ sheet: target.config.guide.sheet })] };
   }
   const config = readConfigObject(target, io);

@@ -155,7 +155,7 @@ export function libFiles({ dir, up, scope, name, prefix, uses, guide }: LibSite)
  * project has one guide.
  */
 export function hasOwnGuide(projects: readonly Project[]): boolean {
-  return projects.some((project) => project.config.guide !== undefined);
+  return projects.some((project) => project.config.guide?.sheet !== undefined);
 }
 
 /**

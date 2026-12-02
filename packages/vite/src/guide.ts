@@ -52,13 +52,15 @@ export function readPackageGuide(
   io: PackageFs,
 ): PackageGuideResult {
   const declared = config?.guide;
-  if (declared === undefined) return NO_GUIDE;
+  // A `pieces` folder replaces files of the chain's guide; only `sheet` makes a guide of its own.
+  if (declared?.sheet === undefined) return NO_GUIDE;
+  const entry = declared.sheet;
   const errors: FileDiagnostic[] = [];
-  const sheet = `${root}/${declared.sheet}`;
+  const sheet = `${root}/${entry}`;
   if (io.readFile(sheet) === undefined) {
     return {
       ...NO_GUIDE,
-      errors: [FUD0740({ file: CONFIG_FILE, name: 'guide', entry: declared.sheet, problem: 'missing' })],
+      errors: [FUD0740({ file: CONFIG_FILE, name: 'guide', entry, problem: 'missing' })],
     };
   }
   let icon: string | undefined;
@@ -76,7 +78,7 @@ export function readPackageGuide(
     new Set(globals.map((g) => specFrom(root, g))),
   );
   const pieces = read.value.pieces.map((p): GuidePiece => ({ ...p, path: posix.join(root, p.path) }));
-  errors.push(...read.diagnostics.map((d) => ({ ...d, file: declared.sheet })));
+  errors.push(...read.diagnostics.map((d) => ({ ...d, file: entry })));
   const flat = read.value.sheet.diagnostics.map(({ file, diagnostic }) => ({
     ...diagnostic,
     file: posix.normalize(file),
