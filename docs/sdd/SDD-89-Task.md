@@ -6,7 +6,7 @@
 > documentación y el tutorial `style-guide`
 > **Rama:** `sdd-89-guia-abierta`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 20 / 24 — `En curso`. Tests: fases 1, 2 y 3 en verde; 4 (tarea 13) y 5 en curso en la otra sesión.
+> **Progreso:** 21 / 24 — `En curso`. Implementación, documentación y tutorial hechos. Tarea 23: hallazgos 4, 108, CLI-23 y CLI-36 resueltos; falta pasar el SDD a `Hecho` en el cierre. Tests: fases 1, 2, 3 y 6 en verde; 4 (tarea 13) y 5 en la otra sesión. El cierre (24) lo hace otra sesión.
 
 **Dos sesiones.** Esta sesión implementa y no se para entre fases; la sesión de tests escribe
 los tests de cada fase en cuanto la fase tiene commit, sobre los criterios del SDD (§6). Cada
@@ -193,7 +193,7 @@ arregla la implementación. La tarea queda `[x]` cuando su código está commite
 
 ## Fase 7 — Documentación y cierre
 
-- [ ] **22. La documentación y el tutorial.**
+- [x] **22. La documentación y el tutorial.**
   - La marca (con el recorte de una fuente), `fudic guide list` y `eject` (con y sin nombres), las
     acciones del editor, el orden de las piezas, `fudic:css` y las early hints, en las páginas de
     la guía de estilos, de las hojas de la página y de la CLI (`new`, `generate guide`, `guide`
