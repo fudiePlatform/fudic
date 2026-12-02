@@ -46,6 +46,8 @@ export const STEPS = [
   { in: 'acme', argv: ['g', 'service', 'cart', '--project', 'web'], covers: 'service' },
   { in: 'acme', argv: ['g', 'form', 'person', '--project', 'web'], covers: 'form' },
   { in: 'acme', argv: ['g', 'pipe', 'truncate', '--project', 'web'], covers: 'pipe' },
+  { in: 'acme', argv: ['g', 'middleware', 'audit', '--client', '--server', '--project', 'web'], covers: 'middleware' },
+  { in: 'acme', argv: ['g', 'rule', 'unique-email', '--runs', 'remote', '--project', 'web'], covers: 'rule' },
   { in: 'acme', argv: ['g', 'style', 'theme', '--project', 'web'], covers: 'style' },
   { in: 'acme', argv: ['g', 'term', 'then', 'cart-has', '--project', 'web'], covers: 'term' },
   // Before `g app`: the new app depends on the library whose error page it paints with (SDD-87).

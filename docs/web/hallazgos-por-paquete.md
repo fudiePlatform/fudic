@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 39 | 31 |  | 8 |
+| @fudic/cli | 39 | 32 |  | 7 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 7 |  | 5 |
-| **Total** | **158** | **135** |  | **23** |
+| **Total** | **158** | **136** |  | **22** |
 
 ## Cómo se arreglan
 
@@ -300,7 +300,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-32 | `fudic g showcase` en una app dice «Showcase of  in» |
 | CLI-33 | La página que crea `fudic new` es un «Home» vacío |
 | ✅ CLI-34 | `fudic test` y `fudic spec` no ejecutan nada en una app con `pnpm-workspace.yaml` |
-| CLI-35 | Once tests de la suite fallan: pares de `diagnostics/fixtures` que faltan o se han quedado atrás, y la instantánea de `fudic new` |
+| ✅ CLI-35 | Once tests de la suite fallan: pares de `diagnostics/fixtures` que faltan o se han quedado atrás, y la instantánea de `fudic new` |
 | ✅ CLI-36 | La ayuda de `fudic guide` y de `g guide` no está al día |
 | ✅ CLI-37 | `g app` desde `web/apps/site` crea la app en el `apps/` de la raíz del repo |
 

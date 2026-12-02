@@ -1,0 +1,11 @@
+@code {
+  import { signal } from "@fudic/core";
+
+  const count = signal(0);
+}
+
+<fix-a>
+  <template shadowrootmode="open">
+    <p>@count()</p>
+  </template>
+</fix-a>

@@ -605,6 +605,13 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué debería hacer.** Un par en `diagnostics/fixtures` por cada código nuevo, los pares de
   `FUD0096`, `FUD0097`, `FUD0991` y `FUD0161` al día con los avisos de ahora, y la instantánea
   regenerada después de mirar el diff.
+- **Resuelto el 2026-12-02.** Pares nuevos para `FUD0058`, `FUD0295`, `FUD1154`, `FUD1155`,
+  `FUD1156` y `FUD1445`. En los de `FUD0096` y `FUD0097`, el componente emite el evento que escucha;
+  la tarjeta de `FUD0991` ya no lleva un `<h2>`, y el roto de `FUD0161` es un componente, porque un
+  layout ya puede ejecutar un `<script>` en línea. La instantánea de `fudic new` ya estaba al día.
+  Se arreglaron además dos tests que habían quedado atrás: el de `serve`, por el CLI-5 (el workspace
+  tiene que listar `web/apps/*`), y el de `verify:generated`, que no tenía `g middleware` ni
+  `g rule`. La suite de la CLI pasa entera, con su cobertura.
 
 ## 36. La ayuda de `fudic guide` y de `g guide` no está al día — Resuelto el 2026-12-02
 

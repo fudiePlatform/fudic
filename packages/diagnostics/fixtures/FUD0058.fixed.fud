@@ -1,0 +1,5 @@
+<fix-a>
+  <template shadowrootmode="open">
+    <p>Write @@import at the top of a sheet.</p>
+  </template>
+</fix-a>

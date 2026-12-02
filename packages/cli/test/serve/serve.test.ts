@@ -85,6 +85,8 @@ describe('which apps fudic dev serves', () => {
 
   it('in a monorepo, only the apps under the folder: not those of another part of the repository', () => {
     const repo = shop({
+      // The workspace lists them: a folder pnpm does not list is no project (CLI-5).
+      'pnpm-workspace.yaml': "packages:\n  - 'apps/*'\n  - 'libs/*'\n  - 'web/apps/*'\n",
       'web/apps/site/fudic.json': JSON.stringify({ id: 'site', kind: 'app', prefix: 'site' }),
       'web/apps/mcp/fudic.json': JSON.stringify({ id: 'mcp', kind: 'app', prefix: 'mcp' }),
       'web/apps/mcp/vite.config.ts': "export default { base: '/mcp/' }",

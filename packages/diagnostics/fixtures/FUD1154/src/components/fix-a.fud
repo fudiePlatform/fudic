@@ -1,0 +1,7 @@
+<link rel="component" href="./fix-badge.fud">
+
+<fix-a>
+  <template shadowrootmode="open">
+    <fix-badge></fix-badge>
+  </template>
+</fix-a>

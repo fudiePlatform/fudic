@@ -4,6 +4,6 @@
 
 <app-card>
   <template shadowrootmode="open">
-    <h2>@title</h2>
+    <p>@title</p>
   </template>
 </app-card>
