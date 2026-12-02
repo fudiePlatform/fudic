@@ -46,7 +46,7 @@
     <tr><th scope="col">Argumento</th><th scope="col">Qué es</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>&lt;module&gt;</code></td><td>Un módulo o el nombre de una librería del workspace. Los módulos son <code>di</code>, para los servicios; <code>forms</code>; <code>http</code>, una cadena para las funciones de servidor en <code>src/http.fudapi</code>; e <code>i18n</code>, para las traducciones.</td></tr>
+    <tr><td><code>&lt;module&gt;</code></td><td>Un módulo o el nombre de una librería del workspace. Los módulos son <code>di</code>, para los servicios; <code>forms</code>, que trae también <code>@@fudic/http</code>, porque un formulario llama a su servidor; <code>http</code>, una cadena para las funciones de servidor en <code>src/http.fudapi</code>; e <code>i18n</code>, para las traducciones.</td></tr>
   </tbody>
 </table>
 
@@ -58,7 +58,8 @@
   </thead>
   <tbody>
     <tr><td><code>--project &lt;name&gt;</code></td><td>La app o la librería a la que se añade. Por defecto, la que tiene la carpeta en la que estás.</td></tr>
-    <tr><td><code>--locales &lt;a,b&gt;</code></td><td>Con <code>i18n</code>, los idiomas de la app. El primero es el idioma en el que está escrito el código. Si la app pasa de un idioma a dos o más, cada página gana el prefijo de su idioma, y los tests que visitan una página sin él pasan a visitarla en el primero: <code>visit('/')</code> queda <code>visit('/es/')</code>.</td></tr>
+    <tr><td><code>--locales &lt;a,b&gt;</code></td><td>Con <code>i18n</code>, los idiomas de la app. El primero es el idioma en el que está escrito el código. Si la app pasa de un idioma a dos o más, cada página gana el prefijo de su idioma, y los tests que visitan una página sin él pasan a visitarla en el primero: <code>visit('/')</code> queda <code>visit('/es/')</code>. Además quita el <code>lang</code> del <code>&lt;html&gt;</code> de los layouts de la app: Fudic escribe el idioma de cada página.</td></tr>
+    <tr><td><code>--site &lt;url&gt;</code></td><td>Con <code>i18n</code>, el origen público de la app, <code>"site"</code> en <code>fudic.json</code>. El build lo necesita para los enlaces a cada idioma. Sin ella, si la app no tiene <code>site</code>, escribe <code>https://example.com</code> y avisa de que lo cambies antes de desplegar.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
   </tbody>
 </table>
@@ -79,19 +80,25 @@ fudic add i18n --locales es,en</code></pre>
 dry run — nothing written
   modify  package.json
   modify  fudic.json
+  modify  src/layouts/_layout.fud
   modify  src/routes/index.test.ts
   run     pnpm install (in .)
 --- package.json
 +++ package.json
-@@@@ line 13 @@@@
+@@@@ line 17 @@@@
 +    "@@fudic/i18n": "0.0.1",
 --- fudic.json
 +++ fudic.json
-…
-+  "locales": [
-+    "es",
-+    "en"
-+  ]
+@@@@ line 7 @@@@
+-  "baseline": "widely"
++  "baseline": "widely",
++  "locales": ["es", "en"],
++  "site": "https://example.com"
+--- src/layouts/_layout.fud
++++ src/layouts/_layout.fud
+@@@@ line 2 @@@@
+-&lt;html lang="en"&gt;
++&lt;html&gt;
 --- src/routes/index.test.ts
 +++ src/routes/index.test.ts
 @@@@ line 5 @@@@

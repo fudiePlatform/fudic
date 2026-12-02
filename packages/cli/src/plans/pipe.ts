@@ -12,7 +12,7 @@ import { FUD0457 } from '@fudic/diagnostics';
 import { joinPosix } from '../paths.js';
 import { targetChange } from '../project.js';
 import { renderTemplate } from '../templates.js';
-import { addedLine, dependOnModule, installFor, projectName } from '../workspace/modules.js';
+import { addedLine, dependOnModule, fudicVersionOf, installFor, projectName } from '../workspace/modules.js';
 import { packageName } from '../workspace/link.js';
 import { resolveTarget } from '../workspace/target.js';
 import { nodeReadIo, type ReadIo } from '../io.js';
@@ -81,7 +81,7 @@ export function planPipe(name: string, opts: PipeOptions, io: ReadIo = nodeReadI
       ...files.map((piece) => `  ${piece.file.padEnd(width)}${piece.what}`),
       '',
       `Use it in a view:  @code { import ${symbol} from '…/pipes/${name}'; }  then  @(value | ${symbol})`,
-      ...(dependency === undefined ? [] : ['', addedLine('@fudic/core', projectName(target))]),
+      ...(dependency === undefined ? [] : ['', addedLine('@fudic/core', projectName(target), fudicVersionOf(target, io))]),
     ],
   });
 }

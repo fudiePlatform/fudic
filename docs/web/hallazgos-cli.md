@@ -343,6 +343,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Cómo se resolvió.** Se cambió a mano por `workspace:*`, en su sitio por orden alfabético.
 - **Qué debería hacer.** Escribir la dependencia como las demás `@fudic/*` del proyecto
   (`workspace:*` dentro de un workspace) y en orden.
+- **Resuelto el 2026-12-02.** Un módulo de Fudic se añade con la versión que el proyecto da a sus otros `@fudic/*` (`workspace:*` dentro de un workspace) y en su sitio por orden alfabético.
 
 ## 20. `fudic new` solo configura el MCP para Claude Code, y `AGENTS.md` habla del túnel
 
@@ -436,6 +437,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   un `pnpm install` que sobra, y dice que lo instala él; `server-functions` ya no lo pide.
   **Qué debería hacer:** escribir la línea `run     pnpm install (in .)` que enseña la
   Documentación.
+- **Resuelto el 2026-12-02.** Cuando un comando instala, su salida termina con `run     pnpm install (in .)`, como enseña la Documentación.
 
 ## 25. `fudic g style` deja la hoja en la raíz del proyecto
 
@@ -467,6 +469,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   proyecto con «Cannot find package '@fudic/http/contract' imported from fudic-root.server.js». El
   tutorial pide `pnpm add @fudic/http@0.0.1` justo después, como `first-form`.
 - **Decidido el 2026-12-01.** `g form` y `add forms` añaden también `@fudic/http`. Que `@fudic/forms` la declare no vale: `@fudic/http` ya depende de `@fudic/forms` y sería un ciclo.
+- **Resuelto el 2026-12-02.** `g form` y `add forms` añaden `@fudic/forms` y `@fudic/http` en una sola edición del `package.json`, y lo dicen.
 
 ## 27. `fudic preview` no puede enseñar las early hints, y se cuelga si la app sirve HTTPS
 
@@ -505,6 +508,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   después.
 - **Qué debería hacer.** Que `fudic add i18n` quite el `lang` del layout de la app (o avise de que
   lo hay), igual que añade los idiomas a `fudic.json`.
+- **Resuelto el 2026-12-02.** `add i18n --locales` quita el `lang` del `<html>` de los layouts de la app y lo dice; el build escribe el idioma de cada página.
 
 ## 30. `fudic add i18n` no escribe `site`, y el build falla después
 
@@ -520,7 +524,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **De paso.** `fudic add i18n` reescribe todo `fudic.json` con su propio formato: los objetos que
   `fudic new` deja en una línea (`"globalStyles": { "base": … }`, `"guide"`) pasan a ocupar cuatro.
 - **La pila de `FUD1027`, 2026-12-02.** Es la de `vite build` (ver el «de paso» del 95 en `hallazgos-fudic.md`): el plugin no la puede quitar. Pasa al CLI-11, con un `fudic build` que diga el error sin pila. Queda aquí la parte de la CLI.
-
+- **Resuelto el 2026-12-02.** `add i18n` acepta `--site <url>`; sin ella, si la app no tiene `site`, escribe `https://example.com` y avisa de cambiarlo. `fudic.json` conserva en una línea lo que estaba en una línea, y las listas nuevas van en una. La pila de `FUD1027` sigue en el CLI-11.
 
 ## 31. `fudic preview` anuncia un puerto que otro proceso ya tiene en IPv6
 

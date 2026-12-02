@@ -158,7 +158,7 @@ interface Tokens {
 function tokenize(argv: readonly string[]): Tokens {
   const positionals: string[] = [];
   const flags = new Map<string, string[]>();
-  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on']);
+  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site']);
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i] ?? '';
@@ -340,7 +340,7 @@ function parseServe(serve: ServeKind, tokens: Tokens, rest: readonly string[], b
 
 /** `fudic add <module>` (BUG-50 §4.6): `--project`, and `--locales` with `i18n`. */
 function parseAdd(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
-  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'locales'], 'add');
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'locales', 'site'], 'add');
   if (unknown !== null) return unknown;
   const [module] = rest;
   if (module === undefined) {
@@ -350,7 +350,11 @@ function parseAdd(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
   if (locales !== null && module !== 'i18n') {
     return fail({ problem: 'unknown-flag', name: 'locales' }, 'add', 'the locales are those of fudic add i18n --locales es,en');
   }
-  return { kind: 'add', module, opts: { ...base, ...target(tokens), locales: locales ?? [] }, flags };
+  const site = tokens.flags.get('site')?.at(-1);
+  if (site !== undefined && module !== 'i18n') {
+    return fail({ problem: 'unknown-flag', name: 'site' }, 'add', 'the site is that of fudic add i18n --site https://example.com');
+  }
+  return { kind: 'add', module, opts: { ...base, ...target(tokens), locales: locales ?? [], ...(site === undefined ? {} : { site }) }, flags };
 }
 
 /** `fudic test` and `fudic spec` (BUG-50 §3.1): no argument; `--project`. */

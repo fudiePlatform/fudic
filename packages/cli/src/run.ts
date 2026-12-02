@@ -171,7 +171,12 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
   if (!flags.json && plan.report !== undefined && applied.failed === undefined) {
     if (plan.report.length > 0) human(`${plan.report.join('\n')}\n`);
   }
-  else if (!flags.json) human(`${[...applied.changes.map((change) => (change.kind === 'create' ? `  create  ${change.path}` : `  modify  ${change.path}`)), ...removed].join('\n')}\n`);
+  else if (!flags.json) {
+    // What ran too, as `--dry-run` lists it: an install is not silent (CLI-24). A failed one is
+    // said below, as an error.
+    const ran = (applied.failed === undefined ? plan.commands : []).map((c) => `  run     ${[c.command, ...c.args].join(' ')} (in ${c.dir})`);
+    human(`${[...applied.changes.map((change) => (change.kind === 'create' ? `  create  ${change.path}` : `  modify  ${change.path}`)), ...removed, ...ran].join('\n')}\n`);
+  }
 
   // Reported AFTER the changes, because those really did happen: the files are written
   // before the first command runs, and a failure here does not unwrite them. Exit 1, the

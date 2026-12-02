@@ -57,9 +57,50 @@ export function withoutDependency(before: string, pkg: string): string | undefin
   return `${before.slice(0, start)}${edited}${before.slice(end)}`;
 }
 
-/** `dependOn` a module of fudic, at the version this CLI pins. */
+/**
+ * `dependOn` a module of fudic, at the version the project already takes fudic from — the
+ * `workspace:*` of a workspace that holds fudic itself, say (CLI-19) — or the one this CLI pins.
+ */
 export function dependOnModule(target: Target, pkg: string, io: ReadIo): FileChange | undefined {
-  return dependOn(target, pkg, FUDIC_VERSION, io);
+  return dependOnModules(target, [pkg], io).change;
+}
+
+/**
+ * The one edit of the project's `package.json` that adds every module of `pkgs` it lacks, and
+ * which ones those were: two edits of the same file in one plan would leave only the last.
+ */
+export function dependOnModules(target: Target, pkgs: readonly string[], io: ReadIo): { readonly change?: FileChange; readonly added: readonly string[] } {
+  const path = joinPosix(target.path, 'package.json');
+  const shown = joinPosix(target.dir, 'package.json');
+  const version = fudicVersionOf(target, io);
+  let change: Extract<FileChange, { kind: 'modify' }> | undefined;
+  const added: string[] = [];
+  for (const pkg of pkgs) {
+    const next = declareDependency(path, shown, pkg, version, io, change?.contents);
+    if (next === undefined) continue;
+    change = change === undefined ? next : { ...next, before: change.before };
+    added.push(pkg);
+  }
+  return change === undefined ? { added } : { change, added };
+}
+
+/** The version the project's `package.json` gives its other `@fudic/*` dependencies. */
+export function fudicVersionOf(target: Target, io: ReadIo): string {
+  const path = joinPosix(target.path, 'package.json');
+  if (!io.exists(path)) return FUDIC_VERSION;
+  let manifest: Record<string, unknown>;
+  try {
+    manifest = JSON.parse(io.read(path)) as Record<string, unknown>;
+  } catch {
+    return FUDIC_VERSION; // one being written says nothing yet
+  }
+  for (const field of ['dependencies', 'devDependencies'] as const) {
+    const block = manifest[field];
+    if (block === null || typeof block !== 'object') continue;
+    const found = Object.entries(block as Record<string, unknown>).find(([name, version]) => name.startsWith('@fudic/') && typeof version === 'string');
+    if (found !== undefined) return found[1] as string;
+  }
+  return FUDIC_VERSION;
 }
 
 /** The install after it: the workspace's, from its root, or the project's own. */
@@ -69,6 +110,6 @@ export function installFor(target: Target, cwd: string, io: ReadIo): PlanCommand
 }
 
 /** The line a generator adds when it had to add the module it needs (BUG-50 §6.11, §6.12). */
-export function addedLine(pkg: string, project: string): string {
-  return `  Added ${pkg} ${FUDIC_VERSION} to ${project} (it was not there)`;
+export function addedLine(pkg: string, project: string, version: string = FUDIC_VERSION): string {
+  return `  Added ${pkg} ${version} to ${project} (it was not there)`;
 }

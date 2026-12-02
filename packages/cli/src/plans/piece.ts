@@ -13,7 +13,7 @@ import { FUD0457 } from '@fudic/diagnostics';
 import { joinPosix } from '../paths.js';
 import { targetChange } from '../project.js';
 import { renderTemplate } from '../templates.js';
-import { addedLine, dependOnModule, installFor, projectName } from '../workspace/modules.js';
+import { addedLine, dependOnModules, fudicVersionOf, installFor, projectName } from '../workspace/modules.js';
 import { resolveTarget } from '../workspace/target.js';
 import { nodeReadIo, type ReadIo } from '../io.js';
 import { EMPTY_PLAN, type CliError, type FileChange, type FormOptions, type Plan, type ServiceOptions } from '../types.js';
@@ -39,7 +39,8 @@ interface PieceSpec {
   /** What the report says the module is. */
   readonly what: string;
   readonly test: string | null;
-  readonly pkg: string;
+  /** The fudic modules it is written against. */
+  readonly pkgs: readonly string[];
 }
 
 export function planService(name: string, opts: ServiceOptions, io: ReadIo = nodeReadIo()): Promise<Plan> {
@@ -57,7 +58,7 @@ export function planService(name: string, opts: ServiceOptions, io: ReadIo = nod
         ? `class ${symbol}, provided by a component: provide(${symbol}) for its subtree`
         : `class ${symbol}, registered in the root: inject(${symbol}) anywhere`,
       test: opts.test ? renderTemplate(opts.provided ? 'service/test-provided.ts.tmpl' : 'service/test.ts.tmpl', { class: symbol, name }) : null,
-      pkg: '@fudic/di',
+      pkgs: ['@fudic/di'],
     },
     io,
   );
@@ -76,7 +77,8 @@ export function planForm(name: string, opts: FormOptions, io: ReadIo = nodeReadI
       contents: renderTemplate('form/form.fudapi.tmpl', { form: symbol }),
       what: `its fields, their rules and their texts: import it from fudic:forms/${name}`,
       test: opts.test ? renderTemplate('form/test.ts.tmpl', { form: symbol, name }) : null,
-      pkg: '@fudic/forms',
+      // What fudic generates of a form calls its server through @fudic/http (CLI-26).
+      pkgs: ['@fudic/forms', '@fudic/http'],
     },
     io,
   );
@@ -101,7 +103,7 @@ function planPiece(name: string, opts: ServiceOptions | FormOptions, spec: Piece
   }
 
   // The module it is written against, when the project does not have it yet (§4.6).
-  const dependency = dependOnModule(target, spec.pkg, io);
+  const { change: dependency, added } = dependOnModules(target, spec.pkgs, io);
   if (dependency !== undefined) changes.push(dependency);
 
   const width = Math.max(...files.map((piece) => piece.file.length)) + 4;
@@ -114,7 +116,7 @@ function planPiece(name: string, opts: ServiceOptions | FormOptions, spec: Piece
       '',
       `Created ${spec.kind} ${spec.symbol} in ${joinPosix(target.dir, spec.dir)}/`,
       ...files.map((piece) => `  ${piece.file.padEnd(width)}${piece.what}`),
-      ...(dependency === undefined ? [] : ['', addedLine(spec.pkg, projectName(target))]),
+      ...(added.length === 0 ? [] : ['', ...added.map((pkg) => addedLine(pkg, projectName(target), fudicVersionOf(target, io)))]),
     ],
   });
 }

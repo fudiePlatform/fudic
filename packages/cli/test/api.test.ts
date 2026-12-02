@@ -144,6 +144,8 @@ describe('criterion 1: g api on a component (the plan)', () => {
     // The server root a `.fudapi` gives the app imports `@fudic/http`: the app now depends on it.
     const pkg = JSON.parse(fs.at('package.json')) as { dependencies: Record<string, string> };
     expect(Object.keys(pkg.dependencies)).toContain('@fudic/http');
+    // And installs it, saying so (CLI-24).
+    expect(out).toContain('  run     pnpm install (in .)');
   });
 
   it('does not add @fudic/http to an app that already depends on it', async () => {

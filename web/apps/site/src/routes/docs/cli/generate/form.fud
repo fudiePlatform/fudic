@@ -33,7 +33,7 @@
 
 <h1><code>fudic generate form</code></h1>
 
-<p>Crea un formulario en <code>src/forms</code>, con un campo <code>name</code> obligatorio, y su test unitario. Añade <code>@@fudic/forms</code> al proyecto si no lo tiene.</p>
+<p>Crea un formulario en <code>src/forms</code>, con un campo <code>name</code> obligatorio, y su test unitario. Añade al proyecto <code>@@fudic/forms</code> y <code>@@fudic/http</code>, con la que el formulario llama a su servidor, si no los tiene, y los instala.</p>
 
 <ui-code>
 <pre><code>fudic generate form &lt;name&gt;</code></pre>

@@ -340,8 +340,8 @@ describe('generated files carry no design comments (§4.8, §6.14)', () => {
       'shop/apps/web/src/server/routes/news/[id].ts',
       'shop/libs/brand/src/fonts.css',
       'shop/libs/brand/README.md',
-      'shop/libs/ui/ui.css',
-      'shop/apps/web/theme.css',
+      'shop/libs/ui/src/styles/ui.css',
+      'shop/apps/web/src/styles/theme.css',
       'mono/libs/kit/package.json',
     ]) {
       expect(paths, path).toContain(path);

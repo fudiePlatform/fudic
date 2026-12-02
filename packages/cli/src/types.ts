@@ -305,6 +305,8 @@ export interface GuideEjectOptions extends TargetedOptions {
 export interface AddOptions extends TargetedOptions {
   /** `--locales es,en`, with `add i18n`: written as `"locales"` in `fudic.json`. */
   readonly locales: readonly string[];
+  /** `--site <url>`, with `add i18n`: the app's public origin, `"site"` in `fudic.json`. */
+  readonly site?: string;
 }
 
 /** `fudic g service <name>` (BUG-50 §4.7). */

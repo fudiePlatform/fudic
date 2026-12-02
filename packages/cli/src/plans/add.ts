@@ -7,17 +7,16 @@
  * Adding what is already there changes nothing, and says so.
  */
 
-import { HTTP_FILE } from '@fudic/conventions';
+import { HTTP_FILE, LAYOUTS_DIR } from '@fudic/conventions';
 import { FUD0455 } from '@fudic/diagnostics';
 import { joinPosix } from '../paths.js';
 import { parseFud } from '../parse.js';
 import { targetChange } from '../project.js';
 import { renderTemplate } from '../templates.js';
-import { FUDIC_VERSION } from '../project.js';
 import { configChange, readConfigObject } from '../workspace/config-edit.js';
 import { findProjects, workspaceRoot, type Project } from '../workspace/discover.js';
 import { librarySpecifier } from '../workspace/link.js';
-import { MODULES, dependOn, dependOnModule, installFor, projectName, withoutDependency } from '../workspace/modules.js';
+import { MODULES, dependOn, dependOnModules, fudicVersionOf, installFor, projectName, withoutDependency } from '../workspace/modules.js';
 import { GUIDE_PACKAGE } from './guide-files.js';
 import { resolveTarget, type Target } from '../workspace/target.js';
 import { nodeReadIo, walkFiles, walkFud, type ReadIo } from '../io.js';
@@ -36,7 +35,9 @@ function addModule(module: string, pkg: string, target: Target, opts: AddOptions
   const changes: FileChange[] = [];
   const lines: string[] = [];
 
-  const dependency = dependOnModule(target, pkg, io);
+  // A form calls its server through @fudic/http: `add forms` brings both (CLI-26). @fudic/forms
+  // cannot depend on it, because @fudic/http already depends on @fudic/forms.
+  const { change: dependency, added } = dependOnModules(target, module === 'forms' ? [pkg, MODULES['http']!] : [pkg], io);
   if (dependency !== undefined) changes.push(dependency);
 
   // A `src/http.fudapi` that is already there — written by an earlier `add http`, or by hand — is
@@ -48,8 +49,17 @@ function addModule(module: string, pkg: string, target: Target, opts: AddOptions
   }
   if (module === 'i18n' && opts.locales.length > 0) {
     const config = readConfigObject(target, io);
-    changes.push(configChange(target, { ...config, locales: opts.locales }, io));
+    // The build writes the alternate links of each page with it, and stops without it (FUD1027):
+    // written now, so the app builds from the start (CLI-30).
+    const site = opts.site ?? (typeof config['site'] === 'string' ? undefined : EXAMPLE_SITE);
+    changes.push(configChange(target, { ...config, locales: opts.locales, ...(site === undefined ? {} : { site }) }, io));
     lines.push(`  locales ${opts.locales.join(', ')} in fudic.json: fudic translate writes their catalogs`);
+    if (site !== undefined) lines.push(`  site ${site} in fudic.json${opts.site === undefined ? ': change it to your domain before you deploy' : ''}`);
+    // The page's locale is the `lang` of its <html>; one the layout writes would win (CLI-29).
+    for (const layout of langLayouts(target, opts.cwd, io)) {
+      changes.push(layout.change);
+      lines.push(`  ${layout.file}: no lang on <html>, fudic writes the locale of each page`);
+    }
     // From one language to two: every page gains its prefix, and a test that visits it without
     // one would only be told it redirects (finding 88).
     const before = Array.isArray(config['locales']) ? config['locales'].length : 0;
@@ -67,11 +77,29 @@ function addModule(module: string, pkg: string, target: Target, opts: AddOptions
     commands: dependency === undefined ? [] : [installFor(target, opts.cwd, io)],
     report: [
       '',
-      dependency === undefined ? `Updated ${name}` : `Added ${pkg} ${FUDIC_VERSION} to ${name}`,
+      ...(added.length === 0 ? [`Updated ${name}`] : added.map((one) => `Added ${one} ${fudicVersionOf(target, io)} to ${name}`)),
       ...(dependency === undefined ? [] : ['  Installed dependencies (pnpm)']),
       ...lines,
     ],
   };
+}
+
+/** The origin `add i18n` writes when it is given none. */
+const EXAMPLE_SITE = 'https://example.com';
+
+/** A `lang` on the `<html>` of a layout. */
+const HTML_LANG = /(<html\b[^>]*?)\s+lang\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/u;
+
+/** The layouts of `target` whose `<html>` has a `lang`, each without it. */
+function langLayouts(target: Target, cwd: string, io: ReadIo): readonly { readonly file: string; readonly change: FileChange }[] {
+  const found: { file: string; change: FileChange }[] = [];
+  for (const file of walkFiles(joinPosix(target.path, LAYOUTS_DIR), io, '.fud')) {
+    const path = joinPosix(target.dir, LAYOUTS_DIR, file);
+    const text = io.read(joinPosix(target.path, LAYOUTS_DIR, file));
+    if (!HTML_LANG.test(text)) continue;
+    found.push({ file: joinPosix(LAYOUTS_DIR, file), change: targetChange(cwd, path, text.replace(HTML_LANG, '$1'), true, io).change as FileChange });
+  }
+  return found;
 }
 
 /** `visit('/about')` with its path written as a literal: what a generated test asks for. */

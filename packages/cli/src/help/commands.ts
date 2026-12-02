@@ -369,6 +369,7 @@ i18n (translations), or the name of a library of the workspace`,
     options: [
       IN_PROJECT,
       ['--locales <a,b>', 'with i18n: the languages of the app, the first one that of the code'],
+      ['--site <url>', 'with i18n: the public origin of the app (default: https://example.com)'],
       DRY_RUN,
     ],
     examples: ['fudic add ui --project web', 'fudic add i18n --locales es,en'],

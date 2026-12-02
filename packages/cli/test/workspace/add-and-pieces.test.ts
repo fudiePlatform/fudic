@@ -49,14 +49,17 @@ const json = (fs: MemoryFs, path: string): Record<string, unknown> => JSON.parse
 const deps = (fs: MemoryFs, path: string): Record<string, string> => (json(fs, path)['dependencies'] ?? {}) as Record<string, string>;
 
 describe('fudic add <module> (§6.10)', () => {
-  it('fudic add forms --project admin — exactly, the dependency and the install', async () => {
+  it('fudic add forms --project admin — exactly, the dependency, @fudic/http with it, and the install', async () => {
     const fs = await shop();
     const { out, commands } = await ok(fs, 'add', 'forms', '--project', 'admin', '--cwd', SHOP);
     expect(out).toBe(`
 Added @fudic/forms 0.0.1 to admin
+Added @fudic/http 0.0.1 to admin
   Installed dependencies (pnpm)
 `);
     expect(deps(fs, 'shop/apps/admin/package.json')['@fudic/forms']).toBe(FUDIC_VERSION);
+    // What fudic generates of a form imports @fudic/http/contract (CLI-26).
+    expect(deps(fs, 'shop/apps/admin/package.json')['@fudic/http']).toBe(FUDIC_VERSION);
     expect(commands).toEqual(['pnpm install @ /w/shop']);
   });
 
@@ -119,17 +122,60 @@ chain
 Added @fudic/i18n 0.0.1 to web
   Installed dependencies (pnpm)
   locales es, en in fudic.json: fudic translate writes their catalogs
+  site https://example.com in fudic.json: change it to your domain before you deploy
+  src/layouts/_layout.fud: no lang on <html>, fudic writes the locale of each page
   src/routes/index.test.ts: its visits go to /es/, the first locale
 `);
     // From one language to two, the page the test visits gained its prefix (finding 88).
     expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("visit('/es/')");
     expect(fs.at('shop/apps/web/src/routes/other.test.ts')).toBe(other);
-    expect(json(fs, 'shop/apps/web/fudic.json')).toEqual({ id: 'web', kind: 'app', prefix: 'web', server: 'src/server', browser: 'src/browser', baseline: 'widely', locales: ['es', 'en'] });
+    expect(json(fs, 'shop/apps/web/fudic.json')).toEqual({ id: 'web', kind: 'app', prefix: 'web', server: 'src/server', browser: 'src/browser', baseline: 'widely', locales: ['es', 'en'], site: 'https://example.com' });
+    // The page's locale is the `lang` of its <html>: the layout no longer says "en" (CLI-29).
+    expect(fs.at('shop/apps/web/src/layouts/_layout.fud')).toContain('<html>\n');
+    // On one line, as fudic new writes a list (CLI-30).
+    expect(fs.at('shop/apps/web/fudic.json')).toContain('"locales": ["es", "en"],');
 
     const second = await ok(fs, 'add', 'i18n', '--locales', 'fr', '--project', 'web', '--cwd', SHOP);
     expect(second.out).toBe('\nUpdated web\n  locales fr in fudic.json: fudic translate writes their catalogs\n');
     expect(second.commands).toEqual([]);
     expect(json(fs, 'shop/apps/web/fudic.json')['locales']).toEqual(['fr']);
+  });
+
+  it('add i18n keeps a site it has, takes --site, and leaves on one line what was on one line (CLI-30)', async () => {
+    const fs = await shop();
+    const config = `${SHOP}/apps/web/fudic.json`;
+    fs.write(config, '{\n  "id": "web",\n  "kind": "app",\n  "globalStyles": { "base": "src/base.css" },\n  "site": "https://shop.test"\n}\n');
+    const kept = await ok(fs, 'add', 'i18n', '--locales', 'es,en', '--project', 'web', '--cwd', SHOP);
+    expect(kept.out).not.toContain('site ');
+    expect(fs.at('shop/apps/web/fudic.json')).toBe('{\n  "id": "web",\n  "kind": "app",\n  "globalStyles": { "base": "src/base.css" },\n  "site": "https://shop.test",\n  "locales": ["es", "en"]\n}\n');
+
+    // The layout has no lang any more: a second time leaves it alone.
+    expect(kept.out).toContain('src/layouts/_layout.fud: no lang');
+    fs.write(config, '{\n  "id": "web",\n  "kind": "app",\n  "styles": {}\n}\n');
+    const given = await ok(fs, 'add', 'i18n', '--locales', 'es', '--site', 'https://tienda.test', '--project', 'web', '--cwd', SHOP);
+    expect(given.out).toContain('  site https://tienda.test in fudic.json\n');
+    expect(given.out).not.toContain('_layout.fud');
+    expect(fs.at('shop/apps/web/fudic.json')).toBe('{\n  "id": "web",\n  "kind": "app",\n  "styles": {},\n  "locales": ["es"],\n  "site": "https://tienda.test"\n}\n');
+    expect(parseArgs(['add', 'forms', '--site', 'https://x.test'])).toMatchObject({ kind: 'error' });
+  });
+
+  it('a module of fudic takes the version the project gives fudic, in order by name (CLI-19)', async () => {
+    const fs = await shop();
+    const manifest = `${SHOP}/apps/web/package.json`;
+    fs.write(manifest, '{\n  "name": "web",\n  "dependencies": {\n    "@fudic/core": "workspace:*",\n    "@fudic/ssr": "workspace:*",\n    "zod": "1.0.0"\n  }\n}\n');
+    await ok(fs, 'add', 'http', '--project', 'web', '--cwd', SHOP);
+    expect(fs.at('shop/apps/web/package.json')).toBe('{\n  "name": "web",\n  "dependencies": {\n    "@fudic/core": "workspace:*",\n    "@fudic/http": "workspace:*",\n    "@fudic/ssr": "workspace:*",\n    "zod": "1.0.0"\n  }\n}\n');
+    // After the last one, and in a block that has none yet.
+    fs.write(manifest, '{\n  "name": "web",\n  "dependencies": {\n    "@fudic/core": "0.0.1"\n  }\n}\n');
+    await ok(fs, 'add', 'i18n', '--project', 'web', '--cwd', SHOP);
+    expect(fs.at('shop/apps/web/package.json')).toContain('"@fudic/core": "0.0.1",\n    "@fudic/i18n": "0.0.1"\n  }');
+    fs.write(manifest, '{\n  "name": "web",\n  "dependencies": {}\n}\n');
+    await ok(fs, 'add', 'di', '--project', 'web', '--cwd', SHOP);
+    expect(fs.at('shop/apps/web/package.json')).toContain(`"dependencies": {\n    "@fudic/di": "${FUDIC_VERSION}"\n  }`);
+    // A package.json that does not read takes the version this CLI pins.
+    fs.write(manifest, '{ "name": ');
+    const broken = await cli(fs, 'add', 'di', '--project', 'web', '--cwd', SHOP);
+    expect(broken.out + broken.err).not.toContain('workspace:*');
   });
 
   it('installs in the app itself outside a workspace', async () => {
@@ -215,7 +261,7 @@ describe('parsing fudic add', () => {
       hints: ['the locales are those of fudic add i18n --locales es,en'],
     });
     expect(parseArgs(['add', 'i18n', '--locales', 'es,en'])).toMatchObject({ kind: 'add', module: 'i18n', opts: { locales: ['es', 'en'] } });
-    expect(parseArgs(['add', 'ui', '--zz'])).toMatchObject({ kind: 'error', hints: ['it takes: --project, --locales, --dry-run, --force'] });
+    expect(parseArgs(['add', 'ui', '--zz'])).toMatchObject({ kind: 'error', hints: ['it takes: --project, --locales, --site, --dry-run, --force'] });
   });
 });
 
@@ -309,6 +355,7 @@ Created form personForm in apps/web/src/forms/
   person.test.ts    unit test
 
   Added @fudic/forms 0.0.1 to web (it was not there)
+  Added @fudic/http 0.0.1 to web (it was not there)
 `);
     expect(fs.at('shop/apps/web/src/forms/person.fudapi')).toBe(`# Every field says its type, its rules and their texts; both ends take it from here.
 form personForm
