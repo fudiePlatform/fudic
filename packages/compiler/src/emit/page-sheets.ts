@@ -210,8 +210,12 @@ function dirSegments(file: string): string[] {
  * The route reads its layout's sheets through its OWN linker, which resolves against the
  * route's directory — and the author wrote them against the layout's. Plain segment arithmetic
  * over the two absolute paths the graph already holds: the compiler has no `node:path`.
+ *
+ * A file named by its package (`@acme/brand/fonts.css`, written `@@acme/…`) is the same
+ * specifier from anywhere: it resolves through the package's `exports`, not through a folder.
  */
 export function rebaseSpec(spec: string, from: string, to: string): string {
+  if (spec.startsWith('@')) return spec;
   const q = spec.indexOf('?');
   const path = q === -1 ? spec : spec.slice(0, q);
   const query = q === -1 ? '' : spec.slice(q);
