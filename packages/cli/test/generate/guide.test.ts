@@ -431,6 +431,80 @@ describe('in a workspace (criterion 14)', () => {
   });
 });
 
+describe('the edges of list and eject', () => {
+  it('a pieces folder that is not there yet still lists the guide, and eject creates it', async () => {
+    const fs = await app();
+    fs.write(`${TIENDA}/fudic.json`, JSON.stringify({ ...json(fs, 'tienda/fudic.json'), guide: { pieces: 'src/guide' } }));
+    const list = JSON.parse((await ok(fs, 'guide', 'list', '--json', '--cwd', TIENDA)).out) as { name: string }[];
+    expect(list.map((e) => e.name)).toContain('input');
+    await ok(fs, 'guide', 'eject', 'input', '--cwd', TIENDA);
+    expect(fs.paths()).toContain('tienda/src/guide/input.css');
+  });
+
+  it('an @import of guide.css that names no file of the guide is no entry', async () => {
+    const fs = await app();
+    fs.write(`${INSTALLED}/guide.css`, `@import "./missing.css";\n${fs.read(`${INSTALLED}/guide.css`)}`);
+    const list = JSON.parse((await ok(fs, 'guide', 'list', '--json', '--cwd', TIENDA)).out) as { name: string }[];
+    expect(list.map((e) => e.name)).not.toContain('missing');
+  });
+
+  it('a url() to a file that is not there travels with nothing', async () => {
+    const fs = await app();
+    fs.write(`${INSTALLED}/select.css`, ':where(select) { background: url(./icons/gone.svg?v=1); }');
+    await ok(fs, 'guide', 'eject', 'select', '--cwd', TIENDA);
+    expect(under(fs, 'tienda/src/guide/')).toEqual(['select.css']);
+  });
+
+  it('a library with no name is listed by its folder', async () => {
+    const fs = await workspace();
+    await ok(fs, 'guide', 'eject', 'button', '--cwd', SHOP);
+    fs.write(`${SHOP}/libs/brand/package.json`, JSON.stringify({ version: '0.0.0', dependencies: { '@fudic/guide': FUDIC_VERSION } }));
+    const list = JSON.parse((await ok(fs, 'guide', 'list', '--json', '--project', 'web', '--cwd', SHOP)).out) as { name: string; from: string }[];
+    expect(list.find((e) => e.name === 'button')!.from).toBe(`${SHOP}/libs/brand`);
+  });
+
+  it('eject in a project whose chain holds no guide: FUD1593, the guide has nothing', async () => {
+    const fs = new Disk();
+    fs.write(`${ROOT}/solo/fudic.json`, JSON.stringify({ id: 'solo', kind: 'app' }));
+    fs.write(`${ROOT}/solo/package.json`, JSON.stringify({ name: 'solo' }));
+    const ran = await cli(fs, ['guide', 'eject', 'input', '--cwd', `${ROOT}/solo`]);
+    expect(ran.code).toBe(1);
+    expect(`${ran.out}${ran.err}`).toContain('FUD1593');
+  });
+
+  it('a layout made later in an app links its src/brand, and none once the brand is gone', async () => {
+    const fs = await app();
+    await ok(fs, 'g', 'layout', 'other', '--cwd', TIENDA);
+    expect(fs.at('tienda/src/layouts/other.fud')).toContain('<link rel="icon" href="../brand/favicon.svg">');
+    fs.remove(`${TIENDA}/src/brand/favicon.svg`);
+    await ok(fs, 'g', 'layout', 'bare', '--cwd', TIENDA);
+    const bare = fs.at('tienda/src/layouts/bare.fud');
+    expect(bare).not.toContain('brand');
+    expect(bare).toContain('fudic:css?inline');
+  });
+
+  it('a layout made later links no brand when the brand library has no name or no package.json', async () => {
+    const fs = await workspace();
+    fs.write(`${SHOP}/libs/brand/package.json`, JSON.stringify({ version: '0.0.0' }));
+    await ok(fs, 'g', 'layout', 'plain', '--project', 'web', '--cwd', SHOP);
+    const plain = fs.at('shop/apps/web/src/layouts/plain.fud');
+    expect(plain).not.toContain('@@');
+    expect(plain).toContain('fudic:css?inline');
+    fs.write(`${SHOP}/libs/brand/package.json`, JSON.stringify({ name: '', version: '0.0.0' }));
+    await ok(fs, 'g', 'layout', 'empty', '--project', 'web', '--cwd', SHOP);
+    fs.write(`${SHOP}/libs/brand/package.json`, JSON.stringify({ name: 7 }));
+    await ok(fs, 'g', 'layout', 'blank', '--project', 'web', '--cwd', SHOP);
+    expect(fs.at('shop/apps/web/src/layouts/blank.fud')).not.toContain('@@');
+    fs.remove(`${SHOP}/libs/brand/package.json`);
+    await ok(fs, 'g', 'layout', 'bare', '--project', 'web', '--cwd', SHOP);
+    expect(fs.at('shop/apps/web/src/layouts/bare.fud')).not.toContain('@@');
+    // A workspace made before SDD-89: no library declares guide.pieces.
+    fs.write(`${SHOP}/libs/brand/fudic.json`, JSON.stringify({ kind: 'lib' }));
+    await ok(fs, 'g', 'layout', 'older', '--project', 'web', '--cwd', SHOP);
+    expect(fs.at('shop/apps/web/src/layouts/older.fud')).not.toContain('@@');
+  });
+});
+
 describe('fudic guide: its arguments', () => {
   it('list takes no name and eject takes --project and --all; anything else is FUD0448', () => {
     expect(parseArgs(['guide', 'list'])).toMatchObject({ kind: 'guide-list' });
