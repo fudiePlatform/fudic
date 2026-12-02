@@ -206,9 +206,9 @@ arregla la implementación. La tarea queda `[x]` cuando su código está commite
   - *Para el cierre (2026-12-02).* Cobertura medida por la sesión de tests: diagnostics, config y
     resolve 100×4; compiler 99,60/99,04/99,64/99,82 (suelo 99,61/99,03/99,63/99,82: statements a
     0,01 por ramas defensivas de `rejectMisplacedCss` en `document/structure.ts`); vite
-    99,40/96,98/99,55/99,62 (sobre su suelo); language-server 99,94/99,85/100/100, bajo su 100 por
-    ramas inalcanzables de `services/guide-actions.ts` (`configText ?? {}`, `packageOf` sin
-    `package.json`, `place` indefinido en página y componente): quitarlas o comentarlas; cli
+    99,40/96,98/99,55/99,62 (sobre su suelo); language-server 100×4 (6313a1c1: las ramas
+    inalcanzables de `services/guide-actions.ts`, fuera o comentadas; las de un `<head>` sin
+    cerrar, con test); cli
     98,4/96,3 (umbral 80/75), con `brand.ts` al 100 salvo una rama de la línea 135. Fallos ajenos a
     SDD-89 en `pnpm test`: pares de fixes sin crear o rotos (FUD0058, 0096, 0097, 0161, 0295,
     0991, 1154, 1155, 1156, 1445).
