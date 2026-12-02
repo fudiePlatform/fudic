@@ -38,6 +38,7 @@ import {
   inlineRuntimeMarker,
   adoptedStylesOf,
   guideAdoptionDiagnostics,
+  ownStyleCss,
   headingDiagnostics,
   shadowSurface,
   type Diagnostic,
@@ -229,6 +230,8 @@ function adoptDiagnostics(graph: DocumentGraph, styles: ProjectStyles): readonly
       styles.piecesFor(own.path),
       shadowSurface(graph, own.tag),
       graph.entryMap,
+      // What it paints itself does not lack a piece (SDD-89 §3.9).
+      ownStyleCss(own.doc.head, graph.entrySource),
     ),
     // `FUD1445`: a heading in its shadow root, which the page's outline does not count.
     ...headingDiagnostics(own.doc.template, graph.entryMap),

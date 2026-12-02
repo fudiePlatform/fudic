@@ -6,7 +6,7 @@
 > documentación y el tutorial `style-guide`
 > **Rama:** `sdd-89-guia-abierta`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 17 / 24 — `En curso`. Tests: fases 1 y 2 en verde; fase 3 en curso y la tarea 13 después, en la otra sesión.
+> **Progreso:** 20 / 24 — `En curso`. Tests: fases 1, 2 y 3 en verde; 4 (tarea 13) y 5 en curso en la otra sesión.
 
 **Dos sesiones.** Esta sesión implementa y no se para entre fases; la sesión de tests escribe
 los tests de cada fase en cuanto la fase tiene commit, sobre los criterios del SDD (§6). Cada
@@ -171,18 +171,18 @@ arregla la implementación. La tarea queda `[x]` cuando su código está commite
 
 ## Fase 6 — Las acciones del editor
 
-- [ ] **19. Extraer una pieza desde su hoja.**
+- [x] **19. Extraer una pieza desde su hoja.**
   - La acción «Extraer `<pieza>.css` al proyecto» en una hoja de la guía que gana para el
     proyecto: lo mismo que `eject` de esa pieza, con el mismo motor, y abre la copia (SDD §3.9.1).
   - *Tests:* criterio 22.
   - *Paquete:* `language-server` (y lo que haga falta compartir con `cli`).
-- [ ] **20. Copiar una pieza a una página.**
+- [x] **20. Copiar una pieza a una página.**
   - Sobre un elemento del markup de una ruta o un layout que una pieza pinta: copia las reglas de
     la pieza que gana al `<style>` del `<head>`, y lo crea si no lo hay; `url()` reescritos
     (SDD §3.9.2).
   - *Tests:* criterio 23.
   - *Paquete:* `language-server`.
-- [ ] **21. Copiar una pieza a un componente, y `FUD1440`.**
+- [x] **21. Copiar una pieza a un componente, y `FUD1440`.**
   - Sobre un nombre de `shadowrootadoptedstylesheets`: lo quita (y el atributo si queda vacío) y
     copia las reglas al `<style>` del componente, delante de las suyas; lo crea si no lo hay
     (SDD §3.9.3).
