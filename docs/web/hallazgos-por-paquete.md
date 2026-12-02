@@ -20,7 +20,7 @@ aparece.
 | @fudic/compiler | 25 | 24 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 22 | 20 |  | 2 |
+| @fudic/vite | 22 | 21 |  | 1 |
 | @fudic/config | 5 | 5 |  | 0 |
 | @fudic/server | 4 | 3 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
@@ -38,7 +38,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **158** | **107** |  | **51** |
+| **Total** | **158** | **108** |  | **50** |
 
 ## Cómo se arreglan
 
@@ -144,7 +144,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 4 | Precargar las fuentes de la guía (→ `config`) |
 | ✅ 5 | Falso positivo de FUD1552 en `isHashedName`; que `/_fudic/` sea de Fudic (→ `config`) |
 | ✅ 13 | Los diagnósticos de `sw.json` se pierden |
-| 15 | `"dev": "preview"` no pinta |
+| ✅ 15 | `"dev": "preview"` no pinta |
 | ✅ 19 | Cualquier opción de `load` anula los `defaults`; nadie lee la opción `prerender` |
 | ✅ 52 | `window is not defined` si se lanza vite por su ruta |
 | ✅ 53 | Los componentes de `_error.fud` no se activan en el build |

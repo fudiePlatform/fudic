@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { dirname, join, relative, resolve as resolvePath, sep } from 'node:path';
 import { type EnvironmentModuleGraph, type Logger, type Plugin, type ViteDevServer, transformWithOxc } from 'vite';
-import { createUrlResolver, LINKER_NEEDS, wantsNonce } from '@fudic/transport';
+import { createUrlResolver, LINKER_NEEDS, wantsNonce, type ManifestHeaders } from '@fudic/transport';
 import { type FudicOptions, type ResolvedOptions, resolveOptions } from './options.js';
 import { discoverRoutes, type DiscoverResult, type RouteBuild } from './discover.js';
 import { buildManifest } from './manifest.js';
@@ -212,7 +212,7 @@ import {
   PAGE_NAME_PREFIX,
 } from './constants.js';
 import { chunkNamesOf } from './names.js';
-import { runtimeUrls, SW_CONFIG_FILE, type RuntimeEntries } from './constants.js';
+import { LINK_DIR, runtimeUrls, SW_CONFIG_FILE, type RuntimeEntries } from './constants.js';
 import { planRename, rewriteReferences, mapNameOf, isHashedChunk } from './rename.js';
 import { keepSet, reachableChunks, type PruneItem } from './prune.js';
 
@@ -1267,11 +1267,76 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         res.setHeader('Content-Type', asset.type);
         res.end(asset.bytes);
       });
+      // `"dev": "preview"` (SDD-20 §4.11, finding 15): the worker registers, and to paint it needs
+      // what the build gives it — routes with their mode and their chunks, and those chunks in
+      // the linker's `exports`/`require` shape. The link pass of the build makes them, once, and
+      // again after any change: dev has no build id, so they are named `<name>-dev.js`, which is
+      // what the manifest's `build` makes the worker ask for.
+      const swPreview = swConfig !== null && swConfig.dev === 'preview';
+      let devLink: Promise<DevLink> | undefined;
+      const linkNow = async (): Promise<DevLink> => {
+        ({ routes: builds, errorPages } = discover());
+        const link = await runLinkPass(
+          root,
+          base,
+          builds,
+          io,
+          nested,
+          projectStyles,
+          linked,
+          (pattern) => ({
+            boot: devBootUrl(),
+            main: devMainUrl(builds.find((rb) => rb.route.pattern === pattern)?.locale),
+            pieces: [],
+            inline: '',
+          }),
+          reporter,
+          localeContext(),
+          api.sources.length > 0 ? browserApi : undefined,
+        );
+        const rename = planRename(link.chunks.map((chunk) => chunk.fileName), DEV_BUILD);
+        const files = new Map(
+          link.chunks.map((chunk) => [rename.files.get(chunk.fileName) ?? chunk.fileName, rewriteReferences(chunk.code, rename.files)]),
+        );
+        return { files, link };
+      };
+      const devLinkOf = (): Promise<DevLink> => (devLink ??= linkNow());
+      if (swPreview) {
+        for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, () => (devLink = undefined));
+      }
+      const devHeaders = (): ManifestHeaders => devHeadersOf(manifestHeadersOf(acceptedHeadersOf(appHeaders)));
       server.middlewares.use((req, res, next) => {
         const url = (req.url ?? '').split('?')[0] ?? '';
+        if (swPreview && (url === manifestUrl || url.startsWith(`/${LINK_DIR}/`))) {
+          devLinkOf()
+            .then(({ files, link }) => {
+              if (url === manifestUrl) {
+                const { file } = buildManifest(builds, {
+                  build: DEV_BUILD,
+                  base: '/',
+                  headers: devHeaders(),
+                  serviceWorker: true,
+                  depsOf: (rb) => (link.entries.has(rb.route.pattern) ? chunkNamesOf(link.deps.get(rb.route.pattern) ?? []) : null),
+                });
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify(file));
+                return;
+              }
+              const code = files.get(url.slice(1));
+              if (code === undefined) {
+                next();
+                return;
+              }
+              res.setHeader('Content-Type', 'text/javascript');
+              res.setHeader('Cache-Control', 'no-cache');
+              res.end(code);
+            })
+            .catch((err: Error) => next(err));
+          return;
+        }
         if (url === manifestUrl) {
           res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify(devManifest(builds, 'dev', '/', devHeadersOf(manifestHeadersOf(acceptedHeadersOf(appHeaders))))));
+          res.end(JSON.stringify(devManifest(builds, DEV_BUILD, '/', devHeaders())));
           return;
         }
         // The two bootstraps, and every component's client module (SDD-17 §4.7.1). The
@@ -2863,6 +2928,15 @@ export function errorPageLine(discovered: Pick<DiscoverResult, 'errorPage' | 'er
  * image, a script — is a `404` with no body, and never Connect's «Cannot GET», which says what
  * server is behind.
  */
+/** What dev names the build it never makes: the manifest's `build`, and the suffix of its link chunks. */
+const DEV_BUILD = 'dev';
+
+/** The link pass as dev runs it for `"dev": "preview"`: its chunks by the name the worker asks for. */
+interface DevLink {
+  readonly files: ReadonlyMap<string, string>;
+  readonly link: LinkResult;
+}
+
 function bareNotFound(_req: IncomingMessage, res: ServerResponse): void {
   res.statusCode = 404;
   res.end();

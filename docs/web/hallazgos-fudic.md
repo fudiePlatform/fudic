@@ -359,6 +359,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   - Lo mismo para el banco de trabajo, que fuerza `preview` (`plugin.ts:929`).
 - **Cómo se resolvió en la web.** La página «Configuración» describe `preview` como lo que promete.
 - **Qué debería hacer.** Lo que dice SDD-20 §4.11: en `preview`, rutas `sw` y chunks servidos en dev.
+- **Resuelto el 2026-12-02.** Con `"dev": "preview"` (y en el banco de trabajo, que lo fuerza), `fudic dev` hace lo que dice SDD-20 §4.11: el manifiesto da a cada ruta su modo y sus chunks, y el servidor sirve esos chunks enlazables bajo `/sw/c/`, hechos con la misma pasada `link` del build, que se repite tras cada cambio. Comprobado en Chrome con el tutorial `offline`: al recargar `/news` la pinta el Service Worker, y al servidor solo le llega `/_fudic/data/news`. Con `"dev": "off"` todo sigue igual.
 
 ## 16. `paramFallback: 'notFound'` solo lo respeta el Service Worker
 
