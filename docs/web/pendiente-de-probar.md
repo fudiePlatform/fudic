@@ -1,0 +1,66 @@
+# Pendiente de probar
+
+Lo que está arreglado y comprobado con tests y ejemplos, pero falta que Pedro lo vea funcionar
+a mano. Cuando una prueba salga bien, se borra su apartado; si sale mal, se apunta en
+[hallazgos-fudic.md](hallazgos-fudic.md) con «Vuelto a comprobar» en el hallazgo.
+
+Los ejemplos parten de un tutorial: `tutorials/<slug>/`, con los paquetes del repo recién
+construidos (`pnpm -r --filter "./packages/*" build`).
+
+## Vite (cerrado el 2026-12-02)
+
+### 15. `"dev": "preview"`: el Service Worker pinta en desarrollo
+
+1. En una copia de `tutorials/offline`, pon `"dev": "preview"` en `sw.json`.
+2. `npx fudic dev` y abre `/news` en el navegador.
+3. Recarga dos veces. En DevTools → Red, la segunda carga de `/news` sale «(ServiceWorker)», y al
+   servidor solo le llega `/_fudic/data/news`.
+4. Cambia el texto de `src/routes/news.fud` y recarga: se ve el cambio sin reiniciar.
+
+Comprobado con Chrome sin ventana, controlado por un script; falta verlo en un navegador normal.
+
+### 69. Un componente que gana su `<style>` lo adopta enseguida
+
+1. En una copia de `tutorials/lifecycle`, `npx fudic dev` y abre `/`.
+2. Con el servidor en marcha, añade a `src/components/myapp-width/myapp-width.fud`:
+   ```html
+   <head>
+     <style>
+       :host { display: block; }
+     </style>
+   </head>
+   ```
+3. Pulsa «Show or hide» dos veces. El componente que vuelve a aparecer ocupa todo el ancho, y
+   en DevTools su `data-fud-adopt` termina en `myapp-width`.
+
+Comprobado el `data-fud-adopt` del módulo de cliente; falta verlo pintado.
+
+### 53. Los componentes de la página de error se hidratan en el build
+
+1. En un proyecto con `ui-theme` (o cualquier componente que se hidrate) en `_error.fud`, por
+   ejemplo `web/`: `pnpm build` y `pnpm preview`.
+2. Elige con `ui-theme` el tema contrario al del sistema y ve a `/pepe`.
+3. La página de error sale en el tema elegido, y el menú funciona.
+
+Comprobado que el `404` lleva su `<script src="/fudic-main-….js">` y que existe el chunk del
+componente; falta verlo en el navegador.
+
+### 72. `FUD0744` en el editor y en `fudic dev` a la vez
+
+1. En una copia de `tutorials/global-styles`, con la extensión reinstalada, abre
+   `src/components/myapp-card/myapp-card.fud` y arranca `npx fudic dev`.
+2. Cambia `shadowrootadoptedstylesheets="p panel"` por `"p panle"` y guarda.
+3. El editor lo subraya con `FUD0744`, la terminal lo dice una vez y sin pila, y la página
+   muestra el overlay. Al corregirlo, la terminal dice «the typecheck is clean again».
+
+## Pendientes de antes
+
+### 34. `Ctrl+/` comenta con el de VS Code
+
+Con la extensión reinstalada, `Ctrl+/` en un `.fud` comenta con el comando de VS Code, y la
+orden «Fudic: Toggle Comment» ya no aparece.
+
+### Workbench: la tarjeta con un `when` en `pass: false`
+
+En VS Code, la tarjeta del workbench de un criterio con un `when` que no se cumple sale como
+fallida, con el paso que falla.
