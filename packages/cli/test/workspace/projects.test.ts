@@ -12,7 +12,7 @@ import { HEADERS_FILES, HEADERS_TEMPLATES } from '@fudic/config';
 import { planApp } from '../../src/plans/app.js';
 import { planLib } from '../../src/plans/lib.js';
 import { apply } from '../../src/apply.js';
-import { MemoryFs, RecordingRunner } from '../helpers.js';
+import { MemoryFs, RecordingRunner, contentsOf } from '../helpers.js';
 import type { AppOptions, Plan, ProjectOptions } from '../../src/types.js';
 
 const ROOT = '/ws';
@@ -64,6 +64,15 @@ describe('fudic g app (criterion 4)', () => {
       browser: 'src/browser',
       baseline: 'widely',
     });
+  });
+
+  // CLI-33: the welcome page is for the first app only; another one starts with its title.
+  it('writes a home with its title, not the welcome page', async () => {
+    const plan = await planApp('admin', appOptions(), workspace());
+    const index = contentsOf(plan.changes.find((change) => change.path === 'apps/admin/src/routes/index.fud'));
+
+    expect(index).toContain('<h1>Home</h1>');
+    expect(plan.changes.some((change) => change.path.includes('/components/'))).toBe(false);
   });
 
   it('leaves the app that was already there untouched', async () => {

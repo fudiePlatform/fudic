@@ -571,6 +571,11 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Cómo se resolvió en la web.** No aplica: la web reemplaza esa página.
 - **Qué debería hacer.** Una página de bienvenida que enseñe lo que es Fudic y que mantenga el
   100 en las cuatro categorías de Lighthouse en móvil. Es la primera página que alguien medirá.
+- **Resuelto el 2026-12-02.** `fudic new` escribe una página de bienvenida en inglés, con la marca
+  de la web: el componente frente al HTML que llega, un contador `<prefijo>-counter` que se activa
+  al primer clic, los siguientes pasos y los ficheros del proyecto. Solo la primera app (`fudic new`
+  y `new --workspace --app`); `fudic g app` sigue con el `<h1>`, y `fudic new --bare` también.
+  Lighthouse en móvil: 100 en las cuatro.
 
 ## 34. `fudic test` y `fudic spec` no ejecutan nada en una app con `pnpm-workspace.yaml`
 

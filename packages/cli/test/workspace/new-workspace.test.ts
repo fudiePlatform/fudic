@@ -75,6 +75,8 @@ describe('fudic new --workspace', () => {
       'tienda/apps/tienda/src/layouts/_layout.fud',
       'tienda/apps/tienda/src/layouts/_layout.test.ts',
       'tienda/apps/tienda/src/routes/index.fud',
+      'tienda/apps/tienda/src/components/tienda-counter/tienda-counter.fud',
+      'tienda/apps/tienda/src/components/tienda-counter/tienda-counter.test.ts',
       'tienda/apps/tienda/src/routes/index.test.ts',
       'tienda/apps/tienda/src/server/.gitkeep',
       'tienda/apps/tienda/src/browser/.gitkeep',

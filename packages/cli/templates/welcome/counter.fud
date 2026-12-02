@@ -1,0 +1,84 @@
+@* The counter of the welcome page. The server paints it as HTML; its code arrives on the first
+   click, and the click that woke it is replayed, not lost. *@
+@code {
+  import { signal } from "@fudic/core";
+
+  const n = signal(0);
+  const awake = signal(false);
+
+  function inc() {
+    awake.set(true);
+    n.set(n() + 1);
+  }
+}
+
+<head>
+  <style>
+    :host {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-4);
+      padding: 1.1rem 1.25rem;
+    }
+
+    output {
+      min-inline-size: 2.5ch;
+      font-size: var(--guide-text-2xl);
+      font-weight: var(--guide-weight-bold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      block-size: 2.75rem;
+      padding: 0 1.1rem;
+      font: var(--guide-weight-medium) 1rem var(--guide-font-sans);
+      color: #faf9f5;
+      background: #a9472a;
+      border: 0;
+      border-radius: 0.6rem;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #a9472a;
+      outline-offset: 3px;
+    }
+
+    .state {
+      margin-inline-start: auto;
+      font-size: var(--guide-text-xs);
+      color: #5e5d59;
+      text-align: end;
+    }
+
+    .state b {
+      display: block;
+      font-size: var(--guide-text-base);
+      font-weight: var(--guide-weight-bold);
+      color: #2e6b3a;
+    }
+
+    @media (max-width: 35rem) {
+      .state {
+        flex-basis: 100%;
+        margin-inline-start: 0;
+        text-align: start;
+      }
+    }
+  </style>
+</head>
+
+<{{tag}}>
+  <template shadowrootmode="open">
+    <output>@n()</output>
+    <button @click=@inc>Count +1</button>
+    <span class="state">
+      @if (awake()) {
+        <b>1 component awake</b>loaded on the first click
+      } else {
+        <b>Plain HTML</b>no component code yet
+      }
+    </span>
+  </template>
+</{{tag}}>

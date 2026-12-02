@@ -442,7 +442,7 @@ function number(tokens: Tokens, name: string, fallback: number): number | undefi
 }
 
 function parseNew(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
-  const unknown = unknownFlag(tokens, [...GLOBAL, 'pm', 'no-install', 'no-git', 'no-sw', 'layout', 'target', 'id', 'prefix', 'workspace', 'app', 'uses', 'lib', 'locale'], 'new');
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'pm', 'no-install', 'no-git', 'no-sw', 'layout', 'target', 'id', 'prefix', 'workspace', 'app', 'uses', 'lib', 'locale', 'bare'], 'new');
   if (unknown !== null) return unknown;
 
   const name = rest[0];
@@ -473,6 +473,7 @@ function parseNew(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
     layout,
     target: single(tokens, 'target', 'static'),
     ...locale(tokens),
+    ...(bool(tokens, 'bare') ? { bare: true } : {}),
   };
   const uses = list(tokens, 'uses') ?? [];
   const libs = list(tokens, 'lib') ?? [];
@@ -484,7 +485,7 @@ function parseNew(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
   }
   const named = tokens.flags.has('app');
   // What only an app has, asked of a workspace with none.
-  for (const flag of ['uses', 'layout', 'locale'] as const) {
+  for (const flag of ['uses', 'layout', 'locale', 'bare'] as const) {
     if (!named && tokens.flags.has(flag)) {
       return fail({ problem: 'unknown-flag', name: flag }, 'new', `--${flag} is about the first app: add --app <name>`);
     }

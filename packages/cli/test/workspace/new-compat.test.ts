@@ -132,8 +132,9 @@ describe('the app of a workspace and a standalone app', () => {
       (file) => workspace.at(`ws/apps/demo/${file}`) !== standalone.at(`demo/${file}`),
     );
     // And the layout, which links the brand by relative path in one and by package name in the
-    // other: ../brand/favicon.svg, @@ws/brand/favicon.svg.
-    expect(differing).toEqual(['README.md', 'package.json', 'src/layouts/_layout.fud', 'tsconfig.json']);
+    // other: ../brand/favicon.svg, @@ws/brand/favicon.svg. And the welcome page (CLI-33), which
+    // lists where the brand and the agent's files are, and how to run the tests.
+    expect(differing).toEqual(['README.md', 'package.json', 'src/layouts/_layout.fud', 'src/routes/index.fud', 'tsconfig.json']);
     const layout = (fs: MemoryFs, path: string): string => fs.at(path).replaceAll('@@ws/brand', '../brand');
     expect(layout(workspace, 'ws/apps/demo/src/layouts/_layout.fud')).toBe(standalone.at('demo/src/layouts/_layout.fud'));
   });

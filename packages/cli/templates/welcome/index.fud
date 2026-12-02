@@ -1,0 +1,679 @@
+<link rel="layout" href="{{layoutHref}}">
+<link rel="component" href="{{counterHref}}">
+@* The welcome page fudic new writes. To start your own: replace this file, and delete
+   {{counterDir}}/. *@
+
+<head>
+  <title>{{name}}: made with Fudic</title>
+  <meta name="description" content="{{name}}, a Fudic app: pages and components written as .fud files, served as HTML with Declarative Shadow DOM.">
+  <style>
+    .welcome {
+      display: grid;
+      justify-items: center;
+      gap: var(--guide-space-6);
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 var(--guide-space-5) var(--guide-space-8);
+      text-align: center;
+    }
+
+    .welcome .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--guide-space-4);
+      inline-size: 100%;
+      padding: var(--guide-space-5) 0;
+      border-bottom: 1px solid var(--guide-rule);
+    }
+
+    .welcome .wordmark {
+      font-size: var(--guide-text-2xl);
+      font-weight: var(--guide-weight-medium);
+      letter-spacing: -0.02em;
+    }
+
+    .welcome .at {
+      font-style: italic;
+      color: var(--guide-brand);
+    }
+
+    .welcome .app {
+      padding: 0.2rem 0.6rem;
+      font-family: var(--guide-font-mono);
+      font-size: var(--guide-text-xs);
+      color: var(--guide-muted);
+      border: 1px solid var(--guide-rule);
+      border-radius: var(--guide-radius-full);
+    }
+
+    .welcome .top nav {
+      margin-inline-start: auto;
+    }
+
+    .welcome .top ul,
+    .welcome .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--guide-space-5);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .welcome .top a,
+    .welcome .links a {
+      display: inline-block;
+      padding: var(--guide-space-3) 0;
+      color: var(--guide-ink);
+    }
+
+    .welcome .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--guide-space-3);
+      margin: clamp(2rem, 6vw, 4.5rem) 0 0;
+      padding: 0.375rem 0.875rem 0.375rem 0.625rem;
+      font-size: var(--guide-text-sm);
+      color: var(--guide-muted);
+      background: var(--guide-raised);
+      border: 1px solid var(--guide-rule);
+      border-radius: var(--guide-radius-full);
+    }
+
+    .welcome .eyebrow::before {
+      content: "";
+      inline-size: 0.4375rem;
+      block-size: 0.4375rem;
+      background: var(--guide-success);
+      border-radius: 50%;
+    }
+
+    .welcome h1 {
+      max-width: 10em;
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 4.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+    }
+
+    .welcome h1 em {
+      font-style: normal;
+      color: var(--guide-accent);
+    }
+
+    .welcome .lede {
+      max-width: 38rem;
+      margin: 0;
+      font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+      color: var(--guide-muted);
+      text-wrap: pretty;
+    }
+
+    .welcome .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--guide-space-3);
+    }
+
+    .welcome .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--guide-space-3);
+      block-size: 3rem;
+      padding: 0 1.375rem;
+      font-weight: var(--guide-weight-medium);
+      color: var(--guide-surface);
+      text-decoration: none;
+      background: var(--guide-ink);
+      border-radius: var(--guide-radius-md);
+    }
+
+    .welcome .btn .arrow {
+      color: var(--guide-brand-on-ink);
+    }
+
+    .welcome .btn.ghost {
+      color: var(--guide-ink);
+      background: none;
+      border: 1px solid var(--guide-rule);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .welcome .btn .arrow {
+        transition: translate var(--guide-duration) var(--guide-easing);
+      }
+
+      .welcome .btn:hover .arrow {
+        translate: 0.1875rem 0;
+      }
+    }
+
+    /* The component: the file you write, what the browser gets, and the page in it. Code never
+       scrolls sideways: a line too long for its box goes on under itself. */
+
+    .welcome .demo {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      inline-size: 100%;
+      overflow: hidden;
+      color: var(--guide-code-ink);
+      text-align: start;
+      background: var(--guide-code-surface);
+      border: 1px solid var(--guide-code-rule);
+      border-radius: 1.25rem;
+      color-scheme: dark;
+    }
+
+    .welcome .pane + .pane {
+      background: var(--guide-code-raised);
+      border-top: 1px solid var(--guide-code-rule);
+    }
+
+    .welcome .pane-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--guide-space-1) var(--guide-space-3);
+      padding: 1.125rem var(--guide-space-5) 0;
+      font-size: var(--guide-text-xs);
+    }
+
+    .welcome .pane-head .file {
+      font-family: var(--guide-font-mono);
+      overflow-wrap: anywhere;
+    }
+
+    .welcome .pane-head .who {
+      color: var(--guide-code-muted);
+    }
+
+    .welcome .pane-head .painted {
+      color: var(--guide-code-accent);
+    }
+
+    .welcome .demo pre {
+      margin: 0;
+      padding: var(--guide-space-4) var(--guide-space-5) var(--guide-space-5);
+      overflow: visible;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      font-variant-ligatures: none;
+    }
+
+    /* The guide sets code a size smaller than its text: in a block, it is the block's size. */
+    .welcome pre code {
+      font-size: inherit;
+    }
+
+    .welcome .k { color: var(--guide-code-accent); }
+    .welcome .s { color: var(--guide-code-string); }
+    .welcome .a { color: var(--guide-code-muted); }
+
+    .welcome .live {
+      display: grid;
+      gap: var(--guide-space-3);
+      padding: 0 var(--guide-space-5) var(--guide-space-5);
+    }
+
+    .welcome .window {
+      overflow: hidden;
+      color: #141413;
+      background: #faf9f5;
+      border: 1px solid #3a3934;
+      border-radius: var(--guide-radius-md);
+      color-scheme: light;
+    }
+
+    .welcome .bar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: var(--guide-space-2) var(--guide-space-3);
+      background: #2a2926;
+    }
+
+    .welcome .bar i {
+      inline-size: 0.55rem;
+      block-size: 0.55rem;
+      background: #4a4842;
+      border-radius: 50%;
+    }
+
+    .welcome .bar span {
+      margin-inline-start: var(--guide-space-2);
+      padding: 0.15rem 0.7rem;
+      font-family: var(--guide-font-mono);
+      font-size: var(--guide-text-xs);
+      color: var(--guide-code-muted);
+      background: var(--guide-code-raised);
+      border-radius: var(--guide-radius-full);
+    }
+
+    .welcome .live p {
+      margin: 0;
+      font-size: var(--guide-text-sm);
+      color: var(--guide-code-muted);
+    }
+
+    .welcome .live strong {
+      font-weight: var(--guide-weight-medium);
+      color: var(--guide-code-ink);
+    }
+
+    /* A block: its heading and one line, then what it shows. */
+
+    .welcome section {
+      display: grid;
+      justify-items: center;
+      gap: var(--guide-space-5);
+      inline-size: 100%;
+      margin-top: var(--guide-space-6);
+    }
+
+    .welcome .head {
+      display: grid;
+      gap: var(--guide-space-3);
+      max-width: 44rem;
+    }
+
+    .welcome h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+      font-weight: var(--guide-weight-medium);
+      line-height: 1.12;
+    }
+
+    .welcome .head p,
+    .welcome .note {
+      margin: 0;
+      color: var(--guide-muted);
+      text-wrap: pretty;
+    }
+
+    .welcome .note {
+      max-width: 44rem;
+      font-size: var(--guide-text-sm);
+    }
+
+    .welcome .scores {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--guide-space-5) var(--guide-space-6);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .welcome .scores li {
+      display: grid;
+      justify-items: center;
+      gap: var(--guide-space-2);
+      font-size: var(--guide-text-sm);
+      color: var(--guide-muted);
+    }
+
+    .welcome .ring {
+      display: grid;
+      place-items: center;
+      inline-size: 5.5rem;
+      block-size: 5.5rem;
+      font-size: var(--guide-text-2xl);
+      font-weight: var(--guide-weight-medium);
+      color: var(--guide-success);
+      border: 0.375rem solid var(--guide-success);
+      border-radius: 50%;
+    }
+
+    .welcome .cards {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--guide-space-4);
+      inline-size: 100%;
+      margin: 0;
+      padding: 0;
+      text-align: start;
+      list-style: none;
+    }
+
+    .welcome .card {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 0.625rem;
+      padding: var(--guide-space-5);
+      background: var(--guide-raised);
+      border: 1px solid var(--guide-rule);
+      border-radius: var(--guide-radius-lg);
+    }
+
+    .welcome .card h3,
+    .welcome .agent h3 {
+      margin: 0;
+      font-size: var(--guide-text-xl);
+      font-weight: var(--guide-weight-medium);
+      line-height: 1.2;
+    }
+
+    .welcome .card p,
+    .welcome .agent p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--guide-muted);
+    }
+
+    /* A command wraps between words, never inside one. */
+    .welcome .card pre {
+      margin: var(--guide-space-2) 0 0;
+      padding: 0.75rem var(--guide-space-4);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      white-space: normal;
+      overflow: visible;
+    }
+
+    .welcome .card pre span {
+      white-space: nowrap;
+    }
+
+    .welcome .card pre code::before {
+      content: "$ ";
+      color: var(--guide-code-muted);
+    }
+
+    .welcome .project {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--guide-space-4);
+      inline-size: 100%;
+      text-align: start;
+    }
+
+    .welcome .files {
+      margin: 0;
+      padding: var(--guide-space-2) var(--guide-space-5);
+      list-style: none;
+      background: var(--guide-code-surface);
+      border: 1px solid var(--guide-code-rule);
+      border-radius: var(--guide-radius-lg);
+      color-scheme: dark;
+    }
+
+    .welcome .files li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.15rem var(--guide-space-4);
+      padding: 0.6rem 0;
+      font-size: var(--guide-text-sm);
+      color: var(--guide-code-muted);
+      border-bottom: 1px solid #2a2926;
+    }
+
+    .welcome .files li:last-child {
+      border-bottom: 0;
+    }
+
+    .welcome .files code {
+      padding: 0;
+      font-size: 0.84rem;
+      color: var(--guide-code-ink);
+      background: none;
+      overflow-wrap: anywhere;
+    }
+
+    .welcome .agent {
+      display: grid;
+      align-content: start;
+      gap: var(--guide-space-3);
+      padding: var(--guide-space-5);
+      border: 1px dashed var(--guide-line);
+      border-radius: var(--guide-radius-lg);
+    }
+
+    .welcome .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--guide-space-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .welcome .tools li {
+      padding: 0.3rem var(--guide-space-3);
+      font-family: var(--guide-font-mono);
+      font-size: 0.8rem;
+      color: var(--guide-muted);
+      border: 1px solid var(--guide-rule);
+      border-radius: var(--guide-radius-full);
+    }
+
+    .welcome .foot {
+      display: grid;
+      gap: var(--guide-space-3);
+      inline-size: 100%;
+      margin-top: var(--guide-space-7);
+      padding-top: var(--guide-space-6);
+      text-align: start;
+      border-top: 1px solid var(--guide-rule);
+    }
+
+    .welcome .motto .at {
+      margin-inline-end: 0.15em;
+    }
+
+    .welcome .motto {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      font-weight: var(--guide-weight-medium);
+      line-height: 1.2;
+    }
+
+    .welcome .foot .links {
+      margin: 0;
+    }
+
+    .welcome .foot .links a {
+      color: var(--guide-muted);
+    }
+
+    /* Headings balanced where the browser can: elsewhere they simply wrap. */
+    @supports (text-wrap: balance) {
+      .welcome h1,
+      .welcome h2,
+      .welcome .motto {
+        text-wrap: balance;
+      }
+    }
+
+    @media (max-width: 35rem) {
+      .welcome .top nav {
+        inline-size: 100%;
+        margin-inline-start: 0;
+      }
+
+      .welcome .actions {
+        inline-size: 100%;
+      }
+
+      .welcome .actions > * {
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+
+      .welcome .demo pre {
+        padding-inline: var(--guide-space-4);
+        font-size: 0.76rem;
+      }
+
+      .welcome .pane-head,
+      .welcome .live {
+        padding-inline: var(--guide-space-4);
+      }
+    }
+
+    @media (min-width: 40rem) {
+      .welcome .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .welcome .files li {
+        grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+      }
+    }
+
+    @media (min-width: 60rem) {
+      .welcome .demo {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+
+      .welcome .pane + .pane {
+        border-top: 0;
+        border-inline-start: 1px solid var(--guide-code-rule);
+      }
+
+      .welcome .card pre {
+        white-space: nowrap;
+      }
+
+      .welcome .project {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<div class="welcome">
+  <div class="top">
+    <span class="wordmark"><span class="at" aria-hidden="true">@@</span>fudic</span>
+    <span class="app">{{name}}</span>
+    <nav aria-label="Fudic">
+      <ul>
+        <li><a href="https://fudic.dev/docs/getting-started">Docs</a></li>
+        <li><a href="https://fudic.dev/tutorials/">Tutorials</a></li>
+        <li><a href="https://github.com/fudiePlatform/fudic">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <p class="eyebrow">{{name}} is running on Fudic</p>
+  <h1>Your app is ready. <em>It's just the web.</em></h1>
+  <p class="lede">This page is <code>{{indexFile}}</code>. Change it and save: the browser shows the change. Every page reaches the browser as finished HTML, and JavaScript arrives only where something needs it.</p>
+  <div class="actions">
+    <a class="btn" href="https://fudic.dev/docs/getting-started">Read the docs <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn ghost" href="https://fudic.dev/tutorials/">Follow a tutorial</a>
+  </div>
+
+  <div class="demo" role="group" aria-label="A Fudic component and what the browser gets">
+    <div class="pane">
+      <div class="pane-head"><span class="file">{{counterFile}}</span><span class="who">What you write</span></div>
+<pre><code><span class="k">@@code</span> {
+  <span class="k">import</span> { signal } <span class="k">from</span> <span class="s">"@@fudic/core"</span>;
+
+  <span class="k">const</span> n = signal(<span class="s">0</span>);
+  <span class="k">function</span> inc() { n.set(n() + <span class="s">1</span>); }
+}
+
+&lt;{{tag}}&gt;
+  &lt;template shadowrootmode=<span class="s">"open"</span>&gt;
+    &lt;output&gt;<span class="k">@@n()</span>&lt;/output&gt;
+    &lt;button <span class="k">@@click</span>=<span class="k">@@inc</span>&gt;Count +1&lt;/button&gt;
+  &lt;/template&gt;
+&lt;/{{tag}}&gt;</code></pre>
+    </div>
+    <div class="pane">
+      <div class="pane-head"><span class="file">GET /</span><span class="who painted">Painted with no JavaScript</span></div>
+<pre><code>&lt;{{tag}}&gt;
+  &lt;template <span class="a">shadowrootmode</span>=<span class="s">"open"</span>
+    <span class="a">shadowrootadoptedstylesheets</span>=<span class="s">"base {{tag}}"</span>&gt;
+    &lt;output&gt;0&lt;/output&gt;
+    &lt;button&gt;Count +1&lt;/button&gt;
+  &lt;/template&gt;
+&lt;/{{tag}}&gt;</code></pre>
+      <div class="live">
+        <div class="window">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost</span></div>
+          <{{tag}}></{{tag}}>
+        </div>
+        <p><strong>Try it.</strong> Only this component wakes up, and the click isn't lost while its code arrives.</p>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="lighthouse">
+    <div class="head">
+      <h2 id="lighthouse">It starts at 100, and that's yours to keep.</h2>
+      <p>Run Lighthouse on this page, on mobile. Fudic sends the CSS each page paints, a strict CSP and the right cache headers from the first build.</p>
+    </div>
+    <ul class="scores">
+      <li><span class="ring">100</span>Performance</li>
+      <li><span class="ring">100</span>Accessibility</li>
+      <li><span class="ring">100</span>Best practices</li>
+      <li><span class="ring">100</span>SEO</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="next">
+    <div class="head">
+      <h2 id="next">What to do next</h2>
+      <p>Every piece of an app has its generator. Run them from the app's folder.</p>
+    </div>
+    <ul class="cards">
+      <li class="card">
+        <h3>Add a component</h3>
+        <p>Its folder, its test, and the tag in this page.</p>
+        <pre><code><span>fudic</span> <span>g</span> <span>component</span> <span>card</span> <span>--in</span> <span>{{indexFile}}</span></code></pre>
+      </li>
+      <li class="card">
+        <h3>Add a page</h3>
+        <p>A new route in <code>{{routesDir}}</code>, with its test.</p>
+        <pre><code><span>fudic</span> <span>g</span> <span>page</span> <span>about</span></code></pre>
+      </li>
+      <li class="card">
+        <h3>Test it</h3>
+        <p>The unit tests; <code>{{spec}}</code> runs the .fudspec criteria.</p>
+        <pre><code>{{test}}</code></pre>
+      </li>
+      <li class="card">
+        <h3>Ship it</h3>
+        <p>Build it into dist/, then serve the build with <code>fudic preview</code>.</p>
+        <pre><code><span>fudic</span> <span>build</span></code></pre>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="project">
+    <div class="head">
+      <h2 id="project">What's in the project</h2>
+      <p>No hidden config: what's in these files is what's sent.</p>
+    </div>
+    <div class="project">
+      <ul class="files">
+{{files}}
+      </ul>
+      <div class="agent">
+        <h3>Your agent already knows Fudic</h3>
+        <p>No model was trained on Fudic, and it doesn't need to be: most of it is the web it already knows. The MCP server in <code>.mcp.json</code> teaches it the rest, and checks its work.</p>
+        <ul class="tools"><li>fudic_status</li><li>fudic_guide</li><li>fudic_generate</li><li>fudic_check</li></ul>
+        <p><a href="https://fudic.dev/mcp/">How Fudic works with an LLM</a></p>
+      </div>
+    </div>
+    <p class="note">Ready to start? Replace this page in <code>{{indexFile}}</code> and delete <code>{{counterDir}}/</code>.</p>
+  </section>
+
+  <footer class="foot">
+    <p class="motto"><span class="at" aria-hidden="true">@@</span>What you learn with Fudic is the web, not Fudic.</p>
+    <ul class="links">
+      <li><a href="https://fudic.dev/docs/getting-started">Documentation</a></li>
+      <li><a href="https://fudic.dev/tutorials/">Tutorials</a></li>
+      <li><a href="https://fudic.dev/mcp/">MCP</a></li>
+      <li><a href="https://github.com/fudiePlatform/fudic">GitHub</a></li>
+    </ul>
+  </footer>
+</div>

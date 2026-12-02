@@ -136,6 +136,11 @@ export interface NewOptions extends BaseOptions {
    * is `DEFAULT_LOCALE`. Checked and canonicalized before anything is written.
    */
   readonly locale?: string;
+  /**
+   * `--bare` (CLI-33): the app's home is a bare `<h1>`, not the welcome page and its counter.
+   * Absent ⇒ the welcome page.
+   */
+  readonly bare?: boolean;
 }
 
 /**

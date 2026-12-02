@@ -181,6 +181,17 @@ describe('parseArgs', () => {
     expect(parsed.opts).toMatchObject({ install: false, git: false, sw: false, pm: 'npm' });
   });
 
+  // CLI-33: --bare is about the welcome page, which only the first app has.
+  it('takes --bare for an app, and for a workspace only with its first app', () => {
+    const bare = parseArgs(['new', 'demo', '--bare']);
+    const welcome = parseArgs(['new', 'demo']);
+    expect(bare.kind === 'new' && bare.opts.bare).toBe(true);
+    expect(welcome.kind === 'new' && 'bare' in welcome.opts).toBe(false);
+    const withApp = parseArgs(['new', 'shop', '--workspace', '--app', 'web', '--bare']);
+    expect(withApp.kind === 'workspace' && withApp.opts.bare).toBe(true);
+    expect(parseArgs(['new', 'shop', '--workspace', '--bare']).kind).toBe('error');
+  });
+
   it('--layout is distinguishable from "not given"', () => {
     const forced = parseArgs(['g', 'p', 'solo', '--layout', 'layouts/_admin.fud']);
     const absent = parseArgs(['g', 'p', 'solo']);

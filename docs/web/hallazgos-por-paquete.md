@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 39 | 32 |  | 7 |
+| @fudic/cli | 39 | 33 |  | 6 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 7 |  | 5 |
-| **Total** | **158** | **136** |  | **22** |
+| **Total** | **158** | **137** |  | **21** |
 
 ## Cómo se arreglan
 
@@ -298,7 +298,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-30 | `fudic add i18n` no escribe `site`; reescribe el formato de `fudic.json` (la pila de `FUD1027` pasa al CLI-11) |
 | ✅ CLI-31 | `fudic preview` anuncia un puerto que otro proceso tiene en IPv6 |
 | ✅ CLI-32 | `fudic g showcase` en una app dice «Showcase of  in» |
-| CLI-33 | La página que crea `fudic new` es un «Home» vacío |
+| ✅ CLI-33 | La página que crea `fudic new` es un «Home» vacío: página de bienvenida, salvo `--bare` y `g app` |
 | ✅ CLI-34 | `fudic test` y `fudic spec` no ejecutan nada en una app con `pnpm-workspace.yaml` |
 | ✅ CLI-35 | Once tests de la suite fallan: pares de `diagnostics/fixtures` que faltan o se han quedado atrás, y la instantánea de `fudic new` |
 | ✅ CLI-36 | La ayuda de `fudic guide` y de `g guide` no está al día |

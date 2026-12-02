@@ -85,6 +85,7 @@ export function planWorkspace(
               uses: appUses(`@${name}`, [...opts.uses, BRAND_LIB]),
               guide: true,
               brand: brandPackageHref(brandPackage(`@${name}`)),
+              welcome: opts.bare !== true,
             },
             opts,
           )),

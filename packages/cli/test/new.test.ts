@@ -59,7 +59,10 @@ describe('fudic new', () => {
       'demo/assets.headers',
       'demo/src/layouts/_layout.fud',
       'demo/src/layouts/_layout.test.ts',
+      // The welcome page (CLI-33), and the one component it shows working.
       'demo/src/routes/index.fud',
+      'demo/src/components/demo-counter/demo-counter.fud',
+      'demo/src/components/demo-counter/demo-counter.test.ts',
       'demo/src/routes/index.test.ts',
       'demo/src/server/.gitkeep',
       'demo/src/browser/.gitkeep',
@@ -319,5 +322,48 @@ describe('fudic new writes fudic.json', () => {
 
     expect(plan.changes).toEqual([]);
     expect(plan.errors.map((error) => error.code)).toEqual(['FUD0725']);
+  });
+});
+
+// CLI-33: the first page anyone sees of fudic is not a bare <h1>.
+describe('the welcome page', () => {
+  const fileOf = (plan: Awaited<ReturnType<typeof planNew>>, path: string): string =>
+    contentsOf(plan.changes.find((change) => change.path === path));
+
+  it('is the home of a new app, with the counter it shows working', async () => {
+    const plan = await planNew('demo', options(), new MemoryFs({}, CWD));
+    const index = fileOf(plan, 'demo/src/routes/index.fud');
+    const counter = fileOf(plan, 'demo/src/components/demo-counter/demo-counter.fud');
+
+    expect(parseFud(index).doc.type).toBe('route-document');
+    expect(parseFud(counter).doc.type).toBe('component-document');
+    // A project with no prefix names the counter after itself.
+    expect(index).toContain('<link rel="component" href="../components/demo-counter/demo-counter.fud">');
+    expect(index).toContain('<demo-counter></demo-counter>');
+    expect(index).toContain('<title>demo: made with Fudic</title>');
+    // What it lists is what the app has, and how it runs its tests.
+    expect(index).toContain('<li><code>src/brand/</code>The favicon and the font</li>');
+    expect(index).toContain("<li><code>fudic.json</code>The app's id</li>");
+    expect(index).toContain('<li><code>sw.json</code>');
+    expect(index).toContain('<li><code>AGENTS.md, .mcp.json</code>For your coding agent</li>');
+    expect(index).toContain('<pre><code><span>pnpm</span> <span>run</span> <span>test</span></code></pre>');
+    expect(fileOf(plan, 'demo/src/components/demo-counter/demo-counter.test.ts')).toContain("from './demo-counter.fud'");
+  });
+
+  it("names the counter with the app's prefix, and leaves out what the app does not have", async () => {
+    const plan = await planNew('demo', options({ prefix: 'shop', sw: false, layout: { href: '@@shop/ui/layouts/main.fud' } }), new MemoryFs({}, CWD));
+    const index = fileOf(plan, 'demo/src/routes/index.fud');
+
+    expect(plan.changes.map((change) => change.path)).toContain('demo/src/components/shop-counter/shop-counter.fud');
+    expect(index).toContain("The app's id, and the prefix of its tags: shop-");
+    expect(index).toContain("<li><code>@@shop/ui/layouts/main.fud</code>The layout every page is written into; it is not this app's</li>");
+    expect(index).not.toContain('sw.json');
+  });
+
+  it('is not there with --bare: the home is its title', async () => {
+    const plan = await planNew('demo', options({ bare: true }), new MemoryFs({}, CWD));
+
+    expect(fileOf(plan, 'demo/src/routes/index.fud')).toContain('<h1>Home</h1>');
+    expect(plan.changes.some((change) => change.path.includes('/components/'))).toBe(false);
   });
 });

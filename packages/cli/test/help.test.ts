@@ -349,7 +349,7 @@ describe('a usage error (§6.8)', () => {
       [['g', 'showcase', 'ui', '--zz'], 'generate showcase', '--app, --dry-run, --force'],
       [['fmt', '--zz'], 'fmt', '--check, --print-width, --tab-width, --use-tabs, --quote, --end-of-line, --dry-run, --force'],
       [['translate', '--zz'], 'translate', '--project, --dry-run, --force'],
-      [['new', 'x', '--zz'], 'new', '--pm, --no-install, --no-git, --no-sw, --layout, --target, --id, --prefix, --workspace, --app, --uses, --lib, --locale, --dry-run, --force'],
+      [['new', 'x', '--zz'], 'new', '--pm, --no-install, --no-git, --no-sw, --layout, --target, --id, --prefix, --workspace, --app, --uses, --lib, --locale, --bare, --dry-run, --force'],
     ];
     for (const [argv, topic, flags] of cases) {
       expect(usage(argv), argv.join(' ')).toEqual({ message: expect.stringContaining('unknown flag --zz'), hints: [`it takes: ${flags}`], topic });

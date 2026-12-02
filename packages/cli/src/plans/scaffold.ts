@@ -14,10 +14,12 @@ import { API_TYPES_DIR, BROWSER_DIR, COMPONENTS_DIR, DEFAULT_LOCALE, LAYOUTS_DIR
 import { GLOBALS_DTS, GLOBALS_FILE_NAME } from '@fudic/language-core';
 import { absolute, hrefBetween, joinPosix } from '../paths.js';
 import { FUDIC_VERSION, targetChange, TYPESCRIPT_VERSION, VITE_VERSION, VITEST_VERSION } from '../project.js';
-import { layoutTest, localesField, pageTest, prefixField, renderSectionBlocks, renderTemplate, viteSettings } from '../templates.js';
+import { componentTest, layoutTest, localesField, pageTest, prefixField, renderSectionBlocks, renderTemplate, viteSettings } from '../templates.js';
 import { ENV_DECLARATION, ENV_FILE } from './spec.js';
 import { GUIDE_PACKAGE } from './guide-files.js';
-import { BRAND_DIR, brandFiles, brandHead } from './brand.js';
+import { BRAND_DIR, BRAND_LIB, brandFiles, brandHead } from './brand.js';
+import { suggestTag } from '../tag.js';
+import { LIBS_DIR } from '../workspace/place.js';
 import type { ReadIo } from '../io.js';
 import type { AppLayout, BaseOptions, CliError, FileChange, NewOptions } from '../types.js';
 
@@ -63,6 +65,12 @@ export interface ProjectSite {
    * standalone app has its own, in `src/brand/`; absent in a workspace with no brand library.
    */
   readonly brand?: string;
+  /**
+   * Whether its home is the welcome page (CLI-33): the first app `fudic new` creates, unless
+   * `--bare`. Absent for the apps `fudic g app` adds, whose home is a bare `<h1>`: a welcome page
+   * in each would be one more page and one more component to delete every time.
+   */
+  readonly welcome?: boolean;
 }
 
 /**
@@ -232,16 +240,63 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
           ],
           [joinPosix(site.dir, LAYOUTS_DIR, `${frame.own}.test.ts`), layoutTest(`${frame.own}.fud`)],
         ] as const)),
-    [
-      indexFile,
-      renderTemplate('route.fud', { layoutHref: frame.href, code: '', title: 'Home', sections: '' }),
-    ],
+    ...(site.welcome === true
+      ? welcomeFiles(site, opts, frame)
+      : ([[indexFile, renderTemplate('route.fud', { layoutHref: frame.href, code: '', title: 'Home', sections: '' })]] as const)),
     [joinPosix(site.dir, ROUTES_DIR, 'index.test.ts'), pageTest('/')],
     // Where the handlers of the `.fudapi` go, and the halves that run in the browser
     // (SDD-60 §3.15): empty, and named in `fudic.json` so moving them is one line.
     [joinPosix(site.dir, SERVER_DIR, KEEP), ''],
     [joinPosix(site.dir, BROWSER_DIR, KEEP), ''],
     ...(site.up === null ? brandFiles(joinPosix(site.dir, BRAND_DIR)) : []),
+  ];
+}
+
+/**
+ * The welcome page (CLI-33): the home, and the one component it shows working, in its folder with
+ * its unit test. The page names the app's own files, so what it lists is what is there.
+ */
+function welcomeFiles(site: ProjectSite, opts: NewOptions, frame: Frame): readonly ScaffoldFile[] {
+  const name = site.dir.slice(site.dir.lastIndexOf('/') + 1);
+  const tag = suggestTag(opts.prefix, name, 'counter');
+  const indexFile = `${ROUTES_DIR}/index.fud`;
+  const counterDir = `${COMPONENTS_DIR}/${tag}`;
+  const counterFile = `${counterDir}/${tag}.fud`;
+  const spans = (command: string): string => command.split(' ').map((word) => `<span>${word}</span>`).join(' ');
+  const standalone = site.up === null;
+  const files: readonly (readonly [string, string])[] = [
+    [indexFile, 'This page, at /'],
+    [`${ROUTES_DIR}/index.test.ts`, 'Its unit test'],
+    [`${counterDir}/`, 'The counter above. Every component gets a folder of its own'],
+    frame.own === null
+      ? [frame.href, "The layout every page is written into; it is not this app's"]
+      : [`${LAYOUTS_DIR}/${frame.own}.fud`, 'The &lt;html&gt; around every page'],
+    standalone ? [`${BRAND_DIR}/`, 'The favicon and the font'] : [`../../${LIBS_DIR}/${BRAND_LIB}/`, 'The favicon and the font, shared by the workspace'],
+    [CONFIG_FILE, opts.prefix === '' ? "The app's id" : `The app's id, and the prefix of its tags: ${opts.prefix}-`],
+    [HEADERS_FILES.page, 'The CSP and the headers of every page'],
+    [HEADERS_FILES.assets, 'The cache of the static files'],
+    ...(opts.sw ? ([['sw.json', 'What the Service Worker caches']] as const) : []),
+    standalone ? ['AGENTS.md, .mcp.json', 'For your coding agent'] : ['AGENTS.md, .mcp.json', 'At the root of the workspace, for your coding agent'],
+  ];
+  return [
+    [
+      joinPosix(site.dir, indexFile),
+      renderTemplate('welcome/index.fud', {
+        layoutHref: frame.href,
+        counterHref: hrefBetween(joinPosix(site.dir, indexFile), joinPosix(site.dir, counterFile)),
+        counterDir,
+        counterFile,
+        indexFile,
+        routesDir: `${ROUTES_DIR}/`,
+        name,
+        tag,
+        test: spans(`${runCommand(site, opts.pm)} test`),
+        spec: `${runCommand(site, opts.pm)} spec`,
+        files: files.map(([file, what]) => `        <li><code>${file}</code>${what}</li>`).join('\n'),
+      }),
+    ],
+    [joinPosix(site.dir, counterFile), renderTemplate('welcome/counter.fud', { tag })],
+    [joinPosix(site.dir, counterDir, `${tag}.test.ts`), componentTest(tag)],
   ];
 }
 
