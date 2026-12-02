@@ -20,8 +20,8 @@ aparece.
 | @fudic/compiler | 25 | 24 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 22 | 4 |  | 18 |
-| @fudic/config | 5 | 4 | 1 | 0 |
+| @fudic/vite | 22 | 9 |  | 13 |
+| @fudic/config | 5 | 5 |  | 0 |
 | @fudic/server | 4 | 3 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 38 | 4 | 1 | 33 |
+| @fudic/cli | 38 | 5 |  | 33 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **158** | **89** | **2** | **67** |
+| **Total** | **158** | **96** |  | **62** |
 
 ## Cómo se arreglan
 
@@ -143,9 +143,9 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 1 | La preview no comprime |
 | ✅ 4 | Precargar las fuentes de la guía (→ `config`) |
 | ✅ 5 | Falso positivo de FUD1552 en `isHashedName`; que `/_fudic/` sea de Fudic (→ `config`) |
-| 13 | Los diagnósticos de `sw.json` se pierden |
+| ✅ 13 | Los diagnósticos de `sw.json` se pierden |
 | 15 | `"dev": "preview"` no pinta |
-| 19 | Cualquier opción de `load` anula los `defaults`; nadie lee la opción `prerender` |
+| ✅ 19 | Cualquier opción de `load` anula los `defaults`; nadie lee la opción `prerender` |
 | 52 | `window is not defined` si se lanza vite por su ruta |
 | 53 | Los componentes de `_error.fud` no se activan en el build |
 | 55 | Colorear el código (pospuesto) |
@@ -157,11 +157,11 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 72 | FUD0744 y FUD0890 solo salen al pedir la página, con la pila de Vite |
 | 75 | Quitar un `required` corta la página sin decir nada |
 | 78 | La excepción de un handler o de un `load` no sale en la terminal (con la parte del 73) |
-| 80 | «Cannot GET» de Connect sin `Accept: text/html` |
+| ✅ 80 | «Cannot GET» de Connect sin `Accept: text/html` |
 | ✅ 83 | `originRuntime` no aplica `assets.headers` en una app con `base` |
 | 89 | No ve un catálogo que no existía cuando compiló la página |
-| 92 | El id del build no cambia con la línea `load` ni con `sw.headers` |
-| 113 | Con un error en un `.headers`, `fudic dev` no arranca y vuelca el error como objeto |
+| ✅ 92 | El id del build no cambia con la línea `load` ni con `sw.headers` |
+| ✅ 113 | Con un error en un `.headers`, `fudic dev` no arranca y vuelca el error como objeto |
 
 ### @fudic/config (5)
 
@@ -170,7 +170,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 4 | `"guide": { "preload": [...] }` |
 | ✅ 5 | Plantilla de `assets.headers`, varias rutas por bloque, bloque vacío como error, aviso por la coma |
 | ✅ CLI-9 | `assets.headers` de `fudic new` deja sin caché lo que emite Fudic (se arregla con el 5) |
-| ◐ 96 | `Permissions-Policy` solo se comprueba por su sintaxis (→ `vite`: `fudic dev` sigue mandando el valor tras el `FUD1543`) |
+| ✅ 96 | `Permissions-Policy` solo se comprueba por su sintaxis (y `vite`: `fudic dev` deja de mandar el valor tras el `FUD1543`) |
 | ✅ 100 | Un `baseline` mal escrito trae un `FUD0726` falso; `"2024"` entre comillas (→ `vite`: el `FUD1524` de antes de fallar) |
 
 ### @fudic/server (4)
@@ -268,7 +268,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 20 | `fudic g app` escribe `"/assets/**"` sin el `base` |
 | 30 | `fudic spec` y `fudic test` no escriben en el `.fudlog` (→ `history`) |
 | 90 | `fudic translate` no avisa de un `t()` con una variable, y borra su traducción |
-| ◐ 95 | La plantilla de `page.headers` y `assets.headers` sin `X-Content-Type-Options: nosniff` (→ `vite`: la pila de `FUD1543` en el build) |
+| ✅ 95 | La plantilla de `page.headers` y `assets.headers` sin `X-Content-Type-Options: nosniff` (la pila de `FUD1543` en el build pasa al CLI-11) |
 | CLI-1 | `fudic new` dentro de un repo git hace su propio `git init` |
 | CLI-2 | `fudic new --workspace` dentro de un workspace pnpm crea uno anidado |
 | CLI-3 | Sin Service Worker, el README y `page.headers` siguen hablando de él (→ `config`: `headers/templates.ts`) |
@@ -278,7 +278,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | CLI-7 | No hay generador para la hoja de un layout |
 | ✅ CLI-8 | `fudic preview` y `fudic dev` en una app sirven todas las del monorepo |
 | CLI-10 | No hay generador para una hoja de `styles` |
-| CLI-11 | No hay `fudic build` |
+| CLI-11 | No hay `fudic build` (y con él, sin la pila de Vite tras un error del build) |
 | CLI-12 | No hay generador para un middleware ni para una regla |
 | CLI-13 | La ayuda general no lista `generate pipe` ni `check`; `fmt` no nombra los `.fudapi` |
 | CLI-15 | `fudic --version` enseña la ayuda entera |
@@ -296,7 +296,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | CLI-27 | `fudic preview` no sirve HTTP/2 ni HTTPS, y se cuelga si la app sirve HTTPS |
 | CLI-28 | El proxy de `fudic dev` y `fudic preview` no aborta la petición cuando el navegador la cancela |
 | CLI-29 | `fudic add i18n` deja el `lang="en"` del layout |
-| CLI-30 | `fudic add i18n` no escribe `site`; reescribe el formato de `fudic.json` (→ `vite`: la pila de `FUD1027`) |
+| CLI-30 | `fudic add i18n` no escribe `site`; reescribe el formato de `fudic.json` (la pila de `FUD1027` pasa al CLI-11) |
 | CLI-31 | `fudic preview` anuncia un puerto que otro proceso tiene en IPv6 |
 | CLI-32 | `fudic g showcase` en una app dice «Showcase of  in» |
 | CLI-33 | La página que crea `fudic new` es un «Home» vacío |
@@ -362,7 +362,6 @@ Son textos que no cambian lo que hace el código:
 | 95 | `server` | ¿Avisar cuando llegan cabeceras de un proxy y `trustProxy` está apagado? |
 | CLI-11 | `cli` | ¿Hay un `fudic build`, o el build sigue siendo el script de Vite? |
 | CLI-20 | `cli` | ¿Una opción de `fudic new` o un `fudic add agent <entorno>`? ¿Para qué agentes? |
-| CLI-23 | `cli` | ¿La guía trae la fuente recortada, o la del sistema? |
 | CLI-27 | `cli` | ¿`fudic preview` sirve HTTPS y HTTP/2, o solo detecta el backend en HTTPS y lo dice? |
 
 ## Esfuerzo estimado

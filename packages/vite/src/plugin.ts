@@ -150,6 +150,7 @@ import { policyDeclaresNonce } from './diagnostics.js';
 import {
   checkAssets,
   checkEmitted,
+  acceptedHeadersOf,
   devHeadersOf,
   manifestHeadersOf,
   pageCspOf,
@@ -300,6 +301,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   /** `_error.fud`, out of the route table (SDD-56 §4.8): one per locale (SDD-58 §4.5). */
   let errorPages: readonly RouteBuild[] = [];
   let swConfig: ResolvedSwConfig | null = null;
+  /** What is wrong in `sw.json`: reported in `buildStart`, with the rest of the project's files. */
+  let swDiagnostics: readonly FileDiagnostic[] = [];
   /**
    * The project sheets a style guide of the chain imports, by their `fudic.json` entry: they
    * reach every page through the guide, so no page keeping a rule of them is no dead CSS
@@ -421,6 +424,25 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     page: [...pageNeeds.values()].flat().concat(swConfig === null ? [] : HEAD_NEEDS.boot),
     ...(swConfig === null ? {} : { sw: LINKER_NEEDS }),
   });
+  /**
+   * A file's diagnostics in dev: logged, not thrown, so the server stays up. An error comes out as
+   * its two lines, the warnings one by one.
+   */
+  const sayInDev = (log: Logger, diagnostics: readonly FudDiagnostic[]): void => {
+    try {
+      reporter.report(
+        {
+          warn: (entry) => log.warn(entry.message),
+          error: (entry) => {
+            throw entry;
+          },
+        },
+        diagnostics,
+      );
+    } catch (error) {
+      log.error((error as Error).message);
+    }
+  };
   let writeToDisk = true;
   /** Vite's logger: where the typecheck prints every problem before the build fails once. */
   let logger: Logger | undefined;
@@ -928,7 +950,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       manifestFileName = manifestUrl.startsWith(base) ? manifestUrl.slice(base.length) : 'fudic-routes.json';
       // No `sw.json`, no Service Worker: everything is server/SSG (SDD-20 §4.7).
       const configIo = nodeConfigIo();
-      swConfig = options.sw ? readSwConfig(root, configIo).config : null;
+      const sw = options.sw ? readSwConfig(root, configIo) : { config: null, diagnostics: [] };
+      swConfig = sw.config;
+      swDiagnostics = sw.diagnostics;
       // The workbench's app (SDD-82 §3.8): its pages and flows run with the Service Worker, as
       // `"dev": "preview"` serves it. Dev only, and only with the bench installed in the process.
       if (swConfig !== null && isDev && installedBench() !== undefined) swConfig = { ...swConfig, dev: 'preview' };
@@ -1031,20 +1055,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       const onHeadersFile = (file: string): void => {
         if (!headersFiles.has(slash(file))) return;
         appHeaders = readAppHeaders();
-        const log = server.config.logger;
-        try {
-          reporter.report(
-            {
-              warn: (entry) => log.warn(entry.message),
-              error: (entry) => {
-                throw entry;
-              },
-            },
-            appHeaders.diagnostics,
-          );
-        } catch (error) {
-          log.error((error as Error).message);
-        }
+        sayInDev(server.config.logger, appHeaders.diagnostics);
       };
       // Vite already watches the root, where the three live.
       for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, onHeadersFile);
@@ -1097,7 +1108,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         locales,
         // `page.headers` without its CSP and HSTS (SDD-84 §4.5), read again when a file changes.
         get headers() {
-          return devHeadersOf(manifestHeadersOf(appHeaders.config));
+          return devHeadersOf(manifestHeadersOf(acceptedHeadersOf(appHeaders)));
         },
         // Route discovery is cheap and dev adds/removes files: re-read on each request so a new
         // `.fud` is routable without restarting the server.
@@ -1195,7 +1206,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         const url = (req.url ?? '').split('?')[0] ?? '';
         if (url === manifestUrl) {
           res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify(devManifest(builds, 'dev', '/', devHeadersOf(manifestHeadersOf(appHeaders.config)))));
+          res.end(JSON.stringify(devManifest(builds, 'dev', '/', devHeadersOf(manifestHeadersOf(acceptedHeadersOf(appHeaders))))));
           return;
         }
         // The two bootstraps, and every component's client module (SDD-17 §4.7.1). The
@@ -1213,7 +1224,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
             res.setHeader('Content-Type', 'text/javascript');
             if (id === SW_ID) {
               // `sw.headers` (SDD-84 §4.3), then the two that are fudic's: the scope, and no cache.
-              for (const [name, value] of Object.entries(manifestHeadersOf(appHeaders.config).sw)) res.setHeader(name, value);
+              for (const [name, value] of Object.entries(manifestHeadersOf(acceptedHeadersOf(appHeaders)).sw)) res.setHeader(name, value);
               res.setHeader('Service-Worker-Allowed', base); // root scope
             }
             res.setHeader('Cache-Control', 'no-cache'); // these two govern updates
@@ -1329,9 +1340,17 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //
       // Every batch of `buildStart` goes through `report`, which lets the typecheck speak first.
       await report(this, project.errors);
+      // `sw.json` (SDD-20 §4.7): a file that does not parse leaves the app without a worker, and a
+      // `ttl` that does not read drops its class. Neither is silent.
+      // Dev says them and serves without the worker, as the headers below.
+      if (isDev && logger !== undefined) sayInDev(logger, swDiagnostics);
+      else await report(this, swDiagnostics);
       // The three `.headers` (SDD-84 §4.2): an error in one stops the build, and the file is never
       // replaced by its template — whoever wrote it believes they changed something.
-      await report(this, appHeaders.diagnostics);
+      // Dev says them as it does on a save and carries on without the lines they are in: the same
+      // file gives the same answer whether it was wrong before `fudic dev` started or after.
+      if (isDev && logger !== undefined) sayInDev(logger, appHeaders.diagnostics);
+      else await report(this, appHeaders.diagnostics);
       // The head of every page of an app in two or more languages carries absolute URLs
       // (SDD-58 §4.7), and a prerendered page has no request to take the origin from.
       if (!isDev && locales.length >= 2 && site === undefined) {
@@ -2089,6 +2108,12 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       const buildId = createHash('sha256')
         .update([...Object.keys(bundle), ...link.chunks.map((c) => c.fileName)].sort().join('|'))
         .update(sw === null ? '' : `|${sw.fileName}|${sw.code}`)
+        // And what the worker reads besides its code (finding 92): `fudic-routes.json` has a fixed
+        // name, so a `load` line that changes a route's mode or cache policy moved nothing above,
+        // nor did the headers the manifest carries (`sw.headers` among them). The same browser kept
+        // the old worker and its old manifest.
+        .update(JSON.stringify(builds.map((b) => [b.route.pattern, b.decision, b.analysis.strategy])))
+        .update(JSON.stringify(manifestHeadersOf(appHeaders.config)))
         .digest('hex')
         .slice(0, BUILD_ID_LENGTH);
       // Substituted in the SW's code before it is emitted. A surviving token produces caches

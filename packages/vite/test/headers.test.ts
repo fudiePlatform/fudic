@@ -13,6 +13,7 @@ import {
   builtFilesOf,
   checkAssets,
   checkEmitted,
+  acceptedHeadersOf,
   CSP_NEEDS_FILE,
   cspNeedsJson,
   dedupe,
@@ -53,6 +54,21 @@ describe('what the manifest carries', () => {
     const headers = devHeadersOf(manifestHeadersOf(app().config));
     expect(Object.keys(headers.page)).toEqual(['Referrer-Policy', 'Cross-Origin-Opener-Policy', 'X-Content-Type-Options']);
     expect(headers.sw).toEqual(manifestHeadersOf(app().config).sw);
+  });
+
+  it('dev leaves out a line with an error, in any of the three files (finding 96)', () => {
+    const read = app({
+      'page.headers': 'Permissions-Policy: camera=none\nX-A: 1\n',
+      'sw.headers': "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval'\nPermissions-Policy: camera=none\n",
+      'assets.headers': '/**\n  Permissions-Policy: camera=none\n  X-B: 2\n',
+    });
+    expect(codes(read.diagnostics)).toContain('FUD1543');
+    const accepted = acceptedHeadersOf(read);
+    expect(accepted.page.map((e) => e.name)).toEqual(['X-A']);
+    expect(accepted.sw.map((e) => e.name)).toEqual(['Content-Security-Policy']);
+    expect(accepted.assets[0]!.headers.map((e) => e.name)).toEqual(['X-B']);
+    // Nothing wrong, nothing left out.
+    expect(acceptedHeadersOf(app())).toEqual(app().config);
   });
 
   it('the page CSP, or none', () => {

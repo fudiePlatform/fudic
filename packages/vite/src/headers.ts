@@ -52,6 +52,25 @@ export function devHeadersOf(headers: ManifestHeaders): ManifestHeaders {
   return { ...headers, page };
 }
 
+/**
+ * The headers without the lines an error was found in: what dev serves while the file is wrong.
+ * The build stops on that error; dev says it and carries on, and sending a value it has just
+ * called invalid would make the page behave as if the line were good.
+ */
+export function acceptedHeadersOf(read: HeadersRead): HeadersConfig {
+  const errors = read.diagnostics.filter((d) => d.severity === 'error' && d.span !== undefined);
+  const keep = (file: string, entry: HeaderEntry): boolean =>
+    !errors.some((d) => d.file === file && d.span!.start < entry.span.end && entry.span.start < d.span!.end);
+  return {
+    page: read.config.page.filter((entry) => keep(HEADERS_FILES.page, entry)),
+    sw: read.config.sw.filter((entry) => keep(HEADERS_FILES.sw, entry)),
+    assets: read.config.assets.map((rule) => ({
+      ...rule,
+      headers: rule.headers.filter((entry) => keep(HEADERS_FILES.assets, entry)),
+    })),
+  };
+}
+
 /** The page's CSP as written, `{nonce}` in it, or undefined when the file has none. */
 export function pageCspOf(headers: ManifestHeaders): string | undefined {
   return Object.entries(headers.page).find(([name]) => name.toLowerCase() === CSP)?.[1];

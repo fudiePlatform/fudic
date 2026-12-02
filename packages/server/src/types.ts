@@ -133,8 +133,9 @@ export interface FudicServer {
   /** The response, or `null` when the URL is not the app's: a static file, which the host serves. */
   fetch(request: Request, hooks?: FetchHooks): Promise<Response | null>;
   /**
-   * `_error.fud` as a `404`, for a navigation nothing answered — the host calls it after its own
-   * files. `null` for anything that is not a `GET` or `HEAD` asking for HTML.
+   * The `404` of a URL nothing answered — the host calls it after its own files: `_error.fud` for
+   * a navigation or a client that takes any type (or sends no `Accept`), a problem for one that asks
+   * for JSON, a bare `404` otherwise. `null` for anything that is not a `GET` or `HEAD`.
    */
   notFound(request: Request, hooks?: FetchHooks): Promise<Response | null>;
   /**

@@ -10,7 +10,7 @@
  *  3. only `GET` and `HEAD` go on;
  *  4. a page asked without its locale prefix: a redirect to the language that fits (SDD-58);
  *  5. a route's data endpoint (SDD-20 §4.5);
- *  6. (a page goes to any GET, as a static host serves a file; only `notFound` asks for HTML);
+ *  6. (a page goes to any GET, as a static host serves a file; `notFound` answers by `Accept`);
  *  7. `_error.fud` at its own URL (SDD-56 §4.8);
  *  8. a route: its prerendered HTML with the nonce stamped, or its render as it comes.
  *
@@ -51,6 +51,14 @@ function randomSecret(): string {
 /** The 404 of a URL under `/_fudic/fn/` in an app without functions. */
 function noFunction(): Response {
   return new Response(JSON.stringify({ status: 404, title: 'Not Found', detail: 'no such server function' }), {
+    status: 404,
+    headers: { 'content-type': 'application/problem+json' },
+  });
+}
+
+/** The 404 of a URL nothing answers, for a client that asked for JSON. */
+function problemNotFound(): Response {
+  return new Response(JSON.stringify({ status: 404, title: 'Not Found' }), {
     status: 404,
     headers: { 'content-type': 'application/problem+json' },
   });
@@ -331,7 +339,13 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
   const notFound = async (incoming: Request, hooks?: FetchHooks): Promise<Response | null> => {
     const request = options.trustProxy === true ? publicRequest(incoming) : incoming;
     if (request.method !== 'GET' && request.method !== 'HEAD') return null;
-    if (!(request.headers.get('accept') ?? '').includes('text/html')) return null;
+    // Whatever asked, the answer is the app's and not the host's default page (finding 80): the
+    // error page for a navigation, or for a client that takes anything (`curl`); a
+    // problem for one that asks for JSON; a bare 404 for an image, a script or a sheet.
+    const accept = (request.headers.get('accept') ?? '').trim();
+    if (!accept.includes('text/html') && accept !== '' && accept !== '*/*') {
+      return accept.includes('json') ? problemNotFound() : new Response(null, { status: 404 });
+    }
     const url = new URL(request.url);
     const pathname = pathOf(url);
     const origin = pageOriginOf(request, app.base, false);

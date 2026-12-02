@@ -94,6 +94,20 @@ export function resolveMode(
   facts: PageFacts,
   paramFallback: ParamFallback,
   file = '',
+  prerender = true,
+): ModeResult {
+  const resolved = resolveDeclared(hasParams, facts, paramFallback, file);
+  // `prerender: false` (the plugin's option): no page is written at build time. What would be
+  // `ssg` is rendered when it is asked for, as an `sw` route is — enumerated values included.
+  if (prerender || resolved.decision.mode !== 'ssg') return resolved;
+  return { decision: decision('sw', false, false, false), diagnostics: resolved.diagnostics };
+}
+
+function resolveDeclared(
+  hasParams: boolean,
+  facts: PageFacts,
+  paramFallback: ParamFallback,
+  file: string,
 ): ModeResult {
   const diagnostics: FileDiagnostic[] = [];
   if (facts.strategy.declared && facts.fallback !== undefined) {

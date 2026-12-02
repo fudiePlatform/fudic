@@ -152,6 +152,7 @@ export function discoverRoutes(
       facts,
       options.paramFallback,
       absPath,
+      options.prerender,
     );
     diags.push(...resolved.diagnostics);
     builds.push({ route, absPath, analysis, decision: resolved.decision });

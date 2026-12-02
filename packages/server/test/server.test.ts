@@ -539,12 +539,19 @@ describe('notFound (criterion 42)', () => {
     expect(hints).toHaveBeenCalledOnce();
   });
 
-  it('only for a GET or HEAD that asks for HTML', async () => {
+  it('for a GET or HEAD, answered by what it accepts (finding 80)', async () => {
     const server = createServer(testApp());
     expect(await server.notFound(new Request('http://app.test/x', { method: 'POST', headers: { accept: 'text/html' } }))).toBeNull();
-    expect(await server.notFound(new Request('http://app.test/x.png'))).toBeNull();
-    expect(await server.notFound(new Request('http://app.test/x.png', { headers: { accept: 'image/*' } }))).toBeNull();
     expect((await server.notFound(navigate('/x')))!.status).toBe(404);
+    // `curl` sends `*/*`, and a client may send nothing: the error page, not the host's.
+    for (const headers of [{}, { accept: '*/*' }]) {
+      const page = (await server.notFound(new Request('http://app.test/nope', { headers })))!;
+      expect([page.status, page.headers.get('content-type')]).toEqual([404, 'text/html; charset=utf-8']);
+    }
+    const json = (await server.notFound(new Request('http://app.test/nope', { headers: { accept: 'application/json' } })))!;
+    expect([json.status, json.headers.get('content-type'), await json.text()]).toEqual([404, 'application/problem+json', '{"status":404,"title":"Not Found"}']);
+    const image = (await server.notFound(new Request('http://app.test/x.png', { headers: { accept: 'image/*' } })))!;
+    expect([image.status, await image.text()]).toEqual([404, '']);
   });
 
   it('behind a trusted proxy, the public URL', async () => {

@@ -261,6 +261,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   `build` de la app.
 - **Qué debería hacer.** Un `fudic build` que construya las apps del workspace, o de una con
   `--project`, igual que `dev` y `preview` las sirven. Así el ciclo entero se hace con la CLI.
+- **Vuelto a comprobar el 2026-12-02.** Además de construir con la CLI, un `fudic build` es lo que quita la pila de Rolldown y Vite que sigue a un error del build (el «de paso» del 95 y el `FUD1027` del CLI-30): `vite build` la imprime siempre, y el plugin no puede evitarlo.
 
 ## 12. No hay generador para un middleware ni para una regla
 
@@ -512,6 +513,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   primer momento.
 - **De paso.** `fudic add i18n` reescribe todo `fudic.json` con su propio formato: los objetos que
   `fudic new` deja en una línea (`"globalStyles": { "base": … }`, `"guide"`) pasan a ocupar cuatro.
+- **La pila de `FUD1027`, 2026-12-02.** Es la de `vite build` (ver el «de paso» del 95 en `hallazgos-fudic.md`): el plugin no la puede quitar. Pasa al CLI-11, con un `fudic build` que diga el error sin pila. Queda aquí la parte de la CLI.
 
 
 ## 31. `fudic preview` anuncia un puerto que otro proceso ya tiene en IPv6

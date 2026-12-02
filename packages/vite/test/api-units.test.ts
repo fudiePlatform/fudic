@@ -255,7 +255,13 @@ describe('strategyOfLoad (§4.5)', () => {
       data: { ttl: '5m', policy: 'cache-first' },
       page: { cache: 'persist', ttl: '1h' },
     });
-    expect(strategyOfLoad(load('load page never'))).toEqual({ declared: true, strategy: { page: { cache: 'never' } } });
+    expect(strategyOfLoad(load('load page never'))).toEqual({ declared: false, strategy: { page: { cache: 'never' } } });
+  });
+
+  it('only a mode declares the mode: a ttl or a policy alone leaves it to the defaults (finding 19)', () => {
+    expect(strategyOfLoad(load('load ttl 5m')).declared).toBe(false);
+    expect(strategyOfLoad(load('load cache-first')).declared).toBe(false);
+    expect(strategyOfLoad(load('load ssr ttl 5m')).declared).toBe(true);
   });
 });
 

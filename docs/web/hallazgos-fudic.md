@@ -334,6 +334,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
 - **Cómo se resolvió en la web.** La página «Configuración» lista los diagnósticos como deberían
   salir.
 - **Qué debería hacer.** Reportarlos en el build y en dev, como los del resto de ficheros de la app.
+- **Resuelto el 2026-12-02.** Los diagnósticos de `sw.json` (`FUD0390`, `FUD0392`) salen en el build, con los del resto del proyecto: un `ttl` que no se entiende avisa y un fichero que no se lee para el build. En `fudic dev` salen al arrancar, en sus dos líneas, y el servidor arranca sin Service Worker.
 
 ## 14. El HTML de `page persist` no caduca nunca
 
@@ -407,6 +408,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   - Además, la opción `prerender` del plugin se resuelve (`options.ts:105`) y no la lee nadie.
 - **Qué debería hacer.** Que solo un modo escrito cuente como declarado. Quitar `prerender` o hacer
   que funcione.
+- **Resuelto el 2026-12-02.** Solo un modo escrito en la línea `load` cuenta como declarado: `load ttl 5m` toma el modo de `defaults`, sin `FUD0397`. Y `prerender: false` hace lo que dice la documentación: el build no escribe ninguna página, y las que serían `ssg` se pintan cuando se piden, como una `sw`.
 
 ## 20. Los patrones de `sw.json` llevan el `base`, y la plantilla de `g app` no
 
@@ -1384,6 +1386,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Cómo se resolvió en el tutorial.** No afecta: el tutorial se sigue en el navegador.
 - **Qué debería hacer.** Responder la página de error de la app, o un problema JSON si se pide
   JSON, pero no la página por defecto de Connect, que además dice qué servidor hay detrás.
+- **Resuelto el 2026-12-02.** Lo que nadie responde lo responde la app, en `fudic dev` y en `fudic preview`: la página de error a una navegación, a `*/*` (como `curl`) o sin `Accept`; un problema JSON (`application/problem+json`) a quien pide JSON; y un `404` sin cuerpo a una imagen, un script o una hoja. El «Cannot GET» de Connect ya no sale. El cambio está en `notFound` de `@fudic/server`.
 
 ## 81. Una página `sw` pinta cualquier query string con los datos de la primera
 
@@ -1672,6 +1675,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   paso de `'unsafe-eval'` solo enseña el aviso del build, sin abrir el navegador.
 - **Qué debería hacer.** Que el id incluya el contenido de `fudic-routes.json` y el de
   `sw.headers` (o cualquier cosa que cambie lo que el service worker hace).
+- **Resuelto el 2026-12-02.** El id del build incluye además el modo y la política de cada ruta (lo que dice su línea `load`) y las cabeceras que lleva el manifiesto, `sw.headers` entre ellas: cambiar cualquiera de las dos cosas da un id nuevo y un `fudic-sw.js` nuevo, y el navegador se actualiza.
 
 ## 93. `FUD1548` dice que la app sale sin service worker, pero se instala
 
@@ -1753,6 +1757,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   plantilla de `fudic new` y la línea en `KNOWN` (con el resto de la CLI), y volver a medir con
   Observatory cuando Fudic sirva HTTPS en local (SDD-90).
 - **Resuelto en config, cli y language-server el 2026-12-01.** `fudic new` escribe `X-Content-Type-Options: nosniff` en `page.headers` y en el `/**` de `assets.headers`; la cabecera está en `KNOWN` (el editor completa `nosniff`, da `FUD1543` con otro valor y su hover enlaza a MDN). Los `page.headers` y `assets.headers` de `tutorials/` la llevan, y el tutorial `observatory` ya no tiene el paso de añadirla: medido de nuevo, B+ (80) de entrada y A+ (120, 12 de 12) con `trustProxy`. Queda en vite la pila del «de paso», y la decisión del aviso de `trustProxy`.
+- **La pila del «de paso», 2026-12-02.** No la escribe el plugin: es la de `vite build`, que imprime con `inspect` el error con el que Rolldown envuelve el del plugin, pila incluida. Desde el plugin no se puede quitar sin tocar `Error` de todo el proceso. Se va con un `fudic build` que diga el error él mismo (CLI-11), y se apunta allí. Queda la decisión del aviso de `trustProxy`.
 
 ## 96. `Permissions-Policy` solo se comprueba por su sintaxis
 
@@ -1769,6 +1774,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **De paso.** Con un `FUD1543` en `page.headers`, `fudic dev` escribe el error pero sigue mandando
   el valor que no vale; `pnpm build` sí se para.
 - **Resuelto en config el 2026-12-01.** Se comprueban también los miembros de la lista: solo `*`, `self`, `src` y orígenes entre comillas. `camera=none` es `FUD1543` con «expected camera=() to allow it nowhere». Queda en vite el «de paso»: con el servidor en marcha, `fudic dev` dice el error y sigue mandando el valor.
+- **Resuelto en vite el 2026-12-02.** Mientras un `.headers` tiene un error, `fudic dev` sirve sin la línea del error (en `page.headers`, `sw.headers` y `assets.headers`), al arrancar y al guardar. El build sigue parándose.
 
 ## 97. Un `<script src>` en el cuerpo de una página sale sin nonce, y nadie avisa
 
@@ -2035,3 +2041,4 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Arrancar igual en los dos casos: o no arranca y lo dice en sus dos líneas,
   o arranca y lo dice como al guardar. Hoy el mismo fichero da dos comportamientos según cuándo se
   escriba.
+- **Resuelto el 2026-12-02.** `fudic dev` arranca igual en los dos casos: dice el error en sus dos líneas, como al guardar, y sigue. Lo mismo con un `sw.json` que no se lee.
