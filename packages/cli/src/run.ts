@@ -340,6 +340,13 @@ function sourceOf(cwd: string, file: string, io: ReadIo): string | undefined {
   return io.exists(path) ? io.read(path) : undefined;
 }
 
+/** A component or a page with `--purpose`: its history starts with it (CLI-21). */
+async function started(planned: Promise<Plan>, command: { readonly opts: BaseOptions; readonly purpose?: string }, deps: RunDeps): Promise<Plan> {
+  const plan = await planned;
+  if (command.purpose === undefined) return plan;
+  return (await import('./plans/history.js')).withPurpose(plan, command.purpose, command.opts, deps.readIo, deps.history);
+}
+
 /**
  * The plan of a command. Each plan is imported when its command runs and not before (BUG-51):
  * between them they load the compiler, the formatter and the typecheck, and `fudic --help` or
@@ -367,9 +374,9 @@ export async function planOf(
     case 'lib':
       return (await import('./plans/lib.js')).planLib(command.name, command.opts, io);
     case 'component':
-      return (await import('./plans/component.js')).planComponent(command.tag, command.opts, io);
+      return started((await import('./plans/component.js')).planComponent(command.tag, command.opts, io), command, deps);
     case 'page':
-      return (await import('./plans/page.js')).planPage(command.route, command.opts, io);
+      return started((await import('./plans/page.js')).planPage(command.route, command.opts, io), command, deps);
     case 'layout':
       return (await import('./plans/layout.js')).planLayout(command.name, command.opts, io);
     case 'snippet':

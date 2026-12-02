@@ -66,6 +66,7 @@
     <tr><td><code>--slot</code></td><td>Pone un <code>&lt;slot&gt;</code> en el markup, para que el componente pinte lo que le pongan dentro.</td></tr>
     <tr><td><code>--no-style</code></td><td>Sin <code>&lt;style&gt;</code>.</td></tr>
     <tr><td><code>--in &lt;file&gt;</code></td><td>Además lo enlaza desde esa página o ese layout, con su <code>&lt;link rel="component"&gt;</code>. Se repite.</td></tr>
+    <tr><td><code>--purpose &lt;text&gt;</code></td><td>Para qué sirve, en una frase. Es la primera línea de su <a href="/docs/testing/history#fudlog"><code>.fudlog</code></a>, la misma que escribe el MCP al crear un componente.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
     <tr><td><code>--force</code></td><td>Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.</td></tr>
   </tbody>

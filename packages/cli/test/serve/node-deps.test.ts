@@ -149,15 +149,31 @@ describe('nodeServeDeps', () => {
     await expect(deps.ready(1, '/')).rejects.toThrow('nothing answered on port 1 within 60 s');
   });
 
-  it('rejects a port that is taken', async () => {
-    const taken = createServer();
+  // CLI-31: `localhost` is `::1` before `127.0.0.1`; a server on either one has the port.
+  it.each(['::1', '127.0.0.1'])('takes the next port when another server has it on %s', async (host) => {
     const port = await deps.freePort();
-    await deps.listen(taken, port);
+    const other = createServer();
+    await new Promise<void>((resolve) => other.listen(port, host, () => resolve()));
+    const proxy = createServer();
     try {
-      await expect(deps.listen(createServer(), port)).rejects.toThrow(/EADDRINUSE/u);
+      const listening = await deps.listen(proxy, port);
+      expect(listening.server).toBe(proxy);
+      expect(listening.port).toBeGreaterThan(port);
     } finally {
-      taken.close();
+      proxy.close();
+      other.close();
     }
+  });
+
+  it('takes the port it is given when nothing has it', async () => {
+    const port = await deps.freePort();
+    const proxy = createServer();
+    expect((await deps.listen(proxy, port)).port).toBe(port);
+    proxy.close();
+  });
+
+  it('rejects a port no server can have', async () => {
+    await expect(deps.listen(createServer(), 70_000)).rejects.toThrow(/port/u);
   });
 
   it('is stopped by Ctrl-C, or by whoever started it', async () => {

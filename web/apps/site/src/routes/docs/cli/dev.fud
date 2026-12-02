@@ -46,7 +46,7 @@
   </thead>
   <tbody>
     <tr><td><code>--project &lt;name&gt;</code></td><td>Solo esa app.</td></tr>
-    <tr><td><code>--port &lt;n&gt;</code></td><td>El puerto. Por defecto, 5173.</td></tr>
+    <tr><td><code>--port &lt;n&gt;</code></td><td>El puerto. Por defecto, 5173. Si otro servidor ya lo tiene, por IPv4 o por IPv6, sirve en el siguiente libre y lo dice.</td></tr>
   </tbody>
 </table>
 

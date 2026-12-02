@@ -66,6 +66,7 @@
     <tr><td><code>--server</code></td><td>Crea la página con un <code>load</code>, declarado en su <code>.fudapi</code> e implementado en <code>src/server</code>. Añade <code>@@fudic/http</code> al proyecto si no lo tiene.</td></tr>
     <tr><td><code>--sections &lt;a,b&gt;</code></td><td>Rellena solo esas secciones del layout. Por defecto, todas.</td></tr>
     <tr><td><code>--skip-test</code></td><td>Sin test unitario.</td></tr>
+    <tr><td><code>--purpose &lt;text&gt;</code></td><td>Para qué sirve, en una frase. Es la primera línea de su <a href="/docs/testing/history#fudlog"><code>.fudlog</code></a>, la misma que escribe el MCP al crear una página.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
     <tr><td><code>--force</code></td><td>Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.</td></tr>
   </tbody>

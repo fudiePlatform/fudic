@@ -31,6 +31,12 @@ export interface AppProcess {
 export type AppStream = 'out' | 'err';
 
 /** What serving needs of the machine; the CLI gives the real one, a test a fake. */
+/** The proxy, listening, and the port it got. */
+export interface Listening {
+  readonly server: Server;
+  readonly port: number;
+}
+
 export interface ServeDeps {
   /** A port nothing listens on. */
   freePort(): Promise<number>;
@@ -41,8 +47,11 @@ export interface ServeDeps {
   start(app: ServedApp, kind: ServeKind, port: number, line: (text: string, stream: AppStream) => void): AppProcess;
   /** Resolves once something answers on `port`; rejects when nothing does in time. */
   ready(port: number, base: string): Promise<void>;
-  /** Listen on `port` with the proxy; resolves with the server once it listens. */
-  listen(server: Server, port: number): Promise<Server>;
+  /**
+   * Listen with the proxy on `port`, or on the next one when something else has it; resolves
+   * with the server once it listens, and the port it took.
+   */
+  listen(server: Server, port: number): Promise<Listening>;
   /** Resolves when the user stops it: Ctrl-C. */
   stopped(): Promise<void>;
   out(text: string): void;
@@ -115,14 +124,31 @@ export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[]
         deps.out(`${backend.prefix}started in ${duration(deps.now() - started)}\n`);
       }),
     );
-    const server = await deps.listen(createProxy(backends), port);
-    deps.out(serveBanner(kind, apps, port, deps.now() - started));
+    const { server, port: at } = await deps.listen(createProxy(backends), port);
+    // As Vite says it when its own port is taken: the banner below is the one to open.
+    if (at !== port) deps.out(`\n  port ${port} is in use by another server: serving on ${at}\n`);
+    deps.out(serveBanner(kind, apps, at, deps.now() - started));
     await deps.stopped();
     server.close();
     return 0;
   } finally {
     for (const app of running) app.stop();
   }
+}
+
+/**
+ * Something listens on `port` of this machine, as the browser will reach it: `localhost` is
+ * `::1` before `127.0.0.1`, and a listen on every address does not see a server on `::1` alone
+ * (CLI-31). A machine without IPv6 refuses the probe of `::1` for another reason: not in use.
+ */
+async function inUse(port: number): Promise<boolean> {
+  const taken = (host: string): Promise<boolean> =>
+    new Promise((resolve) => {
+      const probe = createNetServer();
+      probe.once('error', (error: NodeJS.ErrnoException) => resolve(error.code === 'EADDRINUSE'));
+      probe.listen({ port, host, exclusive: true }, () => probe.close(() => resolve(false)));
+    });
+  return (await taken('::1')) || (await taken('127.0.0.1'));
 }
 
 /** The real machine. */
@@ -165,11 +191,14 @@ export function nodeServeDeps(): ServeDeps {
       }
       throw new Error(`nothing answered on port ${port} within 60 s`);
     },
-    listen: (server, port) =>
-      new Promise((resolve, reject) => {
+    listen: async (server, port) => {
+      let at = port;
+      while (await inUse(at)) at += 1;
+      return new Promise((resolve, reject) => {
         server.once('error', reject);
-        server.listen(port, () => resolve(server));
-      }),
+        server.listen(at, () => resolve({ server, port: at }));
+      });
+    },
     // Ctrl-C, or whoever started it asking it to stop: either way the apps stop with it.
     stopped: () =>
       new Promise((resolve) => {

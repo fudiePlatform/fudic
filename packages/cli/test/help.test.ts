@@ -110,6 +110,7 @@ Options
   --slot             put a <slot> in the markup
   --no-style         no <style>
   --in <file>        also link it from that page or layout; repeatable
+  --purpose <text>   what it is for, in one sentence: the first line of its .fudlog
   --dry-run          show what it would create; writes nothing
   --force            overwrite files that already exist
 
@@ -326,8 +327,8 @@ describe('a usage error (§6.8)', () => {
 
   it('lists the flags the command takes under an unknown one', () => {
     const cases: readonly (readonly [readonly string[], Topic, string])[] = [
-      [['g', 'c', 'x', '--zz'], 'generate component', '--project, --dir, --in, --no-style, --slot, --skip-test, --skip-spec, --dry-run, --force'],
-      [['g', 'p', 'x', '--zz'], 'generate page', '--project, --dir, --layout, --server, --sections, --skip-test, --dry-run, --force'],
+      [['g', 'c', 'x', '--zz'], 'generate component', '--project, --dir, --in, --no-style, --slot, --skip-test, --skip-spec, --purpose, --dry-run, --force'],
+      [['g', 'p', 'x', '--zz'], 'generate page', '--project, --dir, --layout, --server, --sections, --skip-test, --purpose, --dry-run, --force'],
       [['g', 'l', 'x', '--zz'], 'generate layout', '--project, --dir, --sections, --no-head, --skip-test, --dry-run, --force'],
       [['g', 'a', 'x', '--zz'], 'generate app', '--dir, --id, --prefix, --no-sw, --uses, --base, --layout, --locale, --dry-run, --force'],
       [['g', 'pipe', 'x', '--zz'], 'generate pipe', '--project, --on, --dry-run, --force'],

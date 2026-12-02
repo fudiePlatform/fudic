@@ -232,6 +232,49 @@ describe('fudic history (criterion 14)', () => {
   });
 });
 
+describe('g component and g page --purpose (CLI-21)', () => {
+  const LAYOUT = '<!DOCTYPE html>\n<html lang="en">\n  <head>\n    @RenderHead()\n  </head>\n  <body>@RenderBody()</body>\n</html>\n';
+  const demo = (entries: Readonly<Record<string, string>> = {}): MemoryFs => projectFs(entries, CWD, { id: 'demo', kind: 'app', prefix: 'demo' });
+  const histories = (fs: MemoryFs): string[] =>
+    [...fs.files.entries()].filter(([path]) => path.endsWith('.fudlog')).map(([path, text]) => `${path.slice(path.lastIndexOf('/') + 1)}: ${text}`);
+
+  it('starts the history of a component with why it exists, by the person who ran it', async () => {
+    const fs = demo();
+    const { code, out } = await cli(['g', 'c', 'nav', '--purpose', '  Main navigation of the site '], fs);
+    expect(code).toBe(0);
+    expect(histories(fs)).toEqual(['demo-nav.fudlog: 2026-10-22T10:02Z d4e5f6a started     by Pedro-Hurtado  "Main navigation of the site"\n']);
+    expect(out).toContain('\nIts history starts in src/components/demo-nav/demo-nav.fudlog: "Main navigation of the site"\n');
+  });
+
+  it('and of a page, whose plan lists the .fudlog with its other files', async () => {
+    const fs = demo({ 'src/layouts/_layout.fud': LAYOUT });
+    const { code, out } = await cli(['g', 'p', 'about', '--purpose', 'Who we are'], fs);
+    expect(code).toBe(0);
+    expect(histories(fs)).toEqual(['about.fudlog: 2026-10-22T10:02Z d4e5f6a started     by Pedro-Hurtado  "Who we are"\n']);
+    expect(out).toContain('create  src/routes/about.fudlog');
+  });
+
+  it('writes no history without a purpose, with a blank one, or when the piece is not created', async () => {
+    for (const purpose of [[], ['--purpose', '   ']]) {
+      const fs = demo();
+      await cli(['g', 'c', 'nav', ...purpose], fs);
+      expect(histories(fs)).toEqual([]);
+    }
+    const fs = demo();
+    await cli(['g', 'c', 'nav'], fs);
+    const { code } = await cli(['g', 'c', 'nav', '--purpose', 'Again'], fs);
+    expect(code).toBe(1);
+    expect(histories(fs)).toEqual([]);
+  });
+
+  it('is in the help of both', async () => {
+    for (const topic of ['component', 'page']) {
+      const { out } = await cli(['g', topic, '--help'], demo());
+      expect(out).toContain('--purpose <text>');
+    }
+  });
+});
+
 describe('the command line of the three', () => {
   const error = (argv: readonly string[]): string | undefined => {
     const parsed = parseArgs(argv);

@@ -60,8 +60,8 @@ export type ParsedCommand =
   | { readonly kind: 'pipe'; readonly name: string; readonly opts: PipeOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'style'; readonly name: string; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'add'; readonly module: string; readonly opts: AddOptions; readonly flags: GlobalFlags }
-  | { readonly kind: 'component'; readonly tag: string; readonly opts: ComponentOptions; readonly flags: GlobalFlags }
-  | { readonly kind: 'page'; readonly route: string; readonly opts: PageOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'component'; readonly tag: string; readonly opts: ComponentOptions; readonly flags: GlobalFlags; readonly purpose?: string }
+  | { readonly kind: 'page'; readonly route: string; readonly opts: PageOptions; readonly flags: GlobalFlags; readonly purpose?: string }
   | { readonly kind: 'layout'; readonly name: string; readonly opts: LayoutOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'spec'; readonly name: string; readonly opts: SpecOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'flow'; readonly name: string; readonly opts: SpecOptions; readonly flags: GlobalFlags }
@@ -158,7 +158,7 @@ interface Tokens {
 function tokenize(argv: readonly string[]): Tokens {
   const positionals: string[] = [];
   const flags = new Map<string, string[]>();
-  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site']);
+  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site', 'purpose']);
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i] ?? '';
@@ -193,6 +193,15 @@ function single(tokens: Tokens, name: string, fallback: string): string {
 
 function bool(tokens: Tokens, name: string): boolean {
   return tokens.flags.has(name);
+}
+
+/**
+ * `--purpose "<text>"`: why a component or a page exists, in the user's words — the `started`
+ * line its history begins with, as the MCP writes it. Blank is the same as not given.
+ */
+function purposeOf(tokens: Tokens): { readonly purpose?: string } {
+  const purpose = tokens.flags.get('purpose')?.at(-1)?.trim();
+  return purpose === undefined || purpose === '' ? {} : { purpose };
 }
 
 /** `--sections a,b --sections c` → `['a','b','c']`. */
@@ -588,7 +597,7 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
     }
 
     case 'component': {
-      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'in', 'no-style', 'slot', 'skip-test', 'skip-spec'], topic);
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'in', 'no-style', 'slot', 'skip-test', 'skip-spec', 'purpose'], topic);
       if (unknown !== null) return unknown;
       const opts: ComponentOptions = {
         ...base,
@@ -600,11 +609,11 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
         test: !bool(tokens, 'skip-test'),
         spec: !bool(tokens, 'skip-spec'),
       };
-      return { kind: 'component', tag: name, opts, flags };
+      return { kind: 'component', tag: name, opts, flags, ...purposeOf(tokens) };
     }
 
     case 'page': {
-      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'layout', 'server', 'sections', 'skip-test'], topic);
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'layout', 'server', 'sections', 'skip-test', 'purpose'], topic);
       if (unknown !== null) return unknown;
       const forced = tokens.flags.get('layout')?.at(-1);
       const opts: PageOptions = {
@@ -616,7 +625,7 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
         sections: list(tokens, 'sections'),
         test: !bool(tokens, 'skip-test'),
       };
-      return { kind: 'page', route: name, opts, flags };
+      return { kind: 'page', route: name, opts, flags, ...purposeOf(tokens) };
     }
 
     case 'layout': {

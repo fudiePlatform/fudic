@@ -81,8 +81,19 @@ function forward(req: IncomingMessage, res: ServerResponse, ports: readonly numb
     answer.pipe(res);
   });
   upstream.on('error', () => {
+    // Cut below by the browser that left, or by the app once it had begun to answer: there is
+    // no one to tell, or no status left to change.
+    if (res.headersSent || res.destroyed) {
+      res.destroy();
+      return;
+    }
     res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' });
     res.end('502 the app did not answer');
+  });
+  // The browser cancelled — a search superseded by the next key —: the app is told so, as it is
+  // in production, and its `ctx.signal` aborts instead of the handler running to the end.
+  res.on('close', () => {
+    if (!res.writableFinished) upstream.destroy();
   });
   if (rest.length > 0) upstream.end();
   else req.pipe(upstream);

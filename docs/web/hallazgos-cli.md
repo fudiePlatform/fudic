@@ -373,6 +373,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   forma de darlo, así que una pieza creada a mano empieza su historial sin él.
 - **Cómo se resolvió.** Se creó sin propósito: `fudic g c nav --slot`.
 - **Qué debería hacer.** Aceptar `--purpose` en `g component` y `g page`, igual que el MCP.
+- **Resuelto el 2026-12-02.** `g component` y `g page` aceptan `--purpose "<text>"`: el `.fudlog` de la pieza empieza con su línea `started`, con la persona de git, como la escribe el MCP. La salida dice dónde empieza su historia.
 
 ## 22. `g error-page --layout` resuelve la ruta de tres formas distintas
 
@@ -497,6 +498,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   `pnpm preview`.
 - **Qué debería hacer.** Que el proxy aborte la petición al backend cuando el cliente cierra la
   suya, para que `ctx.signal` funcione igual que en producción.
+- **Resuelto el 2026-12-02.** Cuando el navegador cierra la petición antes de recibir la respuesta entera, el proxy corta la suya con la app, y el `ctx.signal` del handler se aborta como en producción.
 
 ## 29. `fudic add i18n` deja el `lang="en"` del layout
 
@@ -536,6 +538,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   preview no se tocó.
 - **Qué debería hacer.** Comprobar el puerto en `localhost` como lo resolverá el navegador (IPv4 e
   IPv6), y pasar al siguiente libre o fallar con un mensaje, como hace Vite con `strictPort`.
+- **Resuelto el 2026-12-02.** Antes de escuchar, comprueba el puerto en `::1` y en `127.0.0.1`. Si otro servidor lo tiene, sirve en el siguiente libre y lo dice («port 4173 is in use by another server: serving on 4174»), y el banner anuncia ese.
 
 ## 32. `fudic g showcase` en una app dice «Showcase of  in»
 
@@ -575,6 +578,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué debería hacer.** Saltarse la raíz solo cuando su script es el mismo `fudic test` (o
   `fudic spec`), o cuando el fichero declara `packages`; si no, ejecutarla como cualquier
   proyecto.
+- **Resuelto el 2026-12-02.** Desde la raíz, un proyecto se salta solo si su script es el mismo `fudic test` (o `fudic spec`). Una app sola con un `pnpm-workspace.yaml` de ajustes ejecuta su `vitest run`.
 
 ## 35. Once tests de la suite de `@fudic/cli` fallan sin que nadie los haya tocado
 

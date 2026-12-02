@@ -53,6 +53,19 @@ componente; falta verlo en el navegador.
 3. El editor lo subraya con `FUD0744`, la terminal lo dice una vez y sin pila, y la página
    muestra el overlay. Al corregirlo, la terminal dice «the typecheck is clean again».
 
+## CLI (en curso)
+
+### CLI-28. La cancelación llega al handler en `fudic dev`
+
+1. En una copia de `tutorials/live-search`, `npx fudic dev` y abre la búsqueda.
+2. Escribe deprisa varias letras. En la terminal, el handler que escucha
+   `ctx.signal.addEventListener('abort', …)` dice «cancelled "t"», «cancelled "te"»… como con
+   `pnpm preview`.
+3. Lo mismo con `pnpm build` y `npx fudic preview`.
+
+Comprobado con un servidor de prueba detrás del proxy y un cliente que cancela; falta verlo con
+la app y el navegador.
+
 ## Pendientes de antes
 
 ### 34. `Ctrl+/` comenta con el de VS Code

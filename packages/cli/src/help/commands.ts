@@ -50,6 +50,7 @@ interface CommandHelp {
 
 const DRY_RUN = ['--dry-run', 'show what it would create; writes nothing'] as const;
 const FORCE = ['--force', 'overwrite files that already exist'] as const;
+const PURPOSE = ['--purpose <text>', 'what it is for, in one sentence: the first line of its .fudlog'] as const;
 const IN_APP = ['--project <name>', 'the app to add it to   (default: the one you are in)'] as const;
 const IN_PROJECT = ['--project <name>', 'the app or library to add it to   (default: the one you are in)'] as const;
 
@@ -126,6 +127,7 @@ A name with a hyphen, like "shop-button", is used as it is.`,
       ['--slot', 'put a <slot> in the markup'],
       ['--no-style', 'no <style>'],
       ['--in <file>', 'also link it from that page or layout; repeatable'],
+      PURPOSE,
       DRY_RUN,
       FORCE,
     ],
@@ -151,6 +153,7 @@ The file is src/routes/about.fud, src/routes/blog/[slug].fud, src/routes/index.f
       ['--server', 'with a load declared in its .fudapi and implemented in src/server'],
       ['--sections <a,b>', 'fill only these sections of the layout   (default: all)'],
       ['--skip-test', 'no unit test'],
+      PURPOSE,
       DRY_RUN,
       FORCE,
     ],

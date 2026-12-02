@@ -57,18 +57,28 @@ function scriptOf(path: string, kind: CheckKind, io: ReadIo): string | undefined
   }
 }
 
+/**
+ * A script that is this very command: running it would run `fudic test` inside `fudic test`.
+ * The root of a workspace keeps one, to run every project; an app on its own whose
+ * `pnpm-workspace.yaml` only holds pnpm's settings keeps `vitest run`, and that one runs.
+ */
+function runsItself(kind: CheckKind, script: string): boolean {
+  const words = script.split(/[\s;&|]+/u);
+  return words.some((word, i) => word === 'fudic' && words[i + 1] === kind);
+}
+
 function commandFor(kind: CheckKind, cwd: string, path: string, label: string, script: string): CheckCommand {
   return { command: 'pnpm', args: ['--silent', 'run', kind], dir: relativeTo(cwd, path) || '.', label, script };
 }
 
 export function planCheck(kind: CheckKind, opts: TargetedOptions, io: ReadIo = nodeReadIo()): Promise<CheckPlan> {
   const root = workspaceRoot(opts.cwd, io);
-  // At the root itself: every project with the script. The root's own `test` script is this
-  // command, so the root is never one of them.
+  // At the root itself: every project with the script. A root whose own script is this
+  // command is not one of them; a project that lives at the root with a script of its own is.
   if (opts.project === undefined && root !== null && root === toPosix(absolute(opts.cwd, '.'))) {
     const commands = findProjects(root, io).flatMap((project) => {
-      const script = project.path === root ? undefined : scriptOf(project.path, kind, io);
-      return script === undefined ? [] : [commandFor(kind, opts.cwd, project.path, project.name, script)];
+      const script = scriptOf(project.path, kind, io);
+      return script === undefined || runsItself(kind, script) ? [] : [commandFor(kind, opts.cwd, project.path, project.name, script)];
     });
     return Promise.resolve(checkPlan(kind, commands));
   }

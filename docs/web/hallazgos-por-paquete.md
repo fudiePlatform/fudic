@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 38 | 17 |  | 21 |
+| @fudic/cli | 38 | 21 |  | 17 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 6 |  | 6 |
-| **Total** | **157** | **120** |  | **37** |
+| **Total** | **157** | **124** |  | **33** |
 
 ## Cómo se arreglan
 
@@ -286,20 +286,20 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-18 | `fudic accept --dry-run` dice `(in )` |
 | ✅ CLI-19 | `g api` añade `@fudic/http` con versión fija dentro de un workspace, y fuera de orden |
 | CLI-20 | `fudic new` solo configura el MCP para Claude Code (la parte que queda) |
-| CLI-21 | `g component` y `g page` no aceptan `--purpose` |
+| ✅ CLI-21 | `g component` y `g page` no aceptan `--purpose` |
 | CLI-22 | `g error-page --layout` resuelve la ruta de tres formas (el «Created … in », resuelto) |
 | ✅ CLI-23 | La guía de `fudic new` trae una fuente de 344 KB y su cursiva de 379 KB |
 | ✅ CLI-24 | `g api` y `g page --server` instalan `@fudic/http` sin decirlo |
 | ✅ CLI-25 | `g style` deja la hoja en la raíz del proyecto; «Created … in » |
 | ✅ CLI-26 | `g form` y `add forms` no añaden `@fudic/http`: los dos la añaden |
 | CLI-27 | `fudic preview` no sirve HTTP/2 ni HTTPS, y se cuelga si la app sirve HTTPS |
-| CLI-28 | El proxy de `fudic dev` y `fudic preview` no aborta la petición cuando el navegador la cancela |
+| ✅ CLI-28 | El proxy de `fudic dev` y `fudic preview` no aborta la petición cuando el navegador la cancela |
 | ✅ CLI-29 | `fudic add i18n` deja el `lang="en"` del layout |
 | ✅ CLI-30 | `fudic add i18n` no escribe `site`; reescribe el formato de `fudic.json` (la pila de `FUD1027` pasa al CLI-11) |
-| CLI-31 | `fudic preview` anuncia un puerto que otro proceso tiene en IPv6 |
+| ✅ CLI-31 | `fudic preview` anuncia un puerto que otro proceso tiene en IPv6 |
 | ✅ CLI-32 | `fudic g showcase` en una app dice «Showcase of  in» |
 | CLI-33 | La página que crea `fudic new` es un «Home» vacío |
-| CLI-34 | `fudic test` y `fudic spec` no ejecutan nada en una app con `pnpm-workspace.yaml` |
+| ✅ CLI-34 | `fudic test` y `fudic spec` no ejecutan nada en una app con `pnpm-workspace.yaml` |
 | CLI-35 | Once tests de la suite fallan: pares de `diagnostics/fixtures` que faltan o se han quedado atrás, y la instantánea de `fudic new` |
 | ✅ CLI-36 | La ayuda de `fudic guide` y de `g guide` no está al día |
 

@@ -500,6 +500,17 @@ describe('fudic test · fudic spec', () => {
     expect(plan.shared).toBe(true);
   });
 
+  // CLI-34: pnpm 11 keeps its settings in pnpm-workspace.yaml, so an app on its own can have one.
+  it('in a standalone app with a pnpm-workspace.yaml of settings only, still runs its own', async () => {
+    const fs = new MemoryFs({}, ROOT);
+    await cli(fs, 'new', 'solo', '--cwd', ROOT);
+    fs.write(`${ROOT}/solo/pnpm-workspace.yaml`, "overrides:\n  vitest: '4.1.9'\n");
+    for (const kind of ['test', 'spec'] as const) {
+      const plan = await planCheck(kind, { cwd: `${ROOT}/solo`, force: false }, fs);
+      expect(plan.commands.map((c) => [c.dir, c.label])).toEqual([['.', 'solo']]);
+    }
+  });
+
   it('says there is no project outside every project, and runs nothing', async () => {
     const fs = new MemoryFs({ 'x/readme.md': '#' }, ROOT);
     const { code, out, commands } = await cli(fs, 'test', '--cwd', `${ROOT}/x`);

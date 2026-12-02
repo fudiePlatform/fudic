@@ -172,6 +172,8 @@ describe('duration', () => {
 function fakeDeps(
   options: {
     readonly failReady?: boolean;
+    /** How many ports after the one asked for are in use. */
+    readonly taken?: number;
     /** What each app's Vite writes, by app name, the moment it starts. */
     readonly lines?: Readonly<Record<string, readonly (readonly [string, AppStream])[]>>;
     /** What `now()` answers, one after another; then the last. */
@@ -198,7 +200,7 @@ function fakeDeps(
     },
     listen: (server: Server, port: number) => {
       log.push(`listen ${port}`);
-      return Promise.resolve({ close: () => log.push('close') } as unknown as Server);
+      return Promise.resolve({ server: { close: () => log.push('close') } as unknown as Server, port: port + (options.taken ?? 0) });
     },
     stopped: () => stoppedOnce,
     out: (text) => log.push(`out ${text}`),
@@ -272,6 +274,17 @@ describe('serveWorkspace', () => {
     await serving;
     expect(machine.log.filter((l) => l.startsWith('err '))).toEqual(['err   web     \u001b[31mkept\u001b[39m\n']);
     expect(machine.log.filter((l) => l.includes('VITE') || l.includes('➜') || l.includes('412'))).toEqual([]);
+  });
+
+  it('says the port it serves on when the one asked for is taken (CLI-31)', async () => {
+    const apps = [served('web', '/')];
+    const machine = fakeDeps({ times: [0, 850, 900], taken: 1 });
+    const serving = serveWorkspace('preview', apps, 4173, machine.deps);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    machine.stop();
+    expect(await serving).toBe(0);
+    expect(machine.log).toContain('out \n  port 4173 is in use by another server: serving on 4174\n');
+    expect(machine.log).toContain(`out ${serveBanner('preview', apps, 4174, 900)}`);
   });
 
   it('stops what it started when an app never answers', async () => {
