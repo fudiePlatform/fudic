@@ -21,19 +21,28 @@ import {
   type GuidePiece,
   type GuideSheet,
 } from '@fudic/compiler';
-import { dirname } from 'node:path';
+import { dirname, posix } from 'node:path';
 import { entryGuide, readPackageGuide, specFrom, type PackageGuide } from './guide.js';
 import type { HostStyle } from './transform.js';
-import { FUD0741, type FileDiagnostic } from '@fudic/diagnostics';
+import { FUD0741, FUD1590, type FileDiagnostic } from '@fudic/diagnostics';
 import {
   baselineContextOf,
+  CONFIG_FILE,
   readProjectConfig,
   readProjectStyles,
   type ConfigIo,
   type ProjectConfig,
   type ProjectStyleFile,
 } from '@fudic/config';
-import { dependencyChain, owningPackage, type PackageFs } from '@fudic/resolve';
+import {
+  chainGuide,
+  dependencyChain,
+  owningPackage,
+  readPackagePieces,
+  type ChainGuide,
+  type FudicPackage,
+  type GuideFs,
+} from '@fudic/resolve';
 
 export interface StylesResult {
   /** `globalStyles`, in adoption order: every component of the project adopts them. */
@@ -101,7 +110,7 @@ export interface PackageSheets {
  */
 export class ProjectStyleChains {
   readonly #root: string;
-  readonly #io: PackageFs;
+  readonly #io: GuideFs;
   readonly #config: ConfigIo;
   /** Package root → the sheets it declares itself. */
   readonly #own = new Map<string, StylesResult>();
@@ -111,7 +120,7 @@ export class ProjectStyleChains {
   readonly #ofFile = new Map<string, PackageSheets>();
   readonly #diagnostics: FileDiagnostic[] = [];
 
-  constructor(root: string, io: PackageFs) {
+  constructor(root: string, io: GuideFs) {
     // Under its real name, because that is the spelling `owningPackage` answers with: a
     // build whose root is reached through a symlink would otherwise read its own sheets
     // twice, under two keys, and report what it found about them twice too.
@@ -142,11 +151,14 @@ export class ProjectStyleChains {
     const sheets = readStyles(key, config, this.#config);
     const globals = sheets.global.map((s) => s.file);
     const read = readPackageGuide(key, config, globals, this.#io);
+    // A folder of pieces that is not there: said once, by the package that declares it (SDD-89).
+    const pieces = config === null ? undefined : readPackagePieces({ name: '', root: key, config }, this.#io);
+    const missing = pieces !== undefined && !('dir' in pieces) ? [pieces] : [];
     // A piece is adopted like any sheet of `styles`, and is checked like one: no `@import`,
     // and no rule that only the document can match.
     const result: StylesResult = {
       ...sheets,
-      errors: [...sheets.errors, ...read.errors, ...read.files.flatMap(importErrors)],
+      errors: [...sheets.errors, ...read.errors, ...missing, ...read.files.flatMap(importErrors)],
       warnings: [...sheets.warnings, ...read.warnings, ...read.files.flatMap(lintOne)],
       ...(read.guide === undefined ? {} : { guide: read.guide }),
     };
@@ -242,6 +254,58 @@ export class ProjectStyleChains {
     return owner;
   }
 
+  /** Diagnostics already said about a chain's guide: a chain is read once per package that has one. */
+  readonly #said = new Set<string>();
+
+  #say(found: readonly FileDiagnostic[]): void {
+    for (const d of found) {
+      const id = `${d.code}|${d.file}|${d.message}`;
+      if (this.#said.has(id)) continue;
+      this.#said.add(id);
+      this.#diagnostics.push(d);
+    }
+  }
+
+  /**
+   * The guide of a chain when some package of it extracts files (SDD-89 §4.1), or `undefined`
+   * when it receives the base guide untouched — which is every chain before this SDD.
+   */
+  #replacedGuide(packageRoot: string, chain: readonly FudicPackage[]): ChainGuide | undefined {
+    const file = packageRoot === this.#root ? CONFIG_FILE : (chain.at(-1)?.name ?? packageRoot);
+    const guide = chainGuide(chain, this.#io, file);
+    if (guide === undefined || guide.extracted.size === 0) return undefined;
+    this.#say(guide.diagnostics);
+    return guide;
+  }
+
+  /** The base guide as `replaced` makes it, with what reading the extracted files had to say. */
+  #guideOf(pkg: FudicPackage, own: StylesResult, replaced: ChainGuide): PackageGuide {
+    const read = readPackageGuide(pkg.root, pkg.config, own.global.map((s) => s.file), this.#io, replaced);
+    // `own` read the guide already: what it is told twice is said once.
+    this.#say([...read.errors, ...read.warnings]);
+    const guide = read.guide!;
+    // An extracted file no sheet of this guide reads replaces nothing and adds nothing.
+    const reads = new Set(guide.reads.map((r) => posix.normalize(r)));
+    this.#say(
+      replaced.extras
+        .filter((extra) => !reads.has(extra.path))
+        .map((extra) =>
+          FUD1590({
+            file: pieceFile(extra.from, this.#root, extra.path),
+            folder: extra.from.config.guide!.pieces!,
+          }),
+        ),
+    );
+    return guide;
+  }
+
+  /** A global sheet of the guide's package, read from the file that replaced it (`base.css`). */
+  #replacedSheet(sheet: HostStyle, replaced: ChainGuide): HostStyle {
+    const file = replaced.redirect(sheet.file);
+    if (file === sheet.file) return sheet;
+    return { ...sheet, file, css: this.#io.readFile(file) ?? sheet.css };
+  }
+
   #chainOf(packageRoot: string): PackageSheets {
     const cached = this.#chain.get(packageRoot);
     if (cached !== undefined) return cached;
@@ -263,21 +327,24 @@ export class ProjectStyleChains {
       claimed.set(sheet.specifier, by);
       return true;
     };
-    for (const pkg of dependencyChain(packageRoot, this.#io)) {
+    const chain = dependencyChain(packageRoot, this.#io);
+    const replaced = this.#replacedGuide(packageRoot, chain);
+    for (const pkg of chain) {
       // By name where it has one, by directory where it does not: a diagnostic has to name
       // something the author can go and look at, and a private package often has no name.
       const by = pkg.name === '' ? pkg.root : pkg.name;
       const own = this.own(pkg.root);
       for (const sheet of own.global) {
-        if (claim(sheet, by)) global.push(sheet);
+        if (claim(sheet, by)) global.push(replaced === undefined ? sheet : this.#replacedSheet(sheet, replaced));
       }
       for (const sheet of own.optional) {
         if (claim(sheet, by)) optional.set(sheet.specifier, sheet);
       }
       if (own.guide === undefined) continue;
-      guides.push(own.guide);
+      const guide = replaced?.base.root === pkg.root ? this.#guideOf(pkg, own, replaced) : own.guide;
+      guides.push(guide);
       // The pieces are chosen by name like `styles`, and share their names: one module map.
-      for (const piece of own.guide.pieces) {
+      for (const piece of guide.pieces) {
         const sheet: HostStyle = { specifier: piece.name, css: piece.css, file: piece.path };
         if (!claim(sheet, by)) continue;
         optional.set(piece.name, sheet);
@@ -288,6 +355,12 @@ export class ProjectStyleChains {
     this.#chain.set(packageRoot, sheets);
     return sheets;
   }
+}
+
+/** A file of the guide as a diagnostic names it: from the build root, or under its package. */
+function pieceFile(from: FudicPackage, root: string, path: string): string {
+  const inside = path.slice(from.root.length + 1);
+  return from.root === root ? inside : `${from.name === '' ? from.root : from.name}/${inside}`;
 }
 
 /** Two packages of one chain whose sheets adopt under the same specifier. */

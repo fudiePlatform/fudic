@@ -131,7 +131,7 @@ import { checkPeers } from './peer-check.js';
 import { readSwConfig, type ResolvedSwConfig } from './swconfig.js';
 import { baselineTarget, nodeConfigIo, readProject, type ProjectResult } from './config.js';
 import { ProjectStyleChains } from './styles.js';
-import { nodePackageFs } from '@fudic/resolve';
+import { nodeGuideFs, nodePackageFs } from '@fudic/resolve';
 import { CONFIG_FILE, HEADERS_FILES, readHeaders, type CspNeed, type HeadersRead, type ServeConfig } from '@fudic/config';
 import { LinkedAssets } from './linked-assets.js';
 import { runLinkPass, safeName, type LinkResult } from './link.js';
@@ -973,7 +973,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // project's sheets are the ones below, and a component that comes from a library
       // adopts that library's chain instead. Its own diagnostics are this project's; the
       // libraries' are collected and reported in `buildStart` with the rest.
-      const chains = new ProjectStyleChains(root, nodePackageFs());
+      const chains = new ProjectStyleChains(root, nodeGuideFs());
       const resolvedStyles = chains.own(root);
       projectStyles = chains;
       styleChains = chains;

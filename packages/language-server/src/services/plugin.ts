@@ -117,6 +117,7 @@ import {
   type FormAttributeOffer,
 } from './forms.js';
 import {
+  adoptedStyleAt,
   adoptedStyleDiagnostics,
   adoptedStylesAt,
   guidePieceDiagnostics,
@@ -672,14 +673,33 @@ export function createFudicService(deps: FudicServiceContext): LanguageServicePl
             () => {
               const cached = fudicDocumentOf(context, document);
               if (cached === undefined) return undefined;
-
-              const found = tagDefinitionAt(cached, index, document.offsetAt(position));
-              if (found === undefined) return undefined;
-
               // The top of the file: a component's identity is the whole file, and the index
               // holds its role and its tag, not the span of its root element. Opening it where
               // it starts is the honest answer, and it costs no second parse.
               const top: Range = { start: { line: 0, character: 0 }, end: { line: 0, character: 0 } };
+              const offset = document.offsetAt(position);
+
+              // A piece of the guide named in `shadowrootadoptedstylesheets`: the file that wins
+              // for this component, an extracted one when the chain has it (SDD-89 §4.4).
+              const adopted = adoptedStyleAt(cached, offset);
+              const piece =
+                adopted === undefined
+                  ? undefined
+                  : deps.configs?.guidePiecesFor(cached.path).find((p) => p.name === adopted.name);
+              if (adopted !== undefined && piece !== undefined) {
+                return [
+                  {
+                    targetUri: URI.file(piece.path).toString(),
+                    targetRange: top,
+                    targetSelectionRange: top,
+                    originSelectionRange: rangeOf(document, adopted.span),
+                  },
+                ];
+              }
+
+              const found = tagDefinitionAt(cached, index, offset);
+              if (found === undefined) return undefined;
+
               return [
                 {
                   targetUri: URI.file(found.target).toString(),

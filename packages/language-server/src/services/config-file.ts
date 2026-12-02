@@ -16,7 +16,9 @@ import { dirname } from 'node:path';
 import type * as ts from 'typescript';
 import { CONFIG_FILE, readProjectConfig, type ProjectConfig } from '@fudic/config';
 import { docsUrl, type FileDiagnostic, type Severity } from '@fudic/diagnostics';
-import { findLibraries, type LibraryFs } from '@fudic/resolve';
+import { dependencyChain, findLibraries, type LibraryFs } from '@fudic/resolve';
+import { guideFsOf, piecesDiagnostics } from './guide-pieces.js';
+import type { FileSystemScanner } from '../types.js';
 import {
   governFile,
   packageBaselineUses,
@@ -46,7 +48,8 @@ const SEVERITY: Readonly<Record<Severity, DiagnosticSeverity>> = {
 /** What the Baseline of a whole project is read from: the workspace's `.fud` and the disk. */
 export interface ConfigProjectDeps {
   readonly index: WorkspaceIndex;
-  readonly fs: LibraryFs;
+  /** Folders are listed with `readDirectory`: the pieces of a guide (SDD-89). */
+  readonly fs: LibraryFs & Pick<FileSystemScanner, 'readDirectory'>;
   /** The TypeScript the editor loaded: modules are resolved and folders listed with it. */
   readonly typescript: typeof ts;
 }
@@ -102,8 +105,16 @@ function projectFound(document: TextDocument, context: LanguageServiceContext, d
   const path = uriToPath(URI.parse(document.uri));
   const root = toPosix(dirname(path));
   const config: ProjectConfig | null = readProjectConfig(root, { exists: () => true, read: () => text }).config;
+  if (config === null) return [];
+  // What the build says about the pieces of the guide this project receives (SDD-89 §4.4).
+  const guideFs = guideFsOf(deps.fs);
+  const pieces = piecesDiagnostics(dependencyChain(root, guideFs), guideFs).map((d) => ({
+    ...d,
+    file: path,
+    span: d.span ?? { start: 0, end: 0 },
+  }));
   const program = typeScriptService(context)?.getProgram();
-  if (config === null || program === undefined) return [];
+  if (program === undefined) return governFile(path, text, pieces, config.diagnostics);
 
   const fudsOf = (paths: readonly string[]): ProjectedFud[] =>
     paths.flatMap((file) => {
@@ -121,7 +132,7 @@ function projectFound(document: TextDocument, context: LanguageServiceContext, d
   }));
   const found = projectBaselineDiagnostics(config, () => packageBaselineUses(site, { root, config, fuds: fudsOf(own) }), libraries);
   // A `fudic.json` has no comments: only its own policy says how these are reported, as in the check.
-  const located = found.map((d) => ({ ...d, file: path, span: d.span ?? { start: 0, end: 0 } }));
+  const located = [...pieces, ...found.map((d) => ({ ...d, file: path, span: d.span ?? { start: 0, end: 0 } }))];
   return governFile(path, text, located, config.diagnostics);
 }
 

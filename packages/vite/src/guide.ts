@@ -14,7 +14,7 @@ import { dirname, posix, relative, resolve } from 'node:path';
 import { cssBaselineUses, judgeUses, readGuide, type GuidePiece, type GuideSheet } from '@fudic/compiler';
 import { baselineContextOf, CONFIG_FILE, type ProjectConfig, type ProjectStyleFile } from '@fudic/config';
 import { FUD0740, FUD1443, type FileDiagnostic, type Span } from '@fudic/diagnostics';
-import type { PackageFs } from '@fudic/resolve';
+import type { ChainGuide, PackageFs } from '@fudic/resolve';
 
 /** A package's guide, read from its own folder. Every path absolute, with `/`. */
 export interface PackageGuide {
@@ -22,8 +22,10 @@ export interface PackageGuide {
   readonly sheet: string;
   /** Its icon, when it declares one that exists. */
   readonly icon?: string;
-  /** The files of its `globalStyles`, which are never pieces. */
+  /** The files of its `globalStyles`, which are never pieces, as the chain receives them. */
   readonly globals: readonly string[];
+  /** Where a file of the guide is really read from: an extracted one, in its folder (SDD-89). */
+  readonly redirect: (path: string) => string;
   /** Its pieces, in import order; each `path` absolute. */
   readonly pieces: readonly GuidePiece[];
   /**
@@ -44,19 +46,26 @@ export interface PackageGuideResult {
 
 const NO_GUIDE: PackageGuideResult = { errors: [], warnings: [], files: [] };
 
-/** Read the guide `config` declares, from the package at `root`. */
+/**
+ * Read the guide `config` declares, from the package at `root`. With `chain`, the guide as that
+ * chain receives it (SDD-89 §4.1): every file read through `chain.redirect`, so an extracted
+ * piece replaces the base guide's under its name, and its `@import`s and `url()`s resolve from
+ * its own folder.
+ */
 export function readPackageGuide(
   root: string,
   config: ProjectConfig | null,
   globals: readonly string[],
   io: PackageFs,
+  chain?: ChainGuide,
 ): PackageGuideResult {
   const declared = config?.guide;
   // A `pieces` folder replaces files of the chain's guide; only `sheet` makes a guide of its own.
   if (declared?.sheet === undefined) return NO_GUIDE;
   const entry = declared.sheet;
   const errors: FileDiagnostic[] = [];
-  const sheet = `${root}/${entry}`;
+  const redirect = chain?.redirect ?? ((path: string): string => path);
+  const sheet = redirect(`${root}/${entry}`);
   if (io.readFile(sheet) === undefined) {
     return {
       ...NO_GUIDE,
@@ -72,10 +81,13 @@ export function readPackageGuide(
       icon = `${root}/${declared.icon}`;
     }
   }
+  // The guide's own `globalStyles` are never pieces, under whichever file replaced them.
+  const ownGlobals = globals.map(redirect);
   const read = readGuide(
     specFrom(root, sheet),
     (spec) => io.readFile(posix.join(root, spec)),
-    new Set(globals.map((g) => specFrom(root, g))),
+    new Set(ownGlobals.map((g) => specFrom(root, g))),
+    (spec) => specFrom(root, redirect(posix.join(root, spec))),
   );
   const pieces = read.value.pieces.map((p): GuidePiece => ({ ...p, path: posix.join(root, p.path) }));
   errors.push(...read.diagnostics.map((d) => ({ ...d, file: entry })));
@@ -87,12 +99,13 @@ export function readPackageGuide(
     guide: {
       sheet,
       ...(icon === undefined ? {} : { icon }),
-      globals,
+      globals: ownGlobals,
+      redirect,
       pieces,
       reads: read.value.sheet.files.map((f) => posix.join(root, f)),
     },
     errors: [...errors, ...flat.filter((d) => d.severity === 'error')],
-    warnings: [...flat.filter((d) => d.severity !== 'error'), ...baselineOf(root, config, read.value.sheet.files, globals, io)],
+    warnings: [...flat.filter((d) => d.severity !== 'error'), ...baselineOf(root, config, read.value.sheet.files, ownGlobals, io)],
     files: pieces.map((p) => ({
       specifier: p.name,
       entry: posix.relative(root, p.path),
@@ -129,6 +142,7 @@ export function entryGuide(guide: PackageGuide, file: string, io: PackageFs): Gu
     spec,
     (path) => io.readFile(resolve(dir, path)),
     new Set(guide.globals.map((g) => specFrom(dir, g))),
+    (path) => specFrom(dir, guide.redirect(resolve(dir, path))),
   );
   return { spec, sheet: read.value.sheet };
 }

@@ -92,6 +92,18 @@ export const TEMPLATE_ATTRIBUTES: readonly TemplateAttribute[] = [
 ];
 
 /**
+ * The name of `shadowrootadoptedstylesheets` under `offset`, with its span: what «go to
+ * definition» opens (SDD-89 §4.4). `undefined` off the attribute, and in a page.
+ */
+export function adoptedStyleAt(
+  cached: CachedDocument,
+  offset: number,
+): { readonly name: string; readonly span: Span } | undefined {
+  if (cached.document.type !== 'component-document') return undefined;
+  return adoptedStylesOf(cached.document.template).names.find(({ span }) => span.start <= offset && offset <= span.end);
+}
+
+/**
  * `FUD0744`: every name the root template chooses that its project's `styles` does not
  * declare. The build reports the same thing; here it is underlined as it is typed.
  */
