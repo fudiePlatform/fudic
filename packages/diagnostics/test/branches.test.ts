@@ -130,7 +130,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0725({ file: F, problem: 'locales', reason: 'it is empty' }), 'fudic.json "locales" must be a non-empty array of distinct BCP 47 tags: it is empty'],
   [c.FUD0725({ file: F, problem: 'site', reason: 'it has a path' }), 'fudic.json "site" must be the origin of an http(s) URL, like "https://example.com": it has a path'],
   [c.FUD0725({ file: F, problem: 'folder', field: 'server', reason: 'it is absolute' }), 'fudic.json "server" must be a folder inside the project, like "src/server": it is absolute'],
-  [c.FUD0725({ file: F, problem: 'guide', reason: '"sheet" is missing' }), 'fudic.json "guide" must be { "sheet": "guide.css", "icon"?: "logo.svg" } with paths inside the project: "sheet" is missing'],
+  [c.FUD0725({ file: F, problem: 'guide', reason: '"sheet" or "pieces" is missing' }), 'fudic.json "guide" must be { "sheet": "guide.css" } (a whole guide) or { "pieces": "src/guide" } (files that replace the guide\'s), with an optional "icon" and paths inside the project: "sheet" or "pieces" is missing'],
   [c.FUD0725({ file: F, problem: 'early-hints' }),'fudic.json "earlyHints" must be true or false'],
   [c.FUD0725({ file: F, problem: 'css' }), 'fudic.json "css" must be "inline" (the CSS inside the page) or "link" (a file per sheet)'],
   [c.FUD0740({ file: F, name: 'theme', entry: 'x.css', problem: 'missing' }), '"x.css" does not exist.'],
@@ -243,6 +243,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD1540({ file: F, problem: 'continuation' }), ' is not a header fudic can continue'],
   [c.FUD1540({ file: F, problem: 'no-path' }), 'needs a path above it'],
   [c.FUD1540({ file: F, problem: 'path' }), 'only assets.headers has paths'],
+  [c.FUD1540({ file: F, problem: 'empty' }), 'this path has no headers below it'],
   [c.FUD1540({ file: F, problem: 'unreadable', name: 'EACCES' }), `${F} could not be read: EACCES`],
   [c.FUD1540({ file: F, problem: 'unreadable' }), `${F} could not be read: `],
   [c.FUD1541({ file: F, name: 'X-A', problem: 'repeated' }), 'X-A is written twice'],
@@ -268,6 +269,8 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD1554({ file: F, reason: 'no-sw' }), 'the app has no sw.json'],
   [c.FUD1561({ span: S, hook: 'beforeCreate', role: 'route' }), 'beforeCreate never runs in a route: a route always comes painted from the server, so it hydrates and is never created; use beforeHydrate'],
   [c.FUD1561({ span: S, hook: 'afterCreate', role: 'layout' }), 'afterCreate never runs in a layout: a layout always comes painted from the server, so it hydrates and is never created; use afterHydrate'],
+  [c.FUD1591({ span: S, problem: 'twice' }), 'the page already has a <link rel="stylesheet" href="fudic:css">: a page has one stylesheet, keep one marker'],
+  [c.FUD1591({ span: S, problem: 'outside-layout' }), 'goes directly inside the <head> of a layout'],
 ];
 
 describe('every variant says its own sentence', () => {
@@ -337,5 +340,53 @@ describe('FUD1516 and FUD1517: a route painted with its fixture', () => {
   it('a name the group does not have, and a fixture that is not there', () => {
     expect(c.FUD1516({ file: F, group: 'data', name: 'x', available: ['a', 'b'] })).toEqual({ severity: 'error', code: 'FUD1516', message: 'the fixture has no data "x"; it has: [a, b]', file: F });
     expect(c.FUD1517({ file: F })).toEqual({ severity: 'error', code: 'FUD1517', message: `the route has no fixture: ${F} is not there`, file: F });
+  });
+});
+
+describe('SDD-89: the open guide', () => {
+  it('FUD1590 names the stray sheet and the pieces folder', () => {
+    expect(c.FUD1590({ file: 'src/guide/tag.css', folder: 'src/guide' })).toEqual({
+      severity: 'warning',
+      code: 'FUD1590',
+      message:
+        'src/guide/tag.css replaces no file of the style guide and no guide.css in "src/guide" imports it: ' +
+        'name it after the file it replaces, or import it from an extracted guide.css',
+      file: 'src/guide/tag.css',
+    });
+  });
+
+  it('FUD1591 is an error over the marker, in both cases', () => {
+    expect(c.FUD1591({ span: S, problem: 'twice' })).toMatchObject({ severity: 'error', code: 'FUD1591', span: S });
+    expect(c.FUD1591({ span: S, problem: 'outside-layout' }).message).toContain('fudic:css');
+  });
+
+  it('FUD1592 names the file and both packages, and says which one wins', () => {
+    expect(c.FUD1592({ file: 'apps/web/fudic.json', name: 'input.css', first: '@s/a', second: '@s/b' })).toEqual({
+      severity: 'error',
+      code: 'FUD1592',
+      message:
+        '"@s/a" and "@s/b" both extract input.css and neither depends on the other: ' +
+        '"@s/b" wins for now; keep the piece in one of them, or extract it in this project',
+      file: 'apps/web/fudic.json',
+    });
+  });
+
+  it('FUD1593 names the unknown name and the names the guide has', () => {
+    const d = c.FUD1593({ name: 'nope', names: ['tokens', 'input', 'button'] });
+    expect(d).toMatchObject({ severity: 'error', code: 'FUD1593' });
+    expect(d.message).toBe('the style guide has no "nope"; it has: tokens, input, button');
+  });
+
+  it('FUD1594 says to use --project', () => {
+    const d = c.FUD1594();
+    expect(d).toMatchObject({ severity: 'error', code: 'FUD1594' });
+    expect(d.message).toContain('--project <name>');
+  });
+
+  it('FUD1595 says to give names or --all', () => {
+    const d = c.FUD1595();
+    expect(d).toMatchObject({ severity: 'error', code: 'FUD1595' });
+    expect(d.message).toContain('name them');
+    expect(d.message).toContain('--all');
   });
 });
