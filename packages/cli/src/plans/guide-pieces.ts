@@ -7,7 +7,6 @@
  * of `@fudic/guide`, or the one a library of the chain already extracted.
  */
 
-import { readFileSync } from 'node:fs';
 import { paintsOf } from '@fudic/compiler';
 import { CONFIG_FILE } from '@fudic/config';
 import { FUD1444, FUD1593, FUD1594 } from '@fudic/diagnostics';
@@ -118,15 +117,6 @@ function ejectTarget(opts: GuideEjectOptions, io: ReadIo): { readonly target?: T
   return resolveTarget({ ...opts, project: brand.name }, io);
 }
 
-/**
- * A file as the copy writes it: text when it is UTF-8 that reads back to the same bytes, its bytes
- * otherwise (an icon that is a PNG).
- */
-function asCopied(bytes: Buffer): string | Uint8Array {
-  const text = bytes.toString('utf8');
-  return Buffer.from(text, 'utf8').equals(bytes) ? text : new Uint8Array(bytes);
-}
-
 /** The relative files a sheet names in its `url()`s: what has to travel with it (`icons/arrow.svg`). */
 function urlsOf(css: string): readonly string[] {
   const found = [...css.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/gu)].map((m) => m[2]!.trim());
@@ -163,11 +153,12 @@ export function planGuideEject(names: readonly string[], opts: GuideEjectOptions
   const files: ScaffoldFile[] = [];
   for (const name of wanted) {
     const entry = entries.find((e) => e.name === name)!;
-    const bytes = readFileSync(entry.path);
-    files.push([joinPosix(dest, `${name}.css`), asCopied(bytes)]);
+    // Through the port, like every read of a plan: the guide's files are text — sheets and SVG icons.
+    const css = io.read(entry.path);
+    files.push([joinPosix(dest, `${name}.css`), css]);
     const from = entry.path.slice(0, entry.path.lastIndexOf('/'));
-    for (const url of urlsOf(bytes.toString('utf8'))) {
-      if (io.exists(joinPosix(from, url))) files.push([joinPosix(dest, url), asCopied(readFileSync(joinPosix(from, url)))]);
+    for (const url of urlsOf(css)) {
+      if (io.exists(joinPosix(from, url))) files.push([joinPosix(dest, url), io.read(joinPosix(from, url))]);
     }
   }
   const built = scaffoldChanges(opts, files, io);
