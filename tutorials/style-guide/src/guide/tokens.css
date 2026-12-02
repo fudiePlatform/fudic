@@ -1,65 +1,83 @@
 /* On :root, so every component reads them; every colour is light-dark() and meets WCAG 2.2 AA. */
+/* The font is the brand's, not the guide's: --guide-font-sans names "Inter Tight" and its metric
+   fallback first, and a project that declares them (fudic new writes them in src/brand/fonts.css)
+   gets them; one that does not falls back to the system font. */
+
 :root {
   color-scheme: light dark;
 
-  /* Colour */
-  --my-app-ink: light-dark(#1c1d21, #ececf1);
-  --my-app-muted: light-dark(#5b606b, #a4a9b4);
-  --my-app-surface: light-dark(#ffffff, #16171b);
-  --my-app-raised: light-dark(#f6f7f9, #202228);
-  --my-app-line: light-dark(#858a94, #6b707c);
-  --my-app-accent: light-dark(#0f766e, #5eead4);
-  --my-app-on-accent: light-dark(#ffffff, #0b1020);
-  --my-app-danger: light-dark(#c0262d, #ff7b7b);
-  --my-app-on-danger: light-dark(#ffffff, #1a0505);
-  --my-app-success: light-dark(#1f7a3d, #5fd38a);
-  --my-app-warning: light-dark(#8a5a00, #f0b44c);
-  --my-app-focus: light-dark(#0f766e, #5eead4);
+  /* Colour: ivory, slate and clay. Text pairs reach 4.5:1 on surface and raised; line and brand, 3:1. */
+  --guide-ink: light-dark(#141413, #eeece4);
+  --guide-muted: light-dark(#5e5d59, #a9a69b);
+  --guide-surface: light-dark(#faf9f5, #181715);
+  --guide-raised: light-dark(#f0eee6, #23221f);
+  --guide-line: light-dark(#8b897f, #7c796f);
+  --guide-rule: light-dark(#dedcd1, #34332f);
+  --guide-accent: light-dark(#0f766e, #5eead4);
+  --guide-on-accent: light-dark(#faf9f5, #181715);
+  --guide-brand: light-dark(#c6613f, #e08a6a);
+  /* Clay on an ink background (a chip or a button inverted against the page): 4.5:1 in both modes. */
+  --guide-brand-on-ink: light-dark(#e08a6a, #a9472a);
+  --guide-danger: light-dark(#b3261e, #ff8a80);
+  --guide-on-danger: light-dark(#faf9f5, #181715);
+  --guide-success: light-dark(#2e6b3a, #7acb8c);
+  --guide-warning: light-dark(#8a5a00, #e8b04a);
+  --guide-focus: light-dark(#0f766e, #5eead4);
+
+  /* Code: always on slate, in both modes. The rule marks its edge where the page is dark too. */
+  --guide-code-surface: #141413;
+  --guide-code-raised: #1f1e1b;
+  --guide-code-ink: #e8e6dc;
+  --guide-code-muted: #8f8c81;
+  --guide-code-accent: #e89273;
+  --guide-code-string: #cdb98c;
+  --guide-code-rule: light-dark(#141413, #34332f);
 
   /* Space */
-  --my-app-space-1: 0.25rem;
-  --my-app-space-2: 0.5rem;
-  --my-app-space-3: 0.75rem;
-  --my-app-space-4: 1rem;
-  --my-app-space-5: 1.5rem;
-  --my-app-space-6: 2rem;
-  --my-app-space-7: 3rem;
-  --my-app-space-8: 4rem;
+  --guide-space-1: 0.25rem;
+  --guide-space-2: 0.5rem;
+  --guide-space-3: 0.75rem;
+  --guide-space-4: 1rem;
+  --guide-space-5: 1.5rem;
+  --guide-space-6: 2rem;
+  --guide-space-7: 3rem;
+  --guide-space-8: 4rem;
 
-  /* Type */
-  --my-app-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --my-app-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, "Liberation Mono", monospace;
-  --my-app-text-xs: 0.75rem;
-  --my-app-text-sm: 0.875rem;
-  --my-app-text-base: 1rem;
-  --my-app-text-lg: 1.125rem;
-  --my-app-text-xl: 1.25rem;
-  --my-app-text-2xl: 1.5rem;
-  --my-app-text-3xl: 2rem;
-  --my-app-leading-tight: 1.25;
-  --my-app-leading-normal: 1.6;
-  --my-app-weight-normal: 400;
-  --my-app-weight-medium: 500;
-  --my-app-weight-bold: 700;
+  /* Type: one sans for headings and text, the system's mono for code. */
+  --guide-font-sans: "Inter Tight", "Inter Tight Fallback", Arial, sans-serif;
+  --guide-font-display: var(--guide-font-sans);
+  --guide-font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --guide-text-xs: 0.75rem;
+  --guide-text-sm: 0.875rem;
+  --guide-text-base: 1rem;
+  --guide-text-lg: 1.125rem;
+  --guide-text-xl: 1.375rem;
+  --guide-text-2xl: 1.75rem;
+  --guide-text-3xl: 2.5rem;
+  --guide-leading-tight: 1.15;
+  --guide-leading-normal: 1.6;
+  --guide-weight-normal: 400;
+  --guide-weight-medium: 500;
+  --guide-weight-bold: 600;
 
   /* Shape */
-  --my-app-radius-sm: 0.25rem;
-  --my-app-radius-md: 0.5rem;
-  --my-app-radius-lg: 0.75rem;
-  --my-app-radius-full: 9999px;
-  --my-app-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
-  --my-app-shadow-md: 0 4px 12px rgb(0 0 0 / 0.12);
-  --my-app-focus-width: 2px;
+  --guide-radius-sm: 0.25rem;
+  --guide-radius-md: 0.75rem;
+  --guide-radius-lg: 1rem;
+  --guide-radius-full: 9999px;
+  --guide-shadow-sm: 0 1px 2px rgb(20 20 19 / 0.08);
+  --guide-shadow-md: 0 4px 12px rgb(20 20 19 / 0.12);
+  --guide-focus-width: 2px;
 
   /* Motion */
-  --my-app-duration-fast: 120ms;
-  --my-app-duration: 200ms;
-  --my-app-easing: cubic-bezier(0.2, 0, 0, 1);
+  --guide-duration-fast: 120ms;
+  --guide-duration: 200ms;
+  --guide-easing: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --my-app-duration-fast: 0ms;
-    --my-app-duration: 0ms;
+    --guide-duration-fast: 0ms;
+    --guide-duration: 0ms;
   }
 }

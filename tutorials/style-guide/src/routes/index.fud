@@ -2,13 +2,9 @@
 
 <head>
   <title>Home</title>
-  <style>
-    button {
-      border-radius: var(--my-app-radius-full);
-    }
-  </style>
 </head>
 
 <h1>Home</h1>
 <p>A paragraph with <a href="/">a link</a>.</p>
+<p><label>Name <input name="name"></label></p>
 <p><button type="button">Save</button></p>

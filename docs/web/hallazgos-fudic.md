@@ -1225,6 +1225,14 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   terminal, y quitarlo tampoco: el `FUD1524` de `@starting-style` solo vuelve a salir, o deja de
   salir, al guardar el componente. El editor sí lo ve al momento. El tutorial comprueba el
   `allow` con `pnpm build`.
+- **Vuelto a comprobar (tutorial `style-guide` rehecho), el 2026-12-02.** Con la guía por piezas
+  pasa lo mismo: tras `fudic guide eject tokens input`, el color nuevo de `src/guide/tokens.css`
+  solo se ve al reiniciar, y con `fudic dev` ya arrancado con las piezas, cambiar el
+  `border-radius` de `src/guide/input.css` da `page reload src/guide/input.css` pero el `<style>`
+  de `fudic:css?inline` sigue con el valor del arranque. También el favicon de la marca: cambiar el
+  `fill` de `src/brand/favicon.svg` deja `/assets/favicon-APNkgbql.svg` sirviendo el icono viejo
+  hasta reiniciar (entonces pasa a `favicon-Jk4LFoxt.svg`). Borrar `fonts.css` y sus líneas del
+  layout sí se ve al momento. El tutorial pide parar y arrancar `fudic dev` en cada paso.
 - **Qué debería hacer.** Vigilar `fudic.json`, la guía y las hojas de `globalStyles` y `styles`, y
   recargar las páginas y los componentes que las usan, como hace con su `<style>`.
 
