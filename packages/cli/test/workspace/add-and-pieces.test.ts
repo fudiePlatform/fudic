@@ -429,6 +429,24 @@ Created src/styles/ui.css in ui
     expect(json(fs, 'shop/libs/bare/package.json')).toEqual({ name: '@shop/bare', files: ['src/styles/bare.css'], exports: { './src/styles/bare.css': './src/styles/bare.css' } });
   });
 
+  // CLI-10: a sheet a component chooses goes in `styles`, and adopts nothing by itself.
+  it('--chosen: the sheet in styles, for the components that name it', async () => {
+    const fs = await shop();
+    const { out } = await ok(fs, 'g', 'style', 'panel', '--chosen', '--project', 'web', '--cwd', SHOP);
+    expect(out).toBe(`
+Created src/styles/panel.css in web
+  adopted by the components that name it: <template shadowrootmode="open" shadowrootadoptedstylesheets="panel">
+`);
+    expect(fs.at('shop/apps/web/src/styles/panel.css')).toContain('shadowrootadoptedstylesheets="panel"');
+    const config = json(fs, 'shop/apps/web/fudic.json');
+    expect(config['styles']).toEqual({ panel: 'src/styles/panel.css' });
+    expect(config['globalStyles']).toBeUndefined();
+    // One name is one sheet, whichever map has it.
+    const twice = await cli(fs, 'g', 'style', 'panel', '--project', 'web', '--cwd', SHOP);
+    expect(twice.code).toBe(1);
+    expect(twice.out).toContain('the project already has a stylesheet "panel" (src/styles/panel.css)');
+  });
+
   it('FUD0456 for a name a style cannot have, and for one the project already has', async () => {
     const fs = await shop();
     const bad = await cli(fs, 'g', 'style', 'Bad Name', '--project', 'web', '--cwd', SHOP);
@@ -460,7 +478,7 @@ describe('parsing service, form and style', () => {
     };
     expect(hint(['g', 'service', 'x', '--zz'])).toBe('it takes: --project, --provided, --skip-test, --dry-run, --force');
     expect(hint(['g', 'form', 'x', '--zz'])).toBe('it takes: --project, --skip-test, --dry-run, --force');
-    expect(hint(['g', 'style', 'x', '--zz'])).toBe('it takes: --project, --dry-run, --force');
+    expect(hint(['g', 'style', 'x', '--zz'])).toBe('it takes: --project, --chosen, --dry-run, --force');
     expect(hint(['g', 'service'])).toBe('e.g. fudic g service cart');
     expect(hint(['g', 'form'])).toBe('e.g. fudic g form person');
     expect(hint(['g', 'style'])).toBe('e.g. fudic g style theme');

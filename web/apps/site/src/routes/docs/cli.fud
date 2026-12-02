@@ -85,7 +85,7 @@
   <li><a href="/docs/cli/generate/service"><code>generate service</code></a>: un servicio que se pide con <code>inject()</code>.</li>
   <li><a href="/docs/cli/generate/form"><code>generate form</code></a>: un formulario y su test unitario.</li>
   <li><a href="/docs/cli/generate/pipe"><code>generate pipe</code></a>: un pipe, con su contrato y su implementación.</li>
-  <li><a href="/docs/cli/generate/style"><code>generate style</code></a>: una hoja global del proyecto.</li>
+  <li><a href="/docs/cli/generate/style"><code>generate style</code></a>: una hoja del proyecto, global o para los componentes que la eligen.</li>
   <li><a href="/docs/cli/generate/snippet"><code>generate snippet</code></a>: un snippet en un fichero de snippets.</li>
   <li><a href="/docs/cli/generate/spec"><code>generate spec</code></a>: los criterios <code>.fudspec</code> de un componente o de una página.</li>
   <li><a href="/docs/cli/generate/flow"><code>generate flow</code></a>: los criterios de un flujo entre páginas.</li>

@@ -260,12 +260,14 @@ A view uses it as @(value | name).`,
     examples: ['fudic g pipe truncate', 'fudic g pipe initials --on Person --project ui'],
   },
   'generate style': {
-    usage: 'fudic generate style <name>',
+    usage: 'fudic generate style <name> [--chosen]',
     about: `Creates <name>.css in the project and lists it in the globalStyles of fudic.json:
-every component of the project adopts it, after the sheets of its libraries.`,
+every component of the project adopts it, after the sheets of its libraries. With
+--chosen it lists it in styles: only the components that name it in
+shadowrootadoptedstylesheets adopt it.`,
     args: [['<name>', 'letters, digits and _, no hyphen: "theme" becomes theme.css']],
-    options: [IN_PROJECT, DRY_RUN, FORCE],
-    examples: ['fudic g style ui --project ui', 'fudic g style theme'],
+    options: [IN_PROJECT, ['--chosen', 'in styles, for the components that name it   (default: globalStyles)'], DRY_RUN, FORCE],
+    examples: ['fudic g style ui --project ui', 'fudic g style theme', 'fudic g style panel --chosen'],
   },
   'generate spec': {
     usage: 'fudic generate spec <component | route>',

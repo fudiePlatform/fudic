@@ -81,7 +81,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0455({ module: 'uii', libraries: ['ui', 'kit'] }), 'fudic cannot add "uii": it adds di, forms, http, i18n or a library of the workspace (ui, kit)'],
   [c.FUD0455({ module: 'uii', libraries: [] }), 'fudic cannot add "uii": it adds di, forms, http, i18n'],
   [c.FUD0456({ problem: 'name', name: 'a-b' }), 'invalid stylesheet name "a-b": letters, digits and _, starting with a letter, and no hyphen'],
-  [c.FUD0456({ problem: 'taken', name: 'theme', path: 'theme.css' }), 'the project already has a global stylesheet "theme" (theme.css)'],
+  [c.FUD0456({ problem: 'taken', name: 'theme', path: 'theme.css' }), 'the project already has a stylesheet "theme" (theme.css)'],
   [c.FUD0457({ kind: 'service', name: 'Cart' }), 'invalid service name "Cart": kebab-case, starting with a letter, e.g. "shopping-cart"'],
   [c.FUD0448({ problem: 'new-needs-name' }), 'fudic new needs a project name'],
   [c.FUD0448({ problem: 'needs-argument', command: 'accept', what: 'what the client said' }), 'fudic accept needs what the client said'],

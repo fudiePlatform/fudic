@@ -35,6 +35,7 @@ import type {
   ShowcaseOptions,
   TermOptions,
   ServeOptions,
+  StyleOptions,
   TargetedOptions,
   TranslateOptions,
   WorkspaceOptions,
@@ -58,7 +59,7 @@ export type ParsedCommand =
   | { readonly kind: 'service'; readonly name: string; readonly opts: ServiceOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'form'; readonly name: string; readonly opts: FormOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'pipe'; readonly name: string; readonly opts: PipeOptions; readonly flags: GlobalFlags }
-  | { readonly kind: 'style'; readonly name: string; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'style'; readonly name: string; readonly opts: StyleOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'add'; readonly module: string; readonly opts: AddOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'component'; readonly tag: string; readonly opts: ComponentOptions; readonly flags: GlobalFlags; readonly purpose?: string }
   | { readonly kind: 'page'; readonly route: string; readonly opts: PageOptions; readonly flags: GlobalFlags; readonly purpose?: string }
@@ -591,9 +592,9 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
     }
 
     case 'style': {
-      const unknown = unknownFlag(tokens, [...GLOBAL, 'project'], topic);
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'chosen'], topic);
       if (unknown !== null) return unknown;
-      return { kind: 'style', name, opts: { ...base, ...target(tokens) }, flags };
+      return { kind: 'style', name, opts: { ...base, ...target(tokens), chosen: bool(tokens, 'chosen') }, flags };
     }
 
     case 'component': {

@@ -60,7 +60,7 @@ describe('a new library exports its layouts', () => {
 Created layout main in libs/ui/src/layouts/
 
   main.fud                the layout
-  main.test.ts            unit test               pnpm --filter ui test
+  main.test.ts            unit test               fudic test --project ui
 
 Use it from a page of an app that uses this library
   <link rel="layout" href="@shop/ui/layouts/main.fud">
@@ -150,6 +150,6 @@ Use it from a page of src/routes
     const fs = new MemoryFs({}, ROOT);
     expect((await cli(fs, 'new', 'blog', '--cwd', ROOT, '--no-install', '--no-git')).code).toBe(0);
     const { out } = await cli(fs, 'g', 'layout', 'docs', '--cwd', `${ROOT}/blog`);
-    expect(out).toContain('  docs.test.ts            unit test               pnpm test\n');
+    expect(out).toContain('  docs.test.ts            unit test               fudic test\n');
   });
 });

@@ -175,8 +175,8 @@ describe('fudic g lib ui (§6.3)', () => {
 Created library ui in libs/ui
 
   tag prefix   ui-      fudic g component button --project ui  →  <ui-button>
-  test         pnpm --filter ui test
-  spec         pnpm --filter ui spec
+  test         fudic test --project ui
+  spec         fudic spec --project ui
 
   Installed dependencies (pnpm)
 
@@ -219,8 +219,8 @@ Created app admin in apps/admin
   Installed dependencies (pnpm)
 
 Next
-  pnpm dev                    every app:  http://localhost:5173/  ·  /admin/
-  pnpm --filter admin dev     only admin: http://localhost:5174/admin/
+  fudic dev                   every app:  http://localhost:5173/  ·  /admin/
+  fudic dev --project admin   only admin: http://localhost:5174/admin/
 `);
     expect(commands).toEqual(['pnpm install @ /w/shop']);
   });

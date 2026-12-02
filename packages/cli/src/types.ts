@@ -203,6 +203,12 @@ export interface TargetedOptions extends BaseOptions {
   readonly project?: string;
 }
 
+/** `fudic g style` (BUG-50 §4.7, CLI-10). */
+export interface StyleOptions extends TargetedOptions {
+  /** `--chosen`: in `styles`, a sheet each component chooses, not in `globalStyles`. */
+  readonly chosen: boolean;
+}
+
 /** `fudic g error-page` (SDD-88 §3.3): the project, and the layout its error page links. */
 export interface ErrorPageOptions extends TargetedOptions {
   /** `--layout <href>`; absent ⇒ the one `g page` would choose (an app) or `src/layouts/_layout.fud` (a library). */

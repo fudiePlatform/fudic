@@ -9,6 +9,8 @@
  * What it reports is about the messages, on the message — in the `.fud` or the `.ts`, never in
  * the JSON — except `FUD1023`, which is about a catalog that cannot be read. A catalog that
  * cannot be read is never rewritten: merging it from nothing would throw its translations away.
+ * Nor is the catalog of a source with a `t()` it cannot extract (`FUD1020`, finding 90): its
+ * message is not gone, it is unreadable, and dropping its translation would lose it for good.
  *
  * The pipeline (dev, build, preview) never runs this, and says nothing of what it finds.
  */
@@ -16,8 +18,9 @@
 import { API_EXTENSION, extractApiMessages } from '@fudic/api';
 import { extractMessages, extractScriptMessages, type Message } from '@fudic/compiler';
 import { LOCALES_DIR, SRC_DIR } from '@fudic/conventions';
-import { FUD1022, FUD1024, FUD1025, FUD1026, type FileDiagnostic } from '@fudic/diagnostics';
+import { FUD1020, FUD1022, FUD1024, FUD1025, FUD1026, type FileDiagnostic } from '@fudic/diagnostics';
 import {
+  catalogPathOf,
   compileMessage,
   joinCatalogs,
   mergeCatalog,
@@ -39,6 +42,9 @@ import type { FileChange, LocaleSummary, PlanDiagnostic, TranslateOptions, Trans
 /** The one code of the extraction this command says, read off the catalogue. */
 const CONFLICT = FUD1025({ span: { start: 0, end: 0 } }).code;
 
+/** A `t()` it cannot extract: an error it says, and the catalog of that file it leaves alone. */
+const UNEXTRACTABLE = FUD1020({ span: { start: 0, end: 0 }, problem: 'not-literal' }).code;
+
 /** The scripts of the app whose `t()` are messages (§4.3). */
 const SCRIPT_EXTENSIONS = ['.ts', '.js'] as const;
 
@@ -59,7 +65,10 @@ export async function planTranslate(opts: TranslateOptions, io: ReadIo = nodeRea
   if (locales.length < 2) return failed([FUD1026()]);
 
   const diagnostics: PlanDiagnostic[] = [];
-  const found = extract(opts.cwd, target, io, diagnostics);
+  const broken = new Set<string>();
+  const found = extract(opts.cwd, target, io, diagnostics, broken);
+  // The catalogs left as they are: those of a source with a `t()` that cannot be extracted.
+  const kept = new Set([...broken].map(catalogPathOf));
   const changes: FileChange[] = [];
   const deletions: string[] = [];
   const errors: FileDiagnostic[] = [];
@@ -89,13 +98,14 @@ export async function planTranslate(opts: TranslateOptions, io: ReadIo = nodeRea
     const merged = mergeCatalog(previous, found.map((f) => f.extracted), index === 0);
     const after = splitCatalog(merged);
     for (const [rel, part] of after) {
+      if (kept.has(rel)) continue;
       const text = printCatalog(part);
       const was = before.get(rel);
       if (was === undefined) changes.push({ kind: 'create', path: fileOf(rel), contents: text });
       else if (text !== was) changes.push({ kind: 'modify', path: fileOf(rel), contents: text, before: was });
     }
     // The catalog of a source that no longer has a message: its translations stay in git.
-    for (const rel of before.keys()) if (!after.has(rel)) deletions.push(fileOf(rel));
+    for (const rel of before.keys()) if (!after.has(rel) && !kept.has(rel)) deletions.push(fileOf(rel));
     summary.push(summarize(locale, previous, merged));
     diagnostics.push(...report(locale, merged, found));
   });
@@ -109,10 +119,11 @@ function failed(errors: TranslatePlan['errors']): TranslatePlan {
 
 /**
  * Every message of the app and of its libraries, in a stable order: the app's `src` first,
- * sorted, then each library's files. `FUD1025` is the only diagnostic of the extraction that is
- * this command's to say; the rest are the compiler's, and the editor and the build say them.
+ * sorted, then each library's files. `FUD1025` and `FUD1020` are the diagnostics of the extraction
+ * this command says; the rest are the compiler's, and the editor and the build say them. Each
+ * source with a `FUD1020` goes into `broken`, by the name its catalog entries carry in `where`.
  */
-function extract(cwd: string, target: Target, io: ReadIo, diagnostics: PlanDiagnostic[]): readonly Found[] {
+function extract(cwd: string, target: Target, io: ReadIo, diagnostics: PlanDiagnostic[], broken: Set<string>): readonly Found[] {
   const src = joinPosix(target.path, SRC_DIR);
   const files = [
     ...walkFiles(src, io, '.fud').map((f) => joinPosix(src, f)),
@@ -142,6 +153,10 @@ function extract(cwd: string, target: Target, io: ReadIo, diagnostics: PlanDiagn
         : extractScriptMessages(source, name);
     for (const diagnostic of result.diagnostics) {
       if (diagnostic.code === CONFLICT) diagnostics.push({ file, diagnostic });
+      if (diagnostic.code === UNEXTRACTABLE) {
+        diagnostics.push({ file, diagnostic });
+        broken.add(name);
+      }
     }
     for (const message of result.value) {
       found.push({

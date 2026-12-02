@@ -151,7 +151,7 @@ function appReport(r: AppReport): readonly string[] {
   const bases = [...r.others.map((app) => app.base), r.base].sort((a, b) => a.length - b.length || a.localeCompare(b));
   const [first = '/', ...rest] = bases;
   const every = [`http://localhost:${DEV_PORT}${first}`, ...rest].join('  ·  ');
-  const only = `pnpm --filter ${r.name} dev`;
+  const only = `fudic dev --project ${r.name}`;
   return [
     '',
     `Created app ${r.name} in ${r.dir}`,
@@ -163,7 +163,7 @@ function appReport(r: AppReport): readonly string[] {
     '  Installed dependencies (pnpm)',
     '',
     'Next',
-    `  ${'pnpm dev'.padEnd(Math.max(28, only.length + 2))}every app:  ${every}`,
+    `  ${'fudic dev'.padEnd(Math.max(28, only.length + 2))}every app:  ${every}`,
     `  ${only.padEnd(Math.max(28, only.length + 2))}only ${r.name}: http://localhost:${r.port}${r.base}`,
   ];
 }

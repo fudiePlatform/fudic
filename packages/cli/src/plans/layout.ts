@@ -8,7 +8,7 @@ import { LAYOUTS_DIR, ROUTES_DIR } from '@fudic/conventions';
 import { hrefBetween, joinPosix, toPosix } from '../paths.js';
 import { targetChange } from '../project.js';
 import { resolveTarget } from '../workspace/target.js';
-import { workspaceRoot } from '../workspace/discover.js';
+import { fudicRun } from '../workspace/modules.js';
 import { libraryExport } from '../workspace/link.js';
 import { layoutTest, renderSectionBlocks, renderTemplate } from '../templates.js';
 import { nodeReadIo, type ReadIo } from '../io.js';
@@ -59,7 +59,7 @@ export function planLayout(name: string, opts: LayoutOptions, io: ReadIo = nodeR
   // In an app, the href a page directly under src/routes writes.
   const href = lib ? shared.specifier : hrefBetween(joinPosix(project.dir, ROUTES_DIR, 'index.fud'), file);
 
-  const run = workspaceRoot(project.path, io) !== null ? `pnpm --filter ${projectName} test` : 'pnpm test';
+  const run = fudicRun(project, 'test', io);
   const report = layoutReport({ name, folder, test: opts.test, run, exported: shared.change !== undefined, lib, href });
   return Promise.resolve({ changes, commands: [], diagnostics: [], errors, report });
 }

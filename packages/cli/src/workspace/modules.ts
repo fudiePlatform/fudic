@@ -19,6 +19,17 @@ export const MODULES: Readonly<Record<string, string>> = {
   i18n: '@fudic/i18n',
 };
 
+/**
+ * The command of the CLI that runs `script` (`test`, `spec`, `dev`) for `target` (CLI-4): its own,
+ * which works the same with any package manager, and with `--project` when the project is one of
+ * a workspace, where it may be run from anywhere. An app whose `pnpm-workspace.yaml` is only its
+ * settings is the root itself.
+ */
+export function fudicRun(target: Target, script: string, io: ReadIo): string {
+  const root = workspaceRoot(target.path, io);
+  return root === null || root === target.path ? `fudic ${script}` : `fudic ${script} --project ${projectName(target)}`;
+}
+
 /** The folder name of a project: how `--project` names it, and how the reports do. */
 export function projectName(target: Target): string {
   return target.path.slice(target.path.lastIndexOf('/') + 1);

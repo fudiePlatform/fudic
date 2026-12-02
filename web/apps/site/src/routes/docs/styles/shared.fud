@@ -112,7 +112,7 @@
 <h2 id="details">Detalles</h2>
 
 <ul>
-  <li><code>fudic g style name</code> crea una hoja y la añade a <code>globalStyles</code>.</li>
+  <li><code>fudic g style name</code> crea una hoja y la añade a <code>globalStyles</code>; con <code>--chosen</code>, a <code>styles</code>.</li>
   <li>Las <code>globalStyles</code> de las librerías van antes que las del proyecto.</li>
   <li>Un nombre que no existe (<a href="/docs/reference/diagnostics/FUD0744"><code>FUD0744</code></a>) o repetido (<a href="/docs/reference/diagnostics/FUD0741"><code>FUD0741</code></a>) es un error.</li>
   <li>Una hoja de componente no puede tener <code>@@import</code> (<a href="/docs/reference/diagnostics/FUD0854"><code>FUD0854</code></a>): el estándar no lo carga en una hoja adoptada.</li>

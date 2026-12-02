@@ -340,7 +340,31 @@ describe('criterion 13: what it reports', () => {
       'src/lib/y.ts': "import { t } from '@fudic/i18n';\nexport const v = t(name);\n",
     });
     const plan = await planTranslate(OPTS, fs);
-    expect(plan.diagnostics.filter((d) => d.file !== 'src/components/app-card.fud').map((d) => d.diagnostic.code)).toEqual(['FUD1022']);
+    // The t(name) of y.ts is this command's: it is a message it cannot extract (finding 90).
+    expect(plan.diagnostics.filter((d) => d.file !== 'src/components/app-card.fud').map((d) => [d.file, d.diagnostic.code])).toEqual([
+      ['src/lib/y.ts', 'FUD1020'],
+      ['src/components/app-rota.fud', 'FUD1022'],
+    ]);
+  });
+
+  // Finding 90: t(label) is not a message gone, it is a message unreadable.
+  it('a t() it cannot extract is FUD1020, and the catalog of that file keeps its translations', async () => {
+    const page = (call: string): string => `@code {\n  import { t } from '@fudic/i18n';\n  const label = "Your cart";\n}\n<app-cart>\n  <template shadowrootmode="open">\n    <p>@${call}</p>\n    <p>Total</p>\n  </template>\n</app-cart>\n`;
+    const fs = project({ 'src/components/app-cart.fud': page('t("Your cart")') });
+    await translate(fs);
+    translateTo(fs, 'en', { 'Your cart': 'Tu carrito', Total: 'Total' });
+    const before = fs.at('src/locales/en/components/app-cart.json');
+
+    fs.write(`${CWD}/src/components/app-cart.fud`, page('t(label)'));
+    const plan = await translate(fs);
+    expect(plan.diagnostics.filter((d) => d.diagnostic.code === 'FUD1020').map((d) => d.file)).toEqual(['src/components/app-cart.fud']);
+    expect(plan.changes.map((c) => c.path)).toEqual([]);
+    expect(plan.deletions).toBeUndefined();
+    expect(fs.at('src/locales/en/components/app-cart.json')).toBe(before);
+
+    fs.write(`${CWD}/src/components/app-cart.fud`, page('t("Your cart")'));
+    await translate(fs);
+    expect(entry(fs, 'en', 'app-cart', 'Your cart')?.translation).toBe('Tu carrito');
   });
 
   it('an app in a single language — no locales, or one — is FUD1026, and with no project at all FUD0781', async () => {

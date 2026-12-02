@@ -58,6 +58,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   deja tal cual la imprime.
 - **Qué debería hacer.** Recomendar sus propios comandos (`fudic dev`…), que funcionan igual con
   cualquier gestor de paquetes. Si sigue recomendando scripts, con `npm run` para npm.
+- **Resuelto en parte el 2026-12-02.** `g component`, `g layout`, `g snippet`, `g lib` y `g app` recomiendan `fudic test`, `fudic spec` y `fudic dev`, con `--project` en un workspace. Queda lo de `fudic new` (su «Next» y el README).
 
 ## 5. `--project ui` escoge el `ui` de otro workspace
 
@@ -252,6 +253,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué debería hacer.** Una opción de `fudic g style` (`--chosen`, o similar) que la declare en
   `styles`. Junto con el nº 7 (la hoja de un layout), que un solo comando cubra los tres sitios
   donde puede ir una hoja.
+- **Resuelto el 2026-12-02.** `fudic g style <n> --chosen` escribe la hoja y la declara en `styles`; el informe dice cómo la adopta un componente (`shadowrootadoptedstylesheets="<n>"`). Un nombre que ya está en `globalStyles` o en `styles` es `FUD0456`.
 
 
 ## 11. No hay `fudic build`

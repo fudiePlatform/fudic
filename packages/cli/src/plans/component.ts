@@ -5,8 +5,8 @@
  * Four files: the `.fud` — its single `<style>` unless `--no-style` and its host around an
  * empty shadow template, no `@code` until there is something to write in it —, its unit test
  * (`--skip-test`), its `.fudspec` with one real criterion and the fixture that criterion
- * mounts it with (`--skip-spec`). What is generated passes as it is: `pnpm test` and
- * `pnpm spec` are green right after.
+ * mounts it with (`--skip-spec`). What is generated passes as it is: `fudic test` and
+ * `fudic spec` are green right after.
  */
 
 import { tagOf } from '@fudic/config';
@@ -17,7 +17,7 @@ import { absolute, joinPosix, toPosix } from '../paths.js';
 import { hasErrors, parseFud } from '../parse.js';
 import { existingTags, libraryTags, targetChange } from '../project.js';
 import { resolveTarget, type Target } from '../workspace/target.js';
-import { workspaceRoot } from '../workspace/discover.js';
+import { fudicRun } from '../workspace/modules.js';
 import { componentFixture, componentSpec, componentTest, renderTemplate, styleBlock } from '../templates.js';
 import { suggestTag, validateTag } from '../tag.js';
 import { wireComponentLink } from '../wire.js';
@@ -73,7 +73,7 @@ export function planComponent(name: string, opts: ComponentOptions, io: ReadIo =
   // `--dir` is relative to the project, whatever folder the command runs in (BUG-50 §3.2).
   const folder = joinPosix(project.dir, opts.dir, tag);
   const file = joinPosix(folder, `${tag}.fud`);
-  const runs = scriptOf(project, projectName, io);
+  const runs = (script: string): string => fudicRun(project, script, io);
   const pieces: Piece[] = [
     {
       file: `${tag}.fud`,
@@ -119,15 +119,6 @@ export function planComponent(name: string, opts: ComponentOptions, io: ReadIo =
     ...(project.config.kind === 'lib' ? { specifier: librarySpecifier(file, opts.cwd, io) } : {}),
   });
   return Promise.resolve({ changes, ...(deletions.length > 0 ? { deletions } : {}), commands: [], diagnostics, errors, report });
-}
-
-/**
- * How the project runs one of its scripts: from the workspace root with a filter, or in the
- * project itself.
- */
-function scriptOf(project: Target, name: string, io: ReadIo): (script: string) => string {
-  const inWorkspace = workspaceRoot(project.path, io) !== null;
-  return (script) => (inWorkspace ? `pnpm --filter ${name} ${script}` : `pnpm ${script}`);
 }
 
 interface ReportInput {

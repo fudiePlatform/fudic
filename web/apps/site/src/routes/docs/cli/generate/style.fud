@@ -5,11 +5,11 @@
 
 <head>
   <title>fudic generate style · Fudic</title>
-  <meta name="description" content="fudic generate style crea una hoja global del proyecto y la añade a globalStyles de fudic.json. Todas sus opciones.">
+  <meta name="description" content="fudic generate style crea una hoja del proyecto y la añade a globalStyles o a styles de fudic.json. Todas sus opciones.">
   <link rel="canonical" href="https://fudic.dev/docs/cli/generate/style">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate style · Fudic">
-  <meta property="og:description" content="fudic generate style crea una hoja global del proyecto y la añade a globalStyles de fudic.json. Todas sus opciones.">
+  <meta property="og:description" content="fudic generate style crea una hoja del proyecto y la añade a globalStyles o a styles de fudic.json. Todas sus opciones.">
   <meta property="og:url" content="https://fudic.dev/docs/cli/generate/style">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -33,10 +33,10 @@
 
 <h1><code>fudic generate style</code></h1>
 
-<p>Crea la hoja <code>&lt;name&gt;.css</code> en <code>src/styles/</code>, junto al resto del CSS del proyecto, y la añade a <code>globalStyles</code> de <code>fudic.json</code>: todos los componentes del proyecto la adoptan, después de las hojas de sus librerías.</p>
+<p>Crea la hoja <code>&lt;name&gt;.css</code> en <code>src/styles/</code>, junto al resto del CSS del proyecto, y la añade a <code>globalStyles</code> de <code>fudic.json</code>: todos los componentes del proyecto la adoptan, después de las hojas de sus librerías. Con <code>--chosen</code> la añade a <code>styles</code>: solo la adoptan los componentes que la nombran en <code>shadowrootadoptedstylesheets</code>.</p>
 
 <ui-code>
-<pre><code>fudic generate style &lt;name&gt;</code></pre>
+<pre><code>fudic generate style &lt;name&gt; [--chosen]</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -58,6 +58,7 @@
   </thead>
   <tbody>
     <tr><td><code>--project &lt;name&gt;</code></td><td>La app o la librería donde se crea. Por defecto, en la que estás.</td></tr>
+    <tr><td><code>--chosen</code></td><td>La añade a <code>styles</code> y no a <code>globalStyles</code>: la adoptan los componentes que la nombran.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
     <tr><td><code>--force</code></td><td>Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.</td></tr>
   </tbody>
@@ -69,7 +70,8 @@
 
 <ui-code>
 <pre><code>fudic g style theme
-fudic g style ui --project ui</code></pre>
+fudic g style ui --project ui
+fudic g style panel --chosen</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>

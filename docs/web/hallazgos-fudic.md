@@ -1643,6 +1643,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que `fudic translate` informe `FUD1020` como error, con su posición, y no
   toque el catálogo de ese fichero mientras lo haya, igual que hace con un catálogo que no es JSON
   válido (`FUD1023`).
+- **Resuelto el 2026-12-02.** `fudic translate` informa `FUD1020` con su posición y termina con error, y deja como está el catálogo del fichero que lo tiene: la traducción sigue ahí cuando se vuelve a `t("Your cart")`.
 
 ## 91. Una página no puede usar un custom element que no sea un `.fud`
 
