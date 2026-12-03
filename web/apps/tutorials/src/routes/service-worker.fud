@@ -55,10 +55,11 @@
 <ui-code>
 <pre><code>npx @@fudic/cli new my-app
 cd my-app
+npx fudic g sw
 npx fudic g page about</code></pre>
 </ui-code>
 
-<p>Un service worker es un script estándar que el navegador instala para un sitio y que se pone entre la página y la red. La app ya tiene el suyo: <code>fudic new</code> escribe <code>sw.json</code> en la raíz, y basta con que exista para activarlo.</p>
+<p>Un service worker es un script estándar que el navegador instala para un sitio y que se pone entre la página y la red. Una app nueva no lo trae: <code>fudic g sw</code> escribe <code>sw.json</code> y <code>sw.headers</code> en la raíz, y basta con que exista <code>sw.json</code> para activarlo. Con <code>fudic new my-app --sw</code> la app habría nacido con los dos.</p>
 
 <pre class="output"><code>&#123;
   "shell": [],

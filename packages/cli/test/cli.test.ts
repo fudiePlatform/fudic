@@ -175,10 +175,25 @@ describe('parseArgs', () => {
   });
 
   it('maps the --no-* flags onto their positive options', () => {
-    const parsed = parseArgs(['new', 'demo', '--no-install', '--no-git', '--no-sw', '--pm', 'npm']);
+    const parsed = parseArgs(['new', 'demo', '--no-install', '--no-git', '--pm', 'npm']);
     expect(parsed.kind).toBe('new');
     if (parsed.kind !== 'new') return;
     expect(parsed.opts).toMatchObject({ install: false, git: false, sw: false, pm: 'npm' });
+  });
+
+  // CLI-38: no Service Worker unless asked for; --no-sw is gone.
+  it('asks for the Service Worker with --sw, and refuses --no-sw', () => {
+    const sw = parseArgs(['new', 'demo', '--sw']);
+    expect(sw.kind === 'new' && sw.opts.sw).toBe(true);
+    expect(parseArgs(['new', 'demo', '--no-sw']).kind).toBe('error');
+    expect(parseArgs(['new', 'shop', '--workspace', '--app', 'web', '--sw'])).toMatchObject({ kind: 'workspace', opts: { sw: true } });
+    expect(parseArgs(['new', 'shop', '--workspace', '--sw']).kind).toBe('error');
+  });
+
+  it('g sw takes --project and no name', () => {
+    expect(parseArgs(['g', 'sw', '--project', 'admin'])).toMatchObject({ kind: 'sw', opts: { project: 'admin' } });
+    expect(parseArgs(['g', 'sw', 'foo']).kind).toBe('error');
+    expect(parseArgs(['g', 'sw', '--layout', 'x']).kind).toBe('error');
   });
 
   // CLI-33: --bare is about the welcome page, which only the first app has.

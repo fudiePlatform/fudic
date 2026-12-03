@@ -73,6 +73,7 @@ export type ParsedCommand =
   | { readonly kind: 'api'; readonly piece: string; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'showcase'; readonly opts: ShowcaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'error-page'; readonly opts: ErrorPageOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'sw'; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'term'; readonly name: string; readonly opts: TermOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'snippet'; readonly name: string; readonly opts: SnippetOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'fmt'; readonly paths: readonly string[]; readonly opts: FmtOptions; readonly flags: GlobalFlags }
@@ -90,7 +91,7 @@ export type ParsedCommand =
   | { readonly kind: 'version' }
   | ({ readonly kind: 'error' } & UsageError);
 
-export type GenerateType = 'component' | 'page' | 'layout' | 'app' | 'lib' | 'guide' | 'service' | 'form' | 'pipe' | 'middleware' | 'rule' | 'style' | 'snippet' | 'spec' | 'flow' | 'term' | 'api' | 'showcase' | 'error-page';
+export type GenerateType = 'component' | 'page' | 'layout' | 'app' | 'lib' | 'guide' | 'service' | 'form' | 'pipe' | 'middleware' | 'rule' | 'style' | 'snippet' | 'spec' | 'flow' | 'term' | 'api' | 'showcase' | 'error-page' | 'sw';
 
 /** Every spelling of a type `fudic generate` takes, aliases included. */
 export const GENERATE_TYPES: Readonly<Record<string, GenerateType>> = {
@@ -119,6 +120,7 @@ export const GENERATE_TYPES: Readonly<Record<string, GenerateType>> = {
   api: 'api',
   showcase: 'showcase',
   'error-page': 'error-page',
+  sw: 'sw',
 };
 
 /** What a `fudic generate <type>` without a name could have been. */
@@ -142,6 +144,7 @@ const EXAMPLE: Readonly<Record<GenerateType, string>> = {
   api: 'src/components/button',
   showcase: 'ui',
   'error-page': '',
+  sw: '',
 };
 
 /** The command a help or an error is about, from what was typed before it. */
@@ -442,7 +445,7 @@ function number(tokens: Tokens, name: string, fallback: number): number | undefi
 }
 
 function parseNew(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
-  const unknown = unknownFlag(tokens, [...GLOBAL, 'pm', 'no-install', 'no-git', 'no-sw', 'layout', 'target', 'id', 'prefix', 'workspace', 'app', 'uses', 'lib', 'locale', 'bare'], 'new');
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'pm', 'no-install', 'no-git', 'sw', 'layout', 'target', 'id', 'prefix', 'workspace', 'app', 'uses', 'lib', 'locale', 'bare'], 'new');
   if (unknown !== null) return unknown;
 
   const name = rest[0];
@@ -469,7 +472,8 @@ function parseNew(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
     pm: pm as PackageManager,
     install: !bool(tokens, 'no-install'),
     git: !bool(tokens, 'no-git'),
-    sw: !bool(tokens, 'no-sw'),
+    // No Service Worker unless asked for: `fudic g sw` adds one later.
+    sw: bool(tokens, 'sw'),
     layout,
     target: single(tokens, 'target', 'static'),
     ...locale(tokens),
@@ -485,7 +489,7 @@ function parseNew(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
   }
   const named = tokens.flags.has('app');
   // What only an app has, asked of a workspace with none.
-  for (const flag of ['uses', 'layout', 'locale', 'bare'] as const) {
+  for (const flag of ['uses', 'layout', 'locale', 'bare', 'sw'] as const) {
     if (!named && tokens.flags.has(flag)) {
       return fail({ problem: 'unknown-flag', name: flag }, 'new', `--${flag} is about the first app: add --app <name>`);
     }
@@ -542,13 +546,20 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
     const layout = tokens.flags.get('layout')?.at(-1);
     return { kind: 'error-page', opts: { ...base, ...target(tokens), ...(layout !== undefined ? { layout } : {}) }, flags };
   }
+  // `g sw` has no name: an app has one Service Worker, declared by its `sw.json` and `sw.headers`.
+  if (type === 'sw') {
+    const unknown = unknownFlag(tokens, [...GLOBAL, 'project'], topic);
+    if (unknown !== null) return unknown;
+    if (name !== undefined) return fail({ problem: 'unexpected-argument', command: 'generate sw', value: name }, topic, 'fudic g sw takes no name: an app has one Service Worker');
+    return { kind: 'sw', opts: { ...base, ...target(tokens) }, flags };
+  }
   if (name === undefined) {
     return fail({ problem: 'generate-needs-name', type }, topic, `e.g. fudic g ${type} ${EXAMPLE[type]}`);
   }
 
   switch (type) {
     case 'app': {
-      const unknown = unknownFlag(tokens, [...GLOBAL, 'dir', 'id', 'prefix', 'no-sw', 'uses', 'base', 'layout', 'locale'], topic);
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'dir', 'id', 'prefix', 'sw', 'uses', 'base', 'layout', 'locale'], topic);
       if (unknown !== null) return unknown;
       const opts: AppOptions = {
         ...base,
@@ -557,7 +568,7 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
         // name: both of those move, and a moved id leaves caches nobody purges (§4.4).
         id: single(tokens, 'id', name),
         prefix: single(tokens, 'prefix', prefixOf(name)),
-        sw: !bool(tokens, 'no-sw'),
+        sw: bool(tokens, 'sw'),
         uses: list(tokens, 'uses') ?? [],
         layout: layoutChoice(tokens),
         ...locale(tokens),

@@ -40,7 +40,7 @@
     <tr><th scope="col">Argumento</th><th scope="col">Tipo</th><th scope="col">Qué es</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>kind</code></td><td><code>component</code>, <code>page</code>, <code>layout</code>, <code>snippet</code>, <code>app</code>, <code>lib</code>, <code>guide</code>, <code>spec</code>, <code>flow</code>, <code>term</code>, <code>api</code>, <code>showcase</code>, <code>service</code>, <code>form</code>, <code>pipe</code>, <code>style</code>, <code>error-page</code></td><td>Qué se crea.</td></tr>
+    <tr><td><code>kind</code></td><td><code>component</code>, <code>page</code>, <code>layout</code>, <code>snippet</code>, <code>app</code>, <code>lib</code>, <code>guide</code>, <code>spec</code>, <code>flow</code>, <code>term</code>, <code>api</code>, <code>showcase</code>, <code>service</code>, <code>form</code>, <code>pipe</code>, <code>style</code>, <code>error-page</code>, <code>sw</code></td><td>Qué se crea.</td></tr>
     <tr><td><code>name</code> <small>opcional</small></td><td>texto</td><td>Su nombre: el tag de un componente, la ruta de una página (<code>products/[id]</code>).</td></tr>
     <tr><td><code>purpose</code> <small>opcional</small></td><td>texto</td><td>En un componente y una página, lo que pidió la persona, en una frase. Queda en su historial.</td></tr>
     <tr><td><code>project</code> <small>opcional</small></td><td>texto</td><td>En un workspace, la app o la librería en la que va.</td></tr>
@@ -92,6 +92,7 @@
 
 <ul>
   <li><code>error-page</code> no lleva nombre. Una página enlaza el layout más cercano, y sin ninguno responde <a href="/docs/reference/diagnostics/FUD1582"><code>FUD1582</code></a> y no escribe nada.</li>
+  <li><code>sw</code> tampoco: escribe el <code>sw.json</code> y el <code>sw.headers</code> de una app que empezó sin Service Worker. Si ya tiene los dos, responde <a href="/docs/reference/diagnostics/FUD0789"><code>FUD0789</code></a> y no escribe nada.</li>
 </ul>
 
 @render pager(prev: "/mcp/tools/new", prevTitle: "fudic_new", next: "/mcp/tools/add", nextTitle: "fudic_add")

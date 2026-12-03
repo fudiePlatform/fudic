@@ -38,6 +38,8 @@
 
 <p><code>sw.json</code> configura el Service Worker de la app y va en su raíz, junto a <code>fudic.json</code>. Basta con tenerlo para activar el Service Worker: sin <code>sw.json</code>, la app no lo tiene y todo lo sirve el servidor.</p>
 
+<p>Una app nueva no lo trae. Lo escriben <code>fudic new --sw</code> al crearla o <a href="/docs/cli/generate/sw"><code>fudic g sw</code></a> después, junto con <code>sw.headers</code>.</p>
+
 <h2 id="file">El fichero</h2>
 
 <p>Este es el que escribe <code>fudic new</code>:</p>

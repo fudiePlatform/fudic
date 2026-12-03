@@ -646,3 +646,46 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   `--dir`) de la más cercana a donde se ejecutan que ya la tiene, y toman de ahí el scope y el
   `tsconfig.base.json`; si no hay ninguna, de la raíz, como antes. El `pnpm install` sigue en la
   raíz del workspace.
+
+## 38. `fudic new` escribe el Service Worker sin que nadie lo pida
+
+- **Qué pasó.** Lo apunta Pedro el 2026-12-03, aunque ya lo tenía pensado: `fudic new` y
+  `fudic g app` escriben `sw.json` y `sw.headers` salvo con `--no-sw`. El Service Worker es algo
+  que se elige, no lo que trae toda app; y quien empieza sin él no tiene un comando para añadirlo,
+  tiene que copiar los dos ficheros de otra app.
+- **Qué debería hacer.** Al revés: sin Service Worker por defecto, y `--sw` para pedirlo. Para
+  añadirlo después, `fudic generate sw`, que escribe `sw.json` y `sw.headers`. Si la app ya los
+  tiene, un diagnóstico propio que lo diga, no el «el fichero ya existe» de siempre.
+- **Dónde aparece.** `args.ts` (`--no-sw` en `new` y `g app`), `plans/scaffold.ts`, la ayuda, el
+  `README.md` que escribe `fudic new`, el `noSw` de `fudic_new` y `fudic_generate` en el MCP, su
+  guía (`overview`, `config`, `pages`), y en la web `cli/new`, `cli/generate/app`,
+  `service-worker`, `configuration/sw-json`, `service-worker/headers` y los tutoriales
+  `service-worker`, `offline` y `caching`.
+- **Resuelto el 2026-12-03.** Una app nueva nace sin Service Worker; `--sw` en `fudic new` y en
+  `fudic g app` lo pide. `fudic g sw` escribe `sw.json` y `sw.headers` con las mismas plantillas;
+  si la app ya tiene los dos responde `FUD0789` (con `--force` los reescribe), si tiene uno escribe
+  el otro, y en una librería `FUD0788`. El MCP pasa de `noSw` a `sw` y acepta `kind: "sw"`; la
+  guía del MCP, la ayuda, el README generado y las páginas de la web lo cuentan así.
+
+## 39. La página de bienvenida dejó en rojo cuatro tests de `@fudic/cli`
+
+- **Qué pasó.** Al pasar la suite entera por el CLI-38 (2026-12-03): desde el CLI-33, la home de
+  `fudic new` es la página de bienvenida, y la suite no lo sabía. `new-build.test.ts` y
+  `workspace/e2e.test.ts` construyen la app sin `@fudic/core` en su `node_modules`, y el contador
+  lo importa (`TS2307`); `new-build` seguía esperando `<title>Home</title>`; las dos plantillas
+  traían comentarios de varias líneas, que `projects-that-test.test.ts` prohíbe en lo generado; y
+  `error-page-render.test.ts` comparaba el `<head>` de la página de error con el de la home, que
+  ahora trae su `<style>`.
+- **Resuelto el 2026-12-03.** Los dos builds enlazan `@fudic/core` como haría `pnpm install`;
+  `new-build` comprueba la página de bienvenida; cada comentario de las plantillas cabe en una
+  línea; `error-page-render` crea la app con `--bare`.
+
+## 40. Tres tests de `@fudic/cli` fallan si la carpeta se abre como `c:\`
+
+- **Qué pasó.** VS Code abre el repo como `c:\…` y un terminal como `C:\…`. Desde `c:`,
+  `bin.test.ts` falla porque Vitest carga `run.js` con un id y su `vi.mock` con otro; y
+  `history.test.ts` y `discover.test.ts` comparan con `MemoryFs.realPath`, que escribe la unidad
+  en mayúscula, rutas que el código deja como llegan.
+- **Resuelto el 2026-12-03.** La raíz de Vitest es la ruta real de la carpeta
+  (`realpathSync.native`); `RecordingRunner` anota la carpeta con la unidad en mayúscula, como
+  `realPath`, y `discover.test.ts` compara las dos rutas como rutas reales.

@@ -161,7 +161,7 @@ export async function planShowcase(
     const existing = projects.find((project) => project.name === opts.app);
     const plan =
       existing === undefined
-        ? await planApp(opts.app, { cwd: root, force: false, dir: 'apps', id: opts.app, prefix: prefixOf(opts.app), sw: true, uses: [opts.library], layout: { own: '_layout' } }, io)
+        ? await planApp(opts.app, { cwd: root, force: false, dir: 'apps', id: opts.app, prefix: prefixOf(opts.app), sw: false, uses: [opts.library], layout: { own: '_layout' } }, io)
         : await planAdd(opts.library, { cwd: root, force: false, locales: [], project: opts.app }, io);
     if (plan.errors.length > 0) return refuse(plan.errors);
     const rebased = { ...plan, changes: plan.changes.map((change) => ({ ...change, path: relativeTo(cwd, absolute(root, change.path)) })), commands: plan.commands.map((c) => ({ ...c, dir: relativeTo(cwd, absolute(root, c.dir)) || '.' })) };

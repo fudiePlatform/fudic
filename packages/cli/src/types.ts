@@ -128,6 +128,7 @@ export interface NewOptions extends BaseOptions {
   readonly pm: PackageManager;
   readonly install: boolean;
   readonly git: boolean;
+  /** `--sw`: write `sw.json` and `sw.headers`. Off by default; `fudic g sw` adds them later. */
   readonly sw: boolean;
   readonly layout: AppLayout;
   readonly target: string;
@@ -186,6 +187,7 @@ export interface ProjectOptions extends BaseOptions {
 export interface AppOptions extends ProjectOptions {
   /** Written, never derived from the directory nor from the npm name (§4.4). */
   readonly id: string;
+  /** `--sw`: write `sw.json` and `sw.headers`, as `fudic new --sw` does. */
   readonly sw: boolean;
   readonly layout: AppLayout;
   /** `--locale`, as given (SDD-71 §3.6): what `fudic new --locale` is. */

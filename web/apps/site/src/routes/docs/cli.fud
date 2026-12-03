@@ -95,6 +95,7 @@
   <li><a href="/docs/cli/generate/api"><code>generate api</code></a>: el servidor de una ruta o de un componente.</li>
   <li><a href="/docs/cli/generate/showcase"><code>generate showcase</code></a>: una página por componente con cada caso de su fixture.</li>
   <li><a href="/docs/cli/generate/error-page"><code>generate error-page</code></a>: la página de error.</li>
+  <li><a href="/docs/cli/generate/sw"><code>generate sw</code></a>: el Service Worker de una app.</li>
   <li><a href="/docs/cli/add"><code>fudic add</code></a>: un módulo opcional (<code>di</code>, <code>forms</code>, <code>http</code>, <code>i18n</code>) o una librería del workspace.</li>
 </ul>
 

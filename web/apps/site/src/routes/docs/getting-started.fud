@@ -255,7 +255,7 @@ criterion adds-one-on-click
 <p id="page-and-layout">Una página es un <code>.fud</code> en <code>src/routes/</code>, y su URL sale de dónde está. Enlaza un layout, que es el documento completo con su <code>&lt;html&gt;</code> y su <code>&lt;head&gt;</code>. Lo explica <a href="/docs/template-syntax/routes-and-layouts">Rutas y layouts</a>.</p>
 
 <ui-note .kind="important">
-  <p>No cambies el <code>id</code> de <code>fudic.json</code> cuando la app ya tenga visitas. El Service Worker nombra sus cachés con ese <code>id</code>. Si cambia, las cachés del <code>id</code> viejo se quedan para siempre en el navegador de cada visitante.</p>
+  <p>No cambies el <code>id</code> de <code>fudic.json</code> cuando la app ya tenga visitas. Si tiene Service Worker, nombra sus cachés con ese <code>id</code>. Si cambia, las cachés del <code>id</code> viejo se quedan para siempre en el navegador de cada visitante.</p>
 </ui-note>
 
 <h2 id="declarative-shadow-dom">Qué es Declarative Shadow DOM</h2>

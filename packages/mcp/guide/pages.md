@@ -72,7 +72,7 @@ with `<link rel="server" href="./x.fudapi">`. It runs on the server only. Its li
 | `sw` | The Service Worker renders it, with its data from an endpoint fudic generates. |
 | none written | No parameters: `sw` (a page with no `load` is `ssg`). Parameters: `ssg` with `paths`, values it does not list rendered on demand; `sw` without. `ssr` is never inferred. |
 
-- No `sw.json` at the project root (`fudic new` writes one unless `--no-sw`): no Service Worker,
+- No `sw.json` at the project root (`fudic new` writes one only with `--sw`; `fudic g sw` adds it later): no Service Worker,
   and the server serves every page.
 - `ttl 5m` (`s`, `m`, `h`, `d`) and a policy (`cache-first`, `network-first`,
   `stale-while-revalidate`, `network-only`): how the Service Worker keeps the data. `page

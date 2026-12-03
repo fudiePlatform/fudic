@@ -67,7 +67,7 @@
     <tr><td><code>--locale &lt;tag&gt;</code></td><td>Su idioma, una etiqueta BCP 47. Por defecto, <code>en</code>.</td></tr>
     <tr><td><code>--id &lt;id&gt;</code></td><td>La identidad de la app para sus cachés. Por defecto, su nombre. No la cambies cuando la app ya esté publicada.</td></tr>
     <tr><td><code>--dir &lt;path&gt;</code></td><td>Otra carpeta del workspace. Por defecto, <code>apps</code>.</td></tr>
-    <tr><td><code>--no-sw</code></td><td>Sin Service Worker.</td></tr>
+    <tr><td><code>--sw</code></td><td>Con Service Worker: escribe <code>sw.json</code> y <code>sw.headers</code>. Sin ella la app empieza sin él, y <a href="/docs/cli/generate/sw"><code>fudic g sw</code></a> se lo añade después.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
   </tbody>
 </table>
@@ -90,9 +90,7 @@ dry run — nothing written
   create  apps/admin/vite.config.ts
   …
   create  apps/admin/fudic.json
-  create  apps/admin/sw.json
   create  apps/admin/page.headers
-  create  apps/admin/sw.headers
   create  apps/admin/assets.headers
   create  apps/admin/src/layouts/_layout.fud
   create  apps/admin/src/routes/index.fud

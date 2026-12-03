@@ -27,6 +27,7 @@ export type Topic =
   | 'generate api'
   | 'generate showcase'
   | 'generate error-page'
+  | 'generate sw'
   | 'add'
   | 'dev'
   | 'preview'
@@ -78,7 +79,7 @@ the app and the libraries you name, each depending on @fudic/guide.`,
       ['--pm <pnpm|npm|yarn>', 'the package manager   (default: pnpm)'],
       ['--no-install', 'do not install the dependencies'],
       ['--no-git', 'no git repository and no first commit'],
-      ['--no-sw', 'no Service Worker'],
+      ['--sw', 'with a Service Worker: sw.json and sw.headers   (later: fudic g sw)'],
       ['--bare', 'a home page with only its title, not the welcome page and its counter'],
       DRY_RUN,
     ],
@@ -109,6 +110,7 @@ the app and the libraries you name, each depending on @fudic/guide.`,
       ['api', 'the server of a route or a component: its .fudapi, its handler and its link'],
       ['showcase', 'a page per component that shows each case of its fixture'],
       ['error-page', "the error page: an app's own, or the one a library offers its apps"],
+      ['sw', 'the Service Worker of an app: its sw.json and sw.headers'],
     ],
     options: [],
     examples: ['fudic g component button --project ui', 'fudic g page about'],
@@ -199,7 +201,7 @@ root's when there is none), served at its own base URL, and installs its depende
       ['--locale <tag>', 'its language, a BCP 47 tag   (default: en)'],
       ['--id <id>', 'the identity of the app for its caches; never change it   (default: <name>)'],
       ['--dir <path>', 'another folder of the workspace   (default: apps)'],
-      ['--no-sw', 'no Service Worker'],
+      ['--sw', 'with a Service Worker: sw.json and sw.headers   (later: fudic g sw)'],
       DRY_RUN,
     ],
     examples: ['fudic g app admin --uses ui', 'fudic g app admin --layout @shop/ui/layouts/main.fud'],
@@ -381,6 +383,15 @@ With no layout to link, it writes nothing and says how to create one.`,
       FORCE,
     ],
     examples: ['fudic g error-page --project ui', 'fudic g error-page'],
+  },
+  'generate sw': {
+    usage: 'fudic generate sw',
+    about: `Gives an app the Service Worker it started without: sw.json, what it caches, and
+sw.headers, the headers of /fudic-sw.js — the two files fudic new --sw writes. The build
+emits the worker from them. A file already there is kept; a library has none.`,
+    args: [],
+    options: [IN_APP, DRY_RUN, FORCE],
+    examples: ['fudic g sw', 'fudic g sw --project admin'],
   },
   'generate term': {
     usage: 'fudic generate term <kind> <name>',

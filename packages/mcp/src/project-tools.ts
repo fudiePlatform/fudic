@@ -34,6 +34,7 @@ export const GENERATE_KINDS = [
   'pipe',
   'style',
   'error-page',
+  'sw',
 ] as const;
 
 /** The kinds whose history starts with what the user asked for. */
@@ -76,7 +77,7 @@ const GENERATE_OPTIONS = {
   uses: list.optional(),
   prefix: z.string().optional(),
   id: z.string().optional(),
-  noSw: z.boolean().optional(),
+  sw: z.boolean().optional().describe('app: with a Service Worker, its sw.json and sw.headers'),
   base: z.string().optional(),
   locale: z.string().optional(),
   app: z.string().optional().describe('showcase: the app it goes in'),
@@ -108,7 +109,7 @@ export function registerProjectTools(server: McpServer, project: Project, checks
         prefix: z.string().optional().describe('The prefix of its component tags; by default, from the name'),
         id: z.string().optional(),
         layout: z.string().optional().describe('its own layout by name (default _layout), or a library layout by its href'),
-        noSw: z.boolean().optional(),
+        sw: z.boolean().optional().describe('with a Service Worker, its sw.json and sw.headers; without it, fudic_generate sw adds them later'),
         target: z.string().optional(),
         locale: z.string().optional(),
         dryRun,
@@ -133,11 +134,12 @@ export function registerProjectTools(server: McpServer, project: Project, checks
       title: 'fudic generate',
       description:
         'Creates a piece of the fudic project exactly as `fudic g <kind>` does: component, page, layout, snippet, app, lib, ' +
-        'guide, spec, flow, term, api, showcase, service, form, pipe, style or error-page. Never write these files from scratch. ' +
+        'guide, spec, flow, term, api, showcase, service, form, pipe, style, error-page or sw. Never write these files from scratch. ' +
         'error-page takes no name: in an app it writes src/routes/_error.fud, in a library src/_error.fud — the page every app ' +
         'that depends on the library and has none of its own paints its errors with. Every page links a layout: page and ' +
         'error-page link the nearest one (the error page of a library, its src/layouts/_layout.fud), and with none they refuse ' +
         `with ${NO_LAYOUT} and write nothing. ` +
+        'sw takes no name: it gives an app the Service Worker it started without, its sw.json and sw.headers. ' +
         'A component or a page takes `purpose`: what the user asked for, in one sentence.',
       inputSchema: {
         kind: z.enum(GENERATE_KINDS),

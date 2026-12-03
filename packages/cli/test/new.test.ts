@@ -33,7 +33,7 @@ function options(overrides: Partial<NewOptions> = {}): NewOptions {
 }
 
 describe('fudic new', () => {
-  it('generates a layout, a root route wired to it, the config and sw.json', async () => {
+  it('generates a layout, a root route wired to it, the config and, with --sw, sw.json', async () => {
     const fs = new MemoryFs({}, CWD);
     const plan = await planNew('demo', options(), fs);
     expect(plan.errors).toEqual([]);
@@ -54,8 +54,8 @@ describe('fudic new', () => {
       'demo/AGENTS.md',
       'demo/CLAUDE.md',
       'demo/sw.json',
-      'demo/page.headers',
       'demo/sw.headers',
+      'demo/page.headers',
       'demo/assets.headers',
       'demo/src/layouts/_layout.fud',
       'demo/src/layouts/_layout.test.ts',
@@ -172,13 +172,26 @@ describe('fudic new', () => {
     expect(readme).toContain('fudic g component card --in src/routes/index.fud   # <demo-card>');
   });
 
-  it('--no-sw drops sw.json: the SW itself is never a user file (SDD-20)', async () => {
+  it('without --sw there is no sw.json: the SW itself is never a user file (SDD-20, CLI-38)', async () => {
     const fs = new MemoryFs({}, CWD);
     const plan = await planNew('demo', options({ sw: false }), fs);
     expect(plan.changes.some((change) => change.path.endsWith('sw.json'))).toBe(false);
     // And its headers with it (SDD-84 criterion 2).
     expect(plan.changes.some((change) => change.path.endsWith('sw.headers'))).toBe(false);
     expect(plan.changes.some((change) => change.path.endsWith('page.headers'))).toBe(true);
+  });
+
+  it('the README says how to add the Service Worker, or which files are its own (CLI-38)', async () => {
+    const readmeOf = async (sw: boolean): Promise<string> => {
+      const change = (await planNew('demo', options({ sw }), new MemoryFs({}, CWD))).changes.find((c) => c.path === 'demo/README.md');
+      return change !== undefined && 'contents' in change ? change.contents : '';
+    };
+    const without = await readmeOf(false);
+    expect(without).toContain('- No Service Worker: `fudic g sw` adds one, with its `sw.json` and `sw.headers`.');
+    expect(without).toContain('- `page.headers` and `assets.headers`: the headers of its pages');
+    const withSw = await readmeOf(true);
+    expect(withSw).toContain('- `sw.json`: what the Service Worker caches; delete it and `sw.headers` for no Service Worker.');
+    expect(withSw).toContain('- `page.headers`, `sw.headers` and `assets.headers`:');
   });
 
   it('writes the three headers files with the text of their templates (SDD-84 criterion 2)', async () => {
@@ -344,7 +357,7 @@ describe('the welcome page', () => {
     // What it lists is what the app has, and how it runs its tests.
     expect(index).toContain('<li><code>src/brand/</code>The favicon and the font</li>');
     expect(index).toContain("<li><code>fudic.json</code>The app's id</li>");
-    expect(index).toContain('<li><code>sw.json</code>');
+    expect(index).toContain('<li><code>sw.json, sw.headers</code>What the Service Worker caches, and its headers</li>');
     expect(index).toContain('<li><code>AGENTS.md, .mcp.json</code>For your coding agent</li>');
     expect(index).toContain('<pre><code><span>pnpm</span> <span>run</span> <span>test</span></code></pre>');
     expect(fileOf(plan, 'demo/src/components/demo-counter/demo-counter.test.ts')).toContain("from './demo-counter.fud'");

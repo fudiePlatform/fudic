@@ -69,7 +69,7 @@
     <tr><td><code>--pm &lt;pnpm|npm|yarn&gt;</code></td><td>El gestor de paquetes. Por defecto, <code>pnpm</code>.</td></tr>
     <tr><td><code>--no-install</code></td><td>No instala las dependencias.</td></tr>
     <tr><td><code>--no-git</code></td><td>Sin repositorio git y sin primer commit.</td></tr>
-    <tr><td><code>--no-sw</code></td><td>Sin Service Worker.</td></tr>
+    <tr><td><code>--sw</code></td><td>Con Service Worker: escribe <code>sw.json</code> y <code>sw.headers</code>. Sin ella la app empieza sin él, y <a href="/docs/cli/generate/sw"><code>fudic g sw</code></a> se lo añade después.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
   </tbody>
 </table>
@@ -96,9 +96,7 @@ dry run — nothing written
   …
   create  shop/fudic.json
   …
-  create  shop/sw.json
   create  shop/page.headers
-  create  shop/sw.headers
   create  shop/assets.headers
   create  shop/src/layouts/_layout.fud
   create  shop/src/layouts/_layout.test.ts

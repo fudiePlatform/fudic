@@ -53,13 +53,13 @@
 <h2 id="create">1. Crea la app y dos páginas con datos</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --sw
 cd my-app
 npx fudic g page news --server
 npx fudic g page live --server</code></pre>
 </ui-code>
 
-<p>Con <code>--server</code>, cada página tiene además su contrato (<code>.fudapi</code>) y el código del servidor que calcula sus datos. Cómo encajan los tres ficheros lo cuenta <a href="/tutorials/route-data">Datos del servidor para la página</a>.</p>
+<p>Con <code>--sw</code>, la app nace con Service Worker: <code>sw.json</code> y <code>sw.headers</code> en la raíz. Con <code>--server</code>, cada página tiene además su contrato (<code>.fudapi</code>) y el código del servidor que calcula sus datos. Cómo encajan los tres ficheros lo cuenta <a href="/tutorials/route-data">Datos del servidor para la página</a>.</p>
 
 <p>Las dos páginas devuelven lo mismo: un título y la hora del servidor. Así verás en cada visita si los datos son nuevos o guardados.</p>
 

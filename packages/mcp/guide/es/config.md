@@ -45,8 +45,9 @@ conoce es `FUD0725`, y también lo es un valor con otra forma.
 
 ## sw.json
 
-En la raíz de una app: lo que cachea su Service Worker. **Sin `sw.json` no hay Service Worker**:
-bórralo y la app se sirve sin él. Sus campos:
+En la raíz de una app: lo que cachea su Service Worker. **Sin `sw.json` no hay Service Worker**: una
+app no tiene hasta que lo pide, con `fudic new --sw` o después `fudic_generate { kind: "sw" }`
+(`fudic g sw`), que escriben `sw.json` y `sw.headers`; bórralos y se sirve sin él. Sus campos:
 
 - `shell`: las URL exactas que se precargan al instalar, servidas por identidad. `[]` vale.
 - `resources`: clases de recursos por nombre, cada una con:

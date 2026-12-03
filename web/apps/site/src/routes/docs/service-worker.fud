@@ -74,10 +74,16 @@
 
 <h2 id="on-off">Tenerlo o no</h2>
 
-<p>Una app tiene Service Worker si tiene <code>sw.json</code> en su raíz (<a href="/docs/configuration/sw-json"><code>sw.json</code></a>). <code>fudic new</code> y <code>fudic g app</code> lo crean, salvo con <code>--no-sw</code>:</p>
+<p>Una app tiene Service Worker si tiene <code>sw.json</code> en su raíz (<a href="/docs/configuration/sw-json"><code>sw.json</code></a>). Una app nueva empieza sin él. Se pide al crearla, con <code>--sw</code> en <code>fudic new</code> o en <code>fudic g app</code>:</p>
 
 <ui-code>
-<pre><code>fudic new my-app --no-sw</code></pre>
+<pre><code>fudic new my-app --sw</code></pre>
+</ui-code>
+
+<p>A una app que ya existe se le añade con <code>fudic g sw</code> (<a href="/docs/cli/generate/sw"><code>fudic generate sw</code></a>). Las dos formas escriben los mismos dos ficheros, <code>sw.json</code> y <code>sw.headers</code>:</p>
+
+<ui-code>
+<pre><code>fudic g sw</code></pre>
 </ui-code>
 
 <p>Para quitarlo, se borran <code>sw.json</code> y <code>sw.headers</code>. Sin Service Worker todo funciona igual, pintado por el servidor (<a href="/docs/routing/rendering#without-sw">Sin Service Worker</a>). Esta web no lo tiene: sus páginas son <code>ssg</code> y cambian con cada despliegue.</p>

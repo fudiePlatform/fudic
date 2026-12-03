@@ -66,10 +66,8 @@ pnpm build</code></pre>
 dist/index.html                                       0.39 kB │ gzip: 0.29 kB
 dist/_fudic/0.0.1-64c8e8e7/dom/trusted.js             0.53 kB
 dist/fudic-routes.json                                1.20 kB │ gzip: 0.51 kB
-dist/sw/c/index-ac90619b.js                           1.89 kB
 dist/_fudic/0.0.1-5ef848d6/ssr/index.js              14.30 kB
 dist/assets/inter-tight-wght-400-600-2y8XCkcG.woff2  22.74 kB
-dist/fudic-sw.js                                     25.13 kB
 dist/assets/guide-O41FTvO_.css                        1.51 kB │ gzip: 0.66 kB
 dist/fudic-boot-ac90619b.js                           0.90 kB │ gzip: 0.48 kB</code></pre>
 
@@ -182,7 +180,6 @@ x-content-type-options: nosniff</code></pre>
 <pre class="output"><code>dist/assets/logo-APNkgbql.svg                         0.17 kB │ gzip: 0.16 kB
 …
 dist/assets/inter-tight-wght-400-600-2y8XCkcG.woff2  22.74 kB
-dist/fudic-sw.js                                     25.13 kB
 dist/assets/guide-Ae6x2Rda.css                        1.57 kB │ gzip: 0.68 kB
 dist/fudic-boot-16b6ddb7.js                           0.90 kB │ gzip: 0.48 kB</code></pre>
 

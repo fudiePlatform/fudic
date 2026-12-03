@@ -72,7 +72,7 @@ con `<link rel="server" href="./x.fudapi">`. Solo se ejecuta en el servidor. Su 
 | `sw` | La renderiza el Service Worker, con sus datos de un endpoint que genera fudic. |
 | ninguno escrito | Sin parámetros: `sw` (una página sin `load` es `ssg`). Con parámetros: `ssg` con `paths`, y los valores que no lista se renderizan bajo demanda; `sw` sin él. `ssr` nunca se infiere. |
 
-- Sin `sw.json` en la raíz del proyecto (`fudic new` escribe uno salvo con `--no-sw`): no hay Service Worker,
+- Sin `sw.json` en la raíz del proyecto (`fudic new` solo lo escribe con `--sw`; `fudic g sw` lo añade después): no hay Service Worker,
   y el servidor sirve todas las páginas.
 - `ttl 5m` (`s`, `m`, `h`, `d`) y una política (`cache-first`, `network-first`,
   `stale-while-revalidate`, `network-only`): cómo guarda los datos el Service Worker. `page

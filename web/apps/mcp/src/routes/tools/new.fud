@@ -48,7 +48,7 @@
   </tbody>
 </table>
 
-<p>Los demás argumentos (<code>uses</code>, <code>id</code>, <code>layout</code>, <code>noSw</code>, <code>target</code>, <code>locale</code>) son las opciones de <a href="/docs/cli/new"><code>fudic new</code></a>, con el nombre en camelCase: <code>noSw</code> es <code>--no-sw</code>.</p>
+<p>Los demás argumentos (<code>uses</code>, <code>id</code>, <code>layout</code>, <code>sw</code>, <code>target</code>, <code>locale</code>) son las opciones de <a href="/docs/cli/new"><code>fudic new</code></a>, con el mismo nombre: <code>sw: true</code> es <code>--sw</code>, y la app empieza con Service Worker. Sin él, <code>fudic_generate</code> con <code>kind: "sw"</code> se lo añade después.</p>
 
 <h2 id="example">Ejemplo</h2>
 

@@ -467,6 +467,8 @@ export async function planOf(
       return (await import('./plans/style.js')).planStyle(command.name, command.opts, io);
     case 'error-page':
       return (await import('./plans/error-page.js')).planErrorPage(command.opts, io);
+    case 'sw':
+      return (await import('./plans/sw.js')).planSw(command.opts, io);
     case 'guide-eject':
       return (await import('./plans/guide-pieces.js')).planGuideEject(command.names, command.opts, io);
     case 'translate':

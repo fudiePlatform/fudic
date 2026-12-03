@@ -35,7 +35,7 @@ and which guide topics exist.
 | `.test.ts` | Unit tests (Vitest, in-process DOM): every prop variant, edge values, event details, server functions and their failures. See `testing`. |
 | `.fudlog` | The history of one piece, next to its `.fud`: approvals, test and criteria runs with their result, `done`. It only grows. Written by the tools, never by hand. |
 | `fudic.json` | What a project declares about itself. Every key, its default and an example: see `config`. |
-| `sw.json` | What the Service Worker caches. Delete it for no Service Worker. See `config`. |
+| `sw.json`, `sw.headers` | What the Service Worker caches, and the headers of `/fudic-sw.js`. An app has them only once it asks: `fudic new --sw`, or later `fudic_generate { kind: "sw" }`. See `config`. |
 | `page.headers`, `sw.headers`, `assets.headers` | The headers of an app's pages (its CSP among them), of its Service Worker and of its static files. What is in them is what is sent. See `config`. |
 
 Generated files, never edited: `fudic-globals.d.ts`, `src/fudic-env.d.ts`, and everything under
@@ -64,9 +64,7 @@ What `fudic_new { name: "app" }` creates (`fudic new app` on the command line):
 app/
 ├── fudic.json            id, kind, prefix, server and browser folders
 ├── package.json          scripts: dev, build, preview, test, spec
-├── sw.json               Service Worker cache policy
 ├── page.headers          the headers of every page: CSP, HSTS, COOP…
-├── sw.headers            the headers of /fudic-sw.js
 ├── assets.headers        the cache of the static files, by path
 ├── vite.config.ts        the fudic() plugin; nothing else to configure
 ├── vitest.config.ts      unit tests

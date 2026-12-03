@@ -191,6 +191,7 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
         guide: guideLine(site),
         routesDir: ROUTES_DIR,
         componentsDir: COMPONENTS_DIR,
+        ...readmeSwLines(opts.sw),
       }),
     ],
     [joinPosix(site.dir, '.gitignore'), renderTemplate('gitignore.tmpl', {})],
@@ -217,14 +218,11 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
           ...agentFiles(site.dir),
         ] as const)
       : []),
-    ...(opts.sw
-      ? ([[joinPosix(site.dir, 'sw.json'), renderTemplate('sw.json.tmpl', {})]] as const)
-      : []),
-    // The headers of its pages, of its Service Worker and of its static files (SDD-84 §3.5): the
-    // text a missing file reads as, so what the app serves is in front of its author. The assets
-    // block is Vite's `assetsDir`, which the scaffolded config leaves at its default.
+    ...(opts.sw ? swFiles(site.dir) : []),
+    // The headers of its pages and of its static files (SDD-84 §3.5): the text a missing file
+    // reads as, so what the app serves is in front of its author. The assets block is Vite's
+    // `assetsDir`, which the scaffolded config leaves at its default.
     [joinPosix(site.dir, HEADERS_FILES.page), HEADERS_TEMPLATES.page],
-    ...(opts.sw ? ([[joinPosix(site.dir, HEADERS_FILES.sw), HEADERS_TEMPLATES.sw]] as const) : []),
     [joinPosix(site.dir, HEADERS_FILES.assets), HEADERS_TEMPLATES.assets],
     ...(frame.own === null
       ? []
@@ -252,6 +250,35 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
   ];
 }
 
+/** What the policy of a Service Worker is: the files `fudic new --sw` and `fudic g sw` write. */
+export const SW_FILES = ['sw.json', HEADERS_FILES.sw] as const;
+
+/**
+ * The Service Worker of an app (SDD-20 §4.7, SDD-84 §3.5): what it caches and the headers of
+ * `/fudic-sw.js`. Only its policy: the plugin emits the worker itself. `fudic new --sw`,
+ * `fudic g app --sw` and `fudic g sw` all write it from here, so the three are the same two files.
+ */
+export function swFiles(dir: string): readonly ScaffoldFile[] {
+  return [
+    [joinPosix(dir, SW_FILES[0]), renderTemplate('sw.json.tmpl', {})],
+    [joinPosix(dir, SW_FILES[1]), HEADERS_TEMPLATES.sw],
+  ];
+}
+
+/** The README's lines about the Service Worker: its files, or how to add it. */
+function readmeSwLines(sw: boolean): { readonly sw: string; readonly headers: string } {
+  if (sw) {
+    return {
+      sw: '- `sw.json`: what the Service Worker caches; delete it and `sw.headers` for no Service Worker.',
+      headers: '- `page.headers`, `sw.headers` and `assets.headers`: the headers of its pages (the CSP among them), of its Service Worker and of its static files. What is in them is what is sent.',
+    };
+  }
+  return {
+    sw: '- No Service Worker: `fudic g sw` adds one, with its `sw.json` and `sw.headers`.',
+    headers: '- `page.headers` and `assets.headers`: the headers of its pages (the CSP among them) and of its static files. What is in them is what is sent.',
+  };
+}
+
 /**
  * The welcome page (CLI-33): the home, and the one component it shows working, in its folder with
  * its unit test. The page names the app's own files, so what it lists is what is there.
@@ -275,7 +302,7 @@ function welcomeFiles(site: ProjectSite, opts: NewOptions, frame: Frame): readon
     [CONFIG_FILE, opts.prefix === '' ? "The app's id" : `The app's id, and the prefix of its tags: ${opts.prefix}-`],
     [HEADERS_FILES.page, 'The CSP and the headers of every page'],
     [HEADERS_FILES.assets, 'The cache of the static files'],
-    ...(opts.sw ? ([['sw.json', 'What the Service Worker caches']] as const) : []),
+    ...(opts.sw ? ([[SW_FILES.join(', '), 'What the Service Worker caches, and its headers']] as const) : []),
     standalone ? ['AGENTS.md, .mcp.json', 'For your coding agent'] : ['AGENTS.md, .mcp.json', 'At the root of the workspace, for your coding agent'],
   ];
   return [

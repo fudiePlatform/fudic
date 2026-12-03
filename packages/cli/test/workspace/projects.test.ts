@@ -46,7 +46,7 @@ async function applied(plan: Plan, fs: MemoryFs): Promise<MemoryFs> {
 }
 
 describe('fudic g app (criterion 4)', () => {
-  it('adds apps/admin with its vite config, its sw.json and its fudic.json', async () => {
+  it('adds apps/admin with its vite config, its sw.json (--sw) and its fudic.json', async () => {
     const fs = workspace();
     const plan = await planApp('admin', appOptions({ prefix: 'ad' }), fs);
     expect(plan.errors).toEqual([]);
@@ -107,7 +107,7 @@ describe('fudic g app (criterion 4)', () => {
     expect(plan.changes.map((change) => change.path)).toContain('../admin/fudic.json');
   });
 
-  it('--no-sw leaves the app without a Service Worker policy', async () => {
+  it('without --sw the app has no Service Worker policy (CLI-38)', async () => {
     const fs = workspace();
     const plan = await planApp('admin', appOptions({ sw: false }), fs);
 

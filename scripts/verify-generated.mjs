@@ -56,6 +56,8 @@ export const STEPS = [
   { in: 'acme', argv: ['g', 'error-page', '--project', 'ui'], covers: 'error-page' },
   { in: 'acme', argv: ['g', 'lib', 'kit'], covers: 'lib' },
   { in: 'acme', argv: ['g', 'app', 'admin'], covers: 'app' },
+  // An app starts without a Service Worker (CLI-38): the one it gets later builds like one it started with.
+  { in: 'acme', argv: ['g', 'sw', '--project', 'admin'], covers: 'sw' },
   { in: 'acme', argv: ['g', 'showcase', 'ui'], covers: 'showcase' },
   // Last of the workspace: every file of the guide into libs/brand, its folder of pieces (SDD-89).
   { in: 'acme', argv: ['g', 'guide'], covers: 'guide' },

@@ -1,8 +1,8 @@
 /**
  * `fudic new <nombre>` (SDD-22 §6.1): a tree that builds. Layout + root route wired
- * against it with `<link rel="layout">`, the Vite config, and `sw.json` unless `--no-sw` —
- * the Service Worker itself is NOT a user file: the plugin emits `fudic-sw.js`, and the
- * project only declares the policy (SDD-20 §4.7).
+ * against it with `<link rel="layout">`, the Vite config, and with `--sw` the `sw.json` and
+ * `sw.headers` that `fudic g sw` adds later otherwise. The Service Worker itself is NOT a user
+ * file: the plugin emits `fudic-sw.js`, and the project only declares the policy (SDD-20 §4.7).
  *
  * Without `--workspace` it is a standalone project, with its own `tsconfig.json` and its own
  * `fudic-globals.d.ts` (SDD-44 §4.2), and that is what keeps the one-command start for the

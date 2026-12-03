@@ -109,7 +109,7 @@ async function twinApps(): Promise<{ readonly mcp: string; readonly cli: string 
 describe('flags', () => {
   it('camelCase is the kebab-case of the command line', () => {
     expect(flagOf('skipTest')).toBe('skip-test');
-    expect(flagOf('noSw')).toBe('no-sw');
+    expect(flagOf('noStyle')).toBe('no-style');
     expect(flagOf('dir')).toBe('dir');
   });
 

@@ -45,8 +45,9 @@ At the root of every app and library. Every key is optional; a key fudic does no
 
 ## sw.json
 
-At the root of an app: what its Service Worker caches. **No `sw.json`, no Service Worker**: delete it
-and the app is served without one. Its fields:
+At the root of an app: what its Service Worker caches. **No `sw.json`, no Service Worker**: an app
+has none until it asks for one, with `fudic new --sw` or later `fudic_generate { kind: "sw" }`
+(`fudic g sw`), which write `sw.json` and `sw.headers`; delete both and it is served without one. Its fields:
 
 - `shell`: the exact URLs precached on install, served by identity. `[]` is valid.
 - `resources`: classes of resources by name, each with:

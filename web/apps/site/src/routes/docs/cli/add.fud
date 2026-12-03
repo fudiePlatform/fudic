@@ -115,4 +115,4 @@ dry run — nothing written
   <li><a href="/docs/i18n">Traducir una app</a>: lo que trae <code>i18n</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/error-page", prevTitle: "fudic generate error-page", next: "/docs/cli/dev", nextTitle: "fudic dev")
+@render pager(prev: "/docs/cli/generate/sw", prevTitle: "fudic generate sw", next: "/docs/cli/dev", nextTitle: "fudic dev")

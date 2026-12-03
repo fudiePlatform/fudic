@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 39 | 33 |  | 6 |
+| @fudic/cli | 42 | 36 |  | 6 |
 | @fudic/mcp | 5 |  |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 7 |  | 5 |
-| **Total** | **158** | **137** |  | **21** |
+| **Total** | **161** | **140** |  | **21** |
 
 ## Cómo se arreglan
 
@@ -303,6 +303,9 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-35 | Once tests de la suite fallan: pares de `diagnostics/fixtures` que faltan o se han quedado atrás, y la instantánea de `fudic new` |
 | ✅ CLI-36 | La ayuda de `fudic guide` y de `g guide` no está al día |
 | ✅ CLI-37 | `g app` desde `web/apps/site` crea la app en el `apps/` de la raíz del repo |
+| ✅ CLI-38 | `fudic new` escribe el Service Worker sin pedirlo: `--sw` y `fudic g sw` (también en el MCP) |
+| ✅ CLI-39 | La página de bienvenida dejó en rojo cuatro tests de la suite |
+| ✅ CLI-40 | Tres tests fallan si la carpeta se abre como `c:\` |
 
 ### @fudic/mcp (5)
 
