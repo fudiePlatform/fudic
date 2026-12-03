@@ -2,7 +2,8 @@
 
 Resumen de la conversación del 2026-11-26 sobre [hallazgos-fudic.md](hallazgos-fudic.md): la
 clasificación por paquete, cómo se van a arreglar y por qué los tests al 100 % no los cazaron.
-Del 84 al 106, los que salieron al terminar los tutoriales, se añadieron el 2026-11-27.
+Del 84 al 106, los que salieron al terminar los tutoriales, se añadieron el 2026-11-27. Del 118 al
+121, los de las pruebas del MCP (`apptest`) y las opiniones de Claude y Grok, el 2026-12-03.
 
 Clasifica también los de [hallazgos-cli.md](hallazgos-cli.md), que tiene su propia numeración.
 Para distinguirlos, aquí llevan delante «CLI-»: «CLI-6» es el nº 6 de `hallazgos-cli.md`, y un
@@ -33,12 +34,12 @@ aparece.
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
 | @fudic/cli | 46 | 45 |  | 1 |
-| @fudic/mcp | 6 | 2 |  | 4 |
+| @fudic/mcp | 10 | 2 |  | 8 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 13 | 7 |  | 6 |
-| **Total** | **171** | **154** |  | **17** |
+| **Total** | **175** | **154** |  | **21** |
 
 ## Cómo se arreglan
 
@@ -60,7 +61,7 @@ Tres cosas a tener en cuenta:
   20 (`transport`, `cli` y la guía del MCP), 40 (`api` y `dom`), 50 (`compiler` y `server`),
   54 (`compiler` y `testing`), 70 (`testing` y `typecheck`), 68 (`compiler` y `core`), 73 (`compiler` y `vite`), 85 (`compiler` y `vite`), 86 (`testing`
   y `cli`), 87 (`core` y `compiler`), 88 (`testing` y `cli`), 95 (`cli`, `config` y `vite`),
-  96 (`config` y `vite`), 108 (`compiler` y `vite`), 99 (`language-server` y `compiler`), 100 (`config` y `vite`), CLI-3
+  96 (`config` y `vite`), 108 (`compiler` y `vite`), 99 (`language-server` y `compiler`), 120 (`mcp` y `testing`), 100 (`config` y `vite`), CLI-3
   (`cli` y `config`), CLI-26 (`cli` y `forms`) y CLI-30 (`cli` y `vite`).
 - **Decisiones pendientes de Pedro.** Hay que tomarlas antes de empezar el paquete (ver más abajo).
 - **Orden.** Primero un paquete pequeño, para fijar el ritmo (`api` o `transport`). Después `vite`,
@@ -315,7 +316,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-43 | No hay forma de ver la guía de un proyecto: `/_guide` en `fudic dev` y `fudic guide show` (→ `vite`) |
 | ✅ CLI-44 | `fudic guide eject` no extrae nada en una app con `pnpm-workspace.yaml`, y `g layout` escribe el layout sin la marca |
 
-### @fudic/mcp (6)
+### @fudic/mcp (10)
 
 | Nº | Hallazgo |
 |---|---|
@@ -325,6 +326,10 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 101 | `fudic_generate` acepta un nombre sin el prefijo; un test cambiado en la fase `view` sin aviso |
 | ✅ 112 | El ejemplo de `shadowOf` del tema «testing» espera la hoja `base` y el componente no la adopta (faltaba la guía en los tests: 114) |
 | ✅ 114 | Doce tests de la suite fallaban (la guía sin instalar, la app de bienvenida, el fixture en inglés, `c:\`) |
+| 118 | `next` retrocede a `red` al documentar; orden de la aprobación; sin foco de pieza; `record` sin estado |
+| 119 | Guías: 43 000 tokens sin secciones, ejemplos que no cuadran, sin tabla de Razor/Blazor |
+| 120 | `mount` sin `$content` (→ `testing`); línea del `fail`; `slotted`; criterio sin captura |
+| 121 | `render` y `preview`: errores sin sobre, lo que el modelo no ve; `status` sin la lista de errores (por reproducir) |
 
 ### @fudic/language-server (3)
 

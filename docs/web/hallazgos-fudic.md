@@ -807,6 +807,10 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   recién creado: tampoco acordó los tokens; la insignia que pidió la persona salió con los de la
   guía (`--my-app-success`, `--my-app-raised`) sin preguntar. Y otra vez, con `pass 2/2` en los
   criterios y los tests en rojo, `next` decía «Make the view of … pass these criteria».
+- **Vuelto a comprobar (pruebas de `apptest`), el 2026-12-03.** Las pruebas del 2026-11-05 dieron
+  lo mismo: ni `fudic_status` ni `fudic_generate` nombran los tokens. Y con `pass 17/17`, el `next`
+  de `fudic_test` decía que todo debía fallar. Hoy `next` se calcula tras guardar la ejecución, pero
+  la pieza sigue en `red` mientras los criterios no se vuelvan a ejecutar (118).
 
 ## 48. El aspecto aprobado no caduca al cambiar la guía de estilos
 
@@ -2119,3 +2123,99 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
     `fudic new --workspace` dicen ahora `fudic dev`.
 - **Qué debería hacer.** Rehacer esos pasos con la CLI de ahora cuando se retomen los tutoriales
   (están en pausa).
+
+## 118. El `next` del MCP retrocede de fase y no deja elegir pieza
+
+- **Qué pasó.** Pruebas del MCP con Claude Code (`apptest`, 2026-11-05) y opiniones de Claude (chat)
+  y Grok sobre el MCP, revisadas contra el código el 2026-12-03:
+  - **Documentar devuelve la pieza a `red`.** Añadir solo JSDoc al `.fud`, que es lo que pide la
+    fase `document`, deja tests y criterios en `stale`, y una ejecución `stale` no cuenta para `red`
+    (`packages/mcp/src/phases.ts`): `next` pide que tests ya en verde fallen y que «no se escriba la
+    vista todavía». Volver a ejecutarlos lo arregla. Siempre pasa, porque la fase obliga a tocar el
+    `.fud`.
+  - **El orden de la aprobación no es el mismo en dos sitios.** `fudic_status`
+    (`src/status.ts:116`): «Propose them, wait for their approval, then write…»; la guía
+    `workflow` (paso 1.3): escribirlo, enseñarlo y esperar.
+  - **`fudic_spec_run` sin aprobación responde `next: null`.** Con `approval: "none"` se ejecuta y se
+    apunta en el `.fudlog` sin recordar que falta la aprobación.
+  - **`next` es una orden sobre la primera pieza abierta.** Si la persona trabaja en otra, `next`
+    sigue mandando a la más antigua (Claude: la spec de `app-button` en una tarea que era otra).
+    `fudic_status` no admite ninguna entrada para decir en qué pieza se está.
+  - **`fudic_record` solo responde `recorded`.** No da la fase ni la aprobación nuevas, y el agente
+    llama a `fudic_status` después de cada `record`.
+- **Qué debería hacer.** Que una ejecución `stale` cuya última fue `pass` pida volver a ejecutar, no
+  retroceder a `red` (y decidir si el hash ignora los comentarios del `.fud`); un solo orden de la
+  aprobación, con las mismas palabras; que el `next` de una ejecución sin aprobación lo recuerde;
+  que `fudic_status` acepte la pieza en la que se trabaja y el `next` la respete; y que `record`
+  devuelva el estado de la pieza.
+
+## 119. Las guías del MCP: tamaño, secciones y ejemplos que no cuadran
+
+- **Qué pasó.** Las mismas pruebas (2026-11-05) y Claude (chat), revisado el 2026-12-03:
+  - **Pesan mucho y no se piden por partes.** Hoy son 173 KB en inglés (`packages/mcp/guide/*.md`),
+    unos 43 000 tokens; el 5 de noviembre eran 124 KB. Un componente sin servidor necesita siete
+    guías. Se repiten entre sí: `app-card` en `overview`, `components` y `html-css`; la tabla
+    `.fudspec` frente a tests en `workflow`, `fudspec` y `testing`. `fudic_guide` solo acepta un
+    tema entero o un código.
+  - **El primer ejemplo de `fudspec` usa un término del proyecto** (`has-class`, línea 165) que se
+    define 320 líneas más abajo. Copiado, da `FUD0940`.
+  - **`fudapi` pone el componente sin carpeta** (`src/components/app-hello.fudapi`,
+    `fudic:components/app-hello`, líneas 422-429); `testing` y lo que crea `fudic_generate` usan
+    `app-hello/app-hello`.
+  - **`title=@x` y `title="@x"`.** `components` (tabla *Instead of…*) usa una forma y `html-css`
+    la otra, sin decir si son lo mismo.
+  - **`fudic_write` en la guía `workflow`** (línea 188), y el servidor local no la expone: solo
+    existe con `--http`.
+  - **Un botón de enviar dentro del shadow root.** `components` no dice cómo un
+    `<button type="submit">` del componente envía el `<form>` de la página.
+  - **Falta la tabla *Instead of…* para Razor y Blazor.** La sintaxis es Razor y el modelo la
+    completa de memoria donde Fudic se aparta: `var x in`, `@onclick=`, `@bind-`, `[Parameter]`,
+    `@Html.Raw`, `@layout`, `@inject`, condiciones truthy. La tabla completa está en las notas de
+    las pruebas (`guias.md`, G-08).
+- **Qué debería hacer.** Pedir una sección (`topic: "components#events"`) con el índice de cada
+  guía en `overview`, y quitar lo repetido; los ejemplos, coherentes entre guías y válidos al
+  copiarlos; `fudic_write` nombrada solo donde existe; un ejemplo de botón de enviar; y la tabla de
+  Razor/Blazor en `components` y `pages`, con diagnósticos propios para `@onclick=`, `@bind-` y
+  `var x in`.
+
+## 120. Tests y criterios desde el MCP: slots, línea del fallo y capturas
+
+- **Qué pasó.** Las mismas pruebas (2026-11-05), revisado el 2026-12-03:
+  - **`mount` no acepta `$content`.** La guía `testing` pide importar los casos del fixture, pero un
+    caso con `$content` da `broken · FUD1207 · <apptest-button> declares no prop "$content"`
+    (`packages/testing/src/mount.ts:81`). No hay forma de montar un componente con hijos en un test
+    unitario, y `fudic_check` no lo ve.
+  - **Un `fail` señalaba `1:1` con la cita vacía.** Con varios `expect` en un test no se sabía cuál
+    falló, y `expect(x).not.toBeNull()` daba `expected: "null"`, `got: "null"`. Hoy el runner busca
+    el primer frame del fichero de test (`run.ts:257`) y solo cae en `1:1` si no lo encuentra: sin
+    comprobar si eso lo resolvía.
+  - **`slotted` responde `not there`** cuando el elemento está en la página pero el componente no
+    tiene el `<slot>` que le toca.
+  - **Un criterio en rojo sin captura** (`icon-only-has-a-name`), sin decir por qué. Sin comprobar
+    si sigue pasando.
+- **Qué debería hacer.** Que `mount` acepte `$content` como el fixture; la línea del `expect` y un
+  `expected` legible (`not null`); `not slotted` cuando el elemento existe; y decir por qué falta
+  una captura.
+
+## 121. `fudic_render` y `fudic_preview`: errores sin sobre y lo que el agente no ve
+
+- **Qué pasó.** Claude (chat), con el MCP por el conector de claude.ai, el 4 y 5 de noviembre. Sin
+  comprobar en el código de hoy:
+  - `render` y `preview` devolvían errores crudos de JS (`specContextOf`), sin el sobre ni un `FUD`.
+  - Sin fixture, el título salía vacío y el precio `€NaN`, sin diagnóstico.
+  - happy-dom perdía el `$content` del fixture (hoy `render.ts:149` lo escribe dentro del host).
+  - `engine: "browser"` con `as: "outline"` daba lo mismo que happy-dom.
+  - `engine: "browser"` con `as: "html"`: la vista decía «Nothing to show» con el HTML completo.
+  - El HTML llevaba `data-fud-src` en cada nodo, también con rutas de `node_modules/.fudic-bench`.
+  - La persona veía la imagen de la vista (`ui://fudic/view.html`) y el modelo solo el texto, sin
+    aviso de que había una imagen.
+  - `fudic_status` decía `errors: 4` sin la lista, porque los errores eran de otro fichero.
+  - `fudic_generate { kind: "api" }` no aceptaba `index` ni `/`, sin decir qué forma esperaba.
+  - El conector por túnel (`fudic-mcp --http --tunnel`) dio `502 … CLIENT_HTTP_NOT_IMPLEMENTED`
+    (2026-11-05, y otra vez al abrir la sesión del 2026-12-03). Sin saber si el túnel ya estaba
+    cerrado.
+- **Qué debería hacer.** Reproducir cada uno con el MCP de hoy; lo que siga: todo error con el sobre
+  y un `FUD`; un diagnóstico por un caso del fixture que falta; que `browser` aporte lo que
+  happy-dom no (captura o layout); `data-fud-src` solo con rutas del proyecto; decir en la
+  respuesta si la persona ve una imagen; los diagnósticos de `fudic_status` con su fichero; y el
+  formato esperado en el error de `generate api`.
