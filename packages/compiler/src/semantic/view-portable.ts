@@ -671,6 +671,8 @@ export class PortableCheck {
       this.#forHeader(node);
       return;
     }
+    // `var x in xs` is `FUD0544`, said by `loop-bindings`: its `var` and its keys are that mistake.
+    if (node.type === 'ForInStatement') return;
     this.#expression(child(node, 'right')!);
     const left = child(node, 'left')!;
     if (left.type !== 'VariableDeclaration') {

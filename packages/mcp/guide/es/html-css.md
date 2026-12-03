@@ -28,10 +28,14 @@ Dos valores pueden ir sin comillas, y solo estos dos:
 - el valor de una `.prop` que es un literal escalar: `.count=3`, `.open=true`, `.note=null`.
 
 `id=main` es `FUD0056`. `.name=Hello` también es `FUD0056`: un nombre suelto no es un string.
+Con comillas, una expresión sola es el mismo valor: `title="@x"` es `title=@x`. Las comillas son
+para un valor que mezcla texto y expresiones: `title="Hola @name"`.
 `<!-- … -->` va a la salida tal como está escrito; un comentario de fudic `@* … *@` nunca se emite.
 `<svg>` y `<math>` cambian a su propio modo: nombres que distinguen mayúsculas, etiquetas autocerradas al estilo XML.
 
 ### Elementos sin cerrar
+
+Un elemento sin cerrar es `FUD0052`: nada lo cierra por ti, ni siquiera un `<li>` o un `<p>`.
 
 ```fud broken=FUD0052 path=src/components/app-steps/app-steps.fud
 <app-steps>
@@ -46,6 +50,8 @@ Dos valores pueden ir sin comillas, y solo estos dos:
 
 ### Valores sin comillas
 
+`class=note` es `FUD0056`: solo una expresión `@`, o un literal escalar de una `.prop`, va sin comillas.
+
 ```fud broken=FUD0056 path=src/components/app-note/app-note.fud
 <app-note>
   <template shadowrootmode="open">
@@ -55,6 +61,8 @@ Dos valores pueden ir sin comillas, y solo estos dos:
 ```
 
 ### Referencias con nombre fuera del subconjunto
+
+`&nbsp;` es `FUD0057`: solo `&lt;` `&gt;` `&amp;` `&quot;` `&apos;` van por su nombre; lo demás, como referencia numérica o como el carácter mismo.
 
 ```fud broken=FUD0057 path=src/components/app-price/app-price.fud
 <app-price>
@@ -72,7 +80,7 @@ Escribe `&#160;` para un espacio de no separación.
 |---|---|---|
 | `onclick="…"` o cualquier atributo `on*` | `@click=@save` | `FUD0909` |
 | `className`, `htmlFor` | `class`, `for` | `FUD1160` |
-| `value={x}` | `.value=@x`, `title="@x"`, `@click=@save` | `FUD1161` |
+| `value={x}` | `.value=@x`, `title=@x`, `@click=@save` | `FUD1161` |
 | `{items.map(…)}` o `{open && …}` en el markup | `@foreach (…) key (…) { … }`, `@if (…) { … }` | `FUD1162` |
 | Un `<script>` con código en su cuerpo dentro de un componente, un snippet o un bloque | el script en la ruta o el layout, o `<script type="module" src="/app.js"></script>` | `FUD0161` |
 | `href="javascript:…"`, `srcdoc`, un `style="…"` dinámico | una URL normal, un componente, `style:width=@w` | `FUD0915` |

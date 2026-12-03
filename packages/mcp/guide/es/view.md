@@ -13,7 +13,7 @@ La lista se aplica a:
 - las cabeceras de `@if`, `@switch`, `case`, `@foreach`, `@for`, `@while` y su `key ( … )`;
 - los argumentos de `@render`;
 - `@{ … }`;
-- lo que la vista lee de `@code`, de forma transitiva (abajo).
+- lo que la vista lee de `@code`, de forma transitiva (`view#what-the-server-evaluates-of-code`).
 
 **No** se aplica a los handlers de eventos (`@click=@(…)`, `bus:x=@f`) ni a una prop callback (`.onPick=@chosen`): eso es TypeScript normal que solo se ejecuta en el navegador. Pon ahí la lógica que solo es JS, o calcula los valores en un `computed`, en el `load()` de la página (tema `pages`) o en un pipe.
 
@@ -36,7 +36,7 @@ La lista se aplica a:
 | `&&`, `\|\|`, `!` | solo booleanos |
 | `a ?? b` | `a` puede estar ausente |
 | `c ? a : b` | `c` es un booleano |
-| `a \| pipe` | un pipe (abajo) |
+| `a \| pipe` | un pipe (`view#pipes-formatting`) |
 
 No permitidos (`FUD1142`): `==`, `!=`, `typeof`, `instanceof`, `in`, `void`, `+` unario, `~`, `&`, `^`, `<<`, `>>`, `>>>`, `**`. La asignación, `++`, `--`, `delete` son `FUD0900` (solo `@{ }` reasigna). El operador coma es `FUD0906`. Un literal de regex es `FUD0919`.
 
@@ -45,7 +45,7 @@ No permitidos (`FUD1142`): `==`, `!=`, `typeof`, `instanceof`, `in`, `void`, `+`
 - `@if (name)` → `@if (name !== "")` o `@if (name !== null)`.
 - `title || "Untitled"` → `title ?? "Untitled"`.
 - `count && "…"` → `count > 0 ? "…" : ""`.
-- "Nada que mostrar" → `@empty` (abajo).
+- "Nada que mostrar" → `@empty` (`view#control`).
 
 **Strings y fechas se comparan con `<`.** Los strings se comparan por unidad de código UTF-16, como hace JS (`"Z" < "a"` es `true`); no hay orden de diccionario por idioma. Las fechas se comparan por instante. Nunca restes dos fechas: compáralas.
 

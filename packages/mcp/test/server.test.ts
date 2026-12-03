@@ -111,7 +111,8 @@ describe('what the client is told (criterion 4)', () => {
       [
         'fudic is a UI framework you have no prior knowledge of. Never write fudic code from memory or by analogy with React, Vue or any other framework.',
         'For any fudic task, the first call is fudic_status. Its "next" is the next step of building the project: follow it when the user asked you to build, not when they asked for something else.',
-        'Before writing a kind of file for the first time, call fudic_guide for its topic. Start with fudic_guide { topic: "overview" }.',
+        'Before writing a kind of file for the first time, call fudic_guide for its topic. Start with fudic_guide { topic: "overview" }. ' +
+          'Each answer lists the sections of its topic: later, ask only for the section you need, as "components#events".',
         'Create files with fudic_generate, never from scratch.',
         'After every write, run fudic_check and fix every diagnostic before moving on.',
         'Never approve on the user\'s behalf: fudic_record "approved" or "look" only after the user said so in this conversation.',
@@ -134,7 +135,8 @@ describe('what the client is told (criterion 4)', () => {
       [
         'fudic is a UI framework you have no prior knowledge of. Never write fudic code from memory or by analogy with React, Vue or any other framework.',
         'For any fudic task, the first call is fudic_status. Its "next" is the next step of building the project: follow it when the user asked you to build, not when they asked for something else.',
-        'Before writing a kind of file for the first time, call fudic_guide for its topic. Start with fudic_guide { topic: "overview" }.',
+        'Before writing a kind of file for the first time, call fudic_guide for its topic. Start with fudic_guide { topic: "overview" }. ' +
+          'Each answer lists the sections of its topic: later, ask only for the section you need, as "components#events".',
         'Create files with fudic_generate, never from scratch.',
         'After every write, run fudic_check and fix every diagnostic before moving on.',
         'Never approve on the user\'s behalf: fudic_record "approved" or "look" only after the user said so in this conversation.',
@@ -186,7 +188,7 @@ describe('fudic_guide (criterion 7)', () => {
     for (const topic of TOPICS) {
       const { structured, isError } = await guide(c, topic);
       expect(isError).toBe(false);
-      expect(Object.keys(structured)).toEqual(['fudicVersion', 'commit', 'topic', 'related', 'body', 'diagnostics', 'next']);
+      expect(Object.keys(structured)).toEqual(['fudicVersion', 'commit', 'topic', 'related', 'body', 'sections', 'diagnostics', 'next']);
       expect(structured).toMatchObject({ fudicVersion: VERSION, commit: 'b59fa7d', topic, diagnostics: [], next: null });
       expect(structured['body']).toMatch(/^# /u);
       expect(structured['related']).not.toContain(topic);

@@ -160,7 +160,7 @@ Enlázalo y luego escribe su tag. Un tag sin link es `FUD0191`; un link que nunc
 
 Un handler, en cualquier elemento, es una referencia (`@click=@save`: `save` recibe el evento DOM), una llamada (`@click=@remove(item.id)`, `@keydown=@onKey($event, item.id)`: los argumentos que escribes, siendo `$event` el evento) o una lambda (`@click=@(() => count.set(0))`). Cualquier otra cosa es `FUD0291`; `onclick="…"` es `FUD0909`.
 
-`ref="@field"` asigna el elemento a una variable que declaras, `let field: HTMLInputElement | null = null;`: `null` hasta que se renderiza y mientras un `@if` lo oculta. Un único identificador (`FUD0094`), nunca dentro de un bucle (`FUD0192`). Úsalo desde handlers y effects (ver `app-search` más abajo).
+`ref="@field"` asigna el elemento a una variable que declaras, `let field: HTMLInputElement | null = null;`: `null` hasta que se renderiza y mientras un `@if` lo oculta. Un único identificador (`FUD0094`), nunca dentro de un bucle (`FUD0192`). Úsalo desde handlers y effects (`app-search` en `components#calling-the-server`).
 
 **`emit(name, detail)`** de `@fudic/dom` anuncia un evento desde el componente; burbujea fuera del shadow root hasta la página. **`bus:name=@handler`** en cualquier elemento de cualquier componente lo recibe, con el detail como argumento, tipado por el parámetro del receptor: `emit("picked", 5)` cuando un receptor recibe un `string` se subraya en el `emit`. Todos los receptores de la página lo oyen; para un único padre, usa una prop callback.
 
@@ -321,6 +321,31 @@ Los formularios se declaran en un `.fudapi` (`fudic_generate { kind: "form" }`);
 
 La página escribe su propia label y su marcador de error como para un input nativo: `<label for="email">Email</label>`, `<app-input id="email" .type="email" control=@signup.email></app-input>`, `<small error=@signup.email></small>`. Una `<label>` dentro de un shadow root no puede apuntar fuera de él.
 
+**Un botón que envía el formulario de la página.** Un `<button type="submit">` dentro de un shadow root no envía ningún `<form>` de fuera: el shadow root es un árbol aparte, y `formassociated` es solo para un control con valor. Busca el formulario desde el host (`components#lifecycle`) y llama a `requestSubmit()`, que valida y lanza `submit` como un botón nativo:
+
+```fud path=src/components/app-submit/app-submit.fud
+@code {
+  /** A button that sends the form of the page it is in. */
+  let form: HTMLFormElement | null = null;
+
+  onConnect((host) => {
+    form = host.closest("form");
+  });
+
+  function send() {
+    form?.requestSubmit();
+  }
+}
+
+<app-submit>
+  <template shadowrootmode="open">
+    <button type="button" @click=@send><slot></slot></button>
+  </template>
+</app-submit>
+```
+
+La página escribe `<form …><app-submit>Enviar</app-submit></form>`. Un `<button type="submit">` nativo en la página no necesita nada de esto.
+
 ## Ciclo de vida
 
 Siete funciones de `@code`, que no se importan, como `props`. Cada una recibe una función que recibe `host`, el elemento del propio componente, y se ejecuta en su momento. Se llaman como sentencias en el nivel superior de `@code`: dentro de una función, un handler, un `if`, un bucle o la vista es `FUD1560`; una declaración o un import con uno de estos nombres es `FUD1562`. Llamar a una varias veces añade funciones, que se ejecutan en el orden en que se escribieron.
@@ -409,6 +434,8 @@ Un `string`, `number` o `bigint` se escribe como `String(v)`; `true` escribe el 
 
 ## En lugar de… (hábitos de React)
 
+Lo que escribe un hábito de React, lo que fudic acepta en su lugar y el código que da el hábito.
+
 | En lugar de… | Escribe | Código |
 |---|---|---|
 | `className="card"` | `class="card"`; una que cambia, `class:active=@on` | `FUD1160` |
@@ -436,7 +463,7 @@ Un `string`, `number` o `bigint` se escribe como `String(v)`; `true` escribe el 
 | `connectedCallback()` / `disconnectedCallback()` en una clase | `onConnect(fn)` / `onDisconnect(fn)` en `@code` | — |
 | `useEffect` / `useLayoutEffect` dentro de una función o un handler | el hook en el nivel superior de `@code` | `FUD1560` |
 | `window.addEventListener('beforeunload', …)` / `'unload'` | `onDisconnect(fn)` en el `@code` de la ruta | — |
-| `reflect: true` en una propiedad | un atributo con una expresión en el tag de identidad: `<app-card variant="@variant">` | — |
+| `reflect: true` en una propiedad | un atributo con una expresión en el tag de identidad: `<app-card variant=@variant>` | — |
 
 ```fud broken=FUD1162 path=src/components/app-tags/app-tags.fud
 @code {
@@ -461,3 +488,23 @@ Un `string`, `number` o `bigint` se escribe como `String(v)`; `true` escribe el 
   </template>
 </app-ping>
 ```
+
+## En lugar de… (hábitos de Razor y Blazor)
+
+Las plantillas usan la sintaxis de Razor con TypeScript dentro: lo que se lee igual funciona
+igual, y donde fudic se aparta, el hábito es un diagnóstico.
+
+| En lugar de… | Escribe | Código |
+|---|---|---|
+| `@foreach (var x in xs) { … }` | `@foreach (const x of xs) key (x.id) { … }` | `FUD0544`, `FUD0540` |
+| `@code { … }` en C# | `@code { … }` en TypeScript | — |
+| `[Parameter] public string Title { get; set; }` | `const { title } = props<{ title: string }>()` | — |
+| `@onclick="Save"`, `@onclick="() => Save(id)"` | `@click=@save`, `@click=@save(id)`, `@click=@(() => save(id))` | `FUD0100`, `FUD0092` |
+| `<Card Title="@x" />` | `<app-card .title=@x></app-card>`: con el `.` es una prop, sin él un atributo HTML | — |
+| `@bind-Value="name"` | `value=@name()` y `@input=@typed`, o `control=@form.name` en un formulario | `FUD0101` |
+| `@Html.Raw(html)`, `MarkupString` | `@raw(html)`, único contenido de su elemento, con un valor marcado con `trustedHtml(…)` | `FUD0907`, `FUD0990` |
+| `@if (list.Any())`, una condición truthy | `@if (list.length > 0)` | `FUD1151` |
+| `@switch` con patrones de C# | `@switch (x) { case "a": … }`, cada `case` un literal | `FUD1148` |
+| `@ChildContent`, `RenderFragment` | `<slot></slot>`, y `<slot name="x">` para más | — |
+| `@inject IService Svc` | `const svc = inject(Service)`, `inject` de `@fudic/di`, en `@code` | — |
+| `@layout MainLayout` | `<link rel="layout" href="…">` en una ruta (`pages#instead-of-razor-and-blazor-habits`) | — |

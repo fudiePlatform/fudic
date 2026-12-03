@@ -6,9 +6,9 @@
 export class Session {
   readonly #read = new Set<string>();
 
-  /** A topic of the guide was served in this session. */
+  /** A topic of the guide was served in this session; a section of it (`components#events`) counts for the topic. */
   read(topic: string): void {
-    this.#read.add(topic);
+    this.#read.add(topic.split('#')[0]!);
   }
 
   /** Whether a topic of the guide was served in this session. */

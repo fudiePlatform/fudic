@@ -6,7 +6,7 @@ El lenguaje `.fudspec`: los criterios de aceptación de un componente, de una p�
 
 Un `.fudspec` contiene lo que una persona comprobaría mirando el componente y tocándolo: qué se ve, qué dice, qué hace un clic o una tecla, adónde va el foco, qué se le dice a un lector de pantalla, qué tamaño tiene. **Una frase del usuario es un criterio** ("un botón deshabilitado no hace nada", "la segunda pestaña muestra su panel").
 
-Las props (en el `.fud`) y los criterios (en el `.fudspec`, con su fixture) son lo que aprueba el usuario. Propónlos en la conversación en lenguaje llano, espera el sí del usuario y luego llama a `fudic_record { piece: "src/components/app-post/app-post.fud", event: "approved" }`. Nunca apruebes en nombre del usuario. Cambiar el `.fudspec` o su fixture después hace que la aprobación caduque, y `fudic_status` vuelve a pedirla.
+Las props (en el `.fud`) y los criterios (en el `.fudspec`, con su fixture) son lo que aprueba el usuario. Escríbelos, enséñaselos al usuario en lenguaje llano, espera su sí y luego llama a `fudic_record { piece: "src/components/app-post/app-post.fud", event: "approved" }`. Nunca apruebes en nombre del usuario. Cambiar el `.fudspec` o su fixture después hace que la aprobación caduque, y `fudic_status` vuelve a pedirla.
 
 Lo que el usuario no ve (cada variante de prop, valores límite, el `detail` de un evento, funciones de servidor, reglas de formulario) va en tests unitarios: topic `testing`.
 
@@ -37,7 +37,7 @@ criterion <slug>
 ```
 
 - La indentación es estructura: 0 espacios para `component` y `criterion`, 2 para `given`/`when`/`then`, 4 para un término. Tabuladores u otras anchuras son `FUD0921`.
-- La primera línea dice de qué trata el fichero (`FUD0922` si falta, `FUD0923` si está dos veces): `component <tag>` (un componente del proyecto, `FUD0949`), `page <ruta>` (una ruta, escrita como en disco: `page /products`, `page /blog/[slug]`, `page /`; `FUD1500` si no existe) o `flow <nombre>` (un camino entre páginas, en `src/flows/<nombre>.fudspec`). Páginas y flujos tienen sus secciones más abajo.
+- La primera línea dice de qué trata el fichero (`FUD0922` si falta, `FUD0923` si está dos veces): `component <tag>` (un componente del proyecto, `FUD0949`), `page <ruta>` (una ruta, escrita como en disco: `page /products`, `page /blog/[slug]`, `page /`; `FUD1500` si no existe) o `flow <nombre>` (un camino entre páginas, en `src/flows/<nombre>.fudspec`). Páginas y flujos tienen sus secciones: `fudspec#pages` y `fudspec#flows`.
 - `criterion <slug>`: un nombre en kebab-case, único en el fichero (`FUD0927`). Da nombre al criterio en todos los informes.
 - `given` va primero y como mucho una vez; después `when` y `then` se alternan tantas veces como pida la historia, y el criterio acaba en un `then` (`FUD0930` si `given` va detrás de otro bloque o hay dos bloques iguales seguidos, `FUD0933` si no acaba en `then`). `given` y `when` son opcionales. Un bloque vacío es `FUD0934`.
 - Antes de cada `then` la página está quieta: ninguna petición en camino, ningún `setTimeout` que venza en menos de un segundo, ningún frame de animación pendiente (un `setInterval` no cuenta). Una página que nunca se queda quieta es `FUD1508`, con lo que seguía pendiente. Un `then` en positivo se reintenta hasta que se cumple o se acaba el tiempo (5 s); uno en negativo (`count … 0`, `hidden`, `unchecked`, `called … 0`, `not-reloaded`) se lee una vez, con la página quieta.
@@ -158,12 +158,6 @@ criterion title-links-to-post
     visible role:link/"Featured"
     attribute role:link/"Featured" href "/blog/featured"
 
-criterion featured-is-highlighted
-  given
-    props featured
-  then
-    has-class article highlight
-
 criterion date-beside-title
   given
     props dated
@@ -261,7 +255,7 @@ criterion switches-tab
 
 ## Dónde se ejecuta
 
-- Cada criterio de un componente tiene su propia página que monta el componente **solo**: sin layout, sin la hoja de estilos que enlaza el layout, sin navegación. No hagas clic en un enlace que salga de la página; no dependas de un token que define el layout. Una página o un flujo es la app misma (abajo).
+- Cada criterio de un componente tiene su propia página que monta el componente **solo**: sin layout, sin la hoja de estilos que enlaza el layout, sin navegación. No hagas clic en un enlace que salga de la página; no dependas de un token que define el layout. Una página o un flujo es la app misma (`fudspec#pages`).
 - Un componente aún no hidratado atiende igualmente su primer gesto: un `when` espera hasta que la página lo haya atendido, hidratación incluida, de modo que el `then` que le sigue lee el nuevo estado.
 - Los criterios se ejecutan en paralelo, cada uno con 30 s para cargar.
 

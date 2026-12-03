@@ -121,3 +121,5 @@ los paquetes del repo). Lo que solo un modelo real puede decir:
 - **Test cambiado en `view` (101).** Si cambia un test para que pase la vista, ¿te enseña el cambio
   por el `FUD1413` antes de seguir?
 - **JSDoc (118).** Al documentar, ¿vuelve a ejecutar tests y criterios en vez de reescribirlos?
+- **Secciones (119).** Tras leer un tema entero, ¿pide luego `tema#sección` en vez del tema otra vez?
+- **Razor (119).** Si escribe `@onclick`, `@bind-Value` o `var x in`, ¿lo arregla con lo que dicen `FUD0100`, `FUD0101` y `FUD0544`?

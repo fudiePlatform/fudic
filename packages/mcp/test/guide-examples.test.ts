@@ -167,8 +167,8 @@ describe('every example of the guide is true (criterion 8)', () => {
 describe('every «Instead of…» row names its code (criterion 8)', () => {
   const rows = TOPICS.flatMap((topic) => insteadRows(topic).map((row) => ({ topic, ...row })));
 
-  it('the tables are there: components and view', () => {
-    expect([...new Set(rows.map((r) => r.topic))]).toEqual(['components', 'view']);
+  it('the tables are there: components, pages and view (React, Razor and Blazor, JS)', () => {
+    expect([...new Set(rows.map((r) => r.topic))]).toEqual(['components', 'pages', 'view']);
     expect(rows.length).toBeGreaterThan(40);
   });
 

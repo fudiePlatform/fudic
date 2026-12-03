@@ -274,7 +274,9 @@ súbelo. `FUD1526` es una librería que usa features que la app no acepta; `FUD1
 
 ## Los temas de la guía
 
-Llama a `fudic_guide { topic }` antes de escribir un tipo de fichero por primera vez.
+Llama a `fudic_guide { topic }` antes de escribir un tipo de fichero por primera vez. Su respuesta
+lista las secciones del tema, cada una con su primera frase; después, pide solo la sección que
+necesites: `fudic_guide { topic: "components#events" }`. Cada sección se entiende sola.
 
 | Tema | Léelo antes de |
 |---|---|

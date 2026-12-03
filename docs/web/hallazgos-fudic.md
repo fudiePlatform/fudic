@@ -2191,6 +2191,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   copiarlos; `fudic_write` nombrada solo donde existe; un ejemplo de botón de enviar; y la tabla de
   Razor/Blazor en `components` y `pages`, con diagnósticos propios para `@onclick=`, `@bind-` y
   `var x in`.
+- **Resuelto el 2026-12-03.** `fudic_guide { topic: "components#events" }` devuelve solo esa sección (las de `##` y las de `###`); el tema entero sigue igual y toda respuesta lista `sections`, con el nombre y la primera frase de cada una; una sección que no existe es `FUD1403` con las que hay; leer una sección cuenta como leer su tema. Las instrucciones, la herramienta y `overview` dicen que se pida la sección. Las referencias «arriba» y «abajo» pasan a nombrar la sección (`pages#calling-the-server-task`), que va en `related`; la tabla `.fudspec`/tests queda solo en `testing#which-goes-where`. El ejemplo de `app-card` sigue en `overview` y en `components`: cada tema se compila solo, y un modelo lee secciones. Sin `has-class` en el primer ejemplo; `app-hello` con su carpeta; `title=@x` en todas partes, y `html-css` dice que `title="@x"` es lo mismo; `fudic_write` solo por HTTP; un botón que envía el formulario de la página (`requestSubmit()`); y las tablas de Razor y Blazor en `components` y `pages`. En el compilador, `@onclick` es `FUD0100`, `@bind-…` es `FUD0101` y `@foreach (var x in xs)` es `FUD0544` (antes compilaba sin avisar y recorría claves).
 
 ## 120. Tests y criterios desde el MCP: slots, línea del fallo y capturas
 

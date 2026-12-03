@@ -6,7 +6,7 @@ The `.fudspec` language: the acceptance criteria of a component, a page or a flo
 
 A `.fudspec` holds what a person would check by looking at the component and touching it: what is visible, what it says, what a click or a key does, where the focus goes, what a screen reader is told, how big it is. **One sentence of the user is one criterion** ("a disabled button does nothing", "the second tab shows its panel").
 
-The props (in the `.fud`) and the criteria (in the `.fudspec`, with its fixture) are what the user approves. Propose them in the conversation in plain language, wait for the user's yes, then call `fudic_record { piece: "src/components/app-post/app-post.fud", event: "approved" }`. Never approve on the user's behalf. Changing the `.fudspec` or its fixture afterwards makes the approval expire, and `fudic_status` asks for it again.
+The props (in the `.fud`) and the criteria (in the `.fudspec`, with its fixture) are what the user approves. Write them, show them to the user in plain language, wait for their yes, then call `fudic_record { piece: "src/components/app-post/app-post.fud", event: "approved" }`. Never approve on the user's behalf. Changing the `.fudspec` or its fixture afterwards makes the approval expire, and `fudic_status` asks for it again.
 
 What the user does not see (each prop variant, edge values, an event's `detail`, server functions, form rules) goes in unit tests: topic `testing`.
 
@@ -37,7 +37,7 @@ criterion <slug>
 ```
 
 - Indentation is structure: 0 spaces for `component` and `criterion`, 2 for `given`/`when`/`then`, 4 for a term. Tabs or other widths are `FUD0921`.
-- The first line says what the file is about (`FUD0922` missing, `FUD0923` twice): `component <tag>` (a component of the project, `FUD0949`), `page <route>` (a route, written as on disk: `page /products`, `page /blog/[slug]`, `page /`; `FUD1500` if it does not exist) or `flow <name>` (a path between pages, in `src/flows/<name>.fudspec`). Pages and flows have sections of their own below.
+- The first line says what the file is about (`FUD0922` missing, `FUD0923` twice): `component <tag>` (a component of the project, `FUD0949`), `page <route>` (a route, written as on disk: `page /products`, `page /blog/[slug]`, `page /`; `FUD1500` if it does not exist) or `flow <name>` (a path between pages, in `src/flows/<name>.fudspec`). Pages and flows have sections of their own: `fudspec#pages` and `fudspec#flows`.
 - `criterion <slug>`: a kebab-case name, unique in the file (`FUD0927`). It names the criterion in every report.
 - `given` comes first and at most once; then `when` and `then` alternate as many times as the story needs, and the criterion ends in a `then` (`FUD0930` for `given` after another block or two equal blocks in a row, `FUD0933` for an ending that is not a `then`). `given` and `when` are optional. An empty block is `FUD0934`.
 - Before every `then` the page is quiet: no request on its way, no `setTimeout` due within a second, no animation frame pending (a `setInterval` does not count). A page that never settles is `FUD1508`, with what was still pending. A positive `then` is tried again until it holds or the time is up (5 s); a negative one (`count … 0`, `hidden`, `unchecked`, `called … 0`, `not-reloaded`) is read once, on the quiet page.
@@ -158,12 +158,6 @@ criterion title-links-to-post
     visible role:link/"Featured"
     attribute role:link/"Featured" href "/blog/featured"
 
-criterion featured-is-highlighted
-  given
-    props featured
-  then
-    has-class article highlight
-
 criterion date-beside-title
   given
     props dated
@@ -261,7 +255,7 @@ criterion switches-tab
 
 ## Where it runs
 
-- Each criterion of a component gets its own page that mounts the component **alone**: no layout, no stylesheet the layout links, no navigation. Do not click a link that leaves the page; do not depend on a token the layout defines. A page or a flow is the app itself (below).
+- Each criterion of a component gets its own page that mounts the component **alone**: no layout, no stylesheet the layout links, no navigation. Do not click a link that leaves the page; do not depend on a token the layout defines. A page or a flow is the app itself (`fudspec#pages`).
 - A component not hydrated yet takes its first gesture anyway: a `when` waits until the page has served it, hydration included, so the `then` after it reads the new state.
 - Criteria run in parallel, each with 30 s to load.
 

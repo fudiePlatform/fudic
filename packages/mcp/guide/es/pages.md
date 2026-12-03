@@ -36,7 +36,7 @@ Un documento completo con huecos, en `src/layouts`. `fudic_generate { kind: "lay
     }
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="article:section" content="@area">
+    <meta property="article:section" content=@area>
     @* Keep this line: fudic puts its scripts here. *@
     <script type="module" src="fudic:runtime"></script>
     @RenderHead()
@@ -367,7 +367,7 @@ save.handle((ctx) => {
 
 ## Ciclo de vida de una ruta
 
-Una ruta y su layout usan los hooks de un componente (tema `components`, Ciclo de vida) en el nivel superior de su `@code`, con `host` como el `<body>`. Menos `beforeCreate` / `afterCreate`: siempre vienen del servidor (`FUD1561`). Los hooks de un layout, y los imports que leen, se ejecutan en el JavaScript de la ruta, antes que los de la propia ruta. Sus momentos son los del documento:
+Una ruta y su layout usan los hooks de un componente (`components#lifecycle`) en el nivel superior de su `@code`, con `host` como el `<body>`. Menos `beforeCreate` / `afterCreate`: siempre vienen del servidor (`FUD1561`). Los hooks de un layout, y los imports que leen, se ejecutan en el JavaScript de la ruta, antes que los de la propia ruta. Sus momentos son los del documento:
 
 | Hook | Cuándo |
 |---|---|
@@ -455,15 +455,15 @@ export async function saveList(key: string, list: readonly string[]): Promise<vo
 
 ## Repintar tras una mutación
 
-Una página solo se repinta cuando su path está en el `invalidates` de la función que llamó (`login`
-arriba): el navegador vuelve a pedir `data` al servidor, la página se repinta (filas con key, scroll y
+Una página solo se repinta cuando su path está en el `invalidates` de la función que llamó (`login` en
+`pages#calling-the-server-task`): el navegador vuelve a pedir `data` al servidor, la página se repinta (filas con key, scroll y
 foco conservados, una `signal(data.x)` sembrada de nuevo) y entonces la llamada se resuelve. Si no, nada
 se recarga: actualiza tus signals con lo que devolvió la llamada. Una llamada que no es un `get` también descarta
 los datos del Service Worker de la página actual. Los paths pueden ser patrones: `invalidates /blog/:slug`.
 
 ## La sesión: una cookie
 
-Una cookie `HttpOnly` que solo escribe el código de servidor, como hace `login` arriba; léela con
+Una cookie `HttpOnly` que solo escribe el código de servidor, como hace `login` en `pages#calling-the-server-task`; léela con
 `ctx.cookies.get(name)` en un `load`, un handler o un middleware.
 
 - `setCookie(ctx, name, value, options?)` escribe `Path=/; HttpOnly; Secure; SameSite=Lax`;
@@ -517,3 +517,16 @@ va en `t()` de `@fudic/i18n`: `.title=@t("About")`. `fudic translate` escribe
 `src/locales/<locale>/…json`, textos de `.fudapi` incluidos; rellena cada `translation`.
 
 Comprueba con `fudic_check`. Temas relacionados: view, components, fudapi, testing.
+
+## En lugar de… (hábitos de Razor y Blazor)
+
+Una ruta y su layout se leen como páginas de Razor; estos son los sitios donde no lo son.
+
+| En lugar de… | Escribe | Código |
+|---|---|---|
+| `@page "/about"` | nada: el fichero es la ruta, `src/routes/about.fud` (`pages#routes-come-from-the-file-system`) | — |
+| `@layout MainLayout` | `<link rel="layout" href="../layouts/_layout.fud">`, la primera línea de la ruta | — |
+| `@RenderSection("nav", required: false)` | `@RenderSection(nav)`; `@RenderSection(nav, required: true)` cuando hay que llenarla | `FUD0890` |
+| `@section Nav { … }` | `@section nav { … }`, el nombre que pinta el layout | `FUD0429` |
+| `@inject` en la página | `inject(Service)` de `@fudic/di` en `@code`, o los datos en `load` (`pages#load-the-data-of-a-page`) | — |
+| `OnInitializedAsync` que carga datos | `load` en el `.fudapi` de la ruta: la página llega con sus datos | — |

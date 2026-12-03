@@ -117,7 +117,7 @@ A function is `get`, `post`, `put`, `patch` or `delete`, a name, and an optional
 | `query <arg>  <type>` | an argument in the query string (`ctx.query`) |
 | `form <form>` | the body is that form (`ctx.form`); together with body arguments, `FUD1072` |
 | `-> <type>` | what it returns; without it, nothing (`204`) |
-| `use <mw>+` / `skip <mw>+` / `skip *` | middlewares, below |
+| `use <mw>+` / `skip <mw>+` / `skip *` | middlewares: `fudapi#middlewares-and-the-chain` |
 | `catches <status>+` | these statuses reach the caller instead of `error-pages` |
 | `fails <code> <status> "<text>"` | a named failure the handler throws |
 | `invalidates <path>+` | pages whose data is stale after the call; the current one among them repaints |
@@ -419,14 +419,14 @@ chain
 
 ## A component's functions
 
-```fudapi path=src/components/app-hello.fudapi
-# The server functions of the component: their handlers are in src/server/components/app-hello.ts.
+```fudapi path=src/components/app-hello/app-hello.fudapi
+# The server functions of the component: their handlers are in src/server/components/app-hello/app-hello.ts.
 get hello
   -> str
 ```
 
-```ts path=src/server/components/app-hello.ts
-import { hello } from 'fudic:components/app-hello';
+```ts path=src/server/components/app-hello/app-hello.ts
+import { hello } from 'fudic:components/app-hello/app-hello';
 hello.handle(() => 'Hello from the server');
 ```
 

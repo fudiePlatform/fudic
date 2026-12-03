@@ -25,6 +25,8 @@ import {
   FUD0097,
   FUD0098,
   FUD0099,
+  FUD0100,
+  FUD0101,
   FUD0590,
   FUD0596,
   FUD0667,
@@ -184,6 +186,21 @@ function classifyBusLiteral(attr: Attribute, eventName: string): ParseResult<Bin
   );
 }
 
+/**
+ * Events of the platform an `on` in front of turns into a name the browser never fires:
+ * `@onclick`, the habit of Razor and of `on*` attributes (finding 119). A custom event may start
+ * with `on` (`@online`, `@onboarded`): only these are said.
+ */
+const ON_EVENTS: ReadonlySet<string> = new Set([
+  'click', 'dblclick', 'input', 'change', 'submit', 'reset', 'keydown', 'keyup', 'focus', 'blur',
+  'focusin', 'focusout', 'mousedown', 'mouseup', 'mouseover', 'mouseout', 'mouseenter', 'mouseleave',
+  'pointerdown', 'pointerup', 'pointermove', 'contextmenu', 'scroll', 'wheel', 'load', 'error', 'toggle',
+  'close', 'cancel',
+]);
+
+/** Blazor's two-way binding: `@bind`, `@bind-Value`, `@bind-value:event`. */
+const TWO_WAY = /^bind(?:-|:|$)/u;
+
 /** The name of a handler, after the event and one `.` (decision 179): `borrar` of `@click.borrar`. */
 const HANDLER_NAME = /^[a-z][a-z0-9-]*$/u;
 
@@ -194,6 +211,10 @@ const HANDLER_NAME = /^[a-z][a-z0-9-]*$/u;
  * without one: hiding the handler from the editor over a mistake in its name helps nobody.
  */
 function classifyEvent(attr: Attribute, written: string): ParseResult<Binding> {
+  // Two-way binding is not an event with a wrong value: said once, on its name, and nothing else.
+  if (TWO_WAY.test(written)) {
+    return withDiagnostics(plainAttribute(attr, EVENT_PREFIX + written), [FUD0101({ span: nameSpan(attr, EVENT_PREFIX + written) })]);
+  }
   const diagnostics: Diagnostic[] = [];
   const dot = written.indexOf('.');
   const eventName = dot < 0 ? written : written.slice(0, dot);
@@ -205,6 +226,9 @@ function classifyEvent(attr: Attribute, written: string): ParseResult<Binding> {
 
   if (eventName.length === 0) {
     diagnostics.push(FUD0099({ span: nameSpan(attr, EVENT_PREFIX + eventName), binding: 'event' }));
+  }
+  if (eventName.startsWith('on') && ON_EVENTS.has(eventName.slice(2))) {
+    diagnostics.push(FUD0100({ span: nameSpan(attr, EVENT_PREFIX + written), written: eventName }));
   }
 
   const handler = requireSingleExpression(attr);

@@ -108,8 +108,12 @@ export function createServer(options: ServerOptions): McpServer {
       description:
         'The fudic guide: how to write each kind of fudic file, and what a fudic diagnostic code means. ' +
         'Call it before writing a kind of file for the first time. ' +
-        `Topics: ${TOPICS.join(', ')}; or a diagnostic code (FUD and four digits) for its why and its fix.`,
-      inputSchema: { topic: z.string().describe(`One of ${TOPICS.join(', ')}, or a diagnostic code: FUD and four digits`) },
+        `Topics: ${TOPICS.join(', ')}; or a diagnostic code (FUD and four digits) for its why and its fix. ` +
+        'Every answer lists the sections of its topic: ask for the one you need as "topic#section" (components#events) ' +
+        'instead of the whole topic again.',
+      inputSchema: {
+        topic: z.string().describe(`One of ${TOPICS.join(', ')}, a section of one ("components#events"), or a diagnostic code: FUD and four digits`),
+      },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     ({ topic }) => {

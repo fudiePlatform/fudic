@@ -13,7 +13,7 @@ The list applies to:
 - the headers of `@if`, `@switch`, `case`, `@foreach`, `@for`, `@while` and their `key ( … )`;
 - the arguments of `@render`;
 - `@{ … }`;
-- what the view reads of `@code`, transitively (below).
+- what the view reads of `@code`, transitively (`view#what-the-server-evaluates-of-code`).
 
 It does **not** apply to event handlers (`@click=@(…)`, `bus:x=@f`) or to a callback prop (`.onPick=@chosen`): those are plain TypeScript that only runs in the browser. Put JS-only logic there, or compute values in a `computed`, in the page's `load()` (topic `pages`) or in a pipe.
 
@@ -36,7 +36,7 @@ It does **not** apply to event handlers (`@click=@(…)`, `bus:x=@f`) or to a ca
 | `&&`, `\|\|`, `!` | booleans only |
 | `a ?? b` | `a` may be absent |
 | `c ? a : b` | `c` is a boolean |
-| `a \| pipe` | a pipe (below) |
+| `a \| pipe` | a pipe (`view#pipes-formatting`) |
 
 Not allowed (`FUD1142`): `==`, `!=`, `typeof`, `instanceof`, `in`, `void`, unary `+`, `~`, `&`, `^`, `<<`, `>>`, `>>>`, `**`. Assignment, `++`, `--`, `delete` are `FUD0900` (only `@{ }` reassigns). The comma operator is `FUD0906`. A regex literal is `FUD0919`.
 
@@ -45,7 +45,7 @@ Not allowed (`FUD1142`): `==`, `!=`, `typeof`, `instanceof`, `in`, `void`, unary
 - `@if (name)` → `@if (name !== "")` or `@if (name !== null)`.
 - `title || "Untitled"` → `title ?? "Untitled"`.
 - `count && "…"` → `count > 0 ? "…" : ""`.
-- "Nothing to show" → `@empty` (below).
+- "Nothing to show" → `@empty` (`view#control`).
 
 **Strings and dates compare with `<`.** Strings compare by UTF-16 code unit, as JS does (`"Z" < "a"` is `true`); there is no dictionary order by language. Dates compare by instant. Never subtract two dates: compare them.
 

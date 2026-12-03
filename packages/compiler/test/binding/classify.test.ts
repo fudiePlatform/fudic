@@ -235,6 +235,27 @@ describe('classifyAttribute — event bindings (decisions 26–28)', () => {
     expect(codes(diagnostics)).toEqual(['FUD0092']);
   });
 
+  // Finding 119: the habits of Razor and Blazor, each with its own code.
+  it('FUD0100: an event written with on, on its name; a custom event that starts with on is not', () => {
+    const { binding, diagnostics } = classifyOne('<x @onclick=@save></x>');
+    expect(codes(diagnostics)).toEqual(['FUD0100']);
+    expect(diagnostics[0]!.message).toBe('`@onclick` listens for an event named "onclick", which the browser never fires: write `@click`');
+    expect(binding.type).toBe('event');
+    expect(codes(classifyOne('<x @onclick.go="onClick"></x>').diagnostics)).toEqual(['FUD0100', 'FUD0092']);
+    expect(classifyOne('<x @online=@save></x>').diagnostics).toEqual([]);
+    expect(classifyOne('<x @onboarded=@save></x>').diagnostics).toEqual([]);
+  });
+
+  it.each([['@bind-Value="name"'], ['@bind="name"'], ['@bind-value:event="oninput"']])('FUD0101: %s, and nothing else said', (attribute) => {
+    const { binding, diagnostics } = classifyOne(`<x ${attribute}></x>`);
+    expect(codes(diagnostics)).toEqual(['FUD0101']);
+    expect(binding.type).toBe('attr');
+  });
+
+  it('an event whose name only starts like bind is an event', () => {
+    expect(classifyOne('<x @binding=@save></x>').diagnostics).toEqual([]);
+  });
+
   it('FUD0099: `@` with no event name', () => {
     const { diagnostics } = classifyOne('<x @="@h"></x>');
     expect(codes(diagnostics)).toContain('FUD0099');

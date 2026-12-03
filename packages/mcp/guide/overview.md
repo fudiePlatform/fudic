@@ -273,7 +273,9 @@ not a feature or moved; `FUD1528` an id nothing uses.
 
 ## The guide topics
 
-Call `fudic_guide { topic }` before writing a kind of file for the first time.
+Call `fudic_guide { topic }` before writing a kind of file for the first time. Its answer lists
+the sections of the topic, each with its first sentence; after that, ask only for the section
+you need: `fudic_guide { topic: "components#events" }`. A section stands on its own.
 
 | Topic | Read it before |
 |---|---|

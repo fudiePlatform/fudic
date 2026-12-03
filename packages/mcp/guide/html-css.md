@@ -28,10 +28,14 @@ Two values may go without quotes, and only these two:
 - the value of a `.prop` that is a scalar literal: `.count=3`, `.open=true`, `.note=null`.
 
 `id=main` is `FUD0056`. `.name=Hello` is `FUD0056` too: a bare name is not a string.
+Quoted, one expression alone is the same value: `title="@x"` is `title=@x`. Quotes are for a
+value that mixes text and expressions: `title="Hello @name"`.
 `<!-- … -->` goes to the output as written; a fudic comment `@* … *@` is never emitted.
 `<svg>` and `<math>` switch to their own mode: case-sensitive names, self-closing tags XML-style.
 
 ### Unclosed elements
+
+An element left open is `FUD0052`: nothing closes it for you, not even an `<li>` or a `<p>`.
 
 ```fud broken=FUD0052 path=src/components/app-steps/app-steps.fud
 <app-steps>
@@ -46,6 +50,8 @@ Two values may go without quotes, and only these two:
 
 ### Unquoted values
 
+`class=note` is `FUD0056`: only one `@` expression, or a scalar literal of a `.prop`, goes without quotes.
+
 ```fud broken=FUD0056 path=src/components/app-note/app-note.fud
 <app-note>
   <template shadowrootmode="open">
@@ -55,6 +61,8 @@ Two values may go without quotes, and only these two:
 ```
 
 ### Named references outside the subset
+
+`&nbsp;` is `FUD0057`: only `&lt;` `&gt;` `&amp;` `&quot;` `&apos;` go by name; anything else, as a numeric reference or as the character itself.
 
 ```fud broken=FUD0057 path=src/components/app-price/app-price.fud
 <app-price>
@@ -72,7 +80,7 @@ Write `&#160;` for a non-breaking space.
 |---|---|---|
 | `onclick="…"` or any `on*` attribute | `@click=@save` | `FUD0909` |
 | `className`, `htmlFor` | `class`, `for` | `FUD1160` |
-| `value={x}` | `.value=@x`, `title="@x"`, `@click=@save` | `FUD1161` |
+| `value={x}` | `.value=@x`, `title=@x`, `@click=@save` | `FUD1161` |
 | `{items.map(…)}` or `{open && …}` in the markup | `@foreach (…) key (…) { … }`, `@if (…) { … }` | `FUD1162` |
 | A `<script>` with code in its body inside a component, a snippet or a block | the script in the route or layout, or `<script type="module" src="/app.js"></script>` | `FUD0161` |
 | `href="javascript:…"`, `srcdoc`, a dynamic `style="…"` | a plain URL, a component, `style:width=@w` | `FUD0915` |

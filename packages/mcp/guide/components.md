@@ -160,7 +160,7 @@ Link it, then write its tag. A tag with no link is `FUD0191`; a link never used 
 
 A handler, on any element, is a reference (`@click=@save`: `save` gets the DOM event), a call (`@click=@remove(item.id)`, `@keydown=@onKey($event, item.id)`: the arguments you write, `$event` being the event) or a lambda (`@click=@(() => count.set(0))`). Anything else is `FUD0291`; `onclick="…"` is `FUD0909`.
 
-`ref="@field"` assigns the element to a variable you declare, `let field: HTMLInputElement | null = null;`: `null` until rendered and while an `@if` hides it. One identifier (`FUD0094`), never inside a loop (`FUD0192`). Use it from handlers and effects (see `app-search` below).
+`ref="@field"` assigns the element to a variable you declare, `let field: HTMLInputElement | null = null;`: `null` until rendered and while an `@if` hides it. One identifier (`FUD0094`), never inside a loop (`FUD0192`). Use it from handlers and effects (`app-search` in `components#calling-the-server`).
 
 **`emit(name, detail)`** from `@fudic/dom` announces an event from the component; it bubbles out of the shadow root to the page. **`bus:name=@handler`** on any element of any component receives it, with the detail as the argument, typed by the receiver's parameter: `emit("picked", 5)` where a receiver takes a `string` is underlined at the `emit`. Every receiver on the page hears it; for one parent, use a callback prop.
 
@@ -321,6 +321,31 @@ Forms are declared in a `.fudapi` (`fudic_generate { kind: "form" }`); a compone
 
 The page writes its own label and error marker as for a native input: `<label for="email">Email</label>`, `<app-input id="email" .type="email" control=@signup.email></app-input>`, `<small error=@signup.email></small>`. A `<label>` inside a shadow root cannot point outside it.
 
+**A button that sends the page's form.** A `<button type="submit">` inside a shadow root sends no `<form>` outside it: the shadow root is a tree of its own, and `formassociated` is only for a control with a value. Find the form from the host (`components#lifecycle`) and call `requestSubmit()`, which validates and fires `submit` like a native button:
+
+```fud path=src/components/app-submit/app-submit.fud
+@code {
+  /** A button that sends the form of the page it is in. */
+  let form: HTMLFormElement | null = null;
+
+  onConnect((host) => {
+    form = host.closest("form");
+  });
+
+  function send() {
+    form?.requestSubmit();
+  }
+}
+
+<app-submit>
+  <template shadowrootmode="open">
+    <button type="button" @click=@send><slot></slot></button>
+  </template>
+</app-submit>
+```
+
+The page writes `<form …><app-submit>Send</app-submit></form>`. A native `<button type="submit">` in the page needs none of this.
+
 ## Lifecycle
 
 Seven functions of `@code`, not imported, like `props`. Each takes a function that receives `host`, the component's own element, and runs at its moment. Call them as statements at the top level of `@code`: inside a function, a handler, an `if`, a loop or the view is `FUD1560`; a declaration or an import with one of these names is `FUD1562`. Calling one several times adds functions, run in the order written.
@@ -409,6 +434,8 @@ A `string`, `number` or `bigint` is written as `String(v)`; `true` writes the at
 
 ## Instead of… (React habits)
 
+What a React habit writes, what fudic takes instead, and the code the habit raises.
+
 | Instead of… | Write | Code |
 |---|---|---|
 | `className="card"` | `class="card"`; a changing one `class:active=@on` | `FUD1160` |
@@ -436,7 +463,7 @@ A `string`, `number` or `bigint` is written as `String(v)`; `true` writes the at
 | `connectedCallback()` / `disconnectedCallback()` in a class | `onConnect(fn)` / `onDisconnect(fn)` in `@code` | — |
 | `useEffect` / `useLayoutEffect` inside a function or a handler | the hook at the top level of `@code` | `FUD1560` |
 | `window.addEventListener('beforeunload', …)` / `'unload'` | `onDisconnect(fn)` in the route's `@code` | — |
-| `reflect: true` on a property | an attribute with an expression on the identity tag: `<app-card variant="@variant">` | — |
+| `reflect: true` on a property | an attribute with an expression on the identity tag: `<app-card variant=@variant>` | — |
 
 ```fud broken=FUD1162 path=src/components/app-tags/app-tags.fud
 @code {
@@ -461,3 +488,23 @@ A `string`, `number` or `bigint` is written as `String(v)`; `true` writes the at
   </template>
 </app-ping>
 ```
+
+## Instead of… (Razor and Blazor habits)
+
+The templates are Razor's syntax with TypeScript inside: what reads the same works the same,
+and where fudic departs, the habit is a diagnostic.
+
+| Instead of… | Write | Code |
+|---|---|---|
+| `@foreach (var x in xs) { … }` | `@foreach (const x of xs) key (x.id) { … }` | `FUD0544`, `FUD0540` |
+| `@code { … }` in C# | `@code { … }` in TypeScript | — |
+| `[Parameter] public string Title { get; set; }` | `const { title } = props<{ title: string }>()` | — |
+| `@onclick="Save"`, `@onclick="() => Save(id)"` | `@click=@save`, `@click=@save(id)`, `@click=@(() => save(id))` | `FUD0100`, `FUD0092` |
+| `<Card Title="@x" />` | `<app-card .title=@x></app-card>`: with the `.` a prop, without it an HTML attribute | — |
+| `@bind-Value="name"` | `value=@name()` and `@input=@typed`, or `control=@form.name` in a form | `FUD0101` |
+| `@Html.Raw(html)`, `MarkupString` | `@raw(html)`, the only content of its element, with a value marked `trustedHtml(…)` | `FUD0907`, `FUD0990` |
+| `@if (list.Any())`, a truthy condition | `@if (list.length > 0)` | `FUD1151` |
+| `@switch` with C# patterns | `@switch (x) { case "a": … }`, each `case` a literal | `FUD1148` |
+| `@ChildContent`, `RenderFragment` | `<slot></slot>`, and `<slot name="x">` for more | — |
+| `@inject IService Svc` | `const svc = inject(Service)`, `inject` from `@fudic/di`, in `@code` | — |
+| `@layout MainLayout` | `<link rel="layout" href="…">` in a route (`pages#instead-of-razor-and-blazor-habits`) | — |

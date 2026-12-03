@@ -58,16 +58,9 @@ the user is in a hurry, or because they asked for many components at once. A use
 The approval holds the hash of the `.fudspec` and its fixture. Change either one and it
 **expires**: `next` asks you to show the user what changed since the approval and ask again.
 
-What goes in the `.fudspec` and what goes in the unit tests:
-
-| `.fudspec` (browser, approved by the user) | Unit tests (written by you, no approval) |
-|---|---|
-| What a person would check by looking and touching | What the user would not see or approve |
-| One sentence of the user is one criterion | Each prop variant; edge values: empty, long, 0 |
-| Keyboard, focus, accessibility, visibility, layout | The `detail` of each event |
-| | Server functions and their failures; each rule of a form |
-
-What is already a criterion is not repeated as a unit test.
+What a person checks by looking and touching goes in the `.fudspec`, which the user approves;
+what they would not see goes in the unit tests, which you write without asking. What is already
+a criterion is not repeated as a unit test. The whole split: `testing#which-goes-where`.
 
 ### 2. The server contract
 
@@ -187,8 +180,8 @@ Other events of `fudic_record`, each only when the user says so in the conversat
 
 Every write is followed by a check, and nothing moves on until there are zero diagnostics:
 
-1. **Write.** Through `fudic_write` in a chat, or your own editor tools. `fudic_write` already
-   returns the diagnostics of what it touched.
+1. **Write.** With your own editor tools. A chat without them reaches the server over HTTP, which
+   adds `fudic_write`: it already returns the diagnostics of what it touched.
 2. **`fudic_check`.** What the build would say, over the whole project: one change in a
    component can break whoever uses it. `paths` only narrows the list.
 3. **`fudic_fix`.** Applies every repair that has exactly one option, checks again and repeats.

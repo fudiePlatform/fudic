@@ -34,12 +34,12 @@ aparece.
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
 | @fudic/cli | 46 | 45 |  | 1 |
-| @fudic/mcp | 10 | 5 |  | 5 |
+| @fudic/mcp | 10 | 6 |  | 4 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 13 | 7 |  | 6 |
-| **Total** | **175** | **157** |  | **18** |
+| **Total** | **175** | **158** |  | **17** |
 
 ## Cómo se arreglan
 
@@ -327,7 +327,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 112 | El ejemplo de `shadowOf` del tema «testing» espera la hoja `base` y el componente no la adopta (faltaba la guía en los tests: 114) |
 | ✅ 114 | Doce tests de la suite fallaban (la guía sin instalar, la app de bienvenida, el fixture en inglés, `c:\`) |
 | ✅ 118 | `next` retrocede a `red` al documentar; orden de la aprobación; sin foco de pieza; `record` sin estado |
-| 119 | Guías: 43 000 tokens sin secciones, ejemplos que no cuadran, sin tabla de Razor/Blazor |
+| ✅ 119 | Guías: 43 000 tokens sin secciones, ejemplos que no cuadran, sin tabla de Razor/Blazor |
 | 120 | `mount` sin `$content` (→ `testing`); línea del `fail`; `slotted`; criterio sin captura |
 | 121 | `render` y `preview`: errores sin sobre, lo que el modelo no ve; `status` sin la lista de errores (por reproducir) |
 
