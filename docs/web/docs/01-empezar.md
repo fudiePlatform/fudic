@@ -129,7 +129,7 @@ Abre `http://localhost:5173/` y verás la página de inicio.
 > | `--prefix <p>` | El prefijo de los tags de tus componentes. Por defecto, el nombre de la app. |
 > | `--pm <pnpm\|npm\|yarn>` | El gestor de paquetes. Por defecto, pnpm. |
 > | `--workspace` | Un repo con varias apps y librerías en vez de una app sola. |
-> | `--no-sw` | Sin Service Worker. |
+> | `--sw` | Con Service Worker. Sin ella, la app empieza sin él; `fudic g sw` lo añade después. |
 > | `--dry-run` | Enseña lo que crearía, sin escribir nada. |
 >
 > `fudic new --help` las lista todas.
