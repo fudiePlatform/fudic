@@ -251,9 +251,11 @@ export async function runSpecsTool(project: Project, checks: Checks, queue: RunQ
     // Nothing ran: no browser, no `.fudspec` where it was asked. The codes of SDD-64 say which.
     if ('diagnostic' in summary) return { body: {}, diagnostics: [summary.diagnostic], failed: true };
     // A recording runs the criteria against the real server without their fixtures: not the run a
-    // piece's history keeps.
-    if (summary.recording === undefined) await recordSpecRun(summary, before, io);
-    else problems.push(...summary.recording.diagnostics);
+    // piece's history keeps. Nor a part of its criteria: `spec: fail 0/1` for a piece of nine says
+    // nothing true of it (finding 47). Its state is its last whole run.
+    const partial = input.criteria !== undefined || input.failing;
+    if (summary.recording !== undefined) problems.push(...summary.recording.diagnostics);
+    else if (!partial) await recordSpecRun(summary, before, io);
     // Every call of a page or a flow, by criterion, answered by the fixture or not (SDD-82 §4.4).
     const calls = summary.reports.flatMap((r) =>
       r.calls === undefined || r.calls.length === 0
@@ -303,6 +305,8 @@ export async function runSpecsTool(project: Project, checks: Checks, queue: RunQ
             : 'Recorded: each criterion now names its data and answers, and runs with them without the server.'
           : summary.error > 0
           ? 'A criterion that errors did not say pass or fail: fix what its diagnostics say, then run fudic_spec_run again.'
+          : partial && summary.fail === 0
+            ? 'These criteria pass. A part of them is not the state of the piece: run fudic_spec_run again without "criteria" and "failing" to record it.'
           : nextAfterRun(units, 'Every criterion of {piece} must fail for the right reason. Then write its view.'),
     };
   });

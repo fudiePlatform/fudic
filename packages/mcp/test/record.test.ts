@@ -5,7 +5,7 @@
  * reads is the real history on disk. The commands of a plan (`git tag`) are never run.
  */
 
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -98,6 +98,25 @@ describe('fudic_record (criterion 20)', { timeout: 60_000 }, () => {
     expect(answer.isError, JSON.stringify(answer.body)).toBe(false);
     expect(answer.body).toMatchObject({ command: `fudic approve ${BADGE}`, written: true });
     expect((await unitState(join(root, BADGE), nodeIo(root))).approval).toBe('valid');
+    // As the user saw it, for the diff when it expires (finding 47).
+    expect(readFileSync(join(root, '.fudic/approved/src/components/app-badge/app-badge.fudspec'), 'utf8')).toBe(
+      readFileSync(join(root, 'src/components/app-badge/app-badge.fudspec'), 'utf8'),
+    );
+  });
+
+  it('an approval the plan refuses keeps no copy', async () => {
+    const spec = join(root, 'src/components/app-badge/app-badge.fudspec');
+    const text = readFileSync(spec, 'utf8');
+    rmSync(join(root, '.fudic/approved'), { recursive: true, force: true });
+    rmSync(spec);
+    try {
+      const answer = await call(client, 'fudic_record', { piece: BADGE, event: 'approved' });
+      expect(answer.isError).toBe(true);
+      expect(existsSync(join(root, '.fudic/approved'))).toBe(false);
+    } finally {
+      // The same text: the approval of before holds again, with no new line in the history.
+      writeFileSync(spec, text);
+    }
   });
 
   it('done on a piece without tests: FUD1407, naming red', async () => {

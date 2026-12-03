@@ -34,12 +34,12 @@ aparece.
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
 | @fudic/cli | 46 | 45 |  | 1 |
-| @fudic/mcp | 10 | 9 |  | 1 |
+| @fudic/mcp | 10 | 10 |  | 0 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 13 | 7 |  | 6 |
-| **Total** | **175** | **161** |  | **14** |
+| **Total** | **175** | **162** |  | **13** |
 
 ## Cómo se arreglan
 
@@ -320,7 +320,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 47 | Diff vacío y ejecuciones parciales (resueltos el `next` y los tokens, con el 118) |
+| ✅ 47 | Diff vacío y ejecuciones parciales (resueltos el `next` y los tokens, con el 118) |
 | ✅ 48 | El hash del aspecto no incluye las hojas de la guía ni los tokens |
 | ✅ 49 | Solo encuentra el proyecto por la carpeta en la que arranca |
 | ✅ 101 | `fudic_generate` acepta un nombre sin el prefijo; un test cambiado en la fase `view` sin aviso |

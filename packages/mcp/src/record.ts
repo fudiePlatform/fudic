@@ -10,6 +10,7 @@ import { basename, relative } from 'node:path';
 import { FUD1401, FUD1404, FUD1407, FUD1410, FUD1426, FUD1427 } from '@fudic/diagnostics';
 import { git, nodeIo, record, unitState } from '@fudic/history';
 import { toPosix } from '@fudic/typecheck';
+import { keepApproved } from './approved.js';
 import type { Checks } from './checks.js';
 import { locate } from './locate.js';
 import { looked } from './look.js';
@@ -65,8 +66,12 @@ async function recorded(project: Project, checks: Checks, input: RecordInput, un
   const { cli } = await checks.fudic();
 
   switch (input.event) {
-    case 'approved':
-      return (await runPlan(cli, project, ['approve', shown], { dryRun: false })).answer;
+    case 'approved': {
+      const { answer } = await runPlan(cli, project, ['approve', shown], { dryRun: false });
+      // As the user saw it: what an expired approval is compared with (finding 47).
+      if (answer.failed !== true) keepApproved(root, shown);
+      return answer;
+    }
     case 'accepted':
       if (text === '') return { body: {}, diagnostics: [FUD1410({ event: 'accepted' })], failed: true };
       return (await runPlan(cli, project, ['accept', shown, text], { dryRun: false })).answer;

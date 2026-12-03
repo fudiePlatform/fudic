@@ -262,6 +262,40 @@ describe('statusOf, over a project of the test\'s', () => {
     expect(answer.body['expired']).toEqual([{ piece: 'src/components/ui-a/ui-a.fud', since: 'abc1234', diff: null }]);
   });
 
+  // Finding 47: what was approved and never committed still has a diff, against its kept copy.
+  it('an expired approval with the copy kept when it was approved: the diff against it, without asking git for the commit', async () => {
+    const root = folder({
+      'fudic.json': '{}',
+      'src/components/ui-a/ui-a.fudspec': 'component ui-a\n\ncriterion new\n',
+      '.fudic/approved/src/components/ui-a/ui-a.fudspec': 'component ui-a\n\ncriterion old\n',
+    });
+    over.states.set('ui-a/ui-a.fud', { approval: 'expired', approvedAt: 'abc1234' });
+    const git = vi.fn<Project['git']>(() => 'the diff of the commit');
+    const answer = await statusOf(project(root, git), fakeChecks(root, [piece(root, 'ui-a')]), new Session());
+    const [entry] = answer.body['expired'] as { diff: string }[];
+    expect(entry!.diff).toContain('-criterion old');
+    expect(entry!.diff).toContain('+criterion new');
+    expect(git).not.toHaveBeenCalled();
+    expect(answer.next).toMatch(/Show the user the diff in "expired"/u);
+  });
+
+  it('no copy and nothing git knows: no diff, and next asks to show the files as they are', async () => {
+    const root = folder({ 'fudic.json': '{}' });
+    over.states.set('ui-a/ui-a.fud', { approval: 'expired', approvedAt: 'abc1234' });
+    const answer = await statusOf(project(root, () => ''), fakeChecks(root, [piece(root, 'ui-a')]), new Session());
+    expect(answer.body['expired']).toEqual([{ piece: 'src/components/ui-a/ui-a.fud', since: 'abc1234', diff: null }]);
+    expect(answer.next).toContain(
+      'Show the user src/components/ui-a/ui-a.fudspec and src/components/ui-a/ui-a.fixture.ts as they are now (there is no copy of what they approved to compare with)',
+    );
+  });
+
+  it('a copy git cannot compare — the file is gone —: no diff', async () => {
+    const root = folder({ 'fudic.json': '{}', '.fudic/approved/src/components/ui-a/ui-a.fudspec': 'component ui-a\n' });
+    over.states.set('ui-a/ui-a.fud', { approval: 'expired' });
+    const answer = await statusOf(project(root), fakeChecks(root, [piece(root, 'ui-a')]), new Session());
+    expect(answer.body['expired']).toEqual([{ piece: 'src/components/ui-a/ui-a.fud', since: 'none', diff: null }]);
+  });
+
   it('every piece done: phase done, and next is null', async () => {
     // Done is not enough: a piece that is done and changed opens again (SDD-78 §4.5). This one
     // has everything its phases ask for, its look approved among them.

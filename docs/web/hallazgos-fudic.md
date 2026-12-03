@@ -812,6 +812,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   de `fudic_test` decía que todo debía fallar. Hoy `next` se calcula tras guardar la ejecución, pero
   la pieza sigue en `red` mientras los criterios no se vuelvan a ejecutar (118).
 - **Resuelto en parte el 2026-12-03 (con el 118).** Antes del primer componente aprobado, el `next` pide acordar los tokens con la persona; el `next` de `fudic_spec_run` nombra lo que no pasa de verdad (los tests, si son ellos). Queda el diff vacío de lo no commiteado y si una ejecución parcial cuenta para el estado.
+- **Resuelto el 2026-12-03.** Al aprobar, el MCP guarda una copia del `.fudspec` y del fixture en `.fudic/approved/`; el diff de una aprobación caducada se hace contra esa copia (`git diff --no-index`), estén o no los ficheros en git. Sin copia ni nada que git sepa, `diff` es `null` y el `next` pide enseñar los ficheros como están ahora. Una ejecución de una parte de los criterios (`criteria` o `failing`) ya no se apunta en el historial: el estado de la pieza es el de su última ejecución entera, y si la parte pasa, el `next` pide ejecutarla entera.
 
 ## 48. El aspecto aprobado no caduca al cambiar la guía de estilos
 

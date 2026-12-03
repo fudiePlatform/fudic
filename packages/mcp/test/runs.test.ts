@@ -286,6 +286,19 @@ describe('fudic_spec_run (criteria 24 and 25)', { timeout: 60_000 }, () => {
   it('without @fudic/workbench: FUD1207', async () => {
     expect(codes(await runSpecsTool(project, checks, queue, { failing: false }, { runners: async () => ({}) }))).toEqual(['FUD1207']);
   });
+
+  it('a part of the criteria is not the state of the piece: not in its history, and next asks for the whole run (finding 47)', async () => {
+    const log = join(app.root, 'src/components/app-badge/app-badge.fudlog');
+    const before = readFileSync(log, 'utf8');
+    for (const input of [{ failing: false, criteria: ['shows-the-count'] }, { failing: true }]) {
+      const answer = await runSpecsTool(project, checks, queue, { spec: SPEC, ...input }, runnersOf({ specs: summary([criterion({})]) }));
+      expect(answer.next).toBe('These criteria pass. A part of them is not the state of the piece: run fudic_spec_run again without "criteria" and "failing" to record it.');
+    }
+    // One that does not pass gets the step of its phase, as a whole run does.
+    const red = await runSpecsTool(project, checks, queue, { spec: SPEC, failing: true }, runnersOf({ specs: summary([criterion({ verdict: 'fail', failed: { step: 'then  x', at: pos(SPEC, 4), expected: '1', actual: '0' } })]) }));
+    expect(red.next).not.toContain('A part of them');
+    expect(readFileSync(log, 'utf8')).toBe(before);
+  });
 });
 
 describe('fudic_spec_run of pages and flows (SDD-82 §3.10, criterion 37)', { timeout: 60_000 }, () => {

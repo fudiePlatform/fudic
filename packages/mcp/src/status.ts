@@ -9,6 +9,7 @@ import { basename, relative } from 'node:path';
 import { ROUTES_DIR } from '@fudic/conventions';
 import { errorPageOf, nodePackageFs } from '@fudic/resolve';
 import { FUD1401 } from '@fudic/diagnostics';
+import { diffApproved, signedFiles } from './approved.js';
 import type { Checks } from './checks.js';
 import { nextOf, problemsOf, summaryOf } from './check.js';
 import { isLibrary, isOpen, phasesOf, type Phase, type Unit } from './phases.js';
@@ -77,17 +78,18 @@ function shown(unit: Unit): Readonly<Record<string, unknown>> {
   };
 }
 
-/** The `.fudspec` and the fixture of a piece, relative to the project: what its approval signs. */
-function signed(unit: Unit): readonly string[] {
-  const stem = unit.piece.slice(0, -'.fud'.length);
-  return [`${stem}.fudspec`, `${stem}.fixture.ts`];
-}
-
-/** What changed in what the user approved since they approved it; null when git cannot say. */
+/**
+ * What changed in what the user approved since they approved it: against the copy kept when it
+ * was approved, or else against the commit of the approval. `null` when neither can say — no
+ * copy, and files git never had (finding 47) or no git at all.
+ */
 function diffSince(project: Project, unit: Unit): string | null {
+  const kept = diffApproved(project.root, unit.piece);
+  if (kept !== null) return kept;
   if (unit.approvedAt === undefined || unit.approvedAt === NO_COMMIT) return null;
   try {
-    return project.git(project.root, ['diff', unit.approvedAt, '--', ...signed(unit)]);
+    const diff = project.git(project.root, ['diff', unit.approvedAt, '--', ...signedFiles(unit.piece)]);
+    return diff === '' ? null : diff;
   } catch {
     return null; // a commit the repository no longer has, or no git at all
   }
@@ -212,12 +214,13 @@ export async function statusOf(project: Project, checks: Checks, session: Sessio
   if (piece !== undefined && focus === undefined) return { body: { piece }, diagnostics: [FUD1401({ file: piece, reason: 'missing' })], failed: true };
   const open = focus ?? units.find(isOpen);
   const expired = (focus === undefined ? units : [focus]).filter((u) => u.approval === 'expired');
+  const diffs = new Map(expired.map((u) => [u, diffSince(project, u)]));
   const body = {
     phase: open?.phase ?? 'done',
     project: projectOf(project, await checks.folders()),
     summary: { errors: summary['errors'], warnings: summary['warnings'] },
     units: units.map(shown),
-    ...(expired.length > 0 ? { expired: expired.map((u) => ({ piece: u.piece, since: u.approvedAt ?? NO_COMMIT, diff: diffSince(project, u) })) } : {}),
+    ...(expired.length > 0 ? { expired: expired.map((u) => ({ piece: u.piece, since: u.approvedAt ?? NO_COMMIT, diff: diffs.get(u) ?? null })) } : {}),
   };
 
   // 2. Never a step forward with errors.
@@ -228,11 +231,12 @@ export async function statusOf(project: Project, checks: Checks, session: Sessio
   // 3. What the user approved changed: they approve it again before anything is built on it.
   const first = expired[0];
   if (first !== undefined) {
+    const shown = diffs.get(first) === null ? `${signedFiles(first.piece).join(' and ')} as they are now (there is no copy of what they approved to compare with)` : 'the diff in "expired"';
     return {
       body,
       next:
-        `The approval of ${first.piece} expired: what the user approved changed since. Show the user the diff in ` +
-        `"expired", ask them to approve it again, and only then call fudic_record { piece: "${first.piece}", event: "approved" }.`,
+        `The approval of ${first.piece} expired: what the user approved changed since. Show the user ${shown}, ` +
+        `ask them to approve it again, and only then call fudic_record { piece: "${first.piece}", event: "approved" }.`,
     };
   }
   // 4 and 5. The first piece not finished, in the order of the files; or the first left to close.
