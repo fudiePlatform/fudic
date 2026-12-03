@@ -2096,3 +2096,14 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   route diagnostics». Desde `C:\` pasan los 46. Ya fallaban antes del 114.
 - **Qué debería hacer.** Pasar igual con la unidad en cualquier caja, como la CLI (CLI-40) y el MCP
   (114).
+- **Resuelto el 2026-12-03.** Eran los `vi.mock` del typecheck: desde `c:\` no alcanzaban el módulo
+  y corría el de verdad. La raíz de Vitest de `@fudic/vite` es la ruta real de su carpeta, como en
+  la CLI y el MCP.
+
+## 116. Tres ficheros de i18n de `@fudic/vite` fallan en la suite completa y pasan solos
+
+- **Qué pasó.** Cerrando el 115 (2026-12-03): con la suite entera de `@fudic/vite`, fallan
+  `i18n-build.test.ts` (`FUD0620: paths of routes/blog/[slug] has no implementation in src/server`),
+  `i18n-fudapi-build.test.ts` (`/es answered 404`) e `i18n-serve.test.ts` («the data stream ended
+  before its first frame»). Solos, pasan los tres. Fallan igual antes del 114 y del 115.
+- **Qué debería hacer.** Pasar también dentro de la suite.
