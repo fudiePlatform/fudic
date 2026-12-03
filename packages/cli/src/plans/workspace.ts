@@ -72,7 +72,11 @@ export function planWorkspace(
 
   const { app } = opts;
   const around = surroundingsOf(opts.cwd, io);
-  const outer = around.workspace === null ? undefined : joinedWorkspace(name, around.workspace, opts.cwd, io);
+  // Not from inside a `node_modules`: pnpm never takes a package from there.
+  const outer =
+    around.workspace === null || relativeTo(absolute(opts.cwd, around.workspace), absolute(opts.cwd, name)).split('/').includes('node_modules')
+      ? undefined
+      : joinedWorkspace(name, around.workspace, opts.cwd, io);
   const { changes, errors } = scaffoldChanges(
     opts,
     [

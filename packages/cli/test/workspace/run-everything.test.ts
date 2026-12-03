@@ -213,6 +213,13 @@ describe('fudic new inside a repository and inside a workspace (CLI-1, CLI-2)', 
     expect(withPackages('x', [])).toBe('x');
   });
 
+  it('from inside a node_modules it joins nothing: pnpm takes no package from there', async () => {
+    const fs = new MemoryFs(OUTER, ROOT);
+    await cli(fs, 'new', 'shop', '--workspace', '--no-install', '--cwd', `${ROOT}/node_modules/.tmp`);
+    expect(fs.at('pnpm-workspace.yaml')).toBe(OUTER['pnpm-workspace.yaml']);
+    expect(fs.paths()).toContain('node_modules/.tmp/shop/pnpm-workspace.yaml');
+  });
+
   it('does not list a folder twice', async () => {
     const fs = new MemoryFs({ ...OUTER, 'pnpm-workspace.yaml': "packages:\n  - 'shop'\n" }, ROOT);
     await cli(fs, 'new', 'shop', '--workspace', '--no-install', '--cwd', ROOT);
