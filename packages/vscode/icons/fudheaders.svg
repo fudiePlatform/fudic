@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Fudic headers">
+  <!-- The two boxes of the .fud icon, and on the front one three rows of a name and its value:
+       a .headers file is the HTTP headers a response is served with. -->
+  <rect x="12" y="3" width="17" height="17" rx="3.4" fill="#ff4f5a" opacity="0.35"/>
+  <rect x="3" y="12" width="17" height="17" rx="3.4" fill="#ff4f5a"/>
+  <path d="M7 16.8h2.4M11.9 16.8h4.6M7 20.5h2.4M11.9 20.5h4.6M7 24.2h2.4M11.9 24.2h4.6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

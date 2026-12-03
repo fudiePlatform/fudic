@@ -98,12 +98,14 @@ describe('language contribution', () => {
     expect(at(language, 'aliases')).toEqual(['Fudic', 'fud']);
   });
 
-  it('points at files that exist', () => {
+  it('points at files that exist, the icon of the extension too', () => {
+    expect(at(manifest, 'icon')).toBe('icon.png');
+    expect(exists('../icon.png')).toBe(true);
     // Criterion 1 in its declarative half: a manifest can reference a missing icon and VS
     // Code will just show nothing, with no error anywhere.
     expect(exists('../language-configuration.json')).toBe(true);
-    expect(exists('../icons/fud-light.svg')).toBe(true);
-    expect(exists('../icons/fud-dark.svg')).toBe(true);
+    expect(at(language, 'icon')).toEqual({ light: './icons/fud.svg', dark: './icons/fud.svg' });
+    expect(exists('../icons/fud.svg')).toBe(true);
   });
 });
 
@@ -270,12 +272,11 @@ describe('the .fudspec language (SDD-52 criterion 26)', () => {
     expect(at(languages.find((l) => at(l, 'id') === 'fudic'), 'extensions')).toEqual(['.fud']);
   });
 
-  it('points at a configuration and two icons that exist', () => {
+  it('points at a configuration and an icon, one for both themes, that exist', () => {
     expect(at(language, 'configuration')).toBe('./language-configuration.fudspec.json');
-    expect(at(language, 'icon')).toEqual({ light: './icons/fudspec-light.svg', dark: './icons/fudspec-dark.svg' });
     expect(exists('../language-configuration.fudspec.json')).toBe(true);
-    expect(exists('../icons/fudspec-light.svg')).toBe(true);
-    expect(exists('../icons/fudspec-dark.svg')).toBe(true);
+    expect(at(language, 'icon')).toEqual({ light: './icons/fudspec.svg', dark: './icons/fudspec.svg' });
+    expect(exists('../icons/fudspec.svg')).toBe(true);
   });
 
   it('registers the scope the grammar file declares, with nothing embedded', () => {
@@ -342,12 +343,11 @@ describe('the .fudapi language (SDD-60 §4.10)', () => {
     expect(at(languages.find((l) => at(l, 'id') === 'fudic'), 'extensions')).toEqual(['.fud']);
   });
 
-  it('points at a configuration and two icons that exist', () => {
+  it('points at a configuration and an icon, one for both themes, that exist', () => {
     expect(at(language, 'configuration')).toBe('./language-configuration.fudapi.json');
-    expect(at(language, 'icon')).toEqual({ light: './icons/fudapi-light.svg', dark: './icons/fudapi-dark.svg' });
     expect(exists('../language-configuration.fudapi.json')).toBe(true);
-    expect(exists('../icons/fudapi-light.svg')).toBe(true);
-    expect(exists('../icons/fudapi-dark.svg')).toBe(true);
+    expect(at(language, 'icon')).toEqual({ light: './icons/fudapi.svg', dark: './icons/fudapi.svg' });
+    expect(exists('../icons/fudapi.svg')).toBe(true);
   });
 
   it('registers the scope the grammar file declares, with nothing embedded', () => {
@@ -413,6 +413,8 @@ describe('the .headers language (SDD-84 §3.8)', () => {
     expect(at(language, 'extensions')).toBeUndefined();
     expect(at(language, 'configuration')).toBe('./language-configuration.fudheaders.json');
     expect(exists('../language-configuration.fudheaders.json')).toBe(true);
+    expect(at(language, 'icon')).toEqual({ light: './icons/fudheaders.svg', dark: './icons/fudheaders.svg' });
+    expect(exists('../icons/fudheaders.svg')).toBe(true);
   });
 
   it('registers the scope the grammar file declares, with nothing embedded', () => {

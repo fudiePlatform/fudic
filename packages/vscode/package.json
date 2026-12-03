@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "description": "VS Code client for .fud files — starts the Fudic language server and paints the first frame.",
   "publisher": "fudic",
+  "icon": "icon.png",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -55,8 +56,8 @@
         ],
         "configuration": "./language-configuration.json",
         "icon": {
-          "light": "./icons/fud-light.svg",
-          "dark": "./icons/fud-dark.svg"
+          "light": "./icons/fud.svg",
+          "dark": "./icons/fud.svg"
         }
       },
       {
@@ -70,8 +71,8 @@
         ],
         "configuration": "./language-configuration.fudspec.json",
         "icon": {
-          "light": "./icons/fudspec-light.svg",
-          "dark": "./icons/fudspec-dark.svg"
+          "light": "./icons/fudspec.svg",
+          "dark": "./icons/fudspec.svg"
         }
       },
       {
@@ -85,8 +86,8 @@
         ],
         "configuration": "./language-configuration.fudapi.json",
         "icon": {
-          "light": "./icons/fudapi-light.svg",
-          "dark": "./icons/fudapi-dark.svg"
+          "light": "./icons/fudapi.svg",
+          "dark": "./icons/fudapi.svg"
         }
       },
       {
@@ -100,7 +101,11 @@
           "sw.headers",
           "assets.headers"
         ],
-        "configuration": "./language-configuration.fudheaders.json"
+        "configuration": "./language-configuration.fudheaders.json",
+        "icon": {
+          "light": "./icons/fudheaders.svg",
+          "dark": "./icons/fudheaders.svg"
+        }
       }
     ],
     "grammars": [

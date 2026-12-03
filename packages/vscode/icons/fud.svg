@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Fudic">
+  <!-- Two boxes in Fudie's red: the host element and the shadow root behind it. The whole language
+       is that relationship, and it is the one thing that still reads at 16 pixels. One icon for
+       both themes: the red keeps 3:1 against a light editor and 5:1 against a dark one. -->
+  <rect x="12" y="3" width="17" height="17" rx="3.4" fill="#ff4f5a" opacity="0.35"/>
+  <rect x="3" y="12" width="17" height="17" rx="3.4" fill="#ff4f5a"/>
+  <!-- The mark of a construct that is not markup: the `@`. -->
+  <circle cx="11.5" cy="20.5" r="3.4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+  <path d="M14.9 20.5v1.9a2 2 0 0 0 2 -2" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
