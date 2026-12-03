@@ -102,7 +102,7 @@ test('a new start, from the parent, repaints', async () => {
 });
 ```
 
-**Prop variants from the fixture.** The fixture of the `.fudspec` is a module: import its cases instead of writing the props twice, and test what the criteria leave out. For `app-post` (topic `fudspec`), the criteria cover the link and the highlight; the default variant and an unsafe title are unit tests:
+**Prop variants from the fixture.** The fixture of the `.fudspec` is a module: import its cases instead of writing the props twice, and test what the criteria leave out. For `app-post` (topic `fudspec`), the criteria cover the link; the highlight, the default variant and an unsafe title are unit tests. A case with `$content` mounts with those children inside the host, as its criterion does:
 
 ```ts path=src/components/app-post/app-post.test.ts
 import { expect, test } from 'vitest';
@@ -114,6 +114,17 @@ test('without a variant, the default one', async () => {
   const t = await mount(AppPost, { props: fixtures.base });
   expect(t.query('article')).toHaveClass('card');
   expect(t.query('article')).not.toHaveClass('highlight');
+});
+
+test('the featured one is highlighted', async () => {
+  const t = await mount(AppPost, { props: fixtures.featured });
+  expect(t.query('article')).toHaveClass('highlight');
+});
+
+test('a case with $content mounts with its children in their slot', async () => {
+  const t = await mount(AppPost, { props: fixtures.dated });
+  const meta = t.query('slot[name="meta"]') as HTMLSlotElement;
+  expect(meta.assignedElements().map((e) => e.textContent)).toEqual(['May 2026']);
 });
 
 test('a title is text, never markup', async () => {

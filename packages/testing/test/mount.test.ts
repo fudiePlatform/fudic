@@ -12,6 +12,7 @@ import { GREETING } from './fixtures/greeting';
 import * as XInjected from './fixtures/x-injected.fud';
 import * as XOwner from './fixtures/x-owner.fud';
 import * as XPair from './fixtures/x-pair.fud';
+import * as XSlotted from './fixtures/x-slotted.fud';
 
 /** The tags that report `fud:hydrated` from now on. */
 function hydrations(): string[] {
@@ -67,6 +68,15 @@ describe('criterion 7: a .fudspec fixture', () => {
     const t = await mount(XGreeting, { props: fixtures.formal });
     expect(t.root.querySelector('p')!.className).toBe('formal');
     expect(t.root.querySelector('p')!.textContent).toBe('Hello, Sra. Ruiz');
+  });
+});
+
+describe('a case of the fixture with $content (finding 120)', () => {
+  test.each(['ssr', 'client'] as const)('via %s: its children go inside the host, each to its slot', async (via) => {
+    const t = await mount(XSlotted, { via, props: { $content: '<time slot="meta">May 2026</time><em>body</em>' } });
+    const [meta, rest] = [...t.root.querySelectorAll('slot')];
+    expect(meta!.assignedElements().map((e) => e.textContent)).toEqual(['May 2026']);
+    expect(rest!.assignedElements().map((e) => e.tagName)).toEqual(['EM']);
   });
 });
 

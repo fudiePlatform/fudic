@@ -1,0 +1,6 @@
+<x-slotted>
+  <template shadowrootmode="open">
+    <p><slot name="meta"></slot></p>
+    <slot></slot>
+  </template>
+</x-slotted>

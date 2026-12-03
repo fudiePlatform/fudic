@@ -298,17 +298,17 @@ describe('§6.7.3 — then, with the evidence of SDD-64 §4.2', () => {
     });
   });
 
-  it('slotted: an element no slot took is not rendered, so a role finds nothing: not there, at once', async () => {
+  it('slotted: an element no slot took is not rendered, so a role finds nothing: in no slot or not in the page, at once', async () => {
     await page.setContent(`
       <ui-card><template shadowrootmode="open"><p>card</p></template><span slot="icon" role="img" aria-label="estrella">★</span></ui-card>`);
     expect(await run('then', 'slotted', { target: 'role:img/"estrella"', slot: 'icon' })).toEqual({
       pass: false,
-      evidence: ev('slot "icon"', 'not there'),
+      evidence: ev('slot "icon"', 'in no slot, or not in the page'),
     });
     // Asking for no slot, that is what it got.
     expect(await run('then', 'slotted', { target: 'role:img/"estrella"', slot: 'none' })).toEqual({
       pass: true,
-      evidence: ev('no slot', 'not there'),
+      evidence: ev('no slot', 'in no slot, or not in the page'),
     });
   });
 

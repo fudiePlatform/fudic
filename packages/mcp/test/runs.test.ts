@@ -222,7 +222,8 @@ describe('fudic_spec_run (criteria 24 and 25)', { timeout: 60_000 }, () => {
     const answer = await runSpecsTool(project, checks, queue, { failing: true, criteria: ['shows-the-count'] }, runnersOf({ specs: summary(reports), problems: [FUD0972({ file: BADGE }) as never] }));
     expect(answer.body['criteria']).toEqual([
       { spec: SPEC, id: 'shows-the-count', verdict: 'error', at: `${SPEC}:3:3`, step: 'when  click', diagnostics: [{ code: 'FUD0973', severity: 'error', message: 'threw', at: `${SPEC}:4:2` }], shot: '.fudic/runs/b.png' },
-      { spec: SPEC, id: 'quiet', verdict: 'error', at: `${SPEC}:3:3`, diagnostics: [] },
+      // No shot, and why (finding 120): the component had no size to photograph.
+      { spec: SPEC, id: 'quiet', verdict: 'error', at: `${SPEC}:3:3`, diagnostics: [], shot: null, noShot: expect.stringMatching(/^the component had no size on the page/u) },
     ]);
     expect(codes(answer)).toEqual(['FUD0972']);
     expect(answer.next).toBe('A criterion that errors did not say pass or fail: fix what its diagnostics say, then run fudic_spec_run again.');

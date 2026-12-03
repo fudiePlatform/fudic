@@ -508,7 +508,7 @@ export async function run(ctx, { target, name }) {
 
 `fudic_render { route: "/shop", fixture: { data: "none" } }` y `fudic_preview` con el mismo `fixture: { data, answers, services }` enseñan una ruta como la abre un criterio (`FUD1516` con un nombre que la fixture no tiene, `FUD1517` sin fixture).
 
-Solo se detalla lo que no pasó: el criterio y su posición en el `.fudspec`, el paso en rojo con lo que esperaba y lo que obtuvo, el elemento que localizó, de vuelta en el `.fud` (`source`, `quote`), una captura en `.fudic/runs/` y los errores de la página.
+Solo se detalla lo que no pasó: el criterio y su posición en el `.fudspec`, el paso en rojo con lo que esperaba y lo que obtuvo, el elemento que localizó, de vuelta en el `.fud` (`source`, `quote`), una captura en `.fudic/runs/` (`shot: null` y `noShot` si el componente no tenía tamaño que fotografiar) y los errores de la página.
 
 - **pass**: todos los `then` pasaron.
 - **fail**: un `then` dijo que no, o un `given` o un `when` respondió `pass: false`, que para el criterio ahí. Antes de que exista la vista, este es el rojo correcto: el criterio se ejecuta y no encuentra nada (`actual: not there`).

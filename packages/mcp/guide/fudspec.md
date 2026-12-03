@@ -508,7 +508,7 @@ export async function run(ctx, { target, name }) {
 
 `fudic_render { route: "/shop", fixture: { data: "none" } }` and `fudic_preview` with the same `fixture: { data, answers, services }` show a route the way a criterion opens it (`FUD1516` for a name the fixture does not have, `FUD1517` with no fixture).
 
-Only what did not pass is detailed: the criterion and its place in the `.fudspec`, the red step with what it expected and what it got, the element it located back in the `.fud` (`source`, `quote`), a screenshot under `.fudic/runs/`, and the errors of the page.
+Only what did not pass is detailed: the criterion and its place in the `.fudspec`, the red step with what it expected and what it got, the element it located back in the `.fud` (`source`, `quote`), a screenshot under `.fudic/runs/` (`shot: null` and `noShot` when the component had no size to photograph), and the errors of the page.
 
 - **pass**: every `then` passed.
 - **fail**: a `then` said no, or a `given` or a `when` answered `pass: false`, which stops the criterion there. Before the view exists, this is the right red: the criterion runs and finds nothing (`actual: not there`).

@@ -188,6 +188,11 @@ export async function runTestsTool(project: Project, checks: Checks, queue: RunQ
   });
 }
 
+/** Why a criterion that did not pass has no shot: the bench photographs only what has a size. */
+const NO_SHOT =
+  'the component had no size on the page when the criterion ended, so there was nothing to photograph: ' +
+  'an empty host, or content that went to no slot';
+
 export interface SpecInput {
   /** A tag, a route, a flow, or a path; none = every piece. */
   readonly spec?: string;
@@ -276,7 +281,8 @@ export async function runSpecsTool(project: Project, checks: Checks, queue: RunQ
         // A step that located the host itself points at the page the bench mounted it in, under
         // node_modules or outside the project: nothing the chat can open or change.
         ...(r.source !== undefined && ours(root, r.source.at.file) ? { source: at(r.source.at), quote: r.source.quote } : {}),
-        ...(r.shots?.after !== undefined ? { shot: posix(r.shots.after) } : r.shots?.before !== undefined ? { shot: posix(r.shots.before) } : {}),
+        // No shot is said, not left out: the component took no room on the page (finding 120).
+        ...(r.shots?.after !== undefined ? { shot: posix(r.shots.after) } : r.shots?.before !== undefined ? { shot: posix(r.shots.before) } : { shot: null, noShot: NO_SHOT }),
         ...(r.pageErrors.length > 0 ? { pageErrors: r.pageErrors } : {}),
       }));
     const units = ranFirst(await phasesOf(root, checks), root, paths);

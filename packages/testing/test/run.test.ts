@@ -8,7 +8,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, test } from 'vitest';
-import { LAST_TEST_REPORT, runTests, type BrokenTest, type FailedTest, type TestReport } from '../src/run.js';
+import { assertionTexts, LAST_TEST_REPORT, runTests, type BrokenTest, type FailedTest, type TestReport } from '../src/run.js';
 
 const ROOT = fileURLToPath(new URL('./run-project/', import.meta.url));
 const BROKEN_ROOT = fileURLToPath(new URL('./run-broken/', import.meta.url));
@@ -183,3 +183,11 @@ test('a vitest that cannot start: no throw, one broken entry with FUD1207', asyn
   ]);
   forget(BROKEN_ROOT);
 }, SLOW);
+
+describe('what an assertion expected and got (finding 120)', () => {
+  test('as vitest serialized them; a negated one expected anything but that', () => {
+    expect(assertionTexts({ expected: '0', actual: '1', message: 'expected 1 to be +0 // Object.is equality' })).toEqual({ expected: '0', actual: '1' });
+    expect(assertionTexts({ expected: 'null', actual: 'null', message: 'expected null not to be null\nmore' })).toEqual({ expected: 'not null', actual: 'null' });
+    expect(assertionTexts({ message: 'expect(element).toBeDisabled()' })).toEqual({});
+  });
+});

@@ -38,6 +38,7 @@ export interface FudModule {
 export type MountTarget = Pick<FudModule, 'tag' | typeof FILE_EXPORT>;
 
 export interface MountOptions<P> extends WorldOptions {
+  /** Its props; a case of its fixture as it is, `$content` (its children, as HTML) included. */
   readonly props?: P;
   /** `'ssr'` (by default): the server's HTML, DSD and hydration. `'client'`: `createElement`. */
   readonly via?: 'ssr' | 'client';
@@ -203,7 +204,9 @@ export async function mount<P extends object = Record<string, unknown>>(
   component: MountTarget,
   options: MountOptions<P> = {},
 ): Promise<Mounted<P>> {
-  const props: object = options.props ?? {};
+  // `$content` is the children of a case of the fixture, not a prop: written inside the host,
+  // as the bench does, so a case is mounted as it is (finding 120).
+  const { $content: content, ...props } = (options.props ?? {}) as Record<string, unknown>;
   const url = options.url ?? '/';
   const providers = enterWorld(options, url);
   await serverRoot();
@@ -217,6 +220,7 @@ export async function mount<P extends object = Record<string, unknown>>(
     options.via === 'client'
       ? await viaClient(component, props, url, declared, chunks, providers)
       : await viaSsr(component, props, url, chunks, providers);
+  if (content !== undefined) host.insertAdjacentHTML('beforeend', String(content));
   await settled();
   const root = host.shadowRoot!;
   // Onto the harness, not spread from it: `invalidated` is a getter, and a spread would freeze it.

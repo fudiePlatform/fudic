@@ -151,7 +151,7 @@ describe('SDD-59 §6.2 — slots', () => {
       ['icono-en-su-slot'],
     );
     expect(results[0]!.verdict).toBe('fail');
-    expect(steps(results[0]!)[0]).toEqual(['slotted', 'framework', false, { expected: 'slot "icon"', actual: 'not there' }]);
+    expect(steps(results[0]!)[0]).toEqual(['slotted', 'framework', false, { expected: 'slot "icon"', actual: 'in no slot, or not in the page' }]);
   }, 90_000);
 });
 

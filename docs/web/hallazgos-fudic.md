@@ -2211,6 +2211,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que `mount` acepte `$content` como el fixture; la línea del `expect` y un
   `expected` legible (`not null`); `not slotted` cuando el elemento existe; y decir por qué falta
   una captura.
+- **Resuelto el 2026-12-03.** `mount` acepta un caso del fixture tal cual: su `$content` va dentro del host, a sus slots, por las dos vías; la guía `testing` lo enseña. La línea del `fail` ya era la del `expect` (comprobado con dos `expect` en un test); un `.not` dice ahora `expected: "not null"`. `slotted` sobre algo que no se ve dice «in no slot, or not in the page»: un rol no distingue las dos cosas. Un criterio que no pasa sin captura trae `shot: null` y `noShot` con el porqué: el componente no tenía tamaño que fotografiar.
 
 ## 121. `fudic_render` y `fudic_preview`: errores sin sobre y lo que el agente no ve
 
