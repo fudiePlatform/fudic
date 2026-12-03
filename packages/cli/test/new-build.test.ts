@@ -34,6 +34,11 @@ const domDist = fileURLToPath(new URL('../../dom/dist/index.js', import.meta.url
 // The style guide is a dependency the plugin finds by its `fudic.json`, in `node_modules`: linked
 // there as the install would link it.
 const guidePackage = fileURLToPath(new URL('../../guide/', import.meta.url));
+/**
+ * The counter of the welcome page (CLI-33) imports `@fudic/core`: the typecheck of the build reads
+ * its types from the project's `node_modules`, as it would after `pnpm install`.
+ */
+const corePackage = fileURLToPath(new URL('../../core/', import.meta.url));
 
 describe('fudic new → vite build (§6.1)', () => {
   let output: { fileName: string; code?: string; source?: string }[];
@@ -63,6 +68,7 @@ describe('fudic new → vite build (§6.1)', () => {
     root = join(cwd, 'demo');
     mkdirSync(join(root, 'node_modules', '@fudic'), { recursive: true });
     symlinkSync(guidePackage, join(root, 'node_modules', '@fudic', 'guide'), 'junction');
+    symlinkSync(corePackage, join(root, 'node_modules', '@fudic', 'core'), 'junction');
 
     // A generated COMPONENT goes through the same build, wired into the generated route.
     // It has no `@code` at all, and this is what proves that costs nothing: the build emits a
@@ -104,8 +110,10 @@ describe('fudic new → vite build (§6.1)', () => {
 
     const text = String(html!.source);
     expect(text).toContain('<!DOCTYPE html>');
-    expect(text).toContain('<title>Home</title>');
-    expect(text).toContain('<h1>Home</h1>');
+    // The welcome page (CLI-33), with the counter it shows working.
+    expect(text).toContain('<title>demo: made with Fudic</title>');
+    expect(text).toContain('<h1>Your app is ready.');
+    expect(text).toContain('<app-counter');
     // The layout writes `fudic:runtime`, a marker rather than a URL, and the build answers
     // it with the bootstrap it actually emitted — under the hashed name it gave it. The
     // template used to write `/fudic-main.js` by hand, which named a file no build produces:
@@ -187,6 +195,7 @@ describe('fudic new, without its font (SDD-89 criterion 4)', () => {
     const root = join(cwd, 'demo');
     mkdirSync(join(root, 'node_modules', '@fudic'), { recursive: true });
     symlinkSync(guidePackage, join(root, 'node_modules', '@fudic', 'guide'), 'junction');
+    symlinkSync(corePackage, join(root, 'node_modules', '@fudic', 'core'), 'junction');
 
     rmSync(join(root, 'src', 'brand', 'fonts'), { recursive: true });
     rmSync(join(root, 'src', 'brand', 'fonts.css'));

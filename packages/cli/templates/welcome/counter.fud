@@ -1,5 +1,4 @@
-@* The counter of the welcome page. The server paints it as HTML; its code arrives on the first
-   click, and the click that woke it is replayed, not lost. *@
+@* Painted as HTML; its code arrives on the first click, which is replayed, not lost. *@
 @code {
   import { signal } from "@fudic/core";
 

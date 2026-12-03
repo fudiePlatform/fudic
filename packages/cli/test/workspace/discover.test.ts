@@ -134,7 +134,8 @@ describe('the packages of pnpm-workspace.yaml (CLI-5)', () => {
 describe('--project when two projects share the name (CLI-5)', () => {
   it('takes the nearer one: from the website, its own ui', () => {
     const fs = repo();
-    expect(targetProject(`${ROOT}/web/apps/site`, 'ui', fs)?.path).toBe(`${fs.realPath(ROOT)}/web/libs/ui`);
+    // Compared as real paths: the drive letter keeps the case the tests were started from.
+    expect(fs.realPath(targetProject(`${ROOT}/web/apps/site`, 'ui', fs)!.path)).toBe(`${fs.realPath(ROOT)}/web/libs/ui`);
     expect(resolveTarget({ cwd: `${ROOT}/examples/shop`, force: false, project: 'ui' }, fs).target?.dir).toBe('../ui');
   });
 

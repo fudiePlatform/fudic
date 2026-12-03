@@ -93,6 +93,10 @@ describe('nodeServeDeps', () => {
 
   it('in colour when the terminal has colour, and what goes to stderr comes back as err', async () => {
     const port = await deps.freePort();
+    // Both ports before either server starts: asked for after `dev` starts, before it binds, the
+    // free port can be the one `dev` is about to take.
+    let other = await deps.freePort();
+    while (other === port) other = await deps.freePort();
     const lines: [string, string][] = [];
     const tty = process.stdout.isTTY;
     process.stdout.isTTY = true;
@@ -104,7 +108,7 @@ describe('nodeServeDeps', () => {
     mkdirSync(join(bare, 'node_modules'));
     symlinkSync(dirname(createRequire(import.meta.url).resolve('vite/package.json')), join(bare, 'node_modules', 'vite'), 'junction');
     const coloured = deps.start(app(), 'dev', port, (text, stream) => lines.push([text, stream]));
-    const failing = deps.start({ name: 'bare', path: bare, base: '/', port: 0 }, 'preview', await deps.freePort(), (text, stream) =>
+    const failing = deps.start({ name: 'bare', path: bare, base: '/', port: 0 }, 'preview', other, (text, stream) =>
       lines.push([text, stream]),
     );
     process.stdout.isTTY = tty;

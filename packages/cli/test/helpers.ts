@@ -114,7 +114,9 @@ export class RecordingRunner implements CommandRunner {
   constructor(private readonly statuses: Readonly<Record<string, number | null>> = {}) {}
 
   run(command: string, args: readonly string[], dir: string): number | null {
-    this.commands.push(`${[command, ...args].join(' ')} @ ${dir.replace(/\\/gu, '/')}`);
+    // The folder as `MemoryFs.realPath` names it, whatever the case of the drive letter the tests
+    // were started from: VS Code opens the folder as `c:\`, a terminal as `C:\`.
+    this.commands.push(`${[command, ...args].join(' ')} @ ${dir.replace(/\\/gu, '/').replace(/^[a-z]:/u, (drive) => drive.toUpperCase())}`);
     return command in this.statuses ? (this.statuses[command] as number | null) : 0;
   }
 }

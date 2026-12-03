@@ -1,7 +1,6 @@
 <link rel="layout" href="{{layoutHref}}">
 <link rel="component" href="{{counterHref}}">
-@* The welcome page fudic new writes. To start your own: replace this file, and delete
-   {{counterDir}}/. *@
+@* The welcome page: replace this file, and delete {{counterDir}}/. *@
 
 <head>
   <title>{{name}}: made with Fudic</title>
@@ -150,8 +149,7 @@
       }
     }
 
-    /* The component: the file you write, what the browser gets, and the page in it. Code never
-       scrolls sideways: a line too long for its box goes on under itself. */
+    /* The component: what you write, what the browser gets. Long lines wrap, never scroll. */
 
     .welcome .demo {
       display: grid;

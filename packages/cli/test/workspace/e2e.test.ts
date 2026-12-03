@@ -42,6 +42,8 @@ import { FUDIC_VERSION } from '../../src/project.js';
 
 /** `@fudic/guide`, linked into each project as the install would link it. */
 const guidePackage = fileURLToPath(new URL('../../../guide/', import.meta.url));
+/** What the counter of the welcome page imports (CLI-33): the typecheck reads its types from `node_modules`. */
+const corePackage = fileURLToPath(new URL('../../../core/', import.meta.url));
 import type { Plan } from '../../src/types.js';
 
 const ssrDist = fileURLToPath(new URL('../../../ssr/dist/index.js', import.meta.url));
@@ -146,6 +148,8 @@ describe('a generated workspace builds (criterion 13)', () => {
       mkdirSync(join(ws, project, 'node_modules/@fudic'), { recursive: true });
       symlinkSync(guidePackage, join(ws, project, 'node_modules/@fudic/guide'), 'junction');
     }
+    // The first app's home is the welcome page, and its counter imports @fudic/core.
+    symlinkSync(corePackage, join(ws, 'apps/web/node_modules/@fudic/core'), 'junction');
     for (const project of ['apps/web', 'apps/back', 'libs/ui']) {
       mkdirSync(join(ws, project, 'node_modules/@mi-tienda'), { recursive: true });
       symlinkSync(join(ws, 'libs/brand'), join(ws, project, 'node_modules/@mi-tienda/brand'), 'junction');
