@@ -1,7 +1,8 @@
 /* On :root, so every component reads them; every colour is light-dark() and meets WCAG 2.2 AA. */
 /* The font is the brand's, not the guide's: --guide-font-sans names "Inter Tight" and its metric
    fallback first, and a project that declares them (fudic new writes them in src/brand/fonts.css)
-   gets them; one that does not falls back to the system font. */
+   gets them; one that does not falls back to the system font. The brand's src/brand/tokens.css
+   comes after this file and overrides the tokens it names. */
 
 :root {
   color-scheme: light dark;
@@ -51,9 +52,12 @@
   --guide-text-sm: 0.875rem;
   --guide-text-base: 1rem;
   --guide-text-lg: 1.125rem;
-  --guide-text-xl: 1.375rem;
-  --guide-text-2xl: 1.75rem;
-  --guide-text-3xl: 2.5rem;
+  /* The three large sizes grow with the width, from a 360px phone to 1200px, where they reach
+     their full size. The rem part keeps them growing with the zoom; none more than doubles, so
+     text still zooms to 200% (WCAG 1.4.4). */
+  --guide-text-xl: clamp(1.25rem, 1.2rem + 0.24vw, 1.375rem);
+  --guide-text-2xl: clamp(1.5rem, 1.39rem + 0.48vw, 1.75rem);
+  --guide-text-3xl: clamp(2rem, 1.79rem + 0.95vw, 2.5rem);
   --guide-leading-tight: 1.15;
   --guide-leading-normal: 1.6;
   --guide-weight-normal: 400;

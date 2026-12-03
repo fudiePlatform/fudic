@@ -44,9 +44,9 @@ function rootFiles(name: string, opts: WorkspaceOptions, nested: boolean): reado
     [joinPosix(name, '.gitignore'), renderTemplate('gitignore.tmpl', {})],
     [joinPosix(name, '.gitattributes'), renderTemplate('gitattributes.tmpl', {})],
     ...agentFiles(name),
-    // The brand is a library of the workspace (SDD-89 §3.2): its favicon and its font, and the
-    // folder where the workspace extracts its pieces of `@fudic/guide`. Every app and library
-    // depends on both.
+    // The brand is a library of the workspace (SDD-89 §3.2): its favicon, its font, its
+    // tokens, and the folder where the workspace extracts its pieces of `@fudic/guide`. Every app
+    // and library depends on both.
     ...brandLibFiles(joinPosix(name, LIBS_DIR, BRAND_LIB), brandPackage(`@${name}`)),
     // `libs/` and `apps/` exist from the start, so the tree says where each goes: what `--lib` and
     // `--uses` asked for, or a placeholder that keeps `apps/` in git.

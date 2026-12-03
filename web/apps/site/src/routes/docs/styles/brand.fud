@@ -5,11 +5,11 @@
 
 <head>
   <title>La marca · Fudic</title>
-  <meta name="description" content="La marca de una app de Fudic es su favicon y su fuente: ficheros del proyecto que el layout enlaza con un link estándar. Cómo cambiarlos, quitar la fuente o recortar otra.">
+  <meta name="description" content="La marca de una app de Fudic es su favicon, su fuente y sus tokens: ficheros del proyecto que el layout enlaza con un link estándar. Cómo cambiarlos, quitar la fuente o recortar otra.">
   <link rel="canonical" href="https://fudic.dev/docs/styles/brand">
   <meta property="og:type" content="article">
   <meta property="og:title" content="La marca · Fudic">
-  <meta property="og:description" content="El favicon y la fuente, ficheros del proyecto: cambiarlos, quitar la fuente o recortar otra.">
+  <meta property="og:description" content="El favicon, la fuente y los tokens, ficheros del proyecto: cambiarlos, quitar la fuente o recortar otra.">
   <meta property="og:url" content="https://fudic.dev/docs/styles/brand">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -24,6 +24,7 @@
       <ul>
         <li><a href="#files">Dónde vive</a></li>
         <li><a href="#favicon">Cambiar el favicon</a></li>
+        <li><a href="#tokens">Los tokens</a></li>
         <li><a href="#font">La fuente</a></li>
         <li><a href="#drop-font">Quitar la fuente</a></li>
         <li><a href="#other-font">Otra fuente</a></li>
@@ -35,7 +36,7 @@
 
 <h1>La marca</h1>
 
-<p>La marca de una app es su favicon y su fuente. Son ficheros de tu proyecto, no de la <a href="/docs/styles/guide">guía de estilos</a>: el layout los enlaza con <code>&lt;link&gt;</code> estándar, y los cambias o los quitas como cualquier otro fichero.</p>
+<p>La marca de una app es su favicon, su fuente y sus tokens: los colores, las fuentes y las formas que la hacen reconocible. Son ficheros de tu proyecto, no de la <a href="/docs/styles/guide">guía de estilos</a>: el layout los enlaza con <code>&lt;link&gt;</code> estándar, y los cambias o los quitas como cualquier otro fichero.</p>
 
 <h2 id="files">Dónde vive</h2>
 
@@ -46,28 +47,47 @@
   favicon.svg
   fonts.css
   fonts/inter-tight-wght-400-600.woff2
-  fonts/OFL-InterTight.txt</code></pre>
+  fonts/OFL-InterTight.txt
+  tokens.css</code></pre>
 </ui-code>
 
-<p>El layout que crea <code>fudic new</code> la enlaza con tres líneas:</p>
+<p>El layout que crea <code>fudic new</code> la enlaza con cuatro líneas:</p>
 
 <ui-code .path="src/layouts/_layout.fud">
 <pre><code>&lt;head&gt;
   &lt;link rel="icon" href="../brand/favicon.svg"&gt;
   &lt;link rel="preload" href="../brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin&gt;
   &lt;link rel="stylesheet" href="../brand/fonts.css"&gt;
+  &lt;link rel="stylesheet" href="../brand/tokens.css"&gt;
   &lt;link rel="stylesheet" href="fudic:css?inline"&gt;
   …
 &lt;/head&gt;</code></pre>
 </ui-code>
 
-<p>Los <code>href</code> son relativos al layout. En el build, cada fichero se publica con un hash en el nombre y el <code>href</code> se reescribe a esa URL. <code>fonts.css</code> no llega como un fichero aparte: <code>fudic:css</code> lo junta con la guía en la hoja de la página, como explica <a href="/docs/styles/delivery#one-sheet">Cómo llega el CSS</a>.</p>
+<p>Los <code>href</code> son relativos al layout. En el build, cada fichero se publica con un hash en el nombre y el <code>href</code> se reescribe a esa URL. <code>fonts.css</code> y <code>tokens.css</code> no llegan como ficheros aparte: <code>fudic:css</code> los junta con la guía en la hoja de la página, como explica <a href="/docs/styles/delivery#one-sheet">Cómo llega el CSS</a>.</p>
 
 <h2 id="favicon">Cambiar el favicon</h2>
 
 <p>Para cambiar el favicon, cambia el fichero <code>src/brand/favicon.svg</code>. Si tu icono es otro formato, como un PNG, pon el fichero en <code>src/brand/</code> y cambia el <code>href</code> del <code>&lt;link rel="icon"&gt;</code>.</p>
 
 <p>El favicon es un <code>&lt;link&gt;</code> como cualquier otro: Fudic no lo genera ni lo añade por su cuenta. Es el mismo en todas las páginas, y el navegador lo guarda en su caché.</p>
+
+<h2 id="tokens">Los tokens</h2>
+
+<p>Los tokens son variables CSS, como <code>--guide-accent</code>, que la guía usa en cada elemento que pinta. <code>@@fudic/guide</code> trae la lista completa en su <code>tokens.css</code>. El <code>tokens.css</code> de la marca repite solo los que deciden cómo se ve tu app: los colores, las fuentes, los radios y las sombras. Al lado de cada uno dice dónde se usa y el contraste que tiene que cumplir:</p>
+
+<ui-code .path="src/brand/tokens.css">
+<pre><code>:root &#123;
+  --guide-ink: light-dark(#141413, #eeece4); /* body text: 4.5:1 on surface and raised */
+  --guide-accent: light-dark(#a9472a, #e99a7e); /* links and primary buttons: 4.5:1 on surface and raised */
+  --guide-radius-md: 0.75rem; /* buttons, inputs, selects, pre, popovers */
+  …
+&#125;</code></pre>
+</ui-code>
+
+<p>Una app nueva trae los mismos valores que la guía, así que se ve igual que ella. Para cambiar un color, cambia su línea; para volver al de la guía, bórrala. Cada color es un <code>light-dark()</code> con el valor del modo claro y el del oscuro: cambia los dos, y comprueba que el contraste sigue cumpliendo en los dos.</p>
+
+<p>La hoja de la página pone la guía primero y la marca después. Un <code>:root</code> de la marca gana al de la guía porque va detrás, así que solo cambia lo que nombra. El resto de tokens, y los que la guía añada en versiones futuras, siguen llegando de <code>@@fudic/guide</code>.</p>
 
 <h2 id="font">La fuente</h2>
 
@@ -106,15 +126,13 @@
 
 <h2 id="other-font">Otra fuente</h2>
 
-<p>Otra fuente se pone en el mismo sitio: el fichero en <code>src/brand/fonts/</code>, su <code>@@font-face</code> en <code>fonts.css</code> y su nombre en el <code>preload</code> del layout. Para que la guía la use, redefine el token en el mismo <code>fonts.css</code>:</p>
+<p>Otra fuente se pone en el mismo sitio: el fichero en <code>src/brand/fonts/</code>, su <code>@@font-face</code> en <code>fonts.css</code> y su nombre en el <code>preload</code> del layout. Para que la guía la use, cambia su token en <code>tokens.css</code>:</p>
 
-<ui-code .path="src/brand/fonts.css">
+<ui-code .path="src/brand/tokens.css">
 <pre><code>:root &#123;
   --guide-font-sans: "Brand Sans", Arial, sans-serif;
 &#125;</code></pre>
 </ui-code>
-
-<p>Ese <code>:root</code> gana al de la guía porque va después en la hoja de la página, y ninguno de los dos pesa más que el otro.</p>
 
 <p>Una fuente variable entera suele pesar más de 300 KB. Para recortarla como Inter Tight se usa <a href="https://fonttools.readthedocs.io/en/latest/" target="_blank" rel="noopener">fontTools</a> (<code>pip install fonttools brotli</code>). El primer comando limita el eje de peso; el segundo deja solo los caracteres que usas y escribe el WOFF2:</p>
 
@@ -139,7 +157,8 @@ pyftsubset inst.ttf --flavor=woff2 --no-hinting --desubroutinize \
 <ui-code .path="apps/web/src/layouts/_layout.fud">
 <pre><code>&lt;link rel="icon" href="@@@@acme/brand/favicon.svg"&gt;
 &lt;link rel="preload" href="@@@@acme/brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin&gt;
-&lt;link rel="stylesheet" href="@@@@acme/brand/fonts.css"&gt;</code></pre>
+&lt;link rel="stylesheet" href="@@@@acme/brand/fonts.css"&gt;
+&lt;link rel="stylesheet" href="@@@@acme/brand/tokens.css"&gt;</code></pre>
 </ui-code>
 
 <p><code>libs/brand</code> es también donde el workspace guarda las piezas de la guía que hace suyas. Lo explica <a href="/docs/styles/guide#who-wins">Quién gana</a>.</p>

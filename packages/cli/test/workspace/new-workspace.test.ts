@@ -60,6 +60,7 @@ describe('fudic new --workspace', () => {
       'tienda/libs/brand/src/fonts.css',
       'tienda/libs/brand/src/fonts/OFL-InterTight.txt',
       'tienda/libs/brand/src/fonts/inter-tight-wght-400-600.woff2',
+      'tienda/libs/brand/src/tokens.css',
       'tienda/apps/tienda/package.json',
       'tienda/apps/tienda/vite.config.ts',
       'tienda/apps/tienda/vitest.config.ts',

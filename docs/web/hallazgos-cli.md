@@ -711,3 +711,53 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Resuelto el 2026-12-03.** La raíz de Vitest es la ruta real de la carpeta
   (`realpathSync.native`); `RecordingRunner` anota la carpeta con la unidad en mayúscula, como
   `realPath`, y `discover.test.ts` compara las dos rutas como rutas reales.
+
+## 41. Los tokens de la marca son una caja negra dentro de `@fudic/guide`
+
+- **Qué pasó.** Lo apunta Pedro el 2026-12-03. Antes de empezar una app se fijan sus colores, su
+  fuente y sus radios, y hoy no hay dónde verlos: viven en el `tokens.css` de `@fudic/guide`,
+  dentro de `node_modules`. La única salida es `fudic guide eject tokens`, que copia el fichero
+  entero y corta las mejoras: un token que la guía añada después ya no llega.
+- **Qué debería hacer.** `fudic new` escribe `tokens.css` en la marca (`src/brand/`, o
+  `libs/brand/src/` en un workspace) con las decisiones de marca y nada más: paleta, fuentes,
+  radios y sombras, cada una con un comentario de dónde se usa y qué contraste tiene que cumplir.
+  El layout lo enlaza detrás de `fonts.css`; como la guía va antes que las hojas del layout, pisa
+  solo lo que nombra, y el resto sigue llegando de la guía.
+- **Dónde aparece.** `templates/brand/`, `plans/brand.ts` (`brandHead`, los `exports` y el README
+  de `libs/brand`), el `README.md` de `@fudic/guide`, y en la web las páginas de la guía de estilos
+  y de `fudic new`.
+- **Resuelto el 2026-12-03.** `fudic new` escribe `src/brand/tokens.css` (en un workspace,
+  `libs/brand/src/tokens.css`, exportado) con la paleta, las fuentes, los radios y las sombras, con
+  los valores de la guía y, al lado de cada uno, dónde se usa y qué contraste pide. El layout lo
+  enlaza detrás de `fonts.css`, y en la hoja de la página va detrás de la guía: pisa solo lo que
+  nombra. Lo cuentan el README de `@fudic/guide` y las páginas de la marca, la guía, `fudic new`,
+  `g layout` y cómo llega el CSS.
+
+## 42. La guía no tiene tamaños fluidos: ningún `clamp()`
+
+- **Qué pasó.** Lo apunta Pedro el 2026-12-03: la escala de `tokens.css` es fija, y el `h1`
+  mide 2,5rem igual en un móvil de 360 px que en una pantalla de 1440. No hay un `clamp()` ni en
+  la guía ni en la web.
+- **Qué debería hacer.** Los tamaños grandes (`--guide-text-xl`, `-2xl` y `-3xl`) crecen con el
+  ancho entre un mínimo y el valor de hoy, con `rem` + `vw` para que el zoom siga funcionando, y
+  un máximo que no pase de 2,5 veces el mínimo (WCAG 1.4.4). El texto de lectura se queda en
+  1rem.
+- **Dónde aparece.** `packages/guide/tokens.css`, y lo hereda todo lo que use la guía, la web
+  incluida.
+- **Resuelto el 2026-12-03.** `xl`, `2xl` y `3xl` son `clamp()` de `rem` + `vw`: 20, 24 y 32 px en
+  un móvil de 360 px, y los 22, 28 y 40 px de antes desde 1200 px. Ninguno pasa de 1,25 veces su
+  mínimo; el texto de lectura sigue en 1rem.
+
+## 43. No hay forma de ver la guía de estilos de un proyecto
+
+- **Qué pasó.** Lo apunta Pedro el 2026-12-03. Fuentes, favicon, colores y piezas están
+  repartidos entre `@fudic/guide` y la marca, y nadie recuerda cómo queda el conjunto sin verlo.
+  Cada equipo pone sus colores y su fuente antes de empezar, y lo ajusta mirando una página.
+- **Qué debería hacer.** `fudic dev` sirve `/_guide`: una página de Fudic con el CSS real del
+  proyecto que enseña cada color en claro y en oscuro con su contraste y si pasa AA, la escala
+  tipográfica a tres anchos (el `clamp()` del CLI-42), espacios, radios, sombras, la fuente, el
+  favicon a 16, 32 y 180 px, y cada pieza pintada con su origen (la guía, la marca o una copia
+  extraída). Se recarga al guardar. La página es del paquete, no del proyecto: el usuario no la
+  edita, y `fudic build` no la publica. `fudic guide show` arranca el servidor y abre `/_guide`.
+- **Dónde aparece.** `@fudic/vite` (la ruta en dev), `@fudic/cli` (`fudic guide show`, la
+  ayuda), y en la web las páginas de la guía de estilos y de `fudic guide`.

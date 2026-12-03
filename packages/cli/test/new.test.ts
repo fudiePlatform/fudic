@@ -66,11 +66,12 @@ describe('fudic new', () => {
       'demo/src/routes/index.test.ts',
       'demo/src/server/.gitkeep',
       'demo/src/browser/.gitkeep',
-      // The brand (SDD-89 §3.2): the project's favicon and font.
+      // The brand (SDD-89 §3.2): the project's favicon, font and tokens.
       'demo/src/brand/favicon.svg',
       'demo/src/brand/fonts.css',
       'demo/src/brand/fonts/OFL-InterTight.txt',
       'demo/src/brand/fonts/inter-tight-wght-400-600.woff2',
+      'demo/src/brand/tokens.css',
     ]);
     expect(plan.changes.every((change) => change.kind === 'create')).toBe(true);
 

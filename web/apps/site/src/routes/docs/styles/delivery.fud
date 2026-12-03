@@ -62,11 +62,12 @@
 
 <h2 id="one-sheet">Una hoja por página</h2>
 
-<p>El CSS de una página sale de varios sitios: la guía, la fuente de la marca, las hojas del layout y las de la ruta. El marcador <code>fudic:css</code>, en el <code>&lt;head&gt;</code> del layout, junta todo ese CSS en una sola hoja, ya podada, y la pone en el sitio del marcador:</p>
+<p>El CSS de una página sale de varios sitios: la guía, la fuente y los tokens de la marca, las hojas del layout y las de la ruta. El marcador <code>fudic:css</code>, en el <code>&lt;head&gt;</code> del layout, junta todo ese CSS en una sola hoja, ya podada, y la pone en el sitio del marcador:</p>
 
 <ui-code .path="src/layouts/_layout.fud">
 <pre><code>&lt;head&gt;
   &lt;link rel="stylesheet" href="../brand/fonts.css"&gt;
+  &lt;link rel="stylesheet" href="../brand/tokens.css"&gt;
   &lt;link rel="stylesheet" href="../styles/site.css"&gt;
   &lt;link rel="stylesheet" href="fudic:css?inline"&gt;
   …

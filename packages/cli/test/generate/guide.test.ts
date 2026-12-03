@@ -118,15 +118,26 @@ async function workspace(...more: string[]): Promise<MemoryFs> {
 }
 
 describe('fudic new <app> writes the brand (criterion 2)', () => {
-  it('src/brand/ with the favicon, fonts.css, the font and its licence, as the template has them', async () => {
+  it('src/brand/ with the favicon, fonts.css, the font and its licence, and tokens.css, as the template has them', async () => {
     const fs = await app();
-    expect(under(fs, 'tienda/src/brand/')).toEqual(['favicon.svg', 'fonts.css', 'fonts/OFL-InterTight.txt', 'fonts/inter-tight-wght-400-600.woff2']);
+    expect(under(fs, 'tienda/src/brand/')).toEqual(['favicon.svg', 'fonts.css', 'fonts/OFL-InterTight.txt', 'fonts/inter-tight-wght-400-600.woff2', 'tokens.css']);
     const template = `${CLI}/templates/brand`;
     expect(bytesAt(fs, 'tienda/src/brand/fonts/inter-tight-wght-400-600.woff2')).toEqual(
       new Uint8Array(readFileSync(`${template}/fonts/inter-tight-wght-400-600.woff2`)),
     );
     expect(fs.at('tienda/src/brand/fonts.css')).toBe(readFileSync(`${template}/fonts.css`, 'utf8'));
     expect(fs.at('tienda/src/brand/fonts.css')).toContain('url(./fonts/inter-tight-wght-400-600.woff2)');
+    expect(fs.at('tienda/src/brand/tokens.css')).toBe(readFileSync(`${template}/tokens.css`, 'utf8'));
+  });
+
+  it("tokens.css names only tokens of the guide, each with the guide's value: a new app looks as the guide does (CLI-41)", () => {
+    const declarations = (css: string): Map<string, string> =>
+      new Map([...css.replace(/\/\*[\s\S]*?\*\//gu, '').matchAll(/(--guide-[a-z0-9-]+):\s*([^;]+);/gu)].map((m) => [m[1]!, m[2]!.trim()]));
+    const brand = declarations(readFileSync(`${CLI}/templates/brand/tokens.css`, 'utf8'));
+    const guide = declarations(readFileSync(`${CLI}/../guide/tokens.css`, 'utf8'));
+    expect(brand.size).toBeGreaterThan(0);
+    for (const [name, value] of brand) expect(guide.get(name), name).toBe(value);
+    for (const name of ['--guide-accent', '--guide-font-sans', '--guide-radius-md']) expect(brand.has(name), name).toBe(true);
   });
 
   it('the layout links them by relative paths and carries fudic:css?inline', async () => {
@@ -136,7 +147,9 @@ describe('fudic new <app> writes the brand (criterion 2)', () => {
     expect(layout).toContain('<link rel="preload" href="../brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin>');
     expect(layout).toContain('<link rel="stylesheet" href="../brand/fonts.css">');
     expect(layout).toContain('<link rel="stylesheet" href="fudic:css?inline">');
-    expect(layout.indexOf('fonts.css')).toBeLessThan(layout.indexOf('fudic:css?inline'));
+    expect(layout).toContain('<link rel="stylesheet" href="../brand/tokens.css">');
+    expect(layout.indexOf('fonts.css')).toBeLessThan(layout.indexOf('tokens.css'));
+    expect(layout.indexOf('tokens.css')).toBeLessThan(layout.indexOf('fudic:css?inline'));
     expect(layout.indexOf('fudic:css?inline')).toBeLessThan(layout.indexOf('@RenderHead()'));
   });
 
@@ -160,10 +173,11 @@ describe('fudic new --workspace writes the brand as a library (criterion 6)', ()
       'src/fonts/OFL-InterTight.txt',
       'src/fonts/inter-tight-wght-400-600.woff2',
       'src/guide/.gitkeep',
+      'src/tokens.css',
     ]);
     const manifest = json(fs, 'shop/libs/brand/package.json');
     expect(manifest).toMatchObject({ name: '@shop/brand', dependencies: { '@fudic/guide': FUDIC_VERSION } });
-    expect(manifest['exports']).toMatchObject({ './favicon.svg': './src/favicon.svg', './fonts.css': './src/fonts.css', './fonts/*': './src/fonts/*' });
+    expect(manifest['exports']).toMatchObject({ './favicon.svg': './src/favicon.svg', './fonts.css': './src/fonts.css', './fonts/*': './src/fonts/*', './tokens.css': './src/tokens.css' });
     expect(json(fs, 'shop/libs/brand/fudic.json')).toEqual({ kind: 'lib', guide: { pieces: 'src/guide' } });
   });
 
@@ -174,6 +188,7 @@ describe('fudic new --workspace writes the brand as a library (criterion 6)', ()
     expect(layout).toContain('<link rel="icon" href="@@shop/brand/favicon.svg">');
     expect(layout).toContain('href="@@shop/brand/fonts/inter-tight-wght-400-600.woff2"');
     expect(layout).toContain('<link rel="stylesheet" href="@@shop/brand/fonts.css">');
+    expect(layout).toContain('<link rel="stylesheet" href="@@shop/brand/tokens.css">');
     expect(layout).toContain('fudic:css?inline');
     expect(under(fs, 'shop/apps/web/src/brand/')).toEqual([]);
   });

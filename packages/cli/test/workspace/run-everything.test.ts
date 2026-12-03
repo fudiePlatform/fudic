@@ -104,6 +104,7 @@ Next
       'shop/libs/brand/src/fonts/OFL-InterTight.txt',
       'shop/libs/brand/src/fonts/inter-tight-wght-400-600.woff2',
       'shop/libs/brand/src/guide/.gitkeep',
+      'shop/libs/brand/src/tokens.css',
     ]);
   });
 

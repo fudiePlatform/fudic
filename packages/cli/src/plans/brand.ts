@@ -1,9 +1,10 @@
 /**
- * The brand of a project (SDD-89 §3.2): its favicon and its font, which are the project's and not
- * the style guide's. `fudic new` writes them into `src/brand/`; `fudic new --workspace` makes them
- * a library, `libs/brand`, every app and library of the workspace depends on — and where the
- * workspace extracts its pieces of the guide. A layout the CLI writes links them, and puts the
- * page's one stylesheet in the page with `fudic:css?inline`.
+ * The brand of a project (SDD-89 §3.2): its favicon, its font and its tokens, which are the
+ * project's and not the style guide's. `fudic new` writes them into `src/brand/`;
+ * `fudic new --workspace` makes them a library, `libs/brand`, every app and library of the
+ * workspace depends on — and where the workspace extracts its pieces of the guide. A layout the
+ * CLI writes links them, and puts the page's one stylesheet in the page with `fudic:css?inline`.
+ * The brand's tokens come after the guide's, so they override only the ones they name.
  */
 
 import { readFileSync } from 'node:fs';
@@ -36,7 +37,7 @@ function asCopied(bytes: Buffer): string | Uint8Array {
   return Buffer.from(text, 'utf8').equals(bytes) ? text : new Uint8Array(bytes);
 }
 
-/** The brand's files in `dir`: `favicon.svg`, `fonts.css`, the font and its licence. */
+/** The brand's files in `dir`: `favicon.svg`, `fonts.css`, the font and its licence, and `tokens.css`. */
 export function brandFiles(dir: string): readonly ScaffoldFile[] {
   return templateTree('brand').map((file): ScaffoldFile => [
     joinPosix(dir, file),
@@ -61,6 +62,7 @@ export function brandLibFiles(dir: string, pkgName: string): readonly ScaffoldFi
       './favicon.svg': './src/favicon.svg',
       './fonts.css': './src/fonts.css',
       './fonts/*': './src/fonts/*',
+      './tokens.css': './src/tokens.css',
     },
     dependencies: JSON.parse(`{${GUIDE_DEPENDENCY}}`) as Record<string, string>,
   };
@@ -75,11 +77,12 @@ export function brandLibFiles(dir: string, pkgName: string): readonly ScaffoldFi
       [
         `# ${pkgName}`,
         '',
-        "The workspace's brand: its favicon and its font, which every layout links by package name,",
+        "The workspace's brand: its favicon, its font and its tokens, which every layout links by package name,",
         `and the pieces of the style guide the workspace makes its own, in \`${BRAND_PIECES}/\`.`,
         '',
         `- \`src/favicon.svg\`: the favicon. Change the file to change it.`,
         `- \`src/fonts.css\` and \`src/fonts/\`: the font. To drop it, delete both and their two lines in each layout.`,
+        `- \`src/tokens.css\`: the colours, fonts and shapes of the brand, over the guide's of the same name.`,
         `- \`${BRAND_PIECES}/\`: \`fudic guide eject <piece>\` copies a piece of \`@fudic/guide\` here; it replaces`,
         '  the package\'s file in every app and library of the workspace.',
         '',
@@ -108,10 +111,11 @@ export function brandHead(base: string | undefined, sheet?: string): string {
   ];
   if (base === undefined) return `${marker.join('\n')}\n`;
   return `${[
-    '    @* The brand: its favicon, and its font fetched with the HTML instead of after the CSS. *@',
+    '    @* The brand: its favicon, its font fetched with the HTML instead of after the CSS, and its tokens. *@',
     `    <link rel="icon" href="${base}/favicon.svg">`,
     `    <link rel="preload" href="${base}/${FONT}" as="font" type="font/woff2" crossorigin>`,
     `    <link rel="stylesheet" href="${base}/fonts.css">`,
+    `    <link rel="stylesheet" href="${base}/tokens.css">`,
     ...marker,
   ].join('\n')}\n`;
 }

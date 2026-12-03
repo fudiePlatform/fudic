@@ -119,6 +119,7 @@ describe('the app of a workspace and a standalone app', () => {
       'src/brand/fonts.css',
       'src/brand/fonts/OFL-InterTight.txt',
       'src/brand/fonts/inter-tight-wght-400-600.woff2',
+      'src/brand/tokens.css',
     ]);
     expect(workspace.paths()).toContain('ws/libs/brand/src/fonts.css');
     expect(workspace.paths()).toContain('ws/.gitattributes');

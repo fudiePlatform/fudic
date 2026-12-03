@@ -135,6 +135,16 @@ describe('fudic new → vite build (§6.1)', () => {
     expect(style).toContain('@font-face');
   });
 
+  it("puts the brand's tokens.css after the guide's tokens, so the brand's value wins (CLI-41)", () => {
+    const text = String(output.find((file) => file.fileName === 'index.html')!.source);
+    const style = /<style nonce="[^"]*">([\s\S]*?)<\/style>/u.exec(text)![1]!;
+    const accents = [...style.matchAll(/--guide-accent:/gu)].map((m) => m.index);
+    expect(accents).toHaveLength(2);
+    // The guide's comes with the rest of its tokens, the brand's after them.
+    expect(style.indexOf('--guide-space-1:')).toBeLessThan(accents[1]!);
+    expect(style.lastIndexOf('--guide-space-1:')).toBeLessThan(accents[1]!);
+  });
+
   it('publishes the favicon and the font with a hash; the preload and the url() name the same file (SDD-89 criterion 3)', () => {
     const text = String(output.find((file) => file.fileName === 'index.html')!.source);
     expect(text).toMatch(/<link rel="icon" href="\/assets\/favicon-[\w-]+\.svg">/u);

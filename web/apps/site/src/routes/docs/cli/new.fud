@@ -107,6 +107,7 @@ dry run — nothing written
   create  shop/src/brand/fonts.css
   create  shop/src/brand/fonts/OFL-InterTight.txt
   create  shop/src/brand/fonts/inter-tight-wght-400-600.woff2 (22.2 KB)
+  create  shop/src/brand/tokens.css
   run     pnpm install (in shop)
   run     git init -b main (in shop)
   run     git add -A (in shop)

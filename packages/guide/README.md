@@ -5,9 +5,11 @@ mode and one stylesheet per element the browser styles. Each of those files is a
 any piece can be extracted into your project and made your own while the rest keep coming from
 this package.
 
-**No brand inside.** The font and the favicon are your project's, not the guide's: `fudic new`
-writes them into `src/brand/` (in a workspace, into the library `libs/brand`) and the layout links
-them. `--guide-font-sans` names `"Inter Tight"` and its metric fallback first and ends in the
+**No brand inside.** The font, the favicon and the brand's tokens are your project's, not the
+guide's: `fudic new` writes them into `src/brand/` (in a workspace, into the library `libs/brand`)
+and the layout links them. `src/brand/tokens.css` names the colours, fonts and shapes that make
+the brand, and comes after the guide's `tokens.css`: it overrides the tokens it names, and every
+other one, including any the guide adds later, still comes from here. `--guide-font-sans` names `"Inter Tight"` and its metric fallback first and ends in the
 system font, so a project that declares no font is drawn with the system's.
 
 **The page gets all of it.** Every page of a project that depends on this package receives

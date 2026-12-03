@@ -82,3 +82,33 @@ describe('the guide\'s colours (criterion 32)', () => {
     expect(ratio('#2457d6', '#2457d6')).toBe(1);
   });
 });
+
+describe("the guide's large sizes grow with the width (CLI-42)", () => {
+  /** `--guide-text-<size>: clamp(min, base + slope vw, max)`, in rem and vw. */
+  const fluid = (size: string): { min: number; base: number; slope: number; max: number } => {
+    const m = new RegExp(String.raw`--guide-text-${size}:\s*clamp\(([\d.]+)rem,\s*([\d.]+)rem \+ ([\d.]+)vw,\s*([\d.]+)rem\)`, 'u').exec(TOKENS);
+    expect(m, size).not.toBeNull();
+    return { min: Number(m![1]), base: Number(m![2]), slope: Number(m![3]), max: Number(m![4]) };
+  };
+  /** The size, in px, at a viewport `width` px wide. */
+  const at = ({ min, base, slope, max }: ReturnType<typeof fluid>, width: number): number =>
+    Math.min(max, Math.max(min, base + (slope * width) / 100 / 16)) * 16;
+
+  it.each([
+    ['xl', 20, 22],
+    ['2xl', 24, 28],
+    ['3xl', 32, 40],
+  ])('%s: about %ipx on a 360px phone, its full %ipx from 1200px', (size, phone, full) => {
+    const f = fluid(size);
+    expect(at(f, 360)).toBeCloseTo(phone, 0);
+    expect(at(f, 1200)).toBeCloseTo(full, 0);
+    expect(at(f, 1920)).toBe(full);
+    // With a rem part, so the zoom still grows it; never more than twice its least (WCAG 1.4.4).
+    expect(f.base).toBeGreaterThan(0);
+    expect(f.max / f.min).toBeLessThanOrEqual(2);
+  });
+
+  it('the text one reads stays fixed', () => {
+    expect(TOKENS).toMatch(/--guide-text-base:\s*1rem;/u);
+  });
+});
