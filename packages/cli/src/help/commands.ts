@@ -413,21 +413,23 @@ for what the stock steps do not say.`,
   add: {
     usage: 'fudic add <module>',
     about: `Adds to a project you already have an optional module of fudic, or a library of the
-workspace, and installs it.`,
+workspace, and installs it. fudic add agent <agent> writes the file where a coding agent finds
+the fudic MCP server: claude, vscode, cursor, windsurf, antigravity, gemini or codex.`,
     args: [
       [
         '<module>',
         `di (services), forms, http (a chain for the server functions, in src/http.fudapi),
-i18n (translations), or the name of a library of the workspace`,
+i18n (translations), the name of a library of the workspace, or agent <agent>`,
       ],
     ],
     options: [
       IN_PROJECT,
       ['--locales <a,b>', 'with i18n: the languages of the app, the first one that of the code'],
       ['--site <url>', 'with i18n: the public origin of the app (default: https://example.com)'],
+      ['--only', 'with agent: take the server out of the files of the other agents, Claude Code\'s included'],
       DRY_RUN,
     ],
-    examples: ['fudic add ui --project web', 'fudic add i18n --locales es,en'],
+    examples: ['fudic add ui --project web', 'fudic add i18n --locales es,en', 'fudic add agent cursor --only'],
   },
   dev: {
     usage: 'fudic dev',

@@ -387,6 +387,12 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   chat: `AGENTS.md.tmpl` tiene dos líneas, y con él el snapshot de `new-compat` y el `AGENTS.md`
   de `web/`. `docs/sdd/SDD-77-mcp-desde-el-chat.md` §3.7 conserva las tres líneas, como registro
   de lo que se especificó. Sigue pendiente el fichero de cada agente.
+- **Resuelto el 2026-12-03.** Pedro eligió el comando: `fudic add agent <agente>` escribe el fichero
+  del MCP de `claude`, `vscode`, `cursor`, `windsurf`, `antigravity`, `gemini` o `codex` junto al
+  `AGENTS.md`, conserva los demás servidores del fichero y pone en `AGENTS.md` los ficheros donde
+  está configurado. Avisa de los agentes ya configurados (Claude Code, el de `fudic new`), y con
+  `--only` quita el servidor de sus ficheros, y el `CLAUDE.md` de `fudic new`. Un agente que no
+  conoce es `FUD0790`. La web lo cuenta en `cli/add`, en «Desde un agente» y en «El proyecto».
 
 ## 21. `fudic g component` no acepta el propósito que el MCP exige
 

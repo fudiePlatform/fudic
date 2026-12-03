@@ -187,6 +187,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD0787: ['error', "the component cannot be linked from another package"],
   FUD0788: ['error', "Service Worker in a library"],
   FUD0789: ['error', "The app already has a Service Worker"],
+  FUD0790: ['error', "An agent fudic add agent does not know"],
   FUD0800: ['error', "Library written for another compiler"],
   FUD0801: ['error', "Runtime piece missing"],
   FUD0802: ['warning', "Output holds a runtime piece with other bytes"],

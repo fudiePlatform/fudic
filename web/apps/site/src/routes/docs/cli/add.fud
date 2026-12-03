@@ -5,11 +5,11 @@
 
 <head>
   <title>fudic add · Fudic</title>
-  <meta name="description" content="fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, o una librería del workspace.">
+  <meta name="description" content="fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, o una librería del workspace. fudic add agent configura el MCP para tu agente.">
   <link rel="canonical" href="https://fudic.dev/docs/cli/add">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic add · Fudic">
-  <meta property="og:description" content="fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, o una librería del workspace.">
+  <meta property="og:description" content="fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, o una librería del workspace. fudic add agent configura el MCP para tu agente.">
   <meta property="og:url" content="https://fudic.dev/docs/cli/add">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -26,6 +26,7 @@
         <li><a href="#options">Opciones</a></li>
         <li><a href="#examples">Ejemplos</a></li>
         <li><a href="#output">Lo que escribe</a></li>
+        <li><a href="#agent">El MCP de un agente</a></li>
         <li><a href="#guide">En la guía</a></li>
       </ul>
   </ui-toc>
@@ -33,7 +34,7 @@
 
 <h1><code>fudic add</code></h1>
 
-<p>Añade un módulo opcional de Fudic, o una librería del workspace, a un proyecto que ya tienes. También lo instala.</p>
+<p>Añade un módulo opcional de Fudic, o una librería del workspace, a un proyecto que ya tienes. También lo instala. Con <code>agent</code>, configura el <a href="/mcp">MCP de Fudic</a> para tu agente de código.</p>
 
 <ui-code>
 <pre><code>fudic add &lt;module&gt;</code></pre>
@@ -47,6 +48,7 @@
   </thead>
   <tbody>
     <tr><td><code>&lt;module&gt;</code></td><td>Un módulo o el nombre de una librería del workspace. Los módulos son <code>di</code>, para los servicios; <code>forms</code>, que trae también <code>@@fudic/http</code>, porque un formulario llama a su servidor; <code>http</code>, una cadena para las funciones de servidor en <code>src/http.fudapi</code>; e <code>i18n</code>, para las traducciones.</td></tr>
+    <tr><td><code>agent &lt;agent&gt;</code></td><td>El agente de código para el que se configura el MCP: <code>claude</code>, <code>vscode</code>, <code>cursor</code>, <code>windsurf</code>, <code>antigravity</code>, <code>gemini</code> o <code>codex</code>. No instala nada: <code>fudic new</code> ya instaló el MCP.</td></tr>
   </tbody>
 </table>
 
@@ -60,6 +62,8 @@
     <tr><td><code>--project &lt;name&gt;</code></td><td>La app o la librería a la que se añade. Por defecto, la que tiene la carpeta en la que estás.</td></tr>
     <tr><td><code>--locales &lt;a,b&gt;</code></td><td>Con <code>i18n</code>, los idiomas de la app. El primero es el idioma en el que está escrito el código. Si la app pasa de un idioma a dos o más, cada página gana el prefijo de su idioma, y los tests que visitan una página sin él pasan a visitarla en el primero: <code>visit('/')</code> queda <code>visit('/es/')</code>. Además quita el <code>lang</code> del <code>&lt;html&gt;</code> de los layouts de la app: Fudic escribe el idioma de cada página.</td></tr>
     <tr><td><code>--site &lt;url&gt;</code></td><td>Con <code>i18n</code>, el origen público de la app, <code>"site"</code> en <code>fudic.json</code>. El build lo necesita para los enlaces a cada idioma. Sin ella, si la app no tiene <code>site</code>, escribe <code>https://example.com</code> y avisa de que lo cambies antes de desplegar.</td></tr>
+    <tr><td><code>--only</code></td><td>Con <code>agent</code>, quita el servidor de Fudic de los ficheros de los demás agentes, el de Claude Code incluido, y deja configurado solo el que nombras.</td></tr>
+    <tr><td><code>--force</code></td><td>Con <code>agent</code>, vuelve a escribir el servidor de Fudic si el fichero ya lo tiene y lo cambiaste a mano.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
   </tbody>
 </table>
@@ -70,7 +74,8 @@
 
 <ui-code>
 <pre><code>fudic add ui --project web
-fudic add i18n --locales es,en</code></pre>
+fudic add i18n --locales es,en
+fudic add agent cursor --only</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
@@ -106,6 +111,24 @@ dry run — nothing written
 +  const page = await visit('/es/');</code></pre>
 </ui-code>
 
+<h2 id="agent">El MCP de un agente</h2>
+
+<p><code>fudic new</code> deja el MCP configurado para Claude Code, en <code>.mcp.json</code>. Cada uno de los demás agentes lo busca en su propio fichero, y <code>fudic add agent</code> lo escribe en la raíz del proyecto, junto al <code>AGENTS.md</code>. Si el fichero ya existe, le añade el servidor de Fudic y deja los demás. Si ya hay otro agente configurado, lo dice:</p>
+
+<ui-code>
+<pre><code>fudic add agent cursor
+
+Configured the fudic MCP server for Cursor in .cursor/mcp.json
+  turn the server on in Customize
+
+Also configured for Claude Code (.mcp.json)
+  fudic add agent cursor --only leaves Cursor the only one
+
+Check it: ask the agent to call fudic_status</code></pre>
+</ui-code>
+
+<p>El fichero de cada agente, y cómo comprobar que el MCP está conectado, están en <a href="/mcp/connect">Desde un agente</a>.</p>
+
 <h2 id="guide">En la guía</h2>
 
 <ul>
@@ -113,6 +136,7 @@ dry run — nothing written
   <li><a href="/docs/forms">El formulario</a>: lo que trae <code>forms</code>.</li>
   <li><a href="/docs/server/middlewares">Middlewares y cadena</a>: la cadena de <code>http</code>.</li>
   <li><a href="/docs/i18n">Traducir una app</a>: lo que trae <code>i18n</code>.</li>
+  <li><a href="/mcp/connect">Desde un agente</a>: el fichero de cada agente.</li>
 </ul>
 
 @render pager(prev: "/docs/cli/generate/sw", prevTitle: "fudic generate sw", next: "/docs/cli/dev", nextTitle: "fudic dev")

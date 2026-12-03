@@ -252,7 +252,7 @@ describe('parsing fudic add', () => {
   it('needs a module, and takes --locales only with i18n', () => {
     expect(parseArgs(['add'])).toMatchObject({
       kind: 'error',
-      hints: ['it adds di, forms, http, i18n or a library of the workspace: fudic add forms'],
+      hints: ['it adds di, forms, http, i18n, a library of the workspace or the MCP file of an agent: fudic add forms'],
       topic: 'add',
     });
     expect(parseArgs(['add', 'forms', '--locales', 'es'])).toMatchObject({
@@ -261,7 +261,7 @@ describe('parsing fudic add', () => {
       hints: ['the locales are those of fudic add i18n --locales es,en'],
     });
     expect(parseArgs(['add', 'i18n', '--locales', 'es,en'])).toMatchObject({ kind: 'add', module: 'i18n', opts: { locales: ['es', 'en'] } });
-    expect(parseArgs(['add', 'ui', '--zz'])).toMatchObject({ kind: 'error', hints: ['it takes: --project, --locales, --site, --dry-run, --force'] });
+    expect(parseArgs(['add', 'ui', '--zz'])).toMatchObject({ kind: 'error', hints: ['it takes: --project, --locales, --site, --only, --dry-run, --force'] });
   });
 });
 

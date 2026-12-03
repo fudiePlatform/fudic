@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 42 | 40 |  | 2 |
+| @fudic/cli | 42 | 41 |  | 1 |
 | @fudic/mcp | 6 | 2 |  | 4 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 13 | 7 |  | 6 |
-| **Total** | **167** | **149** |  | **18** |
+| **Total** | **167** | **150** |  | **17** |
 
 ## Cómo se arreglan
 
@@ -289,7 +289,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-17 | `--force --dry-run` sobre un fichero idéntico enseña un cambio vacío |
 | ✅ CLI-18 | `fudic accept --dry-run` dice `(in )` |
 | ✅ CLI-19 | `g api` añade `@fudic/http` con versión fija dentro de un workspace, y fuera de orden |
-| CLI-20 | `fudic new` solo configura el MCP para Claude Code (la parte que queda) |
+| ✅ CLI-20 | `fudic new` solo configura el MCP para Claude Code: `fudic add agent <agente>` |
 | ✅ CLI-21 | `g component` y `g page` no aceptan `--purpose` |
 | ✅ CLI-22 | `g error-page --layout` resuelve la ruta de tres formas (el «Created … in », resuelto) |
 | ✅ CLI-23 | La guía de `fudic new` trae una fuente de 344 KB y su cursiva de 379 KB |
@@ -369,7 +369,6 @@ Son textos que no cambian lo que hace el código:
 | Nº | Paquete | Qué hay que decidir |
 |---|---|---|
 | 95 | `server` | ¿Avisar cuando llegan cabeceras de un proxy y `trustProxy` está apagado? |
-| CLI-20 | `cli` | ¿Una opción de `fudic new` o un `fudic add agent <entorno>`? ¿Para qué agentes? |
 | CLI-27 | `cli` | ¿`fudic preview` sirve HTTPS y HTTP/2, o solo detecta el backend en HTTPS y lo dice? |
 
 ## Esfuerzo estimado

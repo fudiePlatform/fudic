@@ -322,6 +322,10 @@ export interface AddOptions extends TargetedOptions {
   readonly locales: readonly string[];
   /** `--site <url>`, with `add i18n`: the app's public origin, `"site"` in `fudic.json`. */
   readonly site?: string;
+  /** `fudic add agent <agent>`: the agent whose MCP file to write (CLI-20). */
+  readonly agent?: string;
+  /** `--only`, with `add agent`: take the server out of the other agents' files. */
+  readonly only: boolean;
 }
 
 /** `fudic g service <name>` (BUG-50 §4.7). */

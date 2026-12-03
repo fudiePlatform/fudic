@@ -48,7 +48,7 @@
 
 <ul>
   <li><strong><code>@@fudic/mcp</code></strong> se instala con la misma versión que el resto de Fudic, así que el MCP comprueba con el mismo compilador que usa tu proyecto al compilar.</li>
-  <li><strong><code>.mcp.json</code></strong> dice cómo arrancar el MCP. Lo lee Claude Code, y el fichero de los demás agentes está en <a href="/mcp/connect">Desde un agente</a>.</li>
+  <li><strong><code>.mcp.json</code></strong> dice cómo arrancar el MCP. Lo lee Claude Code. Para otro agente, <code>fudic add agent</code> escribe el suyo: está en <a href="/mcp/connect#add-agent">Desde un agente</a>.</li>
   <li><strong><code>AGENTS.md</code></strong> es el fichero estándar que leen Codex, Copilot, Cursor y otros agentes al abrir un proyecto.</li>
   <li><strong><code>CLAUDE.md</code></strong> solo dice <code>@@AGENTS.md</code>, para que Claude Code lea el mismo fichero que los demás.</li>
 </ul>
@@ -62,7 +62,7 @@
 Use the fudic MCP server (it is configured in .mcp.json): call fudic_status first.</code></pre>
 </ui-code>
 
-<p>La primera línea le dice al modelo que no conoce Fudic. La segunda, que use el MCP y empiece por <code>fudic_status</code>. Todo lo demás lo aprende del MCP.</p>
+<p>La primera línea le dice al modelo que no conoce Fudic. La segunda, que use el MCP y empiece por <code>fudic_status</code>, y en qué ficheros está configurado: <code>fudic add agent</code> la cambia cuando añades o quitas un agente. Todo lo demás lo aprende del MCP.</p>
 
 <p>El fichero es tuyo. Añádele lo que es de tu equipo, como el idioma en el que te habla el modelo, las normas de tu repositorio o para quién es la app. No le añadas reglas de Fudic: la guía del MCP viaja con tu versión de Fudic, y una regla copiada se queda atrás cuando Fudic cambia.</p>
 
@@ -84,10 +84,11 @@ When the user wants to see something, use fudic_render for one piece and fudic_p
 
 <h2 id="before">Un proyecto creado antes</h2>
 
-<p>En un proyecto creado antes de que existiera el MCP, instala el paquete y escribe a mano el <code>.mcp.json</code> y el <code>AGENTS.md</code> de arriba:</p>
+<p>En un proyecto creado antes de que existiera el MCP, instala el paquete, escribe a mano el <code>AGENTS.md</code> de arriba y deja que la CLI escriba el fichero de tu agente:</p>
 
 <ui-code>
-<pre><code>pnpm add -D @@fudic/mcp</code></pre>
+<pre><code>pnpm add -D @@fudic/mcp
+fudic add agent claude</code></pre>
 </ui-code>
 
 <h2 id="standard">El estándar</h2>

@@ -22,6 +22,7 @@
   <ui-toc>
     <details class="toggle"><summary>En esta página</summary></details>
       <ul>
+        <li><a href="#add-agent">El fichero de tu agente</a></li>
         <li><a href="#check">Comprobar que está conectado</a></li>
         <li><a href="#claude-code">Claude Code</a></li>
         <li><a href="#vscode">VS Code</a></li>
@@ -30,6 +31,7 @@
         <li><a href="#windsurf">Windsurf</a></li>
         <li><a href="#codex">Codex</a></li>
         <li><a href="#gemini-cli">Gemini CLI</a></li>
+        <li><a href="#only">Un solo agente</a></li>
         <li><a href="#other">Otros clientes</a></li>
         <li><a href="#standard">El estándar</a></li>
       </ul>
@@ -39,6 +41,16 @@
 <h1>Desde un agente</h1>
 
 <p>Tu agente arranca el MCP de Fudic como un programa más del proyecto, <code>pnpm exec fudic-mcp</code>, en la carpeta del proyecto. <a href="/docs/cli/new"><code>fudic new</code></a> lo deja configurado para Claude Code. Cualquier otro agente necesita su propio fichero, y esta página da el de cada uno.</p>
+
+<h2 id="add-agent">El fichero de tu agente</h2>
+
+<p><a href="/docs/cli/add#agent"><code>fudic add agent</code></a> escribe el fichero del agente que nombras, en la raíz del proyecto, junto al <code>AGENTS.md</code>:</p>
+
+<ui-code>
+<pre><code>fudic add agent cursor</code></pre>
+</ui-code>
+
+<p>Los nombres son <code>claude</code>, <code>vscode</code>, <code>cursor</code>, <code>windsurf</code>, <code>antigravity</code>, <code>gemini</code> y <code>codex</code>. Si el fichero ya existe, conserva los demás servidores que tenga y solo añade el de Fudic. También actualiza la línea de <code>AGENTS.md</code> que dice dónde está configurado el MCP. Abajo está lo que escribe para cada agente, por si prefieres hacerlo a mano.</p>
 
 <h2 id="check">Comprobar que está conectado</h2>
 
@@ -56,7 +68,7 @@
 
 <h2 id="claude-code">Claude Code</h2>
 
-<p>Claude Code lee el <code>.mcp.json</code> que deja <code>fudic new</code>:</p>
+<p>Claude Code lee el <code>.mcp.json</code> que deja <code>fudic new</code>. Si lo borraste, <code>fudic add agent claude</code> lo vuelve a escribir:</p>
 
 <ui-code>
 <pre><code>&#123; "mcpServers": &#123; "fudic": &#123; "command": "pnpm", "args": ["exec", "fudic-mcp"] &#125; &#125; &#125;</code></pre>
@@ -66,7 +78,7 @@
 
 <h2 id="vscode">VS Code</h2>
 
-<p>Copilot lee el mismo <code>.mcp.json</code> si activas el ajuste experimental <code>chat.mcp.workspaceRootConfig.enabled</code>. Sin ese ajuste, el servidor va en <code>.vscode/mcp.json</code>:</p>
+<p>Copilot lee el mismo <code>.mcp.json</code> si activas el ajuste experimental <code>chat.mcp.workspaceRootConfig.enabled</code>. Sin ese ajuste, el servidor va en <code>.vscode/mcp.json</code>, que escribe <code>fudic add agent vscode</code>:</p>
 
 <ui-code>
 <pre><code>&#123;
@@ -80,6 +92,8 @@
 
 <h2 id="cursor">Cursor</h2>
 
+<p><code>fudic add agent cursor</code> escribe <code>.cursor/mcp.json</code>:</p>
+
 <ui-code>
 <pre><code>&#123;
   "mcpServers": &#123;
@@ -92,7 +106,7 @@
 
 <h2 id="antigravity">Antigravity</h2>
 
-<p><code>cwd</code> es la carpeta en la que arranca el servidor, y en ella va la ruta completa de tu proyecto:</p>
+<p><code>fudic add agent antigravity</code> escribe <code>.agents/mcp_config.json</code>. <code>cwd</code> es la carpeta en la que arranca el servidor, y en ella va la ruta completa de tu proyecto en tu máquina:</p>
 
 <ui-code>
 <pre><code>&#123;
@@ -106,7 +120,7 @@
 
 <h2 id="windsurf">Windsurf</h2>
 
-<p>Windsurf se documenta hoy como Devin Desktop:</p>
+<p>Windsurf se documenta hoy como Devin Desktop. <code>fudic add agent windsurf</code> escribe <code>.devin/mcp_config.json</code>:</p>
 
 <ui-code>
 <pre><code>&#123;
@@ -120,7 +134,7 @@
 
 <h2 id="codex">Codex</h2>
 
-<p>Codex usa un fichero TOML, <code>~/.codex/config.toml</code> o el <code>.codex/config.toml</code> de un proyecto de confianza. En <code>cwd</code>, la carpeta en la que arranca el servidor, va la ruta completa de tu proyecto:</p>
+<p>Codex usa un fichero TOML, <code>~/.codex/config.toml</code> o el <code>.codex/config.toml</code> de un proyecto de confianza. <code>fudic add agent codex</code> escribe el del proyecto. En <code>cwd</code>, la carpeta en la que arranca el servidor, va la ruta completa de tu proyecto en tu máquina:</p>
 
 <ui-code>
 <pre><code>[mcp_servers.fudic]
@@ -133,6 +147,8 @@ cwd = "/home/ana/shop"</code></pre>
 
 <h2 id="gemini-cli">Gemini CLI</h2>
 
+<p><code>fudic add agent gemini</code> escribe <code>.gemini/settings.json</code>, también con la ruta del proyecto en <code>cwd</code>:</p>
+
 <ui-code>
 <pre><code>&#123;
   "mcpServers": &#123;
@@ -142,6 +158,26 @@ cwd = "/home/ana/shop"</code></pre>
 </ui-code>
 
 <p><code>/mcp</code> en una sesión, o <code>gemini mcp list</code> en la terminal, enseña los servidores. En una carpeta que Gemini CLI no considera de confianza, el servidor sale desconectado hasta que ejecutas <code>gemini trust</code>.</p>
+
+<h2 id="only">Un solo agente</h2>
+
+<p>Como <code>fudic new</code> configura Claude Code sin preguntar, al añadir otro agente la CLI te avisa de que Claude Code también arranca el MCP:</p>
+
+<ui-code>
+<pre><code>Configured the fudic MCP server for Cursor in .cursor/mcp.json
+  turn the server on in Customize
+
+Also configured for Claude Code (.mcp.json)
+  fudic add agent cursor --only leaves Cursor the only one
+
+Check it: ask the agent to call fudic_status</code></pre>
+</ui-code>
+
+<p>Con <code>--only</code>, quita el servidor de Fudic de los ficheros de los demás agentes. Un fichero que se queda vacío se borra, y también el <code>CLAUDE.md</code> que escribió <code>fudic new</code>. Si un fichero tiene otros servidores, esos se quedan.</p>
+
+<ui-code>
+<pre><code>fudic add agent cursor --only</code></pre>
+</ui-code>
 
 <h2 id="other">Otros clientes</h2>
 

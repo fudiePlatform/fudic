@@ -18,11 +18,14 @@ import { findProjects, workspaceRoot, type Project } from '../workspace/discover
 import { librarySpecifier } from '../workspace/link.js';
 import { MODULES, dependOn, dependOnModules, fudicVersionOf, installFor, projectName, withoutDependency } from '../workspace/modules.js';
 import { GUIDE_PACKAGE } from './guide-files.js';
+import { planAgent } from './agent.js';
 import { resolveTarget, type Target } from '../workspace/target.js';
 import { nodeReadIo, walkFiles, walkFud, type ReadIo } from '../io.js';
 import { EMPTY_PLAN, type AddOptions, type FileChange, type Plan } from '../types.js';
 
 export function planAdd(module: string, opts: AddOptions, io: ReadIo = nodeReadIo()): Promise<Plan> {
+  // Not a module: the file where a coding agent finds the MCP server (CLI-20).
+  if (module === 'agent') return planAgent(opts.agent, opts, io);
   const resolved = resolveTarget(opts, io);
   if (resolved.target === undefined) return Promise.resolve({ ...EMPTY_PLAN, errors: resolved.errors });
   const target = resolved.target;

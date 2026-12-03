@@ -359,13 +359,13 @@ function parseServe(serve: ServeKind, tokens: Tokens, rest: readonly string[], b
   return { kind: 'serve', serve, opts: { ...base, ...target(tokens), port }, flags };
 }
 
-/** `fudic add <module>` (BUG-50 §4.6): `--project`, and `--locales` with `i18n`. */
+/** `fudic add <module>` (BUG-50 §4.6): `--project`, `--locales` with `i18n`, and `agent <agent> [--only]` (CLI-20). */
 function parseAdd(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
-  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'locales', 'site'], 'add');
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'locales', 'site', 'only'], 'add');
   if (unknown !== null) return unknown;
   const [module] = rest;
   if (module === undefined) {
-    return fail({ problem: 'add-needs-module' }, 'add', 'it adds di, forms, http, i18n or a library of the workspace: fudic add forms');
+    return fail({ problem: 'add-needs-module' }, 'add', 'it adds di, forms, http, i18n, a library of the workspace or the MCP file of an agent: fudic add forms');
   }
   const locales = list(tokens, 'locales');
   if (locales !== null && module !== 'i18n') {
@@ -375,7 +375,17 @@ function parseAdd(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
   if (site !== undefined && module !== 'i18n') {
     return fail({ problem: 'unknown-flag', name: 'site' }, 'add', 'the site is that of fudic add i18n --site https://example.com');
   }
-  return { kind: 'add', module, opts: { ...base, ...target(tokens), locales: locales ?? [], ...(site === undefined ? {} : { site }) }, flags };
+  const only = bool(tokens, 'only');
+  if (only && module !== 'agent') {
+    return fail({ problem: 'unknown-flag', name: 'only' }, 'add', 'it leaves one agent configured: fudic add agent cursor --only');
+  }
+  const agent = module === 'agent' ? rest[1] : undefined;
+  return {
+    kind: 'add',
+    module,
+    opts: { ...base, ...target(tokens), locales: locales ?? [], ...(site === undefined ? {} : { site }), ...(agent === undefined ? {} : { agent }), only },
+    flags,
+  };
 }
 
 /** `fudic test`, `fudic spec` (BUG-50 §3.1) and `fudic build` (CLI-11): no argument; `--project`. */
