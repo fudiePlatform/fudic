@@ -1259,7 +1259,7 @@ test('renders the page inside it', async () => {
   <section aria-labelledby="lighthouse">
     <div class="head">
       <h2 id="lighthouse">It starts at 100, and that's yours to keep.</h2>
-      <p>Run Lighthouse on this page, on mobile. Fudic sends the CSS each page paints, a strict CSP and the right cache headers from the first build.</p>
+      <p>Run Lighthouse on mobile, on the build: <code>fudic build</code>, then <code>fudic preview</code>. Fudic sends the CSS each page paints, a strict CSP and the right cache headers from the first build. <code>fudic dev</code> serves the code unbundled, and scores lower.</p>
     </div>
     <ul class="scores">
       <li><span class="ring">100</span>Performance</li>
@@ -1292,8 +1292,9 @@ test('renders the page inside it', async () => {
       </li>
       <li class="card">
         <h3>Ship it</h3>
-        <p>Build it into dist/, then serve the build with <code>fudic preview</code>.</p>
-        <pre><code><span>fudic</span> <span>build</span></code></pre>
+        <p>Build it into dist/, then serve the build.</p>
+        <pre><code><span>fudic</span> <span>build</span>
+<span>fudic</span> <span>preview</span></code></pre>
       </li>
     </ul>
   </section>
@@ -1318,7 +1319,7 @@ test('renders the page inside it', async () => {
       </ul>
       <div class="agent">
         <h3>Your agent already knows Fudic</h3>
-        <p>No model was trained on Fudic, and it doesn't need to be: most of it is the web it already knows. The MCP server in <code>.mcp.json</code> teaches it the rest, and checks its work.</p>
+        <p>Your agent doesn't need to have seen Fudic before: most of it is the web it already knows. The MCP server in <code>.mcp.json</code> teaches it the rest, and checks its work.</p>
         <ul class="tools"><li>fudic_status</li><li>fudic_guide</li><li>fudic_generate</li><li>fudic_check</li></ul>
         <p><a href="https://fudic.dev/mcp/">How Fudic works with an LLM</a></p>
       </div>
