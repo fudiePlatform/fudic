@@ -7,7 +7,9 @@ write, check and fix loop.
 
 - **The first call of any fudic task is `fudic_status`.** It reads the files, the history of each
   piece and the project's diagnostics, and its `next` says one thing to do. Do that, then call
-  `fudic_status` again.
+  `fudic_status` again. Its `next` is about the first piece open; when the user is working on
+  another, name it: `fudic_status { piece: "app-card" }`. `fudic_record` answers the piece's new
+  phase and its next step itself.
 - **No project yet** (`phase: "none"`): ask the user only what is missing for `fudic_new` (what
   the app or library is for, its pages or components, its name and tag prefix), then call
   `fudic_new`.

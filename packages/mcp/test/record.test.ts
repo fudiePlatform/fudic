@@ -165,6 +165,12 @@ describe('fudic_record (criterion 20)', { timeout: 60_000 }, () => {
     expect(codes(answer)).toEqual(['FUD1401']);
   });
 
+  it('a .fud that is not a piece, reopened: recorded, with no state to answer', async () => {
+    const answer = await call(client, 'fudic_record', { piece: 'src/layouts/_layout.fud', event: 'reopened', text: 'A new nav' });
+    expect(answer.body).toMatchObject({ piece: 'src/layouts/_layout.fud', recorded: ['reopened'] });
+    expect(answer.body).not.toHaveProperty('state');
+  });
+
   it('a piece that does not exist: FUD1401; one outside the project: FUD1400', async () => {
     expect(codes(await call(client, 'fudic_record', { piece: 'src/components/app-nope', event: 'reopened', text: 'x' }))).toEqual(['FUD1401']);
     expect(codes(await call(client, 'fudic_record', { piece: '../elsewhere.fud', event: 'reopened', text: 'x' }))).toEqual(['FUD1400']);

@@ -7,7 +7,9 @@ bucle de escribir, comprobar y corregir.
 
 - **La primera llamada de cualquier tarea fudic es `fudic_status`.** Lee los ficheros, el historial
   de cada pieza y los diagnósticos del proyecto, y su `next` dice una cosa que hacer. Hazla y luego
-  llama otra vez a `fudic_status`.
+  llama otra vez a `fudic_status`. Su `next` habla de la primera pieza abierta; si el usuario
+  trabaja en otra, nómbrala: `fudic_status { piece: "app-card" }`. `fudic_record` responde él
+  mismo la fase nueva de la pieza y su siguiente paso.
 - **Todavía no hay proyecto** (`phase: "none"`): pregunta al usuario solo lo que falta para
   `fudic_new` (para qué es la app o la librería, sus páginas o componentes, su nombre y su prefijo
   de tag) y luego llama a `fudic_new`.

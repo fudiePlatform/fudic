@@ -159,7 +159,7 @@ describe('a look, approved, and its change (criteria 11–13)', { timeout: 60_00
 
   it('once the user approves it, the look is recorded and the phase is done (criterion 11)', async () => {
     const answer = await recordEvent(project(), checks, { piece: PIECE, event: 'look' });
-    expect(answer.body).toEqual({ piece: PIECE, recorded: ['look'], hash: hashNow() });
+    expect(answer.body).toEqual({ piece: PIECE, recorded: ['look'], hash: hashNow(), state: { phase: 'criteria', approval: 'none', look: 'valid' } });
     const history = readFileSync(join(app.root, 'src/components/app-card/app-card.fudlog'), 'utf8');
     expect(history).toMatch(new RegExp(`look\\s+by \\S+\\s+hash ${hashNow()}`, 'u'));
     expect((await unit()).look).toBe('valid');

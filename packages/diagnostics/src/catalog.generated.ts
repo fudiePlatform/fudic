@@ -408,6 +408,8 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1409: ['error', "Already a fudic project"],
   FUD1410: ['error', "Recorded without a text"],
   FUD1411: ['error', "The command stopped"],
+  FUD1412: ['error', "A component name without the project's prefix"],
+  FUD1413: ['warning', "A test changed after it was red"],
   FUD1420: ['error', "The piece threw while rendering"],
   FUD1421: ['error', "No such fixture case"],
   FUD1422: ['error', "A route needs concrete values"],

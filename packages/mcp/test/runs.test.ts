@@ -4,7 +4,7 @@
  * they give: what the tools do with them is what is tested. The history and the phases are real.
  */
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { TestReport } from '@fudic/testing/run';
@@ -202,7 +202,11 @@ describe('fudic_spec_run (criteria 24 and 25)', { timeout: 60_000 }, () => {
     expect(deps.asked).toEqual([{ paths: [toPosix(join(app.root, SPEC))], root: app.root, failing: false, onDiagnostic: 'function' }]);
     // Tests red (the last test run of app-badge), criteria fail: the red phase is done.
     expect(await phase()).toBe('view');
-    expect(answer.next).toBe(`Make the view of ${BADGE} pass these criteria. Do not change the .fudspec.`);
+    // What does not pass yet is named: the tests too, red in their last run (criterion 47).
+    expect(answer.next).toBe(
+      `Write the view of ${BADGE} until its unit tests (red 0/1) and its criteria (fail 1/2) pass. ` +
+        'Do not change the tests or the .fudspec: if one of them is wrong, show the user why and change it only with their yes.',
+    );
   });
 
   it('a criterion that errors: its step and diagnostics; a source outside the project is not shown; the shot before', async () => {
@@ -224,20 +228,34 @@ describe('fudic_spec_run (criteria 24 and 25)', { timeout: 60_000 }, () => {
     expect(answer.next).toBe('A criterion that errors did not say pass or fail: fix what its diagnostics say, then run fudic_spec_run again.');
   });
 
-  it('red tests and failing criteria in the red phase; nothing left in red or view: next is null', async () => {
+  it('a piece whose criteria are not approved: next says so instead of a step past them (finding 118)', async () => {
+    writeFileSync(join(app.root, 'src/routes/index.fudspec'), 'page /\n');
+    const answer = await runSpecsTool(project, checks, queue, { failing: false, spec: 'src/routes/index.fudspec' }, runnersOf({ specs: summary([]) }));
+    expect(answer.next).toBe('The criteria of src/routes/index.fud are not approved yet: show them to the user and wait for their yes before anything is built on them.');
+  });
+
+  it('red tests and failing criteria in the red phase; green: next is the phase after view', async () => {
     const fresh = tempDir();
     try {
       // In the view phase, a test run that is still red says to write the view, not the tests.
       const failed = { step: 'then  x', at: pos(SPEC, 4), expected: '1', actual: '0' };
       await runSpecsTool(project, checks, queue, { failing: false, spec: SPEC }, runnersOf({ specs: summary([criterion({ verdict: 'fail', failed })]) }));
       const red = await runTestsTool(project, checks, queue, { failing: false }, runnersOf({ tests: testReport({ fail: 1 }) }));
-      expect(red.next).toBe(`Make the view of ${BADGE} pass these tests. Do not change the tests.`);
+      expect(red.next).toContain(`Write the view of ${BADGE} until its unit tests (red 0/1) and its criteria (fail 0/1) pass.`);
+      // A test changed past red: a warning on its file, and the user is shown the change first (finding 101).
+      writeFileSync(join(app.root, TEST), `// changed in view\n${readFileSync(join(app.root, TEST), 'utf8')}`);
+      const changed = await runTestsTool(project, checks, queue, { failing: false }, runnersOf({ tests: testReport({ fail: 1 }) }));
+      expect(changed.diagnostics).toMatchObject([{ code: 'FUD1413', severity: 'warning', file: TEST }]);
+      expect(changed.next).toMatch(/^src\/components\/app-badge\/app-badge\.test\.ts changed after the tests were red\. Show the user .* Then: Write the view of /u);
+      // Once: the next run compares with this one.
+      expect((await runTestsTool(project, checks, queue, { failing: false }, runnersOf({ tests: testReport({ fail: 1 }) }))).diagnostics).toBeUndefined();
       // The view of app-badge passes: tests and criteria pass, and it goes to its doc.
       await runTestsTool(project, checks, queue, { failing: false }, runnersOf({ tests: testReport({ pass: 2 }) }));
       const answer = await runSpecsTool(project, checks, queue, { failing: false, spec: SPEC }, runnersOf({ specs: summary([criterion({})]) }));
       expect(answer.body['criteria']).toEqual([]);
-      expect(await phase()).not.toMatch(/^(criteria|red|view)$/u);
-      expect(answer.next).toBeNull();
+      expect(await phase()).toBe('document');
+      // Not null: the step of the phase it is in now, as fudic_status says it (F-07).
+      expect(answer.next).toContain(`Document ${BADGE}: a JSDoc on the component`);
     } finally {
       fresh.dispose();
     }

@@ -31,6 +31,15 @@ describe('parseArgs', () => {
     expect(parseArgs(['--http', '--port', '65535'])).toMatchObject({ options: { port: 65_535 } });
   });
 
+  it('--cwd: the folder of the project, with or without --http', () => {
+    expect(parseArgs(['--cwd', 'apps/web'])).toEqual({ options: { http: false, tunnel: false, port: 4317, newSecret: false, cwd: 'apps/web' } });
+    expect(parseArgs(['--http', '--cwd', '/p'])).toMatchObject({ options: { http: true, cwd: '/p' } });
+  });
+
+  it.each([[['--cwd']], [['--cwd', '']], [['--cwd', '--http']]])('%j: --cwd without its folder', (argv) => {
+    expect(parseArgs(argv)).toEqual({ error: '--cwd takes the folder of the project' });
+  });
+
   it('an unknown option', () => {
     expect(parseArgs(['--stdio'])).toEqual({ error: 'unknown option --stdio' });
   });

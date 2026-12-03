@@ -811,6 +811,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   lo mismo: ni `fudic_status` ni `fudic_generate` nombran los tokens. Y con `pass 17/17`, el `next`
   de `fudic_test` decía que todo debía fallar. Hoy `next` se calcula tras guardar la ejecución, pero
   la pieza sigue en `red` mientras los criterios no se vuelvan a ejecutar (118).
+- **Resuelto en parte el 2026-12-03 (con el 118).** Antes del primer componente aprobado, el `next` pide acordar los tokens con la persona; el `next` de `fudic_spec_run` nombra lo que no pasa de verdad (los tests, si son ellos). Queda el diff vacío de lo no commiteado y si una ejecución parcial cuenta para el estado.
 
 ## 48. El aspecto aprobado no caduca al cambiar la guía de estilos
 
@@ -842,6 +843,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Aceptar la carpeta del proyecto como argumento y, sin él, leer
   `CLAUDE_PROJECT_DIR` antes que la carpeta de trabajo. Y si en la carpeta no hay un proyecto, que
   `fudic_status` lo diga con la ruta que ha mirado.
+- **Resuelto el 2026-12-03.** `fudic-mcp --cwd <carpeta>` toma el proyecto de ahí; sin él, `CLAUDE_PROJECT_DIR` antes que la carpeta en la que arrancó. En una carpeta sin proyecto, `fudic_status` responde `folder` con la ruta que ha mirado, y su `next` dice que se arranque con `--cwd` si el proyecto está en otra.
 
 ## 50. Un tema elegido por la persona parpadea al cargar cada página
 
@@ -1884,6 +1886,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   empieza por el prefijo del proyecto. Y que, en la fase `view`, una ejecución de tests con los
   ficheros de test cambiados desde el rojo responda un diagnóstico y un `next` que pida enseñar el
   cambio a la persona.
+- **Resuelto el 2026-12-03.** `fudic_generate` de un componente con guion y sin el prefijo del proyecto responde `FUD1412` sin escribir nada: el nombre con el prefijo, o `tag: true` si la persona pidió ese tag. Cada línea `tests` del `.fudlog` guarda el hash de su `.test.ts` (`@fudic/history`); una ejecución de una pieza que ya pasó de `red` con el test distinto al de la anterior responde `FUD1413` y un `next` que pide enseñar el cambio a la persona.
 
 ## 102. `visit` lanza con una URL que no existe, en vez de pintar el 404
 
@@ -2148,6 +2151,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   aprobación, con las mismas palabras; que el `next` de una ejecución sin aprobación lo recuerde;
   que `fudic_status` acepte la pieza en la que se trabaja y el `next` la respete; y que `record`
   devuelva el estado de la pieza.
+- **Resuelto el 2026-12-03.** Una ejecución que se queda `stale` conserva lo que alcanzó desde la última aprobación: documentar deja la pieza en `view`, y el `next` pide volver a ejecutar lo que estaba en verde. El hash sigue con los comentarios: volver a ejecutar es barato. `fudic_status` y la guía dicen el mismo orden (escribir, enseñar, esperar). Tras una ejecución, el `next` sale de la fase de la pieza ya guardada: sin aprobación lo recuerda, en `view` nombra lo que no pasa (tests o criterios) y en verde da la fase siguiente. `fudic_status { piece }` centra el `next` en esa pieza, y todo `next` lista las otras abiertas. `fudic_record` responde `state` (fase, aprobación, aspecto) y el paso siguiente.
 
 ## 119. Las guías del MCP: tamaño, secciones y ejemplos que no cuadran
 

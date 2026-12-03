@@ -15,7 +15,7 @@ import { nodeIo, unitState } from '@fudic/history';
 import { Checks } from '../src/checks.js';
 import type { Cli } from '../src/fudic.js';
 import { flagOf, flagsOf, runPlan } from '../src/plans.js';
-import { inPlace } from '../src/project-tools.js';
+import { inPlace, prefixAt } from '../src/project-tools.js';
 import { openProject } from '../src/project.js';
 import { createServer } from '../src/server.js';
 import { connect, fakeProject } from './helpers.js';
@@ -138,6 +138,32 @@ describe('inPlace', () => {
     expect(out.report).toEqual(['  pnpm dev']);
     const { report: _, ...bare } = plan;
     expect(inPlace(bare as never, 'demo')).not.toHaveProperty('report');
+  });
+});
+
+describe('prefixAt', () => {
+  const root = mkdtempSync(join(tmpdir(), 'fudic-mcp-prefix-'));
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
+  const at = (folder: string, config: string | undefined): string | undefined => {
+    mkdirSync(join(root, folder, 'src/components'), { recursive: true });
+    if (config !== undefined) writeFileSync(join(root, folder, 'fudic.json'), config);
+    return prefixAt(root, `${folder}/src/components/x/x.fud`);
+  };
+
+  it('the nearest fudic.json above the file, past the folders that have none', () => {
+    expect(at('apps/web', '{ "prefix": "web" }')).toBe('web');
+  });
+
+  it.each([
+    ['no prefix', '{}'],
+    ['an empty prefix', '{ "prefix": "" }'],
+    ['a fudic.json that does not parse', '{'],
+  ])('%s: none', (name, config) => {
+    expect(at(name.replace(/\W/gu, '-'), config)).toBeUndefined();
+  });
+
+  it('no fudic.json up to the root: none', () => {
+    expect(at('bare', undefined)).toBeUndefined();
   });
 });
 
@@ -264,6 +290,18 @@ describe('fudic_generate (criteria 18 and 19)', { timeout: 60_000 }, () => {
       expect(codes(answer)).toEqual(['FUD1408']);
     }
     expect(existsSync(join(app.mcp, 'src/routes/contact.fud'))).toBe(false);
+  });
+
+  it('a component name with a hyphen and without the prefix: FUD1412, and nothing written (finding 101)', async () => {
+    const before = tree(app.mcp);
+    const answer = await call(client, 'fudic_generate', { kind: 'component', name: 'stock-status', purpose: 'The stock' });
+    expect(answer.isError).toBe(true);
+    expect(codes(answer)).toEqual(['FUD1412']);
+    expect(tree(app.mcp)).toEqual(before);
+    // The user asked for that very tag: tag: true takes it whole, as the CLI does.
+    const asked = await call(client, 'fudic_generate', { kind: 'component', name: 'stock-status', purpose: 'The stock', tag: true, dryRun: true });
+    expect(asked.isError).toBe(false);
+    expect(JSON.stringify(asked.body['changes'])).toContain('src/components/stock-status/stock-status.fud');
   });
 
   it('dryRun writes nothing, and no history', async () => {

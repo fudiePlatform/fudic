@@ -7,14 +7,15 @@
 import { existsSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { within } from './locate.js';
-import { FUD1207, FUD1404, FUD1405, type FilePosition, type FudDiagnostic, type WireDiagnostic } from '@fudic/diagnostics';
-import { nodeIo, recordSpecRun, recordTestRun, snapshot } from '@fudic/history';
+import { FUD1207, FUD1404, FUD1405, FUD1413, type FilePosition, type FudDiagnostic, type WireDiagnostic } from '@fudic/diagnostics';
+import { nodeIo, recordSpecRun, recordTestRun, snapshot, unitState, type HistoryIo, type Snapshot } from '@fudic/history';
 import { toPosix } from '@fudic/typecheck';
 import { FLOWS_DIR, SPEC_EXTENSION } from '@fudic/spec';
 import type { Checks } from './checks.js';
 import { located } from './check.js';
 import { loadRunners, type Runners } from './fudic.js';
-import { phasesOf, type Unit } from './phases.js';
+import { isOpen, PHASES, phasesOf, type Unit } from './phases.js';
+import { stepOf } from './status.js';
 import { isFudicProject, projectOf, type Project } from './project.js';
 import type { Answer } from './respond.js';
 
@@ -96,13 +97,39 @@ export function mergedTests(reports: readonly TestReport[]): TestReport {
   };
 }
 
-/** What to do after a test run, by the phase the pieces are in. */
+/** The step after a run, by the phase the pieces are in now; null when every one is done. */
+function nextAfterRun(units: readonly Unit[], red: string): string | null {
+  // The piece being built first; then whichever is open, as `fudic_status` would say.
+  const unit = units.find((u) => u.phase === 'red' || u.phase === 'view') ?? units.find(isOpen);
+  if (unit === undefined) return null;
+  if (unit.phase === 'criteria') {
+    return `The criteria of ${unit.piece} are not approved yet: show them to the user and wait for their yes before anything is built on them.`;
+  }
+  return unit.phase === 'red' ? red.replace('{piece}', unit.piece) : stepOf(unit);
+}
+
+/** What to do after a test run. */
 function nextAfterTests(units: readonly Unit[], broken: number): string | null {
   if (broken > 0) return 'Every test must fail for the right reason: a broken test is not red. Fix what broke it — the diagnostics say what — and run fudic_test again.';
-  const unit = units.find((u) => u.phase === 'red' || u.phase === 'view');
-  if (unit === undefined) return null;
-  if (unit.phase === 'red') return `Every test of ${unit.piece} must fail for the right reason: an assertion that says no, not one that breaks. Then run fudic_spec_run.`;
-  return `Make the view of ${unit.piece} pass these tests. Do not change the tests.`;
+  return nextAfterRun(units, 'Every test of {piece} must fail for the right reason: an assertion that says no, not one that breaks. Then run fudic_spec_run.');
+}
+
+/** Past `red`: where a piece's tests are written, and the view is written to pass them. */
+const PAST_RED = PHASES.indexOf('red');
+
+/**
+ * The `.test.ts` of each piece past `red` that differs from its last run: a test changed when
+ * only the view should. A run without the hash of its test file (an older history) says nothing.
+ */
+async function changedTests(units: readonly Unit[], before: Snapshot, root: string, io: HistoryIo): Promise<readonly string[]> {
+  const changed: string[] = [];
+  for (const unit of units.filter((u) => PHASES.indexOf(u.phase) > PAST_RED)) {
+    const runs = (await unitState(join(root, unit.piece), io)).lines.flatMap((line) => (line.event.kind === 'tests' ? [line.event] : []));
+    const was = runs.at(-1)?.tests;
+    // A test file gone is a change too: `now` is undefined.
+    if (was !== undefined && was !== before.tests?.get(unit.piece)) changed.push(`${unit.piece.slice(0, -'.fud'.length)}.test.ts`);
+  }
+  return changed;
 }
 
 export interface TestInput {
@@ -129,8 +156,11 @@ export async function runTestsTool(project: Project, checks: Checks, queue: RunQ
     const io = nodeIo(root);
     const service = await checks.service();
     const reports: TestReport[] = [];
+    const changed: string[] = [];
+    const past = await phasesOf(root, checks);
     for (const { target, runTests } of runs) {
       const before = await snapshot(service.pieces().map((p) => p.file), io);
+      changed.push(...(await changedTests(past, before, root, io)));
       const one = await runTests({
         root: target.folder,
         ...(target.paths !== undefined ? { paths: target.paths } : {}),
@@ -146,9 +176,14 @@ export async function runTestsTool(project: Project, checks: Checks, queue: RunQ
         ? { verdict: 'fail', file: posix(t.file), name: t.name, at: at(t.at), quote: t.quote, message: t.message, ...(t.expected !== undefined ? { expected: t.expected } : {}), ...(t.actual !== undefined ? { got: t.actual } : {}) }
         : { verdict: 'broken', file: posix(t.file), name: t.name, ...(t.at !== undefined ? { at: at(t.at), quote: t.quote } : {}), diagnostics: t.diagnostics.map(wire) },
     );
+    const after = nextAfterTests(ranFirst(await phasesOf(root, checks), root, asked.under), report.summary.broken);
+    const unique = [...new Set(changed)];
+    const warned = `${unique.join(', ')} changed after the tests were red. Show the user what changed in them and why, and keep the change only with their yes.`;
+    const steps = [unique.length > 0 ? warned : null, after].filter((step) => step !== null);
     return {
       body: { summary: report.summary, tests, ms: report.ms },
-      next: nextAfterTests(ranFirst(await phasesOf(root, checks), root, asked.under), report.summary.broken),
+      ...(unique.length > 0 ? { diagnostics: unique.map((file) => FUD1413({ file })) } : {}),
+      next: steps.length === 0 ? null : steps.join(' Then: '),
     };
   });
 }
@@ -245,7 +280,6 @@ export async function runSpecsTool(project: Project, checks: Checks, queue: RunQ
         ...(r.pageErrors.length > 0 ? { pageErrors: r.pageErrors } : {}),
       }));
     const units = ranFirst(await phasesOf(root, checks), root, paths);
-    const red = units.find((u) => u.phase === 'red' || u.phase === 'view');
     return {
       body: {
         summary: { pass: summary.pass, fail: summary.fail, error: summary.error },
@@ -263,11 +297,7 @@ export async function runSpecsTool(project: Project, checks: Checks, queue: RunQ
             : 'Recorded: each criterion now names its data and answers, and runs with them without the server.'
           : summary.error > 0
           ? 'A criterion that errors did not say pass or fail: fix what its diagnostics say, then run fudic_spec_run again.'
-          : red === undefined
-            ? null
-            : red.phase === 'red'
-              ? `Every criterion of ${red.piece} must fail for the right reason. Then write its view.`
-              : `Make the view of ${red.piece} pass these criteria. Do not change the .fudspec.`,
+          : nextAfterRun(units, 'Every criterion of {piece} must fail for the right reason. Then write its view.'),
     };
   });
 }

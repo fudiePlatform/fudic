@@ -4,7 +4,9 @@
 
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { FUD1404, FUD1408, FUD1409, FUD1582 } from '@fudic/diagnostics';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { FUD1404, FUD1408, FUD1409, FUD1412, FUD1582 } from '@fudic/diagnostics';
 import { nodeIo, record } from '@fudic/history';
 import type { Plan } from '@fudic/cli';
 import type { Checks } from './checks.js';
@@ -83,6 +85,21 @@ const GENERATE_OPTIONS = {
   app: z.string().optional().describe('showcase: the app it goes in'),
 };
 
+/** The `prefix` of the project a new file goes in: the nearest `fudic.json` above it, up to `root`. */
+export function prefixAt(root: string, file: string): string | undefined {
+  for (let dir = dirname(join(root, file)); dir.length >= root.length; dir = dirname(dir)) {
+    const config = join(dir, 'fudic.json');
+    if (!existsSync(config)) continue;
+    try {
+      const { prefix } = JSON.parse(readFileSync(config, 'utf8')) as { readonly prefix?: unknown };
+      return typeof prefix === 'string' && prefix !== '' ? prefix : undefined;
+    } catch {
+      return undefined; // a fudic.json that does not parse is the build's to report
+    }
+  }
+  return undefined;
+}
+
 /** The argv of `fudic g`: snippet and term take two names. */
 function generateArgv(kind: string, name: string | undefined, input: { file?: string; block?: string }): string[] {
   if (kind === 'snippet') return ['g', 'snippet', input.file ?? '', name ?? ''];
@@ -147,12 +164,13 @@ export function registerProjectTools(server: McpServer, project: Project, checks
         purpose: z.string().optional().describe('component and page: what the user asked for, in one sentence'),
         file: z.string().optional().describe('snippet: the file it goes in'),
         block: z.string().optional().describe('term: given, when or then'),
+        tag: z.boolean().optional().describe("component: the name is the whole tag, without the project's prefix. Only when the user asked for that exact tag"),
         ...GENERATE_OPTIONS,
         dryRun,
       },
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     },
-    async ({ kind, name, purpose, file, block, dryRun: dry, ...options }) => {
+    async ({ kind, name, purpose, file, block, tag, dryRun: dry, ...options }) => {
       if (!isFudicProject(project.root)) return respond(project, { body: {}, diagnostics: [FUD1404({ folder: project.root })], failed: true });
       if (WITH_PURPOSE.has(kind) && (purpose === undefined || purpose.trim() === '')) {
         return respond(project, { body: { kind }, diagnostics: [FUD1408({ kind })], failed: true });
@@ -162,6 +180,15 @@ export function registerProjectTools(server: McpServer, project: Project, checks
         ...generateArgv(kind, name, { ...(file !== undefined ? { file } : {}), ...(block !== undefined ? { block } : {}) }),
         ...flagsOf(options as Record<string, OptionValue>),
       ];
+      // A name with a hyphen is the whole tag for the CLI: the model means it without the prefix.
+      if (kind === 'component' && name?.includes('-') === true && tag !== true) {
+        const tried = await runPlan(cli, project, argv, { dryRun: true });
+        const fud = tried.plan?.changes.find((c) => c.kind === 'create' && c.path.endsWith('.fud'));
+        const prefix = fud === undefined ? undefined : prefixAt(project.root, fud.path);
+        if (prefix !== undefined && !name.startsWith(`${prefix}-`)) {
+          return respond(project, { body: { kind, name }, diagnostics: [FUD1412({ name, prefix })], failed: true });
+        }
+      }
       const planned = await runPlan(cli, project, argv, { dryRun: dry });
       const created = planned.plan?.changes.find((c) => c.kind === 'create' && c.path.endsWith('.fud'));
       if (planned.answer.body['written'] === true && WITH_PURPOSE.has(kind) && created !== undefined) {

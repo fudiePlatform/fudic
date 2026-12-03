@@ -18,7 +18,7 @@ import type { Unit } from '../src/phases.js';
 import { openProject, type Project } from '../src/project.js';
 import { createServer } from '../src/server.js';
 import { Session } from '../src/session.js';
-import { statusOf, stepOf, withGuide } from '../src/status.js';
+import { alsoOpen, statusOf, stepOf, withGuide } from '../src/status.js';
 import { connect, fakeProject, tempDir } from './helpers.js';
 
 const child = vi.hoisted(() => ({ spawnSync: vi.fn() }));
@@ -82,6 +82,7 @@ describe('a project made and grown through the tools (criteria 21 and 22)', { ti
   const work = mkdtempSync(join(tmpdir(), 'fudic-mcp-status-'));
   afterAll(() => rmSync(work, { recursive: true, force: true }));
   const BADGE = 'src/components/app-badge/app-badge.fud';
+  const ALSO = ' Also open: src/components/app-counter/app-counter.fud (criteria), src/routes/index.fud (criteria). To work on another, call fudic_status { piece }.';
   let root: string;
   let client: Client;
 
@@ -95,7 +96,9 @@ describe('a project made and grown through the tools (criteria 21 and 22)', { ti
   it('without a project: phase none, and ask the user what is missing for fudic_new', async () => {
     const { body, next } = await call(client, 'fudic_status');
     expect(body['phase']).toBe('none');
-    expect(next).toMatch(/^There is no fudic project here yet\. Ask the user only what is missing .* then call fudic_new\.$/u);
+    // The folder it looked in is named: a server started in the wrong folder says so (finding 49).
+    expect(body['folder']).toBe(root.replace(/\\/gu, '/'));
+    expect(next).toMatch(/^There is no fudic project in .*demo\. If the user's project is in another folder, .*--cwd <folder>\. Otherwise ask the user only what is missing .* then call fudic_new\.$/u);
   });
 
   it('walks a component through its phases, one next at a time', async () => {
@@ -107,25 +110,32 @@ describe('a project made and grown through the tools (criteria 21 and 22)', { ti
     let status = await call(client, 'fudic_status');
     expect(status.body).toMatchObject({ phase: 'criteria', project: { name: 'demo', kind: 'app', prefix: 'app' }, summary: { errors: 0, warnings: 0 } });
     expect((status.body['units'] as { piece: string }[])[0]).toMatchObject({ piece: BADGE, kind: 'component', phase: 'criteria', approval: 'none', server: false, tests: 'not run' });
+    // No component approved yet: the tokens first (finding 47). The order of the guide: write, show, wait (finding 118).
     expect(status.next).toBe(
-      'Ask the user for the props and the behaviour of app-badge. Propose them, wait for their approval, then write ' +
-        'src/components/app-badge/app-badge.fudspec and its fixture, and call fudic_record { piece: "src/components/app-badge/app-badge.fud", event: "approved" }. ' +
-        'Call fudic_guide { topic: "fudspec" } first.',
+      'Before the first component, agree the design tokens with the user: show them what fudic_symbols { kind: "tokens" } ' +
+        'lists (colours, spacing, type) and ask whether they fit, or what to change. ' +
+        'Ask the user for the props and the behaviour of app-badge. Write what they say — or your proposal, when they are vague — in ' +
+        'src/components/app-badge/app-badge.fudspec and its fixture, show it to them and wait for their approval. Only then call ' +
+        'fudic_record { piece: "src/components/app-badge/app-badge.fud", event: "approved" }. Call fudic_guide { topic: "fudspec" } first. ' +
+        'Also open: src/components/app-counter/app-counter.fud (criteria), src/routes/index.fud (criteria). To work on another, call fudic_status { piece }.',
     );
     await call(client, 'fudic_guide', { topic: 'fudspec' });
     expect((await call(client, 'fudic_status')).next).not.toContain('fudic_guide');
 
     // 2. Red: approved, and no run yet.
-    await call(client, 'fudic_record', { piece: BADGE, event: 'approved' });
+    // The record answers the piece as it is now, and its step: no fudic_status needed (finding 118).
+    const approved = await call(client, 'fudic_record', { piece: BADGE, event: 'approved' });
+    expect(approved.body['state']).toEqual({ phase: 'red', approval: 'valid', look: 'none' });
+    expect(approved.next).toMatch(/^Write the unit tests of /u);
     status = await call(client, 'fudic_status');
     expect(status.body['phase']).toBe('red');
-    expect(status.next).toMatch(/^Write the unit tests of src\/components\/app-badge\/app-badge\.fud in .*app-badge\.test\.ts.* Call fudic_guide \{ topic: "testing" \} first\.$/u);
+    expect(status.next).toMatch(/^Write the unit tests of src\/components\/app-badge\/app-badge\.fud in .*app-badge\.test\.ts.* Call fudic_guide \{ topic: "testing" \} first\. Also open: /u);
 
     // 3. View: red for the right reason.
     over.states.set(BADGE, { tests: { state: 'red', passed: 0, total: 1 }, spec: { state: 'fail', passed: 0, total: 1 } });
     status = await call(client, 'fudic_status');
     expect(status.body['phase']).toBe('view');
-    expect(status.next).toMatch(/^Write the view of .* until fudic_test and fudic_spec_run pass\. Do not change the tests\./u);
+    expect(status.next).toMatch(/^Write the view of .* until its unit tests \(red 0\/1\) and its criteria \(fail 0\/1\) pass\. Do not change the tests or the \.fudspec/u);
 
     // 4. Document: green, and no JSDoc yet.
     over.states.set(BADGE, { tests: pass, spec: pass });
@@ -139,19 +149,31 @@ describe('a project made and grown through the tools (criteria 21 and 22)', { ti
     expect(status.body['phase']).toBe('look');
     expect((status.body['units'] as { piece: string; look?: string }[]).find((u) => u.piece === BADGE)?.look).toBe('none');
     expect(status.next).toBe(
-      `Run fudic_look { piece: "${BADGE}" } and show the user how app-badge looks in each case. fudic_record look only after they approve it.`,
+      `Run fudic_look { piece: "${BADGE}" } and show the user how app-badge looks in each case. fudic_record look only after they approve it.${ALSO}`,
     );
     over.states.set(BADGE, { tests: pass, spec: pass, look: 'expired' });
     expect((await call(client, 'fudic_status')).next).toBe(
-      `The look of app-badge changed since it was approved. Run fudic_look { piece: "${BADGE}" } and show the user how app-badge looks in each case. fudic_record look only after they approve it.`,
+      `The look of app-badge changed since it was approved. Run fudic_look { piece: "${BADGE}" } and show the user how app-badge looks in each case. fudic_record look only after they approve it.${ALSO}`,
     );
     over.states.set(BADGE, { tests: pass, spec: pass, look: 'valid' });
 
     // 5. Finished: closed with done, and the next piece comes.
     status = await call(client, 'fudic_status');
     expect(status.body['phase']).toBe('done');
-    expect(status.next).toBe(`${BADGE} is finished: call fudic_record { piece: "${BADGE}", event: "done" }.`);
-    await call(client, 'fudic_record', { piece: BADGE, event: 'done' });
+    expect(status.next).toBe(`${BADGE} is finished: call fudic_record { piece: "${BADGE}", event: "done" }.${ALSO}`);
+
+    // Another piece, named: the step is about it, and the rest are listed (finding 118).
+    const route = await call(client, 'fudic_status', { piece: '/' });
+    expect(route.next).toMatch(/^Ask the user for what the page shows and does of \/\. .* Also open: src\/components\/app-badge\/app-badge\.fud \(done\), src\/components\/app-counter\/app-counter\.fud \(criteria\)\. /u);
+    expect((await call(client, 'fudic_status', { piece: 'src/components/app-counter/' })).next).toMatch(/of app-counter\./u);
+    const unknown = await client.callTool({ name: 'fudic_status', arguments: { piece: 'app-nope' } });
+    expect(unknown.isError).toBe(true);
+    expect((unknown.structuredContent as { diagnostics: { code: string; message: string }[] }).diagnostics).toMatchObject([{ code: 'FUD1401', message: 'app-nope does not exist' }]);
+
+    const closed = await call(client, 'fudic_record', { piece: BADGE, event: 'done' });
+    expect(closed.body['state']).toMatchObject({ phase: 'done' });
+    expect(closed.next).toBeNull();
+    expect((await call(client, 'fudic_status', { piece: 'app-badge' })).next).toMatch(/^src\/components\/app-badge\/app-badge\.fud is done\. Also open: /u);
     status = await call(client, 'fudic_status');
     expect((status.body['units'] as { piece: string; phase: string }[]).find((u) => u.piece === BADGE)?.phase).toBe('done');
     expect(status.next).not.toContain(BADGE);
@@ -287,8 +309,12 @@ describe('the step of each phase', () => {
     [{ phase: 'criteria', kind: 'route', name: '/about' }, /^Ask the user for what the page shows and does of \/about\./u, 'fudspec'],
     [{ phase: 'api' }, /^Link the \.fudapi of .* with <link rel="server"/u, 'fudapi'],
     [{ phase: 'red' }, /^Write the unit tests of /u, 'testing'],
-    [{ phase: 'view' }, /^Write the view of /u, 'components'],
-    [{ phase: 'view', kind: 'route' }, /^Write the view of /u, 'pages'],
+    [{ phase: 'view', tests: 'red 0/1' }, /^Write the view of .* until its unit tests \(red 0\/1\) pass\./u, 'components'],
+    [{ phase: 'view', kind: 'route', spec: 'stale (was fail)' }, /^Write the view of .* until its criteria \(not run since the files changed\) pass\./u, 'pages'],
+    // Green before the files changed — a JSDoc, a comment —: run again, not back to red (finding 118).
+    [{ phase: 'view', tests: 'stale (was pass)', spec: 'stale (was pass)' }, /^The files of .* changed since its last green run: run fudic_test and fudic_spec_run again\.$/u, 'components'],
+    [{ phase: 'view', spec: 'stale (was pass)' }, /changed since its last green run: run fudic_spec_run again\.$/u, 'components'],
+    [{ phase: 'view', tests: 'stale (was pass)' }, /changed since its last green run: run fudic_test again\.$/u, 'components'],
     [{ phase: 'connect', api: 'components/app-a' }, /fudic_contract \{ id: "components\/app-a" \}/u, 'fudapi'],
     [{ phase: 'document' }, /^Document .*\(1\/2 props have one\)\.$/u, 'components'],
     [{ phase: 'showcase' }, /fudic_generate \{ kind: "showcase", name: "ui" \}\.$/u, undefined],
@@ -301,6 +327,21 @@ describe('the step of each phase', () => {
     const read = new Session();
     if (topic !== undefined) read.read(topic);
     expect(withGuide('Step.', one, read)).toBe('Step.');
+  });
+});
+
+describe('the other pieces open', () => {
+  const piece = (n: number, phase: Unit['phase'] = 'criteria'): Unit => ({ piece: `p${n}.fud`, phase, complete: false }) as Unit;
+
+  it('none: nothing is added', () => {
+    const one = piece(0);
+    expect(alsoOpen([one, piece(1, 'done')], one)).toBe('');
+  });
+
+  it('the first five, and an ellipsis for the rest', () => {
+    const all = [0, 1, 2, 3, 4, 5, 6].map((n) => piece(n));
+    expect(alsoOpen(all, all[0]!)).toBe(' Also open: p1.fud (criteria), p2.fud (criteria), p3.fud (criteria), p4.fud (criteria), p5.fud (criteria), …. To work on another, call fudic_status { piece }.');
+    expect(alsoOpen(all.slice(0, 3), all[0]!)).toBe(' Also open: p1.fud (criteria), p2.fud (criteria). To work on another, call fudic_status { piece }.');
   });
 });
 

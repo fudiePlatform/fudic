@@ -104,3 +104,20 @@ orden «Fudic: Toggle Comment» ya no aparece.
 
 En VS Code, la tarjeta del workbench de un criterio con un `when` que no se cumple sale como
 fallida, con el paso que falla.
+
+## MCP (en curso)
+
+Se prueba de una vez, al cerrar el paquete: una conversación de principio a fin con Claude Code,
+como la de `apptest`, en un proyecto nuevo (el script de la skill `arreglar-hallazgos` lo crea con
+los paquetes del repo). Lo que solo un modelo real puede decir:
+
+- **Tokens (47).** Antes del primer componente, ¿te enseña los tokens y te pregunta?
+- **Foco (118).** Pide trabajar en una pieza que no sea la primera: ¿llama a
+  `fudic_status { piece }` y sigue con ella?
+- **Aprobación (118).** ¿Escribe la `.fudspec`, te la enseña y espera tu sí antes de
+  `fudic_record approved`?
+- **Prefijo (101).** Pide «un componente stock-status»: ¿acaba como `<prefijo-stock-status>` sin
+  que se lo digas?
+- **Test cambiado en `view` (101).** Si cambia un test para que pase la vista, ¿te enseña el cambio
+  por el `FUD1413` antes de seguir?
+- **JSDoc (118).** Al documentar, ¿vuelve a ejecutar tests y criterios en vez de reescribirlos?

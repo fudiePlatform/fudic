@@ -60,7 +60,7 @@ describe('fudic test in the history (30)', () => {
     );
     await recordTests(befores, `${ROOT}/outcomes.json`, fs);
 
-    expect(fs.at(LOG)).toMatch(/^2026-12-02T10:00Z -{7} tests\s+red 2\/3\s+hash [0-9a-f]{12}\n$/u);
+    expect(fs.at(LOG)).toMatch(/^2026-12-02T10:00Z -{7} tests\s+red 2\/3\s+hash [0-9a-f]{12}\s+tests [0-9a-f]{12}\n$/u);
     expect(fs.paths().filter((path) => path.endsWith('.fudlog'))).toEqual([LOG]);
   });
 

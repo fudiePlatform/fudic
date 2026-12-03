@@ -127,11 +127,14 @@ export function createServer(options: ServerOptions): McpServer {
       description:
         'Where the fudic project is, and the one next step: the first call for any fudic task. Lists each component and ' +
         'route with its phase — criteria, api, red, view, connect, document, showcase, look, done — and says what to do next, ' +
-        'one step at a time. Without a project, what to ask the user to create one.',
-      inputSchema: {},
+        'one step at a time. Without a project, what to ask the user to create one. When the user is working on a piece ' +
+        'that is not the first one open, name it in "piece": the next step is then about it.',
+      inputSchema: {
+        piece: z.string().optional().describe("The piece being worked on: its .fud or folder, relative to the project, its tag or its route"),
+      },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    async () => respond(project, await statusOf(project, checks, session)),
+    async ({ piece }) => respond(project, await statusOf(project, checks, session, piece)),
   );
 
   server.registerTool(

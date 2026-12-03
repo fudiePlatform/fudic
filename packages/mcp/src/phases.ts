@@ -49,11 +49,27 @@ function posix(path: string): string {
   return path.replace(/\\/gu, '/');
 }
 
+/** Whether a piece is still open: a phase left, or every phase finished and its `done` not recorded. */
+export const isOpen = (unit: Unit): boolean => unit.phase !== 'done' || unit.complete;
+
 /** A run as a person reads it: `pass 6/6`, `red 0/6`, `stale (was pass)`, `not run`. */
 function runText(run: UnitState['tests'] | UnitState['spec']): string {
   if (run.state === 'not run') return 'not run';
   if (run.state === 'stale') return `stale (was ${run.last})`;
   return `${run.state} ${run.passed}/${run.total}`;
+}
+
+/**
+ * Whether a run reached one of `verdicts` since the piece was last approved: as its files are now,
+ * or before they changed. A run that went stale keeps what it reached (SDD-77 §4.4 reads it as
+ * none): writing the view or its JSDoc changes the files, and that does not take the piece back
+ * to `red`. A new approval does: the criteria it approved have not been seen failing.
+ */
+function reached(state: UnitState, kind: 'tests' | 'spec_run', verdicts: readonly string[]): boolean {
+  const run = kind === 'tests' ? state.tests : state.spec;
+  if (run.state !== 'stale') return verdicts.includes(run.state);
+  const approved = state.lines.findLastIndex((line) => line.event.kind === 'approved');
+  return verdicts.includes(run.last) && state.lines.findLastIndex((line) => line.event.kind === kind) > approved;
 }
 
 /** Whether the project is a library: it has no server of its own. */
@@ -126,10 +142,7 @@ export async function unitsOf(root: string, service: ProjectService, options: Un
       criteria: existsSync(`${stem}.fudspec`) && state.approval === 'valid',
       api: !server || (piece.sibling === undefined ? piece.servers.length > 0 : piece.servers.includes(piece.sibling)),
       // Red for the right reason, and of the piece as it is: a broken test is not red.
-      red:
-        existsSync(`${stem}.test.ts`) &&
-        (tests.state === 'red' || tests.state === 'pass') &&
-        (spec.state === 'fail' || spec.state === 'pass'),
+      red: existsSync(`${stem}.test.ts`) && reached(state, 'tests', ['red', 'pass']) && reached(state, 'spec_run', ['fail', 'pass']),
       view: tests.state === 'pass' && spec.state === 'pass',
       connect: !server || (handlers.length > 0 && connected.length === handlers.length),
       document: piece.kind === 'route' || (piece.documented.doc && piece.documented.documented === piece.documented.props),
