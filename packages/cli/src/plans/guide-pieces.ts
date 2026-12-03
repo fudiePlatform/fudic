@@ -13,7 +13,7 @@ import { FUD1444, FUD1593, FUD1594 } from '@fudic/diagnostics';
 import { chainGuide, dependencyChain, type ChainGuide, type GuideFs } from '@fudic/resolve';
 import { joinPosix } from '../paths.js';
 import { configChange, readConfigObject } from '../workspace/config-edit.js';
-import { findProjects, workspaceRoot } from '../workspace/discover.js';
+import { findProjects, workspaceOf } from '../workspace/discover.js';
 import { resolveTarget, type Target } from '../workspace/target.js';
 import { scaffoldChanges, type ScaffoldFile } from './scaffold.js';
 import type { ReadIo } from '../io.js';
@@ -120,7 +120,8 @@ export function formatGuideList(entries: readonly GuideEntry[]): string {
  */
 function ejectTarget(opts: GuideEjectOptions, io: ReadIo): { readonly target?: Target; readonly errors: readonly CliError[] } {
   if (opts.project !== undefined) return resolveTarget(opts, io);
-  const root = workspaceRoot(opts.cwd, io);
+  // An app whose `pnpm-workspace.yaml` only keeps its settings extracts into itself (CLI-44).
+  const root = workspaceOf(opts.cwd, io);
   if (root === null) return resolveTarget(opts, io);
   const brand = findProjects(root, io).find((p) => p.config.kind === 'lib' && p.config.guide?.pieces !== undefined);
   if (brand === undefined) return { errors: [FUD1594()] };

@@ -74,6 +74,15 @@ export function workspaceRoot(cwd: string, io: ReadIo): string | null {
 }
 
 /**
+ * The root of the workspace around `cwd`, when its `pnpm-workspace.yaml` declares `packages`:
+ * `null` outside one, and in an app alone whose file only keeps pnpm's settings (CLI-44).
+ */
+export function workspaceOf(cwd: string, io: ReadIo): string | null {
+  const root = workspaceRoot(cwd, io);
+  return root !== null && workspacePackages(root, io) !== null ? root : null;
+}
+
+/**
  * The `packages` of the `pnpm-workspace.yaml` at `root`: the globs pnpm takes its projects
  * from, `!` ones included. `null` when there is no such file or it declares no `packages` — the
  * file of an app alone that only keeps pnpm's settings (`overrides`, `allowBuilds`).

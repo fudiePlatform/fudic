@@ -778,5 +778,9 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   sin él lee la app bien. Es el mismo error que el CLI-34 con `fudic test` y `fudic spec`.
 - **Qué debería hacer.** Un `pnpm-workspace.yaml` sin `packages` no hace un workspace: `eject`
   extrae en la app, como `list` la lee.
-- **Dónde aparece.** `plans/guide-pieces.ts` (dónde extrae `eject`), y lo que elige el proyecto
-  en un workspace (`workspace/target.ts`).
+- **Dónde aparece.** `plans/guide-pieces.ts` (dónde extrae `eject`), y `plans/brand.ts`: por la
+  misma razón, `fudic g layout` en esa app escribe un layout sin la marca, porque la busca en una
+  librería del workspace y no en `src/brand/`.
+- **Resuelto el 2026-12-03.** `workspaceOf` da la raíz de un workspace solo cuando su
+  `pnpm-workspace.yaml` declara `packages`. Con él, `eject` extrae en la app y `g layout` enlaza
+  `src/brand/`; un workspace de verdad sin librería de marca sigue pidiendo `--project`.

@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { CONFIG_FILE } from '@fudic/config';
 import { hrefBetween, joinPosix } from '../paths.js';
 import { templatePath, templateTree } from '../templates.js';
-import { findProjects, workspaceRoot } from '../workspace/discover.js';
+import { findProjects, workspaceOf } from '../workspace/discover.js';
 import { GUIDE_DEPENDENCY, type ScaffoldFile } from './scaffold.js';
 import type { ReadIo } from '../io.js';
 import type { Target } from '../workspace/target.js';
@@ -131,7 +131,8 @@ export function brandPackageHref(pkgName: string): string {
  * workspace.
  */
 export function brandBaseFor(project: Target, layoutFile: string, io: ReadIo): string | undefined {
-  const root = workspaceRoot(project.path, io);
+  // An app whose `pnpm-workspace.yaml` only keeps its settings has its brand in `src/brand/` (CLI-44).
+  const root = workspaceOf(project.path, io);
   if (root === null) {
     const favicon = joinPosix(project.dir, BRAND_DIR, 'favicon.svg');
     return io.exists(joinPosix(project.path, BRAND_DIR, 'favicon.svg'))

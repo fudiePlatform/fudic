@@ -256,6 +256,23 @@ describe('fudic guide eject <names> (criteria 9, 10, 12)', () => {
     expect(out).toContain('Extracted input, tokens into');
   });
 
+  it("an app whose pnpm-workspace.yaml only keeps its settings extracts into itself, and its layouts keep the brand (CLI-44)", async () => {
+    const fs = await app();
+    fs.write(`${TIENDA}/pnpm-workspace.yaml`, "overrides:\n  '@fudic/guide': 'link:../guide'\n");
+    await ok(fs, 'guide', 'eject', 'button', '--cwd', TIENDA);
+    expect(under(fs, 'tienda/src/guide/')).toEqual(['button.css']);
+    await ok(fs, 'g', 'layout', 'other', '--cwd', TIENDA);
+    expect(fs.at('tienda/src/layouts/other.fud')).toContain('<link rel="stylesheet" href="../brand/tokens.css">');
+  });
+
+  it('a workspace that declares its packages and no brand library still asks for --project (FUD1594)', async () => {
+    const fs = await app();
+    fs.write(`${TIENDA}/pnpm-workspace.yaml`, "packages:\n  - 'apps/*'\n");
+    const ran = await cli(fs, ['guide', 'eject', 'button', '--cwd', TIENDA]);
+    expect(ran.code).toBe(1);
+    expect(ran.err + ran.out).toContain('FUD1594');
+  });
+
   it('criterion 10: select travels with the icon its url() names', async () => {
     const fs = await app();
     await ok(fs, 'guide', 'eject', 'select', '--cwd', TIENDA);

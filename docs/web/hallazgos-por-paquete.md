@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 46 | 44 |  | 2 |
+| @fudic/cli | 46 | 45 |  | 1 |
 | @fudic/mcp | 6 | 2 |  | 4 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 13 | 7 |  | 6 |
-| **Total** | **171** | **153** |  | **18** |
+| **Total** | **171** | **154** |  | **17** |
 
 ## Cómo se arreglan
 
@@ -313,7 +313,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-41 | Los tokens de la marca son una caja negra dentro de `@fudic/guide` (→ `guide`) |
 | ✅ CLI-42 | La guía no tiene tamaños fluidos: ningún `clamp()` (→ `guide`) |
 | ✅ CLI-43 | No hay forma de ver la guía de un proyecto: `/_guide` en `fudic dev` y `fudic guide show` (→ `vite`) |
-| CLI-44 | `fudic guide eject` no extrae nada en una app con `pnpm-workspace.yaml` |
+| ✅ CLI-44 | `fudic guide eject` no extrae nada en una app con `pnpm-workspace.yaml`, y `g layout` escribe el layout sin la marca |
 
 ### @fudic/mcp (6)
 
