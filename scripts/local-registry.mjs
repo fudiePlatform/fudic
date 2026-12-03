@@ -161,7 +161,9 @@ export async function startRegistry({ build = true } = {}) {
   // a release. `pnpm` rewrites `workspace:*` into the real version as it packs, which is the
   // other half of why this is a faithful rehearsal.
   console.log('› publishing @fudic/* to the local registry');
-  run('pnpm', ['-r', '--filter', './packages/*', 'publish', '--registry', REGISTRY, '--no-git-checks']);
+  // By name, not by path: a path filter matches nothing in a checkout under a dot folder
+  // (`.claude/worktrees/…`). The examples are `@fudic/*` too, and private, so publish skips them.
+  run('pnpm', ['-r', '--filter', '@fudic/*', 'publish', '--registry', REGISTRY, '--no-git-checks']);
   return stop;
 }
 
