@@ -20,7 +20,7 @@ aparece.
 | @fudic/compiler | 25 | 24 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 21 | 21 |  | 0 |
+| @fudic/vite | 23 | 22 |  | 1 |
 | @fudic/config | 5 | 5 |  | 0 |
 | @fudic/server | 4 | 3 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
@@ -33,12 +33,12 @@ aparece.
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
 | @fudic/cli | 42 | 36 |  | 6 |
-| @fudic/mcp | 5 |  |  | 5 |
+| @fudic/mcp | 6 | 1 |  | 5 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 7 |  | 5 |
-| **Total** | **161** | **140** |  | **21** |
+| **Total** | **164** | **142** |  | **22** |
 
 ## Cómo se arreglan
 
@@ -136,7 +136,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 57 | FUD1152 con `<` sobre un `const` cuyo tipo es un literal |
 | ✅ 70 | Un fixture que no da una prop obligatoria no es un error: `$Props` llega como `any` a los `.ts` (desde `testing`) |
 
-### @fudic/vite (21)
+### @fudic/vite (23)
 
 | Nº | Hallazgo |
 |---|---|
@@ -161,6 +161,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 89 | No ve un catálogo que no existía cuando compiló la página |
 | ✅ 92 | El id del build no cambia con la línea `load` ni con `sw.headers` |
 | ✅ 113 | Con un error en un `.headers`, `fudic dev` no arranca y vuelca el error como objeto |
+| ✅ 114 | El plugin no reconocía el server root con la unidad en otra caja (con los fallos del MCP) |
+| 115 | Diez tests de `plugin.test.ts` fallan desde `c:\` |
 
 ### @fudic/config (5)
 
@@ -307,7 +309,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-39 | La página de bienvenida dejó en rojo cuatro tests de la suite |
 | ✅ CLI-40 | Tres tests fallan si la carpeta se abre como `c:\` |
 
-### @fudic/mcp (5)
+### @fudic/mcp (6)
 
 | Nº | Hallazgo |
 |---|---|
@@ -316,6 +318,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 49 | Solo encuentra el proyecto por la carpeta en la que arranca |
 | 101 | `fudic_generate` acepta un nombre sin el prefijo; un test cambiado en la fase `view` sin aviso |
 | 112 | El ejemplo de `shadowOf` del tema «testing» espera la hoja `base` y el componente no la adopta |
+| ✅ 114 | Doce tests de la suite fallaban (la guía sin instalar, la app de bienvenida, el fixture en inglés, `c:\`) |
 
 ### @fudic/language-server (3)
 

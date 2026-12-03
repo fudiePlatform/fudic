@@ -253,6 +253,12 @@ function bundleItems(
 
 /** A path with forward slashes, as Vite's module graph spells it. */
 const slash = (path: string): string => path.replace(/\\/gu, '/');
+/**
+ * The drive letter in upper case. Windows reads `c:` and `C:` as one drive, so an id that reaches
+ * the plugin in one case names the same file as the root written in the other: VS Code opens a
+ * folder as `c:\`, a terminal as `C:\`.
+ */
+const upperDrive = (path: string): string => path.replace(/^([a-z]):/u, (_match, drive: string) => `${drive.toUpperCase()}:`);
 
 /** Split a module id into its path and query (without the `?`). */
 function splitId(id: string): { path: string; query: string } {
@@ -552,7 +558,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       const file = mod.file === null ? '' : slash(mod.file);
       // What holds a contract goes too: a fresh root fills fresh slots, so nobody empties them.
       const holder = mod.id !== null && (mod.id.startsWith(API_SCHEME) || mod.id.startsWith(WRAPPER_PREFIX) || file.endsWith('.fud'));
-      if (holder || (mod.id !== null && idWithoutLocale(mod.id) === rootFile('server')) || dirs.some((dir) => file.startsWith(dir))) graph.invalidateModule(mod);
+      if (holder || (mod.id !== null && rootSide(idWithoutLocale(mod.id)) === 'server') || dirs.some((dir) => file.startsWith(dir))) graph.invalidateModule(mod);
     }
   };
   /**
@@ -562,11 +568,19 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   const generatedId = (id: string): string | undefined =>
     id === SERVER_ROOT_ID || id === BROWSER_ROOT_ID
       ? rootFile(id === SERVER_ROOT_ID ? 'server' : 'browser')
-      : id === rootFile('server') || id === rootFile('browser') || (id.startsWith(API_SCHEME) && api.source(id.slice(API_SCHEME.length)) !== undefined)
-        ? id
-        : undefined;
-  /** The id a root resolves to: a file of the project that is never on disk. */
+      : rootSide(id) !== undefined
+        ? rootFile(rootSide(id)!)
+        : id.startsWith(API_SCHEME) && api.source(id.slice(API_SCHEME.length)) !== undefined
+          ? id
+          : undefined;
+  /** The id a root resolves to: a file of the project that is never on disk, spelled as the root is. */
   const rootFile = (side: 'server' | 'browser'): string => `${slash(root)}/${ROOT_FILE_PREFIX}${side}.js`;
+  /**
+   * The side whose root file `id` names, whatever the case of its drive letter; `undefined` for any
+   * other id. Its imports are spelled as the root is, so the id stays `rootFile`'s, not the asker's.
+   */
+  const rootSide = (id: string): 'server' | 'browser' | undefined =>
+    (['server', 'browser'] as const).find((side) => upperDrive(id) === upperDrive(rootFile(side)));
   /** Whether the app declares a `.fudapi` of its own beyond pipes: only then is there a root to load. */
   const hasApi = (): boolean => api.hasRoot();
   /** The server variant of a generated module, as a nested pass serves it, by id. */
@@ -1824,9 +1838,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // server, everything a browser downloads is the browser (SDD-60 §3.11).
       const side = loadOptions?.ssr === true ? 'server' : 'browser';
       const bare = idWithoutLocale(id);
-      if (bare === rootFile('server') || bare === rootFile('browser')) {
-        return rootSource(bare === rootFile('server') ? 'server' : 'browser');
-      }
+      const rooted = rootSide(bare);
+      if (rooted !== undefined) return rootSource(rooted);
       if (bare.startsWith(API_SCHEME) && api.source(bare.slice(API_SCHEME.length)) !== undefined) {
         // Every `.fudapi` of the project is an input: a type or a middleware of another file
         // changes this one's text.

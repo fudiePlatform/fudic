@@ -310,11 +310,12 @@ describe('the criteria of each case', () => {
 
 describe('with the bench of the project, in its browser', () => {
   it('a case photographed for real: a PNG in the folder of the hash of now', async () => {
-    const answer = await lookTool(project(), checks, queue, { piece: PIECE, cases: ['minima'] });
+    // A case of the real fixture of examples/basic, which names them in English.
+    const answer = await lookTool(project(), checks, queue, { piece: PIECE, cases: ['minimal'] });
     expect(codes(answer)).toEqual([]);
-    const [minima] = cases(answer);
-    expect(minima?.['case']).toBe('minima');
-    const file = join(lookDir(app.root, 'app-card', hashNow()), 'minima.png');
+    const [minimal] = cases(answer);
+    expect(minimal?.['case']).toBe('minimal');
+    const file = join(lookDir(app.root, 'app-card', hashNow()), 'minimal.png');
     // The signature of a PNG: what the bench photographed is an image.
     expect(readFileSync(file).subarray(1, 4).toString('latin1')).toBe('PNG');
   }, 120_000);

@@ -2061,3 +2061,35 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   o arranca y lo dice como al guardar. Hoy el mismo fichero da dos comportamientos según cuándo se
   escriba.
 - **Resuelto el 2026-12-02.** `fudic dev` arranca igual en los dos casos: dice el error en sus dos líneas, como al guardar, y sigue. Lo mismo con un `sw.json` que no se lee.
+
+## 114. Doce tests de `@fudic/mcp` fallan, y el MCP no carga el server root desde `c:\`
+
+- **Qué pasó.** Al pasar la suite del MCP por el CLI-38 (2026-12-03), doce tests fallaban también
+  en `HEAD`:
+  - `guide-examples.test.ts` (nueve tests): el `node_modules` que comparten las apps de los tests no
+    tenía `@fudic/guide`, que `fudic new` pone en toda app desde el SDD-79. Sin la guía nada nombra
+    la fuente, y el `@font-face` de `src/brand/fonts.css` salía como CSS muerto (`FUD0852`). Al
+    instalarla, el ejemplo del contador del tema «testing» avisa `FUD1440` (pinta `<button>` y
+    `<output>` sin adoptar sus hojas), y `html-css` ya no da `FUD0742` porque `fudic new` escribe un
+    componente desde el CLI-33.
+  - `file-tools.test.ts`: la app de los tests trae el contador de la página de bienvenida (CLI-33).
+  - `look.test.ts`: la foto real pedía el caso `minima`, y el fixture de `examples/basic` los nombra
+    en inglés desde `27e77471`.
+  - Desde `c:\` (como abre la carpeta VS Code), además: `bin.test.ts` agota su tiempo porque el
+    `vi.mock` no alcanza el módulo, y `preview-e2e.test.ts` falla porque el plugin no reconoce el id
+    del server root cuando la unidad le llega en otra caja (`/@id/c:/…/fudic-root.server.js`). Esto
+    último le pasa a cualquier usuario cuya carpeta se abra como `c:\`.
+- **Resuelto el 2026-12-03.** `@fudic/guide` es devDependency del MCP; el contador de la guía adopta
+  `button output` (en las dos guías); los tests del MCP crean la app con `--bare`; la foto real pide
+  `minimal`; la raíz de Vitest del MCP es la ruta real de su carpeta; y el plugin compara el id de
+  cada root sin distinguir la caja de la unidad y lo devuelve escrito como el `root` del proyecto.
+  No toca ninguno de los hallazgos del MCP (47, 48, 49, 101, 112): el test del 112 pasa al tener la
+  guía instalada, y su decisión sigue pendiente.
+
+## 115. Diez tests de `plugin.test.ts` de `@fudic/vite` fallan desde `c:\`
+
+- **Qué pasó.** Comprobando el 114 (2026-12-03): con la carpeta abierta como `c:\`, fallan diez
+  tests de `packages/vite/test/plugin.test.ts`, los del typecheck (SDD-35 §4.4, BUG-51) y «warns
+  route diagnostics». Desde `C:\` pasan los 46. Ya fallaban antes del 114.
+- **Qué debería hacer.** Pasar igual con la unidad en cualquier caja, como la CLI (CLI-40) y el MCP
+  (114).

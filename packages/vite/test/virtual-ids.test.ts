@@ -69,3 +69,21 @@ describe('the plugin resolves them before anything else can', () => {
     expect(configured().resolveId('./some/real/file.ts')).toBeNull();
   });
 });
+
+describe('the server and browser roots, whatever the case of the drive letter', () => {
+  /** Configured on a root written as a terminal writes it on Windows. */
+  function onDrive(): AnyHook {
+    const plugin = fudic() as AnyHook;
+    plugin.config({}, { command: 'serve', mode: 'development' });
+    plugin.configResolved({ root: 'C:/apps/shop', base: '/', command: 'serve', build: { outDir: 'dist' } });
+    return plugin;
+  }
+
+  it('resolves the root file asked for as c: to the one the plugin loads, as C:', () => {
+    const plugin = onDrive();
+    for (const side of ['server', 'browser']) {
+      expect(plugin.resolveId(`c:/apps/shop/fudic-root.${side}.js`)).toBe(`C:/apps/shop/fudic-root.${side}.js`);
+      expect(plugin.resolveId(`C:/apps/shop/fudic-root.${side}.js`)).toBe(`C:/apps/shop/fudic-root.${side}.js`);
+    }
+  });
+});

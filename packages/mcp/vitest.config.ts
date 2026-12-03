@@ -1,7 +1,11 @@
+import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  // The real name of the folder, drive letter in upper case: VS Code opens it as `c:\`, and a
+  // module id in one case and its mock in the other are two modules (bin.test.ts).
+  root: realpathSync.native(fileURLToPath(new URL('.', import.meta.url))),
   test: {
     include: ['test/**/*.test.ts'],
     coverage: {

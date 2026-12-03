@@ -807,6 +807,9 @@ importers:
       '@fudic/forms':
         specifier: workspace:*
         version: link:../forms
+      '@fudic/guide':
+        specifier: workspace:*
+        version: link:../guide
       '@fudic/http':
         specifier: workspace:*
         version: link:../http

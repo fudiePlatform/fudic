@@ -67,6 +67,7 @@
     "@fudic/di": "workspace:*",
     "@fudic/dom": "workspace:*",
     "@fudic/forms": "workspace:*",
+    "@fudic/guide": "workspace:*",
     "@fudic/http": "workspace:*",
     "@fudic/ssr": "workspace:*",
     "@fudic/terms": "workspace:*",

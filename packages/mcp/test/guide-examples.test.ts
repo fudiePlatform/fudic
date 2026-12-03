@@ -23,7 +23,8 @@ const VITE = join(MODULES, 'vite', 'bin', 'vite.js');
 const VITEST = join(MODULES, 'vitest', 'vitest.mjs');
 
 /** What a page of the example does not use is said, and it is true: a warning, not an error. */
-const TRUE_WARNINGS: Readonly<Partial<Record<Topic, readonly string[]>>> = { 'html-css': ['FUD0742', 'FUD0852'] };
+// Not FUD0742: `fudic new` writes a component since the welcome page (CLI-33), so the project has one.
+const TRUE_WARNINGS: Readonly<Partial<Record<Topic, readonly string[]>>> = { 'html-css': ['FUD0852'] };
 
 interface Run {
   readonly ok: boolean;

@@ -70,7 +70,7 @@ Las aserciones son el `expect` de vitest más los matchers de jest-dom (`toBeInT
 }
 
 <app-counter>
-  <template shadowrootmode="open">
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="button output">
     <button type="button" @click=@inc>+1</button>
     <output>@n()</output>
   </template>
