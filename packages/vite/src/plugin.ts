@@ -1653,9 +1653,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // Nor with no route at all: the components a project defines are found through the
       // routes that link them, so with none the answer is unknown, not "none". That is the
       // workbench opening a flow, whose pages are written after Vite starts — and under
-      // `"warnings": "error"` (SDD-83) a false warning there stopped the server.
+      // `"warnings": "error"` (SDD-83) a false warning there stopped the server. The dev server's
+      // `/_guide` (CLI-43) is no route of the project's.
       if (
-        builds.length > 0 &&
+        appRoutes(builds).length > 0 &&
         styleChains !== null &&
         ownSheets(styleChains, root) > 0 &&
         discoverComponents(pages(), io).length === 0
