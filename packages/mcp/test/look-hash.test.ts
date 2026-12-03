@@ -96,3 +96,45 @@ describe('the hash of a look (criterion 14)', () => {
     expect(hash()).toMatch(/^[0-9a-f]{12}$/u);
   });
 });
+
+/** Finding 48: the style guide draws the component too. */
+describe('the guide of a look', () => {
+  const GUIDE = 'node_modules/@acme/guide';
+  beforeEach(() => {
+    put(`${GUIDE}/package.json`, JSON.stringify({ name: '@acme/guide' }));
+    put(`${GUIDE}/fudic.json`, JSON.stringify({ kind: 'lib', guide: { sheet: 'guide.css' } }));
+    put(`${GUIDE}/guide.css`, '@import "./tokens.css";\n@import "./button.css";\n');
+    put(`${GUIDE}/tokens.css`, ':root { --accent: navy; }\n');
+    put(`${GUIDE}/button.css`, 'button { color: var(--accent); }\n');
+    put(`${GUIDE}/input.css`, 'input { color: var(--accent); }\n');
+    put('package.json', JSON.stringify({ name: 'demo', dependencies: { '@acme/guide': '1.0.0' } }));
+    put(PIECE, '<app-button>\n  <template shadowrootmode="open" shadowrootadoptedstylesheets="button missing">\n    <button>Go</button>\n  </template>\n</app-button>\n');
+  });
+
+  it('its tokens and the pieces the component adopts, not the others nor a name the guide has not', () => {
+    const files = lookFiles(join(dir.root, PIECE), dir.root, dir.root).map(slashes);
+    expect(files.filter((f) => f.includes('@acme/guide'))).toEqual([slashes(join(dir.root, GUIDE, 'tokens.css')), slashes(join(dir.root, GUIDE, 'button.css'))]);
+  });
+
+  it('changes the hash with the tokens and with an adopted piece, not with a piece it does not adopt', () => {
+    const first = hash();
+    put(`${GUIDE}/input.css`, 'input { color: red; }\n');
+    expect(hash()).toBe(first);
+    put(`${GUIDE}/tokens.css`, ':root { --accent: teal; }\n');
+    const second = hash();
+    expect(second).not.toBe(first);
+    put(`${GUIDE}/button.css`, 'button { color: red; }\n');
+    expect(hash()).not.toBe(second);
+  });
+
+  it('a component that adopts nothing still reads the tokens', () => {
+    put(PIECE, '<app-button>\n  <template shadowrootmode="open">\n    <button>Go</button>\n  </template>\n</app-button>\n');
+    const files = lookFiles(join(dir.root, PIECE), dir.root, dir.root).map(slashes);
+    expect(files.filter((f) => f.includes('@acme/guide'))).toEqual([slashes(join(dir.root, GUIDE, 'tokens.css'))]);
+  });
+
+  it('a package an import names is no file of the look', () => {
+    put('src/components/app-button/app-button.fixture.ts', "import type { Fixtures } from '@fudic/terms';\nexport default { primary: {} };\n");
+    expect(lookFiles(join(dir.root, PIECE), dir.root, dir.root).map(slashes).some((f) => f.includes('@fudic/terms'))).toBe(false);
+  });
+});

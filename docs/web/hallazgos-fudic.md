@@ -829,6 +829,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Meter en el hash las piezas de la guía que el componente adopta
   (`shadowrootadoptedstylesheets`) y la hoja de tokens, y no resolver como ruta un import de
   paquete.
+- **Resuelto el 2026-12-03.** El hash del aspecto lleva también los `tokens.css` de la guía y cada pieza que el componente adopta en `shadowrootadoptedstylesheets`, tal como le llegan por su cadena (una pieza extraída gana a la de la guía base). Cambiar un token o la regla de `button` hace caducar el aspecto aprobado; una pieza que no adopta, no. Solo entran ficheros que existen: los imports de paquete del fixture ya no salen como rutas.
 
 ## 49. `fudic-mcp` solo encuentra el proyecto por la carpeta en la que arranca
 
