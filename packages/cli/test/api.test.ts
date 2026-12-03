@@ -286,6 +286,32 @@ describe('criterion 4: what has no server of its own', () => {
     expect(other.out).toContain('src/layouts/nope.fud is not a route or a component');
   });
 
+  // Finding 121: a piece named as a person names it — the URL of its route, the tag of a component.
+  it.each([
+    ['/about', 'src/routes/about.fudapi'],
+    ['about', 'src/routes/about.fudapi'],
+    ['acme-cart', 'src/components/acme-cart/acme-cart.fudapi'],
+  ])('%s is the piece it names: %s', async (written, api) => {
+    const fs = project();
+    const { code } = await cli(fs, 'g', 'api', written, '--cwd', CWD);
+    expect(code).toBe(0);
+    expect(fs.exists(`${CWD}/${api}`)).toBe(true);
+  });
+
+  it('/ and index are the route of src/routes/index.fud', async () => {
+    for (const written of ['/', 'index']) {
+      const fs = project();
+      fs.write(`${CWD}/src/routes/index.fud`, ROUTE);
+      expect((await cli(fs, 'g', 'api', written, '--cwd', CWD)).code, written).toBe(0);
+      expect(fs.exists(`${CWD}/src/routes/index.fudapi`), written).toBe(true);
+    }
+  });
+
+  it('a name that is none of them says the forms it takes', async () => {
+    const { out } = await cli(project(), 'g', 'api', 'nada', '--cwd', CWD);
+    expect(out).toContain('nada is not a route or a component: only they have a server. Name one by its file or folder');
+  });
+
   it('a folder without its .fud, or a .fud that does not exist, is FUD1240', async () => {
     const fs = project();
     fs.write(`${CWD}/src/components/acme-empty/notes.md`, 'nothing here\n');

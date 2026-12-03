@@ -16,6 +16,7 @@ import {
   FUD1422,
   FUD1423,
   FUD1428,
+  FUD1429,
   type WireDiagnostic,
 } from '@fudic/diagnostics';
 import type { Piece, ProjectService } from '@fudic/language-server/project';
@@ -57,6 +58,16 @@ function fromWire(d: WireDiagnostic): Problem {
 /** What the function at a call is, and whether its handler is missing. */
 function missingFns(service: ProjectService): ReadonlySet<string> {
   return new Set(service.symbols('functions').filter((s) => s.state === 'missing').map((s) => s.name));
+}
+
+/**
+ * The required props of a component, with no default, that `props` does not give: what a paint
+ * without a case of its fixture leaves empty (finding 121).
+ */
+function requiredLeft(service: ProjectService, tag: string, props: Readonly<Record<string, unknown>> | undefined): readonly string[] {
+  // `componentOf` found the tag already: its description is a component's.
+  const { contract } = service.describe(tag) as Extract<ReturnType<ProjectService['describe']>, { kind: 'component' }>;
+  return contract.props.filter((prop) => prop.required && prop.default === undefined && !(props !== undefined && prop.name in props)).map((prop) => prop.name);
 }
 
 /** The folder of a route: in a workspace, the app that holds its `.fud`. */
@@ -122,6 +133,12 @@ export async function renderTool(project: Project, checks: Checks, queue: RunQue
     return fail([FUD1420({ piece: asked.component ?? asked.route!, reason, file, ...(place !== undefined ? { span: place.span } : {}) })]);
   };
 
+  // Painted without a case and without a required prop: said, so an empty title is not taken for a bug.
+  const unpainted =
+    'component' in asked && caseName === undefined ? requiredLeft(service, asked.component, input.props) : [];
+  const unpaintedOf = (fixture: boolean): readonly Problem[] =>
+    unpainted.length === 0 ? [] : [FUD1429({ tag: asked.component!, missing: unpainted, fixture })];
+
   if (input.engine === 'browser') {
     if ('route' in asked) return fail([FUD1207({ reason: 'engine "browser" renders a component; a route is rendered with happy-dom or seen with fudic_preview' })]);
     if (runners.renderInBrowser === undefined) {
@@ -142,9 +159,14 @@ export async function renderTool(project: Project, checks: Checks, queue: RunQue
     if (result.kind === 'threw') return threw(result.message, '');
     return {
       body: { ...head, ...shown(input.as, result.outline, result.html), calls: [] },
+      diagnostics: unpaintedOf(fixtureFile(piece!) !== undefined),
       next: null,
-      // What the browser drew, as it drew it: its shot, not the markup painted again elsewhere.
-      ...(result.png !== undefined ? { meta: { [VIEW_META_KEY]: { kind: 'shot', png: keepShot(root, asked.component, caseName, result.png) } } } : {}),
+      // What the browser drew, as it drew it: its shot, not the markup painted again elsewhere. With
+      // nothing to photograph — no size —, the markup it had, rather than nothing (finding 121).
+      meta: {
+        [VIEW_META_KEY]:
+          result.png !== undefined ? { kind: 'shot', png: keepShot(root, asked.component, caseName, result.png) } : { kind: 'render', html: result.html },
+      },
     };
   }
 
@@ -196,7 +218,10 @@ export async function renderTool(project: Project, checks: Checks, queue: RunQue
           ...shown(input.as, result.outline, result.html),
           calls,
         },
-        diagnostics: unconnected.map((fn) => FUD1423({ fn })),
+        diagnostics: [
+          ...unpaintedOf(fixture !== undefined),
+          ...unconnected.map((fn) => FUD1423({ fn })),
+        ],
         next: unconnected.length === 0 ? null : `${unconnected[0]} has no handler yet: fudic_contract says what to write.`,
         meta: { [VIEW_META_KEY]: { kind: 'render', html: result.preview } },
       };

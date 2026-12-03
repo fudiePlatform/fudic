@@ -160,7 +160,7 @@ export function registerProjectTools(server: McpServer, project: Project, checks
         'A component or a page takes `purpose`: what the user asked for, in one sentence.',
       inputSchema: {
         kind: z.enum(GENERATE_KINDS),
-        name: z.string().optional().describe('Its name: the tag of a component, the route of a page (products/[id]) or of a spec (/products), the name of a flow…'),
+        name: z.string().optional().describe('Its name: the tag of a component, the route of a page (products/[id]) or of a spec (/products), the piece an api goes to (/about, app-card), the name of a flow…'),
         purpose: z.string().optional().describe('component and page: what the user asked for, in one sentence'),
         file: z.string().optional().describe('snippet: the file it goes in'),
         block: z.string().optional().describe('term: given, when or then'),

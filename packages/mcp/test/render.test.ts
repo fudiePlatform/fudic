@@ -77,10 +77,15 @@ const HANDLERS: Readonly<Record<string, readonly { name: string; kind: string }[
 };
 
 /** The service and the folders a `Checks` gives, with `missing` the functions without a handler. */
-function checks(missing: readonly string[] = [], folders: readonly string[] = [root]): Checks {
+function checks(missing: readonly string[] = [], folders: readonly string[] = [root], required: readonly string[] = []): Checks {
   const state = (name: string): string => (missing.includes(name) ? 'missing' : 'connected');
   const service = {
     pieces,
+    // Every component requires `required`, and has `variant` with a default: only the first is said.
+    describe: (name: string) =>
+      name.startsWith('acme-')
+        ? { kind: 'component', contract: { props: [...required.map((n) => ({ name: n, required: true })), { name: 'variant', required: true, default: "'primary'" }] } }
+        : undefined,
     symbols: (kind: string) => {
       expect(kind).toBe('functions');
       return [...missing.map((name) => ({ name, state: 'missing' })), { name: 'routes/index.other', state: 'connected' }];
@@ -203,6 +208,17 @@ describe('with happy-dom', () => {
     const { deps, asked } = runners();
     await renderTool(project, checks(), queue, input({ component: 'acme-card' }), deps);
     expect(asked.piece[0]).toEqual({ root, target: { component: at('src/components/acme-card/acme-card.fud') } });
+  });
+
+  it('without a case, the required props not given are said: FUD1429, naming the fixture when there is one (finding 121)', async () => {
+    const two = checks([], [root], ['label', 'price']);
+    const button = await renderTool(project, two, queue, input({ component: 'acme-button' }), runners().deps);
+    expect(button.diagnostics).toMatchObject([
+      { code: 'FUD1429', message: '<acme-button> was painted without its required props label, price: paint a case of its fixture ("fixture": "base") or give them in "props"' },
+    ]);
+    // Given in props, or painted from a case: nothing to say.
+    expect((await renderTool(project, two, queue, input({ component: 'acme-button', props: { label: 'x', price: 1 } }), runners().deps)).diagnostics).toEqual([]);
+    expect((await renderTool(project, two, queue, input({ component: 'acme-button', fixture: 'base' }), runners().deps)).diagnostics).toEqual([]);
   });
 
   it('as html: the markup under its own name, and no outline', async () => {
@@ -415,7 +431,7 @@ describe('with the browser', () => {
     expect(answer.diagnostics?.[0]).toMatchObject({ code: 'FUD1207', message: expect.stringContaining('pnpm add -D @fudic/workbench') });
   });
 
-  it('a component: its file, case, props and select go to the bench; the outline comes back, and no view', async () => {
+  it('a component: its file, case, props and select go to the bench; the outline comes back, and with no shot its markup in the view', async () => {
     const { deps, asked } = runners();
     const answer = await renderTool(
       project,
@@ -427,12 +443,17 @@ describe('with the browser', () => {
     expect(asked.browser).toEqual([{ component: at('src/components/acme-button/acme-button.fud'), case: 'disabled', props: { label: 'x' }, select: 'button' }]);
     expect(answer).toEqual({
       body: { component: 'acme-button', fixture: 'disabled', engine: 'browser', as: 'outline', outline: '- button "Save"', calls: [] },
+      diagnostics: [],
       next: null,
+      // Nothing to photograph (no size): the view shows the markup rather than nothing (finding 121).
+      meta: { [VIEW_META_KEY]: { kind: 'render', html: '<button>Save</button>' } },
     });
 
+    // No case and a required prop not given: said (finding 121), with or without a fixture.
     const bare = runners();
-    await renderTool(project, checks(), queue, input({ component: 'acme-card', engine: 'browser' }), bare.deps);
+    const unpainted = await renderTool(project, checks([], [root], ['label']), queue, input({ component: 'acme-card', engine: 'browser' }), bare.deps);
     expect(bare.asked.browser).toEqual([{ component: at('src/components/acme-card/acme-card.fud') }]);
+    expect(unpainted.diagnostics).toMatchObject([{ code: 'FUD1429', severity: 'warning', message: '<acme-card> was painted without its required prop label: give it in "props"' }]);
   });
 
   it('what the browser drew: its HTML when asked, and its shot kept on disk, the last one per component', async () => {

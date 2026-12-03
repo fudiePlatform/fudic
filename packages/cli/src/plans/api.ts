@@ -45,7 +45,12 @@ export function planApi(written: string, opts: TargetedOptions, io: ReadIo = nod
   const refuse = (error: CliError): Promise<Plan> => Promise.resolve({ ...EMPTY_PLAN, errors: [error] });
 
   // `<piece>` is relative to the project, which is what makes `--project` work from the root.
-  const unit = fudOf(toPosix(absolute(opts.cwd, joinPosix(target.dir, written))), io);
+  const inProject = (path: string): string => fudOf(toPosix(absolute(opts.cwd, joinPosix(target.dir, path))), io);
+  // Not a path of the project: the URL of a route (`/`, `/about`, `index`) or the tag of a component
+  // (finding 121), as a person names them.
+  const url = written.replace(/^\/+|\/+$/gu, '');
+  const named = [`${ROUTES_DIR}/${url === '' ? 'index' : url}.fud`, `${ROUTES_DIR}/${url}/index.fud`, `${COMPONENTS_DIR}/${url}/${url}.fud`].map(inProject);
+  const unit = [inProject(written), ...named].find((path) => io.exists(path)) ?? inProject(written);
   if (!io.exists(unit)) {
     const create = creatorOf(relativeTo(target.path, unit));
     return refuse(FUD1240({ file: written, ...(create === undefined ? {} : { create }) }));

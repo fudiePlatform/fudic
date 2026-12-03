@@ -14,7 +14,7 @@ export const FUD1240 = (p: FUD1240Params): FileDiagnostic =>
     'FUD1240',
     'error',
     p.create === undefined
-      ? `${p.file} is not a route or a component: only they have a server`
+      ? `${p.file} is not a route or a component: only they have a server. Name one by its file or folder (src/routes/index.fud, src/components/app-card), its URL (/, /about) or its tag (app-card)`
       : `${p.file} does not exist: create it first with ${p.create}, then give it its server`,
     p,
   );

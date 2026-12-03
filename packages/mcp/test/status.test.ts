@@ -183,7 +183,13 @@ describe('a project made and grown through the tools (criteria 21 and 22)', { ti
     writeFileSync(join(root, 'src/components/broken.fud'), '<p>\n');
     try {
       const { body, next } = await call(client, 'fudic_status');
-      expect((body['summary'] as { errors: number }).errors).toBeGreaterThan(0);
+      const { errors } = body['summary'] as { errors: number };
+      expect(errors).toBeGreaterThan(0);
+      // Counted and listed, with the file they are in (finding 121).
+      const listed = body['diagnostics'] as { severity: string; at?: string }[];
+      expect(listed).toHaveLength(Math.min(errors, 5));
+      expect(listed.every((d) => d.severity === 'error')).toBe(true);
+      expect(listed[0]!.at).toMatch(/^src\/components\/broken\.fud:/u);
       expect(next).toMatch(/^(Fix FUD\d{4} at src\/components\/broken\.fud|Run fudic_fix)/u);
     } finally {
       rmSync(join(root, 'src/components/broken.fud'));

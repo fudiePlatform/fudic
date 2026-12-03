@@ -190,6 +190,9 @@ const TOKENS =
   'Before the first component, agree the design tokens with the user: show them what fudic_symbols { kind: "tokens" } ' +
   'lists (colours, spacing, type) and ask whether they fit, or what to change.';
 
+/** The most errors a status lists; its summary counts them all, and `fudic_check` lists the rest. */
+const STATUS_ERRORS = 5;
+
 /** The other pieces still open, for a model that is working on one of them and not on the first. */
 export function alsoOpen(units: readonly Unit[], step: Unit): string {
   const others = units.filter((u) => u !== step && isOpen(u));
@@ -219,7 +222,9 @@ export async function statusOf(project: Project, checks: Checks, session: Sessio
 
   // 2. Never a step forward with errors.
   const fix = nextOf(problems, root);
-  if (fix !== null) return { body, next: fix };
+  // The errors it counts are listed too, wherever they are: a count with no list sends the model
+  // looking in the file it was working on (finding 121).
+  if (fix !== null) return { body, diagnostics: problems.filter((p) => p.severity === 'error').slice(0, STATUS_ERRORS), next: fix };
   // 3. What the user approved changed: they approve it again before anything is built on it.
   const first = expired[0];
   if (first !== undefined) {

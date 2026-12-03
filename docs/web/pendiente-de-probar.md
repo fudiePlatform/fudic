@@ -123,3 +123,4 @@ los paquetes del repo). Lo que solo un modelo real puede decir:
 - **JSDoc (118).** Al documentar, ¿vuelve a ejecutar tests y criterios en vez de reescribirlos?
 - **Secciones (119).** Tras leer un tema entero, ¿pide luego `tema#sección` en vez del tema otra vez?
 - **Razor (119).** Si escribe `@onclick`, `@bind-Value` o `var x in`, ¿lo arregla con lo que dicen `FUD0100`, `FUD0101` y `FUD0544`?
+- **Túnel (121).** `pnpm exec fudic-mcp --http --tunnel` y la URL pública como conector de claude.ai, sin reiniciar el servidor: ¿conecta, o vuelve el `502 CLIENT_HTTP_NOT_IMPLEMENTED`?
