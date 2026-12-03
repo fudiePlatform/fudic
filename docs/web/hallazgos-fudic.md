@@ -2172,8 +2172,18 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
     completa de memoria donde Fudic se aparta: `var x in`, `@onclick=`, `@bind-`, `[Parameter]`,
     `@Html.Raw`, `@layout`, `@inject`, condiciones truthy. La tabla completa está en las notas de
     las pruebas (`guias.md`, G-08).
-- **Qué debería hacer.** Pedir una sección (`topic: "components#events"`) con el índice de cada
-  guía en `overview`, y quitar lo repetido; los ejemplos, coherentes entre guías y válidos al
+- **Qué debería hacer.** Pedir una sección (acordado el 2026-12-03):
+  - `topic: "components#events"` devuelve solo esa sección; el nombre sale del título del `##`, en
+    minúsculas y con guiones.
+  - `topic: "components"` sigue devolviendo la guía entera, y cada respuesta añade `sections`: el
+    nombre y una línea de cada una. Las instrucciones y `overview` dicen que se pida la sección.
+  - Una sección que no existe es un diagnóstico con las que hay, como `FUD1403` con un tema.
+  - Cada sección se entiende sola (nada de «el ejemplo de arriba»), y se quita lo repetido entre
+    guías. `workflow`, con cuatro secciones largas, se corta también por sus `###`.
+  - Una sección nombra sus relacionadas, como `related` con los temas, para que el modelo no
+    escriba de memoria lo que no ha leído.
+
+  Y además: los ejemplos, coherentes entre guías y válidos al
   copiarlos; `fudic_write` nombrada solo donde existe; un ejemplo de botón de enviar; y la tabla de
   Razor/Blazor en `components` y `pages`, con diagnósticos propios para `@onclick=`, `@bind-` y
   `var x in`.
