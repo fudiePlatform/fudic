@@ -77,12 +77,20 @@ function commandFor(kind: CheckKind, cwd: string, path: string, label: string, s
   return { command: 'pnpm', args: ['--silent', 'run', kind], dir: relativeTo(cwd, path) || '.', label, script };
 }
 
+/** Whether `path` is `dir` or under it; both absolute, POSIX. */
+function within(path: string, dir: string): boolean {
+  return path === dir || path.startsWith(`${dir}/`);
+}
+
 export function planCheck(kind: CheckKind, opts: TargetedOptions, io: ReadIo = nodeReadIo()): Promise<CheckPlan> {
   const root = workspaceRoot(opts.cwd, io);
-  // At the root itself: every project with the script. A root whose own script is this
-  // command is not one of them; a project that lives at the root with a script of its own is.
-  if (opts.project === undefined && root !== null && root === toPosix(absolute(opts.cwd, '.'))) {
-    const commands = findProjects(root, io).flatMap((project) => {
+  const here = toPosix(absolute(opts.cwd, '.'));
+  const projects = opts.project === undefined && root !== null ? findProjects(root, io) : [];
+  // Outside every project — the root, or a workspace nested in another one (CLI-2): every project
+  // under it with the script. A root whose own script is this command is not one of them; a
+  // project that lives at the root with a script of its own is.
+  if (root !== null && opts.project === undefined && (here === root || !projects.some((project) => within(here, project.path)))) {
+    const commands = projects.filter((project) => within(project.path, here)).flatMap((project) => {
       const script = scriptOf(project.path, kind, io);
       return script === undefined || runsItself(kind, script) ? [] : [commandFor(kind, opts.cwd, project.path, project.name, script)];
     });

@@ -8,6 +8,7 @@ import { parseArgs } from '../../src/args.js';
 import { commandHelp } from '../../src/help/commands.js';
 import { planCheck } from '../../src/plans/check.js';
 import { setupReport } from '../../src/plans/new.js';
+import { withPackages } from '../../src/plans/workspace.js';
 import { FUDIC_VERSION, TYPESCRIPT_VERSION } from '../../src/project.js';
 import { run } from '../../src/run.js';
 import { viteSettings } from '../../src/templates.js';
@@ -60,9 +61,9 @@ Created workspace shop
 
 Next
   cd shop
-  pnpm dev           http://localhost:5173/
-  pnpm test          unit tests of every project
-  pnpm spec          .fudspec criteria of every project
+  fudic dev          http://localhost:5173/
+  fudic test         unit tests of every project
+  fudic spec         .fudspec criteria of every project
 `);
     expect(commands).toEqual([
       'pnpm install @ /w/shop',
@@ -78,7 +79,7 @@ Next
     expect(pkg['scripts']).toEqual({
       dev: 'fudic dev',
       preview: 'fudic preview',
-      build: 'pnpm -r build',
+      build: 'fudic build',
       test: 'fudic test',
       spec: 'fudic spec',
     });
@@ -90,7 +91,7 @@ Next
     const readme = fs.at('shop/README.md');
     expect(readme).toContain('- `apps/`: what you serve.');
     expect(readme).toContain('- `libs/`: components your apps use.');
-    for (const script of ['dev', 'preview', 'build', 'test', 'spec']) expect(readme).toContain(`pnpm ${script} `);
+    for (const script of ['dev', 'preview', 'build', 'test', 'spec']) expect(readme).toContain(`fudic ${script} `);
     expect(readme).toContain('fudic add ui --project <app>');
     expect(readme).toContain('The style guide is `@fudic/guide`');
     // The brand is a library (SDD-89 §3.2): no placeholder is needed to keep libs/ in git.
@@ -135,25 +136,25 @@ Created app solo
 
 Next
   cd solo
-  pnpm dev           http://localhost:5173/
-  pnpm test          unit tests
-  pnpm spec          .fudspec criteria, in a browser
+  fudic dev          http://localhost:5173/
+  fudic test         unit tests
+  fudic spec         .fudspec criteria, in a browser
 `);
     expect(commands.at(-1)).toBe('git commit -m chore: create app solo @ /w/solo');
   });
 
-  it('keeps the columns with another package manager, and leaves out what did not run', async () => {
+  it("says the CLI's commands with any package manager, and leaves out what did not run (CLI-4)", async () => {
     const fs = new MemoryFs({}, ROOT);
     const { out } = await cli(fs, 'new', 'solo', '--pm', 'yarn', '--no-git', '--cwd', ROOT);
     expect(out).toContain('  Installed dependencies (yarn)\n');
     expect(out).not.toContain('Committed');
-    expect(out).toContain('  yarn dev           http://localhost:5173/\n');
-    expect(out).toContain('  yarn test          unit tests\n');
+    expect(out).toContain('  fudic dev          http://localhost:5173/\n');
+    expect(out).not.toContain('yarn dev');
   });
 
   it('has nothing to say of the setup when nothing ran', () => {
     const opts = { install: false, git: false, pm: 'pnpm' } as NewOptions;
-    expect(setupReport(opts, 'x')).toEqual([]);
+    expect(setupReport(opts, 'x', { repo: null, workspace: null })).toEqual([]);
   });
 
   it('runs the install and the commit quietly', async () => {
@@ -163,6 +164,59 @@ Next
     const { planNew } = await import('../../src/plans/new.js');
     const plan = await planNew('solo', parsed.opts, fs);
     expect(plan.commands.every((command) => command.quiet === true)).toBe(true);
+  });
+});
+
+describe('fudic new inside a repository and inside a workspace (CLI-1, CLI-2)', () => {
+  const OUTER = {
+    '.git/HEAD': 'ref: refs/heads/main\n',
+    'package.json': '{"name":"outer","private":true}',
+    'pnpm-workspace.yaml': "packages:\n  - 'packages/*'\n\n# kept\nallowBuilds:\n  esbuild: true\n",
+  };
+
+  it('inside a git repository: no git init and no commit, and it says so', async () => {
+    const fs = new MemoryFs({ '.git/HEAD': 'ref: refs/heads/main\n' }, ROOT);
+    const { out, commands } = await cli(fs, 'new', 'solo', '--cwd', `${ROOT}/sub`);
+    expect(commands).toEqual(['pnpm install @ /w/sub/solo']);
+    expect(out).toContain('  Inside the git repository at ..: no git init, nothing committed\n');
+    expect(out).not.toContain('Committed');
+  });
+
+  it('--workspace inside a pnpm workspace joins it: its folders in that list, no list of its own', async () => {
+    const fs = new MemoryFs(OUTER, ROOT);
+    const { code, out, commands } = await cli(fs, 'new', 'shop', '--workspace', '--app', 'web', '--cwd', `${ROOT}/sub`);
+    expect(code).toBe(0);
+    expect(fs.paths()).not.toContain('sub/shop/pnpm-workspace.yaml');
+    expect(fs.at('pnpm-workspace.yaml')).toBe(
+      "packages:\n  - 'packages/*'\n  - 'sub/shop'\n  - 'sub/shop/apps/*'\n  - 'sub/shop/libs/*'\n\n# kept\nallowBuilds:\n  esbuild: true\n",
+    );
+    // One install, the outer workspace's; no repository of its own.
+    expect(commands).toEqual(['pnpm install @ /w']);
+    expect(out).toContain('  Joined the workspace at ..: sub/shop, sub/shop/apps/* and sub/shop/libs/* are in its pnpm-workspace.yaml\n');
+  });
+
+  it('from the root of the joined workspace, fudic test runs its own projects only', async () => {
+    const fs = new MemoryFs(OUTER, ROOT);
+    await cli(fs, 'new', 'shop', '--workspace', '--app', 'web', '--cwd', ROOT);
+    fs.write(`${ROOT}/packages/other/fudic.json`, '{"id":"other"}');
+    fs.write(`${ROOT}/packages/other/package.json`, '{"name":"other","scripts":{"test":"vitest run"}}');
+    const plan = await planCheck('test', { cwd: SHOP, force: false }, fs);
+    expect(plan.commands.map((command) => command.label)).toEqual(['web']);
+  });
+
+  it('adds to a list in any of its forms, and leaves the rest as it was', () => {
+    expect(withPackages("packages: ['a/*']\n", ['b'])).toBe("packages: ['a/*', 'b']\n");
+    expect(withPackages('packages: []\n', ['b'])).toBe("packages: ['b']\n");
+    expect(withPackages('allowBuilds:\n  x: true\n', ['b'])).toBe("packages:\n  - 'b'\n\nallowBuilds:\n  x: true\n");
+    expect(withPackages("packages:\r\n    - 'a/*'\r\n", ['b'])).toBe("packages:\r\n    - 'a/*'\r\n    - 'b'\r\n");
+    expect(withPackages("packages:\n", ['b'])).toBe("packages:\n  - 'b'\n");
+    expect(withPackages('x', [])).toBe('x');
+  });
+
+  it('does not list a folder twice', async () => {
+    const fs = new MemoryFs({ ...OUTER, 'pnpm-workspace.yaml': "packages:\n  - 'shop'\n" }, ROOT);
+    await cli(fs, 'new', 'shop', '--workspace', '--no-install', '--cwd', ROOT);
+    expect(fs.at('pnpm-workspace.yaml')).toBe("packages:\n  - 'shop'\n  - 'shop/apps/*'\n  - 'shop/libs/*'\n");
   });
 });
 

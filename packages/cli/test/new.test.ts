@@ -10,7 +10,7 @@ import { parseFud } from '../src/parse.js';
 import { commandFailed } from '../src/diagnostics.js';
 import { TYPESCRIPT_VERSION } from '../src/project.js';
 import { GLOBALS_DTS } from '@fudic/language-core';
-import { HEADERS_FILES, HEADERS_TEMPLATES } from '@fudic/config';
+import { HEADERS_FILES, HEADERS_TEMPLATES, PAGE_HEADERS_WITHOUT_SW } from '@fudic/config';
 import { MemoryFs, RecordingRunner, contentsOf } from './helpers.js';
 import type { NewOptions } from '../src/types.js';
 
@@ -202,6 +202,15 @@ describe('fudic new', () => {
     }
   });
 
+  it('without a Service Worker, page.headers does not name one (CLI-3)', async () => {
+    const fs = new MemoryFs({}, CWD);
+    const plan = await planNew('demo', options({ sw: false }), fs);
+    const page = contentsOf(plan.changes.find((change) => change.path === `demo/${HEADERS_FILES.page}`));
+    expect(page).toBe(PAGE_HEADERS_WITHOUT_SW);
+    expect(page).not.toContain('Service Worker');
+    expect(page.split('\n').slice(1)).toEqual(HEADERS_TEMPLATES.page.split('\n').slice(1));
+  });
+
   it('puts install and git in the plan, and --dry-run runs neither (§6.14)', async () => {
     const fs = new MemoryFs({}, CWD);
     const runner = new RecordingRunner();
@@ -359,7 +368,7 @@ describe('the welcome page', () => {
     expect(index).toContain("<li><code>fudic.json</code>The app's id</li>");
     expect(index).toContain('<li><code>sw.json, sw.headers</code>What the Service Worker caches, and its headers</li>');
     expect(index).toContain('<li><code>AGENTS.md, .mcp.json</code>For your coding agent</li>');
-    expect(index).toContain('<pre><code><span>pnpm</span> <span>run</span> <span>test</span></code></pre>');
+    expect(index).toContain('<pre><code><span>fudic</span> <span>test</span></code></pre>');
     expect(fileOf(plan, 'demo/src/components/demo-counter/demo-counter.test.ts')).toContain("from './demo-counter.fud'");
   });
 

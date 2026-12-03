@@ -59,8 +59,8 @@ Next
   cd shop
   fudic g lib ui                         a component library
   fudic g app web                        the first app, served at /
-  pnpm test          unit tests of every project
-  pnpm spec          .fudspec criteria of every project
+  fudic test         unit tests of every project
+  fudic spec         .fudspec criteria of every project
 `);
     expect(files(fs, 'shop/apps/')).toEqual(['shop/apps/.gitkeep']);
     // libs/ starts with the brand (SDD-89 §3.2), so it needs no placeholder.
@@ -90,7 +90,7 @@ Next
     const { out } = await cli(fs, 'new', 'shop', '--workspace', '--app', 'web', '--uses', 'ui', '--lib', 'guia', '--cwd', ROOT);
     expect(out).toContain('    libs/ui/           library ui, used by web\n');
     expect(out).toContain('    libs/guia/         library guia\n');
-    expect(out).toContain('  pnpm dev           http://localhost:5173/\n');
+    expect(out).toContain('  fudic dev          http://localhost:5173/\n');
     expect(fs.paths()).not.toContain('shop/apps/.gitkeep');
   });
 

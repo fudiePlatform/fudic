@@ -48,7 +48,7 @@ export { projectConfigSchema } from './schema.js';
 export type { HeaderEntry, HeadersKind, Piece } from './headers/segments.js';
 export { segmentsOf, nameSpanOf } from './headers/segments.js';
 export { HEADERS_FILES, parseHeaders, type AssetRule, type ParsedHeaders } from './headers/parse.js';
-export { HEADERS_TEMPLATES } from './headers/templates.js';
+export { HEADERS_TEMPLATES, PAGE_HEADERS_WITHOUT_SW } from './headers/templates.js';
 export {
   readHeaders,
   type HeadersConfig,

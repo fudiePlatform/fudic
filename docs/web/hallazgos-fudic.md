@@ -2107,3 +2107,15 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `i18n-fudapi-build.test.ts` (`/es answered 404`) e `i18n-serve.test.ts` («the data stream ended
   before its first frame»). Solos, pasan los tres. Fallan igual antes del 114 y del 115.
 - **Qué debería hacer.** Pasar también dentro de la suite.
+
+## 117. Dos tutoriales citan la salida de antes de `fudic new` y `fudic g app`
+
+- **Qué pasó.** Al arreglar los CLI-3 y CLI-4 (2026-12-03), la salida que copian dos tutoriales ya
+  no es la que imprime la CLI:
+  - `web/apps/tutorials/src/routes/security-headers.fud:62` y `tutorials/security-headers/page.headers`:
+    la primera línea de `page.headers` dice «what the Service Worker paints»; una app sin Service
+    Worker la escribe ahora «The headers of every page, as the server sends them.».
+  - `web/apps/tutorials/src/routes/workspace.fud:167` y `:189`: `pnpm dev`, donde `fudic g app` y
+    `fudic new --workspace` dicen ahora `fudic dev`.
+- **Qué debería hacer.** Rehacer esos pasos con la CLI de ahora cuando se retomen los tutoriales
+  (están en pausa).

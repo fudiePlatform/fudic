@@ -224,25 +224,26 @@ test('renders the page inside it', async () => {
 });
 
 describe('the READMEs describe what is generated (§4.9)', () => {
-  it('a standalone app runs its scripts with its package manager', async () => {
-    expect(fs.at('solo/README.md')).toContain('pnpm run test       # unit tests, src/**/*.test.ts');
+  it("a standalone app says the CLI's commands, whatever its package manager (CLI-4)", async () => {
+    expect(fs.at('solo/README.md')).toContain('fudic test       # unit tests, src/**/*.test.ts');
     const npm = new MemoryFs({}, ROOT);
     await cli(npm, 'new', 'solo', '--pm', 'npm', '--cwd', ROOT);
-    expect(npm.at('solo/README.md')).toContain('npm run spec       # .fudspec criteria, in a browser');
+    expect(npm.at('solo/README.md')).toContain('fudic spec       # .fudspec criteria, in a browser');
+    expect(npm.at('solo/README.md')).not.toContain('npm run');
   });
 
-  it('an app of a workspace runs them from the root, filtered', () => {
+  it('an app of a workspace names itself with --project, so they run from the root too', () => {
     const readme = fs.at('shop/apps/admin/README.md');
-    expect(readme).toContain('pnpm --filter admin test');
-    expect(readme).not.toContain('pnpm run');
+    expect(readme).toContain('fudic test --project admin');
+    expect(readme).not.toContain('pnpm');
     expect(readme).toContain('- `fudic.json`: its id, and the tag prefix of its components (`admin-`).');
     expect(readme).toContain('# <admin-card>, linked from the home page');
   });
 
   it('a library says its prefix, its commands and how an app uses it', () => {
     const readme = fs.at(`${LIB}/README.md`);
-    expect(readme).toContain('pnpm --filter ui test');
-    expect(readme).toContain('pnpm --filter ui spec');
+    expect(readme).toContain('fudic test --project ui');
+    expect(readme).toContain('fudic spec --project ui');
     expect(readme).toContain('turns `card` into `<ui-card>`');
     expect(readme).toContain('<link rel="component" href="@shop/ui/ui-card.fud">');
   });

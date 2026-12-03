@@ -21,7 +21,7 @@ aparece.
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
 | @fudic/vite | 24 | 23 |  | 1 |
-| @fudic/config | 5 | 5 |  | 0 |
+| @fudic/config | 6 | 6 |  | 0 |
 | @fudic/server | 4 | 3 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 42 | 36 |  | 6 |
+| @fudic/cli | 42 | 40 |  | 2 |
 | @fudic/mcp | 6 | 2 |  | 4 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
-| Documentación | 12 | 7 |  | 5 |
-| **Total** | **165** | **144** |  | **21** |
+| Documentación | 13 | 7 |  | 6 |
+| **Total** | **167** | **149** |  | **18** |
 
 ## Cómo se arreglan
 
@@ -165,7 +165,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 115 | Diez tests de `plugin.test.ts` fallan desde `c:\` |
 | 116 | Tres ficheros de i18n fallan en la suite completa y pasan solos |
 
-### @fudic/config (5)
+### @fudic/config (6)
 
 | Nº | Hallazgo |
 |---|---|
@@ -174,6 +174,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-9 | `assets.headers` de `fudic new` deja sin caché lo que emite Fudic (se arregla con el 5) |
 | ✅ 96 | `Permissions-Policy` solo se comprueba por su sintaxis (y `vite`: `fudic dev` deja de mandar el valor tras el `FUD1543`) |
 | ✅ 100 | Un `baseline` mal escrito trae un `FUD0726` falso; `"2024"` entre comillas (→ `vite`: el `FUD1524` de antes de fallar) |
+| ✅ CLI-3 | La plantilla de `page.headers` sin Service Worker (→ `cli`) |
 
 ### @fudic/server (4)
 
@@ -271,10 +272,10 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 30 | `fudic spec` y `fudic test` no escriben en el `.fudlog` (→ `history`) |
 | ✅ 90 | `fudic translate` no avisa de un `t()` con una variable, y borra su traducción |
 | ✅ 95 | La plantilla de `page.headers` y `assets.headers` sin `X-Content-Type-Options: nosniff` (la pila de `FUD1543` en el build pasa al CLI-11) |
-| CLI-1 | `fudic new` dentro de un repo git hace su propio `git init` |
-| CLI-2 | `fudic new --workspace` dentro de un workspace pnpm crea uno anidado |
-| CLI-3 | Sin Service Worker, el README y `page.headers` siguen hablando de él (→ `config`: `headers/templates.ts`) |
-| CLI-4 | Recomienda `pnpm dev` y no sus comandos; con `--pm npm`, `npm dev` (los generadores, resuelto; queda `fudic new`) |
+| ✅ CLI-1 | `fudic new` dentro de un repo git hace su propio `git init` |
+| ✅ CLI-2 | `fudic new --workspace` dentro de un workspace pnpm crea uno anidado |
+| ✅ CLI-3 | Sin Service Worker, el README y `page.headers` siguen hablando de él (→ `config`: `headers/templates.ts`) |
+| ✅ CLI-4 | Recomienda `pnpm dev` y no sus comandos; con `--pm npm`, `npm dev` |
 | ✅ CLI-5 | `--project` escoge un proyecto de otro workspace; valida proyectos que el comando no toca |
 | ✅ CLI-6 | `g page --layout @web/ui/…` revienta con `ENOENT`; la ruta relativa escribe un `href` frágil; títulos como «Getting-started» |
 | ✅ CLI-7 | No hay generador para la hoja de un layout |
@@ -359,6 +360,7 @@ Son textos que no cambian lo que hace el código:
 | ✅ 30 | El README de `@fudic/history`, si se decide decir quién apunta las ejecuciones |
 | 43 | El `.md` de FUD1063 |
 | ✅ 6 | Los mensajes de FUD0915 y FUD0132, que proponen `style:` mientras no se emita |
+| 117 | Los tutoriales `security-headers` y `workspace` citan la salida de antes de `fudic new` y `fudic g app` |
 | 93 | El mensaje de FUD1548 y el comentario de `sw.headers` que escribe `fudic new`: el service worker se instala, pero no pinta |
 | ✅ 94 | Una línea en `FUD0907.md` sobre los globales del navegador |
 

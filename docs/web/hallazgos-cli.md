@@ -13,6 +13,9 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Cómo se resolvió.** Se borró `web/` y se regeneró con `--no-git`.
 - **Qué debería hacer.** Detectar que ya está dentro de un repo (`git rev-parse`) y no inicializar
   otro, como `create-vite` o `ng new`.
+- **Resuelto el 2026-12-03.** `fudic new` (también con `--workspace`) busca un `.git` en la carpeta o
+  por encima: si lo hay, no hace `git init` ni commit, y lo dice («Inside the git repository at …:
+  no git init, nothing committed»).
 
 ## 2. `fudic new --workspace` dentro de un workspace pnpm crea uno anidado
 
@@ -28,6 +31,12 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
     de la raíz.
 - **Qué debería hacer.** Detectar el workspace de fuera y sumarse a él: registrar sus carpetas en
   el `pnpm-workspace.yaml` existente y no escribir uno propio.
+- **Resuelto el 2026-12-03.** Dentro de un workspace pnpm, `fudic new --workspace` no escribe su
+  `pnpm-workspace.yaml`: añade al de fuera la carpeta, `apps/*` y `libs/*` (sin tocar el resto del
+  fichero), instala desde la raíz de fuera y lo dice. Su `build` es `fudic build`, y `fudic test`,
+  `fudic spec` y `fudic build` lanzados fuera de todo proyecto ejecutan solo los proyectos de esa
+  carpeta, no los del workspace entero. Las dependencias `@fudic/*` siguen con su versión: el
+  `workspace:*` solo tiene sentido dentro del repo de Fudic.
 
 ## 3. Quitar el Service Worker deja restos
 
@@ -43,6 +52,9 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   del README y de `page.headers`.
 - **Qué debería hacer.** Que las plantillas dependan de si hay Service Worker. El README de la app
   debería decir que se borren los dos ficheros, no solo `sw.json`.
+- **Resuelto el 2026-12-03.** El README ya dependía del Service Worker desde el CLI-38. Ahora
+  `page.headers` también: sin Service Worker, su primera línea es «The headers of every page, as
+  the server sends them.» (`PAGE_HEADERS_WITHOUT_SW` en `@fudic/config`).
 
 ## 4. La CLI recomienda `pnpm dev` y no sus propios comandos
 
@@ -59,6 +71,10 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué debería hacer.** Recomendar sus propios comandos (`fudic dev`…), que funcionan igual con
   cualquier gestor de paquetes. Si sigue recomendando scripts, con `npm run` para npm.
 - **Resuelto en parte el 2026-12-02.** `g component`, `g layout`, `g snippet`, `g lib` y `g app` recomiendan `fudic test`, `fudic spec` y `fudic dev`, con `--project` en un workspace. Queda lo de `fudic new` (su «Next» y el README).
+- **Resuelto el 2026-12-03.** El «Next» de `fudic new` y de `fudic new --workspace`, los README de
+  la app, del workspace y de la librería y la página de bienvenida dicen `fudic dev`, `fudic test`,
+  `fudic spec`… con cualquier gestor (en un workspace, con `--project <app>`). El `build` de la raíz
+  del workspace es `fudic build`.
 
 ## 5. `--project ui` escoge el `ui` de otro workspace
 

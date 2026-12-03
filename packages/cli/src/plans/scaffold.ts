@@ -8,7 +8,7 @@
  * a copy rather than of the thing it copies.
  */
 
-import { CONFIG_FILE, HEADERS_FILES, HEADERS_TEMPLATES, ID_PATTERN, PREFIX_PATTERN } from '@fudic/config';
+import { CONFIG_FILE, HEADERS_FILES, HEADERS_TEMPLATES, ID_PATTERN, PAGE_HEADERS_WITHOUT_SW, PREFIX_PATTERN } from '@fudic/config';
 import { FUD0443, FUD0447, FUD0725 } from '@fudic/diagnostics';
 import { API_TYPES_DIR, BROWSER_DIR, COMPONENTS_DIR, DEFAULT_LOCALE, LAYOUTS_DIR, ROUTES_DIR, SERVER_DIR } from '@fudic/conventions';
 import { GLOBALS_DTS, GLOBALS_FILE_NAME } from '@fudic/language-core';
@@ -185,7 +185,7 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
       joinPosix(site.dir, 'README.md'),
       renderTemplate('README.md.tmpl', {
         name: site.pkgName,
-        run: runCommand(site, opts.pm),
+        project: projectFlag(site),
         prefix: opts.prefix,
         frame: frameLine(frame),
         guide: guideLine(site),
@@ -222,7 +222,7 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
     // The headers of its pages and of its static files (SDD-84 §3.5): the text a missing file
     // reads as, so what the app serves is in front of its author. The assets block is Vite's
     // `assetsDir`, which the scaffolded config leaves at its default.
-    [joinPosix(site.dir, HEADERS_FILES.page), HEADERS_TEMPLATES.page],
+    [joinPosix(site.dir, HEADERS_FILES.page), opts.sw ? HEADERS_TEMPLATES.page : PAGE_HEADERS_WITHOUT_SW],
     [joinPosix(site.dir, HEADERS_FILES.assets), HEADERS_TEMPLATES.assets],
     ...(frame.own === null
       ? []
@@ -317,8 +317,8 @@ function welcomeFiles(site: ProjectSite, opts: NewOptions, frame: Frame): readon
         routesDir: `${ROUTES_DIR}/`,
         name,
         tag,
-        test: spans(`${runCommand(site, opts.pm)} test`),
-        spec: `${runCommand(site, opts.pm)} spec`,
+        test: spans(`fudic test${projectFlag(site)}`),
+        spec: `fudic spec${projectFlag(site)}`,
         files: files.map(([file, what]) => `        <li><code>${file}</code>${what}</li>`).join('\n'),
       }),
     ],
@@ -383,12 +383,12 @@ export function testingFiles(dir: string): readonly ScaffoldFile[] {
 }
 
 /**
- * How the README says to run a script of the app: on its own, with its package manager; in a
- * workspace, from the root with a filter, because the install belongs to the workspace.
+ * What the README adds to a `fudic` command to run it on this app (CLI-4): nothing on its own; in
+ * a workspace, `--project`, so the command works from the root too. The CLI's own commands, not
+ * the package manager's scripts: they are the same with every one, and npm has no `npm dev`.
  */
-function runCommand(site: ProjectSite, pm: string): string {
-  if (site.up === null) return `${pm} run`;
-  return `pnpm --filter ${site.dir.slice(site.dir.lastIndexOf('/') + 1)}`;
+function projectFlag(site: ProjectSite): string {
+  return site.up === null ? '' : ` --project ${site.dir.slice(site.dir.lastIndexOf('/') + 1)}`;
 }
 
 export interface ScaffoldChanges {

@@ -6,8 +6,11 @@
 
 import type { HeadersKind } from './segments.js';
 
+/** The first line of `page.headers`: with a Service Worker, it paints pages with them too. */
+const PAGE_TITLE = '# The headers of every page: what the server sends and what the Service Worker paints.';
+
 export const HEADERS_TEMPLATES: Readonly<Record<HeadersKind, string>> = {
-  page: `# The headers of every page: what the server sends and what the Service Worker paints.
+  page: `${PAGE_TITLE}
 # The 103 Early Hints carry only the Content-Security-Policy and the Referrer-Policy.
 # {nonce} is the nonce of each response: fudic writes it on its own scripts and styles.
 
@@ -50,3 +53,9 @@ Content-Security-Policy:
   Cache-Control: public, max-age=31536000, immutable
 `,
 };
+
+/**
+ * `page.headers` as `fudic new` writes it for an app with no Service Worker (CLI-3): the same
+ * headers, and a first line that does not name a worker the app does not have.
+ */
+export const PAGE_HEADERS_WITHOUT_SW = HEADERS_TEMPLATES.page.replace(PAGE_TITLE, '# The headers of every page, as the server sends them.');

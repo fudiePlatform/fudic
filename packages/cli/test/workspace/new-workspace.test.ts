@@ -100,7 +100,7 @@ describe('fudic new --workspace', () => {
     expect(root['private']).toBe(true);
     expect(root['dependencies']).toBeUndefined();
     // The build of the workspace is the build of its packages; criterion 13 runs this.
-    expect(root['scripts']).toMatchObject({ build: 'pnpm -r build' });
+    expect(root['scripts']).toMatchObject({ build: 'fudic build' });
   });
 
   it('writes fudic-globals.d.ts once, at the root, and points the app at it (§4.6)', async () => {

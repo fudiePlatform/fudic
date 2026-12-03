@@ -80,6 +80,19 @@ la app y el navegador.
 Comprobado: los ficheros generados pasan `tsc` y el build los mete en el servidor; falta verlos
 ejecutarse en el navegador, en una página que los use.
 
+### CLI-2. `fudic new --workspace` dentro de otro workspace instala y arranca
+
+1. Con la CLI publicada en Verdaccio (`pnpm registry`), en una carpeta con un
+   `pnpm-workspace.yaml` (`packages: ['packages/*']`) y un `package.json` mínimo, entra en una
+   subcarpeta y lanza `fudic new tienda --workspace --app web`.
+2. La salida dice «Joined the workspace at ..», el `pnpm-workspace.yaml` de fuera tiene
+   `…/tienda`, `…/tienda/apps/*` y `…/tienda/libs/*`, y `tienda/` no tiene uno propio.
+3. Desde `tienda/`, `fudic dev` sirve la app y `fudic test` solo ejecuta los proyectos de
+   `tienda/`.
+
+Comprobado con el plan y en disco sin instalar (`--no-install`); falta la instalación de verdad
+desde la raíz de fuera.
+
 ## Pendientes de antes
 
 ### 34. `Ctrl+/` comenta con el de VS Code

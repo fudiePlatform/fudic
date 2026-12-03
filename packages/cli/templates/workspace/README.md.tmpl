@@ -12,14 +12,14 @@ share, in one repo.
   pieces you extract: `fudic guide eject <piece>` copies one there to make it yours.
 
 ```sh
-pnpm dev        # every app on one port, each under its base URL
-pnpm preview    # the same, with each app's build
-pnpm build      # build every app into its own dist/
-pnpm test       # unit tests of every project
-pnpm spec       # .fudspec criteria of every project, in a browser
+fudic dev        # every app on one port, each under its base URL
+fudic preview    # the same, with each app's build
+fudic build      # build every app into its own dist/
+fudic test       # unit tests of every project
+fudic spec       # .fudspec criteria of every project, in a browser
 ```
 
-One app on its own: `pnpm --filter <app> dev`.
+One app on its own: `fudic dev --project <app>`.
 
 ## Add to it
 

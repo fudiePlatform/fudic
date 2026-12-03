@@ -11,6 +11,8 @@
 
 import { appFiles, scaffoldChanges, scaffoldRefusal } from './scaffold.js';
 import { DEV_PORT } from '../workspace/bases.js';
+import { nearestWith, WORKSPACE_FILE } from '../workspace/discover.js';
+import { relativeTo } from '../paths.js';
 import { nodeReadIo, type ReadIo } from '../io.js';
 import { EMPTY_PLAN, type NewOptions, type Plan, type PlanCommand } from '../types.js';
 
@@ -25,23 +27,45 @@ export function planNew(name: string, opts: NewOptions, io: ReadIo = nodeReadIo(
   );
 
   const message = `chore: create app ${name}`;
+  const around = surroundingsOf(opts.cwd, io);
   return Promise.resolve({
     ...EMPTY_PLAN,
     changes,
     errors,
-    commands: setupCommands(name, opts, message),
+    commands: setupCommands(name, opts, message, around),
     report: [
       '',
       `Created app ${name}`,
-      ...setupReport(opts, message),
+      ...setupReport(opts, message, around),
       '',
       'Next',
       `  cd ${name}`,
-      `  ${opts.pm} dev${' '.repeat(Math.max(1, 15 - opts.pm.length))}http://localhost:${DEV_PORT}/`,
-      `  ${opts.pm} test${' '.repeat(Math.max(1, 14 - opts.pm.length))}unit tests`,
-      `  ${opts.pm} spec${' '.repeat(Math.max(1, 14 - opts.pm.length))}.fudspec criteria, in a browser`,
+      `  fudic dev          http://localhost:${DEV_PORT}/`,
+      '  fudic test         unit tests',
+      '  fudic spec         .fudspec criteria, in a browser',
     ],
   });
+}
+
+/**
+ * Where a new project lands: the git repository and the pnpm workspace it is already inside, if
+ * any (CLI-1, CLI-2). A project created inside a repository is part of it, not a repository of
+ * its own; one created inside a workspace is installed by that workspace.
+ */
+export interface Surroundings {
+  /** The directory that holds the enclosing `.git`, relative to `cwd`; `null` outside any. */
+  readonly repo: string | null;
+  /** The root of the enclosing pnpm workspace, relative to `cwd`; `null` outside any. */
+  readonly workspace: string | null;
+}
+
+/** What surrounds `cwd`: `.git` and `pnpm-workspace.yaml` at or above it. */
+export function surroundingsOf(cwd: string, io: ReadIo): Surroundings {
+  const at = (file: string): string | null => {
+    const dir = nearestWith(cwd, file, io);
+    return dir === null ? null : relativeTo(cwd, dir) || '.';
+  };
+  return { repo: at('.git'), workspace: at(WORKSPACE_FILE) };
 }
 
 /**
@@ -50,11 +74,15 @@ export function planNew(name: string, opts: NewOptions, io: ReadIo = nodeReadIo(
  *
  * `-b main`, not a bare `git init`: without it the branch is whatever `init.defaultBranch`
  * happens to be, which is `master` when nobody configured one. The scaffold has an opinion.
+ *
+ * Inside a repository there is no `git init` and no commit (CLI-1): a second repository inside
+ * the first is one `git add` would take for an embedded one, and what to commit is the author's.
+ * `installDir` is where the install runs: the project, or the workspace that took it in (CLI-2).
  */
-export function setupCommands(dir: string, opts: NewOptions, message: string): readonly PlanCommand[] {
+export function setupCommands(dir: string, opts: NewOptions, message: string, around: Surroundings, installDir = dir): readonly PlanCommand[] {
   const commands: PlanCommand[] = [];
-  if (opts.install) commands.push({ command: opts.pm, args: ['install'], dir, quiet: true });
-  if (opts.git) {
+  if (opts.install) commands.push({ command: opts.pm, args: ['install'], dir: installDir, quiet: true });
+  if (opts.git && around.repo === null) {
     commands.push({ command: 'git', args: ['init', '-b', 'main'], dir, quiet: true });
     commands.push({ command: 'git', args: ['add', '-A'], dir, quiet: true });
     commands.push({ command: 'git', args: ['commit', '-m', message], dir, quiet: true });
@@ -63,10 +91,11 @@ export function setupCommands(dir: string, opts: NewOptions, message: string): r
 }
 
 /** What the report says of those commands, once they ran (BUG-50 §6.2). */
-export function setupReport(opts: NewOptions, message: string): readonly string[] {
+export function setupReport(opts: NewOptions, message: string, around: Surroundings): readonly string[] {
   const lines = [
     ...(opts.install ? [`  Installed dependencies (${opts.pm})`] : []),
-    ...(opts.git ? [`  Committed: "${message}"`] : []),
+    ...(opts.git && around.repo === null ? [`  Committed: "${message}"`] : []),
+    ...(opts.git && around.repo !== null ? [`  Inside the git repository at ${around.repo}: no git init, nothing committed`] : []),
   ];
   return lines.length === 0 ? [] : ['', ...lines];
 }

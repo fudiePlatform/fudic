@@ -24,11 +24,11 @@ A [fudic](https://github.com/fudiePlatform/fudic) app: pages and components writ
 files, served as HTML with Declarative Shadow DOM.
 
 \`\`\`sh
-pnpm run dev        # serve it while you work on it
-pnpm run build      # build it into dist/
-pnpm run preview    # serve the build
-pnpm run test       # unit tests, src/**/*.test.ts
-pnpm run spec       # .fudspec criteria, in a browser
+fudic dev        # serve it while you work on it
+fudic build      # build it into dist/
+fudic preview    # serve the build
+fudic test       # unit tests, src/**/*.test.ts
+fudic spec       # .fudspec criteria, in a browser
 \`\`\`
 
 ## What is here
@@ -1250,8 +1250,8 @@ test('renders the page inside it', async () => {
       </li>
       <li class="card">
         <h3>Test it</h3>
-        <p>The unit tests; <code>pnpm run spec</code> runs the .fudspec criteria.</p>
-        <pre><code><span>pnpm</span> <span>run</span> <span>test</span></code></pre>
+        <p>The unit tests; <code>fudic spec</code> runs the .fudspec criteria.</p>
+        <pre><code><span>fudic</span> <span>test</span></code></pre>
       </li>
       <li class="card">
         <h3>Ship it</h3>
