@@ -33,12 +33,12 @@ aparece.
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
 | @fudic/cli | 42 | 36 |  | 6 |
-| @fudic/mcp | 6 | 1 |  | 5 |
+| @fudic/mcp | 6 | 2 |  | 4 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 12 | 7 |  | 5 |
-| **Total** | **164** | **142** |  | **22** |
+| **Total** | **164** | **143** |  | **21** |
 
 ## Cómo se arreglan
 
@@ -317,7 +317,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 48 | El hash del aspecto no incluye las hojas de la guía ni los tokens |
 | 49 | Solo encuentra el proyecto por la carpeta en la que arranca |
 | 101 | `fudic_generate` acepta un nombre sin el prefijo; un test cambiado en la fase `view` sin aviso |
-| 112 | El ejemplo de `shadowOf` del tema «testing» espera la hoja `base` y el componente no la adopta |
+| ✅ 112 | El ejemplo de `shadowOf` del tema «testing» espera la hoja `base` y el componente no la adopta (faltaba la guía en los tests: 114) |
 | ✅ 114 | Doce tests de la suite fallaban (la guía sin instalar, la app de bienvenida, el fixture en inglés, `c:\`) |
 
 ### @fudic/language-server (3)
@@ -391,7 +391,7 @@ Estimado a partir del texto de cada hallazgo, sin haber abierto el código de ca
   - Generadores nuevos: CLI-7, CLI-11, CLI-12, CLI-20.
   - La página de bienvenida de `fudic new`: CLI-33.
   - Otros: 4, 17, 30, 47, 48, 69, 70, 72, 87, 92, 97, 101, 104, CLI-23.
-  - Hay que investigar antes de saber cuánto cuestan: 35, 52, 75, 105, 112.
+  - Hay que investigar antes de saber cuánto cuestan: 35, 52, 75, 105.
 - **Difíciles** (tocan el diseño): 6, 10, 15, 50, 53, 55, 68, 81, 84, 91, 107, 108, CLI-27.
 
 ## Por qué los tests al 100 % no los cazaron

@@ -2049,6 +2049,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   componente adopta solo `['self']`, tanto `via: 'ssr'` como `via: 'client'`.
 - **Qué debería hacer.** Averiguar cuál de los dos está mal: si un componente sin la guía ya no
   adopta `base`, corregir el ejemplo en las dos guías; si debería adoptarla, es del runtime.
+- **Resuelto el 2026-12-03.** No estaba mal ninguno de los dos: el `node_modules` de los tests del
+  MCP no tenía `@fudic/guide`, que es de donde viene `base`. Con la guía instalada (114), el
+  componente adopta `['base', 'self']` y el ejemplo pasa tal como está.
 
 ## 113. Con un error en un `.headers`, `fudic dev` no arranca y vuelca el error como objeto
 
@@ -2084,7 +2087,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `minimal`; la raíz de Vitest del MCP es la ruta real de su carpeta; y el plugin compara el id de
   cada root sin distinguir la caja de la unidad y lo devuelve escrito como el `root` del proyecto.
   No toca ninguno de los hallazgos del MCP (47, 48, 49, 101, 112): el test del 112 pasa al tener la
-  guía instalada, y su decisión sigue pendiente.
+  guía instalada, y queda resuelto con él.
 
 ## 115. Diez tests de `plugin.test.ts` de `@fudic/vite` fallan desde `c:\`
 
