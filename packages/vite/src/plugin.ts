@@ -17,6 +17,7 @@ import { type EnvironmentModuleGraph, type Logger, type Plugin, type ViteDevServ
 import { createUrlResolver, LINKER_NEEDS, wantsNonce, type ManifestHeaders } from '@fudic/transport';
 import { type FudicOptions, type ResolvedOptions, resolveOptions } from './options.js';
 import { discoverRoutes, type DiscoverResult, type RouteBuild } from './discover.js';
+import { appRoutes, withGuidePage } from './guide-page.js';
 import { buildManifest } from './manifest.js';
 import { routeHints } from './hints.js';
 import { emitRenderChunk, routeApi } from './wrapper.js';
@@ -357,8 +358,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   let catalogs: Catalogs | undefined;
   let localeIos: LocaleIos | undefined;
   /** The route table, one route per locale when there are locales (§4.5). */
-  const discover = (): ReturnType<typeof discoverRoutes> =>
-    discoverRoutes(root, options, locales, (fud) => (href) => api.page(resolvePath(dirname(fud), href)));
+  const discover = (): ReturnType<typeof discoverRoutes> => {
+    const found = discoverRoutes(root, options, locales, (fud) => (href) => api.page(resolvePath(dirname(fud), href)));
+    // The project's style guide as a page (CLI-43): the dev server's only, never a build's.
+    return isDev ? withGuidePage(found, root) : found;
+  };
   /**
    * The io a module compiled for `locale` reads `.fud` through. An untagged module is the one
    * locale's in an app with one (SDD-71), and plain in an app with two or more.
@@ -1309,7 +1313,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         const link = await runLinkPass(
           root,
           base,
-          builds,
+          appRoutes(builds),
           io,
           nested,
           projectStyles,
@@ -1342,7 +1346,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           devLinkOf()
             .then(({ files, link }) => {
               if (url === manifestUrl) {
-                const { file } = buildManifest(builds, {
+                const { file } = buildManifest(appRoutes(builds), {
                   build: DEV_BUILD,
                   base: '/',
                   headers: devHeaders(),
@@ -1368,7 +1372,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         }
         if (url === manifestUrl) {
           res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify(devManifest(builds, DEV_BUILD, '/', devHeaders())));
+          res.end(JSON.stringify(devManifest(appRoutes(builds), DEV_BUILD, '/', devHeaders())));
           return;
         }
         // The two bootstraps, and every component's client module (SDD-17 §4.7.1). The

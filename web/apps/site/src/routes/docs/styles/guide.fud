@@ -28,6 +28,7 @@
         <li><a href="#where">Siempre pierde</a></li>
         <li><a href="#tokens">Modo oscuro</a></li>
         <li><a href="#list">Las piezas de tu proyecto</a></li>
+        <li><a href="#show">Ver la guía</a></li>
         <li><a href="#eject">Hacer tuya una pieza</a></li>
         <li><a href="#who-wins">Quién gana</a></li>
         <li><a href="#editor">Desde el editor</a></li>
@@ -119,6 +120,29 @@ guide       42 pieces                                        @@fudic/guide</code
 </ui-code>
 
 <p>Además de las piezas, la lista tiene cuatro ficheros que no pinta ningún elemento concreto: <code>tokens</code>, <code>document</code> (el <code>html</code> y el <code>body</code>), <code>base</code> (el <code>box-sizing</code>, que adoptan todos los componentes) y <code>guide</code>, la hoja que importa a las demás.</p>
+
+<h2 id="show">Ver la guía</h2>
+
+<p>Antes de empezar una app se fijan sus colores, su fuente y sus formas, y es difícil recordar cómo quedan juntos sin verlos. <code>fudic dev</code> sirve una página con la guía tal como la reciben las páginas del proyecto, en <code>/_guide</code>. <code>fudic guide show</code> arranca <code>fudic dev</code> y te da su dirección:</p>
+
+<ui-code>
+<pre><code>fudic guide show</code></pre>
+</ui-code>
+
+<p>La página enseña:</p>
+
+<ul>
+  <li>El favicon a 16, 32, 64 y 180 píxeles, y los ficheros de la <a href="/docs/styles/brand">marca</a>.</li>
+  <li>Cada color en modo claro y en modo oscuro, y el fichero del que sale su valor: <code>@@fudic/guide</code>, el <code>tokens.css</code> de la marca o una pieza que copiaste.</li>
+  <li>El contraste de cada pareja que la guía promete, medido en los dos modos, y si cumple <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">WCAG 2.2 AA</a>.</li>
+  <li>La escala de texto, con cada tamaño a 360, 768 y 1200 píxeles de ancho. Los tres más grandes crecen con la pantalla, con <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp" target="_blank" rel="noopener"><code>clamp()</code></a>.</li>
+  <li>Las fuentes, los pesos, los espacios, los radios y las sombras.</li>
+  <li>Cada pieza pintada, con su origen. Las que copiaste al proyecto se ven resaltadas.</li>
+</ul>
+
+<p>La página se escribe a partir de los ficheros del proyecto, así que al guardar un cambio en la marca o en una pieza, se recarga con él. Es útil tenerla abierta en una pestaña mientras revisas una página de la app en otra.</p>
+
+<p>La página no es tuya: Fudic la vuelve a escribir cada vez, en la carpeta <code>.fudic/</code>, y no se edita. Solo la sirve <code>fudic dev</code>: el build no la publica, y no aparece en el manifiesto de rutas.</p>
 
 <h2 id="eject">Hacer tuya una pieza</h2>
 

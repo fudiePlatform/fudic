@@ -119,7 +119,7 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
       for (const error of errors) deps.streams.err(`${formatError(error)}\n`);
       return 1;
     }
-    return serveWorkspace(command.serve, apps, command.opts.port, machine);
+    return serveWorkspace(command.serve, apps, command.opts.port, machine, command.page);
   }
   // Not a plan either: it changes nothing, it says what the history says.
   if (command.kind === 'history') return showHistory(command.piece, command.opts, command.flags.json, deps);

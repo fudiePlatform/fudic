@@ -32,13 +32,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 45 | 43 |  | 2 |
+| @fudic/cli | 46 | 44 |  | 2 |
 | @fudic/mcp | 6 | 2 |  | 4 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 13 | 7 |  | 6 |
-| **Total** | **170** | **152** |  | **18** |
+| **Total** | **171** | **153** |  | **18** |
 
 ## Cómo se arreglan
 
@@ -264,7 +264,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 46 | Guardar `bench.js` no vuelve a ejecutar; `pass: false` en un `given` o un `when` no para el criterio |
 | ✅ 105 | El primer `fudic spec` de un proyecto nuevo acaba en error (Vite optimiza a mitad de la ejecución) |
 
-### @fudic/cli (42)
+### @fudic/cli (43)
 
 | Nº | Hallazgo |
 |---|---|
@@ -312,7 +312,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-40 | Tres tests fallan si la carpeta se abre como `c:\` |
 | ✅ CLI-41 | Los tokens de la marca son una caja negra dentro de `@fudic/guide` (→ `guide`) |
 | ✅ CLI-42 | La guía no tiene tamaños fluidos: ningún `clamp()` (→ `guide`) |
-| CLI-43 | No hay forma de ver la guía de un proyecto: `/_guide` en `fudic dev` y `fudic guide show` (→ `vite`) |
+| ✅ CLI-43 | No hay forma de ver la guía de un proyecto: `/_guide` en `fudic dev` y `fudic guide show` (→ `vite`) |
+| CLI-44 | `fudic guide eject` no extrae nada en una app con `pnpm-workspace.yaml` |
 
 ### @fudic/mcp (6)
 

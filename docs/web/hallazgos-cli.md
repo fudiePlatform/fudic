@@ -761,3 +761,22 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   edita, y `fudic build` no la publica. `fudic guide show` arranca el servidor y abre `/_guide`.
 - **Dónde aparece.** `@fudic/vite` (la ruta en dev), `@fudic/cli` (`fudic guide show`, la
   ayuda), y en la web las páginas de la guía de estilos y de `fudic guide`.
+- **Resuelto el 2026-12-03.** En `fudic dev`, el plugin escribe la página en `.fudic/guide/` cada
+  vez que lee las rutas y le da `/_guide`: la marca, sacada de los `<link>` del layout de la
+  ruta raíz (vale en una app, en un workspace y con un layout de una librería); los tokens como
+  los recibe la página, cada uno con su fichero; el contraste AA de cada pareja en los dos modos;
+  la escala a 360, 768 y 1200 px; y cada pieza pintada con su origen. No lleva JavaScript. El
+  build no la ve, y en dev tampoco el manifiesto ni el link pass. `fudic guide show` arranca
+  `fudic dev` con el banner en `/_guide`, con `--project` y `--port`.
+
+## 44. `fudic guide eject` no extrae nada en una app con `pnpm-workspace.yaml`
+
+- **Qué pasó.** Al preparar el ejemplo del CLI-43 (2026-12-03): una app suelta con un
+  `pnpm-workspace.yaml` que solo trae sus `overrides` (lo que pnpm 10 pide para ellos) se toma
+  por un workspace, y `fudic guide eject button` responde `FUD1594`, «no library of this
+  workspace declares "guide": { "pieces" }». Con `--project ej` extrae, y `fudic guide list`
+  sin él lee la app bien. Es el mismo error que el CLI-34 con `fudic test` y `fudic spec`.
+- **Qué debería hacer.** Un `pnpm-workspace.yaml` sin `packages` no hace un workspace: `eject`
+  extrae en la app, como `list` la lee.
+- **Dónde aparece.** `plans/guide-pieces.ts` (dónde extrae `eject`), y lo que elige el proyecto
+  en un workspace (`workspace/target.ts`).

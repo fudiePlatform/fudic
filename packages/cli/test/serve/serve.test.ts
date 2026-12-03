@@ -146,6 +146,15 @@ describe('the heading and the banner (§6.9, BUG-51)', () => {
 `);
   });
 
+  it('with a page, points every app at it and names fudic guide show (CLI-43)', () => {
+    expect(serveBanner('dev', [served('admin', '/admin/'), served('web', '/')], 5173, 2100, '_guide')).toBe(`
+  web     http://localhost:5173/_guide
+  admin   http://localhost:5173/admin/_guide
+
+  ready in 2.1 s · Ctrl+C stops it · fudic guide show --port <n> serves on another port
+`);
+  });
+
   it('widens for a long name, orders a tie by name, and names its own command', () => {
     expect(serveBanner('preview', [served('web', '/')], 4173, 850)).toBe(
       '\n  web     http://localhost:4173/\n\n  ready in 850 ms · Ctrl+C stops it · fudic preview --port <n> serves on another port\n',
@@ -236,6 +245,15 @@ describe('serveWorkspace', () => {
       'stop admin',
       'stop web',
     ]);
+  });
+
+  it('says the page it was asked to point at in its banner', async () => {
+    const machine = fakeDeps({ times: [0] });
+    const serving = serveWorkspace('dev', [served('web', '/')], 5173, machine.deps, '_guide');
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    machine.stop();
+    expect(await serving).toBe(0);
+    expect(machine.log).toContain(`out ${serveBanner('dev', [served('web', '/')], 5173, 0, '_guide')}`);
   });
 
   it('hands on what each Vite writes, under its app’s name and on its own stream', async () => {

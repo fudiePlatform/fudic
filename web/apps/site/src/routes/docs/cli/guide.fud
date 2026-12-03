@@ -5,11 +5,11 @@
 
 <head>
   <title>fudic guide · Fudic</title>
-  <meta name="description" content="fudic guide list enseña las piezas de la guía de estilos que recibe el proyecto; fudic guide eject las copia al proyecto para cambiarlas. Todas sus opciones.">
+  <meta name="description" content="fudic guide list enseña las piezas de la guía de estilos que recibe el proyecto, fudic guide eject las copia al proyecto para cambiarlas y fudic guide show la abre en el navegador. Todas sus opciones.">
   <link rel="canonical" href="https://fudic.dev/docs/cli/guide">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic guide · Fudic">
-  <meta property="og:description" content="fudic guide list enseña las piezas de la guía de estilos que recibe el proyecto; fudic guide eject las copia al proyecto para cambiarlas. Todas sus opciones.">
+  <meta property="og:description" content="fudic guide list enseña las piezas de la guía de estilos que recibe el proyecto, fudic guide eject las copia al proyecto para cambiarlas y fudic guide show la abre en el navegador. Todas sus opciones.">
   <meta property="og:url" content="https://fudic.dev/docs/cli/guide">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -34,11 +34,12 @@
 
 <h1><code>fudic guide</code></h1>
 
-<p><code>fudic guide list</code> enseña cada fichero de la guía de estilos que recibe el proyecto, qué pinta y de dónde sale. <code>fudic guide eject</code> copia los que nombres a la carpeta de piezas del proyecto, para cambiarlos. Cada copia sustituye al fichero de <code>@@fudic/guide</code> con el mismo nombre, y el resto sigue llegando del paquete.</p>
+<p><code>fudic guide list</code> enseña cada fichero de la guía de estilos que recibe el proyecto, qué pinta y de dónde sale. <code>fudic guide eject</code> copia los que nombres a la carpeta de piezas del proyecto, para cambiarlos. Cada copia sustituye al fichero de <code>@@fudic/guide</code> con el mismo nombre, y el resto sigue llegando del paquete. <code>fudic guide show</code> arranca <code>fudic dev</code> y abre la guía tal como la reciben las páginas del proyecto, en <code>/_guide</code>.</p>
 
 <ui-code>
 <pre><code>fudic guide list
-fudic guide eject [piece…]</code></pre>
+fudic guide eject [piece…]
+fudic guide show</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -60,8 +61,9 @@ fudic guide eject [piece…]</code></pre>
   </thead>
   <tbody>
     <tr><td><code>--all</code></td><td>Con <code>eject</code>, copia todos los ficheros de la guía. Es lo mismo que <code>fudic g guide</code>.</td></tr>
-    <tr><td><code>--project &lt;name&gt;</code></td><td>El proyecto que se lista o al que se copia. En un workspace, por defecto, <code>eject</code> copia a la librería que declara <code>guide.pieces</code>: la <code>libs/brand</code> que crea <code>fudic new --workspace</code>.</td></tr>
+    <tr><td><code>--project &lt;name&gt;</code></td><td>El proyecto que se lista, al que se copia o que se enseña. En un workspace, por defecto, <code>eject</code> copia a la librería que declara <code>guide.pieces</code>: la <code>libs/brand</code> que crea <code>fudic new --workspace</code>.</td></tr>
     <tr><td><code>--json</code></td><td>Con <code>list</code>, la lista en JSON: un array de <code>&#123; name, paints, from &#125;</code>.</td></tr>
+    <tr><td><code>--port &lt;n&gt;</code></td><td>Con <code>show</code>, el puerto en el que sirve. Por defecto, <code>5173</code>.</td></tr>
     <tr><td><code>--force</code></td><td>Con <code>eject</code>, sobrescribe una pieza que ya está en la carpeta.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
   </tbody>
@@ -75,7 +77,8 @@ fudic guide eject [piece…]</code></pre>
 <pre><code>fudic guide list
 fudic guide eject input tokens
 fudic guide eject
-fudic guide eject --all --project web</code></pre>
+fudic guide eject --all --project web
+fudic guide show</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
@@ -135,6 +138,22 @@ dry run — nothing written
 Pieces to extract (numbers or names, separated by spaces; empty to cancel): button 34</code></pre>
 </ui-code>
 
+<p><code>show</code> arranca <code>fudic dev</code> y dice dónde está la guía de cada app:</p>
+
+<ui-code>
+<pre><code>fudic guide show
+fudic dev — 1 app on one port
+
+  shop    starting
+  shop    started in 4.2 s
+
+  shop    http://localhost:5173/_guide
+
+  ready in 4.2 s · Ctrl+C stops it · fudic guide show --port &lt;n&gt; serves on another port</code></pre>
+</ui-code>
+
+<p>Lo que enseña esa página está en <a href="/docs/styles/guide#show">Ver la guía</a>.</p>
+
 <h2 id="details">Detalles</h2>
 
 <ul>
@@ -149,6 +168,7 @@ Pieces to extract (numbers or names, separated by spaces; empty to cancel): butt
 <h2 id="guide">En la guía</h2>
 
 <ul>
+  <li><a href="/docs/styles/guide#show">Ver la guía</a>: la página <code>/_guide</code> de <code>fudic dev</code>.</li>
   <li><a href="/docs/styles/guide#eject">Hacer tuya una pieza</a>: qué cambia en la página y en los componentes.</li>
   <li><a href="/docs/styles/guide#who-wins">Quién gana</a>: entre la app, una librería y <code>@@fudic/guide</code>.</li>
 </ul>

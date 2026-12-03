@@ -523,23 +523,26 @@ you are on as accepted/<name>/<date>.`,
     examples: ['fudic accept src/components/acme-button "Client accepted it"', 'fudic accept src/routes/blog "Approved in the demo" --dry-run'],
   },
   guide: {
-    usage: 'fudic guide list | fudic guide eject [piece…]',
+    usage: 'fudic guide list | fudic guide eject [piece…] | fudic guide show',
     about: `The style guide a project receives, file by file. list shows each piece of
 @fudic/guide, what it paints and where it comes from. eject copies pieces into the
 project's folder of pieces (src/guide/ unless its fudic.json names another), with the
 icons they name: each copy replaces the guide's file of the same name, in the page and
 in every component, and the rest keep coming from @fudic/guide. Without names, in a
 terminal, it lets you choose. In a workspace it extracts into the library that declares
-"guide": { "pieces" } (libs/brand), unless --project names another.`,
+"guide": { "pieces" } (libs/brand), unless --project names another. show starts fudic dev
+and points at /_guide: the guide as the project's pages receive it, brand and extracted
+pieces included, with each colour's contrast. Only fudic dev serves that page.`,
     args: [['[piece…]', 'the names fudic guide list shows: input, tokens, base, guide…']],
     options: [
       ['--all', 'every file of the guide'],
-      ['--project <name>', 'the project to list or extract into'],
+      ['--project <name>', 'the project to list, extract into or show'],
+      ['--port <n>', 'show: the port to serve on (5173)'],
       ['--json', 'list: the files as JSON'],
       ['--force', 'eject: overwrite a piece already extracted'],
       DRY_RUN,
     ],
-    examples: ['fudic guide list', 'fudic guide eject input tokens', 'fudic guide eject', 'fudic guide eject --all --project web'],
+    examples: ['fudic guide list', 'fudic guide eject input tokens', 'fudic guide eject', 'fudic guide eject --all --project web', 'fudic guide show'],
   },
   history: {
     usage: 'fudic history <piece>',

@@ -535,11 +535,25 @@ describe('fudic guide: its arguments', () => {
     expect(parseArgs(['guide', 'other'])).toMatchObject({ kind: 'error' });
   });
 
+  it('show is fudic dev pointing at /_guide, with --project and --port (CLI-43)', () => {
+    expect(parseArgs(['guide', 'show'])).toMatchObject({ kind: 'serve', serve: 'dev', page: '_guide', opts: { port: 5173 } });
+    expect(parseArgs(['guide', 'show', '--project', 'web', '--port', '5200'])).toMatchObject({
+      kind: 'serve',
+      page: '_guide',
+      opts: { project: 'web', port: 5200 },
+    });
+    expect(parseArgs(['guide', 'show', 'x'])).toMatchObject({ kind: 'error' });
+    expect(parseArgs(['guide', 'show', '--all'])).toMatchObject({ kind: 'error', error: { code: 'FUD0448' } });
+    expect(parseArgs(['guide', 'show', '--port', 'many'])).toMatchObject({ kind: 'error' });
+  });
+
   it('has its own help, and is in the general one', async () => {
     const help = await cli(new Disk(), ['guide', '--help']);
     expect(help.code).toBe(0);
     expect(help.out).toContain('eject');
     expect(help.out).toContain('list');
+    expect(help.out).toContain('fudic guide show');
+    expect(help.out).toContain('/_guide');
     expect((await cli(new Disk(), ['--help'])).out).toMatch(/\bguide\b/u);
   });
 });

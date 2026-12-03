@@ -10,7 +10,7 @@ import type { Topic } from './help/commands.js';
 import { COMMANDS, GENERATES, type UsageError } from './help/usage.js';
 import { prefixOf } from './tag.js';
 import type { CheckKind } from './plans/check.js';
-import { FRONT_PORT, type ServeKind } from './serve/workspace.js';
+import { FRONT_PORT, GUIDE_PAGE, type ServeKind } from './serve/workspace.js';
 import { APPS_DIR, LIBS_DIR, SNIPPETS_DIR } from './dirs.js';
 import type {
   AppLayout,
@@ -78,7 +78,7 @@ export type ParsedCommand =
   | { readonly kind: 'snippet'; readonly name: string; readonly opts: SnippetOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'fmt'; readonly paths: readonly string[]; readonly opts: FmtOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'translate'; readonly opts: TranslateOptions; readonly flags: GlobalFlags }
-  | { readonly kind: 'serve'; readonly serve: ServeKind; readonly opts: ServeOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'serve'; readonly serve: ServeKind; readonly opts: ServeOptions; readonly flags: GlobalFlags; readonly page?: string }
   | { readonly kind: 'check'; readonly check: CheckKind; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'approve'; readonly piece: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'accept'; readonly piece: string; readonly text: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
@@ -444,7 +444,16 @@ function parseGuide(tokens: Tokens, rest: readonly string[], base: Base, flags: 
     if (unknown !== null) return unknown;
     return { kind: 'guide-eject', names, opts: { ...base, ...target(tokens), all: bool(tokens, 'all') }, flags };
   }
-  return fail({ problem: 'needs-argument', command: 'guide', what: 'list or eject' }, 'guide', 'fudic guide list   the pieces of the guide', 'fudic guide eject input tokens   make them your own');
+  // `fudic dev`, with the banner pointing at the guide's page (CLI-43).
+  if (action === 'show') {
+    const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'port'], 'guide');
+    if (unknown !== null) return unknown;
+    if (names[0] !== undefined) return fail({ problem: 'unexpected-argument', command: 'guide show', value: names[0] }, 'guide', 'fudic guide show takes no name');
+    const port = number(tokens, 'port', FRONT_PORT.dev);
+    if (port === undefined) return fail({ problem: 'port' }, 'guide', `e.g. --port ${FRONT_PORT.dev}`);
+    return { kind: 'serve', serve: 'dev', page: GUIDE_PAGE, opts: { ...base, ...target(tokens), port }, flags };
+  }
+  return fail({ problem: 'needs-argument', command: 'guide', what: 'list, eject or show' }, 'guide', 'fudic guide list   the pieces of the guide', 'fudic guide eject input tokens   make them your own', 'fudic guide show   see it in the browser');
 }
 
 /** A numeric flag, or `undefined` when what was given is not one. */

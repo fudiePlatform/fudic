@@ -76,15 +76,21 @@ export function serveHeading(kind: ServeKind, apps: readonly ServedApp[]): strin
   return `fudic ${kind} — ${count} on one port\n\n`;
 }
 
-/** The lines §6.9 prints once every app answers, with how long it took and how to change it. */
-export function serveBanner(kind: ServeKind, apps: readonly ServedApp[], port: number, ms: number): string {
+/** The page `fudic guide show` opens in each app: the dev server's style guide (CLI-43). */
+export const GUIDE_PAGE = '_guide';
+
+/**
+ * The lines §6.9 prints once every app answers, with how long it took and how to change it. With
+ * `page`, each app's URL is that page's: `fudic guide show`.
+ */
+export function serveBanner(kind: ServeKind, apps: readonly ServedApp[], port: number, ms: number, page = ''): string {
   const width = nameWidth(apps);
   const ordered = [...apps].sort((a, b) => a.base.length - b.base.length || a.name.localeCompare(b.name));
   return [
     '',
-    ...ordered.map((app) => `  ${app.name.padEnd(width)}http://localhost:${port}${app.base}`),
+    ...ordered.map((app) => `  ${app.name.padEnd(width)}http://localhost:${port}${app.base}${page}`),
     '',
-    `  ready in ${duration(ms)} · Ctrl+C stops it · fudic ${kind} --port <n> serves on another port`,
+    `  ready in ${duration(ms)} · Ctrl+C stops it · fudic ${page === '' ? kind : 'guide show'} --port <n> serves on another port`,
     '',
   ].join('\n');
 }
@@ -99,7 +105,7 @@ const VITE_NOISE = /^\s*$|VITE v\d|➜|press h|ready in \d|use --host to expose|
 const plain = (text: string): string => text.replace(/\u001b\[[0-9;]*m/gu, '');
 
 /** Serve every app until stopped; the exit code. */
-export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[], port: number, deps: ServeDeps): Promise<number> {
+export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[], port: number, deps: ServeDeps, page = ''): Promise<number> {
   const running: AppProcess[] = [];
   const width = nameWidth(apps);
   const started = deps.now();
@@ -127,7 +133,7 @@ export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[]
     const { server, port: at } = await deps.listen(createProxy(backends), port);
     // As Vite says it when its own port is taken: the banner below is the one to open.
     if (at !== port) deps.out(`\n  port ${port} is in use by another server: serving on ${at}\n`);
-    deps.out(serveBanner(kind, apps, at, deps.now() - started));
+    deps.out(serveBanner(kind, apps, at, deps.now() - started, page));
     await deps.stopped();
     server.close();
     return 0;
