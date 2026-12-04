@@ -13,15 +13,15 @@
 <h1>Acerca de este ejemplo</h1>
 <sin-css></sin-css>
 <p>
-  Cuatro rutas que ejercitan lo que el framework tiene montado hoy: routing por
-  sistema de ficheros, los tres modos de render, el manifest como contrato único, el
-  Service Worker que enlaza el chunk de una ruta y la pinta él mismo, y el layout
-  compartido que pone el shell de las cuatro.
+  El ejemplo tiene unas treinta rutas, una por cosa que enseña. Estas cuatro son las del
+  render: routing por sistema de ficheros, los tres modos de render, el manifest como
+  contrato único, el Service Worker que enlaza el chunk de una ruta y la pinta él mismo, y
+  el layout compartido que pone el shell de todas.
 </p>
 <ul>
   <li><code>/</code> — estática: sin params ni <code>load</code> ⇒ prerenderizada.</li>
   <li><code>/about</code> — estática, esta misma página.</li>
-  <li><code>/blog</code> — <code>@@server load</code> ⇒ <code>sw</code>: lo pinta el Service Worker.</li>
+  <li><code>/blog</code> — <code>load sw</code> en su <code>.fudapi</code> ⇒ <code>sw</code>: lo pinta el Service Worker.</li>
   <li><code>/blog/:slug</code> — <code>paths()</code> ⇒ prerender enumerado + render local para el
     resto.</li>
 </ul>
@@ -31,7 +31,9 @@
   una sola vez. Cada ruta aporta su <code>&lt;title&gt;</code>, su nav y su cuerpo.
 </p>
 <p>
-  La hidratación (SDD-15 cliente y SDD-17) todavía no existe: no hay ningún
-  <code>customElements.define</code> en la salida. Lo que ves está pintado por el
-  navegador desde el HTML, con el shadow root declarativo.
+  Estas cuatro no hidratan nada: no hay ningún <code>customElements.define</code> en su
+  salida. Lo que ves está pintado por el navegador desde el HTML, con el shadow root
+  declarativo. Las páginas que hidratan, como <a href="/hidratacion">Hidratación</a> o
+  <a href="/formularios">Formularios</a>, descargan solo el código de los componentes que lo
+  necesitan.
 </p>

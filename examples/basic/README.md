@@ -1,9 +1,10 @@
 # `@fudic/example-basic`
 
-La aplicación mínima que demuestra **todo lo que fudic tiene montado hoy** (todo menos la
-hidratación, SDD-15 cliente y SDD-17, que aún no existen): routing por sistema de
-ficheros, los tres modos de render, componentes con CSS con scope, assets enlazados por
-Vite y el render dentro del **Service Worker** (SDD-20).
+El banco de pruebas de fudic: una app con una ruta por cosa que enseña. Routing por sistema
+de ficheros, los tres modos de render y el render dentro del **Service Worker** (SDD-20);
+componentes con CSS con scope; hidratación guiada por el gesto; formularios, funciones de
+servidor, DI y sesión por cookie; y, en `tests/`, los e2e que lo comprueban todo en un
+navegador de verdad.
 
 ## Arrancar
 
@@ -29,21 +30,22 @@ pnpm --filter @fudic/example-basic preview    # sirve dist/ como lo haría un ho
 
 ```
 src/                    # el fuente; la raíz es del tooling
-  routes/               # el routing ES el árbol de ficheros
+  routes/               # el routing ES el árbol de ficheros: una ruta por tema (abajo)
     index.fud           # /                    estática   → dist/index.html
-    about.fud           # /about               estática   → dist/about/index.html
-    logo.svg            #                      asset enlazado por Vite desde <link rel="icon">
-    blog/
-      index.fud         # /blog                sw (su .fudapi: load sw ttl 5m)
-      [slug].fud        # /blog/:slug          enumerada con paths() + render local del resto
+    blog/               # /blog y /blog/:slug, cada una con su .fudapi
   components/           # componentes compartidos, FUERA de routes/
-    site-nav.fud
-    app-card.fud        # enlaza a su vez app-badge.fud
-    app-badge.fud
-  data/posts.ts         # la "base de datos"; solo la ve el servidor
+  layouts/              # el shell de todas las páginas
+  forms/  rules/        # los formularios y las reglas, declarados en .fudapi
+  server/  browser/     # las implementaciones de lo que declaran los .fudapi
+  http.fudapi           # la cadena de middlewares de las funciones
+  data/                 # la "base de datos"; solo la ve el servidor
 sw.json                 # shell + políticas de cache. Sin este fichero NO hay Service Worker
+page.headers  sw.headers  assets.headers   # las cabeceras de cada respuesta
+nosw/                   # la misma app construida sin Service Worker
+h2/                     # preview por HTTPS y HTTP/2 (`pnpm cert:h2` antes)
+node-server.mjs         # el build servido con node:http, sin Vite
 playwright.config.ts    # arnés E2E sobre el build real (`pnpm test:e2e`)
-tests/                  # tráfico de red y render, medidos en Chrome
+tests/                  # un .spec.ts por tema, medidos en Chrome
 vite.config.ts          # plugins: [fudic()] — y nada más
 ```
 
@@ -56,7 +58,17 @@ vite.config.ts          # plugins: [fudic()] — y nada más
 | `/blog` | `sw` | Su `.fudapi` declara `load sw ttl 5m cache-first` | Lo renderiza el Service Worker; el dato sale de `/_fudic/data/blog` |
 | `/blog/:slug` | `sw` enumerada | `paths()` enumera los slugs → un `.html` por artículo | El fichero prerenderizado cuando existe; un slug no enumerado lo renderiza el SW (`paramFallback: 'lazy'`) |
 
-Después de `vite build`, `dist/fudic-routes.json` es el manifest —build id, CSP y rutas—
+El resto de rutas enseña una cosa cada una, y la nav de arriba las lista todas:
+
+- **Componentes y vista:** `/signal-prop` y `/value-prop` (lo que cruza a un hijo), `/vista`,
+  `/ref`, `/raw`, `/spread`, `/resto`, `/clases`, `/snippets`, `/marco`, `/reactividad`.
+- **Hidratación y eventos:** `/hidratacion`, `/mapas`, `/delegacion`, `/ciclo`, `/vivo`,
+  `/ruta-evento`, `/ruta-reactiva`, `/ruta-reloj`.
+- **Servidor y datos:** `/formularios`, `/usuarios`, `/espera`, `/lento`, `/di`, `/entrar`,
+  `/cuenta`, `/sesion/:user`.
+- **Navegadores:** `/baseline`.
+
+Después de `vite build`, `dist/fudic-routes.json` es el manifest —build id, cabeceras y rutas—
 que leen el servidor y el Service Worker. Los chunks enlazables viven en `dist/sw/c/`, en
 formato `exports`/`require`: es lo único que el SW puede evaluar, porque su scope prohíbe
 `import()`.
@@ -93,8 +105,9 @@ pnpm --filter @fudic/example-basic test:e2e   # vite build + playwright test
 Es lo que hizo visible [BUG-04](../../docs/sdd/bugs/BUG-04-clave-de-cache.md): un fallo que
 por inspección del código no se veía.
 
-## Qué NO hay aquí
+## Lo que no hidrata
 
-Hidratación. No se emite ningún `customElements.define` ni ningún runtime cliente: lo que
-ves está pintado por el navegador desde el HTML con Declarative Shadow DOM, con cero
-JavaScript de framework en la página.
+Las rutas del render (`/`, `/about`, `/blog`) no emiten ningún `customElements.define` ni
+runtime de cliente: lo que se ve está pintado por el navegador desde el HTML con Declarative
+Shadow DOM, con cero JavaScript de framework. Una página solo descarga el código de los
+componentes que hidrata, y solo cuando hace falta.
