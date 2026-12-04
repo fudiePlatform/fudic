@@ -785,6 +785,12 @@
     "hydration": "gesture",
     "hydrates": []
   },
+  "packages/cli/templates/welcome/index.fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
   "packages/compiler/fixtures/_layout.fud": {
     "kind": "route",
     "reactive": false,
@@ -1528,6 +1534,11 @@
     "kind": "component",
     "tag": "x-shelf",
     "hydrates": true
+  },
+  "packages/testing/test/fixtures/x-slotted.fud": {
+    "kind": "component",
+    "tag": "x-slotted",
+    "hydrates": false
   },
   "packages/testing/test/lib-workspace/apps/admin/src/layouts/_layout.fud": {
     "kind": "route",

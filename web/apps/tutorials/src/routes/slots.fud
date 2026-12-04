@@ -7,7 +7,7 @@
 
 <head>
   <title>Contenido por slot · Tutoriales de Fudic</title>
-  <meta name="description" content="Crea un componente de Fudic que recibe markup de la página por slots, con nombre y por defecto, y deja los encabezados en la página, donde los encuentran los buscadores.">
+  <meta name="description" content="Crea un componente de Fudic que recibe markup de la página por slots, con nombre y por defecto, y deja los encabezados en la página, que decide su nivel.">
   <link rel="canonical" href="https://fudic.dev/tutorials/slots">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Contenido por slot · Tutoriales de Fudic">
@@ -173,7 +173,7 @@ npx fudic dev</code></pre>
 
 <ul>
   <li><strong>El <code>&lt;h2&gt;</code> está fuera del <code>&lt;template&gt;</code></strong>, en el documento de la página: lo que se llama light DOM. El slot solo decide dónde se ve.</li>
-  <li><strong>Por eso lo encuentran los buscadores y los lectores de pantalla.</strong> Recorren los encabezados del documento, y uno dentro del shadow DOM de un componente se les queda fuera del índice de la página.</li>
+  <li><strong>Por eso la página decide su nivel.</strong> Aquí es un <code>&lt;h2&gt;</code>; en otra página, bajo un <code>&lt;h2&gt;</code>, sería un <code>&lt;h3&gt;</code>. Escrito dentro de la tarjeta tendría el mismo nivel en todas, y rompería el orden de los encabezados de alguna.</li>
   <li><strong>Lo que llega por un slot lleva los estilos de la página.</strong> Los párrafos se ven como los de la página sin que la tarjeta adopte ninguna hoja.</li>
 </ul>
 

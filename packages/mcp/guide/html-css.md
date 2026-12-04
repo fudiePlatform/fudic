@@ -171,7 +171,7 @@ leak out. Inherited properties (`color`, `font`) and custom properties do cross 
 @code {
   /** A card with a title. Whatever is written inside the tag fills it, under the title. */
   const { title } = props<{
-    /** The heading of the card: one short line. */
+    /** The title of the card: one short line. Not a heading: headings are the page's. */
     title: string;
   }>();
 }
@@ -186,9 +186,9 @@ leak out. Inherited properties (`color`, `font`) and custom properties do cross 
       border-left: 3px solid var(--app-color-accent);
       border-radius: var(--app-radius);
       padding: var(--app-pad);
-      h2 {
+      .title {
         margin: 0 0 0.35rem;
-        font-size: 1.05rem;
+        font-weight: 600;
       }
     }
   </style>
@@ -197,7 +197,7 @@ leak out. Inherited properties (`color`, `font`) and custom properties do cross 
 <app-card>
   <template shadowrootmode="open">
     <article class="card">
-      <h2 part="title">@title</h2>
+      <p class="title" part="title">@title</p>
       <slot></slot>
     </article>
   </template>

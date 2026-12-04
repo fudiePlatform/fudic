@@ -69,11 +69,12 @@ Each key of the fixture's `export default` is one case: a set of props the compo
 
 ```fud path=src/components/app-post/app-post.fud
 @code {
-  /** A post in a list: its title links to it; what is written inside is the summary. */
-  const { title, href, variant = "default" } = props<{
-    /** The title, one line or two. */
-    title: string;
-    /** Where the title links to. */
+  /**
+   * A post in a list. Its heading is the page's, at the level the page needs: it comes through
+   * the `heading` slot, and the card makes it the link. What is written inside is the summary.
+   */
+  const { href, variant = "default" } = props<{
+    /** Where the heading links to. */
     href: string;
     /** "highlight" draws the card with the brand border. */
     variant?: "default" | "highlight";
@@ -87,13 +88,13 @@ Each key of the fixture's `export default` is one case: a set of props the compo
       border-radius: 10px;
       padding: 1rem 1.15rem;
       background: white;
-      h2 {
-        margin: 0 0 0.35rem;
-        font-size: 1.05rem;
-      }
       a {
         color: inherit;
       }
+    }
+    ::slotted([slot="heading"]) {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
     }
     .card.highlight {
       border-color: #1a73e8;
@@ -105,7 +106,7 @@ Each key of the fixture's `export default` is one case: a set of props the compo
   <template shadowrootmode="open">
     <article class="card" class:highlight=@(variant === "highlight")>
       <header>
-        <h2><a href=@href>@title</a></h2>
+        <a href=@href><slot name="heading"></slot></a>
         <slot name="meta"></slot>
       </header>
       <div class="body">
@@ -120,15 +121,19 @@ Each key of the fixture's `export default` is one case: a set of props the compo
 import type { Fixtures } from '@fudic/terms';
 import type { $Props } from './app-post.fud';
 
-// The props each criterion of app-post.fudspec mounts the card with (`props <name>`).
+// The props each criterion of app-post.fudspec mounts the card with (`props <name>`). The heading
+// is the page's, so it comes in `$content`, as the page would write it.
 export default {
-  base: { title: 'A', href: '/' },
+  base: { href: '/', $content: '<h2 slot="heading">A</h2>' },
   'long-title': {
-    title: 'A title long enough that it has to wrap onto a second line inside the card',
     href: '/blog/long',
+    $content: '<h2 slot="heading">A title long enough that it has to wrap onto a second line inside the card</h2>',
   },
-  featured: { title: 'Featured', href: '/blog/featured', variant: 'highlight' },
-  dated: { title: 'Dated', href: '/blog/dated', $content: '<time slot="meta">May 2026</time>' },
+  featured: { href: '/blog/featured', variant: 'highlight', $content: '<h2 slot="heading">Featured</h2>' },
+  dated: {
+    href: '/blog/dated',
+    $content: '<h2 slot="heading">Dated</h2><time slot="meta">May 2026</time>',
+  },
 } satisfies Fixtures<$Props>;
 ```
 

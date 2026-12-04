@@ -19,12 +19,11 @@ Fuera de orden es `FUD0155`. Un componente puede no tener `@code` ni `<head>`.
 ```fud path=src/components/app-card/app-card.fud
 @code {
   /**
-   * A card with a heading. What is written between its tags fills the body; an element with
-   * slot="meta" goes beside the heading. The body folds with a button.
+   * A card. Its title comes through slot="title": a page writes its heading there, at the level
+   * it needs, since headings are the page's (FUD1445). An element with slot="meta" goes beside
+   * it; what is written between its tags fills the body, which folds with a button.
    */
-  const { title, variant = "default" } = props<{
-    /** The heading of the card: one short line. */
-    title: string;
+  const { variant = "default" } = props<{
     /** "highlight" draws the card with a strong border. */
     variant?: "default" | "highlight";
   }>();
@@ -51,21 +50,21 @@ Fuera de orden es `FUD0155`. Un componente puede no tener `@code` ni `<head>`.
   <template shadowrootmode="open">
     <article class="card" class:highlight=@(variant === "highlight")>
       <header>
-        @render heading(@title)
+        <slot name="title"></slot>
         <slot name="meta"></slot>
       </header>
       @if (open()) {
         <div class="body"><slot></slot></div>
       }
       <button type="button" @click=@toggle>
-        @if (open()) { Fold } else { Unfold }
+        @render label(@open(), "the summary")
       </button>
     </article>
   </template>
 </app-card>
 
-@snippet heading(text: string) {
-  <h2>@text</h2>
+@snippet label(isOpen: boolean, what: string) {
+  @if (isOpen) { Fold @what } else { Unfold @what }
 }
 ```
 
@@ -137,7 +136,8 @@ Enlázalo y luego escribe su tag. Un tag sin link es `FUD0191`; un link que nunc
 <app-feed>
   <template shadowrootmode="open">
     @foreach (const post of posts) key (post.id) {
-      <app-card ...post .variant=@(post.featured ? "highlight" : "default")>
+      <app-card .variant=@(post.featured ? "highlight" : "default")>
+        <strong slot="title">@post.title</strong>
         <app-badge slot="meta" .tone=@(post.featured ? "success" : "neutral")>@post.tag</app-badge>
         @post.summary
       </app-card>
@@ -147,6 +147,8 @@ Enlázalo y luego escribe su tag. Un tag sin link es `FUD0191`; un link que nunc
   </template>
 </app-feed>
 ```
+
+`app-feed` es un componente, así que sus tarjetas reciben el título como texto: un encabezado ahí es `FUD1445`, porque los encabezados son de la página. Una página que lista los posts escribe en su lugar `<h2 slot="title">`, al nivel que necesite.
 
 - **`.prop=` pasa una prop**: `.title="Hello"` (un string), `.count=3`, `.open=true`, `.title=@post.title`, `.variant=@(expr)`. Es la única forma de pasar una prop.
 - **Un atributo normal es HTML** en el host: `id`, `class`, `role`, `data-*`, `aria-*`. `tone="info"` en un componente es un error de TypeScript, no una prop.

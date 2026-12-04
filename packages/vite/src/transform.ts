@@ -234,7 +234,7 @@ function adoptDiagnostics(graph: DocumentGraph, styles: ProjectStyles): readonly
       ownStyleCss(own.doc.head, graph.entrySource),
     ),
     // `FUD1445`: a heading in its shadow root, whose level the page cannot choose.
-    ...headingDiagnostics(own.doc.template, graph.entryMap),
+    ...headingDiagnostics(own.doc.template, own.doc.snippets, { map: graph.entryMap, entry: own.path }),
   ];
 }
 

@@ -231,9 +231,9 @@ elemento en su hueco.
 
 > [!IMPORTANT]
 > **Los encabezados (`h1` a `h6`) nunca van dentro del shadow DOM de un componente.** Fíjate en que
-> el `<h2>` lo escribe la página, no la tarjeta: el componente le deja un slot. Así el encabezado
-> sigue en el documento, donde lo encuentran el esquema de la página, los buscadores y la
-> navegación por encabezados de los lectores de pantalla.
+> el `<h2>` lo escribe la página, no la tarjeta: el componente le deja un slot. Así es la página la que
+> decide su nivel: escrito dentro de la tarjeta, tendría el mismo en cualquier sitio y rompería el
+> orden de los encabezados de la página que la pusiera a otra profundidad.
 
 ## El host: atributos y eventos del propio tag
 

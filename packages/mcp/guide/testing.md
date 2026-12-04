@@ -102,7 +102,7 @@ test('a new start, from the parent, repaints', async () => {
 });
 ```
 
-**Prop variants from the fixture.** The fixture of the `.fudspec` is a module: import its cases instead of writing the props twice, and test what the criteria leave out. For `app-post` (topic `fudspec`), the criteria cover the link; the highlight, the default variant and an unsafe title are unit tests. A case with `$content` mounts with those children inside the host, as its criterion does:
+**Prop variants from the fixture.** The fixture of the `.fudspec` is a module: import its cases instead of writing the props twice, and test what the criteria leave out. For `app-post` (topic `fudspec`), the criteria cover the link; the highlight, the default variant and where the heading goes are unit tests. A case with `$content` mounts with those children inside the host, as its criterion does:
 
 ```ts path=src/components/app-post/app-post.test.ts
 import { expect, test } from 'vitest';
@@ -127,10 +127,11 @@ test('a case with $content mounts with its children in their slot', async () => 
   expect(meta.assignedElements().map((e) => e.textContent)).toEqual(['May 2026']);
 });
 
-test('a title is text, never markup', async () => {
-  const t = await mount(AppPost, { props: { title: '<b>bold</b>', href: '/' } });
-  expect(t.query('b')).toBeNull();
-  expect(t.query('h2')).toHaveTextContent('<b>bold</b>');
+test("the heading is the page's: it arrives through its slot, inside the link", async () => {
+  const t = await mount(AppPost, { props: fixtures.featured });
+  const heading = t.query('slot[name="heading"]') as HTMLSlotElement;
+  expect(heading.assignedElements().map((e) => e.outerHTML)).toEqual(['<h2 slot="heading">Featured</h2>']);
+  expect(heading.closest('a')).toHaveAttribute('href', '/blog/featured');
 });
 ```
 

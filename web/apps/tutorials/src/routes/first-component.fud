@@ -142,7 +142,7 @@ npx fudic dev</code></pre>
 <p>Guarda. El navegador se recarga y la tarjeta aparece bajo el título.</p>
 
 <ui-note .kind="important">
-  <p>El <code>&lt;h1&gt;</code> se queda en la página, no dentro del componente. Los buscadores y los lectores de pantalla buscan los encabezados en el documento.</p>
+  <p>El <code>&lt;h1&gt;</code> se queda en la página, no dentro del componente. Así es la página la que decide el nivel de cada encabezado y mantiene el orden <code>h1</code>, <code>h2</code>, <code>h3</code>.</p>
 </ui-note>
 
 <h2 id="source">5. Mira lo que llega</h2>

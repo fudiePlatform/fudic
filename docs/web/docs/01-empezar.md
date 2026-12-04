@@ -356,9 +356,8 @@ Línea a línea:
 
 > [!IMPORTANT]
 > Fíjate en que el `<h1>` está en la página y no dentro del componente. **Los encabezados (`h1` a
-> `h6`) nunca van dentro del shadow DOM de un componente**: el esquema de la página, el SEO y la
-> navegación por encabezados de los lectores de pantalla dependen de que estén en el documento. Si
-> un componente tiene que mostrar un encabezado, lo recibe por un `<slot>`. Lo verás en el
+> `h6`) nunca van dentro del shadow DOM de un componente**: así la página decide el nivel de cada
+> uno y mantiene el orden `h1`, `h2`, `h3`. Si un componente tiene que mostrar un encabezado, lo recibe por un `<slot>`. Lo verás en el
 > capítulo 2.
 
 ### Lo que recibe el navegador

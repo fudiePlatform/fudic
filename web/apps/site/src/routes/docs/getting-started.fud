@@ -168,7 +168,7 @@ npx fudic dev</code></pre>
 <p>El <code>&lt;link rel="component"&gt;</code> lo puso la CLI. <code>.start=10</code> pasa la prop: el punto la distingue de un atributo HTML.</p>
 
 <ui-note .kind="important">
-  <p>El <code>&lt;h1&gt;</code> está en la página, no dentro del componente. Los encabezados nunca van dentro de un componente: los buscadores y los lectores de pantalla los buscan en el documento.</p>
+  <p>El <code>&lt;h1&gt;</code> está en la página, no dentro del componente. Los encabezados nunca van dentro de un componente: así la página decide su nivel y mantiene el orden <code>h1</code>, <code>h2</code>, <code>h3</code>.</p>
 </ui-note>
 
 <h2 id="what-the-browser-gets">5. Mira lo que llega</h2>

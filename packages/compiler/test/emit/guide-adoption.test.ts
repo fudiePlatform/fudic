@@ -20,6 +20,7 @@ import { projectCss } from '../../src/emit/project-styles.js';
 import { rebaseUrls } from '../../src/css/index.js';
 import type { GuidePiece } from '../../src/css/index.js';
 import type { ComponentDocument } from '../../src/document/index.js';
+import { remapDiagnostics } from '../../src/expand/index.js';
 import type { ElementNode } from '../../src/html/index.js';
 import { BARE_LAYOUT, memoryIo, parse } from './_support.js';
 
@@ -142,14 +143,14 @@ describe('markup a @render pulled in is not judged for FUD1440 (finding 54)', ()
       expect.stringContaining('<button>'),
     ]);
     // Nor a heading the snippet writes.
-    expect(headingDiagnostics(own.doc.template, graph.entryMap)).toEqual([]);
+    expect(headingDiagnostics(own.doc.template, own.doc.snippets, { map: graph.entryMap, entry: own.path })).toEqual([]);
   });
 });
 
 describe('a heading goes to the page (finding 59)', () => {
   it('FUD1445 over each h1-h6 of the template, at any depth, and FUD1440 does not offer its sheet', () => {
     const { template, source } = templateOf('<h1>a</h1>@if (x) {<div><H3>b</H3></div>}<header>c</header>');
-    expect(headingDiagnostics(template).map((d) => [d.code, source.slice(d.span.start, d.span.end)])).toEqual([
+    expect(headingDiagnostics(template, []).map((d) => [d.code, source.slice(d.span.start, d.span.end)])).toEqual([
       ['FUD1445', 'h1'],
       ['FUD1445', 'H3'],
     ]);
@@ -157,7 +158,22 @@ describe('a heading goes to the page (finding 59)', () => {
   });
 
   it('nothing without a template', () => {
-    expect(headingDiagnostics(undefined)).toEqual([]);
+    expect(headingDiagnostics(undefined, [])).toEqual([]);
+  });
+
+  it("a heading in the component's own @snippet counts once, at its declaration, built or in the editor", () => {
+    const source =
+      '<x-card>\n  <template shadowrootmode="open">@render title("a")<p>b</p>@render title("c")</template>\n</x-card>\n' +
+      '@snippet title(text: string) {\n  <h2>@text</h2>\n}\n';
+    const graph = resolveDocument('/app/x-card.fud', memoryIo({ '/app/x-card.fud': source })).value;
+    const own = entryComponent(graph)!;
+    const built = headingDiagnostics(own.doc.template, own.doc.snippets, { map: graph.entryMap, entry: own.path });
+    const placed = remapDiagnostics(built, graph.entryMap, own.path);
+    expect(placed.map((d) => [d.code, d.file, source.slice(d.span.start, d.span.end)])).toEqual([['FUD1445', undefined, 'h2']]);
+    expect(placed[0]!.span.start).toBeGreaterThan(source.indexOf('@snippet'));
+    // The editor holds the file as written: the declaration, not its copies.
+    const doc = graph.entryOrigin.document as ComponentDocument;
+    expect(headingDiagnostics(doc.template, doc.snippets).map((d) => source.slice(d.span.start, d.span.end))).toEqual(['h2']);
   });
 });
 

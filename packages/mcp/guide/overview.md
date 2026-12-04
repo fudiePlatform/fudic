@@ -135,7 +135,7 @@ One folder per component, four files. This is a finished one, documented:
    * title.
    */
   const { title } = props<{
-    /** The heading of the card: one short line. */
+    /** The title of the card: one short line. Not a heading: headings are the page's. */
     title: string;
   }>();
 }
@@ -146,9 +146,9 @@ One folder per component, four files. This is a finished one, documented:
       border: 1px solid #dcdcdc;
       border-radius: 10px;
       padding: 1rem 1.15rem;
-      h2 {
+      .title {
         margin: 0 0 0.35rem;
-        font-size: 1.05rem;
+        font-weight: 600;
       }
     }
   </style>
@@ -157,7 +157,7 @@ One folder per component, four files. This is a finished one, documented:
 <app-card>
   <template shadowrootmode="open">
     <article class="card">
-      <h2>@title</h2>
+      <p class="title">@title</p>
       <slot></slot>
     </article>
   </template>

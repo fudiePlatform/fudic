@@ -296,6 +296,15 @@ describe('the two warnings, and their repairs (criteria 20–22)', () => {
     expect(applied(document, bulb)).toContain('<div><slot name="heading"></slot></div>');
   });
 
+  it("FUD1445 over a heading in the component's own @snippet, at its declaration", async () => {
+    const marked =
+      card('<template shadowrootmode="open">@render title("a")</template>') + '@snippet title(text: string) {\n  <h3>@text</h3>\n}\n';
+    const { service, document, text } = open(marked);
+    const found = (await service.provideDiagnostics?.(document, TOKEN)) ?? [];
+    const at = found.filter((d) => d.code === 'FUD1445').map((d) => document.offsetAt(d.range.start));
+    expect(at).toEqual([text.indexOf('<h3>') + 1]);
+  });
+
   it('FUD1441 over an adopted h1 with no <h1>; its repair takes it away, the attribute too when alone', async () => {
     const alone = card('<template shadowrootmode="open" shadowrootadoptedstylesheets="h1"><p>t</p></template>');
     expect(await diagnostics(alone)).toEqual([{ code: 'FUD1441', at: 'h1' }]);

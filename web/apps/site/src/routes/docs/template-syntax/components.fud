@@ -158,7 +158,7 @@
 <p>El <code>&lt;h2&gt;</code> va al slot <code>title</code>, y el párrafo, al slot sin nombre. Lo que escribas dentro de un <code>&lt;slot&gt;</code> se ve si nadie lo rellena.</p>
 
 <ui-note .kind="important">
-  <p>Los encabezados (<code>h1</code> a <code>h6</code>) nunca van dentro de un componente: los escribe la página, y el componente les deja un slot. Así los encuentran los buscadores y los lectores de pantalla.</p>
+  <p>Los encabezados (<code>h1</code> a <code>h6</code>) nunca van dentro de un componente: los escribe la página, y el componente les deja un slot. Un encabezado escrito dentro tendría el mismo nivel en cualquier sitio, y una tarjeta con un <code>&lt;h2&gt;</code> rompería el orden de la página que la pusiera bajo un <code>&lt;h3&gt;</code>. Con el slot, cada página pone el nivel que le toca.</p>
 </ui-note>
 
 <h2 id="host">El host</h2>
