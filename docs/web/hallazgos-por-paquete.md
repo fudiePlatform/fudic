@@ -22,7 +22,7 @@ aparece.
 | @fudic/compiler | 27 | 26 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 24 | 23 |  | 1 |
+| @fudic/vite | 24 | 24 |  | 0 |
 | @fudic/config | 6 | 6 |  | 0 |
 | @fudic/server | 5 | 4 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
@@ -40,7 +40,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **181** | **177** |  | **4** |
+| **Total** | **181** | **178** |  | **3** |
 
 ## Cómo se arreglan
 
@@ -167,7 +167,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 113 | Con un error en un `.headers`, `fudic dev` no arranca y vuelca el error como objeto |
 | ✅ 114 | El plugin no reconocía el server root con la unidad en otra caja (con los fallos del MCP) |
 | ✅ 115 | Diez tests de `plugin.test.ts` fallan desde `c:\` |
-| 116 | Tres ficheros de i18n fallan en la suite completa y pasan solos |
+| ✅ 116 | Tres ficheros de i18n fallan en la suite completa y pasan solos |
 
 ### @fudic/config (6)
 

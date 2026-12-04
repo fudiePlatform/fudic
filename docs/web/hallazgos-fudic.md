@@ -2145,6 +2145,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `i18n-fudapi-build.test.ts` (`/es answered 404`) e `i18n-serve.test.ts` («the data stream ended
   before its first frame»). Solos, pasan los tres. Fallan igual antes del 114 y del 115.
 - **Qué debería hacer.** Pasar también dentro de la suite.
+- **Resuelto el 2026-12-04.** Ya no falla: la suite entera de `@fudic/vite` pasa dos veces seguidas, con `vitest run` y con cobertura (154 ficheros, 1579 tests). Tampoco falla reconstruyendo `@fudic/i18n` y `@fudic/http` mientras corren los tres, que era la sospecha. No se sabe qué cambio entre el 3 y el 4 de diciembre lo arregló.
 
 ## 117. Dos tutoriales citan la salida de antes de `fudic new` y `fudic g app`
 
