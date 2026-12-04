@@ -35,6 +35,7 @@
     "vitest": "4.1.9"
   },
   "dependencies": {
-    "@fudic/guide": "0.0.1"
+    "@fudic/guide": "0.0.1",
+    "@shop/brand": "workspace:*"
   }
 }

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "fudic dev",
     "preview": "fudic preview",
-    "build": "pnpm -r build",
+    "build": "fudic build",
     "test": "fudic test",
     "spec": "fudic spec"
   },

@@ -1,0 +1,20 @@
+{
+  "name": "@shop/brand",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "src",
+    "fudic.json"
+  ],
+  "exports": {
+    "./fudic.json": "./fudic.json",
+    "./favicon.svg": "./src/favicon.svg",
+    "./fonts.css": "./src/fonts.css",
+    "./fonts/*": "./src/fonts/*",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "dependencies": {
+    "@fudic/guide": "0.0.1"
+  }
+}

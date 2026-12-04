@@ -4,8 +4,8 @@ A [fudic](https://github.com/fudiePlatform/fudic) component library: components 
 It is not served, so it has no pages, no `vite.config.ts` and no `sw.json`.
 
 ```sh
-pnpm --filter ui test    # unit tests, src/**/*.test.ts
-pnpm --filter ui spec    # .fudspec criteria, in a browser
+fudic test --project ui    # unit tests, src/**/*.test.ts
+fudic spec --project ui    # .fudspec criteria, in a browser
 ```
 
 ## Add a component

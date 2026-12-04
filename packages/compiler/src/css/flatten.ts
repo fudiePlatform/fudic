@@ -212,14 +212,21 @@ function pathOf(spec: string): string {
   return cut === -1 ? spec : spec.slice(0, cut);
 }
 
-/** `url`, written in the file `from`, as a specifier relative to the `.fud`. */
+/**
+ * `url`, written in the file `from`, as a specifier relative to the `.fud`.
+ *
+ * A file of a scoped package (`@acme/brand/fonts.css`) keeps its package name: what it points
+ * to is `@acme/brand/fonts/x.woff2`, resolved through the package's `exports` like the sheet
+ * itself. Written `./@acme/…` it would name a folder next to the `.fud` that does not exist.
+ */
 export function joinSpec(from: string, url: string): string {
   const dir = segments(pathOf(from));
   dir.pop();
   const cut = url.search(/[?#]/u);
   const suffix = cut === -1 ? '' : url.slice(cut);
   const joined = segments([...dir, pathOf(url)].join('/')).join('/');
-  return (joined.startsWith('..') ? joined : `./${joined}`) + suffix;
+  const bare = joined.startsWith('..') || joined.startsWith('@');
+  return (bare ? joined : `./${joined}`) + suffix;
 }
 
 // ---------------------------------------------------------------------------

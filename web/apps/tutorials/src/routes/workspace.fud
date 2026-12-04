@@ -66,9 +66,19 @@ cd shop</code></pre>
   shop/
     README.md          what apps/ and libs/ are, and the commands below
     apps/web/          app web, served at /
-    libs/guide/        the style guide, used by every app and library</code></pre>
+    libs/brand/        the brand: favicon, font, and the pieces of the guide you extract
 
-<p>La guía de estilos ya no está dentro de la app: es la librería <code>libs/guide</code>, para que todas las apps se vean igual. Cada proyecto es un paquete de pnpm con su nombre, <code>@@shop/web</code> o <code>@@shop/guide</code>, y <code>pnpm-workspace.yaml</code> los reúne. Las opciones de <code>--workspace</code> están en <a href="/docs/cli/new"><code>fudic new</code></a>.</p>
+  style guide: @@fudic/guide, the one fudic.dev uses — fudic guide list shows its pieces, fudic guide eject &lt;piece&gt; makes one yours
+
+  Installed dependencies (pnpm)
+
+Next
+  cd shop
+  fudic dev          http://localhost:5173/
+  fudic test         unit tests of every project
+  fudic spec         .fudspec criteria of every project</code></pre>
+
+<p>La marca ya no está dentro de la app: es la librería <code>libs/brand</code>, con el favicon y la fuente, para que todas las apps se vean igual. Cada proyecto es un paquete de pnpm con su nombre, <code>@@shop/web</code> o <code>@@shop/brand</code>, y <code>pnpm-workspace.yaml</code> los reúne. Las opciones de <code>--workspace</code> están en <a href="/docs/cli/new"><code>fudic new</code></a>.</p>
 
 <h2 id="lib">2. Una librería con un componente</h2>
 
@@ -80,10 +90,13 @@ npx fudic g component badge --project ui</code></pre>
 </ui-code>
 
 <pre class="output"><code>Created library ui in libs/ui
+
   tag prefix   ui-      fudic g component button --project ui  →  &lt;ui-button&gt;
-  test         pnpm --filter ui test
-  spec         pnpm --filter ui spec
+  test         fudic test --project ui
+  spec         fudic spec --project ui
+
   Installed dependencies (pnpm)
+
 Use it from an app
   fudic add ui --project web          an app you already have
   fudic g app admin --uses ui         a new app
@@ -91,8 +104,8 @@ Use it from an app
 Created &lt;ui-badge&gt; in libs/ui/src/components/ui-badge/
 
   ui-badge.fud            the component
-  ui-badge.test.ts        unit test               pnpm --filter ui test
-  ui-badge.fudspec        acceptance criteria     pnpm --filter ui spec
+  ui-badge.test.ts        unit test               fudic test --project ui
+  ui-badge.fudspec        acceptance criteria     fudic spec --project ui
   ui-badge.fixture.ts     the props the criteria mount it with
 
 Use it in an app
@@ -121,7 +134,7 @@ Use it in an app
 &lt;/ui-badge&gt;</code></pre>
 </ui-code>
 
-<p>Una librería no se sirve: no tiene páginas ni URL. Sus componentes se prueban con sus propios tests, que puedes pasar con <code>pnpm --filter ui test</code>.</p>
+<p>Una librería no se sirve: no tiene páginas ni URL. Sus componentes se prueban con sus propios tests, que puedes pasar con <code>npx fudic test --project ui</code>.</p>
 
 <h2 id="add">3. La app usa la librería</h2>
 
@@ -135,7 +148,7 @@ Use it in an app
   Installed dependencies (pnpm)
   &lt;link rel="component" href="@@shop/ui/ui-badge.fud"&gt;</code></pre>
 
-<p>La CLI añade <code>"@@shop/ui": "workspace:*"</code> a las dependencias de <code>apps/web/package.json</code>, y te da el enlace de cada componente de la librería. Úsalo en la portada de la tienda:</p>
+<p>La CLI añade <code>"@@shop/ui": "workspace:*"</code> a las dependencias de <code>apps/web/package.json</code>, y te da el enlace de cada componente de la librería. Úsalo en la portada de la tienda, que sustituye a la página de bienvenida. Borra también el contador que la acompaña, <code>apps/web/src/components/web-counter/</code>:</p>
 
 <ui-code .path="apps/web/src/routes/index.fud">
 <pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
@@ -160,12 +173,15 @@ Use it in an app
 </ui-code>
 
 <pre class="output"><code>Created app admin in apps/admin
+
   base URL   /admin/     web is at /. Change it with --base
-  uses       ui, guide
+  uses       ui, brand
+
   Installed dependencies (pnpm)
+
 Next
-  pnpm dev                    every app:  http://localhost:5173/  ·  /admin/
-  pnpm --filter admin dev     only admin: http://localhost:5174/admin/</code></pre>
+  fudic dev                   every app:  http://localhost:5173/  ·  /admin/
+  fudic dev --project admin   only admin: http://localhost:5174/admin/</code></pre>
 
 <p>La tienda se sirve en <code>/</code>, así que el panel va en <code>/admin/</code>. Pon la insignia en su portada:</p>
 
@@ -186,20 +202,20 @@ Next
 <p>Desde la raíz del workspace, arranca todo:</p>
 
 <ui-code>
-<pre><code>pnpm dev</code></pre>
+<pre><code>npx fudic dev</code></pre>
 </ui-code>
 
 <pre class="output"><code>fudic dev — 2 apps on one port
 
   admin   starting
   web     starting
-  web     started in 1.9 s
-  admin   started in 1.9 s
+  admin   started in 2.8 s
+  web     started in 2.9 s
 
   web     http://localhost:5173/
   admin   http://localhost:5173/admin/
 
-  ready in 1.9 s · Ctrl+C stops it · fudic dev --port &lt;n&gt; serves on another port</code></pre>
+  ready in 2.9 s · Ctrl+C stops it · fudic dev --port &lt;n&gt; serves on another port</code></pre>
 
 <p>Abre <code>http://localhost:5173/</code> y <code>http://localhost:5173/admin/</code>: cada una con su insignia azul. Ahora cambia el color en la librería, de azul a verde:</p>
 
@@ -209,14 +225,14 @@ Next
 
 <p>Guarda. Las dos apps recargan la página, porque las dos usan el componente:</p>
 
-<pre class="output"><code>  admin   17:05:01 [vite] (ssr) page reload …/libs/ui/src/components/ui-badge/ui-badge.fud
-  web     17:05:01 [vite] (ssr) page reload …/libs/ui/src/components/ui-badge/ui-badge.fud</code></pre>
+<pre class="output"><code>  web     11:59:26 [vite] (ssr) page reload …/libs/ui/src/components/ui-badge/ui-badge.fud
+  admin   11:59:26 [vite] (ssr) page reload …/libs/ui/src/components/ui-badge/ui-badge.fud</code></pre>
 
-<p>Las dos insignias son verdes. Para con Ctrl+C. Los demás comandos de la raíz también recorren el workspace entero. <code>pnpm test</code> pasa los tests de los tres proyectos en una sola ejecución:</p>
+<p>Las dos insignias son verdes. Para con Ctrl+C. Los demás comandos de la raíz también recorren el workspace entero. <code>npx fudic test</code> pasa los tests de los tres proyectos en una sola ejecución:</p>
 
-<pre class="output"><code>fudic test · 3 projects · passed · 6.6 s</code></pre>
+<pre class="output"><code>fudic test · 3 projects · passed · 10.8 s</code></pre>
 
-<p><code>pnpm build</code> construye cada app en su <code>dist/</code>, <code>apps/web/dist</code> y <code>apps/admin/dist</code>, y <code>pnpm preview</code> las sirve juntas en <code>http://localhost:4173/</code>, como <code>fudic dev</code>. Cómo comparte el puerto <code>fudic dev</code> está en <a href="/docs/cli/dev"><code>fudic dev</code></a>, y las opciones de cada comando, en <a href="/docs/cli/generate/app"><code>fudic generate app</code></a>, <a href="/docs/cli/generate/lib"><code>fudic generate lib</code></a> y <a href="/docs/cli/add"><code>fudic add</code></a>.</p>
+<p><code>npx fudic build</code> construye cada app en su <code>dist/</code>, <code>apps/web/dist</code> y <code>apps/admin/dist</code>, y <code>npx fudic preview</code> las sirve juntas en <code>http://localhost:4173/</code>, como <code>fudic dev</code>. Cómo comparte el puerto <code>fudic dev</code> está en <a href="/docs/cli/dev"><code>fudic dev</code></a>, y las opciones de cada comando, en <a href="/docs/cli/generate/app"><code>fudic generate app</code></a>, <a href="/docs/cli/generate/lib"><code>fudic generate lib</code></a> y <a href="/docs/cli/add"><code>fudic add</code></a>.</p>
 
 <h2 id="solution">Solución</h2>
 

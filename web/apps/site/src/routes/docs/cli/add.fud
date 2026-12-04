@@ -34,7 +34,7 @@
 
 <h1><code>fudic add</code></h1>
 
-<p>Añade un módulo opcional de Fudic, o una librería del workspace, a un proyecto que ya tienes. También lo instala. Con <code>agent</code>, configura el <a href="/mcp">MCP de Fudic</a> para tu agente de código.</p>
+<p>Añade un módulo opcional de Fudic, o una librería del workspace, a un proyecto que ya tienes. También lo instala. Con <code>agent</code>, configura el <a href="/mcp/">MCP de Fudic</a> para tu agente de código.</p>
 
 <ui-code>
 <pre><code>fudic add &lt;module&gt;</code></pre>

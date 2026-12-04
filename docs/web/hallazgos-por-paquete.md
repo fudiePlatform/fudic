@@ -19,7 +19,7 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 26 | 25 |  | 1 |
+| @fudic/compiler | 27 | 26 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
 | @fudic/vite | 24 | 23 |  | 1 |
@@ -39,8 +39,8 @@ aparece.
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
-| Documentación | 15 | 13 |  | 2 |
-| **Total** | **180** | **174** |  | **6** |
+| Documentación | 15 | 15 |  | 0 |
+| **Total** | **181** | **177** |  | **4** |
 
 ## Cómo se arreglan
 
@@ -92,11 +92,12 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 ## Clasificación
 
-### @fudic/compiler (26)
+### @fudic/compiler (27)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 3 | `<link href>` con nombre de paquete; `@@` en un atributo del head |
+| ✅ 127 | En un workspace, la `url()` de la fuente de la marca sale con `./@scope/…` y da 404 |
 | ✅ 6 | `style:prop` se acepta y no se emite (→ documentación: los mensajes de FUD0915 y FUD0132) |
 | ✅ 7 | Handler delegado que llama a una prop función: el chunk sale roto |
 | ✅ 8 | Una ruta no puede pasar una prop función |
@@ -373,11 +374,11 @@ Son textos que no cambian lo que hace el código:
 | ✅ 30 | El README de `@fudic/history`, si se decide decir quién apunta las ejecuciones |
 | ✅ 43 | El `.md` de FUD1063 |
 | ✅ 6 | Los mensajes de FUD0915 y FUD0132, que proponen `style:` mientras no se emita |
-| 117 | Los tutoriales `security-headers` y `workspace` citan la salida de antes de `fudic new` y `fudic g app` (`security-headers` ya está; `workspace` hay que rehacerlo) |
+| ✅ 117 | Los tutoriales `security-headers` y `workspace` citan la salida de antes de `fudic new` y `fudic g app` |
 | ✅ 93 | El mensaje de FUD1548 y el comentario de `sw.headers` que escribe `fudic new`: el service worker se instala, pero no pinta |
 | ✅ 94 | Una línea en `FUD0907.md` sobre los globales del navegador |
 | ✅ 125 | El README del repo, el índice de `examples/` y la descripción de `@fudic/transport` |
-| 126 | El README de `examples/basic` y su portada |
+| ✅ 126 | El README de `examples/basic` y su portada |
 
 ## Decisiones pendientes
 

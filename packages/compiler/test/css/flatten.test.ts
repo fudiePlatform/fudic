@@ -134,6 +134,11 @@ describe('joinSpec', () => {
   it('keeps the query and fragment of the URL, and drops those of the file', () => {
     expect(joinSpec('./main.css?inline', 'f.woff2?v=2#x')).toBe('./f.woff2?v=2#x');
   });
+
+  it('keeps the package name of a file of a scoped package', () => {
+    expect(joinSpec('./x', '@shop/brand/fonts.css')).toBe('@shop/brand/fonts.css');
+    expect(joinSpec('@shop/brand/fonts.css', './fonts/a.woff2')).toBe('@shop/brand/fonts/a.woff2');
+  });
 });
 
 describe('the flattened sheet (criterion 5)', () => {

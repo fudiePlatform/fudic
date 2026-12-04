@@ -16,7 +16,8 @@
     "@fudic/guide": "0.0.1",
     "@fudic/ssr": "0.0.1",
     "@fudic/transport": "0.0.1",
-    "@shop/ui": "workspace:*"
+    "@shop/ui": "workspace:*",
+    "@shop/brand": "workspace:*"
   },
   "devDependencies": {
     "@fudic/cli": "0.0.1",

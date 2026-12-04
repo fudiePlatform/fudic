@@ -2159,6 +2159,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   (están en pausa).
 - **Resuelto en `security-headers` el 2026-12-04.** La página y su solución citan la primera línea de ahora, y las 73 soluciones sin `sw.json` también.
 - **Vuelto a comprobar el 2026-12-04.** `workspace` está más desfasado de lo que dice arriba: `fudic new --workspace` crea `libs/brand` y no `libs/guide`, y su salida y la de `fudic g lib` son otras. Hay que rehacer el tutorial con la skill `tutorial-web`. Queda eso.
+- **Resuelto el 2026-12-04.** `workspace` rehecho con la CLI de ahora, cada salida de una ejecución real: `libs/brand` en lugar de `libs/guide`, la portada de bienvenida sustituida y su `web-counter` borrado, `fudic test --project ui`, `fudic dev` y `fudic build`. Su solución, en `tutorials/workspace/`. Al rehacerlo salió el 127.
 
 ## 118. El `next` del MCP retrocede de fase y no deja elegir pieza
 
@@ -2342,4 +2343,20 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   tiene dos tarjetas «wip» que dicen que la signal en una prop «todavía no funciona» y citan el
   BUG-12, y escribe `@@server load`, que hoy es el `load` del `.fudapi`.
 - **Qué debería hacer.** Rehacer el README y la portada con lo que enseña hoy el ejemplo.
+- **Resuelto el 2026-12-04.** El README cuenta el ejemplo de hoy: su árbol, las rutas por tema, el manifiesto con `headers`, `nosw/`, `h2/` y `node-server.mjs`. La portada ya no tiene tarjetas «wip», y la portada, `/about` y `/blog` hablan del `load` del `.fudapi` y no de `@server load`.
+
+## 127. En un workspace, la fuente de la marca sale rota en cada página
+
+- **Qué pasó.** Rehaciendo el tutorial `workspace` (2026-12-04): `fudic dev` y `fudic build`
+  avisan en cada app `FUD0363: asset "./@shop/brand/fonts/inter-tight-wght-400-600.woff2" not
+  found`, y no es solo un aviso: el `@font-face` de la página sale con
+  `src:url(./@shop/brand/fonts/…)`, que da 404, así que la fuente de la marca nunca se aplica.
+  La precarga sí sale bien. El layout enlaza `@shop/brand/fonts.css` por nombre de paquete, y al
+  meter la hoja en la página `joinSpec` (`packages/compiler/src/css/flatten.ts`) le pone `./`
+  delante a la ruta de su `url(./fonts/…)`, que deja de ser un paquete. Una app sola no lo ve,
+  porque su marca está en `src/brand/` y se enlaza con ruta relativa.
+- **Qué debería hacer.** Que una `url()` de una hoja de un paquete con scope siga siendo del
+  paquete y se resuelva por sus `exports`.
+- **Resuelto el 2026-12-04.** `joinSpec` deja sin `./` una ruta que empieza por `@scope/…`. El
+  `@font-face` sale con `/assets/inter-tight-…woff2`, sin avisos.
 
