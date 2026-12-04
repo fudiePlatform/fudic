@@ -4,9 +4,9 @@
  *
  * **Developer surface is deliberately just `(name, detail?)`** — the channel name
  * and an optional detail, nothing else. The host is NEVER part of the type the
- * developer imports into `@client`: exposing it (as a `host` parameter or a
+ * developer imports into a `@code` block: exposing it (as a `host` parameter or a
  * visible `this`) would leak a compiler concern into user code and confuse
- * everyone. The compiler injects the host, invisibly: inside a compiled `@client`,
+ * everyone. The compiler injects the host, invisibly: in any compiled `@code` that imports it,
  * `emit('carrito', p)` is rewritten to `emit.call(host, 'carrito', p)`, so the host
  * arrives as `this`. The exported type stays honest: only channel + detail.
  *

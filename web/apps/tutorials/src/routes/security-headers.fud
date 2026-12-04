@@ -59,7 +59,7 @@ cd my-app</code></pre>
 
 <p>En la raíz de la app hay un fichero <code>page.headers</code>. Son las cabeceras que lleva cada página, escritas como texto:</p>
 
-<pre class="output"><code># The headers of every page: what the server sends and what the Service Worker paints.
+<pre class="output"><code># The headers of every page, as the server sends them.
 # The 103 Early Hints carry only the Content-Security-Policy and the Referrer-Policy.
 # &#123;nonce&#125; is the nonce of each response: fudic writes it on its own scripts and styles.
 

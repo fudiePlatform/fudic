@@ -30,7 +30,8 @@ X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 `,
   sw: `# The headers of /fudic-sw.js. A Service Worker does not inherit the page's policy.
-# 'unsafe-eval' is what lets it link the route chunks: without it the app is served without it.
+# 'unsafe-eval' is what lets it link the route chunks: without it the worker installs
+# but paints no page, and every page goes to the server.
 
 Content-Security-Policy:
   default-src 'self'

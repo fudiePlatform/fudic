@@ -142,7 +142,8 @@ npx fudic preview</code></pre>
 <p>Para pintar una página, el service worker carga su código cuando se visita, y eso necesita <code>'unsafe-eval'</code> en su Content Security Policy. Está en <code>sw.headers</code>, en la raíz:</p>
 
 <pre class="output"><code># The headers of /fudic-sw.js. A Service Worker does not inherit the page's policy.
-# 'unsafe-eval' is what lets it link the route chunks: without it the app is served without it.
+# 'unsafe-eval' is what lets it link the route chunks: without it the worker installs
+# but paints no page, and every page goes to the server.
 
 Content-Security-Policy:
   default-src 'self'
@@ -154,7 +155,7 @@ Content-Security-Policy:
 <pre><code>pnpm build</code></pre>
 </ui-code>
 
-<pre class="output"><code>[plugin fudic] sw.headers:6:3 - warning FUD1548: script-src blocks the Service Worker linker, which needs 'unsafe-eval': the app is served without its Service Worker
+<pre class="output"><code>[plugin fudic] sw.headers:7:3 - warning FUD1548: script-src blocks the Service Worker linker, which needs 'unsafe-eval': the Service Worker installs but paints no page, and every page goes to the server
 
   https://fudic.dev/docs/reference/diagnostics/FUD1548</code></pre>
 

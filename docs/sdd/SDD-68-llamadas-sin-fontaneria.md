@@ -88,6 +88,10 @@ mismo mecanismo, y el `effect` sale arreglado con ella.
 
 ### 3.1. `task`
 
+> **Corregido por [SDD-74](./SDD-74-errores-en-la-pagina.md).** `run()` ya no devuelve
+> `R | undefined`: devuelve un `TaskResult<R>`, que dice con `ok` si la llamada salió bien. Lo
+> mismo vale para lo que dicen de `undefined` §4.2 y §4.5.
+
 ```ts
 // @fudic/core
 export type TaskState = 'idle' | 'pending' | 'done' | 'cancelled' | 'failed';
@@ -215,6 +219,9 @@ lista. El emit envuelve con `owned` el `@code` de un componente y de una ruta, y
 
 ### 4.2. `latest`: gana la última
 
+> **Corregido por [SDD-74](./SDD-74-errores-en-la-pagina.md).** La llamada sustituida no resuelve
+> con `undefined` sino con `{ ok: false, status: 'cancelled' }`.
+
 Es el modo de un `get` y de cualquier `Callable` sin `method`.
 
 - Una llamada nueva **aborta la que está en vuelo** y empieza.
@@ -258,6 +265,9 @@ otro. El servidor acaba con el último.
 
 ### 4.5. `cancel()`
 
+> **Corregido por [SDD-74](./SDD-74-errores-en-la-pagina.md).** Lo cancelado y lo descartado no
+> resuelven con `undefined` sino con `{ ok: false, status: 'cancelled' }`.
+
 - Aborta la llamada en vuelo con su `AbortController`.
 - En `queue`, descarta también las que esperaban: no se mandan y su `run` se resuelve con
   `undefined`.
@@ -282,6 +292,9 @@ escribe una señal y nadie pulsa un botón, así que nunca llama: `state()` es `
 es `initial`. El navegador hidrata desde el mismo punto.
 
 ### 4.8. Una mutación repinta la página
+
+> **Aclaración.** No toda mutación repinta: solo una llamada cuyo `invalidates` nombra la página
+> actual. Un `post` sin `invalidates` no avisa, como dice el punto 1.
 
 1. **El stub avisa.** Después de `invalidate(…)` (`fn.ts:147-148`), si la página actual está entre
    las rutas invalidadas (concreta o por patrón, con la misma comparación que usa el Service

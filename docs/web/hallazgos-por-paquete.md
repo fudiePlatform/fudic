@@ -39,8 +39,8 @@ aparece.
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
-| Documentación | 13 | 7 |  | 6 |
-| **Total** | **178** | **168** |  | **10** |
+| Documentación | 15 | 13 |  | 2 |
+| **Total** | **180** | **174** |  | **6** |
 
 ## Cómo se arreglan
 
@@ -363,19 +363,21 @@ Son textos que no cambian lo que hace el código:
 
 | Nº | Qué |
 |---|---|
-| 24 | SDD con texto superado y sin la nota «Corregido por…»: 56, 60, 68, 69 y 20 |
+| ✅ 24 | SDD con texto superado y sin la nota «Corregido por…»: 56, 60, 68, 69 y 20 |
 | ✅ 22 | Diagnósticos desfasados (FUD0392, FUD0397, FUD0398, FUD1340, FUD1097), comentarios de `@fudic/vite` y de `bootstrap.ts` (`strategy()` ya salió de `@fudic/core`) |
-| 38 | TSDoc que no dice lo que hace el código: `date`, `tracking`, `emit`, `Task.progress`, `Control.dirty`, `Validator`, `token()`, `CookieOptions.secure` |
-| 27 | `/formularios` y el README de `@fudic/forms` |
+| ✅ 38 | TSDoc que no dice lo que hace el código: `date`, `tracking`, `emit`, `Task.progress`, `Control.dirty`, `Validator`, `token()`, `CookieOptions.secure` |
+| ✅ 27 | `/formularios` y el README de `@fudic/forms` |
 | ✅ 12 | El orden de los middlewares en `node-server.mjs` y en el README de `@fudic/server` |
 | ✅ 46 | El comentario de `terms/given/route.js` y el README de `@fudic/terms` |
 | ✅ 20 | `packages/mcp/guide/config.md:53` |
 | ✅ 30 | El README de `@fudic/history`, si se decide decir quién apunta las ejecuciones |
-| 43 | El `.md` de FUD1063 |
+| ✅ 43 | El `.md` de FUD1063 |
 | ✅ 6 | Los mensajes de FUD0915 y FUD0132, que proponen `style:` mientras no se emita |
-| 117 | Los tutoriales `security-headers` y `workspace` citan la salida de antes de `fudic new` y `fudic g app` |
-| 93 | El mensaje de FUD1548 y el comentario de `sw.headers` que escribe `fudic new`: el service worker se instala, pero no pinta |
+| 117 | Los tutoriales `security-headers` y `workspace` citan la salida de antes de `fudic new` y `fudic g app` (`security-headers` ya está; `workspace` hay que rehacerlo) |
+| ✅ 93 | El mensaje de FUD1548 y el comentario de `sw.headers` que escribe `fudic new`: el service worker se instala, pero no pinta |
 | ✅ 94 | Una línea en `FUD0907.md` sobre los globales del navegador |
+| ✅ 125 | El README del repo, el índice de `examples/` y la descripción de `@fudic/transport` |
+| 126 | El README de `examples/basic` y su portada |
 
 ## Decisiones pendientes
 

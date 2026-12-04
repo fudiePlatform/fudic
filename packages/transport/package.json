@@ -1,7 +1,7 @@
 {
   "name": "@fudic/transport",
   "version": "0.0.1",
-  "description": "Three-thread client transport shell for fudic — a UI framework based on Declarative Shadow DOM.",
+  "description": "The client shell of fudic — a Service Worker that renders each route from its linked chunk and its data, streaming the HTML.",
   "type": "module",
   "license": "MIT",
   "author": "Pedro Hurtado",

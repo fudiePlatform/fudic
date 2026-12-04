@@ -501,6 +501,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   - SDD-20 §3 y §4.2: el manifiesto ya no lleva `chunk`, `data`, `html` ni `csp`, y las cachés
     llevan el id de la app.
 - **Qué debería hacer.** Anotar cada uno con la SDD que lo corrige, como ya se hace en otros.
+- **Resuelto el 2026-12-04.** Cada pasaje lleva su nota «Corregido por…» con la SDD o el BUG que lo cambió: SDD-60 y SDD-73/87 en el 56; SDD-81, SDD-80 y SDD-67 en el 60; SDD-74 en el 68 (y una aclaración en §4.8); SDD-81 y SDD-90 en el 69; SDD-27, BUG-02, SDD-84 y BUG-33 en el 20.
 
 ## 25. Un control-componente entrega a un `<form>` ajeno el valor convertido en texto
 
@@ -532,6 +533,7 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   `validity interacted | rules`) y se titula «5 · Formularios». El README de `@fudic/forms` habla de
   las reglas de un grupo como «its second argument», del API de builders que ya no es pública.
 - **Qué debería hacer.** Ponerlos al día con el `.fudapi`.
+- **Resuelto el 2026-12-04.** `/formularios` se titula «Formularios», dice que el formulario lo declara `forms/user.fudapi` y habla de `validity interacted | rules`. El README de `@fudic/forms` ya no habla del segundo argumento de un grupo sino de su `summary`.
 
 ## 28. ~~`FUD1552` sobre el runtime, que lleva la versión en la URL~~ (duplicado del nº 5)
 
@@ -688,6 +690,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
     `fudic dev` y `fudic preview` sin HTTPS lo ponen a `false` (`packages/vite/src/plugin.ts:584-591`).
 - **Cómo se resolvió en la web.** La Referencia dice lo que hace el código.
 - **Qué debería hacer.** Poner al día cada TSDoc.
+- **Resuelto el 2026-12-04.** Los ocho TSDoc dicen lo que hace el código: `date` sin `FUD0912`, `tracking` con `untrack` en vez de `peek()`, `emit` en cualquier `@code`, `Control.dirty` contra el valor de referencia que mueven `$set` y `reset(v)`, `Validator` generado desde el `.fudapi`, `token()` con lo que se publica guardado por nombre, y `CookieOptions.secure` con lo que hacen `fudic dev` y `fudic preview`. `Task.progress` ya era cierto desde el 39.
 
 ## 39. `Task.progress` no vuelve a `null` al terminar una llamada
 
@@ -1731,6 +1734,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   dice lo que pasa de verdad: «el Service Worker se instala pero no pinta ninguna página».
 - **Qué debería hacer.** Que el mensaje y el comentario digan lo mismo que la Documentación: que
   el service worker no podrá pintar ninguna página y todas irán al servidor.
+- **Resuelto el 2026-12-04.** `FUD1548` dice «the Service Worker installs but paints no page, and every page goes to the server», y lo mismo el comentario de `sw.headers`, su `.md`, la guía del MCP y las copias de la web y de los tutoriales. El aviso del tutorial `offline` cita la línea nueva (`sw.headers:7:3`).
 
 ## 94. `FUD0907` sobre `window` no dice que solo existe en el navegador
 
@@ -2153,6 +2157,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
     `fudic new --workspace` dicen ahora `fudic dev`.
 - **Qué debería hacer.** Rehacer esos pasos con la CLI de ahora cuando se retomen los tutoriales
   (están en pausa).
+- **Resuelto en `security-headers` el 2026-12-04.** La página y su solución citan la primera línea de ahora, y las 73 soluciones sin `sw.json` también.
+- **Vuelto a comprobar el 2026-12-04.** `workspace` está más desfasado de lo que dice arriba: `fudic new --workspace` crea `libs/brand` y no `libs/guide`, y su salida y la de `fudic g lib` son otras. Hay que rehacer el tutorial con la skill `tutorial-web`. Queda eso.
 
 ## 118. El `next` del MCP retrocede de fase y no deja elegir pieza
 
@@ -2312,3 +2318,28 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   copia. `dom/styles.ts` y `ruleChains` entran en las excepciones de siempre (los helpers del
   renderer y la mitad de servidor de `http`). Los cuatro checks en verde, y los 359 e2e de
   `examples/basic` pasan.
+
+## 125. El README del repo, el índice de `examples/` y la descripción de `@fudic/transport`, desfasados
+
+- **Qué pasó.** Al revisar la documentación (2026-12-04): el `README.md` de la raíz decía «initial
+  scaffolding (SDD-00)», listaba seis paquetes de treinta y uno, daba a `@fudic/core` la
+  hidratación como pendiente y a `@fudic/transport` un «shell de tres hilos» con Web Worker, que
+  salió en SDD-20. `examples/README.md` no tenía `fudapi-editor`, `vista-errores` ni
+  `pieces-bench`, y anunciaba una plantilla `create-fudic`. El `package.json` de
+  `@fudic/transport` seguía diciendo «Three-thread».
+- **Qué debería hacer.** Contar lo que hay hoy.
+- **Resuelto el 2026-12-04.** El README presenta Fudic, enlaza fudic.dev, lista todos los paquetes por
+  área y las carpetas `examples/`, `tutorials/`, `web/` y `docs/sdd/`, con los scripts de ahora.
+  El índice de `examples/` tiene los seis ejemplos, y `@fudic/transport` se describe como el
+  Service Worker que pinta las rutas.
+
+## 126. El README de `examples/basic` y su portada cuentan el ejemplo de hace meses
+
+- **Qué pasó.** Al revisar la documentación (2026-12-04): `examples/basic/README.md` dice que
+  la hidratación «aún no existe» y cierra con «Qué NO hay aquí: hidratación»; su árbol de
+  ficheros y su tabla de rutas solo tienen `/`, `/about` y `/blog`, de unas treinta rutas, y el
+  manifiesto «build id, CSP y rutas» ya lleva `headers`. La portada (`src/routes/index.fud`)
+  tiene dos tarjetas «wip» que dicen que la signal en una prop «todavía no funciona» y citan el
+  BUG-12, y escribe `@@server load`, que hoy es el `load` del `.fudapi`.
+- **Qué debería hacer.** Rehacer el README y la portada con lo que enseña hoy el ejemplo.
+

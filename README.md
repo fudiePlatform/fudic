@@ -1,28 +1,40 @@
 # fudic
 
-A UI framework based on **Declarative Shadow DOM**.
+A UI framework built on web standards: **Declarative Shadow DOM**, Custom Elements and the
+Service Worker. A component is one `.fud` file — HTML, scoped CSS and `@` constructs in a
+Razor-style syntax — that compiles to HTML with its shadow roots already written, so a page
+paints with zero JavaScript and a component hydrates only when it is needed. The server contract of a
+route or a component (its `load`, its functions, its forms) is declared in a `.fudapi`, and its
+acceptance criteria in a `.fudspec`.
 
-> Status: initial scaffolding (SDD-00). The roadmap lives in [`docs/sdd/`](./docs/sdd/INDEX.md).
-
-This repository is a **pnpm monorepo**. Packages live under [`packages/`](./packages) and
-runnable demo apps under [`examples/`](./examples).
+Documentation, tutorials and the reference: [fudic.dev](https://fudic.dev). The specs that guide
+the implementation live in [`docs/sdd/`](./docs/sdd/INDEX.md).
 
 ## Packages
 
-| Package | Path | Description |
-|---|---|---|
-| [`@fudic/compiler`](./packages/compiler) | `packages/compiler` | Compiler for `.fud` files. |
-| [`@fudic/dom`](./packages/dom) | `packages/dom` | Isomorphic DOM contract + browser adapter. |
-| [`@fudic/ssr`](./packages/ssr) | `packages/ssr` | Server-side rendering adapter (streaming serializer). |
-| [`@fudic/core`](./packages/core) | `packages/core` | Client runtime (signals; hydration is pending). |
-| [`@fudic/transport`](./packages/transport) | `packages/transport` | Three-thread client shell (main · Service Worker · Web Worker). |
-| [`@fudic/vite`](./packages/vite) | `packages/vite` | Vite plugin: filesystem routing, SSG, the three-thread bootstraps. |
+This repository is a **pnpm monorepo**. Everything a project installs is under
+[`packages/`](./packages):
 
-## Examples
+| Area | Packages |
+|---|---|
+| Language | [`compiler`](./packages/compiler) (`.fud`), [`api`](./packages/api) (`.fudapi`), [`spec`](./packages/spec) (`.fudspec`), [`diagnostics`](./packages/diagnostics) (every `FUDnnnn` code) |
+| Runtime | [`core`](./packages/core) (signals, tasks, pipes), [`dom`](./packages/dom) (DOM contract and hydration), [`ssr`](./packages/ssr) (streaming serializer), [`transport`](./packages/transport) (the Service Worker that renders routes) |
+| Server | [`server`](./packages/server) (pages, data and functions from a `Request` to a `Response`), [`http`](./packages/http) (server functions and middlewares), [`di`](./packages/di), [`forms`](./packages/forms), [`i18n`](./packages/i18n) |
+| Build and tooling | [`vite`](./packages/vite) (the Vite plugin), [`cli`](./packages/cli) (`fudic new`, `fudic dev`, `fudic g`…), [`config`](./packages/config), [`conventions`](./packages/conventions), [`resolve`](./packages/resolve), [`baseline`](./packages/baseline), [`formatter`](./packages/formatter), [`guide`](./packages/guide) (the style guide) |
+| Tests | [`testing`](./packages/testing) (unit tests in vitest), [`terms`](./packages/terms) (the words `.fudspec` criteria are written with), [`workbench`](./packages/workbench), [`history`](./packages/history) (`.fudlog`) |
+| Editor and agents | [`language-core`](./packages/language-core), [`typecheck`](./packages/typecheck), [`language-server`](./packages/language-server), [`vscode`](./packages/vscode) (the VS Code extension), [`mcp`](./packages/mcp) (the MCP server) |
 
-| Example | Path | What it shows |
-|---|---|---|
-| [`basic`](./examples/basic) | `examples/basic` | A real app with `vite dev` / `build` / `preview`: filesystem routing, static + incremental SSG, scoped-CSS components, zero framework JS on the page. |
+All of them are published as `@fudic/<name>` except `vscode`, and [`tsconfig`](./packages/tsconfig),
+the strict TypeScript base the packages share.
+
+## Also in the repo
+
+| Folder | What it is |
+|---|---|
+| [`examples/`](./examples) | Apps that exercise the framework end to end; `pnpm build` builds them after the packages, so a broken example breaks the build. |
+| [`tutorials/`](./tutorials) | The finished project of every tutorial on [fudic.dev/tutorials](https://fudic.dev/tutorials). |
+| [`web/`](./web) | fudic.dev itself: a fudic workspace with the documentation, the tutorials and the MCP guide. |
+| [`docs/sdd/`](./docs/sdd/INDEX.md) | The specs (in Spanish) and the progress log. |
 
 ## Requirements
 
@@ -35,8 +47,12 @@ runnable demo apps under [`examples/`](./examples).
 pnpm install      # install all workspace dependencies
 pnpm typecheck    # strict type-check across packages
 pnpm test         # run every package's test suite
-pnpm build        # build every package
+pnpm coverage     # the same, with coverage and its thresholds
+pnpm build        # build every package, then the examples
+pnpm test:e2e     # the end-to-end tests of examples/basic, in a real browser
 ```
+
+One package at a time: `pnpm --filter @fudic/compiler test`.
 
 ## Local registry (Verdaccio)
 

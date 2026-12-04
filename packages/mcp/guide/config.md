@@ -152,7 +152,8 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 - Under `vite dev` the page goes without its CSP and without HSTS; `vite preview` sends them all.
 
 `sw.headers` holds the worker's own policy, `script-src 'self' 'unsafe-eval'`: without
-`'unsafe-eval'` the worker cannot link the route chunks and the app is served without it.
+`'unsafe-eval'` the worker cannot link the route chunks: it installs but paints no page, and every
+page goes to the server.
 
 fudic sends these itself, and writing them is `FUD1542`: `Content-Type`, `Content-Length`,
 `Transfer-Encoding`, `Location` and `Set-Cookie` in all three; `Link` in `page.headers`;

@@ -5,9 +5,8 @@
  * `effect` runs with its own consumer installed and hands the previous one back
  * on the way out.
  *
- * A tracked read is `sig()`; `sig.peek()` never looks at the active consumer.
- * That is the whole difference between the two, and until this module existed
- * they were the same function.
+ * A tracked read is `sig()`; the same call inside `untrack(() => …)` runs with no
+ * active consumer and registers nothing.
  */
 
 /** Something a consumer can depend on: versioned, and resolvable to leaf signals. */
