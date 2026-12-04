@@ -62,6 +62,9 @@ const FRONTIERS: Readonly<Record<string, string>> = {
   'src/contract/wire.ts': 'contract',
   'src/errors.ts': 'contract',
   'src/client/send.ts': 'contract',
+  // What marks an `html` field (finding 40): the client codec of `contract` and the frames of
+  // `bin` both reach it, and one copy is what keeps the two from drifting apart.
+  'src/wire/html.ts': 'contract',
 };
 
 /** Absolute path → the piece that owns it, resolved once so the hook below is a lookup. */

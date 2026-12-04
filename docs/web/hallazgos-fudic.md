@@ -631,6 +631,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   pasa.
 - **Qué debería hacer.** Averiguar por qué la ruta `/ciclo` no hidrata al cargar en la preview
   (su `effect` de nivel superior), o, si cambió a propósito, poner al día el test.
+- **Resuelto el 2026-12-04.** Nueve de los diez ya pasaban: la ruta hidrata y escribe sus hooks.
+  El décimo («to another page for good») contaba con que un listener de `unload` saca la página
+  de la bfcache, y el Chrome de hoy la guarda igual (`pagehide` llega con `persisted: true`), así
+  que `onDispose` no corre, y es lo correcto. El test saca ahora la página de la bfcache con una
+  ventana que ella abrió y conserva. Los diez pasan, también repetidos tres veces.
 
 ## 36. `fudic spec` no ejecuta nada en `examples/basic`
 
@@ -639,6 +644,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   (`fudic-workbench run --pass-with-no-specs`) que sí deja `fudic new`. Con
   `pnpm exec fudic-workbench run` los 29 criterios pasan.
 - **Qué debería hacer.** Añadir el script `spec` al ejemplo, para que se pruebe como cualquier app.
+- **Resuelto el 2026-12-04.** El ejemplo tiene el script `spec` de `fudic new` en lugar de
+  `test:spec`, y el README de `@fudic/workbench` lo enseña así. `fudic spec` en `examples/basic`:
+  29 criterios, 29 pasan.
 
 ## 37. `load` no ve la query string de una página `ssr`
 
@@ -2284,3 +2292,23 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   con `void reader.cancel()`, y ese rechazo quedaba sin capturar, lo que en Node basta para tumbar
   el proceso. Ahora se recoge.
 
+## 124. Ningún formulario hidrata en el build: una pieza del runtime pide un nombre que la otra no exporta
+
+- **Qué pasó.** Cerrando `examples/basic` (2026-12-04), los e2e de formularios fallan todos:
+  `app-form` no llega a hidratar. En la consola, `The requested module
+  '/_fudic/0.0.1-…/forms/typed.js' does not provide an export named 'INTEGER_RANGES'`. Desde el
+  arreglo del 74 (2026-12-01), `src/contract/text.ts` lee `INTEGER_RANGES` de `typed/range.ts`,
+  que viaja dentro de la pieza `forms/typed` sin exportarse, así que `forms/contract` lo pide a
+  una URL que no lo tiene. No lo vio nadie porque `examples/basic` no compilaba desde el 111 y
+  sus e2e no corrían. El check de las piezas (`examples/pieces-bench/check.mjs`, dentro de
+  `pnpm build`) solo miraba que la URL existiera, no el nombre; y tenía además seis fallos
+  acumulados: `dom/styles.ts` y `http/wire/html.ts` en dos piezas, y `styleText`,
+  `withDeclaration`, `ruleChains` y `markFields` sin pieza.
+- **Qué debería hacer.** Publicar el nombre en su pieza, y que el check compruebe cada nombre
+  importado contra lo que exporta la pieza de destino.
+- **Resuelto el 2026-12-04.** `bundle/typed.ts` exporta `INTEGER_RANGES`. El check comprueba
+  ahora cada nombre que una pieza importa de otra. `http/wire/html.ts` es de la pieza `contract`,
+  que exporta `markHtml` y `markFields`, y `http/bin` los importa de ella en vez de llevar una
+  copia. `dom/styles.ts` y `ruleChains` entran en las excepciones de siempre (los helpers del
+  renderer y la mitad de servidor de `http`). Los cuatro checks en verde, y los 359 e2e de
+  `examples/basic` pasan.

@@ -89,16 +89,16 @@ When it does not open:
 
 ## From the command line
 
-Add a script to the app's `package.json`:
+`fudic new` writes this script in the app's `package.json`; add it to an app that lacks it:
 
 ```json
-"scripts": { "test:spec": "fudic-workbench run" }
+"scripts": { "spec": "fudic-workbench run --pass-with-no-specs" }
 ```
 
 And run it from the app's folder:
 
 ```sh
-pnpm test:spec                                   # every .fudspec of the app
+pnpm spec                                        # every .fudspec of the app (or `fudic spec`)
 pnpm exec fudic-workbench run src/components     # the ones under a folder
 pnpm exec fudic-workbench run src/components/app-card.fudspec
 pnpm exec fudic-workbench run --browser msedge   # in another browser

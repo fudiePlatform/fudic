@@ -3,8 +3,8 @@
 Resumen de la conversación del 2026-11-26 sobre [hallazgos-fudic.md](hallazgos-fudic.md): la
 clasificación por paquete, cómo se van a arreglar y por qué los tests al 100 % no los cazaron.
 Del 84 al 106, los que salieron al terminar los tutoriales, se añadieron el 2026-11-27. Del 118 al
-121, los de las pruebas del MCP (`apptest`) y las opiniones de Claude y Grok, el 2026-12-03. El 122 y
-el 123, el 2026-12-04.
+121, los de las pruebas del MCP (`apptest`) y las opiniones de Claude y Grok, el 2026-12-03. Del 122 al
+124, el 2026-12-04.
 
 Clasifica también los de [hallazgos-cli.md](hallazgos-cli.md), que tiene su propia numeración.
 Para distinguirlos, aquí llevan delante «CLI-»: «CLI-6» es el nº 6 de `hallazgos-cli.md`, y un
@@ -29,7 +29,7 @@ aparece.
 | @fudic/core | 4 | 4 |  | 0 |
 | @fudic/dom | 2 | 2 |  | 0 |
 | @fudic/api | 5 | 5 |  | 0 |
-| @fudic/forms | 3 | 3 |  | 0 |
+| @fudic/forms | 4 | 4 |  | 0 |
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
@@ -38,9 +38,9 @@ aparece.
 | @fudic/mcp | 10 | 10 |  | 0 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
-| examples/basic | 3 | 1 |  | 2 |
+| examples/basic | 3 | 3 |  | 0 |
 | Documentación | 13 | 7 |  | 6 |
-| **Total** | **177** | **165** |  | **12** |
+| **Total** | **178** | **168** |  | **10** |
 
 ## Cómo se arreglan
 
@@ -225,12 +225,13 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 74 | `{min}` y `{max}` en `messages` pintan el nombre del tipo |
 | ✅ 77 | FUD1080 dice «unknown rule» cuando falta `@fudic/forms` |
 
-### @fudic/forms (3)
+### @fudic/forms (4)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 25 | `setFormValue(String(value))` para un `File`, una lista o un `bool` |
 | ✅ 41 | `Progress` y `Patch` no se exportan |
+| ✅ 124 | Ningún formulario hidrata en el build: `forms/contract` pide `INTEGER_RANGES` a `forms/typed`, que no lo exporta (y el check de piezas, ampliado) |
 | ✅ 104 | Una regla `runs remote` no se ejecuta en un test con el formulario solo: pregunta al servidor en memoria (→ `testing`, `http`) |
 
 ### @fudic/http (3)
@@ -352,8 +353,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 | Nº | Hallazgo |
 |---|---|
-| 35 | Los diez tests e2e de `/ciclo` fallan |
-| 36 | Falta el script `spec` |
+| ✅ 35 | Los diez tests e2e de `/ciclo` fallan |
+| ✅ 36 | Falta el script `spec` |
 | ✅ 111 | No compila: `app-card` y `di-owner` tienen encabezados dentro (`FUD1445`) |
 
 ### Documentación

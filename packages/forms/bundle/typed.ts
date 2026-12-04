@@ -29,3 +29,7 @@ export { date } from '../src/typed/date.js';
 export { arr } from '../src/typed/arr.js';
 export { file } from '../src/typed/file.js';
 export { files } from '../src/typed/files.js';
+// Not a coercion: the bounds of each integer width, which `forms/contract` reads to say a
+// message's `{min}` and `{max}` (finding 74). It lives in `range.ts`, inside this piece, so this
+// piece is where it is published from.
+export { INTEGER_RANGES } from '../src/typed/range.js';

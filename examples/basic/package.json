@@ -15,7 +15,7 @@
     "preview:nosw:h2": "vite preview --config h2/nosw.config.ts",
     "test": "vitest run && tsc --noEmit",
     "test:watch": "vitest",
-    "test:spec": "fudic-workbench run",
+    "spec": "fudic-workbench run --pass-with-no-specs",
     "test:e2e": "vite build && vite build --config nosw/vite.config.ts && playwright test",
     "test:e2e:trace": "playwright test -g trace"
   },

@@ -157,9 +157,10 @@ test.describe('leaving the page (criteria 27, 28)', () => {
     await open(page);
     await page.evaluate(() => {
       sessionStorage.removeItem('ciclo-dispose');
-      // An `unload` listener takes a page out of the bfcache in Chrome: this leave is final, and
-      // pagehide arrives with persisted === false.
-      addEventListener('unload', () => undefined);
+      // A window this page opened and still holds takes it out of the bfcache in Chrome: this
+      // leave is final, and pagehide arrives with persisted === false. (An `unload` listener no
+      // longer does: Chrome keeps the page in the bfcache all the same.)
+      (window as unknown as { __popup: Window | null }).__popup = open('about:blank');
     });
     await page.locator('a.fuera').click();
     await page.waitForURL('**/about');
