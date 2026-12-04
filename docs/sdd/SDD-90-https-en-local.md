@@ -1,6 +1,6 @@
 # SDD-90 — HTTPS en local: un certificado de desarrollo y el proxy en HTTP/2
 
-> **Estado:** `Borrador`.
+> **Estado:** `Listo` (2026-12-04) — [tareas](./SDD-90-Task.md).
 > **Paquetes:** `@fudic/cli` · `@fudic/server` · `@fudic/vite` · `@fudic/diagnostics` ·
 > documentación y tutoriales
 > **Depende de:** BUG-50 (`fudic dev` y `fudic preview` de un workspace, con su proxy), SDD-73 (el
@@ -177,23 +177,31 @@ Y la CLI arranca cada preview con `FUDIC_FRONT=https` en su entorno.
 |---|---|---|---|
 | Windows | `certutil -user -addstore Root <crt>`: almacén del usuario, sin administrador; Windows pide confirmarlo | `certutil -user -verifystore Root <serie>` | `certutil -user -delstore Root <serie>` |
 | macOS | `security add-trusted-cert -r trustRoot -k <llavero de inicio de sesión> <crt>`; pide la contraseña | `security verify-cert -c <crt>` | `security delete-certificate -Z <huella>` |
-| Linux | Como .NET 9: copia el certificado a `~/.fudic/https/trust/` y dice que `SSL_CERT_DIR` lo incluya (OpenSSL, `curl`, Node); con `certutil` (NSS) lo añade a `~/.pki/nssdb` (Chrome) y a cada perfil de Firefox; sin `certutil`, `FUD1603` | Mira cada sitio donde se añadió | Lo quita de cada uno y borra los ficheros |
+| Linux | Como .NET 9: copia el certificado a `~/.fudic/https/trust/` y dice que `SSL_CERT_DIR` lo incluya (OpenSSL y `curl`); con `certutil` (NSS) lo añade a `~/.pki/nssdb` (Chrome) y a cada perfil de Firefox; sin `certutil`, `FUD1603` | Mira cada sitio donde se añadió | Lo quita de cada uno y borra los ficheros |
 
-- **Firefox en Windows y macOS.** Si no lee el almacén del sistema, `--trust` hace lo necesario
-  para que lo lea. Cómo, se decide al comprobarlo en las tres máquinas (§4.6).
+- **Firefox en Windows y macOS.** Lee el almacén del sistema con la preferencia
+  `security.enterprise_roots.enabled`. Fudic no toca la configuración de Firefox: si en una máquina
+  no confía, `fudic cert --check` lo dice y nombra esa preferencia. El criterio 16 lo comprueba en
+  los tres sistemas.
 - Nunca se toca el almacén de confianza sin `--trust` o `--clean`.
 - Antes de escribir el código de cada sistema, se mira cómo lo hace `dotnet dev-certs` en esa
   versión y se sigue lo mismo, salvo motivo apuntado aquí.
 
 ### 4.2.1. Probado en los tres sistemas
 
-- **Linux, en Docker.** Una imagen Debian con Node, Chromium, Firefox y `libnss3-tools`, y otra sin
-  `libnss3-tools`. Dentro: `fudic cert --trust`, `fudic preview --https`, y Chromium y Firefox en
-  modo headless cargan `https://localhost:4173/` sin error de certificado; `curl` también, con
-  `SSL_CERT_DIR`. Se ejecuta con un script del repo, en local y en CI.
-- **Windows.** En la máquina de Pedro, con el cuadro de confirmación. En CI (un runner de Windows,
-  sin nadie que confirme), el test usa el almacén de la máquina como administrador, que no pregunta.
-- **macOS.** En un runner de macOS de GitHub Actions, que tiene `sudo` sin contraseña.
+- **Linux, en Docker.** `scripts/https-cert/` en la raíz del repo: un `Dockerfile` Debian con Node,
+  Chromium, Firefox y `libnss3-tools`, el mismo sin `libnss3-tools`, y `run.sh`, que construye la
+  CLI, la instala en la imagen y comprueba con `fudic cert --trust`, `fudic preview --https`,
+  Chromium y Firefox en modo headless y `curl` con `SSL_CERT_DIR`. Se lanza con
+  `pnpm test:https-cert` desde la raíz.
+- **Windows.** A mano en la máquina de Pedro, con el cuadro de confirmación de `--trust`.
+- **Los tres, en GitHub Actions.** `.github/workflows/https-cert.yml`, que se lanza a mano
+  (`workflow_dispatch`), con `ubuntu-latest` (el script de Docker), `windows-latest` y
+  `macos-latest`. En Windows y macOS no hay nadie que confirme: el workflow da confianza en el
+  almacén de la máquina como administrador (`certutil -addstore Root`; `sudo security
+  add-trusted-cert -d -k /Library/Keychains/System.keychain`), que no pregunta, y comprueba lo
+  demás con la CLI: `--check`, `--https`, `curl` y los navegadores headless. Lo que pide
+  confirmación (`--trust` en el almacén del usuario) se prueba a mano.
 
 ### 4.3. El proxy en HTTP/2
 
@@ -247,16 +255,17 @@ Y la CLI arranca cada preview con `FUDIC_FRONT=https` en su entorno.
 12. Una app que no confía en el proxy (sin `trustProxy`) no manda `103` por `X-Fudic-Http2`.
 13. `fudic dev --https` sirve y recarga al guardar un `.fud`.
 14. Sin certificado de confianza, `--https` arranca y escribe `FUD1601`.
-14b. En el Docker de Linux, después de `--trust`, Chromium y Firefox headless y `curl` abren
+15. En el Docker de Linux, después de `--trust`, Chromium y Firefox headless y `curl` abren
     `https://localhost:4173/` sin error de certificado; en la imagen sin `certutil`, sale
     `FUD1603` y `curl` sí confía. `--clean` lo deja todo como estaba.
-14c. En el runner de macOS, `--trust` y `--check` funcionan, y Chrome y Firefox abren la página sin
-    error.
-15. Un servidor sin `trustProxy` que recibe dos peticiones con `X-Forwarded-Proto: https` llama a
+16. El workflow `https-cert` pasa en los tres sistemas: `--check` ve la confianza, y Chrome (o
+    Chromium), Firefox y `curl` abren la página sin error de certificado. Si Firefox no confía en
+    alguno, `--check` lo dice con la preferencia que falta.
+17. Un servidor sin `trustProxy` que recibe dos peticiones con `X-Forwarded-Proto: https` llama a
     `onWarning` una sola vez, con `FUD1604`; con `Forwarded: proto=https`, igual. Con `trustProxy`,
     o sin esas cabeceras, no la llama. La respuesta es la misma con aviso que sin él.
-16. Detrás de `fudic preview --https` (que activa `trustProxy`), `FUD1604` no sale.
-17. `pnpm typecheck`, `pnpm test` y la cobertura de cada paquete tocado en sus umbrales; el
+18. Detrás de `fudic preview --https` (que activa `trustProxy`), `FUD1604` no sale.
+19. `pnpm typecheck`, `pnpm test` y la cobertura de cada paquete tocado en sus umbrales; el
     código nuevo de la CLI, al 100 %.
 
 ## 7. Fuera de alcance
@@ -270,13 +279,17 @@ Y la CLI arranca cada preview con `FUDIC_FRONT=https` en su entorno.
 
 ## 8. Decisiones
 
-### 8.1. Abiertas, para Pedro
+### 8.1. Tomadas (2026-12-04)
 
-1. **La señal de HTTP/2.** `X-Fudic-Http2: 1` es una cabecera propia. No hay una estándar para
-   decir a un servidor de detrás que el navegador habla HTTP/2. Propuesta: la propia, que solo
-   cuenta con `trustProxy`.
-2. **Dónde se guarda.** `~/.fudic/https/` en PEM, o en el almacén del sistema como .NET.
-   Propuesta: en ficheros, porque funciona igual en los tres sistemas y Vite los puede usar.
-3. **`--https` por defecto.** Que `fudic preview` sirva HTTPS sin pedirlo cuando hay un certificado
-   de confianza. Propuesta: no; siempre con `--https`, para que nada cambie sin pedirlo.
-4. **`fudic dev --https` en este SDD o después.** Propuesta: en este, porque comparte el proxy.
+1. **La señal de HTTP/2.** `X-Fudic-Http2: 1`, propia, porque no hay una estándar para decir a un
+   servidor de detrás que el navegador habla HTTP/2. Solo cuenta con `trustProxy`.
+2. **Dónde se guarda.** En ficheros PEM en `~/.fudic/https/`: funciona igual en los tres sistemas y
+   Vite u otra herramienta los pueden usar (`--export`).
+3. **`--https` por defecto.** No: siempre se pide con `--https`, para que nada cambie sin pedirlo.
+4. **`fudic dev --https`.** En este SDD, porque comparte el proxy.
+5. **El aviso de `trustProxy` (hallazgo 95).** En este SDD (§3.8): una vez por proceso, en
+   condicional y sin activar nada.
+6. **Linux.** `--trust` da confianza solo, como .NET 9, en vez de dar los pasos.
+7. **Firefox en Windows y macOS.** Fudic no escribe su configuración: `--check` dice qué falta.
+8. **Cómo se prueba.** Docker para Linux, a mano en Windows, y un workflow de GitHub Actions que se
+   lanza a mano para los tres.
