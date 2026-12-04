@@ -3,7 +3,8 @@
 Resumen de la conversación del 2026-11-26 sobre [hallazgos-fudic.md](hallazgos-fudic.md): la
 clasificación por paquete, cómo se van a arreglar y por qué los tests al 100 % no los cazaron.
 Del 84 al 106, los que salieron al terminar los tutoriales, se añadieron el 2026-11-27. Del 118 al
-121, los de las pruebas del MCP (`apptest`) y las opiniones de Claude y Grok, el 2026-12-03.
+121, los de las pruebas del MCP (`apptest`) y las opiniones de Claude y Grok, el 2026-12-03. El 122 y
+el 123, el 2026-12-04.
 
 Clasifica también los de [hallazgos-cli.md](hallazgos-cli.md), que tiene su propia numeración.
 Para distinguirlos, aquí llevan delante «CLI-»: «CLI-6» es el nº 6 de `hallazgos-cli.md`, y un
@@ -18,12 +19,12 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 26 | 24 |  | 2 |
+| @fudic/compiler | 26 | 25 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
 | @fudic/vite | 24 | 23 |  | 1 |
 | @fudic/config | 6 | 6 |  | 0 |
-| @fudic/server | 4 | 3 |  | 1 |
+| @fudic/server | 5 | 4 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
 | @fudic/dom | 2 | 2 |  | 0 |
@@ -37,9 +38,9 @@ aparece.
 | @fudic/mcp | 10 | 10 |  | 0 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
-| examples/basic | 3 |  |  | 3 |
+| examples/basic | 3 | 1 |  | 2 |
 | Documentación | 13 | 7 |  | 6 |
-| **Total** | **176** | **162** |  | **14** |
+| **Total** | **177** | **165** |  | **12** |
 
 ## Cómo se arreglan
 
@@ -105,7 +106,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 50 | Script en línea con nonce para el tema (→ `server`: CSP) |
 | ✅ 51 | `@@` en una propiedad cuenta como concatenación |
 | ✅ 54 | FUD1440 en los snippets (también en `testing`: `renderSnippet` ya no avisa) |
-| ✅ 59 | Encabezado dentro de un componente: sin aviso, y la bombilla lo afianza |
+| ✅ 59 | Encabezado dentro de un componente (también en sus `@snippet`): sin aviso, y la bombilla lo afianza |
 | ✅ 60 | Propiedad del DOM en una página estática: no se asigna nunca (la página se hidrata para asignarla) |
 | ✅ 61 | Spread en una ruta: llega vacío |
 | ✅ 65 | FUD1440 pide la hoja de la otra lista para un `<li>` |
@@ -120,7 +121,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 97 | Un `<script src>` en el cuerpo sale sin nonce (lleva el nonce siempre) |
 | ✅ 108 | Marcadores `fudic:guide` (con `?inline`) y `fudic:favicon` en el layout (→ `vite`) |
 | ✅ 110 | La vista de un `task` no se repinta con `progress()` ni con un `error()` en cola |
-| 122 | La tabla de hidratación no tiene los `.fud` nuevos (la bienvenida y `x-slotted`) |
+| ✅ 122 | La tabla de hidratación no tiene los `.fud` nuevos (la bienvenida y `x-slotted`) |
 
 ### @fudic/language-core: proyección y tipos (4)
 
@@ -178,7 +179,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 100 | Un `baseline` mal escrito trae un `FUD0726` falso; `"2024"` entre comillas (→ `vite`: el `FUD1524` de antes de fallar) |
 | ✅ CLI-3 | La plantilla de `page.headers` sin Service Worker (→ `cli`) |
 
-### @fudic/server (4)
+### @fudic/server (5)
 
 | Nº | Hallazgo |
 |---|---|
@@ -186,6 +187,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 16 | `paramFallback: 'notFound'` no se respeta en el servidor |
 | ✅ 50 | El nonce del script en línea en la CSP (→ `compiler`) |
 | 107 | Ninguna respuesta da un `304`: sin `ETag`, y con el nonce de por medio |
+| ✅ 123 | Si el navegador se va a mitad de una página en streaming, escribe en un stream cerrado |
 
 ### @fudic/transport (5)
 
@@ -352,7 +354,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 |---|---|
 | 35 | Los diez tests e2e de `/ciclo` fallan |
 | 36 | Falta el script `spec` |
-| 111 | No compila: `app-card` y `di-owner` tienen encabezados dentro (`FUD1445`) |
+| ✅ 111 | No compila: `app-card` y `di-owner` tienen encabezados dentro (`FUD1445`) |
 
 ### Documentación
 

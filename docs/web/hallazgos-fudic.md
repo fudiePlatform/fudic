@@ -1020,8 +1020,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué pasó.** Escribiendo el tutorial `slots`, un `<h2>` dentro del `<template shadowrootmode>`
   de un componente solo da `FUD1440` (que el componente no adopta la hoja `h2` de la guía), y la
   bombilla ofrece «Adopt the guide's sheet for <h2>». La regla de Fudic es la contraria: los
-  encabezados van en la página, en light DOM, y el componente les deja un slot, porque dentro del
-  shadow DOM los buscadores y los lectores de pantalla no los cuentan en el índice de la página.
+  encabezados van en la página, en light DOM, y el componente les deja un slot. Escrito dentro, un
+  encabezado tiene el mismo nivel vaya donde vaya el componente, y rompe el orden `h1`–`h2`–`h3`
+  de la página que lo ponga a otra profundidad.
 - **Cómo se resolvió en el tutorial.** No se apoya en un aviso: enseña el código fuente y dónde
   queda el `<h2>`.
 - **Qué debería hacer.** Un aviso propio para `h1`–`h6` dentro del shadow DOM de un componente,
@@ -1030,6 +1031,14 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-11-30.** `FUD1445` avisa de cada `h1`–`h6` del shadow DOM de un componente, en el
   build, en `fudic dev` y en el editor, con la bombilla que lo cambia por `<slot name="heading">`.
   `FUD1440` y el autocompletado ya no proponen la hoja de un encabezado.
+- **Corregido el 2026-12-04.** El motivo que daban `FUD1445`, su `.md`, este hallazgo y la web (los
+  buscadores y los lectores de pantalla no ven el encabezado) no era el de Pedro ni es cierto: el
+  árbol de accesibilidad es el aplanado. El motivo es la jerarquía de encabezados de la página.
+- **Vuelto a comprobar** el 2026-12-04: un encabezado en un `@snippet` del propio componente no
+  avisaba, y la guía del MCP lo enseñaba así (`components.md`), junto con otros tres componentes con
+  un `<h2>` dentro (`fudspec.md`, `html-css.md`, `overview.md`). Ahora `FUD1445` también sale sobre
+  la declaración del snippet, una vez aunque se pinte varias, en el build y en el editor; y la guía
+  pasa el título por un slot o lo escribe como texto.
 
 ## 60. Una propiedad del DOM en una página estática no se asigna nunca, y no avisa
 
@@ -2048,6 +2057,14 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   de cada criterio de `app-card` responde `500`, y fallan seis tests del workbench que ejecutan el
   ejemplo: tres de `test/browser/example.test.ts`, dos de `test/browser/example-green.test.ts` y uno
   de `test/browser/run.test.ts`. Tras arreglar el 111 hay que volver a pasarlos.
+- **Resuelto el 2026-12-04.** `app-card` y `di-owner` reciben el encabezado por
+  `<slot name="heading">`, y cada página lo escribe al nivel que le toca (`<h2>` en `index.fud`,
+  `blog/index.fud` y `di.fud`; `<h3>` en `vista.fud`). El fixture y los tests de `app-card` lo
+  pasan en `$content`. Con el ejemplo compilando volvieron a correr tests que llevaban días sin
+  hacerlo, y tres estaban mal: `create-equivalence.test.ts` leía lo pintado después del segundo
+  `mount`, que lo desmonta; `usuarios.test.ts` no pasaba `tsc` por el tipo de las opciones de
+  `visit`; y el test del binario del workbench se quedaba sin tiempo con los 29 criterios del
+  ejemplo (de 120 s a 300 s). Los seis tests del workbench pasan.
 
 ## 112. El ejemplo de `shadowOf` del tema «testing» de la guía del MCP falla
 
@@ -2247,4 +2264,23 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   (la bienvenida del CLI-33) y `packages/testing/test/fixtures/x-slotted.fud` (del 120).
 - **Qué debería hacer.** Añadir los dos a la tabla, tras comprobar que su nivel de hidratación es
   el que toca.
+- **Resuelto el 2026-12-04.** Las dos filas están en la tabla y ninguna de las demás cambió:
+  `x-slotted` no hidrata, y la bienvenida sale sin hidratar porque el `href` de su contador es un
+  marcador de la plantilla, que la tabla lee como fichero vacío.
+
+## 123. Si el navegador se va a mitad de una página en streaming, el servidor escribe en un stream cerrado
+
+- **Qué pasó.** Pasando los criterios de `examples/basic` con `fudic-workbench run` (2026-12-04),
+  al saltar de un criterio a otro la terminal de Vite saca
+  `TypeError [ERR_INVALID_STATE]: Invalid state: Controller is already closed` (en `pageBody` de
+  `@fudic/server`) y un `AbortError` como si fuera un error de la página. Si el cliente cancela
+  mientras `pull` espera el siguiente trozo del render, `pull` sigue al volver y escribe o cierra
+  un stream ya cancelado; y el error con que acaba el render abortado se da como error de la
+  página (`onError`).
+- **Qué debería hacer.** Tras la cancelación, ni escribir en el stream ni informar de nada.
+- **Resuelto el 2026-12-04.** `pageBody` recuerda que se canceló: lo que el render entregue
+  después, o el error en que acabe, no se escribe ni se informa. Al probarlo salió otra cosa más
+  grave: cuando el abort ya había puesto en error el stream del render, `openStream` lo cancelaba
+  con `void reader.cancel()`, y ese rechazo quedaba sin capturar, lo que en Node basta para tumbar
+  el proceso. Ahora se recoge.
 

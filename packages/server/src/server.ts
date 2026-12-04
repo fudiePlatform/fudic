@@ -82,7 +82,11 @@ function benchCriterionOf(request: Request): string | undefined {
 /** `base` + `path`, a double slash collapsed: `/app/` + `/en` → `/app/en`. */
 const underBase = (base: string, path: string): string => `${base}${path}`.replace(/\/{2,}/gu, '/');
 
-/** A stream that sends `head`, then `rest` as it comes; an error after the first byte is reported. */
+/**
+ * A stream that sends `head`, then `rest` as it comes; an error after the first byte is reported.
+ * Once the client has gone (`cancel`), what the render still hands over, or the error its abort
+ * ends in, has nowhere to go and nobody to tell.
+ */
 function pageBody(
   head: string,
   opened: OpenedPage,
@@ -90,6 +94,7 @@ function pageBody(
   errorHtml: ((error: unknown) => string) | undefined,
 ): ReadableStream<Uint8Array> {
   const rest = opened.rest[Symbol.asyncIterator]();
+  let cancelled = false;
   return new ReadableStream<Uint8Array>({
     start(controller) {
       controller.enqueue(new TextEncoder().encode(head));
@@ -97,9 +102,11 @@ function pageBody(
     async pull(controller) {
       try {
         const next = await rest.next();
+        if (cancelled) return;
         if (next.done === true) controller.close();
         else controller.enqueue(next.value);
       } catch (error) {
+        if (cancelled) return;
         // After the first byte the status is out (SDD-70 §3.4): what fails now is only reported.
         onError?.(error);
         // What was sent stays, cut where the render failed; dev says why right behind it.
@@ -108,6 +115,7 @@ function pageBody(
       }
     },
     cancel() {
+      cancelled = true;
       opened.cancel();
     },
   });

@@ -363,6 +363,38 @@ describe('a route (step 8)', () => {
     expect(await told!.text()).toBe('<html><head></head><body><p>late</p>');
   });
 
+  it('a browser gone while a chunk is on its way: nothing is written after the cancel, nor told', async () => {
+    const onError = vi.fn();
+    // The render waits for its next chunk; `abort` decides what it does when the client leaves:
+    // nothing more (its read ends), or what a render aborted by `ctx.signal` does, error its
+    // stream at once, before the cancel reaches it.
+    for (const abort of [false, true]) {
+      const pulled = Promise.withResolvers<ReadableStreamDefaultController<Uint8Array>>();
+      const mod: RenderModule = {
+        render: () =>
+          new ReadableStream<Uint8Array>({
+            start(controller) {
+              controller.enqueue(new TextEncoder().encode('<html><head></head>'));
+            },
+            pull(controller) {
+              pulled.resolve(controller);
+              return new Promise(() => undefined);
+            },
+          }),
+      };
+      const response = await createServer(testApp({ routes: [{ pattern: '/', module: mod }] }), { onError }).fetch(navigate('/'));
+      const reader = response!.body!.getReader();
+      await reader.read();
+      const read = reader.read();
+      const render = await pulled.promise;
+      if (abort) render.error(new DOMException('This operation was aborted', 'AbortError'));
+      await reader.cancel();
+      expect(await read).toEqual({ done: true, value: undefined });
+      await new Promise((r) => setTimeout(r, 10));
+    }
+    expect(onError).not.toHaveBeenCalled();
+  });
+
   it('a browser that goes away stops the render', async () => {
     const cancelled = vi.fn();
     const mod: RenderModule = {

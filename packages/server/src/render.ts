@@ -112,8 +112,10 @@ function headEnd(bytes: Uint8Array): number {
 export async function openStream(stream: ReadableStream<Uint8Array>): Promise<OpenedPage> {
   const reader = stream.getReader();
   let read = new Uint8Array(0);
+  // A render its abort has already errored rejects the cancel with that error: nobody waits for
+  // it, and left unhandled it would take the process down.
   const cancel = (): void => {
-    void reader.cancel();
+    reader.cancel().catch(() => undefined);
   };
   for (;;) {
     const { done, value } = await reader.read();
