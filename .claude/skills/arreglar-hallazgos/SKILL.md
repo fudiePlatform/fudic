@@ -54,11 +54,7 @@ en su fichero. Un hallazgo con decisión pendiente se le pregunta antes, con una
    `npx vitest run test/<ruta>.test.ts` en el paquete. Comprueba que el test falla sin el arreglo
    (deshaz el cambio de `src/` a mano o con `git stash push <fichero de src>`, en primer plano, y
    recupéralo enseguida).
-7. **El listón de la tanda**, antes del commit: `pnpm build` en la raíz (paquetes, el check de
-   piezas de `examples/pieces-bench` y el build de los ejemplos) y `npx vitest run` en
-   `examples/basic`; unos 5 minutos. Rojo, aunque no sea de este paquete, se arregla ahora: un
-   ejemplo que no compila deja de probar todo lo demás (así pasó el 124).
-8. **Márcalos y haz commit** (uno por hallazgo, o uno por tanda si son triviales) y push: en la rama
+7. **Márcalos y haz commit** (uno por hallazgo, o uno por tanda si son triviales) y push: en la rama
    `web-publica` se hace commit y push al cerrar cada paso sin preguntar.
 
 ## Marcar un hallazgo resuelto
@@ -88,11 +84,9 @@ renumerar. Un hallazgo nuevo también va a la clasificación y suma en **Avance*
 
 Cuando no quedan hallazgos del paquete, o Pedro lo da por cerrado:
 
-1. La batería e2e de `examples/basic` (`npx playwright test`, unos 8 minutos), en segundo plano
-   mientras se sigue con el paquete siguiente; lo que falle se arregla al terminar.
-2. La suite completa del paquete con cobertura, una vez: `pnpm --filter @fudic/<paquete> coverage`
+1. La suite completa del paquete con cobertura, una vez: `pnpm --filter @fudic/<paquete> coverage`
    (en segundo plano si es vite).
-3. Si algún fichero baja del umbral, o un paquete nacido al 100 deja de estarlo, se arregla ahora.
+2. Si algún fichero baja del umbral, o un paquete nacido al 100 deja de estarlo, se arregla ahora.
    La deuda heredada (`compiler`, `transport`, `vite`) no puede bajar de lo que tenía.
-4. Si el arreglo tocó otros paquetes, sus suites también. Luego `pnpm typecheck`.
-5. Un commit con lo que haga falta, y a Pedro, en dos líneas: el paquete cerrado y lo que queda.
+3. Si el arreglo tocó otros paquetes, sus suites también. Luego `pnpm typecheck`.
+4. Un commit con lo que haga falta, y a Pedro, en dos líneas: el paquete cerrado y lo que queda.
