@@ -384,8 +384,7 @@ Son textos que no cambian lo que hace el código:
 
 | Nº | Paquete | Qué hay que decidir |
 |---|---|---|
-| 95 | `server` | ¿Avisar cuando llegan cabeceras de un proxy y `trustProxy` está apagado? |
-| CLI-27 | `cli` | ¿`fudic preview` sirve HTTPS y HTTP/2, o solo detecta el backend en HTTPS y lo dice? |
+| — | — | Ninguna. El 95 (el aviso `FUD1604`) y el CLI-27 (HTTPS y HTTP/2 en el proxy) se deciden el 2026-12-04 y van en el SDD-90 |
 
 ## Esfuerzo estimado
 

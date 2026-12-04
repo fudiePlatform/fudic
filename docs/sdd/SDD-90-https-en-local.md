@@ -8,9 +8,10 @@
 > cabeceras de la app, HSTS) — todas en `Hecho`.
 > **Rango de diagnósticos:** `FUD1600`–`FUD1609` (nuevo).
 > **Decisiones de gramática:** ninguna.
-> **Origen:** conversación con Pedro del 2026-11-27.
-> **Cierra:** el CLI-27 de `docs/web/hallazgos-cli.md` y la parte de HSTS detrás de un proxy del
-> hallazgo 95 de `docs/web/hallazgos-fudic.md`.
+> **Origen:** conversaciones con Pedro del 2026-11-27 y del 2026-12-04 (el aviso de §3.8).
+> **Cierra:** el CLI-27 de `docs/web/hallazgos-cli.md` y el hallazgo 95 de
+> `docs/web/hallazgos-fudic.md`: HSTS detrás del proxy de la CLI y el aviso cuando una app
+> desplegada recibe cabeceras de un proxy sin `trustProxy`.
 >
 > **Qué añade en una frase.** `fudic cert` crea un certificado de desarrollo para `localhost`, sin
 > dependencias, y lo deja como de confianza en el sistema del usuario con `--trust`; con él,
@@ -34,7 +35,9 @@
   que se quiere medir.
 - **HSTS no sale detrás de un proxy.** `@fudic/server` solo manda `Strict-Transport-Security` si
   la petición le llega por HTTPS (`server.ts`, `protocol === 'https:'`). Detrás del proxy le llega
-  en claro (hallazgo 95).
+  en claro (hallazgo 95). Y lo mismo en producción: detrás de Cloudflare, de un PaaS o de un nginx
+  que termine el TLS, sin `serve.trustProxy` la app cree que va en claro, no manda HSTS y nada lo
+  avisa.
 - **Lo que se ha hecho para rodearlo.** El tutorial `early-hints` usa `pnpm preview` con
   `@vitejs/plugin-basic-ssl`, una sola app y el aviso del navegador. El tutorial `observatory`
   usa un túnel de Cloudflare para tener HTTPS. La medición del hallazgo 95 usó una autoridad
@@ -138,6 +141,21 @@ Y la CLI arranca cada preview con `FUDIC_FRONT=https` en su entorno.
 | `FUD1601` | aviso | El certificado no es de confianza: el navegador avisará. Dice cómo: `fudic cert --trust` |
 | `FUD1602` | error | `--trust` no pudo añadirlo al almacén, con el motivo |
 | `FUD1603` | info | En Linux, `--trust` no se hace solo: dice los pasos para Chrome y Firefox |
+| `FUD1604` | aviso | Llegó una petición con cabeceras de proxy y `trustProxy` está apagado (§3.8) |
+
+### 3.8. El aviso de `trustProxy`, en cualquier servidor
+
+`@fudic/server`, sin `--https` de por medio: en dev, en la preview y en producción.
+
+- La primera petición que trae `Forwarded` o `X-Forwarded-Proto` con `trustProxy` apagado escribe
+  `FUD1604`, **una vez por proceso**. Las demás no escriben nada.
+- El texto va en condicional, porque esas cabeceras las puede mandar cualquier cliente: «Requests
+  carry proxy headers but serve.trustProxy is off: the app sees plain HTTP and sends no HSTS. If a
+  proxy that terminates TLS sits in front, turn serve.trustProxy on; if not, ignore this: turning it
+  on would let any client fake the protocol and host.»
+- Nunca activa `trustProxy`, ni cambia la respuesta.
+- Va por una opción nueva de `ServerOptions`, `onWarning?: (diagnostic: Diagnostic) => void`; por
+  defecto, `console.warn` con el código y el mensaje.
 
 ## 4. Comportamiento
 
@@ -195,6 +213,7 @@ Nunca se toca el almacén de confianza sin `--trust` o `--clean`.
 - `X-Fudic-Http2` y `X-Forwarded-*` solo cuentan con `trustProxy`; una app desplegada sin él no
   les hace caso.
 - Ningún paso usa la red ni una dependencia nueva.
+- `FUD1604` no cambia nada de lo que el servidor responde, y sale como mucho una vez por proceso.
 
 ## 6. Criterios de aceptación
 
@@ -214,7 +233,11 @@ Nunca se toca el almacén de confianza sin `--trust` o `--clean`.
 12. Una app que no confía en el proxy (sin `trustProxy`) no manda `103` por `X-Fudic-Http2`.
 13. `fudic dev --https` sirve y recarga al guardar un `.fud`.
 14. Sin certificado de confianza, `--https` arranca y escribe `FUD1601`.
-15. `pnpm typecheck`, `pnpm test` y la cobertura de cada paquete tocado en sus umbrales; el
+15. Un servidor sin `trustProxy` que recibe dos peticiones con `X-Forwarded-Proto: https` llama a
+    `onWarning` una sola vez, con `FUD1604`; con `Forwarded: proto=https`, igual. Con `trustProxy`,
+    o sin esas cabeceras, no la llama. La respuesta es la misma con aviso que sin él.
+16. Detrás de `fudic preview --https` (que activa `trustProxy`), `FUD1604` no sale.
+17. `pnpm typecheck`, `pnpm test` y la cobertura de cada paquete tocado en sus umbrales; el
     código nuevo de la CLI, al 100 %.
 
 ## 7. Fuera de alcance
@@ -224,6 +247,8 @@ Nunca se toca el almacén de confianza sin `--trust` o `--clean`.
 - La confianza automática en Linux.
 - HTTPS en producción: es del hosting.
 - HTTP/3.
+- Que un adaptador de despliegue active `trustProxy` porque sabe que tiene un proxy delante: es de
+  cada adaptador, cuando lo haya.
 
 ## 8. Decisiones
 
