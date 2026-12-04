@@ -18,7 +18,7 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 25 | 24 |  | 1 |
+| @fudic/compiler | 26 | 24 |  | 2 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
 | @fudic/vite | 24 | 23 |  | 1 |
@@ -39,7 +39,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 |  |  | 3 |
 | Documentación | 13 | 7 |  | 6 |
-| **Total** | **175** | **162** |  | **13** |
+| **Total** | **176** | **162** |  | **14** |
 
 ## Cómo se arreglan
 
@@ -91,7 +91,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 ## Clasificación
 
-### @fudic/compiler (25)
+### @fudic/compiler (26)
 
 | Nº | Hallazgo |
 |---|---|
@@ -120,6 +120,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 97 | Un `<script src>` en el cuerpo sale sin nonce (lleva el nonce siempre) |
 | ✅ 108 | Marcadores `fudic:guide` (con `?inline`) y `fudic:favicon` en el layout (→ `vite`) |
 | ✅ 110 | La vista de un `task` no se repinta con `progress()` ni con un `error()` en cola |
+| 122 | La tabla de hidratación no tiene los `.fud` nuevos (la bienvenida y `x-slotted`) |
 
 ### @fudic/language-core: proyección y tipos (4)
 
