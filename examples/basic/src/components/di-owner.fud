@@ -21,7 +21,7 @@
       display: grid;
       gap: var(--gap);
     }
-    .owner > h3 {
+    ::slotted([slot="heading"]) {
       margin: 0;
       font-size: 0.95rem;
       color: #b5462f;
@@ -32,7 +32,7 @@
 <di-owner>
   <template shadowrootmode="open">
     <section class="owner">
-      <h3>di-owner — nivel 1, dueño de Cart</h3>
+      <slot name="heading"></slot>
       <di-panel></di-panel>
       <slot></slot>
     </section>

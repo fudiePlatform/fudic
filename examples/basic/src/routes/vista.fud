@@ -122,7 +122,7 @@
 @* Leer un valor reactivo, aquí un store del proyecto. Sin diagnóstico. *@
 <p>Store: @count()</p>
 @* `t()` como valor de una prop. Sin diagnóstico. *@
-<app-card .title=@t("Una tarjeta traducible") .href="/blog"></app-card>
+<app-card .href=@t("/blog")><h3 slot="heading">Una tarjeta traducible</h3></app-card>
 
 <h2>Acceso y texto</h2>
 @* Campo, campo opcional, índice de una lista y clave de un `map`; fuera de rango y una clave que no está dan «ausente». Sin diagnóstico. *@
@@ -207,9 +207,9 @@
 @* `...resto` se lee por campo, se esparce sobre un componente y se desestructura otra vez. Sin diagnóstico. *@
 @{ const { variante, ...tarjeta } = data.tarjeta; }
 <p>Variante: @variante · título del resto: @tarjeta.title</p>
-<app-card ...tarjeta></app-card>
-@{ const { href, ...soloTitulo } = tarjeta; }
-<p>Otra vez: @soloTitulo.title en @href</p>
+@{ const { title, ...enlace } = tarjeta; }
+<app-card ...enlace><h3 slot="heading">@title</h3></app-card>
+<p>Otra vez: @title en @enlace.href</p>
 @* El resto de un objeto, esparcido sobre un nativo. Sin diagnóstico. *@
 @{ const { etiqueta, ...campo } = data.campo; }
 <label>@etiqueta <input ...campo></label>

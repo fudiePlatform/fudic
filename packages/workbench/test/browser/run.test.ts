@@ -55,7 +55,8 @@ describe('the binary on examples/basic', () => {
       '✓ featured-on-variant-change',
     ]);
     expect(lines.filter((l) => l !== '').at(-1)).toMatch(/^\d+ criteria · \d+ pass · 0 fail · 0 error · [\d.]+ s · \w+$/u);
-  }, 120_000);
+    // Every criterion of the example runs, and there are dozens: over a minute on its own.
+  }, 300_000);
 });
 
 describe('runMain on a project — criterion 12', () => {

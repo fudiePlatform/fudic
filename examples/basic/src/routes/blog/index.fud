@@ -23,9 +23,9 @@
 <section class="grid">
   @foreach (const post of data.posts) key (post.slug) {
     <app-card
-      .title=@post.title
       .href=@('/blog/' + post.slug)
       .variant=@(post.featured ? 'highlight' : 'default')>
+      <h2 slot="heading">@post.title</h2>
       <app-badge slot="meta" .tone=@(post.featured ? 'success' : 'neutral')>@post.tag</app-badge>
       @post.summary
     </app-card>
