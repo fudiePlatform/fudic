@@ -1,7 +1,8 @@
 /**
- * Headings belong to the page (finding 59). A heading in a component's shadow root is not in the
- * page's outline — search engines and screen readers that list a page's headings skip it — so
- * the component leaves the page a slot and the page writes the heading in the light DOM.
+ * Headings belong to the page (finding 59): a Fudic rule, not the browser's. A heading in a
+ * component's shadow root is the component's, repeated by every instance and unseen by whatever
+ * reads the HTML without Declarative Shadow DOM, so the component leaves the page a slot and the
+ * page writes the heading in the light DOM.
  *
  * Over the root template only, and not over markup a `@render` pulled in, for the same reason as
  * `FUD1440`: the editor, which does not expand snippets, has to say the same thing.

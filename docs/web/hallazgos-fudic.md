@@ -2239,3 +2239,12 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   formato esperado en el error de `generate api`.
 - **Resuelto el 2026-12-03.** Reproducido con el MCP de hoy. Ya estaban bien: los errores de `render` y `preview` llegan en el sobre con `FUD1420`; el `$content` del fixture se pinta; el HTML ya no lleva `data-fud-src`; y con `engine: "browser"` la respuesta trae `shot`, la ruta de la captura. Arreglado ahora: pintar un componente sin caso y sin una prop obligatoria da `FUD1429` (lo que salga vacío o `NaN` no es un fallo suyo); sin captura que hacer, la vista enseña el HTML en vez de «Nothing to show»; `fudic_status` con errores los lista en `diagnostics` (los cinco primeros, con su fichero); y `fudic_generate { kind: "api" }` acepta la URL (`/`, `/about`, `index`) o el tag, y si no encaja dice qué formas toma. `pnpm install` sale en `commands` de la respuesta. El túnel pasa a [pendiente-de-probar.md](pendiente-de-probar.md): hay que probarlo con un conector de claude.ai.
 
+## 122. La tabla de hidratación del compilador no tiene los `.fud` nuevos
+
+- **Qué pasó.** Cambiando el texto de `FUD1445` (2026-12-04), `test/emit/hydration-table.test.ts`
+  de `@fudic/compiler` falla, con o sin el cambio: recorre todos los `.fud` del repo y los compara
+  con su tabla, y le faltan dos que llegaron después: `packages/cli/templates/welcome/index.fud`
+  (la bienvenida del CLI-33) y `packages/testing/test/fixtures/x-slotted.fud` (del 120).
+- **Qué debería hacer.** Añadir los dos a la tabla, tras comprobar que su nivel de hidratación es
+  el que toca.
+

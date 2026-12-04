@@ -7,11 +7,11 @@ export interface FUD1445Params extends SourceInput {
   readonly tag: string;
 }
 
-/** A heading inside a component's shadow root, where the page's outline does not count it (finding 59). */
+/** A heading inside a component's shadow root: headings belong to the page (finding 59). */
 export const FUD1445 = (p: FUD1445Params): SourceDiagnostic =>
   source(
     'FUD1445',
     'warning',
-    `<${p.tag}> inside a component is left out of the page's outline: write it in the page and give it a <slot>`,
+    `<${p.tag}> inside a component: in Fudic, headings belong to the page; write it there and give it a <slot>`,
     p,
   );

@@ -233,7 +233,7 @@ function adoptDiagnostics(graph: DocumentGraph, styles: ProjectStyles): readonly
       // What it paints itself does not lack a piece (SDD-89 §3.9).
       ownStyleCss(own.doc.head, graph.entrySource),
     ),
-    // `FUD1445`: a heading in its shadow root, which the page's outline does not count.
+    // `FUD1445`: a heading in its shadow root, where Fudic wants it in the page.
     ...headingDiagnostics(own.doc.template, graph.entryMap),
   ];
 }
