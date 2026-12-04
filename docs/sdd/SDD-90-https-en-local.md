@@ -140,7 +140,7 @@ Y la CLI arranca cada preview con `FUDIC_FRONT=https` en su entorno.
 | `FUD1600` | error | El certificado no se puede crear o leer (permisos, disco) |
 | `FUD1601` | aviso | El certificado no es de confianza: el navegador avisará. Dice cómo: `fudic cert --trust` |
 | `FUD1602` | error | `--trust` no pudo añadirlo al almacén, con el motivo |
-| `FUD1603` | info | En Linux, `--trust` no se hace solo: dice los pasos para Chrome y Firefox |
+| `FUD1603` | info | En Linux, falta `certutil` (`libnss3-tools`) para dar confianza a Chrome y Firefox: dice cómo instalarlo; OpenSSL ya confía |
 | `FUD1604` | aviso | Llegó una petición con cabeceras de proxy y `trustProxy` está apagado (§3.8) |
 
 ### 3.8. El aviso de `trustProxy`, en cualquier servidor
@@ -177,9 +177,23 @@ Y la CLI arranca cada preview con `FUDIC_FRONT=https` en su entorno.
 |---|---|---|---|
 | Windows | `certutil -user -addstore Root <crt>`: almacén del usuario, sin administrador; Windows pide confirmarlo | `certutil -user -verifystore Root <serie>` | `certutil -user -delstore Root <serie>` |
 | macOS | `security add-trusted-cert -r trustRoot -k <llavero de inicio de sesión> <crt>`; pide la contraseña | `security verify-cert -c <crt>` | `security delete-certificate -Z <huella>` |
-| Linux | No se hace solo: `FUD1603` con los pasos (`certutil -d sql:$HOME/.pki/nssdb` para Chrome, el perfil de Firefox) | Se comprueba el fichero, no la confianza | Borra los ficheros |
+| Linux | Como .NET 9: copia el certificado a `~/.fudic/https/trust/` y dice que `SSL_CERT_DIR` lo incluya (OpenSSL, `curl`, Node); con `certutil` (NSS) lo añade a `~/.pki/nssdb` (Chrome) y a cada perfil de Firefox; sin `certutil`, `FUD1603` | Mira cada sitio donde se añadió | Lo quita de cada uno y borra los ficheros |
 
-Nunca se toca el almacén de confianza sin `--trust` o `--clean`.
+- **Firefox en Windows y macOS.** Si no lee el almacén del sistema, `--trust` hace lo necesario
+  para que lo lea. Cómo, se decide al comprobarlo en las tres máquinas (§4.6).
+- Nunca se toca el almacén de confianza sin `--trust` o `--clean`.
+- Antes de escribir el código de cada sistema, se mira cómo lo hace `dotnet dev-certs` en esa
+  versión y se sigue lo mismo, salvo motivo apuntado aquí.
+
+### 4.2.1. Probado en los tres sistemas
+
+- **Linux, en Docker.** Una imagen Debian con Node, Chromium, Firefox y `libnss3-tools`, y otra sin
+  `libnss3-tools`. Dentro: `fudic cert --trust`, `fudic preview --https`, y Chromium y Firefox en
+  modo headless cargan `https://localhost:4173/` sin error de certificado; `curl` también, con
+  `SSL_CERT_DIR`. Se ejecuta con un script del repo, en local y en CI.
+- **Windows.** En la máquina de Pedro, con el cuadro de confirmación. En CI (un runner de Windows,
+  sin nadie que confirme), el test usa el almacén de la máquina como administrador, que no pregunta.
+- **macOS.** En un runner de macOS de GitHub Actions, que tiene `sudo` sin contraseña.
 
 ### 4.3. El proxy en HTTP/2
 
@@ -233,6 +247,11 @@ Nunca se toca el almacén de confianza sin `--trust` o `--clean`.
 12. Una app que no confía en el proxy (sin `trustProxy`) no manda `103` por `X-Fudic-Http2`.
 13. `fudic dev --https` sirve y recarga al guardar un `.fud`.
 14. Sin certificado de confianza, `--https` arranca y escribe `FUD1601`.
+14b. En el Docker de Linux, después de `--trust`, Chromium y Firefox headless y `curl` abren
+    `https://localhost:4173/` sin error de certificado; en la imagen sin `certutil`, sale
+    `FUD1603` y `curl` sí confía. `--clean` lo deja todo como estaba.
+14c. En el runner de macOS, `--trust` y `--check` funcionan, y Chrome y Firefox abren la página sin
+    error.
 15. Un servidor sin `trustProxy` que recibe dos peticiones con `X-Forwarded-Proto: https` llama a
     `onWarning` una sola vez, con `FUD1604`; con `Forwarded: proto=https`, igual. Con `trustProxy`,
     o sin esas cabeceras, no la llama. La respuesta es la misma con aviso que sin él.
@@ -244,7 +263,6 @@ Nunca se toca el almacén de confianza sin `--trust` o `--clean`.
 
 - Una autoridad de certificación que firme otros nombres, como `mkcert`.
 - Nombres que no sean `localhost` (la IP de la red local, un dominio propio).
-- La confianza automática en Linux.
 - HTTPS en producción: es del hosting.
 - HTTP/3.
 - Que un adaptador de despliegue active `trustProxy` porque sabe que tiene un proxy delante: es de
