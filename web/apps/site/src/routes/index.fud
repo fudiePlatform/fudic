@@ -1,5 +1,6 @@
 <link rel="layout" href="@web/ui/layouts/home.fud">
 <link rel="component" href="@web/ui/ui-command.fud">
+<link rel="snippet" href="../snippets/home.fud">
 
 <head>
   <title>Fudic: lo que aprendes es la web, no Fudic</title>
@@ -24,11 +25,11 @@
 </div>
 
 <ul class="proofs" aria-label="Lo que trae Fudic">
-  <li><a href="#standard"><strong>Solo estándares</strong><span>Lo que aprendes te sirve fuera de Fudic</span></a></li>
-  <li><a href="#llm"><strong>Hecho para LLMs</strong><span>El MCP le enseña Fudic a tu modelo</span></a></li>
-  <li><a href="#performance"><strong>100 · 100 · 100 · 100</strong><span>Lighthouse, en móvil y escritorio</span></a></li>
-  <li><a href="#security"><strong>Seguridad de serie</strong><span>CSP con nonce, Trusted Types, HSTS</span></a></li>
-  <li><a href="#polyglot"><strong>Vista políglota</strong><span>C#, Java, Go, Rust y Python, en camino</span></a></li>
+  <li><a href="#standard"><strong>Solo estándares</strong><span>Lo que aprendes te sirve fuera de Fudic</span>@render homeArt("standard")</a></li>
+  <li><a href="#llm"><strong>Hecho para LLMs</strong><span>El MCP le enseña Fudic a tu modelo</span>@render homeArt("llm")</a></li>
+  <li><a href="#performance"><strong>100 · 100 · 100 · 100</strong><span>Lighthouse, en móvil y escritorio</span>@render homeArt("performance")</a></li>
+  <li><a href="#security"><strong>Seguridad de serie</strong><span>CSP con nonce, Trusted Types, HSTS</span>@render homeArt("security")</a></li>
+  <li><a href="#polyglot"><strong>Vista políglota</strong><span>C#, Java, Go, Rust y Python, en camino</span>@render homeArt("polyglot")</a></li>
 </ul>
 
 <section class="block" aria-labelledby="standard">
@@ -94,16 +95,19 @@
       <span class="tag">fudic_guide</span>
       <h3>No escribe de memoria</h3>
       <p>Lee la guía de tu versión de Fudic antes de escribir, en vez de imitar lo que vio en otros frameworks.</p>
+      @render homeArt("guide")
     </li>
     <li class="card">
       <span class="tag">fudic_check</span>
       <h3>Lo comprueba con tu compilador</h3>
       <p>Cada cambio pasa por el mismo compilador que tu build, y el modelo corrige cada error antes de seguir.</p>
+      @render homeArt("check")
     </li>
     <li class="card">
       <span class="tag">.fudspec</span>
       <h3>Lo demuestra, y tú decides</h3>
       <p>Criterios de aceptación que se ejecutan en un navegador de verdad. Nada queda aprobado hasta que lo dices tú.</p>
+      @render homeArt("spec")
     </li>
   </ul>
   <p class="note">Claude Code, Copilot, Cursor, Codex, Gemini CLI, Windsurf, Antigravity: cualquier agente con MCP. <a href="/mcp/">Trabajar con el MCP</a>.</p>
@@ -129,12 +133,12 @@
     <p><code>fudic new</code> deja puestas las protecciones estándar del navegador, y el editor te avisa si debilitas una.</p>
   </div>
   <ul class="guards">
-    <li><strong>Content Security Policy con nonce</strong><span>Un script que alguien consiga colar no se ejecuta.</span></li>
-    <li><strong>Trusted Types</strong><span>El navegador rechaza el HTML que no pasa por una política.</span></li>
-    <li><strong>Cookie de sesión <code>HttpOnly</code></strong><span>Con <code>Secure</code> y <code>SameSite</code>: un script inyectado no tiene qué robar.</span></li>
-    <li><strong><code>frame-ancestors</code> y COOP</strong><span>Nadie mete tu página dentro de otra.</span></li>
-    <li><strong>HSTS</strong><span>El navegador entra siempre por HTTPS.</span></li>
-    <li><strong>CSRF, en las funciones de servidor</strong><span>Una web ajena no puede llamar a tus funciones de servidor con las cookies del usuario. Lo pone <code>fudic add http</code>.</span></li>
+    <li><strong>Content Security Policy con nonce</strong><span>Un script que alguien consiga colar no se ejecuta.</span>@render homeArt("csp")</li>
+    <li><strong>Trusted Types</strong><span>El navegador rechaza el HTML que no pasa por una política.</span>@render homeArt("trusted-types")</li>
+    <li><strong>Cookie de sesión <code>HttpOnly</code></strong><span>Con <code>Secure</code> y <code>SameSite</code>: un script inyectado no tiene qué robar.</span>@render homeArt("cookie")</li>
+    <li><strong><code>frame-ancestors</code> y COOP</strong><span>Nadie mete tu página dentro de otra.</span>@render homeArt("frames")</li>
+    <li><strong>HSTS</strong><span>El navegador entra siempre por HTTPS.</span>@render homeArt("hsts")</li>
+    <li><strong>CSRF, en las funciones de servidor</strong><span>Una web ajena no puede llamar a tus funciones de servidor con las cookies del usuario. Lo pone <code>fudic add http</code>.</span>@render homeArt("csrf")</li>
   </ul>
   <p class="note"><a href="/docs/security">Lo que trae de serie, ataque por ataque</a>.</p>
 </section>
@@ -144,13 +148,14 @@
     <span class="soon">En camino</span>
     <h2 id="polyglot">Una vista, el backend que ya tienes.</h2>
     <p>La vista de un <code>.fud</code> solo admite lo que se traduce a otros lenguajes con el mismo resultado. Hoy se pinta en Node. El siguiente paso es pintarla en tu servidor de siempre, con su interfaz generada desde el contrato, y sin Node.</p>
+    <ul class="langs" aria-label="Lenguajes de servidor">
+      <li class="now">TypeScript <span>· hoy</span></li>
+      <li>C#</li>
+      <li>Java</li>
+      <li>Go</li>
+      <li>Rust</li>
+      <li>Python</li>
+    </ul>
   </div>
-  <ul class="langs" aria-label="Lenguajes de servidor">
-    <li class="now">TypeScript <span>· hoy</span></li>
-    <li>C#</li>
-    <li>Java</li>
-    <li>Go</li>
-    <li>Rust</li>
-    <li>Python</li>
-  </ul>
+  @render homeArt("contract")
 </section>

@@ -1,0 +1,246 @@
+@* The pictures of the home page: each promise drawn with real code and real results, like the cards
+   of the tutorials home. Inline SVG so its colours are the guide's tokens and follow the theme;
+   decorative, because the text beside each one already says it. Every picture is 240 by 132. *@
+@snippet homeArt(name: string) {
+  <div class="art">
+    @switch (name) {
+      case "standard":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="code" x="12" y="18" width="124" height="96" rx="6"></rect>
+          <text class="mono ct" x="20" y="38">&lt;my-card&gt;</text>
+          <text class="mono ct pre" x="20" y="54">  &lt;<tspan class="cc">template</tspan></text>
+          <text class="mono cs pre" x="20" y="70">   shadowrootmode</text>
+          <text class="mono ct pre" x="20" y="86">  &lt;/<tspan class="cc">template</tspan>&gt;</text>
+          <text class="mono ct" x="20" y="102">&lt;/my-card&gt;</text>
+          <path class="ac" d="M140 66 h10 m-4 -4 l4 4 l-4 4"></path>
+          <rect class="fs" x="156" y="30" width="72" height="72" rx="6"></rect>
+          <line class="rl" x1="156" y1="42" x2="228" y2="42"></line>
+          <circle class="fm" cx="163" cy="36" r="2"></circle>
+          <circle class="fm" cx="170" cy="36" r="2"></circle>
+          <rect class="fi" x="164" y="52" width="40" height="6" rx="3"></rect>
+          <rect class="fm" x="164" y="64" width="56" height="4" rx="2"></rect>
+          <rect class="fm" x="164" y="72" width="46" height="4" rx="2"></rect>
+          <rect class="fa" x="164" y="84" width="30" height="10" rx="5"></rect>
+        </svg>
+      case "llm":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <path class="fs" d="M12 24 a8 8 0 0 1 8 -8 h80 a8 8 0 0 1 8 8 v30 a8 8 0 0 1 -8 8 h-60 l-12 10 v-10 h-8 a8 8 0 0 1 -8 -8 z"></path>
+          <text class="small" x="22" y="34">Añade una lista</text>
+          <text class="small" x="22" y="48">de tareas</text>
+          <path class="ac" d="M108 40 h18 m-5 -5 l5 5 l-5 5"></path>
+          <rect class="fa" x="130" y="28" width="40" height="24" rx="12"></rect>
+          <text class="ton small" x="150" y="44" text-anchor="middle">MCP</text>
+          <path class="ac" d="M170 40 h12 c10 0 14 6 14 14 v14 m-5 -5 l5 5 l5 -5"></path>
+          <rect class="code" x="60" y="78" width="168" height="42" rx="6"></rect>
+          <text class="mono ct small" x="70" y="95">fudic_guide <tspan class="cs">✓</tspan>  fudic_check <tspan class="cs">✓</tspan></text>
+          <text class="mono cm small" x="70" y="110">ui-tasks.fud, 0 errores</text>
+        </svg>
+      case "performance":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <circle class="gauge thin" cx="36" cy="58" r="20"></circle>
+          <text class="tok strong mid" x="36" y="63" text-anchor="middle">100</text>
+          <text class="tm tiny" x="36" y="98" text-anchor="middle">Rend.</text>
+          <circle class="gauge thin" cx="92" cy="58" r="20"></circle>
+          <text class="tok strong mid" x="92" y="63" text-anchor="middle">100</text>
+          <text class="tm tiny" x="92" y="98" text-anchor="middle">Acces.</text>
+          <circle class="gauge thin" cx="148" cy="58" r="20"></circle>
+          <text class="tok strong mid" x="148" y="63" text-anchor="middle">100</text>
+          <text class="tm tiny" x="148" y="98" text-anchor="middle">Prácticas</text>
+          <circle class="gauge thin" cx="204" cy="58" r="20"></circle>
+          <text class="tok strong mid" x="204" y="63" text-anchor="middle">100</text>
+          <text class="tm tiny" x="204" y="98" text-anchor="middle">SEO</text>
+          <circle class="fb" cx="64" cy="26" r="2.5"></circle>
+          <circle class="fa" cx="120" cy="20" r="2"></circle>
+          <circle class="ok" cx="176" cy="26" r="2.5"></circle>
+          <circle class="fb" cx="226" cy="30" r="2"></circle>
+          <circle class="fa" cx="14" cy="30" r="2"></circle>
+          <rect class="fm" x="60" y="112" width="120" height="4" rx="2"></rect>
+        </svg>
+      case "security":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="fs" x="12" y="14" width="216" height="106" rx="6"></rect>
+          <rect class="fr" x="22" y="22" width="196" height="18" rx="9"></rect>
+          <rect class="ok" x="32" y="30" width="8" height="6" rx="1"></rect>
+          <path class="sok" d="M33.5 30 v-2.5 a2.5 2.5 0 0 1 5 0 v2.5"></path>
+          <text class="mono small" x="46" y="35"><tspan class="tok">https://</tspan>my-app.dev</text>
+          <path class="fb" d="M120 50 l28 10 v20 c0 18 -12 28 -28 34 c-16 -6 -28 -16 -28 -34 v-20 z"></path>
+          <path class="tick" d="M108 82 l8 8 l16 -16"></path>
+          <text class="mono tm tiny" x="28" y="66">CSP</text>
+          <text class="mono tm tiny" x="28" y="82">TT</text>
+          <text class="mono tm tiny" x="28" y="98">HSTS</text>
+          <text class="mono tm tiny" x="212" y="66" text-anchor="end">COOP</text>
+          <text class="mono tm tiny" x="212" y="82" text-anchor="end">CSRF</text>
+          <text class="mono tm tiny" x="212" y="98" text-anchor="end">HttpOnly</text>
+        </svg>
+      case "polyglot":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="code" x="14" y="48" width="72" height="36" rx="6"></rect>
+          <text class="mono cc" x="50" y="70" text-anchor="middle">card.fud</text>
+          <path class="ac" d="M86 66 C120 66, 130 16, 164 16"></path>
+          <path class="ln dash" d="M86 66 C120 66, 130 36, 164 36"></path>
+          <path class="ln dash" d="M86 66 C120 66, 130 56, 164 56"></path>
+          <path class="ln dash" d="M86 66 C120 66, 130 76, 164 76"></path>
+          <path class="ln dash" d="M86 66 C120 66, 130 96, 164 96"></path>
+          <path class="ln dash" d="M86 66 C120 66, 130 116, 164 116"></path>
+          <rect class="fa" x="164" y="8" width="62" height="16" rx="8"></rect>
+          <text class="ton tiny" x="195" y="19" text-anchor="middle">TypeScript</text>
+          <rect class="fs" x="164" y="28" width="62" height="16" rx="8"></rect>
+          <text class="mono tiny" x="195" y="39" text-anchor="middle">C#</text>
+          <rect class="fs" x="164" y="48" width="62" height="16" rx="8"></rect>
+          <text class="mono tiny" x="195" y="59" text-anchor="middle">Java</text>
+          <rect class="fs" x="164" y="68" width="62" height="16" rx="8"></rect>
+          <text class="mono tiny" x="195" y="79" text-anchor="middle">Go</text>
+          <rect class="fs" x="164" y="88" width="62" height="16" rx="8"></rect>
+          <text class="mono tiny" x="195" y="99" text-anchor="middle">Rust</text>
+          <rect class="fs" x="164" y="108" width="62" height="16" rx="8"></rect>
+          <text class="mono tiny" x="195" y="119" text-anchor="middle">Python</text>
+        </svg>
+      case "guide":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <path class="fs" d="M16 30 c14 -6 30 -6 46 0 v76 c-16 -6 -32 -6 -46 0 z"></path>
+          <path class="fs" d="M62 30 c16 -6 32 -6 46 0 v76 c-14 -6 -30 -6 -46 0 z"></path>
+          <rect class="fi" x="24" y="40" width="28" height="5" rx="2.5"></rect>
+          <rect class="fm" x="24" y="52" width="30" height="4" rx="2"></rect>
+          <rect class="fm" x="24" y="60" width="26" height="4" rx="2"></rect>
+          <rect class="fm" x="24" y="68" width="30" height="4" rx="2"></rect>
+          <rect class="fa" x="70" y="40" width="26" height="5" rx="2.5"></rect>
+          <rect class="fm" x="70" y="52" width="30" height="4" rx="2"></rect>
+          <rect class="fm" x="70" y="60" width="22" height="4" rx="2"></rect>
+          <text class="mono ta tiny" x="62" y="120" text-anchor="middle">guía de tu versión</text>
+          <path class="ac" d="M112 66 h16 m-5 -5 l5 5 l-5 5"></path>
+          <rect class="code" x="134" y="26" width="94" height="80" rx="6"></rect>
+          <text class="mono ct small" x="142" y="44"><tspan class="cc">@@if</tspan> (open) &#123;</text>
+          <text class="mono ct small pre" x="142" y="58">  &lt;ul&gt;…&lt;/ul&gt;</text>
+          <text class="mono ct small" x="142" y="72">&#125;</text>
+          <text class="mono cs small" x="142" y="94">✓ como dice la guía</text>
+        </svg>
+      case "check":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="code" x="12" y="22" width="102" height="88" rx="6"></rect>
+          <text class="mono ct small" x="20" y="44">&lt;li&gt;</text>
+          <text class="mono ct small pre" x="20" y="60">  <tspan class="cc">@@(</tspan>t.titel<tspan class="cc">)</tspan></text>
+          <path class="sko" d="M43 64 q2 3 4 0 t4 0 t4 0 t4 0 t4 0 t4 0"></path>
+          <text class="mono ct small" x="20" y="76">&lt;/li&gt;</text>
+          <circle class="ko" cx="24" cy="96" r="4"></circle>
+          <text class="mono cm tiny" x="32" y="99">1 error</text>
+          <path class="ac" d="M116 66 h10 m-4 -4 l4 4 l-4 4"></path>
+          <rect class="code" x="128" y="22" width="100" height="88" rx="6"></rect>
+          <text class="mono ct small" x="136" y="44">&lt;li&gt;</text>
+          <text class="mono ct small pre" x="136" y="60">  <tspan class="cc">@@(</tspan>t.title<tspan class="cc">)</tspan></text>
+          <text class="mono ct small" x="136" y="76">&lt;/li&gt;</text>
+          <circle class="ok" cx="140" cy="96" r="4"></circle>
+          <text class="mono cs tiny" x="148" y="99">0 errores</text>
+        </svg>
+      case "spec":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="fs" x="12" y="14" width="144" height="104" rx="6"></rect>
+          <line class="rl" x1="12" y1="28" x2="156" y2="28"></line>
+          <circle class="fm" cx="20" cy="21" r="2"></circle>
+          <circle class="fm" cx="27" cy="21" r="2"></circle>
+          <circle class="fm" cx="34" cy="21" r="2"></circle>
+          <text class="small" x="22" y="48"><tspan class="tok strong">✓</tspan>  añade una tarea</text>
+          <text class="small" x="22" y="66"><tspan class="tok strong">✓</tspan>  la marca como hecha</text>
+          <text class="small" x="22" y="84"><tspan class="tok strong">✓</tspan>  la borra</text>
+          <text class="mono tm tiny" x="22" y="106">3 de 3 criterios</text>
+          <text class="mono ta tiny" x="198" y="44" text-anchor="middle">decides tú</text>
+          <rect class="fa" x="168" y="54" width="60" height="24" rx="12"></rect>
+          <text class="ton small" x="198" y="69" text-anchor="middle">Aprobar</text>
+          <path class="fi cursor" d="M210 72 v22 l6 -5 l4 9 l5 -2 l-4 -9 l8 -1 z"></path>
+        </svg>
+      case "csp":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="code" x="12" y="18" width="216" height="96" rx="6"></rect>
+          <text class="mono ct" x="24" y="46">&lt;script <tspan class="cc">nonce</tspan>=<tspan class="cs">"k3f9a2"</tspan>&gt;</text>
+          <circle class="ok" cx="208" cy="43" r="7"></circle>
+          <path class="tick thin" d="M204 43 l3 3 l5 -6"></path>
+          <line class="crl" x1="24" y1="66" x2="216" y2="66"></line>
+          <text class="mono cm" x="24" y="90">&lt;script&gt;robar()&lt;/script&gt;</text>
+          <line class="sko thick" x1="22" y1="87" x2="172" y2="87"></line>
+          <circle class="ko" cx="208" cy="87" r="7"></circle>
+          <path class="xmark" d="M205 84 l6 6 m0 -6 l-6 6"></path>
+        </svg>
+      case "trusted-types":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="code" x="12" y="20" width="110" height="34" rx="6"></rect>
+          <text class="mono ct small" x="20" y="41">el.innerHTML = s</text>
+          <rect class="code" x="12" y="78" width="110" height="34" rx="6"></rect>
+          <text class="mono ct small" x="20" y="99"><tspan class="cc">policy</tspan>.createHTML(s)</text>
+          <path class="ln" d="M122 37 h40"></path>
+          <rect class="ko" x="162" y="22" width="6" height="30" rx="3"></rect>
+          <text class="tko small strong" x="178" y="41">rechazado</text>
+          <path class="ac" d="M122 95 h70 m-5 -5 l5 5 l-5 5"></path>
+          <rect class="fs" x="196" y="82" width="32" height="26" rx="4"></rect>
+          <rect class="fi" x="202" y="88" width="18" height="4" rx="2"></rect>
+          <rect class="fm" x="202" y="96" width="20" height="4" rx="2"></rect>
+        </svg>
+      case "cookie":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <circle class="fb" cx="62" cy="62" r="34"></circle>
+          <circle class="fi" cx="50" cy="48" r="4"></circle>
+          <circle class="fi" cx="74" cy="58" r="3.5"></circle>
+          <circle class="fi" cx="56" cy="78" r="4"></circle>
+          <circle class="fi" cx="78" cy="80" r="3"></circle>
+          <rect class="fa" x="80" y="84" width="22" height="18" rx="3"></rect>
+          <path class="ac" d="M85 84 v-5 a6 6 0 0 1 12 0 v5"></path>
+          <rect class="code" x="122" y="40" width="106" height="52" rx="6"></rect>
+          <text class="mono ct small" x="130" y="60">document.cookie</text>
+          <text class="mono cs small" x="130" y="80">→ ""</text>
+          <text class="mono tm tiny" x="175" y="112" text-anchor="middle">Secure · SameSite</text>
+        </svg>
+      case "frames":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="fr" x="12" y="12" width="216" height="108" rx="6"></rect>
+          <text class="mono tm small" x="22" y="28">otra-web.com</text>
+          <rect class="fs dash" x="60" y="38" width="120" height="72" rx="4"></rect>
+          <rect class="fi faint" x="72" y="50" width="50" height="6" rx="3"></rect>
+          <rect class="fm" x="72" y="62" width="90" height="4" rx="2"></rect>
+          <rect class="fa faint" x="72" y="86" width="36" height="12" rx="6"></rect>
+          <line class="sko thick" x1="60" y1="38" x2="180" y2="110"></line>
+          <line class="sko thick" x1="180" y1="38" x2="60" y2="110"></line>
+          <text class="mono tko tiny" x="186" y="114">bloqueada</text>
+        </svg>
+      case "hsts":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="fs" x="12" y="30" width="96" height="22" rx="11"></rect>
+          <text class="mono tm small" x="24" y="44">http://my-app</text>
+          <line class="sko" x1="22" y1="41" x2="56" y2="41"></line>
+          <text class="mono ta tiny" x="150" y="42">max-age=63072000</text>
+          <path class="ac" d="M60 56 C60 76, 120 70, 120 86 m-5 -5 l5 5 l5 -5"></path>
+          <rect class="fs" x="104" y="88" width="124" height="22" rx="11"></rect>
+          <rect class="ok" x="116" y="97" width="8" height="6" rx="1"></rect>
+          <path class="sok" d="M117.5 97 v-2.5 a2.5 2.5 0 0 1 5 0 v2.5"></path>
+          <text class="mono small" x="130" y="102"><tspan class="tok">https://</tspan>my-app</text>
+        </svg>
+      case "csrf":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="fr" x="12" y="14" width="80" height="40" rx="6"></rect>
+          <text class="mono tm tiny" x="20" y="28">otra-web.com</text>
+          <rect class="ko" x="20" y="36" width="40" height="10" rx="5"></rect>
+          <rect class="fs" x="12" y="78" width="80" height="40" rx="6"></rect>
+          <text class="mono ta tiny" x="20" y="92">my-app.dev</text>
+          <rect class="fa" x="20" y="100" width="40" height="10" rx="5"></rect>
+          <path class="sko" d="M92 34 h50"></path>
+          <rect class="ko" x="142" y="20" width="6" height="28" rx="3"></rect>
+          <text class="mono tko small strong" x="156" y="38">403</text>
+          <path class="ac" d="M92 98 C130 98, 130 80, 150 80 m-5 -5 l5 5 l-5 5"></path>
+          <rect class="code" x="154" y="64" width="74" height="32" rx="6"></rect>
+          <text class="mono cc small" x="191" y="84" text-anchor="middle">save(t) <tspan class="cs">✓</tspan></text>
+        </svg>
+      case "contract":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="code" x="12" y="20" width="84" height="44" rx="6"></rect>
+          <text class="mono cc small" x="20" y="38">card.fud</text>
+          <text class="mono cm tiny" x="20" y="54">@@(title)</text>
+          <path class="ac" d="M54 64 v14 m-5 -5 l5 5 l5 -5"></path>
+          <rect class="fa" x="22" y="82" width="64" height="20" rx="10"></rect>
+          <text class="ton tiny" x="54" y="95" text-anchor="middle">contrato</text>
+          <path class="ln dash" d="M86 92 C112 92, 108 60, 130 60"></path>
+          <rect class="code" x="130" y="20" width="98" height="92" rx="6"></rect>
+          <text class="mono cm tiny" x="138" y="36">C#, generado</text>
+          <text class="mono ct tiny" x="138" y="54"><tspan class="cc">record</tspan> CardProps(</text>
+          <text class="mono ct tiny pre" x="138" y="68">  <tspan class="cc">string</tspan> Title);</text>
+          <text class="mono cs tiny" x="138" y="90">sin Node</text>
+        </svg>
+    }
+  </div>
+}
