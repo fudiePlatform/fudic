@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://fudic.dev/tutorials/signal-store">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Un signal compartido · Tutoriales de Fudic">
-  <meta property="og:description" content="Dos productos que cuentan el mismo carrito, con un signal en un módulo.">
+  <meta property="og:description" content="Dos productos y una insignia que cuentan el mismo carrito, con un signal en un módulo.">
   <meta property="og:url" content="https://fudic.dev/tutorials/signal-store">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -28,6 +28,7 @@
         <li><a href="#local">2. Un signal en cada componente</a></li>
         <li><a href="#store">3. Lleva el signal a un módulo</a></li>
         <li><a href="#use">4. Úsalo desde el componente</a></li>
+        <li><a href="#reader">5. Un componente que solo lo lee</a></li>
         <li><a href="#solution">Solución</a></li>
       </ul>
   </ui-toc>
@@ -37,14 +38,14 @@
 
 <h1>Un signal compartido</h1>
 
-<p class="lede">Haces dos productos con un botón Add to cart. Primero cada uno cuenta lo suyo; luego los dos cuentan el mismo carrito, porque el signal vive en un módulo y no en el componente.</p>
+<p class="lede">Haces dos productos con un botón Add to cart. Primero cada uno cuenta lo suyo; luego los dos cuentan el mismo carrito, porque el signal vive en un módulo y no en el componente. Al final, una insignia que solo lee el carrito lo sigue también.</p>
 
 <section class="objectives" aria-labelledby="objectives">
   <h2 id="objectives">Objetivos</h2>
   <ul>
     <li>Ver que un signal declarado en un componente es de cada instancia.</li>
     <li>Declarar un store: un módulo que exporta signals y las funciones que los cambian.</li>
-    <li>Importarlo desde un componente.</li>
+    <li>Importarlo desde un componente que lo escribe y desde otro que solo lo lee.</li>
   </ul>
   <p>Necesitas Node.js 22.12 o posterior y pnpm.</p>
 </section>
@@ -52,12 +53,12 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="local">2. Un signal en cada componente</h2>
 
@@ -146,10 +147,45 @@ export function add(name: string): void &#123;
 
 <p>La plantilla no cambia: sigue leyendo <code>@@count()</code>. Pulsa Add to cart en Coffee beans y luego en Green tea. Los dos productos dicen Items in your cart: 1 tras el primer clic, y 2 tras el segundo.</p>
 
+<h2 id="reader">5. Un componente que solo lo lee</h2>
+
+<p>El carrito suele estar en la cabecera, en un componente sin botones. Genera una insignia:</p>
+
+<ui-code>
+<pre><code>npx fudic g component badge --in src/routes/index.fud</code></pre>
+</ui-code>
+
+<p>Sustituye su contenido por este. Solo importa <code>count</code> y lo pinta:</p>
+
+<ui-code .path="src/components/myapp-badge/myapp-badge.fud">
+<pre><code>@@code &#123;
+  import &#123; count &#125; from "../../stores/cart";
+&#125;
+
+&lt;myapp-badge&gt;
+  &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="p"&gt;
+    &lt;p&gt;Cart (@@count())&lt;/p&gt;
+  &lt;/template&gt;
+&lt;/myapp-badge&gt;</code></pre>
+</ui-code>
+
+<p>Escríbela encima de los productos:</p>
+
+<ui-code .path="src/routes/index.fud">
+<pre><code>&lt;h1&gt;Home&lt;/h1&gt;
+&lt;myapp-badge&gt;&lt;/myapp-badge&gt;
+&lt;myapp-product .name="Coffee beans"&gt;&lt;/myapp-product&gt;
+&lt;myapp-product .name="Green tea"&gt;&lt;/myapp-product&gt;</code></pre>
+</ui-code>
+
+<p>Recarga y pulsa Add to cart dos veces: la insignia pasa de Cart (0) a Cart (2) sin que nadie la toque. Fudic ve que la insignia lee el store, y al despertar un producto que lo importa despierta antes a la insignia. En el código fuente (Ctrl+U) está ese mapa:</p>
+
+<pre class="output"><code>&lt;script type="application/json" id="fud-bus"&gt;&#123;"myapp-product":["myapp-badge"],"myapp-badge":["myapp-product"]&#125;&lt;/script&gt;</code></pre>
+
 <p>El servidor pinta el valor inicial del store, 0, y nada más: solo el navegador lo escribe. En el servidor un módulo se comparte entre todas las peticiones, y un store escrito allí pasaría el carrito de un usuario a otro. Lo cuenta <a href="/docs/reactivity#store">Compartir estado: el store</a>, en la página <a href="/docs/reactivity">Signals</a>.</p>
 
 <h2 id="solution">Solución</h2>
 
-<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/signal-store" target="_blank" rel="noopener">la solución de Un signal compartido, en GitHub</a>. Compara tu <code>cart.ts</code> y tu <code>myapp-product.fud</code> con los suyos.</p>
+<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/signal-store" target="_blank" rel="noopener">la solución de Un signal compartido, en GitHub</a>. Compara tu <code>cart.ts</code> y tus dos componentes con los suyos.</p>
 
 @render pager(prev: "/tutorials/signals", prevTitle: "Un contador con signals", next: "/tutorials/signal-props", nextTitle: "Valor o signal en una prop")

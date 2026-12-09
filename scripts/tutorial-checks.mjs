@@ -230,6 +230,57 @@ export const CHECKS = {
       absent: ['@click', '@change'],
     },
   ],
+  signals: [
+    {
+      path: '/',
+      contains: [
+        '<myapp-counter data-fud-id="0" data-fud-adopt="base button output p">',
+        '<p><button type="button">+1</button> <output>0</output></p><p>Double: 0</p>',
+      ],
+      absent: ['@click', '@count'],
+    },
+  ],
+  'signal-store': [
+    {
+      path: '/',
+      contains: [
+        '<myapp-product data-fud-id="1" data-fud-adopt="base button p">',
+        '<p>Coffee beans</p> <button type="button">Add to cart</button> <p>Items in your cart: 0</p>',
+        '<p>Green tea</p> <button type="button">Add to cart</button> <p>Items in your cart: 0</p>',
+      ],
+    },
+    {
+      path: '/',
+      contains: [
+        '<h1>Home</h1><myapp-badge data-fud-id="0" data-fud-adopt="base p">',
+        '<p>Cart (0)</p>',
+        '<script type="application/json" id="fud-bus">{"myapp-product":["myapp-badge"],"myapp-badge":["myapp-product"]}</script>',
+      ],
+      findings: ['68'],
+    },
+  ],
+  'signal-props': [
+    {
+      path: '/',
+      contains: [
+        '<p><button type="button">+1</button> The parent has 0 </p>',
+        '<myapp-display data-fud-id="1" data-fud-adopt="base button p">',
+        '<p>The child sees 0, and its double is 0</p> <button type="button">Reset</button>',
+      ],
+      absent: ['.value='],
+    },
+  ],
+  'route-signals': [
+    {
+      path: '/',
+      contains: [
+        '<main><h1>Home</h1><p>You have been here for 0 s.</p><p><button type="button">Add a task</button></p>',
+        '<li>Buy bread</li>',
+        '<script type="application/json" id="fud-eager">["index"]</script>',
+      ],
+      absent: ['That is a busy day.', '@foreach'],
+    },
+  ],
   'security-headers': [
     {
       path: '/',
@@ -286,4 +337,6 @@ export const CHECKS = {
  *
  * @type {Record<string, string[]>}
  */
-export const BACKED_BY_TESTS = {};
+export const BACKED_BY_TESTS = {
+  'signal-props': ['70'],
+};

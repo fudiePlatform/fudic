@@ -53,12 +53,12 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="generate">2. Genera el componente</h2>
 
@@ -162,12 +162,13 @@ npx fudic dev</code></pre>
 
 <p>Al guardar, la terminal de <code>fudic dev</code> lo rechaza:</p>
 
-<pre class="output"><code>  my-app   src/components/myapp-counter/myapp-counter.fud:16:16 - error TS2345: Argument of type 'Signal&lt;number&gt;' is not assignable to parameter of type '$Scalar'.
+<pre class="output"><code>  my-app   src/components/myapp-counter/myapp-counter.fud:16:16 - error FUD1156: `count` is a signal: write `count()` to read its value
   my-app     16        &lt;output&gt;@@count&lt;/output&gt;
   my-app                        ─────
+  my-app     https://fudic.dev/docs/reference/diagnostics/FUD1156
   my-app   the typecheck failed: 1 error in 1 file</code></pre>
 
-<p>Lo que importa del mensaje es <code>Signal&lt;number&gt;</code>: la plantilla recibe el signal, y lo que se puede pintar es su valor. Vuelve a escribir <code>@@count()</code> y el error desaparece.</p>
+<p>La plantilla recibe el signal, y lo que se puede pintar es su valor. El editor subraya el mismo <code>count</code>, y su bombilla ofrece «Call count()», que añade los paréntesis. Vuelve a escribir <code>@@count()</code> y la terminal dice <code>the typecheck is clean again</code>.</p>
 
 <p><code>signal</code>, <code>computed</code> y <code>effect</code>, el tercero, están en <a href="/docs/reactivity">Signals</a>.</p>
 

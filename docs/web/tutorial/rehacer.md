@@ -23,7 +23,7 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 | 18 | security-headers, observatory, csp, trusted-types | Hecha: A+ con 150 medido (scan 139817120) | ver git log | 139 y 98 vuelto a salir (arreglados en e3ed281e y 03becebc) |
 | 4 | raw, await, safe-urls | Hecha | ver git log | ninguno |
 | 5 | events, delegation, event-bus, route-events | Hecha | ver git log | ninguno |
-| 6 | signals, signal-store, signal-props, route-signals | Pendiente | | |
+| 6 | signals, signal-store, signal-props, route-signals | Hecha | ver git log | 140 (arreglado) |
 | 7 | lifecycle, hydration, client-components | Pendiente | | |
 | 8 | scoped-styles, global-styles, style-guide | Pendiente | | |
 | 9 | pages-and-layout, dynamic-routes, error-page, route-data | Pendiente | | |

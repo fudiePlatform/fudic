@@ -53,12 +53,12 @@
 <h2 id="create">1. Crea la app y los dos componentes</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>En otra terminal, dentro de <code>my-app</code>, genera el padre en la página de inicio y el hijo dentro del padre:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. En otra terminal, dentro de <code>my-app</code>, genera el padre en la página de inicio y el hijo dentro del padre:</p>
 
 <ui-code>
 <pre><code>npx fudic g component counter --in src/routes/index.fud
@@ -156,20 +156,25 @@ npx fudic g component display --in src/components/myapp-counter/myapp-counter.fu
 &lt;/myapp-display&gt;</code></pre>
 </ui-code>
 
-<p>Al guardar, la terminal señala al padre, que sigue pasando el valor:</p>
+<p>Al guardar, la terminal señala dos sitios que siguen sin dar el signal al hijo:</p>
 
 <pre class="output"><code>  my-app   src/components/myapp-counter/myapp-counter.fud:19:20 - error FUD0200: `.value` takes a Signal by reference: name a signal(…) or computed(…)
   my-app     19      &lt;myapp-display .value=@@count()&gt;&lt;/myapp-display&gt;
   my-app                            ───────────────
-  my-app     https://fudic.dev/docs/reference/diagnostics/FUD0200</code></pre>
+  my-app     https://fudic.dev/docs/reference/diagnostics/FUD0200
+  my-app   src/components/myapp-display/myapp-display.fixture.ts:5:3 - error TS2322: Type '&#123;&#125;' is not assignable to type '&#123; value: Signal&lt;number&gt;; &#125; &amp; &#123; readonly $content?: string; &#125;'.
+  my-app     Property 'value' is missing in type '&#123;&#125;' but required in type '&#123; value: Signal&lt;number&gt;; &#125;'.
+  my-app     5    base: &#123;&#125;,
+  my-app          ────
+  my-app   the typecheck failed: 2 errors in 2 files</code></pre>
 
-<p>Quita los paréntesis en el padre:</p>
+<p>El primero es el padre, que sigue pasando el valor. Quita los paréntesis:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
 <pre><code>    &lt;myapp-display .value=@@count&gt;&lt;/myapp-display&gt;</code></pre>
 </ui-code>
 
-<p>El fixture del hijo, que generó la CLI sin props, también tiene que darle ahora su signal, o el typecheck lo marca con un <code>TS2322</code>:</p>
+<p>El segundo es el fixture del hijo, que generó la CLI cuando el hijo no tenía props. Dale su signal:</p>
 
 <ui-code .path="src/components/myapp-display/myapp-display.fixture.ts">
 <pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
@@ -179,6 +184,20 @@ import type &#123; $Props &#125; from './myapp-display.fud';
 export default &#123;
   base: &#123; value: signal(2) &#125;,
 &#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
+</ui-code>
+
+<p>Su test también lo monta sin props, y <code>npx fudic test</code> falla con <code>Error: mount(&lt;myapp-display&gt;) needs the prop "value": pass it in props</code>. Dale el mismo signal, con <code>via: 'client'</code>: un signal no viaja en el HTML del servidor, así que el test crea el hijo como lo crea el padre en el navegador.</p>
+
+<ui-code .path="src/components/myapp-display/myapp-display.test.ts">
+<pre><code>import &#123; expect, test &#125; from 'vitest';
+import &#123; signal &#125; from '@@fudic/core';
+import &#123; mount &#125; from '@@fudic/testing';
+import * as MyappDisplay from './myapp-display.fud';
+
+test('renders', async () =&gt; &#123;
+  const t = await mount(MyappDisplay, &#123; props: &#123; value: signal(2) &#125;, via: 'client' &#125;);
+  expect(t.host).toBeInTheDocument();
+&#125;);</code></pre>
 </ui-code>
 
 <p>Pulsa +1 tres veces: «The child sees 3, and its double is 6». Padre e hijo comparten el mismo signal, sin copia. Lo que cruza lo decide el tipo que declara el hijo.</p>

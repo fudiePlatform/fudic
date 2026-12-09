@@ -1,0 +1,9 @@
+@code {
+  import { count } from "../../stores/cart";
+}
+
+<myapp-badge>
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="p">
+    <p>Cart (@count())</p>
+  </template>
+</myapp-badge>
