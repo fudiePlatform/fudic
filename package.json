@@ -26,7 +26,8 @@
     "test": "pnpm -r --no-bail --workspace-concurrency=1 test",
     "coverage": "pnpm -r --no-bail --workspace-concurrency=1 coverage",
     "test:e2e": "pnpm --filter @fudic/example-basic test:e2e",
-    "check:pieces": "node examples/pieces-bench/check.mjs ."
+    "check:pieces": "node examples/pieces-bench/check.mjs .",
+    "test:https-cert": "bash scripts/https-cert/run.sh"
   },
   "devDependencies": {
     "@fudic/tsconfig": "workspace:*",

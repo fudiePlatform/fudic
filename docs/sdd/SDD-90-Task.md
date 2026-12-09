@@ -5,7 +5,7 @@
 > `scripts/https-cert/` · `.github/workflows/` · documentación y tutoriales
 > **Rama:** `sdd-90-https-en-local`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 12 / 16 — `En curso`.
+> **Progreso:** 14 / 16 — `En curso`.
 
 **El orden manda en dos puntos.**
 
@@ -112,11 +112,11 @@ por una función inyectada; lo de verdad, en Docker y en el workflow (fase 6).
 
 ## Fase 6 — Probado en los tres sistemas
 
-- [ ] **13. Docker para Linux.**
+- [x] **13. Docker para Linux.**
   - `scripts/https-cert/`: las dos imágenes (con y sin `libnss3-tools`) y `run.sh`;
     `pnpm test:https-cert` en el `package.json` raíz (SDD §4.2.1).
   - *Comprueba:* criterio 15.
-- [ ] **14. El workflow `https-cert`.**
+- [x] **14. El workflow `https-cert`.**
   - `.github/workflows/https-cert.yml`, con `workflow_dispatch` y `ubuntu-latest`,
     `windows-latest` y `macos-latest`, como dice §4.2.1. Se lanza a mano y pasa en los tres.
   - En Windows, a mano en la máquina de Pedro: `fudic cert --trust` con su cuadro y Chrome sin

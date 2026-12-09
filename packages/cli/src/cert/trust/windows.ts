@@ -17,15 +17,17 @@ export function windowsTrust(ctx: TrustContext): TrustStore {
       return { lines: ["Windows: trusted in the user's Root store"], diagnostics: [] };
     },
     check(certificate) {
-      const stored = certutil('-verifystore', 'Root', certificate.serial).status === 0;
+      // The user's store, where `--trust` puts it; or the machine's, where an administrator may
+      // have (the workflow of SDD-90 §4.2.1 does): either way, Windows trusts it.
+      const user = certutil('-verifystore', 'Root', certificate.serial).status === 0;
+      const machine = !user && ctx.exec('certutil', ['-verifystore', 'Root', certificate.serial]).status === 0;
       const firefox = firefoxLines('win32', ctx);
-      return {
-        trusted: stored && firefox.length === 0,
-        lines: [
-          stored ? "Windows: trusted in the user's Root store" : "Windows: not in the user's Root store: run fudic cert --trust",
-          ...firefox,
-        ],
-      };
+      const store = user
+        ? "Windows: trusted in the user's Root store"
+        : machine
+          ? "Windows: trusted in the machine's Root store"
+          : "Windows: not in the user's Root store: run fudic cert --trust";
+      return { trusted: (user || machine) && firefox.length === 0, lines: [store, ...firefox] };
     },
     clean(certificate) {
       if (certificate === null) {
