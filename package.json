@@ -22,6 +22,7 @@
     "build": "pnpm -r build && node examples/pieces-bench/check.mjs .",
     "registry": "node scripts/local-registry.mjs",
     "verify:generated": "node scripts/verify-generated.mjs",
+    "verify:tutorials": "node scripts/verify-tutorials.mjs",
     "typecheck": "pnpm -r --no-bail typecheck",
     "test": "pnpm -r --no-bail --workspace-concurrency=1 test",
     "coverage": "pnpm -r --no-bail --workspace-concurrency=1 coverage",
