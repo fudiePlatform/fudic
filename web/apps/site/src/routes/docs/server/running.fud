@@ -84,7 +84,7 @@ const response = await server.fetch(request);</code></pre>
 </ui-code>
 
 <ul>
-  <li><strong><code>trustProxy</code></strong>: detrás de un proxy, la URL pública sale de las cabeceras <code>Forwarded</code>. Actívalo solo detrás de un proxy en el que confíes.</li>
+  <li><strong><code>trustProxy</code></strong>: detrás de un proxy, la URL pública sale de las cabeceras <code>Forwarded</code>. Actívalo solo detrás de un proxy en el que confíes. Si llegan esas cabeceras y está apagado, el servidor lo avisa una vez con <a href="/docs/reference/diagnostics/FUD1604"><code>FUD1604</code></a>: tu app cree que va por HTTP y no manda HSTS. Si no hay proxy delante, ignora el aviso, porque cualquier cliente puede mandar esas cabeceras.</li>
   <li><strong><code>uploads</code></strong>: los límites de una subida (<a href="/docs/forms/files#limits">Ficheros</a>).</li>
 </ul>
 

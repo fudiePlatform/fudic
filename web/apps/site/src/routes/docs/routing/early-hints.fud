@@ -57,7 +57,7 @@
 
 <p>Solo las páginas llevan pistas, no las funciones de servidor ni los ficheros estáticos. El <code>103</code> lleva también la política de seguridad de la página.</p>
 
-<p id="see">Para verlo, sirve la app por HTTP/2 y mira la pestaña Network de las herramientas del navegador: el CSS y el JavaScript salen con iniciador <code>early-hints</code>.</p>
+<p id="see">Para verlo, sirve la app por HTTP/2 con <a href="/docs/cli/preview#https"><code>fudic preview --https</code></a> y mira la pestaña Network de las herramientas del navegador: el CSS y el JavaScript salen con iniciador <code>early-hints</code>.</p>
 
 <h2 id="off">Apagarlo</h2>
 

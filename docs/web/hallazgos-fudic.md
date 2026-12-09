@@ -1806,6 +1806,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   Observatory cuando Fudic sirva HTTPS en local (SDD-90).
 - **Resuelto en config, cli y language-server el 2026-12-01.** `fudic new` escribe `X-Content-Type-Options: nosniff` en `page.headers` y en el `/**` de `assets.headers`; la cabecera está en `KNOWN` (el editor completa `nosniff`, da `FUD1543` con otro valor y su hover enlaza a MDN). Los `page.headers` y `assets.headers` de `tutorials/` la llevan, y el tutorial `observatory` ya no tiene el paso de añadirla: medido de nuevo, B+ (80) de entrada y A+ (120, 12 de 12) con `trustProxy`. Queda en vite la pila del «de paso», y la decisión del aviso de `trustProxy`.
 - **La pila del «de paso», 2026-12-02.** No la escribe el plugin: es la de `vite build`, que imprime con `inspect` el error con el que Rolldown envuelve el del plugin, pila incluida. Desde el plugin no se puede quitar sin tocar `Error` de todo el proceso. Se va con un `fudic build` que diga el error él mismo (CLI-11), y se apunta allí. Queda la decisión del aviso de `trustProxy`.
+- **El aviso, resuelto el 2026-12-09 (SDD-90).** La primera petición con `Forwarded` o `X-Forwarded-Proto` a un servidor con `trustProxy` apagado escribe `FUD1604`, una vez y en condicional, sin cambiar la respuesta. Detrás de `fudic preview --https` no sale, porque la CLI activa `trustProxy` en las apps. HSTS y el `103` se ven ya en local con `fudic preview --https`.
 
 ## 96. `Permissions-Policy` solo se comprueba por su sintaxis
 

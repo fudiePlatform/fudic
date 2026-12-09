@@ -107,6 +107,7 @@
   <li><a href="/docs/cli/build"><code>fudic build</code></a>: construye cada app, o la que estás, en su <code>dist/</code>.</li>
   <li><a href="/docs/cli/test"><code>fudic test</code></a>: ejecuta los tests unitarios.</li>
   <li><a href="/docs/cli/spec"><code>fudic spec</code></a>: ejecuta los criterios <code>.fudspec</code> en un navegador.</li>
+  <li><a href="/docs/cli/cert"><code>fudic cert</code></a>: el certificado para <code>localhost</code> con el que <code>dev</code> y <code>preview</code> sirven en HTTPS.</li>
 </ul>
 
 <h3 id="commands-maintain">Mantener</h3>
