@@ -37,3 +37,14 @@ describe('criterion 26: scope', () => {
     expect(t.query('.badge')).toHaveClass('info');
   });
 });
+
+describe('a call that does not compile (finding 138)', () => {
+  test('is reported at the call renderSnippet received, not inside the snippet', async () => {
+    const message = await renderSnippet('./src/snippets/ui.fud', 'ficha()').then(
+      () => 'rendered',
+      (error: unknown) => (error as Error).message,
+    );
+    expect(message).toMatch(/^renderSnippet\("ficha\(\)"\) - error FUD0828: @render ficha is missing "titulo"/u);
+    expect(message).not.toMatch(/ui\.fud:|\.fudic-test/u);
+  });
+});

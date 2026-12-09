@@ -38,5 +38,15 @@ export async function renderSnippet(
   // Named by what it renders, and the tag by the same hash: a component is named after its file.
   const tag = `${TAG}-${hashOf(snippetHost({ ...input, tag: TAG }))}`;
   const host = cachedAs(`${tag}.fud`, snippetHost({ ...input, tag }));
-  return mount({ tag, [FILE_EXPORT]: host });
+  try {
+    return await mount({ tag, [FILE_EXPORT]: host });
+  } catch (error) {
+    // A diagnostic about the host page is about the call this function received (finding 138):
+    // the host is a file of the cache nobody opens, and the `@render` it reports on is the one
+    // the test wrote. Its place becomes that call; the line of the test is in the stack. What
+    // `mount` throws is the compile's `Error`.
+    const failure = error as Error;
+    failure.message = failure.message.replace(new RegExp(`\\S*${tag}\\.fud:\\d+:\\d+`, 'gu'), `renderSnippet(${JSON.stringify(call)})`);
+    throw failure;
+  }
 }

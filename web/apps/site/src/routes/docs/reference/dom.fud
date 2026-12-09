@@ -126,7 +126,7 @@ isTrustedUrl(value: unknown): value is TrustedURL</code></pre>
 
 <ul>
   <li><strong><code>safeUrl</code> y <code>guardUrl</code></strong> son la guarda: la primera es la regla, la segunda la usa el runtime y avisa en desarrollo. Tu código no las llama.</li>
-  <li><strong>Lo que la guarda no cubre</strong> lo avisa el compilador con <a href="/docs/reference/diagnostics/FUD0915"><code>FUD0915</code></a>: un <code>javascript:</code> escrito a mano, <code>srcdoc</code>, un <code>&lt;meta http-equiv="refresh"&gt;</code>, un <code>&lt;base&gt;</code> dinámico o un <code>style</code> dinámico.</li>
+  <li><strong>Lo que la guarda no cubre</strong> lo avisa el compilador con <a href="/docs/reference/diagnostics/FUD0915"><code>FUD0915</code></a>: un <code>javascript:</code> escrito a mano, <code>srcdoc</code>, un <code>&lt;meta http-equiv="refresh"&gt;</code>, un <code>&lt;base&gt;</code> dinámico o un <code>style</code> dinámico, que se escribe con <a href="/docs/template-syntax/attributes-and-properties#styles"><code>style:</code></a>.</li>
   <li><strong>El resto de exports</strong> (<code>browserDom</code>, <code>escapeText</code>, <code>escapeAttr</code>, <code>template</code>, los diffs de atributos y clases) los usa el código que genera el compilador.</li>
 </ul>
 

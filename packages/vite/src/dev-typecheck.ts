@@ -135,6 +135,9 @@ export function startLiveCheck(server: ViteDevServer, root: string, checker: Che
       // A component's fixture types its props against the `.fud` (finding 70), also a new one
       // `fudic g component` writes while `dev` runs (finding 136).
       /\.fixture\.ts$/u.test(posix) ||
+      // The types `dev` writes for a `.fudapi`, also a new one nobody read yet: the program takes
+      // them in only when told (finding 62, with a component's `.fudapi`).
+      /(^|\/)\.fudic\/api\//u.test(posix) ||
       /(^|\/)fudic\/terms\//u.test(posix) ||
       // Its `baseline` decides what a sheet or a component may use (finding 71): read on every check.
       /(^|\/)fudic\.json$/u.test(posix) ||

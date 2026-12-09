@@ -6,7 +6,7 @@
 
 <head>
   <title>Atributos y propiedades · Fudic</title>
-  <meta name="description" content="Atributos y propiedades en Fudic: atributos con expresión, clases, propiedades del DOM, props de un componente, spread y resto.">
+  <meta name="description" content="Atributos y propiedades en Fudic: atributos con expresión, clases, estilos en línea, propiedades del DOM, props de un componente, spread y resto.">
   <link rel="canonical" href="https://fudic.dev/docs/template-syntax/attributes-and-properties">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Atributos y propiedades · Fudic">
@@ -25,6 +25,7 @@
       <ul>
         <li><a href="#attributes">Atributos</a></li>
         <li><a href="#classes">Clases</a></li>
+        <li><a href="#styles">Estilos en línea</a></li>
         <li><a href="#dom-properties">Propiedades y props: el punto</a></li>
         <li><a href="#spread-and-rest">Spread y resto</a></li>
         <li><a href="#mdn">El estándar, en MDN</a></li>
@@ -49,7 +50,7 @@
 <ul>
   <li>Si la expresión da un texto o un número, el atributo lleva ese valor. Si da <code>true</code>, el atributo se escribe vacío; si da <code>false</code> o <code>null</code>, se quita. Es lo que esperan los <a href="https://developer.mozilla.org/en-US/docs/Glossary/Boolean/HTML" target="_blank" rel="noopener">atributos booleanos</a> como <code>disabled</code>.</li>
   <li id="safe-urls">Un <code>href</code> o un <code>src</code> que viene de una expresión no puede usar <code>javascript:</code>: Fudic lo sustituye por una URL inerte.</li>
-  <li id="inline-styles">Un <code>style</code> fijo funciona como en cualquier HTML, pero no admite expresiones (<a href="/docs/reference/diagnostics/FUD0915"><code>FUD0915</code></a>). Lo que cambia con el estado va con <code>class:</code>.</li>
+  <li id="inline-styles">Un <code>style</code> fijo funciona como en cualquier HTML, pero no admite expresiones (<a href="/docs/reference/diagnostics/FUD0915"><code>FUD0915</code></a>). Lo que cambia con el estado va con <code>class:</code> o con <a href="#styles"><code>style:</code></a>.</li>
 </ul>
 
 <h2 id="classes">Clases</h2>
@@ -65,6 +66,18 @@
 <ui-note>
   <p><code>class:</code> va en los elementos de dentro del componente, no en su tag. Para dar estilo al propio componente, usa un atributo y <a href="/docs/template-syntax/components#host"><code>:host()</code></a>.</p>
 </ui-note>
+
+<h2 id="styles">Estilos en línea</h2>
+
+<p>Una propiedad de CSS que cambia con el estado se escribe con <code>style:propiedad=@@valor</code>:</p>
+
+<ui-code>
+<pre><code>&lt;li class="task" style:color=@@color&gt;@@task.title&lt;/li&gt;</code></pre>
+</ui-code>
+
+<p>En el servidor sale dentro del atributo <code>style</code>, detrás de lo que tenga escrito a mano, y en el navegador se cambia con <code>style.setProperty</code>. Con <code>null</code>, <code>undefined</code> o <code>false</code>, la propiedad se quita. Un valor con <code>url(…)</code>, <code>;</code> o llaves no se escribe, porque colaría otra regla o cargaría algo de fuera.</p>
+
+<p>Un atributo <code>style="…"</code> necesita <code>style-src-attr 'unsafe-inline'</code> en la CSP, que la plantilla de <code>page.headers</code> ya trae (<a href="/docs/security/csp">La CSP</a>). Si el estilo es de una clase de casos, <code>class:</code> es más limpio.</p>
 
 <h2 id="dom-properties">Propiedades y props: el punto</h2>
 

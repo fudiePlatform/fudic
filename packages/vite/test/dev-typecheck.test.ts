@@ -292,6 +292,17 @@ describe('startLiveCheck — which file events start a check', () => {
     live.dispose();
   });
 
+  it('the types written for a new .fudapi re-check, read or not (finding 62)', async () => {
+    const { watcher, checker, live } = await started();
+    watcher.emit('all', 'add', `${root}/.fudic/api/components/app-shop/app-shop.d.ts`);
+    expect(checker.invalidate.mock.calls.map(([path]) => path.slice(root.length + 1))).toEqual([
+      '.fudic/api/components/app-shop/app-shop.d.ts',
+    ]);
+    await settle();
+    expect(checker.check).toHaveBeenCalledTimes(1);
+    live.dispose();
+  });
+
   it('any change under fudic/terms/ re-checks: a criterion may resolve a term now (SDD-77 §8.2.10)', async () => {
     const { watcher, checker, live } = await started();
     watcher.emit('all', 'change', `${root}/fudic/terms/then/shown.js`);

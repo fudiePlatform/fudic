@@ -208,6 +208,11 @@ estilos. Mismo formato: qué pasó, cómo se resolvió en la web y qué debería
   atributo `style`, detrás de lo estático; en el navegador, con `style.setProperty`. `null`,
   `undefined` o `false` la quitan, y un valor con `url(…)`, `;` o llaves no se escribe. Los mensajes
   de `FUD0915` y `FUD0132` ya proponen algo que funciona.
+- **Vuelto a comprobar (tutorial `attributes-and-classes`, 2026-12-09).** Funciona, y el tutorial
+  ya lo enseña, pero la documentación seguía diciendo que lo que cambia va con `class:`. Resuelto el
+  mismo día: «Atributos y propiedades» tiene la sección «Estilos en línea» (`style:`, cuándo se
+  quita, qué valores no se escriben y la CSP que pide), y la referencia del DOM la enlaza desde
+  `FUD0915`.
 
 ## 7. Un handler delegado que llama directamente a una prop función no compila
 
@@ -1107,6 +1112,12 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   escrito. Volver a guardar el `.fud` no lo arregla; reiniciar `fudic dev` sí. Reproducido otra vez
   con un componente mínimo (`myapp-cart`, un `type Item` y un `<p>@item.id</p>`). El tutorial
   sigue pidiendo parar `fudic dev` en ese paso, ahora diciendo por qué.
+- **Resuelto otra vez el 2026-12-09.** Los tipos que `fudic dev` escribe en `.fudic/api/` para un
+  `.fudapi` nuevo no llegaban a la comprobación: el watcher los avisaba, pero la comprobación solo
+  atiende a lo que ya leyó, y esos no los había leído nunca. Ahora todo lo de `.fudic/api/` cuenta.
+  Comprobado en `fudic dev` con un componente nuevo y su `.fudapi`: un tipo mal usado da su
+  `TS2322`, no `TS2307`, sin reiniciar. El tutorial `spread-and-rest` ya no tiene que parar
+  `fudic dev`.
 
 ## 63. Componentes generados con `fudic dev` en marcha dan errores falsos hasta reiniciarlo
 
@@ -2654,3 +2665,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   snippet y no enseña el fallo.
 - **Qué debería hacer.** Que el error señale la llamada del test (`ui.test.ts`, la línea del
   `renderSnippet`), o al menos diga que la llamada que falla es la que recibió `renderSnippet`.
+- **Resuelto el 2026-12-09.** Eran dos cosas. La de fondo no era solo de los tests: los
+  diagnósticos del propio fichero (su parse y sus `@render`) ya salen en sus posiciones, y el
+  plugin los pasaba otra vez por la tabla de la expansión, como a los que vienen después; con un
+  snippet expandido antes, un error de la página caía dentro del cuerpo del snippet. Ahora salen
+  con su fichero y la tabla no los mueve (`packages/compiler/src/emit/resolve.ts`). Encima de eso,
+  `renderSnippet` cambia la página auxiliar de su caché por la llamada que recibió:
+  `renderSnippet("ficha()") - error FUD0828: @render ficha is missing "titulo"…`, y el stack
+  señala la línea del test.

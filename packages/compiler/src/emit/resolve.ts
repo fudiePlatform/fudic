@@ -530,7 +530,11 @@ export function resolveDocument(entryPath: string, io: ResolveIo): ParseResult<D
   // entry's: a dependency's spans are offsets into a different file, and every dependency
   // — component or layout — is a module of its own that comes back through here, so its
   // diagnostics surface against its own source instead of being reported on this one.
-  const diagnostics: Diagnostic[] = [...loaded.diagnostics];
+  //
+  // They are already in the file's own offsets, and what follows speaks in the expanded text's:
+  // naming their file keeps the host's one pass through the expansion table from moving them a
+  // second time, into a snippet's body (finding 138).
+  const diagnostics: Diagnostic[] = loaded.diagnostics.map((d) => (d.file === undefined ? { ...d, file: entryPath } : d));
   const entry = loaded.doc;
   const entrySource = loaded.source;
   const walk = newWalk(io);

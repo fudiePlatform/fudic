@@ -43,6 +43,44 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 Además, de los hallazgos que salieron arreglando los de las tandas: 133, 134 y 135 (los
 formateadores), también arreglados.
 
+## Para la sesión que continúa
+
+Eres la sesión coordinadora. No rehaces tutoriales tú: lanzas un agente por tanda, revisas lo que
+trae, arreglas sus hallazgos y cierras la tanda. Pedro quiere terminar; no le preguntes lo que
+esta hoja ya decide.
+
+**Antes de la primera tanda**
+
+1. Lee esta hoja, [rehacer-encargo.md](rehacer-encargo.md) (el encargo de cada agente) y las skills
+   `tutorial-web` y `arreglar-hallazgos`.
+2. Comprueba que los puertos 5173, 4173 y 4873 están libres. Un servidor huérfano de una sesión
+   anterior se puede parar: Pedro lo autorizó.
+3. `pnpm -r --filter "./packages/**" build` y
+   `pnpm -r --filter "./packages/**" pack --pack-destination <tu scratchpad>/fudic-tgz`.
+
+**Cada tanda**
+
+1. Lanza un agente en segundo plano (`general-purpose`), con un prompt corto: los slugs de la
+   tanda, la ruta de `rehacer-encargo.md` con `<scratchpad>` sustituido por el tuyo, los hallazgos
+   que ya sepas que tocan a esos tutoriales (grep del slug en los dos ficheros de hallazgos) y el
+   siguiente número libre de hallazgo del framework y de la CLI. Un agente a la vez.
+2. Cuando informe: `node scripts/verify-tutorials.mjs --no-build --only <slugs>`, mira
+   `git status` (que solo haya lo de la tanda) y haz commit, en inglés, sin trailers.
+3. Cada hallazgo nuevo **se arregla en esta sesión**, con un test que falle sin el arreglo, y se
+   marca en su fichero y en `hallazgos-por-paquete.md` (tabla del paquete y Avance). Si el arreglo
+   toca un paquete, pasa su suite entera.
+4. Si tocaste paquetes: vuelve a construir y empaquetar antes de la siguiente tanda.
+5. Actualiza la fila de la tanda en esta hoja y haz push a `origin web-publica` (Pedro lo autorizó).
+
+**Cosas aprendidas**
+
+- `npx` deja el servidor huérfano al parar la tarea: para los tuyos por su puerto.
+- Para probar un arreglo en un `fudic dev` real sin esperar a empaquetar, copia el `dist` del
+  paquete del repo sobre el instalado en un proyecto del scratchpad
+  (`node_modules/.pnpm/@fudic+<paquete>*/node_modules/@fudic/<paquete>/dist`), y arranca con
+  `node node_modules/@fudic/cli/dist/bin.js dev --port <otro>` para no chocar con el agente.
+- Los tests de `@fudic/vite` tardan unos 4 minutos; los del compiler, uno.
+
 ## Al terminar
 
 - Una pasada entera de `pnpm verify:tutorials`. Con todo en verde, ese commit es la versión que se
