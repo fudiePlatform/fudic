@@ -2521,3 +2521,27 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   un navegador que ya no existía y dejaba cuatro promesas rechazadas sin capturar: ahora esas
   páginas se dan por cerradas (`closed` en `engine.ts`, con su test). La suite pasa dos veces
   seguidas con código 0.
+
+## 132. En `fudic dev`, un aviso del compilador sale envuelto en el formato de Vite
+
+- **Qué pasó.** Rehaciendo el tutorial `first-component` (2026-12-09), con `fudic dev` en marcha:
+  un `<myapp-card>` con un `<p>` y sin `p` en `shadowrootadoptedstylesheets`. Al guardar el
+  componente, la terminal solo dice `page reload` y `the typecheck is clean`. `FUD1440` sale al
+  pedir la página, y así:
+  ```
+  my-app   18:12:31 [vite] (ssr) warning: src/components/myapp-card/myapp-card.fud:14:8 - warning FUD1440: <p> is styled by …
+  my-app     https://fudic.dev/docs/reference/diagnostics/FUD1440
+  my-app     Plugin: fudic
+  my-app     File: C:\Users\…\my-app\src\components\myapp-card\myapp-card.fud:14:8
+  my-app       14        <p>My first component.</p>
+  my-app                  ─
+  ```
+  Es el `this.warn` de Vite: «warning» dos veces, y las líneas `Plugin` y `File`, con la ruta
+  absoluta, repiten lo que ya dice la primera. Un error sale limpio, al guardar y sin ese envoltorio
+  (`src/routes/index.fud:9:1 - error FUD0191: …`, su código, el enlace y `the typecheck failed`). Al
+  volver a pedir la página, el aviso no se repite.
+- **Cómo se resolvió en el tutorial.** La nota cita las dos primeras líneas y dice que el aviso sale
+  al pintar la página.
+- **Qué debería hacer.** Que un aviso salga como un error: al guardar, desde el typecheck de
+  `fudic dev`, con la forma `fichero:línea:col - warning FUDnnnn`, su código y su enlace, sin las
+  líneas de Vite.

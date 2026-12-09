@@ -54,12 +54,12 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal abierta. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal abierta. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="generate">2. Genera el componente</h2>
 
@@ -72,8 +72,8 @@ npx fudic dev</code></pre>
 <pre class="output"><code>Created &lt;myapp-card&gt; in src/components/myapp-card/
 
   myapp-card.fud          the component
-  myapp-card.test.ts      unit test               pnpm test
-  myapp-card.fudspec      acceptance criteria     pnpm spec
+  myapp-card.test.ts      unit test               fudic test
+  myapp-card.fudspec      acceptance criteria     fudic spec
   myapp-card.fixture.ts   the props the criteria mount it with
   linked from src/routes/index.fud</code></pre>
 
@@ -116,8 +116,9 @@ npx fudic dev</code></pre>
 </ul>
 
 <ui-note>
-  <p>Sin <code>p</code> en <code>shadowrootadoptedstylesheets</code>, el párrafo no se parecería al de la página, y <code>fudic dev</code> lo avisa en la terminal:</p>
-  <pre class="output"><code>warning FUD1440: &lt;p&gt; is styled by the guide's "p", which this component does not adopt: add it to shadowrootadoptedstylesheets to look like the page</code></pre>
+  <p>Sin <code>p</code> en <code>shadowrootadoptedstylesheets</code>, el párrafo no se parecería al de la página, y <code>fudic dev</code> lo avisa en la terminal cuando pinta la página que usa el componente:</p>
+  <pre class="output"><code>my-app   18:12:31 [vite] (ssr) warning: src/components/myapp-card/myapp-card.fud:14:8 - warning FUD1440: &lt;p&gt; is styled by the guide's "p", which this component does not adopt: add it to shadowrootadoptedstylesheets to look like the page
+my-app     https://fudic.dev/docs/reference/diagnostics/FUD1440</code></pre>
 </ui-note>
 
 <p>La forma de un componente se explica en <a href="/docs/template-syntax/components">Componentes</a>, y sus estilos en <a href="/docs/styles">El CSS de un componente</a>.</p>

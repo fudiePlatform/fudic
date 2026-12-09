@@ -785,3 +785,29 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Resuelto el 2026-12-03.** `workspaceOf` da la raíz de un workspace solo cuando su
   `pnpm-workspace.yaml` declara `packages`. Con él, `eject` extrae en la app y `g layout` enlaza
   `src/brand/`; un workspace de verdad sin librería de marca sigue pidiendo `--project`.
+
+## 45. Lo que escribe `fudic new` no pasa `fudic fmt --check`
+
+- **Qué pasó.** Rehaciendo el tutorial `editor` (2026-12-09). En una app recién creada con
+  `fudic new my-app --bare`, desordenar `src/routes/index.fud` y ejecutar `fudic fmt` cambia
+  también `src/layouts/_layout.fud`, que nadie ha tocado: parte en seis líneas el
+  `<link rel="preload" … crossorigin>` de la fuente, que pasa de 100 columnas, y quita la línea en
+  blanco antes de `<main>`. Sin tocar nada, `fudic fmt --check` falla en una app de `fudic new`
+  (`would format  src/layouts/_layout.fud` y `src/routes/index.fud`, la bienvenida) y en un
+  workspace de `fudic new --workspace --app shop` (los mismos dos de `apps/shop`). Quien ponga
+  `fudic fmt --check` en su integración continua la tiene en rojo desde el primer commit.
+- **Cómo se resolvió en el tutorial.** El paso 5 enseña las dos líneas `modify` y dice que el
+  layout cambia porque `fudic new` lo escribe más largo de lo que admite el formateador.
+- **Qué debería hacer.** Que las plantillas de `fudic new` (y de `g app`, `g layout`, `g page`…)
+  salgan ya formateadas, y un test que pase `fudic fmt --check` sobre cada proyecto recién
+  generado.
+
+## 46. `fudic fmt` formatea los ficheros de `.fudic/`
+
+- **Qué pasó.** Mismo tutorial, con `fudic dev` arrancado antes: `fudic fmt` lista además
+  `modify  .fudic/guide/_guide.fud` y `modify  .fudic/guide/_layout.fud`, la página `/_guide` que
+  escribe el plugin (CLI-43). `.fudic/` es de Fudic y está en el `.gitignore` de la app; `node_modules`
+  sí se lo salta.
+- **Cómo se resolvió en el tutorial.** No sale: el tutorial no arranca `fudic dev`.
+- **Qué debería hacer.** Saltarse `.fudic/`, como `node_modules`, o lo que ignore el
+  `.gitignore`.

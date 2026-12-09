@@ -45,7 +45,7 @@
   <ul>
     <li>Crear una app con <code>fudic new</code>.</li>
     <li>Arrancarla con <code>fudic dev</code> y ver cada cambio al guardar.</li>
-    <li>Construirla y servir el build con <code>fudic preview</code>.</li>
+    <li>Construirla con <code>fudic build</code> y servir el build con <code>fudic preview</code>.</li>
   </ul>
   <p>Necesitas Node.js 22.12 o posterior y pnpm.</p>
 </section>
@@ -57,7 +57,7 @@
 cd my-app</code></pre>
 </ui-code>
 
-<p>La CLI crea la carpeta <code>my-app</code> con una página de inicio, un layout y una guía de estilos. Después instala las dependencias y hace el primer commit. Sus opciones están en la página de <a href="/docs/cli/new"><code>fudic new</code></a>.</p>
+<p>La CLI crea la carpeta <code>my-app</code> con una página de bienvenida, un layout y la marca de la app en <code>src/brand/</code>, que son su favicon, su fuente y sus colores. Después instala las dependencias y hace el primer commit. Sus opciones están en la página de <a href="/docs/cli/new"><code>fudic new</code></a>.</p>
 
 <h2 id="dev">2. Arráncala</h2>
 
@@ -70,13 +70,13 @@ cd my-app</code></pre>
 <pre class="output"><code>fudic dev — 1 app on one port
 
   my-app   starting
-  my-app   started in 1.6 s
+  my-app   started in 1.8 s
 
   my-app   http://localhost:5173/
 
-  ready in 1.6 s · Ctrl+C stops it · fudic dev --port &lt;n&gt; serves on another port</code></pre>
+  ready in 1.8 s · Ctrl+C stops it · fudic dev --port &lt;n&gt; serves on another port</code></pre>
 
-<p>Abre <code>http://localhost:5173/</code>. Verás la página de inicio, con un único título: Home. Deja la terminal abierta, porque <code>fudic dev</code> vuelve a pintar la página cada vez que guardas un fichero. Lo cuenta la página de <a href="/docs/cli/dev"><code>fudic dev</code></a>.</p>
+<p>Abre <code>http://localhost:5173/</code>. Verás la página de bienvenida, con el título «Your app is ready» y un contador. Deja la terminal abierta, porque <code>fudic dev</code> vuelve a pintar la página cada vez que guardas un fichero. Lo cuenta la página de <a href="/docs/cli/dev"><code>fudic dev</code></a>.</p>
 
 <h2 id="home-page">3. Cambia la página de inicio</h2>
 
@@ -107,7 +107,13 @@ cd my-app</code></pre>
 
 <p>Guarda. El navegador se recarga solo y muestra «Hello, Fudic». La terminal lo confirma:</p>
 
-<pre class="output"><code>my-app   11:45:08 [vite] (ssr) page reload src/routes/index.fud</code></pre>
+<pre class="output"><code>my-app   18:05:45 [vite] (ssr) page reload src/routes/index.fud</code></pre>
+
+<p>El contador de la bienvenida era un componente, en <code>src/components/myapp-counter/</code>. Ya no lo usa ninguna página, así que bórralo:</p>
+
+<ui-code>
+<pre><code>rm -r src/components/myapp-counter</code></pre>
+</ui-code>
 
 <p>Las páginas y los layouts se explican en <a href="/docs/template-syntax/routes-and-layouts">Rutas y layouts</a>, y lo que se escribe con <code>@@</code> en <a href="/docs/template-syntax/expressions">Expresiones y control de flujo</a>.</p>
 
@@ -124,16 +130,18 @@ cd my-app</code></pre>
 <p>Detén <code>fudic dev</code> con Ctrl+C. Construye la app y sirve el resultado:</p>
 
 <ui-code>
-<pre><code>pnpm build
+<pre><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
 <pre class="output"><code>fudic preview — 1 app on one port
 
   my-app   starting
-  my-app   started in 1.1 s
+  my-app   started in 880 ms
 
-  my-app   http://localhost:4173/</code></pre>
+  my-app   http://localhost:4173/
+
+  ready in 883 ms · Ctrl+C stops it · fudic preview --port &lt;n&gt; serves on another port</code></pre>
 
 <p>Abre <code>http://localhost:4173/</code>. Es la misma página, pero servida desde <code>dist/</code>, que es lo que desplegarías. Ahora llega además con las cabeceras de <code>page.headers</code>, entre ellas su Content Security Policy. Lo cuenta <a href="/docs/vite/build">El build y la preview</a>.</p>
 
