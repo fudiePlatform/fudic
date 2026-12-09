@@ -35,9 +35,11 @@ const HEADER_REPAIRS = { ownHeader: 'FUD1542', unknownPlaceholder: 'FUD1546', ba
 /** The bulbs of the diagnostics of `file` shown between `start` and `end`. */
 export function headersActions(file: HeadersFile, shown: readonly ShownDiagnostic[], start: number, end: number): CodeAction[] {
   const doc = TextDocument.create(file.uri, 'fudheaders', 0, file.text);
+  // Each one repairs what its diagnostic says: the editor puts it first (finding 98).
   const action = (title: string, span: Span, newText: string): CodeAction => ({
     title,
     kind: 'quickfix',
+    isPreferred: true,
     diagnostics: [],
     edit: { changes: { [file.uri]: [{ range: { start: doc.positionAt(span.start), end: doc.positionAt(span.end) }, newText }] } },
   });

@@ -1890,6 +1890,10 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   «Turn FUD1547 off in the project», «Silence FUD1547 in this file», «Silence FUD1547 on this line»
   y «Remove 'unsafe-eval'», sin `isPreferred`. En un `.fud`, «Use textContent» de `FUD1555` sale
   con `isPreferred: true`. Igual con `FUD1545`: «Explain FUD1545» va antes de «Add 'nonce-{nonce}'».
+- **Resuelto el 2026-12-09.** Volar invertía la lista de bombillas al quitar los títulos repetidos
+  (su `dedupe` la recorre al revés), y lo que cada servicio escribía primero llegaba el último. El
+  servidor le entrega cada lista al revés y llega en su orden; además «Add …», «Remove …» y
+  «Change to …» de un `.headers` van con `isPreferred`.
 
 ## 99. `FUD1555` no ofrece explicarse ni arreglarse
 
@@ -2699,3 +2703,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Cómo se resolvió en el tutorial.** No hace falta: ningún tutorial acepta esa bombilla.
 - **Qué debería hacer.** Que todo `<script src>` que pase por el cargador declare también la
   política `fudic`, en el build y en `fudic dev`, para que el editor no la dé por sobrante.
+- **Resuelto el 2026-12-09.** Un `<script type="module" src>` del `<head>` o del cuerpo, y el
+  runtime cargado como fichero, declaran también la política `fudic` (en el build y en
+  `fudic dev`, que comparten el emit): con ellos en la página, `fudic` en `trusted-types` ya no da
+  `FUD1556`, y sin él da `FUD1545`. Un script clásico conserva el nonce y no pasa por el cargador.

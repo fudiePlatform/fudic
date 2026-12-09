@@ -38,6 +38,7 @@ import { ApiHost } from './fudapi/host.js';
 import { API_MODULE_REQUEST, API_REGENERATE_REQUEST, API_TYPES_REQUEST, ApiGenerated } from './fudapi/generated.js';
 import { ImplementationIndex } from './fudapi/implementations.js';
 import { definitionsWithoutPreview } from './services/no-preview.js';
+import { actionsInOrder } from './services/action-order.js';
 import { createFudapiLanguagePlugin } from './fudapi/language-plugin.js';
 import { createFudapiService } from './fudapi/service.js';
 import { createConfigFileService } from './services/config-file.js';
@@ -348,11 +349,12 @@ export function createFudicServer(
     }
 
     // And no definition previews: every name already has a hover that says what it is (SDD-75).
+    // And the bulbs in the order each plugin wrote them, the repair first (finding 98).
     // And nothing validated after the shutdown, when the projects are gone.
     const result = server.initialize(
       params,
       project,
-      quietAfterShutdown(definitionsWithoutPreview(readOnly(plugins)), () => stats.closed),
+      quietAfterShutdown(actionsInOrder(definitionsWithoutPreview(readOnly(plugins))), () => stats.closed),
     );
     // §3.2 is a contract with the client, so it is declared rather than inferred from whichever
     // plugins happened to load: with no TypeScript the list must still say what a `.fud` supports.

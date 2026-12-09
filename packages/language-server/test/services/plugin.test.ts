@@ -1587,6 +1587,11 @@ describe('code actions', () => {
         'Change to slot="footer"',
         'Change to slot="title"',
       ]);
+      // As far from both: the component's order.
+      expect(await titles('<app-card><p slot="zzzzzz">C</p></app-card>')).toEqual([
+        'Change to slot="title"',
+        'Change to slot="footer"',
+      ]);
     });
 
     it('removes the slot when the host declares none to rename it to', async () => {
