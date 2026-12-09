@@ -1,0 +1,121 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../../snippets/architecture.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Dónde se pinta · Fudic</title>
+  <meta name="description" content="La arquitectura de Fudic: el compilador parte cada componente en HTML que pinta el servidor, JavaScript solo para lo interactivo, el CSS justo y un contrato con el servidor. Dónde y cuándo se pinta el HTML: una vez en el build o en cada petición.">
+  <link rel="canonical" href="https://fudic.dev/docs/architecture">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dónde se pinta · Fudic">
+  <meta property="og:description" content="Un componente entra en el compilador y salen cuatro cosas, cada una a su sitio. El HTML lo pinta siempre el servidor.">
+  <meta property="og:url" content="https://fudic.dev/docs/architecture">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("architecture")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#outputs">Un componente, cuatro salidas</a></li>
+        <li><a href="#render">Una función, dos momentos</a></li>
+        <li><a href="#modes">Cómo elige la ruta</a></li>
+        <li><a href="#request">Una petición, en el tiempo</a></li>
+        <li><a href="#service-worker">Si añades un Service Worker</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Dónde se pinta</h1>
+
+<p>Fudic parte cada componente en el compilador y manda cada parte a su sitio. El HTML lo pinta el servidor, el JavaScript llega solo para lo interactivo, cada página recibe el CSS que pinta, y lo que se pide al servidor pasa por un contrato. Esta página cuenta la primera parte: dónde y cuándo se pinta el HTML.</p>
+
+<h2 id="outputs">Un componente, cuatro salidas</h2>
+
+<figure class="scene">
+  @render architectureArt("compiler")
+  <figcaption>Un <code>.fud</code> entra en el compilador y salen cuatro cosas. Cada una tiene su página.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>El HTML</strong>, con Declarative Shadow DOM, se ve antes de que cargue una línea de JavaScript. Es esta página.</li>
+  <li><strong>Un chunk por tag</strong> sale solo de los componentes que tienen algo que hacer en el navegador. Lo cuenta <a href="/docs/architecture/hydration">Cuándo despierta un componente</a>.</li>
+  <li><strong>El CSS de cada página</strong> va en hojas adoptadas que comparten todos sus componentes. Lo cuenta <a href="/docs/styles/delivery">Cómo llega el CSS</a>.</li>
+  <li><strong>El contrato</strong> con el servidor genera los dos lados de cada llamada. Lo cuenta <a href="/docs/architecture/server">La frontera con el servidor</a>.</li>
+</ul>
+
+<p>El compilador es el mismo en tu build, en el editor y en el MCP con el que un modelo escribe Fudic. Lo que marca uno lo marcan los tres.</p>
+
+<h2 id="render">Una función, dos momentos</h2>
+
+<p>De cada ruta sale una función de render. El servidor siempre es quien la ejecuta; lo que cambia es cuándo, y eso es el <strong>modo</strong> de la ruta.</p>
+
+<figure class="scene">
+  @render architectureArt("render")
+  <figcaption>La estrella marca dónde se ejecuta el render. Las dos filas mandan su <code>103</code> antes que la respuesta.</figcaption>
+</figure>
+
+<p><code>ssg</code> pinta la página una vez, en el build, y la guarda en un fichero. El servidor envía ese fichero con los mismos bytes en cada visita. Por eso la Content Security Policy prueba sus scripts con hashes y no con un nonce, y por eso el servidor contesta <code>304</code>, sin cuerpo, cuando el navegador ya tiene esa versión.</p>
+
+<p><code>ssr</code> pinta la página en cada petición, con los datos de quien la pide. Cada respuesta lleva su propio nonce y sale en streaming: el navegador pinta el principio mientras el servidor escribe el resto.</p>
+
+<p>Los dos modos mandan primero un <code>103 Early Hints</code> con lo que la página va a necesitar, para que el navegador empiece a descargarlo antes de recibir el HTML. Lo cuenta <a href="/docs/routing/early-hints">Early hints</a>.</p>
+
+<h2 id="modes">Cómo elige la ruta</h2>
+
+<p>El modo se declara en la línea de <code>load</code> del <code>.fudapi</code> de la ruta, y gana lo declarado. Si la ruta no dice nada, Fudic deduce el modo como en una vía con tres agujas:</p>
+
+<figure class="scene">
+  @render architectureArt("modes")
+  <figcaption>La ruta sale por la primera aguja que le corresponde. <code>ssr</code> se puede pedir siempre en la línea de <code>load</code>.</figcaption>
+</figure>
+
+<p>La última estación es una ruta con parámetros que no los enumera con <code>paths</code>. Su modo es <code>sw</code>, y sin Service Worker el servidor la pinta en cada petición, como <code>ssr</code>. Lo cuenta <a href="/docs/routing/rendering">Cuándo se pinta: los modos</a>.</p>
+
+<h2 id="request">Una petición, en el tiempo</h2>
+
+<p>Una página <code>ssr</code> no espera a tenerlo todo para responder.</p>
+
+<figure class="scene">
+  @render architectureArt("request")
+  <figcaption>El <code>103</code> sale antes de que corra <code>load</code>, y los campos <code>later</code> llegan al final.</figcaption>
+</figure>
+
+<ol class="flow">
+  <li>Llega la petición y el servidor manda el <code>103</code>. El navegador empieza a pedir el CSS, las fuentes y el runtime.</li>
+  <li class="server">Corre <code>load</code>. Cuando termina, el status de la respuesta ya está decidido y sale la cabecera.</li>
+  <li>El HTML llega en trozos, y el navegador pinta cada trozo según llega.</li>
+  <li class="server">Los campos <code>later</code> de un <a href="/docs/template-syntax/await"><code>@@await</code></a> llegan al final y rellenan su hueco.</li>
+</ol>
+
+<p>Una página <code>ssg</code> se ahorra todo el medio: el servidor manda el <code>103</code> y el fichero, o un <code>304</code> sin cuerpo.</p>
+
+<h2 id="service-worker">Si añades un Service Worker</h2>
+
+<p>Con un <a href="/docs/configuration/sw-json"><code>sw.json</code></a> en el proyecto hay un tercer sitio. El Service Worker guarda el código de las rutas y pinta él la página en el navegador, con la misma función de render, y al servidor solo le pide los datos. No viene de serie. Lo cuenta <a href="/docs/service-worker">Qué hace el Service Worker</a>.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li>Una página <code>ssg</code> con parámetros y sin <code>paths</code> no se puede pintar en el build. Fudic avisa con <a href="/docs/reference/diagnostics/FUD0398"><code>FUD0398</code></a> y la trata como <code>sw</code>.</li>
+  <li>Una página que lee la sesión no puede ser <code>ssg</code>, porque la sesión del build no es la de nadie. Es <a href="/docs/reference/diagnostics/FUD1300"><code>FUD1300</code></a>.</li>
+  <li>El streaming junta los bytes antes de enviarlos. Cuántos, lo dice <code>buffer</code> en la línea de <code>load</code>.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM#declaratively_with_html" target="_blank" rel="noopener">Declarative Shadow DOM</a>: por qué el HTML se ve sin JavaScript.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/103" target="_blank" rel="noopener"><code>103 Early Hints</code></a>: la respuesta que sale antes que la respuesta.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag" target="_blank" rel="noopener"><code>ETag</code></a>: cómo sabe el servidor que puede contestar <code>304</code>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src" target="_blank" rel="noopener"><code>script-src</code></a>: hashes y nonces en la Content Security Policy.</li>
+</ul>
+
+@render pager(prev: "/docs/getting-started", prevTitle: "Empezar con Fudic", next: "/docs/architecture/hydration", nextTitle: "Cuándo despierta un componente")

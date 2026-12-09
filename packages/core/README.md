@@ -245,10 +245,12 @@ Prefer the default; declare the dependencies when the body reads more than shoul
     slice of the payload, handed over by the runtime.
   - `c(props)` — the instance was created at runtime by the parent controller:
     a shadow is opened and the nodes are fabricated.
-  - `disconnectedCallback()` → `r()`, the only real lifecycle callback.
-  - **No `connectedCallback`.** A component does not know its own `data-fud-id`, so
-    it cannot read its own slice: the runtime hands out slices per tag, at the
-    moment it defines the tag. `h`/`c` are invoked from outside.
+  - `connectedCallback()` / `disconnectedCallback()` only forward to the
+    controller's `onConnect` / `onDisconnect` hooks; the second also releases it,
+    because teardown is the browser's decision.
+  - **`h`/`c` are not lifecycle callbacks.** A component does not know its own
+    `data-fud-id`, so it cannot read its own slice: the runtime hands out slices per
+    tag, at the moment it defines the tag, and invokes `h`/`c` from outside.
 - **`Controller` / `FudicElementCtor`** — the types of that contract. The second
   exists because TypeScript has no `static abstract` member.
 

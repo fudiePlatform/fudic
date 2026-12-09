@@ -181,4 +181,4 @@ export class MyCounter extends LitElement &#123;
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals" target="_blank" rel="noopener"><code>ElementInternals</code></a>: lo que hay debajo de <code>formassociated</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/coming-from/vue", prevTitle: "Vienes de Vue", next: "/docs/template-syntax", nextTitle: "Sintaxis de plantillas")
+@render pager(prev: "/docs/coming-from/vue", prevTitle: "Vienes de Vue", next: "/docs/architecture", nextTitle: "Dónde se pinta")

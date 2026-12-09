@@ -140,4 +140,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements" target="_blank" rel="noopener">Using custom elements</a>: por qué el tag de un componente lleva guion.</li>
 </ul>
 
-@render pager(prev: "/docs/getting-started", prevTitle: "Empezar con Fudic", next: "/docs/template-syntax/components", nextTitle: "Componentes")
+@render pager(prev: "/docs/architecture/server", prevTitle: "La frontera con el servidor", next: "/docs/template-syntax/components", nextTitle: "Componentes")
