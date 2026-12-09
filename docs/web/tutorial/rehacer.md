@@ -20,8 +20,8 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 | 1 | first-app, first-component, editor | Hecha | ece6b5b4 | 132, CLI-45, CLI-46 (arreglados) |
 | 2 | expressions, if-and-foreach, props, slots | Hecha | 0e5a6671 | 136, 137 (arreglados) |
 | 3 | snippets, attributes-and-classes, spread-and-rest, ref | Hecha | c8534f4e | 138, 62 vuelto a salir, `style:` sin documentar (arreglados en 7df59cf3) |
-| 18 | security-headers, observatory, csp, trusted-types | Hecha: A+ con 150 medido (scan 139817120) | ver git log | **139 y 98 vuelto a salir: sin arreglar, primera tarea de la sesión que continúa** |
-| 4 | raw, await, safe-urls | Pendiente | | |
+| 18 | security-headers, observatory, csp, trusted-types | Hecha: A+ con 150 medido (scan 139817120) | ver git log | 139 y 98 vuelto a salir (arreglados en e3ed281e y 03becebc) |
+| 4 | raw, await, safe-urls | Hecha | ver git log | ninguno |
 | 5 | events, delegation, event-bus, route-events | Pendiente | | |
 | 6 | signals, signal-store, signal-props, route-signals | Pendiente | | |
 | 7 | lifecycle, hydration, client-components | Pendiente | | |
@@ -92,6 +92,8 @@ security-headers,csp,trusted-types` si el arreglo cambia lo que esas páginas en
   (`node_modules/.pnpm/@fudic+<paquete>*/node_modules/@fudic/<paquete>/dist`), y arranca con
   `node node_modules/@fudic/cli/dist/bin.js dev --port <otro>` para no chocar con el agente.
 - Los tests de `@fudic/vite` tardan unos 4 minutos; los del compiler, uno.
+- Un `pnpm install` que lanza la CLI (`fudic g api`) trae `@fudic/*@0.0.1` del npm público, no de
+  los tarballs: tras él, reinstala con los overrides. Díselo al agente si su tanda usa `g api`.
 
 ## Al terminar
 

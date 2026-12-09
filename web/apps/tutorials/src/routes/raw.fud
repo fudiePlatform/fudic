@@ -54,12 +54,12 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="escaped">2. Una expresión siempre es texto</h2>
 
@@ -148,7 +148,7 @@ npx fudic dev</code></pre>
 
 <ul>
   <li><strong>Para texto, una expresión normal.</strong> Si no necesitas etiquetas, <code>@@note</code> es más seguro y más simple.</li>
-  <li><strong>La marca no viaja.</strong> Un HTML que llega en los datos de la página o de una función se escribe escapado, aunque venga del servidor: la marca solo existe donde se escribe <code>trustedHtml</code>.</li>
+  <li><strong>Del servidor, solo lo que el contrato marca.</strong> Un campo de tipo <code>html</code> en el <code>.fudapi</code> llega a la vista con la marca, y <code>@@raw</code> lo pinta. Responde de él el servidor que lo sirve. Cualquier otro texto de los datos se escribe escapado. Los tipos del contrato están en <a href="/docs/server/types">Tipos</a>.</li>
   <li><strong>El navegador también vigila.</strong> El <code>page.headers</code> de la app nueva lleva <code>require-trusted-types-for 'script'</code> y <code>trusted-types fudic</code>: los <a href="https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API" target="_blank" rel="noopener">Trusted Types</a> estándar rechazan un <code>innerHTML</code> escrito a mano, y <code>@@raw</code> funciona porque pasa por la política de Fudic.</li>
 </ul>
 

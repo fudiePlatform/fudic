@@ -54,28 +54,28 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="server">2. Dale datos lentos a la página</h2>
 
 <p>Los datos de una página los da su servidor. En otra terminal, dentro de <code>my-app</code>, genéraselo a la página de inicio:</p>
 
 <ui-code>
-<pre><code>npx fudic g api src/routes/index.fud
-pnpm install</code></pre>
+<pre><code>npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
 
 <pre class="output"><code>  create  src/routes/index.fudapi
   create  src/server/routes/index.ts
   modify  src/routes/index.fud
-  modify  package.json</code></pre>
+  modify  package.json
+  run     pnpm install (in .)</code></pre>
 
-<p>La CLI crea el contrato de los datos (<code>index.fudapi</code>), el código que los calcula (<code>src/server/routes/index.ts</code>), enlaza el contrato desde la página y añade <code>@@fudic/http</code> al <code>package.json</code>, que <code>pnpm install</code> instala. Sustituye el contrato por este:</p>
+<p>La CLI crea el contrato de los datos (<code>index.fudapi</code>), el código que los calcula (<code>src/server/routes/index.ts</code>), enlaza el contrato desde la página, añade <code>@@fudic/http</code> al <code>package.json</code> y lo instala. Sustituye el contrato por este:</p>
 
 <ui-code .path="src/routes/index.fudapi">
 <pre><code># The data of the page, read on the server: its handler is in src/server/routes/index.ts.

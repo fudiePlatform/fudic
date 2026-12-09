@@ -153,6 +153,38 @@ export const CHECKS = {
       absent: ['<dialog ref', '@click'],
     },
   ],
+  raw: [
+    {
+      path: '/',
+      contains: [
+        '<h1>Home</h1><p>Written by &lt;em&gt;us&lt;/em&gt;.</p>',
+        '<div><p>Written by <em>us</em>.</p></div>',
+      ],
+      headers: { 'content-security-policy': "require-trusted-types-for 'script'; trusted-types fudic" },
+    },
+  ],
+  await: [
+    {
+      path: '/',
+      contains: [
+        '<h1>Dashboard</h1>',
+        '<p>87 of 120 users are active.</p>',
+        '<p role="alert">The news could not be loaded (404 Not Found).</p>',
+      ],
+      absent: ['<script'],
+    },
+  ],
+  'safe-urls': [
+    {
+      path: '/',
+      contains: [
+        '<p><a href="https://example.com">Ana\'s website</a></p>',
+        '<p><a href="about:blank">Luis\'s website</a></p>',
+        '<p><a href="/users/javascript:alert(\'hi\')">Luis\'s profile</a></p>',
+        '<p><a href="myapp:open">Open in the app</a></p>',
+      ],
+    },
+  ],
   'security-headers': [
     {
       path: '/',
