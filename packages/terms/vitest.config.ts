@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     include: ['test/**/*.test.ts'],
     // A `beforeAll` launches Chrome, and under `pnpm test` every package has the CPUs: the 10 s
     // of the default is not enough to start a browser there (BUG-52).

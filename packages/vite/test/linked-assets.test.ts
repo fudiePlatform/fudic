@@ -64,6 +64,20 @@ describe('LinkedAssets — the name is a property of the bytes', () => {
     expect(new LinkedAssets('/app').url(sheet())).toBe(new LinkedAssets('/app/').url(sheet()));
   });
 
+  it('writes a url() inside CSS under the sheet base, which in dev is the app base (finding 129)', () => {
+    // Dev names files from `/`, because Vite joins the base onto the HTML's attributes; nothing
+    // joins it onto a sheet's url(), so that one has to carry it already.
+    const dev = new LinkedAssets('/', join(root, 'public'), 'assets', false, '/app');
+    const markup = dev.url(join(root, 'logo.png'));
+    expect(markup).toMatch(/^\/assets\/logo-/u);
+    expect(dev.url(join(root, 'logo.png'), 'sheet')).toBe(`/app${markup}`);
+    expect(dev.url(join(root, 'small.svg'), 'sheet')).toMatch(/^\/app\/assets\/small-/u);
+    expect(dev.publicUrl('/site.svg', 'sheet')).toBe('/app/site.svg');
+    expect(dev.publicUrl('/site.svg')).toBe('/site.svg');
+    // In a build the two bases are one.
+    expect(new LinkedAssets('/app/').url(join(root, 'logo.png'), 'sheet')).toMatch(/^\/app\/assets\/logo-/u);
+  });
+
   it('§6.6 one file, once: two passes resolving the same sheet publish a single entry', () => {
     const assets = new LinkedAssets('/');
     assets.url(sheet());

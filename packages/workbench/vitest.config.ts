@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     include: ['test/**/*.test.ts'],
     // Most files launch a browser whose every call waits at most five seconds: with one worker
     // per core they starve each other, and a screenshot or a wait times out at random.

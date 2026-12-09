@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     // Node provides the real platform primitives this shell runs on:
     // MessageChannel/MessagePort, BroadcastChannel, ReadableStream,
     // structuredClone, fetch/Request/Response. SW/WW globals are doubles.

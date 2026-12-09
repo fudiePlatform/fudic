@@ -22,7 +22,7 @@ aparece.
 | @fudic/compiler | 27 | 26 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 27 | 25 |  | 2 |
+| @fudic/vite | 27 | 27 |  | 0 |
 | @fudic/config | 6 | 6 |  | 0 |
 | @fudic/server | 5 | 4 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
@@ -33,14 +33,14 @@ aparece.
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
-| @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
+| @fudic/spec y @fudic/workbench | 5 | 4 |  | 1 |
 | @fudic/cli | 46 | 46 |  | 0 |
 | @fudic/mcp | 10 | 10 |  | 0 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **184** | **180** |  | **4** |
+| **Total** | **185** | **182** |  | **3** |
 
 ## Cómo se arreglan
 
@@ -170,8 +170,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 115 | Diez tests de `plugin.test.ts` fallan desde `c:\` |
 | ✅ 116 | Tres ficheros de i18n fallan en la suite completa y pasan solos |
 | ✅ 128 | HTTP Observatory da 120: la CSP, COEP, CORP y SRI (→ `config`, `compiler`, `language-server`, la guía del MCP) |
-| 129 | En `fudic dev`, la fuente de una app con base sale sin la base |
-| 130 | Los tests dejan sus carpetas temporales y acaban llenando el disco (→ `typecheck`, `cli`, `language-server` y otros) |
+| ✅ 129 | En `fudic dev`, la fuente de una app con base sale sin la base |
+| ✅ 130 | Los tests dejan sus carpetas temporales y acaban llenando el disco (→ `typecheck`, `cli`, `language-server` y otros) |
 
 ### @fudic/config (6)
 
@@ -265,7 +265,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 103 | Faltan `getAll…` y `queryAll…`; `data` de `visit` no está tipado |
 | ✅ 106 | `visit` con `data` da 500 si la página tiene un campo `later` |
 
-### @fudic/spec y @fudic/workbench (4)
+### @fudic/spec y @fudic/workbench (5)
 
 | Nº | Hallazgo |
 |---|---|
@@ -273,6 +273,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 45 | `selfTest` se exige y no se ejecuta: deja de exigirse, `FUD0946` retirado |
 | ✅ 46 | Guardar `bench.js` no vuelve a ejecutar; `pass: false` en un `given` o un `when` no para el criterio |
 | ✅ 105 | El primer `fudic spec` de un proyecto nuevo acaba en error (Vite optimiza a mitad de la ejecución) |
+| 131 | Los tests del workbench sobre `examples/basic` fallan cuando hay carga |
 
 ### @fudic/cli (43)
 

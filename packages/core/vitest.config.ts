@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     // Kept on happy-dom: `signal` is pure, but the emit-side runtime that lands
     // next (FudicElement, SDD-15 §3.7) is custom elements and shadow roots.
     environment: 'happy-dom',

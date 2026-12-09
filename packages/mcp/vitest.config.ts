@@ -7,6 +7,8 @@ export default defineConfig({
   // module id in one case and its mock in the other are two modules (bin.test.ts).
   root: realpathSync.native(fileURLToPath(new URL('.', import.meta.url))),
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     include: ['test/**/*.test.ts'],
     coverage: {
       provider: 'v8',

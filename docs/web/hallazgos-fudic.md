@@ -2459,6 +2459,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `url(/tutorials/assets/…)`.
 - **Qué debería hacer.** Que en dev la `url()` de la hoja que se mete en la página lleve el base de
   la app, como en el build.
+- **Resuelto el 2026-12-09.** En dev los ficheros se siguen nombrando desde `/`, porque Vite añade
+  el base a los atributos del HTML, pero una `url()` dentro de CSS (una hoja en la página, un
+  `<style>` de componente o una copia podada) llega ya con el base de la app.
 
 ## 130. Los tests dejan sus carpetas temporales y acaban llenando el disco
 
@@ -2472,3 +2475,21 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que cada test borre en un `afterAll` (o `afterEach`) lo que crea, o un
   helper común de carpeta temporal que se borre solo, y una comprobación que falle si una pasada
   de la suite deja carpetas `fudic-*` en `%TEMP%`.
+- **Resuelto el 2026-12-09.** Cada paquete corre sus tests con un `globalSetup` común
+  (`scripts/vitest-temp.mjs`): `TMP`, `TEMP` y `TMPDIR` apuntan a una carpeta de esa pasada, que
+  se borra al terminar con todo lo que dejaron los tests y los procesos que lanzan, y la pasada
+  sale con error si aparece una carpeta `fudic-*` en el `%TEMP%` de verdad.
+
+## 131. Los tests del workbench sobre `examples/basic` fallan cuando hay carga
+
+- **Qué pasó.** Cerrando `@fudic/vite` con los hallazgos 129 y 130 (2026-12-09), `pnpm test` de
+  `@fudic/workbench` falló tres veces seguidas: en `test/browser/run.test.ts` el binario sale con 1
+  porque un criterio de `flow-alta-de-usuario` da error (`locator.pressSequentially: Timeout 5000ms
+  exceeded` al escribir el email), y en `test/browser/example-green.test.ts` dos criterios esperan
+  más de la cuenta (`FUD1508`, `GET /fudic-routes.json` pendiente; `FUD1202`, el clic en «Entrar»).
+  Solos pasan los diez de `run.test.ts`; con `npx vitest run test/browser/` falla también sin el
+  cambio del 130, así que no viene de él. Los 29 criterios del ejemplo tardan 70 s solos y 107–126 s
+  con los demás ficheros del navegador a la vez.
+- **Qué debería hacer.** Que los ficheros que ejecutan el ejemplo entero no corran a la vez que los
+  demás del navegador (un `fileParallelism` o un proyecto de Vitest aparte), o que el plazo de cada
+  acción crezca con la carga, para que `pnpm test` dé el mismo resultado dos veces seguidas.

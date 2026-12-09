@@ -25,6 +25,8 @@ export default defineConfig({
     },
   },
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     include: ['test/**/*.test.ts'],
     setupFiles: ['test/setup-templates.ts'],
     coverage: {

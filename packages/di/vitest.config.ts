@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     // `node`, and it is a contract rather than a default: nothing in this package
     // may resolve a container by walking the DOM (SDD-38 §4.2), so a suite that
     // needed a DOM to run would be a suite hiding the very thing it must forbid.

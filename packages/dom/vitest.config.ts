@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     // browserDom and Cursor wrap the real DOM API; happy-dom provides it.
     environment: 'happy-dom',
     include: ['test/**/*.test.ts'],

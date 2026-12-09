@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     include: ['test/**/*.test.ts'],
     // The first question of a file to a TypeScript service pays its cold start, and under v8
     // coverage that is past the 5 s default: `view-completion` timed out on every coverage run

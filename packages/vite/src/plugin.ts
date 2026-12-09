@@ -468,9 +468,12 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       log.error((error as Error).message);
     }
   };
-  /** The registry of linked files, empty: dev names them from `/` (see `configResolved`). */
+  /**
+   * The registry of linked files, empty: dev names them from `/` (see `configResolved`), except
+   * a sheet's `url()`, which Vite does not touch and so carries the `base` already (finding 129).
+   */
   const newLinked = (): LinkedAssets =>
-    new LinkedAssets(isDev ? '/' : base, publicDir, isDev ? DEV_SHEET_DIR : 'assets', project.config?.css === 'link');
+    new LinkedAssets(isDev ? '/' : base, publicDir, isDev ? DEV_SHEET_DIR : 'assets', project.config?.css === 'link', base);
   /** The sheets of `fudic.json` and the guide, read through the chain reader (SDD-43 §4.6). */
   const readSheets = (): void => {
     const chains = new ProjectStyleChains(root, nodeGuideFs());

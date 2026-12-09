@@ -239,4 +239,14 @@ describe('AssetLinker.cssLinked — a pruned copy published as a file (SDD-49 §
       'a{background:url(./bg.png)}',
     );
   });
+  it('tells the host a url() inside CSS is a sheet, both as a file and as a module (finding 129)', () => {
+    const origins: string[] = [];
+    const linker = new AssetLinker(true, undefined, (spec, origin) => {
+      origins.push(origin);
+      return url(spec);
+    });
+    linker.cssLinked('a{background:url(./bg.png)}');
+    expect(linker.cssTemplate('a{background:url(./bg.png)}')).toBe('`a{background:url(${"/assets/bg.png"})}`');
+    expect(origins).toEqual(['sheet', 'sheet']);
+  });
 });

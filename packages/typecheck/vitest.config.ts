@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     include: ['test/**/*.test.ts'],
     // Checking a project builds a whole TypeScript program, and under `pnpm -r test` the other
     // packages have the CPUs: a cold start is well over the 5s default. The same goes for a
