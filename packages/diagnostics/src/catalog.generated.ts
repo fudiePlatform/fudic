@@ -506,6 +506,11 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1593: ['error', "The guide has no such piece"],
   FUD1594: ['error', "Where to extract in this workspace"],
   FUD1595: ['error', "Which pieces to extract"],
+  FUD1600: ['error', "The development certificate cannot be made"],
+  FUD1601: ['warning', "The certificate is not trusted"],
+  FUD1602: ['error', "The certificate could not be trusted"],
+  FUD1603: ['info', "Chrome and Firefox need certutil"],
+  FUD1604: ['warning', "Proxy headers without trustProxy"],
 };
 
 /** Every retired code: its title and the codes that replaced it. */

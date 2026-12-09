@@ -3,6 +3,7 @@
  * made of, how the server is configured, and what it answers.
  */
 
+import type { FudDiagnostic } from '@fudic/diagnostics';
 import type { Spool, UploadLimits } from '@fudic/http/server';
 import type { ManifestHeaders } from '@fudic/transport';
 import type { RenderModule } from './render.js';
@@ -88,6 +89,12 @@ export interface ServerOptions {
   readonly bench?: boolean;
   /** Read `Forwarded` / `X-Forwarded-*` to know the public URL (SDD-81 §3.12). Default false. */
   readonly trustProxy?: boolean;
+  /**
+   * Told about what is worth a look but changes no response: today, `FUD1604`, the first request
+   * that carries proxy headers while `trustProxy` is off (SDD-90 §3.8). Default: `console.warn`
+   * with the code and the message.
+   */
+  readonly onWarning?: (diagnostic: FudDiagnostic) => void;
   /** The default `Secure` of every cookie fudic or the app sets (SDD-81 §3.11). Default true. */
   readonly secureCookies?: boolean;
   /** Signs the CSRF token (SDD-81 §3.13). In dev without one: random per process. */

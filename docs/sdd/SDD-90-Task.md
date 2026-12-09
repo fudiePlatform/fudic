@@ -5,7 +5,7 @@
 > `scripts/https-cert/` · `.github/workflows/` · documentación y tutoriales
 > **Rama:** `sdd-90-https-en-local`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 0 / 16 — `Listo`.
+> **Progreso:** 2 / 16 — `En curso`.
 
 **El orden manda en dos puntos.**
 
@@ -24,14 +24,14 @@ por una función inyectada; lo de verdad, en Docker y en el workflow (fase 6).
 
 ## Fase 1 — El aviso de `trustProxy` (hallazgo 95)
 
-- [ ] **1. `FUD1600`–`FUD1604`.**
+- [x] **1. `FUD1600`–`FUD1604`.**
   - Un fichero por código en `packages/diagnostics/src/codes/`, con su `.md` de unas cinco líneas
     y su línea en `index.ts`, y el catálogo regenerado (SDD §3.7).
   - `FUD1601` nombra `fudic cert --trust`; `FUD1602` lleva el motivo; `FUD1603` dice cómo instalar
     `libnss3-tools`; `FUD1604` con el texto en condicional de §3.8.
   - *Tests:* cada código, en `test/branches.test.ts`.
   - *Paquete:* `diagnostics`.
-- [ ] **2. `onWarning` y `FUD1604`.**
+- [x] **2. `onWarning` y `FUD1604`.**
   - `ServerOptions.onWarning?: (diagnostic: Diagnostic) => void`, por defecto `console.warn` con
     el código y el mensaje.
   - La primera petición con `Forwarded` o `X-Forwarded-Proto` y `trustProxy` apagado la llama una
