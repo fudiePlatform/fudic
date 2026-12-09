@@ -764,24 +764,31 @@ pre.output {
 
 /* Scenes: the architecture chapter's drawings. Unlike the pictures above they carry information,
    so they are figures with a label and a caption. One colour code for the whole chapter: raised
-   paper is the build, slate the server, clay the browser and what hydrates. Drawn 736 wide, the
-   width of the column, so the text is read at its size; on a phone the scene scrolls sideways. */
+   paper is the build, slate the server, clay the browser and what hydrates. Each scene is drawn
+   twice: 736 wide, the column, and 360 wide and upright for a phone, where shrinking the wide one
+   would leave its text unreadable. Only one of the two is shown, so only one is read aloud. */
 
 .docs-page figure.scene {
   margin: var(--guide-space-5) 0;
-}
-
-.scene .frame {
-  overflow-x: auto;
 }
 
 .scene svg {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  min-inline-size: 40rem;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.scene svg.narrow {
+  display: none;
+  max-inline-size: 30rem;
+  margin-inline: auto;
+}
+
+@media (max-width: 40rem) {
+  .scene svg.wide { display: none; }
+  .scene svg.narrow { display: block; }
 }
 
 .scene figcaption {
