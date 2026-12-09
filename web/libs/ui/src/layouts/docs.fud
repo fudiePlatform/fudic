@@ -10,6 +10,10 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @* The reader's theme, before the first paint: ui-theme keeps their choice in localStorage and
+       only reads it when it connects, so a dark page painted light first and then flashed. Inline,
+       so no request waits; it gets the response's nonce like every head script. *@
+    <script>try { var t = localStorage.getItem("fudic-theme"); if (t === "dark" || t === "light") document.documentElement.style.colorScheme = t; } catch (e) {}</script>
     @* The brand: its favicon and its one web font, fetched with the HTML instead of after the CSS. *@
     <link rel="icon" href="../brand/favicon.svg">
     <link rel="preload" href="../brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin>
