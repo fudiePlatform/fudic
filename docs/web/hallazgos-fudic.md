@@ -2461,6 +2461,13 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   cabeceras»: la precarga de HSTS (el dominio, al publicar) y las cookies (solo si la página pone
   alguna). Los `page.headers` de las soluciones de los tutoriales siguen con la plantilla anterior,
   porque salieron de una ejecución real; se ponen al día cuando se retomen. De paso se vio el 129.
+- **Medido otra vez el 2026-12-09, tras SDD-91: 150, A+, 12 de 12** (scan 139804317), en una app de
+  `fudic new` con `serve.trustProxy` detrás de un túnel; Pedro ve lo mismo. Los 5 puntos de la SRI
+  se pierden (`sri-not-implemented-but-all-scripts-loaded-from-secure-origin`): con
+  `'strict-dynamic'`, el `<script src>` del runtime lo crea un script corto de la página, que le pone
+  el `integrity`, y Observatory solo cuenta los `<script src>` que vienen en el HTML. Un
+  `<script src integrity>` permitido por su hash solo lo admite Chrome, así que no se puede
+  recuperar sin romper Firefox. «Las cabeceras» y «La CSP» dicen 150 y lo cuentan.
 
 ## 129. En `fudic dev`, la fuente de una app con base sale sin la base
 

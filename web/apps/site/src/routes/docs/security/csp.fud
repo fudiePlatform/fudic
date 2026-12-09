@@ -77,7 +77,7 @@
   <li><strong><code>require-trusted-types-for</code> y <code>trusted-types</code></strong>: el HTML solo entra por una política con nombre (<a href="/docs/security/trusted-types">HTML seguro</a>).</li>
 </ul>
 
-<p>Es la política que pide Lighthouse en su auditoría de buenas prácticas, y la que más puntúa <a href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener">HTTP Observatory</a>: junto con el resto de la plantilla, una app de Fudic saca 155, con los 12 tests en verde. Lo que falta hasta el máximo no depende de Fudic, y lo cuenta <a href="/docs/security/headers#observatory">Las cabeceras</a>.</p>
+<p>Es la política que pide Lighthouse en su auditoría de buenas prácticas, y la que más puntúa <a href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener">HTTP Observatory</a>: junto con el resto de la plantilla, una app de Fudic saca 150 (A+), con los 12 tests en verde. Lo que falta hasta el máximo lo cuenta <a href="/docs/security/headers#observatory">Las cabeceras</a>.</p>
 
 <h2 id="nonce">El nonce</h2>
 
