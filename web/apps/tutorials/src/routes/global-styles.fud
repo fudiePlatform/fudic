@@ -53,12 +53,12 @@
 <h2 id="create">1. Crea la app y una tarjeta</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g component card --in src/routes/index.fud</code></pre>
 </ui-code>
 
-<p>La CLI crea la app y <code>&lt;myapp-card&gt;</code> en <code>src/components/myapp-card/</code>, enlazado desde la página de inicio. Haz que la tarjeta pinte un borde con el color <code>--brand</code>, o gris si nadie lo da:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea la app y <code>&lt;myapp-card&gt;</code> en <code>src/components/myapp-card/</code>, enlazado desde la página de inicio. Haz que la tarjeta pinte un borde con el color <code>--brand</code>, o gris si nadie lo da:</p>
 
 <ui-code .path="src/components/myapp-card/myapp-card.fud">
 <pre><code>&lt;head&gt;
@@ -113,11 +113,11 @@ npx fudic g component card --in src/routes/index.fud</code></pre>
 &#125;</code></pre>
 </ui-code>
 
-<p>Y enlázala en el <code>&lt;head&gt;</code> del layout, antes de <code>@@RenderHead()</code>:</p>
+<p>Y enlázala en el <code>&lt;head&gt;</code> del layout, debajo de los tokens de la marca:</p>
 
 <ui-code .path="src/layouts/_layout.fud">
-<pre><code>    &lt;link rel="stylesheet" href="../styles/site.css"&gt;
-    @@RenderHead()</code></pre>
+<pre><code>    &lt;link rel="stylesheet" href="../brand/tokens.css"&gt;
+    &lt;link rel="stylesheet" href="../styles/site.css"&gt;</code></pre>
 </ui-code>
 
 <p>Guarda: la primera tarjeta sale naranja y la de la zona <code>promo</code>, verde.</p>
@@ -130,25 +130,24 @@ npx fudic g component card --in src/routes/index.fud</code></pre>
 
 <h2 id="global">3. Una hoja para todos</h2>
 
-<p>Una regla que comparten todos los componentes no puede ir en la hoja de la página, porque no entraría. Va en una hoja de <code>globalStyles</code>. Para <code>fudic dev</code> con Ctrl+C y créala:</p>
+<p>Una regla que comparten todos los componentes no puede ir en la hoja de la página, porque no entraría. Va en una hoja de <code>globalStyles</code>. Con <code>fudic dev</code> en marcha, créala desde otra terminal:</p>
 
 <ui-code>
 <pre><code>npx fudic g style theme</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created theme.css in
+<pre class="output"><code>Created src/styles/theme.css in my-app
   adopted by every component of my-app, after the sheets of the libraries it uses</code></pre>
 
-<p>La CLI crea <code>theme.css</code> en la raíz del proyecto y la añade a <code>globalStyles</code> de <code>fudic.json</code>, junto a <code>base</code>, la base de la guía de estilos:</p>
+<p>La CLI crea <code>src/styles/theme.css</code> y la añade a <code>globalStyles</code> de <code>fudic.json</code>:</p>
 
 <pre class="output"><code>  "globalStyles": &#123;
-    "base": "src/guide/base.css",
-    "theme": "theme.css"
-  &#125;,</code></pre>
+    "theme": "src/styles/theme.css"
+  &#125;</code></pre>
 
-<p>Escribe en ella una regla para un texto secundario:</p>
+<p>Sustituye su contenido por una regla para un texto secundario:</p>
 
-<ui-code .path="theme.css">
+<ui-code .path="src/styles/theme.css">
 <pre><code>/* Adopted inside every component of my-app: write :host, not body. */
 .muted &#123;
   color: gray;
@@ -165,15 +164,15 @@ npx fudic g component card --in src/routes/index.fud</code></pre>
     &lt;/div&gt;</code></pre>
 </ui-code>
 
-<p>Vuelve a arrancar <code>npx fudic dev</code>. El párrafo nuevo sale gris y más pequeño en las dos tarjetas. Con Ctrl+U se ve qué hojas adopta cada una:</p>
+<p>Guarda. El párrafo nuevo sale gris y más pequeño en las dos tarjetas. Con Ctrl+U se ve qué hojas adopta cada una:</p>
 
 <pre class="output"><code>&lt;myapp-card data-fud-adopt="base theme p myapp-card"&gt;</code></pre>
 
-<p>Las de <code>globalStyles</code> van delante, después las que nombra el componente y al final su propio <code>&lt;style&gt;</code>, para que gane. Pon muy poco en <code>globalStyles</code>: llega a todos los componentes.</p>
+<p>Delante van <code>base</code>, la base de la guía de estilos, y las de <code>globalStyles</code>; después, las que nombra el componente, y al final su propio <code>&lt;style&gt;</code>, para que gane. Pon muy poco en <code>globalStyles</code>: llega a todos los componentes.</p>
 
 <h2 id="chosen">4. Una hoja que se elige</h2>
 
-<p>Si una hoja solo la necesitan algunos componentes, se declara en <code>styles</code> y la adopta el que la nombra. Para <code>fudic dev</code> otra vez y crea la hoja:</p>
+<p>Si una hoja solo la necesitan algunos componentes, se declara en <code>styles</code> y la adopta el que la nombra. Crea la hoja:</p>
 
 <ui-code .path="src/styles/panel.css">
 <pre><code>.panel &#123;
@@ -184,9 +183,12 @@ npx fudic g component card --in src/routes/index.fud</code></pre>
 <p>Declárala en <code>fudic.json</code>, después de <code>globalStyles</code>:</p>
 
 <ui-code .path="fudic.json">
-<pre><code>  "styles": &#123;
+<pre><code>  "globalStyles": &#123;
+    "theme": "src/styles/theme.css"
+  &#125;,
+  "styles": &#123;
     "panel": "src/styles/panel.css"
-  &#125;,</code></pre>
+  &#125;</code></pre>
 </ui-code>
 
 <p>La tarjeta la nombra en <code>shadowrootadoptedstylesheets</code>, y usa la clase:</p>
@@ -196,26 +198,22 @@ npx fudic g component card --in src/routes/index.fud</code></pre>
     &lt;div class="card panel"&gt;</code></pre>
 </ui-code>
 
-<p>Vuelve a arrancar <code>npx fudic dev</code>: las dos tarjetas tienen el fondo amarillo, y adoptan <code>base theme p panel myapp-card</code>. Un componente que no nombre <code>panel</code> no la recibe.</p>
+<p>Guarda: las dos tarjetas tienen el fondo amarillo, y adoptan <code>base theme p panel myapp-card</code>. Un componente que no nombre <code>panel</code> no la recibe.</p>
 
 <h2 id="root">5. :root no entra</h2>
 
-<p>Dentro de un shadow root no hay <code>:root</code>, así que un token en una hoja de componente no llega a nadie. Para comprobarlo, para <code>fudic dev</code> y añade esta regla al final de <code>theme.css</code>:</p>
+<p>Dentro de un shadow root no hay <code>:root</code>, así que un token en una hoja de componente no llega a nadie. Para comprobarlo, añade esta regla al final de <code>theme.css</code>:</p>
 
-<ui-code .path="theme.css">
+<ui-code .path="src/styles/theme.css">
 <pre><code>:root &#123;
   --brand: purple;
 &#125;</code></pre>
 </ui-code>
 
-<p>Vuelve a arrancarlo. Antes de servir, avisa:</p>
+<p>Guarda. La terminal de <code>fudic dev</code> avisa:</p>
 
-<pre class="output"><code>  my-app   18:09:58 [vite] (client) warning: theme.css:6:1 - warning FUD0743: a ":root" rule in a project stylesheet matches nothing inside a shadow root — move it to the document stylesheet, the &lt;link rel="stylesheet"&gt; of the layout
-  my-app     https://fudic.dev/docs/reference/diagnostics/FUD0743
-  my-app     Plugin: fudic
-  my-app     File: …/my-app/theme.css:6:1
-  my-app       6  :root &#123;
-  my-app          ─────</code></pre>
+<pre class="output"><code>  my-app   src/styles/theme.css:6:1 - warning FUD0743: a ":root" rule in a project stylesheet matches nothing inside a shadow root — move it to the document stylesheet, the &lt;link rel="stylesheet"&gt; of the layout
+  my-app     https://fudic.dev/docs/reference/diagnostics/FUD0743</code></pre>
 
 <p>Las tarjetas siguen naranja y verde. El sitio de los tokens es el del paso 2, <code>src/styles/site.css</code>: quita la regla de <code>theme.css</code>.</p>
 

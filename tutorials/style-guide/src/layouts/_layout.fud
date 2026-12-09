@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    @* The brand: its favicon. *@
+    @* The brand: its favicon and its tokens. *@
     <link rel="icon" href="../brand/favicon.svg">
+    <link rel="stylesheet" href="../brand/tokens.css">
     @* The page's one stylesheet, in the page: the style guide and every sheet above, pruned. *@
     <link rel="stylesheet" href="fudic:css?inline">
     @* Keep this line: fudic puts its scripts here. *@
@@ -12,7 +13,6 @@
     @RenderHead()
   </head>
   <body>
-
     <main>@RenderBody()</main>
   </body>
 </html>

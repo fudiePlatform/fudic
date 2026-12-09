@@ -3,13 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @* The brand: its favicon, its font fetched with the HTML instead of after the CSS, and its tokens. *@
+    <link rel="icon" href="../brand/favicon.svg">
+    <link
+      rel="preload"
+      href="../brand/fonts/inter-tight-wght-400-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin>
+    <link rel="stylesheet" href="../brand/fonts.css">
+    <link rel="stylesheet" href="../brand/tokens.css">
+    <link rel="stylesheet" href="../styles/site.css">
+    @* The page's one stylesheet, in the page: the style guide and every sheet above, pruned. *@
+    <link rel="stylesheet" href="fudic:css?inline">
     @* Keep this line: fudic puts its scripts here. *@
     <script type="module" src="fudic:runtime"></script>
-    <link rel="stylesheet" href="../styles/site.css">
     @RenderHead()
   </head>
   <body>
-
     <main>@RenderBody()</main>
   </body>
 </html>

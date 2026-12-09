@@ -1,0 +1,35 @@
+/* The brand's tokens: the decisions that make this project look like itself.
+   - Each one overrides the token of the same name in @fudic/guide, which comes before this file;
+     every token not named here still comes from the guide, and so do the ones it adds later.
+   - To go back to the guide's value, delete the line. The whole list is in @fudic/guide/tokens.css.
+   - Every colour is light-dark(light, dark). The contrast each pair needs (WCAG 2.2 AA) is beside
+     it: change a colour and check it still has it, in both modes. */
+
+:root {
+  /* Text and the backgrounds it sits on. */
+  --guide-ink: light-dark(#141413, #eeece4); /* body text: 4.5:1 on surface and raised */
+  --guide-muted: light-dark(#5e5d59, #a9a69b); /* secondary text: 4.5:1 on surface and raised */
+  --guide-surface: light-dark(#faf9f5, #181715); /* the page */
+  --guide-raised: light-dark(#f0eee6, #23221f); /* code spans, dialogs, popovers */
+  --guide-line: light-dark(#8b897f, #7c796f); /* borders of inputs and buttons: 3:1 on surface and raised */
+  --guide-rule: light-dark(#dedcd1, #34332f); /* hr, table rows, the edges of dialogs and details; decoration only */
+
+  /* The brand's colour. */
+  --guide-accent: light-dark(#0f766e, #5eead4); /* links and primary buttons: 4.5:1 on surface and raised */
+  --guide-on-accent: light-dark(#faf9f5, #181715); /* text on accent: 4.5:1 */
+  --guide-brand: light-dark(#c6613f, #e08a6a); /* the bar of a blockquote: 3:1 on surface */
+  --guide-brand-on-ink: light-dark(#e08a6a, #a9472a); /* brand on an ink background, for your own components: 4.5:1 */
+  --guide-focus: light-dark(#0f766e, #5eead4); /* the focus ring: 3:1 on surface and raised */
+
+  /* Type: the font of fonts.css, and the system's mono for code. */
+  --guide-font-sans: "Inter Tight", "Inter Tight Fallback", Arial, sans-serif;
+  --guide-font-display: var(--guide-font-sans); /* headings */
+  --guide-font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Shape. */
+  --guide-radius-sm: 0.25rem; /* links' focus, code spans, mark, details */
+  --guide-radius-md: 0.75rem; /* buttons, inputs, selects, pre, popovers */
+  --guide-radius-lg: 1rem; /* dialogs */
+  --guide-shadow-sm: 0 1px 2px rgb(20 20 19 / 0.08); /* for your own components */
+  --guide-shadow-md: 0 4px 12px rgb(20 20 19 / 0.12); /* dialogs and popovers */
+}

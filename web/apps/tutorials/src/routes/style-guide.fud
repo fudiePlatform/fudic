@@ -6,7 +6,7 @@
 
 <head>
   <title>Tu guía de estilos · Tutoriales de Fudic</title>
-  <meta name="description" content="Haz tuya la guía de estilos de una app de Fudic: cambia el favicon, quita la fuente y extrae tokens.css e input.css para cambiar los colores y los campos.">
+  <meta name="description" content="Haz tuya la guía de estilos de una app de Fudic: cambia el favicon, quita la fuente, cambia los colores en los tokens de la marca y extrae input.css para cambiar los campos.">
   <link rel="canonical" href="https://fudic.dev/tutorials/style-guide">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Tu guía de estilos · Tutoriales de Fudic">
@@ -38,14 +38,14 @@
 
 <h1>Tu guía de estilos</h1>
 
-<p class="lede">Haces tuya la guía de estilos de la app: cambias el favicon, quitas la fuente y sacas al proyecto solo las dos piezas que quieres cambiar, la de los colores y la de los campos.</p>
+<p class="lede">Haces tuya la guía de estilos de la app: cambias el favicon, quitas la fuente, cambias los colores en los tokens de la marca y sacas al proyecto solo la pieza que quieres cambiar, la de los campos.</p>
 
 <section class="objectives" aria-labelledby="objectives">
   <h2 id="objectives">Objetivos</h2>
   <ul>
     <li>Saber qué es de tu proyecto (la marca) y qué llega del paquete <code>@@fudic/guide</code>.</li>
-    <li>Cambiar el favicon y quitar la fuente.</li>
-    <li>Extraer piezas de la guía con <code>fudic guide eject</code> y cambiarlas, mientras el resto sigue llegando del paquete.</li>
+    <li>Cambiar el favicon, quitar la fuente y cambiar los colores.</li>
+    <li>Extraer una pieza de la guía con <code>fudic guide eject</code> y cambiarla, mientras el resto sigue llegando del paquete.</li>
   </ul>
   <p>Necesitas Node.js 22.12 o posterior y pnpm.</p>
 </section>
@@ -53,20 +53,26 @@
 <h2 id="create">1. Crea la app y mira su marca</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app</code></pre>
 </ui-code>
 
-<p>La guía de estilos no está en tu proyecto: es el paquete <code>@@fudic/guide</code>, la misma que usa fudic.dev, y llega a cada página por ser una dependencia. Lo que sí está en tu proyecto es la <strong>marca</strong>, en <code>src/brand/</code>: el favicon (<code>favicon.svg</code>) y la fuente Inter Tight (<code>fonts.css</code> y la carpeta <code>fonts/</code>, con su licencia). El layout los enlaza al principio de su <code>&lt;head&gt;</code>:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La guía de estilos no está en tu proyecto: es el paquete <code>@@fudic/guide</code>, la misma que usa fudic.dev, y llega a cada página por ser una dependencia. Lo que sí está en tu proyecto es la <strong>marca</strong>, en <code>src/brand/</code>: el favicon (<code>favicon.svg</code>), la fuente Inter Tight (<code>fonts.css</code> y la carpeta <code>fonts/</code>, con su licencia) y los tokens que deciden cómo se ve tu app (<code>tokens.css</code>). El layout los enlaza al principio de su <code>&lt;head&gt;</code>:</p>
 
-<pre class="output"><code>    @@* The brand: its favicon, and its font fetched with the HTML instead of after the CSS. *@@
+<pre class="output"><code>    @@* The brand: its favicon, its font fetched with the HTML instead of after the CSS, and its tokens. *@@
     &lt;link rel="icon" href="../brand/favicon.svg"&gt;
-    &lt;link rel="preload" href="../brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin&gt;
+    &lt;link
+      rel="preload"
+      href="../brand/fonts/inter-tight-wght-400-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin&gt;
     &lt;link rel="stylesheet" href="../brand/fonts.css"&gt;
+    &lt;link rel="stylesheet" href="../brand/tokens.css"&gt;
     @@* The page's one stylesheet, in the page: the style guide and every sheet above, pruned. *@@
     &lt;link rel="stylesheet" href="fudic:css?inline"&gt;</code></pre>
 
-<p>La última línea es un marcador: ahí junta Fudic todo el CSS de documento de la página (la guía, la fuente y las hojas de la página) en una sola hoja, con solo las reglas que la página usa. Con <code>?inline</code>, esa hoja va dentro de la página, en un <code>&lt;style&gt;</code>.</p>
+<p>La última línea es un marcador: ahí junta Fudic todo el CSS de documento de la página (la guía, la fuente, los tokens y las hojas de la página) en una sola hoja, con solo las reglas que la página usa. Con <code>?inline</code>, esa hoja va dentro de la página, en un <code>&lt;style&gt;</code>.</p>
 
 <p>Pon en la página un enlace, un campo y un botón, para ver la guía en ellos:</p>
 
@@ -85,19 +91,24 @@ cd my-app</code></pre>
 
 <p>Arranca <code>npx fudic dev</code> y abre <code>http://localhost:5173/</code>: el enlace y el botón llevan el color arcilla de la guía, y el campo, un borde gris redondeado. Con Ctrl+U, el <code>&lt;head&gt;</code> lleva el favicon, la precarga de la fuente y la hoja de la página:</p>
 
-<pre class="output"><code>&lt;link rel="icon" href="/assets/favicon-APNkgbql.svg"&gt;&lt;link rel="preload" href="/assets/inter-tight-wght-400-600-2y8XCkcG.woff2" as="font" type="font/woff2" crossorigin&gt;&lt;style&gt;:root&#123;color-scheme:light dark;--guide-ink:light-dark(#141413, #eeece4);…</code></pre>
+<pre class="output"><code>&lt;link rel="icon" href="/assets/favicon-RFmVs6Wu.svg"&gt;&lt;link
+      rel="preload"
+      href="/assets/inter-tight-wght-400-600-2y8XCkcG.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin&gt;&lt;style&gt;:root&#123;color-scheme:light dark;--guide-ink:light-dark(#141413, #eeece4);…</code></pre>
 
 <h2 id="favicon">2. Tu favicon</h2>
 
-<p>El favicon es un fichero tuyo, así que se cambia editándolo. Para <code>fudic dev</code> con Ctrl+C, porque lee el favicon al arrancar, y cambia el <code>fill</code> del rectángulo por un verde azulado:</p>
+<p>El favicon es un fichero tuyo, así que se cambia editándolo. En <code>src/brand/favicon.svg</code>, cambia el <code>fill</code> del primer <code>&lt;path&gt;</code>, el fondo rojo del icono, por un verde azulado:</p>
 
 <ui-code .path="src/brand/favicon.svg">
-<pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"&gt;&lt;rect width="32" height="32" rx="8" fill="#0f766e"/&gt;&lt;path d="M11 23V9h11v3h-7.5v3H21v3h-6.5v5z" fill="#fff"/&gt;&lt;/svg&gt;</code></pre>
+<pre><code>&lt;path fill="#0f766e" d="M60.04 161.644h23.73a7.822 7.822 0 0 1 7.84 7.84v23.731a7.822 7.822 0 0 1-7.84 7.84H60.04a7.822 7.822 0 0 1-7.84-7.84v-23.732a7.822 7.822 0 0 1 7.84-7.84z"/&gt;</code></pre>
 </ui-code>
 
-<p>Vuelve a arrancar <code>npx fudic dev</code>: la pestaña del navegador lleva el icono verde azulado. En el código fuente, su nombre ha cambiado:</p>
+<p>Guarda: la página se recarga y la pestaña del navegador lleva el icono verde azulado. En el código fuente, su nombre ha cambiado:</p>
 
-<pre class="output"><code>&lt;link rel="icon" href="/assets/favicon-Jk4LFoxt.svg"&gt;</code></pre>
+<pre class="output"><code>&lt;link rel="icon" href="/assets/favicon-QHfOpe67.svg"&gt;</code></pre>
 
 <p>El nombre lleva un hash de su contenido. Así el navegador no se queda con el icono viejo en la caché. Para usar otro icono, se pone en su lugar y se cambia el <code>href</code> de su <code>&lt;link&gt;</code> en el layout.</p>
 
@@ -109,20 +120,42 @@ cd my-app</code></pre>
 <pre><code>rm -r src/brand/fonts src/brand/fonts.css</code></pre>
 </ui-code>
 
-<p>Y quita del layout las dos líneas que las enlazan, la precarga y la hoja. El principio del <code>&lt;head&gt;</code> queda así:</p>
+<p>Y quita del layout los dos <code>&lt;link&gt;</code> que las enlazan, la precarga y la hoja. El principio del <code>&lt;head&gt;</code> queda así:</p>
 
 <ui-code .path="src/layouts/_layout.fud">
-<pre><code>    @@* The brand: its favicon. *@@
+<pre><code>    @@* The brand: its favicon and its tokens. *@@
     &lt;link rel="icon" href="../brand/favicon.svg"&gt;
+    &lt;link rel="stylesheet" href="../brand/tokens.css"&gt;
     @@* The page's one stylesheet, in the page: the style guide and every sheet above, pruned. *@@
     &lt;link rel="stylesheet" href="fudic:css?inline"&gt;</code></pre>
 </ui-code>
 
-<p>Guarda: la página se recarga con una fuente del sistema, y en la pestaña Red de las herramientas del navegador ya no se pide ningún <code>.woff2</code>. La guía no necesita cambios: su lista de fuentes nombra primero a Inter Tight, y si el proyecto no la declara, el navegador pasa a las siguientes, que acaban en la sans-serif del sistema.</p>
+<p>Guarda: la página se recarga con una fuente del sistema, y en la pestaña Red de las herramientas del navegador ya no se pide ningún <code>.woff2</code>. Los tokens no necesitan cambios: su lista de fuentes nombra primero a Inter Tight, y si el proyecto no la declara, el navegador pasa a las siguientes, que acaban en Arial y la sans-serif del sistema.</p>
 
 <h2 id="tokens">4. Tus colores</h2>
 
-<p>La guía está hecha de piezas, un fichero cada una. Para ver cuáles son, qué pinta cada una y de dónde viene:</p>
+<p>Los colores son tokens: custom properties, como <code>--guide-accent</code>, que la guía usa en cada elemento que pinta. <code>src/brand/tokens.css</code> repite los que deciden cómo se ve tu app, con los mismos valores que la guía, y al lado de cada uno dice dónde se usa y el contraste que tiene que cumplir. Cambia el acento y el anillo de foco por un verde azulado:</p>
+
+<ui-code .path="src/brand/tokens.css">
+<pre><code>  --guide-accent: light-dark(#0f766e, #5eead4); /* links and primary buttons: 4.5:1 on surface and raised */</code></pre>
+</ui-code>
+
+<ui-code .path="src/brand/tokens.css">
+<pre><code>  --guide-focus: light-dark(#0f766e, #5eead4); /* the focus ring: 3:1 on surface and raised */</code></pre>
+</ui-code>
+
+<p>Guarda. El enlace y el botón son ahora verde azulado oscuro. Cambia tu sistema a modo oscuro: pasan a un verde azulado claro, y el texto del botón, a oscuro.</p>
+
+<ul>
+  <li><strong>La marca va detrás de la guía,</strong> así que su <code>:root</code> gana y solo cambia lo que nombra. Para volver al valor de la guía, se borra la línea.</li>
+  <li><strong><code>light-dark()</code> lleva dos valores:</strong> el del modo claro y el del oscuro. El modo lo elige el sistema, porque la guía declara <code>color-scheme: light dark</code>.</li>
+  <li><strong>El botón y el enlace leen el mismo token,</strong> <code>--guide-accent</code>. Un cambio en un sitio cambia la app entera, también dentro de los componentes, porque las custom properties se heredan.</li>
+  <li><strong>Los colores de la guía cumplen el contraste de WCAG 2.2 AA en los dos modos.</strong> Si pones los tuyos, comprueba el contraste de cada uno.</li>
+</ul>
+
+<h2 id="input">5. Tus campos</h2>
+
+<p>Ahora los campos: en vez de una caja, una línea debajo. Eso ya no es un token, sino una regla de la guía, y la guía está hecha de piezas, un fichero cada una. Para ver cuáles son, qué pinta cada una y de dónde viene:</p>
 
 <ui-code>
 <pre><code>npx fudic guide list</code></pre>
@@ -140,45 +173,23 @@ button      button                                           @@fudic/guide
 …
 guide       42 pieces                                        @@fudic/guide</code></pre>
 
-<p>Los colores están en <code>tokens</code>, y los campos, en <code>input</code>. Para <code>fudic dev</code> y saca esas dos al proyecto:</p>
+<p>Los campos están en <code>input</code>. Saca esa pieza al proyecto:</p>
 
 <ui-code>
-<pre><code>npx fudic guide eject tokens input</code></pre>
+<pre><code>npx fudic guide eject input</code></pre>
 </ui-code>
 
-<pre class="output"><code>Extracted tokens, input into src/guide
+<pre class="output"><code>Extracted input into src/guide
 
   each file replaces the guide's of the same name, in the page and in every component
   the pieces you did not extract keep coming from the guide
   fudic.json: "guide": &#123; "pieces": "src/guide" &#125;</code></pre>
 
-<p>Ahora tienes <code>src/guide/tokens.css</code> y <code>src/guide/input.css</code>, y <code>fudic.json</code> dice dónde están tus piezas. Cada copia sustituye entera a la pieza del mismo nombre de la guía, en la página y en todo componente que la adopte. Las demás piezas siguen llegando de <code>@@fudic/guide</code> y se actualizan con él. Si vuelves a ejecutar <code>npx fudic guide list</code>, esas dos ya vienen de tu proyecto:</p>
+<p>Ahora tienes <code>src/guide/input.css</code>, y <code>fudic.json</code> dice dónde están tus piezas. La copia sustituye entera a la pieza del mismo nombre de la guía, en la página y en todo componente que la adopte. Las demás piezas siguen llegando de <code>@@fudic/guide</code> y se actualizan con él. Si vuelves a ejecutar <code>npx fudic guide list</code>, <code>input</code> ya viene de tu proyecto:</p>
 
-<pre class="output"><code>tokens      :root                                            src/guide/tokens.css
-…
-input       input                                            src/guide/input.css</code></pre>
+<pre class="output"><code>input       input                                            src/guide/input.css</code></pre>
 
-<p>En <code>tokens.css</code>, cambia el acento y el anillo de foco por un verde azulado:</p>
-
-<ui-code .path="src/guide/tokens.css">
-<pre><code>  --guide-accent: light-dark(#0f766e, #5eead4);</code></pre>
-</ui-code>
-
-<ui-code .path="src/guide/tokens.css">
-<pre><code>  --guide-focus: light-dark(#0f766e, #5eead4);</code></pre>
-</ui-code>
-
-<p>Arranca <code>npx fudic dev</code>. El enlace y el botón son ahora verde azulado oscuro. Cambia tu sistema a modo oscuro: pasan a un verde azulado claro, y el texto del botón, a oscuro.</p>
-
-<ul>
-  <li><strong><code>light-dark()</code> lleva dos valores:</strong> el del modo claro y el del oscuro. El modo lo elige el sistema, porque <code>tokens.css</code> declara <code>color-scheme: light dark</code>.</li>
-  <li><strong>El botón y el enlace leen el mismo token,</strong> <code>--guide-accent</code>. Un cambio en un sitio cambia la app entera, también dentro de los componentes, porque las custom properties se heredan.</li>
-  <li><strong>Los colores de la guía cumplen el contraste de WCAG 2.2 AA en los dos modos.</strong> Si pones los tuyos, comprueba el contraste de cada uno.</li>
-</ul>
-
-<h2 id="input">5. Tus campos</h2>
-
-<p>Ahora los campos: en vez de una caja, una línea debajo. Para <code>fudic dev</code> y, en <code>input.css</code>, cambia el fondo y el borde de la segunda regla:</p>
+<p>En <code>input.css</code>, cambia el fondo y el borde de la segunda regla:</p>
 
 <ui-code .path="src/guide/input.css">
 <pre><code>:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"])) &#123;
@@ -192,12 +203,12 @@ input       input                                            src/guide/input.css
 &#125;</code></pre>
 </ui-code>
 
-<p>Arranca <code>npx fudic dev</code>: el campo es una línea gris, y al recorrerlo con Tab lleva el anillo de foco verde azulado del paso anterior. Las reglas de la pieza van dentro de <code>:where()</code>, que tiene especificidad cero: lo que escribas en el <code>&lt;style&gt;</code> de una página o de un componente le gana sin <code>!important</code>.</p>
+<p>Guarda: el campo es una línea gris, y al recorrerlo con Tab lleva el anillo de foco verde azulado del paso anterior. Las reglas de la pieza van dentro de <code>:where()</code>, que tiene especificidad cero: lo que escribas en el <code>&lt;style&gt;</code> de una página o de un componente le gana sin <code>!important</code>.</p>
 
-<p>Cómo está hecha la guía, cómo la adopta un componente y cómo se extraen sus piezas desde el editor están en <a href="/docs/styles/guide">La guía de estilos</a>.</p>
+<p>El favicon, la fuente y los tokens están en <a href="/docs/styles/brand">La marca</a>. Cómo está hecha la guía, cómo la adopta un componente y cómo se extraen sus piezas desde el editor están en <a href="/docs/styles/guide">La guía de estilos</a>.</p>
 
 <h2 id="solution">Solución</h2>
 
-<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/style-guide" target="_blank" rel="noopener">la solución de Tu guía de estilos, en GitHub</a>. Compara tus <code>src/guide/tokens.css</code> e <code>src/guide/input.css</code> con los suyos.</p>
+<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/style-guide" target="_blank" rel="noopener">la solución de Tu guía de estilos, en GitHub</a>. Compara tus <code>src/brand/tokens.css</code> y <code>src/guide/input.css</code> con los suyos.</p>
 
 @render pager(prev: "/tutorials/global-styles", prevTitle: "Tema global y hojas compartidas", next: "/tutorials/pages-and-layout", nextTitle: "Páginas y un layout")

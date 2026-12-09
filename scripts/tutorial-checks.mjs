@@ -318,6 +318,45 @@ export const CHECKS = {
       absent: ['Item 2'],
     },
   ],
+  'scoped-styles': [
+    {
+      path: '/',
+      contains: [
+        '.label{text-decoration:underline;}',
+        '<style type="module" specifier="myapp-badge">:host{display:inline-block;}.label{padding:0.125rem 0.5rem;border-radius:1rem;color:white;background:var(--badge-color, rebeccapurple);}</style>',
+        '<h1>Home</h1><p class="label">A label of the page</p><p><myapp-badge data-fud-adopt="base myapp-badge">',
+        '<myapp-badge data-fud-adopt="base myapp-badge" style="--badge-color: seagreen"><template shadowrootmode="open" shadowrootadoptedstylesheets="base myapp-badge"><span class="label"><slot></slot></span></template>Done</myapp-badge>',
+      ],
+    },
+  ],
+  'global-styles': [
+    {
+      path: '/',
+      contains: [
+        '--brand:darkorange;}',
+        '.promo{--brand:seagreen;}',
+        '<style type="module" specifier="theme">.muted{color:gray;font-size:0.875rem;}</style>',
+        '<style type="module" specifier="panel">.panel{background:lightyellow;}</style>',
+        '<h1>Home</h1><myapp-card data-fud-adopt="base theme p panel myapp-card">',
+        '<div class="card panel"><p><slot></slot></p><p class="muted">Styled by theme.css</p></div>',
+        '<div class="promo"> <myapp-card data-fud-adopt="base theme p panel myapp-card">',
+      ],
+      absent: ['--brand:purple'],
+    },
+  ],
+  'style-guide': [
+    {
+      path: '/',
+      contains: [
+        '<link rel="icon" href="/assets/favicon-',
+        '--guide-accent:light-dark(#0f766e, #5eead4);',
+        '--guide-focus:light-dark(#0f766e, #5eead4);',
+        'border-bottom:2px solid var(--guide-line);border-radius:0',
+        '<h1>Home</h1><p>A paragraph with <a href="/">a link</a>.</p><p><label>Name <input name="name"></label></p><p><button type="button">Save</button></p>',
+      ],
+      absent: ['woff2', 'border:1px solid var(--guide-line);border-radius:var(--guide-radius-md)'],
+    },
+  ],
   'security-headers': [
     {
       path: '/',

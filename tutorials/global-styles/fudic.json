@@ -6,7 +6,7 @@
   "browser": "src/browser",
   "baseline": "widely",
   "globalStyles": {
-    "theme": "theme.css"
+    "theme": "src/styles/theme.css"
   },
   "styles": {
     "panel": "src/styles/panel.css"

@@ -25,7 +25,7 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 | 5 | events, delegation, event-bus, route-events | Hecha | ver git log | ninguno |
 | 6 | signals, signal-store, signal-props, route-signals | Hecha | ver git log | 140 (arreglado) |
 | 7 | lifecycle, hydration, client-components | Hecha | ver git log | CLI-47 (arreglado) |
-| 8 | scoped-styles, global-styles, style-guide | Pendiente | | |
+| 8 | scoped-styles, global-styles, style-guide | Hecha | ver git log | 141 (arreglado) |
 | 9 | pages-and-layout, dynamic-routes, error-page, route-data | Pendiente | | |
 | 10 | alternate-layouts, slow-pages, page-maps, early-hints | Pendiente | | |
 | 11 | first-form, validation, submitting, file-upload | Pendiente | | |
