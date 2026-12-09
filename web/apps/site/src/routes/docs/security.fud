@@ -44,7 +44,7 @@
 <ul>
   <li><strong>Una expresión siempre escribe texto.</strong> Un <code>&lt;script&gt;</code> en un comentario se ve como texto, no se ejecuta.</li>
   <li><strong>Los Trusted Types estándar</strong> hacen que el navegador rechace cualquier HTML que no pase por una política con nombre (<a href="/docs/security/trusted-types">HTML seguro</a>).</li>
-  <li><strong>La Content Security Policy</strong> solo deja ejecutar los scripts que llevan el nonce de esa respuesta, un valor al azar que cambia cada vez. Un script que alguien consiga colar no lo lleva, y no se ejecuta (<a href="/docs/security/csp">La CSP</a>).</li>
+  <li><strong>La Content Security Policy</strong> solo deja ejecutar los scripts que ha puesto Fudic: los marca con el nonce de esa respuesta, un valor al azar que cambia cada vez, o, en una página pintada en el build, con su hash. Un script que alguien consiga colar no lleva ni lo uno ni lo otro, y no se ejecuta (<a href="/docs/security/csp">La CSP</a>).</li>
 </ul>
 
 <h2 id="csrf">Llamadas desde otra web: CSRF</h2>

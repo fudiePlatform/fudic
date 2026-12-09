@@ -69,7 +69,7 @@
 fudic preview                # port 4173</code></pre>
 </ui-code>
 
-<p><code>fudic preview</code> ejecuta el <code>server.mjs</code> del build con las páginas prerenderizadas de <code>dist</code>, igual que lo hará el servidor de producción. Manda las cabeceras y la CSP con su nonce, y registra el Service Worker.</p>
+<p><code>fudic preview</code> ejecuta el <code>server.mjs</code> del build con las páginas prerenderizadas de <code>dist</code>, igual que lo hará el servidor de producción. Manda las cabeceras y la CSP, contesta <code>304</code> a una página que el navegador ya tiene (<a href="/docs/security/csp#hashes">Las páginas pintadas en el build</a>) y registra el Service Worker.</p>
 
 <p>En la preview se prueba lo que no hay en desarrollo, y se mide el rendimiento (<a href="/docs/performance/lighthouse">Medir con Lighthouse</a>).</p>
 

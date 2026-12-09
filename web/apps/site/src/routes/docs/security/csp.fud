@@ -25,6 +25,7 @@
         <li><a href="#what">Qué es una CSP</a></li>
         <li><a href="#template">La de la plantilla</a></li>
         <li><a href="#nonce">El nonce</a></li>
+        <li><a href="#hashes">Las páginas pintadas en el build</a></li>
         <li><a href="#origin">Añadir un origen</a></li>
         <li><a href="#checks">Lo que falta y lo que sobra</a></li>
         <li><a href="#integrity">La integridad de los scripts</a></li>
@@ -38,7 +39,7 @@
 
 <h1>La CSP</h1>
 
-<p>La plantilla trae una CSP estricta: no se carga nada que la política no nombre, y solo se ejecutan los scripts y se aplican las etiquetas <code>&lt;style&gt;</code> que llevan el nonce de esa respuesta. Fudic pone un nonce nuevo en cada respuesta, en sus propios scripts y en sus estilos. Como el build sabe qué mete en la página, avisa de qué le falta a la política y de qué le sobra.</p>
+<p>La plantilla trae una CSP estricta: no se carga nada que la política no nombre, y solo se ejecutan los scripts y se aplican las etiquetas <code>&lt;style&gt;</code> que Fudic ha puesto. Una página que se pinta en cada petición los marca con un nonce nuevo en cada respuesta; una página pintada en el build, con su hash, y así sale igual en cada visita. Como el build sabe qué mete en la página, avisa de qué le falta a la política y de qué le sobra.</p>
 
 <h2 id="what">Qué es una CSP</h2>
 
@@ -82,9 +83,24 @@
 
 <p>Un <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce" target="_blank" rel="noopener">nonce</a> es un valor al azar que cambia en cada respuesta. En <code>page.headers</code> se escribe <code>'nonce-&#123;nonce&#125;'</code>, y Fudic lo rellena en la cabecera y en el atributo <code>nonce</code> de cada script y de cada <code>&lt;style&gt;</code> que pone: el runtime, el import map, el polyfill de estilos y los estilos de cada componente. Un script o un estilo colado no sabe el nonce, así que no se ejecuta.</p>
 
-<p>También una página pintada en el build lleva un nonce nuevo en cada visita: el servidor, o el Service Worker, lo pone al responder.</p>
+<p>Las páginas que pinta el Service Worker también llevan un nonce nuevo cada vez.</p>
 
-<p>Un <code>&lt;script&gt;</code> que escribas en el <code>&lt;head&gt;</code> de una página o de un layout recibe el nonce igual, venga de donde venga:</p>
+<h2 id="hashes">Las páginas pintadas en el build</h2>
+
+<p>Una página pintada en el build no lleva nonce: con uno nuevo en cada visita, el navegador tendría que bajarla entera cada vez. En su lugar, el servidor quita el atributo <code>nonce</code> y rellena <code>'nonce-&#123;nonce&#125;'</code> con el hash de cada script y de cada <code>&lt;style&gt;</code> que Fudic puso en ella:</p>
+
+<ui-code>
+<pre><code>script-src 'sha256-40flGW7j…' 'sha256-yH4R/VVI…' 'strict-dynamic' 'unsafe-inline' https:
+style-src 'self' 'sha256-tZWcH755…' 'sha256-KwrUt70Y…'</code></pre>
+</ui-code>
+
+<p>El navegador calcula el hash de cada script antes de ejecutarlo y lo compara con la lista. Un script colado no tiene un hash de la lista, así que no se ejecuta, igual que sin el nonce. Como la página es la misma en cada visita, lleva un <code>ETag</code>, y a un navegador que ya la tiene el servidor le contesta <code>304 Not Modified</code>, sin volver a mandarla.</p>
+
+<p>El script del runtime no está en la página, se carga de un fichero. Con <code>'strict-dynamic'</code>, lo que ese fichero importa solo se ejecuta si el script que lo cargó tenía nonce o lo creó otro script de confianza. Por eso el servidor lo cambia por un script corto en la página, con su hash en la lista, que crea el del runtime con los mismos atributos, <code>integrity</code> incluido. No tienes que hacer nada: la política de la plantilla ya lo deja pasar.</p>
+
+<p>Dos casos se quedan con nonce, nuevo en cada visita y sin <code>304</code>: una página con un <code>&lt;script src&gt;</code> clásico (sin <code>type="module"</code>), y una política sin <code>'strict-dynamic'</code>.</p>
+
+<p>Un <code>&lt;script&gt;</code> que escribas en el <code>&lt;head&gt;</code> de una página o de un layout recibe el nonce igual, venga de donde venga (en una página pintada en el build, el cargador, como el del runtime):</p>
 
 <ui-code>
 <pre><code>&lt;head&gt;

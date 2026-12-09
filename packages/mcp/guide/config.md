@@ -98,7 +98,7 @@ X-Custom: anything
 - One header per line, `Name: value`, the name at column 0. Names are not case sensitive.
 - An indented line continues the header above, joined with `; ` in the CSP (a directive per line)
   and with `, ` in `Cache-Control`, `Permissions-Policy` and `Reporting-Endpoints`.
-- `{nonce}` is the nonce of each response, and only goes in `page.headers` as `'nonce-{nonce}'`.
+- `{nonce}` is the nonce of each response, and only goes in `page.headers` as `'nonce-{nonce}'`. A prerendered page gets the hashes of its scripts and styles there instead, so it is the same on every visit and the server answers `304`.
   Without it there is no nonce: the server does not make one and the HTML carries none.
 - `# fud-disable-next-line FUD1547: why` silences a warning on the next line, as in any file.
 

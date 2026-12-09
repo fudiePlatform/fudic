@@ -338,7 +338,8 @@ interface $LoadContext<P extends string> {
 ",
   "demo/page.headers": "# The headers of every page: what the server sends and what the Service Worker paints.
 # The 103 Early Hints carry only the Content-Security-Policy and the Referrer-Policy.
-# {nonce} is the nonce of each response: fudic writes it on its own scripts and styles.
+# {nonce}: fudic proves its own scripts and styles with it. A page painted per request gets a new
+# nonce on each response; a prerendered page, their hashes, so it is the same on every visit (a 304).
 
 Content-Security-Policy:
   default-src 'none'

@@ -10,7 +10,7 @@ const MDN = 'https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers';
 export const HEADER_DOCS: Readonly<Record<string, { readonly name: string; readonly text: string }>> = {
   'content-security-policy': {
     name: 'Content-Security-Policy',
-    text: 'What the page may load and run: one directive per line. `{nonce}` is the nonce of each response; fudic writes it on its own scripts and styles.',
+    text: 'What the page may load and run: one directive per line. `{nonce}` is the nonce of each response, or the hashes of a prerendered page: what proves the scripts and styles fudic writes.',
   },
   'cache-control': {
     name: 'Cache-Control',

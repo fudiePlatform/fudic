@@ -3,7 +3,7 @@
 > **SDD:** [SDD-91 — Las páginas estáticas, con hashes en la CSP y un `304`](./SDD-91-paginas-estaticas-con-hashes.md)
 > **Paquetes:** `@fudic/transport` · `@fudic/server` · `@fudic/config` · `@fudic/cli` · documentación
 > **Rama:** `web-publica`, commit y push por fase.
-> **Progreso:** 8 / 12 — `En curso`.
+> **Progreso:** 10 / 13 — `En curso`.
 
 ---
 
@@ -33,11 +33,17 @@
 
 ## Fase 3 — Documentación y cierre
 
-- [ ] **9. La plantilla de `page.headers`** (`@fudic/config`, `templates.ts`) y el `page.headers` de
-  las apps de `web/`: el comentario de `{nonce}` cuenta los dos caminos.
-- [ ] **10. La web.** `docs/security/csp` (el nonce, las páginas estáticas, el cargador),
-  `docs/security/headers` (el `103`), `docs/vite/build`, `docs/security` y los tutoriales que digan
-  que una página prerenderizada lleva nonce.
+- [x] **9. La plantilla de `page.headers`** (`@fudic/config`, `templates.ts`) y el `page.headers` de
+  las apps de `web/`: el comentario de `{nonce}` cuenta los dos caminos. También las 79 copias de
+  los tutoriales y de `tutorials/workspace`, el snapshot de `fudic new` en la CLI, el README de
+  `@fudic/config`, la ayuda del editor (`language-server/src/headers/docs.ts`) y la guía del MCP.
+- [x] **10. La documentación.** `docs/security/csp` (sección nueva «Las páginas pintadas en el
+  build»: los hashes, el cargador, el `304` y los dos casos que se quedan con nonce),
+  `docs/security/headers` (el `103`), `docs/vite/build` y `docs/security`.
+- [ ] **10b. Los tutoriales `csp` y `caching`**, con la skill `tutorial-web` y ejecuciones reales.
+  `csp` enseña el nonce en la portada, que es una página pintada en el build: ahora sale con
+  hashes, y su script de arranque, como cargador. `caching` dice que la página no trae `etag`: ahora
+  sí lo trae, y da `304`.
 - [ ] **11. Hallazgo 107 resuelto** en `hallazgos-fudic.md`, y `hallazgos-por-paquete.md` (tabla de
   `server`, Avance y la prioridad 6).
 - [ ] **12. Cierre.** Suites de `transport` y `server` con cobertura, `pnpm typecheck`, `INDEX.md`

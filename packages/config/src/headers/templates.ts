@@ -1,9 +1,9 @@
 /**
  * What the CLI writes, and what a missing file reads as: one text, so the two never differ.
  * The page policy is the strict CSP Lighthouse asks for, and what HTTP Observatory scores highest
- * (finding 128): `default-src 'none'`, each kind the page loads named, `<style>` by nonce and only
- * `style="…"` attributes inline. `'unsafe-inline' https:` behind `'strict-dynamic'` only count in
- * browsers without nonces.
+ * (finding 128): `default-src 'none'`, each kind the page loads named, `<style>` by nonce (by hash
+ * on a prerendered page) and only `style="…"` attributes inline. `'unsafe-inline' https:` behind
+ * `'strict-dynamic'` only count in browsers without nonces.
  */
 
 import type { HeadersKind } from './segments.js';
@@ -14,7 +14,8 @@ const PAGE_TITLE = '# The headers of every page: what the server sends and what 
 export const HEADERS_TEMPLATES: Readonly<Record<HeadersKind, string>> = {
   page: `${PAGE_TITLE}
 # The 103 Early Hints carry only the Content-Security-Policy and the Referrer-Policy.
-# {nonce} is the nonce of each response: fudic writes it on its own scripts and styles.
+# {nonce}: fudic proves its own scripts and styles with it. A page painted per request gets a new
+# nonce on each response; a prerendered page, their hashes, so it is the same on every visit (a 304).
 
 Content-Security-Policy:
   default-src 'none'
