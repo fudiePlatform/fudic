@@ -608,7 +608,7 @@ describe('parsing dev, preview, test and spec', () => {
       hints: ['it runs the project you are in, every project from the workspace root, or the one --project names'],
       topic: 'spec',
     });
-    expect(usage(['dev', '--zz'])).toMatchObject({ hints: ['it takes: --project, --port, --dry-run, --force'], topic: 'dev' });
+    expect(usage(['dev', '--zz'])).toMatchObject({ hints: ['it takes: --project, --port, --https, --dry-run, --force'], topic: 'dev' });
     expect(usage(['test', '--zz'])).toMatchObject({ hints: ['it takes: --project, --dry-run, --force'], topic: 'test' });
   });
 

@@ -1,0 +1,15 @@
+@code {
+  import { signal } from "@fudic/core";
+
+  const name = signal("");
+
+  function typed(event: Event) {
+    name.set((event.target as HTMLInputElement).value);
+  }
+}
+
+<app-name>
+  <template shadowrootmode="open">
+    <input value=@name() @input=@typed>
+  </template>
+</app-name>
