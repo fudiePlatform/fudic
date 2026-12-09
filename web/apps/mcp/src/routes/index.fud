@@ -2,6 +2,7 @@
 <link rel="snippet" href="@web/ui/snippets/site.fud">
 <link rel="component" href="@web/ui/ui-code.fud">
 <link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="snippet" href="../snippets/mcp.fud">
 
 <head>
   <title>Trabajar con el MCP · Fudic</title>
@@ -35,6 +36,8 @@
 
 <p>Con el MCP de Fudic, un modelo construye tu app con Fudic aunque nunca lo haya visto. Tú dices qué quieres y apruebas el resultado. El MCP le enseña Fudic al modelo y comprueba cada paso que da.</p>
 
+@render mcpArt("who")
+
 <p>Si no conoces Fudic, lee antes <a href="/mcp/fudic">Qué es Fudic</a>. Son tres minutos.</p>
 
 <h2 id="before">Antes de empezar</h2>
@@ -51,14 +54,35 @@
 
 <p>Cada pieza de la app, sea un componente o una página, pasa por estos pasos. Hablas tú en todos menos en el quinto.</p>
 
-<ol class="flow">
-  <li><strong>Pide lo que quieres</strong>, con tus palabras: «Quiero una tienda con un botón, una tarjeta de producto y un buscador». No hace falta saber Fudic ni nombrar ficheros.</li>
-  <li><strong>Responde a sus preguntas.</strong> El modelo empieza por una pieza y te pregunta qué tiene que hacer. Si no lo tienes claro, dile «propón tú».</li>
-  <li><strong>Acuerda los colores y las tipografías</strong> antes del primer componente, porque todos los componentes los usan. Si el modelo no te lo pregunta, pídeselo tú.</li>
-  <li><strong>Aprueba los criterios.</strong> El modelo te enseña lo que tiene que cumplir la pieza, una frase por cada cosa que comprobarías mirándola o tocándola. Di «apruebo» o qué quieres cambiar.</li>
-  <li><strong>Deja que trabaje.</strong> El modelo escribe las pruebas, el código del componente y su documentación, y comprueba que todo pasa. Solo te habla si cree que un test está mal.</li>
-  <li><strong>Aprueba cómo se ve.</strong> El modelo te enseña una captura de cada variante del componente, como activado y deshabilitado. Di «apruebo» o qué cambiar, por ejemplo «el botón, más grande».</li>
-  <li><strong>Sigue con la siguiente pieza.</strong> Cuando una pieza está terminada, el modelo pasa a la siguiente y vuelve a preguntarte.</li>
+<ol class="flow steps">
+  <li>
+    @render mcpArt("ask")
+    <p><strong>Pide lo que quieres</strong>, con tus palabras: «Quiero una tienda con un botón, una tarjeta de producto y un buscador». No hace falta saber Fudic ni nombrar ficheros.</p>
+  </li>
+  <li>
+    @render mcpArt("answer")
+    <p><strong>Responde a sus preguntas.</strong> El modelo empieza por una pieza y te pregunta qué tiene que hacer. Si no lo tienes claro, dile «propón tú».</p>
+  </li>
+  <li>
+    @render mcpArt("theme")
+    <p><strong>Acuerda los colores y las tipografías</strong> antes del primer componente, porque todos los componentes los usan. Si el modelo no te lo pregunta, pídeselo tú.</p>
+  </li>
+  <li>
+    @render mcpArt("criteria")
+    <p><strong>Aprueba los criterios.</strong> El modelo te enseña lo que tiene que cumplir la pieza, una frase por cada cosa que comprobarías mirándola o tocándola. Di «apruebo» o qué quieres cambiar.</p>
+  </li>
+  <li class="model">
+    @render mcpArt("work")
+    <p><strong>Deja que trabaje.</strong> El modelo escribe las pruebas, el código del componente y su documentación, y comprueba que todo pasa. Solo te habla si cree que un test está mal.</p>
+  </li>
+  <li>
+    @render mcpArt("look")
+    <p><strong>Aprueba cómo se ve.</strong> El modelo te enseña una captura de cada variante del componente, como activado y deshabilitado. Di «apruebo» o qué cambiar, por ejemplo «el botón, más grande».</p>
+  </li>
+  <li>
+    @render mcpArt("next")
+    <p><strong>Sigue con la siguiente pieza.</strong> Cuando una pieza está terminada, el modelo pasa a la siguiente y vuelve a preguntarte.</p>
+  </li>
 </ol>
 
 <p><a href="/mcp/conversation">Una conversación de principio a fin</a> enseña estos pasos con una conversación real.</p>
@@ -79,6 +103,8 @@
 <h2 id="mcp">Lo que hace el MCP</h2>
 
 <p>El MCP le enseña Fudic al modelo con una guía que viaja con la versión de Fudic de tu proyecto. En cada paso le dice cuál es el siguiente, y comprueba lo que escribe con el compilador del proyecto. Lee y escribe solo la carpeta del proyecto, y nunca ejecuta un comando que le pase el modelo.</p>
+
+@render mcpArt("mcp")
 
 <p>Los pasos tienen nombre y orden, y los cuenta <a href="/mcp/phases">Las fases de una pieza</a>. Qué pasa con lo que apruebas cuando algo cambia lo cuenta <a href="/mcp/approval">Aprobar, caducar y reabrir</a>.</p>
 
