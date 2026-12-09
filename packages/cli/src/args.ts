@@ -11,6 +11,7 @@ import { COMMANDS, GENERATES, type UsageError } from './help/usage.js';
 import { prefixOf } from './tag.js';
 import type { CheckKind } from './plans/check.js';
 import { FRONT_PORT, GUIDE_PAGE, type ServeKind } from './serve/workspace.js';
+import type { CertAction } from './cert/command.js';
 import { APPS_DIR, LIBS_DIR, SNIPPETS_DIR } from './dirs.js';
 import type {
   AppLayout,
@@ -84,6 +85,7 @@ export type ParsedCommand =
   | { readonly kind: 'accept'; readonly piece: string; readonly text: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'history'; readonly piece: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'guide-list'; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'cert'; readonly action: CertAction; readonly opts: BaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'guide-eject'; readonly names: readonly string[]; readonly opts: GuideEjectOptions; readonly flags: GlobalFlags }
   /** `topic: null` is the general help. */
   | { readonly kind: 'help'; readonly topic: Topic | null }
@@ -153,7 +155,7 @@ function topicOf(positionals: readonly string[]): Topic | null {
   if (command === 'new' || command === 'fmt' || command === 'translate') return command;
   if (command === 'dev' || command === 'preview' || command === 'test' || command === 'spec' || command === 'build' || command === 'add') return command;
   if (command === 'approve' || command === 'accept' || command === 'history') return command;
-  if (command === 'guide') return 'guide';
+  if (command === 'guide' || command === 'cert') return command;
   if (command !== 'generate' && command !== 'g') return null;
   const canonical = type === undefined ? undefined : GENERATE_TYPES[type];
   return canonical === undefined ? 'generate' : `generate ${canonical}`;
@@ -170,7 +172,7 @@ interface Tokens {
 function tokenize(argv: readonly string[]): Tokens {
   const positionals: string[] = [];
   const flags = new Map<string, string[]>();
-  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site', 'purpose', 'runs']);
+  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site', 'purpose', 'runs', 'export']);
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i] ?? '';
@@ -284,6 +286,7 @@ export function parseArgs(argv: readonly string[]): ParsedCommand {
   if (command === 'generate' || command === 'g') return parseGenerate(tokens, rest, { cwd, force }, flags);
   if (command === 'add') return parseAdd(tokens, rest, { cwd, force }, flags);
   if (command === 'guide') return parseGuide(tokens, rest, { cwd, force }, flags);
+  if (command === 'cert') return parseCert(tokens, rest, { cwd, force }, flags);
   if (command === 'approve' || command === 'accept' || command === 'history') {
     return parseHistory(command, tokens, rest, { cwd, force }, flags);
   }
@@ -346,9 +349,26 @@ function parseTranslate(tokens: Tokens, rest: readonly string[], base: Base, fla
   return { kind: 'translate', opts: { ...base, ...target(tokens) }, flags };
 }
 
-/** `fudic dev` and `fudic preview` (BUG-50 §4.5): no argument; `--project` and `--port`. */
+const CERT_ACTIONS = ['trust', 'check', 'clean', 'export'] as const;
+
+/** `fudic cert` (SDD-90 §3.1): no argument, and at most one of its flags. */
+function parseCert(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
+  const unknown = unknownFlag(tokens, [...GLOBAL, ...CERT_ACTIONS], 'cert');
+  if (unknown !== null) return unknown;
+  const one = 'one at a time: --trust, --check, --clean or --export <folder>';
+  const extra = rest[0];
+  if (extra !== undefined) return fail({ problem: 'unexpected-argument', command: 'cert', value: extra }, 'cert', one);
+  const given = CERT_ACTIONS.filter((name) => tokens.flags.has(name));
+  const [action, second] = given;
+  if (second !== undefined) return fail({ problem: 'unexpected-argument', command: 'cert', value: `--${second}` }, 'cert', one);
+  const opts = { cwd: base.cwd, force: base.force };
+  if (action === 'export') return { kind: 'cert', action: { kind: 'export', dir: single(tokens, 'export', '.') }, opts, flags };
+  return { kind: 'cert', action: { kind: action ?? 'show' }, opts, flags };
+}
+
+/** `fudic dev` and `fudic preview` (BUG-50 §4.5): no argument; `--project`, `--port` and `--https` (SDD-90). */
 function parseServe(serve: ServeKind, tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
-  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'port'], serve);
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'port', 'https'], serve);
   if (unknown !== null) return unknown;
   const extra = rest[0];
   if (extra !== undefined) {
@@ -356,7 +376,8 @@ function parseServe(serve: ServeKind, tokens: Tokens, rest: readonly string[], b
   }
   const port = number(tokens, 'port', FRONT_PORT[serve]);
   if (port === undefined) return fail({ problem: 'port' }, serve, `e.g. --port ${FRONT_PORT[serve]}`);
-  return { kind: 'serve', serve, opts: { ...base, ...target(tokens), port }, flags };
+  const https = bool(tokens, 'https') ? { https: true as const } : {};
+  return { kind: 'serve', serve, opts: { ...base, ...target(tokens), port, ...https }, flags };
 }
 
 /** `fudic add <module>` (BUG-50 §4.6): `--project`, `--locales` with `i18n`, and `agent <agent> [--only]` (CLI-20). */

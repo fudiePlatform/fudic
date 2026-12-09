@@ -208,3 +208,49 @@ describe('nodeServeDeps', () => {
     expect(deps.now()).toBe(1234);
   });
 });
+
+describe('nodeServeDeps with --https (SDD-90 §3.5)', () => {
+  let front: string;
+
+  beforeAll(() => {
+    // An app whose config says what it was started with, as @fudic/vite reads it.
+    front = mkdtempSync(join(tmpdir(), 'fudic-serve-front-')).replace(/\\/gu, '/');
+    writeFileSync(join(front, 'package.json'), '{ "name": "front", "private": true, "type": "module" }');
+    writeFileSync(join(front, 'index.html'), '<!doctype html><title>front</title>');
+    writeFileSync(join(front, 'vite.config.js'), "console.log(`FUDIC_FRONT=${process.env.FUDIC_FRONT ?? 'none'}`);\nexport default {};\n");
+    mkdirSync(join(front, 'node_modules'));
+    symlinkSync(dirname(createRequire(import.meta.url).resolve('vite/package.json')), join(front, 'node_modules', 'vite'), 'junction');
+  });
+
+  afterAll(async () => {
+    // A Vite just killed holds its folder on Windows until it has gone: wait for that, then remove.
+    for (let tries = 0; ; tries++) {
+      try {
+        rmSync(front, { recursive: true, force: true });
+        return;
+      } catch (error) {
+        if (tries === 40) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+    }
+  }, 20_000);
+
+  it.each([
+    [true, 'FUDIC_FRONT=https'],
+    [false, 'FUDIC_FRONT=none'],
+    [undefined, 'FUDIC_FRONT=none'],
+  ] as const)('https %s: the app starts with %s', async (https, said) => {
+    const port = await deps.freePort();
+    const lines: string[] = [];
+    vi.stubEnv('FUDIC_FRONT', undefined);
+    const running = deps.start({ name: 'front', path: front, base: '/', port: 0 }, 'dev', port, (text) => lines.push(text), ...(https === undefined ? [] : [https]));
+    vi.unstubAllEnvs();
+    try {
+      await deps.ready(port, '/');
+      await vi.waitFor(() => expect(lines.some((l) => l.startsWith('FUDIC_FRONT='))).toBe(true), { timeout: 20_000 });
+      expect(lines.filter((l) => l.startsWith('FUDIC_FRONT='))[0]).toBe(said);
+    } finally {
+      running.stop();
+    }
+  }, 60_000);
+});

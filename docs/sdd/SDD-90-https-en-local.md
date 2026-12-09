@@ -1,6 +1,6 @@
 # SDD-90 — HTTPS en local: un certificado de desarrollo y el proxy en HTTP/2
 
-> **Estado:** `Listo` (2026-12-04) — [tareas](./SDD-90-Task.md).
+> **Estado:** `Hecho` (2026-12-09) — [tareas](./SDD-90-Task.md).
 > **Paquetes:** `@fudic/cli` · `@fudic/server` · `@fudic/vite` · `@fudic/diagnostics` ·
 > documentación y tutoriales
 > **Depende de:** BUG-50 (`fudic dev` y `fudic preview` de un workspace, con su proxy), SDD-73 (el
@@ -293,3 +293,21 @@ Y la CLI arranca cada preview con `FUDIC_FRONT=https` en su entorno.
 7. **Firefox en Windows y macOS.** Fudic no escribe su configuración: `--check` dice qué falta.
 8. **Cómo se prueba.** Docker para Linux, a mano en Windows, y un workflow de GitHub Actions que se
    lanza a mano para los tres.
+
+### 8.2. Al implementar
+
+1. **`FUD1604`, una vez por servidor.** La marca vive en cada `createServer`, no en el módulo:
+   un proceso crea un servidor, y así cada test empieza limpio.
+2. **El hash de OpenSSL, sin `openssl`.** En Linux la copia de `~/.fudic/https/trust/` se llama
+   `<hash>.0`, con el hash del sujeto calculado por la CLI (el de `openssl rehash`), así que no hace
+   falta tener `openssl` instalado. .NET llama a `openssl rehash`.
+3. **`~/.pki/nssdb` se crea si falta.** .NET solo lo usa si existe; Fudic lo crea con
+   `certutil -N --empty-password`, para que un Chrome que aún no ha arrancado confíe al hacerlo.
+   Cada base de NSS recibe el certificado con `-t "CP,,"` y el nombre `fudic-localhost`: con `C,,`
+   Chromium lo rechaza (`ERR_CERT_INVALID`, un certificado sin `CA:true` como autoridad) y con `P,,`
+   Firefox (`SELF_SIGNED_CERT`); `CP,,` vale para los dos, comprobado en el Docker de §4.2.1.
+4. **Firefox en Windows y macOS.** Desde Firefox 120, `security.enterprise_roots.enabled` está
+   activa por defecto: `--check` solo avisa del perfil que la tiene a `false` en `prefs.js` o
+   `user.js`.
+5. **macOS.** Se sigue la tabla (`-r trustRoot`); `--clean` hace antes `remove-trusted-cert`, como
+   .NET, para no dejar el ajuste de confianza huérfano.

@@ -274,6 +274,10 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD1561({ span: S, hook: 'afterCreate', role: 'layout' }), 'afterCreate never runs in a layout: a layout always comes painted from the server, so it hydrates and is never created; use afterHydrate'],
   [c.FUD1591({ span: S, problem: 'twice' }), 'the page already has a <link rel="stylesheet" href="fudic:css">: a page has one stylesheet, keep one marker'],
   [c.FUD1591({ span: S, problem: 'outside-layout' }), 'goes directly inside the <head> of a layout'],
+  [c.FUD0790({ agents: ['claude', 'cursor'] }), 'fudic add agent needs the agent to configure: it writes the MCP file of claude, cursor'],
+  [c.FUD0790({ agent: 'emacs', agents: ['claude'] }), 'fudic add agent does not know "emacs"'],
+  [c.FUD1429({ tag: 'app-card', missing: ['title'], fixture: true }), 'without its required prop title: paint a case of its fixture ("fixture": "base") or give it in "props"'],
+  [c.FUD1429({ tag: 'app-card', missing: ['title', 'price'], fixture: false }), 'without its required props title, price: give them in "props"'],
 ];
 
 describe('every variant says its own sentence', () => {
@@ -391,5 +395,38 @@ describe('SDD-89: the open guide', () => {
     expect(d).toMatchObject({ severity: 'error', code: 'FUD1595' });
     expect(d.message).toContain('name them');
     expect(d.message).toContain('--all');
+  });
+});
+
+describe('the development certificate and the proxy (SDD-90 §3.7)', () => {
+  it('FUD1600 is an error on the file, with the reason', () => {
+    const d = c.FUD1600({ file: '~/.fudic/https/localhost.key', reason: 'EACCES' });
+    expect(d).toMatchObject({ code: 'FUD1600', severity: 'error', file: '~/.fudic/https/localhost.key' });
+    expect(d.message).toContain('EACCES');
+  });
+
+  it('FUD1601 is a warning that says how: fudic cert --trust', () => {
+    expect(c.FUD1601()).toMatchObject({ code: 'FUD1601', severity: 'warning' });
+    expect(c.FUD1601().message).toContain('fudic cert --trust');
+  });
+
+  it('FUD1602 is an error with the reason', () => {
+    const d = c.FUD1602({ reason: 'CertUtil: The operation was canceled by the user.' });
+    expect(d).toMatchObject({ code: 'FUD1602', severity: 'error' });
+    expect(d.message).toContain('CertUtil: The operation was canceled by the user.');
+  });
+
+  it('FUD1603 is information that says how to install libnss3-tools, and that OpenSSL already trusts', () => {
+    expect(c.FUD1603()).toMatchObject({ code: 'FUD1603', severity: 'info' });
+    expect(c.FUD1603().message).toContain('libnss3-tools');
+    expect(c.FUD1603().message).toContain('OpenSSL');
+  });
+
+  it('FUD1604 is a warning in the conditional: turn it on only if a TLS proxy sits in front', () => {
+    const d = c.FUD1604();
+    expect(d).toMatchObject({ code: 'FUD1604', severity: 'warning' });
+    expect(d.message).toContain('Requests carry proxy headers but serve.trustProxy is off');
+    expect(d.message).toContain('If a proxy that terminates TLS sits in front, turn serve.trustProxy on');
+    expect(d.message).toContain('would let any client fake the protocol and host');
   });
 });

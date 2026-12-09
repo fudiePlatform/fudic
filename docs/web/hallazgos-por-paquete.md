@@ -34,13 +34,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
 | @fudic/spec y @fudic/workbench | 4 | 4 |  | 0 |
-| @fudic/cli | 46 | 45 |  | 1 |
+| @fudic/cli | 46 | 46 |  | 0 |
 | @fudic/mcp | 10 | 10 |  | 0 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **181** | **178** |  | **3** |
+| **Total** | **181** | **179** |  | **2** |
 
 ## Cómo se arreglan
 
@@ -89,6 +89,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 9 | No hay `fudic build` para las mismas apps | CLI-11 |
 | 10 | La plantilla trae `Strict-Transport-Security` y Fudic no sirve HTTPS | CLI-27 |
 | 11 | HTTP Observatory echa en falta `X-Content-Type-Options` | 95 |
+| 12 | HTTP Observatory da 120: tiene que dar el máximo posible, y lo que no se pueda, documentado | 128 |
 
 ## Clasificación
 
@@ -302,7 +303,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-24 | `g api` y `g page --server` instalan `@fudic/http` sin decirlo |
 | ✅ CLI-25 | `g style` deja la hoja en la raíz del proyecto; «Created … in » |
 | ✅ CLI-26 | `g form` y `add forms` no añaden `@fudic/http`: los dos la añaden |
-| CLI-27 | `fudic preview` no sirve HTTP/2 ni HTTPS, y se cuelga si la app sirve HTTPS |
+| ✅ CLI-27 | `fudic preview` no sirve HTTP/2 ni HTTPS, y se cuelga si la app sirve HTTPS (SDD-90: `--https`) |
 | ✅ CLI-28 | El proxy de `fudic dev` y `fudic preview` no aborta la petición cuando el navegador la cancela |
 | ✅ CLI-29 | `fudic add i18n` deja el `lang="en"` del layout |
 | ✅ CLI-30 | `fudic add i18n` no escribe `site`; reescribe el formato de `fudic.json` (la pila de `FUD1027` pasa al CLI-11) |

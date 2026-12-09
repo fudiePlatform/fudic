@@ -370,3 +370,107 @@ describe('fudic dev with the machine of the system', () => {
     expect(capture.stderr()).toContain('FUD0453');
   });
 });
+
+describe('--https (SDD-90 §3.4)', () => {
+  const NOW = new Date(Date.UTC(2026, 11, 9));
+
+  /** The machine of `fakeDeps`, recording whether each app was started behind HTTPS and what the proxy is. */
+  function httpsDeps() {
+    const machine = fakeDeps();
+    const servers: unknown[] = [];
+    const deps: ServeDeps = {
+      ...machine.deps,
+      start: (a, kind, port, line, https) => {
+        machine.log.push(`https ${a.name} ${String(https)}`);
+        return machine.deps.start(a, kind, port, line);
+      },
+      listen: (server, port) => {
+        servers.push(server);
+        return machine.deps.listen(server, port);
+      },
+    };
+    return { ...machine, deps, servers };
+  }
+
+  it('the banner writes https://localhost:<port><base> for every app', () => {
+    const banner = serveBanner('preview', [served('mcp', '/mcp/'), served('site', '/'), served('tutorials', '/tutorials/')], 4173, 900, '', true);
+    expect(banner).toMatch(/ {2}site +https:\/\/localhost:4173\/\n/u);
+    expect(banner).toMatch(/ {2}mcp +https:\/\/localhost:4173\/mcp\/\n/u);
+    expect(banner).toMatch(/ {2}tutorials +https:\/\/localhost:4173\/tutorials\/\n/u);
+    expect(banner).not.toContain('http://');
+  });
+
+  it('criterion 11: without it, the banner is http, and every app starts as before', async () => {
+    expect(serveBanner('preview', [served('web', '/')], 4173, 900)).toContain('http://localhost:4173/');
+    const machine = httpsDeps();
+    const serving = serveWorkspace('dev', [served('web', '/')], 5173, machine.deps);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    machine.stop();
+    await serving;
+    expect(machine.log).toContain('https web false');
+  });
+
+  it('with the certificate, each app starts behind HTTPS (FUDIC_FRONT) and the proxy is HTTP/2', async () => {
+    const { generateCertificate } = await import('../../src/cert/create.js');
+    const { Http2SecureServer } = await import('node:http2').then((m) => ({ Http2SecureServer: m.createSecureServer({ allowHTTP1: true }).constructor }));
+    const machine = httpsDeps();
+    const apps = [served('admin', '/admin/'), served('web', '/')];
+    const serving = serveWorkspace('preview', apps, 4173, machine.deps, '', generateCertificate(NOW));
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    machine.stop();
+    expect(await serving).toBe(0);
+    expect(machine.log.filter((l) => l.startsWith('https '))).toEqual(['https admin true', 'https web true']);
+    expect(machine.servers[0]).toBeInstanceOf(Http2SecureServer);
+    expect(machine.log).toContain(`out ${serveBanner('preview', apps, 4173, 0, '', true)}`);
+  });
+
+  describe('through the binary', () => {
+    async function certMachine(trusted: boolean, failing = false) {
+      const { CertMemoryFs } = await import('../cert/fakes.js');
+      const fs = new CertMemoryFs();
+      if (failing) fs.failOn = 'write';
+      const check = () => ({ trusted, lines: [] });
+      const nothing = () => ({ lines: [], diagnostics: [] });
+      return { cert: { home: '/home/p', now: () => NOW, fs }, trust: { trust: nothing, check, clean: nothing } };
+    }
+
+    async function serve(argv: string[], cert: Awaited<ReturnType<typeof certMachine>>) {
+      const machine = httpsDeps();
+      const capture = captureStreams();
+      const fs = shop();
+      const serving = run([...argv, '--cwd', ROOT], { readIo: fs, writeIo: fs, runner: new RecordingRunner(), streams: capture.streams, serve: machine.deps, cert });
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      machine.stop();
+      return { code: await serving, log: machine.log, err: capture.stderr(), cert };
+    }
+
+    it('fudic dev --https: makes the certificate, serves https, says nothing when it is trusted', async () => {
+      const result = await serve(['dev', '--https'], await certMachine(true));
+      expect(result.code).toBe(0);
+      expect(result.cert.cert.fs.files.size).toBe(2);
+      expect(result.log.filter((l) => l.startsWith('https '))).toEqual(['https admin true', 'https web true']);
+      expect(result.log.some((l) => l.includes('https://localhost:5173/'))).toBe(true);
+      expect(result.err).toBe('');
+    });
+
+    it('criterion 14: not trusted, it serves anyway and writes FUD1601', async () => {
+      const result = await serve(['dev', '--https'], await certMachine(false));
+      expect(result.code).toBe(0);
+      expect(result.err).toContain('FUD1601');
+      expect(result.log).toContain('listen 5173');
+    });
+
+    it('the certificate cannot be made: FUD1600, nothing started, exit 1', async () => {
+      const result = await serve(['dev', '--https'], await certMachine(true, true));
+      expect(result.code).toBe(1);
+      expect(result.err).toContain('FUD1600');
+      expect(result.log).toEqual([]);
+    });
+
+    it('criterion 11: without --https the certificate is never touched', async () => {
+      const result = await serve(['dev'], await certMachine(true));
+      expect(result.cert.cert.fs.files.size).toBe(0);
+      expect(result.log.filter((l) => l.startsWith('https '))).toEqual(['https admin false', 'https web false']);
+    });
+  });
+});

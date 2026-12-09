@@ -1,0 +1,11 @@
+@code {
+  import { signal } from "@fudic/core";
+
+  const name = signal("");
+}
+
+<app-name>
+  <template shadowrootmode="open">
+    <input @bind-Value=@name>
+  </template>
+</app-name>

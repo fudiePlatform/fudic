@@ -841,6 +841,29 @@ describe('configurePreviewServer middleware', () => {
     }
   });
 
+  it('SDD-90 §3.6: behind fudic preview --https (FUDIC_FRONT=https), Secure cookies and the proxy trusted', async () => {
+    const handler = 'export const handler = (o) => async (request) => new Response(JSON.stringify({ secure: o.secureCookies, url: request.url }));\n';
+    const { root: r, outDir } = built({ functions: 'functions.mjs' }, { 'functions.mjs': handler });
+    const proxied = { host: '127.0.0.1:41000', 'x-forwarded-proto': 'https', 'x-forwarded-host': 'localhost:4173' };
+    const answer = async (front: string | undefined) => {
+      vi.stubEnv('FUDIC_FRONT', front);
+      try {
+        const { app } = withPreview(outDir, r);
+        const res = endingRes();
+        app({ url: '/_fudic/fn/x', method: 'POST', headers: proxied }, res, () => expect.unreachable('a function'));
+        await res.ended;
+        return JSON.parse(res.body) as { secure: boolean; url: string };
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    };
+    expect(await answer('https')).toEqual({ secure: true, url: 'https://localhost:4173/_fudic/fn/x' });
+    // Without it, as before: over http, Secure-less, and the proxy's headers do not count.
+    expect(await answer(undefined)).toEqual({ secure: false, url: 'http://127.0.0.1:41000/_fudic/fn/x' });
+    // Only `https` turns it on.
+    expect((await answer('http')).secure).toBe(false);
+  });
+
   it('SDD-81 §3.5: preview hands the functions fudic.json’s upload limits and the disk spool of Node', async () => {
     const handler = 'export const handler = (o) => async () => new Response(JSON.stringify({ uploads: o.uploads, spool: o.spool?.name }));\n';
     const { root: r, outDir } = built({ functions: 'functions.mjs', config: { uploads: { maxFiles: 3, maxFileSize: 1024 } } }, { 'functions.mjs': handler });

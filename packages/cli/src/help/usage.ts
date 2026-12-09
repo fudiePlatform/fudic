@@ -18,7 +18,7 @@ export interface UsageError {
 export const GENERATES = 'component, page, layout, app, lib, guide, service, form, pipe, middleware, rule, style, snippet, spec, flow, term, api, showcase, error-page, sw';
 
 /** The commands, for an unknown one. */
-export const COMMANDS = 'new, generate (g), add, dev, preview, build, test, spec, fmt, translate, guide, approve, accept, history';
+export const COMMANDS = 'new, generate (g), add, dev, preview, build, test, spec, fmt, translate, guide, approve, accept, history, cert';
 
 const INDENT = '       ';
 

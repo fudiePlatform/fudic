@@ -73,4 +73,4 @@ fudic spec --project ui</code></pre>
   <li><a href="/docs/testing/workbench">El workbench</a>: los criterios en el editor.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/test", prevTitle: "fudic test", next: "/docs/cli/fmt", nextTitle: "fudic fmt")
+@render pager(prev: "/docs/cli/test", prevTitle: "fudic test", next: "/docs/cli/cert", nextTitle: "fudic cert")

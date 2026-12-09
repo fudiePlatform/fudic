@@ -305,6 +305,8 @@ export const EMPTY_PLAN: Plan = { changes: [], commands: [], diagnostics: [], er
 /** `fudic dev` and `fudic preview` (BUG-50 §4.5): which apps, and the one port they share. */
 export interface ServeOptions extends TargetedOptions {
   readonly port: number;
+  /** `--https`: the proxy in HTTPS and HTTP/2 with the development certificate (SDD-90 §3.4). */
+  readonly https?: true;
 }
 
 /** `fudic g lib` (SDD-44, BUG-50 §4.7). */

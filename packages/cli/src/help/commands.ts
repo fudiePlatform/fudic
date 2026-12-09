@@ -39,7 +39,8 @@ export type Topic =
   | 'approve'
   | 'accept'
   | 'history'
-  | 'guide';
+  | 'guide'
+  | 'cert';
 
 interface CommandHelp {
   readonly usage: string;
@@ -439,8 +440,9 @@ work on them: "/" is one app, "/admin/" another. In an app, that app alone.`,
     options: [
       ['--project <name>', 'only that app'],
       ['--port <n>', 'the port   (default: 5173)'],
+      ['--https', 'serve in HTTPS and HTTP/2 with the certificate of fudic cert'],
     ],
-    examples: ['fudic dev', 'fudic dev --project admin', 'fudic dev --port 3000'],
+    examples: ['fudic dev', 'fudic dev --project admin', 'fudic dev --port 3000', 'fudic dev --https'],
   },
   preview: {
     usage: 'fudic preview',
@@ -450,8 +452,23 @@ with fudic build.`,
     options: [
       ['--project <name>', 'only that app'],
       ['--port <n>', 'the port   (default: 4173)'],
+      ['--https', 'serve in HTTPS and HTTP/2 with the certificate of fudic cert'],
     ],
-    examples: ['fudic preview', 'fudic build && fudic preview', 'fudic preview --port 8080'],
+    examples: ['fudic preview', 'fudic build && fudic preview', 'fudic preview --port 8080', 'fudic preview --https'],
+  },
+  cert: {
+    usage: 'fudic cert',
+    about: `Makes the development certificate for localhost, once for every project, and says
+where it is and whether this system trusts it. fudic dev --https and fudic preview --https
+serve with it. It lives in ~/.fudic/https/ and is good for localhost alone.`,
+    args: [],
+    options: [
+      ['--trust', 'make this system and its browsers trust it (the system may ask you first)'],
+      ['--check', 'only say whether it exists, until when, and whether it is trusted; exit 1 if not'],
+      ['--clean', 'take it out of every trust store and delete it'],
+      ['--export <folder>', 'copy localhost.crt and localhost.key there, for another tool'],
+    ],
+    examples: ['fudic cert --trust', 'fudic cert --check', 'fudic cert --export ./certs'],
   },
   build: {
     usage: 'fudic build',

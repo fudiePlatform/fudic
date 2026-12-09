@@ -43,6 +43,7 @@ Run
   build                           build every app, or the one you are in, into its dist/
   test                            run the unit tests
   spec                            run the .fudspec criteria in a browser
+  cert                            the certificate for localhost that dev and preview --https use
 
 Maintain
   fmt [path…]                     format .fud, .fudspec and .fudapi files

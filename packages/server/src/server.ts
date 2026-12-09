@@ -20,6 +20,7 @@
  * `null` for anything else: a static file, the host's.
  */
 
+import { FUD1604 } from '@fudic/diagnostics';
 import { CSRF_PATH, DATA_PREFIX, ERROR_PREFIX, FN_PREFIX, RULE_PREFIX } from '@fudic/conventions';
 import { applyNonce, assetDecisionsFor, newNonce, pageHeadersFor, wantsNonce } from '@fudic/transport';
 import {
@@ -32,7 +33,7 @@ import {
   type PageProblem,
 } from './errors.js';
 import { errorLocaleOf, localeOfPath, localeRedirect, withoutLocalePrefix } from './locale.js';
-import { publicRequest } from './proxy.js';
+import { hasProxyHeaders, publicRequest } from './proxy.js';
 import { matchesPattern, pageData, renderPage, type OpenedPage } from './render.js';
 import { pendingResponse, type ServerSettings } from './response.js';
 import type { AppRoute, FetchHooks, FudicServer, Handler, ServerApp, ServerOptions } from './types.js';
@@ -129,6 +130,18 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     onError: given.onError ?? ((error) => console.error(error)),
   };
   const dev = options.dev === true;
+  const onWarning = given.onWarning ?? ((d) => console.warn(`${d.code}: ${d.message}`));
+  // `FUD1604` (SDD-90 §3.8): proxy headers the server is told not to read, said once and only
+  // said — any client can send them, so they change nothing.
+  let warnedProxy = false;
+  const asReceived = (incoming: Request): Request => {
+    if (options.trustProxy === true) return publicRequest(incoming);
+    if (!warnedProxy && hasProxyHeaders(incoming.headers)) {
+      warnedProxy = true;
+      onWarning(FUD1604());
+    }
+    return incoming;
+  };
   const secret = options.secret ?? (dev ? randomSecret() : undefined);
   const settings: ServerSettings = {
     secureCookies: options.secureCookies ?? true,
@@ -310,7 +323,7 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
   };
 
   const fetch = async (incoming: Request, hooks?: FetchHooks): Promise<Response | null> => {
-    const request = options.trustProxy === true ? publicRequest(incoming) : incoming;
+    const request = asReceived(incoming);
     const url = new URL(request.url);
     if (isFunctionPath(url.pathname)) return functions === undefined ? noFunction() : functions(request);
     if (request.method !== 'GET' && request.method !== 'HEAD') return null;
@@ -351,7 +364,7 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
   };
 
   const notFound = async (incoming: Request, hooks?: FetchHooks): Promise<Response | null> => {
-    const request = options.trustProxy === true ? publicRequest(incoming) : incoming;
+    const request = asReceived(incoming);
     if (request.method !== 'GET' && request.method !== 'HEAD') return null;
     // The app's answer and not the host's default page (finding 80): the error page for a
     // navigation, and for a client that takes anything (`curl`, or no `Accept`) asking for a path
@@ -381,5 +394,5 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     return Object.keys(decided).length === 0 ? null : decided;
   };
 
-  return { fetch, notFound, staticHeaders };
+  return { fetch, notFound, staticHeaders, trustProxy: options.trustProxy === true };
 }

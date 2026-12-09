@@ -514,6 +514,7 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué debería hacer.** Que `fudic preview` (y `fudic dev`) acepten HTTPS y sirvan HTTP/2 en su
   puerto, con `--https` o leyendo `preview.https` de Vite; o, como mínimo, que detecte un backend en
   HTTPS y lo diga en vez de quedarse esperando.
+- **Resuelto el 2026-12-09 (SDD-90).** `fudic dev --https` y `fudic preview --https` sirven en HTTPS y HTTP/2 con el certificado de `fudic cert`, que se crea una vez por usuario y se hace de confianza con `fudic cert --trust`. Las apps de detrás siguen en HTTP, saben que el navegador va por HTTPS y por HTTP/2, y mandan HSTS y el `103`, que el proxy pasa al navegador. Comprobado en `web/apps` con Chrome, Firefox y Edge en Windows, y en Docker con Chromium, Firefox y `curl` en Linux.
 
 ## 28. `fudic dev` y `fudic preview` no pasan al servidor que el navegador canceló una llamada
 

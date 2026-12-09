@@ -1,0 +1,11 @@
+@code {
+  function save() {
+    console.log("saved");
+  }
+}
+
+<app-save>
+  <template shadowrootmode="open">
+    <button type="button" @click=@save>Save</button>
+  </template>
+</app-save>
