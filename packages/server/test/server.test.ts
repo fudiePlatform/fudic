@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it, vi } from 'vitest';
-import { NONCE_TOKEN, orderAssetRules, type ManifestHeaders } from '@fudic/transport';
+import { NONCE_TOKEN, hashSource, orderAssetRules, type ManifestHeaders } from '@fudic/transport';
 import { createServer, matchRoute, type EarlyHints, type FunctionsOptions, type RenderModule } from '../src/index.js';
 import { errorModule, failing, httpError, navigate, pageModule, redirect, streamOf, testApp } from './helpers.js';
 
@@ -240,19 +240,92 @@ describe('_error.fud at its own URL (step 7)', () => {
 });
 
 describe('a route (step 8)', () => {
-  it('its prerendered HTML, with a fresh nonce in the page and in the CSP, and its Link', async () => {
+  it('its prerendered HTML the same on every visit: its scripts by hash, an ETag, and its Link (finding 107)', async () => {
     const app = testApp({
       csp: CSP,
-      routes: [{ pattern: '/about', prerendered: `<script nonce="${NONCE_TOKEN}"></script>`, hints: ['</a.css>; rel=preload; as=style'] }],
+      routes: [{ pattern: '/about', prerendered: `<script nonce="${NONCE_TOKEN}">a()</script>`, hints: ['</a.css>; rel=preload; as=style'] }],
     });
     const server = createServer(app);
     const first = await server.fetch(navigate('/about'));
     const second = await server.fetch(navigate('/about'));
-    const nonce = nonceOf(first!.headers.get('content-security-policy'));
-    expect(await first!.text()).toBe(`<script nonce="${nonce}"></script>`);
-    expect(nonce).not.toBe(nonceOf(second!.headers.get('content-security-policy')));
+    expect(await first!.text()).toBe('<script>a()</script>');
+    expect(await second!.text()).toBe('<script>a()</script>');
+    expect(first!.headers.get('content-security-policy')).toBe(`script-src ${await hashSource('a()')}`);
+    expect(first!.headers.get('etag')).toMatch(/^"[^"]+"$/u);
+    expect(second!.headers.get('etag')).toBe(first!.headers.get('etag'));
     expect(first!.headers.get('link')).toBe('</a.css>; rel=preload; as=style');
     expect(first!.headers.get('content-type')).toBe('text/html; charset=utf-8');
+  });
+
+  it('a browser that has the page gets a 304: no body, the same headers, no 103', async () => {
+    const routes = [{ pattern: '/about', prerendered: `<style nonce="${NONCE_TOKEN}">p{}</style>`, hints: ['</a.css>'] }];
+    const server = createServer(testApp({ csp: "style-src 'nonce-{nonce}'", routes }));
+    const full = await server.fetch(navigate('/about'));
+    const etag = full!.headers.get('etag')!;
+    for (const tag of [etag, `W/${etag}`, `"other", ${etag}`, '*']) {
+      const hints = vi.fn();
+      const request = new Request('http://localhost/about', { headers: { accept: 'text/html', 'if-none-match': tag } });
+      const answer = await server.fetch(request, { earlyHints: hints });
+      expect(answer!.status).toBe(304);
+      expect(answer!.body).toBeNull();
+      expect(answer!.headers.get('etag')).toBe(etag);
+      expect(answer!.headers.get('content-security-policy')).toBe(full!.headers.get('content-security-policy'));
+      expect(answer!.headers.get('link')).toBe('</a.css>');
+      expect(hints).not.toHaveBeenCalled();
+    }
+    const stale = await server.fetch(new Request('http://localhost/about', { headers: { accept: 'text/html', 'if-none-match': '"old"' } }));
+    expect(stale!.status).toBe(200);
+  });
+
+  it('a page that changed on disk gets its hashes and its ETag again', async () => {
+    const pages: Record<string, string> = { '/blog/a': `<script nonce="${NONCE_TOKEN}">one()</script>` };
+    const server = createServer(testApp({ csp: CSP, routes: [{ pattern: '/blog/:slug' }], pages }));
+    const before = await server.fetch(navigate('/blog/a'));
+    pages['/blog/a'] = `<script nonce="${NONCE_TOKEN}">two()</script>`;
+    const after = await server.fetch(navigate('/blog/a'));
+    expect(await after!.text()).toBe('<script>two()</script>');
+    expect(after!.headers.get('content-security-policy')).toBe(`script-src ${await hashSource('two()')}`);
+    expect(after!.headers.get('etag')).not.toBe(before!.headers.get('etag'));
+  });
+
+  it('a page a hash cannot prove goes with a fresh nonce, as before, and without an ETag', async () => {
+    const classic = `<script nonce="${NONCE_TOKEN}" src="/legacy.js"></script>`;
+    const loader = `<script type="module" nonce="${NONCE_TOKEN}" src="/main.js"></script>`;
+    const routes = [
+      { pattern: '/classic', prerendered: classic, hints: ['</a.css>'] },
+      { pattern: '/loader', prerendered: loader },
+    ];
+    // A classic external script, whatever the policy; a loader, under a policy without 'strict-dynamic'.
+    const server = createServer(testApp({ csp: CSP, routes }));
+    for (const path of ['/classic', '/loader']) {
+      const hints = vi.fn();
+      const first = await server.fetch(navigate(path), { earlyHints: hints });
+      const second = await server.fetch(navigate(path));
+      const nonce = nonceOf(first!.headers.get('content-security-policy'));
+      expect(await first!.text()).toContain(`nonce="${nonce}"`);
+      expect(nonce).not.toBe(nonceOf(second!.headers.get('content-security-policy')));
+      expect(first!.headers.has('etag')).toBe(false);
+      if (path === '/classic') expect(hints.mock.calls[0]![0]['content-security-policy']).toBe(first!.headers.get('content-security-policy'));
+    }
+    // With 'strict-dynamic', the loader goes without a nonce.
+    const strict = createServer(testApp({ csp: "script-src 'nonce-{nonce}' 'strict-dynamic'", routes }));
+    const loaded = await strict.fetch(navigate('/loader'));
+    expect(loaded!.headers.has('etag')).toBe(true);
+    expect(await loaded!.text()).not.toContain('nonce');
+  });
+
+  it('without {nonce} in the headers, a page a hash cannot prove goes as it is', async () => {
+    const classic = `<script nonce="${NONCE_TOKEN}" src="/legacy.js"></script>`;
+    const response = await createServer(testApp({ routes: [{ pattern: '/', prerendered: classic }] })).fetch(navigate('/'));
+    expect(await response!.text()).toBe(classic);
+    expect(response!.headers.has('etag')).toBe(false);
+  });
+
+  it('the 103 of a prerendered page carries its hashes', async () => {
+    const hints = vi.fn<(h: EarlyHints) => void>();
+    const routes = [{ pattern: '/', prerendered: `<script nonce="${NONCE_TOKEN}">a()</script>`, hints: ['</a.css>'] }];
+    const response = await createServer(testApp({ csp: CSP, routes })).fetch(navigate('/'), { earlyHints: hints });
+    expect(hints.mock.calls[0]![0]['content-security-policy']).toBe(response!.headers.get('content-security-policy'));
   });
 
   it('in the workbench’s own build, a criterion’s request is painted on demand, never prerendered (SDD-82 §4.2, §4.7)', async () => {

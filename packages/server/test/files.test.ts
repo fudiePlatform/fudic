@@ -68,3 +68,40 @@ describe('staticFiles', () => {
     expect((await ask('/../outside.txt')).body).toBe('next');
   });
 });
+
+/** A GET with `headers`: its status, its validators and its body. */
+function revalidate(path: string, headers: Record<string, string> = {}): Promise<{ status: number; etag: string | undefined; modified: string | undefined; body: string }> {
+  return new Promise((resolve, reject) => {
+    const req = request(`${origin}${path}`, { headers }, (res) => {
+      let body = '';
+      res.setEncoding('utf8');
+      res.on('data', (chunk: string) => (body += chunk));
+      res.on('end', () => resolve({ status: res.statusCode ?? 0, etag: res.headers.etag, modified: res.headers['last-modified'], body }));
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+describe('staticFiles: validators (finding 107)', () => {
+  it('a file goes out with a weak ETag and its Last-Modified', async () => {
+    const first = await revalidate('/app.js');
+    expect(first.etag).toMatch(/^W\/"[0-9a-f]+-[0-9a-f]+"$/u);
+    expect(first.etag).toBe((await revalidate('/app.js')).etag);
+    expect(new Date(first.modified!).getTime()).not.toBeNaN();
+  });
+
+  it('a 304 with no body when the client has it: by its ETag, weak or not, or by its date', async () => {
+    const { etag, modified } = await revalidate('/app.js');
+    for (const headers of [{ 'if-none-match': etag! }, { 'if-none-match': etag!.slice(2) }, { 'if-modified-since': modified! }]) {
+      expect(await revalidate('/app.js', headers)).toMatchObject({ status: 304, body: '' });
+    }
+  });
+
+  it('the bytes when it has another: an ETag that does not match wins over a date that would', async () => {
+    const { modified } = await revalidate('/app.js');
+    expect((await revalidate('/app.js', { 'if-none-match': '"old"', 'if-modified-since': modified! })).status).toBe(200);
+    expect((await revalidate('/app.js', { 'if-modified-since': 'Thu, 01 Jan 1970 00:00:00 GMT' })).status).toBe(200);
+    expect((await revalidate('/app.js', { 'if-modified-since': 'not a date' })).status).toBe(200);
+  });
+});
