@@ -19,8 +19,8 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 |---|---|---|---|---|
 | 1 | first-app, first-component, editor | Hecha | ece6b5b4 | 132, CLI-45, CLI-46 (arreglados) |
 | 2 | expressions, if-and-foreach, props, slots | Hecha | 0e5a6671 | 136, 137 (arreglados) |
-| 3 | snippets, attributes-and-classes, spread-and-rest, ref | Hecha | ver git log | 138, 62 vuelto a salir, `style:` sin documentar |
-| 18 | security-headers, observatory, csp, trusted-types | En marcha: respaldan el A+ con 150 de HTTP Observatory (nº 128 y SDD-91) | | |
+| 3 | snippets, attributes-and-classes, spread-and-rest, ref | Hecha | c8534f4e | 138, 62 vuelto a salir, `style:` sin documentar (arreglados en 7df59cf3) |
+| 18 | security-headers, observatory, csp, trusted-types | Hecha: A+ con 150 medido (scan 139817120) | ver git log | **139 y 98 vuelto a salir: sin arreglar, primera tarea de la sesión que continúa** |
 | 4 | raw, await, safe-urls | Pendiente | | |
 | 5 | events, delegation, event-bus, route-events | Pendiente | | |
 | 6 | signals, signal-store, signal-props, route-signals | Pendiente | | |
@@ -48,6 +48,18 @@ formateadores), también arreglados.
 Eres la sesión coordinadora. No rehaces tutoriales tú: lanzas un agente por tanda, revisas lo que
 trae, arreglas sus hallazgos y cierras la tanda. Pedro quiere terminar; no le preguntes lo que
 esta hoja ya decide.
+
+**Lo primero: dos hallazgos que dejó la tanda 18 sin arreglar**
+
+- **139:** el editor marca `fudic` en `trusted-types fudic` con `FUD1556` («sobra») y ofrece
+  «Remove fudic», pero el cargador de SDD-91 crea esa política para asignar `s.src`, y
+  `.fudic/csp-needs.json` no la declara. Aceptar la bombilla rompería la carga de scripts.
+- **98 vuelto a salir:** «Remove 'unsafe-eval'» sale la última de la bombilla y sin `isPreferred`, y
+  con `FUD1545` «Add 'nonce-{nonce}'» va detrás de «Explain FUD1545».
+
+Están descritos en `docs/web/hallazgos-fudic.md`. Arréglalos con la skill `arreglar-hallazgos`
+antes de lanzar la tanda 4, y vuelve a pasar `node scripts/verify-tutorials.mjs --only
+security-headers,csp,trusted-types` si el arreglo cambia lo que esas páginas enseñan.
 
 **Antes de la primera tanda**
 

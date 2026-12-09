@@ -52,12 +52,12 @@
 <h2 id="create">1. Un aviso con innerHTML</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g component notice --in src/routes/index.fud</code></pre>
 </ui-code>
 
-<p>El componente tiene un botón que escribe un mensaje en un párrafo, con <code>innerHTML</code>:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El componente tiene un botón que escribe un mensaje en un párrafo, con <code>innerHTML</code>:</p>
 
 <ui-code .path="src/components/myapp-notice/myapp-notice.fud">
 <pre><code>@@code &#123;
@@ -100,13 +100,17 @@ npx fudic g component notice --in src/routes/index.fud</code></pre>
 <p>La CSP no sale en <code>fudic dev</code>, así que se prueba con el build:</p>
 
 <ui-code>
-<pre><code>pnpm build
+<pre><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
 <p>El build repite el aviso:</p>
 
 <pre class="output"><code>src/components/myapp-notice/myapp-notice.fud:6:14 - warning FUD1555: the page requires Trusted Types: innerHTML with a string is blocked in the browser
+
+  6      if (box) box.innerHTML = message;
+                  ───────────────────────
+
   https://fudic.dev/docs/reference/diagnostics/FUD1555</code></pre>
 
 <p>Abre <code>http://localhost:4173/</code> con la consola de las herramientas de desarrollo abierta y pulsa Save. El párrafo se queda vacío, y la consola dice por qué:</p>
@@ -118,13 +122,13 @@ Failed to set the 'innerHTML' property on 'Element': This document requires 'Tru
 
 <h2 id="text">3. Si es texto</h2>
 
-<p>Casi siempre, lo que se quiere escribir es texto. Para eso está <code>textContent</code>, que no interpreta nada:</p>
+<p>Casi siempre, lo que se quiere escribir es texto. Para eso está <code>textContent</code>, que no interpreta nada. La bombilla del aviso lo cambia por ti con «Use textContent», o escríbelo a mano:</p>
 
 <ui-code .path="src/components/myapp-notice/myapp-notice.fud">
 <pre><code>    if (box) box.textContent = message;</code></pre>
 </ui-code>
 
-<p>El aviso desaparece del editor. Para la preview, construye y sirve otra vez, y pulsa Save. El párrafo dice <code>Saved &lt;b&gt;3&lt;/b&gt; changes</code>, con las etiquetas a la vista: es texto, no HTML.</p>
+<p>El aviso desaparece del editor y del build. Para la preview, construye y sirve otra vez, y pulsa Save. El párrafo dice <code>Saved &lt;b&gt;3&lt;/b&gt; changes</code>, con las etiquetas a la vista: es texto, no HTML.</p>
 
 <h2 id="html">4. Si es HTML</h2>
 

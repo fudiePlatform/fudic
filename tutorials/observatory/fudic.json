@@ -5,7 +5,5 @@
   "server": "src/server",
   "browser": "src/browser",
   "baseline": "widely",
-  "serve": {
-    "trustProxy": true
-  }
+  "serve": { "trustProxy": true }
 }

@@ -1885,6 +1885,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   nombra lo que dejaría de cargar «como el runtime»; el mensaje no nombra el runtime.
 - **Resuelto en language-server el 2026-12-01.** Sobre un valor, la bombilla de `FUD1547` empieza por «Remove 'unsafe-eval'» (o el valor que sea); sobre una directiva que falta no hay nada que quitar. Queda el «de paso» (un `FUD1545` en el build y dos en el editor, y el mensaje que no nombra el runtime).
 - **Resuelto el 2026-12-01.** El «de paso» estaba en el build: calculaba un `FUD1545` por pieza, pero el reporter los daba por repetidos al caer todos sobre la misma directiva. Ahora los dice todos, como el editor, y uno de ellos nombra el runtime («script-src blocks the runtime and its preloads»).
+- **Vuelto a comprobar (tutorial `csp`, 2026-12-09).** La acción está, pero no la primera. Con
+  `'unsafe-eval'` en `script-src`, el language server responde, en este orden, «Explain FUD1547»,
+  «Turn FUD1547 off in the project», «Silence FUD1547 in this file», «Silence FUD1547 on this line»
+  y «Remove 'unsafe-eval'», sin `isPreferred`. En un `.fud`, «Use textContent» de `FUD1555` sale
+  con `isPreferred: true`. Igual con `FUD1545`: «Explain FUD1545» va antes de «Add 'nonce-{nonce}'».
 
 ## 99. `FUD1555` no ofrece explicarse ni arreglarse
 
@@ -2673,3 +2678,24 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `renderSnippet` cambia la página auxiliar de su caché por la llamada que recibió:
   `renderSnippet("ficha()") - error FUD0828: @render ficha is missing "titulo"…`, y el stack
   señala la línea del test.
+
+## 139. El editor propone quitar `fudic` de `trusted-types` aunque el cargador de scripts lo usa
+
+- **Qué pasó.** Rehaciendo los tutoriales `security-headers` y `csp` (2026-12-09). En una app
+  recién creada con `fudic new`, con `fudic dev` en marcha, el editor marca `fudic` en la línea
+  `trusted-types fudic` de `page.headers` con `FUD1556` («fudic in trusted-types is no longer
+  needed by anything fudic emits»), y su bombilla ofrece «Remove fudic». Tras `fudic build` la
+  marca se va. En `csp`, con la portada cambiada por un `<h1>` y un `<script type="module"
+  src="/hello.js">`, la marca sale también después del build.
+- **Por qué.** `.fudic/csp-needs.json` solo trae `{"loads":"policy","policy":"fudic"}` cuando hay
+  algo que pinta HTML: lo escribe el build de una página con componentes. `fudic dev` no lo
+  escribe, y una página sin componentes tampoco lo pide. Pero desde SDD-91 cada `<script src>` de
+  una página prerenderizada (el runtime y los scripts de la app) se carga con un script corto que
+  crea la política `fudic` y asigna `s.src` con su `createScriptURL`
+  (`trustedTypes.createPolicy("fudic", …)` en el HTML servido). Con
+  `require-trusted-types-for 'script'` y sin `fudic` en `trusted-types`, `createPolicy` falla (el
+  cargador lo silencia), `s.src` recibe un texto y el navegador lo bloquea. No se ha comprobado en
+  un navegador: sale de leer el HTML servido y la norma de Trusted Types.
+- **Cómo se resolvió en el tutorial.** No hace falta: ningún tutorial acepta esa bombilla.
+- **Qué debería hacer.** Que todo `<script src>` que pase por el cargador declare también la
+  política `fudic`, en el build y en `fudic dev`, para que el editor no la dé por sobrante.

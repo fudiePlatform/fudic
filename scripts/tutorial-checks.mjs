@@ -153,6 +153,54 @@ export const CHECKS = {
       absent: ['<dialog ref', '@click'],
     },
   ],
+  'security-headers': [
+    {
+      path: '/',
+      headers: {
+        'referrer-policy': 'strict-origin-when-cross-origin',
+        'cross-origin-opener-policy': 'same-origin',
+        'cross-origin-embedder-policy': 'credentialless',
+        'cross-origin-resource-policy': 'same-origin',
+      },
+      findings: ['128'],
+    },
+    { path: '/', headers: { 'x-content-type-options': 'nosniff' }, findings: ['95'] },
+    { path: '/', headers: { 'permissions-policy': 'camera=(), geolocation=()' }, findings: ['96'] },
+  ],
+  observatory: [
+    {
+      path: '/',
+      request: { 'x-forwarded-proto': 'https' },
+      headers: { 'strict-transport-security': 'max-age=63072000; includeSubDomains; preload' },
+      findings: ['95'],
+    },
+  ],
+  csp: [
+    {
+      path: '/',
+      headers: {
+        'content-security-policy': "default-src 'none'; script-src 'sha256-",
+      },
+      findings: ['128'],
+    },
+    { path: '/', headers: { 'content-security-policy': "style-src-attr 'unsafe-inline'" }, findings: ['128'] },
+    { path: '/', headers: { 'content-security-policy': "form-action 'self'" }, findings: ['128'] },
+    {
+      path: '/',
+      contains: ['<h1>Home</h1><script>(function(){', 'u="/hello.js"'],
+      absent: ['nonce=', '<script type="module" src="/hello.js">'],
+      findings: ['97', '107'],
+    },
+    { path: '/', request: { 'if-none-match': '@etag' }, status: 304, findings: ['107'] },
+  ],
+  'trusted-types': [
+    {
+      path: '/',
+      contains: ['<myapp-notice data-fud-id="0" data-fud-adopt="base button p">'],
+      absent: ['Saved <b>3</b> changes'],
+      headers: { 'content-security-policy': "require-trusted-types-for 'script'; trusted-types fudic" },
+    },
+  ],
 };
 
 /**
