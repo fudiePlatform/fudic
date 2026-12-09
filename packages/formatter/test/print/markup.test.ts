@@ -156,6 +156,12 @@ describe('content', () => {
     expect(await print(source)).toBe(source + '\n');
   });
 
+  it('keeps @@ in an attribute, in the head and in the body, with an expression beside it', async () => {
+    const source =
+      '<html>\n  <head>\n    <link rel="icon" href="@@acme/brand/favicon.svg">\n  </head>\n  <body>\n    <a href="mailto:me@@x.dev?s=@subject">a</a>\n  </body>\n</html>\n';
+    expect(await print(source)).toBe(source);
+  });
+
   it('ends the file with exactly one newline, whatever it came in with', async () => {
     expect(await print('<p>a</p>')).toBe('<p>a</p>\n');
     expect(await print('<p>a</p>\n\n\n')).toBe('<p>a</p>\n');

@@ -2545,3 +2545,40 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que un aviso salga como un error: al guardar, desde el typecheck de
   `fudic dev`, con la forma `fichero:línea:col - warning FUDnnnn`, su código y su enlace, sin las
   líneas de Vite.
+- **Resuelto el 2026-12-09.** En `fudic dev`, un aviso del compilador se escribe con el logger,
+  como los del typecheck: `fichero:línea:col - warning FUDnnnn: …` y su enlace, sin `warning:`,
+  `Plugin` ni `File`. El build sigue igual (`[plugin fudic] …`). Cuándo sale no cambia, y no
+  hace falta: al guardar, `fudic dev` recarga el navegador, la página se pide otra vez y el aviso
+  sale en ese momento; solo sin un navegador abierto espera a la siguiente petición.
+
+## 133. `fudic fmt` cambia `@@` por `@` en un atributo
+
+- **Qué pasó.** Arreglando el CLI-45 (2026-12-09): `fudic fmt` sobre el layout de una app de
+  workspace cambia `<link rel="icon" href="@@acme/brand/favicon.svg">` por `href="@acme/…"`, y lo
+  mismo en cualquier atributo con `@@` (`mailto:me@@x.dev`). `@@` es como se escribe una `@`
+  literal, así que el formateador cambiaba lo que el autor escribió.
+- **Qué debería hacer.** Dejar el texto de un atributo como está escrito.
+- **Resuelto el 2026-12-09.** El formateador copia el texto de un atributo del fuente, no de su
+  valor ya leído (`packages/formatter/src/print/tag.ts`), con un test en el `<head>` y en el
+  cuerpo junto a una expresión.
+
+## 134. El formateador de `.fudapi` alinea `pipe truncate` como si fuera un campo
+
+- **Qué pasó.** Mismo arreglo: `fudic g pipe truncate` escribe `pipe truncate`, y `fudic fmt` lo
+  deja `pipe  truncate`, con dos espacios. El formateador tiene su propia lista de palabras que no
+  empiezan un campo `<nombre>  <tipo>`, y le faltaba `pipe`.
+- **Qué debería hacer.** Que una declaración nunca se alinee como un campo.
+- **Resuelto el 2026-12-09.** En el nivel 0, una línea que empieza por una de las declaraciones
+  del parser (`DECLARATION_KEYWORDS`, la misma lista) no es un campo. Un campo llamado `pipe`
+  dentro de un `type` se sigue alineando.
+
+## 135. El formateador de `.fudspec` pega el criterio comentado a la cabecera
+
+- **Qué pasó.** Mismo arreglo: un `.fudspec` recién generado es la cabecera, una línea en blanco y
+  un criterio comentado. `fudic fmt` quitaba esa línea en blanco, y en cambio la deja delante de un
+  criterio de verdad.
+- **Qué debería hacer.** Respetar la línea en blanco que el autor deja antes de un bloque de
+  comentarios en el nivel 0.
+- **Resuelto el 2026-12-09.** Un bloque de comentarios del nivel 0 con una línea en blanco encima
+  empieza un grupo, como un criterio. Pegado a la cabecera sigue pegado, y dentro de un criterio la
+  línea en blanco se sigue quitando.

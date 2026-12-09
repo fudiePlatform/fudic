@@ -149,7 +149,7 @@ describe('fudic new → vite build (§6.1)', () => {
   it('publishes the favicon and the font with a hash; the preload and the url() name the same file (SDD-89 criterion 3)', () => {
     const text = String(output.find((file) => file.fileName === 'index.html')!.source);
     expect(text).toMatch(/<link rel="icon" href="\/assets\/favicon-[\w-]+\.svg">/u);
-    const font = /<link rel="preload" href="(\/assets\/inter-tight-wght-400-600-[\w-]+\.woff2)" as="font" type="font\/woff2" crossorigin>/u.exec(text)?.[1];
+    const font = /<link\s+rel="preload"\s+href="(\/assets\/inter-tight-wght-400-600-[\w-]+\.woff2)"\s+as="font"\s+type="font\/woff2"\s+crossorigin>/u.exec(text)?.[1];
     expect(font, text).toBeDefined();
     expect(text).toContain(`url(${font})`);
     expect(output.some((file) => font!.endsWith(file.fileName))).toBe(true);
@@ -212,11 +212,12 @@ describe('fudic new, without its font (SDD-89 criterion 4)', () => {
     rmSync(join(root, 'src', 'brand', 'fonts.css'));
     const layoutFile = join(root, 'src', 'layouts', '_layout.fud');
     const layout = readFileSync(layoutFile, 'utf8');
-    const without = layout
-      .split('\n')
-      .filter((line) => !line.includes('fonts/inter-tight') && !line.includes('fonts.css'))
-      .join('\n');
-    expect(layout.split('\n').length - without.split('\n').length).toBe(2);
+    // Its two links, as the brand's README says: the preload and the stylesheet.
+    const preload = /\n *<link\s+rel="preload"[^>]*fonts\/inter-tight[^>]*>/u;
+    const stylesheet = /\n *<link rel="stylesheet" href="[^"]*fonts\.css">/u;
+    expect(layout).toMatch(preload);
+    expect(layout).toMatch(stylesheet);
+    const without = layout.replace(preload, '').replace(stylesheet, '');
     writeFileSync(layoutFile, without);
 
     const warnings: string[] = [];

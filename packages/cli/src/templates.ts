@@ -87,7 +87,7 @@ export const TEMPLATES: readonly TemplateSpec[] = [
     sample: {
       lang: 'en',
       brand: '    <link rel="icon" href="../brand/favicon.svg">\n    <link rel="stylesheet" href="fudic:css?inline">\n',
-      renderHead: '    @RenderHead()',
+      renderHead: '    @RenderHead()\n',
       sections: renderSectionBlocks(['nav']),
     },
   },

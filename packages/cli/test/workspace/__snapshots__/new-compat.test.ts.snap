@@ -372,7 +372,8 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
      system font, which unicode-range tells the browser before it downloads.
    - No italic face: the few italic glyphs are synthesized.
    The layout preloads this file, so it is fetched with the HTML instead of after the CSS.
-   To drop it: delete this file, fonts/, and their two lines in the layout. */
+   To drop it: delete this file, fonts/, and their two links in the layout: the preload and the
+   stylesheet. */
 @font-face {
   font-family: "Inter Tight";
   font-style: normal;
@@ -636,7 +637,12 @@ declare module '*.fud' {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @* The brand: its favicon, its font fetched with the HTML instead of after the CSS, and its tokens. *@
     <link rel="icon" href="../brand/favicon.svg">
-    <link rel="preload" href="../brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link
+      rel="preload"
+      href="../brand/fonts/inter-tight-wght-400-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin>
     <link rel="stylesheet" href="../brand/fonts.css">
     <link rel="stylesheet" href="../brand/tokens.css">
     @* The page's one stylesheet, in the page: the style guide and every sheet above, pruned. *@
@@ -646,7 +652,6 @@ declare module '*.fud' {
     @RenderHead()
   </head>
   <body>
-
     <main>@RenderBody()</main>
   </body>
 </html>
@@ -666,7 +671,9 @@ test('renders the page inside it', async () => {
 
 <head>
   <title>demo: made with Fudic</title>
-  <meta name="description" content="demo, a Fudic app: pages and components written as .fud files, served as HTML with Declarative Shadow DOM.">
+  <meta
+    name="description"
+    content="demo, a Fudic app: pages and components written as .fud files, served as HTML with Declarative Shadow DOM.">
   <style>
     .welcome {
       display: grid;
@@ -872,9 +879,15 @@ test('renders the page inside it', async () => {
       font-size: inherit;
     }
 
-    .welcome .k { color: var(--guide-code-accent); }
-    .welcome .s { color: var(--guide-code-string); }
-    .welcome .a { color: var(--guide-code-muted); }
+    .welcome .k {
+      color: var(--guide-code-accent);
+    }
+    .welcome .s {
+      color: var(--guide-code-string);
+    }
+    .welcome .a {
+      color: var(--guide-code-muted);
+    }
 
     .welcome .live {
       display: grid;
@@ -1224,16 +1237,21 @@ test('renders the page inside it', async () => {
 
   <p class="eyebrow">demo is running on Fudic</p>
   <h1>Your app is ready. <em>It's just the web.</em></h1>
-  <p class="lede">This page is <code>src/routes/index.fud</code>. Change it and save: the browser shows the change. Every page reaches the browser as finished HTML, and JavaScript arrives only where something needs it.</p>
+  <p class="lede">This page is <code>src/routes/index.fud</code>. Change it and save:
+    the browser shows the change. Every page reaches the browser as finished HTML, and JavaScript
+    arrives only where something needs it.</p>
   <div class="actions">
-    <a class="btn" href="https://fudic.dev/docs/getting-started">Read the docs <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn" href="https://fudic.dev/docs/getting-started">Read the docs
+      <span class="arrow" aria-hidden="true">→</span></a>
     <a class="btn ghost" href="https://fudic.dev/tutorials/">Follow a tutorial</a>
   </div>
 
   <div class="demo" role="group" aria-label="A Fudic component and what the browser gets">
     <div class="pane">
-      <div class="pane-head"><span class="file">src/components/demo-counter/demo-counter.fud</span><span class="who">What you write</span></div>
-<pre><code><span class="k">@@code</span> {
+      <div class="pane-head">
+        <span class="file">src/components/demo-counter/demo-counter.fud</span><span class="who">What you write</span>
+      </div>
+      <pre><code><span class="k">@@code</span> {
   <span class="k">import</span> { signal } <span class="k">from</span> <span class="s">"@@fudic/core"</span>;
 
   <span class="k">const</span> n = signal(<span class="s">0</span>);
@@ -1248,8 +1266,10 @@ test('renders the page inside it', async () => {
 &lt;/demo-counter&gt;</code></pre>
     </div>
     <div class="pane">
-      <div class="pane-head"><span class="file">GET /</span><span class="who painted">Painted with no JavaScript</span></div>
-<pre><code>&lt;demo-counter&gt;
+      <div class="pane-head">
+        <span class="file">GET /</span><span class="who painted">Painted with no JavaScript</span>
+      </div>
+      <pre><code>&lt;demo-counter&gt;
   &lt;template <span class="a">shadowrootmode</span>=<span class="s">"open"</span>
     <span class="a">shadowrootadoptedstylesheets</span>=<span class="s">"base demo-counter"</span>&gt;
     &lt;output&gt;0&lt;/output&gt;
@@ -1261,7 +1281,8 @@ test('renders the page inside it', async () => {
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost</span></div>
           <demo-counter></demo-counter>
         </div>
-        <p><strong>Try it.</strong> Only this component wakes up, and the click isn't lost while its code arrives.</p>
+        <p><strong>Try it.</strong> Only this component wakes up, and the click isn't lost while its
+          code arrives.</p>
       </div>
     </div>
   </div>
@@ -1269,7 +1290,10 @@ test('renders the page inside it', async () => {
   <section aria-labelledby="lighthouse">
     <div class="head">
       <h2 id="lighthouse">It starts at 100, and that's yours to keep.</h2>
-      <p>Run Lighthouse on mobile, on the build: <code>fudic build</code>, then <code>fudic preview</code>. Fudic sends the CSS each page paints, a strict CSP and the right cache headers from the first build. <code>fudic dev</code> serves the code unbundled, and scores lower.</p>
+      <p>Run Lighthouse on mobile, on the build: <code>fudic build</code>, then
+        <code>fudic preview</code>. Fudic sends the CSS each page paints, a strict CSP and the right
+        cache headers from the first build. <code>fudic dev</code> serves the code unbundled, and
+        scores lower.</p>
     </div>
     <ul class="scores">
       <li><span class="ring">100</span>Performance</li>
@@ -1316,29 +1340,42 @@ test('renders the page inside it', async () => {
     </div>
     <div class="project">
       <ul class="files">
-        <li><code>src/routes/index.fud</code>This page, at /</li>
-        <li><code>src/routes/index.test.ts</code>Its unit test</li>
-        <li><code>src/components/demo-counter/</code>The counter above. Every component gets a folder of its own</li>
-        <li><code>src/layouts/_layout.fud</code>The &lt;html&gt; around every page</li>
-        <li><code>src/brand/</code>The favicon and the font</li>
-        <li><code>fudic.json</code>The app's id</li>
-        <li><code>page.headers</code>The CSP and the headers of every page</li>
-        <li><code>assets.headers</code>The cache of the static files</li>
-        <li><code>sw.json, sw.headers</code>What the Service Worker caches, and its headers</li>
-        <li><code>AGENTS.md, .mcp.json</code>For your coding agent</li>
+        <li><code>src/routes/index.fud</code>
+          This page, at /</li>
+        <li><code>src/routes/index.test.ts</code>
+          Its unit test</li>
+        <li><code>src/components/demo-counter/</code>
+          The counter above. Every component gets a folder of its own</li>
+        <li><code>src/layouts/_layout.fud</code>
+          The &lt;html&gt; around every page</li>
+        <li><code>src/brand/</code>
+          The favicon and the font</li>
+        <li><code>fudic.json</code>
+          The app's id</li>
+        <li><code>page.headers</code>
+          The CSP and the headers of every page</li>
+        <li><code>assets.headers</code>
+          The cache of the static files</li>
+        <li><code>sw.json, sw.headers</code>
+          What the Service Worker caches, and its headers</li>
+        <li><code>AGENTS.md, .mcp.json</code>
+          For your coding agent</li>
       </ul>
       <div class="agent">
         <h3>Your agent already knows Fudic</h3>
-        <p>Your agent doesn't need to have seen Fudic before: most of it is the web it already knows. The MCP server in <code>.mcp.json</code> teaches it the rest, and checks its work.</p>
+        <p>Your agent doesn't need to have seen Fudic before: most of it is the web it already
+          knows. The MCP server in <code>.mcp.json</code> teaches it the rest, and checks its work.</p>
         <ul class="tools"><li>fudic_status</li><li>fudic_guide</li><li>fudic_generate</li><li>fudic_check</li></ul>
         <p><a href="https://fudic.dev/mcp/">How Fudic works with an LLM</a></p>
       </div>
     </div>
-    <p class="note">Ready to start? Replace this page in <code>src/routes/index.fud</code> and delete <code>src/components/demo-counter/</code>.</p>
+    <p class="note">Ready to start? Replace this page in <code>src/routes/index.fud</code>
+      and delete <code>src/components/demo-counter/</code>.</p>
   </section>
 
   <footer class="foot">
-    <p class="motto"><span class="at" aria-hidden="true">@@</span>What you learn with Fudic is the web, not Fudic.</p>
+    <p class="motto"><span class="at" aria-hidden="true">@@</span>What you learn with Fudic is the
+      web, not Fudic.</p>
     <ul class="links">
       <li><a href="https://fudic.dev/docs/getting-started">Documentation</a></li>
       <li><a href="https://fudic.dev/tutorials/">Tutorials</a></li>

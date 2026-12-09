@@ -232,7 +232,7 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
             renderTemplate('layout.fud', {
               lang,
               brand: brandHead(brand),
-              renderHead: '    @RenderHead()',
+              renderHead: '    @RenderHead()\n',
               sections: renderSectionBlocks([]),
             }),
           ],
@@ -319,7 +319,9 @@ function welcomeFiles(site: ProjectSite, opts: NewOptions, frame: Frame): readon
         tag,
         test: spans(`fudic test${projectFlag(site)}`),
         spec: `fudic spec${projectFlag(site)}`,
-        files: files.map(([file, what]) => `        <li><code>${file}</code>${what}</li>`).join('\n'),
+        // The description on a line of its own: short whatever the path, as `fudic fmt` leaves it.
+        // The item is a grid, so the line break shows nowhere.
+        files: files.map(([file, what]) => `        <li><code>${file}</code>\n          ${what}</li>`).join('\n'),
       }),
     ],
     [joinPosix(site.dir, counterFile), renderTemplate('welcome/counter.fud', { tag })],

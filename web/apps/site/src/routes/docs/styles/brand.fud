@@ -56,7 +56,12 @@
 <ui-code .path="src/layouts/_layout.fud">
 <pre><code>&lt;head&gt;
   &lt;link rel="icon" href="../brand/favicon.svg"&gt;
-  &lt;link rel="preload" href="../brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin&gt;
+  &lt;link
+    rel="preload"
+    href="../brand/fonts/inter-tight-wght-400-600.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin&gt;
   &lt;link rel="stylesheet" href="../brand/fonts.css"&gt;
   &lt;link rel="stylesheet" href="../brand/tokens.css"&gt;
   &lt;link rel="stylesheet" href="fudic:css?inline"&gt;
@@ -122,7 +127,7 @@
 
 <h2 id="drop-font">Quitar la fuente</h2>
 
-<p>Para quitar la fuente, borra <code>src/brand/fonts/</code> y <code>src/brand/fonts.css</code>, y sus dos líneas del layout: el <code>preload</code> y el <code>stylesheet</code>. La app se ve con la fuente del sistema, y la primera visita descarga 22 KB menos.</p>
+<p>Para quitar la fuente, borra <code>src/brand/fonts/</code> y <code>src/brand/fonts.css</code>, y sus dos enlaces del layout: el <code>preload</code> y el <code>stylesheet</code>. La app se ve con la fuente del sistema, y la primera visita descarga 22 KB menos.</p>
 
 <h2 id="other-font">Otra fuente</h2>
 
@@ -156,7 +161,12 @@ pyftsubset inst.ttf --flavor=woff2 --no-hinting --desubroutinize \
 
 <ui-code .path="apps/web/src/layouts/_layout.fud">
 <pre><code>&lt;link rel="icon" href="@@@@acme/brand/favicon.svg"&gt;
-&lt;link rel="preload" href="@@@@acme/brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin&gt;
+&lt;link
+  rel="preload"
+  href="@@@@acme/brand/fonts/inter-tight-wght-400-600.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin&gt;
 &lt;link rel="stylesheet" href="@@@@acme/brand/fonts.css"&gt;
 &lt;link rel="stylesheet" href="@@@@acme/brand/tokens.css"&gt;</code></pre>
 </ui-code>

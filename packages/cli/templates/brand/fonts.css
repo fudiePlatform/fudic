@@ -4,7 +4,8 @@
      system font, which unicode-range tells the browser before it downloads.
    - No italic face: the few italic glyphs are synthesized.
    The layout preloads this file, so it is fetched with the HTML instead of after the CSS.
-   To drop it: delete this file, fonts/, and their two lines in the layout. */
+   To drop it: delete this file, fonts/, and their two links in the layout: the preload and the
+   stylesheet. */
 @font-face {
   font-family: "Inter Tight";
   font-style: normal;

@@ -40,7 +40,7 @@ export function planLayout(name: string, opts: LayoutOptions, io: ReadIo = nodeR
     lang: project.config.locales[0]!,
     // The brand and the page's stylesheet, as every layout the CLI writes (SDD-89 §3.2).
     brand: brandHead(brandBaseFor(project, file, io), sheet === undefined ? undefined : hrefBetween(file, sheet)),
-    renderHead: opts.head ? '    @RenderHead()' : '',
+    renderHead: opts.head ? '    @RenderHead()\n' : '',
     sections: renderSectionBlocks(opts.sections),
   });
 

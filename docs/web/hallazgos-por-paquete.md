@@ -22,25 +22,26 @@ aparece.
 | @fudic/compiler | 27 | 26 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 27 | 27 |  | 0 |
+| @fudic/vite | 28 | 28 |  | 0 |
+| @fudic/formatter | 1 | 1 |  | 0 |
 | @fudic/config | 6 | 6 |  | 0 |
 | @fudic/server | 5 | 5 |  | 0 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
 | @fudic/dom | 2 | 2 |  | 0 |
-| @fudic/api | 5 | 5 |  | 0 |
+| @fudic/api | 6 | 6 |  | 0 |
 | @fudic/forms | 4 | 4 |  | 0 |
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
-| @fudic/spec y @fudic/workbench | 5 | 5 |  | 0 |
-| @fudic/cli | 46 | 46 |  | 0 |
+| @fudic/spec y @fudic/workbench | 6 | 6 |  | 0 |
+| @fudic/cli | 48 | 48 |  | 0 |
 | @fudic/mcp | 10 | 10 |  | 0 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **185** | **184** |  | **1** |
+| **Total** | **191** | **190** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -141,7 +142,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 57 | FUD1152 con `<` sobre un `const` cuyo tipo es un literal |
 | ✅ 70 | Un fixture que no da una prop obligatoria no es un error: `$Props` llega como `any` a los `.ts` (desde `testing`) |
 
-### @fudic/vite (27)
+### @fudic/vite (28)
 
 | Nº | Hallazgo |
 |---|---|
@@ -172,6 +173,13 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 128 | HTTP Observatory da 120: la CSP, COEP, CORP y SRI (→ `config`, `compiler`, `language-server`, la guía del MCP) |
 | ✅ 129 | En `fudic dev`, la fuente de una app con base sale sin la base |
 | ✅ 130 | Los tests dejan sus carpetas temporales y acaban llenando el disco (→ `typecheck`, `cli`, `language-server` y otros) |
+| ✅ 132 | En `fudic dev`, un aviso del compilador sale envuelto en el formato de Vite |
+
+### @fudic/formatter (1)
+
+| Nº | Hallazgo |
+|---|---|
+| ✅ 133 | `fudic fmt` cambia `@@` por `@` en un atributo |
 
 ### @fudic/config (6)
 
@@ -220,7 +228,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 9 | Serializar `aria-*` en el cliente |
 | ✅ 40 | El tipo `html` pierde su marca de confianza: llega marcado y `@raw` lo pinta (→ `api` y `http`) |
 
-### @fudic/api (5)
+### @fudic/api (6)
 
 | Nº | Hallazgo |
 |---|---|
@@ -229,6 +237,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 43 | FUD1063 sin valor; los sufijos de tamaño valen en cualquier número |
 | ✅ 74 | `{min}` y `{max}` en `messages` pintan el nombre del tipo |
 | ✅ 77 | FUD1080 dice «unknown rule» cuando falta `@fudic/forms` |
+| ✅ 134 | El formateador de `.fudapi` alinea `pipe truncate` como si fuera un campo |
 
 ### @fudic/forms (4)
 
@@ -265,7 +274,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 103 | Faltan `getAll…` y `queryAll…`; `data` de `visit` no está tipado |
 | ✅ 106 | `visit` con `data` da 500 si la página tiene un campo `later` |
 
-### @fudic/spec y @fudic/workbench (5)
+### @fudic/spec y @fudic/workbench (6)
 
 | Nº | Hallazgo |
 |---|---|
@@ -274,8 +283,9 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 46 | Guardar `bench.js` no vuelve a ejecutar; `pass: false` en un `given` o un `when` no para el criterio |
 | ✅ 105 | El primer `fudic spec` de un proyecto nuevo acaba en error (Vite optimiza a mitad de la ejecución) |
 | ✅ 131 | Los tests del workbench sobre `examples/basic` fallan cuando hay carga |
+| ✅ 135 | El formateador de `.fudspec` pega el criterio comentado a la cabecera |
 
-### @fudic/cli (43)
+### @fudic/cli (45)
 
 | Nº | Hallazgo |
 |---|---|
@@ -325,6 +335,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-42 | La guía no tiene tamaños fluidos: ningún `clamp()` (→ `guide`) |
 | ✅ CLI-43 | No hay forma de ver la guía de un proyecto: `/_guide` en `fudic dev` y `fudic guide show` (→ `vite`) |
 | ✅ CLI-44 | `fudic guide eject` no extrae nada en una app con `pnpm-workspace.yaml`, y `g layout` escribe el layout sin la marca |
+| ✅ CLI-45 | Lo que escribe `fudic new` no pasa `fudic fmt --check` (→ `formatter`, `api`, `spec`: 133, 134 y 135) |
+| ✅ CLI-46 | `fudic fmt` formatea los ficheros de `.fudic/` |
 
 ### @fudic/mcp (10)
 

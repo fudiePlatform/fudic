@@ -120,6 +120,16 @@ describe('formatSpec — one input per rule (criterion 20)', () => {
     );
   });
 
+  it('5. keeps apart a block of comments the author set apart, as a new spec is born (CLI-45)', () => {
+    const born = text('component x', '', '# criterion <slug>', '#   given', '#     <term> <args>');
+    expect(format('component x', '', '# criterion <slug>', '#   given', '#     <term> <args>')).toBe(born);
+    // Glued to the header, it stays glued; inside a criterion, a blank before it still goes.
+    expect(format('component x', '# note')).toBe(text('component x', '# note'));
+    expect(format('component x', 'criterion a', '  then', '', '  # note', '    visible x')).toBe(
+      text('component x', '', 'criterion a', '  then', '    # note', '    visible x'),
+    );
+  });
+
   it('5. starts a group only at a component or criterion line at level 0', () => {
     // `crit` is no opener, and a `criterion` read at level 4 is not one either.
     expect(format('component x', 'crit a', '  then', '    criterion b')).toBe(

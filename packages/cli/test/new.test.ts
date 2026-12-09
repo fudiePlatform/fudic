@@ -16,6 +16,9 @@ import type { NewOptions } from '../src/types.js';
 
 const CWD = '/workspace';
 
+/** One file of the welcome page's list: the path, and what it is on a line of its own. */
+const item = (file: string, what: string): string => `<li><code>${file}</code>\n          ${what}</li>`;
+
 function options(overrides: Partial<NewOptions> = {}): NewOptions {
   return {
     cwd: CWD,
@@ -365,10 +368,10 @@ describe('the welcome page', () => {
     expect(index).toContain('<demo-counter></demo-counter>');
     expect(index).toContain('<title>demo: made with Fudic</title>');
     // What it lists is what the app has, and how it runs its tests.
-    expect(index).toContain('<li><code>src/brand/</code>The favicon and the font</li>');
-    expect(index).toContain("<li><code>fudic.json</code>The app's id</li>");
-    expect(index).toContain('<li><code>sw.json, sw.headers</code>What the Service Worker caches, and its headers</li>');
-    expect(index).toContain('<li><code>AGENTS.md, .mcp.json</code>For your coding agent</li>');
+    expect(index).toContain(item('src/brand/', 'The favicon and the font'));
+    expect(index).toContain(item('fudic.json', "The app's id"));
+    expect(index).toContain(item('sw.json, sw.headers', 'What the Service Worker caches, and its headers'));
+    expect(index).toContain(item('AGENTS.md, .mcp.json', 'For your coding agent'));
     expect(index).toContain('<pre><code><span>fudic</span> <span>test</span></code></pre>');
     expect(fileOf(plan, 'demo/src/components/demo-counter/demo-counter.test.ts')).toContain("from './demo-counter.fud'");
   });
@@ -379,7 +382,7 @@ describe('the welcome page', () => {
 
     expect(plan.changes.map((change) => change.path)).toContain('demo/src/components/shop-counter/shop-counter.fud');
     expect(index).toContain("The app's id, and the prefix of its tags: shop-");
-    expect(index).toContain("<li><code>@@shop/ui/layouts/main.fud</code>The layout every page is written into; it is not this app's</li>");
+    expect(index).toContain(item('@@shop/ui/layouts/main.fud', "The layout every page is written into; it is not this app's"));
     expect(index).not.toContain('sw.json');
   });
 

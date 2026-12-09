@@ -144,7 +144,9 @@ describe('fudic new <app> writes the brand (criterion 2)', () => {
     const fs = await app();
     const layout = fs.at('tienda/src/layouts/_layout.fud');
     expect(layout).toContain('<link rel="icon" href="../brand/favicon.svg">');
-    expect(layout).toContain('<link rel="preload" href="../brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin>');
+    expect(layout).toContain(
+      '<link\n      rel="preload"\n      href="../brand/fonts/inter-tight-wght-400-600.woff2"\n      as="font"\n      type="font/woff2"\n      crossorigin>',
+    );
     expect(layout).toContain('<link rel="stylesheet" href="../brand/fonts.css">');
     expect(layout).toContain('<link rel="stylesheet" href="fudic:css?inline">');
     expect(layout).toContain('<link rel="stylesheet" href="../brand/tokens.css">');

@@ -801,6 +801,16 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué debería hacer.** Que las plantillas de `fudic new` (y de `g app`, `g layout`, `g page`…)
   salgan ya formateadas, y un test que pase `fudic fmt --check` sobre cada proyecto recién
   generado.
+- **Resuelto el 2026-12-09.** Las plantillas salen como las deja el formateador: el
+  `<link rel="preload">` de la fuente con un atributo por línea, sin la línea en blanco tras
+  `<body>`, la página de error con `} else {` y la bienvenida con sus líneas largas ya partidas y
+  la descripción de cada fichero en su propia línea, así que no dependen del largo del nombre.
+  `test/generated-formatted.test.ts` ejecuta en memoria cada paso de `verify:generated` (salvo
+  `g showcase`, que necesita la workbench instalada) y pide que `fudic fmt` no cambie nada en el
+  workspace ni en la app. Al hacerlo salieron tres fallos de los formateadores, el 133, el 134 y el
+  135. Como el preload ya ocupa varias líneas, quitar la fuente es borrar «sus dos enlaces» (el
+  preload y el stylesheet), no «sus dos líneas»: lo dicen `fonts.css`, el README de la marca y
+  «Marca» de la documentación.
 
 ## 46. `fudic fmt` formatea los ficheros de `.fudic/`
 
@@ -811,3 +821,6 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Cómo se resolvió en el tutorial.** No sale: el tutorial no arranca `fudic dev`.
 - **Qué debería hacer.** Saltarse `.fudic/`, como `node_modules`, o lo que ignore el
   `.gitignore`.
+- **Resuelto el 2026-12-09.** `.fudic` está entre las carpetas en las que no entra ningún
+  recorrido del proyecto (`SKIPPED`), así que tampoco cuenta para los tags ya usados ni para los
+  layouts que se ofrecen a una página nueva.

@@ -4,7 +4,9 @@
 
 <head>
   <title>{{name}}: made with Fudic</title>
-  <meta name="description" content="{{name}}, a Fudic app: pages and components written as .fud files, served as HTML with Declarative Shadow DOM.">
+  <meta
+    name="description"
+    content="{{name}}, a Fudic app: pages and components written as .fud files, served as HTML with Declarative Shadow DOM.">
   <style>
     .welcome {
       display: grid;
@@ -210,9 +212,15 @@
       font-size: inherit;
     }
 
-    .welcome .k { color: var(--guide-code-accent); }
-    .welcome .s { color: var(--guide-code-string); }
-    .welcome .a { color: var(--guide-code-muted); }
+    .welcome .k {
+      color: var(--guide-code-accent);
+    }
+    .welcome .s {
+      color: var(--guide-code-string);
+    }
+    .welcome .a {
+      color: var(--guide-code-muted);
+    }
 
     .welcome .live {
       display: grid;
@@ -562,16 +570,21 @@
 
   <p class="eyebrow">{{name}} is running on Fudic</p>
   <h1>Your app is ready. <em>It's just the web.</em></h1>
-  <p class="lede">This page is <code>{{indexFile}}</code>. Change it and save: the browser shows the change. Every page reaches the browser as finished HTML, and JavaScript arrives only where something needs it.</p>
+  <p class="lede">This page is <code>{{indexFile}}</code>. Change it and save:
+    the browser shows the change. Every page reaches the browser as finished HTML, and JavaScript
+    arrives only where something needs it.</p>
   <div class="actions">
-    <a class="btn" href="https://fudic.dev/docs/getting-started">Read the docs <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn" href="https://fudic.dev/docs/getting-started">Read the docs
+      <span class="arrow" aria-hidden="true">→</span></a>
     <a class="btn ghost" href="https://fudic.dev/tutorials/">Follow a tutorial</a>
   </div>
 
   <div class="demo" role="group" aria-label="A Fudic component and what the browser gets">
     <div class="pane">
-      <div class="pane-head"><span class="file">{{counterFile}}</span><span class="who">What you write</span></div>
-<pre><code><span class="k">@@code</span> {
+      <div class="pane-head">
+        <span class="file">{{counterFile}}</span><span class="who">What you write</span>
+      </div>
+      <pre><code><span class="k">@@code</span> {
   <span class="k">import</span> { signal } <span class="k">from</span> <span class="s">"@@fudic/core"</span>;
 
   <span class="k">const</span> n = signal(<span class="s">0</span>);
@@ -586,8 +599,10 @@
 &lt;/{{tag}}&gt;</code></pre>
     </div>
     <div class="pane">
-      <div class="pane-head"><span class="file">GET /</span><span class="who painted">Painted with no JavaScript</span></div>
-<pre><code>&lt;{{tag}}&gt;
+      <div class="pane-head">
+        <span class="file">GET /</span><span class="who painted">Painted with no JavaScript</span>
+      </div>
+      <pre><code>&lt;{{tag}}&gt;
   &lt;template <span class="a">shadowrootmode</span>=<span class="s">"open"</span>
     <span class="a">shadowrootadoptedstylesheets</span>=<span class="s">"base {{tag}}"</span>&gt;
     &lt;output&gt;0&lt;/output&gt;
@@ -599,7 +614,8 @@
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost</span></div>
           <{{tag}}></{{tag}}>
         </div>
-        <p><strong>Try it.</strong> Only this component wakes up, and the click isn't lost while its code arrives.</p>
+        <p><strong>Try it.</strong> Only this component wakes up, and the click isn't lost while its
+          code arrives.</p>
       </div>
     </div>
   </div>
@@ -607,7 +623,10 @@
   <section aria-labelledby="lighthouse">
     <div class="head">
       <h2 id="lighthouse">It starts at 100, and that's yours to keep.</h2>
-      <p>Run Lighthouse on mobile, on the build: <code>fudic build</code>, then <code>fudic preview</code>. Fudic sends the CSS each page paints, a strict CSP and the right cache headers from the first build. <code>fudic dev</code> serves the code unbundled, and scores lower.</p>
+      <p>Run Lighthouse on mobile, on the build: <code>fudic build</code>, then
+        <code>fudic preview</code>. Fudic sends the CSS each page paints, a strict CSP and the right
+        cache headers from the first build. <code>fudic dev</code> serves the code unbundled, and
+        scores lower.</p>
     </div>
     <ul class="scores">
       <li><span class="ring">100</span>Performance</li>
@@ -658,16 +677,19 @@
       </ul>
       <div class="agent">
         <h3>Your agent already knows Fudic</h3>
-        <p>Your agent doesn't need to have seen Fudic before: most of it is the web it already knows. The MCP server in <code>.mcp.json</code> teaches it the rest, and checks its work.</p>
+        <p>Your agent doesn't need to have seen Fudic before: most of it is the web it already
+          knows. The MCP server in <code>.mcp.json</code> teaches it the rest, and checks its work.</p>
         <ul class="tools"><li>fudic_status</li><li>fudic_guide</li><li>fudic_generate</li><li>fudic_check</li></ul>
         <p><a href="https://fudic.dev/mcp/">How Fudic works with an LLM</a></p>
       </div>
     </div>
-    <p class="note">Ready to start? Replace this page in <code>{{indexFile}}</code> and delete <code>{{counterDir}}/</code>.</p>
+    <p class="note">Ready to start? Replace this page in <code>{{indexFile}}</code>
+      and delete <code>{{counterDir}}/</code>.</p>
   </section>
 
   <footer class="foot">
-    <p class="motto"><span class="at" aria-hidden="true">@@</span>What you learn with Fudic is the web, not Fudic.</p>
+    <p class="motto"><span class="at" aria-hidden="true">@@</span>What you learn with Fudic is the
+      web, not Fudic.</p>
     <ul class="links">
       <li><a href="https://fudic.dev/docs/getting-started">Documentation</a></li>
       <li><a href="https://fudic.dev/tutorials/">Tutorials</a></li>

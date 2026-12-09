@@ -81,7 +81,7 @@ export function brandLibFiles(dir: string, pkgName: string): readonly ScaffoldFi
         `and the pieces of the style guide the workspace makes its own, in \`${BRAND_PIECES}/\`.`,
         '',
         `- \`src/favicon.svg\`: the favicon. Change the file to change it.`,
-        `- \`src/fonts.css\` and \`src/fonts/\`: the font. To drop it, delete both and their two lines in each layout.`,
+        `- \`src/fonts.css\` and \`src/fonts/\`: the font. To drop it, delete both and their two links in each layout: the preload and the stylesheet.`,
         `- \`src/tokens.css\`: the colours, fonts and shapes of the brand, over the guide's of the same name.`,
         `- \`${BRAND_PIECES}/\`: \`fudic guide eject <piece>\` copies a piece of \`@fudic/guide\` here; it replaces`,
         '  the package\'s file in every app and library of the workspace.',
@@ -113,7 +113,13 @@ export function brandHead(base: string | undefined, sheet?: string): string {
   return `${[
     '    @* The brand: its favicon, its font fetched with the HTML instead of after the CSS, and its tokens. *@',
     `    <link rel="icon" href="${base}/favicon.svg">`,
-    `    <link rel="preload" href="${base}/${FONT}" as="font" type="font/woff2" crossorigin>`,
+    // One attribute per line, as `fudic fmt` leaves a tag longer than a line.
+    '    <link',
+    '      rel="preload"',
+    `      href="${base}/${FONT}"`,
+    '      as="font"',
+    '      type="font/woff2"',
+    '      crossorigin>',
     `    <link rel="stylesheet" href="${base}/fonts.css">`,
     `    <link rel="stylesheet" href="${base}/tokens.css">`,
     ...marker,

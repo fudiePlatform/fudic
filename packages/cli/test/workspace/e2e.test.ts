@@ -204,7 +204,7 @@ describe('a generated workspace builds (criterion 13)', () => {
     expect(style).toContain('color-scheme');
     expect(style).toContain('@font-face');
     expect(text).toMatch(/<link rel="icon" href="\/assets\/favicon-[\w-]+\.svg">/u);
-    expect(text).toMatch(/<link rel="preload" href="\/assets\/inter-tight-wght-400-600-[\w-]+\.woff2" as="font"/u);
+    expect(text).toMatch(/<link\s+rel="preload"\s+href="\/assets\/inter-tight-wght-400-600-[\w-]+\.woff2"\s+as="font"/u);
     expect(text).not.toContain('@@mi-tienda');
     expect(text).toMatch(/<ui-card[^>]*><template shadowrootmode="open"[^>]*shadowrootadoptedstylesheets="base[ "]/u);
     expect(webPkg['dependencies']).toMatchObject({ '@fudic/guide': FUDIC_VERSION, '@mi-tienda/brand': 'workspace:*' });

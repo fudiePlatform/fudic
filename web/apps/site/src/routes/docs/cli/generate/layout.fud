@@ -92,7 +92,12 @@ fudic g l docs --sections nav,aside</code></pre>
     &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
     @@* The brand: its favicon, its font fetched with the HTML instead of after the CSS, and its tokens. *@@
     &lt;link rel="icon" href="../brand/favicon.svg"&gt;
-    &lt;link rel="preload" href="../brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin&gt;
+    &lt;link
+      rel="preload"
+      href="../brand/fonts/inter-tight-wght-400-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin&gt;
     &lt;link rel="stylesheet" href="../brand/fonts.css"&gt;
     &lt;link rel="stylesheet" href="../brand/tokens.css"&gt;
     @@* The pages' own stylesheet: header, columns, footer. Components do not see it. *@@
@@ -106,7 +111,6 @@ fudic g l docs --sections nav,aside</code></pre>
   &lt;body&gt;
     @@RenderSection(nav)
     @@RenderSection(aside)
-
     &lt;main&gt;@@RenderBody()&lt;/main&gt;
   &lt;/body&gt;
 &lt;/html&gt;</code></pre>

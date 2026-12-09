@@ -18,6 +18,7 @@
 
 import type { SourceDiagnostic } from '@fudic/diagnostics';
 import { isString, lines, readLine, type Token } from './line.js';
+import { DECLARATION_KEYWORDS } from './parse.js';
 
 /** One non-blank line, as it will be printed. */
 interface Row {
@@ -144,7 +145,13 @@ function commentLevels(rows: Row[]): void {
 
 /** A `<name>  <type>` line: an identifier that is no keyword, then a type. */
 const typed = (row: Row): boolean =>
-  row.tokens.length >= 2 && IDENTIFIER.test(row.tokens[0]!.raw) && !KEYWORDS.has(row.tokens[0]!.raw) && !isString(row.tokens[1]!);
+  row.tokens.length >= 2 &&
+  IDENTIFIER.test(row.tokens[0]!.raw) &&
+  !KEYWORDS.has(row.tokens[0]!.raw) &&
+  // A declaration is never a field: `pipe truncate` keeps its one space. The parser's own list,
+  // so a declaration added there is known here too.
+  !(row.level === 0 && DECLARATION_KEYWORDS.includes(row.tokens[0]!.raw)) &&
+  !isString(row.tokens[1]!);
 
 /** A line that ends in a text: a string that is not the initial value after `=` nor a regex. */
 const texted = (row: Row): boolean =>
