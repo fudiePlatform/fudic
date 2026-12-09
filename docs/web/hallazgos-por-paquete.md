@@ -21,8 +21,8 @@ aparece.
 |---|---|---|---|---|
 | @fudic/compiler | 28 | 27 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
-| @fudic/typecheck | 3 | 3 |  | 0 |
-| @fudic/vite | 29 | 29 |  | 0 |
+| @fudic/typecheck | 4 | 4 |  | 0 |
+| @fudic/vite | 30 | 30 |  | 0 |
 | @fudic/formatter | 1 | 1 |  | 0 |
 | @fudic/config | 6 | 6 |  | 0 |
 | @fudic/server | 5 | 5 |  | 0 |
@@ -41,7 +41,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **198** | **197** |  | **1** |
+| **Total** | **200** | **199** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -136,15 +136,16 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 58 | Errores con los tipos internos `$Missing`, `$Slots` y `$Scalar` |
 | ✅ 64 | Leer un `ref` en la plantilla da un error que manda al `.fudapi` |
 
-### @fudic/typecheck (3)
+### @fudic/typecheck (4)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 57 | FUD1152 con `<` sobre un `const` cuyo tipo es un literal |
 | ✅ 70 | Un fixture que no da una prop obligatoria no es un error: `$Props` llega como `any` a los `.ts` (desde `testing`) |
 | ✅ 136 | En `fudic dev`, dos cambios seguidos dejan la comprobación con errores viejos, y un fixture nuevo no se comprueba (→ `vite`) |
+| ✅ 142 | `fudic dev` no ve un paquete instalado mientras está en marcha: `TS2307` hasta reiniciar (→ `vite`) |
 
-### @fudic/vite (29)
+### @fudic/vite (30)
 
 | Nº | Hallazgo |
 |---|---|
@@ -177,6 +178,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 130 | Los tests dejan sus carpetas temporales y acaban llenando el disco (→ `typecheck`, `cli`, `language-server` y otros) |
 | ✅ 132 | En `fudic dev`, un aviso del compilador sale envuelto en el formato de Vite |
 | ✅ 141 | `fudic dev` se queda con un `fudic.json` a medio escribir (vaciado y rellenado en dos escrituras rápidas) |
+| ✅ 142 | `fudic dev` no ve un paquete instalado mientras está en marcha (→ `typecheck`: el checker empieza de cero) |
 
 ### @fudic/formatter (1)
 

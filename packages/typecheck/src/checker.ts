@@ -116,6 +116,9 @@ interface Mounted {
 }
 
 /** The fixture beside a component's `.fud`. */
+/** The files an install writes: what packages there are, outside `node_modules`. */
+const DEPENDENCIES = /(^|\/)(package\.json|pnpm-lock\.yaml|package-lock\.json|yarn\.lock)$/u;
+
 const fixtureOf = (fud: string): string => `${fud.slice(0, -'.fud'.length)}.fixture.ts`;
 
 /** The project checker over `root`. Nothing is read until the first `check()`. */
@@ -464,8 +467,9 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     invalidate(path) {
       if (mounted === undefined) return;
       const posix = toPosix(path);
-      // The options, the file list and every resolution depend on it: start over.
-      if (/(^|\/)tsconfig(\.[^/]*)?\.json$/u.test(posix)) {
+      // The options, the file list and every resolution depend on it: start over. So do the
+      // packages installed, which a module that did not resolve before may now be (finding 142).
+      if (/(^|\/)tsconfig(\.[^/]*)?\.json$/u.test(posix) || DEPENDENCIES.test(posix)) {
         mounted = undefined;
         return;
       }

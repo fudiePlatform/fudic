@@ -2749,3 +2749,25 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-12-09.** `fudic dev` vuelve a leer `fudic.json` y las hojas cuando llevan
   150 ms sin cambiar, no en el primer evento: un fichero vaciado y rellenado en dos escrituras
   rápidas, que el watcher da como un solo cambio, se lee entero.
+
+## 142. `fudic dev` no ve un paquete instalado mientras está en marcha
+
+- **Qué pasó.** Rehaciendo el tutorial `error-page` (2026-12-09), con `fudic dev` en marcha:
+  `fudic g page admin --server` añade `@fudic/http` y lo instala (`run     pnpm install (in .)`), y
+  `admin.ts` importa `forbidden` de `@fudic/http`. La página responde bien (el 403 sale), pero el
+  typecheck de `fudic dev` dice `TS2307: Cannot find module '@fudic/http' or its corresponding type
+  declarations` y no se le quita: ni guardando `admin.ts` otra vez ni tocando `fudic.json`. `tsc
+  --noEmit` en el proyecto queda limpio, y al volver a arrancar `fudic dev`, «the typecheck is
+  clean». Reproducido en una app `--bare` limpia, sin tocar la instalación a mano.
+- **Por qué, probablemente.** `startLiveCheck` (`packages/vite/src/dev-typecheck.ts`) guarda el
+  servicio de lenguaje entre comprobaciones, y la resolución fallida de `@fudic/http` se queda en
+  su caché: nadie la invalida cuando cambia `node_modules` o el `package.json`.
+- **Cómo se resolvió en el tutorial.** El paso pide detener `fudic dev` antes de `g page admin
+  --server` y arrancarlo después, y dice por qué. `dynamic-routes` y `route-data` no lo notan:
+  crean la página con datos antes de arrancar `fudic dev`.
+- **Qué debería hacer.** Que instalar un paquete (un cambio en `package.json` o en el lockfile)
+  vuelva a resolver los módulos que faltaban, sin reiniciar.
+- **Resuelto el 2026-12-09.** Un cambio en `package.json` o en el lockfile (`pnpm-lock.yaml`,
+  `package-lock.json`, `yarn.lock`) es ahora un cambio del typecheck de `fudic dev`, y el checker
+  empieza de cero con él, como con `tsconfig.json`: lo que no resolvía antes de instalar resuelve
+  después, sin reiniciar. El tutorial `error-page` ya no pide parar `fudic dev`.

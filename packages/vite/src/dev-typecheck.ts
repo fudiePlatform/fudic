@@ -141,7 +141,10 @@ export function startLiveCheck(server: ViteDevServer, root: string, checker: Che
       /(^|\/)fudic\/terms\//u.test(posix) ||
       // Its `baseline` decides what a sheet or a component may use (finding 71): read on every check.
       /(^|\/)fudic\.json$/u.test(posix) ||
-      /(^|\/)tsconfig(\.[^/]*)?\.json$/u.test(posix);
+      /(^|\/)tsconfig(\.[^/]*)?\.json$/u.test(posix) ||
+      // A package installed while `dev` runs — `fudic g page --server` adds `@fudic/http` — resolves
+      // only once the checker is told (finding 142); the lockfile is the last thing an install writes.
+      /(^|\/)(package\.json|pnpm-lock\.yaml|package-lock\.json|yarn\.lock)$/u.test(posix);
     if (!relevant) return;
     checker.invalidate(posix);
     schedule();

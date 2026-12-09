@@ -330,6 +330,15 @@ describe('startLiveCheck — which file events start a check', () => {
     live.dispose();
   });
 
+  it('an install changes what resolves: the package.json and the lockfile (finding 142)', async () => {
+    const { watcher, checker, live } = await started();
+    for (const file of ['package.json', 'pnpm-lock.yaml', 'package-lock.json', 'yarn.lock']) watcher.emit('all', 'change', `${root}/${file}`);
+    expect(checker.invalidate).toHaveBeenCalledTimes(4);
+    watcher.emit('all', 'change', `${root}/my-package.json`);
+    expect(checker.invalidate).toHaveBeenCalledTimes(4);
+    live.dispose();
+  });
+
   it('saves that keep coming push the check back: one check after they settle', async () => {
     const { watcher, checker, live } = await started();
     watcher.emit('all', 'change', helper);

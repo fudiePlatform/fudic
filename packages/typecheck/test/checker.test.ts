@@ -349,6 +349,23 @@ describe('createProjectChecker — the live program (§4.5)', () => {
     checker.invalidate(`${root}/tsconfig.json`);
     expect(shown(checker.check(), root)).toEqual(['src/components/app-x.fud TS7006 x']);
   });
+
+  it('starts over when a package is installed: what did not resolve now does (finding 142)', () => {
+    const root = project({
+      'src/components/app-x.fud': `@code {\n  import { tone } from "late-pkg";\n  const label: string = tone;\n}\n<app-x>\n  <template shadowrootmode="open"><p>@(label)</p></template>\n</app-x>\n`,
+    });
+    const checker = createProjectChecker({ root });
+    const codes = (): string[] => checker.check().problems.map((problem) => problem.code);
+    expect(codes()).toContain('TS2307');
+
+    write(root, {
+      'node_modules/late-pkg/package.json': JSON.stringify({ name: 'late-pkg', version: '1.0.0', types: 'index.d.ts' }),
+      'node_modules/late-pkg/index.d.ts': 'export declare const tone: string;\n',
+      'package.json': JSON.stringify({ name: 'app', dependencies: { 'late-pkg': '1.0.0' } }),
+    });
+    checker.invalidate(`${root}/package.json`);
+    expect(codes()).not.toContain('TS2307');
+  });
 });
 
 describe('createProjectChecker — a check that could not run (§5.5)', () => {
