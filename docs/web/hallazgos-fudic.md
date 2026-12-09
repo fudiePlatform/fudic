@@ -1299,6 +1299,10 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Vigilar `fudic.json`, la guía y las hojas de `globalStyles` y `styles`, y
   recargar las páginas y los componentes que las usan, como hace con su `<style>`.
 - **Resuelto el 2026-12-02.** `fudic dev` vigila `fudic.json`, toda hoja `.css` (de `globalStyles`, de `styles`, de la guía y de sus piezas) y los ficheros que enlaza un `.fud` (el favicon, una fuente): al cambiar uno, lee otra vez las hojas, compila de nuevo cada `.fud` y recarga la página. Comprobado con `style-guide` (tokens, `input.css` con `fudic:css?inline`, el favicon) y con `global-styles` (añadir `theme`, cambiar su color, declarar `panel`). Y el typecheck vuelve a comprobar al cambiar `fudic.json`: el `FUD1524` se va al añadir un `allow` y vuelve al quitarlo.
+- **Vuelto a comprobar (tanda de Estilos rehecha), el 2026-12-09.** `global-styles` y `style-guide`
+  ya no piden reiniciar `fudic dev`: `g style theme`, su regla, `panel` en `styles`, el `:root`
+  de `theme.css` (el `FUD0743` sale al guardar), el favicon, los tokens de la marca y `input.css`
+  se ven al guardar. Salvo un `fudic.json` escrito en dos veces, que es el nº 141.
 
 ## 72. `FUD0744` en `fudic dev` solo sale al pedir la página, y con la pila de Vite
 
@@ -2726,3 +2730,22 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   cada prop obligatoria del componente: sin ella fallan con «mount(<myapp-display>) needs the prop
   "value": pass it in props». En el typecheck sigue sin marcarse: `mount` no conoce el tipo de las
   props del módulo que recibe.
+
+## 141. `fudic dev` se queda con un `fudic.json` a medio escribir
+
+- **Qué pasó.** Rehaciendo el tutorial `global-styles` (2026-12-09), con `fudic dev` en marcha. Al
+  declarar `"styles": { "panel": … }` escribiendo `fudic.json` desde la shell (`cat > fudic.json`),
+  la tarjeta que adopta `panel` da `FUD0744` («"panel" is not a stylesheet of this project») y la
+  página un 500, aunque el fichero ya está completo. Un `touch fudic.json` lo arregla. Se reproduce
+  siempre que el fichero se vacía y se rellena en dos escrituras separadas por menos de unos 50 ms
+  (con 0 y 20 ms falla; con 60 y 120 ms, no). Escrito de una vez (como guarda un editor), funciona.
+  Es lo que arregló el nº 71: `onSheetFile` (`packages/vite/src/plugin.ts`) vuelve a leer el
+  proyecto en cada evento, pero lee el fichero vacío y el evento de la segunda escritura no llega
+  o llega antes de tiempo.
+- **Cómo se resolvió en el tutorial.** No hace falta: el tutorial pide editar `fudic.json` en el
+  editor, que lo guarda de una vez.
+- **Qué debería hacer.** Que un `fudic.json` vacío o que no se puede leer no sustituya al bueno:
+  conservar el último y volver a leer al siguiente cambio, o esperar a que la escritura termine.
+- **Resuelto el 2026-12-09.** `fudic dev` vuelve a leer `fudic.json` y las hojas cuando llevan
+  150 ms sin cambiar, no en el primer evento: un fichero vaciado y rellenado en dos escrituras
+  rápidas, que el watcher da como un solo cambio, se lee entero.

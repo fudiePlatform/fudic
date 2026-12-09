@@ -22,7 +22,7 @@ aparece.
 | @fudic/compiler | 28 | 27 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 3 | 3 |  | 0 |
-| @fudic/vite | 28 | 28 |  | 0 |
+| @fudic/vite | 29 | 29 |  | 0 |
 | @fudic/formatter | 1 | 1 |  | 0 |
 | @fudic/config | 6 | 6 |  | 0 |
 | @fudic/server | 5 | 5 |  | 0 |
@@ -41,7 +41,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **197** | **196** |  | **1** |
+| **Total** | **198** | **197** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -144,7 +144,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 70 | Un fixture que no da una prop obligatoria no es un error: `$Props` llega como `any` a los `.ts` (desde `testing`) |
 | ✅ 136 | En `fudic dev`, dos cambios seguidos dejan la comprobación con errores viejos, y un fixture nuevo no se comprueba (→ `vite`) |
 
-### @fudic/vite (28)
+### @fudic/vite (29)
 
 | Nº | Hallazgo |
 |---|---|
@@ -176,6 +176,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 129 | En `fudic dev`, la fuente de una app con base sale sin la base |
 | ✅ 130 | Los tests dejan sus carpetas temporales y acaban llenando el disco (→ `typecheck`, `cli`, `language-server` y otros) |
 | ✅ 132 | En `fudic dev`, un aviso del compilador sale envuelto en el formato de Vite |
+| ✅ 141 | `fudic dev` se queda con un `fudic.json` a medio escribir (vaciado y rellenado en dos escrituras rápidas) |
 
 ### @fudic/formatter (1)
 

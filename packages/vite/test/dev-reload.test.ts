@@ -90,6 +90,23 @@ describe('vite dev — files read outside the module graph (findings 71 and 89)'
     await expect.poll(page, NEXT).toContain('color:slategray');
   }, 60_000);
 
+  it('a fudic.json emptied and filled again in two quick writes is read whole (finding 141)', async () => {
+    write('theme.css', '.muted { color: teal; }\n');
+    await expect.poll(page, NEXT).toContain('color:teal');
+    // As `cat > fudic.json` writes it: the file truncated, and its text a moment later.
+    write('fudic.json', '');
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    write('fudic.json', JSON.stringify(CONFIG));
+    await expect.poll(page, NEXT).not.toContain('color:teal');
+    write('fudic.json', '');
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    write('fudic.json', JSON.stringify({ ...CONFIG, globalStyles: { theme: 'theme.css' } }));
+    await expect.poll(page, NEXT).toContain('color:teal');
+    // And it stays so: no later read of the empty file takes it back.
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    expect(await page()).toContain('color:teal');
+  }, 60_000);
+
   it('a linked file that changes is published again under its new name', async () => {
     const icon = async (): Promise<string> => /<link rel="icon" href="([^"]+)"/u.exec(await page())![1]!;
     const before = await icon();

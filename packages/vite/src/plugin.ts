@@ -255,6 +255,12 @@ function bundleItems(
 
 /** A path with forward slashes, as Vite's module graph spells it. */
 const slash = (path: string): string => path.replace(/\\/gu, '/');
+
+/**
+ * How long the project's sheets go unchanged before dev reads them again (finding 141): longer
+ * than the watcher's own grouping of the events of one file, and still unnoticed after a save.
+ */
+const SHEETS_SETTLE_MS = 150;
 /**
  * The drive letter in upper case. Windows reads `c:` and `C:` as one drive, so an id that reaches
  * the plugin in one case names the same file as the root written in the other: VS Code opens a
@@ -1133,16 +1139,24 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           }
         }
       };
-      const onSheetFile = (file: string): void => {
-        const path = slash(file);
-        const name = path.slice(path.lastIndexOf('/') + 1);
-        if (name !== CONFIG_FILE && !path.endsWith('.css') && !linked.reads(path)) return;
+      const reread = (): void => {
         project = readProject(root, swConfig !== null, nodeConfigIo());
         linked = newLinked();
         readSheets();
         invalidateFud();
         sayInDev(server.config.logger, [...styleErrors, ...styleWarnings]);
         server.environments.client.hot.send({ type: 'full-reload', path: '*' });
+      };
+      // Read once the files are quiet (finding 141): a file written in two goes — emptied, then
+      // filled — gives the watcher one event for both, and reading at once read it empty.
+      let settling: ReturnType<typeof setTimeout> | undefined;
+      const onSheetFile = (file: string): void => {
+        const path = slash(file);
+        const name = path.slice(path.lastIndexOf('/') + 1);
+        if (name !== CONFIG_FILE && !path.endsWith('.css') && !linked.reads(path)) return;
+        clearTimeout(settling);
+        settling = setTimeout(reread, SHEETS_SETTLE_MS);
+        settling.unref();
       };
       for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, onSheetFile);
       // A `.fud` that changes is compiled into every module whose tree reaches it — a page writes
