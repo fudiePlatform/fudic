@@ -10,7 +10,9 @@
  * first that fails.
  *
  * `--silent`: pnpm's own lines — the scope, the `$ vitest run` echo — say nothing the heading
- * does not say better.
+ * does not say better. And so pnpm does not install before the script (`verify-deps-before-run`,
+ * on by default in pnpm 11): `--silent` would hide that install too, and when it failed the run
+ * said only FAILED (CLI-47). Without it, a missing package is the script's own error, in full.
  */
 
 import { findProjects, workspaceRoot } from '../workspace/discover.js';
@@ -74,7 +76,7 @@ function runsItself(kind: CheckKind, script: string): boolean {
 }
 
 function commandFor(kind: CheckKind, cwd: string, path: string, label: string, script: string): CheckCommand {
-  return { command: 'pnpm', args: ['--silent', 'run', kind], dir: relativeTo(cwd, path) || '.', label, script };
+  return { command: 'pnpm', args: ['--silent', '--config.verify-deps-before-run=false', 'run', kind], dir: relativeTo(cwd, path) || '.', label, script };
 }
 
 /** Whether `path` is `dir` or under it; both absolute, POSIX. */

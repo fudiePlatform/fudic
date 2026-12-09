@@ -35,13 +35,13 @@ aparece.
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 9 | 9 |  | 0 |
 | @fudic/spec y @fudic/workbench | 6 | 6 |  | 0 |
-| @fudic/cli | 48 | 48 |  | 0 |
+| @fudic/cli | 49 | 49 |  | 0 |
 | @fudic/mcp | 10 | 10 |  | 0 |
 | @fudic/language-server | 4 | 4 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **196** | **195** |  | **1** |
+| **Total** | **197** | **196** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -289,7 +289,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 131 | Los tests del workbench sobre `examples/basic` fallan cuando hay carga |
 | ✅ 135 | El formateador de `.fudspec` pega el criterio comentado a la cabecera |
 
-### @fudic/cli (45)
+### @fudic/cli (46)
 
 | Nº | Hallazgo |
 |---|---|
@@ -341,6 +341,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-44 | `fudic guide eject` no extrae nada en una app con `pnpm-workspace.yaml`, y `g layout` escribe el layout sin la marca |
 | ✅ CLI-45 | Lo que escribe `fudic new` no pasa `fudic fmt --check` (→ `formatter`, `api`, `spec`: 133, 134 y 135) |
 | ✅ CLI-46 | `fudic fmt` formatea los ficheros de `.fudic/` |
+| ✅ CLI-47 | `fudic spec` falla sin decir por qué cuando pnpm no puede instalar antes de ejecutar |
 
 ### @fudic/mcp (10)
 

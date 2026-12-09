@@ -824,3 +824,23 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Resuelto el 2026-12-09.** `.fudic` está entre las carpetas en las que no entra ningún
   recorrido del proyecto (`SKIPPED`), así que tampoco cuenta para los tags ya usados ni para los
   layouts que se ofrecen a una página nueva.
+
+## 47. `fudic spec` falla sin decir por qué cuando pnpm no puede instalar antes de ejecutar
+
+- **Qué pasó.** Rehaciendo el tutorial `lifecycle` (2026-12-09). `fudic spec` lanza
+  `pnpm --silent run spec`, y pnpm 11 comprueba antes las dependencias (`verifyDepsBeforeRun`):
+  si el `pnpm-lock.yaml` no casa con el `package.json`, reinstala. Esa vez el registro de
+  `@fudic` no respondía (`ECONNREFUSED`), y tras dos reintentos, unos 70 s, la reinstalación
+  falló y dejó `node_modules` sin ningún `@fudic/*`. Lo único que dijo `fudic spec` fue
+  `my-app  FAILED in 71.8 s`, el resumen y una línea de Windows, «No se ha encontrado el archivo
+  por lotes». El error de pnpm (`GET … ECONNREFUSED`, `fetch failed`) no sale porque `--silent`
+  lo calla. Lanzado a mano, `pnpm run spec` sí lo enseña.
+- **Cómo se resolvió en el tutorial.** No sale en él: es del montaje (los `overrides` a los
+  tarballs se quitan tras instalar). Se ejecutó con `pnpm_config_verify_deps_before_run=false`.
+- **Qué debería hacer.** Que un fallo de pnpm antes de llegar al script se vea: sin `--silent`, o
+  enseñando su salida de error cuando el script no llegó a arrancar.
+- **Dónde aparece.** `plans/check.ts` (`['--silent', 'run', kind]`).
+- **Resuelto el 2026-12-09.** `fudic test`, `fudic spec` y `fudic build` lanzan el script con
+  `pnpm --silent --config.verify-deps-before-run=false run …`: pnpm ya no instala a escondidas antes
+  de ejecutarlo. Si falta una dependencia, el error es el del propio script, entero, y no un
+  `FAILED` mudo tras 70 s de reintentos.

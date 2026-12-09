@@ -387,10 +387,11 @@ describe('fudic test · fudic spec', () => {
     const { code, out, commands } = await checks(fs, new RecordingRunner(), 'test', '--cwd', SHOP);
     expect(code).toBe(0);
     // `--silent`: pnpm's own lines say nothing the heading does not say better.
+    // And no install before the script, which `--silent` would hide (CLI-47).
     expect(commands).toEqual([
-      'pnpm --silent run test @ /w/shop/apps/admin',
-      'pnpm --silent run test @ /w/shop/apps/web',
-      'pnpm --silent run test @ /w/shop/libs/ui',
+      'pnpm --silent --config.verify-deps-before-run=false run test @ /w/shop/apps/admin',
+      'pnpm --silent --config.verify-deps-before-run=false run test @ /w/shop/apps/web',
+      'pnpm --silent --config.verify-deps-before-run=false run test @ /w/shop/libs/ui',
     ].sort());
     expect(out).toContain('\n▸ web  unit tests · apps/web\n');
     expect(out).toContain('  web  passed in ');
@@ -482,10 +483,10 @@ describe('fudic test · fudic spec', () => {
   it('in a project, or for the one --project names, runs that one\'s, named after its folder', async () => {
     const fs = await shop();
     const inside = await checks(fs, new RecordingRunner(), 'test', '--cwd', `${SHOP}/apps/web/src`);
-    expect(inside.commands).toEqual(['pnpm --silent run test @ /w/shop/apps/web']);
+    expect(inside.commands).toEqual(['pnpm --silent --config.verify-deps-before-run=false run test @ /w/shop/apps/web']);
     expect(inside.out).toContain('▸ web  unit tests · ..\n');
     expect((await checks(fs, new RecordingRunner(), 'spec', '--project', 'web', '--cwd', SHOP)).commands).toEqual([
-      'pnpm --silent run spec @ /w/shop/apps/web',
+      'pnpm --silent --config.verify-deps-before-run=false run spec @ /w/shop/apps/web',
     ]);
   });
 
@@ -526,19 +527,19 @@ describe('fudic test · fudic spec', () => {
       fs.write(`${SHOP}/libs/ui/package.json`, '{"name":"@shop/ui","scripts":{"test":"vitest run --coverage"}}');
       const { commands } = await shared(fs, new RecordingRunner(), () => VITEST, 'test', '--cwd', SHOP);
       expect(commands).toHaveLength(3);
-      expect(commands.every((line) => line.startsWith('pnpm --silent run test'))).toBe(true);
+      expect(commands.every((line) => line.startsWith('pnpm --silent --config.verify-deps-before-run=false run test'))).toBe(true);
     });
 
     it('with no vitest installed where the first project is, each on its own', async () => {
       const fs = await shop();
       const { commands } = await shared(fs, new RecordingRunner(), () => undefined, 'test', '--cwd', SHOP);
-      expect(commands.map((line) => line.replace(/ @ [A-Za-z]:/u, ' @ '))).toEqual(['pnpm --silent run test @ /w/shop/apps/web']);
+      expect(commands.map((line) => line.replace(/ @ [A-Za-z]:/u, ' @ '))).toEqual(['pnpm --silent --config.verify-deps-before-run=false run test @ /w/shop/apps/web']);
     });
 
     it('specs are never shared: each opens its own browser', async () => {
       const fs = await shop();
       const { commands } = await shared(fs, new RecordingRunner(), () => VITEST, 'spec', '--cwd', SHOP);
-      expect(commands.map((line) => line.replace(/ @ [A-Za-z]:/u, ' @ '))).toEqual(['pnpm --silent run spec @ /w/shop/apps/web']);
+      expect(commands.map((line) => line.replace(/ @ [A-Za-z]:/u, ' @ '))).toEqual(['pnpm --silent --config.verify-deps-before-run=false run spec @ /w/shop/apps/web']);
     });
   });
 
@@ -559,7 +560,7 @@ describe('fudic test · fudic spec', () => {
     const fs = new MemoryFs({}, ROOT);
     await cli(fs, 'new', 'solo', '--cwd', ROOT);
     const plan = await planCheck('test', { cwd: `${ROOT}/solo`, force: false }, fs);
-    expect(plan.commands).toEqual([{ command: 'pnpm', args: ['--silent', 'run', 'test'], dir: '.', label: 'solo', script: 'vitest run' }]);
+    expect(plan.commands).toEqual([{ command: 'pnpm', args: ['--silent', '--config.verify-deps-before-run=false', 'run', 'test'], dir: '.', label: 'solo', script: 'vitest run' }]);
     expect(plan.shared).toBe(true);
   });
 
@@ -750,10 +751,10 @@ describe('fudic build (CLI-11)', () => {
     const fs = await shop();
     const manifest = `${SHOP}/apps/web/package.json`;
     const own = await build(fs, new RecordingRunner(), () => undefined, '--project', 'web', '--cwd', SHOP);
-    expect(own.lines).toEqual(['pnpm --silent run build @ /w/shop/apps/web']);
+    expect(own.lines).toEqual(['pnpm --silent --config.verify-deps-before-run=false run build @ /w/shop/apps/web']);
     fs.write(manifest, fs.read(manifest).replace('"build": "vite build"', '"build": "vite build && node prerender.js"'));
     const custom = await build(fs, new RecordingRunner(), () => VITE, '--project', 'web', '--cwd', SHOP);
-    expect(custom.lines).toEqual(['pnpm --silent run build @ /w/shop/apps/web']);
+    expect(custom.lines).toEqual(['pnpm --silent --config.verify-deps-before-run=false run build @ /w/shop/apps/web']);
   });
 
   it('a build that fails is FAILED, and the end says which, exit 1', async () => {
