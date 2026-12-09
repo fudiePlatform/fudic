@@ -18,14 +18,22 @@ const VARS = ['TMP', 'TEMP', 'TMPDIR'];
 /** The `fudic-*` entries of `dir`. */
 const fudicEntries = (dir) => new Set(readdirSync(dir).filter((name) => name.startsWith('fudic-')));
 
+/** Set while a run's folder is in place: each Vitest project runs this setup, and only the first owns it. */
+const OWNER = 'FUDIC_VITEST_RUN';
+
 export default function setup() {
+  // A second project of the same run (finding 131) would take the first one's folder for the real
+  // temporary folder, make its own inside, and find it gone when the first one is cleaned up.
+  if (process.env[OWNER] !== undefined) return () => {};
   const real = tmpdir();
   const before = fudicEntries(real);
   const saved = Object.fromEntries(VARS.map((name) => [name, process.env[name]]));
   const run = mkdtempSync(join(real, 'vitest-run-'));
   for (const name of VARS) process.env[name] = run;
+  process.env[OWNER] = run;
 
   return () => {
+    delete process.env[OWNER];
     for (const name of VARS) {
       if (saved[name] === undefined) delete process.env[name];
       else process.env[name] = saved[name];

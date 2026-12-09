@@ -2493,7 +2493,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   se borra al terminar con todo lo que dejaron los tests y los procesos que lanzan, y la pasada
   sale con error si aparece una carpeta `fudic-*` en el `%TEMP%` de verdad.
 
-## 131. Los tests del workbench sobre `examples/basic` fallan cuando hay carga
+## 131. Los tests del workbench sobre `examples/basic` fallan cuando hay carga — Resuelto el 2026-12-09
 
 - **Qué pasó.** Cerrando `@fudic/vite` con los hallazgos 129 y 130 (2026-12-09), `pnpm test` de
   `@fudic/workbench` falló tres veces seguidas: en `test/browser/run.test.ts` el binario sale con 1
@@ -2506,3 +2506,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que los ficheros que ejecutan el ejemplo entero no corran a la vez que los
   demás del navegador (un `fileParallelism` o un proyecto de Vitest aparte), o que el plazo de cada
   acción crezca con la carga, para que `pnpm test` dé el mismo resultado dos veces seguidas.
+- **Resuelto el 2026-12-09.** `run.test.ts` y `example-green.test.ts` van en un proyecto de Vitest
+  aparte (`whole-example`), después de los demás y de uno en uno; los cinco segundos de cada acción
+  no se tocan, que son el contrato del producto. Por el camino salieron dos cosas más: con dos
+  proyectos, `scripts/vitest-temp.mjs` limpiaba la carpeta de la ejecución dos veces (ahora solo la
+  crea y la borra el primero), y el workbench, cerrado con criterios a medias, cerraba páginas de
+  un navegador que ya no existía y dejaba cuatro promesas rechazadas sin capturar: ahora esas
+  páginas se dan por cerradas (`closed` en `engine.ts`, con su test). La suite pasa dos veces
+  seguidas con código 0.

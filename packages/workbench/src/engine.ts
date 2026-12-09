@@ -231,6 +231,12 @@ export async function runCriterion(
   return { ...again, ms: first.ms + again.ms };
 }
 
+/**
+ * `page`, closed. A page whose browser is already gone (the session ends while a run is on its
+ * way) refuses to close: it is closed all the same, and the refusal goes nowhere (finding 131).
+ */
+const closed = (page: PageLike): Promise<void> => page.close().catch(() => undefined);
+
 async function runOnce(
   browser: BrowserLike,
   origin: string,
@@ -275,7 +281,7 @@ async function runOnce(
   const people = new Map<string, Person>();
   // A cancel closes every page under the run: whatever it was waiting on rejects, and it ends.
   const cancel = (): void => {
-    for (const one of people.values()) void one.page.close();
+    for (const one of people.values()) void closed(one.page);
   };
   signal?.addEventListener('abort', cancel, { once: true });
   /** A cancel that came while a page was opening has already fired: no listener hears it. */
@@ -505,7 +511,7 @@ async function runOnce(
     return done({ verdict: 'error', error: firstLine(error), problem: runProblem(error) });
   } finally {
     signal?.removeEventListener('abort', cancel);
-    await Promise.all([...people.values()].map((one) => one.page.close()));
+    await Promise.all([...people.values()].map((one) => closed(one.page)));
     app?.bench.end(id);
   }
 }

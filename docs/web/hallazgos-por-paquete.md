@@ -33,14 +33,14 @@ aparece.
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 7 | 7 |  | 0 |
-| @fudic/spec y @fudic/workbench | 5 | 4 |  | 1 |
+| @fudic/spec y @fudic/workbench | 5 | 5 |  | 0 |
 | @fudic/cli | 46 | 46 |  | 0 |
 | @fudic/mcp | 10 | 10 |  | 0 |
 | @fudic/language-server | 3 | 3 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **185** | **183** |  | **2** |
+| **Total** | **185** | **184** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -273,7 +273,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 45 | `selfTest` se exige y no se ejecuta: deja de exigirse, `FUD0946` retirado |
 | ✅ 46 | Guardar `bench.js` no vuelve a ejecutar; `pass: false` en un `given` o un `when` no para el criterio |
 | ✅ 105 | El primer `fudic spec` de un proyecto nuevo acaba en error (Vite optimiza a mitad de la ejecución) |
-| 131 | Los tests del workbench sobre `examples/basic` fallan cuando hay carga |
+| ✅ 131 | Los tests del workbench sobre `examples/basic` fallan cuando hay carga |
 
 ### @fudic/cli (43)
 

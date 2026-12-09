@@ -191,6 +191,30 @@ describe('runCriterion, on a page without a browser — criterion 12', () => {
     expect(browser.opened).toBe(1);
   });
 
+  it('a cancel while the browser is closing leaves no rejection behind: its pages are closed already (finding 131)', async () => {
+    const page = fakePage();
+    page.close = async () => {
+      page.closed = true;
+      throw new Error('page.close: Target page, context or browser has been closed');
+    };
+    const controller = new AbortController();
+    const unhandled: unknown[] = [];
+    const listen = (reason: unknown): void => void unhandled.push(reason);
+    process.on('unhandledRejection', listen);
+    try {
+      const cut: Run = async () => {
+        controller.abort();
+        return { pass: true, evidence: 'cut' };
+      };
+      await runCriterion(fakeBrowser(page), ORIGIN, criterion([{ block: 'when', term: 'cut', args: [] }]), terms({ cut }), [HOST], controller.signal);
+      await new Promise((settle) => setTimeout(settle, 20));
+    } finally {
+      process.off('unhandledRejection', listen);
+    }
+    expect(page.closed).toBe(true);
+    expect(unhandled).toEqual([]);
+  });
+
   it('a step that throws cuts the criterion in error, with its first line, even after a red then', async () => {
     const page = fakePage();
     const { result } = await run(
