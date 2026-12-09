@@ -6,7 +6,9 @@
 
 import {
   cacheControl,
+  COEP_VALUES,
   COOP_VALUES,
+  CORP_VALUES,
   NOSNIFF_VALUES,
   oneOf,
   permissionsPolicy,
@@ -34,6 +36,8 @@ const TABLE: readonly KnownHeader[] = [
   { name: 'Reporting-Endpoints', separator: ', ', check: () => [] },
   { name: 'Strict-Transport-Security', check: strictTransportSecurity },
   { name: 'Cross-Origin-Opener-Policy', check: oneOf(COOP_VALUES), values: COOP_VALUES },
+  { name: 'Cross-Origin-Embedder-Policy', check: oneOf(COEP_VALUES), values: COEP_VALUES },
+  { name: 'Cross-Origin-Resource-Policy', check: oneOf(CORP_VALUES), values: CORP_VALUES },
   { name: 'Referrer-Policy', check: referrerPolicy, values: REFERRER_VALUES },
   { name: 'X-Content-Type-Options', check: oneOf(NOSNIFF_VALUES), values: NOSNIFF_VALUES },
 ];

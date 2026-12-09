@@ -21,6 +21,8 @@ export default defineConfig({
         // New code is born at 100 (SDD-00): `swbuild.ts` arrived with BUG-03, so the
         // floor it was written under is the one it keeps.
         'src/swbuild.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // New code is born at 100 (CLAUDE.md): Subresource Integrity (finding 128).
+        'src/sri.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         // SDD-84: the app's headers in the build, born at 100.
         'src/headers.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         // Finding 1 of the website: the preview compresses what it serves, born at 100.

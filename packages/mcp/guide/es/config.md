@@ -111,6 +111,7 @@ X-Custom: anything
 /**
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff
+  Cross-Origin-Resource-Policy: same-origin
 
 /assets/**
 /_fudic/**
@@ -130,14 +131,20 @@ X-Custom: anything
 - La plantilla da un año a todo lo que el build nombra con hash: `/assets/**`, el runtime
   (`/_fudic/**`) y los scripts de cada página (`/fudic-main-*.js`, `/fudic-boot-*.js`).
 
-La plantilla de `page.headers` es la CSP estricta que pide Lighthouse:
+La plantilla de `page.headers` es la CSP estricta que pide Lighthouse, y la que HTTP Observatory puntúa más alto:
 
 ```text path=page.headers
 Content-Security-Policy:
-  default-src 'self'
+  default-src 'none'
   script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
-  style-src 'self' 'unsafe-inline'
+  style-src 'self' 'nonce-{nonce}'
+  style-src-attr 'unsafe-inline'
   img-src 'self' data:
+  font-src 'self'
+  connect-src 'self'
+  manifest-src 'self'
+  worker-src 'self'
+  form-action 'self'
   object-src 'none'
   base-uri 'none'
   frame-ancestors 'none'
@@ -145,11 +152,17 @@ Content-Security-Policy:
   trusted-types fudic
 Referrer-Policy: strict-origin-when-cross-origin
 Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: credentialless
+Cross-Origin-Resource-Policy: same-origin
 X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 ```
 
 - Para cargar imágenes de otro sitio, añádelo a `img-src`: `img-src 'self' data: https://cdn.example.com`.
+- Cada tipo de fichero que carga la página tiene su directiva, y `default-src 'none'` bloquea el resto: una fuente de otro sitio va en `font-src`, un `fetch` a otra API en `connect-src`, un formulario que envía a otro sitio en `form-action`.
+- Un `<style>` solo carga con el nonce, que fudic escribe por su cuenta; `style-src-attr 'unsafe-inline'` deja funcionar los atributos `style="…"`.
+- `Cross-Origin-Embedder-Policy: credentialless` carga lo que viene de otro origen sin cookies. Un `<iframe>` de otro sitio (un vídeo, un mapa) necesita que ese sitio envíe también la cabecera: quita la línea si la página incrusta uno.
+- `Cross-Origin-Resource-Policy: same-origin` (también en `assets.headers`) impide que otros sitios carguen tus ficheros: `cross-origin` si tienen que hacerlo.
 - Un login en un popup necesita `Cross-Origin-Opener-Policy: same-origin-allow-popups`.
 - Borra la línea de HSTS si ya la envía un proxy, o si un subdominio se sirve por HTTP.
 - En `vite dev` la página sale sin su CSP y sin HSTS; `vite preview` las envía todas.

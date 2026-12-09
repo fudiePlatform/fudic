@@ -19,6 +19,12 @@ export const REFERRER_VALUES = [
   'unsafe-url',
 ] as const;
 
+/** `Cross-Origin-Embedder-Policy`: what may load into the page from another origin. */
+export const COEP_VALUES = ['credentialless', 'require-corp', 'unsafe-none'] as const;
+
+/** `Cross-Origin-Resource-Policy`: which origins may load this response. */
+export const CORP_VALUES = ['same-origin', 'same-site', 'cross-origin'] as const;
+
 /** `X-Content-Type-Options` has one value. */
 export const NOSNIFF_VALUES = ['nosniff'] as const;
 

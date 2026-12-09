@@ -32,6 +32,14 @@ export const HEADER_DOCS: Readonly<Record<string, { readonly name: string; reado
     name: 'Cross-Origin-Opener-Policy',
     text: 'Whether a window this page opens, or that opens it, shares its browsing context group. With a login in a popup, `same-origin-allow-popups`.',
   },
+  'cross-origin-embedder-policy': {
+    name: 'Cross-Origin-Embedder-Policy',
+    text: 'What the page may load from another origin. `credentialless` loads it without cookies; `require-corp` only what sends its `Cross-Origin-Resource-Policy`. A frame from another origin needs this header too.',
+  },
+  'cross-origin-resource-policy': {
+    name: 'Cross-Origin-Resource-Policy',
+    text: 'Which origins may load this response. `same-origin`: only your own pages; `cross-origin` if other sites embed your files.',
+  },
   'referrer-policy': {
     name: 'Referrer-Policy',
     text: 'What the `Referer` of a request says. `back` reads the path within the origin: `no-referrer`, `origin` and `strict-origin` leave it empty.',

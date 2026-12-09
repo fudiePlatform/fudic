@@ -89,6 +89,8 @@ describe('vite build — the headers of the app (SDD-84)', () => {
       'Content-Security-Policy',
       'Referrer-Policy',
       'Cross-Origin-Opener-Policy',
+      'Cross-Origin-Embedder-Policy',
+      'Cross-Origin-Resource-Policy',
       'X-Content-Type-Options',
       'Strict-Transport-Security',
     ]);
@@ -99,7 +101,7 @@ describe('vite build — the headers of the app (SDD-84)', () => {
       { pattern: '/fudic-boot-*.js', headers: immutable },
       { pattern: '/assets/**', headers: immutable },
       { pattern: '/_fudic/**', headers: immutable },
-      { pattern: '/**', headers: { 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' } },
+      { pattern: '/**', headers: { 'Cache-Control': 'no-cache', 'Cross-Origin-Resource-Policy': 'same-origin', 'X-Content-Type-Options': 'nosniff' } },
     ]);
     const server = readFileSync(join(template.root, '.fudic', 'edge', 'server.mjs'), 'utf8');
     expect(server).toContain(`headers: ${JSON.stringify(manifest.headers)},`);

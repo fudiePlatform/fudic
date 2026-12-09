@@ -38,8 +38,9 @@ function app(files: Readonly<Record<string, string>> = {}, sw = true): HeadersRe
 const codes = (diagnostics: readonly { readonly code: string }[]): readonly string[] => diagnostics.map((d) => d.code);
 const polyfill: CspNeed = { loads: 'inline-script', piece: 'the style polyfill' };
 const policy: CspNeed = { loads: 'policy', policy: 'fudic', piece: 'the Trusted Types policy' };
-/** What a hydrating page of the template needs. */
-const hydrating: readonly CspNeed[] = [polyfill, policy];
+const styles: CspNeed = { loads: 'inline-style', piece: 'the style modules' };
+/** What a hydrating page of the template needs: its components' styles are `<style>` elements too. */
+const hydrating: readonly CspNeed[] = [polyfill, policy, styles];
 
 describe('what the manifest carries', () => {
   it('each file by name, and the rules of assets.headers most specific first', () => {
@@ -52,7 +53,13 @@ describe('what the manifest carries', () => {
 
   it('dev, without the page CSP nor HSTS; the rest as it is (criterion 28)', () => {
     const headers = devHeadersOf(manifestHeadersOf(app().config));
-    expect(Object.keys(headers.page)).toEqual(['Referrer-Policy', 'Cross-Origin-Opener-Policy', 'X-Content-Type-Options']);
+    expect(Object.keys(headers.page)).toEqual([
+      'Referrer-Policy',
+      'Cross-Origin-Opener-Policy',
+      'Cross-Origin-Embedder-Policy',
+      'Cross-Origin-Resource-Policy',
+      'X-Content-Type-Options',
+    ]);
     expect(headers.sw).toEqual(manifestHeadersOf(app().config).sw);
   });
 

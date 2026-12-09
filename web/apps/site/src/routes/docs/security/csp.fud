@@ -27,6 +27,7 @@
         <li><a href="#nonce">El nonce</a></li>
         <li><a href="#origin">Añadir un origen</a></li>
         <li><a href="#checks">Lo que falta y lo que sobra</a></li>
+        <li><a href="#integrity">La integridad de los scripts</a></li>
         <li><a href="#dev">En desarrollo</a></li>
         <li><a href="#service-worker">El Service Worker</a></li>
         <li><a href="#details">Detalles</a></li>
@@ -37,7 +38,7 @@
 
 <h1>La CSP</h1>
 
-<p>La plantilla trae una CSP estricta: solo se ejecutan los scripts que llevan el nonce de esa respuesta. Fudic pone un nonce nuevo en cada respuesta y en sus propios scripts. Como el build sabe qué mete en la página, avisa de qué le falta a la política y de qué le sobra.</p>
+<p>La plantilla trae una CSP estricta: no se carga nada que la política no nombre, y solo se ejecutan los scripts y se aplican las etiquetas <code>&lt;style&gt;</code> que llevan el nonce de esa respuesta. Fudic pone un nonce nuevo en cada respuesta, en sus propios scripts y en sus estilos. Como el build sabe qué mete en la página, avisa de qué le falta a la política y de qué le sobra.</p>
 
 <h2 id="what">Qué es una CSP</h2>
 
@@ -47,10 +48,16 @@
 
 <ui-code>
 <pre><code>Content-Security-Policy:
-  default-src 'self'
+  default-src 'none'
   script-src 'nonce-&#123;nonce&#125;' 'strict-dynamic' 'unsafe-inline' https:
-  style-src 'self' 'unsafe-inline'
+  style-src 'self' 'nonce-&#123;nonce&#125;'
+  style-src-attr 'unsafe-inline'
   img-src 'self' data:
+  font-src 'self'
+  connect-src 'self'
+  manifest-src 'self'
+  worker-src 'self'
+  form-action 'self'
   object-src 'none'
   base-uri 'none'
   frame-ancestors 'none'
@@ -60,17 +67,20 @@
 
 <ul>
   <li><strong><code>script-src</code></strong>: solo los scripts con el nonce y, por <code>'strict-dynamic'</code>, los que ellos carguen. <code>'unsafe-inline'</code> y <code>https:</code> solo cuentan en navegadores antiguos sin nonces: uno que entiende el nonce los ignora.</li>
-  <li><strong><code>style-src</code></strong>: las hojas del propio origen y los estilos en línea, que usan los componentes (<a href="/docs/styles#style-attribute">El CSS de un componente</a>).</li>
-  <li><strong><code>default-src</code> e <code>img-src</code></strong>: todo lo demás solo puede venir del propio origen, y las imágenes pueden venir también de <code>data:</code>.</li>
+  <li><strong><code>default-src 'none'</code></strong>: lo que la política no nombra no se carga. Cada tipo de recurso que usa la página tiene su directiva.</li>
+  <li><strong><code>style-src</code></strong>: las hojas del propio origen y las etiquetas <code>&lt;style&gt;</code> con el nonce, que Fudic escribe en las de cada componente.</li>
+  <li><strong><code>style-src-attr</code></strong>: los atributos <code>style="…"</code>, que el nonce no puede cubrir y que los componentes pueden usar (<a href="/docs/styles#style-attribute">El CSS de un componente</a>). Es la única puerta en línea que queda abierta, y solo para ese atributo: una etiqueta <code>&lt;style&gt;</code> colada no se aplica.</li>
+  <li><strong><code>img-src</code>, <code>font-src</code>, <code>connect-src</code>, <code>manifest-src</code> y <code>worker-src</code></strong>: las imágenes, las fuentes, las peticiones con <code>fetch</code>, el manifiesto y el Service Worker solo pueden venir del propio origen. Las imágenes pueden venir también de <code>data:</code>.</li>
+  <li><strong><code>form-action 'self'</code></strong>: un formulario solo puede enviarse a tu propio origen.</li>
   <li><strong><code>object-src</code>, <code>base-uri</code> y <code>frame-ancestors</code></strong> a <code>'none'</code>: sin plugins, sin un <code>&lt;base&gt;</code> que cambie a dónde apuntan los enlaces y sin que otra web meta la tuya en un marco.</li>
   <li><strong><code>require-trusted-types-for</code> y <code>trusted-types</code></strong>: el HTML solo entra por una política con nombre (<a href="/docs/security/trusted-types">HTML seguro</a>).</li>
 </ul>
 
-<p>Es la política que pide Lighthouse en su auditoría de buenas prácticas.</p>
+<p>Es la política que pide Lighthouse en su auditoría de buenas prácticas, y la que más puntúa <a href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener">HTTP Observatory</a>: junto con el resto de la plantilla, una app de Fudic saca 155, con los 12 tests en verde. Lo que falta hasta el máximo no depende de Fudic, y lo cuenta <a href="/docs/security/headers#observatory">Las cabeceras</a>.</p>
 
 <h2 id="nonce">El nonce</h2>
 
-<p>Un <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce" target="_blank" rel="noopener">nonce</a> es un valor al azar que cambia en cada respuesta. En <code>page.headers</code> se escribe <code>'nonce-&#123;nonce&#125;'</code>, y Fudic lo rellena en la cabecera y en el atributo <code>nonce</code> de cada script que pone: el runtime, el import map y el polyfill de estilos. Un script colado no sabe el nonce, así que no se ejecuta.</p>
+<p>Un <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce" target="_blank" rel="noopener">nonce</a> es un valor al azar que cambia en cada respuesta. En <code>page.headers</code> se escribe <code>'nonce-&#123;nonce&#125;'</code>, y Fudic lo rellena en la cabecera y en el atributo <code>nonce</code> de cada script y de cada <code>&lt;style&gt;</code> que pone: el runtime, el import map, el polyfill de estilos y los estilos de cada componente. Un script o un estilo colado no sabe el nonce, así que no se ejecuta.</p>
 
 <p>También una página pintada en el build lleva un nonce nuevo en cada visita: el servidor, o el Service Worker, lo pone al responder.</p>
 
@@ -83,7 +93,7 @@
 &lt;/head&gt;</code></pre>
 </ui-code>
 
-<p>No hace falta tocar <code>script-src</code>: con <code>'strict-dynamic'</code>, lo que cuenta es el nonce y no el host. Lo que ese script pida después con <code>fetch</code> sí depende de <code>connect-src</code>. La plantilla no la escribe, así que vale lo que dice <code>default-src 'self'</code>: si el script llama a su propio servidor, añade el host de ese servidor.</p>
+<p>No hace falta tocar <code>script-src</code>: con <code>'strict-dynamic'</code>, lo que cuenta es el nonce y no el host. Lo que ese script pida después con <code>fetch</code> sí depende de <code>connect-src</code>, que en la plantilla solo deja el propio origen: si el script llama a su propio servidor, añade el host de ese servidor.</p>
 
 <h2 id="origin">Añadir un origen</h2>
 
@@ -92,6 +102,8 @@
 <ui-code>
 <pre><code>  img-src 'self' data: https://images.example.com</code></pre>
 </ui-code>
+
+<p>Con <code>default-src 'none'</code>, lo que no tiene directiva no se carga. Una fuente de un CDN va en <code>font-src</code>, un vídeo en <code>media-src</code>, un <code>&lt;iframe&gt;</code> en <code>frame-src</code> y un formulario que envía a otro sitio en <code>form-action</code>. El navegador lo dice en la consola, con la directiva que lo bloqueó.</p>
 
 <h2 id="checks">Lo que falta y lo que sobra</h2>
 
@@ -104,6 +116,12 @@
 </ul>
 
 <p>El navegador ignora lo que la propia política deja sin efecto, y el editor también lo ignora: <code>'unsafe-inline'</code> junto a un nonce no da aviso.</p>
+
+<h2 id="integrity">La integridad de los scripts</h2>
+
+<p>El build escribe en el script de cada página el atributo <code>integrity</code>, con el hash del fichero tal como quedó en el disco. El navegador lo comprueba antes de ejecutarlo: si alguien cambia el fichero en el servidor o por el camino, no se ejecuta. Es <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity" target="_blank" rel="noopener">Subresource Integrity</a>, y Fudic lo pone sin que lo pidas.</p>
+
+<p>Un hosting que reescriba los ficheros JavaScript al servirlos, por ejemplo minificándolos otra vez, cambia el hash y la página deja de hidratarse. Desactiva esa opción en el hosting: el build ya los deja minificados.</p>
 
 <h2 id="dev">En desarrollo</h2>
 

@@ -22,7 +22,7 @@ aparece.
 | @fudic/compiler | 27 | 26 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 24 | 24 |  | 0 |
+| @fudic/vite | 26 | 25 |  | 1 |
 | @fudic/config | 6 | 6 |  | 0 |
 | @fudic/server | 5 | 4 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
@@ -40,7 +40,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **181** | **179** |  | **2** |
+| **Total** | **183** | **180** |  | **3** |
 
 ## Cómo se arreglan
 
@@ -89,7 +89,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 9 | No hay `fudic build` para las mismas apps | CLI-11 |
 | 10 | La plantilla trae `Strict-Transport-Security` y Fudic no sirve HTTPS | CLI-27 |
 | 11 | HTTP Observatory echa en falta `X-Content-Type-Options` | 95 |
-| 12 | HTTP Observatory da 120: tiene que dar el máximo posible, y lo que no se pueda, documentado | 128 |
+| 12 | HTTP Observatory da 120: tiene que dar el máximo posible, y lo que no se pueda, documentado | ✅ 128 (155/100) |
 
 ## Clasificación
 
@@ -141,7 +141,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 57 | FUD1152 con `<` sobre un `const` cuyo tipo es un literal |
 | ✅ 70 | Un fixture que no da una prop obligatoria no es un error: `$Props` llega como `any` a los `.ts` (desde `testing`) |
 
-### @fudic/vite (24)
+### @fudic/vite (26)
 
 | Nº | Hallazgo |
 |---|---|
@@ -169,6 +169,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 114 | El plugin no reconocía el server root con la unidad en otra caja (con los fallos del MCP) |
 | ✅ 115 | Diez tests de `plugin.test.ts` fallan desde `c:\` |
 | ✅ 116 | Tres ficheros de i18n fallan en la suite completa y pasan solos |
+| ✅ 128 | HTTP Observatory da 120: la CSP, COEP, CORP y SRI (→ `config`, `compiler`, `language-server`, la guía del MCP) |
+| 129 | En `fudic dev`, la fuente de una app con base sale sin la base |
 
 ### @fudic/config (6)
 

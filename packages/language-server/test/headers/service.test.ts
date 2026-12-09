@@ -215,7 +215,9 @@ describe("what the build's needs say, from .fudic/csp-needs.json (criteria 10, 1
     const actions = await bulbs(serviceOver(files), doc, found[0]!.range);
     expect(applied(doc, actions.find((a) => a.title === "Remove 'unsafe-eval'")!)).toContain("  script-src 'self'\n");
     // And a page with nothing that hydrates: its nonce is kept for nothing.
+    // And a page with nothing that hydrates: its nonces, of scripts and of styles, are kept for nothing.
     expect((await page(HEADERS_TEMPLATES.page, files)).filter((d) => d.startsWith('FUD1556'))).toEqual([
+      "FUD1556 'nonce-{nonce}'",
       "FUD1556 'nonce-{nonce}'",
       'FUD1556 fudic',
     ]);
@@ -375,6 +377,17 @@ describe('the completion (§3.8, criterion 33)', () => {
     const cache = (await complete('assets.headers', '/assets/**\n  Cache-Control: public,\n    max|'))!;
     expect(cache.labels).toEqual(expect.arrayContaining(['max-age', 'immutable', 'no-cache']));
     expect(cache.replaces).toBe('max');
+  });
+
+  it('what HTTP Observatory scores, completed (finding 128): COEP, CORP and the directives of the template', async () => {
+    expect((await complete('page.headers', 'Cross|'))!.labels).toEqual(
+      expect.arrayContaining(['Cross-Origin-Embedder-Policy', 'Cross-Origin-Resource-Policy']),
+    );
+    expect((await complete('page.headers', 'Cross-Origin-Embedder-Policy: |'))!.labels).toEqual(['credentialless', 'require-corp', 'unsafe-none']);
+    expect((await complete('assets.headers', '/**\n  Cross-Origin-Resource-Policy: |'))!.labels).toEqual(['same-origin', 'same-site', 'cross-origin']);
+    expect((await complete('page.headers', 'Content-Security-Policy:\n  style-src-|'))!.labels).toEqual(expect.arrayContaining(['style-src-attr', 'style-src-elem']));
+    expect((await complete('page.headers', 'Content-Security-Policy:\n  form-|'))!.labels).toContain('form-action');
+    expect((await complete('page.headers', "Content-Security-Policy:\n  style-src 'self' |"))!.labels).toContain("'nonce-{nonce}'");
   });
 
   it('nothing in a comment, on a path, in the value of a header it does not know, or with no header above', async () => {

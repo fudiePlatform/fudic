@@ -44,19 +44,27 @@ describe('the templates', () => {
       'Content-Security-Policy',
       'Referrer-Policy',
       'Cross-Origin-Opener-Policy',
+      'Cross-Origin-Embedder-Policy',
+      'Cross-Origin-Resource-Policy',
       'X-Content-Type-Options',
       'Strict-Transport-Security',
     ]);
+    // What HTTP Observatory scores highest (finding 128): nothing by default, <style> by nonce,
+    // only the `style="…"` attributes inline, and forms to the page's own origin.
     expect(entries[0]!.value).toBe(
-      "default-src 'self'; script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types fudic",
+      "default-src 'none'; script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:; style-src 'self' 'nonce-{nonce}'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types fudic",
     );
+    expect(entries.find((e) => e.name === 'Cross-Origin-Embedder-Policy')!.value).toBe('credentialless');
+    expect(entries.find((e) => e.name === 'Cross-Origin-Resource-Policy')!.value).toBe('same-origin');
+    // The template is clean for the editor too: no value it would flag.
+    expect(parseHeaders('page', HEADERS_TEMPLATES.page).diagnostics).toEqual([]);
   });
 
   it("assets: no-cache and nosniff by default, a year on what the build names with a hash, fudic's files among it", () => {
     const { entries } = parseHeaders('assets', HEADERS_TEMPLATES.assets);
     const year = ['Cache-Control: public, max-age=31536000, immutable'];
     expect(entries.map((r) => [r.pattern, r.headers.map((h) => `${h.name}: ${h.value}`)])).toEqual([
-      ['/**', ['Cache-Control: no-cache', 'X-Content-Type-Options: nosniff']],
+      ['/**', ['Cache-Control: no-cache', 'X-Content-Type-Options: nosniff', 'Cross-Origin-Resource-Policy: same-origin']],
       ['/assets/**', year],
       ['/_fudic/**', year],
       ['/fudic-main-*.js', year],
@@ -216,6 +224,17 @@ describe('values (criterion 8)', () => {
     expect(found('page', 'Cross-Origin-Opener-Policy: same-site\n')).toEqual([['FUD1543', 'same-site']]);
     expect(parseHeaders('page', 'Cross-Origin-Opener-Policy: same-site').diagnostics[0]!.message).toContain('expected same-origin, same-origin-allow-popups');
     expect(codes('page', 'Cross-Origin-Opener-Policy: same-origin; report-to="coop"\n')).toEqual([]);
+  });
+
+  it('COEP and CORP: their values, and one they do not take is FUD1543 (finding 128)', () => {
+    for (const value of ['credentialless', 'require-corp', 'unsafe-none']) {
+      expect(codes('page', `Cross-Origin-Embedder-Policy: ${value}\n`)).toEqual([]);
+    }
+    expect(found('page', 'Cross-Origin-Embedder-Policy: same-origin\n')).toEqual([['FUD1543', 'same-origin']]);
+    for (const value of ['same-origin', 'same-site', 'cross-origin']) {
+      expect(codes('assets', `/**\n  Cross-Origin-Resource-Policy: ${value}\n`)).toEqual([]);
+    }
+    expect(found('page', 'Cross-Origin-Resource-Policy: none\n')).toEqual([['FUD1543', 'none']]);
   });
 
   it('Cache-Control: known directives, numbers where they go', () => {

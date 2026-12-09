@@ -108,6 +108,7 @@ X-Custom: anything
 /**
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff
+  Cross-Origin-Resource-Policy: same-origin
 
 /assets/**
 /_fudic/**
@@ -127,14 +128,20 @@ X-Custom: anything
 - The template gives a year to everything the build names with a hash: `/assets/**`, the runtime
   (`/_fudic/**`) and the scripts of each page (`/fudic-main-*.js`, `/fudic-boot-*.js`).
 
-The template of `page.headers` is the strict CSP Lighthouse asks for:
+The template of `page.headers` is the strict CSP Lighthouse asks for, and what HTTP Observatory scores highest:
 
 ```text path=page.headers
 Content-Security-Policy:
-  default-src 'self'
+  default-src 'none'
   script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
-  style-src 'self' 'unsafe-inline'
+  style-src 'self' 'nonce-{nonce}'
+  style-src-attr 'unsafe-inline'
   img-src 'self' data:
+  font-src 'self'
+  connect-src 'self'
+  manifest-src 'self'
+  worker-src 'self'
+  form-action 'self'
   object-src 'none'
   base-uri 'none'
   frame-ancestors 'none'
@@ -142,11 +149,17 @@ Content-Security-Policy:
   trusted-types fudic
 Referrer-Policy: strict-origin-when-cross-origin
 Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: credentialless
+Cross-Origin-Resource-Policy: same-origin
 X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 ```
 
 - To load images from another site, add it to `img-src`: `img-src 'self' data: https://cdn.example.com`.
+- Each kind of file the page loads has its own directive, and `default-src 'none'` blocks the rest: a font from another site goes in `font-src`, a `fetch` to another API in `connect-src`, a form that posts elsewhere in `form-action`.
+- A `<style>` only loads with the nonce, which fudic writes by itself; `style-src-attr 'unsafe-inline'` keeps `style="…"` attributes working.
+- `Cross-Origin-Embedder-Policy: credentialless` loads what comes from another origin without cookies. An `<iframe>` of another site (a video, a map) needs that site to send the header too: remove the line if the page embeds one.
+- `Cross-Origin-Resource-Policy: same-origin` (also in `assets.headers`) stops other sites from loading your files: `cross-origin` if they must.
 - A login in a popup needs `Cross-Origin-Opener-Policy: same-origin-allow-popups`.
 - Delete the HSTS line if a proxy already sends it, or a subdomain is served over HTTP.
 - Under `vite dev` the page goes without its CSP and without HSTS; `vite preview` sends them all.

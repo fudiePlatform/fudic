@@ -2434,3 +2434,28 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   cabeceras» o «La CSP» con su motivo, y medido otra vez con Observatory para dejar aquí la cifra.
 - **Para medirlo.** La lista completa de tests de una medición, con el nombre de cada resultado
   (`csp-…`, `sri-…`, `corp-…`, `coep-…`), para cuadrar el máximo real.
+- **Resuelto el 2026-12-09.** La web da **155/100, 12 de 12**, medida por Pedro en Observatory con
+  `fudic preview --https` y un túnel. La plantilla de `page.headers` (`fudic new`, la web y
+  `examples/basic`) trae `default-src 'none'` con cada directiva nombrada, los `<style>` por nonce,
+  `style-src-attr 'unsafe-inline'` para los atributos `style="…"` (decisión de Pedro: se siguen
+  permitiendo, y el nonce no los cubre), `form-action 'self'`,
+  `Cross-Origin-Embedder-Policy: credentialless` y `Cross-Origin-Resource-Policy: same-origin`
+  (también en el `/**` de `assets.headers`). El build escribe el `integrity` de `fudic-main` y
+  `fudic-boot`, calculado sobre el fichero ya escrito (`packages/vite/src/sri.ts`). El editor
+  completa y comprueba las dos cabeceras nuevas. Comprobado en Chrome sin ninguna violación de la
+  CSP en 26 páginas de la web y las 30 de `examples/basic` (con formularios y Service Worker), y en
+  `fudic dev`. Los 10 puntos que faltan hasta 165 no dependen de Fudic, y lo cuenta «Las
+  cabeceras»: la precarga de HSTS (el dominio, al publicar) y las cookies (solo si la página pone
+  alguna). Los `page.headers` de las soluciones de los tutoriales siguen con la plantilla anterior,
+  porque salieron de una ejecución real; se ponen al día cuando se retomen. De paso se vio el 129.
+
+## 129. En `fudic dev`, la fuente de una app con base sale sin la base
+
+- **Qué pasó.** Comprobando el hallazgo 128 con `fudic dev --https` desde `web/apps`
+  (2026-12-09): en `/tutorials/`, la página precarga
+  `/tutorials/assets/inter-tight-wght-400-600-2y8XCkcG.woff2`, pero su `@font-face` pide
+  `url(/assets/inter-tight-wght-400-600-2y8XCkcG.woff2)`, sin el base. Chrome avisa de que la
+  precarga no se usa, y la fuente llega de `/assets/`, la de la app de `/`. En el build sale bien:
+  `url(/tutorials/assets/…)`.
+- **Qué debería hacer.** Que en dev la `url()` de la hoja que se mete en la página lleve el base de
+  la app, como en el build.

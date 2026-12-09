@@ -617,6 +617,9 @@ export function writeRuntimeTags(
   const main = parted ? '<script type="module" async' : '<script type="module"';
   w.line('if (io.runtime !== undefined) {');
   w.indent();
+  // Subresource Integrity (finding 128): a build hands the hash of each entry it wrote, and the
+  // tag carries it; dev and a standalone render hand none, and then there is no attribute.
+  w.line("var $integrity = function (v) { return v ? ' integrity=\"' + v + '\"' : ''; };");
   // The `<link rel="alternate" hreflang>` of a page compiled for one of two or more locales
   // (SDD-58 §4.7): the wrapper composes them from the request's URL, and they go where the
   // runtime goes. Written only then, so every other page stays byte for byte what it was.
@@ -627,7 +630,7 @@ export function writeRuntimeTags(
   w.line("if (io.runtime.boot !== '') {");
   w.indent();
   w.line(
-    "head += '<script type=\"module\"' + $nonce + ' src=\"' + io.runtime.boot + '\"></script>';",
+    "head += '<script type=\"module\"' + $nonce + ' src=\"' + io.runtime.boot + '\"' + $integrity(io.runtime.bootIntegrity) + '></script>';",
   );
   w.dedent();
   w.line('}');
@@ -641,7 +644,7 @@ export function writeRuntimeTags(
     w.line(
       "head += io.runtime.pieces.map(function (u) { return '<link rel=\"modulepreload\" fetchpriority=\"low\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
     );
-    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"></script>';`);
+    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';`);
   }
   if (hydrates && form === 'inline') {
     // The nonce, because an inline module is exactly what a strict `script-src` refuses
@@ -656,7 +659,7 @@ export function writeRuntimeTags(
     w.dedent();
     w.line('} else {');
     w.indent();
-    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"></script>';`);
+    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';`);
     w.dedent();
     w.line('}');
   }
