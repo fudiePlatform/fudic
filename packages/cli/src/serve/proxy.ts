@@ -184,9 +184,14 @@ function forward(req: ProxyRequest, res: ProxyResponse, ports: readonly number[]
   });
   // The browser cancelled — a search superseded by the next key —: the app is told so, as it is
   // in production, and its `ctx.signal` aborts instead of the handler running to the end.
+  // Over HTTP/2 a stream the browser reset still closes with `writableFinished` set, so the end
+  // is tracked here, and the reset itself (`aborted`) cuts too.
+  let finished = false;
+  res.on('finish', () => (finished = true));
   res.on('close', () => {
-    if (!res.writableFinished) upstream.destroy();
+    if (!finished) upstream.destroy();
   });
+  req.on('aborted', () => upstream.destroy());
   if (rest.length > 0) upstream.end();
   else req.pipe(upstream);
 }
