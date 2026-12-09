@@ -106,6 +106,53 @@ export const CHECKS = {
       ],
     },
   ],
+  snippets: [
+    {
+      path: '/',
+      contains: [
+        '<dl> <dt>Plan</dt> <dd>Basic</dd> <dt>Users</dt> <dd>Up to 5</dd> <dt>Price</dt> <dd>$9 a month</dd> </dl>',
+      ],
+      absent: ['@render', '@snippet', '<script type="module"'],
+    },
+  ],
+  'attributes-and-classes': [
+    {
+      path: '/',
+      contains: [
+        '<p><a href="/blog/first-post" title="My first post">Read it</a></p>',
+        '<button>Save</button><button disabled="">Publish</button>',
+        '<li class="task done">Buy bread</li>',
+      ],
+    },
+    {
+      path: '/',
+      contains: ['<li class="task" style="color: crimson">Write the report</li>'],
+      headers: { 'content-security-policy': "style-src-attr 'unsafe-inline'" },
+      findings: ['6'],
+    },
+  ],
+  'spread-and-rest': [
+    {
+      path: '/',
+      contains: [
+        '<label>Name <input maxlength="20" placeholder="Ana" required=""></label>',
+        '<div class="product"><strong>Keyboard</strong> · $49 Sale </div>',
+        '<div class="product"><strong>Mouse</strong> · $19 Sale </div>',
+        '<div class="product"><strong>Mouse pad</strong> · $0 Sale </div>',
+      ],
+      absent: ['K-01', 'p1'],
+    },
+  ],
+  ref: [
+    {
+      path: '/',
+      contains: [
+        '<myapp-confirm data-fud-id="0" data-fud-adopt="base button dialog p">',
+        '<button type="button">Delete account</button> <dialog><p>Delete your account? This cannot be undone.</p>',
+      ],
+      absent: ['<dialog ref', '@click'],
+    },
+  ],
 };
 
 /**

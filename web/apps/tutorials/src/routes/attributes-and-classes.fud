@@ -7,11 +7,11 @@
 
 <head>
   <title>Atributos, propiedades y clases · Tutoriales de Fudic</title>
-  <meta name="description" content="Da valor a los atributos con expresiones en una plantilla de Fudic, enciende clases con class: y descubre por qué un style no admite expresiones.">
+  <meta name="description" content="Da valor a los atributos con expresiones en una plantilla de Fudic, enciende clases con class: y cambia un estilo con style: en lugar de una expresión dentro del style.">
   <link rel="canonical" href="https://fudic.dev/tutorials/attributes-and-classes">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Atributos, propiedades y clases · Tutoriales de Fudic">
-  <meta property="og:description" content="Atributos con expresiones, atributos booleanos, clases con class: y el style que no admite expresiones.">
+  <meta property="og:description" content="Atributos con expresiones, atributos booleanos, clases con class: y un estilo que cambia con style:.">
   <meta property="og:url" content="https://fudic.dev/tutorials/attributes-and-classes">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -38,14 +38,14 @@
 
 <h1>Atributos, propiedades y clases</h1>
 
-<p class="lede">Das valor a un enlace y a dos botones con expresiones, tachas una tarea con una clase que se enciende sola y ves por qué un color que cambia no va en el <code>style</code>.</p>
+<p class="lede">Das valor a un enlace y a dos botones con expresiones, tachas una tarea con una clase que se enciende sola y pintas otra con un color que sale del código.</p>
 
 <section class="objectives" aria-labelledby="objectives">
   <h2 id="objectives">Objetivos</h2>
   <ul>
     <li>Dar valor a un atributo con <code>@@</code>, solo o mezclado con texto, y saber qué hace un atributo booleano con <code>true</code> y <code>false</code>.</li>
     <li>Distinguir un atributo de una propiedad del DOM.</li>
-    <li>Encender y apagar una clase con <code>class:</code>, y usarla en lugar de un <code>style</code> con expresiones.</li>
+    <li>Encender y apagar una clase con <code>class:</code>, y escribir una propiedad de estilo con <code>style:</code>.</li>
   </ul>
   <p>Necesitas Node.js 22.12 o posterior y pnpm.</p>
 </section>
@@ -53,12 +53,12 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="attributes">2. Atributos con expresiones</h2>
 
@@ -98,7 +98,7 @@ npx fudic dev</code></pre>
 </ul>
 
 <ui-note>
-  <p>El punto que usaste para pasar props a un componente, en un elemento nativo, asigna una propiedad del DOM: <code>&lt;input type="checkbox" .indeterminate=@@partial&gt;</code>. Una propiedad no está en el HTML, así que solo existe en el navegador, cuando el componente se hidrata. En una página como esta, sin nada que hidratar, no se asigna nunca. Para que algo se vea desde el principio, usa el atributo.</p>
+  <p>El punto que usaste para pasar props a un componente, en un elemento nativo, asigna una propiedad del DOM: <code>&lt;input type="checkbox" .indeterminate=@@partial&gt;</code>. Una propiedad no está en el HTML, así que solo existe en el navegador. El input llega como <code>&lt;input type="checkbox"&gt;</code>, y la página trae un script pequeño que asigna la propiedad al cargar. Para que algo se vea antes de que corra ningún script, usa el atributo.</p>
 </ui-note>
 
 <h2 id="classes">3. Enciende clases</h2>
@@ -166,29 +166,17 @@ npx fudic dev</code></pre>
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD0915
   my-app   the typecheck failed: 1 error in 1 file</code></pre>
 
-<p>Un <code>style</code> fijo funciona como en cualquier HTML, pero con una expresión dentro, un valor que llega de fuera podría cargar una URL o romper la página. Lo que cambia se escribe con una clase. Cambia <code>color</code> por una condición:</p>
+<p>Un <code>style</code> fijo funciona como en cualquier HTML, pero con una expresión dentro, un valor que llega de fuera podría cargar una URL o romper la página. En el editor, la bombilla ofrece «Explain FUD0915», y la explicación propone <code>style:prop</code>. Escribe la propiedad <code>color</code> así, en lugar del <code>style</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>  const overdue = true;</code></pre>
+<pre><code>  &lt;li class="task" class:done=@@reportDone style:color=@@color&gt;Write the report&lt;/li&gt;</code></pre>
 </ui-code>
 
-<p>Añade su estilo debajo de <code>.done</code>:</p>
+<p>La terminal vuelve a <code>the typecheck is clean again</code>, y en el código fuente:</p>
 
-<ui-code .path="src/routes/index.fud">
-<pre><code>    .overdue &#123;
-      color: crimson;
-    &#125;</code></pre>
-</ui-code>
+<pre class="output"><code>&lt;li class="task" style="color: crimson"&gt;Write the report&lt;/li&gt;</code></pre>
 
-<p>Y enciende la clase en la tarea, en lugar del <code>style</code>:</p>
-
-<ui-code .path="src/routes/index.fud">
-<pre><code>  &lt;li class="task" class:done=@@reportDone class:overdue=@@overdue&gt;Write the report&lt;/li&gt;</code></pre>
-</ui-code>
-
-<pre class="output"><code>&lt;li class="task overdue"&gt;Write the report&lt;/li&gt;</code></pre>
-
-<p>Write the report sale en rojo. Un elemento lleva tantos <code>class:</code> como necesite, y cada uno enciende la suya. Los atributos, con las URLs que vienen de una expresión, están en <a href="/docs/template-syntax/attributes-and-properties#attributes">Atributos y propiedades</a>.</p>
+<p>Write the report sale en rojo. <code>style:color</code> escribe solo esa propiedad, y Fudic la comprueba antes: un valor con <code>url(…)</code>, un <code>;</code> o llaves no se escribe. Como <code>class:</code>, un elemento lleva tantos <code>style:</code> como necesite. Los atributos, con las URLs que vienen de una expresión, están en <a href="/docs/template-syntax/attributes-and-properties#attributes">Atributos y propiedades</a>.</p>
 
 <h2 id="solution">Solución</h2>
 

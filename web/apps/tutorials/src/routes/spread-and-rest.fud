@@ -53,12 +53,12 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="rest">2. Recoge el resto</h2>
 
@@ -96,7 +96,7 @@ npx fudic dev</code></pre>
 &lt;/myapp-field&gt;</code></pre>
 </ui-code>
 
-<p><code>label</code> es obligatoria, así que el fixture que generó la CLI, que monta el campo sin props, tiene que darla, o el typecheck lo marca con un <code>TS2322</code>:</p>
+<p>Al guardar, la terminal de <code>fudic dev</code> marca el fixture con un <code>TS2322</code>, <code>Property 'label' is missing</code>. <code>label</code> es obligatoria, y el fixture que generó la CLI monta el campo sin props. Dale las cuatro:</p>
 
 <ui-code .path="src/components/myapp-field/myapp-field.fixture.ts">
 <pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
@@ -121,7 +121,7 @@ export default &#123;
 
 <h2 id="spread">3. Pasa objetos enteros</h2>
 
-<p>Ahora el camino contrario: un objeto entero que se reparte en props. Genera una tarjeta de producto y una tienda que las lista, y para <code>fudic dev</code> con Ctrl+C mientras escribes este paso:</p>
+<p>Ahora el camino contrario: un objeto entero que se reparte en props. Genera una tarjeta de producto y una tienda que las lista, y para <code>fudic dev</code> con Ctrl+C mientras escribes este paso. Con el servidor en marcha, el <code>.fudapi</code> nuevo de la tienda no se ve hasta reiniciarlo:</p>
 
 <ui-code>
 <pre><code>npx fudic g component product

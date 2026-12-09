@@ -7,7 +7,7 @@
   const published = true;
   const breadDone = true;
   const reportDone = false;
-  const overdue = true;
+  const color = "crimson";
 }
 
 <head>
@@ -15,9 +15,6 @@
   <style>
     .done {
       text-decoration: line-through;
-    }
-    .overdue {
-      color: crimson;
     }
   </style>
 </head>
@@ -30,5 +27,5 @@
 
 <ul>
   <li class="task" class:done=@breadDone>Buy bread</li>
-  <li class="task" class:done=@reportDone class:overdue=@overdue>Write the report</li>
+  <li class="task" class:done=@reportDone style:color=@color>Write the report</li>
 </ul>

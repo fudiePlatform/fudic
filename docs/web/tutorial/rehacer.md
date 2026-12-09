@@ -19,8 +19,8 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 |---|---|---|---|---|
 | 1 | first-app, first-component, editor | Hecha | ece6b5b4 | 132, CLI-45, CLI-46 (arreglados) |
 | 2 | expressions, if-and-foreach, props, slots | Hecha | 0e5a6671 | 136, 137 (arreglados) |
-| 3 | snippets, attributes-and-classes, spread-and-rest, ref | En marcha | | |
-| 18 | security-headers, observatory, csp, trusted-types | Siguiente: respaldan el A+ con 150 de HTTP Observatory (nº 128 y SDD-91) | | |
+| 3 | snippets, attributes-and-classes, spread-and-rest, ref | Hecha | ver git log | 138, 62 vuelto a salir, `style:` sin documentar |
+| 18 | security-headers, observatory, csp, trusted-types | En marcha: respaldan el A+ con 150 de HTTP Observatory (nº 128 y SDD-91) | | |
 | 4 | raw, await, safe-urls | Pendiente | | |
 | 5 | events, delegation, event-bus, route-events | Pendiente | | |
 | 6 | signals, signal-store, signal-props, route-signals | Pendiente | | |

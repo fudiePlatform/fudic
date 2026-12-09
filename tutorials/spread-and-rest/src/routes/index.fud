@@ -7,6 +7,5 @@
 </head>
 
 <h1>Home</h1>
-
 <myapp-field .label="Name" .placeholder="Ana" .required=true .maxlength=20></myapp-field>
 <myapp-shop></myapp-shop>

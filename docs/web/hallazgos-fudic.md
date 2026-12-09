@@ -1098,6 +1098,15 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que el watcher detecte un `.fudapi` nuevo y regenere sus tipos, como hace
   al cambiar uno que ya existe.
 - **Resuelto el 2026-12-02.** Con `fudic dev` en marcha, crear `index.fudapi`, su handler con `import { load } from "fudic:routes/index"` y enlazarlo desde la página da cero errores y la página con sus datos, sin reiniciar. Y si el `.fudapi` se escribe en dos veces (vacío primero), el typecheck vuelve a mirarlo al completarse (lo del 67).
+- **Vuelto a comprobar (tutorial `spread-and-rest`, 2026-12-09).** Sigue pasando con el `.fudapi`
+  de un componente. Con `fudic dev` en marcha, `fudic g component shop --in src/routes/index.fud`,
+  escribir `myapp-shop.fudapi` y después `myapp-shop.fud` con su `<link rel="server">` y
+  `import type { Product } from "fudic:components/myapp-shop/myapp-shop"`: `TS2307: Cannot find
+  module 'fudic:components/myapp-shop/myapp-shop'` y `FUD1153` sobre `products`, y la página
+  responde 500 con el mismo `TS2307`. `.fudic/api/components/myapp-shop/myapp-shop.d.ts` sí está
+  escrito. Volver a guardar el `.fud` no lo arregla; reiniciar `fudic dev` sí. Reproducido otra vez
+  con un componente mínimo (`myapp-cart`, un `type Item` y un `<p>@item.id</p>`). El tutorial
+  sigue pidiendo parar `fudic dev` en ese paso, ahora diciendo por qué.
 
 ## 63. Componentes generados con `fudic dev` en marcha dan errores falsos hasta reiniciarlo
 
@@ -2632,3 +2641,16 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-12-09.** Las acciones van por distancia de edición a lo escrito y, a igual
   distancia, en el orden del componente: `titel` propone primero `title`, y `fotter`, `footer`.
   La distancia es la de `@fudic/api`, que ahora se exporta, en vez de una copia más.
+
+## 138. `renderSnippet` señala el cuerpo del snippet cuando lo que falla es la llamada del test
+
+- **Qué pasó.** Rehaciendo el tutorial `snippets` (2026-12-09): `fudic g snippet ui row` escribe
+  `row()` y su test, `renderSnippet('./ui.fud', 'row()')`. Al darle a `row` los parámetros
+  `label` y `value` sin tocar el test, `fudic test` falla con
+  `src/snippets/ui.fud:2:3 - error FUD0828: @render row is missing "label", which has no default`
+  (y otra igual para `value`), con el marco sobre `<dt>@label</dt>`. El `@render` al que le faltan
+  los argumentos es el `'row()'` del test, en `ui.test.ts`, no la línea 2 de `ui.fud`.
+- **Cómo se resolvió en el tutorial.** No hace falta: el tutorial cambia el test a la vez que el
+  snippet y no enseña el fallo.
+- **Qué debería hacer.** Que el error señale la llamada del test (`ui.test.ts`, la línea del
+  `renderSnippet`), o al menos diga que la llamada que falla es la que recibió `renderSnippet`.

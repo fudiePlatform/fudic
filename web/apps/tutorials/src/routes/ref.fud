@@ -53,12 +53,12 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="generate">2. Genera el componente</h2>
 
@@ -135,7 +135,15 @@ npx fudic dev</code></pre>
   <li><strong><code>data-fud-id</code> marca un componente que se hidrata.</strong> Como tiene un manejador, Fudic manda su script, que en el navegador conecta el clic y le asigna a <code>dialog</code> su elemento.</li>
 </ul>
 
-<p>Por eso una referencia solo se usa en manejadores y efectos, nunca en la plantilla: el servidor que la pinta no tiene elementos.</p>
+<p>El servidor que pinta la plantilla no tiene elementos. Pruébalo: escribe <code>&lt;p&gt;@@dialog&lt;/p&gt;</code> debajo del botón. Al guardar, la terminal de <code>fudic dev</code> lo rechaza:</p>
+
+<pre class="output"><code>  my-app   src/components/myapp-confirm/myapp-confirm.fud:12:9 - error FUD1157: `dialog` is an element, set by `ref` in the browser: read it in a handler or an effect
+  my-app     12      &lt;p&gt;@@dialog&lt;/p&gt;
+  my-app                 ──────
+  my-app     https://fudic.dev/docs/reference/diagnostics/FUD1157
+  my-app   the typecheck failed: 1 error in 1 file</code></pre>
+
+<p>Una referencia solo se usa en manejadores y efectos, nunca en la plantilla. Quita el <code>&lt;p&gt;</code> y el componente vuelve a funcionar.</p>
 
 <h2 id="loop">5. Un ref en un bucle</h2>
 
