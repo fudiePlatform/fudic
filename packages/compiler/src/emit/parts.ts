@@ -49,6 +49,15 @@ export const HEAD_NEEDS = {
   importMap: [{ loads: 'inline-script', piece: 'the import map' }],
 } as const satisfies Readonly<Record<string, readonly CspNeed[]>>;
 
+/**
+ * A `<script>` a route or a layout writes in its body carries the response's nonce as in the head
+ * (finding 97), so the policy has to let it in too (`bodyScriptNeeds`).
+ */
+const BODY_NEEDS = {
+  script: [{ loads: 'script', piece: 'a <script src> of the body' }],
+  inlineScript: [{ loads: 'inline-script', piece: 'a <script> of the body' }],
+} as const satisfies Readonly<Record<string, readonly CspNeed[]>>;
+
 /** Each need once, in the order first met: what an emit output carries. */
 export function uniqueNeeds(needs: readonly CspNeed[]): readonly CspNeed[] {
   const seen = new Map<string, CspNeed>();
@@ -366,6 +375,18 @@ const CODE_TYPE = /^(?:|module|(?:text|application)\/(?:x-)?(?:java|ecma)script)
  * the page, never run, and a policy does not look at it. A `type` that is not written down, or is
  * interpolated, is code: what is not known is given the nonce rather than left to be refused.
  */
+export function bodyScriptNeeds(nodes: readonly HtmlContent[]): readonly CspNeed[] {
+  const out: CspNeed[] = [];
+  for (const node of nodes) {
+    if (node.type !== 'element') continue;
+    const needs = headScriptNeeds(node);
+    if (needs === null) out.push(...bodyScriptNeeds(node.children));
+    else if (needs === HEAD_NEEDS.importMap) out.push(...needs);
+    else out.push(...(node.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'src') ? BODY_NEEDS.script : BODY_NEEDS.inlineScript));
+  }
+  return out;
+}
+
 export function headScriptNeeds(el: ElementNode): readonly CspNeed[] | null {
   if (el.name.toLowerCase() !== 'script') return null;
   const type = literalAttr(el, 'type')?.trim().toLowerCase();

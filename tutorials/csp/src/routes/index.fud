@@ -2,7 +2,7 @@
 
 <head>
   <title>Home</title>
-  <script type="module" src="/hello.js"></script>
 </head>
 
 <h1>Home</h1>
+<script type="module" src="/hello.js"></script>

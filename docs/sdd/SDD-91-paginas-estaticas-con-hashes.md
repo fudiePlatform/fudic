@@ -1,7 +1,7 @@
 # SDD-91 — Las páginas estáticas, con hashes en la CSP y un `304`
 
-> **Estado:** `En curso` — [tareas](./SDD-91-Task.md).
-> **Paquetes:** `@fudic/transport` · `@fudic/server` · `@fudic/config` · `@fudic/cli` ·
+> **Estado:** `Hecho` (2026-12-09) — [tareas](./SDD-91-Task.md).
+> **Paquetes:** `@fudic/transport` · `@fudic/server` · `@fudic/compiler` · `@fudic/config` · `@fudic/cli` ·
 > documentación
 > **Depende de:** SDD-20 (el nonce por respuesta), SDD-73 (el `103 Early Hints`), SDD-81 (el
 > servidor), SDD-84 (las cabeceras de la app) — todas en `Hecho`.
@@ -195,3 +195,7 @@ Nada.
 - **Sin `Cache-Control` por defecto en las páginas.** Sin él y sin `Last-Modified`, el navegador
   revalida en cada visita, que es lo que da el `304`. Quien quiera otra cosa la pone en
   `page.headers`.
+- **El script del cuerpo declara su necesidad.** Un `<script>` del cuerpo lleva nonce desde el
+  hallazgo 97, pero no estaba entre lo que el build compara con la política. Ahora sí (`a <script
+  src> of the body`), y sin `'nonce-{nonce}'` el build y el editor dan `FUD1545`, como con uno del
+  `<head>`. Salió al rehacer el tutorial `csp`.

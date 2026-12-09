@@ -51,6 +51,7 @@ import {
   quoteSpecifier,
   sheetKey,
   specifierResolver,
+  bodyScriptNeeds,
   writeEntryCode,
   writeEntryImports,
   writeHeadElements,
@@ -212,7 +213,7 @@ function buildLayoutModule(
     },
     headW,
   );
-  const needs = [...headNeeds, ...(devJoined?.needs ?? [])];
+  const needs = [...headNeeds, ...(devJoined?.needs ?? []), ...bodyScriptNeeds(doc.body.children)];
 
   const w = new CodeWriter();
   writeImports(w, em.used, specifierResolver(graph, options.componentSpecifier, ext), linker);
@@ -457,6 +458,8 @@ function buildRouteModule(
     );
   }
   needs.push(...(devJoined?.needs ?? []));
+  needs.push(...bodyScriptNeeds(route.markup));
+  for (const section of route.sections as readonly SectionNode[]) needs.push(...bodyScriptNeeds(section.children));
   needs.push(...writeSharedHead(headW, moduled.size > 0, projectStylesLine !== null));
 
 

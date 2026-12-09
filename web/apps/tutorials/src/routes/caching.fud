@@ -123,7 +123,7 @@ content-type: text/javascript</code></pre>
 
 <p>Cada ruta se escribe sin el <code>base</code> de la app. <code>**</code> vale cualquier cosa, también varias carpetas, y <code>*</code> un trozo del nombre, sin cruzar una <code>/</code>. Las cuatro rutas, una debajo de otra, comparten la cabecera sangrada debajo de la última: son todo lo que el build nombra con hash. Lo demás cae en <code>/**</code>, que también lleva <code>nosniff</code>: el navegador no adivina el tipo de un fichero por su contenido.</p>
 
-<p>La página no es un fichero estático y no pasa por <code>assets.headers</code>: con <code>curl -sI http://localhost:4173/</code> verás que no trae <code>Cache-Control</code> ni <code>etag</code>, así que el navegador la pide entera en cada visita, cada vez con un nonce nuevo en su <code>content-security-policy</code>.</p>
+<p>La página no es un fichero estático y no pasa por <code>assets.headers</code>: con <code>curl -sI http://localhost:4173/</code> verás que no trae <code>Cache-Control</code>, pero sí un <code>etag</code>. El navegador la pregunta en cada visita, y mientras no cambie el servidor le contesta con el <code>304</code> del paso siguiente, sin volver a mandarla (<a href="/docs/security/csp#hashes">Las páginas pintadas en el build</a>).</p>
 
 <h2 id="revalidate">3. Guardar y preguntar: el 304</h2>
 

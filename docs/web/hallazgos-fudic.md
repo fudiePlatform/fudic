@@ -1844,6 +1844,13 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   cubre muchos casos.
 - **Resuelto el 2026-11-28.** Un `<script>` de código en el cuerpo de una página o de un layout lleva el
   nonce de la respuesta, como en el `<head>`.
+- **Vuelto a comprobar el 2026-12-09**, rehaciendo el tutorial `csp` para SDD-91. El script del cuerpo
+  llevaba el nonce, pero el build no lo contaba entre lo que la política tiene que dejar pasar: sin
+  `'nonce-{nonce}'` en `script-src`, `pnpm build` terminaba con solo el aviso `FUD1547`, y el
+  navegador lo bloqueaba. Con el script en el `<head>`, `FUD1545` sí salía.
+- **Resuelto el 2026-12-09.** Cada `<script>` del cuerpo de una ruta, de sus secciones y de su
+  layout declara su necesidad (`a <script src> of the body`, o `a <script> of the body` en línea): el
+  build y el editor dan `FUD1545` sin `'nonce-{nonce}'`, con la bombilla «Add 'nonce-{nonce}'».
 
 ## 98. `FUD1547` no ofrece quitar lo que debilita la política
 
@@ -1997,7 +2004,7 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   y un campo `later` vale como valor o como promesa. De paso, el banco ya no convierte en `{}` una
   promesa o una fecha de los datos de un fixture.
 
-## 107. Ninguna respuesta da un `304`: no hay `ETag` ni `If-None-Match`
+## 107. Ninguna respuesta da un `304`: no hay `ETag` ni `If-None-Match` — Resuelto el 2026-12-09
 
 - **Qué pasó.** Lo señaló Pedro (2026-11-27), a raíz de la compresión (nº 1). Una página estática
   (prerenderizada) se vuelve a mandar entera en cada visita: ni `@fudic/server` ni la preview de
@@ -2011,6 +2018,12 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Dar un `ETag` a las páginas estáticas, calculado sin el nonce, y
   responder `304` cuando coincide, sin romper la CSP. Queda por comprobar qué hacen los ficheros
   estáticos que salen con `no-cache` en el servidor de Node.
+- **Resuelto el 2026-12-09.** Con SDD-91, una página prerenderizada sale igual en cada visita: sin
+  nonce, con el hash de cada script y cada `<style>` en la CSP donde `page.headers` dice
+  `'nonce-{nonce}'`, y con `ETag`; a un `If-None-Match` que coincide, `304`. El script del runtime se
+  carga con uno corto en línea que lo crea, porque con `'strict-dynamic'` solo así se ejecuta lo que
+  importa. Los ficheros estáticos de Node llevan `ETag` y `Last-Modified`, y también dan `304`.
+  Probado en Chrome, Edge y Firefox, y con las tres apps de `web/` en `fudic preview`.
 
 ## 108. La guía y el favicon no tienen marcador en el layout, y la guía no puede ir en línea — Resuelto el 2026-12-02
 

@@ -24,7 +24,7 @@ aparece.
 | @fudic/typecheck | 2 | 2 |  | 0 |
 | @fudic/vite | 27 | 27 |  | 0 |
 | @fudic/config | 6 | 6 |  | 0 |
-| @fudic/server | 5 | 4 |  | 1 |
+| @fudic/server | 5 | 5 |  | 0 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
 | @fudic/dom | 2 | 2 |  | 0 |
@@ -40,7 +40,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **185** | **182** |  | **3** |
+| **Total** | **185** | **183** |  | **2** |
 
 ## Cómo se arreglan
 
@@ -83,7 +83,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 3 | El HTML no sale comprimido: es lo que impide nacer con 100 en móvil | 1 |
 | 4 | La fuente de la guía pesa 740 KB en dos ficheros | CLI-23 |
 | 5 | `fudic new` crea un «Home» vacío | CLI-33 |
-| 6 | Ninguna página estática da un `304`, con el nonce de por medio | 107 |
+| 6 | Ninguna página estática da un `304`, con el nonce de por medio | ✅ 107 |
 | 7 | Con varias apps, fuera de `/` el runtime sale sin `Cache-Control` | 83 |
 | 8 | `fudic dev` y `fudic preview` en `web/` no sirven solo sus tres apps | CLI-8 (con CLI-2 y CLI-5) |
 | 9 | No hay `fudic build` para las mismas apps | CLI-11 |
@@ -191,7 +191,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 12 | Una función que monte las tres piezas en su orden (→ documentación) |
 | ✅ 16 | `paramFallback: 'notFound'` no se respeta en el servidor |
 | ✅ 50 | El nonce del script en línea en la CSP (→ `compiler`) |
-| 107 | Ninguna respuesta da un `304`: sin `ETag`, y con el nonce de por medio |
+| ✅ 107 | Ninguna respuesta da un `304`: sin `ETag`, y con el nonce de por medio (SDD-91: hashes en las páginas estáticas) |
 | ✅ 123 | Si el navegador se va a mitad de una página en streaming, escribe en un stream cerrado |
 
 ### @fudic/transport (5)

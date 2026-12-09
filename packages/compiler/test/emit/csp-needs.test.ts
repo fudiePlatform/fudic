@@ -226,6 +226,24 @@ describe('what each writer records (§3.4)', () => {
     const graph = resolveDocument('/r.fud', memoryIo({ '/r.fud': route, '/l.fud': layout })).value;
     expect(emitRouteModuleMapped(graph).needs).toEqual(HEAD_NEEDS.headScript);
   });
+
+  it('a <script> of the body records its need too, in a route, its sections and its layout: it carries the nonce (finding 97)', () => {
+    const src = { loads: 'script', piece: 'a <script src> of the body' };
+    const inline = { loads: 'inline-script', piece: 'a <script> of the body' };
+    const route = [
+      '<link rel="layout" href="./l.fud">',
+      '<main><script type="module" src="/hello.js"></script></main>',
+      '<script>go()</script>',
+      '<script type="importmap">{}</script>',
+      '<script type="application/ld+json">{}</script>',
+      '@section aside { <script src="/aside.js"></script> }',
+    ].join('\n');
+    const layout =
+      '<!DOCTYPE html><html><head>@RenderHead()</head><body>@RenderBody()@RenderSection("aside", false)<script src="/l.js"></script></body></html>';
+    const graph = resolveDocument('/r.fud', memoryIo({ '/r.fud': route, '/l.fud': layout })).value;
+    expect(emitRouteModuleMapped(graph).needs).toEqual([src, inline, ...HEAD_NEEDS.importMap]);
+    expect(emitLayoutModuleMapped(graph, graph.layouts[0]!).needs).toEqual([src]);
+  });
 });
 
 describe('the policy of Trusted Types, where the client paints HTML (§4.6)', () => {

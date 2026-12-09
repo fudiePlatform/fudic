@@ -1,9 +1,9 @@
 # SDD-91 — Tareas
 
 > **SDD:** [SDD-91 — Las páginas estáticas, con hashes en la CSP y un `304`](./SDD-91-paginas-estaticas-con-hashes.md)
-> **Paquetes:** `@fudic/transport` · `@fudic/server` · `@fudic/config` · `@fudic/cli` · documentación
+> **Paquetes:** `@fudic/transport` · `@fudic/server` · `@fudic/compiler` · `@fudic/config` · `@fudic/cli` · documentación
 > **Rama:** `web-publica`, commit y push por fase.
-> **Progreso:** 10 / 13 — `En curso`.
+> **Progreso:** 13 / 13 — `Hecho` (2026-12-09).
 
 ---
 
@@ -40,11 +40,19 @@
 - [x] **10. La documentación.** `docs/security/csp` (sección nueva «Las páginas pintadas en el
   build»: los hashes, el cargador, el `304` y los dos casos que se quedan con nonce),
   `docs/security/headers` (el `103`), `docs/vite/build` y `docs/security`.
-- [ ] **10b. Los tutoriales `csp` y `caching`**, con la skill `tutorial-web` y ejecuciones reales.
+- [x] **10b. Los tutoriales `csp` y `caching`**, con la skill `tutorial-web` y ejecuciones reales.
   `csp` enseña el nonce en la portada, que es una página pintada en el build: ahora sale con
   hashes, y su script de arranque, como cargador. `caching` dice que la página no trae `etag`: ahora
   sí lo trae, y da `304`.
-- [ ] **11. Hallazgo 107 resuelto** en `hallazgos-fudic.md`, y `hallazgos-por-paquete.md` (tabla de
+- [x] **11. Hallazgo 107 resuelto** en `hallazgos-fudic.md`, y `hallazgos-por-paquete.md` (tabla de
   `server`, Avance y la prioridad 6).
-- [ ] **12. Cierre.** Suites de `transport` y `server` con cobertura, `pnpm typecheck`, `INDEX.md`
+- [x] **12. Cierre.** Suites de `transport` y `server` con cobertura, `pnpm typecheck`, `INDEX.md`
   (fila y registro) y el SDD en `Hecho`.
+
+---
+
+**Al cerrar.** Rehaciendo el tutorial `csp` salió que un `<script>` del cuerpo, que lleva nonce desde
+el hallazgo 97, no declaraba su necesidad: sin `'nonce-{nonce}'` el build no daba `FUD1545`. Se
+arregló en `@fudic/compiler` (`bodyScriptNeeds`, con su test en `test/emit/csp-needs.test.ts`) y se
+anotó en el 97. Las suites de `transport`, `server` y `compiler` pasan con su cobertura, y
+`pnpm typecheck` también.
