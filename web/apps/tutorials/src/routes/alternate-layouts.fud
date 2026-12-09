@@ -60,12 +60,13 @@ npx fudic g layout docs --sections nav</code></pre>
 <pre class="output"><code>Created layout docs in src/layouts/
 
   docs.fud                the layout
-  docs.test.ts            unit test               pnpm test
+  ../styles/docs.css      its stylesheet: the pages' header, columns, footer
+  docs.test.ts            unit test               fudic test
 
 Use it from a page of src/routes
   &lt;link rel="layout" href="../layouts/docs.fud"&gt;</code></pre>
 
-<p>La app ya tenía <code>_layout.fud</code>, el de la página de inicio. El nuevo, <code>docs.fud</code>, tiene un hueco <code>nav</code> antes del contenido:</p>
+<p>La app ya tenía <code>_layout.fud</code>, el de la página de bienvenida. El nuevo, <code>docs.fud</code>, trae su propia hoja de estilos y un hueco <code>nav</code> antes del contenido:</p>
 
 <pre class="output"><code>  &lt;body&gt;
     @@RenderSection(nav)
@@ -103,7 +104,7 @@ Use it from a page of src/routes
 
 <h2 id="frame">3. El marco, en un componente</h2>
 
-<p>Para poner el menú a la izquierda hace falta una rejilla, y su CSS no es de ninguna página. Ponla en un componente:</p>
+<p>Para poner el menú a la izquierda hace falta una rejilla. Ponla en un componente, con un slot para cada hueco: la rejilla y su CSS van juntos, en su shadow root, y otro layout la puede usar igual.</p>
 
 <ui-code>
 <pre><code>npx fudic g component frame --slot</code></pre>
@@ -133,26 +134,20 @@ Use it from a page of src/routes
 <p>El layout lo enlaza, lo pone en su <code>&lt;body&gt;</code> y dice en qué slot cae cada hueco:</p>
 
 <ui-code .path="src/layouts/docs.fud">
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-  &lt;head&gt;
+<pre><code>  &lt;head&gt;
     &lt;link rel="component" href="../components/myapp-frame/myapp-frame.fud"&gt;
     &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    @@* Keep this line: fudic puts its scripts here. *@@
-    &lt;script type="module" src="fudic:runtime"&gt;&lt;/script&gt;
-    @@RenderHead()
+    …
   &lt;/head&gt;
   &lt;body&gt;
     &lt;myapp-frame&gt;
       @@RenderSection(nav, slot: "nav")
       @@RenderBody(slot: "content")
     &lt;/myapp-frame&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+  &lt;/body&gt;</code></pre>
 </ui-code>
 
-<p>Guarda: el menú queda a la izquierda, en una columna de 12rem. Abre el código fuente con Ctrl+U:</p>
+<p>El resto del <code>&lt;head&gt;</code> se queda como está, y el <code>&lt;main&gt;</code> deja su sitio al marco. Guarda: el menú queda a la izquierda, en una columna de 12rem. Abre el código fuente con Ctrl+U:</p>
 
 <pre class="output"><code>&lt;a href="/guide" slot="nav"&gt;Guide&lt;/a&gt; &lt;a href="/" slot="nav"&gt;Home&lt;/a&gt;  &lt;h1 slot="content"&gt;Guide&lt;/h1&gt;&lt;p slot="content"&gt;Every page of the guide shares this frame.&lt;/p&gt;</code></pre>
 
@@ -172,11 +167,19 @@ Use it from a page of src/routes
 <pre><code>npx fudic g page guide/install --layout src/layouts/docs.fud</code></pre>
 </ui-code>
 
-<p>El editor subraya el <code>&lt;link rel="layout"&gt;</code> con <code>FUD0890</code>, «the layout requires the section `nav`», y <code>/guide/install</code> responde un 500. La bombilla ofrece:</p>
+<p>Al guardarla sin la sección, la terminal de <code>fudic dev</code> dice qué falta:</p>
+
+<pre class="output"><code>my-app   src/routes/guide/install.fud:1:1 - error FUD0890: the layout requires the section `nav`: declare it with `@@section name &#123; … &#125;`
+my-app     1  &lt;link rel="layout" href="../../layouts/docs.fud"&gt;
+my-app        ─────────────────────────────────────────────────
+my-app     https://fudic.dev/docs/reference/diagnostics/FUD0890
+my-app   the typecheck failed: 1 error in 1 file</code></pre>
+
+<p><code>/guide/install</code> enseña el mismo error en lugar de la página, y el editor subraya el <code>&lt;link rel="layout"&gt;</code>. Su bombilla ofrece:</p>
 
 <pre class="output"><code>Add the layout's required sections (nav)</code></pre>
 
-<p>Acéptala, o escribe tú la sección con sus enlaces, y la página vuelve. El test que escribió la CLI para el layout también falla, porque lo pinta sin <code>nav</code>. Dale la sección, y comprueba de paso los slots:</p>
+<p>Acéptala, o escribe tú la sección con sus enlaces: la terminal dice «the typecheck is clean again» y la página vuelve. El test que escribió la CLI para el layout también falla, porque lo pinta sin <code>nav</code>. Dale la sección, y comprueba de paso los slots:</p>
 
 <ui-code .path="src/layouts/docs.test.ts">
 <pre><code>import &#123; expect, test &#125; from 'vitest';

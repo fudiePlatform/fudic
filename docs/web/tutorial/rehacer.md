@@ -27,7 +27,7 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 | 7 | lifecycle, hydration, client-components | Hecha | ver git log | CLI-47 (arreglado) |
 | 8 | scoped-styles, global-styles, style-guide | Hecha | ver git log | 141 (arreglado) |
 | 9 | pages-and-layout, dynamic-routes, error-page, route-data | Hecha | ver git log | 142 (arreglado) |
-| 10 | alternate-layouts, slow-pages, page-maps, early-hints | Pendiente | | |
+| 10 | alternate-layouts, slow-pages, page-maps, early-hints | Hecha | ver git log | 67 vuelto a salir con `.fudapi` (arreglado) |
 | 11 | first-form, validation, submitting, file-upload | Pendiente | | |
 | 12 | form-events, form-control, custom-rules | Pendiente | | |
 | 13 | server-functions, task, json-api, server-types | Pendiente | | |
@@ -49,17 +49,14 @@ Eres la sesión coordinadora. No rehaces tutoriales tú: lanzas un agente por ta
 trae, arreglas sus hallazgos y cierras la tanda. Pedro quiere terminar; no le preguntes lo que
 esta hoja ya decide.
 
-**Lo primero: dos hallazgos que dejó la tanda 18 sin arreglar**
+**Lo primero: comprobar un riesgo que dejó la tanda 10**
 
-- **139:** el editor marca `fudic` en `trusted-types fudic` con `FUD1556` («sobra») y ofrece
-  «Remove fudic», pero el cargador de SDD-91 crea esa política para asignar `s.src`, y
-  `.fudic/csp-needs.json` no la declara. Aceptar la bombilla rompería la carga de scripts.
-- **98 vuelto a salir:** «Remove 'unsafe-eval'» sale la última de la bombilla y sin `isPreferred`, y
-  con `FUD1545` «Add 'nonce-{nonce}'» va detrás de «Explain FUD1545».
-
-Están descritos en `docs/web/hallazgos-fudic.md`. Arréglalos con la skill `arreglar-hallazgos`
-antes de lanzar la tanda 4, y vuelve a pasar `node scripts/verify-tutorials.mjs --only
-security-headers,csp,trusted-types` si el arreglo cambia lo que esas páginas enseñan.
+`fudic preview --https` manda `strict-transport-security: max-age=63072000; includeSubDomains;
+preload` desde `localhost` (la cabecera es de `page.headers`). Si Chrome guarda HSTS para
+`localhost`, después forzaría HTTPS en `fudic dev` por HTTP en el 5173. No se ha comprobado (los
+agentes no usan navegador). Compruébalo: si el navegador lo guarda, es un hallazgo y se arregla (no
+mandar HSTS a `localhost`, como ya no lo manda el Service Worker); si no, se apunta que no lo es.
+Después sigue con la tanda 11.
 
 **Antes de la primera tanda**
 

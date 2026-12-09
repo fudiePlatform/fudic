@@ -424,6 +424,50 @@ export const CHECKS = {
     { path: '/blog?tag=nothing', contains: ['<li>No posts with that tag.</li>'] },
     { path: '/', contains: ['<header><a href="/">My app</a> › Home</header>'] },
   ],
+  'alternate-layouts': [
+    {
+      path: '/guide',
+      contains: [
+        '<title>Guide</title>',
+        '<body> <myapp-frame data-fud-adopt="base myapp-frame">',
+        '<nav><slot name="nav"></slot></nav> <div><slot name="content"></slot></div>',
+        '<a href="/guide" slot="nav">Guide</a> <a href="/" slot="nav">Home</a>',
+        '<h1 slot="content">Guide</h1><p slot="content">Every page of the guide shares this frame.</p>',
+      ],
+    },
+    { path: '/guide/install', contains: ['<a href="/" slot="nav">Home</a>  <h1 slot="content">Install</h1>'] },
+    { path: '/', contains: ['<main><div class="welcome">'], absent: ['myapp-frame'] },
+  ],
+  'slow-pages': [
+    {
+      path: '/report',
+      contains: ['<title>Report</title>', '<main><h1>Report</h1><p>1234 sales this month.</p></main>'],
+    },
+  ],
+  'page-maps': [
+    {
+      path: '/',
+      contains: [
+        '<myapp-counter data-fud-id="0" data-fud-adopt="base button output">',
+        '<output>1</output>',
+        '<myapp-counter data-fud-id="1"',
+        '<output>10</output>',
+        '<myapp-panel data-fud-id="2" data-fud-adopt="base button p">',
+        '<p>Visits today <button type="button">Hide</button></p>',
+        '<myapp-counter data-fud-id="3"',
+        '<script type="application/json" id="fud-state">[[0,1,2,4,5],[1,10,"Visits today",100,100]]</script>',
+        '<script type="application/json" id="fud-tree">{"myapp-panel":["myapp-counter"]}</script>',
+      ],
+    },
+  ],
+  'early-hints': [
+    {
+      path: '/report',
+      contains: ['<main><h1>Report</h1><p>1234 sales this month.</p></main>'],
+      headers: { link: '/assets/inter-tight-wght-400-600-' },
+    },
+    { path: '/report', headers: { link: 'rel=preload; as=font; type="font/woff2"; crossorigin' } },
+  ],
   'security-headers': [
     {
       path: '/',

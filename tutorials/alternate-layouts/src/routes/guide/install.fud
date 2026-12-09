@@ -6,7 +6,7 @@
 
 @section nav {
   <a href="/guide">Guide</a>
-  <a href="/guide/install">Install</a>
+  <a href="/">Home</a>
 }
 
 <h1>Install</h1>

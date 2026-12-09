@@ -10,7 +10,7 @@
 }
 
 <myapp-counter>
-  <template shadowrootmode="open" shadowrootadoptedstylesheets="button">
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="button output">
     <button type="button" @click=@more>+1</button>
     <output>@count()</output>
   </template>

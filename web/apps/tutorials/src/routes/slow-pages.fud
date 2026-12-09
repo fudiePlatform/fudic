@@ -98,9 +98,9 @@ load.handle(async () =&gt; (&#123; title: 'Report', sales: await totalSales() &#
 <pre><code>curl -s -o /dev/null -w "first byte %&#123;time_starttransfer&#125;s  total %&#123;time_total&#125;s\n" http://localhost:5173/report</code></pre>
 </ui-code>
 
-<pre class="output"><code>first byte 2,061406s  total 2,061575s</code></pre>
+<pre class="output"><code>first byte 2,073398s  total 2,073542s</code></pre>
 
-<p>El servidor no envía nada hasta tener el dato, ni siquiera el <code>&lt;head&gt;</code>. Durante esos dos segundos el navegador no puede ni empezar a descargar el CSS. La primera petición tras guardar tarda algo más, porque <code>fudic dev</code> compila la página: mide la segunda.</p>
+<p>El servidor no envía nada hasta tener el dato, ni siquiera el <code>&lt;head&gt;</code>. Durante esos dos segundos el navegador no puede ni empezar a descargar la fuente que el <code>&lt;head&gt;</code> le pide. La primera petición tras guardar tarda algo más, porque <code>fudic dev</code> compila la página: mide la segunda.</p>
 
 <h2 id="stream">3. Lo lento, después</h2>
 
@@ -129,9 +129,9 @@ load.handle(async () =&gt; (&#123; title: 'Report', sales: await totalSales() &#
 
 <p>Recarga: «Report» sale al momento, y el total dos segundos después. Vuelve a medir:</p>
 
-<pre class="output"><code>first byte 0,056635s  total 2,058221s</code></pre>
+<pre class="output"><code>first byte 0,061850s  total 2,071445s</code></pre>
 
-<p>La respuesta tarda lo mismo en terminar, pero empieza en milisegundos: es la misma respuesta HTTP, enviada en streaming. El <code>&lt;head&gt;</code> y el título llegan primero, y el navegador descarga el CSS mientras el servidor espera.</p>
+<p>La respuesta tarda lo mismo en terminar, pero empieza en milisegundos: es la misma respuesta HTTP, enviada en streaming. El <code>&lt;head&gt;</code>, con su CSS, y el título llegan primero, y el navegador descarga la fuente mientras el servidor espera.</p>
 
 <h2 id="ssg">4. Lo que es igual para todos, en el build</h2>
 
@@ -155,7 +155,7 @@ load.handle(async () =&gt; (&#123; title: 'Report', sales: await totalSales() &#
 <p>En <code>fudic dev</code> la página sigue tardando dos segundos, porque en desarrollo todo se pinta al pedirlo. Para <code>fudic dev</code> con Ctrl+C, construye la app y sírvela como en producción:</p>
 
 <ui-code>
-<pre><code>pnpm build
+<pre><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
@@ -165,9 +165,9 @@ npx fudic preview</code></pre>
 <pre><code>curl -s -o /dev/null -w "first byte %&#123;time_starttransfer&#125;s\n" http://localhost:4173/report</code></pre>
 </ui-code>
 
-<pre class="output"><code>first byte 0,009088s</code></pre>
+<pre class="output"><code>first byte 0,014712s</code></pre>
 
-<p>Nueve milisegundos: el servidor envía un fichero, sin ejecutar nada. El precio es que el dato es el del momento del build. Para un dato que cambia con cada usuario, como su cuenta, se queda <code>ssr</code>, con lo lento en <code>later</code>.</p>
+<p>Quince milisegundos: el servidor envía un fichero, sin ejecutar nada. El precio es que el dato es el del momento del build. Para un dato que cambia con cada usuario, como su cuenta, se queda <code>ssr</code>, con lo lento en <code>later</code>.</p>
 
 <p>Los tres modos, el tercero (<code>sw</code>, que pinta el Service Worker en el navegador) y cuál elegir para cada página están en <a href="/docs/routing/rendering">Cuándo se pinta: los modos</a>.</p>
 
