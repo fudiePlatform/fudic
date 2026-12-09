@@ -5,7 +5,8 @@
  *
  * There is no policy of fudic's here. What the files say is what goes out; the one thing a
  * responder adds is the value of each placeholder (`{nonce}`), new for each response. Filling it
- * is replacing a fixed text with another: one line in any language (§4.4).
+ * is replacing a fixed text with another: one line in any language (§4.4). A prerendered page
+ * served as it is fills `'nonce-{nonce}'` with its hashes instead (`staticPageHeadersFor`).
  */
 
 export interface ManifestHeaders {
@@ -52,6 +53,74 @@ export function wantsNonce(headers: ManifestHeaders): boolean {
 export function pageHeadersFor(headers: ManifestHeaders, values: PlaceholderValues): Headers {
   const out = new Headers();
   for (const [name, value] of Object.entries(headers.page)) out.set(name, fillPlaceholders(value, values));
+  return out;
+}
+
+/** The source that `{nonce}` stands in, and the one a prerendered page replaces with its hashes. */
+const NONCE_SOURCE = "'nonce-{nonce}'";
+
+/** The hashes of a page: what `'nonce-{nonce}'` becomes in a page served as it is. */
+export interface PageHashes {
+  readonly scripts: readonly string[];
+  readonly styles: readonly string[];
+  /** Whether the page imports a script whose `import` only `'strict-dynamic'` lets in. */
+  readonly imports: boolean;
+}
+
+/** The hashes each directive proves its elements with: a `default-src` stands in for both. */
+function hashesFor(directive: string, page: PageHashes): readonly string[] {
+  if (directive === 'script-src' || directive === 'script-src-elem') return page.scripts;
+  if (directive === 'style-src' || directive === 'style-src-elem') return page.styles;
+  if (directive === 'default-src') return [...page.scripts, ...page.styles];
+  return [];
+}
+
+const CSP_HEADERS: ReadonlySet<string> = new Set(['content-security-policy', 'content-security-policy-report-only']);
+
+/**
+ * A CSP with every `'nonce-{nonce}'` replaced by the hashes of `page`. A directive left without
+ * any loses its `'unsafe-inline'` too: the nonce kept it ignored, and without one it would let
+ * any inline element in.
+ */
+export function hashPolicy(csp: string, page: PageHashes): string {
+  return csp
+    .split(';')
+    .map((part) => {
+      const words = part.trim().split(/\s+/u);
+      if (!words.includes(NONCE_SOURCE)) return part;
+      const hashes = hashesFor(words[0]!.toLowerCase(), page);
+      const sources = words.slice(1).flatMap((word) => (word === NONCE_SOURCE ? hashes : [word]));
+      const kept = hashes.length === 0 ? sources.filter((word) => word !== "'unsafe-inline'") : sources;
+      return `${/^\s*/u.exec(part)![0]}${[words[0]!, ...kept].join(' ')}`;
+    })
+    .join(';');
+}
+
+/** Whether `csp` lets an inline `import` load what it imports, whatever its host: `'strict-dynamic'`. */
+function trustsImports(csp: string): boolean {
+  const directives = new Map(csp.split(';').map((part) => {
+    const [name = '', ...sources] = part.trim().split(/\s+/u);
+    return [name.toLowerCase(), sources] as const;
+  }));
+  const script = directives.get('script-src-elem') ?? directives.get('script-src') ?? directives.get('default-src') ?? [];
+  return script.includes("'strict-dynamic'");
+}
+
+/**
+ * The page headers of a prerendered page served as it is, its hashes where `page.headers` says
+ * `'nonce-{nonce}'`. `null` when the page cannot go without a nonce: it imports a script, and a
+ * policy without `'strict-dynamic'` would block what that script loads.
+ */
+export function staticPageHeadersFor(headers: ManifestHeaders, page: PageHashes): Headers | null {
+  const out = new Headers();
+  for (const [name, value] of Object.entries(headers.page)) {
+    if (!CSP_HEADERS.has(name.toLowerCase())) {
+      out.set(name, value);
+      continue;
+    }
+    if (page.imports && value.includes(NONCE_SOURCE) && !trustsImports(value)) return null;
+    out.set(name, hashPolicy(value, page));
+  }
   return out;
 }
 

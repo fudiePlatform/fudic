@@ -12,17 +12,28 @@
  *  5. a route's data endpoint (SDD-20 §4.5);
  *  6. (a page goes to any GET, as a static host serves a file; `notFound` answers by `Accept`);
  *  7. `_error.fud` at its own URL (SDD-56 §4.8);
- *  8. a route: its prerendered HTML with the nonce stamped, or its render as it comes.
+ *  8. a route: its prerendered HTML as it is, or its render as it comes.
  *
  * Every page and every `_error` goes out with `page.headers` (SDD-84 §4.1), over what `load` wrote,
- * and with a nonce of its own only when those headers ask for one.
+ * and with a nonce of its own only when those headers ask for one. A prerendered page proves its
+ * scripts and styles by their hashes instead, so it can be the same on every visit and a `304`.
  *
  * `null` for anything else: a static file, the host's.
  */
 
 import { FUD1604 } from '@fudic/diagnostics';
 import { CSRF_PATH, DATA_PREFIX, ERROR_PREFIX, FN_PREFIX, RULE_PREFIX } from '@fudic/conventions';
-import { applyNonce, assetDecisionsFor, newNonce, pageHeadersFor, wantsNonce } from '@fudic/transport';
+import {
+  applyNonce,
+  assetDecisionsFor,
+  newNonce,
+  pageHeadersFor,
+  staticPage,
+  staticPageHeadersFor,
+  wantsNonce,
+  type StaticPage,
+} from '@fudic/transport';
+import { noneMatch } from './etag.js';
 import {
   classifyError,
   pageOriginOf,
@@ -180,9 +191,9 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
    * The headers a page goes out with: `page.headers` over what `load` wrote (SDD-69 §4.2), HSTS
    * only over HTTPS (SDD-84 §4.1), and the `Link` of what is painted.
    */
-  const pageHeaders = (request: Request, headers: Headers, nonce: string | undefined, hints: readonly string[]): Headers => {
+  const pageHeaders = (request: Request, headers: Headers, policies: Headers, hints: readonly string[]): Headers => {
     const secure = new URL(request.url).protocol === 'https:';
-    for (const [name, value] of policiesOf(nonce)) {
+    for (const [name, value] of policies) {
       if (secure || name !== 'strict-transport-security') headers.set(name, value);
     }
     // Dev sends no page CSP (SDD-84 §4.5), and none of `load`'s either: Vite's client has no nonce.
@@ -192,10 +203,9 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     return headers;
   };
 
-  /** The `103`: of `page.headers`, only the CSP and the `Referrer-Policy`, with the page's nonce. */
-  const hint = (hooks: FetchHooks | undefined, links: readonly string[], nonce: string | undefined): void => {
+  /** The `103`: of `page.headers`, only the CSP and the `Referrer-Policy`, as the page's. */
+  const hint = (hooks: FetchHooks | undefined, links: readonly string[], policies: Headers): void => {
     if (links.length === 0 || hooks?.earlyHints === undefined) return;
-    const policies = policiesOf(nonce);
     const csp = policies.get('content-security-policy');
     const referrer = policies.get('referrer-policy');
     hooks.earlyHints({
@@ -226,9 +236,9 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     const page = await app.errorPage(locale);
     const nonce = nonceFor();
     const hints = page?.hints ?? [];
-    if (announce) hint(hooks, hints, nonce);
+    if (announce) hint(hooks, hints, policiesOf(nonce));
     const html = await transformed(url, await renderErrorPage(page?.module ?? null, problem, nonce ?? '', origin), true);
-    const headers = pageHeaders(request, written, nonce, hints);
+    const headers = pageHeaders(request, written, policiesOf(nonce), hints);
     headers.set('content-type', HTML_TYPE);
     return new Response(html, { status: problem.status, headers });
   };
@@ -256,16 +266,39 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     }
   };
 
-  /** A route's page: prerendered, or rendered as it comes; a failure of `load`, its error page. */
-  /** A route's prerendered HTML with this response's nonce, or `null` when it has none. */
+  /** Each prerendered page as served without a nonce, by path, with the file it was made from. */
+  const statics = new Map<string, { readonly source: string; readonly page: StaticPage | null }>();
+  const staticOf = async (pathname: string, source: string): Promise<StaticPage | null> => {
+    const known = statics.get(pathname);
+    if (known?.source === source) return known.page;
+    const page = await staticPage(source);
+    statics.set(pathname, { source, page });
+    return page;
+  };
+
+  /**
+   * A route's prerendered HTML, or `null` when it has none. The same bytes on every visit, its
+   * scripts and styles proved by their hashes, and a `304` to a browser that has them (finding
+   * 107). A page that cannot go without a nonce goes with a new one, as a rendered page does.
+   */
   const prerenderedPage = async (route: AppRoute, pathname: string, request: Request, hooks: FetchHooks | undefined): Promise<Response | null> => {
     const prerendered = await app.prerendered(pathname);
     if (prerendered === null) return null;
-    const nonce = nonceFor();
     const hints = await route.hints();
-    hint(hooks, hints, nonce);
-    const headers = pageHeaders(request, new Headers({ 'content-type': HTML_TYPE }), nonce, hints);
-    return new Response(nonce === undefined ? prerendered : applyNonce(prerendered, nonce), { status: 200, headers });
+    const page = await staticOf(pathname, prerendered);
+    const policies = page === null ? null : staticPageHeadersFor(app.headers, page);
+    if (page === null || policies === null) {
+      const nonce = nonceFor();
+      hint(hooks, hints, policiesOf(nonce));
+      const headers = pageHeaders(request, new Headers({ 'content-type': HTML_TYPE }), policiesOf(nonce), hints);
+      return new Response(nonce === undefined ? prerendered : applyNonce(prerendered, nonce), { status: 200, headers });
+    }
+    const headers = pageHeaders(request, new Headers({ etag: page.etag }), policies, hints);
+    // What the browser has is this page: its headers again, and no body (RFC 9110 §15.4.5).
+    if (noneMatch(request.headers.get('if-none-match'), page.etag)) return new Response(null, { status: 304, headers });
+    hint(hooks, hints, policies);
+    headers.set('content-type', HTML_TYPE);
+    return new Response(page.html, { status: 200, headers });
   };
 
   const page = async (route: AppRoute, pathname: string, url: string, request: Request, hooks: FetchHooks | undefined): Promise<Response | null> => {
@@ -288,9 +321,9 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     try {
       // The `103` before `load` runs (SDD-73 §4.1): that is its whole point.
       hints = await route.hints();
-      hint(hooks, hints, nonce);
+      hint(hooks, hints, policiesOf(nonce));
       const opened = await renderPage(await app.module(route.pattern), route.pattern, pathname, nonce ?? '', request, pending, options.onError);
-      const headers = pageHeaders(request, new Headers(pending.headers), nonce, hints);
+      const headers = pageHeaders(request, new Headers(pending.headers), policiesOf(nonce), hints);
       headers.set('content-type', HTML_TYPE);
       if (opened.whole) return new Response(await transformed(url, opened.head, true), { status: pending.status, headers });
       // What decides the status has run once the head is in; the rest goes out as it is rendered.
