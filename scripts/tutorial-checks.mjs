@@ -357,6 +357,73 @@ export const CHECKS = {
       absent: ['woff2', 'border:1px solid var(--guide-line);border-radius:var(--guide-radius-md)'],
     },
   ],
+  'pages-and-layout': [
+    {
+      path: '/about',
+      contains: [
+        '<title>About</title><meta name="description" content="Who we are."></head>',
+        '<header> <nav> <a href="/">Home</a> <a href="/about">About</a> </nav> </header>',
+        '<main><h1>About</h1><p>We build small apps with Fudic.</p></main> <aside> <p>Write to us at hello@example.com.</p> </aside>',
+      ],
+    },
+    { path: '/', contains: ['<main><h1>Home</h1></main> <aside></aside>'] },
+    { path: '/docs/intro', contains: ['<main><h1>Intro</h1></main> <aside> <p>Start here.</p> </aside>'] },
+    { path: '/docs', status: 404 },
+  ],
+  'dynamic-routes': [
+    { path: '/blog/hello', contains: ['<title>Hello, world</title>', '<main><h1>Hello, world</h1></main>'] },
+    { path: '/blog/routing', contains: ['<main><h1>Routing by folders</h1></main>'] },
+    { path: '/blog/new', contains: ['<main><h1>New</h1></main>'] },
+    { path: '/blog/nope', status: 404 },
+    { path: '/blog/a/b', status: 404 },
+  ],
+  'error-page': [
+    {
+      path: '/team',
+      request: { referer: 'http://localhost:4399/about' },
+      status: 404,
+      contains: ['<main><h1>404 · Not Found</h1> <p><a href="/about">Back</a></p>'],
+    },
+    { path: '/team', status: 404, contains: ['<main><h1>404 · Not Found</h1> <p><a href="/">Home</a></p>'] },
+    {
+      path: '/admin',
+      status: 403,
+      contains: ['<h1>403 · Forbidden</h1> <p>Only editors can open this page.</p>'],
+    },
+    {
+      path: '/team',
+      request: { accept: '*/*' },
+      status: 404,
+      contains: ['<h1>404 · Not Found</h1>'],
+      absent: ['Cannot GET'],
+      findings: ['80'],
+    },
+    {
+      path: '/team',
+      request: { accept: 'application/json' },
+      status: 404,
+      contains: ['{"status":404,"title":"Not Found"}'],
+      headers: { 'content-type': 'application/problem+json' },
+      findings: ['80'],
+    },
+  ],
+  'route-data': [
+    {
+      path: '/blog',
+      contains: [
+        '<header><a href="/">My app</a> › Blog</header>',
+        '<li>Hello, world <a href="/blog?tag=news">news</a></li>',
+        '<li>Your own error page <a href="/blog?tag=guides">guides</a></li>',
+      ],
+    },
+    {
+      path: '/blog?tag=guides',
+      contains: ['<header><a href="/">My app</a> › Blog: guides</header>', '<main><h1>Blog: guides</h1>'],
+      absent: ['Hello, world'],
+    },
+    { path: '/blog?tag=nothing', contains: ['<li>No posts with that tag.</li>'] },
+    { path: '/', contains: ['<header><a href="/">My app</a> › Home</header>'] },
+  ],
   'security-headers': [
     {
       path: '/',

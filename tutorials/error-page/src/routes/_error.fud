@@ -15,6 +15,6 @@
 }
 @if (data.back !== undefined) {
   <p><a href=@data.back>Back</a></p>
-} @else {
+} else {
   <p><a href=@data.home>Home</a></p>
 }

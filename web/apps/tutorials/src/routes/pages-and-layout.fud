@@ -52,7 +52,7 @@
 <h2 id="create">1. Crea la app y una página</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g page about</code></pre>
 </ui-code>
@@ -60,7 +60,7 @@ npx fudic g page about</code></pre>
 <pre class="output"><code>  create  src/routes/about.fud
   create  src/routes/about.test.ts</code></pre>
 
-<p>Cada <code>.fud</code> de <code>src/routes/</code> es una página, y su URL sale de dónde está: <code>about.fud</code> es <code>/about</code>, igual que <code>index.fud</code> es <code>/</code>. La CLI escribe también su test. Dale un poco de contenido:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Cada <code>.fud</code> de <code>src/routes/</code> es una página, y su URL sale de dónde está: <code>about.fud</code> es <code>/about</code>, igual que <code>index.fud</code> es <code>/</code>. La CLI escribe también su test. Dale un poco de contenido:</p>
 
 <ui-code .path="src/routes/about.fud">
 <pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
@@ -78,19 +78,10 @@ npx fudic g page about</code></pre>
 
 <h2 id="layout">2. Lo que comparten todas</h2>
 
-<p>Lo que se repite en todas las páginas, como la cabecera, va en el layout. Añádele un menú con un enlace a cada página:</p>
+<p>Lo que se repite en todas las páginas, como la cabecera, va en el layout, <code>src/layouts/_layout.fud</code>. Su <code>&lt;head&gt;</code> ya trae la marca de la app y acaba en <code>@@RenderHead()</code>, el sitio del <code>&lt;head&gt;</code> de la página. Añade al <code>&lt;body&gt;</code> un menú con un enlace a cada página:</p>
 
 <ui-code .path="src/layouts/_layout.fud">
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    @@* Keep this line: fudic puts its scripts here. *@@
-    &lt;script type="module" src="fudic:runtime"&gt;&lt;/script&gt;
-    @@RenderHead()
-  &lt;/head&gt;
-  &lt;body&gt;
+<pre><code>  &lt;body&gt;
     &lt;header&gt;
       &lt;nav&gt;
         &lt;a href="/"&gt;Home&lt;/a&gt;
@@ -98,11 +89,10 @@ npx fudic g page about</code></pre>
       &lt;/nav&gt;
     &lt;/header&gt;
     &lt;main&gt;@@RenderBody()&lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+  &lt;/body&gt;</code></pre>
 </ui-code>
 
-<p><code>@@RenderHead()</code> es el sitio del <code>&lt;head&gt;</code> de la página, y <code>@@RenderBody()</code>, el de su contenido. Guarda, pasa de Home a About con el menú y abre el código fuente de About con Ctrl+U:</p>
+<p><code>@@RenderBody()</code> es el sitio del contenido de la página. Guarda, pasa de Home a About con el menú y abre el código fuente de About con Ctrl+U:</p>
 
 <pre class="output"><code>&lt;title&gt;About&lt;/title&gt;&lt;meta name="description" content="Who we are."&gt;&lt;/head&gt;&lt;body&gt; &lt;header&gt; &lt;nav&gt; &lt;a href="/"&gt;Home&lt;/a&gt; &lt;a href="/about"&gt;About&lt;/a&gt; &lt;/nav&gt; &lt;/header&gt; &lt;main&gt;&lt;h1&gt;About&lt;/h1&gt;&lt;p&gt;We build small apps with Fudic.&lt;/p&gt;&lt;/main&gt; &lt;/body&gt;&lt;/html&gt;</code></pre>
 

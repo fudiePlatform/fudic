@@ -54,7 +54,7 @@
 <h2 id="create">1. Crea la app y la página</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g page blog/:slug --server</code></pre>
 </ui-code>
@@ -63,9 +63,10 @@ npx fudic g page blog/:slug --server</code></pre>
   create  src/routes/blog/[slug].fudapi
   create  src/server/routes/blog/[slug].ts
   create  src/routes/blog/[slug].test.ts
-  modify  package.json</code></pre>
+  modify  package.json
+  run     pnpm install (in .)</code></pre>
 
-<p><code>:slug</code> es el parámetro, y el fichero se llama <code>[slug].fud</code>: un segmento entre corchetes casa con cualquier valor en esa posición. Con <code>--server</code>, la página trae datos del servidor, y la CLI añade al proyecto <code>@@fudic/http</code>, el paquete que los sirve, y lo instala. La página pinta un título:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>:slug</code> es el parámetro, y el fichero se llama <code>[slug].fud</code>: un segmento entre corchetes casa con cualquier valor en esa posición. Con <code>--server</code>, la página trae datos del servidor, y la CLI añade al proyecto <code>@@fudic/http</code>, el paquete que los sirve, y lo instala. La página pinta un título:</p>
 
 <pre class="output"><code>&lt;link rel="layout" href="../../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./[slug].fudapi"&gt;
@@ -143,7 +144,7 @@ test('answers 404 for a post that does not exist', async () =&gt; &#123;
 &#125;);</code></pre>
 </ui-code>
 
-<p><code>pnpm test</code> pasa los cinco tests del proyecto.</p>
+<p><code>npx fudic test</code> pasa los cuatro tests del proyecto.</p>
 
 <h2 id="fixed">4. Un segmento fijo gana</h2>
 
@@ -157,10 +158,10 @@ test('answers 404 for a post that does not exist', async () =&gt; &#123;
 
 <h2 id="paths">5. Una página por artículo, en el build</h2>
 
-<p>Construye la app con <code>pnpm build</code> y mira qué páginas escribe en <code>dist</code>:</p>
+<p>Construye la app con <code>npx fudic build</code> y mira qué páginas escribe en <code>dist</code>:</p>
 
-<pre class="output"><code>dist/blog/new/index.html
-dist/index.html</code></pre>
+<pre class="output"><code>dist/blog/new/index.html                              2.19 kB │ gzip: 0.95 kB
+dist/index.html                                       2.19 kB │ gzip: 0.95 kB</code></pre>
 
 <p>Ningún artículo. El build no sabe qué valores puede tener <code>[slug]</code>, así que <code>/blog/hello</code> se pinta cuando alguien la pide. Si los artículos solo cambian cuando publicas, el build puede escribirlos todos de antemano. Para eso, la página dice sus valores con <code>paths</code>, en el contrato:</p>
 
@@ -183,10 +184,10 @@ paths.handle(() =&gt; Object.keys(posts));</code></pre>
 
 <p>Vuelve a construir:</p>
 
-<pre class="output"><code>dist/blog/hello/index.html
-dist/blog/new/index.html
-dist/blog/routing/index.html
-dist/index.html</code></pre>
+<pre class="output"><code>dist/blog/new/index.html                              2.19 kB │ gzip: 0.95 kB
+dist/index.html                                       2.19 kB │ gzip: 0.95 kB
+dist/blog/hello/index.html                            2.20 kB │ gzip: 0.96 kB
+dist/blog/routing/index.html                          2.22 kB │ gzip: 0.96 kB</code></pre>
 
 <p>El build ha ejecutado <code>load</code> una vez por slug y ha guardado cada página ya pintada: <code>dist/blog/hello/index.html</code> trae dentro su <code>&lt;h1&gt;Hello, world&lt;/h1&gt;</code>. Con <code>paths</code>, la página pasa a pintarse en el build, sin declarar nada más. Sírvela con <code>npx fudic preview</code>: <code>/blog/hello</code> y <code>/blog/routing</code> salen de su fichero, y <code>/blog/nope</code> sigue respondiendo 404.</p>
 

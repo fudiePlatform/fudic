@@ -52,12 +52,12 @@
 <h2 id="create">1. Crea la app y rompe un enlace</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g page about</code></pre>
 </ui-code>
 
-<p>Pon en About un enlace a una página que no existe:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Pon en About un enlace a una página que no existe:</p>
 
 <ui-code .path="src/routes/about.fud">
 <pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
@@ -78,6 +78,9 @@ npx fudic g page about</code></pre>
 <pre><code>npx fudic g error-page</code></pre>
 </ui-code>
 
+<pre class="output"><code>Created src/routes/_error.fud in my-app
+  layout     ../layouts/_layout.fud</code></pre>
+
 <p>La CLI escribe <code>src/routes/_error.fud</code>, con el mismo layout que las demás páginas:</p>
 
 <pre class="output"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
@@ -91,7 +94,7 @@ npx fudic g page about</code></pre>
 &#125;
 @@if (data.back !== undefined) &#123;
   &lt;p&gt;&lt;a href=@@data.back&gt;Back&lt;/a&gt;&lt;/p&gt;
-&#125; @@else &#123;
+&#125; else &#123;
   &lt;p&gt;&lt;a href=@@data.home&gt;Home&lt;/a&gt;&lt;/p&gt;
 &#125;</code></pre>
 
@@ -112,6 +115,8 @@ Back</code></pre>
 <ui-code>
 <pre><code>npx fudic g page admin --server</code></pre>
 </ui-code>
+
+<p>La CLI añade <code>@@fudic/http</code> al proyecto y lo instala; <code>fudic dev</code> lo ve sin volver a arrancarlo.</p>
 
 <p>Y haz que su <code>load</code>, el código que calcula sus datos, la rechace con <code>forbidden()</code> y un motivo:</p>
 
@@ -154,14 +159,20 @@ load.handle(() =&gt; &#123;
 &#125;);</code></pre>
 </ui-code>
 
-<p>En <code>fudic dev</code>, <code>/admin</code> dice «500 · Internal Server Error» y, debajo, el mensaje, que te ayuda a encontrar el fallo. Ahora para <code>fudic dev</code>, construye la app y sírvela como en producción:</p>
+<p>En <code>fudic dev</code>, <code>/admin</code> dice «500 · Internal Server Error» y, debajo, el mensaje, que te ayuda a encontrar el fallo. La terminal escribe el error con su pila:</p>
+
+<pre class="output"><code>my-app   23:01:35 [vite] Error: cannot reach db.internal:5432
+my-app       at eval (…/src/server/routes/admin.ts:4:9)
+…</code></pre>
+
+<p>Ahora detén <code>fudic dev</code>, construye la app y sírvela como en producción:</p>
 
 <ui-code>
-<pre><code>pnpm build
+<pre><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
-<p>En <code>http://localhost:4173/admin</code> sale el mismo 500 sin el mensaje. Lo que dice un error cualquiera, como el nombre de un servidor interno, nunca llega al usuario. Lo que dices a propósito, con <code>forbidden('…')</code> y los demás, sí. Vuelve a dejar el <code>forbidden</code> en <code>admin.ts</code>.</p>
+<p>En <code>http://localhost:4173/admin</code> sale el mismo 500 sin el mensaje. Lo que dice un error cualquiera, como el nombre de un servidor interno, nunca llega al usuario, pero la terminal de <code>fudic preview</code> sigue escribiéndolo con su pila. Lo que dices a propósito, con <code>forbidden('…')</code> y los demás, sí llega al usuario. Vuelve a dejar el <code>forbidden</code> en <code>admin.ts</code>.</p>
 
 <p>Qué más trae <code>data</code> y cuándo se pinta la página está en <a href="/docs/routing/error-page">La página de error</a>. El comando, en <a href="/docs/cli/generate/error-page">fudic generate error-page</a>.</p>
 

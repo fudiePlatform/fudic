@@ -54,7 +54,7 @@
 <h2 id="create">1. Crea la app y la página</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g page blog --server</code></pre>
 </ui-code>
@@ -63,9 +63,10 @@ npx fudic g page blog --server</code></pre>
   create  src/routes/blog.fudapi
   create  src/server/routes/blog.ts
   create  src/routes/blog.test.ts
-  modify  package.json</code></pre>
+  modify  package.json
+  run     pnpm install (in .)</code></pre>
 
-<p>Una página con datos son tres ficheros: la página (<code>blog.fud</code>), el contrato que dice qué datos tiene (<code>blog.fudapi</code>) y el código del servidor que los calcula (<code>src/server/routes/blog.ts</code>). La CLI añade además <code>@@fudic/http</code> al proyecto y lo instala.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Una página con datos son tres ficheros: la página (<code>blog.fud</code>), el contrato que dice qué datos tiene (<code>blog.fudapi</code>) y el código del servidor que los calcula (<code>src/server/routes/blog.ts</code>). La CLI añade además <code>@@fudic/http</code> al proyecto y lo instala.</p>
 
 <h2 id="declare">2. Declara los datos</h2>
 
@@ -141,14 +142,6 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
 &#125;);</code></pre>
 </ui-code>
 
-<p>Como los datos cambian con cada petición, dilo en el contrato con <code>ssr</code>: el servidor pinta la página cada vez que alguien la pide.</p>
-
-<ui-code .path="src/routes/blog.fudapi">
-<pre><code>load ssr
-  title  str
-  posts  Post[]</code></pre>
-</ui-code>
-
 <p>Convierte cada etiqueta en un enlace a su filtro, y añade un <code>@@empty</code> para cuando no hay ninguno:</p>
 
 <ui-code .path="src/routes/blog.fud">
@@ -166,26 +159,20 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
 <p>El layout también puede pintar datos de la página, como el nombre de la sección en su cabecera. Primero los declara, con <code>props</code> en un <code>@@code</code> dentro de su <code>&lt;head&gt;</code>:</p>
 
 <ui-code .path="src/layouts/_layout.fud">
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-  &lt;head&gt;
+<pre><code>  &lt;head&gt;
     @@code &#123;
       const &#123; area = "Home" &#125; = props&lt;&#123; area?: string &#125;&gt;();
     &#125;
     &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    @@* Keep this line: fudic puts its scripts here. *@@
-    &lt;script type="module" src="fudic:runtime"&gt;&lt;/script&gt;
-    @@RenderHead()
+    …
   &lt;/head&gt;
   &lt;body&gt;
     &lt;header&gt;&lt;a href="/"&gt;My app&lt;/a&gt; › @@area&lt;/header&gt;
     &lt;main&gt;@@RenderBody()&lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+  &lt;/body&gt;</code></pre>
 </ui-code>
 
-<p>Guarda: todas las páginas dicen «My app › Home», el valor por defecto. La página del blog le da otro desde su contrato, con <code>layout</code>, al final de <code>blog.fudapi</code>:</p>
+<p>El resto del <code>&lt;head&gt;</code>, la marca de la app y <code>@@RenderHead()</code>, se queda como está. Guarda: todas las páginas dicen «My app › Home», el valor por defecto. La página del blog le da otro desde su contrato, con <code>layout</code>, al final de <code>blog.fudapi</code>:</p>
 
 <ui-code .path="src/routes/blog.fudapi">
 <pre><code># The props of the layout, from what load brought.
@@ -206,7 +193,7 @@ layout.handle((ctx, data) =&gt; (&#123; area: data.title &#125;));</code></pre>
 
 <p>Vuelve a escribir <code>area</code>. No llames a la prop <code>section</code>: en el markup, <code>@@section</code> no pinta su valor, sino que abre una sección, y el layout da <code>FUD0427</code>.</p>
 
-<p>Además de <code>url</code>, <code>ctx</code> trae <code>params</code>, <code>cookies</code> y <code>headers</code>, y el resto de lo que admite un <code>load</code>, también <code>layout</code>, está en <a href="/docs/routing/data">Los datos de la página</a>. Las props de un layout, en <a href="/docs/template-syntax/routes-and-layouts">Rutas y layouts</a>. Qué es <code>ssr</code> y los otros modos, en <a href="/docs/routing/rendering">Cuándo se pinta: los modos</a>.</p>
+<p>Además de <code>url</code>, <code>ctx</code> trae <code>params</code>, <code>cookies</code> y <code>headers</code>, y el resto de lo que admite un <code>load</code>, también <code>layout</code>, está en <a href="/docs/routing/data">Los datos de la página</a>. Las props de un layout, en <a href="/docs/template-syntax/routes-and-layouts">Rutas y layouts</a>. Cuándo se pinta una página con datos, en <a href="/docs/routing/rendering">Cuándo se pinta: los modos</a>.</p>
 
 <h2 id="solution">Solución</h2>
 
