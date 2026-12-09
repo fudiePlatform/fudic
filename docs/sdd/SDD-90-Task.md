@@ -5,7 +5,7 @@
 > `scripts/https-cert/` · `.github/workflows/` · documentación y tutoriales
 > **Rama:** `sdd-90-https-en-local`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 8 / 16 — `En curso`.
+> **Progreso:** 10 / 16 — `En curso`.
 
 **El orden manda en dos puntos.**
 
@@ -83,7 +83,7 @@ por una función inyectada; lo de verdad, en Docker y en el workflow (fase 6).
 
 ## Fase 4 — El proxy en HTTPS y HTTP/2
 
-- [ ] **9. `fudic preview --https`.**
+- [x] **9. `fudic preview --https`.**
   - `http2.createSecureServer({ key, cert, allowHTTP1: true })`; sin certificado lo crea, y sin
     confianza escribe `FUD1601` y arranca (SDD §3.4, §4.3).
   - Fuera las cabeceras de conexión de la respuesta; `:authority` a `host`; `X-Forwarded-Proto`,
@@ -93,7 +93,7 @@ por una función inyectada; lo de verdad, en Docker y en el workflow (fase 6).
   - Sin `--https`, todo como hoy.
   - *Tests:* criterios 7, 9, 10, 11 y 14 con `http2.connect` contra el proxy.
   - *Paquete:* `cli`.
-- [ ] **10. `fudic dev --https`.**
+- [x] **10. `fudic dev --https`.**
   - El mismo proxy; el WebSocket de la recarga por HTTP/1.1 con su `upgrade` (SDD §4.4).
   - *Tests:* criterio 13.
   - *Paquete:* `cli`.

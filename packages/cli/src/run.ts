@@ -122,7 +122,12 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
       for (const error of errors) deps.streams.err(`${formatError(error)}\n`);
       return 1;
     }
-    return serveWorkspace(command.serve, apps, command.opts.port, machine, command.page);
+    if (command.opts.https !== true) return serveWorkspace(command.serve, apps, command.opts.port, machine, command.page);
+    // `--https` (SDD-90 §3.4): the certificate first, made if it is missing.
+    const { certificateForHttps } = await import('./cert/command.js');
+    const tls = certificateForHttps(deps.cert ?? (await import('./cert/machine.js')).nodeCertMachine(), deps.streams.err);
+    if (tls === null) return 1;
+    return serveWorkspace(command.serve, apps, command.opts.port, machine, command.page, tls);
   }
   // Not a plan: the user's certificate, outside any project (SDD-90 §3.1).
   if (command.kind === 'cert') {

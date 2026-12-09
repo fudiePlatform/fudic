@@ -6,7 +6,8 @@
 
 import { join, resolve } from 'node:path';
 import { FUD1601, format, type FudDiagnostic } from '@fudic/diagnostics';
-import { ensureCertificate, needsRenewal, readCertificate, removeCertificate, certPaths, type Certificate, type CertDeps } from './create.js';
+import { ensureCertificate, needsRenewal, readCertificate, removeCertificate, certPaths, type Certificate, type CertDeps, type CertPem } from './create.js';
+import type { CertMachine } from './machine.js';
 import type { TrustResult, TrustStore } from './trust/types.js';
 
 export type CertAction = { readonly kind: 'show' } | { readonly kind: 'trust' } | { readonly kind: 'check' } | { readonly kind: 'clean' } | { readonly kind: 'export'; readonly dir: string };
@@ -106,4 +107,18 @@ function clean(deps: CertCommandDeps): number {
   removeCertificate(deps.cert);
   deps.out(`Removed  ${certPaths(deps.cert.home).dir}\n`);
   return 0;
+}
+
+/**
+ * The certificate `--https` serves with (SDD-90 §3.4): made when there is none, as `fudic cert`
+ * makes it, and served even when not trusted, with `FUD1601` said once. `null` after a `FUD1600`.
+ */
+export function certificateForHttps(machine: CertMachine, err: (text: string) => void): CertPem | null {
+  const made = ensureCertificate(machine.cert);
+  if (made.kind === 'error') {
+    err(`${format(made.diagnostic)}\n`);
+    return null;
+  }
+  if (!machine.trust.check(made.certificate).trusted) err(`${format(FUD1601())}\n`);
+  return { key: made.certificate.key, cert: made.certificate.cert };
 }

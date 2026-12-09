@@ -440,8 +440,9 @@ work on them: "/" is one app, "/admin/" another. In an app, that app alone.`,
     options: [
       ['--project <name>', 'only that app'],
       ['--port <n>', 'the port   (default: 5173)'],
+      ['--https', 'serve in HTTPS and HTTP/2 with the certificate of fudic cert'],
     ],
-    examples: ['fudic dev', 'fudic dev --project admin', 'fudic dev --port 3000'],
+    examples: ['fudic dev', 'fudic dev --project admin', 'fudic dev --https'],
   },
   preview: {
     usage: 'fudic preview',
@@ -451,8 +452,9 @@ with fudic build.`,
     options: [
       ['--project <name>', 'only that app'],
       ['--port <n>', 'the port   (default: 4173)'],
+      ['--https', 'serve in HTTPS and HTTP/2 with the certificate of fudic cert'],
     ],
-    examples: ['fudic preview', 'fudic build && fudic preview', 'fudic preview --port 8080'],
+    examples: ['fudic preview', 'fudic build && fudic preview', 'fudic preview --https'],
   },
   cert: {
     usage: 'fudic cert',

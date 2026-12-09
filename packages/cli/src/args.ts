@@ -366,9 +366,9 @@ function parseCert(tokens: Tokens, rest: readonly string[], base: Base, flags: G
   return { kind: 'cert', action: { kind: action ?? 'show' }, opts, flags };
 }
 
-/** `fudic dev` and `fudic preview` (BUG-50 §4.5): no argument; `--project` and `--port`. */
+/** `fudic dev` and `fudic preview` (BUG-50 §4.5): no argument; `--project`, `--port` and `--https` (SDD-90). */
 function parseServe(serve: ServeKind, tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
-  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'port'], serve);
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'port', 'https'], serve);
   if (unknown !== null) return unknown;
   const extra = rest[0];
   if (extra !== undefined) {
@@ -376,7 +376,8 @@ function parseServe(serve: ServeKind, tokens: Tokens, rest: readonly string[], b
   }
   const port = number(tokens, 'port', FRONT_PORT[serve]);
   if (port === undefined) return fail({ problem: 'port' }, serve, `e.g. --port ${FRONT_PORT[serve]}`);
-  return { kind: 'serve', serve, opts: { ...base, ...target(tokens), port }, flags };
+  const https = bool(tokens, 'https') ? { https: true as const } : {};
+  return { kind: 'serve', serve, opts: { ...base, ...target(tokens), port, ...https }, flags };
 }
 
 /** `fudic add <module>` (BUG-50 §4.6): `--project`, `--locales` with `i18n`, and `agent <agent> [--only]` (CLI-20). */
