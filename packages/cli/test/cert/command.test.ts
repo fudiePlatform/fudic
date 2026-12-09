@@ -21,11 +21,11 @@ const CWD = resolve('/work/site');
 
 /** A trust store that answers what it is told and records what it was asked. */
 function fakeTrust(report: TrustReport = { trusted: true, lines: ['System: trusted'] }, result: TrustResult = { lines: ['System: done'], diagnostics: [] }) {
-  const asked: { what: 'trust' | 'check' | 'clean'; serial: string }[] = [];
+  const asked: { what: 'trust' | 'check' | 'clean'; serial: string | null }[] = [];
   const store: TrustStore = {
     trust: (c: Certificate) => (asked.push({ what: 'trust', serial: c.serial }), result),
     check: (c: Certificate) => (asked.push({ what: 'check', serial: c.serial }), report),
-    clean: (c: Certificate) => (asked.push({ what: 'clean', serial: c.serial }), result),
+    clean: (c: Certificate | null) => (asked.push({ what: 'clean', serial: c?.serial ?? null }), result),
   };
   return { store, asked };
 }
@@ -174,9 +174,10 @@ describe('fudic cert --clean (criterion 5)', () => {
     expect(s.out()).toBe(`Removed  ${PATHS.dir}\n`);
   });
 
-  it('a broken certificate: the files go anyway', () => {
+  it('a certificate that does not read: the store is still asked, with no certificate, and the files go', () => {
     const s = setup({ fs: new CertMemoryFs({ [PATHS.crt]: 'garbage', [PATHS.key]: 'garbage' }) });
     expect(s.run({ kind: 'clean' })).toBe(0);
+    expect(s.trust.asked).toEqual([{ what: 'clean', serial: null }]);
     expect(s.fs.files.size).toBe(0);
   });
 });
@@ -208,7 +209,9 @@ describe('fudic cert --export (criterion 6)', () => {
     s.run({ kind: 'show' });
     fs.failOn = 'mkdir';
     expect(s.run({ kind: 'export', dir: 'certs' })).toBe(1);
-    expect(s.err()).toContain(`${join(CWD, 'certs')}: EACCES`);
+    expect(s.err()).toContain('FUD1600');
+    expect(s.err()).toContain('EACCES');
+    expect(s.err()).toContain(join(CWD, 'certs').replace(/\\/gu, '/'));
   });
 
   it('the certificate cannot be made: exit 1, nothing exported', () => {

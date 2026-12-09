@@ -421,3 +421,58 @@ describe('trustStoreFor and nodeCertMachine', () => {
     expect(typeof machine.trust.clean).toBe('function');
   });
 });
+
+describe('--clean of a certificate that no longer reads (§4.2)', () => {
+  it('Windows: runs nothing, and says how to remove it by hand', () => {
+    const exec = recordingExec();
+    const result = windowsTrust(context(new CertMemoryFs(), exec)).clean(null);
+    expect(exec.calls).toEqual([]);
+    expect(result.diagnostics).toEqual([]);
+    expect(result.lines).toHaveLength(1);
+    expect(result.lines[0]).toContain('certmgr.msc');
+  });
+
+  it('macOS: runs nothing, and says how to remove it by hand', () => {
+    const exec = recordingExec();
+    const result = macosTrust(context(new CertMemoryFs(), exec)).clean(null);
+    expect(exec.calls).toEqual([]);
+    expect(result.lines[0]).toContain('Keychain Access');
+  });
+
+  it('Linux: everything goes by name, as with one that reads', () => {
+    const chrome = join(HOME, '.pki', 'nssdb');
+    const fs = new CertMemoryFs({ [join(HOME, '.fudic', 'https', 'trust', `${subjectHash()}.0`)]: 'old', [join(chrome, 'cert9.db')]: '' });
+    const exec = recordingExec();
+    const result = linuxTrust(context(fs, exec)).clean(null);
+    expect(lines(exec.calls)).toContain(`certutil -d sql:${chrome} -D -n ${NSS_NICKNAME}`);
+    expect(fs.files.has(join(HOME, '.fudic', 'https', 'trust', `${subjectHash()}.0`))).toBe(false);
+    expect(result.lines).toHaveLength(2);
+  });
+});
+
+describe('Windows --check: the user’s store, then the machine’s (the CI trusts as administrator)', () => {
+  it('in the user’s store: the machine’s is not asked', () => {
+    const exec = recordingExec();
+    expect(windowsTrust(context(new CertMemoryFs(), exec)).check(CERT).lines[0]).toBe("Windows: trusted in the user's Root store");
+    expect(exec.calls).toHaveLength(1);
+  });
+
+  it('only in the machine’s store: trusted, and it says which', () => {
+    const exec = recordingExec(({ args }) => (args.includes('-user') ? { status: 1 } : undefined));
+    const report = windowsTrust(context(new CertMemoryFs(), exec)).check(CERT);
+    expect(lines(exec.calls)).toEqual([`certutil -user -verifystore Root ${CERT.serial}`, `certutil -verifystore Root ${CERT.serial}`]);
+    expect(report).toEqual({ trusted: true, lines: ["Windows: trusted in the machine's Root store"] });
+  });
+
+  it('in neither: not trusted, both asked', () => {
+    const exec = recordingExec(() => ({ status: 1 }));
+    expect(windowsTrust(context(new CertMemoryFs(), exec)).check(CERT).trusted).toBe(false);
+    expect(exec.calls).toHaveLength(2);
+  });
+
+  it('in the machine’s store, but Firefox turned the preference off: not trusted', () => {
+    const fs = new CertMemoryFs({ [join('C:/AppData', 'Mozilla', 'Firefox', 'Profiles', 'a', 'prefs.js')]: `user_pref("${ENTERPRISE_ROOTS}", false);` });
+    const exec = recordingExec(({ args }) => (args.includes('-user') ? { status: 1 } : undefined));
+    expect(windowsTrust(context(fs, exec, { APPDATA: 'C:/AppData' })).check(CERT).trusted).toBe(false);
+  });
+});
