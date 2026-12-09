@@ -1,6 +1,6 @@
 # SDD-90 — HTTPS en local: un certificado de desarrollo y el proxy en HTTP/2
 
-> **Estado:** `Listo` (2026-12-04) — [tareas](./SDD-90-Task.md).
+> **Estado:** `Hecho` (2026-12-09) — [tareas](./SDD-90-Task.md).
 > **Paquetes:** `@fudic/cli` · `@fudic/server` · `@fudic/vite` · `@fudic/diagnostics` ·
 > documentación y tutoriales
 > **Depende de:** BUG-50 (`fudic dev` y `fudic preview` de un workspace, con su proxy), SDD-73 (el

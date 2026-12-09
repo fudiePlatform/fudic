@@ -5,7 +5,7 @@
 > `scripts/https-cert/` · `.github/workflows/` · documentación y tutoriales
 > **Rama:** `sdd-90-https-en-local`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 14 / 16 — `En curso`.
+> **Progreso:** 16 / 16 — `Hecho` (2026-12-09).
 
 **El orden manda en dos puntos.**
 
@@ -122,16 +122,24 @@ por una función inyectada; lo de verdad, en Docker y en el workflow (fase 6).
   - En Windows, a mano en la máquina de Pedro: `fudic cert --trust` con su cuadro y Chrome sin
     aviso (criterios 4 y 8).
   - *Comprueba:* criterio 16.
+  - *Hecho el 2026-12-09.* Docker pasa con y sin `libnss3-tools` (criterio 15). Pedro lo probó en
+    Windows con Chrome, Firefox y Edge (criterios 4 y 8). El workflow está escrito; se lanza a mano
+    cuando llegue a `main`.
 
 ## Fase 7 — Documentación y cierre
 
-- [ ] **15. La documentación, los tutoriales y los hallazgos.**
+- [x] **15. La documentación, los tutoriales y los hallazgos.**
   - Una página para `fudic cert` y `--https` en las de `fudic dev` y `fudic preview`; «Las
     cabeceras» dice cómo ver HSTS en local; «Detrás de un proxy» cuenta `FUD1604`.
   - El tutorial `early-hints` con `fudic preview --https`; `security-headers` y `observatory`
     pueden medir HSTS en local. Sus soluciones, de una ejecución real (SDD §4.5).
+  - *Hecho el 2026-12-09, salvo los tutoriales*, que Pedro aplaza a cuando se retomen. Observatory
+    da 120, A+, en local; el máximo posible es el hallazgo 128.
   - «Resuelto el …» en el 95 y el CLI-27, sus filas en `hallazgos-por-paquete.md` y la tabla
     «Avance»; el SDD a `Hecho`, su fila y el registro de `INDEX.md`.
-- [ ] **16. El cierre.**
+- [x] **16. El cierre.**
   - `pnpm typecheck`, `pnpm test`, `pnpm build` y la cobertura de `diagnostics`, `server`, `vite`
     y `cli` (criterio 19). Merge de `sdd-90-https-en-local` en `web-publica`.
+  - *Hecho el 2026-12-09.* La suite entera en verde tras arreglar lo que ya estaba roto en
+    `web-publica` (las parejas de `FUD0100`, `FUD0101` y `FUD0544`, y `app-card` en `typecheck` y
+    `workbench`). `src/cert/**` y `@fudic/server` al 100; la CLI, 1246 tests en su umbral.
