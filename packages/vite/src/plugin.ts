@@ -257,7 +257,8 @@ function bundleItems(
 const slash = (path: string): string => path.replace(/\\/gu, '/');
 
 /**
- * How long the project's sheets go unchanged before dev reads them again (finding 141): longer
+ * How long the project's sheets and contracts go unchanged before dev reads them again
+ * (findings 141 and 67): longer
  * than the watcher's own grouping of the events of one file, and still unnoticed after a save.
  */
 const SHEETS_SETTLE_MS = 150;
@@ -1112,9 +1113,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // — changes. What was generated from the old text is stale in every graph: the modules,
       // and the `.fud` that link a file, whose names may have changed.
       api.writeDeclarations();
-      const onApiFile = (file: string): void => {
-        const path = slash(file);
-        if (!path.endsWith(API_EXTENSION) && path !== `${slash(root)}/package.json`) return;
+      const rereadApis = (): void => {
         api.invalidate();
         api.writeDeclarations();
         for (const environment of Object.values(server.environments)) {
@@ -1125,6 +1124,16 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           }
         }
         server.environments.client.hot.send({ type: 'full-reload', path: '*' });
+      };
+      // Read once the contracts are quiet, as the sheets below (finding 67, with a `.fudapi`): one
+      // written in two goes gives the watcher one event, and reading at once read it empty.
+      let apisSettling: ReturnType<typeof setTimeout> | undefined;
+      const onApiFile = (file: string): void => {
+        const path = slash(file);
+        if (!path.endsWith(API_EXTENSION) && path !== `${slash(root)}/package.json`) return;
+        clearTimeout(apisSettling);
+        apisSettling = setTimeout(rereadApis, SHEETS_SETTLE_MS);
+        apisSettling.unref();
       };
       // The sheets a compile reads without Vite (finding 71): `fudic.json` and its `globalStyles`
       // and `styles`, the guide and its pieces, and every file a `.fud` links (an icon, a font).

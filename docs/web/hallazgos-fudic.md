@@ -1208,6 +1208,20 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `cat >` y un `FUD0907` de verdad dio además `FUD0949`, `FUD0953` y `FUD0191` en su `.fudspec` y
   en la página («4 errors in 3 files»). Tras un `touch`, solo el `FUD0907` («1 error in 1 file»).
 - **Resuelto el 2026-12-02.** Un `.fud`, un `.fudapi` o un `.fudspec` escrito en dos veces (vacío y luego completo) se vuelve a comprobar en cuanto se completa: el `FUD0156` del primer guardado se va solo, el typecheck dice «clean again» y la página sale, sin `touch`. Antes, un cambio de un fichero que el programa no había leído se ignoraba.
+- **Vuelto a comprobar (tutorial `slow-pages` rehecho), el 2026-12-09: falla otra vez con un
+  `.fudapi`.** Con `fudic dev` en marcha, `cat nuevo.fudapi > src/routes/report.fudapi` (añadir
+  `later` a `sales`) da siempre, tres de tres, `TS2305: Module '"fudic:routes/report"' has no
+  exported member 'load'` en `report.ts`, y la página pinta un `<h1>` vacío y el overlay con
+  `Cannot use 'in' operator to search for 'ok' in undefined`: el módulo `fudic:routes/report` y
+  su `.d.ts` se quedan con el contrato vacío. No se va guardando `report.ts` ni `report.fud`; sí
+  con un `touch` del `.fudapi` o al reiniciar. El mismo texto escrito de una vez
+  (`fs.writeFileSync`, como un editor) da bien su `TS2322`, tres de tres. Un `.fud` reescrito con
+  `cat >` (`page-maps`) ya no lo provoca. Por qué, probablemente: `onApiFile`
+  (`packages/vite/src/plugin.ts`) lee el contrato en el primer evento del watcher, con el fichero
+  aún vacío, como hacía con `fudic.json` el nº 141; el arreglo de ese (esperar 150 ms sin
+  cambios) no llegó a los `.fudapi`. El tutorial no lo nota: pide editar en el editor.
+- **Resuelto otra vez el 2026-12-10.** `fudic dev` vuelve a leer los `.fudapi` cuando llevan 150 ms
+  sin cambiar, como `fudic.json` y las hojas (nº 141): uno escrito en dos veces se lee entero.
 
 ## 68. Un componente que solo lee un store no se actualiza nunca
 
@@ -1320,6 +1334,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   dice `page reload`, y al abrir la página da un 500 con `Error when evaluating SSR module` y la
   pila de `@fudic/vite` y Vite.
 - **Resuelto el 2026-12-02.** El typecheck de `fudic dev` y del build da `FUD0744` al guardar, una vez y sin pila, y la página muestra el overlay. Lo que un componente puede adoptar (los `styles` y las piezas de la guía de su cadena) lo calcula una sola función de `@fudic/typecheck`, la misma que usa el editor. El `FUD0890` ya salía así (comprobado con `alternate-layouts`).
+- **Vuelto a comprobar (tutorial `alternate-layouts` rehecho), el 2026-12-09.** `FUD0890` sale en
+  la terminal de `fudic dev` al guardar la página, sin pila y con «the typecheck failed: 1 error in
+  1 file»; la página responde 500 con el overlay. El tutorial lo enseña así.
 
 ## 73. Un `summary` en una página da un 500 sin mensaje
 
