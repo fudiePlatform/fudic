@@ -5,7 +5,7 @@
 > `scripts/https-cert/` · `.github/workflows/` · documentación y tutoriales
 > **Rama:** `sdd-90-https-en-local`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 4 / 16 — `En curso`.
+> **Progreso:** 8 / 16 — `En curso`.
 
 **El orden manda en dos puntos.**
 
@@ -57,25 +57,25 @@ por una función inyectada; lo de verdad, en Docker y en el workflow (fase 6).
 
 ## Fase 3 — La confianza y `fudic cert`
 
-- [ ] **5. Windows y macOS.**
+- [x] **5. Windows y macOS.**
   - `src/cert/trust/windows.ts` y `macos.ts` con los comandos de la tabla de §4.2: `trust`,
     `check` y `clean`. Antes de escribirlos, se mira cómo lo hace `dotnet dev-certs` y se sigue
     lo mismo, o se apunta en el SDD por qué no.
   - Un fallo del comando es `FUD1602` con su salida.
   - *Tests:* los comandos que se ejecutan y su lectura, con el ejecutor inyectado.
   - *Paquete:* `cli`.
-- [ ] **6. Linux.**
+- [x] **6. Linux.**
   - `src/cert/trust/linux.ts`: `~/.fudic/https/trust/` para OpenSSL y el aviso de `SSL_CERT_DIR`;
     con `certutil`, `~/.pki/nssdb` y cada perfil de Firefox; sin él, `FUD1603`. Como .NET 9.
   - *Tests:* con y sin `certutil`, con cero, uno y dos perfiles de Firefox; `clean` deshace cada
     sitio.
   - *Paquete:* `cli`.
-- [ ] **7. Firefox en `--check`.**
+- [x] **7. Firefox en `--check`.**
   - En Windows y macOS, si Firefox está instalado y no confía, `--check` lo dice y nombra
     `security.enterprise_roots.enabled`. Fudic no escribe su configuración.
   - *Tests:* con la preferencia a `true`, a `false` y sin Firefox.
   - *Paquete:* `cli`.
-- [ ] **8. El comando `fudic cert`.**
+- [x] **8. El comando `fudic cert`.**
   - `fudic cert`, `--trust`, `--check` (sale con 1 si falta algo), `--clean` y `--export <carpeta>`
     (SDD §3.1), con su ayuda.
   - *Tests:* criterios 3, 5 y 6, y la salida de cada opción.

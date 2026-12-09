@@ -39,7 +39,8 @@ export type Topic =
   | 'approve'
   | 'accept'
   | 'history'
-  | 'guide';
+  | 'guide'
+  | 'cert';
 
 interface CommandHelp {
   readonly usage: string;
@@ -452,6 +453,20 @@ with fudic build.`,
       ['--port <n>', 'the port   (default: 4173)'],
     ],
     examples: ['fudic preview', 'fudic build && fudic preview', 'fudic preview --port 8080'],
+  },
+  cert: {
+    usage: 'fudic cert',
+    about: `Makes the development certificate for localhost, once for every project, and says
+where it is and whether this system trusts it. fudic dev --https and fudic preview --https
+serve with it. It lives in ~/.fudic/https/ and is good for localhost alone.`,
+    args: [],
+    options: [
+      ['--trust', 'make this system and its browsers trust it (the system may ask you first)'],
+      ['--check', 'only say whether it exists, until when, and whether it is trusted; exit 1 if not'],
+      ['--clean', 'take it out of every trust store and delete it'],
+      ['--export <folder>', 'copy localhost.crt and localhost.key there, for another tool'],
+    ],
+    examples: ['fudic cert --trust', 'fudic cert --check', 'fudic cert --export ./certs'],
   },
   build: {
     usage: 'fudic build',

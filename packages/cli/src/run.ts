@@ -34,6 +34,7 @@ import type { BaseOptions, Plan, TargetedOptions, TranslatePlan } from './types.
 import { FUD1595 } from '@fudic/diagnostics';
 import type { HistoryDeps } from './plans/history.js';
 import type { ShowcaseKit } from './plans/showcase.js';
+import type { CertMachine } from './cert/machine.js';
 
 /**
  * The errors that mean "a source file could not be read", which is exit code 2: `--in` that
@@ -42,7 +43,7 @@ import type { ShowcaseKit } from './plans/showcase.js';
 const BROKEN_SOURCE: ReadonlySet<FudCode> = new Set<FudCode>(['FUD0445', 'FUD0450']);
 
 /** A parsed command that is a plan: not help, not an error, not a server, not a history read. */
-export type PlannedCommand = Exclude<ReturnType<typeof parseArgs>, { kind: 'help' } | { kind: 'version' } | { kind: 'error' } | { kind: 'serve' } | { kind: 'history' } | { kind: 'guide-list' }>;
+export type PlannedCommand = Exclude<ReturnType<typeof parseArgs>, { kind: 'help' } | { kind: 'version' } | { kind: 'error' } | { kind: 'serve' } | { kind: 'history' } | { kind: 'guide-list' } | { kind: 'cert' }>;
 
 /** Output seam: tests capture, the binary writes to the real streams. */
 export interface Streams {
@@ -72,6 +73,8 @@ export interface RunDeps {
    * terminal to ask in (CI, a pipe): what `fudic guide eject` with no names asks (SDD-89 §3.7).
    */
   readonly ask?: (question: string) => Promise<string | null>;
+  /** The development certificate and the system's trust store (SDD-90); the real ones when absent. */
+  readonly cert?: CertMachine;
 }
 
 function nodeStreams(): Streams {
@@ -120,6 +123,12 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
       return 1;
     }
     return serveWorkspace(command.serve, apps, command.opts.port, machine, command.page);
+  }
+  // Not a plan: the user's certificate, outside any project (SDD-90 §3.1).
+  if (command.kind === 'cert') {
+    const { runCert } = await import('./cert/command.js');
+    const machine = deps.cert ?? (await import('./cert/machine.js')).nodeCertMachine();
+    return runCert(command.action, { ...machine, cwd: command.opts.cwd, out: deps.streams.out, err: deps.streams.err });
   }
   // Not a plan either: it changes nothing, it says what the history says.
   if (command.kind === 'history') return showHistory(command.piece, command.opts, command.flags.json, deps);

@@ -5,14 +5,13 @@
  */
 
 import { X509Certificate, createPrivateKey, generateKeyPairSync, randomBytes, sign, type KeyObject } from 'node:crypto';
-import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { FUD1600, type FileDiagnostic } from '@fudic/diagnostics';
 import {
   bitString,
   boolean,
-  concat,
   explicit,
   implicit,
   integer,
@@ -64,6 +63,8 @@ export interface CertFs {
   write(path: string, text: string, secret: boolean): void;
   mkdir(path: string): void;
   remove(path: string): void;
+  /** The names in a folder; none when it does not exist. */
+  list(path: string): readonly string[];
 }
 
 export const nodeCertFs: CertFs = {
@@ -76,6 +77,7 @@ export const nodeCertFs: CertFs = {
   },
   mkdir: (path) => mkdirSync(path, { recursive: true }),
   remove: (path) => rmSync(path, { recursive: true, force: true }),
+  list: (path) => (existsSync(path) ? readdirSync(path) : []),
 };
 
 export interface CertDeps {
@@ -95,8 +97,8 @@ const DAY = 24 * 60 * 60 * 1000;
 /** A certificate this close to its end is made again (SDD-90 §4.1). */
 export const RENEW_BEFORE_DAYS = 30;
 
-const SUBJECT_CN = 'localhost';
-const SUBJECT_O = 'Fudic development';
+export const SUBJECT_CN = 'localhost';
+export const SUBJECT_O = 'Fudic development';
 
 const name = (): Uint8Array =>
   sequence(
@@ -152,9 +154,8 @@ export function generateCertificate(now: Date): CertPem {
 }
 
 function pem(label: string, der: Uint8Array): string {
-  const base64 = Buffer.from(concat([der])).toString('base64');
-  const lines = base64.match(/.{1,64}/gu) ?? [];
-  return `-----BEGIN ${label}-----\n${lines.join('\n')}\n-----END ${label}-----\n`;
+  const base64 = Buffer.from(der).toString('base64');
+  return `-----BEGIN ${label}-----\n${base64.replace(/.{64}(?=.)/gu, '$&\n')}\n-----END ${label}-----\n`;
 }
 
 /**
@@ -172,10 +173,10 @@ export function certificateProblem(pem: CertPem, now: Date): string | undefined 
   }
   if (!x509.subject.split('\n').includes(`CN=${SUBJECT_CN}`)) return `its subject is ${x509.subject.replace(/\n/gu, ', ')}`;
   const names = (x509.subjectAltName ?? '').split(', ');
-  for (const wanted of ['DNS:localhost', 'IP Address:127.0.0.1']) {
+  for (const wanted of ['DNS:localhost', 'IP Address:127.0.0.1', 'IP Address:0:0:0:0:0:0:0:1']) {
     if (!names.includes(wanted)) return `its names lack ${wanted}`;
   }
-  if (names.length !== 3) return `its names are ${x509.subjectAltName ?? 'none'}`;
+  if (names.length !== 3) return `its names are ${names.join(', ')}`;
   if (new Date(x509.validFrom) > now || new Date(x509.validTo) <= now) return `it is not valid now (${x509.validFrom} to ${x509.validTo})`;
   if (!x509.verify(x509.publicKey)) return 'its signature does not verify';
   if (!x509.checkPrivateKey(key)) return 'its key is not the key of the certificate';
