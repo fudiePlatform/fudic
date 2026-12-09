@@ -28,6 +28,9 @@ export function windowsTrust(ctx: TrustContext): TrustStore {
       };
     },
     clean(certificate) {
+      if (certificate === null) {
+        return { lines: ["Windows: the certificate does not read, so its serial is unknown: remove \"localhost\" (Fudic development) from the user's Trusted Root store with certmgr.msc"], diagnostics: [] };
+      }
       // Not there is as good as removed.
       certutil('-delstore', 'Root', certificate.serial);
       return { lines: ["Windows: removed from the user's Root store"], diagnostics: [] };

@@ -5,7 +5,7 @@
 > `scripts/https-cert/` · `.github/workflows/` · documentación y tutoriales
 > **Rama:** `sdd-90-https-en-local`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 10 / 16 — `En curso`.
+> **Progreso:** 12 / 16 — `En curso`.
 
 **El orden manda en dos puntos.**
 
@@ -100,12 +100,12 @@ por una función inyectada; lo de verdad, en Docker y en el workflow (fase 6).
 
 ## Fase 5 — Las apps de detrás
 
-- [ ] **11. `FUDIC_FRONT` en `@fudic/vite`.**
+- [x] **11. `FUDIC_FRONT` en `@fudic/vite`.**
   - Con `FUDIC_FRONT=https`, la preview y el dev server crean el servidor con `trustProxy: true` y
     `secureCookies: true` (SDD §3.6).
   - *Tests:* con y sin la variable; criterio 18 (detrás del proxy, `FUD1604` no sale).
   - *Paquete:* `vite`.
-- [ ] **12. `X-Fudic-Http2` en `@fudic/server`.**
+- [x] **12. `X-Fudic-Http2` en `@fudic/server`.**
   - Con `trustProxy`, `wantsEarlyHints` acepta una navegación con `X-Fudic-Http2: 1`; sin él, no.
   - *Tests:* criterio 12.
   - *Paquete:* `server`.

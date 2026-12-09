@@ -394,5 +394,5 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     return Object.keys(decided).length === 0 ? null : decided;
   };
 
-  return { fetch, notFound, staticHeaders };
+  return { fetch, notFound, staticHeaders, trustProxy: options.trustProxy === true };
 }

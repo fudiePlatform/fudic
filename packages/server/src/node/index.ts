@@ -162,16 +162,19 @@ type HintedResponse = ServerResponse & {
 /**
  * Whether a `103` is worth sending to `req`: a top-level navigation over HTTP/2 or later — what
  * Chrome recommends, and what keeps HTTP/1.1 clients and proxies, which do not know what to do
- * with a `1xx`, out of it (SDD-73 §3.2).
+ * with a `1xx`, out of it (SDD-73 §3.2). Behind a proxy it trusts (`trustProxy`), the proxy's
+ * word counts too: `X-Fudic-Http2: 1` says the browser speaks HTTP/2 to it, and the proxy passes
+ * the `103` on (SDD-90 §3.6). Without `trustProxy`, any client could send it: it does not count.
  */
-export function wantsEarlyHints(req: IncomingMessage): boolean {
-  return req.httpVersionMajor >= 2 && req.headers['sec-fetch-mode'] === 'navigate';
+export function wantsEarlyHints(req: IncomingMessage, trustProxy = false): boolean {
+  if (req.headers['sec-fetch-mode'] !== 'navigate') return false;
+  return req.httpVersionMajor >= 2 || (trustProxy && req.headers['x-fudic-http2'] === '1');
 }
 
 /** The hooks that send `103` on `res`, once, when `req` wants one and Node can. */
-function hooksFor(req: IncomingMessage, res: ServerResponse): FetchHooks {
+function hooksFor(req: IncomingMessage, res: ServerResponse, server: FudicServer): FetchHooks {
   const hinted = res as HintedResponse;
-  if (!wantsEarlyHints(req) || typeof hinted.writeEarlyHints !== 'function') return {};
+  if (!wantsEarlyHints(req, server.trustProxy === true) || typeof hinted.writeEarlyHints !== 'function') return {};
   const write = hinted.writeEarlyHints.bind(hinted);
   return { earlyHints: (hints: EarlyHints) => write({ ...hints, link: [...hints.link] }) };
 }
@@ -229,7 +232,7 @@ function withoutOwned(owned: ReadonlySet<string>): (arg: unknown) => unknown {
 export function nodeMiddleware(server: FudicServer, options: NodeMiddlewareOptions = {}): NodeMiddleware {
   return (req, res, next) => {
     const request = toRequest(req, res);
-    const hooks = hooksFor(req, res);
+    const hooks = hooksFor(req, res, server);
     server
       .fetch(request, hooks)
       .then((response) => (response === null && options.notFound === true ? server.notFound(request, hooks) : response))
@@ -263,7 +266,7 @@ export function nodeApp(
   const files = staticFiles(dir);
   const notFound: NodeMiddleware = (req, res, next) => {
     server
-      .notFound(toRequest(req, res), hooksFor(req, res))
+      .notFound(toRequest(req, res), hooksFor(req, res, server))
       .then((response) => (response === null ? next() : sendResponse(res, response)))
       .catch(next);
   };

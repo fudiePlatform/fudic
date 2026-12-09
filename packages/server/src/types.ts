@@ -140,6 +140,8 @@ export interface FetchHooks {
 }
 
 export interface FudicServer {
+  /** Whether it was created with `trustProxy`: the Node glue reads `X-Fudic-Http2` then (SDD-90 §3.6). */
+  readonly trustProxy?: boolean;
   /** The response, or `null` when the URL is not the app's: a static file, which the host serves. */
   fetch(request: Request, hooks?: FetchHooks): Promise<Response | null>;
   /**

@@ -653,15 +653,22 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
    * their cookies go out without `Secure` so the app also works from another device of the
    * network; over `https`, as in production. A proxy is trusted when `fudic.json` says so, and
    * the CSRF secret is `FUDIC_SECRET` when there is one.
+   *
+   * Behind `fudic dev --https` or `fudic preview --https` (`FUDIC_FRONT=https`, SDD-90 §3.6) the
+   * browser goes over HTTPS to the CLI's proxy: as if this server served HTTPS itself, its cookies
+   * are `Secure`, and it trusts the proxy that says so.
    */
-  const serveOptions = (https: boolean, serve: ServeConfig = project.config?.serve ?? {}): ServerOptions => ({
-    secureCookies: https,
+  const serveOptions = (https: boolean, serve: ServeConfig = project.config?.serve ?? {}): ServerOptions => {
+    const front = process.env['FUDIC_FRONT'] === 'https';
+    return {
+    secureCookies: https || front,
     // On Node an upload waits on disk, never in memory (SDD-81 §3.5).
     spool: diskSpool,
-    ...(serve.trustProxy === true ? { trustProxy: true } : {}),
+    ...(serve.trustProxy === true || front ? { trustProxy: true } : {}),
     ...(serve.uploads !== undefined ? { uploads: serve.uploads } : {}),
     ...(process.env['FUDIC_SECRET'] !== undefined ? { secret: process.env['FUDIC_SECRET'] } : {}),
-  });
+    };
+  };
   /**
    * Route pattern → what its page hydrates at LOAD, by the name the runtime asks for it, the
    * locale's directory included (BUG-53 §4.3). Filled with the coordinators, and only in a

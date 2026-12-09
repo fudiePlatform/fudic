@@ -27,6 +27,9 @@ export function macosTrust(ctx: TrustContext): TrustStore {
       };
     },
     clean(certificate) {
+      if (certificate === null) {
+        return { lines: ['macOS: the certificate does not read, so its thumbprint is unknown: remove "localhost" (Fudic development) from the login keychain with Keychain Access'], diagnostics: [] };
+      }
       // Either may find nothing to remove, and that is the state `--clean` wants.
       security('remove-trusted-cert', certificate.paths.crt);
       security('delete-certificate', '-Z', certificate.thumbprint, keychain);

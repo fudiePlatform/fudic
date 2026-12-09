@@ -45,7 +45,11 @@ export interface TrustResult {
 export interface TrustStore {
   trust(certificate: Certificate): TrustResult;
   check(certificate: Certificate): TrustReport;
-  clean(certificate: Certificate): TrustResult;
+  /**
+   * Out of the store. `null` is a certificate on disk that no longer reads: what needs its serial or
+   * its thumbprint says how to remove it by hand, the rest goes by name.
+   */
+  clean(certificate: Certificate | null): TrustResult;
 }
 
 /** Why a command failed, in its own words. */

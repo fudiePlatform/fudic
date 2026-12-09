@@ -110,6 +110,19 @@ export function upstreamHeaders(req: ProxyRequest, secure: boolean): IncomingHtt
   return headers;
 }
 
+/**
+ * The headers of the app's `103`, as `writeEarlyHints` takes them: `Link` arrives as one line
+ * with every link joined by commas, and Node wants each link apart.
+ */
+export function earlyHints(headers: IncomingHttpHeaders): Record<string, string | string[]> {
+  const hints: Record<string, string | string[]> = {};
+  for (const [name, value] of Object.entries(downstreamHeaders(headers, true))) {
+    if (name === 'link') hints[name] = [value as string | string[]].flat().flatMap((line) => line.split(/,\s*(?=<)/u));
+    else hints[name] = value as string | string[];
+  }
+  return hints;
+}
+
 /** The app's response headers, without what HTTP/2 refuses when the browser speaks it. */
 export function downstreamHeaders(headers: IncomingHttpHeaders, http2: boolean): IncomingHttpHeaders {
   if (!http2) return headers;
@@ -156,7 +169,7 @@ function forward(req: ProxyRequest, res: ProxyResponse, ports: readonly number[]
   // the one the app sends it for (SDD-90 §3.6).
   if (http2) {
     upstream.on('information', (info) => {
-      if (info.statusCode === 103) res.writeEarlyHints(downstreamHeaders(info.headers, true) as Record<string, string | string[]>);
+      if (info.statusCode === 103) res.writeEarlyHints(earlyHints(info.headers));
     });
   }
   upstream.on('error', () => {

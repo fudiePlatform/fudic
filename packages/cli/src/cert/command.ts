@@ -5,7 +5,7 @@
  */
 
 import { join, resolve } from 'node:path';
-import { FUD1601, format, type FudDiagnostic } from '@fudic/diagnostics';
+import { FUD1600, FUD1601, format, type FudDiagnostic } from '@fudic/diagnostics';
 import { ensureCertificate, needsRenewal, readCertificate, removeCertificate, certPaths, type Certificate, type CertDeps, type CertPem } from './create.js';
 import type { CertMachine } from './machine.js';
 import type { TrustResult, TrustStore } from './trust/types.js';
@@ -68,7 +68,7 @@ export function runCert(action: CertAction, deps: CertCommandDeps): number {
       deps.cert.fs.write(join(dir, 'localhost.crt'), certificate.cert, false);
       deps.cert.fs.write(join(dir, 'localhost.key'), certificate.key, true);
     } catch (error) {
-      deps.err(`error  ${dir}: ${(error as Error).message}\n`);
+      report(deps, [FUD1600({ file: dir, reason: (error as Error).message })]);
       return 1;
     }
     deps.out(`Exported  ${join(dir, 'localhost.crt')} and localhost.key\n`);
@@ -103,7 +103,8 @@ function check(deps: CertCommandDeps): number {
 /** `--clean`: out of every trust store, then the files. */
 function clean(deps: CertCommandDeps): number {
   const read = readCertificate(deps.cert);
-  if (read?.kind === 'ok') lines(deps, deps.trust.clean(read.certificate).lines);
+  // One that does not read is still cleaned where it goes by name (SDD-90 §4.2).
+  if (read !== null) lines(deps, deps.trust.clean(read.kind === 'ok' ? read.certificate : null).lines);
   removeCertificate(deps.cert);
   deps.out(`Removed  ${certPaths(deps.cert.home).dir}\n`);
   return 0;
