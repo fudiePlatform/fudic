@@ -246,7 +246,6 @@ const LAYOUT_SKELETON = `<!DOCTYPE html>
   </head>
   <body>
     @RenderSection(\${2:nav})
-
     <main>@RenderBody()</main>
   </body>
 </html>

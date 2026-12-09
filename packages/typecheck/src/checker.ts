@@ -106,8 +106,17 @@ interface Mounted {
   implementations: Implementations;
   /** The component behind each `.fud` a `.fudspec` names, kept while its text is the same. */
   readonly components: Map<string, { readonly source: string; readonly info: ComponentInfo | undefined }>;
+  /**
+   * The `.fud` changed since the last check, read into the index when the next one starts and
+   * not when the watcher spoke (finding 136): the watcher can speak halfway through a write, the
+   * file still empty, and no second event comes when the write ends.
+   */
+  readonly changed: Set<string>;
   bump(): void;
 }
+
+/** The fixture beside a component's `.fud`. */
+const fixtureOf = (fud: string): string => `${fud.slice(0, -'.fud'.length)}.fixture.ts`;
 
 /** The project checker over `root`. Nothing is read until the first `check()`. */
 export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFileSystem()): ProjectChecker {
@@ -171,7 +180,18 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       // Every `.fud` of the index, and not only the ones the `tsconfig` lists: a component
       // nobody links yet is red in the editor too (§4.2). The index is the editor's list.
       getScriptFileNames: () => [
-        ...new Set([...commandLine.fileNames, ...index.all().map((entry) => entry.path), ...implementations.roots]),
+        ...new Set([
+          ...commandLine.fileNames,
+          ...index.all().map((entry) => entry.path),
+          ...implementations.roots,
+          // A component's fixture, also one written after the check started (finding 136): the
+          // `tsconfig`'s list was taken then, and nobody imports a fixture to bring it in.
+          ...index
+            .all()
+            .filter((entry) => !entry.external)
+            .map((entry) => fixtureOf(entry.path))
+            .filter((file) => typescript.sys.fileExists(file)),
+        ]),
       ],
       getCompilationSettings: () => commandLine.options,
       getProjectReferences: () => commandLine.projectReferences,
@@ -186,6 +206,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       snapshots,
       parses,
       components: new Map(),
+      changed: new Set(),
       get implementations() {
         return implementations;
       },
@@ -233,6 +254,20 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     // The file is there: its project was read from it.
     const said = governFile(file, fs.readFile(file)!, located, config.diagnostics);
     return fudicProblems(file, said, new Map());
+  };
+
+  /** The `.fud` changed since the last check, read into the index now, as the program reads them. */
+  const reindex = (state: Mounted): void => {
+    if (state.changed.size === 0) return;
+    const before = state.index.revision;
+    for (const path of state.changed) state.index.upsert(path);
+    state.changed.clear();
+    // What a tag resolves to changed for every file that links this one, so every `.fud` is
+    // projected again — from its cached parse, unless its text changed too.
+    if (state.index.revision !== before) {
+      for (const entry of state.index.all()) state.snapshots.delete(keyOf(entry.path));
+      state.bump();
+    }
   };
 
   const collect = (state: Mounted): CheckReport => {
@@ -332,7 +367,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     const fixtures = state.index
       .all()
       .filter((entry) => !entry.external)
-      .map((entry) => `${entry.path.slice(0, -'.fud'.length)}.fixture.ts`)
+      .map((entry) => fixtureOf(entry.path))
       .filter((file) => program.getSourceFile(file) !== undefined);
     for (const file of [...state.implementations.sources, ...fixtures]) {
       const sourceFile = program.getSourceFile(file);
@@ -399,6 +434,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     check() {
       try {
         mounted ??= mount();
+        reindex(mounted);
         return collect(mounted);
       } catch (error) {
         // The state that failed is not trusted for the next run either.
@@ -411,6 +447,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     propShapes(file) {
       try {
         mounted ??= mount();
+        reindex(mounted);
         const program = mounted.service.getProgram();
         return program === undefined ? undefined : propShapes(program, toPosix(file));
       } catch {
@@ -436,15 +473,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       state.snapshots.delete(keyOf(posix));
       // A handler or a generated type that appeared or went away changes the file list.
       if (state.implementations.covers(posix)) state.implementations = implementationsOf(typescript, root);
-      if (posix.endsWith('.fud')) {
-        const before = state.index.revision;
-        state.index.upsert(posix);
-        // What a tag resolves to changed for every file that links this one, so every `.fud`
-        // is projected again — from its cached parse, unless its text changed too.
-        if (state.index.revision !== before) {
-          for (const entry of state.index.all()) state.snapshots.delete(keyOf(entry.path));
-        }
-      }
+      if (posix.endsWith('.fud')) state.changed.add(posix);
       state.bump();
     },
   };

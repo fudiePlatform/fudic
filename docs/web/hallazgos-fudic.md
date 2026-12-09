@@ -2604,6 +2604,22 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `fudic dev`, y `props` lo dice en una frase.
 - **Qué debería hacer.** Que la comprobación de `fudic dev` vuelva a correr con el estado final
   tras cualquier ráfaga de cambios, ficheros nuevos incluidos, y dé lo mismo que al arrancar.
+- **Resuelto el 2026-12-09.** Eran dos causas, las dos reproducidas en un `fudic dev` real con el
+  componente de `props`:
+  - El índice de componentes leía el `.fud` cuando hablaba el watcher, y el watcher habla a veces
+    a mitad de una escritura, con el fichero aún vacío, y no vuelve a hablar al acabar. El
+    programa lo leía al comprobar, entero: por eso `FUD0156` se iba y `FUD0949`, `FUD0953` y
+    `FUD0191` se quedaban. Ahora el índice también lee al comprobar (`reindex` en
+    `packages/typecheck/src/checker.ts`).
+  - El fixture de un componente nuevo no entraba nunca en el programa: la lista del `tsconfig` se
+    toma al arrancar y nadie importa un fixture. Ahora el programa lleva el fixture de cada
+    componente que lo tiene, y `fudic dev` vuelve a comprobar cuando aparece o cambia un
+    `.fixture.ts`.
+  Comprobado en `fudic dev`: vaciar y reescribir el componente tres veces da «the typecheck is
+  clean again» las tres, y un componente nuevo con un fixture que da una prop que no existe da su
+  `TS2353` sin reiniciar. El tercer caso (un `FUD0540` que no salió una vez) no se repitió; cuadra
+  con la misma carrera del índice. Los tutoriales `props` y `slots` pueden arrancar `fudic dev`
+  antes de generar el componente.
 
 ## 137. La bombilla de un slot mal escrito propone primero el que menos se parece
 
@@ -2613,3 +2629,6 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Cómo se resolvió en el tutorial.** Cita las dos en ese orden y dice que se elige la de `title`.
 - **Qué debería hacer.** Ordenar las acciones por parecido con lo escrito, o al menos en el orden
   del componente, como el mensaje.
+- **Resuelto el 2026-12-09.** Las acciones van por distancia de edición a lo escrito y, a igual
+  distancia, en el orden del componente: `titel` propone primero `title`, y `fotter`, `footer`.
+  La distancia es la de `@fudic/api`, que ahora se exporta, en vez de una copia más.

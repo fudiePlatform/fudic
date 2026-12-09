@@ -60,7 +60,7 @@ describe('the skeletons are the CLI templates', () => {
         brand:
           "    @* The page's one stylesheet, in the page: the style guide and every sheet above, pruned. *@\n" +
           '    <link rel="stylesheet" href="fudic:css?inline">\n',
-        renderHead: '    @RenderHead()',
+        renderHead: '    @RenderHead()\n',
         sections: renderSectionBlocks(['${2:nav}']),
       }),
     );

@@ -920,8 +920,14 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     }
     // In dev a warning is said like the typecheck says one (finding 132): its line and its
     // link, not Vite's `warning:` with the `Plugin` and `File` lines that repeat them.
-    const warn = isDev ? (line: PluginLog): void => void logger?.warn(line.message) : context.warn.bind(context);
-    reporter.report({ warn, error: context.error.bind(context) }, diagnostics, module);
+    reporter.report(
+      {
+        warn: (line) => (isDev ? void logger?.warn(line.message) : context.warn(line)),
+        error: (line) => context.error(line),
+      },
+      diagnostics,
+      module,
+    );
   };
 
   return {

@@ -277,6 +277,21 @@ describe('startLiveCheck — which file events start a check', () => {
     live.dispose();
   });
 
+  it('a fixture that appears or changes re-checks, read or not (finding 136)', async () => {
+    const { watcher, checker, live } = await started();
+    watcher.emit('all', 'add', `${root}/src/components/app-x/app-x.fixture.ts`);
+    watcher.emit('all', 'change', `${root}/src/components/app-y/app-y.fixture.ts`);
+    // Any other `.ts` nobody read is not the program's yet.
+    watcher.emit('all', 'add', `${root}/src/components/app-x/notes.ts`);
+    expect(checker.invalidate.mock.calls.map(([path]) => path.slice(root.length + 1))).toEqual([
+      'src/components/app-x/app-x.fixture.ts',
+      'src/components/app-y/app-y.fixture.ts',
+    ]);
+    await settle();
+    expect(checker.check).toHaveBeenCalledTimes(1);
+    live.dispose();
+  });
+
   it('any change under fudic/terms/ re-checks: a criterion may resolve a term now (SDD-77 §8.2.10)', async () => {
     const { watcher, checker, live } = await started();
     watcher.emit('all', 'change', `${root}/fudic/terms/then/shown.js`);

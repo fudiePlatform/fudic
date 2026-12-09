@@ -21,7 +21,7 @@ aparece.
 |---|---|---|---|---|
 | @fudic/compiler | 27 | 26 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
-| @fudic/typecheck | 2 | 2 |  | 0 |
+| @fudic/typecheck | 3 | 3 |  | 0 |
 | @fudic/vite | 28 | 28 |  | 0 |
 | @fudic/formatter | 1 | 1 |  | 0 |
 | @fudic/config | 6 | 6 |  | 0 |
@@ -37,11 +37,11 @@ aparece.
 | @fudic/spec y @fudic/workbench | 6 | 6 |  | 0 |
 | @fudic/cli | 48 | 48 |  | 0 |
 | @fudic/mcp | 10 | 10 |  | 0 |
-| @fudic/language-server | 3 | 3 |  | 0 |
+| @fudic/language-server | 4 | 4 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **191** | **190** |  | **1** |
+| **Total** | **193** | **192** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -135,12 +135,13 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 58 | Errores con los tipos internos `$Missing`, `$Slots` y `$Scalar` |
 | ✅ 64 | Leer un `ref` en la plantilla da un error que manda al `.fudapi` |
 
-### @fudic/typecheck (2)
+### @fudic/typecheck (3)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 57 | FUD1152 con `<` sobre un `const` cuyo tipo es un literal |
 | ✅ 70 | Un fixture que no da una prop obligatoria no es un error: `$Props` llega como `any` a los `.ts` (desde `testing`) |
+| ✅ 136 | En `fudic dev`, dos cambios seguidos dejan la comprobación con errores viejos, y un fixture nuevo no se comprueba (→ `vite`) |
 
 ### @fudic/vite (28)
 
@@ -353,11 +354,12 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 120 | `mount` sin `$content` (→ `testing`); línea del `fail`; `slotted`; criterio sin captura |
 | ✅ 121 | `render` y `preview`: errores sin sobre, lo que el modelo no ve; `status` sin la lista de errores (por reproducir) |
 
-### @fudic/language-server (3)
+### @fudic/language-server (4)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 33 | El snippet `load` ofrece `isr` |
+| ✅ 137 | La bombilla de un slot mal escrito propone primero el que menos se parece (→ `api`: su distancia) |
 | ✅ 98 | `FUD1547` no ofrece quitar lo que debilita la política; `FUD1545` sale una vez en el build y dos en el editor |
 | ✅ 99 | `FUD1555` no ofrece «Explain» ni «Use textContent» (→ `compiler`: `FUD1140` con `signal(trustedHtml(""))`) |
 

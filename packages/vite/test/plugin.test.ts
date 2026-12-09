@@ -724,7 +724,7 @@ describe('configurePreviewServer middleware', () => {
     return { root: previewRoot, outDir };
   }
 
-  it('BUG-02 §6.13 serves the prerendered file with a CSP and a fresh nonce, without record.html', async () => {
+  it('BUG-02 §6.13 serves the prerendered file with a CSP that names its scripts by hash, without record.html', async () => {
     // The edge locates the file by convention (`htmlPathFor`): the route has no chunk at all.
     const { root: r, outDir } = built({ routes: [{ pattern: '/about', hints: ['</a.css>; rel=preload; as=style'] }] });
     mkdirSync(join(outDir, 'about'), { recursive: true });
@@ -734,10 +734,11 @@ describe('configurePreviewServer middleware', () => {
     app(navigation('/about'), res, () => expect.unreachable('should not fall through'));
     await res.ended;
     expect(res.statusCode).toBe(200);
+    // The same bytes on every visit (SDD-91): no nonce, the script named by its hash instead.
     expect(res.body).not.toContain('__FUDIC_NONCE__');
-    const nonce = /nonce="([^"]+)"/u.exec(res.body)?.[1] ?? '';
-    expect(nonce).not.toBe('');
-    expect(res.headers['content-security-policy']).toContain(`'nonce-${nonce}'`);
+    expect(res.body).not.toMatch(/nonce="/u);
+    expect(res.headers['content-security-policy']).toMatch(/'sha256-[\w+/=]+'/u);
+    expect(res.headers['content-security-policy']).not.toContain("'nonce-");
     expect(res.headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
     expect(res.headers['link']).toBe('</a.css>; rel=preload; as=style');
   });

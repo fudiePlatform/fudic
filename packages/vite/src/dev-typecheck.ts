@@ -132,6 +132,9 @@ export function startLiveCheck(server: ViteDevServer, root: string, checker: Che
       // that appears, goes away — or was written in two steps, empty first, and only now says the
       // tag the index has to know (finding 67). So does a term module the criteria may now resolve.
       /\.(fud|fudapi|fudspec)$/u.test(posix) ||
+      // A component's fixture types its props against the `.fud` (finding 70), also a new one
+      // `fudic g component` writes while `dev` runs (finding 136).
+      /\.fixture\.ts$/u.test(posix) ||
       /(^|\/)fudic\/terms\//u.test(posix) ||
       // Its `baseline` decides what a sheet or a component may use (finding 71): read on every check.
       /(^|\/)fudic\.json$/u.test(posix) ||

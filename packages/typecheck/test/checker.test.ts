@@ -477,6 +477,34 @@ export default { base: ${base} } satisfies Fixtures<$Props>;
     expect(shown(report, root)).toEqual(['src/components/app-alert.fixture.ts TS2322 base']);
   });
 
+  it('a fixture written after the first check is checked too, as fudic g component writes one in dev (finding 136)', () => {
+    const root = project({ 'src/components/app-alert.fud': ALERT, ...BASE });
+    const checker = createProjectChecker({ root });
+    expect(checker.check().problems).toEqual([]);
+    const file = `${root}/src/components/app-alert.fixture.ts`;
+    writeFileSync(file, fixture('{}'));
+    checker.invalidate(file);
+    expect(shown(checker.check(), root)).toEqual(['src/components/app-alert.fixture.ts TS2322 base']);
+  });
+
+  it('a .fud is indexed as it is when the check runs, not when the watcher spoke (finding 136)', () => {
+    // A spec names the component: with the index left stale, `FUD0949` says there is none.
+    const root = project({
+      'src/components/app-alert.fud': ALERT,
+      'src/components/app-alert.fixture.ts': fixture(`{ text: 'Saved.' }`),
+      'src/components/app-alert.fudspec': 'component app-alert\n',
+      ...BASE,
+    });
+    const checker = createProjectChecker({ root });
+    expect(checker.check().problems).toEqual([]);
+    // The watcher speaks halfway through a write, the file still empty, and never again.
+    const file = `${root}/src/components/app-alert.fud`;
+    writeFileSync(file, '');
+    checker.invalidate(file);
+    writeFileSync(file, ALERT);
+    expect(checker.check().problems).toEqual([]);
+  });
+
   it('one that gives every required prop is clean, and a .fud without a fixture asks nothing', () => {
     const root = project({
       'src/components/app-alert.fud': ALERT,

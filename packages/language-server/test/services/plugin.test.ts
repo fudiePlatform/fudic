@@ -1443,7 +1443,15 @@ describe('code actions', () => {
       `@code {\n  const { tone = '' } = props<{ tone?: string }>();\n}\n` +
       `<app-bare>\n  <template shadowrootmode="open"><slot></slot></template>\n</app-bare>\n`;
 
-    const WORKSPACE = { '/p/components/app-input.fud': INPUT, '/p/components/app-bare.fud': BARE };
+    /** A component with two named slots: `title` before `footer`. */
+    const CARD =
+      `<app-card>\n  <template shadowrootmode="open"><slot name="title"></slot><slot name="footer"></slot></template>\n</app-card>\n`;
+
+    const WORKSPACE = {
+      '/p/components/app-input.fud': INPUT,
+      '/p/components/app-bare.fud': BARE,
+      '/p/components/app-card.fud': CARD,
+    };
 
     /** A page that links both components, with `markup` in its body. */
     const page = (markup: string): string =>
@@ -1563,6 +1571,22 @@ describe('code actions', () => {
 
       expect(fix?.title).toBe('Change to slot="icon"');
       expect(edit(fix)?.newText).toBe('icon');
+    });
+
+    it('offers first the slot closest to what was written (finding 137)', async () => {
+      const titles = async (markup: string): Promise<string[]> => {
+        const card = `<link rel="layout" href="../layouts/_layout.fud">\n<link rel="component" href="../components/app-card.fud">\n${markup}\n`;
+        return titled(await fixesIn(card, WORKSPACE), 'Change to slot').map((action) => action.title);
+      };
+
+      expect(await titles('<app-card><h2 slot="titel">A</h2></app-card>')).toEqual([
+        'Change to slot="title"',
+        'Change to slot="footer"',
+      ]);
+      expect(await titles('<app-card><p slot="fotter">B</p></app-card>')).toEqual([
+        'Change to slot="footer"',
+        'Change to slot="title"',
+      ]);
     });
 
     it('removes the slot when the host declares none to rename it to', async () => {
