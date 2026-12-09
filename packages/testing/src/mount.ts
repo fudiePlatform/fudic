@@ -85,6 +85,17 @@ function positions(tag: string, declared: readonly ComponentDeclaredProps[], pro
 }
 
 /**
+ * Fail when `props` leaves out a prop `tag` requires: rendered without it, the component breaks
+ * wherever it reads it, with an error about the template instead of the test (finding 140).
+ */
+function assertRequired(tag: string, declared: readonly ComponentDeclaredProps[], props: object): void {
+  const missing = declared.filter((prop) => prop.required && !Object.hasOwn(props, prop.name)).map((prop) => `"${prop.name}"`);
+  if (missing.length > 0) {
+    throw new Error(`mount(<${tag}>) needs the prop${missing.length === 1 ? '' : 's'} ${missing.join(', ')}: pass ${missing.length === 1 ? 'it' : 'them'} in props`);
+  }
+}
+
+/**
  * A `Date` as `fud-state` carries it, at any depth: its milliseconds (SDD-61 §4.4). `this[key]`
  * and not `field`, which `Date.prototype.toJSON` has already turned into text.
  */
@@ -214,7 +225,8 @@ export async function mount<P extends object = Record<string, unknown>>(
   // Checked before anything is painted: a prop the component does not declare is the test's
   // mistake, whichever road it takes.
   positions(component.tag, declared, props);
-  const page = graphOf(component[FILE_EXPORT]).components.values();
+  assertRequired(component.tag, declared, props);
+  const page =graphOf(component[FILE_EXPORT]).components.values();
   const chunks = chunkMap([{ tag: component.tag, path: component[FILE_EXPORT] }, ...page]);
   const host =
     options.via === 'client'
@@ -249,7 +261,9 @@ export async function renderToHtml<P extends object = Record<string, unknown>>(
   options: { readonly props?: P; readonly url?: string } = {},
 ): Promise<string> {
   const props: object = options.props ?? {};
-  positions(component.tag, declaredProps(component[FILE_EXPORT], component.tag), props);
+  const declared = declaredProps(component[FILE_EXPORT], component.tag);
+  positions(component.tag, declared, props);
+  assertRequired(component.tag, declared, props);
   for (const [name, value] of Object.entries(props)) assertJson(component.tag, name, value);
   return paintHost(component, props, options.url ?? '/');
 }

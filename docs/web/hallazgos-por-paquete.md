@@ -33,7 +33,7 @@ aparece.
 | @fudic/forms | 4 | 4 |  | 0 |
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 1 | 1 |  | 0 |
-| @fudic/testing | 8 | 8 |  | 0 |
+| @fudic/testing | 9 | 9 |  | 0 |
 | @fudic/spec y @fudic/workbench | 6 | 6 |  | 0 |
 | @fudic/cli | 48 | 48 |  | 0 |
 | @fudic/mcp | 10 | 10 |  | 0 |
@@ -41,7 +41,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **195** | **194** |  | **1** |
+| **Total** | **196** | **195** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -264,7 +264,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 |---|---|
 | ✅ 44 | `destroy` no llega a los hijos |
 
-### @fudic/testing (8)
+### @fudic/testing (9)
 
 | Nº | Hallazgo |
 |---|---|
@@ -276,6 +276,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 103 | Faltan `getAll…` y `queryAll…`; `data` de `visit` no está tipado |
 | ✅ 106 | `visit` con `data` da 500 si la página tiene un campo `later` |
 | ✅ 138 | `renderSnippet` señala el cuerpo del snippet cuando falla la llamada del test (→ `compiler`: los diagnósticos del propio fichero no pasan otra vez por la tabla de la expansión) |
+| ✅ 140 | `mount` sin una prop obligatoria deja que reviente el render (`value is not a function`) en vez de decir qué prop falta |
 
 ### @fudic/spec y @fudic/workbench (6)
 

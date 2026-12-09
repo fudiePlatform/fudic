@@ -132,6 +132,12 @@ describe('via client', () => {
     expect(resets).toEqual([0, -1]);
   });
 
+  test('a required prop left out is the test’s mistake, named before anything is painted (finding 140)', async () => {
+    await expect(mount(XMeter, { via: 'client' })).rejects.toThrow('mount(<x-meter>) needs the props "value", "onReset": pass them in props');
+    await expect(mount(XMeter, { via: 'client', props: { value: signal(1) } })).rejects.toThrow('mount(<x-meter>) needs the prop "onReset": pass it in props');
+    await expect(renderToHtml(XMeter)).rejects.toThrow('needs the props "value", "onReset"');
+  });
+
   test('takes a prop that is not JSON', async () => {
     const label = { toString: () => 'object' };
     const t = await mount(XLabel, { via: 'client', props: { label } });

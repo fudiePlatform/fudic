@@ -2707,3 +2707,22 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   runtime cargado como fichero, declaran también la política `fudic` (en el build y en
   `fudic dev`, que comparten el emit): con ellos en la página, `fudic` en `trusted-types` ya no da
   `FUD1556`, y sin él da `FUD1545`. Un script clásico conserva el nonce y no pasa por el cargador.
+
+## 140. El test generado de un componente con una prop `Signal` obligatoria falla con `value is not a function`
+
+- **Qué pasó.** Rehaciendo el tutorial `signal-props` (2026-12-09). El hijo nace sin props
+  (`fudic g component display`) y luego declara `props<{ value: Signal<number> }>()`. El typecheck
+  marca el fixture (`TS2322`, nº 70), pero no el test que generó la CLI, `mount(MyappDisplay)`, sin
+  props. `fudic build` y `fudic dev` pasan, y `fudic test` falla con `TypeError: value is not a
+  function`, señalando `@value()` en la plantilla. Con `{ props: { value: signal(2) } }` el mensaje
+  sí ayuda («prop "value" is not JSON, and via 'ssr' renders it on the server — mount it with via:
+  'client'»), y con `via: 'client'` pasa.
+- **Cómo se resolvió en el tutorial.** Un párrafo más en el paso del fixture: el test le da el
+  mismo signal con `via: 'client'`.
+- **Qué debería hacer.** Que una prop obligatoria que falta en `mount` sea un error, en el typecheck
+  (como el fixture) o al menos en `mount`, que conoce las props del componente: «mount(<myapp-display>)
+  needs the prop `value`», en vez de dejar que reviente el render.
+- **Resuelto el 2026-12-09.** `mount` y `renderToHtml` comprueban, antes de pintar, que el test da
+  cada prop obligatoria del componente: sin ella fallan con «mount(<myapp-display>) needs the prop
+  "value": pass it in props». En el typecheck sigue sin marcarse: `mount` no conoce el tipo de las
+  props del módulo que recibe.

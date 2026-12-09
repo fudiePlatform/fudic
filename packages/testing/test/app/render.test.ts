@@ -153,7 +153,17 @@ describe('criterion 5: what is not a painting', () => {
   });
 
   test('a component that throws while painting: an Error, and what is no Error', async () => {
-    expect(await renderJob({ target: { component: XBoom } })).toMatchObject({ kind: 'threw', error: { message: expect.stringContaining('name') } });
+    const broken = {
+      get name(): string {
+        throw new Error('no name');
+      },
+    };
+    expect(await renderJob({ target: { component: XBoom, props: { item: broken } } })).toMatchObject({ kind: 'threw', error: { message: expect.stringContaining('no name') } });
+    // Without the prop it requires, mount says so before anything is painted (finding 140).
+    expect(await renderJob({ target: { component: XBoom } })).toMatchObject({
+      kind: 'threw',
+      error: { message: 'mount(<x-boom>) needs the prop "item": pass it in props' },
+    });
     const item = {
       get name(): string {
         // eslint-disable-next-line @typescript-eslint/only-throw-error -- what is no Error, on purpose

@@ -70,6 +70,8 @@ function walk(parent: ParentNode, depth: number, out: string[]): void {
 const PROPS: Readonly<Record<string, readonly Record<string, unknown>[]>> = {
   'app-card': [{ href: '/a' }, { href: '/b', variant: 'highlight' }],
   'app-marco': [{ titulo: 'Marco' }],
+  'campo-texto': [{ label: 'Nombre' }, { label: 'Nombre', placeholder: 'Ana', required: true }],
+  'spread-card': [{ id: 'a1', nombre: 'Uno' }, { id: 'a1', nombre: 'Uno', precio: 9, etiqueta: 'oferta' }],
   'app-badge': [{}, { tone: 'success' }],
   'app-counter': [{}, { start: 7 }],
   'bus-option': [{}, { label: 'Uno', picked: true }],
@@ -108,6 +110,8 @@ const INSIDE: Readonly<Record<string, string>> = {
   'app-input': 'app-form',
   'signal-display': 'signal-counter',
   'signal-grandchild': 'signal-counter',
+  // Its `onSave` is a callback, which no page can write: it is the counter's own.
+  'signal-form': 'signal-counter',
   // What injects the `Cart` its owner provides: compared inside the owner, where it gets it.
   'di-panel': 'di-owner',
   'di-badge': 'di-owner',
