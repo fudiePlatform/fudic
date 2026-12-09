@@ -89,6 +89,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 9 | No hay `fudic build` para las mismas apps | CLI-11 |
 | 10 | La plantilla trae `Strict-Transport-Security` y Fudic no sirve HTTPS | CLI-27 |
 | 11 | HTTP Observatory echa en falta `X-Content-Type-Options` | 95 |
+| 12 | HTTP Observatory da 120: tiene que dar el máximo posible, y lo que no se pueda, documentado | 128 |
 
 ## Clasificación
 

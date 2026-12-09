@@ -2362,3 +2362,75 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-12-04.** `joinSpec` deja sin `./` una ruta que empieza por `@scope/…`. El
   `@font-face` sale con `/assets/inter-tight-…woff2`, sin avisos.
 
+
+## 128. HTTP Observatory da 120 y tiene que dar el máximo posible
+
+- **Qué pasó.** Con el SDD-90 recién hecho (2026-12-09), Pedro midió `web/apps` en la web de
+  [HTTP Observatory](https://developer.mozilla.org/en-US/observatory) con `fudic preview --https`
+  detrás de un túnel rápido de Cloudflare (`cloudflared tunnel --url https://localhost:4173
+  --http-host-header localhost:4173`; sin esa cabecera la preview de Vite responde 403 a un host
+  que no es el suyo). **120, A+.** HSTS ya cuenta sin tocar `serve.trustProxy`.
+- **El objetivo, decidido por Pedro.** Fudic tiene que sacar el máximo posible, de serie, en lo que
+  genera `fudic new` y en la web. Lo que no se pueda sacar se documenta en la web con su motivo,
+  y aquí, con la prueba.
+- **Cómo puntúa.** Sale del código de Observatory (`src/grader/charts.js` de
+  [mdn/mdn-http-observatory](https://github.com/mdn/mdn-http-observatory), algoritmo 6): se parte
+  de 100, se restan las penalizaciones y, solo con 90 o más, se suman los extras. Cada test da su
+  extra una vez. La página de puntuación dice que el máximo es 145, pero la suma de los extras del
+  código da 165: hay que cuadrarlo con la lista completa de una medición (abajo).
+- **Lo que ya suma (+20).** `Referrer-Policy` (+5), `X-Frame-Options` por `frame-ancestors` de la
+  CSP (+5), `Cross-Origin-Opener-Policy: same-origin` (+10). Sin penalizaciones:
+  `X-Content-Type-Options`, HSTS de dos años, redirección (la da el túnel) y CORS.
+- **Lo que falta, test a test.** Para cada uno, qué pide Observatory, qué cuesta y de quién es:
+  - **CSP (+10).** Pide las tres cosas a la vez: `default-src 'none'`, nada `'unsafe-…'` y
+    `form-action 'none'` o `'self'`. Con solo «sin `'unsafe-inline'` ni `'unsafe-eval'`» da +5.
+    Hoy la plantilla tiene `default-src 'self'` y `style-src 'self' 'unsafe-inline'`, y da 0
+    (`csp-implemented-with-unsafe-inline-in-style-src-only`). El `'unsafe-inline'` de
+    `script-src` no cuenta: va con nonce y `'strict-dynamic'`, y Observatory lo sabe.
+    - `default-src 'none'` obliga a nombrar cada tipo que la página carga: `script-src`,
+      `style-src`, `img-src`, `font-src`, `connect-src` (las funciones y `/_fudic/`),
+      `manifest-src`, `worker-src` (el Service Worker) y lo que use cada app. Es de la plantilla de
+      `page.headers` (`packages/cli`) y del editor (`packages/config`, que avisa de lo que falte).
+    - `form-action 'self'`: una línea en la plantilla. Hay que comprobar que los formularios de
+      Fudic (`@fudic/forms`, las funciones) siguen enviando.
+    - Quitar `'unsafe-inline'` de `style-src` es lo difícil. Hay tres clases de estilo en línea:
+      el `<style>` de cada componente dentro de su DSD, que puede llevar el nonce como los
+      scripts (la plantilla ya dice que Fudic lo escribe en «sus scripts y estilos»: hay que
+      comprobar que lo hace en todos los `<style>`, también dentro de cada `<template
+      shadowrootmode>`); los atributos `style="…"` que usan los componentes
+      (`/docs/styles#style-attribute`), que el nonce no cubre y que solo pasarían con
+      `'unsafe-hashes'` y un hash por valor, cosa que Observatory no premia; y los estilos que
+      ponga el runtime al hidratar, que por CSSOM (`el.style.x = …`) no los bloquea la CSP, pero
+      con `setAttribute('style', …)` sí. Es del compilador, `ssr`, `dom` y la guía de estilos.
+      Hay que decidir si un `style="…"` se compila a otra cosa (una clase o custom properties en
+      la hoja del componente) o si se deja y se documenta que cuesta los 10 puntos.
+  - **Subresource Integrity (+5).** Los `<script>` y `<link rel="modulepreload">` de la página
+    con `integrity`. Todos son del mismo origen y con hash en el nombre, así que el build puede
+    escribir el `integrity` de cada uno. Es de `@fudic/vite` y del compilador (el HTML de la
+    página). Las importaciones dinámicas no las cubre el atributo: mirar el `integrity` de los
+    import maps.
+  - **Cross-Origin-Resource-Policy (+10).** Hoy no está (`corp-not-implemented`, 0).
+    `Cross-Origin-Resource-Policy: same-origin` en `page.headers` y en el `/**` de
+    `assets.headers` suma 10. Es de la plantilla (`packages/cli`) y del editor (`KNOWN`). Hay que
+    comprobar que nada de otro origen carga los ficheros de la app (una fuente, una imagen
+    enlazada desde otra web).
+  - **Cross-Origin-Embedder-Policy (+10).** `require-corp` o `credentialless`. Está en el código
+    de Observatory pero no salió en la lista que pasó Pedro: hay que confirmar si la web ya lo
+    mide. Con `require-corp`, todo lo de otro origen tiene que mandar su CORP; con
+    `credentialless`, se carga sin cookies. La web carga recursos de otros orígenes (StackBlitz en
+    los tutoriales): hay que medir qué rompe cada valor.
+  - **HSTS en la lista de precarga (+5).** Solo con el dominio real dado de alta en
+    hstspreload.org. **No se puede en local** ni con un túnel. Para fudic.dev, al publicar.
+    Se documenta.
+  - **Cookies (+5).** Solo si la respuesta pone cookies: todas `Secure`, las de sesión `HttpOnly`
+    y todas con `SameSite`. La página medida no pone ninguna (`cookies-not-found`, 0). Una app
+    con sesión o con CSRF sí: hay que medir una que las ponga y comprobar que Fudic las escribe
+    así por defecto (`secureCookies`, SDD-81). Se documenta.
+- **Qué debería hacer.** Que una app recién creada con `fudic new`, servida con `fudic preview
+  --https`, saque todos los extras que dependen de Fudic: CSP con `default-src 'none'`, sin
+  `'unsafe-inline'` y con `form-action 'self'` (+10), SRI (+5), CORP (+10) y COEP (+10) si se
+  confirma, y que la web saque lo mismo. Fuera quedan el +5 de la precarga de HSTS (el dominio) y
+  el +5 de las cookies (si no hay). Cada uno de los que no se puedan, documentado en «Las
+  cabeceras» o «La CSP» con su motivo, y medido otra vez con Observatory para dejar aquí la cifra.
+- **Para medirlo.** La lista completa de tests de una medición, con el nombre de cada resultado
+  (`csp-…`, `sri-…`, `corp-…`, `coep-…`), para cuadrar el máximo real.
