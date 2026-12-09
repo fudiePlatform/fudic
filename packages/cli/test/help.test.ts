@@ -69,6 +69,7 @@ Run
   build                           build every app, or the one you are in, into its dist/
   test                            run the unit tests
   spec                            run the .fudspec criteria in a browser
+  cert                            the certificate for localhost that dev and preview --https use
 
 Maintain
   fmt [path…]                     format .fud, .fudspec and .fudapi files
@@ -289,7 +290,7 @@ describe('a usage error (§6.8)', () => {
   it('points an unknown command at the general help', () => {
     const parsed = parseArgs(['frobnicate']);
     expect(parsed.kind === 'error' && formatUsageError(parsed)).toBe(
-      '\nerror  unknown command "frobnicate"\n       the commands are: new, generate (g), add, dev, preview, build, test, spec, fmt, translate, guide, approve, accept, history\n\n"fudic --help" for more.\n',
+      '\nerror  unknown command "frobnicate"\n       the commands are: new, generate (g), add, dev, preview, build, test, spec, fmt, translate, guide, approve, accept, history, cert\n\n"fudic --help" for more.\n',
     );
   });
 

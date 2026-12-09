@@ -220,9 +220,10 @@ describe('certificateProblem (§4.1, step 4)', () => {
     expect(certificateProblem(build({ names: [dns('localhost'), LOOPBACK6] }), NOW)).toBe('its names lack IP Address:127.0.0.1');
   });
 
-  it('a name more, or ::1 missing', () => {
-    expect(certificateProblem(build({ names: [...NAMES, dns('evil.test')] }), NOW)).toMatch(/^its names are DNS:localhost, /u);
-    expect(certificateProblem(build({ names: [dns('localhost'), ip4(127, 0, 0, 1)] }), NOW)).toMatch(/^its names are /u);
+  it('::1 missing, or a name more', () => {
+    expect(certificateProblem(build({ names: [dns('localhost'), ip4(127, 0, 0, 1)] }), NOW)).toBe('its names lack IP Address:0:0:0:0:0:0:0:1');
+    expect(certificateProblem(build({ names: [dns('localhost'), ip4(127, 0, 0, 1), dns('evil.test')] }), NOW)).toBe('its names lack IP Address:0:0:0:0:0:0:0:1');
+    expect(certificateProblem(build({ names: [...NAMES, dns('evil.test')] }), NOW)).toBe('its names are DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1, DNS:evil.test');
   });
 
   it('not yet valid, or ended', () => {
