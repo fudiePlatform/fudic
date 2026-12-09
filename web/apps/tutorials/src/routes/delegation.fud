@@ -53,12 +53,12 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="generate">2. Genera el componente</h2>
 
@@ -101,17 +101,19 @@ npx fudic dev</code></pre>
     .sizes &#123;
       display: flex;
       gap: 0.5rem;
+      list-style: none;
+      padding: 0;
     &#125;
   &lt;/style&gt;
 &lt;/head&gt;
 
 &lt;myapp-sizes&gt;
-  &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="button output p"&gt;
-    &lt;p class="sizes"&gt;
+  &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="button output p ul"&gt;
+    &lt;ul class="sizes"&gt;
       @@foreach (const size of sizes) key (size) &#123;
-        &lt;button type="button" @@click=@@pick(size)&gt;@@size&lt;/button&gt;
+        &lt;li&gt;&lt;button type="button" @@click=@@pick(size)&gt;@@size&lt;/button&gt;&lt;/li&gt;
       &#125;
-    &lt;/p&gt;
+    &lt;/ul&gt;
     &lt;p&gt;Size: &lt;output ref="@@chosen"&gt;none&lt;/output&gt;&lt;/p&gt;
   &lt;/template&gt;
 &lt;/myapp-sizes&gt;</code></pre>
@@ -119,9 +121,9 @@ npx fudic dev</code></pre>
 
 <p>Funciona: pulsa M y debajo pone Size: M. Pero la terminal de <code>fudic dev</code> avisa:</p>
 
-<pre class="output"><code>  my-app   src/components/myapp-sizes/myapp-sizes.fud:23:31 - warning FUD1380: an `@@click` inside a loop adds one listener per item. Delegate it: put the handler on an element outside the loop, pass it `size`, and mark this element with `delegate:size`
-  my-app     23          &lt;button type="button" @@click=@@pick(size)&gt;@@size&lt;/button&gt;
-  my-app                                       ──────
+<pre class="output"><code>  my-app   src/components/myapp-sizes/myapp-sizes.fud:25:35 - warning FUD1380: an `@@click` inside a loop adds one listener per item. Delegate it: put the handler on an element outside the loop, pass it `size`, and mark this element with `delegate:size`
+  my-app     25          &lt;li&gt;&lt;button type="button" @@click=@@pick(size)&gt;@@size&lt;/button&gt;&lt;/li&gt;
+  my-app                                           ──────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD1380</code></pre>
 
 <p>Es un aviso, no un error: la página sigue funcionando. El editor lo subraya igual, y su bombilla ofrece explicarlo o silenciarlo.</p>
@@ -138,14 +140,14 @@ npx fudic dev</code></pre>
 
 <h2 id="delegate">5. Delega</h2>
 
-<p>Lleva el <code>@@click</code> al <code>&lt;p&gt;</code> que envuelve el bucle, y marca cada botón con <code>delegate:size</code>:</p>
+<p>Lleva el <code>@@click</code> a la <code>&lt;ul&gt;</code> que envuelve el bucle, y marca cada botón con <code>delegate:size</code>:</p>
 
 <ui-code .path="src/components/myapp-sizes/myapp-sizes.fud">
-<pre><code>    &lt;p class="sizes" @@click=@@pick(size)&gt;
+<pre><code>    &lt;ul class="sizes" @@click=@@pick(size)&gt;
       @@foreach (const size of sizes) key (size) &#123;
-        &lt;button type="button" delegate:size="click"&gt;@@size&lt;/button&gt;
+        &lt;li&gt;&lt;button type="button" delegate:size="click"&gt;@@size&lt;/button&gt;&lt;/li&gt;
       &#125;
-    &lt;/p&gt;</code></pre>
+    &lt;/ul&gt;</code></pre>
 </ui-code>
 
 <p>El aviso desaparece. Recarga la página, pulsa una talla y pega otra vez la línea en la consola: ahora responde <code>1</code>.</p>

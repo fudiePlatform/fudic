@@ -185,6 +185,51 @@ export const CHECKS = {
       ],
     },
   ],
+  events: [
+    {
+      path: '/',
+      contains: [
+        '<h1>Home</h1><myapp-like data-fud-id="0" data-fud-adopt="base button input output p">',
+        '<button type="button">Like</button> <p><input maxlength="40" placeholder="Leave a comment"> <output>40</output> left </p>',
+      ],
+      absent: ['@click', '@input', 'ref="@left"'],
+    },
+  ],
+  delegation: [
+    {
+      path: '/',
+      contains: [
+        '<myapp-sizes data-fud-id="0" data-fud-adopt="base button output p ul myapp-sizes">',
+        '<li><button type="button">XS</button></li>',
+        '<li><button type="button">XL</button></li>',
+        '<p>Size: <output>none</output></p>',
+      ],
+      absent: ['delegate:', '@click'],
+    },
+  ],
+  'event-bus': [
+    {
+      path: '/',
+      contains: [
+        '<myapp-cart data-fud-id="0" data-fud-adopt="base output p">',
+        '<p>Cart: <output>0</output></p>',
+        '<button type="button">Add to cart</button>',
+        '<script type="application/json" id="fud-bus">{"myapp-product":["myapp-cart"]}</script>',
+      ],
+      absent: ['bus:cart-add', 'emit('],
+    },
+  ],
+  'route-events': [
+    {
+      path: '/',
+      contains: [
+        '<h1>Home</h1><p> <button type="button">Click me</button> <output>0</output> </p>',
+        '<myapp-search data-fud-id="0" data-fud-adopt="base button input p">',
+        '<p><input type="search" placeholder="Search"> <button type="button">Search</button></p>',
+      ],
+      absent: ['@click', '@change'],
+    },
+  ],
   'security-headers': [
     {
       path: '/',

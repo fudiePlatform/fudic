@@ -22,7 +22,7 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 | 3 | snippets, attributes-and-classes, spread-and-rest, ref | Hecha | c8534f4e | 138, 62 vuelto a salir, `style:` sin documentar (arreglados en 7df59cf3) |
 | 18 | security-headers, observatory, csp, trusted-types | Hecha: A+ con 150 medido (scan 139817120) | ver git log | 139 y 98 vuelto a salir (arreglados en e3ed281e y 03becebc) |
 | 4 | raw, await, safe-urls | Hecha | ver git log | ninguno |
-| 5 | events, delegation, event-bus, route-events | Pendiente | | |
+| 5 | events, delegation, event-bus, route-events | Hecha | ver git log | ninguno |
 | 6 | signals, signal-store, signal-props, route-signals | Pendiente | | |
 | 7 | lifecycle, hydration, client-components | Pendiente | | |
 | 8 | scoped-styles, global-styles, style-guide | Pendiente | | |
