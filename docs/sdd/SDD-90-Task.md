@@ -5,7 +5,7 @@
 > `scripts/https-cert/` · `.github/workflows/` · documentación y tutoriales
 > **Rama:** `sdd-90-https-en-local`, desde `web-publica`, en el mismo worktree; al cerrar se mergea
 > en `web-publica`. Commit y push por fase.
-> **Progreso:** 2 / 16 — `En curso`.
+> **Progreso:** 4 / 16 — `En curso`.
 
 **El orden manda en dos puntos.**
 
@@ -42,12 +42,12 @@ por una función inyectada; lo de verdad, en Docker y en el workflow (fase 6).
 
 ## Fase 2 — El certificado
 
-- [ ] **3. El codificador DER.**
+- [x] **3. El codificador DER.**
   - `src/cert/der.ts`: lo justo para el `TBSCertificate` de §3.3 (`SEQUENCE`, `INTEGER`, `OID`,
     `UTCTime`, `BIT STRING`, `OCTET STRING`, `[n]` explícitos, `UTF8String`, `BOOLEAN`).
   - *Tests:* cada tipo contra bytes conocidos, longitudes de una y de varias cifras.
   - *Paquete:* `cli`.
-- [ ] **4. Crear y leer el certificado.**
+- [x] **4. Crear y leer el certificado.**
   - `src/cert/create.ts`: clave P-256, `TBSCertificate`, firma, PEM y la comprobación con
     `X509Certificate` antes de escribir; si no cuadra, `FUD1600` y nada en disco (SDD §4.1).
   - `~/.fudic/https/localhost.crt` y `.key`, la clave solo legible por el usuario.
