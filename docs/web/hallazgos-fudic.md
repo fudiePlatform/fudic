@@ -2582,3 +2582,34 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-12-09.** Un bloque de comentarios del nivel 0 con una línea en blanco encima
   empieza un grupo, como un criterio. Pegado a la cabecera sigue pegado, y dentro de un criterio la
   línea en blanco se sigue quitando.
+
+## 136. En `fudic dev`, dos cambios seguidos dejan la comprobación de tipos con errores viejos
+
+- **Qué pasó.** Rehaciendo los tutoriales `props` y `slots` (2026-12-09), con `fudic dev` en
+  marcha. Tres casos, los tres sobre un componente con su `.fudspec`:
+  - `fudic g component badge --in src/routes/index.fud` con `fudic dev` arrancado: la terminal
+    dice `error FUD0949: no component <myapp-badge> in the workspace` y `error FUD0953: no
+    myapp-badge.fixture.ts beside the spec`, aunque los dos ficheros existen. Al darle después una
+    prop obligatoria al componente, el `TS2322` del fixture (hallazgo 70) no sale: la terminal dice
+    `the typecheck is clean again`. Al reiniciar `fudic dev`, sale el `TS2322`.
+  - Guardar `myapp-card.fud` vacío y, un segundo después, entero (`: > f; sleep 1; cat bak > f`):
+    `FUD0156` se va, pero `FUD0949` y `FUD0953` sobre el `.fudspec` se quedan hasta el siguiente
+    guardado. Reproducido dos veces. Un editor que escribe el fichero en dos pasos lo provoca.
+  - Una vez, sin reproducirse después: en `if-and-foreach`, un `@foreach` sin `key` guardado cinco
+    segundos después de otro cambio no dio `FUD0540` en la terminal; salió al pedir la página, con
+    el envoltorio de Vite (hallazgo 132).
+  Un cambio que llega mientras la comprobación anterior aún corre se pierde, o se comprueba contra
+  el índice de componentes de antes.
+- **Cómo se resolvió en el tutorial.** `props` y `slots` generan el componente antes de arrancar
+  `fudic dev`, y `props` lo dice en una frase.
+- **Qué debería hacer.** Que la comprobación de `fudic dev` vuelva a correr con el estado final
+  tras cualquier ráfaga de cambios, ficheros nuevos incluidos, y dé lo mismo que al arrancar.
+
+## 137. La bombilla de un slot mal escrito propone primero el que menos se parece
+
+- **Qué pasó.** Rehaciendo el tutorial `slots` (2026-12-09): `<h2 slot="titel">` en una tarjeta
+  con los slots `title` y `footer`. `FUD1155` lo dice bien, «its slots are "title", "footer"»,
+  pero la bombilla ofrece «Change to slot="footer"» antes que «Change to slot="title"».
+- **Cómo se resolvió en el tutorial.** Cita las dos en ese orden y dice que se elige la de `title`.
+- **Qué debería hacer.** Ordenar las acciones por parecido con lo escrito, o al menos en el orden
+  del componente, como el mensaje.

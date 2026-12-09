@@ -54,16 +54,13 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
-cd my-app
-npx fudic dev</code></pre>
+<pre><code>npx @@fudic/cli new my-app --bare
+cd my-app</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="generate">2. Genera el componente con un slot</h2>
-
-<p>En otra terminal, dentro de <code>my-app</code>:</p>
 
 <ui-code>
 <pre><code>npx fudic g component card --slot --in src/routes/index.fud</code></pre>
@@ -72,8 +69,8 @@ npx fudic dev</code></pre>
 <pre class="output"><code>Created &lt;myapp-card&gt; in src/components/myapp-card/
 
   myapp-card.fud          the component
-  myapp-card.test.ts      unit test               pnpm test
-  myapp-card.fudspec      acceptance criteria     pnpm spec
+  myapp-card.test.ts      unit test               fudic test
+  myapp-card.fudspec      acceptance criteria     fudic spec
   myapp-card.fixture.ts   the props the criteria mount it with
   linked from src/routes/index.fud</code></pre>
 
@@ -86,6 +83,14 @@ npx fudic dev</code></pre>
 &lt;/myapp-card&gt;</code></pre>
 
 <p>Un <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/slot" target="_blank" rel="noopener"><code>&lt;slot&gt;</code></a> es el hueco donde el navegador pone lo que la página escribe dentro del tag. Es el mecanismo estándar del shadow DOM, no algo de Fudic.</p>
+
+<p>Arranca ahora la app, con el componente ya creado:</p>
+
+<ui-code>
+<pre><code>npx fudic dev</code></pre>
+</ui-code>
+
+<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Al arrancar, la terminal avisa con <code>FUD0721</code> de que la página enlaza <code>&lt;myapp-card&gt;</code> y aún no lo usa. El aviso desaparece en el paso 4.</p>
 
 <h2 id="slots">3. Dale tres slots</h2>
 
@@ -178,7 +183,7 @@ npx fudic dev</code></pre>
 </ul>
 
 <ui-note .kind="important">
-  <p>Los encabezados (<code>h1</code> a <code>h6</code>) nunca van dentro de un componente. Los escribe la página, y el componente les deja un slot.</p>
+  <p>Los encabezados (<code>h1</code> a <code>h6</code>) nunca van dentro de un componente. Los escribe la página, y el componente les deja un slot. Si escribes uno dentro, el editor lo subraya con <code>FUD1445</code>, y la bombilla «Replace &lt;h2&gt; with a slot for the page's heading» lo cambia por un slot.</p>
 </ui-note>
 
 <p>Los slots, con el resto de la forma de un componente, están en <a href="/docs/template-syntax/components#slots">Componentes</a>.</p>
@@ -193,12 +198,13 @@ npx fudic dev</code></pre>
 
 <p>En el navegador, ese encabezado ya no tendría dónde ir y no se vería. Fudic lo para antes, en la terminal de <code>fudic dev</code>:</p>
 
-<pre class="output"><code>  my-app   src/routes/index.fud:16:13 - error TS2345: Argument of type '"titel"' is not assignable to parameter of type '$Slots'.
+<pre class="output"><code>  my-app   src/routes/index.fud:16:13 - error FUD1155: no slot "titel" in the component it goes into: its slots are "title", "footer"
   my-app     16    &lt;h2 slot="titel"&gt;Pro&lt;/h2&gt;
   my-app                     ─────
+  my-app     https://fudic.dev/docs/reference/diagnostics/FUD1155
   my-app   the typecheck failed: 1 error in 1 file</code></pre>
 
-<p>Fudic conoce los slots del componente, y <code>titel</code> no es uno de ellos. En el editor, la bombilla ofrece uno por cada slot con nombre, «Change to slot="title"» y «Change to slot="footer"». Elige el primero y la página vuelve a funcionar.</p>
+<p>Fudic conoce los slots del componente, y <code>titel</code> no es uno de ellos. En el editor, la bombilla ofrece uno por cada slot con nombre, «Change to slot="footer"» y «Change to slot="title"». Elige el de <code>title</code> y la página vuelve a funcionar.</p>
 
 <h2 id="solution">Solución</h2>
 

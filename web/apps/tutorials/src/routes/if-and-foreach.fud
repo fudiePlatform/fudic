@@ -53,12 +53,12 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="condition">2. Decide qué se pinta</h2>
 
@@ -95,7 +95,10 @@ npx fudic dev</code></pre>
 
 <ui-note>
   <p>El <code>: number</code> hace falta. Sin él, TypeScript da a <code>stock</code> el tipo exacto <code>3</code>, y la terminal rechaza la comparación con <code>0</code>:</p>
-  <pre class="output"><code>  my-app   src/routes/index.fud:13:6 - error TS2367: This comparison appears to be unintentional because the types '3' and '0' have no overlap.</code></pre>
+  <pre class="output"><code>  my-app   src/routes/index.fud:13:6 - error TS2367: This comparison appears to be unintentional because the types '3' and '0' have no overlap.
+  my-app     13  @@if (stock === 0) &#123;
+  my-app              ───────────
+  my-app   the typecheck failed: 1 error in 1 file</code></pre>
 </ui-note>
 
 <p>Además de <code>@@if</code> y <code>@@foreach</code>, la plantilla tiene <code>@@switch</code> para elegir entre varios valores, y <code>@@for</code> y <code>@@while</code> para recorrer con un índice o mientras se cumpla una condición. Están todos en <a href="/docs/template-syntax/expressions#conditions">Expresiones y control de flujo</a>.</p>

@@ -54,12 +54,12 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="values">2. Escribe valores</h2>
 
@@ -163,8 +163,8 @@ First: 7</code></pre>
 
 <p>Al guardar, la terminal de <code>fudic dev</code> lo rechaza, y el navegador enseña el mismo error:</p>
 
-<pre class="output"><code>  my-app   src/routes/index.fud:30:15 - error FUD1140: `scores.find(…)` does not port: the view only reads values and uses `filter`, `map`, `reduce` and `toSorted`
-  my-app     30  &lt;p&gt;Above 8: @@(scores.find(s =&gt; s &gt; 8))&lt;/p&gt;
+<pre class="output"><code>  my-app   src/routes/index.fud:29:15 - error FUD1140: `scores.find(…)` does not port: the view only reads values and uses `filter`, `map`, `reduce` and `toSorted`
+  my-app     29&lt;p&gt;Above 8: @@(scores.find(s =&gt; s &gt; 8))&lt;/p&gt;
   my-app                       ───────────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD1140
   my-app   the typecheck failed: 1 error in 1 file</code></pre>

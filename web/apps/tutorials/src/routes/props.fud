@@ -53,16 +53,13 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
-cd my-app
-npx fudic dev</code></pre>
+<pre><code>npx @@fudic/cli new my-app --bare
+cd my-app</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="generate">2. Genera el componente</h2>
-
-<p>En otra terminal, dentro de <code>my-app</code>:</p>
 
 <ui-code>
 <pre><code>npx fudic g component alert --in src/routes/index.fud</code></pre>
@@ -71,12 +68,20 @@ npx fudic dev</code></pre>
 <pre class="output"><code>Created &lt;myapp-alert&gt; in src/components/myapp-alert/
 
   myapp-alert.fud         the component
-  myapp-alert.test.ts     unit test               pnpm test
-  myapp-alert.fudspec     acceptance criteria     pnpm spec
+  myapp-alert.test.ts     unit test               fudic test
+  myapp-alert.fudspec     acceptance criteria     fudic spec
   myapp-alert.fixture.ts  the props the criteria mount it with
   linked from src/routes/index.fud</code></pre>
 
 <p>Qué es cada fichero lo cuenta <a href="/tutorials/first-component">Tu primer componente</a>. Aquí tocas <code>myapp-alert.fud</code> y, cuando tenga una prop obligatoria, <code>myapp-alert.fixture.ts</code>.</p>
+
+<p>Arranca ahora la app, con el componente ya creado. Si <code>fudic dev</code> está en marcha mientras se genera, su comprobación de tipos no ve el fixture nuevo hasta que lo reinicias.</p>
+
+<ui-code>
+<pre><code>npx fudic dev</code></pre>
+</ui-code>
+
+<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Al arrancar, la terminal avisa con <code>FUD0721</code> de que la página enlaza <code>&lt;myapp-alert&gt;</code> y aún no lo usa. El aviso desaparece en el paso 4.</p>
 
 <h2 id="declare">3. Declara sus props</h2>
 
@@ -121,7 +126,15 @@ npx fudic dev</code></pre>
   <li><strong>El comentario <code>/** … */</code></strong> de cada prop lo enseña el editor al escribir el tag.</li>
 </ul>
 
-<p>Al guardar, la terminal de <code>fudic dev</code> marca <code>myapp-alert.fixture.ts</code> con un <code>TS2322</code>: el fixture que generó la CLI monta el aviso sin props, y ahora <code>text</code> es obligatoria. Dale un texto:</p>
+<p>Al guardar, la terminal de <code>fudic dev</code> marca el fixture:</p>
+
+<pre class="output"><code>  my-app   src/components/myapp-alert/myapp-alert.fixture.ts:5:3 - error TS2322: Type '&#123;&#125;' is not assignable to type '&#123; text: string; tone?: "info" | "danger"; &#125; &amp; &#123; readonly $content?: string; &#125;'.
+  my-app     Property 'text' is missing in type '&#123;&#125;' but required in type '&#123; text: string; tone?: "info" | "danger"; &#125;'.
+  my-app     5    base: &#123;&#125;,
+  my-app          ────
+  my-app   the typecheck failed: 1 error in 1 file</code></pre>
+
+<p>El fixture que generó la CLI monta el aviso sin props, y ahora <code>text</code> es obligatoria. Dale un texto:</p>
 
 <ui-code .path="src/components/myapp-alert/myapp-alert.fixture.ts">
 <pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
@@ -171,13 +184,13 @@ export default &#123;
 
 <p>Al guardar, la terminal de <code>fudic dev</code> lo rechaza:</p>
 
-<pre class="output"><code>  my-app   src/routes/index.fud:12:2 - error TS2345: Argument of type '&#123;&#125;' is not assignable to parameter of type '$Missing&lt;&#123; text: string; tone?: "info" | "danger"; &#125;, never&gt;'.
-  my-app     Property 'text' is missing in type '&#123;&#125;' but required in type '$Missing&lt;&#123; text: string; tone?: "info" | "danger"; &#125;, never&gt;'.
+<pre class="output"><code>  my-app   src/routes/index.fud:12:2 - error FUD1154: &lt;myapp-alert&gt; needs the prop `text`
   my-app     12  &lt;myapp-alert&gt;&lt;/myapp-alert&gt;
   my-app          ───────────
+  my-app     https://fudic.dev/docs/reference/diagnostics/FUD1154
   my-app   the typecheck failed: 1 error in 1 file</code></pre>
 
-<p>La línea que importa es la segunda: falta <code>text</code>, que es obligatoria. En el editor, el tag sale subrayado, y la bombilla ofrece «Add the required props of &lt;myapp-alert&gt;», que escribe <code>.text=""</code>. Rellénalo, y prueba de paso un tono que el aviso no tiene:</p>
+<p>Falta <code>text</code>, que es obligatoria. En el editor, el tag sale subrayado, y la bombilla ofrece «Add the required props of &lt;myapp-alert&gt;», que escribe <code>.text=""</code>. Rellénalo, y prueba de paso un tono que el aviso no tiene:</p>
 
 <ui-code .path="src/routes/index.fud">
 <pre><code>&lt;myapp-alert .text="Check your email." .tone="warning"&gt;&lt;/myapp-alert&gt;</code></pre>

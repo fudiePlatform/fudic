@@ -63,6 +63,49 @@ export const CHECKS = {
       contains: ['<h1>Home</h1>', '<li>One</li>', '<li>Two</li>', '<myapp-card data-fud-adopt="base">'],
     },
   ],
+  expressions: [
+    {
+      path: '/',
+      contains: [
+        '<p>Hello, Ana.</p><p>Total: €37.50</p><p>In stock</p><p>3 items for Ana</p>',
+        '<p>Scores: 5</p><p>Passed: 4</p><p>Best: 10</p><p>Average: 7.2</p><p>First: 7</p>',
+        '<p>Above 8: 9</p>',
+      ],
+      absent: ['<script'],
+    },
+  ],
+  'if-and-foreach': [
+    {
+      path: '/',
+      contains: [
+        '<p>Only 3 left.</p>',
+        '<li>Buy bread</li>',
+        '<li>Call Ana</li>',
+        '<li>Write the report</li>',
+      ],
+      absent: ['Sold out.', 'In stock.', 'Nothing to do.'],
+    },
+  ],
+  props: [
+    {
+      path: '/',
+      contains: [
+        '<p class="alert info">Your changes are saved.</p>',
+        '<p class="alert danger">Your card has expired.</p>',
+        '<myapp-alert data-fud-adopt="base p myapp-alert">',
+      ],
+    },
+  ],
+  slots: [
+    {
+      path: '/',
+      contains: [
+        '<h1>Plans</h1>',
+        '<footer><slot name="footer">No commitment.</slot></footer>',
+        '</template> <h2 slot="title">Pro</h2> <p>For teams that ship every day.</p> <p slot="footer">Cancel any time.</p> </myapp-card>',
+      ],
+    },
+  ],
 };
 
 /**
