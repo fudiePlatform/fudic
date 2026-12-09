@@ -303,7 +303,9 @@ Y la CLI arranca cada preview con `FUDIC_FRONT=https` en su entorno.
    falta tener `openssl` instalado. .NET llama a `openssl rehash`.
 3. **`~/.pki/nssdb` se crea si falta.** .NET solo lo usa si existe; Fudic lo crea con
    `certutil -N --empty-password`, para que un Chrome que aún no ha arrancado confíe al hacerlo.
-   Cada base de NSS recibe el certificado con `-t "C,,"` y el nombre `fudic-localhost`, como .NET.
+   Cada base de NSS recibe el certificado con `-t "CP,,"` y el nombre `fudic-localhost`: con `C,,`
+   Chromium lo rechaza (`ERR_CERT_INVALID`, un certificado sin `CA:true` como autoridad) y con `P,,`
+   Firefox (`SELF_SIGNED_CERT`); `CP,,` vale para los dos, comprobado en el Docker de §4.2.1.
 4. **Firefox en Windows y macOS.** Desde Firefox 120, `security.enterprise_roots.enabled` está
    activa por defecto: `--check` solo avisa del perfil que la tiene a `false` en `prefs.js` o
    `user.js`.

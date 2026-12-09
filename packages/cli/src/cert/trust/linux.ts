@@ -72,7 +72,7 @@ export function linuxTrust(ctx: TrustContext): TrustStore {
         }
         // A renewed certificate replaces the one before it under the same name.
         certutil('-d', sql, '-D', '-n', NSS_NICKNAME);
-        const run = certutil('-d', sql, '-A', '-t', 'C,,', '-n', NSS_NICKNAME, '-i', certificate.paths.crt);
+        const run = certutil('-d', sql, '-A', '-t', 'CP,,', '-n', NSS_NICKNAME, '-i', certificate.paths.crt);
         if (run.status === 0) lines.push(`NSS: trusted in ${db}`);
         else diagnostics.push(FUD1602({ reason: `${db}: ${failureOf('certutil', run)}` }));
       }
