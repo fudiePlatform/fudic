@@ -22,7 +22,7 @@ aparece.
 | @fudic/compiler | 27 | 26 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 2 | 2 |  | 0 |
-| @fudic/vite | 26 | 25 |  | 1 |
+| @fudic/vite | 27 | 25 |  | 2 |
 | @fudic/config | 6 | 6 |  | 0 |
 | @fudic/server | 5 | 4 |  | 1 |
 | @fudic/transport | 5 | 5 |  | 0 |
@@ -40,7 +40,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **183** | **180** |  | **3** |
+| **Total** | **184** | **180** |  | **4** |
 
 ## Cómo se arreglan
 
@@ -141,7 +141,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 57 | FUD1152 con `<` sobre un `const` cuyo tipo es un literal |
 | ✅ 70 | Un fixture que no da una prop obligatoria no es un error: `$Props` llega como `any` a los `.ts` (desde `testing`) |
 
-### @fudic/vite (26)
+### @fudic/vite (27)
 
 | Nº | Hallazgo |
 |---|---|
@@ -171,6 +171,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 116 | Tres ficheros de i18n fallan en la suite completa y pasan solos |
 | ✅ 128 | HTTP Observatory da 120: la CSP, COEP, CORP y SRI (→ `config`, `compiler`, `language-server`, la guía del MCP) |
 | 129 | En `fudic dev`, la fuente de una app con base sale sin la base |
+| 130 | Los tests dejan sus carpetas temporales y acaban llenando el disco (→ `typecheck`, `cli`, `language-server` y otros) |
 
 ### @fudic/config (6)
 

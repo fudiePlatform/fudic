@@ -2459,3 +2459,16 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `url(/tutorials/assets/…)`.
 - **Qué debería hacer.** Que en dev la `url()` de la hoja que se mete en la página lleve el base de
   la app, como en el build.
+
+## 130. Los tests dejan sus carpetas temporales y acaban llenando el disco
+
+- **Qué pasó.** Pasando la cobertura del hallazgo 128 (2026-12-09), el disco C: se quedó a 0 bytes
+  y la suite se cortó con `ENOSPC`. En `%TEMP%` había **9411 carpetas `fudic-*`**, las que crean
+  los tests con `mkdtemp` y no borran al terminar; quitarlas dejó 26,9 GB libres.
+- **Dónde.** De los 186 ficheros de test que usan `mkdtemp`, 142 no borran lo que crean (sin
+  `rmSync` en el fichero): 105 en `vite` (cada uno con un `vite build` de verdad dentro), 17 en
+  `typecheck`, 7 en `cli`, 6 en `language-server`, 2 en `server`, 2 en `compiler` y uno en
+  `workbench`, `testing` y `resolve`.
+- **Qué debería hacer.** Que cada test borre en un `afterAll` (o `afterEach`) lo que crea, o un
+  helper común de carpeta temporal que se borre solo, y una comprobación que falle si una pasada
+  de la suite deja carpetas `fudic-*` en `%TEMP%`.
