@@ -65,6 +65,16 @@
         </details>
       </li>
       <li>
+        <details class="chapter" open=@(current === "architecture" || current === "architecture-hydration" || current === "architecture-server")>
+          <summary>Arquitectura</summary>
+          <ol>
+            <li><a href="/docs/architecture" aria-current=@(current === "architecture" ? "page" : false)>Dónde se pinta</a></li>
+            <li><a href="/docs/architecture/hydration" aria-current=@(current === "architecture-hydration" ? "page" : false)>Cuándo despierta un componente</a></li>
+            <li><a href="/docs/architecture/server" aria-current=@(current === "architecture-server" ? "page" : false)>La frontera con el servidor</a></li>
+        </ol>
+        </details>
+      </li>
+      <li>
         <details class="chapter" open=@(current === "template-syntax"|| current === "components" || current === "routes-and-layouts" || current === "snippets" || current === "expressions" || current === "await" || current === "attributes-and-properties" || current === "events" || current === "ref-and-raw")>
           <summary>El lenguaje <code>.fud</code></summary>
           <ol>

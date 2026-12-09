@@ -1,0 +1,109 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../../../snippets/architecture.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>La frontera con el servidor · Fudic</title>
+  <meta name="description" content="La arquitectura de la frontera entre el navegador y el servidor en Fudic: un contrato .fudapi del que salen los dos lados, un contenedor de dependencias por petición y otro por página, llamadas binarias firmadas y el viaje completo de un formulario.">
+  <link rel="canonical" href="https://fudic.dev/docs/architecture/server">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="La frontera con el servidor · Fudic">
+  <meta property="og:description" content="Un contrato del que salen los dos lados, y dos lados que solo se pasan valores.">
+  <meta property="og:url" content="https://fudic.dev/docs/architecture/server">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("architecture-server")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#contract">Un contrato, dos lados</a></li>
+        <li><a href="#di">Un contenedor por petición, otro por página</a></li>
+        <li><a href="#calls">Una llamada</a></li>
+        <li><a href="#form">El viaje de un formulario</a></li>
+        <li><a href="#guarded">Lo que guarda la frontera</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>La frontera con el servidor</h1>
+
+<p>La inyección de dependencias, los formularios y las llamadas al servidor son la misma idea vista desde tres sitios. Un contrato, el <code>.fudapi</code>, genera los dos lados, y los dos lados nunca comparten objetos vivos: solo se pasan valores.</p>
+
+<h2 id="contract">Un contrato, dos lados</h2>
+
+<figure class="scene">
+  @render architectureArt("boundary")
+  <figcaption>A la izquierda, lo que vive una petición; a la derecha, lo que vive una página. Por el medio solo cruzan valores.</figcaption>
+</figure>
+
+<p>El <code>.fudapi</code> declara los tipos, las reglas, las funciones y los formularios. De él salen los handlers que implementa el servidor, en <code>src/server</code>, y las funciones que llama el navegador por su nombre. El código de <code>src/server</code> nunca llega al navegador. Lo cuenta <a href="/docs/server">El contrato <code>.fudapi</code></a>.</p>
+
+<p>El contrato no es código de ningún lenguaje. Hoy el servidor es TypeScript sobre Node; C#, Java, Go, Rust y Python están diseñados para cumplir el mismo contrato y servir la misma página sin tocarla.</p>
+
+<h2 id="di">Un contenedor por petición, otro por página</h2>
+
+<p>Un <strong>contenedor</strong> es donde viven los servicios que se piden con <code>inject</code>. El contenedor raíz es la ruta: en el servidor dura una petición, y en el navegador, una página. No hay un contenedor de aplicación que compartan dos usuarios.</p>
+
+<p>Un servicio no cruza la frontera como objeto. El servidor publica sus valores con <code>publish</code>, viajan en el bloque <code>fud-ioc</code> de la página, y el navegador reconstruye el servicio con ellos. Lo cuenta <a href="/docs/di/server">Servidor y navegador</a>.</p>
+
+<h2 id="calls">Una llamada</h2>
+
+<p>En el navegador, una función de servidor se llama como cualquier función de TypeScript. Por debajo pasa esto:</p>
+
+<ul>
+  <li>Los argumentos pasan las reglas del contrato antes de salir. Si no las cumplen, la llamada no sale.</li>
+  <li>La llamada viaja en binario, <code>application/fud+bin</code>, con la firma de los tipos del build. Si el servidor tiene otra versión del contrato, contesta <code>412</code>.</li>
+  <li>El servidor vuelve a pasar las reglas, porque nunca se fía de lo que llega, y responde el resultado o un error.</li>
+  <li>Con <code>task()</code>, un <code>get</code> nuevo cancela el anterior y las mutaciones van en cola.</li>
+</ul>
+
+<p>Lo cuenta <a href="/docs/server/functions">Funciones de servidor</a>.</p>
+
+<h2 id="form">El viaje de un formulario</h2>
+
+<p>Un formulario se declara en el <code>.fudapi</code> y tiene una copia en cada lado. Este es su viaje completo:</p>
+
+<ol class="flow">
+  <li>Los controles son form-associated y despiertan al cargar la página, para tener su etiqueta y su validez desde el principio.</li>
+  <li><code>form:=@@save</code> recoge los campos tipados y pasa las reglas. Si fallan, la llamada no sale y <code>error=@@</code> pinta el mensaje junto al campo.</li>
+  <li>Sale un <code>POST</code> en binario, con la firma de los tipos.</li>
+  <li class="server">La copia del servidor vuelve a pasar las reglas, y el handler corre con el contenedor de la petición y la sesión de la cookie.</li>
+  <li class="server">El servidor responde el resultado, o un error con el campo que falló.</li>
+  <li>La página recibe <code>@@fudic:result</code> o <code>@@fudic:error</code>. Si la función declara <code>invalidates</code>, la página vuelve a pedir sus datos y se repinta sin recargar.</li>
+</ol>
+
+<p>Lo cuenta <a href="/docs/forms">El formulario</a>.</p>
+
+<h2 id="guarded">Lo que guarda la frontera</h2>
+
+<ul>
+  <li><strong>La sesión</strong> va en una cookie <code>HttpOnly</code>, que ningún script de la página puede leer. Fudic hace de backend de su propio frontend. Lo cuenta <a href="/docs/server/session">La sesión</a>.</li>
+  <li><strong>CSRF</strong>: una web ajena no puede llamar a tus funciones con las cookies del usuario. Lo pone <code>fudic add http</code>.</li>
+  <li><strong>Los secretos</strong> se quedan en <code>src/server</code>, que nunca se envía al navegador.</li>
+</ul>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li>Para un cliente que no es una página de Fudic, <code>use json</code> pasa una función a JSON. Cada función habla un solo formato.</li>
+  <li>Los errores viajan como <code>application/problem+fud</code>, la versión binaria de un Problem Details; con <code>use json</code>, como <code>application/problem+json</code>.</li>
+  <li>En el servidor, un <code>inject</code> fuera de un componente encuentra el contenedor de la petición en curso.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" target="_blank" rel="noopener">Fetch API</a>: lo que hace el navegador en cada llamada.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals" target="_blank" rel="noopener"><code>ElementInternals</code></a>: cómo un custom element es un control de formulario.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie" target="_blank" rel="noopener"><code>Set-Cookie</code></a>: qué hacen <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite</code>.</li>
+</ul>
+
+@render pager(prev: "/docs/architecture/hydration", prevTitle: "Cuándo despierta un componente", next: "/docs/template-syntax", nextTitle: "Sintaxis de plantillas")

@@ -761,3 +761,110 @@ pre.output {
 .art .tko { fill: var(--guide-danger); }
 .art .tfa { fill: var(--guide-on-accent); }
 .art .ton { fill: var(--guide-on-accent); font-weight: var(--guide-weight-bold); }
+
+/* Scenes: the architecture chapter's drawings. Unlike the pictures above they carry information,
+   so they are figures with a label and a caption. One colour code for the whole chapter: raised
+   paper is the build, slate the server, clay the browser and what hydrates. Each scene is drawn
+   twice: 736 wide, the column, and 360 wide and upright for a phone, where shrinking the wide one
+   would leave its text unreadable. Only one of the two is shown, so only one is read aloud. */
+
+.docs-page figure.scene {
+  margin: var(--guide-space-5) 0;
+}
+
+.scene svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene svg.narrow {
+  display: none;
+  max-inline-size: 30rem;
+  margin-inline: auto;
+}
+
+@media (max-width: 40rem) {
+  .scene svg.wide { display: none; }
+  .scene svg.narrow { display: block; }
+}
+
+.scene figcaption {
+  margin-block-start: var(--guide-space-2);
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+}
+
+.scene text { font-family: var(--guide-font-sans); font-size: 12.5px; fill: var(--guide-ink); }
+.scene .s { font-size: 11px; fill: var(--guide-muted); }
+.scene .b { font-weight: var(--guide-weight-bold); }
+.scene .t { font-size: 14px; font-weight: var(--guide-weight-bold); }
+.scene .mono { font-family: var(--guide-font-mono); font-size: 11px; }
+.scene .ta { fill: var(--guide-accent); }
+.scene .lt { fill: var(--guide-code-ink); }
+.scene .lts { fill: var(--guide-code-muted); }
+.scene .ton { fill: var(--guide-on-accent); font-weight: var(--guide-weight-bold); }
+.scene .tsf { fill: var(--guide-surface); }
+.scene .xs { font-size: 9.5px; }
+.scene .tmono { font-family: var(--guide-font-mono); font-size: 15px; font-weight: var(--guide-weight-bold); }
+.scene .faint { opacity: 0.5; }
+.scene .ring { fill: none; stroke: var(--guide-accent); stroke-opacity: 0.35; stroke-width: 3; }
+.scene .cable { fill: none; stroke: var(--guide-rule); stroke-width: 7; }
+.scene .colb { fill: var(--guide-raised); }
+.scene .cols { fill: var(--guide-code-surface); stroke: var(--guide-code-rule); }
+.scene .colc { fill: color-mix(in srgb, var(--guide-brand) 14%, var(--guide-surface)); }
+.scene .bx { fill: var(--guide-surface); stroke: var(--guide-line); stroke-width: 1.2; }
+.scene .card { fill: var(--guide-code-raised); stroke: var(--guide-code-rule); }
+.scene .cardc { fill: var(--guide-surface); stroke: color-mix(in srgb, var(--guide-brand) 40%, var(--guide-surface)); stroke-width: 1.4; }
+.scene .n1 { fill: var(--guide-raised); stroke: var(--guide-line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.scene .n3 { fill: color-mix(in srgb, var(--guide-accent) 12%, var(--guide-surface)); stroke: var(--guide-accent); stroke-width: 2.2; }
+.scene .ln { fill: none; stroke: var(--guide-line); stroke-width: 1.5; }
+.scene .lnl { fill: none; stroke: var(--guide-code-muted); stroke-width: 1.5; }
+.scene .lna { fill: none; stroke: var(--guide-accent); stroke-width: 2; }
+.scene .lnad { fill: none; stroke: var(--guide-accent); stroke-width: 2; stroke-dasharray: 6 5; }
+.scene .dash { fill: none; stroke: var(--guide-line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.scene .fa { fill: var(--guide-accent); }
+.scene .fb { fill: var(--guide-brand); }
+.scene .fbl { fill: color-mix(in srgb, var(--guide-brand) 55%, var(--guide-surface)); }
+.scene .fbp { fill: color-mix(in srgb, var(--guide-brand) 30%, var(--guide-surface)); }
+.scene .fi { fill: var(--guide-ink); }
+.scene .fl { fill: var(--guide-line); }
+.scene .fm { fill: var(--guide-rule); }
+.scene .fs { fill: var(--guide-surface); }
+.scene .fsl { fill: var(--guide-surface); stroke: var(--guide-line); }
+.scene .flm { fill: var(--guide-code-muted); }
+.scene .fok { fill: var(--guide-success); }
+.scene .fokp { fill: color-mix(in srgb, var(--guide-success) 35%, var(--guide-surface)); }
+.scene .fcode { fill: var(--guide-code-raised); }
+.scene .sh { fill: var(--guide-ink); opacity: 0.1; }
+.scene .beam { opacity: 0.3; }
+.scene .rail { fill: none; stroke: var(--guide-ink); stroke-width: 10; }
+.scene .rail-in { fill: none; stroke: var(--guide-surface); stroke-width: 5; }
+.scene .sleepers { fill: none; stroke: var(--guide-line); stroke-width: 22; stroke-dasharray: 5 11; stroke-linecap: butt; opacity: 0.45; }
+.scene .chunks { fill: none; stroke: var(--guide-brand); stroke-width: 12; stroke-dasharray: 10 6; stroke-linecap: butt; }
+.scene .lens-a { stop-color: color-mix(in srgb, var(--guide-brand) 55%, var(--guide-surface)); }
+.scene .lens-b { stop-color: var(--guide-accent); }
+.scene .grid-ln { fill: none; stroke: var(--guide-accent); stroke-opacity: 0.2; }
+
+/* The one motion of the chapter: the packets that cross the wire between server and browser. */
+.scene .pk { animation: scene-wire 3.6s linear infinite; }
+.scene .pk.back { animation-name: scene-wire-back; }
+.scene .pk.d1 { animation-delay: -0.9s; }
+.scene .pk.d2 { animation-delay: -1.8s; }
+.scene .pk.d3 { animation-delay: -2.7s; }
+
+@keyframes scene-wire {
+  from { transform: translateX(0); }
+  to { transform: translateX(176px); }
+}
+
+@keyframes scene-wire-back {
+  from { transform: translateX(176px); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene .pk { animation: none; transform: translateX(88px); }
+}

@@ -1,0 +1,870 @@
+@* The scenes of the architecture chapter. Unlike the pictures of the home page they carry
+   information: the page wraps each one in a figure with its caption, and the svg says the same in
+   its aria-label. One colour code for the whole chapter (docs.css, .scene): raised paper is the
+   build, slate the server, clay the browser and what hydrates. Drawn 736 wide, the column. *@
+@snippet architectureArt(name: string) {
+  <div class="frame">
+    @switch (name) {
+      case "compiler":
+        <svg class="wide" viewBox="0 0 736 404" role="img" aria-label="Un fichero .fud entra en el compilador y salen cuatro cosas: HTML con Declarative Shadow DOM, que pinta el servidor; un chunk por tag, solo de lo interactivo, para el navegador; solo el CSS que pinta cada página; y un contrato con el servidor del que se generan los dos lados.">
+          <defs>
+            <linearGradient id="c-lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="lens-a"></stop><stop offset="1" class="lens-b"></stop></linearGradient>
+          </defs>
+          <ellipse class="sh" cx="83" cy="384" rx="70" ry="6"></ellipse>
+          <rect class="fsl" x="8" y="20" width="150" height="356" rx="8"></rect>
+          <path class="ln" d="M8 52h150"></path>
+          <text class="mono b" x="20" y="41">reservas.fud</text>
+          <text class="mono ta" x="20" y="74">@@code</text>
+          <rect class="fbp" x="20" y="84" width="110" height="6" rx="3"></rect>
+          <rect class="fbp" x="20" y="96" width="86" height="6" rx="3"></rect>
+          <rect class="fbp" x="20" y="108" width="120" height="6" rx="3"></rect>
+          <rect class="fbp" x="20" y="120" width="70" height="6" rx="3"></rect>
+          <text class="mono ta" x="20" y="150">&lt;style&gt;</text>
+          <rect class="fokp" x="20" y="160" width="100" height="6" rx="3"></rect>
+          <rect class="fokp" x="20" y="172" width="124" height="6" rx="3"></rect>
+          <rect class="fokp" x="20" y="184" width="80" height="6" rx="3"></rect>
+          <text class="mono ta" x="20" y="214">&lt;template&gt;</text>
+          <rect class="fm" x="20" y="224" width="116" height="6" rx="3"></rect>
+          <rect class="fm" x="32" y="236" width="96" height="6" rx="3"></rect>
+          <rect class="fm" x="32" y="248" width="90" height="6" rx="3"></rect>
+          <rect class="fm" x="20" y="260" width="104" height="6" rx="3"></rect>
+          <rect class="fm" x="32" y="272" width="80" height="6" rx="3"></rect>
+          <rect class="fm" x="20" y="284" width="96" height="6" rx="3"></rect>
+          <text class="mono ta" x="20" y="322">&lt;link rel=server&gt;</text>
+          <rect class="fm" x="20" y="332" width="110" height="6" rx="3"></rect>
+          <polygon class="fi" opacity="0.1" points="158,150 158,250 190,224 190,176"></polygon>
+          <polygon class="fi beam" opacity="0.18" points="286,186 286,192 330,78 330,30"></polygon>
+          <polygon class="fb beam" points="286,196 286,202 330,172 330,124"></polygon>
+          <polygon class="fok beam" points="286,206 286,212 330,266 330,218"></polygon>
+          <polygon class="fl beam" points="286,216 286,222 330,360 330,312"></polygon>
+          <polygon fill="url(#c-lens)" points="210,140 262,140 286,200 262,260 210,260 186,200"></polygon>
+          <polygon class="fs" opacity="0.25" points="210,140 262,140 286,200 236,186"></polygon>
+          <text class="t" x="236" y="288" text-anchor="middle">compilador</text>
+          <text class="s" x="236" y="306" text-anchor="middle">el mismo que usa tu LLM</text>
+          <text class="mono s" x="236" y="322" text-anchor="middle">fudic_check</text>
+
+          <rect class="colb" x="330" y="16" width="398" height="76" rx="12"></rect>
+          <circle class="fsl" cx="370" cy="54" r="24"></circle>
+          <path class="fsl" d="M357 38h18l8 8v24h-26z"></path>
+          <path class="ln" d="M375 38v8h8M362 52h14M362 58h16M362 64h10"></path>
+          <text class="s b" x="716" y="36" text-anchor="end">servidor</text>
+          <text class="t" x="406" y="52">HTML con Declarative Shadow DOM</text>
+          <text class="s" x="406" y="70">se ve antes de que cargue una línea de JavaScript</text>
+
+          <rect class="colb" x="330" y="110" width="398" height="76" rx="12"></rect>
+          <circle class="fsl" cx="370" cy="148" r="24"></circle>
+          <polygon class="fbl" points="362,140 374,146 362,152 350,146"></polygon>
+          <polygon class="fb" points="350,146 362,152 362,165 350,159"></polygon>
+          <polygon class="fa" points="362,152 374,146 374,159 362,165"></polygon>
+          <polygon class="dash" points="382,130 392,135 392,146 382,151 372,146 372,135"></polygon>
+          <text class="s b ta" x="716" y="130" text-anchor="end">navegador</text>
+          <text class="t" x="406" y="146">Un chunk por tag, solo de lo interactivo</text>
+          <text class="s" x="406" y="164">lo que no tiene estado ni eventos no envía nada</text>
+
+          <rect class="colb" x="330" y="204" width="398" height="76" rx="12"></rect>
+          <circle class="fsl" cx="370" cy="242" r="24"></circle>
+          <rect class="fsl" x="356" y="226" width="22" height="26" rx="3"></rect>
+          <rect class="fsl" x="361" y="231" width="22" height="26" rx="3"></rect>
+          <rect class="fok" x="366" y="242" width="12" height="3" rx="1"></rect>
+          <rect class="fok" x="366" y="248" width="9" height="3" rx="1"></rect>
+          <text class="s b ta" x="716" y="224" text-anchor="end">navegador</text>
+          <text class="t" x="406" y="240">Solo el CSS que pinta cada página</text>
+          <text class="s" x="406" y="258">hojas adoptadas, compartidas entre componentes</text>
+
+          <rect class="colb" x="330" y="298" width="398" height="76" rx="12"></rect>
+          <circle class="fsl" cx="370" cy="336" r="24"></circle>
+          <rect class="cols" x="350" y="324" width="15" height="24" rx="4"></rect>
+          <rect class="fl" x="365" y="330" width="7" height="3"></rect>
+          <rect class="fl" x="365" y="339" width="7" height="3"></rect>
+          <rect class="fa" x="375" y="324" width="15" height="24" rx="4"></rect>
+          <text class="s b" x="716" y="318" text-anchor="end">servidor y navegador</text>
+          <text class="t" x="406" y="334">Un contrato con el servidor</text>
+          <text class="s" x="406" y="352">handlers y stubs generados; mañana, otros lenguajes</text>
+
+          <text class="s" x="368" y="398" text-anchor="middle">Todo sale preparado para la CSP: hashes en lo que se pinta una vez, nonce en cada petición.</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 600" role="img" aria-label="Un fichero .fud entra en el compilador y salen cuatro cosas: HTML con Declarative Shadow DOM, que pinta el servidor; un chunk por tag, solo de lo interactivo, para el navegador; solo el CSS que pinta cada página; y un contrato con el servidor del que se generan los dos lados.">
+          <defs>
+            <linearGradient id="nc-lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="lens-a"></stop><stop offset="1" class="lens-b"></stop></linearGradient>
+            <marker id="nc-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl" d="M0 0L10 5L0 10z"></path></marker>
+          </defs>
+          <rect class="fsl" x="8" y="8" width="130" height="190" rx="8"></rect>
+          <path class="ln" d="M8 34h130"></path>
+          <text class="mono b" x="18" y="26">reservas.fud</text>
+          <text class="mono ta" x="18" y="52">@@code</text>
+          <rect class="fbp" x="18" y="60" width="96" height="5" rx="2.5"></rect>
+          <rect class="fbp" x="18" y="70" width="74" height="5" rx="2.5"></rect>
+          <text class="mono ta" x="18" y="94">&lt;style&gt;</text>
+          <rect class="fokp" x="18" y="102" width="88" height="5" rx="2.5"></rect>
+          <rect class="fokp" x="18" y="112" width="104" height="5" rx="2.5"></rect>
+          <text class="mono ta" x="18" y="136">&lt;template&gt;</text>
+          <rect class="fm" x="18" y="144" width="100" height="5" rx="2.5"></rect>
+          <rect class="fm" x="28" y="154" width="80" height="5" rx="2.5"></rect>
+          <rect class="fm" x="18" y="164" width="90" height="5" rx="2.5"></rect>
+          <text class="mono ta" x="18" y="188">&lt;link rel=server&gt;</text>
+          <polygon class="fi" opacity="0.1" points="138,80 138,130 190,112 190,98"></polygon>
+          <polygon fill="url(#nc-lens)" points="214,52 258,52 282,104 258,156 214,156 190,104"></polygon>
+          <polygon class="fs" opacity="0.25" points="214,52 258,52 282,104 236,92"></polygon>
+          <text class="t" x="236" y="178" text-anchor="middle">compilador</text>
+          <text class="s" x="236" y="194" text-anchor="middle">el mismo que usa tu LLM</text>
+          <text class="mono s" x="236" y="208" text-anchor="middle">fudic_check</text>
+          <path class="ln" d="M180 214V232" marker-end="url(#nc-ar)"></path>
+
+          <rect class="colb" x="8" y="240" width="344" height="72" rx="10"></rect>
+          <rect class="fi" x="8" y="240" width="6" height="72" rx="3"></rect>
+          <circle class="fsl" cx="46" cy="276" r="20"></circle>
+          <path class="fsl" d="M36 264h14l6 6v18h-20z"></path>
+          <path class="ln" d="M50 264v6h6M40 274h10M40 279h12M40 284h8"></path>
+          <text class="s b" x="76" y="260">servidor</text>
+          <text class="b" x="76" y="280">HTML con Declarative Shadow DOM</text>
+          <text class="s" x="76" y="298">se ve antes de que cargue una línea de JS</text>
+
+          <rect class="colb" x="8" y="322" width="344" height="72" rx="10"></rect>
+          <rect class="fb" x="8" y="322" width="6" height="72" rx="3"></rect>
+          <circle class="fsl" cx="46" cy="358" r="20"></circle>
+          <polygon class="fbl" points="40,350 50,355 40,360 30,355"></polygon>
+          <polygon class="fb" points="30,355 40,360 40,371 30,366"></polygon>
+          <polygon class="fa" points="40,360 50,355 50,366 40,371"></polygon>
+          <polygon class="dash" points="56,340 64,344 64,352 56,356 48,352 48,344"></polygon>
+          <text class="s b ta" x="76" y="342">navegador</text>
+          <text class="b" x="76" y="362">Un chunk por tag, solo lo interactivo</text>
+          <text class="s" x="76" y="380">sin estado ni eventos, no envía nada</text>
+
+          <rect class="colb" x="8" y="404" width="344" height="72" rx="10"></rect>
+          <rect class="fok" x="8" y="404" width="6" height="72" rx="3"></rect>
+          <circle class="fsl" cx="46" cy="440" r="20"></circle>
+          <rect class="fsl" x="34" y="426" width="18" height="22" rx="2"></rect>
+          <rect class="fsl" x="39" y="431" width="18" height="22" rx="2"></rect>
+          <rect class="fok" x="43" y="440" width="10" height="3" rx="1"></rect>
+          <rect class="fok" x="43" y="445" width="7" height="3" rx="1"></rect>
+          <text class="s b ta" x="76" y="424">navegador</text>
+          <text class="b" x="76" y="444">Solo el CSS que pinta cada página</text>
+          <text class="s" x="76" y="462">en hojas adoptadas y compartidas</text>
+
+          <rect class="colb" x="8" y="486" width="344" height="72" rx="10"></rect>
+          <rect class="fl" x="8" y="486" width="6" height="72" rx="3"></rect>
+          <circle class="fsl" cx="46" cy="522" r="20"></circle>
+          <rect class="cols" x="30" y="512" width="12" height="20" rx="3"></rect>
+          <rect class="fl" x="42" y="517" width="6" height="3"></rect>
+          <rect class="fl" x="42" y="525" width="6" height="3"></rect>
+          <rect class="fa" x="50" y="512" width="12" height="20" rx="3"></rect>
+          <text class="s b" x="76" y="506">servidor y navegador</text>
+          <text class="b" x="76" y="526">Un contrato con el servidor</text>
+          <text class="s" x="76" y="544">genera los dos lados; mañana, otros lenguajes</text>
+
+          <text class="s" x="180" y="580" text-anchor="middle">Todo sale preparado para la CSP: hashes en lo</text>
+          <text class="s" x="180" y="594" text-anchor="middle">estático, nonce en cada petición.</text>
+        </svg>
+
+      case "render":
+        <svg class="wide" viewBox="0 0 736 336" role="img" aria-label="Dos filas. En ssg, render se ejecuta una vez en el build y el servidor sirve el fichero con un 103 y después un 200 o un 304. En ssr, el servidor manda el 103, ejecuta load y render, y envía el HTML en streaming. En los dos casos el navegador recibe HTML ya pintado.">
+          <defs>
+            <marker id="r-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl" d="M0 0L10 5L0 10z"></path></marker>
+            <marker id="r-ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fa" d="M0 0L10 5L0 10z"></path></marker>
+            <marker id="r-arl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="flm" d="M0 0L10 5L0 10z"></path></marker>
+            <g id="r-burst"><polygon class="fb" points="0,-18 3.06,-7.39 12.73,-12.73 7.39,-3.06 18,0 7.39,3.06 12.73,12.73 3.06,7.39 0,18 -3.06,7.39 -12.73,12.73 -7.39,3.06 -18,0 -7.39,-3.06 -12.73,-12.73 -3.06,-7.39"></polygon><circle class="fs" r="5"></circle></g>
+            <g id="r-page"><path class="fsl" d="M-12 -15h17l7 7v23h-24z"></path><path class="ln" d="M5 -15v7h7M-7 -4h13M-7 1h15M-7 6h10"></path></g>
+            <g id="r-win"><rect class="fsl" x="-34" y="-24" width="68" height="48" rx="5"></rect><path class="ln" d="M-34 -15h68"></path><circle class="fb" cx="-28" cy="-19.5" r="1.8"></circle><rect class="fm" x="-27" y="-9" width="54" height="6" rx="2"></rect><rect class="fm" x="-27" y="0" width="25" height="17" rx="2"></rect><rect class="fbp" x="2" y="0" width="25" height="17" rx="2"></rect></g>
+            <g id="r-flare"><circle class="fa" r="13"></circle><circle class="ring" r="17"></circle><text class="ton xs" y="3.5" text-anchor="middle">103</text></g>
+            <g id="r-cube"><ellipse class="sh" cx="0" cy="20" rx="16" ry="3.5"></ellipse><polygon class="fbl" points="0,-16 16,-8 0,0 -16,-8"></polygon><polygon class="fb" points="-16,-8 0,0 0,17 -16,9"></polygon><polygon class="fa" points="0,0 16,-8 16,9 0,17"></polygon></g>
+          </defs>
+          <rect class="colb" x="72" y="0" width="228" height="336" rx="12"></rect>
+          <rect class="cols" x="308" y="0" width="252" height="336" rx="12"></rect>
+          <rect class="colc" x="568" y="0" width="168" height="336" rx="12"></rect>
+
+          <ellipse class="sh" cx="186" cy="94" rx="50" ry="4"></ellipse>
+          <rect class="fi" x="145" y="82" width="82" height="9" rx="2"></rect>
+          <rect class="fi" x="152" y="30" width="6" height="54"></rect>
+          <rect class="fi" x="214" y="30" width="6" height="54"></rect>
+          <rect class="fi" x="145" y="22" width="82" height="10" rx="3"></rect>
+          <rect class="fl" x="177" y="32" width="18" height="13"></rect>
+          <rect class="fb" x="170" y="45" width="32" height="10" rx="2"></rect>
+          <rect class="fsl" x="171" y="64" width="34" height="4" rx="1"></rect>
+          <rect class="fsl" x="170" y="68" width="34" height="4" rx="1"></rect>
+          <rect class="fsl" x="169" y="72" width="34" height="4" rx="1"></rect>
+          <rect class="fsl" x="168" y="76" width="34" height="4" rx="1"></rect>
+
+          <rect class="card" x="400" y="18" width="68" height="72" rx="6"></rect>
+          <rect class="cols" x="407" y="26" width="54" height="11" rx="2"></rect>
+          <rect class="cols" x="407" y="41" width="54" height="11" rx="2"></rect>
+          <rect class="cols" x="407" y="56" width="54" height="11" rx="2"></rect>
+          <rect class="cols" x="407" y="71" width="54" height="11" rx="2"></rect>
+          <circle class="fb" cx="452" cy="31.5" r="2"></circle><circle class="fok" cx="459" cy="31.5" r="2"></circle>
+          <circle class="fok" cx="452" cy="46.5" r="2"></circle><circle class="fok" cx="459" cy="46.5" r="2"></circle>
+          <circle class="fb" cx="452" cy="61.5" r="2"></circle><circle class="fok" cx="459" cy="61.5" r="2"></circle>
+          <circle class="fb" cx="452" cy="76.5" r="2"></circle><circle class="fok" cx="459" cy="76.5" r="2"></circle>
+
+          <use href="#r-win" x="652" y="52"></use>
+
+          <text class="t" x="186" y="112" text-anchor="middle">En el build</text>
+          <text class="s" x="186" y="128" text-anchor="middle">una vez, antes de desplegar</text>
+          <text class="t lt" x="434" y="112" text-anchor="middle">En el servidor</text>
+          <text class="s lts" x="434" y="128" text-anchor="middle">sirve las dos, con su 103</text>
+          <text class="t" x="652" y="112" text-anchor="middle">Navegador</text>
+          <text class="s" x="652" y="128" text-anchor="middle">lo recibe pintado</text>
+          <path class="dash" d="M72 228H736"></path>
+
+          <rect class="fok" x="6" y="164" width="54" height="24" rx="12"></rect>
+          <text class="ton" x="33" y="181" text-anchor="middle">ssg</text>
+          <text class="s" x="6" y="204">estática</text>
+          <rect class="fa" x="6" y="266" width="54" height="24" rx="12"></rect>
+          <text class="ton" x="33" y="283" text-anchor="middle">ssr</text>
+          <text class="s" x="6" y="306">por petición</text>
+
+          <use href="#r-burst" x="104" y="172"></use>
+          <text class="mono" x="104" y="208" text-anchor="middle">render(ctx)</text>
+          <path class="ln" d="M126 174H152" marker-end="url(#r-ar)"></path>
+          <use href="#r-page" x="172" y="168"></use>
+          <use href="#r-page" x="177" y="172"></use>
+          <use href="#r-page" x="182" y="176"></use>
+          <text class="mono" x="182" y="208" text-anchor="middle">index.html</text>
+          <path class="ln" d="M200 178H328" marker-end="url(#r-ar)"></path>
+          <use href="#r-page" x="346" y="176"></use>
+          <rect class="fa" x="350" y="184" width="34" height="14" rx="3"></rect>
+          <text class="ton xs" x="367" y="194.5" text-anchor="middle">ETag</text>
+          <use href="#r-flare" x="410" y="152"></use>
+          <path class="lnad" d="M428 152H604" marker-end="url(#r-ara)"></path>
+          <path class="lna" d="M388 188H604" marker-end="url(#r-ara)"></path>
+          <text class="s lt" x="470" y="210" text-anchor="middle">200, o 304 sin cuerpo</text>
+          <use href="#r-win" x="652" y="176"></use>
+          <text class="s" x="652" y="214" text-anchor="middle">se ve sin JavaScript</text>
+
+          <use href="#r-cube" x="186" y="276"></use>
+          <text class="s" x="186" y="318" text-anchor="middle">solo se compila</text>
+          <path class="ln" d="M206 282H318" marker-end="url(#r-ar)"></path>
+          <use href="#r-flare" x="340" y="250"></use>
+          <path class="lnad" d="M358 250H604" marker-end="url(#r-ara)"></path>
+          <rect class="fs" x="322" y="270" width="44" height="22" rx="11"></rect>
+          <text class="mono" x="344" y="285" text-anchor="middle">load</text>
+          <path class="lnl" d="M368 281H384" marker-end="url(#r-arl)"></path>
+          <use href="#r-burst" x="406" y="281"></use>
+          <text class="mono lt" x="406" y="318" text-anchor="middle">render(ctx)</text>
+          <path class="chunks" d="M428 281H540"></path>
+          <path class="lna" d="M544 281H604" marker-end="url(#r-ara)"></path>
+          <text class="s lt" x="484" y="304" text-anchor="middle">streaming</text>
+          <use href="#r-win" x="652" y="278"></use>
+          <text class="s" x="652" y="318" text-anchor="middle">se pinta según llega</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 486" role="img" aria-label="Dos columnas. En ssg, render se ejecuta una vez en el build y el servidor sirve el fichero con un 103 y después un 200 o un 304. En ssr, el servidor manda el 103, ejecuta load y render, y envía el HTML en streaming. En los dos casos el navegador recibe HTML ya pintado.">
+          <defs>
+            <marker id="nr-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl" d="M0 0L10 5L0 10z"></path></marker>
+            <marker id="nr-ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fa" d="M0 0L10 5L0 10z"></path></marker>
+            <marker id="nr-arl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="flm" d="M0 0L10 5L0 10z"></path></marker>
+            <g id="nr-burst"><polygon class="fb" points="0,-18 3.06,-7.39 12.73,-12.73 7.39,-3.06 18,0 7.39,3.06 12.73,12.73 3.06,7.39 0,18 -3.06,7.39 -12.73,12.73 -7.39,3.06 -18,0 -7.39,-3.06 -12.73,-12.73 -3.06,-7.39"></polygon><circle class="fs" r="5"></circle></g>
+            <g id="nr-page"><path class="fsl" d="M-12 -15h17l7 7v23h-24z"></path><path class="ln" d="M5 -15v7h7M-7 -4h13M-7 1h15M-7 6h10"></path></g>
+            <g id="nr-win"><rect class="fsl" x="-34" y="-24" width="68" height="48" rx="5"></rect><path class="ln" d="M-34 -15h68"></path><circle class="fb" cx="-28" cy="-19.5" r="1.8"></circle><rect class="fm" x="-27" y="-9" width="54" height="6" rx="2"></rect><rect class="fm" x="-27" y="0" width="25" height="17" rx="2"></rect><rect class="fbp" x="2" y="0" width="25" height="17" rx="2"></rect></g>
+            <g id="nr-flare"><circle class="fa" r="13"></circle><circle class="ring" r="17"></circle><text class="ton xs" y="3.5" text-anchor="middle">103</text></g>
+            <g id="nr-cube"><ellipse class="sh" cx="0" cy="20" rx="16" ry="3.5"></ellipse><polygon class="fbl" points="0,-16 16,-8 0,0 -16,-8"></polygon><polygon class="fb" points="-16,-8 0,0 0,17 -16,9"></polygon><polygon class="fa" points="0,0 16,-8 16,9 0,17"></polygon></g>
+          </defs>
+          <rect class="fok" x="110" y="4" width="60" height="24" rx="12"></rect>
+          <text class="ton" x="140" y="21" text-anchor="middle">ssg</text>
+          <rect class="fa" x="270" y="4" width="60" height="24" rx="12"></rect>
+          <text class="ton" x="300" y="21" text-anchor="middle">ssr</text>
+
+          <rect class="colb" x="0" y="36" width="360" height="126" rx="10"></rect>
+          <rect class="cols" x="0" y="170" width="360" height="196" rx="10"></rect>
+          <rect class="colc" x="0" y="374" width="360" height="106" rx="10"></rect>
+          <text class="b" x="8" y="56">En el build</text>
+          <text class="s" x="8" y="72">una vez</text>
+          <text class="b lt" x="8" y="190">Servidor</text>
+          <text class="s lts" x="8" y="206">sirve las dos</text>
+          <text class="b" x="8" y="394">Navegador</text>
+          <text class="s" x="8" y="410">lo recibe</text>
+
+          <use href="#nr-burst" x="106" y="100"></use>
+          <path class="ln" d="M126 100H144" marker-end="url(#nr-ar)"></path>
+          <use href="#nr-page" x="160" y="96"></use>
+          <use href="#nr-page" x="164" y="100"></use>
+          <use href="#nr-page" x="168" y="104"></use>
+          <text class="mono" x="106" y="140" text-anchor="middle">render(ctx)</text>
+          <text class="mono" x="186" y="140">index.html</text>
+          <use href="#nr-cube" x="300" y="96"></use>
+          <text class="s" x="300" y="154" text-anchor="middle">solo se compila</text>
+
+          <path class="ln" d="M168 122V196" marker-end="url(#nr-ar)"></path>
+          <use href="#nr-page" x="140" y="218"></use>
+          <rect class="fa" x="144" y="226" width="34" height="14" rx="3"></rect>
+          <text class="ton xs" x="161" y="236.5" text-anchor="middle">ETag</text>
+          <use href="#nr-flare" x="194" y="214"></use>
+          <path class="lnad" d="M194 232V394" marker-end="url(#nr-ara)"></path>
+          <path class="lna" d="M150 244V394" marker-end="url(#nr-ara)"></path>
+          <text class="s lt" x="8" y="300">200, o 304</text>
+          <text class="s lt" x="8" y="314">sin cuerpo</text>
+
+          <path class="ln" d="M316 160V196" marker-end="url(#nr-ar)"></path>
+          <use href="#nr-flare" x="232" y="214"></use>
+          <path class="lnad" d="M232 232V394" marker-end="url(#nr-ara)"></path>
+          <rect class="fs" x="274" y="204" width="52" height="22" rx="11"></rect>
+          <text class="mono" x="300" y="219" text-anchor="middle">load</text>
+          <path class="lnl" d="M300 228V244" marker-end="url(#nr-arl)"></path>
+          <use href="#nr-burst" x="300" y="266"></use>
+          <path class="chunks" d="M300 290V356"></path>
+          <path class="lna" d="M300 358V394" marker-end="url(#nr-ara)"></path>
+          <text class="s lt" x="292" y="330" text-anchor="end">streaming</text>
+
+          <use href="#nr-win" x="160" y="430"></use>
+          <text class="s" x="160" y="472" text-anchor="middle">se ve sin JS</text>
+          <use href="#nr-win" x="300" y="430"></use>
+          <text class="s" x="300" y="472" text-anchor="middle">según llega</text>
+        </svg>
+
+      case "modes":
+        <svg class="wide" viewBox="0 0 736 196" role="img" aria-label="La ruta avanza por una vía con tres agujas. Primera: si load declara el modo, sale a lo declarado. Segunda: si no tiene parámetros, sale a ssg. Tercera: si exporta paths, sale a ssg con una página por valor. Si no, llega al final de la vía y se pinta en cada petición.">
+          <path class="sleepers" d="M10 140H640"></path>
+          <path class="sleepers" d="M130 140C176 140 184 56 230 56"></path>
+          <path class="sleepers" d="M320 140C366 140 374 56 420 56"></path>
+          <path class="sleepers" d="M480 140C526 140 534 56 580 56"></path>
+          <path class="rail" d="M10 140H640"></path><path class="rail-in" d="M10 140H640"></path>
+          <path class="rail" d="M130 140C176 140 184 56 230 56"></path><path class="rail-in" d="M130 140C176 140 184 56 230 56"></path>
+          <path class="rail" d="M320 140C366 140 374 56 420 56"></path><path class="rail-in" d="M320 140C366 140 374 56 420 56"></path>
+          <path class="rail" d="M480 140C526 140 534 56 580 56"></path><path class="rail-in" d="M480 140C526 140 534 56 580 56"></path>
+
+          <rect class="fi" x="10" y="124" width="66" height="26" rx="7"></rect>
+          <rect class="fs" x="17" y="130" width="14" height="10" rx="2"></rect>
+          <text class="b tsf" x="52" y="142" text-anchor="middle">ruta</text>
+          <circle class="fi" cx="24" cy="153" r="5"></circle>
+          <circle class="fi" cx="62" cy="153" r="5"></circle>
+
+          <circle class="fa" cx="130" cy="140" r="6"></circle>
+          <circle class="fa" cx="320" cy="140" r="6"></circle>
+          <circle class="fa" cx="480" cy="140" r="6"></circle>
+          <text class="b" x="130" y="182" text-anchor="middle">¿load declara el modo?</text>
+          <text class="b" x="320" y="182" text-anchor="middle">¿tiene parámetros?</text>
+          <text class="b" x="480" y="182" text-anchor="middle">¿exporta paths?</text>
+          <text class="s b ta" x="166" y="98">sí</text>
+          <text class="s b ta" x="356" y="98">no</text>
+          <text class="s b ta" x="516" y="98">sí</text>
+          <text class="s" x="204" y="160">no</text>
+          <text class="s" x="394" y="160">sí</text>
+          <text class="s" x="554" y="160">no</text>
+
+          <rect class="bx" x="230" y="40" width="110" height="32" rx="16"></rect>
+          <text class="b" x="285" y="61" text-anchor="middle">lo declarado</text>
+          <rect class="fok" x="420" y="40" width="56" height="32" rx="16"></rect>
+          <text class="ton" x="448" y="61" text-anchor="middle">ssg</text>
+          <rect class="fok" x="580" y="40" width="140" height="32" rx="16"></rect>
+          <text class="ton" x="650" y="61" text-anchor="middle">ssg, una por valor</text>
+          <rect class="fa" x="646" y="124" width="84" height="32" rx="16"></rect>
+          <text class="ton" x="688" y="145" text-anchor="middle">ssr</text>
+          <text class="s" x="688" y="182" text-anchor="middle">en cada petición</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 500" role="img" aria-label="La ruta baja por una vía con tres agujas. Primera: si load declara el modo, sale a lo declarado. Segunda: si no tiene parámetros, sale a ssg. Tercera: si exporta paths, sale a ssg con una página por valor. Si no, llega al final de la vía y se pinta en cada petición.">
+          <path class="sleepers" d="M60 60V460"></path>
+          <path class="sleepers" d="M60 130C60 90 90 74 140 74"></path>
+          <path class="sleepers" d="M60 260C60 220 90 204 140 204"></path>
+          <path class="sleepers" d="M60 390C60 350 90 334 140 334"></path>
+          <path class="rail" d="M60 60V460"></path><path class="rail-in" d="M60 60V460"></path>
+          <path class="rail" d="M60 130C60 90 90 74 140 74"></path><path class="rail-in" d="M60 130C60 90 90 74 140 74"></path>
+          <path class="rail" d="M60 260C60 220 90 204 140 204"></path><path class="rail-in" d="M60 260C60 220 90 204 140 204"></path>
+          <path class="rail" d="M60 390C60 350 90 334 140 334"></path><path class="rail-in" d="M60 390C60 350 90 334 140 334"></path>
+
+          <rect class="fi" x="36" y="10" width="48" height="44" rx="8"></rect>
+          <rect class="fs" x="44" y="16" width="32" height="10" rx="2"></rect>
+          <text class="b tsf" x="60" y="44" text-anchor="middle">ruta</text>
+
+          <circle class="fa" cx="60" cy="130" r="6"></circle>
+          <circle class="fa" cx="60" cy="260" r="6"></circle>
+          <circle class="fa" cx="60" cy="390" r="6"></circle>
+          <text class="b" x="80" y="152">¿load declara el modo?</text>
+          <text class="b" x="80" y="282">¿tiene parámetros?</text>
+          <text class="b" x="80" y="412">¿exporta paths?</text>
+          <text class="s b ta" x="108" y="112">sí</text>
+          <text class="s b ta" x="108" y="242">no</text>
+          <text class="s b ta" x="108" y="372">sí</text>
+          <text class="s" x="68" y="176">no</text>
+          <text class="s" x="68" y="306">sí</text>
+          <text class="s" x="68" y="436">no</text>
+
+          <rect class="bx" x="140" y="58" width="110" height="32" rx="16"></rect>
+          <text class="b" x="195" y="79" text-anchor="middle">lo declarado</text>
+          <rect class="fok" x="140" y="188" width="56" height="32" rx="16"></rect>
+          <text class="ton" x="168" y="209" text-anchor="middle">ssg</text>
+          <rect class="fok" x="140" y="318" width="140" height="32" rx="16"></rect>
+          <text class="ton" x="210" y="339" text-anchor="middle">ssg, una por valor</text>
+          <rect class="fa" x="20" y="462" width="80" height="30" rx="15"></rect>
+          <text class="ton" x="60" y="482" text-anchor="middle">ssr</text>
+          <text class="s" x="110" y="482">en cada petición</text>
+        </svg>
+
+      case "request":
+        <svg class="wide" viewBox="0 0 736 226" role="img" aria-label="Línea de tiempo de una petición ssr. El servidor manda el 103 nada más llegar la petición, y el navegador empieza a pedir CSS, fuentes y runtime mientras corre load. Cuando load termina sale la cabecera con el status, y el HTML llega en trozos que el navegador pinta según llegan. Al final llegan los campos later de await.">
+          <defs>
+            <marker id="t-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl" d="M0 0L10 5L0 10z"></path></marker>
+            <marker id="t-ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fa" d="M0 0L10 5L0 10z"></path></marker>
+          </defs>
+          <rect class="cols" x="84" y="24" width="648" height="56" rx="10"></rect>
+          <rect class="colc" x="84" y="136" width="648" height="56" rx="10"></rect>
+          <text class="b" x="0" y="57">Servidor</text>
+          <text class="b" x="0" y="169">Navegador</text>
+
+          <path class="ln" d="M100 136V86" marker-end="url(#t-ar)"></path>
+          <text class="s" x="106" y="114">petición</text>
+          <circle class="fa" cx="140" cy="52" r="13"></circle>
+          <circle class="ring" cx="140" cy="52" r="17"></circle>
+          <text class="ton xs" x="140" y="55.5" text-anchor="middle">103</text>
+          <path class="lnad" d="M146 70L156 130" marker-end="url(#t-ara)"></path>
+          <rect class="fs" x="172" y="38" width="170" height="28" rx="7"></rect>
+          <text class="mono" x="257" y="56" text-anchor="middle">load</text>
+          <rect class="bx" x="172" y="148" width="170" height="32" rx="7"></rect>
+          <text class="s" x="257" y="168" text-anchor="middle">ya pide CSS, fuentes y runtime</text>
+
+          <path class="lna" d="M356 80V132" marker-end="url(#t-ara)"></path>
+          <text class="s b ta" x="348" y="110" text-anchor="end">head: el status ya está decidido</text>
+          <path class="chunks" d="M372 52H560"></path>
+          <path class="chunks" d="M380 164H568"></path>
+          <path class="lna faint" d="M400 62L408 150" marker-end="url(#t-ara)"></path>
+          <path class="lna faint" d="M460 62L468 150" marker-end="url(#t-ara)"></path>
+          <path class="lna faint" d="M520 62L528 150" marker-end="url(#t-ara)"></path>
+          <text class="s lts" x="466" y="74" text-anchor="middle">HTML en trozos</text>
+          <text class="s" x="474" y="186" text-anchor="middle">pinta según llega</text>
+
+          <rect class="fs" x="584" y="38" width="136" height="28" rx="7"></rect>
+          <text class="mono" x="652" y="56" text-anchor="middle">later (@@await)</text>
+          <path class="lna" d="M652 80V132" marker-end="url(#t-ara)"></path>
+          <rect class="n3" x="584" y="148" width="136" height="32" rx="7"></rect>
+          <text x="652" y="168" text-anchor="middle">rellena los huecos</text>
+
+          <path class="ln" d="M84 212H726" marker-end="url(#t-ar)"></path>
+          <text class="s" x="716" y="204" text-anchor="end">tiempo</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 496" role="img" aria-label="Línea de tiempo de una petición ssr, de arriba abajo. El servidor manda el 103 nada más llegar la petición, y el navegador empieza a pedir CSS, fuentes y runtime mientras corre load. Cuando load termina sale la cabecera con el status, y el HTML llega en trozos que el navegador pinta según llegan. Al final llegan los campos later de await.">
+          <defs>
+            <marker id="nt-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl" d="M0 0L10 5L0 10z"></path></marker>
+            <marker id="nt-ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fa" d="M0 0L10 5L0 10z"></path></marker>
+          </defs>
+          <rect class="cols" x="60" y="0" width="140" height="456" rx="10"></rect>
+          <rect class="colc" x="208" y="0" width="148" height="456" rx="10"></rect>
+          <text class="b lt" x="130" y="22" text-anchor="middle">Servidor</text>
+          <text class="b" x="282" y="22" text-anchor="middle">Navegador</text>
+          <path class="ln" d="M20 30V456" marker-end="url(#nt-ar)"></path>
+          <text class="s" x="20" y="476" text-anchor="middle">tiempo</text>
+
+          <path class="ln" d="M236 48H206" marker-end="url(#nt-ar)"></path>
+          <text class="s" x="290" y="52" text-anchor="middle">petición</text>
+          <circle class="fa" cx="100" cy="80" r="13"></circle>
+          <circle class="ring" cx="100" cy="80" r="17"></circle>
+          <text class="ton xs" x="100" y="83.5" text-anchor="middle">103</text>
+          <path class="lnad" d="M118 88L212 104" marker-end="url(#nt-ara)"></path>
+          <rect class="bx" x="216" y="96" width="134" height="44" rx="7"></rect>
+          <text class="s" x="283" y="114" text-anchor="middle">ya pide CSS, fuentes</text>
+          <text class="s" x="283" y="130" text-anchor="middle">y runtime</text>
+          <rect class="fs" x="72" y="112" width="116" height="80" rx="7"></rect>
+          <text class="mono" x="130" y="156" text-anchor="middle">load</text>
+
+          <path class="lna" d="M188 212H212" marker-end="url(#nt-ara)"></path>
+          <text class="s b ta" x="283" y="210" text-anchor="middle">head: el status ya</text>
+          <text class="s b ta" x="283" y="224" text-anchor="middle">está decidido</text>
+          <path class="chunks" d="M100 242V390"></path>
+          <path class="chunks" d="M236 250V398"></path>
+          <path class="lna faint" d="M106 270L228 286" marker-end="url(#nt-ara)"></path>
+          <path class="lna faint" d="M106 350L228 366" marker-end="url(#nt-ara)"></path>
+          <text class="s lts" x="114" y="314">en trozos</text>
+          <text class="s" x="250" y="314">pinta según</text>
+          <text class="s" x="250" y="328">llega</text>
+
+          <rect class="fs" x="72" y="408" width="116" height="28" rx="7"></rect>
+          <text class="mono" x="130" y="426" text-anchor="middle">later (@@await)</text>
+          <path class="lna" d="M188 422H212" marker-end="url(#nt-ara)"></path>
+          <rect class="n3" x="216" y="404" width="134" height="36" rx="7"></rect>
+          <text x="283" y="426" text-anchor="middle">rellena los huecos</text>
+        </svg>
+
+      case "page":
+        <svg class="wide" viewBox="0 0 736 360" role="img" aria-label="Una página de reservas: la cabecera y la carta son N1, solo HTML. El selector de comensales y el calendario son N3, con data-fud-id 0 y 1; el calendario se hidrata al cargar. Al final del documento van los bloques JSON con su estado, que no ejecutan nada.">
+          <ellipse class="sh" cx="237" cy="352" rx="220" ry="6"></ellipse>
+          <rect class="bx" x="4" y="4" width="466" height="340" rx="10"></rect>
+          <path class="ln" d="M4 30h466"></path>
+          <circle class="fb" cx="18" cy="17" r="4"></circle>
+          <circle class="fm" cx="30" cy="17" r="4"></circle>
+          <circle class="fm" cx="42" cy="17" r="4"></circle>
+          <rect class="colb" x="150" y="9" width="180" height="16" rx="8"></rect>
+          <text class="mono s" x="240" y="21" text-anchor="middle">/reservas/42</text>
+
+          <rect class="n1" x="16" y="40" width="442" height="34" rx="6"></rect>
+          <text class="b" x="28" y="62">Casa Lola</text>
+          <text class="s" x="100" y="62">Carta · Reservas · Contacto</text>
+          <text class="mono s" x="450" y="62" text-anchor="end">&lt;site-header&gt; N1</text>
+
+          <rect class="n1" x="16" y="84" width="234" height="250" rx="6"></rect>
+          <text class="mono s" x="28" y="102">&lt;menu-list&gt; N1</text>
+          <rect class="fs" x="26" y="112" width="214" height="36" rx="5"></rect>
+          <text x="36" y="135">Arroz negro</text><text class="b" x="232" y="135" text-anchor="end">18 €</text>
+          <rect class="fs" x="26" y="156" width="214" height="36" rx="5"></rect>
+          <text x="36" y="179">Croquetas de jamón</text><text class="b" x="232" y="179" text-anchor="end">9 €</text>
+          <rect class="fs" x="26" y="200" width="214" height="36" rx="5"></rect>
+          <text x="36" y="223">Pulpo a la brasa</text><text class="b" x="232" y="223" text-anchor="end">21 €</text>
+          <rect class="fs" x="26" y="244" width="214" height="36" rx="5"></rect>
+          <text x="36" y="267">Tarta de queso</text><text class="b" x="232" y="267" text-anchor="end">7 €</text>
+
+          <rect class="n3" x="262" y="84" width="196" height="94" rx="8"></rect>
+          <text class="mono s" x="274" y="102">&lt;party-size&gt; N3</text>
+          <text class="b" x="274" y="124">Comensales</text>
+          <rect class="bx" x="274" y="134" width="28" height="26" rx="6"></rect>
+          <text class="b ta" x="288" y="152" text-anchor="middle">−</text>
+          <text class="t" x="320" y="152" text-anchor="middle">4</text>
+          <rect class="fa" x="338" y="134" width="28" height="26" rx="6"></rect>
+          <text class="ton" x="352" y="152" text-anchor="middle">+</text>
+          <text class="mono s" x="450" y="170" text-anchor="end">data-fud-id="0"</text>
+
+          <rect class="n3" x="262" y="190" width="196" height="144" rx="8"></rect>
+          <text class="mono s" x="274" y="208">&lt;date-picker&gt; N3</text>
+          <text class="s b ta" x="450" y="208" text-anchor="end">al cargar</text>
+          <rect class="bx" x="274" y="218" width="21" height="21" rx="4"></rect><text class="xs" x="284.5" y="232" text-anchor="middle">8</text>
+          <rect class="bx" x="299" y="218" width="21" height="21" rx="4"></rect><text class="xs" x="309.5" y="232" text-anchor="middle">9</text>
+          <rect class="bx" x="324" y="218" width="21" height="21" rx="4"></rect><text class="xs" x="334.5" y="232" text-anchor="middle">10</text>
+          <rect class="bx" x="349" y="218" width="21" height="21" rx="4"></rect><text class="xs" x="359.5" y="232" text-anchor="middle">11</text>
+          <rect class="bx" x="374" y="218" width="21" height="21" rx="4"></rect><text class="xs" x="384.5" y="232" text-anchor="middle">12</text>
+          <rect class="bx" x="399" y="218" width="21" height="21" rx="4"></rect><text class="xs" x="409.5" y="232" text-anchor="middle">13</text>
+          <rect class="bx" x="424" y="218" width="21" height="21" rx="4"></rect><text class="xs" x="434.5" y="232" text-anchor="middle">14</text>
+          <rect class="bx" x="274" y="244" width="21" height="21" rx="4"></rect><text class="xs" x="284.5" y="258" text-anchor="middle">15</text>
+          <rect class="bx" x="299" y="244" width="21" height="21" rx="4"></rect><text class="xs" x="309.5" y="258" text-anchor="middle">16</text>
+          <rect class="fa" x="324" y="244" width="21" height="21" rx="4"></rect><text class="ton xs" x="334.5" y="258" text-anchor="middle">17</text>
+          <rect class="bx" x="349" y="244" width="21" height="21" rx="4"></rect><text class="xs" x="359.5" y="258" text-anchor="middle">18</text>
+          <rect class="bx" x="374" y="244" width="21" height="21" rx="4"></rect><text class="xs" x="384.5" y="258" text-anchor="middle">19</text>
+          <rect class="bx" x="399" y="244" width="21" height="21" rx="4"></rect><text class="xs" x="409.5" y="258" text-anchor="middle">20</text>
+          <rect class="bx" x="424" y="244" width="21" height="21" rx="4"></rect><text class="xs" x="434.5" y="258" text-anchor="middle">21</text>
+          <text class="s" x="274" y="290">Sábado 17, 21:00</text>
+          <text class="mono s" x="450" y="326" text-anchor="end">data-fud-id="1"</text>
+
+          <path class="dash" d="M480 10V340"></path>
+          <text class="b" x="492" y="20">al final del HTML</text>
+          <rect class="colb" x="492" y="32" width="240" height="34" rx="6"></rect><rect class="fl" x="492" y="32" width="5" height="34"></rect>
+          <text class="mono b" x="506" y="54">fud-state</text><text class="s" x="584" y="54">estado por posición</text>
+          <rect class="colb" x="492" y="76" width="240" height="34" rx="6"></rect><rect class="fl" x="492" y="76" width="5" height="34"></rect>
+          <text class="mono b" x="506" y="98">fud-tree</text><text class="s" x="584" y="98">tag → tags hijos</text>
+          <rect class="colb" x="492" y="120" width="240" height="34" rx="6"></rect><rect class="fl" x="492" y="120" width="5" height="34"></rect>
+          <text class="mono b" x="506" y="142">fud-bus</text><text class="s" x="584" y="142">quién escucha a quién</text>
+          <rect class="colb" x="492" y="164" width="240" height="34" rx="6"></rect><rect class="fl" x="492" y="164" width="5" height="34"></rect>
+          <text class="mono b" x="506" y="186">fud-ioc</text><text class="s" x="584" y="186">valores del DI</text>
+          <rect class="colb" x="492" y="208" width="240" height="34" rx="6"></rect><rect class="fl" x="492" y="208" width="5" height="34"></rect>
+          <text class="mono b" x="506" y="230">fud-route</text><text class="s" x="584" y="230">la parte de la ruta</text>
+          <rect class="colb" x="492" y="252" width="240" height="34" rx="6"></rect><rect class="fl" x="492" y="252" width="5" height="34"></rect>
+          <text class="mono b" x="506" y="274">fud-eager</text><text class="s" x="584" y="274">qué va al cargar</text>
+          <rect class="colb" x="492" y="296" width="240" height="34" rx="6"></rect><rect class="fl" x="492" y="296" width="5" height="34"></rect>
+          <text class="mono b" x="506" y="318">fud-data</text><text class="s" x="584" y="318">los datos de la ruta</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 640" role="img" aria-label="Una página de reservas: la cabecera y la carta son N1, solo HTML. El selector de comensales y el calendario son N3, con data-fud-id 0 y 1; el calendario se hidrata al cargar. Debajo, los bloques JSON con su estado que van al final del documento y no ejecutan nada.">
+          <rect class="bx" x="4" y="4" width="352" height="376" rx="10"></rect>
+          <path class="ln" d="M4 28h352"></path>
+          <circle class="fb" cx="16" cy="16" r="4"></circle>
+          <circle class="fm" cx="28" cy="16" r="4"></circle>
+          <circle class="fm" cx="40" cy="16" r="4"></circle>
+          <rect class="colb" x="110" y="8" width="150" height="15" rx="7.5"></rect>
+          <text class="mono s" x="185" y="19.5" text-anchor="middle">/reservas/42</text>
+
+          <rect class="n1" x="12" y="38" width="336" height="32" rx="6"></rect>
+          <text class="b" x="22" y="59">Casa Lola</text>
+          <text class="mono s" x="340" y="59" text-anchor="end">&lt;site-header&gt; N1</text>
+
+          <rect class="n1" x="12" y="80" width="164" height="290" rx="6"></rect>
+          <text class="mono s" x="20" y="98">&lt;menu-list&gt; N1</text>
+          <rect class="fs" x="20" y="108" width="148" height="34" rx="5"></rect>
+          <text x="28" y="130">Arroz negro</text><text class="b" x="160" y="130" text-anchor="end">18 €</text>
+          <rect class="fs" x="20" y="150" width="148" height="34" rx="5"></rect>
+          <text x="28" y="172">Croquetas</text><text class="b" x="160" y="172" text-anchor="end">9 €</text>
+          <rect class="fs" x="20" y="192" width="148" height="34" rx="5"></rect>
+          <text x="28" y="214">Pulpo</text><text class="b" x="160" y="214" text-anchor="end">21 €</text>
+          <rect class="fs" x="20" y="234" width="148" height="34" rx="5"></rect>
+          <text x="28" y="256">Tarta de queso</text><text class="b" x="160" y="256" text-anchor="end">7 €</text>
+
+          <rect class="n3" x="184" y="80" width="164" height="100" rx="8"></rect>
+          <text class="mono s" x="194" y="98">&lt;party-size&gt; N3</text>
+          <text class="b" x="194" y="120">Comensales</text>
+          <rect class="bx" x="194" y="130" width="26" height="24" rx="6"></rect>
+          <text class="b ta" x="207" y="147" text-anchor="middle">−</text>
+          <text class="t" x="236" y="148" text-anchor="middle">4</text>
+          <rect class="fa" x="252" y="130" width="26" height="24" rx="6"></rect>
+          <text class="ton" x="265" y="147" text-anchor="middle">+</text>
+          <text class="mono s" x="340" y="172" text-anchor="end">data-fud-id="0"</text>
+
+          <rect class="n3" x="184" y="190" width="164" height="180" rx="8"></rect>
+          <text class="mono s" x="194" y="208">&lt;date-picker&gt; N3</text>
+          <text class="s b ta" x="194" y="224">al cargar</text>
+          <rect class="bx" x="194" y="234" width="19" height="19" rx="4"></rect><text class="xs" x="203.5" y="247.5" text-anchor="middle">8</text>
+          <rect class="bx" x="216" y="234" width="19" height="19" rx="4"></rect><text class="xs" x="225.5" y="247.5" text-anchor="middle">9</text>
+          <rect class="bx" x="238" y="234" width="19" height="19" rx="4"></rect><text class="xs" x="247.5" y="247.5" text-anchor="middle">10</text>
+          <rect class="bx" x="260" y="234" width="19" height="19" rx="4"></rect><text class="xs" x="269.5" y="247.5" text-anchor="middle">11</text>
+          <rect class="bx" x="282" y="234" width="19" height="19" rx="4"></rect><text class="xs" x="291.5" y="247.5" text-anchor="middle">12</text>
+          <rect class="bx" x="304" y="234" width="19" height="19" rx="4"></rect><text class="xs" x="313.5" y="247.5" text-anchor="middle">13</text>
+          <rect class="bx" x="326" y="234" width="19" height="19" rx="4"></rect><text class="xs" x="335.5" y="247.5" text-anchor="middle">14</text>
+          <rect class="bx" x="194" y="258" width="19" height="19" rx="4"></rect><text class="xs" x="203.5" y="271.5" text-anchor="middle">15</text>
+          <rect class="bx" x="216" y="258" width="19" height="19" rx="4"></rect><text class="xs" x="225.5" y="271.5" text-anchor="middle">16</text>
+          <rect class="fa" x="238" y="258" width="19" height="19" rx="4"></rect><text class="ton xs" x="247.5" y="271.5" text-anchor="middle">17</text>
+          <rect class="bx" x="260" y="258" width="19" height="19" rx="4"></rect><text class="xs" x="269.5" y="271.5" text-anchor="middle">18</text>
+          <rect class="bx" x="282" y="258" width="19" height="19" rx="4"></rect><text class="xs" x="291.5" y="271.5" text-anchor="middle">19</text>
+          <rect class="bx" x="304" y="258" width="19" height="19" rx="4"></rect><text class="xs" x="313.5" y="271.5" text-anchor="middle">20</text>
+          <rect class="bx" x="326" y="258" width="19" height="19" rx="4"></rect><text class="xs" x="335.5" y="271.5" text-anchor="middle">21</text>
+          <text class="s" x="194" y="300">Sábado 17, 21:00</text>
+          <text class="mono s" x="340" y="360" text-anchor="end">data-fud-id="1"</text>
+
+          <text class="b" x="4" y="406">al final del HTML</text>
+          <rect class="colb" x="4" y="416" width="352" height="26" rx="6"></rect><rect class="fl" x="4" y="416" width="5" height="26"></rect>
+          <text class="mono b" x="18" y="433">fud-state</text><text class="s" x="110" y="433">estado por posición</text>
+          <rect class="colb" x="4" y="448" width="352" height="26" rx="6"></rect><rect class="fl" x="4" y="448" width="5" height="26"></rect>
+          <text class="mono b" x="18" y="465">fud-tree</text><text class="s" x="110" y="465">tag → tags hijos</text>
+          <rect class="colb" x="4" y="480" width="352" height="26" rx="6"></rect><rect class="fl" x="4" y="480" width="5" height="26"></rect>
+          <text class="mono b" x="18" y="497">fud-bus</text><text class="s" x="110" y="497">quién escucha a quién</text>
+          <rect class="colb" x="4" y="512" width="352" height="26" rx="6"></rect><rect class="fl" x="4" y="512" width="5" height="26"></rect>
+          <text class="mono b" x="18" y="529">fud-ioc</text><text class="s" x="110" y="529">valores del DI</text>
+          <rect class="colb" x="4" y="544" width="352" height="26" rx="6"></rect><rect class="fl" x="4" y="544" width="5" height="26"></rect>
+          <text class="mono b" x="18" y="561">fud-route</text><text class="s" x="110" y="561">la parte de la ruta</text>
+          <rect class="colb" x="4" y="576" width="352" height="26" rx="6"></rect><rect class="fl" x="4" y="576" width="5" height="26"></rect>
+          <text class="mono b" x="18" y="593">fud-eager</text><text class="s" x="110" y="593">qué va al cargar</text>
+          <rect class="colb" x="4" y="608" width="352" height="26" rx="6"></rect><rect class="fl" x="4" y="608" width="5" height="26"></rect>
+          <text class="mono b" x="18" y="625">fud-data</text><text class="s" x="110" y="625">los datos de la ruta</text>
+        </svg>
+
+      case "film":
+        <svg class="wide" viewBox="0 0 736 204" role="img" aria-label="Cuatro fotogramas de la misma página. Uno: se ve y se lee, sin JavaScript. Dos: fudic-main.js escucha en captura, y el calendario, que va al cargar, ya está hidratado. Tres: el selector de comensales entra en el viewport y su chunk baja en idle. Cuatro: primer clic; se cancela, se hidratan los hijos antes que el padre y se repite el clic.">
+          <defs>
+            <marker id="f-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl" d="M0 0L10 5L0 10z"></path></marker>
+          </defs>
+          <rect class="bx" x="4" y="8" width="170" height="116" rx="8"></rect><path class="ln" d="M4 24h170"></path><circle class="fb" cx="13" cy="16" r="3"></circle>
+          <rect class="n1" x="12" y="30" width="154" height="12" rx="3"></rect>
+          <rect class="n1" x="12" y="48" width="84" height="68" rx="3"></rect>
+          <rect class="fs" x="18" y="56" width="72" height="10" rx="2"></rect><rect class="fs" x="18" y="72" width="72" height="10" rx="2"></rect><rect class="fs" x="18" y="88" width="72" height="10" rx="2"></rect>
+          <rect class="n1" x="102" y="48" width="64" height="30" rx="4"></rect><text class="xs" x="134" y="66" text-anchor="middle">comensales</text>
+          <rect class="n1" x="102" y="84" width="64" height="32" rx="4"></rect><text class="xs" x="134" y="103" text-anchor="middle">calendario</text>
+          <path class="ln" d="M178 66H184" marker-end="url(#f-ar)"></path>
+          <text class="b" x="4" y="146">1. Se ve y se lee</text>
+          <text class="s" x="4" y="163">Declarative Shadow DOM</text>
+          <text class="s" x="4" y="178">pintado, sin JavaScript.</text>
+
+          <rect class="lnad" x="184" y="4" width="178" height="124" rx="10"></rect>
+          <rect class="bx" x="188" y="8" width="170" height="116" rx="8"></rect><path class="ln" d="M188 24h170"></path><circle class="fb" cx="197" cy="16" r="3"></circle>
+          <rect class="n1" x="196" y="30" width="154" height="12" rx="3"></rect>
+          <rect class="n1" x="196" y="48" width="84" height="68" rx="3"></rect>
+          <rect class="fs" x="202" y="56" width="72" height="10" rx="2"></rect><rect class="fs" x="202" y="72" width="72" height="10" rx="2"></rect><rect class="fs" x="202" y="88" width="72" height="10" rx="2"></rect>
+          <rect class="n1" x="286" y="48" width="64" height="30" rx="4"></rect><text class="xs" x="318" y="66" text-anchor="middle">comensales</text>
+          <rect class="n3" x="286" y="84" width="64" height="32" rx="4"></rect><text class="xs" x="318" y="103" text-anchor="middle">calendario</text>
+          <path class="ln" d="M366 66H372" marker-end="url(#f-ar)"></path>
+          <text class="b" x="188" y="146">2. Escucha</text>
+          <text class="s" x="188" y="163">fudic-main.js escucha en</text>
+          <text class="s" x="188" y="178">captura, sin descargar nada.</text>
+          <text class="s" x="188" y="193">El calendario ya despierta.</text>
+
+          <rect class="bx" x="372" y="8" width="170" height="116" rx="8"></rect><path class="ln" d="M372 24h170"></path><circle class="fb" cx="381" cy="16" r="3"></circle>
+          <rect class="n1" x="380" y="30" width="154" height="12" rx="3"></rect>
+          <rect class="n1" x="380" y="48" width="84" height="68" rx="3"></rect>
+          <rect class="fs" x="386" y="56" width="72" height="10" rx="2"></rect><rect class="fs" x="386" y="72" width="72" height="10" rx="2"></rect><rect class="fs" x="386" y="88" width="72" height="10" rx="2"></rect>
+          <rect class="n1" x="470" y="48" width="64" height="30" rx="4"></rect><text class="xs" x="502" y="66" text-anchor="middle">comensales</text>
+          <rect class="n3" x="470" y="84" width="64" height="32" rx="4"></rect><text class="xs" x="502" y="103" text-anchor="middle">calendario</text>
+          <polygon class="fbl" points="526,34 536,39 526,44 516,39"></polygon>
+          <polygon class="fb" points="516,39 526,44 526,54 516,49"></polygon>
+          <polygon class="fa" points="526,44 536,39 536,49 526,54"></polygon>
+          <path class="ln" d="M550 66H556" marker-end="url(#f-ar)"></path>
+          <text class="b" x="372" y="146">3. Calienta</text>
+          <text class="s" x="372" y="163">Entra en el viewport:</text>
+          <text class="s" x="372" y="178">el chunk de su tag</text>
+          <text class="s" x="372" y="193">baja en segundo plano.</text>
+
+          <rect class="bx" x="556" y="8" width="170" height="116" rx="8"></rect><path class="ln" d="M556 24h170"></path><circle class="fb" cx="565" cy="16" r="3"></circle>
+          <rect class="n1" x="564" y="30" width="154" height="12" rx="3"></rect>
+          <rect class="n1" x="564" y="48" width="84" height="68" rx="3"></rect>
+          <rect class="fs" x="570" y="56" width="72" height="10" rx="2"></rect><rect class="fs" x="570" y="72" width="72" height="10" rx="2"></rect><rect class="fs" x="570" y="88" width="72" height="10" rx="2"></rect>
+          <rect class="n3" x="654" y="48" width="64" height="30" rx="4"></rect><text class="xs" x="686" y="66" text-anchor="middle">comensales</text>
+          <rect class="n3" x="654" y="84" width="64" height="32" rx="4"></rect><text class="xs" x="686" y="103" text-anchor="middle">calendario</text>
+          <circle class="lna" cx="700" cy="60" r="7"></circle>
+          <circle class="ring" cx="700" cy="60" r="12"></circle>
+          <path class="fi" d="M698 58l10 20 3-8 8-2z"></path>
+          <text class="b" x="556" y="146">4. Primer gesto</text>
+          <text class="s" x="556" y="163">Cancela el clic, hidrata</text>
+          <text class="s" x="556" y="178">los hijos antes que el</text>
+          <text class="s" x="556" y="193">padre y repite el clic.</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 436" role="img" aria-label="Cuatro fotogramas de la misma página. Uno: se ve y se lee, sin JavaScript. Dos: fudic-main.js escucha en captura, y el calendario, que va al cargar, ya está hidratado. Tres: el selector de comensales entra en el viewport y su chunk baja en segundo plano. Cuatro: primer clic; se cancela, se hidratan los hijos antes que el padre y se repite el clic.">
+          <defs>
+            <marker id="nf-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl" d="M0 0L10 5L0 10z"></path></marker>
+          </defs>
+          <rect class="bx" x="4" y="8" width="170" height="116" rx="8"></rect><path class="ln" d="M4 24h170"></path><circle class="fb" cx="13" cy="16" r="3"></circle>
+          <rect class="n1" x="12" y="30" width="154" height="12" rx="3"></rect>
+          <rect class="n1" x="12" y="48" width="84" height="68" rx="3"></rect>
+          <rect class="fs" x="18" y="56" width="72" height="10" rx="2"></rect><rect class="fs" x="18" y="72" width="72" height="10" rx="2"></rect><rect class="fs" x="18" y="88" width="72" height="10" rx="2"></rect>
+          <rect class="n1" x="102" y="48" width="64" height="30" rx="4"></rect><text class="xs" x="134" y="66" text-anchor="middle">comensales</text>
+          <rect class="n1" x="102" y="84" width="64" height="32" rx="4"></rect><text class="xs" x="134" y="103" text-anchor="middle">calendario</text>
+          <path class="ln" d="M176 66H182" marker-end="url(#nf-ar)"></path>
+          <text class="b" x="4" y="144">1. Se ve y se lee</text>
+          <text class="s" x="4" y="161">Declarative Shadow DOM</text>
+          <text class="s" x="4" y="176">pintado, sin JavaScript.</text>
+
+          <rect class="lnad" x="182" y="4" width="176" height="124" rx="10"></rect>
+          <rect class="bx" x="186" y="8" width="168" height="116" rx="8"></rect><path class="ln" d="M186 24h168"></path><circle class="fb" cx="195" cy="16" r="3"></circle>
+          <rect class="n1" x="194" y="30" width="152" height="12" rx="3"></rect>
+          <rect class="n1" x="194" y="48" width="84" height="68" rx="3"></rect>
+          <rect class="fs" x="200" y="56" width="72" height="10" rx="2"></rect><rect class="fs" x="200" y="72" width="72" height="10" rx="2"></rect><rect class="fs" x="200" y="88" width="72" height="10" rx="2"></rect>
+          <rect class="n1" x="284" y="48" width="62" height="30" rx="4"></rect><text class="xs" x="315" y="66" text-anchor="middle">comensales</text>
+          <rect class="n3" x="284" y="84" width="62" height="32" rx="4"></rect><text class="xs" x="315" y="103" text-anchor="middle">calendario</text>
+          <text class="b" x="186" y="144">2. Escucha</text>
+          <text class="s" x="186" y="161">fudic-main.js escucha en</text>
+          <text class="s" x="186" y="176">captura, sin descargar.</text>
+          <text class="s" x="186" y="191">El calendario ya despierta.</text>
+
+          <rect class="bx" x="4" y="230" width="170" height="116" rx="8"></rect><path class="ln" d="M4 246h170"></path><circle class="fb" cx="13" cy="238" r="3"></circle>
+          <rect class="n1" x="12" y="252" width="154" height="12" rx="3"></rect>
+          <rect class="n1" x="12" y="270" width="84" height="68" rx="3"></rect>
+          <rect class="fs" x="18" y="278" width="72" height="10" rx="2"></rect><rect class="fs" x="18" y="294" width="72" height="10" rx="2"></rect><rect class="fs" x="18" y="310" width="72" height="10" rx="2"></rect>
+          <rect class="n1" x="102" y="270" width="64" height="30" rx="4"></rect><text class="xs" x="134" y="288" text-anchor="middle">comensales</text>
+          <rect class="n3" x="102" y="306" width="64" height="32" rx="4"></rect><text class="xs" x="134" y="325" text-anchor="middle">calendario</text>
+          <polygon class="fbl" points="158,256 168,261 158,266 148,261"></polygon>
+          <polygon class="fb" points="148,261 158,266 158,276 148,271"></polygon>
+          <polygon class="fa" points="158,266 168,261 168,271 158,276"></polygon>
+          <path class="ln" d="M176 288H182" marker-end="url(#nf-ar)"></path>
+          <text class="b" x="4" y="366">3. Calienta</text>
+          <text class="s" x="4" y="383">Entra en el viewport: el</text>
+          <text class="s" x="4" y="398">chunk de su tag baja en</text>
+          <text class="s" x="4" y="413">segundo plano.</text>
+
+          <rect class="bx" x="186" y="230" width="168" height="116" rx="8"></rect><path class="ln" d="M186 246h168"></path><circle class="fb" cx="195" cy="238" r="3"></circle>
+          <rect class="n1" x="194" y="252" width="152" height="12" rx="3"></rect>
+          <rect class="n1" x="194" y="270" width="84" height="68" rx="3"></rect>
+          <rect class="fs" x="200" y="278" width="72" height="10" rx="2"></rect><rect class="fs" x="200" y="294" width="72" height="10" rx="2"></rect><rect class="fs" x="200" y="310" width="72" height="10" rx="2"></rect>
+          <rect class="n3" x="284" y="270" width="62" height="30" rx="4"></rect><text class="xs" x="315" y="288" text-anchor="middle">comensales</text>
+          <rect class="n3" x="284" y="306" width="62" height="32" rx="4"></rect><text class="xs" x="315" y="325" text-anchor="middle">calendario</text>
+          <circle class="lna" cx="326" cy="280" r="7"></circle>
+          <circle class="ring" cx="326" cy="280" r="12"></circle>
+          <path class="fi" d="M324 278l10 20 3-8 8-2z"></path>
+          <text class="b" x="186" y="366">4. Primer gesto</text>
+          <text class="s" x="186" y="383">Cancela el clic, hidrata los</text>
+          <text class="s" x="186" y="398">hijos antes que el padre</text>
+          <text class="s" x="186" y="413">y repite el clic.</text>
+        </svg>
+
+      case "boundary":
+        <svg class="wide" viewBox="0 0 736 400" role="img" aria-label="Servidor y navegador, cada uno con su contenedor de DI, su copia del formulario y sus reglas. Por el cable, del servidor al navegador viajan el HTML con fud-ioc, los resultados y el aviso de invalidar; del navegador al servidor, llamadas binarias firmadas. Debajo, el .fudapi del que salen los dos lados.">
+          <defs>
+            <marker id="b-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl" d="M0 0L10 5L0 10z"></path></marker>
+            <marker id="b-ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fa" d="M0 0L10 5L0 10z"></path></marker>
+            <pattern id="b-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path class="grid-ln" d="M14 0H0V14"></path></pattern>
+          </defs>
+          <rect class="cols" x="0" y="0" width="250" height="300" rx="12"></rect>
+          <rect class="colc" x="486" y="0" width="250" height="300" rx="12"></rect>
+          <text class="t lt" x="14" y="26">Servidor</text>
+          <text class="s lts" x="14" y="44">una petición, un contenedor</text>
+          <text class="t" x="500" y="26">Navegador</text>
+          <text class="s" x="500" y="44">una página, un contenedor</text>
+
+          <rect class="card" x="12" y="58" width="226" height="50" rx="8"></rect>
+          <text class="b lt" x="24" y="79">Contenedor DI de la petición</text>
+          <text class="s lts" x="24" y="96">inject vía AsyncLocalStorage</text>
+          <rect class="card" x="12" y="118" width="226" height="50" rx="8"></rect>
+          <text class="b lt" x="24" y="139">Handlers en src/server</text>
+          <text class="s lts" x="24" y="156">nunca llegan al navegador</text>
+          <rect class="card" x="12" y="178" width="226" height="50" rx="8"></rect>
+          <text class="b lt" x="24" y="199">Su copia del formulario</text>
+          <text class="s lts" x="24" y="216">reglas que fallan: 400</text>
+          <rect class="card" x="12" y="238" width="226" height="50" rx="8"></rect>
+          <text class="b lt" x="24" y="259">load y la sesión</text>
+          <text class="s lts" x="24" y="276">cookie HttpOnly: Fudic es un BFF</text>
+
+          <rect class="cardc" x="498" y="58" width="226" height="50" rx="8"></rect>
+          <text class="b" x="510" y="79">Contenedor DI de la página</text>
+          <text class="s" x="510" y="96">rehecho desde fud-ioc</text>
+          <rect class="cardc" x="498" y="118" width="226" height="50" rx="8"></rect>
+          <text class="b" x="510" y="139">Stubs generados</text>
+          <text class="s" x="510" y="156">search(&#123; q &#125;), por su nombre</text>
+          <rect class="cardc" x="498" y="178" width="226" height="50" rx="8"></rect>
+          <text class="b" x="510" y="199">Formulario y controles N3</text>
+          <text class="s" x="510" y="216">reglas que fallan: no sale</text>
+          <rect class="cardc" x="498" y="238" width="226" height="50" rx="8"></rect>
+          <text class="b" x="510" y="259">task()</text>
+          <text class="s" x="510" y="276">un get cancela; mutaciones en cola</text>
+
+          <path class="cable" d="M252 83H484"></path>
+          <path class="lna" d="M254 83H480" marker-end="url(#b-ara)"></path>
+          <g class="pk d0"><rect class="fa" x="262" y="75" width="40" height="16" rx="8"></rect><text class="mono xs tsf" x="282" y="86.5" text-anchor="middle">0110</text></g>
+          <text class="b ta" x="368" y="71" text-anchor="middle">HTML + fud-ioc</text>
+          <text class="s" x="368" y="103" text-anchor="middle">valores, no instancias</text>
+
+          <path class="cable" d="M252 143H484"></path>
+          <path class="ln" d="M482 143H256" marker-end="url(#b-ar)"></path>
+          <g class="pk back d1"><rect class="fi" x="262" y="135" width="40" height="16" rx="8"></rect><text class="mono xs tsf" x="282" y="146.5" text-anchor="middle">0110</text></g>
+          <text class="b" x="368" y="131" text-anchor="middle">application/fud+bin</text>
+          <text class="s" x="368" y="163" text-anchor="middle">firmada con fud-sig</text>
+
+          <path class="cable" d="M252 203H484"></path>
+          <path class="lna" d="M254 203H480" marker-end="url(#b-ara)"></path>
+          <g class="pk d2"><rect class="fa" x="262" y="195" width="40" height="16" rx="8"></rect><text class="mono xs tsf" x="282" y="206.5" text-anchor="middle">0110</text></g>
+          <text class="b ta" x="368" y="191" text-anchor="middle">resultado o problem+fud</text>
+          <text class="s" x="368" y="223" text-anchor="middle">412 si la firma no cuadra</text>
+
+          <path class="cable" d="M252 263H484"></path>
+          <path class="lna" d="M254 263H480" marker-end="url(#b-ara)"></path>
+          <g class="pk d3"><rect class="fa" x="262" y="255" width="40" height="16" rx="8"></rect><text class="mono xs tsf" x="282" y="266.5" text-anchor="middle">0110</text></g>
+          <text class="b ta" x="368" y="251" text-anchor="middle">invalidates</text>
+          <text class="s" x="368" y="283" text-anchor="middle">la página vuelve a pedir su data</text>
+
+          <path class="lnad" d="M125 302V320"></path>
+          <path class="lnad" d="M611 302V320"></path>
+          <text class="s ta" x="133" y="316">genera los handlers</text>
+          <text class="s ta" x="603" y="316" text-anchor="end">genera los stubs</text>
+          <rect class="fs" x="1" y="326" width="734" height="68" rx="12"></rect>
+          <rect fill="url(#b-grid)" x="1" y="326" width="734" height="68" rx="12"></rect>
+          <rect class="lna" x="1" y="326" width="734" height="68" rx="12"></rect>
+          <text class="tmono" x="368" y="354" text-anchor="middle">.fudapi</text>
+          <text x="368" y="378" text-anchor="middle">el contrato: tipos, reglas, funciones y formularios. Hoy TypeScript; en camino, otros lenguajes.</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 846" role="img" aria-label="Arriba el servidor y abajo el navegador, cada uno con su contenedor de DI, su copia del formulario y sus reglas. Por el cable, del servidor al navegador bajan el HTML con fud-ioc, los resultados y el aviso de invalidar; del navegador al servidor suben llamadas binarias firmadas. Al final, el .fudapi del que salen los dos lados.">
+          <defs>
+            <marker id="nb-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl" d="M0 0L10 5L0 10z"></path></marker>
+            <marker id="nb-ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fa" d="M0 0L10 5L0 10z"></path></marker>
+            <pattern id="nb-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path class="grid-ln" d="M14 0H0V14"></path></pattern>
+          </defs>
+          <rect class="cols" x="0" y="0" width="360" height="272" rx="12"></rect>
+          <text class="t lt" x="14" y="26">Servidor</text>
+          <text class="s lts" x="14" y="44">una petición, un contenedor</text>
+          <rect class="card" x="12" y="56" width="336" height="46" rx="8"></rect>
+          <text class="b lt" x="24" y="76">Contenedor DI de la petición</text>
+          <text class="s lts" x="24" y="92">inject vía AsyncLocalStorage</text>
+          <rect class="card" x="12" y="108" width="336" height="46" rx="8"></rect>
+          <text class="b lt" x="24" y="128">Handlers en src/server</text>
+          <text class="s lts" x="24" y="144">nunca llegan al navegador</text>
+          <rect class="card" x="12" y="160" width="336" height="46" rx="8"></rect>
+          <text class="b lt" x="24" y="180">Su copia del formulario</text>
+          <text class="s lts" x="24" y="196">reglas que fallan: 400</text>
+          <rect class="card" x="12" y="212" width="336" height="46" rx="8"></rect>
+          <text class="b lt" x="24" y="232">load y la sesión</text>
+          <text class="s lts" x="24" y="248">cookie HttpOnly: Fudic es un BFF</text>
+
+          <path class="cable" d="M30 284V320"></path>
+          <path class="lna" d="M30 284V316" marker-end="url(#nb-ara)"></path>
+          <text class="b ta" x="52" y="298">HTML + fud-ioc</text>
+          <text class="s" x="52" y="313">valores, no instancias</text>
+          <path class="cable" d="M30 332V368"></path>
+          <path class="ln" d="M30 368V336" marker-end="url(#nb-ar)"></path>
+          <text class="b" x="52" y="346">application/fud+bin</text>
+          <text class="s" x="52" y="361">firmada con fud-sig</text>
+          <path class="cable" d="M30 380V416"></path>
+          <path class="lna" d="M30 380V412" marker-end="url(#nb-ara)"></path>
+          <text class="b ta" x="52" y="394">resultado o problem+fud</text>
+          <text class="s" x="52" y="409">412 si la firma no cuadra</text>
+          <path class="cable" d="M30 428V464"></path>
+          <path class="lna" d="M30 428V460" marker-end="url(#nb-ara)"></path>
+          <text class="b ta" x="52" y="442">invalidates</text>
+          <text class="s" x="52" y="457">la página vuelve a pedir su data</text>
+
+          <rect class="colc" x="0" y="476" width="360" height="272" rx="12"></rect>
+          <text class="t" x="14" y="502">Navegador</text>
+          <text class="s" x="14" y="520">una página, un contenedor</text>
+          <rect class="cardc" x="12" y="532" width="336" height="46" rx="8"></rect>
+          <text class="b" x="24" y="552">Contenedor DI de la página</text>
+          <text class="s" x="24" y="568">rehecho desde fud-ioc</text>
+          <rect class="cardc" x="12" y="584" width="336" height="46" rx="8"></rect>
+          <text class="b" x="24" y="604">Stubs generados</text>
+          <text class="s" x="24" y="620">search(&#123; q &#125;), por su nombre</text>
+          <rect class="cardc" x="12" y="636" width="336" height="46" rx="8"></rect>
+          <text class="b" x="24" y="656">Formulario y controles N3</text>
+          <text class="s" x="24" y="672">reglas que fallan: no sale</text>
+          <rect class="cardc" x="12" y="688" width="336" height="46" rx="8"></rect>
+          <text class="b" x="24" y="708">task()</text>
+          <text class="s" x="24" y="724">un get cancela; mutaciones en cola</text>
+
+          <rect class="fs" x="1" y="760" width="358" height="80" rx="12"></rect>
+          <rect fill="url(#nb-grid)" x="1" y="760" width="358" height="80" rx="12"></rect>
+          <rect class="lna" x="1" y="760" width="358" height="80" rx="12"></rect>
+          <text class="tmono" x="180" y="788" text-anchor="middle">.fudapi</text>
+          <text class="s" x="180" y="808" text-anchor="middle">el contrato: tipos, reglas, funciones y formularios.</text>
+          <text class="s" x="180" y="824" text-anchor="middle">Hoy TypeScript; en camino, otros lenguajes.</text>
+        </svg>
+    }
+  </div>
+}

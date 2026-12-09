@@ -1,0 +1,109 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../../../snippets/architecture.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Cuándo despierta un componente · Fudic</title>
+  <meta name="description" content="La arquitectura de la hidratación en Fudic: qué componentes envían JavaScript, cómo viaja su estado dentro del HTML y los cuatro momentos en que despiertan, sin perder ningún clic.">
+  <link rel="canonical" href="https://fudic.dev/docs/architecture/hydration">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cuándo despierta un componente · Fudic">
+  <meta property="og:description" content="La página llega pintada; cada componente interactivo trae su estado en el HTML y despierta cuando hace falta.">
+  <meta property="og:url" content="https://fudic.dev/docs/architecture/hydration">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("architecture-hydration")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#levels">Dos niveles: N1 y N3</a></li>
+        <li><a href="#state">El estado va en el HTML</a></li>
+        <li><a href="#moments">Cuatro momentos</a></li>
+        <li><a href="#on-load">Lo que despierta al cargar</a></li>
+        <li><a href="#javascript">El JavaScript que llega</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Cuándo despierta un componente</h1>
+
+<p>La página llega pintada y se ve sin JavaScript. Cada componente interactivo trae su estado dentro del propio HTML y despierta cuando hace falta. El resto nunca descarga nada.</p>
+
+<h2 id="levels">Dos niveles: N1 y N3</h2>
+
+<p>Un componente <strong>N1</strong> es HTML y CSS con Declarative Shadow DOM, y no ejecuta nada. Un componente <strong>N3</strong> es un custom element que despierta en el navegador: hereda de <code>FudicElement</code> y lleva un <code>data-fud-id</code> que lo identifica en la página.</p>
+
+<figure class="scene">
+  @render architectureArt("page")
+  <figcaption>Lo de borde discontinuo nunca ejecuta JavaScript; lo de arcilla despierta. A la derecha, lo que el servidor escribe al final de la página.</figcaption>
+</figure>
+
+<p>El compilador decide el nivel. Un componente es N3 si tiene algo que solo vive en el navegador: signals, eventos, un <code>effect</code>, un <code>inject</code>, un <code>control</code> de formulario o funciones que recibe como prop. Ante la duda, elige N3: despertar de más cuesta un chunk, y despertar de menos deja un botón que no responde.</p>
+
+<h2 id="state">El estado va en el HTML</h2>
+
+<p>Para engancharse al HTML sin volver a pintarlo, un componente N3 necesita los valores con los que se pintó. El servidor los escribe al final de la página, en bloques JSON que el navegador no ejecuta. Estos son los principales:</p>
+
+<ul>
+  <li><code>fud-state</code> guarda el estado de cada instancia, por su posición.</li>
+  <li><code>fud-tree</code> dice qué tags contiene cada tag, y <code>fud-bus</code>, quién escucha a quién.</li>
+  <li><code>fud-ioc</code> lleva los valores que publica la inyección de dependencias.</li>
+  <li><code>fud-eager</code> dice qué despierta al cargar.</li>
+  <li><code>fud-route</code> y <code>fud-data</code> son de la propia ruta, cuando la ruta tiene código en el navegador.</li>
+</ul>
+
+<p>Cada instancia lee sus valores y arranca con ellos, sin recalcular nada. Lo cuenta <a href="/docs/reactivity/hydration">Hidratación</a>.</p>
+
+<h2 id="moments">Cuatro momentos</h2>
+
+<figure class="scene">
+  @render architectureArt("film")
+  <figcaption>La misma página en cuatro momentos.</figcaption>
+</figure>
+
+<ol class="flow">
+  <li>La página se ve y se lee. No se ha ejecutado JavaScript.</li>
+  <li><code>fudic-main.js</code> escucha los eventos en fase de captura, sin descargar ningún componente.</li>
+  <li>Cuando la primera instancia de un tag entra en pantalla, el chunk de ese tag se descarga en segundo plano.</li>
+  <li>En el primer clic, tecla o foco, el componente despierta. Si su chunk aún no había llegado, Fudic cancela el evento, termina la descarga, despierta el componente y repite el evento: ningún clic se pierde.</li>
+</ol>
+
+<p>El chunk se descarga una vez por tag, y cada instancia despierta por su cuenta. Cuando despierta un padre, sus hijos ya responden.</p>
+
+<h2 id="on-load">Lo que despierta al cargar</h2>
+
+<p>Algunos componentes no pueden esperar al primer gesto, y despiertan al cargar la página:</p>
+
+<ul>
+  <li>los que tienen un <code>effect</code>, o un <code>beforeHydrate</code>, <code>afterHydrate</code> u <code>onConnect</code> (<a href="/docs/reactivity/lifecycle">Ciclo de vida</a>);</li>
+  <li>los controles de formulario, porque un control a medio despertar no tiene etiqueta ni validez (<a href="/docs/forms/form-associated">Controles form-associated</a>).</li>
+</ul>
+
+<h2 id="javascript">El JavaScript que llega</h2>
+
+<p>Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no carga ni el runtime. Lo cuenta <a href="/docs/performance">Qué la hace rápida</a>.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li>El <code>data-fud-id</code> lo asigna el render de la página, en orden, y solo a las instancias N3. Los atributos <code>data-fud-*</code> son de Fudic: escribir uno a mano es <a href="/docs/reference/diagnostics/FUD0294"><code>FUD0294</code></a>.</li>
+  <li><code>provide</code> no hace N3 a un componente: el que solo ofrece un servicio a sus hijos puede seguir siendo HTML.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM#declaratively_with_html" target="_blank" rel="noopener">Declarative Shadow DOM</a>: por qué el componente se ve antes de despertar.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/define" target="_blank" rel="noopener"><code>customElements.define()</code></a>: registrar un tag activa todas sus instancias.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#usecapture" target="_blank" rel="noopener">La fase de captura</a>: dónde escucha Fudic el primer gesto.</li>
+</ul>
+
+@render pager(prev: "/docs/architecture", prevTitle: "Dónde se pinta", next: "/docs/architecture/server", nextTitle: "La frontera con el servidor")
