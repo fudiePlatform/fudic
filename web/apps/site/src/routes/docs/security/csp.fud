@@ -128,7 +128,7 @@ style-src 'self' 'sha256-tZWcH755…' 'sha256-KwrUt70Y…'</code></pre>
 <ul>
   <li><strong>Lo que la política bloquea</strong> y Fudic necesita: si quitas <code>'nonce-&#123;nonce&#125;'</code> de <code>script-src</code>, es un error que nombra lo que dejaría de cargar, como el runtime. La bombilla del editor lo vuelve a poner.</li>
   <li><strong>Lo que la debilita</strong>: <code>'unsafe-eval'</code>, un host en <code>script-src</code> sin <code>'strict-dynamic'</code>, <code>'unsafe-inline'</code> sin nonce, o que falte <code>object-src</code>, <code>base-uri</code> o <code>frame-ancestors</code>.</li>
-  <li><strong>Lo que ya nada necesita</strong>: si dejas de usar todo lo que pinta HTML, <code>trusted-types fudic</code> sobra. La bombilla lo quita.</li>
+  <li><strong>Lo que ya nada necesita</strong>: si la página no pinta HTML ni carga scripts de módulo (ni el runtime, ni el registro del Service Worker, ni un <code>&lt;script type="module" src&gt;</code> tuyo), <code>trusted-types fudic</code> sobra. La bombilla lo quita.</li>
 </ul>
 
 <p>El navegador ignora lo que la propia política deja sin efecto, y el editor también lo ignora: <code>'unsafe-inline'</code> junto a un nonce no da aviso.</p>

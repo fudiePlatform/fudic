@@ -168,7 +168,8 @@ describe('what each writer records (§3.4)', () => {
       '/x-count.fud': COUNTER,
     });
     expect(route).toEqual([...POLYFILL_NEEDS, ...HEAD_NEEDS.styleModules, ...HEAD_NEEDS.runtime]);
-    expect(layout).toEqual([...HEAD_NEEDS.importMap, ...HEAD_NEEDS.headScript, ...HEAD_NEEDS.headStyle]);
+    // The module one is served through the loader, which creates the `fudic` policy (finding 139).
+    expect(layout).toEqual([...HEAD_NEEDS.importMap, ...HEAD_NEEDS.headScript, ...TRUSTED_TYPES_NEEDS, ...HEAD_NEEDS.headStyle]);
   });
 
   it('a route with nothing inline and nothing to hydrate needs nothing', () => {
@@ -241,7 +242,7 @@ describe('what each writer records (§3.4)', () => {
     const layout =
       '<!DOCTYPE html><html><head>@RenderHead()</head><body>@RenderBody()@RenderSection("aside", false)<script src="/l.js"></script></body></html>';
     const graph = resolveDocument('/r.fud', memoryIo({ '/r.fud': route, '/l.fud': layout })).value;
-    expect(emitRouteModuleMapped(graph).needs).toEqual([src, inline, ...HEAD_NEEDS.importMap]);
+    expect(emitRouteModuleMapped(graph).needs).toEqual([src, ...TRUSTED_TYPES_NEEDS, inline, ...HEAD_NEEDS.importMap]);
     expect(emitLayoutModuleMapped(graph, graph.layouts[0]!).needs).toEqual([src]);
   });
 });
@@ -295,6 +296,10 @@ describe('the pieces of the decision', () => {
     expect(headScriptNeeds(element('<script src="/a.js"></script>'))).toBe(HEAD_NEEDS.headScript);
     expect(headScriptNeeds(element('<script type="text/javascript" src="/a.js"></script>'))).toBe(HEAD_NEEDS.headScript);
     expect(headScriptNeeds(element('<script type="application/x-ecmascript" src="/a.js"></script>'))).toBe(HEAD_NEEDS.headScript);
+    expect(headScriptNeeds(element('<script type="module" src="/a.js"></script>'))).toBe(HEAD_NEEDS.headModule);
+    expect(headScriptNeeds(element('<script type="module">go()</script>'))).toBe(HEAD_NEEDS.headScript);
+    expect(HEAD_NEEDS.headModule).toEqual([...HEAD_NEEDS.headScript, ...TRUSTED_TYPES_NEEDS]);
+    expect(HEAD_NEEDS.runtime).toContainEqual(TRUSTED_TYPES_NEEDS[0]);
     expect(headScriptNeeds(element('<script type=" ImportMap ">{}</script>'))).toBe(HEAD_NEEDS.importMap);
     expect(headScriptNeeds(element('<script type="application/ld+json">{}</script>'))).toBeNull();
     expect(headScriptNeeds(element('<meta charset="utf-8">'))).toBeNull();

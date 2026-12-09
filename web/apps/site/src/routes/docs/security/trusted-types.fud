@@ -63,7 +63,7 @@
   trusted-types fudic</code></pre>
 </ui-code>
 
-<p>Fudic tiene una sola política, <code>fudic</code>. Su runtime solo pinta HTML en dos sitios, y los dos pasan por ella: <code>@@raw</code> y el <a href="/docs/forms/binding#summary">resumen de errores</a> de un formulario, que escapa cada mensaje. Fudic también la usa para la URL del Service Worker al registrarlo. Cualquier otra vía, en tu código o en una librería, la rechaza el navegador. En un navegador que aún no tiene Trusted Types, todo funciona igual, sin esa última barrera.</p>
+<p>Fudic tiene una sola política, <code>fudic</code>. Su runtime solo pinta HTML en dos sitios, y los dos pasan por ella: <code>@@raw</code> y el <a href="/docs/forms/binding#summary">resumen de errores</a> de un formulario, que escapa cada mensaje. Fudic también la usa para la URL del Service Worker al registrarlo, y para la de cada script de módulo de una página prerenderizada, que se carga desde un script corto con su hash. Cualquier otra vía, en tu código o en una librería, la rechaza el navegador. En un navegador que aún no tiene Trusted Types, todo funciona igual, sin esa última barrera.</p>
 
 <h2 id="editor">El aviso del editor</h2>
 

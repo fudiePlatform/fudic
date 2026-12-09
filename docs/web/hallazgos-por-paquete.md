@@ -19,7 +19,7 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 27 | 26 |  | 1 |
+| @fudic/compiler | 28 | 27 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 3 | 3 |  | 0 |
 | @fudic/vite | 28 | 28 |  | 0 |
@@ -41,7 +41,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **194** | **193** |  | **1** |
+| **Total** | **195** | **194** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -94,7 +94,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 ## Clasificación
 
-### @fudic/compiler (27)
+### @fudic/compiler (28)
 
 | Nº | Hallazgo |
 |---|---|
@@ -125,6 +125,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 108 | Marcadores `fudic:guide` (con `?inline`) y `fudic:favicon` en el layout (→ `vite`) |
 | ✅ 110 | La vista de un `task` no se repinta con `progress()` ni con un `error()` en cola |
 | ✅ 122 | La tabla de hidratación no tiene los `.fud` nuevos (la bienvenida y `x-slotted`) |
+| ✅ 139 | Un `<script type="module" src>` no declara la política `fudic` que crea su cargador, y el editor propone quitarla de `trusted-types` |
 
 ### @fudic/language-core: proyección y tipos (4)
 
