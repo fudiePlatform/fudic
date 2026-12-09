@@ -256,7 +256,7 @@ describe('Linux (§4.2, task 6): OpenSSL through SSL_CERT_DIR, NSS through certu
         'certutil -H',
         `certutil -d sql:${chrome} -N --empty-password`,
         `certutil -d sql:${chrome} -D -n ${NSS_NICKNAME}`,
-        `certutil -d sql:${chrome} -A -t C,, -n ${NSS_NICKNAME} -i ${CERT.paths.crt}`,
+        `certutil -d sql:${chrome} -A -t CP,, -n ${NSS_NICKNAME} -i ${CERT.paths.crt}`,
       ]);
       expect(result).toEqual({ lines: [`OpenSSL and curl: trusted through SSL_CERT_DIR (${trustDir})`, `NSS: trusted in ${chrome}`], diagnostics: [] });
     });
