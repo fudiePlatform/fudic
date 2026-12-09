@@ -53,14 +53,14 @@
 <h2 id="create">1. Crea la app y tres componentes</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare --sw
 cd my-app
 npx fudic g component note --in src/routes/index.fud
 npx fudic g component counter --in src/routes/index.fud
 npx fudic g component likes --in src/routes/index.fud</code></pre>
 </ui-code>
 
-<p>La nota no tiene nada que hacer en el navegador:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <code>--sw</code>, la app lleva un service worker, que es quien descarga el código en segundo plano. Sustituye el contenido de cada componente. La nota no tiene nada que hacer en el navegador:</p>
 
 <ui-code .path="src/components/myapp-note/myapp-note.fud">
 <pre><code>&lt;myapp-note&gt;
@@ -133,10 +133,10 @@ npx fudic g component likes --in src/routes/index.fud</code></pre>
 
 <h2 id="build">3. Construye y sirve el build</h2>
 
-<p>La carga del código en segundo plano la hace el service worker, y <code>fudic dev</code> no lo arranca. Mídelo sobre el build:</p>
+<p><code>fudic dev</code> no arranca el service worker. Mídelo sobre el build:</p>
 
 <ui-code>
-<pre><code>pnpm build
+<pre><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 

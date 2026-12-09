@@ -52,13 +52,13 @@
 <h2 id="create">1. Crea la app y el componente</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g component item --in src/routes/index.fud
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Cada elemento recibe su etiqueta por prop, cuenta sus clics y anota en la consola cómo nació:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Sustituye el contenido del componente. Cada elemento recibe su etiqueta por prop, cuenta sus clics y anota en la consola cómo nació:</p>
 
 <ui-code .path="src/components/myapp-item/myapp-item.fud">
 <pre><code>@@code &#123;

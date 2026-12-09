@@ -52,12 +52,12 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Si es la primera vez, <a href="/tutorials/first-app">Tu primera app</a> cuenta cada comando.</p>
 
 <h2 id="hooks">2. Un componente con hooks</h2>
 
@@ -74,15 +74,14 @@ npx fudic dev</code></pre>
   import &#123; signal &#125; from "@@fudic/core";
 
   const width = signal(0);
-  let box: HTMLParagraphElement | null = null;
 
   afterHydrate(() =&gt; console.log("afterHydrate"));
   afterCreate(() =&gt; console.log("afterCreate"));
 
-  onConnect(() =&gt; &#123;
+  onConnect((host) =&gt; &#123;
     console.log("onConnect");
-    const observer = new ResizeObserver(() =&gt; width.set(box?.clientWidth ?? 0));
-    if (box) observer.observe(box);
+    const observer = new ResizeObserver(() =&gt; width.set(host.clientWidth));
+    observer.observe(host);
     return () =&gt; observer.disconnect();
   &#125;);
 
@@ -90,16 +89,24 @@ npx fudic dev</code></pre>
   onDispose(() =&gt; console.log("onDispose"));
 &#125;
 
+&lt;head&gt;
+  &lt;style&gt;
+    :host &#123;
+      display: block;
+    &#125;
+  &lt;/style&gt;
+&lt;/head&gt;
+
 &lt;myapp-width&gt;
   &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="output p"&gt;
-    &lt;p ref="@@box"&gt;This box is &lt;output&gt;@@width()&lt;/output&gt; px wide.&lt;/p&gt;
+    &lt;p&gt;This box is &lt;output&gt;@@width()&lt;/output&gt; px wide.&lt;/p&gt;
   &lt;/template&gt;
 &lt;/myapp-width&gt;</code></pre>
 </ui-code>
 
 <ul>
   <li><strong>Los hooks son funciones de <code>@@code</code> que no se importan.</strong> Van en el nivel superior, nunca dentro de un <code>if</code> o de una función.</li>
-  <li><strong><code>onConnect</code> se ejecuta cada vez que el componente entra en la página.</strong> Aquí pone un <a href="https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver" target="_blank" rel="noopener"><code>ResizeObserver</code></a> sobre el párrafo, que <code>ref</code> guarda en <code>box</code>.</li>
+  <li><strong><code>onConnect</code> se ejecuta cada vez que el componente entra en la página.</strong> Fudic le pasa <code>host</code>, el tag del componente, y aquí pone sobre él un <a href="https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver" target="_blank" rel="noopener"><code>ResizeObserver</code></a>. El <code>&lt;style&gt;</code> lo muestra como bloque, para que ocupe todo el ancho.</li>
   <li><strong>La función que devuelve es su limpieza</strong>, y se ejecuta al salir de la página: el observer no se queda mirando un elemento que ya no está.</li>
 </ul>
 
@@ -137,7 +144,7 @@ npx fudic dev</code></pre>
 <pre class="output"><code>afterHydrate
 onConnect</code></pre>
 
-<p>Y el párrafo dice su ancho. Estrecha la ventana: el número baja. Pulsa Show or hide dos veces, para quitar el componente y volver a ponerlo:</p>
+<p>Y el componente dice su ancho. Estrecha la ventana: el número baja. Pulsa Show or hide dos veces, para quitar el componente y volver a ponerlo:</p>
 
 <pre class="output"><code>onDisconnect
 onDispose
@@ -147,7 +154,7 @@ onConnect</code></pre>
 <ul>
   <li><strong>El primero vino pintado del servidor</strong>, así que se hidrata: <code>afterHydrate</code>, y luego <code>onConnect</code>.</li>
   <li><strong>Al quitarlo</strong>, <code>onDisconnect</code> y, justo después, <code>onDispose</code>: el componente se destruye.</li>
-  <li><strong>El que vuelve lo crea el navegador</strong>, porque el servidor no lo pintó: <code>afterCreate</code> en lugar de <code>afterHydrate</code>, y otra vez <code>onConnect</code>, con su observer nuevo.</li>
+  <li><strong>El que vuelve lo crea el navegador</strong>, porque el servidor no lo pintó: <code>afterCreate</code> en lugar de <code>afterHydrate</code>, y otra vez <code>onConnect</code>, con su observer nuevo. Adopta su <code>&lt;style&gt;</code> igual que el primero.</li>
 </ul>
 
 <h2 id="gesture">4. Uno que espera a un gesto</h2>

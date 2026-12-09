@@ -24,7 +24,7 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 | 4 | raw, await, safe-urls | Hecha | ver git log | ninguno |
 | 5 | events, delegation, event-bus, route-events | Hecha | ver git log | ninguno |
 | 6 | signals, signal-store, signal-props, route-signals | Hecha | ver git log | 140 (arreglado) |
-| 7 | lifecycle, hydration, client-components | Pendiente | | |
+| 7 | lifecycle, hydration, client-components | Hecha | ver git log | CLI-47 (arreglado) |
 | 8 | scoped-styles, global-styles, style-guide | Pendiente | | |
 | 9 | pages-and-layout, dynamic-routes, error-page, route-data | Pendiente | | |
 | 10 | alternate-layouts, slow-pages, page-maps, early-hints | Pendiente | | |
@@ -92,8 +92,9 @@ security-headers,csp,trusted-types` si el arreglo cambia lo que esas páginas en
   (`node_modules/.pnpm/@fudic+<paquete>*/node_modules/@fudic/<paquete>/dist`), y arranca con
   `node node_modules/@fudic/cli/dist/bin.js dev --port <otro>` para no chocar con el agente.
 - Los tests de `@fudic/vite` tardan unos 4 minutos; los del compiler, uno.
-- Un `pnpm install` que lanza la CLI (`fudic g api`) trae `@fudic/*@0.0.1` del npm público, no de
-  los tarballs: tras él, reinstala con los overrides. Díselo al agente si su tanda usa `g api`.
+- El `~/.npmrc` de Pedro tiene `@fudic:registry=http://localhost:4873/`: un `pnpm install` que lanza
+  la CLI (`fudic g api`) trae `@fudic/*` del registro local si está arriba (lo último que publicó
+  `verify-tutorials`, no los tarballs) y falla si está caído. Tras él, reinstala con los overrides.
 
 ## Al terminar
 

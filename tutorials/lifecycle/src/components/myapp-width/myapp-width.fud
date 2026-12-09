@@ -2,15 +2,14 @@
   import { signal } from "@fudic/core";
 
   const width = signal(0);
-  let box: HTMLParagraphElement | null = null;
 
   afterHydrate(() => console.log("afterHydrate"));
   afterCreate(() => console.log("afterCreate"));
 
-  onConnect(() => {
+  onConnect((host) => {
     console.log("onConnect");
-    const observer = new ResizeObserver(() => width.set(box?.clientWidth ?? 0));
-    if (box) observer.observe(box);
+    const observer = new ResizeObserver(() => width.set(host.clientWidth));
+    observer.observe(host);
     return () => observer.disconnect();
   });
 
@@ -18,8 +17,16 @@
   onDispose(() => console.log("onDispose"));
 }
 
+<head>
+  <style>
+    :host {
+      display: block;
+    }
+  </style>
+</head>
+
 <myapp-width>
   <template shadowrootmode="open" shadowrootadoptedstylesheets="output p">
-    <p ref="@box">This box is <output>@width()</output> px wide.</p>
+    <p>This box is <output>@width()</output> px wide.</p>
   </template>
 </myapp-width>

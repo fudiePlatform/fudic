@@ -281,6 +281,43 @@ export const CHECKS = {
       absent: ['That is a busy day.', '@foreach'],
     },
   ],
+  lifecycle: [
+    {
+      path: '/',
+      contains: [
+        '<myapp-later data-fud-id="0" data-fud-adopt="base button">',
+        '<button type="button">Wake me up (0)</button>',
+        '<myapp-width data-fud-id="1" data-fud-adopt="base output p myapp-width">',
+        '<p>This box is <output>0</output> px wide.</p>',
+        '<script type="application/json" id="fud-eager">["myapp-width"]</script>',
+      ],
+    },
+  ],
+  hydration: [
+    {
+      path: '/',
+      contains: [
+        '<myapp-note data-fud-adopt="base p">',
+        '<p>This note is plain HTML and CSS.</p>',
+        '<myapp-counter data-fud-id="0" data-fud-adopt="base button">',
+        '<button type="button">Count: 10</button>',
+        '<p style="height: 150vh">Scroll down.</p><myapp-likes data-fud-id="1" data-fud-adopt="base button">',
+        '<script type="application/json" id="fud-state">[[0,0,0],[]]</script>',
+      ],
+      absent: ['id="fud-eager"'],
+    },
+    { path: '/fudic-sw.js', headers: { 'service-worker-allowed': '/' } },
+  ],
+  'client-components': [
+    {
+      path: '/',
+      contains: [
+        '<ul> <!----> <li><myapp-item data-fud-id="0" data-fud-adopt="base button"><template shadowrootmode="open" shadowrootadoptedstylesheets="base button"> <button type="button">First · 0</button> </template></myapp-item></li> <!----> </ul>',
+        '<script type="application/json" id="fud-state">[[0,1,1],["First"]]</script>',
+      ],
+      absent: ['Item 2'],
+    },
+  ],
   'security-headers': [
     {
       path: '/',
