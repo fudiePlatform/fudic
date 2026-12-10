@@ -327,7 +327,7 @@ function buildRouteClientModule(
   w.line(`export default (${awaits ? '$props, $fields = {}' : '$props'}) => {`);
   w.indent();
   openOwned(w, owns);
-  if (nodes.length > 0) w.line(`let ${nodes.join(', ')};`);
+  w.listLine('let ', { list: nodes, sep: ', ' }, ';');
   w.line('const $d = []; // teardowns');
   if (em.writes > 0) w.line('const $w = []; // last applied, per value write');
   if (em.writes > 0 && em.inPlace) w.line('const $x = []; // values, evaluated in place');
@@ -364,8 +364,10 @@ function buildRouteClientModule(
   // rebind exists for a `control` whose NODE arrived as a prop (SDD-34 §4.6), and nobody
   // hands a route props. Every `control` a route writes is one it already holds.
   w.line(`u: () => { ${pass} },`);
-  w.line(
-    `r: () => { ${disposeHooks(used)}${releaseCalls(bodies.registries)}${[...nodes, '$root'].join(' = ')} = null; $d.forEach((d) => d());${ownedTeardown(owns)} },`,
+  w.mappedLine(
+    `r: () => { ${disposeHooks(used)}${releaseCalls(bodies.registries)}`,
+    { list: [...nodes, '$root'], sep: ' = ' },
+    ` = null; $d.forEach((d) => d());${ownedTeardown(owns)} },`,
   );
   // `onDispose` too: `off` is what tells the runtime to follow the page's `pagehide`.
   connectHooks(w, used, ['onConnect', 'onDisconnect', 'onDispose']);
@@ -375,7 +377,7 @@ function buildRouteClientModule(
   w.dedent();
   w.line('};');
   return {
-    writer: w,
+    writer: w.settle(),
     linker,
     diagnostics: [...code.diagnostics, ...emitDiagnostics],
     // What the walk painted through the `fudic` Trusted Types policy needs from the CSP (SDD-84 §4.6).

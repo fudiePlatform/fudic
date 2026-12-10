@@ -6,7 +6,7 @@ const $T0 = $template`<button class="btn"><slot></slot></button>`;
 customElements.define("app-button", class extends FudicElement {
   static c($props) {
     const [$ctl, $owns] = $owned(() => {
-      let $n0, $n1;
+      let $n0;
       const $d = []; // teardowns
       const $w = []; // last applied, per value write
       let [$dom, $shadow, variant, disabled] = $props; variant ??= ('primary'); disabled ??= (false);
@@ -27,30 +27,23 @@ customElements.define("app-button", class extends FudicElement {
         $v = !!((variant === 'ghost'));
         if ($v !== $w[2] || !(2 in $w)) { $w[2] = $v; $dom.toggleClass($n0, "ghost", $v); }
       };
+      const $ad = ($c0) => {
+        $n0 = $c0;
+      };
 
       return {
         c: () => {
           $dom.append($shadow, $T0());
-          let $c0 = $dom.firstElementChild($shadow);
-          $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
-          {
-            let $c1 = $dom.firstElementChild($n0);
-            $n1 = $c1; $c1 = $dom.nextElementSibling($c1);
-          }
+          $ad($dom.firstElementChild($shadow));
           $a();
           $s();
         },
         h: () => {
-          let $c0 = $dom.firstElementChild($shadow);
-          $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
-          {
-            let $c1 = $dom.firstElementChild($n0);
-            $n1 = $c1; $c1 = $dom.nextElementSibling($c1);
-          }
+          $ad($dom.firstElementChild($shadow));
           $s();
         },
         u: ($p) => { if (2 in $p) variant = $p[2] ?? ('primary'); if (3 in $p) disabled = $p[3] ?? (false); $a(); },
-        r: () => { $n0 = $n1 = $shadow = $host = null; $d.forEach((d) => d()); $owns.forEach((d) => d()); },
+        r: () => { $n0 = $shadow = $host = null; $d.forEach((d) => d()); $owns.forEach((d) => d()); },
       };
     });
     return $ctl;

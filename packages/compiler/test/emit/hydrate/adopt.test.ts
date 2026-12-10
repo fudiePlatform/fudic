@@ -55,9 +55,11 @@ describe('hydrate adopts, it does not build', () => {
 
     // One `firstElementChild` per level that declares a cursor — the shadow, <article> and
     // <header>; <h2> holds only text, and `.body` is inside the branch that did not paint.
-    // One `nextElementSibling` per element taken: <article>, <header>, <h2>, <app-button>.
+    // And a `nextElementSibling` only where something after it reads the cursor: past <header>,
+    // which the branch behind it adopts from. Past <article>, <h2> or <app-button> it would
+    // lead to nothing anyone takes.
     expect(steps.filter((s) => s === 'firstElementChild')).toHaveLength(3);
-    expect(steps.filter((s) => s === 'nextElementSibling')).toHaveLength(4);
+    expect(steps.filter((s) => s === 'nextElementSibling')).toHaveLength(1);
     expect(steps[0]).toBe('firstElementChild');
   });
 

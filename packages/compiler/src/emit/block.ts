@@ -277,7 +277,7 @@ export class BlockEmitter implements BlockSink {
     const w = at.bodies.decls;
     w.line(`const ${block.name} = (${['$parent', '$anchor', ...block.params].join(', ')}) => {`);
     w.indent();
-    if (em.nodes.length > 0) w.line(`let ${em.nodes.join(', ')};`);
+    w.listLine('let ', { list: em.nodes, sep: ', ' }, ';');
     w.line('const $r = [];');
     w.line('const $d = []; // teardowns');
     if (em.writes > 0) w.line('const $w = []; // last applied, per value write');

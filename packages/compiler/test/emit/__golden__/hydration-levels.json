@@ -1087,6 +1087,11 @@
     "hydration": "gesture",
     "hydrates": []
   },
+  "packages/testing/test/app/src/components/x-aisle.fud": {
+    "kind": "component",
+    "tag": "x-aisle",
+    "hydrates": true
+  },
   "packages/testing/test/app/src/components/x-alias.fud": {
     "kind": "component",
     "tag": "x-alias",
@@ -1122,6 +1127,11 @@
     "tag": "x-guarded",
     "hydrates": true
   },
+  "packages/testing/test/app/src/components/x-held.fud": {
+    "kind": "component",
+    "tag": "x-held",
+    "hydrates": true
+  },
   "packages/testing/test/app/src/components/x-hello.fud": {
     "kind": "component",
     "tag": "x-hello",
@@ -1130,6 +1140,11 @@
   "packages/testing/test/app/src/components/x-pick.fud": {
     "kind": "component",
     "tag": "x-pick",
+    "hydrates": true
+  },
+  "packages/testing/test/app/src/components/x-product.fud": {
+    "kind": "component",
+    "tag": "x-product",
     "hydrates": true
   },
   "packages/testing/test/app/src/components/x-save.fud": {

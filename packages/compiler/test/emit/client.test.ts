@@ -104,7 +104,9 @@ describe('emitComponentClientModule — the module shape (§6.8)', () => {
 
   it('adopts with an ELEMENT cursor, never by counting nodes (§4.9)', () => {
     expect(src).toContain('let $c0 = $dom.firstElementChild($shadow);');
-    expect(src).toContain('$n0 = $c0; $c0 = $dom.nextElementSibling($c0);');
+    // The step past <article> is gone: nothing after it reads the cursor. Past <header> a branch does.
+    expect(src).toContain('$n0 = $c0;\n');
+    expect(src).toContain('$n1 = $c1; $c1 = $dom.nextElementSibling($c1);');
     // Counting nodes is what a round trip through HTML breaks: two adjacent text nodes
     // serialize with no boundary between them and come back as one.
     expect(src).not.toContain('$dom.nextSibling($c');
@@ -200,17 +202,56 @@ describe('emitComponentClientModule — a component with no @code', () => {
     expect(src2).toContain('r: () => { $shadow = null;');
   });
 
-  it('opens no cursor and no block for a subtree that is pure static markup', () => {
+  it('walks nothing at all for a template that is pure static markup', () => {
     const src2 = inlineChunk(
       'x-static',
       '<x-static>\n  <template shadowrootmode="open"><b>hi <u>there</u></b></template>\n</x-static>\n',
     );
-    const hydrate = src2.slice(src2.indexOf('h: () => {'), src2.indexOf('r: () => {'));
-    // The <b> and the <u> are still adopted — an element is always a reference — but the
-    // text inside them writes nothing at all.
-    expect(hydrate).toContain('$n1 = $c1; $c1 = $dom.nextElementSibling($c1);');
-    expect(hydrate).not.toContain('$dom.text');
-    expect(hydrate).not.toContain('lastChild');
+    // Nobody reads the <b> or the <u>: no variable, no cursor, no adoption — only the clone.
+    expect(src2).toContain('$dom.append($shadow, $T0());');
+    expect(src2).not.toContain('$ad');
+    expect(src2).not.toContain('ElementChild');
+    expect(src2).not.toContain('nextElementSibling');
+    expect(src2).not.toContain('let $n');
+    expect(src2).toContain('r: () => { $shadow = null;');
+  });
+});
+
+describe('emitComponentClientModule — one adoption for both paths', () => {
+  const bound = (tag: string, markup: string, options?: Parameters<typeof inlineChunk>[2]): string =>
+    inlineChunk(
+      tag,
+      '@code {\n  const { t } = props<{ t: string }>();\n}\n' +
+        `<${tag}>\n  <template shadowrootmode="open">${markup}</template>\n</${tag}>\n`,
+      options,
+    );
+
+  it('writes the walk once when the clone and the painted markup are walked alike', () => {
+    const src = bound('x-alike', '<b title=@t>hi <u title=@t>there</u></b>');
+    expect(src.match(/firstElementChild\(\$shadow\)/gu)).toHaveLength(2); // the two calls, no walk
+    expect(src).toContain('const $ad = ($c0) => {');
+    expect(src).toMatch(/c: \(\) => \{\s+\$dom\.append\(\$shadow, \$T0\(\)\);\s+\$ad\(\$dom\.firstElementChild\(\$shadow\)\);\s+\$a\(\);\s+\$s\(\);/u);
+    expect(src).toMatch(/h: \(\) => \{\s+\$ad\(\$dom\.firstElementChild\(\$shadow\)\);\s+\$s\(\);/u);
+  });
+
+  it('only walks down to the elements something reads', () => {
+    const src = bound('x-reads', '<p><i>a</i><b title=@t>b</b><s>c</s></p><footer><em>d</em></footer>');
+    const walk = src.slice(src.indexOf('const $ad'), src.indexOf('return {'));
+    // Into <p>, past <i> to <b>, and no further: not past <b>, not into <footer>.
+    expect(walk).toContain('$c1 = $dom.nextElementSibling($c1);\n');
+    expect(walk.match(/nextElementSibling/gu)).toHaveLength(1);
+    expect(walk.match(/ = \$c\d;/gu)).toHaveLength(2); // <p> and <b>
+    expect(src).not.toMatch(/let \$n\d+, \$n\d+, \$n/u);
+  });
+
+  it('keeps two walks when a block is created on one path and adopted on the other', () => {
+    const src = inlineChunk(
+      'x-apart',
+      '@code {\n  const { on } = props<{ on: boolean }>();\n}\n' +
+        '<x-apart>\n  <template shadowrootmode="open"><b>a</b>@if (on) { <i>b</i> }</template>\n</x-apart>\n',
+    );
+    expect(src).not.toContain('$ad');
+    expect(src.match(/firstElementChild\(\$shadow\)/gu)).toHaveLength(2);
   });
 });
 
@@ -301,11 +342,13 @@ describe('emitComponentClientModule — shapes the fixtures do not cover', () =>
   it('emits nothing for a node with no client markup, and keeps the walk aligned', () => {
     const src = inlineChunk(
       'x-cmt',
-      '<x-cmt>\n  <template shadowrootmode="open"><i></i><!-- gone --><u></u></template>\n</x-cmt>\n',
+      '@code {\n  const { t } = props<{ t: string }>();\n}\n' +
+        '<x-cmt>\n  <template shadowrootmode="open"><i title=@t></i><!-- gone --><u title=@t></u></template>\n</x-cmt>\n',
     );
     // Two element nodes, and no third variable for the comment: it is not in the DOM the
     // server painted either, so the cursor stays in step.
     expect(src).toContain('let $n0, $n1;');
+    expect(src).toContain('$dom.setAttr($n1, "title"');
     expect(src).not.toContain('gone');
   });
 
@@ -352,7 +395,8 @@ describe('emitComponentClientModule — finding an interpolated run', () => {
     expect(src).toContain("$v = `hello ${(name) ?? ''}`;");
     expect(src).toContain('$dom.setText($n1, $v);');
     expect(src).toContain('$template`<b>hello <i></i></b>`');
-    expect(src.match(/\$n1 = \$dom\.previousSibling\(\$n2\);/gu)).toHaveLength(2); // `c` and `h`
+    // Once: `c` and `h` find it in the same walk, `$ad`.
+    expect(src.match(/\$n1 = \$dom\.previousSibling\(\$n2\);/gu)).toHaveLength(1);
   });
 
   it('takes the previous sibling of the element behind it', () => {

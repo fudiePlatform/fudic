@@ -68,7 +68,7 @@ customElements.define("app-actions", class extends FudicElement {
               $n9 = $c1; $c1 = $dom.nextElementSibling($c1);
               $n10 = $c1; $c1 = $dom.nextElementSibling($c1);
               $n11 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n12 = $c1; $c1 = $dom.nextElementSibling($c1);
+              $n12 = $c1;
             }
             $n5 = $dom.lastChild($f);
             $r.push($n5);
@@ -91,7 +91,7 @@ customElements.define("app-actions", class extends FudicElement {
               $n9 = $c1; $c1 = $dom.nextElementSibling($c1);
               $n10 = $c1; $c1 = $dom.nextElementSibling($c1);
               $n11 = $c1; $c1 = $dom.nextElementSibling($c1);
-              $n12 = $c1; $c1 = $dom.nextElementSibling($c1);
+              $n12 = $c1;
             }
             return $c;
           },
@@ -146,7 +146,7 @@ customElements.define("app-actions", class extends FudicElement {
         c: () => {
           $dom.append($shadow, $T1());
           let $c0 = $dom.firstElementChild($shadow);
-          $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
+          $n0 = $c0;
           {
             let $c1 = $dom.firstElementChild($n0);
             for (const row of rows) {
@@ -164,7 +164,7 @@ customElements.define("app-actions", class extends FudicElement {
         h: () => {
           $painted(() => {
             let $c0 = $dom.firstElementChild($shadow);
-            $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
+            $n0 = $c0;
             {
               let $c1 = $dom.firstElementChild($n0);
               for (const row of rows) {

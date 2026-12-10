@@ -43,7 +43,7 @@ customElements.define("app-calendar", class extends FudicElement {
               $n6 = $c1; $c1 = $dom.nextElementSibling($c1);
               $n8 = $dom.lastChild($n6);
               $n8 = $dom.textAt($n6, $n8, null);
-              $n7 = $c1; $c1 = $dom.nextElementSibling($c1);
+              $n7 = $c1;
               $t0.set($n7, () => day);
             }
             $n5 = $dom.lastChild($f);
@@ -63,7 +63,7 @@ customElements.define("app-calendar", class extends FudicElement {
               $n6 = $c1; $c1 = $dom.nextElementSibling($c1);
               $n8 = $dom.lastChild($n6);
               $n8 = $dom.textAt($n6, $n8, null);
-              $n7 = $c1; $c1 = $dom.nextElementSibling($c1);
+              $n7 = $c1;
               $t0.set($n7, () => day);
             }
             return $c;
@@ -119,7 +119,7 @@ customElements.define("app-calendar", class extends FudicElement {
         c: () => {
           $dom.append($shadow, $T1());
           let $c0 = $dom.firstElementChild($shadow);
-          $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
+          $n0 = $c0;
           {
             let $c1 = $dom.firstElementChild($n0);
             for (const day of days) {
@@ -137,7 +137,7 @@ customElements.define("app-calendar", class extends FudicElement {
         h: () => {
           $painted(() => {
             let $c0 = $dom.firstElementChild($shadow);
-            $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
+            $n0 = $c0;
             {
               let $c1 = $dom.firstElementChild($n0);
               for (const day of days) {

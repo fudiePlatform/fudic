@@ -21,7 +21,7 @@ customElements.define("app-card", class extends FudicElement {
       let $k0 = [];
       let $x0 = -1;
       const $b0 = ($parent, $anchor) => {
-        let $n6, $n7, $n8, $n9, $n10;
+        let $n6, $n7, $n8, $n9;
         const $r = [];
         const $d = []; // teardowns
         const $a = () => {};
@@ -34,10 +34,6 @@ customElements.define("app-card", class extends FudicElement {
             let $c = $dom.firstElementChild($f);
             $n7 = $c; $c = $dom.nextElementSibling($c);
             $r.push($n7);
-            {
-              let $c1 = $dom.firstElementChild($n7);
-              $n10 = $c1; $c1 = $dom.nextElementSibling($c1);
-            }
             $n9 = $dom.lastChild($f);
             $r.push($n9);
             $n8 = $dom.previousSibling($n9);
@@ -49,10 +45,6 @@ customElements.define("app-card", class extends FudicElement {
           h: ($c) => {
             $n7 = $c; $c = $dom.nextElementSibling($c);
             $r.push($n7);
-            {
-              let $c1 = $dom.firstElementChild($n7);
-              $n10 = $c1; $c1 = $dom.nextElementSibling($c1);
-            }
             return $c;
           },
           t: ($e) => {
@@ -211,13 +203,13 @@ customElements.define("app-card", class extends FudicElement {
         c: () => {
           $dom.append($shadow, $T3());
           let $c0 = $dom.firstElementChild($shadow);
-          $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
+          $n0 = $c0;
           {
             let $c1 = $dom.firstElementChild($n0);
             $n1 = $c1; $c1 = $dom.nextElementSibling($c1);
             {
               let $c2 = $dom.firstElementChild($n1);
-              $n4 = $c2; $c2 = $dom.nextElementSibling($c2);
+              $n4 = $c2;
               $n5 = $dom.lastChild($n4);
               $n5 = $dom.textAt($n4, $n5, null);
             }
@@ -227,7 +219,7 @@ customElements.define("app-card", class extends FudicElement {
               if ($i !== null) { $i.c(); $i.s(); $k0.push($i); }
               $x0 = $q;
             }
-            $n3 = $c1; $c1 = $dom.nextElementSibling($c1);
+            $n3 = $c1;
             $live($n3, ["ghost"], $shadow);
             {
               const $q = $q1();
@@ -246,13 +238,13 @@ customElements.define("app-card", class extends FudicElement {
         h: () => {
           $painted(() => {
             let $c0 = $dom.firstElementChild($shadow);
-            $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
+            $n0 = $c0;
             {
               let $c1 = $dom.firstElementChild($n0);
               $n1 = $c1; $c1 = $dom.nextElementSibling($c1);
               {
                 let $c2 = $dom.firstElementChild($n1);
-                $n4 = $c2; $c2 = $dom.nextElementSibling($c2);
+                $n4 = $c2;
                 $n5 = $dom.lastChild($n4);
                 $n5 = $dom.textAt($n4, $n5, null);
               }
@@ -262,7 +254,7 @@ customElements.define("app-card", class extends FudicElement {
                 if ($i !== null) { $c1 = $i.h($c1); $i.s(); $k0.push($i); }
                 $x0 = $q;
               }
-              $n3 = $c1; $c1 = $dom.nextElementSibling($c1);
+              $n3 = $c1;
               {
                 const $q = $q1();
                 const $i = $f1($q, null);
