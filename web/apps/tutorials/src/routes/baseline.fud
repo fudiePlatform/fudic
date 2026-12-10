@@ -52,10 +52,10 @@
 
 <h2 id="create">1. Crea la app y una nota</h2>
 
-<p>Crea una app y añade a su portada un componente:</p>
+<p>Crea una app y añade a su portada un componente. Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g component note --in src/routes/index.fud</code></pre>
 </ui-code>
@@ -63,8 +63,8 @@ npx fudic g component note --in src/routes/index.fud</code></pre>
 <pre class="output"><code>Created &lt;myapp-note&gt; in src/components/myapp-note/
 
   myapp-note.fud          the component
-  myapp-note.test.ts      unit test               pnpm test
-  myapp-note.fudspec      acceptance criteria     pnpm spec
+  myapp-note.test.ts      unit test               fudic test
+  myapp-note.fudspec      acceptance criteria     fudic spec
   myapp-note.fixture.ts   the props the criteria mount it with
   linked from src/routes/index.fud</code></pre>
 
@@ -136,9 +136,9 @@ Allow field-sizing in the project</code></pre>
       textarea &#123; field-sizing: content; &#125;
     &#125;</code></pre>
 
-<p>Guarda. Los avisos desaparecen del editor, y la terminal solo dice:</p>
+<p>Guarda. Los avisos desaparecen del editor, y la terminal solo recarga la página:</p>
 
-<pre class="output"><code>my-app   fudic: the typecheck is clean again</code></pre>
+<pre class="output"><code>my-app   12:39:48 [vite] (ssr) page reload src/components/myapp-note/myapp-note.fud</code></pre>
 
 <p><code>@@supports</code> aplica el bloque solo en el navegador que entiende <code>field-sizing: content</code>. Escribe cinco líneas en la nota: en Chrome la caja pasa de 77 a 146 píxeles de alto. En un navegador sin la función, la nota se queda en tres líneas con barra de desplazamiento, y se sigue pudiendo escribir. Lo protegido no avisa, porque no rompe nada.</p>
 
@@ -165,13 +165,7 @@ Allow field-sizing in the project</code></pre>
 
 <pre class="output"><code>  "baseline": &#123; "target": "widely", "allow": ["starting-style"] &#125;,</code></pre>
 
-<p><code>target</code> sigue siendo el nivel, y <code>allow</code>, la lista de funciones que usas a sabiendas por encima de él. Cada una lleva su id de <a href="https://webstatus.dev" target="_blank" rel="noopener">webstatus.dev</a>. Para <code>fudic dev</code> con Ctrl+C y construye la app:</p>
-
-<ui-code>
-<pre><code>pnpm build</code></pre>
-</ui-code>
-
-<p>El build termina sin ningún aviso <code>FUD1524</code>. Arranca otra vez <code>npx fudic dev</code> y recarga la página: la nota aparece de opacidad 0 a 1 en medio segundo.</p>
+<p><code>target</code> sigue siendo el nivel, y <code>allow</code>, la lista de funciones que usas a sabiendas por encima de él. Cada una lleva su id de <a href="https://webstatus.dev" target="_blank" rel="noopener">webstatus.dev</a>. <code>fudic dev</code> vuelve a comprobar el proyecto al cambiar <code>fudic.json</code>, y el aviso no sale más. Recarga la página: la nota aparece de opacidad 0 a 1 en medio segundo.</p>
 
 <h2 id="minimum">5. Lo que necesita Fudic</h2>
 
@@ -181,12 +175,19 @@ Allow field-sizing in the project</code></pre>
 <pre><code>  "baseline": &#123; "target": 2023, "allow": ["starting-style"] &#125;,</code></pre>
 </ui-code>
 
-<p>Construye con <code>pnpm build</code>. Avisa dos veces:</p>
+<p>Para <code>fudic dev</code> con Ctrl+C y construye con <code>npx fudic build</code>. Avisa dos veces:</p>
 
-<pre class="output"><code>[plugin fudic] fudic.json:7:17 - warning FUD1525: fudic needs browsers from 2024-03-05 on (declarative-shadow-dom, promise-withresolvers); Baseline 2023 asks for 2023-12-31
-[plugin fudic] src/guide/p.css:3:3 - warning FUD1524: `text-wrap` (css.properties.text-wrap) is newer than this project's Baseline (Baseline 2023): newly available on 2024-03-05, widely available on 2026-09-05. Chrome 114, Edge 114, Firefox 121, Safari 17.4</code></pre>
+<pre class="output"><code>fudic.json:7:3 - warning FUD1526: `@@fudic/guide` uses features this app's Baseline does not accept: text-wrap
 
-<p>El primero es el mínimo de Fudic: cada página lleva su Declarative Shadow DOM, que ningún navegador tenía en todas partes antes de marzo de 2024, y ninguna página de Fudic funciona sin él. El segundo enseña que la comprobación llega también a la guía de estilos de tu app. En <code>fudic.json</code>, el editor subraya <code>2023</code> y su bombilla ofrece «Raise to 2024».</p>
+  7    "baseline": &#123; "target": 2023, "allow": ["starting-style"] &#125;
+       ──────────
+
+  https://fudic.dev/docs/reference/diagnostics/FUD1526
+[plugin fudic] fudic.json:7:17 - warning FUD1525: fudic needs browsers from 2024-03-05 on (declarative-shadow-dom, promise-withresolvers); Baseline 2023 asks for 2023-12-31
+
+  https://fudic.dev/docs/reference/diagnostics/FUD1525</code></pre>
+
+<p>El primero enseña que la comprobación llega también a la guía de estilos, <code>@@fudic/guide</code>, que usa <code>text-wrap</code>. El segundo es el mínimo de Fudic: cada página lleva su Declarative Shadow DOM, que ningún navegador tenía en todas partes antes de marzo de 2024, y ninguna página de Fudic funciona sin él. En <code>fudic.json</code>, el editor subraya <code>"target"</code> y su bombilla ofrece «Raise to 2024».</p>
 
 <p>Vuelve a <code>"widely"</code>, que ya está por encima de ese mínimo:</p>
 

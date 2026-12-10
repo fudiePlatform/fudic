@@ -858,6 +858,71 @@ export const CHECKS = {
       headers: { 'content-security-policy': "require-trusted-types-for 'script'; trusted-types fudic" },
     },
   ],
+  caching: [
+    {
+      path: '/',
+      contains: ['<link rel="icon" href="/assets/favicon-S0ocaqQO.svg">', '<main><h1>Home</h1></main>'],
+      headers: { etag: '"' },
+    },
+    {
+      path: '/assets/favicon-S0ocaqQO.svg',
+      headers: { 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' },
+      findings: ['5', 'CLI-9', '95'],
+    },
+    {
+      path: '/assets/inter-tight-wght-400-600-2y8XCkcG.woff2',
+      headers: { 'cache-control': 'public, max-age=31536000, immutable' },
+      findings: ['5', 'CLI-9'],
+    },
+    { path: '/prices.json', contains: ['"coffee": 1.2'], headers: { 'cache-control': 'public, max-age=300' } },
+    { path: '/prices.json', request: { 'if-none-match': '@etag' }, status: 304 },
+  ],
+  lighthouse: [
+    {
+      path: '/',
+      contains: [
+        '<meta name="description" content="Fresh coffee every morning, roasted in the shop.">',
+        '<img src="/coffee.svg" alt="A cup of coffee seen from above" width="1200" height="800">',
+        '<a href="/menu">See the menu</a>',
+      ],
+      headers: { link: '</assets/inter-tight-wght-400-600-2y8XCkcG.woff2>; rel=preload; as=font' },
+      findings: ['CLI-23'],
+    },
+    { path: '/menu', contains: ['<title>Menu</title>', '<h1>Menu</h1>'] },
+    { path: '/coffee.svg', headers: { 'content-type': 'image/svg+xml' } },
+  ],
+  baseline: [
+    {
+      path: '/',
+      contains: [
+        '<myapp-note data-fud-adopt="base label textarea myapp-note">',
+        '@starting-style{:host{opacity:0;}}',
+        '@supports (field-sizing:content){textarea{field-sizing:content;}}',
+      ],
+    },
+  ],
+  workspace: [
+    {
+      path: '/',
+      contains: [
+        '<p>Green tea <ui-badge data-fud-adopt="base ui-badge"><template shadowrootmode="open" shadowrootadoptedstylesheets="base ui-badge"><slot></slot></template>New</ui-badge></p>',
+        'background:#146c2e',
+        'src:url(/assets/inter-tight-wght-400-600-2y8XCkcG.woff2)',
+      ],
+      absent: ['./@shop/brand'],
+      findings: ['127'],
+    },
+    {
+      path: '/admin/',
+      contains: [
+        '<title>Admin</title>',
+        '<p>Orders <ui-badge data-fud-adopt="base ui-badge"><template shadowrootmode="open" shadowrootadoptedstylesheets="base ui-badge"><slot></slot></template>3</ui-badge></p>',
+        'src:url(/admin/assets/inter-tight-wght-400-600-2y8XCkcG.woff2)',
+      ],
+      findings: ['127'],
+    },
+    { path: '/admin/assets/inter-tight-wght-400-600-2y8XCkcG.woff2', headers: { 'content-type': 'font/woff2' } },
+  ],
 };
 
 /**

@@ -6,7 +6,7 @@
 
 <head>
   <title>Un 100 en Lighthouse · Tutoriales de Fudic</title>
-  <meta name="description" content="Lleva una app de Fudic a 100 en los cuatro apartados de Lighthouse: medir el build y no fudic dev, la meta description, el alt y el tamaño de una imagen, el texto de un enlace y la fuente que pesa en móvil.">
+  <meta name="description" content="Lleva una app de Fudic a 100 en los cuatro apartados de Lighthouse: medir el build y no fudic dev, la meta description, el alt y el tamaño de una imagen, el texto de un enlace y lo que cuesta la fuente en móvil.">
   <link rel="canonical" href="https://fudic.dev/tutorials/lighthouse">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Un 100 en Lighthouse · Tutoriales de Fudic">
@@ -55,22 +55,22 @@
 <p>Lighthouse mide una página en cuatro apartados: rendimiento, accesibilidad, buenas prácticas y SEO. Crea una app y arráncala como mientras trabajas en ella:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
 
-<p>En otra terminal, mídela con la CLI de Lighthouse. Abre Chrome, analiza la página como un móvil y enseña el informe:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. En otra terminal, mídela con la CLI de Lighthouse. Abre Chrome, analiza la página como un móvil y enseña el informe:</p>
 
 <ui-code>
 <pre><code>npx lighthouse@@12.8.2 http://localhost:5173/ --view</code></pre>
 </ui-code>
 
-<p>Rendimiento 92, accesibilidad 100, buenas prácticas 100 y SEO 90. Entre lo que el informe pide en rendimiento, con sus títulos en inglés:</p>
+<p>Rendimiento entre 97 y 100 según la pasada, accesibilidad 100, buenas prácticas 100 y SEO 90. Aun con 100, el informe pide en rendimiento, con sus títulos en inglés:</p>
 
 <pre class="output"><code>Minify JavaScript                Est savings of 177 KiB
-Enable text compression          Est savings of 166 KiB
-Use efficient cache lifetimes    Est savings of 346 KiB</code></pre>
+Reduce unused JavaScript         Est savings of 24 KiB
+Enable text compression          Est savings of 166 KiB</code></pre>
 
 <p>Nada de eso es de tu app. <code>fudic dev</code> sirve el código sin empaquetar ni minificar y lo recompila al pedirlo, para que cada cambio se vea al guardar. Para el servidor con Ctrl+C.</p>
 
@@ -79,7 +79,7 @@ Use efficient cache lifetimes    Est savings of 346 KiB</code></pre>
 <p>Construye la app y sirve el build, que es lo que verá quien la visite:</p>
 
 <ui-code>
-<pre><code>pnpm build
+<pre><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
@@ -89,7 +89,7 @@ npx fudic preview</code></pre>
 <pre><code>npx lighthouse@@12.8.2 http://localhost:4173/ --view</code></pre>
 </ui-code>
 
-<p>Rendimiento 100, accesibilidad 100, buenas prácticas 100 y SEO 90. Lo único que falla:</p>
+<p>Rendimiento 100, con el primer pintado en 0,6 segundos, accesibilidad 100, buenas prácticas 100 y SEO 90. Lo único que falla:</p>
 
 <pre class="output"><code>Document does not have a meta description</code></pre>
 
@@ -145,34 +145,33 @@ Links do not have descriptive text</code></pre>
 &lt;p&gt;Fresh coffee every morning. &lt;a href="/menu"&gt;See the menu&lt;/a&gt;.&lt;/p&gt;</code></pre>
 </ui-code>
 
-<p>Construye, sirve y mide: accesibilidad y SEO vuelven a 100. Pero ahora rendimiento se queda en 90, y lo marca el primer pintado:</p>
+<p>Construye, sirve y mide: accesibilidad y SEO vuelven a 100, y rendimiento sigue en 100:</p>
 
-<pre class="output"><code>First Contentful Paint      2.8 s
-Largest Contentful Paint    2.9 s</code></pre>
+<pre class="output"><code>First Contentful Paint      0.6 s
+Largest Contentful Paint    1.1 s</code></pre>
 
 <h2 id="font">4. La fuente, en móvil</h2>
 
-<p>Lighthouse simula un móvil lento con una red 4G mala. La guía de la app trae la fuente Inter, de 352 KB, y ahora que la página tiene un párrafo, el primer pintado espera a que llegue. Usa la fuente del sistema, que no se descarga. Borra los dos bloques <code>@@font-face</code> del principio de <code>tokens.css</code>, para que empiece así:</p>
+<p>Lighthouse simula un móvil lento con una red 4G mala, y el primer pintado de la página con texto es el mismo que el de la página con solo su título, 0,6 segundos. El texto se pinta con la fuente de la marca, Inter Tight, que no lo retrasa. El principio de <code>src/brand/fonts.css</code> cuenta por qué:</p>
 
-<ui-code .path="src/guide/tokens.css">
-<pre><code>/* On :root, so every component reads them; every colour is light-dark() and meets WCAG 2.2 AA. */
-:root &#123;
-  color-scheme: light dark;</code></pre>
-</ui-code>
+<pre class="output"><code>/* The brand's font: Inter Tight, cut to what a page uses so it weighs ~23 KB.
+   - The weight axis keeps 400–600, the three weights the guide's tokens name.
+   - The characters are Latin-1 plus typographic punctuation; anything else falls back to the
+     system font, which unicode-range tells the browser before it downloads.
+   - No italic face: the few italic glyphs are synthesized.
+   The layout preloads this file, so it is fetched with the HTML instead of after the CSS.</code></pre>
 
-<p>Quita <code>"Inter"</code> de la fuente de la app:</p>
-
-<ui-code .path="src/guide/tokens.css">
-<pre><code>  --my-app-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;</code></pre>
-</ui-code>
-
-<p>Y borra la carpeta de la fuente, que ya nadie usa:</p>
+<p>La fuente completa de Inter pesa unos 350 KB, y en móvil el primer pintado la esperaría. Recortada a lo que usa la página, son 23 KB. La precarga llega en la cabecera <code>Link</code> de la respuesta, así que el navegador la pide antes de leer el HTML. Compruébalo:</p>
 
 <ui-code>
-<pre><code>rm -r src/guide/fonts</code></pre>
+<pre><code>curl -sI http://localhost:4173/</code></pre>
 </ui-code>
 
-<p>Construye, sirve y mide varias veces. Rendimiento vuelve a 100, con el primer pintado en 0,9 segundos. Si quieres una fuente propia, recórtala a los pesos y caracteres que uses y precárgala: es lo que hace esta web, contado en <a href="/docs/performance/lighthouse#what-moved">Lo que movió la nota</a>.</p>
+<pre class="output"><code>…
+link: &lt;/assets/inter-tight-wght-400-600-2y8XCkcG.woff2&gt;; rel=preload; as=font; type="font/woff2"; crossorigin
+…</code></pre>
+
+<p>Si cambias de fuente, recórtala a los pesos y caracteres que uses y precárgala igual: es lo que hace esta web, contado en <a href="/docs/performance/lighthouse#what-moved">Lo que movió la nota</a>. Para usar la fuente del sistema, el mismo comentario dice qué borrar.</p>
 
 <h2 id="desktop">5. Escritorio, y lo que no mide</h2>
 
@@ -182,12 +181,12 @@ Largest Contentful Paint    2.9 s</code></pre>
 <pre><code>npx lighthouse@@12.8.2 http://localhost:4173/ --preset=desktop --view</code></pre>
 </ui-code>
 
-<p>100 en los cuatro, con el primer pintado en 0,3 segundos. Lo mismo sale en la pestaña Lighthouse de las herramientas de Chrome, en una ventana de incógnito para que no cuenten las extensiones.</p>
+<p>100 en los cuatro, con el primer pintado en 0,2 segundos. Lo mismo sale en la pestaña Lighthouse de las herramientas de Chrome, en una ventana de incógnito para que no cuenten las extensiones.</p>
 
 <p>Lighthouse carga la página y no toca nada, así que no mide lo que tarda en responder a un clic, el INP. Ese se mide usándola, como cuenta <a href="/docs/performance/lighthouse#inp">El INP, interactuando</a>. Al acabar, para la preview con Ctrl+C.</p>
 
 <h2 id="solution">Solución</h2>
 
-<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/lighthouse" target="_blank" rel="noopener">la solución de Un 100 en Lighthouse, en GitHub</a>. Compara tu <code>src/routes/index.fud</code> y tu <code>src/guide/tokens.css</code> con los suyos.</p>
+<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/lighthouse" target="_blank" rel="noopener">la solución de Un 100 en Lighthouse, en GitHub</a>. Compara tu <code>src/routes/index.fud</code> con el suyo.</p>
 
 @render pager(prev: "/tutorials/caching", prevTitle: "Caché HTTP de páginas y assets", next: "/tutorials/unit-tests", nextTitle: "Probar un componente")

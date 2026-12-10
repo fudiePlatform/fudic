@@ -209,13 +209,13 @@ Next
 
   admin   starting
   web     starting
-  admin   started in 2.8 s
-  web     started in 2.9 s
+  web     started in 3.8 s
+  admin   started in 3.9 s
 
   web     http://localhost:5173/
   admin   http://localhost:5173/admin/
 
-  ready in 2.9 s · Ctrl+C stops it · fudic dev --port &lt;n&gt; serves on another port</code></pre>
+  ready in 3.9 s · Ctrl+C stops it · fudic dev --port &lt;n&gt; serves on another port</code></pre>
 
 <p>Abre <code>http://localhost:5173/</code> y <code>http://localhost:5173/admin/</code>: cada una con su insignia azul. Ahora cambia el color en la librería, de azul a verde:</p>
 
@@ -225,12 +225,12 @@ Next
 
 <p>Guarda. Las dos apps recargan la página, porque las dos usan el componente:</p>
 
-<pre class="output"><code>  web     11:59:26 [vite] (ssr) page reload …/libs/ui/src/components/ui-badge/ui-badge.fud
-  admin   11:59:26 [vite] (ssr) page reload …/libs/ui/src/components/ui-badge/ui-badge.fud</code></pre>
+<pre class="output"><code>  web     12:49:01 [vite] (ssr) page reload …/libs/ui/src/components/ui-badge/ui-badge.fud
+  admin   12:49:01 [vite] (ssr) page reload …/libs/ui/src/components/ui-badge/ui-badge.fud</code></pre>
 
 <p>Las dos insignias son verdes. Para con Ctrl+C. Los demás comandos de la raíz también recorren el workspace entero. <code>npx fudic test</code> pasa los tests de los tres proyectos en una sola ejecución:</p>
 
-<pre class="output"><code>fudic test · 3 projects · passed · 10.8 s</code></pre>
+<pre class="output"><code>fudic test · 3 projects · passed · 13.1 s</code></pre>
 
 <p><code>npx fudic build</code> construye cada app en su <code>dist/</code>, <code>apps/web/dist</code> y <code>apps/admin/dist</code>, y <code>npx fudic preview</code> las sirve juntas en <code>http://localhost:4173/</code>, como <code>fudic dev</code>. Cómo comparte el puerto <code>fudic dev</code> está en <a href="/docs/cli/dev"><code>fudic dev</code></a>, y las opciones de cada comando, en <a href="/docs/cli/generate/app"><code>fudic generate app</code></a>, <a href="/docs/cli/generate/lib"><code>fudic generate lib</code></a> y <a href="/docs/cli/add"><code>fudic add</code></a>.</p>
 
