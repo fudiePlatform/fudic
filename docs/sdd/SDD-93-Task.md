@@ -142,3 +142,64 @@ decidido por él y anotado en §3.4, §4.4 y §8.2:
 4. Tareas 24 y 25 (service worker de `examples/workspace` y las marcas), 27 (Chrome, Edge y
    Firefox, lo prueba Pedro), 28 (tutoriales con un agente, según `docs/web/tutorial/rehacer.md`;
    no hay sesión de tutoriales y lo hace esta) y 30 (cierre).
+
+## Relevo (2026-12-10, sesión de tests)
+
+**Commits de tests** (solo tests, `git add` por rutas): `79a73b50` (fase 1), `3407a1e3` (fase 2),
+`e5cecbe6` (fase 1 ajustada a «capturador sin `low`, lo de al cargar en `low` solo en el head»),
+`bde0acb0` (fase 3, unitarios). Todos se escribieron y pasaron sobre `f72798cf` o antes. **Ninguno
+se ha vuelto a ejecutar sobre los cambios de la tarde** (`c0a9f7bd`, `9d1a3f4d`, `3d2a8d00`), así
+que hay que contar con que varios están desfasados (punto 2 del relevo de implementación).
+
+**Con este relevo entra** `packages/vite/test/build-library-published.test.ts`, que antes no tenía
+commit. Son builds reales de un workspace (`@acme/ui` con `ui-theme`, `ui-badge` y
+`./pipes/*`, y el framework instalado, no con alias). Cubre los criterios 1, 2, 4, 5 y 6, §3.1,
+§3.2 y §4.2 (app con `sw.json`: el render de la ruta pide `r/ui-theme.js` por URL y el shell no
+precachea la librería). Sobre `f72798cf` estaba en verde todo menos «two versions of the framework
+(criterion 3)», que reproduce el bug del punto 1 del relevo de implementación. Ojo con ese caso:
+la app `two` lleva su copia de `@fudic/core` 0.0.2 (con `dist` y `runtime`) en su `node_modules`,
+y la librería resuelve la 0.0.1 de la raíz. En `coreOf` queda el mensaje de diagnóstico (lista de
+ficheros con las URLs `/_fudic/` de cada uno), que se puede simplificar cuando pase. Se hace commit
+sin haberlo ejecutado sobre `3d2a8d00`.
+
+**Qué cubre cada fichero.**
+- Fase 1: `vite/test/load-raised.test.ts` (nuevo, `loadRaisedTags`), `coordinator.test.ts`
+  (criterios 10 y 11, sin tabla y sin canal), `build-runtime-linked.test.ts` (build real con las
+  rutas `clock` y `mixed`: criterios 9, 10, 11, 12, 13 y 14), `manifest.test.ts`
+  (`hydrateRuntime`), `plugin.test.ts`, `i18n-build.test.ts`; `core/test/hydrate/preload.test.ts`
+  (canal con `runtime`, sigue en `low`); `transport/test/manifest.test.ts`; los golden y
+  `csp-needs.test.ts` de compiler.
+- Fase 2: `core/test/hydrate/install-idle.test.ts` (nuevo, criterios 15 a 18, idle por defecto y
+  `setTimeout` de respaldo) e `install.test.ts` (con `idle` inmediato). Con eso, `install.ts`
+  quedó al 100 % en las cuatro métricas.
+- Fase 3: `vite/test/library.test.ts` (nuevo), `transport/test/urls.test.ts`, `linker.test.ts`
+  y `manifest.test.ts` (prefijos, `depUrl` por URL, `require` relativo a la raíz). `urls.ts`,
+  `linker.ts` y `manifest.ts` de transport, al 100 % en lo tocado. `library.ts` no llegó a medirse
+  entero, porque el criterio 3 falla.
+
+**E2e de `examples/basic`.** Dos pasadas completas (`test:e2e`): 358 en verde y 3 en rojo en nosw,
+las mismas las dos veces (la primera, con el árbol a medias; la segunda, sobre `f72798cf`). Son las
+tres del punto 3 del relevo de implementación. Lo que vi:
+- (a) `hydration.spec` «downloaded twice»: el `Link` precargaba `fudic-main-*.js` sin
+  `integrity` y el `<script>` lo pedía con ella. Según la implementación, ya está arreglado en
+  `3d2a8d00`; falta comprobarlo.
+- (b) `di.spec`: el test mira las peticiones en cuanto aparece el carrito pintado por el servidor,
+  y con el arranque en idle `di-owner.ioc` llega después. Se ajusta el test con `expect.poll`.
+- (c) `create.spec`: en `/vivo` (coordinador inline, `fud-eager` con `app-input` y `app-field`)
+  la política `fudic` ya existe tras `networkidle`. Sin diagnosticar: puede ser que lo que se
+  levanta al cargar clone antes de la interacción, que es lo que debe hacer, y entonces el test se
+  queda corto, o que haya una regresión.
+- Para separar regresiones de fallos que ya estaban, dejé `main` construido en un worktree aparte:
+  `C:\Users\Home\AppData\Local\Temp\claude\s\827417207322\scratchpad\main-wt` (`git worktree list`
+  lo muestra). Falta correr ahí esos tres tests (`pnpm --filter @fudic/example-basic test:e2e`, o
+  `vite build`, `vite build --config nosw/vite.config.ts` y `playwright test --project=nosw`). Al
+  acabar, se borra con `git worktree remove`.
+
+**Lo que me queda, en este orden, cuando Pedro lo diga.**
+1. Poner al día los tests desfasados por la tarde (punto 2 del relevo de implementación) y pasar
+   los de core, transport, vite y compiler. `start.ts` al 100 %.
+2. Volver a pasar `build-library-published.test.ts`. El criterio 3 sigue rojo hasta que se arregle
+   el bug.
+3. Los tres e2e: primero contra `main`, luego (b) con `poll` y diagnosticar (c).
+4. Tarea 22 (fase 3, vite y transport al 100 % en lo nuevo) y los tests de las tareas 24 y 25
+   (`examples/workspace` con service worker y CDP; las marcas con reloj inyectado).
