@@ -133,6 +133,20 @@ describe('compileManifest', () => {
     expect(compileManifest(file).hydrateDeps('app-toggle')).toEqual(runtime);
   });
 
+  it('SDD-93 §4.2: the worker resolves a library’s chunks through the table the file carries', () => {
+    const UI = '/_fudic/0.0.0-3f2a91c0/ui/';
+    const file: ManifestFile = {
+      ...FILE,
+      libs: { ui: UI },
+      hydrate: { 'ui-theme': [`${UI}c/shared-x.js`] },
+    };
+    const table = compileManifest(file);
+    expect(table.urls.depUrl('ui-theme')).toBe(`${UI}r/ui-theme.js`);
+    expect(table.urls.hydrateUrl('ui-theme')).toBe(`${UI}h/ui-theme.js`);
+    // A library's graph is already in URLs, origin-absolute, and is kept as it is.
+    expect(table.hydrateDeps('ui-theme')).toEqual([`${UI}c/shared-x.js`]);
+  });
+
   it('a build where nothing shares code publishes no map at all', () => {
     expect(compileManifest(FILE).hydrateDeps('app-counter')).toEqual([]);
   });

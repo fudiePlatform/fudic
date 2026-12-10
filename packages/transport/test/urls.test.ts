@@ -105,3 +105,39 @@ describe('hydrateNameOf (BUG-53 §4.3)', () => {
     expect(hydrateNameOf(urls, `/admin/assets/h/-${BUILD}.js`, at)).toBeUndefined();
   });
 });
+
+/** SDD-93 §3.2: a tag a library published is found in the library's folder, by its prefix. */
+describe('the libraries of an app', () => {
+  const UI = '/_fudic/0.0.0-3f2a91c0/ui/';
+  const urls = createUrlResolver('/admin/', BUILD, { ui: UI });
+  const at = 'https://app.test/admin/usuarios';
+
+  it('a library tag hydrates and renders from its folder, and the app’s own tags do not', () => {
+    expect(urls.libs).toEqual({ ui: UI });
+    expect(urls.hydrateUrl('ui-theme')).toBe(`${UI}h/ui-theme.js`);
+    expect(urls.depUrl('ui-theme')).toBe(`${UI}r/ui-theme.js`);
+    // A locale's directory is passed by to find the prefix, and kept in the file's path.
+    expect(urls.hydrateUrl('en/ui-theme')).toBe(`${UI}h/en/ui-theme.js`);
+    expect(urls.depUrl('en/ui-theme')).toBe(`${UI}r/en/ui-theme.js`);
+    // The app's tags, a prefix no library has, and a name with no prefix: the app's own.
+    expect(urls.hydrateUrl('app-cart')).toBe(`/admin/${CLIENT_DIR}/app-cart-${BUILD}.js`);
+    expect(urls.depUrl('home')).toBe(`/admin/${LINK_DIR}/home-${BUILD}.js`);
+  });
+
+  it('a dependency named by its URL is already whole', () => {
+    expect(urls.depUrl(`${UI}r/c/shared-x.js`)).toBe(`${UI}r/c/shared-x.js`);
+  });
+
+  it('reads the name back out of a library chunk URL, and of the app’s own', () => {
+    expect(hydrateNameOf(urls, `${UI}h/ui-theme.js`, at)).toBe('ui-theme');
+    expect(hydrateNameOf(urls, `https://app.test${UI}h/en/ui-theme.js`, at)).toBe('en/ui-theme');
+    expect(hydrateNameOf(urls, `/admin/assets/h/app-cart-${BUILD}.js`, at)).toBe('app-cart');
+    // A render chunk, a shared chunk elsewhere, another version: not a hydration chunk.
+    expect(hydrateNameOf(urls, `${UI}r/ui-theme.js`, at)).toBeUndefined();
+    expect(hydrateNameOf(urls, '/_fudic/0.0.0-00000000/ui/h/ui-theme.js', at)).toBeUndefined();
+  });
+
+  it('with no libraries the table is empty', () => {
+    expect(createUrlResolver('/', BUILD).libs).toEqual({});
+  });
+});
