@@ -508,6 +508,38 @@ export const CHECKS = {
       ],
     },
   ],
+  'form-events': [
+    {
+      path: '/',
+      contains: [
+        '<h1>Newsletter</h1><form novalidate="">',
+        '<input id="email" type="email" aria-describedby="fud-e-subscribeForm-email">',
+        '</form><p role="status"></p>',
+      ],
+    },
+  ],
+  'form-control': [
+    {
+      path: '/',
+      contains: [
+        '<label for="alias">Alias</label> <myapp-input data-fud-id="0" data-fud-adopt="base input myapp-input" id="alias" aria-describedby="fud-e-profileForm-alias">',
+        '<template shadowrootmode="open" shadowrootdelegatesfocus shadowrootreferencetarget="field" shadowrootadoptedstylesheets="base input myapp-input">',
+        '<input id="field" type="text">',
+        '<script type="application/json" id="fud-eager">["myapp-input","index"]</script>',
+      ],
+      absent: ['formassociated'],
+    },
+  ],
+  'custom-rules': [
+    {
+      path: '/',
+      contains: [
+        '<h1>Sign up</h1><form novalidate="">',
+        '<input id="alias" type="text" aria-describedby="fud-e-signupForm-alias"> <!----> <small id="fud-e-signupForm-alias"></small>',
+      ],
+      absent: ['Checking…'],
+    },
+  ],
   'security-headers': [
     {
       path: '/',

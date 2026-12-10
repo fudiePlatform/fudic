@@ -52,13 +52,12 @@
 <h2 id="create">1. Crea la app y el formulario</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
-npx fudic g form signup --skip-test
-pnpm add @@fudic/http@@0.0.1</code></pre>
+npx fudic g form signup --skip-test</code></pre>
 </ui-code>
 
-<p>Los formularios necesitan <code>@@fudic/http</code>, y la CLI no lo añade. Pon el formulario en la página, con un solo campo:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea el formulario sin su test y añade los dos paquetes que necesita, el de formularios y <code>@@fudic/http</code>. Pon el formulario en la página, con un solo campo:</p>
 
 <ui-code .path="src/routes/index.fud">
 <pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
@@ -101,19 +100,26 @@ form signupForm
 
 <h2 id="rule">3. Una regla que responde el servidor</h2>
 
-<p>Saber si un alias ya está cogido necesita la lista de alias, que no sale del servidor. Para <code>fudic dev</code> con Ctrl+C: una regla nueva no se ve hasta arrancarlo otra vez. Declárala en el mismo fichero que el patrón:</p>
+<p>Saber si un alias ya está cogido necesita la lista de alias, que no sale del servidor. Con <code>fudic dev</code> en marcha, crea la regla desde otra terminal:</p>
 
-<ui-code .path="src/rules/aliases.fudapi">
-<pre><code># Lowercase letters, digits and hyphens, nothing else.
-pattern alias  [a-z0-9-]+
+<ui-code>
+<pre><code>npx fudic g rule alias-taken --runs remote</code></pre>
+</ui-code>
 
-# The alias belongs to somebody else. The list stays on the server: the browser asks while the
-# user types, and the server checks again on submit.
+<pre class="output"><code>Created rule alias-taken in my-app
+  src/rules/alias-taken.fudapi       the declaration: on a field of text, runs remote
+  src/server/rules/alias-taken.ts    its check, on the server
+
+Use it on a field of a form, with the text of its error:
+  alias-taken  "…"</code></pre>
+
+<p>La CLI escribe la declaración de la regla:</p>
+
+<pre class="output"><code># What alias-taken checks. A field of a form uses it with the text of its error: alias-taken  "…".
 rule alias-taken
   on field str
   runs remote
   fails alias-taken</code></pre>
-</ui-code>
 
 <ul>
   <li><strong><code>on field str</code></strong>: valida un campo de texto.</li>
@@ -121,10 +127,10 @@ rule alias-taken
   <li><strong><code>fails alias-taken</code></strong>: el código con el que falla, el que busca su texto.</li>
 </ul>
 
-<p>Impleméntala en el servidor con <code>check</code>, que recibe el valor y devuelve si es válido. La espera de un segundo hace de base de datos lenta, para que en el paso siguiente se vea la pregunta:</p>
+<p>Y su implementación en el servidor, con <code>check</code>, que recibe el valor y devuelve si es válido. La que escribe la CLI acepta cualquier valor que no esté vacío. Sustitúyela por la de verdad. La espera de un segundo hace de base de datos lenta, para que en el paso siguiente se vea la pregunta:</p>
 
-<ui-code .path="src/server/rules.ts">
-<pre><code>import &#123; aliasTaken &#125; from 'fudic:rules/aliases';
+<ui-code .path="src/server/rules/alias-taken.ts">
+<pre><code>import &#123; aliasTaken &#125; from 'fudic:rules/alias-taken';
 
 const taken = ['admin', 'ada', 'grace'];
 
@@ -143,7 +149,7 @@ aliasTaken.check(async (value) =&gt; &#123;
     alias-taken    "That alias is already taken."</code></pre>
 </ui-code>
 
-<p>Arranca <code>npx fudic dev</code>, escribe <code>ada</code> y sal del campo. Un segundo después aparece «That alias is already taken.». Cambia a <code>ada-99</code> y, tras otro segundo, el error se va. Si pulsas Sign up con <code>ada</code>, no se envía: el error está en el campo.</p>
+<p>Guarda, escribe <code>ada</code> y sal del campo. Un segundo después aparece «That alias is already taken.». Cambia a <code>ada-99</code> y, tras otro segundo, el error se va. Si pulsas Sign up con <code>ada</code>, no se envía: el error está en el campo.</p>
 
 <p>Como las reglas van en orden, con <code>Ada</code> falla antes el patrón y el servidor no llega a oír la pregunta.</p>
 
@@ -171,6 +177,6 @@ aliasTaken.check(async (value) =&gt; &#123;
 
 <h2 id="solution">Solución</h2>
 
-<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/custom-rules" target="_blank" rel="noopener">la solución de Reglas y patrones propios, en GitHub</a>. Compara tu <code>aliases.fudapi</code> y tu <code>src/server/rules.ts</code> con los suyos.</p>
+<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/custom-rules" target="_blank" rel="noopener">la solución de Reglas y patrones propios, en GitHub</a>. Compara tu <code>aliases.fudapi</code> y tu <code>src/server/rules/alias-taken.ts</code> con los suyos.</p>
 
 @render pager(prev: "/tutorials/form-control", prevTitle: "Un control form-associated", next: "/tutorials/server-functions", nextTitle: "Funciones de servidor")

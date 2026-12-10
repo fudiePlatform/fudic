@@ -52,13 +52,18 @@
 <h2 id="create">1. Crea la app y el formulario</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
-npx fudic g form profile --skip-test
-pnpm add @@fudic/http@@0.0.1</code></pre>
+npx fudic g form profile --skip-test</code></pre>
 </ui-code>
 
-<p>Los formularios necesitan <code>@@fudic/http</code>, y la CLI no lo añade. Declara un solo campo, el alias:</p>
+<pre class="output"><code>Created form profileForm in src/forms/
+  profile.fudapi    its fields, their rules and their texts: import it from fudic:forms/profile
+
+  Added @@fudic/forms 0.0.1 to my-app (it was not there)
+  Added @@fudic/http 0.0.1 to my-app (it was not there)</code></pre>
+
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea el formulario sin su test y añade los dos paquetes que necesita, el de formularios y <code>@@fudic/http</code>. Declara un solo campo, el alias:</p>
 
 <ui-code .path="src/forms/profile.fudapi">
 <pre><code># Every field says its type, its rules and their texts; both ends take it from here.

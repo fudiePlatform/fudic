@@ -52,13 +52,13 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud
 npx fudic add forms</code></pre>
 </ui-code>
 
-<p><code>fudic g api</code> crea el contrato de la página (<code>index.fudapi</code>) y su código de servidor (<code>src/server/routes/index.ts</code>), y <code>fudic add forms</code> añade los formularios e instala todo.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>fudic g api</code> crea el contrato de la página (<code>index.fudapi</code>) y su código de servidor (<code>src/server/routes/index.ts</code>), y <code>fudic add forms</code> añade los formularios. Cada uno instala lo que añade.</p>
 
 <h2 id="answer">2. Una función que responde</h2>
 
@@ -144,7 +144,13 @@ subscribe.handle((ctx) =&gt; &#123;
 
 <h2 id="error">4. Lo que falló: <code>fudic:error</code></h2>
 
-<p>Escribe <code>ada@@example.org</code> y pulsa Subscribe. En la página no pasa nada: el aviso sigue igual y el email sigue en el campo. Solo la pestaña Red de las herramientas del navegador enseña que la función ha respondido <code>500</code>. Cuando la llamada falla, el <code>&lt;form&gt;</code> lanza <code>fudic:error</code>, y nadie lo escucha. Añade su manejador:</p>
+<p>Escribe <code>ada@@example.org</code> y pulsa Subscribe. En la página no pasa nada: el aviso sigue igual y el email sigue en el campo. La pestaña Red de las herramientas del navegador enseña que la función ha respondido <code>500</code>, y la terminal de <code>fudic dev</code>, la excepción del handler con su pila:</p>
+
+<pre class="output"><code>my-app   8:41:29 [vite] Error: the mail server is down
+my-app       at eval (…/src/server/routes/index.ts:7:45)
+…</code></pre>
+
+<p>Pero quien usa la página no se entera. Cuando la llamada falla, el <code>&lt;form&gt;</code> lanza <code>fudic:error</code>, y nadie lo escucha. Añade su manejador:</p>
 
 <ui-code .path="src/routes/index.fud">
 <pre><code>@@code &#123;

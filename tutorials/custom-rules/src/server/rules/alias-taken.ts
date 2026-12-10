@@ -1,4 +1,4 @@
-import { aliasTaken } from 'fudic:rules/aliases';
+import { aliasTaken } from 'fudic:rules/alias-taken';
 
 const taken = ['admin', 'ada', 'grace'];
 

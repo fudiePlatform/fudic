@@ -2020,6 +2020,12 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   como hace el navegador, o que una regla remota que no se puede ejecutar lo diga en vez de pasar.
 - **Decidido el 2026-12-01.** En un test, `$validate({ server: true })` pregunta al servidor en memoria, como hace el navegador.
 - **Resuelto el 2026-12-01.** El entorno de `@fudic/testing` instala al arrancar el ejecutor de cadenas que el servidor instala antes de validar, y `$validate({ server: true })` ejecuta la regla remota en memoria, con su texto.
+- **Vuelto a comprobar (tutorial `custom-rules`), el 2026-12-10.** El tercer punto sigue igual. En
+  una página con `visit`, con la regla `alias-taken` (`runs remote`, un `check` que tarda 1 s),
+  escribir `ada` en Alias, salir del campo y esperar 1,9 s deja `errorOf('Alias')` en `null`, y
+  `page.submit()` tampoco la ejecuta. El servidor sí responde: la misma regla con `use json`,
+  pedida con `curl` a `fudic dev`, da `{"ok":false,"fails":"alias-taken"}` al segundo. El tutorial
+  no escribe tests, así que no le afecta.
 
 ## 105. El primer `fudic spec` de un proyecto nuevo acaba en error
 
@@ -2812,7 +2818,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 
 - **Qué pasó.** Rehaciendo el tutorial `form-events` (2026-12-10), con un formulario
   `form:=@subscribe @fudic:result=@done` sin `@fudic:error`, y un handler que lanza: la función
-  responde `500` y la página se queda igual, sin aviso, sin navegar y sin nada en la consola. Es lo
+  responde `500` y la página se queda igual, sin aviso y sin navegar (comprobado con `visit` de
+  `@fudic/testing`, sin navegador; el código hace lo mismo). Es lo
   que ya apuntaba el 76 («Lo mismo con `fudic:error`»), que se cerró solo con la redirección.
   «Resultado y error» (`/docs/forms/events#error`) sigue diciendo «Si nadie escucha `fudic:error`,
   el error lleva a la página de error».
