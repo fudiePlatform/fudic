@@ -75,6 +75,8 @@ export function startLiveCheck(server: ViteDevServer, root: string, checker: Che
   let timer: ReturnType<typeof setTimeout> | undefined;
   let release: ((value: CheckReport) => void) | undefined;
   let hadErrors = false;
+  /** The last check printed something: an error or a warning. */
+  let hadWarnings = false;
   /** Bumped by every check: one that a newer check overtook publishes nothing. */
   let generation = 0;
   let first = true;
@@ -99,14 +101,17 @@ export function startLiveCheck(server: ViteDevServer, root: string, checker: Che
     const failed = firstError(report);
     if (failed !== undefined) {
       server.ws.send({ type: 'error', err: failed });
-    } else if (hadErrors) {
+    } else if (hadErrors || (hadWarnings && summary.blocks.length === 0)) {
+      // Warnings gone too: the terminal would otherwise end on one that no longer exists.
       logger.info('fudic: the typecheck is clean again');
-      server.ws.send({ type: 'full-reload' });
+      // Only errors held the page back, behind the overlay.
+      if (hadErrors) server.ws.send({ type: 'full-reload' });
     } else if (first) {
       logger.info(`fudic: the typecheck is clean (${seconds(Date.now() - started)})`);
     }
     first = false;
     hadErrors = failed !== undefined;
+    hadWarnings = summary.blocks.length > 0;
 
     const done = release;
     release = undefined;

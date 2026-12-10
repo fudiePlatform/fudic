@@ -1153,7 +1153,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         linked = newLinked();
         readSheets();
         invalidateFud();
-        sayInDev(server.config.logger, [...styleErrors, ...styleWarnings]);
+        // A `fudic.json` that does not read says so, as the build does (finding 150).
+        sayInDev(server.config.logger, [...project.errors, ...styleErrors, ...styleWarnings]);
         server.environments.client.hot.send({ type: 'full-reload', path: '*' });
       };
       // Read once the files are quiet (finding 141): a file written in two goes — emptied, then

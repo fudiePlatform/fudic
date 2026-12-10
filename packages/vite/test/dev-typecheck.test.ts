@@ -140,6 +140,21 @@ describe('startLiveCheck — at start', () => {
     live.dispose();
   });
 
+  it('warnings that go away say «clean again» too, with no reload: they never held the page (finding 151)', async () => {
+    const { server, watcher, told } = fakeServer();
+    const live = startLiveCheck(server, root, scripted(report([problem(badge, 'warning')]), CLEAN, CLEAN));
+    await settle();
+    watcher.emit('all', 'change', badge);
+    await settle();
+    expect(told.infos).toEqual(['fudic: the typecheck is clean (0 ms)', 'fudic: the typecheck is clean again']);
+    expect(told.sent).toEqual([]);
+    // Once said, a later clean check says nothing.
+    watcher.emit('all', 'change', badge);
+    await settle();
+    expect(told.infos).toEqual(['fudic: the typecheck is clean (0 ms)', 'fudic: the typecheck is clean again']);
+    live.dispose();
+  });
+
   it('prints every problem, the summary, and pushes the first error to the overlay', async () => {
     const { server, told } = fakeServer();
     const live = startLiveCheck(server, root, scripted(report([problem(page), problem(badge, 'warning')])));

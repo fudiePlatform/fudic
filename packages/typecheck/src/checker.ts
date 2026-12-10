@@ -29,7 +29,7 @@ import { FUD0870, FUD0871, type SourceDiagnostic as Diagnostic } from '@fudic/di
 import { nodeFileSystem, type CheckFs } from './files.js';
 import { describeFud, FudIndex } from './fud-index.js';
 import { fudicDiagnostics } from './fudic-diagnostics.js';
-import { baselineContextOf } from '@fudic/config';
+import { baselineContextOf, type BaselineJudged } from '@fudic/config';
 import { fudBaselineDiagnostics, moduleBaselineDiagnostics } from './baseline.js';
 import { fudTrustedTypesDiagnostics, moduleTrustedTypesDiagnostics, requiresTrustedTypes } from './trusted-types.js';
 import {
@@ -283,6 +283,15 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     const elsewhere = new Map<string, string[]>();
     // Read again on every check: a `fudic.json` edited in `dev` reports differently at once.
     const policies = projectPolicies((path) => fs.readFile(path));
+    /**
+     * What the project of `file` asks of the browser: `widely` when its `fudic.json` says nothing or
+     * there is none (SDD-83 §3.4); nothing when it does not read, which its `FUD0725` says. Judged
+     * against a level the author did not write, every warning would be false (finding 150).
+     */
+    const baselineOf = (file: string): BaselineJudged | undefined => {
+      const project = policies.projectOf(file);
+      return project !== null && project.config === null ? undefined : baselineContextOf(project?.config ?? null);
+    };
     // Whether a file's pages require trusted types (SDD-84 §4.6), once per project.
     const trusted = new Map<string, boolean>();
     const requiresTrusted = (file: string): boolean => {
@@ -315,8 +324,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       // script of its client virtual is always there.
       const sourceFile = program.getSourceFile(entry.path)!;
       const map = state.language.maps.get(root.client, script);
-      // What the project asks of the browser: `widely` when its `fudic.json` says nothing (SDD-83 §3.4).
-      const baseline = baselineContextOf(policies.projectOf(entry.path)?.config ?? null);
+      const baseline = baselineOf(entry.path);
       // Everything fudic says of the file, under its project's policy and its own comments.
       const said = governFile(
         entry.path,
@@ -324,7 +332,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
         [
           ...fudicDiagnostics(root.document, state.index, baseline),
           ...portableTypeDiagnostics(program, root.document),
-          ...fudBaselineDiagnostics(program, root.document, baseline),
+          ...(baseline === undefined ? [] : fudBaselineDiagnostics(program, root.document, baseline)),
           ...(requiresTrusted(entry.path) ? fudTrustedTypesDiagnostics(program, root.document) : []),
           ...adopted(entry, root.document),
         ],
@@ -398,9 +406,9 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       fuds: projectedAll(state, state.index.all().filter((entry) => !entry.external).map((entry) => entry.path)),
     };
     for (const file of packageModules(site, own)) {
-      const baseline = baselineContextOf(policies.projectOf(file)?.config ?? null);
+      const baseline = baselineOf(file);
       const found = [
-        ...moduleBaselineDiagnostics(program, file, baseline),
+        ...(baseline === undefined ? [] : moduleBaselineDiagnostics(program, file, baseline)),
         ...(requiresTrusted(file) ? moduleTrustedTypesDiagnostics(program, file) : []),
       ];
       const source = program.getSourceFile(file)!.text;

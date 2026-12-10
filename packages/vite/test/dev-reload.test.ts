@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { createServer, type ViteDevServer } from 'vite';
+import { createLogger, createServer, type ViteDevServer } from 'vite';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -50,6 +50,8 @@ const CONFIG = { id: 'test', locales: ['en', 'es'] };
 let server: ViteDevServer;
 let origin: string;
 let root: string;
+/** What dev wrote to the terminal as an error. */
+const errors: string[] = [];
 
 const write = (file: string, text: string): void => writeFileSync(join(root, file), text);
 const page = async (path = '/'): Promise<string> =>
@@ -68,7 +70,7 @@ beforeAll(async () => {
   write('fudic.json', JSON.stringify(CONFIG));
   server = await createServer({
     root,
-    logLevel: 'silent',
+    customLogger: { ...createLogger('silent'), error: (message: string) => void errors.push(message) },
     resolve: { alias: { ...runtimeAlias } },
     plugins: [fudic({ liveCheck: false })],
     server: { port: 0 },
@@ -120,5 +122,14 @@ describe('vite dev — files read outside the module graph (findings 71 and 89)'
     mkdirSync(join(root, 'src', 'locales', 'es', 'routes'), { recursive: true });
     write('src/locales/es/routes/index.json', JSON.stringify(CATALOG));
     await expect.poll(() => page('/es/'), NEXT).toContain('Te damos la bienvenida a la tienda');
+  }, 30_000);
+});
+
+describe('vite dev — a fudic.json that does not read (finding 150)', () => {
+  it('says its FUD0725 when it changes, as the build does', async () => {
+    write('fudic.json', JSON.stringify({ ...CONFIG, baseline: { target: '2023', allow: ['starting-style'] } }));
+    await expect.poll(() => errors.join('\n'), NEXT).toContain('FUD0725');
+    expect(errors.join('\n')).toContain('write the year without quotes, 2023');
+    write('fudic.json', JSON.stringify(CONFIG));
   }, 30_000);
 });
