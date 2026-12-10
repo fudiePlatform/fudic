@@ -4,7 +4,7 @@ import { fudic, type FudicOptions } from '@fudic/vite';
 import { API_SCHEME, idWithoutLocale, nodeConfigIo, readProject, resolveForLocale } from '@fudic/vite/harness';
 import type { Plugin } from 'vite';
 import type {} from 'vitest/config';
-import { BASE_URL, FILE_EXPORT, OPTIONS_KEY, ROOT_KEY } from './constants.js';
+import { BASE_URL, FILE_EXPORT, OPTIONS_KEY, ROOT_KEY, TEST_TIMEOUT } from './constants.js';
 
 /**
  * A module next to this one, by path: vitest loads a custom environment and a setup file
@@ -107,6 +107,9 @@ export function fudicTest(options: FudicOptions = {}): Plugin[] {
           // crashed Node with an access violation. A project that chose its own keeps it.
           pool: user.test?.pool ?? 'forks',
           isolate: user.test?.isolate ?? false,
+          // The first `mount` or `visit` of a file compiles its pieces cold inside the test: on a
+          // CI or a busy machine that alone passes Vitest's 5 s. A project that chose its own keeps it.
+          testTimeout: user.test?.testTimeout ?? TEST_TIMEOUT,
           environment: ENVIRONMENT,
           environmentOptions: {
             happyDOM: {

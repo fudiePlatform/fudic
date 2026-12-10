@@ -53,6 +53,11 @@ describe('fudicTest', () => {
     expect(own.test).toMatchObject({ pool: 'threads', isolate: true });
   });
 
+  test('gives a test 30 s, for the cold compile of its first mount or visit, unless the project chose otherwise', () => {
+    expect(configOf({}).test?.testTimeout).toBe(30_000);
+    expect(configOf({ test: { testTimeout: 8000 } } as UserConfig).test?.testTimeout).toBe(8000);
+  });
+
   test('provides the project root, the configured one or the working directory', () => {
     expect(configOf({}).test?.provide).toMatchObject({ [ROOT_KEY]: resolve(process.cwd()) });
     expect(configOf({ root: 'app' }).test?.provide).toMatchObject({ [ROOT_KEY]: resolve('app') });

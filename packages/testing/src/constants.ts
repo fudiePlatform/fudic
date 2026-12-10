@@ -36,3 +36,6 @@ export const RENEW_WINDOW = Symbol.for('fudic.testing.renewWindow');
  * cold compile through the plugin, which a loaded machine stretches far past Vitest's 10 s.
  */
 export const SERVER_LOAD_TIMEOUT = 60_000;
+
+/** How long one test may take: its first `mount` or `visit` compiles the pieces it shows, cold. */
+export const TEST_TIMEOUT = 30_000;
