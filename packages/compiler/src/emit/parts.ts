@@ -666,14 +666,17 @@ export function writeRuntimeTags(
   w.dedent();
   w.line('}');
   if (hydrates && form === 'file') {
-    // One `<link>` per file THIS page needs at load — what the coordinator imports and what it
-    // raises before any gesture — so the browser opens every connection while it is still
-    // reading the head instead of discovering them inside the coordinator. With no priority of
-    // their own: the coordinator asks for them at once and the browser raises them anyway, and
-    // a module does not hold up the first paint. `low` belongs to the viewport's warm alone,
-    // which is background network and inserts its links by script.
+    // One `<link>` per file the coordinator imports — what starts the capturer — so the browser
+    // opens every connection while it is still reading the head instead of discovering them
+    // inside the coordinator. With no priority of their own: a gesture can come at any moment,
+    // and these are what catches it.
     w.line(
       "head += io.runtime.pieces.map(function (u) { return '<link rel=\"modulepreload\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
+    );
+    // And what the page raises at load, chunk and graph, at low priority: it is needed once the
+    // browser is idle, and must not share the first round trips with what the first paint waits for.
+    w.line(
+      "if (io.runtime.later !== undefined) head += io.runtime.later.map(function (u) { return '<link rel=\"modulepreload\" fetchpriority=\"low\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
     );
     w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';`);
   }

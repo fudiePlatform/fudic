@@ -737,7 +737,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     // and the first visit to a static route must not leave the app with none — unless the
     // project has no worker at all, and then there is nothing to register (§4.11).
     if (coordinator === null) return runtimeUrls(base, '', [], '', swConfig !== null);
-    return runtimeUrls(
+    // What it raises at load, chunk and graph, filled by the bundle once that graph exists: in
+    // the head at low priority, and not in the `103`, which has no priority to say it with.
+    const later = swConfig === null && loadByPattern.has(pattern) ? { later: [eagerToken(pattern)] } : {};
+    const entries = runtimeUrls(
       base,
       coordinator.name,
       // **No preloads when this application has a Service Worker**, and it is measured rather
@@ -753,17 +756,12 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // ONE uncontrolled load — a round trip against a duplicated download of every piece,
       // every load, forever.
       //
-      // Without one, the head also preloads what the page hydrates at LOAD, chunk and graph
-      // (BUG-53 §4.3), through a token the bundle fills once that graph exists.
-      swConfig === null
-        ? [
-            ...loadedPieces(coordinator.source, runtime),
-            ...(loadByPattern.has(pattern) ? [eagerToken(pattern)] : []),
-          ]
-        : [],
+      // Without one, what starts the capturer: the coordinator's own closure.
+      swConfig === null ? loadedPieces(coordinator.source, runtime) : [],
       coordinator.source,
       swConfig !== null,
     );
+    return { ...entries, ...later };
   };
 
   /**
@@ -2649,8 +2647,6 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           return [eagerToken(pattern), [...new Set(files)].filter((url) => !head.has(url))] as const;
         }),
       );
-      /** Route pattern → what its head preloads past the coordinator's own closure. */
-      const loadFilesOf = (pattern: string): readonly string[] => eagerFiles.get(eagerToken(pattern)) ?? [];
       // Never empty: the tag's own chunk is in it, and the head never names that one.
       const fillEager = (code: string): string =>
         code.replace(EAGER_TOKEN_RE, (_match, _quote: string, token: string) =>
@@ -2827,13 +2823,12 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           return item.type === 'chunk' && id !== undefined && item.facadeModuleId === id;
         });
         const graph = key === undefined ? [] : reachableChunks(hintItems, (i) => i.fileName === key);
-        // Then what the page raises at load, the same list its head preloads after the
-        // coordinator's closure, in the same order.
+        // Only what starts the capturer: what the page raises at load goes in its head at low
+        // priority, and a `Link` has no priority to say it with.
         const modules = [
           boot,
           ...graph.map((k) => `${base}${bundle[k]!.fileName}`),
           ...loadedPieces(graph.map((k) => codeOf.get(k)).join('\n'), runtime),
-          ...loadFilesOf(rb.route.pattern),
         ];
         return routeHints(pageHints.get(pageHintKey(rb.absPath, rb.locale)) ?? [], modules);
       };

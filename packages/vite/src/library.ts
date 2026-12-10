@@ -278,6 +278,8 @@ async function clientPass(
     enforce: 'pre',
     ...runtimeAndLibraries(ctx, earlier),
     async transform(_code, id) {
+      // A generated module (a runtime shim) carries its importer in its id, and is no `.fud`.
+      if (id.startsWith('\0')) return null;
       const { path, query } = splitClientId(id);
       if (!path.endsWith('.fud')) return null;
       const target = localeTarget(ctx.locale, ctx.io, id);
@@ -319,6 +321,7 @@ async function renderPass(
     },
     load: (id) => loadWithSourceMap(id),
     async transform(_code, id) {
+      if (id.startsWith('\0')) return null;
       const target = localeTarget(ctx.locale, ctx.io, id);
       if (!target.path.endsWith('.fud')) return null;
       const compiled = await compileFud(target.path, target.io, undefined, ctx.styles ?? NO_STYLES, ctx.assets, target.i18n);

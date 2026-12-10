@@ -18,10 +18,10 @@
   grafo de la ruta, devuelve el dueño más externo de cada tag de `fud-eager`, su cierre por
   `fud-tree` y `fud-bus`, y la ruta si está. Con sus tests, incluido el hijo de un componente que se
   levanta al cargar (criterio 12).
-- [x] **2. Una lista para el `103` y el `<head>`** (`plugin.ts`): el cierre de `main` y los ficheros
-  de la tarea 1 (chunk, grafo y piezas), en un orden y sin repetir. El token de lo que se hidrata al
-  cargar se rellena con ella, y `routeHints` recibe la misma (criterios 9, 13).
-- [x] **3. Sin `fetchpriority="low"` en el `<head>`** (`@fudic/compiler` `parts.ts`,
+- [x] **2. Una cuenta para el `103` y el `<head>`** (`plugin.ts`): el cierre de `main` en los dos, y los ficheros
+  de la tarea 1 (chunk, grafo y piezas) solo en el `<head>`, en `low` (§3.4). El token de lo que se hidrata al
+  cargar se rellena con ellos, y `routeHints` recibe el cierre de `main` (criterios 9, 13).
+- [x] **3. `low` solo para lo que no es el capturador** (`@fudic/compiler` `parts.ts`,
   `writeRuntimeTags`): el comentario del `low` se sustituye por la regla de §4.4. El golden se
   regenera.
 - [x] **4. La tabla de `main.js` sin lo que se levanta al cargar** (`coordinator.ts`, `plugin.ts`):
@@ -86,7 +86,7 @@
 - [ ] **25. Las marcas**: test con reloj inyectado de una app que cambia de versión del framework y
   la caché vieja, con su librería, que se borra al caducar (criterio 8).
 - [ ] **26. La portada de `/tutorials` y una página de `/docs`**, comprobadas en el `dist`: el `103`
-  y el `<head>` iguales, `main.js` sin tabla en la portada, la clave `"*"` en `/docs` (criterios 9–11).
+  y el `<head>` con el capturador igual y lo demás en `low` solo en el `<head>`, `main.js` sin tabla en la portada, la clave `"*"` en `/docs` (criterios 9–11).
 - [ ] **27. En el navegador**: Chrome, Edge y Firefox; se pinta, el tema cambia al primer clic y no
   hay avisos de precargas sin usar. Lo prueba Pedro (criterio 19).
 - [ ] **28. Los tutoriales cuya salida cambia** (`early-hints`, `hydration`, `lifecycle`,

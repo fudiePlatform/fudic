@@ -177,17 +177,17 @@ piezas una vez, y `hydratePieces[tag]` sin repetirlas. El canal del service work
 
 ### 3.4. El `103` y el `<head>`
 
-Ambos precargan la **misma lista, en el mismo orden**:
+Salen de una sola cuenta, partida por la prioridad (Pedro, 2026-12-10: «solo el capturador de
+eventos en high; el resto, en low»):
 
-1. lo que importa `main` (su cierre estático);
-2. los ficheros de lo que se levanta al cargar (§4.3): cada chunk, su grafo y las piezas del
-   runtime.
+1. **Lo que arranca el capturador**, el cierre estático de `main`, sin atributo: en el `103` y en
+   el `<head>`, en el mismo orden.
+2. **Lo que se levanta al cargar** (§4.3), cada chunk con su grafo y las piezas del runtime, con
+   `fetchpriority="low"`: solo en el `<head>`. Un `Link` no tiene forma de decir esa prioridad, y
+   sin ella competiría con lo que espera el primer pintado.
 
-Ninguna lleva `fetchpriority="low"`. `low` queda solo para el warm del viewport, que inserta sus
-`<link>` por script.
-
-En `fudic-routes.json`, el `Link` de cada ruta lleva la lista completa, ya calculada. Un backend
-que no es Node envía lo mismo sin ejecutar fudic.
+Ninguna URL sale dos veces. En `fudic-routes.json`, el `Link` de cada ruta lleva la primera
+lista, ya calculada. Un backend que no es Node envía lo mismo sin ejecutar fudic.
 
 ### 3.5. El arranque en dos tiempos
 
@@ -256,8 +256,9 @@ Una sola función del build devuelve este conjunto. La usan el `103`, el `<head>
 
 ### 4.4. Prioridades
 
-- Lo que importa `main` y lo que se levanta al cargar se precarga **sin atributo**, con la
-  prioridad que el navegador le da. Chrome la sube a `High` de todos modos al pedirlo `main`.
+- Lo que importa `main` se precarga **sin atributo**: es el capturador, y un gesto puede llegar en
+  cualquier momento.
+- Lo que se levanta al cargar va en **`low`**: hace falta en idle (§3.5), no antes del pintado.
 - El warm del viewport sigue en `low`: es red de fondo y no debe competir.
 - El comentario de `writeRuntimeTags` sobre el `low` se sustituye por esta regla.
 
@@ -301,16 +302,16 @@ Una sola función del build devuelve este conjunto. La usan el `103`, el `<head>
 
 **Lo que carga la página**
 
-9. La portada de `/tutorials`: el `103` y el `<head>` precargan la misma lista, en el mismo orden:
-   el cierre de `main` (`hydrate`, `registry`, `urls`), `ui-theme` y sus piezas. Ninguna lleva
-   `fetchpriority`, y ninguna URL sale dos veces.
+9. La portada de `/tutorials`: el `103` y el `<head>` precargan, en el mismo orden y sin
+   atributo, el cierre de `main` (`hydrate`, `registry`, `urls`). El `<head>` precarga además
+   `ui-theme` y sus piezas con `fetchpriority="low"`, y el `103` no. Ninguna URL sale dos veces.
 10. El `main.js` de esa portada no importa `warm-preload` ni `hydrateNameOf`, y no lleva tabla.
 11. El `main.js` de una página de `/docs` con `ui-code`, `ui-nav`, `ui-theme` y `ui-toc`: la clave
     `"*"` lleva las piezas una vez, y ninguna entrada repite una URL de `"*"`.
 12. Un componente que se hidrata al cargar con un hijo hidratable: el chunk del hijo está en el
-    `103` y en el `<head>`, y no en la tabla.
-13. `fudic-routes.json` lleva en el `Link` de cada ruta la misma lista que el `<head>` de su página,
-    y su grafo con `hydrateRuntime` sin repeticiones.
+    `<head>`, en `low`, y no en la tabla.
+13. `fudic-routes.json` lleva en el `Link` de cada ruta las mismas precargas que el `<head>` de su
+    página sin atributo, y su grafo con `hydrateRuntime` sin repeticiones.
 14. El warm del viewport sigue igual: un componente debajo del pliegue no se descarga hasta que
     entra en el viewport, y entonces va en `low`.
 
@@ -373,10 +374,11 @@ Nada.
   pasar.
 - **La clave `"*"` en la tabla y `hydrateRuntime` en el manifiesto.** Son las piezas que
   `deferredPieces` ya calcula, nombradas una vez donde antes salían en cada tag.
-- **Ningún `low` en lo que se necesita al cargar** (Pedro, §1.2). El `low` del warm se queda, porque
-  ahí sí es red de fondo.
-- **El `103` con la lista completa**, la misma que el `<head>`. Al no haber `low` en ninguno de los
-  dos, no hay prioridad que el `Link` tenga que expresar.
+- **Solo el capturador va sin `low`** (Pedro, 2026-12-10, al implementar; sustituye a «ningún
+  `low` en lo que se necesita al cargar»). Lo que importa `main` va con la prioridad normal; lo
+  que se levanta al cargar, en `low`, «y así ha funcionado hasta ahora». El `low` del warm se queda.
+- **El `103` lleva solo lo que arranca el capturador.** Lo que va en `low` no entra, porque un
+  `Link` no puede decir la prioridad y, sin ella, esos ficheros competirían con el primer pintado.
 - **Lo que se levanta al cargar incluye el dueño y el subárbol** (§4.3). Es lo que el runtime hace
   de verdad; la lista de antes solo tenía los tags marcados.
 - **`requestIdleCallback` sin timeout para el arranque** (Pedro: «no antes»). El tope de 800 ms del
