@@ -52,12 +52,12 @@
 <h2 id="cases">1. Escribe los casos del componente</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g component badge</code></pre>
 </ui-code>
 
-<p>Una insignia con un texto y un tono:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Escribe una insignia con un texto y un tono:</p>
 
 <ui-code .path="src/components/myapp-badge/myapp-badge.fud">
 <pre><code>@@code &#123;
@@ -90,6 +90,19 @@ export default &#123;
 &#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
 </ui-code>
 
+<p>El test que dejó la CLI monta la insignia sin props, y ahora <code>text</code> es obligatoria. Dale el caso <code>base</code> del fixture:</p>
+
+<ui-code .path="src/components/myapp-badge/myapp-badge.test.ts">
+<pre><code>import &#123; expect, test &#125; from 'vitest';
+import &#123; mount &#125; from '@@fudic/testing';
+import * as MyappBadge from './myapp-badge.fud';
+import cases from './myapp-badge.fixture';
+
+test('renders', async () =&gt; &#123;
+  const t = await mount(MyappBadge, &#123; props: cases.base &#125;);
+  expect(t.host).toBeInTheDocument();
+&#125;);</code></pre>
+</ui-code>
 
 <h2 id="showcase">2. Genera el showcase</h2>
 
@@ -97,7 +110,8 @@ export default &#123;
 <pre><code>npx fudic g showcase</code></pre>
 </ui-code>
 
-<pre class="output"><code>  create  src/routes/showcase/myapp-badge.fud
+<pre class="output"><code>Showcase of my-app in src/routes/showcase/
+  create  src/routes/showcase/myapp-badge.fud
   create  src/routes/showcase/index.fud</code></pre>
 
 <p>Un showcase es una página por componente con un bloque por caso, y un índice que las enlaza. Arranca <code>npx fudic dev</code> y abre <code>/showcase/myapp-badge</code>. Verás dos bloques, <code>base</code> con la insignia azul «New» y <code>warning</code> con la amarilla «Few left».</p>
@@ -132,9 +146,9 @@ criterion warns-few-left
 </ui-code>
 
 <pre class="output"><code>myapp-badge
-  ✓ says-new        991 ms
-  ✓ warns-few-left  1055 ms
-2 criteria · 2 pass · 0 fail · 0 error · 2.6 s · chrome</code></pre>
+  ✓ says-new        1418 ms
+  ✓ warns-few-left  1459 ms
+2 criteria · 2 pass · 0 fail · 0 error · 2.9 s · chrome</code></pre>
 
 <p>Lo que ves en el showcase es exactamente lo que prueban los criterios, porque salen del mismo fichero.</p>
 
@@ -151,7 +165,8 @@ criterion warns-few-left
 <pre><code>npx fudic g showcase</code></pre>
 </ui-code>
 
-<pre class="output"><code>  modify  src/routes/showcase/myapp-badge.fud</code></pre>
+<pre class="output"><code>Showcase of my-app in src/routes/showcase/
+  modify  src/routes/showcase/myapp-badge.fud</code></pre>
 
 <p>Recarga <code>/showcase/myapp-badge</code> y sale el bloque <code>sold-out</code>. Pruébalo con un criterio más:</p>
 
@@ -164,10 +179,10 @@ criterion warns-few-left
 </ui-code>
 
 <pre class="output"><code>myapp-badge
-  ✓ says-new        1391 ms
-  ✓ warns-few-left  1490 ms
-  ✓ says-sold-out   1419 ms
-3 criteria · 3 pass · 0 fail · 0 error · 2.6 s · chrome</code></pre>
+  ✓ says-new        1471 ms
+  ✓ warns-few-left  1500 ms
+  ✓ says-sold-out   1444 ms
+3 criteria · 3 pass · 0 fail · 0 error · 2.7 s · chrome</code></pre>
 
 <p>El workbench del editor usa el mismo fixture para enseñar el componente mientras lo escribes. Lo cuenta <a href="/docs/testing/workbench">El workbench</a>.</p>
 

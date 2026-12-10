@@ -180,7 +180,8 @@ export async function lookTool(project: Project, checks: Checks, queue: RunQueue
   return {
     body: { piece: shown, look: state.look, hash, cases },
     diagnostics,
-    next: `${lost}Show the user the before and after of ${tag} and ask whether they approve its look. Only if they do, call fudic_record { event: "look" }.`,
+    // With nothing approved before, there is no before to show (finding 152).
+    next: `${lost}Show the user ${cases.some((c) => c.before !== undefined) ? 'the before and after' : 'the shots'} of ${tag} and ask whether they approve its look. Only if they do, call fudic_record { event: "look" }.`,
     // Paths of the project: the server turns them into the URLs it serves them at.
     meta: { [VIEW_META_KEY]: { kind: 'look', cases: view } },
   };

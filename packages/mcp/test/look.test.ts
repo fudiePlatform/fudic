@@ -86,7 +86,9 @@ describe('what fudic_look refuses', () => {
     expect(codes(await lookTool(project(), checks, queue, { piece: '../x.fud' }, bench(looked([]))))).toEqual(['FUD1400']);
     const answer = await lookTool(project(), checks, queue, { piece: 'src/components/app-nope' }, bench(looked([])));
     expect([codes(answer), answer.failed]).toEqual([['FUD1405'], true]);
-  });
+    // The first call of the file mounts the project's TypeScript program, as every tool's first call
+    // does now (finding 152): seconds, more on a loaded machine.
+  }, 60_000);
 
   it('a route: FUD1426, before any browser (criterion 13)', async () => {
     const deps = bench(looked([]));
@@ -152,8 +154,9 @@ describe('a look, approved, and its change (criteria 11–13)', { timeout: 60_00
         })),
       },
     });
+    // Nothing approved before: no before to show (finding 152).
     expect(answer.next).toBe(
-      'Show the user the before and after of app-card and ask whether they approve its look. Only if they do, call fudic_record { event: "look" }.',
+      'Show the user the shots of app-card and ask whether they approve its look. Only if they do, call fudic_record { event: "look" }.',
     );
   });
 

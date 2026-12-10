@@ -21,7 +21,7 @@ aparece.
 |---|---|---|---|---|
 | @fudic/compiler | 28 | 27 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
-| @fudic/typecheck | 5 | 5 |  | 0 |
+| @fudic/typecheck | 6 | 6 |  | 0 |
 | @fudic/vite | 32 | 32 |  | 0 |
 | @fudic/formatter | 1 | 1 |  | 0 |
 | @fudic/config | 6 | 6 |  | 0 |
@@ -36,12 +36,12 @@ aparece.
 | @fudic/testing | 12 | 12 |  | 0 |
 | @fudic/spec y @fudic/workbench | 7 | 7 |  | 0 |
 | @fudic/cli | 50 | 50 |  | 0 |
-| @fudic/mcp | 11 | 11 |  | 0 |
+| @fudic/mcp | 12 | 12 |  | 0 |
 | @fudic/language-server | 4 | 4 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **213** | **212** |  | **1** |
+| **Total** | **215** | **214** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -136,7 +136,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 58 | Errores con los tipos internos `$Missing`, `$Slots` y `$Scalar` |
 | ✅ 64 | Leer un `ref` en la plantilla da un error que manda al `.fudapi` |
 
-### @fudic/typecheck (5)
+### @fudic/typecheck (6)
 
 | Nº | Hallazgo |
 |---|---|
@@ -145,6 +145,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 136 | En `fudic dev`, dos cambios seguidos dejan la comprobación con errores viejos, y un fixture nuevo no se comprueba (→ `vite`) |
 | ✅ 142 | `fudic dev` no ve un paquete instalado mientras está en marcha: `TS2307` hasta reiniciar (→ `vite`) |
 | ✅ 150 | Con un `fudic.json` que no se lee, el typecheck juzgaba el Baseline contra el nivel por defecto (→ `vite`: el `FUD0725` en `fudic dev`) |
+| ✅ 152 | El servicio de TypeScript solo existía tras un check: el MCP no veía los JSDoc sin un `fudic_status` antes (→ `mcp`) |
 
 ### @fudic/vite (32)
 
@@ -357,7 +358,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-47 | `fudic spec` falla sin decir por qué cuando pnpm no puede instalar antes de ejecutar |
 | ✅ CLI-48 | `add i18n` cambia la URL del test pero no su nombre |
 
-### @fudic/mcp (11)
+### @fudic/mcp (12)
 
 | Nº | Hallazgo |
 |---|---|
@@ -372,6 +373,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 120 | `mount` sin `$content` (→ `testing`); línea del `fail`; `slotted`; criterio sin captura |
 | ✅ 121 | `render` y `preview`: errores sin sobre, lo que el modelo no ve; `status` sin la lista de errores (por reproducir) |
 | ✅ 149 | `fudic_render` y `fudic_look` de un componente que inyecta lo que provee un antecesor: parámetro `services` y `FUD1430` |
+| ✅ 152 | Sin un `fudic_status` antes, pedía documentar lo documentado; y el `next` del primer `fudic_look` hablaba de un «antes» (y `typecheck`) |
 
 ### @fudic/language-server (4)
 

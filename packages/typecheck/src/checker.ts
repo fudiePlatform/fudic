@@ -86,8 +86,9 @@ export interface ProjectChecker {
   /** The props of the component in `file`, as shapes (SDD-53 §3.3); undefined when unreadable. */
   propShapes(file: string): readonly PropField[] | undefined;
   /**
-   * The TypeScript service of the check, once it has run: what a repair outside the editor asks
-   * a type of — the element of a loop — without building a second program.
+   * The TypeScript service of the check, mounted on the first ask if no check ran yet: what a
+   * repair or a count of JSDoc outside the editor asks a type of, without building a second
+   * program (finding 152). Undefined when the project does not read.
    */
   languageService(): ts.LanguageService | undefined;
 }
@@ -469,7 +470,15 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     },
 
     languageService() {
-      return mounted?.service;
+      try {
+        mounted ??= mount();
+        reindex(mounted);
+        return mounted.service;
+      } catch {
+        // As in `propShapes`: a project that does not read has no service to ask.
+        mounted = undefined;
+        return undefined;
+      }
     },
 
     invalidate(path) {

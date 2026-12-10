@@ -3033,3 +3033,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que la fase de una pieza no dependa de qué herramienta se llamó primero:
   contar los JSDoc con el programa ya montado en cualquier llamada. Y que el `next` de
   `fudic_look` pida enseñar las capturas, sin «antes», cuando no hay aspecto aprobado.
+- **Resuelto el 2026-12-10.** El checker monta su programa de TypeScript la primera vez que se le
+  pide, no solo al comprobar, así que la primera llamada de una sesión cuenta los JSDoc como
+  `fudic_status` (`packages/mcp/test/first-call.test.ts`,
+  `packages/typecheck/test/fudspec-check.test.ts`). Y el `next` de `fudic_look` pide enseñar «the
+  shots» cuando no hay un aspecto aprobado con el que compararlas.

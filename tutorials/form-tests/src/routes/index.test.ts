@@ -18,11 +18,12 @@ test('answers /', async () => {
   expect(page.status).toBe(200);
 });
 
-test('an alias someone has: the server says so under the field', async () => {
+test('an alias someone has: the field says so as soon as you leave it', async () => {
   const page = await visit('/');
   await page.type(page.getByLabelText('Alias'), 'ada');
+  await page.blur(page.getByLabelText('Alias'));
+  await expect.poll(() => page.errorOf('Alias')).toBe('That alias is already taken.');
   await page.submit();
-  expect(page.errorOf('Alias')).toBe('That alias is already taken.');
   expect(addUser).not.toHaveBeenCalled();
 });
 

@@ -6,11 +6,11 @@
 
 <head>
   <title>Probar un formulario y sus reglas · Tutoriales de Fudic</title>
-  <meta name="description" content="Prueba las reglas de un formulario sin página, con $validate y message. Después envíalo a una función de servidor y prueba lo que solo sabe el servidor: un alias ocupado, y que el usuario se guarda.">
+  <meta name="description" content="Prueba las reglas de un formulario sin página, con $validate y message, también la que pregunta al servidor. Después pruébalo en su página: el alias ocupado al salir del campo, y que el usuario se guarda al enviarlo.">
   <link rel="canonical" href="https://fudic.dev/tutorials/form-tests">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Probar un formulario y sus reglas · Tutoriales de Fudic">
-  <meta property="og:description" content="Las reglas del navegador, sin página; las del servidor, enviando el formulario.">
+  <meta property="og:description" content="Las reglas, sin página; el campo y el envío, en su página.">
   <meta property="og:url" content="https://fudic.dev/tutorials/form-tests">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -37,13 +37,13 @@
 
 <h1>Probar un formulario y sus reglas</h1>
 
-<p class="lede">Pruebas un alta con un alias: las reglas que comprueba el navegador, sin página, y la que solo puede comprobar el servidor, enviando el formulario.</p>
+<p class="lede">Pruebas un alta con un alias: sus reglas sin página, también la que solo puede comprobar el servidor, y después el formulario en su página.</p>
 
 <section class="objectives" aria-labelledby="objectives">
   <h2 id="objectives">Objetivos</h2>
   <ul>
     <li>Probar las reglas de un formulario sin página, con <code>$validate</code> y <code>message</code>.</li>
-    <li>Probar una regla que pregunta al servidor, enviando el formulario con <code>page.submit</code>.</li>
+    <li>Probar en la página una regla que pregunta al servidor, al salir del campo, y enviar el formulario con <code>page.submit</code>.</li>
     <li>Comprobar que el handler guarda lo que llega, simulando el módulo de datos.</li>
   </ul>
   <p>Necesitas Node.js 22.12 o posterior y pnpm.</p>
@@ -52,13 +52,19 @@
 <h2 id="form">1. Crea el formulario y sus reglas</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
-npx fudic g form signup
-pnpm add @@fudic/http@@0.0.1</code></pre>
+npx fudic g form signup</code></pre>
 </ui-code>
 
-<p>Hoy <code>g form</code> no instala <code>@@fudic/http</code>, que el formulario necesita, y sin él no pasa ningún test. Por eso va la última línea. El campo <code>alias</code> tiene tres reglas, que se comprueban en orden:</p>
+<pre class="output"><code>Created form signupForm in src/forms/
+  signup.fudapi     its fields, their rules and their texts: import it from fudic:forms/signup
+  signup.test.ts    unit test
+
+  Added @@fudic/forms 0.0.1 to my-app (it was not there)
+  Added @@fudic/http 0.0.1 to my-app (it was not there)</code></pre>
+
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>g form</code> instala también <code>@@fudic/http</code>, que lleva el formulario al servidor. Cambia el campo de ejemplo por <code>alias</code>, con tres reglas que se comprueban en orden:</p>
 
 <ui-code .path="src/forms/signup.fudapi">
 <pre><code># Every field says its type, its rules and their texts; both ends take it from here.
@@ -123,16 +129,21 @@ test('refuses capitals and spaces', async () =&gt; &#123;
   signupForm.alias.set('Ada Lovelace');
   expect(await signupForm.$validate()).toBe(false);
   expect(signupForm.alias.message()).toBe('Only lowercase letters, digits and hyphens.');
+&#125;);
+
+test('refuses an alias someone has', async () =&gt; &#123;
+  signupForm.alias.set('ada');
+  expect(await signupForm.$validate(&#123; server: true &#125;)).toBe(false);
+  expect(signupForm.alias.message()).toBe('That alias is already taken.');
 &#125;);</code></pre>
 </ui-code>
 
 <ul>
   <li><code>$validate</code> ejecuta las reglas del navegador y dice si el formulario es válido.</li>
+  <li><code>$validate(&#123; server: true &#125;)</code> ejecuta además las reglas <code>runs remote</code>. En un test, el servidor está en el mismo proceso, así que <code>alias-taken</code> pregunta a <code>src/server/rules.ts</code> sin red.</li>
   <li><code>message</code> es el texto del error del campo, el mismo que verá el usuario.</li>
   <li><code>$reset</code> deja el formulario como recién creado. Hace falta porque el formulario es uno solo para todos los tests del fichero.</li>
 </ul>
-
-<p><code>alias-taken</code> no se puede probar así: es del servidor, y un formulario suelto no tiene servidor al que preguntar.</p>
 
 <h2 id="send">3. Envíalo al servidor</h2>
 
@@ -204,11 +215,12 @@ test('answers /', async () =&gt; &#123;
   expect(page.status).toBe(200);
 &#125;);
 
-test('an alias someone has: the server says so under the field', async () =&gt; &#123;
+test('an alias someone has: the field says so as soon as you leave it', async () =&gt; &#123;
   const page = await visit('/');
   await page.type(page.getByLabelText('Alias'), 'ada');
+  await page.blur(page.getByLabelText('Alias'));
+  await expect.poll(() =&gt; page.errorOf('Alias')).toBe('That alias is already taken.');
   await page.submit();
-  expect(page.errorOf('Alias')).toBe('That alias is already taken.');
   expect(addUser).not.toHaveBeenCalled();
 &#125;);
 
@@ -222,9 +234,10 @@ test('a free alias is saved', async () =&gt; &#123;
 </ui-code>
 
 <ul>
-  <li><code>page.type</code> escribe en el campo como lo haría el usuario, y <code>page.submit</code> envía el formulario.</li>
+  <li><code>page.type</code> escribe en el campo como lo haría el usuario, <code>page.blur</code> sale de él y <code>page.submit</code> envía el formulario.</li>
+  <li>Al salir del campo, <code>alias-taken</code> pregunta al servidor, como en el navegador. <code>expect.poll</code> repite la comprobación hasta que llega la respuesta.</li>
   <li><code>page.errorOf('Alias')</code> lee el error que se pinta en el campo con esa etiqueta, o <code>null</code> si no hay.</li>
-  <li>Con <code>ada</code>, el servidor rechaza el envío con el texto de <code>alias-taken</code>, y el handler no llega a ejecutarse.</li>
+  <li>Con <code>ada</code>, el envío no llega al handler y <code>addUser</code> no se llama. Con <code>ada-l</code>, sí.</li>
 </ul>
 
 <ui-code>
@@ -232,9 +245,9 @@ test('a free alias is saved', async () =&gt; &#123;
 </ui-code>
 
 <pre class="output"><code> Test Files  3 passed (3)
-      Tests  6 passed (6)
+      Tests  7 passed (7)
 
-fudic test · 1 project · passed · 5.1 s</code></pre>
+fudic test · 1 project · passed · 6.7 s</code></pre>
 
 <p>Las reglas y sus textos están en <a href="/docs/forms">El formulario</a>, y cómo se prueba un componente de formulario, en <a href="/docs/testing/unit">Tests unitarios</a>.</p>
 

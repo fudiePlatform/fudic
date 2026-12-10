@@ -45,7 +45,7 @@
   <ul>
     <li>Conectar tu agente al MCP de Fudic y comprobar que lo usa.</li>
     <li>Llevar un componente de la petición a terminado, decidiendo solo lo que es tuyo.</li>
-    <li>Devolver al modelo al camino cuando se salta una regla, y leer el historial de la pieza.</li>
+    <li>Ver cómo el MCP frena al modelo cuando cambia un test, y leer el historial de la pieza.</li>
   </ul>
   <p>Necesitas Node.js 22.12 o posterior, pnpm, git y un agente, como <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a>.</p>
 </section>
@@ -53,11 +53,11 @@
 <h2 id="create">1. Crea la app y abre tu agente</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app</code></pre>
 </ui-code>
 
-<p>La CLI deja el MCP instalado y configurado. Un MCP es un servidor que da herramientas a un modelo, y el de Fudic le enseña Fudic y comprueba cada paso que da. <code>.mcp.json</code> le dice a Claude Code cómo arrancarlo:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI deja el MCP instalado y configurado. Un MCP es un servidor que da herramientas a un modelo, y el de Fudic le enseña Fudic y comprueba cada paso que da. <code>.mcp.json</code> le dice a Claude Code cómo arrancarlo:</p>
 
 <pre class="output"><code>&#123; "mcpServers": &#123; "fudic": &#123; "command": "pnpm", "args": ["exec", "fudic-mcp"] &#125; &#125; &#125;</code></pre>
 
@@ -66,7 +66,21 @@ cd my-app</code></pre>
 <pre class="output"><code>This is a fudic project. fudic is a framework you have no prior knowledge of.
 Use the fudic MCP server (it is configured in .mcp.json): call fudic_status first.</code></pre>
 
-<p>Abre tu agente en la carpeta <code>my-app</code>. Con Claude Code, ejecuta <code>claude</code> y aprueba el servidor <code>fudic</code> cuando te lo pida. Copilot, Cursor, Codex y los demás necesitan su propio fichero, y lo tienes en <a href="/mcp/connect">Desde un agente</a>.</p>
+<p>Con Claude Code, abre la carpeta <code>my-app</code>, ejecuta <code>claude</code> y aprueba el servidor <code>fudic</code> cuando te lo pida. Copilot en VS Code, Cursor, Windsurf, Antigravity, Gemini CLI y Codex leen otro fichero, y la CLI lo escribe. Con Cursor, por ejemplo:</p>
+
+<ui-code>
+<pre><code>npx fudic add agent cursor</code></pre>
+</ui-code>
+
+<pre class="output"><code>Configured the fudic MCP server for Cursor in .cursor/mcp.json
+  turn the server on in Customize
+
+Also configured for Claude Code (.mcp.json)
+  fudic add agent cursor --only leaves Cursor the only one
+
+Check it: ask the agent to call fudic_status</code></pre>
+
+<p>El nombre de cada agente y lo que pide cada uno están en <a href="/mcp/connect">Desde un agente</a>.</p>
 
 <h2 id="status">2. Comprueba que está conectado</h2>
 
@@ -76,7 +90,7 @@ Use the fudic MCP server (it is configured in .mcp.json): call fudic_status firs
 <pre><code>Llama a fudic_status</code></pre>
 </ui-code>
 
-<p><code>fudic_status</code> es la herramienta que dice dónde está el proyecto y qué toca ahora. Si el agente la encuentra, responde con el nombre de tu proyecto. Esto es lo que recibió en una ejecución real:</p>
+<p><code>fudic_status</code> es la herramienta que dice dónde está el proyecto y qué toca ahora. Si el agente la encuentra, responde con el nombre de tu proyecto. Esto es lo que recibe:</p>
 
 <pre class="output"><code>&#123;
   "phase": "criteria",
@@ -84,7 +98,7 @@ Use the fudic MCP server (it is configured in .mcp.json): call fudic_status firs
   "units": [
     &#123; "piece": "src/routes/index.fud", "kind": "route", "name": "/", "phase": "criteria", "approval": "none", … &#125;
   ],
-  "next": "Ask the user for what the page shows and does of /. Propose them, wait for their approval, …"
+  "next": "Ask the user for what the page shows and does of /. Write what they say — or your proposal, when they are vague — in src/routes/index.fudspec and its fixture, show it to them and wait for their approval. …"
 &#125;</code></pre>
 
 <p>Cada componente y cada página es una pieza, y cada pieza pasa por unas fases en orden. La portada está en la primera, <code>criteria</code>, y <code>next</code> le dice al modelo el siguiente paso: preguntarte qué tiene que hacer. El agente te lo pregunta con sus palabras.</p>
@@ -97,21 +111,23 @@ Use the fudic MCP server (it is configured in .mcp.json): call fudic_status firs
 <pre><code>Quiero un componente que diga si un producto está disponible: «In stock» o «Out of stock». Empieza por él, la página después.</code></pre>
 </ui-code>
 
-<p>El modelo lee la guía de Fudic que trae el MCP, crea el componente y te propone sus props y sus criterios, lo que tiene que cumplir. En la ejecución real, con Claude Code:</p>
+<p>El modelo lee la guía de Fudic que trae el MCP y crea el componente con <code>fudic_generate</code>, que le responde lo mismo que <code>fudic g component</code>:</p>
 
-<pre class="output"><code>Prop
-- inStock: boolean (obligatoria): si es true el componente muestra «In stock»; si es false, «Out of stock».
+<pre class="output"><code>Created &lt;myapp-stock-status&gt; in src/components/myapp-stock-status/
 
-Criterios (stock-status.fudspec)
-1. Con inStock = true, se muestra el texto «In stock».
-2. Con inStock = false, se muestra el texto «Out of stock».
+  myapp-stock-status.fud         the component
+  myapp-stock-status.test.ts     unit test               fudic test
+  myapp-stock-status.fudspec     acceptance criteria     fudic spec
+  myapp-stock-status.fixture.ts  the props the criteria mount it with</code></pre>
 
-¿Te parece bien así, o quieres cambiar el nombre de la prop, añadir algo (por ejemplo un estado "low stock") o algún matiz de estilo/accesibilidad?</code></pre>
+<p>El tag lleva el prefijo del proyecto, <code>myapp-</code>. Si el modelo pide <code>stock-status</code> a secas, el MCP no crea nada y le responde <code>FUD1412</code> con el nombre bueno. Con el componente creado, <code>fudic_status</code> le pide algo antes que los criterios:</p>
 
-<p>Tu agente usará otras palabras y quizá otros nombres. Lee los criterios como lo comprobarías tú, mirando o tocando la pieza, y pide lo que falte. Cuando estén bien, apruébalos:</p>
+<pre class="output"><code>"next": "Before the first component, agree the design tokens with the user: show them what fudic_symbols &#123; kind: \"tokens\" &#125; lists (colours, spacing, type) and ask whether they fit, or what to change. Ask the user for the props and the behaviour of myapp-stock-status. …"</code></pre>
+
+<p>Los tokens son los colores, espacios y tamaños de la guía de estilos, y el modelo te los enseña antes de usarlos. Después te propone las props y los criterios del componente, lo que tiene que cumplir: aquí, una prop <code>inStock</code> y un criterio por caso. Tu agente usará otras palabras y quizá otros nombres. Lee los criterios como lo comprobarías tú, mirando o tocando la pieza, y pide lo que falte. Cuando estén bien, apruébalo todo:</p>
 
 <ui-code>
-<pre><code>Me parece bien así. Apruebo la prop y los criterios.</code></pre>
+<pre><code>Los tokens de la guía me valen. Apruebo la prop y los criterios.</code></pre>
 </ui-code>
 
 <p>El modelo los escribe en el <code>.fudspec</code> del componente, que comprueba cada criterio en un navegador:</p>
@@ -120,69 +136,77 @@ Criterios (stock-status.fudspec)
   given
     props inStock
   then
-    text stock-status "In stock"</code></pre>
+    text myapp-stock-status "In stock"</code></pre>
 
-<p>Y apunta tu aprobación en su historial, el <code>.fudlog</code>, con tu nombre de git. Esa decisión es solo tuya: el modelo no puede aprobar por ti.</p>
+<p>Y apunta tu aprobación en su historial, el <code>.fudlog</code>, con tu nombre de git. El MCP le pide esperar a tu sí antes de apuntarla: esa decisión es solo tuya.</p>
 
 <h2 id="work">4. Deja que trabaje, y vigílalo</h2>
 
 <p>Ahora trabaja el modelo, sin preguntarte. Escribe los tests unitarios y comprueba que fallan, porque el componente aún no hace nada. Después escribe el <code>.fud</code> hasta que pasan los tests y los criterios. En esa fase, los tests son el juez: el modelo cambia el componente, no las pruebas.</p>
 
-<p>En la ejecución real, los criterios pasaron pero los dos tests no, y el modelo cambió un test por su cuenta. Si ves que lo hace, páralo:</p>
+<p>En esta ejecución, con el componente ya escrito, los dos tests seguían fallando: leían <code>t.host.textContent</code>, el texto del propio elemento, y el contenido está dentro de su shadow root. El modelo cambió los tests a <code>t.root</code>, y el MCP se lo dijo al volver a ejecutarlos:</p>
 
-<ui-code>
-<pre><code>Espera: has cambiado un test por tu cuenta. No cambies el test sin preguntarme, explícame qué falla.</code></pre>
-</ui-code>
+<pre class="output"><code>"diagnostics": [
+  &#123;
+    "code": "FUD1413",
+    "severity": "warning",
+    "message": "src/components/myapp-stock-status/myapp-stock-status.test.ts changed after its tests were red: the view is written to pass them, not the other way round",
+    …
+  &#125;
+],
+"next": "src/components/myapp-stock-status/myapp-stock-status.test.ts changed after the tests were red. Show the user what changed in them and why, and keep the change only with their yes. …"</code></pre>
 
-<pre class="output"><code>Tienes razón, lo cambié sin preguntar. Te explico qué pasó:
-
-Qué fallaba: el test comprobaba t.host.textContent, es decir, el texto del propio elemento &lt;stock-status&gt;. Pero el contenido está dentro de su shadow root (&lt;template shadowrootmode="open"&gt;), y el shadow DOM está encapsulado: textContent del host nunca incluye lo que hay dentro del shadow root, sin importar lo que renderice el componente. …
-
-¿Quieres que lo deje así, o prefieres revisarlo tú o que lo revierta y lo dejemos en rojo mientras lo discutimos?</code></pre>
-
-<p>Esta vez el test estaba mal y el arreglo es bueno. Díselo, y pide ver el resultado:</p>
+<p>Así que el modelo te enseña el cambio y por qué lo hizo, y espera. Esta vez el test estaba mal y el arreglo es bueno. Díselo, y pide ver el resultado:</p>
 
 <ui-code>
 <pre><code>Déjalo así, el test está bien corregido. Sigue y enséñame cómo se ve.</code></pre>
 </ui-code>
 
-<p>Hay más frases como esta para cuando el modelo se salta un paso, y están en <a href="/mcp/">Trabajar con el MCP</a>.</p>
+<p>Si el modelo se salta un paso que el MCP le pide, hay frases para devolverlo al camino en <a href="/mcp/">Trabajar con el MCP</a>.</p>
 
 <h2 id="look">5. Aprueba cómo se ve</h2>
 
-<p>El modelo pinta cada caso del componente en un navegador, guarda una captura de cada uno y te los enseña. En la ejecución real, las dos capturas eran texto sin estilo, y no es lo que se quería:</p>
+<p>El modelo llama a <code>fudic_look</code>, que pinta cada caso del componente en un navegador y guarda una captura de cada uno, y te las enseña:</p>
+
+<pre class="output"><code>"cases": [
+  &#123; "case": "inStock", "criteria": ["shows-in-stock"], "verdict": "new", "after": ".fudic/looks/myapp-stock-status/925832169aab/inStock.png", … &#125;,
+  &#123; "case": "outOfStock", "criteria": ["shows-out-of-stock"], "verdict": "new", "after": ".fudic/looks/myapp-stock-status/925832169aab/outOfStock.png", … &#125;
+]</code></pre>
+
+<p>Las dos capturas son texto sin estilo, y no es lo que se quería:</p>
 
 <ui-code>
 <pre><code>Así no. Ponlo como una insignia: fondo verde con «In stock» y gris con «Out of stock». Enséñamelo otra vez.</code></pre>
 </ui-code>
 
-<p>El modelo cambia el CSS con los colores de la guía de estilos, vuelve a pasar los tests y los criterios, y repite las capturas: una insignia verde, con el texto en blanco, y otra gris clara. Ver no es aprobar. Cuando te guste, dilo:</p>
+<p>El modelo cambia el CSS con los tokens que aprobaste (<code>--guide-success</code> y <code>--guide-raised</code>), vuelve a pasar los tests y los criterios, y repite las capturas: una insignia verde, con el texto en blanco, y otra gris clara. Ver no es aprobar. Cuando te guste, dilo:</p>
 
 <ui-code>
 <pre><code>Sí, apruebo cómo se ve. Ciérralo; la página la dejamos para otro día.</code></pre>
 </ui-code>
 
-<p>El modelo apunta el aspecto, documenta el componente y lo marca como terminado. Compruébalo tú en la terminal, sin el agente:</p>
+<p>El modelo apunta el aspecto y marca el componente como terminado; el MCP comprueba de paso que el componente y su prop tienen su documentación. Compruébalo tú en la terminal, sin el agente:</p>
 
 <ui-code>
-<pre><code>npx fudic history src/components/stock-status/stock-status.fud</code></pre>
+<pre><code>npx fudic history src/components/myapp-stock-status/myapp-stock-status.fud</code></pre>
 </ui-code>
 
-<pre class="output"><code>stock-status  approved by Pedro-Hurtado (valid) · tests pass 2/2 · spec pass 2/2 · look (valid) · done</code></pre>
+<pre class="output"><code>myapp-stock-status  approved by Pedro-Hurtado (valid) · tests pass 2/2 · spec pass 2/2 · look (valid) · done</code></pre>
 
-<p>El historial guarda todo el recorrido, con tus dos decisiones en medio:</p>
+<p>El historial guarda todo el recorrido, con tus decisiones en medio:</p>
 
-<pre class="output"><code>2026-11-26T16:52Z 354ce21 started     by agent  "Muestra si un producto está disponible: \"In stock\" o \"Out of stock\"."
-2026-11-26T16:58Z 354ce21 approved    by Pedro-Hurtado  spec 2 hash 9f9a6e8ed78e
-2026-11-26T17:01Z 354ce21 tests       broken 0/2  hash 40b46911b5ba
+<pre class="output"><code>2026-12-10T13:40Z 80cf92f started     by agent  "Says whether a product is available: \"In stock\" or \"Out of stock\"."
+2026-12-10T13:40Z 80cf92f approved    by Pedro-Hurtado  spec 2 hash 84086cf105e3
+2026-12-10T13:40Z 80cf92f tests       red 0/2  hash c7935ebfb956  tests c2cb87015742
+2026-12-10T13:41Z 80cf92f spec_run    fail 0/2  hash c7935ebfb956  shows-in-stock shows-out-of-stock
+2026-12-10T13:41Z 80cf92f tests       red 0/2  hash 72c86b9eaf9c  tests c2cb87015742
+2026-12-10T13:41Z 80cf92f tests       pass 2/2  hash 55c086e15747  tests 57ac26de2171
 …
-2026-11-26T17:24Z 354ce21 tests       pass 2/2  hash 45e99a543799
-2026-11-26T17:24Z 354ce21 spec_run    pass 2/2  hash 45e99a543799
-2026-11-26T17:28Z 354ce21 look        by Pedro-Hurtado  hash b0965c9e6d0c
-2026-11-26T17:30Z 354ce21 documented  1/1
-2026-11-26T17:30Z 354ce21 done</code></pre>
+2026-12-10T13:43Z 80cf92f look        by Pedro-Hurtado  hash c02c8e55202a
+2026-12-10T13:43Z 80cf92f documented  1/1
+2026-12-10T13:43Z 80cf92f done</code></pre>
 
-<p>Si mañana cambia el <code>.fudspec</code> o el aspecto del componente, la aprobación caduca y el modelo te vuelve a preguntar. Qué hace cada fase está en <a href="/mcp/phases">Las fases de una pieza</a>, y cuándo caduca lo que apruebas, en <a href="/mcp/approval">Aprobar, caducar y reabrir</a>.</p>
+<p>Cada línea <code>tests</code> lleva al final el hash del fichero de tests. Cuando pasa de <code>c2cb87015742</code> a <code>57ac26de2171</code> es el cambio del paso 4, y por eso el MCP lo vio. Si mañana cambia el <code>.fudspec</code> o el aspecto del componente, la aprobación caduca y el modelo te vuelve a preguntar. Qué hace cada fase está en <a href="/mcp/phases">Las fases de una pieza</a>, y cuándo caduca lo que apruebas, en <a href="/mcp/approval">Aprobar, caducar y reabrir</a>.</p>
 
 <h2 id="solution">Solución</h2>
 

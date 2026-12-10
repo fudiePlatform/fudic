@@ -946,6 +946,41 @@ export const CHECKS = {
       contains: ['<button type="button">Read the secret</button><p></p><p role="alert"></p>'],
     },
   ],
+  'form-tests': [
+    {
+      path: '/',
+      contains: [
+        '<title>Sign up</title>',
+        '<label for="alias">Alias</label> <input id="alias" type="text" aria-describedby="fud-e-signupForm-alias"> <small id="fud-e-signupForm-alias"></small>',
+      ],
+    },
+  ],
+  'custom-terms': [
+    { path: '/', contains: ['<h1>Home</h1>'] },
+  ],
+  showcase: [
+    {
+      path: '/showcase/myapp-badge',
+      contains: [
+        '<h2>base</h2> <myapp-badge data-fud-adopt="base myapp-badge"><template shadowrootmode="open" shadowrootadoptedstylesheets="base myapp-badge"> <span class="badge info">New</span>',
+        '<span class="badge warning">Few left</span>',
+        '<h2>sold-out</h2>',
+        '<span class="badge warning">Sold out</span>',
+      ],
+    },
+    { path: '/showcase', contains: ['<li><a href="/showcase/myapp-badge">myapp-badge</a></li>'] },
+  ],
+  'user-flows': [
+    { path: '/', contains: ['<h1>Home</h1><button type="button">Sign in as Ana</button>'] },
+    { path: '/account', contains: ['<h1>You are not signed in.</h1>'] },
+    { path: '/account', request: { cookie: 'session=Ana' }, contains: ['<h1>Hello, Ana.</h1>'] },
+  ],
+  history: [
+    { path: '/', contains: ['<h1>Home</h1>'] },
+  ],
+  mcp: [
+    { path: '/', contains: ['<h1>Home</h1>'] },
+  ],
 };
 
 /**
@@ -958,4 +993,6 @@ export const BACKED_BY_TESTS = {
   'signal-props': ['70'],
   'page-tests': ['102'],
   'load-tests': ['103', '106'],
+  'form-tests': ['104'],
+  'custom-terms': ['105'],
 };

@@ -84,7 +84,7 @@
     &#125;
   ],
   "diagnostics": [],
-  "next": "Show the user the before and after of shop-button and ask whether they approve its look. Only if they do, call …"
+  "next": "Show the user the shots of shop-button and ask whether they approve its look. Only if they do, call …"
 &#125;</code></pre>
 </ui-code>
 

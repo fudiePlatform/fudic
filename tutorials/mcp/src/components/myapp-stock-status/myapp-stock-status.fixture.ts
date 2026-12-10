@@ -1,5 +1,5 @@
 import type { Fixtures } from '@fudic/terms';
-import type { $Props } from './stock-status.fud';
+import type { $Props } from './myapp-stock-status.fud';
 
 export default {
   inStock: { inStock: true },

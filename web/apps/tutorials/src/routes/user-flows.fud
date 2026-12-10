@@ -52,13 +52,13 @@
 <h2 id="pages">1. Dos páginas que comparten la sesión</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud
 npx fudic g page account --server</code></pre>
 </ui-code>
 
-<p>La portada tiene un botón que entra como Ana. La función <code>login</code> guarda su nombre en la cookie <code>session</code>:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>g api</code> le da a la portada su <code>.fudapi</code> y su handler, y <code>g page account --server</code> crea la página de la cuenta con los suyos. La portada tiene un botón que entra como Ana. La función <code>login</code> guarda su nombre en la cookie <code>session</code>:</p>
 
 <ui-code .path="src/routes/index.fudapi">
 <pre><code># Signs in as `user`: the session cookie holds the name.
@@ -152,7 +152,8 @@ criterion signed-in-user-sees-their-account
 </ui-code>
 
 <pre class="output"><code>flow-sign-in
-  ✓ signed-in-user-sees-their-account  2403 ms</code></pre>
+  ✓ signed-in-user-sees-their-account  2201 ms
+1 criteria · 1 pass · 0 fail · 0 error · 4.2 s · chrome</code></pre>
 
 <p>El fixture que dejó la CLI, <code>sign-in.fixture.ts</code>, sirve para cambiar servicios del servidor por otros de prueba. Este flujo no lo necesita, y lo explica <a href="/docs/testing/pages-and-flows">Páginas y flujos</a>.</p>
 
@@ -173,9 +174,9 @@ criterion signed-in-user-sees-their-account
 </ui-code>
 
 <pre class="output"><code>flow-sign-in
-  ✓ signed-in-user-sees-their-account  2403 ms
-  ✓ another-person-is-not-signed-in    2535 ms
-2 criteria · 2 pass · 0 fail · 0 error · 4.1 s · chrome</code></pre>
+  ✓ signed-in-user-sees-their-account  3087 ms
+  ✓ another-person-is-not-signed-in    3218 ms
+2 criteria · 2 pass · 0 fail · 0 error · 5.3 s · chrome</code></pre>
 
 <p>Luis no ve la sesión de Ana, porque la cookie vive en el navegador de Ana. Cada criterio empieza además con navegadores nuevos, así que el segundo no hereda nada del primero.</p>
 
@@ -184,14 +185,14 @@ criterion signed-in-user-sees-their-account
 <p>Cambia el saludo de la cuenta por <code>Welcome, @@data.user.</code> y vuelve a ejecutar <code>npx fudic spec</code>:</p>
 
 <pre class="output"><code>flow-sign-in
-  ✗ signed-in-user-sees-their-account  7046 ms
+  ✗ signed-in-user-sees-their-account  8790 ms
       then h1 says "Hello, Ana."
         expected  contains "Hello, Ana."
         actual    "Welcome, Ana."
-  ✓ another-person-is-not-signed-in    2120 ms
-2 criteria · 1 pass · 1 fail · 0 error · 8.5 s · chrome</code></pre>
+  ✓ another-person-is-not-signed-in    3862 ms
+2 criteria · 1 pass · 1 fail · 0 error · 11.3 s · chrome</code></pre>
 
-<p>Falla el paso que no se cumple, con lo que esperaba y lo que encontró. El primer criterio tarda siete segundos porque Fudic vuelve a leer un <code>then</code> durante cinco antes de darlo por fallido. Deja el saludo como estaba.</p>
+<p>Falla el paso que no se cumple, con lo que esperaba y lo que encontró. El primer criterio tarda casi nueve segundos porque Fudic vuelve a leer un <code>then</code> durante cinco antes de darlo por fallido. Deja el saludo como estaba.</p>
 
 <h2 id="solution">Solución</h2>
 

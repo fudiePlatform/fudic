@@ -52,12 +52,12 @@
 <h2 id="criterion">1. Un contador y su criterio</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g component counter</code></pre>
 </ui-code>
 
-<p>Escribe un contador con un botón que suma uno:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador. Escribe un contador con un botón que suma uno:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
 <pre><code>@@code &#123;
@@ -102,8 +102,8 @@ criterion adds-three
 </ui-code>
 
 <pre class="output"><code>myapp-counter
-  ✓ adds-three  1318 ms
-1 criteria · 1 pass · 0 fail · 0 error · 2.5 s · chrome</code></pre>
+  ✓ adds-three  7013 ms
+1 criteria · 1 pass · 0 fail · 0 error · 8.4 s · chrome</code></pre>
 
 <h2 id="say-it">2. Escríbelo como lo dirías</h2>
 
@@ -124,8 +124,9 @@ criterion adds-three
 <p><code>fudic spec</code> no los conoce todavía:</p>
 
 <pre class="output"><code>myapp-counter
-  error FUD0940 unknown `when` term `adds`; `when` terms: [back, check, click, …]
-  error FUD0940 unknown `then` term `shows`; `then` terms: [attribute, called, checked, …]</code></pre>
+  error FUD0940 unknown `when` term `adds`; `when` terms: [back, check, click, focus, forward, go, hover, offline, online, press, reload, select, set-attribute, type, uncheck, upload, wait] — …/my-app/src/components/myapp-counter/myapp-counter.fudspec:7:5
+  error FUD0940 unknown `then` term `shows`; `then` terms: [attribute, called, checked, count, disabled, downloaded, enabled, focused, header, hidden, lists, min-height, min-width, not-reloaded, present, requests, sent, slotted, status, text, title, unchecked, url, value, visible] — …/my-app/src/components/myapp-counter/myapp-counter.fudspec:9:5
+1 criteria · 0 pass · 0 fail · 1 error · 1.0 s · chrome</code></pre>
 
 <p>El editor los subraya con el mismo error, y su bombilla ofrece crear cada uno. Aquí se crean con la CLI, que deja escoger el nombre y el tipo de cada argumento.</p>
 
@@ -192,15 +193,17 @@ export async function run(ctx, &#123; count &#125;) &#123;
 <p>Ejecuta <code>npx fudic spec</code> y el criterio vuelve a pasar:</p>
 
 <pre class="output"><code>myapp-counter
-  ✓ adds-three  1219 ms</code></pre>
+  ✓ adds-three  1333 ms
+1 criteria · 1 pass · 0 fail · 0 error · 2.5 s · chrome</code></pre>
 
 <p>Para ver qué pasa cuando no se cumple, cambia <code>count() + 1</code> por <code>count() + 2</code> en el componente y ejecútalo otra vez:</p>
 
 <pre class="output"><code>myapp-counter
-  ✗ adds-three  6259 ms
+  ✗ adds-three  6480 ms
       then the counter shows 3
         expected  3
-        actual    6</code></pre>
+        actual    6
+1 criteria · 0 pass · 1 fail · 0 error · 7.6 s · chrome</code></pre>
 
 <p>El fallo se lee con la frase de <code>describe</code> y con la <code>evidence</code> de tu paso. Deja el <code>+ 1</code> como estaba. Desde ahora, cada criterio nuevo del contador se escribe con tus dos pasos:</p>
 
@@ -215,9 +218,9 @@ export async function run(ctx, &#123; count &#125;) &#123;
 </ui-code>
 
 <pre class="output"><code>myapp-counter
-  ✓ adds-three  1464 ms
-  ✓ adds-ten    1954 ms
-2 criteria · 2 pass · 0 fail · 0 error · 3.1 s · chrome</code></pre>
+  ✓ adds-three  1430 ms
+  ✓ adds-ten    1913 ms
+2 criteria · 2 pass · 0 fail · 0 error · 3.3 s · chrome</code></pre>
 
 <p>Si mañana el botón cambia de texto, se arregla <code>adds.js</code> y no cada criterio. Cuándo merece la pena un paso propio, y uno que prepara antes de abrir la página, está en <a href="/docs/terms">Tus propios pasos</a>.</p>
 

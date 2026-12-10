@@ -37,8 +37,8 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 | 17 | service-worker, offline, isomorphic | Hecha | ver git log | ninguno |
 | 19 | caching, lighthouse, baseline, workspace | Hecha | ver git log | 150 y 151 |
 | 20 | unit-tests, page-tests, load-tests, function-tests | Hecha | ver git log | ninguno |
-| 21 | form-tests, custom-terms, showcase, user-flows, history | Pendiente | | |
-| 22 | mcp | Pendiente | | |
+| 21 | form-tests, custom-terms, showcase, user-flows, history | Hecha | ver git log | ninguno |
+| 22 | mcp | Hecha | ver git log | 152 (arreglado) |
 
 Además, de los hallazgos que salieron arreglando los de las tandas: 133, 134 y 135 (los
 formateadores), también arreglados.

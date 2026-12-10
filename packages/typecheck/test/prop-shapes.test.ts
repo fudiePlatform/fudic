@@ -271,4 +271,20 @@ describe('propShapes — what cannot be read', () => {
     fail = false;
     expect(flakyChecker.propShapes(file)).toEqual(shapesOf('literals'));
   });
+
+  it('languageService is undefined too when mounting throws, and mounts on the next call', () => {
+    const fs = nodeFileSystem();
+    let fail = true;
+    const flaky: CheckFs = {
+      ...fs,
+      fudFiles: (at) => {
+        if (fail) throw new Error('disk gone');
+        return fs.fudFiles(at);
+      },
+    };
+    const flakyChecker = createProjectChecker({ root: ROOT }, flaky);
+    expect(flakyChecker.languageService()).toBeUndefined();
+    fail = false;
+    expect(flakyChecker.languageService()?.getProgram()).toBeDefined();
+  });
 });

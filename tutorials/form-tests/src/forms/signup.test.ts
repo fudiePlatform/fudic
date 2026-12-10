@@ -15,3 +15,9 @@ test('refuses capitals and spaces', async () => {
   expect(await signupForm.$validate()).toBe(false);
   expect(signupForm.alias.message()).toBe('Only lowercase letters, digits and hyphens.');
 });
+
+test('refuses an alias someone has', async () => {
+  signupForm.alias.set('ada');
+  expect(await signupForm.$validate({ server: true })).toBe(false);
+  expect(signupForm.alias.message()).toBe('That alias is already taken.');
+});
