@@ -4,7 +4,7 @@
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 7 / 31 — `Listo` (2026-12-10).
+> **Progreso:** 11 / 31 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que carga una página (fase 1), porque la librería publicada (fase 3) cambia
 > las URLs que esas listas nombran, y es más fácil comprobarlas antes. Después el arranque (fase 2),
@@ -39,14 +39,14 @@
 
 ## Fase 2 — El arranque en idle
 
-- [ ] **8. `install` en dos tiempos** (`@fudic/core` `hydrate/install.ts`, §3.5): al ejecutarse,
+- [x] **8. `install` en dos tiempos** (`@fudic/core` `hydrate/install.ts`, §3.5): al ejecutarse,
   solo los escuchadores y la cola de partes. El resto, en idle: `requestIdleCallback` sin timeout,
   o `setTimeout(…, 0)` donde no existe. El planificador es inyectable (criterio 15).
-- [ ] **9. Un gesto adelanta el idle** (§4.5 paso 4): el capturador ejecuta el segundo tiempo, espera
+- [x] **9. Un gesto adelanta el idle** (§4.5 paso 4): el capturador ejecuta el segundo tiempo, espera
   a la lectura de bloques y sigue como hoy (criterio 16).
-- [ ] **10. La cola de partes** (SDD-70): las partes que llegan antes del idle se absorben en él; las
+- [x] **10. La cola de partes** (SDD-70): las partes que llegan antes del idle se absorben en él; las
   de después, al llegar (criterio 17).
-- [ ] **11. Lo que se levanta al cargar, en idle**: `raiseEager` en el segundo tiempo, y un envío de
+- [x] **11. Lo que se levanta al cargar, en idle**: `raiseEager` en el segundo tiempo, y un envío de
   formulario antes del idle espera al control (criterio 18).
 - [ ] **12. Tests de la fase**: `@fudic/core` al 100 % en lo nuevo; los e2e de `examples/basic` en
   verde.

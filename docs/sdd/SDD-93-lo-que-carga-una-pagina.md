@@ -403,6 +403,16 @@ Nada.
   piezas que un tag no usa.
 - **Sin tags que adelantar, `install` no recibe canal.** «El canal nulo» de §3.3 es no pasar
   `warm`: sin canal no hay observador, y no se importa ninguna pieza de warm.
+- **El planificador del idle es la opción `idle` de `install`.** `@fudic/testing` pasa uno que
+  arranca al momento: un test monta y actúa, y lo que se levanta al cargar ya tiene que estar en
+  marcha, como en una página que el navegador ya ha asentado.
+- **El envío que espera al control** (criterio 18) es un escuchador de `submit` en `root`,
+  puesto al ejecutarse `main`. Si queda algo de lo que se levanta al cargar por subir, cancela el
+  envío, espera a que termine y lo repite con `requestSubmit(submitter)`. Solo oye los formularios
+  del documento: el `submit` no cruza el shadow DOM. Un formulario dentro de un componente lo
+  envía un gesto, y ese gesto ya levanta antes a su dueño.
+- **`fud:ready` sale al terminar el segundo tiempo**, cuando los bloques están leídos, y no al
+  ejecutarse `main`.
 - **El cargador inline de la página prerenderizada se queda** (Pedro, 2026-12-10: «haz de verdad
   una solución y si no, lo dejas así»). Se buscó quitarlo sin perder el `304` y no hay forma que
   valga en todos los navegadores ni en un host estático (SDD-92: la página sale del build con su

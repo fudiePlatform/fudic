@@ -165,6 +165,37 @@ export interface HydrationOptions {
    * in parts. Its promise joins `ready`: no chunk runs before the tree stands.
    */
   readonly inject?: (map: unknown, seed: Readonly<Record<string, unknown>> | undefined) => PromiseLike<unknown>;
+  /**
+   * When the runtime does its work: everything but listening, once the browser is idle. Injected
+   * so a test can hold it, or run it at once; the default is `requestIdleCallback` with no
+   * timeout, or a `setTimeout(…, 0)` where there is none.
+   */
+  readonly idle?: (start: () => void) => void;
+}
+
+/**
+ * The browser's next idle moment. With no timeout: the page is already painted by its
+ * declarative shadow roots, and nothing the runtime does is worth taking a frame from it. A
+ * gesture does not wait for this — it starts the runtime itself.
+ */
+function onIdle(start: () => void): void {
+  if (typeof requestIdleCallback === 'function') {
+    requestIdleCallback(() => {
+      start();
+    });
+    return;
+  }
+  setTimeout(start, 0);
+}
+
+/** What the second half of installing leaves running: the capturer and the part receiver. */
+interface Started {
+  readonly cells: Cells;
+  readonly capture: (event: Event) => void;
+  readonly onPart: (block: PartBlock) => void;
+  readonly onPartsDone: () => void;
+  /** What comes up at load, while some of it is still coming up; `null` once it all is, or tried. */
+  readonly eager: () => Promise<void> | null;
 }
 
 /**
@@ -181,11 +212,91 @@ export interface Hydration {
   readonly cells: Cells;
 }
 
+/**
+ * Install hydration in two halves (§3.5 of the startup).
+ *
+ * At once, only what must not miss anything: the capture listeners on `root` and, on a page in
+ * parts, the receiver of parts, queueing them. It reads no block, raises nothing and observes
+ * nothing. Everything else — the blocks, the queued parts, what comes up at load, the viewport
+ * observer — waits for the browser's idle: the page is already painted, and running before
+ * that only takes frames from it.
+ *
+ * A gesture that arrives first does not wait: it runs the second half on the spot and is then
+ * handled as any gesture on a cold component is — captured, waited for and replayed. So is a
+ * `submit` of the document that would leave a control raised at load out of its `FormData`.
+ */
 export function installHydration(options: HydrationOptions): Hydration {
   const doc = options.document ?? document;
   const registry = options.registry ?? browserRegistry;
-  const maps = readPageMaps(doc);
   const state = instanceState();
+  let started: Started | null = null;
+  /** The parts that arrived before the second half, and whether the last one has. */
+  const early: PartBlock[] = [];
+  let earlyDone = false;
+  const boot = (): Started => {
+    started ??= startHydration(options, doc, registry, state, early, () => earlyDone);
+    return started;
+  };
+
+  if (options.parts !== undefined) {
+    void options
+      .parts({
+        document: doc,
+        onPart: (block) => {
+          if (started === null) early.push(block);
+          else started.onPart(block);
+        },
+      })
+      .then(() => {
+        if (started === null) earlyDone = true;
+        else started.onPartsDone();
+      });
+  }
+
+  const capture = (event: Event): void => {
+    boot().capture(event);
+  };
+  for (const type of CAPTURED_TYPES) {
+    options.root.addEventListener(type, capture, true);
+  }
+  // A form sent before what comes up at load is up would leave a control out of its data: the
+  // send waits for it, and goes again once it is. Only the document's own forms reach here; one
+  // inside a component is raised by the gesture that sends it.
+  options.root.addEventListener(
+    'submit',
+    (event) => {
+      const pending = boot().eager();
+      if (pending === null) return;
+      event.preventDefault();
+      const form = event.target as HTMLFormElement;
+      const submitter = (event as SubmitEvent).submitter;
+      void pending.then(() => {
+        form.requestSubmit(submitter ?? undefined);
+      });
+    },
+    true,
+  );
+
+  (options.idle ?? onIdle)(() => {
+    boot();
+  });
+  return {
+    get cells(): Cells {
+      return boot().cells;
+    },
+  };
+}
+
+/** The second half of installing: the page's blocks read, and everything that runs on them. */
+function startHydration(
+  options: HydrationOptions,
+  doc: Document,
+  registry: ElementRegistry,
+  state: ReturnType<typeof instanceState>,
+  early: readonly PartBlock[],
+  earlyDone: () => boolean,
+): Started {
+  const maps = readPageMaps(doc);
   const loader = createChunkLoader({
     resolveChunk: options.resolveChunk,
     registry,
@@ -381,9 +492,6 @@ export function installHydration(options: HydrationOptions): Hydration {
       (maps.around as readonly (string | null)[]).includes(host.localName === ROUTE_HOST ? maps.route : host.localName),
   });
 
-  for (const type of CAPTURED_TYPES) {
-    options.root.addEventListener(type, capture, true);
-  }
   // **The one hydration nobody asked for** (SDD-34 §4.5). Every other instance in this
   // framework comes up because the user touched it; a control-component comes up now,
   // because a form-associated element that is not defined is not labelable, adds nothing to
@@ -406,6 +514,8 @@ export function installHydration(options: HydrationOptions): Hydration {
   //
   // A page in parts runs this again as each part arrives (SDD-70 §4.4): the hosts of that part
   // come up with the same rules, and an id already up is skipped.
+  /** The passes of `raiseEager` still running: what a form sent now has to wait for. */
+  let eagerRunning: Promise<void> | null = null;
   const raiseEager = (): void => {
     const eagerHosts = new Map<number, Element>();
     for (const tag of maps.eager) {
@@ -437,7 +547,7 @@ export function installHydration(options: HydrationOptions): Hydration {
       }
     }
     if (eagerHosts.size > 0) {
-      void (async (): Promise<void> => {
+      const pass = (async (): Promise<void> => {
         for (const [id, host] of eagerHosts) {
           if (state.hydrated.has(id)) continue;
           // The route waits for the last part (SDD-70 §4.4), and the hosts of this one do not
@@ -449,25 +559,47 @@ export function installHydration(options: HydrationOptions): Hydration {
           await raise(host, id, NOTHING);
         }
       })();
+      // Chained after the passes before it, and cleared once the last one ends, failed or not:
+      // a form waits for what was tried, not for what succeeded.
+      const running: Promise<void> = Promise.all([eagerRunning, pass]).then(
+        () => undefined,
+        () => undefined,
+      );
+      eagerRunning = running;
+      void running.then(() => {
+        if (eagerRunning === running) eagerRunning = null;
+      });
+      // The error of a pass still reaches the console, as it did before anyone waited on it.
+      void pass.then(undefined, (error: unknown) => Promise.reject(error));
     }
   };
-  raiseEager();
   // Each part, as it arrives: into memory, its cells swept, the hosts waiting for it woken,
   // and its eager hosts up. The block and the marker are already out of the DOM.
-  if (options.parts !== undefined) {
-    const onPart = (block: PartBlock): void => {
-      maps.absorb(block);
-      cells.sweep();
-      wakeArrived();
-      raiseEager();
-    };
-    void options.parts({ document: doc, onPart }).then(() => {
-      finished = true;
-      wakeArrived();
-      markDone();
-      raiseEager();
-    });
+  const onPart = (block: PartBlock): void => {
+    maps.absorb(block);
+    cells.sweep();
+    wakeArrived();
+    raiseEager();
+  };
+  const onPartsDone = (): void => {
+    finished = true;
+    wakeArrived();
+    markDone();
+    raiseEager();
+  };
+  // What arrived before this half ran: absorbed now, in order, and the page finished if its
+  // last part is in. Then what comes up at load, once, over everything read.
+  for (const block of early) {
+    maps.absorb(block);
+    cells.sweep();
+    wakeArrived();
   }
+  if (earlyDone()) {
+    finished = true;
+    wakeArrived();
+    markDone();
+  }
+  raiseEager();
   if (options.warm !== undefined) {
     const channel = options.warm;
     // A separate axis from everything above: it observes viewports and orders network,
@@ -495,5 +627,5 @@ export function installHydration(options: HydrationOptions): Hydration {
     });
   }
   doc.dispatchEvent(new CustomEvent(READY_EVENT));
-  return { cells };
+  return { cells, capture, onPart, onPartsDone, eager: () => eagerRunning };
 }
