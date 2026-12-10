@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 import { mount } from '@fudic/testing';
-import * as MyappAccount from './myapp-account.fud';
+import * as MyappHello from './myapp-hello.fud';
 
 test('renders', async () => {
-  const t = await mount(MyappAccount);
+  const t = await mount(MyappHello);
   expect(t.host).toBeInTheDocument();
 });

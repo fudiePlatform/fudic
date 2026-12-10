@@ -657,6 +657,40 @@ export const CHECKS = {
     { path: '/about', contains: ['<h1>About</h1>'] },
     { path: '/nope', status: 404, contains: ['<title>404 Not Found</title>'] },
   ],
+  services: [
+    {
+      path: '/',
+      contains: [
+        '<h1>Home</h1><myapp-product data-fud-id="0" data-fud-adopt="base button p">',
+        '<p>Coffee beans</p> <button type="button">Add to cart</button> <p>Items in your cart: 0</p>',
+        '<p>Green tea</p> <button type="button">Add to cart</button> <p>Items in your cart: 0</p>',
+      ],
+    },
+  ],
+  providers: [
+    {
+      path: '/',
+      contains: [
+        '<myapp-shop data-fud-adopt="base p" data-fud-ioc="1">',
+        '<myapp-shop data-fud-adopt="base p" data-fud-ioc="2">',
+        '<script type="application/json" id="fud-ioc">[[-1,0,0],["","myapp-shop","myapp-shop"]]</script>',
+        '<myapp-product data-fud-id="3" data-fud-adopt="base button p">',
+      ],
+      absent: ['<myapp-shop data-fud-id'],
+    },
+  ],
+  'server-di': [
+    {
+      path: '/?user=Ana',
+      contains: [
+        '<p>Hello, Ana.</p> <button type="button">Wave</button>',
+        '<script type="application/json" id="fud-di">{"user":"Ana"}</script>',
+      ],
+      absent: ['id="fud-ioc"'],
+    },
+    { path: '/?user=Luis', contains: ['<p>Hello, Luis.</p>'] },
+    { path: '/', contains: ['<p>Hello, guest.</p>'] },
+  ],
   'security-headers': [
     {
       path: '/',

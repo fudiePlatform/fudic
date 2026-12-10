@@ -46,42 +46,44 @@
     <li>Ver que cada petición tiene sus propias instancias, aunque haya un <code>await</code> por medio.</li>
     <li>Ver que al navegador viaja el valor, y que con él construye la misma sesión.</li>
   </ul>
-  <p>Necesitas Node.js 22.12 o posterior, pnpm y <code>curl</code> 7.68 o posterior. Un componente que provee un servicio está en <a href="/tutorials/providers">Un servicio compartido por quien no se ve</a>, y el <code>load</code> de una página, en <a href="/docs/routing/data">Los datos de la página</a>.</p>
+  <p>Necesitas Node.js 22.12 o posterior, pnpm y <code>curl</code> 7.68 o posterior. Un servicio para toda la página está en <a href="/tutorials/services">Un servicio inyectado</a>, y el <code>load</code> de una página, en <a href="/docs/routing/data">Los datos de la página</a>.</p>
 </section>
 
 <h2 id="create">1. Crea la app y sus piezas</h2>
 
-<p>Una sesión que provee una cuenta, el contrato de la página de inicio con su <code>load</code>, la cuenta enlazada desde esa página y el saludo que va dentro de la cuenta:</p>
+<p>Una sesión para toda la página, el contrato de la página de inicio con su <code>load</code> y el saludo, enlazado desde esa página:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
-npx fudic g service session --provided
+npx fudic g service session
 npx fudic g api src/routes/index.fud
-npx fudic g component account --in src/routes/index.fud
-npx fudic g component hello</code></pre>
+npx fudic g component hello --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <pre class="output"><code>Created service Session in src/services/
-  session.service.ts         class Session, provided by a component: provide(Session) for its subtree
+  session.service.ts         class Session, registered in the root: inject(Session) anywhere
   session.service.test.ts    unit test
 
   Added @@fudic/di 0.0.1 to my-app (it was not there)</code></pre>
+
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida.</p>
 
 <h2 id="publish">2. Una sesión hecha de un valor publicado</h2>
 
 <p>La sesión no recibe el nombre por constructor: lo pide con <code>inject</code> a un token, el valor con nombre que el servidor publica. Si nadie lo publica, es <code>guest</code>:</p>
 
 <ui-code .path="src/services/session.service.ts">
-<pre><code>import &#123; inject, token &#125; from '@@fudic/di';
+<pre><code>import &#123; inject, Service, token &#125; from '@@fudic/di';
 
 // The name the server publishes for each request: the browser builds its Session from it.
 export const USER = token&lt;string&gt;('user');
 
-// A component provides it with provide(): that component and the ones under it share one.
+// One for the whole app: inject(Session) gives every component the same instance.
 export class Session &#123;
   readonly name = inject(USER, &#123; optional: true &#125;) ?? 'guest';
-&#125;</code></pre>
+&#125;
+Service(Session);</code></pre>
 </ui-code>
 
 <p>El <code>load</code> lee el nombre de la URL, espera un segundo, como si consultara una base de datos, y lo publica bajo <code>USER</code>. Es <code>ssr</code> porque cambia en cada petición:</p>
@@ -105,24 +107,7 @@ load.handle(async (ctx) =&gt; &#123;
 &#125;);</code></pre>
 </ui-code>
 
-<p>La cuenta provee la sesión a lo que tiene dentro, y el saludo la pide:</p>
-
-<ui-code .path="src/components/myapp-account/myapp-account.fud">
-<pre><code>&lt;link rel="component" href="../myapp-hello/myapp-hello.fud"&gt;
-
-@@code &#123;
-  import &#123; provide &#125; from "@@fudic/di";
-  import &#123; Session &#125; from "../../services/session.service";
-
-  provide(Session, () =&gt; new Session());
-&#125;
-
-&lt;myapp-account&gt;
-  &lt;template shadowrootmode="open"&gt;
-    &lt;myapp-hello&gt;&lt;/myapp-hello&gt;
-  &lt;/template&gt;
-&lt;/myapp-account&gt;</code></pre>
-</ui-code>
+<p>El saludo pide la sesión:</p>
 
 <ui-code .path="src/components/myapp-hello/myapp-hello.fud">
 <pre><code>@@code &#123;
@@ -147,10 +132,10 @@ load.handle(async (ctx) =&gt; &#123;
 &lt;/myapp-hello&gt;</code></pre>
 </ui-code>
 
-<p>Escribe la cuenta en la página, debajo del título:</p>
+<p>Escribe el saludo en la página, debajo del título:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;myapp-account&gt;&lt;/myapp-account&gt;</code></pre>
+<pre><code>&lt;myapp-hello&gt;&lt;/myapp-hello&gt;</code></pre>
 </ui-code>
 
 <p>Arranca <code>npx fudic dev</code> y pide la página como Ana:</p>
@@ -179,7 +164,9 @@ load.handle(async (ctx) =&gt; &#123;
 <p>Mira qué pasaría con una variable de módulo. Cambia el servicio y el <code>load</code> por estos, que están mal a propósito:</p>
 
 <ui-code .path="src/services/session.service.ts">
-<pre><code>// Wrong on purpose: one variable for every request of the server.
+<pre><code>import &#123; Service &#125; from '@@fudic/di';
+
+// Wrong on purpose: one variable for every request of the server.
 let current = 'guest';
 
 export function setCurrent(user: string): void &#123;
@@ -188,7 +175,8 @@ export function setCurrent(user: string): void &#123;
 
 export class Session &#123;
   readonly name = current;
-&#125;</code></pre>
+&#125;
+Service(Session);</code></pre>
 </ui-code>
 
 <ui-code .path="src/server/routes/index.ts">
@@ -231,6 +219,6 @@ Ana waved from the browser.</code></pre>
 
 <h2 id="solution">Solución</h2>
 
-<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/server-di" target="_blank" rel="noopener">la solución de Proveedores en el servidor, por petición, en GitHub</a>. Compara tu <code>session.service.ts</code> y tu <code>src/server/routes/index.ts</code> con los suyos. Su <code>session.service.test.ts</code> prueba la sesión con un contenedor sembrado, como lo siembra el servidor.</p>
+<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/server-di" target="_blank" rel="noopener">la solución de Proveedores en el servidor, por petición, en GitHub</a>. Compara tu <code>session.service.ts</code> y tu <code>src/server/routes/index.ts</code> con los suyos.</p>
 
 @render pager(prev: "/tutorials/providers", prevTitle: "Un servicio compartido por quien no se ve", next: "/tutorials/two-languages", nextTitle: "Tu app en dos idiomas")

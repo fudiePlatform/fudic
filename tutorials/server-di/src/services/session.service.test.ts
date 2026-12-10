@@ -1,15 +1,8 @@
 import { expect, test } from 'vitest';
-import { createRoot, injectFrom, provideIn } from '@fudic/di';
+import { createRoot, injectFrom } from '@fudic/di';
 import { Session } from './session.service';
 
-test('takes its name from what the server published', () => {
-  const root = createRoot({ user: 'Ana' });
-  provideIn(root, Session, () => new Session());
-  expect(injectFrom(root, Session).name).toBe('Ana');
-});
-
-test('is a guest when nothing was published', () => {
-  const root = createRoot();
-  provideIn(root, Session, () => new Session());
-  expect(injectFrom(root, Session).name).toBe('guest');
+// Built by a container, as inject(Session) builds it: an inject() in one of its fields finds one.
+test('creates a Session', () => {
+  expect(injectFrom(createRoot(), Session)).toBeInstanceOf(Session);
 });

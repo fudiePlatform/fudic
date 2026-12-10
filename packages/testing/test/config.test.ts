@@ -71,6 +71,8 @@ describe('fudicTest', () => {
     // SDD-66: the registry every server function fills, which loads by import() what it is handed.
     expect(INLINE.test('/p/node_modules/@fudic/http/dist/contract/index.js')).toBe(true);
     expect(INLINE.test('/p/node_modules/@fudic/forms/dist/index.js')).toBe(true);
+    // A page with owners: `installPage` imports their IoC modules with an `import()` of its own (hallazgo 146).
+    expect(INLINE.test('/p/node_modules/@fudic/di/dist/page.js')).toBe(true);
     expect(INLINE.test('/p/node_modules/vite/index.js')).toBe(false);
     expect(INLINE.test('/p/node_modules/@fudic/vite/dist/index.js')).toBe(false);
   });

@@ -35,9 +35,10 @@ export const SETUP = sibling('setup');
  * `@fudic/http` and `@fudic/forms` too (SDD-66): the server root and every `fudic:<id>` register
  * into them, and they load what they were handed through `import()`. Handed to Node, that import
  * is Node's, which knows no `fudic:` scheme — so an app with a `.fudapi` or a form, installed from
- * a registry, failed every test that visits a page.
+ * a registry, failed every test that visits a page. `@fudic/di` for the same reason: `installPage`
+ * imports the IoC module of each owner of a page, so a page with one never hydrated.
  */
-export const INLINE = /node_modules[\\/](?:\.fudic-test|@fudic[\\/](?:testing|http|forms))[\\/]/u;
+export const INLINE = /node_modules[\\/](?:\.fudic-test|@fudic[\\/](?:testing|http|forms|di))[\\/]/u;
 
 /** The pages the harness writes to its cache to mount, lay out or render a snippet in. */
 export const HOST_PAGES = /node_modules[\\/]\.fudic-test[\\/]/u;

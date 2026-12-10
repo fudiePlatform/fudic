@@ -1637,6 +1637,16 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `@fudic/di`, como `inject()`: `injectFrom(createRoot(), Cart)`, o con `provideIn` si es
   `--provided`, así que un `inject()` en un campo encuentra uno. Las soluciones de `providers` y
   `services` llevan el test nuevo.
+- **Vuelto a comprobar** el 2026-12-10, rehaciendo `providers`: la parte del componente no está
+  resuelta. Con `fudic g service cart --provided`, `fudic g component product` y un
+  `inject(Cart)` en el producto, el test que genera la CLI (`mount(MyappProduct)`, sin
+  `providers`) falla en `fudic test` con `Error: no registration for Cart` (`resolve.ts:78`, en el
+  render del `inject`). Ya no es `FUD0680`, pero el componente no se monta solo. Con
+  `providers: [{ provide: Cart, use: () => new Cart() }]` sí pasa, clic incluido. Su `.fudspec`
+  generado (`present myapp-product`) da error en `fudic spec`: `the page /myapp-product/renders
+  answered 500`, y un fixture de componente no admite `services` (solo los de página y flujo).
+  El tutorial genera el producto con `--skip-test --skip-spec` y lo dice: el test de la tienda lo
+  monta dentro.
 
 ## 87. Sin un componente dueño en la página, el navegador tira lo que publicó el servidor
 
@@ -2864,3 +2874,26 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   el texto del contrato tal como está escrito, para quien no es una página, y el navegador lo
   cambia por el de su idioma. «Funciones de servidor» y el comentario de `fails.ts` lo dicen ahora
   así.
+
+## 146. En un proyecto instalado, un test no hidrata una página con un componente que provee
+
+- **Qué pasó.** Rehaciendo el tutorial `providers` (2026-12-10), con dos `<myapp-shop>` que hacen
+  `provide(Cart, …)` y dos `<myapp-product>` con `inject(Cart)` cada uno. Un test con
+  `visit('/')` (o `mount(MyappShop)`) que pulsa **Add** en un producto no repinta nada, y vitest da
+  un `Unhandled Rejection` por clic: `ERR_UNSUPPORTED_ESM_URL_SCHEME … Received protocol 'c:'`. Sin
+  dueño en la página (`services`, `server-di`) el mismo tipo de test funciona.
+- **Por qué.** El árbol de contenedores lo levanta `installPage` de `@fudic/di/page`, que importa el
+  módulo IoC de cada dueño con un `import()` propio (`packages/di/src/page.ts:118`). En el repo,
+  `@fudic/di` no está en `node_modules` y vitest lo procesa; en un proyecto instalado está en
+  `node_modules` y no lo procesa, así que ese `import()` es el de Node, con la ruta del fichero
+  (`c:/…/myapp-shop.fud?ioc`). `fudicTest()` solo procesa `@fudic/testing`, `http` y `forms`
+  (`INLINE`, `packages/testing/src/config.ts:40`).
+- **Comprobado.** Añadiendo `di` a esa expresión en el `vitest.config.ts` del proyecto, el mismo
+  test pasa: Shopping cart con 2 en sus dos productos y Wish list con 1.
+- **Cómo se resolvió en el tutorial.** No hace falta: el tutorial no escribe ese test. Sin él, nada
+  automático comprueba que cada tienda tiene su carrito en el navegador.
+- **Qué debería hacer.** Que `fudicTest()` procese también `@fudic/di` (añadirlo a `INLINE`), o que
+  el arnés le pase a `installPage` un `import` que pase por el grafo de vitest.
+- **Resuelto el 2026-12-10.** `fudicTest()` procesa también `@fudic/di`, así que el `import()` de
+  `installPage` pasa por el grafo de vitest en un proyecto instalado
+  (`packages/testing/test/config.test.ts`).

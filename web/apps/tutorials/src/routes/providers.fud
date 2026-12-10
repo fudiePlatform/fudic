@@ -54,11 +54,11 @@
 <p>Esta vez el carrito no es de toda la página: lo provee un componente. Pídelo con <code>--provided</code>, y genera la tienda, enlazada desde la página de inicio, y el producto:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g service cart --provided
 npx fudic g component shop --in src/routes/index.fud
-npx fudic g component product</code></pre>
+npx fudic g component product --skip-test --skip-spec</code></pre>
 </ui-code>
 
 <pre class="output"><code>Created service Cart in src/services/
@@ -67,16 +67,19 @@ npx fudic g component product</code></pre>
 
   Added @@fudic/di 0.0.1 to my-app (it was not there)</code></pre>
 
-<p>El servicio sale sin <code>Service(Cart)</code>: nadie lo registra para toda la página. Dale una lista y un método que añade y devuelve cuántos hay:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El producto va sin test ni criterios propios: solo tiene carrito dentro de una tienda, y el test de la tienda ya lo monta dentro.</p>
+
+<p>El servicio sale sin <code>Service(Cart)</code>: nadie lo registra para toda la página. Dale una lista de productos en un signal y un método que añade uno:</p>
 
 <ui-code .path="src/services/cart.service.ts">
-<pre><code>// A component provides it with provide(): that component and the ones under it share one.
-export class Cart &#123;
-  readonly items: string[] = [];
+<pre><code>import &#123; signal &#125; from '@@fudic/core';
 
-  add(name: string): number &#123;
-    this.items.push(name);
-    return this.items.length;
+// A component provides it with provide(): that component and the ones under it share one.
+export class Cart &#123;
+  readonly items = signal&lt;string[]&gt;([]);
+
+  add(name: string): void &#123;
+    this.items.set([...this.items(), name]);
   &#125;
 &#125;</code></pre>
 </ui-code>
@@ -87,25 +90,18 @@ export class Cart &#123;
 
 <ui-code .path="src/components/myapp-product/myapp-product.fud">
 <pre><code>@@code &#123;
-  import &#123; signal &#125; from "@@fudic/core";
   import &#123; inject &#125; from "@@fudic/di";
   import &#123; Cart &#125; from "../../services/cart.service";
 
   const &#123; name = "" &#125; = props&lt;&#123; name?: string &#125;&gt;();
   const cart = inject(Cart);
-  const message = signal("");
-
-  function buy() &#123;
-    const count = cart.add(name);
-    message.set(`Added. Items: $&#123;count&#125;`);
-  &#125;
 &#125;
 
 &lt;myapp-product&gt;
   &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="button p"&gt;
     &lt;p&gt;@@name&lt;/p&gt;
-    &lt;button type="button" @@click=@@buy&gt;Add&lt;/button&gt;
-    &lt;p&gt;@@message()&lt;/p&gt;
+    &lt;button type="button" @@click=@@cart.add(name)&gt;Add&lt;/button&gt;
+    &lt;p&gt;Items: @@cart.items().length&lt;/p&gt;
   &lt;/template&gt;
 &lt;/myapp-product&gt;</code></pre>
 </ui-code>
@@ -153,15 +149,16 @@ export class Cart &#123;
 
 <pre class="output"><code>Shopping cart
 Coffee beans
-Added. Items: 1
+Items: 2
 Green tea
-Added. Items: 2
+Items: 2
 Wish list
 Coffee beans
+Items: 1
 Green tea
-Added. Items: 1</code></pre>
+Items: 1</code></pre>
 
-<p>Los dos productos de Shopping cart comparten un carrito, y el de Wish list empieza en 1: es otro. <code>inject(Cart)</code> sube desde el producto y se queda con el dueño más cercano, su tienda. La instancia se crea la primera vez que alguien la pide.</p>
+<p>Los dos productos de Shopping cart comparten un carrito, y los de Wish list tienen otro, que empezó en 0. <code>inject(Cart)</code> sube desde el producto y se queda con el dueño más cercano, su tienda. La instancia se crea la primera vez que alguien la pide.</p>
 
 <h2 id="source">4. El dueño no se hidrata</h2>
 
@@ -173,16 +170,19 @@ Added. Items: 1</code></pre>
 
 <pre class="output"><code>&lt;script type="application/json" id="fud-ioc"&gt;[[-1,0,0],["","myapp-shop","myapp-shop"]]&lt;/script&gt;</code></pre>
 
-<p>El navegador no encuentra al dueño subiendo por el DOM, porque la tienda nunca ejecuta una línea allí. El servidor anota quién es dueño de quién, y el navegador reconstruye con esa nota un contenedor por tienda. Tras <code>pnpm build</code> y <code>npx fudic preview</code>, la pestaña Red solo descarga de la tienda su fábrica, <code>myapp-shop.ioc-….js</code>, que llama al <code>provide</code>. El componente, <code>h/myapp-shop-….js</code>, no se descarga nunca.</p>
+<p>El navegador no encuentra al dueño subiendo por el DOM, porque la tienda nunca ejecuta una línea allí. El servidor anota quién es dueño de quién, y el navegador reconstruye con esa nota un contenedor por tienda. Tras <code>npx fudic build</code> y <code>npx fudic preview</code>, la pestaña Red solo descarga de la tienda su fábrica, <code>h/myapp-shop.ioc-….js</code>, y el trozo que llama al <code>provide</code>, <code>myapp-shop-….js</code>. El componente, <code>h/myapp-shop-….js</code>, no se descarga nunca.</p>
 
 <h2 id="twice">5. Proveerlo dos veces</h2>
 
-<p>Copia la línea del <code>provide</code> en la tienda, para que salga dos veces, y recarga. La página responde <code>500</code>, y la terminal dice por qué, seguido de la pila de Vite:</p>
+<p>Copia la línea del <code>provide</code> en la tienda, para que salga dos veces, y guarda. El editor subraya el <code>Cart</code> del segundo <code>provide</code>, y la terminal de <code>fudic dev</code> dice por qué:</p>
 
-<pre class="output"><code>  my-app   11:54:34 [vite] (ssr) Error when evaluating SSR module fudic-wrapper:/: src/components/myapp-shop/myapp-shop.fud:9:11 - error FUD0684: `Cart` is provided twice in this @@code: the second registration replaces the first, and one of the two factories never runs.
-  my-app     https://fudic.dev/docs/reference/diagnostics/FUD0684</code></pre>
+<pre class="output"><code>  my-app   src/components/myapp-shop/myapp-shop.fud:9:11 - error FUD0684: `Cart` is provided twice in this @@code: the second registration replaces the first, and one of the two factories never runs.
+  my-app     9    provide(Cart, () =&gt; new Cart());
+  my-app                  ────
+  my-app     https://fudic.dev/docs/reference/diagnostics/FUD0684
+  my-app   the typecheck failed: 1 error in 1 file</code></pre>
 
-<p>La segunda reemplazaría a la primera, así que una de las dos funciones no se ejecutaría nunca. Borra la copia y la página vuelve.</p>
+<p>La segunda reemplazaría a la primera, así que una de las dos funciones no se ejecutaría nunca. Si recargas, la página responde <code>500</code> con el mismo error. Borra la copia, y la terminal dice <code>the typecheck is clean again</code>.</p>
 
 <p>Un servicio de toda la página no puede pedir el carrito de una tienda: viviría más que ella. Esa regla y cómo se busca un servicio están en <a href="/docs/di/providers">Dueños y subárboles</a>.</p>
 

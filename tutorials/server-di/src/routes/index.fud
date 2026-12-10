@@ -1,5 +1,5 @@
 <link rel="layout" href="../layouts/_layout.fud">
-<link rel="component" href="../components/myapp-account/myapp-account.fud">
+<link rel="component" href="../components/myapp-hello/myapp-hello.fud">
 <link rel="server" href="./index.fudapi">
 
 <head>
@@ -7,4 +7,4 @@
 </head>
 
 <h1>Home</h1>
-<myapp-account></myapp-account>
+<myapp-hello></myapp-hello>

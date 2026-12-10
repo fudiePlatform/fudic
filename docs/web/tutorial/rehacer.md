@@ -32,7 +32,7 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 | 12 | form-events, form-control, custom-rules | Hecha | ver git log | 144 y 104 vuelto a salir (arreglados) |
 | 13 | server-functions, task, json-api, server-types | Hecha | ver git log | 145 (arreglado: la Documentación) |
 | 14 | middlewares, pipes, session, live-search, production-server | Hecha | ver git log | ninguno |
-| 15 | services, providers, server-di | Pendiente | | |
+| 15 | services, providers, server-di | Hecha | ver git log | 146 (arreglado), 86 vuelto a salir |
 | 16 | two-languages, localized-urls, plurals-and-formats | Pendiente | | |
 | 17 | service-worker, offline, isomorphic | Pendiente | | |
 | 19 | caching, lighthouse, baseline, workspace | Pendiente | | |

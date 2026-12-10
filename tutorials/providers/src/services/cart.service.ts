@@ -1,9 +1,10 @@
+import { signal } from '@fudic/core';
+
 // A component provides it with provide(): that component and the ones under it share one.
 export class Cart {
-  readonly items: string[] = [];
+  readonly items = signal<string[]>([]);
 
-  add(name: string): number {
-    this.items.push(name);
-    return this.items.length;
+  add(name: string): void {
+    this.items.set([...this.items(), name]);
   }
 }
