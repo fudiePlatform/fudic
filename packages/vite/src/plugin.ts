@@ -1730,6 +1730,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
               warms: routeWarmTags(rb.absPath, io, rb.route.pattern)
                 .map((tag) => `${dir}${tag}`)
                 .filter((tag) => !raised.has(tag)),
+              // And what it raises at load: the head preloads their files, so the table does not.
+              loads: load,
             },
             params,
           );
@@ -2676,12 +2678,24 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //     The pieces go once, under `"*"`, and the channel adds them to the graph of any tag:
       //     every chunk hydrates on the same runtime, so they are the one list every entry
       //     repeated.
+      //     And nothing the head already preloads: what the runtime asks for at idle, and the
+      //     files of what the page raises at load (the token's second list).
+      const idleAll = idlePieces('');
       const graphLiteral = (list: string): string => {
-        const tags = list.split(',').filter((tag) => tag !== '');
-        const pieces = [...new Set(tags.flatMap((tag) => piecesOf.get(tag)!))].toSorted((a, b) => a.localeCompare(b));
+        const [warmList = '', loadList = ''] = list.split('|');
+        const tags = warmList.split(',').filter((tag) => tag !== '');
+        const preloaded = new Set([
+          ...idleAll,
+          ...loadList.split(',').filter((tag) => tag !== '').flatMap((tag) => filesOf.get(tag) ?? []),
+        ]);
+        const fresh = (url: string): boolean => !preloaded.has(url);
+        const pieces = [...new Set(tags.flatMap((tag) => piecesOf.get(tag)!))]
+          .filter(fresh)
+          .toSorted((a, b) => a.localeCompare(b));
         const entries = tags.flatMap((tag) => {
-          const files = chunkFilesOf.get(tag)!.slice(1);
-          return files.length === 0 ? [] : [[tag, files] as const];
+          const files = chunkFilesOf.get(tag)!.slice(1).filter(fresh);
+          // Keyed as the channel is asked: the tag, without the directory of its language.
+          return files.length === 0 ? [] : [[tag.slice(tag.lastIndexOf('/') + 1), files] as const];
         });
         return JSON.stringify(
           JSON.stringify(Object.fromEntries([...(pieces.length === 0 ? [] : [['*', pieces] as const]), ...entries])),

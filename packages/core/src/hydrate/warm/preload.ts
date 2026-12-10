@@ -33,24 +33,17 @@ export interface PreloadChannelConfig {
   /** The document whose `<head>` carries the links and which receives `fud:warmed`. */
   readonly document?: Document;
   /**
-   * The graph of each chunk the channel is asked to warm, by URL. A promise because, with no
-   * worker, it comes from fetching the manifest. Absent in dev.
-   *
-   * It does not reject: a graph that cannot be read is an empty one, and the channel then
-   * preloads the chunk alone.
+   * What each tag the page can warm loads besides its own chunk, by the name the runtime asks for
+   * it, written into the page by the build: only what its head does not preload already. Under
+   * `"*"`, what any of them loads, named once. Absent in dev, where the graph is the source tree.
    */
-  readonly graph?: (chunkUrl: string) => Promise<readonly string[]>;
-  /**
-   * The runtime pieces every chunk's first hydration loads, named once by the page instead of in
-   * the graph of each tag. They join the graph of any chunk the channel warms.
-   */
-  readonly runtime?: readonly string[];
+  readonly graphs?: Readonly<Record<string, readonly string[]>>;
 }
 
 export function createPreloadWarmChannel(config: PreloadChannelConfig = {}): WarmChannel {
   const doc = config.document ?? document;
-  const { graph } = config;
-  const runtime = config.runtime ?? [];
+  const graphs = config.graphs ?? {};
+  const shared = graphs['*'] ?? [];
   /** Absolute URL → whether its preload landed. One link per URL, whoever asked first. */
   const placed = new Map<string, Promise<boolean>>();
 
@@ -97,16 +90,12 @@ export function createPreloadWarmChannel(config: PreloadChannelConfig = {}): War
         // Parallel by contract (§3): the order builds both arrays in one pass, so an
         // index that exists in one exists in the other.
         const tag = tags[index]!;
-        // The chunk at once, its graph when it is known: the manifest is not on the
-        // chunk's critical path.
-        const files = [
-          preload(url),
-          ...(graph === undefined ? [] : [graph(url).then((deps) => Promise.all([...deps, ...runtime].map(preload)))]),
-        ];
+        // The chunk and its graph, in the same batch.
+        const files = [url, ...(graphs[tag] ?? []), ...shared].map(preload);
         // Announced once every file of the tag has landed, the ones that were already there
         // included; one that failed keeps the tag unannounced — the worker's rule.
         void Promise.all(files).then((landed) => {
-          if (landed.flat().every(Boolean)) announceWarmed(doc, tag);
+          if (landed.every(Boolean)) announceWarmed(doc, tag);
         });
       });
     },

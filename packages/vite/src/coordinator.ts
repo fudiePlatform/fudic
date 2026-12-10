@@ -94,6 +94,11 @@ export interface RouteFacts {
    * part of what the route needs, and the name is the hash of the source.
    */
   readonly warms?: readonly string[];
+  /**
+   * What the page raises at load (`routeLoadTags`), whose files its head preloads: the table
+   * leaves them out, so no file is named twice.
+   */
+  readonly loads?: readonly string[];
 }
 
 /**
@@ -104,7 +109,8 @@ export interface RouteFacts {
 export const GRAPH_TOKEN = '__fudic_graph__:';
 
 /** The literal of `tags` as the coordinator's source writes it. */
-export const graphToken = (tags: readonly string[]): string => JSON.stringify(`${GRAPH_TOKEN}${tags.join(',')}`);
+export const graphToken = (tags: readonly string[], loads: readonly string[] = []): string =>
+  JSON.stringify(`${GRAPH_TOKEN}${tags.join(',')}|${loads.join(',')}`);
 
 /** The placeholder in any quoting a minifier may have chosen, with its tags. */
 export const GRAPH_TOKEN_RE = /(["'`])__fudic_graph__:([^"'`]*)\1/gu;
@@ -202,8 +208,6 @@ function coordinatorSource(facts: RouteFacts, params: CoordinatorParams): string
   if (facts.injects) wanted.push([pieces.di, '$di']);
   if (facts.parted === true) wanted.push([pieces.parts, '$parts']);
   if (chunks.mode === 'build') wanted.push([pieces.urls, '$resolver']);
-  // The name of a chunk off its URL travels in the same piece as the arithmetic (BUG-53 §3).
-  if (graph !== undefined) wanted.push([{ from: pieces.urls.from, name: 'hydrateNameOf' }, '$nameOf']);
 
   // ONE statement per source. In a build every piece is its own URL and this changes nothing;
   // in dev two of them come out of `@fudic/core`, and two imports of one module would be a
@@ -240,12 +244,9 @@ function coordinatorSource(facts: RouteFacts, params: CoordinatorParams): string
         `// them. Written into this module by the build, for this route's tags only — the page`,
         `// never downloads the manifest, which holds the graph of every tag of the application.`,
         `// Same build as this file by construction: both carry its id.`,
-        `// The runtime pieces go once, under "*", and the channel adds them to every tag's graph.`,
-        `const $graphs = JSON.parse(${graphToken(graph)});`,
-        `const $graph = (url) => {`,
-        `  const name = $nameOf($urls, url, document.baseURI);`,
-        `  return Promise.resolve((name === undefined ? undefined : $graphs[name]) ?? []);`,
-        `};`,
+        `// By the tag the channel is asked for, and nothing the head preloads already; what any of`,
+        `// them loads goes once, under "*".`,
+        `const $graphs = JSON.parse(${graphToken(graph, facts.loads ?? [])});`,
       );
     }
   } else {
@@ -271,7 +272,7 @@ function coordinatorSource(facts: RouteFacts, params: CoordinatorParams): string
     `  resolveChunk: $chunk,`,
     ...(warmsNothing
       ? []
-      : [graph === undefined ? `  warm: $warm(),` : `  warm: $warm({ graph: $graph, runtime: $graphs["*"] ?? [] }),`]),
+      : [graph === undefined ? `  warm: $warm(),` : `  warm: $warm({ graphs: $graphs }),`]),
     // The injection tree has to stand before the first component wakes up. The runtime stands
     // it from the map and the seed the page published, read into memory with the rest of its
     // blocks (SDD-70 §4.4) — after the last part, on a page in parts — and holds every chunk

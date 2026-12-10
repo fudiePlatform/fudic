@@ -415,6 +415,12 @@ Nada.
   esté en dos piezas. `install` devuelve `started`, una promesa con las celdas.
 - **El `103` no lleva los dos scripts de entrada.** Su `<script>` lleva `integrity` y un `Link`
   no puede llevarlo: el navegador descargaba `main` dos veces y avisaba de una precarga sin usar.
+- **La tabla de `main.js` no nombra nada que el `<head>` precargue** (Pedro, 2026-12-10, al ver la
+  portada de `/docs`). Ni lo que el runtime pide en idle (`start` y lo que importa) ni los
+  ficheros de lo que se levanta al cargar. En la primera versión, `"*"` repetía once piezas del
+  `<head>`. La tabla va por el nombre del tag que se pide al canal, y el canal la consulta él
+  mismo. `main.js` ya no importa `hydrateNameOf` ni lleva la función que traducía URLs. Si a
+  ningún tag le queda nada, la tabla sale vacía y el canal solo precarga el chunk del tag.
 - **La lista de un chunk de librería sale de su código.** El bundler da como imports todas las
   piezas que el shim podría ofrecer, no las que el chunk usa. Por eso la portada precargaba casi
   todo el runtime, y las piezas que ninguna página enlaza no se copiaban: eran los 404.
