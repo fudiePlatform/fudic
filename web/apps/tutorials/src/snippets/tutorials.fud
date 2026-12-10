@@ -8,7 +8,7 @@
 @snippet tutorial(slug: string, title: string, level: string, current: string, written: boolean = true) {
   <li>
     @if (written) {
-      <a href=@("/tutorials/" + slug) aria-current=@(slug === current ? "page" : false)><span class="name">@title</span> <span class="level" data-level=@level>@(level === "beginner" ? "Principiante" : level === "intermediate" ? "Intermedio" : "Avanzado")</span></a>
+      <a href=@("/tutorials/" + slug) aria-current=@(slug === current ? "page" : null)><span class="name">@title</span> <span class="level" data-level=@level>@(level === "beginner" ? "Principiante" : level === "intermediate" ? "Intermedio" : "Avanzado")</span></a>
     } else {
       <span class="soon"><span class="name">@title</span> <span class="level" data-level=@level>@(level === "beginner" ? "Principiante" : level === "intermediate" ? "Intermedio" : "Avanzado")</span> <span class="when">pronto</span></span>
     }
