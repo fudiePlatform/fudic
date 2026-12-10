@@ -71,7 +71,7 @@
 
 <ol class="flow">
   <li>La página se ve y se lee. No se ha ejecutado JavaScript.</li>
-  <li><code>fudic-main.js</code> escucha los eventos en fase de captura, sin descargar ningún componente.</li>
+  <li><code>fudic-main.js</code> escucha los eventos en fase de captura, sin descargar ningún componente. El resto de su trabajo espera a que el navegador esté libre.</li>
   <li>Cuando la primera instancia de un tag entra en pantalla, el chunk de ese tag se descarga en segundo plano.</li>
   <li>En el primer clic, tecla o foco, el componente despierta. Si su chunk aún no había llegado, Fudic cancela el evento, termina la descarga, despierta el componente y repite el evento: ningún clic se pierde.</li>
 </ol>
@@ -87,9 +87,20 @@
   <li>los controles de formulario, porque un control a medio despertar no tiene etiqueta ni validez (<a href="/docs/forms/form-associated">Controles form-associated</a>).</li>
 </ul>
 
+<p>Despiertan cuando el navegador queda libre. Con cada uno despierta el componente más externo que lo contiene, y con él todo lo que este pinta dentro.</p>
+
 <h2 id="javascript">El JavaScript que llega</h2>
 
 <p>Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no carga ni el runtime. Lo cuenta <a href="/docs/performance">Qué la hace rápida</a>.</p>
+
+<p>El <code>&lt;head&gt;</code> precarga la página en dos prioridades:</p>
+
+<ul>
+  <li><strong>Normal</strong>: lo que importa <code>fudic-main.js</code>, que es lo que escucha el primer gesto. El <code>103 Early Hints</code> lleva la misma lista.</li>
+  <li><strong>Baja</strong>: los chunks de lo que despierta al cargar, con sus piezas. Hacen falta cuando el navegador queda libre, no antes de pintar.</li>
+</ul>
+
+<p>Lo que entra en pantalla después se descarga también en prioridad baja, cuando el navegador queda libre.</p>
 
 <h2 id="details">Detalles</h2>
 
@@ -104,6 +115,7 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM#declaratively_with_html" target="_blank" rel="noopener">Declarative Shadow DOM</a>: por qué el componente se ve antes de despertar.</li>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/define" target="_blank" rel="noopener"><code>customElements.define()</code></a>: registrar un tag activa todas sus instancias.</li>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#usecapture" target="_blank" rel="noopener">La fase de captura</a>: dónde escucha Fudic el primer gesto.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/fetchpriority" target="_blank" rel="noopener"><code>fetchpriority</code></a>: la prioridad baja de una precarga.</li>
 </ul>
 
 @render pager(prev: "/docs/architecture", prevTitle: "Dónde se pinta", next: "/docs/architecture/server", nextTitle: "La frontera con el servidor")

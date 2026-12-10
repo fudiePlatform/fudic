@@ -4,7 +4,7 @@
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 20 / 31 — `Listo` (2026-12-10).
+> **Progreso:** 22 / 31 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que carga una página (fase 1), porque la librería publicada (fase 3) cambia
 > las URLs que esas listas nombran, y es más fácil comprobarlas antes. Después el arranque (fase 2),
@@ -48,7 +48,7 @@
   de después, al llegar (criterio 17).
 - [x] **11. Lo que se levanta al cargar, en idle**: `raiseEager` en el segundo tiempo, y un envío de
   formulario antes del idle espera al control (criterio 18).
-- [ ] **12. Tests de la fase**: `@fudic/core` al 100 % en lo nuevo; los e2e de `examples/basic` en
+- [x] **12. Tests de la fase**: `@fudic/core` al 100 % en lo nuevo; los e2e de `examples/basic` en
   verde.
 
 ## Fase 3 — La librería, una vez por versión
@@ -92,7 +92,7 @@
 - [ ] **28. Los tutoriales cuya salida cambia** (`early-hints`, `hydration`, `lifecycle`,
   `route-signals`, `page-maps`): se rehacen con la salida real. Antes se avisa a la sesión de
   tutoriales (criterio 21).
-- [ ] **29. El capítulo de hidratación de `/docs`**: el arranque en idle, lo que precargan el `103` y
+- [x] **29. El capítulo de hidratación de `/docs`**: el arranque en idle, lo que precargan el `103` y
   el `<head>`, y la librería publicada (criterio 21).
 - [ ] **30. Cierre**: `pnpm typecheck`, `pnpm test`, `pnpm build` y los e2e de `examples/basic` y
   `examples/workspace` en verde; estado `Hecho` y registro en el INDEX (criterio 20).
