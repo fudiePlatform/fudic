@@ -25,7 +25,7 @@ aparece.
 | @fudic/vite | 30 | 30 |  | 0 |
 | @fudic/formatter | 1 | 1 |  | 0 |
 | @fudic/config | 6 | 6 |  | 0 |
-| @fudic/server | 5 | 5 |  | 0 |
+| @fudic/server | 6 | 6 |  | 0 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
 | @fudic/dom | 2 | 2 |  | 0 |
@@ -41,7 +41,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **200** | **199** |  | **1** |
+| **Total** | **201** | **200** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -197,7 +197,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 100 | Un `baseline` mal escrito trae un `FUD0726` falso; `"2024"` entre comillas (→ `vite`: el `FUD1524` de antes de fallar) |
 | ✅ CLI-3 | La plantilla de `page.headers` sin Service Worker (→ `cli`) |
 
-### @fudic/server (5)
+### @fudic/server (6)
 
 | Nº | Hallazgo |
 |---|---|
@@ -206,6 +206,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 50 | El nonce del script en línea en la CSP (→ `compiler`) |
 | ✅ 107 | Ninguna respuesta da un `304`: sin `ETag`, y con el nonce de por medio (SDD-91: hashes en las páginas estáticas) |
 | ✅ 123 | Si el navegador se va a mitad de una página en streaming, escribe en un stream cerrado |
+| ✅ 143 | `fudic preview --https` manda HSTS desde `localhost` y Chrome lo guarda para `fudic dev` |
 
 ### @fudic/transport (5)
 

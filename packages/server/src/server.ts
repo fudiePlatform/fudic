@@ -54,6 +54,14 @@ const FRAMES_TYPE = 'application/fud+frames';
 
 const HTML_TYPE = 'text/html; charset=utf-8';
 
+/**
+ * Whether `hostname` is this machine. A browser keeps the HSTS of `localhost` for every port, so
+ * `fudic preview --https` would turn `fudic dev` over `http:` into an error page.
+ */
+function isLoopback(hostname: string): boolean {
+  return hostname === 'localhost' || hostname.endsWith('.localhost') || hostname === '[::1]' || /^127\./u.test(hostname);
+}
+
 /** 32 random bytes, base64url: the CSRF secret of a dev process that was given none. */
 function randomSecret(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
@@ -189,12 +197,13 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
 
   /**
    * The headers a page goes out with: `page.headers` over what `load` wrote (SDD-69 §4.2), HSTS
-   * only over HTTPS (SDD-84 §4.1), and the `Link` of what is painted.
+   * only over HTTPS (SDD-84 §4.1) and never from this machine, and the `Link` of what is painted.
    */
   const pageHeaders = (request: Request, headers: Headers, policies: Headers, hints: readonly string[]): Headers => {
-    const secure = new URL(request.url).protocol === 'https:';
+    const url = new URL(request.url);
+    const hsts = url.protocol === 'https:' && !isLoopback(url.hostname);
     for (const [name, value] of policies) {
-      if (secure || name !== 'strict-transport-security') headers.set(name, value);
+      if (hsts || name !== 'strict-transport-security') headers.set(name, value);
     }
     // Dev sends no page CSP (SDD-84 §4.5), and none of `load`'s either: Vite's client has no nonce.
     if (dev) headers.delete('content-security-policy');

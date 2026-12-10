@@ -93,8 +93,17 @@ describe('behind fudic preview --https, through a real server (criteria 9, 12 an
   });
 
   it('criterion 9: with trustProxy, the page carries Strict-Transport-Security', async () => {
-    const answer = await ask(await serve({ trustProxy: true }), PROXIED);
+    const answer = await ask(await serve({ trustProxy: true }), { ...PROXIED, host: 'shop.test', 'x-forwarded-host': 'shop.test' });
     expect(answer.headers['strict-transport-security']).toBe('max-age=63072000; includeSubDomains; preload');
+  });
+
+  it('never from this machine: the browser would keep it for fudic dev over http', async () => {
+    const port = await serve({ trustProxy: true });
+    for (const host of ['localhost:4173', 'app.localhost:4173', '127.0.0.1:4173', '[::1]:4173']) {
+      const answer = await ask(port, { ...PROXIED, host, 'x-forwarded-host': host });
+      expect(answer.headers['strict-transport-security'], host).toBeUndefined();
+      expect(answer.headers['referrer-policy'], host).toBe('strict-origin-when-cross-origin');
+    }
   });
 
   it('criterion 18: with trustProxy, FUD1604 is never said', async () => {
@@ -121,6 +130,6 @@ describe('behind fudic preview --https, through a real server (criteria 9, 12 an
     const { 'x-fudic-http2': _h2, ...http1 } = PROXIED;
     const answer = await ask(await serve({ trustProxy: true }), http1);
     expect(answer.informational).toEqual([]);
-    expect(answer.headers['strict-transport-security']).toBeDefined();
+    expect(answer.headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
   });
 });

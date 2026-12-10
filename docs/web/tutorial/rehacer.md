@@ -49,14 +49,10 @@ Eres la sesión coordinadora. No rehaces tutoriales tú: lanzas un agente por ta
 trae, arreglas sus hallazgos y cierras la tanda. Pedro quiere terminar; no le preguntes lo que
 esta hoja ya decide.
 
-**Lo primero: comprobar un riesgo que dejó la tanda 10**
+**El riesgo de HSTS que dejó la tanda 10, resuelto**
 
-`fudic preview --https` manda `strict-transport-security: max-age=63072000; includeSubDomains;
-preload` desde `localhost` (la cabecera es de `page.headers`). Si Chrome guarda HSTS para
-`localhost`, después forzaría HTTPS en `fudic dev` por HTTP en el 5173. No se ha comprobado (los
-agentes no usan navegador). Compruébalo: si el navegador lo guarda, es un hallazgo y se arregla (no
-mandar HSTS a `localhost`, como ya no lo manda el Service Worker); si no, se apunta que no lo es.
-Después sigue con la tanda 11.
+Chrome guarda el HSTS de `localhost` para todos sus puertos, así que era un hallazgo (el 143). Ya
+no se manda HSTS a la propia máquina.
 
 **Antes de la primera tanda**
 

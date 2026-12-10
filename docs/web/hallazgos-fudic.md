@@ -2788,3 +2788,19 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `package-lock.json`, `yarn.lock`) es ahora un cambio del typecheck de `fudic dev`, y el checker
   empieza de cero con él, como con `tsconfig.json`: lo que no resolvía antes de instalar resuelve
   después, sin reiniciar. El tutorial `error-page` ya no pide parar `fudic dev`.
+
+## 143. `fudic preview --https` manda HSTS desde `localhost`
+
+- **Qué pasó.** Rehaciendo el tutorial `early-hints` (2026-12-09), `fudic preview --https` sirve
+  las páginas con `strict-transport-security: max-age=63072000; includeSubDomains; preload`, la
+  plantilla de `page.headers`. Chrome guarda el HSTS de `localhost` para todos sus puertos, así que
+  después `fudic dev` por `http:` en el 5173 deja de abrirse hasta borrarlo a mano en
+  `chrome://net-internals/#hsts`.
+- **Por qué.** El servidor manda HSTS siempre que la petición llega por HTTPS, y detrás del proxy
+  de `preview --https` llega así; no mira si el host es la propia máquina. El Service Worker ya no
+  lo manda.
+- **Cómo se resolvió en el tutorial.** No hizo falta: el tutorial no vuelve a `fudic dev`.
+- **Qué debería hacer.** No mandar HSTS a `localhost`, a `*.localhost` ni a una IP de loopback.
+- **Resuelto el 2026-12-10.** `@fudic/server` solo manda HSTS por HTTPS y a un host que no es la
+  propia máquina (`localhost`, `*.localhost`, `127.x.x.x`, `[::1]`). El resto de `page.headers`
+  sale igual.
