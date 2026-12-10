@@ -1603,6 +1603,11 @@
     "tag": "x-broken",
     "hydrates": false
   },
+  "packages/testing/test/render-project/src/components/x-greet.fud": {
+    "kind": "component",
+    "tag": "x-greet",
+    "hydrates": true
+  },
   "packages/testing/test/render-project/src/components/x-tile.fud": {
     "kind": "component",
     "tag": "x-tile",
