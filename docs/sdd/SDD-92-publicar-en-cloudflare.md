@@ -382,6 +382,13 @@ export default createWorker([{ ...site, base: '/' }, { ...mcp, base: '/mcp/' }, 
 El `103` lo genera Cloudflare (Early Hints) a partir de los `Link` de las respuestas, del Worker y
 de los ficheros. La compresión también es suya.
 
+**Los módulos se cargan al arrancar, no en la primera petición.** El plan gratuito da 10 ms de CPU
+por petición. Medido en Node (i7-1165G7, media de 200): una página de diagnósticos, 7,4 ms; la
+lista, 6,8 ms; el `404`, 7,6 ms. Pero la primera petición de un servidor recién creado gastó 140 ms,
+porque evalúa ahí los módulos de sus rutas. `worker.mjs` crea los servidores y carga los módulos de
+todas sus rutas en el ámbito global, que Cloudflare cuenta como arranque (con su propio límite) y no
+como CPU de una petición.
+
 ### 4.6. Las subidas, en R2
 
 Una app que recibe ficheros, en Cloudflare, los espera en R2:
@@ -548,10 +555,13 @@ acepta, además de una carpeta, el catálogo ya cargado.
     diagnósticos recibe su `103` con sus `Link`.
 40. Observatory da a la web desplegada A+, como en local.
 41. HSTS sale por HTTPS; las cabeceras de proxy de Cloudflare no producen `FUD1604`.
+42. La web en el plan gratuito de Workers: el panel de Cloudflare da a las peticiones del Worker
+    (diagnósticos y `404`) una CPU por debajo de 10 ms, también la primera de un isolate nuevo, y
+    ningún error 1102 (límite de CPU) en una ronda por todos los códigos.
 
 **La documentación**
 
-42. La documentación (la página `ssg` con su CSP en `<meta>`, publicar con `fudic deploy`, Cloudflare)
+43. La documentación (la página `ssg` con su CSP en `<meta>`, publicar con `fudic deploy`, Cloudflare)
     y el tutorial `cloudflare`, con cada comando y cada salida de una ejecución real.
 
 ## 6. Cobertura

@@ -75,7 +75,8 @@
   prueba en `workerd` y cuenta.
 - [ ] **24. `createWorker`** (§4.5): la app por el `base` más largo, `fetch` y `notFound`; el servidor
   una vez por isolate; `prerendered` por `env.ASSETS` para las no estáticas; el secreto de
-  `process.env`; `onWarning` sin `FUD1604` (criterio 30).
+  `process.env`; `onWarning` sin `FUD1604` (criterio 30); los servidores y los módulos de sus rutas,
+  cargados en el ámbito global de `worker.mjs`, no en la primera petición.
 - [ ] **25. `r2Spool`** (§4.6): partes de 10 MB, el `File` que lee al usarse, `release` también tras
   un error a mitad (criterio 28).
 - [ ] **26. `@fudic/cloudflare/dev`**: `env` de `getPlatformProxy` con el fichero de Wrangler
@@ -119,14 +120,14 @@
 - [ ] **44. La web de fudic publicada** con `fudic deploy` (criterio 36).
 - [ ] **45. `examples/basic` publicado** y su suite contra la URL pública (criterio 36).
 - [ ] **46. Lo que solo se ve publicado**: `request.signal` (37), el secreto en dos despliegues (38),
-  el `103` en un dominio propio (39), Observatory A+ (40), HSTS y `FUD1604` (41). Lo que falle se
-  arregla aquí y se vuelve a medir.
+  el `103` en un dominio propio (39), Observatory A+ (40), HSTS y `FUD1604` (41), la CPU del Worker
+  en el plan gratuito (42). Lo que falle se arregla aquí y se vuelve a medir.
 
 ## Fase 7 — Documentación y cierre
 
 - [ ] **47. La documentación** con la skill `capitulo-web`: la página `ssg` con su CSP en `<meta>`
   (`docs/security/csp` y el build), publicar con `fudic deploy`, Cloudflare.
-- [ ] **48. El tutorial `cloudflare`** con la skill `tutorial-web` y ejecuciones reales (criterio 42).
+- [ ] **48. El tutorial `cloudflare`** con la skill `tutorial-web` y ejecuciones reales (criterio 43).
 - [ ] **49. Las suites y el cierre**: `@fudic/deploy` y `@fudic/cloudflare` al 100 %; el resto sin
   bajar y lo nuevo al 100 %; `pnpm typecheck` y `pnpm build`; los hallazgos en
   `hallazgos-fudic.md`; `INDEX.md` y el SDD en `Hecho`.
