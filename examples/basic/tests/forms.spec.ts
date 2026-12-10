@@ -159,7 +159,9 @@ test.describe('BUG-41 §1 — an error that goes when it is corrected (criterion
     await submit(page);
     await nameField(page).fill('Ada');
     await forceSubmit(page);
-    expect(await page.evaluate(() => (window as unknown as { __submits: number }).__submits)).toBe(2);
+    // Polled: a submit that lands while the rules are still loading is held and made again once
+    // they are (BUG-62), and on a slower server that is after this line, not before.
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __submits: number }).__submits)).toBe(2);
     await expect(aliasError(page)).toHaveText('Elige un alias.');
     await expect(nameError(page)).toHaveText('');
     // The form has a summary with `fields`, so a failed submit hands the focus to IT (BUG-42

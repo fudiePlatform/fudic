@@ -78,6 +78,16 @@ describe('staticPage', () => {
     expect(loader).not.toContain('nonce');
   });
 
+  it('changes an inline module script for a loader, and names the hash of both', async () => {
+    // `fudic:runtime?inline`: the coordinator in the page, importing the runtime's pieces.
+    const out = await page(`<script type="module" ${N}>import "/_fudic/h.js";\r\nrun()</script>`);
+    const loader = /^<script>(.*)<\/script>$/u.exec(out.html)![1]!;
+    expect(out.scripts).toEqual([sha('import "/_fudic/h.js";\nrun()'), sha(loader)]);
+    expect(out.imports).toBe(true);
+    expect(loader).toContain(JSON.stringify('import "/_fudic/h.js";\nrun()'));
+    expect(loader).not.toContain('nonce');
+  });
+
   it('writes no `</script>` inside the loader, whatever the URL', async () => {
     const out = await page(`<script type=module ${N} src="/x</script>.js"></script>`);
     expect(out.html.match(/<\/script>/gu)).toHaveLength(1);
@@ -108,12 +118,21 @@ function runLoader(
   trustedTypes?: { createPolicy: (name: string, rules: Record<string, (t: string) => string>) => unknown },
   existing?: unknown,
 ) {
-  const created: { attrs: Record<string, string>; src?: unknown } = { attrs: {} };
+  const created: { attrs: Record<string, string>; src?: unknown; text?: unknown; steps: string[] } = { attrs: {}, steps: [] };
   const after: unknown[] = [];
   const script = {
-    setAttribute: (name: string, value: string) => (created.attrs[name] = value),
+    setAttribute: (name: string, value: string) => {
+      created.attrs[name] = value;
+      created.steps.push(`attr ${name}`);
+    },
     set src(value: unknown) {
       created.src = value;
+    },
+    set text(value: unknown) {
+      created.text = value;
+    },
+    set async(value: boolean) {
+      created.steps.push(`async ${String(value)}`);
     },
   };
   const globals: Record<PropertyKey, unknown> = {
@@ -175,5 +194,28 @@ describe('the loader', () => {
       },
     });
     expect(run.created.src).toBe('/main.js');
+  });
+
+  it('creates an inline module with its text, through the policy it makes', async () => {
+    const run = runLoader(await loaderOf(`<script type="module" ${N}>run()</script>`), {
+      createPolicy: (_name, rules) => ({ createScript: (text: string) => ({ trusted: rules.createScript!(text) }) }),
+    });
+    expect(run.created.attrs).toEqual({ type: 'module' });
+    expect(run.created.text).toEqual({ trusted: 'run()' });
+    expect(run.created.src).toBeUndefined();
+    expect(run.inserted).toBe(true);
+  });
+
+  it('passes the text as it is without Trusted Types, or with a policy that cannot make scripts', async () => {
+    expect(runLoader(await loaderOf(`<script type="module" ${N}>run()</script>`)).created.text).toBe('run()');
+    // The runtime's own policy, made before any loader ran, only makes HTML and URLs.
+    const made = runLoader(await loaderOf(`<script type="module" ${N}>run()</script>`), undefined, { createScriptURL: (u: string) => u });
+    expect(made.created.text).toBe('run()');
+  });
+
+  it('turns `async` off first, so an `async` the page wrote still wins', async () => {
+    expect(runLoader(await loaderOf(`<script type="module" ${N}>run()</script>`)).created.steps).toEqual(['async false', 'attr type']);
+    const asked = runLoader(await loaderOf(`<script type="module" ${N} src="/main.js" async></script>`)).created.steps;
+    expect(asked).toEqual(['async false', 'attr type', 'attr async']);
   });
 });

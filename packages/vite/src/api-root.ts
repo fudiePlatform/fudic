@@ -62,8 +62,9 @@ export function emitRoot(input: RootInput): string {
     lines.push("import { contractsHandler } from '@fudic/http/contract/server';");
     for (const id of input.ids) lines.push(`import ${JSON.stringify(`${API_SCHEME}${id}`)};`);
     // Before any implementation is loaded: an error thrown in a handler names the `.ts` of
-    // `src/server` and its line, and not the bundle the build made of it (SDD-60 §4.6).
-    lines.push('globalThis.process?.setSourceMapsEnabled?.(true);');
+    // `src/server` and its line, and not the bundle the build made of it (SDD-60 §4.6). Where the
+    // runtime only stands in for Node's `process` (Cloudflare's), the call is there and throws.
+    lines.push('try { globalThis.process?.setSourceMapsEnabled?.(true); } catch {}');
   }
   lines.push('', 'const folders = [');
   for (const side of sides) {
