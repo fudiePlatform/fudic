@@ -1,0 +1,208 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Componentes · Fudic</title>
+  <meta name="description" content="Cómo se escribe un componente de Fudic: la forma del fichero, las props, los slots y el host.">
+  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/components">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Componentes · Fudic">
+  <meta property="og:description" content="La forma del fichero, las props, los slots y el host de un componente de Fudic.">
+  <meta property="og:url" content="https://fudic.dev/docs/template-syntax/components">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("components")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#file-shape">La forma del fichero</a></li>
+        <li><a href="#props">Props</a></li>
+        <li><a href="#slots">Slots</a></li>
+        <li><a href="#host">El host</a></li>
+        <li><a href="#use-another-component">Usar otro componente</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Componentes</h1>
+
+<p>Un componente es un <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements" target="_blank" rel="noopener">custom element</a> estándar: una etiqueta propia, como <code>&lt;myapp-card&gt;</code>, con su markup, sus estilos y su comportamiento. Se crea con <code>fudic g component card</code>.</p>
+
+<h2 id="file-shape">La forma del fichero</h2>
+
+<ui-code>
+<pre><code>&lt;link rel="component" href="../myapp-badge/myapp-badge.fud"&gt;
+
+@@code &#123;
+  const &#123; tone = "neutral" &#125; = props&lt;&#123; tone?: string &#125;&gt;();
+&#125;
+
+&lt;head&gt;
+  &lt;style&gt;
+    .card &#123; padding: 1rem; &#125;
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;myapp-card&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;article class="card"&gt;
+      &lt;myapp-badge .tone=@@tone&gt;&lt;/myapp-badge&gt;
+      &lt;slot&gt;&lt;/slot&gt;
+    &lt;/article&gt;
+  &lt;/template&gt;
+&lt;/myapp-card&gt;</code></pre>
+</ui-code>
+
+<p>De arriba abajo:</p>
+
+<ul>
+  <li><code>&lt;link rel="component"&gt;</code>: los componentes que usa.</li>
+  <li><code>@@code</code>: su código, en TypeScript. Opcional.</li>
+  <li><code>&lt;head&gt;</code>: sus estilos (<a href="/docs/styles">El CSS de un componente</a>). Opcional.</li>
+  <li>Su tag, que envuelve un <code>&lt;template shadowrootmode&gt;</code>. Todo lo que pinta va dentro.</li>
+</ul>
+
+<p>Un componente puede ser solo su tag con el <code>&lt;template&gt;</code>: HTML y CSS, sin JavaScript.</p>
+
+<h2 id="props">Props</h2>
+
+<p>Las props son lo que el componente recibe de quien lo usa. Se declaran con <code>props&lt;T&gt;()</code>:</p>
+
+<ui-code>
+<pre><code>@@code &#123;
+  const &#123; text, tone = "info" &#125; = props&lt;&#123;
+    /** What the alert says. */
+    text: string;
+    tone?: "info" | "danger";
+  &#125;&gt;();
+&#125;
+
+&lt;myapp-alert&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;p class=@@tone&gt;@@text&lt;/p&gt;
+  &lt;/template&gt;
+&lt;/myapp-alert&gt;</code></pre>
+</ui-code>
+
+<p>Quien lo usa pasa cada prop con un punto delante. El punto la distingue de un atributo HTML:</p>
+
+<ui-code>
+<pre><code>&lt;myapp-alert .text="Saved" .tone="info"&gt;&lt;/myapp-alert&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong>Sin <code>?</code> es obligatoria.</strong> Con <code>?</code> es opcional, y su valor por defecto se pone en la desestructuración.</li>
+  <li><strong>El comentario <code>/** … */</code></strong> de cada prop aparece en el editor al escribir el tag.</li>
+  <li id="reactive-prop"><strong>Si el padre pasa el valor de un signal</strong> (<code>.text=@@status()</code>), el hijo se actualiza cuando ese signal cambia.</li>
+</ul>
+
+<h3 id="signal-prop">Para que el hijo cambie un valor del padre</h3>
+
+<p>Declara la prop como <code>Signal&lt;T&gt;</code>. El padre pasa el signal sin llamarlo (<code>.value=@@quantity</code>), y los dos comparten el mismo:</p>
+
+<ui-code>
+<pre><code>@@code &#123;
+  import type &#123; Signal &#125; from "@@fudic/core";
+
+  const &#123; value &#125; = props&lt;&#123; value: Signal&lt;number&gt; &#125;&gt;();
+&#125;
+
+&lt;myapp-stepper&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;button type="button" @@click=@@(() =&gt; value.set(value() + 1))&gt;+&lt;/button&gt;
+  &lt;/template&gt;
+&lt;/myapp-stepper&gt;</code></pre>
+</ui-code>
+
+<h3 id="function-prop">Para que el hijo avise al padre</h3>
+
+<p>El padre le pasa una función, sin llamarla, y el hijo la llama cuando toca:</p>
+
+<ui-code>
+<pre><code>&lt;myapp-choice .options=@@answers .onPick=@@chosen&gt;&lt;/myapp-choice&gt;</code></pre>
+</ui-code>
+
+<p>Para avisar a cualquiera de la página, no solo al padre, está el <a href="/docs/template-syntax/events#event-bus">bus de eventos</a>.</p>
+
+<h2 id="slots">Slots</h2>
+
+<p>Un componente recibe markup de la página con <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/slot" target="_blank" rel="noopener"><code>&lt;slot&gt;</code></a>, el mecanismo estándar del shadow DOM:</p>
+
+<ui-code>
+<pre><code>&lt;myapp-card&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;article&gt;
+      &lt;slot name="title"&gt;&lt;/slot&gt;
+      &lt;slot&gt;&lt;/slot&gt;
+    &lt;/article&gt;
+  &lt;/template&gt;
+&lt;/myapp-card&gt;</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>&lt;myapp-card&gt;
+  &lt;h2 slot="title"&gt;Basic plan&lt;/h2&gt;
+  &lt;p&gt;Everything you need to get started.&lt;/p&gt;
+&lt;/myapp-card&gt;</code></pre>
+</ui-code>
+
+<p>El <code>&lt;h2&gt;</code> va al slot <code>title</code>, y el párrafo, al slot sin nombre. Lo que escribas dentro de un <code>&lt;slot&gt;</code> se ve si nadie lo rellena.</p>
+
+<ui-note .kind="important">
+  <p>Los encabezados (<code>h1</code> a <code>h6</code>) nunca van dentro de un componente: los escribe la página, y el componente les deja un slot. Un encabezado escrito dentro tendría el mismo nivel en cualquier sitio, y una tarjeta con un <code>&lt;h2&gt;</code> rompería el orden de la página que la pusiera bajo un <code>&lt;h3&gt;</code>. Con el slot, cada página pone el nivel que le toca.</p>
+</ui-note>
+
+<h2 id="host">El host</h2>
+
+<p>El tag que envuelve el <code>&lt;template&gt;</code> es el <strong>host</strong>, el elemento que ve la página. Lo que escribas en él se aplica al propio componente: atributos, atributos con expresión y eventos.</p>
+
+<ui-code>
+<pre><code>&lt;myapp-switch role="switch" tabindex="0"
+  aria-checked=@@(on() ? "true" : "false")
+  @@click=@@flip&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;span class="track"&gt;&lt;/span&gt;
+  &lt;/template&gt;
+&lt;/myapp-switch&gt;</code></pre>
+</ui-code>
+
+<p>El servidor pinta el host con su <code>role</code> y su <code>aria-checked</code>, así que los lectores de pantalla anuncian bien el switch antes de que cargue ningún script. Al pulsarlo, <code>aria-checked</code> se actualiza solo.</p>
+
+<ul>
+  <li><strong>Un atributo con <code>true</code></strong> se escribe vacío, y con <code>false</code>, se quita. ARIA espera el texto <code>"true"</code> o <code>"false"</code>: escríbelo con un ternario, como arriba.</li>
+  <li><strong>El estilo del host</strong> depende de sus atributos y se escribe con <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:host" target="_blank" rel="noopener"><code>:host()</code></a>, por ejemplo <code>:host([aria-checked="true"])</code>.</li>
+  <li id="host-or-shadow-root"><strong>Un <code>@@click</code> en el host</strong> oye lo que pasa dentro del componente, y puede pararlo con <code>stopPropagation()</code> antes de que llegue a la página. Uno en el <code>&lt;template&gt;</code> oye solo lo de dentro.</li>
+</ul>
+
+<ui-note>
+  <p>Si vienes de Angular, es la idea de <code>@@HostBinding</code> y <code>@@HostListener</code>, sin decoradores: el host es un tag que ves en la plantilla.</p>
+</ui-note>
+
+<h2 id="use-another-component">Usar otro componente</h2>
+
+<p>Se enlaza con <code>&lt;link rel="component"&gt;</code> y se usa escribiendo su tag. Uno de una librería se enlaza por el nombre del paquete:</p>
+
+<ui-code>
+<pre><code>&lt;link rel="component" href="../myapp-card/myapp-card.fud"&gt;
+&lt;link rel="component" href="@@shop/ui/ui-button.fud"&gt;</code></pre>
+</ui-code>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements" target="_blank" rel="noopener">Using custom elements</a>: qué es un custom element.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots" target="_blank" rel="noopener">Using templates and slots</a>: cómo recibe un componente el contenido de la página.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:host" target="_blank" rel="noopener"><code>:host</code></a>: el estilo del propio componente.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/composedPath" target="_blank" rel="noopener"><code>Event.composedPath()</code></a>: el camino de un evento a través del shadow DOM.</li>
+</ul>
+
+@render pager(prev: "/docs/template-syntax", prevTitle: "Sintaxis de plantillas", next: "/docs/template-syntax/routes-and-layouts", nextTitle: "Rutas y layouts")

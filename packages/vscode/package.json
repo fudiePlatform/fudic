@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "description": "VS Code client for .fud files — starts the Fudic language server and paints the first frame.",
   "publisher": "fudic",
+  "icon": "icon.png",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -11,7 +12,7 @@
   "homepage": "https://github.com/fudiePlatform/fudic/tree/main/packages/vscode#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fudiePlatform/fudic.git",
+    "url": "https://github.com/fudiePlatform/fudic.git",
     "directory": "packages/vscode"
   },
   "bugs": {
@@ -55,8 +56,8 @@
         ],
         "configuration": "./language-configuration.json",
         "icon": {
-          "light": "./icons/fud-light.svg",
-          "dark": "./icons/fud-dark.svg"
+          "light": "./icons/fud.svg",
+          "dark": "./icons/fud.svg"
         }
       },
       {
@@ -70,8 +71,8 @@
         ],
         "configuration": "./language-configuration.fudspec.json",
         "icon": {
-          "light": "./icons/fudspec-light.svg",
-          "dark": "./icons/fudspec-dark.svg"
+          "light": "./icons/fudspec.svg",
+          "dark": "./icons/fudspec.svg"
         }
       },
       {
@@ -85,8 +86,8 @@
         ],
         "configuration": "./language-configuration.fudapi.json",
         "icon": {
-          "light": "./icons/fudapi-light.svg",
-          "dark": "./icons/fudapi-dark.svg"
+          "light": "./icons/fudapi.svg",
+          "dark": "./icons/fudapi.svg"
         }
       },
       {
@@ -100,7 +101,11 @@
           "sw.headers",
           "assets.headers"
         ],
-        "configuration": "./language-configuration.fudheaders.json"
+        "configuration": "./language-configuration.fudheaders.json",
+        "icon": {
+          "light": "./icons/fudheaders.svg",
+          "dark": "./icons/fudheaders.svg"
+        }
       }
     ],
     "grammars": [
@@ -148,10 +153,6 @@
         "title": "Fudic: Format Document"
       },
       {
-        "command": "fudic.toggleComment",
-        "title": "Fudic: Toggle Comment"
-      },
-      {
         "command": "fudic.openWorkbench",
         "title": "Fudic: Open Workbench",
         "icon": "$(open-preview)"
@@ -182,12 +183,6 @@
       }
     ],
     "keybindings": [
-      {
-        "command": "fudic.toggleComment",
-        "key": "ctrl+/",
-        "mac": "cmd+/",
-        "when": "editorTextFocus && !editorReadonly && editorLangId == fudic"
-      },
       {
         "command": "fudic.openWorkbench",
         "key": "ctrl+k v",
@@ -383,7 +378,7 @@
   "scripts": {
     "build": "rolldown -c && node scripts/vendor-native.mjs && node scripts/copy-explanations.mjs && node scripts/fudic-schema.mjs && node scripts/verify-server-bundle.mjs",
     "dev": "rolldown -c --watch",
-    "package": "vsce package --no-dependencies --out fudic-vscode.vsix",
+    "package": "vsce package --no-dependencies --baseContentUrl https://github.com/fudiePlatform/fudic/blob/HEAD/packages/vscode --baseImagesUrl https://github.com/fudiePlatform/fudic/raw/HEAD/packages/vscode --out fudic-vscode.vsix",
     "verify:vsix": "node scripts/verify-vsix.mjs",
     "install:vsix": "node scripts/install-dev.mjs",
     "typecheck": "tsc --noEmit",

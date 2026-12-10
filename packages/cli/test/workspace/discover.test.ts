@@ -6,7 +6,8 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { findProjects, targetProject, workspaceRoot } from '../../src/workspace/discover.js';
+import { findProjects, targetProject, workspacePackages, workspaceRoot } from '../../src/workspace/discover.js';
+import { resolveTarget } from '../../src/workspace/target.js';
 import { MemoryFs } from '../helpers.js';
 
 const ROOT = '/ws';
@@ -83,6 +84,74 @@ describe('findProjects', () => {
 
   it('is empty where there is no fudic project at all', () => {
     expect(findProjects(ROOT, new MemoryFs({ 'README.md': '#' }, ROOT))).toEqual([]);
+  });
+});
+
+/** A repo like this one: the website and an example both have a `ui`, and fixtures are not packages. */
+function repo(yaml = "packages:\n  # the website\n  - 'web/apps/*'\n  - \"web/libs/*\"\n\n  - examples/*  # runnable\nallowBuilds:\n  x: false\n"): MemoryFs {
+  return new MemoryFs(
+    {
+      'pnpm-workspace.yaml': yaml,
+      'web/apps/site/fudic.json': config({ id: 'site', kind: 'app' }),
+      'web/libs/ui/fudic.json': config({ kind: 'lib', prefix: 'ui' }),
+      'examples/ui/fudic.json': config({ kind: 'lib', prefix: 'ex' }),
+      'examples/shop/fudic.json': config({ id: 'shop', kind: 'app' }),
+      'packages/diagnostics/fixtures/FUD0744/fudic.json': config({ id: 'fixes', kind: 'app' }),
+    },
+    ROOT,
+  );
+}
+
+describe('the packages of pnpm-workspace.yaml (CLI-5)', () => {
+  it('reads them from a block, quoted or not, past comments and blank lines', () => {
+    expect(workspacePackages(ROOT, repo())).toEqual(['web/apps/*', 'web/libs/*', 'examples/*']);
+  });
+
+  it('reads them from a flow list, and none from an empty one', () => {
+    expect(workspacePackages(ROOT, repo("packages: ['apps/*', libs/*]\n"))).toEqual(['apps/*', 'libs/*']);
+    expect(workspacePackages(ROOT, repo('packages: []\n'))).toEqual([]);
+  });
+
+  it('is null with no file, or a file of settings only', () => {
+    expect(workspacePackages(ROOT, new MemoryFs({}, ROOT))).toBeNull();
+    expect(workspacePackages(ROOT, repo('overrides:\n  vitest: 4.1.9\n'))).toBeNull();
+  });
+
+  it('counts only the folders it lists: a fixture with a fudic.json is not a project', () => {
+    expect(findProjects(ROOT, repo()).map((project) => project.name)).toEqual(['shop', 'ui', 'site', 'ui']);
+  });
+
+  it('takes ** as any depth, ./ and a trailing / as nothing, and leaves out the ! ones', () => {
+    const fs = repo("packages:\n  - '**'\n  - './web/'\n  - '!examples/*'\n  - '!**/fixtures/**'\n");
+    expect(findProjects(ROOT, fs).map((project) => project.name)).toEqual(['site', 'ui']);
+  });
+
+  it('with no packages listed, counts every folder with a fudic.json', () => {
+    expect(findProjects(ROOT, repo('overrides: {}\n'))).toHaveLength(5);
+  });
+});
+
+describe('--project when two projects share the name (CLI-5)', () => {
+  it('takes the nearer one: from the website, its own ui', () => {
+    const fs = repo();
+    // Compared as real paths: the drive letter keeps the case the tests were started from.
+    expect(fs.realPath(targetProject(`${ROOT}/web/apps/site`, 'ui', fs)!.path)).toBe(`${fs.realPath(ROOT)}/web/libs/ui`);
+    expect(resolveTarget({ cwd: `${ROOT}/examples/shop`, force: false, project: 'ui' }, fs).target?.dir).toBe('../ui');
+  });
+
+  it('names them all and picks none when neither is nearer: FUD0786', () => {
+    const fs = repo();
+    expect(targetProject(ROOT, 'ui', fs)).toBeNull();
+    const { target, errors } = resolveTarget({ cwd: ROOT, force: false, project: 'ui' }, fs);
+    expect(target).toBeUndefined();
+    expect(errors.map((error) => [error.code, error.message])).toEqual([
+      ['FUD0786', '--project ui: more than one project has that name (examples/ui, web/libs/ui); run the command inside the one you mean'],
+    ]);
+  });
+
+  it('lists each name once when it names none: FUD0782', () => {
+    const { errors } = resolveTarget({ cwd: ROOT, force: false, project: 'nope' }, repo());
+    expect(errors[0]?.message).toBe('--project nope: no such project; there is: shop, ui, site');
   });
 });
 

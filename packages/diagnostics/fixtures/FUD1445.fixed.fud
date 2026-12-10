@@ -1,0 +1,6 @@
+<fix-a>
+  <template shadowrootmode="open">
+    <slot name="title"></slot>
+    <p>a</p>
+  </template>
+</fix-a>

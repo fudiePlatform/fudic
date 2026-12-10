@@ -108,8 +108,12 @@ export function createServer(options: ServerOptions): McpServer {
       description:
         'The fudic guide: how to write each kind of fudic file, and what a fudic diagnostic code means. ' +
         'Call it before writing a kind of file for the first time. ' +
-        `Topics: ${TOPICS.join(', ')}; or a diagnostic code (FUD and four digits) for its why and its fix.`,
-      inputSchema: { topic: z.string().describe(`One of ${TOPICS.join(', ')}, or a diagnostic code: FUD and four digits`) },
+        `Topics: ${TOPICS.join(', ')}; or a diagnostic code (FUD and four digits) for its why and its fix. ` +
+        'Every answer lists the sections of its topic: ask for the one you need as "topic#section" (components#events) ' +
+        'instead of the whole topic again.',
+      inputSchema: {
+        topic: z.string().describe(`One of ${TOPICS.join(', ')}, a section of one ("components#events"), or a diagnostic code: FUD and four digits`),
+      },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     ({ topic }) => {
@@ -127,11 +131,14 @@ export function createServer(options: ServerOptions): McpServer {
       description:
         'Where the fudic project is, and the one next step: the first call for any fudic task. Lists each component and ' +
         'route with its phase — criteria, api, red, view, connect, document, showcase, look, done — and says what to do next, ' +
-        'one step at a time. Without a project, what to ask the user to create one.',
-      inputSchema: {},
+        'one step at a time. Without a project, what to ask the user to create one. When the user is working on a piece ' +
+        'that is not the first one open, name it in "piece": the next step is then about it.',
+      inputSchema: {
+        piece: z.string().optional().describe("The piece being worked on: its .fud or folder, relative to the project, its tag or its route"),
+      },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    async () => respond(project, await statusOf(project, checks, session)),
+    async ({ piece }) => respond(project, await statusOf(project, checks, session, piece)),
   );
 
   server.registerTool(
@@ -326,6 +333,13 @@ export function createServer(options: ServerOptions): McpServer {
           .optional()
           .describe('A component: a case of its fixture. A route: what its fixture is asked for; a name alone is its data'),
         props: z.record(z.string(), z.unknown()).optional().describe('Props, as JSON, on top of the case'),
+        services: z
+          .string()
+          .optional()
+          .describe(
+            "A component: the group of its fixture's `export const services` to provide it, what an ancestor provides in the app. " +
+              'Without it, the group named after the case, or the only one',
+          ),
         as: z.enum(RENDER_AS).default('outline'),
         select: z.string().optional().describe('A CSS selector, through shadow roots, that narrows what is answered'),
         engine: z.enum(ENGINES).default('happy-dom'),
@@ -333,7 +347,7 @@ export function createServer(options: ServerOptions): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       _meta: VIEW_TOOL_META,
     },
-    async ({ component, route, fixture, props, as, select, engine }) =>
+    async ({ component, route, fixture, props, services, as, select, engine }) =>
       respond(
         project,
         forChat(server, site, await renderTool(project, checks, queue, {
@@ -343,6 +357,7 @@ export function createServer(options: ServerOptions): McpServer {
           ...(route !== undefined ? { route } : {}),
           ...(fixture !== undefined ? { fixture: typeof fixture === 'string' ? fixture : routeFixture(fixture) } : {}),
           ...(props !== undefined ? { props } : {}),
+          ...(services !== undefined ? { services } : {}),
           ...(select !== undefined ? { select } : {}),
         })),
       ),

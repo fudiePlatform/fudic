@@ -1,0 +1,828 @@
+/* The light DOM of the home page: one centred column, the headline and its three proofs, then a
+   block for each of them (the standard, the Lighthouse scores, the LLM, security) and the polyglot
+   band. Every value is a guide token, so the dark
+   mode needs nothing here; the code is on slate in both modes, like every code block. */
+
+.home {
+  display: grid;
+  justify-items: center;
+  gap: var(--guide-space-6);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(4rem, 10vw, 8rem) var(--guide-space-5) clamp(4.5rem, 10vw, 7.5rem);
+  text-align: center;
+}
+
+/* Headline */
+
+.home .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--guide-space-3);
+  margin: 0;
+  padding: 0.375rem 0.875rem 0.375rem 0.625rem;
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+  background: var(--guide-raised);
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-full);
+}
+
+.home .eyebrow::before {
+  content: "";
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  background: var(--guide-brand);
+  border-radius: 50%;
+}
+
+.home > h1 {
+  /* In em, not ch: a ch is the width of the current font's "0", so a ch width changes when the
+     web font replaces the fallback, and the headline reflowed as it arrived. */
+  max-width: 9.5em;
+  margin: 0;
+  font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.home > h1 em {
+  color: var(--guide-accent);
+}
+
+.home .lede {
+  max-width: 40rem;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+  color: var(--guide-muted);
+  text-wrap: pretty;
+}
+
+/* The two ways in: the documentation and the command that creates an app. */
+
+.home .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--guide-space-3);
+}
+
+.home .start {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--guide-space-3);
+  block-size: 3rem;
+  padding: 0 1.375rem;
+  font-weight: var(--guide-weight-medium);
+  color: var(--guide-surface);
+  text-decoration: none;
+  background: var(--guide-ink);
+  border-radius: var(--guide-radius-md);
+}
+
+.home .start .arrow {
+  color: var(--guide-brand-on-ink);
+}
+
+/* Only translate moves, and only for those who accept motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .home .start .arrow {
+    transition: translate var(--guide-duration) var(--guide-easing);
+  }
+
+  .home .start:hover .arrow {
+    translate: 0.1875rem 0;
+  }
+}
+
+/* The three proofs under the buttons: what the reader keeps without scrolling, each one a link to
+   the block that proves it. */
+
+.home .proofs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--guide-space-3);
+  inline-size: 100%;
+  margin: var(--guide-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home .proofs li {
+  margin: 0;
+}
+
+.home .proofs a {
+  display: grid;
+  align-content: start;
+  gap: var(--guide-space-1);
+  block-size: 100%;
+  box-sizing: border-box;
+  padding: var(--guide-space-4);
+  color: var(--guide-ink);
+  text-decoration: none;
+  background: var(--guide-raised);
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-lg);
+}
+
+.home .proofs strong {
+  font-size: var(--guide-text-lg);
+  font-weight: var(--guide-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.home .proofs span {
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+}
+
+.home .proofs a:hover strong {
+  text-decoration: underline;
+}
+
+/* A block: its heading and one line, then what proves it. */
+
+.home .block {
+  display: grid;
+  justify-items: center;
+  gap: var(--guide-space-5);
+  inline-size: 100%;
+  margin-top: var(--guide-space-7);
+}
+
+.home .block-head {
+  display: grid;
+  gap: var(--guide-space-3);
+  max-width: 44rem;
+}
+
+.home .block-head h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-weight: var(--guide-weight-medium);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.home .block-head p,
+.home .block .note {
+  margin: 0;
+  color: var(--guide-muted);
+  text-wrap: pretty;
+}
+
+.home .block .note {
+  max-width: 44rem;
+  font-size: var(--guide-text-sm);
+}
+
+/* The component, and what the browser gets */
+
+.home .demo {
+  inline-size: 100%;
+  overflow: hidden;
+  color: var(--guide-code-ink);
+  text-align: start;
+  background: var(--guide-code-surface);
+  border: 1px solid var(--guide-code-rule);
+  border-radius: 1.25rem;
+  color-scheme: dark;
+}
+
+.home .panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.home .pane {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-inline-size: 0;
+}
+
+.home .pane + .pane {
+  background: var(--guide-code-raised);
+  border-top: 1px solid var(--guide-code-rule);
+}
+
+.home .pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--guide-space-3);
+  padding: 1.125rem var(--guide-space-5) 0;
+  font-size: var(--guide-text-xs);
+}
+
+.home .pane-head .file {
+  font-family: var(--guide-font-mono);
+}
+
+.home .pane-head .who {
+  color: var(--guide-code-muted);
+  letter-spacing: 0.02em;
+}
+
+.home .pane-head .who.painted {
+  color: var(--guide-code-accent);
+}
+
+.home .demo pre {
+  margin: 0;
+  padding: var(--guide-space-4) var(--guide-space-5) var(--guide-space-5);
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.home .demo .at { color: var(--guide-code-accent); }
+.home .demo .str { color: var(--guide-code-string); }
+.home .demo .dim { color: var(--guide-code-muted); }
+
+.home .speed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--guide-space-5) var(--guide-space-6);
+  margin: 0;
+  padding: 1.375rem var(--guide-space-5) var(--guide-space-5);
+  list-style: none;
+  border-top: 1px solid var(--guide-code-rule);
+}
+
+.home .speed li {
+  display: grid;
+  gap: var(--guide-space-1);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.home .speed strong {
+  font-weight: var(--guide-weight-medium);
+}
+
+.home .speed span {
+  font-size: var(--guide-text-sm);
+  line-height: 1.45;
+  color: var(--guide-code-muted);
+}
+
+/* The four Lighthouse scores, as Lighthouse draws them: a ring that fills, then fireworks when
+   all four are 100. The resting state is the full ring; the motion below only plays it in. */
+
+.home .scores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--guide-space-5) var(--guide-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home .scores li {
+  display: grid;
+  justify-items: center;
+  gap: var(--guide-space-2);
+  margin: 0;
+}
+
+.home .scores .value {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 5.5rem;
+  block-size: 5.5rem;
+  box-sizing: border-box;
+  font-size: var(--guide-text-2xl);
+  font-weight: var(--guide-weight-medium);
+  font-variant-numeric: tabular-nums;
+  border: 0.375rem solid var(--guide-rule);
+  border-radius: 50%;
+}
+
+.home .scores .name {
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+}
+
+/* The ring: two halves, each one clipping a half circle that turns into view. Turning is a
+   transform, so the browser fills it without painting a frame. */
+
+.home .gauge {
+  position: absolute;
+  inset: -0.375rem;
+}
+
+.home .gauge .half {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 50%;
+  overflow: hidden;
+}
+
+.home .gauge .right { inset-inline-end: 0; }
+.home .gauge .left { inset-inline-start: 0; }
+
+.home .gauge .half::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inline-size: 200%;
+  box-sizing: border-box;
+  border: 0.375rem solid transparent;
+  border-block-end-color: var(--guide-success);
+  border-inline-start-color: var(--guide-success);
+  border-radius: 50%;
+}
+
+.home .gauge .right::before { inset-inline-start: -100%; rotate: 225deg; }
+.home .gauge .left::before { inset-inline-start: 0; rotate: 45deg; }
+
+/* The fireworks: six bursts at different points of the block, one after another, each of
+   eighteen dots that fly out in a circle, every one in its own colour, then fall and fade.
+   Lighthouse draws them with box-shadow, which repaints every frame; here every dot is an element
+   that only moves, scales and fades. */
+
+.home .scores-block {
+  position: relative;
+}
+
+.home .pyro {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.home .pyro span {
+  --hue: 20deg;
+  position: absolute;
+  inset-block-start: 20%;
+  inset-inline-start: 15%;
+}
+
+.home .pyro span:nth-child(2) { --hue: 140deg; inset-block-start: 8%; inset-inline-start: 82%; }
+.home .pyro span:nth-child(3) { --hue: 260deg; inset-block-start: 2%; inset-inline-start: 38%; }
+.home .pyro span:nth-child(4) { --hue: 330deg; inset-block-start: 45%; inset-inline-start: 70%; }
+.home .pyro span:nth-child(5) { --hue: 80deg; inset-block-start: 30%; inset-inline-start: 52%; }
+.home .pyro span:nth-child(6) { --hue: 200deg; inset-block-start: 55%; inset-inline-start: 25%; }
+
+.home .pyro i {
+  --n: 0;
+  --angle: calc(var(--n) * 20deg);
+  --reach: 3.25rem;
+  position: absolute;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  margin: -0.2rem;
+  background: oklch(0.72 0.19 calc(var(--hue) + var(--n) * 23deg));
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.home .pyro i:nth-child(3n + 2) { --reach: 4.5rem; }
+.home .pyro i:nth-child(3n) { --reach: 5.5rem; }
+.home .pyro i:nth-child(2n) { --angle: calc(var(--n) * 20deg + 9deg); }
+.home .pyro i:nth-child(2) { --n: 1; }
+.home .pyro i:nth-child(3) { --n: 2; }
+.home .pyro i:nth-child(4) { --n: 3; }
+.home .pyro i:nth-child(5) { --n: 4; }
+.home .pyro i:nth-child(6) { --n: 5; }
+.home .pyro i:nth-child(7) { --n: 6; }
+.home .pyro i:nth-child(8) { --n: 7; }
+.home .pyro i:nth-child(9) { --n: 8; }
+.home .pyro i:nth-child(10) { --n: 9; }
+.home .pyro i:nth-child(11) { --n: 10; }
+.home .pyro i:nth-child(12) { --n: 11; }
+.home .pyro i:nth-child(13) { --n: 12; }
+.home .pyro i:nth-child(14) { --n: 13; }
+.home .pyro i:nth-child(15) { --n: 14; }
+.home .pyro i:nth-child(16) { --n: 15; }
+.home .pyro i:nth-child(17) { --n: 16; }
+.home .pyro i:nth-child(18) { --n: 17; }
+
+/* It plays once, when the block is whole in the window, and only where the browser can
+   start it there by itself (timeline-trigger) and the reader accepts motion. Anywhere else the
+   rings are simply full. */
+@supports (animation-trigger: --t play-once) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home .scores-block {
+      timeline-trigger: --scores view() contain;
+    }
+
+    .home .gauge .right::before,
+    .home .gauge .left::before,
+    .home .scores .num,
+    .home .scores .value,
+    .home .pyro i {
+      animation-fill-mode: both;
+      animation-trigger: --scores play-once;
+    }
+
+    .home .gauge .right::before {
+      animation-name: fill-right;
+      animation-duration: 450ms;
+      animation-timing-function: ease-in;
+    }
+
+    .home .gauge .left::before {
+      animation-name: fill-left;
+      animation-duration: 450ms;
+      animation-delay: 450ms;
+      animation-timing-function: ease-out;
+    }
+
+    .home .scores .num {
+      animation-name: score-in;
+      animation-duration: 400ms;
+      animation-delay: 300ms;
+      animation-timing-function: ease-out;
+    }
+
+    .home .scores .value {
+      animation-name: pop;
+      animation-duration: 450ms;
+      animation-delay: 900ms;
+      animation-timing-function: ease-out;
+    }
+
+    .home .pyro i {
+      animation-name: burst;
+      animation-duration: 1400ms;
+      animation-delay: 900ms;
+      animation-timing-function: cubic-bezier(0.15, 0.6, 0.35, 1);
+    }
+
+    .home .pyro span:nth-child(2) i { animation-delay: 1150ms; }
+    .home .pyro span:nth-child(3) i { animation-delay: 1400ms; }
+    .home .pyro span:nth-child(4) i { animation-delay: 1600ms; }
+    .home .pyro span:nth-child(5) i { animation-delay: 1850ms; }
+    .home .pyro span:nth-child(6) i { animation-delay: 2100ms; }
+  }
+}
+
+@keyframes fill-right { from { rotate: 45deg; } }
+@keyframes fill-left { from { rotate: -135deg; } }
+@keyframes score-in { from { opacity: 0; scale: 0.6; } }
+
+@keyframes pop { 40% { scale: 1.08; } }
+
+@keyframes burst {
+  0% { opacity: 0; translate: 0 0; scale: 0.5; }
+  8% { opacity: 1; }
+  55% {
+    opacity: 1;
+    translate: calc(cos(var(--angle)) * var(--reach)) calc(sin(var(--angle)) * var(--reach));
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: calc(cos(var(--angle)) * var(--reach) * 1.1) calc(sin(var(--angle)) * var(--reach) * 1.1 + 2.5rem);
+    scale: 0.4;
+  }
+}
+
+/* The three cards */
+
+.home .cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--guide-space-4);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+  list-style: none;
+}
+
+.home .card {
+  display: grid;
+  align-content: start;
+  gap: 0.625rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--guide-space-5);
+  background: var(--guide-raised);
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-lg);
+}
+
+.home .card .tag {
+  font-family: var(--guide-font-mono);
+  font-size: var(--guide-text-xs);
+  color: var(--guide-accent);
+}
+
+.home .card h3,
+.home .poly h2 {
+  margin: 0;
+  font-weight: var(--guide-weight-medium);
+  font-size: var(--guide-text-xl);
+  line-height: 1.2;
+}
+
+.home .card p,
+.home .poly p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--guide-muted);
+}
+
+/* What security comes with: one line per protection and what it stops. */
+
+.home .guards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--guide-space-3);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+  list-style: none;
+}
+
+.home .guards li {
+  display: grid;
+  gap: var(--guide-space-1);
+  margin: 0;
+  padding: var(--guide-space-4);
+  border-inline-start: 3px solid var(--guide-accent);
+  background: var(--guide-raised);
+  border-radius: var(--guide-radius-sm);
+}
+
+.home .guards strong {
+  font-weight: var(--guide-weight-medium);
+}
+
+.home .guards span {
+  font-size: 0.95rem;
+  color: var(--guide-muted);
+}
+
+/* The polyglot band */
+
+.home .poly {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--guide-space-5) 2.5rem;
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: 1.75rem;
+  text-align: start;
+  border: 1px dashed var(--guide-line);
+  border-radius: var(--guide-radius-lg);
+}
+
+.home .poly .art {
+  justify-self: end;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+}
+
+.home .poly-text {
+  display: grid;
+  gap: var(--guide-space-2);
+  min-inline-size: 0;
+}
+
+.home .poly .soon {
+  font-size: var(--guide-text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--guide-accent);
+}
+
+.home .poly p {
+  max-width: 40rem;
+}
+
+.home .langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--guide-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home .langs li {
+  margin: 0;
+  padding: 0.375rem var(--guide-space-3);
+  font-family: var(--guide-font-mono);
+  font-size: 0.8rem;
+  color: var(--guide-muted);
+  background: var(--guide-surface);
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-full);
+}
+
+.home .langs .now {
+  color: var(--guide-surface);
+  background: var(--guide-ink);
+  border-color: var(--guide-ink);
+}
+
+.home .langs .now span {
+  color: var(--guide-brand-on-ink);
+}
+
+/* A phone: the buttons fill the width. */
+@media (max-width: 35rem) {
+  .home .actions {
+    inline-size: 100%;
+  }
+
+  .home .actions > * {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 35rem) {
+  .home .proofs {
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  }
+
+  .home .guards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home .speed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .home .panes {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .home .pane + .pane {
+    border-top: 0;
+    border-inline-start: 1px solid var(--guide-code-rule);
+  }
+
+  .home .speed {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .home .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home .guards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home .poly {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  }
+}
+
+/* The tutorials home: the three levels under the headline, then a card per category. A card is a
+   list item with its title as a heading; the title's link stretches over the whole card, so the
+   card is one target but its name is only the title. */
+
+.home .level-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--guide-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home .level-legend li {
+  margin: 0;
+}
+
+.home .level-legend .level {
+  font-size: var(--guide-text-sm);
+}
+
+.home .categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--guide-space-4);
+  inline-size: 100%;
+  margin: var(--guide-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: category;
+  text-align: start;
+}
+
+.home .category {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: var(--guide-space-2);
+  margin: 0;
+  padding: var(--guide-space-5);
+  background: var(--guide-raised);
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-lg);
+  counter-increment: category;
+}
+
+.home .category::before {
+  content: counter(category, decimal-leading-zero);
+  font-family: var(--guide-font-mono);
+  font-size: var(--guide-text-xs);
+  color: var(--guide-muted);
+}
+
+.home .category h2 {
+  margin: 0;
+  font-size: var(--guide-text-xl);
+  font-weight: var(--guide-weight-medium);
+  line-height: 1.2;
+}
+
+.home .category h2 a {
+  color: var(--guide-ink);
+  text-decoration: none;
+}
+
+.home .category h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.home .category h2 a:hover {
+  text-decoration: underline;
+}
+
+.home .category:has(a) {
+  border-color: var(--guide-accent);
+}
+
+.home .category p {
+  margin: 0;
+}
+
+.home .category .summary {
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+  text-wrap: pretty;
+}
+
+.home .category .count {
+  font-size: var(--guide-text-sm);
+  font-weight: var(--guide-weight-medium);
+}
+
+.home .category .levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--guide-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home .category .levels li {
+  margin: 0;
+}
+
+.home .category .soon {
+  font-size: var(--guide-text-xs);
+  font-style: italic;
+  color: var(--guide-muted);
+}
+
+/* The picture of a card goes first, though it follows the title in the markup: the title is what
+   a screen reader meets first, and the picture is decorative. Its SVG takes every colour from the
+   tokens, so it follows the theme; the code in it is on slate in both modes, like every code block.
+   A category still on its way shows its picture faded. The home of the site draws the same way: a
+   picture over each proof, each LLM card and each protection, and one beside the polyglot band. */
+
+.home .category .art,
+.home .proofs .art,
+.home .card .art,
+.home .guards .art,
+.home .poly .art {
+  order: -1;
+  aspect-ratio: 240 / 132;
+  margin: 0 0 var(--guide-space-2);
+  overflow: hidden;
+  background: var(--guide-surface);
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-md);
+}
+
+.home .poly .art {
+  order: 0;
+  margin: 0;
+}
+
+
+.home .category:not(:has(a)) .art svg {
+  opacity: 0.55;
+}

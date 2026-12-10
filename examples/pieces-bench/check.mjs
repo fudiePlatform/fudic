@@ -85,10 +85,10 @@ const EXCEPTIONS = {
   otherRealm: {
     piece: 'ssr/index',
     // DI, and the stateless helpers the renderer shares with `dom/browser`: the URL guard, the
-    // HTML escape, the attribute spread and the class tokens. Their marks come from `Symbol.for`
+    // HTML escape, the attribute spread, the class tokens and the text a `style:` writes. Their marks come from `Symbol.for`
     // precisely so that two copies agree (`url.ts`, `html.ts`). The serializer's escaping
     // (`escape.ts`) is the renderer's alone, and lives in `@fudic/dom` so the compiler shares it.
-    modules: /^packages\/(di\/src\/|dom\/src\/(url|html|attrs|classes|escape)\.ts$)/,
+    modules: /^packages\/(di\/src\/|dom\/src\/(url|html|attrs|classes|escape|styles)\.ts$)/,
     why: '§4.10: the worker cannot import, so the renderer it links is CommonJS with `@fudic/di` and the adapter helpers inside it. Documents import them as pieces; the worker cannot. Two realms, two module systems, and the bytes twice on the origin is the price.',
   },
   /**
@@ -111,24 +111,20 @@ const EXCEPTIONS = {
       why: 'SDD-71: `locale` and `format` are replaced by the compiler in every module of a locale, as a literal and as the pipe\'s own `format`. Reaching one at runtime is a module that escaped the compiler, and it throws.',
     },
     {
-      match: /^@fudic\/core:src\/strategy\.ts:/,
-      why: 'A route strategy is a build-time declaration the compiler reads out of the source. It never reaches a browser.',
-    },
-    {
       match: /^@fudic\/core:src\/hydrate\/(maps|cells)\.ts:/,
       why: 'The six block ids and the cell-marker predicate: the exception §4.3 names, constants the emit consumes. They are inside `core/hydrate` already, but naming them as exports keeps their identifiers from the minifier and costs 167 bytes on the one piece every hydrating page downloads. If a component ever imports one, the linker has no URL and says so in the build.',
     },
     {
-      match: /^@fudic\/http:src\/(server\/|contract\/(server|bench)\.ts|csrf-server\.ts|wire\/signature\.ts)/,
-      why: 'BUG-57: the server half of `@fudic/http` — serving the contracts, running `load`, the request of a handler, the server half of CSRF, the signature a backend computes, and the workbench hooks the server reads (SDD-82). None of it reaches a browser; the browser half is `http/contract`, `http/bin`, `http/files`, `http/json` and `http/registry` (BUG-62).',
+      match: /^@fudic\/http:src\/(server\/|contract\/(server|bench)\.ts|contract\/rule-route\.ts:ruleChains$|csrf-server\.ts|wire\/signature\.ts)/,
+      why: 'BUG-57: the server half of `@fudic/http` — serving the contracts, running `load`, the request of a handler, the server half of CSRF, the signature a backend computes, the chains a `runs remote` rule is checked through (`ruleChains`, installed by the dispatcher and by `@fudic/testing`), and the workbench hooks the server reads (SDD-82). None of it reaches a browser; the browser half is `http/contract`, `http/bin`, `http/files`, `http/json` and `http/registry` (BUG-62).',
     },
     {
       match: /^@fudic\/forms:src\/contract\/rule\.ts:(remoteRule|runRulesWith)$/,
       why: 'SDD-80: the server half of a `runs remote` rule — the registry its route looks rules up in, and the runner `@fudic/http` installs for the middlewares around a check. Only `@fudic/http` on the server calls them; the browser half is `forms/remote`.',
     },
     {
-      match: /^@fudic\/dom:src\/(url\.ts:(isTrustedUrl|safeUrl|guardUrl|INERT_URL)|html\.ts:(isTrustedHtml|htmlOf)|attrs\.ts:|classes\.ts:|escape\.ts:)/,
-      why: 'The adapter\'s own helpers: `dom/browser` and the renderer call them inside themselves, and the emit reaches the guard as `io.guardUrl`, never by name. The escape is the serializer\'s and the compiler\'s, which writes templates with it at build time. What an author imports — `trustedUrl`, `trustedHtml` — is published from `dom/browser`.',
+      match: /^@fudic\/dom:src\/(url\.ts:(isTrustedUrl|safeUrl|guardUrl|INERT_URL)|html\.ts:(isTrustedHtml|htmlOf)|attrs\.ts:|classes\.ts:|escape\.ts:|styles\.ts:)/,
+      why: 'The adapter\'s own helpers: `dom/browser` and the renderer call them inside themselves (`styles` is the text a `style:` writes, finding 6), and the emit reaches the guard as `io.guardUrl`, never by name. The escape is the serializer\'s and the compiler\'s, which writes templates with it at build time. What an author imports — `trustedUrl`, `trustedHtml` — is published from `dom/browser`.',
     },
     {
       match: /^@fudic\/http:src\/(cookies\.ts|errors\.ts:CODE_HEADER$|contract\/fn\.ts:(contractIds|fn|contractsOf)$|wire\/frames\.ts:)/,
@@ -285,6 +281,15 @@ const publishedOf = (pkg) => {
           /from\s*["'`]([^"'`]+)["'`]|import\s*\(?\s*["'`]([^"'`]+)["'`]/g,
         ),
       ].map((m) => m[1] ?? m[2]),
+      // The names each `import { … } from` (and `export { … } from`) asks of a URL, as the
+      // other piece exports them: `INTEGER_RANGES as e` asks for `INTEGER_RANGES`.
+      asked: [...body.matchAll(/(?:import|export)\s*\{([^}]*)\}\s*from\s*["'`]([^"'`]+)["'`]/g)].map((m) => ({
+        spec: m[2],
+        names: m[1]
+          .split(',')
+          .map((part) => part.trim().split(/\s+as\s+/)[0].trim())
+          .filter((part) => part !== ''),
+      })),
       // What a consumer can actually import from this URL. Being INSIDE a piece is not
       // enough: `batch` travelled inside `core/signal` and was reachable from nowhere, which
       // is a 404 that waits until somebody writes `import { batch }`.
@@ -378,13 +383,22 @@ export const runChecks = (root = '.') => {
     light.push({ piece, compressed: facts.compressed, bytes: facts.bytes });
   }
 
-  // 4. The guard: every import inside a piece resolves to a piece that exists.
+  // 4. The guard: every import inside a piece resolves to a piece that exists, and every name
+  // it asks of that piece is one the piece exports. A URL that exists and lacks the name fails
+  // the module just the same: `forms/contract` asked `forms/typed` for `INTEGER_RANGES`, which
+  // travelled inside it unexported, and every page with a form stopped hydrating (finding 124).
   const urls = new Set([...published.values()].map((f) => f.url));
+  const byUrl = new Map([...published.values()].map((f) => [f.url, f]));
   const broken = [];
   for (const [piece, facts] of published) {
     for (const spec of facts.imports) {
       if (!spec.startsWith('/_fudic/')) continue;
       if (!urls.has(spec)) broken.push({ piece, spec });
+    }
+    for (const { spec, names: asked } of facts.asked) {
+      const target = byUrl.get(spec);
+      if (target === undefined) continue;
+      for (const name of asked) if (!target.exports.includes(name)) broken.push({ piece, spec: `${spec} (no export ${name})` });
     }
   }
 

@@ -1,0 +1,870 @@
+/* The light DOM of the documentation: the header, the three columns and the footer. Every value is
+   a guide token, so the dark mode needs nothing here. */
+
+.skip {
+  position: absolute;
+  inset-inline-start: var(--guide-space-4);
+  inset-block-start: var(--guide-space-4);
+  z-index: 10;
+  padding: var(--guide-space-2) var(--guide-space-4);
+  color: var(--guide-on-accent);
+  background: var(--guide-accent);
+  border-radius: var(--guide-radius-sm);
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--guide-space-4);
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: var(--guide-space-5) var(--guide-space-5);
+  border-bottom: 1px solid var(--guide-rule);
+}
+
+.wordmark {
+  font-family: var(--guide-font-display);
+  font-size: var(--guide-text-2xl);
+  font-weight: var(--guide-weight-medium);
+  letter-spacing: -0.02em;
+  color: var(--guide-ink);
+  text-decoration: none;
+}
+
+.wordmark .at {
+  font-style: italic;
+  color: var(--guide-brand);
+}
+
+/* The theme button goes after the links, at the end of the header. */
+.site-header nav {
+  margin-inline-start: auto;
+}
+
+.site-header ul {
+  display: flex;
+  gap: var(--guide-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header li {
+  margin: 0;
+}
+
+.site-header nav a {
+  color: var(--guide-muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--guide-ink);
+}
+
+/* The three columns */
+
+.docs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "nav" "toc" "page";
+  gap: var(--guide-space-5);
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: var(--guide-space-5);
+}
+
+.docs-nav { grid-area: nav; }
+.docs-toc { grid-area: toc; }
+.docs-page { grid-area: page; min-width: 0; max-width: 46rem; }
+
+@media (min-width: 64rem) {
+  .docs {
+    grid-template-columns: 14rem minmax(0, 1fr) 14rem;
+    grid-template-areas: "nav page toc";
+    gap: var(--guide-space-7);
+    padding-block: var(--guide-space-7);
+  }
+
+  /* The header has a fixed height, so the side columns can be cut to what is left of the window
+     below it: the whole menu is in view from the first screen, and it scrolls on its own. */
+  .site-header {
+    box-sizing: border-box;
+    block-size: var(--docs-header);
+  }
+
+  .docs-nav,
+  .docs-toc {
+    position: sticky;
+    top: var(--guide-space-5);
+    align-self: start;
+    max-height: calc(100vh - var(--docs-header) - var(--guide-space-7) - var(--guide-space-5));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+:root {
+  --docs-header: calc(2 * var(--guide-space-5) + var(--guide-text-2xl) * var(--guide-leading-normal) + 1px);
+}
+
+/* The column opens scrolled to the link of the page being read; ui-nav does it with a script
+   where this is not known. Only the column scrolls, never the focus. */
+@supports (scroll-initial-target: nearest) {
+  .docs-nav a[aria-current="page"] {
+    scroll-initial-target: nearest;
+  }
+}
+
+/* Thin scrollbars, in the colour of the rules. */
+@supports (scrollbar-width: thin) {
+  html,
+  .docs-nav,
+  .docs-toc {
+    scrollbar-width: thin;
+    scrollbar-color: var(--guide-rule) transparent;
+  }
+
+  /* A code block is dark in both themes: its bar takes the colours of the code. */
+  pre {
+    scrollbar-width: thin;
+    scrollbar-color: var(--guide-code-muted) transparent;
+  }
+}
+
+/* The two lists and their toggles. On a phone each list hides behind the toggle written just
+   before it, closed until it is opened; on a wide screen the toggle goes and the list stays. The
+   list is beside the toggle, not inside it, so its links are never inside a closed <details>. */
+
+.docs .toggle > summary {
+  padding: var(--guide-space-2) var(--guide-space-3);
+  font-weight: var(--guide-weight-medium);
+  background: var(--guide-raised);
+  border-radius: var(--guide-radius-sm);
+  cursor: pointer;
+}
+
+.docs .toggle:not([open]) + :is(ol, ul) {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .docs .toggle {
+    display: none;
+  }
+
+  .docs .toggle:not([open]) + :is(ol, ul) {
+    display: block;
+  }
+}
+
+/* The chapters and the headings of the page */
+
+.docs-nav ol,
+.docs-toc ul {
+  margin: var(--guide-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-nav li,
+.docs-toc li {
+  margin: 0;
+}
+
+.docs .toggle,
+.docs-nav .chapter {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.docs-nav .chapter > summary {
+  margin: 0;
+  padding: var(--guide-space-3) var(--guide-space-3) var(--guide-space-1);
+  font-size: var(--guide-text-sm);
+  font-weight: var(--guide-weight-medium);
+  color: var(--guide-ink);
+  cursor: pointer;
+}
+
+.docs-nav li li,
+.docs-toc li li {
+  padding-inline-start: var(--guide-space-3);
+}
+
+.docs-nav a,
+.docs-toc a {
+  display: block;
+  padding: var(--guide-space-1) var(--guide-space-3);
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+  text-decoration: none;
+  border-inline-start: 2px solid transparent;
+}
+
+/* The two side columns scroll on their own, so a ring drawn outside a link is cut at their
+   edges: inside the link, it is whole. */
+.docs-nav a:focus-visible,
+.docs-nav summary:focus-visible,
+.docs-toc a:focus-visible {
+  outline-offset: calc(-1 * var(--guide-focus-width));
+}
+
+.docs-nav a:hover,
+.docs-toc a:hover {
+  color: var(--guide-ink);
+}
+
+.docs-nav a[aria-current],
+.docs-toc a[aria-current] {
+  color: var(--guide-accent);
+  border-inline-start-color: var(--guide-accent);
+}
+
+/* What the page writes inside ui-code and ui-note. It is light DOM, so it is styled here: a
+   ::slotted() rule in the component would lose to the guide, as the standard says it must. */
+
+ui-code > pre {
+  margin: 0;
+  border-top: 0;
+  border-radius: 0 0 var(--guide-radius-md) var(--guide-radius-md);
+}
+
+ui-note > :last-child {
+  margin-bottom: 0;
+}
+
+/* The page */
+
+.docs-page > h1 {
+  font-size: clamp(2.25rem, 5vw, var(--guide-text-3xl));
+}
+
+.docs-page h2,
+.docs-page h3 {
+  scroll-margin-top: var(--guide-space-5);
+}
+
+/* Going to a part of the page, the page glides there. Opening a chapter or a list, its links
+   fade in from just above: only when it is opened from its summary, not when a page loads with
+   its chapter open. Only opacity and translate move, and only for those who accept motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .docs-nav .chapter[open]:has(> summary:focus) > ol,
+  .docs .toggle[open]:has(> summary:focus) + :is(ol, ul) {
+    animation: docs-open 200ms ease-out;
+  }
+}
+
+@keyframes docs-open {
+  from {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+}
+
+/* A screenshot, dark like the code blocks: rounded like them. */
+.docs-page figure img {
+  border-radius: var(--guide-radius-md);
+}
+
+/* A link that opens in another tab says so: an arrow for the eye and, where the browser takes
+   alternative text for generated content, words for a screen reader (WCAG technique G201). The
+   first declaration is the fallback for a browser that does not read the second. */
+
+a[target="_blank"]::after {
+  content: "\2009\2197";
+  content: "\2009\2197" / " (se abre en otra pestaña)";
+  display: inline-block;
+  font-size: 0.85em;
+}
+
+/* A flow: the steps of a round trip as an ordered list, one box per step and the side that runs it
+   on top. A list and not a picture, so a screen reader reads it in order and it reflows on a phone. */
+
+.flow {
+  display: grid;
+  gap: var(--guide-space-3);
+  padding: 0;
+  list-style: none;
+  counter-reset: flow;
+}
+
+.flow > li {
+  position: relative;
+  margin: 0;
+  padding: var(--guide-space-3) var(--guide-space-4);
+  background: var(--guide-raised);
+  border-inline-start: 3px solid var(--guide-line);
+  border-radius: var(--guide-radius-sm);
+  counter-increment: flow;
+}
+
+.flow > li::before {
+  content: counter(flow) " · ";
+  font-weight: var(--guide-weight-bold);
+  color: var(--guide-muted);
+}
+
+.flow > li.server {
+  border-inline-start-color: var(--guide-accent);
+}
+
+.flow .side {
+  display: inline;
+  font-size: var(--guide-text-sm);
+  font-weight: var(--guide-weight-bold);
+  color: var(--guide-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.flow > li.server .side {
+  color: var(--guide-accent);
+}
+
+/* The diagnostics search: the label, the field and its button on one line, wrapping on a phone. */
+
+.diagnostic-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--guide-space-3);
+  margin-block: var(--guide-space-5);
+}
+
+.diagnostic-search input {
+  flex: 1 1 12rem;
+  font-family: var(--guide-font-mono);
+}
+
+/* One diagnostic: a card in the colour of its severity, so the reader sees at once what kind of
+   problem it is, and its fix set apart from the explanation. */
+
+.diagnostic {
+  --severity: var(--guide-muted);
+  margin-block: var(--guide-space-5);
+  padding: var(--guide-space-4) var(--guide-space-5);
+  background: var(--guide-raised);
+  border-inline-start: 4px solid var(--severity);
+  border-radius: var(--guide-radius-md);
+}
+
+.diagnostic[data-severity="error"] { --severity: var(--guide-danger); }
+.diagnostic[data-severity="warning"] { --severity: var(--guide-warning); }
+.diagnostic[data-severity="info"],
+.diagnostic[data-severity="hint"] { --severity: var(--guide-accent); }
+
+.diagnostic h1 {
+  margin-block: var(--guide-space-2) var(--guide-space-4);
+  font-size: var(--guide-text-2xl);
+}
+
+.diagnostic-code {
+  margin: 0;
+  font-family: var(--guide-font-mono);
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+}
+
+.diagnostic .severity {
+  padding: 0.1em 0.5em;
+  font-family: var(--guide-font-sans);
+  font-weight: var(--guide-weight-bold);
+  color: var(--guide-surface);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--severity);
+  border-radius: var(--guide-radius-sm);
+}
+
+.diagnostic .fix {
+  margin-top: var(--guide-space-4);
+  padding: var(--guide-space-3) var(--guide-space-4);
+  background: var(--guide-surface);
+  border-inline-start: 3px solid var(--guide-success);
+  border-radius: var(--guide-radius-sm);
+}
+
+.diagnostic .fix p {
+  margin: 0;
+}
+
+.diagnostic .fix-label {
+  font-size: var(--guide-text-sm);
+  font-weight: var(--guide-weight-bold);
+  color: var(--guide-success);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.diagnostic-back {
+  margin-top: var(--guide-space-6);
+}
+
+/* The pager: the previous page on the left and the next one on the right, under the content. Two
+   fixed columns, so on a phone they stay side by side and a long title wraps inside its own box;
+   a page with only a next one keeps it on the right, where the reader looks for it. */
+
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--guide-space-3);
+  margin-top: var(--guide-space-7);
+  padding-top: var(--guide-space-5);
+  border-top: 1px solid var(--guide-rule);
+}
+
+.pager a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--guide-space-1);
+  padding: var(--guide-space-3) var(--guide-space-4);
+  overflow-wrap: break-word;
+  text-decoration: none;
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-md);
+}
+
+.pager .prev {
+  grid-column: 1;
+}
+
+.pager .next {
+  grid-column: 2;
+  text-align: end;
+}
+
+.pager .label {
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+}
+
+.pager .prev .label::before { content: "\2190\2002"; }
+.pager .next .label::after { content: "\2002\2192"; }
+
+.pager .title {
+  font-weight: var(--guide-weight-medium);
+}
+
+.pager a:hover .title {
+  text-decoration: underline;
+}
+
+/* Tutorials. The level of a tutorial is a word with a dot in its colour: the word says it, the
+   colour only helps to find it in a list. */
+
+.level {
+  --level: var(--guide-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--guide-text-xs);
+  font-weight: var(--guide-weight-medium);
+  color: var(--guide-muted);
+  white-space: nowrap;
+}
+
+.level::before {
+  content: "";
+  inline-size: 0.55em;
+  block-size: 0.55em;
+  background: var(--level);
+  border-radius: 50%;
+}
+
+.level[data-level="beginner"] { --level: var(--guide-success); }
+.level[data-level="intermediate"] { --level: var(--guide-warning); }
+.level[data-level="advanced"] { --level: var(--guide-danger); }
+
+/* The left column of a tutorial: the way back to the categories, the name of the category and its
+   tutorials, each one its name over its level. */
+
+.docs-nav .nav-back {
+  margin: 0 0 var(--guide-space-4);
+  font-size: var(--guide-text-sm);
+}
+
+.docs-nav .nav-back a {
+  padding-inline: 0;
+  border: 0;
+}
+
+.docs-nav .nav-back a::before {
+  content: "\2190\2002";
+}
+
+.docs-nav .nav-category {
+  display: none;
+  margin: 0;
+  padding: 0 var(--guide-space-3);
+  font-size: var(--guide-text-xs);
+  font-weight: var(--guide-weight-bold);
+  color: var(--guide-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (min-width: 64rem) {
+  .docs-nav .nav-category {
+    display: block;
+  }
+}
+
+.tutorial-list a,
+.tutorial-list .soon {
+  display: grid;
+  gap: 0.125rem;
+  padding: var(--guide-space-2) var(--guide-space-3);
+}
+
+.tutorial-list .soon {
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+  border-inline-start: 2px dashed var(--guide-rule);
+}
+
+.tutorial-list .soon .name {
+  color: var(--guide-muted);
+}
+
+.tutorial-list .when {
+  font-size: var(--guide-text-xs);
+  font-style: italic;
+}
+
+/* The head of a tutorial: its level and category, the title and the line that says what you do. */
+
+.tutorial-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--guide-space-3);
+  margin: 0 0 var(--guide-space-2);
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+}
+
+.tutorial-meta .level {
+  padding: var(--guide-space-1) var(--guide-space-3);
+  font-size: var(--guide-text-sm);
+  color: var(--guide-ink);
+  background: var(--guide-raised);
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-full);
+}
+
+.docs-page .lede {
+  font-size: var(--guide-text-lg);
+  color: var(--guide-muted);
+  text-wrap: pretty;
+}
+
+/* What you will be able to do: a box set apart from the steps. */
+
+.objectives {
+  margin-block: var(--guide-space-5) var(--guide-space-6);
+  padding: var(--guide-space-4) var(--guide-space-5);
+  background: var(--guide-raised);
+  border-inline-start: 4px solid var(--guide-accent);
+  border-radius: var(--guide-radius-md);
+}
+
+.objectives h2 {
+  margin-top: 0;
+  font-size: var(--guide-text-xl);
+}
+
+.objectives > :last-child {
+  margin-bottom: 0;
+}
+
+/* What the terminal or the browser shows: a plain block, without a file or a copy button, because
+   it is read, not written. */
+
+pre.output {
+  font-size: var(--guide-text-sm);
+  border-inline-start: 4px solid var(--guide-code-muted);
+}
+
+/* Footer */
+
+.site-footer {
+  display: grid;
+  gap: var(--guide-space-3);
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: var(--guide-space-7) var(--guide-space-5) var(--guide-space-6);
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+  border-top: 1px solid var(--guide-rule);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer .motto {
+  font-family: var(--guide-font-display);
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: var(--guide-weight-medium);
+  line-height: 1.2;
+  color: var(--guide-ink);
+  text-wrap: balance;
+}
+
+.site-footer .motto .at {
+  margin-inline-end: 0.15em;
+  color: var(--guide-brand);
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--guide-space-2) var(--guide-space-5);
+  margin: var(--guide-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer li {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--guide-ink);
+}
+
+/* Pictures: inline SVG drawn with real code and real results, decorative (aria-hidden), every
+   colour a guide token so it follows the theme; the code in them is on slate in both modes, like
+   every code block. A picture is 240 by 132 in a box of that ratio; a wide one, 480 by 150, takes
+   the column. The tutorials home, the site home and the MCP pages draw with these classes. */
+
+.art svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.docs-page .art {
+  aspect-ratio: 240 / 132;
+  overflow: hidden;
+  background: var(--guide-surface);
+  border: 1px solid var(--guide-rule);
+  border-radius: var(--guide-radius-md);
+}
+
+.docs-page .art.wide {
+  aspect-ratio: 480 / 150;
+  margin: var(--guide-space-5) 0;
+}
+
+/* A flow of steps, each with its picture beside it; side by side once there is room. The step
+   the model runs on its own has the accent edge, like the server side of a flow. */
+
+.flow.steps > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--guide-space-3);
+  align-items: center;
+}
+
+.flow.steps > li::before {
+  content: none;
+}
+
+.flow.steps > li.model {
+  border-inline-start-color: var(--guide-accent);
+}
+
+.flow.steps p {
+  margin: 0;
+}
+
+.flow.steps p::before {
+  content: counter(flow) " · ";
+  font-weight: var(--guide-weight-bold);
+  color: var(--guide-muted);
+}
+
+@media (min-width: 36rem) {
+  .flow.steps > li {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+
+.art .ln { fill: none; stroke: var(--guide-line); stroke-width: 1.5; }
+.art .rl { fill: none; stroke: var(--guide-rule); stroke-width: 1.5; }
+.art .ac { fill: none; stroke: var(--guide-accent); stroke-width: 2; }
+.art .dash { stroke-dasharray: 4 4; }
+.art .halo { opacity: 0.35; }
+.art .fa { fill: var(--guide-accent); }
+.art .fb { fill: var(--guide-brand); }
+.art .fr { fill: var(--guide-raised); stroke: var(--guide-rule); stroke-width: 1; }
+.art .fs { fill: var(--guide-surface); stroke: var(--guide-line); stroke-width: 1; }
+.art .fi { fill: var(--guide-ink); }
+.art .fm { fill: var(--guide-rule); }
+.art .ok { fill: var(--guide-success); }
+.art .fw { fill: var(--guide-warning); }
+.art .fcs { fill: var(--guide-code-string); }
+.art .fcr { fill: var(--guide-code-rule); }
+.art .sa { stroke: var(--guide-accent); }
+.art .ko { fill: var(--guide-danger); }
+.art .faint { opacity: 0.55; }
+.art .crl { fill: none; stroke: var(--guide-code-rule); stroke-width: 1.5; }
+.art .xmark { fill: none; stroke: var(--guide-code-surface); stroke-width: 2; }
+.art .cursor { stroke: var(--guide-surface); stroke-width: 1.5; }
+.art .field { fill: var(--guide-surface); }
+.art .sok { fill: none; stroke: var(--guide-success); stroke-width: 1.5; }
+.art .sko { fill: none; stroke: var(--guide-danger); stroke-width: 1.5; }
+.art .sko.field { fill: var(--guide-surface); }
+.art .sok.field { fill: var(--guide-surface); }
+.art .thick { stroke-width: 2; }
+.art .tick { fill: none; stroke: var(--guide-on-accent); stroke-width: 3; }
+.art .tick.thin { stroke-width: 2; }
+.art .gauge { fill: none; stroke: var(--guide-success); stroke-width: 7; }
+.art .gauge.thin { stroke-width: 4.5; }
+.art .code { fill: var(--guide-code-surface); stroke: var(--guide-code-rule); stroke-width: 1; }
+
+.art text { font-family: var(--guide-font-sans); font-size: 10px; fill: var(--guide-ink); }
+.art .mono { font-family: var(--guide-font-mono); font-size: 9px; }
+.art .pre { white-space: pre; }
+.art .small { font-size: 8.5px; }
+.art .tiny { font-size: 8px; }
+.art .mid { font-size: 13px; }
+.art .big { font-size: 18px; }
+.art .score { font-size: 24px; font-weight: var(--guide-weight-bold); }
+.art .strong { font-weight: var(--guide-weight-bold); }
+.art .ct { fill: var(--guide-code-ink); }
+.art .cm { fill: var(--guide-code-muted); }
+.art .cc { fill: var(--guide-code-accent); }
+.art .cs { fill: var(--guide-code-string); }
+.art .tm { fill: var(--guide-muted); }
+.art .ta { fill: var(--guide-accent); }
+.art .tok { fill: var(--guide-success); }
+.art .tko { fill: var(--guide-danger); }
+.art .tfa { fill: var(--guide-on-accent); }
+.art .ton { fill: var(--guide-on-accent); font-weight: var(--guide-weight-bold); }
+
+/* Scenes: the architecture chapter's drawings. Unlike the pictures above they carry information,
+   so they are figures with a label and a caption. One colour code for the whole chapter: raised
+   paper is the build, slate the server, clay the browser and what hydrates. Each scene is drawn
+   twice: 736 wide, the column, and 360 wide and upright for a phone, where shrinking the wide one
+   would leave its text unreadable. Only one of the two is shown, so only one is read aloud. */
+
+.docs-page figure.scene {
+  margin: var(--guide-space-5) 0;
+}
+
+.scene svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene svg.narrow {
+  display: none;
+  max-inline-size: 30rem;
+  margin-inline: auto;
+}
+
+@media (max-width: 40rem) {
+  .scene svg.wide { display: none; }
+  .scene svg.narrow { display: block; }
+}
+
+.scene figcaption {
+  margin-block-start: var(--guide-space-2);
+  font-size: var(--guide-text-sm);
+  color: var(--guide-muted);
+}
+
+.scene text { font-family: var(--guide-font-sans); font-size: 12.5px; fill: var(--guide-ink); }
+.scene .s { font-size: 11px; fill: var(--guide-muted); }
+.scene .b { font-weight: var(--guide-weight-bold); }
+.scene .t { font-size: 14px; font-weight: var(--guide-weight-bold); }
+.scene .mono { font-family: var(--guide-font-mono); font-size: 11px; }
+.scene .ta { fill: var(--guide-accent); }
+.scene .lt { fill: var(--guide-code-ink); }
+.scene .lts { fill: var(--guide-code-muted); }
+.scene .ton { fill: var(--guide-on-accent); font-weight: var(--guide-weight-bold); }
+.scene .tsf { fill: var(--guide-surface); }
+.scene .xs { font-size: 9.5px; }
+.scene .tmono { font-family: var(--guide-font-mono); font-size: 15px; font-weight: var(--guide-weight-bold); }
+.scene .faint { opacity: 0.5; }
+.scene .ring { fill: none; stroke: var(--guide-accent); stroke-opacity: 0.35; stroke-width: 3; }
+.scene .cable { fill: none; stroke: var(--guide-rule); stroke-width: 7; }
+.scene .colb { fill: var(--guide-raised); }
+.scene .cols { fill: var(--guide-code-surface); stroke: var(--guide-code-rule); }
+.scene .colc { fill: color-mix(in srgb, var(--guide-brand) 14%, var(--guide-surface)); }
+.scene .bx { fill: var(--guide-surface); stroke: var(--guide-line); stroke-width: 1.2; }
+.scene .card { fill: var(--guide-code-raised); stroke: var(--guide-code-rule); }
+.scene .cardc { fill: var(--guide-surface); stroke: color-mix(in srgb, var(--guide-brand) 40%, var(--guide-surface)); stroke-width: 1.4; }
+.scene .n1 { fill: var(--guide-raised); stroke: var(--guide-line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.scene .n3 { fill: color-mix(in srgb, var(--guide-accent) 12%, var(--guide-surface)); stroke: var(--guide-accent); stroke-width: 2.2; }
+.scene .ln { fill: none; stroke: var(--guide-line); stroke-width: 1.5; }
+.scene .lnl { fill: none; stroke: var(--guide-code-muted); stroke-width: 1.5; }
+.scene .lna { fill: none; stroke: var(--guide-accent); stroke-width: 2; }
+.scene .lnad { fill: none; stroke: var(--guide-accent); stroke-width: 2; stroke-dasharray: 6 5; }
+.scene .dash { fill: none; stroke: var(--guide-line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.scene .fa { fill: var(--guide-accent); }
+.scene .fb { fill: var(--guide-brand); }
+.scene .fbl { fill: color-mix(in srgb, var(--guide-brand) 55%, var(--guide-surface)); }
+.scene .fbp { fill: color-mix(in srgb, var(--guide-brand) 30%, var(--guide-surface)); }
+.scene .fi { fill: var(--guide-ink); }
+.scene .fl { fill: var(--guide-line); }
+.scene .fm { fill: var(--guide-rule); }
+.scene .fs { fill: var(--guide-surface); }
+.scene .fsl { fill: var(--guide-surface); stroke: var(--guide-line); }
+.scene .flm { fill: var(--guide-code-muted); }
+.scene .fok { fill: var(--guide-success); }
+.scene .fokp { fill: color-mix(in srgb, var(--guide-success) 35%, var(--guide-surface)); }
+.scene .fcode { fill: var(--guide-code-raised); }
+.scene .sh { fill: var(--guide-ink); opacity: 0.1; }
+.scene .beam { opacity: 0.3; }
+.scene .rail { fill: none; stroke: var(--guide-ink); stroke-width: 10; }
+.scene .rail-in { fill: none; stroke: var(--guide-surface); stroke-width: 5; }
+.scene .sleepers { fill: none; stroke: var(--guide-line); stroke-width: 22; stroke-dasharray: 5 11; stroke-linecap: butt; opacity: 0.45; }
+.scene .chunks { fill: none; stroke: var(--guide-brand); stroke-width: 12; stroke-dasharray: 10 6; stroke-linecap: butt; }
+.scene .lens-a { stop-color: color-mix(in srgb, var(--guide-brand) 55%, var(--guide-surface)); }
+.scene .lens-b { stop-color: var(--guide-accent); }
+.scene .grid-ln { fill: none; stroke: var(--guide-accent); stroke-opacity: 0.2; }
+
+/* The one motion of the chapter: the packets that cross the wire between server and browser. */
+.scene .pk { animation: scene-wire 3.6s linear infinite; }
+.scene .pk.back { animation-name: scene-wire-back; }
+.scene .pk.d1 { animation-delay: -0.9s; }
+.scene .pk.d2 { animation-delay: -1.8s; }
+.scene .pk.d3 { animation-delay: -2.7s; }
+
+@keyframes scene-wire {
+  from { transform: translateX(0); }
+  to { transform: translateX(176px); }
+}
+
+@keyframes scene-wire-back {
+  from { transform: translateX(176px); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene .pk { animation: none; transform: translateX(88px); }
+}

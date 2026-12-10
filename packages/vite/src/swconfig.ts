@@ -1,7 +1,7 @@
 /**
  * `sw.json` — the application's Service Worker configuration (SDD-20 §4.7). The app
  * developer writes it: the shell to precache and the cache policy per RESOURCE CLASS.
- * It does not declare routes — that is each page's business (`strategy()`, §4.8).
+ * It does not declare routes — that is each page's business (the `load` line of its `.fudapi`, §4.8).
  *
  * **No `sw.json`, no Service Worker.** Everything is then server/SSG. That is an
  * explicit decision, not a silent default.

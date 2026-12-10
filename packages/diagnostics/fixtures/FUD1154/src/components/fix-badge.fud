@@ -1,0 +1,9 @@
+@code {
+  const { text } = props<{ text: string }>();
+}
+
+<fix-badge>
+  <template shadowrootmode="open">
+    <span>@text</span>
+  </template>
+</fix-badge>

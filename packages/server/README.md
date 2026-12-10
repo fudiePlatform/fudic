@@ -35,21 +35,26 @@ Options of `createServer`:
 
 ## On Node
 
-`@fudic/server/node` is the glue to `node:http`: `toRequest`, `sendResponse` (streams the body
-and stops it when the client goes), `nodeMiddleware(server, { notFound })` (the static headers,
-the `103` over HTTP/2, `fetch`, then `next`), `staticPages(dir)` (the prerendered pages of the
-build), `staticFiles(dir)` (the rest of the build's files, for `next`) and `diskSpool()` (each
-upload in a temporary file, read back by `fs.openAsBlob`, gone once the response is done).
+`@fudic/server/node` is the glue to `node:http`: `nodeApp(server, dir)` (the whole app: the
+pages, then the build's files under `dir`, then `_error.fud` as a `404` for a navigation nothing
+answered; a `node:http` listener, or a Connect middleware whose `next` gets what is left),
+`staticPages(dir)` (the prerendered pages of the build) and `diskSpool()` (each upload in a
+temporary file, read back by `fs.openAsBlob`, gone once the response is done).
+
+`nodeApp` is made of pieces you can mount yourself, in this order: `nodeMiddleware(server)` (the
+static headers, the `103` over HTTP/2, `fetch`, then `next`), `staticFiles(dir)` (the rest of the
+build's files) and last `nodeMiddleware(server, { notFound: true })`. The error page goes last:
+before the files, a tab opened on `/logo.svg` asks for HTML and gets the error page. Below them,
+`toRequest` and `sendResponse` (streams the body and stops it when the client goes).
 
 ```js
 import { createServer as listen } from 'node:http';
 import { createServer } from '@fudic/server';
-import { diskSpool, nodeMiddleware, staticFiles, staticPages } from '@fudic/server/node';
+import { diskSpool, nodeApp, staticPages } from '@fudic/server/node';
 import { config, createApp } from './.fudic/edge/server.mjs';
 
-const serve = nodeMiddleware(createServer(createApp({ prerendered: staticPages('dist') }), { ...config, spool: diskSpool, secret: process.env.FUDIC_SECRET }), { notFound: true });
-const files = staticFiles('dist');
-listen((req, res) => serve(req, res, () => files(req, res, () => res.writeHead(404).end()))).listen(3000);
+const server = createServer(createApp({ prerendered: staticPages('dist') }), { ...config, spool: diskSpool, secret: process.env.FUDIC_SECRET });
+listen(nodeApp(server, 'dist')).listen(3000);
 ```
 
 `examples/basic/node-server.mjs` is this, running the example.

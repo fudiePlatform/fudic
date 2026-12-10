@@ -4,14 +4,15 @@
  * one.
  *
  * One reader for the three kinds. A component's fixture is a record of props: its names are the
- * keys of the `export default`. A page's or a flow's has groups — `data`, `calls`, `services`,
- * each a record by name — and `paths`, a list of values.
+ * keys of the `export default`, and its `services` an `export const services` of its own. A page's
+ * or a flow's has groups — `data`, `calls`, `services`, each a record by name — and `paths`, a
+ * list of values.
  */
 
 import { FUD1510, span, type SourceDiagnostic } from '@fudic/diagnostics';
 import type { ExportDefaultDeclarationKind, ObjectExpression } from 'oxc-parser';
 import type { Name } from './ast.js';
-import { field, isStringLiteral, keyName, objectLiteral, parseModule, properties, unwrap } from './static.js';
+import { exportedBindings, field, isStringLiteral, keyName, objectLiteral, parseModule, properties, unwrap } from './static.js';
 
 /** The names of one part of a fixture. */
 export interface FixtureGroup {
@@ -43,7 +44,8 @@ export interface Fixtures {
   readonly paths?: FixtureGroup;
 }
 
-const GROUPS: readonly GroupKey[] = ['data', 'calls', 'services'];
+const SERVICES = 'services';
+const GROUPS: readonly GroupKey[] = ['data', 'calls', SERVICES];
 
 /**
  * Reads `export default { … }`, with or without `satisfies`/`as`, quoted keys or not. Never
@@ -54,9 +56,12 @@ export function readFixtures(source: string, path: string): Fixtures {
   const program = parseModule(path, source, 'ts').program;
   const declaration = program.body.find((s) => s.type === 'ExportDefaultDeclaration');
   const object = declaration === undefined ? undefined : objectLiteral(declaration.declaration);
-  if (object === undefined) return { path, names: [] };
+  // A component's services, exported on their own (its default is its cases).
+  const exported = exportedBindings(program).get(SERVICES)?.init;
+  const own = exported === undefined ? {} : { services: record(unwrap(exported), SERVICES, path) };
+  if (object === undefined) return { path, names: [], ...own };
 
-  const groups: Partial<Record<GroupKey | 'paths', FixtureGroup>> = {};
+  const groups: Partial<Record<GroupKey | 'paths', FixtureGroup>> = { ...own };
   for (const key of GROUPS) {
     const value = field(object, key);
     if (value !== undefined) groups[key] = record(value, key, path);

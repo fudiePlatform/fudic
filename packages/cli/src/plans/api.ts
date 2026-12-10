@@ -6,7 +6,7 @@
  */
 
 import { API_EXTENSION } from '@fudic/api';
-import { SRC_DIR } from '@fudic/conventions';
+import { COMPONENTS_DIR, ROUTES_DIR, SRC_DIR } from '@fudic/conventions';
 import { FUD1240, FUD1241 } from '@fudic/diagnostics';
 import { nodeReadIo, type ReadIo } from '../io.js';
 import { parseFud, staticAttr } from '../parse.js';
@@ -27,6 +27,17 @@ function fudOf(path: string, io: ReadIo): string {
   return `${path}/${path.slice(path.lastIndexOf('/') + 1)}.fud`;
 }
 
+/**
+ * The command that creates the piece at `path` (relative to the project), when `g api` is given
+ * one that does not exist yet: a page under `src/routes/`, a component under `src/components/`.
+ */
+function creatorOf(path: string): string | undefined {
+  const bare = path.replace(/\.fud$/u, '');
+  if (bare.startsWith(`${ROUTES_DIR}/`)) return `fudic g page ${bare.slice(ROUTES_DIR.length + 1)}`;
+  if (bare.startsWith(`${COMPONENTS_DIR}/`)) return `fudic g component ${bare.slice(bare.lastIndexOf('/') + 1)}`;
+  return undefined;
+}
+
 export function planApi(written: string, opts: TargetedOptions, io: ReadIo = nodeReadIo()): Promise<Plan> {
   const resolved = resolveTarget(opts, io);
   if (resolved.target === undefined) return Promise.resolve({ ...EMPTY_PLAN, errors: resolved.errors });
@@ -34,8 +45,17 @@ export function planApi(written: string, opts: TargetedOptions, io: ReadIo = nod
   const refuse = (error: CliError): Promise<Plan> => Promise.resolve({ ...EMPTY_PLAN, errors: [error] });
 
   // `<piece>` is relative to the project, which is what makes `--project` work from the root.
-  const unit = fudOf(toPosix(absolute(opts.cwd, joinPosix(target.dir, written))), io);
-  if (!unit.endsWith('.fud') || !io.exists(unit)) return refuse(FUD1240({ file: written }));
+  const inProject = (path: string): string => fudOf(toPosix(absolute(opts.cwd, joinPosix(target.dir, path))), io);
+  // Not a path of the project: the URL of a route (`/`, `/about`, `index`) or the tag of a component
+  // (finding 121), as a person names them.
+  const url = written.replace(/^\/+|\/+$/gu, '');
+  const named = [`${ROUTES_DIR}/${url === '' ? 'index' : url}.fud`, `${ROUTES_DIR}/${url}/index.fud`, `${COMPONENTS_DIR}/${url}/${url}.fud`].map(inProject);
+  const unit = [inProject(written), ...named].find((path) => io.exists(path)) ?? inProject(written);
+  if (!io.exists(unit)) {
+    const create = creatorOf(relativeTo(target.path, unit));
+    return refuse(FUD1240({ file: written, ...(create === undefined ? {} : { create }) }));
+  }
+  if (!unit.endsWith('.fud')) return refuse(FUD1240({ file: written }));
 
   const source = io.read(unit);
   const { doc } = parseFud(source);

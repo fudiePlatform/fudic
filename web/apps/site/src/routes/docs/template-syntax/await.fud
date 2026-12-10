@@ -1,0 +1,119 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>@@await · Fudic</title>
+  <meta name="description" content="@@await en Fudic: la página sale en cuanto llegan los datos rápidos, y cada bloque se pinta cuando llega su dato, sin JavaScript. Y el estándar que lo emitirá: template for.">
+  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/await">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="@@await · Fudic">
+  <meta property="og:description" content="La página sale en cuanto llegan los datos rápidos, y cada bloque se pinta cuando llega su dato.">
+  <meta property="og:url" content="https://fudic.dev/docs/template-syntax/await">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("await")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#later-fields">Cómo se usa</a></li>
+        <li><a href="#order">En orden</a></li>
+        <li><a href="#status">Errores y status</a></li>
+        <li><a href="#where">Dónde se puede usar</a></li>
+        <li><a href="#template-for">El estándar: &lt;template for&gt;</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1><code>@@await</code></h1>
+
+<p>Una página que espera a todos sus datos no envía nada hasta que termina la consulta más lenta. Con <code>@@await</code>, la página sale en cuanto tiene los datos rápidos, y cada bloque se pinta en su sitio cuando llega su dato, sin JavaScript.</p>
+
+<h2 id="later-fields">Cómo se usa</h2>
+
+<p>En el <code>.fudapi</code> de la página, un campo marcado con <code>later</code> llega después (<a href="/docs/routing/data">Los datos de la página</a>):</p>
+
+<ui-code>
+<pre><code>load ssr
+  title    str
+  summary  Summary  later</code></pre>
+</ui-code>
+
+<p>El servidor lo devuelve como una promesa, sin esperarla:</p>
+
+<ui-code>
+<pre><code>load.handle(() =&gt; (&#123;
+  title: 'Panel',
+  summary: stats.monthly(),
+&#125;));</code></pre>
+</ui-code>
+
+<p>Y la vista lo espera donde lo pinta:</p>
+
+<ui-code>
+<pre><code>&lt;h1&gt;@@data.title&lt;/h1&gt;
+
+@@await data.summary &#123;
+  &lt;p&gt;@@data.summary.active of @@data.summary.total active&lt;/p&gt;
+&#125; @@catch (e) &#123;
+  &lt;p role="alert"&gt;The summary could not be loaded.&lt;/p&gt;
+&#125;</code></pre>
+</ui-code>
+
+<p>El <code>&lt;h1&gt;</code> sale con el primer byte, y el resumen, cuando llega. Dentro del bloque, <code>data.summary</code> ya es su valor; fuera, no se puede leer.</p>
+
+<h2 id="order">En orden</h2>
+
+<p>Las promesas arrancan todas a la vez, pero los bloques se pintan en el orden del documento: uno espera al anterior. Pon lo más lento al final.</p>
+
+<p>No hay rama de «Cargando…»: quitarla al llegar el dato necesitaría JavaScript. Para que la página no salte cuando llegue el dato, resérvale el hueco con CSS, por ejemplo con una altura mínima.</p>
+
+<h2 id="status">Errores y status</h2>
+
+<p>En cuanto sale el primer byte, la respuesta ya es un <code>200</code> y no se puede cambiar. Por eso:</p>
+
+<ul>
+  <li><strong>Lo que decide si la página existe</strong> (si no se encuentra, si falta permiso o si hay que redirigir) se resuelve en <code>load</code>, antes de devolver nada.</li>
+  <li><strong>Lo que falla en un campo <code>later</code></strong> va al <code>@@catch</code> de su bloque. Sin <code>@@catch</code>, el bloque no pinta nada y la página sigue.</li>
+</ul>
+
+<h2 id="where">Dónde se puede usar</h2>
+
+<p>Solo en el cuerpo de una ruta (<a href="/docs/reference/diagnostics/FUD1322"><code>FUD1322</code></a>). Un componente recibe el valor ya resuelto, como una prop, así que no sabe si llegó antes o después.</p>
+
+<p id="hydration">Cada bloque trae sus datos de hidratación, así que sus componentes responden en cuanto llega el bloque, aunque el resto siga en camino.</p>
+
+<h2 id="template-for">El estándar: <code>&lt;template for&gt;</code></h2>
+
+<p>Otros frameworks pintan cada bloque en cuanto llega, sin esperar al anterior: lo envían al final y lo mueven a su sitio con un script. Fudic no usa ese script, porque el estándar ya trae la pieza: el atributo <a href="https://html.spec.whatwg.org/multipage/scripting.html#attr-template-for" target="_blank" rel="noopener"><code>for</code></a> de <code>&lt;template&gt;</code>. El navegador coloca el contenido en su hueco, llegue cuando llegue:</p>
+
+<ui-code>
+<pre><code>&lt;section&gt;
+  &lt;?start name="summary"&gt;Loading…&lt;?end&gt;
+&lt;/section&gt;
+
+&lt;template for="summary"&gt;
+  &lt;p&gt;87 of 120 active.&lt;/p&gt;
+&lt;/template&gt;</code></pre>
+</ui-code>
+
+<ui-note .kind="important">
+  <p><code>&lt;template for&gt;</code> ya está en el estándar, y Chrome y Edge traen el soporte inicial. Cuando esté en todos los navegadores, Fudic lo emitirá por debajo de <code>@@await</code>, y tu vista no cambiará. Hasta entonces, Fudic pinta los bloques en orden, que funciona en cualquier navegador.</p>
+</ui-note>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#using_template_for_for_patching" target="_blank" rel="noopener"><code>&lt;template for&gt;</code></a>: el contenido que el navegador coloca en su hueco.</li>
+  <li><a href="https://github.com/WICG/declarative-partial-updates/blob/main/patching-explainer.md" target="_blank" rel="noopener">El explicador de la propuesta</a>, en el WICG.</li>
+</ul>
+
+@render pager(prev: "/docs/template-syntax/expressions", prevTitle: "Expresiones y control de flujo", next: "/docs/template-syntax/attributes-and-properties", nextTitle: "Atributos y propiedades")

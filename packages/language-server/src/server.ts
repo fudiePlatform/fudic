@@ -21,7 +21,6 @@ import {
 } from '@volar/language-server/node.js';
 import type { LanguageServicePlugin } from '@volar/language-service';
 import type { SpecFs } from '@fudic/spec';
-import { commentSyntaxOf } from '@fudic/compiler';
 import { CONFIG_FILE, CSP_NEEDS_FILE } from '@fudic/config';
 import { create as createTypeScriptServices } from 'volar-service-typescript';
 import { silenceLibraryFiles } from './services/read-only.js';
@@ -39,6 +38,7 @@ import { ApiHost } from './fudapi/host.js';
 import { API_MODULE_REQUEST, API_REGENERATE_REQUEST, API_TYPES_REQUEST, ApiGenerated } from './fudapi/generated.js';
 import { ImplementationIndex } from './fudapi/implementations.js';
 import { definitionsWithoutPreview } from './services/no-preview.js';
+import { actionsInOrder } from './services/action-order.js';
 import { createFudapiLanguagePlugin } from './fudapi/language-plugin.js';
 import { createFudapiService } from './fudapi/service.js';
 import { createConfigFileService } from './services/config-file.js';
@@ -54,8 +54,6 @@ import { ProjectConfigs } from './project-config.js';
 import {
   AUTO_CLOSE_TAG_REQUEST,
   autoCloseTagPayload,
-  COMMENT_SYNTAX_REQUEST,
-  commentSyntaxPayload,
   COMPONENT_REGISTRY_REQUEST,
   componentRegistryPayload,
   VIRTUAL_FILES_REQUEST,
@@ -63,6 +61,7 @@ import {
 } from './requests.js';
 import { createFudicService, createFudicTagService } from './services/plugin.js';
 import { createFudicTokenService, TokenCache, withoutTokenEchoes } from './services/tokens.js';
+import { createGuideExtractService } from './services/guide-actions.js';
 import { embeddedOnly } from './services/embedded-css.js';
 import { silenceOwnedPositions } from './services/owned.js';
 import { redirectServerDefinitions } from './services/server-definition.js';
@@ -239,7 +238,7 @@ export function createFudicServer(
     const plugins: LanguageServicePlugin[] = [
       // Ours goes first: where two services answer the same position — an `href`, a
       // `@section `, a `class:` — §4.1 gives this one the answer, and Volar asks them in order.
-      createFudicService({ index, stats, typescript: withTypeScript, configs, translations, apis }),
+      createFudicService({ index, stats, typescript: withTypeScript, configs, translations, apis, fs: deps.fileSystem }),
       // The whole `.fud` is the HTML document: its markup is HTML with `@` in it, and the
       // native tags and attributes have to come from somewhere (§4.1, §6.4).
       //
@@ -256,6 +255,8 @@ export function createFudicServer(
       withoutTokenEchoes(embeddedOnly(createCssService()), tokens),
       // The tokens of the project and its libraries, wherever CSS is written (SDD-63 §3.5).
       createFudicTokenService(tokens),
+      // In a file of the style guide: extract it into the project (SDD-89 §3.9).
+      createGuideExtractService(deps.fileSystem),
       // The one position where this server ADDS instead of deciding: after a `<`, the workspace
       // components are a voice next to the native tags rather than in place of them. It is
       // additional, so it neither claims the position nor is silenced by the service above it
@@ -348,11 +349,12 @@ export function createFudicServer(
     }
 
     // And no definition previews: every name already has a hover that says what it is (SDD-75).
+    // And the bulbs in the order each plugin wrote them, the repair first (finding 98).
     // And nothing validated after the shutdown, when the projects are gone.
     const result = server.initialize(
       params,
       project,
-      quietAfterShutdown(definitionsWithoutPreview(readOnly(plugins)), () => stats.closed),
+      quietAfterShutdown(actionsInOrder(definitionsWithoutPreview(readOnly(plugins))), () => stats.closed),
     );
     // §3.2 is a contract with the client, so it is declared rather than inferred from whichever
     // plugins happened to load: with no TypeScript the list must still say what a `.fud` supports.
@@ -459,18 +461,6 @@ export function createFudicServer(
     ({ uri, offset }: { uri: string; offset: number }) => {
       const document = documentOf(uri);
       return document === undefined ? '' : autoCloseTagPayload(document, offset);
-    },
-  );
-
-  connection.onRequest(
-    COMMENT_SYNTAX_REQUEST,
-    ({ uri, offset }: { uri: string; offset: number }) => {
-      const document = documentOf(uri);
-      // A file the server cannot see is markup as far as this is concerned: it is what an
-      // empty `.fud` is, and answering nothing would leave the editor with no way to comment.
-      return document === undefined
-        ? commentSyntaxOf('markup')
-        : commentSyntaxPayload(document, offset);
     },
   );
 

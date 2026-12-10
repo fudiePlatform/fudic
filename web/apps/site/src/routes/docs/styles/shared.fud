@@ -1,0 +1,130 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Hojas compartidas · Fudic</title>
+  <meta name="description" content="Cómo se comparte CSS en Fudic: una hoja para la página, hojas para los componentes declaradas en fudic.json, y los tokens en el :root de la página.">
+  <link rel="canonical" href="https://fudic.dev/docs/styles/shared">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hojas compartidas · Fudic">
+  <meta property="og:description" content="Una hoja para la página, hojas para los componentes y los tokens en el :root.">
+  <meta property="og:url" content="https://fudic.dev/docs/styles/shared">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("styles-shared")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#two-scopes">Dos sitios, dos hojas</a></li>
+        <li><a href="#document">La hoja de la página</a></li>
+        <li><a href="#styles">Hojas para los componentes</a></li>
+        <li><a href="#tokens">Los tokens, en la página</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Hojas compartidas</h1>
+
+<p>El CSS que comparten varias páginas o varios componentes va en hojas compartidas. Como el CSS de la página no entra en los componentes, hay una hoja para cada lado.</p>
+
+<h2 id="two-scopes">Dos sitios, dos hojas</h2>
+
+<p>El CSS de la página no entra en los componentes (<a href="/docs/styles">El CSS de un componente</a>). Por eso hay dos clases de hoja compartida:</p>
+
+<ul>
+  <li><strong>La hoja de la página</strong> estiliza el texto, los encabezados y todo lo que no está dentro de un componente.</li>
+  <li><strong>Las hojas de los componentes</strong> se declaran en <code>fudic.json</code>, y los componentes las adoptan.</li>
+</ul>
+
+<p>Las custom properties son la excepción: se declaran en la hoja de la página y, como se heredan, llegan también a los componentes.</p>
+
+<h2 id="document">La hoja de la página</h2>
+
+<p>Es un <code>&lt;link rel="stylesheet"&gt;</code> estándar en el <code>&lt;head&gt;</code> de un layout, y estiliza todas las páginas que lo usan:</p>
+
+<ui-code>
+<pre><code>&lt;head&gt;
+  &lt;link rel="stylesheet" href="../styles/docs.css"&gt;
+&lt;/head&gt;</code></pre>
+</ui-code>
+
+<p><code>fudic g layout</code> crea esa hoja en <code>src/styles/</code> y la enlaza. El <code>href</code> es relativo al <code>.fud</code>. El <code>&lt;style&gt;</code> del <code>&lt;head&gt;</code> de una página o de un layout también es CSS de la página. Con <code>fudic:css</code> en el layout, todas esas hojas llegan juntas en una sola (<a href="/docs/styles/delivery#one-sheet">Una hoja por página</a>).</p>
+
+<h2 id="styles">Hojas para los componentes</h2>
+
+<p>Se declaran en <code>fudic.json</code>, con un nombre, en uno de dos campos:</p>
+
+<ul>
+  <li><strong><code>globalStyles</code></strong>: las adoptan todos los componentes.</li>
+  <li><strong><code>styles</code></strong>: las adopta el componente que las nombra.</li>
+</ul>
+
+<ui-code>
+<pre><code>{
+  "globalStyles": { "base": "src/styles/base.css" },
+  "styles": { "panel": "src/styles/panel.css" }
+}</code></pre>
+</ui-code>
+
+<p>Un componente nombra las de <code>styles</code> en <code>shadowrootadoptedstylesheets</code>:</p>
+
+<ui-code>
+<pre><code>&lt;app-counter&gt;
+  &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="panel"&gt;
+    &lt;div class="panel"&gt;…&lt;/div&gt;
+  &lt;/template&gt;
+&lt;/app-counter&gt;</code></pre>
+</ui-code>
+
+<p>El compilador añade las de <code>globalStyles</code> delante y la hoja del propio componente al final, para que gane: <code>"base panel app-counter"</code>.</p>
+
+<p>Pon muy poco en <code>globalStyles</code>, porque llega a todos los componentes. En <code>@@fudic/guide</code> solo está <code>base</code>, con el <code>box-sizing</code>.</p>
+
+<h2 id="tokens">Los tokens, en la página</h2>
+
+<p>Los valores de diseño (colores, espacios) son custom properties en el <code>:root</code> de la hoja de la página. Se heredan, así que los componentes los usan sin declararlos:</p>
+
+<ui-code>
+<pre><code>:root {
+  --gap: 0.75rem;
+}</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>.panel {
+  padding: var(--gap);
+}</code></pre>
+</ui-code>
+
+<p>No van en una hoja de componente, porque dentro de un shadow root <code>:root</code> no casa con nada. Fudic avisa si lo intentas (<a href="/docs/reference/diagnostics/FUD0743"><code>FUD0743</code></a>).</p>
+
+<p>Como se heredan, una zona de la página puede cambiarlos. Todo lo que hay dentro de esa zona usa el valor nuevo, también los componentes: <code>.promo { --guide-accent: #2e6b3a; }</code>.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><code>fudic g style name</code> crea una hoja y la añade a <code>globalStyles</code>; con <code>--chosen</code>, a <code>styles</code>.</li>
+  <li>Las <code>globalStyles</code> de las librerías van antes que las del proyecto.</li>
+  <li>Un nombre que no existe (<a href="/docs/reference/diagnostics/FUD0744"><code>FUD0744</code></a>) o repetido (<a href="/docs/reference/diagnostics/FUD0741"><code>FUD0741</code></a>) es un error.</li>
+  <li>Una hoja de componente no puede tener <code>@@import</code> (<a href="/docs/reference/diagnostics/FUD0854"><code>FUD0854</code></a>): el estándar no lo carga en una hoja adoptada.</li>
+  <li>En un layout sin <code>fudic:css</code>, <code>href="./site.css?inline"</code> pone la hoja de la página dentro del HTML, en un <code>&lt;style&gt;</code>. Con el marcador, lo decide el marcador.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel#stylesheet" target="_blank" rel="noopener"><code>&lt;link rel="stylesheet"&gt;</code></a>: la hoja de la página.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/adoptedStyleSheets" target="_blank" rel="noopener"><code>ShadowRoot.adoptedStyleSheets</code></a>: las hojas que adopta un componente.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" target="_blank" rel="noopener">Custom properties</a>: por qué un token de la página llega a un componente.</li>
+</ul>
+
+@render pager(prev: "/docs/styles", prevTitle: "El CSS de un componente", next: "/docs/styles/guide", nextTitle: "La guía de estilos")

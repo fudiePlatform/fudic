@@ -4,7 +4,7 @@ import type { ViteDevServer } from 'vite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { emptyBenchDir, writePlanFiles } from '../src/bench-dir.js';
 import { benchDir, benchRoutesDir, mountFiles } from '../src/pages.js';
-import { classify, Rerunner } from '../src/rerun.js';
+import { classify, Rerunner, SETTLE_MS } from '../src/rerun.js';
 import type { BenchTarget } from '../src/target.js';
 import { processedChanges, startVite } from '../src/vite.js';
 import { tempProject, type TempProject } from './helpers/project.js';
@@ -30,6 +30,12 @@ describe('classify', () => {
     expect(classify('C:/proj/fudic/terms/then/text.js', TARGET, READS)).toBe('session');
     expect(classify('C:/proj/fudic/terms/then/README.md', TARGET, READS)).toBe('none');
     expect(classify('C:/other/fudic/terms/then/text.js', TARGET, READS)).toBe('none');
+  });
+
+  it('asks for a new session on the fudic/bench.js of the project, and only that one', () => {
+    expect(classify('C:/proj/fudic/bench.js', TARGET, READS)).toBe('session');
+    expect(classify('C:\\proj\\fudic\\bench.js', TARGET, READS)).toBe('session');
+    expect(classify('C:/other/fudic/bench.js', TARGET, READS)).toBe('none');
   });
 
   it('criterion 5 — runs on a .fud it reads, and not on one it does not', () => {
@@ -79,12 +85,27 @@ describe('Rerunner', () => {
     vi.useRealTimers();
   });
 
-  it('a session change reloads and runs at once, every criterion, saying what was saved', async () => {
+  it('a session change reloads and runs once its file has settled, every criterion, saying what was saved', async () => {
     const d = deps();
     new Rerunner(d).changed('session', 'C:/p/a.fudspec');
-    await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(SETTLE_MS - 1);
+    expect(d.log).toEqual([]);
+    await vi.advanceTimersByTimeAsync(1);
     expect(d.log).toEqual(['reload', 'run']);
     expect(d.runs).toEqual([{ trigger: 'C:/p/a.fudspec', ids: undefined }]);
+  });
+
+  it('saves before the file settled are one reload, after the last, with what each asked for', async () => {
+    const d = deps();
+    const rerunner = new Rerunner(d);
+    rerunner.changed('session', 'C:/p/a.fudspec', ['a']);
+    await vi.advanceTimersByTimeAsync(SETTLE_MS - 1);
+    rerunner.changed('session', 'C:/p/b.fixture.ts', ['b']);
+    await vi.advanceTimersByTimeAsync(SETTLE_MS - 1);
+    expect(d.log).toEqual([]);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(d.log).toEqual(['reload', 'run']);
+    expect(d.runs).toEqual([{ trigger: 'C:/p/b.fixture.ts', ids: ['b', 'a'] }]);
   });
 
   it('criterion 1 — a .fud change runs at once, without reloading and without a timer', async () => {
@@ -155,6 +176,7 @@ describe('Rerunner', () => {
     rerunner.request(false);
     await vi.advanceTimersByTimeAsync(0);
     for (let i = 0; i < 5; i += 1) rerunner.changed('session', 'C:/p/a.fudspec');
+    await vi.advanceTimersByTimeAsync(SETTLE_MS);
     await d.end();
     expect(d.log).toEqual(['run', 'reload', 'run']);
     await d.end();
@@ -190,8 +212,10 @@ describe('Rerunner', () => {
     rerunner.request(false);
     await vi.advanceTimersByTimeAsync(0);
     rerunner.request(true);
+    rerunner.changed('session', 'C:/p/a.fudspec');
     rerunner.stop();
     await d.end();
+    await vi.advanceTimersByTimeAsync(SETTLE_MS);
     rerunner.changed('component', 'C:/p/a.fud');
     rerunner.changed('session', 'C:/p/a.fudspec');
     await vi.advanceTimersByTimeAsync(20_000);
@@ -313,7 +337,10 @@ describe('startVite — criterion 2', () => {
       const http = createServer();
       const v = await start({ root: tmpdir(), routesDir: 'routes', http, onProcessed: () => undefined });
       await v.close();
-      expect(options).toEqual([{ routesDir: 'routes', liveCheck: false, serverReload: false, sourceLocations: true }]);
+      // `providedByHost`: the bench's pages answer no FUD0680, their host provides (finding 86).
+      expect(options).toEqual([
+        { routesDir: 'routes', liveCheck: false, serverReload: false, sourceLocations: true, providedByHost: /[\\/]\.fudic-bench[\\/]/u },
+      ]);
     } finally {
       vi.doUnmock('@fudic/vite');
       vi.resetModules();

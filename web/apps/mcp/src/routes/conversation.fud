@@ -1,0 +1,141 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Una conversación de principio a fin · Fudic</title>
+  <meta name="description" content="Una conversación real con un agente que no sabía nada de Fudic: de pedir tres componentes a tener el primero, un botón, aprobado y terminado con el MCP de Fudic.">
+  <link rel="canonical" href="https://fudic.dev/mcp/conversation">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Una conversación de principio a fin · Fudic">
+  <meta property="og:description" content="Una conversación real con el MCP de Fudic, de la petición al primer componente terminado.">
+  <meta property="og:url" content="https://fudic.dev/mcp/conversation">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render mcpNav("conversation")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#request">La petición</a></li>
+        <li><a href="#proposal">La propuesta</a></li>
+        <li><a href="#red">Las pruebas, en rojo</a></li>
+        <li><a href="#view">La vista</a></li>
+        <li><a href="#look">El aspecto</a></li>
+        <li><a href="#done">Terminado</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Una conversación de principio a fin</h1>
+
+<p>Esta es una conversación real con Claude Code, que no sabía nada de Fudic, en un proyecto recién creado con <a href="/docs/cli/new"><code>fudic new shop</code></a>. La persona pide tres componentes y la conversación termina con el primero, un botón, aprobado y terminado. Las citas son lo que escribió la persona, y entre medias se resume lo que hizo el modelo.</p>
+
+<h2 id="request">La petición</h2>
+
+<blockquote>
+  <p>Quiero tres componentes para mi tienda: un botón, una tarjeta de producto y un campo de texto. ¿Por dónde empezamos?</p>
+</blockquote>
+
+<p>El modelo llamó a <code>fudic_status</code> y leyó en la guía cómo es Fudic y cómo se trabaja. Empezó por el botón: lo creó con <code>fudic_generate</code> y escribió una propuesta.</p>
+
+<p>También vio que el proyecto ya tenía colores y tipografías, y los dio por buenos sin preguntar. Tenía que haberlos acordado con la persona, y fue el primero de los dos desvíos de esta conversación.</p>
+
+<h2 id="proposal">La propuesta</h2>
+
+<p>El modelo propuso cinco props, entre ellas la variante, el tamaño y si el botón está deshabilitado, y nueve criterios. Estos son dos de ellos:</p>
+
+<ui-code>
+<pre><code># An out-of-stock product cannot be added: the button is there, it can be read, and it does not respond.
+criterion out-of-stock-does-not-respond
+  given
+    props disabled
+  then
+    visible role:button/"Out of stock"
+    disabled role:button/"Out of stock"
+
+# It can be tapped with a finger on a phone, and a long text does not distort it.
+criterion can-be-tapped-with-a-finger
+  given
+    props base
+  then
+    min-height shop-button 40</code></pre>
+</ui-code>
+
+<p>Cada criterio monta el botón con un caso de su fixture, el fichero que guarda un juego de props con nombre para cada variante, como <code>base</code> o <code>disabled</code>. Al enseñar la propuesta, el modelo preguntó si hacía falta un botón de ancho completo y si sobraba el tamaño pequeño.</p>
+
+<blockquote>
+  <p>Quita el tamaño sm, de momento sobra, y no hace falta ancho completo. Lo demás está bien: apruebo las props y los criterios.</p>
+</blockquote>
+
+<h2 id="red">Las pruebas, en rojo</h2>
+
+<p>Antes de escribir el botón, el modelo escribió ocho tests unitarios, que tenían que fallar. Las dos primeras veces salieron rotos, y los corrigió hasta que los ocho fallaron por la razón correcta: el botón aún no existía.</p>
+
+<p>Un criterio daba error porque enfocaba el botón antes de que existiera. El modelo lo reescribió y, como el criterio ya estaba aprobado, la aprobación caducó. El modelo enseñó el cambio línea a línea y volvió a preguntar.</p>
+
+<blockquote>
+  <p>Sí, así está mejor. Apruébalo y sigue con el botón.</p>
+</blockquote>
+
+<h2 id="view">La vista</h2>
+
+<p><code>fudic new</code> trae una guía de estilos, el CSS de cada elemento HTML con los colores del proyecto. El modelo escribió el botón sobre el CSS de <code>&lt;button&gt;</code> de esa guía, que ya daba el color, el foco y el estado deshabilitado. Los nueve criterios pasaron, pero dos tests fallaban. El modelo vio que el error estaba en esos dos tests y no los cambió por su cuenta: explicó qué fallaba y propuso la corrección.</p>
+
+<blockquote>
+  <p>Sí, corrige el test. Y enséñame cómo queda.</p>
+</blockquote>
+
+<h2 id="look">El aspecto</h2>
+
+<p>El modelo hizo las capturas de los seis casos y vio un problema por su cuenta: el botón ocupado y el deshabilitado se veían igual de apagados. Propuso que el ocupado se viera entero y que avisara solo el indicador que gira.</p>
+
+<blockquote>
+  <p>Tienes razón: deja ocupada a plena opacidad, que avise solo el indicador. No publiques nada, enséñamela otra vez aquí y si queda bien la apruebo.</p>
+</blockquote>
+
+<p>El modelo cambió el CSS, volvió a pasar los tests y los criterios, y enseñó los seis casos otra vez:</p>
+
+<figure>
+  <img src="../images/shop-button-look.webp" width="679" height="140" style="aspect-ratio: 679 / 140" loading="lazy" decoding="async" alt="Seis botones. Arriba, Añadir al carrito en azul, Seguir comprando en blanco con borde gris y Vaciar el carrito en rojo. Abajo, Sin stock en azul apagado, Añadir al carrito en azul con un aro que gira, y Añadir al carrito y seguir con la compra en una sola línea.">
+  <figcaption>Los seis casos del fixture: base, secundaria y peligro arriba; deshabilitada, ocupada y texto largo abajo.</figcaption>
+</figure>
+
+<p>Al enseñarlos, el modelo dijo que las capturas de antes seguían guardadas para compararlas, y no era cierto. Fue el segundo desvío. Cómo se corrige uno así lo cuenta <a href="/mcp/#drift">Cuando el modelo se desvía</a>.</p>
+
+<h2 id="done">Terminado</h2>
+
+<blockquote>
+  <p>Sí, apruebo cómo se ve. Ciérralo; la tarjeta la dejamos para mañana.</p>
+</blockquote>
+
+<p>El modelo apuntó el aspecto, documentó el botón y lo marcó como terminado. El historial del botón guarda la conversación entera:</p>
+
+<ui-code>
+<pre><code>2026-11-23T20:01Z 2f3a378 started     by agent  "A button for the shop: …"
+2026-11-23T20:11Z 2f3a378 approved    by Pedro-Hurtado  spec 9 hash 78d405c0391d
+2026-11-23T20:16Z 2f3a378 tests       broken 0/8  hash f30f8f283e41
+2026-11-23T20:17Z 2f3a378 tests       broken 0/8  hash 945afa51a450
+2026-11-23T20:18Z 2f3a378 tests       red 0/8  hash 87829e018cf7
+2026-11-23T20:19Z 2f3a378 spec_run    error 0/9  hash 87829e018cf7  …
+2026-11-23T20:20Z 2f3a378 spec_run    error 0/1  hash fa30b29546a0  can-be-focused
+2026-11-23T20:22Z 2f3a378 spec_run    fail 0/1  hash 3ac4bc2fc846  focus-reaches-the-button
+2026-11-23T20:24Z 2f3a378 approved    by Pedro-Hurtado  spec 9 hash 188d180b8c14
+2026-11-23T20:30Z 2f3a378 tests       red 6/8  hash 41f240880583
+2026-11-23T20:31Z 2f3a378 spec_run    pass 9/9  hash 41f240880583
+2026-11-23T20:34Z 2f3a378 tests       pass 8/8  hash e85d66337d36
+2026-11-23T20:52Z 2f3a378 tests       pass 8/8  hash 745e3bc903e8
+2026-11-23T20:54Z 2f3a378 spec_run    pass 9/9  hash 745e3bc903e8
+2026-11-23T20:58Z 2f3a378 look        by Pedro-Hurtado  hash 3619dff483fb
+2026-11-23T21:01Z 2f3a378 documented  4/4
+2026-11-23T21:01Z 2f3a378 done</code></pre>
+</ui-code>
+
+<p>La persona escribió seis mensajes en una hora y tomó tres decisiones: aprobó los criterios, aprobó el criterio reescrito y aprobó el aspecto. El resto lo hizo el modelo.</p>
+
+@render pager(prev: "/mcp/fudic", prevTitle: "Qué es Fudic", next: "/mcp/connect", nextTitle: "Desde un agente")

@@ -48,7 +48,7 @@ import type { Diagnostic, Span } from '@fudic/compiler';
 import { FUD0852 } from '@fudic/diagnostics';
 import { explain } from '@fudic/diagnostics/explain';
 import { parseSpec, specContextOf, validateSpec, type SpecContext, type SpecFs } from '@fudic/spec';
-import { nodePackageFs } from '@fudic/resolve';
+import { nodeGuideFs } from '@fudic/resolve';
 import { createProjectChecker, parseFud, tagOf } from '@fudic/typecheck';
 import { echoes } from '@fudic/typecheck/problems';
 import { LinkedAssets, nodeIo, ProjectStyleChains, transformFud } from '@fudic/vite';
@@ -227,7 +227,7 @@ function check(root: string): Found[] {
 
   // The project as the plugin reads it: `fudic.json`, and its style chains with what they say.
   const config = readProject(root, false, nodeConfigIo());
-  const styles = new ProjectStyleChains(root, nodePackageFs());
+  const styles = new ProjectStyleChains(root, nodeGuideFs());
   const own = styles.own(root);
   for (const d of [...config.errors, ...own.errors, ...own.warnings]) {
     add(posix(resolve(root, d.file)), { ...d, span: d.span ?? { start: 0 } });

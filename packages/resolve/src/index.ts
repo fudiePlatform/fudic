@@ -20,7 +20,16 @@
  * and `ResolveIo` does not gain a method (SDD-43 §5).
  */
 
-export { nodeResolveFs, nodePackageFs } from './node.js';
+export { nodeGuideFs, nodeResolveFs, nodePackageFs } from './node.js';
+export {
+  chainGuide,
+  dependsOn,
+  readPackagePieces,
+  type ChainGuide,
+  type GuideFile,
+  type GuideFs,
+  type PackagePieces,
+} from './guide-pieces.js';
 export {
   errorPageOf,
   LIBRARY_ERROR_FILE,

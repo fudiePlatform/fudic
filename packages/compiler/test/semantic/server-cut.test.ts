@@ -170,6 +170,17 @@ describe('the forms of the cut (§3.9)', () => {
       'FUD1140 zona.toUpperCase',
     ]);
   });
+
+  it('a mark inside a signal ports as it does in a const: signal(trustedHtml("")), what it marks judged', () => {
+    const code = `
+      import { signal } from '@fudic/core';
+      import { trustedHtml, trustedUrl } from '@fudic/dom';
+      const zona = 'x';
+      const html = signal(trustedHtml(""));
+      const enlace = signal(trustedUrl(\`/x/\${zona}\`));
+      const mal = signal(trustedHtml(zona.toUpperCase(1)));`;
+    expect(cut('<p>@html() <a href=@enlace()>x</a> @mal()</p>', code)).toEqual(['FUD1140 zona.toUpperCase']);
+  });
 });
 
 describe('a declaration the server cannot evaluate (criterion 20)', () => {

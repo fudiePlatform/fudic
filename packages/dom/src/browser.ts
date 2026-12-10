@@ -13,6 +13,7 @@ import { guardUrl } from './url.js';
 import { htmlOf } from './html.js';
 import { trustedHtmlOf } from './trusted.js';
 import { attrsDiff } from './attrs.js';
+import { styleText } from './styles.js';
 import { classDiff, type ClassDiff } from './classes.js';
 
 /**
@@ -67,6 +68,16 @@ export const browserDom: DomClient<Node> = {
     // while happy-dom writes `class=""` — the tests would see a tree no browser builds.
     const list = (el as Element).classList;
     if (list.contains(token) !== on) list.toggle(token, on);
+  },
+  setStyle(el: Node, property: string, value: unknown): void {
+    const style = (el as HTMLElement).style;
+    const text = styleText(value);
+    // Only a change, for the reason `toggleClass` gives.
+    if (text === null) {
+      if (style.getPropertyValue(property) !== '') style.removeProperty(property);
+    } else if (style.getPropertyValue(property) !== text) {
+      style.setProperty(property, text);
+    }
   },
   swapClass(el: Node, next: unknown, prev: unknown): void {
     applyClass(el as Element, classDiff(next, prev));

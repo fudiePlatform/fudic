@@ -1,0 +1,124 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Eventos · Fudic</title>
+  <meta name="description" content="Eventos en Fudic: handlers, $event y $value, delegación en listas y el bus de eventos.">
+  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/events">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Eventos · Fudic">
+  <meta property="og:description" content="Handlers, $value, delegación en listas y el bus de eventos en Fudic.">
+  <meta property="og:url" content="https://fudic.dev/docs/template-syntax/events">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("events")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#listen">Escuchar un evento</a></li>
+        <li><a href="#value">$value: el valor del control</a></li>
+        <li><a href="#delegation">Eventos en una lista</a></li>
+        <li><a href="#event-bus">El bus de eventos</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Eventos</h1>
+
+<p>Un evento se escucha con <code>@@</code> delante de su nombre, y su handler es TypeScript completo. Esta página explica también cómo escuchar en una lista y cómo avisar a toda la página con el bus.</p>
+
+<h2 id="listen">Escuchar un evento</h2>
+
+<p><code>@@</code> delante del nombre de un evento lo conecta con una función de <code>@@code</code>:</p>
+
+<ui-code>
+<pre><code>&lt;button type="button" @@click=@@save&gt;Save&lt;/button&gt;
+&lt;button type="button" @@click=@@remove(item.id)&gt;Delete&lt;/button&gt;
+&lt;input @@keydown=@@onKey($event)&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li>Con <code>@@save</code>, la función recibe el evento. Con <code>@@remove(item.id)</code>, recibe lo que le pasas, y <code>$event</code> es el evento.</li>
+  <li>Vale cualquier evento del DOM y cualquier evento propio con guion.</li>
+  <li>Los handlers son TypeScript completo, porque solo se ejecutan en el navegador.</li>
+  <li>No hay modificadores como <code>.prevent</code>: el handler llama a <code>preventDefault()</code> cuando lo necesita, como en cualquier código del DOM.</li>
+</ul>
+
+<p id="where-it-listens">En un componente, un <code>@@click</code> en su propio tag escucha en el host (<a href="/docs/template-syntax/components#host">El host</a>).</p>
+
+<h2 id="value"><code>$value</code>: el valor del control</h2>
+
+<p>En un <code>&lt;input&gt;</code>, un <code>&lt;select&gt;</code> o un <code>&lt;textarea&gt;</code>, <code>$value</code> es su valor, ya con su tipo:</p>
+
+<ui-code>
+<pre><code>&lt;input type="search" @@input=@@search($value)&gt;         @@* string *@@
+&lt;input type="checkbox" @@change=@@setActive($value)&gt;   @@* boolean *@@
+&lt;input type="number" @@input=@@setAge($value)&gt;         @@* number, or null if empty *@@</code></pre>
+</ui-code>
+
+<p>Así no hace falta escribir <code>(event.target as HTMLInputElement).checked</code>.</p>
+
+<h2 id="delegation">Eventos en una lista</h2>
+
+<p>Un <code>@@click</code> dentro de un <code>@@foreach</code> pone un listener por fila. Es mejor <strong>delegar</strong>: un solo listener en la lista, y una marca en cada fila. Fudic te avisa si no lo haces (<a href="/docs/reference/diagnostics/FUD1380"><code>FUD1380</code></a>).</p>
+
+<ui-code>
+<pre><code>&lt;ul @@click=@@remove(task)&gt;
+  @@foreach (const task of tasks()) key (task.id) &#123;
+    &lt;li&gt;
+      @@task.title
+      &lt;button type="button" delegate:task="click"&gt;Delete&lt;/button&gt;
+    &lt;/li&gt;
+  &#125;
+&lt;/ul&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><code>delegate:task</code> marca el botón, y <code>remove</code> recibe la fila (<code>task</code>) de ese botón, con su tipo.</li>
+  <li>Un clic fuera de un botón marcado no llama a <code>remove</code>.</li>
+  <li id="named-handlers">Si una fila tiene dos botones con el mismo evento, dale un nombre a cada handler: <code>@@click.view</code> y <code>@@click.remove</code> en la lista, y <code>delegate:task="click.view"</code> en el botón.</li>
+</ul>
+
+<h2 id="event-bus">El bus de eventos</h2>
+
+<p>Para que un componente avise a su padre, se le pasa una función (<a href="/docs/template-syntax/components#function-prop">Componentes</a>). Para avisar a cualquiera de la página, está el bus: <code>emit</code> anuncia un evento y <code>bus:</code> lo recibe.</p>
+
+<ui-code>
+<pre><code>@@code &#123;
+  import &#123; emit &#125; from "@@fudic/dom";
+
+  function add(product: Product) &#123;
+    emit("cart-add", product);
+  &#125;
+&#125;</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>&lt;span bus:cart-add=@@added&gt;Cart (@@items().length)&lt;/span&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong>El handler recibe el dato</strong> (aquí, el producto), con su tipo.</li>
+  <li><strong>Emisor y receptores no se conocen</strong>, ni tienen que estar uno dentro del otro.</li>
+  <li><strong>El primer evento no se pierde</strong>, aunque el receptor aún no esté hidratado.</li>
+</ul>
+
+<p>Por debajo es un <a href="https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent" target="_blank" rel="noopener"><code>CustomEvent</code></a> estándar que cruza los shadow roots hasta el documento.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events" target="_blank" rel="noopener">Introducción a los eventos</a>: qué es un evento y cómo se escucha.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling#event_delegation" target="_blank" rel="noopener">Delegación de eventos</a>: un listener para toda una lista.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent" target="_blank" rel="noopener"><code>CustomEvent</code></a>: eventos propios con un dato.</li>
+</ul>
+
+@render pager(prev: "/docs/template-syntax/attributes-and-properties", prevTitle: "Atributos y propiedades", next: "/docs/template-syntax/ref-and-raw", nextTitle: "ref y @raw")

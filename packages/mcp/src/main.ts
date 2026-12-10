@@ -3,6 +3,7 @@
  * HTTP it prints the one useful thing, the URL to paste into the chat.
  */
 
+import { resolve } from 'node:path';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { format } from '@fudic/diagnostics';
 import { parseArgs, USAGE, type Options } from './args.js';
@@ -18,6 +19,8 @@ import { openTunnel, type TunnelResult } from './tunnel.js';
 
 export interface MainDeps {
   readonly cwd: string;
+  /** The process's environment: `CLAUDE_PROJECT_DIR`, the project Claude Code was opened in. */
+  readonly env: Readonly<Record<string, string | undefined>>;
   readonly out: (text: string) => void;
   readonly err: (text: string) => void;
   readonly tunnel: (port: number) => Promise<TunnelResult>;
@@ -80,7 +83,10 @@ export async function main(argv: readonly string[], deps: MainDeps): Promise<num
     deps.err(`fudic-mcp: ${parsed.error}\n\n${USAGE}`);
     return 1;
   }
-  const project = openProject(deps.cwd);
+  // `--cwd` first, then the project the agent says it is in, then where it started the server:
+  // not every agent says in which folder it starts one.
+  const folder = parsed.options.cwd ?? (deps.env['CLAUDE_PROJECT_DIR'] || undefined) ?? deps.cwd;
+  const project = openProject(resolve(deps.cwd, folder));
   if (parsed.options.http) return serveHttp(project, parsed.options, deps);
   await createServer({ project, entry: 'stdio' }).connect(new StdioServerTransport());
   return 0;
@@ -89,6 +95,7 @@ export async function main(argv: readonly string[], deps: MainDeps): Promise<num
 export function nodeDeps(): MainDeps {
   return {
     cwd: process.cwd(),
+    env: process.env,
     out: (text) => process.stdout.write(text),
     err: (text) => process.stderr.write(text),
     tunnel: (port) => openTunnel(port),

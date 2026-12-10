@@ -6,7 +6,7 @@ The `.fudspec` language: the acceptance criteria of a component, a page or a flo
 
 A `.fudspec` holds what a person would check by looking at the component and touching it: what is visible, what it says, what a click or a key does, where the focus goes, what a screen reader is told, how big it is. **One sentence of the user is one criterion** ("a disabled button does nothing", "the second tab shows its panel").
 
-The props (in the `.fud`) and the criteria (in the `.fudspec`, with its fixture) are what the user approves. Propose them in the conversation in plain language, wait for the user's yes, then call `fudic_record { piece: "src/components/app-post/app-post.fud", event: "approved" }`. Never approve on the user's behalf. Changing the `.fudspec` or its fixture afterwards makes the approval expire, and `fudic_status` asks for it again.
+The props (in the `.fud`) and the criteria (in the `.fudspec`, with its fixture) are what the user approves. Write them, show them to the user in plain language, wait for their yes, then call `fudic_record { piece: "src/components/app-post/app-post.fud", event: "approved" }`. Never approve on the user's behalf. Changing the `.fudspec` or its fixture afterwards makes the approval expire, and `fudic_status` asks for it again.
 
 What the user does not see (each prop variant, edge values, an event's `detail`, server functions, form rules) goes in unit tests: topic `testing`.
 
@@ -37,7 +37,7 @@ criterion <slug>
 ```
 
 - Indentation is structure: 0 spaces for `component` and `criterion`, 2 for `given`/`when`/`then`, 4 for a term. Tabs or other widths are `FUD0921`.
-- The first line says what the file is about (`FUD0922` missing, `FUD0923` twice): `component <tag>` (a component of the project, `FUD0949`), `page <route>` (a route, written as on disk: `page /products`, `page /blog/[slug]`, `page /`; `FUD1500` if it does not exist) or `flow <name>` (a path between pages, in `src/flows/<name>.fudspec`). Pages and flows have sections of their own below.
+- The first line says what the file is about (`FUD0922` missing, `FUD0923` twice): `component <tag>` (a component of the project, `FUD0949`), `page <route>` (a route, written as on disk: `page /products`, `page /blog/[slug]`, `page /`; `FUD1500` if it does not exist) or `flow <name>` (a path between pages, in `src/flows/<name>.fudspec`). Pages and flows have sections of their own: `fudspec#pages` and `fudspec#flows`.
 - `criterion <slug>`: a kebab-case name, unique in the file (`FUD0927`). It names the criterion in every report.
 - `given` comes first and at most once; then `when` and `then` alternate as many times as the story needs, and the criterion ends in a `then` (`FUD0930` for `given` after another block or two equal blocks in a row, `FUD0933` for an ending that is not a `then`). `given` and `when` are optional. An empty block is `FUD0934`.
 - Before every `then` the page is quiet: no request on its way, no `setTimeout` due within a second, no animation frame pending (a `setInterval` does not count). A page that never settles is `FUD1508`, with what was still pending. A positive `then` is tried again until it holds or the time is up (5 s); a negative one (`count … 0`, `hidden`, `unchecked`, `called … 0`, `not-reloaded`) is read once, on the quiet page.
@@ -66,14 +66,92 @@ Each key of the fixture's `export default` is one case: a set of props the compo
 - Type it with `satisfies Fixtures<$Props>`: a missing required prop is a type error.
 - `$content` is HTML placed inside the host as its children: how a slot gets filled.
 - A `Signal` prop takes its initial value, which must be plain JSON (`FUD0974`).
+- A component that injects a service its ancestor provides (`provide(Cart, …)` in a parent) is mounted alone, with no ancestor: its fixture gives the service in `services`, an export of its own beside the cases, and `services <name>` in `given` picks a group. The bench provides it around the component, on the server and in the browser. A name it does not have is `FUD0950`.
+- Out of a criterion, `fudic_render`, `fudic_look` and `fudic g showcase` provide a group too: the one `fudic_render` names in `services`, else the group named after the case, else the only one. With several and none of those, `FUD1430` lists them.
+
+```ts path=src/services/cart.service.ts
+import { signal } from '@fudic/core';
+
+export class Cart {
+  readonly items = signal<string[]>([]);
+
+  add(name: string): void {
+    this.items.set([...this.items(), name]);
+  }
+}
+```
+
+```fud path=src/components/app-product/app-product.fud
+@code {
+  import { inject } from "@fudic/di";
+  import { Cart } from "../../services/cart.service";
+
+  const { name } = props<{ name: string }>();
+  const cart = inject(Cart);
+}
+
+<app-product>
+  <template shadowrootmode="open">
+    <p>@name</p>
+    <button type="button" @click=@cart.add(name)>Add</button>
+    <output>Items: @cart.items().length</output>
+  </template>
+</app-product>
+```
+
+```fud path=src/components/app-shop/app-shop.fud
+<link rel="component" href="../app-product/app-product.fud">
+
+@code {
+  import { provide } from "@fudic/di";
+  import { Cart } from "../../services/cart.service";
+
+  provide(Cart, () => new Cart());
+}
+
+<app-shop>
+  <template shadowrootmode="open">
+    <app-product .name=@("Coffee beans")></app-product>
+  </template>
+</app-shop>
+```
+
+```ts path=src/components/app-product/app-product.fixture.ts
+import type { Services } from '@fudic/spec';
+import type { Fixtures } from '@fudic/terms';
+import { Cart } from '../../services/cart.service';
+import type { $Props } from './app-product.fud';
+
+export default {
+  base: { name: 'Coffee beans' },
+} satisfies Fixtures<$Props>;
+
+export const services = {
+  cart: [{ provide: Cart, use: () => new Cart() }],
+} satisfies Services;
+```
+
+```fudspec path=src/components/app-product/app-product.fudspec
+component app-product
+
+criterion adds-to-cart
+  given
+    props base
+    services cart
+  when
+    click role:button/"Add"
+  then
+    text app-product "Items: 1"
+```
 
 ```fud path=src/components/app-post/app-post.fud
 @code {
-  /** A post in a list: its title links to it; what is written inside is the summary. */
-  const { title, href, variant = "default" } = props<{
-    /** The title, one line or two. */
-    title: string;
-    /** Where the title links to. */
+  /**
+   * A post in a list. Its heading is the page's, at the level the page needs: it comes through
+   * the `heading` slot, and the card makes it the link. What is written inside is the summary.
+   */
+  const { href, variant = "default" } = props<{
+    /** Where the heading links to. */
     href: string;
     /** "highlight" draws the card with the brand border. */
     variant?: "default" | "highlight";
@@ -87,13 +165,13 @@ Each key of the fixture's `export default` is one case: a set of props the compo
       border-radius: 10px;
       padding: 1rem 1.15rem;
       background: white;
-      h2 {
-        margin: 0 0 0.35rem;
-        font-size: 1.05rem;
-      }
       a {
         color: inherit;
       }
+    }
+    ::slotted([slot="heading"]) {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
     }
     .card.highlight {
       border-color: #1a73e8;
@@ -105,7 +183,7 @@ Each key of the fixture's `export default` is one case: a set of props the compo
   <template shadowrootmode="open">
     <article class="card" class:highlight=@(variant === "highlight")>
       <header>
-        <h2><a href=@href>@title</a></h2>
+        <a href=@href><slot name="heading"></slot></a>
         <slot name="meta"></slot>
       </header>
       <div class="body">
@@ -120,15 +198,19 @@ Each key of the fixture's `export default` is one case: a set of props the compo
 import type { Fixtures } from '@fudic/terms';
 import type { $Props } from './app-post.fud';
 
-// The props each criterion of app-post.fudspec mounts the card with (`props <name>`).
+// The props each criterion of app-post.fudspec mounts the card with (`props <name>`). The heading
+// is the page's, so it comes in `$content`, as the page would write it.
 export default {
-  base: { title: 'A', href: '/' },
+  base: { href: '/', $content: '<h2 slot="heading">A</h2>' },
   'long-title': {
-    title: 'A title long enough that it has to wrap onto a second line inside the card',
     href: '/blog/long',
+    $content: '<h2 slot="heading">A title long enough that it has to wrap onto a second line inside the card</h2>',
   },
-  featured: { title: 'Featured', href: '/blog/featured', variant: 'highlight' },
-  dated: { title: 'Dated', href: '/blog/dated', $content: '<time slot="meta">May 2026</time>' },
+  featured: { href: '/blog/featured', variant: 'highlight', $content: '<h2 slot="heading">Featured</h2>' },
+  dated: {
+    href: '/blog/dated',
+    $content: '<h2 slot="heading">Dated</h2><time slot="meta">May 2026</time>',
+  },
 } satisfies Fixtures<$Props>;
 ```
 
@@ -158,12 +240,6 @@ criterion title-links-to-post
     visible role:link/"Featured"
     attribute role:link/"Featured" href "/blog/featured"
 
-criterion featured-is-highlighted
-  given
-    props featured
-  then
-    has-class article highlight
-
 criterion date-beside-title
   given
     props dated
@@ -179,6 +255,7 @@ They come with `@fudic/terms`; no file to write.
 | Block | Term | Passes when / does |
 |---|---|---|
 | `given` | `props <fixture>` | mounts with that case |
+| `given` | `services <name>` | provides that group of the fixture's `services` around the component |
 | `when` | `click <target>` | clicks it, and waits until the page served the click |
 | `when` | `press <target> "<key>"` | focuses it and presses `x`, `Enter`, `Shift+Tab`… |
 | `when` | `type <target> "<text>"` | types into it, key by key |
@@ -261,7 +338,7 @@ criterion switches-tab
 
 ## Where it runs
 
-- Each criterion of a component gets its own page that mounts the component **alone**: no layout, no stylesheet the layout links, no navigation. Do not click a link that leaves the page; do not depend on a token the layout defines. A page or a flow is the app itself (below).
+- Each criterion of a component gets its own page that mounts the component **alone**: no layout, no stylesheet the layout links, no navigation. Do not click a link that leaves the page; do not depend on a token the layout defines. A page or a flow is the app itself (`fudspec#pages`).
 - A component not hydrated yet takes its first gesture anyway: a `when` waits until the page has served it, hydration included, so the `then` after it reads the new state.
 - Criteria run in parallel, each with 30 s to load.
 
@@ -501,14 +578,12 @@ export async function run(ctx, { target, name }) {
     evidence: { expected: `class "${name}"`, actual: `classes "${classes.join(' ')}"` },
   };
 }
-
-export const selfTest = [{ args: { target: 'article', name: 'highlight' }, expect: 'pass' }];
 ```
 
 - `meta` is read without running the module: `name`, `block` and `params` are literals (`FUD0941`), `name` is the file name (`FUD0942`) and `block` its folder (`FUD0943`).
 - `run(ctx, args)` gets the arguments by parameter name (a `number` arrives as a number). A `then` returns `{ pass, evidence: { expected, actual } }`, both as text a person reads; that is what a red report shows. A `when` or `given` returns a sentence of what it did.
 - `ctx.page` is the Playwright page; `ctx.locate(ref)` a locator that must match one element; `ctx.act(target, gesture)` runs a gesture and waits until the page served it (every `when` that touches the page goes through it); `ctx.text(target)` the text a person sees.
-- A project term exports `selfTest` (`FUD0946`) and `run` (`FUD0945`).
+- A term exports `run` (`FUD0945`).
 
 ## Running it
 
@@ -516,10 +591,10 @@ export const selfTest = [{ args: { target: 'article', name: 'highlight' }, expec
 
 `fudic_render { route: "/shop", fixture: { data: "none" } }` and `fudic_preview` with the same `fixture: { data, answers, services }` show a route the way a criterion opens it (`FUD1516` for a name the fixture does not have, `FUD1517` with no fixture).
 
-Only what did not pass is detailed: the criterion and its place in the `.fudspec`, the red step with what it expected and what it got, the element it located back in the `.fud` (`source`, `quote`), a screenshot under `.fudic/runs/`, and the errors of the page.
+Only what did not pass is detailed: the criterion and its place in the `.fudspec`, the red step with what it expected and what it got, the element it located back in the `.fud` (`source`, `quote`), a screenshot under `.fudic/runs/` (`shot: null` and `noShot` when the component had no size to photograph), and the errors of the page.
 
 - **pass**: every `then` passed.
-- **fail**: a `then` said no. Before the view exists, this is the right red: the criterion runs and finds nothing (`actual: not there`).
+- **fail**: a `then` said no, or a `given` or a `when` answered `pass: false`, which stops the criterion there. Before the view exists, this is the right red: the criterion runs and finds nothing (`actual: not there`).
 - **error**: the criterion could not reach a verdict: the page did not load (`FUD1200`), an unknown term (`FUD1201`), a step out of time (`FUD1202`), a reference matching several elements (`FUD1203`), a term that threw (`FUD1204`), an error in the page (`FUD1205`), `fudic/bench.js` failed (`FUD1206`), anything else (`FUD1207`). An error is never the right red: fix it before going on.
 
 A `.fudspec` with diagnostics runs nothing; `fudic_check` reports them like any other file. After an edit of the `.fud`, run `fudic_test` first (milliseconds), then `fudic_spec_run` to confirm (seconds).

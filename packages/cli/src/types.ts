@@ -128,6 +128,7 @@ export interface NewOptions extends BaseOptions {
   readonly pm: PackageManager;
   readonly install: boolean;
   readonly git: boolean;
+  /** `--sw`: write `sw.json` and `sw.headers`. Off by default; `fudic g sw` adds them later. */
   readonly sw: boolean;
   readonly layout: AppLayout;
   readonly target: string;
@@ -136,6 +137,11 @@ export interface NewOptions extends BaseOptions {
    * is `DEFAULT_LOCALE`. Checked and canonicalized before anything is written.
    */
   readonly locale?: string;
+  /**
+   * `--bare` (CLI-33): the app's home is a bare `<h1>`, not the welcome page and its counter.
+   * Absent ⇒ the welcome page.
+   */
+  readonly bare?: boolean;
 }
 
 /**
@@ -181,6 +187,7 @@ export interface ProjectOptions extends BaseOptions {
 export interface AppOptions extends ProjectOptions {
   /** Written, never derived from the directory nor from the npm name (§4.4). */
   readonly id: string;
+  /** `--sw`: write `sw.json` and `sw.headers`, as `fudic new --sw` does. */
   readonly sw: boolean;
   readonly layout: AppLayout;
   /** `--locale`, as given (SDD-71 §3.6): what `fudic new --locale` is. */
@@ -201,6 +208,12 @@ export interface AppOptions extends ProjectOptions {
 export interface TargetedOptions extends BaseOptions {
   /** A project's directory name. Absent ⇒ the nearest `fudic.json` at or above `cwd`. */
   readonly project?: string;
+}
+
+/** `fudic g style` (BUG-50 §4.7, CLI-10). */
+export interface StyleOptions extends TargetedOptions {
+  /** `--chosen`: in `styles`, a sheet each component chooses, not in `globalStyles`. */
+  readonly chosen: boolean;
 }
 
 /** `fudic g error-page` (SDD-88 §3.3): the project, and the layout its error page links. */
@@ -258,6 +271,8 @@ export interface LayoutOptions extends TargetedOptions {
   readonly head: boolean;
   /** Write its unit test beside it; `--skip-test` is `false` (BUG-50 §4.4). */
   readonly test: boolean;
+  /** Write its stylesheet in `src/styles/` and link it; `--no-style` is `false` (CLI-7). */
+  readonly style: boolean;
 }
 
 /**
@@ -290,20 +305,29 @@ export const EMPTY_PLAN: Plan = { changes: [], commands: [], diagnostics: [], er
 /** `fudic dev` and `fudic preview` (BUG-50 §4.5): which apps, and the one port they share. */
 export interface ServeOptions extends TargetedOptions {
   readonly port: number;
+  /** `--https`: the proxy in HTTPS and HTTP/2 with the development certificate (SDD-90 §3.4). */
+  readonly https?: true;
 }
 
 /** `fudic g lib` (SDD-44, BUG-50 §4.7). */
 export type LibOptions = ProjectOptions;
 
 /** `fudic g guide [name]`: where its library goes in a workspace (`--dir`, `libs` by default). */
-export interface GuideOptions extends BaseOptions {
-  readonly dir: string;
+/** `fudic guide eject` (SDD-89 §3.7): every file of the guide with `--all`. */
+export interface GuideEjectOptions extends TargetedOptions {
+  readonly all: boolean;
 }
 
 /** `fudic add <module>` (BUG-50 §4.6). */
 export interface AddOptions extends TargetedOptions {
   /** `--locales es,en`, with `add i18n`: written as `"locales"` in `fudic.json`. */
   readonly locales: readonly string[];
+  /** `--site <url>`, with `add i18n`: the app's public origin, `"site"` in `fudic.json`. */
+  readonly site?: string;
+  /** `fudic add agent <agent>`: the agent whose MCP file to write (CLI-20). */
+  readonly agent?: string;
+  /** `--only`, with `add agent`: take the server out of the other agents' files. */
+  readonly only: boolean;
 }
 
 /** `fudic g service <name>` (BUG-50 §4.7). */
@@ -324,6 +348,21 @@ export interface FormOptions extends TargetedOptions {
 export interface PipeOptions extends TargetedOptions {
   /** What it formats, the type of its `on` line: `--on`, `str` when not given. */
   readonly on: string;
+}
+
+/** `fudic g middleware` (CLI-12): the halves it declares; neither given ⇒ the server's. */
+export interface MiddlewareOptions extends TargetedOptions {
+  readonly client: boolean;
+  readonly server: boolean;
+}
+
+/** Where a rule runs, as its `runs` line says. */
+export type RuleRuns = 'both' | 'server' | 'remote';
+
+/** `fudic g rule` (CLI-12). */
+export interface RuleOptions extends TargetedOptions {
+  /** `--runs`, `both` when not given. */
+  readonly runs: RuleRuns;
 }
 
 /** `fudic g showcase [<library>]` (SDD-66 §3.2). */

@@ -10,7 +10,7 @@
  */
 
 import { ambientContainer } from './ambient.js';
-import { rootOf, state } from './container.js';
+import { live, rootOf, state } from './container.js';
 import type { Container, Token } from './types.js';
 
 /**
@@ -21,7 +21,7 @@ import type { Container, Token } from './types.js';
  * handed the root.
  */
 export function publishIn<T>(container: Container, token: Token<T>, value: T): void {
-  rootOf(state(container)).seed[token.name] = value;
+  rootOf(live(container)).seed[token.name] = value;
 }
 
 /**

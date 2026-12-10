@@ -42,10 +42,10 @@ describe('app-card of the example', () => {
 
   it('criterion 8 — the example runs its own route and the stock terms (SDD-59 §6.7.8)', async () => {
     const [measure, act] = await run(
-      'criterion medir\n  given\n    props destacada\n    route /blog\n' +
+      'criterion medir\n  given\n    props featured\n    route /blog\n' +
         '  when\n    set-attribute app-card variant "highlight"\n' +
         '  then\n    min-height app-card 1\n    visible app-card\n    text app-card "Featured"\n\n' +
-        'criterion pulsar\n  given\n    props destacada\n  when\n    click role:link/"Featured"\n',
+        'criterion pulsar\n  given\n    props featured\n  when\n    click role:link/"Featured"\n',
     );
     expect(measure, JSON.stringify(measure).slice(0, 2500)).toMatchObject({ verdict: 'pass', pageErrors: [] });
     expect(measure!.steps.map((s) => [s.term, s.layer, 'pass' in s && s.pass])).toEqual([
@@ -62,14 +62,14 @@ describe('app-card of the example', () => {
 
   it('criterion 9 — a tag, a role and a role with its name find their element', async () => {
     const [result] = await run(
-      'criterion referencias\n  given\n    props destacada\n' +
+      'criterion referencias\n  given\n    props featured\n' +
         '  then\n    visible app-card\n    visible role:link\n    visible role:link/"Featured"\n    visible role:link/"Feat"\n',
     );
     expect(result!.steps.map((s) => ('pass' in s ? s.pass : s.error))).toEqual([true, true, true, false]);
   }, 60_000);
 
   it('criterion 10 — text crosses the shadow root', async () => {
-    const [result] = await run('criterion titulo\n  given\n    props titulo-largo\n  then\n    text app-card "A title long enough"\n');
+    const [result] = await run('criterion titulo\n  given\n    props long-title\n  then\n    text app-card "A title long enough"\n');
     expect(result).toMatchObject({ verdict: 'pass' });
     expect(result!.steps[0]).toMatchObject({
       evidence: {

@@ -151,6 +151,37 @@ describe('createProxy', () => {
     });
     expect(aborted).toBe(true);
   });
+
+  it('tells the app when the browser cancels, so its ctx.signal aborts (CLI-28)', async () => {
+    let told: (cancelled: boolean) => void = () => undefined;
+    const outcome = new Promise<boolean>((resolve) => (told = resolve));
+    const slow = createServer((_req, res) => {
+      // A search the next key supersedes: it would answer in a second, if it were let.
+      const timer = setTimeout(() => res.end('done'), 1000);
+      res.on('close', () => {
+        clearTimeout(timer);
+        told(!res.writableFinished);
+      });
+    });
+    const front = await proxy([{ base: '/', port: await listening(slow) }]);
+    const req = request({ host: '127.0.0.1', port: front, path: '/search?q=t' });
+    req.on('error', () => undefined);
+    req.end();
+    setTimeout(() => req.destroy(), 100);
+    expect(await outcome).toBe(true);
+  });
+
+  it('leaves the app alone once the browser has its whole answer', async () => {
+    let closed = 0;
+    const quick = createServer((_req, res) => {
+      res.on('close', () => (closed += 1));
+      res.end('quick');
+    });
+    const front = await proxy([{ base: '/', port: await listening(quick) }]);
+    expect((await ask(front, '/')).body).toBe('quick');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(closed).toBe(1);
+  });
 });
 
 /** A raw TCP app that answers an upgrade with 101 and then echoes. */

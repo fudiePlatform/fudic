@@ -58,12 +58,6 @@ export { number, currency, percent } from './pipes/number.js';
 export { relativeTime } from './pipes/relative-time.js';
 export { list } from './pipes/list.js';
 export { locale, format } from './compiled-away.js';
-export {
-  strategy,
-  type StrategyDecl,
-  type RouteMode,
-  type CachePolicy,
-} from './strategy.js';
 
 export {
   installHydration,

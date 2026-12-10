@@ -144,6 +144,8 @@ describe('criterion 1: g api on a component (the plan)', () => {
     // The server root a `.fudapi` gives the app imports `@fudic/http`: the app now depends on it.
     const pkg = JSON.parse(fs.at('package.json')) as { dependencies: Record<string, string> };
     expect(Object.keys(pkg.dependencies)).toContain('@fudic/http');
+    // And installs it, saying so (CLI-24).
+    expect(out).toContain('  run     pnpm install (in .)');
   });
 
   it('does not add @fudic/http to an app that already depends on it', async () => {
@@ -272,6 +274,42 @@ describe('criterion 4: what has no server of its own', () => {
     expect(code).toBe(1);
     expect(out).toContain('FUD1240');
     expect(fs.paths()).toEqual(before);
+  });
+
+  it('a piece that does not exist is FUD1240 with the command that creates it (CLI-16)', async () => {
+    const fs = project();
+    const page = await cli(fs, 'g', 'api', 'src/routes/blog/news.fud', '--cwd', CWD);
+    expect(page.out).toContain('src/routes/blog/news.fud does not exist: create it first with fudic g page blog/news');
+    const component = await cli(fs, 'g', 'api', 'src/components/acme-card', '--cwd', CWD);
+    expect(component.out).toContain('create it first with fudic g component acme-card');
+    const other = await cli(fs, 'g', 'api', 'src/layouts/nope.fud', '--cwd', CWD);
+    expect(other.out).toContain('src/layouts/nope.fud is not a route or a component');
+  });
+
+  // Finding 121: a piece named as a person names it — the URL of its route, the tag of a component.
+  it.each([
+    ['/about', 'src/routes/about.fudapi'],
+    ['about', 'src/routes/about.fudapi'],
+    ['acme-cart', 'src/components/acme-cart/acme-cart.fudapi'],
+  ])('%s is the piece it names: %s', async (written, api) => {
+    const fs = project();
+    const { code } = await cli(fs, 'g', 'api', written, '--cwd', CWD);
+    expect(code).toBe(0);
+    expect(fs.exists(`${CWD}/${api}`)).toBe(true);
+  });
+
+  it('/ and index are the route of src/routes/index.fud', async () => {
+    for (const written of ['/', 'index']) {
+      const fs = project();
+      fs.write(`${CWD}/src/routes/index.fud`, ROUTE);
+      expect((await cli(fs, 'g', 'api', written, '--cwd', CWD)).code, written).toBe(0);
+      expect(fs.exists(`${CWD}/src/routes/index.fudapi`), written).toBe(true);
+    }
+  });
+
+  it('a name that is none of them says the forms it takes', async () => {
+    const { out } = await cli(project(), 'g', 'api', 'nada', '--cwd', CWD);
+    expect(out).toContain('nada is not a route or a component: only they have a server. Name one by its file or folder');
   });
 
   it('a folder without its .fud, or a .fud that does not exist, is FUD1240', async () => {

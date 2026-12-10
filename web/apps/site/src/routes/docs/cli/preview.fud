@@ -1,0 +1,75 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>fudic preview · Fudic</title>
+  <meta name="description" content="fudic preview sirve el build de cada app en un solo puerto, que es lo que desplegarías.">
+  <link rel="canonical" href="https://fudic.dev/docs/cli/preview">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="fudic preview · Fudic">
+  <meta property="og:description" content="fudic preview sirve el build de cada app en un solo puerto, que es lo que desplegarías.">
+  <meta property="og:url" content="https://fudic.dev/docs/cli/preview">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("cli")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#options">Opciones</a></li>
+        <li><a href="#https">En HTTPS</a></li>
+        <li><a href="#examples">Ejemplos</a></li>
+        <li><a href="#guide">En la guía</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1><code>fudic preview</code></h1>
+
+<p>Hace lo mismo que <code>fudic dev</code>, pero sirve el build de cada app, que es lo que desplegarías. Antes hay que construir con <a href="/docs/cli/build"><code>fudic build</code></a>.</p>
+
+<ui-code>
+<pre><code>fudic preview</code></pre>
+</ui-code>
+
+<h2 id="options">Opciones</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Opción</th><th scope="col">Qué hace</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--project &lt;name&gt;</code></td><td>Solo esa app.</td></tr>
+    <tr><td><code>--port &lt;n&gt;</code></td><td>El puerto. Por defecto, 4173. Si otro servidor ya lo tiene, por IPv4 o por IPv6, sirve en el siguiente libre y lo dice.</td></tr>
+    <tr><td><code>--https</code></td><td>Sirve en HTTPS y HTTP/2 con el certificado de <a href="/docs/cli/cert"><code>fudic cert</code></a>, que crea si no existe.</td></tr>
+  </tbody>
+</table>
+
+<p>Sirven además las opciones de todos los comandos: <code>--json</code>, <code>--cwd</code> y <code>--help</code>. Están explicadas en <a href="/docs/cli#global">Opciones de todos los comandos</a>.</p>
+
+<h2 id="https">En HTTPS</h2>
+
+<p>Con <code>--https</code>, el proxy de delante sirve en HTTPS y HTTP/2, y cada app de detrás sabe que el navegador llega así. Así Lighthouse mide en local lo mismo que medirá en producción. Las páginas mandan lo que solo sale por HTTPS, como <a href="/docs/security/headers#hsts"><code>Strict-Transport-Security</code></a>, y el <code>103</code> de <a href="/docs/routing/early-hints">Early hints</a>, que solo va por HTTP/2. Para que el navegador no avise, el sistema tiene que confiar en el certificado: <code>fudic cert --trust</code> lo hace una vez.</p>
+
+<h2 id="examples">Ejemplos</h2>
+
+<ui-code>
+<pre><code>fudic preview
+fudic build &amp;&amp; fudic preview
+fudic preview --port 8080
+fudic preview --https</code></pre>
+</ui-code>
+
+<h2 id="guide">En la guía</h2>
+
+<ul>
+  <li><a href="/docs/vite/build#preview">La preview</a>: lo que sirve y lo que se prueba en ella.</li>
+</ul>
+
+@render pager(prev: "/docs/cli/dev", prevTitle: "fudic dev", next: "/docs/cli/build", nextTitle: "fudic build")

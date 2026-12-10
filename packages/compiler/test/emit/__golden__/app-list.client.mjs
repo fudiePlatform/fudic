@@ -266,7 +266,7 @@ customElements.define("app-list", class extends FudicElement {
       c: () => {
         $dom.append($shadow, $T3());
         let $c0 = $dom.firstElementChild($shadow);
-        $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
+        $n0 = $c0;
         {
           let $c1 = $dom.firstElementChild($n0);
           for (const row of rows) {
@@ -285,7 +285,7 @@ customElements.define("app-list", class extends FudicElement {
       h: () => {
         $painted(() => {
           let $c0 = $dom.firstElementChild($shadow);
-          $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
+          $n0 = $c0;
           {
             let $c1 = $dom.firstElementChild($n0);
             for (const row of rows) {

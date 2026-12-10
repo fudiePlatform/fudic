@@ -149,6 +149,28 @@ describe('classifyAttribute — property bindings (decisions 24, 25; 23 retired 
     expect(binding.type).toBe('property');
   });
 
+  // Finding 51: `@@` is cut into its own `'@'` run, but text alone is still one value.
+  it('text with `@@` escapes is one value, joined over the whole span', () => {
+    const { binding, diagnostics, source } = classifyOne('<x .command="npx @@fudic/cli new @@a"></x>');
+    expect(diagnostics).toEqual([]);
+    expect(binding.type).toBe('property');
+    if (binding.type !== 'property') return;
+    expect(binding.value).toHaveLength(1);
+    expect(binding.value[0]).toMatchObject({ type: 'attribute-text', value: 'npx @fudic/cli new @a' });
+    expect(text(source, binding.value[0]!)).toBe('npx @@fudic/cli new @@a');
+  });
+
+  it('a lone `@@` is one value too', () => {
+    const { binding, diagnostics } = classifyOne('<x .value="@@"></x>');
+    expect(diagnostics).toEqual([]);
+    if (binding.type !== 'property') return;
+    expect(binding.value).toMatchObject([{ type: 'attribute-text', value: '@' }]);
+  });
+
+  it('FUD0091: an escape does not excuse an expression beside it', () => {
+    expect(codes(classifyOne('<x .value="@@@b"></x>').diagnostics)).toEqual(['FUD0091']);
+  });
+
   it('FUD0091: two expressions are a concatenation too, and stay a property', () => {
     const { binding, diagnostics } = classifyOne('<x .value="@a @b"></x>');
     expect(codes(diagnostics)).toEqual(['FUD0091']);
@@ -211,6 +233,27 @@ describe('classifyAttribute — event bindings (decisions 26–28)', () => {
   it('FUD0092: a concatenated handler', () => {
     const { diagnostics } = classifyOne('<x @click="@a@b"></x>');
     expect(codes(diagnostics)).toEqual(['FUD0092']);
+  });
+
+  // Finding 119: the habits of Razor and Blazor, each with its own code.
+  it('FUD0100: an event written with on, on its name; a custom event that starts with on is not', () => {
+    const { binding, diagnostics } = classifyOne('<x @onclick=@save></x>');
+    expect(codes(diagnostics)).toEqual(['FUD0100']);
+    expect(diagnostics[0]!.message).toBe('`@onclick` listens for an event named "onclick", which the browser never fires: write `@click`');
+    expect(binding.type).toBe('event');
+    expect(codes(classifyOne('<x @onclick.go="onClick"></x>').diagnostics)).toEqual(['FUD0100', 'FUD0092']);
+    expect(classifyOne('<x @online=@save></x>').diagnostics).toEqual([]);
+    expect(classifyOne('<x @onboarded=@save></x>').diagnostics).toEqual([]);
+  });
+
+  it.each([['@bind-Value="name"'], ['@bind="name"'], ['@bind-value:event="oninput"']])('FUD0101: %s, and nothing else said', (attribute) => {
+    const { binding, diagnostics } = classifyOne(`<x ${attribute}></x>`);
+    expect(codes(diagnostics)).toEqual(['FUD0101']);
+    expect(binding.type).toBe('attr');
+  });
+
+  it('an event whose name only starts like bind is an event', () => {
+    expect(classifyOne('<x @binding=@save></x>').diagnostics).toEqual([]);
   });
 
   it('FUD0099: `@` with no event name', () => {

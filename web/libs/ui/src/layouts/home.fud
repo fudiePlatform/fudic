@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+@* The home page of the site: the site header, one centred column and the footer. *@
+<html lang="es">
+  <head>
+    <link rel="snippet" href="../snippets/site.fud">
+    <link rel="component" href="../components/ui-theme/ui-theme.fud">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    @* The reader's theme, before the first paint: ui-theme keeps their choice in localStorage and
+       only reads it when it connects, so a dark page painted light first and then flashed. Inline,
+       so no request waits; it gets the response's nonce like every head script. *@
+    <script>try { var t = localStorage.getItem("fudic-theme"); if (t === "dark" || t === "light") document.documentElement.style.colorScheme = t; } catch (e) {}</script>
+    @* The brand: its favicon and its one web font, fetched with the HTML instead of after the CSS. *@
+    <link rel="icon" href="../brand/favicon.svg">
+    <link rel="preload" href="../brand/fonts/inter-tight-wght-400-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../brand/fonts.css">
+    @* docs.css styles what every page of the site shares: the header, the footer, the skip link. *@
+    <link rel="stylesheet" href="../styles/docs.css">
+    <link rel="stylesheet" href="../styles/home.css">
+    @* The page's one stylesheet, in the page: the guide, the font and every sheet above, pruned. *@
+    <link rel="stylesheet" href="fudic:css?inline">
+    @* Keep this line: fudic puts its scripts here. *@
+    <script type="module" src="fudic:runtime"></script>
+    @RenderHead()
+  </head>
+  <body>
+    <a class="skip" href="#content">Saltar al contenido</a>
+    @render header()
+
+    <main id="content" class="home">@RenderBody()</main>
+
+    @render footer()
+  </body>
+</html>

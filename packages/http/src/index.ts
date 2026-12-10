@@ -10,13 +10,11 @@ export type {
   ClientContext,
   Linkable,
   Progress,
-  ClientStep,
   CompressOptions,
   Method,
   Next,
   ServerContext,
   ServerFunction,
-  ServerStep,
 } from './types.js';
 export {
   CODE_HEADER,

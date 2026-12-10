@@ -17,6 +17,7 @@
  */
 
 import type { CodeAction, CreateFile, Position, Range, TextDocumentEdit } from '@volar/language-service';
+import { distance } from '@fudic/api';
 import type * as ts from 'typescript';
 import type { TextDocument } from 'vscode-languageserver-textdocument';
 import { CONTROL_NAME, span, type Diagnostic, type GuidePiece, type Span } from '@fudic/compiler';
@@ -148,10 +149,15 @@ function contractFixes(issue: Exclude<ContractIssue, MissingInContract>, propsOf
       },
     ];
   }
-  return issue.declared.map((name) => ({
-    title: `Change to slot="${name}"`,
-    edits: [{ span: issue.at, newText: name }],
-  }));
+  // The likeliest first (finding 137): by how far each is from what was written, and in the
+  // component's order between two as far.
+  return issue.declared
+    .map((name, order) => ({ name, order, cost: distance(issue.written, name) }))
+    .sort((a, b) => a.cost - b.cost || a.order - b.order)
+    .map(({ name }) => ({
+      title: `Change to slot="${name}"`,
+      edits: [{ span: issue.at, newText: name }],
+    }));
 }
 
 /**

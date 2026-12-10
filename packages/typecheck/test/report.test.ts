@@ -106,7 +106,8 @@ describe('formatProblem', () => {
     const text = formatProblem({ ...tone, code: 'FUD0460', severity: 'warning' }, '/p', SOURCE);
 
     expect(text.split('\n')[0]).toMatch(/^src\/a\.fud:2:15 - warning FUD0460: /u);
-    expect(text).toMatch(/diagnostic#FUD0460$/u);
+    // A path of its own and not an anchor: the page is rendered on the server.
+    expect(text).toMatch(/\/diagnostics\/FUD0460$/u);
   });
 
   it('locates with 1-based lines and columns', () => {

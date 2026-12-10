@@ -22,6 +22,8 @@ export default defineConfig({
     alias: [{ find: /^@fudic\/http\/contract$/u, replacement: here('./src/contract/index.ts') }],
   },
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     environment: 'node',
     include: ['test/**/*.test.ts'],
     coverage: {

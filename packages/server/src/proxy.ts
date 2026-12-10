@@ -25,6 +25,10 @@ function forwardedPairs(header: string | null): ReadonlyMap<string, string> {
   return pairs;
 }
 
+/** Whether `headers` carry what a proxy that terminates TLS writes: `Forwarded` or `X-Forwarded-Proto`. */
+export const hasProxyHeaders = (headers: Headers): boolean =>
+  headers.has('forwarded') || headers.has('x-forwarded-proto');
+
 /** The scheme and host the client asked for, as far as the proxy says. */
 export function forwardedOrigin(headers: Headers): { readonly proto?: string; readonly host?: string } {
   const pairs = forwardedPairs(headers.get('forwarded'));

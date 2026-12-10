@@ -7,6 +7,9 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import * as http from '../src/index.js';
 import type { ServerFunction } from '../src/index.js';
+// @ts-expect-error -- hallazgo 42: the halves of a middleware are the generated `<Name>Client`
+// and `<Name>Server`; the parameterless `ClientStep` and `ServerStep` left the entry.
+import type { ClientStep, ServerStep } from '../src/index.js';
 
 interface User {
   readonly id: number;
@@ -70,5 +73,10 @@ describe('the package entry', () => {
         'unauthorized',
       ].sort(),
     );
+  });
+
+  it('hallazgo 42: no type of a middleware half without its parameters', () => {
+    // The import above only typechecks while neither name exists: `pnpm typecheck` is the check.
+    expectTypeOf<ClientStep | ServerStep>().toBeAny();
   });
 });

@@ -9,6 +9,7 @@ export { LOAD_MODES, LOAD_OPTIONS, LOAD_POLICIES, PAGE_CACHES, bufferBytes, dura
 export {
   createApiIndex,
   closest,
+  distance,
   typeText,
   GLOBAL_ID,
   type ApiIndex,

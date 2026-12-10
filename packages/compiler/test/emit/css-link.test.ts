@@ -208,12 +208,16 @@ describe('the client chunk (criterion 10)', () => {
     '<link rel="component" href="./x-n.fud">\n' +
     '@code {\n  import { signal } from "@fudic/core";\n  const on = signal(true);\n}\n' +
     '<x-p>\n  <template shadowrootmode="open"><b>@on()</b>@if (on()) {<x-n></x-n>}</template>\n</x-p>\n';
+  const SHARED =
+    '@code {\n  import { signal } from "@fudic/core";\n  const t = signal("a");\n}\n' +
+    '<x-s>\n  <template shadowrootmode="open"><b title=@t()>x</b></template>\n</x-s>\n';
 
   function client(tag: string, options: EmitOptions): string {
     const io = memoryIo({
       '/page.fud': `<link rel="component" href="./${tag}.fud">\n<html><head></head><body><${tag}></${tag}></body></html>\n`,
       '/x-n.fud': COUNTER,
       '/x-p.fud': PARENT,
+      '/x-s.fud': SHARED,
     });
     const g = resolveComponents('/page.fud', io);
     return emitComponentClientModuleMapped(g, g.components.get(tag)!, options).code;
@@ -229,6 +233,13 @@ describe('the client chunk (criterion 10)', () => {
     // `x-p` wears one file, the project's: one step.
     expect(client('x-p', host().options)).toContain('= $dom.nextElementSibling($dom.firstElementChild($shadow));');
     expect(client('x-p', host(false).options)).toContain('= $dom.firstElementChild($shadow);');
+  });
+
+  it('the `<link>`s in front do not split the walk: each path hands `$ad` where it starts', () => {
+    const code = client('x-s', host().options);
+    expect(code).toContain('const $ad = ($c0) => {');
+    expect(code).toMatch(/c: \(\) => \{\s+\$dom\.append\(\$shadow, \$T0\(\)\);\s+\$ad\(\$dom\.firstElementChild\(\$shadow\)\);/u);
+    expect(code).toMatch(/h: \(\) => \{\s+\$ad\(\$dom\.nextElementSibling\(\$dom\.firstElementChild\(\$shadow\)\)\);/u);
   });
 
   it('a run at the end of the root is still its last node: the links are in front', () => {

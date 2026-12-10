@@ -128,6 +128,11 @@ describe('formatApi (criterion 7)', () => {
     );
   });
 
+  it('a declaration is no field: `pipe truncate` keeps its one space, as every declaration does', () => {
+    expect(formatApi('pipe truncate\n  on str\n')).toBe(lines('pipe truncate', '  on str'));
+    expect(formatApi('type A\n  pipe str\n')).toBe(lines('type A', '  pipe  str'));
+  });
+
   it('a documented pattern after another is set apart', () => {
     expect(formatApi('pattern a  x\n# The b.\npattern b  y\n')).toBe(lines('pattern a  x', '', '# The b.', 'pattern b  y'));
   });

@@ -48,7 +48,7 @@ export { projectConfigSchema } from './schema.js';
 export type { HeaderEntry, HeadersKind, Piece } from './headers/segments.js';
 export { segmentsOf, nameSpanOf } from './headers/segments.js';
 export { HEADERS_FILES, parseHeaders, type AssetRule, type ParsedHeaders } from './headers/parse.js';
-export { HEADERS_TEMPLATES } from './headers/templates.js';
+export { HEADERS_TEMPLATES, PAGE_HEADERS_WITHOUT_SW } from './headers/templates.js';
 export {
   readHeaders,
   type HeadersConfig,
@@ -56,7 +56,7 @@ export {
   type HeadersSource,
   type ReadHeadersOptions,
 } from './headers/read.js';
-export { KNOWN_HEADERS, FUDIC_HEADERS, FUDIC_PATHS, type KnownHeader } from './headers/known.js';
+export { KNOWN_HEADERS, FUDIC_HEADERS, FUDIC_PATHS, FUDIC_HASHED_PATHS, type KnownHeader } from './headers/known.js';
 export { CACHE_CONTROL_DIRECTIVES } from './headers/checks.js';
 export {
   CSP_DIRECTIVES,

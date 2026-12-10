@@ -7,8 +7,8 @@
  * Text only, like the rest of the emit: no runtime is imported and no filesystem is touched.
  */
 
-import type { ElementNode, HtmlContent } from '../html/index.js';
-import { isComponentLink, isLayoutLink, isServerLink, isSnippetLink } from '../document/index.js';
+import type { AttributeValuePart, ElementNode, HtmlContent } from '../html/index.js';
+import { cssMarkerForm, isComponentLink, isLayoutLink, isServerLink, isSnippetLink } from '../document/index.js';
 import type { Span } from '../types/index.js';
 import type { StyleNode } from '../css/index.js';
 import type { ComponentGraph, ResolvedComponent, ResolvedLayout } from './resolve.js';
@@ -35,17 +35,32 @@ import { POLYFILL_NEEDS } from './polyfill.js';
  *   worker — which the host knows and the compiler does not, so the host records it.
  * - What goes INSIDE the page — the runtime with `?inline`, the import map, a `<style>` — is let in
  *   by the nonce of the response.
+ * - A module `<script src>` of a prerendered page is served through a loader that creates the
+ *   `fudic` policy to hand the browser its URL (`@fudic/transport`'s `static-page.ts`), so it
+ *   needs the policy's name too. A classic one keeps the nonce and no loader.
  */
 export const HEAD_NEEDS = {
   // The registration hands the browser the worker's URL through the `fudic` policy (SDD-84 §4.6).
   boot: [{ loads: 'script', piece: 'the Service Worker registration' }, ...TRUSTED_TYPES_NEEDS],
-  runtime: [{ loads: 'script', piece: 'the runtime and its preloads' }],
+  runtime: [{ loads: 'script', piece: 'the runtime and its preloads' }, ...TRUSTED_TYPES_NEEDS],
   inlineRuntime: [{ loads: 'inline-script', piece: 'the inline runtime' }],
   styleModules: [{ loads: 'inline-style', piece: 'the style modules' }],
   headStyle: [{ loads: 'inline-style', piece: 'a <style> of the head' }],
   embeddedSheet: [{ loads: 'inline-style', piece: 'an embedded stylesheet' }],
+  pageSheet: [{ loads: 'inline-style', piece: "the page's stylesheet" }],
   headScript: [{ loads: 'script', piece: 'a <script src> of the head' }],
+  headModule: [{ loads: 'script', piece: 'a <script src> of the head' }, ...TRUSTED_TYPES_NEEDS],
   importMap: [{ loads: 'inline-script', piece: 'the import map' }],
+} as const satisfies Readonly<Record<string, readonly CspNeed[]>>;
+
+/**
+ * A `<script>` a route or a layout writes in its body carries the response's nonce as in the head
+ * (finding 97), so the policy has to let it in too (`bodyScriptNeeds`).
+ */
+const BODY_NEEDS = {
+  script: [{ loads: 'script', piece: 'a <script src> of the body' }],
+  module: [{ loads: 'script', piece: 'a <script src> of the body' }, ...TRUSTED_TYPES_NEEDS],
+  inlineScript: [{ loads: 'inline-script', piece: 'a <script> of the body' }],
 } as const satisfies Readonly<Record<string, readonly CspNeed[]>>;
 
 /** Each need once, in the order first met: what an emit output carries. */
@@ -149,6 +164,30 @@ export function deliveredSheet(
   return prunableHref(el, linker, resolve) !== null;
 }
 
+/** The attributes a `<link>` may carry and still join the page's stylesheet: `media` becomes `@media`. */
+const MERGEABLE_ATTRS = new Set(['rel', 'href', 'media']);
+
+/**
+ * Whether this element of a `<head>` joins the page's one stylesheet at `fudic:css` (SDD-89
+ * §4.3): a `<style>` whose attributes carry no `@`, or a sheet the route prunes whose only
+ * attributes are `rel`, `href` and `media`. A sheet of another origin or of `public/` is not
+ * pruned, and a `title` or a `disabled` say something CSS cannot: both stay where they are.
+ */
+export function mergeableSheet(
+  el: ElementNode,
+  linker: AssetLinker,
+  resolve: (href: string) => string = (href) => href,
+): boolean {
+  if (el.name === 'style') return !interpolatesAttrs(el);
+  if (!el.attributes.every((a) => typeof a.name === 'string' && MERGEABLE_ATTRS.has(a.name.toLowerCase()))) return false;
+  return prunableHref(el, linker, resolve) !== null;
+}
+
+/** The `media` of a `<link>` that joins the page's stylesheet, or `null` when it has none. */
+export function mergedMedia(el: ElementNode): string | null {
+  return el.name === 'link' ? literalAttr(el, 'media') : null;
+}
+
 /**
  * The `href` of a `<link rel="stylesheet">` the page links as the author wrote it, to hint
  * before the page (SDD-73 §3.4), or `null`: a root-absolute file of `public/` or a sheet of
@@ -210,6 +249,27 @@ function headStyleExpr(source: string, el: ElementNode, linker: AssetLinker): st
 }
 
 /**
+ * The sheets of a `<head>` that join the page's stylesheet, as they are, for a build that does
+ * not prune (the dev server, SDD-89 §4.3): `fudic:css` only fixes where they go, each in its
+ * own element so a change reloads one file. One JS expression, `''` with none.
+ */
+export function joinedSheetsExpr(
+  source: string,
+  head: ElementNode | undefined,
+  linker: AssetLinker,
+): { readonly expr: string; readonly joined: ReadonlySet<ElementNode>; readonly needs: readonly CspNeed[] } {
+  const joined = (head?.children ?? []).filter(
+    (c): c is ElementNode => c.type === 'element' && !isFrameworkLink(c) && mergeableSheet(c, linker),
+  );
+  const parts = joined.map((el) => headStyleExpr(source, el, linker) ?? headElementExpr(source, el, linker));
+  return {
+    expr: parts.length === 0 ? "''" : parts.join(' + '),
+    joined: new Set(joined),
+    needs: joined.some((el) => el.name === 'style') ? HEAD_NEEDS.headStyle : [],
+  };
+}
+
+/**
  * Whether this `<head>` embeds a resource, and therefore needs the response's nonce.
  *
  * Asked by a LAYOUT, which writes no inline anything of its own and so has never declared
@@ -266,7 +326,7 @@ export function headElementExpr(source: string, el: ElementNode, linker: AssetLi
     return (
       openingText(source, el, first.span.start) +
       ` + ${binding} + ` +
-      JSON.stringify(source.slice(last.span.end, el.span.end))
+      JSON.stringify(headSlice(source, el, last.span.end, el.span.end))
     );
   }
   // The element ALONE: no indent, no newline around it (BUG-07 §4.2). Whitespace between
@@ -281,10 +341,34 @@ export function headElementExpr(source: string, el: ElementNode, linker: AssetLi
  * whatever its URL, and an inline import map is refused by any policy without `'unsafe-inline'`.
  */
 function openingText(source: string, el: ElementNode, end: number): string {
-  const text = source.slice(el.span.start, end);
+  const text = headSlice(source, el, el.span.start, end);
   if (headScriptNeeds(el) === null) return JSON.stringify(text);
   const tag = 1 + el.name.length;
   return `${JSON.stringify(text.slice(0, tag))} + $nonce + ${JSON.stringify(text.slice(tag))}`;
+}
+
+/**
+ * The source of `el` between `start` and `end`, with each `@@` of its attributes written as the
+ * `@` it means (decision 1). A head element is copied from the source, and the escape is the one
+ * thing in it that the source does not say literally (finding 3): `href="@@acme/ui/x.woff2"`
+ * reached the browser with both characters.
+ */
+function headSlice(source: string, el: ElementNode, start: number, end: number): string {
+  let out = '';
+  let at = start;
+  for (const attr of el.attributes) {
+    for (const part of attr.value) {
+      if (part.span.start < start || part.span.end > end || !isAtEscape(source, part)) continue;
+      out += source.slice(at, part.span.start) + '@';
+      at = part.span.end;
+    }
+  }
+  return out + source.slice(at, end);
+}
+
+/** Whether a value part is a `@@`: the parser turns it into a run of its own holding one `@`. */
+function isAtEscape(source: string, part: AttributeValuePart): boolean {
+  return part.type === 'attribute-text' && part.value === '@' && source.slice(part.span.start, part.span.end) === '@@';
 }
 
 /** The `type` of a script the browser runs: none, `module`, or a JavaScript MIME type. */
@@ -296,12 +380,29 @@ const CODE_TYPE = /^(?:|module|(?:text|application)\/(?:x-)?(?:java|ecma)script)
  * the page, never run, and a policy does not look at it. A `type` that is not written down, or is
  * interpolated, is code: what is not known is given the nonce rather than left to be refused.
  */
+export function bodyScriptNeeds(nodes: readonly HtmlContent[]): readonly CspNeed[] {
+  const out: CspNeed[] = [];
+  for (const node of nodes) {
+    if (node.type !== 'element') continue;
+    const needs = headScriptNeeds(node);
+    if (needs === null) out.push(...bodyScriptNeeds(node.children));
+    else if (needs === HEAD_NEEDS.importMap) out.push(...needs);
+    else if (!hasSrc(node)) out.push(...BODY_NEEDS.inlineScript);
+    else out.push(...(needs === HEAD_NEEDS.headModule ? BODY_NEEDS.module : BODY_NEEDS.script));
+  }
+  return out;
+}
+
 export function headScriptNeeds(el: ElementNode): readonly CspNeed[] | null {
   if (el.name.toLowerCase() !== 'script') return null;
   const type = literalAttr(el, 'type')?.trim().toLowerCase();
   if (type === 'importmap') return HEAD_NEEDS.importMap;
+  if (type === 'module' && hasSrc(el)) return HEAD_NEEDS.headModule;
   return type === undefined || CODE_TYPE.test(type) ? HEAD_NEEDS.headScript : null;
 }
+
+const hasSrc = (el: ElementNode): boolean =>
+  el.attributes.some((a) => typeof a.name === 'string' && a.name.toLowerCase() === 'src');
 
 /**
  * The JS expression for a `<title>`'s content: text runs plus escaped interpolations.
@@ -547,6 +648,9 @@ export function writeRuntimeTags(
   const main = parted ? '<script type="module" async' : '<script type="module"';
   w.line('if (io.runtime !== undefined) {');
   w.indent();
+  // Subresource Integrity (finding 128): a build hands the hash of each entry it wrote, and the
+  // tag carries it; dev and a standalone render hand none, and then there is no attribute.
+  w.line("var $integrity = function (v) { return v ? ' integrity=\"' + v + '\"' : ''; };");
   // The `<link rel="alternate" hreflang>` of a page compiled for one of two or more locales
   // (SDD-58 §4.7): the wrapper composes them from the request's URL, and they go where the
   // runtime goes. Written only then, so every other page stays byte for byte what it was.
@@ -557,17 +661,21 @@ export function writeRuntimeTags(
   w.line("if (io.runtime.boot !== '') {");
   w.indent();
   w.line(
-    "head += '<script type=\"module\"' + $nonce + ' src=\"' + io.runtime.boot + '\"></script>';",
+    "head += '<script type=\"module\"' + $nonce + ' src=\"' + io.runtime.boot + '\"' + $integrity(io.runtime.bootIntegrity) + '></script>';",
   );
   w.dedent();
   w.line('}');
   if (hydrates && form === 'file') {
     // One `<link>` per piece THIS route names, so the browser opens every connection while
     // it is still reading the head instead of discovering them inside the coordinator.
+    // At low priority: none of them paints anything, and at the default they share the first
+    // round trips with the font and the sheets the first paint waits for. Measured on fudic.dev
+    // (Lighthouse, mobile): first paint 1.37 s with them high, 0.95 s low, and the page
+    // interactive at the same instant.
     w.line(
-      "head += io.runtime.pieces.map(function (u) { return '<link rel=\"modulepreload\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
+      "head += io.runtime.pieces.map(function (u) { return '<link rel=\"modulepreload\" fetchpriority=\"low\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
     );
-    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"></script>';`);
+    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';`);
   }
   if (hydrates && form === 'inline') {
     // The nonce, because an inline module is exactly what a strict `script-src` refuses
@@ -582,7 +690,7 @@ export function writeRuntimeTags(
     w.dedent();
     w.line('} else {');
     w.indent();
-    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"></script>';`);
+    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';`);
     w.dedent();
     w.line('}');
   }
@@ -679,6 +787,12 @@ export function writeHeadElements(
      */
     readonly onRuntime?: (form: RuntimeForm) => void;
     /**
+     * What the `fudic:css` marker becomes here (SDD-89 §3.6): a layout writes a call to the
+     * route's `css()` slot, because the page's stylesheet is pruned for the page. Absent, the
+     * marker is not honoured.
+     */
+    readonly onCss?: () => void;
+    /**
      * What a prunable stylesheet becomes here (SDD-49 §4.6): a JS expression for its element,
      * or `null` for one this head writes as it always did. Absent — no pruning — and every
      * sheet is written as the author wrote it.
@@ -717,6 +831,10 @@ export function writeHeadElements(
     // for the rest, which is what stops a misplaced one (FUD0438) from being published as
     // an asset by a build that recovered from the error and carried on.
     if (isFrameworkLink(child)) continue;
+    if (options.onCss !== undefined && cssMarkerForm(child) !== null) {
+      options.onCss();
+      continue;
+    }
     const pruned = options.sheet?.(child) ?? null;
     if (pruned !== null) {
       w.line(`head += ${pruned};`);
@@ -727,6 +845,11 @@ export function writeHeadElements(
       w.line(`head += ${style};`);
       needs.push(...HEAD_NEEDS.headStyle);
       continue;
+    }
+    // A `fudic:` reference that is no marker is a typo for one, and a link to nothing (FUD0363).
+    const framework = fudicReference(child);
+    if (framework !== null && cssMarkerForm(child) === null && runtimeMarkerForm(child) === null) {
+      options.linker.unknownMarker(framework);
     }
     const form = options.onRuntime === undefined ? null : runtimeMarkerForm(child);
     if (options.onRuntime !== undefined && form !== null) {
@@ -746,6 +869,12 @@ export function writeHeadElements(
   guide();
   if (!injected && options.onInject !== undefined) options.onInject();
   return needs;
+}
+
+/** The literal `href` of a `<link>` or `src` of a `<script>` when it starts with `fudic:`, else `null`. */
+function fudicReference(el: ElementNode): string | null {
+  const value = el.name === 'link' ? literalAttr(el, 'href') : el.name === 'script' ? literalAttr(el, 'src') : null;
+  return value !== null && value.startsWith('fudic:') ? value : null;
 }
 
 /** A `<style>`, or a `<link>` whose `rel` names a stylesheet: what the guide goes before. */

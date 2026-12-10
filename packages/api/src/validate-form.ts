@@ -13,6 +13,7 @@ import {
   FUD1094,
   FUD1482,
   FUD1487,
+  FUD1489,
   FUD1095,
   FUD1098,
   FUD1260,
@@ -135,7 +136,9 @@ function initialFits(lit: NonNullable<FieldDecl['initial']>, type: TypeExpr): bo
 function resolve(use: RuleUse, c: Ctx): RuleDecl | undefined {
   const found = c.index.lookup('rule', use.name.text);
   if (found === undefined) {
-    c.out.push(FUD1080({ span: use.name.span, name: use.name.text, what: 'rule', candidates: c.index.candidates('rule', use.name.text) }));
+    // A rule Fudic ships is only unknown because its package is missing: say which one (hallazgo 77).
+    const shipped = ARG_RULES.has(use.name.text) ? { missing: { pkg: '@fudic/forms', add: 'fudic add forms' } } : {};
+    c.out.push(FUD1080({ span: use.name.span, name: use.name.text, what: 'rule', candidates: c.index.candidates('rule', use.name.text), ...shipped }));
   }
   return found?.decl;
 }
@@ -156,7 +159,10 @@ function args(use: RuleUse, rule: RuleDecl, c: Ctx): void {
   const call = ruleCall(use, rule.params);
   // A size whose unit is not one (SDD-81 §3.2): said as such, not as an argument of the wrong type.
   const badSize = call.args.find((a, i) => a.kind === 'word' && SIZE_LIKE.test(a.text) && isNumericParam(rule.params[i]));
+  // A size given to a rule that does not measure files: `max-length 80kb` is not 81920 characters.
+  const misplaced = measuresFiles(rule) ? undefined : call.args.find((a) => a.kind === 'number' && a.size !== undefined);
   if (badSize !== undefined && badSize.kind === 'word') c.out.push(FUD1487({ span: badSize.span, text: badSize.text }));
+  else if (misplaced?.kind === 'number') c.out.push(FUD1489({ span: misplaced.span, text: misplaced.size!, rule: use.name.text }));
   else if (call.args.length > rule.params.length) report('many');
   else if (call.args.length < rule.params.length) report('few');
   else if (call.args.some((a, i) => !literalFits(a, rule.params[i]!.type, c.index))) report('type');
@@ -166,6 +172,13 @@ function args(use: RuleUse, rule: RuleDecl, c: Ctx): void {
   if (rule.runs?.value.text === 'server' || rule.runs?.value.text === 'remote') offered.push('detail');
   placeholders(call.text, offered, c);
 }
+
+/** Whether a rule applies to files (`on field file file[]`): the only one a size means anything to. */
+const measuresFiles = (rule: RuleDecl): boolean =>
+  rule.on?.types.some((t) => {
+    const one = t.kind === 'list' ? t.element : t;
+    return one.kind === 'named' && one.name.text === 'file';
+  }) === true;
 
 /** Whether a rule parameter takes a number: where a size may be written. */
 const isNumericParam = (param: TypedField | undefined): boolean =>

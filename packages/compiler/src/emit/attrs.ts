@@ -634,16 +634,30 @@ export function writeElementAttrs(
       const write = guardsUrl(source, el.name, written.name, written.value)
         ? ($v: string): string => `$dom.setUrl(${v}, ${name}, ${$v})`
         : ($v: string): string => `$dom.setAttr(${v}, ${name}, String(${$v}))`;
+      // An ARIA state is an enumeration, `"true"` or `"false"` (finding 9): HTML's boolean rule —
+      // `true` empty, `false` none — writes `aria-checked=""` or no state at all. Only `null` and
+      // `undefined` take it off.
+      const aria = /^aria-/iu.test(written.name);
       values.bound(
         crossingExpr(source, attr, written.value, host.signals),
-        ($v) =>
-          `if (${$v} === true) $dom.setAttr(${v}, ${name}, ''); ` +
-          `else if (${$v} !== false && ${$v} != null) ${write($v)};${clear}`,
+        aria
+          ? ($v) => `if (${$v} != null) ${write($v)};${clear}`
+          : ($v) =>
+              `if (${$v} === true) $dom.setAttr(${v}, ${name}, ''); ` +
+              `else if (${$v} !== false && ${$v} != null) ${write($v)};${clear}`,
       );
     }
   }
   // With no swap, the toggles go last: after every literal, the static class included (rule 2).
   if (!swapped) writeToggles();
+  // `style:` (finding 6) last too, after the static `style` it adds its property to: each one
+  // owns its property and leaves the rest of the attribute as it was.
+  for (const attr of el.attributes) {
+    const b = classifyAttribute(attr, source).value;
+    if (b.type !== 'style') continue;
+    const property = JSON.stringify(b.property);
+    values.bound(crossingExpr(source, attr, [b.value], host.signals), ($v) => `$dom.setStyle(${v}, ${property}, ${$v});`);
+  }
 }
 
 /**

@@ -117,8 +117,9 @@ const SLOW = 300_000;
 describe('fudic_spec_run of a page and a flow (criterion 37)', () => {
   it('the page: both criteria pass, and every call comes back, answered by the fixture or by the server', async () => {
     const run = await specRun({ spec: '/gente' });
-    expect(run.body['criteria']).toEqual([]);
-    expect(run.body['summary']).toEqual({ pass: 2, fail: 0, error: 0 });
+    const said = JSON.stringify(run.body).slice(0, 3000);
+    expect(run.body['criteria'], said).toEqual([]);
+    expect(run.body['summary'], said).toEqual({ pass: 2, fail: 0, error: 0 });
     expect(run.body['calls']).toEqual([
       { spec: 'src/routes/gente.fudspec', id: 'con-la-fixture', calls: [expect.objectContaining({ fn: 'components/app-finder/app-finder.find', faked: true, status: 200 })] },
       { spec: 'src/routes/gente.fudspec', id: 'de-verdad', calls: [expect.objectContaining({ fn: 'components/app-finder/app-finder.find', faked: false, status: 200 })] },
@@ -138,7 +139,7 @@ describe('fudic_spec_run of a page and a flow (criterion 37)', () => {
     expect(fixture).toContain("'de-verdad': { find: 'de verdad' }");
     expect(readFileSync(join(app.root, 'src/routes/gente.fudspec'), 'utf8')).toContain('    data de-verdad\n    answers de-verdad\n');
     const again = await specRun({ spec: '/gente', criteria: ['de-verdad'] });
-    expect(again.body['summary']).toEqual({ pass: 1, fail: 0, error: 0 });
+    expect(again.body['summary'], JSON.stringify(again.body).slice(0, 3000)).toEqual({ pass: 1, fail: 0, error: 0 });
     expect(again.body['calls']).toEqual([expect.objectContaining({ id: 'de-verdad', calls: [expect.objectContaining({ faked: true })] })]);
   }, SLOW);
 });

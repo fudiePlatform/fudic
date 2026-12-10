@@ -48,4 +48,14 @@ export interface LinkIndex {
    * `src/_error.fud` of a library. Optional: an index that cannot tell leaves `FUD1581` unsaid.
    */
   errorPage?(path: string): boolean;
+  /**
+   * Every bus name the project's `.fud` and its libraries' emit, `null` when one is not a literal
+   * (finding 66). Optional: an index that cannot tell leaves `FUD0295` unsaid.
+   */
+  busNames?(): ReadonlySet<string> | null;
+  /**
+   * Every provider a `.fud` of the project registers with `provide` (finding 85). Optional: an
+   * index that cannot tell leaves `FUD0680` unsaid, since any component might own the service.
+   */
+  providers?(): ReadonlySet<string>;
 }

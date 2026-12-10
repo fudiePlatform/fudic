@@ -160,6 +160,8 @@ export function task<A, R>(
   const settle = (outcome: Outcome<R>): Outcome<R> => {
     inFlight = null;
     outstanding -= 1;
+    // The call is no longer in flight, whether or not `fn` said so with `onProgress(null)`.
+    progress.set(null);
     if (outcome.status === 'done') {
       value.set(outcome.value);
     }

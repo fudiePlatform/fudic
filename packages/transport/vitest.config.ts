@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     // Node provides the real platform primitives this shell runs on:
     // MessageChannel/MessagePort, BroadcastChannel, ReadableStream,
     // structuredClone, fetch/Request/Response. SW/WW globals are doubles.
@@ -27,6 +29,8 @@ export default defineConfig({
         'src/csp.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         // SDD-84: the app's headers as the manifest carries them.
         'src/headers.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // Finding 107: a prerendered page proved by hashes.
+        'src/static-page.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
       },
     },
   },

@@ -1,0 +1,97 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>ref y @@raw · Fudic</title>
+  <meta name="description" content="ref y @@raw en Fudic: el elemento en una variable, para el foco o un dialog, y HTML avalado con trustedHtml.">
+  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/ref-and-raw">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ref y @@raw · Fudic">
+  <meta property="og:description" content="El elemento en una variable, y HTML avalado con trustedHtml.">
+  <meta property="og:url" content="https://fudic.dev/docs/template-syntax/ref-and-raw">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("ref-and-raw")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#ref">ref: el elemento, en una variable</a></li>
+        <li><a href="#raw">@@raw: escribir HTML</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1><code>ref</code> y <code>@@raw</code></h1>
+
+<p>Casi todo en una plantilla es declarativo. Para lo poco que no lo es hay dos salidas: <code>ref</code>, que da el elemento en una variable, y <code>@@raw</code>, que escribe HTML.</p>
+
+<h2 id="ref"><code>ref</code>: el elemento, en una variable</h2>
+
+<p>Algunas cosas necesitan el elemento: darle el foco, abrir un <code>&lt;dialog&gt;</code>, pasárselo a una librería. Declara una variable en <code>@@code</code> y apúntala con <code>ref</code>:</p>
+
+<ui-code>
+<pre><code>@@code &#123;
+  let dialog: HTMLDialogElement | null = null;
+&#125;
+
+&lt;myapp-confirm&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;button type="button" @@click=@@(() =&gt; dialog?.showModal())&gt;Delete account&lt;/button&gt;
+    &lt;dialog ref="@@dialog"&gt;…&lt;/dialog&gt;
+  &lt;/template&gt;
+&lt;/myapp-confirm&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li>Vale <code>null</code> mientras el elemento no existe, por ejemplo dentro de un <code>@@if</code> oculto.</li>
+  <li>Se usa en handlers y efectos, nunca en la plantilla, porque el servidor no tiene elementos.</li>
+  <li>No va dentro de un bucle: para actuar sobre una fila, usa la <a href="/docs/template-syntax/events#delegation">delegación</a>.</li>
+</ul>
+
+<h2 id="raw"><code>@@raw</code>: escribir HTML</h2>
+
+<p>Lo que escribe una expresión siempre llega como texto. Para escribir un valor como HTML está <code>@@raw</code>. El valor se marca antes en el <code>@@code</code>:</p>
+
+<ui-code>
+<pre><code>@@code &#123;
+  import &#123; trustedHtml &#125; from "@@fudic/dom";
+
+  const body = trustedHtml("&lt;p&gt;Written by &lt;em&gt;us&lt;/em&gt;.&lt;/p&gt;");
+&#125;
+
+&lt;myapp-article&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;div class="body"&gt;@@raw(body)&lt;/div&gt;
+  &lt;/template&gt;
+&lt;/myapp-article&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong>El valor tiene que venir de <code>trustedHtml(…)</code></strong>, de <code>@@fudic/dom</code>. Así dices «este HTML lo avalo yo». Con un string normal, el typecheck da un error.</li>
+  <li><strong>Un campo <code>html</code> del <code>.fudapi</code> ya llega marcado.</strong> Declararlo <code>html</code> es decir que el servidor responde de ese HTML, así que <code>@@raw(data.body)</code> lo escribe como HTML. Un campo <code>str</code> llega como texto y se escribe escapado.</li>
+  <li><strong><code>@@raw</code> es lo único que hay dentro de su elemento.</strong></li>
+</ul>
+
+<ui-note .kind="important">
+  <p><code>trustedHtml</code> no limpia nada: marca el valor como seguro, no lo hace seguro. Si el HTML lo escribe un usuario, límpialo antes en el servidor.</p>
+</ui-note>
+
+<p>Una app nueva trae activados los <a href="https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API" target="_blank" rel="noopener">Trusted Types</a> estándar: el navegador rechaza un <code>innerHTML</code> escrito a mano, y <code>@@raw</code> funciona porque pasa por la política de Fudic.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal" target="_blank" rel="noopener"><code>HTMLDialogElement.showModal()</code></a>: un caso típico de <code>ref</code>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API" target="_blank" rel="noopener">Trusted Types API</a>: cómo el navegador bloquea el HTML que no pasa por una política.</li>
+</ul>
+
+@render pager(prev: "/docs/template-syntax/events", prevTitle: "Eventos", next: "/docs/reactivity", nextTitle: "Signals")

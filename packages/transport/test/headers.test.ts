@@ -6,8 +6,10 @@ import {
   assetHeadersFor,
   fillPlaceholders,
   globMatches,
+  hashPolicy,
   orderAssetRules,
   pageHeadersFor,
+  staticPageHeadersFor,
   PLACEHOLDERS,
   wantsNonce,
   type ManifestHeaders,
@@ -77,5 +79,56 @@ describe('assets.headers', () => {
 describe('the linker', () => {
   it('declares that it evaluates text (SDD-84 §3.4)', () => {
     expect(LINKER_NEEDS).toEqual([{ loads: 'eval', piece: 'the Service Worker linker' }]);
+  });
+});
+
+describe('the headers of a prerendered page served as it is (finding 107)', () => {
+  const HASHES = { scripts: ["'sha256-s'"], styles: ["'sha256-c'"], imports: false };
+
+  it("fills 'nonce-{nonce}' of each directive with the hashes it proves its elements with", () => {
+    const csp =
+      "default-src 'nonce-{nonce}'; script-src 'nonce-{nonce}' 'strict-dynamic'; script-src-elem 'nonce-{nonce}'; " +
+      "style-src 'self' 'nonce-{nonce}'; style-src-elem 'nonce-{nonce}'; img-src 'self'";
+    expect(hashPolicy(csp, HASHES)).toBe(
+      "default-src 'sha256-s' 'sha256-c'; script-src 'sha256-s' 'strict-dynamic'; script-src-elem 'sha256-s'; " +
+        "style-src 'self' 'sha256-c'; style-src-elem 'sha256-c'; img-src 'self'",
+    );
+  });
+
+  it("drops 'unsafe-inline' where no hash is left, which the nonce kept ignored", () => {
+    const none = { scripts: [], styles: [], imports: false };
+    expect(hashPolicy("script-src 'nonce-{nonce}' 'unsafe-inline' https:; style-src-attr 'unsafe-inline'", none)).toBe(
+      "script-src https:; style-src-attr 'unsafe-inline'",
+    );
+    expect(hashPolicy("script-src-attr 'nonce-{nonce}'", HASHES)).toBe('script-src-attr');
+  });
+
+  it('gives every page header, the CSP and its report-only one with hashes', () => {
+    const headers = staticPageHeadersFor(
+      {
+        ...HEADERS,
+        page: {
+          'Content-Security-Policy': "script-src 'nonce-{nonce}'",
+          'Content-Security-Policy-Report-Only': "style-src 'nonce-{nonce}'",
+          'Referrer-Policy': 'no-referrer',
+        },
+      },
+      HASHES,
+    )!;
+    expect(headers.get('content-security-policy')).toBe("script-src 'sha256-s'");
+    expect(headers.get('content-security-policy-report-only')).toBe("style-src 'sha256-c'");
+    expect(headers.get('referrer-policy')).toBe('no-referrer');
+  });
+
+  it("with a loader, needs 'strict-dynamic' where scripts are decided; null without it", () => {
+    const loads = { ...HASHES, imports: true };
+    const page = (csp: string): ManifestHeaders => ({ ...HEADERS, page: { 'Content-Security-Policy': csp } });
+    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}' 'strict-dynamic'"), loads)).not.toBeNull();
+    expect(staticPageHeadersFor(page("default-src 'nonce-{nonce}' 'strict-dynamic';"), loads)).not.toBeNull();
+    expect(staticPageHeadersFor(page("script-src 'strict-dynamic'; script-src-elem 'nonce-{nonce}'"), loads)).toBeNull();
+    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}' 'self'"), loads)).toBeNull();
+    expect(staticPageHeadersFor(page("img-src 'nonce-{nonce}'"), loads)).toBeNull();
+    // A policy that names no nonce has nothing a loader could break.
+    expect(staticPageHeadersFor(page("script-src 'self'"), loads)).not.toBeNull();
   });
 });

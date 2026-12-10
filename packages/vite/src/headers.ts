@@ -11,6 +11,7 @@ import {
   checkNeeds,
   CSP_NEEDS_FILE,
   cspOf,
+  FUDIC_HASHED_PATHS,
   HEADERS_FILES,
   HEADERS_TEMPLATES,
   type AssetRule,
@@ -49,6 +50,25 @@ export function manifestHeadersOf(config: HeadersConfig): ManifestHeaders {
 export function devHeadersOf(headers: ManifestHeaders): ManifestHeaders {
   const page = Object.fromEntries(Object.entries(headers.page).filter(([name]) => ![CSP, HSTS].includes(name.toLowerCase())));
   return { ...headers, page };
+}
+
+/**
+ * The headers without the lines an error was found in: what dev serves while the file is wrong.
+ * The build stops on that error; dev says it and carries on, and sending a value it has just
+ * called invalid would make the page behave as if the line were good.
+ */
+export function acceptedHeadersOf(read: HeadersRead): HeadersConfig {
+  const errors = read.diagnostics.filter((d) => d.severity === 'error' && d.span !== undefined);
+  const keep = (file: string, entry: HeaderEntry): boolean =>
+    !errors.some((d) => d.file === file && d.span!.start < entry.span.end && entry.span.start < d.span!.end);
+  return {
+    page: read.config.page.filter((entry) => keep(HEADERS_FILES.page, entry)),
+    sw: read.config.sw.filter((entry) => keep(HEADERS_FILES.sw, entry)),
+    assets: read.config.assets.map((rule) => ({
+      ...rule,
+      headers: rule.headers.filter((entry) => keep(HEADERS_FILES.assets, entry)),
+    })),
+  };
 }
 
 /** The page's CSP as written, `{nonce}` in it, or undefined when the file has none. */
@@ -118,11 +138,14 @@ export interface BuiltFile {
  * Whether a file the bundle produced carries a hash in its name: its stem ends in `-` and eight
  * characters of base64url — Vite's `[hash]`, fudic's build id and the linked copies alike. The hash is
  * followed only by extensions: a sourcemap (`x-1a2B3c4D.js.map`) is as hashed as its chunk, and a
- * dot before it (`di-owner.ioc-1a2B3c4D.js`) is part of the stem.
+ * dot before it (`di-owner.ioc-1a2B3c4D.js`) is part of the stem. Or a folder of its path ends in
+ * one: the runtime's files keep their names under `_fudic/<version>-<hash>/`, which changes instead.
  */
 export function isHashedName(fileName: string): boolean {
-  const name = fileName.slice(fileName.lastIndexOf('/') + 1);
-  return /-[\w-]{8}(?:\.[a-z\d]+)*$/iu.test(name);
+  const slash = fileName.lastIndexOf('/');
+  const name = fileName.slice(slash + 1);
+  const folders = slash < 0 ? [] : fileName.slice(0, slash).split('/');
+  return /-[\w-]{8}(?:\.[a-z\d]+)*$/iu.test(name) || folders.some((folder) => /-[\w-]{8}$/u.test(folder));
 }
 
 /** What the Service Worker precaches or keeps cache-first, by path without `base`. */
@@ -151,7 +174,7 @@ function directivesOf(value: string): ReadonlyMap<string, string | undefined> {
 /**
  * The rules of `assets.headers` against the build (SDD-84 §3.4): `FUD1551` for `no-cache` or
  * `no-store` on a hashed file the worker caches, `FUD1552` for a long cache on a name without a hash, and
- * `FUD1553` for a rule that matches nothing. Each one on the path of the rule that wins.
+ * `FUD1553` for a rule that matches nothing but fudic's own hashed paths. Each one on the path of the rule that wins.
  */
 export function checkAssets(rules: readonly AssetRule[], files: readonly BuiltFile[], sw: SwCaching | null): readonly FileDiagnostic[] {
   const file = HEADERS_FILES.assets;
@@ -187,7 +210,8 @@ export function checkAssets(rules: readonly AssetRule[], files: readonly BuiltFi
       once(`1552 ${rule.pattern}`, () => FUD1552({ file, span: rule.span, pattern: rule.pattern, path: built.path, directive: long }));
     }
   }
-  for (const rule of rules) {
+  // A path of fudic's own files that this build happens not to have is not a typo.
+  for (const rule of rules.filter((r) => !FUDIC_HASHED_PATHS.includes(r.pattern))) {
     if (!files.some((built) => globMatches(rule.pattern, built.path))) {
       out.push(FUD1553({ file, span: rule.span, pattern: rule.pattern }));
     }

@@ -1,0 +1,145 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Las cabeceras · Fudic</title>
+  <meta name="description" content="Las cabeceras de seguridad en Fudic: tres ficheros de texto en la raíz de la app, page.headers, sw.headers y assets.headers, que el editor comprueba mientras escribes. Referrer-Policy, COOP, HSTS y Permissions-Policy.">
+  <link rel="canonical" href="https://fudic.dev/docs/security/headers">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Las cabeceras · Fudic">
+  <meta property="og:description" content="Las cabeceras de seguridad, en tres ficheros de texto que el editor comprueba.">
+  <meta property="og:url" content="https://fudic.dev/docs/security/headers">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("security-headers")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#files">Tres ficheros</a></li>
+        <li><a href="#format">El formato</a></li>
+        <li><a href="#page">Lo que trae page.headers</a></li>
+        <li><a href="#observatory">HTTP Observatory</a></li>
+        <li><a href="#add">Añadir una cabecera</a></li>
+        <li><a href="#fudic">Las que pone Fudic</a></li>
+        <li><a href="#early-hints">En el 103</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Las cabeceras</h1>
+
+<p>Las cabeceras de seguridad no se escriben en código: viven en tres ficheros de texto en la raíz de la app. El editor los comprueba mientras escribes, y el servidor y el Service Worker los leen tal cual.</p>
+
+<h2 id="files">Tres ficheros</h2>
+
+<ul>
+  <li><strong><code>page.headers</code></strong>: las cabeceras de cada página. Las manda el servidor, y también el Service Worker cuando es él quien pinta la página.</li>
+  <li><strong><code>sw.headers</code></strong>: las del propio Service Worker, que tiene su política aparte (<a href="/docs/service-worker/headers">Las cabeceras del Service Worker</a>).</li>
+  <li><strong><code>assets.headers</code></strong>: las de los ficheros estáticos, por ruta. Casi siempre, cuánto guardarlos en caché (<a href="/docs/performance/caching#headers">Las cachés del navegador</a>).</li>
+</ul>
+
+<p><code>fudic new</code> crea los tres. Si borras uno, Fudic usa su plantilla y la app no se queda sin cabeceras. Un fichero con errores, en cambio, no vuelve a la plantilla: el editor y el build dicen dónde está el error.</p>
+
+<p>Son texto y no código de Node. El servidor de Fudic hoy está implementado en TypeScript; los de C#, Java, Go, Rust y Python están diseñados para leer los mismos ficheros.</p>
+
+<h2 id="format">El formato</h2>
+
+<ui-code>
+<pre><code># The headers of every page.
+
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy:
+  default-src 'self'
+  object-src 'none'</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>Name: value</code></strong>, desde la primera columna.</li>
+  <li><strong>Una línea sangrada continúa</strong> la cabecera de arriba. Fudic las une con el separador de esa cabecera: <code>; </code> en la CSP, <code>, </code> en <code>Cache-Control</code>.</li>
+  <li><strong><code>#</code></strong> empieza un comentario, en su propia línea.</li>
+</ul>
+
+<p>En <code>assets.headers</code>, una ruta en la primera columna abre un bloque y sus cabeceras van sangradas debajo. Varias rutas, una debajo de otra, comparten el mismo bloque; una ruta sin cabeceras debajo es un error, y una coma no separa rutas: <code>/assets/**,/_fudic/**</code> es una sola ruta, y da un aviso. Si varias rutas casan, gana la más concreta, cabecera a cabecera. Una cabecera con el valor vacío no se envía.</p>
+
+<h2 id="page">Lo que trae <code>page.headers</code></h2>
+
+<p>Además de la CSP, que tiene su página (<a href="/docs/security/csp">La CSP</a>), la plantilla trae seis cabeceras:</p>
+
+<ui-code>
+<pre><code>Referrer-Policy: strict-origin-when-cross-origin
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: credentialless
+Cross-Origin-Resource-Policy: same-origin
+X-Content-Type-Options: nosniff
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>Referrer-Policy</code></strong>: con ella, el navegador solo le dice a otra web de qué origen viene el usuario, no de qué página. Dentro de tu web sí manda la ruta, y Fudic la usa para saber a dónde vuelve <code>back</code> en la <a href="/docs/routing/error-page#data">página de error</a>.</li>
+  <li><strong><code>Cross-Origin-Opener-Policy</code></strong>: una ventana de otra web que abras desde la tuya, o que abra la tuya, no puede tocar tu página por <code>window.opener</code>.</li>
+  <li><strong><code>Cross-Origin-Embedder-Policy</code></strong>: con <code>credentialless</code>, lo que la página carga de otro origen llega sin cookies, así que otra web no puede responder con datos de la sesión de tu usuario. Las imágenes y las fuentes de un CDN siguen cargando. Un <code>&lt;iframe&gt;</code> de otra web, como un vídeo o un mapa, solo carga si esa web también manda la cabecera: si tu página incrusta uno que no la manda, quita la línea.</li>
+  <li><strong><code>Cross-Origin-Resource-Policy</code></strong>: con <code>same-origin</code>, solo tus páginas pueden cargar tus respuestas. <code>assets.headers</code> la trae también en <code>/**</code>, para tus ficheros. Si otras webs tienen que usar tus imágenes o tus scripts, cámbiala a <code>cross-origin</code> en esas rutas.</li>
+  <li><strong><code>X-Content-Type-Options</code></strong>: con <code>nosniff</code>, el navegador se fía del <code>Content-Type</code> y no adivina el tipo de un fichero, así que no ejecuta como script algo que no se sirvió como tal. Cuenta sobre todo en los scripts y las hojas de estilo, y por eso <code>assets.headers</code> también la trae, en <code>/**</code>.</li>
+  <li id="hsts"><strong><code>Strict-Transport-Security</code></strong>: durante dos años, el navegador solo entra por HTTPS, también en los subdominios. Con <code>preload</code>, puedes apuntar el dominio en la <a href="https://hstspreload.org/" target="_blank" rel="noopener">lista de precarga</a> que traen los navegadores, y así ni la primera visita va por HTTP. Fudic solo la manda en las respuestas por HTTPS. Detrás de un proxy que habla HTTPS con el navegador y HTTP con tu app, como Cloudflare, Fudic solo sabe que la petición llegó por HTTPS si activas <code>serve.trustProxy</code> (<a href="/docs/server/running#serve">El servidor</a>). Nunca la manda a la propia máquina (<code>localhost</code> o <code>127.0.0.1</code>), ni con <code>fudic preview --https</code>: el navegador la guardaría para todos sus puertos, y <code>fudic dev</code>, que va por HTTP, dejaría de abrirse.</li>
+</ul>
+
+<h2 id="observatory">HTTP Observatory</h2>
+
+<p><a href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener">HTTP Observatory</a>, de Mozilla, mide las cabeceras de seguridad de una web. Parte de 100, resta lo que falta y suma por lo que va más allá. Una app de Fudic con la plantilla, servida en HTTPS, saca 150 (A+) y pasa los 12 tests. Lo que queda hasta su máximo:</p>
+
+<ul>
+  <li><strong>La integridad de los scripts</strong>, 5 puntos. Fudic la pone (<a href="/docs/security/csp#integrity">La CSP</a>), pero en el script del runtime que crea la página, y Observatory solo cuenta los <code>&lt;script src&gt;</code> que ya vienen en el HTML.</li>
+  <li><strong>La lista de precarga de HSTS</strong>, 5 puntos más. Hay que dar de alta el dominio en la <a href="https://hstspreload.org/" target="_blank" rel="noopener">lista de precarga</a>, con el dominio de verdad ya publicado.</li>
+  <li><strong>Las cookies</strong>, otros 5. Solo cuentan si la página pone alguna, y entonces tienen que ir con <code>Secure</code>, <code>HttpOnly</code> y <code>SameSite</code>, que es como Fudic las escribe (<a href="/docs/server/session">Sesión y cookies</a>). Una página sin cookies no los suma.</li>
+</ul>
+
+<p>Para medirlo en local, sirve la app con <a href="/docs/cli/preview#https"><code>fudic preview --https</code></a>: Observatory necesita una dirección pública, así que hace falta un túnel delante.</p>
+
+<h2 id="add">Añadir una cabecera</h2>
+
+<p>Una cabecera nueva es una línea más. Por ejemplo, <code>Permissions-Policy</code> apaga la cámara y la ubicación para la página y para todo lo que cargue:</p>
+
+<ui-code>
+<pre><code>Permissions-Policy: camera=(), geolocation=()</code></pre>
+</ui-code>
+
+<p>Los paréntesis vacíos son «nadie». Dentro solo caben <code>*</code>, <code>self</code>, <code>src</code> y orígenes entre comillas dobles, como <code>"https://example.com"</code>. Escribir <code>camera=none</code> no apaga la cámara, porque el navegador descarta lo que no entiende: es un error, y el mensaje propone <code>camera=()</code>.</p>
+
+<p>El editor conoce las cabeceras de seguridad más habituales: comprueba su valor, completa los que son de una lista cerrada y avisa de lo que debilita la página. Una cabecera que no conoce también vale: de ella solo comprueba el nombre.</p>
+
+<h2 id="fudic">Las que pone Fudic</h2>
+
+<p>Algunas cabeceras las pone Fudic en cada respuesta, y escribirlas en un <code>.headers</code> es un error: <code>Content-Type</code>, <code>Content-Length</code>, <code>Location</code>, <code>Set-Cookie</code> y, en las páginas, <code>Link</code>. Las cookies se ponen desde el servidor (<a href="/docs/server/session">Sesión y cookies</a>).</p>
+
+<h2 id="early-hints">En el 103</h2>
+
+<p>La respuesta <code>103</code> que se adelanta a la página lleva solo la CSP y <code>Referrer-Policy</code>, con el mismo nonce que la página, o los mismos hashes si se pintó en el build: son las que deciden si el navegador puede descargar lo que se le anuncia (<a href="/docs/routing/early-hints">Early hints</a>).</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><strong>En el editor</strong>, una línea que no se entiende es <a href="/docs/reference/diagnostics/FUD1540"><code>FUD1540</code></a>, un nombre no válido o repetido <a href="/docs/reference/diagnostics/FUD1541"><code>FUD1541</code></a>, una cabecera de Fudic <a href="/docs/reference/diagnostics/FUD1542"><code>FUD1542</code></a> y un valor que la cabecera no admite <a href="/docs/reference/diagnostics/FUD1543"><code>FUD1543</code></a>.</li>
+  <li><strong>Un <code>Referrer-Policy</code></strong> que no manda la ruta (<code>no-referrer</code>, <code>origin</code>, <code>strict-origin</code>) deja vacío <code>back</code>: <a href="/docs/reference/diagnostics/FUD1549"><code>FUD1549</code></a>.</li>
+  <li><strong><code>preload</code></strong> sin un <code>max-age</code> de un año o más, o sin <code>includeSubDomains</code>, no entra en la lista: <a href="/docs/reference/diagnostics/FUD1550"><code>FUD1550</code></a>.</li>
+  <li><strong>Un <code>.headers</code> no se aplica a nada</strong> en una librería, porque nadie la sirve, ni un <code>sw.headers</code> en una app sin <code>sw.json</code>: <a href="/docs/reference/diagnostics/FUD1554"><code>FUD1554</code></a>.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy" target="_blank" rel="noopener"><code>Referrer-Policy</code></a>: qué cuenta el navegador de la página de la que vienes.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy" target="_blank" rel="noopener"><code>Cross-Origin-Opener-Policy</code></a>: las ventanas que comparten, o no, su contexto.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security" target="_blank" rel="noopener"><code>Strict-Transport-Security</code></a>: solo HTTPS, y la lista de precarga.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy" target="_blank" rel="noopener"><code>Permissions-Policy</code></a>: qué funciones del navegador puede usar la página.</li>
+</ul>
+
+@render pager(prev: "/docs/security", prevTitle: "Lo que trae de serie", next: "/docs/security/csp", nextTitle: "La CSP")

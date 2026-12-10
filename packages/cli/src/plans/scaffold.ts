@@ -8,22 +8,20 @@
  * a copy rather than of the thing it copies.
  */
 
-import { CONFIG_FILE, HEADERS_FILES, HEADERS_TEMPLATES, ID_PATTERN, PREFIX_PATTERN } from '@fudic/config';
+import { CONFIG_FILE, HEADERS_FILES, HEADERS_TEMPLATES, ID_PATTERN, PAGE_HEADERS_WITHOUT_SW, PREFIX_PATTERN } from '@fudic/config';
 import { FUD0443, FUD0447, FUD0725 } from '@fudic/diagnostics';
 import { API_TYPES_DIR, BROWSER_DIR, COMPONENTS_DIR, DEFAULT_LOCALE, LAYOUTS_DIR, ROUTES_DIR, SERVER_DIR } from '@fudic/conventions';
 import { GLOBALS_DTS, GLOBALS_FILE_NAME } from '@fudic/language-core';
 import { absolute, hrefBetween, joinPosix } from '../paths.js';
 import { FUDIC_VERSION, targetChange, TYPESCRIPT_VERSION, VITE_VERSION, VITEST_VERSION } from '../project.js';
-import { layoutTest, localesField, pageTest, prefixField, renderSectionBlocks, renderTemplate, viteSettings } from '../templates.js';
+import { componentTest, layoutTest, localesField, pageTest, prefixField, renderSectionBlocks, renderTemplate, viteSettings } from '../templates.js';
 import { ENV_DECLARATION, ENV_FILE } from './spec.js';
-import { APP_GUIDE_DIR, guideFiles } from './guide-files.js';
+import { GUIDE_PACKAGE } from './guide-files.js';
+import { BRAND_DIR, BRAND_LIB, brandFiles, brandHead } from './brand.js';
+import { suggestTag } from '../tag.js';
+import { LIBS_DIR } from '../workspace/place.js';
 import type { ReadIo } from '../io.js';
 import type { AppLayout, BaseOptions, CliError, FileChange, NewOptions } from '../types.js';
-
-/** The two fields a standalone app's `fudic.json` names its style guide with, as `fudic new` writes them. */
-const GUIDE_FIELDS_JSON = `,
-  "globalStyles": { "base": "${APP_GUIDE_DIR}/base.css" },
-  "guide": { "sheet": "${APP_GUIDE_DIR}/guide.css", "icon": "${APP_GUIDE_DIR}/logo.svg" }`;
 
 /** The only adapter that exists: none. Anything else is rejected, never ignored (§4.6). */
 export const AVAILABLE_TARGETS = ['static'];
@@ -53,10 +51,26 @@ export interface ProjectSite {
    */
   readonly uses: string;
   /**
+   * Whether it depends on `@fudic/guide`, the style guide fudic.dev uses. `false` in a workspace
+   * with a copy of its own (`fudic g guide`): the project depends on that one instead.
+   */
+  readonly guide: boolean;
+  /**
    * Where a workspace app is served and the port it takes on its own (BUG-50 §4.5). Absent for
    * a standalone app and for the first app of a workspace: `/` on Vite's port.
    */
   readonly serve?: { readonly base: string; readonly port: number };
+  /**
+   * Where its layout links the brand from in a workspace (SDD-89 §3.2): `@@scope/brand`. A
+   * standalone app has its own, in `src/brand/`; absent in a workspace with no brand library.
+   */
+  readonly brand?: string;
+  /**
+   * Whether its home is the welcome page (CLI-33): the first app `fudic new` creates, unless
+   * `--bare`. Absent for the apps `fudic g app` adds, whose home is a bare `<h1>`: a welcome page
+   * in each would be one more page and one more component to delete every time.
+   */
+  readonly welcome?: boolean;
 }
 
 /**
@@ -119,7 +133,7 @@ const API_TYPES_GLOB = `${API_TYPES_DIR}/**/*.d.ts`;
 const KEEP = '.gitkeep';
 
 /** The `tsconfig.json` of a project: its own, or the workspace base plus an `include`. */
-export function tsconfigFor(site: ProjectSite): string {
+export function tsconfigFor(site: Pick<ProjectSite, 'up'>): string {
   if (site.up === null) return renderTemplate('tsconfig.json.tmpl', { apiTypes: API_TYPES_GLOB });
   return renderTemplate('workspace/tsconfig.project.json.tmpl', {
     apiTypes: API_TYPES_GLOB,
@@ -141,6 +155,8 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
   // `scaffoldRefusal` already refused one that is not a tag.
   const locale = opts.locale === undefined ? undefined : canonicalLocale(opts.locale);
   const lang = locale ?? DEFAULT_LOCALE;
+  // The brand: its own in a standalone app, the workspace's library otherwise.
+  const brand = site.up === null ? '../brand' : site.brand;
 
   return [
     [
@@ -152,6 +168,7 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
         vitestVersion: VITEST_VERSION,
         tsVersion: TYPESCRIPT_VERSION,
         uses: site.uses,
+        guide: site.guide ? `\n    ${GUIDE_DEPENDENCY},` : '',
         // The MCP server where the repository is: the workspace carries its own.
         mcp: site.up === null ? `\n    "@fudic/mcp": "${FUDIC_VERSION}",` : '',
       }),
@@ -168,12 +185,13 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
       joinPosix(site.dir, 'README.md'),
       renderTemplate('README.md.tmpl', {
         name: site.pkgName,
-        run: runCommand(site, opts.pm),
+        project: projectFlag(site),
         prefix: opts.prefix,
         frame: frameLine(frame),
         guide: guideLine(site),
         routesDir: ROUTES_DIR,
         componentsDir: COMPONENTS_DIR,
+        ...readmeSwLines(opts.sw),
       }),
     ],
     [joinPosix(site.dir, '.gitignore'), renderTemplate('gitignore.tmpl', {})],
@@ -185,11 +203,8 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
         locales: localesField(locale),
         server: SERVER_DIR,
         browser: BROWSER_DIR,
-        // A standalone app carries its style guide; in a workspace it is the library's.
-        guide: site.up === null ? GUIDE_FIELDS_JSON : '',
       }),
     ],
-    ...(site.up === null ? guideFiles(joinPosix(site.dir, APP_GUIDE_DIR), site.pkgName) : []),
     [joinPosix(site.dir, 'tsconfig.json'), tsconfigFor(site)],
     // The ambient declarations the templates are typed against, written from the same
     // constant the language server mounts in memory (SDD-23 §3.3), so the editor and `tsc`
@@ -203,14 +218,11 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
           ...agentFiles(site.dir),
         ] as const)
       : []),
-    ...(opts.sw
-      ? ([[joinPosix(site.dir, 'sw.json'), renderTemplate('sw.json.tmpl', {})]] as const)
-      : []),
-    // The headers of its pages, of its Service Worker and of its static files (SDD-84 §3.5): the
-    // text a missing file reads as, so what the app serves is in front of its author. The assets
-    // block is Vite's `assetsDir`, which the scaffolded config leaves at its default.
-    [joinPosix(site.dir, HEADERS_FILES.page), HEADERS_TEMPLATES.page],
-    ...(opts.sw ? ([[joinPosix(site.dir, HEADERS_FILES.sw), HEADERS_TEMPLATES.sw]] as const) : []),
+    ...(opts.sw ? swFiles(site.dir) : []),
+    // The headers of its pages and of its static files (SDD-84 §3.5): the text a missing file
+    // reads as, so what the app serves is in front of its author. The assets block is Vite's
+    // `assetsDir`, which the scaffolded config leaves at its default.
+    [joinPosix(site.dir, HEADERS_FILES.page), opts.sw ? HEADERS_TEMPLATES.page : PAGE_HEADERS_WITHOUT_SW],
     [joinPosix(site.dir, HEADERS_FILES.assets), HEADERS_TEMPLATES.assets],
     ...(frame.own === null
       ? []
@@ -219,21 +231,101 @@ export function appFiles(site: ProjectSite, opts: NewOptions): readonly Scaffold
             joinPosix(site.dir, LAYOUTS_DIR, `${frame.own}.fud`),
             renderTemplate('layout.fud', {
               lang,
-              renderHead: '    @RenderHead()',
+              brand: brandHead(brand),
+              renderHead: '    @RenderHead()\n',
               sections: renderSectionBlocks([]),
             }),
           ],
           [joinPosix(site.dir, LAYOUTS_DIR, `${frame.own}.test.ts`), layoutTest(`${frame.own}.fud`)],
         ] as const)),
-    [
-      indexFile,
-      renderTemplate('route.fud', { layoutHref: frame.href, code: '', title: 'Home', sections: '' }),
-    ],
+    ...(site.welcome === true
+      ? welcomeFiles(site, opts, frame)
+      : ([[indexFile, renderTemplate('route.fud', { layoutHref: frame.href, code: '', title: 'Home', sections: '' })]] as const)),
     [joinPosix(site.dir, ROUTES_DIR, 'index.test.ts'), pageTest('/')],
     // Where the handlers of the `.fudapi` go, and the halves that run in the browser
     // (SDD-60 §3.15): empty, and named in `fudic.json` so moving them is one line.
     [joinPosix(site.dir, SERVER_DIR, KEEP), ''],
     [joinPosix(site.dir, BROWSER_DIR, KEEP), ''],
+    ...(site.up === null ? brandFiles(joinPosix(site.dir, BRAND_DIR)) : []),
+  ];
+}
+
+/** What the policy of a Service Worker is: the files `fudic new --sw` and `fudic g sw` write. */
+export const SW_FILES = ['sw.json', HEADERS_FILES.sw] as const;
+
+/**
+ * The Service Worker of an app (SDD-20 §4.7, SDD-84 §3.5): what it caches and the headers of
+ * `/fudic-sw.js`. Only its policy: the plugin emits the worker itself. `fudic new --sw`,
+ * `fudic g app --sw` and `fudic g sw` all write it from here, so the three are the same two files.
+ */
+export function swFiles(dir: string): readonly ScaffoldFile[] {
+  return [
+    [joinPosix(dir, SW_FILES[0]), renderTemplate('sw.json.tmpl', {})],
+    [joinPosix(dir, SW_FILES[1]), HEADERS_TEMPLATES.sw],
+  ];
+}
+
+/** The README's lines about the Service Worker: its files, or how to add it. */
+function readmeSwLines(sw: boolean): { readonly sw: string; readonly headers: string } {
+  if (sw) {
+    return {
+      sw: '- `sw.json`: what the Service Worker caches; delete it and `sw.headers` for no Service Worker.',
+      headers: '- `page.headers`, `sw.headers` and `assets.headers`: the headers of its pages (the CSP among them), of its Service Worker and of its static files. What is in them is what is sent.',
+    };
+  }
+  return {
+    sw: '- No Service Worker: `fudic g sw` adds one, with its `sw.json` and `sw.headers`.',
+    headers: '- `page.headers` and `assets.headers`: the headers of its pages (the CSP among them) and of its static files. What is in them is what is sent.',
+  };
+}
+
+/**
+ * The welcome page (CLI-33): the home, and the one component it shows working, in its folder with
+ * its unit test. The page names the app's own files, so what it lists is what is there.
+ */
+function welcomeFiles(site: ProjectSite, opts: NewOptions, frame: Frame): readonly ScaffoldFile[] {
+  const name = site.dir.slice(site.dir.lastIndexOf('/') + 1);
+  const tag = suggestTag(opts.prefix, name, 'counter');
+  const indexFile = `${ROUTES_DIR}/index.fud`;
+  const counterDir = `${COMPONENTS_DIR}/${tag}`;
+  const counterFile = `${counterDir}/${tag}.fud`;
+  const spans = (command: string): string => command.split(' ').map((word) => `<span>${word}</span>`).join(' ');
+  const standalone = site.up === null;
+  const files: readonly (readonly [string, string])[] = [
+    [indexFile, 'This page, at /'],
+    [`${ROUTES_DIR}/index.test.ts`, 'Its unit test'],
+    [`${counterDir}/`, 'The counter above. Every component gets a folder of its own'],
+    frame.own === null
+      ? [frame.href, "The layout every page is written into; it is not this app's"]
+      : [`${LAYOUTS_DIR}/${frame.own}.fud`, 'The &lt;html&gt; around every page'],
+    standalone ? [`${BRAND_DIR}/`, 'The favicon and the font'] : [`../../${LIBS_DIR}/${BRAND_LIB}/`, 'The favicon and the font, shared by the workspace'],
+    [CONFIG_FILE, opts.prefix === '' ? "The app's id" : `The app's id, and the prefix of its tags: ${opts.prefix}-`],
+    [HEADERS_FILES.page, 'The CSP and the headers of every page'],
+    [HEADERS_FILES.assets, 'The cache of the static files'],
+    ...(opts.sw ? ([[SW_FILES.join(', '), 'What the Service Worker caches, and its headers']] as const) : []),
+    standalone ? ['AGENTS.md, .mcp.json', 'For your coding agent'] : ['AGENTS.md, .mcp.json', 'At the root of the workspace, for your coding agent'],
+  ];
+  return [
+    [
+      joinPosix(site.dir, indexFile),
+      renderTemplate('welcome/index.fud', {
+        layoutHref: frame.href,
+        counterHref: hrefBetween(joinPosix(site.dir, indexFile), joinPosix(site.dir, counterFile)),
+        counterDir,
+        counterFile,
+        indexFile,
+        routesDir: `${ROUTES_DIR}/`,
+        name,
+        tag,
+        test: spans(`fudic test${projectFlag(site)}`),
+        spec: `fudic spec${projectFlag(site)}`,
+        // The description on a line of its own: short whatever the path, as `fudic fmt` leaves it.
+        // The item is a grid, so the line break shows nowhere.
+        files: files.map(([file, what]) => `        <li><code>${file}</code>\n          ${what}</li>`).join('\n'),
+      }),
+    ],
+    [joinPosix(site.dir, counterFile), renderTemplate('welcome/counter.fud', { tag })],
+    [joinPosix(site.dir, counterDir, `${tag}.test.ts`), componentTest(tag, false)],
   ];
 }
 
@@ -248,12 +340,15 @@ function frameOf(dir: string, layout: AppLayout, indexFile: string): Frame {
   return { own: layout.own, href: hrefBetween(indexFile, joinPosix(dir, LAYOUTS_DIR, `${layout.own}.fud`)) };
 }
 
-/** The README's line about the style guide: the app's own, or the workspace's. */
+/** `"@fudic/guide": "<version>"`, an entry of a `dependencies` block, already quoted for JSON. */
+export const GUIDE_DEPENDENCY = `${JSON.stringify(GUIDE_PACKAGE)}: ${JSON.stringify(FUDIC_VERSION)}`;
+
+/** The README's line about the style guide: `@fudic/guide`, or the workspace's copy of it. */
 function guideLine(site: ProjectSite): string {
   const adopt = 'a component adopts its pieces by name, `shadowrootadoptedstylesheets="button"`';
-  return site.up === null
-    ? `- \`${APP_GUIDE_DIR}/\`: the style guide — tokens with a dark mode, the font, the favicon and a sheet per element. Every page links it; ${adopt}.`
-    : `- The style guide is the workspace's \`libs/guide\`: every page links it; ${adopt}.`;
+  return site.guide
+    ? `- The style guide is \`${GUIDE_PACKAGE}\`, the one fudic.dev uses: every page receives it; ${adopt}. \`fudic guide list\` shows its pieces and \`fudic guide eject <piece>\` makes one your own.`
+    : `- The style guide is the workspace's own copy of \`${GUIDE_PACKAGE}\`: every page links it; ${adopt}.`;
 }
 
 /** The README's line about the frame of the pages. */
@@ -290,12 +385,12 @@ export function testingFiles(dir: string): readonly ScaffoldFile[] {
 }
 
 /**
- * How the README says to run a script of the app: on its own, with its package manager; in a
- * workspace, from the root with a filter, because the install belongs to the workspace.
+ * What the README adds to a `fudic` command to run it on this app (CLI-4): nothing on its own; in
+ * a workspace, `--project`, so the command works from the root too. The CLI's own commands, not
+ * the package manager's scripts: they are the same with every one, and npm has no `npm dev`.
  */
-function runCommand(site: ProjectSite, pm: string): string {
-  if (site.up === null) return `${pm} run`;
-  return `pnpm --filter ${site.dir.slice(site.dir.lastIndexOf('/') + 1)}`;
+function projectFlag(site: ProjectSite): string {
+  return site.up === null ? '' : ` --project ${site.dir.slice(site.dir.lastIndexOf('/') + 1)}`;
 }
 
 export interface ScaffoldChanges {

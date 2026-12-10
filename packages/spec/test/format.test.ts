@@ -31,24 +31,24 @@ describe('formatSpec — the example (criterion 19)', () => {
         '',
         "# A card never collapses, whatever its title. The workbench mounts it without the app's layout,",
         "# and so without the layout's tokens (padding, borders): 16px is one line of title.",
-        'criterion altura-minima',
+        'criterion min-height',
         '  given',
-        '    props minima',
+        '    props minimal',
         '    route /blog',
         '  then',
         '    min-height app-card 16',
         '',
-        'criterion titulo-largo-visible',
+        'criterion long-title-visible',
         '  given',
-        '    props titulo-largo',
+        '    props long-title',
         '  then',
         '    visible app-card',
         '    text app-card "A title long enough"',
         '',
         '# The link is not clicked: it navigates away from the card.',
-        'criterion destacada-al-cambiar-variante',
+        'criterion featured-on-variant-change',
         '  given',
-        '    props destacada',
+        '    props featured',
         '  when',
         '    set-attribute app-card variant "highlight"',
         '  then',
@@ -117,6 +117,16 @@ describe('formatSpec — one input per rule (criterion 20)', () => {
     const source = ['component x', '# about a', '', 'criterion a', '  then', '    visible x', '', '# about b', '# more', '', '', 'criterion b'];
     expect(format(...source)).toBe(
       text('component x', '', '# about a', 'criterion a', '  then', '    visible x', '', '# about b', '# more', 'criterion b'),
+    );
+  });
+
+  it('5. keeps apart a block of comments the author set apart, as a new spec is born (CLI-45)', () => {
+    const born = text('component x', '', '# criterion <slug>', '#   given', '#     <term> <args>');
+    expect(format('component x', '', '# criterion <slug>', '#   given', '#     <term> <args>')).toBe(born);
+    // Glued to the header, it stays glued; inside a criterion, a blank before it still goes.
+    expect(format('component x', '# note')).toBe(text('component x', '# note'));
+    expect(format('component x', 'criterion a', '  then', '', '  # note', '    visible x')).toBe(
+      text('component x', '', 'criterion a', '  then', '    # note', '    visible x'),
     );
   });
 

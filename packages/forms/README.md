@@ -85,7 +85,7 @@ A field's validators run in declaration order and stop at the first failure, so 
 *one* error, not a list. They may be async.
 
 The **summary** is different: the errors that belong to no single field. A form's `summary`
-rule and a group's rules (its second argument) **all** run, and a summary says every failure
+rule and a group's `summary` rules **all** run, and a summary says every failure
 at once — `$summary()` is the union of their errors, the first rule winning a repeated key.
 
 ```
@@ -331,6 +331,8 @@ else is announced on the `<form>`, and the handler receives the datum, not the e
 The editor types `person` from the `.fudapi`: declare a different type and `@saved` is
 underlined. `fudic:error` always carries an `Error`; a rejection that is not one arrives as its
 `cause`, and a cancelled call is not announced. A call keeps the event: `@saved($event.detail, 1)`.
+A `@fudic:error` takes the error; when nothing takes it, the page goes to the error page of its
+status. A listener added by hand takes it with `event.preventDefault()`.
 On an ancestor without `form:=`, the result is `unknown`.
 
 Both events cross the shadow root (`composed`), so the host of the component hears them too,

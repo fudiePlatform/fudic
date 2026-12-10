@@ -14,7 +14,7 @@
 
 <h1>@data.title</h1>
 <p class="lede">
-  Esta página tiene <code>@@server load</code>: el build no puede probar que su dato
+  Esta página tiene un <code>load</code> en su <code>.fudapi</code>: el build no puede probar que su dato
   sea estático, así que la renderiza el Service Worker, que pide el dato al
   endpoint generado y lo cachea con el TTL de la ruta. El layout es el mismo que el de
   las rutas estáticas — quien decide el modo es el dato, no el shell.
@@ -23,9 +23,9 @@
 <section class="grid">
   @foreach (const post of data.posts) key (post.slug) {
     <app-card
-      .title=@post.title
       .href=@('/blog/' + post.slug)
       .variant=@(post.featured ? 'highlight' : 'default')>
+      <h2 slot="heading">@post.title</h2>
       <app-badge slot="meta" .tone=@(post.featured ? 'success' : 'neutral')>@post.tag</app-badge>
       @post.summary
     </app-card>

@@ -7,7 +7,9 @@ bucle de escribir, comprobar y corregir.
 
 - **La primera llamada de cualquier tarea fudic es `fudic_status`.** Lee los ficheros, el historial
   de cada pieza y los diagnósticos del proyecto, y su `next` dice una cosa que hacer. Hazla y luego
-  llama otra vez a `fudic_status`.
+  llama otra vez a `fudic_status`. Su `next` habla de la primera pieza abierta; si el usuario
+  trabaja en otra, nómbrala: `fudic_status { piece: "app-card" }`. `fudic_record` responde él
+  mismo la fase nueva de la pieza y su siguiente paso.
 - **Todavía no hay proyecto** (`phase: "none"`): pregunta al usuario solo lo que falta para
   `fudic_new` (para qué es la app o la librería, sus páginas o componentes, su nombre y su prefijo
   de tag) y luego llama a `fudic_new`.
@@ -56,16 +58,9 @@ porque el usuario tenga prisa, o porque haya pedido muchos componentes a la vez.
 La aprobación guarda el hash del `.fudspec` y de su fixture. Cambia cualquiera de los dos y
 **caduca**: `next` te pide que enseñes al usuario qué ha cambiado desde la aprobación y vuelvas a preguntar.
 
-Qué va en el `.fudspec` y qué va en los tests unitarios:
-
-| `.fudspec` (navegador, aprobado por el usuario) | Tests unitarios (escritos por ti, sin aprobación) |
-|---|---|
-| Lo que una persona comprobaría mirando y tocando | Lo que el usuario no vería ni aprobaría |
-| Una frase del usuario es un criterio | Cada variante de prop; valores límite: vacío, largo, 0 |
-| Teclado, foco, accesibilidad, visibilidad, layout | El `detail` de cada evento |
-| | Las funciones de servidor y sus fallos; cada regla de un formulario |
-
-Lo que ya es un criterio no se repite como test unitario.
+Lo que una persona comprueba mirando y tocando va en el `.fudspec`, que aprueba el usuario; lo
+que no vería va en los tests unitarios, que escribes sin preguntar. Lo que ya es un criterio no se
+repite como test unitario. El reparto completo: `testing#which-goes-where`.
 
 ### 2. El contrato de servidor
 
@@ -186,8 +181,8 @@ Otros eventos de `fudic_record`, cada uno solo cuando el usuario lo diga en la c
 
 A cada escritura le sigue una comprobación, y nada avanza hasta que haya cero diagnósticos:
 
-1. **Escribe.** Mediante `fudic_write` en un chat, o con tus propias herramientas de edición.
-   `fudic_write` ya devuelve los diagnósticos de lo que ha tocado.
+1. **Escribe.** Con tus propias herramientas de edición. Un chat sin ellas llega al servidor por
+   HTTP, que añade `fudic_write`: ya devuelve los diagnósticos de lo que ha tocado.
 2. **`fudic_check`.** Lo que diría el build, sobre todo el proyecto: un cambio en un
    componente puede romper a quien lo usa. `paths` solo acota la lista.
 3. **`fudic_fix`.** Aplica cada reparación que tiene exactamente una opción, vuelve a comprobar y

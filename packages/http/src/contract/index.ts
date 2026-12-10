@@ -17,6 +17,7 @@ export {
   type FnSpec,
   type FormContext,
   type Handler,
+  type Served,
   type ServerContract,
   type Linkable,
   type Progress,

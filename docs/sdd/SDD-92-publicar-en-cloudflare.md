@@ -1,0 +1,608 @@
+# SDD-92 — Publicar en cualquier sitio: páginas estáticas que se bastan solas, `fudic deploy` y Cloudflare
+
+> **Estado:** `Listo` (2026-12-10) — [tareas](./SDD-92-Task.md).
+> **Paquetes:** `@fudic/vite` · `@fudic/transport` · `@fudic/server` · `@fudic/deploy` (nuevo) ·
+> `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
+> la web de fudic · documentación y un tutorial
+> **Depende de:** SDD-45 (el runtime publicado), SDD-60 (las funciones de servidor), SDD-73 (el
+> `103`), SDD-81 (el servidor y los ficheros), SDD-84 (las cabeceras de la app), SDD-91 (las páginas
+> estáticas con hashes) — todas en `Hecho`.
+> **Rango de diagnósticos:** `FUD1610`–`FUD1629` (usa `FUD1610`–`FUD1620`).
+> **Decisiones de gramática:** ninguna.
+> **Origen:** conversación con Pedro del 2026-12-10, y lo medido con `wrangler dev`, con la web de
+> fudic y en Chrome, Edge y Firefox (§1.3).
+>
+> **Qué cambia en una frase.** Una página `ssg` sale del build terminada, con su CSP exacta dentro
+> de su propio `<head>`: cualquier servidor de ficheros la sirve bien, sin código. El servidor solo
+> lleva lo que se pinta en cada petición. Sobre eso, `fudic deploy` publica con adaptadores, y
+> Cloudflare es el primero: sus ficheros desde su caché, y un Worker solo para lo que no es un fichero.
+
+## 1. Contexto y objetivo
+
+### 1.1. Lo que hay hoy
+
+- **Una página `ssg` no se basta sola.** El build la escribe con el marcador del nonce, y es
+  `@fudic/server` quien, al servirla, quita el marcador, calcula los hashes y pone la CSP en la
+  cabecera (SDD-91). Un servidor de ficheros cualquiera la serviría sin CSP, y con un marcador que
+  no significa nada.
+- **El servidor carga con todas las rutas.** `.fudic/edge/server.mjs` importa el módulo de cada
+  ruta, también de las que nunca se pintan en una petición porque ya están escritas. En la web de
+  fudic eso son 23 MB, por 2 rutas que de verdad se pintan en cada petición.
+- **Publicar es a mano.** Hoy una app se monta en Node con diez líneas
+  (`examples/basic/node-server.mjs`). La CLI reserva el sitio para los destinos (`fudic new --target`,
+  SDD-22 §4.6), pero el único es `static` y cualquier otro da `FUD0447`.
+
+### 1.2. Lo que decidió la conversación
+
+- **No pensar en Cloudflare, sino en cualquier sitio.** Lo que se pueda resolver en el build, se
+  resuelve en el build, para todos los destinos. Afecta al compilador.
+- **Toda página `ssg` sale con su CSP en su `<head>`.** La suya, exacta: un script de un tercero que
+  solo usa una ruta no entra en la CSP de las demás. Unir las CSP de varias páginas para que quepan
+  en la configuración de un host se descartó: "tercermundista" (Pedro).
+- **El servidor solo sirve lo que no es un fichero.** En la web de fudic, las dos páginas de
+  diagnósticos, `_error.fud` y las funciones. El resto lo sirve el host desde su caché, con su `304`.
+- **El código de servidor de las páginas `ssg` no se sube.** Es "una barbaridad" (Pedro): 23 MB en
+  la web.
+- **`fudic deploy`, con adaptadores.** Cloudflare es el primero y no el único: el comando y el
+  contrato no saben de Cloudflare.
+- **Un grupo por app o uno para varias: lo decide cada desarrollador.**
+- **Prioridad: publicar la web de fudic en Cloudflare.** Es el primer despliegue real.
+- **Se cierra entero.** Nada queda fuera de alcance.
+
+### 1.3. Lo medido
+
+Con `wrangler` 4.172.1 (lleva `workerd`, el motor de Cloudflare), con `examples/basic` y con las
+tres apps de `web/` (`site`, `mcp`, `tutorials`):
+
+| Pregunta | Medido |
+|---|---|
+| ¿Qué es estático en la web? | 247 páginas `ssg` (137 + 30 + 80). Se pintan en cada petición 2 rutas (diagnósticos) y `_error.fud`. Sin Service Worker |
+| El código de servidor | `site`: **23 MB** con todas las rutas; con solo las que se pintan en cada petición, **99 KiB** comprimido. `examples/basic` entero: 194 KiB |
+| ¿Sirve Cloudflare primero los ficheros y el Worker lo demás? | Sí, sin configurar nada: la página estática sale de los ficheros con `ETag` y `304`; diagnósticos y `404` llegan al Worker |
+| ¿Cabe la CSP de cada página en `_headers`? | No: **100 reglas** como máximo y **2000 caracteres por línea**. En la web harían falta 221 reglas exactas |
+| ¿Y la CSP en un `<meta>` de la propia página? | **Sí.** Chrome, Edge y Firefox: la página hidrata (componentes definidos, política de Trusted Types creada) sin una sola violación, y un script en línea añadido y no listado queda bloqueado |
+| ¿Y Observatory? | Leído en su código (1.7.2): une la CSP de la cabecera y la del `<meta>`, no penaliza el `<meta>`, y toma `frame-ancestors` solo de la cabecera |
+| Lo que no vale en `<meta>` | `frame-ancestors`, `report-uri` y `sandbox` (estándar CSP). En `page.headers` son de toda la app: caben en una regla |
+| El `Link` de cada página (el `103`) | 3 variantes en `site`, 1 en `mcp`, 2 en `tutorials`; solo cambia el coordinador `fudic-main-…`. Un `Link` por defecto por app y una excepción por página distinta: unas 15 reglas |
+| ¿`_headers` respeta "la más específica gana"? | No: **acumula** (`no-cache, public, max-age=31536000, immutable`). Con `! Nombre` en la regla más específica queda solo la suya, en cualquier orden |
+| `AsyncLocalStorage` (`nodejs_compat`) | Aísla las peticiones: `/sesion/ana` lentas cruzadas con `/sesion/luis` rápidas, cada una con lo suyo |
+| `process.env` en el Worker | Trae las `vars` y los secretos de Wrangler, como en Node |
+| Una subida de 200 MB | En memoria revienta (`Blob size … exceeds limit 134217728`); por R2 en partes de 10 MB llega con su hash, como un `File` que lee al usarse |
+| `getPlatformProxy` de Wrangler | Da los bindings simulados dentro de Node: lo que necesitan `fudic dev` y los tests |
+| La web en el Worker | Los diagnósticos fallaban: `src/server/lib/diagnostics.ts` lee los `.md` del disco al servir, y un Worker no tiene disco |
+| `request.signal` al irse el cliente | No se ve en local; se mide al desplegar (criterio 37) |
+
+Límites de Cloudflare de su documentación (2026-12): cuerpo de una petición, 100 MB en Free y Pro,
+200 MB en Business; Worker comprimido, 3 MB gratis y 10 MB de pago; ficheros estáticos, 20 000 o
+100 000 por versión, 25 MiB cada uno.
+
+**La opción `prerender` del plugin** (`fudic({ prerender: false })`, por defecto `true`): no escribe
+ninguna página en el build, y lo que sería `ssg` se pinta cuando se pide, como una ruta `sw`. Está en
+el README de `@fudic/vite` y en `/docs/vite`, ningún proyecto del repo la usa, y ni la CLI ni
+`fudic.json` la exponen. Con ella no hay páginas estáticas: todo pasa por el servidor. Se mantiene;
+§4.10 dice qué supone al publicar.
+
+Midiendo salieron y se arreglaron en la sesión cuatro fallos (§4.14): `setSourceMapsEnabled` que
+lanza en Cloudflare; `fudic:runtime?inline` que no hidrataba en una página estática (también en
+Node); y dos e2e de `examples/basic` que daban por buenas cosas que ya no lo eran.
+
+### 1.4. El objetivo
+
+Que una app de fudic se pueda publicar en cualquier host sin perder nada: ni la caché del edge, ni la
+CSP exacta de cada página, ni el `304`, ni el `103`, ni las subidas grandes. Y que publicar sea un
+comando.
+
+## 2. Dependencias
+
+- **SDD-91** — `staticPage(html)` en `@fudic/transport`: quita el marcador, calcula los hashes y
+  pone los cargadores; `hashPolicy` y `staticPageHeadersFor`. Hoy se llaman al servir.
+- **SDD-84** — `page.headers`, `assets.headers`, `sw.headers`; "la más específica gana, cabecera a
+  cabecera"; un valor vacío no sale; el `103` lleva la CSP y la `Referrer-Policy`.
+- **SDD-81 §3.10** — `createServer(app, options)`, `fetch`, `notFound`, `staticHeaders`,
+  `ServerApp.prerendered`; `ServerOptions.spool`, `secret`, `onWarning`.
+- **`.fudic/edge/server.mjs`** — `createApp` y `config`, escrito por el build (`server-module.ts`).
+- **SDD-45 §4.2** — el runtime bajo `/_fudic/<versión>-<hash>/`, del origen.
+- **SDD-81 §3.5** — `Spool`: `put(bytes, meta) → File` y `release()`.
+- **SDD-22 §4.6** — `fudic new --target`, `AVAILABLE_TARGETS`, `FUD0447`.
+- **BUG-50** — `fudic dev` y `fudic preview` de un workspace: un proxy delante.
+
+## 3. Interfaz pública
+
+### 3.1. La página `ssg`, terminada en el build
+
+El prerender de `@fudic/vite` escribe cada página `ssg` ya en su forma final:
+
+```html
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-…' 'strict-dynamic'; style-src 'self' 'sha256-…'; …; require-trusted-types-for 'script'; trusted-types fudic">
+…
+```
+
+- **El `<meta>` es la CSP de `page.headers` de esa página**, con `'nonce-{nonce}'` rellenado por sus
+  hashes (SDD-91 §3.1), menos `frame-ancestors`, `report-uri` y `sandbox`.
+- **Va justo detrás de `<meta charset>`**, y antes de cualquier `<script>`, `<style>` o `<link>`: una
+  CSP en `<meta>` solo vale para lo que viene después, y `<meta charset>` tiene que seguir en los
+  primeros 1024 bytes.
+- **Sin nonce y sin marcador**, con los cargadores de SDD-91 en lugar de los módulos.
+- **`frame-ancestors`, `report-uri` y `sandbox`** van en la cabecera `Content-Security-Policy`, que
+  sirve quien sirva la página (§3.5, §4.4). Son de toda la app.
+- **Una página que no se puede probar con hashes** (un `<script src>` clásico, o un cargador con una
+  CSP sin `'strict-dynamic'`) se queda como hoy, con su marcador: no es estática y la sirve el
+  servidor con nonce (§4.3).
+
+### 3.2. Lo que el build escribe para servirla
+
+Junto a `server.mjs`, `.fudic/edge/deploy.json` describe la app compilada para cualquier servidor o
+adaptador:
+
+```ts
+interface BuiltApp {
+  readonly id: string;
+  readonly root: string;                 // the app's folder
+  readonly base: string;                 // Vite's base, with its trailing slash
+  readonly dist: string;                 // outDir
+  readonly server: string;               // .fudic/edge/server.mjs
+  readonly runtimePrefix: string;        // `/_fudic/0.0.1-` of this build
+  /** Every prerendered page, by path without `base`. */
+  readonly pages: readonly {
+    readonly path: string;
+    readonly static: boolean;            // false: it kept its nonce marker (§3.1)
+    readonly link: readonly string[];    // its `Link` values (the 103)
+  }[];
+  /** What every page response carries besides its own: page.headers without the CSP's meta part. */
+  readonly pageHeaders: Readonly<Record<string, string>>;
+  readonly assetsHeaders: ManifestHeaders['assets'];
+  readonly swHeaders?: Readonly<Record<string, string>>;
+  readonly uploads: boolean;             // some .fudapi declares a `file` field
+  readonly maxUpload: number;            // the largest body a call of it may send
+  readonly deploy?: DeployConfig;        // its `deploy` of fudic.json
+}
+```
+
+### 3.3. `server.mjs`, solo con lo que se pinta en cada petición
+
+`server.mjs` importa el módulo de una ruta solo si esa ruta se puede pintar en una petición: `ssr`,
+`sw`, una `ssg` con parámetros cuyo valor no escrito se pinta (`paramFallback: 'lazy'`), y una `ssg`
+cuyos datos pide el Service Worker (`/_fudic/data`, si la app tiene `sw.json` y la ruta `load`).
+Además, `_error.fud` y la raíz de funciones. Una ruta `ssg` sin nada de eso va en la tabla con
+`renders: false`: el servidor la conoce, pero no la puede pintar.
+
+### 3.4. `@fudic/server`
+
+- **Una página prerenderizada estática se sirve tal cual**: su HTML del build, con `pageHeaders`, sus
+  `Link`, un `ETag` (el hash del HTML, guardado por ruta) y `304` a un `If-None-Match` que coincide.
+  Ya no se transforma al servir: el `<meta>` lleva la CSP.
+- **Una prerenderizada no estática** se sirve como hoy, con nonce nuevo y la CSP en cabecera.
+- El `103` de una página estática lleva sus `Link` y la `Content-Security-Policy` de `pageHeaders`
+  (la parte que no va en el `<meta>`).
+- `staticPage` sigue en `@fudic/transport`; lo llama el prerender.
+
+### 3.5. `fudic.json`: la clave `deploy`
+
+```jsonc
+{
+  "deploy": {
+    "target": "cloudflare",          // the adapter: `@fudic/cloudflare`
+    "group": "tienda",               // apps of one group go out together; default: the app's `id`
+    "cloudflare": {                  // what only this target reads
+      "limits": {                    // the plan's, checked at build; default: the free plans'
+        "body": "100mb",             // largest request body (Free/Pro 100mb, Business 200mb…)
+        "workerSize": "3mb",         // largest Worker, compressed (paid: 10mb)
+        "files": 20000               // most static files per version (paid: 100000)
+      }
+    }
+  }
+}
+```
+
+Sin `deploy`, `fudic deploy` no publica la app (`FUD1610`). Dos apps con el mismo `group` salen
+juntas; en Cloudflare, un grupo es un Worker. `target` y `group` los valida `@fudic/config`;
+`deploy.<target>`, el esquema de su adaptador (`Adapter.schema`), con el mismo `FUD0725`.
+
+### 3.6. La CLI
+
+```text
+fudic new <name> --target <destino>      # the app ready for that target
+fudic add <destino> [--group <name>]     # an app you already have; in a workspace, with --project
+fudic build                              # also prepares each group with `deploy` and checks it
+fudic preview                            # a group with `deploy` runs as its target would run it
+fudic deploy [--project <name>] [--dry-run]
+```
+
+- `fudic add <destino>` escribe `deploy` en `fudic.json` y lo que diga el `scaffold` del adaptador.
+  `--group` pone el grupo; sin él, el `id` de la app.
+- `fudic new --target <destino>` es `new` + `add <destino>`. `AVAILABLE_TARGETS` sale de los
+  adaptadores, más `static`.
+- `fudic deploy` compila, prepara y publica cada grupo con `deploy`; con `--project`, el grupo de esa
+  app entero. `--dry-run` hace todo menos publicar y dice qué publicaría.
+
+### 3.7. El contrato de un adaptador (`@fudic/deploy`)
+
+```ts
+/** A group: the apps that go out together (one Worker, on Cloudflare). */
+interface DeployUnit {
+  readonly name: string;
+  readonly apps: readonly BuiltApp[];
+}
+
+/** What a file of a unit is: the adapter decides from it who serves it. */
+type FileKind = 'immutable' | 'page' | 'dynamic-page' | 'own' | 'other';
+// hashed name · static ssg page · ssg page with its nonce marker · worker or manifest · the rest
+
+interface Adapter {
+  readonly target: string;
+  /** The JSON Schema of `deploy.<target>` in fudic.json. */
+  readonly schema: JsonSchema;
+  /** Modules the server build leaves as imports for the platform (`cloudflare:*`). */
+  external(id: string): boolean;
+  /** What dev and tests resolve those modules to, in Node. */
+  devAliases(root: string): Promise<Readonly<Record<string, string>>>;
+  /** Writes what the platform takes, and checks it. Errors are diagnostics, never a throw. */
+  prepare(unit: DeployUnit, io: DeployIo): Promise<Prepared>;
+  /** Serves the prepared unit as the platform would, on `port`. */
+  preview(prepared: Prepared, port: number, io: DeployIo): RunningPreview;
+  /** Publishes it; resolves with its public URLs. */
+  deploy(prepared: Prepared, io: DeployIo, options: { readonly dryRun: boolean }): Promise<DeployResult>;
+  /** The files `fudic add <target>` writes and the packages it installs. */
+  scaffold(project: ScaffoldInput): ScaffoldPlan;
+}
+
+function adapterFor(target: string, projectRoot: string): Promise<Adapter>; // FUD0447, FUD1615
+function deployUnits(apps: readonly BuiltApp[]): readonly DeployUnit[];  // by `group`; FUD1614
+function assetLayout(unit: DeployUnit): readonly LaidFile[];              // §4.2, each with its FileKind
+function headerPlan(unit: DeployUnit): HeaderPlan;                        // §4.4, no host's format
+```
+
+`@fudic/deploy` no sabe de ninguna plataforma. Dice qué es cada fichero y qué cabeceras le tocan; qué
+sirve el host y qué su función, y en qué formato van las cabeceras, lo decide cada adaptador. El
+adaptador se carga del `node_modules` del proyecto (`@fudic/<target>`).
+
+### 3.8. `@fudic/cloudflare`
+
+```ts
+// '@fudic/cloudflare': the adapter, in Node.
+export const adapter: Adapter;
+
+// '@fudic/cloudflare/worker': what runs in the Worker.
+export function createWorker(apps: readonly AppModule[]): ExportedHandler;
+export function r2Spool(bucket: R2Bucket): Spool;
+
+// '@fudic/cloudflare/dev': `cloudflare:workers` in Node (dev and tests).
+export const env: Record<string, unknown>;
+```
+
+Lo que es de la cuenta y no de fudic (dominio y rutas, `vars`, bindings propios, `compatibility_date`,
+`observability`) vive en un fichero de Wrangler del desarrollador: `wrangler.jsonc` junto a
+`fudic.json` en una app suelta, `wrangler.<group>.jsonc` en la raíz de un workspace. fudic es dueño
+de `name` (el `group`), `main`, `assets`, el binding `FUDIC_UPLOADS` y `upload_source_maps`; si el
+fichero los escribe con otro valor, `FUD1611`. En `compatibility_flags`, fudic añade
+`nodejs_compat` y `enable_request_signal` a los que haya.
+
+`prepare` escribe:
+
+```text
+.fudic/cloudflare/<group>/          # in the app; in a workspace, at the root
+├── worker.mjs                      # createWorker([...the apps' server.mjs])
+├── wrangler.json                   # the developer's file + what fudic owns
+└── assets/                         # what Cloudflare serves
+    ├── _headers                    # the header plan, in Cloudflare's format (§4.4)
+    ├── _fudic/0.0.1-…/…            # the runtime of every app, fused
+    └── <base>/…                    # each app's dist under its base
+```
+
+### 3.9. Diagnósticos
+
+| Código | Cuándo | Dónde |
+|---|---|---|
+| `FUD1610` | `fudic deploy` sin ninguna app con `deploy`, o con `target: "static"` (`dist/` ya se publica en cualquier servidor de ficheros) | CLI |
+| `FUD1611` | El fichero de Wrangler escribe una clave de fudic con otro valor | build |
+| `FUD1612` | El plan de cabeceras no cabe en `_headers`: más de 100 reglas o una línea de más de 2000 caracteres; dice cuántas y cuál | build |
+| `FUD1613` | Un límite de subida (`serve.uploads` o un `max-size`) por encima de `deploy.cloudflare.limits.body`; dice el campo y los dos valores | build |
+| `FUD1614` | Dos apps del mismo grupo con el mismo `base` | build |
+| `FUD1615` | Falta el adaptador o su herramienta (`wrangler`) en el proyecto; dice el comando que los instala | CLI, build |
+| `FUD1616` | El código de servidor importa algo que el Worker no tiene: el error de empaquetado de Wrangler, con fichero y línea de `src/server` | build |
+| `FUD1617` | El Worker comprimido pasa de `deploy.cloudflare.limits.workerSize`; dice el tamaño | build |
+| `FUD1618` | Los ficheros pasan de `deploy.cloudflare.limits.files`, o uno de 25 MiB; dice cuál | build |
+| `FUD1619` | `wrangler` falló al publicar: su mensaje, sin su pila | CLI |
+| `FUD1620` | `page.headers` y `assets.headers` escriben la misma cabecera con valores distintos, y el host sirve las páginas como ficheros: no las puede distinguir; dice la cabecera y los dos valores | build |
+
+Cada código es un fichero en `@fudic/diagnostics/src/codes/` con su `.md`.
+
+## 4. Comportamiento
+
+### 4.1. Quién sirve qué
+
+| Petición | La sirve |
+|---|---|
+| Un fichero del build: los que llevan hash, las páginas `ssg` estáticas, `/logo.svg`, `fudic-sw.js`, `fudic-routes.json` | El host, desde su caché, con sus cabeceras (§4.4), su `ETag` y su `304` |
+| Una ruta que se pinta en cada petición, `/_fudic/fn`, `/_fudic/rule`, `/_fudic/csrf`, `/_fudic/data`, `_error.fud`, el `404` | El servidor |
+| Una página `ssg` no estática (§3.1) | El servidor, con nonce, a partir de su HTML |
+
+En Node, `nodeApp` ya hace ese reparto (primero el servidor, luego los ficheros, luego el `404`); en
+Cloudflare lo hace Cloudflare solo: sirve lo que existe como fichero y llama al Worker para lo demás.
+Las páginas no estáticas son la única excepción, y van en `run_worker_first` por su ruta exacta.
+
+### 4.2. Los ficheros, colocados
+
+- Cada `dist` bajo su `base`; el runtime (`_fudic/…`) fundido en la raíz, porque es del origen.
+- En un workspace, cada grupo lleva la unión del runtime de todas las apps con `deploy`: dos grupos
+  en un mismo dominio reciben cada uno las peticiones de `/_fudic/` que les tocan.
+- Dos apps de un grupo con el mismo `base`: `FUD1614`.
+
+### 4.3. Las páginas `ssg`, en el build
+
+1. El prerender pinta la página como hoy, con el marcador.
+2. `staticPage` la deja sin nonce, con sus cargadores y sus hashes. Si no puede, se queda como está
+   y su `pages[].static` es `false`.
+3. La CSP de `page.headers` con sus hashes se parte en dos: lo que vale en `<meta>` va al `<meta>`
+   detrás de `<meta charset>`; `frame-ancestors`, `report-uri` y `sandbox` van a `pageHeaders`.
+4. El HTML resultante es lo que se escribe en `dist`.
+
+Un script de un tercero que solo usa una página tiene su cargador, y su hash, solo en la CSP de esa
+página. Un `<script src>` clásico de un tercero deja la página sin estática, como hoy.
+
+### 4.4. Las cabeceras de lo que sirve el host
+
+`headerPlan` resuelve, sin formato de ningún host, qué cabeceras lleva cada fichero:
+
+- **`assets.headers`**, "la más específica gana, cabecera a cabecera", con el `base` delante.
+- **`pageHeaders` de cada app**, para todas sus páginas: una regla por app. Si una cabecera de
+  `pageHeaders` la escribe también `assets.headers` con otro valor, el host no puede distinguir una
+  página de un fichero: `FUD1620`. Con el mismo valor (en la web, `X-Content-Type-Options` y
+  `Cross-Origin-Resource-Policy`), no pasa nada.
+- **El `Link` de cada página**: el más repetido como regla de la app, y una excepción por cada
+  página que lleva otro.
+- **`sw.headers`** para el Service Worker, y `no-cache` para él y el manifiesto (SDD-20 §4.11).
+
+Cloudflare lo escribe en `_headers`: `/**` es `/*`; donde una regla más específica gana, `! Nombre`
+antes del suyo (`_headers` acumula, §1.3); un valor vacío es solo `! Nombre`; más de 100 reglas o una
+línea de más de 2000 caracteres, `FUD1612`. En la web de fudic salen unas 30 reglas.
+
+### 4.5. El Worker
+
+```js
+import { createWorker } from '@fudic/cloudflare/worker';
+import * as site from '../../web/apps/site/.fudic/edge/server.mjs';
+import * as mcp from '../../web/apps/mcp/.fudic/edge/server.mjs';
+import * as tutorials from '../../web/apps/tutorials/.fudic/edge/server.mjs';
+export default createWorker([{ ...site, base: '/' }, { ...mcp, base: '/mcp/' }, { ...tutorials, base: '/tutorials/' }]);
+```
+
+`createWorker`, por cada petición que le llega:
+
+1. Elige la app por el `base` más largo que empieza la ruta.
+2. Le pide la respuesta a su servidor; si no es suya, `notFound`.
+3. Crea el servidor una vez por isolate, con su `config` y:
+   - `prerendered(path)`: el HTML de una página no estática, con `env.ASSETS.fetch`;
+   - `secret`: `process.env.FUDIC_SECRET`;
+   - `spool`: `r2Spool(env.FUDIC_UPLOADS)` si la app recibe ficheros, la de memoria si no;
+   - `onWarning`: todo menos `FUD1604`, porque en un Worker `request.url` ya es la URL pública.
+
+El `103` lo genera Cloudflare (Early Hints) a partir de los `Link` de las respuestas, del Worker y
+de los ficheros. La compresión también es suya.
+
+**Los módulos se cargan al arrancar, no en la primera petición.** El plan gratuito da 10 ms de CPU
+por petición. Medido en Node (i7-1165G7, media de 200): una página de diagnósticos, 7,4 ms; la
+lista, 6,8 ms; el `404`, 7,6 ms. Pero la primera petición de un servidor recién creado gastó 140 ms,
+porque evalúa ahí los módulos de sus rutas. `worker.mjs` crea los servidores y carga los módulos de
+todas sus rutas en el ámbito global, que Cloudflare cuenta como arranque (con su propio límite) y no
+como CPU de una petición.
+
+### 4.6. Las subidas, en R2
+
+Una app que recibe ficheros, en Cloudflare, los espera en R2:
+
+- `r2Spool` escribe cada fichero por partes de 10 MB (subida multiparte): nunca hay más de una parte
+  en memoria.
+- El handler recibe un `File` cuyos bytes siguen en R2: `size`, `name` y `type` sin leer nada;
+  `stream()`, `arrayBuffer()`, `text()` y `slice()` leen al usarse.
+- `release()` borra lo que puso la petición, también si se canceló a medias.
+- El bucket es `<group>-uploads`, binding `FUDIC_UPLOADS`; `fudic deploy` lo crea si falta, y en
+  `fudic preview` Wrangler lo simula.
+- Un límite de subida por encima de `deploy.cloudflare.limits.body`: `FUD1613`.
+
+### 4.7. Lo que la app lee del entorno
+
+- `process.env` trae `vars` y secretos, en Cloudflare igual que en Node: es la forma recomendada.
+- Los bindings propios de Cloudflare se leen con `import { env } from 'cloudflare:workers'`; el build
+  del servidor deja `cloudflare:*` como import (`Adapter.external`).
+- En `fudic dev` y en los tests, `cloudflare:workers` es `@fudic/cloudflare/dev`, con el `env` de
+  `getPlatformProxy` y el mismo fichero de Wrangler.
+- **Lo que el servidor lee del disco al servir no existe en un Worker.** Lo que haga falta, se
+  importa y entra en el build. La web de fudic lo hacía con los `.md` de los diagnósticos: pasan a
+  importarse (§4.13).
+
+### 4.8. El secreto
+
+`fudic deploy` mira con `wrangler secret list` si el Worker tiene `FUDIC_SECRET`; si no, sube uno de
+32 bytes aleatorios con el despliegue (`--secrets-file`, un fichero temporal que se borra). Uno que
+ya existe no se toca: cambiarlo invalidaría las sesiones abiertas.
+
+### 4.9. El build, `fudic preview` y `fudic deploy`
+
+- **El build** de cada app escribe sus páginas terminadas (§4.3), `server.mjs` (§3.3) y
+  `deploy.json`. Es así con o sin `deploy`, para cualquier host.
+- **`fudic build`**, con `deploy`, además prepara cada grupo y, en Cloudflare, lo empaqueta con
+  `wrangler deploy --dry-run --outdir`: de ahí `FUD1616` y `FUD1617`. Un error hace fallar el build.
+  La preparación es de la CLI porque un grupo puede juntar varias apps.
+- **`fudic preview`**, con `deploy`, sirve cada grupo con el `preview` de su adaptador (en Cloudflare,
+  `wrangler dev`), detrás del proxy de BUG-50. Sin `deploy`, como hoy.
+- **`fudic deploy`**: `fudic build`; por cada grupo, bucket y secreto si hacen falta y
+  `wrangler deploy --config .fudic/cloudflare/<group>/wrangler.json`; la URL de cada Worker; si
+  Wrangler falla, `FUD1619`. La sesión es de Wrangler (`wrangler login` o `CLOUDFLARE_API_TOKEN`).
+- `fudic add cloudflare` deja en el `tsconfig.json` los tipos de `wrangler types`, que el build y
+  `fudic dev` regeneran cuando cambia el fichero de Wrangler.
+
+### 4.10. Con `prerender: false`
+
+No hay páginas `ssg`: lo que lo sería se pinta en cada petición, con nonce y la CSP en cabecera, y
+`server.mjs` lleva todas esas rutas. Se puede publicar igual; en Cloudflare, el Worker carga con
+ellas y `FUD1617` avisa si pasa del límite. La opción no cambia.
+
+### 4.11. Node
+
+`nodeApp` no cambia de forma: el servidor, luego los ficheros, luego el `404`. Lo que cambia es lo
+que sirve: las páginas `ssg` ya terminadas (§3.4). El ejemplo `node-server.mjs` sigue valiendo tal
+cual.
+
+### 4.12. La web de fudic, primer despliegue
+
+Un grupo, `fudic`, con `site` en `/`, `mcp` en `/mcp/` y `tutorials` en `/tutorials/`. Su Worker
+lleva los diagnósticos de `site`, las tres `_error.fud` y nada más.
+
+### 4.13. Los diagnósticos de la web, sin disco
+
+`web/apps/site/src/server/lib/diagnostics.ts` resuelve la carpeta de `@fudic/diagnostics` con
+`createRequire` y lee cada `FUDnnnn.md` al servir. Pasa a importarlos en el build: el catálogo de
+`.md` entra en el módulo del servidor, y `explain` lo lee de memoria. `@fudic/diagnostics/explain`
+acepta, además de una carpeta, el catálogo ya cargado.
+
+### 4.14. Lo que ya se arregló al medir
+
+- **`setSourceMapsEnabled`** (`@fudic/vite`, `api-root.ts`), dentro de un `try`.
+- **El módulo en línea de una página estática** (`@fudic/transport`, `static-page.ts`): un cargador
+  que lo crea con su texto, por `createScript`; su hash y el del cargador en la CSP; `async = false`
+  antes de los atributos. Probado en Chrome, Edge y Firefox.
+- **Los e2e de `examples/basic`**: cabeceras (el nonce en una página SSR; la estática, con hashes,
+  `ETag` y `304`) y `forms` (la cuenta de envíos se espera, por BUG-62).
+
+## 5. Criterios de aceptación
+
+**La página `ssg`, terminada en el build** (para cualquier host)
+
+1. Toda página `ssg` estática de `examples/basic` y de la web sale de `dist` sin nonce, sin
+   marcador, con un `<meta http-equiv="Content-Security-Policy">` justo detrás de `<meta charset>` y
+   antes de cualquier `<script>`, `<style>` o `<link>`.
+2. Ese `<meta>` es la CSP de `page.headers` con los hashes exactos de la página, y sin
+   `frame-ancestors`, `report-uri` ni `sandbox`.
+3. Dos páginas con scripts distintos tienen CSP distintas: el cargador de un script de un tercero
+   que solo usa una página solo aparece en la CSP de esa página.
+4. Una página con un `<script src>` clásico conserva su marcador y `pages[].static` es `false`.
+5. Chrome, Edge y Firefox cargan páginas `ssg` de la web servidas como ficheros, sin ninguna
+   violación de la CSP, con el runtime arrancado y la política `fudic` creada; un script en línea
+   añadido y no listado queda bloqueado (contraprueba).
+6. `deploy.json` lleva cada página con su `Link` y si es estática, `pageHeaders` y lo demás de §3.2.
+
+**El servidor**
+
+7. `server.mjs` solo importa los módulos de §3.3: en la web, los diagnósticos, `_error.fud` y la raíz
+   de funciones; una ruta `ssg` sin pintado en petición va con `renders: false`.
+8. En Node (`fudic preview` sin `deploy`), una página `ssg` estática sale tal cual del build, con
+   `pageHeaders`, sus `Link`, `ETag` y `304`; su `103` lleva sus `Link` y la CSP de `pageHeaders`.
+9. Una página `ssg` no estática sale con nonce nuevo, como hoy.
+10. Con `prerender: false`, la app se construye y se sirve en Node y en `wrangler dev` sin páginas
+    estáticas.
+
+**El contrato, la configuración y lo preparado**
+
+11. `deploy` se valida: `target` y `group` con `@fudic/config`, `deploy.cloudflare` con el esquema de
+    su adaptador (`FUD0725`); `group` por defecto es el `id`.
+12. `fudic deploy` sin ninguna app con `deploy`, o con `static`: `FUD1610`, exit 1.
+13. Un `target` sin adaptador instalado: `FUD1615` con el comando; uno que no existe: `FUD0447`.
+14. Un fichero de Wrangler con `main`, `assets`, `name` distinto o `FUDIC_UPLOADS`: `FUD1611`.
+15. `assetLayout` de dos apps (`/` y `/admin/`) en un grupo: cada `dist` bajo su base, el runtime
+    fundido; en un workspace con dos grupos, cada uno con el runtime de las dos.
+16. Dos apps de un grupo con el mismo `base`: `FUD1614`.
+17. `headerPlan`: cada fichero de `examples/basic` y de la web recibe en `wrangler dev` las mismas
+    cabeceras que en Node.
+18. 101 reglas, o una línea de 2001 caracteres: `FUD1612`. La web entera cabe.
+19. `page.headers` y `assets.headers` con la misma cabecera y valores distintos: `FUD1620`.
+
+**El build con Cloudflare**
+
+20. `max-size 300mb` con `cloudflare.limits.body` de `100mb`: `FUD1613`; con `200mb` y `150mb`,
+    nada.
+21. Un `src/server` que importa un módulo que el Worker no tiene: `FUD1616` con fichero y línea.
+22. Un Worker por encima de `cloudflare.limits.workerSize`: `FUD1617`.
+23. Más ficheros que `cloudflare.limits.files`, o uno de más de 25 MiB: `FUD1618`.
+24. Cambiar el fichero de Wrangler regenera `worker-configuration.d.ts`.
+
+**En `wrangler dev`**
+
+25. La web de fudic en `fudic preview`: cada página `ssg` la sirve Cloudflare (no aparece en el
+    registro del Worker), con su CSP en `<meta>`, sus cabeceras, `ETag` y `304`; los diagnósticos y
+    el `404` los pinta el Worker; el Worker pesa unos 100 KiB.
+26. La suite `preview` de `examples/basic`, en un proyecto `cloudflare` de su Playwright contra
+    `fudic preview`, pasa entera; el test de cancelación de subidas mira el bucket de R2 local.
+27. Tres `/sesion/ana` y tres `/sesion/luis` cruzadas: cada respuesta con su usuario.
+28. Una subida de 200 MB llega como `File` con su tamaño y su hash, sin error de memoria; al
+    terminar y al cancelar, el bucket queda vacío. Tests de `r2Spool` en `workerd`.
+29. `cloudflare:workers`: su `env` es el de Wrangler en `fudic preview` y el de `getPlatformProxy`
+    en `fudic dev` y en los tests; `process.env.X` de una `var`, en los dos.
+30. `FUD1604` no se avisa en el Worker; cualquier otro aviso sí.
+31. Un workspace con un grupo para `tienda` y `admin`, y otro con un grupo para cada una: las dos
+    formas pasan la suite de `examples/workspace`.
+
+**La CLI y el MCP**
+
+32. `fudic new demo --target cloudflare`: `fudic build` y `fudic preview` sin tocar nada.
+33. `fudic add cloudflare` en una app existente, y con `--project` en un workspace.
+34. `fudic deploy --dry-run`: todo menos publicar, y dice qué publicaría.
+35. El MCP: `fudic_status` con el destino y el grupo de cada app; `fudic_add` y `fudic_new` con los
+    destinos; la guía con el capítulo de publicar.
+
+**El despliegue real** (con la cuenta de Pedro)
+
+36. `fudic deploy` de la web de fudic: sus tres apps en una URL pública; cada página `ssg` desde la
+    caché de Cloudflare (`CF-Cache-Status`) con su CSP en `<meta>` y `304`; los diagnósticos desde el
+    Worker. `examples/basic` también, con su suite (la subida de 200 MB da el `413` de Cloudflare en
+    Free y Pro).
+37. Un cliente que se va a mitad de `/espera`: el Worker ve `request.signal` abortado y el render
+    se para.
+38. El secreto se crea en el primer despliegue y el segundo no lo cambia.
+39. En un dominio propio con Early Hints, la segunda navegación a una página `ssg` y a una de
+    diagnósticos recibe su `103` con sus `Link`.
+40. Observatory da a la web desplegada A+, como en local.
+41. HSTS sale por HTTPS; las cabeceras de proxy de Cloudflare no producen `FUD1604`.
+42. La web en el plan gratuito de Workers: el panel de Cloudflare da a las peticiones del Worker
+    (diagnósticos y `404`) una CPU por debajo de 10 ms, también la primera de un isolate nuevo, y
+    ningún error 1102 (límite de CPU) en una ronda por todos los códigos.
+
+**La documentación**
+
+43. La documentación (la página `ssg` con su CSP en `<meta>`, publicar con `fudic deploy`, Cloudflare)
+    y el tutorial `cloudflare`, con cada comando y cada salida de una ejecución real.
+
+## 6. Cobertura
+
+`@fudic/deploy` y `@fudic/cloudflare` nacen con los umbrales al 100 % en las cuatro métricas y
+`coverage.include: ['src/**/*.ts']`; la parte de `@fudic/cloudflare/worker` se prueba en `workerd` y
+cuenta. Los paquetes que se tocan no bajan, y su código nuevo va al 100 %.
+
+## 7. Fuera de alcance
+
+Nada.
+
+## 8. Decisiones
+
+### 8.1. Tomadas al redactar
+
+- **La CSP de una página `ssg` en su `<meta>`, para todos los hosts** (Pedro). Es la única forma de
+  que cada página lleve exactamente la suya en un host que sirve ficheros: la configuración de
+  cabeceras de los hosts no escala a una regla por página (Cloudflare, 100 reglas). Lo que el
+  `<meta>` no admite es de toda la app y va en cabecera. Medido en tres navegadores y leído en
+  Observatory (§1.3).
+- **Unir CSP de varias páginas, no.** Pedro lo descartó: una página no tiene por qué permitir lo que
+  solo usa otra.
+- **Los hashes, en el build y no al servir.** Revierte la primera decisión de SDD-91 §8.1. Allí se
+  calculaban al servir para no tocar el manifiesto; aquí la página tiene que bastarse sola.
+- **`server.mjs` solo con lo que se pinta en cada petición, para todos.** No es cosa de Cloudflare:
+  Node tampoco necesita el código de una página ya escrita.
+- **El host sirve primero los ficheros.** Es lo que hace Cloudflare sin configurar nada y lo que
+  `nodeApp` ya hacía en Node.
+- **`prerender: false` se queda** (§4.10): cambia de dónde salen las páginas, no si se pueden
+  publicar.
+- **Workers con ficheros estáticos, no Pages**, y **Wrangler empaqueta y publica**: fudic prepara la
+  carpeta y llama a la versión exacta del proyecto.
+- **El fichero de Wrangler es del desarrollador**, con unas claves de fudic que se comprueban.
+- **En un workspace, el runtime de todas las apps en cada grupo**: unos KB repetidos a cambio de que
+  dos grupos en un dominio no tengan que saber el uno del otro.
+- **`process.env` antes que `env`**, porque vale igual en Node y en Cloudflare.
+- **R2 para las subidas siempre que la app recibe ficheros**, sin umbral de memoria que el
+  desarrollador no ve hasta que falla.
+- **El MCP no publica**: conoce los destinos; publicar es de la persona, con su sesión.
+- **Un contrato sin nombres de Cloudflare**: `group`, `deploy.<target>`, `FileKind`, `headerPlan`.
+  Un adaptador nuevo es su pegamento. Donde la función acepte poco cuerpo por petición (Vercel y
+  Netlify, unos pocos MB según su documentación), las subidas tendrían que ir directas al
+  almacenamiento: eso es la SDD de ese adaptador, no un pendiente de esta.

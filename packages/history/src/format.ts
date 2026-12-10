@@ -20,7 +20,7 @@ const fieldsOf = (event: HistoryEvent): readonly string[] => {
     case 'approved':
       return [`by ${person(event.by)}`, `spec ${event.criteria} hash ${event.hash}`];
     case 'tests':
-      return [`${event.verdict} ${event.passed}/${event.total}`, `hash ${event.hash}`];
+      return [`${event.verdict} ${event.passed}/${event.total}`, `hash ${event.hash}`, ...(event.tests !== undefined ? [`tests ${event.tests}`] : [])];
     case 'spec_run':
       return [
         `${event.verdict} ${event.passed}/${event.total}`,

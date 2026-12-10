@@ -34,7 +34,6 @@ describe('registration', () => {
       'fudic.showVirtualFiles',
       'fudic.showRegistry',
       'fudic.formatDocument',
-      'fudic.toggleComment',
       'fudic.openWorkbench',
       // SDD-75 criterion 17.
       'fudic.api.showTypes',

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { task } from '@fudic/core';
 import { ValidationError } from '@fudic/http';
-import { respondProblem, visit } from '@fudic/testing';
+import { respondProblem, visit, type DataOf, type VisitOptions } from '@fudic/testing';
 import { avatar, crash, exportar, login, search } from 'fudic:routes/usuarios';
 
 // SDD-68 §6, criteria 11, 15–17 and 19, on the page itself: its `load`, its functions and their
@@ -65,7 +65,7 @@ afterEach(() => {
  * Visit the page, sign in as Ana by the cookie `login` sets (the harness empties the jar between
  * tests), and start recording what it asks, and whether it reloads or navigates.
  */
-async function usuarios(options: Parameters<typeof visit>[1] = {}) {
+async function usuarios(options: VisitOptions<DataOf<'/usuarios'>> = {}) {
   const page = await visit('/usuarios', options);
   if (options.fetch === undefined) await login({ user: 'ana' });
   const original = globalThis.fetch;

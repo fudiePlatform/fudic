@@ -15,7 +15,7 @@ export interface StrategyDecl {
 }
 
 export interface StrategyAnalysis {
-  /** Whether the route declared a strategy at all — the route is then the authority. */
+  /** Whether the route declared its mode — the route is then the authority over `defaults`. */
   readonly declared: boolean;
   readonly strategy: StrategyDecl;
 }
@@ -23,9 +23,9 @@ export interface StrategyAnalysis {
 export const NO_STRATEGY: StrategyAnalysis = { declared: false, strategy: {} };
 
 /**
- * The strategy a route's `.fudapi` declares on its `load` line (SDD-60 §3.4, §4.5): the line is
- * `strategy({ … })` entire, already checked by the parser (`FUD1074`), so it says nothing of
- * its own. Without a `load`, or a `load` with no option, the route declares nothing.
+ * The strategy a route's `.fudapi` declares on its `load` line (SDD-60 §3.4, §4.5), already
+ * checked by the parser (`FUD1074`), so it says nothing of its own. Without a mode on the line, the
+ * route declares no mode.
  */
 export function strategyOfLoad(load: LoadDecl | undefined): StrategyAnalysis {
   if (load === undefined) return NO_STRATEGY;
@@ -42,5 +42,7 @@ export function strategyOfLoad(load: LoadDecl | undefined): StrategyAnalysis {
     ...(Object.keys(data).length > 0 ? { data } : {}),
     ...(page !== undefined ? { page } : {}),
   };
-  return { declared: Object.keys(strategy).length > 0, strategy };
+  // Only a mode is a declared mode: `load ttl 5m` sets how the data is cached, and the route still
+  // takes its mode from the plugin's `defaults` (or the inference) without a `FUD0397`.
+  return { declared: strategy.mode !== undefined, strategy };
 }

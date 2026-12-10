@@ -156,6 +156,27 @@ describe('bindForm with a server function', () => {
     expect(events[0]!.detail).toBe(boom);
   });
 
+  it('finding 144: a fudic:error nobody cancels goes to the send’s unhandled, the error page', async () => {
+    const boom = new HttpError(500);
+    const unhandled = vi.fn();
+    const { f, submit } = setup(Object.assign(async () => Promise.reject(boom), { unhandled }));
+    f.a.set('Pedro');
+    submit();
+    await flush();
+    expect(unhandled).toHaveBeenCalledExactlyOnceWith(boom);
+  });
+
+  it('finding 144: a handler that cancels fudic:error takes it, and the page stays', async () => {
+    const unhandled = vi.fn();
+    const { el, f, events, submit } = setup(Object.assign(async () => Promise.reject(new HttpError(500)), { unhandled }));
+    el.addEventListener('fudic:error', (e) => e.preventDefault());
+    f.a.set('Pedro');
+    submit();
+    await flush();
+    expect(events).toHaveLength(1);
+    expect(unhandled).not.toHaveBeenCalled();
+  });
+
   it('a network TypeError is fudic:error with that same TypeError (SDD-72 criterion 7)', async () => {
     const offline = new TypeError('failed to fetch');
     const { f, events, submit } = setup(async () => {

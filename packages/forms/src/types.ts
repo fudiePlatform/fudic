@@ -60,7 +60,10 @@ export interface Control<T> {
   readonly errors: Readable<Errors | null>;
   /** The user has been through this field. Whoever binds it decides, not the model. */
   readonly touched: Readable<boolean>;
-  /** The value differs from the initial one (`Object.is`). */
+  /**
+   * The value differs from the reference value (`Object.is`): the initial one, until `$set`
+   * or `reset(v)` makes the value they write the new reference.
+   */
   readonly dirty: Readable<boolean>;
   /** Marks `touched`. Idempotent. */
   touch(): void;
@@ -149,11 +152,10 @@ export interface TypedControl<T> extends Control<T> {
  * A validator. Takes the value and the ROOT form, for the rules that look at
  * another field. Returns `null` when the value is good. May be asynchronous.
  *
- * `R` is the form the rule expects, AND THE AUTHOR WRITES IT: `(v: string, root:
- * Post) => …`. It cannot be inferred from the schema, because the rule is written
- * before the schema it belongs to and the schema is defined in terms of the rule.
- * Left alone it is the untyped form, which is the default a rule that never looks
- * at a sibling wants.
+ * Nobody writes one by hand: a rule is declared in a `.fudapi` (SDD-60), and the code
+ * generated from it builds the validator, whose body is the function given to the rule's
+ * `check`. `R` is the form the rule expects; left alone it is the untyped form, which is
+ * what a rule that never looks at a sibling wants.
  */
 export type Validator<T, R = AnyForm> = (
   value: T,

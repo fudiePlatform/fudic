@@ -60,6 +60,21 @@ describe('rules under a field', () => {
     ]);
   });
 
+  it('hallazgo 77: a rule Fudic ships, without @fudic/forms, says the package is missing', () => {
+    const messagesWithout = (text: string): readonly string[] => {
+      const source: ApiSource = { id: 'components/x', path: '/app/src/components/x.fudapi', file: parseApi(text).value, origin: 'app' };
+      return validateApi(source, createApiIndex([source]), {}).map((d) => `${d.code} ${d.message}`);
+    };
+    expect(messagesWithout(form(['a  str', '  required']))).toEqual([
+      'FUD1080 rule `required` comes with @fudic/forms, which is not installed: run `fudic add forms`',
+    ]);
+    expect(messagesWithout(lines('get products', '  q  str', '    max-length 20'))).toEqual([
+      'FUD1080 rule `max-length` comes with @fudic/forms, which is not installed: run `fudic add forms`',
+    ]);
+    // A rule of the app's own is still just unknown.
+    expect(messagesWithout(form(['a  str', '  odd']))[0]).toBe('FUD1080 unknown rule `odd`');
+  });
+
   it('a rule taking a `pattern` takes a pattern of the project', () => {
     expect(codesOf(form(['a  str', '  pattern email']))).toEqual([]);
     expect(codesOf(form(['a  str', '  pattern nope']))).toEqual(['FUD1084']);

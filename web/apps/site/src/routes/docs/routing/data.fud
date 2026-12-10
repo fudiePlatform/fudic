@@ -1,0 +1,177 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Los datos de la página · Fudic</title>
+  <meta name="description" content="Los datos de una página de Fudic se declaran en su .fudapi: load los trae en el servidor, data los lee la vista, paths enumera los parámetros que se prerenderizan y layout da sus props al layout.">
+  <link rel="canonical" href="https://fudic.dev/docs/routing/data">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Los datos de la página · Fudic">
+  <meta property="og:description" content="load, data, paths y layout: los datos de una página de Fudic, declarados en su .fudapi.">
+  <meta property="og:url" content="https://fudic.dev/docs/routing/data">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("routing-data")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#load">load y data</a></li>
+        <li><a href="#ctx">El ctx de load</a></li>
+        <li><a href="#errors">Cuando no hay página</a></li>
+        <li><a href="#later">Lo que tarda</a></li>
+        <li><a href="#paths">paths</a></li>
+        <li><a href="#layout">layout: las props del layout</a></li>
+        <li><a href="#refresh">Datos que cambian</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Los datos de la página</h1>
+
+<p>Los datos de una página se declaran en su <code>.fudapi</code>, el mismo contrato donde van sus funciones (<a href="/docs/server#declarations">todo lo que admite un <code>.fudapi</code></a>). Para una página hay tres piezas, que solo existen en el contrato de una ruta:</p>
+
+<ul>
+  <li><code>load</code>: los datos con los que se pinta.</li>
+  <li><code>paths</code>: los valores de sus parámetros, para prerenderizarla.</li>
+  <li><code>layout</code>: las props que le da a su layout.</li>
+</ul>
+
+<h2 id="load"><code>load</code> y <code>data</code></h2>
+
+<p><code>load</code> declara los datos de la página, con sus tipos:</p>
+
+<ui-code>
+<pre><code>load
+  title  str
+  posts  Post[]
+
+type Post
+  slug   str
+  title  str</code></pre>
+</ui-code>
+
+<p>Su handler, en el servidor, los devuelve:</p>
+
+<ui-code>
+<pre><code>import &#123; load &#125; from "fudic:routes/blog/index";
+
+load.handle(async () =&gt; (&#123; title: "Blog", posts: await listPosts() &#125;));</code></pre>
+</ui-code>
+
+<p id="data">Y la página los lee como <code>data</code>, tipado y sin importarlo:</p>
+
+<ui-code>
+<pre><code>&lt;link rel="layout" href="../../layouts/_layout.fud"&gt;
+&lt;link rel="server" href="./index.fudapi"&gt;
+
+&lt;h1&gt;@@data.title&lt;/h1&gt;
+@@foreach (const post of data.posts) key (post.slug) &#123;
+  &lt;h2&gt;&lt;a href=@@("/blog/" + post.slug)&gt;@@post.title&lt;/a&gt;&lt;/h2&gt;
+&#125;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>load</code> siempre se ejecuta en el servidor.</strong> Su modo decide si se ejecuta en el build o en cada petición: <code>load ssr</code>, <code>load ssg</code> o <code>load sw</code> (<a href="/docs/routing/rendering">Los modos</a>).</li>
+  <li><strong><code>data</code> no se escribe.</strong> Lo que cambia en el navegador va en un signal que arranca con él: <code>signal(data.posts)</code>.</li>
+  <li><strong>Al navegador solo viajan los datos que lee el código de la página.</strong> Lo que solo pinta la vista ya está en el HTML.</li>
+  <li><strong>Los middlewares lo envuelven</strong>: con <code>use auth</code> en su <code>load</code>, la página no se pinta sin sesión.</li>
+</ul>
+
+<h2 id="ctx">El <code>ctx</code> de <code>load</code></h2>
+
+<p>El handler recibe el <code>ctx</code> de una <a href="/docs/server/functions#handler">función de servidor</a>, con los parámetros de la URL ya tipados:</p>
+
+<ui-code>
+<pre><code>import &#123; load &#125; from "fudic:routes/blog/[slug]";
+
+load.handle(async (ctx) =&gt; &#123;
+  const post = await findPost(ctx.params.slug);
+  if (post === undefined) throw notFound();
+  return &#123; title: post.title, body: post.body &#125;;
+&#125;);</code></pre>
+</ui-code>
+
+<p>Además de <code>params</code>, trae <code>url</code> (con su query string), <code>cookies</code>, <code>headers</code>, y <code>response</code> para poner el status o una cabecera.</p>
+
+<h2 id="errors">Cuando no hay página</h2>
+
+<p>Si <code>load</code> lanza, la página no se pinta:</p>
+
+<ul>
+  <li><code>notFound()</code> u otro error de <code>@@fudic/http</code>: la <a href="/docs/routing/error-page">página de error</a>, con su status. Un <code>/blog/no-existe</code> responde un <code>404</code> de verdad.</li>
+  <li><code>redirect("/login")</code>: la redirección.</li>
+  <li>Cualquier otro error: la página de error con un <code>500</code>.</li>
+</ul>
+
+<h2 id="later">Lo que tarda</h2>
+
+<p>Un campo marcado con <code>later</code> no retiene la página. El handler lo devuelve como una promesa y la página sale con lo demás. Cuando el campo llega, <a href="/docs/template-syntax/await"><code>@@await</code></a> pinta ese trozo.</p>
+
+<ui-code>
+<pre><code>load ssr
+  title    str
+  summary  Summary  later</code></pre>
+</ui-code>
+
+<h2 id="paths"><code>paths</code></h2>
+
+<p>Una página con parámetros puede decir qué valores existen, para que el build escriba una página por cada uno (<a href="/docs/routing/rendering#paths">Los modos</a>):</p>
+
+<ui-code>
+<pre><code>load
+  title  str
+  body   str
+
+paths</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>paths.handle(async () =&gt; await listSlugs());</code></pre>
+</ui-code>
+
+<h2 id="layout"><code>layout</code>: las props del layout</h2>
+
+<p>Si el layout declara props (<a href="/docs/template-syntax/routes-and-layouts#layout-props">Rutas y layouts</a>), cada ruta se las da con <code>layout</code>. Se ejecuta después de <code>load</code> y recibe sus datos:</p>
+
+<ui-code>
+<pre><code>load
+  title  str
+  lang   str
+
+layout</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>layout.handle((ctx, data) =&gt; (&#123; culture: data.lang &#125;));</code></pre>
+</ui-code>
+
+<p>Así un artículo en inglés sale con <code>&lt;html lang="en"&gt;</code> y otro en español con <code>lang="es"</code>, desde el mismo layout.</p>
+
+<h2 id="refresh">Datos que cambian</h2>
+
+<p>Una función con <code>invalidates</code> hace que la página pida sus datos otra vez al terminar, y se repinte sin recargar (<a href="/docs/server/functions#invalidates"><code>invalidates</code></a>):</p>
+
+<ui-code>
+<pre><code>post login
+  invalidates /users
+  user  str</code></pre>
+</ui-code>
+
+<p>El navegador los pide a <code>/_fudic/data/&lt;route&gt;</code>, en el formato binario de Fudic: primero los datos de <code>load</code>, y después un bloque por cada campo <code>later</code>, según llegan (<a href="/docs/server/functions#wire">Cómo viaja</a>).</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL/searchParams" target="_blank" rel="noopener"><code>URL.searchParams</code></a>: la query string, desde <code>ctx.url</code>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang" target="_blank" rel="noopener"><code>lang</code></a>: el idioma del documento, que puede venir de los datos.</li>
+</ul>
+
+@render pager(prev: "/docs/routing", prevTitle: "Rutas por carpetas", next: "/docs/routing/rendering", nextTitle: "Cuándo se pinta: los modos")

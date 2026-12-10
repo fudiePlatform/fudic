@@ -1,0 +1,10 @@
+import { expect, test } from 'vitest';
+import { createRoot, injectFrom, provideIn } from '@fudic/di';
+import { {{class}} } from './{{name}}.service';
+
+// Provided as a component provides it: an inject() in one of its fields finds the container.
+test('creates a {{class}}', () => {
+  const root = createRoot();
+  provideIn(root, {{class}}, () => new {{class}}());
+  expect(injectFrom(root, {{class}})).toBeInstanceOf({{class}});
+});

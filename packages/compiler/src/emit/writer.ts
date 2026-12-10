@@ -55,27 +55,135 @@ export interface Anchor {
 /** A place of the `.fud`, as the start of a line: where a debugger lands for it, and nothing written. */
 export const here = (at: number): MappedPart => ({ text: '', src: at });
 
+/**
+ * An element a walk adopts. Its variable is worth keeping only when something reads it, or when
+ * something inside the element needs the walk to go down into it — and both are known only once
+ * the whole module is written. So the walk writes its lines as always, marking which ones are
+ * the element's own, and the module drops them at the end (`settle`) if nobody needed them.
+ */
+export class Adopted {
+  /** Whether the variable stays: read by something other than its own walk. Until `settle`, yes. */
+  kept = true;
+  /** Whether the walk goes down into the element. Until `settle`, yes. */
+  descends = true;
+  /** Whether its cursor step stays: something after it in its level reads the cursor. Until `settle`, yes. */
+  steps = true;
+  /** Whether its descent opens a cursor someone steps with. Until `settle`, yes. */
+  opens = true;
+  #inside = false;
+
+  constructor(
+    readonly name: string,
+    readonly parent: Adopted | null,
+    readonly level: Siblings,
+  ) {
+    level.members.push(this);
+  }
+
+  /** Something that is not an element's adoption was written inside this element's descent. */
+  holdsMore(): void {
+    this.#inside = true;
+  }
+
+  get holds(): boolean {
+    return this.#inside;
+  }
+}
+
+/**
+ * The elements of one level, in order. `closed` when nobody reads the level's cursor once its
+ * walk is done — a component's own level, not a block body that hands the cursor back nor a hole
+ * that shares it with its layout — so the steps after the last element kept are steps to nowhere.
+ */
+export class Siblings {
+  /** The elements, and where something else reads the cursor: a construct adopts from it. */
+  readonly members: (Adopted | 'reads')[] = [];
+  constructor(
+    readonly closed: boolean,
+    /** The element whose children these are, or `null` at the root of a walk. */
+    readonly owner: Adopted | null,
+  ) {}
+
+  /** Something at this point of the level reads the cursor. */
+  reads(): void {
+    this.members.push('reads');
+  }
+}
+
+/**
+ * An element's adoption: `v = cursor;` while its variable is kept, then the cursor step while
+ * something after it reads the cursor — either, both, or nothing and no line at all.
+ */
+export interface OwnedPart {
+  readonly of: Adopted;
+  readonly cursor: string;
+}
+
+/** A list of names — a `let` header, a release — that leaves out the elements nobody kept. */
+export interface ListPart {
+  readonly list: readonly (string | Adopted)[];
+  readonly sep: string;
+}
+
 /** A piece of a line: a literal string, or a source-anchored fragment. */
 export type LinePart = string | MappedPart;
+
+/** Which line of an element's descent: `{`, the cursor it opens, `}`, or a call into it from outside. */
+export type DescentRole = 'open' | 'head' | 'close' | 'call';
 
 interface Segment {
   readonly text: string;
   readonly src?: number;
   readonly anchors?: readonly Anchor[];
+  readonly of?: OwnedPart;
+  readonly list?: ListPart;
 }
 
 interface Line {
   readonly indent: number;
   readonly segments: readonly Segment[];
+  readonly into?: { readonly adopted: Adopted; readonly role: DescentRole };
+  /** Omitted when its lists leave no name: a `let` with nothing to declare. */
+  readonly unlessEmpty?: true;
 }
 
-const toSegment = (part: LinePart): Segment => {
+const toSegment = (part: LinePart | OwnedPart | ListPart): Segment => {
   if (typeof part === 'string') return { text: part };
+  if ('list' in part) return { text: '', list: part };
+  if ('of' in part) return { text: '', of: part };
   // The field is omitted rather than set to `undefined`: `exactOptionalPropertyTypes`.
   return part.anchors === undefined
     ? { text: part.text, src: part.src }
     : { text: part.text, src: part.src, anchors: part.anchors };
 };
+
+const listText = (part: ListPart): string =>
+  part.list.flatMap((item) => (typeof item === 'string' ? [item] : item.kept ? [item.name] : [])).join(part.sep);
+
+/** What a segment renders as, once `settle` has decided. */
+const segmentText = (seg: Segment): string => {
+  if (seg.list !== undefined) return listText(seg.list);
+  if (seg.of !== undefined) {
+    const { of: a, cursor } = seg.of;
+    const step = `${cursor} = $dom.nextElementSibling(${cursor});`;
+    if (!a.kept) return step;
+    return a.steps ? `${a.name} = ${cursor}; ${step}` : `${a.name} = ${cursor};`;
+  }
+  return seg.text;
+};
+
+/** Whether a line is in the output at all. */
+const visible = (l: Line): boolean => {
+  if (l.into !== undefined && !l.into.adopted.descends) return false;
+  if (l.into?.role === 'head' && !l.into.adopted.opens) return false;
+  // The adoption of an element whose parent the walk no longer goes down into, or of one whose
+  // cursor step leads nowhere.
+  const gone = (a: Adopted): boolean => (!a.kept && !a.steps) || a.parent?.descends === false;
+  if (l.segments.some((s) => s.of !== undefined && gone(s.of.of))) return false;
+  return l.unlessEmpty !== true || l.segments.some((s) => s.list !== undefined && listText(s.list) !== '');
+};
+
+const wholeName = (name: string): RegExp => new RegExp(`(?<![\\w$])${name.replaceAll('$', '\\$')}(?![\\w$])`, 'u');
 
 export class CodeWriter {
   readonly #lines: Line[] = [];
@@ -94,8 +202,80 @@ export class CodeWriter {
    * recorded as a mapping. The concatenated text is byte-identical to the equivalent
    * `line(concatenation)`.
    */
-  mappedLine(...parts: readonly LinePart[]): this {
+  mappedLine(...parts: readonly (LinePart | OwnedPart | ListPart)[]): this {
     this.#lines.push({ indent: this.#depth, segments: parts.map(toSegment) });
+    return this;
+  }
+
+  /** A line of an element's descent: it goes when the walk turns out not to need to go down. */
+  descentLine(adopted: Adopted, role: DescentRole, ...parts: readonly LinePart[]): this {
+    this.#lines.push({ indent: this.#depth, segments: parts.map(toSegment), into: { adopted, role } });
+    return this;
+  }
+
+  /** A line around a list of names, left out when the list keeps none. */
+  listLine(...parts: readonly (LinePart | ListPart)[]): this {
+    this.#lines.push({ indent: this.#depth, segments: parts.map(toSegment), unlessEmpty: true });
+    return this;
+  }
+
+  /**
+   * Decide, for every element adopted in this module, whether its variable and its descent are
+   * needed — and so what `toString` and `mappings` write. Called once, on the module's writer,
+   * when nothing else will be written into it: its names are unique in the module, so whether
+   * one is read is whether it appears anywhere but in the lines that are its own.
+   */
+  settle(): this {
+    const order: Adopted[] = [];
+    const seen = new Set<Adopted>();
+    const note = (a: Adopted): void => {
+      if (!seen.has(a)) order.push(a);
+      seen.add(a);
+    };
+    const read: string[] = [];
+    const open: Adopted[] = [];
+    for (const l of this.#lines) {
+      if (l.into !== undefined) {
+        note(l.into.adopted);
+        if (l.into.role === 'open') open.push(l.into.adopted);
+        if (l.into.role === 'close') open.pop();
+        continue;
+      }
+      let adoption = false;
+      for (const s of l.segments) {
+        if (s.of !== undefined) {
+          note(s.of.of);
+          adoption = true;
+        } else if (s.list !== undefined) {
+          for (const item of s.list.list) if (typeof item !== 'string') note(item);
+        } else {
+          read.push(s.text);
+        }
+      }
+      // Anything inside a descent that is not the adoption of an element below needs the walk there.
+      if (!adoption && l.segments.some((s) => s.text !== '' || s.list !== undefined)) for (const a of open) a.holdsMore();
+    }
+    const text = read.join('\n');
+    const below = new Set<Adopted>();
+    // The deepest first, so each element is decided after everything inside it.
+    const depth = (a: Adopted): number => (a.parent === null ? 0 : 1 + depth(a.parent));
+    for (const a of order.toSorted((x, y) => depth(y) - depth(x))) {
+      a.descends = a.holds || below.has(a);
+      a.kept = a.descends || wholeName(a.name).test(text);
+      if (a.kept && a.parent !== null) below.add(a.parent);
+    }
+    for (const level of new Set(order.map((a) => a.level))) {
+      let ahead = !level.closed;
+      for (const a of level.members.toReversed()) {
+        if (a === 'reads') {
+          ahead = true;
+          continue;
+        }
+        a.steps = ahead;
+        ahead ||= a.kept;
+      }
+      if (level.owner !== null) level.owner.opens = ahead;
+    }
     return this;
   }
 
@@ -107,7 +287,7 @@ export class CodeWriter {
    */
   appendWriter(other: CodeWriter): this {
     for (const l of other.#lines) {
-      this.#lines.push({ indent: l.segments.length === 0 ? 0 : this.#depth + l.indent, segments: l.segments });
+      this.#lines.push({ ...l, indent: l.segments.length === 0 ? 0 : this.#depth + l.indent });
     }
     return this;
   }
@@ -129,11 +309,14 @@ export class CodeWriter {
 
   #renderLine(l: Line): string {
     if (l.segments.length === 0) return '';
-    return '  '.repeat(l.indent) + l.segments.map((s) => s.text).join('');
+    return '  '.repeat(l.indent) + l.segments.map(segmentText).join('');
   }
 
   toString(): string {
-    return this.#lines.map((l) => this.#renderLine(l)).join('\n');
+    return this.#lines
+      .filter(visible)
+      .map((l) => this.#renderLine(l))
+      .join('\n');
   }
 
   /**
@@ -143,10 +326,12 @@ export class CodeWriter {
   mappings(): readonly EmitMapping[] {
     const out: EmitMapping[] = [];
     let offset = 0;
-    this.#lines.forEach((l, i) => {
+    const lines = this.#lines.filter(visible);
+    lines.forEach((l, i) => {
       const prefixLen = l.segments.length === 0 ? 0 : l.indent * 2;
       let col = prefixLen;
       for (const seg of l.segments) {
+        const text = segmentText(seg);
         if (seg.src !== undefined) {
           out.push({ generatedOffset: offset + col, sourceOffset: seg.src });
           // And every anchor the caller put inside the fragment — line starts and identifiers.
@@ -160,10 +345,10 @@ export class CodeWriter {
             );
           }
         }
-        col += seg.text.length;
+        col += text.length;
       }
       offset += col; // prefix + all segment text = the rendered line length
-      if (i < this.#lines.length - 1) offset += 1; // the '\n' inserted by join
+      if (i < lines.length - 1) offset += 1; // the '\n' inserted by join
     });
     return out;
   }

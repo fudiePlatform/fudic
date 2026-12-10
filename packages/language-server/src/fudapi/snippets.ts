@@ -29,7 +29,8 @@ const ROOT: Readonly<Record<string, Snippet>> = {
   put: fn('put'),
   patch: fn('patch'),
   delete: fn('delete'),
-  load: { body: 'load ${1|ssr,ssg,isr|}\n  ${2:field}  ${3:str}$0', detail: 'The data of the page' },
+  // No mode: without one it is deduced, and the completion after `load ` offers the three.
+  load: { body: 'load\n  ${1:field}  ${2:str}$0', detail: 'The data of the page' },
   form: { body: 'form ${1:name}\n\n  ${2:field}  ${3:str} = ${4:""}\n    required  "${5:Write it.}"$0', detail: 'A form and its rules' },
   type: { body: 'type ${1:Name}\n  ${2:field}  ${3:str}$0', detail: 'A type' },
   enum: { body: 'enum ${1:Name}\n  ${2:value}$0', detail: 'An enum' },

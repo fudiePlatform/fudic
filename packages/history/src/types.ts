@@ -10,6 +10,8 @@ export type HistoryEvent =
       readonly passed: number;
       readonly total: number;
       readonly hash: string;
+      /** The hash of the piece's own `.test.ts` alone: whether the tests themselves changed. Older lines have none. */
+      readonly tests?: string;
     }
   | {
       readonly kind: 'spec_run';

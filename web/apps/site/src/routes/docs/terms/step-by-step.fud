@@ -1,0 +1,124 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Preparar y actuar · Fudic</title>
+  <meta name="description" content="Un given propio prepara el navegador antes de abrir la página, como entrar con un usuario. Un when propio hace lo que haría el usuario y espera a que la página responda con ctx.act.">
+  <link rel="canonical" href="https://fudic.dev/docs/terms/step-by-step">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Preparar y actuar · Fudic">
+  <meta property="og:description" content="Un given y un when propios, con lo que trae de nuevo cada uno.">
+  <meta property="og:url" content="https://fudic.dev/docs/terms/step-by-step">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("terms-step-by-step")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#criterion">El criterio</a></li>
+        <li><a href="#given">Un <code>given</code>: antes de abrir la página</a></li>
+        <li><a href="#when">Un <code>when</code>: lo que hace el usuario</a></li>
+        <li><a href="#failing">Cuando no puede hacer su trabajo</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Preparar y actuar</h1>
+
+<p>Un <code>then</code> mira la página. Los otros dos bloques la preparan y la usan: un <code>given</code> se ejecuta antes de abrirla, y un <code>when</code> hace lo que haría el usuario. Se escriben igual que el <code>then</code> de <a href="/docs/terms">Tus propios pasos</a>, con una diferencia en cada uno.</p>
+
+<h2 id="criterion">El criterio</h2>
+
+<p>La misma tienda, ahora con un usuario que ha entrado y un libro que se añade por su nombre:</p>
+
+<ui-code .path="src/routes/shop.fudspec">
+<pre><code>page /shop
+
+criterion adding-a-book
+  given
+    signed-in-as ana
+  when
+    add-to-cart "The Hobbit"
+  then
+    text h1 "Hello, ana"
+    cart-has 1</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>fudic g term given signed-in-as --param user:token
+fudic g term when add-to-cart --param product:string</code></pre>
+</ui-code>
+
+<p>Un <code>token</code> es una palabra sin comillas, como un nombre de usuario. Un <code>string</code> admite también un texto entre comillas, como un título con espacios.</p>
+
+<h2 id="given">Un <code>given</code>: antes de abrir la página</h2>
+
+<p>La tienda sabe quién ha entrado por la cookie <code>session</code>. <code>signed-in-as</code> la pone en el navegador, y cuando la página se abre ya viaja con la primera petición:</p>
+
+<ui-code .path="fudic/terms/given/signed-in-as.js">
+<pre><code>export const meta = &#123;
+  name: 'signed-in-as',
+  block: 'given',
+  params: [
+    &#123; name: 'user', type: 'token' &#125;,
+  ],
+  describe: (&#123; user &#125;) =&gt; `$&#123;user&#125; is signed in`,
+&#125;;
+
+/** @@type &#123;import('@@fudic/terms').Term&lt;string&gt;['run']&#125; */
+export async function run(ctx, &#123; user &#125;) &#123;
+  await ctx.page.context().addCookies([
+    &#123; name: 'session', value: String(user), url: new URL('/', ctx.url).href &#125;,
+  ]);
+  return &#123; pass: true, evidence: `session cookie for $&#123;user&#125;` &#125;;
+&#125;</code></pre>
+</ui-code>
+
+<p><code>ctx.page</code> es la <a href="https://playwright.dev/docs/api/class-page" target="_blank" rel="noopener">página de Playwright</a>, que todavía no ha navegado. <code>ctx.url</code> es la dirección donde se abrirá. La cookie va a <code>/</code> para que viaje con todas las peticiones de la tienda.</p>
+
+<h2 id="when">Un <code>when</code>: lo que hace el usuario</h2>
+
+<p>Un <code>when</code> hace el gesto dentro de <code>ctx.act</code>. Así Fudic espera a que la página termine de responder antes del paso siguiente:</p>
+
+<ui-code .path="fudic/terms/when/add-to-cart.js">
+<pre><code>export const meta = &#123;
+  name: 'add-to-cart',
+  block: 'when',
+  params: [
+    &#123; name: 'product', type: 'string' &#125;,
+  ],
+  describe: (&#123; product &#125;) =&gt; `the user adds "$&#123;product&#125;" to the cart`,
+&#125;;
+
+/** @@type &#123;import('@@fudic/terms').Term&lt;string&gt;['run']&#125; */
+export async function run(ctx, &#123; product &#125;) &#123;
+  const button = ctx.locate(`role:article/"$&#123;product&#125;"&gt;role:button/"Add to cart"`);
+  await ctx.act(button, () =&gt; button.click());
+  return &#123; pass: true, evidence: `added $&#123;product&#125;` &#125;;
+&#125;</code></pre>
+</ui-code>
+
+<p>La referencia al botón está aquí y no en cada criterio. Si el botón cambia de texto, se cambia esta línea. <code>ctx.act</code> recibe el elemento y el gesto, y espera a las peticiones que lanza el clic, al código que pinta el resultado y a que el componente se active si era su primer clic.</p>
+
+<pre class="output"><code>page-shop
+  ✓ adding-a-book  1207 ms</code></pre>
+
+<h2 id="failing">Cuando no puede hacer su trabajo</h2>
+
+<p>Un <code>given</code> o un <code>when</code> que no puede hacer su trabajo para el criterio en ese paso. Si devuelve <code>pass: false</code>, el criterio falla con la evidencia del paso. Si lanza un error, el criterio no puede terminar. Con <code>add-to-cart "Emma"</code>, un libro que la tienda no tiene, el clic espera 5 segundos al botón y lanza:</p>
+
+<pre class="output"><code>page-shop
+  ! adding-a-book  5967 ms
+      when the user adds "Emma" to the cart
+        error: locator.evaluate: Timeout 5000ms exceeded.</code></pre>
+
+<p>El <code>!</code> marca un criterio que no pudo terminar. Un <code>✗</code> es un <code>then</code> que no se cumplió.</p>
+
+@render pager(prev: "/docs/terms", prevTitle: "Tus propios pasos", next: "/docs/terms/bench", nextTitle: "Lo que comparten tus términos")

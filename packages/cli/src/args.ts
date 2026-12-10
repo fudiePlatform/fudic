@@ -10,8 +10,9 @@ import type { Topic } from './help/commands.js';
 import { COMMANDS, GENERATES, type UsageError } from './help/usage.js';
 import { prefixOf } from './tag.js';
 import type { CheckKind } from './plans/check.js';
-import { FRONT_PORT, type ServeKind } from './serve/workspace.js';
-import { APPS_DIR, GUIDE_NAME, LIBS_DIR, SNIPPETS_DIR } from './dirs.js';
+import { FRONT_PORT, GUIDE_PAGE, type ServeKind } from './serve/workspace.js';
+import type { CertAction } from './cert/command.js';
+import { APPS_DIR, LIBS_DIR, SNIPPETS_DIR } from './dirs.js';
 import type {
   AppLayout,
   AppOptions,
@@ -19,7 +20,7 @@ import type {
   ComponentOptions,
   ErrorPageOptions,
   FmtOptions,
-  GuideOptions,
+  GuideEjectOptions,
   LayoutOptions,
   NewOptions,
   PackageManager,
@@ -30,11 +31,14 @@ import type {
   SnippetOptions,
   FormOptions,
   PipeOptions,
+  MiddlewareOptions,
+  RuleOptions,
   AddOptions,
   SpecOptions,
   ShowcaseOptions,
   TermOptions,
   ServeOptions,
+  StyleOptions,
   TargetedOptions,
   TranslateOptions,
   WorkspaceOptions,
@@ -58,31 +62,38 @@ export type ParsedCommand =
   | { readonly kind: 'service'; readonly name: string; readonly opts: ServiceOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'form'; readonly name: string; readonly opts: FormOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'pipe'; readonly name: string; readonly opts: PipeOptions; readonly flags: GlobalFlags }
-  | { readonly kind: 'style'; readonly name: string; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
-  | { readonly kind: 'guide'; readonly name: string; readonly opts: GuideOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'middleware'; readonly name: string; readonly opts: MiddlewareOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'rule'; readonly name: string; readonly opts: RuleOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'style'; readonly name: string; readonly opts: StyleOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'add'; readonly module: string; readonly opts: AddOptions; readonly flags: GlobalFlags }
-  | { readonly kind: 'component'; readonly tag: string; readonly opts: ComponentOptions; readonly flags: GlobalFlags }
-  | { readonly kind: 'page'; readonly route: string; readonly opts: PageOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'component'; readonly tag: string; readonly opts: ComponentOptions; readonly flags: GlobalFlags; readonly purpose?: string }
+  | { readonly kind: 'page'; readonly route: string; readonly opts: PageOptions; readonly flags: GlobalFlags; readonly purpose?: string }
   | { readonly kind: 'layout'; readonly name: string; readonly opts: LayoutOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'spec'; readonly name: string; readonly opts: SpecOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'flow'; readonly name: string; readonly opts: SpecOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'api'; readonly piece: string; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'showcase'; readonly opts: ShowcaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'error-page'; readonly opts: ErrorPageOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'sw'; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'term'; readonly name: string; readonly opts: TermOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'snippet'; readonly name: string; readonly opts: SnippetOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'fmt'; readonly paths: readonly string[]; readonly opts: FmtOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'translate'; readonly opts: TranslateOptions; readonly flags: GlobalFlags }
-  | { readonly kind: 'serve'; readonly serve: ServeKind; readonly opts: ServeOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'serve'; readonly serve: ServeKind; readonly opts: ServeOptions; readonly flags: GlobalFlags; readonly page?: string }
   | { readonly kind: 'check'; readonly check: CheckKind; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'approve'; readonly piece: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'accept'; readonly piece: string; readonly text: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'history'; readonly piece: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'guide-list'; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'cert'; readonly action: CertAction; readonly opts: BaseOptions; readonly flags: GlobalFlags }
+  | { readonly kind: 'guide-eject'; readonly names: readonly string[]; readonly opts: GuideEjectOptions; readonly flags: GlobalFlags }
   /** `topic: null` is the general help. */
   | { readonly kind: 'help'; readonly topic: Topic | null }
+  /** `fudic --version` / `fudic -v`: the version alone. */
+  | { readonly kind: 'version' }
   | ({ readonly kind: 'error' } & UsageError);
 
-export type GenerateType = 'component' | 'page' | 'layout' | 'app' | 'lib' | 'guide' | 'service' | 'form' | 'pipe' | 'style' | 'snippet' | 'spec' | 'flow' | 'term' | 'api' | 'showcase' | 'error-page';
+export type GenerateType = 'component' | 'page' | 'layout' | 'app' | 'lib' | 'guide' | 'service' | 'form' | 'pipe' | 'middleware' | 'rule' | 'style' | 'snippet' | 'spec' | 'flow' | 'term' | 'api' | 'showcase' | 'error-page' | 'sw';
 
 /** Every spelling of a type `fudic generate` takes, aliases included. */
 export const GENERATE_TYPES: Readonly<Record<string, GenerateType>> = {
@@ -102,6 +113,8 @@ export const GENERATE_TYPES: Readonly<Record<string, GenerateType>> = {
   service: 'service',
   form: 'form',
   pipe: 'pipe',
+  middleware: 'middleware',
+  rule: 'rule',
   style: 'style',
   snippet: 'snippet',
   term: 'term',
@@ -109,6 +122,7 @@ export const GENERATE_TYPES: Readonly<Record<string, GenerateType>> = {
   api: 'api',
   showcase: 'showcase',
   'error-page': 'error-page',
+  sw: 'sw',
 };
 
 /** What a `fudic generate <type>` without a name could have been. */
@@ -124,20 +138,24 @@ const EXAMPLE: Readonly<Record<GenerateType, string>> = {
   service: 'cart',
   form: 'person',
   pipe: 'truncate',
+  middleware: 'auth',
+  rule: 'alias-taken',
   style: 'theme',
   snippet: 'ui productCard',
   term: 'then cart-has',
   api: 'src/components/button',
   showcase: 'ui',
   'error-page': '',
+  sw: '',
 };
 
 /** The command a help or an error is about, from what was typed before it. */
 function topicOf(positionals: readonly string[]): Topic | null {
   const [command, type] = positionals;
   if (command === 'new' || command === 'fmt' || command === 'translate') return command;
-  if (command === 'dev' || command === 'preview' || command === 'test' || command === 'spec' || command === 'add') return command;
+  if (command === 'dev' || command === 'preview' || command === 'test' || command === 'spec' || command === 'build' || command === 'add') return command;
   if (command === 'approve' || command === 'accept' || command === 'history') return command;
+  if (command === 'guide' || command === 'cert') return command;
   if (command !== 'generate' && command !== 'g') return null;
   const canonical = type === undefined ? undefined : GENERATE_TYPES[type];
   return canonical === undefined ? 'generate' : `generate ${canonical}`;
@@ -154,7 +172,7 @@ interface Tokens {
 function tokenize(argv: readonly string[]): Tokens {
   const positionals: string[] = [];
   const flags = new Map<string, string[]>();
-  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on']);
+  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site', 'purpose', 'runs', 'export']);
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i] ?? '';
@@ -189,6 +207,15 @@ function single(tokens: Tokens, name: string, fallback: string): string {
 
 function bool(tokens: Tokens, name: string): boolean {
   return tokens.flags.has(name);
+}
+
+/**
+ * `--purpose "<text>"`: why a component or a page exists, in the user's words — the `started`
+ * line its history begins with, as the MCP writes it. Blank is the same as not given.
+ */
+function purposeOf(tokens: Tokens): { readonly purpose?: string } {
+  const purpose = tokens.flags.get('purpose')?.at(-1)?.trim();
+  return purpose === undefined || purpose === '' ? {} : { purpose };
 }
 
 /** `--sections a,b --sections c` → `['a','b','c']`. */
@@ -242,6 +269,8 @@ export function parseArgs(argv: readonly string[]): ParsedCommand {
   if (tokens.missing !== undefined) {
     return fail({ problem: 'flag-needs-value', name: tokens.missing }, topic, `write it as --${tokens.missing} <value>`);
   }
+  // Like any CLI: the version alone, not the help it heads (CLI-15).
+  if (tokens.positionals.length === 0 && !bool(tokens, 'help') && (bool(tokens, 'version') || bool(tokens, 'v'))) return { kind: 'version' };
   if (bool(tokens, 'help') || tokens.positionals.length === 0) return { kind: 'help', topic };
 
   const flags: GlobalFlags = { dryRun: bool(tokens, 'dry-run'), json: bool(tokens, 'json') };
@@ -252,10 +281,12 @@ export function parseArgs(argv: readonly string[]): ParsedCommand {
   if (command === 'fmt') return parseFmt(tokens, rest, { cwd, force }, flags);
   if (command === 'translate') return parseTranslate(tokens, rest, { cwd, force }, flags);
   if (command === 'dev' || command === 'preview') return parseServe(command, tokens, rest, { cwd, force }, flags);
-  if (command === 'test' || command === 'spec') return parseCheck(command, tokens, rest, { cwd, force }, flags);
+  if (command === 'test' || command === 'spec' || command === 'build') return parseCheck(command, tokens, rest, { cwd, force }, flags);
   if (command === 'new') return parseNew(tokens, rest, { cwd, force }, flags);
   if (command === 'generate' || command === 'g') return parseGenerate(tokens, rest, { cwd, force }, flags);
   if (command === 'add') return parseAdd(tokens, rest, { cwd, force }, flags);
+  if (command === 'guide') return parseGuide(tokens, rest, { cwd, force }, flags);
+  if (command === 'cert') return parseCert(tokens, rest, { cwd, force }, flags);
   if (command === 'approve' || command === 'accept' || command === 'history') {
     return parseHistory(command, tokens, rest, { cwd, force }, flags);
   }
@@ -318,9 +349,26 @@ function parseTranslate(tokens: Tokens, rest: readonly string[], base: Base, fla
   return { kind: 'translate', opts: { ...base, ...target(tokens) }, flags };
 }
 
-/** `fudic dev` and `fudic preview` (BUG-50 §4.5): no argument; `--project` and `--port`. */
+const CERT_ACTIONS = ['trust', 'check', 'clean', 'export'] as const;
+
+/** `fudic cert` (SDD-90 §3.1): no argument, and at most one of its flags. */
+function parseCert(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
+  const unknown = unknownFlag(tokens, [...GLOBAL, ...CERT_ACTIONS], 'cert');
+  if (unknown !== null) return unknown;
+  const one = 'one at a time: --trust, --check, --clean or --export <folder>';
+  const extra = rest[0];
+  if (extra !== undefined) return fail({ problem: 'unexpected-argument', command: 'cert', value: extra }, 'cert', one);
+  const given = CERT_ACTIONS.filter((name) => tokens.flags.has(name));
+  const [action, second] = given;
+  if (second !== undefined) return fail({ problem: 'unexpected-argument', command: 'cert', value: `--${second}` }, 'cert', one);
+  const opts = { cwd: base.cwd, force: base.force };
+  if (action === 'export') return { kind: 'cert', action: { kind: 'export', dir: single(tokens, 'export', '.') }, opts, flags };
+  return { kind: 'cert', action: { kind: action ?? 'show' }, opts, flags };
+}
+
+/** `fudic dev` and `fudic preview` (BUG-50 §4.5): no argument; `--project`, `--port` and `--https` (SDD-90). */
 function parseServe(serve: ServeKind, tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
-  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'port'], serve);
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'port', 'https'], serve);
   if (unknown !== null) return unknown;
   const extra = rest[0];
   if (extra !== undefined) {
@@ -328,25 +376,40 @@ function parseServe(serve: ServeKind, tokens: Tokens, rest: readonly string[], b
   }
   const port = number(tokens, 'port', FRONT_PORT[serve]);
   if (port === undefined) return fail({ problem: 'port' }, serve, `e.g. --port ${FRONT_PORT[serve]}`);
-  return { kind: 'serve', serve, opts: { ...base, ...target(tokens), port }, flags };
+  const https = bool(tokens, 'https') ? { https: true as const } : {};
+  return { kind: 'serve', serve, opts: { ...base, ...target(tokens), port, ...https }, flags };
 }
 
-/** `fudic add <module>` (BUG-50 §4.6): `--project`, and `--locales` with `i18n`. */
+/** `fudic add <module>` (BUG-50 §4.6): `--project`, `--locales` with `i18n`, and `agent <agent> [--only]` (CLI-20). */
 function parseAdd(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
-  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'locales'], 'add');
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'locales', 'site', 'only'], 'add');
   if (unknown !== null) return unknown;
   const [module] = rest;
   if (module === undefined) {
-    return fail({ problem: 'add-needs-module' }, 'add', 'it adds di, forms, http, i18n or a library of the workspace: fudic add forms');
+    return fail({ problem: 'add-needs-module' }, 'add', 'it adds di, forms, http, i18n, a library of the workspace or the MCP file of an agent: fudic add forms');
   }
   const locales = list(tokens, 'locales');
   if (locales !== null && module !== 'i18n') {
     return fail({ problem: 'unknown-flag', name: 'locales' }, 'add', 'the locales are those of fudic add i18n --locales es,en');
   }
-  return { kind: 'add', module, opts: { ...base, ...target(tokens), locales: locales ?? [] }, flags };
+  const site = tokens.flags.get('site')?.at(-1);
+  if (site !== undefined && module !== 'i18n') {
+    return fail({ problem: 'unknown-flag', name: 'site' }, 'add', 'the site is that of fudic add i18n --site https://example.com');
+  }
+  const only = bool(tokens, 'only');
+  if (only && module !== 'agent') {
+    return fail({ problem: 'unknown-flag', name: 'only' }, 'add', 'it leaves one agent configured: fudic add agent cursor --only');
+  }
+  const agent = module === 'agent' ? rest[1] : undefined;
+  return {
+    kind: 'add',
+    module,
+    opts: { ...base, ...target(tokens), locales: locales ?? [], ...(site === undefined ? {} : { site }), ...(agent === undefined ? {} : { agent }), only },
+    flags,
+  };
 }
 
-/** `fudic test` and `fudic spec` (BUG-50 §3.1): no argument; `--project`. */
+/** `fudic test`, `fudic spec` (BUG-50 §3.1) and `fudic build` (CLI-11): no argument; `--project`. */
 function parseCheck(check: CheckKind, tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
   const unknown = unknownFlag(tokens, [...GLOBAL, 'project'], check);
   if (unknown !== null) return unknown;
@@ -385,6 +448,35 @@ function parseHistory(
   return { kind: 'accept', piece, text, opts: base, flags };
 }
 
+/**
+ * `fudic guide list` and `fudic guide eject [name…] [--all]` (SDD-89 §3.7). `eject` with no names
+ * and no `--all` is not an error here: in a terminal it asks, and `run` decides that.
+ */
+function parseGuide(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
+  const [action, ...names] = rest;
+  if (action === 'list') {
+    const unknown = unknownFlag(tokens, [...GLOBAL, 'project'], 'guide');
+    if (unknown !== null) return unknown;
+    if (names[0] !== undefined) return fail({ problem: 'unexpected-argument', command: 'guide list', value: names[0] }, 'guide', 'fudic guide list takes no name');
+    return { kind: 'guide-list', opts: { ...base, ...target(tokens) }, flags };
+  }
+  if (action === 'eject') {
+    const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'all'], 'guide');
+    if (unknown !== null) return unknown;
+    return { kind: 'guide-eject', names, opts: { ...base, ...target(tokens), all: bool(tokens, 'all') }, flags };
+  }
+  // `fudic dev`, with the banner pointing at the guide's page (CLI-43).
+  if (action === 'show') {
+    const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'port'], 'guide');
+    if (unknown !== null) return unknown;
+    if (names[0] !== undefined) return fail({ problem: 'unexpected-argument', command: 'guide show', value: names[0] }, 'guide', 'fudic guide show takes no name');
+    const port = number(tokens, 'port', FRONT_PORT.dev);
+    if (port === undefined) return fail({ problem: 'port' }, 'guide', `e.g. --port ${FRONT_PORT.dev}`);
+    return { kind: 'serve', serve: 'dev', page: GUIDE_PAGE, opts: { ...base, ...target(tokens), port }, flags };
+  }
+  return fail({ problem: 'needs-argument', command: 'guide', what: 'list, eject or show' }, 'guide', 'fudic guide list   the pieces of the guide', 'fudic guide eject input tokens   make them your own', 'fudic guide show   see it in the browser');
+}
+
 /** A numeric flag, or `undefined` when what was given is not one. */
 function number(tokens: Tokens, name: string, fallback: number): number | undefined {
   const raw = single(tokens, name, String(fallback));
@@ -393,7 +485,7 @@ function number(tokens: Tokens, name: string, fallback: number): number | undefi
 }
 
 function parseNew(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
-  const unknown = unknownFlag(tokens, [...GLOBAL, 'pm', 'no-install', 'no-git', 'no-sw', 'layout', 'target', 'id', 'prefix', 'workspace', 'app', 'uses', 'lib', 'locale'], 'new');
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'pm', 'no-install', 'no-git', 'sw', 'layout', 'target', 'id', 'prefix', 'workspace', 'app', 'uses', 'lib', 'locale', 'bare'], 'new');
   if (unknown !== null) return unknown;
 
   const name = rest[0];
@@ -420,10 +512,12 @@ function parseNew(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
     pm: pm as PackageManager,
     install: !bool(tokens, 'no-install'),
     git: !bool(tokens, 'no-git'),
-    sw: !bool(tokens, 'no-sw'),
+    // No Service Worker unless asked for: `fudic g sw` adds one later.
+    sw: bool(tokens, 'sw'),
     layout,
     target: single(tokens, 'target', 'static'),
     ...locale(tokens),
+    ...(bool(tokens, 'bare') ? { bare: true } : {}),
   };
   const uses = list(tokens, 'uses') ?? [];
   const libs = list(tokens, 'lib') ?? [];
@@ -435,7 +529,7 @@ function parseNew(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
   }
   const named = tokens.flags.has('app');
   // What only an app has, asked of a workspace with none.
-  for (const flag of ['uses', 'layout', 'locale'] as const) {
+  for (const flag of ['uses', 'layout', 'locale', 'bare', 'sw'] as const) {
     if (!named && tokens.flags.has(flag)) {
       return fail({ problem: 'unknown-flag', name: flag }, 'new', `--${flag} is about the first app: add --app <name>`);
     }
@@ -477,11 +571,13 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
     if (unknown !== null) return unknown;
     return { kind: 'showcase', opts: { ...base, ...(name === undefined ? {} : { library: name }), app: single(tokens, 'app', 'showcase') }, flags };
   }
-  // `g guide` alone is the library `guide`, or the app's own guide: its name is optional too.
+  // `g guide` is `fudic guide eject --all` (SDD-89 §3.7): every file of the guide, made the
+  // project's own, and the dependency on @fudic/guide kept. It takes no name.
   if (type === 'guide') {
-    const unknown = unknownFlag(tokens, [...GLOBAL, 'dir'], topic);
+    const unknown = unknownFlag(tokens, [...GLOBAL, 'project'], topic);
     if (unknown !== null) return unknown;
-    return { kind: 'guide', name: name ?? GUIDE_NAME, opts: { ...base, dir: single(tokens, 'dir', LIBS_DIR) }, flags };
+    if (name !== undefined) return fail({ problem: 'unexpected-argument', command: 'generate guide', value: name }, topic, 'fudic g guide takes no name: it extracts every file of the guide');
+    return { kind: 'guide-eject', names: [], opts: { ...base, ...target(tokens), all: true }, flags };
   }
   // `g error-page` has no name: a project has one error page, in a place fixed by its kind (SDD-87).
   if (type === 'error-page') {
@@ -490,13 +586,20 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
     const layout = tokens.flags.get('layout')?.at(-1);
     return { kind: 'error-page', opts: { ...base, ...target(tokens), ...(layout !== undefined ? { layout } : {}) }, flags };
   }
+  // `g sw` has no name: an app has one Service Worker, declared by its `sw.json` and `sw.headers`.
+  if (type === 'sw') {
+    const unknown = unknownFlag(tokens, [...GLOBAL, 'project'], topic);
+    if (unknown !== null) return unknown;
+    if (name !== undefined) return fail({ problem: 'unexpected-argument', command: 'generate sw', value: name }, topic, 'fudic g sw takes no name: an app has one Service Worker');
+    return { kind: 'sw', opts: { ...base, ...target(tokens) }, flags };
+  }
   if (name === undefined) {
     return fail({ problem: 'generate-needs-name', type }, topic, `e.g. fudic g ${type} ${EXAMPLE[type]}`);
   }
 
   switch (type) {
     case 'app': {
-      const unknown = unknownFlag(tokens, [...GLOBAL, 'dir', 'id', 'prefix', 'no-sw', 'uses', 'base', 'layout', 'locale'], topic);
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'dir', 'id', 'prefix', 'sw', 'uses', 'base', 'layout', 'locale'], topic);
       if (unknown !== null) return unknown;
       const opts: AppOptions = {
         ...base,
@@ -505,7 +608,7 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
         // name: both of those move, and a moved id leaves caches nobody purges (§4.4).
         id: single(tokens, 'id', name),
         prefix: single(tokens, 'prefix', prefixOf(name)),
-        sw: !bool(tokens, 'no-sw'),
+        sw: bool(tokens, 'sw'),
         uses: list(tokens, 'uses') ?? [],
         layout: layoutChoice(tokens),
         ...locale(tokens),
@@ -548,14 +651,30 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
       return { kind: 'pipe', name, opts: { ...base, ...target(tokens), on: single(tokens, 'on', 'str') }, flags };
     }
 
-    case 'style': {
-      const unknown = unknownFlag(tokens, [...GLOBAL, 'project'], topic);
+    case 'middleware': {
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'client', 'server'], topic);
       if (unknown !== null) return unknown;
-      return { kind: 'style', name, opts: { ...base, ...target(tokens) }, flags };
+      return { kind: 'middleware', name, opts: { ...base, ...target(tokens), client: bool(tokens, 'client'), server: bool(tokens, 'server') }, flags };
+    }
+
+    case 'rule': {
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'runs'], topic);
+      if (unknown !== null) return unknown;
+      const runs = single(tokens, 'runs', 'both');
+      if (runs !== 'both' && runs !== 'server' && runs !== 'remote') {
+        return fail({ problem: 'rule-runs', value: runs }, topic, 'use --runs both, server or remote');
+      }
+      return { kind: 'rule', name, opts: { ...base, ...target(tokens), runs }, flags };
+    }
+
+    case 'style': {
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'chosen'], topic);
+      if (unknown !== null) return unknown;
+      return { kind: 'style', name, opts: { ...base, ...target(tokens), chosen: bool(tokens, 'chosen') }, flags };
     }
 
     case 'component': {
-      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'in', 'no-style', 'slot', 'skip-test', 'skip-spec'], topic);
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'in', 'no-style', 'slot', 'skip-test', 'skip-spec', 'purpose'], topic);
       if (unknown !== null) return unknown;
       const opts: ComponentOptions = {
         ...base,
@@ -567,11 +686,11 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
         test: !bool(tokens, 'skip-test'),
         spec: !bool(tokens, 'skip-spec'),
       };
-      return { kind: 'component', tag: name, opts, flags };
+      return { kind: 'component', tag: name, opts, flags, ...purposeOf(tokens) };
     }
 
     case 'page': {
-      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'layout', 'server', 'sections', 'skip-test'], topic);
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'layout', 'server', 'sections', 'skip-test', 'purpose'], topic);
       if (unknown !== null) return unknown;
       const forced = tokens.flags.get('layout')?.at(-1);
       const opts: PageOptions = {
@@ -583,11 +702,11 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
         sections: list(tokens, 'sections'),
         test: !bool(tokens, 'skip-test'),
       };
-      return { kind: 'page', route: name, opts, flags };
+      return { kind: 'page', route: name, opts, flags, ...purposeOf(tokens) };
     }
 
     case 'layout': {
-      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'sections', 'no-head', 'skip-test'], topic);
+      const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'dir', 'sections', 'no-head', 'no-style', 'skip-test'], topic);
       if (unknown !== null) return unknown;
       const opts: LayoutOptions = {
         ...base,
@@ -596,6 +715,7 @@ function parseGenerate(tokens: Tokens, rest: readonly string[], base: Base, flag
         sections: list(tokens, 'sections') ?? [],
         head: !bool(tokens, 'no-head'),
         test: !bool(tokens, 'skip-test'),
+        style: !bool(tokens, 'no-style'),
       };
       return { kind: 'layout', name, opts, flags };
     }

@@ -106,6 +106,32 @@ async function appendLine(piece: Piece, event: HistoryEvent, opts: BaseOptions, 
 
 const refused = (errors: readonly CliError[]): Plan => ({ changes: [], commands: [], diagnostics: [], errors });
 
+/**
+ * `fudic g component|page --purpose "<text>"`: the plan, and the `started` line the new piece's
+ * history begins with — the person who ran it and why it exists, as the MCP records it. A plan
+ * that creates no `.fud` (refused, or the piece already there) is left as it is.
+ */
+export async function withPurpose(
+  plan: Plan,
+  purpose: string,
+  opts: BaseOptions,
+  io: ReadIo = nodeReadIo(),
+  deps: HistoryDeps = nodeHistoryDeps(),
+): Promise<Plan> {
+  const created = plan.changes.find((change) => change.kind === 'create' && change.path.endsWith('.fud'));
+  if (created === undefined) return plan;
+  const unit = toPosix(absolute(opts.cwd, created.path));
+  // A component or a page is planned only inside a project: its `fudic.json` is above it.
+  const root = nearestWith(unit.slice(0, unit.lastIndexOf('/')), CONFIG_FILE, io)!;
+  const piece: Piece = { root, unit, name: '' };
+  const history = historyIo(root, io, deps);
+  const event: HistoryEvent = { kind: 'started', by: await personOf(root, deps), text: purpose };
+  const line = await appendLine(piece, event, opts, io, history);
+  // A plan with no report of its own lists its files, and the `.fudlog` is one of them.
+  const report = plan.report === undefined ? {} : { report: [...plan.report, '', `Its history starts in ${line.path}: "${purpose}"`] };
+  return { ...plan, changes: [...plan.changes, line], ...report };
+}
+
 /** `fudic approve <piece>`: an `approved` line with the person, the criteria and the hash of now. */
 export async function planApprove(
   written: string,
@@ -151,7 +177,7 @@ export async function planAccept(
   const event: HistoryEvent = { kind: 'accepted', by: await personOf(piece.root, deps), text, tag };
   return {
     changes: [await appendLine(piece, event, opts, io, history)],
-    commands: [{ command: 'git', args: ['tag', tag], dir: relativeTo(absolute(opts.cwd, '.'), piece.root) }],
+    commands: [{ command: 'git', args: ['tag', tag], dir: relativeTo(absolute(opts.cwd, '.'), piece.root) || '.' }],
     diagnostics: [],
     errors: [],
   };

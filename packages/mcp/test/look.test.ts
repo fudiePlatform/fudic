@@ -9,7 +9,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import type { BrowserLook, PaintedCase } from '@fudic/workbench';
+import type { BrowserLook, LookedCase, PaintedCase } from '@fudic/workbench';
 import { Checks } from '../src/checks.js';
 import type { Runners } from '../src/fudic.js';
 import { LOOKS_DIR, lookDir, lookTool, type LookDeps } from '../src/look.js';
@@ -58,7 +58,7 @@ function bench(answer: BrowserLook): LookDeps & { asked: unknown[] } {
   return { asked, runners: async () => ({ lookInBrowser }) };
 }
 
-const looked = (painted: readonly PaintedCase[], cases = painted.map((p) => p.name)): BrowserLook => ({ kind: 'looked', cases, painted });
+const looked = (painted: readonly LookedCase[], cases = painted.map((p) => p.name)): BrowserLook => ({ kind: 'looked', cases, painted });
 
 const codes = (answer: Answer): readonly string[] => (answer.diagnostics ?? []).map((d) => d.code);
 const cases = (answer: Answer): readonly Record<string, unknown>[] => answer.body['cases'] as Record<string, unknown>[];
@@ -86,7 +86,9 @@ describe('what fudic_look refuses', () => {
     expect(codes(await lookTool(project(), checks, queue, { piece: '../x.fud' }, bench(looked([]))))).toEqual(['FUD1400']);
     const answer = await lookTool(project(), checks, queue, { piece: 'src/components/app-nope' }, bench(looked([])));
     expect([codes(answer), answer.failed]).toEqual([['FUD1405'], true]);
-  });
+    // The first call of the file mounts the project's TypeScript program, as every tool's first call
+    // does now (finding 152): seconds, more on a loaded machine.
+  }, 60_000);
 
   it('a route: FUD1426, before any browser (criterion 13)', async () => {
     const deps = bench(looked([]));
@@ -152,14 +154,15 @@ describe('a look, approved, and its change (criteria 11–13)', { timeout: 60_00
         })),
       },
     });
+    // Nothing approved before: no before to show (finding 152).
     expect(answer.next).toBe(
-      'Show the user the before and after of app-card and ask whether they approve its look. Only if they do, call fudic_record { event: "look" }.',
+      'Show the user the shots of app-card and ask whether they approve its look. Only if they do, call fudic_record { event: "look" }.',
     );
   });
 
   it('once the user approves it, the look is recorded and the phase is done (criterion 11)', async () => {
     const answer = await recordEvent(project(), checks, { piece: PIECE, event: 'look' });
-    expect(answer.body).toEqual({ piece: PIECE, recorded: ['look'], hash: hashNow() });
+    expect(answer.body).toEqual({ piece: PIECE, recorded: ['look'], hash: hashNow(), state: { phase: 'criteria', approval: 'none', look: 'valid' } });
     const history = readFileSync(join(app.root, 'src/components/app-card/app-card.fudlog'), 'utf8');
     expect(history).toMatch(new RegExp(`look\\s+by \\S+\\s+hash ${hashNow()}`, 'u'));
     expect((await unit()).look).toBe('valid');
@@ -208,20 +211,24 @@ describe('a look, approved, and its change (criteria 11–13)', { timeout: 60_00
   });
 
   it('a case that is no JSON, one that threw, one with errors in its page, one with nothing to photograph', async () => {
-    const painted: PaintedCase[] = [
+    const painted: LookedCase[] = [
       { name: 'signal', notJson: 'count' },
       { name: 'broken', error: 'the page answered 500' },
       { name: 'noisy', outline: '', html: '', png: png('N'), errors: ['TypeError: x is undefined'] },
       { name: 'empty', outline: '', html: '', errors: [] },
+      // Several groups of services and none named after it: not painted (finding 149).
+      { name: 'provided', groups: ['guest', 'member'] },
       shot('destacada', 'B1'),
     ];
     const answer = await lookTool(project(), checks, queue, { piece: PIECE, cases: painted.map((p) => p.name) }, bench(looked(painted)));
-    expect(codes(answer)).toEqual(['FUD1428', 'FUD1420', 'FUD1420', 'FUD1420']);
+    expect(codes(answer)).toEqual(['FUD1428', 'FUD1420', 'FUD1420', 'FUD1420', 'FUD1430']);
     expect(answer.diagnostics?.map((d) => d.message).slice(1)).toEqual([
       'app-card (broken) threw while rendering: the page answered 500',
       'app-card (noisy) threw while rendering: TypeError: x is undefined',
       'app-card (empty) threw while rendering: it drew nothing to photograph',
+      'the fixture of <app-card> has 2 groups of services and none is named after the case "provided": give one of them (guest, member), or name one after the case',
     ]);
+    expect(answer.diagnostics?.[4]).toMatchObject({ file: expect.stringMatching(/app-card\.fixture\.ts$/u) as unknown });
     expect(cases(answer)).toEqual([{ case: 'destacada', criteria: [], verdict: 'same' }]);
     expect(answer.failed).toBeUndefined();
   });
@@ -310,11 +317,12 @@ describe('the criteria of each case', () => {
 
 describe('with the bench of the project, in its browser', () => {
   it('a case photographed for real: a PNG in the folder of the hash of now', async () => {
-    const answer = await lookTool(project(), checks, queue, { piece: PIECE, cases: ['minima'] });
+    // A case of the real fixture of examples/basic, which names them in English.
+    const answer = await lookTool(project(), checks, queue, { piece: PIECE, cases: ['minimal'] });
     expect(codes(answer)).toEqual([]);
-    const [minima] = cases(answer);
-    expect(minima?.['case']).toBe('minima');
-    const file = join(lookDir(app.root, 'app-card', hashNow()), 'minima.png');
+    const [minimal] = cases(answer);
+    expect(minimal?.['case']).toBe('minimal');
+    const file = join(lookDir(app.root, 'app-card', hashNow()), 'minimal.png');
     // The signature of a PNG: what the bench photographed is an image.
     expect(readFileSync(file).subarray(1, 4).toString('latin1')).toBe('PNG');
   }, 120_000);

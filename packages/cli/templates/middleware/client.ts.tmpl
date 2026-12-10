@@ -1,0 +1,5 @@
+import { {{symbol}} } from 'fudic:{{id}}';
+
+// Around the request of each call that uses {{name}}, in the browser: set a header, or decide
+// what to do with the response.
+{{symbol}}.client((ctx, next) => next(ctx));

@@ -1,0 +1,148 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>El formulario · Fudic</title>
+  <meta name="description" content="Un formulario de Fudic se declara una vez en el .fudapi, con sus tipos y sus reglas, y el navegador y el servidor lo construyen desde esa misma declaración.">
+  <link rel="canonical" href="https://fudic.dev/docs/forms">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="El formulario · Fudic">
+  <meta property="og:description" content="Una declaración, los dos extremos: el modelo de formularios de Fudic.">
+  <meta property="og:url" content="https://fudic.dev/docs/forms">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("forms")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#one-declaration">Una declaración, los dos extremos</a></li>
+        <li><a href="#declare">Declararlo</a></li>
+        <li><a href="#types">El tipo de cada campo</a></li>
+        <li><a href="#groups">Grupos</a></li>
+        <li><a href="#read">Leerlo y escribirlo</a></li>
+        <li><a href="#state">El estado de un campo</a></li>
+        <li><a href="#test">Probarlo</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>El formulario</h1>
+
+<p>Un formulario de Fudic se declara con <code>form</code> en un <code>.fudapi</code>, junto a las funciones de servidor que lo reciben (<a href="/docs/server#declarations">lo que se declara en un <code>.fudapi</code></a>). Sus reglas se declaran en el mismo fichero (<a href="/docs/server/rules">Reglas y patrones</a>). Enviarlo es como llamar a cualquier función de servidor: no hace falta <code>fetch</code> ni convertir datos. Los dos lados lo validan desde la misma declaración (<a href="/docs/server#why">Por qué existe el <code>.fudapi</code></a>).</p>
+
+<p>No es un elemento ni un componente: es un modelo con campos, tipos, valores iniciales, reglas y textos de error. La vista lo enlaza a un <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form" target="_blank" rel="noopener"><code>&lt;form&gt;</code></a> estándar, y el servidor lo usa para validar lo que llega.</p>
+
+<h2 id="one-declaration">Una declaración, los dos extremos</h2>
+
+<p>Un formulario se valida dos veces: en el navegador, para avisar al usuario, y en el servidor, porque no puede fiarse de lo que llega. Las dos validaciones tienen que decir lo mismo.</p>
+
+<p>En React, Vue o Angular, el esquema vive en el cliente (Zod, VeeValidate, los <code>Validators</code> de Angular), y el servidor escribe el suyo. En Fudic se declara una vez, y los dos extremos lo construyen desde esa declaración.</p>
+
+<h2 id="declare">Declararlo</h2>
+
+<p><code>fudic g form person</code> lo crea en <code>src/forms/</code>, con su test. Cada campo lleva su tipo, su valor inicial y, debajo, sus reglas con el texto de su error:</p>
+
+<ui-code>
+<pre><code>form personForm
+  name  str = ""
+    required             "Enter the name."
+  email  str = ""
+    pattern email        "That email does not look valid."
+  age  u8
+    min 18               "Must be at least &#123;n&#125; years old."
+  active  bool = true</code></pre>
+</ui-code>
+
+<p>Las reglas se comprueban en orden y la comprobación se detiene en la primera que falla, así que un campo tiene un solo error (<a href="/docs/forms/validation">Validación y validez</a>).</p>
+
+<p>Una vista ve el formulario cuando enlaza su <code>.fudapi</code>, con <code>&lt;link rel="server" href="../forms/person.fudapi"&gt;</code>. Desde TypeScript se importa: <code>import &#123; personForm &#125; from "fudic:forms/person"</code>.</p>
+
+<h2 id="types">El tipo de cada campo</h2>
+
+<p>Los tipos son los del <code>.fudapi</code> (<a href="/docs/server/types">Tipos</a>), y en un formulario hacen dos cosas:</p>
+
+<ul>
+  <li><strong>Validan.</strong> Un <code>u8</code> va de 0 a 255, así que rechaza 300 sin escribir ninguna regla. El texto de ese error se escribe con <code>range "Between &#123;min&#125; and &#123;max&#125;."</code>.</li>
+  <li><strong>Deciden cómo viaja.</strong> Un <code>u8</code> ocupa un byte al enviarse (<a href="/docs/forms/submitting#wire">Enviar al servidor</a>).</li>
+</ul>
+
+<p>Un campo sin <code>=</code> empieza vacío: <code>""</code>, <code>null</code>, <code>false</code> o <code>[]</code>, según su tipo. Los ficheros tienen su página (<a href="/docs/forms/files">Ficheros</a>).</p>
+
+<h2 id="groups">Grupos</h2>
+
+<p>Un grupo es un formulario dentro de otro, con sus propias reglas, como «las dos contraseñas coinciden». En la vista se enlaza a un <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset" target="_blank" rel="noopener"><code>&lt;fieldset&gt;</code></a>:</p>
+
+<ui-code>
+<pre><code>form userForm
+  access  group
+    password  str = ""
+    repeat    str = ""
+    summary
+      require mismatch  password == repeat  "The passwords do not match."</code></pre>
+</ui-code>
+
+<h2 id="read">Leerlo y escribirlo</h2>
+
+<p>Un campo se lee llamándolo y se escribe con <code>set</code>, como un <a href="/docs/reactivity">signal</a>:</p>
+
+<ui-code>
+<pre><code>personForm.name.set("Ada");
+personForm.name();       // "Ada"
+personForm.$value();     // &#123; name: "Ada", email: "", age: null, active: true &#125;</code></pre>
+</ui-code>
+
+<p>Los métodos del formulario entero empiezan por <code>$</code>, para no chocar con el nombre de ningún campo: <code>$value()</code>, <code>$valid()</code>, <code>$reset()</code>.</p>
+
+<ul id="write">
+  <li><code>$set(&#123; … &#125;)</code> escribe todos los campos, y falla si falta uno.</li>
+  <li><code>$patch(&#123; … &#125;)</code> escribe solo los que recibe.</li>
+  <li><code>$reset()</code> vuelve a los valores iniciales y borra los errores.</li>
+</ul>
+
+<p><code>$set</code> y <code>$patch</code> son operaciones distintas para que un objeto incompleto no vacíe en silencio los campos que faltan.</p>
+
+<h2 id="state">El estado de un campo</h2>
+
+<p>Cada campo tiene su propio estado, y cada dato se lee llamando a su función:</p>
+
+<ul>
+  <li><code>message()</code>: el texto de su error, o <code>""</code>. <code>errors()</code> da el error con el código de la regla.</li>
+  <li><code>touched()</code>: si el usuario ya ha pasado por él.</li>
+  <li><code>dirty()</code>: si su valor ya no es el inicial.</li>
+  <li><code>valid()</code>: si cumple las reglas, sin mostrar nada (<a href="/docs/forms/validation#validity">Validez</a>).</li>
+  <li><code>pending()</code>: si espera a una regla del servidor (<a href="/docs/forms/validation#remote">Reglas remotas</a>).</li>
+</ul>
+
+<p id="copies">Un formulario no tiene DOM, así que el mismo modelo funciona en el navegador, en el servidor y en un test. El servidor valida cada envío sobre una copia nueva, para que dos peticiones no se pisen (<a href="/docs/forms/submitting#server">En el servidor</a>).</p>
+
+<h2 id="test">Probarlo</h2>
+
+<p>Como no tiene DOM, se prueba sin navegador, con <code>fudic test</code>:</p>
+
+<ui-code>
+<pre><code>import &#123; expect, test &#125; from "vitest";
+import &#123; personForm &#125; from "fudic:forms/person";
+
+test("asks for the name", async () =&gt; &#123;
+  expect(await personForm.$validate()).toBe(false);
+  personForm.name.set("Ada");
+  expect(await personForm.$validate()).toBe(true);
+&#125;);</code></pre>
+</ui-code>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms" target="_blank" rel="noopener">Formularios web</a>: la guía de los formularios del HTML.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset" target="_blank" rel="noopener"><code>&lt;fieldset&gt;</code></a>: agrupar campos con un nombre.</li>
+</ul>
+
+@render pager(prev: "/docs/routing/early-hints", prevTitle: "Early hints", next: "/docs/forms/binding", nextTitle: "Enlazar la vista")

@@ -178,8 +178,19 @@ describe('the functions of a .fudapi in dev', () => {
   it('a new .fudapi rewrites the types and is served', async () => {
     writeFileSync(join(app.root, 'src/routes/extra.fudapi'), 'get ping\n  -> str\n');
     app.server.watcher.emit('add', join(app.root, 'src/routes/extra.fudapi'));
-    expect(existsSync(join(app.root, '.fudic/api/routes/extra.d.ts'))).toBe(true);
+    await expect.poll(() => existsSync(join(app.root, '.fudic/api/routes/extra.d.ts'))).toBe(true);
     expect(app.sent).toContainEqual({ type: 'full-reload', path: '*' });
+  });
+
+  it('a .fudapi written in two goes is read whole: the watcher says only the first (finding 67)', async () => {
+    const file = join(app.root, 'src/routes/later.fudapi');
+    const types = join(app.root, '.fudic/api/routes/later.d.ts');
+    writeFileSync(file, '');
+    app.server.watcher.emit('add', file);
+    // The text a moment later, as `cat >` writes it, with no event of its own.
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    writeFileSync(file, 'get pong\n  -> str\n');
+    await expect.poll(() => existsSync(types) && readFileSync(types, 'utf8').includes('pong')).toBe(true);
   });
 });
 

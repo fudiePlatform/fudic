@@ -68,6 +68,14 @@ describe('server.mjs', () => {
     expect(() => app.module('/b')).toThrow('no render module for /b');
   });
 
+  it('a route the build only prerendered (paramFallback: notFound) says so; any other does not (finding 16)', async () => {
+    const { mod } = await load(
+      { routes: [{ pattern: '/blog/:slug', hints: [], file: 'a.js', prerenderedOnly: true }, { pattern: '/a', hints: [], file: 'a.js' }] },
+      { 'a.js': page('a') },
+    );
+    expect(mod.createApp(none).routes().map((r) => r.prerenderedOnly)).toEqual([true, undefined]);
+  });
+
   it('prerendered is what the host gives it', async () => {
     const { mod } = await load({});
     const app = mod.createApp({ prerendered: async (path) => (path === '/x' ? '<p>x</p>' : null) });

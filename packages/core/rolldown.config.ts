@@ -57,8 +57,7 @@ const published = (pkg: string, piece: string): string =>
  *
  * A module with one consumer gets no piece and travels inside the piece that reaches it —
  * `batch` inside `signal`, whose entry therefore re-exports it, because being INSIDE a piece
- * is not the same as being reachable FROM it. `strategy` is the declared exception: a route
- * strategy is read out of the source by the compiler and never reaches a browser.
+ * is not the same as being reachable FROM it.
  *
  * Three of these are STARTUP pieces (§3.4) and their entry lives in `bundle/`, where the
  * uniform `install` name is added without `dist` or the coverage denominator of `src/**`

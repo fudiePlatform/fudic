@@ -54,6 +54,7 @@ export {
 } from './form.js';
 export {
   rule,
+  askRemoteRulesHere,
   camel,
   remoteRule,
   runRulesWith,

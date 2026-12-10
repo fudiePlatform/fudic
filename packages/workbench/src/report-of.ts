@@ -45,7 +45,7 @@ export interface CriterionReport {
   readonly at: FilePosition;
   readonly verdict: Verdict;
   readonly ms: number;
-  /** The first `then` that answered false. Only when the verdict is `fail`. */
+  /** The step that answered false: a `then`, or a `given` or `when` that stopped it. Only when the verdict is `fail`. */
   readonly failed?: FailedStep;
   /** Why it could not run, or the step that threw. Only when the verdict is `error`. */
   readonly broken?: BrokenRun;
@@ -157,9 +157,9 @@ function sourceRef(result: CriterionResult, source: ReportSource, step: number):
   return { at: { file, line: Number(line), column: Number(column) }, quote: quote.trim() };
 }
 
-/** A `then` that answered false. */
+/** A step that answered false: a `then`, or a `given` or a `when` that stopped the criterion. */
 function isRed(step: StepResult): step is StepPassed {
-  return step.block === 'then' && 'pass' in step && !step.pass;
+  return 'pass' in step && !step.pass;
 }
 
 /**

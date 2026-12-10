@@ -1,0 +1,109 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Pipes · Fudic</title>
+  <meta name="description" content="Pipes en Fudic: los formatos que trae Fudic sobre Intl (fechas, números, monedas, porcentajes, tiempo relativo y listas) y cómo escribir uno propio que formatea igual en el servidor y en el navegador.">
+  <link rel="canonical" href="https://fudic.dev/docs/server/pipes">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Pipes · Fudic">
+  <meta property="og:description" content="Los pipes de Fudic y cómo se escribe uno propio.">
+  <meta property="og:url" content="https://fudic.dev/docs/server/pipes">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("server-pipes")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#what">Qué es un pipe</a></li>
+        <li><a href="#catalog">Los que trae Fudic</a></li>
+        <li><a href="#own">Escribir un pipe</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Pipes</h1>
+
+<h2 id="what">Qué es un pipe</h2>
+
+<p>Un pipe convierte un valor en el texto que se pinta, en el idioma de la página: <code>@@(total() | euros)</code> escribe <code>1.234,50 €</code> en una página en español y <code>€1,234.50</code> en una en inglés. Se aplica en la vista con <code>|</code> (<a href="/docs/template-syntax/expressions#pipes">Expresiones</a>).</p>
+
+<p>Da el mismo texto en el servidor y en el navegador. Un <code>toLocaleDateString()</code> escrito a mano depende de cada máquina, y la página cambiaría al hidratarse.</p>
+
+<h2 id="catalog">Los que trae Fudic</h2>
+
+<p><code>@@fudic/core</code> trae seis, sobre <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl" target="_blank" rel="noopener"><code>Intl</code></a>, el estándar de JavaScript para formatear según el idioma. Sus opciones son las de <code>Intl</code>:</p>
+
+<ul>
+  <li><code>date(options)</code>: una fecha.</li>
+  <li><code>number(options)</code>: un número.</li>
+  <li><code>currency("EUR")</code>: un importe.</li>
+  <li><code>percent()</code>: una fracción, <code>0.25</code> es «25 %».</li>
+  <li><code>relativeTime("day")</code>: <code>-1</code> es «ayer».</li>
+  <li><code>list()</code>: «Ana, Luis y Marta».</li>
+</ul>
+
+<ui-code>
+<pre><code>@@code &#123;
+  import &#123; date &#125; from "@@fudic/core";
+
+  const day = date(&#123; dateStyle: "long", timeZone: "Europe/Madrid" &#125;);
+&#125;
+
+&lt;p&gt;Published on @@(post.published | day)&lt;/p&gt;</code></pre>
+</ui-code>
+
+<p><code>date</code> exige <code>timeZone</code>: sin ella, el servidor y el navegador formatearían la misma fecha en zonas distintas.</p>
+
+<p id="locale">El idioma no se le pasa al pipe: lo pone la página. Con varios idiomas, cada página se compila en el suyo.</p>
+
+<h2 id="own">Escribir un pipe</h2>
+
+<p>Para un formato que <code>Intl</code> no trae, <code>fudic g pipe initials --on str</code> crea tres ficheros en <code>src/pipes/</code>: la declaración, la implementación y su test.</p>
+
+<ui-code>
+<pre><code># The initials of a name: "ada lovelace" → "AL".
+pipe initials
+  on str</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>import &#123; initials &#125; from "fudic:pipes/initials";
+
+export default initials.implement((value, locale) =&gt;
+  value.split(/\s+/u).map((w) =&gt; w.charAt(0).toLocaleUpperCase(locale)).join(""),
+);</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>@@code &#123;
+  import initials from "../pipes/initials";
+&#125;
+
+&lt;span class="avatar"&gt;@@(user.name | initials)&lt;/span&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>src/pipes</code> no es ni de servidor ni de navegador</strong>: su código se ejecuta en los dos.</li>
+  <li><strong>Usa el idioma que recibes</strong>, no uno fijo: no todos los idiomas pasan a mayúsculas igual.</li>
+  <li id="params"><strong>Un pipe puede recibir parámetros</strong>, declarados con su tipo (<code>max u16</code>). Entonces se configura como los de Fudic: <code>const corto = truncar(&#123; max: 40 &#125;)</code>.</li>
+  <li id="library"><strong>Una librería publica sus pipes igual</strong>, y una app los importa por el nombre del paquete.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl" target="_blank" rel="noopener"><code>Intl</code></a>: el formateo según el idioma.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank" rel="noopener"><code>Intl.DateTimeFormat</code></a>: las opciones de <code>date</code>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat" target="_blank" rel="noopener"><code>Intl.NumberFormat</code></a>: las de <code>number</code>, <code>currency</code> y <code>percent</code>.</li>
+</ul>
+
+@render pager(prev: "/docs/server/rules", prevTitle: "Reglas y patrones", next: "/docs/server/session", nextTitle: "Sesión y cookies")

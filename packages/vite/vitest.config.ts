@@ -1,8 +1,14 @@
 import { defineConfig } from 'vitest/config';
+import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
+  // The real name of the folder, drive letter in upper case: VS Code opens it as `c:\`, and a
+  // module id in one case and its mock in the other are two modules (plugin.test.ts).
+  root: realpathSync.native(fileURLToPath(new URL('.', import.meta.url))),
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     include: ['test/**/*.test.ts'],
     // The first request to a dev server compiles the page cold: 1-4s alone, and over the 5s
     // default once `pnpm -r test` or coverage has the CPUs.
@@ -17,8 +23,12 @@ export default defineConfig({
         // New code is born at 100 (SDD-00): `swbuild.ts` arrived with BUG-03, so the
         // floor it was written under is the one it keeps.
         'src/swbuild.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // New code is born at 100 (CLAUDE.md): Subresource Integrity (finding 128).
+        'src/sri.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         // SDD-84: the app's headers in the build, born at 100.
         'src/headers.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // Finding 1 of the website: the preview compresses what it serves, born at 100.
+        'src/compress.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         // The project's style guide, read by the host (SDD-42), and the registry that names
         // every file a `.fud` links (BUG-40). Same rule, same floor, from their first commit.
         'src/styles.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },

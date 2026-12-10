@@ -29,7 +29,7 @@ import { FUD0870, FUD0871, type SourceDiagnostic as Diagnostic } from '@fudic/di
 import { nodeFileSystem, type CheckFs } from './files.js';
 import { describeFud, FudIndex } from './fud-index.js';
 import { fudicDiagnostics } from './fudic-diagnostics.js';
-import { baselineContextOf } from '@fudic/config';
+import { baselineContextOf, type BaselineJudged } from '@fudic/config';
 import { fudBaselineDiagnostics, moduleBaselineDiagnostics } from './baseline.js';
 import { fudTrustedTypesDiagnostics, moduleTrustedTypesDiagnostics, requiresTrustedTypes } from './trusted-types.js';
 import {
@@ -40,7 +40,8 @@ import {
   type BaselinePackage,
   type BaselineSite,
 } from './baseline-project.js';
-import { findLibraries } from '@fudic/resolve';
+import { findLibraries, type GuideFs } from '@fudic/resolve';
+import { adoptedStyleDiagnostics, styleChoiceOf, type StyleChoice } from './style-choice.js';
 import { governFile, projectPolicies } from './govern.js';
 import { headersDiagnostics } from './headers.js';
 import { mountGlobals } from './globals.js';
@@ -85,8 +86,9 @@ export interface ProjectChecker {
   /** The props of the component in `file`, as shapes (SDD-53 §3.3); undefined when unreadable. */
   propShapes(file: string): readonly PropField[] | undefined;
   /**
-   * The TypeScript service of the check, once it has run: what a repair outside the editor asks
-   * a type of — the element of a loop — without building a second program.
+   * The TypeScript service of the check, mounted on the first ask if no check ran yet: what a
+   * repair or a count of JSDoc outside the editor asks a type of, without building a second
+   * program (finding 152). Undefined when the project does not read.
    */
   languageService(): ts.LanguageService | undefined;
 }
@@ -105,8 +107,20 @@ interface Mounted {
   implementations: Implementations;
   /** The component behind each `.fud` a `.fudspec` names, kept while its text is the same. */
   readonly components: Map<string, { readonly source: string; readonly info: ComponentInfo | undefined }>;
+  /**
+   * The `.fud` changed since the last check, read into the index when the next one starts and
+   * not when the watcher spoke (finding 136): the watcher can speak halfway through a write, the
+   * file still empty, and no second event comes when the write ends.
+   */
+  readonly changed: Set<string>;
   bump(): void;
 }
+
+/** The fixture beside a component's `.fud`. */
+/** The files an install writes: what packages there are, outside `node_modules`. */
+const DEPENDENCIES = /(^|\/)(package\.json|pnpm-lock\.yaml|package-lock\.json|yarn\.lock)$/u;
+
+const fixtureOf = (fud: string): string => `${fud.slice(0, -'.fud'.length)}.fixture.ts`;
 
 /** The project checker over `root`. Nothing is read until the first `check()`. */
 export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFileSystem()): ProjectChecker {
@@ -170,7 +184,18 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       // Every `.fud` of the index, and not only the ones the `tsconfig` lists: a component
       // nobody links yet is red in the editor too (§4.2). The index is the editor's list.
       getScriptFileNames: () => [
-        ...new Set([...commandLine.fileNames, ...index.all().map((entry) => entry.path), ...implementations.roots]),
+        ...new Set([
+          ...commandLine.fileNames,
+          ...index.all().map((entry) => entry.path),
+          ...implementations.roots,
+          // A component's fixture, also one written after the check started (finding 136): the
+          // `tsconfig`'s list was taken then, and nobody imports a fixture to bring it in.
+          ...index
+            .all()
+            .filter((entry) => !entry.external)
+            .map((entry) => fixtureOf(entry.path))
+            .filter((file) => typescript.sys.fileExists(file)),
+        ]),
       ],
       getCompilationSettings: () => commandLine.options,
       getProjectReferences: () => commandLine.projectReferences,
@@ -185,6 +210,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       snapshots,
       parses,
       components: new Map(),
+      changed: new Set(),
       get implementations() {
         return implementations;
       },
@@ -234,6 +260,20 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     return fudicProblems(file, said, new Map());
   };
 
+  /** The `.fud` changed since the last check, read into the index now, as the program reads them. */
+  const reindex = (state: Mounted): void => {
+    if (state.changed.size === 0) return;
+    const before = state.index.revision;
+    for (const path of state.changed) state.index.upsert(path);
+    state.changed.clear();
+    // What a tag resolves to changed for every file that links this one, so every `.fud` is
+    // projected again — from its cached parse, unless its text changed too.
+    if (state.index.revision !== before) {
+      for (const entry of state.index.all()) state.snapshots.delete(keyOf(entry.path));
+      state.bump();
+    }
+  };
+
   const collect = (state: Mounted): CheckReport => {
     const program = state.service.getProgram();
     if (program === undefined) throw new Error('TypeScript built no program');
@@ -244,6 +284,15 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     const elsewhere = new Map<string, string[]>();
     // Read again on every check: a `fudic.json` edited in `dev` reports differently at once.
     const policies = projectPolicies((path) => fs.readFile(path));
+    /**
+     * What the project of `file` asks of the browser: `widely` when its `fudic.json` says nothing or
+     * there is none (SDD-83 §3.4); nothing when it does not read, which its `FUD0725` says. Judged
+     * against a level the author did not write, every warning would be false (finding 150).
+     */
+    const baselineOf = (file: string): BaselineJudged | undefined => {
+      const project = policies.projectOf(file);
+      return project !== null && project.config === null ? undefined : baselineContextOf(project?.config ?? null);
+    };
     // Whether a file's pages require trusted types (SDD-84 §4.6), once per project.
     const trusted = new Map<string, boolean>();
     const requiresTrusted = (file: string): boolean => {
@@ -251,6 +300,19 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       if (project === null) return false;
       if (!trusted.has(project.root)) trusted.set(project.root, requiresTrustedTypes(project, (path) => fs.readFile(path)));
       return trusted.get(project.root)!;
+    };
+    // What each package's components may adopt (`FUD0744`, finding 72), once per package per check.
+    const guideFs: GuideFs = {
+      readFile: (path) => fs.readFile(path),
+      realPath: (path) => fs.realPath(path),
+      cssFiles: (dir) => fs.readDirectory?.(dir).filter((name) => name.endsWith('.css')).sort(),
+    };
+    const choices = new Map<string, StyleChoice>();
+    const adopted = (entry: { readonly path: string }, document: ProjectedFud): readonly Diagnostic[] => {
+      const project = policies.projectOf(entry.path);
+      const nearest = project === null || project.config === null ? null : { root: project.root, config: project.config };
+      const choice = styleChoiceOf(entry.path, guideFs, nearest, choices);
+      return choice === null ? [] : adoptedStyleDiagnostics(document.document, choice.names);
     };
     for (const entry of state.index.all()) {
       // A library's file is in the program for its types and is not the author's to fix (§4.2).
@@ -263,8 +325,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       // script of its client virtual is always there.
       const sourceFile = program.getSourceFile(entry.path)!;
       const map = state.language.maps.get(root.client, script);
-      // What the project asks of the browser: `widely` when its `fudic.json` says nothing (SDD-83 §3.4).
-      const baseline = baselineContextOf(policies.projectOf(entry.path)?.config ?? null);
+      const baseline = baselineOf(entry.path);
       // Everything fudic says of the file, under its project's policy and its own comments.
       const said = governFile(
         entry.path,
@@ -272,8 +333,9 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
         [
           ...fudicDiagnostics(root.document, state.index, baseline),
           ...portableTypeDiagnostics(program, root.document),
-          ...fudBaselineDiagnostics(program, root.document, baseline),
+          ...(baseline === undefined ? [] : fudBaselineDiagnostics(program, root.document, baseline)),
           ...(requiresTrusted(entry.path) ? fudTrustedTypesDiagnostics(program, root.document) : []),
+          ...adopted(entry, root.document),
         ],
         policies.policyOf(entry.path),
         { parsed: root.document, complete: true },
@@ -310,8 +372,16 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       problems.push(...own);
     }
 
-    // A handler of `src/server` or `src/browser`, in its own `.ts` (SDD-60 §4.6).
-    for (const file of state.implementations.sources) {
+    // A handler of `src/server` or `src/browser`, in its own `.ts` (SDD-60 §4.6). And a component's
+    // fixture, beside its `.fud`: it is the component's contract too, and the program types its
+    // `$Props` from the `.fud` itself — a prop it does not give, or gives wrong, is an error here,
+    // as in the editor, and not only when a criterion mounts it (finding 70).
+    const fixtures = state.index
+      .all()
+      .filter((entry) => !entry.external)
+      .map((entry) => fixtureOf(entry.path))
+      .filter((file) => program.getSourceFile(file) !== undefined);
+    for (const file of [...state.implementations.sources, ...fixtures]) {
       const sourceFile = program.getSourceFile(file);
       if (sourceFile === undefined) continue;
       for (const diagnostic of [...program.getSyntacticDiagnostics(sourceFile), ...program.getSemanticDiagnostics(sourceFile)]) {
@@ -337,9 +407,9 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       fuds: projectedAll(state, state.index.all().filter((entry) => !entry.external).map((entry) => entry.path)),
     };
     for (const file of packageModules(site, own)) {
-      const baseline = baselineContextOf(policies.projectOf(file)?.config ?? null);
+      const baseline = baselineOf(file);
       const found = [
-        ...moduleBaselineDiagnostics(program, file, baseline),
+        ...(baseline === undefined ? [] : moduleBaselineDiagnostics(program, file, baseline)),
         ...(requiresTrusted(file) ? moduleTrustedTypesDiagnostics(program, file) : []),
       ];
       const source = program.getSourceFile(file)!.text;
@@ -376,6 +446,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     check() {
       try {
         mounted ??= mount();
+        reindex(mounted);
         return collect(mounted);
       } catch (error) {
         // The state that failed is not trusted for the next run either.
@@ -388,6 +459,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     propShapes(file) {
       try {
         mounted ??= mount();
+        reindex(mounted);
         const program = mounted.service.getProgram();
         return program === undefined ? undefined : propShapes(program, toPosix(file));
       } catch {
@@ -398,14 +470,23 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
     },
 
     languageService() {
-      return mounted?.service;
+      try {
+        mounted ??= mount();
+        reindex(mounted);
+        return mounted.service;
+      } catch {
+        // As in `propShapes`: a project that does not read has no service to ask.
+        mounted = undefined;
+        return undefined;
+      }
     },
 
     invalidate(path) {
       if (mounted === undefined) return;
       const posix = toPosix(path);
-      // The options, the file list and every resolution depend on it: start over.
-      if (/(^|\/)tsconfig(\.[^/]*)?\.json$/u.test(posix)) {
+      // The options, the file list and every resolution depend on it: start over. So do the
+      // packages installed, which a module that did not resolve before may now be (finding 142).
+      if (/(^|\/)tsconfig(\.[^/]*)?\.json$/u.test(posix) || DEPENDENCIES.test(posix)) {
         mounted = undefined;
         return;
       }
@@ -413,15 +494,7 @@ export function createProjectChecker(options: CheckOptions, fs: CheckFs = nodeFi
       state.snapshots.delete(keyOf(posix));
       // A handler or a generated type that appeared or went away changes the file list.
       if (state.implementations.covers(posix)) state.implementations = implementationsOf(typescript, root);
-      if (posix.endsWith('.fud')) {
-        const before = state.index.revision;
-        state.index.upsert(posix);
-        // What a tag resolves to changed for every file that links this one, so every `.fud`
-        // is projected again — from its cached parse, unless its text changed too.
-        if (state.index.revision !== before) {
-          for (const entry of state.index.all()) state.snapshots.delete(keyOf(entry.path));
-        }
-      }
+      if (posix.endsWith('.fud')) state.changed.add(posix);
       state.bump();
     },
   };

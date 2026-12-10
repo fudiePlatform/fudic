@@ -13,8 +13,8 @@ import { EDGE_DIR } from './constants.js';
 import { type ModeDefault, type ParamFallback } from './mode.js';
 
 /**
- * A per-route DEFAULT keyed by route pattern. Not an override: a page that calls
- * `strategy()` is the single authority for its own mode (SDD-20 §4.8.2), and this only
+ * A per-route DEFAULT keyed by route pattern. Not an override: a route that declares a mode
+ * on its `load` line is the single authority for it (SDD-20 §4.8.2), and this only
  * fills in for routes that declare nothing.
  */
 export interface RouteDefault {
@@ -62,6 +62,12 @@ export interface FudicOptions {
    * overwrites the bundle the first one's preview serves.
    */
   readonly edgeDir?: string;
+  /**
+   * The pages whose root registry the host that mounts them fills, by path: `@fudic/testing`'s
+   * host pages, whose services the test gives as `providers` (finding 86). `FUD0680` — an
+   * `inject` nothing registers — is not asked of them: what registers is not in the page.
+   */
+  readonly providedByHost?: RegExp;
 }
 
 export interface ResolvedOptions {

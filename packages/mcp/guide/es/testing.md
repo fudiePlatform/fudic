@@ -46,7 +46,7 @@ const t = await mount(AppCounter, { props: { start: 2 } });
 - Una app con `"locales"` se monta en su primer locale: los pipes formatean y `t()` traduce.
 - Los hooks del ciclo de vida se ejecutan como en el navegador: `via: 'ssr'` ejecuta `beforeHydrate`, `afterHydrate` y `onConnect`; `via: 'client'`, `beforeCreate`, `afterCreate` y `onConnect`. `t.unmount()` ejecuta `onDisconnect` en el acto, y `onDispose` y las limpiezas en la microtarea siguiente: `await t.settled()` antes de comprobarlos.
 
-**Las queries** llegan a todos los shadow roots de debajo: `getByRole(role, { name })`, `getByLabelText(text)`, `getByText(text)` (lanzan salvo que haya exactamente uno), `queryByRole(role, { name })` (`null` si no hay ninguno), `query(selector)` (CSS, la primera coincidencia o `null`), `errorOf(label)` (el texto del slot de error de un control de formulario, o `null`).
+**Las queries** llegan a todos los shadow roots de debajo: `getByRole(role, { name })`, `getByLabelText(text)`, `getByText(text)` (lanzan salvo que haya exactamente uno), `queryByRole(role, { name })` (`null` si no hay ninguno), `getAllByRole` / `getAllByLabelText` / `getAllByText` (todas las coincidencias, al menos una), `queryAllByRole` / `queryAllByLabelText` / `queryAllByText` (todas, `[]` si no hay ninguna), `query(selector)` (CSS, la primera coincidencia o `null`), `queryAll(selector)` (todas), `errorOf(label)` (el texto del slot de error de un control de formulario, o `null`).
 
 **Los gestos** se resuelven cuando todo lo que iniciaron ha terminado (peticiones al servidor en memoria, chunks, signals): `click(el)`, `type(el, text)`, `clear(el)`, `blur(el)`, `upload(el, file | files)` (elige ficheros en un input de fichero, como su diálogo: `t.upload(t.getByLabelText("Foto"), new File([bytes], "yo.png", { type: "image/png" }))`), `submit(form?)` (el único formulario bajo el root si no se indica ninguno). No hay gesto de teclado ni de foco: eso es un criterio.
 
@@ -70,7 +70,7 @@ Las aserciones son el `expect` de vitest más los matchers de jest-dom (`toBeInT
 }
 
 <app-counter>
-  <template shadowrootmode="open">
+  <template shadowrootmode="open" shadowrootadoptedstylesheets="button output">
     <button type="button" @click=@inc>+1</button>
     <output>@n()</output>
   </template>
@@ -102,7 +102,7 @@ test('a new start, from the parent, repaints', async () => {
 });
 ```
 
-**Variantes de props desde el fixture.** El fixture del `.fudspec` es un módulo: importa sus casos en lugar de escribir las props dos veces, y prueba lo que los criterios dejan fuera. Para `app-post` (topic `fudspec`), los criterios cubren el enlace y el resaltado; la variante por defecto y un título inseguro son tests unitarios:
+**Variantes de props desde el fixture.** El fixture del `.fudspec` es un módulo: importa sus casos en lugar de escribir las props dos veces, y prueba lo que los criterios dejan fuera. Para `app-post` (topic `fudspec`), los criterios cubren el enlace; el resaltado, la variante por defecto y dónde va el encabezado son tests unitarios. Un caso con `$content` se monta con esos hijos dentro del host, como lo hace su criterio:
 
 ```ts path=src/components/app-post/app-post.test.ts
 import { expect, test } from 'vitest';
@@ -116,10 +116,22 @@ test('without a variant, the default one', async () => {
   expect(t.query('article')).not.toHaveClass('highlight');
 });
 
-test('a title is text, never markup', async () => {
-  const t = await mount(AppPost, { props: { title: '<b>bold</b>', href: '/' } });
-  expect(t.query('b')).toBeNull();
-  expect(t.query('h2')).toHaveTextContent('<b>bold</b>');
+test('the featured one is highlighted', async () => {
+  const t = await mount(AppPost, { props: fixtures.featured });
+  expect(t.query('article')).toHaveClass('highlight');
+});
+
+test('a case with $content mounts with its children in their slot', async () => {
+  const t = await mount(AppPost, { props: fixtures.dated });
+  const meta = t.query('slot[name="meta"]') as HTMLSlotElement;
+  expect(meta.assignedElements().map((e) => e.textContent)).toEqual(['May 2026']);
+});
+
+test("the heading is the page's: it arrives through its slot, inside the link", async () => {
+  const t = await mount(AppPost, { props: fixtures.featured });
+  const heading = t.query('slot[name="heading"]') as HTMLSlotElement;
+  expect(heading.assignedElements().map((e) => e.outerHTML)).toEqual(['<h2 slot="heading">Featured</h2>']);
+  expect(heading.closest('a')).toHaveAttribute('href', '/blog/featured');
 });
 ```
 
@@ -322,7 +334,7 @@ test('answers /', async () => {
 });
 ```
 
-- `visit(url)` ejecuta el `load` de la página a través del grafo de módulos del test; `visit(url, { data: { … } })` se salta el `load`. Da `page.status`, `page.document` y las mismas queries y gestos. Un `load` que lanza renderiza `_error.fud` con su status; una redirección hace que `visit` lance y nombre el destino.
+- `visit(url)` ejecuta el `load` de la página a través del grafo de módulos del test; `visit(url, { data: { … } })` se salta el `load`, con el tipo de lo que devuelve (un campo `later`, como valor o como promesa). Da `page.status`, `page.document` y las mismas queries y gestos. Un `load` que lanza renderiza `_error.fud` con su status, y una URL que no casa con ninguna ruta, con `404`; una redirección hace que `visit` lance y nombre el destino — en una app con idiomas, también una página pedida sin su prefijo.
 - `renderLayout(Layout, { body: '<p>body</p>', sections: { nav: '<a href="/">Home</a>' } })` renderiza un layout alrededor de ese HTML; léelo en `page.document`.
 - `renderSnippet('./ui.fud', 'card("Hi", tone: "info")')` expande un snippet, escrito como tras `@render`, desde un fichero relativo al test; `{ scope: { item: { id: 1 } } }` da nombres que sus argumentos pueden leer (`'row(@item)'`).
 

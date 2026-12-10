@@ -33,7 +33,7 @@
 </head>
 
 @section nav {
-  <site-nav></site-nav>
+  <site-nav .current="entrar"></site-nav>
 }
 
 @* Adonde lleva `error-pages` con `routes 403 /entrar` en `src/http.fudapi`: una sesión que el

@@ -155,5 +155,8 @@ export type ContextOf<E> = E extends { context?(ctx: never, host: TermHost): inf
     : TermContext
   : TermContext;
 
-/** The props each criterion mounts with, by name; `$content` goes inside the host, as children. */
-export type Fixtures<P> = Record<string, P & { readonly $content?: string }>;
+/**
+ * The props each criterion mounts with, by name; `$content` goes inside the host, as children. A
+ * component that declares no props has `$Props = never`, and its fixtures give none.
+ */
+export type Fixtures<P> = Record<string, ([P] extends [never] ? Record<never, never> : P) & { readonly $content?: string }>;

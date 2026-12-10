@@ -14,6 +14,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
+  FUD0363,
   format,
   render,
   type FudCode,
@@ -100,7 +101,7 @@ export class BuildReporter {
   rememberCheck(report: CheckReport): void {
     if (!this.#remember) return;
     for (const problem of report.problems) {
-      this.#said.add(keyOf(problem.file, problem.span.start, problem.span.end, problem.code));
+      this.#said.add(keyOf(problem.file, problem.span.start, problem.span.end, problem.code, problem.message));
       if (problem.severity !== 'error') continue;
       const file = toPosix(problem.file);
       this.#spoken.set(file, [...(this.#spoken.get(file) ?? []), problem.span]);
@@ -117,7 +118,7 @@ export class BuildReporter {
     for (const located of this.#governed(diagnostics.map((diagnostic) => locate(diagnostic, module)))) {
       if (located.file !== undefined && located.span !== undefined) {
         const file = resolve(this.#root, located.file);
-        const key = keyOf(file, located.span.start, located.span.end, located.code);
+        const key = keyOf(file, located.span.start, located.span.end, located.code, located.message);
         if (this.#said.has(key)) continue;
         // One fact, one voice: the check spoke first, at this very place — an error the
         // expansion's code repeats, `FUD0170` over a snippet's substituted argument.
@@ -136,6 +137,9 @@ export class BuildReporter {
     const error: FudicCompileError = Object.assign(new Error(message), {
       ...log,
       message,
+      // No frames (finding 85): they are this plugin's, and Vite prints them under an error of
+      // the author's source, which the message already places — file, line and the code.
+      stack: `Error: ${message}`,
       fudic: { diagnostics: errors.map((e) => wireOf(e, this.#root)) },
     });
     context.error(error);
@@ -167,7 +171,7 @@ export class BuildReporter {
       }
       const project = policies.projectOf(file);
       if (project !== null && project.root !== app?.root && project.config?.kind === 'lib') {
-        out.push(...group.filter((d) => d.severity === 'error'));
+        out.push(...group.filter((d) => d.severity === 'error' || BREAKS_THE_APP.has(d.code)));
         continue;
       }
       // Each one located at the file's whole path: a diagnostic of a file read relative to the
@@ -178,6 +182,14 @@ export class BuildReporter {
     return out;
   }
 }
+
+/**
+ * The warnings of a library that are still said to the app: what they point at is broken in the
+ * app's own pages. A missing asset in a library's layout is a 404 on every page that wears it, and
+ * a library of layouts is never built on its own, so whoever develops it never hears of it
+ * (finding 3).
+ */
+const BREAKS_THE_APP: ReadonlySet<FudCode> = new Set([FUD0363({ file: '', spec: '' }).code]);
 
 /** The error a `.fud` that does not compile throws: its text as always, and every error as data. */
 export interface FudicCompileError extends Error {
@@ -231,8 +243,13 @@ function wireOf(diagnostic: FudDiagnostic, root: string): WireDiagnostic {
   };
 }
 
-function keyOf(file: string, start: number, end: number, code: string): string {
-  return `${toPosix(file)}|${start}|${end}|${code}`;
+/**
+ * What makes a diagnostic the same one: its place, its code and its message. The message too,
+ * because one code can say several things at one place — a `FUD1545` per piece the directive
+ * blocks, all on the directive's name — and each is a fact of its own.
+ */
+function keyOf(file: string, start: number, end: number, code: string, message: string): string {
+  return `${toPosix(file)}|${start}|${end}|${code}|${message}`;
 }
 
 function locate(diagnostic: FudDiagnostic, module: string | undefined): FudDiagnostic {

@@ -98,6 +98,18 @@ describe('resolveMode — the page is the authority (§4.8.2)', () => {
     expect(both.diagnostics[0]?.code).toBe('FUD0397');
   });
 
+  it('prerender: false renders on demand what would be ssg, and leaves the rest (finding 19)', () => {
+    const off = (hasParams: boolean, over: Partial<PageFacts>, fallback: 'lazy' | 'notFound' = 'lazy') =>
+      resolveMode(hasParams, facts(over), fallback, '', false).decision;
+    const onDemand = { mode: 'sw', prerender: false, enumerate: false, prerenderedHtml: false };
+    expect(off(false, {})).toEqual(onDemand);
+    expect(off(true, { hasPaths: true }, 'notFound')).toEqual(onDemand);
+    expect(off(false, { strategy: declared({ mode: 'ssg' }) })).toEqual(onDemand);
+    expect(off(false, { strategy: declared({ mode: 'ssr' }) }).mode).toBe('ssr');
+    expect(off(false, { fallback: 'exclude' }).mode).toBe('excluded');
+    expect(resolveMode(true, facts({ strategy: declared({ mode: 'ssg' }) }), 'lazy', '', false).diagnostics[0]?.code).toBe('FUD0398');
+  });
+
   it('exclude drops the route entirely', () => {
     expect(resolveMode(false, facts({ fallback: 'exclude' }), 'lazy').decision.mode).toBe('excluded');
   });

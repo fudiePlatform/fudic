@@ -1,0 +1,188 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Signals · Fudic</title>
+  <meta name="description" content="La reactividad de Fudic: signal, computed y effect, qué hace el servidor con ellos y cómo compartir estado entre componentes con un store.">
+  <link rel="canonical" href="https://fudic.dev/docs/reactivity">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Signals · Fudic">
+  <meta property="og:description" content="signal, computed y effect en Fudic, y el patrón store.">
+  <meta property="og:url" content="https://fudic.dev/docs/reactivity">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("reactivity")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#signal">signal: un valor que avisa</a></li>
+        <li><a href="#computed">computed: un valor derivado</a></li>
+        <li><a href="#effect">effect: hacer algo cuando cambia</a></li>
+        <li><a href="#server">En el servidor</a></li>
+        <li><a href="#store">Compartir estado: el store</a></li>
+        <li><a href="#batch-untrack">batch, untrack y now</a></li>
+        <li><a href="#instead-of">Si vienes de otro framework</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Signals</h1>
+
+<p>Cuando algo cambia, un componente de Fudic no se vuelve a pintar entero: solo se actualiza lo que lee el valor que ha cambiado. No hay DOM virtual. La pieza que lo hace posible es el <strong>signal</strong>.</p>
+
+<p>Los signals aún no son parte de JavaScript: hay una <a href="https://github.com/tc39/proposal-signals" target="_blank" rel="noopener">propuesta en el TC39</a>, el comité que mantiene JavaScript. Mientras llega, Fudic trae los suyos en <code>@@fudic/core</code>.</p>
+
+<h2 id="signal"><code>signal</code>: un valor que avisa</h2>
+
+<ui-code>
+<pre><code>@@code {
+  import { computed, signal } from "@@fudic/core";
+
+  const price = signal(12);
+  const quantity = signal(1);
+  const total = computed(() =&gt; price() * quantity());
+
+  function more() {
+    quantity.set(quantity() + 1);
+  }
+}
+
+&lt;myapp-order&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;p&gt;@@quantity() × @@price() € = @@total() €&lt;/p&gt;
+    &lt;button type="button" @@click=@@more&gt;+1&lt;/button&gt;
+  &lt;/template&gt;
+&lt;/myapp-order&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li>Se lee llamándolo: <code>quantity()</code>. Quien lo lee queda suscrito.</li>
+  <li>Se escribe con <code>set</code>: <code>quantity.set(2)</code>. Todo lo suscrito se actualiza.</li>
+  <li>Avisa cuando recibe un valor nuevo. Cambiar una lista por dentro (<code>items().push(x)</code>) no avisa; escribe una lista nueva: <code>items.set([...items(), x])</code>.</li>
+</ul>
+
+<h2 id="computed"><code>computed</code>: un valor derivado</h2>
+
+<p>Se calcula a partir de otros signals y se recalcula solo cuando cambian. No tiene <code>set</code>:</p>
+
+<ui-code>
+<pre><code>const freeShipping = computed(() =&gt; total() &gt; 100);</code></pre>
+</ui-code>
+
+<p id="computed-syntax">Si la plantilla lee un <code>computed</code>, el servidor también lo calcula, y ese servidor puede no ser Node (<a href="/docs/template-syntax#polyglot-views">vistas políglotas</a>). Por eso se escribe como una expresión de la plantilla: una flecha sin llaves y la <a href="/docs/template-syntax/expressions#the-closed-list">lista de operaciones de la vista</a>. Un <code>find</code>, por ejemplo, da error (<a href="/docs/reference/diagnostics/FUD1140"><code>FUD1140</code></a>); en su lugar se escribe <code>filter(…)[0]</code>.</p>
+
+<p>Un <code>computed</code> que la plantilla no lee es TypeScript libre.</p>
+
+<h2 id="effect"><code>effect</code>: hacer algo cuando cambia</h2>
+
+<p>Ejecuta una función, y la repite cada vez que cambia algo de lo que leyó. Sirve para tocar lo que está fuera del componente: el título del documento, el almacenamiento del navegador, una librería de terceros.</p>
+
+<ui-code>
+<pre><code>effect(() =&gt; {
+  document.title = `Order: ${total()} €`;
+});</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong>Para reaccionar solo a algunos valores</strong>, pásalos como segundo argumento: <code>effect(fn, [quantity])</code>. Con <code>[]</code>, se ejecuta una vez.</li>
+  <li><strong>La función que devuelve es su limpieza</strong>, y se ejecuta antes de cada repetición y al final.</li>
+  <li><strong>Muere con el componente</strong> si se escribe en <code>@@code</code> (<a href="/docs/reactivity/lifecycle">Ciclo de vida</a>).</li>
+  <li><strong>Hace que el componente se hidrate al cargar la página</strong>, porque tiene que estar escuchando desde el principio (<a href="/docs/reactivity/hydration">Hidratación</a>).</li>
+</ul>
+
+<ui-code>
+<pre><code>effect(() =&gt; {
+  const timer = setInterval(refresh, 60_000);
+  return () =&gt; clearInterval(timer);
+}, []);</code></pre>
+</ui-code>
+
+<h2 id="server">En el servidor</h2>
+
+<p>El servidor pinta la página una vez y la envía, así que nada reacciona:</p>
+
+<ul>
+  <li>un signal es su valor inicial;</li>
+  <li>un <code>computed</code> se calcula una vez;</li>
+  <li>un <code>effect</code> no se ejecuta, así que puede usar <code>document</code> o <code>window</code> sin comprobar si está en el navegador.</li>
+</ul>
+
+<p>El navegador recibe la página con esos valores y no los vuelve a calcular.</p>
+
+<h2 id="store">Compartir estado: el store</h2>
+
+<p>Un signal declarado en un módulo es el mismo para todos los componentes que lo importan. Es lo que se llama un <strong>store</strong>:</p>
+
+<ui-code>
+<pre><code>import { computed, signal } from "@@fudic/core";
+
+export const items = signal&lt;readonly string[]&gt;([]);
+export const count = computed(() =&gt; items().length);
+
+export function add(name: string): void {
+  items.set([...items(), name]);
+}</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>@@code {
+  import { count } from "../../stores/cart";
+}
+
+&lt;myapp-cart-badge&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;span&gt;Cart (@@count())&lt;/span&gt;
+  &lt;/template&gt;
+&lt;/myapp-cart-badge&gt;</code></pre>
+</ui-code>
+
+<p>Cualquier otro componente que llame a <code>add</code> actualiza este contador, aunque no se conozcan.</p>
+
+<ul>
+  <li><strong>Hay un store por página</strong>, porque el módulo se carga una vez por página.</li>
+  <li><strong>Solo lo escribe el navegador.</strong> En el servidor, un módulo se comparte entre todas las peticiones, y un store escrito allí pasaría datos de un usuario a otro.</li>
+  <li><strong>Vive lo que vive la página.</strong> Para guardarlo entre visitas, mira el ejemplo del <a href="/docs/reactivity/lifecycle#route-hooks">ciclo de una página</a>.</li>
+</ul>
+
+<h2 id="batch-untrack"><code>batch</code>, <code>untrack</code> y <code>now</code></h2>
+
+<ul>
+  <li><code>batch(fn)</code> agrupa varias escrituras, y los efectos se ejecutan una sola vez, al final.</li>
+  <li><code>untrack(fn)</code> lee un signal sin suscribirse.</li>
+  <li><code>signal(now())</code> guarda «ahora». El servidor y el navegador leen el mismo instante, cosa que <code>new Date()</code> no conseguiría.</li>
+</ul>
+
+<h2 id="instead-of">Si vienes de otro framework</h2>
+
+<p>Si vienes de Angular, ya conoces la API: sus signals también se leen llamándolos y se escriben con <code>set</code>.</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">React</th><th scope="col">Vue</th><th scope="col">Fudic</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>useState(0)</code></td><td><code>ref(0)</code></td><td><code>signal(0)</code></td></tr>
+    <tr><td><code>useMemo(() =&gt; …, [a])</code></td><td><code>computed(() =&gt; …)</code></td><td><code>computed(() =&gt; …)</code></td></tr>
+    <tr><td><code>useEffect(fn, [a])</code></td><td><code>watch(a, fn)</code></td><td><code>effect(fn, [a])</code></td></tr>
+    <tr><td>un contexto o una librería de estado</td><td>Pinia</td><td>un módulo que exporta signals</td></tr>
+  </tbody>
+</table>
+
+<p>La diferencia de fondo: en React, un cambio vuelve a ejecutar el componente entero. En Fudic, <code>@@code</code> se ejecuta una vez.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener">Módulos de JavaScript</a>: por qué un store se carga una vez por página.</li>
+  <li><a href="https://github.com/tc39/proposal-signals" target="_blank" rel="noopener">La propuesta de signals del TC39</a>, que aún no está en MDN porque no es estándar.</li>
+</ul>
+
+@render pager(prev: "/docs/template-syntax/ref-and-raw", prevTitle: "ref y @raw", next: "/docs/reactivity/lifecycle", nextTitle: "Ciclo de vida")

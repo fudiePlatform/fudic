@@ -50,6 +50,13 @@ export interface CssImport {
  */
 export type CssRead = (spec: string) => string | null;
 
+/**
+ * Where an imported file is really read from (SDD-89 §4.1): a file of the style guide that a
+ * package extracted is read from its folder, so its own `@import`s and `url()`s resolve from
+ * there. The identity when nothing is extracted.
+ */
+export type CssRedirect = (spec: string) => string;
+
 /** A stretch of the flattened sheet and the file it came from. */
 export interface FlatRegion {
   /** Over the flattened text. */
@@ -205,14 +212,21 @@ function pathOf(spec: string): string {
   return cut === -1 ? spec : spec.slice(0, cut);
 }
 
-/** `url`, written in the file `from`, as a specifier relative to the `.fud`. */
+/**
+ * `url`, written in the file `from`, as a specifier relative to the `.fud`.
+ *
+ * A file of a scoped package (`@acme/brand/fonts.css`) keeps its package name: what it points
+ * to is `@acme/brand/fonts/x.woff2`, resolved through the package's `exports` like the sheet
+ * itself. Written `./@acme/…` it would name a folder next to the `.fud` that does not exist.
+ */
 export function joinSpec(from: string, url: string): string {
   const dir = segments(pathOf(from));
   dir.pop();
   const cut = url.search(/[?#]/u);
   const suffix = cut === -1 ? '' : url.slice(cut);
   const joined = segments([...dir, pathOf(url)].join('/')).join('/');
-  return (joined.startsWith('..') ? joined : `./${joined}`) + suffix;
+  const bare = joined.startsWith('..') || joined.startsWith('@');
+  return (bare ? joined : `./${joined}`) + suffix;
 }
 
 // ---------------------------------------------------------------------------
@@ -250,6 +264,7 @@ function hasLayer(rules: readonly CssRule[]): boolean {
 
 class Flattener {
   readonly #read: CssRead;
+  readonly #redirect: CssRedirect;
   readonly #parsed = new Map<string, ParsedFile | null>();
   readonly #files: string[] = [];
   readonly #importedAt = new Map<string, ImportSite>();
@@ -263,8 +278,9 @@ class Flattener {
   /** A flattened `@import` has been written: an external one after it moves ahead of it. */
   #flattenedOne = false;
 
-  constructor(read: CssRead) {
+  constructor(read: CssRead, redirect: CssRedirect) {
     this.#read = read;
+    this.#redirect = redirect;
   }
 
   /** Once per file and place: a file imported twice says what it has to say once. */
@@ -322,7 +338,7 @@ class Flattener {
       }
       const imp = parseImport(file.text.slice(rule.prelude.start, rule.prelude.end));
       if (imp === null || !isRelative(imp.url)) continue;
-      const spec = joinSpec(file.spec, imp.url);
+      const spec = this.#redirect(joinSpec(file.spec, imp.url));
       if (stack.includes(spec) || spec === file.spec) {
         this.#report(file.spec, FUD0856({ span: rule.span, url: imp.url }));
         continue;
@@ -460,9 +476,14 @@ class Flattener {
  * The sheet `spec` — relative to the `.fud`, its `?query` ignored — with every relative
  * `@import` replaced by the file it names. `css` is its text. Never throws.
  */
-export function flattenImports(spec: string, css: string, read: CssRead): FlatSheet {
+export function flattenImports(
+  spec: string,
+  css: string,
+  read: CssRead,
+  redirect: CssRedirect = (s) => s,
+): FlatSheet {
   const rootSpec = joinSpec('./x', pathOf(spec));
-  const flattener = new Flattener(read);
+  const flattener = new Flattener(read, redirect);
   const root = flattener.root(rootSpec, css);
   flattener.write(flattener.last(flattener.tree(root, rootSpec, [])), true);
   return flattener.result(root);

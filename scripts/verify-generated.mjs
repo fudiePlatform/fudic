@@ -46,6 +46,8 @@ export const STEPS = [
   { in: 'acme', argv: ['g', 'service', 'cart', '--project', 'web'], covers: 'service' },
   { in: 'acme', argv: ['g', 'form', 'person', '--project', 'web'], covers: 'form' },
   { in: 'acme', argv: ['g', 'pipe', 'truncate', '--project', 'web'], covers: 'pipe' },
+  { in: 'acme', argv: ['g', 'middleware', 'audit', '--client', '--server', '--project', 'web'], covers: 'middleware' },
+  { in: 'acme', argv: ['g', 'rule', 'unique-email', '--runs', 'remote', '--project', 'web'], covers: 'rule' },
   { in: 'acme', argv: ['g', 'style', 'theme', '--project', 'web'], covers: 'style' },
   { in: 'acme', argv: ['g', 'term', 'then', 'cart-has', '--project', 'web'], covers: 'term' },
   // Before `g app`: the new app depends on the library whose error page it paints with (SDD-87).
@@ -54,9 +56,11 @@ export const STEPS = [
   { in: 'acme', argv: ['g', 'error-page', '--project', 'ui'], covers: 'error-page' },
   { in: 'acme', argv: ['g', 'lib', 'kit'], covers: 'lib' },
   { in: 'acme', argv: ['g', 'app', 'admin'], covers: 'app' },
+  // An app starts without a Service Worker (CLI-38): the one it gets later builds like one it started with.
+  { in: 'acme', argv: ['g', 'sw', '--project', 'admin'], covers: 'sw' },
   { in: 'acme', argv: ['g', 'showcase', 'ui'], covers: 'showcase' },
-  // Last of the workspace: a second guide, used by no project (two would clash in one chain).
-  { in: 'acme', argv: ['g', 'guide', 'brand'], covers: 'guide' },
+  // Last of the workspace: every file of the guide into libs/brand, its folder of pieces (SDD-89).
+  { in: 'acme', argv: ['g', 'guide'], covers: 'guide' },
   { in: '.', argv: ['new', 'solo'] },
   { in: 'solo', argv: ['g', 'component', 'card'] },
   { in: 'solo', argv: ['g', 'api', 'src/components/solo-card'] },

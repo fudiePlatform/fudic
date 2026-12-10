@@ -68,11 +68,10 @@ function walk(parent: ParentNode, depth: number, out: string[]): void {
  * on a component's own state is compared in the state it starts in.
  */
 const PROPS: Readonly<Record<string, readonly Record<string, unknown>[]>> = {
-  'app-card': [
-    { title: 'Corto', href: '/a' },
-    { title: 'Un título largo, destacado', href: '/b', variant: 'highlight' },
-  ],
+  'app-card': [{ href: '/a' }, { href: '/b', variant: 'highlight' }],
   'app-marco': [{ titulo: 'Marco' }],
+  'campo-texto': [{ label: 'Nombre' }, { label: 'Nombre', placeholder: 'Ana', required: true }],
+  'spread-card': [{ id: 'a1', nombre: 'Uno' }, { id: 'a1', nombre: 'Uno', precio: 9, etiqueta: 'oferta' }],
   'app-badge': [{}, { tone: 'success' }],
   'app-counter': [{}, { start: 7 }],
   'bus-option': [{}, { label: 'Uno', picked: true }],
@@ -111,6 +110,8 @@ const INSIDE: Readonly<Record<string, string>> = {
   'app-input': 'app-form',
   'signal-display': 'signal-counter',
   'signal-grandchild': 'signal-counter',
+  // Its `onSave` is a callback, which no page can write: it is the counter's own.
+  'signal-form': 'signal-counter',
   // What injects the `Cart` its owner provides: compared inside the owner, where it gets it.
   'di-panel': 'di-owner',
   'di-badge': 'di-owner',
@@ -135,9 +136,11 @@ describe('criterion 8 — what the browser creates is what the server paints', (
     if (module.tag in INSIDE) continue;
     for (const props of PROPS[module.tag] ?? [{}]) {
       test(`${file.slice('./components/'.length)} ${JSON.stringify(props)}`, async () => {
-        const painted = await mount(module, { props });
+        // Read before the second mount: each mount is a page of its own, and the first one's host
+        // leaves the document, torn down with what it painted.
+        const painted = numbered(tree((await mount(module, { props })).root));
         const created = await mount(module, { props, via: 'client' });
-        expect(numbered(tree(created.root))).toBe(numbered(tree(painted.root)));
+        expect(numbered(tree(created.root))).toBe(painted);
       });
     }
   }

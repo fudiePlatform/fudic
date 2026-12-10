@@ -15,6 +15,7 @@ import { FN_PREFIX } from '@fudic/conventions';
 import { decode } from '../client/codec.js';
 import { join, pageParams } from '../client/url.js';
 import { isForm } from '../client/form.js';
+import { navigate } from '../client/navigate.js';
 import { announceStale, invalidate } from '../client/invalidate.js';
 import type { Download } from '../client/download.js';
 import { runPipeline } from '../client/pipeline.js';
@@ -22,7 +23,8 @@ import { send } from '../client/send.js';
 import { STAGES } from '../client/stages/index.js';
 import type { Upload } from '../client/upload.js';
 import { run } from '../compose.js';
-import { ValidationError } from '../errors.js';
+import { toErrorPage } from '../error-pages.js';
+import { Redirect, ValidationError } from '../errors.js';
 import type { CallOptions, ClientContext, Method, ServerContext, ServerFunction } from '../types.js';
 import type { Wire } from '../wire/wire.js';
 import { compose, type Level } from './middleware.js';
@@ -96,8 +98,28 @@ export type FnContext<P, Q, A> = Omit<ServerContext<A>, 'params'> & { readonly p
 /** The `ctx` of a handler of a function with `form`. */
 export type FormContext<P, Q, F> = FnContext<P, Q, undefined> & { readonly form: F };
 
+/**
+ * What a handler may return for a value of the contract: the same, with every `TrustedHTML`
+ * also taken as its text (hallazgo 40). An `html` field is the server's to answer for, and what
+ * the view gets is marked either way, so the handler does not have to mark it.
+ *
+ * `TrustedHTML` is read by its shape, as everywhere in this package: it does not depend on the
+ * DOM one.
+ */
+export type Served<T> = T extends { readonly fudicTrustedHtml: string }
+  ? string | T
+  : T extends Date | Blob | RegExp
+    ? T
+    : T extends Promise<infer U>
+      ? Promise<Served<U>>
+      : T extends readonly (infer E)[]
+        ? readonly Served<E>[]
+        : T extends object
+          ? { readonly [K in keyof T]: Served<T[K]> }
+          : T;
+
 /** What a handler is given and returns. */
-export type Handler<C, R> = (ctx: C) => R | Promise<R>;
+export type Handler<C, R> = (ctx: C) => Served<R> | Promise<Served<R>>;
 
 /** The name of a function, on both sides: what the browser calls, what `src/server` completes. */
 export interface Contract<C, R, A = void> extends ServerFunction<A, R> {
@@ -199,6 +221,11 @@ export function stub<C, R, A>(spec: FnSpec): Contract<C, R, A> {
         // Whatever it came to, the call moves no more bytes (SDD-81 §3.4).
         options.onProgress?.(null);
       }
+    }).catch((e: unknown) => {
+      // `throw redirect()` takes the page there, with `error-pages` in the chain or without it
+      // (hallazgo 76); a status the function keeps for its caller stays the caller's.
+      if (e instanceof Redirect && !ctx.catches.includes(e.status)) return navigate(e.location);
+      throw e;
     });
     async function network(c: ClientContext): Promise<unknown> {
       const target = new URL(c.url);
@@ -240,6 +267,8 @@ export function stub<C, R, A>(spec: FnSpec): Contract<C, R, A> {
     spec,
     method: spec.method,
     handle: (h: unknown) => slot.set(h),
+    // What a form's `fudic:error` comes to when no handler takes it: the error page.
+    unhandled: (error: unknown) => toErrorPage(base, error),
     url: (input?: unknown, options?: Pick<CallOptions, 'params'>) => linkOf(spec, input, options),
   }) as unknown as Contract<C, R, A>;
 }

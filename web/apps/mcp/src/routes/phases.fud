@@ -1,0 +1,77 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Las fases de una pieza · Fudic</title>
+  <meta name="description" content="Cada componente y cada página que construye un modelo con el MCP de Fudic pasa por las mismas fases, en el mismo orden. En dos de ellas habla la persona.">
+  <link rel="canonical" href="https://fudic.dev/mcp/phases">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Las fases de una pieza · Fudic">
+  <meta property="og:description" content="Las fases por las que pasa cada pieza que construye un modelo con el MCP de Fudic, y en cuáles habla la persona.">
+  <meta property="og:url" content="https://fudic.dev/mcp/phases">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render mcpNav("phases")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#phases">Las fases</a></li>
+        <li><a href="#red">Rojo por la razón correcta</a></li>
+        <li><a href="#judge">Los tests son el juez</a></li>
+        <li><a href="#details">Detalles</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Las fases de una pieza</h1>
+
+<p>Cada componente y cada página pasa por las mismas fases, siempre en el mismo orden. El modelo hace casi todas, y en dos de ellas habla la persona. <code>fudic_status</code> dice en qué fase está cada pieza.</p>
+
+<h2 id="phases">Las fases</h2>
+
+<ol class="flow">
+  <li><strong>Criterios.</strong> El modelo propone las props de la pieza y sus <a href="/docs/testing">criterios de aceptación</a>, y los escribe en el <code>.fudspec</code> y su fixture. El fixture es un fichero TypeScript con un juego de props para cada caso. La fase termina cuando tú los apruebas.</li>
+  <li><strong>Contrato.</strong> Si la pieza pide datos al servidor, el modelo escribe su <a href="/docs/server"><code>.fudapi</code></a>, el fichero que declara qué datos pide y qué puede fallar.</li>
+  <li><strong>Rojo</strong>, el color de una prueba que falla. El modelo escribe los tests unitarios y ejecuta los tests y los criterios. Todos tienen que fallar, porque la pieza aún no hace nada.</li>
+  <li><strong>Vista.</strong> El modelo escribe el <code>.fud</code>, el fichero del componente o de la página, hasta que pasan los tests y los criterios.</li>
+  <li><strong>Conexión.</strong> Si la pieza tiene <code>.fudapi</code>, el modelo escribe el código de servidor que responde a cada petición.</li>
+  <li><strong>Documentación.</strong> El modelo documenta el componente y cada prop con un comentario en el código. Es lo que lee quien use el componente después, sea una persona o un modelo.</li>
+  <li><strong>Catálogo.</strong> Una librería de componentes puede tener un catálogo: unas páginas que enseñan cada componente con todos sus casos, creadas con <a href="/docs/cli/generate/showcase"><code>fudic generate showcase</code></a>. Si la librería lo tiene, el modelo añade el componente nuevo. Si no, la fase no existe.</li>
+  <li><strong>Aspecto.</strong> Si la pieza es un componente, el modelo te enseña una captura de cada caso. La fase termina cuando tú apruebas cómo se ve.</li>
+</ol>
+
+<p>Después de la última fase, el modelo marca la pieza como terminada. Las dos aprobaciones las cuenta <a href="/mcp/approval">Aprobar, caducar y reabrir</a>.</p>
+
+<h2 id="red">Rojo por la razón correcta</h2>
+
+<p>Antes de escribir la vista, cada test tiene que fallar porque la pieza aún no hace lo que pide el test. Ese resultado es <code>fail</code>. Un test que ni siquiera se ejecuta, por un error de tipos o un fichero que falta, sale <code>broken</code>. Un test roto no es rojo: es un error del modelo, y el modelo tiene que corregirlo antes de seguir.</p>
+
+<p>En <a href="/mcp/conversation">la conversación de ejemplo</a>, los tests salieron rotos dos veces antes de fallar como debían:</p>
+
+<ui-code>
+<pre><code>2026-11-23T20:16Z 2f3a378 tests       broken 0/8  hash f30f8f283e41
+2026-11-23T20:17Z 2f3a378 tests       broken 0/8  hash 945afa51a450
+2026-11-23T20:18Z 2f3a378 tests       red 0/8  hash 87829e018cf7</code></pre>
+</ui-code>
+
+<h2 id="judge">Los tests son el juez</h2>
+
+<p>En la fase de vista, el modelo cambia el <code>.fud</code> y no toca los tests ni los criterios. Si cree que un test está mal, te lo explica y espera tu respuesta. Cambiar un criterio exige además aprobarlo otra vez.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><strong>Los nombres.</strong> En las respuestas del MCP, las fases se llaman <code>criteria</code>, <code>api</code>, <code>red</code>, <code>view</code>, <code>connect</code>, <code>document</code>, <code>showcase</code>, <code>look</code> y <code>done</code>.</li>
+  <li><strong>Una librería</strong> no tiene servidor, así que sus piezas se saltan el contrato y la conexión.</li>
+  <li><strong>Una ejecución caducada.</strong> Si los ficheros de una pieza cambian después de ejecutar sus tests, esa ejecución ya no cuenta y sale como <code>stale</code>.</li>
+  <li><strong>Terminar antes de tiempo.</strong> Si el modelo da por terminada una pieza a la que le falta una fase, el MCP responde <a href="/docs/reference/diagnostics/FUD1407"><code>FUD1407</code></a> con la fase que falta.</li>
+</ul>
+
+@render pager(prev: "/mcp/connect/chat", prevTitle: "Desde un chat", next: "/mcp/approval", nextTitle: "Aprobar, caducar y reabrir")

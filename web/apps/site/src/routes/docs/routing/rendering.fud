@@ -1,0 +1,128 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Cuándo se pinta: los modos · Fudic</title>
+  <meta name="description" content="Los tres modos de una página de Fudic: ssg se pinta en el build, ssr en el servidor en cada petición y sw en el navegador, con su Service Worker. Cuál elegir y cuál se usa si no se declara.">
+  <link rel="canonical" href="https://fudic.dev/docs/routing/rendering">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cuándo se pinta: los modos · Fudic">
+  <meta property="og:description" content="ssg, ssr y sw: dónde y cuándo se pinta cada página de Fudic.">
+  <meta property="og:url" content="https://fudic.dev/docs/routing/rendering">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("routing-rendering")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#modes">Tres modos</a></li>
+        <li><a href="#ssg">ssg: en el build</a></li>
+        <li><a href="#ssr">ssr: en cada petición</a></li>
+        <li><a href="#sw">sw: en el navegador</a></li>
+        <li><a href="#inferred">Si no se declara</a></li>
+        <li><a href="#choose">Cuál elegir</a></li>
+        <li><a href="#line">La línea de load, entera</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Cuándo se pinta: los modos</h1>
+
+<p>Toda página de Fudic llega al navegador ya pintada. Lo que cambia es quién la pinta y cuándo, y eso es su <strong>modo</strong>.</p>
+
+<h2 id="modes">Tres modos</h2>
+
+<p>El modo se declara en la línea de <code>load</code> de su <code>.fudapi</code>:</p>
+
+<ui-code>
+<pre><code>load ssr
+  users  Person[]</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>ssg</code></strong>: la pinta el build, una vez. Para lo que es igual para todos.</li>
+  <li><strong><code>ssr</code></strong>: la pinta el servidor, en cada petición. Para lo que depende de quién la pide.</li>
+  <li><strong><code>sw</code></strong>: la pinta el Service Worker, en el navegador. Para lo que cambia, pero no a cada segundo.</li>
+</ul>
+
+<h2 id="ssg"><code>ssg</code>: en el build</h2>
+
+<p>El build ejecuta <code>load</code>, pinta la página y la guarda en un fichero, que el servidor envía tal cual. Es lo más rápido. Los datos son los del momento del build, así que una página que <a href="/docs/server/session#prerender">lee la sesión</a> no puede ser <code>ssg</code> (<a href="/docs/reference/diagnostics/FUD1300"><code>FUD1300</code></a>).</p>
+
+<p>Todas las páginas de esta documentación son <code>ssg</code>.</p>
+
+<h2 id="ssr"><code>ssr</code>: en cada petición</h2>
+
+<p>El servidor ejecuta <code>load</code> y pinta la página cada vez que alguien la pide. Es el modo de una página con sesión, con permisos o que enseña la hora.</p>
+
+<p>Sale en streaming: el principio llega en cuanto está, y los campos <code>later</code> después (<a href="/docs/template-syntax/await"><code>@@await</code></a>). Mientras, el navegador ya descarga el CSS y el JavaScript (<a href="/docs/routing/early-hints">Early hints</a>).</p>
+
+<h2 id="sw"><code>sw</code>: en el navegador</h2>
+
+<p>Un <a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" target="_blank" rel="noopener">Service Worker</a> es un script estándar que se coloca entre la página y la red. Con <code>sw</code>, el de Fudic pinta la página en el navegador, con el mismo código que el servidor:</p>
+
+<ol>
+  <li>La primera visita la pinta el servidor, y el Service Worker se guarda el código de la página.</li>
+  <li>Después, el Service Worker pide los datos al servidor (que ejecuta <code>load</code>), los guarda y pinta él la página.</li>
+  <li>Con los datos guardados, la página se pinta sin red, incluso sin conexión.</li>
+</ol>
+
+<ui-code>
+<pre><code>load sw ttl 5m cache-first
+  posts  Post[]</code></pre>
+</ui-code>
+
+<p><code>ttl 5m cache-first</code> dice cuánto valen los datos guardados y cómo se usan (<a href="/docs/service-worker">Service Worker</a>). El Service Worker nunca ejecuta <code>load</code>, y nunca guarda una respuesta privada, como la que lee la sesión.</p>
+
+<p id="without-sw">En una app sin Service Worker, las páginas <code>sw</code> las pinta el servidor en cada petición, como <code>ssr</code>. Así funcionan sin tocarlas. Esta web no tiene Service Worker.</p>
+
+<h2 id="inferred">Si no se declara</h2>
+
+<ul>
+  <li>Sin parámetros y sin <code>load</code>: <code>ssg</code>.</li>
+  <li>Con parámetros y con <code>paths</code>: <code>ssg</code>, una página por valor.</li>
+  <li>En el resto de casos: <code>sw</code>.</li>
+</ul>
+
+<p><code>ssr</code> nunca se deduce: quien escribe una página con sesión lo sabe, y es mejor que lo diga.</p>
+
+<p id="paths">Con <code>paths</code> (<a href="/docs/routing/data#paths">Los datos de la página</a>), el build escribe un HTML por cada valor. Un valor que <code>paths</code> no devolvió, como el de un artículo publicado después, se pinta cuando alguien lo pide.</p>
+
+<h2 id="choose">Cuál elegir</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">La página</th><th scope="col">Modo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Documentación, una landing, un aviso legal</td><td><code>ssg</code>, sin declarar nada</td></tr>
+    <tr><td>Un blog, con una página por artículo</td><td><code>ssg</code> con <code>paths</code></td></tr>
+    <tr><td>Un listado que cambia cada pocos minutos</td><td><code>sw</code> con un <code>ttl</code></td></tr>
+    <tr><td>La cuenta del usuario, un panel con permisos</td><td><code>ssr</code></td></tr>
+  </tbody>
+</table>
+
+<h2 id="line">La línea de <code>load</code>, entera</h2>
+
+<ui-code>
+<pre><code>load [ssg|ssr|sw] [ttl &lt;duration&gt;] [&lt;policy&gt;] [page never|persist] [buffer &lt;bytes&gt;]</code></pre>
+</ui-code>
+
+<p><code>ttl</code>, la política y <code>page</code> son del <a href="/docs/service-worker/caching">Service Worker</a>. <code>buffer</code> es cuántos bytes junta el streaming antes de enviarlos.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" target="_blank" rel="noopener">Service Worker API</a>: lo que pinta una página <code>sw</code>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener"><code>Cache-Control</code></a>: por qué una respuesta privada no se guarda.</li>
+</ul>
+
+@render pager(prev: "/docs/routing/data", prevTitle: "Los datos de la página", next: "/docs/routing/error-page", nextTitle: "La página de error")

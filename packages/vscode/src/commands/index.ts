@@ -8,7 +8,6 @@
  */
 
 import { API_COMMAND_IDS, ApiCommands } from './api.js';
-import { toggleCommentCommand } from './comment.js';
 import { formatDocument } from './format.js';
 import { restartServer } from './restart.js';
 import { showRegistry } from './registry.js';
@@ -22,7 +21,6 @@ export const COMMAND_IDS = {
   showVirtualFiles: 'fudic.showVirtualFiles',
   showRegistry: 'fudic.showRegistry',
   formatDocument: 'fudic.formatDocument',
-  toggleComment: 'fudic.toggleComment',
   openWorkbench: 'fudic.openWorkbench',
   ...API_COMMAND_IDS,
 } as const;
@@ -39,7 +37,6 @@ export const createHandlers = (
   [COMMAND_IDS.showVirtualFiles]: () => showVirtualFiles(deps),
   [COMMAND_IDS.showRegistry]: () => showRegistry(deps),
   [COMMAND_IDS.formatDocument]: () => formatDocument(deps),
-  [COMMAND_IDS.toggleComment]: () => toggleCommentCommand(deps),
   [COMMAND_IDS.openWorkbench]: () => openWorkbench(deps),
   ...api.handlers(),
 });
@@ -51,5 +48,5 @@ export const registerCommands = (commands: CommandsPort, deps: CommandDeps): Api
   return api;
 };
 
-export { ApiCommands, formatDocument, openWorkbench, restartServer, showRegistry, showVirtualFiles, toggleCommentCommand };
+export { ApiCommands, formatDocument, openWorkbench, restartServer, showRegistry, showVirtualFiles };
 export type { CommandDeps };

@@ -1,0 +1,118 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+<link rel="snippet" href="../snippets/mcp.fud">
+
+<head>
+  <title>Trabajar con el MCP · Fudic</title>
+  <meta name="description" content="Construye una app con Fudic hablando con un modelo: qué le dices, qué te pregunta, qué apruebas tú y qué frases lo devuelven al camino. El MCP de Fudic le enseña Fudic y comprueba cada paso.">
+  <link rel="canonical" href="https://fudic.dev/mcp/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Trabajar con el MCP · Fudic">
+  <meta property="og:description" content="Qué le dices al modelo, qué te pregunta y qué apruebas tú, con el MCP de Fudic.">
+  <meta property="og:url" content="https://fudic.dev/mcp/">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render mcpNav("mcp")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#before">Antes de empezar</a></li>
+        <li><a href="#steps">La conversación</a></li>
+        <li><a href="#drift">Cuando el modelo se desvía</a></li>
+        <li><a href="#mcp">Lo que hace el MCP</a></li>
+        <li><a href="#standard">El estándar</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Trabajar con el MCP</h1>
+
+<p>Con el MCP de Fudic, un modelo construye tu app con Fudic aunque nunca lo haya visto. Tú dices qué quieres y apruebas el resultado. El MCP le enseña Fudic al modelo y comprueba cada paso que da.</p>
+
+@render mcpArt("who")
+
+<p>Si no conoces Fudic, lee antes <a href="/mcp/fudic">Qué es Fudic</a>. Son tres minutos.</p>
+
+<h2 id="before">Antes de empezar</h2>
+
+<p><a href="/docs/cli/new"><code>fudic new</code></a> crea el proyecto con el MCP ya instalado y configurado:</p>
+
+<ui-code>
+<pre><code>fudic new shop</code></pre>
+</ui-code>
+
+<p>Abre tu agente en la carpeta <code>shop</code>. Un agente es el asistente de IA de tu editor o tu terminal, como Claude Code o Copilot. Con Claude Code no hay nada más que hacer. Con Copilot, Cursor, Codex u otro agente, copia el fichero de configuración que da <a href="/mcp/connect">Desde un agente</a>. También se puede trabajar <a href="/mcp/connect/chat">desde un chat</a>.</p>
+
+<h2 id="steps">La conversación</h2>
+
+<p>Cada pieza de la app, sea un componente o una página, pasa por estos pasos. Hablas tú en todos menos en el quinto.</p>
+
+<ol class="flow steps">
+  <li>
+    @render mcpArt("ask")
+    <p><strong>Pide lo que quieres</strong>, con tus palabras: «Quiero una tienda con un botón, una tarjeta de producto y un buscador». No hace falta saber Fudic ni nombrar ficheros.</p>
+  </li>
+  <li>
+    @render mcpArt("answer")
+    <p><strong>Responde a sus preguntas.</strong> El modelo empieza por una pieza y te pregunta qué tiene que hacer. Si no lo tienes claro, dile «propón tú».</p>
+  </li>
+  <li>
+    @render mcpArt("theme")
+    <p><strong>Acuerda los colores y las tipografías</strong> antes del primer componente, porque todos los componentes los usan. Si el modelo no te lo pregunta, pídeselo tú.</p>
+  </li>
+  <li>
+    @render mcpArt("criteria")
+    <p><strong>Aprueba los criterios.</strong> El modelo te enseña lo que tiene que cumplir la pieza, una frase por cada cosa que comprobarías mirándola o tocándola. Di «apruebo» o qué quieres cambiar.</p>
+  </li>
+  <li class="model">
+    @render mcpArt("work")
+    <p><strong>Deja que trabaje.</strong> El modelo escribe las pruebas, el código del componente y su documentación, y comprueba que todo pasa. Solo te habla si cree que un test está mal.</p>
+  </li>
+  <li>
+    @render mcpArt("look")
+    <p><strong>Aprueba cómo se ve.</strong> El modelo te enseña una captura de cada variante del componente, como activado y deshabilitado. Di «apruebo» o qué cambiar, por ejemplo «el botón, más grande».</p>
+  </li>
+  <li>
+    @render mcpArt("next")
+    <p><strong>Sigue con la siguiente pieza.</strong> Cuando una pieza está terminada, el modelo pasa a la siguiente y vuelve a preguntarte.</p>
+  </li>
+</ol>
+
+<p><a href="/mcp/conversation">Una conversación de principio a fin</a> enseña estos pasos con una conversación real.</p>
+
+<h2 id="drift">Cuando el modelo se desvía</h2>
+
+<p>Un modelo puede saltarse un paso o dar algo por hecho. Estas frases lo devuelven al camino:</p>
+
+<ul>
+  <li><strong>«Llama a <code>fudic_status</code>».</strong> El MCP le dice dónde está cada pieza y qué toca ahora.</li>
+  <li><strong>«Lee la guía antes de escribirlo».</strong> El MCP trae una guía de Fudic, con un tema para cada tipo de fichero.</li>
+  <li><strong>«No apruebes por mí».</strong> Los criterios y el aspecto solo los apruebas tú.</li>
+  <li><strong>«No cambies el test, explícame qué falla».</strong> Mientras escribe el componente, el modelo no toca las pruebas ni los criterios.</li>
+</ul>
+
+<p>Si te propone algo que no quieres, dile que no. Ninguna pieza avanza sin tu aprobación.</p>
+
+<h2 id="mcp">Lo que hace el MCP</h2>
+
+<p>El MCP le enseña Fudic al modelo con una guía que viaja con la versión de Fudic de tu proyecto. En cada paso le dice cuál es el siguiente, y comprueba lo que escribe con el compilador del proyecto. Lee y escribe solo la carpeta del proyecto, y nunca ejecuta un comando que le pase el modelo.</p>
+
+@render mcpArt("mcp")
+
+<p>Los pasos tienen nombre y orden, y los cuenta <a href="/mcp/phases">Las fases de una pieza</a>. Qué pasa con lo que apruebas cuando algo cambia lo cuenta <a href="/mcp/approval">Aprobar, caducar y reabrir</a>.</p>
+
+<h2 id="standard">El estándar</h2>
+
+<ul>
+  <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a>: el estándar abierto con el que un modelo usa herramientas de fuera, como las del MCP de Fudic.</li>
+  <li><a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md</a>: el fichero que leen los agentes al abrir un proyecto, y con el que <code>fudic new</code> les dice que usen el MCP.</li>
+</ul>
+
+@render pager(next: "/mcp/fudic", nextTitle: "Qué es Fudic")

@@ -35,13 +35,14 @@ export type AssetUrl = (spec: string, origin: AssetOrigin) => string;
  * `'head'` is a `<head>` of a document: the layout's, the page's, the route's contribution.
  * What is written there is what every page needs to render ITSELF — its stylesheet, its
  * icon — and that is the definition of a shell, not a media type. `'markup'` is everything
- * else: an `<img>` inside a component, a `url(…)` inside a sheet. That is content, and it
- * belongs to a runtime cache.
+ * else: an `<img>` inside a component. That is content, and it belongs to a runtime cache.
+ * `'sheet'` is a `url(…)` inside CSS: content too, but written where nothing that rewrites the
+ * HTML's attributes reaches (finding 129), so the host may have to name it differently.
  *
  * The compiler does not know what a shell is and must not: it says where the line was
  * written and the host decides what that is worth.
  */
-export type AssetOrigin = 'head' | 'markup';
+export type AssetOrigin = 'head' | 'markup' | 'sheet';
 
 /** Injected existence check: does a linkable specifier resolve to a real file? */
 export type AssetExists = (spec: string) => boolean;
@@ -116,9 +117,29 @@ export class AssetLinker {
     return this.#text(AssetLinker.filePath(spec));
   }
 
+  /**
+   * A `fudic:` reference of a `<head>` that is no marker (`fudic:cssx`, `fudic:runtimeish`): a
+   * typo, which names no file. Recorded as missing so the plugin says `FUD0363` (SDD-89 §3.6)
+   * instead of the page silently linking nothing.
+   */
+  unknownMarker(spec: string): void {
+    this.#missing.push(spec);
+  }
+
   /** Linkable specifiers that did not resolve to a file — the plugin reports them as FUD0363. */
   missing(): readonly string[] {
     return this.#missing;
+  }
+
+  /**
+   * The published URL of a linkable, existing asset when the host names it — or `null`: what a
+   * hint before the page needs, which is a constant and never a binding (SDD-89 §3.4). It records
+   * nothing: the element that names the asset is what reports it missing.
+   */
+  urlOf(spec: string, origin: AssetOrigin = 'head'): string | null {
+    if (!this.#enabled || this.#url === undefined || !AssetLinker.linkable(spec)) return null;
+    if (this.#exists && !this.#exists(AssetLinker.filePath(spec))) return null;
+    return this.#url(spec, origin);
   }
 
   /**
@@ -228,7 +249,7 @@ export class AssetLinker {
   cssLinked(css: string): string {
     if (!this.#enabled || this.#url === undefined) return css;
     return css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/gu, (whole, _q: string, spec: string) => {
-      const ref = this.maybeRef(spec);
+      const ref = this.maybeRef(spec, 'sheet');
       return ref === null ? whole : `url(${ref})`;
     });
   }
@@ -245,7 +266,7 @@ export class AssetLinker {
     let last = 0;
     let m: RegExpExecArray | null;
     while ((m = re.exec(css)) !== null) {
-      const binding = this.maybeRef(m[2]!);
+      const binding = this.maybeRef(m[2]!, 'sheet');
       if (binding === null) continue; // absolute or missing → keep the literal url(...)
       out += escapeTpl(css.slice(last, m.index)) + 'url(${' + binding + '})';
       last = m.index + m[0].length;

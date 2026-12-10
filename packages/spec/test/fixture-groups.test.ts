@@ -60,6 +60,28 @@ describe('readFixtures — the groups of a page (criterion 9)', () => {
   });
 });
 
+describe("readFixtures — a component's services (finding 86)", () => {
+  const CARD = '/ws/src/components/x-card/x-card.fixture.ts';
+
+  it('are its `export const services`, apart from its cases', () => {
+    const source = [
+      "import type { Services } from '@fudic/spec';",
+      'export default { base: {}, filled: {} };',
+      "export const services = { 'with-cart': [], empty: [] } satisfies Services;",
+    ].join('\n');
+    const read = readFixtures(source, CARD);
+    expect(names(read)).toEqual(['base', 'filled']);
+    expect(names(read.services)).toEqual(['with-cart', 'empty']);
+    expect(source[read.services!.end!]).toBe('}');
+  });
+
+  it('with no default, and the problem when they are not a literal', () => {
+    const read = readFixtures('export const services = build();', CARD);
+    expect(names(read)).toEqual([]);
+    expect(read.services?.problem?.code).toBe('FUD1510');
+  });
+});
+
 describe('readFixtures — FUD1510', () => {
   const problem = (source: string, key: 'data' | 'calls' | 'services' | 'paths') => {
     const group = readFixtures(source, PATH)[key]!;

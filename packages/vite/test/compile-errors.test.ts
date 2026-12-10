@@ -72,6 +72,21 @@ describe('a broken expression', () => {
   });
 });
 
+describe('a @render that does not compile (finding 138)', () => {
+  it('is reported where the call is written, not inside the body of the snippet it calls', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'fudic-compile-render-'));
+    // Text before the call, so the expanded and the written offsets differ.
+    writeFileSync(join(root, 'ui.fud'), '@snippet card(title: string) {\n  <article><h3>@title</h3><p>a long body for the expansion</p></article>\n}\n');
+    const host = '<link rel="snippet" href="./ui.fud">\n<x-host>\n  <template shadowrootmode="open">\n    @render card("One")\n    @render card()\n  </template>\n</x-host>\n';
+    const file = join(root, 'x-host.fud');
+    writeFileSync(file, host);
+    const compiled = (await compileFud(file, nodeIo(), undefined, NO_STYLES, undefined))!;
+    const missing = compiled.result.diagnostics.find((d) => d.code === 'FUD0828')!;
+    expect(missing.file === undefined || missing.file.replace(/\\/gu, '/') === file.replace(/\\/gu, '/')).toBe(true);
+    expect(host.slice(missing.span.start, missing.span.end)).toBe('@render card()');
+  });
+});
+
 describe('a module Oxc rejects with no FUD error behind it', () => {
   it('is Oxc’s to report: the failure is not swallowed', async () => {
     fake.code = 'const = ;';

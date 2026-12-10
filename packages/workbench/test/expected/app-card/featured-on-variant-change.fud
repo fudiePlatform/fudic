@@ -1,0 +1,10 @@
+<link rel="layout" href="../../_bench-layout.fud">
+<link rel="component" href="/proj/src/components/app-card.fud">
+@code {
+  import fixtures from "/proj/src/components/app-card.fixture";
+  const { href, variant } = fixtures.featured;
+}
+<head>
+  <title>app-card · featured-on-variant-change</title>
+</head>
+<app-card .href=@href .variant=@variant><h2 slot="heading">Featured</h2></app-card>

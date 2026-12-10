@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import type { LocatorLike, PageLike } from '../src/browser.js';
+import { LOAD_TIMEOUT, type LocatorLike, type PageLike } from '../src/browser.js';
 import { settled } from '../src/settle.js';
 
 function element(host: { id: string; defined: boolean } | null): LocatorLike {
@@ -15,8 +15,8 @@ function page(behaviour: { waitFor?: () => Promise<void>; frame?: () => Promise<
   const calls: string[] = [];
   return {
     calls,
-    async waitFor(_script: unknown, id: unknown) {
-      calls.push(`waitFor ${String(id)}`);
+    async waitFor(_script: unknown, id: unknown, timeout?: number) {
+      calls.push(`waitFor ${String(id)}${timeout === undefined ? '' : ` in ${timeout} ms`}`);
       await behaviour.waitFor?.();
     },
     async evaluate() {
@@ -30,7 +30,9 @@ describe('settled', () => {
   it('waits for the hydration a gesture started, then a frame', async () => {
     const p = page();
     await expect(settled(p, element({ id: '3', defined: false }), async () => 'done')).resolves.toBe('done');
-    expect(p.calls).toEqual(['waitFor 3', 'frame']);
+    // Within what loading a page may take, not a term's five seconds: the component's modules are
+    // compiled the first time a page asks for them, and on a loaded machine that is slow.
+    expect(p.calls).toEqual([`waitFor 3 in ${LOAD_TIMEOUT} ms`, 'frame']);
   });
 
   it('waits only for a frame on a host already defined, or with no host', async () => {

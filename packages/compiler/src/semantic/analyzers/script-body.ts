@@ -1,5 +1,6 @@
 /**
- * `script-body` — **`FUD0161`**: a `<script>` of CODE may not carry a body (decision 129).
+ * `script-body` — **`FUD0161`**: a `<script>` of CODE may not carry a body (decision 129), except
+ * outside every block of a route, a page or a layout (finding 50).
  *
  * fudic does not support inline script, and until now it said so by doing nothing: the body
  * of a `<script>` is a `RawTextNode`, `raw-text` sits in the emit's `SERVER_ROLE` table as
@@ -37,11 +38,24 @@ import { documentRoots, walk } from '../walk.js';
 
 /** The rule itself, over markup alone: the semantic pass and the build both call this. */
 export function checkScriptBody(input: MarkupInput, report: Report): void {
+  // A route, a page and a layout render in the server with the response's nonce: a script of
+  // theirs runs inline, before the first paint (finding 50). A component's and a snippet's do
+  // not, and neither does one inside a block, which the browser may build again from a template
+  // that never runs a script.
+  const document = input.document.type === 'route-document' || input.document.type === 'layout-document';
+  let blocks = 0;
   walk(documentRoots(input.document), {
+    enterBlock() {
+      blocks++;
+    },
+    exitBlock() {
+      blocks--;
+    },
     element(el) {
       if (el.name.toLowerCase() !== 'script') return;
       // Data, not code: emitted verbatim, and so nothing this rule owns.
       if (dataScriptType(el) !== undefined) return;
+      if (document && blocks === 0) return;
       for (const child of el.children) {
         if (child.type !== 'raw-text' || child.value.trim() === '') continue;
         report(FUD0161({ span: child.span }));

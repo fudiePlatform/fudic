@@ -10,11 +10,14 @@ import { parseFud } from '../src/parse.js';
 import { commandFailed } from '../src/diagnostics.js';
 import { TYPESCRIPT_VERSION } from '../src/project.js';
 import { GLOBALS_DTS } from '@fudic/language-core';
-import { HEADERS_FILES, HEADERS_TEMPLATES } from '@fudic/config';
+import { HEADERS_FILES, HEADERS_TEMPLATES, PAGE_HEADERS_WITHOUT_SW } from '@fudic/config';
 import { MemoryFs, RecordingRunner, contentsOf } from './helpers.js';
 import type { NewOptions } from '../src/types.js';
 
 const CWD = '/workspace';
+
+/** One file of the welcome page's list: the path, and what it is on a line of its own. */
+const item = (file: string, what: string): string => `<li><code>${file}</code>\n          ${what}</li>`;
 
 function options(overrides: Partial<NewOptions> = {}): NewOptions {
   return {
@@ -33,7 +36,7 @@ function options(overrides: Partial<NewOptions> = {}): NewOptions {
 }
 
 describe('fudic new', () => {
-  it('generates a layout, a root route wired to it, the config and sw.json', async () => {
+  it('generates a layout, a root route wired to it, the config and, with --sw, sw.json', async () => {
     const fs = new MemoryFs({}, CWD);
     const plan = await planNew('demo', options(), fs);
     expect(plan.errors).toEqual([]);
@@ -54,15 +57,24 @@ describe('fudic new', () => {
       'demo/AGENTS.md',
       'demo/CLAUDE.md',
       'demo/sw.json',
-      'demo/page.headers',
       'demo/sw.headers',
+      'demo/page.headers',
       'demo/assets.headers',
       'demo/src/layouts/_layout.fud',
       'demo/src/layouts/_layout.test.ts',
+      // The welcome page (CLI-33), and the one component it shows working.
       'demo/src/routes/index.fud',
+      'demo/src/components/demo-counter/demo-counter.fud',
+      'demo/src/components/demo-counter/demo-counter.test.ts',
       'demo/src/routes/index.test.ts',
       'demo/src/server/.gitkeep',
       'demo/src/browser/.gitkeep',
+      // The brand (SDD-89 §3.2): the project's favicon, font and tokens.
+      'demo/src/brand/favicon.svg',
+      'demo/src/brand/fonts.css',
+      'demo/src/brand/fonts/OFL-InterTight.txt',
+      'demo/src/brand/fonts/inter-tight-wght-400-600.woff2',
+      'demo/src/brand/tokens.css',
     ]);
     expect(plan.changes.every((change) => change.kind === 'create')).toBe(true);
 
@@ -164,7 +176,7 @@ describe('fudic new', () => {
     expect(readme).toContain('fudic g component card --in src/routes/index.fud   # <demo-card>');
   });
 
-  it('--no-sw drops sw.json: the SW itself is never a user file (SDD-20)', async () => {
+  it('without --sw there is no sw.json: the SW itself is never a user file (SDD-20, CLI-38)', async () => {
     const fs = new MemoryFs({}, CWD);
     const plan = await planNew('demo', options({ sw: false }), fs);
     expect(plan.changes.some((change) => change.path.endsWith('sw.json'))).toBe(false);
@@ -173,12 +185,34 @@ describe('fudic new', () => {
     expect(plan.changes.some((change) => change.path.endsWith('page.headers'))).toBe(true);
   });
 
+  it('the README says how to add the Service Worker, or which files are its own (CLI-38)', async () => {
+    const readmeOf = async (sw: boolean): Promise<string> => {
+      const change = (await planNew('demo', options({ sw }), new MemoryFs({}, CWD))).changes.find((c) => c.path === 'demo/README.md');
+      return change !== undefined && 'contents' in change ? change.contents : '';
+    };
+    const without = await readmeOf(false);
+    expect(without).toContain('- No Service Worker: `fudic g sw` adds one, with its `sw.json` and `sw.headers`.');
+    expect(without).toContain('- `page.headers` and `assets.headers`: the headers of its pages');
+    const withSw = await readmeOf(true);
+    expect(withSw).toContain('- `sw.json`: what the Service Worker caches; delete it and `sw.headers` for no Service Worker.');
+    expect(withSw).toContain('- `page.headers`, `sw.headers` and `assets.headers`:');
+  });
+
   it('writes the three headers files with the text of their templates (SDD-84 criterion 2)', async () => {
     const fs = new MemoryFs({}, CWD);
     const plan = await planNew('demo', options(), fs);
     for (const kind of ['page', 'sw', 'assets'] as const) {
       expect(contentsOf(plan.changes.find((change) => change.path === `demo/${HEADERS_FILES[kind]}`))).toBe(HEADERS_TEMPLATES[kind]);
     }
+  });
+
+  it('without a Service Worker, page.headers does not name one (CLI-3)', async () => {
+    const fs = new MemoryFs({}, CWD);
+    const plan = await planNew('demo', options({ sw: false }), fs);
+    const page = contentsOf(plan.changes.find((change) => change.path === `demo/${HEADERS_FILES.page}`));
+    expect(page).toBe(PAGE_HEADERS_WITHOUT_SW);
+    expect(page).not.toContain('Service Worker');
+    expect(page.split('\n').slice(1)).toEqual(HEADERS_TEMPLATES.page.split('\n').slice(1));
   });
 
   it('puts install and git in the plan, and --dry-run runs neither (§6.14)', async () => {
@@ -266,10 +300,6 @@ describe('fudic new', () => {
 
 /** SDD-41 criterion 9: the project declares itself, and the prefix is optional. */
 describe('fudic new writes fudic.json', () => {
-  // The guide inside the app (SDD-79 §8.2.14): the app's fudic.json names it and its base.css.
-  const GUIDE = { sheet: 'src/guide/guide.css', icon: 'src/guide/logo.svg' };
-  const GUIDE_GLOBALS = { base: 'src/guide/base.css' };
-
   function written(overrides: Partial<NewOptions> = {}): Promise<string> {
     return planNew('tienda', options({ id: 'tienda', ...overrides }), new MemoryFs({}, CWD)).then(
       (plan) => contentsOf(plan.changes.find((change) => change.path === 'tienda/fudic.json')),
@@ -284,8 +314,6 @@ describe('fudic new writes fudic.json', () => {
       server: 'src/server',
       browser: 'src/browser',
       baseline: 'widely',
-      globalStyles: GUIDE_GLOBALS,
-      guide: GUIDE,
     });
   });
 
@@ -298,9 +326,9 @@ describe('fudic new writes fudic.json', () => {
       server: 'src/server',
       browser: 'src/browser',
       baseline: 'widely',
-      globalStyles: GUIDE_GLOBALS,
-      guide: GUIDE,
     });
+    // The style guide is a dependency, @fudic/guide: nothing names it here.
+    expect(contents).not.toContain('guide');
     expect(contents).not.toContain('prefix');
   });
 
@@ -320,5 +348,48 @@ describe('fudic new writes fudic.json', () => {
 
     expect(plan.changes).toEqual([]);
     expect(plan.errors.map((error) => error.code)).toEqual(['FUD0725']);
+  });
+});
+
+// CLI-33: the first page anyone sees of fudic is not a bare <h1>.
+describe('the welcome page', () => {
+  const fileOf = (plan: Awaited<ReturnType<typeof planNew>>, path: string): string =>
+    contentsOf(plan.changes.find((change) => change.path === path));
+
+  it('is the home of a new app, with the counter it shows working', async () => {
+    const plan = await planNew('demo', options(), new MemoryFs({}, CWD));
+    const index = fileOf(plan, 'demo/src/routes/index.fud');
+    const counter = fileOf(plan, 'demo/src/components/demo-counter/demo-counter.fud');
+
+    expect(parseFud(index).doc.type).toBe('route-document');
+    expect(parseFud(counter).doc.type).toBe('component-document');
+    // A project with no prefix names the counter after itself.
+    expect(index).toContain('<link rel="component" href="../components/demo-counter/demo-counter.fud">');
+    expect(index).toContain('<demo-counter></demo-counter>');
+    expect(index).toContain('<title>demo: made with Fudic</title>');
+    // What it lists is what the app has, and how it runs its tests.
+    expect(index).toContain(item('src/brand/', 'The favicon and the font'));
+    expect(index).toContain(item('fudic.json', "The app's id"));
+    expect(index).toContain(item('sw.json, sw.headers', 'What the Service Worker caches, and its headers'));
+    expect(index).toContain(item('AGENTS.md, .mcp.json', 'For your coding agent'));
+    expect(index).toContain('<pre><code><span>fudic</span> <span>test</span></code></pre>');
+    expect(fileOf(plan, 'demo/src/components/demo-counter/demo-counter.test.ts')).toContain("from './demo-counter.fud'");
+  });
+
+  it("names the counter with the app's prefix, and leaves out what the app does not have", async () => {
+    const plan = await planNew('demo', options({ prefix: 'shop', sw: false, layout: { href: '@@shop/ui/layouts/main.fud' } }), new MemoryFs({}, CWD));
+    const index = fileOf(plan, 'demo/src/routes/index.fud');
+
+    expect(plan.changes.map((change) => change.path)).toContain('demo/src/components/shop-counter/shop-counter.fud');
+    expect(index).toContain("The app's id, and the prefix of its tags: shop-");
+    expect(index).toContain(item('@@shop/ui/layouts/main.fud', "The layout every page is written into; it is not this app's"));
+    expect(index).not.toContain('sw.json');
+  });
+
+  it('is not there with --bare: the home is its title', async () => {
+    const plan = await planNew('demo', options({ bare: true }), new MemoryFs({}, CWD));
+
+    expect(fileOf(plan, 'demo/src/routes/index.fud')).toContain('<h1>Home</h1>');
+    expect(plan.changes.some((change) => change.path.includes('/components/'))).toBe(false);
   });
 });

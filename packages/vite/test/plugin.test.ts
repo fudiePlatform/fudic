@@ -484,7 +484,8 @@ describe('configureServer — the page and the live typecheck (SDD-35 §4.5)', (
     };
     const post = (await setup('serve').configureServer(server)) as () => void;
     post();
-    return { handle: handlers[handlers.length - 1]!, parts, close: () => onClose?.() };
+    // The app's middleware, before the bare 404 that ends the chain (finding 80).
+    return { handle: handlers.at(-2)!, parts, close: () => onClose?.() };
   }
 
   const page = (url: string): Req => ({ url, method: 'GET', headers: { accept: 'text/html' } });
@@ -643,6 +644,7 @@ describe('configurePreviewServer middleware', () => {
   interface Preview {
     readonly app: Middleware;
     readonly notFound: Middleware;
+    readonly last: Middleware;
   }
 
   function withPreview(outDir: string, previewRoot: string, https = false): Preview {
@@ -655,8 +657,20 @@ describe('configurePreviewServer middleware', () => {
       middlewares: { use: (fn: Middleware) => used.push(fn) },
     }) as () => void;
     after();
-    return { app: used[0]!, notFound: used[1]! };
+    // The compression goes first (finding 1 of the website); the app and its 404 come last, before
+    // the bare 404 that ends the chain (finding 80).
+    expect(used.at(-1)!.name).toBe('bareNotFound');
+    return { app: used.at(-3)!, notFound: used.at(-2)!, last: used.at(-1)! };
   }
+
+  it('what nothing answered ends as a 404 with no body, never Connect’s «Cannot GET» (finding 80)', async () => {
+    const empty = mkdtempSync(join(tmpdir(), 'fudic-bare-'));
+    const { last } = withPreview(join(empty, 'dist'), empty);
+    const res = endingRes();
+    last({ url: '/x.png', method: 'GET', headers: { accept: 'image/*' } }, res, () => expect.unreachable('the last one'));
+    await res.ended;
+    expect([res.statusCode, res.body]).toEqual([404, '']);
+  });
 
   const navigation = (url: string): Req => ({ url, method: 'GET', headers: { accept: 'text/html,application/xhtml+xml', host: 'localhost:4173' } });
 
@@ -710,7 +724,7 @@ describe('configurePreviewServer middleware', () => {
     return { root: previewRoot, outDir };
   }
 
-  it('BUG-02 §6.13 serves the prerendered file with a CSP and a fresh nonce, without record.html', async () => {
+  it('BUG-02 §6.13 serves the prerendered file with a CSP that names its scripts by hash, without record.html', async () => {
     // The edge locates the file by convention (`htmlPathFor`): the route has no chunk at all.
     const { root: r, outDir } = built({ routes: [{ pattern: '/about', hints: ['</a.css>; rel=preload; as=style'] }] });
     mkdirSync(join(outDir, 'about'), { recursive: true });
@@ -720,10 +734,11 @@ describe('configurePreviewServer middleware', () => {
     app(navigation('/about'), res, () => expect.unreachable('should not fall through'));
     await res.ended;
     expect(res.statusCode).toBe(200);
+    // The same bytes on every visit (SDD-91): no nonce, the script named by its hash instead.
     expect(res.body).not.toContain('__FUDIC_NONCE__');
-    const nonce = /nonce="([^"]+)"/u.exec(res.body)?.[1] ?? '';
-    expect(nonce).not.toBe('');
-    expect(res.headers['content-security-policy']).toContain(`'nonce-${nonce}'`);
+    expect(res.body).not.toMatch(/nonce="/u);
+    expect(res.headers['content-security-policy']).toMatch(/'sha256-[\w+/=]+'/u);
+    expect(res.headers['content-security-policy']).not.toContain("'nonce-");
     expect(res.headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
     expect(res.headers['link']).toBe('</a.css>; rel=preload; as=style');
   });
@@ -825,6 +840,29 @@ describe('configurePreviewServer middleware', () => {
       await res.ended;
       expect(JSON.parse(res.body)).toEqual({ secure: https, secret: 'string' });
     }
+  });
+
+  it('SDD-90 §3.6: behind fudic preview --https (FUDIC_FRONT=https), Secure cookies and the proxy trusted', async () => {
+    const handler = 'export const handler = (o) => async (request) => new Response(JSON.stringify({ secure: o.secureCookies, url: request.url }));\n';
+    const { root: r, outDir } = built({ functions: 'functions.mjs' }, { 'functions.mjs': handler });
+    const proxied = { host: '127.0.0.1:41000', 'x-forwarded-proto': 'https', 'x-forwarded-host': 'localhost:4173' };
+    const answer = async (front: string | undefined) => {
+      vi.stubEnv('FUDIC_FRONT', front);
+      try {
+        const { app } = withPreview(outDir, r);
+        const res = endingRes();
+        app({ url: '/_fudic/fn/x', method: 'POST', headers: proxied }, res, () => expect.unreachable('a function'));
+        await res.ended;
+        return JSON.parse(res.body) as { secure: boolean; url: string };
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    };
+    expect(await answer('https')).toEqual({ secure: true, url: 'https://localhost:4173/_fudic/fn/x' });
+    // Without it, as before: over http, Secure-less, and the proxy's headers do not count.
+    expect(await answer(undefined)).toEqual({ secure: false, url: 'http://127.0.0.1:41000/_fudic/fn/x' });
+    // Only `https` turns it on.
+    expect((await answer('http')).secure).toBe(false);
   });
 
   it('SDD-81 §3.5: preview hands the functions fudic.json’s upload limits and the disk spool of Node', async () => {

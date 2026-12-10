@@ -7,11 +7,12 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { FUDIC_VERSION } from '../../src/project.js';
 import { HEADERS_FILES, HEADERS_TEMPLATES } from '@fudic/config';
 import { planApp } from '../../src/plans/app.js';
 import { planLib } from '../../src/plans/lib.js';
 import { apply } from '../../src/apply.js';
-import { MemoryFs, RecordingRunner } from '../helpers.js';
+import { MemoryFs, RecordingRunner, contentsOf } from '../helpers.js';
 import type { AppOptions, Plan, ProjectOptions } from '../../src/types.js';
 
 const ROOT = '/ws';
@@ -45,7 +46,7 @@ async function applied(plan: Plan, fs: MemoryFs): Promise<MemoryFs> {
 }
 
 describe('fudic g app (criterion 4)', () => {
-  it('adds apps/admin with its vite config, its sw.json and its fudic.json', async () => {
+  it('adds apps/admin with its vite config, its sw.json (--sw) and its fudic.json', async () => {
     const fs = workspace();
     const plan = await planApp('admin', appOptions({ prefix: 'ad' }), fs);
     expect(plan.errors).toEqual([]);
@@ -63,6 +64,15 @@ describe('fudic g app (criterion 4)', () => {
       browser: 'src/browser',
       baseline: 'widely',
     });
+  });
+
+  // CLI-33: the welcome page is for the first app only; another one starts with its title.
+  it('writes a home with its title, not the welcome page', async () => {
+    const plan = await planApp('admin', appOptions(), workspace());
+    const index = contentsOf(plan.changes.find((change) => change.path === 'apps/admin/src/routes/index.fud'));
+
+    expect(index).toContain('<h1>Home</h1>');
+    expect(plan.changes.some((change) => change.path.includes('/components/'))).toBe(false);
   });
 
   it('leaves the app that was already there untouched', async () => {
@@ -97,7 +107,7 @@ describe('fudic g app (criterion 4)', () => {
     expect(plan.changes.map((change) => change.path)).toContain('../admin/fudic.json');
   });
 
-  it('--no-sw leaves the app without a Service Worker policy', async () => {
+  it('without --sw the app has no Service Worker policy (CLI-38)', async () => {
     const fs = workspace();
     const plan = await planApp('admin', appOptions({ sw: false }), fs);
 
@@ -153,6 +163,50 @@ describe('fudic g app (criterion 4)', () => {
   });
 });
 
+describe('fudic g app and g lib in a set of apps further down (CLI-37)', () => {
+  /** The repo's own packages at the root, and a site with apps/ and libs/ of its own in web/. */
+  function nested(): MemoryFs {
+    return new MemoryFs(
+      {
+        'pnpm-workspace.yaml': "packages:\n  - 'packages/*'\n  - 'web/apps/*'\n  - 'web/libs/*'\n",
+        'package.json': '{"name":"fudic","private":true}',
+        'packages/core/package.json': '{"name":"@fudic/core"}',
+        'web/package.json': '{"name":"web","private":true}',
+        'web/tsconfig.base.json': '{}',
+        'web/apps/site/fudic.json': '{"id":"site","kind":"app","prefix":"site"}',
+        'web/apps/site/package.json': '{"name":"@web/site"}',
+        'web/libs/ui/fudic.json': '{"id":"ui","kind":"lib","prefix":"ui"}',
+        'web/libs/ui/package.json': '{"name":"@web/ui"}',
+      },
+      ROOT,
+    );
+  }
+
+  it('puts the app beside the one it is run from, under its scope and its tsconfig', async () => {
+    const fs = nested();
+    const plan = await planApp('docs', appOptions({ cwd: `${ROOT}/web/apps/site` }), fs);
+    expect(plan.errors).toEqual([]);
+    expect(plan.changes.every((change) => change.path.startsWith('../docs/'))).toBe(true);
+    await apply(plan, { cwd: `${ROOT}/web/apps/site`, force: false }, fs, new RecordingRunner());
+
+    expect(JSON.parse(fs.at('web/apps/docs/package.json')).name).toBe('@web/docs');
+    expect(JSON.parse(fs.at('web/apps/docs/tsconfig.json')).extends).toBe('../../tsconfig.base.json');
+    // The install is still the workspace's, from its root.
+    expect(plan.commands[0]?.dir).toBe('../../..');
+  });
+
+  it('puts a library in the libs/ of the site it is run from', async () => {
+    const plan = await planLib('kit', libOptions({ cwd: `${ROOT}/web` }), nested());
+    expect(plan.errors).toEqual([]);
+    expect(plan.changes.every((change) => change.path.startsWith('libs/kit/'))).toBe(true);
+  });
+
+  it('keeps the root when no folder up from where it runs has one', async () => {
+    const plan = await planApp('docs', appOptions({ cwd: `${ROOT}/packages/core` }), nested());
+    expect(plan.changes.every((change) => change.path.startsWith('../../apps/docs/'))).toBe(true);
+  });
+});
+
 describe('fudic g lib (criterion 5)', () => {
   it('publishes the .fud sources: exports and files point at them, never at a dist', async () => {
     const fs = workspace();
@@ -183,7 +237,8 @@ describe('fudic g lib (criterion 5)', () => {
     // The same for `@fudic/dom`: the chunk imports its template from there (SDD-85).
     expect(pkg['peerDependencies']).toMatchObject({ '@fudic/dom': expect.any(String) });
     expect(pkg['devDependencies']).toMatchObject({ '@fudic/dom': expect.any(String) });
-    expect(pkg['dependencies']).toBeUndefined();
+    // Its one dependency is the style guide, which is no runtime.
+    expect(pkg['dependencies']).toEqual({ '@fudic/guide': FUDIC_VERSION });
   });
 
   it('declares kind lib and carries no id: it has no caches', async () => {

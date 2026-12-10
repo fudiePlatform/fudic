@@ -76,7 +76,7 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
     expect(html).toContain('<script nonce="N0" type="importmap">{"imports":{}}</script>');
     expect(html).toContain('<script type="application/ld+json">');
     expect(html).toContain('<script type="module" nonce="N0" src="/boot.js"></script>');
-    expect(html).toContain('<link rel="modulepreload" nonce="N0" href="/p1.js"><link rel="modulepreload" nonce="N0" href="/p2.js">');
+    expect(html).toContain('<link rel="modulepreload" fetchpriority="low" nonce="N0" href="/p1.js"><link rel="modulepreload" fetchpriority="low" nonce="N0" href="/p2.js">');
     expect(html).toContain('<script type="module" nonce="N0" src="/main.js"></script>');
     // The page's own inline things, as before.
     expect(html).toContain('<script nonce="N0">');
@@ -85,6 +85,43 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
     const plain = await drain(render({}, { ...minimalSsr(), runtime: RUNTIME }));
     expect(plain).not.toContain('nonce');
     expect(plain).toContain('<script type="module" src="/main.js"></script>');
+  });
+
+  it('a script in the BODY of the page carries it as in the head (finding 97)', async () => {
+    const files = {
+      ...page(''),
+      '/home.fud': [
+        '<link rel="layout" href="./_layout.fud">',
+        '<p>x</p>',
+        '<script type="module" src="/hello.js"></script>',
+        '<script type="application/ld+json">{"@type":"Thing"}</script>',
+      ].join('\n'),
+    };
+    const render = await pageModuleOf(routeGraph(files));
+    const html = await drain(render({}, { ...minimalSsr(), nonce: 'N2' }));
+    expect(html).toContain('<script type="module" src="/hello.js" nonce="N2"></script>');
+    // JSON-LD is read, never run: no nonce, as in the head.
+    expect(html).toContain('<script type="application/ld+json">');
+    const plain = await drain(render({}, minimalSsr()));
+    expect(plain).not.toContain('nonce');
+  });
+
+  it('an inline script of the layout and of the route runs with its body and the nonce (finding 50)', async () => {
+    const files = {
+      ...page('<script>document.documentElement.dataset.a = "1";</script>'),
+      '/home.fud': [
+        '<link rel="layout" href="./_layout.fud">',
+        '<head><script>window.b = 2 < 3;</script></head>',
+        '<p>x</p>',
+        '<script>window.c = "@x";</script>',
+      ].join('\n'),
+    };
+    const render = await pageModuleOf(routeGraph(files));
+    const html = await drain(render({}, { ...minimalSsr(), nonce: 'N3' }));
+    expect(html).toContain('<script nonce="N3">document.documentElement.dataset.a = "1";</script>');
+    expect(html).toContain('<script nonce="N3">window.b = 2 < 3;</script>');
+    // The body as written: not escaped, and a `@` is the character, never Razor.
+    expect(html).toContain('<script nonce="N3">window.c = "@x";</script>');
   });
 
   it('a script of the head with an interpolated attribute carries it too', async () => {
@@ -131,7 +168,8 @@ describe('what each writer records (§3.4)', () => {
       '/x-count.fud': COUNTER,
     });
     expect(route).toEqual([...POLYFILL_NEEDS, ...HEAD_NEEDS.styleModules, ...HEAD_NEEDS.runtime]);
-    expect(layout).toEqual([...HEAD_NEEDS.importMap, ...HEAD_NEEDS.headScript, ...HEAD_NEEDS.headStyle]);
+    // The module one is served through the loader, which creates the `fudic` policy (finding 139).
+    expect(layout).toEqual([...HEAD_NEEDS.importMap, ...HEAD_NEEDS.headScript, ...TRUSTED_TYPES_NEEDS, ...HEAD_NEEDS.headStyle]);
   });
 
   it('a route with nothing inline and nothing to hydrate needs nothing', () => {
@@ -189,6 +227,24 @@ describe('what each writer records (§3.4)', () => {
     const graph = resolveDocument('/r.fud', memoryIo({ '/r.fud': route, '/l.fud': layout })).value;
     expect(emitRouteModuleMapped(graph).needs).toEqual(HEAD_NEEDS.headScript);
   });
+
+  it('a <script> of the body records its need too, in a route, its sections and its layout: it carries the nonce (finding 97)', () => {
+    const src = { loads: 'script', piece: 'a <script src> of the body' };
+    const inline = { loads: 'inline-script', piece: 'a <script> of the body' };
+    const route = [
+      '<link rel="layout" href="./l.fud">',
+      '<main><script type="module" src="/hello.js"></script></main>',
+      '<script>go()</script>',
+      '<script type="importmap">{}</script>',
+      '<script type="application/ld+json">{}</script>',
+      '@section aside { <script src="/aside.js"></script> }',
+    ].join('\n');
+    const layout =
+      '<!DOCTYPE html><html><head>@RenderHead()</head><body>@RenderBody()@RenderSection("aside", false)<script src="/l.js"></script></body></html>';
+    const graph = resolveDocument('/r.fud', memoryIo({ '/r.fud': route, '/l.fud': layout })).value;
+    expect(emitRouteModuleMapped(graph).needs).toEqual([src, ...TRUSTED_TYPES_NEEDS, inline, ...HEAD_NEEDS.importMap]);
+    expect(emitLayoutModuleMapped(graph, graph.layouts[0]!).needs).toEqual([src]);
+  });
 });
 
 describe('the policy of Trusted Types, where the client paints HTML (§4.6)', () => {
@@ -240,6 +296,10 @@ describe('the pieces of the decision', () => {
     expect(headScriptNeeds(element('<script src="/a.js"></script>'))).toBe(HEAD_NEEDS.headScript);
     expect(headScriptNeeds(element('<script type="text/javascript" src="/a.js"></script>'))).toBe(HEAD_NEEDS.headScript);
     expect(headScriptNeeds(element('<script type="application/x-ecmascript" src="/a.js"></script>'))).toBe(HEAD_NEEDS.headScript);
+    expect(headScriptNeeds(element('<script type="module" src="/a.js"></script>'))).toBe(HEAD_NEEDS.headModule);
+    expect(headScriptNeeds(element('<script type="module">go()</script>'))).toBe(HEAD_NEEDS.headScript);
+    expect(HEAD_NEEDS.headModule).toEqual([...HEAD_NEEDS.headScript, ...TRUSTED_TYPES_NEEDS]);
+    expect(HEAD_NEEDS.runtime).toContainEqual(TRUSTED_TYPES_NEEDS[0]);
     expect(headScriptNeeds(element('<script type=" ImportMap ">{}</script>'))).toBe(HEAD_NEEDS.importMap);
     expect(headScriptNeeds(element('<script type="application/ld+json">{}</script>'))).toBeNull();
     expect(headScriptNeeds(element('<meta charset="utf-8">'))).toBeNull();

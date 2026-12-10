@@ -26,6 +26,9 @@ export interface ViteInput {
   readonly onProcessed?: (file: string) => void;
 }
 
+/** The pages the workbench writes, in its folder under the project's `node_modules`. */
+const BENCH_PAGES = /[\\/]\.fudic-bench[\\/]/u;
+
 export function startVite(input: ViteInput): Promise<ViteDevServer> {
   return createServer({
     root: input.root,
@@ -37,8 +40,10 @@ export function startVite(input: ViteInput): Promise<ViteDevServer> {
     // `serverReload: false`: the workbench reruns on save by itself (`processedChanges`), and a
     // reload of its page took the page from under the criterion that was running.
     // `sourceLocations`: every element says where it was written, so a red step names its line.
+    // `providedByHost`: a component mounted alone has no ancestor to provide what it injects; its
+    // criterion's `services` does, through the host the workbench writes around it (finding 86).
     plugins: [
-      fudic({ routesDir: input.routesDir, liveCheck: false, serverReload: false, sourceLocations: true }),
+      fudic({ routesDir: input.routesDir, liveCheck: false, serverReload: false, sourceLocations: true, providedByHost: BENCH_PAGES }),
       ...(input.onProcessed !== undefined ? [processedChanges(input.onProcessed)] : []),
     ],
     // The overlay painted one criterion's error over another's page and swallowed its clicks.

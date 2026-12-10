@@ -58,7 +58,10 @@ export function withRequest(ctx: RenderContext, request: Request | undefined, re
   if (request === undefined) return served;
   // The URL on the request's own origin: what a page writes as an absolute URL of itself
   // (SDD-58 §4.7) is where it was asked — the public one behind a trusted proxy (SDD-81 §3.12).
-  const url = new URL(`${ctx.url.pathname}${ctx.url.search}`, new URL(request.url).origin);
+  // The query string is the request's when the context was made from the path alone, as a page
+  // and its data endpoint make it: `load` reads `ctx.url.searchParams`.
+  const asked = new URL(request.url);
+  const url = new URL(`${ctx.url.pathname}${ctx.url.search || asked.search}`, asked.origin);
   const out: RenderContext & { readonly request: Request } = { ...served, url, request };
   return out;
 }
@@ -109,8 +112,10 @@ function headEnd(bytes: Uint8Array): number {
 export async function openStream(stream: ReadableStream<Uint8Array>): Promise<OpenedPage> {
   const reader = stream.getReader();
   let read = new Uint8Array(0);
+  // A render its abort has already errored rejects the cancel with that error: nobody waits for
+  // it, and left unhandled it would take the process down.
   const cancel = (): void => {
-    void reader.cancel();
+    reader.cancel().catch(() => undefined);
   };
   for (;;) {
     const { done, value } = await reader.read();

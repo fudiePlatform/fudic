@@ -38,6 +38,17 @@ export function childTargets(graph: ComponentGraph): (tag: string) => PropTarget
 }
 
 /**
+ * Whether a child tag of a graph emits `name` with a literal `emit(name, …)` (finding 10). A
+ * `@name` on that tag then receives what was emitted, as a `bus:name` does (decision 173).
+ */
+export function childEmits(graph: ComponentGraph): (tag: string, name: string) => boolean {
+  return (tag, name) => {
+    const child = componentOf(graph, tag);
+    return child !== undefined && codeOf(child).emitCalls.some((call) => call.name === name);
+  };
+}
+
+/**
  * The names a component reads as REACTIVES: the ones it declares with `signal(…)`/`computed(…)`
  * and the props it was handed as cells.
  *

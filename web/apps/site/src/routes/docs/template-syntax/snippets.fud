@@ -1,0 +1,76 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Snippets · Fudic</title>
+  <meta name="description" content="Snippets en Fudic: un trozo de markup con nombre y parámetros que se expande al compilar, sin JavaScript ni shadow DOM.">
+  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/snippets">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Snippets · Fudic">
+  <meta property="og:description" content="Markup con nombre y parámetros, sin JavaScript ni shadow DOM.">
+  <meta property="og:url" content="https://fudic.dev/docs/template-syntax/snippets">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("snippets")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#declare-and-use">Declarar y usar</a></li>
+        <li><a href="#where-to-declare">Compartirlos</a></li>
+        <li><a href="#snippet-or-component">¿Snippet o componente?</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Snippets</h1>
+
+<p>Un snippet es un trozo de markup con nombre y parámetros, para no repetirlo. No es un componente: el compilador lo copia donde se usa, y al navegador llega el mismo HTML que si lo hubieras escrito a mano.</p>
+
+<h2 id="declare-and-use">Declarar y usar</h2>
+
+<p>Se declara con <code>@@snippet</code> y se usa con <code>@@render</code>:</p>
+
+<ui-code>
+<pre><code>@@snippet row(label: string, value: string) &#123;
+  &lt;dt&gt;@@label&lt;/dt&gt;
+  &lt;dd&gt;@@value&lt;/dd&gt;
+&#125;
+
+&lt;dl&gt;
+  @@render row("Plan", "Basic")
+  @@render row("Price", @@plan.price)
+&lt;/dl&gt;</code></pre>
+</ui-code>
+
+<p>Al usar el snippet, un texto fijo se pasa tal cual y un valor se pasa con <code>@@</code>. Un parámetro puede tener valor por defecto (<code>tone: string = "info"</code>), y se le puede pasar un valor por su nombre (<code>tone: "warning"</code>).</p>
+
+<h2 id="where-to-declare">Compartirlos</h2>
+
+<p>Un snippet que solo usa un fichero se declara en ese fichero. Para compartirlo, va en un fichero de snippets en <code>src/snippets/</code>, que se crea con <code>fudic g snippet ui priceTag</code>. Después se enlaza con <code>&lt;link rel="snippet"&gt;</code>:</p>
+
+<ui-code>
+<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+&lt;link rel="snippet" href="../snippets/ui.fud"&gt;
+
+@@render priceTag(9)</code></pre>
+</ui-code>
+
+<p id="namespaces">Si dos ficheros tienen un snippet con el mismo nombre, enlaza uno con un prefijo: <code>&lt;link rel="snippet" href="…" as="fields"&gt;</code>, y úsalo como <code>@@render fields.priceTag(…)</code>.</p>
+
+<h2 id="snippet-or-component">¿Snippet o componente?</h2>
+
+<ul>
+  <li><strong>Un snippet</strong> para no repetir markup, sin coste: ni JavaScript ni shadow DOM.</li>
+  <li><strong>Un componente</strong> si necesitas estado, eventos, estilos propios o slots.</li>
+</ul>
+
+<p>Un snippet no tiene estilos: toma los del sitio donde se usa. Por eso, uno que pinta un encabezado solo se usa en una ruta o un layout, nunca dentro de un componente.</p>
+
+@render pager(prev: "/docs/template-syntax/routes-and-layouts", prevTitle: "Rutas y layouts", next: "/docs/template-syntax/expressions", nextTitle: "Expresiones y control de flujo")

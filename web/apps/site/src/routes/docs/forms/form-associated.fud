@@ -1,0 +1,108 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Controles form-associated · Fudic</title>
+  <meta name="description" content="Un componente de Fudic que es un campo de formulario de verdad: formassociated, ElementInternals y shadowrootreferencetarget para el label.">
+  <link rel="canonical" href="https://fudic.dev/docs/forms/form-associated">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Controles form-associated · Fudic">
+  <meta property="og:description" content="Componentes web que son campos de formulario de verdad: etiquetables, con valor y con validez.">
+  <meta property="og:url" content="https://fudic.dev/docs/forms/form-associated">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("forms-form-associated")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#problem">Un componente no es un campo</a></li>
+        <li><a href="#marker">formassociated</a></li>
+        <li><a href="#bridge">El label: shadowrootreferencetarget</a></li>
+        <li><a href="#label">El label va fuera</a></li>
+        <li><a href="#cost">Lo que cuesta</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Controles form-associated</h1>
+
+<p>A veces un campo es un componente: un <code>app-input</code> con su icono, un selector de fechas. La página lo usa como un <code>&lt;input&gt;</code>, con su <code>&lt;label&gt;</code> y su error, y para el navegador y los lectores de pantalla es un campo de verdad.</p>
+
+<h2 id="problem">Un componente no es un campo</h2>
+
+<p>Para el navegador, un componente con un <code>&lt;input&gt;</code> dentro no es un campo: un <code>&lt;label for&gt;</code> no llega al <code>&lt;input&gt;</code> de dentro, su valor no entra en el formulario y no tiene <code>:invalid</code>.</p>
+
+<p>El estándar lo resuelve con los <em>form-associated custom elements</em>. Un elemento que llama a <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/attachInternals" target="_blank" rel="noopener"><code>attachInternals()</code></a> recibe lo mismo que el navegador da a sus campos: un valor para el formulario, una validez y unas etiquetas.</p>
+
+<h2 id="marker"><code>formassociated</code></h2>
+
+<p>En Fudic basta con un marcador en la plantilla del componente:</p>
+
+<ui-code>
+<pre><code>@@code &#123;
+  import type &#123; Control &#125; from "@@fudic/forms";
+
+  const &#123; ctrl &#125; = props&lt;&#123; ctrl: Control&lt;unknown&gt; &#125;&gt;();
+&#125;
+
+&lt;app-input&gt;
+  &lt;template shadowrootmode="open" formassociated shadowrootreferencetarget="field"&gt;
+    &lt;slot name="icon"&gt;&lt;/slot&gt;
+    &lt;input id="field" control=@@ctrl&gt;
+  &lt;/template&gt;
+&lt;/app-input&gt;</code></pre>
+</ui-code>
+
+<p>La página le pasa el campo con <code>control</code>, como a un <code>&lt;input&gt;</code>, y escribe fuera su label y su error:</p>
+
+<ui-code>
+<pre><code>&lt;label for="ali"&gt;Alias&lt;/label&gt;
+&lt;app-input id="ali" control=@@userForm.alias&gt;&lt;/app-input&gt;
+&lt;app-error error=@@userForm.alias&gt;&lt;/app-error&gt;</code></pre>
+</ui-code>
+
+<p>Con el marcador, el componente hace lo que pide el estándar: llama a <code>attachInternals()</code>, entrega su valor y su validez al formulario, y pasa el foco al <code>&lt;input&gt;</code> de dentro. También funciona en un <code>&lt;form&gt;</code> que no es de Fudic.</p>
+
+<p id="internals"><code>formassociated</code> no es un atributo estándar: es un marcador de Fudic, porque el estándar no tiene una forma declarativa de decirlo.</p>
+
+<h2 id="bridge">El label: <code>shadowrootreferencetarget</code></h2>
+
+<p>Para que un lector de pantalla diga «Alias» al llegar al <code>&lt;input&gt;</code>, el label tiene que atravesar el componente. Lo hace <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootreferencetarget" target="_blank" rel="noopener"><code>shadowrootreferencetarget</code></a>: toda referencia que apunta al tag del componente sigue hasta el elemento de dentro que tiene ese <code>id</code>.</p>
+
+<ui-note>
+  <p>Es una propuesta del estándar, y hoy solo la tiene Chrome. En los demás navegadores, Fudic hace de respaldo con <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaLabelledByElements" target="_blank" rel="noopener"><code>ariaLabelledByElements</code></a> y <code>ariaDescribedByElements</code>, que también son estándar. Cuando esté en todos, el respaldo se irá y tu HTML no cambiará.</p>
+</ui-note>
+
+<p id="outside-error">El error funciona igual: <code>error=</code> al lado del tag se conecta con el <code>&lt;input&gt;</code> de dentro.</p>
+
+<h2 id="label">El label va fuera</h2>
+
+<p>Un <code>&lt;label&gt;</code> dentro de un componente solo puede apuntar dentro de ese componente. Por eso el label lo escribe la página. Si quieres un componente que lo decore, recíbelo con un <code>&lt;slot&gt;</code>:</p>
+
+<ui-code>
+<pre><code>&lt;app-label&gt;&lt;label for="email"&gt;Email&lt;/label&gt;&lt;/app-label&gt;
+&lt;app-input id="email" control=@@userForm.email&gt;&lt;/app-input&gt;</code></pre>
+</ui-code>
+
+<h2 id="cost">Lo que cuesta</h2>
+
+<p>Un componente normal se hidrata en su primera interacción (<a href="/docs/reactivity/hydration">Hidratación</a>). Uno con <code>formassociated</code> se hidrata al cargar la página: sin su código no es un campo, así que no puede esperar. Úsalo solo cuando un campo lo necesite de verdad. Para lo demás, usa un <code>&lt;input&gt;</code> nativo.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals" target="_blank" rel="noopener"><code>ElementInternals</code></a>: lo que el navegador da a un campo de formulario personalizado.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/delegatesFocus" target="_blank" rel="noopener"><code>delegatesFocus</code></a>: el foco que pasa al <code>&lt;input&gt;</code> de dentro.</li>
+  <li><a href="https://github.com/WICG/webcomponents/blob/gh-pages/proposals/reference-target-explainer.md" target="_blank" rel="noopener">La propuesta de Reference Target</a>, en el WICG.</li>
+</ul>
+
+@render pager(prev: "/docs/forms/files", prevTitle: "Ficheros", next: "/docs/service-worker", nextTitle: "Qué hace")

@@ -185,9 +185,15 @@ function rootOf(ast: FragmentAst): OxcNode | undefined {
 /**
  * The events fudic dispatches with THE datum in `detail`: what a form's call returned and
  * what it failed with (decision 173). A reference or a lambda bound to one of them receives
- * the datum; a call keeps `$event` as the way out.
+ * the datum; a call keeps `$event` as the way out. So does a `@name` on the tag of a child that
+ * emits `name` (finding 10), which only the graph knows.
  */
 const DATUM_EVENTS: ReadonlySet<string> = new Set(['fudic:result', 'fudic:error']);
+
+/** Whether `event` is one of the `DATUM_EVENTS`. */
+export function isDatumEvent(event: string): boolean {
+  return DATUM_EVENTS.has(event);
+}
 
 /**
  * The listener a plain `@event` binding subscribes, or `undefined` for `FUD0291`.
@@ -196,17 +202,19 @@ const DATUM_EVENTS: ReadonlySet<string> = new Set(['fudic:result', 'fudic:error'
  * that carries the binding — `$event.currentTarget`, with the reader `control=` binds with:
  * `($event) => { const $value = $event.currentTarget.checked; return f($value); }`. Nothing is
  * added to the runtime.
+ *
+ * `datum` says the event carries THE datum in `detail` (`isDatumEvent`, or a name the child emits):
+ * a reference or a lambda then receives `$event.detail`.
  */
 export function eventHandler(
   source: string,
   at: Span,
   ctx: HookupContext,
-  event: string,
+  datum: boolean,
   value?: ValueReader,
 ): string | undefined {
   const root = rootOf(ctx.template.ast(at));
   const text = source.slice(at.start, at.end);
-  const datum = DATUM_EVENTS.has(event);
   switch (handlerShape(root)) {
     // Invoked at DISPATCH, inside an arrow whose parameter is spelled `$event`: the argument
     // list is copied character for character, so what the author wrote is what runs.
@@ -265,7 +273,10 @@ export function delegatedHandler(
   const tables = [...new Set(reads.map((read) => read.table))];
   const getters = tables.map((_, i) => `$z${i}`);
   const getterOf = (table: string): string => getters[tables.indexOf(table)]!;
-  let call = withCellRead(source.slice(at.start, at.end), at, root!, ctx);
+  // The row's reads first, on the text as written: their offsets are the source's. The cell read
+  // of a prop callee goes in afterwards — it inserts `()` after the callee, which comes before
+  // every argument, so doing it first shifted each read by two (finding 7: `onPick($z0()on)`).
+  let call = source.slice(at.start, at.end);
   const spliced = [...reads].sort((a, b) => b.at.start - a.at.start);
   for (const read of spliced) {
     const start = read.at.start - at.start;
@@ -273,6 +284,7 @@ export function delegatedHandler(
     const value = `${read.shorthand ? `${read.name}: ` : ''}${getterOf(read.table)}()`;
     call = call.slice(0, start) + value + call.slice(read.at.end - at.start);
   }
+  call = withCellRead(call, at, root!, ctx);
 
   const guard = getters.map((g) => `${g} === undefined`).join(' || ');
   if (value === undefined) {

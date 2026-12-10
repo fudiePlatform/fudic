@@ -13,6 +13,13 @@ import { nodeServeDeps } from '../../src/serve/workspace.js';
 import type { ServedApp } from '../../src/workspace/bases.js';
 
 const deps = nodeServeDeps();
+
+/**
+ * A real Vite starting cold: a few seconds alone, far more while other suites compile beside it.
+ * What each wait gives a server to say its line, and what a test with two of them gets in all.
+ */
+const SLOW_START = 60_000;
+const SLOW_TEST = 180_000;
 let root: string;
 
 beforeAll(() => {
@@ -67,7 +74,7 @@ describe('nodeServeDeps', () => {
     } finally {
       running.stop();
     }
-  }, 60_000);
+  }, SLOW_TEST);
 
   it('turns colour off with no TTY, even where the child would paint anyway (BUG-52)', async () => {
     // `picocolors` paints on Windows with no TTY, and anywhere with `FORCE_COLOR`: the second is
@@ -83,16 +90,20 @@ describe('nodeServeDeps', () => {
     vi.unstubAllEnvs();
     try {
       await deps.ready(port, '/');
-      await vi.waitFor(() => expect(lines.some(([text]) => text.includes(String(port)))).toBe(true), { timeout: 20_000 });
+      await vi.waitFor(() => expect(lines.some(([text]) => text.includes(String(port)))).toBe(true), { timeout: SLOW_START });
       expect(lines.some(([text]) => text.includes('\u001b[')), JSON.stringify(lines)).toBe(false);
       expect(lines.some(([text]) => text.includes('NO_COLOR'))).toBe(false);
     } finally {
       running.stop();
     }
-  }, 60_000);
+  }, SLOW_TEST);
 
   it('in colour when the terminal has colour, and what goes to stderr comes back as err', async () => {
     const port = await deps.freePort();
+    // Both ports before either server starts: asked for after `dev` starts, before it binds, the
+    // free port can be the one `dev` is about to take.
+    let other = await deps.freePort();
+    while (other === port) other = await deps.freePort();
     const lines: [string, string][] = [];
     const tty = process.stdout.isTTY;
     process.stdout.isTTY = true;
@@ -104,7 +115,7 @@ describe('nodeServeDeps', () => {
     mkdirSync(join(bare, 'node_modules'));
     symlinkSync(dirname(createRequire(import.meta.url).resolve('vite/package.json')), join(bare, 'node_modules', 'vite'), 'junction');
     const coloured = deps.start(app(), 'dev', port, (text, stream) => lines.push([text, stream]));
-    const failing = deps.start({ name: 'bare', path: bare, base: '/', port: 0 }, 'preview', await deps.freePort(), (text, stream) =>
+    const failing = deps.start({ name: 'bare', path: bare, base: '/', port: 0 }, 'preview', other, (text, stream) =>
       lines.push([text, stream]),
     );
     process.stdout.isTTY = tty;
@@ -112,17 +123,17 @@ describe('nodeServeDeps', () => {
     try {
       await deps.ready(port, '/');
       await vi.waitFor(() => expect(lines.some(([text]) => text.includes('\u001b[')), JSON.stringify(lines)).toBe(true), {
-        timeout: 20_000,
+        timeout: SLOW_START,
       });
       await vi.waitFor(() => expect(lines.some(([, stream]) => stream === 'err'), JSON.stringify(lines)).toBe(true), {
-        timeout: 20_000,
+        timeout: SLOW_START,
       });
     } finally {
       coloured.stop();
       failing.stop();
       rmSync(bare, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 });
     }
-  }, 60_000);
+  }, SLOW_TEST);
 
   it('keeps the NO_COLOR of the user on a TTY: no colour forced, and no warning of Node about both', async () => {
     const port = await deps.freePort();
@@ -135,13 +146,13 @@ describe('nodeServeDeps', () => {
     vi.unstubAllEnvs();
     try {
       await deps.ready(port, '/');
-      await vi.waitFor(() => expect(lines.some(([text]) => text.includes(String(port)))).toBe(true), { timeout: 20_000 });
+      await vi.waitFor(() => expect(lines.some(([text]) => text.includes(String(port)))).toBe(true), { timeout: SLOW_START });
       expect(lines.some(([text]) => text.includes('\u001b['))).toBe(false);
       expect(lines.some(([text]) => text.includes('NO_COLOR'))).toBe(false);
     } finally {
       running.stop();
     }
-  }, 60_000);
+  }, SLOW_TEST);
 
   it('gives up when nothing answers in time', async () => {
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('ECONNREFUSED'));
@@ -149,15 +160,31 @@ describe('nodeServeDeps', () => {
     await expect(deps.ready(1, '/')).rejects.toThrow('nothing answered on port 1 within 60 s');
   });
 
-  it('rejects a port that is taken', async () => {
-    const taken = createServer();
+  // CLI-31: `localhost` is `::1` before `127.0.0.1`; a server on either one has the port.
+  it.each(['::1', '127.0.0.1'])('takes the next port when another server has it on %s', async (host) => {
     const port = await deps.freePort();
-    await deps.listen(taken, port);
+    const other = createServer();
+    await new Promise<void>((resolve) => other.listen(port, host, () => resolve()));
+    const proxy = createServer();
     try {
-      await expect(deps.listen(createServer(), port)).rejects.toThrow(/EADDRINUSE/u);
+      const listening = await deps.listen(proxy, port);
+      expect(listening.server).toBe(proxy);
+      expect(listening.port).toBeGreaterThan(port);
     } finally {
-      taken.close();
+      proxy.close();
+      other.close();
     }
+  });
+
+  it('takes the port it is given when nothing has it', async () => {
+    const port = await deps.freePort();
+    const proxy = createServer();
+    expect((await deps.listen(proxy, port)).port).toBe(port);
+    proxy.close();
+  });
+
+  it('rejects a port no server can have', async () => {
+    await expect(deps.listen(createServer(), 70_000)).rejects.toThrow(/port/u);
   });
 
   it('is stopped by Ctrl-C, or by whoever started it', async () => {
@@ -187,4 +214,50 @@ describe('nodeServeDeps', () => {
     vi.spyOn(Date, 'now').mockReturnValue(1234);
     expect(deps.now()).toBe(1234);
   });
+});
+
+describe('nodeServeDeps with --https (SDD-90 §3.5)', () => {
+  let front: string;
+
+  beforeAll(() => {
+    // An app whose config says what it was started with, as @fudic/vite reads it.
+    front = mkdtempSync(join(tmpdir(), 'fudic-serve-front-')).replace(/\\/gu, '/');
+    writeFileSync(join(front, 'package.json'), '{ "name": "front", "private": true, "type": "module" }');
+    writeFileSync(join(front, 'index.html'), '<!doctype html><title>front</title>');
+    writeFileSync(join(front, 'vite.config.js'), "console.log(`FUDIC_FRONT=${process.env.FUDIC_FRONT ?? 'none'}`);\nexport default {};\n");
+    mkdirSync(join(front, 'node_modules'));
+    symlinkSync(dirname(createRequire(import.meta.url).resolve('vite/package.json')), join(front, 'node_modules', 'vite'), 'junction');
+  });
+
+  afterAll(async () => {
+    // A Vite just killed holds its folder on Windows until it has gone: wait for that, then remove.
+    for (let tries = 0; ; tries++) {
+      try {
+        rmSync(front, { recursive: true, force: true });
+        return;
+      } catch (error) {
+        if (tries === 40) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+    }
+  }, 20_000);
+
+  it.each([
+    [true, 'FUDIC_FRONT=https'],
+    [false, 'FUDIC_FRONT=none'],
+    [undefined, 'FUDIC_FRONT=none'],
+  ] as const)('https %s: the app starts with %s', async (https, said) => {
+    const port = await deps.freePort();
+    const lines: string[] = [];
+    vi.stubEnv('FUDIC_FRONT', undefined);
+    const running = deps.start({ name: 'front', path: front, base: '/', port: 0 }, 'dev', port, (text) => lines.push(text), ...(https === undefined ? [] : [https]));
+    vi.unstubAllEnvs();
+    try {
+      await deps.ready(port, '/');
+      await vi.waitFor(() => expect(lines.some((l) => l.startsWith('FUDIC_FRONT='))).toBe(true), { timeout: SLOW_START });
+      expect(lines.filter((l) => l.startsWith('FUDIC_FRONT='))[0]).toBe(said);
+    } finally {
+      running.stop();
+    }
+  }, SLOW_TEST);
 });

@@ -3,12 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    @* Keep this line: fudic puts its scripts here. *@
+{{brand}}    @* Keep this line: fudic puts its scripts here. *@
     <script type="module" src="fudic:runtime"></script>
-{{renderHead}}
-  </head>
+{{renderHead}}  </head>
   <body>
-{{sections}}
-    <main>@RenderBody()</main>
+{{sections}}    <main>@RenderBody()</main>
   </body>
 </html>

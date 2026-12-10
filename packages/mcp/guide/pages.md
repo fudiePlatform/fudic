@@ -36,7 +36,7 @@ A whole document with holes, in `src/layouts`. `fudic_generate { kind: "layout" 
     }
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="article:section" content="@area">
+    <meta property="article:section" content=@area>
     @* Keep this line: fudic puts its scripts here. *@
     <script type="module" src="fudic:runtime"></script>
     @RenderHead()
@@ -72,7 +72,7 @@ with `<link rel="server" href="./x.fudapi">`. It runs on the server only. Its li
 | `sw` | The Service Worker renders it, with its data from an endpoint fudic generates. |
 | none written | No parameters: `sw` (a page with no `load` is `ssg`). Parameters: `ssg` with `paths`, values it does not list rendered on demand; `sw` without. `ssr` is never inferred. |
 
-- No `sw.json` at the project root (`fudic new` writes one unless `--no-sw`): no Service Worker,
+- No `sw.json` at the project root (`fudic new` writes one only with `--sw`; `fudic g sw` adds it later): no Service Worker,
   and the server serves every page.
 - `ttl 5m` (`s`, `m`, `h`, `d`) and a policy (`cache-first`, `network-first`,
   `stale-while-revalidate`, `network-only`): how the Service Worker keeps the data. `page
@@ -366,7 +366,7 @@ save.handle((ctx) => {
 
 ## Lifecycle of a route
 
-A route and its layout use the hooks of a component (topic `components`, Lifecycle) at the top level of their `@code`, with `host` being the `<body>`. Not `beforeCreate` / `afterCreate`: they always come from the server (`FUD1561`). A layout's hooks, and the imports they read, run in the route's JavaScript, before the route's own. Their moments are the document's:
+A route and its layout use the hooks of a component (`components#lifecycle`) at the top level of their `@code`, with `host` being the `<body>`. Not `beforeCreate` / `afterCreate`: they always come from the server (`FUD1561`). A layout's hooks, and the imports they read, run in the route's JavaScript, before the route's own. Their moments are the document's:
 
 | Hook | When |
 |---|---|
@@ -454,15 +454,15 @@ export async function saveList(key: string, list: readonly string[]): Promise<vo
 
 ## Repaint after a mutation
 
-A page repaints only when its path is in the `invalidates` of the function it called (`login`
-above): the browser asks the server for `data` again, the page repaints (keyed rows, scroll and
+A page repaints only when its path is in the `invalidates` of the function it called (`login` in
+`pages#calling-the-server-task`): the browser asks the server for `data` again, the page repaints (keyed rows, scroll and
 focus kept, a `signal(data.x)` seeded again), and then the call resolves. Otherwise nothing
 reloads: set your signals from what the call returned. A call that is not a `get` also drops
 the Service Worker's data for the current page. Paths may be patterns: `invalidates /blog/:slug`.
 
 ## The session: a cookie
 
-An `HttpOnly` cookie only server code writes, as `login` does above; read it with
+An `HttpOnly` cookie only server code writes, as `login` does in `pages#calling-the-server-task`; read it with
 `ctx.cookies.get(name)` in a `load`, a handler or a middleware.
 
 - `setCookie(ctx, name, value, options?)` writes `Path=/; HttpOnly; Secure; SameSite=Lax`;
@@ -487,16 +487,17 @@ preview run. On Node, with `@fudic/server`:
 ```js
 import { createServer as listen } from 'node:http';
 import { createServer } from '@fudic/server';
-import { diskSpool, nodeMiddleware, staticPages } from '@fudic/server/node';
+import { diskSpool, nodeApp, staticPages } from '@fudic/server/node';
 import { config, createApp } from './.fudic/edge/server.mjs';
 
 const app = createApp({ prerendered: staticPages('dist') });
-const serve = nodeMiddleware(createServer(app, { ...config, spool: diskSpool, secret: process.env.FUDIC_SECRET }), { notFound: true });
-listen((req, res) => serve(req, res, () => res.writeHead(404).end())).listen(3000);
+const server = createServer(app, { ...config, spool: diskSpool, secret: process.env.FUDIC_SECRET });
+listen(nodeApp(server, 'dist')).listen(3000);
 ```
 
-- `fetch` answers `null` for what is not the app's (a file of `dist`): serve those first, or
-  put the static files in front.
+- `nodeApp` serves the pages, then the files of `dist`, then `_error.fud` as a `404` for a
+  navigation nothing answered. Mounted by hand the order is the same: `nodeMiddleware(server)`,
+  `staticFiles(dir)`, and `nodeMiddleware(server, { notFound: true })` last.
 - Options: `secureCookies` (default `true`), `trustProxy` (read `Forwarded` / `X-Forwarded-*`
   for the public URL, behind a proxy you trust; also `"serve": { "trustProxy": true }` in
   `fudic.json`), `secret` (signs the CSRF token), `uploads` and `spool` (where an upload waits
@@ -514,3 +515,16 @@ goes in `t()` of `@fudic/i18n`: `.title=@t("About")`. `fudic translate` writes
 `src/locales/<locale>/…json`, `.fudapi` texts included; fill in each `translation`.
 
 Check with `fudic_check`. Related topics: view, components, fudapi, testing.
+
+## Instead of… (Razor and Blazor habits)
+
+A route and its layout read like Razor pages; these are the places where they are not.
+
+| Instead of… | Write | Code |
+|---|---|---|
+| `@page "/about"` | nothing: the file is the route, `src/routes/about.fud` (`pages#routes-come-from-the-file-system`) | — |
+| `@layout MainLayout` | `<link rel="layout" href="../layouts/_layout.fud">`, the first line of the route | — |
+| `@RenderSection("nav", required: false)` | `@RenderSection(nav)`; `@RenderSection(nav, required: true)` when it must be filled | `FUD0890` |
+| `@section Nav { … }` | `@section nav { … }`, the name the layout renders | `FUD0429` |
+| `@inject` in the page | `inject(Service)` from `@fudic/di` in `@code`, or the data in `load` (`pages#load-the-data-of-a-page`) | — |
+| `OnInitializedAsync` loading data | `load` in the route's `.fudapi`: the page arrives with its data | — |

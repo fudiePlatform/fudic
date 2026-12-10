@@ -27,7 +27,7 @@ import {
   type RouteTable,
   type CachePolicy,
 } from './manifest.js';
-import { isPrivate, type Store } from './store.js';
+import { isFresh, isPrivate, type Store } from './store.js';
 import { hydrateNameOf } from './urls.js';
 import { readFrames, typesOfShape, type FramesShape } from '@fudic/http/wire/frames';
 
@@ -153,6 +153,8 @@ export interface RouterConfig {
   readonly runtime?: { readonly prefix: string; readonly store: Store };
   /** Injected for tests; defaults to 128 random bits per response. */
   readonly nonce?: () => string;
+  /** The clock a persisted page's age is read with. Injected for tests; defaults to `Date.now`. */
+  readonly now?: () => number;
   /** Base for resolving manifest paths. Defaults to the SW's own location. */
   readonly origin?: string;
   /** The rescue network (§4.13). Injected so the fallback path is testable. */
@@ -205,6 +207,13 @@ export interface Router {
   invalidatePattern(pattern: string): Promise<void>;
 }
 
+/** Delete every entry of `store` at `path`, whatever its query string. */
+async function dropPath(store: Store, path: string): Promise<void> {
+  for (const key of await store.keys()) {
+    if (new URL(key).pathname === path) await store.delete(key);
+  }
+}
+
 /** The data endpoint answered with an error: the network serves the navigation (SDD-56 §4.8). */
 class DataUnavailable extends Error {}
 
@@ -217,6 +226,7 @@ function defaultOrigin(): string {
 export function createRouter(config: RouterConfig): Router {
   const { table, linker, stores } = config;
   const nonceOf = config.nonce ?? newNonce;
+  const now = config.now ?? ((): number => Date.now());
   // No `{nonce}` in `page.headers`, no nonce: none is made and none is written (SDD-84 §4.7).
   const asksNonce = wantsNonce(table.headers);
   const net = config.net ?? ((request: Request): Promise<Response> => fetch(request));
@@ -239,9 +249,10 @@ export function createRouter(config: RouterConfig): Router {
    * The key of the page cache is the URL THE USER VISITS — the only one the fetch
    * handler has in front of it when it decides. It used to be derived from the record's
    * prerendered-HTML template, which is what turned `pages` into a document cache
-   * (BUG-02 §4.4).
+   * (BUG-02 §4.4). Its query string included: `load` may read it, and `?tag=news` is another
+   * page (finding 81).
    */
-  const pageUrlOf = (pathname: string): string => abs(pathname);
+  const pageUrlOf = (url: URL): string => abs(`${url.pathname}${url.search}`);
   /**
    * Where server functions answer, `base` included (SDD-56 §4.10). Nothing under it is this
    * worker's: not cached, not intercepted, whatever `sw.json` says.
@@ -250,6 +261,8 @@ export function createRouter(config: RouterConfig): Router {
   /** The CSRF token of a page (SDD-81 §3.13): per user, so never cached and never intercepted. */
   const csrfPath = new URL(abs(table.urls.assetUrl(CSRF_PATH.slice(1)))).pathname;
   const notMine = (url: URL): boolean => url.pathname.startsWith(fnPrefix) || url.pathname === csrfPath;
+  /** The app's `base` as a path, with its trailing slash: `/admin/`, or `/`. */
+  const appRoot = new URL(abs(table.urls.assetUrl(''))).pathname;
 
   /**
    * The headers of a page this worker paints: all of `page.headers` but HSTS, which a browser
@@ -268,12 +281,16 @@ export function createRouter(config: RouterConfig): Router {
    * Nothing enters `pages` by download; what is there was produced by `render` and
    * carries `NONCE_TOKEN`, not a literal nonce — a reused nonce is not a nonce. So the
    * substitution happens HERE, with the nonce of THIS response (§4.5).
+   *
+   * Its TTL is its data's (`ttl`): past it, the page is dropped and the network serves this one,
+   * as if it had never been kept (finding 14). The next visit renders it again, with new data.
    */
-  const servePage = async (url: string, nonce: string | undefined, request: Request): Promise<Response> => {
+  const servePage = async (url: string, ttl: number | null, nonce: string | undefined, request: Request): Promise<Response> => {
     const cached = await stores.pages.match(url);
-    if (cached === undefined) {
+    if (cached === undefined || !isFresh(cached, ttl, now())) {
       pages.delete(url);
-      return net(request); // evicted between the decision and here
+      if (cached !== undefined) await stores.pages.delete(url);
+      return net(request); // evicted between the decision and here, or expired
     }
     const html = await cached.text();
     return new Response(nonce === undefined ? html : applyNonce(html, nonce), { headers: pageHeaders(nonce) });
@@ -289,6 +306,7 @@ export function createRouter(config: RouterConfig): Router {
   const fetchData = async (
     record: RouteRecord,
     params: Readonly<Record<string, string>>,
+    search: string,
     chunk: RouteChunk,
   ): Promise<{ data: unknown; layout?: unknown; private?: true }> => {
     // `dataPolicy` IS the "this route resolves something" signal: it is emitted exactly when
@@ -297,11 +315,15 @@ export function createRouter(config: RouterConfig): Router {
     if (dataPolicy === undefined) {
       return { data: {} };
     }
-    const response = await stores.data.get(
-      abs(fillParams(table.urls.dataUrl(record.pattern), params)),
-      dataPolicy.policy,
-      dataPolicy.ttl,
-    );
+    // Data that does not arrive (no network, and no copy to fall back on) is this URL's failure,
+    // not the route's: the route still renders the next one (finding 17).
+    const response = await stores.data
+      // With the page's query string: `load` reads `ctx.url.searchParams`, and each query is data
+      // of its own, kept under its own key (finding 81).
+      .get(abs(`${fillParams(table.urls.dataUrl(record.pattern), params)}${search}`), dataPolicy.policy, dataPolicy.ttl)
+      .catch(() => {
+        throw new DataUnavailable();
+      });
     // A `load` that threw: a 404, a redirect, a 500. Not this worker's to paint — the server
     // answers the navigation with its error page or its `Location` (SDD-56 §4.8).
     if (!response.ok) throw new DataUnavailable();
@@ -328,7 +350,7 @@ export function createRouter(config: RouterConfig): Router {
         (record.deps ?? []).map((name) => abs(table.urls.depUrl(name))),
       );
       const chunk = exports as unknown as RouteChunk;
-      const { data, layout, private: personal } = await fetchData(record, params, chunk);
+      const { data, layout, private: personal } = await fetchData(record, params, url.search, chunk);
       // The chunk renders with the TOKEN, not with this response's nonce: the same bytes
       // may be persisted and served again, and a nonce is per response (§4.5).
       const ctx: RenderContext = {
@@ -347,7 +369,7 @@ export function createRouter(config: RouterConfig): Router {
       if (record.page?.cache === 'persist' && personal !== true) {
         // The surviving shape of SDD-19's incremental mode: render once per concrete
         // URL and keep the HTML. Opt-in, and its TTL is the data's — never a second one.
-        const pageUrl = pageUrlOf(url.pathname);
+        const pageUrl = pageUrlOf(url);
         const [toResponse, toCache] = stream.tee();
         stream = toResponse;
         void stores.pages
@@ -383,10 +405,16 @@ export function createRouter(config: RouterConfig): Router {
    * also matched a shell entry would serve it from `data-<build>` and leave the
    * precached copy unread forever — which is exactly the bug (BUG-01 §4.1).
    */
-  /** The class a path belongs to, or `null` when no rule claims it. */
+  /**
+   * The class a path belongs to, or `null` when no rule claims it. A pattern of `sw.json` is
+   * written without the app's `base`, as `assets.headers` is (finding 20): `/assets/**` of an
+   * app under `/admin/` claims `/admin/assets/…`. What is outside the app is no class's.
+   */
   const ruleFor = (pathname: string): ResourceRule | null => {
+    if (!pathname.startsWith(appRoot)) return null;
+    const local = pathname.slice(appRoot.length - 1);
     for (const rule of config.resources ?? []) {
-      if (globMatches(rule.pattern, pathname)) {
+      if (globMatches(rule.pattern, local)) {
         return rule;
       }
     }
@@ -556,9 +584,9 @@ export function createRouter(config: RouterConfig): Router {
     }
 
     const nonce = asksNonce ? nonceOf() : undefined;
-    const pageUrl = pageUrlOf(url.pathname);
+    const pageUrl = pageUrlOf(url);
     if (pages.has(pageUrl)) {
-      return servePage(pageUrl, nonce, request);
+      return servePage(pageUrl, record.page?.ttl ?? null, nonce, request);
     }
     // Capability, not label: a record with no chunk cannot be rendered here, whatever
     // its mode says. That is also what removes the `record.chunk!` assertion (§4.6.3).
@@ -644,13 +672,14 @@ export function createRouter(config: RouterConfig): Router {
       if (hit === null) {
         return;
       }
-      const pageUrl = pageUrlOf(pathname);
-      pages.delete(pageUrl);
-      await stores.pages.delete(pageUrl);
+      // The page and its data under every query string they were kept with (finding 81).
+      const path = new URL(abs(pathname)).pathname;
+      for (const page of [...pages]) {
+        if (new URL(page).pathname === path) pages.delete(page);
+      }
+      await dropPath(stores.pages, path);
       if (hit.record.dataPolicy !== undefined) {
-        await stores.data.delete(
-          abs(fillParams(table.urls.dataUrl(hit.record.pattern), hit.params)),
-        );
+        await dropPath(stores.data, new URL(abs(fillParams(table.urls.dataUrl(hit.record.pattern), hit.params))).pathname);
       }
     },
 
@@ -658,11 +687,10 @@ export function createRouter(config: RouterConfig): Router {
       // The concrete URLs this worker holds anything for: every persisted page, and every
       // data entry read back to the page it belongs to.
       const dataRoot = new URL(abs(table.urls.dataUrl(''))).pathname;
-      const root = new URL(abs(table.urls.assetUrl(''))).pathname;
       const held = new Set<string>([...pages].map((page) => new URL(page).pathname));
       for (const key of await stores.data.keys()) {
         const path = new URL(key).pathname;
-        if (path.startsWith(dataRoot)) held.add(`${root}${path.slice(dataRoot.length)}`.replace(/\/{2,}/gu, '/'));
+        if (path.startsWith(dataRoot)) held.add(`${appRoot}${path.slice(dataRoot.length)}`.replace(/\/{2,}/gu, '/'));
       }
       for (const path of held) {
         // The comparison the stub uses too, to tell the page its own data is stale.

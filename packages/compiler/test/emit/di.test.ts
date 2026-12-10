@@ -569,6 +569,32 @@ describe('the IoC module of a component', () => {
     expect(emitComponentClientModule(graph, comp)).not.toContain('provideIn');
   });
 
+  it('hallazgo 87: a token declared in the @code comes with the registration that names it', () => {
+    const graph = graphOf({
+      '/app/home.fud': page(['x-token'], '<x-token></x-token>'),
+      '/app/x-token.fud': component(
+        'x-token',
+        `@code {
+  import { provide, token } from '@fudic/di';
+
+  const BASE = 40;
+  const NOTHING = token<number>("nothing");
+  const unrelated = 1;
+  provide(NOTHING, () => BASE + 2);
+}`,
+        '<p>token</p>',
+      ),
+    });
+    const code = emitComponentIocModule(graph.components.get('x-token')!)!;
+
+    expect(code).toContain(`import { provide, token } from '@fudic/di';`);
+    expect(code).toContain('const NOTHING = token<number>("nothing");');
+    expect(code).toContain('const BASE = 40;');
+    // Declared before it is registered, as in the source; what nothing registered names stays out.
+    expect(code.indexOf('const NOTHING')).toBeLessThan(code.indexOf('provideIn($own, NOTHING'));
+    expect(code).not.toContain('unrelated');
+  });
+
   it('carries every registration into one module, in source order', () => {
     const graph = graphOf({
       '/app/home.fud': page(['x-both'], '<x-both></x-both>'),

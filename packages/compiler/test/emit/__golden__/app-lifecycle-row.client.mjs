@@ -30,23 +30,22 @@ customElements.define("app-lifecycle-row", class extends FudicElement {
         $v = String((label) ?? '');
         if ($v !== $w[0] || !(0 in $w)) { $w[0] = $v; $dom.setText($n1, $v); }
       };
+      const $ad = ($c0) => {
+        $n0 = $c0;
+        $n1 = $dom.lastChild($n0);
+        $n1 = $dom.textAt($n0, $n1, null);
+      };
 
       return {
         c: () => {
           $dom.append($shadow, $T0());
-          let $c0 = $dom.firstElementChild($shadow);
-          $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
-          $n1 = $dom.lastChild($n0);
-          $n1 = $dom.textAt($n0, $n1, null);
+          $ad($dom.firstElementChild($shadow));
           $a();
           $s();
           $hk.run("afterCreate", $hh);
         },
         h: () => {
-          let $c0 = $dom.firstElementChild($shadow);
-          $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
-          $n1 = $dom.lastChild($n0);
-          $n1 = $dom.textAt($n0, $n1, null);
+          $ad($dom.firstElementChild($shadow));
           $s();
           $hk.run("afterHydrate", $hh);
         },

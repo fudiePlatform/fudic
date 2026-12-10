@@ -1,0 +1,119 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Datos y páginas en caché · Fudic</title>
+  <meta name="description" content="Cómo guarda el Service Worker de Fudic los datos de cada página: ttl y política en la línea de load, lo privado que nunca se guarda, la invalidación tras una llamada y page persist para guardar el HTML.">
+  <link rel="canonical" href="https://fudic.dev/docs/service-worker/caching">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Datos y páginas en caché · Fudic">
+  <meta property="og:description" content="ttl, políticas, invalidación y page persist en el Service Worker de Fudic.">
+  <meta property="og:url" content="https://fudic.dev/docs/service-worker/caching">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("service-worker-caching")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#data">Se guardan los datos</a></li>
+        <li><a href="#ttl">ttl</a></li>
+        <li><a href="#policies">Las políticas</a></li>
+        <li><a href="#private">Lo privado no se guarda</a></li>
+        <li><a href="#invalidate">Invalidar</a></li>
+        <li><a href="#persist">Guardar el HTML</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Datos y páginas en caché</h1>
+
+<p>El Service Worker guarda los datos de cada página, no su HTML: lo vuelve a pintar en cada navegación con lo que tiene. Cuánto valen esos datos y de dónde salen lo dice la línea <code>load</code> de la página.</p>
+
+<h2 id="data">Se guardan los datos</h2>
+
+<ui-code>
+<pre><code>load sw ttl 5m cache-first
+  title  str
+  posts  Post[]</code></pre>
+</ui-code>
+
+<p>Lo guardado es la respuesta de <code>load</code>. Pintar con ella cuesta unos milisegundos. Como el HTML sale siempre de los datos guardados, nunca sale una página vieja con datos nuevos, ni al revés.</p>
+
+<p>Todo esto solo tiene efecto con Service Worker. Sin él, el servidor pinta cada vez (<a href="/docs/routing/rendering#without-sw">Sin Service Worker</a>).</p>
+
+<h2 id="ttl"><code>ttl</code></h2>
+
+<p>Cuánto valen los datos guardados: <code>30s</code>, <code>5m</code>, <code>2h</code>, <code>7d</code>. Pasado ese tiempo, la política decide qué hacer.</p>
+
+<p>Sin <code>ttl</code>, valen hasta el siguiente despliegue o hasta que una llamada los invalida.</p>
+
+<h2 id="policies">Las políticas</h2>
+
+<ul>
+  <li><strong><code>cache-first</code></strong>, por defecto: usa lo guardado mientras vale; si no, pide a la red, y si la red falla, sirve lo guardado aunque haya caducado. Para lo que cambia poco, como un blog o un catálogo.</li>
+  <li><strong><code>stale-while-revalidate</code></strong>: sirve lo guardado al momento y, si ha caducado, lo renueva por detrás para la próxima vez. Para lo que puede llegar un poco tarde a cambio de pintar ya.</li>
+  <li><strong><code>network-first</code></strong>: pide siempre a la red, y usa lo guardado solo si la red falla. Para lo que tiene que estar al día pero debe verse sin conexión.</li>
+  <li><strong><code>network-only</code></strong>: pide siempre a la red. Para lo que no tiene sentido sin conexión.</li>
+</ul>
+
+<h2 id="private">Lo privado no se guarda</h2>
+
+<p>Una respuesta con <code>Cache-Control: private</code> o <code>no-store</code> no se guarda nunca, con ninguna política, y si había una copia de esa URL, se borra. Fudic marca así, por su cuenta, toda respuesta de un <code>load</code> que lee la sesión (<a href="/docs/server/session#private">Sesión y cookies</a>). Los datos de un usuario nunca se quedan en un navegador compartido.</p>
+
+<h2 id="invalidate">Invalidar</h2>
+
+<p>Una función que cambia datos dice qué rutas deja viejas, con <code>invalidates</code> (<a href="/docs/server/functions#invalidates"><code>invalidates</code></a>):</p>
+
+<ui-code>
+<pre><code>put publish
+  invalidates /blog /blog/:slug
+  slug  str</code></pre>
+</ui-code>
+
+<p>Cuando la llamada sale bien, el Service Worker borra lo guardado de esas rutas antes de que la llamada termine. <code>/blog/:slug</code> cubre todas sus URLs, así que borra todos los artículos. Si el usuario está en una de esas rutas, la página pide sus datos otra vez y se repinta.</p>
+
+<h2 id="persist">Guardar el HTML</h2>
+
+<p>Con <code>page persist</code>, el Service Worker guarda también el HTML de cada URL la primera vez que la pinta, y después lo sirve tal cual, con un nonce nuevo. Cada página se pinta una vez, cuando alguien la pide, y queda guardada.</p>
+
+<ui-code>
+<pre><code>load sw ttl 1h page persist
+  title  str
+  body   str</code></pre>
+</ui-code>
+
+<p>El HTML caduca con sus datos, se borra cuando se invalidan y se borra entero con un despliegue nuevo.</p>
+
+<ui-note>
+  <p>Casi nunca hace falta: pintar con los datos guardados cuesta unos milisegundos, y guardar el HTML abre la puerta a servir una página que no corresponde a sus datos. <code>page never</code>, el valor por defecto, es lo seguro.</p>
+</ui-note>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li>Sin nada en la línea de <code>load</code>, la política es <code>cache-first</code> sin caducidad.</li>
+  <li>Una llamada que no es <code>get</code> borra siempre lo guardado de la página en la que está el usuario, aunque no lo diga <code>invalidates</code>.</li>
+  <li>Dos navegaciones a la misma URL a la vez comparten una sola petición a la red, y solo se guardan las respuestas <code>200</code>.</li>
+  <li>Una página nunca tiene dos caducidades: un <code>page persist 2h</code> con <code>ttl 1h</code> avisa, y gana el <code>ttl</code> (<a href="/docs/reference/diagnostics/FUD0396"><code>FUD0396</code></a>).</li>
+  <li>Un HTML con datos privados no se guarda nunca, aunque la página diga <code>page persist</code>.</li>
+  <li>Los ficheros que no son páginas se guardan según <code>resources</code>, en <code>sw.json</code> (<a href="/docs/configuration/sw-json#resources"><code>resources</code></a>).</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Cache" target="_blank" rel="noopener"><code>Cache</code></a>: donde se guardan los datos y el HTML.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener"><code>Cache-Control</code></a>: <code>private</code>, <code>no-store</code> y <code>stale-while-revalidate</code>, de donde vienen los nombres.</li>
+</ul>
+
+@render pager(prev: "/docs/service-worker", prevTitle: "Qué hace", next: "/docs/service-worker/isomorphic", nextTitle: "Render isomórfico")

@@ -87,6 +87,11 @@ export function controlBus(name?: string): ControlBus;
 
 ### 3.1. `@fudic/transport` — manifest v2 (`manifest.ts`)
 
+> **Corregido por [SDD-27](./SDD-27-artefactos-y-manifiesto.md), [BUG-02](./bugs/BUG-02-html-por-ruta.md)
+> y [SDD-84](./SDD-84-cabeceras-de-la-app.md).** El `RouteRecord` ya no lleva `chunk`, `data` ni
+> `esm`, y `deps` son nombres de chunk, no URLs (SDD-27); tampoco `html` (BUG-02). El manifiesto
+> cambia `csp` por `headers` (SDD-84).
+
 ```ts
 export type RouteMode = 'ssr' | 'ssg' | 'sw';
 
@@ -181,6 +186,10 @@ export function canLink(): boolean;
 ```
 
 ### 3.3. `@fudic/transport` — acceso a cache (`store.ts`)
+
+> **Corregido por [BUG-33](./bugs/BUG-33-caches-por-app.md).** Las cachés llevan el id de la app:
+> `cacheNames(app, build)` da `<kind>-<app>-<build>`, para que dos apps del mismo origen no
+> borren las de la otra.
 
 ```ts
 export interface CacheNames {
@@ -406,6 +415,10 @@ registra el handler de `fetch`**, y la app degrada a servidor/SSG en vez de romp
 > `html`**. El HTML prerenderizado es un fichero del edge y se agota en la primera visita;
 > quien lo sirve lo localiza por convención (`htmlPathFor`), nunca por el manifest. Nombrarlo
 > aquí convertía al router en una caché de documentos por ruta y desactivaba el render.
+
+> **Corregido por [SDD-27](./SDD-27-artefactos-y-manifiesto.md) y [SDD-84](./SDD-84-cabeceras-de-la-app.md).**
+> El ejemplo de abajo es el de entonces: hoy el record no lleva `chunk`, `data` ni `html`, `deps`
+> son nombres y no URLs, y en lugar de `csp` el manifiesto lleva `headers`.
 
 Lo emite el plugin; lo leen el servidor (dev/preview y, en el futuro, el adaptador de
 producción) y el SW. **Nadie más escribe rutas.**

@@ -64,6 +64,10 @@ describe('round trip (criterion 1)', () => {
       '2026-10-22T10:02Z a1b2c3d spec_run    fail 3/4  hash 2b8f3c91aa04  disabled-no-press',
     );
     expect(formatLine({ at: AT, commit: COMMIT, event: { kind: 'done' } })).toBe('2026-10-22T10:02Z a1b2c3d done');
+    // The hash of the piece's own tests, when the run took it: read back the same.
+    const tested = '2026-10-22T10:02Z a1b2c3d tests       red 0/6  hash 2b8f3c91aa04  tests 91c2e7d40b18';
+    expect(formatLine({ at: AT, commit: COMMIT, event: { kind: 'tests', verdict: 'red', passed: 0, total: 6, hash: HASH, tests: '91c2e7d40b18' } })).toBe(tested);
+    expect(parseHistory(tested).value[0]!.event).toEqual({ kind: 'tests', verdict: 'red', passed: 0, total: 6, hash: HASH, tests: '91c2e7d40b18' });
   });
 
   it('reads the example of §1.1 as written in the spec', () => {
@@ -191,6 +195,8 @@ describe('a line that cannot be read (criterion 2)', () => {
     ['2026-10-22T10:02Z a1b2c3d tests pass six hash 2b8f3c91aa04', 'not a count: six'],
     ['2026-10-22T10:02Z a1b2c3d tests pass 7/6 hash 2b8f3c91aa04', 'more passed than ran: 7/6'],
     ['2026-10-22T10:02Z a1b2c3d tests pass', 'the count is missing'],
+    ['2026-10-22T10:02Z a1b2c3d tests pass 6/6 hash 2b8f3c91aa04 spec 91c2e7d40b18', 'expected `tests`, found spec'],
+    ['2026-10-22T10:02Z a1b2c3d tests pass 6/6 hash 2b8f3c91aa04 tests 91c2e7d40b18 x', 'unexpected x'],
     ['2026-10-22T10:02Z a1b2c3d spec_run fail 3/4 hash 2b8f3c91aa04 "quoted-id"', 'a criterion is not a word'],
     ['2026-10-22T10:02Z a1b2c3d documented 6/5', 'more passed than ran: 6/5'],
     ['2026-10-22T10:02Z a1b2c3d look by pedro', '`hash` is missing'],

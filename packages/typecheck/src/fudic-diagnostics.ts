@@ -16,9 +16,12 @@ import {
   checkRenderCalls,
   declaredPropsOf,
   documentRoots,
+  duplicateProviders,
   fileInputDiagnostics,
   propChannelDiagnostics,
   SnippetRegistry,
+  unheardBusDiagnostics,
+  unregisteredInjections,
   type ComponentRegistry,
   type Diagnostic,
   type LayoutDocument,
@@ -160,7 +163,48 @@ export function fudicDiagnostics(document: ProjectedFud, index: LinkIndex, basel
     ...reservedDollarDiagnostics(document),
     ...fileInputs(document),
     ...errorPageDiagnostics(document, index),
+    ...busDiagnostics(document, index),
+    ...injectionDiagnostics(document, index),
   ];
+}
+
+/**
+ * The injection rules the build asks of a page (finding 85), asked of the file itself so they come
+ * out on save: `FUD0684`, a provider registered twice, and `FUD0680`, an `inject` of a class its
+ * module never registers and no `.fud` of the project provides. Oxc only for a file that injects
+ * or provides at all.
+ */
+function injectionDiagnostics(document: ProjectedFud, index: LinkIndex): readonly Diagnostic[] {
+  const { source, document: doc } = document;
+  if (doc.type === 'snippet-document' || (!source.includes('inject(') && !source.includes('provide('))) return [];
+  const owned = index.providers?.();
+  // Called on the index, never detached: it reads through its own `fs`.
+  const read = index.read === undefined ? undefined : (path: string) => index.read!(path);
+  if (owned === undefined || read === undefined) return duplicateProviders(source, doc);
+  const dir = posix.dirname(document.path);
+  const module = (specifier: string): string | undefined => {
+    if (!specifier.startsWith('.')) return undefined;
+    for (const suffix of MODULE_SUFFIXES) {
+      const text = read(posix.join(dir, specifier + suffix));
+      if (text !== undefined) return text;
+    }
+    return undefined;
+  };
+  return [...duplicateProviders(source, doc), ...unregisteredInjections(source, doc, module, (p) => owned.has(p))];
+}
+
+/** What a specifier written without its extension may be on disk, as the build tries it. */
+const MODULE_SUFFIXES: readonly string[] = ['', '.ts', '.js', '.mts', '.mjs', '/index.ts', '/index.js'];
+
+/**
+ * `FUD0295` (finding 66): a `bus:` that listens to a name nothing in the project emits. Nothing
+ * when an index cannot tell, or one emitted name cannot be read.
+ */
+function busDiagnostics(document: ProjectedFud, index: LinkIndex): readonly Diagnostic[] {
+  if (!document.source.includes('bus:')) return [];
+  const names = index.busNames?.();
+  if (names === undefined || names === null) return [];
+  return unheardBusDiagnostics(document.source, document.document, names);
 }
 
 /**

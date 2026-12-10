@@ -51,7 +51,7 @@ import type { RazorExpression } from '../at/index.js';
 import type { Span } from '../types/index.js';
 import { classifyAttribute, crossing, CONTROL_PROP } from '../binding/index.js';
 import type { ControlSite } from './controls.js';
-import { CodeWriter, here, type LinePart } from './writer.js';
+import { Adopted, CodeWriter, here, Siblings, type LinePart, type ListPart } from './writer.js';
 import { type AssetLinker } from './assets.js';
 import {
   crossingExpr,
@@ -80,6 +80,7 @@ import {
   busHandler,
   delegatedHandler,
   eventHandler,
+  isDatumEvent,
   type HookupContext,
 } from './events.js';
 import { FUD0291 } from '@fudic/diagnostics';
@@ -111,6 +112,16 @@ export interface Level {
   readonly body?: true;
   /** Whether text may come right after the end of this level (`marker.ts`, `textMayFollow`). */
   readonly follows?: true;
+}
+
+/**
+ * The first element of a component's root, on each path: the clone's first, and the first the
+ * server painted after the `<link>`s its sheets open the root with (SDD-73 §3.5).
+ */
+export interface RootStart {
+  readonly cursor: string;
+  readonly created: string;
+  readonly painted: string;
 }
 
 /** What a root of a walk is: one of its own nodes, or a construct nested at its level. */
@@ -314,6 +325,11 @@ export interface ClientScope {
    * composed, the channel when each value in it is written.
    */
   declared(tag: string): PropTarget | undefined;
+  /**
+   * Whether the child `tag` emits `name`: then a `@name` on its tag receives the datum, as a
+   * `bus:name` does (finding 10).
+   */
+  emits(tag: string, name: string): boolean;
   /**
    * The CELL a callback of this component publishes, by the author's name for it — `$pK`, or
    * `undefined` when the name has none (BUG-24 §4.6).
@@ -599,10 +615,20 @@ export class ClientMarkupEmitter {
     return this.#scope.childProps(tag) !== undefined;
   }
 
-  /** Every node variable the walk created, for the closure's `let` header and for `r()`. */
-  get nodes(): readonly string[] {
-    return this.#nodes;
+  /**
+   * Every node variable the walk created, for the closure's `let` header and for `r()`: an
+   * element's as its `Adopted`, which the module leaves out of both when nobody read it.
+   */
+  get nodes(): ListPart['list'] {
+    return this.#nodes.map((name) => this.#adopted.get(name) ?? name);
   }
+
+  /** The elements adopted so far, by variable. */
+  readonly #adopted = new Map<string, Adopted>();
+  /** The elements the walk is inside of, innermost last. */
+  readonly #within: Adopted[] = [];
+  /** The elements of each level, for the cursor steps that lead nowhere. */
+  readonly #levels = new Map<Level, Siblings>();
 
   /** How many slots `$w` needs: one per value write, so each is compared against its own. */
   get writes(): number {
@@ -725,6 +751,24 @@ export class ClientMarkupEmitter {
     };
   }
 
+  /**
+   * The `.prop`s of a native element: `<input type="checkbox" .indeterminate=@partial>`.
+   *
+   * A property is the one value no HTML says, so the server paints nothing of it and `h` has to
+   * assign it as well as `$a` (finding 60): until then the browser only ever heard of it through
+   * a component's prop. `$a` keeps it in step on every update, as any other value.
+   */
+  #elementProps(el: ElementNode, v: string): void {
+    for (const attr of el.attributes) {
+      const b = classifyAttribute(attr, this.#source).value;
+      if (b.type !== 'property') continue;
+      const name = JSON.stringify(b.name);
+      const expr = b.value.length === 0 ? 'true' : crossingExpr(this.#source, attr, b.value, this.#scope.signals);
+      const slot = this.#applyValue([expr], ($v) => `$dom.setProp(${v}, ${name}, ${$v});`);
+      this.#adopt.line(`$w[${slot}] = ${expr}; $dom.setProp(${v}, ${name}, $w[${slot}]);`);
+    }
+  }
+
   /** What `attrs.ts` needs to know about the element it is writing: see `HostContext`. */
   #host(isComponent: boolean, tag?: string): HostContext {
     const declared = tag === undefined ? undefined : this.#scope.declared(tag);
@@ -778,12 +822,25 @@ export class ClientMarkupEmitter {
   emitRoots(children: readonly HtmlContent[], at: number): void {
     this.#root = at;
     const cursor = this.#cursorFor(children);
-    if (cursor !== null) {
-      this.#adopt.line(`let ${cursor} = ${this.#firstPainted()};`);
-      this.#create.mappedLine(here(this.#root), `let ${cursor} = $dom.firstElementChild($shadow);`);
-    }
+    // Not written into either body: where the walk starts is the one thing the two paths may
+    // disagree on, and leaving it out is what lets the rest of the walk be written once.
+    if (cursor !== null) this.#start = { cursor, created: '$dom.firstElementChild($shadow)', painted: this.#firstPainted() };
     const level = { root: true, dom: '$shadow', made: '$shadow', cursor, end: null };
+    // The shadow root is the parent of the root's elements: a walk that needs none of them is
+    // a walk nobody needs, and the module leaves it out whole.
+    this.#within.push(this.top);
     this.#items(this.#itemsOf(children), level, NOTHING_AHEAD);
+    this.#within.pop();
+  }
+
+  /** The shadow root, as the element the root walk goes down into. */
+  readonly top = new Adopted('$ad', null, new Siblings(false, null));
+
+  #start: RootStart | null = null;
+
+  /** Where the walk of `emitRoots` starts on each path, or `null` when its root holds no element. */
+  get start(): RootStart | null {
+    return this.#start;
   }
 
   /**
@@ -908,6 +965,13 @@ export class ClientMarkupEmitter {
       return `${name}()`;
     });
 
+    // The level's cursor is dead once its walk ends unless a block body hands it back, a hole
+    // shares it with its layout, or its texts are found from it.
+    const siblings = new Siblings(
+      level.body !== true && level.follows !== true && this.#endOf(level, tail) === 'null',
+      this.#within.at(-1) ?? null,
+    );
+    this.#levels.set(level, siblings);
     const markAt = new Map(markers.map((m) => [m.at, m]));
     items.forEach((item, i) => {
       const at = tails[i]!;
@@ -924,6 +988,7 @@ export class ClientMarkupEmitter {
         const body = bodyContext(this.#at, i === 0, i === items.length - 1);
         const follow = textMayFollow(items, i, level.follows === true);
         const site = { tail: at, anchor: anchors[i] ?? null, at: body, mount, follow };
+        siblings.reads();
         const registry = this.#construct(asControl(item.node), level, site, liveAnchors[i]);
         registries[i] = registry;
         if (tracked) this.#rootItems.push({ kind: 'block', registry });
@@ -1196,7 +1261,12 @@ export class ClientMarkupEmitter {
     // Take the element the cursor is on, then advance it — before anything is written on it, and
     // before descending, so the levels below are walked with this element already accounted for.
     const at = el.openSpan.start;
-    this.#adoptLine(`${v} = ${level.cursor!}; ${level.cursor} = $dom.nextElementSibling(${level.cursor});`, at);
+    const adopted = new Adopted(v, this.#within.at(-1) ?? null, this.#levels.get(level)!);
+    this.#adopted.set(v, adopted);
+    const cursor = level.cursor!;
+    for (const out of [this.#adopt, this.#create]) {
+      out.mappedLine(here(at), { of: adopted, cursor });
+    }
     if (this.#tracked(level)) this.#adoptLine(`$r.push(${v});`, at);
     // Only in the template: an adopted element already came from the server with it.
     const stamp = this.#scope.stamp?.(el);
@@ -1249,6 +1319,7 @@ export class ClientMarkupEmitter {
         this.#sinkFor(),
         this.#literal,
       );
+      this.#elementProps(el, v);
       // The `aria-describedby` of a bound control — written by the emit and never by the
       // runtime, and written on BOTH branches with the same value (SDD-34 §4.3). The
       // `aria-invalid` is not here: on the client it follows the errors, so it belongs to the
@@ -1519,7 +1590,13 @@ export class ClientMarkupEmitter {
         delegated !== undefined
           ? delegatedHandler(this.#source, at, this.#hookup, delegated, this.#hookup.delegation.values.get(attr))
           : b.type === 'event'
-            ? eventHandler(this.#source, at, this.#hookup, b.name, this.#hookup.delegation.values.get(attr))
+            ? eventHandler(
+                this.#source,
+                at,
+                this.#hookup,
+                isDatumEvent(b.name) || this.#scope.emits(el.name, b.name),
+                this.#hookup.delegation.values.get(attr),
+              )
             : busHandler(this.#source, at, this.#hookup);
       if (handler === undefined) {
         // The emit does not throw (§5): the binding is dropped and the page still emits.
@@ -1527,7 +1604,9 @@ export class ClientMarkupEmitter {
         continue;
       }
       if (b.type === 'event') {
-        this.#hook.line(`${v} && $d.push($dom.event(${v}, ${JSON.stringify(b.name)}, ${handler}));`);
+        // A `@fudic:error` takes the error: cancelled, it no longer goes to the error page.
+        const listener = b.name === 'fudic:error' ? `($event) => { $event.preventDefault(); return (${handler})($event); }` : handler;
+        this.#hook.line(`${v} && $d.push($dom.event(${v}, ${JSON.stringify(b.name)}, ${listener}));`);
         continue;
       }
       // A bus subscription reads no node — the listener goes on the document and the
@@ -1802,15 +1881,24 @@ export class ClientMarkupEmitter {
     }
     this.#depth += 1;
     const cursor = this.#cursorFor(el.children);
+    // Every line of the descent is the element's own: when nothing inside it needs the walk, the
+    // module leaves the whole descent out (`CodeWriter.settle`).
+    const adopted = this.#adopted.get(v)!;
+    const at = here(el.openSpan.start);
     if (cursor !== null) {
       // The braces are here to scope the cursor `let`, and for nothing else: a level that
       // declares none writes no block, because an empty `{ }` is bytes that say nothing.
       for (const out of [this.#adopt, this.#create]) {
-        out.mappedLine(here(el.openSpan.start), '{').indent().mappedLine(here(el.openSpan.start), `let ${cursor} = $dom.firstElementChild(${v});`);
+        out
+          .descentLine(adopted, 'open', at, '{')
+          .indent()
+          .descentLine(adopted, 'head', at, `let ${cursor} = $dom.firstElementChild(${v});`);
       }
     }
+    this.#within.push(adopted);
     this.#items(this.#itemsOf(el.children), { root: false, dom: v, made: v, cursor, end: null }, NOTHING_AHEAD);
-    if (cursor !== null) for (const out of [this.#adopt, this.#create]) out.dedent().line('}');
+    this.#within.pop();
+    if (cursor !== null) for (const out of [this.#adopt, this.#create]) out.dedent().descentLine(adopted, 'close', '}');
     this.#depth -= 1;
   }
 

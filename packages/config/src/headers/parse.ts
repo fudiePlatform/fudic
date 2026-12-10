@@ -3,7 +3,8 @@
  *
  * The syntax: `Name: value` at column 0, an indented line continues the header above with that
  * header's separator, `#` starts a comment on its own line. In `assets.headers` a path at column 0
- * opens a block, its headers go indented below it and their continuations one level deeper.
+ * opens a block, its headers go indented below it and their continuations one level deeper. Several
+ * paths one under the other open one block: the headers below apply to each of them.
  */
 
 import {
@@ -12,6 +13,7 @@ import {
   FUD1542,
   FUD1543,
   FUD1546,
+  FUD1557,
   span,
   type FileDiagnostic,
   type SourceComment,
@@ -68,11 +70,11 @@ interface Open {
 }
 
 interface Block {
-  readonly pattern: string;
-  readonly span: Span;
+  /** Its paths, each with its line. */
+  readonly paths: { readonly pattern: string; readonly span: Span }[];
   readonly headers: HeaderEntry[];
   readonly seen: Set<string>;
-  /** The indentation of its headers: the first one's. */
+  /** The indentation of its headers: the first one's. Absent while it has no line below its paths. */
   indent?: number;
 }
 
@@ -137,13 +139,17 @@ class Scanner {
   }
 
   private columnZeroOfAssets(body: string, at: Span): void {
-    this.closeBlock();
-    if (!body.startsWith('/')) {
+    const isPath = body.startsWith('/');
+    // A path right under another path, with nothing between them, joins its block.
+    if (!isPath || this.block?.indent !== undefined) this.closeBlock();
+    if (!isPath) {
       this.fail(FUD1540({ file: this.file, span: at, problem: body.includes(':') ? 'no-path' : 'line' }));
       return;
     }
-    this.block = { pattern: body, span: at, headers: [], seen: new Set() };
+    this.block ??= { paths: [], headers: [], seen: new Set() };
+    this.block.paths.push({ pattern: body, span: at });
     if (FUDIC_PATHS.includes(body)) this.diagnostics.push(FUD1542({ file: this.file, span: at, name: body, problem: 'path' }));
+    if (body.includes(',')) this.diagnostics.push(FUD1557({ file: this.file, span: at, pattern: body }));
   }
 
   private continuation(at: Span): void {
@@ -224,7 +230,12 @@ class Scanner {
     if (block === undefined) return;
     this.close();
     this.block = undefined;
-    this.rules.push({ pattern: block.pattern, headers: block.headers, span: block.span });
+    if (block.indent === undefined) {
+      const first = block.paths[0]!.span;
+      this.diagnostics.push(FUD1540({ file: this.file, span: span(first.start, block.paths.at(-1)!.span.end), problem: 'empty' }));
+      return;
+    }
+    for (const path of block.paths) this.rules.push({ pattern: path.pattern, headers: block.headers, span: path.span });
   }
 
   private fail(diagnostic: FileDiagnostic): void {

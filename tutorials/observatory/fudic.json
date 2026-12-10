@@ -1,0 +1,9 @@
+{
+  "id": "my-app",
+  "kind": "app",
+  "prefix": "myapp",
+  "server": "src/server",
+  "browser": "src/browser",
+  "baseline": "widely",
+  "serve": { "trustProxy": true }
+}

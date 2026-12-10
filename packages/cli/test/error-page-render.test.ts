@@ -28,11 +28,11 @@ const alias: Record<string, string> = {
   '@fudic/http/wire/frames': dist('http', 'wire/frames.js'),
 };
 
-/** The files of `fudic new admin --locale es` plus its `g error-page`, as the CLI writes them. */
+/** The files of `fudic new admin --locale es --bare` (a home with the bare shell) plus its `g error-page`, as the CLI writes them. */
 async function generated(): Promise<Record<string, string>> {
   const fs = new MemoryFs({}, '/w');
   for (const argv of [
-    ['new', 'admin', '--locale', 'es', '--no-install', '--no-git', '--no-sw', '--cwd', '/w'],
+    ['new', 'admin', '--locale', 'es', '--bare', '--no-install', '--no-git', '--cwd', '/w'],
     ['g', 'error-page', '--cwd', '/w/admin'],
   ]) {
     const capture = captureStreams();

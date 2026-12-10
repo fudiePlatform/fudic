@@ -93,11 +93,11 @@ const OPAQUE: PropShape = { kind: 'opaque' };
 const literal = (value: string | number | boolean): PropShape => ({ kind: 'literal', value });
 
 describe('propShapes — the example (criterion 6)', () => {
-  it('reads app-card: title and href required strings, variant an optional union of two literals', () => {
+  it('reads app-card: href a required string, variant an optional union of two literals', () => {
     const root = fileURLToPath(new URL('../../../examples/basic', import.meta.url));
     const shapes = createProjectChecker({ root }).propShapes(join(root, 'src/components/app-card.fud'));
     expect(shapes).toEqual([
-      { name: 'title', required: true, shape: STRING },
+      // The heading comes from the page through a slot, not as a prop.
       { name: 'href', required: true, shape: STRING },
       { name: 'variant', required: false, shape: { kind: 'union', members: [literal('default'), literal('highlight')] } },
     ]);
@@ -270,5 +270,21 @@ describe('propShapes — what cannot be read', () => {
     expect(flakyChecker.propShapes(file)).toBeUndefined();
     fail = false;
     expect(flakyChecker.propShapes(file)).toEqual(shapesOf('literals'));
+  });
+
+  it('languageService is undefined too when mounting throws, and mounts on the next call', () => {
+    const fs = nodeFileSystem();
+    let fail = true;
+    const flaky: CheckFs = {
+      ...fs,
+      fudFiles: (at) => {
+        if (fail) throw new Error('disk gone');
+        return fs.fudFiles(at);
+      },
+    };
+    const flakyChecker = createProjectChecker({ root: ROOT }, flaky);
+    expect(flakyChecker.languageService()).toBeUndefined();
+    fail = false;
+    expect(flakyChecker.languageService()?.getProgram()).toBeDefined();
   });
 });

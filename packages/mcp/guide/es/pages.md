@@ -36,7 +36,7 @@ Un documento completo con huecos, en `src/layouts`. `fudic_generate { kind: "lay
     }
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="article:section" content="@area">
+    <meta property="article:section" content=@area>
     @* Keep this line: fudic puts its scripts here. *@
     <script type="module" src="fudic:runtime"></script>
     @RenderHead()
@@ -72,7 +72,7 @@ con `<link rel="server" href="./x.fudapi">`. Solo se ejecuta en el servidor. Su 
 | `sw` | La renderiza el Service Worker, con sus datos de un endpoint que genera fudic. |
 | ninguno escrito | Sin parámetros: `sw` (una página sin `load` es `ssg`). Con parámetros: `ssg` con `paths`, y los valores que no lista se renderizan bajo demanda; `sw` sin él. `ssr` nunca se infiere. |
 
-- Sin `sw.json` en la raíz del proyecto (`fudic new` escribe uno salvo con `--no-sw`): no hay Service Worker,
+- Sin `sw.json` en la raíz del proyecto (`fudic new` solo lo escribe con `--sw`; `fudic g sw` lo añade después): no hay Service Worker,
   y el servidor sirve todas las páginas.
 - `ttl 5m` (`s`, `m`, `h`, `d`) y una política (`cache-first`, `network-first`,
   `stale-while-revalidate`, `network-only`): cómo guarda los datos el Service Worker. `page
@@ -367,7 +367,7 @@ save.handle((ctx) => {
 
 ## Ciclo de vida de una ruta
 
-Una ruta y su layout usan los hooks de un componente (tema `components`, Ciclo de vida) en el nivel superior de su `@code`, con `host` como el `<body>`. Menos `beforeCreate` / `afterCreate`: siempre vienen del servidor (`FUD1561`). Los hooks de un layout, y los imports que leen, se ejecutan en el JavaScript de la ruta, antes que los de la propia ruta. Sus momentos son los del documento:
+Una ruta y su layout usan los hooks de un componente (`components#lifecycle`) en el nivel superior de su `@code`, con `host` como el `<body>`. Menos `beforeCreate` / `afterCreate`: siempre vienen del servidor (`FUD1561`). Los hooks de un layout, y los imports que leen, se ejecutan en el JavaScript de la ruta, antes que los de la propia ruta. Sus momentos son los del documento:
 
 | Hook | Cuándo |
 |---|---|
@@ -455,15 +455,15 @@ export async function saveList(key: string, list: readonly string[]): Promise<vo
 
 ## Repintar tras una mutación
 
-Una página solo se repinta cuando su path está en el `invalidates` de la función que llamó (`login`
-arriba): el navegador vuelve a pedir `data` al servidor, la página se repinta (filas con key, scroll y
+Una página solo se repinta cuando su path está en el `invalidates` de la función que llamó (`login` en
+`pages#calling-the-server-task`): el navegador vuelve a pedir `data` al servidor, la página se repinta (filas con key, scroll y
 foco conservados, una `signal(data.x)` sembrada de nuevo) y entonces la llamada se resuelve. Si no, nada
 se recarga: actualiza tus signals con lo que devolvió la llamada. Una llamada que no es un `get` también descarta
 los datos del Service Worker de la página actual. Los paths pueden ser patrones: `invalidates /blog/:slug`.
 
 ## La sesión: una cookie
 
-Una cookie `HttpOnly` que solo escribe el código de servidor, como hace `login` arriba; léela con
+Una cookie `HttpOnly` que solo escribe el código de servidor, como hace `login` en `pages#calling-the-server-task`; léela con
 `ctx.cookies.get(name)` en un `load`, un handler o un middleware.
 
 - `setCookie(ctx, name, value, options?)` escribe `Path=/; HttpOnly; Secure; SameSite=Lax`;
@@ -488,16 +488,17 @@ código que corren dev y preview. En Node, con `@fudic/server`:
 ```js
 import { createServer as listen } from 'node:http';
 import { createServer } from '@fudic/server';
-import { diskSpool, nodeMiddleware, staticPages } from '@fudic/server/node';
+import { diskSpool, nodeApp, staticPages } from '@fudic/server/node';
 import { config, createApp } from './.fudic/edge/server.mjs';
 
 const app = createApp({ prerendered: staticPages('dist') });
-const serve = nodeMiddleware(createServer(app, { ...config, spool: diskSpool, secret: process.env.FUDIC_SECRET }), { notFound: true });
-listen((req, res) => serve(req, res, () => res.writeHead(404).end())).listen(3000);
+const server = createServer(app, { ...config, spool: diskSpool, secret: process.env.FUDIC_SECRET });
+listen(nodeApp(server, 'dist')).listen(3000);
 ```
 
-- `fetch` responde `null` a lo que no es de la app (un fichero de `dist`): sírvelos antes, o pon
-  los ficheros estáticos delante.
+- `nodeApp` sirve las páginas, después los ficheros de `dist` y, al final, `_error.fud` con un
+  `404` para la navegación a la que nadie respondió. Montado a mano, el orden es el mismo:
+  `nodeMiddleware(server)`, `staticFiles(dir)` y `nodeMiddleware(server, { notFound: true })` el último.
 - Opciones: `secureCookies` (por defecto `true`), `trustProxy` (lee `Forwarded` /
   `X-Forwarded-*` para la URL pública, detrás de un proxy del que te fías; también
   `"serve": { "trustProxy": true }` en `fudic.json`), `secret` (firma el token de CSRF), `uploads`
@@ -516,3 +517,16 @@ va en `t()` de `@fudic/i18n`: `.title=@t("About")`. `fudic translate` escribe
 `src/locales/<locale>/…json`, textos de `.fudapi` incluidos; rellena cada `translation`.
 
 Comprueba con `fudic_check`. Temas relacionados: view, components, fudapi, testing.
+
+## En lugar de… (hábitos de Razor y Blazor)
+
+Una ruta y su layout se leen como páginas de Razor; estos son los sitios donde no lo son.
+
+| En lugar de… | Escribe | Código |
+|---|---|---|
+| `@page "/about"` | nada: el fichero es la ruta, `src/routes/about.fud` (`pages#routes-come-from-the-file-system`) | — |
+| `@layout MainLayout` | `<link rel="layout" href="../layouts/_layout.fud">`, la primera línea de la ruta | — |
+| `@RenderSection("nav", required: false)` | `@RenderSection(nav)`; `@RenderSection(nav, required: true)` cuando hay que llenarla | `FUD0890` |
+| `@section Nav { … }` | `@section nav { … }`, el nombre que pinta el layout | `FUD0429` |
+| `@inject` en la página | `inject(Service)` de `@fudic/di` en `@code`, o los datos en `load` (`pages#load-the-data-of-a-page`) | — |
+| `OnInitializedAsync` que carga datos | `load` en el `.fudapi` de la ruta: la página llega con sus datos | — |

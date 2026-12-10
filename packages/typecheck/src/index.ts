@@ -104,6 +104,7 @@ export {
   type ProjectChecker,
 } from './checker.js';
 export { headersDiagnostics } from './headers.js';
+export { adoptedStyleDiagnostics, readPackageGuideAt, replacedGuideOf, styleChoiceOf, type StyleChoice } from './style-choice.js';
 export {
   compareProblems,
   hasErrors,

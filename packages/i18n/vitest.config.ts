@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     // `node`: the presets, the pieces and the catalog run in the build, in the server and in the
     // browser alike, and none of them may need a DOM to do it.
     environment: 'node',

@@ -33,6 +33,8 @@ export type FUD0448Params =
   | { readonly problem: 'unknown-type'; readonly type: string }
   /** `fudic g test`: a unit test comes with the piece it tests. */
   | { readonly problem: 'generate-test' }
+  /** `fudic g rule --runs` with a place that is not both, server or remote. */
+  | { readonly problem: 'rule-runs'; readonly value: string }
   /** `fudic g term` with a block that is not given, when or then. */
   | { readonly problem: 'term-block'; readonly value: string }
   /** `fudic g flow` with a name that is not lowercase words joined by hyphens. */
@@ -76,6 +78,8 @@ function describe(p: FUD0448Params): string {
       return `fudic does not generate "${p.type}"`;
     case 'generate-test':
       return 'fudic does not generate "test" on its own';
+    case 'rule-runs':
+      return `unknown place to run "${p.value}": expected both, server or remote`;
     case 'term-block':
       return `unknown block "${p.value}": expected given, when or then`;
     case 'flow-name':

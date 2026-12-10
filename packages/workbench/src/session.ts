@@ -26,7 +26,7 @@ import { firstLine } from './browser.js';
 import { MissingTermError, namedArgs, type LoadedTerm, type TermLoader } from './engine.js';
 import type { LoadedExtension } from './extension.js';
 import { loadProjectExtension, missingRuntime, resolveRuntime, type TermsRuntime } from './runtime.js';
-import { planBench, readCriterion, type BenchPlan, type ExecutedFixtures, type PlannedCriterion } from './pages.js';
+import { planBench, readCriterion, type BenchPlan, type ExecutedFixtures, type ExecutedServices, type PlannedCriterion } from './pages.js';
 import {
   problemOf,
   toWire,
@@ -136,7 +136,8 @@ export async function loadSession(input: SessionInput): Promise<LoadedSession> {
 
   let fixtureOk: readonly PlannedCriterion[];
   if (target.kind === undefined) {
-    const plan = planBench({ target, spec, fixtures: executed.fixtures, dir: input.dir });
+    const services = executed.services;
+    const plan = planBench({ target, spec, fixtures: executed.fixtures, ...(services !== undefined ? { services } : {}), dir: input.dir });
     for (const diagnostic of plan.diagnostics) diagnostics.push({ diagnostic, file: null });
     writePlanFiles(input.dir, target.tag, plan.files);
     for (const name of plan.files.keys()) invalidateFile(vite, `${input.dir}/${name}`);
@@ -185,16 +186,17 @@ function specContext(target: BenchTarget, runtime: TermsRuntime | null): SpecCon
   });
 }
 
-/** The fixture's `export default`, run by Vite after forgetting the last run. */
+/** The fixture's `export default`, and a component's `export const services`, run by Vite after forgetting the last run. */
 async function executeFixture(
   target: BenchTarget,
   vite: ViteDevServer,
-): Promise<{ fixtures: ExecutedFixtures; error?: FudDiagnostic }> {
+): Promise<{ fixtures: ExecutedFixtures; services?: ExecutedServices; error?: FudDiagnostic }> {
   if (target.fixture === null) return { fixtures: {} };
   invalidateFile(vite, target.fixture);
   try {
     const module = await vite.ssrLoadModule(target.fixture);
-    return { fixtures: (module['default'] ?? {}) as ExecutedFixtures };
+    const services = module['services'] as ExecutedServices | undefined;
+    return { fixtures: (module['default'] ?? {}) as ExecutedFixtures, ...(services !== undefined ? { services } : {}) };
   } catch (error) {
     return { fixtures: {}, error: FUD0973({ file: target.fixture, reason: firstLine(error) }) };
   }

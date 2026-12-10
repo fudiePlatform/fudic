@@ -63,7 +63,7 @@ describe('pluginLog — a diagnostic as Vite takes it', () => {
     expect(log.loc).toEqual({ file, line: 2, column: 3 });
     expect(log.frame).toBe('  2    </q>\n       ────');
     expect(log.message.split('\n')[0]).toBe(`src/a.fud:2:3 - error FUD0051: ${stray.message}`);
-    expect(log.message).toContain('#FUD0051');
+    expect(log.message).toContain('/diagnostics/FUD0051');
     expect(log.message).not.toContain('────');
   });
 
@@ -149,6 +149,20 @@ describe('BuildReporter — every diagnostic of a batch, positioned, once', () =
     // Both errors in the message, the first one's head line first.
     expect(log!.message).toMatch(/^src\/a\.fud:2:3 - error FUD0051/u);
     expect(log!.message).toContain('src/a.fud:3:1 - error FUD0051');
+  });
+
+  it('one code that says two things at one place says both: a FUD1545 per piece, on one directive', () => {
+    const ctx = context();
+    const reporter = new BuildReporter(root, { remember: true });
+    const polyfill = at(8, 12, { severity: 'warning', message: 'script-src blocks the style polyfill' });
+    const runtime = at(8, 12, { severity: 'warning', message: 'script-src blocks the runtime and its preloads' });
+    reporter.report(ctx, [polyfill, runtime], file);
+    // And the same one again is still said once.
+    reporter.report(ctx, [polyfill], file);
+    expect(ctx.warnings.map((w) => w.message.split('\n')[0])).toEqual([
+      'src/a.fud:2:3 - warning FUD0051: script-src blocks the style polyfill',
+      'src/a.fud:2:3 - warning FUD0051: script-src blocks the runtime and its preloads',
+    ]);
   });
 
   it('a diagnostic that names its own file is reported there, not in the module', () => {
@@ -255,6 +269,9 @@ describe('SDD-64 criterion 20 — the error of a .fud that does not compile carr
     expect(log.id).toBe(file);
     expect(thrown.message).toMatch(/^src\/a\.fud:2:3 - error FUD0051/u);
     expect(thrown.message.match(/error FUD0051/gu)).toHaveLength(3);
+    // No frames of this plugin under an error of the author's source (finding 85): Vite prints
+    // the `at …` lines of a stack, and there are none.
+    expect(thrown.stack).toBe(`Error: ${thrown.message}`);
   });
 
   it('a diagnostic with no place travels with null file, line and column', () => {

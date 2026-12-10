@@ -1,0 +1,44 @@
+<link rel="layout" href="@web/ui/layouts/home.fud">
+<link rel="snippet" href="../snippets/home.fud">
+
+<head>
+  <title>Tutoriales de Fudic: aprende haciéndolo</title>
+  <meta name="description" content="Tutoriales de Fudic de principiante a avanzado: cada uno con su objetivo, unos pocos pasos con la CLI y el proyecto terminado en GitHub.">
+  <link rel="canonical" href="https://fudic.dev/tutorials/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tutoriales de Fudic: aprende haciéndolo">
+  <meta property="og:description" content="De principiante a avanzado: un objetivo, unos pocos pasos con la CLI y el proyecto terminado.">
+  <meta property="og:url" content="https://fudic.dev/tutorials/">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+<p class="eyebrow">Tutoriales</p>
+
+<h1>Aprende Fudic <em>haciéndolo.</em></h1>
+
+<p class="lede">Cada tutorial tiene un objetivo, unos pocos pasos con la CLI y el proyecto terminado para comparar. Dentro de cada categoría van de principiante a avanzado.</p>
+
+<ul class="level-legend" aria-label="Niveles">
+  <li><span class="level" data-level="beginner">Principiante</span></li>
+  <li><span class="level" data-level="intermediate">Intermedio</span></li>
+  <li><span class="level" data-level="advanced">Avanzado</span></li>
+</ul>
+
+<ol class="categories">
+  @render category("first-steps", "Primeros pasos", "Crea una app, tu primer componente, y deja que el editor te ayude.", 3, true, false, false, "/tutorials/first-app")
+  @render category("template-syntax", "Sintaxis de plantilla", "Valores, condiciones, listas, props, slots y snippets dentro de un .fud.", 11, true, true, false, "/tutorials/expressions")
+  @render category("events", "Eventos", "Clics, delegación y un bus para que los componentes hablen entre sí.", 4, true, true, false, "/tutorials/events")
+  @render category("reactivity", "Reactividad", "Signals, el ciclo de vida de un componente y la hidratación.", 7, true, true, true, "/tutorials/signals")
+  @render category("styles", "Estilos", "El CSS de un componente, el tema global y tu guía de estilos.", 3, true, true, false, "/tutorials/scoped-styles")
+  @render category("routes", "Rutas y layouts", "Páginas, rutas con parámetro, layouts y la página de error.", 8, true, true, true, "/tutorials/pages-and-layout")
+  @render category("forms", "Formularios", "Binding, validación, envío, ficheros y controles propios.", 7, true, true, true, "/tutorials/first-form")
+  @render category("server", "Servidor", "Funciones de servidor y task, una API, middlewares, pipes y sesión.", 9, false, true, true, "/tutorials/server-functions")
+  @render category("dependency-injection", "Inyección de dependencias", "Servicios inyectados, en el navegador y en el servidor.", 3, false, true, true, "/tutorials/services")
+  @render category("i18n", "Internacionalización", "Tu app en varios idiomas, con sus URLs, plurales y formatos.", 3, true, true, false, "/tutorials/two-languages")
+  @render category("service-worker", "Service worker", "Arráncalo, funciona sin red y pinta lo mismo que el servidor.", 3, false, true, true, "/tutorials/service-worker")
+  @render category("security", "Seguridad", "Cabeceras de seguridad, HTTP Observatory, Content Security Policy y Trusted Types.", 4, false, true, true, "/tutorials/security-headers")
+  @render category("performance", "Rendimiento", "La caché HTTP y un 100 en Lighthouse.", 2, false, false, true, "/tutorials/caching")
+  @render category("tests", "Tests", "Prueba cada pieza y cada .fudapi, y escribe tus propios pasos de .fudspec.", 9, true, true, true, "/tutorials/unit-tests")
+  @render category("project", "Proyecto y build", "Los navegadores que soportas y un workspace con varias apps.", 2, false, true, true, "/tutorials/baseline")
+  @render category("agents", "Agentes", "Construye con tu agente y el MCP de Fudic.", 1, false, true, false, "/tutorials/mcp")
+</ol>

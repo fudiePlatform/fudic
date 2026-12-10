@@ -49,7 +49,6 @@ export function termSource(name: string, block: string, params: readonly ParamSp
   return [
     `export const meta = { name: '${name}', block: '${block}', params: [${list}]${extra} };`,
     'export async function run(ctx) {}',
-    'export const selfTest = [];',
   ].join('\n');
 }
 

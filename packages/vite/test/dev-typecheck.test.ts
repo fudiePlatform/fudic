@@ -140,6 +140,21 @@ describe('startLiveCheck — at start', () => {
     live.dispose();
   });
 
+  it('warnings that go away say «clean again» too, with no reload: they never held the page (finding 151)', async () => {
+    const { server, watcher, told } = fakeServer();
+    const live = startLiveCheck(server, root, scripted(report([problem(badge, 'warning')]), CLEAN, CLEAN));
+    await settle();
+    watcher.emit('all', 'change', badge);
+    await settle();
+    expect(told.infos).toEqual(['fudic: the typecheck is clean (0 ms)', 'fudic: the typecheck is clean again']);
+    expect(told.sent).toEqual([]);
+    // Once said, a later clean check says nothing.
+    watcher.emit('all', 'change', badge);
+    await settle();
+    expect(told.infos).toEqual(['fudic: the typecheck is clean (0 ms)', 'fudic: the typecheck is clean again']);
+    live.dispose();
+  });
+
   it('prints every problem, the summary, and pushes the first error to the overlay', async () => {
     const { server, told } = fakeServer();
     const live = startLiveCheck(server, root, scripted(report([problem(page), problem(badge, 'warning')])));
@@ -222,11 +237,30 @@ describe('startLiveCheck — which file events start a check', () => {
   it('a change to a file nobody read is ignored', async () => {
     const { watcher, checker, live } = await started();
     watcher.emit('all', 'change', `${root}/src/unrelated.css`);
-    // Not even a `.fud`: a `.fud` the program did not read only matters when it comes or goes.
-    watcher.emit('all', 'change', `${root}/src/nobody.fud`);
+    watcher.emit('all', 'change', `${root}/src/fudic.json.bak`);
     await settle();
     expect(checker.invalidate).not.toHaveBeenCalled();
     expect(checker.check).not.toHaveBeenCalled();
+    live.dispose();
+  });
+
+  it('a .fud, .fudapi or .fudspec that changes re-checks, read or not: it may have been written empty first (finding 67)', async () => {
+    const { watcher, checker, live } = await started();
+    watcher.emit('all', 'change', `${root}/src/nobody.fud`);
+    watcher.emit('all', 'change', `${root}/src/routes/unread.fudapi`);
+    watcher.emit('all', 'change', `${root}/src/unread.fudspec`);
+    expect(checker.invalidate).toHaveBeenCalledTimes(3);
+    await settle();
+    expect(checker.check).toHaveBeenCalledTimes(1);
+    live.dispose();
+  });
+
+  it('fudic.json re-checks: its baseline is what a sheet may use (finding 71)', async () => {
+    const { watcher, checker, live } = await started();
+    watcher.emit('all', 'change', `${root}/fudic.json`);
+    expect(checker.invalidate).toHaveBeenCalledWith(`${root}/fudic.json`);
+    await settle();
+    expect(checker.check).toHaveBeenCalledTimes(1);
     live.dispose();
   });
 
@@ -253,10 +287,32 @@ describe('startLiveCheck — which file events start a check', () => {
       'src/components/app-x/app-x.fudspec',
       'src/components/app-y/app-y.fudspec',
     ]);
-    // A change to one nobody read is not news: the check that read it would list it.
-    watcher.emit('all', 'change', `${root}/src/routes/unread.fudapi`);
-    watcher.emit('all', 'change', `${root}/src/unread.fudspec`);
-    expect(checker.invalidate).toHaveBeenCalledTimes(4);
+    await settle();
+    expect(checker.check).toHaveBeenCalledTimes(1);
+    live.dispose();
+  });
+
+  it('a fixture that appears or changes re-checks, read or not (finding 136)', async () => {
+    const { watcher, checker, live } = await started();
+    watcher.emit('all', 'add', `${root}/src/components/app-x/app-x.fixture.ts`);
+    watcher.emit('all', 'change', `${root}/src/components/app-y/app-y.fixture.ts`);
+    // Any other `.ts` nobody read is not the program's yet.
+    watcher.emit('all', 'add', `${root}/src/components/app-x/notes.ts`);
+    expect(checker.invalidate.mock.calls.map(([path]) => path.slice(root.length + 1))).toEqual([
+      'src/components/app-x/app-x.fixture.ts',
+      'src/components/app-y/app-y.fixture.ts',
+    ]);
+    await settle();
+    expect(checker.check).toHaveBeenCalledTimes(1);
+    live.dispose();
+  });
+
+  it('the types written for a new .fudapi re-check, read or not (finding 62)', async () => {
+    const { watcher, checker, live } = await started();
+    watcher.emit('all', 'add', `${root}/.fudic/api/components/app-shop/app-shop.d.ts`);
+    expect(checker.invalidate.mock.calls.map(([path]) => path.slice(root.length + 1))).toEqual([
+      '.fudic/api/components/app-shop/app-shop.d.ts',
+    ]);
     await settle();
     expect(checker.check).toHaveBeenCalledTimes(1);
     live.dispose();
@@ -286,6 +342,15 @@ describe('startLiveCheck — which file events start a check', () => {
     expect(checker.invalidate).toHaveBeenCalledTimes(3);
     watcher.emit('all', 'change', `${root}/not-tsconfig.json`);
     expect(checker.invalidate).toHaveBeenCalledTimes(3);
+    live.dispose();
+  });
+
+  it('an install changes what resolves: the package.json and the lockfile (finding 142)', async () => {
+    const { watcher, checker, live } = await started();
+    for (const file of ['package.json', 'pnpm-lock.yaml', 'package-lock.json', 'yarn.lock']) watcher.emit('all', 'change', `${root}/${file}`);
+    expect(checker.invalidate).toHaveBeenCalledTimes(4);
+    watcher.emit('all', 'change', `${root}/my-package.json`);
+    expect(checker.invalidate).toHaveBeenCalledTimes(4);
     live.dispose();
   });
 

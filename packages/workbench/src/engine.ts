@@ -203,7 +203,41 @@ async function standAt(page: PageLike, at: number): Promise<void> {
   await clock.pauseAt(at);
 }
 
+/**
+ * What a browser says when a module the page imports at run time did not load: Chrome, Firefox
+ * and Safari, in that order.
+ */
+const MODULE_NOT_LOADED = /Failed to fetch dynamically imported module|error loading dynamically imported module|Importing a module script failed/u;
+
+/**
+ * Runs a criterion, and once more when it ended in error because a module did not load. Vite
+ * finds a dependency the first time a page imports it at run time — a component's hydration
+ * chunk is such an import — optimizes it, and answers the imports already on their way as
+ * outdated: the first run of a fresh project ended in error, and the second passed. A module
+ * that is really broken fails the second time too, and that result is the one reported.
+ */
 export async function runCriterion(
+  browser: BrowserLike,
+  origin: string,
+  criterion: PlannedCriterion,
+  loadTerm: TermLoader,
+  extensions: readonly LoadedExtension[],
+  signal?: AbortSignal,
+): Promise<CriterionResult> {
+  const first = await runOnce(browser, origin, criterion, loadTerm, extensions, signal);
+  const stale = first.verdict === 'error' && first.pageErrors.some((message) => MODULE_NOT_LOADED.test(message));
+  if (!stale || signal?.aborted === true) return first;
+  const again = await runOnce(browser, origin, criterion, loadTerm, extensions, signal);
+  return { ...again, ms: first.ms + again.ms };
+}
+
+/**
+ * `page`, closed. A page whose browser is already gone (the session ends while a run is on its
+ * way) refuses to close: it is closed all the same, and the refusal goes nowhere (finding 131).
+ */
+const closed = (page: PageLike): Promise<void> => page.close().catch(() => undefined);
+
+async function runOnce(
   browser: BrowserLike,
   origin: string,
   criterion: PlannedCriterion,
@@ -247,7 +281,7 @@ export async function runCriterion(
   const people = new Map<string, Person>();
   // A cancel closes every page under the run: whatever it was waiting on rejects, and it ends.
   const cancel = (): void => {
-    for (const one of people.values()) void one.page.close();
+    for (const one of people.values()) void closed(one.page);
   };
   signal?.addEventListener('abort', cancel, { once: true });
   /** A cancel that came while a page was opening has already fired: no listener hears it. */
@@ -464,6 +498,8 @@ export async function runCriterion(
         if (step.block === 'when') await waitQuiet(probe(who.page), CALL_TIMEOUT);
         steps.push({ ...base, layer: term.layer, pass: outcome.pass, evidence: outcome.evidence });
         if (step.block === 'then' && !outcome.pass) verdict = 'fail';
+        // A `given` or a `when` that could not do its work leaves nothing for the rest to read.
+        else if (!outcome.pass) return { verdict: 'fail' };
       } catch (error) {
         const problem = stepProblem(error, step, criterion.spec);
         steps.push({ ...base, layer: term?.layer ?? 'workspace', error: firstLine(error), code: problem.code });
@@ -475,7 +511,7 @@ export async function runCriterion(
     return done({ verdict: 'error', error: firstLine(error), problem: runProblem(error) });
   } finally {
     signal?.removeEventListener('abort', cancel);
-    await Promise.all([...people.values()].map((one) => one.page.close()));
+    await Promise.all([...people.values()].map((one) => closed(one.page)));
     app?.bench.end(id);
   }
 }

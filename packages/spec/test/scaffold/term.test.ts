@@ -31,7 +31,7 @@ describe('termModule (criterion 4)', () => {
     expect(read('then', 'many', params)).toMatchObject({ diagnostics: [], params });
   });
 
-  it('writes `meta`, a `run` that fails until written and an empty `selfTest`', () => {
+  it('writes `meta` and a `run` that fails until written, and no `selfTest`', () => {
     const source = termModule('then', 'tiene-sombra', [
       { name: 'target', type: 'element' },
       { name: 'px', type: 'number' },
@@ -51,8 +51,6 @@ describe('termModule (criterion 4)', () => {
         'export async function run(ctx, { target, px }) {',
         "  return { pass: false, evidence: 'not implemented' };",
         '}',
-        '',
-        'export const selfTest = [];',
         '',
       ].join('\n'),
     );

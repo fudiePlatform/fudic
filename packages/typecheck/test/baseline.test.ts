@@ -181,6 +181,12 @@ describe('the level of the project', () => {
     expect(at('src/browser/b.ts')).toEqual(['`URLPattern`', '`requestIdleCallback`', '`requestIdleCallback`']);
   });
 
+  it('a fudic.json that does not read judges nothing: its FUD0725 speaks, not a level nobody wrote (finding 150)', () => {
+    const root = project({ ...FILES, 'fudic.json': JSON.stringify({ id: 't', baseline: { target: '2022', allow: ['popover'] } }) });
+    const over = createProjectChecker({ root, typescript: ts6 as unknown as typeof ts }).check();
+    expect(over.problems.filter((p) => p.code === 'FUD1524')).toEqual([]);
+  });
+
   it('what a fudic.json says becomes the judge’s context', () => {
     expect(baselineContextOf(null)).toEqual({ target: 'widely', allow: new Set() });
   });

@@ -4,7 +4,7 @@ import { fudic, type FudicOptions } from '@fudic/vite';
 import { API_SCHEME, idWithoutLocale, nodeConfigIo, readProject, resolveForLocale } from '@fudic/vite/harness';
 import type { Plugin } from 'vite';
 import type {} from 'vitest/config';
-import { BASE_URL, FILE_EXPORT, OPTIONS_KEY, ROOT_KEY } from './constants.js';
+import { BASE_URL, FILE_EXPORT, OPTIONS_KEY, ROOT_KEY, TEST_TIMEOUT } from './constants.js';
 
 /**
  * A module next to this one, by path: vitest loads a custom environment and a setup file
@@ -35,9 +35,13 @@ export const SETUP = sibling('setup');
  * `@fudic/http` and `@fudic/forms` too (SDD-66): the server root and every `fudic:<id>` register
  * into them, and they load what they were handed through `import()`. Handed to Node, that import
  * is Node's, which knows no `fudic:` scheme — so an app with a `.fudapi` or a form, installed from
- * a registry, failed every test that visits a page.
+ * a registry, failed every test that visits a page. `@fudic/di` for the same reason: `installPage`
+ * imports the IoC module of each owner of a page, so a page with one never hydrated.
  */
-export const INLINE = /node_modules[\\/](?:\.fudic-test|@fudic[\\/](?:testing|http|forms))[\\/]/u;
+export const INLINE = /node_modules[\\/](?:\.fudic-test|@fudic[\\/](?:testing|http|forms|di))[\\/]/u;
+
+/** The pages the harness writes to its cache to mount, lay out or render a snippet in. */
+export const HOST_PAGES = /node_modules[\\/]\.fudic-test[\\/]/u;
 
 /**
  * What only the harness runs — the plugin and the compiler, which `mount` asks for a graph
@@ -88,8 +92,10 @@ export function fudicTest(options: FudicOptions = {}): Plugin[] {
   return [
     // First: what a test imports is resolved for the app's locale before the plugin claims it.
     testLocale(),
-    // No live type check: nobody watches an overlay in a test run (decision 8.1.13).
-    fudic({ liveCheck: false, ...options }),
+    // No live type check: nobody watches an overlay in a test run (decision 8.1.13). And the host
+    // pages of `mount` and the rest live in the cache: their root registry is the test's, filled
+    // with its `providers`, so an `inject` none of them registers is no error there (finding 86).
+    fudic({ liveCheck: false, providedByHost: HOST_PAGES, ...options }),
     {
       name: 'fudic:test',
       config: (user) => ({
@@ -101,6 +107,9 @@ export function fudicTest(options: FudicOptions = {}): Plugin[] {
           // crashed Node with an access violation. A project that chose its own keeps it.
           pool: user.test?.pool ?? 'forks',
           isolate: user.test?.isolate ?? false,
+          // The first `mount` or `visit` of a file compiles its pieces cold inside the test: on a
+          // CI or a busy machine that alone passes Vitest's 5 s. A project that chose its own keeps it.
+          testTimeout: user.test?.testTimeout ?? TEST_TIMEOUT,
           environment: ENVIRONMENT,
           environmentOptions: {
             happyDOM: {

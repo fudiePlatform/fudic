@@ -17,6 +17,8 @@ export type Topic =
   | 'generate service'
   | 'generate form'
   | 'generate pipe'
+  | 'generate middleware'
+  | 'generate rule'
   | 'generate style'
   | 'generate spec'
   | 'generate flow'
@@ -25,16 +27,20 @@ export type Topic =
   | 'generate api'
   | 'generate showcase'
   | 'generate error-page'
+  | 'generate sw'
   | 'add'
   | 'dev'
   | 'preview'
+  | 'build'
   | 'test'
   | 'spec'
   | 'fmt'
   | 'translate'
   | 'approve'
   | 'accept'
-  | 'history';
+  | 'history'
+  | 'guide'
+  | 'cert';
 
 interface CommandHelp {
   readonly usage: string;
@@ -49,19 +55,20 @@ interface CommandHelp {
 
 const DRY_RUN = ['--dry-run', 'show what it would create; writes nothing'] as const;
 const FORCE = ['--force', 'overwrite files that already exist'] as const;
+const PURPOSE = ['--purpose <text>', 'what it is for, in one sentence: the first line of its .fudlog'] as const;
 const IN_APP = ['--project <name>', 'the app to add it to   (default: the one you are in)'] as const;
 const IN_PROJECT = ['--project <name>', 'the app or library to add it to   (default: the one you are in)'] as const;
 
 const HELP: Readonly<Record<Topic, CommandHelp>> = {
   new: {
     usage: 'fudic new <name>',
-    about: `Creates an app in a new folder <name>, with its style guide in src/guide/,
-installs its dependencies and makes the first commit. With --workspace it
-creates a workspace instead: one repo with apps/ and libs/, the style guide in
-libs/guide, and the app and the libraries you name.`,
+    about: `Creates an app in a new folder <name>, styled with @fudic/guide (the style guide
+fudic.dev uses), installs its dependencies and makes the first commit. With
+--workspace it creates a workspace instead: one repo with apps/ and libs/, and
+the app and the libraries you name, each depending on @fudic/guide.`,
     args: [['<name>', 'the folder, and the name of the app or the workspace']],
     options: [
-      ['--workspace', 'a workspace: apps/ and libs/ with the style guide, libs/guide'],
+      ['--workspace', 'a workspace: apps/ and libs/'],
       ['--app <name>', 'with --workspace: its first app, served at /'],
       ['--lib <name>', 'with --workspace: a library in libs/; repeatable'],
       ['--uses <lib>', 'with --app: also create that library, used by the app; repeatable'],
@@ -73,7 +80,8 @@ libs/guide, and the app and the libraries you name.`,
       ['--pm <pnpm|npm|yarn>', 'the package manager   (default: pnpm)'],
       ['--no-install', 'do not install the dependencies'],
       ['--no-git', 'no git repository and no first commit'],
-      ['--no-sw', 'no Service Worker'],
+      ['--sw', 'with a Service Worker: sw.json and sw.headers   (later: fudic g sw)'],
+      ['--bare', 'a home page with only its title, not the welcome page and its counter'],
       DRY_RUN,
     ],
     examples: ['fudic new shop --locale es', 'fudic new shop --workspace --lib ui'],
@@ -89,10 +97,12 @@ libs/guide, and the app and the libraries you name.`,
       ['layout', 'a layout and its unit test   (l)'],
       ['app', 'another app in the workspace   (a)'],
       ['lib', 'a component library in the workspace'],
-      ['guide', 'the style guide: tokens, a font, a favicon and a sheet per element'],
+      ['guide', 'a copy of @fudic/guide, the style guide, to make your own'],
       ['service', 'a service you can inject'],
       ['form', 'a form and its unit test'],
       ['pipe', 'a pipe: its contract, its implementation and its unit test'],
+      ['middleware', 'a middleware: its .fudapi and the halves it declares'],
+      ['rule', 'a validation rule: its .fudapi and its check'],
       ['style', 'a global stylesheet of the project'],
       ['snippet', 'a snippet in a file of snippets, and its unit test'],
       ['spec', 'the .fudspec criteria of a component or a page   (s)'],
@@ -101,6 +111,7 @@ libs/guide, and the app and the libraries you name.`,
       ['api', 'the server of a route or a component: its .fudapi, its handler and its link'],
       ['showcase', 'a page per component that shows each case of its fixture'],
       ['error-page', "the error page: an app's own, or the one a library offers its apps"],
+      ['sw', 'the Service Worker of an app: its sw.json and sw.headers'],
     ],
     options: [],
     examples: ['fudic g component button --project ui', 'fudic g page about'],
@@ -125,6 +136,7 @@ A name with a hyphen, like "shop-button", is used as it is.`,
       ['--slot', 'put a <slot> in the markup'],
       ['--no-style', 'no <style>'],
       ['--in <file>', 'also link it from that page or layout; repeatable'],
+      PURPOSE,
       DRY_RUN,
       FORCE,
     ],
@@ -146,10 +158,11 @@ The file is src/routes/about.fud, src/routes/blog/[slug].fud, src/routes/index.f
     options: [
       IN_APP,
       ['--dir <path>', 'another folder for the routes   (default: src/routes)'],
-      ['--layout <path|href>', "this layout instead of the nearest one; a library's by its href, e.g. @shop/ui/layouts/main.fud"],
+      ['--layout <path|href>', "this layout instead of the nearest one: a path from where you run the command, or a library's href, e.g. @shop/ui/layouts/main.fud"],
       ['--server', 'with a load declared in its .fudapi and implemented in src/server'],
       ['--sections <a,b>', 'fill only these sections of the layout   (default: all)'],
       ['--skip-test', 'no unit test'],
+      PURPOSE,
       DRY_RUN,
       FORCE,
     ],
@@ -159,14 +172,16 @@ The file is src/routes/about.fud, src/routes/blog/[slug].fud, src/routes/index.f
     usage: 'fudic generate layout <name>',
     alias: 'fudic g l',
     about: `Creates a layout under src/layouts, the frame the pages under it are written
-into, and its unit test. In a library, the apps that use it link it by the package
-name: <link rel="layout" href="@shop/ui/layouts/main.fud">.`,
+into, its stylesheet in src/styles, which it links, and its unit test. In a library,
+the apps that use it link it by the package name:
+<link rel="layout" href="@shop/ui/layouts/main.fud">.`,
     args: [['<name>', '"docs" becomes src/layouts/docs.fud']],
     options: [
       IN_PROJECT,
       ['--dir <path>', 'another folder for the layouts   (default: src/layouts)'],
       ['--sections <a,b>', 'the named sections its pages can fill'],
       ['--no-head', 'its pages cannot add to the <head>'],
+      ['--no-style', 'no stylesheet of its own'],
       ['--skip-test', 'no unit test'],
       DRY_RUN,
       FORCE,
@@ -176,8 +191,8 @@ name: <link rel="layout" href="@shop/ui/layouts/main.fud">.`,
   'generate app': {
     usage: 'fudic generate app <name>',
     alias: 'fudic g a',
-    about: `Creates another app in the workspace, under apps/, served at its own base URL,
-and installs its dependencies.`,
+    about: `Creates another app in the workspace, under the apps/ nearest to where it runs (the
+root's when there is none), served at its own base URL, and installs its dependencies.`,
     args: [['<name>', 'the folder and the name of the app']],
     options: [
       ['--base <path>', 'the URL it is served at   (default: /<name>/)'],
@@ -187,15 +202,16 @@ and installs its dependencies.`,
       ['--locale <tag>', 'its language, a BCP 47 tag   (default: en)'],
       ['--id <id>', 'the identity of the app for its caches; never change it   (default: <name>)'],
       ['--dir <path>', 'another folder of the workspace   (default: apps)'],
-      ['--no-sw', 'no Service Worker'],
+      ['--sw', 'with a Service Worker: sw.json and sw.headers   (later: fudic g sw)'],
       DRY_RUN,
     ],
     examples: ['fudic g app admin --uses ui', 'fudic g app admin --layout @shop/ui/layouts/main.fud'],
   },
   'generate lib': {
     usage: 'fudic generate lib <name>',
-    about: `Creates a library in the workspace, under libs/: components your apps use,
-with what it needs to test them. It is not served.`,
+    about: `Creates a library in the workspace, under the libs/ nearest to where it runs (the
+root's when there is none): components your apps use, with what it needs to test them. It
+is not served.`,
     args: [['<name>', 'the folder and the name of the library']],
     options: [
       ['--prefix <p>', 'what turns "button" into <p-button>   (default: <name>)'],
@@ -206,16 +222,13 @@ with what it needs to test them. It is not served.`,
     examples: ['fudic g lib ui', 'fudic g lib forms --uses ui'],
   },
   'generate guide': {
-    usage: 'fudic generate guide [name]',
-    about: `Creates a style guide: tokens with a dark mode, a font, a favicon and one sheet
-per element. In a workspace it is a library under libs/, and every page of a
-project that depends on it links it. In an app it goes in src/guide/.`,
-    args: [['[name]', 'the folder and the name of the library   (default: guide)']],
-    options: [
-      ['--dir <path>', 'another folder of the workspace   (default: libs)'],
-      DRY_RUN,
-    ],
-    examples: ['fudic g guide', 'fudic g guide brand'],
+    usage: 'fudic generate guide',
+    about: `The same as fudic guide eject --all: every file of @fudic/guide copied into the
+project's folder of pieces, to change. The project keeps depending on @fudic/guide:
+each copy replaces the file of the same name.`,
+    args: [],
+    options: [['--project <name>', 'the project to extract into, in a workspace'], DRY_RUN],
+    examples: ['fudic g guide', 'fudic g guide --project web'],
   },
   'generate service': {
     usage: 'fudic generate service <name>',
@@ -258,13 +271,45 @@ A view uses it as @(value | name).`,
     ],
     examples: ['fudic g pipe truncate', 'fudic g pipe initials --on Person --project ui'],
   },
+  'generate middleware': {
+    usage: 'fudic generate middleware <name> [--client] [--server]',
+    about: `Declares a middleware in src/middlewares/<name>.fudapi and writes each half it
+declares, letting the call go on: the server half in src/server, around the handler;
+the client half in src/browser, around the request. A chain uses it as use <name>.`,
+    args: [['<name>', '"auth" becomes src/middlewares/auth.fudapi']],
+    options: [
+      ['--server', 'a server half   (the default, without --client)'],
+      ['--client', 'a client half; with --server, both'],
+      IN_PROJECT,
+      DRY_RUN,
+      FORCE,
+    ],
+    examples: ['fudic g middleware auth', 'fudic g middleware log --client --server'],
+  },
+  'generate rule': {
+    usage: 'fudic generate rule <name> [--runs both|server|remote]',
+    about: `Declares a validation rule in src/rules/<name>.fudapi, on a field of text and
+failing with its own name, and writes its check: in src/browser when it runs at both
+ends, in src/server when only the server runs it. A field of a form uses it as
+<name> "the text of its error".`,
+    args: [['<name>', '"alias-taken" becomes src/rules/alias-taken.fudapi']],
+    options: [
+      ['--runs <where>', 'both: the browser as you type and the server; server: only on submit; remote: on the server, asked as you type   (default: both)'],
+      IN_PROJECT,
+      DRY_RUN,
+      FORCE,
+    ],
+    examples: ['fudic g rule no-spaces', 'fudic g rule alias-taken --runs remote'],
+  },
   'generate style': {
-    usage: 'fudic generate style <name>',
+    usage: 'fudic generate style <name> [--chosen]',
     about: `Creates <name>.css in the project and lists it in the globalStyles of fudic.json:
-every component of the project adopts it, after the sheets of its libraries.`,
+every component of the project adopts it, after the sheets of its libraries. With
+--chosen it lists it in styles: only the components that name it in
+shadowrootadoptedstylesheets adopt it.`,
     args: [['<name>', 'letters, digits and _, no hyphen: "theme" becomes theme.css']],
-    options: [IN_PROJECT, DRY_RUN, FORCE],
-    examples: ['fudic g style ui --project ui', 'fudic g style theme'],
+    options: [IN_PROJECT, ['--chosen', 'in styles, for the components that name it   (default: globalStyles)'], DRY_RUN, FORCE],
+    examples: ['fudic g style ui --project ui', 'fudic g style theme', 'fudic g style panel --chosen'],
   },
   'generate spec': {
     usage: 'fudic generate spec <component | route>',
@@ -325,7 +370,7 @@ src/routes/showcase. Run it again whenever a fixture changes: it rewrites its ow
     examples: ['fudic g showcase ui', 'fudic g showcase'],
   },
   'generate error-page': {
-    usage: 'fudic generate error-page [--layout <href>]',
+    usage: 'fudic generate error-page [--layout <path|href>]',
     about: `Writes the error page of the project, a page that links a layout like every other.
 In an app it is src/routes/_error.fud and links the layout g page would choose for it;
 in a library, src/_error.fud, linking the library's src/layouts/_layout.fud: every app
@@ -334,11 +379,20 @@ With no layout to link, it writes nothing and says how to create one.`,
     args: [],
     options: [
       IN_PROJECT,
-      ['--layout <path|href>', "this layout instead; a library's by its href, e.g. @shop/ui/layouts/main.fud"],
+      ['--layout <path|href>', "this layout instead: a path from where you run the command, or a library's href, e.g. @shop/ui/layouts/main.fud"],
       DRY_RUN,
       FORCE,
     ],
     examples: ['fudic g error-page --project ui', 'fudic g error-page'],
+  },
+  'generate sw': {
+    usage: 'fudic generate sw',
+    about: `Gives an app the Service Worker it started without: sw.json, what it caches, and
+sw.headers, the headers of /fudic-sw.js — the two files fudic new --sw writes. The build
+emits the worker from them. A file already there is kept; a library has none.`,
+    args: [],
+    options: [IN_APP, DRY_RUN, FORCE],
+    examples: ['fudic g sw', 'fudic g sw --project admin'],
   },
   'generate term': {
     usage: 'fudic generate term <kind> <name>',
@@ -360,20 +414,23 @@ for what the stock steps do not say.`,
   add: {
     usage: 'fudic add <module>',
     about: `Adds to a project you already have an optional module of fudic, or a library of the
-workspace, and installs it.`,
+workspace, and installs it. fudic add agent <agent> writes the file where a coding agent finds
+the fudic MCP server: claude, vscode, cursor, windsurf, antigravity, gemini or codex.`,
     args: [
       [
         '<module>',
         `di (services), forms, http (a chain for the server functions, in src/http.fudapi),
-i18n (translations), or the name of a library of the workspace`,
+i18n (translations), the name of a library of the workspace, or agent <agent>`,
       ],
     ],
     options: [
       IN_PROJECT,
       ['--locales <a,b>', 'with i18n: the languages of the app, the first one that of the code'],
+      ['--site <url>', 'with i18n: the public origin of the app (default: https://example.com)'],
+      ['--only', 'with agent: take the server out of the files of the other agents, Claude Code\'s included'],
       DRY_RUN,
     ],
-    examples: ['fudic add ui --project web', 'fudic add i18n --locales es,en'],
+    examples: ['fudic add ui --project web', 'fudic add i18n --locales es,en', 'fudic add agent cursor --only'],
   },
   dev: {
     usage: 'fudic dev',
@@ -383,19 +440,44 @@ work on them: "/" is one app, "/admin/" another. In an app, that app alone.`,
     options: [
       ['--project <name>', 'only that app'],
       ['--port <n>', 'the port   (default: 5173)'],
+      ['--https', 'serve in HTTPS and HTTP/2 with the certificate of fudic cert'],
     ],
-    examples: ['fudic dev', 'fudic dev --project admin', 'fudic dev --port 3000'],
+    examples: ['fudic dev', 'fudic dev --project admin', 'fudic dev --port 3000', 'fudic dev --https'],
   },
   preview: {
     usage: 'fudic preview',
     about: `The same as fudic dev, with each app's build: what you would deploy. Build first
-with pnpm build.`,
+with fudic build.`,
     args: [],
     options: [
       ['--project <name>', 'only that app'],
       ['--port <n>', 'the port   (default: 4173)'],
+      ['--https', 'serve in HTTPS and HTTP/2 with the certificate of fudic cert'],
     ],
-    examples: ['fudic preview', 'pnpm build && fudic preview', 'fudic preview --port 8080'],
+    examples: ['fudic preview', 'fudic build && fudic preview', 'fudic preview --port 8080', 'fudic preview --https'],
+  },
+  cert: {
+    usage: 'fudic cert',
+    about: `Makes the development certificate for localhost, once for every project, and says
+where it is and whether this system trusts it. fudic dev --https and fudic preview --https
+serve with it. It lives in ~/.fudic/https/ and is good for localhost alone.`,
+    args: [],
+    options: [
+      ['--trust', 'make this system and its browsers trust it (the system may ask you first)'],
+      ['--check', 'only say whether it exists, until when, and whether it is trusted; exit 1 if not'],
+      ['--clean', 'take it out of every trust store and delete it'],
+      ['--export <folder>', 'copy localhost.crt and localhost.key there, for another tool'],
+    ],
+    examples: ['fudic cert --trust', 'fudic cert --check', 'fudic cert --export ./certs'],
+  },
+  build: {
+    usage: 'fudic build',
+    about: `Builds the app you are in into its dist/, or every app of the workspace from its
+root, one after another. A library is built by the apps that use it. When the build
+fails, it says why and where, without the stack of Vite.`,
+    args: [],
+    options: [['--project <name>', 'only that app']],
+    examples: ['fudic build', 'fudic build --project admin'],
   },
   test: {
     usage: 'fudic test',
@@ -456,6 +538,28 @@ you are on as accepted/<name>/<date>.`,
     ],
     options: [DRY_RUN],
     examples: ['fudic accept src/components/acme-button "Client accepted it"', 'fudic accept src/routes/blog "Approved in the demo" --dry-run'],
+  },
+  guide: {
+    usage: 'fudic guide list | fudic guide eject [piece…] | fudic guide show',
+    about: `The style guide a project receives, file by file. list shows each piece of
+@fudic/guide, what it paints and where it comes from. eject copies pieces into the
+project's folder of pieces (src/guide/ unless its fudic.json names another), with the
+icons they name: each copy replaces the guide's file of the same name, in the page and
+in every component, and the rest keep coming from @fudic/guide. Without names, in a
+terminal, it lets you choose. In a workspace it extracts into the library that declares
+"guide": { "pieces" } (libs/brand), unless --project names another. show starts fudic dev
+and points at /_guide: the guide as the project's pages receive it, brand and extracted
+pieces included, with each colour's contrast. Only fudic dev serves that page.`,
+    args: [['[piece…]', 'the names fudic guide list shows: input, tokens, base, guide…']],
+    options: [
+      ['--all', 'every file of the guide'],
+      ['--project <name>', 'the project to list, extract into or show'],
+      ['--port <n>', 'show: the port to serve on (5173)'],
+      ['--json', 'list: the files as JSON'],
+      ['--force', 'eject: overwrite a piece already extracted'],
+      DRY_RUN,
+    ],
+    examples: ['fudic guide list', 'fudic guide eject input tokens', 'fudic guide eject', 'fudic guide eject --all --project web', 'fudic guide show'],
   },
   history: {
     usage: 'fudic history <piece>',

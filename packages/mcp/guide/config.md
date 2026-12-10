@@ -45,8 +45,9 @@ At the root of every app and library. Every key is optional; a key fudic does no
 
 ## sw.json
 
-At the root of an app: what its Service Worker caches. **No `sw.json`, no Service Worker**: delete it
-and the app is served without one. Its fields:
+At the root of an app: what its Service Worker caches. **No `sw.json`, no Service Worker**: an app
+has none until it asks for one, with `fudic new --sw` or later `fudic_generate { kind: "sw" }`
+(`fudic g sw`), which write `sw.json` and `sw.headers`; delete both and it is served without one. Its fields:
 
 - `shell`: the exact URLs precached on install, served by identity. `[]` is valid.
 - `resources`: classes of resources by name, each with:
@@ -97,17 +98,22 @@ X-Custom: anything
 - One header per line, `Name: value`, the name at column 0. Names are not case sensitive.
 - An indented line continues the header above, joined with `; ` in the CSP (a directive per line)
   and with `, ` in `Cache-Control`, `Permissions-Policy` and `Reporting-Endpoints`.
-- `{nonce}` is the nonce of each response, and only goes in `page.headers` as `'nonce-{nonce}'`.
+- `{nonce}` is the nonce of each response, and only goes in `page.headers` as `'nonce-{nonce}'`. A prerendered page gets the hashes of its scripts and styles there instead, so it is the same on every visit and the server answers `304`.
   Without it there is no nonce: the server does not make one and the HTML carries none.
 - `# fud-disable-next-line FUD1547: why` silences a warning on the next line, as in any file.
 
-`assets.headers` opens a block per path, its headers indented below:
+`assets.headers` opens a block per path, its headers indented below. Several paths one under the other share one block:
 
 ```text path=assets.headers
 /**
   Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Cross-Origin-Resource-Policy: same-origin
 
 /assets/**
+/_fudic/**
+/fudic-main-*.js
+/fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable
 
 /legacy.js
@@ -118,15 +124,24 @@ X-Custom: anything
 - **The most specific path wins, header by header**: a path without wildcards beats any pattern;
   between patterns, the one with more literal characters; on a tie, the first one.
 - An empty value sends nothing to the files of that block.
+- A path with nothing indented below it is `FUD1540`; a comma does not separate paths (`FUD1557`).
+- The template gives a year to everything the build names with a hash: `/assets/**`, the runtime
+  (`/_fudic/**`) and the scripts of each page (`/fudic-main-*.js`, `/fudic-boot-*.js`).
 
-The template of `page.headers` is the strict CSP Lighthouse asks for:
+The template of `page.headers` is the strict CSP Lighthouse asks for, and what HTTP Observatory scores highest:
 
 ```text path=page.headers
 Content-Security-Policy:
-  default-src 'self'
+  default-src 'none'
   script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
-  style-src 'self' 'unsafe-inline'
+  style-src 'self' 'nonce-{nonce}'
+  style-src-attr 'unsafe-inline'
   img-src 'self' data:
+  font-src 'self'
+  connect-src 'self'
+  manifest-src 'self'
+  worker-src 'self'
+  form-action 'self'
   object-src 'none'
   base-uri 'none'
   frame-ancestors 'none'
@@ -134,16 +149,24 @@ Content-Security-Policy:
   trusted-types fudic
 Referrer-Policy: strict-origin-when-cross-origin
 Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: credentialless
+Cross-Origin-Resource-Policy: same-origin
+X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 ```
 
 - To load images from another site, add it to `img-src`: `img-src 'self' data: https://cdn.example.com`.
+- Each kind of file the page loads has its own directive, and `default-src 'none'` blocks the rest: a font from another site goes in `font-src`, a `fetch` to another API in `connect-src`, a form that posts elsewhere in `form-action`.
+- A `<style>` only loads with the nonce, which fudic writes by itself; `style-src-attr 'unsafe-inline'` keeps `style="…"` attributes working.
+- `Cross-Origin-Embedder-Policy: credentialless` loads what comes from another origin without cookies. An `<iframe>` of another site (a video, a map) needs that site to send the header too: remove the line if the page embeds one.
+- `Cross-Origin-Resource-Policy: same-origin` (also in `assets.headers`) stops other sites from loading your files: `cross-origin` if they must.
 - A login in a popup needs `Cross-Origin-Opener-Policy: same-origin-allow-popups`.
 - Delete the HSTS line if a proxy already sends it, or a subdomain is served over HTTP.
-- Under `vite dev` the page goes without its CSP and without HSTS; `vite preview` sends them all.
+- Under `vite dev` the page goes without its CSP and without HSTS; `vite preview` sends them all, but HSTS only over HTTPS and never to the machine itself (`localhost`): the browser would keep it for every port and `fudic dev` over HTTP would stop opening.
 
 `sw.headers` holds the worker's own policy, `script-src 'self' 'unsafe-eval'`: without
-`'unsafe-eval'` the worker cannot link the route chunks and the app is served without it.
+`'unsafe-eval'` the worker cannot link the route chunks: it installs but paints no page, and every
+page goes to the server.
 
 fudic sends these itself, and writing them is `FUD1542`: `Content-Type`, `Content-Length`,
 `Transfer-Encoding`, `Location` and `Set-Cookie` in all three; `Link` in `page.headers`;
@@ -154,7 +177,7 @@ fudic sends these itself, and writing them is `FUD1542`: `Content-Type`, `Conten
 
 | Code | What to do |
 |---|---|
-| `FUD1540` | A line that is no header: write `Name: value`, indent a continuation, give `assets.headers` its path. |
+| `FUD1540` | A line that is no header: write `Name: value`, indent a continuation, give `assets.headers` its path, put headers under a path. |
 | `FUD1541` | A header written twice, or a name or value out of printable ASCII: keep one, rename it. |
 | `FUD1542` | fudic sends that header itself: remove the line. |
 | `FUD1543` | The header does not take that value: write one the message lists. In `page.headers` and `sw.headers`, remove a header instead of leaving it empty. |
@@ -171,6 +194,7 @@ fudic sends these itself, and writing them is `FUD1542`: `Content-Type`, `Conten
 | `FUD1554` | A headers file that applies to nothing: a library is not served, and `sw.headers` needs a `sw.json`. Delete it. |
 | `FUD1555` | Trusted Types will refuse a string handed to that sink: build the HTML with the DOM, or pass a `TrustedHTML`. |
 | `FUD1556` | The policy keeps a source fudic no longer needs: remove it. |
+| `FUD1557` | A path of `assets.headers` with a comma: write each path on its own line. |
 
 `FUD1545`, `FUD1548`, `FUD1551`–`FUD1553` and `FUD1556` need the output: the build says them, and
 the editor after a build. `fudic_check` says every other one.

@@ -72,12 +72,17 @@ export interface BenchPlan {
 
 export type ExecutedFixtures = Readonly<Record<string, Readonly<Record<string, unknown>>>>;
 
+/** A component fixture's services, executed: groups by name. */
+export type ExecutedServices = Readonly<Record<string, readonly unknown[]>>;
+
 export interface PlanInput {
   readonly target: BenchTarget;
   /** Ignored when `target.spec` is null: the component opens bare, on one card. */
   readonly spec: SpecFile;
   /** The executed fixture; empty without one. */
   readonly fixtures: ExecutedFixtures;
+  /** Its `export const services`, executed: the groups a criterion's `services` line names. */
+  readonly services?: ExecutedServices;
   /** The workbench folder, absolute: a `Signal` host page links its host from there. */
   readonly dir: string;
 }
@@ -115,7 +120,7 @@ export function planBench(input: PlanInput): BenchPlan {
   const { target } = input;
   const files = new Map(mountFiles(target));
   const diagnostics: FudDiagnostic[] = [];
-  const planner = new Planner(target, input.fixtures, input.dir, files, diagnostics);
+  const planner = new Planner(target, input.fixtures, input.services ?? {}, input.dir, files, diagnostics);
 
   const criteria: PlannedCriterion[] = [];
   if (target.spec === null) {
@@ -124,8 +129,8 @@ export function planBench(input: PlanInput): BenchPlan {
   } else {
     for (const criterion of input.spec.criteria) {
       if (criterion.slug === undefined) continue;
-      const { fixture, propsOffset, steps } = readCriterion(criterion);
-      const planned = planner.plan(criterion.slug.text, fixture, steps, criterion.keyword.start);
+      const { fixture, propsOffset, steps, lines } = readCriterion(criterion);
+      const planned = planner.plan(criterion.slug.text, fixture, steps, criterion.keyword.start, lines.services);
       criteria.push(propsOffset === undefined ? planned : { ...planned, propsOffset });
     }
   }
@@ -210,36 +215,43 @@ class Planner {
   constructor(
     private readonly target: BenchTarget,
     private readonly fixtures: ExecutedFixtures,
+    private readonly services: ExecutedServices,
     private readonly dir: string,
     private readonly files: Map<string, string>,
     private readonly diagnostics: FudDiagnostic[],
   ) {}
 
-  plan(id: string, fixture: string | null, steps: readonly PlannedStep[], offset: number): PlannedCriterion {
+  /** `services`: the group the criterion's `services` line names, provided by a host around the component. */
+  plan(id: string, fixture: string | null, steps: readonly PlannedStep[], offset: number, services?: string): PlannedCriterion {
     const spec = this.target.spec ?? this.target.component;
     const base = { id, route: `/${this.target.tag}/${id}`, mount: `body > ${this.target.tag}`, fixture, offset, spec, steps };
     const component = this.target.component;
-    if (fixture === null) {
+    const missing = (what: string): PlannedCriterion => {
+      const error = `the fixture has no ${what}`;
+      return { ...base, error, problem: FUD1207({ reason: error }) };
+    };
+    if (fixture === null && services === undefined) {
       this.page(id, bare(this.target));
       return base;
     }
+    if (services !== undefined && !Object.hasOwn(this.services, services)) return missing(`services "${services}"`);
 
-    const values = this.fixtures[fixture];
+    // Without `props`, a criterion with `services` mounts the component with none.
+    const values = fixture === null ? {} : this.fixtures[fixture];
     const file = this.target.fixture;
-    if (values === undefined || file === null) {
-      const error = `the fixture has no entry "${fixture}"`;
-      return { ...base, error, problem: FUD1207({ reason: error }) };
-    }
+    if (values === undefined || file === null) return missing(`entry "${fixture}"`);
     const specifier = file.replace(/\.ts$/u, '');
+    // A criterion without `props` forwards nothing, so its name is never read.
+    const name = fixture ?? '';
     const shape = caseShape(values);
     const { order, signals, content } = shape;
 
-    if (signals.length === 0) {
+    if (signals.length === 0 && services === undefined) {
       const code =
         order.length === 0
           ? ''
           : `@code {\n  import fixtures from "${specifier}";\n` +
-            `  const { ${order.join(', ')} } = ${fixtureOf(fixture)};\n}\n`;
+            `  const { ${order.join(', ')} } = ${fixtureOf(name)};\n}\n`;
       const attrs = propAttrs(order, (prop) => prop);
       this.page(id, { href: component, tag: this.target.tag, code, attrs, content });
       return base;
@@ -248,7 +260,7 @@ class Planner {
     const seeded = signalLiterals(shape);
     if ('failed' in seeded) {
       const prop = seeded.failed;
-      const problem = FUD0974({ file, fixture, prop });
+      const problem = FUD0974({ file, fixture: name, prop });
       this.diagnostics.push(problem);
       return { ...base, error: `the initial value of signal prop "${prop}" is not a JSON literal`, problem };
     }
@@ -261,11 +273,12 @@ class Planner {
         tag: hostTag,
         component,
         componentTag: this.target.tag,
-        fixture: { specifier, name: fixture },
+        fixture: { specifier, name },
         signals: seeded.literals,
         forwarded: order.filter((prop) => !signals.includes(prop)),
         order,
         content,
+        ...(services !== undefined ? { services: { group: services, count: this.services[services]!.length } } : {}),
       }),
     );
     this.page(id, { href: `${this.dir}/${hostFile}`, tag: hostTag, code: '', attrs: '', content: '' });

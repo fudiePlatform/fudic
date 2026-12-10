@@ -82,16 +82,20 @@ export {
 export {
   type AssetHeaders,
   type ManifestHeaders,
+  type PageHashes,
   type PlaceholderValues,
   PLACEHOLDERS,
   assetDecisionsFor,
   assetHeadersFor,
   fillPlaceholders,
   globMatches,
+  hashPolicy,
   orderAssetRules,
   pageHeadersFor,
+  staticPageHeadersFor,
   wantsNonce,
 } from './headers.js';
+export { type StaticPage, hashSource, staticPage } from './static-page.js';
 export {
   type FetchEvent,
   type LayoutResolver,

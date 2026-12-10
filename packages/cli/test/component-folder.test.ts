@@ -45,8 +45,8 @@ describe('fudic g component button --project ui (§6.5)', () => {
 Created <ui-button> in libs/ui/src/components/ui-button/
 
   ui-button.fud           the component
-  ui-button.test.ts       unit test               pnpm --filter ui test
-  ui-button.fudspec       acceptance criteria     pnpm --filter ui spec
+  ui-button.test.ts       unit test               fudic test --project ui
+  ui-button.fudspec       acceptance criteria     fudic spec --project ui
   ui-button.fixture.ts    the props the criteria mount it with
 
 Use it in an app
@@ -89,19 +89,23 @@ export default {
   base: {},
 } satisfies Fixtures<$Props>;
 `);
+    // Mounted with the props of the fixture's base case: a required prop is filled there once (CLI-49).
     expect(fs.at(`${FOLDER}/ui-button.test.ts`)).toBe(`import { expect, test } from 'vitest';
 import { mount } from '@fudic/testing';
+import cases from './ui-button.fixture';
 import * as UiButton from './ui-button.fud';
 
 test('renders', async () => {
-  const t = await mount(UiButton);
+  const t = await mount(UiButton, { props: cases.base });
   expect(t.host).toBeInTheDocument();
 });
 `);
   });
 
   it('builds each file from the tag', () => {
-    expect(componentTest('shop-big-card')).toContain("import * as ShopBigCard from './shop-big-card.fud';");
+    expect(componentTest('shop-big-card', true)).toContain("import * as ShopBigCard from './shop-big-card.fud';");
+    // Without its fixture (--skip-spec), with no props.
+    expect(componentTest('shop-big-card', false)).toContain('await mount(ShopBigCard);');
     expect(componentSpec('shop-big-card')).toContain('present shop-big-card');
     expect(componentFixture('shop-big-card')).toContain("from './shop-big-card.fud';");
   });
@@ -176,21 +180,23 @@ describe('what g component says, project by project', () => {
   it('in an app of the workspace: its commands, filtered, and no link to give', async () => {
     const fs = await shop();
     const { out } = await cli(fs, 'g', 'component', 'card', '--project', 'web', '--cwd', SHOP);
-    expect(out).toContain('  web-card.test.ts        unit test               pnpm --filter web test\n');
-    expect(out).toContain('  web-card.fudspec        acceptance criteria     pnpm --filter web spec\n');
+    expect(out).toContain('  web-card.test.ts        unit test               fudic test --project web\n');
+    expect(out).toContain('  web-card.fudspec        acceptance criteria     fudic spec --project web\n');
     expect(out).not.toContain('Use it in an app');
   });
 
-  it('in a standalone app: pnpm test and pnpm spec', async () => {
+  // CLI-4: the CLI's own commands. Its pnpm-workspace.yaml holds settings: the app is the root.
+  it('in a standalone app: fudic test and fudic spec, with no --project', async () => {
     const fs = new MemoryFs({}, ROOT);
     await cli(fs, 'new', 'solo', '--cwd', ROOT);
+    fs.write(`${ROOT}/solo/pnpm-workspace.yaml`, 'onlyBuiltDependencies:\n  - oxc-parser\n');
     const { out } = await cli(fs, 'g', 'component', 'card', '--cwd', `${ROOT}/solo`);
     expect(out).toBe(`
 Created <solo-card> in src/components/solo-card/
 
   solo-card.fud           the component
-  solo-card.test.ts       unit test               pnpm test
-  solo-card.fudspec       acceptance criteria     pnpm spec
+  solo-card.test.ts       unit test               fudic test
+  solo-card.fudspec       acceptance criteria     fudic spec
   solo-card.fixture.ts    the props the criteria mount it with
 `);
   });

@@ -1,0 +1,167 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>La CSP · Fudic</title>
+  <meta name="description" content="La Content Security Policy de Fudic: estricta, con un nonce nuevo en cada respuesta y strict-dynamic. Fudic pone el nonce en sus scripts, y el build y el editor dicen qué le falta a la política y qué le sobra.">
+  <link rel="canonical" href="https://fudic.dev/docs/security/csp">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="La CSP · Fudic">
+  <meta property="og:description" content="Una CSP estricta con nonce, que el editor comprueba contra lo que Fudic pone en la página.">
+  <meta property="og:url" content="https://fudic.dev/docs/security/csp">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("security-csp")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#what">Qué es una CSP</a></li>
+        <li><a href="#template">La de la plantilla</a></li>
+        <li><a href="#nonce">El nonce</a></li>
+        <li><a href="#hashes">Las páginas pintadas en el build</a></li>
+        <li><a href="#origin">Añadir un origen</a></li>
+        <li><a href="#checks">Lo que falta y lo que sobra</a></li>
+        <li><a href="#integrity">La integridad de los scripts</a></li>
+        <li><a href="#dev">En desarrollo</a></li>
+        <li><a href="#service-worker">El Service Worker</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>La CSP</h1>
+
+<p>La plantilla trae una CSP estricta: no se carga nada que la política no nombre, y solo se ejecutan los scripts y se aplican las etiquetas <code>&lt;style&gt;</code> que Fudic ha puesto. Una página que se pinta en cada petición los marca con un nonce nuevo en cada respuesta; una página pintada en el build, con su hash, y así sale igual en cada visita. Como el build sabe qué mete en la página, avisa de qué le falta a la política y de qué le sobra.</p>
+
+<h2 id="what">Qué es una CSP</h2>
+
+<p>La <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP" target="_blank" rel="noopener">Content Security Policy</a> es una cabecera estándar que dice al navegador de dónde puede cargar cada cosa: scripts, estilos, imágenes. Lo que no permite no se carga, aunque esté en el HTML. Si alguien consigue colar un script en tu página, la CSP es lo que impide que se ejecute.</p>
+
+<h2 id="template">La de la plantilla</h2>
+
+<ui-code>
+<pre><code>Content-Security-Policy:
+  default-src 'none'
+  script-src 'nonce-&#123;nonce&#125;' 'strict-dynamic' 'unsafe-inline' https:
+  style-src 'self' 'nonce-&#123;nonce&#125;'
+  style-src-attr 'unsafe-inline'
+  img-src 'self' data:
+  font-src 'self'
+  connect-src 'self'
+  manifest-src 'self'
+  worker-src 'self'
+  form-action 'self'
+  object-src 'none'
+  base-uri 'none'
+  frame-ancestors 'none'
+  require-trusted-types-for 'script'
+  trusted-types fudic</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>script-src</code></strong>: solo los scripts con el nonce y, por <code>'strict-dynamic'</code>, los que ellos carguen. <code>'unsafe-inline'</code> y <code>https:</code> solo cuentan en navegadores antiguos sin nonces: uno que entiende el nonce los ignora.</li>
+  <li><strong><code>default-src 'none'</code></strong>: lo que la política no nombra no se carga. Cada tipo de recurso que usa la página tiene su directiva.</li>
+  <li><strong><code>style-src</code></strong>: las hojas del propio origen y las etiquetas <code>&lt;style&gt;</code> con el nonce, que Fudic escribe en las de cada componente.</li>
+  <li><strong><code>style-src-attr</code></strong>: los atributos <code>style="…"</code>, que el nonce no puede cubrir y que los componentes pueden usar (<a href="/docs/styles#style-attribute">El CSS de un componente</a>). Es la única puerta en línea que queda abierta, y solo para ese atributo: una etiqueta <code>&lt;style&gt;</code> colada no se aplica.</li>
+  <li><strong><code>img-src</code>, <code>font-src</code>, <code>connect-src</code>, <code>manifest-src</code> y <code>worker-src</code></strong>: las imágenes, las fuentes, las peticiones con <code>fetch</code>, el manifiesto y el Service Worker solo pueden venir del propio origen. Las imágenes pueden venir también de <code>data:</code>.</li>
+  <li><strong><code>form-action 'self'</code></strong>: un formulario solo puede enviarse a tu propio origen.</li>
+  <li><strong><code>object-src</code>, <code>base-uri</code> y <code>frame-ancestors</code></strong> a <code>'none'</code>: sin plugins, sin un <code>&lt;base&gt;</code> que cambie a dónde apuntan los enlaces y sin que otra web meta la tuya en un marco.</li>
+  <li><strong><code>require-trusted-types-for</code> y <code>trusted-types</code></strong>: el HTML solo entra por una política con nombre (<a href="/docs/security/trusted-types">HTML seguro</a>).</li>
+</ul>
+
+<p>Es la política que pide Lighthouse en su auditoría de buenas prácticas, y la que más puntúa <a href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener">HTTP Observatory</a>: junto con el resto de la plantilla, una app de Fudic saca 150 (A+), con los 12 tests en verde. Lo que falta hasta el máximo lo cuenta <a href="/docs/security/headers#observatory">Las cabeceras</a>.</p>
+
+<h2 id="nonce">El nonce</h2>
+
+<p>Un <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce" target="_blank" rel="noopener">nonce</a> es un valor al azar que cambia en cada respuesta. En <code>page.headers</code> se escribe <code>'nonce-&#123;nonce&#125;'</code>, y Fudic lo rellena en la cabecera y en el atributo <code>nonce</code> de cada script y de cada <code>&lt;style&gt;</code> que pone: el runtime, el import map, el polyfill de estilos y los estilos de cada componente. Un script o un estilo colado no sabe el nonce, así que no se ejecuta.</p>
+
+<p>Las páginas que pinta el Service Worker también llevan un nonce nuevo cada vez.</p>
+
+<h2 id="hashes">Las páginas pintadas en el build</h2>
+
+<p>Una página pintada en el build no lleva nonce: con uno nuevo en cada visita, el navegador tendría que bajarla entera cada vez. En su lugar, el servidor quita el atributo <code>nonce</code> y rellena <code>'nonce-&#123;nonce&#125;'</code> con el hash de cada script y de cada <code>&lt;style&gt;</code> que Fudic puso en ella:</p>
+
+<ui-code>
+<pre><code>script-src 'sha256-40flGW7j…' 'sha256-yH4R/VVI…' 'strict-dynamic' 'unsafe-inline' https:
+style-src 'self' 'sha256-tZWcH755…' 'sha256-KwrUt70Y…'</code></pre>
+</ui-code>
+
+<p>El navegador calcula el hash de cada script antes de ejecutarlo y lo compara con la lista. Un script colado no tiene un hash de la lista, así que no se ejecuta, igual que sin el nonce. Como la página es la misma en cada visita, lleva un <code>ETag</code>, y a un navegador que ya la tiene el servidor le contesta <code>304 Not Modified</code>, sin volver a mandarla.</p>
+
+<p>El script del runtime no está en la página, se carga de un fichero. Con <code>'strict-dynamic'</code>, lo que ese fichero importa solo se ejecuta si el script que lo cargó tenía nonce o lo creó otro script de confianza. Por eso el servidor lo cambia por un script corto en la página, con su hash en la lista, que crea el del runtime con los mismos atributos, <code>integrity</code> incluido. No tienes que hacer nada: la política de la plantilla ya lo deja pasar.</p>
+
+<p>Dos casos se quedan con nonce, nuevo en cada visita y sin <code>304</code>: una página con un <code>&lt;script src&gt;</code> clásico (sin <code>type="module"</code>), y una política sin <code>'strict-dynamic'</code>.</p>
+
+<p>Un <code>&lt;script&gt;</code> que escribas en el <code>&lt;head&gt;</code> de una página o de un layout recibe el nonce igual, venga de donde venga (en una página pintada en el build, el cargador, como el del runtime):</p>
+
+<ui-code>
+<pre><code>&lt;head&gt;
+  &lt;title&gt;Support&lt;/title&gt;
+  &lt;script type="module" src="https://widgets.example.com/chat.js"&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+</ui-code>
+
+<p>No hace falta tocar <code>script-src</code>: con <code>'strict-dynamic'</code>, lo que cuenta es el nonce y no el host. Lo que ese script pida después con <code>fetch</code> sí depende de <code>connect-src</code>, que en la plantilla solo deja el propio origen: si el script llama a su propio servidor, añade el host de ese servidor.</p>
+
+<h2 id="origin">Añadir un origen</h2>
+
+<p>Para permitir un origen de fuera, añade su host al final de la directiva que le toca. Para las imágenes de un CDN:</p>
+
+<ui-code>
+<pre><code>  img-src 'self' data: https://images.example.com</code></pre>
+</ui-code>
+
+<p>Con <code>default-src 'none'</code>, lo que no tiene directiva no se carga. Una fuente de un CDN va en <code>font-src</code>, un vídeo en <code>media-src</code>, un <code>&lt;iframe&gt;</code> en <code>frame-src</code> y un formulario que envía a otro sitio en <code>form-action</code>. El navegador lo dice en la consola, con la directiva que lo bloqueó.</p>
+
+<h2 id="checks">Lo que falta y lo que sobra</h2>
+
+<p>Cada pieza de Fudic declara qué pone en la página: un script, un estilo en línea, la política de Trusted Types. El build junta lo que de verdad se ha puesto, lee la política como la lee el navegador y avisa de tres cosas, que el editor también enseña:</p>
+
+<ul>
+  <li><strong>Lo que la política bloquea</strong> y Fudic necesita: si quitas <code>'nonce-&#123;nonce&#125;'</code> de <code>script-src</code>, es un error que nombra lo que dejaría de cargar, como el runtime. La bombilla del editor lo vuelve a poner.</li>
+  <li><strong>Lo que la debilita</strong>: <code>'unsafe-eval'</code>, un host en <code>script-src</code> sin <code>'strict-dynamic'</code>, <code>'unsafe-inline'</code> sin nonce, o que falte <code>object-src</code>, <code>base-uri</code> o <code>frame-ancestors</code>.</li>
+  <li><strong>Lo que ya nada necesita</strong>: si la página no pinta HTML ni carga scripts de módulo (ni el runtime, ni el registro del Service Worker, ni un <code>&lt;script type="module" src&gt;</code> tuyo), <code>trusted-types fudic</code> sobra. La bombilla lo quita.</li>
+</ul>
+
+<p>El navegador ignora lo que la propia política deja sin efecto, y el editor también lo ignora: <code>'unsafe-inline'</code> junto a un nonce no da aviso.</p>
+
+<h2 id="integrity">La integridad de los scripts</h2>
+
+<p>El build escribe en el script de cada página el atributo <code>integrity</code>, con el hash del fichero tal como quedó en el disco. El navegador lo comprueba antes de ejecutarlo: si alguien cambia el fichero en el servidor o por el camino, no se ejecuta. Es <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity" target="_blank" rel="noopener">Subresource Integrity</a>, y Fudic lo pone sin que lo pidas.</p>
+
+<p>Un hosting que reescriba los ficheros JavaScript al servirlos, por ejemplo minificándolos otra vez, cambia el hash y la página deja de hidratarse. Desactiva esa opción en el hosting: el build ya los deja minificados.</p>
+
+<h2 id="dev">En desarrollo</h2>
+
+<p><code>fudic dev</code> no manda la CSP de las páginas: el cliente de Vite que recarga la página no lleva nonce. La política se prueba con la preview del build, que la manda igual que en producción.</p>
+
+<h2 id="service-worker">El Service Worker</h2>
+
+<p>Un Service Worker no hereda la política de la página: tiene la suya en <code>sw.headers</code>, con el <code>'unsafe-eval'</code> que necesita para cargar el código de cada ruta (<a href="/docs/service-worker/headers">Las cabeceras del Service Worker</a>). Ese permiso vale solo dentro del Service Worker, y en <code>page.headers</code> es un aviso.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><strong>Un nonce escrito a mano</strong>, como <code>'nonce-abc123'</code>, es un error, <a href="/docs/reference/diagnostics/FUD1546"><code>FUD1546</code></a>: un nonce que no cambia no protege nada. También lo es <code>&#123;nonce&#125;</code> fuera de la CSP de <code>page.headers</code>.</li>
+  <li><strong>Los códigos</strong> de los tres casos de arriba son <a href="/docs/reference/diagnostics/FUD1545"><code>FUD1545</code></a> (bloquea), <a href="/docs/reference/diagnostics/FUD1547"><code>FUD1547</code></a> (debilita) y <a href="/docs/reference/diagnostics/FUD1556"><code>FUD1556</code></a> (sobra). Una directiva que no existe es <a href="/docs/reference/diagnostics/FUD1544"><code>FUD1544</code></a>: el navegador la ignora.</li>
+  <li><strong>Un <code>&lt;script type="application/ld+json"&gt;</code></strong> no lleva nonce: el navegador no lo ejecuta, y la política no lo mira.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP" target="_blank" rel="noopener">Content Security Policy</a>: la guía, con la CSP estricta basada en nonces.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy" target="_blank" rel="noopener"><code>Content-Security-Policy</code></a>: todas las directivas.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src" target="_blank" rel="noopener"><code>script-src</code></a>: el nonce y <code>'strict-dynamic'</code>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce" target="_blank" rel="noopener"><code>nonce</code></a>: el atributo que lleva cada script.</li>
+</ul>
+
+@render pager(prev: "/docs/security/headers", prevTitle: "Las cabeceras", next: "/docs/security/trusted-types", nextTitle: "HTML seguro")

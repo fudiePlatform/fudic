@@ -1,0 +1,73 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Early hints · Fudic</title>
+  <meta name="description" content="Early hints en Fudic: mientras load trabaja, el servidor envía un 103 con el CSS y los módulos que la página va a necesitar, calculados en el build.">
+  <link rel="canonical" href="https://fudic.dev/docs/routing/early-hints">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Early hints · Fudic">
+  <meta property="og:description" content="El 103 con lo que la página va a necesitar, mientras load trabaja.">
+  <meta property="og:url" content="https://fudic.dev/docs/routing/early-hints">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("routing-early-hints")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#hints">Las pistas de cada página</a></li>
+        <li><a href="#when">Cuándo se envía</a></li>
+        <li><a href="#off">Apagarlo</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Early hints</h1>
+
+<p>Mientras el servidor prepara una página, el navegador espera: no sabe qué CSS ni qué JavaScript necesitará hasta que llega el HTML. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/103" target="_blank" rel="noopener"><code>103 Early Hints</code></a> es una respuesta estándar que el servidor envía antes de la de verdad, con lo que conviene ir descargando.</p>
+
+<p>Se nota en una página <code>ssr</code> cuyo <code>load</code> tarda: cuando llega el HTML, su CSS y sus módulos ya están en el navegador.</p>
+
+<h2 id="hints">Las pistas de cada página</h2>
+
+<p>Fudic sabe en el build qué necesita cada página: sus hojas de estilo, ya podadas, y los módulos de JavaScript con los que arranca. Las guarda como una cabecera <code>Link</code>:</p>
+
+<ui-code>
+<pre><code>Link: &lt;/assets/tokens-BqSaBSRF.css&gt;; rel=preload; as=style,
+      &lt;/fudic-boot-b0dcce6d.js&gt;; rel=modulepreload</code></pre>
+</ui-code>
+
+<p>Como se calculan en el build, el servidor no tiene que pintar la página para saberlas.</p>
+
+<h2 id="when">Cuándo se envía</h2>
+
+<ul>
+  <li>La cabecera <code>Link</code>, siempre, en la respuesta de cada página.</li>
+  <li>El <code>103</code>, en una navegación por HTTP/2 o superior. Un navegador que no lo entiende lo ignora.</li>
+  <li id="error">La <a href="/docs/routing/error-page">página de error</a> tiene sus propias pistas: un <code>404</code> también llega con su CSS precargado.</li>
+</ul>
+
+<p>Solo las páginas llevan pistas, no las funciones de servidor ni los ficheros estáticos. El <code>103</code> lleva también la política de seguridad de la página.</p>
+
+<p id="see">Para verlo, sirve la app por HTTP/2 con <a href="/docs/cli/preview#https"><code>fudic preview --https</code></a> y mira la pestaña Network de las herramientas del navegador: el CSS y el JavaScript salen con iniciador <code>early-hints</code>.</p>
+
+<h2 id="off">Apagarlo</h2>
+
+<p>Las early hints están activadas por defecto, porque no cuestan nada a la página. Se apagan en <code>fudic.json</code> con <code>"earlyHints": false</code>.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/103" target="_blank" rel="noopener"><code>103 Early Hints</code></a> y la cabecera <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Link" target="_blank" rel="noopener"><code>Link</code></a>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload" target="_blank" rel="noopener"><code>rel=preload</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/modulepreload" target="_blank" rel="noopener"><code>rel=modulepreload</code></a>: lo que pide cada pista.</li>
+</ul>
+
+@render pager(prev: "/docs/routing/error-page", prevTitle: "La página de error", next: "/docs/forms", nextTitle: "El formulario")

@@ -1,0 +1,134 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>El CSS de un componente · Fudic</title>
+  <meta name="description" content="El CSS de un componente de Fudic es CSS estándar: el shadow DOM lo aísla, unas pocas cosas cruzan la frontera y cada hoja viaja una sola vez por página.">
+  <link rel="canonical" href="https://fudic.dev/docs/styles">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="El CSS de un componente · Fudic">
+  <meta property="og:description" content="CSS estándar, aislado por el shadow DOM, y una sola copia por página.">
+  <meta property="og:url" content="https://fudic.dev/docs/styles">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("styles")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#style">El &lt;style&gt; del componente</a></li>
+        <li><a href="#boundary">Lo que cruza la frontera</a></li>
+        <li><a href="#one-copy">Una copia por página</a></li>
+        <li><a href="#plain-css">El &lt;style&gt; no cambia</a></li>
+        <li><a href="#style-attribute">El atributo style</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>El CSS de un componente</h1>
+
+<p>En Fudic, los estilos son CSS estándar. Fudic no añade sintaxis, ni clases con hash, ni convenciones de nombres. Solo hay una pieza que el estándar aún no tiene, y se explica en <a href="#one-copy">Una copia por página</a>.</p>
+
+<h2 id="style">El <code>&lt;style&gt;</code> del componente</h2>
+
+<p>Un componente lleva su CSS en un <code>&lt;style&gt;</code>, dentro del <code>&lt;head&gt;</code> de su <code>.fud</code>:</p>
+
+<ui-code>
+<pre><code>&lt;head&gt;
+  &lt;style&gt;
+    :host { display: block; }
+    .title { font-weight: 600; }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;myapp-card&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;p class="title"&gt;&lt;slot name="title"&gt;&lt;/slot&gt;&lt;/p&gt;
+    &lt;slot&gt;&lt;/slot&gt;
+  &lt;/template&gt;
+&lt;/myapp-card&gt;</code></pre>
+</ui-code>
+
+<p>Ese <code>.title</code> solo afecta al componente, y ningún <code>.title</code> de la página le afecta a él. Lo consigue el <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM" target="_blank" rel="noopener">shadow DOM</a>: el <code>&lt;template shadowrootmode&gt;</code> crea un shadow root. El CSS de dentro no sale de él, y el de fuera no entra.</p>
+
+<h2 id="boundary">Lo que cruza la frontera</h2>
+
+<p>El aislamiento tiene cinco excepciones, todas del estándar:</p>
+
+<ul>
+  <li><strong>La herencia.</strong> <code>color</code>, <code>font-family</code> y las demás propiedades que se heredan pasan de la página al componente.</li>
+  <li><strong>Las <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" target="_blank" rel="noopener">custom properties</a></strong> (<code>--name</code>) también se heredan. Son la forma de pasar colores y espacios a un componente.</li>
+  <li><strong><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:host" target="_blank" rel="noopener"><code>:host</code></a></strong> es, desde dentro, el propio tag del componente.</li>
+  <li><strong><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::slotted" target="_blank" rel="noopener"><code>::slotted()</code></a></strong> estiliza, desde dentro, lo que la página pone en un <code>&lt;slot&gt;</code>.</li>
+  <li><strong><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::part" target="_blank" rel="noopener"><code>::part()</code></a></strong> estiliza, desde fuera, los elementos que el componente marca con <code>part</code>.</li>
+</ul>
+
+<p>Este ejemplo usa dos de ellas. El componente marca su barra con <code>part="bar"</code> y lee su ancho de <code>--progress</code>. La página le da forma con <code>::part()</code> y valor con <code>--progress</code>:</p>
+
+<ui-code>
+<pre><code>&lt;head&gt;
+  &lt;style&gt;
+    myapp-progress::part(bar) { block-size: 4px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;myapp-progress style="--progress: 40%"&gt;&lt;/myapp-progress&gt;</code></pre>
+</ui-code>
+
+<h2 id="one-copy">Una copia por página</h2>
+
+<p>Si cada instancia llevara su CSS, cien tarjetas serían cien copias del mismo <code>&lt;style&gt;</code>. Fudic lo escribe una vez en el <code>&lt;head&gt;</code>, con un nombre, y cada instancia lo adopta por ese nombre:</p>
+
+<ui-code>
+<pre><code>&lt;head&gt;
+  &lt;style type="module" specifier="myapp-card"&gt;…&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;myapp-card&gt;
+  &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="myapp-card"&gt;…&lt;/template&gt;
+&lt;/myapp-card&gt;
+&lt;myapp-card&gt;
+  &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="myapp-card"&gt;…&lt;/template&gt;
+&lt;/myapp-card&gt;</code></pre>
+</ui-code>
+
+<p>El navegador parsea la hoja una vez y todas las instancias la comparten. El componente llega del servidor ya con su estilo, sin esperar a ninguna petición.</p>
+
+<p>Esta es la pieza que el estándar aún no tiene, y Fudic la cubre con un polyfill: un script pequeño en el <code>&lt;head&gt;</code>.</p>
+
+<ui-note>
+  <p>El polyfill sigue la primera propuesta para compartir hojas sin JavaScript. Parte de los <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with#css_modules_type_css" target="_blank" rel="noopener">módulos CSS</a>, estándar desde 2021 (<a href="https://github.com/whatwg/html/pull/4898" target="_blank" rel="noopener">whatwg/html#4898</a>). En 2024, Microsoft propuso <a href="https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/835b07e7b2dfb785b8be7389ff3768bdebd8bec8/ShadowDOM/explainer.md" target="_blank" rel="noopener">declarar el módulo en la página</a> con <code>specifier</code> y adoptarlo con <code>shadowrootadoptedstylesheets</code>. Llevó la propuesta al WHATWG (<a href="https://github.com/whatwg/html/issues/10673" target="_blank" rel="noopener">whatwg/html#10673</a>). Cuando el estándar quede definido, Fudic seguirá su forma, y cuando los navegadores lo traigan, quitará el polyfill.</p>
+</ui-note>
+
+<p>Si prefieres no usar el polyfill, <code>css: "link"</code> en <code>fudic.json</code> entrega cada hoja como un fichero, con un <code>&lt;link rel="stylesheet"&gt;</code> estándar (<a href="/docs/styles/delivery#inline-or-link">Cómo llega el CSS</a>).</p>
+
+<h2 id="plain-css">El <code>&lt;style&gt;</code> no cambia</h2>
+
+<p>En el markup, la <code>@@</code> abre una expresión. En el <code>&lt;style&gt;</code>, no: allí solo puede empezar una at-rule de CSS, como <code>@@media</code>. Escribir una expresión es un error (<a href="/docs/reference/diagnostics/FUD0132"><code>FUD0132</code></a>).</p>
+
+<p>Lo que cambia con el estado va en el markup: <code>class:</code> elige entre reglas que el <code>&lt;style&gt;</code> ya tiene (<a href="/docs/template-syntax/attributes-and-properties">Atributos y propiedades</a>). Como el CSS no cambia, Fudic sabe al compilar qué reglas usa cada página y envía solo esas (<a href="/docs/styles/delivery#pruning">Solo el CSS que se usa</a>).</p>
+
+<h2 id="style-attribute">El atributo <code>style</code></h2>
+
+<p>El atributo <code>style</code> estándar funciona donde quieras y llega al navegador tal cual. Su mejor uso es dar un valor a una custom property en una instancia, como <code>--progress</code> en el ejemplo de arriba.</p>
+
+<p>Ten en cuenta la <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP" target="_blank" rel="noopener">Content Security Policy</a>: el <code>page.headers</code> que crea <code>fudic new</code> permite los estilos en línea. Si quitas <code>'unsafe-inline'</code> de <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/style-src-attr" target="_blank" rel="noopener"><code>style-src-attr</code></a>, el navegador ignora todo <code>style="…"</code>.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM" target="_blank" rel="noopener">Usar shadow DOM</a>: el aislamiento.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" target="_blank" rel="noopener">Custom properties</a>: los valores que cruzan el shadow root.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/exportparts" target="_blank" rel="noopener"><code>exportparts</code></a>: las piezas de un componente dentro de otro.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/adoptedStyleSheets" target="_blank" rel="noopener"><code>ShadowRoot.adoptedStyleSheets</code></a>: una hoja para muchos shadow roots.</li>
+</ul>
+
+@render pager(prev: "/docs/reactivity/hydration", prevTitle: "Hidratación", next: "/docs/styles/shared", nextTitle: "Hojas compartidas")

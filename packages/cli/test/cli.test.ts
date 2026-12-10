@@ -94,6 +94,15 @@ describe('run()', () => {
     expect(fs.at('src/components/app-card.fud')).not.toContain('app-icon');
   });
 
+  it('--force --dry-run over files that would stay the same lists no change (CLI-17)', async () => {
+    const fs = projectFs({ 'src/layouts/_layout.fud': LAYOUT }, CWD);
+    expect(await run(['g', 'page', 'about', '--cwd', CWD], deps(fs))).toBe(0);
+    const d = deps(fs);
+    expect(await run(['g', 'page', 'about', '--cwd', CWD, '--force', '--dry-run'], d)).toBe(0);
+    expect(d.capture.stdout()).not.toContain('modify');
+    expect(d.capture.stdout()).not.toContain('@@');
+  });
+
   it('--json puts JSON and only JSON on stdout (§6.12)', async () => {
     const fs = projectFs({}, CWD);
     const d = deps(fs);
@@ -166,10 +175,36 @@ describe('parseArgs', () => {
   });
 
   it('maps the --no-* flags onto their positive options', () => {
-    const parsed = parseArgs(['new', 'demo', '--no-install', '--no-git', '--no-sw', '--pm', 'npm']);
+    const parsed = parseArgs(['new', 'demo', '--no-install', '--no-git', '--pm', 'npm']);
     expect(parsed.kind).toBe('new');
     if (parsed.kind !== 'new') return;
     expect(parsed.opts).toMatchObject({ install: false, git: false, sw: false, pm: 'npm' });
+  });
+
+  // CLI-38: no Service Worker unless asked for; --no-sw is gone.
+  it('asks for the Service Worker with --sw, and refuses --no-sw', () => {
+    const sw = parseArgs(['new', 'demo', '--sw']);
+    expect(sw.kind === 'new' && sw.opts.sw).toBe(true);
+    expect(parseArgs(['new', 'demo', '--no-sw']).kind).toBe('error');
+    expect(parseArgs(['new', 'shop', '--workspace', '--app', 'web', '--sw'])).toMatchObject({ kind: 'workspace', opts: { sw: true } });
+    expect(parseArgs(['new', 'shop', '--workspace', '--sw']).kind).toBe('error');
+  });
+
+  it('g sw takes --project and no name', () => {
+    expect(parseArgs(['g', 'sw', '--project', 'admin'])).toMatchObject({ kind: 'sw', opts: { project: 'admin' } });
+    expect(parseArgs(['g', 'sw', 'foo']).kind).toBe('error');
+    expect(parseArgs(['g', 'sw', '--layout', 'x']).kind).toBe('error');
+  });
+
+  // CLI-33: --bare is about the welcome page, which only the first app has.
+  it('takes --bare for an app, and for a workspace only with its first app', () => {
+    const bare = parseArgs(['new', 'demo', '--bare']);
+    const welcome = parseArgs(['new', 'demo']);
+    expect(bare.kind === 'new' && bare.opts.bare).toBe(true);
+    expect(welcome.kind === 'new' && 'bare' in welcome.opts).toBe(false);
+    const withApp = parseArgs(['new', 'shop', '--workspace', '--app', 'web', '--bare']);
+    expect(withApp.kind === 'workspace' && withApp.opts.bare).toBe(true);
+    expect(parseArgs(['new', 'shop', '--workspace', '--bare']).kind).toBe('error');
   });
 
   it('--layout is distinguishable from "not given"', () => {

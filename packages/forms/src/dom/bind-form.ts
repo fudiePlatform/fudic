@@ -62,6 +62,15 @@ interface SendOptions {
   readonly signal: AbortSignal;
 }
 
+/**
+ * The send of `form:=`: a server function of `@fudic/http`. `unhandled` is where an error goes
+ * that no `fudic:error` handler took — the error page.
+ */
+interface Send {
+  (form: AnyForm, options: SendOptions): Promise<unknown>;
+  readonly unhandled?: (error: unknown) => unknown;
+}
+
 /** A cancelled call is not a failure: nobody hears about it, as with `error-pages`. */
 const isAbort = (e: unknown): boolean => e instanceof DOMException && e.name === 'AbortError';
 
@@ -107,7 +116,7 @@ export function bindForm(
   form: AnyForm,
   summary: HTMLElement | null,
   links: Readonly<Record<string, string>> | null = null,
-  send?: (form: AnyForm, options: SendOptions) => Promise<unknown>,
+  send?: Send,
   fields: Readonly<Record<string, string>> | null = null,
 ): Cleanup {
   if (fields !== null) internalsOf(form as unknown as AnyNode).linkFields?.(fields);
@@ -175,7 +184,9 @@ export function bindForm(
             return;
           }
           if (isAbort(error)) return;
-          el.dispatchEvent(new CustomEvent('fudic:error', { detail: asError(error), bubbles: true, composed: true }));
+          // A handler takes it by cancelling it, as `@fudic:error` does: nobody did, the error page.
+          const event = new CustomEvent('fudic:error', { detail: asError(error), bubbles: true, composed: true, cancelable: true });
+          if (el.dispatchEvent(event)) void send!.unhandled?.(error);
         },
       );
     }),

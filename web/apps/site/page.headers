@@ -1,0 +1,27 @@
+# The headers of every page: what the server sends.
+# The 103 Early Hints carry only the Content-Security-Policy and the Referrer-Policy.
+# {nonce}: fudic proves its own scripts and styles with it. A page painted per request gets a new
+# nonce on each response; a prerendered page, their hashes, so it is the same on every visit (a 304).
+
+Content-Security-Policy:
+  default-src 'none'
+  script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
+  style-src 'self' 'nonce-{nonce}'
+  style-src-attr 'unsafe-inline'
+  img-src 'self' data:
+  font-src 'self'
+  connect-src 'self'
+  manifest-src 'self'
+  worker-src 'self'
+  form-action 'self'
+  object-src 'none'
+  base-uri 'none'
+  frame-ancestors 'none'
+  require-trusted-types-for 'script'
+  trusted-types fudic
+Referrer-Policy: strict-origin-when-cross-origin
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: credentialless
+Cross-Origin-Resource-Policy: same-origin
+X-Content-Type-Options: nosniff
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload

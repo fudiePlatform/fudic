@@ -157,15 +157,24 @@ describe('Store.get', () => {
 
   it('network-only never reads the cache; network-first falls back to it', async () => {
     let fail = false;
+    let body = 'kept';
     const { store, calls } = makeStore(() => {
       if (fail) throw new Error('offline');
-      return new Response('live');
+      return new Response(body);
     });
     const request = new Request('https://app.test/api');
+    expect(await (await store.get(request, 'network-first', null)).text()).toBe('kept');
+    body = 'live';
     expect(await (await store.get(request, 'network-only', null)).text()).toBe('live');
     fail = true;
-    expect(await (await store.get(request, 'network-first', null)).text()).toBe('live');
-    expect(calls).toHaveLength(2); // network-only, then the failed network-first
+    expect(await (await store.get(request, 'network-first', null)).text()).toBe('kept');
+    expect(calls).toHaveLength(3);
+  });
+
+  it('network-only writes nothing: the copy would never be read (finding 18)', async () => {
+    const { store } = makeStore(() => new Response('live'));
+    await store.get(new Request('https://app.test/api'), 'network-only', null);
+    expect(await store.keys()).toEqual([]);
   });
 
   it('cache-first serves an expired copy rather than nothing when the network fails', async () => {
@@ -349,7 +358,7 @@ describe('Store — defaults and edges', () => {
       .mockResolvedValue(new Response('from the platform'));
     try {
       const store = createStore({ cache });
-      const response = await store.get('https://app.test/platform', 'network-only', null);
+      const response = await store.get('https://app.test/platform', 'network-first', null);
       expect(await response.text()).toBe('from the platform');
       expect(fetchSpy).toHaveBeenCalledTimes(1);
       // The default clock stamped it with something recent, not with 0.

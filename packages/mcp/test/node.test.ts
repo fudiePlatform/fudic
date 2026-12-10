@@ -71,6 +71,7 @@ describe('nodeDeps', () => {
     const err = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
     const deps = nodeDeps();
     expect(deps.cwd).toBe(process.cwd());
+    expect(deps.env).toBe(process.env);
     deps.out('to stdout');
     deps.err('to stderr');
     expect(out).toHaveBeenCalledWith('to stdout');

@@ -49,14 +49,17 @@ const json = (fs: MemoryFs, path: string): Record<string, unknown> => JSON.parse
 const deps = (fs: MemoryFs, path: string): Record<string, string> => (json(fs, path)['dependencies'] ?? {}) as Record<string, string>;
 
 describe('fudic add <module> (§6.10)', () => {
-  it('fudic add forms --project admin — exactly, the dependency and the install', async () => {
+  it('fudic add forms --project admin — exactly, the dependency, @fudic/http with it, and the install', async () => {
     const fs = await shop();
     const { out, commands } = await ok(fs, 'add', 'forms', '--project', 'admin', '--cwd', SHOP);
     expect(out).toBe(`
 Added @fudic/forms 0.0.1 to admin
+Added @fudic/http 0.0.1 to admin
   Installed dependencies (pnpm)
 `);
     expect(deps(fs, 'shop/apps/admin/package.json')['@fudic/forms']).toBe(FUDIC_VERSION);
+    // What fudic generates of a form imports @fudic/http/contract (CLI-26).
+    expect(deps(fs, 'shop/apps/admin/package.json')['@fudic/http']).toBe(FUDIC_VERSION);
     expect(commands).toEqual(['pnpm install @ /w/shop']);
   });
 
@@ -111,18 +114,70 @@ chain
 
   it('add i18n --locales writes the app\'s languages to fudic.json; again, only updates them', async () => {
     const fs = await shop();
+    // A test of a page already in a locale, and one whose URL is no literal: neither is touched.
+    const other = "import { visit } from '@fudic/testing';\nawait visit('/es/about?tab=1');\nawait visit(`/${'x'}`);\n";
+    fs.write(`${SHOP}/apps/web/src/routes/other.test.ts`, other);
     const first = await ok(fs, 'add', 'i18n', '--locales', 'es,en', '--project', 'web', '--cwd', SHOP);
     expect(first.out).toBe(`
 Added @fudic/i18n 0.0.1 to web
   Installed dependencies (pnpm)
   locales es, en in fudic.json: fudic translate writes their catalogs
+  site https://example.com in fudic.json: change it to your domain before you deploy
+  src/layouts/_layout.fud: no lang on <html>, fudic writes the locale of each page
+  src/routes/index.test.ts: its visits go to /es/, the first locale
 `);
-    expect(json(fs, 'shop/apps/web/fudic.json')).toEqual({ id: 'web', kind: 'app', prefix: 'web', server: 'src/server', browser: 'src/browser', baseline: 'widely', locales: ['es', 'en'] });
+    // From one language to two, the page the test visits gained its prefix (finding 88).
+    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("visit('/es/')");
+    // And its name says the URL it visits (CLI-48).
+    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("test('answers /es/'");
+    expect(fs.at('shop/apps/web/src/routes/other.test.ts')).toBe(other);
+    expect(json(fs, 'shop/apps/web/fudic.json')).toEqual({ id: 'web', kind: 'app', prefix: 'web', server: 'src/server', browser: 'src/browser', baseline: 'widely', locales: ['es', 'en'], site: 'https://example.com' });
+    // The page's locale is the `lang` of its <html>: the layout no longer says "en" (CLI-29).
+    expect(fs.at('shop/apps/web/src/layouts/_layout.fud')).toContain('<html>\n');
+    // On one line, as fudic new writes a list (CLI-30).
+    expect(fs.at('shop/apps/web/fudic.json')).toContain('"locales": ["es", "en"],');
 
     const second = await ok(fs, 'add', 'i18n', '--locales', 'fr', '--project', 'web', '--cwd', SHOP);
     expect(second.out).toBe('\nUpdated web\n  locales fr in fudic.json: fudic translate writes their catalogs\n');
     expect(second.commands).toEqual([]);
     expect(json(fs, 'shop/apps/web/fudic.json')['locales']).toEqual(['fr']);
+  });
+
+  it('add i18n keeps a site it has, takes --site, and leaves on one line what was on one line (CLI-30)', async () => {
+    const fs = await shop();
+    const config = `${SHOP}/apps/web/fudic.json`;
+    fs.write(config, '{\n  "id": "web",\n  "kind": "app",\n  "globalStyles": { "base": "src/base.css" },\n  "site": "https://shop.test"\n}\n');
+    const kept = await ok(fs, 'add', 'i18n', '--locales', 'es,en', '--project', 'web', '--cwd', SHOP);
+    expect(kept.out).not.toContain('site ');
+    expect(fs.at('shop/apps/web/fudic.json')).toBe('{\n  "id": "web",\n  "kind": "app",\n  "globalStyles": { "base": "src/base.css" },\n  "site": "https://shop.test",\n  "locales": ["es", "en"]\n}\n');
+
+    // The layout has no lang any more: a second time leaves it alone.
+    expect(kept.out).toContain('src/layouts/_layout.fud: no lang');
+    fs.write(config, '{\n  "id": "web",\n  "kind": "app",\n  "styles": {}\n}\n');
+    const given = await ok(fs, 'add', 'i18n', '--locales', 'es', '--site', 'https://tienda.test', '--project', 'web', '--cwd', SHOP);
+    expect(given.out).toContain('  site https://tienda.test in fudic.json\n');
+    expect(given.out).not.toContain('_layout.fud');
+    expect(fs.at('shop/apps/web/fudic.json')).toBe('{\n  "id": "web",\n  "kind": "app",\n  "styles": {},\n  "locales": ["es"],\n  "site": "https://tienda.test"\n}\n');
+    expect(parseArgs(['add', 'forms', '--site', 'https://x.test'])).toMatchObject({ kind: 'error' });
+  });
+
+  it('a module of fudic takes the version the project gives fudic, in order by name (CLI-19)', async () => {
+    const fs = await shop();
+    const manifest = `${SHOP}/apps/web/package.json`;
+    fs.write(manifest, '{\n  "name": "web",\n  "dependencies": {\n    "@fudic/core": "workspace:*",\n    "@fudic/ssr": "workspace:*",\n    "zod": "1.0.0"\n  }\n}\n');
+    await ok(fs, 'add', 'http', '--project', 'web', '--cwd', SHOP);
+    expect(fs.at('shop/apps/web/package.json')).toBe('{\n  "name": "web",\n  "dependencies": {\n    "@fudic/core": "workspace:*",\n    "@fudic/http": "workspace:*",\n    "@fudic/ssr": "workspace:*",\n    "zod": "1.0.0"\n  }\n}\n');
+    // After the last one, and in a block that has none yet.
+    fs.write(manifest, '{\n  "name": "web",\n  "dependencies": {\n    "@fudic/core": "0.0.1"\n  }\n}\n');
+    await ok(fs, 'add', 'i18n', '--project', 'web', '--cwd', SHOP);
+    expect(fs.at('shop/apps/web/package.json')).toContain('"@fudic/core": "0.0.1",\n    "@fudic/i18n": "0.0.1"\n  }');
+    fs.write(manifest, '{\n  "name": "web",\n  "dependencies": {}\n}\n');
+    await ok(fs, 'add', 'di', '--project', 'web', '--cwd', SHOP);
+    expect(fs.at('shop/apps/web/package.json')).toContain(`"dependencies": {\n    "@fudic/di": "${FUDIC_VERSION}"\n  }`);
+    // A package.json that does not read takes the version this CLI pins.
+    fs.write(manifest, '{ "name": ');
+    const broken = await cli(fs, 'add', 'di', '--project', 'web', '--cwd', SHOP);
+    expect(broken.out + broken.err).not.toContain('workspace:*');
   });
 
   it('installs in the app itself outside a workspace', async () => {
@@ -199,7 +254,7 @@ describe('parsing fudic add', () => {
   it('needs a module, and takes --locales only with i18n', () => {
     expect(parseArgs(['add'])).toMatchObject({
       kind: 'error',
-      hints: ['it adds di, forms, http, i18n or a library of the workspace: fudic add forms'],
+      hints: ['it adds di, forms, http, i18n, a library of the workspace or the MCP file of an agent: fudic add forms'],
       topic: 'add',
     });
     expect(parseArgs(['add', 'forms', '--locales', 'es'])).toMatchObject({
@@ -208,7 +263,7 @@ describe('parsing fudic add', () => {
       hints: ['the locales are those of fudic add i18n --locales es,en'],
     });
     expect(parseArgs(['add', 'i18n', '--locales', 'es,en'])).toMatchObject({ kind: 'add', module: 'i18n', opts: { locales: ['es', 'en'] } });
-    expect(parseArgs(['add', 'ui', '--zz'])).toMatchObject({ kind: 'error', hints: ['it takes: --project, --locales, --dry-run, --force'] });
+    expect(parseArgs(['add', 'ui', '--zz'])).toMatchObject({ kind: 'error', hints: ['it takes: --project, --locales, --site, --only, --dry-run, --force'] });
   });
 });
 
@@ -232,10 +287,28 @@ export class Cart {}
 Service(Cart);
 `);
     expect(fs.at('shop/apps/web/src/services/cart.service.test.ts')).toBe(`import { expect, test } from 'vitest';
+import { createRoot, injectFrom } from '@fudic/di';
 import { Cart } from './cart.service';
 
+// Built by a container, as inject(Cart) builds it: an inject() in one of its fields finds one.
 test('creates a Cart', () => {
-  expect(new Cart()).toBeInstanceOf(Cart);
+  expect(injectFrom(createRoot(), Cart)).toBeInstanceOf(Cart);
+});
+`);
+  });
+
+  it('--provided: its test provides it in a container, as a component does (finding 86)', async () => {
+    const fs = await shop();
+    await ok(fs, 'g', 'service', 'session', '--provided', '--project', 'web', '--cwd', SHOP);
+    expect(fs.at('shop/apps/web/src/services/session.service.test.ts')).toBe(`import { expect, test } from 'vitest';
+import { createRoot, injectFrom, provideIn } from '@fudic/di';
+import { Session } from './session.service';
+
+// Provided as a component provides it: an inject() in one of its fields finds the container.
+test('creates a Session', () => {
+  const root = createRoot();
+  provideIn(root, Session, () => new Session());
+  expect(injectFrom(root, Session)).toBeInstanceOf(Session);
 });
 `);
   });
@@ -284,6 +357,7 @@ Created form personForm in apps/web/src/forms/
   person.test.ts    unit test
 
   Added @fudic/forms 0.0.1 to web (it was not there)
+  Added @fudic/http 0.0.1 to web (it was not there)
 `);
     expect(fs.at('shop/apps/web/src/forms/person.fudapi')).toBe(`# Every field says its type, its rules and their texts; both ends take it from here.
 form personForm
@@ -325,27 +399,27 @@ describe('fudic g style (§6.13; the style library of §4.7 is `g guide` since S
     const fs = await shop();
     const { out, commands } = await ok(fs, 'g', 'style', 'ui', '--project', 'ui', '--cwd', SHOP);
     expect(out).toBe(`
-Created ui.css in libs/ui
+Created src/styles/ui.css in ui
   adopted by every component of ui, after the sheets of the libraries it uses
 `);
     expect(commands).toEqual([]);
-    expect(fs.at('shop/libs/ui/ui.css')).toBe('/* Adopted inside every component of ui: write :host, not body. */\n:host {\n}\n');
-    expect(json(fs, 'shop/libs/ui/fudic.json')['globalStyles']).toEqual({ ui: 'ui.css' });
+    expect(fs.at('shop/libs/ui/src/styles/ui.css')).toBe('/* Adopted inside every component of ui: write :host, not body. */\n:host {\n}\n');
+    expect(json(fs, 'shop/libs/ui/fudic.json')['globalStyles']).toEqual({ ui: 'src/styles/ui.css' });
     const pkg = json(fs, 'shop/libs/ui/package.json');
-    expect(pkg['files']).toContain('ui.css');
-    expect(pkg['exports']).toMatchObject({ './ui.css': './ui.css' });
+    // A library publishes its `src`, and the sheet goes with it.
+    expect(pkg['files']).toEqual(['src', 'fudic.json']);
+    expect(pkg['exports']).toMatchObject({ './src/styles/ui.css': './src/styles/ui.css' });
 
     // A second sheet keeps the first, and lists itself once.
     await ok(fs, 'g', 'style', 'print', '--project', 'ui', '--cwd', SHOP);
-    expect(json(fs, 'shop/libs/ui/fudic.json')['globalStyles']).toEqual({ ui: 'ui.css', print: 'print.css' });
-    expect((json(fs, 'shop/libs/ui/package.json')['files'] as string[]).filter((file) => file === 'ui.css')).toHaveLength(1);
+    expect(json(fs, 'shop/libs/ui/fudic.json')['globalStyles']).toEqual({ ui: 'src/styles/ui.css', print: 'src/styles/print.css' });
   });
 
   it('in an app: the sheet and fudic.json, its package.json untouched', async () => {
     const fs = await shop();
     const before = fs.at('shop/apps/web/package.json');
     await ok(fs, 'g', 'style', 'theme', '--project', 'web', '--cwd', SHOP);
-    expect(json(fs, 'shop/apps/web/fudic.json')['globalStyles']).toEqual({ theme: 'theme.css' });
+    expect(json(fs, 'shop/apps/web/fudic.json')['globalStyles']).toEqual({ theme: 'src/styles/theme.css' });
     expect(fs.at('shop/apps/web/package.json')).toBe(before);
   });
 
@@ -354,7 +428,25 @@ Created ui.css in libs/ui
     fs.write(`${SHOP}/libs/bare/fudic.json`, '{"kind":"lib"}');
     fs.write(`${SHOP}/libs/bare/package.json`, '{"name":"@shop/bare"}');
     await ok(fs, 'g', 'style', 'bare', '--project', 'bare', '--cwd', SHOP);
-    expect(json(fs, 'shop/libs/bare/package.json')).toEqual({ name: '@shop/bare', files: ['bare.css'], exports: { './bare.css': './bare.css' } });
+    expect(json(fs, 'shop/libs/bare/package.json')).toEqual({ name: '@shop/bare', files: ['src/styles/bare.css'], exports: { './src/styles/bare.css': './src/styles/bare.css' } });
+  });
+
+  // CLI-10: a sheet a component chooses goes in `styles`, and adopts nothing by itself.
+  it('--chosen: the sheet in styles, for the components that name it', async () => {
+    const fs = await shop();
+    const { out } = await ok(fs, 'g', 'style', 'panel', '--chosen', '--project', 'web', '--cwd', SHOP);
+    expect(out).toBe(`
+Created src/styles/panel.css in web
+  adopted by the components that name it: <template shadowrootmode="open" shadowrootadoptedstylesheets="panel">
+`);
+    expect(fs.at('shop/apps/web/src/styles/panel.css')).toContain('shadowrootadoptedstylesheets="panel"');
+    const config = json(fs, 'shop/apps/web/fudic.json');
+    expect(config['styles']).toEqual({ panel: 'src/styles/panel.css' });
+    expect(config['globalStyles']).toBeUndefined();
+    // One name is one sheet, whichever map has it.
+    const twice = await cli(fs, 'g', 'style', 'panel', '--project', 'web', '--cwd', SHOP);
+    expect(twice.code).toBe(1);
+    expect(twice.out).toContain('the project already has a stylesheet "panel" (src/styles/panel.css)');
   });
 
   it('FUD0456 for a name a style cannot have, and for one the project already has', async () => {
@@ -371,7 +463,7 @@ Created ui.css in libs/ui
 
   it('refuses a sheet that is there without being declared, and the project errors', async () => {
     const fs = await shop();
-    fs.write(`${SHOP}/apps/web/theme.css`, 'mine');
+    fs.write(`${SHOP}/apps/web/src/styles/theme.css`, 'mine');
     expect((await cli(fs, 'g', 'style', 'theme', '--project', 'web', '--cwd', SHOP)).out).toContain('FUD0443');
     expect((await cli(fs, 'g', 'style', 'theme', '--project', 'nope', '--cwd', SHOP)).out).toContain('FUD0782');
   });
@@ -388,7 +480,7 @@ describe('parsing service, form and style', () => {
     };
     expect(hint(['g', 'service', 'x', '--zz'])).toBe('it takes: --project, --provided, --skip-test, --dry-run, --force');
     expect(hint(['g', 'form', 'x', '--zz'])).toBe('it takes: --project, --skip-test, --dry-run, --force');
-    expect(hint(['g', 'style', 'x', '--zz'])).toBe('it takes: --project, --dry-run, --force');
+    expect(hint(['g', 'style', 'x', '--zz'])).toBe('it takes: --project, --chosen, --dry-run, --force');
     expect(hint(['g', 'service'])).toBe('e.g. fudic g service cart');
     expect(hint(['g', 'form'])).toBe('e.g. fudic g form person');
     expect(hint(['g', 'style'])).toBe('e.g. fudic g style theme');
@@ -407,10 +499,13 @@ describe('the corners of what they say and write', () => {
     expect(fs.paths()).not.toContain('shop/apps/web/src/forms/person.form.test.ts');
   });
 
-  it('g style in a library that already lists the sheet in files lists it once', async () => {
+  it('g style in a library that already publishes the sheet, or its folder, lists it once', async () => {
     const fs = await shop();
-    fs.write(`${SHOP}/libs/ui/package.json`, JSON.stringify({ name: '@shop/ui', files: ['src', 'ui.css'], exports: {} }));
+    fs.write(`${SHOP}/libs/ui/package.json`, JSON.stringify({ name: '@shop/ui', files: ['src/'], exports: {} }));
     await ok(fs, 'g', 'style', 'ui', '--project', 'ui', '--cwd', SHOP);
-    expect(json(fs, 'shop/libs/ui/package.json')['files']).toEqual(['src', 'ui.css']);
+    expect(json(fs, 'shop/libs/ui/package.json')['files']).toEqual(['src/']);
+    fs.write(`${SHOP}/libs/ui/package.json`, JSON.stringify({ name: '@shop/ui', files: ['dist', 'src/styles/print.css'], exports: {} }));
+    await ok(fs, 'g', 'style', 'print', '--project', 'ui', '--cwd', SHOP);
+    expect(json(fs, 'shop/libs/ui/package.json')['files']).toEqual(['dist', 'src/styles/print.css']);
   });
 });

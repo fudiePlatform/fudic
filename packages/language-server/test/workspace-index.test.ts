@@ -58,6 +58,8 @@ describe('scan', () => {
       },
       uses: [],
       external: false,
+      emits: [],
+      provides: [],
     });
     expect(index.get('/p/blog/[slug].fud')).toEqual({
       path: '/p/blog/[slug].fud',
@@ -79,6 +81,8 @@ describe('scan', () => {
       },
       uses: [],
       external: false,
+      emits: [],
+      provides: [],
     });
   });
 

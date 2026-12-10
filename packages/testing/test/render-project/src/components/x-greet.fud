@@ -1,0 +1,12 @@
+@code {
+  import { inject } from "@fudic/di";
+  import { Greeting } from "../services/greeting";
+
+  const greeting = inject(Greeting);
+}
+
+<x-greet>
+  <template shadowrootmode="open">
+    <p>@greeting.text</p>
+  </template>
+</x-greet>

@@ -26,3 +26,12 @@
   --pad-control: 0.4rem 0.9rem;
   --pad-field: 0.4rem 0.6rem;
 }
+
+/* El hueco de la barra lateral de `site-nav`, que es `position: fixed` y no ocupa sitio en el
+   flujo. Va aquí porque esta es la única hoja que cargan los cuatro layouts. El ancho es el
+   de su `:host`, y por debajo de 40rem el nav vuelve al flujo y el hueco sobra. */
+@media (width > 40rem) {
+  body:has(> site-nav) {
+    padding-left: calc(13rem + 2rem);
+  }
+}

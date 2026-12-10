@@ -1,0 +1,83 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>fudic dev · Fudic</title>
+  <meta name="description" content="fudic dev sirve todas las apps del workspace en un solo puerto, cada una en su URL base, mientras trabajas.">
+  <link rel="canonical" href="https://fudic.dev/docs/cli/dev">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="fudic dev · Fudic">
+  <meta property="og:description" content="fudic dev sirve todas las apps del workspace en un solo puerto, cada una en su URL base, mientras trabajas.">
+  <meta property="og:url" content="https://fudic.dev/docs/cli/dev">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("cli")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#options">Opciones</a></li>
+        <li><a href="#https">En HTTPS</a></li>
+        <li><a href="#examples">Ejemplos</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#guide">En la guía</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1><code>fudic dev</code></h1>
+
+<p>Sirve todas las apps del workspace en un solo puerto, cada una en su URL base, mientras trabajas: <code>/</code> es una app y <code>/admin/</code> otra. Si lo ejecutas dentro de una app, sirve solo esa app.</p>
+
+<ui-code>
+<pre><code>fudic dev</code></pre>
+</ui-code>
+
+<h2 id="options">Opciones</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Opción</th><th scope="col">Qué hace</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--project &lt;name&gt;</code></td><td>Solo esa app.</td></tr>
+    <tr><td><code>--port &lt;n&gt;</code></td><td>El puerto. Por defecto, 5173. Si otro servidor ya lo tiene, por IPv4 o por IPv6, sirve en el siguiente libre y lo dice.</td></tr>
+    <tr><td><code>--https</code></td><td>Sirve en HTTPS y HTTP/2 con el certificado de <a href="/docs/cli/cert"><code>fudic cert</code></a>, que crea si no existe.</td></tr>
+  </tbody>
+</table>
+
+<p>Sirven además las opciones de todos los comandos: <code>--json</code>, <code>--cwd</code> y <code>--help</code>. Están explicadas en <a href="/docs/cli#global">Opciones de todos los comandos</a>.</p>
+
+<h2 id="https">En HTTPS</h2>
+
+<p>Con <code>--https</code>, el proxy de delante sirve en HTTPS y HTTP/2, y cada app de detrás sabe que el navegador llega así. Las páginas mandan entonces lo que solo sale por HTTPS, como <a href="/docs/security/headers#hsts"><code>Strict-Transport-Security</code></a>, y el <code>103</code> de <a href="/docs/routing/early-hints">Early hints</a>, que solo va por HTTP/2. Para que el navegador no avise, el sistema tiene que confiar en el certificado: <code>fudic cert --trust</code> lo hace una vez.</p>
+
+<h2 id="examples">Ejemplos</h2>
+
+<ui-code>
+<pre><code>fudic dev
+fudic dev --project admin
+fudic dev --port 3000
+fudic dev --https</code></pre>
+</ui-code>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li>Cada app corre su propio Vite, con su configuración, en un puerto libre que no hace falta conocer. Delante hay un proxy que manda cada petición a la app con la URL base más larga que encaja: <code>/admin/x</code> va a <code>admin</code> antes que a la app de <code>/</code>.</li>
+  <li>El runtime de Fudic se sirve en <code>/_fudic/</code> y pertenece al origen, no a una app. Lo sirve la primera app que lo tiene.</li>
+</ul>
+
+<h2 id="guide">En la guía</h2>
+
+<ul>
+  <li><a href="/docs/vite/dev">En desarrollo</a>: qué pasa en cada petición y al guardar.</li>
+</ul>
+
+@render pager(prev: "/docs/cli/add", prevTitle: "fudic add", next: "/docs/cli/preview", nextTitle: "fudic preview")

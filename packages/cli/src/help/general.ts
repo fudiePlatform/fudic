@@ -20,9 +20,12 @@ Add to a project
   generate layout <name>          a layout and its unit test
   generate app <name>             another app in the workspace
   generate lib <name>             a component library in the workspace
-  generate guide [name]           the style guide: tokens, a font, a favicon and a sheet per element
+  generate guide                  every file of the style guide, to change (guide eject --all)
   generate service <name>         a service you can inject
   generate form <name>            a form and its unit test
+  generate pipe <name>            a pipe: its contract, its implementation and its unit test
+  generate middleware <name>      a middleware: its .fudapi and the halves it declares
+  generate rule <name>            a validation rule: its .fudapi and its check
   generate style <name>           a global stylesheet of the project
   generate snippet <file> <name>  a snippet in a file of snippets, and its unit test
   generate spec <component|route> the .fudspec criteria of a component or a page and their fixture
@@ -31,17 +34,24 @@ Add to a project
   generate api <piece>            the server of a route or a component: its .fudapi and handler
   generate showcase [<library>]   a page per component that shows each case of its fixture
   generate error-page             the error page: an app's own, or the one a library offers its apps
+  generate sw                     the Service Worker of an app: its sw.json and sw.headers
   add <module>                    an optional module (di, forms, http, i18n) or a library of the workspace
 
 Run
   dev                             serve every app on one port, each under its base URL
   preview                         the same, with each app's build
+  build                           build every app, or the one you are in, into its dist/
   test                            run the unit tests
   spec                            run the .fudspec criteria in a browser
+  cert                            the certificate for localhost that dev and preview --https use
 
 Maintain
-  fmt [path…]                     format .fud and .fudspec files
+  fmt [path…]                     format .fud, .fudspec and .fudapi files
   translate                       extract the texts to translate into src/locales/
+
+Style guide
+  guide list                      the pieces of the guide, and where each comes from
+  guide eject [piece…]            copy pieces into the project to change them
 
 History of a piece
   approve <piece>                 approve its criteria and props
@@ -60,5 +70,5 @@ Examples
   fudic g lib ui
   fudic g component button --project ui
 
-"fudic <command> --help" shows its options. g = generate.
+"fudic <command> --help" shows its options. g = generate. fudic --version prints the version.
 `;

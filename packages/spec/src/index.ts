@@ -39,6 +39,8 @@ export type { SpecFs, TermCatalog, TermRoot } from './catalog.js';
 export { createTermCatalog } from './catalog.js';
 export type { FixtureGroup, Fixtures, GroupKey } from './fixtures.js';
 export { readFixtures } from './fixtures.js';
+export type { ServicesChoice } from './services-group.js';
+export { servicesGroup } from './services-group.js';
 export type { RouteFile } from './routes.js';
 export { findRoute, matchesPattern, routeFiles } from './routes.js';
 export type { ComponentInfo, FixtureLine, FlowInfo, FunctionInfo, PageInfo, SpecContext } from './validate.js';
@@ -55,6 +57,7 @@ export type {
   Later,
   Redirected,
   ServiceOverride,
+  Services,
 } from './fixture-types.js';
 export { fails, file, later, redirects } from './helpers.js';
 

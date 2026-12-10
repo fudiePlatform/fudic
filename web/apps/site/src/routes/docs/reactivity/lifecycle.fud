@@ -1,0 +1,164 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Ciclo de vida · Fudic</title>
+  <meta name="description" content="Los hooks del ciclo de vida en Fudic: qué pasa al hidratarse, al entrar y salir de la página y al destruirse, en un componente y en una página.">
+  <link rel="canonical" href="https://fudic.dev/docs/reactivity/lifecycle">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ciclo de vida · Fudic">
+  <meta property="og:description" content="Los hooks de componente y de página en Fudic.">
+  <meta property="og:url" content="https://fudic.dev/docs/reactivity/lifecycle">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("lifecycle")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#hooks">Los hooks</a></li>
+        <li><a href="#how">Cómo se escriben</a></li>
+        <li><a href="#component-hooks">En un componente</a></li>
+        <li><a href="#route-hooks">En una página</a></li>
+        <li><a href="#instead-of">Si vienes de otro framework</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Ciclo de vida</h1>
+
+<p>Casi todo lo que hace un componente se escribe como signals y plantilla. Lo que tiene que pasar en un momento concreto (al arrancar, al entrar en la página, al irse) va en un <strong>hook del ciclo de vida</strong>.</p>
+
+<h2 id="hooks">Los hooks</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Hook</th><th scope="col">Cuándo se ejecuta</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>beforeHydrate</code> / <code>afterHydrate</code></td><td>Antes y después de hidratarse, si vino pintado del servidor.</td></tr>
+    <tr><td><code>beforeCreate</code> / <code>afterCreate</code></td><td>Antes y después de crearse, si lo crea el navegador (por ejemplo, un <code>@@if</code>).</td></tr>
+    <tr><td><code>onConnect</code></td><td>Cada vez que entra en la página.</td></tr>
+    <tr><td><code>onDisconnect</code></td><td>Cada vez que sale de la página.</td></tr>
+    <tr><td><code>onDispose</code></td><td>Una vez, al destruirse.</td></tr>
+  </tbody>
+</table>
+
+<p><code>onConnect</code> y <code>onDisconnect</code> son los <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements#custom_element_lifecycle_callbacks" target="_blank" rel="noopener">lifecycle callbacks</a> estándar de un custom element. Lo que añade Fudic es distinguir si el componente se hidrata o se crea, y limpiar solo lo que hay que limpiar.</p>
+
+<h2 id="how">Cómo se escriben</h2>
+
+<p>Son funciones de <code>@@code</code> que no se importan. Cada hook recibe una función, y Fudic la ejecuta en su momento pasándole <code>host</code>, el tag del componente:</p>
+
+<ui-code>
+<pre><code>@@code {
+  import { signal } from "@@fudic/core";
+
+  const width = signal(0);
+
+  onConnect((host) =&gt; {
+    const observer = new ResizeObserver(() =&gt; width.set(host.clientWidth));
+    observer.observe(host);
+    return () =&gt; observer.disconnect();
+  });
+}
+
+&lt;myapp-size&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;output&gt;@@width() px&lt;/output&gt;
+  &lt;/template&gt;
+&lt;/myapp-size&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong>Van en el nivel superior de <code>@@code</code></strong>, nunca dentro de un <code>if</code> o de una función (<a href="/docs/reference/diagnostics/FUD1560"><code>FUD1560</code></a>).</li>
+  <li><strong>La función que devuelven es su limpieza.</strong> En <code>onConnect</code> se ejecuta al salir de la página; en <code>afterHydrate</code> y <code>afterCreate</code>, al destruirse.</li>
+  <li><strong>El servidor nunca los ejecuta.</strong></li>
+</ul>
+
+<h2 id="component-hooks">En un componente</h2>
+
+<ul>
+  <li><strong>Pintado por el servidor:</strong> <code>@@code</code> → <code>beforeHydrate</code> → <code>afterHydrate</code> → <code>onConnect</code>.</li>
+  <li><strong>Creado por el navegador:</strong> <code>@@code</code> → <code>beforeCreate</code> → <code>afterCreate</code> → <code>onConnect</code>.</li>
+  <li><strong>Al quitarlo:</strong> <code>onDisconnect</code> y, justo después, <code>onDispose</code>.</li>
+</ul>
+
+<p>Un componente puede salir y volver sin destruirse, por ejemplo una fila de una lista que se reordena. Por eso lo que depende de estar en la página (un observer, un listener en <code>window</code>) va en <code>onConnect</code>.</p>
+
+<p>Los <code>effect</code> escritos en <code>@@code</code> se destruyen con el componente, sin que tengas que hacer nada.</p>
+
+<ui-note>
+  <p><code>beforeHydrate</code>, <code>afterHydrate</code> y <code>onConnect</code> hacen que el componente se hidrate al cargar la página, y no en su primera interacción (<a href="/docs/reactivity/hydration">Hidratación</a>).</p>
+</ui-note>
+
+<h2 id="route-hooks">En una página</h2>
+
+<p>Una ruta y su layout usan los mismos hooks, salvo <code>beforeCreate</code> y <code>afterCreate</code>, porque una página siempre viene del servidor. Su <code>host</code> es el <code>&lt;body&gt;</code>, y sus momentos son los del documento:</p>
+
+<ul>
+  <li><code>afterHydrate</code>: la página ya responde.</li>
+  <li><code>onConnect</code>: al cargar, y otra vez si vuelve con el botón «atrás» desde la <a href="https://developer.mozilla.org/en-US/docs/Glossary/bfcache" target="_blank" rel="noopener">bfcache</a>.</li>
+  <li><code>onDisconnect</code>: cada vez que el usuario se va.</li>
+  <li><code>onDispose</code>: cuando se va y la página no va a volver.</li>
+</ul>
+
+<p>Este ejemplo guarda un carrito en el navegador: lo lee al hidratar y lo guarda cada vez que cambia.</p>
+
+<ui-code>
+<pre><code>@@code {
+  import { effect } from "@@fudic/core";
+  import { items } from "../stores/cart";
+  import { readList, saveList } from "../stores/saved";
+
+  let loaded = false;
+
+  effect(() =&gt; {
+    const now = items();
+    if (loaded) void saveList("cart", now);
+  });
+
+  afterHydrate(async () =&gt; {
+    items.set(await readList("cart"));
+    loaded = true;
+  });
+}</code></pre>
+</ui-code>
+
+<p><code>readList</code> y <code>saveList</code> son dos funciones del proyecto sobre <a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API" target="_blank" rel="noopener">IndexedDB</a>.</p>
+
+<ui-note .kind="important">
+  <p>No confíes en <code>onDisconnect</code> para guardar: cuando el usuario se va, el navegador no espera a que termine una escritura o un <code>fetch</code>. Guarda cuando el dato cambia, como en el ejemplo.</p>
+</ui-note>
+
+<h2 id="instead-of">Si vienes de otro framework</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">En lugar de…</th><th scope="col">Escribe</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>connectedCallback</code> / <code>disconnectedCallback</code></td><td><code>onConnect</code> / <code>onDisconnect</code></td></tr>
+    <tr><td><code>useEffect(fn, [])</code> de React</td><td><code>afterHydrate</code></td></tr>
+    <tr><td><code>ngOnInit</code> / <code>ngOnDestroy</code> de Angular</td><td><code>afterHydrate</code> / <code>onDispose</code></td></tr>
+    <tr><td><code>onMounted</code> / <code>onUnmounted</code> de Vue</td><td><code>afterHydrate</code> / <code>onDispose</code></td></tr>
+  </tbody>
+</table>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements#custom_element_lifecycle_callbacks" target="_blank" rel="noopener">Custom element lifecycle callbacks</a>: en lo que se apoyan <code>onConnect</code> y <code>onDisconnect</code>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/bfcache" target="_blank" rel="noopener">bfcache</a>: la página que vuelve con «atrás» sin recargarse.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver" target="_blank" rel="noopener"><code>ResizeObserver</code></a>: el observer del ejemplo.</li>
+</ul>
+
+@render pager(prev: "/docs/reactivity", prevTitle: "Signals", next: "/docs/reactivity/hydration", nextTitle: "Hidratación")

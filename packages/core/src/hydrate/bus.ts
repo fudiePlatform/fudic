@@ -44,14 +44,34 @@ export interface BusConfig {
   readonly report: ReportHydrated;
 }
 
-/** Raise every receiver `tag` emits to, in order, before anything else happens. */
+/**
+ * The receivers to raise with `tag`: its own and those of every tag in its subtree (`fud-tree`),
+ * since the cascade raises that subtree too and an emitter there sends as much as the host
+ * (finding 109: a `<myapp-product>` inside `<myapp-shelf>` emitted to a cart nobody raised). A
+ * receiver inside the subtree is left to the cascade, which raises it anyway.
+ */
+function receiversOf(maps: PageMaps, tag: string): readonly string[] {
+  const inside = [tag];
+  for (let i = 0; i < inside.length; i++) {
+    for (const child of maps.tree[inside[i]!] ?? []) if (!inside.includes(child)) inside.push(child);
+  }
+  const out: string[] = [];
+  for (const emitter of inside) {
+    for (const receiver of maps.bus[emitter] ?? []) {
+      if (!inside.includes(receiver) && !out.includes(receiver)) out.push(receiver);
+    }
+  }
+  return out;
+}
+
+/** Raise every receiver `tag` or its subtree emits to, in order, before anything else happens. */
 export type PreHydrateBus = (tag: string) => Promise<void>;
 
 export function createBusPrehydrator(config: BusConfig): PreHydrateBus {
   const { maps, loader, registry, cascade, state, root, report } = config;
 
   return async (tag: string): Promise<void> => {
-    for (const receiver of maps.bus[tag] ?? []) {
+    for (const receiver of receiversOf(maps, tag)) {
       if (registry.get(receiver) !== undefined) {
         continue; // already alive: nothing to raise, and the order is already satisfied
       }

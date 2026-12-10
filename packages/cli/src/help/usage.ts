@@ -15,10 +15,10 @@ export interface UsageError {
 }
 
 /** What `fudic generate` makes, in the order its help lists them. */
-export const GENERATES = 'component, page, layout, app, lib, guide, service, form, pipe, style, snippet, spec, flow, term, api, showcase, error-page';
+export const GENERATES = 'component, page, layout, app, lib, guide, service, form, pipe, middleware, rule, style, snippet, spec, flow, term, api, showcase, error-page, sw';
 
 /** The commands, for an unknown one. */
-export const COMMANDS = 'new, generate (g), add, dev, preview, test, spec, fmt, translate, approve, accept, history';
+export const COMMANDS = 'new, generate (g), add, dev, preview, build, test, spec, fmt, translate, guide, approve, accept, history, cert';
 
 const INDENT = '       ';
 

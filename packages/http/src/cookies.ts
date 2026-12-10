@@ -27,7 +27,10 @@ export interface CookieOptions {
   readonly domain?: string;
   /** Default: 'lax'. */
   readonly sameSite?: 'strict' | 'lax' | 'none';
-  /** Default: what the server says (`secureCookies`, true unless it said otherwise). */
+  /**
+   * Default: what the server says (`secureCookies`). True with `createServer` unless it said
+   * otherwise; `fudic dev` and `fudic preview` without HTTPS set it to false.
+   */
   readonly secure?: boolean;
   /** Default: true. */
   readonly httpOnly?: boolean;

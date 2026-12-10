@@ -1,12 +1,6 @@
-<!DOCTYPE html>
-<html>
-  <head>
-
-    <title>Fix</title>
-    @RenderHead()
-  </head>
-  <body>
-    @RenderBody()
+<fix-a>
+  <template shadowrootmode="open">
+    <p>a</p>
     <script type="module" src="/app.js"></script>
-  </body>
-</html>
+  </template>
+</fix-a>

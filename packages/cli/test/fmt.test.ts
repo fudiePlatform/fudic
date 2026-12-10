@@ -68,9 +68,11 @@ describe('filesOf', () => {
     'components/b.fud': MESSY,
     'components/notes.md': 'x',
     'node_modules/pkg/c.fud': MESSY,
+    // What `fudic dev` writes for /_guide (CLI-46): Fudic's, not the user's.
+    '.fudic/guide/_guide.fud': MESSY,
   });
 
-  it('walks a directory, takes a file, and never descends into node_modules', () => {
+  it('walks a directory, takes a file, and never descends into node_modules or .fudic', () => {
     expect(filesOf(['.'], options(), fs)).toEqual(['a.fud', 'components/b.fud']);
     expect(filesOf(['components'], options(), fs)).toEqual(['components/b.fud']);
     expect(filesOf(['a.fud'], options(), fs)).toEqual(['a.fud']);

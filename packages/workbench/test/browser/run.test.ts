@@ -50,12 +50,13 @@ describe('the binary on examples/basic', () => {
     const card = lines.indexOf('app-card');
     expect(card).toBeGreaterThanOrEqual(0);
     expect(lines.slice(card + 1, card + 4).map((l) => l.replace(/\s+\d+ ms$/u, '').trim())).toEqual([
-      '✓ altura-minima',
-      '✓ titulo-largo-visible',
-      '✓ destacada-al-cambiar-variante',
+      '✓ min-height',
+      '✓ long-title-visible',
+      '✓ featured-on-variant-change',
     ]);
     expect(lines.filter((l) => l !== '').at(-1)).toMatch(/^\d+ criteria · \d+ pass · 0 fail · 0 error · [\d.]+ s · \w+$/u);
-  }, 120_000);
+    // Every criterion of the example runs, and there are dozens: over a minute on its own.
+  }, 300_000);
 });
 
 describe('runMain on a project — criterion 12', () => {

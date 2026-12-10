@@ -169,10 +169,14 @@ describe('a plain attribute on a component host is an HTML attribute (§4.2)', (
 });
 
 describe('a `.prop` on a NATIVE tag is unchanged (§6.3)', () => {
-  it('writes no attribute: it is client hookup, absent from SSR', () => {
+  it('writes no attribute: absent from SSR, and the client assigns the property (finding 60)', () => {
     for (const src of all('<input .value="@(t)">')) {
-      expect(src).not.toContain('"value"');
+      expect(src).not.toMatch(/setAttr\([^)]*"value"/u);
     }
+    const [page, server, client] = all('<input .value="@(t)">');
+    expect(page).not.toContain('"value"');
+    expect(server).not.toContain('"value"');
+    expect(client).toMatch(/\$dom\.setProp\(\$n\d+, "value", \$v\);/u);
   });
 });
 

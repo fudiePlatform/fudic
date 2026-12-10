@@ -62,7 +62,7 @@ describe('parseArgs, fudic g app and fudic g lib', () => {
     expect(parsed.kind).toBe('app');
     expect(parsed.kind === 'app' && parsed.opts.dir).toBe('apps');
     expect(parsed.kind === 'app' && parsed.opts.id).toBe('admin');
-    expect(parsed.kind === 'app' && parsed.opts.sw).toBe(true);
+    expect(parsed.kind === 'app' && parsed.opts.sw).toBe(false);
     expect(parsed.kind === 'app' && parsed.opts.uses).toEqual([]);
   });
 
@@ -70,10 +70,10 @@ describe('parseArgs, fudic g app and fudic g lib', () => {
     expect(parseArgs(['g', 'a', 'admin']).kind).toBe('app');
   });
 
-  it('g app takes --dir, --id, --prefix, --no-sw and a repeatable --uses', () => {
+  it('g app takes --dir, --id, --prefix, --sw and a repeatable --uses', () => {
     const parsed = parseArgs([
       'g', 'app', 'admin',
-      '--dir', 'sites', '--id', 'back', '--prefix', 'ad', '--no-sw',
+      '--dir', 'sites', '--id', 'back', '--prefix', 'ad', '--sw',
       '--uses', 'ui', '--uses', 'theme',
     ]);
 
@@ -81,7 +81,7 @@ describe('parseArgs, fudic g app and fudic g lib', () => {
       dir: 'sites',
       id: 'back',
       prefix: 'ad',
-      sw: false,
+      sw: true,
       uses: ['ui', 'theme'],
     });
   });

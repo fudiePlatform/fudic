@@ -261,7 +261,9 @@ export function installHydration(options: HydrationOptions): Hydration {
   const injected =
     inject === undefined
       ? undefined
-      : done.then(() => (maps.ioc === null ? undefined : inject(maps.ioc, maps.di ?? undefined)));
+      : // A seed with no owner on the page still seeds the root (hallazgo 87): `null` is the
+        // root alone, and only a page with neither has no tree to stand up.
+        done.then(() => (maps.ioc === null && maps.di === null ? undefined : inject(maps.ioc, maps.di ?? undefined)));
   const ready =
     injected === undefined ? (options.ready ?? Promise.resolve()) : Promise.all([options.ready, injected]);
 

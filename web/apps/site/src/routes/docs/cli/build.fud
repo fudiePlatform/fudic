@@ -1,0 +1,76 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>fudic build · Fudic</title>
+  <meta name="description" content="fudic build construye la app en la que estás, o todas las del workspace desde su raíz, y si falla dice por qué sin la pila de Vite.">
+  <link rel="canonical" href="https://fudic.dev/docs/cli/build">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="fudic build · Fudic">
+  <meta property="og:description" content="fudic build construye la app en la que estás, o todas las del workspace desde su raíz, y si falla dice por qué sin la pila de Vite.">
+  <meta property="og:url" content="https://fudic.dev/docs/cli/build">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("cli")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#options">Opciones</a></li>
+        <li><a href="#examples">Ejemplos</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#guide">En la guía</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1><code>fudic build</code></h1>
+
+<p>Construye la app en la que estás en su <code>dist/</code>, o todas las apps del workspace desde su raíz, una detrás de otra. Es lo que después sirve <code>fudic preview</code> y lo que se despliega.</p>
+
+<ui-code>
+<pre><code>fudic build</code></pre>
+</ui-code>
+
+<h2 id="options">Opciones</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Opción</th><th scope="col">Qué hace</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--project &lt;name&gt;</code></td><td>Solo esa app.</td></tr>
+  </tbody>
+</table>
+
+<p>Sirven además las opciones de todos los comandos: <code>--json</code>, <code>--cwd</code> y <code>--help</code>. Están explicadas en <a href="/docs/cli#global">Opciones de todos los comandos</a>.</p>
+
+<h2 id="examples">Ejemplos</h2>
+
+<ui-code>
+<pre><code>fudic build
+fudic build --project admin
+fudic build &amp;&amp; fudic preview</code></pre>
+</ui-code>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li>Desde la raíz ejecuta el script <code>build</code> de cada proyecto que lo tiene, en el orden del workspace. No para en el primero que falla: al final dice cómo fue cada uno.</li>
+  <li>Una librería no se construye por su cuenta: publica sus <code>.fud</code> tal cual y las compilan las apps que la usan. Con <code>--project</code> sobre una librería, lo dice y termina sin error.</li>
+  <li>Si el build falla, dice el diagnóstico con su código, su sitio y su enlace, sin la pila de Rolldown y de Vite que imprime <code>vite build</code>. Eso pasa con el <code>vite build</code> que escribe <code>fudic new</code>; un script <code>build</code> propio se ejecuta tal como está escrito.</li>
+</ul>
+
+<h2 id="guide">En la guía</h2>
+
+<ul>
+  <li><a href="/docs/vite/build">El build y la preview</a>: lo que comprueba el build, lo que deja en <code>dist</code> y cómo se sirve.</li>
+</ul>
+
+@render pager(prev: "/docs/cli/preview", prevTitle: "fudic preview", next: "/docs/cli/test", nextTitle: "fudic test")

@@ -41,6 +41,7 @@ import {
   FUD1112,
   FUD1580,
   FUD1583,
+  FUD1591,
   FUD0823,
   FUD0824,
   FUD0834,
@@ -176,6 +177,39 @@ function isRuntimeMarker(el: ElementNode): boolean {
   const src = findAttr(el, 'src');
   const value = src === undefined ? undefined : staticValue(src);
   return value === 'fudic:runtime' || value === 'fudic:runtime?inline';
+}
+
+/** The page's stylesheet marker (SDD-89 §3.6): `<link rel="stylesheet" href="fudic:css">`. */
+export const CSS_MARKER = 'fudic:css';
+
+/** How the page's stylesheet travels: as a file, or inside the document. */
+export type CssForm = 'file' | 'inline';
+
+/**
+ * Which form of the stylesheet marker `el` is, or `null` when it is not one (SDD-89 §3.6): a
+ * `<link rel="stylesheet">` whose literal `href` is `fudic:css` or `fudic:css?inline`, and
+ * nothing else. Any other `href` that starts with `fudic:css` is a typo, and a typo is a link
+ * to a file that is not there (`FUD0363`), as with `fudic:runtime`.
+ */
+export function cssMarkerForm(el: ElementNode): CssForm | null {
+  if (el.name !== 'link') return null;
+  const rel = findAttr(el, 'rel');
+  const href = findAttr(el, 'href');
+  if (rel === undefined || href === undefined || staticValue(rel)?.toLowerCase() !== 'stylesheet') return null;
+  const value = staticValue(href);
+  if (value === CSS_MARKER) return 'file';
+  return value === `${CSS_MARKER}?inline` ? 'inline' : null;
+}
+
+/** The form of the stylesheet marker of a chain of heads, or `null` when none has one. */
+export function cssFormOf(heads: readonly ElementNode[]): CssForm | null {
+  for (const head of heads) {
+    for (const child of head.children) {
+      const form = child.type === 'element' ? cssMarkerForm(child) : null;
+      if (form !== null) return form;
+    }
+  }
+  return null;
 }
 
 /** True if `el` is `<link>` with a static `rel="server"`: a `.fudapi` linked (SDD-60 §3.14). */
@@ -373,8 +407,33 @@ export function structureDocument(
   checkSnippetBodies(structured.value.snippets, bodies);
   rejectDuplicateSnippets(structured.value.snippets, bodies);
   rejectMisplacedRuntime(doc.children, structured.value, bodies);
+  rejectMisplacedCss(doc.children, structured.value, bodies);
   if (bodies.length === 0) return structured;
   return withDiagnostics(structured.value, [...structured.diagnostics, ...bodies]);
+}
+
+/**
+ * `FUD1591` over every stylesheet marker that is not a direct child of a layout's `<head>`, and
+ * over every one after the first there (SDD-89 §3.6): a page has one stylesheet, and the layout
+ * says where it goes. A layout names no layout (`FUD0439`), so its head is the whole page's.
+ */
+function rejectMisplacedCss(nodes: readonly unknown[], structured: StructuredDocument, diagnostics: Diagnostic[]): void {
+  const allowed = structured.type === 'layout-document' ? new Set<unknown>(structured.head.children) : new Set<unknown>();
+  let seen = false;
+  const visit = (node: unknown): void => {
+    if (typeof node !== 'object' || node === null) return;
+    const el = node as ElementNode;
+    if (el.type === 'element' && cssMarkerForm(el) !== null) {
+      if (!allowed.has(el)) diagnostics.push(FUD1591({ span: el.span, problem: 'outside-layout' }));
+      else if (seen) diagnostics.push(FUD1591({ span: el.span, problem: 'twice' }));
+      else seen = true;
+    }
+    for (const value of Object.values(node)) {
+      if (Array.isArray(value)) value.forEach(visit);
+      else if (typeof value === 'object' && value !== null && 'type' in value) visit(value);
+    }
+  };
+  nodes.forEach(visit);
 }
 
 /**

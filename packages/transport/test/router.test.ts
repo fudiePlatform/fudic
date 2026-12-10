@@ -322,6 +322,54 @@ describe('createRouter.handle — the synchronous decision', () => {
     expect(await h.stores.pages.keys()).toEqual([`${ORIGIN}blog/x`]);
   });
 
+  it('a persisted page expires with its data: past its ttl it is dropped and the network serves it (finding 14)', async () => {
+    const h = harness();
+    const routes = FILE.routes.map((route) =>
+      route.pattern === '/blog/:slug' ? { ...route, page: { cache: 'persist' as const, ttl: 1000 } } : route,
+    );
+    let later = 0;
+    const r = router(h, { table: compileManifest({ ...FILE, routes }), now: () => Date.now() + later });
+    await r.warm('/blog/x');
+    const first = fetchEvent(`${ORIGIN}blog/x`);
+    r.handle(first);
+    await readAll((await first.responded!).body!);
+    await settle();
+    // Within its ttl: from the page cache, no request.
+    const kept = fetchEvent(`${ORIGIN}blog/x`);
+    r.handle(kept);
+    await readAll((await kept.responded!).body!);
+    expect(h.network.filter((url) => url === `${ORIGIN}blog/x`)).toEqual([]);
+    // Past it: the network, and the page is gone.
+    later = 2000;
+    const expired = fetchEvent(`${ORIGIN}blog/x`);
+    r.handle(expired);
+    await expired.responded;
+    expect(h.network.filter((url) => url === `${ORIGIN}blog/x`)).toEqual([`${ORIGIN}blog/x`]);
+    expect(await h.stores.pages.keys()).toEqual([]);
+  });
+
+  it('data that does not arrive (offline) leaves the navigation to the network, and the route alive (finding 17)', async () => {
+    const h = harness();
+    let offline = true;
+    const net = async (request: Request): Promise<Response> => {
+      if (offline && request.url.includes('/_fudic/data/')) throw new TypeError('Failed to fetch');
+      return h.net(request);
+    };
+    const dead: string[] = [];
+    const r = router(h, { onDead: (p: string) => dead.push(p), stores: { ...h.stores, data: createStore({ cache: fakeCache().cache, net }) } });
+    await r.warm('/blog/x');
+    const failed = fetchEvent(`${ORIGIN}blog/x`);
+    r.handle(failed);
+    const rescued = await failed.responded!;
+    expect(rescued.headers.get('x-fudic-fallback')).toBeNull();
+    expect(dead).toEqual([]);
+    // Back online, the worker still renders the route.
+    offline = false;
+    const next = fetchEvent(`${ORIGIN}blog/x`);
+    r.handle(next);
+    expect(await readAll((await next.responded!).body!)).toContain('x:42');
+  });
+
   it('SDD-69 criterion 16: a page painted with data that came private is served and not persisted', async () => {
     const h = harness();
     const net = async (request: Request): Promise<Response> =>
@@ -395,6 +443,27 @@ describe('createRouter — the page cache holds renders, not documents (BUG-02)'
     expect(await h.stores.pages.match(`${ORIGIN}blog/x`)).toBeUndefined();
     expect(await h.stores.data.match(`${ORIGIN}_fudic/data/blog/x`)).toBeUndefined();
     await r.invalidate('/nope'); // unknown route: no-op
+  });
+
+  it('each query string is a page of its own, with its own data, and invalidate drops them all (finding 81)', async () => {
+    const h = harness();
+    h.data.set(`${ORIGIN}_fudic/data/blog/x?tag=a`, '{"data":{"n":1}}');
+    h.data.set(`${ORIGIN}_fudic/data/blog/x?tag=b`, '{"data":{"n":2}}');
+    const r = persistRouter(h);
+    await r.warm('/blog/x');
+    const painted: string[] = [];
+    for (const url of ['blog/x?tag=a', 'blog/x?tag=b', 'blog/x', 'blog/x?tag=a']) {
+      const event = fetchEvent(`${ORIGIN}${url}`);
+      r.handle(event);
+      painted.push(await readAll((await event.responded!).body!));
+      await settle();
+    }
+    expect(painted.map((html) => /x:(\d+)/u.exec(html)?.[1])).toEqual(['1', '2', '42', '1']);
+    expect([...(await h.stores.pages.keys())].sort()).toEqual([`${ORIGIN}blog/x`, `${ORIGIN}blog/x?tag=a`, `${ORIGIN}blog/x?tag=b`]);
+    await r.invalidate('/blog/x');
+    expect(await h.stores.pages.keys()).toEqual([]);
+    expect(await h.stores.data.keys()).toEqual([]);
+    await r.invalidate('/about'); // a route without data: only its page
   });
 
   it('falls back to the network if the page was evicted after the decision', async () => {
@@ -620,6 +689,29 @@ describe('createRouter — the shell has a policy (BUG-01)', () => {
 });
 
 describe('createRouter — resources, ready and invalidate', () => {
+  it('a sw.json pattern is written without the base: /assets/** of an app under /admin/ (finding 20)', async () => {
+    const h = harness();
+    h.data.set(`${ORIGIN}admin/assets/app.js`, 'app');
+    const r = router(h, {
+      table: compileManifest({ ...FILE, base: '/admin/' }),
+      resources: [{ pattern: '/assets/**', policy: 'cache-first', ttl: null }],
+    });
+    const inside = fetchEvent(`${ORIGIN}admin/assets/app.js`, { mode: 'no-cors' });
+    r.handle(inside);
+    expect(await (await inside.responded!).text()).toBe('app');
+    // Outside the app, and the base written in the pattern, claim nothing.
+    const outside = fetchEvent(`${ORIGIN}assets/app.js`, { mode: 'no-cors' });
+    r.handle(outside);
+    expect(outside.responded).toBeNull();
+    const withBase = router(h, {
+      table: compileManifest({ ...FILE, base: '/admin/' }),
+      resources: [{ pattern: '/admin/assets/**', policy: 'cache-first', ttl: null }],
+    });
+    const twice = fetchEvent(`${ORIGIN}admin/assets/app.js`, { mode: 'no-cors' });
+    withBase.handle(twice);
+    expect(twice.responded).toBeNull();
+  });
+
   it('applies a sw.json resource rule to a non-navigation request', async () => {
     const h = harness();
     h.data.set(`${ORIGIN}api/items`, '[]');

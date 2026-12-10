@@ -19,7 +19,7 @@ const TSCONFIG = JSON.stringify({
 const CARD = (props: string): string =>
   `@code {\n  const { title } = props<{ ${props} }>();\n}\n\n<app-card>\n  <template shadowrootmode="open">\n    <h2>@title</h2>\n  </template>\n</app-card>\n`;
 
-const TERM = "export const meta = { name: 'shown', block: 'then', params: [] };\nexport async function run(ctx) {}\nexport const selfTest = [];\n";
+const TERM = "export const meta = { name: 'shown', block: 'then', params: [] };\nexport async function run(ctx) {}\n";
 
 const SPEC = 'component app-card\n\ncriterion shows-the-title\n  then\n    shown\n';
 
@@ -186,14 +186,15 @@ describe('the .fudspec of a project in check()', () => {
 });
 
 describe('ProjectChecker.languageService', () => {
-  it('nothing before the first check; the program the check used after it', () => {
+  it('mounted on the first ask, with no check before (finding 152); the same program the check uses after it', () => {
     const root = project({});
     try {
       const checker = createProjectChecker({ root });
-      expect(checker.languageService()).toBeUndefined();
+      const before = checker.languageService();
+      expect(before?.getProgram()?.getSourceFiles().some((f) => f.fileName.endsWith('app-card.fud'))).toBe(true);
       checker.check();
       const service = checker.languageService();
-      expect(service?.getProgram()?.getSourceFiles().some((f) => f.fileName.endsWith('app-card.fud'))).toBe(true);
+      expect(service).toBe(before);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

@@ -7,7 +7,7 @@
 </head>
 
 @section nav {
-  <site-nav .current="usuarios"></site-nav>
+  <site-nav .current="usuarios-nuevo"></site-nav>
 }
 
 <h1>Nueva persona</h1>

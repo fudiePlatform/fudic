@@ -1,0 +1,155 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Expresiones y control de flujo · Fudic</title>
+  <meta name="description" content="Expresiones y control de flujo en las plantillas de Fudic: escribir valores, lo que admite una expresión, condiciones, bucles con key, pipes y comentarios.">
+  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/expressions">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Expresiones y control de flujo · Fudic">
+  <meta property="og:description" content="Valores, condiciones, bucles con key y pipes en las plantillas de Fudic.">
+  <meta property="og:url" content="https://fudic.dev/docs/template-syntax/expressions">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("expressions")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#write-a-value">Escribir un valor</a></li>
+        <li><a href="#the-closed-list">Lo que admite una expresión</a></li>
+        <li><a href="#conditions">Condiciones</a></li>
+        <li><a href="#loops">Bucles</a></li>
+        <li><a href="#pipes">Pipes: dar formato</a></li>
+        <li><a href="#comments">Comentarios y variables</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Expresiones y control de flujo</h1>
+
+<p>Una expresión escribe un valor en la plantilla, y el control de flujo decide qué se pinta y cuántas veces. Las dos usan la <code>@@</code>.</p>
+
+<h2 id="write-a-value">Escribir un valor</h2>
+
+<p><code>@@</code> seguido de un nombre escribe su valor. Para una operación, se usan paréntesis:</p>
+
+<ui-code>
+<pre><code>&lt;p&gt;Hello, @@user.name&lt;/p&gt;
+&lt;p&gt;You have clicked @@count() times&lt;/p&gt;
+&lt;p&gt;@@(stock &gt; 0 ? "In stock" : "Sold out")&lt;/p&gt;</code></pre>
+</ui-code>
+
+<p>Lo que se escribe así siempre llega como texto: un <code>&lt;</code> nunca se convierte en una etiqueta. Para escribir HTML está <a href="/docs/template-syntax/ref-and-raw"><code>@@raw</code></a>.</p>
+
+<h2 id="the-closed-list">Lo que admite una expresión</h2>
+
+<p>Una expresión de la plantilla admite solo lo que se puede traducir a cualquier lenguaje de servidor (<a href="/docs/template-syntax#polyglot-views">Vistas políglotas</a>):</p>
+
+<ul>
+  <li>literales, nombres de <code>@@code</code> y <code>data</code>, y accesos (<code>post.author?.name</code>, <code>items[0]</code>);</li>
+  <li>aritmética, comparaciones con <code>===</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>, <code>??</code> y el ternario;</li>
+  <li>plantillas de texto y la lectura de un signal (<code>count()</code>);</li>
+  <li>cinco operaciones de lista: <code>filter</code>, <code>map</code>, <code>reduce</code>, <code>toSorted</code> y <code>.length</code>;</li>
+  <li>un pipe: <code>price | euros</code>.</li>
+</ul>
+
+<p>No admite llamar a funciones, ni otros métodos, ni <code>new</code>, ni <code>Math</code> o <code>Date</code>. Si escribes algo de eso, el editor lo subraya y te dice cómo se escribe. Las equivalencias más comunes:</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">En lugar de…</th><th scope="col">Escribe</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>xs.find(x =&gt; x.id === id)</code></td><td><code>xs.filter(x =&gt; x.id === id)[0]</code></td></tr>
+    <tr><td><code>xs.some(x =&gt; x.ok)</code></td><td><code>xs.filter(x =&gt; x.ok).length &gt; 0</code></td></tr>
+    <tr><td><code>xs.slice(0, 3)</code></td><td><code>xs.filter((x, i) =&gt; i &lt; 3)</code></td></tr>
+    <tr><td><code>n.toFixed(2)</code></td><td>un pipe <code>number</code></td></tr>
+    <tr><td><code>@@if (name)</code></td><td><code>@@if (name !== "")</code></td></tr>
+    <tr><td><code>title || "Untitled"</code></td><td><code>title ?? "Untitled"</code></td></tr>
+  </tbody>
+</table>
+
+<p id="no-truthiness">Las dos últimas filas se deben a que una condición tiene que ser un booleano. <code>""</code> y <code>0</code> no cuentan como falso, porque cada lenguaje lo decide de una forma distinta.</p>
+
+<p>Un cálculo largo se escribe en <code>@@code</code>, con un <a href="/docs/reactivity#computed"><code>computed</code></a>, y la plantilla solo lo lee.</p>
+
+<h2 id="conditions">Condiciones</h2>
+
+<ui-code>
+<pre><code>@@if (user === null) &#123;
+  &lt;a href="/login"&gt;Log in&lt;/a&gt;
+&#125; else &#123;
+  &lt;span&gt;Hello, @@user.name&lt;/span&gt;
+&#125;</code></pre>
+</ui-code>
+
+<p>Para elegir entre varios valores, <code>@@switch</code>. Cada <code>case</code> va sin <code>break</code>:</p>
+
+<ui-code>
+<pre><code>@@switch (order.status) &#123;
+  case "pending":
+    &lt;p&gt;We are getting it ready.&lt;/p&gt;
+  default:
+    &lt;p&gt;Delivered.&lt;/p&gt;
+&#125;</code></pre>
+</ui-code>
+
+<h2 id="loops">Bucles</h2>
+
+<p><code>@@foreach</code> recorre una lista, y <strong>siempre lleva una <code>key</code></strong> que identifica cada fila:</p>
+
+<ui-code>
+<pre><code>&lt;ul&gt;
+  @@foreach (const task of tasks()) key (task.id) &#123;
+    &lt;li&gt;@@task.title&lt;/li&gt;
+  &#125; @@empty &#123;
+    &lt;li&gt;No tasks.&lt;/li&gt;
+  &#125;
+&lt;/ul&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong>La key</strong> hace que, si la lista se reordena, cada fila conserve su estado: el foco, lo escrito, un componente. Sin key no compila.</li>
+  <li><strong><code>@@empty</code></strong> se pinta si la lista está vacía.</li>
+  <li><strong><code>@@for</code></strong> es el <code>for</code> con índice de siempre, y <strong><code>@@while</code></strong>, el <code>while</code>. Los dos llevan su key.</li>
+</ul>
+
+<h2 id="pipes">Pipes: dar formato</h2>
+
+<p>Un pipe convierte un valor en texto, en el idioma de la página. Se crea en <code>@@code</code> y se aplica con <code>|</code>:</p>
+
+<ui-code>
+<pre><code>@@code &#123;
+  import &#123; currency &#125; from "@@fudic/core";
+
+  const euros = currency("EUR");
+&#125;
+
+&lt;p&gt;Total: @@(total() | euros)&lt;/p&gt;</code></pre>
+</ui-code>
+
+<p>Fudic trae <code>date</code>, <code>number</code>, <code>currency</code>, <code>percent</code>, <code>relativeTime</code> y <code>list</code>, y puedes escribir los tuyos (<a href="/docs/server/pipes">Pipes</a>).</p>
+
+<h2 id="comments">Comentarios y variables</h2>
+
+<ui-code>
+<pre><code>@@* This does not reach the HTML. *@@
+&lt;!-- This does: it is an HTML comment. --&gt;
+
+@@&#123; const subtotal = line.price * line.qty; &#125;
+&lt;td&gt;@@(subtotal | euros)&lt;/td&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li id="template-variables"><code>@@&#123; … &#125;</code> declara una variable para lo que sigue en la plantilla.</li>
+  <li>Dentro de un <code>@@if</code> o un bucle, <code>&#125;</code> cierra el bloque. Para una llave literal, escribe <code>&amp;#125;</code>.</li>
+</ul>
+
+@render pager(prev: "/docs/template-syntax/snippets", prevTitle: "Snippets", next: "/docs/template-syntax/await", nextTitle: "@await")

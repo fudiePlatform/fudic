@@ -43,6 +43,11 @@ describe('discoverRoutes', () => {
     expect(routes[0]?.decision.mode).toBe('sw');
   });
 
+  it('with prerender: false, a static page is rendered on demand (finding 19)', () => {
+    const { routes } = discoverRoutes(root, resolveOptions({ routesDir: 'fixtures', prerender: false }).options);
+    expect(routes[0]?.decision).toMatchObject({ mode: 'sw', prerender: false });
+  });
+
   it('marks an excluded route as excluded', () => {
     const { routes } = discoverRoutes(
       root,

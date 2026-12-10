@@ -7,11 +7,13 @@
 import { FUD0973, type FudDiagnostic } from '@fudic/diagnostics';
 import { createServer } from 'vite';
 import { firstLine } from './browser.js';
-import type { ExecutedFixtures } from './pages.js';
+import type { ExecutedFixtures, ExecutedServices } from './pages.js';
 
 export interface ExecutedProject {
   /** By fixture file, as given: its `export default`. A fixture that threw is not here. */
   readonly fixtures: ReadonlyMap<string, ExecutedFixtures>;
+  /** By fixture file, those of a component that has an `export const services`: its groups. */
+  readonly services: ReadonlyMap<string, ExecutedServices>;
   /** `FUD0973` for each fixture that threw. */
   readonly diagnostics: readonly FudDiagnostic[];
 }
@@ -20,12 +22,14 @@ export interface ExecutedProject {
 export async function executeFixtures(root: string, files: readonly string[]): Promise<ExecutedProject> {
   const vite = await createServer({ root, configFile: false, appType: 'custom', logLevel: 'silent', server: { middlewareMode: true, hmr: false } });
   const fixtures = new Map<string, ExecutedFixtures>();
+  const services = new Map<string, ExecutedServices>();
   const diagnostics: FudDiagnostic[] = [];
   try {
     for (const file of files) {
       try {
         const module = await vite.ssrLoadModule(file);
         fixtures.set(file, (module['default'] ?? {}) as ExecutedFixtures);
+        if (module['services'] !== undefined) services.set(file, module['services'] as ExecutedServices);
       } catch (error) {
         diagnostics.push(FUD0973({ file, reason: firstLine(error) }));
       }
@@ -33,5 +37,5 @@ export async function executeFixtures(root: string, files: readonly string[]): P
   } finally {
     await vite.close();
   }
-  return { fixtures, diagnostics };
+  return { fixtures, services, diagnostics };
 }

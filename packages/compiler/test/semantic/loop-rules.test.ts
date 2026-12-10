@@ -17,6 +17,19 @@ function found(source: string, code: string, apis?: { data: boolean; names: Read
 const component = (template: string, code = '  const rows = [{ id: 1 }];\n  let r = rows[0];'): string =>
   `@code {\n${code}\n}\n<x-a><template shadowrootmode="open">${template}</template></x-a>`;
 
+describe('FUD0544 — a @foreach written with in, the habit of C# (finding 119)', () => {
+  it('on the header, once: the var of the same header is not said again', () => {
+    const source = component('@foreach (var x in rows) key (x) { <p>x</p> }');
+    expect(found(source, 'FUD0544')).toEqual(['FUD0544 (var x in rows)']);
+    expect(found(source, 'FUD0908')).toEqual([]);
+    expect(found(component('@foreach (const k in rows) key (k) { <p>x</p> }'), 'FUD0544')).toHaveLength(1);
+  });
+
+  it('a header with of is not', () => {
+    expect(found(component('@foreach (const row of rows) key (row.id) { <p>x</p> }'), 'FUD0544')).toEqual([]);
+  });
+});
+
 describe('FUD0543 — a loop header that declares a variable naming nothing (loop-bindings)', () => {
   it('an empty object or array pattern, in a @foreach and in a @for, on the header', () => {
     expect(found(component('@foreach (const {} of rows) key (1) { <p>x</p> }'), 'FUD0543')).toEqual([

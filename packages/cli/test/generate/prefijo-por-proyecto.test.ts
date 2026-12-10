@@ -52,7 +52,7 @@ function pageOptions(overrides: Partial<PageOptions> = {}): PageOptions {
 }
 
 function layoutOptions(overrides: Partial<LayoutOptions> = {}): LayoutOptions {
-  return { cwd: ROOT, force: false, dir: 'src/layouts', sections: [], head: true, test: true, ...overrides };
+  return { cwd: ROOT, force: false, dir: 'src/layouts', sections: [], head: true, test: true, style: false, ...overrides };
 }
 
 describe('the prefix of the target project (criteria 7 and 8)', () => {

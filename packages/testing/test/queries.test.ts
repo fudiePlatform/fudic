@@ -15,6 +15,24 @@ describe('criterion 6: queries go down through shadow roots', () => {
     expect(t.root.querySelector('p')).toBeNull();
   });
 
+  test('every element, all at once: getAll… needs one at least, queryAll… takes none (finding 103)', async () => {
+    const t = await mount(XPair);
+    expect(t.getAllByRole('status')).toHaveLength(2);
+    expect(t.queryAllByRole('status')).toHaveLength(2);
+    expect(t.queryAllByRole('dialog')).toEqual([]);
+    expect(() => t.getAllByRole('dialog')).toThrow('Unable to find an element with the role "dialog"');
+    expect(() => t.getAllByText('nothing')).toThrow('Unable to find an element with the text nothing');
+    expect(() => t.getAllByLabelText('nothing')).toThrow('Unable to find an element labelled nothing');
+    expect(t.queryAllByText('nothing')).toEqual([]);
+    expect(t.queryAllByLabelText('nothing')).toEqual([]);
+  });
+
+  test('queryAll goes down through shadow roots, outermost first', async () => {
+    const t = await mount(XOwner);
+    expect(t.queryAll('p').map((p) => p.textContent)).toEqual(['from the owner']);
+    expect(t.getAllByText('from the owner')).toHaveLength(1);
+  });
+
   test('none, or more than one, is an error that says what was asked', async () => {
     const t = await mount(XPair);
     expect(() => t.getByRole('dialog')).toThrow('Unable to find an element with the role "dialog"');

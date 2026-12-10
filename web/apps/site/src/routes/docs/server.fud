@@ -1,0 +1,170 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>El contrato .fudapi · Fudic</title>
+  <meta name="description" content="El contrato .fudapi de Fudic: declara todo lo que una ruta o un componente necesita del servidor, para que el cliente solo llame a la función con sus datos y el servidor pueda escribirse en cualquier lenguaje.">
+  <link rel="canonical" href="https://fudic.dev/docs/server">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="El contrato .fudapi · Fudic">
+  <meta property="og:description" content="El cliente solo llama a la función con sus datos, y el servidor puede escribirse en cualquier lenguaje.">
+  <meta property="og:url" content="https://fudic.dev/docs/server">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("server")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#what">Qué es</a></li>
+        <li><a href="#why">Por qué existe</a></li>
+        <li><a href="#example">Un ejemplo de punta a punta</a></li>
+        <li><a href="#declarations">Todo lo que se declara</a></li>
+        <li><a href="#implement">Implementarlo</a></li>
+        <li><a href="#where">Dónde vive cada fichero</a></li>
+        <li><a href="#syntax">La forma del fichero</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>El contrato <code>.fudapi</code></h1>
+
+<h2 id="what">Qué es</h2>
+
+<p>Una ruta o un componente declara todo lo que necesita del servidor en un fichero <code>.fudapi</code> que va a su lado: sus datos, las funciones a las que llama y sus formularios. Ese fichero es el <strong>contrato</strong> entre el navegador y el servidor: qué se puede pedir, con qué argumentos y qué se recibe.</p>
+
+<h2 id="why">Por qué existe</h2>
+
+<p>El <code>.fudapi</code> existe por dos razones.</p>
+
+<p><strong>1. En el cliente no escribes nada más que la llamada.</strong> Llamas a la función con sus datos, como a cualquier función de TypeScript:</p>
+
+<ui-code>
+<pre><code>const people = await search(&#123; q: "mar" &#125;);   // Person[]</code></pre>
+</ui-code>
+
+<p>No escribes un <code>fetch</code>, ni una URL, ni cabeceras, ni cómo se serializan los datos, ni cómo se validan antes de salir, ni cómo se lee la respuesta o el error. Todo eso sale del contrato, y llega tipado al editor.</p>
+
+<p><strong>2. El servidor no está atado a TypeScript.</strong> El contrato no es código de ningún lenguaje: dice qué entra y qué sale, y cualquier backend que lo cumpla sirve a la misma página sin tocarla. Por eso el formato en que viajan las llamadas está documentado, y por eso la vista solo admite lo que se puede traducir a otros lenguajes (<a href="/docs/template-syntax#polyglot-views">Vistas políglotas</a>). Hoy el servidor que existe es el de TypeScript; C#, Java, Go, Rust y Python están diseñados.</p>
+
+<p>Además, el contrato se comprueba en los dos lados: un argumento que no cumple su tipo se rechaza en el navegador antes de salir, y otra vez en el servidor, que nunca se fía de lo que llega.</p>
+
+<h2 id="example">Un ejemplo de punta a punta</h2>
+
+<p>Una página que lista personas y las busca. El contrato:</p>
+
+<ui-code>
+<pre><code># The data of the page.
+load ssr
+  users  Person[]
+
+# Searches people by name.
+get search
+  q  str
+  -&gt; Person[]
+
+type Person
+  id    i32
+  name  str</code></pre>
+</ui-code>
+
+<p>Quien lo cumple, en <code>src/server</code>:</p>
+
+<ui-code>
+<pre><code>import &#123; load, search &#125; from "fudic:routes/users";
+
+load.handle(() =&gt; (&#123; users: db.users.all() &#125;));
+search.handle((ctx) =&gt; db.users.find(ctx.args.q));</code></pre>
+</ui-code>
+
+<p>Y la página, que lo enlaza con <code>&lt;link rel="server"&gt;</code> y lo usa sin importar nada:</p>
+
+<ui-code>
+<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+&lt;link rel="server" href="./users.fudapi"&gt;
+
+&lt;ul&gt;
+  @@foreach (const p of data.users) key (p.id) &#123;
+    &lt;li&gt;@@p.name&lt;/li&gt;
+  &#125;
+&lt;/ul&gt;</code></pre>
+</ui-code>
+
+<p id="link"><code>data</code> y <code>search</code> llegan tipados del contrato: el editor marca como error un <code>p.fullName</code>, que <code>Person</code> no tiene, antes de compilar. Si el <code>@@code</code> necesita un tipo, se importa: <code>import type &#123; Person &#125; from "fudic:routes/users"</code>.</p>
+
+<h2 id="declarations">Todo lo que se declara</h2>
+
+<p>Un <code>.fudapi</code> admite estas declaraciones. Cada una se desarrolla en su página:</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">Declaración</th><th scope="col">Qué es</th><th scope="col">Dónde se explica</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>type</code>, <code>enum</code></td><td>la forma de los datos</td><td><a href="/docs/server/types">Tipos</a></td></tr>
+    <tr><td><code>get</code>, <code>post</code>, <code>put</code>, <code>patch</code>, <code>delete</code></td><td>una función que el navegador llama</td><td><a href="/docs/server/functions">Funciones de servidor</a></td></tr>
+    <tr><td><code>middleware</code>, <code>chain</code></td><td>lo que envuelve a cada llamada: sesión, CSRF, compresión…</td><td><a href="/docs/server/middlewares">Middlewares y cadena</a></td></tr>
+    <tr><td><code>rule</code>, <code>pattern</code></td><td>una validación con nombre, y una expresión regular con nombre</td><td><a href="/docs/server/rules">Reglas y patrones</a></td></tr>
+    <tr><td><code>pipe</code></td><td>un formato para la vista: una fecha, una moneda</td><td><a href="/docs/server/pipes">Pipes</a></td></tr>
+    <tr><td><code>load</code>, <code>paths</code>, <code>layout</code></td><td>los datos de una página, sus URL y las props de su layout</td><td><a href="/docs/routing/data">Los datos de la página</a></td></tr>
+    <tr><td><code>form</code>, <code>messages</code></td><td>un formulario y los textos de sus errores</td><td><a href="/docs/forms">El formulario</a></td></tr>
+  </tbody>
+</table>
+
+<p>Las llamadas viajan en un formato binario compacto que Fudic describe con el propio contrato, o en JSON si se pide con <code>use json</code> (<a href="/docs/server/functions#wire">Cómo viaja una llamada</a>).</p>
+
+<h2 id="implement">Implementarlo</h2>
+
+<p>Cada <code>.fudapi</code> se convierte en un módulo que se llama <code>fudic:</code> seguido de su ruta dentro de <code>src/</code>, sin extensión. Así, <code>src/routes/users.fudapi</code> es <code>fudic:routes/users</code>. El módulo exporta una pieza por declaración, y cada pieza se implementa con su método:</p>
+
+<ul>
+  <li>una función, <code>load</code>, <code>paths</code> o <code>layout</code>: <code>search.handle(fn)</code>, en <code>src/server</code>;</li>
+  <li>un middleware: <code>auth.server(fn)</code> en <code>src/server</code> y <code>auth.client(fn)</code> en <code>src/browser</code>;</li>
+  <li>una regla: <code>aliasTaken.check(fn)</code>;</li>
+  <li>un pipe: <code>iniciales.implement(fn)</code>, en <code>src/pipes</code>;</li>
+  <li><code>type</code>, <code>enum</code>, <code>form</code> y <code>pattern</code> no se implementan: son solo declaración.</li>
+</ul>
+
+<p>Los nombres en kebab-case del contrato son camelCase en TypeScript: <code>alias-taken</code> es <code>aliasTaken</code>. Fudic carga todos los ficheros de <code>src/server</code>, así que sus nombres son libres. Implementar algo dos veces, o en la carpeta equivocada, detiene el build.</p>
+
+<ui-note>
+  <p><code>src/server</code> nunca llega al navegador. Lo que importa un handler (la base de datos, los secretos) se queda en el servidor.</p>
+</ui-note>
+
+<h2 id="where">Dónde vive cada fichero</h2>
+
+<ul>
+  <li><strong>Junto a una ruta</strong> (<code>src/routes/blog/[slug].fudapi</code>): sus datos y sus funciones.</li>
+  <li><strong>Junto a un componente</strong>: sus funciones y sus formularios, pero no <code>load</code>.</li>
+  <li><strong><code>src/http.fudapi</code></strong>: la cadena de middlewares de todo el proyecto.</li>
+  <li><strong>Cualquier otro</strong>, por convención en <code>src/forms/</code>, <code>src/rules/</code> o <code>src/pipes/</code>: lo que comparte todo el proyecto.</li>
+</ul>
+
+<p>Los tipos, formularios, reglas, middlewares y pipes son del proyecto: se usan desde cualquier <code>.fudapi</code> sin importarlos. Las funciones son de su fichero. Una librería publica los suyos en su carpeta <code>fudapi/</code>, y una app los ve en cuanto depende de ella.</p>
+
+<h2 id="syntax">La forma del fichero</h2>
+
+<ul>
+  <li>Una declaración por línea, y lo que le pertenece, debajo, con dos espacios de sangría.</li>
+  <li><code>#</code> empieza un comentario. El que va justo encima de una declaración es su documentación, y el editor la enseña.</li>
+  <li>Los nombres de las funciones son identificadores, como en TypeScript (<code>searchJson</code>). Los de las reglas y los middlewares van en kebab-case (<code>alias-taken</code>), y los de tipo, en PascalCase (<code>Person</code>).</li>
+</ul>
+
+<p id="cli">La CLI crea los ficheros: <code>fudic g api src/routes/users.fud</code> le añade un contrato a una ruta o un componente, <code>fudic g form person</code> crea un formulario y <code>fudic add http</code> crea la cadena global.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods" target="_blank" rel="noopener">Métodos HTTP</a>: lo que significa cada verbo de una función.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" target="_blank" rel="noopener">Fetch API</a>: lo que hace el navegador en cada llamada.</li>
+</ul>
+
+@render pager(prev: "/docs/styles/delivery", prevTitle: "Cómo llega el CSS", next: "/docs/server/types", nextTitle: "Tipos")

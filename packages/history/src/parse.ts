@@ -64,8 +64,13 @@ class Fields {
     return { passed, total };
   }
 
-  hash(): string {
-    this.keyword('hash');
+  /** Whether a word is left. */
+  more(): boolean {
+    return this.next < this.tokens.length;
+  }
+
+  hash(keyword = 'hash'): string {
+    this.keyword(keyword);
     const token = this.take('the hash');
     if (!HASH.test(token)) throw new Unreadable(`not a hash: ${token}`);
     return token;
@@ -106,7 +111,10 @@ const READERS: Readonly<Record<HistoryKind, Reader>> = {
     f.keyword('spec');
     return { kind: 'approved', by, criteria: f.number('the criteria'), hash: f.hash() };
   },
-  tests: (f) => ({ kind: 'tests', verdict: f.oneOf('the verdict', ['pass', 'red', 'broken']), ...f.count(), hash: f.hash() }),
+  tests: (f) => {
+    const run = { kind: 'tests', verdict: f.oneOf('the verdict', ['pass', 'red', 'broken']), ...f.count(), hash: f.hash() } as const;
+    return f.more() ? { ...run, tests: f.hash('tests') } : run;
+  },
   spec_run: (f) => ({
     kind: 'spec_run',
     verdict: f.oneOf('the verdict', ['pass', 'fail', 'error']),

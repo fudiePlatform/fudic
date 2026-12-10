@@ -56,8 +56,8 @@ export interface ElementRegistry {
 
 /**
  * The platform's own registry. An object literal and not `customElements` itself, so that
- * importing `@fudic/core` outside a browser — the `@server` region of a page reaches for
- * `strategy` from this same entry point — does not touch a global that is not there.
+ * importing `@fudic/core` outside a browser — a server render reaches for signals and pipes
+ * from this same entry point — does not touch a global that is not there.
  */
 export const browserRegistry: ElementRegistry = {
   get: (name) => customElements.get(name),

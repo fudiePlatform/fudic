@@ -38,12 +38,15 @@ function isBareExpression(attribute: Attribute): boolean {
   );
 }
 
-/** The value of an attribute: literal runs verbatim, Razor atoms through the leaf table. */
+/**
+ * The value of an attribute: literal runs verbatim, Razor atoms through the leaf table. A literal
+ * run is copied from the source, not from its value, which already reads `@@` as `@`.
+ */
 function attributeValue(ctx: PrintContext, attribute: Attribute): string {
   let out = '';
   for (const part of attribute.value) {
     if (part.type === 'attribute-text') {
-      out += part.value;
+      out += ctx.source.slice(part.span.start, part.span.end);
       continue;
     }
     const inner = leafOf(ctx, part.expr);

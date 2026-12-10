@@ -1,0 +1,103 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Render isomórfico · Fudic</title>
+  <meta name="description" content="El render isomórfico de Fudic: el mismo código de cada página pinta al construir, en el servidor y en el Service Worker. Qué parte del &#64;code se ejecuta al pintar y qué se queda en el navegador o en el servidor.">
+  <link rel="canonical" href="https://fudic.dev/docs/service-worker/isomorphic">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Render isomórfico · Fudic">
+  <meta property="og:description" content="El mismo código pinta al construir, en el servidor y en el Service Worker.">
+  <meta property="og:url" content="https://fudic.dev/docs/service-worker/isomorphic">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("service-worker-isomorphic")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#three">Tres sitios, el mismo HTML</a></li>
+        <li><a href="#cut">Lo que se ejecuta al pintar</a></li>
+        <li><a href="#where">Dónde va cada cosa</a></li>
+        <li><a href="#rules">Para que pinte igual en todas partes</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Render isomórfico</h1>
+
+<p>Una página de Fudic se pinta con el mismo código en tres sitios: al construir la web, en el servidor y en el Service Worker. Para que el HTML salga igual, al pintar solo se ejecuta la parte del <code>@@code</code> que la página muestra.</p>
+
+<h2 id="three">Tres sitios, el mismo HTML</h2>
+
+<ul>
+  <li><strong>Al construir</strong>, si la página es <code>ssg</code>.</li>
+  <li><strong>En el servidor</strong>, cuando alguien la pide.</li>
+  <li><strong>En el Service Worker</strong>, dentro del navegador del usuario.</li>
+</ul>
+
+<p>Por eso una página pasa de un modo a otro cambiando una palabra en su <code>.fudapi</code>, sin tocar su <code>.fud</code> (<a href="/docs/routing/rendering">Cuándo se pinta: los modos</a>).</p>
+
+<p>En dos de esos tres sitios no hay navegador. Una página que lee <code>window.innerWidth</code> para mostrarlo falla en el servidor, donde <code>window</code> no existe.</p>
+
+<h2 id="cut">Lo que se ejecuta al pintar</h2>
+
+<p>El compilador separa del <code>@@code</code> lo que el HTML muestra: las props, los signals y los <code>computed</code> que aparecen en el markup, junto con todo lo que estos usan, y los servicios de <code>inject</code> y <code>provide</code>. Solo eso se ejecuta al pintar. Lo demás se queda para el navegador:</p>
+
+<ui-code>
+<pre><code>@@code &#123;
+  import &#123; signal, computed, effect &#125; from "@@fudic/core";
+
+  const count = signal(1);                       // painted: runs everywhere
+  const double = computed(() =&gt; count() * 2);    // painted: runs everywhere
+
+  effect(() =&gt; &#123;                                 // browser only
+    document.title = `$&#123;count()&#125; items`;
+  &#125;);
+
+  function add() &#123;                               // browser only: a handler
+    count.set(count() + 1);
+  &#125;
+&#125;
+
+&lt;button type="button" @@click=@@add&gt;@@count() · @@double()&lt;/button&gt;</code></pre>
+</ui-code>
+
+<p>El botón muestra <code>count</code> y <code>double</code>, así que esas dos líneas se ejecutan en los tres sitios. El <code>effect</code> toca <code>document</code>, y <code>add</code> solo se llama al hacer clic: ninguno de los dos hace falta para escribir el botón.</p>
+
+<h2 id="where">Dónde va cada cosa</h2>
+
+<ul>
+  <li><strong>Solo en el navegador</strong>: los <code>effect</code>, los hooks del ciclo de vida (<a href="/docs/reactivity/lifecycle">Ciclo de vida</a>), los handlers de eventos y las llamadas de un <code>task</code>. Al pintar, un <code>task</code> muestra su valor <code>initial</code> (<a href="/docs/server/task#lifetime"><code>task</code></a>). Aquí va todo lo que necesita <code>window</code>, <code>document</code> o el tamaño de la pantalla.</li>
+  <li><strong>Solo en el servidor</strong>: el código del <code>.fudapi</code>, como <code>load</code>, con la base de datos, los secretos y los ficheros. La página recibe su resultado como <code>data</code> (<a href="/docs/routing/data">Los datos de la página</a>). Ese código nunca llega al navegador: el Service Worker no ejecuta <code>load</code>, sino que pide su resultado al servidor.</li>
+</ul>
+
+<h2 id="rules">Para que pinte igual en todas partes</h2>
+
+<ul>
+  <li><strong>Lo que el HTML muestra no usa APIs del navegador.</strong> Dale a <code>signal(window.innerWidth)</code> un valor fijo al crearlo y ponle el de verdad en un <code>afterHydrate</code>.</li>
+  <li><strong>Las fechas y los números, con pipes.</strong> <code>toLocaleDateString()</code> depende de la máquina; un pipe da el mismo texto en el servidor y en el navegador (<a href="/docs/server/pipes">Pipes</a>).</li>
+  <li><strong>En el markup, solo las expresiones que Fudic admite</strong> (<a href="/docs/template-syntax/expressions">Expresiones y control de flujo</a>), que dan el mismo resultado en los tres sitios.</li>
+  <li><strong>Una página que depende de quién la mira es <code>ssr</code>.</strong> Al construir no hay usuario, y los datos de una página así no se guardan en el Service Worker (<a href="/docs/server/session">Sesión y cookies</a>).</li>
+</ul>
+
+<ui-note>
+  <p>La página llega pintada, pero sin vida: el JavaScript de cada componente se ejecuta después en el navegador, en su primera interacción, o al cargar si tiene un <code>effect</code> (<a href="/docs/reactivity/hydration">Hidratación</a>).</p>
+</ui-note>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM#declaratively_with_html" target="_blank" rel="noopener">Declarative Shadow DOM</a>: el HTML que escriben los tres sitios.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" target="_blank" rel="noopener">Service Worker API</a>: donde ocurre el tercero.</li>
+</ul>
+
+@render pager(prev: "/docs/service-worker/caching", prevTitle: "Datos y páginas en caché", next: "/docs/service-worker/headers", nextTitle: "Las cabeceras del Service Worker")

@@ -43,11 +43,6 @@ export function templateTree(dir: string): readonly string[] {
     .sort();
 }
 
-/** A template that is not text — a font — as its bytes, to be copied as it is. */
-export function templateBytes(file: string): Uint8Array {
-  return new Uint8Array(readFileSync(templatePath(file)));
-}
-
 /** The document role a `.fud` template must structure as, once materialized. */
 export type TemplateRole = 'component-document' | 'route-document' | 'layout-document' | 'snippet-document';
 
@@ -89,7 +84,12 @@ export const TEMPLATES: readonly TemplateSpec[] = [
   {
     file: 'layout.fud',
     role: 'layout-document',
-    sample: { lang: 'en', renderHead: '    @RenderHead()', sections: renderSectionBlocks(['nav']) },
+    sample: {
+      lang: 'en',
+      brand: '    <link rel="icon" href="../brand/favicon.svg">\n    <link rel="stylesheet" href="fudic:css?inline">\n',
+      renderHead: '    @RenderHead()\n',
+      sections: renderSectionBlocks(['nav']),
+    },
   },
   {
     file: 'snippet.fud',
@@ -186,9 +186,16 @@ function moduleName(base: string, fallback: string): string {
   return /^[A-Z]/u.test(name) ? name : `${fallback}${name}`;
 }
 
-/** The unit test of the component `tag`: it mounts it and expects its host in the document. */
-export function componentTest(tag: string): string {
-  return renderTemplate('component/test.ts.tmpl', { tag, module: moduleName(tag, 'Component') });
+/**
+ * The unit test of the component `tag`: it mounts it and expects its host in the document. With
+ * its fixture (CLI-49), with the props of its `base` case: a required prop added later is filled
+ * there once, for the test and the criteria, and the test does not fail for the lack of it.
+ */
+export function componentTest(tag: string, withFixture: boolean): string {
+  return renderTemplate(withFixture ? 'component/test-fixture.ts.tmpl' : 'component/test.ts.tmpl', {
+    tag,
+    module: moduleName(tag, 'Component'),
+  });
 }
 
 /** The `.fudspec` of a new component: one real criterion, `renders`, in stock terms. */

@@ -1,0 +1,124 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Enlazar la vista · Fudic</title>
+  <meta name="description" content="control, error y summary: los tres atributos que enlazan un formulario de Fudic con su HTML, que ya sale accesible del servidor.">
+  <link rel="canonical" href="https://fudic.dev/docs/forms/binding">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Enlazar la vista · Fudic">
+  <meta property="og:description" content="Tres atributos enlazan un formulario de Fudic con su HTML, que ya sale accesible del servidor.">
+  <meta property="og:url" content="https://fudic.dev/docs/forms/binding">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("forms-binding")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#three-attributes">Tres atributos</a></li>
+        <li><a href="#control">control</a></li>
+        <li><a href="#error">error</a></li>
+        <li><a href="#summary">summary</a></li>
+        <li><a href="#validate-on">Cuándo se valida</a></li>
+        <li><a href="#submit">El envío</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Enlazar la vista</h1>
+
+<p>El formulario se declara en el <code>.fudapi</code> (<a href="/docs/forms">El formulario</a>), y la vista lo enlaza a HTML estándar con tres atributos. Tú escribes el markup, y el compilador añade lo necesario para que sea accesible desde el primer HTML que envía el servidor.</p>
+
+<h2 id="three-attributes">Tres atributos</h2>
+
+<ui-code>
+<pre><code>&lt;form control=@@userForm&gt;
+  &lt;div summary=@@userForm fields&gt;&lt;/div&gt;
+
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input id="name" type="text" control=@@userForm.name&gt;
+  &lt;small error=@@userForm.name&gt;&lt;/small&gt;
+
+  &lt;button type="submit"&gt;Save&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><code>control</code> enlaza el formulario, un grupo o un campo.</li>
+  <li><code>error</code> marca dónde se pinta el error de un campo.</li>
+  <li><code>summary</code> marca dónde se pinta la lista de errores de un formulario o un grupo.</li>
+</ul>
+
+<p>El compilador no inventa elementos: el error va donde lo pones tú, y si no pones ninguno, no se pinta.</p>
+
+<h2 id="control"><code>control</code></h2>
+
+<p>Enlaza en los dos sentidos: lo que escribe el usuario llega al campo, y lo que cambia el código llega al elemento. El valor que guarda depende del elemento. Un <code>&lt;input&gt;</code> de texto guarda texto, y uno <code>number</code> guarda un número o <code>null</code>. Un <code>checkbox</code> guarda un <code>bool</code>. Unos <code>radio</code> o un <code>&lt;select&gt;</code> guardan el <code>value</code> elegido, y un <code>&lt;input&gt;</code> <code>file</code> guarda el fichero (<a href="/docs/forms/files">Ficheros</a>).</p>
+
+<p>Puesto en el tag de un componente, <code>control</code> le pasa el campo, y el componente lo enlaza por dentro (<a href="/docs/forms/form-associated">Controles form-associated</a>).</p>
+
+<h2 id="error"><code>error</code></h2>
+
+<p>El compilador da un <code>id</code> al elemento del error y escribe en el campo el <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby" target="_blank" rel="noopener"><code>aria-describedby</code></a> que apunta a él. Así, un lector de pantalla lee el error al llegar al campo:</p>
+
+<ui-code>
+<pre><code>&lt;input id="name" type="text" aria-describedby="fud-e-userForm-name"&gt;
+&lt;small id="fud-e-userForm-name"&gt;&lt;/small&gt;</code></pre>
+</ui-code>
+
+<p>Sin error, el elemento está vacío, y <code>:empty</code> lo oculta. Con error, el campo lleva <code>aria-invalid="true"</code>, que también sirve para pintarlo en CSS.</p>
+
+<h2 id="summary"><code>summary</code></h2>
+
+<p>Algunos errores no son de un campo, como «las contraseñas no coinciden» (<a href="/docs/forms/validation#summary">Validación y validez</a>). <code>summary</code> los pinta como una lista, y avisa al lector de pantalla sin mover el foco (<code>aria-live</code>).</p>
+
+<p id="fields">Con <code>fields</code>, tras un envío fallido, el resumen recibe el foco y lista también los errores de los campos, cada uno como un enlace a su campo. Es el patrón <a href="https://design-system.service.gov.uk/components/error-summary/" target="_blank" rel="noopener"><em>error summary</em> del Gobierno británico</a>.</p>
+
+<p id="own-summary">Para pintar un resumen distinto, <code>$issues()</code> da lo mismo como datos: el mensaje de cada error y el enlace a su campo.</p>
+
+<h2 id="validate-on">Cuándo se valida</h2>
+
+<p>Por defecto, un campo se valida al salir de él, y después, en cada cambio. Así el error no aparece mientras el usuario escribe por primera vez, y se va en cuanto lo corrige. Se cambia con <code>validate-on</code> en el formulario, en un grupo o en un campo:</p>
+
+<ui-code>
+<pre><code>form signup
+  validate-on submit
+  alias  str = ""
+    required</code></pre>
+</ui-code>
+
+<p>Los valores son <code>blur</code>, <code>input</code> y <code>submit</code>, y el que hay por defecto es <code>blur input</code>. Al enviar se valida siempre.</p>
+
+<h2 id="submit">El envío</h2>
+
+<p>Al enviar, el formulario valida todos los campos:</p>
+
+<ul>
+  <li><strong>Si hay errores</strong>, no se envía. Se muestran todos, y el foco va al resumen o al primer campo que falla.</li>
+  <li><strong>Si es válido</strong> y el <code>&lt;form&gt;</code> tiene <code>form:=</code>, llama a la función de servidor (<a href="/docs/forms/submitting">Enviar al servidor</a>). Si no, se envía como cualquier <code>&lt;form&gt;</code>.</li>
+</ul>
+
+<p>El compilador pone <code>novalidate</code> en el <code>&lt;form&gt;</code>, para que la validación del navegador no se adelante a la tuya.</p>
+
+<ui-note>
+  <p>Todo esto sale ya en el HTML del servidor: los <code>id</code>, los <code>aria-describedby</code> y los errores que el servidor conoce. El formulario es accesible antes de cargar JavaScript.</p>
+</ui-note>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label" target="_blank" rel="noopener"><code>&lt;label&gt;</code></a> y su atributo <code>for</code>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid" target="_blank" rel="noopener"><code>aria-invalid</code></a>: el campo que no cumple sus reglas.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions" target="_blank" rel="noopener">Regiones vivas</a>: cómo se anuncia un error sin mover el foco.</li>
+</ul>
+
+@render pager(prev: "/docs/forms", prevTitle: "El formulario", next: "/docs/forms/validation", nextTitle: "Validación y validez")

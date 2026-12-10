@@ -1,0 +1,5 @@
+2026-12-10T12:44Z ------- spec_run    pass 1/1  hash c50dd7a2b9de
+2026-12-10T12:45Z ------- spec_run    pass 1/1  hash 5ef771f65b59
+2026-12-10T12:45Z ------- spec_run    fail 0/1  hash a2074d812ea6  adds-three
+2026-12-10T12:45Z ------- spec_run    pass 2/2  hash fe40afd18fbd
+2026-12-10T12:45Z ------- tests       pass 1/1  hash fe40afd18fbd  tests 2dc720c05e0f

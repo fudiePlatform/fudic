@@ -127,11 +127,32 @@ describe('a call is a call', () => {
     expect(text).not.toContain('$snippets');
   });
 
-  it('projects every argument, a named one by its value', () => {
+  it('projects a call by name onto the form that takes as many by position, the names in an object', () => {
     const text = emitClient(
       `@snippet card(t: string, v: string) { <i>@t</i> }\n${component(`@render card("A", v: 'b')`)}`,
     ).text;
-    expect(text).toContain(`card("A", 'b');`);
+    expect(text).toContain(`card.$1("A", { v: 'b' });`);
+    // Every form, from none by position to all of them.
+    expect(text).toContain('card.$0 = ($named: { t: Parameters<typeof card>[0]; v: Parameters<typeof card>[1]; [key: string]: unknown }): void => {};');
+    expect(text).toContain('card.$2 = ($0: Parameters<typeof card>[0], $1: Parameters<typeof card>[1], $named: { [key: string]: unknown }): void => {};');
+  });
+
+  it('a signature with a pattern or an optional: the pattern takes no name, the optional is optional', () => {
+    const text = emitClient(`@snippet card({ a }: { a: string }, b?: string) { <i>@a</i> }\n${component('')}`).text;
+    expect(text).toContain('card.$0 = ($named: { b?: Parameters<typeof card>[1]; [key: string]: unknown }): void => {};');
+  });
+
+  it('an empty signature has one form, with no names', () => {
+    expect(emitClient(`@snippet spacer() { <hr> }\n${component('')}`).text).toContain(
+      'spacer.$0 = ($named: { [key: string]: unknown }): void => {};',
+    );
+  });
+
+  it('a call by name only: no positional before the object', () => {
+    const text = emitClient(
+      `@snippet card(t: string) { <i>@t</i> }\n${component(`@render card(t: "A")`)}`,
+    ).text;
+    expect(text).toContain('card.$0({ t: "A" });');
   });
 
   it('projects a call written inside a loop', () => {

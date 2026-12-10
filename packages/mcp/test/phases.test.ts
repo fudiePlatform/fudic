@@ -49,6 +49,9 @@ function component(root: string, over: Partial<Piece> = {}): Piece {
   };
 }
 
+/** A history of these events, in order: only their kind is read. */
+const lines = (...kinds: readonly string[]): UnitState['lines'] => kinds.map((kind) => ({ event: { kind } }) as unknown as UnitState['lines'][number]);
+
 /** A component with every file a finished one has. */
 const finished = {
   'src/components/app-badge/app-badge.fud': '',
@@ -100,7 +103,12 @@ describe('unitsOf', () => {
     ['tests broken', finished, { tests: { state: 'broken', passed: 0, total: 2 } }, {}, true, 'red'],
     ['criteria never run', finished, { spec: { state: 'not run' } }, {}, true, 'red'],
     ['red for the right reason', finished, { tests: { state: 'red', passed: 0, total: 2 }, spec: { state: 'fail', passed: 0, total: 2 } }, {}, true, 'view'],
-    ['tests stale', finished, { tests: { state: 'stale', last: 'pass' } }, {}, true, 'red'],
+    ['tests stale, with no run in the history', finished, { tests: { state: 'stale', last: 'pass' } }, {}, true, 'red'],
+    // Finding 118: a run that went stale keeps what it reached since the approval. A JSDoc does not send it back to red.
+    ['green, then its files changed', finished, { lines: lines('approved', 'tests', 'spec_run'), tests: { state: 'stale', last: 'pass' }, spec: { state: 'stale', last: 'pass' } }, {}, true, 'view'],
+    ['red, then a test changed', finished, { lines: lines('approved', 'tests', 'spec_run'), tests: { state: 'stale', last: 'red' }, spec: { state: 'fail', passed: 0, total: 2 } }, {}, true, 'view'],
+    ['broken, then changed', finished, { lines: lines('approved', 'tests', 'spec_run'), tests: { state: 'stale', last: 'broken' } }, {}, true, 'red'],
+    ['run before a new approval', finished, { lines: lines('tests', 'spec_run', 'approved'), tests: { state: 'stale', last: 'red' }, spec: { state: 'stale', last: 'fail' } }, {}, true, 'red'],
     ['a prop without doc', finished, {}, { documented: { doc: true, props: 2, documented: 1 } }, true, 'document'],
     ['no doc of its own', finished, {}, { documented: { doc: false, props: 0, documented: 0 } }, true, 'document'],
     ['a showcase not current', finished, {}, {}, false, 'showcase'],

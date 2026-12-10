@@ -1,5 +1,10 @@
 @code {
+  import { emit } from "@fudic/dom";
+
   function refresh() {}
+  export function change() {
+    emit("cart-changed", 1);
+  }
 }
 
 <fix-a>

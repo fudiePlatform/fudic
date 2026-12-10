@@ -1,0 +1,142 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Validación y validez · Fudic</title>
+  <meta name="description" content="Las reglas de un formulario de Fudic: las de cada campo, las del resumen, sus textos, las que se preguntan al servidor y la validez silenciosa con $valid().">
+  <link rel="canonical" href="https://fudic.dev/docs/forms/validation">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Validación y validez · Fudic">
+  <meta property="og:description" content="Errores que se muestran y validez que no hace ruido: las reglas de un formulario de Fudic.">
+  <meta property="og:url" content="https://fudic.dev/docs/forms/validation">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("forms-validation")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#field">Las reglas de un campo</a></li>
+        <li><a href="#messages">Los textos</a></li>
+        <li><a href="#summary">Errores de varios campos</a></li>
+        <li><a href="#remote">Reglas del servidor</a></li>
+        <li><a href="#validity">Validez: lo que no se muestra</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Validación y validez</h1>
+
+<p>Un formulario responde a dos preguntas distintas. <strong>¿Qué error le enseño al usuario?</strong> Depende de por dónde ha pasado. <strong>¿Cumplen los valores las reglas?</strong> La respuesta sirve, por ejemplo, para habilitar un botón sin pintar ningún mensaje. En Fudic, los errores son lo que se muestra, y la validez es silenciosa.</p>
+
+<h2 id="field">Las reglas de un campo</h2>
+
+<ui-code>
+<pre><code>form userForm
+  alias  str = ""
+    required              "Choose an alias."
+    min-length 3          "At least &#123;n&#125; characters."
+    alias-taken           "That alias is already taken."
+  web  str = ""
+    pattern web-url       "The website starts with http:// or https://."</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong>Van en orden, y la comprobación se detiene en la primera que falla.</strong> Un alias vacío dice «Choose an alias», y no se pregunta al servidor si está cogido.</li>
+  <li><strong>Salvo <code>required</code>, todas aceptan el campo vacío.</strong> <code>web</code> es opcional, pero si se escribe tiene que ser una URL.</li>
+  <li><strong>Las de serie no se importan</strong>: <code>required</code>, <code>min</code>, <code>max</code>, <code>min-length</code>, <code>max-length</code>, <code>pattern</code>… Las propias, como <code>alias-taken</code>, se declaran en el <code>.fudapi</code> (<a href="/docs/server/rules">Reglas y patrones</a>).</li>
+</ul>
+
+<h2 id="messages">Los textos</h2>
+
+<p>Una regla falla con un código, y su texto se busca en este orden: el que va al lado de la regla, el del bloque <code>messages</code> del proyecto, y si no hay ninguno, el propio código.</p>
+
+<ui-code>
+<pre><code>messages
+  required    "This field is required."
+  min-length  "At least &#123;n&#125; characters."</code></pre>
+</ui-code>
+
+<p>Los textos están en el <code>.fudapi</code>, no en el servidor: el navegador los pinta en el idioma de la página, y se traducen con el resto de la app.</p>
+
+<h2 id="summary">Errores de varios campos</h2>
+
+<p>Un error que depende de dos campos va en el <code>summary</code> del formulario o del grupo, con <code>require</code>: un código, la condición que tiene que cumplirse y su texto.</p>
+
+<ui-code>
+<pre><code>  summary
+    require same-as-name  empty alias or alias != name  "The alias cannot be your name."</code></pre>
+</ui-code>
+
+<ul>
+  <li>La condición admite campos, textos y números, comparaciones, <code>contains</code>, <code>empty</code>, <code>length</code>, <code>and</code>, <code>or</code> y <code>not</code>.</li>
+  <li>Al contrario que las reglas de un campo, los <code>require</code> se comprueban todos, y el resumen muestra todos sus errores a la vez.</li>
+  <li><code>on field</code> pinta el error en ese campo, y <code>when</code> agrupa los <code>require</code> que solo cuentan si se cumple una condición.</li>
+</ul>
+
+<h2 id="remote">Reglas del servidor</h2>
+
+<p>Saber si un alias ya está cogido necesita datos que solo tiene el servidor. Al declarar la regla, <code>runs</code> dice dónde se ejecuta:</p>
+
+<ul>
+  <li><code>both</code>: en el navegador mientras se escribe, y otra vez en el servidor al enviar.</li>
+  <li><code>server</code>: solo en el servidor, al enviar.</li>
+  <li><code>remote</code>: el navegador se la pregunta al servidor mientras se escribe, y el servidor la vuelve a ejecutar al enviar.</li>
+</ul>
+
+<ui-code>
+<pre><code>rule alias-taken
+  on field str
+  runs remote
+  fails alias-taken</code></pre>
+</ui-code>
+
+<p>Con <code>remote</code>, el navegador pregunta cuando el usuario hace una pausa, y no repite una pregunta ya hecha. Mientras espera, el campo está <code>pending()</code>, y la vista lo puede pintar:</p>
+
+<ui-code>
+<pre><code>@@if (userForm.alias.pending()) &#123;
+  &lt;small role="status"&gt;Checking…&lt;/small&gt;
+&#125;</code></pre>
+</ui-code>
+
+<p>Si la pregunta falla, por falta de red o por un <code>500</code>, el campo pasa como válido: al enviar decide el servidor.</p>
+
+<h2 id="validity">Validez: lo que no se muestra</h2>
+
+<p><code>valid()</code> en un campo y <code>$valid()</code> en el formulario dicen si los valores cumplen las reglas, sin pintar ningún error. Un botón puede seguirlas:</p>
+
+<ui-code>
+<pre><code>&lt;button type="submit" disabled=@@(!userForm.$valid())&gt;Save&lt;/button&gt;</code></pre>
+</ui-code>
+
+<p>Por defecto, la validez solo tiene en cuenta los campos por los que el usuario ya ha pasado, así que el botón nace habilitado. Con <code>validity rules</code>, cuentan todas las reglas desde el principio, y el botón nace deshabilitado.</p>
+
+<ui-note>
+  <p>En la duda, no deshabilites el botón. Un envío fallido muestra todos los errores y lleva el foco al primero. Un botón gris no dice por qué.</p>
+</ui-note>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li id="validate"><code>await userForm.$validate()</code> valida desde el código, y <code>$setErrors(&#123; … &#125;)</code> pone errores que llegan de fuera, como los de otra API.</li>
+  <li>Una respuesta del servidor que llega tarde nunca pinta el error de un valor que el usuario ya cambió.</li>
+  <li id="traps">No combines <code>validate-on submit</code>, una regla <code>remote</code> y un botón deshabilitado por <code>$valid()</code>: la regla espera al envío, y el botón no deja enviar.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" target="_blank" rel="noopener">Validación de formularios en el cliente</a>, y por qué no basta sin la del servidor.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions" target="_blank" rel="noopener">Expresiones regulares</a>: la sintaxis de los patrones.</li>
+</ul>
+
+@render pager(prev: "/docs/forms/binding", prevTitle: "Enlazar la vista", next: "/docs/forms/submitting", nextTitle: "Enviar al servidor")

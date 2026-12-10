@@ -11,7 +11,6 @@ import type {
   FormatterPort,
   LoggerPort,
   InformingPort,
-  SelectionPort,
 } from '../ports.js';
 
 export interface CommandDeps {
@@ -21,8 +20,6 @@ export interface CommandDeps {
   readonly formatter: FormatterPort;
   readonly notifications: InformingPort;
   readonly logger: LoggerPort;
-  /** Only commenting needs the selection; every other command works on the whole document. */
-  readonly selection: SelectionPort;
   /** One workbench process per component (SDD-32). */
   readonly workbenches: Workbenches;
 }

@@ -1,8 +1,14 @@
 import { defineConfig } from 'vitest/config';
+import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
+  // The real name of the folder, drive letter in upper case: VS Code opens it as `c:\`, and a
+  // module id in one case and its mock in the other are two modules (bin.test.ts).
+  root: realpathSync.native(fileURLToPath(new URL('.', import.meta.url))),
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     include: ['test/**/*.test.ts'],
     // The `new demo` end-to-end test runs a real `vite build` over the generated tree.
     testTimeout: 60_000,
@@ -31,6 +37,10 @@ export default defineConfig({
         // The style guide (SDD-79): the command, and the files it writes.
         'src/plans/guide.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         'src/plans/guide-files.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // New code is born at 100 (CLAUDE.md): the runs of fudic test and fudic spec in the history (30).
+        'src/runs.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // New code is born at 100 (CLAUDE.md): the development certificate and HTTPS (SDD-90).
+        'src/cert/**/*.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
       },
     },
   },

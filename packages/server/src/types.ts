@@ -3,6 +3,7 @@
  * made of, how the server is configured, and what it answers.
  */
 
+import type { FudDiagnostic } from '@fudic/diagnostics';
 import type { Spool, UploadLimits } from '@fudic/http/server';
 import type { ManifestHeaders } from '@fudic/transport';
 import type { RenderModule } from './render.js';
@@ -13,6 +14,11 @@ export interface AppRoute {
   readonly pattern: string;
   /** Whether the server can render it on demand: it has a render module. */
   readonly renders: boolean;
+  /**
+   * Only the paths the build prerendered are its own: any other value of its params is not the
+   * app's, page or data (`paramFallback: 'notFound'`, finding 16). Absent: false.
+   */
+  readonly prerenderedOnly?: boolean;
   /** Its `Link` values, for the `103` and the final response (SDD-73). */
   hints(): Promise<readonly string[]>;
 }
@@ -83,6 +89,12 @@ export interface ServerOptions {
   readonly bench?: boolean;
   /** Read `Forwarded` / `X-Forwarded-*` to know the public URL (SDD-81 §3.12). Default false. */
   readonly trustProxy?: boolean;
+  /**
+   * Told about what is worth a look but changes no response: today, `FUD1604`, the first request
+   * that carries proxy headers while `trustProxy` is off (SDD-90 §3.8). Default: `console.warn`
+   * with the code and the message.
+   */
+  readonly onWarning?: (diagnostic: FudDiagnostic) => void;
   /** The default `Secure` of every cookie fudic or the app sets (SDD-81 §3.11). Default true. */
   readonly secureCookies?: boolean;
   /** Signs the CSRF token (SDD-81 §3.13). In dev without one: random per process. */
@@ -90,8 +102,17 @@ export interface ServerOptions {
   readonly uploads?: Partial<UploadLimits>;
   /** Where an upload waits while its handler runs (SDD-81 §3.5). Default: memory. */
   readonly spool?: () => Spool;
-  /** Told about every error that is not an `HttpError`: in dev, the overlay. */
+  /**
+   * Told about every error that is not an `HttpError`, with its stack: in dev, the overlay and the
+   * terminal. Default: `console.error`.
+   */
   readonly onError?: (error: unknown) => void;
+  /**
+   * HTML that tells the developer about an error of the page's own render, added where the page
+   * goes out — after what was streamed, or at the end of the error page (finding 73). Dev puts
+   * its overlay here, so the page shows the error even before its client has connected.
+   */
+  readonly errorHtml?: (error: unknown) => string;
   /**
    * Before a page is rendered. Dev refuses a page whose graph has errors by throwing here, and
    * the throw is `fetch`'s rejection: the page is not served at all.
@@ -119,11 +140,15 @@ export interface FetchHooks {
 }
 
 export interface FudicServer {
+  /** Whether it was created with `trustProxy`: the Node glue reads `X-Fudic-Http2` then (SDD-90 §3.6). */
+  readonly trustProxy?: boolean;
   /** The response, or `null` when the URL is not the app's: a static file, which the host serves. */
   fetch(request: Request, hooks?: FetchHooks): Promise<Response | null>;
   /**
-   * `_error.fud` as a `404`, for a navigation nothing answered — the host calls it after its own
-   * files. `null` for anything that is not a `GET` or `HEAD` asking for HTML.
+   * The `404` of a URL nothing answered — the host calls it after its own files: `_error.fud` for
+   * a navigation, or for a client that takes any type (or sends no `Accept`) asking for a path with
+   * no extension; a problem for one that asks for JSON. `null` for anything else, and for what is
+   * not a `GET` or `HEAD`: a file is the host's.
    */
   notFound(request: Request, hooks?: FetchHooks): Promise<Response | null>;
   /**

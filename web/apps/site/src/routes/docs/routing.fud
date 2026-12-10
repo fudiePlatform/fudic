@@ -1,0 +1,87 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Rutas por carpetas · Fudic</title>
+  <meta name="description" content="Las rutas de Fudic salen de las carpetas: cada .fud de src/routes es una URL, con parámetros entre corchetes y la navegación estándar del navegador.">
+  <link rel="canonical" href="https://fudic.dev/docs/routing">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Rutas por carpetas · Fudic">
+  <meta property="og:description" content="Cada .fud de src/routes es una URL, con parámetros entre corchetes.">
+  <meta property="og:url" content="https://fudic.dev/docs/routing">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("routing")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#files">Un fichero, una URL</a></li>
+        <li><a href="#params">Parámetros</a></li>
+        <li><a href="#navigation">Navegar</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Rutas por carpetas</h1>
+
+<p>En Fudic no hay tabla de rutas: cada <code>.fud</code> dentro de <code>src/routes/</code> es una página, y su URL sale de dónde está. Cómo se escribe una página se explica en <a href="/docs/template-syntax/routes-and-layouts">Rutas y layouts</a>. Sus datos se declaran en su <code>.fudapi</code> (<a href="/docs/routing/data">Los datos de la página</a>).</p>
+
+<h2 id="files">Un fichero, una URL</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Fichero</th><th scope="col">URL</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>src/routes/index.fud</code></td><td><code>/</code></td></tr>
+    <tr><td><code>src/routes/about.fud</code></td><td><code>/about</code></td></tr>
+    <tr><td><code>src/routes/docs/index.fud</code></td><td><code>/docs</code></td></tr>
+    <tr><td><code>src/routes/blog/[slug].fud</code></td><td><code>/blog/any-post</code></td></tr>
+  </tbody>
+</table>
+
+<p>Una página se crea con la CLI: <code>fudic g page about</code>. Para una página con datos, <code>fudic g page blog/:slug --server</code> escribe también su <code>.fudapi</code>.</p>
+
+<h2 id="params">Parámetros</h2>
+
+<p>Un segmento entre corchetes, como <code>[slug]</code>, es un <strong>parámetro</strong>: casa con cualquier valor en esa posición. La página lo lee en el servidor, en <code>ctx.params.slug</code> (<a href="/docs/routing/data#ctx">El ctx de load</a>).</p>
+
+<p id="order">Si dos rutas encajan, como <code>blog/new.fud</code> y <code>blog/[slug].fud</code> con <code>/blog/new</code>, gana la que tiene un segmento fijo.</p>
+
+<h2 id="navigation">Navegar</h2>
+
+<p>Se navega con un <code>&lt;a href&gt;</code> estándar. Fudic no tiene un router en el navegador: cada página es un documento completo, así que funciona todo lo que el navegador ya sabe hacer:</p>
+
+<ul>
+  <li>el botón «atrás», que puede devolver la página tal como estaba desde la <a href="https://developer.mozilla.org/en-US/docs/Glossary/bfcache" target="_blank" rel="noopener">bfcache</a>;</li>
+  <li>abrir en otra pestaña, recargar o compartir la URL;</li>
+  <li>un lector de pantalla, que anuncia la página nueva sin código extra.</li>
+</ul>
+
+<p>La página llega pintada del servidor, y el runtime de Fudic queda en la caché del navegador. Con Service Worker, la siguiente página se pinta en el propio navegador (<a href="/docs/routing/rendering">Los modos</a>).</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><code>index.fud</code> es la raíz de su carpeta. Una página y una carpeta pueden llamarse igual: <code>docs/styles.fud</code> es <code>/docs/styles</code>, y lo de <code>docs/styles/</code> cuelga de ella.</li>
+  <li>Dos ficheros para la misma URL, como <code>about.fud</code> y <code>about/index.fud</code>, son un error (<a href="/docs/reference/diagnostics/FUD0361"><code>FUD0361</code></a>).</li>
+  <li>Un parámetro ocupa un segmento entero. No hay parámetros opcionales ni parámetros que recojan varios segmentos.</li>
+  <li><code>src/routes/_error.fud</code> no es una URL: es la <a href="/docs/routing/error-page">página de error</a>.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a" target="_blank" rel="noopener"><code>&lt;a&gt;</code></a>: el enlace con el que se navega.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL_Pattern_API" target="_blank" rel="noopener">URL Pattern API</a>: la sintaxis <code>:name</code> de los patrones de ruta, en el estándar.</li>
+</ul>
+
+@render pager(prev: "/docs/server/running", prevTitle: "El servidor", next: "/docs/routing/data", nextTitle: "Los datos de la página")

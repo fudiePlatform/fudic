@@ -25,24 +25,26 @@ export async function* page(data, io, $ioc, $props) {
       let head = '';
       if ($inline) {
         if (io.runtime !== undefined) {
+          var $integrity = function (v) { return v ? ' integrity="' + v + '"' : ''; };
           if (io.alternates !== undefined) head += io.alternates;
           if (io.runtime.boot !== '') {
-            head += '<script type="module"' + $nonce + ' src="' + io.runtime.boot + '"></script>';
+            head += '<script type="module"' + $nonce + ' src="' + io.runtime.boot + '"' + $integrity(io.runtime.bootIntegrity) + '></script>';
           }
           if (io.runtime.inline !== '') {
             head += '<script type="module"' + $nonce + '>' + io.runtime.inline + '</script>';
           } else {
-            head += '<script type="module"' + $nonce + ' src="' + io.runtime.main + '"></script>';
+            head += '<script type="module"' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';
           }
         }
       } else {
         if (io.runtime !== undefined) {
+          var $integrity = function (v) { return v ? ' integrity="' + v + '"' : ''; };
           if (io.alternates !== undefined) head += io.alternates;
           if (io.runtime.boot !== '') {
-            head += '<script type="module"' + $nonce + ' src="' + io.runtime.boot + '"></script>';
+            head += '<script type="module"' + $nonce + ' src="' + io.runtime.boot + '"' + $integrity(io.runtime.bootIntegrity) + '></script>';
           }
-          head += io.runtime.pieces.map(function (u) { return '<link rel="modulepreload"' + $nonce + ' href="' + u + '">'; }).join('');
-          head += '<script type="module"' + $nonce + ' src="' + io.runtime.main + '"></script>';
+          head += io.runtime.pieces.map(function (u) { return '<link rel="modulepreload" fetchpriority="low"' + $nonce + ' href="' + u + '">'; }).join('');
+          head += '<script type="module"' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';
         }
       }
       return head;

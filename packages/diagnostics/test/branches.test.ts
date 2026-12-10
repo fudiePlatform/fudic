@@ -35,12 +35,14 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0170({ span: S, detail: 'Unexpected token' }), 'Unexpected token'],
   [c.FUD0291({ span: S, by: 'emit' }), 'this expression cannot be subscribed'],
   [c.FUD0291({ span: S, by: 'analysis' }), 'an event handler must be a reference, a call, a lambda or a function'],
+  [c.FUD0295({ span: S, name: 'cart-ad', closest: 'cart-add' }), 'did you mean "cart-add"?'],
+  [c.FUD0295({ span: S, name: 'checkout' }), 'bus:checkout never fires'],
   [c.FUD0360({ file: F, problem: 'malformed', name: 'id' }), `Malformed route param segment "[id]" in ${F}`],
   [c.FUD0360({ file: F, problem: 'duplicate', name: 'id' }), `Duplicate route param ":id" in ${F}`],
   [c.FUD0390({ file: F, problem: 'not-json', reason: 'eof' }), `${F} is not valid JSON: eof`],
   [c.FUD0390({ file: F, problem: 'no-shell' }), 'must be an object with a "shell" array'],
   [c.FUD0390({ file: F, problem: 'resource', name: 'img' }), 'resource "img" needs a pattern and a valid policy'],
-  [c.FUD0392({ file: F, where: 'strategy', ttl: 'x' }), 'strategy().data.ttl "x" is invalid'],
+  [c.FUD0392({ file: F, where: 'load', ttl: 'x' }), 'the ttl "x" of the load line is invalid'],
   [c.FUD0392({ file: F, where: 'resource', name: 'img', ttl: 3 }), 'resource "img" has an invalid ttl "3"'],
   [c.FUD0420({ span: S, role: 'route' }), 'A route declares exactly one layout'],
   [c.FUD0420({ span: S, role: 'document' }), 'A document declares at most one layout'],
@@ -49,6 +51,8 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0421({ span: S, kind: 'nested-section' }), '@section must be a top-level node of the route'],
   [c.FUD0423({ span: S, path: '/l.fud' }), 'a layout must contain @RenderBody(): /l.fud'],
   [c.FUD0423({ span: S }), 'where does the route go?'],
+  [c.FUD0449({ file: 'l.fud' }), '"l.fud" is not a layout'],
+  [c.FUD0449({ file: 'l.fud', missing: true }), '--layout l.fud: no such file (a path from where the command runs'],
   [c.FUD0433({ span: S, problem: 'section-name' }), '@RenderSection(name) expects a bare identifier'],
   [c.FUD0433({ span: S, problem: 'missing-name' }), '@section expects a name'],
   [c.FUD0433({ span: S, problem: 'arguments', directive: '@RenderBody', allowed: [] }), '@RenderBody() takes no arguments'],
@@ -77,7 +81,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0455({ module: 'uii', libraries: ['ui', 'kit'] }), 'fudic cannot add "uii": it adds di, forms, http, i18n or a library of the workspace (ui, kit)'],
   [c.FUD0455({ module: 'uii', libraries: [] }), 'fudic cannot add "uii": it adds di, forms, http, i18n'],
   [c.FUD0456({ problem: 'name', name: 'a-b' }), 'invalid stylesheet name "a-b": letters, digits and _, starting with a letter, and no hyphen'],
-  [c.FUD0456({ problem: 'taken', name: 'theme', path: 'theme.css' }), 'the project already has a global stylesheet "theme" (theme.css)'],
+  [c.FUD0456({ problem: 'taken', name: 'theme', path: 'theme.css' }), 'the project already has a stylesheet "theme" (theme.css)'],
   [c.FUD0457({ kind: 'service', name: 'Cart' }), 'invalid service name "Cart": kebab-case, starting with a letter, e.g. "shopping-cart"'],
   [c.FUD0448({ problem: 'new-needs-name' }), 'fudic new needs a project name'],
   [c.FUD0448({ problem: 'needs-argument', command: 'accept', what: 'what the client said' }), 'fudic accept needs what the client said'],
@@ -87,6 +91,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0448({ problem: 'unknown-type', type: 'zz' }), 'fudic does not generate "zz"'],
   [c.FUD0448({ problem: 'generate-test' }), 'fudic does not generate "test" on its own'],
   [c.FUD0448({ problem: 'term-block', value: 'thn' }), 'unknown block "thn": expected given, when or then'],
+  [c.FUD0448({ problem: 'rule-runs', value: 'nope' }), 'unknown place to run "nope": expected both, server or remote'],
   [c.FUD0448({ problem: 'flow-name', value: 'Alta' }), 'invalid flow name "Alta": lowercase words joined by hyphens, like alta-de-usuario'],
   [c.FUD0448({ problem: 'route-segment', part: '[', route: '/a/[' }), 'invalid route segment "[" in "/a/["'],
   [c.FUD0448({ problem: 'unexpected-argument', command: 'translate', value: 'x' }), 'fudic translate takes no argument: "x"'],
@@ -128,7 +133,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0725({ file: F, problem: 'locales', reason: 'it is empty' }), 'fudic.json "locales" must be a non-empty array of distinct BCP 47 tags: it is empty'],
   [c.FUD0725({ file: F, problem: 'site', reason: 'it has a path' }), 'fudic.json "site" must be the origin of an http(s) URL, like "https://example.com": it has a path'],
   [c.FUD0725({ file: F, problem: 'folder', field: 'server', reason: 'it is absolute' }), 'fudic.json "server" must be a folder inside the project, like "src/server": it is absolute'],
-  [c.FUD0725({ file: F, problem: 'guide', reason: '"sheet" is missing' }), 'fudic.json "guide" must be { "sheet": "guide.css", "icon"?: "logo.svg" } with paths inside the project: "sheet" is missing'],
+  [c.FUD0725({ file: F, problem: 'guide', reason: '"sheet" or "pieces" is missing' }), 'fudic.json "guide" must be { "sheet": "guide.css" } (a whole guide) or { "pieces": "src/guide" } (files that replace the guide\'s), with an optional "icon" and paths inside the project: "sheet" or "pieces" is missing'],
   [c.FUD0725({ file: F, problem: 'early-hints' }),'fudic.json "earlyHints" must be true or false'],
   [c.FUD0725({ file: F, problem: 'css' }), 'fudic.json "css" must be "inline" (the CSS inside the page) or "link" (a file per sheet)'],
   [c.FUD0740({ file: F, name: 'theme', entry: 'x.css', problem: 'missing' }), '"x.css" does not exist.'],
@@ -170,7 +175,14 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0895({ span: S, form: 'path' }), 'an argument after a bare `@` is a name or a path'],
   [c.FUD1020({ span: S, problem: 'not-literal' }), '`t()` takes a string literal as its first argument'],
   [c.FUD1020({ span: S, problem: 'holes', missing: ['name', 'count'] }), 'a key for every hole of its message: missing `name`, `count`'],
+  [c.FUD1063({ span: S, keyword: 'type' }), '`type` needs a name'],
+  [c.FUD1063({ span: S, keyword: 'validity', values: ['rules', 'interacted'] }), '`validity` needs a value: `rules`, `interacted`'],
   [c.FUD1080({ span: S, name: 'requird', what: 'rule', candidates: [] }), 'unknown rule `requird`'],
+  [
+    c.FUD1080({ span: S, name: 'required', what: 'rule', candidates: [], missing: { pkg: '@fudic/forms', add: 'fudic add forms' } }),
+    'rule `required` comes with @fudic/forms, which is not installed: run `fudic add forms`',
+  ],
+  [c.FUD1489({ span: S, text: '80kb', rule: 'max-length' }), '`80kb` is a size, and `max-length` does not measure files'],
   [c.FUD1080({ span: S, name: 'requird', what: 'rule', candidates: ['required', 'require'] }), 'did you mean `required`, `require`?'],
   [c.FUD1083({ span: S, rule: 'min', type: 'str', accepts: ['f64'] }), 'does not apply to a `str` field'],
   [c.FUD1083({ span: S, rule: 'min', type: 'str', accepts: ['f64'], under: 'argument' }), 'does not apply to a `str` argument'],
@@ -234,6 +246,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD1540({ file: F, problem: 'continuation' }), ' is not a header fudic can continue'],
   [c.FUD1540({ file: F, problem: 'no-path' }), 'needs a path above it'],
   [c.FUD1540({ file: F, problem: 'path' }), 'only assets.headers has paths'],
+  [c.FUD1540({ file: F, problem: 'empty' }), 'this path has no headers below it'],
   [c.FUD1540({ file: F, problem: 'unreadable', name: 'EACCES' }), `${F} could not be read: EACCES`],
   [c.FUD1540({ file: F, problem: 'unreadable' }), `${F} could not be read: `],
   [c.FUD1541({ file: F, name: 'X-A', problem: 'repeated' }), 'X-A is written twice'],
@@ -249,12 +262,26 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD1546({ file: F, text: '{nonce}', problem: 'misplaced' }), "goes only inside 'nonce-{nonce}'"],
   [c.FUD1547({ file: F, directive: 'script-src', source: "'unsafe-eval'" }), "'unsafe-eval' in script-src lets in more"],
   [c.FUD1547({ file: F, directive: 'frame-ancestors' }), 'the policy has no frame-ancestors'],
+  [c.FUD1154({ span: S, tag: 'app-alert', props: ['text'] }), '<app-alert> needs the prop `text`'],
+  [c.FUD1154({ span: S, tag: 'app-alert', props: ['text', 'tone'] }), '<app-alert> needs the props `text`, `tone`'],
+  [c.FUD1155({ span: S, name: 'titel', slots: ['title', 'footer'] }), 'its slots are "title", "footer"'],
+  [c.FUD1155({ span: S, name: 'nada', slots: [] }), 'not inside a component with named slots'],
   [c.FUD1550({ file: F, problem: 'max-age' }), 'at least 31536000'],
   [c.FUD1550({ file: F, problem: 'subdomains' }), 'preload needs includeSubDomains'],
   [c.FUD1554({ file: F, reason: 'lib' }), 'a library is not served'],
   [c.FUD1554({ file: F, reason: 'no-sw' }), 'the app has no sw.json'],
   [c.FUD1561({ span: S, hook: 'beforeCreate', role: 'route' }), 'beforeCreate never runs in a route: a route always comes painted from the server, so it hydrates and is never created; use beforeHydrate'],
   [c.FUD1561({ span: S, hook: 'afterCreate', role: 'layout' }), 'afterCreate never runs in a layout: a layout always comes painted from the server, so it hydrates and is never created; use afterHydrate'],
+  [c.FUD1591({ span: S, problem: 'twice' }), 'the page already has a <link rel="stylesheet" href="fudic:css">: a page has one stylesheet, keep one marker'],
+  [c.FUD1591({ span: S, problem: 'outside-layout' }), 'goes directly inside the <head> of a layout'],
+  [c.FUD0790({ agents: ['claude', 'cursor'] }), 'fudic add agent needs the agent to configure: it writes the MCP file of claude, cursor'],
+  [c.FUD0790({ agent: 'emacs', agents: ['claude'] }), 'fudic add agent does not know "emacs"'],
+  [c.FUD1429({ tag: 'app-card', missing: ['title'], fixture: true }), 'without its required prop title: paint a case of its fixture ("fixture": "base") or give it in "props"'],
+  [c.FUD1429({ tag: 'app-card', missing: ['title', 'price'], fixture: false }), 'without its required props title, price: give them in "props"'],
+  [c.FUD1430({ file: F, tag: 'app-card', asked: 'vip', groups: ['basic'] }), 'has no services "vip"; its groups are: basic'],
+  [c.FUD1430({ file: F, tag: 'app-card', asked: 'vip', groups: [] }), 'its groups are: (none)'],
+  [c.FUD1430({ file: F, tag: 'app-card', case: 'full', groups: ['a', 'b'] }), 'has 2 groups of services and none is named after the case "full": give one of them (a, b), or name one after the case'],
+  [c.FUD1430({ file: F, tag: 'app-card', groups: ['a', 'b'] }), 'has 2 groups of services and none was given: give one of them (a, b)'],
 ];
 
 describe('every variant says its own sentence', () => {
@@ -324,5 +351,86 @@ describe('FUD1516 and FUD1517: a route painted with its fixture', () => {
   it('a name the group does not have, and a fixture that is not there', () => {
     expect(c.FUD1516({ file: F, group: 'data', name: 'x', available: ['a', 'b'] })).toEqual({ severity: 'error', code: 'FUD1516', message: 'the fixture has no data "x"; it has: [a, b]', file: F });
     expect(c.FUD1517({ file: F })).toEqual({ severity: 'error', code: 'FUD1517', message: `the route has no fixture: ${F} is not there`, file: F });
+  });
+});
+
+describe('SDD-89: the open guide', () => {
+  it('FUD1590 names the stray sheet and the pieces folder', () => {
+    expect(c.FUD1590({ file: 'src/guide/tag.css', folder: 'src/guide' })).toEqual({
+      severity: 'warning',
+      code: 'FUD1590',
+      message:
+        'src/guide/tag.css replaces no file of the style guide and no guide.css in "src/guide" imports it: ' +
+        'name it after the file it replaces, or import it from an extracted guide.css',
+      file: 'src/guide/tag.css',
+    });
+  });
+
+  it('FUD1591 is an error over the marker, in both cases', () => {
+    expect(c.FUD1591({ span: S, problem: 'twice' })).toMatchObject({ severity: 'error', code: 'FUD1591', span: S });
+    expect(c.FUD1591({ span: S, problem: 'outside-layout' }).message).toContain('fudic:css');
+  });
+
+  it('FUD1592 names the file and both packages, and says which one wins', () => {
+    expect(c.FUD1592({ file: 'apps/web/fudic.json', name: 'input.css', first: '@s/a', second: '@s/b' })).toEqual({
+      severity: 'error',
+      code: 'FUD1592',
+      message:
+        '"@s/a" and "@s/b" both extract input.css and neither depends on the other: ' +
+        '"@s/b" wins for now; keep the piece in one of them, or extract it in this project',
+      file: 'apps/web/fudic.json',
+    });
+  });
+
+  it('FUD1593 names the unknown name and the names the guide has', () => {
+    const d = c.FUD1593({ name: 'nope', names: ['tokens', 'input', 'button'] });
+    expect(d).toMatchObject({ severity: 'error', code: 'FUD1593' });
+    expect(d.message).toBe('the style guide has no "nope"; it has: tokens, input, button');
+  });
+
+  it('FUD1594 says to use --project', () => {
+    const d = c.FUD1594();
+    expect(d).toMatchObject({ severity: 'error', code: 'FUD1594' });
+    expect(d.message).toContain('--project <name>');
+  });
+
+  it('FUD1595 says to give names or --all', () => {
+    const d = c.FUD1595();
+    expect(d).toMatchObject({ severity: 'error', code: 'FUD1595' });
+    expect(d.message).toContain('name them');
+    expect(d.message).toContain('--all');
+  });
+});
+
+describe('the development certificate and the proxy (SDD-90 §3.7)', () => {
+  it('FUD1600 is an error on the file, with the reason', () => {
+    const d = c.FUD1600({ file: '~/.fudic/https/localhost.key', reason: 'EACCES' });
+    expect(d).toMatchObject({ code: 'FUD1600', severity: 'error', file: '~/.fudic/https/localhost.key' });
+    expect(d.message).toContain('EACCES');
+  });
+
+  it('FUD1601 is a warning that says how: fudic cert --trust', () => {
+    expect(c.FUD1601()).toMatchObject({ code: 'FUD1601', severity: 'warning' });
+    expect(c.FUD1601().message).toContain('fudic cert --trust');
+  });
+
+  it('FUD1602 is an error with the reason', () => {
+    const d = c.FUD1602({ reason: 'CertUtil: The operation was canceled by the user.' });
+    expect(d).toMatchObject({ code: 'FUD1602', severity: 'error' });
+    expect(d.message).toContain('CertUtil: The operation was canceled by the user.');
+  });
+
+  it('FUD1603 is information that says how to install libnss3-tools, and that OpenSSL already trusts', () => {
+    expect(c.FUD1603()).toMatchObject({ code: 'FUD1603', severity: 'info' });
+    expect(c.FUD1603().message).toContain('libnss3-tools');
+    expect(c.FUD1603().message).toContain('OpenSSL');
+  });
+
+  it('FUD1604 is a warning in the conditional: turn it on only if a TLS proxy sits in front', () => {
+    const d = c.FUD1604();
+    expect(d).toMatchObject({ code: 'FUD1604', severity: 'warning' });
+    expect(d.message).toContain('Requests carry proxy headers but serve.trustProxy is off');
+    expect(d.message).toContain('If a proxy that terminates TLS sits in front, turn serve.trustProxy on');
+    expect(d.message).toContain('would let any client fake the protocol and host');
   });
 });

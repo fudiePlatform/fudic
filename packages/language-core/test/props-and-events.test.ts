@@ -87,7 +87,7 @@ describe('the event name is projected, not invented (§4.4)', () => {
     const source = component('    <app-badge @click="@onClick"></app-badge>');
     const file = emitClient(source, 'x.fud', registry);
 
-    expect(file.text).toContain("$on('click', onClick);");
+    expect(file.text).toContain("$onChild<\"app-badge\">()('click', onClick);");
 
     // The quotes stay OUT of it. TypeScript hands the replacement range back without them, so
     // both of its ends already fall inside this one stretch — and a stretch two characters
@@ -102,10 +102,10 @@ describe('the event name is projected, not invented (§4.4)', () => {
     );
   });
 
-  it('keeps `as never` for a custom event, and outside the literal', () => {
+  it('a custom event on a component tag needs no `as never`: its type allows the name (finding 10)', () => {
     const { text } = project('<app-badge @my-press="@h"></app-badge>');
 
-    expect(text).toContain("$on('my-press' as never, h);");
+    expect(text).toContain("$onChild<\"app-badge\">()('my-press', h);");
   });
 
   it('anchors the literal when the `@` names nothing yet', () => {
@@ -113,7 +113,7 @@ describe('the event name is projected, not invented (§4.4)', () => {
     // inside of the literal becomes a completion anchor rather than a name.
     const file = project('<app-badge @="@h"></app-badge>');
 
-    expect(file.text).toContain("$on(' ', h);");
+    expect(file.text).toContain("$onChild<\"app-badge\">()(' ', h);");
     // An anchor, not a name: it offers and it does not report.
     expect(nameStretch(file)).toEqual([]);
   });

@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     // `node`, and it is a contract rather than a default: a form model that
     // needs a DOM to be tested is a form model that cannot run on the server
     // (SDD-33 §5).

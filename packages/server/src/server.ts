@@ -10,18 +10,30 @@
  *  3. only `GET` and `HEAD` go on;
  *  4. a page asked without its locale prefix: a redirect to the language that fits (SDD-58);
  *  5. a route's data endpoint (SDD-20 §4.5);
- *  6. (a page goes to any GET, as a static host serves a file; only `notFound` asks for HTML);
+ *  6. (a page goes to any GET, as a static host serves a file; `notFound` answers by `Accept`);
  *  7. `_error.fud` at its own URL (SDD-56 §4.8);
- *  8. a route: its prerendered HTML with the nonce stamped, or its render as it comes.
+ *  8. a route: its prerendered HTML as it is, or its render as it comes.
  *
  * Every page and every `_error` goes out with `page.headers` (SDD-84 §4.1), over what `load` wrote,
- * and with a nonce of its own only when those headers ask for one.
+ * and with a nonce of its own only when those headers ask for one. A prerendered page proves its
+ * scripts and styles by their hashes instead, so it can be the same on every visit and a `304`.
  *
  * `null` for anything else: a static file, the host's.
  */
 
+import { FUD1604 } from '@fudic/diagnostics';
 import { CSRF_PATH, DATA_PREFIX, ERROR_PREFIX, FN_PREFIX, RULE_PREFIX } from '@fudic/conventions';
-import { applyNonce, assetDecisionsFor, newNonce, pageHeadersFor, wantsNonce } from '@fudic/transport';
+import {
+  applyNonce,
+  assetDecisionsFor,
+  newNonce,
+  pageHeadersFor,
+  staticPage,
+  staticPageHeadersFor,
+  wantsNonce,
+  type StaticPage,
+} from '@fudic/transport';
+import { noneMatch } from './etag.js';
 import {
   classifyError,
   pageOriginOf,
@@ -32,7 +44,7 @@ import {
   type PageProblem,
 } from './errors.js';
 import { errorLocaleOf, localeOfPath, localeRedirect, withoutLocalePrefix } from './locale.js';
-import { publicRequest } from './proxy.js';
+import { hasProxyHeaders, publicRequest } from './proxy.js';
 import { matchesPattern, pageData, renderPage, type OpenedPage } from './render.js';
 import { pendingResponse, type ServerSettings } from './response.js';
 import type { AppRoute, FetchHooks, FudicServer, Handler, ServerApp, ServerOptions } from './types.js';
@@ -41,6 +53,14 @@ import type { AppRoute, FetchHooks, FudicServer, Handler, ServerApp, ServerOptio
 const FRAMES_TYPE = 'application/fud+frames';
 
 const HTML_TYPE = 'text/html; charset=utf-8';
+
+/**
+ * Whether `hostname` is this machine. A browser keeps the HSTS of `localhost` for every port, so
+ * `fudic preview --https` would turn `fudic dev` over `http:` into an error page.
+ */
+function isLoopback(hostname: string): boolean {
+  return hostname === 'localhost' || hostname.endsWith('.localhost') || hostname === '[::1]' || /^127\./u.test(hostname);
+}
 
 /** 32 random bytes, base64url: the CSRF secret of a dev process that was given none. */
 function randomSecret(): string {
@@ -51,6 +71,14 @@ function randomSecret(): string {
 /** The 404 of a URL under `/_fudic/fn/` in an app without functions. */
 function noFunction(): Response {
   return new Response(JSON.stringify({ status: 404, title: 'Not Found', detail: 'no such server function' }), {
+    status: 404,
+    headers: { 'content-type': 'application/problem+json' },
+  });
+}
+
+/** The 404 of a URL nothing answers, for a client that asked for JSON. */
+function problemNotFound(): Response {
+  return new Response(JSON.stringify({ status: 404, title: 'Not Found' }), {
     status: 404,
     headers: { 'content-type': 'application/problem+json' },
   });
@@ -74,9 +102,19 @@ function benchCriterionOf(request: Request): string | undefined {
 /** `base` + `path`, a double slash collapsed: `/app/` + `/en` → `/app/en`. */
 const underBase = (base: string, path: string): string => `${base}${path}`.replace(/\/{2,}/gu, '/');
 
-/** A stream that sends `head`, then `rest` as it comes; an error after the first byte is reported. */
-function pageBody(head: string, opened: OpenedPage, onError: ((error: unknown) => void) | undefined): ReadableStream<Uint8Array> {
+/**
+ * A stream that sends `head`, then `rest` as it comes; an error after the first byte is reported.
+ * Once the client has gone (`cancel`), what the render still hands over, or the error its abort
+ * ends in, has nowhere to go and nobody to tell.
+ */
+function pageBody(
+  head: string,
+  opened: OpenedPage,
+  onError: ((error: unknown) => void) | undefined,
+  errorHtml: ((error: unknown) => string) | undefined,
+): ReadableStream<Uint8Array> {
   const rest = opened.rest[Symbol.asyncIterator]();
+  let cancelled = false;
   return new ReadableStream<Uint8Array>({
     start(controller) {
       controller.enqueue(new TextEncoder().encode(head));
@@ -84,22 +122,45 @@ function pageBody(head: string, opened: OpenedPage, onError: ((error: unknown) =
     async pull(controller) {
       try {
         const next = await rest.next();
+        if (cancelled) return;
         if (next.done === true) controller.close();
         else controller.enqueue(next.value);
       } catch (error) {
+        if (cancelled) return;
         // After the first byte the status is out (SDD-70 §3.4): what fails now is only reported.
         onError?.(error);
+        // What was sent stays, cut where the render failed; dev says why right behind it.
+        if (errorHtml !== undefined) controller.enqueue(new TextEncoder().encode(errorHtml(error)));
         controller.close();
       }
     },
     cancel() {
+      cancelled = true;
       opened.cancel();
     },
   });
 }
 
-export function createServer(app: ServerApp, options: ServerOptions = {}): FudicServer {
+export function createServer(app: ServerApp, given: ServerOptions = {}): FudicServer {
+  // An error that is not an `HttpError` is a bug of the app, and a 500 nobody hears of is a bug
+  // nobody fixes (finding 78): without a listener of its own, it goes to the process's stderr.
+  const options: ServerOptions & Required<Pick<ServerOptions, 'onError'>> = {
+    ...given,
+    onError: given.onError ?? ((error) => console.error(error)),
+  };
   const dev = options.dev === true;
+  const onWarning = given.onWarning ?? ((d) => console.warn(`${d.code}: ${d.message}`));
+  // `FUD1604` (SDD-90 §3.8): proxy headers the server is told not to read, said once and only
+  // said — any client can send them, so they change nothing.
+  let warnedProxy = false;
+  const asReceived = (incoming: Request): Request => {
+    if (options.trustProxy === true) return publicRequest(incoming);
+    if (!warnedProxy && hasProxyHeaders(incoming.headers)) {
+      warnedProxy = true;
+      onWarning(FUD1604());
+    }
+    return incoming;
+  };
   const secret = options.secret ?? (dev ? randomSecret() : undefined);
   const settings: ServerSettings = {
     secureCookies: options.secureCookies ?? true,
@@ -112,7 +173,7 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
     ...(options.bench === true ? { bench: true } : {}),
     secureCookies: settings.secureCookies,
     ...(secret !== undefined ? { secret } : {}),
-    ...(options.onError !== undefined ? { onError: options.onError } : {}),
+    onError: options.onError,
     ...(options.uploads !== undefined ? { uploads: options.uploads } : {}),
     ...(options.spool !== undefined ? { spool: options.spool } : {}),
   });
@@ -136,12 +197,13 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
 
   /**
    * The headers a page goes out with: `page.headers` over what `load` wrote (SDD-69 §4.2), HSTS
-   * only over HTTPS (SDD-84 §4.1), and the `Link` of what is painted.
+   * only over HTTPS (SDD-84 §4.1) and never from this machine, and the `Link` of what is painted.
    */
-  const pageHeaders = (request: Request, headers: Headers, nonce: string | undefined, hints: readonly string[]): Headers => {
-    const secure = new URL(request.url).protocol === 'https:';
-    for (const [name, value] of policiesOf(nonce)) {
-      if (secure || name !== 'strict-transport-security') headers.set(name, value);
+  const pageHeaders = (request: Request, headers: Headers, policies: Headers, hints: readonly string[]): Headers => {
+    const url = new URL(request.url);
+    const hsts = url.protocol === 'https:' && !isLoopback(url.hostname);
+    for (const [name, value] of policies) {
+      if (hsts || name !== 'strict-transport-security') headers.set(name, value);
     }
     // Dev sends no page CSP (SDD-84 §4.5), and none of `load`'s either: Vite's client has no nonce.
     if (dev) headers.delete('content-security-policy');
@@ -150,10 +212,9 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
     return headers;
   };
 
-  /** The `103`: of `page.headers`, only the CSP and the `Referrer-Policy`, with the page's nonce. */
-  const hint = (hooks: FetchHooks | undefined, links: readonly string[], nonce: string | undefined): void => {
+  /** The `103`: of `page.headers`, only the CSP and the `Referrer-Policy`, as the page's. */
+  const hint = (hooks: FetchHooks | undefined, links: readonly string[], policies: Headers): void => {
     if (links.length === 0 || hooks?.earlyHints === undefined) return;
-    const policies = policiesOf(nonce);
     const csp = policies.get('content-security-policy');
     const referrer = policies.get('referrer-policy');
     hooks.earlyHints({
@@ -184,9 +245,9 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
     const page = await app.errorPage(locale);
     const nonce = nonceFor();
     const hints = page?.hints ?? [];
-    if (announce) hint(hooks, hints, nonce);
+    if (announce) hint(hooks, hints, policiesOf(nonce));
     const html = await transformed(url, await renderErrorPage(page?.module ?? null, problem, nonce ?? '', origin), true);
-    const headers = pageHeaders(request, written, nonce, hints);
+    const headers = pageHeaders(request, written, policiesOf(nonce), hints);
     headers.set('content-type', HTML_TYPE);
     return new Response(html, { status: problem.status, headers });
   };
@@ -214,16 +275,39 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
     }
   };
 
-  /** A route's page: prerendered, or rendered as it comes; a failure of `load`, its error page. */
-  /** A route's prerendered HTML with this response's nonce, or `null` when it has none. */
+  /** Each prerendered page as served without a nonce, by path, with the file it was made from. */
+  const statics = new Map<string, { readonly source: string; readonly page: StaticPage | null }>();
+  const staticOf = async (pathname: string, source: string): Promise<StaticPage | null> => {
+    const known = statics.get(pathname);
+    if (known?.source === source) return known.page;
+    const page = await staticPage(source);
+    statics.set(pathname, { source, page });
+    return page;
+  };
+
+  /**
+   * A route's prerendered HTML, or `null` when it has none. The same bytes on every visit, its
+   * scripts and styles proved by their hashes, and a `304` to a browser that has them (finding
+   * 107). A page that cannot go without a nonce goes with a new one, as a rendered page does.
+   */
   const prerenderedPage = async (route: AppRoute, pathname: string, request: Request, hooks: FetchHooks | undefined): Promise<Response | null> => {
     const prerendered = await app.prerendered(pathname);
     if (prerendered === null) return null;
-    const nonce = nonceFor();
     const hints = await route.hints();
-    hint(hooks, hints, nonce);
-    const headers = pageHeaders(request, new Headers({ 'content-type': HTML_TYPE }), nonce, hints);
-    return new Response(nonce === undefined ? prerendered : applyNonce(prerendered, nonce), { status: 200, headers });
+    const page = await staticOf(pathname, prerendered);
+    const policies = page === null ? null : staticPageHeadersFor(app.headers, page);
+    if (page === null || policies === null) {
+      const nonce = nonceFor();
+      hint(hooks, hints, policiesOf(nonce));
+      const headers = pageHeaders(request, new Headers({ 'content-type': HTML_TYPE }), policiesOf(nonce), hints);
+      return new Response(nonce === undefined ? prerendered : applyNonce(prerendered, nonce), { status: 200, headers });
+    }
+    const headers = pageHeaders(request, new Headers({ etag: page.etag }), policies, hints);
+    // What the browser has is this page: its headers again, and no body (RFC 9110 §15.4.5).
+    if (noneMatch(request.headers.get('if-none-match'), page.etag)) return new Response(null, { status: 304, headers });
+    hint(hooks, hints, policies);
+    headers.set('content-type', HTML_TYPE);
+    return new Response(page.html, { status: 200, headers });
   };
 
   const page = async (route: AppRoute, pathname: string, url: string, request: Request, hooks: FetchHooks | undefined): Promise<Response | null> => {
@@ -232,28 +316,34 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
     const benched = options.bench === true && route.renders && benchCriterionOf(request) !== undefined;
     const served = benched ? null : await prerenderedPage(route, pathname, request, hooks);
     if (served !== null) return served;
-    // No prerendered file and nothing to render it with: this route produced nothing to serve.
-    if (!route.renders) return null;
+    // No prerendered file and nothing to render it with, or a path the route does not own: this
+    // route produced nothing to serve.
+    if (!route.renders || (route.prerenderedOnly === true && !benched)) return null;
     const nonce = nonceFor();
     // A page dev refuses is not served at all: `fetch` rejects, and the host shows why.
     await options.prepare?.(route);
     const pending = pendingResponse(settings);
     let hints: readonly string[] = [];
     let failure: PageError;
+    /** What dev adds to the error page about an error of the render itself (finding 73). */
+    let tail: string | undefined;
     try {
       // The `103` before `load` runs (SDD-73 §4.1): that is its whole point.
       hints = await route.hints();
-      hint(hooks, hints, nonce);
+      hint(hooks, hints, policiesOf(nonce));
       const opened = await renderPage(await app.module(route.pattern), route.pattern, pathname, nonce ?? '', request, pending, options.onError);
-      const headers = pageHeaders(request, new Headers(pending.headers), nonce, hints);
+      const headers = pageHeaders(request, new Headers(pending.headers), policiesOf(nonce), hints);
       headers.set('content-type', HTML_TYPE);
       if (opened.whole) return new Response(await transformed(url, opened.head, true), { status: pending.status, headers });
       // What decides the status has run once the head is in; the rest goes out as it is rendered.
       const head = await transformed(url, opened.head, false);
-      return new Response(pageBody(head, opened, options.onError), { status: pending.status, headers });
+      return new Response(pageBody(head, opened, options.onError, options.errorHtml), { status: pending.status, headers });
     } catch (error) {
       failure = classifyError(error, dev);
-      if (failure.kind === 'error' && failure.unexpected) options.onError?.(error);
+      if (failure.kind === 'error' && failure.unexpected) {
+        options.onError?.(error);
+        tail = options.errorHtml?.(error);
+      }
     }
     // What `load` or `layout` threw (SDD-56 §4.8), with what it wrote before (SDD-69 §4.2).
     if (failure.kind === 'redirect') {
@@ -262,7 +352,11 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
       return new Response(null, { status: failure.status, headers });
     }
     const origin = pageOriginOf(request, app.base, false);
-    return errorPage(request, url, failure.problem, origin, localeOfPath(pathname, locales), hooks, new Headers(pending.headers), false);
+    const shown = await errorPage(request, url, failure.problem, origin, localeOfPath(pathname, locales), hooks, new Headers(pending.headers), false);
+    if (tail === undefined) return shown;
+    const headers = new Headers(shown.headers);
+    headers.delete('content-length');
+    return new Response(`${await shown.text()}${tail}`, { status: shown.status, headers });
   };
 
   const refererPath = (request: Request): string | undefined => {
@@ -271,7 +365,7 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
   };
 
   const fetch = async (incoming: Request, hooks?: FetchHooks): Promise<Response | null> => {
-    const request = options.trustProxy === true ? publicRequest(incoming) : incoming;
+    const request = asReceived(incoming);
     const url = new URL(request.url);
     if (isFunctionPath(url.pathname)) return functions === undefined ? noFunction() : functions(request);
     if (request.method !== 'GET' && request.method !== 'HEAD') return null;
@@ -291,7 +385,10 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
     if (pathname.startsWith(DATA_PREFIX)) {
       const routePath = pathname.slice(DATA_PREFIX.length) || '/';
       const route = matchRoute(routes, routePath);
-      return route === null || !route.renders ? null : data(route, routePath, request);
+      if (route === null || !route.renders) return null;
+      // A path the build did not prerender is not the route's, its data neither.
+      if (route.prerenderedOnly === true && (await app.prerendered(routePath)) === null) return null;
+      return data(route, routePath, request);
     }
 
     // `_error.fud`'s own URL, where `errorPages` sends a call that failed (SDD-56 §4.8), in the
@@ -309,11 +406,18 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
   };
 
   const notFound = async (incoming: Request, hooks?: FetchHooks): Promise<Response | null> => {
-    const request = options.trustProxy === true ? publicRequest(incoming) : incoming;
+    const request = asReceived(incoming);
     if (request.method !== 'GET' && request.method !== 'HEAD') return null;
-    if (!(request.headers.get('accept') ?? '').includes('text/html')) return null;
+    // The app's answer and not the host's default page (finding 80): the error page for a
+    // navigation, and for a client that takes anything (`curl`, or no `Accept`) asking for a path
+    // without an extension; a problem for one that asks for JSON. A file — an image, a script,
+    // which a browser asks for with `*/*` — is the host's, as before.
     const url = new URL(request.url);
     const pathname = pathOf(url);
+    const accept = (request.headers.get('accept') ?? '').trim();
+    if (accept.includes('json') && !accept.includes('text/html')) return problemNotFound();
+    const anything = accept === '' || accept === '*/*';
+    if (!accept.includes('text/html') && !(anything && !/\.[^/]*$/u.test(pathname))) return null;
     const origin = pageOriginOf(request, app.base, false);
     return errorPage(request, `${pathname}${url.search}`, problemOfStatus(404), origin, localeOfPath(pathname, locales), hooks);
   };
@@ -332,5 +436,5 @@ export function createServer(app: ServerApp, options: ServerOptions = {}): Fudic
     return Object.keys(decided).length === 0 ? null : decided;
   };
 
-  return { fetch, notFound, staticHeaders };
+  return { fetch, notFound, staticHeaders, trustProxy: options.trustProxy === true };
 }

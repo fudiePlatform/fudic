@@ -127,6 +127,22 @@ describe('recordTestRun', () => {
   });
 });
 
+describe('the hash of the own tests of a piece (finding 101)', () => {
+  it('is taken with the snapshot, written on the tests line, and changes with the test file alone', async () => {
+    const TEST = 'src/components/a/a.test.ts';
+    const q = memoryIo({ files: { ...files, [TEST]: 'test 1' } });
+    const before = await snapshot([A, B], q);
+    // B has no test file: no hash, and its line has none.
+    expect([...(before.tests?.keys() ?? [])]).toEqual([A]);
+    await recordTestRun({ files: [{ file: TEST, pass: 1, fail: 0, broken: 0 }] }, before, q);
+    const [line] = events(q, 'src/components/a/a.fudlog');
+    expect(line).toEqual({ kind: 'tests', verdict: 'pass', passed: 1, total: 1, hash: before.hashes.get(A), tests: before.tests?.get(A) });
+    expect(before.tests?.get(A)).toMatch(/^[0-9a-f]{12}$/u);
+    q.files.set(`/project/${TEST}`, 'test 2');
+    expect((await snapshot([A], q)).tests?.get(A)).not.toBe(before.tests?.get(A));
+  });
+});
+
 describe('by default, on the disk of the working directory', () => {
   it('snapshots, records and reads the state there', async () => {
     const root = realpathSync(mkdtempSync(join(tmpdir(), 'fudic-history-cwd-')));

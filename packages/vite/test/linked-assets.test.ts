@@ -13,7 +13,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { LinkedAssets, assetSheetFrom, assetUrlFrom } from '../src/linked-assets.js';
+import { LinkedAssets, assetFile, assetSheetFrom, assetUrlFrom } from '../src/linked-assets.js';
 import type { Diagnostic } from '@fudic/compiler';
 import type { FudCode } from '@fudic/diagnostics';
 
@@ -62,6 +62,20 @@ describe('LinkedAssets — the name is a property of the bytes', () => {
     expect(new LinkedAssets('/app/').url(sheet())).toMatch(/^\/app\/assets\/theme-[\w-]{8}\.css$/u);
     // A base without its trailing slash is the same base.
     expect(new LinkedAssets('/app').url(sheet())).toBe(new LinkedAssets('/app/').url(sheet()));
+  });
+
+  it('writes a url() inside CSS under the sheet base, which in dev is the app base (finding 129)', () => {
+    // Dev names files from `/`, because Vite joins the base onto the HTML's attributes; nothing
+    // joins it onto a sheet's url(), so that one has to carry it already.
+    const dev = new LinkedAssets('/', join(root, 'public'), 'assets', false, '/app');
+    const markup = dev.url(join(root, 'logo.png'));
+    expect(markup).toMatch(/^\/assets\/logo-/u);
+    expect(dev.url(join(root, 'logo.png'), 'sheet')).toBe(`/app${markup}`);
+    expect(dev.url(join(root, 'small.svg'), 'sheet')).toMatch(/^\/app\/assets\/small-/u);
+    expect(dev.publicUrl('/site.svg', 'sheet')).toBe('/app/site.svg');
+    expect(dev.publicUrl('/site.svg')).toBe('/site.svg');
+    // In a build the two bases are one.
+    expect(new LinkedAssets('/app/').url(join(root, 'logo.png'), 'sheet')).toMatch(/^\/app\/assets\/logo-/u);
   });
 
   it('§6.6 one file, once: two passes resolving the same sheet publish a single entry', () => {
@@ -250,6 +264,40 @@ describe('assetUrlFrom', () => {
     const assets = new LinkedAssets('/');
     assetUrlFrom(assets, join(root, 'styles'))('./theme.css', 'head');
     expect(assets.shell()).toHaveLength(1);
+  });
+});
+
+/** Finding 3: a specifier that names a file of a package, as `@@acme/ui/fonts/x.woff2` does. */
+describe('assetFile', () => {
+  let app: string;
+  const pkg = (): string => join(app, 'node_modules', '@acme', 'ui');
+
+  beforeAll(() => {
+    app = mkdtempSync(join(tmpdir(), 'fudic-asset-file-'));
+    mkdirSync(join(app, 'src'), { recursive: true });
+    writeFileSync(join(app, 'src', 'logo.png'), BIG_PNG);
+    mkdirSync(join(pkg(), 'fonts'), { recursive: true });
+    mkdirSync(join(pkg(), 'secret'), { recursive: true });
+    writeFileSync(
+      join(pkg(), 'package.json'),
+      JSON.stringify({ name: '@acme/ui', exports: { './fonts/*': './fonts/*' } }),
+    );
+    writeFileSync(join(pkg(), 'fonts', 'x.woff2'), 'font');
+    writeFileSync(join(pkg(), 'secret', 'y.woff2'), 'font');
+  });
+
+  it('a file next to the `.fud` is the one it names', () => {
+    expect(assetFile(join(app, 'src'), 'logo.png')).toBe(join(app, 'src', 'logo.png'));
+  });
+
+  it('a package name goes through its `exports`, the query kept', () => {
+    expect(assetFile(join(app, 'src'), '@acme/ui/fonts/x.woff2')).toBe(join(pkg(), 'fonts', 'x.woff2'));
+    expect(assetFile(join(app, 'src'), '@acme/ui/fonts/x.woff2?url')).toBe(join(pkg(), 'fonts', 'x.woff2') + '?url');
+  });
+
+  it('what the package does not publish, or a `./` path, stays relative: FUD0363 reports it', () => {
+    expect(assetFile(join(app, 'src'), '@acme/ui/secret/y.woff2')).toBe(join(app, 'src', '@acme/ui/secret/y.woff2'));
+    expect(assetFile(join(app, 'src'), './nope.png')).toBe(join(app, 'src', 'nope.png'));
   });
 });
 

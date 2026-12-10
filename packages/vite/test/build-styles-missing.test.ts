@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { build, createServer, type Rollup } from 'vite';
+import { build, createLogger, createServer, type Rollup } from 'vite';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -70,18 +70,28 @@ async function buildWith(
     writeFileSync(join(root, name), text);
   }
   const warnings: string[] = [];
-  const result = (await build({
-    root,
-    logLevel: 'silent',
-    resolve: { alias: { ...runtimeAlias } },
-    plugins: [fudic()],
-    build: {
-      write: false,
-      minify: false,
-      rollupOptions: { onwarn: (w: Rollup.RollupLog) => warnings.push(w.message) },
-    },
-  })) as unknown as { output: Parameters<typeof allCode>[0] };
-  return { warnings, code: allCode(result.output) };
+  // What the typecheck prints before the build fails with its count (SDD-35 §4.4): a failure
+  // says it too, so an assertion on the rejection reads the whole of what the author would read.
+  const printed: string[] = [];
+  const logger = createLogger('silent');
+  logger.error = (message) => void printed.push(message);
+  try {
+    const result = (await build({
+      root,
+      logLevel: 'silent',
+      customLogger: logger,
+      resolve: { alias: { ...runtimeAlias } },
+      plugins: [fudic()],
+      build: {
+        write: false,
+        minify: false,
+        rollupOptions: { onwarn: (w: Rollup.RollupLog) => warnings.push(w.message) },
+      },
+    })) as unknown as { output: Parameters<typeof allCode>[0] };
+    return { warnings, code: allCode(result.output) };
+  } catch (error) {
+    throw new Error([...printed, (error as Error).message].join('\n'));
+  }
 }
 
 describe('vite build — the project style guide', () => {

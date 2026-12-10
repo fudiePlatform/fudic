@@ -1,0 +1,129 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Enviar al servidor · Fudic</title>
+  <meta name="description" content="Cómo envía Fudic un formulario a una función de servidor con form:=, cómo lo valida el servidor y qué errores se quedan en el formulario.">
+  <link rel="canonical" href="https://fudic.dev/docs/forms/submitting">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Enviar al servidor · Fudic">
+  <meta property="og:description" content="De un submit a ctx.form: el viaje de un formulario de Fudic hasta el servidor y de vuelta.">
+  <meta property="og:url" content="https://fudic.dev/docs/forms/submitting">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("forms-submitting")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#form-send">form:=</a></li>
+        <li><a href="#declare">La función que lo recibe</a></li>
+        <li><a href="#server">Cómo lo recibe el servidor</a></li>
+        <li><a href="#catches">Los errores que se quedan en el formulario</a></li>
+        <li><a href="#wire">Cómo viaja</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Enviar al servidor</h1>
+
+<p>Un formulario válido se envía a una <a href="/docs/server/functions">función de servidor</a> del mismo <code>.fudapi</code>, y el servidor lo vuelve a validar antes de dárselo a su handler. No hay que escribir el <code>fetch</code>, ni convertir los datos, ni pintar a mano los errores del servidor.</p>
+
+<h2 id="form-send"><code>form:=</code></h2>
+
+<ui-code>
+<pre><code>&lt;link rel="server" href="./login.fudapi"&gt;
+
+&lt;form control=@@loginForm form:=@@login&gt;
+  &lt;label for="user"&gt;User&lt;/label&gt;
+  &lt;input id="user" type="text" control=@@loginForm.user&gt;
+  &lt;small error=@@loginForm.user&gt;&lt;/small&gt;
+  &lt;button type="submit"&gt;Log in&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</ui-code>
+
+<p><code>form:=@@login</code> hace que un envío válido llame a la función <code>login</code> en vez de navegar. Lo que responde llega por dos eventos (<a href="/docs/forms/events">Resultado y error</a>).</p>
+
+<h2 id="declare">La función que lo recibe</h2>
+
+<p>En el <code>.fudapi</code>, la función recibe el formulario con <code>form</code>, en lugar de argumentos:</p>
+
+<ui-code>
+<pre><code>post login
+  form loginForm
+
+form loginForm
+  user  str = ""
+    required  "Enter your user name."</code></pre>
+</ui-code>
+
+<p>En el handler, el formulario está en <code>ctx.form</code>, ya validado y con sus tipos:</p>
+
+<ui-code>
+<pre><code>import &#123; redirect &#125; from "@@fudic/http";
+import &#123; login &#125; from "fudic:routes/login";
+
+login.handle((ctx) =&gt; &#123;
+  const &#123; user &#125; = ctx.form.$value();
+  // …start the session for user
+  throw redirect("/account");
+&#125;);</code></pre>
+</ui-code>
+
+<h2 id="server">Cómo lo recibe el servidor</h2>
+
+<p>El navegador valida para avisar antes. Quien decide es el servidor, que no se fía de lo que llega:</p>
+
+<ul>
+  <li>Hace una copia nueva del formulario para esta petición, y le pone los datos con <code>$set</code>. Si falta un campo, responde <code>400</code>.</li>
+  <li>La valida con todas sus reglas, también las que solo corren en el servidor. Si falla, responde <code>422</code> con el error de cada campo.</li>
+  <li>El navegador pinta esos errores en su sitio, como si los hubiera encontrado él.</li>
+</ul>
+
+<p>Una petición hecha con <code>curl</code> pasa por las mismas reglas que la de la página.</p>
+
+<h2 id="catches">Los errores que se quedan en el formulario</h2>
+
+<p>Algunos errores son del usuario, como un email que ya existe, y no deben llevar a la página de error. <code>catches</code> dice qué status se quedan en el formulario, y por defecto son <code>400</code>, <code>409</code> y <code>422</code>.</p>
+
+<p>Un error propio del handler se declara en la función con <code>fails</code>, con su status y su texto:</p>
+
+<ui-code>
+<pre><code>put save
+  form personForm
+  fails reserved 409 "That name is reserved."</code></pre>
+</ui-code>
+
+<p>Un <code>422</code> se pinta en cada campo. Un <code>409</code>, que no es de un campo, se pinta en el resumen. En los dos casos el foco va al resumen, si tiene <code>fields</code>, o al primer campo con error.</p>
+
+<h2 id="wire">Cómo viaja</h2>
+
+<p>El formulario viaja en el formato binario de Fudic. Los nombres de los campos no viajan, porque el navegador y el servidor los conocen por la declaración, y cada valor ocupa lo que dice su tipo: un <code>u8</code>, un byte. El formato se explica entero en <a href="/docs/server/functions#wire">Funciones de servidor</a>.</p>
+
+<p>Si el formulario tiene ficheros, viaja en <code>multipart/form-data</code> (<a href="/docs/forms/files">Ficheros</a>).</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li id="json">Con <code>use json</code> en la función, el formulario viaja en JSON con los campos por su nombre, para clientes que no son una página de Fudic.</li>
+  <li id="code">La función también se llama desde el código, con el formulario: <code>await save(personForm)</code>. Valida antes de enviar.</li>
+  <li id="redirect">Un handler que lanza <code>redirect</code> lleva al usuario a otra página, con las cookies que haya puesto.</li>
+  <li id="no-js">El formulario se ve sin JavaScript, pero <code>form:=</code> necesita JavaScript para enviarse. Si tiene que funcionar sin él, escribe tú el <code>action</code>, el <code>method</code> y los <code>name</code>, sin <code>form:=</code>.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data" target="_blank" rel="noopener">Enviar los datos de un formulario</a>: <code>action</code>, <code>method</code> y <code>name</code>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/422" target="_blank" rel="noopener"><code>422 Unprocessable Content</code></a>: los datos llegan, pero no cumplen las reglas.</li>
+</ul>
+
+@render pager(prev: "/docs/forms/validation", prevTitle: "Validación y validez", next: "/docs/forms/events", nextTitle: "Resultado y error")

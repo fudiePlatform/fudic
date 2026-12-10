@@ -5,7 +5,7 @@
  *  - `ssg`  prerendered at build time. Zero route JavaScript.
  *  - `sw`   rendered locally by the Service Worker from its linked chunk.
  *
- * `strategy()` in the page wins (§4.8.2); the config's `defaults` only fills in for
+ * The mode on the route's `load` line wins (§4.8.2); the config's `defaults` only fills in for
  * routes that declare nothing. When nothing is declared at all, the filesystem facts
  * decide (§4.8.3) — we know them, so `ssr` as a universal default would be a worse
  * answer. `ssr` is never inferred: a route with session or permissions says so.
@@ -94,6 +94,20 @@ export function resolveMode(
   facts: PageFacts,
   paramFallback: ParamFallback,
   file = '',
+  prerender = true,
+): ModeResult {
+  const resolved = resolveDeclared(hasParams, facts, paramFallback, file);
+  // `prerender: false` (the plugin's option): no page is written at build time. What would be
+  // `ssg` is rendered when it is asked for, as an `sw` route is — enumerated values included.
+  if (prerender || resolved.decision.mode !== 'ssg') return resolved;
+  return { decision: decision('sw', false, false, false), diagnostics: resolved.diagnostics };
+}
+
+function resolveDeclared(
+  hasParams: boolean,
+  facts: PageFacts,
+  paramFallback: ParamFallback,
+  file: string,
 ): ModeResult {
   const diagnostics: FileDiagnostic[] = [];
   if (facts.strategy.declared && facts.fallback !== undefined) {

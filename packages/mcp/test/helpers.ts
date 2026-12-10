@@ -46,6 +46,8 @@ export async function newApp(): Promise<{ readonly root: string; dispose(): void
     sw: true,
     layout: { own: '_layout' },
     target: 'static',
+    // The home as the tests know it: a page with its title, not the welcome page and its counter (CLI-33).
+    bare: true,
   };
   await apply(await planNew('demo', options, nodeReadIo()), options, nodeWriteIo());
   const root = join(work, 'demo');

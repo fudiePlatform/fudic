@@ -94,6 +94,15 @@ describe('a criterion of the bench', () => {
     expect(bench.data('d', 'routes/r')).toEqual({ value: { x: 1 } });
   });
 
+  it('hands a promise or a date of the data as it is: only a plain object is walked (finding 106)', async () => {
+    const bench = createBench();
+    const at = new Date(0);
+    bench.begin('c', { route: 'routes/r', data: [{ total: Promise.resolve(7), at }] });
+    const held = bench.data('c', 'routes/r')!.value as { total: Promise<number>; at: Date };
+    expect(await held.total).toBe(7);
+    expect(held.at).toBe(at);
+  });
+
   it('counts the answers it hands out that never arrive', () => {
     const bench = createBench();
     bench.begin('c', { answers: { search: { $later: 'never' }, save: 'ok' }, route: 'routes/r', data: [{ rows: [{ total: { $later: 'never' } }] }] });

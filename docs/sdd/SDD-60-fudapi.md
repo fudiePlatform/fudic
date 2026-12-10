@@ -148,6 +148,9 @@ fichero.
 
 ### 3.2. Tipos
 
+> **Corregido por [SDD-81](./SDD-81-ficheros.md).** Hay un tipo más, `file`, para los ficheros
+> que sube un formulario (`file[]` es una lista de ellos).
+
 | Se escribe | Significa | TS |
 |---|---|---|
 | `str` `bool` | texto, booleano | `string`, `boolean` |
@@ -354,6 +357,10 @@ continuación de la anterior (el texto de la última línea).
 
 ### 3.7. Reglas
 
+> **Corregido por [SDD-80](./SDD-80-cierre-de-formularios-y-eventos.md).** `runs` admite un
+> tercer valor, `runs remote`: la implementación va en `src/server` y el navegador le pregunta
+> mientras se escribe.
+
 ```
 rule <nombre>
   on field <tipo>+ | on group | on form
@@ -374,6 +381,9 @@ rule <nombre>
   revés, `FUD1098`. Número o tipo de argumentos mal, `FUD1084`.
 
 ### 3.8. Middlewares
+
+> **Corregido por [SDD-67](./SDD-67-binario-y-reglas-en-las-funciones.md) §8.** Un middleware
+> sin mitades es válido: lo lee el compilador, como `json`. `FUD1073` ya no se da por eso.
 
 ```
 middleware <nombre>
@@ -408,6 +418,11 @@ messages
   (`FUD1096`).
 
 ### 3.10. Librerías y built-ins
+
+> **Corregido por [SDD-81](./SDD-81-ficheros.md) y [SDD-67](./SDD-67-binario-y-reglas-en-las-funciones.md).**
+> `@fudic/forms` publica ocho reglas: las seis de abajo más `max-size` y `accept`, para los
+> ficheros (SDD-81). `csrf` tiene un parámetro, `token bool?`, que firma la cabecera contra una
+> cookie (SDD-81), y `@fudic/http` publica además `json` (SDD-67).
 
 - Un paquete publica `fudapi/` en su raíz (configurable en su `fudic.json`). El índice lee los
   `.fudapi` de la app (`src/**`) y la carpeta `fudapi/` de **cada dependencia directa** del

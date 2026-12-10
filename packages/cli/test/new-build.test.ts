@@ -11,7 +11,7 @@
 
 import { describe, expect, it, beforeAll } from 'vitest';
 import { build } from 'vite';
-import { mkdtempSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,6 +31,14 @@ const coreDist = fileURLToPath(new URL('../../core/dist/index.js', import.meta.u
 // And since SDD-85 every client chunk imports its template from `@fudic/dom` (`template`), which the
 // generated `package.json` declares and this alias stands in for.
 const domDist = fileURLToPath(new URL('../../dom/dist/index.js', import.meta.url));
+// The style guide is a dependency the plugin finds by its `fudic.json`, in `node_modules`: linked
+// there as the install would link it.
+const guidePackage = fileURLToPath(new URL('../../guide/', import.meta.url));
+/**
+ * The counter of the welcome page (CLI-33) imports `@fudic/core`: the typecheck of the build reads
+ * its types from the project's `node_modules`, as it would after `pnpm install`.
+ */
+const corePackage = fileURLToPath(new URL('../../core/', import.meta.url));
 
 describe('fudic new → vite build (§6.1)', () => {
   let output: { fileName: string; code?: string; source?: string }[];
@@ -58,6 +66,9 @@ describe('fudic new → vite build (§6.1)', () => {
     expect(runner.commands).toEqual([]); // --no-install --no-git: nothing spawned
 
     root = join(cwd, 'demo');
+    mkdirSync(join(root, 'node_modules', '@fudic'), { recursive: true });
+    symlinkSync(guidePackage, join(root, 'node_modules', '@fudic', 'guide'), 'junction');
+    symlinkSync(corePackage, join(root, 'node_modules', '@fudic', 'core'), 'junction');
 
     // A generated COMPONENT goes through the same build, wired into the generated route.
     // It has no `@code` at all, and this is what proves that costs nothing: the build emits a
@@ -99,28 +110,61 @@ describe('fudic new → vite build (§6.1)', () => {
 
     const text = String(html!.source);
     expect(text).toContain('<!DOCTYPE html>');
-    expect(text).toContain('<title>Home</title>');
-    expect(text).toContain('<h1>Home</h1>');
+    // The welcome page (CLI-33), with the counter it shows working.
+    expect(text).toContain('<title>demo: made with Fudic</title>');
+    expect(text).toContain('<h1>Your app is ready.');
+    expect(text).toContain('<app-counter');
     // The layout writes `fudic:runtime`, a marker rather than a URL, and the build answers
     // it with the bootstrap it actually emitted — under the hashed name it gave it. The
     // template used to write `/fudic-main.js` by hand, which named a file no build produces:
     // FUD0363 from the asset check and FUD0391 from the Service Worker shell, on every
     // generated project.
-    // With the response's nonce right after its type (SDD-84 §4.7), as the prerender leaves it.
-    expect(text).toMatch(/<script type="module" nonce="__FUDIC_NONCE__" src="\/fudic-(main|boot)-[0-9a-f]+\.js">/u);
+    // With the response's nonce right after its type (SDD-84 §4.7), as the prerender leaves it,
+    // and its Subresource Integrity after the name (finding 128).
+    expect(text).toMatch(/<script type="module" nonce="__FUDIC_NONCE__" src="\/fudic-(main|boot)-[0-9a-f]+\.js" integrity="sha384-/u);
     expect(text).not.toContain('"/fudic-main.js"');
   });
 
-  it('links its own style guide, pruned, with its font and its favicon (SDD-79 criterion 25)', () => {
+  it('puts @fudic/guide and the brand\'s fonts.css in the page, pruned, in one <style> (SDD-89 criteria 2, 18)', () => {
     const text = String(output.find((file) => file.fileName === 'index.html')!.source);
-    const guide = /<link rel="stylesheet" href="\/assets\/(guide-[\w-]+\.css)">/u.exec(text)?.[1];
-    expect(guide, text).toBeDefined();
-    const css = String(output.find((file) => file.fileName === `assets/${guide}`)!.source);
-    expect(css).toContain('light-dark(');
-    // The page writes text, so it names the font: the face comes, from the published copy.
-    expect(css).toMatch(/url\("?\/assets\/InterVariable-[\w-]+\.woff2"?\)/u);
-    expect(output.some((file) => /^assets\/InterVariable-[\w-]+\.woff2$/u.test(file.fileName))).toBe(true);
-    expect(text).toMatch(/<link rel="icon" href="\/assets\/logo-[\w-]+\.svg">/u);
+    expect(text).not.toContain('fudic:css');
+    expect(text).not.toMatch(/<link rel="stylesheet" href="\/assets\/guide-/u);
+    const style = /<style nonce="[^"]*">([\s\S]*?)<\/style>/u.exec(text)?.[1];
+    expect(style, text).toBeDefined();
+    expect(style).toContain('light-dark(');
+    // The page writes text, so the guide names the font, and the brand's face stays (§4.2).
+    expect(style).toContain('@font-face');
+  });
+
+  it("puts the brand's tokens.css after the guide's tokens, so the brand's value wins (CLI-41)", () => {
+    const text = String(output.find((file) => file.fileName === 'index.html')!.source);
+    const style = /<style nonce="[^"]*">([\s\S]*?)<\/style>/u.exec(text)![1]!;
+    const accents = [...style.matchAll(/--guide-accent:/gu)].map((m) => m.index);
+    expect(accents).toHaveLength(2);
+    // The guide's comes with the rest of its tokens, the brand's after them.
+    expect(style.indexOf('--guide-space-1:')).toBeLessThan(accents[1]!);
+    expect(style.lastIndexOf('--guide-space-1:')).toBeLessThan(accents[1]!);
+  });
+
+  it('publishes the favicon and the font with a hash; the preload and the url() name the same file (SDD-89 criterion 3)', () => {
+    const text = String(output.find((file) => file.fileName === 'index.html')!.source);
+    expect(text).toMatch(/<link rel="icon" href="\/assets\/favicon-[\w-]+\.svg">/u);
+    const font = /<link\s+rel="preload"\s+href="(\/assets\/inter-tight-wght-400-600-[\w-]+\.woff2)"\s+as="font"\s+type="font\/woff2"\s+crossorigin>/u.exec(text)?.[1];
+    expect(font, text).toBeDefined();
+    expect(text).toContain(`url(${font})`);
+    expect(output.some((file) => font!.endsWith(file.fileName))).toBe(true);
+    expect(output.some((file) => /^assets\/favicon-[\w-]+\.svg$/u.test(file.fileName))).toBe(true);
+  });
+
+  it('hints the font with as=font, its type and crossorigin, and never the favicon (SDD-89 criterion 3)', () => {
+    const manifest = JSON.parse(String(output.find((file) => file.fileName === 'fudic-routes.json')!.source)) as {
+      routes: { pattern: string; hints?: string[] }[];
+    };
+    const hints = manifest.routes.find((r) => r.pattern === '/')!.hints ?? [];
+    expect(hints.some((h) => /^<\/assets\/inter-tight-wght-400-600-[\w-]+\.woff2>; rel=preload; as=font; type="font\/woff2"; crossorigin$/u.test(h))).toBe(true);
+    expect(hints.join('\n')).not.toContain('favicon');
+    // The sheet is in the page: no hint of one.
+    expect(hints.some((h) => h.includes('as=style'))).toBe(false);
   });
 
   it('publishes the route in the manifest', () => {
@@ -140,4 +184,66 @@ describe('fudic new → vite build (§6.1)', () => {
     // run is inert, not something the emit chokes on.
     expect(output.some((file) => /^assets\/h\/app-button-.*\.js$/u.test(file.fileName))).toBe(true);
   });
+});
+
+describe('fudic new, without its font (SDD-89 criterion 4)', () => {
+  it('deleting src/brand/fonts/, fonts.css and their two lines builds with no warning, in the system font', async () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'fudic-new-nofont-'));
+    const opts: NewOptions = {
+      cwd,
+      force: false,
+      id: 'demo',
+      prefix: 'app',
+      pm: 'pnpm',
+      install: false,
+      git: false,
+      sw: true,
+      layout: { own: '_layout' },
+      target: 'static',
+    };
+    const plan = await planNew('demo', opts, nodeReadIo());
+    await apply(plan, opts, nodeWriteIo(), new RecordingRunner());
+    const root = join(cwd, 'demo');
+    mkdirSync(join(root, 'node_modules', '@fudic'), { recursive: true });
+    symlinkSync(guidePackage, join(root, 'node_modules', '@fudic', 'guide'), 'junction');
+    symlinkSync(corePackage, join(root, 'node_modules', '@fudic', 'core'), 'junction');
+
+    rmSync(join(root, 'src', 'brand', 'fonts'), { recursive: true });
+    rmSync(join(root, 'src', 'brand', 'fonts.css'));
+    const layoutFile = join(root, 'src', 'layouts', '_layout.fud');
+    const layout = readFileSync(layoutFile, 'utf8');
+    // Its two links, as the brand's README says: the preload and the stylesheet.
+    const preload = /\n *<link\s+rel="preload"[^>]*fonts\/inter-tight[^>]*>/u;
+    const stylesheet = /\n *<link rel="stylesheet" href="[^"]*fonts\.css">/u;
+    expect(layout).toMatch(preload);
+    expect(layout).toMatch(stylesheet);
+    const without = layout.replace(preload, '').replace(stylesheet, '');
+    writeFileSync(layoutFile, without);
+
+    const warnings: string[] = [];
+    const noop = (): void => {};
+    const result = (await build({
+      root,
+      logLevel: 'warn',
+      customLogger: {
+        info: noop,
+        warn: (m: string) => warnings.push(m),
+        warnOnce: (m: string) => warnings.push(m),
+        error: (m: string) => warnings.push(m),
+        clearScreen: noop,
+        hasErrorLogged: () => false,
+        hasWarned: false,
+      },
+      configFile: false,
+      resolve: { alias: { '@fudic/ssr': ssrDist, '@fudic/transport': transportDist, '@fudic/core': coreDist, '@fudic/dom': domDist } },
+      plugins: [fudic()],
+      build: { write: false, minify: false },
+    })) as unknown as { output: { fileName: string; source?: string }[] };
+    expect(warnings.filter((w) => /FUD\d{4}/u.test(w) && !w.includes('FUD0870'))).toEqual([]);
+    const text = String(result.output.find((file) => file.fileName === 'index.html')!.source);
+    expect(text).not.toContain('@font-face');
+    expect(text).not.toContain('woff2');
+    // The guide still names the font, and falls back to the system's.
+    expect(text).toMatch(/--guide-font-sans:\s*"Inter Tight",\s*"Inter Tight Fallback",[^;]*sans-serif/u);
+  }, 120_000);
 });

@@ -55,7 +55,8 @@ Referrer-Policy: strict-origin-when-cross-origin
 ```
 
 One header per line; an indented line continues the one above, joined with `; ` in the CSP and
-`, ` in the comma lists. `{nonce}` is the nonce of each response, only in `page.headers`. In
+`, ` in the comma lists. `{nonce}` is the nonce of each response, or the hashes of a prerendered page, only in
+`page.headers`. In
 `assets.headers` every rule starts with a path (`/**`, `/assets/**`, `/legacy.js`), the most
 specific path wins header by header, and an empty value sends nothing.
 

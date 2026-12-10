@@ -69,6 +69,45 @@ describe('defining a tag upgrades its instances in place', () => {
   });
 });
 
+// Finding 148: each locale compiles its own module of a component, and both define its tag.
+describe('a page of each locale sees the definitions of its locale', () => {
+  test('another locale\'s goes before the page is parsed, and comes back with a page of its own', async () => {
+    const { enterLocale } = await import('../src/upgrade.js');
+    class Es extends HTMLElement {}
+    class En extends HTMLElement {}
+    class Shared extends HTMLElement {}
+    try {
+      enterLocale('es', ['x-lang']);
+      customElements.define('x-lang', Es);
+      customElements.define('x-shared', Shared);
+      // The same locale defining it again is a mistake, and happy-dom says so as a browser does.
+      expect(() => customElements.define('x-lang', class extends HTMLElement {})).toThrow('has already been used');
+
+      enterLocale('en', ['x-lang']);
+      expect(customElements.get('x-lang')).toBeUndefined();
+      // A tag no page lists — a library's — stays.
+      expect(customElements.get('x-shared')).toBe(Shared);
+      document.body.innerHTML = '<x-lang></x-lang>';
+      const el = document.body.firstElementChild!;
+      expect(Object.getPrototypeOf(el)).toBe(HTMLElement.prototype);
+      customElements.define('x-lang', En);
+      expect(el).toBeInstanceOf(En);
+
+      enterLocale('es', ['x-lang']);
+      expect(customElements.get('x-lang')).toBe(Es);
+      enterLocale('es', ['x-lang']);
+      expect(customElements.get('x-lang')).toBe(Es);
+      // A locale that never defined it leaves it undefined; the next one that did puts its own back.
+      enterLocale('fr', ['x-lang']);
+      expect(customElements.get('x-lang')).toBeUndefined();
+      enterLocale('en', ['x-lang']);
+      expect(customElements.get('x-lang')).toBe(En);
+    } finally {
+      enterLocale(undefined, []);
+    }
+  });
+});
+
 describe('settled', () => {
   test('waits for what is tracked, whichever way it ends', async () => {
     const order: string[] = [];

@@ -13,6 +13,7 @@ import {
   builtFilesOf,
   checkAssets,
   checkEmitted,
+  acceptedHeadersOf,
   CSP_NEEDS_FILE,
   cspNeedsJson,
   dedupe,
@@ -37,8 +38,9 @@ function app(files: Readonly<Record<string, string>> = {}, sw = true): HeadersRe
 const codes = (diagnostics: readonly { readonly code: string }[]): readonly string[] => diagnostics.map((d) => d.code);
 const polyfill: CspNeed = { loads: 'inline-script', piece: 'the style polyfill' };
 const policy: CspNeed = { loads: 'policy', policy: 'fudic', piece: 'the Trusted Types policy' };
-/** What a hydrating page of the template needs. */
-const hydrating: readonly CspNeed[] = [polyfill, policy];
+const styles: CspNeed = { loads: 'inline-style', piece: 'the style modules' };
+/** What a hydrating page of the template needs: its components' styles are `<style>` elements too. */
+const hydrating: readonly CspNeed[] = [polyfill, policy, styles];
 
 describe('what the manifest carries', () => {
   it('each file by name, and the rules of assets.headers most specific first', () => {
@@ -46,13 +48,34 @@ describe('what the manifest carries', () => {
     expect(headers.page['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
     expect(headers.page['Content-Security-Policy']).toContain("script-src 'nonce-{nonce}' 'strict-dynamic'");
     expect(headers.sw).toEqual({ 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-eval'" });
-    expect(headers.assets.map((rule) => rule.pattern)).toEqual(['/assets/**', '/**']);
+    expect(headers.assets.map((rule) => rule.pattern)).toEqual(['/fudic-main-*.js', '/fudic-boot-*.js', '/assets/**', '/_fudic/**', '/**']);
   });
 
   it('dev, without the page CSP nor HSTS; the rest as it is (criterion 28)', () => {
     const headers = devHeadersOf(manifestHeadersOf(app().config));
-    expect(Object.keys(headers.page)).toEqual(['Referrer-Policy', 'Cross-Origin-Opener-Policy']);
+    expect(Object.keys(headers.page)).toEqual([
+      'Referrer-Policy',
+      'Cross-Origin-Opener-Policy',
+      'Cross-Origin-Embedder-Policy',
+      'Cross-Origin-Resource-Policy',
+      'X-Content-Type-Options',
+    ]);
     expect(headers.sw).toEqual(manifestHeadersOf(app().config).sw);
+  });
+
+  it('dev leaves out a line with an error, in any of the three files (finding 96)', () => {
+    const read = app({
+      'page.headers': 'Permissions-Policy: camera=none\nX-A: 1\n',
+      'sw.headers': "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval'\nPermissions-Policy: camera=none\n",
+      'assets.headers': '/**\n  Permissions-Policy: camera=none\n  X-B: 2\n',
+    });
+    expect(codes(read.diagnostics)).toContain('FUD1543');
+    const accepted = acceptedHeadersOf(read);
+    expect(accepted.page.map((e) => e.name)).toEqual(['X-A']);
+    expect(accepted.sw.map((e) => e.name)).toEqual(['Content-Security-Policy']);
+    expect(accepted.assets[0]!.headers.map((e) => e.name)).toEqual(['X-B']);
+    // Nothing wrong, nothing left out.
+    expect(acceptedHeadersOf(app())).toEqual(app().config);
   });
 
   it('the page CSP, or none', () => {
@@ -127,6 +150,15 @@ describe('assets.headers against the build (§3.4)', () => {
     expect(isHashedName('assets/app-adjuntos-CXRWQ5TD.js.map')).toBe(true);
     expect(isHashedName('assets/h/di-owner.ioc-Cgv3q_WR.js')).toBe(true);
     expect(isHashedName('logo.svg')).toBe(false);
+    // The runtime keeps its names under a folder with the hash: that folder changes instead.
+    expect(isHashedName('_fudic/0.0.1-689426ec/core/effect.js')).toBe(true);
+    expect(isHashedName('_fudic/0.0.1/core/effect.js')).toBe(false);
+  });
+
+  it("the runtime under /_fudic/** takes immutable without FUD1552, and fudic's paths this build lacks are no FUD1553", () => {
+    const runtime = builtFilesOf(['_fudic/0.0.1-689426ec/core/effect.js', 'assets/main-1a2B3c4D.js'], []);
+    expect(checkAssets(rules(HEADERS_TEMPLATES.assets), runtime, null)).toEqual([]);
+    expect(codes(checkAssets(rules('/nada-*.js\n  X-A: 1\n/fudic-main-*.js\n  X-A: 1\n'), runtime, null))).toEqual(['FUD1553']);
   });
 
   it('the template says nothing', () => {

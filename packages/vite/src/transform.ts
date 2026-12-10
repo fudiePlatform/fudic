@@ -18,7 +18,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import type { CspNeed } from '@fudic/config';
 import { dirname, relative, resolve } from 'node:path';
-import { assetSheetFrom, assetUrlFrom, type LinkedAssets } from './linked-assets.js';
+import { assetFile, assetSheetFrom, assetUrlFrom, type LinkedAssets } from './linked-assets.js';
 import {
   resolveDocument,
   allComponents,
@@ -38,6 +38,8 @@ import {
   inlineRuntimeMarker,
   adoptedStylesOf,
   guideAdoptionDiagnostics,
+  ownStyleCss,
+  headingDiagnostics,
   shadowSurface,
   type Diagnostic,
   type GuidePiece,
@@ -223,7 +225,16 @@ function adoptDiagnostics(graph: DocumentGraph, styles: ProjectStyles): readonly
       .names.filter(({ name }) => !choosable.has(name))
       .map(({ name, span }) => FUD0744({ span, name, choosable: [...choosable.keys()] })),
     // `FUD1440`/`FUD1441`: the guide's pieces it needs and does not adopt, and the reverse.
-    ...guideAdoptionDiagnostics(own.doc.template, styles.piecesFor(own.path), shadowSurface(graph, own.tag)),
+    ...guideAdoptionDiagnostics(
+      own.doc.template,
+      styles.piecesFor(own.path),
+      shadowSurface(graph, own.tag),
+      graph.entryMap,
+      // What it paints itself does not lack a piece (SDD-89 §3.9).
+      ownStyleCss(own.doc.head, graph.entrySource),
+    ),
+    // `FUD1445`: a heading in its shadow root, whose level the page cannot choose.
+    ...headingDiagnostics(own.doc.template, own.doc.snippets, { map: graph.entryMap, entry: own.path }),
   ];
 }
 
@@ -309,7 +320,7 @@ function emitOptionsFor(
     assetExists: (spec: string): boolean =>
       spec.startsWith('/')
         ? assets === undefined || assets.publicFile(spec) !== undefined
-        : existsSync(resolve(baseDir, spec)),
+        : existsSync(assetFile(baseDir, spec)),
     // And its URL is the host's to decide, once for the whole build (BUG-40). Absent only
     // for a caller that has no registry — then the emit falls back to an import, which is
     // the pre-BUG-40 behaviour and what the standalone emit does.
@@ -329,7 +340,7 @@ function emitOptionsFor(
     // and a project's assets are not something to load into memory on the chance one of them
     // is asked for. A file that cannot be read stays a URL, exactly as a missing one does.
     assetText: (spec: string): string | null => {
-      const file = spec.startsWith('/') ? assets?.publicFile(spec) : resolve(baseDir, spec);
+      const file = spec.startsWith('/') ? assets?.publicFile(spec) : assetFile(baseDir, spec);
       if (file === undefined) return null;
       try {
         return readFileSync(file, 'utf8');

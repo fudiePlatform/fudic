@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FUD0971, FUD0973 } from '@fudic/diagnostics';
+import type { CaseFiles } from '../src/paint.js';
 import type { BenchTarget } from '../src/target.js';
 import { slashes } from '../src/target.js';
 import { fakeBrowser, fakePage, type FakeElement, type FakePage } from './helpers/fake-page.js';
@@ -22,7 +23,7 @@ const state = vi.hoisted(() => ({
   started: [] as unknown[],
   closed: 0,
   outlines: [] as string[],
-  executed: undefined as { fixtures: Map<string, unknown>; diagnostics: unknown[] } | undefined,
+  executed: undefined as { fixtures: Map<string, unknown>; services?: Map<string, unknown>; diagnostics: unknown[] } | undefined,
 }));
 
 vi.mock('../src/project.js', () => ({
@@ -59,10 +60,10 @@ vi.mock('../src/html.js', () => ({
 }));
 
 vi.mock('../src/execute-fixtures.js', () => ({
-  executeFixtures: async () => state.executed!,
+  executeFixtures: async () => ({ services: new Map(), ...state.executed! }),
 }));
 
-const { casePage, casesOf, paintCases, renderInBrowser } = await import('../src/paint.js');
+const { casePage, casesOf, lookInBrowser, paintCases, renderInBrowser } = await import('../src/paint.js');
 
 const TARGET: BenchTarget = {
   tag: 'app-card',
@@ -94,7 +95,7 @@ afterEach(() => {
 describe('casePage: one case, its props as literals of the page', () => {
   it('each prop a const of its @code, passed as a property, $content as children', () => {
     const page = casePage(TARGET, 'case-0', { label: 'Save', count: 2, tags: ['a'], $content: '<b>x</b>' });
-    expect(page).toEqual({ source: expect.any(String) });
+    expect(page).toEqual({ source: expect.any(String), mount: 'body > app-card' });
     const { source } = page as { source: string };
     // A route that links the bench layout (SDD-88), from `routes/<tag>/<id>.fud`.
     expect(source.startsWith('<link rel="layout" href="../../_bench-layout.fud">\n')).toBe(true);
@@ -108,6 +109,19 @@ describe('casePage: one case, its props as literals of the page', () => {
     const { source } = casePage(TARGET, 'case-1', {}) as { source: string };
     expect(source).not.toContain('@code');
     expect(source).toContain('<app-card></app-card>');
+  });
+
+  it('with services, the page mounts a host that provides them, the component inside with the literals (finding 149)', () => {
+    const page = casePage(TARGET, 'case-0', { label: 'Save', $content: '<b>x</b>' }, { group: 'one-cart', count: 2 }) as Required<CaseFiles>;
+    expect(page.mount).toBe('body > bench-paint-app-card-case-0 >> app-card');
+    expect(page.host.file).toBe('components/app-card/bench-paint-app-card-case-0.fud');
+    expect(page.source).toContain('<link rel="component" href="../../components/app-card/bench-paint-app-card-case-0.fud">');
+    expect(page.source).toContain('<bench-paint-app-card-case-0></bench-paint-app-card-case-0>');
+    expect(page.host.source).toContain('import { services } from "/p/src/components/app-card.fixture";');
+    expect(page.host.source).toContain('  const label = "Save";\n');
+    expect(page.host.source).toContain('  provide(services["one-cart"][0].provide, services["one-cart"][0].use);\n');
+    expect(page.host.source).toContain('  provide(services["one-cart"][1].provide, services["one-cart"][1].use);\n');
+    expect(page.host.source).toContain('<app-card .label=@label><b>x</b></app-card>');
   });
 
   it('a value that does not come back the same from JSON names its prop', () => {
@@ -146,6 +160,15 @@ describe('paintCases: every case on its page, in one start of the project', () =
     expect(state.page!.calls.filter((c) => c === 'close')).toHaveLength(2);
     // Not asked to photograph: no screenshot.
     expect(state.page!.calls.some((c) => c.startsWith('screenshot'))).toBe(false);
+  });
+
+  it('a case with services: its host written beside its page, read and photographed inside it (finding 149)', async () => {
+    state.page = fakePage(() => ({ png: Buffer.from('PNG') }));
+    const painted = await paintCases({ target: TARGET, cases: [{ name: 'a', values: {}, services: { group: 'cart', count: 1 } }], shoot: true });
+    const inside = 'body > bench-paint-app-card-case-0 >> app-card';
+    expect(painted).toEqual([{ name: 'a', outline: `- outline of ${inside}`, html: `<html of ${inside}>`, png: Buffer.from('PNG'), errors: [] }]);
+    expect(readFileSync(`${state.dir}/components/app-card/bench-paint-app-card-case-0.fud`, 'utf8')).toContain('provide(services.cart[0].provide');
+    expect(state.page.calls).toContain(`screenshot ${inside}`);
   });
 
   it('select narrows the outline inside the host; the browser chosen reaches the project', async () => {
@@ -201,13 +224,19 @@ describe('paintCases: every case on its page, in one start of the project', () =
 describe('casesOf: the fixture, executed', () => {
   it('no fixture: no cases, nothing executed', async () => {
     state.executed = undefined;
-    expect(await casesOf({ ...TARGET, fixture: null })).toEqual({ cases: {} });
+    expect(await casesOf({ ...TARGET, fixture: null })).toEqual({ cases: {}, services: {} });
   });
 
   it('the cases of its default export', async () => {
     const cases = { primary: { label: 'Save' } };
     state.executed = { fixtures: new Map([[TARGET.fixture!, cases]]), diagnostics: [] };
-    expect(await casesOf(TARGET)).toEqual({ cases });
+    expect(await casesOf(TARGET)).toEqual({ cases, services: {} });
+  });
+
+  it('and its groups of services, when it exports them', async () => {
+    const services = { cart: [{ provide: 'cart', use: () => 1 }] };
+    state.executed = { fixtures: new Map([[TARGET.fixture!, {}]]), services: new Map([[TARGET.fixture!, services]]), diagnostics: [] };
+    expect(await casesOf(TARGET)).toEqual({ cases: {}, services });
   });
 
   it('a fixture that throws is its diagnostic', async () => {
@@ -248,6 +277,27 @@ describe('renderInBrowser: one component, a case and props on top', () => {
     expect(state.started).toEqual([expect.objectContaining({ options: { browser: 'chrome' } })]);
   });
 
+  it('services: the group asked for, or the one named after the case, or the only one (finding 149)', async () => {
+    const one = [{ provide: 'cart', use: () => 1 }];
+    const pageOf = (): string => readFileSync(`${state.dir}/components/app-bump/bench-paint-app-bump-case-0.fud`, 'utf8');
+    state.executed = { fixtures: new Map([[BUMP_FIXTURE, { diez: { value: 10 } }]]), services: new Map([[BUMP_FIXTURE, { guest: one, diez: one }]]), diagnostics: [] };
+    expect(await renderInBrowser({ component: BUMP, case: 'diez', services: 'guest' })).toMatchObject({ kind: 'rendered' });
+    expect(pageOf()).toContain('services.guest[0]');
+    expect(await renderInBrowser({ component: BUMP, case: 'diez' })).toMatchObject({ kind: 'rendered' });
+    expect(pageOf()).toContain('services.diez[0]');
+    state.executed = { fixtures: new Map([[BUMP_FIXTURE, { diez: { value: 10 } }]]), services: new Map([[BUMP_FIXTURE, { guest: one }]]), diagnostics: [] };
+    expect(await renderInBrowser({ component: BUMP, props: { value: 1 } })).toMatchObject({ kind: 'rendered' });
+    expect(pageOf()).toContain('services.guest[0]');
+  });
+
+  it('services it cannot tell: no-services, with the groups there are, and nothing started', async () => {
+    const one = [{ provide: 'cart', use: () => 1 }];
+    state.executed = { fixtures: new Map([[BUMP_FIXTURE, { diez: { value: 10 } }]]), services: new Map([[BUMP_FIXTURE, { guest: one, member: one }]]), diagnostics: [] };
+    expect(await renderInBrowser({ component: BUMP, case: 'diez', services: 'vip' })).toEqual({ kind: 'no-services', asked: 'vip', groups: ['guest', 'member'] });
+    expect(await renderInBrowser({ component: BUMP, case: 'diez' })).toEqual({ kind: 'no-services', groups: ['guest', 'member'] });
+    expect(state.started).toEqual([]);
+  });
+
   it('no case and no fixture: the props alone', async () => {
     const result = await renderInBrowser({ component: SLOTTED, props: { title: 'x' } });
     expect(result).toEqual({ kind: 'rendered', outline: '- outline of body > app-slotted', html: '<html of body > app-slotted>', png: Buffer.from('body > app-slotted'), errors: [] });
@@ -276,5 +326,30 @@ describe('renderInBrowser: one component, a case and props on top', () => {
   it('a project that does not start is its failure', async () => {
     state.failure = { diagnostic: FUD0971({ file: 'x.fud' }) };
     expect(await renderInBrowser({ component: SLOTTED })).toBe(state.failure);
+  });
+});
+
+describe('lookInBrowser: each case with the group of services named after it (finding 149)', () => {
+  const one = [{ provide: 'cart', use: () => 1 }];
+
+  it('a case named after a group is painted with it; one that cannot tell is not painted, in the order asked', async () => {
+    state.executed = {
+      fixtures: new Map([[BUMP_FIXTURE, { guest: { value: 1 }, full: { value: 2 }, member: { value: 3 } }]]),
+      services: new Map([[BUMP_FIXTURE, { guest: one, member: one }]]),
+      diagnostics: [],
+    };
+    const looked = await lookInBrowser({ component: BUMP });
+    expect(looked).toMatchObject({
+      kind: 'looked',
+      cases: ['guest', 'full', 'member'],
+      painted: [{ name: 'guest', outline: expect.any(String) }, { name: 'full', groups: ['guest', 'member'] }, { name: 'member', outline: expect.any(String) }],
+    });
+    expect(readFileSync(`${state.dir}/components/app-bump/bench-paint-app-bump-case-1.fud`, 'utf8')).toContain('services.member[0]');
+  });
+
+  it('no case can tell: nothing is started', async () => {
+    state.executed = { fixtures: new Map([[BUMP_FIXTURE, { full: { value: 2 } }]]), services: new Map([[BUMP_FIXTURE, { guest: one, member: one }]]), diagnostics: [] };
+    expect(await lookInBrowser({ component: BUMP })).toEqual({ kind: 'looked', cases: ['full'], painted: [{ name: 'full', groups: ['guest', 'member'] }] });
+    expect(state.started).toEqual([]);
   });
 });

@@ -10,11 +10,13 @@ import { basename, relative } from 'node:path';
 import { FUD1401, FUD1404, FUD1407, FUD1410, FUD1426, FUD1427 } from '@fudic/diagnostics';
 import { git, nodeIo, record, unitState } from '@fudic/history';
 import { toPosix } from '@fudic/typecheck';
+import { keepApproved } from './approved.js';
 import type { Checks } from './checks.js';
 import { locate } from './locate.js';
 import { looked } from './look.js';
 import { lookHashOf } from './look-hash.js';
 import { phasesOf } from './phases.js';
+import { stepOf } from './status.js';
 import { runPlan } from './plans.js';
 import { isFudicProject, projectOf, type Project } from './project.js';
 import type { Answer } from './respond.js';
@@ -38,6 +40,10 @@ function unitOf(path: string): string {
   return existsSync(path) && statSync(path).isDirectory() ? `${path}/${basename(path)}.fud` : path;
 }
 
+/**
+ * What was recorded, and the piece as it is after it: its phase, approval and look, and its next
+ * step. The chat does not have to ask `fudic_status` after every record.
+ */
 export async function recordEvent(project: Project, checks: Checks, input: RecordInput): Promise<Answer> {
   const { root } = project;
   if (!isFudicProject(root)) return { body: {}, diagnostics: [FUD1404({ folder: root })], failed: true };
@@ -46,12 +52,26 @@ export async function recordEvent(project: Project, checks: Checks, input: Recor
   const unit = unitOf(located.path);
   const shown = posix(relative(root, unit));
   if (!existsSync(unit)) return { body: {}, diagnostics: [FUD1401({ file: shown, reason: 'missing' })], failed: true };
+  const answer = await recorded(project, checks, input, unit, shown);
+  if (answer.failed === true) return answer;
+  const after = (await phasesOf(root, checks)).find((u) => u.piece === shown);
+  if (after === undefined) return answer;
+  const state = { phase: after.phase, approval: after.approval, ...(after.kind === 'component' ? { look: after.look } : {}) };
+  return { ...answer, body: { ...answer.body, piece: shown, state }, next: after.phase === 'done' && !after.complete ? null : stepOf(after) };
+}
+
+async function recorded(project: Project, checks: Checks, input: RecordInput, unit: string, shown: string): Promise<Answer> {
+  const { root } = project;
   const text = input.text?.trim() ?? '';
   const { cli } = await checks.fudic();
 
   switch (input.event) {
-    case 'approved':
-      return (await runPlan(cli, project, ['approve', shown], { dryRun: false })).answer;
+    case 'approved': {
+      const { answer } = await runPlan(cli, project, ['approve', shown], { dryRun: false });
+      // As the user saw it: what an expired approval is compared with (finding 47).
+      if (answer.failed !== true) keepApproved(root, shown);
+      return answer;
+    }
     case 'accepted':
       if (text === '') return { body: {}, diagnostics: [FUD1410({ event: 'accepted' })], failed: true };
       return (await runPlan(cli, project, ['accept', shown, text], { dryRun: false })).answer;

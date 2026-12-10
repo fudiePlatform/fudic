@@ -110,9 +110,14 @@ export interface ProjectConfig {
 
 /** The `guide` of a `fudic.json`. Paths relative to the project root, inside it. */
 export interface GuideConfig {
-  /** The guide's entry sheet, relative to the project root. */
-  readonly sheet: string;
-  /** The favicon every page of a project whose chain holds this guide gets. */
+  /** The guide's entry sheet, relative to the project root: a whole guide of its own. */
+  readonly sheet?: string;
+  /**
+   * A folder, relative to the project root, of files that replace by name those of the guide of
+   * the chain (SDD-89 §3.5). Exactly one of `sheet` and `pieces` is present.
+   */
+  readonly pieces?: string;
+  /** The favicon. Kept for guides that still declare one; @fudic/guide does not. */
   readonly icon?: string;
 }
 
@@ -287,22 +292,24 @@ function readGuide(fields: Record<string, unknown>, ctx: Ctx): GuideConfig | und
   if (value === null || typeof value !== 'object' || Array.isArray(value)) {
     return refuse('it is not an object');
   }
-  const { sheet, icon } = value as Record<string, unknown>;
-  if (sheet === undefined) {
-    return refuse('"sheet" is missing');
+  const { sheet, pieces, icon } = value as Record<string, unknown>;
+  if ((sheet === undefined) === (pieces === undefined)) {
+    return refuse(sheet === undefined ? '"sheet" or "pieces" is missing' : 'it has both "sheet" and "pieces"');
   }
-  const sheetPath = insidePath(sheet);
-  if ('reason' in sheetPath) {
-    return refuse(`"sheet": ${sheetPath.reason}`);
+  // Exactly one of the two: a whole guide of its own, or files that replace those of the chain's.
+  const key = sheet === undefined ? 'pieces' : 'sheet';
+  const main = insidePath(sheet ?? pieces);
+  if ('reason' in main) {
+    return refuse(`"${key}": ${main.reason}`);
   }
   if (icon === undefined) {
-    return { sheet: sheetPath.path };
+    return { [key]: main.path };
   }
   const iconPath = insidePath(icon);
   if ('reason' in iconPath) {
     return refuse(`"icon": ${iconPath.reason}`);
   }
-  return { sheet: sheetPath.path, icon: iconPath.path };
+  return { [key]: main.path, icon: iconPath.path };
 }
 
 /** A relative path that stays inside the project, kept without `./` or a trailing slash. */

@@ -75,6 +75,8 @@ export function startLiveCheck(server: ViteDevServer, root: string, checker: Che
   let timer: ReturnType<typeof setTimeout> | undefined;
   let release: ((value: CheckReport) => void) | undefined;
   let hadErrors = false;
+  /** The last check printed something: an error or a warning. */
+  let hadWarnings = false;
   /** Bumped by every check: one that a newer check overtook publishes nothing. */
   let generation = 0;
   let first = true;
@@ -99,14 +101,17 @@ export function startLiveCheck(server: ViteDevServer, root: string, checker: Che
     const failed = firstError(report);
     if (failed !== undefined) {
       server.ws.send({ type: 'error', err: failed });
-    } else if (hadErrors) {
+    } else if (hadErrors || (hadWarnings && summary.blocks.length === 0)) {
+      // Warnings gone too: the terminal would otherwise end on one that no longer exists.
       logger.info('fudic: the typecheck is clean again');
-      server.ws.send({ type: 'full-reload' });
+      // Only errors held the page back, behind the overlay.
+      if (hadErrors) server.ws.send({ type: 'full-reload' });
     } else if (first) {
       logger.info(`fudic: the typecheck is clean (${seconds(Date.now() - started)})`);
     }
     first = false;
     hadErrors = failed !== undefined;
+    hadWarnings = summary.blocks.length > 0;
 
     const done = release;
     release = undefined;
@@ -124,15 +129,27 @@ export function startLiveCheck(server: ViteDevServer, root: string, checker: Che
     timer = setTimeout(() => void run(), SETTLE_MS);
   };
 
-  const onFile = (event: string, path: string): void => {
+  const onFile = (_event: string, path: string): void => {
     const posix = toPosix(path);
     const relevant =
       inputs.has(keyOf(posix)) ||
-      // A `.fud` that appears or goes away changes the program even if nobody read it yet; so
-      // does a `.fudapi` or a `.fudspec`, and a term module the criteria may now resolve.
-      (/\.(fud|fudapi|fudspec)$/u.test(posix) && event !== 'change') ||
+      // A `.fud`, a `.fudapi` or a `.fudspec` changes the program even if nobody read it yet: one
+      // that appears, goes away — or was written in two steps, empty first, and only now says the
+      // tag the index has to know (finding 67). So does a term module the criteria may now resolve.
+      /\.(fud|fudapi|fudspec)$/u.test(posix) ||
+      // A component's fixture types its props against the `.fud` (finding 70), also a new one
+      // `fudic g component` writes while `dev` runs (finding 136).
+      /\.fixture\.ts$/u.test(posix) ||
+      // The types `dev` writes for a `.fudapi`, also a new one nobody read yet: the program takes
+      // them in only when told (finding 62, with a component's `.fudapi`).
+      /(^|\/)\.fudic\/api\//u.test(posix) ||
       /(^|\/)fudic\/terms\//u.test(posix) ||
-      /(^|\/)tsconfig(\.[^/]*)?\.json$/u.test(posix);
+      // Its `baseline` decides what a sheet or a component may use (finding 71): read on every check.
+      /(^|\/)fudic\.json$/u.test(posix) ||
+      /(^|\/)tsconfig(\.[^/]*)?\.json$/u.test(posix) ||
+      // A package installed while `dev` runs — `fudic g page --server` adds `@fudic/http` — resolves
+      // only once the checker is told (finding 142); the lockfile is the last thing an install writes.
+      /(^|\/)(package\.json|pnpm-lock\.yaml|package-lock\.json|yarn\.lock)$/u.test(posix);
     if (!relevant) return;
     checker.invalidate(posix);
     schedule();

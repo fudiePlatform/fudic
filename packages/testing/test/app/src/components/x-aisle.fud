@@ -1,0 +1,15 @@
+<link rel="component" href="./x-product.fud">
+
+@code {
+  import { inject } from "@fudic/di";
+  import { SHELF } from "../services/cart";
+
+  const shelf = inject(SHELF);
+}
+
+<x-aisle>
+  <template shadowrootmode="open">
+    <strong>@shelf</strong>
+    <x-product></x-product>
+  </template>
+</x-aisle>

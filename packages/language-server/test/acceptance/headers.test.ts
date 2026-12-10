@@ -52,7 +52,9 @@ describe('a page.headers in the editor (criterion 33)', () => {
     const uri = harness.uriOf('app/page.headers');
     const at = { start: { line: 1, character: 2 }, end: { line: 1, character: 12 } };
     const actions = (await harness.client.sendRequest(CodeActionRequest.type, { textDocument: { uri }, range: at, context: { diagnostics: [] } })) as CodeAction[];
-    expect(actions.map((a) => a.title)).toContain("Add 'nonce-{nonce}'");
+    // The repair first and preferred, before the explanation and the silences (finding 98).
+    expect(actions.map((a) => a.title)).toEqual(["Add 'nonce-{nonce}'", 'Explain FUD1545']);
+    expect(actions[0]!.isPreferred).toBe(true);
     const referrer = { start: { line: 5, character: 17 }, end: { line: 5, character: 23 } };
     const more = (await harness.client.sendRequest(CodeActionRequest.type, { textDocument: { uri }, range: referrer, context: { diagnostics: [] } })) as CodeAction[];
     expect(more.map((a) => a.title)).toContain('Silence FUD1549 on this line');

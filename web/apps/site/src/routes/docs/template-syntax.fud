@@ -1,0 +1,143 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Sintaxis de plantillas · Fudic</title>
+  <meta name="description" content="La sintaxis de plantillas de Fudic: HTML estándar con una sola marca, la &#64;, al estilo de Razor y con TypeScript. Las cuatro piezas de un proyecto y las vistas que se pintan en cualquier servidor.">
+  <link rel="canonical" href="https://fudic.dev/docs/template-syntax">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sintaxis de plantillas · Fudic">
+  <meta property="og:description" content="HTML estándar con una sola marca, la &#64;, al estilo de Razor y con TypeScript.">
+  <meta property="og:url" content="https://fudic.dev/docs/template-syntax">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("template-syntax")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#why-razor">Por qué Razor</a></li>
+        <li><a href="#at-a-glance">La @@, de un vistazo</a></li>
+        <li><a href="#pieces">Las cuatro piezas</a></li>
+        <li><a href="#view-fills-gaps">La vista rellena huecos</a></li>
+        <li><a href="#polyglot-views">Vistas políglotas</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Sintaxis de plantillas</h1>
+
+<p>Un fichero <code>.fud</code> es HTML estándar con una sola marca añadida: la <code>@@</code>. Donde hay una <code>@@</code> entra código; el resto es HTML y CSS, tal como los lee el navegador.</p>
+
+<ui-code>
+<pre><code>&lt;ul&gt;
+  @@foreach (const post of posts) key (post.id) &#123;
+    &lt;li&gt;&lt;a href=@@post.url&gt;@@post.title&lt;/a&gt;&lt;/li&gt;
+  &#125;
+&lt;/ul&gt;</code></pre>
+</ui-code>
+
+<h2 id="why-razor">Por qué Razor</h2>
+
+<p>Esta forma de escribir plantillas se llama <strong>Razor</strong>. No es de Fudic: Microsoft la creó en 2010 y desde entonces es la sintaxis de ASP.NET Core y Blazor. Angular adoptó en 2023 la misma idea para su control de flujo (<code>@@if</code>, <code>@@for</code>).</p>
+
+<p>Fudic la elige porque el HTML sigue siendo HTML. No hay directivas escondidas en atributos (<code>v-if</code>, <code>*ngIf</code>), ni HTML convertido en JavaScript (el <code>className</code> de JSX). La <code>@@</code> marca dónde entra el código, y en ningún sitio más.</p>
+
+<p>Fudic conserva la sintaxis de Razor (<code>@@if</code>, <code>@@foreach</code>, <code>@@code</code>, <code>@@RenderBody()</code>…) y cambia C# por <strong>TypeScript</strong>. El editor comprueba los tipos de la plantilla igual que los del código.</p>
+
+<h2 id="at-a-glance">La <code>@@</code>, de un vistazo</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Escribes</th><th scope="col">Qué hace</th><th scope="col">Dónde se explica</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>@@post.title</code>, <code>@@(a + b)</code></td><td>escribe un valor</td><td><a href="/docs/template-syntax/expressions">Expresiones</a></td></tr>
+    <tr><td><code>@@if</code>, <code>@@foreach</code>, <code>@@switch</code></td><td>control de flujo</td><td><a href="/docs/template-syntax/expressions">Expresiones</a></td></tr>
+    <tr><td><code>title=@@x</code>, <code>.title=@@x</code></td><td>un atributo, una prop</td><td><a href="/docs/template-syntax/attributes-and-properties">Atributos y propiedades</a></td></tr>
+    <tr><td><code>@@click=@@save</code></td><td>escucha un evento</td><td><a href="/docs/template-syntax/events">Eventos</a></td></tr>
+    <tr><td><code>ref="@@field"</code>, <code>@@raw(html)</code></td><td>el elemento, HTML sin escapar</td><td><a href="/docs/template-syntax/ref-and-raw"><code>ref</code> y <code>@@raw</code></a></td></tr>
+    <tr><td><code>@@render card(…)</code></td><td>expande un snippet</td><td><a href="/docs/template-syntax/snippets">Snippets</a></td></tr>
+    <tr><td><code>@@RenderBody()</code></td><td>el hueco de un layout</td><td><a href="/docs/template-syntax/routes-and-layouts">Rutas y layouts</a></td></tr>
+    <tr><td><code>@@await data.x &#123; … &#125;</code></td><td>pinta cuando llega un dato</td><td><a href="/docs/template-syntax/await"><code>@@await</code></a></td></tr>
+  </tbody>
+</table>
+
+<p>Una <code>@@</code> pegada a una palabra, como en <code>ana@@ejemplo.com</code>, es texto. Para una <code>@@</code> suelta, escribe <code>@@@@</code>.</p>
+
+<h2 id="pieces">Las cuatro piezas</h2>
+
+<p>Las cuatro son ficheros <code>.fud</code>. El compilador distingue cada pieza por cómo empieza:</p>
+
+<ul>
+  <li><strong>Componente</strong>: empieza con su propio tag, que envuelve un <code>&lt;template shadowrootmode&gt;</code>. Es Declarative Shadow DOM estándar.</li>
+  <li><strong>Ruta</strong>: empieza con <code>&lt;link rel="layout"&gt;</code>. Es una página, y su URL sale de dónde está el fichero.</li>
+  <li><strong>Layout</strong>: empieza con <code>&lt;!DOCTYPE html&gt;</code>. Es el documento en el que se pinta cada ruta.</li>
+  <li><strong>Snippet</strong>: declara <code>@@snippet name(…)</code>. Es un trozo de markup que se repite, sin JavaScript.</li>
+</ul>
+
+<ui-code>
+<pre><code>&lt;myapp-badge&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;span class="badge"&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/span&gt;
+  &lt;/template&gt;
+&lt;/myapp-badge&gt;</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+
+&lt;h1&gt;About us&lt;/h1&gt;</code></pre>
+</ui-code>
+
+<p>Cada pieza tiene su página: <a href="/docs/template-syntax/components">Componentes</a>, <a href="/docs/template-syntax/routes-and-layouts">Rutas y layouts</a> y <a href="/docs/template-syntax/snippets">Snippets</a>.</p>
+
+<h2 id="view-fills-gaps">La vista rellena huecos</h2>
+
+<p>En la plantilla se pueden leer valores, compararlos, combinarlos y recorrer listas, pero solo se pueden llamar las funciones de una lista cerrada:</p>
+
+<ui-code>
+<pre><code>&lt;p&gt;@@(items().filter(i =&gt; i.done).length) done&lt;/p&gt;   ✓
+&lt;p&gt;@@items().find(i =&gt; i.done).title&lt;/p&gt;             ✗ FUD1140</code></pre>
+</ui-code>
+
+<p>La lógica va en el <code>@@code</code>, en un <code>computed</code> o en los datos que trae el servidor. Los handlers de eventos no tienen esta limitación. La lista completa está en <a href="/docs/template-syntax/expressions#the-closed-list">Expresiones</a>.</p>
+
+<h2 id="polyglot-views">Vistas políglotas</h2>
+
+<p>Esa limitación existe para que una vista de Fudic se pueda pintar en servidores escritos en otros lenguajes. Hoy el servidor es Node. Los de C#, Java, Go, Rust y Python ya están diseñados.</p>
+
+<p>En la vista solo entra lo que da el mismo resultado en los seis lenguajes: <code>filter</code>, <code>map</code>, <code>reduce</code>, <code>toSorted</code> y <code>.length</code> sí; <code>find</code> no. Para lo que cada lenguaje hace a su manera, como formatear una fecha o una moneda, Fudic trae un catálogo de pipes escrito para cada lenguaje.</p>
+
+<p>Esta línea de un <code>.fud</code>:</p>
+
+<ui-code>
+<pre><code>const done = computed(() =&gt; tasks().filter(t =&gt; t.done).length);</code></pre>
+</ui-code>
+
+<p>se traduciría así en C#:</p>
+
+<ui-code>
+<pre><code>var done = (double) tasks.Where(t =&gt; t.Done).ToList().Count;</code></pre>
+</ui-code>
+
+<ui-note .kind="important">
+  <p>Solo se traduce lo que pinta el servidor. Lo que reacciona en el navegador (handlers, signals, hidratación) es siempre TypeScript.</p>
+</ui-note>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template" target="_blank" rel="noopener"><code>&lt;template&gt;</code></a>: el elemento que envuelve el shadow DOM de cada componente.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements" target="_blank" rel="noopener">Using custom elements</a>: por qué el tag de un componente lleva guion.</li>
+</ul>
+
+@render pager(prev: "/docs/architecture/server", prevTitle: "La frontera con el servidor", next: "/docs/template-syntax/components", nextTitle: "Componentes")

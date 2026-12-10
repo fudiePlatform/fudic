@@ -238,13 +238,14 @@ const LAYOUT_SKELETON = `<!DOCTYPE html>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @* The page's one stylesheet, in the page: the style guide and every sheet above, pruned. *@
+    <link rel="stylesheet" href="fudic:css?inline">
     @* Keep this line: fudic puts its scripts here. *@
     <script type="module" src="fudic:runtime"></script>
     @RenderHead()
   </head>
   <body>
     @RenderSection(\${2:nav})
-
     <main>@RenderBody()</main>
   </body>
 </html>

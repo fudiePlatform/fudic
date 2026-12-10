@@ -138,8 +138,28 @@ export function emitClientVirtual(
     emitBusReceivers(w, fudPath, busReceivers(source, doc, template.topLevel ?? new Set(), ast));
   }
   emitFormResults(w, formResults(source, doc, servers));
+  emitEmittedNames(w, doc, template.emits);
 
   return w.build(clientFileName(fudPath), 'typescript');
+}
+
+/**
+ * The names a component emits, registered for its tag (finding 10): a `@name` on that tag then
+ * receives what was emitted, as a `bus:name` does, and is typed alike.
+ *
+ * ```ts
+ * declare global { interface FudicEmits { 'site-choice': 'picked' | 'cleared'; } }
+ * ```
+ *
+ * Nothing for a page, a layout or a route, which have no tag; nothing either when a name is not a
+ * literal, the case the compiler does not pass the datum for.
+ */
+function emitEmittedNames(w: VirtualWriter, doc: StructuredDocument, emits: readonly string[] | null | undefined): void {
+  if (doc.type !== 'component-document' || doc.host === undefined || emits == null || emits.length === 0) return;
+  w.scaffold('declare global {\n  interface FudicEmits {\n');
+  w.scaffold(`    ${JSON.stringify(doc.host.name)}: ${emits.map((name) => JSON.stringify(name)).join(' | ')};\n`);
+  // `declare global` is only valid in a module, and a `@code` with no import is not one.
+  w.scaffold('  }\n}\nexport {};\n');
 }
 
 /**
@@ -260,6 +280,11 @@ export interface TemplateJs {
   readonly reactives?: ReadonlySet<string>;
   /** The names the `@code` declares at its top level, props aside: who may register on the bus. */
   readonly topLevel?: ReadonlySet<string>;
+  /**
+   * The names the `@code` emits, or `null` when one is not a literal: what a component registers
+   * in `FudicEmits` for its tag (finding 10).
+   */
+  readonly emits?: readonly string[] | null;
   /** The AST registered at a source span — the attribute values included. */
   readonly ast?: (at: Span) => FragmentAst | undefined;
   /** The pipes of the view expression at a source span (SDD-58 §4.11). */

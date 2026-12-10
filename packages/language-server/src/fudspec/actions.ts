@@ -235,7 +235,9 @@ function unknownGroupName(repair: Repair, line: string, subject: SpecSubject): r
 
   // The fixture was read off this same disk to emit FUD0950.
   const source = repair.host.read(fixtures.path)!;
-  const written = recordFixture(source, fixtures.path, [{ group, name: arg.text, value: entryValue(repair, group, subject) }], []);
+  // A component's services are an export of their own: its `export default` is its cases.
+  const own = subject.kind === 'component' ? { exported: true as const } : {};
+  const written = recordFixture(source, fixtures.path, [{ group, name: arg.text, value: entryValue(repair, group, subject), ...own }], []);
   if ('source' in written) {
     const uri = pathToUri(fixtures.path).toString();
     const all = rangeIn(repair.spec, fixtures.path, { start: 0, end: source.length }, (p) => repair.host.read(p));

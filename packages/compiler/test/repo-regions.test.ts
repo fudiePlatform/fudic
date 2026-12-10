@@ -77,7 +77,8 @@ describe('the repository has no regions left (criterion 34)', () => {
     expect(hits).toEqual([]);
   });
 
-  it('has no .fud the compiler reads a region in', () => {
+  // Every .fud of the repository, tutorials included: seconds, and more under coverage.
+  it('has no .fud the compiler reads a region in', { timeout: 60_000 }, () => {
     const hits = all.filter((f) => codesOf(readFileSync(join(repo, f), 'utf8')).includes('FUD1110'));
     expect(hits).toEqual([]);
   });

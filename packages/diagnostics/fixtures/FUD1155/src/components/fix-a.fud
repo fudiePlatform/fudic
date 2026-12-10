@@ -1,0 +1,7 @@
+<link rel="component" href="./fix-card.fud">
+
+<fix-a>
+  <template shadowrootmode="open">
+    <fix-card><span slot="titel">Card</span></fix-card>
+  </template>
+</fix-a>

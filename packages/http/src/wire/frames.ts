@@ -19,6 +19,7 @@
 import { DATA_FRAMES_TYPE } from '@fudic/conventions';
 import type { Problem } from '../errors.js';
 import { binWire } from './bin.js';
+import { markFields, markHtml } from './html.js';
 import { PROBLEM } from './problem.js';
 import type { Ty } from './ty.js';
 
@@ -165,7 +166,8 @@ export function readFrames(types: DataTypes, body: ReadableStream<Uint8Array>): 
       if (kind === HEAD) {
         const head = binWire.decodeValue(headTy(types), bytes.subarray(1)) as FramedData;
         first = false;
-        const data = { ...head.data, ...Object.fromEntries(later.map((name, i) => [name, pending[i]])) };
+        // `html` fields marked, as the server's render has them (hallazgo 40).
+        const data = { ...(markFields(types.fields, head.data) as object), ...Object.fromEntries(later.map((name, i) => [name, pending[i]])) };
         resolve(head.layout === undefined ? { data } : { data, layout: head.layout });
         return;
       }
@@ -173,7 +175,7 @@ export function readFrames(types: DataTypes, body: ReadableStream<Uint8Array>): 
       const value = bytes.subarray(2);
       keep[index]!(
         kind === OK
-          ? { ok: binWire.decodeValue(fieldTy(types, later[index]!), value) }
+          ? { ok: markHtml(fieldTy(types, later[index]!), binWire.decodeValue(fieldTy(types, later[index]!), value)) }
           : { error: binWire.decodeValue(PROBLEM, value) as Problem },
       );
     };

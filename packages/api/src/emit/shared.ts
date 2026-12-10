@@ -57,8 +57,8 @@ export function tsType(t: TypeExpr, c: EmitCtx): string {
     case 'named': {
       const name = t.name.text;
       if (name === 'str' || name === 'uuid') return 'string';
-      // HTML that crosses the contract: typed so a view may hand it to `@raw`, which escapes it,
-      // because what crosses is its text and never the mark of trust (SDD-61 §4.7).
+      // HTML the contract answers for (hallazgo 40): a view gets it marked, so `@raw` writes it as
+      // markup. A handler may return it as text: its return type is `Served<…>` of this.
       if (name === 'html') return 'import("@fudic/dom").TrustedHTML';
       if (name === 'bool') return 'boolean';
       if (name === 'date') return 'Date';

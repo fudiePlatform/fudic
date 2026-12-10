@@ -1,5 +1,5 @@
 import { ambientContainer } from './ambient.js';
-import { rootOf, state, type ContainerState, type Entry } from './container.js';
+import { live, rootOf, type ContainerState, type Entry } from './container.js';
 import { registered } from './registry.js';
 import type { Container, InjectOptions, Provider } from './types.js';
 
@@ -34,7 +34,7 @@ export function inject<T>(provider: Provider<T>, options?: InjectOptions): T | u
   if (request === undefined) {
     throw new Error(`inject(${nameOf(provider)}) outside a factory: there is no ambient container`);
   }
-  return resolve(state(request), provider, options);
+  return resolve(live(request), provider, options);
 }
 
 /** Resolve from ONE container. This is what a component's `inject(…)` compiles to. */
@@ -49,11 +49,7 @@ export function injectFrom<T>(
   provider: Provider<T>,
   options?: InjectOptions,
 ): T | undefined {
-  const from = state(container);
-  if (!from.alive) {
-    throw new Error(`container "${from.label}" is destroyed`);
-  }
-  return resolve(from, provider, options);
+  return resolve(live(container), provider, options);
 }
 
 /**

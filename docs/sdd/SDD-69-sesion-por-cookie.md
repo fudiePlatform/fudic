@@ -194,6 +194,10 @@ sid=v; Path=/; HttpOnly; Secure; SameSite=Lax
   `127.0.0.1` o `[::1]`: ahí se omite, porque el dev server y `vite preview` van por `http` y algún
   navegador no guarda una cookie `Secure` que llega por `http`. El host sale de `ctx.url`, que el
   adaptador construye con la cabecera `Host` (`functions.ts`, `toRequest`).
+
+> **Corregido por [SDD-81](./SDD-81-ficheros.md) §3.11 y [SDD-90](./SDD-90-https-en-local.md).**
+> `Secure` ya no mira el `Host`: lo decide el servidor con `secureCookies` (`true` si no se dice).
+> `fudic dev` y `fudic preview` sin HTTPS lo ponen a `false`.
 - **`Path=/`**.
 - Cualquier opción se cambia pasándola. Nada se prohíbe salvo lo que el navegador rechazaría
   (§3.1).

@@ -1,0 +1,112 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Referencia de un término · Fudic</title>
+  <meta name="description" content="Todo lo que puede llevar un término del .fudspec: cada campo de meta, lo que recibe y devuelve run, el ctx entero, cómo ejecuta Fudic cada bloque y sus códigos.">
+  <link rel="canonical" href="https://fudic.dev/docs/terms/anatomy">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Referencia de un término · Fudic">
+  <meta property="og:description" content="meta, run, el ctx entero y cómo se ejecuta cada bloque.">
+  <meta property="og:url" content="https://fudic.dev/docs/terms/anatomy">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("terms-anatomy")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#meta"><code>meta</code></a></li>
+        <li><a href="#run"><code>run</code></a></li>
+        <li><a href="#ctx">El <code>ctx</code></a></li>
+        <li><a href="#blocks">Cómo se ejecuta cada bloque</a></li>
+        <li><a href="#workbench">Lo que enseña el workbench</a></li>
+        <li><a href="#details">Detalles</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Referencia de un término</h1>
+
+<p>Todo lo que puede llevar un término, campo a campo. Para escribir el primero no hace falta nada de esto: basta con <a href="/docs/terms">Tus propios pasos</a>. Un término vive en <code>fudic/terms/&lt;block&gt;/&lt;name&gt;.js</code> y exporta <code>meta</code> y <code>run</code>.</p>
+
+<h2 id="meta"><code>meta</code></h2>
+
+<ul>
+  <li><strong><code>name</code></strong> y <strong><code>block</code></strong>: los de su fichero y su carpeta (<a href="/docs/reference/diagnostics/FUD0942"><code>FUD0942</code></a>, <a href="/docs/reference/diagnostics/FUD0943"><code>FUD0943</code></a>).</li>
+  <li><strong><code>params</code></strong>: los argumentos, en el orden en que se escriben en la línea. El tipo dice qué acepta: <code>number</code>, un número; <code>string</code>, una palabra o un texto entre comillas; <code>token</code>, una palabra; <code>element</code>, una referencia como <code>role:button/"Save"</code> o un tag.</li>
+  <li><strong><code>describe</code></strong>: una función que recibe los argumentos y devuelve la frase que sale en el workbench, <code>the cart has 3 items</code>. Sin ella, sale la línea tal cual.</li>
+  <li><strong><code>negative</code></strong>: <code>true</code> en un <code>then</code> que comprueba que algo no está, o una función que lo decide según los argumentos. Lo explica <a href="#blocks">Cómo se ejecuta cada bloque</a>.</li>
+</ul>
+
+<p><code>meta</code> tiene que ser un objeto escrito ahí mismo, con textos literales: el editor la lee sin ejecutar el módulo. Por eso marca un <code>cart-has</code> sin número, o con una palabra, mientras escribes el <code>.fudspec</code> (<a href="/docs/reference/diagnostics/FUD0947"><code>FUD0947</code></a>, <a href="/docs/reference/diagnostics/FUD0948"><code>FUD0948</code></a>).</p>
+
+<h2 id="run"><code>run</code></h2>
+
+<ui-code>
+<pre><code>run(ctx: TermContext, args: Record&lt;string, string | number&gt;): Promise&lt;&#123; pass: boolean; evidence: … &#125;&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>args</code></strong> trae los argumentos por nombre: un <code>number</code> ya como número, el resto como texto, sin comillas.</li>
+  <li><strong><code>pass</code></strong>: si se cumple. Solo cuenta en un <code>then</code>.</li>
+  <li><strong><code>evidence</code></strong>: lo que lees cuando falla. En un <code>then</code>, mejor <code>&#123; expected, actual &#125;</code> en texto: lo que buscó y lo que encontró. El workbench los enseña uno frente al otro. En un <code>given</code> o un <code>when</code>, un texto con lo que hizo.</li>
+</ul>
+
+<p>El módulo lo carga Vite, así que puede importar otros módulos de tu proyecto.</p>
+
+<h2 id="ctx">El <code>ctx</code></h2>
+
+<p><code>run</code> recibe un <code>ctx</code> por cada persona del criterio. Trae esto:</p>
+
+<ul>
+  <li><strong><code>locate(ref)</code></strong>: busca con las mismas referencias que un criterio, entrando en los shadow roots. Devuelve un <a href="https://playwright.dev/docs/api/class-locator" target="_blank" rel="noopener"><code>Locator</code></a> de Playwright. Si al usarlo encuentra más de uno, detiene el criterio (<a href="/docs/reference/diagnostics/FUD1203"><code>FUD1203</code></a>); si encuentra uno, lo marca en la captura.</li>
+  <li><strong><code>text(target)</code></strong>: el texto que ve una persona, con lo que llega por cada slot.</li>
+  <li><strong><code>act(target, gesture)</code></strong>: hace un gesto y espera a que la página termine de responder a él: peticiones, código e hidratación. Todo <code>when</code> que toca la página lo usa.</li>
+  <li><strong><code>page</code></strong>: la página de Playwright, para todo lo demás: teclado, ratón, <code>evaluate</code>, cookies.</li>
+  <li><strong><code>url</code></strong>: la URL donde se abre el criterio. <strong><code>resolve(path)</code></strong>: convierte en absoluta una ruta relativa al <code>.fudspec</code>.</li>
+  <li><strong><code>quiet()</code></strong>: espera a que la página quede quieta: sin peticiones, sin timers cortos, sin animaciones.</li>
+  <li><strong><code>clock(at)</code></strong> y <strong><code>advance(ms)</code></strong>: paran el reloj del navegador y del servidor, y lo avanzan.</li>
+  <li><strong><code>calls()</code></strong>: las llamadas al servidor que hizo el criterio, con sus argumentos y su status.</li>
+  <li><strong><code>response()</code></strong>, <strong><code>lastWhen()</code></strong>, <strong><code>reloaded()</code></strong> y <strong><code>paths()</code></strong>: devuelven, por este orden, la última respuesta del documento, las peticiones y descargas del último <code>when</code>, si la página se recargó y los valores de <code>paths</code>.</li>
+</ul>
+
+<h2 id="blocks">Cómo se ejecuta cada bloque</h2>
+
+<ol class="flow">
+  <li><strong><code>given</code></strong>, antes de abrir la página. Lo que pone (una cookie, un idioma, un reloj) ya está cuando la página carga. <code>ctx.page</code> aún no ha navegado.</li>
+  <li><strong>Se abre la página</strong>, en una pestaña nueva: ningún criterio hereda nada de otro.</li>
+  <li><strong><code>when</code></strong>, en orden. Después de cada uno, Fudic espera a que la página quede quieta, aunque el término no use <code>act</code>.</li>
+  <li><strong><code>then</code></strong>, sobre la página quieta. Si no se cumple, se vuelve a leer cada 50 ms durante 5 segundos: un texto que llega tarde no hace fallar el criterio. Un <code>then</code> con <code>negative</code> se lee una sola vez: esperar no cambia que algo no esté.</li>
+</ol>
+
+<p>Después de un <code>then</code> puede venir otro <code>when</code>. Un <code>then</code> que falla no para el criterio: siguen los pasos, y el informe enseña el primero en rojo.</p>
+
+<p>Un <code>given</code> o un <code>when</code> que no puede hacer su trabajo tiene dos salidas. Si devuelve <code>pass: false</code>, el criterio falla en ese paso, con su evidencia. Si lanza un error, el criterio se detiene con <a href="/docs/reference/diagnostics/FUD1204"><code>FUD1204</code></a> y el mensaje. En los dos casos no sigue sobre una página que no es la que crees.</p>
+
+<h2 id="workbench">Lo que enseña el workbench</h2>
+
+<ul>
+  <li><strong>La frase de <code>describe</code></strong>, en cada paso, enlazada al fichero del término y a su línea en el <code>.fudspec</code>.</li>
+  <li><strong>Un <code>then</code> que falla</strong>, con <code>expected</code> y <code>actual</code> uno frente al otro y la diferencia resaltada.</li>
+  <li><strong>La captura</strong>, con un recuadro en cada elemento que encontró <code>locate</code>, y la línea del <code>.fud</code> que lo pintó.</li>
+</ul>
+
+<p>Al guardar un término, el workbench vuelve a ejecutar los criterios abiertos (<a href="/docs/testing/workbench">El workbench</a>).</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><strong>Los errores del módulo</strong>, en cada línea del <code>.fudspec</code> que lo usa: <a href="/docs/reference/diagnostics/FUD0941"><code>FUD0941</code></a>, <code>meta</code> no es literal; <a href="/docs/reference/diagnostics/FUD0944"><code>FUD0944</code></a>, un tipo que no existe; <a href="/docs/reference/diagnostics/FUD0945"><code>FUD0945</code></a>, falta <code>run</code>; <a href="/docs/reference/diagnostics/FUD0954"><code>FUD0954</code></a>, un parámetro repetido.</li>
+  <li><strong>Los de la ejecución</strong>: <a href="/docs/reference/diagnostics/FUD1202"><code>FUD1202</code></a>, una llamada de Playwright agotó su tiempo; <a href="/docs/reference/diagnostics/FUD1203"><code>FUD1203</code></a>, una referencia ambigua; <a href="/docs/reference/diagnostics/FUD1204"><code>FUD1204</code></a>, el término lanzó; <a href="/docs/reference/diagnostics/FUD1508"><code>FUD1508</code></a>, la página no se quedó quieta.</li>
+  <li><strong>Un nombre de término en camelCase</strong> en el <code>.fudspec</code> se lee en kebab-case: <code>cartHas</code> es <code>cart-has</code>.</li>
+  <li><strong>Los tiempos</strong> (5 segundos, cada 50 ms) son fijos.</li>
+</ul>
+
+@render pager(prev: "/docs/terms/sharing", prevTitle: "Sustituir y compartir", next: "/docs/configuration", nextTitle: "fudic.json")

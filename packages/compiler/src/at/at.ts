@@ -14,6 +14,7 @@ import { type ParseResult, ok, withDiagnostics } from '../types/index.js';
 import type { Diagnostic, Node } from '../types/index.js';
 import { type LexRegion, scanParens, scanBrackets } from '../balancer/index.js';
 import type { JsRegionToken } from '../lexer/index.js';
+import { FUD0058 } from '@fudic/diagnostics';
 
 /** explicit = `@( ... )`; implicit = `@foo.bar`. Same node downstream (SDD-07). */
 /**
@@ -383,11 +384,27 @@ export function resolveTrigger(
 
   const expression = scanImplicitExpression(source, atOffset, isPipe);
   const resolution: TriggerResolution = { kind: 'implicit', expression: expression.value };
+  // A reserved word cannot start an implicit chain (finding 11): `@import` in a description used
+  // to reach Oxc as `(import)` and fail there, on the generated code, with no line in the `.fud`.
+  const reserved = RESERVED_WORDS.has(identifier)
+    ? [FUD0058({ span: span(atOffset, identEnd), word: identifier })]
+    : [];
+  const diagnostics = [...reserved, ...expression.diagnostics];
   // An unterminated group in the chain has something to say; a bare path never does.
-  return expression.diagnostics.length === 0
-    ? ok(resolution)
-    : withDiagnostics(resolution, expression.diagnostics);
+  return diagnostics.length === 0 ? ok(resolution) : withDiagnostics(resolution, diagnostics);
 }
+
+/**
+ * The reserved words of JavaScript that no expression starts with as a bare name. The control
+ * keywords never get here (`@if`, `@for`…), and `this`, `true`, `false` and `null` are values.
+ */
+const RESERVED_WORDS: ReadonlySet<string> = new Set([
+  'break', 'case', 'catch', 'class', 'const', 'continue', 'debugger', 'default', 'delete', 'do',
+  'else', 'enum', 'export', 'extends', 'finally', 'for', 'function', 'if', 'import', 'in',
+  'instanceof', 'new', 'return', 'super', 'switch', 'throw', 'try', 'typeof', 'var', 'void',
+  'while', 'with', 'yield', 'let', 'static', 'implements', 'interface', 'package', 'private',
+  'protected', 'public', 'await',
+]);
 
 /**
  * Offset just past a resolution: where the caller resumes the lexer. Convenience

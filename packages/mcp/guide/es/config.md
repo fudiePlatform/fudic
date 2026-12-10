@@ -45,8 +45,9 @@ conoce es `FUD0725`, y también lo es un valor con otra forma.
 
 ## sw.json
 
-En la raíz de una app: lo que cachea su Service Worker. **Sin `sw.json` no hay Service Worker**:
-bórralo y la app se sirve sin él. Sus campos:
+En la raíz de una app: lo que cachea su Service Worker. **Sin `sw.json` no hay Service Worker**: una
+app no tiene hasta que lo pide, con `fudic new --sw` o después `fudic_generate { kind: "sw" }`
+(`fudic g sw`), que escriben `sw.json` y `sw.headers`; bórralos y se sirve sin él. Sus campos:
 
 - `shell`: las URL exactas que se precargan al instalar, servidas por identidad. `[]` vale.
 - `resources`: clases de recursos por nombre, cada una con:
@@ -104,13 +105,18 @@ X-Custom: anything
 - `# fud-disable-next-line FUD1547: por qué` silencia un warning en la línea siguiente, como en
   cualquier fichero.
 
-`assets.headers` abre un bloque por ruta, con sus cabeceras sangradas debajo:
+`assets.headers` abre un bloque por ruta, con sus cabeceras sangradas debajo. Varias rutas, una debajo de otra, comparten un bloque:
 
 ```text path=assets.headers
 /**
   Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Cross-Origin-Resource-Policy: same-origin
 
 /assets/**
+/_fudic/**
+/fudic-main-*.js
+/fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable
 
 /legacy.js
@@ -121,15 +127,24 @@ X-Custom: anything
 - **Gana la ruta más específica, cabecera por cabecera**: una ruta sin comodines gana a cualquier
   patrón; entre patrones, el que tiene más caracteres literales; si empatan, el primero.
 - Un valor vacío no envía esa cabecera a los ficheros del bloque.
+- Una ruta sin nada sangrado debajo es `FUD1540`; una coma no separa rutas (`FUD1557`).
+- La plantilla da un año a todo lo que el build nombra con hash: `/assets/**`, el runtime
+  (`/_fudic/**`) y los scripts de cada página (`/fudic-main-*.js`, `/fudic-boot-*.js`).
 
-La plantilla de `page.headers` es la CSP estricta que pide Lighthouse:
+La plantilla de `page.headers` es la CSP estricta que pide Lighthouse, y la que HTTP Observatory puntúa más alto:
 
 ```text path=page.headers
 Content-Security-Policy:
-  default-src 'self'
+  default-src 'none'
   script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
-  style-src 'self' 'unsafe-inline'
+  style-src 'self' 'nonce-{nonce}'
+  style-src-attr 'unsafe-inline'
   img-src 'self' data:
+  font-src 'self'
+  connect-src 'self'
+  manifest-src 'self'
+  worker-src 'self'
+  form-action 'self'
   object-src 'none'
   base-uri 'none'
   frame-ancestors 'none'
@@ -137,13 +152,20 @@ Content-Security-Policy:
   trusted-types fudic
 Referrer-Policy: strict-origin-when-cross-origin
 Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: credentialless
+Cross-Origin-Resource-Policy: same-origin
+X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 ```
 
 - Para cargar imágenes de otro sitio, añádelo a `img-src`: `img-src 'self' data: https://cdn.example.com`.
+- Cada tipo de fichero que carga la página tiene su directiva, y `default-src 'none'` bloquea el resto: una fuente de otro sitio va en `font-src`, un `fetch` a otra API en `connect-src`, un formulario que envía a otro sitio en `form-action`.
+- Un `<style>` solo carga con el nonce, que fudic escribe por su cuenta; `style-src-attr 'unsafe-inline'` deja funcionar los atributos `style="…"`.
+- `Cross-Origin-Embedder-Policy: credentialless` carga lo que viene de otro origen sin cookies. Un `<iframe>` de otro sitio (un vídeo, un mapa) necesita que ese sitio envíe también la cabecera: quita la línea si la página incrusta uno.
+- `Cross-Origin-Resource-Policy: same-origin` (también en `assets.headers`) impide que otros sitios carguen tus ficheros: `cross-origin` si tienen que hacerlo.
 - Un login en un popup necesita `Cross-Origin-Opener-Policy: same-origin-allow-popups`.
 - Borra la línea de HSTS si ya la envía un proxy, o si un subdominio se sirve por HTTP.
-- En `vite dev` la página sale sin su CSP y sin HSTS; `vite preview` las envía todas.
+- En `vite dev` la página sale sin su CSP y sin HSTS; `vite preview` las envía todas, pero HSTS solo por HTTPS y nunca a la propia máquina (`localhost`): el navegador la guardaría para todos sus puertos y `fudic dev` por HTTP dejaría de abrirse.
 
 `sw.headers` lleva la política propia del worker, `script-src 'self' 'unsafe-eval'`: sin
 `'unsafe-eval'` el worker no puede enlazar los chunks de las rutas y la app se sirve sin él.
@@ -157,7 +179,7 @@ Estas las envía fudic, y escribirlas es `FUD1542`: `Content-Type`, `Content-Len
 
 | Código | Qué hacer |
 |---|---|
-| `FUD1540` | Una línea que no es cabecera: escribe `Nombre: valor`, sangra la continuación, dale su ruta en `assets.headers`. |
+| `FUD1540` | Una línea que no es cabecera: escribe `Nombre: valor`, sangra la continuación, dale su ruta en `assets.headers`, pon cabeceras bajo una ruta. |
 | `FUD1541` | Una cabecera repetida, o un nombre o valor fuera de ASCII imprimible: deja una, renómbrala. |
 | `FUD1542` | Esa cabecera la envía fudic: quita la línea. |
 | `FUD1543` | La cabecera no admite ese valor: escribe uno de los que da el mensaje. En `page.headers` y `sw.headers`, quita la cabecera en vez de dejarla vacía. |
@@ -174,6 +196,7 @@ Estas las envía fudic, y escribirlas es `FUD1542`: `Content-Type`, `Content-Len
 | `FUD1554` | Un fichero de cabeceras que no se aplica a nada: una librería no se sirve, y `sw.headers` necesita `sw.json`. Bórralo. |
 | `FUD1555` | Trusted Types rechazará el string que se pasa a ese sumidero: construye el HTML con el DOM, o pasa un `TrustedHTML`. |
 | `FUD1556` | La política guarda una fuente que fudic ya no necesita: quítala. |
+| `FUD1557` | Una ruta de `assets.headers` con una coma: escribe cada ruta en su línea. |
 
 `FUD1545`, `FUD1548`, `FUD1551`–`FUD1553` y `FUD1556` necesitan la salida: los dice el build, y el
 editor después de un build. `fudic_check` dice todos los demás.

@@ -40,7 +40,7 @@ describe('fudic g snippet in a library', () => {
 Created snippet productCard in libs/ui/src/snippets/ui.fud
 
   ui.fud                  the snippet file
-  ui.test.ts              unit test               pnpm --filter ui test
+  ui.test.ts              unit test               fudic test --project ui
 
 Use it from a page or a component of an app that uses this library
   <link rel="snippet" href="@shop/ui/snippets/ui.fud">
@@ -112,7 +112,7 @@ describe('fudic g snippet in an app', () => {
     const fs = await shop();
     const { out } = await cli(fs, 'g', 'snippet', 'fields', 'textField', '--project', 'web', '--cwd', SHOP);
     expect(out).toContain('Created snippet textField in apps/web/src/snippets/fields.fud');
-    expect(out).toContain('  fields.test.ts          unit test               pnpm --filter web test\n');
+    expect(out).toContain('  fields.test.ts          unit test               fudic test --project web\n');
     expect(out).toContain('Use it from a page of src/routes\n  <link rel="snippet" href="../snippets/fields.fud">\n  @render textField()\n');
   });
 
@@ -120,7 +120,7 @@ describe('fudic g snippet in an app', () => {
     const fs = new MemoryFs({}, ROOT);
     await cli(fs, 'new', 'solo', '--no-install', '--no-git', '--cwd', ROOT);
     const { out } = await cli(fs, 'g', 'snippet', 'ui', 'card', '--cwd', `${ROOT}/solo`);
-    expect(out).toContain('  ui.test.ts              unit test               pnpm test\n');
+    expect(out).toContain('  ui.test.ts              unit test               fudic test\n');
   });
 });
 

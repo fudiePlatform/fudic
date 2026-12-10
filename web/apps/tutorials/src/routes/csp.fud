@@ -1,0 +1,183 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/tutorials.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Content Security Policy · Tutoriales de Fudic</title>
+  <meta name="description" content="La Content Security Policy de una app de Fudic: los hashes de una página pintada en el build y su 304, un script tuyo que se ejecuta, uno colado que el navegador bloquea, y lo que dicen el build y el editor si quitas el nonce o debilitas la política.">
+  <link rel="canonical" href="https://fudic.dev/tutorials/csp">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Content Security Policy · Tutoriales de Fudic">
+  <meta property="og:description" content="Solo se ejecutan los scripts que Fudic ha puesto en la página. Míralo en el navegador, y deja que el build vigile la política.">
+  <meta property="og:url" content="https://fudic.dev/tutorials/csp">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render securityNav("csp")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>Pasos</summary></details>
+      <ul>
+        <li><a href="#objectives">Objetivos</a></li>
+        <li><a href="#nonce">1. La CSP de la portada</a></li>
+        <li><a href="#script">2. Un script tuyo</a></li>
+        <li><a href="#injected">3. Un script colado</a></li>
+        <li><a href="#remove">4. Si quitas el nonce</a></li>
+        <li><a href="#weaken">5. Lo que la debilita</a></li>
+        <li><a href="#solution">Solución</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<p class="tutorial-meta"><span class="level" data-level="advanced">Avanzado</span> <span class="category">Seguridad</span></p>
+
+<h1>Content Security Policy</h1>
+
+<p class="lede">Ves cómo Fudic avala ante la CSP los scripts que pone en la página, compruebas que el navegador bloquea uno colado y dejas que el build te avise cuando la política se rompe o se debilita.</p>
+
+<section class="objectives" aria-labelledby="objectives">
+  <h2 id="objectives">Objetivos</h2>
+  <ul>
+    <li>Entender qué son el nonce y el hash, y cuándo usa Fudic cada uno.</li>
+    <li>Cargar un script tuyo sin tocar la política.</li>
+    <li>Reconocer los avisos del build y del editor sobre la CSP.</li>
+  </ul>
+  <p>Necesitas Node.js 22.12 o posterior, pnpm, <code>curl</code> y Chrome o Edge.</p>
+</section>
+
+<h2 id="nonce">1. La CSP de la portada</h2>
+
+<p><code>fudic dev</code> no manda la CSP, porque el cliente de Vite que recarga la página no lleva nonce. La política se prueba con el build y la preview, que la mandan igual que en producción:</p>
+
+<ui-code>
+<pre><code>npx @@fudic/cli new my-app
+cd my-app
+npx fudic build
+npx fudic preview</code></pre>
+</ui-code>
+
+<p>En otra terminal, pide la portada dos veces y quédate con la CSP y el <code>etag</code>:</p>
+
+<ui-code>
+<pre><code>curl -sI http://localhost:4173/
+curl -sI http://localhost:4173/</code></pre>
+</ui-code>
+
+<pre class="output"><code>content-security-policy: default-src 'none'; script-src 'sha256-OD9ThSHF76K8qsszmFY+LH66Yw245cQkDYGpWbfa7KA=' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'strict-dynamic' 'unsafe-inline' https:; …
+etag: "oBwU7Z0P0NcCKq5trCIp11Yb8la"
+content-security-policy: default-src 'none'; script-src 'sha256-OD9ThSHF76K8qsszmFY+LH66Yw245cQkDYGpWbfa7KA=' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'strict-dynamic' 'unsafe-inline' https:; …
+etag: "oBwU7Z0P0NcCKq5trCIp11Yb8la"</code></pre>
+
+<p><code>page.headers</code> dice <code>'nonce-&#123;nonce&#125;'</code>. La portada se pinta en el build, así que Fudic lo rellena con el hash de cada script y de cada estilo que puso en ella. El navegador calcula el hash de cada script antes de ejecutarlo, y solo ejecuta los de la lista. Las dos respuestas son iguales, así que la página lleva un <code>etag</code>. Pide la portada como un navegador que ya la tiene:</p>
+
+<ui-code>
+<pre><code>curl -sI -H 'If-None-Match: "oBwU7Z0P0NcCKq5trCIp11Yb8la"' http://localhost:4173/</code></pre>
+</ui-code>
+
+<pre class="output"><code>HTTP/1.1 304 Not Modified</code></pre>
+
+<p>El servidor no la vuelve a mandar. Abre <code>http://localhost:4173/</code> y su código fuente con Ctrl+U. El runtime no se carga con un <code>&lt;script src&gt;</code>, sino con un script corto que lo crea:</p>
+
+<pre class="output"><code>&lt;script&gt;(function()&#123;var g=globalThis,k=Symbol.for("fudic.trusted-types"),u="/fudic-main-0e0be448-6a9c3c90.js",…;s.setAttribute("integrity","sha384-anSSFapSAqV9grJwEU9iu+tJOEbZfEvWzTQTrK1uvKQ2/whTFKOOM5SZ0W8hGWN+");s.src=g[k]?g[k].createScriptURL(u):u;document.currentScript.after(s)&#125;)();&lt;/script&gt;</code></pre>
+
+<p>Con <code>'strict-dynamic'</code>, lo que importa un script solo se ejecuta si ese script llevaba nonce o lo creó otro script de confianza. Este script corto está en la lista de hashes y crea el del runtime, así que lo que el runtime importa también se ejecuta. Una página que se pinta en cada petición no puede llevar hashes, porque cambia en cada visita: lleva un nonce, un valor al azar distinto en cada respuesta (<a href="/docs/security/csp">La CSP</a>).</p>
+
+<h2 id="script">2. Un script tuyo</h2>
+
+<p>Para la preview con Ctrl+C. Crea un script tuyo en <code>public/</code>, la carpeta de los ficheros que se sirven tal cual:</p>
+
+<ui-code .path="public/hello.js">
+<pre><code>console.log("hello.js ran");</code></pre>
+</ui-code>
+
+<p>Cambia la portada por esta, que lo carga al final, y borra <code>src/components/myapp-counter/</code>, que solo usaba la de bienvenida:</p>
+
+<ui-code .path="src/routes/index.fud">
+<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+
+&lt;head&gt;
+  &lt;title&gt;Home&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;h1&gt;Home&lt;/h1&gt;
+&lt;script type="module" src="/hello.js"&gt;&lt;/script&gt;</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>npx fudic build
+npx fudic preview</code></pre>
+</ui-code>
+
+<p>Abre la portada con la consola de las herramientas de desarrollo abierta. Dice <code>hello.js ran</code>, y el código fuente enseña tu script cargado igual que el runtime:</p>
+
+<pre class="output"><code>&lt;h1&gt;Home&lt;/h1&gt;&lt;script&gt;(function()&#123;var g=globalThis,k=Symbol.for("fudic.trusted-types"),u="/hello.js",…&lt;/script&gt;</code></pre>
+
+<p>No has tocado la política. Fudic avala cada script que escribes en una página o en un layout, en el <code>&lt;head&gt;</code> o en el cuerpo. Con <code>'strict-dynamic'</code> lo que cuenta es ese aval y no de dónde viene el script, así que uno de otro dominio también funciona.</p>
+
+<h2 id="injected">3. Un script colado</h2>
+
+<p>Ahora haz de atacante. Con la preview en marcha, abre <code>dist/index.html</code>, el HTML que sirve, y añade un script justo antes de <code>&lt;/body&gt;</code>:</p>
+
+<ui-code .path="dist/index.html">
+<pre><code>&lt;script&gt;console.log("injected")&lt;/script&gt;&lt;/body&gt;</code></pre>
+</ui-code>
+
+<p>Recarga la portada. La consola dice <code>hello.js ran</code>, pero el script colado no se ejecuta:</p>
+
+<pre class="output"><code>Executing inline script violates the following Content Security Policy directive 'script-src 'sha256-e0rW4CXIkKUJ4rW1bEFye7JHGPUG23Vb3waoccEUoUQ=' 'strict-dynamic' 'unsafe-inline' https:'. Note that 'unsafe-inline' is ignored if either a hash or nonce value is present in the source list. The action has been blocked.</code></pre>
+
+<p>El build no lo puso, así que Fudic no lo avala: su hash no está en la lista. Es lo que le pasaría a un script que alguien consiguiera meter en tu página. <code>'unsafe-inline'</code> solo cuenta en navegadores antiguos, que no entienden de hashes ni de nonces.</p>
+
+<h2 id="remove">4. Si quitas el nonce</h2>
+
+<p>Para la preview. Quita <code>'nonce-&#123;nonce&#125;'</code> de <code>script-src</code> en <code>page.headers</code>:</p>
+
+<ui-code .path="page.headers">
+<pre><code>  script-src 'strict-dynamic' 'unsafe-inline' https:</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>npx fudic build</code></pre>
+</ui-code>
+
+<pre class="output"><code>[plugin fudic] page.headers:8:31 - warning FUD1547: 'unsafe-inline' in script-src lets in more than the page needs
+  https://fudic.dev/docs/reference/diagnostics/FUD1547
+✗ Build failed in 7.45s
+page.headers:8:3 - error FUD1545: script-src blocks a &lt;script src&gt; of the body: it needs 'nonce-&#123;nonce&#125;'
+  https://fudic.dev/docs/reference/diagnostics/FUD1545
+  my-app  FAILED in 8.6 s
+fudic build · 1 project · 0 passed · 1 failed: my-app · 10.2 s</code></pre>
+
+<p>Sin <code>'nonce-&#123;nonce&#125;'</code>, Fudic no tiene dónde poner ni el nonce ni los hashes. El build sabe qué scripts pone en la página y lee la política como el navegador, así que se para antes de publicar una página que no funcionaría. El aviso viene de lo mismo: sin nonce ni hashes, el navegador vuelve a hacer caso a <code>'unsafe-inline'</code>, que deja pasar cualquier script en línea.</p>
+
+<p>El editor subraya <code>script-src</code> con el mismo error <code>FUD1545</code>, y la bombilla ofrece «Add 'nonce-&#123;nonce&#125;'». Acéptala, o vuelve a escribirlo a mano.</p>
+
+<h2 id="weaken">5. Lo que la debilita</h2>
+
+<p>Ahora añade <code>'unsafe-eval'</code>, el permiso para convertir texto en código con <code>eval</code>:</p>
+
+<ui-code .path="page.headers">
+<pre><code>  script-src 'nonce-&#123;nonce&#125;' 'strict-dynamic' 'unsafe-eval' 'unsafe-inline' https:</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>npx fudic build</code></pre>
+</ui-code>
+
+<pre class="output"><code>[plugin fudic] page.headers:8:47 - warning FUD1547: 'unsafe-eval' in script-src lets in more than the page needs
+  https://fudic.dev/docs/reference/diagnostics/FUD1547</code></pre>
+
+<p>Esta vez el build termina, porque la página funciona, pero avisa: ninguna pieza de la página necesita <code>eval</code>, y el permiso solo sirve a quien consiga colar código. El editor lo subraya igual, y su bombilla ofrece «Remove 'unsafe-eval'». Acéptala.</p>
+
+<p>Lo que avisa el build, cómo se añade un origen a una directiva y la política aparte del service worker están en <a href="/docs/security/csp">La CSP</a>.</p>
+
+<h2 id="solution">Solución</h2>
+
+<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/csp" target="_blank" rel="noopener">la solución de Content Security Policy, en GitHub</a>. Compara tu página con la suya.</p>
+
+@render pager(prev: "/tutorials/observatory", prevTitle: "Medir con HTTP Observatory", next: "/tutorials/trusted-types", nextTitle: "Trusted Types")

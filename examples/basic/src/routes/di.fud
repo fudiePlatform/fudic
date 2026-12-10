@@ -20,7 +20,9 @@
   <code>Cart</code> en la raíz.
 </p>
 
-<di-owner></di-owner>
+<di-owner>
+  <h2 slot="heading">di-owner — nivel 1, dueño de Cart</h2>
+</di-owner>
 
 <h2>Qué mirar</h2>
 <p>

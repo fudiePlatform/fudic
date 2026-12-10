@@ -35,8 +35,8 @@ interface Built {
 }
 
 /** A project with `/about`, `files` written at its root, built. */
-async function buildApp(files: Readonly<Record<string, string>>, write = false): Promise<Built> {
-  const root = mkdtempSync(join(tmpdir(), 'fudic-headers-'));
+async function buildApp(files: Readonly<Record<string, string>>, write = false, at?: string): Promise<Built> {
+  const root = at ?? mkdtempSync(join(tmpdir(), 'fudic-headers-'));
   mkdirSync(join(root, 'src', 'routes'), { recursive: true });
   mkdirSync(join(root, 'public'), { recursive: true });
   mkdirSync(join(root, 'src', 'layouts'), { recursive: true });
@@ -89,12 +89,19 @@ describe('vite build — the headers of the app (SDD-84)', () => {
       'Content-Security-Policy',
       'Referrer-Policy',
       'Cross-Origin-Opener-Policy',
+      'Cross-Origin-Embedder-Policy',
+      'Cross-Origin-Resource-Policy',
+      'X-Content-Type-Options',
       'Strict-Transport-Security',
     ]);
     expect(manifest.headers.sw).toEqual({ 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-eval'" });
+    const immutable = { 'Cache-Control': 'public, max-age=31536000, immutable' };
     expect(manifest.headers.assets).toEqual([
-      { pattern: '/assets/**', headers: { 'Cache-Control': 'public, max-age=31536000, immutable' } },
-      { pattern: '/**', headers: { 'Cache-Control': 'no-cache' } },
+      { pattern: '/fudic-main-*.js', headers: immutable },
+      { pattern: '/fudic-boot-*.js', headers: immutable },
+      { pattern: '/assets/**', headers: immutable },
+      { pattern: '/_fudic/**', headers: immutable },
+      { pattern: '/**', headers: { 'Cache-Control': 'no-cache', 'Cross-Origin-Resource-Policy': 'same-origin', 'X-Content-Type-Options': 'nosniff' } },
     ]);
     const server = readFileSync(join(template.root, '.fudic', 'edge', 'server.mjs'), 'utf8');
     expect(server).toContain(`headers: ${JSON.stringify(manifest.headers)},`);
@@ -161,4 +168,32 @@ describe('vite build — the headers of the app (SDD-84)', () => {
     expect(silenced.warnings.some((w) => w.includes('FUD1552'))).toBe(false);
     expect(existsSync(join(silenced.root, '.fudic', 'csp-needs.json'))).toBe(false);
   });
+});
+
+describe('vite build — sw.json and the build id (findings 13 and 92)', () => {
+  const SW = { shell: [], resources: { assets: { pattern: '/assets/**', policy: 'cache-first', ttl: 'forever' } } };
+  const id = (built: Built): string => (JSON.parse(text(built, 'fudic-routes.json')) as { build: string }).build;
+
+  it('what is wrong in sw.json is said: a ttl that does not read warns, a file that does not parse stops', async () => {
+    const built = await buildApp({ 'sw.json': JSON.stringify(SW), 'fudic.json': JSON.stringify({ id: 'test' }) });
+    expect(built.warnings.some((w) => w.includes('FUD0392') && w.includes('"forever"'))).toBe(true);
+    await expect(buildApp({ 'sw.json': '{ shell', 'fudic.json': JSON.stringify({ id: 'test' }) })).rejects.toThrow(/FUD0390/u);
+  });
+
+  it('the id moves with the load line and with sw.headers, which no file name carries', async () => {
+    const files = (load: string, sw = ''): Record<string, string> => ({
+      'sw.json': JSON.stringify({ shell: [] }),
+      'fudic.json': JSON.stringify({ id: 'test' }),
+      'src/routes/news.fud': '<link rel="layout" href="../layouts/_layout.fud">\n<link rel="server" href="./news.fudapi">\n<p>@data.title</p>\n',
+      'src/routes/news.fudapi': `${load}\n  title  str\n`,
+      ...(sw === '' ? {} : { 'sw.headers': sw }),
+    });
+    // One project, built again after each change: only what changed can move the id.
+    const at = mkdtempSync(join(tmpdir(), 'fudic-build-id-'));
+    const again = async (load: string, sw = ''): Promise<string> => id(await buildApp(files(load, sw), false, at));
+    const first = await again('load sw ttl 10s cache-first');
+    expect(await again('load sw ttl 10s cache-first')).toBe(first);
+    expect(await again('load sw network-first')).not.toBe(first);
+    expect(await again('load sw ttl 10s cache-first', "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval'\nX-A: 1\n")).not.toBe(first);
+  }, 240_000);
 });

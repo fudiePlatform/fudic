@@ -12,7 +12,7 @@
  * idle at once after it.
  */
 
-import { firstLine, type LocatorLike, type PageLike, type PageScript } from './browser.js';
+import { firstLine, LOAD_TIMEOUT, type LocatorLike, type PageLike, type PageScript } from './browser.js';
 
 /** Where the observer keeps the ids it has seen. Only in the measuring instance. */
 const SEEN = '__fudicBenchHydrated';
@@ -61,7 +61,10 @@ export async function settled<T>(page: PageLike, element: LocatorLike, act: () =
   const host = await element.evaluate<{ id: string; defined: boolean } | null>(NEAREST_HOST);
   const result = await act();
   try {
-    if (host !== null && !host.defined) await page.waitFor(HYDRATED, host.id);
+    // No term's call: what it waits for is the component's modules, which the dev server compiles
+    // the first time a page asks for them. On a loaded machine that takes what loading a page
+    // takes, and a criterion that fails for it says nothing about the component.
+    if (host !== null && !host.defined) await page.waitFor(HYDRATED, host.id, LOAD_TIMEOUT);
     await page.evaluate(FRAME);
   } catch (error) {
     if (!NAVIGATING.test(firstLine(error))) throw error;

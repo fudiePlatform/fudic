@@ -8,6 +8,7 @@ import { parseArgs } from '../../src/args.js';
 import { commandHelp } from '../../src/help/commands.js';
 import { planCheck } from '../../src/plans/check.js';
 import { setupReport } from '../../src/plans/new.js';
+import { withPackages } from '../../src/plans/workspace.js';
 import { FUDIC_VERSION, TYPESCRIPT_VERSION } from '../../src/project.js';
 import { run } from '../../src/run.js';
 import { viteSettings } from '../../src/templates.js';
@@ -51,16 +52,18 @@ Created workspace shop
   shop/
     README.md          what apps/ and libs/ are, and the commands below
     apps/web/          app web, served at /
-    libs/guide/        the style guide, used by every app and library
+    libs/brand/        the brand: favicon, font, and the pieces of the guide you extract
+
+  style guide: @fudic/guide, the one fudic.dev uses — fudic guide list shows its pieces, fudic guide eject <piece> makes one yours
 
   Installed dependencies (pnpm)
   Committed: "chore: create workspace shop"
 
 Next
   cd shop
-  pnpm dev           http://localhost:5173/
-  pnpm test          unit tests of every project
-  pnpm spec          .fudspec criteria of every project
+  fudic dev          http://localhost:5173/
+  fudic test         unit tests of every project
+  fudic spec         .fudspec criteria of every project
 `);
     expect(commands).toEqual([
       'pnpm install @ /w/shop',
@@ -76,23 +79,33 @@ Next
     expect(pkg['scripts']).toEqual({
       dev: 'fudic dev',
       preview: 'fudic preview',
-      build: 'pnpm -r build',
+      build: 'fudic build',
       test: 'fudic test',
       spec: 'fudic spec',
     });
     expect(pkg['devDependencies']).toEqual({ '@fudic/cli': FUDIC_VERSION, '@fudic/mcp': FUDIC_VERSION, typescript: TYPESCRIPT_VERSION });
   });
 
-  it('writes a README of apps/, libs/ and those commands, and libs/ holds the guide', async () => {
+  it('writes a README of apps/, libs/ and those commands; libs/ starts with the brand', async () => {
     const fs = await shop();
     const readme = fs.at('shop/README.md');
     expect(readme).toContain('- `apps/`: what you serve.');
     expect(readme).toContain('- `libs/`: components your apps use.');
-    for (const script of ['dev', 'preview', 'build', 'test', 'spec']) expect(readme).toContain(`pnpm ${script} `);
+    for (const script of ['dev', 'preview', 'build', 'test', 'spec']) expect(readme).toContain(`fudic ${script} `);
     expect(readme).toContain('fudic add ui --project <app>');
-    // libs/ is never empty: the guide is there (SDD-79 §8.2.20).
-    expect(fs.paths()).not.toContain('shop/libs/.gitkeep');
-    expect(fs.paths()).toContain('shop/libs/guide/guide.css');
+    expect(readme).toContain('The style guide is `@fudic/guide`');
+    // The brand is a library (SDD-89 §3.2): no placeholder is needed to keep libs/ in git.
+    expect(fs.paths().filter((path) => path.startsWith('shop/libs/'))).toEqual([
+      'shop/libs/brand/README.md',
+      'shop/libs/brand/fudic.json',
+      'shop/libs/brand/package.json',
+      'shop/libs/brand/src/favicon.svg',
+      'shop/libs/brand/src/fonts.css',
+      'shop/libs/brand/src/fonts/OFL-InterTight.txt',
+      'shop/libs/brand/src/fonts/inter-tight-wght-400-600.woff2',
+      'shop/libs/brand/src/guide/.gitkeep',
+      'shop/libs/brand/src/tokens.css',
+    ]);
   });
 
   it('serves its first app at / on Vite\'s port: its vite.config.ts says nothing of either', async () => {
@@ -124,25 +137,25 @@ Created app solo
 
 Next
   cd solo
-  pnpm dev           http://localhost:5173/
-  pnpm test          unit tests
-  pnpm spec          .fudspec criteria, in a browser
+  fudic dev          http://localhost:5173/
+  fudic test         unit tests
+  fudic spec         .fudspec criteria, in a browser
 `);
     expect(commands.at(-1)).toBe('git commit -m chore: create app solo @ /w/solo');
   });
 
-  it('keeps the columns with another package manager, and leaves out what did not run', async () => {
+  it("says the CLI's commands with any package manager, and leaves out what did not run (CLI-4)", async () => {
     const fs = new MemoryFs({}, ROOT);
     const { out } = await cli(fs, 'new', 'solo', '--pm', 'yarn', '--no-git', '--cwd', ROOT);
     expect(out).toContain('  Installed dependencies (yarn)\n');
     expect(out).not.toContain('Committed');
-    expect(out).toContain('  yarn dev           http://localhost:5173/\n');
-    expect(out).toContain('  yarn test          unit tests\n');
+    expect(out).toContain('  fudic dev          http://localhost:5173/\n');
+    expect(out).not.toContain('yarn dev');
   });
 
   it('has nothing to say of the setup when nothing ran', () => {
     const opts = { install: false, git: false, pm: 'pnpm' } as NewOptions;
-    expect(setupReport(opts, 'x')).toEqual([]);
+    expect(setupReport(opts, 'x', { repo: null, workspace: null })).toEqual([]);
   });
 
   it('runs the install and the commit quietly', async () => {
@@ -155,6 +168,66 @@ Next
   });
 });
 
+describe('fudic new inside a repository and inside a workspace (CLI-1, CLI-2)', () => {
+  const OUTER = {
+    '.git/HEAD': 'ref: refs/heads/main\n',
+    'package.json': '{"name":"outer","private":true}',
+    'pnpm-workspace.yaml': "packages:\n  - 'packages/*'\n\n# kept\nallowBuilds:\n  esbuild: true\n",
+  };
+
+  it('inside a git repository: no git init and no commit, and it says so', async () => {
+    const fs = new MemoryFs({ '.git/HEAD': 'ref: refs/heads/main\n' }, ROOT);
+    const { out, commands } = await cli(fs, 'new', 'solo', '--cwd', `${ROOT}/sub`);
+    expect(commands).toEqual(['pnpm install @ /w/sub/solo']);
+    expect(out).toContain('  Inside the git repository at ..: no git init, nothing committed\n');
+    expect(out).not.toContain('Committed');
+  });
+
+  it('--workspace inside a pnpm workspace joins it: its folders in that list, no list of its own', async () => {
+    const fs = new MemoryFs(OUTER, ROOT);
+    const { code, out, commands } = await cli(fs, 'new', 'shop', '--workspace', '--app', 'web', '--cwd', `${ROOT}/sub`);
+    expect(code).toBe(0);
+    expect(fs.paths()).not.toContain('sub/shop/pnpm-workspace.yaml');
+    expect(fs.at('pnpm-workspace.yaml')).toBe(
+      "packages:\n  - 'packages/*'\n  - 'sub/shop'\n  - 'sub/shop/apps/*'\n  - 'sub/shop/libs/*'\n\n# kept\nallowBuilds:\n  esbuild: true\n",
+    );
+    // One install, the outer workspace's; no repository of its own.
+    expect(commands).toEqual(['pnpm install @ /w']);
+    expect(out).toContain('  Joined the workspace at ..: sub/shop, sub/shop/apps/* and sub/shop/libs/* are in its pnpm-workspace.yaml\n');
+  });
+
+  it('from the root of the joined workspace, fudic test runs its own projects only', async () => {
+    const fs = new MemoryFs(OUTER, ROOT);
+    await cli(fs, 'new', 'shop', '--workspace', '--app', 'web', '--cwd', ROOT);
+    fs.write(`${ROOT}/packages/other/fudic.json`, '{"id":"other"}');
+    fs.write(`${ROOT}/packages/other/package.json`, '{"name":"other","scripts":{"test":"vitest run"}}');
+    const plan = await planCheck('test', { cwd: SHOP, force: false }, fs);
+    expect(plan.commands.map((command) => command.label)).toEqual(['web']);
+  });
+
+  it('adds to a list in any of its forms, and leaves the rest as it was', () => {
+    expect(withPackages("packages: ['a/*']\n", ['b'])).toBe("packages: ['a/*', 'b']\n");
+    expect(withPackages('packages: []\n', ['b'])).toBe("packages: ['b']\n");
+    expect(withPackages('allowBuilds:\n  x: true\n', ['b'])).toBe("packages:\n  - 'b'\n\nallowBuilds:\n  x: true\n");
+    expect(withPackages("packages:\r\n    - 'a/*'\r\n", ['b'])).toBe("packages:\r\n    - 'a/*'\r\n    - 'b'\r\n");
+    expect(withPackages("packages:\n", ['b'])).toBe("packages:\n  - 'b'\n");
+    expect(withPackages('x', [])).toBe('x');
+  });
+
+  it('from inside a node_modules it joins nothing: pnpm takes no package from there', async () => {
+    const fs = new MemoryFs(OUTER, ROOT);
+    await cli(fs, 'new', 'shop', '--workspace', '--no-install', '--cwd', `${ROOT}/node_modules/.tmp`);
+    expect(fs.at('pnpm-workspace.yaml')).toBe(OUTER['pnpm-workspace.yaml']);
+    expect(fs.paths()).toContain('node_modules/.tmp/shop/pnpm-workspace.yaml');
+  });
+
+  it('does not list a folder twice', async () => {
+    const fs = new MemoryFs({ ...OUTER, 'pnpm-workspace.yaml': "packages:\n  - 'shop'\n" }, ROOT);
+    await cli(fs, 'new', 'shop', '--workspace', '--no-install', '--cwd', ROOT);
+    expect(fs.at('pnpm-workspace.yaml')).toBe("packages:\n  - 'shop'\n  - 'shop/apps/*'\n  - 'shop/libs/*'\n");
+  });
+});
+
 describe('fudic g lib ui (§6.3)', () => {
   it('says its prefix, its commands, that it installed, and how an app uses it — exactly', async () => {
     const fs = await shop();
@@ -164,8 +237,8 @@ describe('fudic g lib ui (§6.3)', () => {
 Created library ui in libs/ui
 
   tag prefix   ui-      fudic g component button --project ui  →  <ui-button>
-  test         pnpm --filter ui test
-  spec         pnpm --filter ui spec
+  test         fudic test --project ui
+  spec         fudic spec --project ui
 
   Installed dependencies (pnpm)
 
@@ -203,13 +276,13 @@ describe('fudic g app admin --uses ui (§6.4)', () => {
 Created app admin in apps/admin
 
   base URL   /admin/     web is at /. Change it with --base
-  uses       ui, guide
+  uses       ui, brand
 
   Installed dependencies (pnpm)
 
 Next
-  pnpm dev                    every app:  http://localhost:5173/  ·  /admin/
-  pnpm --filter admin dev     only admin: http://localhost:5174/admin/
+  fudic dev                   every app:  http://localhost:5173/  ·  /admin/
+  fudic dev --project admin   only admin: http://localhost:5174/admin/
 `);
     expect(commands).toEqual(['pnpm install @ /w/shop']);
   });
@@ -231,8 +304,8 @@ Next
     expect(out).toContain('  base URL   /store/     web is at /, admin is at /admin/. Change it with --base\n');
     expect(out).toContain('every app:  http://localhost:5173/  ·  /admin/  ·  /store/\n');
     expect(out).toContain('only shopfront: http://localhost:5175/store/\n');
-    // Nothing named with --uses: the guide of the workspace alone.
-    expect(out).toContain('  uses       guide\n');
+    // Nothing named with --uses: the brand alone, which every app of the workspace uses.
+    expect(out).toContain('  uses       brand\n');
   });
 
   it('puts the first app of a workspace that has none at /', async () => {
@@ -314,10 +387,11 @@ describe('fudic test · fudic spec', () => {
     const { code, out, commands } = await checks(fs, new RecordingRunner(), 'test', '--cwd', SHOP);
     expect(code).toBe(0);
     // `--silent`: pnpm's own lines say nothing the heading does not say better.
+    // And no install before the script, which `--silent` would hide (CLI-47).
     expect(commands).toEqual([
-      'pnpm --silent run test @ /w/shop/apps/admin',
-      'pnpm --silent run test @ /w/shop/apps/web',
-      'pnpm --silent run test @ /w/shop/libs/ui',
+      'pnpm --silent --config.verify-deps-before-run=false run test @ /w/shop/apps/admin',
+      'pnpm --silent --config.verify-deps-before-run=false run test @ /w/shop/apps/web',
+      'pnpm --silent --config.verify-deps-before-run=false run test @ /w/shop/libs/ui',
     ].sort());
     expect(out).toContain('\n▸ web  unit tests · apps/web\n');
     expect(out).toContain('  web  passed in ');
@@ -409,10 +483,10 @@ describe('fudic test · fudic spec', () => {
   it('in a project, or for the one --project names, runs that one\'s, named after its folder', async () => {
     const fs = await shop();
     const inside = await checks(fs, new RecordingRunner(), 'test', '--cwd', `${SHOP}/apps/web/src`);
-    expect(inside.commands).toEqual(['pnpm --silent run test @ /w/shop/apps/web']);
+    expect(inside.commands).toEqual(['pnpm --silent --config.verify-deps-before-run=false run test @ /w/shop/apps/web']);
     expect(inside.out).toContain('▸ web  unit tests · ..\n');
     expect((await checks(fs, new RecordingRunner(), 'spec', '--project', 'web', '--cwd', SHOP)).commands).toEqual([
-      'pnpm --silent run spec @ /w/shop/apps/web',
+      'pnpm --silent --config.verify-deps-before-run=false run spec @ /w/shop/apps/web',
     ]);
   });
 
@@ -434,7 +508,8 @@ describe('fudic test · fudic spec', () => {
       expect(asked.map((dir) => dir.replace(/^[A-Za-z]:/u, ''))).toEqual(['/w/shop/apps/admin']);
       expect(commands).toHaveLength(1);
       const [line] = commands.map((one) => one.replace(/\\/gu, '/').replace(/ [A-Za-z]:\//gu, ' /'));
-      expect(line).toContain('/runner/vitest-projects.mjs /v/vitest/dist/node.js /w/shop /w/shop/apps/admin /w/shop/apps/web /w/shop/libs/ui @ ');
+      // Before vitest, the file where the runner writes how each test file did, for the history (30).
+      expect(line).toMatch(/\/runner\/vitest-projects\.mjs --outcomes \S+\.json \/v\/vitest\/dist\/node\.js \/w\/shop \/w\/shop\/apps\/admin \/w\/shop\/apps\/web \/w\/shop\/libs\/ui @ /u);
       expect(line!.startsWith(process.execPath.replace(/\\/gu, '/'))).toBe(true);
       expect(out).toBe('\n▸ admin, web, ui  unit tests · one vitest\n\nfudic test · 3 projects · passed · 2.1 s\n');
     });
@@ -452,19 +527,19 @@ describe('fudic test · fudic spec', () => {
       fs.write(`${SHOP}/libs/ui/package.json`, '{"name":"@shop/ui","scripts":{"test":"vitest run --coverage"}}');
       const { commands } = await shared(fs, new RecordingRunner(), () => VITEST, 'test', '--cwd', SHOP);
       expect(commands).toHaveLength(3);
-      expect(commands.every((line) => line.startsWith('pnpm --silent run test'))).toBe(true);
+      expect(commands.every((line) => line.startsWith('pnpm --silent --config.verify-deps-before-run=false run test'))).toBe(true);
     });
 
     it('with no vitest installed where the first project is, each on its own', async () => {
       const fs = await shop();
       const { commands } = await shared(fs, new RecordingRunner(), () => undefined, 'test', '--cwd', SHOP);
-      expect(commands.map((line) => line.replace(/ @ [A-Za-z]:/u, ' @ '))).toEqual(['pnpm --silent run test @ /w/shop/apps/web']);
+      expect(commands.map((line) => line.replace(/ @ [A-Za-z]:/u, ' @ '))).toEqual(['pnpm --silent --config.verify-deps-before-run=false run test @ /w/shop/apps/web']);
     });
 
     it('specs are never shared: each opens its own browser', async () => {
       const fs = await shop();
       const { commands } = await shared(fs, new RecordingRunner(), () => VITEST, 'spec', '--cwd', SHOP);
-      expect(commands.map((line) => line.replace(/ @ [A-Za-z]:/u, ' @ '))).toEqual(['pnpm --silent run spec @ /w/shop/apps/web']);
+      expect(commands.map((line) => line.replace(/ @ [A-Za-z]:/u, ' @ '))).toEqual(['pnpm --silent --config.verify-deps-before-run=false run spec @ /w/shop/apps/web']);
     });
   });
 
@@ -485,8 +560,19 @@ describe('fudic test · fudic spec', () => {
     const fs = new MemoryFs({}, ROOT);
     await cli(fs, 'new', 'solo', '--cwd', ROOT);
     const plan = await planCheck('test', { cwd: `${ROOT}/solo`, force: false }, fs);
-    expect(plan.commands).toEqual([{ command: 'pnpm', args: ['--silent', 'run', 'test'], dir: '.', label: 'solo', script: 'vitest run' }]);
+    expect(plan.commands).toEqual([{ command: 'pnpm', args: ['--silent', '--config.verify-deps-before-run=false', 'run', 'test'], dir: '.', label: 'solo', script: 'vitest run' }]);
     expect(plan.shared).toBe(true);
+  });
+
+  // CLI-34: pnpm 11 keeps its settings in pnpm-workspace.yaml, so an app on its own can have one.
+  it('in a standalone app with a pnpm-workspace.yaml of settings only, still runs its own', async () => {
+    const fs = new MemoryFs({}, ROOT);
+    await cli(fs, 'new', 'solo', '--cwd', ROOT);
+    fs.write(`${ROOT}/solo/pnpm-workspace.yaml`, "overrides:\n  vitest: '4.1.9'\n");
+    for (const kind of ['test', 'spec'] as const) {
+      const plan = await planCheck(kind, { cwd: `${ROOT}/solo`, force: false }, fs);
+      expect(plan.commands.map((c) => [c.dir, c.label])).toEqual([['.', 'solo']]);
+    }
   });
 
   it('says there is no project outside every project, and runs nothing', async () => {
@@ -523,7 +609,7 @@ describe('parsing dev, preview, test and spec', () => {
       hints: ['it runs the project you are in, every project from the workspace root, or the one --project names'],
       topic: 'spec',
     });
-    expect(usage(['dev', '--zz'])).toMatchObject({ hints: ['it takes: --project, --port, --dry-run, --force'], topic: 'dev' });
+    expect(usage(['dev', '--zz'])).toMatchObject({ hints: ['it takes: --project, --port, --https, --dry-run, --force'], topic: 'dev' });
     expect(usage(['test', '--zz'])).toMatchObject({ hints: ['it takes: --project, --dry-run, --force'], topic: 'test' });
   });
 
@@ -548,7 +634,7 @@ describe('fudic new shop --workspace --uses ui', () => {
     expect(out).toContain(`  shop/
     README.md          what apps/ and libs/ are, and the commands below
     apps/web/          app web, served at /
-    libs/guide/        the style guide, used by every app and library
+    libs/brand/        the brand: favicon, font, and the pieces of the guide you extract
     libs/ui/           library ui, used by web
     libs/kit/          library kit, used by web
 `);
@@ -594,13 +680,13 @@ describe('g app, among apps whose bases are as long', () => {
 });
 
 describe('the first library takes the place of libs/.gitkeep', () => {
-  // A workspace made before SDD-79 has it: since then libs/guide is always there.
+  // A workspace made before SDD-89, whose `new --workspace` wrote it when it created no library.
   const older = async (): Promise<MemoryFs> => {
     const fs = await shop();
     fs.write(`${SHOP}/libs/.gitkeep`, '');
     return fs;
   };
-  for (const command of ['lib', 'guide'] as const) {
+  for (const command of ['lib'] as const) {
     const kind = `g ${command}`;
 
     it(`${kind} removes it when it is there, and only then`, async () => {
@@ -626,4 +712,76 @@ describe('the first library takes the place of libs/.gitkeep', () => {
       expect(fs.paths()).toContain('shop/libs/.gitkeep');
     });
   }
+});
+
+describe('fudic build (CLI-11)', () => {
+  const VITE = '/v/vite/dist/node/index.js';
+
+  /** A shop with a second app, and a library with no build script, as `g lib` writes it. */
+  async function bigShop(): Promise<MemoryFs> {
+    const fs = await shop();
+    expect((await cli(fs, 'g', 'app', 'admin', '--cwd', SHOP)).code).toBe(0);
+    expect((await cli(fs, 'g', 'lib', 'ui', '--cwd', SHOP)).code).toBe(0);
+    return fs;
+  }
+
+  /** The command lines, with the drive of Windows and its separators out. */
+  const lines = (runner: RecordingRunner): string[] =>
+    runner.commands.map((one) => one.replace(/\\/gu, '/').replace(/(^| )[A-Za-z]:\//gu, '$1/'));
+
+  async function build(fs: MemoryFs, runner: RecordingRunner, viteOf: (dir: string) => string | undefined, ...argv: string[]): Promise<Ran & { lines: string[] }> {
+    const capture = captureStreams();
+    const code = await run(['build', ...argv], { readIo: fs, writeIo: fs, runner, streams: capture.streams, clock: () => 0, viteOf });
+    return { code, out: capture.stdout(), err: capture.stderr(), commands: runner.commands, lines: lines(runner) };
+  }
+
+  it('at the root, builds every app through Vite, one after another; the library is left out', async () => {
+    const fs = await bigShop();
+    const { code, out, lines: ran } = await build(fs, new RecordingRunner(), () => VITE, '--cwd', SHOP);
+    expect(code).toBe(0);
+    expect(ran).toHaveLength(2);
+    for (const app of ['admin', 'web']) {
+      expect(ran.some((line) => line.includes(`/runner/vite-build.mjs ${VITE} /w/shop/apps/${app} @ /w/shop/apps/${app}`))).toBe(true);
+    }
+    expect(out).toContain('\n▸ web  build · apps/web\n');
+    expect(out).toContain('fudic build · 2 projects · 2 passed · ');
+  });
+
+  it('a build script of its own, or no vite installed, runs as it is written', async () => {
+    const fs = await shop();
+    const manifest = `${SHOP}/apps/web/package.json`;
+    const own = await build(fs, new RecordingRunner(), () => undefined, '--project', 'web', '--cwd', SHOP);
+    expect(own.lines).toEqual(['pnpm --silent --config.verify-deps-before-run=false run build @ /w/shop/apps/web']);
+    fs.write(manifest, fs.read(manifest).replace('"build": "vite build"', '"build": "vite build && node prerender.js"'));
+    const custom = await build(fs, new RecordingRunner(), () => VITE, '--project', 'web', '--cwd', SHOP);
+    expect(custom.lines).toEqual(['pnpm --silent --config.verify-deps-before-run=false run build @ /w/shop/apps/web']);
+  });
+
+  it('a build that fails is FAILED, and the end says which, exit 1', async () => {
+    const fs = await shop();
+    const failing = new (class extends RecordingRunner {
+      override run(command: string, args: readonly string[], dir: string): number | null {
+        super.run(command, args, dir);
+        return 1;
+      }
+    })();
+    const { code, out } = await build(fs, failing, () => VITE, '--cwd', `${SHOP}/apps/web`);
+    expect(code).toBe(1);
+    expect(out).toContain('  web  FAILED in ');
+    expect(out).toContain('fudic build · 1 project · 0 passed · 1 failed: web · ');
+  });
+
+  it('--project on a library: nothing to build, and it says why', async () => {
+    const fs = await bigShop();
+    const { code, out, commands } = await build(fs, new RecordingRunner(), () => VITE, '--project', 'ui', '--cwd', SHOP);
+    expect(code).toBe(0);
+    expect(out).toBe('fudic build: ui is a library — the apps that use it compile its .fud; nothing to build\n');
+    expect(commands).toEqual([]);
+  });
+
+  it('takes --project, and no argument', () => {
+    expect(parseArgs(['build', '--project', 'web'])).toMatchObject({ kind: 'check', check: 'build', opts: { project: 'web' } });
+    expect(parseArgs(['build', 'web'])).toMatchObject({ kind: 'error', topic: 'build' });
+    expect(commandHelp('build')).toContain('fudic build --project admin');
+  });
 });

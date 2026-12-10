@@ -1,0 +1,133 @@
+# SDD-92 — Tareas
+
+> **SDD:** [SDD-92 — Publicar en cualquier sitio: páginas estáticas que se bastan solas, `fudic deploy` y Cloudflare](./SDD-92-publicar-en-cloudflare.md)
+> **Paquetes:** `@fudic/vite` · `@fudic/transport` · `@fudic/server` · `@fudic/deploy` (nuevo) ·
+> `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
+> la web de fudic · documentación y un tutorial
+> **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
+> **Progreso:** 3 / 49 — `Listo` (2026-12-10).
+>
+> **Orden.** Primero lo que vale para cualquier host: la página `ssg` terminada en el build y el
+> servidor que solo lleva lo que se pinta en cada petición (fase 1). Después lo común a todo
+> adaptador, probado con un adaptador de prueba (fase 2). Después Cloudflare (fases 3 a 6). Un
+> segundo adaptador encuentra hechas las fases 1 y 2.
+
+---
+
+## Fase 0 — Lo que salió al medir (hecho en la sesión de la SDD)
+
+- [x] **1. `setSourceMapsEnabled` dentro de un `try`** (`@fudic/vite`, `api-root.ts`), con su test.
+- [x] **2. El módulo en línea de una página estática** (`@fudic/transport`, `static-page.ts`): un
+  cargador que lo crea con su texto, por `createScript`; hash del texto y del cargador;
+  `async = false` antes de los atributos. Tests al 100 %; probado en Chrome, Edge y Firefox.
+- [x] **3. Los e2e de `examples/basic`**: cabeceras (nonce en `/sesion/luis`; la estática con
+  hashes, `ETag` y `304`) y `forms` (la cuenta de envíos se espera, por BUG-62).
+
+## Fase 1 — La página `ssg` que se basta sola (cualquier host)
+
+- [ ] **4. La CSP de la página, partida** (`@fudic/transport`): de la CSP de `page.headers` con los
+  hashes de la página, lo que vale en `<meta>` y lo que va en cabecera (`frame-ancestors`,
+  `report-uri`, `sandbox`), con sus tests.
+- [ ] **5. El prerender escribe la página terminada** (`@fudic/vite`, §4.3): `staticPage`, el
+  `<meta>` detrás de `<meta charset>` y antes de cualquier `<script>`, `<style>` o `<link>`; la que
+  no se puede, con su marcador (criterios 1–4).
+- [ ] **6. `.fudic/edge/deploy.json`** (§3.2): `pages` con su `Link` y si es estática,
+  `pageHeaders`, cabeceras, subidas, prefijo del runtime (criterio 6).
+- [ ] **7. `server.mjs` solo con lo que se pinta en cada petición** (§3.3), `renders: false` para el
+  resto (criterio 7).
+- [ ] **8. `@fudic/server` sirve la página estática tal cual** (§3.4): `pageHeaders`, `Link`,
+  `ETag`, `304`, su `103`; la no estática, con nonce como hoy (criterios 8, 9).
+- [ ] **9. En el navegador**: páginas de la web servidas como ficheros, en Chrome, Edge y Firefox,
+  sin violaciones, con el runtime y la política `fudic`; contraprueba con un script no listado
+  (criterio 5).
+- [ ] **10. `prerender: false`** construye y sirve sin páginas estáticas, en Node (criterio 10).
+
+## Fase 2 — Lo común a todo adaptador
+
+- [ ] **11. `@fudic/deploy`**, paquete nuevo con umbrales al 100 % y
+  `coverage.include: ['src/**/*.ts']`: `Adapter` (con su `schema`), `DeployUnit`, `FileKind`,
+  `adapterFor` (`FUD0447`, `FUD1615`), `deployUnits` por `group`. Un adaptador de prueba en sus tests.
+- [ ] **12. `deploy` en `@fudic/config`** (§3.5): `target` y `group`; `deploy.<target>` con el
+  `schema` de su adaptador; `FUD0725` (criterio 11).
+- [ ] **13. Los códigos comunes**: `FUD1610`, `FUD1614`, `FUD1615`, `FUD1620`, con su fichero, su
+  `.md` y su línea en `index.ts`.
+- [ ] **14. `assetLayout`** (§4.2): cada `dist` bajo su `base`, el runtime fundido y unido en un
+  workspace, el `FileKind` de cada fichero, `FUD1614` (criterios 15, 16).
+- [ ] **15. `headerPlan`** (§4.4): `assets.headers` con su `base`, `pageHeaders` por app, el `Link`
+  por defecto y sus excepciones, `sw.headers`; `FUD1620` (criterio 19).
+- [ ] **16. El build y el dev preguntan al adaptador**: `external` y `devAliases`, probados con el
+  adaptador de prueba.
+- [ ] **17. `fudic deploy`** con `--project` y `--dry-run`, por grupos; `FUD1610`; su ayuda
+  (criterio 12).
+- [ ] **18. `fudic add <destino>`** con `--group`, y `--project` en un workspace.
+- [ ] **19. `fudic new --target <destino>`**: `AVAILABLE_TARGETS` desde los adaptadores; snapshot y
+  ayuda.
+- [ ] **20. `fudic build` y `fudic preview` con adaptador**: `prepare` en el build; el `preview` del
+  adaptador detrás del proxy de BUG-50.
+- [ ] **21. El MCP**: `fudic_status` con el destino y el grupo; `fudic_add` y `fudic_new` con los
+  destinos (criterio 35).
+- [ ] **22. La guía del MCP, lo común**: la página `ssg` con su CSP en `<meta>`, `deploy`, `group` y
+  `fudic deploy`, en inglés y en español, con ejemplos que compilan.
+
+## Fase 3 — Cloudflare: lo que corre en el Worker (`@fudic/cloudflare/worker`)
+
+- [ ] **23. `@fudic/cloudflare`**, paquete nuevo con umbrales al 100 %; `@fudic/cloudflare/worker` se
+  prueba en `workerd` y cuenta.
+- [ ] **24. `createWorker`** (§4.5): la app por el `base` más largo, `fetch` y `notFound`; el servidor
+  una vez por isolate; `prerendered` por `env.ASSETS` para las no estáticas; el secreto de
+  `process.env`; `onWarning` sin `FUD1604` (criterio 30); los servidores y los módulos de sus rutas,
+  cargados en el ámbito global de `worker.mjs`, no en la primera petición.
+- [ ] **25. `r2Spool`** (§4.6): partes de 10 MB, el `File` que lee al usarse, `release` también tras
+  un error a mitad (criterio 28).
+- [ ] **26. `@fudic/cloudflare/dev`**: `env` de `getPlatformProxy` con el fichero de Wrangler
+  (criterio 29).
+
+## Fase 4 — Cloudflare: el adaptador en Node (`@fudic/cloudflare`)
+
+- [ ] **27. Los códigos de Cloudflare**: `FUD1611`–`FUD1613` y `FUD1616`–`FUD1619`.
+- [ ] **28. El `schema` de `deploy.cloudflare`**: `limits` con los valores de los planes gratuitos.
+- [ ] **29. `_headers` desde `headerPlan`**: `**` → `*`, `! Nombre` donde una regla más específica
+  gana, un valor vacío como `! Nombre`, `FUD1612` (criterios 17, 18).
+- [ ] **30. `prepare`** (§3.8): `worker.mjs`, `wrangler.json` con las claves de fudic (`FUD1611`,
+  criterio 14), `assets/` con su `_headers`, `run_worker_first` solo para las páginas no estáticas,
+  el binding de subidas si alguna app recibe ficheros.
+- [ ] **31. Los límites**: `FUD1613` y `FUD1618` (criterios 20, 23).
+- [ ] **32. El empaquetado de Wrangler** (`--dry-run --outdir`): `FUD1616` con fichero y línea,
+  `FUD1617` (criterios 21, 22).
+- [ ] **33. `preview`**: `wrangler dev` con lo preparado.
+- [ ] **34. `deploy`**: bucket, secreto (`--secrets-file` temporal; uno existente no se toca),
+  `wrangler deploy`, sus URLs, `FUD1619` (criterios 34, 38).
+- [ ] **35. `scaffold`**: el fichero de Wrangler, `@fudic/cloudflare` y `wrangler` con versión
+  exacta, los tipos en el `tsconfig.json` (criterios 32, 33).
+- [ ] **36. `external` y `devAliases` de Cloudflare**: `cloudflare:*` y `cloudflare:workers`.
+- [ ] **37. `worker-configuration.d.ts`** al cambiar el fichero de Wrangler (criterio 24).
+- [ ] **38. La guía del MCP, Cloudflare**: el fichero de Wrangler, R2, `process.env`,
+  `cloudflare:workers` y no leer del disco al servir.
+
+## Fase 5 — La web de fudic y los ejemplos, en `workerd`
+
+- [ ] **39. Los diagnósticos de la web, sin disco** (§4.13): el catálogo de `.md` entra en el build;
+  `@fudic/diagnostics/explain` acepta el catálogo cargado.
+- [ ] **40. La web de fudic con `deploy`**: el grupo `fudic` con `site`, `mcp` y `tutorials`; en
+  `fudic preview` (criterio 25).
+- [ ] **41. `examples/basic` con `deploy`**: proyecto `cloudflare` en su Playwright contra
+  `fudic preview`; el test de cancelación mira el bucket (criterios 26, 27).
+- [ ] **42. `examples/workspace`** en las dos formas (criterio 31).
+- [ ] **43. Un proyecto nuevo** con `fudic new demo --target cloudflare` (criterio 32).
+
+## Fase 6 — El despliegue real (con Pedro y su cuenta)
+
+- [ ] **44. La web de fudic publicada** con `fudic deploy` (criterio 36).
+- [ ] **45. `examples/basic` publicado** y su suite contra la URL pública (criterio 36).
+- [ ] **46. Lo que solo se ve publicado**: `request.signal` (37), el secreto en dos despliegues (38),
+  el `103` en un dominio propio (39), Observatory A+ (40), HSTS y `FUD1604` (41), la CPU del Worker
+  en el plan gratuito (42). Lo que falle se arregla aquí y se vuelve a medir.
+
+## Fase 7 — Documentación y cierre
+
+- [ ] **47. La documentación** con la skill `capitulo-web`: la página `ssg` con su CSP en `<meta>`
+  (`docs/security/csp` y el build), publicar con `fudic deploy`, Cloudflare.
+- [ ] **48. El tutorial `cloudflare`** con la skill `tutorial-web` y ejecuciones reales (criterio 43).
+- [ ] **49. Las suites y el cierre**: `@fudic/deploy` y `@fudic/cloudflare` al 100 %; el resto sin
+  bajar y lo nuevo al 100 %; `pnpm typecheck` y `pnpm build`; los hallazgos en
+  `hallazgos-fudic.md`; `INDEX.md` y el SDD en `Hecho`.

@@ -1,0 +1,257 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="snippet" href="../snippets/tutorials.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Probar funciones de servidor y middlewares · Tutoriales de Fudic</title>
+  <meta name="description" content="Llama a una función de servidor desde un test, con su middleware de verdad y la cookie de la sesión. Después prueba la página que la usa con un clic, y simula un fallo del servidor con respondProblem.">
+  <link rel="canonical" href="https://fudic.dev/tutorials/function-tests">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Probar funciones de servidor y middlewares · Tutoriales de Fudic">
+  <meta property="og:description" content="La función sola, la página con un clic y el servidor que falla.">
+  <meta property="og:url" content="https://fudic.dev/tutorials/function-tests">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render testsNav("function-tests")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>Pasos</summary></details>
+      <ul>
+        <li><a href="#objectives">Objetivos</a></li>
+        <li><a href="#server">1. Escribe dos funciones y un middleware</a></li>
+        <li><a href="#call">2. Llama a la función desde el test</a></li>
+        <li><a href="#page">3. Prueba la página con un clic</a></li>
+        <li><a href="#fail">4. Haz que el servidor falle</a></li>
+        <li><a href="#global">5. Prueba la cadena de toda la app</a></li>
+        <li><a href="#solution">Solución</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<p class="tutorial-meta"><span class="level" data-level="intermediate">Intermedio</span> <span class="category">Tests</span></p>
+
+<h1>Probar funciones de servidor y middlewares</h1>
+
+<p class="lede">Pruebas una función que solo responde a quien ha entrado: primero sola, después desde la página que la usa y, al final, con el servidor caído.</p>
+
+<section class="objectives" aria-labelledby="objectives">
+  <h2 id="objectives">Objetivos</h2>
+  <ul>
+    <li>Llamar a una función de servidor desde un test, con su middleware ejecutándose de verdad.</li>
+    <li>Probar la página que la usa: el clic, la respuesta y el error.</li>
+    <li>Simular una respuesta del servidor con <code>fetch</code> y <code>respondProblem</code>.</li>
+    <li>Probar un middleware de la cadena global, la que pasa por todas las funciones de la app.</li>
+  </ul>
+  <p>Necesitas Node.js 22.12 o posterior y pnpm.</p>
+</section>
+
+<h2 id="server">1. Escribe dos funciones y un middleware</h2>
+
+<ui-code>
+<pre><code>npx @@fudic/cli new my-app --bare
+cd my-app
+npx fudic g api src/routes/index.fud</code></pre>
+</ui-code>
+
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>g api</code> le da a la portada su <code>.fudapi</code> y su handler. Cambia el contrato por dos funciones: <code>login</code> entra con un nombre y <code>secret</code> devuelve un texto. La cadena <code>use auth</code> hace que todas pasen por el middleware <code>auth</code>, salvo <code>login</code>, que se lo salta:</p>
+
+<ui-code .path="src/routes/index.fudapi">
+<pre><code># Every function of this file asks who is calling.
+chain
+  use auth
+
+# Signs in as `user`: the session cookie holds the name.
+post login
+  skip auth
+  user  str
+
+# What only a signed-in user may read.
+get secret
+  -&gt; str</code></pre>
+</ui-code>
+
+<p>Un middleware es un paso que se ejecuta antes de la función. <code>auth</code> lee la cookie de la sesión, y si no hay, responde 401:</p>
+
+<ui-code .path="src/middlewares/auth.fudapi">
+<pre><code># Who is calling. The server half reads the session cookie and leaves the user in ctx.
+middleware auth
+  server
+  adds
+    user  str</code></pre>
+</ui-code>
+
+<ui-code .path="src/server/auth.ts">
+<pre><code>import &#123; unauthorized &#125; from '@@fudic/http';
+import &#123; auth &#125; from 'fudic:middlewares/auth';
+
+auth.server((ctx, next) =&gt; &#123;
+  const user = ctx.cookies.get('session');
+  if (user === undefined) throw unauthorized('Sign in first.');
+  return next(Object.assign(ctx, &#123; user &#125;));
+&#125;);</code></pre>
+</ui-code>
+
+<ui-code .path="src/server/routes/index.ts">
+<pre><code>import &#123; setCookie &#125; from '@@fudic/http';
+import &#123; login, secret &#125; from 'fudic:routes/index';
+
+login.handle((ctx) =&gt; &#123;
+  setCookie(ctx, 'session', ctx.args.user);
+&#125;);
+
+secret.handle((ctx) =&gt; `The code is 42, $&#123;ctx.user&#125;.`);</code></pre>
+</ui-code>
+
+<p>Y la portada, con un botón que llama a <code>secret</code> y dos párrafos, uno para la respuesta y otro para el error:</p>
+
+<ui-code .path="src/routes/index.fud">
+<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+&lt;link rel="server" href="./index.fudapi"&gt;
+
+@@code &#123;
+  import &#123; task &#125; from "@@fudic/core";
+
+  const reading = task(secret);
+
+  function read() &#123;
+    void reading.run();
+  &#125;
+&#125;
+
+&lt;head&gt;
+  &lt;title&gt;Home&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;h1&gt;Home&lt;/h1&gt;
+&lt;button type="button" @@click=@@read&gt;Read the secret&lt;/button&gt;
+&lt;p&gt;@@(reading.value() ?? "")&lt;/p&gt;
+&lt;p role="alert"&gt;@@reading.message()&lt;/p&gt;</code></pre>
+</ui-code>
+
+<h2 id="call">2. Llama a la función desde el test</h2>
+
+<p>Un test importa la función de <code>fudic:routes/index</code>, igual que la página, y la llama. Añade estos dos debajo del test que dejó la CLI, y sus <code>import</code> arriba:</p>
+
+<ui-code .path="src/routes/index.test.ts">
+<pre><code>import &#123; HttpError &#125; from '@@fudic/http';
+import &#123; login, secret &#125; from 'fudic:routes/index';
+
+test('secret refuses whoever has not signed in', async () =&gt; &#123;
+  await expect(secret()).rejects.toThrow(HttpError);
+  await expect(secret()).rejects.toMatchObject(&#123; status: 401, message: 'Sign in first.' &#125;);
+&#125;);
+
+test('secret answers after login', async () =&gt; &#123;
+  await login(&#123; user: 'ana' &#125;);
+  expect(await secret()).toBe('The code is 42, ana.');
+&#125;);</code></pre>
+</ui-code>
+
+<p>No se simula nada. La llamada recorre el mismo camino que en el navegador: sale de la función, llega a un servidor en memoria, pasa por <code>auth</code> y llega al handler. La cookie que pone <code>login</code> viaja con las llamadas siguientes del mismo test, y cada test empieza sin ella.</p>
+
+<h2 id="page">3. Prueba la página con un clic</h2>
+
+<ui-code .path="src/routes/index.test.ts">
+<pre><code>test('the page shows the secret to a signed-in user', async () =&gt; &#123;
+  const page = await visit('/');
+  await login(&#123; user: 'ana' &#125;);
+  await page.click(page.getByRole('button', &#123; name: 'Read the secret' &#125;));
+  expect(page.getByText('The code is 42, ana.')).toBeInTheDocument();
+&#125;);
+
+test('the page says why when the server refuses', async () =&gt; &#123;
+  const page = await visit('/');
+  await page.click(page.getByRole('button', &#123; name: 'Read the secret' &#125;));
+  expect(page.getByRole('alert')).toHaveTextContent('Sign in first.');
+&#125;);</code></pre>
+</ui-code>
+
+<p><code>page.click</code> espera a que la llamada vuelva y la página se pinte. El segundo test no entra, y el 401 de <code>auth</code> llega a la página como el mensaje del error.</p>
+
+<h2 id="fail">4. Haz que el servidor falle</h2>
+
+<p>Un servidor caído no se puede provocar con los datos. Con <code>fetch</code>, <code>visit</code> responde a cada llamada con lo que devuelves tú, y <code>respondProblem</code> escribe un error en el formato de la función:</p>
+
+<ui-code .path="src/routes/index.test.ts">
+<pre><code>test('the page says why when the server fails', async () =&gt; &#123;
+  const page = await visit('/', &#123;
+    fetch: () =&gt; respondProblem(secret, &#123; status: 503, title: 'Service Unavailable', detail: 'Try again in a minute.' &#125;),
+  &#125;);
+  await page.click(page.getByRole('button', &#123; name: 'Read the secret' &#125;));
+  expect(page.getByRole('alert')).toHaveTextContent('Try again in a minute.');
+&#125;);</code></pre>
+</ui-code>
+
+<p>Añade <code>respondProblem</code> al <code>import</code> de <code>@@fudic/testing</code>.</p>
+
+<h2 id="global">5. Prueba la cadena de toda la app</h2>
+
+<p><code>use auth</code> vale para las funciones de un fichero. La cadena de <code>src/http.fudapi</code> vale para todas las de la app, y se ejecuta antes. Crea una que cierre la app por mantenimiento:</p>
+
+<ui-code .path="src/http.fudapi">
+<pre><code># The global chain: every function of the app goes through it, before its file's chain.
+chain
+  use maintenance</code></pre>
+</ui-code>
+
+<ui-code .path="src/middlewares/maintenance.fudapi">
+<pre><code># Refuses every call while the app is closed for maintenance.
+middleware maintenance
+  server</code></pre>
+</ui-code>
+
+<ui-code .path="src/server/status.ts">
+<pre><code>// Whether the app is closed for maintenance. Today a constant; tomorrow, a setting.
+export function isClosed() &#123;
+  return false;
+&#125;</code></pre>
+</ui-code>
+
+<ui-code .path="src/server/maintenance.ts">
+<pre><code>import &#123; HttpError &#125; from '@@fudic/http';
+import &#123; maintenance &#125; from 'fudic:middlewares/maintenance';
+import &#123; isClosed &#125; from './status';
+
+maintenance.server((ctx, next) =&gt; &#123;
+  if (isClosed()) throw new HttpError(&#123; status: 503, title: 'Service Unavailable', detail: 'Back in five minutes.' &#125;);
+  return next(ctx);
+&#125;);</code></pre>
+</ui-code>
+
+<p>Para probar la app cerrada, el test simula <code>isClosed</code>. Va en un fichero propio, porque <code>vi.mock</code> cambia el módulo en todo el fichero, y los tests de antes necesitan la app abierta:</p>
+
+<ui-code .path="src/routes/maintenance.test.ts">
+<pre><code>import &#123; expect, test, vi &#125; from 'vitest';
+import &#123; login &#125; from 'fudic:routes/index';
+
+vi.mock('../server/status', () =&gt; (&#123; isClosed: () =&gt; true &#125;));
+
+test('while the app is closed, every function answers 503, even login', async () =&gt; &#123;
+  await expect(login(&#123; user: 'ana' &#125;)).rejects.toMatchObject(&#123; status: 503, message: 'Back in five minutes.' &#125;);
+&#125;);</code></pre>
+</ui-code>
+
+<p><code>login</code> se salta <code>auth</code> con <code>skip auth</code>, pero no la cadena global, que va antes. Los tests de antes siguen pasando, porque en su fichero <code>isClosed</code> devuelve <code>false</code>.</p>
+
+<ui-code>
+<pre><code>npx fudic test</code></pre>
+</ui-code>
+
+<pre class="output"><code> Test Files  3 passed (3)
+      Tests  8 passed (8)
+
+fudic test · 1 project · passed · 24.3 s</code></pre>
+
+<p>Las funciones del <code>.fudapi</code> de un componente se prueban igual, con <code>mount</code> en vez de <code>visit</code>. Lo cuenta <a href="/docs/testing/unit">Tests unitarios</a>.</p>
+
+<h2 id="solution">Solución</h2>
+
+<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/function-tests" target="_blank" rel="noopener">la solución de Probar funciones de servidor y middlewares, en GitHub</a>.</p>
+
+@render pager(prev: "/tutorials/load-tests", prevTitle: "Probar el load de una página", next: "/tutorials/form-tests", nextTitle: "Probar un formulario y sus reglas")

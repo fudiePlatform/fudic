@@ -65,6 +65,12 @@ describe('snippets (SDD-75)', () => {
     expect(named(items('|'), 'form')[0]!.insertText).toContain('${1:name}\n\n  ${2:field}');
   });
 
+  it('`load` writes no mode: without one it is deduced, and the modes that exist come after `load `', () => {
+    // That it is a valid declaration is the `it.each` below.
+    expect(named(items('|'), 'load')[0]!.insertText).toBe('load\n  ${1:field}  ${2:str}$0');
+    expect(items('load |').map((i) => i.label)).toEqual(expect.arrayContaining(['ssg', 'ssr', 'sw']));
+  });
+
   it('criterion 5: inside quotes, no snippet', () => {
     expect(snippets(apiCompletions(apiDocument(world().host, 'post f\n  fails x 409 "'), 'post f\n  fails x 409 "'.length)?.items ?? [])).toEqual([]);
     expect(snippets(items('form f\n  a  str\n    required  "|'))).toEqual([]);

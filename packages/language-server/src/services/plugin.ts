@@ -66,7 +66,8 @@ import { reindentLine } from '@fudic/formatter';
 import { emmetCompletions } from './emmet.js';
 import { formattedText } from './formatting.js';
 import { apiHrefCompletions, hrefCompletions, relCompletions, type ApiFiles } from './href.js';
-import { codeActions } from './actions.js';
+import { codeActions, explainAction } from './actions.js';
+import { signalActions, trustedTypesActions } from './typed-actions.js';
 import { baselineFeatureActions, supportsFixes } from './baseline-actions.js';
 import {
   codeCompletionList,
@@ -116,6 +117,7 @@ import {
   type FormAttributeOffer,
 } from './forms.js';
 import {
+  adoptedStyleAt,
   adoptedStyleDiagnostics,
   adoptedStylesAt,
   guidePieceDiagnostics,
@@ -123,6 +125,8 @@ import {
   templateAttributeAt,
   templateAttributeOffers,
 } from './template-attrs.js';
+import { copyToComponentActions, copyToPageActions } from './guide-actions.js';
+import type { FileSystemScanner } from '../types.js';
 import { typeScriptService } from './ts-service.js';
 import { interpolates, scopeNames, templateScope } from './template-scope.js';
 import { styleClassNames } from './classes.js';
@@ -151,6 +155,8 @@ const EXPRESSION_PREFIX = '@';
 /** What the service needs from the server around it. */
 export interface FudicServiceContext {
   readonly index: WorkspaceIndex;
+  /** The disk, for the actions that copy a piece of the guide (SDD-89 §3.9). Without it, none. */
+  readonly fs?: FileSystemScanner;
   readonly stats: RequestStats;
   /**
    * Whether a TypeScript service is mounted alongside this one.
@@ -671,14 +677,33 @@ export function createFudicService(deps: FudicServiceContext): LanguageServicePl
             () => {
               const cached = fudicDocumentOf(context, document);
               if (cached === undefined) return undefined;
-
-              const found = tagDefinitionAt(cached, index, document.offsetAt(position));
-              if (found === undefined) return undefined;
-
               // The top of the file: a component's identity is the whole file, and the index
               // holds its role and its tag, not the span of its root element. Opening it where
               // it starts is the honest answer, and it costs no second parse.
               const top: Range = { start: { line: 0, character: 0 }, end: { line: 0, character: 0 } };
+              const offset = document.offsetAt(position);
+
+              // A piece of the guide named in `shadowrootadoptedstylesheets`: the file that wins
+              // for this component, an extracted one when the chain has it (SDD-89 §4.4).
+              const adopted = adoptedStyleAt(cached, offset);
+              const piece =
+                adopted === undefined
+                  ? undefined
+                  : deps.configs?.guidePiecesFor(cached.path).find((p) => p.name === adopted.name);
+              if (adopted !== undefined && piece !== undefined) {
+                return [
+                  {
+                    targetUri: URI.file(piece.path).toString(),
+                    targetRange: top,
+                    targetSelectionRange: top,
+                    originSelectionRange: rangeOf(document, adopted.span),
+                  },
+                ];
+              }
+
+              const found = tagDefinitionAt(cached, index, offset);
+              if (found === undefined) return undefined;
+
               return [
                 {
                   targetUri: URI.file(found.target).toString(),
@@ -951,7 +976,28 @@ export function createFudicService(deps: FudicServiceContext): LanguageServicePl
               // The comments and Baseline (SDD-83 §3.11), over what is SHOWN here: a comment that
               // silences nothing, a warning the project raised, a code the comment refuses.
               const here = ownDiagnostics(cached.path, shown(cached)).filter((d) => overlaps(rangeOf(document, d.span), range));
-              return [...repairs, ...baselineActions(cached, document, here), ...suppressionActions(silenceTarget(cached, document), here)];
+              // Every code shown here explains itself, also the ones the repairs above were not
+              // handed: the typed pass's, Baseline's, Trusted Types'.
+              const explained = new Set(repairs.map((action) => action.title));
+              const explains = [...new Set(here.map((d) => d.code))].map(explainAction).filter((action) => !explained.has(action.title));
+              // Make a piece of the guide the page's or the component's own (SDD-89 §3.9).
+              const at = document.offsetAt(range.start);
+              const copies =
+                deps.fs === undefined
+                  ? []
+                  : [
+                      ...copyToPageActions(cached, document, at, pieces, deps.fs),
+                      ...copyToComponentActions(cached, document, at, pieces, deps.fs),
+                    ];
+              return [
+                ...copies,
+                ...trustedTypesActions(cached.source, document, here, rangeOf),
+                ...signalActions(cached.source, document, here, rangeOf),
+                ...repairs,
+                ...explains,
+                ...baselineActions(cached, document, here),
+                ...suppressionActions(silenceTarget(cached, document), here),
+              ];
             },
             undefined,
           );

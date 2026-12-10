@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import type { FileDiagnostic } from '@fudic/diagnostics';
 import {
+  FUDIC_HASHED_PATHS,
   HEADERS_FILES,
   HEADERS_TEMPLATES,
   parseHeaders,
@@ -43,19 +44,33 @@ describe('the templates', () => {
       'Content-Security-Policy',
       'Referrer-Policy',
       'Cross-Origin-Opener-Policy',
+      'Cross-Origin-Embedder-Policy',
+      'Cross-Origin-Resource-Policy',
+      'X-Content-Type-Options',
       'Strict-Transport-Security',
     ]);
+    // What HTTP Observatory scores highest (finding 128): nothing by default, <style> by nonce,
+    // only the `style="…"` attributes inline, and forms to the page's own origin.
     expect(entries[0]!.value).toBe(
-      "default-src 'self'; script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types fudic",
+      "default-src 'none'; script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:; style-src 'self' 'nonce-{nonce}'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types fudic",
     );
+    expect(entries.find((e) => e.name === 'Cross-Origin-Embedder-Policy')!.value).toBe('credentialless');
+    expect(entries.find((e) => e.name === 'Cross-Origin-Resource-Policy')!.value).toBe('same-origin');
+    // The template is clean for the editor too: no value it would flag.
+    expect(parseHeaders('page', HEADERS_TEMPLATES.page).diagnostics).toEqual([]);
   });
 
-  it('assets: two rules, each with its path', () => {
+  it("assets: no-cache and nosniff by default, a year on what the build names with a hash, fudic's files among it", () => {
     const { entries } = parseHeaders('assets', HEADERS_TEMPLATES.assets);
+    const year = ['Cache-Control: public, max-age=31536000, immutable'];
     expect(entries.map((r) => [r.pattern, r.headers.map((h) => `${h.name}: ${h.value}`)])).toEqual([
-      ['/**', ['Cache-Control: no-cache']],
-      ['/assets/**', ['Cache-Control: public, max-age=31536000, immutable']],
+      ['/**', ['Cache-Control: no-cache', 'X-Content-Type-Options: nosniff', 'Cross-Origin-Resource-Policy: same-origin']],
+      ['/assets/**', year],
+      ['/_fudic/**', year],
+      ['/fudic-main-*.js', year],
+      ['/fudic-boot-*.js', year],
     ]);
+    expect(entries.slice(2).map((r) => r.pattern)).toEqual(FUDIC_HASHED_PATHS);
   });
 
   it('the files are called what the SDD says', () => {
@@ -128,8 +143,30 @@ describe('the syntax', () => {
     expect(entries[0]!.span).toEqual({ start: 0, end: 2 });
   });
 
-  it('an empty block is a rule without headers', () => {
-    expect(parseHeaders('assets', '/a\n/b\n  X-A: 1\n').entries.map((r) => r.headers.length)).toEqual([0, 1]);
+  it('paths one under the other share the headers below them, each a rule on its own line', () => {
+    const text = '/a\n# between\n/b\n  X-A: 1\n/c\n  X-A: 2\n';
+    const { entries, diagnostics } = parseHeaders('assets', text);
+    expect(diagnostics).toEqual([]);
+    expect(entries.map((r) => [r.pattern, r.headers.map((h) => h.value), text.slice(r.span.start, r.span.end)])).toEqual([
+      ['/a', ['1'], '/a'],
+      ['/b', ['1'], '/b'],
+      ['/c', ['2'], '/c'],
+    ]);
+  });
+
+  it('a path with nothing below it is FUD1540 over its paths, and makes no rule', () => {
+    const text = '/x\n  X-A: 1\n/a\n/b\n';
+    const { entries, diagnostics } = parseHeaders('assets', text);
+    expect(entries.map((r) => r.pattern)).toEqual(['/x']);
+    expect(diagnostics.map((d) => [d.code, text.slice(d.span!.start, d.span!.end)])).toEqual([['FUD1540', '/a\n/b']]);
+    expect(diagnostics[0]!.message).toContain('has no headers below it');
+    // A bad line under it is not empty: that line is what is reported.
+    expect(found('assets', '/a\n  nonsense\n')).toEqual([['FUD1540', 'nonsense']]);
+  });
+
+  it('a comma in a path is FUD1557: it reads as one path', () => {
+    expect(found('assets', '/assets/**,/_fudic/**\n  X-A: 1\n')).toEqual([['FUD1557', '/assets/**,/_fudic/**']]);
+    expect(parseHeaders('assets', '/a,/b\n  X-A: 1\n').diagnostics[0]!.message).toContain('a comma does not separate paths');
   });
 });
 
@@ -189,6 +226,17 @@ describe('values (criterion 8)', () => {
     expect(codes('page', 'Cross-Origin-Opener-Policy: same-origin; report-to="coop"\n')).toEqual([]);
   });
 
+  it('COEP and CORP: their values, and one they do not take is FUD1543 (finding 128)', () => {
+    for (const value of ['credentialless', 'require-corp', 'unsafe-none']) {
+      expect(codes('page', `Cross-Origin-Embedder-Policy: ${value}\n`)).toEqual([]);
+    }
+    expect(found('page', 'Cross-Origin-Embedder-Policy: same-origin\n')).toEqual([['FUD1543', 'same-origin']]);
+    for (const value of ['same-origin', 'same-site', 'cross-origin']) {
+      expect(codes('assets', `/**\n  Cross-Origin-Resource-Policy: ${value}\n`)).toEqual([]);
+    }
+    expect(found('page', 'Cross-Origin-Resource-Policy: none\n')).toEqual([['FUD1543', 'none']]);
+  });
+
   it('Cache-Control: known directives, numbers where they go', () => {
     expect(found('assets', '/a\n  Cache-Control: max-age=mucho\n')).toEqual([['FUD1543', 'max-age=mucho']]);
     expect(codes('assets', '/a\n  Cache-Control: no-cache="Set-Cookie", private, s-maxage="10", stale-if-error=5\n')).toEqual([]);
@@ -215,6 +263,22 @@ describe('values (criterion 8)', () => {
   it('Permissions-Policy: a member that is not one', () => {
     expect(found('page', 'Permissions-Policy: camera=(), geolocation=(self\n')).toEqual([['FUD1543', 'geolocation=(self']]);
     expect(codes('page', 'Permissions-Policy: fullscreen=*, usb=(), interest-cohort=();report-to=a\n')).toEqual([]);
+  });
+
+  it('Permissions-Policy: an allowlist holds *, self, src or quoted origins; none is no member', () => {
+    expect(codes('page', 'Permissions-Policy: camera=self, mic=(self src "https://a.com" *), usb, x=*\n')).toEqual([]);
+    const messages = (text: string): readonly string[] => parseHeaders('page', text).diagnostics.map((d) => d.message);
+    expect(found('page', 'Permissions-Policy: camera=none, geolocation=()\n')).toEqual([['FUD1543', 'camera=none']]);
+    expect(messages('Permissions-Policy: camera=none\n')).toEqual(['Permissions-Policy does not accept "camera=none": expected camera=() to allow it nowhere']);
+    expect(messages('Permissions-Policy: usb=(self nope)\n')).toEqual([
+      'Permissions-Policy does not accept "usb=(self nope)": expected *, self, src or "https://origin" in usb=(…), or usb=() to allow it nowhere',
+    ]);
+    expect(codes('page', 'Permissions-Policy: usb=?1\n')).toEqual(['FUD1543']);
+  });
+
+  it('X-Content-Type-Options takes nosniff only', () => {
+    expect(codes('page', 'X-Content-Type-Options: nosniff\n')).toEqual([]);
+    expect(found('page', 'X-Content-Type-Options: sniff\n')).toEqual([['FUD1543', 'sniff']]);
   });
 
   it('a header fudic does not know: only its name is checked', () => {

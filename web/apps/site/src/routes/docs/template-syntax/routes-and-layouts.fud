@@ -1,0 +1,134 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Rutas y layouts · Fudic</title>
+  <meta name="description" content="Rutas y layouts en Fudic: la página, el documento en el que se pinta, sus huecos y sus secciones.">
+  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/routes-and-layouts">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Rutas y layouts · Fudic">
+  <meta property="og:description" content="La página, el documento en el que se pinta, sus huecos y sus secciones.">
+  <meta property="og:url" content="https://fudic.dev/docs/template-syntax/routes-and-layouts">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("routes-and-layouts")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#route">La ruta</a></li>
+        <li><a href="#layout">El layout</a></li>
+        <li><a href="#layout-with-component">Un layout con un componente</a></li>
+        <li><a href="#layout-props">Las props de un layout</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Rutas y layouts</h1>
+
+<p>Una <strong>ruta</strong> es una página. Un <strong>layout</strong> es el documento en el que se pinta: el <code>&lt;html&gt;</code>, el <code>&lt;head&gt;</code>, la cabecera y el pie. Toda ruta enlaza un layout.</p>
+
+<p>Esta página trata de cómo se escriben. Las URL con parámetros y los datos de cada página están en <a href="/docs/routing">Páginas y rutas</a>.</p>
+
+<h2 id="route">La ruta</h2>
+
+<p>Una ruta es un <code>.fud</code> dentro de <code>src/routes/</code>, y su URL sale de dónde está: <code>src/routes/about.fud</code> es <code>/about</code>. Se crea con <code>fudic g page about</code>.</p>
+
+<ui-code>
+<pre><code>&lt;link rel="layout" href="../../layouts/_layout.fud"&gt;
+
+&lt;head&gt;
+  &lt;title&gt;Blog&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;h1&gt;Blog&lt;/h1&gt;
+@@foreach (const post of data.posts) key (post.slug) &#123;
+  &lt;h2&gt;&lt;a href=@@post.url&gt;@@post.title&lt;/a&gt;&lt;/h2&gt;
+&#125;
+
+@@section aside &#123;
+  &lt;p&gt;We write every two weeks.&lt;/p&gt;
+&#125;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong>Empieza enlazando su layout.</strong> Después pueden ir los componentes que usa y un <code>@@code</code>, como en un componente.</li>
+  <li><strong>Su <code>&lt;head&gt;</code></strong> se suma al del layout: el título, la descripción…</li>
+  <li><strong>Su contenido</strong> es HTML. <code>data</code> son los datos que el servidor carga para la página.</li>
+  <li><strong>Sus secciones</strong> (<code>@@section</code>) rellenan otros huecos del layout.</li>
+</ul>
+
+<p>Una ruta nunca escribe <code>&lt;html&gt;</code> ni <code>&lt;body&gt;</code>: eso es del layout.</p>
+
+<h2 id="layout">El layout</h2>
+
+<p>Un layout es un documento completo con <strong>huecos</strong>, en <code>src/layouts/</code>:</p>
+
+<ui-code>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;script type="module" src="fudic:runtime"&gt;&lt;/script&gt;
+    @@RenderHead()
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;@@RenderBody()&lt;/main&gt;
+    &lt;aside&gt;@@RenderSection(aside)&lt;/aside&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><code>@@RenderHead()</code>: el <code>&lt;head&gt;</code> de la ruta.</li>
+  <li><code>@@RenderBody()</code>: el contenido de la ruta. Hay exactamente uno.</li>
+  <li><code>@@RenderSection(aside)</code>: lo que la ruta escribe en <code>@@section aside</code>. Si la ruta no la rellena, se queda vacía, salvo que el layout la marque como obligatoria: <code>@@RenderSection(aside, required: true)</code>.</li>
+</ul>
+
+<p>Un layout no enlaza otro layout. Lo que se repite entre layouts va en un componente.</p>
+
+<h2 id="layout-with-component">Un layout con un componente</h2>
+
+<p>Lo habitual es que la maquetación (la rejilla, el lateral) sea un componente con sus estilos. El layout lo pone en su <code>&lt;body&gt;</code> y dice en qué slot cae cada hueco:</p>
+
+<ui-code>
+<pre><code>&lt;body&gt;
+  &lt;myapp-frame&gt;
+    @@RenderSection(nav, slot: "nav")
+    @@RenderBody(slot: "content")
+  &lt;/myapp-frame&gt;
+&lt;/body&gt;</code></pre>
+</ui-code>
+
+<p>Todo lo que la ruta escribe en ese hueco sale con <code>slot="content"</code>, sin que la ruta tenga que saber qué slots tiene el componente. Los encabezados de la ruta siguen en el documento, como deben.</p>
+
+<h2 id="layout-props">Las props de un layout</h2>
+
+<p>Un layout puede recibir valores de cada ruta. Los declara con <code>props</code> en un <code>@@code</code> dentro de su <code>&lt;head&gt;</code>:</p>
+
+<ui-code>
+<pre><code>&lt;head&gt;
+  @@code &#123;
+    const &#123; area = "Docs" &#125; = props&lt;&#123; area?: string &#125;&gt;();
+  &#125;
+  &lt;meta property="article:section" content=@@area&gt;
+&lt;/head&gt;</code></pre>
+</ui-code>
+
+<p>La ruta se los pasa desde el servidor, con sus datos (<a href="/docs/routing/data#layout">Los datos de la página</a>).</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head" target="_blank" rel="noopener"><code>&lt;head&gt;</code></a>: lo que va en la cabecera de un documento.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/slot" target="_blank" rel="noopener"><code>&lt;slot&gt;</code></a>: lo que coloca cada hueco en el componente del layout.</li>
+</ul>
+
+@render pager(prev: "/docs/template-syntax/components", prevTitle: "Componentes", next: "/docs/template-syntax/snippets", nextTitle: "Snippets")

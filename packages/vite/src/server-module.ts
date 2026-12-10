@@ -20,8 +20,16 @@ export interface ServerModuleInput {
   readonly headers: ManifestHeaders;
   /** The manifest and the worker, by path without `base`: the files that govern updates. */
   readonly files: { readonly manifest: string; readonly worker?: string };
-  /** Each route, most specific first: its pattern, its hints, and its edge chunk when it has one. */
-  readonly routes: readonly { readonly pattern: string; readonly hints: readonly string[]; readonly file?: string }[];
+  /**
+   * Each route, most specific first: its pattern, its hints, its edge chunk when it has one, and
+   * `prerenderedOnly` when only the paths the build wrote are its own (`paramFallback: 'notFound'`).
+   */
+  readonly routes: readonly {
+    readonly pattern: string;
+    readonly hints: readonly string[];
+    readonly file?: string;
+    readonly prerenderedOnly?: boolean;
+  }[];
   /** `_error.fud` per locale (`''` in an app with one), with its edge chunk. */
   readonly errorPages: readonly { readonly locale: string; readonly file: string }[];
   /** The error page's hints: one for the app. */
@@ -41,7 +49,7 @@ const relative = (file: string): string => JSON.stringify(`./${file}`);
 export function emitServerModule(input: ServerModuleInput): string {
   const routes = input.routes.map(
     (r) =>
-      `  { pattern: ${JSON.stringify(r.pattern)}, hints: ${JSON.stringify(r.hints)}, load: ${r.file === undefined ? 'undefined' : `() => import(${relative(r.file)})`} },`,
+      `  { pattern: ${JSON.stringify(r.pattern)}, hints: ${JSON.stringify(r.hints)}, load: ${r.file === undefined ? 'undefined' : `() => import(${relative(r.file)})`}${r.prerenderedOnly === true ? ', prerenderedOnly: true' : ''} },`,
   );
   const pages = input.errorPages.map((p) => `  ${JSON.stringify(p.locale)}: () => import(${relative(p.file)}),`);
   const app = [
@@ -84,7 +92,7 @@ export function emitServerModule(input: ServerModuleInput): string {
     ...(input.bench === true ? ["/** Built by the workbench for its criteria: never deployed. */", 'export const bench = true;', ''] : []),
     '/** The app, given where its prerendered pages are. */',
     'export function createApp(io) {',
-    '  const table = ROUTES.map((r) => ({ pattern: r.pattern, renders: r.load !== undefined, hints: async () => r.hints }));',
+    '  const table = ROUTES.map((r) => ({ pattern: r.pattern, renders: r.load !== undefined, ...(r.prerenderedOnly ? { prerenderedOnly: true } : {}), hints: async () => r.hints }));',
     '  const modules = new Map(ROUTES.filter((r) => r.load !== undefined).map((r) => [r.pattern, r.load]));',
     '  return {',
     ...app,

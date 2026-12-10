@@ -23,6 +23,8 @@ import {
   classTokens,
   guardUrl,
   htmlOf,
+  styleText,
+  withDeclaration,
   type ClassDiff,
   type Dom,
   type LiveProperty,
@@ -307,6 +309,12 @@ export class SsrDom implements Dom<SsrNode> {
   }
   toggleClass(el: SsrNode, token: string, on: boolean): void {
     applyClass(asImpl(el), on ? { remove: [], add: [token] } : { remove: [token], add: [] });
+  }
+  setStyle(el: SsrNode, property: string, value: unknown): void {
+    const node = asImpl(el);
+    const style = withDeclaration(node.attrs.get('style'), property, styleText(value));
+    if (style === null) node.attrs.delete('style');
+    else node.attrs.set('style', style);
   }
   swapClass(el: SsrNode, next: unknown, prev: unknown): void {
     applyClass(asImpl(el), classDiff(next, prev));

@@ -30,8 +30,8 @@ import { codeScope, hookupContext, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
 import { planControls } from './controls.js';
 import { NO_BOXES, rootContext } from './display.js';
-import { childTargets, entryCellSlots, entryReactiveScope, type CellSlot } from './state.js';
-import { entryHalf, entryMoving, formAssociatedTags, isReactiveRoute, memberSources, refreshesData } from './level.js';
+import { childEmits, childTargets, entryCellSlots, entryReactiveScope, type CellSlot } from './state.js';
+import { entryHalf, entryMoving, formAssociatedTags, isReactiveRoute, memberSources, refreshesData, viewLocals } from './level.js';
 import {
   authorCode,
   cellNameAt,
@@ -202,6 +202,7 @@ function buildRouteClientModule(
       return child === undefined ? undefined : codeOf(child).props;
     },
     declared: childTargets(graph),
+    emits: childEmits(graph),
     cellOf: (name: string): string | undefined => {
       const cell = cells.find((c) => c.name === name && c.kind === 'fn');
       return cell === undefined ? undefined : cellName(cell);
@@ -234,7 +235,7 @@ function buildRouteClientModule(
   for (const table of delegation.tables) bodies.decls.line(`const ${table} = new WeakMap();`);
   const ids = nodeIds();
   const usage = coreUsage();
-  const imported = [...new Set([...code.clientImports, ...apiForms(graph)])];
+  const imported = [...new Set([...code.clientImports, ...apiForms(graph), ...viewLocals(code, source, roots)])];
   const watched = [...new Set([...imported, ...scope.through])];
   // A route has no `c` of its own, and no root template: only its blocks have one (SDD-85 §4.1).
   const templates = new Templates();
@@ -326,7 +327,7 @@ function buildRouteClientModule(
   w.line(`export default (${awaits ? '$props, $fields = {}' : '$props'}) => {`);
   w.indent();
   openOwned(w, owns);
-  if (nodes.length > 0) w.line(`let ${nodes.join(', ')};`);
+  w.listLine('let ', { list: nodes, sep: ', ' }, ';');
   w.line('const $d = []; // teardowns');
   if (em.writes > 0) w.line('const $w = []; // last applied, per value write');
   if (em.writes > 0 && em.inPlace) w.line('const $x = []; // values, evaluated in place');
@@ -363,8 +364,10 @@ function buildRouteClientModule(
   // rebind exists for a `control` whose NODE arrived as a prop (SDD-34 §4.6), and nobody
   // hands a route props. Every `control` a route writes is one it already holds.
   w.line(`u: () => { ${pass} },`);
-  w.line(
-    `r: () => { ${disposeHooks(used)}${releaseCalls(bodies.registries)}${[...nodes, '$root'].join(' = ')} = null; $d.forEach((d) => d());${ownedTeardown(owns)} },`,
+  w.mappedLine(
+    `r: () => { ${disposeHooks(used)}${releaseCalls(bodies.registries)}`,
+    { list: [...nodes, '$root'], sep: ' = ' },
+    ` = null; $d.forEach((d) => d());${ownedTeardown(owns)} },`,
   );
   // `onDispose` too: `off` is what tells the runtime to follow the page's `pagehide`.
   connectHooks(w, used, ['onConnect', 'onDisconnect', 'onDispose']);
@@ -374,7 +377,7 @@ function buildRouteClientModule(
   w.dedent();
   w.line('};');
   return {
-    writer: w,
+    writer: w.settle(),
     linker,
     diagnostics: [...code.diagnostics, ...emitDiagnostics],
     // What the walk painted through the `fudic` Trusted Types policy needs from the CSP (SDD-84 §4.6).

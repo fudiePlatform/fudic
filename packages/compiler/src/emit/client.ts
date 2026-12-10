@@ -31,9 +31,9 @@ import { codeScope, hookupContext, templateDelegationJs } from './events.js';
 import { planDelegation } from '../semantic/delegation.js';
 import { planControls } from './controls.js';
 import { isFormAssociated, shadowOptionsOf } from '../binding/index.js';
-import { formAssociatedTags, memberSources, movingNames, templateOf } from './level.js';
+import { formAssociatedTags, memberSources, movingNames, templateOf, viewLocals } from './level.js';
 import { rootContext } from './display.js';
-import { cellSlots, childTargets, reactiveScope, type CellSlot } from './state.js';
+import { cellSlots, childEmits, childTargets, reactiveScope, type CellSlot } from './state.js';
 import { projectAdoptOf } from './project-styles.js';
 import { stampOption } from './source-locations.js';
 import {
@@ -236,6 +236,7 @@ function buildComponentClientModule(
       return child === undefined ? undefined : codeOf(child).props;
     },
     declared: childTargets(graph),
+    emits: childEmits(graph),
     // The cell of a callback, looked up by the author's name. Only a `fn` cell answers: a
     // signal's cell and its declaration are the same object after `withCells`, so asking for
     // it would hand back a name the walk already had.
@@ -304,7 +305,10 @@ function buildComponentClientModule(
   const ids = nodeIds();
   const usage = coreUsage();
   // The forms of a linked `.fudapi` are such modules too (SDD-60 §3.14): before, the `@code` imported them.
-  const imported = [...new Set([...clientImports, ...apiForms(graph)])];
+  // And the names of its own `@code` that hold a source it cannot see, a service's (finding 84).
+  const imported = [
+    ...new Set([...clientImports, ...apiForms(graph), ...viewLocals(codeOf(comp), comp.source, comp.doc.template!.children)]),
+  ];
   // What a walk watches a member of: those, and the forms it binds (`ClientScope.through`).
   const watched = [...new Set([...imported, ...scope.through])];
   const templates = new Templates();
@@ -480,7 +484,7 @@ function buildComponentClientModule(
   w.line('static c($props) {');
   w.indent();
   openOwned(w, owns);
-  if (em.nodes.length > 0) w.line(`let ${em.nodes.join(', ')};`);
+  w.listLine('let ', { list: em.nodes, sep: ', ' }, ';');
   w.line('const $d = []; // teardowns');
   // Its own list, because it is the only one that is emptied while the instance lives.
   if (rebinds) w.line('const $cd = []; // the control bindings, remade when the node moves');
@@ -555,6 +559,23 @@ function buildComponentClientModule(
   // is extracted only when something subscribes to it, because it is the SAME body `u` runs
   // and a component with no signal of its own would pay a closure to say so.
   if (renews) w.line(`const $u = () => { ${renderPass(em.inPlace, reconcile)} };`);
+  // `$ad` — the adoption, written once when the clone and the server's markup are walked alike:
+  // no block to create on one side and adopt on the other. Where the walk starts may still
+  // differ — the `<link>`s of a sheet stand in front of the painted root — so it comes in as
+  // the cursor. Then `c` and `h` differ only in the clone and the values, and repeating the
+  // walk in each would only be bytes.
+  const from = em.start;
+  const shared = bodies.registries.length === 0 && !bodies.create.empty && bodies.create.toString() === bodies.adopt.toString();
+  // Its lines are the shadow root's descent: a walk nobody needs goes, with its calls.
+  if (shared) {
+    w.descentLine(em.top, 'open', `const $ad = (${from?.cursor ?? ''}) => {`).indent().appendWriter(bodies.create);
+    w.dedent().descentLine(em.top, 'close', '};');
+  } else {
+    // Walked in `c` and `h` themselves, among lines that are not the walk's.
+    em.top.holdsMore();
+  }
+  const adopted = (at: 'created' | 'painted'): string => `$ad(${from?.[at] ?? ''});`;
+  const opening = (at: 'created' | 'painted'): string | undefined => (from === null ? undefined : `let ${from.cursor} = ${from[at]};`);
   w.line('');
   w.line('return {');
   w.indent();
@@ -566,7 +587,13 @@ function buildComponentClientModule(
   // The hooks around it: the shadow root is open and empty before, hooked up after.
   runHooks(w, used, 'beforeCreate');
   if (root !== null) w.mappedLine(start, `$dom.append($shadow, ${root}());`);
-  w.appendWriter(bodies.create);
+  if (shared) {
+    w.descentLine(em.top, 'call', start, adopted('created'));
+  } else {
+    const head = opening('created');
+    if (head !== undefined) w.mappedLine(start, head);
+    w.appendWriter(bodies.create);
+  }
   w.mappedLine(start, '$a();');
   w.mappedLine(start, '$s();');
   runHooks(w, used, 'afterCreate');
@@ -579,7 +606,8 @@ function buildComponentClientModule(
   w.indent();
   // The server's DOM, nothing adopted yet; then adopted and hooked up.
   runHooks(w, used, 'beforeHydrate');
-  writeAdopt(w, bodies);
+  if (shared) w.descentLine(em.top, 'call', adopted('painted'));
+  else writeAdopt(w, bodies, opening('painted'));
   w.line('$s();');
   runHooks(w, used, 'afterHydrate');
   w.dedent();
@@ -605,8 +633,10 @@ function buildComponentClientModule(
       ? `u: ($p) => { ${updateGuards(props)} ${pass}${rebound} },`
       : `u: () => { ${pass} },`,
   );
-  w.line(
-    `r: () => { ${disposeHooks(used)}${releaseCalls(bodies.registries)}${[...em.nodes, '$shadow', ...(needsHost ? ['$host'] : [])].join(' = ')} = null;${rebinds ? ' $cd.forEach((d) => d());' : ''} $d.forEach((d) => d());${ownedTeardown(owns)} },`,
+  w.mappedLine(
+    `r: () => { ${disposeHooks(used)}${releaseCalls(bodies.registries)}`,
+    { list: [...em.nodes, '$shadow', ...(needsHost ? ['$host'] : [])], sep: ' = ' },
+    ` = null;${rebinds ? ' $cd.forEach((d) => d());' : ''} $d.forEach((d) => d());${ownedTeardown(owns)} },`,
   );
   // Connected and disconnected: only for a `@code` that listens to either.
   connectHooks(w, used, ['onConnect', 'onDisconnect']);
@@ -621,7 +651,7 @@ function buildComponentClientModule(
   // (FUD0291) is as much a fact about this
   // file as a `@code` that does not parse, and the emit does not stop for any of them (§5).
   return {
-    writer: w,
+    writer: w.settle(),
     linker,
     diagnostics: [...diagnostics, ...emitDiagnostics],
     // What the walk painted through the `fudic` Trusted Types policy needs from the CSP (SDD-84 §4.6).
@@ -632,11 +662,16 @@ function buildComponentClientModule(
 
 /**
  * A `task` repaints the view (SDD-68 §3.1): the pass subscribes to what its accessors read —
- * `value()` and `state()`, and `pending()`/`error()` move only when `state()` does. Into `$d`,
- * so the subscription goes with the instance.
+ * `value()`, `state()`, `error()` and `progress()`. `pending()` moves only when `state()` does
+ * and `message()` only when `error()` does; `error()` does not follow `state()`, because a
+ * `queue` call that fails behind another stays `pending` and still writes its error, and
+ * `progress()` moves on its own while the call is in flight (SDD-81 §3.4). Into `$d`, so the
+ * subscription goes with the instance.
  */
 export function watchTasks(tasks: readonly string[], hook: CodeWriter, usage: { subscribes: boolean }): void {
-  for (const name of tasks) hook.line(`$d.push($sub(() => (${name}.value(), ${name}.state()), $u));`);
+  for (const name of tasks) {
+    hook.line(`$d.push($sub(() => (${name}.value(), ${name}.state(), ${name}.error(), ${name}.progress()), $u));`);
+  }
   if (tasks.length > 0) usage.subscribes = true;
 }
 
@@ -717,14 +752,16 @@ export function ownedTeardown(owns: boolean): string {
  * initial value — a write that came first (an `effect`, a hook, a store) would have it adopt
  * nodes that are not there. The hookup's repaint brings the view up to date afterwards.
  */
-export function writeAdopt(w: CodeWriter, bodies: { readonly adopt: CodeWriter; readonly registries: readonly string[] }): void {
-  if (bodies.registries.length === 0) {
-    w.appendWriter(bodies.adopt);
-    return;
-  }
-  w.line('$painted(() => {');
-  w.indent();
+export function writeAdopt(
+  w: CodeWriter,
+  bodies: { readonly adopt: CodeWriter; readonly registries: readonly string[] },
+  head?: string,
+): void {
+  const wrapped = bodies.registries.length > 0;
+  if (wrapped) w.line('$painted(() => {').indent();
+  if (head !== undefined) w.line(head);
   w.appendWriter(bodies.adopt);
+  if (!wrapped) return;
   w.dedent();
   w.line('});');
 }

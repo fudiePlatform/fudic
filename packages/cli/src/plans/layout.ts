@@ -2,16 +2,21 @@
  * `fudic g layout <nombre>` (SDD-22 §3.1): a shell with exactly one `@RenderBody()`
  * (decision 86), a `@RenderHead()` unless `--no-head`, and one `@RenderSection(name)` per
  * requested section — a bare identifier, never a string (decision 85).
+ *
+ * And its stylesheet, unless `--no-style` (CLI-7): the light DOM of its pages — header, columns,
+ * footer — is styled by a sheet the layout links, which `g style` does not write (its sheets are
+ * adopted inside the components). `src/styles/<name>.css`, beside the project's other CSS.
  */
 
-import { LAYOUTS_DIR, ROUTES_DIR } from '@fudic/conventions';
+import { LAYOUTS_DIR, ROUTES_DIR, SRC_DIR } from '@fudic/conventions';
 import { hrefBetween, joinPosix, toPosix } from '../paths.js';
 import { targetChange } from '../project.js';
 import { resolveTarget } from '../workspace/target.js';
-import { workspaceRoot } from '../workspace/discover.js';
+import { fudicRun } from '../workspace/modules.js';
 import { libraryExport } from '../workspace/link.js';
 import { layoutTest, renderSectionBlocks, renderTemplate } from '../templates.js';
 import { nodeReadIo, type ReadIo } from '../io.js';
+import { brandBaseFor, brandHead } from './brand.js';
 import type { CliError, FileChange, LayoutOptions, Plan } from '../types.js';
 
 export function planLayout(name: string, opts: LayoutOptions, io: ReadIo = nodeReadIo()): Promise<Plan> {
@@ -27,11 +32,15 @@ export function planLayout(name: string, opts: LayoutOptions, io: ReadIo = nodeR
   // apps. It is the page that cannot live there (§4.8).
   const folder = joinPosix(project.dir, opts.dir);
   const file = joinPosix(folder, `${name}.fud`);
+  // `_layout` is the default layout, not a name the sheet needs: `layout.css`.
+  const sheet = opts.style ? joinPosix(project.dir, SRC_DIR, 'styles', `${name.replace(/^_+/u, '')}.css`) : undefined;
   const contents = renderTemplate('layout.fud', {
     // The project's first language (SDD-71 §3.6): the reader fills `DEFAULT_LOCALE` when it
     // declares none, and never leaves the list empty.
     lang: project.config.locales[0]!,
-    renderHead: opts.head ? '    @RenderHead()' : '',
+    // The brand and the page's stylesheet, as every layout the CLI writes (SDD-89 §3.2).
+    brand: brandHead(brandBaseFor(project, file, io), sheet === undefined ? undefined : hrefBetween(file, sheet)),
+    renderHead: opts.head ? '    @RenderHead()\n' : '',
     sections: renderSectionBlocks(opts.sections),
   });
 
@@ -40,6 +49,11 @@ export function planLayout(name: string, opts: LayoutOptions, io: ReadIo = nodeR
   const target = targetChange(opts.cwd, file, contents, opts.force, io);
   if (target.error !== undefined) errors.push(target.error);
   if (target.change !== undefined) changes.push(target.change);
+  if (sheet !== undefined) {
+    const written = targetChange(opts.cwd, sheet, renderTemplate('styles/layout.css.tmpl', { name }), opts.force, io);
+    if (written.error !== undefined) errors.push(written.error);
+    if (written.change !== undefined) changes.push(written.change);
+  }
 
   // Its unit test beside it, unless `--skip-test` (BUG-50 §4.4).
   if (opts.test) {
@@ -56,8 +70,17 @@ export function planLayout(name: string, opts: LayoutOptions, io: ReadIo = nodeR
   // In an app, the href a page directly under src/routes writes.
   const href = lib ? shared.specifier : hrefBetween(joinPosix(project.dir, ROUTES_DIR, 'index.fud'), file);
 
-  const run = workspaceRoot(project.path, io) !== null ? `pnpm --filter ${projectName} test` : 'pnpm test';
-  const report = layoutReport({ name, folder, test: opts.test, run, exported: shared.change !== undefined, lib, href });
+  const run = fudicRun(project, 'test', io);
+  const report = layoutReport({
+    name,
+    folder,
+    test: opts.test,
+    run,
+    exported: shared.change !== undefined,
+    lib,
+    href,
+    ...(sheet === undefined ? {} : { sheet: hrefBetween(joinPosix(folder, 'x'), sheet).replace(/^\.\//u, '') }),
+  });
   return Promise.resolve({ changes, commands: [], diagnostics: [], errors, report });
 }
 
@@ -72,12 +95,15 @@ interface ReportInput {
   readonly lib: boolean;
   /** How a page links it; in a library, only when its `exports` say. */
   readonly href: string | undefined;
+  /** Its stylesheet, relative to the layout's folder, when it has one. */
+  readonly sheet?: string;
 }
 
 /** What `g layout` tells the user: the files, and the `<link>` that uses it. */
 function layoutReport(input: ReportInput): readonly string[] {
   const lines = ['', `Created layout ${input.name} in ${input.folder}/`, ''];
   const files: [string, string][] = [[`${input.name}.fud`, 'the layout']];
+  if (input.sheet !== undefined) files.push([input.sheet, "its stylesheet: the pages' header, columns, footer"]);
   if (input.test) files.push([`${input.name}.test.ts`, `unit test               ${input.run}`]);
   if (input.exported) files.push(['package.json', 'exports ./layouts/*.fud, so apps can link it']);
   const width = Math.max(24, ...files.map(([file]) => file.length + 2));

@@ -138,6 +138,11 @@ la compresión. Es lo que diseñaron y midieron las dos specs de
 
 ### 3.1. Una función de servidor
 
+> **Corregido por [SDD-60](./SDD-60-fudapi.md) §3.10.** Los builders (`get`, `post`, `put`,
+> `patch`, `del` con `.use`, `.skip` y `.handle`) ya no son API pública: una función se declara
+> en un `.fudapi` y su cuerpo se implementa en `src/server`. Viven en `@fudic/http/contract`,
+> que solo importa el código generado.
+
 Se declara en el `@server` de una ruta o de un componente. **Abre** con el verbo, **se
 configura** en el orden en que se escribe y **se cierra** con `.handle`.
 
@@ -375,6 +380,10 @@ en la cadena que quiera, o no lo pone (§4.8).
 
 **`_error.fud`** es la página de error: un fichero de `src/routes/` que no tiene URL propia. Su
 `data` es `{ status: number; title: string; detail?: string }`.
+
+> **Corregido por [SDD-73](./SDD-73-early-hints.md) y [SDD-87](./SDD-87-pagina-de-error-compartida.md).**
+> El `data` de `_error.fud` lleva además `path` y `back` (SDD-73; `back` sale del `Referer`) y
+> `home`, el inicio de la app (SDD-87).
 
 ### 3.7. CSRF
 

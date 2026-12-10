@@ -211,6 +211,19 @@ describe('FUD0950 — the fixture does not exist', () => {
     expect(codes(text, { files: { ...FILES, [FIXTURE_PATH]: grown } })).toEqual([]);
   });
 
+  it("adds a component's services group to its own export, not to its cases (finding 86)", () => {
+    const services = 'component fud-card\n\ncriterion a\n  given\n    props vacio\n    services one-cart\n  then\n    visible fud-card\n';
+    expect(codes(services)).toEqual(['FUD0950']);
+    const found = actions({ text: services });
+    expect(titles(found)).toEqual(["Add 'one-cart' to fud-card.fixture.ts"]);
+    const source = FILES[FIXTURE_PATH] as string;
+    const change = found[0]?.edit?.documentChanges?.[0] as { textDocument: { uri: string }; edits: TextEdit[] };
+    const grown = TextDocument.applyEdits(TextDocument.create(change.textDocument.uri, 'typescript', 1, source), change.edits);
+    expect(grown).toContain("export const services = {\n  'one-cart': [],\n} satisfies Services;\n");
+    expect(readFixtures(grown, FIXTURE_PATH).names.map((n) => n.text)).toEqual(['titulo-largo', 'vacio']);
+    expect(codes(services, { files: { ...FILES, [FIXTURE_PATH]: grown } })).toEqual([]);
+  });
+
   it('writes a key that needs quotes quoted, and adds nothing to a file without a default object', () => {
     const spaced = "export default { 'titulo largo': {} };\n";
     const found = actions({ text: text.replace('vacia', '"titulo larg"'), world: { files: { ...FILES, [FIXTURE_PATH]: spaced } } });

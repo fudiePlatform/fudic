@@ -39,8 +39,7 @@ describe('fudic new --workspace', () => {
     const plan = await planWorkspace('tienda', options(), new MemoryFs({}, CWD));
 
     expect(plan.errors).toEqual([]);
-    // libs/guide is always there (SDD-79 §4.12): its files are checked in generate/guide.test.ts.
-    expect(plan.changes.map((change) => change.path).filter((path) => !path.startsWith('tienda/libs/guide/'))).toEqual([
+    expect(plan.changes.map((change) => change.path)).toEqual([
       'tienda/package.json',
       'tienda/README.md',
       'tienda/pnpm-workspace.yaml',
@@ -51,6 +50,17 @@ describe('fudic new --workspace', () => {
       'tienda/.mcp.json',
       'tienda/AGENTS.md',
       'tienda/CLAUDE.md',
+      // The brand is the first library (SDD-89 §3.2): its favicon, its font, and the folder where
+      // the workspace extracts its pieces of the guide.
+      'tienda/libs/brand/package.json',
+      'tienda/libs/brand/fudic.json',
+      'tienda/libs/brand/README.md',
+      'tienda/libs/brand/src/guide/.gitkeep',
+      'tienda/libs/brand/src/favicon.svg',
+      'tienda/libs/brand/src/fonts.css',
+      'tienda/libs/brand/src/fonts/OFL-InterTight.txt',
+      'tienda/libs/brand/src/fonts/inter-tight-wght-400-600.woff2',
+      'tienda/libs/brand/src/tokens.css',
       'tienda/apps/tienda/package.json',
       'tienda/apps/tienda/vite.config.ts',
       'tienda/apps/tienda/vitest.config.ts',
@@ -60,12 +70,14 @@ describe('fudic new --workspace', () => {
       'tienda/apps/tienda/fudic.json',
       'tienda/apps/tienda/tsconfig.json',
       'tienda/apps/tienda/sw.json',
-      'tienda/apps/tienda/page.headers',
       'tienda/apps/tienda/sw.headers',
+      'tienda/apps/tienda/page.headers',
       'tienda/apps/tienda/assets.headers',
       'tienda/apps/tienda/src/layouts/_layout.fud',
       'tienda/apps/tienda/src/layouts/_layout.test.ts',
       'tienda/apps/tienda/src/routes/index.fud',
+      'tienda/apps/tienda/src/components/tienda-counter/tienda-counter.fud',
+      'tienda/apps/tienda/src/components/tienda-counter/tienda-counter.test.ts',
       'tienda/apps/tienda/src/routes/index.test.ts',
       'tienda/apps/tienda/src/server/.gitkeep',
       'tienda/apps/tienda/src/browser/.gitkeep',
@@ -89,7 +101,7 @@ describe('fudic new --workspace', () => {
     expect(root['private']).toBe(true);
     expect(root['dependencies']).toBeUndefined();
     // The build of the workspace is the build of its packages; criterion 13 runs this.
-    expect(root['scripts']).toMatchObject({ build: 'pnpm -r build' });
+    expect(root['scripts']).toMatchObject({ build: 'fudic build' });
   });
 
   it('writes fudic-globals.d.ts once, at the root, and points the app at it (§4.6)', async () => {
@@ -146,11 +158,11 @@ describe('fudic new --workspace', () => {
     expect(plan.errors[0]?.code).toBe('FUD0443');
   });
 
-  it('the root is not a fudic project: findProjects sees the app and the guide, never the root (criterion 3)', async () => {
+  it('the root is not a fudic project: findProjects sees the app and the brand, never the root (criterion 3)', async () => {
     const fs = new MemoryFs({}, CWD);
     await apply(await planWorkspace('tienda', options(), fs), options(), fs, new RecordingRunner());
 
     expect(fs.paths()).not.toContain('tienda/fudic.json');
-    expect(findProjects(`${CWD}/tienda`, fs).map((project) => project.name)).toEqual(['tienda', 'guide']);
+    expect(findProjects(`${CWD}/tienda`, fs).map((project) => project.name)).toEqual(['tienda', 'brand']);
   });
 });

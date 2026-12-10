@@ -27,7 +27,7 @@ describe('fudic test with no vitest to share', () => {
     const capture = captureStreams();
     const checks = new RecordingRunner();
     expect(await run(['test', '--cwd', '/w/shop'], { readIo: fs, writeIo: fs, runner: checks, streams: capture.streams })).toBe(0);
-    expect(checks.commands.map((line) => line.replace(/ @ [A-Za-z]:/u, ' @ '))).toEqual(['pnpm --silent run test @ /w/shop/apps/web']);
+    expect(checks.commands.map((line) => line.replace(/ @ [A-Za-z]:/u, ' @ '))).toEqual(['pnpm --silent --config.verify-deps-before-run=false run test @ /w/shop/apps/web']);
     expect(capture.stdout()).toContain('▸ web  unit tests · apps/web\n');
   });
 });

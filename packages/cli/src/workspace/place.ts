@@ -31,13 +31,13 @@ export { APPS_DIR, LIBS_DIR };
 
 /** A resolved spot for a new project, with everything its files need to name themselves. */
 export interface Placement {
-  /** The workspace root. Absolute, POSIX. */
+  /** The workspace root, where `pnpm install` runs. Absolute, POSIX. */
   readonly root: string;
   /** The npm scope every package of this workspace is named under. */
   readonly scope: string;
   /** The new project's directory, relative to `cwd` — the form a `FileChange` carries. */
   readonly dir: string;
-  /** The relative path from that directory back up to the root (§4.6). */
+  /** The relative path from that directory back up to its home (§4.6). */
   readonly up: string;
   /** Every project already in the workspace, for `--uses` and for the collision check. */
   readonly projects: readonly Project[];
@@ -46,6 +46,22 @@ export interface Placement {
 export interface PlacementResult {
   readonly placement?: Placement;
   readonly errors: readonly CliError[];
+}
+
+/**
+ * The directory the new project's `--dir` hangs from: the nearest one, from `cwd` up to the
+ * workspace root, that already has that folder. A pnpm workspace can hold a second set of apps
+ * further down (`web/apps/*` beside the repo's `packages/*`), with its own `tsconfig.base.json`
+ * and its own npm scope: run from in there, a new app joins them instead of starting an `apps/`
+ * at the root of the repo. With no such folder anywhere, it is the root, as in a new workspace.
+ */
+function homeOf(cwd: string, root: string, dir: string, io: ReadIo): string {
+  let at = toPosix(absolute(cwd, '.'));
+  while (at.length > root.length && at.startsWith(`${root}/`)) {
+    if (io.isDirectory(joinPosix(at, dir))) return at;
+    at = at.slice(0, at.lastIndexOf('/'));
+  }
+  return root;
 }
 
 /**
@@ -68,7 +84,8 @@ export function placeProject(
     };
   }
 
-  const target = toPosix(absolute(joinPosix(root, opts.dir), name));
+  const home = homeOf(opts.cwd, root, opts.dir, io);
+  const target = toPosix(absolute(joinPosix(home, opts.dir), name));
   const projects = findProjects(root, io);
 
   if (!opts.force) {
@@ -100,9 +117,9 @@ export function placeProject(
   return {
     placement: {
       root,
-      scope: workspaceScope(root, io),
+      scope: workspaceScope(home, io),
       dir: relativeTo(opts.cwd, target),
-      up: relativeTo(target, root),
+      up: relativeTo(target, home),
       projects,
     },
     errors: [],

@@ -5,9 +5,10 @@
 import { describe, expect, it } from 'vitest';
 import type { CompletionList } from 'vscode-languageserver-protocol';
 import { specCompletions } from '../../src/fudspec/completion.js';
-import { cursor, specDocument, world } from './_spec.js';
+import { FILES, ROOT, cursor, specDocument, world } from './_spec.js';
 
 const HEAD = 'component fud-card\ncriterion a\n';
+const CARD_FIXTURE = `${ROOT}/components/fud-card.fixture.ts`;
 
 /** The labels offered at `|`, or undefined when nothing is. */
 function labels(marked: string, w = world()): readonly string[] | undefined {
@@ -64,8 +65,11 @@ describe('terms of the block', () => {
     ]);
   });
 
-  it('adds props in given, and only there', () => {
-    expect(labels(`${HEAD}  given\n    ro|`)).toEqual(['route', 'props', 'as']);
+  it('adds props and services in given, and only there', () => {
+    // `services` too: a component's fixture exports the groups an ancestor provides (finding 86).
+    expect(labels(`${HEAD}  given\n    ro|`)).toEqual(['route', 'props', 'services', 'as']);
+    const exported = world({ files: { ...FILES, [CARD_FIXTURE]: `${FILES[CARD_FIXTURE]}export const services = { 'one-cart': [], none: [] };\n` } });
+    expect(labels(`${HEAD}  given\n    services |`, exported)).toEqual(['one-cart', 'none']);
     expect(labels(`${HEAD}  when\n    |`)).toEqual(['as']);
   });
 

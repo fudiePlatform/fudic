@@ -11,13 +11,13 @@
 import { existsSync, readFileSync, realpathSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { tmpdir } from 'node:os';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { dirname, join, relative, resolve as resolvePath, sep } from 'node:path';
 import { type EnvironmentModuleGraph, type Logger, type Plugin, type ViteDevServer, transformWithOxc } from 'vite';
-import { createUrlResolver, LINKER_NEEDS, wantsNonce } from '@fudic/transport';
+import { createUrlResolver, LINKER_NEEDS, wantsNonce, type ManifestHeaders } from '@fudic/transport';
 import { type FudicOptions, type ResolvedOptions, resolveOptions } from './options.js';
 import { discoverRoutes, type DiscoverResult, type RouteBuild } from './discover.js';
+import { appRoutes, withGuidePage } from './guide-page.js';
 import { buildManifest } from './manifest.js';
 import { routeHints } from './hints.js';
 import { emitRenderChunk, routeApi } from './wrapper.js';
@@ -91,6 +91,7 @@ import {
 import {
   BROWSER_DIR,
   DEFAULT_LOCALE,
+  LOCALES_DIR,
   PIPES_DIR,
   SERVER_DIR,
   RUNTIME_CACHE_PREFIX,
@@ -100,6 +101,7 @@ import {
 import { nodeIo, nodeLinkCheckIo, nodeRuntimeFs } from './io.js';
 import { buildIo } from './build-memory.js';
 import { compileFud } from './compile.js';
+import { compression } from './compress.js';
 import { runtimePieces } from './runtime-pieces.js';
 import {
   coordinatorFor,
@@ -128,9 +130,10 @@ import {
 import { checkLinks } from './link-check.js';
 import { checkPeers } from './peer-check.js';
 import { readSwConfig, type ResolvedSwConfig } from './swconfig.js';
+import { fillIntegrity, IntegrityTable } from './sri.js';
 import { baselineTarget, nodeConfigIo, readProject, type ProjectResult } from './config.js';
 import { ProjectStyleChains } from './styles.js';
-import { nodePackageFs } from '@fudic/resolve';
+import { nodeGuideFs, nodePackageFs } from '@fudic/resolve';
 import { CONFIG_FILE, HEADERS_FILES, readHeaders, type CspNeed, type HeadersRead, type ServeConfig } from '@fudic/config';
 import { LinkedAssets } from './linked-assets.js';
 import { runLinkPass, safeName, type LinkResult } from './link.js';
@@ -149,6 +152,7 @@ import { policyDeclaresNonce } from './diagnostics.js';
 import {
   checkAssets,
   checkEmitted,
+  acceptedHeadersOf,
   devHeadersOf,
   manifestHeadersOf,
   pageCspOf,
@@ -157,7 +161,7 @@ import {
   publicFilesOf,
   type EmittedNeeds,
 } from './headers.js';
-import { BuildReporter, reportText, type ReportContext } from './report.js';
+import { BuildReporter, reportText, type PluginLog, type ReportContext } from './report.js';
 import { startBackgroundCheck, type BackgroundCheck } from './background-check.js';
 import { summarize } from './typecheck.js';
 import {
@@ -168,6 +172,7 @@ import {
   FUD0391,
   FUD0399,
   FUD0620,
+  FUD0680,
   FUD1027,
   FUD0622,
   FUD0742,
@@ -181,12 +186,15 @@ import {
 
 /** The code of two error pages in the chain, read off its function: no code is written by hand. */
 const AMBIGUOUS_ERROR_PAGE = FUD1570({ file: '', libraries: [] }).code;
+/** The code of an `inject` nothing registers, the same way. */
+const UNREGISTERED = FUD0680({ file: '', span: { start: 0, end: 0 }, provider: '' }).code;
 import { devUrl, devManifest, devClientTag, devClientPrefix, withInlineSourceMap } from './dev.js';
 import {
   documentFiles,
   type RenderModule,
 } from './serve.js';
 import { asError, NO_LIVE_CHECK, startLiveCheck } from './dev-typecheck.js';
+import { oneVoice, overlayHtml, refused, toOverlay, toTerminal } from './dev-errors.js';
 import { resilientChecker, startLiveChecker } from './live-checker.js';
 import {
   WRAPPER_PREFIX,
@@ -206,7 +214,7 @@ import {
   PAGE_NAME_PREFIX,
 } from './constants.js';
 import { chunkNamesOf } from './names.js';
-import { runtimeUrls, SW_CONFIG_FILE, type RuntimeEntries } from './constants.js';
+import { LINK_DIR, runtimeUrls, SW_CONFIG_FILE, type RuntimeEntries } from './constants.js';
 import { planRename, rewriteReferences, mapNameOf, isHashedChunk } from './rename.js';
 import { keepSet, reachableChunks, type PruneItem } from './prune.js';
 
@@ -247,6 +255,22 @@ function bundleItems(
 
 /** A path with forward slashes, as Vite's module graph spells it. */
 const slash = (path: string): string => path.replace(/\\/gu, '/');
+
+/**
+ * How long the project's sheets and contracts go unchanged before dev reads them again
+ * (findings 141 and 67): longer
+ * than the watcher's own grouping of the events of one file, and still unnoticed after a save.
+ */
+const SHEETS_SETTLE_MS = 150;
+
+/** What changes under a project and is no part of its app: fudic's own folder, installs and builds. */
+const NOT_THE_APP = /[\\/](?:node_modules|\.fudic|dist)[\\/]/u;
+/**
+ * The drive letter in upper case. Windows reads `c:` and `C:` as one drive, so an id that reaches
+ * the plugin in one case names the same file as the root written in the other: VS Code opens a
+ * folder as `c:\`, a terminal as `C:\`.
+ */
+const upperDrive = (path: string): string => path.replace(/^([a-z]):/u, (_match, drive: string) => `${drive.toUpperCase()}:`);
 
 /** Split a module id into its path and query (without the `?`). */
 function splitId(id: string): { path: string; query: string } {
@@ -294,7 +318,20 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   let builds: readonly RouteBuild[] = [];
   /** `_error.fud`, out of the route table (SDD-56 §4.8): one per locale (SDD-58 §4.5). */
   let errorPages: readonly RouteBuild[] = [];
+  /**
+   * Every page whose components reach the browser: the routes and `_error.fud` (finding 53). The
+   * error page has no URL of its own, and still it renders components that hydrate — a theme
+   * toggle, a menu — so it gets its coordinator and its client chunks like a route. It is out of
+   * the route table (`excluded`), so here it goes as what it is to the browser: a page rendered
+   * when it is asked for.
+   */
+  const pages = (): readonly RouteBuild[] => [
+    ...builds,
+    ...errorPages.map((page) => ({ ...page, decision: { ...page.decision, mode: 'ssr' as const } })),
+  ];
   let swConfig: ResolvedSwConfig | null = null;
+  /** What is wrong in `sw.json`: reported in `buildStart`, with the rest of the project's files. */
+  let swDiagnostics: readonly FileDiagnostic[] = [];
   /**
    * The project sheets a style guide of the chain imports, by their `fudic.json` entry: they
    * reach every page through the guide, so no page keeping a rule of them is no dead CSS
@@ -312,6 +349,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   let appId = '';
   /** Where the edge pass writes and the preview reads the server bundle (`edgeDir`). */
   let edgeDir = '';
+  /** The entries each head names with an integrity placeholder, and the id their names carry. */
+  let integrity = new IntegrityTable();
+  let lastBuildId = '';
   /**
    * The workbench's own build (SDD-82 §4.7): a build or a preview in a process where the bench is
    * installed. Its routes and functions answer the bench's criteria with their fixtures, and its
@@ -332,8 +372,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   let catalogs: Catalogs | undefined;
   let localeIos: LocaleIos | undefined;
   /** The route table, one route per locale when there are locales (§4.5). */
-  const discover = (): ReturnType<typeof discoverRoutes> =>
-    discoverRoutes(root, options, locales, (fud) => (href) => api.page(resolvePath(dirname(fud), href)));
+  const discover = (): ReturnType<typeof discoverRoutes> => {
+    const found = discoverRoutes(root, options, locales, (fud) => (href) => api.page(resolvePath(dirname(fud), href)));
+    // The project's style guide as a page (CLI-43): the dev server's only, never a build's.
+    return isDev ? withGuidePage(found, root) : found;
+  };
   /**
    * The io a module compiled for `locale` reads `.fud` through. An untagged module is the one
    * locale's in an app with one (SDD-71), and plain in an app with two or more.
@@ -416,6 +459,40 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     page: [...pageNeeds.values()].flat().concat(swConfig === null ? [] : HEAD_NEEDS.boot),
     ...(swConfig === null ? {} : { sw: LINKER_NEEDS }),
   });
+  /**
+   * A file's diagnostics in dev: logged, not thrown, so the server stays up. An error comes out as
+   * its two lines, the warnings one by one.
+   */
+  const sayInDev = (log: Logger, diagnostics: readonly FudDiagnostic[]): void => {
+    try {
+      reporter.report(
+        {
+          warn: (entry) => log.warn(entry.message),
+          error: (entry) => {
+            throw entry;
+          },
+        },
+        diagnostics,
+      );
+    } catch (error) {
+      log.error((error as Error).message);
+    }
+  };
+  /**
+   * The registry of linked files, empty: dev names them from `/` (see `configResolved`), except
+   * a sheet's `url()`, which Vite does not touch and so carries the `base` already (finding 129).
+   */
+  const newLinked = (): LinkedAssets =>
+    new LinkedAssets(isDev ? '/' : base, publicDir, isDev ? DEV_SHEET_DIR : 'assets', project.config?.css === 'link', base);
+  /** The sheets of `fudic.json` and the guide, read through the chain reader (SDD-43 §4.6). */
+  const readSheets = (): void => {
+    const chains = new ProjectStyleChains(root, nodeGuideFs());
+    const resolvedStyles = chains.own(root);
+    projectStyles = chains;
+    styleChains = chains;
+    styleErrors = resolvedStyles.errors;
+    styleWarnings = resolvedStyles.warnings;
+  };
   let writeToDisk = true;
   /** Vite's logger: where the typecheck prints every problem before the build fails once. */
   let logger: Logger | undefined;
@@ -502,7 +579,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       const file = mod.file === null ? '' : slash(mod.file);
       // What holds a contract goes too: a fresh root fills fresh slots, so nobody empties them.
       const holder = mod.id !== null && (mod.id.startsWith(API_SCHEME) || mod.id.startsWith(WRAPPER_PREFIX) || file.endsWith('.fud'));
-      if (holder || (mod.id !== null && idWithoutLocale(mod.id) === rootFile('server')) || dirs.some((dir) => file.startsWith(dir))) graph.invalidateModule(mod);
+      if (holder || (mod.id !== null && rootSide(idWithoutLocale(mod.id)) === 'server') || dirs.some((dir) => file.startsWith(dir))) graph.invalidateModule(mod);
     }
   };
   /**
@@ -512,11 +589,19 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   const generatedId = (id: string): string | undefined =>
     id === SERVER_ROOT_ID || id === BROWSER_ROOT_ID
       ? rootFile(id === SERVER_ROOT_ID ? 'server' : 'browser')
-      : id === rootFile('server') || id === rootFile('browser') || (id.startsWith(API_SCHEME) && api.source(id.slice(API_SCHEME.length)) !== undefined)
-        ? id
-        : undefined;
-  /** The id a root resolves to: a file of the project that is never on disk. */
+      : rootSide(id) !== undefined
+        ? rootFile(rootSide(id)!)
+        : id.startsWith(API_SCHEME) && api.source(id.slice(API_SCHEME.length)) !== undefined
+          ? id
+          : undefined;
+  /** The id a root resolves to: a file of the project that is never on disk, spelled as the root is. */
   const rootFile = (side: 'server' | 'browser'): string => `${slash(root)}/${ROOT_FILE_PREFIX}${side}.js`;
+  /**
+   * The side whose root file `id` names, whatever the case of its drive letter; `undefined` for any
+   * other id. Its imports are spelled as the root is, so the id stays `rootFile`'s, not the asker's.
+   */
+  const rootSide = (id: string): 'server' | 'browser' | undefined =>
+    (['server', 'browser'] as const).find((side) => upperDrive(id) === upperDrive(rootFile(side)));
   /** Whether the app declares a `.fudapi` of its own beyond pipes: only then is there a root to load. */
   const hasApi = (): boolean => api.hasRoot();
   /** The server variant of a generated module, as a nested pass serves it, by id. */
@@ -533,6 +618,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   const serverApi = (id: string): string | undefined => generatedText(id, 'server');
   /** The browser variant, as the link pass serves it to the pages the Service Worker renders. */
   const browserApi = (id: string): string | undefined => generatedText(id, 'browser');
+  /**
+   * What the link pass is handed for `fudic:<id>`: any generated module, a library's pipe
+   * included (SDD-71 §4.5), and not only when the app declares a `.fudapi` of its own.
+   */
+  const linkApi = (): typeof browserApi | undefined => (api.sources.length > 0 ? browserApi : undefined);
   const linkCheckIo = nodeLinkCheckIo();
   const runtimeFs = nodeRuntimeFs();
   /**
@@ -580,15 +670,22 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
    * their cookies go out without `Secure` so the app also works from another device of the
    * network; over `https`, as in production. A proxy is trusted when `fudic.json` says so, and
    * the CSRF secret is `FUDIC_SECRET` when there is one.
+   *
+   * Behind `fudic dev --https` or `fudic preview --https` (`FUDIC_FRONT=https`, SDD-90 §3.6) the
+   * browser goes over HTTPS to the CLI's proxy: as if this server served HTTPS itself, its cookies
+   * are `Secure`, and it trusts the proxy that says so.
    */
-  const serveOptions = (https: boolean, serve: ServeConfig = project.config?.serve ?? {}): ServerOptions => ({
-    secureCookies: https,
+  const serveOptions = (https: boolean, serve: ServeConfig = project.config?.serve ?? {}): ServerOptions => {
+    const front = process.env['FUDIC_FRONT'] === 'https';
+    return {
+    secureCookies: https || front,
     // On Node an upload waits on disk, never in memory (SDD-81 §3.5).
     spool: diskSpool,
-    ...(serve.trustProxy === true ? { trustProxy: true } : {}),
+    ...(serve.trustProxy === true || front ? { trustProxy: true } : {}),
     ...(serve.uploads !== undefined ? { uploads: serve.uploads } : {}),
     ...(process.env['FUDIC_SECRET'] !== undefined ? { secret: process.env['FUDIC_SECRET'] } : {}),
-  });
+    };
+  };
   /**
    * Route pattern → what its page hydrates at LOAD, by the name the runtime asks for it, the
    * locale's directory included (BUG-53 §4.3). Filled with the coordinators, and only in a
@@ -618,6 +715,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
    * embedded module ends up with the same build id as the one on disk.
    */
   const runtimeEntriesFor = (pattern: string): RuntimeEntries => {
+    const entries = runtimeUrlsFor(pattern);
+    return { ...entries, bootIntegrity: integrity.placeholder(entries.boot), mainIntegrity: integrity.placeholder(entries.main) };
+  };
+  const runtimeUrlsFor = (pattern: string): RuntimeEntries => {
     const coordinator = coordinators.get(pattern) ?? null;
     // A route with nothing to hydrate still registers the worker — fudic is offline-first,
     // and the first visit to a static route must not leave the app with none — unless the
@@ -744,14 +845,14 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     const localized = (id: string): string => (locale === undefined ? id : withLocale(id, locale));
     const isIoc = named.endsWith(IOC_SUFFIX);
     const bare = isIoc ? named.slice(0, -IOC_SUFFIX.length) : named;
-    const comp = discoverComponents(builds, io).find((c) => c.tag === bare);
+    const comp = discoverComponents(pages(), io).find((c) => c.tag === bare);
     if (comp !== undefined) {
       return localized(isIoc ? iocId(comp.path) : clientId(comp.path));
     }
     // A ROUTE's chunk lives at the same stable prefix under its own name (SDD-39 §4.12): dev
     // builds nothing, so the derivation is the one the bootstrap baked in and the server
     // publishes the `?client` module at that URL.
-    const route = discoverReactiveRoutes(builds, io).find((r) => r.name === bare);
+    const route = discoverReactiveRoutes(pages(), io).find((r) => r.name === bare);
     return route === undefined ? undefined : localized(clientId(route.path));
   };
 
@@ -815,8 +916,28 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     diagnostics: readonly FudDiagnostic[],
     module?: string,
   ): Promise<void> => {
-    if (diagnostics.length > 0) await settleCheck(context);
-    reporter.report(context, diagnostics, module);
+    const failure = diagnostics.length > 0 && verdict !== undefined ? await verdict : undefined;
+    if (failure !== undefined) {
+      // The typecheck stops the build, and what this batch had to say is said all the same: a
+      // `FUD0740` (the folder of pieces is not there) is the cause of the `FUD0744` the check
+      // found, and a build that only names the consequence sends the author to the wrong file.
+      const log = (line: PluginLog): never => {
+        logger?.error(line.message);
+        return undefined as never;
+      };
+      reporter.report({ warn: (line) => logger?.warn(line.message), error: log }, diagnostics, module);
+      context.error({ message: failure });
+    }
+    // In dev a warning is said like the typecheck says one (finding 132): its line and its
+    // link, not Vite's `warning:` with the `Plugin` and `File` lines that repeat them.
+    reporter.report(
+      {
+        warn: (line) => (isDev ? void logger?.warn(line.message) : context.warn(line)),
+        error: (line) => context.error(line),
+      },
+      diagnostics,
+      module,
+    );
   };
 
   return {
@@ -923,7 +1044,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       manifestFileName = manifestUrl.startsWith(base) ? manifestUrl.slice(base.length) : 'fudic-routes.json';
       // No `sw.json`, no Service Worker: everything is server/SSG (SDD-20 §4.7).
       const configIo = nodeConfigIo();
-      swConfig = options.sw ? readSwConfig(root, configIo).config : null;
+      const sw = options.sw ? readSwConfig(root, configIo) : { config: null, diagnostics: [] };
+      swConfig = sw.config;
+      swDiagnostics = sw.diagnostics;
       // The workbench's app (SDD-82 §3.8): its pages and flows run with the Service Worker, as
       // `"dev": "preview"` serves it. Dev only, and only with the bench installed in the process.
       if (swConfig !== null && isDev && installedBench() !== undefined) swConfig = { ...swConfig, dev: 'preview' };
@@ -942,12 +1065,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // root-absolute URL of the HTML: written with it already, a guide sheet or an icon of an app
       // under `/admin/` came out as `/admin/admin/…` and 404'd. So dev names them from `/`, and the
       // middleware below answers them with the `base` or without (a URL a script writes has none).
-      linked = new LinkedAssets(
-        isDev ? '/' : config.base,
-        publicDir,
-        isDev ? DEV_SHEET_DIR : 'assets',
-        project.config?.css === 'link',
-      );
+      linked = newLinked();
       api = new ApiProject(root);
       appId = project.config?.id ?? '';
       // Every app has a language (SDD-71 §3.1), also one without `fudic.json`: one language
@@ -968,12 +1086,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // project's sheets are the ones below, and a component that comes from a library
       // adopts that library's chain instead. Its own diagnostics are this project's; the
       // libraries' are collected and reported in `buildStart` with the rest.
-      const chains = new ProjectStyleChains(root, nodePackageFs());
-      const resolvedStyles = chains.own(root);
-      projectStyles = chains;
-      styleChains = chains;
-      styleErrors = resolvedStyles.errors;
-      styleWarnings = resolvedStyles.warnings;
+      readSheets();
     },
 
     // A page is rendered by the server, so an edit in its SERVER graph — a route with no
@@ -1003,9 +1116,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // — changes. What was generated from the old text is stale in every graph: the modules,
       // and the `.fud` that link a file, whose names may have changed.
       api.writeDeclarations();
-      const onApiFile = (file: string): void => {
-        const path = slash(file);
-        if (!path.endsWith(API_EXTENSION) && path !== `${slash(root)}/package.json`) return;
+      const rereadApis = (): void => {
         api.invalidate();
         api.writeDeclarations();
         for (const environment of Object.values(server.environments)) {
@@ -1017,6 +1128,77 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         }
         server.environments.client.hot.send({ type: 'full-reload', path: '*' });
       };
+      // Read once the contracts are quiet, as the sheets below (finding 67, with a `.fudapi`): one
+      // written in two goes gives the watcher one event, and reading at once read it empty.
+      let apisSettling: ReturnType<typeof setTimeout> | undefined;
+      const onApiFile = (file: string): void => {
+        const path = slash(file);
+        if (!path.endsWith(API_EXTENSION) && path !== `${slash(root)}/package.json`) return;
+        clearTimeout(apisSettling);
+        apisSettling = setTimeout(rereadApis, SHEETS_SETTLE_MS);
+        apisSettling.unref();
+      };
+      // The sheets a compile reads without Vite (finding 71): `fudic.json` and its `globalStyles`
+      // and `styles`, the guide and its pieces, and every file a `.fud` links (an icon, a font).
+      // All of them were read once, at start, and cached: a change is a fresh read of the lot,
+      // every `.fud` compiled again, and the page reloaded.
+      /** Every module compiled from a `.fud`, in every environment: each one embeds its whole tree. */
+      const invalidateFud = (): void => {
+        for (const environment of Object.values(server.environments)) {
+          const graph = environment.moduleGraph;
+          for (const mod of graph.idToModuleMap.values()) {
+            if (mod.id?.startsWith(WRAPPER_PREFIX) === true || mod.file?.endsWith('.fud') === true) graph.invalidateModule(mod);
+          }
+        }
+      };
+      const reread = (): void => {
+        project = readProject(root, swConfig !== null, nodeConfigIo());
+        linked = newLinked();
+        readSheets();
+        invalidateFud();
+        // A `fudic.json` that does not read says so, as the build does (finding 150).
+        sayInDev(server.config.logger, [...project.errors, ...styleErrors, ...styleWarnings]);
+        server.environments.client.hot.send({ type: 'full-reload', path: '*' });
+      };
+      // Read once the files are quiet (finding 141): a file written in two goes — emptied, then
+      // filled — gives the watcher one event for both, and reading at once read it empty.
+      let settling: ReturnType<typeof setTimeout> | undefined;
+      const onSheetFile = (file: string): void => {
+        const path = slash(file);
+        const name = path.slice(path.lastIndexOf('/') + 1);
+        if (name !== CONFIG_FILE && !path.endsWith('.css') && !linked.reads(path)) return;
+        clearTimeout(settling);
+        settling = setTimeout(reread, SHEETS_SETTLE_MS);
+        settling.unref();
+      };
+      for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, onSheetFile);
+      // A `.fud` that changes is compiled into every module whose tree reaches it — a page writes
+      // its children's hosts, `data-fud-adopt` and all (finding 69) — and Vite only drops the
+      // module of the file itself. So every one is compiled again; the page reloads anyway.
+      const onFudFile = (file: string): void => {
+        if (slash(file).endsWith('.fud')) invalidateFud();
+      };
+      for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, onFudFile);
+      // A catalog that appears or goes away (finding 89): the module compiled before it existed did
+      // not watch it — a file that is not there cannot be — so every module is compiled again, and
+      // from then on it watches the catalog it now has. A change to one that was there already
+      // goes through the module's own watch (`addWatchFile` in `transform`).
+      const localesDir = `${slash(join(root, LOCALES_DIR))}/`;
+      const onCatalogFile = (file: string): void => {
+        const path = slash(file);
+        if (!path.startsWith(localesDir) || !path.endsWith('.json')) return;
+        for (const environment of Object.values(server.environments)) {
+          const graph = environment.moduleGraph;
+          for (const mod of graph.idToModuleMap.values()) {
+            if (mod.id?.startsWith(WRAPPER_PREFIX) === true || localeOf(mod.id ?? '') !== undefined || mod.file?.endsWith('.fud') === true) {
+              graph.invalidateModule(mod);
+            }
+          }
+        }
+        server.environments.client.hot.send({ type: 'full-reload', path: '*' });
+      };
+      server.watcher.on('add', onCatalogFile);
+      server.watcher.on('unlink', onCatalogFile);
       server.watcher.on('add', onApiFile);
       server.watcher.on('change', onApiFile);
       server.watcher.on('unlink', onApiFile);
@@ -1026,20 +1208,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       const onHeadersFile = (file: string): void => {
         if (!headersFiles.has(slash(file))) return;
         appHeaders = readAppHeaders();
-        const log = server.config.logger;
-        try {
-          reporter.report(
-            {
-              warn: (entry) => log.warn(entry.message),
-              error: (entry) => {
-                throw entry;
-              },
-            },
-            appHeaders.diagnostics,
-          );
-        } catch (error) {
-          log.error((error as Error).message);
-        }
+        sayInDev(server.config.logger, appHeaders.diagnostics);
       };
       // Vite already watches the root, where the three live.
       for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, onHeadersFile);
@@ -1063,6 +1232,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           checker.dispose();
         });
         live = started;
+        oneVoice(server, started);
       }
       // Dev serves the bootstraps at stable root URLs (so the SW would register at root
       // scope), but registers nothing unless `sw.json` says `"dev": "preview"` (§4.11).
@@ -1091,7 +1261,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         locales,
         // `page.headers` without its CSP and HSTS (SDD-84 §4.5), read again when a file changes.
         get headers() {
-          return devHeadersOf(manifestHeadersOf(appHeaders.config));
+          return devHeadersOf(manifestHeadersOf(acceptedHeadersOf(appHeaders)));
         },
         // Route discovery is cheap and dev adds/removes files: re-read on each request so a new
         // `.fud` is routable without restarting the server.
@@ -1137,6 +1307,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         ...serveOptions(Boolean(server.config?.server?.https)),
         // What is not an `HttpError` is a bug of the app: to the overlay.
         onError: (error) => toOverlay(server, error),
+        // And in the page, for a client that was not there yet to hear it (finding 73).
+        errorHtml: (error) => overlayHtml(server, error),
         // A page whose graph has an error is not served (SDD-35 §4.5): the overlay goes in its
         // place, with the same position and message the editor shows. A check in flight is
         // waited for, so a save followed by a reload never sees the previous verdict.
@@ -1146,6 +1318,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           if (blocked === undefined) return;
           const error = asError(blocked);
           server.ssrFixStacktrace(error);
+          refused.add(error);
           throw error;
         },
         // The dev client, injected by Vite. A streamed page shows Vite only its head, closed so
@@ -1182,11 +1355,84 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         res.setHeader('Content-Type', asset.type);
         res.end(asset.bytes);
       });
+      // `"dev": "preview"` (SDD-20 §4.11, finding 15): the worker registers, and to paint it needs
+      // what the build gives it — routes with their mode and their chunks, and those chunks in
+      // the linker's `exports`/`require` shape. The link pass of the build makes them, once, and
+      // again after any change: dev has no build id, so they are named `<name>-dev.js`, which is
+      // what the manifest's `build` makes the worker ask for.
+      const swPreview = swConfig !== null && swConfig.dev === 'preview';
+      let devLink: Promise<DevLink> | undefined;
+      const linkNow = async (): Promise<DevLink> => {
+        ({ routes: builds, errorPages } = discover());
+        const link = await runLinkPass(
+          root,
+          base,
+          appRoutes(builds),
+          io,
+          nested,
+          projectStyles,
+          linked,
+          (pattern) => ({
+            boot: devBootUrl(),
+            main: devMainUrl(builds.find((rb) => rb.route.pattern === pattern)?.locale),
+            pieces: [],
+            inline: '',
+          }),
+          reporter,
+          localeContext(),
+          linkApi(),
+        );
+        const rename = planRename(link.chunks.map((chunk) => chunk.fileName), DEV_BUILD);
+        // Two chunks that would take one name keep neither (`FUD0501` in a build): the worker asks
+        // for neither by a name it could find.
+        const code = new Map(link.chunks.map((chunk) => [chunk.fileName, chunk.code]));
+        const files = new Map([...rename.files].map(([from, to]) => [to, rewriteReferences(code.get(from)!, rename.files)]));
+        return { files, link };
+      };
+      const devLinkOf = (): Promise<DevLink> => (devLink ??= linkNow());
+      if (swPreview) {
+        // Only a change of the app links it again. What fudic itself writes under `.fudic` — the
+        // CSP needs on every compile, the shots of a workbench run — is no part of it, and linking
+        // the whole app again on each one made every `fudic-routes.json` a cold link pass.
+        const onAppFile = (path: string): void => {
+          if (!NOT_THE_APP.test(path)) devLink = undefined;
+        };
+        for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, onAppFile);
+      }
+      const devHeaders = (): ManifestHeaders => devHeadersOf(manifestHeadersOf(acceptedHeadersOf(appHeaders)));
       server.middlewares.use((req, res, next) => {
         const url = (req.url ?? '').split('?')[0] ?? '';
+        if (swPreview && (url === manifestUrl || url.startsWith(`/${LINK_DIR}/`))) {
+          devLinkOf()
+            .then(({ files, link }) => {
+              if (url === manifestUrl) {
+                const { file } = buildManifest(appRoutes(builds), {
+                  build: DEV_BUILD,
+                  base: '/',
+                  headers: devHeaders(),
+                  serviceWorker: true,
+                  // Asked only of a route the link pass links (`isLinkable`), and it gave each one its deps.
+                  depsOf: (rb) => chunkNamesOf(link.deps.get(rb.route.pattern)!),
+                });
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify(file));
+                return;
+              }
+              const code = files.get(url.slice(1));
+              if (code === undefined) {
+                next();
+                return;
+              }
+              res.setHeader('Content-Type', 'text/javascript');
+              res.setHeader('Cache-Control', 'no-cache');
+              res.end(code);
+            })
+            .catch((err: Error) => next(err));
+          return;
+        }
         if (url === manifestUrl) {
           res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify(devManifest(builds, 'dev', '/', devHeadersOf(manifestHeadersOf(appHeaders.config)))));
+          res.end(JSON.stringify(devManifest(appRoutes(builds), DEV_BUILD, '/', devHeaders())));
           return;
         }
         // The two bootstraps, and every component's client module (SDD-17 §4.7.1). The
@@ -1204,7 +1450,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
             res.setHeader('Content-Type', 'text/javascript');
             if (id === SW_ID) {
               // `sw.headers` (SDD-84 §4.3), then the two that are fudic's: the scope, and no cache.
-              for (const [name, value] of Object.entries(manifestHeadersOf(appHeaders.config).sw)) res.setHeader(name, value);
+              for (const [name, value] of Object.entries(manifestHeadersOf(acceptedHeadersOf(appHeaders)).sw)) res.setHeader(name, value);
               res.setHeader('Service-Worker-Allowed', base); // root scope
             }
             res.setHeader('Cache-Control', 'no-cache'); // these two govern updates
@@ -1225,6 +1471,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // so it runs after Vite's own middlewares, and every file Vite serves is served first.
       return () => {
         server.middlewares.use(nodeMiddleware(devServer, { notFound: true }));
+        server.middlewares.use(bareNotFound);
       };
     },
 
@@ -1245,6 +1492,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
                 // Preview is a local check: without `FUDIC_SECRET` it signs with one of its own
                 // (SDD-81 §8.2.10). An adapter in production is given one.
                 secret: process.env['FUDIC_SECRET'] ?? randomUUID(),
+                // What a handler or a `load` throws, in the terminal with its stack (finding 78).
+                onError: toTerminal(server.config.logger),
               }),
             ));
       const mount = (notFound: boolean) => (req: IncomingMessage, res: ServerResponse, next: (error?: unknown) => void): void => {
@@ -1252,21 +1501,27 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           .then((fudic) => (fudic === null ? next() : nodeMiddleware(fudic, { notFound })(req, res, next)))
           .catch(next);
       };
+      // First, so it wraps every answer behind it: the pages and the files Vite serves, compressed
+      // as the host of a deployed app compresses them.
+      server.middlewares.use(compression());
       // A request of a criterion runs in its scope, as in dev: the server's `Date` reads its clock.
       if (benchBuild) {
         server.middlewares.use((req, _res, next) => {
           benchScope(criterionOfRequest((req.headers as IncomingMessage['headers'] | undefined)?.cookie), next);
         });
       }
+      server.middlewares.use(mount(false));
       // The shared runtime belongs to the ORIGIN (SDD-45 §4.2): its URLs are `/_fudic/<version>/…`,
       // whatever the app's `base`. A host fuses every app's `_fudic/` at its root; preview serves
-      // one app, so under a `base` it answers them from this build's own copy (SDD-87).
+      // one app, so under a `base` it answers them from this build's own copy (SDD-87). After the
+      // app, which answers none of them but gives each the headers `assets.headers` has for it,
+      // as it does for every static file: before it, they went out with none (finding 83).
       if ((server.config?.base ?? '/') !== '/') server.middlewares.use(originRuntime(outDir));
-      server.middlewares.use(mount(false));
       // No route and no file: `_error.fud` as a `404` (SDD-73 §4.3). After Vite's own
       // middlewares, so everything `dist` holds is still served as a file.
       return () => {
         server.middlewares.use(mount(true));
+        server.middlewares.use(bareNotFound);
       };
     },
 
@@ -1290,8 +1545,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // In a child process, WHILE the build bundles (`startBackgroundCheck`): it used to block
       // here for one to two seconds before anything was compiled. The verdict is still the
       // first thing the build says — `report` waits for it before any batch that has something
-      // to say, and `buildEnd` before the build is allowed to finish.
-      if (!isDev) {
+      // to say, and `buildEnd` before the build is allowed to finish. Not with a malformed
+      // `fudic.json`, which stops the build below: the check would judge the project against
+      // the defaults (a `FUD1524` at `widely`) and speak before the error that matters.
+      if (!isDev && !project.errors.some((d) => d.severity === 'error')) {
         const check = startBackgroundCheck(root);
         runningCheck = check;
         verdict = check.report.then((report) => {
@@ -1313,9 +1570,17 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //
       // Every batch of `buildStart` goes through `report`, which lets the typecheck speak first.
       await report(this, project.errors);
+      // `sw.json` (SDD-20 §4.7): a file that does not parse leaves the app without a worker, and a
+      // `ttl` that does not read drops its class. Neither is silent.
+      // Dev says them and serves without the worker, as the headers below.
+      if (isDev && logger !== undefined) sayInDev(logger, swDiagnostics);
+      else await report(this, swDiagnostics);
       // The three `.headers` (SDD-84 §4.2): an error in one stops the build, and the file is never
       // replaced by its template — whoever wrote it believes they changed something.
-      await report(this, appHeaders.diagnostics);
+      // Dev says them as it does on a save and carries on without the lines they are in: the same
+      // file gives the same answer whether it was wrong before `fudic dev` started or after.
+      if (isDev && logger !== undefined) sayInDev(logger, appHeaders.diagnostics);
+      else await report(this, appHeaders.diagnostics);
       // The head of every page of an app in two or more languages carries absolute URLs
       // (SDD-58 §4.7), and a prerendered page has no request to take the origin from.
       if (!isDev && locales.length >= 2 && site === undefined) {
@@ -1400,7 +1665,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       if (!isDev) {
         const { missing } = coordinatorParams({ mode: 'build', base });
         await report(this, missing.map((name) => FUD0801({ name })));
-        for (const rb of builds) {
+        for (const rb of pages()) {
           if (rb.decision.mode === 'excluded') continue;
           // A locale's coordinator resolves its chunks under the locale's directory (SDD-58).
           const dir = chunkDir(rb.locale, locales);
@@ -1448,12 +1713,13 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // Nor with no route at all: the components a project defines are found through the
       // routes that link them, so with none the answer is unknown, not "none". That is the
       // workbench opening a flow, whose pages are written after Vite starts — and under
-      // `"warnings": "error"` (SDD-83) a false warning there stopped the server.
+      // `"warnings": "error"` (SDD-83) a false warning there stopped the server. The dev server's
+      // `/_guide` (CLI-43) is no route of the project's.
       if (
-        builds.length > 0 &&
+        appRoutes(builds).length > 0 &&
         styleChains !== null &&
         ownSheets(styleChains, root) > 0 &&
-        discoverComponents(builds, io).length === 0
+        discoverComponents(pages(), io).length === 0
       ) {
         await report(this, [FUD0742()]);
       }
@@ -1498,7 +1764,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         locale === undefined ? id : withLocale(id, locale);
       for (const locale of chunkLocales) {
         const dir = chunkDir(locale, locales);
-        for (const comp of discoverComponents(builds, io)) {
+        for (const comp of discoverComponents(pages(), io)) {
           this.emitFile({
             type: 'chunk',
             id: localized(clientId(comp.path), locale),
@@ -1527,8 +1793,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //
       // A route IS filtered, unlike a component, and the asymmetry is the level rule: nobody
       // hands a route a prop, so what it says about itself is the whole answer.
-      const tags = new Set(discoverComponents(builds, io).map((c) => c.tag));
-      const reactiveRoutes = discoverReactiveRoutes(builds, io);
+      const tags = new Set(discoverComponents(pages(), io).map((c) => c.tag));
+      const reactiveRoutes = discoverReactiveRoutes(pages(), io);
       // Two files that would be written to one name (§3.5). A pattern does not normally
       // produce a valid tag — `blog-slug` has no reason to be anybody's element — but
       // «normally» is not a guarantee, and a silent overwrite is a page that hydrates as
@@ -1637,9 +1903,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // server, everything a browser downloads is the browser (SDD-60 §3.11).
       const side = loadOptions?.ssr === true ? 'server' : 'browser';
       const bare = idWithoutLocale(id);
-      if (bare === rootFile('server') || bare === rootFile('browser')) {
-        return rootSource(bare === rootFile('server') ? 'server' : 'browser');
-      }
+      const rooted = rootSide(bare);
+      if (rooted !== undefined) return rootSource(rooted);
       if (bare.startsWith(API_SCHEME) && api.source(bare.slice(API_SCHEME.length)) !== undefined) {
         // Every `.fudapi` of the project is an input: a type or a middleware of another file
         // changes this one's text.
@@ -1663,7 +1928,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         const coordinator = coordinatorFor(
           {
             hydrates: true,
-            injects: discoverComponents(builds, io).some((c) => c.usesDi),
+            injects: discoverComponents(pages(), io).some((c) => c.usesDi),
             // One coordinator for every page in dev: it reads parts when any route has them. On
             // a page without, the reader finds no marker and the end blocks are read as ever.
             parted: builds.some((rb) => routeInParts(rb.absPath, io)),
@@ -1880,7 +2145,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // then every error of this file in one failure. A diagnostic that names another file
       // says so: a snippet's body is reported in the snippet's file. What the typecheck
       // already said is not said again.
-      await report(this, [...diagnostics, ...result.diagnostics], path);
+      // A page the host fills the registry of answers no `FUD0680`: the host registers (finding 86).
+      const hosted = userOptions.providedByHost?.test(path) === true;
+      await report(this, [...diagnostics, ...result.diagnostics.filter((d) => !hosted || d.code !== UNREGISTERED)], path);
       // Already stripped, for the same reason as `?ioc` and `?client`: since SDD-34 the
       // neutral zone of `@code` reaches this module verbatim, so a `const f: Form<Post> =
       // form(schema)` makes it TypeScript. The `.fud` map went IN as `inMap`, so the map
@@ -1902,6 +2169,18 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       await settleCheck(this);
     },
 
+    /**
+     * The integrity of each entry, now that it is on disk (finding 128): over its placeholder in
+     * every page and chunk of the build and of the edge.
+     */
+    writeBundle() {
+      if (isDev || lastBuildId === '') return;
+      const missing = fillIntegrity([outDir, edgeDir], integrity, (url) =>
+        join(outDir, url.slice(base.length).split(BUILD_TOKEN).join(lastBuildId)),
+      );
+      for (const url of missing) this.warn(`fudic: ${url} was not written, so its <script integrity> cannot be filled`);
+      integrity = new IntegrityTable();
+    },
     async generateBundle(_outputOptions, bundle) {
       // Every file name this build produces. The declared `shell` is checked against it
       // at the end: an entry that does not exist is a BUILD diagnostic (BUG-01 §4.4),
@@ -1928,9 +2207,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
               runtimeEntriesFor,
               reporter,
               localeContext(),
-              // Any generated module, a library's pipe included (SDD-71 §4.5): not only when the
-              // app declares a `.fudapi` of its own.
-              api.sources.length > 0 ? browserApi : undefined,
+              linkApi(),
             );
       // A nested build's output is emitted as an ASSET, so nothing writes its `.map` or
       // appends its `sourceMappingURL` unless we do (BUG-05 §4.3).
@@ -2068,11 +2345,17 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //    under `/assets/`, a change to `@fudic/transport` moves no file name at all. An
       //    id derived from names would then never move — and a browser that never sees a
       //    new SW never purges the old caches (BUG-03 §4.3).
-      const buildId = createHash('sha256')
+      const buildId = (lastBuildId = createHash('sha256')
         .update([...Object.keys(bundle), ...link.chunks.map((c) => c.fileName)].sort().join('|'))
         .update(sw === null ? '' : `|${sw.fileName}|${sw.code}`)
+        // And what the worker reads besides its code (finding 92): `fudic-routes.json` has a fixed
+        // name, so a `load` line that changes a route's mode or cache policy moved nothing above,
+        // nor did the headers the manifest carries (`sw.headers` among them). The same browser kept
+        // the old worker and its old manifest.
+        .update(JSON.stringify(builds.map((b) => [b.route.pattern, b.decision, b.analysis.strategy])))
+        .update(JSON.stringify(manifestHeadersOf(appHeaders.config)))
         .digest('hex')
-        .slice(0, BUILD_ID_LENGTH);
+        .slice(0, BUILD_ID_LENGTH));
       // Substituted in the SW's code before it is emitted. A surviving token produces caches
       // called `shell-<token>` that `isStaleCache` never purges — silently, forever. That is
       // what §6.4 exists to catch.
@@ -2213,12 +2496,12 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //     as the filesystem spells it and Vite hands it back with forward slashes.
       const slashes = (path: string): string => path.replace(/\\/gu, '/');
       const tagOfFacade = new Map([
-        ...discoverComponents(builds, io).map(
+        ...discoverComponents(pages(), io).map(
           (comp) => [slashes(clientId(comp.path)), comp.tag] as const,
         ),
         // A route's chunk has imports to warm exactly as a component's does, and it is filed
         // under its NAME because that is what the runtime asks by (SDD-39 §4.7).
-        ...discoverReactiveRoutes(builds, io).map(
+        ...discoverReactiveRoutes(pages(), io).map(
           (route) => [slashes(clientId(route.path)), route.name] as const,
         ),
       ]);
@@ -2508,7 +2791,14 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           files: { manifest: `/${manifestFileName}`, ...(swConfig === null ? {} : { worker: `/${DEV_SW_URL}` }) },
           routes: file.routes.map((record) => {
             const chunk = edge.entries.get(record.pattern);
-            return { pattern: record.pattern, hints: record.hints ?? [], ...(chunk !== undefined ? { file: chunk } : {}) };
+            return {
+              pattern: record.pattern,
+              hints: record.hints ?? [],
+              ...(chunk !== undefined ? { file: chunk } : {}),
+              // `ssg` is what the build wrote and nothing else: with params, `paramFallback:
+              // 'notFound'` (finding 16), whose other values are a 404 on the server too.
+              ...(record.mode === 'ssg' ? { prerenderedOnly: true } : {}),
+            };
           }),
           errorPages: errorPages.flatMap((page) => {
             const chunk = chunkOf(page.route.pattern);
@@ -2530,7 +2820,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // Every route that broke, and not only the first: one build tells all of them (SDD-35).
       const prerenderDiagnostics: FudDiagnostic[] = [];
       if (prerenders.length > 0 || edge.root !== undefined) {
-        const dir = mkdtempSync(join(tmpdir(), 'fudic-prerender-'));
+        // Inside the project, as the preview runs `.fudic/edge` (finding 52): from a folder of the
+        // system's, what `src/server` resolves at run time — a `require.resolve` of a package — found
+        // nothing, or found it only when `npx` happened to lend its own paths.
+        mkdirSync(join(root, '.fudic'), { recursive: true });
+        const dir = mkdtempSync(join(root, '.fudic', 'prerender-'));
         try {
           materializeBundle(bundle as unknown as Record<string, BundleItem>, dir);
           // The wrapper it runs is the EDGE one, which is no longer in the bundle: it is
@@ -2734,22 +3028,26 @@ export function errorPageLine(discovered: Pick<DiscoverResult, 'errorPage' | 'er
   return `fudic: error page from ${discovered.errorPageFrom} (${slash(relative(root, discovered.errorPage.absPath))})`;
 }
 
+/** How many sheets the project at `root` declares that only its components can use. */
 /**
- * An error of the app's own code, in Vite's overlay — while the page still answers with its
- * status (SDD-56 §4.8): the overlay is for the developer, the error page for the visitor.
+ * The last answer of dev and preview (finding 80): what neither a file nor the app answered — an
+ * image, a script — is a `404` with no body, and never Connect's «Cannot GET», which says what
+ * server is behind.
  */
-function toOverlay(server: ViteDevServer, error: unknown): void {
-  if (error instanceof Error) server.ssrFixStacktrace(error);
-  server.ws.send({
-    type: 'error',
-    err: {
-      message: error instanceof Error ? error.message : String(error),
-      stack: error instanceof Error ? (error.stack ?? '') : '',
-    },
-  });
+/** What dev names the build it never makes: the manifest's `build`, and the suffix of its link chunks. */
+const DEV_BUILD = 'dev';
+
+/** The link pass as dev runs it for `"dev": "preview"`: its chunks by the name the worker asks for. */
+interface DevLink {
+  readonly files: ReadonlyMap<string, string>;
+  readonly link: LinkResult;
 }
 
-/** How many sheets the project at `root` declares that only its components can use. */
+function bareNotFound(_req: IncomingMessage, res: ServerResponse): void {
+  res.statusCode = 404;
+  res.end();
+}
+
 function ownSheets(chains: ProjectStyleChains, root: string): number {
   const own = chains.own(root);
   const guided = chains.guidedSheets(root);

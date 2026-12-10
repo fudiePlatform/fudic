@@ -174,9 +174,12 @@ function mapped(subpath: string, exports: unknown): string | undefined {
   return best?.path;
 }
 
-/** The `name` of the `package.json` at `root`, or its folder name when it declares none. */
+/** The `name` of the `package.json` at `root`, or its folder name when it declares none or there is none. */
 export function packageName(root: string, io: ReadIo): string {
-  const declared = (parse(io.read(joinPosix(root, 'package.json'))) as { name?: unknown }).name;
+  // A folder of the workspace with no `package.json` (CLI-6) is named by its folder, like one
+  // that declares no name: it is nobody's dependency, and reading it would throw.
+  const manifest = joinPosix(root, 'package.json');
+  const declared = io.exists(manifest) ? (parse(io.read(manifest)) as { name?: unknown }).name : undefined;
   return typeof declared === 'string' && declared !== '' ? declared : root.slice(root.lastIndexOf('/') + 1);
 }
 
@@ -187,10 +190,17 @@ const DEPENDENCY_FIELDS = ['dependencies', 'devDependencies', 'peerDependencies'
  * already does.
  *
  * Written into the text rather than re-serialized, for the reason `wire.ts` gives for the
- * `.fud`: this is a file the user owns, and the command touches the one line it adds.
+ * `.fud`: this is a file the user owns, and the command touches the one line it adds. `before` is
+ * the text to add it to, when an earlier edit of the same plan already changed the file.
  */
-export function declareDependency(path: string, shown: string, name: string, version: string, io: ReadIo): FileChange | undefined {
-  const before = io.read(path);
+export function declareDependency(
+  path: string,
+  shown: string,
+  name: string,
+  version: string,
+  io: ReadIo,
+  before: string = io.read(path),
+): Extract<FileChange, { kind: 'modify' }> | undefined {
   const manifest = parse(before) as Record<string, unknown>;
   const declared = DEPENDENCY_FIELDS.some((field) => {
     const block = manifest[field];
@@ -203,8 +213,24 @@ export function declareDependency(path: string, shown: string, name: string, ver
   let contents: string;
   if (open !== null) {
     const at = open.index + open[0].length;
-    const empty = Object.keys(manifest['dependencies'] as object).length === 0;
-    contents = `${before.slice(0, at)}\n    ${entry}${empty ? '\n  ' : ','}${before.slice(at).replace(empty ? /^\s*/u : /^/u, '')}`;
+    // The block holds strings only, so its first `}` closes it.
+    const block = before.slice(at, before.indexOf('}', at));
+    const entries = [...block.matchAll(/(\s*)("(?:[^"\\]|\\.)*")\s*:\s*"(?:[^"\\]|\\.)*"/gu)];
+    if (entries.length === 0) {
+      contents = `${before.slice(0, at)}\n    ${entry}\n  ${before.slice(at).replace(/^\s*/u, '')}`;
+    } else {
+      // In its place by name, the way pnpm and npm keep them (CLI-19), with the block's indent.
+      const indent = entries[0]![1]!.replace(/^\r?\n/u, '');
+      const next = entries.find((found) => (JSON.parse(found[2]!) as string) > name);
+      if (next !== undefined) {
+        const where = at + next.index + next[1]!.length;
+        contents = `${before.slice(0, where)}${entry},\n${indent}${before.slice(where)}`;
+      } else {
+        const last = entries.at(-1)!;
+        const where = at + last.index + last[0].length;
+        contents = `${before.slice(0, where)},\n${indent}${entry}${before.slice(where)}`;
+      }
+    }
   } else {
     const close = before.lastIndexOf('}');
     contents = `${before.slice(0, close).trimEnd()},\n  "dependencies": {\n    ${entry}\n  }\n${before.slice(close)}`;

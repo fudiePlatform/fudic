@@ -17,6 +17,20 @@ describe('text', () => {
     expect(text('Mínimo {n} caracteres.')(8)).toBe('Mínimo 8 caracteres.');
   });
 
+  it('hallazgo 74: {min} and {max} of a range error are the bounds of its width, not its name', () => {
+    const between = text('Between {min} and {max}.');
+    expect(between('u8')).toBe('Between 0 and 255.');
+    expect(between('i16')).toBe('Between -32768 and 32767.');
+    // Anything else keeps what it carries: a float width has no bounds to say, a {n} is the value.
+    expect(between('f64')).toBe('Between f64 and f64.');
+    expect(text('Max {n}.')('u8')).toBe('Max u8.');
+  });
+
+  it('hallazgo 74: a messages text of the project words a range error the same way', () => {
+    messages({ range: 'Between {min} and {max}.' });
+    expect(errorText({ range: 'u8' })).toBe('Between 0 and 255.');
+  });
+
   it('{x} takes the field of an object: several parameters, or the {detail} of a problem', () => {
     expect(text('Entre {low} y {high}.')({ low: 1, high: 3 })).toBe('Entre 1 y 3.');
     expect(text('El servidor dice: {detail}')({ detail: 'no' })).toBe('El servidor dice: no');

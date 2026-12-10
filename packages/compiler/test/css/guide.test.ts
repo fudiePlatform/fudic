@@ -1,6 +1,6 @@
 /**
  * SDD-79 criteria 2–5: a style guide read (`readGuide`) and which piece styles which element
- * (`piecesForTag`). Over the guide `fudic new` writes (`packages/cli/templates/guide`), and over
+ * (`piecesForTag`). Over the guide `fudic new` writes (`@fudic/guide`, in `packages/guide`), and over
  * guides of a few files held in memory.
  *
  * The compiler opens no file: the host's reader is a map of path → text, and its keys are
@@ -10,9 +10,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { piecesForTag, readGuide, type GuidePiece } from '../../src/css/guide.js';
+import { paintsOf, piecesForTag, readGuide, type GuidePiece } from '../../src/css/guide.js';
 
-const TEMPLATE = fileURLToPath(new URL('../../../cli/templates/guide/', import.meta.url));
+const TEMPLATE = fileURLToPath(new URL('../../../guide/', import.meta.url));
 
 /** The template's CSS as `./<file>` → text, rendered for a project `shop`. */
 function templateFiles(): Record<string, string> {
@@ -56,22 +56,25 @@ describe('readGuide over the template (criterion 2)', () => {
     const css = read.value.sheet.css;
     expect(css).not.toContain('@import');
     expect(css).toContain(':root');
-    expect(css).toContain('@font-face');
+    // The font is the brand's, not the guide's (SDD-89 §3.1): the guide names it and declares none.
+    expect(css).toContain('"Inter Tight"');
+    expect(css).not.toContain('@font-face');
     expect(css).toContain('box-sizing: border-box');
     expect(css).toContain(':where(button)');
   });
 
   it('every element the pieces paint is found by its tag (§4.5)', () => {
     const pieces = read.value.pieces;
-    expect(piecesForTag(pieces, 'button')).toEqual(['button']);
-    expect(piecesForTag(pieces, 'li')).toEqual(['ul', 'ol']);
-    expect(piecesForTag(pieces, 'summary')).toEqual(['details']);
-    expect(piecesForTag(pieces, 'kbd')).toEqual(['code']);
-    expect(piecesForTag(pieces, 'td')).toEqual(['table']);
-    expect(piecesForTag(pieces, 'sup')).toEqual(['sub']);
+    expect(piecesForTag(pieces, 'button', [])).toEqual(['button']);
+    expect(piecesForTag(pieces, 'li', ['ul'])).toEqual(['ul']);
+    expect(piecesForTag(pieces, 'li', ['ol'])).toEqual(['ol']);
+    expect(piecesForTag(pieces, 'summary', ['details'])).toEqual(['details']);
+    expect(piecesForTag(pieces, 'kbd', [])).toEqual(['code']);
+    expect(piecesForTag(pieces, 'td', ['tr', 'tbody', 'table'])).toEqual(['table']);
+    expect(piecesForTag(pieces, 'sup', [])).toEqual(['sub']);
     // `[popover]` paints no element by its tag: it is adopted by hand (§8.2.16).
-    expect(pieces.filter((p) => p.name === 'popover').flatMap((p) => piecesForTag([p], 'div'))).toEqual([]);
-    expect(piecesForTag(pieces, 'div')).toEqual([]);
+    expect(pieces.filter((p) => p.name === 'popover').flatMap((p) => piecesForTag([p], 'div', []))).toEqual([]);
+    expect(piecesForTag(pieces, 'div', [])).toEqual([]);
   });
 });
 
@@ -153,6 +156,32 @@ describe('readGuide over guides of a few files', () => {
     expect(read.value.pieces).toEqual([{ name: 'h1', path: '../libs/guide/h1.css', css: 'h1 {}' }]);
   });
 
+  it('reads each import through the redirect: an extracted piece from its folder (SDD-89 §4.1)', () => {
+    const files = {
+      './node_modules/g/guide.css': '@import "./input.css";\n@import "./select.css";\n@import "./button.css";',
+      './node_modules/g/input.css': 'input { border: 1px; }',
+      './node_modules/g/select.css': 'select { background: url(./icons/arrow.svg); }',
+      './node_modules/g/button.css': 'button {}',
+      './src/guide/input.css': 'input { border: 2px; }',
+      './src/guide/select.css': 'select { background: url(./icons/arrow.svg); }',
+    };
+    const extracted: Record<string, string> = {
+      './node_modules/g/input.css': './src/guide/input.css',
+      './node_modules/g/select.css': './src/guide/select.css',
+    };
+    const read = readGuide('./node_modules/g/guide.css', reader(files), new Set(), (s) => extracted[s] ?? s);
+    expect(read.value.pieces).toEqual([
+      { name: 'input', path: './src/guide/input.css', css: 'input { border: 2px; }' },
+      { name: 'select', path: './src/guide/select.css', css: 'select { background: url(./icons/arrow.svg); }' },
+      { name: 'button', path: './node_modules/g/button.css', css: 'button {}' },
+    ]);
+    // The page's sheet holds the extracted text, and its url() resolves from the extracted folder.
+    expect(read.value.sheet.css).toContain('border: 2px');
+    expect(read.value.sheet.css).not.toContain('border: 1px');
+    expect(read.value.sheet.css).toContain('url(./src/guide/icons/arrow.svg)');
+    expect(read.value.sheet.files).toContain('./src/guide/input.css');
+  });
+
   it('a guide that cannot be read is an empty guide', () => {
     const read = readGuide('./guide.css', reader({}), new Set());
     expect(read.value.pieces).toEqual([]);
@@ -173,29 +202,65 @@ describe('piecesForTag (criterion 5)', () => {
   ];
 
   it('gives the pieces whose rules have the tag in their subject', () => {
-    expect(piecesForTag(pieces, 'button')).toEqual(['button']);
-    expect(piecesForTag(pieces, 'li')).toEqual(['ul', 'ol']);
-    expect(piecesForTag(pieces, 'ul')).toEqual(['ul']);
+    expect(piecesForTag(pieces, 'button', [])).toEqual(['button']);
+    expect(piecesForTag(pieces, 'li', ['ol', 'div'])).toEqual(['ol']);
+    expect(piecesForTag(pieces, 'li', ['ul', 'ol'])).toEqual(['ul', 'ol']);
+    expect(piecesForTag(pieces, 'ul', [])).toEqual(['ul']);
   });
 
   it('a class or the universal selector styles no tag', () => {
-    expect(piecesForTag(pieces, 'div')).toEqual([]);
-    expect(piecesForTag(pieces, 'p')).toEqual([]);
+    expect(piecesForTag(pieces, 'div', [])).toEqual([]);
+    expect(piecesForTag(pieces, 'p', [])).toEqual([]);
   });
 
   it(':where() and :is() count, inside an at-rule too', () => {
-    expect(piecesForTag(pieces, 'summary')).toEqual(['details']);
-    expect(piecesForTag(pieces, 'details')).toEqual(['details']);
+    expect(piecesForTag(pieces, 'summary', [])).toEqual(['details']);
+    expect(piecesForTag(pieces, 'details', [])).toEqual(['details']);
   });
 
   it('a selector it cannot read, a rule with no block, an at-rule with declarations: no tag', () => {
     const odd = piece('odd', '@charset "utf-8";\n@font-face { font-family: X; }\np:::nope { color: red; }\nem { color: red; }');
-    expect(piecesForTag([odd], 'p')).toEqual([]);
-    expect(piecesForTag([odd], 'em')).toEqual(['odd']);
+    expect(piecesForTag([odd], 'p', [])).toEqual([]);
+    expect(piecesForTag([odd], 'em', [])).toEqual(['odd']);
+  });
+
+  it('the parent or ancestor a rule asks for, when it can be read (finding 65)', () => {
+    const lists = piece('lists', ':where(ul, ol) > li {}');
+    const nav = piece('nav', 'nav a {}');
+    const nested = piece('nested', ':where(dl > dt) {}');
+    const loose = piece('loose', '.menu > li {}\nh2 + p {}\n:is(.a, b) > em {}');
+    expect(piecesForTag([lists], 'li', ['ol'])).toEqual(['lists']);
+    expect(piecesForTag([lists], 'li', ['menu'])).toEqual([]);
+    expect(piecesForTag([lists], 'li', [])).toEqual([]);
+    expect(piecesForTag([nav], 'a', ['span', 'NAV'])).toEqual(['nav']);
+    expect(piecesForTag([nav], 'a', ['span'])).toEqual([]);
+    expect(piecesForTag([nested], 'dt', ['dl'])).toEqual(['nested']);
+    expect(piecesForTag([nested], 'dt', ['div'])).toEqual([]);
+    // A class, a sibling or a list that is not all types asks nothing it can read: styled.
+    expect(piecesForTag([loose], 'li', [])).toEqual(['loose']);
+    expect(piecesForTag([loose], 'p', [])).toEqual(['loose']);
+    expect(piecesForTag([loose], 'em', [])).toEqual(['loose']);
   });
 
   it('reads the tag without regard to case, and a piece once', () => {
-    expect(piecesForTag(pieces, 'BUTTON')).toEqual(['button']);
-    expect(piecesForTag(pieces, 'button')).toEqual(['button']);
+    expect(piecesForTag(pieces, 'BUTTON', [])).toEqual(['button']);
+    expect(piecesForTag(pieces, 'button', [])).toEqual(['button']);
+  });
+});
+
+describe('paintsOf, for fudic guide list (SDD-89 §4.5)', () => {
+  it('the element types its rules\' subjects name, once each', () => {
+    expect(paintsOf(':where(input) { a: 1; }\n:where(input):focus { b: 2; }')).toEqual(['input']);
+    expect(paintsOf(':where(ul) > :where(li) { a: 1; }\n:where(ol) > :where(li) { b: 2; }')).toEqual(['li']);
+  });
+
+  it('for a file that names no element, its selectors as written, spaces folded, once each', () => {
+    expect(paintsOf(':root { --a: 1; }\n:root { --b: 2; }')).toEqual([':root']);
+    expect(paintsOf('*,\n  *::before,   *::after { box-sizing: border-box; }')).toEqual(['*, *::before, *::after']);
+  });
+
+  it('nothing for a file of at-rules only, or an empty one', () => {
+    expect(paintsOf('@font-face { font-family: "X"; src: url(./x.woff2); }')).toEqual([]);
+    expect(paintsOf('')).toEqual([]);
   });
 });

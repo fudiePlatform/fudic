@@ -111,9 +111,9 @@ customElements.define("app-lifecycle", class extends FudicElement {
         c: () => {
           $hk.run("beforeCreate", $hh);
           $dom.append($shadow, $T1());
-          $dom.setAttr($host, "role", "group");
           let $c0 = $dom.firstElementChild($shadow);
-          $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
+          $dom.setAttr($host, "role", "group");
+          $n0 = $c0;
           {
             let $c1 = $dom.firstElementChild($n0);
             for (const row of rows) {
@@ -132,7 +132,7 @@ customElements.define("app-lifecycle", class extends FudicElement {
           $hk.run("beforeHydrate", $hh);
           $painted(() => {
             let $c0 = $dom.firstElementChild($shadow);
-            $n0 = $c0; $c0 = $dom.nextElementSibling($c0);
+            $n0 = $c0;
             {
               let $c1 = $dom.firstElementChild($n0);
               for (const row of rows) {

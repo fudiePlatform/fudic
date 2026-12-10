@@ -1,0 +1,301 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Empezar con Fudic</title>
+  <meta name="description" content="Fudic es un framework de componentes web estándar pintados en el servidor: el navegador recibe HTML ya pintado y el JavaScript llega solo donde hace falta. Crea tu app y tu primer componente en cinco minutos.">
+  <link rel="canonical" href="https://fudic.dev/docs/getting-started">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Empezar con Fudic">
+  <meta property="og:description" content="Componentes web estándar pintados en el servidor. Tu app y tu primer componente en cinco minutos.">
+  <meta property="og:url" content="https://fudic.dev/docs/getting-started">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("getting-started")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#what-is-fudic">Qué es Fudic</a></li>
+        <li><a href="#five-minutes">En cinco minutos</a></li>
+        <li><a href="#create-an-app">1. Crea tu app</a></li>
+        <li><a href="#first-component">2. Crea un componente</a></li>
+        <li><a href="#bring-it-to-life">3. Dale vida</a></li>
+        <li><a href="#use-it">4. Úsalo en la página</a></li>
+        <li><a href="#what-the-browser-gets">5. Mira lo que llega</a></li>
+        <li><a href="#check-it-works">Pruébalo</a></li>
+        <li><a href="#inside-the-app">Qué hay dentro</a></li>
+        <li><a href="#declarative-shadow-dom">Qué es Declarative Shadow DOM</a></li>
+        <li><a href="#why-fudic">Por qué existe Fudic</a></li>
+        <li><a href="#polyglot">Políglota</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Empezar con Fudic</h1>
+
+<h2 id="what-is-fudic">Qué es Fudic</h2>
+
+<p>Fudic es un framework de <strong><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components" target="_blank" rel="noopener">componentes web</a> estándar, pintados en el servidor</strong>. Escribes esto:</p>
+
+<ui-code>
+<pre><code>&lt;myapp-counter&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;button @@click=@@inc&gt;+1&lt;/button&gt;
+    &lt;output&gt;@@n()&lt;/output&gt;
+  &lt;/template&gt;
+&lt;/myapp-counter&gt;</code></pre>
+</ui-code>
+
+<p>Y el navegador recibe esto, ya pintado:</p>
+
+<ui-code>
+<pre><code>&lt;myapp-counter&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;button&gt;+1&lt;/button&gt;
+    &lt;output&gt;10&lt;/output&gt;
+  &lt;/template&gt;
+&lt;/myapp-counter&gt;</code></pre>
+</ui-code>
+
+<p>Es HTML estándar. El contador se ve con su 10 antes de que cargue una sola línea de JavaScript, y lo ven igual el usuario, los buscadores y los lectores de pantalla.</p>
+
+<ul>
+  <li><strong>El HTML llega pintado.</strong> Cada componente sale del servidor como <a href="#declarative-shadow-dom">Declarative Shadow DOM</a>, que el navegador muestra mientras lee la página.</li>
+  <li><strong>El JavaScript llega solo donde hace falta.</strong> Un componente sin estado ni eventos se queda en HTML y CSS. El que los tiene descarga su código cuando entra en pantalla y se activa al primer clic.</li>
+  <li><strong>100/100/100/100 en <a href="https://developer.chrome.com/docs/lighthouse/overview" target="_blank" rel="noopener">Lighthouse</a>, de serie.</strong> Rendimiento, accesibilidad, buenas prácticas y SEO, sin optimizar nada al final.</li>
+  <li><strong>Tu servidor, en tu lenguaje.</strong> Hoy el servidor de Fudic es Node. Pero las vistas y los contratos con el servidor están pensados para traducirse a C#, Java, Go, Rust y Python. Cuando lleguen esos servidores, podrás desplegar sin Node.</li>
+</ul>
+
+<ui-note>
+  <p>Si vienes de React, Vue o Angular, casi todo te sonará, pero no hay JSX, ni DOM virtual, ni decoradores. El markup es HTML, los estilos son CSS y el código es TypeScript, los tres estándar. Cada concepto de tu framework tiene su equivalente en <a href="/docs/coming-from">Vienes de otro framework</a>.</p>
+</ui-note>
+
+<h2 id="five-minutes">En cinco minutos</h2>
+
+<ol class="flow">
+  <li><a href="#create-an-app">Crea tu app</a> con la CLI y arráncala.</li>
+  <li><a href="#first-component">Crea un componente</a>: la CLI lo enlaza a la página.</li>
+  <li><a href="#bring-it-to-life">Dale vida</a> con un signal y un clic.</li>
+  <li><a href="#use-it">Úsalo en la página</a>, con su tag.</li>
+  <li><a href="#what-the-browser-gets">Mira lo que llega</a> al navegador: HTML, ya pintado.</li>
+</ol>
+
+<p id="requirements">Solo necesitas <strong>Node.js 22.12</strong> o posterior y un editor. La extensión de Fudic para VS Code te da autocompletado y los errores mientras escribes.</p>
+
+<h2 id="create-an-app">1. Crea tu app</h2>
+
+<ui-code>
+<pre><code>npx @@fudic/cli new my-app
+cd my-app
+npx fudic dev</code></pre>
+</ui-code>
+
+<p>Abre <code>http://localhost:5173/</code>: ahí está tu página de inicio. <code>fudic new --help</code> lista las opciones, como el idioma en el que nace la app.</p>
+
+<h2 id="first-component">2. Crea un componente</h2>
+
+<ui-code>
+<pre><code>npx fudic g component counter --in src/routes/index.fud</code></pre>
+</ui-code>
+
+<p>La CLI crea <code>&lt;myapp-counter&gt;</code> en <code>src/components/</code>, con su test, y lo enlaza desde la página de inicio. El nombre lleva el prefijo de la app porque el estándar exige un guion en todo <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements" target="_blank" rel="noopener">custom element</a>.</p>
+
+<p id="component-shape">Ábrelo. Es el esqueleto de cualquier componente: su tag, que envuelve un <code>&lt;template shadowrootmode&gt;</code>, y sus estilos, en un <code>&lt;style&gt;</code>.</p>
+
+<h2 id="bring-it-to-life">3. Dale vida</h2>
+
+<p>Sustituye su contenido por este:</p>
+
+<ui-code>
+<pre><code>@@code {
+  import { signal } from "@@fudic/core";
+
+  const { start = 0 } = props&lt;{ start?: number }&gt;();
+  const n = signal(start);
+
+  function inc() {
+    n.set(n() + 1);
+  }
+}
+
+&lt;head&gt;
+  &lt;style&gt;
+    .counter { display: flex; gap: 0.75rem; align-items: center; }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;myapp-counter&gt;
+  &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="button output"&gt;
+    &lt;div class="counter"&gt;
+      &lt;button @@click=@@inc&gt;+1&lt;/button&gt;
+      &lt;output&gt;@@n()&lt;/output&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/myapp-counter&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><code>@@code</code> es TypeScript, y <code>props</code> declara lo que el componente recibe: un <code>start</code> que, si no llega, vale 0.</li>
+  <li><code>signal(start)</code> es un valor que avisa cuando cambia. Se lee con <code>n()</code> y se cambia con <code>n.set(…)</code>.</li>
+  <li><code>@@click=@@inc</code> conecta el clic con la función, y <code>@@n()</code> escribe el valor, que se actualiza solo.</li>
+  <li><code>&lt;style&gt;</code> es CSS que solo afecta al componente. <code>shadowrootadoptedstylesheets</code> le da a su botón el aspecto del resto de la app. Lo explica <a href="/docs/styles">El CSS de un componente</a>.</li>
+</ul>
+
+<h2 id="use-it">4. Úsalo en la página</h2>
+
+<ui-code>
+<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+&lt;link rel="component" href="../components/myapp-counter/myapp-counter.fud"&gt;
+
+&lt;head&gt;
+  &lt;title&gt;Home&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;h1&gt;Home&lt;/h1&gt;
+
+&lt;myapp-counter .start=10&gt;&lt;/myapp-counter&gt;</code></pre>
+</ui-code>
+
+<p>El <code>&lt;link rel="component"&gt;</code> lo puso la CLI. <code>.start=10</code> pasa la prop: el punto la distingue de un atributo HTML.</p>
+
+<ui-note .kind="important">
+  <p>El <code>&lt;h1&gt;</code> está en la página, no dentro del componente. Los encabezados nunca van dentro de un componente: así la página decide su nivel y mantiene el orden <code>h1</code>, <code>h2</code>, <code>h3</code>.</p>
+</ui-note>
+
+<h2 id="what-the-browser-gets">5. Mira lo que llega</h2>
+
+<p>Guarda, recarga y mira el código fuente de la página:</p>
+
+<ui-code>
+<pre><code>&lt;h1&gt;Home&lt;/h1&gt;
+&lt;myapp-counter&gt;
+  &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="base button output myapp-counter"&gt;
+    &lt;div class="counter"&gt;
+      &lt;button&gt;+1&lt;/button&gt;
+      &lt;output&gt;10&lt;/output&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/myapp-counter&gt;
+&lt;script type="application/json" id="fud-state"&gt;[[0,1],[10]]&lt;/script&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong>El contador ya marca 10.</strong> Lo ha pintado el servidor.</li>
+  <li><strong>No queda nada de Fudic en el markup</strong>: ni <code>@@click</code> ni <code>@@n()</code>. Es HTML estándar.</li>
+  <li><strong><code>fud-state</code></strong> guarda los valores con los que se pintó, para que el componente se active sin recalcular nada.</li>
+</ul>
+
+<p>Pulsa el botón: el 10 pasa a 11. Aunque lo pulses antes de que llegue el código, el clic no se pierde. Lo explica <a href="/docs/reactivity/hydration">Hidratación</a>.</p>
+
+<h2 id="check-it-works">Pruébalo</h2>
+
+<p>Junto al componente, la CLI creó un <code>.fudspec</code>: sus <strong>criterios de aceptación</strong>, escritos en pasos que se leen como frases. Escribe en él lo que tiene que pasar:</p>
+
+<ui-code>
+<pre><code>component myapp-counter
+
+criterion starts-at-ten
+  given
+    props ten
+  then
+    text output "10"
+
+criterion adds-one-on-click
+  given
+    props ten
+  when
+    click role:button/"+1"
+  then
+    text output "11"</code></pre>
+</ui-code>
+
+<p><code>props ten</code> son las props con las que se monta el componente. Están en su fixture, al lado del <code>.fudspec</code>:</p>
+
+<ui-code>
+<pre><code>export default &#123;
+  ten: &#123; start: 10 &#125;,
+&#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
+</ui-code>
+
+<p>Ahora, con el <code>.fud</code> abierto en VS Code, pulsa <strong>Ctrl+K V</strong>. Al lado del editor se abre el <strong>workbench</strong>:</p>
+
+<ul>
+  <li><strong>Ves el componente.</strong> Cada criterio es una tarjeta con sus pasos, su veredicto y una captura de lo que vio un navegador de verdad. En la captura, cada elemento que tocó un paso lleva un recuadro.</li>
+  <li><strong>Verde o rojo en cada guardado.</strong> Cada vez que guardas el componente o un criterio, los criterios se vuelven a ejecutar. Los que fallan salen primero, con lo que se esperaba frente a lo que hubo.</li>
+  <li><strong>Lo puedes tocar.</strong> <em>Live</em> abre el componente vivo, para pulsarlo tú.</li>
+</ul>
+
+<p>Los mismos criterios se ejecutan con <code>npx fudic spec</code>, en la terminal o en la integración continua. Y para probar el código por dentro, la CLI creó también un test unitario, que se ejecuta con <code>npx fudic test</code>.</p>
+
+<h2 id="inside-the-app">Qué hay dentro</h2>
+
+<ui-code>
+<pre><code>my-app/
+├── fudic.json        the app: its id and the prefix of its tags
+├── page.headers      the headers of every page, with its security policy
+├── vite.config.ts    the Fudic plugin; there is nothing else to configure
+└── src/
+    ├── routes/       the pages: index.fud is /
+    ├── layouts/      the document each page is painted in
+    ├── components/   your components
+    ├── guide/        the style guide: colors, dark mode, font
+    ├── server/       the code that only runs on the server
+    └── browser/      the code that only runs in the browser</code></pre>
+</ui-code>
+
+<p id="page-and-layout">Una página es un <code>.fud</code> en <code>src/routes/</code>, y su URL sale de dónde está. Enlaza un layout, que es el documento completo con su <code>&lt;html&gt;</code> y su <code>&lt;head&gt;</code>. Lo explica <a href="/docs/template-syntax/routes-and-layouts">Rutas y layouts</a>.</p>
+
+<ui-note .kind="important">
+  <p>No cambies el <code>id</code> de <code>fudic.json</code> cuando la app ya tenga visitas. Si tiene Service Worker, nombra sus cachés con ese <code>id</code>. Si cambia, las cachés del <code>id</code> viejo se quedan para siempre en el navegador de cada visitante.</p>
+</ui-note>
+
+<h2 id="declarative-shadow-dom">Qué es Declarative Shadow DOM</h2>
+
+<p>Un componente web necesita su propio markup y sus propios estilos, sin que la página los pise. Eso lo da el <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM" target="_blank" rel="noopener">shadow DOM</a>: un árbol que cuelga del componente, separado del resto del documento.</p>
+
+<p>Durante años, ese árbol solo se podía crear con JavaScript. Hasta que el script cargaba, el componente era un hueco en blanco, y un servidor no podía enviarlo pintado.</p>
+
+<p><strong>Declarative Shadow DOM</strong> lo escribe directamente en el HTML, con un <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootmode" target="_blank" rel="noopener"><code>&lt;template shadowrootmode&gt;</code></a>. El navegador lo pinta mientras lee la página, sin JavaScript. Está en Chrome, Edge, Safari y Firefox desde 2024. Cada <code>.fud</code> compila exactamente a eso.</p>
+
+<h2 id="why-fudic">Por qué existe Fudic</h2>
+
+<p>Los componentes web prometían algo que ningún framework podía dar: componentes del propio navegador, que no caducan con la moda. Pero al estándar le faltaban piezas, como pintarlos en el servidor, y los frameworks las cubrieron cada uno a su manera.</p>
+
+<p>Hoy esas piezas existen, y Fudic nace para usarlas:</p>
+
+<ul>
+  <li><strong>El estándar primero.</strong> Lo que el navegador ya hace, Fudic no lo reinventa. Lo que está en camino, como <code>shadowrootadoptedstylesheets</code>, lo cubre con un polyfill pequeño que sobrará cuando llegue. Lo explica <a href="/docs/styles#one-copy">Una copia por página</a>.</li>
+  <li><strong>Componentes web pintados en el servidor</strong>, siempre, no como opción avanzada.</li>
+  <li><strong>100/100/100/100 en Lighthouse</strong>, de serie.</li>
+  <li><strong>Sin atarte a Node.</strong> Muchas empresas no quieren poner Node en producción, y no deberían tener que hacerlo para pintar HTML.</li>
+</ul>
+
+<h2 id="polyglot">Políglota</h2>
+
+<p>Hoy, una app de Fudic se despliega en Node. Pero todo lo que ejecuta el servidor está diseñado para no depender de él:</p>
+
+<ul>
+  <li><strong>La vista</strong> solo admite lo que se puede traducir a otros lenguajes con el mismo resultado. Así, el mismo <code>.fud</code> se podrá pintar en un servidor de C#, Java, Go, Rust o Python. Lo explica <a href="/docs/template-syntax#polyglot-views">Vistas políglotas</a>.</li>
+  <li><strong>El contrato con el servidor</strong>, el <code>.fudapi</code>, no es código de ningún lenguaje, y el formato en que viajan las llamadas está documentado. Cualquier backend que cumpla el contrato sirve a la misma página. Lo explica <a href="/docs/server#why">Por qué existe el <code>.fudapi</code></a>.</li>
+</ul>
+
+<p>Cuando esos servidores lleguen, podrás desplegar sin Node, en .NET o en la JVM, sin tocar una línea de tus páginas. Lo que corre en el navegador seguirá siendo TypeScript, como en cualquier web.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components" target="_blank" rel="noopener">Web Components</a>: los estándares que los forman.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM#declaratively_with_html" target="_blank" rel="noopener">Declarative Shadow DOM</a>: el shadow DOM escrito en HTML.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements" target="_blank" rel="noopener">Using custom elements</a>: etiquetas propias con su comportamiento.</li>
+</ul>
+
+@render pager(next: "/docs/architecture", nextTitle: "Dónde se pinta")

@@ -434,6 +434,12 @@ export interface ExtractedCode {
    */
   readonly clientImports: readonly string[];
   /**
+   * Where each of those names comes from: the module as written (`./stores/cart.js`) and the
+   * name it exports (`default`, `*` for a namespace). Two components that import one module
+   * share its state, and whether a name can hold state is the module's to say (finding 68).
+   */
+  readonly clientImportSources: readonly ImportedBinding[];
+  /**
    * The top-level names bound to a `task(…)` (SDD-68 §3.1): names that move, and that the
    * pass subscribes to through what the view reads of them.
    */
@@ -752,6 +758,7 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
     clientFunctions: topLevelFunctions(sliced ? allStatements : clientStatements),
     setCalls: setCalls(clientStatements),
     clientImports: importedBindings(allStatements),
+    clientImportSources: importedSources(allStatements),
     tasks: topLevelTasks(sliced ? allStatements : clientStatements),
     clientEffects: clientStatements.some((stmt) => effectCalls(stmt).length > 0),
     declared: topLevelBindings(allStatements),
@@ -764,9 +771,15 @@ export function extractCode(source: string, doc: CodeDocument): ExtractedCode {
     clientRuns: clientStatements.some((stmt) => stmt.type === 'ExpressionStatement'),
     // The template's reads too: a reactive route repaints it in the browser, and a
     // `@foreach (const p of data.users)` there iterates what `fud-data` brought — or nothing.
+    // And the neutral zone's, which runs on both ends (finding 82): a `task(…, { initial:
+    // data.products })` there found `undefined` in the browser when the view never named `data`.
     dataAccess: withAwaited(
       readDataAccess(
-        [...clientStatements, ...[...fragments.values()].flatMap((id) => result.value.ast(id))],
+        [
+          ...neutralStatements,
+          ...clientStatements,
+          ...[...fragments.values()].flatMap((id) => result.value.ast(id)),
+        ],
         map,
       ),
       awaitedReads(templateRootsOf(doc), source),
@@ -974,17 +987,49 @@ const FRAMEWORK_SCOPE = '@fudic/';
  */
 function importedBindings(statements: readonly OxcNode[]): readonly string[] {
   const out: string[] = [];
-  for (const stmt of statements) {
-    if (!is(stmt, 'ImportDeclaration')) continue;
-    if (stmt['importKind'] === 'type') continue;
-    const from = field(stmt, 'source')!['value'];
-    if (typeof from === 'string' && from.startsWith(FRAMEWORK_SCOPE)) continue;
+  for (const stmt of valueImports(statements)) {
     for (const spec of fieldArray(stmt, 'specifiers')) {
       if (spec['importKind'] === 'type') continue;
       out.push(name(field(spec, 'local')!));
     }
   }
   return out;
+}
+
+/** One imported value: its local name, the module as written and the name that module exports. */
+export interface ImportedBinding {
+  readonly local: string;
+  readonly from: string;
+  readonly imported: string;
+}
+
+/** The sources of `importedBindings`, in the same order. */
+function importedSources(statements: readonly OxcNode[]): readonly ImportedBinding[] {
+  const out: ImportedBinding[] = [];
+  for (const stmt of valueImports(statements)) {
+    const from = field(stmt, 'source')!['value'] as string;
+    for (const spec of fieldArray(stmt, 'specifiers')) {
+      if (spec['importKind'] === 'type') continue;
+      const imported = field(spec, 'imported');
+      const kind = spec.type === 'ImportDefaultSpecifier' ? 'default' : spec.type === 'ImportNamespaceSpecifier' ? '*' : undefined;
+      out.push({ local: name(field(spec, 'local')!), from, imported: kind ?? moduleName(imported!) });
+    }
+  }
+  return out;
+}
+
+/** An import or export name: an identifier, or a string literal (`import { "a-b" as c }`). */
+function moduleName(node: OxcNode): string {
+  return is(node, 'Literal') ? String(node['value']) : name(node);
+}
+
+/** The imports of values from the author's own modules: neither type-only nor the framework's. */
+function valueImports(statements: readonly OxcNode[]): readonly OxcNode[] {
+  return statements.filter((stmt) => {
+    if (!is(stmt, 'ImportDeclaration') || stmt['importKind'] === 'type') return false;
+    const from = field(stmt, 'source')!['value'];
+    return !(typeof from === 'string' && from.startsWith(FRAMEWORK_SCOPE));
+  });
 }
 
 /**
@@ -1004,6 +1049,24 @@ function emitBinding(statements: readonly OxcNode[]): string | undefined {
     }
   }
   return undefined;
+}
+
+/**
+ * The names `statements` emit, once each and in source order: the literal first argument of each
+ * `emit(…)`. `null` when one is not a literal, since it could be any name. It is what the editor
+ * registers for a component's tag, so a `@name` on that tag is typed like a `bus:` (finding 10).
+ */
+export function emittedNamesIn(statements: readonly OxcNode[]): readonly string[] | null {
+  const binding = emitBinding(statements);
+  if (binding === undefined) return [];
+  const calls: EmitCall[] = [];
+  collectEmitCalls(statements, binding, (offset) => offset, calls, 0);
+  const names: string[] = [];
+  for (const call of calls) {
+    if (call.name === undefined) return null;
+    if (!names.includes(call.name)) names.push(call.name);
+  }
+  return names;
 }
 
 /** The ESTree node types a JSDoc is written before: every statement and every declaration. */
@@ -1304,7 +1367,7 @@ function rootIdentifier(node: OxcNode): string | undefined {
  * `FUD0684` — the same provider registered twice. The second registration silently replaces
  * the first, so one of the two factories is dead code and the author cannot tell which.
  */
-function checkDuplicateProviders(di: readonly DiCall[], out: Diagnostic[]): void {
+export function checkDuplicateProviders(di: readonly DiCall[], out: Diagnostic[]): void {
   const provided = new Set<string>();
   for (const call of di) {
     if (call.kind !== 'provide' || call.provider === '') continue;
@@ -1419,12 +1482,27 @@ function zoneCode(
   rewritten: ReadonlySet<string> = new Set(),
 ): ZoneCode {
   const imports: OxcNode[] = [];
-  const kept: OxcNode[] = [];
+  const own: OxcNode[] = [];
   for (const stmt of statements) {
     if (is(stmt, 'ImportDeclaration')) imports.push(stmt);
-    else if (keep(stmt)) kept.push(stmt);
+    else own.push(stmt);
   }
-  if (kept.length === 0) return { imports: [], body: [] };
+  const chosen = new Set(own.filter(keep));
+  if (chosen.size === 0) return { imports: [], body: [] };
+  // What the kept statements name and the zone declares comes with them, in source order
+  // (hallazgo 87): `const NOTHING = token(…); provide(NOTHING, …)` registered a token the IoC
+  // module never declared, and the browser stopped at `NOTHING is not defined`.
+  for (let grew = true; grew; ) {
+    grew = false;
+    const named = new Set(freeReferences([...chosen]));
+    for (const stmt of own) {
+      if (!chosen.has(stmt) && topLevelBindings([stmt]).some((name) => named.has(name))) {
+        chosen.add(stmt);
+        grew = true;
+      }
+    }
+  }
+  const kept = own.filter((stmt) => chosen.has(stmt));
   // The names the rewrite consumed do not count as references: `inject(Cart)` became
   // `injectFrom($ioc, Cart)`, so the author's `import { inject }` covers nothing the emitted
   // text says, and the emit writes the import it does need itself.

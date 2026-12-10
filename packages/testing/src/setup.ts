@@ -6,6 +6,7 @@
  */
 
 import '@testing-library/jest-dom/vitest';
+import { askRemoteRulesHere } from '@fudic/forms/contract';
 import { afterAll, afterEach, beforeAll, vi } from 'vitest';
 import { serverRoot } from './api.js';
 import { cleanup, onCleanup } from './cleanup.js';
@@ -21,6 +22,9 @@ import { forgetShadowInits, recordShadowInits } from './shadow.js';
 import { upgradeInPlaceOnDefine } from './upgrade.js';
 
 recordShadowInits();
+// Before the test file imports its forms: a `runs remote` rule validates while the user types and
+// on submit, in memory, as the browser asks it (hallazgo 104).
+askRemoteRulesHere();
 installInternals();
 upgradeInPlaceOnDefine();
 installFetch();
@@ -42,6 +46,10 @@ onCleanup(() => {
 // the file fails before any test of it runs. It gets a limit of its own.
 beforeAll(async () => {
   await serverRoot();
+  // A rule the server runs, a `runs remote` one among them, validates in memory as the browser's
+  // question would (hallazgo 104): `$validate({ server: true })` runs it through its chain, with
+  // the runner the server installs before it validates a submit.
+  (await import('@fudic/http/contract/server')).ruleChains();
 }, SERVER_LOAD_TIMEOUT);
 afterEach(cleanup);
 afterAll(closeClientGraphs);

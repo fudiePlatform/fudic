@@ -15,7 +15,7 @@ import { parseFud } from '../parse.js';
 import { targetChange } from '../project.js';
 import { renderTemplate } from '../templates.js';
 import { resolveTarget } from '../workspace/target.js';
-import { workspaceRoot } from '../workspace/discover.js';
+import { fudicRun } from '../workspace/modules.js';
 import { libraryExport } from '../workspace/link.js';
 import { nodeReadIo, type ReadIo } from '../io.js';
 import type { CliError, FileChange, Plan, SnippetOptions } from '../types.js';
@@ -81,7 +81,7 @@ export function planSnippet(name: string, opts: SnippetOptions, io: ReadIo = nod
   if (shared.change !== undefined) changes.push(shared.change);
   const href = lib ? shared.specifier : hrefBetween(joinPosix(project.dir, ROUTES_DIR, 'index.fud'), file);
 
-  const run = workspaceRoot(project.path, io) !== null ? `pnpm --filter ${projectName} test` : 'pnpm test';
+  const run = fudicRun(project, 'test', io);
   return Promise.resolve({
     changes,
     commands: [],

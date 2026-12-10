@@ -285,6 +285,26 @@ describe('`fud-data`: only what the client half reads (§6.15, §6.16)', () => {
     expect(JSON.parse(blockOf(html, 'fud-data')!)).toEqual({ items: [1] });
   });
 
+  it('publishes what the neutral zone reads, which runs in the browser too (finding 82)', () => {
+    // `task(…, { initial: data.products })` read `data` here, and the view never named it: the
+    // block did not go out, and the browser found `undefined`. Read off the module: running it
+    // would need `@fudic/core`'s `task`.
+    const route = [
+      '<link rel="layout" href="./l.fud">',
+      '<link rel="server" href="./r.fudapi">',
+      '@code {',
+      '  import { signal, task } from "@fudic/core";',
+      '  const query = signal("");',
+      '  const found = task(find, () => ({ q: query() }), { initial: data.items });',
+      '}',
+      '<input @input=@query.set($value)>',
+      '<ul>@foreach (const i of found.value()) { <li>@i</li> }</ul>',
+    ].join('\n');
+    const io = routeIo({ '/r.fud': route, '/l.fud': LAYOUT });
+    const code = emitRouteModule(resolveDocument('/r.fud', io).value, { routeName: 'ruta' });
+    expect(code).toContain('"items": data?.items');
+  });
+
   it('publishes no block at all when the client half never names `data`', async () => {
     const route = withLoad('const n = signal(1);');
     const { html } = await render(route, { routeName: 'ruta' });

@@ -148,6 +148,27 @@ describe('the page and its fixture lines (criteria 4 and 5)', () => {
   });
 });
 
+describe("a component's services (finding 86)", () => {
+  const component = (body: string): string => `component fud-button\n\ncriterion a\n${body}`;
+  const BUTTON_FIXTURE = fixtures("export default { base: {} };\nexport const services = { 'with-cart': [] };", '/ws/fud-button.fixture.ts');
+
+  it('`services <group>` names a group its fixture exports', () => {
+    expect(found(component('  given\n    props base\n    services with-cart\n  then\n    t\n'), { ...WORLD, fixtures: [BUTTON_FIXTURE] })).toEqual([]);
+  });
+
+  it('FUD0950 for a group it does not have; FUD0953 without a fixture file', () => {
+    const source = component('  given\n    services nope\n  then\n    t\n');
+    expect(found(source, { ...WORLD, fixtures: [BUTTON_FIXTURE] })).toEqual([['FUD0950', 'nope']]);
+    expect(validate(source, { ...WORLD, fixtures: [BUTTON_FIXTURE] })[0]?.message).toBe('the fixture has no services "nope"; it has: [with-cart]');
+    expect(found(source)).toEqual([['FUD0953', 'services']]);
+    expect(validate(source, WORLD)[0]?.message).toBe('no fud-button.fixture.ts beside the spec');
+  });
+
+  it('a component that is not there has its own error, and nothing more', () => {
+    expect(found('component x-nada\n\ncriterion a\n  given\n    services a\n  then\n    t\n')).toEqual([['FUD0949', 'x-nada']]);
+  });
+});
+
 describe('the URL of a page (criterion 5)', () => {
   it('path with a value of paths opens the page', () => {
     expect(found(page('  given\n    path dsd-in-depth\n    data en-ingles\n  then\n    t\n', '/blog/[slug]'))).toEqual([]);

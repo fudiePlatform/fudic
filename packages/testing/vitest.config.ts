@@ -16,6 +16,8 @@ if (!existsSync(LIB_LINK)) {
 
 export default defineConfig({
   test: {
+    // Each run in a temporary folder of its own, removed at the end (finding 130).
+    globalSetup: ['../../scripts/vitest-temp.mjs'],
     // The package tests itself the way a project would: through `fudicTest()`. Twice, because
     // two kinds of project are under test: one with no `src/http.fudapi` and no routes — this
     // package itself, its fixtures beside the tests — and a small app that has both.

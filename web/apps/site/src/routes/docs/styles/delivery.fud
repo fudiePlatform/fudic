@@ -1,0 +1,150 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Cómo llega el CSS · Fudic</title>
+  <meta name="description" content="Cómo llega el CSS a una página de Fudic: solo las reglas que la página usa, todo el CSS de la página en una sola hoja con fudic:css, enlazada o dentro del HTML.">
+  <link rel="canonical" href="https://fudic.dev/docs/styles/delivery">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cómo llega el CSS · Fudic">
+  <meta property="og:description" content="Solo el CSS que la página usa, en una sola hoja, dentro del HTML o como fichero.">
+  <meta property="og:url" content="https://fudic.dev/docs/styles/delivery">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("styles-delivery")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#pruning">Solo el CSS que se usa</a></li>
+        <li><a href="#exact">Cómo lo sabe</a></li>
+        <li><a href="#one-sheet">Una hoja por página</a></li>
+        <li><a href="#inline-or-link">El CSS de los componentes</a></li>
+        <li><a href="#early-hints">Lo que se pide antes del HTML</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Cómo llega el CSS</h1>
+
+<p>Fudic envía a cada página solo el CSS que usa. Con <code>fudic:css</code> en el layout, todo el CSS de la página llega en una sola hoja, dentro del HTML o como un fichero.</p>
+
+<h2 id="pruning">Solo el CSS que se usa</h2>
+
+<p>Una guía de estilos cubre todos los elementos, y una página usa unos pocos. En el build, Fudic quita de cada página las reglas que no casan con nada de lo que pinta y las custom properties que nadie nombra.</p>
+
+<p>Una página solo recibe entre el 20 % y el 30 % de la guía.</p>
+
+<h2 id="exact">Cómo lo sabe</h2>
+
+<p>En una app cualquiera, quitar CSS es adivinar, porque un script puede poner cualquier clase en cualquier sitio. En Fudic no hace falta adivinar:</p>
+
+<ul>
+  <li>Todo el markup de una página está en sus <code>.fud</code>, con todas las ramas de <code>@@if</code> y <code>@@foreach</code>.</li>
+  <li>Las clases que cambian con el estado se escriben con <code>class:</code>, así que su nombre está en el código.</li>
+  <li>El <code>&lt;style&gt;</code> no admite expresiones, así que toda custom property aparece escrita con su nombre.</li>
+</ul>
+
+<p>Si hay duda, la regla se queda: Fudic puede enviar una regla de más, nunca una de menos.</p>
+
+<ui-note>
+  <p>El compilador no ve lo que un script hace a mano, como <code>classList.add()</code>, así que la regla de esa clase puede no llegar. Escribe esas clases en la plantilla, con <code>class:</code>.</p>
+</ui-note>
+
+<h2 id="one-sheet">Una hoja por página</h2>
+
+<p>El CSS de una página sale de varios sitios: la guía, la fuente y los tokens de la marca, las hojas del layout y las de la ruta. El marcador <code>fudic:css</code>, en el <code>&lt;head&gt;</code> del layout, junta todo ese CSS en una sola hoja, ya podada, y la pone en el sitio del marcador:</p>
+
+<ui-code .path="src/layouts/_layout.fud">
+<pre><code>&lt;head&gt;
+  &lt;link rel="stylesheet" href="../brand/fonts.css"&gt;
+  &lt;link rel="stylesheet" href="../brand/tokens.css"&gt;
+  &lt;link rel="stylesheet" href="../styles/site.css"&gt;
+  &lt;link rel="stylesheet" href="fudic:css?inline"&gt;
+  …
+&lt;/head&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>fudic:css?inline</code></strong> escribe la hoja dentro del HTML, en un <code>&lt;style&gt;</code> con el nonce de la página. Es lo que pone <code>fudic new</code>. La página se pinta sin esperar a ninguna petición.</li>
+  <li><strong><code>fudic:css</code></strong> la publica como un fichero con hash en el nombre, enlazado con un <code>&lt;link&gt;</code>. Dos rutas que juntan exactamente el mismo CSS comparten el fichero.</li>
+</ul>
+
+<p>Entran los <code>&lt;link rel="stylesheet"&gt;</code> y los <code>&lt;style&gt;</code> del <code>&lt;head&gt;</code> del layout y de la ruta, escritos antes o después del marcador. Van en el orden de la cascada: la guía primero, luego el layout y luego la ruta, cada uno en el orden en que están escritos. Un <code>&lt;link media="print"&gt;</code> entra dentro de un <code>@@media print</code>.</p>
+
+<p>Juntarlo no pierde caché. Cada hoja ya se poda para cada página, así que dos páginas casi nunca comparten un fichero de la guía. Separadas, solo serían más peticiones antes de pintar.</p>
+
+<p>Sin marcador, cada hoja llega en su propio <code>&lt;link&gt;</code>, con la guía delante de las del layout.</p>
+
+<h2 id="inline-or-link">El CSS de los componentes</h2>
+
+<p>El campo <code>css</code> de <code>fudic.json</code> decide cómo llega el CSS de los componentes:</p>
+
+<ul>
+  <li><strong><code>"inline"</code></strong>, por defecto: va dentro del HTML, una vez por página, y los componentes lo adoptan con el polyfill (<a href="/docs/styles#one-copy">Una copia por página</a>). La página se pinta con su estilo sin esperar a ninguna petición, pero el CSS no se guarda en la caché.</li>
+  <li><strong><code>"link"</code></strong>: cada hoja es un fichero, enlazado con un <code>&lt;link rel="stylesheet"&gt;</code> dentro de cada componente. Es HTML estándar y no necesita polyfill. Los ficheros se guardan en la caché, a cambio de más peticiones en la primera visita.</li>
+</ul>
+
+<ui-code>
+<pre><code>&lt;app-counter&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;link rel="stylesheet" href="/assets/app-counter-Cd34.css"&gt;
+    …
+  &lt;/template&gt;
+&lt;/app-counter&gt;</code></pre>
+</ui-code>
+
+<p>El campo <code>css</code> no cambia la hoja de la página: esa la decide el marcador.</p>
+
+<h2 id="early-hints">Lo que se pide antes del HTML</h2>
+
+<p>Cada página lleva sus <a href="/docs/routing/early-hints">Early hints</a>: lo que el navegador puede empezar a pedir antes de que llegue el HTML. Fudic las escribe en este orden:</p>
+
+<ol class="flow">
+  <li>La hoja de la página, si va enlazada con <code>fudic:css</code>. Con <code>?inline</code> no hay hoja que pedir.</li>
+  <li>Las fuentes que el <code>&lt;head&gt;</code> precarga, con su <code>type</code> y su <code>crossorigin</code>. Sin ellos, el navegador descargaría la fuente dos veces.</li>
+  <li>Los módulos de JavaScript con los que arranca la página.</li>
+</ol>
+
+<p>Esta misma página, que lleva la hoja dentro del HTML, anuncia primero su fuente:</p>
+
+<ui-code>
+<pre><code>&lt;/assets/inter-tight-wght-400-600-2y8XCkcG.woff2&gt;; rel=preload; as=font; type="font/woff2"; crossorigin
+&lt;/fudic-main-86b198fd-3bb6a088.js&gt;; rel=modulepreload
+&lt;/_fudic/0.0.1-50088915/core/hydrate.js&gt;; rel=modulepreload
+…</code></pre>
+</ui-code>
+
+<p>El favicon y el manifest no van en las early hints. El navegador pide el favicon tarde, y adelantarlo competiría con lo que la página necesita para pintarse.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li>Se quedan fuera de la hoja juntada, en su sitio, una hoja de otro origen, una de <code>public/</code> y un <code>&lt;link&gt;</code> con otros atributos además de <code>rel</code>, <code>href</code> y <code>media</code>, como <code>title</code>.</li>
+  <li>El marcador va una sola vez por página, en el <code>&lt;head&gt;</code> de un layout. Dos marcadores, o uno en una ruta o en un componente, son un error (<a href="/docs/reference/diagnostics/FUD1591"><code>FUD1591</code></a>).</li>
+  <li>Con <code>?inline</code>, la CSP de <code>page.headers</code> tiene que dejar pasar el <code>&lt;style&gt;</code> con nonce. La que crea <code>fudic new</code> ya lo hace, y el build avisa si la tuya no (<a href="/docs/reference/diagnostics/FUD1545"><code>FUD1545</code></a>).</li>
+  <li id="import-url">Un <code>@@import</code> relativo en una hoja de la página se mete en su sitio durante el build, sin petición aparte. Uno a una URL externa se queda como está, sin quitarle nada (<a href="/docs/reference/diagnostics/FUD0850"><code>FUD0850</code></a>).</li>
+  <li>Cada <code>url()</code> se resuelve desde el fichero que lo escribe, así que las hojas de una librería funcionan igual en la app que las usa. En la hoja dentro del HTML, el <code>url()</code> se reescribe a la URL pública del fichero.</li>
+  <li>Con <code>"link"</code>, las hojas de los componentes también van en las early hints.</li>
+  <li>El campo <code>baseline</code> de <code>fudic.json</code> fija qué navegadores cubres, y Fudic avisa si usas CSS más nuevo (<a href="/docs/reference/diagnostics/FUD1524"><code>FUD1524</code></a>).</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel#stylesheet" target="_blank" rel="noopener"><code>&lt;link rel="stylesheet"&gt;</code></a>: la hoja como fichero, también dentro de un shadow root.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/103" target="_blank" rel="noopener"><code>103 Early Hints</code></a> y la cabecera <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Link" target="_blank" rel="noopener"><code>Link</code></a>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@import" target="_blank" rel="noopener"><code>@@import</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/url_function" target="_blank" rel="noopener"><code>url()</code></a>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility" target="_blank" rel="noopener">Baseline</a>: qué funciona en todos los navegadores principales.</li>
+</ul>
+
+@render pager(prev: "/docs/styles/brand", prevTitle: "La marca", next: "/docs/server", nextTitle: "El contrato .fudapi")

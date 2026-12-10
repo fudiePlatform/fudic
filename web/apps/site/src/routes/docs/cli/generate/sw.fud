@@ -1,0 +1,92 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>fudic generate sw · Fudic</title>
+  <meta name="description" content="fudic generate sw le da Service Worker a una app que empezó sin él: escribe su sw.json y su sw.headers. Todas sus opciones.">
+  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/sw">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="fudic generate sw · Fudic">
+  <meta property="og:description" content="fudic generate sw le da Service Worker a una app que empezó sin él: escribe su sw.json y su sw.headers. Todas sus opciones.">
+  <meta property="og:url" content="https://fudic.dev/docs/cli/generate/sw">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("cli")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#options">Opciones</a></li>
+        <li><a href="#examples">Ejemplos</a></li>
+        <li><a href="#output">Lo que escribe</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#guide">En la guía</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1><code>fudic generate sw</code></h1>
+
+<p>Le da Service Worker a una app que empezó sin él. Escribe los dos ficheros que escribe <code>fudic new --sw</code>: <code>sw.json</code>, lo que cachea, y <code>sw.headers</code>, las cabeceras con las que se sirve.</p>
+
+<ui-code>
+<pre><code>fudic generate sw</code></pre>
+</ui-code>
+
+<h2 id="options">Opciones</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Opción</th><th scope="col">Qué hace</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--project &lt;name&gt;</code></td><td>La app donde se crea. Por defecto, en la que estás.</td></tr>
+    <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía, sin escribir nada.</td></tr>
+    <tr><td><code>--force</code></td><td>Vuelve a escribir los dos ficheros aunque ya existan, con lo que trae <code>fudic new --sw</code>.</td></tr>
+  </tbody>
+</table>
+
+<p>Sirven además las opciones de todos los comandos: <code>--json</code>, <code>--cwd</code> y <code>--help</code>. Están explicadas en <a href="/docs/cli#global">Opciones de todos los comandos</a>.</p>
+
+<h2 id="examples">Ejemplos</h2>
+
+<ui-code>
+<pre><code>fudic g sw
+fudic g sw --project admin</code></pre>
+</ui-code>
+
+<h2 id="output">Lo que escribe</h2>
+
+<ui-code>
+<pre><code>fudic g sw
+
+Service Worker for shop
+  sw.json     what it caches
+  sw.headers  the headers of /fudic-sw.js
+  the build emits /fudic-sw.js and every page registers it</code></pre>
+</ui-code>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li>No hace falta nada más: con <code>sw.json</code> en la raíz, el build genera <code>/fudic-sw.js</code> y las páginas lo registran (<a href="/docs/service-worker#on-off">Tenerlo o no</a>).</li>
+  <li>Si la app ya tiene los dos ficheros, no escribe nada y lo dice (<a href="/docs/reference/diagnostics/FUD0789"><code>FUD0789</code></a>). Con <code>--force</code> los vuelve a escribir.</li>
+  <li>Si solo tiene uno, lo deja como está y escribe el otro.</li>
+  <li>En una librería no escribe nada (<a href="/docs/reference/diagnostics/FUD0788"><code>FUD0788</code></a>): una librería no se sirve, así que el Service Worker es de las apps que la usan.</li>
+</ul>
+
+<h2 id="guide">En la guía</h2>
+
+<ul>
+  <li><a href="/docs/service-worker">Qué hace el Service Worker</a>: qué pinta y cuándo.</li>
+  <li><a href="/docs/configuration/sw-json"><code>sw.json</code></a>: sus campos, uno a uno.</li>
+  <li><a href="/docs/service-worker/headers">Las cabeceras del Service Worker</a>: lo que hay en <code>sw.headers</code>.</li>
+</ul>
+
+@render pager(prev: "/docs/cli/generate/error-page", prevTitle: "fudic generate error-page", next: "/docs/cli/add", nextTitle: "fudic add")

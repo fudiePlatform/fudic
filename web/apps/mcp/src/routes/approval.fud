@@ -1,0 +1,79 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Aprobar, caducar y reabrir · Fudic</title>
+  <meta name="description" content="Con el MCP de Fudic, solo la persona aprueba los criterios de una pieza y el aspecto de un componente. El MCP lo apunta en el historial y da la aprobación por caducada en cuanto cambia lo aprobado.">
+  <link rel="canonical" href="https://fudic.dev/mcp/approval">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aprobar, caducar y reabrir · Fudic">
+  <meta property="og:description" content="Qué aprueba la persona, cuándo caduca una aprobación y cómo se reabre una pieza terminada.">
+  <meta property="og:url" content="https://fudic.dev/mcp/approval">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render mcpNav("approval")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#criteria">Aprobar los criterios</a></li>
+        <li><a href="#expires">Cuándo caduca</a></li>
+        <li><a href="#look">Aprobar el aspecto</a></li>
+        <li><a href="#other">Aceptar, reabrir y terminar</a></li>
+        <li><a href="#details">Detalles</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Aprobar, caducar y reabrir</h1>
+
+<p>Dos decisiones son solo tuyas: que los criterios de una pieza son los buenos y que un componente se ve bien. El modelo las apunta en el historial de la pieza cuando tú las tomas en la conversación, y el MCP las da por caducadas en cuanto cambia lo que aprobaste.</p>
+
+<h2 id="criteria">Aprobar los criterios</h2>
+
+<p>Los criterios del <code>.fudspec</code> y los casos de su fixture se aprueban juntos. Cuando dices que sí, el modelo llama a <code>fudic_record</code>, que hace lo mismo que <a href="/docs/cli/approve"><code>fudic approve</code></a> en la terminal. En el <code>.fudlog</code> de la pieza queda tu nombre de git, cuántos criterios aprobaste y una huella de lo aprobado, un hash que cambia si cambia cualquier letra:</p>
+
+<ui-code>
+<pre><code>2026-11-23T20:11Z 2f3a378 approved    by Pedro-Hurtado  spec 9 hash 78d405c0391d</code></pre>
+</ui-code>
+
+<p>El <code>.fudlog</code> es el historial de la pieza: un fichero de texto en git que solo crece. Lo explica <a href="/docs/testing/history">Historial y aprobación</a>.</p>
+
+<h2 id="expires">Cuándo caduca</h2>
+
+<p>Si el <code>.fudspec</code> o su fixture cambian después de aprobarlos, la aprobación caduca. Entonces el modelo tiene que enseñarte qué cambió y volver a preguntarte. Así ningún criterio cambia sin que lo sepas, ni uno nuevo ni uno que se relaja para que pase.</p>
+
+<h2 id="look">Aprobar el aspecto</h2>
+
+<p>Un componente se aprueba también por cómo se ve. <code>fudic_look</code> pinta cada caso de su fixture en un navegador, guarda una captura de cada uno y la compara con la del último aspecto aprobado. El modelo te enseña las capturas, y si dices que sí, lo apunta.</p>
+
+<p>El aspecto aprobado caduca cuando cambia un fichero que puede cambiar cómo se dibuja el componente: su <code>.fud</code>, lo que enlaza o importa, o el CSS común a todo el proyecto. Si el componente ya estaba terminado, se reabre, y el modelo vuelve a pasar sus pruebas y a enseñarte las capturas.</p>
+
+<p>Ver no es aprobar. El modelo te puede enseñar una pieza o la app entera tantas veces como quieras, y nada queda aprobado hasta que lo dices tú.</p>
+
+<h2 id="other">Aceptar, reabrir y terminar</h2>
+
+<p>El historial guarda tres cosas más. Las dos primeras las apunta el modelo solo cuando tú lo dices, y con tus palabras:</p>
+
+<ul>
+  <li><strong><code>accepted</code>.</strong> El cliente aceptó la pieza. Hace lo mismo que <a href="/docs/cli/accept"><code>fudic accept</code></a>.</li>
+  <li><strong><code>reopened</code>.</strong> Pides cambiar una pieza terminada, y el texto dice por qué.</li>
+  <li><strong><code>done</code>.</strong> La pieza pasó por todas sus fases.</li>
+</ul>
+
+<p>El historial de una pieza se lee también desde la terminal, sin el MCP, con <a href="/docs/cli/history"><code>fudic history</code></a>.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><strong>Un aspecto sin enseñar.</strong> Si el modelo apunta un aspecto sin haber hecho las capturas de los ficheros tal como están, el MCP responde <a href="/docs/reference/diagnostics/FUD1427"><code>FUD1427</code></a> y no escribe nada.</li>
+  <li><strong>Las capturas</strong> se guardan en <code>.fudic/looks/</code>, que no va a git.</li>
+</ul>
+
+@render pager(prev: "/mcp/phases", prevTitle: "Las fases de una pieza", next: "/mcp/project", nextTitle: "Lo que genera la CLI")

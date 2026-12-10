@@ -46,3 +46,6 @@ export { STAGES } from '../src/client/stages/index.js';
 export { fileOf } from '../src/contract/wire.js';
 export { CODE_HEADER } from '../src/errors.js';
 export { counted } from '../src/client/send.js';
+// What marks an `html` field (finding 40): `http/bin` reads data frames with it, and imports it
+// from here, as the codec of this piece does.
+export { markFields, markHtml } from '../src/wire/html.js';

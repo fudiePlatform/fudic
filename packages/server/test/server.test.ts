@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it, vi } from 'vitest';
-import { NONCE_TOKEN, orderAssetRules, type ManifestHeaders } from '@fudic/transport';
+import { NONCE_TOKEN, hashSource, orderAssetRules, type ManifestHeaders } from '@fudic/transport';
 import { createServer, matchRoute, type EarlyHints, type FunctionsOptions, type RenderModule } from '../src/index.js';
 import { errorModule, failing, httpError, navigate, pageModule, redirect, streamOf, testApp } from './helpers.js';
 
@@ -59,7 +59,7 @@ describe('functions, remote rules and the CSRF token (step 2)', () => {
     answering.mockClear();
     createServer(testApp({ functions: answering }));
     expect(answering).toHaveBeenCalledOnce();
-    expect(answering.mock.calls[0]![0]).toEqual({ base: '/', dev: false, secureCookies: true });
+    expect(answering.mock.calls[0]![0]).toEqual({ base: '/', dev: false, secureCookies: true, onError: expect.any(Function) });
   });
 
   it('and every option it was given', () => {
@@ -240,19 +240,92 @@ describe('_error.fud at its own URL (step 7)', () => {
 });
 
 describe('a route (step 8)', () => {
-  it('its prerendered HTML, with a fresh nonce in the page and in the CSP, and its Link', async () => {
+  it('its prerendered HTML the same on every visit: its scripts by hash, an ETag, and its Link (finding 107)', async () => {
     const app = testApp({
       csp: CSP,
-      routes: [{ pattern: '/about', prerendered: `<script nonce="${NONCE_TOKEN}"></script>`, hints: ['</a.css>; rel=preload; as=style'] }],
+      routes: [{ pattern: '/about', prerendered: `<script nonce="${NONCE_TOKEN}">a()</script>`, hints: ['</a.css>; rel=preload; as=style'] }],
     });
     const server = createServer(app);
     const first = await server.fetch(navigate('/about'));
     const second = await server.fetch(navigate('/about'));
-    const nonce = nonceOf(first!.headers.get('content-security-policy'));
-    expect(await first!.text()).toBe(`<script nonce="${nonce}"></script>`);
-    expect(nonce).not.toBe(nonceOf(second!.headers.get('content-security-policy')));
+    expect(await first!.text()).toBe('<script>a()</script>');
+    expect(await second!.text()).toBe('<script>a()</script>');
+    expect(first!.headers.get('content-security-policy')).toBe(`script-src ${await hashSource('a()')}`);
+    expect(first!.headers.get('etag')).toMatch(/^"[^"]+"$/u);
+    expect(second!.headers.get('etag')).toBe(first!.headers.get('etag'));
     expect(first!.headers.get('link')).toBe('</a.css>; rel=preload; as=style');
     expect(first!.headers.get('content-type')).toBe('text/html; charset=utf-8');
+  });
+
+  it('a browser that has the page gets a 304: no body, the same headers, no 103', async () => {
+    const routes = [{ pattern: '/about', prerendered: `<style nonce="${NONCE_TOKEN}">p{}</style>`, hints: ['</a.css>'] }];
+    const server = createServer(testApp({ csp: "style-src 'nonce-{nonce}'", routes }));
+    const full = await server.fetch(navigate('/about'));
+    const etag = full!.headers.get('etag')!;
+    for (const tag of [etag, `W/${etag}`, `"other", ${etag}`, '*']) {
+      const hints = vi.fn();
+      const request = new Request('http://localhost/about', { headers: { accept: 'text/html', 'if-none-match': tag } });
+      const answer = await server.fetch(request, { earlyHints: hints });
+      expect(answer!.status).toBe(304);
+      expect(answer!.body).toBeNull();
+      expect(answer!.headers.get('etag')).toBe(etag);
+      expect(answer!.headers.get('content-security-policy')).toBe(full!.headers.get('content-security-policy'));
+      expect(answer!.headers.get('link')).toBe('</a.css>');
+      expect(hints).not.toHaveBeenCalled();
+    }
+    const stale = await server.fetch(new Request('http://localhost/about', { headers: { accept: 'text/html', 'if-none-match': '"old"' } }));
+    expect(stale!.status).toBe(200);
+  });
+
+  it('a page that changed on disk gets its hashes and its ETag again', async () => {
+    const pages: Record<string, string> = { '/blog/a': `<script nonce="${NONCE_TOKEN}">one()</script>` };
+    const server = createServer(testApp({ csp: CSP, routes: [{ pattern: '/blog/:slug' }], pages }));
+    const before = await server.fetch(navigate('/blog/a'));
+    pages['/blog/a'] = `<script nonce="${NONCE_TOKEN}">two()</script>`;
+    const after = await server.fetch(navigate('/blog/a'));
+    expect(await after!.text()).toBe('<script>two()</script>');
+    expect(after!.headers.get('content-security-policy')).toBe(`script-src ${await hashSource('two()')}`);
+    expect(after!.headers.get('etag')).not.toBe(before!.headers.get('etag'));
+  });
+
+  it('a page a hash cannot prove goes with a fresh nonce, as before, and without an ETag', async () => {
+    const classic = `<script nonce="${NONCE_TOKEN}" src="/legacy.js"></script>`;
+    const loader = `<script type="module" nonce="${NONCE_TOKEN}" src="/main.js"></script>`;
+    const routes = [
+      { pattern: '/classic', prerendered: classic, hints: ['</a.css>'] },
+      { pattern: '/loader', prerendered: loader },
+    ];
+    // A classic external script, whatever the policy; a loader, under a policy without 'strict-dynamic'.
+    const server = createServer(testApp({ csp: CSP, routes }));
+    for (const path of ['/classic', '/loader']) {
+      const hints = vi.fn();
+      const first = await server.fetch(navigate(path), { earlyHints: hints });
+      const second = await server.fetch(navigate(path));
+      const nonce = nonceOf(first!.headers.get('content-security-policy'));
+      expect(await first!.text()).toContain(`nonce="${nonce}"`);
+      expect(nonce).not.toBe(nonceOf(second!.headers.get('content-security-policy')));
+      expect(first!.headers.has('etag')).toBe(false);
+      if (path === '/classic') expect(hints.mock.calls[0]![0]['content-security-policy']).toBe(first!.headers.get('content-security-policy'));
+    }
+    // With 'strict-dynamic', the loader goes without a nonce.
+    const strict = createServer(testApp({ csp: "script-src 'nonce-{nonce}' 'strict-dynamic'", routes }));
+    const loaded = await strict.fetch(navigate('/loader'));
+    expect(loaded!.headers.has('etag')).toBe(true);
+    expect(await loaded!.text()).not.toContain('nonce');
+  });
+
+  it('without {nonce} in the headers, a page a hash cannot prove goes as it is', async () => {
+    const classic = `<script nonce="${NONCE_TOKEN}" src="/legacy.js"></script>`;
+    const response = await createServer(testApp({ routes: [{ pattern: '/', prerendered: classic }] })).fetch(navigate('/'));
+    expect(await response!.text()).toBe(classic);
+    expect(response!.headers.has('etag')).toBe(false);
+  });
+
+  it('the 103 of a prerendered page carries its hashes', async () => {
+    const hints = vi.fn<(h: EarlyHints) => void>();
+    const routes = [{ pattern: '/', prerendered: `<script nonce="${NONCE_TOKEN}">a()</script>`, hints: ['</a.css>'] }];
+    const response = await createServer(testApp({ csp: CSP, routes })).fetch(navigate('/'), { earlyHints: hints });
+    expect(hints.mock.calls[0]![0]['content-security-policy']).toBe(response!.headers.get('content-security-policy'));
   });
 
   it('in the workbench’s own build, a criterion’s request is painted on demand, never prerendered (SDD-82 §4.2, §4.7)', async () => {
@@ -299,8 +372,8 @@ describe('a route (step 8)', () => {
     const response = await server.fetch(navigate('/blog/hola?x=1'));
     const html = await response!.text();
     const nonce = nonceOf(response!.headers.get('content-security-policy'));
-    // The render's URL is the path, as before SDD-81: `load` reads the query from `ctx.request`.
-    expect(html).toBe(`<html><head><title>/blog/hola</title></head><body nonce="${nonce}">http://app.test/blog/hola</body></html>`);
+    // The render's URL is the one asked, query string included: `load` reads `ctx.url.searchParams`.
+    expect(html).toBe(`<html><head><title>/blog/hola</title></head><body nonce="${nonce}">http://app.test/blog/hola?x=1</body></html>`);
   });
 
   it('what load wrote goes out, and fudic’s own headers win over it', async () => {
@@ -357,6 +430,42 @@ describe('a route (step 8)', () => {
     expect(response!.status).toBe(200);
     expect(await response!.text()).toBe('<html><head></head><body>');
     expect(onError).toHaveBeenCalledWith(late);
+    // Dev says why right behind what was sent (finding 73).
+    const errorHtml = (error: unknown): string => `<p>${(error as Error).message}</p>`;
+    const told = await createServer(testApp({ routes: [{ pattern: '/', module: mod }] }), { errorHtml }).fetch(navigate('/'));
+    expect(await told!.text()).toBe('<html><head></head><body><p>late</p>');
+  });
+
+  it('a browser gone while a chunk is on its way: nothing is written after the cancel, nor told', async () => {
+    const onError = vi.fn();
+    // The render waits for its next chunk; `abort` decides what it does when the client leaves:
+    // nothing more (its read ends), or what a render aborted by `ctx.signal` does, error its
+    // stream at once, before the cancel reaches it.
+    for (const abort of [false, true]) {
+      const pulled = Promise.withResolvers<ReadableStreamDefaultController<Uint8Array>>();
+      const mod: RenderModule = {
+        render: () =>
+          new ReadableStream<Uint8Array>({
+            start(controller) {
+              controller.enqueue(new TextEncoder().encode('<html><head></head>'));
+            },
+            pull(controller) {
+              pulled.resolve(controller);
+              return new Promise(() => undefined);
+            },
+          }),
+      };
+      const response = await createServer(testApp({ routes: [{ pattern: '/', module: mod }] }), { onError }).fetch(navigate('/'));
+      const reader = response!.body!.getReader();
+      await reader.read();
+      const read = reader.read();
+      const render = await pulled.promise;
+      if (abort) render.error(new DOMException('This operation was aborted', 'AbortError'));
+      await reader.cancel();
+      expect(await read).toEqual({ done: true, value: undefined });
+      await new Promise((r) => setTimeout(r, 10));
+    }
+    expect(onError).not.toHaveBeenCalled();
   });
 
   it('a browser that goes away stops the render', async () => {
@@ -382,6 +491,38 @@ describe('a route (step 8)', () => {
     const server = createServer(testApp({ routes: [{ pattern: '/bad', module: pageModule() }, { pattern: '/ok', module: pageModule() }] }), { prepare });
     await expect(server.fetch(navigate('/bad'))).rejects.toThrow('graph has errors');
     expect((await server.fetch(navigate('/ok')))!.status).toBe(200);
+  });
+});
+
+describe("paramFallback: 'notFound' (finding 16)", () => {
+  const data: RenderModule = { render: () => streamOf('<p>rendered</p>'), data: async () => streamOf('frame') };
+  const app = (prerenderedOnly: boolean) =>
+    createServer(testApp({ routes: [{ pattern: '/blog/:slug', module: data, prerenderedOnly }], pages: { '/blog/hello': '<p>hello</p>' } }));
+
+  it('a value the build prerendered is served, page and data', async () => {
+    expect(await (await app(true).fetch(navigate('/blog/hello')))!.text()).toBe('<p>hello</p>');
+    expect(await (await app(true).fetch(new Request('http://app.test/_fudic/data/blog/hello')))!.text()).toBe('frame');
+  });
+
+  it('any other value is not the app’s, page or data: the host’s 404', async () => {
+    expect(await app(true).fetch(navigate('/blog/other'))).toBeNull();
+    expect(await app(true).fetch(new Request('http://app.test/_fudic/data/blog/other'))).toBeNull();
+  });
+
+  it('without it, the same value is rendered on demand', async () => {
+    expect(await (await app(false).fetch(navigate('/blog/other')))!.text()).toBe('<p>rendered</p>');
+    expect(await (await app(false).fetch(new Request('http://app.test/_fudic/data/blog/other')))!.text()).toBe('frame');
+  });
+
+  it('in the workbench’s own build, a criterion’s request is still painted on demand', async () => {
+    const key = Symbol.for('fudic.bench');
+    (globalThis as Record<symbol, unknown>)[key] = { criterionOf: () => 'r-1.c' };
+    try {
+      const benched = createServer(testApp({ routes: [{ pattern: '/blog/:slug', module: data, prerenderedOnly: true }] }), { bench: true });
+      expect(await (await benched.fetch(navigate('/blog/other')))!.text()).toBe('<p>rendered</p>');
+    } finally {
+      delete (globalThis as Record<symbol, unknown>)[key];
+    }
   });
 });
 
@@ -430,8 +571,23 @@ describe('a failure of load or layout', () => {
     expect(prod!.status).toBe(500);
     expect(await prod!.text()).not.toContain('secret detail');
     expect(onError).toHaveBeenCalledOnce();
+    // Without a listener of its own, the process's stderr hears it, stack and all (finding 78).
+    const stderr = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const dev = await createServer(testApp({ routes: [{ pattern: '/', module: mod }], errorPages: { '': errorModule() } }), { dev: true }).fetch(navigate('/'));
     expect(await dev!.text()).toContain('secret detail');
+    expect(stderr).toHaveBeenCalledWith(expect.objectContaining({ message: 'secret detail' }));
+    stderr.mockRestore();
+    // And dev's own word at the end of the error page, in place of a length that no longer holds (finding 73).
+    const errorHtml = vi.fn((error: unknown): string => `<i>${(error as Error).message}</i>`);
+    const told = await createServer(testApp({ routes: [{ pattern: '/', module: mod }], errorPages: { '': errorModule() } }), { dev: true, errorHtml }).fetch(navigate('/'));
+    expect(told!.status).toBe(500);
+    expect(told!.headers.get('content-length')).toBeNull();
+    expect((await told!.text()).endsWith('<i>secret detail</i>')).toBe(true);
+    // An expected failure is the page's own, and dev adds nothing.
+    errorHtml.mockClear();
+    const gone = { render: () => failing(httpError(410, 'Gone', 'it went')) };
+    await createServer(testApp({ routes: [{ pattern: '/', module: gone }], errorPages: { '': errorModule() } }), { dev: true, errorHtml }).fetch(navigate('/'));
+    expect(errorHtml).not.toHaveBeenCalled();
   });
 });
 
@@ -492,12 +648,21 @@ describe('notFound (criterion 42)', () => {
     expect(hints).toHaveBeenCalledOnce();
   });
 
-  it('only for a GET or HEAD that asks for HTML', async () => {
+  it('for a GET or HEAD, answered by what it accepts (finding 80)', async () => {
     const server = createServer(testApp());
     expect(await server.notFound(new Request('http://app.test/x', { method: 'POST', headers: { accept: 'text/html' } }))).toBeNull();
-    expect(await server.notFound(new Request('http://app.test/x.png'))).toBeNull();
-    expect(await server.notFound(new Request('http://app.test/x.png', { headers: { accept: 'image/*' } }))).toBeNull();
     expect((await server.notFound(navigate('/x')))!.status).toBe(404);
+    // `curl` sends `*/*`, and a client may send nothing: the error page, not the host's.
+    for (const headers of [{}, { accept: '*/*' }]) {
+      const page = (await server.notFound(new Request('http://app.test/nope', { headers })))!;
+      expect([page.status, page.headers.get('content-type')]).toEqual([404, 'text/html; charset=utf-8']);
+    }
+    const json = (await server.notFound(new Request('http://app.test/nope', { headers: { accept: 'application/json' } })))!;
+    expect([json.status, json.headers.get('content-type'), await json.text()]).toEqual([404, 'application/problem+json', '{"status":404,"title":"Not Found"}']);
+    // A file is the host's: an image, and a script a browser asks for with `*/*`.
+    expect(await server.notFound(new Request('http://app.test/x.png', { headers: { accept: 'image/*' } }))).toBeNull();
+    expect(await server.notFound(new Request('http://app.test/x.js', { headers: { accept: '*/*' } }))).toBeNull();
+    expect(await server.notFound(new Request('http://app.test/x.png'))).toBeNull();
   });
 
   it('behind a trusted proxy, the public URL', async () => {

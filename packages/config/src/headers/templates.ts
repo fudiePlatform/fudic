@@ -1,21 +1,33 @@
 /**
  * What the CLI writes, and what a missing file reads as: one text, so the two never differ.
- * The page policy is the strict CSP Lighthouse asks for; `'unsafe-inline' https:` behind
+ * The page policy is the strict CSP Lighthouse asks for, and what HTTP Observatory scores highest
+ * (finding 128): `default-src 'none'`, each kind the page loads named, `<style>` by nonce (by hash
+ * on a prerendered page) and only `style="…"` attributes inline. `'unsafe-inline' https:` behind
  * `'strict-dynamic'` only count in browsers without nonces.
  */
 
 import type { HeadersKind } from './segments.js';
 
+/** The first line of `page.headers`: with a Service Worker, it paints pages with them too. */
+const PAGE_TITLE = '# The headers of every page: what the server sends and what the Service Worker paints.';
+
 export const HEADERS_TEMPLATES: Readonly<Record<HeadersKind, string>> = {
-  page: `# The headers of every page: what the server sends and what the Service Worker paints.
+  page: `${PAGE_TITLE}
 # The 103 Early Hints carry only the Content-Security-Policy and the Referrer-Policy.
-# {nonce} is the nonce of each response: fudic writes it on its own scripts and styles.
+# {nonce}: fudic proves its own scripts and styles with it. A page painted per request gets a new
+# nonce on each response; a prerendered page, their hashes, so it is the same on every visit (a 304).
 
 Content-Security-Policy:
-  default-src 'self'
+  default-src 'none'
   script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
-  style-src 'self' 'unsafe-inline'
+  style-src 'self' 'nonce-{nonce}'
+  style-src-attr 'unsafe-inline'
   img-src 'self' data:
+  font-src 'self'
+  connect-src 'self'
+  manifest-src 'self'
+  worker-src 'self'
+  form-action 'self'
   object-src 'none'
   base-uri 'none'
   frame-ancestors 'none'
@@ -23,10 +35,14 @@ Content-Security-Policy:
   trusted-types fudic
 Referrer-Policy: strict-origin-when-cross-origin
 Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: credentialless
+Cross-Origin-Resource-Policy: same-origin
+X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 `,
   sw: `# The headers of /fudic-sw.js. A Service Worker does not inherit the page's policy.
-# 'unsafe-eval' is what lets it link the route chunks: without it the app is served without it.
+# 'unsafe-eval' is what lets it link the route chunks: without it the worker installs
+# but paints no page, and every page goes to the server.
 
 Content-Security-Policy:
   default-src 'self'
@@ -34,11 +50,25 @@ Content-Security-Policy:
 `,
   assets: `# The headers of the app's static files, by path without the base.
 # The most specific path wins, header by header. An empty value sends nothing.
+# Several paths one under the other share the headers below them.
 
 /**
   Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Cross-Origin-Resource-Policy: same-origin
 
+# What the build names with a hash: a new version is a new name, so the old one can stay.
+# /_fudic/ is the runtime, /fudic-main-*.js and /fudic-boot-*.js the scripts of each page.
 /assets/**
+/_fudic/**
+/fudic-main-*.js
+/fudic-boot-*.js
   Cache-Control: public, max-age=31536000, immutable
 `,
 };
+
+/**
+ * `page.headers` as `fudic new` writes it for an app with no Service Worker (CLI-3): the same
+ * headers, and a first line that does not name a worker the app does not have.
+ */
+export const PAGE_HEADERS_WITHOUT_SW = HEADERS_TEMPLATES.page.replace(PAGE_TITLE, '# The headers of every page, as the server sends them.');

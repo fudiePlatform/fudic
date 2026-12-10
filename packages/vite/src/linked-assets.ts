@@ -19,6 +19,7 @@
  */
 
 import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { existsSync, readFileSync } from 'node:fs';
 import { isAbsolute, relative as relativePath, resolve as resolvePath } from 'node:path';
 import {
@@ -131,9 +132,16 @@ export class LinkedAssets {
    * publishes, so every pass that compiles with it answers the same.
    */
   readonly linkCss: boolean;
+  /**
+   * The base of a `url(…)` written inside CSS. The same as `base` in a build; in dev `base` is
+   * `/`, because Vite joins the app's base onto the HTML's attributes, and nothing joins it
+   * onto a sheet's `url()` (finding 129).
+   */
+  readonly #sheetBase: string;
 
-  constructor(base: string, publicDir = '', sheetDir = 'assets', linkCss = false) {
+  constructor(base: string, publicDir = '', sheetDir = 'assets', linkCss = false, sheetBase = base) {
     this.#base = base.endsWith('/') ? base : `${base}/`;
+    this.#sheetBase = sheetBase.endsWith('/') ? sheetBase : `${sheetBase}/`;
     this.#publicDir = publicDir;
     this.#sheetDir = sheetDir;
     this.linkCss = linkCss;
@@ -235,7 +243,12 @@ export class LinkedAssets {
   publicUrl(spec: string, origin: AssetOrigin = 'markup'): string {
     const url = this.#base + spec.slice(1);
     if (origin === 'head') this.#shell.add(url);
-    return url;
+    return this.#from(url, origin);
+  }
+
+  /** `url`, written where `origin` says: a sheet's `url()` under the sheet base. */
+  #from(url: string, origin: AssetOrigin): string {
+    return origin === 'sheet' ? this.#sheetBase + url.slice(this.#base.length) : url;
   }
 
   /**
@@ -269,7 +282,7 @@ export class LinkedAssets {
       // another. Once it is the shell's, it stays the shell's: the install is the cheaper
       // of the two answers for a file a document needs to render itself.
       if (origin === 'head') this.#shell.add(cached);
-      return cached;
+      return this.#from(cached, origin);
     }
 
     const ext = extOf(path);
@@ -288,7 +301,12 @@ export class LinkedAssets {
     this.#files.set(fileName, bytes);
     this.#sources.set(url, path);
     if (origin === 'head') this.#shell.add(url);
-    return url;
+    return this.#from(url, origin);
+  }
+
+  /** Whether a document linked the file at `absPath` (a forward-slash path): its bytes are cached here. */
+  reads(absPath: string): boolean {
+    return this.#urls.has(slashes(absPath));
   }
 
   /** Every file that has to be published, under the name the documents already carry. */
@@ -344,11 +362,28 @@ export function assetUrlFrom(assets: LinkedAssets, fudDir: string): AssetUrl {
   return (spec, origin) =>
     spec.startsWith('/')
       ? assets.publicUrl(spec, origin)
-      : assets.url(resolvePath(fudDir, spec), origin);
+      : assets.url(assetFile(fudDir, spec), origin);
 }
 
 /** The same, for the pruned copy of a sheet (SDD-49 §3.6): only relative sheets are pruned. */
 export function assetSheetFrom(assets: LinkedAssets, fudDir: string): AssetSheet {
   return (spec, css, origin) =>
-    assets.sheet(resolvePath(fudDir, AssetLinker.filePath(spec)), css, origin);
+    assets.sheet(assetFile(fudDir, AssetLinker.filePath(spec)), css, origin);
+}
+
+/**
+ * The file a non-root specifier names, `?query` kept: next to the `.fud` that wrote it, or else
+ * in a package (finding 3). `@acme/ui/fonts/x.woff2` goes through the package's `exports`, as an
+ * `import` would, so a file it does not publish is not reachable either. When neither has it the
+ * answer is the relative path, and the missing file is reported as it always was (`FUD0363`).
+ */
+export function assetFile(fudDir: string, spec: string): string {
+  const relative = resolvePath(fudDir, spec);
+  const file = AssetLinker.filePath(spec);
+  if (existsSync(resolvePath(fudDir, file)) || spec.startsWith('.')) return relative;
+  try {
+    return createRequire(resolvePath(fudDir, 'index.js')).resolve(file) + spec.slice(file.length);
+  } catch {
+    return relative;
+  }
 }

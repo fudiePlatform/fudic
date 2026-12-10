@@ -1,0 +1,108 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>task · Fudic</title>
+  <meta name="description" content="task en Fudic: una función de servidor con su estado como signals (valor, en marcha, error, progreso), que cancela la búsqueda anterior y pone en fila los cambios.">
+  <link rel="canonical" href="https://fudic.dev/docs/server/task">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="task · Fudic">
+  <meta property="og:description" content="Una función de servidor con su estado como signals.">
+  <meta property="og:url" content="https://fudic.dev/docs/server/task">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("server-task")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#why">Para qué</a></li>
+        <li><a href="#source">Una búsqueda que sigue a un signal</a></li>
+        <li><a href="#run">run: un cambio</a></li>
+        <li><a href="#lifetime">Cuánto vive</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1><code>task</code></h1>
+
+<h2 id="why">Para qué</h2>
+
+<p>Una llamada con <code>await</code> devuelve el valor, pero la vista necesita más: saber si la llamada sigue en marcha, enseñar el error y evitar que una búsqueda vieja pise a la nueva. <code>task</code>, de <code>@@fudic/core</code>, envuelve una función y lleva todo eso como <a href="/docs/reactivity">signals</a>:</p>
+
+<ui-code>
+<pre><code>@@code &#123;
+  import &#123; task &#125; from "@@fudic/core";
+
+  const saving = task(save);
+&#125;
+
+&lt;button type="button" @@click=@@(() =&gt; saving.run(&#123; id: 3 &#125;)) disabled=@@saving.pending()&gt;
+  Save
+&lt;/button&gt;
+&lt;p role="alert"&gt;@@saving.message()&lt;/p&gt;</code></pre>
+</ui-code>
+
+<p id="reads">Lo que se lee:</p>
+
+<ul>
+  <li><code>value()</code>: la última respuesta. Se mantiene mientras llega la siguiente, para que una lista no se vacíe al buscar.</li>
+  <li><code>pending()</code>: si hay una llamada en marcha.</li>
+  <li><code>message()</code>: el mensaje del último error, o <code>""</code>. El de un <code>fails</code> llega ya traducido (<a href="/docs/server/functions#fails-catches">Errores que se quedan en la página</a>).</li>
+  <li><code>progress()</code>: los bytes subidos y bajados, para la barra de una subida.</li>
+</ul>
+
+<h2 id="source">Una búsqueda que sigue a un signal</h2>
+
+<p>El segundo argumento de <code>task</code> es una función que devuelve los argumentos de la llamada. La tarea llama sola cada vez que cambia un signal que lee esa función:</p>
+
+<ui-code>
+<pre><code>@@code &#123;
+  const query = signal("");
+  const found = task(search, () =&gt; (&#123; q: query() &#125;), &#123; initial: data.users &#125;);
+&#125;
+
+&lt;input type="search" aria-label="Search" @@input=@@(() =&gt; query.set($value))&gt;
+@@foreach (const p of found.value()) key (p.id) &#123;
+  &lt;p&gt;@@p.name&lt;/p&gt;
+&#125;</code></pre>
+</ui-code>
+
+<p>Cada tecla lanza una búsqueda y cancela la anterior, así que siempre gana la última. <code>initial</code> es lo que se pinta antes de la primera.</p>
+
+<h2 id="run"><code>run</code>: un cambio</h2>
+
+<p>Sin fuente, la tarea llama cuando se lo pides, con <code>run(args)</code>. <code>run</code> nunca lanza. Devuelve <code>&#123; ok: true, value &#125;</code> si sale bien, <code>&#123; ok: false, error &#125;</code> si falla y <code>&#123; ok: false &#125;</code>, sin <code>error</code>, si se canceló (<a href="/docs/reference/core#task-result"><code>TaskResult</code></a>). Así se escribe sin <code>try</code> un cambio optimista, el que se pinta antes de que responda el servidor:</p>
+
+<ui-code>
+<pre><code>async function activate(p: Person, active: boolean) &#123;
+  mark(p.id, active);                          // paint it first
+  const r = await saving.run(&#123; id: p.id, active &#125;);
+  if (!r.ok) mark(p.id, !active);              // undo it if the server says no
+&#125;</code></pre>
+</ui-code>
+
+<ul>
+  <li id="modes"><strong>Dos llamadas seguidas</strong> a un <code>get</code>: la nueva cancela la anterior. Si son a un <code>post</code>, <code>put</code>, <code>patch</code> o <code>delete</code>, esperan en fila, y ningún cambio se pierde por pulsar dos veces.</li>
+  <li><strong><code>cancel()</code></strong> aborta la llamada en marcha, también en el servidor.</li>
+</ul>
+
+<h2 id="lifetime">Cuánto vive</h2>
+
+<p>Una tarea creada en <code>@@code</code> es del componente: cuando el componente sale de la página, cancela lo que tiene en marcha. En el servidor nunca llama, y pinta <code>initial</code>.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController" target="_blank" rel="noopener"><code>AbortController</code></a>: lo que usa <code>task</code> para cancelar.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live" target="_blank" rel="noopener"><code>aria-live</code></a>: anunciar «Buscando…» a un lector de pantalla.</li>
+</ul>
+
+@render pager(prev: "/docs/server/functions", prevTitle: "Funciones de servidor", next: "/docs/server/middlewares", nextTitle: "Middlewares y cadena")

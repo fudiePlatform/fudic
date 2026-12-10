@@ -490,11 +490,12 @@ describe('§4.8 in preview', () => {
     const res = await page('/test');
     expect(res.status).toBe(404);
     expect(await res.text()).toContain('path: [/test]');
-    // Only a navigation: a file nobody has, or a POST, is Vite's plain 404.
+    // A file nobody has, or a POST, is a plain 404.
     expect(await (await fetch(`${origin}/nada.png`)).text()).not.toContain('path:');
     const post = await fetch(`${origin}/test`, { method: 'POST', headers: { accept: 'text/html' } });
     expect(await post.text()).not.toContain('path:');
-    // Nor a request with no `accept` at all, which `fetch` would always send.
+    // A request with no `accept` at all (`fetch` always sends one) to a path with no extension is
+    // the app's error page, not the host's plain 404 (finding 80).
     const bare = await new Promise<string>((resolve, reject) => {
       get(`${origin}/test`, (r) => {
         let body = '';
@@ -502,7 +503,7 @@ describe('§4.8 in preview', () => {
         r.on('end', () => resolve(body));
       }).on('error', reject);
     });
-    expect(bare).not.toContain('path:');
+    expect(bare).toContain('path: [/test]');
     for (const path of ['/usuarios', '/missing', '/_fudic/error/401', '/test']) {
       expect((await page(path)).headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
     }

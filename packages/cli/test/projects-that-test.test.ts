@@ -224,25 +224,26 @@ test('renders the page inside it', async () => {
 });
 
 describe('the READMEs describe what is generated (§4.9)', () => {
-  it('a standalone app runs its scripts with its package manager', async () => {
-    expect(fs.at('solo/README.md')).toContain('pnpm run test       # unit tests, src/**/*.test.ts');
+  it("a standalone app says the CLI's commands, whatever its package manager (CLI-4)", async () => {
+    expect(fs.at('solo/README.md')).toContain('fudic test       # unit tests, src/**/*.test.ts');
     const npm = new MemoryFs({}, ROOT);
     await cli(npm, 'new', 'solo', '--pm', 'npm', '--cwd', ROOT);
-    expect(npm.at('solo/README.md')).toContain('npm run spec       # .fudspec criteria, in a browser');
+    expect(npm.at('solo/README.md')).toContain('fudic spec       # .fudspec criteria, in a browser');
+    expect(npm.at('solo/README.md')).not.toContain('npm run');
   });
 
-  it('an app of a workspace runs them from the root, filtered', () => {
+  it('an app of a workspace names itself with --project, so they run from the root too', () => {
     const readme = fs.at('shop/apps/admin/README.md');
-    expect(readme).toContain('pnpm --filter admin test');
-    expect(readme).not.toContain('pnpm run');
+    expect(readme).toContain('fudic test --project admin');
+    expect(readme).not.toContain('pnpm');
     expect(readme).toContain('- `fudic.json`: its id, and the tag prefix of its components (`admin-`).');
     expect(readme).toContain('# <admin-card>, linked from the home page');
   });
 
   it('a library says its prefix, its commands and how an app uses it', () => {
     const readme = fs.at(`${LIB}/README.md`);
-    expect(readme).toContain('pnpm --filter ui test');
-    expect(readme).toContain('pnpm --filter ui spec');
+    expect(readme).toContain('fudic test --project ui');
+    expect(readme).toContain('fudic spec --project ui');
     expect(readme).toContain('turns `card` into `<ui-card>`');
     expect(readme).toContain('<link rel="component" href="@shop/ui/ui-card.fud">');
   });
@@ -315,7 +316,7 @@ describe('generated files carry no design comments (§4.8, §6.14)', () => {
     await cli(all, 'g', 'service', 'session', '--provided', '--project', 'web', '--cwd', SHOP);
     await cli(all, 'g', 'form', 'person', '--project', 'web', '--cwd', SHOP);
     await cli(all, 'g', 'page', 'news/:id', '--server', '--project', 'web', '--cwd', SHOP);
-    await cli(all, 'g', 'guide', 'guia', '--cwd', SHOP);
+    await cli(all, 'g', 'guide', '--cwd', SHOP);
     await cli(all, 'g', 'style', 'ui', '--project', 'ui', '--cwd', SHOP);
     await cli(all, 'g', 'style', 'theme', '--project', 'web', '--cwd', SHOP);
 
@@ -338,19 +339,24 @@ describe('generated files carry no design comments (§4.8, §6.14)', () => {
       'shop/apps/web/src/forms/person.test.ts',
       'shop/apps/web/src/routes/news/[id].fudapi',
       'shop/apps/web/src/server/routes/news/[id].ts',
-      'shop/libs/guia/tokens.css',
-      'shop/libs/guia/README.md',
-      'shop/libs/ui/ui.css',
-      'shop/apps/web/theme.css',
+      'shop/libs/brand/src/fonts.css',
+      'shop/libs/brand/README.md',
+      'shop/libs/ui/src/styles/ui.css',
+      'shop/apps/web/src/styles/theme.css',
       'mono/libs/kit/package.json',
     ]) {
       expect(paths, path).toContain(path);
     }
 
+    // The brand's files and the pieces extracted beside them are copies, byte for byte, of the
+    // brand template and of @fudic/guide: their comments are not text the CLI writes. What the CLI
+    // writes beside them (the README, package.json, fudic.json) is still checked.
+    const copied = (path: string): boolean => /^[^/]+\/(libs\/brand\/src|src\/brand)\//u.test(path);
     const offenders: string[] = [];
     for (const path of paths) {
       const text = all.at(path);
       for (const word of ['SDD-', 'BUG-', 'emitter']) if (text.includes(word)) offenders.push(`${path}: "${word}"`);
+      if (copied(path)) continue;
       for (const comment of longComments(path, text)) offenders.push(`${path}:\n${comment}`);
     }
     expect(offenders).toEqual([]);

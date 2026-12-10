@@ -15,20 +15,26 @@ import { parseArgs } from './args.js';
 import { commandHelp } from './help/commands.js';
 import { GENERAL_HELP } from './help/general.js';
 import { formatUsageError } from './help/usage.js';
+import { VERSION } from './version.js';
 import { apply } from './apply.js';
 import { format, type FudCode } from '@fudic/diagnostics';
 import { commandFailed } from './diagnostics.js';
 import { absolute } from './paths.js';
 import { createRequire } from 'node:module';
+import { rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import type { HistoryIo } from '@fudic/history';
 import { fileURLToPath } from 'node:url';
-import type { CheckKind, CheckPlan } from './plans/check.js';
+import { SCAFFOLD_BUILD_SCRIPT, type CheckCommand, type CheckKind, type CheckPlan } from './plans/check.js';
 import { duration, nodeServeDeps, serveWorkspace, type ServeDeps } from './serve/workspace.js';
 import { formatDiff, formatError, formatDiagnostic, formatPlan, planToJson } from './report.js';
 import { nodeCommandRunner, nodeReadIo, nodeWriteIo, type CommandRunner, type ReadIo, type WriteIo } from './io.js';
-import type { BaseOptions, Plan, TranslatePlan } from './types.js';
+import type { BaseOptions, Plan, TargetedOptions, TranslatePlan } from './types.js';
+import { FUD1595 } from '@fudic/diagnostics';
 import type { HistoryDeps } from './plans/history.js';
 import type { ShowcaseKit } from './plans/showcase.js';
+import type { CertMachine } from './cert/machine.js';
 
 /**
  * The errors that mean "a source file could not be read", which is exit code 2: `--in` that
@@ -37,7 +43,7 @@ import type { ShowcaseKit } from './plans/showcase.js';
 const BROKEN_SOURCE: ReadonlySet<FudCode> = new Set<FudCode>(['FUD0445', 'FUD0450']);
 
 /** A parsed command that is a plan: not help, not an error, not a server, not a history read. */
-export type PlannedCommand = Exclude<ReturnType<typeof parseArgs>, { kind: 'help' } | { kind: 'error' } | { kind: 'serve' } | { kind: 'history' }>;
+export type PlannedCommand = Exclude<ReturnType<typeof parseArgs>, { kind: 'help' } | { kind: 'version' } | { kind: 'error' } | { kind: 'serve' } | { kind: 'history' } | { kind: 'guide-list' } | { kind: 'cert' }>;
 
 /** Output seam: tests capture, the binary writes to the real streams. */
 export interface Streams {
@@ -56,10 +62,19 @@ export interface RunDeps {
   readonly clock?: () => number;
   /** Where the vitest a project installed is (its `dist/node.js`); the real lookup when absent. */
   readonly vitestOf?: (dir: string) => string | undefined;
+  /** Where the vite of a project is, for `fudic build`; tests stub it. */
+  readonly viteOf?: (dir: string) => string | undefined;
   /** The clock, git and the user of `approve`, `accept` and `history`; the real ones when absent. */
   readonly history?: HistoryDeps;
   /** The @fudic/workbench a project installed, for `g showcase`; the real lookup when absent. */
   readonly workbenchOf?: (dir: string) => Promise<ShowcaseKit>;
+  /**
+   * One line read from the person at the terminal after `question`, or `null` when there is no
+   * terminal to ask in (CI, a pipe): what `fudic guide eject` with no names asks (SDD-89 §3.7).
+   */
+  readonly ask?: (question: string) => Promise<string | null>;
+  /** The development certificate and the system's trust store (SDD-90); the real ones when absent. */
+  readonly cert?: CertMachine;
 }
 
 function nodeStreams(): Streams {
@@ -88,6 +103,11 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
     deps.streams.out(command.topic === null ? GENERAL_HELP : commandHelp(command.topic));
     return 0;
   }
+  if (command.kind === 'version') {
+    deps.streams.out(`${VERSION}
+`);
+    return 0;
+  }
   if (command.kind === 'error') {
     deps.streams.err(formatUsageError(command));
     return 1;
@@ -102,11 +122,31 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
       for (const error of errors) deps.streams.err(`${formatError(error)}\n`);
       return 1;
     }
-    return serveWorkspace(command.serve, apps, command.opts.port, machine);
+    if (command.opts.https !== true) return serveWorkspace(command.serve, apps, command.opts.port, machine, command.page);
+    // `--https` (SDD-90 §3.4): the certificate first, made if it is missing.
+    const { certificateForHttps } = await import('./cert/command.js');
+    const tls = certificateForHttps(deps.cert ?? (await import('./cert/machine.js')).nodeCertMachine(), deps.streams.err);
+    if (tls === null) return 1;
+    return serveWorkspace(command.serve, apps, command.opts.port, machine, command.page, tls);
+  }
+  // Not a plan: the user's certificate, outside any project (SDD-90 §3.1).
+  if (command.kind === 'cert') {
+    const { runCert } = await import('./cert/command.js');
+    const machine = deps.cert ?? (await import('./cert/machine.js')).nodeCertMachine();
+    return runCert(command.action, { ...machine, cwd: command.opts.cwd, out: deps.streams.out, err: deps.streams.err });
   }
   // Not a plan either: it changes nothing, it says what the history says.
   if (command.kind === 'history') return showHistory(command.piece, command.opts, command.flags.json, deps);
-  const plan = await planOf(command, deps);
+  // Not a plan either: the guide the project receives, file by file (SDD-89 §4.5).
+  if (command.kind === 'guide-list') return showGuide(command.opts, command.flags.json, deps);
+  // `eject` with no names asks, in a terminal; without one it cannot (FUD1595).
+  if (command.kind === 'guide-eject' && command.names.length === 0 && !command.opts.all) {
+    const names = await chooseGuidePieces(command.opts, deps);
+    if (names === null) return 1;
+    if (names.length === 0) return 0;
+    return execute([...argv, ...names], deps);
+  }
+  const plan = unchangedOut(await planOf(command, deps));
   const { flags } = command;
   const human = flags.json ? deps.streams.err : deps.streams.out;
 
@@ -150,7 +190,12 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
   if (!flags.json && plan.report !== undefined && applied.failed === undefined) {
     if (plan.report.length > 0) human(`${plan.report.join('\n')}\n`);
   }
-  else if (!flags.json) human(`${[...applied.changes.map((change) => (change.kind === 'create' ? `  create  ${change.path}` : `  modify  ${change.path}`)), ...removed].join('\n')}\n`);
+  else if (!flags.json) {
+    // What ran too, as `--dry-run` lists it: an install is not silent (CLI-24). A failed one is
+    // said below, as an error.
+    const ran = (applied.failed === undefined ? plan.commands : []).map((c) => `  run     ${[c.command, ...c.args].join(' ')} (in ${c.dir})`);
+    human(`${[...applied.changes.map((change) => (change.kind === 'create' ? `  create  ${change.path}` : `  modify  ${change.path}`)), ...removed, ...ran].join('\n')}\n`);
+  }
 
   // Reported AFTER the changes, because those really did happen: the files are written
   // before the first command runs, and a failure here does not unwrite them. Exit 1, the
@@ -163,8 +208,29 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
   return closing(plan, human);
 }
 
+/**
+ * The plan without the files it would leave as they are: a `--force` over a file that already
+ * says the same is not a change, and `--dry-run` would show it as an empty diff (CLI-17).
+ */
+function unchangedOut(plan: Plan): Plan {
+  const changes = plan.changes.filter((change) => change.kind !== 'modify' || change.before !== change.contents);
+  return changes.length === plan.changes.length ? plan : { ...plan, changes };
+}
+
 /** The runner that puts every project in one vitest: `runner/`, beside `src/` and `dist/`. */
 const VITEST_PROJECTS = new URL('../runner/vitest-projects.mjs', import.meta.url);
+
+/** The runner of one `vite build` through Vite's API, which says an error without its stack (CLI-11). */
+const VITE_BUILD = new URL('../runner/vite-build.mjs', import.meta.url);
+
+/** The `dist/node/index.js` of the vite the project at `dir` installed, or `undefined` without one. */
+function viteOf(dir: string): string | undefined {
+  try {
+    return join(dirname(createRequire(join(dir, 'package.json')).resolve('vite/package.json')), 'dist', 'node', 'index.js');
+  } catch {
+    return undefined;
+  }
+}
 
 /** The `dist/node.js` of the vitest the project at `dir` installed, or `undefined` without one. */
 function vitestOf(dir: string): string | undefined {
@@ -175,13 +241,35 @@ function vitestOf(dir: string): string | undefined {
   }
 }
 
+/** The history of the project at a directory, through the CLI's reads, as `fudic history` reads it. */
+async function historyOfDir(deps: RunDeps): Promise<(dir: string) => HistoryIo> {
+  const { historyIo, nodeHistoryDeps } = await import('./plans/history.js');
+  const world = deps.history ?? nodeHistoryDeps();
+  return (dir) => historyIo(dir, deps.readIo, world);
+}
+
 /**
- * `fudic test` / `fudic spec`: each project under a heading of its own, one after another, and a
+ * One project's command. A build on the scaffold's `vite build` goes through Vite's API, which
+ * says what failed without the stack Vite's command line adds (CLI-11); any other script, or a
+ * project with no vite of its own, runs as it is written.
+ */
+function runOne(kind: CheckKind, command: CheckCommand, dir: string, deps: RunDeps): number | null {
+  const vite = kind === 'build' && command.script === SCAFFOLD_BUILD_SCRIPT ? (deps.viteOf ?? viteOf)(dir) : undefined;
+  if (vite === undefined) return deps.runner.run(command.command, command.args, dir);
+  return deps.runner.run(process.execPath, [fileURLToPath(VITE_BUILD), vite, dir], dir);
+}
+
+/**
+ * `fudic test` / `fudic spec` / `fudic build`: each project under a heading of its own, one after another, and a
  * last line with how many passed and which failed. Exit 1 when one did — or when none has the
  * script, which is a command that checked nothing.
  */
-function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: RunDeps): number {
-  const what = kind === 'test' ? 'unit tests' : 'specs';
+async function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: RunDeps): Promise<number> {
+  const what = kind === 'test' ? 'unit tests' : kind === 'spec' ? 'specs' : 'build';
+  if (plan.library !== undefined) {
+    deps.streams.out(`fudic build: ${plan.library} is a library — the apps that use it compile its .fud; nothing to build\n`);
+    return 0;
+  }
   if (plan.commands.length === 0) {
     deps.streams.err(`fudic ${kind}: no project here has a "${kind}" script — nothing to run\n`);
     return 1;
@@ -193,9 +281,17 @@ function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: RunDeps)
   // Every project still on the scaffold's `vitest run`: one vitest for all of them, which starts
   // once and shares its workers, instead of one pnpm and one vitest per project.
   const vitest = plan.shared ? (deps.vitestOf ?? vitestOf)(absolute(cwd, plan.commands[0]!.dir)) : undefined;
+  const runs = await import('./runs.js');
+  const historyOf = await historyOfDir(deps);
   if (vitest !== undefined) {
     deps.streams.out(`\n▸ ${labels.join(', ')}  ${what} · one vitest\n`);
-    const status = deps.runner.run(process.execPath, [fileURLToPath(VITEST_PROJECTS), vitest, cwd, ...plan.commands.map((c) => absolute(cwd, c.dir))], cwd);
+    const dirs = plan.commands.map((c) => absolute(cwd, c.dir));
+    // The runner writes how each test file did, and the history of each piece keeps it (30).
+    const befores = await runs.beforeRuns('test', dirs, deps.readIo, historyOf);
+    const outcomes = join(tmpdir(), `fudic-test-${process.pid}-${started}.json`);
+    const status = deps.runner.run(process.execPath, [fileURLToPath(VITEST_PROJECTS), '--outcomes', outcomes, vitest, cwd, ...dirs], cwd);
+    await runs.recordTests(befores, outcomes, deps.readIo);
+    rmSync(outcomes, { force: true });
     deps.streams.out(`\nfudic ${kind} · ${projects} · ${status === 0 ? 'passed' : 'FAILED'} · ${duration(clock() - started)}\n`);
     return status === 0 ? 0 : 1;
   }
@@ -203,7 +299,11 @@ function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: RunDeps)
   for (const command of plan.commands) {
     deps.streams.out(`\n▸ ${command.label}  ${what} · ${command.dir}\n`);
     const at = clock();
-    const status = deps.runner.run(command.command, command.args, absolute(cwd, command.dir));
+    const dir = absolute(cwd, command.dir);
+    // The workbench leaves its report in the project, and the history of each piece keeps it (30).
+    const before = kind === 'spec' ? (await runs.beforeRuns('spec', [dir], deps.readIo, historyOf))[0] : undefined;
+    const status = runOne(kind, command, dir, deps);
+    if (before !== undefined) await runs.recordSpecs(before, deps.readIo);
     if (status !== 0) failed.push(command.label);
     deps.streams.out(`  ${command.label}  ${status === 0 ? 'passed' : 'FAILED'} in ${duration(clock() - at)}\n`);
   }
@@ -246,10 +346,70 @@ async function showHistory(piece: string, opts: BaseOptions, json: boolean, deps
   return 0;
 }
 
+/** `fudic guide list`: a line per file of the guide, or the same list as JSON. */
+async function showGuide(opts: TargetedOptions, json: boolean, deps: RunDeps): Promise<number> {
+  const { listGuide, formatGuideList } = await import('./plans/guide-pieces.js');
+  const { entries, errors } = listGuide(opts, deps.readIo);
+  if (errors.length > 0) {
+    for (const error of errors) deps.streams.err(`${formatError(error)}\n`);
+    return 1;
+  }
+  if (json) deps.streams.out(`${JSON.stringify(entries.map(({ name, paints, from }) => ({ name, paints, from })), null, 2)}\n`);
+  else deps.streams.out(formatGuideList(entries));
+  return 0;
+}
+
+/**
+ * The pieces the person picks from `fudic guide list`, by number or by name; `[]` when they pick
+ * none, `null` when it could not ask — no terminal (`FUD1595`) or no project to list.
+ */
+async function chooseGuidePieces(opts: TargetedOptions, deps: RunDeps): Promise<readonly string[] | null> {
+  const { listGuide, formatGuideList } = await import('./plans/guide-pieces.js');
+  const ask = deps.ask ?? nodeAsk;
+  const { entries, errors } = listGuide(opts, deps.readIo, true);
+  if (errors.length > 0) {
+    for (const error of errors) deps.streams.err(`${formatError(error)}\n`);
+    return null;
+  }
+  // One line per entry, the header first: each numbered, and the extracted ones marked.
+  const lines = formatGuideList(entries).trimEnd().split('\n');
+  const numbered = lines.map((line, i) =>
+    i === 0 ? `     ${line}` : `${String(i).padStart(3)}  ${line}${entries[i - 1]?.own === true ? '   (extracted)' : ''}`,
+  );
+  const answer = await ask(`${numbered.join('\n')}\n\nPieces to extract (numbers or names, separated by spaces; empty to cancel): `);
+  if (answer === null) {
+    deps.streams.err(`${formatError(FUD1595())}\n`);
+    return null;
+  }
+  return answer
+    .split(/[\s,]+/u)
+    .filter((word) => word !== '')
+    .map((word) => (/^\d+$/u.test(word) ? (entries[Number(word) - 1]?.name ?? word) : word));
+}
+
+/** A line from the terminal, or `null` when stdin or stdout is not one. */
+async function nodeAsk(question: string): Promise<string | null> {
+  if (process.stdin.isTTY !== true || process.stdout.isTTY !== true) return null;
+  const { createInterface } = await import('node:readline/promises');
+  const line = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    return await line.question(question);
+  } finally {
+    line.close();
+  }
+}
+
 /** The text a diagnostic's span refers to, when it can still be read. */
 function sourceOf(cwd: string, file: string, io: ReadIo): string | undefined {
   const path = absolute(cwd, file);
   return io.exists(path) ? io.read(path) : undefined;
+}
+
+/** A component or a page with `--purpose`: its history starts with it (CLI-21). */
+async function started(planned: Promise<Plan>, command: { readonly opts: BaseOptions; readonly purpose?: string }, deps: RunDeps): Promise<Plan> {
+  const plan = await planned;
+  if (command.purpose === undefined) return plan;
+  return (await import('./plans/history.js')).withPurpose(plan, command.purpose, command.opts, deps.readIo, deps.history);
 }
 
 /**
@@ -279,9 +439,9 @@ export async function planOf(
     case 'lib':
       return (await import('./plans/lib.js')).planLib(command.name, command.opts, io);
     case 'component':
-      return (await import('./plans/component.js')).planComponent(command.tag, command.opts, io);
+      return started((await import('./plans/component.js')).planComponent(command.tag, command.opts, io), command, deps);
     case 'page':
-      return (await import('./plans/page.js')).planPage(command.route, command.opts, io);
+      return started((await import('./plans/page.js')).planPage(command.route, command.opts, io), command, deps);
     case 'layout':
       return (await import('./plans/layout.js')).planLayout(command.name, command.opts, io);
     case 'snippet':
@@ -313,12 +473,18 @@ export async function planOf(
       return (await import('./plans/piece.js')).planForm(command.name, command.opts, io);
     case 'pipe':
       return (await import('./plans/pipe.js')).planPipe(command.name, command.opts, io);
+    case 'middleware':
+      return (await import('./plans/middleware.js')).planMiddleware(command.name, command.opts, io);
+    case 'rule':
+      return (await import('./plans/rule.js')).planRule(command.name, command.opts, io);
     case 'style':
       return (await import('./plans/style.js')).planStyle(command.name, command.opts, io);
     case 'error-page':
       return (await import('./plans/error-page.js')).planErrorPage(command.opts, io);
-    case 'guide':
-      return (await import('./plans/guide.js')).planGuide(command.name, command.opts, io);
+    case 'sw':
+      return (await import('./plans/sw.js')).planSw(command.opts, io);
+    case 'guide-eject':
+      return (await import('./plans/guide-pieces.js')).planGuideEject(command.names, command.opts, io);
     case 'translate':
       return (await import('./plans/translate.js')).planTranslate(command.opts, io);
   }

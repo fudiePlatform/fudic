@@ -1,0 +1,193 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Desde un agente · Fudic</title>
+  <meta name="description" content="Cómo conectar el MCP de Fudic a tu agente: Claude Code, VS Code con Copilot, Cursor, Antigravity, Windsurf, Codex, Gemini CLI o cualquier cliente que arranque un servidor MCP por stdio. El fichero de cada uno y cómo comprobar que está conectado.">
+  <link rel="canonical" href="https://fudic.dev/mcp/connect">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Desde un agente · Fudic">
+  <meta property="og:description" content="El fichero de cada agente para arrancar el MCP de Fudic, y cómo comprobar que está conectado.">
+  <meta property="og:url" content="https://fudic.dev/mcp/connect">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render mcpNav("connect")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#add-agent">El fichero de tu agente</a></li>
+        <li><a href="#check">Comprobar que está conectado</a></li>
+        <li><a href="#claude-code">Claude Code</a></li>
+        <li><a href="#vscode">VS Code</a></li>
+        <li><a href="#cursor">Cursor</a></li>
+        <li><a href="#antigravity">Antigravity</a></li>
+        <li><a href="#windsurf">Windsurf</a></li>
+        <li><a href="#codex">Codex</a></li>
+        <li><a href="#gemini-cli">Gemini CLI</a></li>
+        <li><a href="#only">Un solo agente</a></li>
+        <li><a href="#other">Otros clientes</a></li>
+        <li><a href="#standard">El estándar</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Desde un agente</h1>
+
+<p>Tu agente arranca el MCP de Fudic como un programa más del proyecto, <code>pnpm exec fudic-mcp</code>, en la carpeta del proyecto. <a href="/docs/cli/new"><code>fudic new</code></a> lo deja configurado para Claude Code. Cualquier otro agente necesita su propio fichero, y esta página da el de cada uno.</p>
+
+<h2 id="add-agent">El fichero de tu agente</h2>
+
+<p><a href="/docs/cli/add#agent"><code>fudic add agent</code></a> escribe el fichero del agente que nombras, en la raíz del proyecto, junto al <code>AGENTS.md</code>:</p>
+
+<ui-code>
+<pre><code>fudic add agent cursor</code></pre>
+</ui-code>
+
+<p>Los nombres son <code>claude</code>, <code>vscode</code>, <code>cursor</code>, <code>windsurf</code>, <code>antigravity</code>, <code>gemini</code> y <code>codex</code>. Si el fichero ya existe, conserva los demás servidores que tenga y solo añade el de Fudic. También actualiza la línea de <code>AGENTS.md</code> que dice dónde está configurado el MCP. Abajo está lo que escribe para cada agente, por si prefieres hacerlo a mano.</p>
+
+<h2 id="check">Comprobar que está conectado</h2>
+
+<p>Pídele al agente: «Llama a <code>fudic_status</code>». Si responde con el nombre de tu proyecto, el MCP está conectado y arrancó en la carpeta correcta:</p>
+
+<ui-code>
+<pre><code>&#123;
+  "phase": "criteria",
+  "project": &#123; "name": "shop", "kind": "app", "prefix": "shop", … &#125;,
+  …
+&#125;</code></pre>
+</ui-code>
+
+<p>Si el agente no encuentra la herramienta, el servidor no ha arrancado. El panel de servidores de cada agente, que se nombra abajo, dice por qué.</p>
+
+<h2 id="claude-code">Claude Code</h2>
+
+<p>Claude Code lee el <code>.mcp.json</code> que deja <code>fudic new</code>. Si lo borraste, <code>fudic add agent claude</code> lo vuelve a escribir:</p>
+
+<ui-code>
+<pre><code>&#123; "mcpServers": &#123; "fudic": &#123; "command": "pnpm", "args": ["exec", "fudic-mcp"] &#125; &#125; &#125;</code></pre>
+</ui-code>
+
+<p>Abre <code>claude</code> en la raíz del proyecto. La primera vez te pide que apruebes el servidor, y después <code>/mcp</code> lo lista como conectado.</p>
+
+<h2 id="vscode">VS Code</h2>
+
+<p>Copilot lee el mismo <code>.mcp.json</code> si activas el ajuste experimental <code>chat.mcp.workspaceRootConfig.enabled</code>. Sin ese ajuste, el servidor va en <code>.vscode/mcp.json</code>, que escribe <code>fudic add agent vscode</code>:</p>
+
+<ui-code>
+<pre><code>&#123;
+  "servers": &#123;
+    "fudic": &#123; "type": "stdio", "command": "pnpm", "args": ["exec", "fudic-mcp"] &#125;
+  &#125;
+&#125;</code></pre>
+</ui-code>
+
+<p>La orden <em>MCP: List Servers</em> de la paleta de comandos enseña su estado.</p>
+
+<h2 id="cursor">Cursor</h2>
+
+<p><code>fudic add agent cursor</code> escribe <code>.cursor/mcp.json</code>:</p>
+
+<ui-code>
+<pre><code>&#123;
+  "mcpServers": &#123;
+    "fudic": &#123; "type": "stdio", "command": "pnpm", "args": ["exec", "fudic-mcp"] &#125;
+  &#125;
+&#125;</code></pre>
+</ui-code>
+
+<p>El servidor se activa en <em>Customize</em>, en la barra lateral. Si no conecta, el canal <em>MCP Logs</em> del panel <em>Output</em> dice por qué.</p>
+
+<h2 id="antigravity">Antigravity</h2>
+
+<p><code>fudic add agent antigravity</code> escribe <code>.agents/mcp_config.json</code>. <code>cwd</code> es la carpeta en la que arranca el servidor, y en ella va la ruta completa de tu proyecto en tu máquina:</p>
+
+<ui-code>
+<pre><code>&#123;
+  "mcpServers": &#123;
+    "fudic": &#123; "command": "pnpm", "args": ["exec", "fudic-mcp"], "cwd": "/home/ana/shop" &#125;
+  &#125;
+&#125;</code></pre>
+</ui-code>
+
+<p>En el editor, el fichero se abre desde el menú «…» del panel del agente, en <em>MCP Servers</em> y luego <em>Manage MCP Servers</em>. En la terminal, <code>/mcp</code> enseña el estado de cada servidor. Desde junio de 2026, Antigravity CLI sustituye a Gemini CLI en las cuentas gratuitas, con este mismo fichero.</p>
+
+<h2 id="windsurf">Windsurf</h2>
+
+<p>Windsurf se documenta hoy como Devin Desktop. <code>fudic add agent windsurf</code> escribe <code>.devin/mcp_config.json</code>:</p>
+
+<ui-code>
+<pre><code>&#123;
+  "mcpServers": &#123;
+    "fudic": &#123; "command": "pnpm", "args": ["exec", "fudic-mcp"] &#125;
+  &#125;
+&#125;</code></pre>
+</ui-code>
+
+<p>Los servidores se listan en <em>Customize</em>, dentro de <em>MCPs</em>. Después de añadir uno, pulsa el botón de refrescar.</p>
+
+<h2 id="codex">Codex</h2>
+
+<p>Codex usa un fichero TOML, <code>~/.codex/config.toml</code> o el <code>.codex/config.toml</code> de un proyecto de confianza. <code>fudic add agent codex</code> escribe el del proyecto. En <code>cwd</code>, la carpeta en la que arranca el servidor, va la ruta completa de tu proyecto en tu máquina:</p>
+
+<ui-code>
+<pre><code>[mcp_servers.fudic]
+command = "pnpm"
+args = ["exec", "fudic-mcp"]
+cwd = "/home/ana/shop"</code></pre>
+</ui-code>
+
+<p><code>codex mcp list</code> en la terminal, o <code>/mcp</code> en una sesión, enseña los servidores.</p>
+
+<h2 id="gemini-cli">Gemini CLI</h2>
+
+<p><code>fudic add agent gemini</code> escribe <code>.gemini/settings.json</code>, también con la ruta del proyecto en <code>cwd</code>:</p>
+
+<ui-code>
+<pre><code>&#123;
+  "mcpServers": &#123;
+    "fudic": &#123; "command": "pnpm", "args": ["exec", "fudic-mcp"], "cwd": "/home/ana/shop" &#125;
+  &#125;
+&#125;</code></pre>
+</ui-code>
+
+<p><code>/mcp</code> en una sesión, o <code>gemini mcp list</code> en la terminal, enseña los servidores. En una carpeta que Gemini CLI no considera de confianza, el servidor sale desconectado hasta que ejecutas <code>gemini trust</code>.</p>
+
+<h2 id="only">Un solo agente</h2>
+
+<p>Como <code>fudic new</code> configura Claude Code sin preguntar, al añadir otro agente la CLI te avisa de que Claude Code también arranca el MCP:</p>
+
+<ui-code>
+<pre><code>Configured the fudic MCP server for Cursor in .cursor/mcp.json
+  turn the server on in Customize
+
+Also configured for Claude Code (.mcp.json)
+  fudic add agent cursor --only leaves Cursor the only one
+
+Check it: ask the agent to call fudic_status</code></pre>
+</ui-code>
+
+<p>Con <code>--only</code>, quita el servidor de Fudic de los ficheros de los demás agentes. Un fichero que se queda vacío se borra, y también el <code>CLAUDE.md</code> que escribió <code>fudic new</code>. Si un fichero tiene otros servidores, esos se quedan.</p>
+
+<ui-code>
+<pre><code>fudic add agent cursor --only</code></pre>
+</ui-code>
+
+<h2 id="other">Otros clientes</h2>
+
+<p>Cualquier cliente que arranque un servidor MCP local sirve. Necesita el comando <code>pnpm</code>, los argumentos <code>exec fudic-mcp</code> y la carpeta del proyecto como carpeta de trabajo.</p>
+
+<h2 id="standard">El estándar</h2>
+
+<ul>
+  <li><a href="https://modelcontextprotocol.io/specification/latest/basic/transports" target="_blank" rel="noopener">Transports</a>: cómo habla un agente con un servidor MCP local.</li>
+  <li>La documentación de cada agente, comprobada en noviembre de 2026: <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code</a>, <a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration" target="_blank" rel="noopener">VS Code</a>, <a href="https://cursor.com/docs/context/mcp" target="_blank" rel="noopener">Cursor</a>, <a href="https://antigravity.google/docs/mcp" target="_blank" rel="noopener">Antigravity</a>, <a href="https://docs.devin.ai/desktop/cascade/mcp" target="_blank" rel="noopener">Windsurf</a>, <a href="https://learn.chatgpt.com/docs/extend/mcp?surface=cli" target="_blank" rel="noopener">Codex</a> y <a href="https://geminicli.com/docs/tools/mcp-server/" target="_blank" rel="noopener">Gemini CLI</a>. Si un formato cambia, manda la suya.</li>
+</ul>
+
+@render pager(prev: "/mcp/conversation", prevTitle: "Una conversación de principio a fin", next: "/mcp/connect/chat", nextTitle: "Desde un chat")

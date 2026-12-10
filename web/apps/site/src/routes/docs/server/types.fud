@@ -1,0 +1,129 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Tipos · Fudic</title>
+  <meta name="description" content="Los tipos del contrato .fudapi de Fudic: primitivos con ancho, listas, opcionales, mapas, type y enum, comprobados al cruzar entre el navegador y el servidor.">
+  <link rel="canonical" href="https://fudic.dev/docs/server/types">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tipos · Fudic">
+  <meta property="og:description" content="Primitivos, listas, opcionales, mapas, type y enum en el contrato .fudapi.">
+  <meta property="og:url" content="https://fudic.dev/docs/server/types">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("server-types")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#primitives">Los primitivos</a></li>
+        <li><a href="#modifiers">Listas, opcionales y mapas</a></li>
+        <li><a href="#type">type y enum</a></li>
+        <li><a href="#checked">Se comprueban al cruzar</a></li>
+        <li><a href="#files">Ficheros</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Tipos</h1>
+
+<p>Cada campo y cada argumento de un <code>.fudapi</code> lleva un tipo. Con él, Fudic genera el tipo de TypeScript que ven el handler y la vista, y comprueba el valor cada vez que cruza entre el navegador y el servidor.</p>
+
+<h2 id="primitives">Los primitivos</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Tipo</th><th scope="col">En TypeScript</th><th scope="col">Qué es</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>str</code></td><td><code>string</code></td><td>un texto</td></tr>
+    <tr><td><code>bool</code></td><td><code>boolean</code></td><td><code>true</code> o <code>false</code></td></tr>
+    <tr><td><code>u8</code> <code>u16</code> <code>u32</code></td><td><code>number</code></td><td>enteros sin signo de 8, 16 y 32 bits</td></tr>
+    <tr><td><code>i8</code> <code>i16</code> <code>i32</code></td><td><code>number</code></td><td>enteros con signo</td></tr>
+    <tr><td><code>f32</code> <code>f64</code></td><td><code>number</code></td><td>números con decimales</td></tr>
+    <tr><td><code>date</code></td><td><code>Date</code></td><td>un instante</td></tr>
+    <tr><td><code>uuid</code></td><td><code>string</code></td><td>un UUID</td></tr>
+    <tr><td><code>html</code></td><td><code>TrustedHTML</code></td><td>HTML del que responde el servidor: llega marcado y <a href="/docs/template-syntax/ref-and-raw#raw"><code>@@raw</code></a> lo escribe como HTML. El handler lo puede devolver como texto</td></tr>
+    <tr><td><code>file</code></td><td><code>File</code></td><td>un fichero (abajo)</td></tr>
+  </tbody>
+</table>
+
+<p>No hay un tipo <code>number</code>: cada número dice su ancho. Un backend en otro lenguaje necesita saberlo. Además, el ancho ya valida: un <code>u8</code> que recibe <code>300</code> se rechaza.</p>
+
+<h2 id="modifiers">Listas, opcionales y mapas</h2>
+
+<ui-code>
+<pre><code>load
+  tags     str[]          # a list
+  author   Author?        # optional: it may be missing
+  stock    map str i32    # a dictionary from str to i32</code></pre>
+</ui-code>
+
+<p>La clave de un mapa es <code>str</code>, <code>uuid</code> o un entero.</p>
+
+<h2 id="type"><code>type</code> y <code>enum</code></h2>
+
+<p>Un <code>type</code> es un tipo con nombre, con un campo por línea. Un <code>enum</code>, un valor de una lista cerrada:</p>
+
+<ui-code>
+<pre><code>type Person
+  id      i32
+  name    str
+  # Shown in the editor when you hover over `tone`.
+  tone    Tone
+
+enum Tone
+  info
+  warning</code></pre>
+</ui-code>
+
+<p id="enum">Los dos son del proyecto: cualquier <code>.fudapi</code> los usa sin importarlos. En TypeScript, el <code>enum</code> es la unión de sus valores, <code>"info" | "warning"</code>.</p>
+
+<h2 id="checked">Se comprueban al cruzar</h2>
+
+<p>Un valor se comprueba cada vez que pasa de un lado al otro: en el navegador antes de enviarlo, y en el servidor al recibirlo. Si no cumple, el servidor responde <code>400</code> sin llegar al handler. Así, el handler recibe valores que ya cumplen el contrato.</p>
+
+<p id="arg-rules">Un argumento puede llevar además reglas de validación debajo, con la misma doble comprobación:</p>
+
+<ui-code>
+<pre><code>get search
+  q  str
+    max-length 80
+  -&gt; Person[]</code></pre>
+</ui-code>
+
+<p>En un argumento valen las reglas que trae Fudic (<a href="/docs/server/rules#catalog">el catálogo</a>). Los tamaños llevan unidad: <code>500kb</code>, <code>2mb</code>.</p>
+
+<h2 id="files">Ficheros</h2>
+
+<p><code>file</code>, <code>file?</code> y <code>file[]</code> caben en dos sitios:</p>
+
+<ul>
+  <li><strong>En los argumentos de un <code>post</code>, <code>put</code>, <code>patch</code> o <code>delete</code></strong>, y en un formulario. La llamada sube como <code>multipart/form-data</code>.</li>
+  <li><strong>En la respuesta de cualquier función</strong>: <code>-&gt; file</code> devuelve el fichero, con su tipo y su nombre.</li>
+</ul>
+
+<ui-code>
+<pre><code>post upload
+  photo  file
+    max-size 2mb
+    accept "image/png, image/jpeg"</code></pre>
+</ui-code>
+
+<p>No caben en los datos de una página ni en un <code>get</code>, cuyos argumentos viajan en la URL. Tampoco en el parámetro de una regla.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/File" target="_blank" rel="noopener"><code>File</code></a>: lo que recibe un handler y lo que devuelve <code>-&gt; file</code>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept" target="_blank" rel="noopener"><code>accept</code></a>: la sintaxis de la regla del mismo nombre.</li>
+</ul>
+
+@render pager(prev: "/docs/server", prevTitle: "El contrato .fudapi", next: "/docs/server/functions", nextTitle: "Funciones de servidor")

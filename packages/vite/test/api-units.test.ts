@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { parseApi, type LoadDecl } from '@fudic/api';
 import { ApiProject, libraryFiles } from '../src/api-modules.js';
 import { BROWSER_ROOT_ID, SERVER_ROOT_ID, emitRoot } from '../src/api-root.js';
@@ -209,6 +210,16 @@ describe('emitRoot', () => {
     expect(text).toContain('export function handler(options)');
   });
 
+  it('the server: a `process` whose setSourceMapsEnabled throws (Cloudflare\'s) does not stop the module', () => {
+    const text = emitRoot({ side: 'server', folders: { server: 'src/back', browser: 'src/front' }, libraries, ids: [] });
+    const line = text.split('\n').find((l) => l.includes('setSourceMapsEnabled'))!;
+    const calls: boolean[] = [];
+    const throwing = { process: { setSourceMapsEnabled: (on: boolean) => { calls.push(on); throw new Error('[unenv] process.setSourceMapsEnabled is not implemented yet!'); } } };
+    expect(() => runInNewContext(line, { globalThis: throwing })).not.toThrow();
+    expect(calls).toEqual([true]);
+    expect(() => runInNewContext(line, { globalThis: {} })).not.toThrow();
+  });
+
   it('the browser: only the browser folders, and no handler', () => {
     const text = emitRoot({ side: 'browser', folders: { server: 'src/server', browser: 'src/browser' }, libraries, ids: ['routes/a'] });
     expect(text).not.toContain('fudic:routes/a');
@@ -255,7 +266,13 @@ describe('strategyOfLoad (§4.5)', () => {
       data: { ttl: '5m', policy: 'cache-first' },
       page: { cache: 'persist', ttl: '1h' },
     });
-    expect(strategyOfLoad(load('load page never'))).toEqual({ declared: true, strategy: { page: { cache: 'never' } } });
+    expect(strategyOfLoad(load('load page never'))).toEqual({ declared: false, strategy: { page: { cache: 'never' } } });
+  });
+
+  it('only a mode declares the mode: a ttl or a policy alone leaves it to the defaults (finding 19)', () => {
+    expect(strategyOfLoad(load('load ttl 5m')).declared).toBe(false);
+    expect(strategyOfLoad(load('load cache-first')).declared).toBe(false);
+    expect(strategyOfLoad(load('load ssr ttl 5m')).declared).toBe(true);
   });
 });
 

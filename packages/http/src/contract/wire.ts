@@ -25,7 +25,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
 /**
  * The text of an `html` value, or `undefined` when it is not one: text as it is, and a
  * `TrustedHTML` of `@fudic/dom` (read by its shape) as its text. The mark of trust never crosses
- * the contract: what arrives is text, and an `@raw` of it escapes it (SDD-61 §4.7).
+ * the wire: what travels is text, and `wire/html` marks it again where it reaches a view.
  */
 export function plainHtml(v: unknown): string | undefined {
   if (typeof v === 'string') return v;

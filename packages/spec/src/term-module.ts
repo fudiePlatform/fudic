@@ -2,7 +2,7 @@
  * A term module read, never run. `<root>/<block>/<term>.js` is the code that executes a line
  * of a `.fudspec`; the validator only needs its `meta`, and takes it off the syntax tree. That
  * fixes the contract: `meta` is an object literal whose `name`, `block` and `params` are
- * literals, and `run` (plus `selfTest` in the workspace) are exported by declaration.
+ * literals, and `run` is exported by declaration.
  */
 
 import {
@@ -13,7 +13,6 @@ import {
   FUD0943,
   FUD0944,
   FUD0945,
-  FUD0946,
   FUD0954,
   type SourceDiagnostic,
   type Span,
@@ -97,7 +96,6 @@ export function readTermModule(source: string, path: string, layer: Layer, block
   }
 
   if (!exports.has('run')) diagnostics.push(FUD0945(at(emptySpan(0))));
-  if (layer === 'workspace' && !exports.has('selfTest')) diagnostics.push(FUD0946(at(emptySpan(0))));
 
   return { ...base, params, ...(describe !== undefined ? { describe } : {}), diagnostics };
 }

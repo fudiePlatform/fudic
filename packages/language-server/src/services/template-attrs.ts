@@ -14,7 +14,11 @@
 import {
   ADOPTED_STYLESHEETS_ATTR,
   adoptedStylesOf,
+  ancestorTagsAt,
   guideAdoptionDiagnostics,
+  ownStyleCss,
+  headingDiagnostics,
+  isHeading,
   piecesForTag,
   staticId,
   templateSurface,
@@ -25,7 +29,7 @@ import {
   type Region,
   type Span,
 } from '@fudic/compiler';
-import { FUD0744 } from '@fudic/diagnostics';
+import { adoptedStyleDiagnostics as typecheckAdoptedStyles } from '@fudic/typecheck';
 import type { CachedDocument } from '../document-cache.js';
 import { nativeGapContextAt } from './position.js';
 
@@ -89,6 +93,18 @@ export const TEMPLATE_ATTRIBUTES: readonly TemplateAttribute[] = [
 ];
 
 /**
+ * The name of `shadowrootadoptedstylesheets` under `offset`, with its span: what «go to
+ * definition» opens (SDD-89 §4.4). `undefined` off the attribute, and in a page.
+ */
+export function adoptedStyleAt(
+  cached: CachedDocument,
+  offset: number,
+): { readonly name: string; readonly span: Span } | undefined {
+  if (cached.document.type !== 'component-document') return undefined;
+  return adoptedStylesOf(cached.document.template).names.find(({ span }) => span.start <= offset && offset <= span.end);
+}
+
+/**
  * `FUD0744`: every name the root template chooses that its project's `styles` does not
  * declare. The build reports the same thing; here it is underlined as it is typed.
  */
@@ -96,16 +112,14 @@ export function adoptedStyleDiagnostics(
   cached: CachedDocument,
   choosable: readonly string[],
 ): readonly Diagnostic[] {
-  if (cached.document.type !== 'component-document') return [];
-  const known = new Set(choosable);
-  return adoptedStylesOf(cached.document.template)
-    .names.filter(({ name }) => !known.has(name))
-    .map(({ name, span }) => FUD0744({ span, name, choosable }));
+  // The typecheck of `dev` and the build asks the same function (finding 72).
+  return typecheckAdoptedStyles(cached.document, choosable);
 }
 
 /**
  * `FUD1440`/`FUD1441`: the pieces of the style guide the template needs and does not adopt,
- * and the adopted ones that style nothing in it — the function the build calls. The editor
+ * and the adopted ones that style nothing in it — the function the build calls; and `FUD1445`,
+ * its headings. The editor
  * holds the file and not its snippets expanded, so a template that renders one is not judged
  * unused: what the snippet writes is not in sight.
  */
@@ -115,14 +129,16 @@ export function guidePieceDiagnostics(cached: CachedDocument, pieces: readonly G
   if (template === undefined) return [];
   const text = cached.source.slice(template.span.start, template.span.end);
   const surface = /@render\b/u.test(text) ? null : templateSurface(template.children);
-  return guideAdoptionDiagnostics(template, pieces, surface);
+  // What the component paints itself does not lack a piece (SDD-89 §3.9).
+  const own = ownStyleCss(cached.document.head, cached.source);
+  return [...guideAdoptionDiagnostics(template, pieces, surface, undefined, own), ...headingDiagnostics(template, cached.document.snippets)];
 }
 
 /**
  * What writing `<tag>` at `offset` adds to the root template: the guide's pieces that style the
- * tag and the attribute does not name yet, at the end of `shadowrootadoptedstylesheets` — or the
+ * tag where it is written (an `<li>` of a `<ul>` wants `ul`, not `ol`) and the attribute does not name yet, at the end of `shadowrootadoptedstylesheets` — or the
  * attribute itself when there is none. `undefined` outside the root template of a component,
- * for a tag no piece styles, when every piece is named, and when the value is an expression
+ * for a heading and a tag no piece styles, when every piece is named, and when the value is an expression
  * (`FUD0745`): nothing is added where it cannot be added cleanly.
  */
 export function adoptionEditFor(
@@ -134,10 +150,13 @@ export function adoptionEditFor(
   if (cached.document.type !== 'component-document') return undefined;
   const template = cached.document.template;
   if (template === undefined || offset < template.openSpan.end || offset > template.span.end) return undefined;
+  // A heading goes to the page (`FUD1445`): its sheet is not what it lacks.
+  if (isHeading(tag)) return undefined;
   const written = adoptedStylesOf(template);
   if (written.problems.length > 0) return undefined;
   const named = new Set(written.names.map((n) => n.name));
-  const missing = piecesForTag(pieces, tag).filter((name) => !named.has(name));
+  const around = ancestorTagsAt(template, offset);
+  const missing = piecesForTag(pieces, tag, around).filter((name) => !named.has(name));
   if (missing.length === 0) return undefined;
   const attr = template.attributes.find(
     (a) => typeof a.name === 'string' && a.name.toLowerCase() === ADOPTED_STYLESHEETS_ATTR,

@@ -84,8 +84,6 @@ export async function run(ctx, { target, name }) {
     evidence: { expected: `class "${name}"`, actual: `classes "${classes.join(' ')}"` },
   };
 }
-
-export const selfTest = [{ args: { target: 'ui-card', name: 'raised' }, expect: 'pass' }];
 ```
 
 A `then` answers its `evidence` as an `Evidence`: what it looked for and what it found, both as
@@ -94,9 +92,10 @@ whether it passes or not; when the element is missing, `actual` is `not there`. 
 report of a red criterion shows, so write the value the way you would say it. A term that
 answers a sentence, or `null`, still works: the report then takes its `describe` (or the step as
 written) as what was expected, and the sentence (or `—`) as what was found. A `when` or a `given`
-answers a sentence of what it did.
+answers a sentence of what it did; one that could not do it answers `pass: false`, and the criterion
+fails at that step without running the rest.
 
-`ctx` has four things:
+`ctx` has the page and three ways to reach into it:
 
 - `page` — the Playwright `Page`: keyboard, mouse, `evaluate`…
 - `locate(ref)` — a Playwright `Locator`. A reference must match one element: more is an error

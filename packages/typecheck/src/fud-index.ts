@@ -17,7 +17,9 @@
 
 import { API_EXTENSION, formFields, parseApi, type Decl } from '@fudic/api';
 import {
+  codeOfDocument,
   documentRoots,
+  emittedBusNames,
   span,
   walk,
   type ProjectModule,
@@ -53,6 +55,10 @@ export interface IndexedFud extends LinkTarget {
    * depends on files indexed after this one, so `usesOf` asks the index at query time.
    */
   readonly uses: readonly TagUse[];
+  /** The bus names its `emit` calls send (finding 66); `null` when one of them is not a literal. */
+  readonly emits: readonly string[] | null;
+  /** The providers its `@code` registers with `provide` (finding 85): who owns them below it. */
+  readonly provides: readonly string[];
 }
 
 /** One element written with a component tag. */
@@ -75,6 +81,12 @@ export interface DescribeInput {
   readonly external: boolean;
 }
 
+/** The providers a document's `@code` registers; a file of snippets has none. */
+function providesIn(source: string, document: StructuredDocument): readonly string[] {
+  if (document.type === 'snippet-document') return [];
+  return codeOfDocument(source, document).di.flatMap((call) => (call.kind === 'provide' ? [call.provider] : []));
+}
+
 /** The entry every index starts from: path, tag, holes, and whether it is a library's. */
 export function describeFud(input: DescribeInput): IndexedFud {
   return {
@@ -83,6 +95,10 @@ export function describeFud(input: DescribeInput): IndexedFud {
     holes: holesOf(input.document),
     external: input.external,
     uses: usesIn(input.document),
+    // Oxc only for a file that calls `emit` at all, which most do not.
+    emits: input.source.includes('emit(') ? emittedBusNames(input.source, input.document) : [],
+    // The same: Oxc only for a file that calls `provide`.
+    provides: input.source.includes('provide(') ? providesIn(input.source, input.document) : [],
   };
 }
 
@@ -113,6 +129,10 @@ export class FudIndex<E extends IndexedFud = IndexedFud> implements LinkIndex, F
   /** The modules of the project last read, by path: the same object back while the text is. */
   readonly #modules = new Map<string, ProjectModule>();
   #revision = 0;
+  /** `busNames`, for the revision it was gathered at. */
+  #busNames: { readonly revision: number; readonly names: ReadonlySet<string> | null } | undefined;
+  /** `providers`, for the revision it was gathered at. */
+  #providers: { readonly revision: number; readonly names: ReadonlySet<string> } | undefined;
 
   constructor(fs: CheckFs, describe: (input: DescribeInput) => E) {
     this.fs = fs;
@@ -128,6 +148,33 @@ export class FudIndex<E extends IndexedFud = IndexedFud> implements LinkIndex, F
    */
   get revision(): number {
     return this.#revision;
+  }
+
+  /**
+   * Every bus name the indexed `.fud` emit — the projects swept and their libraries — or `null`
+   * when one of them emits a name that is not a literal and could be any (finding 66).
+   */
+  busNames(): ReadonlySet<string> | null {
+    if (this.#busNames?.revision === this.#revision) return this.#busNames.names;
+    let names: Set<string> | null = new Set<string>();
+    for (const entry of this.#entries.values()) {
+      if (entry.emits === null) {
+        names = null;
+        break;
+      }
+      for (const name of entry.emits) names.add(name);
+    }
+    this.#busNames = { revision: this.#revision, names };
+    return names;
+  }
+
+  /** Every provider some indexed `.fud` registers with `provide` (finding 85). */
+  providers(): ReadonlySet<string> {
+    if (this.#providers?.revision === this.#revision) return this.#providers.names;
+    const names = new Set<string>();
+    for (const entry of this.#entries.values()) for (const name of entry.provides) names.add(name);
+    this.#providers = { revision: this.#revision, names };
+    return names;
   }
 
   /**

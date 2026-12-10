@@ -41,6 +41,8 @@ export interface Project {
   readonly locale: string | undefined;
   /** The language of its documents: its first locale, `DEFAULT_LOCALE` when it declares none (SDD-71). */
   readonly lang: string;
+  /** Its locales, as `fudic.json` declares them; empty when it declares none. */
+  readonly locales: readonly string[];
 }
 
 let project: Project | undefined;
@@ -60,7 +62,7 @@ export function projectOf(): Project {
     const api = contracts.hasRoot();
     // One locale tags nothing (SDD-71): the plugin compiles the untagged module for it.
     const locale = locales === undefined || locales.length < 2 ? undefined : locales[0];
-    project = { root, base, routes: found.routes, errorPage: found.errorPage, api, locale, lang: locales?.[0] ?? DEFAULT_LOCALE };
+    project = { root, base, routes: found.routes, errorPage: found.errorPage, api, locale, lang: locales?.[0] ?? DEFAULT_LOCALE, locales: locales ?? [] };
   }
   return project;
 }

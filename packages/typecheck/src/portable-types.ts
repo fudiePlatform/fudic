@@ -34,7 +34,7 @@ import {
   type PortableRoot,
   type Span,
 } from '@fudic/compiler';
-import { FUD1140, FUD1151, FUD1152, FUD1153, type SourceDiagnostic } from '@fudic/diagnostics';
+import { FUD1140, FUD1151, FUD1152, FUD1153, FUD1154, FUD1155, FUD1156, FUD1157, type SourceDiagnostic } from '@fudic/diagnostics';
 import type { Mapping, VirtualFile } from '@fudic/language-core';
 import { semanticInput } from './fudic-diagnostics.js';
 import type { ProjectedFud } from './project.js';
@@ -121,7 +121,73 @@ class PortableTypes {
     for (const parameter of regions.parameters) this.#parameter(parameter);
     this.#props();
     this.#spreads();
+    this.#projectionCalls();
     return this.#out;
+  }
+
+  // ── What the projection's own calls ask (hallazgos 58, 64) ──
+
+  /**
+   * The checks the projection writes as calls — `$required` for the props a tag must write,
+   * `$intoSlot` for a `slot=`, `$text` and `$attr` for a value painted — said in the author's
+   * words. TypeScript reports each as an argument that does not fit an internal type
+   * (`$Missing`, `$Slots`, `$Scalar`); these say what is wrong where it is written, and one voice
+   * then silences TypeScript under them.
+   */
+  #projectionCalls(): void {
+    const visit = (node: ts.Node): void => {
+      const call = node as Partial<ts.CallExpression>;
+      const callee = call.expression;
+      if (call.arguments !== undefined && callee !== undefined && call.arguments.length === 1) {
+        const name = callee.getText(this.file);
+        const arg = call.arguments[0]!;
+        if (name === '$required') this.#required(arg);
+        else if (name === '$intoSlot' && call.typeArguments?.length === 1) this.#intoSlot(arg, call.typeArguments[0]!);
+        else if (name === '$text' || name === '$attr') this.#painted(arg);
+      }
+      node.forEachChild(visit);
+    };
+    this.file.forEachChild(visit);
+  }
+
+  /** `$required<$C0, 'a'>(⟨tag⟩)`: the props its type still asks for are the missing ones (`FUD1154`). */
+  #required(arg: ts.Expression): void {
+    // The projection writes it as one stretch over the tag, and the call gives it its type.
+    const at = stretchOf(this.client.mappings, arg.getStart(this.file), arg.getEnd())!;
+    const props = this.#checker.getPropertiesOfType(this.#checker.getContextualType(arg)!).map((prop) => prop.name);
+    if (props.length > 0) this.#report(FUD1154({ span: at, tag: this.document.source.slice(at.start, at.end), props }));
+  }
+
+  /** `$intoSlot<$S0>('titel')`: a name the parent's slots do not have (`FUD1155`). */
+  #intoSlot(arg: ts.Expression, slots: ts.TypeNode): void {
+    // Always a literal: one stretch, quotes included, over the name the author wrote. None for
+    // `slot=""`, whose literal is the anchor of the completion and holds no name.
+    const literal = arg as ts.StringLiteral;
+    const at = stretchOf(this.client.mappings, arg.getStart(this.file), arg.getEnd());
+    if (at === undefined) return;
+    const type = this.#checker.getTypeFromTypeNode(slots);
+    const names = (type.isUnion() ? type.types : [type]).filter((member) => member.isStringLiteral()).map((member) => (member as ts.StringLiteralType).value);
+    if (!names.includes(literal.text)) this.#report(FUD1155({ span: at, name: literal.text, slots: names }));
+  }
+
+  /** `$text(count)`: a signal without its call (`FUD1156`), or an element (`FUD1157`). */
+  #painted(arg: ts.Expression): void {
+    const at = sourceRange(this.client.mappings, arg.getStart(this.file), arg.getEnd());
+    if (at === undefined) return;
+    const type = this.#checker.getTypeAtLocation(arg);
+    if (this.#isAny(type)) return;
+    const name = this.document.source.slice(at.start, at.end);
+    if (isReactive(this.#checker, type)) this.#report(FUD1156({ span: at, name }));
+    else if (this.#isElement(type)) this.#report(FUD1157({ span: at, name }));
+  }
+
+  /** An element of the page: a type of the browser's `lib` that is, or extends, `Element`. */
+  #isElement(type: ts.Type): boolean {
+    const members = type.isUnion() ? type.types.filter((member) => !isAbsent(this.#checker, member)) : [type];
+    return members.length > 0 && members.every((member) => {
+      const symbol = member.getSymbol();
+      return symbol !== undefined && this.#fromLibrary(symbol) && this.#checker.getPropertyOfType(member, 'tagName') !== undefined;
+    });
   }
 
   // ── Reporting ──
@@ -490,7 +556,9 @@ class PortableTypes {
   }
 
   #kind(type: ts.Type, presence: boolean): Kind {
-    if (this.#isAny(type)) return 'any';
+    // `never`: a branch TypeScript narrowed to nothing (`stock < 5` after `stock === 0` on a
+    // `const stock = 0`). Its own `TS2367` says so; there is no value here to port.
+    if (this.#isAny(type) || this.#checker.typeToString(type) === 'never') return 'any';
     const members = type.isUnion() ? type.types : [type];
     const absent = members.filter((member) => isAbsent(this.#checker, member));
     if (absent.length === members.length) return 'absent';
@@ -645,7 +713,13 @@ class PortableTypes {
     this.#literals(dataOf(init));
     // A `satisfies` names the type of its literal without making it the declaration's: the
     // literal is what it holds, and the literal has been judged.
-    if (this.#out.length === before && !satisfied(init)) this.#portableAt(this.#name(id));
+    if (this.#out.length === before && !satisfied(init) && !this.#holdsElement(this.#name(id))) this.#portableAt(this.#name(id));
+  }
+
+  /** A name that holds an element (a `ref`): what the view reads of it is `FUD1157`, not a type to declare. */
+  #holdsElement(at: Span): boolean {
+    const node = this.#nodeAt(at);
+    return node !== undefined && this.#isElement(this.#checker.getTypeAtLocation(node));
   }
 
   /** `FUD1153` on `at` when what is written there does not port. */
@@ -774,6 +848,16 @@ export function generatedRange(mappings: readonly Mapping[], at: Span): readonly
   const end = mappings.find((m) => copied(m) && m.sourceOffset < at.end && at.end <= m.sourceOffset + m.sourceLength);
   if (start === undefined || end === undefined) return undefined;
   return [start.generatedOffset + at.start - start.sourceOffset, end.generatedOffset + at.end - end.sourceOffset];
+}
+
+/**
+ * The `.fud` stretch a generated range stands for as a whole: one mapping that allows a
+ * diagnostic, from its first generated character to its last — what the `{}` of `$required`
+ * is over the tag name, two characters for many.
+ */
+function stretchOf(mappings: readonly Mapping[], start: number, end: number): Span | undefined {
+  const found = mappings.find((m) => m.caps.verification && m.generatedOffset === start && m.generatedOffset + m.length === end);
+  return found === undefined ? undefined : { start: found.sourceOffset, end: found.sourceOffset + found.sourceLength };
 }
 
 /** The reverse, for a node the checker found: a member of `$Props`. */

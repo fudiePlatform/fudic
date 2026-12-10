@@ -4,7 +4,9 @@
 
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { FUD1404, FUD1408, FUD1409, FUD1582 } from '@fudic/diagnostics';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { FUD1404, FUD1408, FUD1409, FUD1412, FUD1582 } from '@fudic/diagnostics';
 import { nodeIo, record } from '@fudic/history';
 import type { Plan } from '@fudic/cli';
 import type { Checks } from './checks.js';
@@ -34,6 +36,7 @@ export const GENERATE_KINDS = [
   'pipe',
   'style',
   'error-page',
+  'sw',
 ] as const;
 
 /** The kinds whose history starts with what the user asked for. */
@@ -76,11 +79,26 @@ const GENERATE_OPTIONS = {
   uses: list.optional(),
   prefix: z.string().optional(),
   id: z.string().optional(),
-  noSw: z.boolean().optional(),
+  sw: z.boolean().optional().describe('app: with a Service Worker, its sw.json and sw.headers'),
   base: z.string().optional(),
   locale: z.string().optional(),
   app: z.string().optional().describe('showcase: the app it goes in'),
 };
+
+/** The `prefix` of the project a new file goes in: the nearest `fudic.json` above it, up to `root`. */
+export function prefixAt(root: string, file: string): string | undefined {
+  for (let dir = dirname(join(root, file)); dir.length >= root.length; dir = dirname(dir)) {
+    const config = join(dir, 'fudic.json');
+    if (!existsSync(config)) continue;
+    try {
+      const { prefix } = JSON.parse(readFileSync(config, 'utf8')) as { readonly prefix?: unknown };
+      return typeof prefix === 'string' && prefix !== '' ? prefix : undefined;
+    } catch {
+      return undefined; // a fudic.json that does not parse is the build's to report
+    }
+  }
+  return undefined;
+}
 
 /** The argv of `fudic g`: snippet and term take two names. */
 function generateArgv(kind: string, name: string | undefined, input: { file?: string; block?: string }): string[] {
@@ -108,7 +126,7 @@ export function registerProjectTools(server: McpServer, project: Project, checks
         prefix: z.string().optional().describe('The prefix of its component tags; by default, from the name'),
         id: z.string().optional(),
         layout: z.string().optional().describe('its own layout by name (default _layout), or a library layout by its href'),
-        noSw: z.boolean().optional(),
+        sw: z.boolean().optional().describe('with a Service Worker, its sw.json and sw.headers; without it, fudic_generate sw adds them later'),
         target: z.string().optional(),
         locale: z.string().optional(),
         dryRun,
@@ -133,24 +151,26 @@ export function registerProjectTools(server: McpServer, project: Project, checks
       title: 'fudic generate',
       description:
         'Creates a piece of the fudic project exactly as `fudic g <kind>` does: component, page, layout, snippet, app, lib, ' +
-        'guide, spec, flow, term, api, showcase, service, form, pipe, style or error-page. Never write these files from scratch. ' +
+        'guide, spec, flow, term, api, showcase, service, form, pipe, style, error-page or sw. Never write these files from scratch. ' +
         'error-page takes no name: in an app it writes src/routes/_error.fud, in a library src/_error.fud — the page every app ' +
         'that depends on the library and has none of its own paints its errors with. Every page links a layout: page and ' +
         'error-page link the nearest one (the error page of a library, its src/layouts/_layout.fud), and with none they refuse ' +
         `with ${NO_LAYOUT} and write nothing. ` +
+        'sw takes no name: it gives an app the Service Worker it started without, its sw.json and sw.headers. ' +
         'A component or a page takes `purpose`: what the user asked for, in one sentence.',
       inputSchema: {
         kind: z.enum(GENERATE_KINDS),
-        name: z.string().optional().describe('Its name: the tag of a component, the route of a page (products/[id]) or of a spec (/products), the name of a flow…'),
+        name: z.string().optional().describe('Its name: the tag of a component, the route of a page (products/[id]) or of a spec (/products), the piece an api goes to (/about, app-card), the name of a flow…'),
         purpose: z.string().optional().describe('component and page: what the user asked for, in one sentence'),
         file: z.string().optional().describe('snippet: the file it goes in'),
         block: z.string().optional().describe('term: given, when or then'),
+        tag: z.boolean().optional().describe("component: the name is the whole tag, without the project's prefix. Only when the user asked for that exact tag"),
         ...GENERATE_OPTIONS,
         dryRun,
       },
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     },
-    async ({ kind, name, purpose, file, block, dryRun: dry, ...options }) => {
+    async ({ kind, name, purpose, file, block, tag, dryRun: dry, ...options }) => {
       if (!isFudicProject(project.root)) return respond(project, { body: {}, diagnostics: [FUD1404({ folder: project.root })], failed: true });
       if (WITH_PURPOSE.has(kind) && (purpose === undefined || purpose.trim() === '')) {
         return respond(project, { body: { kind }, diagnostics: [FUD1408({ kind })], failed: true });
@@ -160,6 +180,15 @@ export function registerProjectTools(server: McpServer, project: Project, checks
         ...generateArgv(kind, name, { ...(file !== undefined ? { file } : {}), ...(block !== undefined ? { block } : {}) }),
         ...flagsOf(options as Record<string, OptionValue>),
       ];
+      // A name with a hyphen is the whole tag for the CLI: the model means it without the prefix.
+      if (kind === 'component' && name?.includes('-') === true && tag !== true) {
+        const tried = await runPlan(cli, project, argv, { dryRun: true });
+        const fud = tried.plan?.changes.find((c) => c.kind === 'create' && c.path.endsWith('.fud'));
+        const prefix = fud === undefined ? undefined : prefixAt(project.root, fud.path);
+        if (prefix !== undefined && !name.startsWith(`${prefix}-`)) {
+          return respond(project, { body: { kind, name }, diagnostics: [FUD1412({ name, prefix })], failed: true });
+        }
+      }
       const planned = await runPlan(cli, project, argv, { dryRun: dry });
       const created = planned.plan?.changes.find((c) => c.kind === 'create' && c.path.endsWith('.fud'));
       if (planned.answer.body['written'] === true && WITH_PURPOSE.has(kind) && created !== undefined) {

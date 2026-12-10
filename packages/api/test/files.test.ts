@@ -225,6 +225,15 @@ describe('criterion 4: sizes with a unit, and a text argument', () => {
     expect(checked(field('max-size 2mo')).diagnostics[0]!.message).toContain('`2mo` is a size with an unknown unit');
   });
 
+  it('hallazgo 43: a size given to a rule that does not measure files is FUD1489, not 81920 characters', () => {
+    const name = (rule: string): string => lines('form f', '  title  str', `    ${rule}`, '', 'post send', '  form f', '');
+    expect(found(name('max-length 80kb'))).toEqual([['FUD1489', '80kb']]);
+    expect(checked(name('max-length 80kb')).diagnostics[0]!.message).toContain('`max-length` does not measure files');
+    expect(found(name('max-length 80'))).toEqual([]);
+    const arg = lines('get products', '  q  str', '    max-length 2mb', '');
+    expect(found(arg)).toEqual([['FUD1489', '2mb']]);
+  });
+
   it('a word that is not size-like under a number is still the wrong type', () => {
     expect(found(field('max-size big')).map(([code]) => code)).toEqual(['FUD1084']);
   });

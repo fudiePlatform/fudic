@@ -1,0 +1,119 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Reglas y patrones · Fudic</title>
+  <meta name="description" content="Reglas y patrones en Fudic: validaciones con nombre que comparten el navegador y el servidor, las que trae Fudic y cómo escribir las tuyas.">
+  <link rel="canonical" href="https://fudic.dev/docs/server/rules">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Reglas y patrones · Fudic">
+  <meta property="og:description" content="Validaciones que comparten el navegador y el servidor, y las que trae Fudic.">
+  <meta property="og:url" content="https://fudic.dev/docs/server/rules">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("server-rules")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#what">Qué es una regla</a></li>
+        <li><a href="#catalog">Las que trae Fudic</a></li>
+        <li><a href="#patterns">Patrones</a></li>
+        <li><a href="#own">Escribir una regla</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Reglas y patrones</h1>
+
+<h2 id="what">Qué es una regla</h2>
+
+<p>Una regla es una validación con nombre: «obligatorio», «como mucho 60 letras», «este alias ya está cogido». Se escribe una vez y se ejecuta en el navegador, para avisar mientras se escribe, y en el servidor, que no se fía de lo que llega.</p>
+
+<p>Su sitio principal son los campos de un formulario, con el texto de su error (<a href="/docs/forms/validation">Validación y validez</a>):</p>
+
+<ui-code>
+<pre><code>form person
+  name  str = ""
+    required    "Enter your name."
+    max-length 60 "At most &#123;n&#125; letters."</code></pre>
+</ui-code>
+
+<p><code>&#123;n&#125;</code> en el texto sale como el parámetro de la regla, <code>60</code>. Las reglas que trae Fudic valen también en los argumentos de una función (<a href="/docs/server/types#arg-rules">Tipos</a>).</p>
+
+<h2 id="catalog">Las que trae Fudic</h2>
+
+<p><code>@@fudic/forms</code> trae ocho reglas, las mismas que el HTML ya conoce:</p>
+
+<ul>
+  <li><code>required</code>: hay un valor. <code>""</code> y una lista vacía no lo son.</li>
+  <li><code>min n</code> y <code>max n</code>: un número entre esos límites.</li>
+  <li><code>min-length n</code> y <code>max-length n</code>: los caracteres de un texto, o los elementos de una lista.</li>
+  <li><code>pattern name</code>: el texto casa con un patrón.</li>
+  <li><code>max-size 2mb</code> y <code>accept "image/png"</code>: el tamaño y el tipo de un fichero.</li>
+</ul>
+
+<p>Salvo <code>required</code>, todas dejan pasar un campo vacío.</p>
+
+<h2 id="patterns">Patrones</h2>
+
+<p>Un patrón es una expresión regular con nombre, para la regla <code>pattern</code>. Casa con el texto entero, sin escribir <code>^</code> ni <code>$</code>:</p>
+
+<ui-code>
+<pre><code>pattern web-url  https?://.+</code></pre>
+</ui-code>
+
+<p>Fudic trae uno, <code>email</code>: el mismo con el que el HTML valida un <code>&lt;input type="email"&gt;</code>.</p>
+
+<h2 id="own">Escribir una regla</h2>
+
+<p>Una regla propia se declara en un <code>.fudapi</code>, por convención en <code>src/rules/</code>. La declaración dice qué valida, dónde se ejecuta y con qué código falla:</p>
+
+<ui-code>
+<pre><code># The alias is taken. Asked while the user types, and checked again on submit.
+rule alias-taken
+  on field str
+  runs remote
+  fails alias-taken</code></pre>
+</ui-code>
+
+<p>Se implementa con <code>check</code>, que recibe el valor y devuelve si es válido:</p>
+
+<ui-code>
+<pre><code>aliasTaken.check(async (value) =&gt; !(await aliases.exists(value)));</code></pre>
+</ui-code>
+
+<p id="runs"><code>runs</code> dice dónde se ejecuta:</p>
+
+<ul>
+  <li><strong><code>both</code></strong>: en el navegador mientras se escribe, y en el servidor al enviar. Sirve para lo que se comprueba solo con el valor. Se implementa en <code>src/browser</code>.</li>
+  <li><strong><code>server</code></strong>: solo en el servidor, al enviar. Sirve para lo que necesita datos que no salen del servidor.</li>
+  <li><strong><code>remote</code></strong>: como <code>server</code>, pero el navegador se la pregunta mientras se escribe, 300 ms después de la última tecla. Es la de «ese alias ya está cogido».</li>
+</ul>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><code>fudic g rule name</code> escribe la declaración y su <code>check</code> en la carpeta que toca según <code>runs</code> (<a href="/docs/cli/generate/rule"><code>fudic generate rule</code></a>).</li>
+  <li id="params">Una regla puede recibir parámetros con su tipo (<code>low i32</code>) y citarlos en su código: <code>fails between low high</code>. El texto los usa como <code>&#123;low&#125;</code>.</li>
+  <li id="scope"><code>on field</code> valida un campo; <code>on group</code>, un grupo de campos, como «las dos contraseñas coinciden»; <code>on form</code>, el formulario entero. Los errores de las de grupo y de formulario van en el <code>summary</code> del formulario (<a href="/docs/forms/validation#summary">Validación y validez</a>).</li>
+  <li>Con <code>messages</code> se declara el texto por defecto de un código para todo el proyecto (<a href="/docs/forms/validation#messages">Los textos</a>).</li>
+  <li>Una regla <code>server</code> o <code>remote</code> se llama como una función, y puede llevar <code>use</code> y <code>skip</code> para su cadena.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation" target="_blank" rel="noopener">Validación de formularios</a>: las reglas que el HTML ya trae.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions" target="_blank" rel="noopener">Expresiones regulares</a>: la sintaxis de un patrón.</li>
+</ul>
+
+@render pager(prev: "/docs/server/middlewares", prevTitle: "Middlewares y cadena", next: "/docs/server/pipes", nextTitle: "Pipes")

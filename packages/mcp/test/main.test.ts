@@ -3,7 +3,9 @@
  * terminal, the tunnel and the signal. stdio is a transport in memory; HTTP is real, on 127.0.0.1.
  */
 
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer as createNetServer } from 'node:net';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
@@ -47,6 +49,7 @@ function harness(tunnel: (port: number) => Promise<TunnelResult> = () => Promise
     err: [],
     deps: {
       cwd: dir.root,
+      env: {},
       out: (text) => h.out.push(text),
       err: (text) => h.err.push(text),
       tunnel,
@@ -119,6 +122,21 @@ describe('http (criteria 2 and 3)', () => {
     await client.connect(new StreamableHTTPClientTransport(new URL(local)));
     expect((await client.listTools()).tools).toHaveLength(toolNames('http').size);
     await client.close();
+  });
+
+  // Finding 49: the project is --cwd, then the agent's CLAUDE_PROJECT_DIR, then the folder it started in.
+  it.each([
+    ['--cwd, relative to where it started', ['--cwd', 'other'], {}, 'other'],
+    ['--cwd over CLAUDE_PROJECT_DIR', ['--cwd', 'other'], { CLAUDE_PROJECT_DIR: 'nowhere' }, 'other'],
+    ['CLAUDE_PROJECT_DIR', [], { CLAUDE_PROJECT_DIR: 'other' }, 'other'],
+    ['an empty CLAUDE_PROJECT_DIR is none', [], { CLAUDE_PROJECT_DIR: '' }, 'acme'],
+  ] as const)('the project: %s', async (_, argv, env, name) => {
+    mkdirSync(join(dir.root, 'other'));
+    writeFileSync(join(dir.root, 'other/package.json'), '{ "name": "other" }');
+    const port = await freePort();
+    const h = harness();
+    expect(await main(['--http', '--port', String(port), ...argv], { ...h.deps, env })).toBe(0);
+    expect(h.out[0]!.split('\n')[0]).toBe(`fudic MCP · project ${name} · http`);
   });
 
   it('keeps the secret between starts; --new-secret changes it', async () => {

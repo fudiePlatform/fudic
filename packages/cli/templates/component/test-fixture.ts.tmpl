@@ -1,0 +1,9 @@
+import { expect, test } from 'vitest';
+import { mount } from '@fudic/testing';
+import cases from './{{tag}}.fixture';
+import * as {{module}} from './{{tag}}.fud';
+
+test('renders', async () => {
+  const t = await mount({{module}}, { props: cases.base });
+  expect(t.host).toBeInTheDocument();
+});

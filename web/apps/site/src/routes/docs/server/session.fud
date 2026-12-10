@@ -1,0 +1,82 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Sesión y cookies · Fudic</title>
+  <meta name="description" content="La sesión en Fudic: una cookie HttpOnly que pone y lee el servidor, con valores seguros por defecto, respuestas privadas que ninguna caché guarda y páginas con sesión que no se prerenderizan.">
+  <link rel="canonical" href="https://fudic.dev/docs/server/session">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sesión y cookies · Fudic">
+  <meta property="og:description" content="La sesión por cookie en Fudic, con valores seguros por defecto.">
+  <meta property="og:url" content="https://fudic.dev/docs/server/session">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("server-session")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#why">Por qué una cookie</a></li>
+        <li><a href="#sign-in">Entrar, salir y leer la sesión</a></li>
+        <li><a href="#private">Lo que lee la sesión es privado</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Sesión y cookies</h1>
+
+<h2 id="why">Por qué una cookie</h2>
+
+<p>En Fudic, la sesión es una <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" target="_blank" rel="noopener">cookie</a> estándar que pone el servidor, no un token que guarda el JavaScript de la página:</p>
+
+<ul>
+  <li><strong>Es <code>HttpOnly</code></strong>: el JavaScript de la página no la puede leer, así que un script inyectado no tiene qué robar.</li>
+  <li><strong>El navegador la manda por su cuenta</strong>, en cada navegación y en cada llamada.</li>
+  <li><strong>Llega también en la primera petición</strong>, así que el servidor pinta la página ya con los datos del usuario.</li>
+</ul>
+
+<h2 id="sign-in">Entrar, salir y leer la sesión</h2>
+
+<p><code>setCookie</code> y <code>deleteCookie</code>, de <code>@@fudic/http</code>, escriben la cookie en la respuesta de un handler:</p>
+
+<ui-code>
+<pre><code>import &#123; deleteCookie, setCookie &#125; from "@@fudic/http";
+
+login.handle((ctx) =&gt; &#123;
+  setCookie(ctx, SESSION_COOKIE, sessions.open(ctx.args.user));
+&#125;);
+
+logout.handle((ctx) =&gt; &#123;
+  deleteCookie(ctx, SESSION_COOKIE);
+&#125;);</code></pre>
+</ui-code>
+
+<p id="defaults">Sin opciones, la cookie sale segura: <code>HttpOnly</code>, <code>Secure</code> (solo por HTTPS), <code>SameSite=Lax</code> (no viaja en peticiones de otra web) y <code>Path=/</code>. En <code>fudic dev</code> y en la preview, sin HTTPS, Fudic quita <code>Secure</code>, para que la app funcione también desde otro dispositivo de tu red.</p>
+
+<p id="read">Se lee en el servidor con <code>ctx.cookies.get(SESSION_COOKIE)</code>. Lo habitual es leerla una vez en un middleware y dejar el usuario en el <code>ctx</code> (<a href="/docs/server/middlewares#adds">Middlewares y cadena</a>).</p>
+
+<p>Con <code>invalidates</code> en <code>login</code> y <code>logout</code>, la página se repinta con el usuario nuevo al terminar la llamada.</p>
+
+<h2 id="private">Lo que lee la sesión es privado</h2>
+
+<p>Una respuesta que depende de quién la pide no puede guardarla ninguna caché: la página de Ana acabaría en la pantalla de Luis. Si un handler, un <code>load</code> o un middleware lee las cookies, Fudic manda la respuesta con <code>Cache-Control: private, no-store</code>, y ni el navegador, ni un CDN, ni el Service Worker la guardan.</p>
+
+<p id="prerender">Por la misma razón, una página cuyo <code>load</code> lee la sesión no se puede pintar en el build, porque sería igual para todos. El build se para (<a href="/docs/reference/diagnostics/FUD1300"><code>FUD1300</code></a>), y la solución es pintarla en cada petición, con <code>load ssr</code> (<a href="/docs/routing/rendering">Cuándo se pinta: los modos</a>).</p>
+
+<p id="example">Para que una llamada sin sesión lleve a entrar en vez de a la página de error, usa <code>routes 403 /login</code> en <a href="/docs/server/middlewares#error-pages"><code>error-pages</code></a>. Contra las llamadas desde otra web, usa <a href="/docs/server/middlewares#csrf"><code>csrf</code></a>.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie" target="_blank" rel="noopener"><code>Set-Cookie</code></a>: los atributos de una cookie.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener"><code>Cache-Control</code></a>: qué significan <code>private</code> y <code>no-store</code>.</li>
+</ul>
+
+@render pager(prev: "/docs/server/pipes", prevTitle: "Pipes", next: "/docs/server/running", nextTitle: "El servidor")

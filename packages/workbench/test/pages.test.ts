@@ -64,15 +64,15 @@ describe('planBench — criterion 3, the example app-card', () => {
   it('plans three criteria, one page each under the tag, in the order of the .fudspec', () => {
     const plan = planBench({ target: TARGET, spec: source, fixtures, dir: DIR });
     expect(plan.criteria.map((c) => [c.id, c.route, c.fixture])).toEqual([
-      ['altura-minima', '/app-card/altura-minima', 'minima'],
-      ['titulo-largo-visible', '/app-card/titulo-largo-visible', 'titulo-largo'],
-      ['destacada-al-cambiar-variante', '/app-card/destacada-al-cambiar-variante', 'destacada'],
+      ['min-height', '/app-card/min-height', 'minimal'],
+      ['long-title-visible', '/app-card/long-title-visible', 'long-title'],
+      ['featured-on-variant-change', '/app-card/featured-on-variant-change', 'featured'],
     ]);
     expect([...plan.files.keys()]).toEqual([
       MOUNT,
-      'routes/app-card/altura-minima.fud',
-      'routes/app-card/titulo-largo-visible.fud',
-      'routes/app-card/destacada-al-cambiar-variante.fud',
+      'routes/app-card/min-height.fud',
+      'routes/app-card/long-title-visible.fud',
+      'routes/app-card/featured-on-variant-change.fud',
     ]);
     expect(plan.diagnostics).toEqual([]);
     expect(plan.criteria.every((c) => c.error === undefined)).toBe(true);
@@ -80,7 +80,7 @@ describe('planBench — criterion 3, the example app-card', () => {
 
   it('writes each page exactly as expected', () => {
     const plan = planBench({ target: TARGET, spec: source, fixtures, dir: DIR });
-    for (const id of ['altura-minima', 'titulo-largo-visible', 'destacada-al-cambiar-variante']) {
+    for (const id of ['min-height', 'long-title-visible', 'featured-on-variant-change']) {
       expect(plan.files.get(`routes/app-card/${id}.fud`)).toBe(expected(id));
     }
   });
@@ -89,11 +89,11 @@ describe('planBench — criterion 3, the example app-card', () => {
     const plan = planBench({
       target: TARGET,
       spec: source,
-      fixtures: { ...fixtures, minima: { href: '/', extra: 1, title: 'A' } },
+      fixtures: { ...fixtures, minimal: { href: '/', extra: 1, title: 'A' } },
       dir: DIR,
     });
-    const page = plan.files.get('routes/app-card/altura-minima.fud');
-    expect(page).toContain('const { href, extra, title } = fixtures.minima;');
+    const page = plan.files.get('routes/app-card/min-height.fud');
+    expect(page).toContain('const { href, extra, title } = fixtures.minimal;');
     expect(page).toContain('<app-card .href=@href .extra=@extra .title=@title>');
   });
 });
@@ -317,6 +317,75 @@ describe('planBench — criterion 5, a Signal prop', () => {
       'routes/signal-display/plana.fud',
     ]);
     expect(plan.diagnostics).toEqual([]);
+  });
+});
+
+describe('planBench — the services a criterion names (finding 86)', () => {
+  const source = spec(
+    'component app-card\n\n' +
+      'criterion sola\n  given\n    services one-cart\n\n' +
+      'criterion con-props\n  given\n    props base\n    services "two carts"\n\n' +
+      'criterion nada\n  given\n    services nope\n',
+  );
+  const services = { 'one-cart': [{}], 'two carts': [{}, {}] };
+  const plan = planBench({ target: TARGET, spec: source, fixtures: { base: { title: 'x' } }, services, dir: DIR });
+
+  it('writes a host that provides each service of the group, the component under it with no props', () => {
+    expect(plan.files.get('components/app-card/bench-host-app-card-sola.fud')).toBe(
+      '<link rel="component" href="/proj/src/components/app-card.fud">\n' +
+        '\n' +
+        '@code {\n' +
+        '  import { signal } from "@fudic/core";\n' +
+        '  import { provide } from "@fudic/di";\n' +
+        '  import { services } from "/proj/src/components/app-card.fixture";\n' +
+        '\n' +
+        '  provide(services["one-cart"][0].provide, services["one-cart"][0].use);\n' +
+        '}\n' +
+        '\n' +
+        '<bench-host-app-card-sola>\n' +
+        '  <template shadowrootmode="open">\n' +
+        '    <app-card></app-card>\n' +
+        '  </template>\n' +
+        '</bench-host-app-card-sola>\n',
+    );
+    expect(plan.files.get('routes/app-card/sola.fud')).toContain('<bench-host-app-card-sola></bench-host-app-card-sola>');
+    expect(plan.criteria[0]).toMatchObject({ id: 'sola', fixture: null, mount: 'body > bench-host-app-card-sola' });
+  });
+
+  it('forwards the props of the case beside the services', () => {
+    expect(plan.files.get('components/app-card/bench-host-app-card-con-props.fud')).toBe(
+      '<link rel="component" href="/proj/src/components/app-card.fud">\n' +
+        '\n' +
+        '@code {\n' +
+        '  import { signal } from "@fudic/core";\n' +
+        '  import fixtures from "/proj/src/components/app-card.fixture";\n' +
+        '  import { provide } from "@fudic/di";\n' +
+        '  import { services } from "/proj/src/components/app-card.fixture";\n' +
+        '\n' +
+        '  const { title } = fixtures.base;\n' +
+        '\n' +
+        '  provide(services["two carts"][0].provide, services["two carts"][0].use);\n' +
+        '  provide(services["two carts"][1].provide, services["two carts"][1].use);\n' +
+        '}\n' +
+        '\n' +
+        '<bench-host-app-card-con-props>\n' +
+        '  <template shadowrootmode="open">\n' +
+        '    <app-card .title=@title></app-card>\n' +
+        '  </template>\n' +
+        '</bench-host-app-card-con-props>\n',
+    );
+  });
+
+  it('ends in error, without a page, a group the fixture does not have', () => {
+    expect(plan.criteria[2]).toMatchObject({
+      id: 'nada',
+      error: 'the fixture has no services "nope"',
+      problem: { code: 'FUD1207', message: 'could not run: the fixture has no services "nope"' },
+    });
+    expect(plan.files.has('routes/app-card/nada.fud')).toBe(false);
+    // Without the fixture's services at all, every group is one it does not have.
+    const bare = planBench({ target: TARGET, spec: source, fixtures: {}, dir: DIR });
+    expect(bare.criteria[0]?.error).toBe('the fixture has no services "one-cart"');
   });
 });
 

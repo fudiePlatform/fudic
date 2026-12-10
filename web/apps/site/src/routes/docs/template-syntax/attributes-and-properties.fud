@@ -1,0 +1,142 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Atributos y propiedades · Fudic</title>
+  <meta name="description" content="Atributos y propiedades en Fudic: atributos con expresión, clases, estilos en línea, propiedades del DOM, props de un componente, spread y resto.">
+  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/attributes-and-properties">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Atributos y propiedades · Fudic">
+  <meta property="og:description" content="Atributos, clases, propiedades del DOM, props, spread y resto en Fudic.">
+  <meta property="og:url" content="https://fudic.dev/docs/template-syntax/attributes-and-properties">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("attributes-and-properties")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#attributes">Atributos</a></li>
+        <li><a href="#classes">Clases</a></li>
+        <li><a href="#styles">Estilos en línea</a></li>
+        <li><a href="#dom-properties">Propiedades y props: el punto</a></li>
+        <li><a href="#spread-and-rest">Spread y resto</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Atributos y propiedades</h1>
+
+<p>El estándar distingue dos cosas: el <strong>atributo</strong>, que está en el HTML (<code>&lt;input value="hello"&gt;</code>), y la <strong>propiedad</strong>, que está en el objeto del DOM (<code>input.value</code>). En Fudic, la diferencia se escribe con un punto.</p>
+
+<h2 id="attributes">Atributos</h2>
+
+<p>Un atributo toma su valor de una expresión con <code>@@</code>. Si el valor mezcla texto y expresión, va entre comillas:</p>
+
+<ui-code>
+<pre><code>&lt;img src=@@photo.url alt=@@photo.caption&gt;
+&lt;a href="/blog/@@post.slug"&gt;@@post.title&lt;/a&gt;
+&lt;button disabled=@@saving()&gt;Save&lt;/button&gt;</code></pre>
+</ui-code>
+
+<ul>
+  <li>Si la expresión da un texto o un número, el atributo lleva ese valor. Si da <code>true</code>, el atributo se escribe vacío; si da <code>false</code> o <code>null</code>, se quita. Es lo que esperan los <a href="https://developer.mozilla.org/en-US/docs/Glossary/Boolean/HTML" target="_blank" rel="noopener">atributos booleanos</a> como <code>disabled</code>.</li>
+  <li id="safe-urls">Un <code>href</code> o un <code>src</code> que viene de una expresión no puede usar <code>javascript:</code>: Fudic lo sustituye por una URL inerte.</li>
+  <li id="inline-styles">Un <code>style</code> fijo funciona como en cualquier HTML, pero no admite expresiones (<a href="/docs/reference/diagnostics/FUD0915"><code>FUD0915</code></a>). Lo que cambia con el estado va con <code>class:</code> o con <a href="#styles"><code>style:</code></a>.</li>
+</ul>
+
+<h2 id="classes">Clases</h2>
+
+<p>Para encender o apagar una clase se usa <code>class:name=@@condition</code>:</p>
+
+<ui-code>
+<pre><code>&lt;li class="item" class:done=@@task.done&gt;@@task.title&lt;/li&gt;</code></pre>
+</ui-code>
+
+<p>Fudic solo toca las clases que escribe él: las que añada otro código se respetan.</p>
+
+<ui-note>
+  <p><code>class:</code> va en los elementos de dentro del componente, no en su tag. Para dar estilo al propio componente, usa un atributo y <a href="/docs/template-syntax/components#host"><code>:host()</code></a>.</p>
+</ui-note>
+
+<h2 id="styles">Estilos en línea</h2>
+
+<p>Una propiedad de CSS que cambia con el estado se escribe con <code>style:propiedad=@@valor</code>:</p>
+
+<ui-code>
+<pre><code>&lt;li class="task" style:color=@@color&gt;@@task.title&lt;/li&gt;</code></pre>
+</ui-code>
+
+<p>En el servidor sale dentro del atributo <code>style</code>, detrás de lo que tenga escrito a mano, y en el navegador se cambia con <code>style.setProperty</code>. Con <code>null</code>, <code>undefined</code> o <code>false</code>, la propiedad se quita. Un valor con <code>url(…)</code>, <code>;</code> o llaves no se escribe, porque colaría otra regla o cargaría algo de fuera.</p>
+
+<p>Un atributo <code>style="…"</code> necesita <code>style-src-attr 'unsafe-inline'</code> en la CSP, que la plantilla de <code>page.headers</code> ya trae (<a href="/docs/security/csp">La CSP</a>). Si el estilo es de una clase de casos, <code>class:</code> es más limpio.</p>
+
+<h2 id="dom-properties">Propiedades y props: el punto</h2>
+
+<p>Un punto delante del nombre significa dos cosas, según el elemento:</p>
+
+<ul>
+  <li><strong>En un elemento nativo</strong>, asigna una propiedad del DOM: <code>&lt;input type="checkbox" .indeterminate=@@partial()&gt;</code>. Una propiedad no está en el HTML, así que no se asigna hasta que el componente se hidrata en el navegador. Para que algo se vea desde el principio, usa el atributo.</li>
+  <li id="component-props"><strong>En un componente</strong>, pasa una de sus props (<a href="/docs/template-syntax/components#props">Componentes</a>). El servidor ya pinta el componente con ella.</li>
+</ul>
+
+<ui-code>
+<pre><code>&lt;myapp-alert .text="Saved"&gt;&lt;/myapp-alert&gt;      @@* a string *@@
+&lt;myapp-pager .page=3 .loop=true&gt;&lt;/myapp-pager&gt;  @@* a number, a boolean *@@
+&lt;myapp-alert .text=@@message&gt;&lt;/myapp-alert&gt;     @@* an expression *@@</code></pre>
+</ui-code>
+
+<p>Las comillas siempre son texto: <code>.page="3"</code> es el string <code>"3"</code>.</p>
+
+<ui-note .kind="tip">
+  <p>En un formulario, <code>control=@@form.field</code> enlaza el campo con su modelo, con validación (<a href="/docs/forms/binding">Enlazar la vista</a>).</p>
+</ui-note>
+
+<h2 id="spread-and-rest">Spread y resto</h2>
+
+<p>Si vienes de React, ya lo conoces: es el <code>&#123;...props&#125;</code> de JSX.</p>
+
+<p id="spread"><strong>Spread</strong> pasa un objeto entero a un componente. Solo llegan las claves que el componente declara, y una prop escrita en el tag gana:</p>
+
+<ui-code>
+<pre><code>&lt;myapp-product ...product .badge="Sale"&gt;&lt;/myapp-product&gt;</code></pre>
+</ui-code>
+
+<p id="rest"><strong>Resto</strong> recoge las props que no nombras, para pasarlas a otro elemento:</p>
+
+<ui-code>
+<pre><code>@@code &#123;
+  const &#123; label, ...rest &#125; = props&lt;&#123;
+    label: string;
+    placeholder?: string;
+    required?: boolean;
+  &#125;&gt;();
+&#125;
+
+&lt;myapp-field&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;label&gt;@@label &lt;input ...rest&gt;&lt;/label&gt;
+  &lt;/template&gt;
+&lt;/myapp-field&gt;</code></pre>
+</ui-code>
+
+<p><code>&lt;myapp-field .label="Name" .required=true&gt;</code> pinta <code>&lt;input required&gt;</code>. En un elemento nativo, cada clave se escribe como un atributo; en un componente, como una prop.</p>
+
+<p id="rest-rules">Un resto se puede leer (<code>@@rest.placeholder</code>), pasar a un tag o desestructurar otra vez. Lo que no se puede es recorrerlo (<a href="/docs/reference/diagnostics/FUD1147"><code>FUD1147</code></a>), porque en otros lenguajes de servidor un objeto no se recorre como en JavaScript.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes#content_versus_idl_attributes" target="_blank" rel="noopener">Atributos de contenido frente a atributos IDL</a>: la diferencia entre atributo y propiedad.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/classList" target="_blank" rel="noopener"><code>Element.classList</code></a>: encender y apagar clases sin tocar las demás.</li>
+</ul>
+
+@render pager(prev: "/docs/template-syntax/await", prevTitle: "@await", next: "/docs/template-syntax/events", nextTitle: "Eventos")

@@ -16,6 +16,6 @@ export const FUD1548 = (p: FUD1548Params): FileDiagnostic =>
   file(
     'FUD1548',
     'warning',
-    `${p.directive} blocks ${p.piece}, which needs ${p.source}: the app is served without its Service Worker`,
+    `${p.directive} blocks ${p.piece}, which needs ${p.source}: the Service Worker installs but paints no page, and every page goes to the server`,
     p,
   );

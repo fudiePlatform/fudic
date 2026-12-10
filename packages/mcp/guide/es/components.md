@@ -19,12 +19,11 @@ Fuera de orden es `FUD0155`. Un componente puede no tener `@code` ni `<head>`.
 ```fud path=src/components/app-card/app-card.fud
 @code {
   /**
-   * A card with a heading. What is written between its tags fills the body; an element with
-   * slot="meta" goes beside the heading. The body folds with a button.
+   * A card. Its title comes through slot="title": a page writes its heading there, at the level
+   * it needs, since headings are the page's (FUD1445). An element with slot="meta" goes beside
+   * it; what is written between its tags fills the body, which folds with a button.
    */
-  const { title, variant = "default" } = props<{
-    /** The heading of the card: one short line. */
-    title: string;
+  const { variant = "default" } = props<{
     /** "highlight" draws the card with a strong border. */
     variant?: "default" | "highlight";
   }>();
@@ -51,21 +50,21 @@ Fuera de orden es `FUD0155`. Un componente puede no tener `@code` ni `<head>`.
   <template shadowrootmode="open">
     <article class="card" class:highlight=@(variant === "highlight")>
       <header>
-        @render heading(@title)
+        <slot name="title"></slot>
         <slot name="meta"></slot>
       </header>
       @if (open()) {
         <div class="body"><slot></slot></div>
       }
       <button type="button" @click=@toggle>
-        @if (open()) { Fold } else { Unfold }
+        @render label(@open(), "the summary")
       </button>
     </article>
   </template>
 </app-card>
 
-@snippet heading(text: string) {
-  <h2>@text</h2>
+@snippet label(isOpen: boolean, what: string) {
+  @if (isOpen) { Fold @what } else { Unfold @what }
 }
 ```
 
@@ -137,7 +136,8 @@ Enlázalo y luego escribe su tag. Un tag sin link es `FUD0191`; un link que nunc
 <app-feed>
   <template shadowrootmode="open">
     @foreach (const post of posts) key (post.id) {
-      <app-card ...post .variant=@(post.featured ? "highlight" : "default")>
+      <app-card .variant=@(post.featured ? "highlight" : "default")>
+        <strong slot="title">@post.title</strong>
         <app-badge slot="meta" .tone=@(post.featured ? "success" : "neutral")>@post.tag</app-badge>
         @post.summary
       </app-card>
@@ -147,6 +147,8 @@ Enlázalo y luego escribe su tag. Un tag sin link es `FUD0191`; un link que nunc
   </template>
 </app-feed>
 ```
+
+`app-feed` es un componente, así que sus tarjetas reciben el título como texto: un encabezado ahí es `FUD1445`, porque los encabezados son de la página. Una página que lista los posts escribe en su lugar `<h2 slot="title">`, al nivel que necesite.
 
 - **`.prop=` pasa una prop**: `.title="Hello"` (un string), `.count=3`, `.open=true`, `.title=@post.title`, `.variant=@(expr)`. Es la única forma de pasar una prop.
 - **Un atributo normal es HTML** en el host: `id`, `class`, `role`, `data-*`, `aria-*`. `tone="info"` en un componente es un error de TypeScript, no una prop.
@@ -160,7 +162,7 @@ Enlázalo y luego escribe su tag. Un tag sin link es `FUD0191`; un link que nunc
 
 Un handler, en cualquier elemento, es una referencia (`@click=@save`: `save` recibe el evento DOM), una llamada (`@click=@remove(item.id)`, `@keydown=@onKey($event, item.id)`: los argumentos que escribes, siendo `$event` el evento) o una lambda (`@click=@(() => count.set(0))`). Cualquier otra cosa es `FUD0291`; `onclick="…"` es `FUD0909`.
 
-`ref="@field"` asigna el elemento a una variable que declaras, `let field: HTMLInputElement | null = null;`: `null` hasta que se renderiza y mientras un `@if` lo oculta. Un único identificador (`FUD0094`), nunca dentro de un bucle (`FUD0192`). Úsalo desde handlers y effects (ver `app-search` más abajo).
+`ref="@field"` asigna el elemento a una variable que declaras, `let field: HTMLInputElement | null = null;`: `null` hasta que se renderiza y mientras un `@if` lo oculta. Un único identificador (`FUD0094`), nunca dentro de un bucle (`FUD0192`). Úsalo desde handlers y effects (`app-search` en `components#calling-the-server`).
 
 **`emit(name, detail)`** de `@fudic/dom` anuncia un evento desde el componente; burbujea fuera del shadow root hasta la página. **`bus:name=@handler`** en cualquier elemento de cualquier componente lo recibe, con el detail como argumento, tipado por el parámetro del receptor: `emit("picked", 5)` cuando un receptor recibe un `string` se subraya en el `emit`. Todos los receptores de la página lo oyen; para un único padre, usa una prop callback.
 
@@ -170,7 +172,7 @@ Un handler, en cualquier elemento, es una referencia (`@click=@save`: `save` rec
 
 **Dos botones con el mismo evento en una fila: pon nombre a los handlers.** `<tbody @click.remove=@remove(p) @click.view=@view(p)>` y, en la fila, `<button delegate:p="click.remove">` y `<button delegate:p="click.view">`. El evento es lo de antes del `.`, el nombre lo de después (`[a-z][a-z0-9-]*`, si no `FUD1465`). Un handler con nombre solo existe delegado (`FUD1466` si no lee ninguna fila), una marca con nombre solo la lee el handler de ese nombre, y una sin nombre nunca un handler con nombre: el `click` de *View* nunca llega a *Remove*. Un listener por handler en el padre, tenga las filas que tenga.
 
-**Los eventos de un formulario salen del componente.** `fudic:result` y `fudic:error` cruzan el shadow root, así que el host de un componente oye lo que anuncian sus formularios: `<user-form @fudic:result=@added @fudic:error=@failed>`. El dato va tipado por lo que devuelven los `form:=@fn` del componente (`-> Person` da `added(person: Person)`), sumando lo que anuncian los componentes que usa; en un componente sin formularios el handler es un error. Un status que el formulario se queda (`catches`) se queda en el formulario y no se anuncia.
+**Los eventos de un formulario salen del componente.** `fudic:result` y `fudic:error` cruzan el shadow root, así que el host de un componente oye lo que anuncian sus formularios: `<user-form @fudic:result=@added @fudic:error=@failed>`. El dato va tipado por lo que devuelven los `form:=@fn` del componente (`-> Person` da `added(person: Person)`), sumando lo que anuncian los componentes que usa; en un componente sin formularios el handler es un error. Un status que el formulario se queda (`catches`) se queda en el formulario y no se anuncia. Un `fudic:error` que nadie recoge lleva a la página de error de su status.
 
 ```fud path=src/components/app-choice/app-choice.fud
 @code {
@@ -321,6 +323,31 @@ Los formularios se declaran en un `.fudapi` (`fudic_generate { kind: "form" }`);
 
 La página escribe su propia label y su marcador de error como para un input nativo: `<label for="email">Email</label>`, `<app-input id="email" .type="email" control=@signup.email></app-input>`, `<small error=@signup.email></small>`. Una `<label>` dentro de un shadow root no puede apuntar fuera de él.
 
+**Un botón que envía el formulario de la página.** Un `<button type="submit">` dentro de un shadow root no envía ningún `<form>` de fuera: el shadow root es un árbol aparte, y `formassociated` es solo para un control con valor. Busca el formulario desde el host (`components#lifecycle`) y llama a `requestSubmit()`, que valida y lanza `submit` como un botón nativo:
+
+```fud path=src/components/app-submit/app-submit.fud
+@code {
+  /** A button that sends the form of the page it is in. */
+  let form: HTMLFormElement | null = null;
+
+  onConnect((host) => {
+    form = host.closest("form");
+  });
+
+  function send() {
+    form?.requestSubmit();
+  }
+}
+
+<app-submit>
+  <template shadowrootmode="open">
+    <button type="button" @click=@send><slot></slot></button>
+  </template>
+</app-submit>
+```
+
+La página escribe `<form …><app-submit>Enviar</app-submit></form>`. Un `<button type="submit">` nativo en la página no necesita nada de esto.
+
 ## Ciclo de vida
 
 Siete funciones de `@code`, que no se importan, como `props`. Cada una recibe una función que recibe `host`, el elemento del propio componente, y se ejecuta en su momento. Se llaman como sentencias en el nivel superior de `@code`: dentro de una función, un handler, un `if`, un bucle o la vista es `FUD1560`; una declaración o un import con uno de estos nombres es `FUD1562`. Llamar a una varias veces añade funciones, que se ejecutan en el orden en que se escribieron.
@@ -409,6 +436,8 @@ Un `string`, `number` o `bigint` se escribe como `String(v)`; `true` escribe el 
 
 ## En lugar de… (hábitos de React)
 
+Lo que escribe un hábito de React, lo que fudic acepta en su lugar y el código que da el hábito.
+
 | En lugar de… | Escribe | Código |
 |---|---|---|
 | `className="card"` | `class="card"`; una que cambia, `class:active=@on` | `FUD1160` |
@@ -436,7 +465,7 @@ Un `string`, `number` o `bigint` se escribe como `String(v)`; `true` escribe el 
 | `connectedCallback()` / `disconnectedCallback()` en una clase | `onConnect(fn)` / `onDisconnect(fn)` en `@code` | — |
 | `useEffect` / `useLayoutEffect` dentro de una función o un handler | el hook en el nivel superior de `@code` | `FUD1560` |
 | `window.addEventListener('beforeunload', …)` / `'unload'` | `onDisconnect(fn)` en el `@code` de la ruta | — |
-| `reflect: true` en una propiedad | un atributo con una expresión en el tag de identidad: `<app-card variant="@variant">` | — |
+| `reflect: true` en una propiedad | un atributo con una expresión en el tag de identidad: `<app-card variant=@variant>` | — |
 
 ```fud broken=FUD1162 path=src/components/app-tags/app-tags.fud
 @code {
@@ -461,3 +490,23 @@ Un `string`, `number` o `bigint` se escribe como `String(v)`; `true` escribe el 
   </template>
 </app-ping>
 ```
+
+## En lugar de… (hábitos de Razor y Blazor)
+
+Las plantillas usan la sintaxis de Razor con TypeScript dentro: lo que se lee igual funciona
+igual, y donde fudic se aparta, el hábito es un diagnóstico.
+
+| En lugar de… | Escribe | Código |
+|---|---|---|
+| `@foreach (var x in xs) { … }` | `@foreach (const x of xs) key (x.id) { … }` | `FUD0544`, `FUD0540` |
+| `@code { … }` en C# | `@code { … }` en TypeScript | — |
+| `[Parameter] public string Title { get; set; }` | `const { title } = props<{ title: string }>()` | — |
+| `@onclick="Save"`, `@onclick="() => Save(id)"` | `@click=@save`, `@click=@save(id)`, `@click=@(() => save(id))` | `FUD0100`, `FUD0092` |
+| `<Card Title="@x" />` | `<app-card .title=@x></app-card>`: con el `.` es una prop, sin él un atributo HTML | — |
+| `@bind-Value="name"` | `value=@name()` y `@input=@typed`, o `control=@form.name` en un formulario | `FUD0101` |
+| `@Html.Raw(html)`, `MarkupString` | `@raw(html)`, único contenido de su elemento, con un valor marcado con `trustedHtml(…)` | `FUD0907`, `FUD0990` |
+| `@if (list.Any())`, una condición truthy | `@if (list.length > 0)` | `FUD1151` |
+| `@switch` con patrones de C# | `@switch (x) { case "a": … }`, cada `case` un literal | `FUD1148` |
+| `@ChildContent`, `RenderFragment` | `<slot></slot>`, y `<slot name="x">` para más | — |
+| `@inject IService Svc` | `const svc = inject(Service)`, `inject` de `@fudic/di`, en `@code` | — |
+| `@layout MainLayout` | `<link rel="layout" href="…">` en una ruta (`pages#instead-of-razor-and-blazor-habits`) | — |

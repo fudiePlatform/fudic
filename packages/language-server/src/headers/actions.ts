@@ -3,7 +3,8 @@
  *
  * - «Add `<source>`» on `FUD1545` and `FUD1548`: what the piece that emitted it needs, at the end
  *   of the directive the browser reads.
- * - «Remove `<source>`» on `FUD1556`: what the policy kept for fudic and nothing needs.
+ * - «Remove `<source>`» on `FUD1556`: what the policy kept for fudic and nothing needs; and on
+ *   `FUD1547`, the source that lets in more than the page needs.
  * - «Remove the line» on `FUD1542` and `FUD1546`: a header goes with its continuations, a block of
  *   `assets.headers` with its headers.
  * - «Change to `<value>`» on `FUD1543`, when the header takes a closed set of values and one of
@@ -29,19 +30,33 @@ export interface HeadersFile {
 }
 
 /** The codes these bulbs read: a line to remove, and a value to change. */
-const HEADER_REPAIRS = { ownHeader: 'FUD1542', unknownPlaceholder: 'FUD1546', badValue: 'FUD1543' } as const;
+const HEADER_REPAIRS = { ownHeader: 'FUD1542', unknownPlaceholder: 'FUD1546', badValue: 'FUD1543', loose: 'FUD1547' } as const;
 
 /** The bulbs of the diagnostics of `file` shown between `start` and `end`. */
 export function headersActions(file: HeadersFile, shown: readonly ShownDiagnostic[], start: number, end: number): CodeAction[] {
   const doc = TextDocument.create(file.uri, 'fudheaders', 0, file.text);
+  // Each one repairs what its diagnostic says: the editor puts it first (finding 98).
   const action = (title: string, span: Span, newText: string): CodeAction => ({
     title,
     kind: 'quickfix',
+    isPreferred: true,
     diagnostics: [],
     edit: { changes: { [file.uri]: [{ range: { start: doc.positionAt(span.start), end: doc.positionAt(span.end) }, newText }] } },
   });
   const out: CodeAction[] = [];
+  /** Removes what is at `span`, with the blanks before it: the source goes, the directive stays. */
+  const removal = (source: string, span: Span): CodeAction => {
+    const before = /[ \t]*$/u.exec(file.text.slice(0, span.start))![0].length;
+    return action(`Remove ${source}`, { start: span.start - before, end: span.end }, '');
+  };
   for (const d of shown.filter((d) => d.span.start <= end && start <= d.span.end)) {
+    if (d.code === HEADER_REPAIRS.loose) {
+      // On a source, not on the policy: a missing directive has nothing to remove.
+      const source = file.policy?.directives
+        .flatMap((directive) => directive.sources)
+        .find((s) => s.span.start === d.span.start && s.span.end === d.span.end);
+      if (source !== undefined) out.push(removal(source.text, source.span));
+    }
     if (d.code === HEADER_REPAIRS.ownHeader || d.code === HEADER_REPAIRS.unknownPlaceholder) {
       out.push(action('Remove the line', lineExtent(file, d.span.start), ''));
     }
@@ -55,8 +70,7 @@ export function headersActions(file: HeadersFile, shown: readonly ShownDiagnosti
       const at = directiveEnd(file.policy!, finding.span);
       out.push(action(`Add ${finding.source}`, { start: at, end: at }, ` ${finding.source}`));
     } else {
-      const before = /[ \t]*$/u.exec(file.text.slice(0, finding.span.start))![0].length;
-      out.push(action(`Remove ${finding.source}`, { start: finding.span.start - before, end: finding.span.end }, ''));
+      out.push(removal(finding.source, finding.span));
     }
   }
   return out;
@@ -70,7 +84,8 @@ function directiveEnd(policy: CspPolicy, name: Span): number {
 
 /**
  * What «Remove the line» removes for a diagnostic at `at`: the header that starts on its line with
- * its continuations, the block whose path is on it with its headers, or else that line alone.
+ * its continuations, the block whose path is on it with its headers (only the path, when other paths
+ * share them), or else that line alone.
  */
 function lineExtent(file: HeadersFile, at: number): Span {
   const { text } = file;
@@ -82,7 +97,9 @@ function lineExtent(file: HeadersFile, at: number): Span {
   const here = (span: Span): boolean => span.start >= start && span.start < lineEnd(start);
   const spans = file.entries.flatMap((entry): Span[] => {
     if ('pattern' in entry) {
-      const last = entry.headers.at(-1);
+      // Paths one under the other share their headers: removing one of them leaves the rest theirs.
+      const shared = file.entries.some((other) => other !== entry && 'pattern' in other && other.headers === entry.headers);
+      const last = shared ? undefined : entry.headers.at(-1);
       return [{ start: entry.span.start, end: last?.span.end ?? entry.span.end }, ...entry.headers.map((h) => h.span)];
     }
     return [entry.span];

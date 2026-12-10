@@ -1,0 +1,112 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>fudic cert · Fudic</title>
+  <meta name="description" content="fudic cert crea el certificado de desarrollo para localhost con el que fudic dev y fudic preview sirven en HTTPS y HTTP/2.">
+  <link rel="canonical" href="https://fudic.dev/docs/cli/cert">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="fudic cert · Fudic">
+  <meta property="og:description" content="fudic cert crea el certificado de desarrollo para localhost con el que fudic dev y fudic preview sirven en HTTPS y HTTP/2.">
+  <meta property="og:url" content="https://fudic.dev/docs/cli/cert">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("cli")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#options">Opciones</a></li>
+        <li><a href="#trust">La confianza</a></li>
+        <li><a href="#examples">Ejemplos</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#guide">En la guía</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1><code>fudic cert</code></h1>
+
+<p>Crea el certificado de desarrollo para <code>localhost</code> y dice dónde está y si el sistema confía en él. Con ese certificado, <a href="/docs/cli/dev"><code>fudic dev --https</code></a> y <a href="/docs/cli/preview"><code>fudic preview --https</code></a> sirven tus apps en HTTPS y HTTP/2, con el candado del navegador y sin avisos.</p>
+
+<ui-code>
+<pre><code>fudic cert --trust</code></pre>
+</ui-code>
+
+<p>Hay un solo certificado por usuario, y vale para todos tus proyectos. Vive en <code>~/.fudic/https/</code>, nunca dentro de un proyecto, y solo vale para <code>localhost</code>, <code>127.0.0.1</code> y <code>::1</code>. Fudic lo crea por su cuenta, sin instalar nada: la clave y la firma salen del módulo <code>crypto</code> de Node. Dura un año, y se rehace solo cuando le quedan menos de 30 días.</p>
+
+<h2 id="options">Opciones</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Opción</th><th scope="col">Qué hace</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>(ninguna)</td><td>Crea el certificado si no existe o va a caducar. Dice dónde está y si el sistema confía en él.</td></tr>
+    <tr><td><code>--trust</code></td><td>Además, hace que el sistema y sus navegadores confíen en él. El sistema puede pedirte que lo confirmes.</td></tr>
+    <tr><td><code>--check</code></td><td>Solo dice si existe, hasta cuándo vale y si es de confianza. No crea nada. Sale con 1 si falta algo, para usarlo en un script.</td></tr>
+    <tr><td><code>--clean</code></td><td>Lo quita de cada almacén de confianza y borra sus ficheros.</td></tr>
+    <tr><td><code>--export &lt;carpeta&gt;</code></td><td>Copia <code>localhost.crt</code> y <code>localhost.key</code> a esa carpeta, para dárselos a otra herramienta.</td></tr>
+  </tbody>
+</table>
+
+<p>Las opciones se usan de una en una. Sirven además las opciones de todos los comandos, explicadas en <a href="/docs/cli#global">Opciones de todos los comandos</a>.</p>
+
+<h2 id="trust">La confianza</h2>
+
+<p>Un certificado que el sistema no conoce funciona, pero el navegador marca la página como no segura y no guarda nada en su caché. Por eso <code>--trust</code> lo añade al almacén de confianza de tu usuario, con la herramienta del propio sistema:</p>
+
+<ul>
+  <li><strong>Windows</strong>: el almacén raíz de tu usuario, sin permisos de administrador. Windows pide confirmarlo en un cuadro. Chrome, Edge y Firefox leen ese almacén.</li>
+  <li><strong>macOS</strong>: el llavero de inicio de sesión. El sistema pide tu contraseña.</li>
+  <li><strong>Linux</strong>: una copia para OpenSSL y <code>curl</code>, que la leen si la variable <code>SSL_CERT_DIR</code> incluye su carpeta, y las bases de datos de Chrome y de cada perfil de Firefox. Para estas hace falta <code>certutil</code>, del paquete <code>libnss3-tools</code>; si no está, <code>--trust</code> lo dice y explica cómo instalarlo.</li>
+</ul>
+
+<p>Fudic nunca toca el almacén de confianza sin <code>--trust</code> o <code>--clean</code>. Si un perfil de Firefox en Windows o macOS tiene apagada la preferencia <code>security.enterprise_roots.enabled</code>, ese Firefox no lee el almacén del sistema: <code>--check</code> lo dice, y Fudic no cambia la configuración de Firefox.</p>
+
+<p>Así lo cuenta <code>--check</code> en Windows, con el certificado de confianza:</p>
+
+<ui-code>
+<pre><code>Certificate  C:\Users\ana\.fudic\https\localhost.crt (valid until 2027-12-09)
+  Windows: trusted in the user's Root store</code></pre>
+</ui-code>
+
+<h2 id="examples">Ejemplos</h2>
+
+<ui-code>
+<pre><code>fudic cert --trust
+fudic cert --check
+fudic cert --export ./certs</code></pre>
+</ui-code>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><strong>El certificado</strong> usa una clave EC P-256 y se firma con ECDSA y SHA-256. Su sujeto es <code>CN=localhost, O=Fudic development</code>. No es una autoridad que pueda firmar otros nombres: solo vale para <code>localhost</code>.</li>
+  <li><strong>Al rehacerse</strong>, el certificado nuevo es otro, y hay que volver a darle confianza con <code>--trust</code>. <code>fudic dev --https</code> te lo recuerda.</li>
+  <li><strong>Los avisos</strong>: el certificado no se puede crear o leer, <a href="/docs/reference/diagnostics/FUD1600"><code>FUD1600</code></a>. No es de confianza, <a href="/docs/reference/diagnostics/FUD1601"><code>FUD1601</code></a>. <code>--trust</code> no pudo añadirlo, <a href="/docs/reference/diagnostics/FUD1602"><code>FUD1602</code></a>. En Linux falta <code>certutil</code>, <a href="/docs/reference/diagnostics/FUD1603"><code>FUD1603</code></a>.</li>
+</ul>
+
+<h2 id="guide">En la guía</h2>
+
+<ul>
+  <li><a href="/docs/security/headers#hsts">Las cabeceras</a>: <code>Strict-Transport-Security</code>, que solo sale por HTTPS.</li>
+  <li><a href="/docs/routing/early-hints">Early hints</a>: el <code>103</code>, que solo va por HTTP/2.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts" target="_blank" rel="noopener">Secure contexts</a>: lo que el navegador solo permite por HTTPS, y por qué <code>localhost</code> es la excepción.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/HTTP_2" target="_blank" rel="noopener">HTTP/2</a>: el protocolo que el navegador solo habla con TLS.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security" target="_blank" rel="noopener"><code>Strict-Transport-Security</code></a>: la cabecera que obliga a entrar por HTTPS.</li>
+</ul>
+
+@render pager(prev: "/docs/cli/spec", prevTitle: "fudic spec", next: "/docs/cli/fmt", nextTitle: "fudic fmt")

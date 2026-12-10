@@ -62,6 +62,13 @@ export interface Dom<N> {
    */
   toggleClass(el: N, token: string, on: boolean): void;
   /**
+   * Set one CSS property of the element from `style:property=@value`, or take it off: the value
+   * is read by `styleText`, which takes it off for `null`, `undefined`, `false` and what could
+   * fetch a resource. Only that property moves, so what else the `style` holds stays. On the
+   * server it is written into the `style` attribute, and with nothing left there is no attribute.
+   */
+  setStyle(el: N, property: string, value: unknown): void;
+  /**
    * Take out the tokens of `prev` that are not in `next` and put in the ones of `next`:
    * `class=@expr` and the `class` of a spread. `prev` is `''` (or `undefined`) the first time. Each
    * side is read by `classText` — a string, a number or a bigint is its text, anything else writes

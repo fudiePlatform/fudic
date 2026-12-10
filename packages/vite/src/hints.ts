@@ -10,9 +10,16 @@
 
 import type { EarlyHint } from '@fudic/compiler';
 
-/** One hint as the value of a `Link` header: `</x.css>; rel=preload; as=style`. */
+/**
+ * One hint as the value of a `Link` header: `</x.css>; rel=preload; as=style`, or a font
+ * with its `type` and `crossorigin` (SDD-89 §3.4).
+ */
 export function linkValue(hint: EarlyHint): string {
-  return `<${hint.href}>; rel=${hint.rel}${hint.as === undefined ? '' : `; as=${hint.as}`}`;
+  const as = hint.as === undefined ? '' : `; as=${hint.as}`;
+  // A font preload carries its type and its CORS mode, or the browser fetches the font twice.
+  const type = hint.type === undefined ? '' : `; type="${hint.type}"`;
+  const cors = hint.crossorigin === undefined ? '' : hint.crossorigin === '' || hint.crossorigin === 'anonymous' ? '; crossorigin' : `; crossorigin="${hint.crossorigin}"`;
+  return `<${hint.href}>; rel=${hint.rel}${as}${type}${cors}`;
 }
 
 /**

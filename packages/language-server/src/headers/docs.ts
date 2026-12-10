@@ -10,7 +10,7 @@ const MDN = 'https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers';
 export const HEADER_DOCS: Readonly<Record<string, { readonly name: string; readonly text: string }>> = {
   'content-security-policy': {
     name: 'Content-Security-Policy',
-    text: 'What the page may load and run: one directive per line. `{nonce}` is the nonce of each response; fudic writes it on its own scripts and styles.',
+    text: 'What the page may load and run: one directive per line. `{nonce}` is the nonce of each response, or the hashes of a prerendered page: what proves the scripts and styles fudic writes.',
   },
   'cache-control': {
     name: 'Cache-Control',
@@ -32,9 +32,21 @@ export const HEADER_DOCS: Readonly<Record<string, { readonly name: string; reado
     name: 'Cross-Origin-Opener-Policy',
     text: 'Whether a window this page opens, or that opens it, shares its browsing context group. With a login in a popup, `same-origin-allow-popups`.',
   },
+  'cross-origin-embedder-policy': {
+    name: 'Cross-Origin-Embedder-Policy',
+    text: 'What the page may load from another origin. `credentialless` loads it without cookies; `require-corp` only what sends its `Cross-Origin-Resource-Policy`. A frame from another origin needs this header too.',
+  },
+  'cross-origin-resource-policy': {
+    name: 'Cross-Origin-Resource-Policy',
+    text: 'Which origins may load this response. `same-origin`: only your own pages; `cross-origin` if other sites embed your files.',
+  },
   'referrer-policy': {
     name: 'Referrer-Policy',
     text: 'What the `Referer` of a request says. `back` reads the path within the origin: `no-referrer`, `origin` and `strict-origin` leave it empty.',
+  },
+  'x-content-type-options': {
+    name: 'X-Content-Type-Options',
+    text: '`nosniff`: the browser trusts the `Content-Type` and does not guess it, so a script or a stylesheet served as something else is refused. Also in `assets.headers`, on `/**`.',
   },
 };
 

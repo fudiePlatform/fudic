@@ -1,0 +1,161 @@
+<link rel="layout" href="@web/ui/layouts/home.fud">
+<link rel="component" href="@web/ui/ui-command.fud">
+<link rel="snippet" href="../snippets/home.fud">
+
+<head>
+  <title>Fudic: lo que aprendes es la web, no Fudic</title>
+  <meta name="description" content="Fudic es un framework de componentes web estándar pintados en el servidor: 100 en Lighthouse en móvil y escritorio, la seguridad del navegador puesta de serie y un MCP para que tu LLM lo escriba contigo.">
+  <link rel="canonical" href="https://fudic.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fudic: lo que aprendes es la web, no Fudic">
+  <meta property="og:description" content="Componentes web estándar pintados en el servidor: 100 en Lighthouse, seguridad de serie y un MCP para tu LLM.">
+  <meta property="og:url" content="https://fudic.dev/">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+<p class="eyebrow">Un framework de componentes web</p>
+
+<h1>Lo que aprendes con Fudic es la web, <em>no Fudic.</em></h1>
+
+<p class="lede">HTML, CSS y TypeScript estándar, pintados en el servidor. Rápido, seguro desde el primer commit y con un MCP para que tu LLM lo escriba contigo.</p>
+
+<div class="actions">
+  <a class="start" href="/docs/getting-started">Empezar con Fudic <span class="arrow" aria-hidden="true">→</span></a>
+  <ui-command .command=@("npx @fudic/cli new my-app")></ui-command>
+</div>
+
+<ul class="proofs" aria-label="Lo que trae Fudic">
+  <li><a href="#standard"><strong>Solo estándares</strong><span>Lo que aprendes te sirve fuera de Fudic</span>@render homeArt("standard")</a></li>
+  <li><a href="#llm"><strong>Hecho para LLMs</strong><span>El MCP le enseña Fudic a tu modelo</span>@render homeArt("llm")</a></li>
+  <li><a href="#performance"><strong>100 · 100 · 100 · 100</strong><span>Lighthouse, en móvil y escritorio</span>@render homeArt("performance")</a></li>
+  <li><a href="#security"><strong>Seguridad de serie</strong><span>CSP con nonce, Trusted Types, HSTS</span>@render homeArt("security")</a></li>
+  <li><a href="#polyglot"><strong>Vista políglota</strong><span>C#, Java, Go, Rust y Python, en camino</span>@render homeArt("polyglot")</a></li>
+</ul>
+
+<section class="block" aria-labelledby="standard">
+  <div class="block-head">
+    <h2 id="standard">Lo que escribes es HTML. Lo que llega, también.</h2>
+    <p>Declarative Shadow DOM, adopted stylesheets, módulos ES, CSP, Trusted Types: todo lo que no es la sintaxis de las vistas es la plataforma. Por eso cada página de la documentación termina en MDN.</p>
+  </div>
+
+<section class="demo" aria-label="Un componente de Fudic y lo que recibe el navegador">
+  <div class="panes">
+    <div class="pane">
+      <div class="pane-head"><span class="file">myapp-counter.fud</span><span class="who">Lo que escribes</span></div>
+<pre><code><span class="at">@@code</span> {
+  <span class="at">import</span> { signal } <span class="at">from</span> <span class="str">"@@fudic/core"</span>;
+
+  <span class="at">const</span> n = signal(<span class="str">0</span>);
+  <span class="at">function</span> inc() { n.set(n() + <span class="str">1</span>); }
+}
+
+&lt;head&gt;
+  &lt;style&gt;output { min-inline-size: 2ch; }&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;myapp-counter&gt;
+  &lt;template shadowrootmode=<span class="str">"open"</span>&gt;
+    &lt;button <span class="at">@@click</span>=<span class="at">@@inc</span>&gt;+1&lt;/button&gt;
+    &lt;output&gt;<span class="at">@@n()</span>&lt;/output&gt;
+  &lt;/template&gt;
+&lt;/myapp-counter&gt;</code></pre>
+    </div>
+    <div class="pane">
+      <div class="pane-head"><span class="file">GET /</span><span class="who painted">Pintado sin JavaScript</span></div>
+<pre><code>&lt;myapp-counter&gt;
+  &lt;template shadowrootmode=<span class="str">"open"</span>
+            shadowrootadoptedstylesheets=<span class="str">"base myapp-counter"</span>&gt;
+    &lt;button&gt;+1&lt;/button&gt;
+    &lt;output&gt;0&lt;/output&gt;
+  &lt;/template&gt;
+&lt;/myapp-counter&gt;
+
+<span class="dim">&lt;!-- Simplified. The counter comes alive
+     on the first click. --&gt;</span></code></pre>
+    </div>
+  </div>
+  <ul class="speed">
+    <li><strong>HTML ya pintado</strong><span>El servidor pinta cada componente con Declarative Shadow DOM, un estándar: se ve antes de que cargue nada.</span></li>
+    <li><strong>JavaScript solo donde hace falta</strong><span>Un componente sin estado ni eventos se queda en HTML y CSS. El resto se activa con el primer clic.</span></li>
+    <li><strong>Ningún clic se pierde</strong><span>Lo que pulsas mientras el código llega se guarda y se repite.</span></li>
+    <li><strong>Solo el CSS que usas</strong><span>Cada página recibe las reglas que de verdad pinta.</span></li>
+  </ul>
+</section>
+
+  <p class="note">¿Vienes de React, Angular, Vue o Web Components? <a href="/docs/coming-from">Cada concepto, traducido a Fudic</a>.</p>
+</section>
+
+<section class="block" aria-labelledby="llm">
+  <div class="block-head">
+    <h2 id="llm">Hecho para escribirse con un LLM.</h2>
+    <p>Ningún modelo conoce Fudic, y no le hace falta: casi todo es la web que ya conoce, y el resto se lo enseña el MCP.</p>
+  </div>
+  <ul class="cards">
+    <li class="card">
+      <span class="tag">fudic_guide</span>
+      <h3>No escribe de memoria</h3>
+      <p>Lee la guía de tu versión de Fudic antes de escribir, en vez de imitar lo que vio en otros frameworks.</p>
+      @render homeArt("guide")
+    </li>
+    <li class="card">
+      <span class="tag">fudic_check</span>
+      <h3>Lo comprueba con tu compilador</h3>
+      <p>Cada cambio pasa por el mismo compilador que tu build, y el modelo corrige cada error antes de seguir.</p>
+      @render homeArt("check")
+    </li>
+    <li class="card">
+      <span class="tag">.fudspec</span>
+      <h3>Lo demuestra, y tú decides</h3>
+      <p>Criterios de aceptación que se ejecutan en un navegador de verdad. Nada queda aprobado hasta que lo dices tú.</p>
+      @render homeArt("spec")
+    </li>
+  </ul>
+  <p class="note">Claude Code, Copilot, Cursor, Codex, Gemini CLI, Windsurf, Antigravity: cualquier agente con MCP. <a href="/mcp/">Trabajar con el MCP</a>.</p>
+</section>
+
+<section class="block scores-block" aria-labelledby="performance">
+    <div class="pyro" aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="block-head">
+    <h2 id="performance">100 en los cuatro. También en móvil.</h2>
+  </div>
+  <ul class="scores">
+    <li><span class="value"><span class="gauge" aria-hidden="true"><span class="half right"></span><span class="half left"></span></span><span class="num">100</span></span><span class="name">Rendimiento</span></li>
+    <li><span class="value"><span class="gauge" aria-hidden="true"><span class="half right"></span><span class="half left"></span></span><span class="num">100</span></span><span class="name">Accesibilidad</span></li>
+    <li><span class="value"><span class="gauge" aria-hidden="true"><span class="half right"></span><span class="half left"></span></span><span class="num">100</span></span><span class="name">Buenas prácticas</span></li>
+    <li><span class="value"><span class="gauge" aria-hidden="true"><span class="half right"></span><span class="half left"></span></span><span class="num">100</span></span><span class="name">SEO</span></li>
+  </ul>
+  <p class="note">Medido con Lighthouse en todas las páginas de esta web, en móvil y en escritorio. En móvil, con el HTML comprimido, como lo sirve cualquier hosting. <a href="/docs/performance/lighthouse">Cómo se mide y qué movió la nota</a>.</p>
+</section>
+
+<section class="block" aria-labelledby="security">
+  <div class="block-head">
+    <h2 id="security">Segura antes de tu primera línea.</h2>
+    <p><code>fudic new</code> deja puestas las protecciones estándar del navegador, y el editor te avisa si debilitas una.</p>
+  </div>
+  <ul class="guards">
+    <li><strong>Content Security Policy con nonce</strong><span>Un script que alguien consiga colar no se ejecuta.</span>@render homeArt("csp")</li>
+    <li><strong>Trusted Types</strong><span>El navegador rechaza el HTML que no pasa por una política.</span>@render homeArt("trusted-types")</li>
+    <li><strong>Cookie de sesión <code>HttpOnly</code></strong><span>Con <code>Secure</code> y <code>SameSite</code>: un script inyectado no tiene qué robar.</span>@render homeArt("cookie")</li>
+    <li><strong><code>frame-ancestors</code> y COOP</strong><span>Nadie mete tu página dentro de otra.</span>@render homeArt("frames")</li>
+    <li><strong>HSTS</strong><span>El navegador entra siempre por HTTPS.</span>@render homeArt("hsts")</li>
+    <li><strong>CSRF, en las funciones de servidor</strong><span>Una web ajena no puede llamar a tus funciones de servidor con las cookies del usuario. Lo pone <code>fudic add http</code>.</span>@render homeArt("csrf")</li>
+  </ul>
+  <p class="note"><a href="/docs/security">Lo que trae de serie, ataque por ataque</a>.</p>
+</section>
+
+<section class="poly" aria-labelledby="polyglot">
+  <div class="poly-text">
+    <span class="soon">En camino</span>
+    <h2 id="polyglot">Una vista, el backend que ya tienes.</h2>
+    <p>La vista de un <code>.fud</code> solo admite lo que se traduce a otros lenguajes con el mismo resultado. Hoy se pinta en Node. El siguiente paso es pintarla en tu servidor de siempre, con su interfaz generada desde el contrato, y sin Node.</p>
+    <ul class="langs" aria-label="Lenguajes de servidor">
+      <li class="now">TypeScript <span>· hoy</span></li>
+      <li>C#</li>
+      <li>Java</li>
+      <li>Go</li>
+      <li>Rust</li>
+      <li>Python</li>
+    </ul>
+  </div>
+  @render homeArt("contract")
+</section>

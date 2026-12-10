@@ -33,6 +33,13 @@ describe('attrsOf — what a value becomes', () => {
     });
   });
 
+  it('an ARIA state is "true" or "false", not an HTML boolean (finding 9)', () => {
+    expect(of([{ 'aria-pressed': false, 'aria-checked': true, 'aria-label': null }])).toEqual({
+      'aria-checked': 'true',
+      'aria-pressed': 'false',
+    });
+  });
+
   it('false, null and undefined leave the attribute out', () => {
     expect(of([{ required: false, placeholder: null, title: undefined }])).toEqual({});
   });

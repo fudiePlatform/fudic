@@ -19,6 +19,7 @@ import { absolute, dirname, hrefBetween, joinPosix, relativeTo, toPosix } from '
 import { servedApps } from '../workspace/bases.js';
 import { findProjects, workspaceRoot, type Project } from '../workspace/discover.js';
 import { resolveTarget, routeRefusal } from '../workspace/target.js';
+import { projectName } from '../workspace/modules.js';
 import { FUD0455 } from '@fudic/diagnostics';
 import { prefixOf } from '../tag.js';
 import { EMPTY_PLAN, type CliError, type FileChange, type Plan, type ShowcaseOptions } from '../types.js';
@@ -27,7 +28,12 @@ import { planApp } from './app.js';
 
 /** What the CLI needs of `@fudic/workbench`: its two functions, by their shape. */
 export interface ShowcaseKit {
-  executeFixtures(root: string, files: readonly string[]): Promise<{ readonly fixtures: ReadonlyMap<string, Readonly<Record<string, Readonly<Record<string, unknown>>>>>; readonly diagnostics: readonly CliError[] }>;
+  executeFixtures(root: string, files: readonly string[]): Promise<{
+    readonly fixtures: ReadonlyMap<string, Readonly<Record<string, Readonly<Record<string, unknown>>>>>;
+    /** A component fixture's `export const services`, by file: what an ancestor provides it. */
+    readonly services: ReadonlyMap<string, Readonly<Record<string, readonly unknown[]>>>;
+    readonly diagnostics: readonly CliError[];
+  }>;
   planShowcase(input: {
     readonly command: string;
     readonly components: readonly {
@@ -36,6 +42,7 @@ export interface ShowcaseKit {
       readonly fixture: string;
       readonly fromHosts: { readonly href: string; readonly fixture: string };
       readonly cases: Readonly<Record<string, Readonly<Record<string, unknown>>>>;
+      readonly services?: Readonly<Record<string, readonly unknown[]>>;
       readonly file: string;
     }[];
     readonly routesDir: string;
@@ -134,7 +141,7 @@ export async function planShowcase(
     // A library has no routes to show its components in: its showcase is an app that uses it.
     const refusal = routeRefusal(resolved.target);
     if (refusal !== null) return refuse([refusal]);
-    source = { name: resolved.target.dir, path: resolved.target.path, config: resolved.target.config };
+    source = { name: projectName(resolved.target), path: resolved.target.path, config: resolved.target.config };
     app = { path: resolved.target.path, plan: EMPTY_PLAN };
     pages = joinPosix(ROUTES_DIR, HOSTS);
     const root = resolved.target.path;
@@ -160,8 +167,8 @@ export async function planShowcase(
     const existing = projects.find((project) => project.name === opts.app);
     const plan =
       existing === undefined
-        ? await planApp(opts.app, { cwd: root, force: false, dir: 'apps', id: opts.app, prefix: prefixOf(opts.app), sw: true, uses: [opts.library], layout: { own: '_layout' } }, io)
-        : await planAdd(opts.library, { cwd: root, force: false, locales: [], project: opts.app }, io);
+        ? await planApp(opts.app, { cwd: root, force: false, dir: 'apps', id: opts.app, prefix: prefixOf(opts.app), sw: false, uses: [opts.library], layout: { own: '_layout' } }, io)
+        : await planAdd(opts.library, { cwd: root, force: false, locales: [], only: false, project: opts.app }, io);
     if (plan.errors.length > 0) return refuse(plan.errors);
     const rebased = { ...plan, changes: plan.changes.map((change) => ({ ...change, path: relativeTo(cwd, absolute(root, change.path)) })), commands: plan.commands.map((c) => ({ ...c, dir: relativeTo(cwd, absolute(root, c.dir)) || '.' })) };
     app = { path: existing?.path ?? joinPosix(root, 'apps', opts.app), plan: rebased };
@@ -173,7 +180,7 @@ export async function planShowcase(
 
   const shown = componentsOf(source.path, io);
   const kit = await kitOf(source.path);
-  const executed = shown.length === 0 ? { fixtures: new Map(), diagnostics: [] } : await kit.executeFixtures(source.path, shown.map((one) => one.fixture));
+  const executed = shown.length === 0 ? { fixtures: new Map(), services: new Map(), diagnostics: [] } : await kit.executeFixtures(source.path, shown.map((one) => one.fixture));
 
   // The app as it will be once its own plan is applied: its layout, its base, its routes.
   const view = overlay(io, cwd, app.plan.changes);
@@ -192,7 +199,18 @@ export async function planShowcase(
     command,
     components: shown
       .filter((one) => executed.fixtures.has(one.fixture))
-      .map((one) => ({ tag: one.tag, ...fromPage(one), fromHosts: fromHosts(one), cases: executed.fixtures.get(one.fixture)!, file: relativeTo(cwd, one.fixture) })),
+      .map((one) => {
+        // What an ancestor provides it in the app: a case is shown in a host that provides it.
+        const services = executed.services.get(one.fixture);
+        return {
+          tag: one.tag,
+          ...fromPage(one),
+          fromHosts: fromHosts(one),
+          cases: executed.fixtures.get(one.fixture)!,
+          ...(services !== undefined ? { services } : {}),
+          file: relativeTo(cwd, one.fixture),
+        };
+      }),
     routesDir: relativeTo(cwd, routesDir),
     hostsDir: relativeTo(cwd, hostsDir),
     hostsHref: hrefBetween(joinPosix(routesDir, 'x.fud'), hostsDir),

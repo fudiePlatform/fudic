@@ -13,8 +13,7 @@ import { createRequire } from 'node:module';
 import { createServer as createNetServer, type AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
-import type { Server } from 'node:http';
-import { createProxy } from './proxy.js';
+import { createProxy, type ProxyServer, type ProxyTls } from './proxy.js';
 import type { ServedApp } from '../workspace/bases.js';
 
 export type ServeKind = 'dev' | 'preview';
@@ -31,6 +30,12 @@ export interface AppProcess {
 export type AppStream = 'out' | 'err';
 
 /** What serving needs of the machine; the CLI gives the real one, a test a fake. */
+/** The proxy, listening, and the port it got. */
+export interface Listening {
+  readonly server: ProxyServer;
+  readonly port: number;
+}
+
 export interface ServeDeps {
   /** A port nothing listens on. */
   freePort(): Promise<number>;
@@ -38,11 +43,14 @@ export interface ServeDeps {
    * Start `app`'s Vite (`dev`) or its `vite preview`, on `port`. Every line it writes is handed
    * to `line`, whole and without its newline.
    */
-  start(app: ServedApp, kind: ServeKind, port: number, line: (text: string, stream: AppStream) => void): AppProcess;
+  start(app: ServedApp, kind: ServeKind, port: number, line: (text: string, stream: AppStream) => void, https?: boolean): AppProcess;
   /** Resolves once something answers on `port`; rejects when nothing does in time. */
   ready(port: number, base: string): Promise<void>;
-  /** Listen on `port` with the proxy; resolves with the server once it listens. */
-  listen(server: Server, port: number): Promise<Server>;
+  /**
+   * Listen with the proxy on `port`, or on the next one when something else has it; resolves
+   * with the server once it listens, and the port it took.
+   */
+  listen(server: ProxyServer, port: number): Promise<Listening>;
   /** Resolves when the user stops it: Ctrl-C. */
   stopped(): Promise<void>;
   out(text: string): void;
@@ -67,15 +75,22 @@ export function serveHeading(kind: ServeKind, apps: readonly ServedApp[]): strin
   return `fudic ${kind} — ${count} on one port\n\n`;
 }
 
-/** The lines §6.9 prints once every app answers, with how long it took and how to change it. */
-export function serveBanner(kind: ServeKind, apps: readonly ServedApp[], port: number, ms: number): string {
+/** The page `fudic guide show` opens in each app: the dev server's style guide (CLI-43). */
+export const GUIDE_PAGE = '_guide';
+
+/**
+ * The lines §6.9 prints once every app answers, with how long it took and how to change it. With
+ * `page`, each app's URL is that page's: `fudic guide show`.
+ */
+export function serveBanner(kind: ServeKind, apps: readonly ServedApp[], port: number, ms: number, page = '', https = false): string {
+  const scheme = https ? 'https' : 'http';
   const width = nameWidth(apps);
   const ordered = [...apps].sort((a, b) => a.base.length - b.base.length || a.name.localeCompare(b.name));
   return [
     '',
-    ...ordered.map((app) => `  ${app.name.padEnd(width)}http://localhost:${port}${app.base}`),
+    ...ordered.map((app) => `  ${app.name.padEnd(width)}${scheme}://localhost:${port}${app.base}${page}`),
     '',
-    `  ready in ${duration(ms)} · Ctrl+C stops it · fudic ${kind} --port <n> serves on another port`,
+    `  ready in ${duration(ms)} · Ctrl+C stops it · fudic ${page === '' ? kind : 'guide show'} --port <n> serves on another port`,
     '',
   ].join('\n');
 }
@@ -89,8 +104,12 @@ const VITE_NOISE = /^\s*$|VITE v\d|➜|press h|ready in \d|use --host to expose|
 /** Strip the colours of a line, to read it — never to print it. */
 const plain = (text: string): string => text.replace(/\u001b\[[0-9;]*m/gu, '');
 
-/** Serve every app until stopped; the exit code. */
-export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[], port: number, deps: ServeDeps): Promise<number> {
+/**
+ * Serve every app until stopped; the exit code. With `tls` (`--https`, SDD-90 §3.4) the proxy
+ * serves HTTPS and HTTP/2, and each app starts knowing it sits behind it (`FUDIC_FRONT=https`).
+ */
+export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[], port: number, deps: ServeDeps, page = '', tls?: ProxyTls): Promise<number> {
+  const https = tls !== undefined;
   const running: AppProcess[] = [];
   const width = nameWidth(apps);
   const started = deps.now();
@@ -104,7 +123,7 @@ export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[]
         deps.start(app, kind, internal, (text, stream) => {
           if (VITE_NOISE.test(plain(text))) return;
           (stream === 'err' ? deps.err : deps.out)(`${prefix}${text}\n`);
-        }),
+        }, https),
       );
       deps.out(`${prefix}starting\n`);
       backends.push({ app, prefix, base: app.base, port: internal });
@@ -115,14 +134,31 @@ export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[]
         deps.out(`${backend.prefix}started in ${duration(deps.now() - started)}\n`);
       }),
     );
-    const server = await deps.listen(createProxy(backends), port);
-    deps.out(serveBanner(kind, apps, port, deps.now() - started));
+    const { server, port: at } = await deps.listen(createProxy(backends, tls), port);
+    // As Vite says it when its own port is taken: the banner below is the one to open.
+    if (at !== port) deps.out(`\n  port ${port} is in use by another server: serving on ${at}\n`);
+    deps.out(serveBanner(kind, apps, at, deps.now() - started, page, https));
     await deps.stopped();
     server.close();
     return 0;
   } finally {
     for (const app of running) app.stop();
   }
+}
+
+/**
+ * Something listens on `port` of this machine, as the browser will reach it: `localhost` is
+ * `::1` before `127.0.0.1`, and a listen on every address does not see a server on `::1` alone
+ * (CLI-31). A machine without IPv6 refuses the probe of `::1` for another reason: not in use.
+ */
+async function inUse(port: number): Promise<boolean> {
+  const taken = (host: string): Promise<boolean> =>
+    new Promise((resolve) => {
+      const probe = createNetServer();
+      probe.once('error', (error: NodeJS.ErrnoException) => resolve(error.code === 'EADDRINUSE'));
+      probe.listen({ port, host, exclusive: true }, () => probe.close(() => resolve(false)));
+    });
+  return (await taken('::1')) || (await taken('127.0.0.1'));
 }
 
 /** The real machine. */
@@ -138,7 +174,7 @@ export function nodeServeDeps(): ServeDeps {
           probe.close(() => resolve(port));
         });
       }),
-    start: (app, kind, port, line) => {
+    start: (app, kind, port, line, https) => {
       const vite = join(dirname(createRequire(join(app.path, 'package.json')).resolve('vite/package.json')), 'bin', 'vite.js');
       const args = [vite, ...(kind === 'preview' ? ['preview'] : []), '--port', String(port), '--strictPort', '--host', '127.0.0.1'];
       // Piped, so every line can say which app it is; in colour when the terminal has colour and
@@ -147,7 +183,9 @@ export function nodeServeDeps(): ServeDeps {
       // with no TTY, and a `FORCE_COLOR` of the environment would paint anywhere (BUG-52).
       const colour = process.stdout.isTTY && process.env['NO_COLOR'] === undefined;
       const { FORCE_COLOR: _forced, ...plain } = process.env;
-      const env = colour ? { ...process.env, FORCE_COLOR: '1' } : { ...plain, NO_COLOR: '1' };
+      const painted = colour ? { ...process.env, FORCE_COLOR: '1' } : { ...plain, NO_COLOR: '1' };
+      // Behind `--https`: the app trusts the proxy's headers and its cookies are `Secure` (SDD-90 §3.6).
+      const env = https === true ? { ...painted, FUDIC_FRONT: 'https' } : painted;
       const child = spawn(process.execPath, args, { cwd: app.path, stdio: ['ignore', 'pipe', 'pipe'], env });
       createInterface({ input: child.stdout }).on('line', (text) => line(text, 'out'));
       createInterface({ input: child.stderr }).on('line', (text) => line(text, 'err'));
@@ -165,11 +203,14 @@ export function nodeServeDeps(): ServeDeps {
       }
       throw new Error(`nothing answered on port ${port} within 60 s`);
     },
-    listen: (server, port) =>
-      new Promise((resolve, reject) => {
+    listen: async (server, port) => {
+      let at = port;
+      while (await inUse(at)) at += 1;
+      return new Promise((resolve, reject) => {
         server.once('error', reject);
-        server.listen(port, () => resolve(server));
-      }),
+        server.listen(at, () => resolve({ server, port: at }));
+      });
+    },
     // Ctrl-C, or whoever started it asking it to stop: either way the apps stop with it.
     stopped: () =>
       new Promise((resolve) => {

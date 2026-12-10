@@ -16,9 +16,22 @@
  * defined by then becomes an instance of it. It is how a child a component creates comes alive
  * (SDD-85 §4.2): cloned from a template parsed before its tag was defined, it is a plain element
  * in happy-dom, and `live` raises it with `upgrade`.
+ *
+ * And a page of each locale has a registry of its own, as a browser loads each page with one. In
+ * an app with two locales each compiles its own module of a component, and both define the same
+ * tag; a test file keeps one window for all its pages. So a definition belongs to the locale of
+ * the page that made it: before a page of another locale is parsed, its components' tags are
+ * taken out of the registry, and a page of the first locale puts its definitions back.
  */
 
-type Callbacks = Map<string, ((...args: never[]) => unknown)[]>;
+/** What waits for a tag to be defined: a `whenDefined`, or happy-dom's replacer of an instance. */
+type Waiting = ((...args: never[]) => unknown)[];
+
+/** A definition as `define` was handed it, to put back in the registry. */
+interface Definition {
+  readonly ctor: CustomElementConstructor;
+  readonly options: ElementDefinitionOptions | undefined;
+}
 
 /** happy-dom's name for the callback that replaces an instance once its tag is defined. */
 const REPLACER = /onCustomElementConnected/u;
@@ -58,17 +71,38 @@ function upgradeInPlace(el: Element, ctor: CustomElementConstructor): void {
 /** The happy-dom whose internals this module was written against. */
 export const HAPPY_DOM = '20.10.6';
 
-/** happy-dom's list of what waits for each tag, or an error when it is not where it was. */
-function callbacksOf(registry: CustomElementRegistry): Callbacks {
-  const key = Object.getOwnPropertySymbols(registry).find((s) => s.description === 'callbacks');
-  const callbacks = key === undefined ? undefined : (registry as unknown as Record<symbol, unknown>)[key];
-  if (!(callbacks instanceof Map)) {
+/**
+ * One of happy-dom's maps inside the registry — `callbacks`, what waits for each tag; `registry`,
+ * the definitions by tag; `classRegistry`, the tags by class — or an error when it is not there.
+ */
+function internal<K, V>(registry: CustomElementRegistry, name: string): Map<K, V> {
+  const key = Object.getOwnPropertySymbols(registry).find((s) => s.description === name);
+  const map = key === undefined ? undefined : (registry as unknown as Record<symbol, unknown>)[key];
+  if (!(map instanceof Map)) {
     throw new Error(
       `@fudic/testing upgrades custom elements in place through happy-dom ${HAPPY_DOM}'s registry, ` +
-        'and this happy-dom keeps no callbacks list there: install happy-dom ' + HAPPY_DOM,
+        `and this happy-dom keeps no ${name} list there: install happy-dom ` + HAPPY_DOM,
     );
   }
-  return callbacks as Callbacks;
+  return map as Map<K, V>;
+}
+
+/**
+ * Where `upgradeInPlaceOnDefine` leaves, on the registry it wrapped, how to make it the one a page
+ * of a locale sees. On the registry and not in this module: the setup and a `mount` may hold two
+ * copies of the module — the package's source and its build — and share only the window.
+ */
+const ENTER_LOCALE = Symbol.for('fudic.testing.enterLocale');
+
+type EnterLocale = (locale: string | undefined, tags: Iterable<string>) => void;
+
+/**
+ * The page about to be shown is of `locale` (none in an app with fewer than two), with the
+ * components `tags`: each is defined as its locale defined it on an earlier page, or not at all
+ * when only another locale did. A tag no page of this file loads — a library's — is left alone.
+ */
+export function enterLocale(locale: string | undefined, tags: Iterable<string>, registry: CustomElementRegistry = customElements): void {
+  (registry as unknown as Record<symbol, EnterLocale>)[ENTER_LOCALE]!(locale, tags);
 }
 
 /** Whether `el` is an element of a tag `registry` defines that is not an instance of it yet. */
@@ -79,15 +113,48 @@ function pending(el: Element, registry: CustomElementRegistry): CustomElementCon
 
 /** Wrap `registry.define` and `registry.upgrade` so they upgrade in place. Once per environment. */
 export function upgradeInPlaceOnDefine(registry: CustomElementRegistry = customElements): void {
-  const callbacks = callbacksOf(registry);
+  const callbacks = internal<string, Waiting>(registry, 'callbacks');
+  const byTag = internal<string, unknown>(registry, 'registry');
+  const byClass = internal<CustomElementConstructor, string>(registry, 'classRegistry');
   const define = registry.define.bind(registry);
-  registry.define = (name, ctor, options) => {
+  /** The locale of the page shown now, and what each locale defined, by tag. */
+  let locale: string | undefined;
+  const byLocale = new Map<string | undefined, Map<string, Definition>>();
+  const definitionsOf = (at: string | undefined): Map<string, Definition> => {
+    const found = byLocale.get(at) ?? new Map<string, Definition>();
+    byLocale.set(at, found);
+    return found;
+  };
+  /** `define` itself, for the page shown now, without happy-dom's replacements for the tag. */
+  const defineHere = (name: string, ctor: CustomElementConstructor, options: ElementDefinitionOptions | undefined): void => {
     const waiting = callbacks.get(name);
     // Only the replacements go: a `whenDefined` waits in the same list and must still resolve.
     if (waiting !== undefined) callbacks.set(name, waiting.filter((cb) => !REPLACER.test(cb.name)));
     define(name, ctor, options);
+    definitionsOf(locale).set(name, { ctor, options });
+  };
+  /** Take `name` out of the registry, as if no page had defined it. */
+  const withdraw = (name: string): void => {
+    byClass.delete(registry.get(name)!);
+    byTag.delete(name);
+  };
+  registry.define = (name, ctor, options) => {
+    defineHere(name, ctor, options);
     for (const el of deep(document)) {
       if (el.localName === name && Object.getPrototypeOf(el) === HTMLElement.prototype) upgradeInPlace(el, ctor);
+    }
+  };
+  (registry as unknown as Record<symbol, EnterLocale>)[ENTER_LOCALE] = (next, tags) => {
+    locale = next;
+    for (const name of tags) {
+      const ctor = registry.get(name);
+      const own = definitionsOf(next).get(name);
+      // Defined as this locale defined it, or by no page yet: nothing to change.
+      if (ctor === own?.ctor) continue;
+      if (ctor !== undefined) withdraw(name);
+      // Another locale's definition goes before the page is parsed: its instances are plain
+      // elements, as in a page that has not loaded the tag, and the page's own module defines it.
+      if (own !== undefined) defineHere(name, own.ctor, own.options);
     }
   };
   registry.upgrade = (root) => {

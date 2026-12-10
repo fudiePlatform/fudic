@@ -79,9 +79,12 @@ export function planPage(route: string, opts: PageOptions, io: ReadIo = nodeRead
     if (target.change !== undefined) changes.push(target.change);
   }
 
-  // Its unit test beside it, unless `--skip-test` (BUG-50 §4.4).
+  // Its unit test beside it, unless `--skip-test` (BUG-50 §4.4). In an app with two or more
+  // languages every page has the prefix of its own: the test visits it in the first (finding 88).
   if (opts.test) {
-    const test = targetChange(opts.cwd, file.replace(/\.fud$/u, '.test.ts'), pageTest(routeToUrl(mapped.file)), opts.force, io);
+    const locales = resolved.target.config.locales ?? [];
+    const url = `${locales.length < 2 ? '' : `/${locales[0]!}`}${routeToUrl(mapped.file)}`;
+    const test = targetChange(opts.cwd, file.replace(/\.fud$/u, '.test.ts'), pageTest(url), opts.force, io);
     if (test.error !== undefined) errors.push(test.error);
     if (test.change !== undefined) changes.push(test.change);
   }
@@ -112,10 +115,11 @@ function chooseSections(
   return requested.filter((name) => available.includes(name));
 }
 
-/** A human title from the route: `/` → Home, `blog/:slug` → Blog. */
+/** A human title from the route: `/` → Home, `blog/:slug` → Blog, `getting-started` → Getting started. */
 function titleOf(route: string): string {
   const segments = route.split('/').filter((part) => part !== '' && !part.startsWith(':') && !part.startsWith('['));
   const last = segments.at(-1);
   if (last === undefined) return 'Home';
-  return last.charAt(0).toUpperCase() + last.slice(1);
+  const words = last.replaceAll(/[-_]+/gu, ' ').trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }

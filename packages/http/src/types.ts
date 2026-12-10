@@ -37,14 +37,12 @@ export interface ServerContext<A = unknown> extends BaseContext<A> {
 
 export type Next<C> = (ctx: C) => Promise<unknown>;
 
-/** The client half of a middleware. */
+/**
+ * A client step with no `use` parameters: the shape of `error-pages`, which the package wires
+ * itself. Not exported: an app types its halves as the `<Name>Client` and `<Name>Server` its
+ * generated module exports.
+ */
 export type ClientStep = (ctx: ClientContext, next: Next<ClientContext>) => unknown;
-
-/** The server half of a middleware that leaves `Adds` in `ctx` for whoever comes after it. */
-export type ServerStep<Adds extends object = {}> = (
-  ctx: ServerContext,
-  next: Next<ServerContext & Adds>,
-) => unknown;
 
 export interface CompressOptions {
   readonly format: 'gzip' | 'deflate' | 'deflate-raw';

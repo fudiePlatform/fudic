@@ -1,0 +1,176 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>fudic guide · Fudic</title>
+  <meta name="description" content="fudic guide list enseña las piezas de la guía de estilos que recibe el proyecto, fudic guide eject las copia al proyecto para cambiarlas y fudic guide show la abre en el navegador. Todas sus opciones.">
+  <link rel="canonical" href="https://fudic.dev/docs/cli/guide">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="fudic guide · Fudic">
+  <meta property="og:description" content="fudic guide list enseña las piezas de la guía de estilos que recibe el proyecto, fudic guide eject las copia al proyecto para cambiarlas y fudic guide show la abre en el navegador. Todas sus opciones.">
+  <meta property="og:url" content="https://fudic.dev/docs/cli/guide">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("cli")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#arguments">Argumentos</a></li>
+        <li><a href="#options">Opciones</a></li>
+        <li><a href="#examples">Ejemplos</a></li>
+        <li><a href="#output">Lo que escribe</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#guide">En la guía</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1><code>fudic guide</code></h1>
+
+<p><code>fudic guide list</code> enseña cada fichero de la guía de estilos que recibe el proyecto, qué pinta y de dónde sale. <code>fudic guide eject</code> copia los que nombres a la carpeta de piezas del proyecto, para cambiarlos. Cada copia sustituye al fichero de <code>@@fudic/guide</code> con el mismo nombre, y el resto sigue llegando del paquete. <code>fudic guide show</code> arranca <code>fudic dev</code> y abre la guía tal como la reciben las páginas del proyecto, en <code>/_guide</code>.</p>
+
+<ui-code>
+<pre><code>fudic guide list
+fudic guide eject [piece…]
+fudic guide show</code></pre>
+</ui-code>
+
+<h2 id="arguments">Argumentos</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Argumento</th><th scope="col">Qué es</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>[piece…]</code></td><td>Con <code>eject</code>, los nombres que enseña <code>fudic guide list</code>: una pieza como <code>input</code>, o <code>tokens</code>, <code>document</code>, <code>base</code> y <code>guide</code>. Sin nombres, en una terminal, enseña la lista para elegir.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="options">Opciones</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">Opción</th><th scope="col">Qué hace</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--all</code></td><td>Con <code>eject</code>, copia todos los ficheros de la guía. Es lo mismo que <code>fudic g guide</code>.</td></tr>
+    <tr><td><code>--project &lt;name&gt;</code></td><td>El proyecto que se lista, al que se copia o que se enseña. En un workspace, por defecto, <code>eject</code> copia a la librería que declara <code>guide.pieces</code>: la <code>libs/brand</code> que crea <code>fudic new --workspace</code>.</td></tr>
+    <tr><td><code>--json</code></td><td>Con <code>list</code>, la lista en JSON: un array de <code>&#123; name, paints, from &#125;</code>.</td></tr>
+    <tr><td><code>--port &lt;n&gt;</code></td><td>Con <code>show</code>, el puerto en el que sirve. Por defecto, <code>5173</code>.</td></tr>
+    <tr><td><code>--force</code></td><td>Con <code>eject</code>, sobrescribe una pieza que ya está en la carpeta.</td></tr>
+    <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
+  </tbody>
+</table>
+
+<p>Sirven además las opciones de todos los comandos: <code>--json</code>, <code>--cwd</code> y <code>--help</code>. Están explicadas en <a href="/docs/cli#global">Opciones de todos los comandos</a>.</p>
+
+<h2 id="examples">Ejemplos</h2>
+
+<ui-code>
+<pre><code>fudic guide list
+fudic guide eject input tokens
+fudic guide eject
+fudic guide eject --all --project web
+fudic guide show</code></pre>
+</ui-code>
+
+<h2 id="output">Lo que escribe</h2>
+
+<p><code>list</code>, en una app recién creada:</p>
+
+<ui-code>
+<pre><code>fudic guide list
+piece       paints                                           from
+tokens      :root                                            @@fudic/guide
+document    html, body                                       @@fudic/guide
+base        *, *::before, *::after                           @@fudic/guide
+h1          h1                                               @@fudic/guide
+…
+select      select, optgroup, option                         @@fudic/guide
+…
+guide       42 pieces                                        @@fudic/guide</code></pre>
+</ui-code>
+
+<p><code>eject</code> con dos piezas, con <code>--dry-run</code>. La primera vez, añade la carpeta a <code>fudic.json</code>:</p>
+
+<ui-code>
+<pre><code>fudic guide eject input tokens --dry-run
+dry run — nothing written
+  create  src/guide/input.css
+  create  src/guide/tokens.css
+  modify  fudic.json
+…
++  "baseline": "widely",
++  "guide": &#123;
++    "pieces": "src/guide"
++  &#125;
++&#125;</code></pre>
+</ui-code>
+
+<p>Una pieza que dibuja un icono lo copia con ella:</p>
+
+<ui-code>
+<pre><code>fudic guide eject select --dry-run
+dry run — nothing written
+  create  src/guide/select.css
+  create  src/guide/icons/arrow.svg
+  modify  fudic.json
+…</code></pre>
+</ui-code>
+
+<p>Sin nombres, en una terminal, enseña la lista numerada y marca las piezas que el proyecto ya copió. Se eligen por número o por nombre, y una respuesta vacía sale sin escribir nada:</p>
+
+<ui-code>
+<pre><code>fudic guide eject
+     piece       paints                                           from
+  1  tokens      :root                                            src/guide/tokens.css   (extracted)
+…
+ 33  input       input                                            src/guide/input.css   (extracted)
+ 34  select      select, optgroup, option                         @@fudic/guide
+…
+Pieces to extract (numbers or names, separated by spaces; empty to cancel): button 34</code></pre>
+</ui-code>
+
+<p><code>show</code> arranca <code>fudic dev</code> y dice dónde está la guía de cada app:</p>
+
+<ui-code>
+<pre><code>fudic guide show
+fudic dev — 1 app on one port
+
+  shop    starting
+  shop    started in 4.2 s
+
+  shop    http://localhost:5173/_guide
+
+  ready in 4.2 s · Ctrl+C stops it · fudic guide show --port &lt;n&gt; serves on another port</code></pre>
+</ui-code>
+
+<p>Lo que enseña esa página está en <a href="/docs/styles/guide#show">Ver la guía</a>.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><code>eject</code> copia el fichero que recibe hoy el proyecto: el de <code>@@fudic/guide</code>, o el que ya copió una librería de la que depende.</li>
+  <li><code>eject</code> nunca toca <code>package.json</code>: el proyecto sigue dependiendo de <code>@@fudic/guide</code>, también tras <code>--all</code>.</li>
+  <li>Un nombre que la guía no tiene es un error, y no se copia nada (<a href="/docs/reference/diagnostics/FUD1593"><code>FUD1593</code></a>).</li>
+  <li>Sin nombres ni <code>--all</code> fuera de una terminal, como en la integración continua, no hay a quién preguntar (<a href="/docs/reference/diagnostics/FUD1595"><code>FUD1595</code></a>).</li>
+  <li>En un workspace sin una librería que declare <code>guide.pieces</code>, <code>eject</code> pide <code>--project</code> (<a href="/docs/reference/diagnostics/FUD1594"><code>FUD1594</code></a>).</li>
+  <li>Una pieza que ya está en la carpeta no se sobrescribe sin <code>--force</code> (<a href="/docs/reference/diagnostics/FUD0443"><code>FUD0443</code></a>).</li>
+</ul>
+
+<h2 id="guide">En la guía</h2>
+
+<ul>
+  <li><a href="/docs/styles/guide#show">Ver la guía</a>: la página <code>/_guide</code> de <code>fudic dev</code>.</li>
+  <li><a href="/docs/styles/guide#eject">Hacer tuya una pieza</a>: qué cambia en la página y en los componentes.</li>
+  <li><a href="/docs/styles/guide#who-wins">Quién gana</a>: entre la app, una librería y <code>@@fudic/guide</code>.</li>
+</ul>
+
+@render pager(prev: "/docs/cli/translate", prevTitle: "fudic translate", next: "/docs/cli/approve", nextTitle: "fudic approve")

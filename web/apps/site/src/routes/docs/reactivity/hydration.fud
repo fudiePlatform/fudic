@@ -1,0 +1,96 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-note.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Hidratación · Fudic</title>
+  <meta name="description" content="Cómo se hidrata un componente de Fudic: solo los que lo necesitan, con su código descargado al entrar en pantalla y sin perder ningún clic.">
+  <link rel="canonical" href="https://fudic.dev/docs/reactivity/hydration">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hidratación · Fudic">
+  <meta property="og:description" content="Solo se hidrata lo que lo necesita, y solo se descarga lo que entra en pantalla.">
+  <meta property="og:url" content="https://fudic.dev/docs/reactivity/hydration">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("hydration")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#which">Qué se hidrata</a></li>
+        <li><a href="#when">Cuándo</a></li>
+        <li><a href="#no-lost-clicks">Ningún clic se pierde</a></li>
+        <li><a href="#state">El estado viaja con el HTML</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Hidratación</h1>
+
+<p>Una página de Fudic llega del servidor ya pintada, con Declarative Shadow DOM, y se ve sin ejecutar JavaScript. Pero aún no responde: el botón está, y su clic no hace nada.</p>
+
+<p><strong>Hidratar</strong> es darle vida: cargar el código del componente y engancharlo al HTML que ya existe, sin volver a pintarlo.</p>
+
+<h2 id="which">Qué se hidrata</h2>
+
+<p>Solo lo que tiene algo que hacer en el navegador: un componente con signals, eventos, un <code>effect</code> o un hook del ciclo de vida.</p>
+
+<p>Lo demás se queda en HTML y CSS. Una tarjeta o un pie de página no descargan JavaScript, y una página sin nada que hidratar no carga ni el runtime de Fudic.</p>
+
+<h2 id="when">Cuándo</h2>
+
+<p><strong>Cuando entra en pantalla, su código se descarga</strong>, en segundo plano y sin que el usuario haga nada. Si el componente está en el pie de la página y el usuario nunca llega hasta allí, su código no se descarga.</p>
+
+<p><strong>En su primera interacción, se hidrata</strong>: un clic, una tecla o el foco. Como el código ya está descargado, responde al momento.</p>
+
+<p>La excepción es el componente que tiene que estar escuchando desde el principio, como un reloj que avanza solo. Si tiene un <code>effect</code> en su <code>@@code</code>, o un <code>beforeHydrate</code>, <code>afterHydrate</code> u <code>onConnect</code>, se hidrata al cargar la página.</p>
+
+<ui-note .kind="tip">
+  <p>Por eso, usa <code>effect</code> u <code>onConnect</code> solo para lo que tiene que pasar sin que nadie toque nada. Para lo demás, basta un handler.</p>
+</ui-note>
+
+<h2 id="no-lost-clicks">Ningún clic se pierde</h2>
+
+<p>Si el primer clic llega antes de que termine la descarga, Fudic lo guarda, descarga el código, hidrata el componente y repite el clic. El contador pasa de 10 a 11 en ese primer clic, no en el segundo.</p>
+
+<h2 id="state">El estado viaja con el HTML</h2>
+
+<p>Para engancharse al HTML, el componente necesita los valores con los que se pintó. El servidor los escribe al final de la página:</p>
+
+<ui-code>
+<pre><code>&lt;myapp-counter&gt;
+  &lt;template shadowrootmode="open"&gt;
+    &lt;button&gt;+1&lt;/button&gt;
+    &lt;output&gt;10&lt;/output&gt;
+  &lt;/template&gt;
+&lt;/myapp-counter&gt;
+
+&lt;script type="application/json" id="fud-state"&gt;[[0,1],[10]]&lt;/script&gt;</code></pre>
+</ui-code>
+
+<p>Cada instancia lee sus valores y arranca con ellos, sin recalcular nada.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><strong>El código va por tag.</strong> Cada componente es un fichero aparte. Al hidratarse el primer <code>&lt;myapp-counter&gt;</code>, todas las instancias de la página quedan listas, sin descargar nada más.</li>
+  <li><strong>Los hijos van antes que el padre.</strong> Cuando el padre se engancha, sus hijos ya responden.</li>
+  <li><strong>Con <a href="/docs/template-syntax/await"><code>@@await</code></a></strong>, la página llega en partes, y un componente se puede hidratar en cuanto llega la suya.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM#declaratively_with_html" target="_blank" rel="noopener">Declarative Shadow DOM</a>: por qué el componente se ve antes de hidratarse.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/define" target="_blank" rel="noopener"><code>customElements.define()</code></a>: registrar un tag activa todas sus instancias.</li>
+</ul>
+
+@render pager(prev: "/docs/reactivity/lifecycle", prevTitle: "Ciclo de vida", next: "/docs/styles", nextTitle: "El CSS de un componente")

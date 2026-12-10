@@ -1,0 +1,14 @@
+@code {
+  import { emit } from "@fudic/dom";
+
+  function refresh() {}
+  export function change() {
+    emit("cart-add", 1);
+  }
+}
+
+<fix-a>
+  <template shadowrootmode="open">
+    <p bus:cart-add="@refresh">a</p>
+  </template>
+</fix-a>

@@ -19,7 +19,7 @@ export { parseCssRules } from './rules.js';
 export { cssBaselineUses } from './baseline.js';
 export type { CssComment } from './comments.js';
 export { cssComments } from './comments.js';
-export type { CssImport, CssRead, FlatRegion, FileDiagnostic, FlatSheet, ImportSite } from './flatten.js';
+export type { CssImport, CssRead, CssRedirect, FlatRegion, FileDiagnostic, FlatSheet, ImportSite } from './flatten.js';
 export { parseImport, flattenImports, originOf, plainSheet, rebaseUrls } from './flatten.js';
 export type {
   AttributeOperator,
@@ -30,4 +30,4 @@ export type {
 } from './selectors.js';
 export { parseSelectorList } from './selectors.js';
 export type { Guide, GuidePiece } from './guide.js';
-export { piecesForTag, readGuide } from './guide.js';
+export { paintsOf, piecesForTag, readGuide } from './guide.js';

@@ -4,11 +4,13 @@ import { InputGraph, TEST_EXTENSION } from './inputs.js';
 import { type HistoryIo, nodeIo } from './io.js';
 import { record } from './record.js';
 import type { HistoryEvent } from './types.js';
-import { pathOf, relativeTo } from './unit.js';
+import { pathOf, relativeTo, stemOf } from './unit.js';
 
 /** The input hashes of some units, by the unit's `.fud` relative to the project root. */
 export interface Snapshot {
   readonly hashes: ReadonlyMap<string, string>;
+  /** The hash of each unit's own `.test.ts`, when it has one. */
+  readonly tests?: ReadonlyMap<string, string>;
 }
 
 /**
@@ -37,8 +39,15 @@ export interface TestOutcome {
 export async function snapshot(units: readonly string[], io: HistoryIo = nodeIo()): Promise<Snapshot> {
   const graph = new InputGraph(io);
   const hashes = new Map<string, string>();
-  for (const unit of units) hashes.set(relativeTo(io, pathOf(unit, io)), hashFiles(io, graph.filesOf(unit)));
-  return { hashes };
+  const tests = new Map<string, string>();
+  for (const unit of units) {
+    const path = pathOf(unit, io);
+    const key = relativeTo(io, path);
+    hashes.set(key, hashFiles(io, graph.filesOf(unit)));
+    const test = `${stemOf(path)}${TEST_EXTENSION}`;
+    if (io.fs.readFile(test) !== undefined) tests.set(key, hashFiles(io, [test]));
+  }
+  return { hashes, tests };
 }
 
 /** Groups by unit, in first-seen order. */
@@ -56,11 +65,11 @@ async function recordEach<T>(
   groups: Map<string, T[]>,
   before: Snapshot,
   io: HistoryIo,
-  eventOf: (items: readonly T[], hash: string) => HistoryEvent,
+  eventOf: (items: readonly T[], hash: string, unit: string) => HistoryEvent,
 ): Promise<void> {
   for (const [unit, items] of groups) {
     const hash = before.hashes.get(unit);
-    if (hash !== undefined) await record(unit, eventOf(items, hash), io);
+    if (hash !== undefined) await record(unit, eventOf(items, hash, unit), io);
   }
 }
 
@@ -91,7 +100,8 @@ export async function recordTestRun(report: TestOutcome, before: Snapshot, io: H
   const groups = byUnit(report.files, (counts) =>
     counts.file.endsWith(TEST_EXTENSION) ? `${counts.file.slice(0, -TEST_EXTENSION.length)}.fud` : undefined,
   );
-  await recordEach(groups, before, io, (files, hash) => {
+  await recordEach(groups, before, io, (files, hash, unit) => {
+    const tests = before.tests?.get(unit);
     const sum = (key: 'pass' | 'fail' | 'broken'): number => files.reduce((total, counts) => total + counts[key], 0);
     const [passed, failed, broken] = [sum('pass'), sum('fail'), sum('broken')];
     return {
@@ -100,6 +110,7 @@ export async function recordTestRun(report: TestOutcome, before: Snapshot, io: H
       passed,
       total: passed + failed + broken,
       hash,
+      ...(tests !== undefined ? { tests } : {}),
     };
   });
 }

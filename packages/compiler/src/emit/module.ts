@@ -326,10 +326,15 @@ export function pageHintsOf(
   linker: AssetLinker,
 ): readonly EarlyHint[] {
   const urls = sheetUrlsOf(graph, options, linker);
-  if (urls === undefined) return sheets.hints;
+  // The fonts after every sheet, the sheets of the components included (SDD-89 §3.4).
+  if (urls === undefined) return [...sheets.hints, ...sheets.fonts];
   const files = new Set(allComponents(graph).flatMap((c) => urls(c.tag).split(' ').filter((u) => u !== '')));
   for (const hint of sheets.hints) files.delete(hint.href);
-  return [...sheets.hints, ...[...files].map((href): EarlyHint => ({ href, rel: 'preload', as: 'style' }))];
+  return [
+    ...sheets.hints,
+    ...[...files].map((href): EarlyHint => ({ href, rel: 'preload', as: 'style' })),
+    ...sheets.fonts,
+  ];
 }
 
 /** `{ sheets }` for a markup emitter's options when the host publishes files, `{}` otherwise. */

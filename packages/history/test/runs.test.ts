@@ -34,7 +34,7 @@ describe('a green that expires (criterion 8)', () => {
     const { value, diagnostics } = history(p);
     expect(diagnostics).toEqual([]);
     expect(value.map((line) => line.event)).toEqual([
-      { kind: 'tests', verdict: 'pass', passed: 6, total: 6, hash: before.hashes.get(UNIT) },
+      { kind: 'tests', verdict: 'pass', passed: 6, total: 6, hash: before.hashes.get(UNIT), tests: before.tests?.get(UNIT) },
     ]);
     expect((await unitState(UNIT, io)).tests).toEqual({ state: 'pass', passed: 6, total: 6 });
 
@@ -53,7 +53,7 @@ describe('the red of phase 3 (criterion 9)', () => {
     expect(report.summary).toMatchObject({ pass: 0, fail: 6, broken: 0 });
     await recordTestRun(report, before, io);
     expect(history(p).value.map((line) => line.event)).toEqual([
-      { kind: 'tests', verdict: 'red', passed: 0, total: 6, hash: before.hashes.get(UNIT) },
+      { kind: 'tests', verdict: 'red', passed: 0, total: 6, hash: before.hashes.get(UNIT), tests: before.tests?.get(UNIT) },
     ]);
     expect((await unitState(UNIT, io)).tests).toEqual({ state: 'red', passed: 0, total: 6 });
   }, SLOW);
@@ -81,7 +81,7 @@ describe('the red of phase 3 (criterion 9)', () => {
     await recordTestRun(report, before, io);
     // Only the button's six: the service's test went to no history.
     expect(history(p).value.map((line) => line.event)).toEqual([
-      { kind: 'tests', verdict: 'pass', passed: 6, total: 6, hash: before.hashes.get(UNIT) },
+      { kind: 'tests', verdict: 'pass', passed: 6, total: 6, hash: before.hashes.get(UNIT), tests: before.tests?.get(UNIT) },
     ]);
   }, SLOW);
 });

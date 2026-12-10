@@ -108,6 +108,12 @@ export class OffsetMap {
     return segment.srcStart + Math.min(offset - segment.outStart, segment.srcEnd - segment.srcStart);
   }
 
+  /** Whether a position of the synthetic source is markup a `@render` pulled in. */
+  fromSnippet(offset: number): boolean {
+    const segment = this.#at(offset);
+    return segment !== undefined && segment.anchor !== segment.srcStart;
+  }
+
   /** Where each segment starts in the output: the points a source map needs a mapping at. */
   starts(): readonly number[] {
     return this.#segments.map((s) => s.outStart);

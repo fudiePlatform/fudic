@@ -123,6 +123,19 @@ describe('what the reader says, while it is written (criterion 33)', () => {
     expect(await page(`Content-Security-Policy:\n  script-src 'nonce-{nonce}' 'strict-dynamic'\n${rest}`)).toEqual(['FUD1547 Content-Security-Policy']);
   });
 
+  it('the bulb of a FUD1547 on a source removes it, first and before the comments; a missing directive has none', async () => {
+    const rest = "  object-src 'none'\n  base-uri 'none'\n  frame-ancestors 'none'\n";
+    const doc = docOf('page.headers', `Content-Security-Policy:\n  script-src 'self' 'unsafe-eval' 'nonce-{nonce}'\n${rest}`);
+    const [found] = (await serviceOver().provideDiagnostics!(doc, TOKEN)) as Diagnostic[];
+    expect(found!.code).toBe('FUD1547');
+    const actions = await bulbs(serviceOver(), doc, found!.range);
+    expect(actions[0]!.title).toBe("Remove 'unsafe-eval'");
+    expect(applied(doc, actions[0]!)).toContain("  script-src 'self' 'nonce-{nonce}'\n");
+    const missing = docOf('page.headers', `Content-Security-Policy:\n  script-src 'nonce-{nonce}'\n  object-src 'none'\n  base-uri 'none'\n`);
+    const [whole] = (await serviceOver().provideDiagnostics!(missing, TOKEN)) as Diagnostic[];
+    expect((await bulbs(serviceOver(), missing, whole!.range)).map((a) => a.title).filter((t) => t.startsWith('Remove'))).toEqual([]);
+  });
+
   it('a referrer policy that leaves back empty is FUD1549, and this project raises it (criterion 16)', async () => {
     const doc = docOf('page.headers', 'Referrer-Policy: no-referrer\n');
     const found = (await serviceOver().provideDiagnostics!(doc, TOKEN)) as Diagnostic[];
@@ -202,7 +215,9 @@ describe("what the build's needs say, from .fudic/csp-needs.json (criteria 10, 1
     const actions = await bulbs(serviceOver(files), doc, found[0]!.range);
     expect(applied(doc, actions.find((a) => a.title === "Remove 'unsafe-eval'")!)).toContain("  script-src 'self'\n");
     // And a page with nothing that hydrates: its nonce is kept for nothing.
+    // And a page with nothing that hydrates: its nonces, of scripts and of styles, are kept for nothing.
     expect((await page(HEADERS_TEMPLATES.page, files)).filter((d) => d.startsWith('FUD1556'))).toEqual([
+      "FUD1556 'nonce-{nonce}'",
       "FUD1556 'nonce-{nonce}'",
       'FUD1556 fudic',
     ]);
@@ -270,10 +285,15 @@ describe('the bulbs (§3.8)', () => {
     const block = await bulbs(serviceOver(), assetsDoc, rangeOf(assetsDoc, '/fudic-sw.js'));
     expect(applied(assetsDoc, block.find((a) => a.title === 'Remove the line')!)).toBe('/**\n  Cache-Control: no-cache\n');
 
-    const empty = '/fudic-routes.json\n/**\n  Cache-Control: no-cache\n';
-    const emptyDoc = docOf('assets.headers', empty);
-    const alone = await bulbs(serviceOver(), emptyDoc, rangeOf(emptyDoc, '/fudic-routes.json'));
-    expect(applied(emptyDoc, alone.find((a) => a.title === 'Remove the line')!)).toBe('/**\n  Cache-Control: no-cache\n');
+    // A path that shares its block with the path below: only its line goes, the headers stay the other's.
+    const shared = '/fudic-routes.json\n/**\n  Cache-Control: no-cache\n';
+    const sharedDoc = docOf('assets.headers', shared);
+    const alone = await bulbs(serviceOver(), sharedDoc, rangeOf(sharedDoc, '/fudic-routes.json'));
+    expect(applied(sharedDoc, alone.find((a) => a.title === 'Remove the line')!)).toBe('/**\n  Cache-Control: no-cache\n');
+    const last = '/**\n/fudic-routes.json\n  Cache-Control: no-cache\n';
+    const lastDoc = docOf('assets.headers', last);
+    const below = await bulbs(serviceOver(), lastDoc, rangeOf(lastDoc, '/fudic-routes.json'));
+    expect(applied(lastDoc, below.find((a) => a.title === 'Remove the line')!)).toBe('/**\n  Cache-Control: no-cache\n');
 
     const nested = '/**\n  Content-Type: x\n';
     const nestedDoc = docOf('assets.headers', nested);
@@ -357,6 +377,17 @@ describe('the completion (§3.8, criterion 33)', () => {
     const cache = (await complete('assets.headers', '/assets/**\n  Cache-Control: public,\n    max|'))!;
     expect(cache.labels).toEqual(expect.arrayContaining(['max-age', 'immutable', 'no-cache']));
     expect(cache.replaces).toBe('max');
+  });
+
+  it('what HTTP Observatory scores, completed (finding 128): COEP, CORP and the directives of the template', async () => {
+    expect((await complete('page.headers', 'Cross|'))!.labels).toEqual(
+      expect.arrayContaining(['Cross-Origin-Embedder-Policy', 'Cross-Origin-Resource-Policy']),
+    );
+    expect((await complete('page.headers', 'Cross-Origin-Embedder-Policy: |'))!.labels).toEqual(['credentialless', 'require-corp', 'unsafe-none']);
+    expect((await complete('assets.headers', '/**\n  Cross-Origin-Resource-Policy: |'))!.labels).toEqual(['same-origin', 'same-site', 'cross-origin']);
+    expect((await complete('page.headers', 'Content-Security-Policy:\n  style-src-|'))!.labels).toEqual(expect.arrayContaining(['style-src-attr', 'style-src-elem']));
+    expect((await complete('page.headers', 'Content-Security-Policy:\n  form-|'))!.labels).toContain('form-action');
+    expect((await complete('page.headers', "Content-Security-Policy:\n  style-src 'self' |"))!.labels).toContain("'nonce-{nonce}'");
   });
 
   it('nothing in a comment, on a path, in the value of a header it does not know, or with no header above', async () => {

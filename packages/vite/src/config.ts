@@ -63,7 +63,9 @@ export function readProject(root: string, hasSw: boolean, io: ConfigIo): Project
   const { config, diagnostics } = readProjectConfig(root, io);
 
   const errors: FileDiagnostic[] = [...diagnostics];
-  if (hasSw && (config?.id ?? '') === '') {
+  // A malformed file reads as no file: its `id` is not missing, it was not read, and `FUD0725` says why.
+  const malformed = diagnostics.some((d) => d.severity === 'error');
+  if (hasSw && !malformed && (config?.id ?? '') === '') {
     errors.push(FUD0726({ file: CONFIG_FILE }));
   }
 

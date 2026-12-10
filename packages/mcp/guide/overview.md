@@ -35,7 +35,7 @@ and which guide topics exist.
 | `.test.ts` | Unit tests (Vitest, in-process DOM): every prop variant, edge values, event details, server functions and their failures. See `testing`. |
 | `.fudlog` | The history of one piece, next to its `.fud`: approvals, test and criteria runs with their result, `done`. It only grows. Written by the tools, never by hand. |
 | `fudic.json` | What a project declares about itself. Every key, its default and an example: see `config`. |
-| `sw.json` | What the Service Worker caches. Delete it for no Service Worker. See `config`. |
+| `sw.json`, `sw.headers` | What the Service Worker caches, and the headers of `/fudic-sw.js`. An app has them only once it asks: `fudic new --sw`, or later `fudic_generate { kind: "sw" }`. See `config`. |
 | `page.headers`, `sw.headers`, `assets.headers` | The headers of an app's pages (its CSP among them), of its Service Worker and of its static files. What is in them is what is sent. See `config`. |
 
 Generated files, never edited: `fudic-globals.d.ts`, `src/fudic-env.d.ts`, and everything under
@@ -64,9 +64,7 @@ What `fudic_new { name: "app" }` creates (`fudic new app` on the command line):
 app/
 ├── fudic.json            id, kind, prefix, server and browser folders
 ├── package.json          scripts: dev, build, preview, test, spec
-├── sw.json               Service Worker cache policy
 ├── page.headers          the headers of every page: CSP, HSTS, COOP…
-├── sw.headers            the headers of /fudic-sw.js
 ├── assets.headers        the cache of the static files, by path
 ├── vite.config.ts        the fudic() plugin; nothing else to configure
 ├── vitest.config.ts      unit tests
@@ -137,7 +135,7 @@ One folder per component, four files. This is a finished one, documented:
    * title.
    */
   const { title } = props<{
-    /** The heading of the card: one short line. */
+    /** The title of the card: one short line. Not a heading: headings are the page's. */
     title: string;
   }>();
 }
@@ -148,9 +146,9 @@ One folder per component, four files. This is a finished one, documented:
       border: 1px solid #dcdcdc;
       border-radius: 10px;
       padding: 1rem 1.15rem;
-      h2 {
+      .title {
         margin: 0 0 0.35rem;
-        font-size: 1.05rem;
+        font-weight: 600;
       }
     }
   </style>
@@ -159,7 +157,7 @@ One folder per component, four files. This is a finished one, documented:
 <app-card>
   <template shadowrootmode="open">
     <article class="card">
-      <h2>@title</h2>
+      <p class="title">@title</p>
       <slot></slot>
     </article>
   </template>
@@ -275,7 +273,9 @@ not a feature or moved; `FUD1528` an id nothing uses.
 
 ## The guide topics
 
-Call `fudic_guide { topic }` before writing a kind of file for the first time.
+Call `fudic_guide { topic }` before writing a kind of file for the first time. Its answer lists
+the sections of the topic, each with its first sentence; after that, ask only for the section
+you need: `fudic_guide { topic: "components#events" }`. A section stands on its own.
 
 | Topic | Read it before |
 |---|---|

@@ -51,6 +51,16 @@ const CTX: Readonly<Record<string, ApiContext>> = {
 };
 const dts = (id: string): string => emitDeclarations(sources[id]!, index, CTX[id] ?? {});
 
+describe('FudicRouteData: what visit types its data with (finding 103)', () => {
+  it('a route with load adds its pattern to the global, from inside its module', () => {
+    expect(dts('routes/gente').endsWith('\n\n  global {\n    interface FudicRouteData {\n      "/gente": LoadData;\n    }\n  }\n}\n')).toBe(true);
+  });
+
+  it('nothing for a route without load, the error page, or a file that is no route', () => {
+    for (const id of ['routes/blog/[slug]', 'routes/_error', 'components/user-card']) expect(dts(id)).not.toContain('FudicRouteData');
+  });
+});
+
 describe('Calls and Fixtures in the .d.ts of a route (SDD-82 §3.4)', () => {
   const gente = dts('routes/gente');
 
@@ -78,6 +88,17 @@ describe('Calls and Fixtures in the .d.ts of a route (SDD-82 §3.4)', () => {
     expect(blog).toContain('readonly paths?: readonly string[];');
     expect(blog).not.toContain('readonly data?');
     expect(blog).not.toContain('FixtureOf');
+  });
+
+  it('hallazgo 21: a route of several params gives paths as objects by name, one of one param as texts', () => {
+    const docs = app('routes/[lang]/docs/[page]', lines('paths'));
+    const text = emitDeclarations(docs, createApiIndex([...BUILT_INS, docs]), {
+      route: { params: ['lang', 'page'], pattern: '/:lang/docs/:page' },
+    });
+    const entry = '{ readonly lang: string; readonly page: string }';
+    expect(text).toContain(`export type PathsHandler = () => readonly ${entry}[] | Promise<readonly ${entry}[]>;`);
+    expect(text).toContain(`readonly paths?: readonly ${entry}[];`);
+    expect(dts('routes/blog/[slug]')).toContain('export type PathsHandler = () => readonly string[] | Promise<readonly string[]>;');
   });
 
   it('no Fixtures for the error page, nor for a file that is not a route', () => {

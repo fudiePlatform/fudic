@@ -213,6 +213,14 @@ describe('script-body (decision 129)', () => {
     expect(codes(component('<script>alert(1)</script>'))).toContain('FUD0161');
   });
 
+  it('but not in a route or a layout outside every block, where it runs inline (finding 50)', () => {
+    const route = (markup: string) => codes('<link rel="layout" href="./_layout.fud">\n' + markup);
+    expect(route('<script>alert(1)</script>\n<p>x</p>\n')).not.toContain('FUD0161');
+    expect(route('@if (true) {\n<script>alert(1)</script>\n}\n')).toContain('FUD0161');
+    const layout = '<!DOCTYPE html><html><head><script>a()</script></head><body>@RenderBody()</body></html>';
+    expect(codes(layout)).not.toContain('FUD0161');
+  });
+
   it('leaves the supported shapes alone: `src`, and an empty tag', () => {
     // The whole point of the rule: `src` is how code reaches a page, and it survives emit.
     expect(codes(component('<script src="/probe.js"></script>'))).not.toContain('FUD0161');

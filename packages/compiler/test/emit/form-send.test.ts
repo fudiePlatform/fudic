@@ -129,7 +129,15 @@ describe('form:= (criterion 26, its compile part)', () => {
       ),
     )!;
     expect(code).toMatch(/\$dom\.event\(\$n\d+, "fudic:result", \(\$event\) => hecho\(\$event\.detail\)\)/u);
-    expect(code).toMatch(/\$dom\.event\(\$n\d+, "fudic:error", \(\$event\) => fallo\(\$event\.detail\)\)/u);
+    expect(code).toContain('"fudic:error", ($event) => { $event.preventDefault(); return (($event) => fallo($event.detail))($event); }');
+  });
+
+  it('finding 144: a @fudic:error takes the error, so it cancels the event; fudic:result is not cancelled', () => {
+    const code = chunk(
+      route(server, '    function hecho(p) {}\n    function fallo(e) {}', '<form control=@userForm form:=@save @fudic:result=@hecho @fudic:error=@fallo($event)><button>ok</button></form>', neutral),
+    )!;
+    expect(code).toContain('"fudic:error", ($event) => { $event.preventDefault(); return (($event) => fallo($event))($event); }');
+    expect(code).toMatch(/"fudic:result", \(\$event\) => hecho\(\$event\.detail\)\)/u);
   });
 
   it('with a call, the event is $event as before (SDD-72 criterion 3)', () => {

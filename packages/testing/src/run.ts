@@ -235,8 +235,7 @@ function failedTest(root: string, file: string, test: TestCase, errors: readonly
       // An assertion made outside every test file (in a helper's timer) has no line of the test.
       at: place?.at ?? { file, line: 1, column: 1 },
       quote: place?.quote ?? '',
-      ...textOf('expected', error.expected),
-      ...textOf('actual', error.actual),
+      ...assertionTexts(error),
       message: firstLine(error.message),
     };
   }
@@ -249,9 +248,23 @@ function failedTest(root: string, file: string, test: TestCase, errors: readonly
   };
 }
 
-/** `expected` or `actual` as vitest serialized it, when it did. */
-function textOf<K extends 'expected' | 'actual'>(key: K, value: unknown): { [P in K]?: string } {
-  return typeof value === 'string' ? ({ [key]: value } as { [P in K]?: string }) : {};
+/** How chai words a negated assertion: `expected null not to be null`. */
+const NEGATED = /^expected .* not to /u;
+
+/** `expected` or `actual` as vitest serialized it, when it did; `prefix` before it. */
+function textOf<K extends 'expected' | 'actual'>(key: K, value: unknown, prefix = ''): { [P in K]?: string } {
+  return typeof value === 'string' ? ({ [key]: `${prefix}${value}` } as { [P in K]?: string }) : {};
+}
+
+/**
+ * What an assertion expected and got, as vitest serialized them. A negated one says what it
+ * did not want: `.not.toBeNull()` expected `not null`, not `null` (finding 120).
+ */
+export function assertionTexts(error: Pick<ReportedError, 'expected' | 'actual' | 'message'>): { expected?: string; actual?: string } {
+  return {
+    ...textOf('expected', error.expected, NEGATED.test(firstLine(error.message)) ? 'not ' : ''),
+    ...textOf('actual', error.actual),
+  };
 }
 
 /** The first frame of the stack inside a test file of the project, and that line of it. */

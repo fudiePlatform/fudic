@@ -115,7 +115,7 @@ export interface FixtureLine {
   readonly kinds: readonly HeaderKind[];
   readonly param: 'fixture' | 'value' | 'url';
   readonly many: boolean;
-  /** The group of a page's or a flow's fixture it names into; absent for `props`, `path` and `url`. */
+  /** The group of the fixture it names into; absent for `props`, `path` and `url`. */
   readonly group?: GroupKey;
 }
 
@@ -124,7 +124,7 @@ export const FIXTURE_LINES: Readonly<Record<string, FixtureLine>> = {
   props: { kinds: ['component'], param: 'fixture', many: false },
   data: { kinds: ['page'], param: 'fixture', many: true, group: 'data' },
   answers: { kinds: ['page', 'flow'], param: 'fixture', many: true, group: 'calls' },
-  services: { kinds: ['page', 'flow'], param: 'fixture', many: false, group: 'services' },
+  services: { kinds: ['component', 'page', 'flow'], param: 'fixture', many: false, group: 'services' },
   path: { kinds: ['page'], param: 'value', many: false },
   url: { kinds: ['page', 'flow'], param: 'url', many: false },
 };
@@ -321,10 +321,11 @@ const LINE_CHECKS: Readonly<Record<string, (term: TermLine, env: Env) => void>> 
   },
 };
 
-/** The fixture of a page or a flow; undefined, after `FUD0953`, when there is no file. */
+/** The fixture of a component, a page or a flow; undefined, after `FUD0953`, when there is no file. */
 function fixturesOf(term: TermLine, env: Env): Fixtures | undefined {
-  const owner = env.subject.page ?? env.subject.flow;
-  // A page that is not there has its own error, and nothing to look the fixture up in.
+  const { component, page, flow } = env.subject;
+  const owner = component === undefined ? (page ?? flow) : { fixture: `${component.tag}.fixture.ts`, fixtures: env.ctx.fixtures(component.tag) };
+  // What is not there has its own error, and nothing to look the fixture up in.
   if (owner === undefined) return undefined;
   if (owner.fixtures === undefined) {
     out(env, FUD0953({ span: term.name.span, fixture: owner.fixture.slice(owner.fixture.lastIndexOf('/') + 1) }));

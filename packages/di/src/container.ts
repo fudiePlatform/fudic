@@ -31,6 +31,8 @@ export interface ContainerState extends Container {
    * the other's values.
    */
   readonly seed: Record<string, unknown>;
+  /** The containers made from this one and not destroyed yet: what `destroy` reaches. */
+  readonly children: Set<ContainerState>;
   alive: boolean;
 }
 
@@ -56,6 +58,7 @@ export function createRoot(seed?: Readonly<Record<string, unknown>>): Container 
     registry: new Map(),
     instances: new Map(),
     seed: { ...seed },
+    children: new Set(),
     alive: true,
   };
   return node;
@@ -63,14 +66,30 @@ export function createRoot(seed?: Readonly<Record<string, unknown>>): Container 
 
 /** A child container. `label` is for messages only; it takes no part in resolution. */
 export function createChild(parent: Container, label: string): Container {
+  const from = live(parent);
   const node: ContainerState = {
     label,
-    parent: state(parent),
+    parent: from,
     registry: new Map(),
     instances: new Map(),
     seed: {},
+    children: new Set(),
     alive: true,
   };
+  from.children.add(node);
+  return node;
+}
+
+/**
+ * The container, opened, if it is still alive. Every entry that takes a container goes
+ * through here: a destroyed one neither resolves, nor registers, nor publishes, nor has
+ * children, because whatever it handed out is already gone.
+ */
+export function live(container: Container): ContainerState {
+  const node = state(container);
+  if (!node.alive) {
+    throw new Error(`container "${node.label}" is destroyed`);
+  }
   return node;
 }
 
@@ -85,9 +104,14 @@ export function rootOf(container: ContainerState): ContainerState {
   return node;
 }
 
-/** Release a container's instances. Idempotent. */
+/**
+ * Release a container's instances, and those of every container made from it: a child
+ * resolves through its parent, so it cannot outlive it. Idempotent.
+ */
 export function destroy(container: Container): void {
   const node = state(container);
+  for (const child of node.children) destroy(child);
   node.instances.clear();
   node.alive = false;
+  node.parent?.children.delete(node);
 }

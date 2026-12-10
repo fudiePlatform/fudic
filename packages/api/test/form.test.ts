@@ -180,3 +180,11 @@ describe('forms (SDD §3.6)', () => {
     ]);
   });
 });
+
+describe('hallazgo 43: an option without its value says which ones it takes', () => {
+  it('`validate-on` and `validity` alone list their values', () => {
+    const message = (text: string): string => parseApi(text).diagnostics[0]!.message;
+    expect(message('form f\n  validate-on\n  a  str')).toBe('`validate-on` needs a value: `submit`, `blur`, `input`');
+    expect(message('form f\n  validity\n  a  str')).toBe('`validity` needs a value: `rules`, `interacted`');
+  });
+});

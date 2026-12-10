@@ -1,0 +1,77 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Desde un chat · Fudic</title>
+  <meta name="description" content="Desde un chat, como Claude en la web, el MCP de Fudic trabaja igual que con un agente. Cambian dos cosas: trae sus herramientas de ficheros y lo que construye el modelo se ve en la conversación.">
+  <link rel="canonical" href="https://fudic.dev/mcp/connect/chat">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Desde un chat · Fudic">
+  <meta property="og:description" content="El MCP de Fudic desde un chat: sus herramientas de ficheros, la pieza en la conversación y la app en una URL.">
+  <meta property="og:url" content="https://fudic.dev/mcp/connect/chat">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render mcpNav("chat")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#files">Los ficheros</a></li>
+        <li><a href="#see">Ver lo que construye</a></li>
+        <li><a href="#start">La primera petición</a></li>
+        <li><a href="#standard">El estándar</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Desde un chat</h1>
+
+<p>Desde un chat, como Claude en la web, se construye igual que con un agente: los mismos pasos y las mismas aprobaciones. Cambian dos cosas. El MCP trae sus propias herramientas para tus ficheros, y lo que construye el modelo se ve dentro de la conversación.</p>
+
+<p>Un chat se conecta desde los servidores de quien lo ofrece, así que necesita llegar hasta el proyecto en tu ordenador. Cómo se hace se explicará aquí cuando esté listo para usarse.</p>
+
+<h2 id="files">Los ficheros</h2>
+
+<p>Un chat no puede leer ni escribir en tu ordenador, así que el MCP añade tres herramientas que solo existen en un chat. <a href="/mcp/tools/files"><code>fudic_files</code></a> lista los ficheros del proyecto, <a href="/mcp/tools/read"><code>fudic_read</code></a> lee uno y <a href="/mcp/tools/write"><code>fudic_write</code></a> lo escribe. Las tres trabajan solo dentro de la carpeta del proyecto.</p>
+
+<p><code>fudic_write</code> responde en el momento con los errores de lo que acaba de escribir, así que el modelo los ve y los corrige sin pedirlo:</p>
+
+<ui-code>
+<pre><code>&#123;
+  "written": "src/routes/index.fud",
+  "diagnostics": [
+    &#123;
+      "code": "FUD0907",
+      "message": "this name is not available to the view: …",
+      "at": "src/routes/index.fud:7:6",
+      "quote": "&lt;h1&gt;@@title&lt;/h1&gt;",
+      …
+    &#125;
+  ],
+  …
+  "next": "Fix FUD0907 at src/routes/index.fud:7:6, then run fudic_check again."
+&#125;</code></pre>
+</ui-code>
+
+<h2 id="see">Ver lo que construye</h2>
+
+<p>Cuando pides ver un componente, el chat lo dibuja dentro de la conversación. Cuando pides ver la app entera, el modelo te da una URL que se abre en el navegador o en el móvil, y lo que escribe después se ve sin recargar.</p>
+
+<h2 id="start">La primera petición</h2>
+
+<p>El MCP trae una petición ya escrita, <em>New fudic app</em>, que aparece en el menú del chat. Elegirla es pedirle al modelo que mire el proyecto y te pregunte solo lo que necesita. También puedes pedirlo con tus palabras, y a partir de ahí la conversación sigue <a href="/mcp/#steps">los pasos de siempre</a>.</p>
+
+<h2 id="standard">El estándar</h2>
+
+<ul>
+  <li><a href="https://modelcontextprotocol.io/extensions/apps/overview" target="_blank" rel="noopener">MCP Apps</a>: la extensión con la que un chat dibuja la pieza dentro de la conversación.</li>
+  <li><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Custom connectors</a>: cómo se añade un servidor MCP remoto a Claude.</li>
+</ul>
+
+@render pager(prev: "/mcp/connect", prevTitle: "Desde un agente", next: "/mcp/phases", nextTitle: "Las fases de una pieza")

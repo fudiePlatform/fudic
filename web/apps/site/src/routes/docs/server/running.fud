@@ -1,0 +1,104 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>El servidor · Fudic</title>
+  <meta name="description" content="El servidor de Fudic: un Request entra y una Response sale, con el mismo código en desarrollo, en la preview y en producción, y cómo se monta en Node.">
+  <link rel="canonical" href="https://fudic.dev/docs/server/running">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="El servidor · Fudic">
+  <meta property="og:description" content="El mismo servidor en desarrollo, en la preview y en producción.">
+  <meta property="og:url" content="https://fudic.dev/docs/server/running">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("server-running")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#what">Un Request, una Response</a></li>
+        <li><a href="#dev">Desarrollo y preview</a></li>
+        <li><a href="#node">En producción, en Node</a></li>
+        <li><a href="#serve">serve, en fudic.json</a></li>
+        <li><a href="#other">Otros entornos y otros lenguajes</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>El servidor</h1>
+
+<h2 id="what">Un <code>Request</code>, una <code>Response</code></h2>
+
+<p>El servidor de una app de Fudic, <code>@@fudic/server</code>, recibe un <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank" rel="noopener"><code>Request</code></a> estándar y devuelve una <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank" rel="noopener"><code>Response</code></a>, o <code>null</code> si la petición no es suya, por ejemplo la de un fichero estático:</p>
+
+<ui-code>
+<pre><code>import &#123; createServer &#125; from "@@fudic/server";
+import &#123; staticPages &#125; from "@@fudic/server/node";
+import &#123; config, createApp &#125; from "./.fudic/edge/server.mjs";
+
+const server = createServer(createApp(&#123; prerendered: staticPages("dist") &#125;), config);
+const response = await server.fetch(request);</code></pre>
+</ui-code>
+
+<p><code>server.mjs</code> lo escribe el build: es la app, con sus rutas, sus contratos y sus handlers. <code>prerendered</code> le dice dónde leer las páginas que ya pintó el build. Es el mismo código en desarrollo, en la preview y en producción.</p>
+
+<p id="order">Responde a las funciones de servidor, a los datos de las páginas, a la página de error y a las páginas, que salen prerenderizadas o pintadas en el momento (<a href="/docs/routing/rendering">Cuándo se pinta: los modos</a>).</p>
+
+<h2 id="dev">Desarrollo y preview</h2>
+
+<ul>
+  <li><strong><code>fudic dev</code></strong> arranca todas las apps del workspace en un puerto (5173), pinta cada página en cada petición y enseña los errores de los handlers en el navegador, con la línea de tu <code>.ts</code>.</li>
+  <li id="preview"><strong><code>fudic build</code> y después <code>fudic preview</code></strong> sirven lo construido igual que producción. Es donde se mide de verdad, con Lighthouse por ejemplo.</li>
+</ul>
+
+<h2 id="node">En producción, en Node</h2>
+
+<p><code>@@fudic/server/node</code> trae lo necesario para montarlo sobre <code>node:http</code>:</p>
+
+<ul>
+  <li><code>nodeApp(server, dir)</code>: la app entera. Responde con las páginas, después con los ficheros del build y, al final, con la página de error para lo que nadie ha respondido.</li>
+  <li><code>staticPages(dir)</code>: las páginas que el build dejó prerenderizadas.</li>
+  <li><code>diskSpool()</code>: guarda en disco los ficheros que se suben, en vez de en memoria.</li>
+</ul>
+
+<p>El orden de <code>nodeApp</code> es el único que funciona: con la página de error antes que los ficheros, una pestaña abierta en <code>/robots.txt</code> pide HTML y recibe la página de error. Si montas las piezas a mano (<a href="/docs/reference/server#node">Referencia</a>), respeta ese orden.</p>
+
+<p>El puerto y el secreto de <code>csrf</code> vienen del entorno. El secreto solo hace falta con <code>token true</code>, y suele ir en <code>FUDIC_SECRET</code>.</p>
+
+<h2 id="serve"><code>serve</code>, en <code>fudic.json</code></h2>
+
+<ui-code>
+<pre><code>&#123;
+  "serve": &#123;
+    "trustProxy": true,
+    "uploads": &#123; "maxFileSize": "50mb", "maxFiles": 10 &#125;
+  &#125;
+&#125;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>trustProxy</code></strong>: detrás de un proxy, la URL pública sale de las cabeceras <code>Forwarded</code>. Actívalo solo detrás de un proxy en el que confíes. Si llegan esas cabeceras y está apagado, el servidor lo avisa una vez con <a href="/docs/reference/diagnostics/FUD1604"><code>FUD1604</code></a>: tu app cree que va por HTTP y no manda HSTS. Si no hay proxy delante, ignora el aviso, porque cualquier cliente puede mandar esas cabeceras.</li>
+  <li><strong><code>uploads</code></strong>: los límites de una subida (<a href="/docs/forms/files#limits">Ficheros</a>).</li>
+</ul>
+
+<h2 id="other">Otros entornos y otros lenguajes</h2>
+
+<p>Como recibe un <code>Request</code> y devuelve una <code>Response</code>, el servidor puede correr sin Node, en Deno, Bun o el edge. Hoy, el único adaptador con piezas propias es el de Node.</p>
+
+<p>El contrato está pensado para que otro lenguaje pueda cumplirlo: la vista solo admite lo que se traduce igual a otros lenguajes, el formato binario de las llamadas está documentado (<a href="/docs/server/functions#wire">Cómo viaja una llamada</a>) y el servidor manda códigos de error, nunca textos. Pero hoy el único servidor que existe es el de TypeScript.</p>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank" rel="noopener"><code>Request</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank" rel="noopener"><code>Response</code></a>: lo que entra y lo que sale del servidor.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Forwarded" target="_blank" rel="noopener"><code>Forwarded</code></a>: la cabecera que lee <code>trustProxy</code>.</li>
+</ul>
+
+@render pager(prev: "/docs/server/session", prevTitle: "Sesión y cookies", next: "/docs/routing", nextTitle: "Rutas por carpetas")

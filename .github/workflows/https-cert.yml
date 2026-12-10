@@ -1,0 +1,72 @@
+# SDD-90 §4.2.1, criterion 16: the development certificate on the three systems. Started by hand.
+# Linux runs the Docker script (with and without the NSS tools). Windows and macOS have no one to
+# confirm the user's store, so the certificate is trusted in the machine's store as an
+# administrator, and the rest is checked with the CLI, curl and the browsers in headless mode.
+name: https-cert
+
+on:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/https-cert/run.sh
+
+  windows-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      URL: https://localhost:4173/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter "@fudic/cli..." --filter "@fudic/example-basic..." build
+
+      - name: fudic cert
+        run: node packages/cli/dist/bin.js cert
+
+      - name: Trust it in the machine's store (no prompt)
+        run: |
+          crt="$HOME/.fudic/https/localhost.crt"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            certutil -addstore Root "$(cygpath -w "$crt")"
+          else
+            sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain "$crt"
+          fi
+
+      - name: fudic cert --check
+        run: node packages/cli/dist/bin.js cert --check
+
+      - name: fudic preview --https
+        working-directory: examples/basic
+        run: |
+          node ../../packages/cli/dist/bin.js preview --https > "$RUNNER_TEMP/preview.log" 2>&1 &
+          for _ in $(seq 1 90); do grep -q "ready in" "$RUNNER_TEMP/preview.log" && break; sleep 1; done
+          cat "$RUNNER_TEMP/preview.log"
+
+      - name: curl
+        run: curl -sSf --http2 -o /dev/null -w "%{http_version} %{http_code}\n" "$URL"
+
+      - name: Chrome and Firefox
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            chrome="C:/Program Files/Google/Chrome/Application/chrome.exe"
+            firefox="C:/Program Files/Mozilla Firefox/firefox.exe"
+          else
+            chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+            firefox="/Applications/Firefox.app/Contents/MacOS/firefox"
+          fi
+          node scripts/https-cert/browser.mjs chrome "$chrome" "$URL"
+          node scripts/https-cert/browser.mjs firefox "$firefox" "$URL"

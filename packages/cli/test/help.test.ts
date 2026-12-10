@@ -46,9 +46,12 @@ Add to a project
   generate layout <name>          a layout and its unit test
   generate app <name>             another app in the workspace
   generate lib <name>             a component library in the workspace
-  generate guide [name]           the style guide: tokens, a font, a favicon and a sheet per element
+  generate guide                  every file of the style guide, to change (guide eject --all)
   generate service <name>         a service you can inject
   generate form <name>            a form and its unit test
+  generate pipe <name>            a pipe: its contract, its implementation and its unit test
+  generate middleware <name>      a middleware: its .fudapi and the halves it declares
+  generate rule <name>            a validation rule: its .fudapi and its check
   generate style <name>           a global stylesheet of the project
   generate snippet <file> <name>  a snippet in a file of snippets, and its unit test
   generate spec <component|route> the .fudspec criteria of a component or a page and their fixture
@@ -57,17 +60,24 @@ Add to a project
   generate api <piece>            the server of a route or a component: its .fudapi and handler
   generate showcase [<library>]   a page per component that shows each case of its fixture
   generate error-page             the error page: an app's own, or the one a library offers its apps
+  generate sw                     the Service Worker of an app: its sw.json and sw.headers
   add <module>                    an optional module (di, forms, http, i18n) or a library of the workspace
 
 Run
   dev                             serve every app on one port, each under its base URL
   preview                         the same, with each app's build
+  build                           build every app, or the one you are in, into its dist/
   test                            run the unit tests
   spec                            run the .fudspec criteria in a browser
+  cert                            the certificate for localhost that dev and preview --https use
 
 Maintain
-  fmt [path…]                     format .fud and .fudspec files
+  fmt [path…]                     format .fud, .fudspec and .fudapi files
   translate                       extract the texts to translate into src/locales/
+
+Style guide
+  guide list                      the pieces of the guide, and where each comes from
+  guide eject [piece…]            copy pieces into the project to change them
 
 History of a piece
   approve <piece>                 approve its criteria and props
@@ -86,7 +96,7 @@ Examples
   fudic g lib ui
   fudic g component button --project ui
 
-"fudic <command> --help" shows its options. g = generate.
+"fudic <command> --help" shows its options. g = generate. fudic --version prints the version.
 `;
 
 const COMPONENT = `fudic generate component <name>                         alias: fudic g c
@@ -105,6 +115,7 @@ Options
   --slot             put a <slot> in the markup
   --no-style         no <style>
   --in <file>        also link it from that page or layout; repeatable
+  --purpose <text>   what it is for, in one sentence: the first line of its .fudlog
   --dry-run          show what it would create; writes nothing
   --force            overwrite files that already exist
 
@@ -117,7 +128,7 @@ Examples
 const GENERATE_TEST = `
 error  fudic does not generate "test" on its own
        a component comes with its unit test:   fudic g component button
-       it generates: component, page, layout, app, lib, guide, service, form, pipe, style, snippet, spec, flow, term, api, showcase, error-page
+       it generates: component, page, layout, app, lib, guide, service, form, pipe, middleware, rule, style, snippet, spec, flow, term, api, showcase, error-page, sw
 
 "fudic generate --help" for more.
 `;
@@ -130,6 +141,18 @@ describe('fudic · fudic --help (§6.1)', () => {
       expect(out).toBe(GENERAL);
       expect(err).toBe('');
     }
+  });
+
+  it('--version and -v print the version alone (CLI-15)', async () => {
+    for (const argv of [['--version'], ['-v']]) {
+      const { code, out, err } = await output(argv);
+      expect(code).toBe(0);
+      expect(out).toBe(`${VERSION}
+`);
+      expect(err).toBe('');
+    }
+    // With --help, the help wins.
+    expect((await output(['--version', '--help'])).out).toBe(GENERAL);
   });
 
   it('is the text GENERAL_HELP exports', () => {
@@ -169,6 +192,7 @@ describe('fudic <command> --help (§6.6)', () => {
       [['g', 'api', '--help'], 'generate api'],
       [['g', 'showcase', '--help'], 'generate showcase'],
       [['g', 'error-page', '--help'], 'generate error-page'],
+      [['g', 'sw', '--help'], 'generate sw'],
       [['fmt', '--help'], 'fmt'],
       [['translate', '--help'], 'translate'],
       [['frobnicate', '--help'], null],
@@ -192,8 +216,11 @@ describe('fudic <command> --help (§6.6)', () => {
     'generate lib',
     'generate spec',
     'generate pipe',
+    'generate middleware',
+    'generate rule',
     'generate term',
     'generate error-page',
+    'generate sw',
     'fmt',
     'translate',
     'approve',
@@ -263,7 +290,7 @@ describe('a usage error (§6.8)', () => {
   it('points an unknown command at the general help', () => {
     const parsed = parseArgs(['frobnicate']);
     expect(parsed.kind === 'error' && formatUsageError(parsed)).toBe(
-      '\nerror  unknown command "frobnicate"\n       the commands are: new, generate (g), add, dev, preview, test, spec, fmt, translate, approve, accept, history\n\n"fudic --help" for more.\n',
+      '\nerror  unknown command "frobnicate"\n       the commands are: new, generate (g), add, dev, preview, build, test, spec, fmt, translate, guide, approve, accept, history, cert\n\n"fudic --help" for more.\n',
     );
   });
 
@@ -285,8 +312,8 @@ describe('a usage error (§6.8)', () => {
       [['translate', 'es'], 'translate', 'fudic translate takes no argument: "es"', 'it translates the app you are in, or the one --project names'],
       [['new'], 'new', 'fudic new needs a project name', 'e.g. fudic new shop'],
       [['new', 'shop', '--pm', 'bun'], 'new', 'unknown package manager "bun"', 'use --pm pnpm, npm or yarn'],
-      [['g'], 'generate', 'fudic generate needs to know what to generate', 'it generates: component, page, layout, app, lib, guide, service, form, pipe, style, snippet, spec, flow, term, api, showcase, error-page'],
-      [['g', 'widget', 'x'], 'generate', 'fudic does not generate "widget"', 'it generates: component, page, layout, app, lib, guide, service, form, pipe, style, snippet, spec, flow, term, api, showcase, error-page'],
+      [['g'], 'generate', 'fudic generate needs to know what to generate', 'it generates: component, page, layout, app, lib, guide, service, form, pipe, middleware, rule, style, snippet, spec, flow, term, api, showcase, error-page, sw'],
+      [['g', 'widget', 'x'], 'generate', 'fudic does not generate "widget"', 'it generates: component, page, layout, app, lib, guide, service, form, pipe, middleware, rule, style, snippet, spec, flow, term, api, showcase, error-page, sw'],
       [['g', 'c'], 'generate component', 'fudic generate component needs a name', 'e.g. fudic g component button'],
       [['g', 'p'], 'generate page', 'fudic generate page needs a name', 'e.g. fudic g page about'],
       [['g', 'l'], 'generate layout', 'fudic generate layout needs a name', 'e.g. fudic g layout docs'],
@@ -294,6 +321,9 @@ describe('a usage error (§6.8)', () => {
       [['g', 'lib'], 'generate lib', 'fudic generate lib needs a name', 'e.g. fudic g lib ui'],
       [['g', 's'], 'generate spec', 'fudic generate spec needs a name', 'e.g. fudic g spec button'],
       [['g', 'pipe'], 'generate pipe', 'fudic generate pipe needs a name', 'e.g. fudic g pipe truncate'],
+      [['g', 'middleware'], 'generate middleware', 'fudic generate middleware needs a name', 'e.g. fudic g middleware auth'],
+      [['g', 'rule'], 'generate rule', 'fudic generate rule needs a name', 'e.g. fudic g rule alias-taken'],
+      [['g', 'rule', 'x', '--runs', 'nope'], 'generate rule', 'unknown place to run "nope"', 'use --runs both, server or remote'],
       [['g', 't'], 'generate term', 'fudic generate term needs a name', 'e.g. fudic g term then cart-has'],
       [['g', 't', 'when'], 'generate term', 'fudic generate term needs a name', 'e.g. fudic g term when cart-has'],
       [['g', 'api'], 'generate api', 'fudic generate api needs', 'e.g. fudic g api src/components/button'],
@@ -309,19 +339,22 @@ describe('a usage error (§6.8)', () => {
 
   it('lists the flags the command takes under an unknown one', () => {
     const cases: readonly (readonly [readonly string[], Topic, string])[] = [
-      [['g', 'c', 'x', '--zz'], 'generate component', '--project, --dir, --in, --no-style, --slot, --skip-test, --skip-spec, --dry-run, --force'],
-      [['g', 'p', 'x', '--zz'], 'generate page', '--project, --dir, --layout, --server, --sections, --skip-test, --dry-run, --force'],
-      [['g', 'l', 'x', '--zz'], 'generate layout', '--project, --dir, --sections, --no-head, --skip-test, --dry-run, --force'],
-      [['g', 'a', 'x', '--zz'], 'generate app', '--dir, --id, --prefix, --no-sw, --uses, --base, --layout, --locale, --dry-run, --force'],
+      [['g', 'c', 'x', '--zz'], 'generate component', '--project, --dir, --in, --no-style, --slot, --skip-test, --skip-spec, --purpose, --dry-run, --force'],
+      [['g', 'p', 'x', '--zz'], 'generate page', '--project, --dir, --layout, --server, --sections, --skip-test, --purpose, --dry-run, --force'],
+      [['g', 'l', 'x', '--zz'], 'generate layout', '--project, --dir, --sections, --no-head, --no-style, --skip-test, --dry-run, --force'],
+      [['g', 'a', 'x', '--zz'], 'generate app', '--dir, --id, --prefix, --sw, --uses, --base, --layout, --locale, --dry-run, --force'],
       [['g', 'pipe', 'x', '--zz'], 'generate pipe', '--project, --on, --dry-run, --force'],
+      [['g', 'middleware', 'x', '--zz'], 'generate middleware', '--project, --client, --server, --dry-run, --force'],
+      [['g', 'rule', 'x', '--zz'], 'generate rule', '--project, --runs, --dry-run, --force'],
       [['g', 'lib', 'x', '--zz'], 'generate lib', '--dir, --prefix, --uses, --dry-run, --force'],
       [['g', 's', 'x', '--zz'], 'generate spec', '--project, --dry-run, --force'],
       [['g', 't', 'then', 'x', '--zz'], 'generate term', '--project, --param, --dry-run, --force'],
       [['g', 'api', 'x', '--zz'], 'generate api', '--project, --dry-run, --force'],
       [['g', 'showcase', 'ui', '--zz'], 'generate showcase', '--app, --dry-run, --force'],
+      [['g', 'sw', '--zz'], 'generate sw', '--project, --dry-run, --force'],
       [['fmt', '--zz'], 'fmt', '--check, --print-width, --tab-width, --use-tabs, --quote, --end-of-line, --dry-run, --force'],
       [['translate', '--zz'], 'translate', '--project, --dry-run, --force'],
-      [['new', 'x', '--zz'], 'new', '--pm, --no-install, --no-git, --no-sw, --layout, --target, --id, --prefix, --workspace, --app, --uses, --lib, --locale, --dry-run, --force'],
+      [['new', 'x', '--zz'], 'new', '--pm, --no-install, --no-git, --sw, --layout, --target, --id, --prefix, --workspace, --app, --uses, --lib, --locale, --bare, --dry-run, --force'],
     ];
     for (const [argv, topic, flags] of cases) {
       expect(usage(argv), argv.join(' ')).toEqual({ message: expect.stringContaining('unknown flag --zz'), hints: [`it takes: ${flags}`], topic });
