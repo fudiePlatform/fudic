@@ -590,6 +590,73 @@ export const CHECKS = {
       ],
     },
   ],
+  middlewares: [
+    {
+      path: '/',
+      contains: [
+        '<h1>Home</h1><button type="button">Read the secret</button><button type="button">Sign in as Ana</button><p></p><p role="alert"></p>',
+      ],
+    },
+    {
+      path: '/_fudic/fn/routes/index/secret',
+      request: { 'fud-sig': '0901470f' },
+      status: 401,
+      contains: ['Sign in first.'],
+      absent: ['The code is 42'],
+    },
+    {
+      path: '/_fudic/fn/routes/index/secret',
+      request: { 'fud-sig': '0901470f', cookie: 'session=Ana' },
+      contains: ['The code is 42, Ana.'],
+      headers: { 'cache-control': 'private, no-store' },
+    },
+  ],
+  pipes: [
+    {
+      path: '/',
+      contains: [
+        '<title>Pipes in five minutes</title>',
+        '<h1>Pipes in five minutes</h1><p><span class="avatar">AL</span> By ada lovelace, on November 26, 2026</p><p>Tags: views, server, and i18n</p>',
+      ],
+    },
+  ],
+  session: [
+    { path: '/', contains: ['<h1>Home</h1> <p>Nobody is signed in.</p>'] },
+    {
+      path: '/',
+      request: { cookie: 'session=Ana' },
+      contains: ['<h1>Home</h1> <p>Hello, Ana.</p>'],
+      headers: { 'cache-control': 'private, no-store' },
+    },
+    {
+      path: '/_fudic/data/',
+      request: { cookie: 'session=Luis' },
+      contains: ['Luis'],
+      headers: { 'cache-control': 'private, no-store' },
+    },
+  ],
+  'live-search': [
+    {
+      path: '/',
+      contains: [
+        '<h1>Shop</h1><input type="search" aria-label="Search"><p aria-live="polite"></p>',
+        '<li>Green tea</li> <!----> <li>Black tea</li> <!----> <li>Coffee</li> <!----> <li>Mate</li>',
+        '<script type="application/json" id="fud-data">[[[1,"Green tea"],[2,"Black tea"],[3,"Coffee"],[4,"Mate"]]]',
+      ],
+      findings: ['82'],
+    },
+    {
+      path: '/_fudic/fn/routes/index/search?q=tea',
+      request: { 'fud-sig': '04f5593b' },
+      contains: ['Green tea', 'Black tea'],
+      absent: ['Coffee', 'Mate'],
+    },
+  ],
+  'production-server': [
+    { path: '/', contains: ['<h1>Home</h1><p>Rendered by the server at 20'] },
+    { path: '/about', contains: ['<h1>About</h1>'] },
+    { path: '/nope', status: 404, contains: ['<title>404 Not Found</title>'] },
+  ],
   'security-headers': [
     {
       path: '/',

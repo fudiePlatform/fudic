@@ -55,7 +55,7 @@
 <p>Un middleware es código que envuelve a una llamada: hace algo antes, la deja seguir y puede hacer algo después. Los middlewares de una llamada forman su <strong>cadena</strong>. Crea la app, el contrato de la página de inicio y la cadena global:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud
 npx fudic add http</code></pre>
@@ -63,6 +63,8 @@ npx fudic add http</code></pre>
 
 <pre class="output"><code>Updated my-app
   src/http.fudapi: the chain every server function goes through</code></pre>
+
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>fudic g api</code> le da su contrato y su código de servidor, y <code>fudic add http</code> escribe la cadena global:</p>
 
 <ui-code .path="src/http.fudapi">
 <pre><code># The global chain: csrf refuses a call another site's page makes with the user's cookies.
@@ -74,7 +76,17 @@ chain
 
 <h2 id="declare">2. Escribe el middleware</h2>
 
-<p>Un middleware se declara en un <code>.fudapi</code>, por convención en <code>src/middlewares/</code>. Este solo tiene mitad de servidor, y deja en el <code>ctx</code> un <code>user</code>, que <code>adds</code> declara con su tipo:</p>
+<p>Un middleware se declara en un <code>.fudapi</code>, en <code>src/middlewares/</code>, y su código va aparte. La CLI crea los dos ficheros:</p>
+
+<ui-code>
+<pre><code>npx fudic g middleware auth</code></pre>
+</ui-code>
+
+<pre class="output"><code>Created middleware auth in my-app
+  src/middlewares/auth.fudapi       the declaration: its halves, and what it adds to ctx
+  src/server/middlewares/auth.ts    the server half: around the handler, it can refuse the call</code></pre>
+
+<p>Sin opciones, el middleware solo tiene mitad de servidor. Este deja en el <code>ctx</code> un <code>user</code>, que <code>adds</code> declara con su tipo:</p>
 
 <ui-code .path="src/middlewares/auth.fudapi">
 <pre><code># Who is calling. The server half reads the session cookie and leaves the user in ctx.
@@ -84,9 +96,9 @@ middleware auth
     user  str</code></pre>
 </ui-code>
 
-<p>Su mitad de servidor va en <code>src/server</code>. Recibe el <code>ctx</code> y <code>next</code>, la llamada que envuelve: sin cookie lanza <code>unauthorized</code>, un <code>401</code>, y con ella sigue con el usuario en el <code>ctx</code>:</p>
+<p>La mitad de servidor recibe el <code>ctx</code> y <code>next</code>, la llamada que envuelve. Sin cookie lanza <code>unauthorized</code>, un <code>401</code>, y con ella sigue con el usuario en el <code>ctx</code>:</p>
 
-<ui-code .path="src/server/auth.ts">
+<ui-code .path="src/server/middlewares/auth.ts">
 <pre><code>import &#123; unauthorized &#125; from '@@fudic/http';
 import &#123; auth &#125; from 'fudic:middlewares/auth';
 
@@ -192,12 +204,12 @@ get secret
   -&gt; str</code></pre>
 </ui-code>
 
-<p>Recarga la página y repite: el mismo <code>401</code>, el login y el secreto. Ahora quita <code>skip auth</code> del login. Al pulsar <strong>Sign in as Ana</strong>, el login también responde <code>401</code>: sin sesión no se puede pedir la sesión. Vuelve a ponerlo. Todo funciona igual tras <code>pnpm build</code> y <code>npx fudic preview</code>.</p>
+<p>Recarga la página y repite: el mismo <code>401</code>, el login y el secreto. Ahora quita <code>skip auth</code> del login. Al pulsar <strong>Sign in as Ana</strong>, el login también responde <code>401</code>: sin sesión no se puede pedir la sesión. Vuelve a ponerlo. Todo funciona igual tras <code>npx fudic build</code> y <code>npx fudic preview</code>.</p>
 
 <p>Una llamada pasa primero por la cadena global (<code>csrf</code>), luego por la del fichero (<code>auth</code>) y al final por la de la función. Las mitades de cliente, los parámetros y los otros middlewares de Fudic están en <a href="/docs/server/middlewares">Middlewares y cadena</a>, y la cookie de sesión, en <a href="/docs/server/session">Sesión y cookies</a>.</p>
 
 <h2 id="solution">Solución</h2>
 
-<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/middlewares" target="_blank" rel="noopener">la solución de Un middleware de login, en GitHub</a>. Compara tu <code>auth.fudapi</code>, tu <code>src/server/auth.ts</code> y tu <code>index.fudapi</code> con los suyos.</p>
+<p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/middlewares" target="_blank" rel="noopener">la solución de Un middleware de login, en GitHub</a>. Compara tu <code>auth.fudapi</code>, tu <code>src/server/middlewares/auth.ts</code> y tu <code>index.fudapi</code> con los suyos.</p>
 
 @render pager(prev: "/tutorials/server-types", prevTitle: "Tipos compartidos", next: "/tutorials/pipes", nextTitle: "Los pipes de Fudic, y uno propio")

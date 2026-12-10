@@ -54,10 +54,12 @@
 <p>Un pipe convierte un valor en el texto que se pinta, en el idioma de la página, y da el mismo texto en el servidor y en el navegador. Para tener algo que formatear, la página de inicio enseña un artículo que llega del servidor:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
+
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>fudic g api</code> le da su contrato y su código de servidor. Escribe en ellos el artículo:</p>
 
 <ui-code .path="src/routes/index.fudapi">
 <pre><code># The post the page shows.
@@ -111,7 +113,10 @@ Tags: views, server, and i18n</code></pre>
 <p>Las opciones de <code>date</code> son las de <code>Intl.DateTimeFormat</code>, con una diferencia: <code>timeZone</code> es obligatoria. Quítala y guarda:</p>
 
 <pre class="output"><code>my-app   src/routes/index.fud:7:20 - error TS2345: Argument of type '&#123; dateStyle: "long"; &#125;' is not assignable to parameter of type 'DateTimeFormatOptions &amp; &#123; timeZone: string; &#125;'.
-my-app     Property 'timeZone' is missing in type '&#123; dateStyle: "long"; &#125;' but required in type '&#123; timeZone: string; &#125;'.</code></pre>
+my-app     Property 'timeZone' is missing in type '&#123; dateStyle: "long"; &#125;' but required in type '&#123; timeZone: string; &#125;'.
+my-app     7    const day = date(&#123; dateStyle: "long" &#125;);
+my-app                           ─────────────────────
+my-app   the typecheck failed: 1 error in 1 file</code></pre>
 
 <p>Sin ella, el servidor pintaría la fecha en su zona horaria, y el navegador, en la del usuario: la misma fecha podría salir con dos días distintos. Vuelve a ponerla. El idioma, en cambio, no se le pasa al pipe: lo pone la página.</p>
 
@@ -126,7 +131,9 @@ my-app     Property 'timeZone' is missing in type '&#123; dateStyle: "long"; &#1
 <pre class="output"><code>Created pipe initials in src/pipes/
   initials.fudapi     the contract: what it formats, on str
   initials.ts         its one implementation: the view, the server and the browser import it
-  initials.test.ts    unit test</code></pre>
+  initials.test.ts    unit test
+
+Use it in a view:  @@code &#123; import initials from '…/pipes/initials'; &#125;  then  @@(value | initials)</code></pre>
 
 <p>El contrato dice qué formatea: un <code>str</code>. Añádele un comentario encima, que el editor enseña al pasar el ratón:</p>
 
@@ -184,7 +191,7 @@ test('initials takes the first letter of each word, in upper case', () =&gt; &#1
 &#125;);</code></pre>
 </ui-code>
 
-<p>Con <code>npx fudic test</code> otra vez, pasan los tres tests. <code>format</code> es la misma función que usa la vista, así que el test prueba lo que se pinta. Todo sale igual tras <code>pnpm build</code> y <code>npx fudic preview</code>.</p>
+<p>Con <code>npx fudic test</code> otra vez, pasan los tres tests. <code>format</code> es la misma función que usa la vista, así que el test prueba lo que se pinta. Todo sale igual tras <code>npx fudic build</code> y <code>npx fudic preview</code>.</p>
 
 <p>Los seis pipes de Fudic y los pipes con parámetros están en <a href="/docs/server/pipes">Pipes</a>.</p>
 

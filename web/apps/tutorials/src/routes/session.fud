@@ -53,7 +53,7 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
@@ -61,7 +61,10 @@ npx fudic g api src/routes/index.fud</code></pre>
 <pre class="output"><code>  create  src/routes/index.fudapi
   create  src/server/routes/index.ts
   modify  src/routes/index.fud
-  modify  package.json</code></pre>
+  modify  package.json
+  run     pnpm install (in .)</code></pre>
+
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>fudic g api</code> le da su contrato y su código de servidor, y añade <code>@@fudic/http</code> al proyecto.</p>
 
 <h2 id="read">2. La página sabe quién entra</h2>
 
@@ -98,8 +101,8 @@ load.handle((ctx) =&gt; (&#123; user: ctx.cookies.get('session') ?? '' &#125;));
 <p>Arranca <code>npx fudic dev</code> y pide la página con <code>curl</code>, primero sin cookie y después con ella:</p>
 
 <ui-code>
-<pre><code>curl -s -H "Accept: text/html" http://localhost:5173/ | grep "&lt;p&gt;"
-curl -s -H "Accept: text/html" -H "Cookie: session=Ana" http://localhost:5173/ | grep "&lt;p&gt;"</code></pre>
+<pre><code>curl -s -H "Accept: text/html" http://localhost:5173/ | grep -o "&lt;p&gt;.*&lt;/p&gt;"
+curl -s -H "Accept: text/html" -H "Cookie: session=Ana" http://localhost:5173/ | grep -o "&lt;p&gt;.*&lt;/p&gt;"</code></pre>
 </ui-code>
 
 <pre class="output"><code>&lt;p&gt;Nobody is signed in.&lt;/p&gt;
@@ -117,11 +120,12 @@ curl -s -H "Accept: text/html" -H "Cookie: session=Ana" http://localhost:5173/ |
 
 <pre class="output"><code>cache-control: private, no-store</code></pre>
 
-<p>No lo has escrito tú: como el <code>load</code> lee las cookies, Fudic manda la respuesta como privada, y ni el navegador, ni un CDN, ni el Service Worker la guardan. Por la misma razón, la página no se puede pintar en el build, que daría el mismo HTML a todos. Prueba a pedirlo con <code>load ssg</code> y ejecuta <code>pnpm build</code>:</p>
+<p>No lo has escrito tú: como el <code>load</code> lee las cookies, Fudic manda la respuesta como privada, y ni el navegador, ni un CDN, ni el Service Worker la guardan. Por la misma razón, la página no se puede pintar en el build, que daría el mismo HTML a todos. Prueba a pedirlo con <code>load ssg</code> y ejecuta <code>npx fudic build</code>:</p>
 
-<pre class="output"><code>Error: src/routes/index.fudapi:2:1 - error FUD1300: the prerender of / reads the session: its HTML would be the same for everyone
-  2  load ssg
-     ────</code></pre>
+<pre class="output"><code>src/routes/index.fudapi:2:1 - error FUD1300: the prerender of / reads the session: its HTML would be the same for everyone
+
+  https://fudic.dev/docs/reference/diagnostics/FUD1300
+  my-app  FAILED in 5.0 s</code></pre>
 
 <p>Vuelve a dejarlo en <code>load</code>, sin modo.</p>
 
@@ -202,7 +206,7 @@ post logout
 
 <p>Pulsa <strong>Sign out</strong> y después <strong>Sign in as Ana</strong>. Ahora la página cambia sola, sin recargar. En la pestaña Red verás, justo después del <code>POST</code> a <code>/_fudic/fn/routes/index/login</code>, un <code>GET</code> a <code>/_fudic/data/</code>: la página pide sus datos nuevos y se repinta con ellos.</p>
 
-<p>Esos datos también salen con <code>cache-control: private, no-store</code>. Todo funciona igual tras <code>pnpm build</code> y <code>npx fudic preview</code>, también con el Service Worker activo: con otra cookie, cada recarga pinta a su usuario.</p>
+<p>Esos datos también salen con <code>cache-control: private, no-store</code>. Todo funciona igual tras <code>npx fudic build</code> y <code>npx fudic preview</code>: con otra cookie, cada recarga pinta a su usuario.</p>
 
 <p>Aquí la cookie guarda el nombre tal cual. En una app de verdad guardaría un identificador de sesión firmado. Las opciones de la cookie (sale <code>HttpOnly</code> y <code>SameSite=Lax</code> sin pedirlo, y <code>Secure</code> cuando se sirve por HTTPS) están en <a href="/docs/server/session">Sesión y cookies</a>, y <code>invalidates</code>, en <a href="/docs/server/functions">Funciones de servidor</a>.</p>
 

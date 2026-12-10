@@ -53,7 +53,7 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
@@ -61,7 +61,10 @@ npx fudic g api src/routes/index.fud</code></pre>
 <pre class="output"><code>  create  src/routes/index.fudapi
   create  src/server/routes/index.ts
   modify  src/routes/index.fud
-  modify  package.json</code></pre>
+  modify  package.json
+  run     pnpm install (in .)</code></pre>
+
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>fudic g api</code> le da su contrato y su código de servidor, y añade <code>@@fudic/http</code> al proyecto.</p>
 
 <h2 id="search">2. Una búsqueda lenta</h2>
 
@@ -125,7 +128,6 @@ search.handle(async (ctx) =&gt; &#123;
 &lt;/head&gt;
 
 &lt;h1&gt;Shop&lt;/h1&gt;
-&lt;p&gt;@@data.products.length products in the shop.&lt;/p&gt;
 &lt;input type="search" aria-label="Search" @@input=@@query.set($value)&gt;
 &lt;p aria-live="polite"&gt;@@(found.pending() ? "Searching…" : "")&lt;/p&gt;
 &lt;ul&gt;
@@ -153,22 +155,15 @@ search.handle(async (ctx) =&gt; &#123;
 
 <h2 id="server">5. También en el servidor</h2>
 
-<p>La cancelación no se queda en el navegador: el servidor deja de trabajar en una búsqueda que ya nadie espera. Para verlo, construye la app y sírvela con la preview de Vite:</p>
+<p>La cancelación no se queda en el navegador: el servidor deja de trabajar en una búsqueda que ya nadie espera. Mira la terminal de <code>fudic dev</code>. Al escribir «tea» deprisa, contó esto:</p>
 
-<ui-code>
-<pre><code>pnpm build
-pnpm preview</code></pre>
-</ui-code>
+<pre class="output"><code>my-app   searching "t"
+my-app   cancelled "t"
+my-app   searching "te"
+my-app   cancelled "te"
+my-app   searching "tea"</code></pre>
 
-<p>Abre la dirección que te da (<code>http://localhost:4173/</code>) y escribe «tea» deprisa. La terminal de la preview lo cuenta:</p>
-
-<pre class="output"><code>searching "t"
-searching "te"
-cancelled "t"
-searching "tea"
-cancelled "te"</code></pre>
-
-<p>Cada búsqueda nueva aborta el <code>ctx.signal</code> de la anterior. Pásaselo a lo que tarda, como un <code>fetch</code> a otro servicio o una consulta a la base de datos que lo acepte, y también dejará de trabajar. <code>found.cancel()</code> cancela la búsqueda en marcha a mano, por ejemplo con un botón «Stop».</p>
+<p>Cada búsqueda nueva aborta el <code>ctx.signal</code> de la anterior, y lo mismo pasa tras <code>npx fudic build</code> y <code>npx fudic preview</code>. Pásaselo a lo que tarda, como un <code>fetch</code> a otro servicio o una consulta a la base de datos que lo acepte, y también dejará de trabajar. <code>found.cancel()</code> cancela la búsqueda en marcha a mano, por ejemplo con un botón «Stop».</p>
 
 <p>Todo lo que admite una tarea está en <a href="/docs/server/task">task</a>, y la cancelación de una llamada, en <a href="/docs/server/functions">Funciones de servidor</a>.</p>
 

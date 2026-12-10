@@ -55,11 +55,13 @@
 <p>Para ver cada tipo de respuesta, la app tiene una página que se pinta en cada petición y otra estática:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud
 npx fudic g page about</code></pre>
 </ui-code>
+
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Dale la hora del servidor:</p>
 
 <ui-code .path="src/routes/index.fudapi">
 <pre><code># The time on the server, read on every request.
@@ -88,13 +90,13 @@ load.handle(() =&gt; (&#123; time: new Date().toISOString() &#125;));</code></pr
 <h2 id="build">2. Construye</h2>
 
 <ui-code>
-<pre><code>pnpm build</code></pre>
+<pre><code>npx fudic build</code></pre>
 </ui-code>
 
 <p>El build deja dos carpetas:</p>
 
 <ul>
-  <li><strong><code>dist/</code></strong>: lo que se sirve tal cual. Las páginas que ya pintó, como <code>dist/about/index.html</code>, el CSS y el JavaScript en <code>dist/assets/</code>, el runtime de Fudic en <code>dist/_fudic/</code> y el Service Worker.</li>
+  <li><strong><code>dist/</code></strong>: lo que se sirve tal cual. Las páginas que ya pintó, como <code>dist/about/index.html</code>, y en <code>dist/assets/</code> la fuente y el icono. Esta app no ejecuta nada en el navegador; cuando una página lo hace, su JavaScript también va en <code>dist/assets/</code>, y el runtime de Fudic, en <code>dist/_fudic/</code>.</li>
   <li><strong><code>.fudic/edge/</code></strong>: la app para el servidor. <code>server.mjs</code> lleva sus rutas, sus contratos y sus handlers, y exporta <code>createApp</code> y <code>config</code>.</li>
 </ul>
 
@@ -160,7 +162,7 @@ server.listen(Number(process.env.PORT ?? 3000), () =&gt; console.log(`listening 
 <pre class="output"><code>HTTP/1.1 200 OK
 Cache-Control: public, max-age=31536000, immutable</code></pre>
 
-<p>Es la cabecera de un CSS de <code>/assets/</code>, cuyo nombre lleva un hash y puede guardarse para siempre.</p>
+<p>Es la cabecera de la fuente de <code>/assets/</code>, cuyo nombre lleva un hash y puede guardarse para siempre.</p>
 
 <h2 id="start">5. Un script <code>start</code></h2>
 
@@ -177,7 +179,7 @@ Cache-Control: public, max-age=31536000, immutable</code></pre>
   &#125;,</code></pre>
 </ui-code>
 
-<p><code>pnpm start</code> lo arranca en el 3000, y <code>PORT=8080 pnpm start</code>, en el 8080: el puerto viene del entorno, como espera cualquier plataforma que aloje apps de Node. En producción, el despliegue es <code>pnpm build</code> una vez y <code>pnpm start</code> en el servidor.</p>
+<p><code>pnpm start</code> lo arranca en el 3000, y <code>PORT=8080 pnpm start</code>, en el 8080: el puerto viene del entorno, como espera cualquier plataforma que aloje apps de Node. En producción, el despliegue es <code>npx fudic build</code> una vez y <code>pnpm start</code> en el servidor.</p>
 
 <p>Los límites de las subidas, el proxy de confianza y las piezas para guardar ficheros en disco están en <a href="/docs/server/running">El servidor</a>.</p>
 

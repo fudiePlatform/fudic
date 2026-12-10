@@ -13,7 +13,6 @@
 </head>
 
 <h1>Shop</h1>
-<p>@data.products.length products in the shop.</p>
 <input type="search" aria-label="Search" @input=@query.set($value)>
 <p aria-live="polite">@(found.pending() ? "Searching…" : "")</p>
 <ul>
