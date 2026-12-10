@@ -4,7 +4,7 @@
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 22 / 31 — `Listo` (2026-12-10).
+> **Progreso:** 24 / 31 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que carga una página (fase 1), porque la librería publicada (fase 3) cambia
 > las URLs que esas listas nombran, y es más fácil comprobarlas antes. Después el arranque (fase 2),
@@ -78,14 +78,14 @@
 
 ## Fase 4 — La web, los ejemplos y la documentación
 
-- [ ] **23. La web**: `pnpm build` de las tres apps; ningún `ui-*` en `assets/h` ni `sw/c`, la misma
+- [x] **23. La web**: `pnpm build` de las tres apps; ningún `ui-*` en `assets/h` ni `sw/c`, la misma
   carpeta de `ui` en las tres y `diff -r` de `dist/_fudic` limpio (criterio 1).
 - [ ] **24. `examples/workspace` con service worker**: `admin` y `tienda` en un origen; tras visitar
   una, la otra carga `ui-*` desde `fudic-runtime-<versión>` sin red, comprobado con CDP. Se añade a
   sus e2e (criterio 7).
 - [ ] **25. Las marcas**: test con reloj inyectado de una app que cambia de versión del framework y
   la caché vieja, con su librería, que se borra al caducar (criterio 8).
-- [ ] **26. La portada de `/tutorials` y una página de `/docs`**, comprobadas en el `dist`: el `103`
+- [x] **26. La portada de `/tutorials` y una página de `/docs`**, comprobadas en el `dist`: el `103`
   y el `<head>` con el capturador igual y lo demás en `low` solo en el `<head>`, `main.js` sin tabla en la portada, la clave `"*"` en `/docs` (criterios 9–11).
 - [ ] **27. En el navegador**: Chrome, Edge y Firefox; se pinta, el tema cambia al primer clic y no
   hay avisos de precargas sin usar. Lo prueba Pedro (criterio 19).
@@ -96,3 +96,49 @@
   el `<head>`, y la librería publicada (criterio 21).
 - [ ] **30. Cierre**: `pnpm typecheck`, `pnpm test`, `pnpm build` y los e2e de `examples/basic` y
   `examples/workspace` en verde; estado `Hecho` y registro en el INDEX (criterio 20).
+
+---
+
+## Relevo (2026-12-10, sesión de implementación)
+
+**Cómo se trabaja.** Dos sesiones en el mismo worktree (`.claude/worktrees/sdd-93-lo-que-carga-una-pagina`,
+rama `sdd-93-lo-que-carga-una-pagina`). La de implementación escribe código que compila, hace un
+commit por fase y no ejecuta tests. La de tests escribe y pasa los tests, pasa los bugs a la de
+implementación y comprueba los arreglos. Cada una hace `git add` solo de sus rutas. La cobertura se
+mide una vez, en el cierre. Pedro valida en el navegador con `fudic preview --https` desde `web/`.
+
+**Dónde estamos.** Pedro paró la SDD tras ver la web y la ha validado con el último commit
+(`3d2a8d00`): «ahora sí cuadra todo con lo esperado». Lo que cambió respecto a la spec original,
+decidido por él y anotado en §3.4, §4.4 y §8.2:
+- `core/hydrate` es solo el arranque (2,2 KB): escuchadores, cola de partes e idle. El resto es la
+  pieza nueva `core/start`, que se pide con `import()` en idle o al primer gesto.
+- Prioridad normal solo para el cierre de `main` (`hydrate`, `urls` y el canal de warm). Todo lo
+  demás (`start`, `registry` y lo que se levanta al cargar) va en `low`.
+- El `103` lleva la misma lista que el `<head>`, con `; fetchpriority=low` en lo de baja
+  prioridad, salvo los dos scripts de entrada por su `integrity`.
+- La tabla de `main.js` no nombra nada que el `<head>` precargue. Va por tag, la lee el canal
+  (`createPreloadWarmChannel({ graphs })`) y `main.js` ya no importa `hydrateNameOf`.
+- El cargador inline de la página prerenderizada se queda (tarea 31): sin nonce, en un host
+  estático y con Safari no hay alternativa.
+
+**Pendiente, en este orden. Nada se empieza sin que Pedro lo diga.**
+1. **Bug del criterio 3** (tarea 20): con dos versiones del framework, la pasada de cliente de la
+   librería mete `core` dentro de la publicación (`c/owner-*.js`) en vez de dejarlo externo con la
+   versión de la app. Lo reproduce `packages/vite/test/build-library-published.test.ts`, bloque
+   «two versions of the framework (criterion 3)». Causa probable, sin confirmar: la librería resuelve
+   `@fudic/core` desde su sitio. El framework de la librería debe salir siempre de la linkage de
+   la app, por especificador.
+2. **Tests desfasados por los cambios de la tarde** (los pone al día la sesión de tests):
+   `capture.test.ts` (el capturador recibe `withhold` y `replayer`), `cells.test.ts` e
+   `install-idle.test.ts` (`Hydration` devuelve `started`, ya no `cells`), los del canal de preload
+   (`graphs` en vez de `graph` y `runtime`), los del coordinador (sin `hydrateNameOf`), los de
+   pistas (`routeHints` con la lista en `low`) y los golden del head. `start.ts` va al 100 % de
+   cobertura. Comprobar también `examples/pieces-bench/check.mjs` con la pieza nueva `start`.
+3. **Los tres e2e de `examples/basic` en nosw** que vio la sesión de tests sobre `f72798cf`: (a) la
+   doble descarga de `main` ya está arreglada (el `103` no lo lleva); (b) `di.spec` espera
+   `di-owner.ioc` antes de que el arranque en idle lo pida, así que hay que ajustar el test con
+   `poll`; (c) `create.spec`, la política `fudic` existe antes del primer clon, sin diagnosticar.
+   Antes de tocar nada, comparar con `main` para separar regresiones de fallos que ya estaban.
+4. Tareas 24 y 25 (service worker de `examples/workspace` y las marcas), 27 (Chrome, Edge y
+   Firefox, lo prueba Pedro), 28 (tutoriales con un agente, según `docs/web/tutorial/rehacer.md`;
+   no hay sesión de tutoriales y lo hace esta) y 30 (cierre).
