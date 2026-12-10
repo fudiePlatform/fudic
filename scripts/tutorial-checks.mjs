@@ -468,6 +468,46 @@ export const CHECKS = {
     },
     { path: '/report', headers: { link: 'rel=preload; as=font; type="font/woff2"; crossorigin' } },
   ],
+  'first-form': [
+    {
+      path: '/',
+      contains: [
+        '<h1>Contact</h1><form novalidate="">',
+        '<input id="name" type="text" aria-describedby="fud-e-contactForm-name"> <small id="fud-e-contactForm-name"></small>',
+        '<input id="email" type="email" aria-describedby="fud-e-contactForm-email"> <small id="fud-e-contactForm-email"></small>',
+      ],
+      absent: ['control=', 'error='],
+    },
+  ],
+  validation: [
+    {
+      path: '/',
+      contains: [
+        '<h1>Sign up</h1><form aria-describedby="fud-s-signupForm" novalidate="">',
+        '<input id="age" type="number" aria-describedby="fud-e-signupForm-age">',
+        '<div id="fud-s-signupForm" aria-live="polite"></div> <button type="submit">Sign up</button> </form>',
+      ],
+      findings: ['73'],
+    },
+  ],
+  submitting: [
+    {
+      path: '/',
+      contains: [
+        '<h1>Newsletter</h1><form novalidate="">',
+        '<input id="email" type="email" aria-describedby="fud-e-subscribeForm-email">',
+      ],
+    },
+    { path: '/thanks', contains: ['<h1>Thanks</h1>'] },
+  ],
+  'file-upload': [
+    {
+      path: '/',
+      contains: [
+        '<input id="docs" type="file" multiple="" aria-describedby="fud-e-attachForm-docs" accept="application/pdf">',
+      ],
+    },
+  ],
   'security-headers': [
     {
       path: '/',

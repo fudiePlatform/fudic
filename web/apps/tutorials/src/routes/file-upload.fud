@@ -52,13 +52,13 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud
 npx fudic add forms</code></pre>
 </ui-code>
 
-<p><code>fudic g api</code> crea el contrato de la página (<code>index.fudapi</code>) y su código de servidor (<code>src/server/routes/index.ts</code>), y <code>fudic add forms</code> añade los formularios e instala todo.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>fudic g api</code> crea el contrato de la página (<code>index.fudapi</code>) y su código de servidor (<code>src/server/routes/index.ts</code>), y <code>fudic add forms</code> añade los formularios. Cada uno instala lo que añade.</p>
 
 <h2 id="field">2. Un campo de ficheros</h2>
 

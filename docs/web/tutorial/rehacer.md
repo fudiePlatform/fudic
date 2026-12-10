@@ -28,7 +28,7 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 | 8 | scoped-styles, global-styles, style-guide | Hecha | ver git log | 141 (arreglado) |
 | 9 | pages-and-layout, dynamic-routes, error-page, route-data | Hecha | ver git log | 142 (arreglado) |
 | 10 | alternate-layouts, slow-pages, page-maps, early-hints | Hecha | ver git log | 67 vuelto a salir con `.fudapi` (arreglado) |
-| 11 | first-form, validation, submitting, file-upload | Pendiente | | |
+| 11 | first-form, validation, submitting, file-upload | Hecha | ver git log | ninguno |
 | 12 | form-events, form-control, custom-rules | Pendiente | | |
 | 13 | server-functions, task, json-api, server-types | Pendiente | | |
 | 14 | middlewares, pipes, session, live-search, production-server | Pendiente | | |

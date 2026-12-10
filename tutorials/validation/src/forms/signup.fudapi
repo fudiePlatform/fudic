@@ -9,9 +9,9 @@ form signupForm
   age  u8
     required
     min 18    "You must be at least {n}."
-    range     "Between {min} and {max}."
   summary
-    require same-as-name  empty alias or alias != name  "The alias cannot be your name."  on alias
+    require same-as-name  empty alias or alias != name  "The alias cannot be your name."
 
 messages
   required  "This field is required."
+  range     "Between {min} and {max}."
