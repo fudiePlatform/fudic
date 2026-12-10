@@ -19,6 +19,11 @@ const deferred = async (): Promise<{ dom: typeof browserDom; signal: typeof sign
   signal,
 });
 
+/** An idle that has already come: the second half of installing runs inside `install`. */
+const now = (start: () => void): void => {
+  start();
+};
+
 /** One macrotask turn drains every microtask the runtime chained; two, with room to spare. */
 async function settle(): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 0));
@@ -72,6 +77,9 @@ function run(
     ...(gate === undefined ? {} : { ready: gate }),
     importDeferred: deferred,
     resolveChunk: (tag) => tag,
+    // The browser idle at once: what these tests ask of the runtime is what it does once it
+    // works. When it starts working is `install-idle.test.ts`'s question.
+    idle: now,
     importModule: async (tag) => {
       // A chunk that is still in flight, so a gesture can land while the runtime waits for
       // it. It is the only way to observe what two paths racing for one host do.
@@ -408,6 +416,7 @@ describe('the runtime installed', () => {
         registry: new TestRegistry(),
         importDeferred: deferred,
         resolveChunk: (tag) => `/h/${tag}.js`,
+        idle: now,
         warm: { warm: (_urls, tags) => orders.push([...tags]) },
       });
 
@@ -421,13 +430,13 @@ describe('the runtime installed', () => {
     }
   });
 
-  it('SDD-47 §4.2 — listens, in the capture phase, to the ten gestures and to nothing else', () => {
+  it('SDD-47 §4.2 — listens, in the capture phase, to the ten gestures, the submit, and nothing else', () => {
     const heard: [string, boolean][] = [];
     const root = {
       addEventListener: (type: string, _l: unknown, capture: boolean) => heard.push([type, capture]),
     } as unknown as EventTarget;
 
-    installHydration({ root, document, registry: new TestRegistry(), resolveChunk: (tag) => tag });
+    installHydration({ root, document, registry: new TestRegistry(), resolveChunk: (tag) => tag, idle: now });
 
     expect(heard).toEqual(
       [
@@ -441,6 +450,8 @@ describe('the runtime installed', () => {
         'input',
         'focusin',
         'focusout',
+        // SDD-93 §4.5: a document form sent before what comes up at load waits for it.
+        'submit',
       ].map((type) => [type, true]),
     );
   });
