@@ -64,7 +64,7 @@
 <pre><code>&lt;form control=@@personForm form:=@@save @@fudic:error=@@failed&gt;</code></pre>
 </ui-code>
 
-<p><code>failed</code> recibe un <code>Error</code>. Si el error viene del servidor, es un <code>HttpError</code>, con su <code>status</code>. Si nadie escucha <code>fudic:error</code>, el error lleva a la página de error.</p>
+<p><code>failed</code> recibe un <code>Error</code>. Si el error viene del servidor, es un <code>HttpError</code>, con su <code>status</code>. Un <code>@@fudic:error</code> recoge el error y la página se queda donde está. Si nadie lo recoge, el error lleva a la página de error de su <code>status</code>. Un manejador escrito a mano con <code>addEventListener</code> lo recoge llamando a <code>event.preventDefault()</code>.</p>
 
 <h2 id="composed">Cruzan el shadow DOM</h2>
 

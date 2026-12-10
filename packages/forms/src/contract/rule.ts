@@ -88,6 +88,18 @@ export function runRulesWith(fn: Around): void {
   around = fn;
 }
 
+let remoteHereToo = false;
+
+/**
+ * Where the browser and the server are one process — a test of `@fudic/testing` — a `runs remote`
+ * rule validates as the browser asks it: while the user types, on leaving the field and on submit,
+ * its check run in memory. Without this, the server variant every module runs there is skipped by
+ * the browser's validation as a `runs server` rule is.
+ */
+export function askRemoteRulesHere(): void {
+  remoteHereToo = true;
+}
+
 /** A `runs remote` rule on the server, as its route reads it (SDD-80 §3.3, §4.4). */
 export interface RemoteRule {
   readonly spec: RuleSpec;
@@ -198,8 +210,9 @@ export function rule<V, P = {}, C extends string = never, X = never>(spec: RuleS
         return verdict instanceof Promise ? verdict.then((v) => errorFor(v, params)) : errorFor(verdict, params);
       };
       // A remote rule declared without `ask` is skipped by the browser as a server one: the submit checks it.
-      if (spec.server === true || remoteHere) validator = markServer(validator);
-      if (spec.async === true) validator = markAsync(validator);
+      const askedHere = remoteHereToo && spec.remote === true;
+      if ((spec.server === true && !askedHere) || remoteHere) validator = markServer(validator);
+      if (spec.async === true || askedHere) validator = markAsync(validator);
       return validator;
     },
   };

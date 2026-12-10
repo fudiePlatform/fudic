@@ -1558,7 +1558,9 @@ export class ClientMarkupEmitter {
         continue;
       }
       if (b.type === 'event') {
-        this.#hook.line(`${v} && $d.push($dom.event(${v}, ${JSON.stringify(b.name)}, ${handler}));`);
+        // A `@fudic:error` takes the error: cancelled, it no longer goes to the error page.
+        const listener = b.name === 'fudic:error' ? `($event) => { $event.preventDefault(); return (${handler})($event); }` : handler;
+        this.#hook.line(`${v} && $d.push($dom.event(${v}, ${JSON.stringify(b.name)}, ${listener}));`);
         continue;
       }
       // A bus subscription reads no node — the listener goes on the document and the

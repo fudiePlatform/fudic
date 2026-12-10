@@ -520,6 +520,18 @@ describe('criterion 7: a problem in fud-bin is the class the server threw', () =
     expect(settled).toBe(false);
   });
 
+  it('finding 144: unhandled takes the page to the error page of the status, under base, and never settles', async () => {
+    const assigned: string[] = [];
+    vi.stubGlobal('location', { origin: ORIGIN, pathname: '/', assign: (url: string) => void assigned.push(url) });
+    const call = stub<never, unknown, void>(plain({ base: '/app/' })) as unknown as { unhandled: (e: unknown) => Promise<never> };
+    let settled = false;
+    void call.unhandled(new HttpError({ status: 503, title: 'Service Unavailable' })).finally(() => (settled = true));
+    void call.unhandled(new TypeError('failed to fetch'));
+    expect(assigned).toEqual(['/app/_fudic/error/503', '/app/_fudic/error/500']);
+    await Promise.resolve();
+    expect(settled).toBe(false);
+  });
+
   it('a Redirect the function keeps for its caller is thrown, with its location', async () => {
     const spec = plain({ catches: [303] });
     const server = fn(spec);

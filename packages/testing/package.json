@@ -71,6 +71,7 @@
     "@fudic/di": "workspace:*",
     "@fudic/diagnostics": "workspace:*",
     "@fudic/dom": "workspace:*",
+    "@fudic/forms": "workspace:*",
     "@fudic/http": "workspace:*",
     "@fudic/ssr": "workspace:*",
     "@fudic/vite": "workspace:*",
@@ -84,7 +85,6 @@
     "vitest": "4.1.9"
   },
   "devDependencies": {
-    "@fudic/forms": "workspace:*",
     "@fudic/i18n": "workspace:*",
     "@fudic/tsconfig": "workspace:*",
     "@types/node": "22.20.0",

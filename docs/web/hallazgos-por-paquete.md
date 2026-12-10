@@ -30,7 +30,7 @@ aparece.
 | @fudic/core | 4 | 4 |  | 0 |
 | @fudic/dom | 2 | 2 |  | 0 |
 | @fudic/api | 6 | 6 |  | 0 |
-| @fudic/forms | 4 | 4 |  | 0 |
+| @fudic/forms | 5 | 5 |  | 0 |
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 1 | 1 |  | 0 |
 | @fudic/testing | 9 | 9 |  | 0 |
@@ -41,7 +41,7 @@ aparece.
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 15 | 15 |  | 0 |
-| **Total** | **201** | **200** |  | **1** |
+| **Total** | **202** | **201** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -245,7 +245,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 77 | FUD1080 dice «unknown rule» cuando falta `@fudic/forms` |
 | ✅ 134 | El formateador de `.fudapi` alinea `pipe truncate` como si fuera un campo |
 
-### @fudic/forms (4)
+### @fudic/forms (5)
 
 | Nº | Hallazgo |
 |---|---|
@@ -253,6 +253,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 41 | `Progress` y `Patch` no se exportan |
 | ✅ 124 | Ningún formulario hidrata en el build: `forms/contract` pide `INTEGER_RANGES` a `forms/typed`, que no lo exporta (y el check de piezas, ampliado) |
 | ✅ 104 | Una regla `runs remote` no se ejecuta en un test con el formulario solo: pregunta al servidor en memoria (→ `testing`, `http`) |
+| ✅ 144 | Un `fudic:error` que nadie recoge no hacía nada: ahora lleva a la página de error (→ `compiler`, `http`) |
 
 ### @fudic/http (3)
 

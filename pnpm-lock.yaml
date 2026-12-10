@@ -965,6 +965,9 @@ importers:
       '@fudic/dom':
         specifier: workspace:*
         version: link:../dom
+      '@fudic/forms':
+        specifier: workspace:*
+        version: link:../forms
       '@fudic/http':
         specifier: workspace:*
         version: link:../http
@@ -990,9 +993,6 @@ importers:
         specifier: 20.10.6
         version: 20.10.6
     devDependencies:
-      '@fudic/forms':
-        specifier: workspace:*
-        version: link:../forms
       '@fudic/i18n':
         specifier: workspace:*
         version: link:../i18n

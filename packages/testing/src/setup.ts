@@ -6,6 +6,7 @@
  */
 
 import '@testing-library/jest-dom/vitest';
+import { askRemoteRulesHere } from '@fudic/forms/contract';
 import { afterAll, afterEach, beforeAll, vi } from 'vitest';
 import { serverRoot } from './api.js';
 import { cleanup, onCleanup } from './cleanup.js';
@@ -21,6 +22,9 @@ import { forgetShadowInits, recordShadowInits } from './shadow.js';
 import { upgradeInPlaceOnDefine } from './upgrade.js';
 
 recordShadowInits();
+// Before the test file imports its forms: a `runs remote` rule validates while the user types and
+// on submit, in memory, as the browser asks it (hallazgo 104).
+askRemoteRulesHere();
 installInternals();
 upgradeInPlaceOnDefine();
 installFetch();

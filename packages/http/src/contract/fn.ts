@@ -23,6 +23,7 @@ import { send } from '../client/send.js';
 import { STAGES } from '../client/stages/index.js';
 import type { Upload } from '../client/upload.js';
 import { run } from '../compose.js';
+import { toErrorPage } from '../error-pages.js';
 import { Redirect, ValidationError } from '../errors.js';
 import type { CallOptions, ClientContext, Method, ServerContext, ServerFunction } from '../types.js';
 import type { Wire } from '../wire/wire.js';
@@ -266,6 +267,8 @@ export function stub<C, R, A>(spec: FnSpec): Contract<C, R, A> {
     spec,
     method: spec.method,
     handle: (h: unknown) => slot.set(h),
+    // What a form's `fudic:error` comes to when no handler takes it: the error page.
+    unhandled: (error: unknown) => toErrorPage(base, error),
     url: (input?: unknown, options?: Pick<CallOptions, 'params'>) => linkOf(spec, input, options),
   }) as unknown as Contract<C, R, A>;
 }

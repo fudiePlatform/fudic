@@ -331,6 +331,8 @@ else is announced on the `<form>`, and the handler receives the datum, not the e
 The editor types `person` from the `.fudapi`: declare a different type and `@saved` is
 underlined. `fudic:error` always carries an `Error`; a rejection that is not one arrives as its
 `cause`, and a cancelled call is not announced. A call keeps the event: `@saved($event.detail, 1)`.
+A `@fudic:error` takes the error; when nothing takes it, the page goes to the error page of its
+status. A listener added by hand takes it with `event.preventDefault()`.
 On an ancestor without `form:=`, the result is `unknown`.
 
 Both events cross the shadow root (`composed`), so the host of the component hears them too,

@@ -2026,6 +2026,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `page.submit()` tampoco la ejecuta. El servidor sí responde: la misma regla con `use json`,
   pedida con `curl` a `fudic dev`, da `{"ok":false,"fails":"alias-taken"}` al segundo. El tutorial
   no escribe tests, así que no le afecta.
+- **Resuelto del todo el 2026-12-10.** En un test, servidor y navegador son un mismo proceso y cada
+  módulo es la variante del servidor, donde la regla remota se marcaba «solo servidor» y la
+  validación del navegador se la saltaba. `@fudic/testing` enciende ahora `askRemoteRulesHere()`
+  de `@fudic/forms` antes de importar los formularios: la regla se ejecuta en memoria al escribir,
+  al salir del campo y al enviar, con su texto (`packages/testing/test/app/held.test.ts`).
 
 ## 105. El primer `fudic spec` de un proyecto nuevo acaba en error
 
@@ -2829,3 +2834,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   entera, y añade el manejador.
 - **Qué debería hacer.** Lo que dice la Documentación (si nadie cancela el evento, ir a la página
   de error), o que la Documentación diga que el error se pierde.
+- **Resuelto el 2026-12-10.** `fudic:error` sale cancelable. Un `@fudic:error` lo recoge (el
+  compilador le añade `preventDefault()`) y la página se queda; si nadie lo recoge, la llamada
+  lleva a la página de error de su `status` (`/_fudic/error/<status>`), como `error-pages`. Un
+  manejador escrito a mano lo recoge con `event.preventDefault()`. El paso 4 de `form-events`
+  enseña ahora la página de error antes de añadir el manejador, y la Documentación lo dice así.

@@ -49,6 +49,14 @@ function routeUrl(base: string, route: string): string {
   return route.startsWith('/') ? join(base, route) : route;
 }
 
+/**
+ * Takes the page to `_error.fud` for `error`, by its status: what a form's `fudic:error` comes to
+ * when no handler takes it. The call it came from is over, so this never settles either.
+ */
+export function toErrorPage(base: string, error: unknown): Promise<never> {
+  return navigate(errorUrl(base, error));
+}
+
 /** The client half of `error-pages`, for its routes. */
 export function errorPagesStep(routes: ErrorRoutes = {}): ClientStep {
   return async (ctx, next) => {

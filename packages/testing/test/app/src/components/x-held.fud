@@ -1,0 +1,12 @@
+<link rel="server" href="../forms/held.fudapi">
+
+<x-held>
+  <template shadowrootmode="open">
+    <form control=@heldForm>
+      <label for="alias">Alias</label>
+      <input id="alias" control=@heldForm.alias type="text">
+      <small error=@heldForm.alias></small>
+      <button type="submit">Save</button>
+    </form>
+  </template>
+</x-held>
