@@ -45,7 +45,7 @@
   <ul>
     <li>Saber dónde están las cabeceras de seguridad de cada página y verlas en la respuesta.</li>
     <li>Añadir una cabecera nueva sin tocar código.</li>
-    <li>Entender por qué <code>Strict-Transport-Security</code> solo sale por HTTPS.</li>
+    <li>Entender por qué <code>Strict-Transport-Security</code> solo sale por HTTPS, y nunca desde tu máquina.</li>
   </ul>
   <p>Necesitas Node.js 22.12 o posterior, pnpm y <code>curl</code>.</p>
 </section>
@@ -157,7 +157,7 @@ Permissions-Policy: camera=(), geolocation=()</code></pre>
 
 <h2 id="https">5. Por HTTPS</h2>
 
-<p>Para <code>fudic dev</code> con Ctrl+C. Para ver <code>Strict-Transport-Security</code> hace falta HTTPS. Construye la app y sírvela con <code>--https</code>:</p>
+<p>Para <code>fudic dev</code> con Ctrl+C. <code>Strict-Transport-Security</code> solo sale por HTTPS. Construye la app y sírvela con <code>--https</code>:</p>
 
 <ui-code>
 <pre><code>npx fudic build
@@ -172,20 +172,19 @@ npx fudic preview --https</code></pre>
 
 <pre class="output"><code>HTTP/2 200
 vary: Origin, Accept-Encoding
-content-security-policy: default-src 'none'; script-src 'sha256-GsTVpc/CYZNs4TR0XwE09Fcv3rKZyLSFSH/D/iM8qAY=' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'strict-dynamic' 'unsafe-inline' https:; …
+content-security-policy: default-src 'none'; script-src 'sha256-FO8Ntwyrq2g71e3sTUTMwIgB+f0jdu0Rgl3tUMMmXW0=' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'strict-dynamic' 'unsafe-inline' https:; …
 content-type: text/html; charset=utf-8
 cross-origin-embedder-policy: credentialless
 cross-origin-opener-policy: same-origin
 cross-origin-resource-policy: same-origin
-etag: "Xm3uGs5DJaVeY9uc9dBKd5TiKey"
+etag: "7sRLUNxSqLnVT2nQhjyz1AsuohI"
 link: &lt;/assets/inter-tight-wght-400-600-2y8XCkcG.woff2&gt;; rel=preload; as=font; type="font/woff2"; crossorigin, …
 permissions-policy: camera=(), geolocation=()
 referrer-policy: strict-origin-when-cross-origin
-strict-transport-security: max-age=63072000; includeSubDomains; preload
 x-content-type-options: nosniff
-date: Wed, 09 Dec 2026 19:04:00 GMT</code></pre>
+date: Thu, 10 Dec 2026 15:33:52 GMT</code></pre>
 
-<p>Ahora salen todas. <code>strict-transport-security</code> le dice al navegador que, durante dos años, entre solo por HTTPS, también en los subdominios. Por HTTP no tendría sentido, porque cualquiera en medio podría quitarla, así que Fudic solo la manda por HTTPS. La CSP también sale, porque esto es el build. Qué hace cada cabecera, y las que pone Fudic por su cuenta, está en <a href="/docs/security/headers">Las cabeceras</a>.</p>
+<p>La CSP sale, porque esto es el build. <code>strict-transport-security</code> le dice al navegador que, durante dos años, entre solo por HTTPS, también en los subdominios. Por HTTP no tendría sentido, porque cualquiera en medio podría quitarla, así que Fudic solo la manda por HTTPS. Y aquí tampoco sale, aunque sea HTTPS: Fudic no la manda a tu propia máquina, porque el navegador la guardaría para todos los puertos de <code>localhost</code> y <code>fudic dev</code>, que va por HTTP, dejaría de abrirse. Con tu dominio sí sale, y lo ves en <a href="/tutorials/observatory">Medir con HTTP Observatory</a>. Qué hace cada cabecera, y las que pone Fudic por su cuenta, está en <a href="/docs/security/headers">Las cabeceras</a>.</p>
 
 <h2 id="solution">Solución</h2>
 

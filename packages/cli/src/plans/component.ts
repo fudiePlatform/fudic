@@ -86,7 +86,7 @@ export function planComponent(name: string, opts: ComponentOptions, io: ReadIo =
       }),
       what: 'the component',
     },
-    ...(opts.test ? [{ file: `${tag}.test.ts`, contents: componentTest(tag), what: 'unit test', run: runs('test') }] : []),
+    ...(opts.test ? [{ file: `${tag}.test.ts`, contents: componentTest(tag, opts.spec), what: 'unit test', run: runs('test') }] : []),
     ...(opts.spec
       ? [
           { file: `${tag}${SPEC_EXTENSION}`, contents: componentSpec(tag), what: 'acceptance criteria', run: runs('spec') },

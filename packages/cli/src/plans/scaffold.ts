@@ -325,7 +325,7 @@ function welcomeFiles(site: ProjectSite, opts: NewOptions, frame: Frame): readon
       }),
     ],
     [joinPosix(site.dir, counterFile), renderTemplate('welcome/counter.fud', { tag })],
-    [joinPosix(site.dir, counterDir, `${tag}.test.ts`), componentTest(tag)],
+    [joinPosix(site.dir, counterDir, `${tag}.test.ts`), componentTest(tag, false)],
   ];
 }
 

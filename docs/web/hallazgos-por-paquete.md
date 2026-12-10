@@ -35,13 +35,13 @@ aparece.
 | @fudic/di | 2 | 2 |  | 0 |
 | @fudic/testing | 12 | 12 |  | 0 |
 | @fudic/spec y @fudic/workbench | 7 | 7 |  | 0 |
-| @fudic/cli | 50 | 50 |  | 0 |
+| @fudic/cli | 51 | 51 |  | 0 |
 | @fudic/mcp | 12 | 12 |  | 0 |
 | @fudic/language-server | 4 | 4 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **215** | **214** |  | **1** |
+| **Total** | **216** | **215** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -303,7 +303,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 135 | El formateador de `.fudspec` pega el criterio comentado a la cabecera |
 | ✅ 149 | El render en el navegador, `fudic_look` y el escaparate no daban a un componente los servicios de su fixture (`servicesGroup` en `spec`) |
 
-### @fudic/cli (47)
+### @fudic/cli (48)
 
 | Nº | Hallazgo |
 |---|---|
@@ -357,6 +357,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-46 | `fudic fmt` formatea los ficheros de `.fudic/` |
 | ✅ CLI-47 | `fudic spec` falla sin decir por qué cuando pnpm no puede instalar antes de ejecutar |
 | ✅ CLI-48 | `add i18n` cambia la URL del test pero no su nombre |
+| ✅ CLI-49 | El test de `fudic g component` montaba sin props y fallaba en cuanto había una obligatoria: monta con el caso `base` del fixture |
 
 ### @fudic/mcp (12)
 

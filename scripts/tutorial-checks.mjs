@@ -827,7 +827,8 @@ export const CHECKS = {
   observatory: [
     {
       path: '/',
-      request: { 'x-forwarded-proto': 'https' },
+      // As the tunnel asks: over HTTPS, for its own host. To `localhost` itself no HSTS goes (finding 143).
+      request: { 'x-forwarded-proto': 'https', 'x-forwarded-host': 'tutorial.trycloudflare.com' },
       headers: { 'strict-transport-security': 'max-age=63072000; includeSubDomains; preload' },
       findings: ['95'],
     },

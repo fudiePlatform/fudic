@@ -162,7 +162,7 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 - `Cross-Origin-Resource-Policy: same-origin` (also in `assets.headers`) stops other sites from loading your files: `cross-origin` if they must.
 - A login in a popup needs `Cross-Origin-Opener-Policy: same-origin-allow-popups`.
 - Delete the HSTS line if a proxy already sends it, or a subdomain is served over HTTP.
-- Under `vite dev` the page goes without its CSP and without HSTS; `vite preview` sends them all.
+- Under `vite dev` the page goes without its CSP and without HSTS; `vite preview` sends them all, but HSTS only over HTTPS and never to the machine itself (`localhost`): the browser would keep it for every port and `fudic dev` over HTTP would stop opening.
 
 `sw.headers` holds the worker's own policy, `script-src 'self' 'unsafe-eval'`: without
 `'unsafe-eval'` the worker cannot link the route chunks: it installs but paints no page, and every

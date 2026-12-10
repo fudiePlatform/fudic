@@ -89,19 +89,23 @@ export default {
   base: {},
 } satisfies Fixtures<$Props>;
 `);
+    // Mounted with the props of the fixture's base case: a required prop is filled there once (CLI-49).
     expect(fs.at(`${FOLDER}/ui-button.test.ts`)).toBe(`import { expect, test } from 'vitest';
 import { mount } from '@fudic/testing';
+import cases from './ui-button.fixture';
 import * as UiButton from './ui-button.fud';
 
 test('renders', async () => {
-  const t = await mount(UiButton);
+  const t = await mount(UiButton, { props: cases.base });
   expect(t.host).toBeInTheDocument();
 });
 `);
   });
 
   it('builds each file from the tag', () => {
-    expect(componentTest('shop-big-card')).toContain("import * as ShopBigCard from './shop-big-card.fud';");
+    expect(componentTest('shop-big-card', true)).toContain("import * as ShopBigCard from './shop-big-card.fud';");
+    // Without its fixture (--skip-spec), with no props.
+    expect(componentTest('shop-big-card', false)).toContain('await mount(ShopBigCard);');
     expect(componentSpec('shop-big-card')).toContain('present shop-big-card');
     expect(componentFixture('shop-big-card')).toContain("from './shop-big-card.fud';");
   });

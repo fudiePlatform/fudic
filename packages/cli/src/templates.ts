@@ -186,9 +186,16 @@ function moduleName(base: string, fallback: string): string {
   return /^[A-Z]/u.test(name) ? name : `${fallback}${name}`;
 }
 
-/** The unit test of the component `tag`: it mounts it and expects its host in the document. */
-export function componentTest(tag: string): string {
-  return renderTemplate('component/test.ts.tmpl', { tag, module: moduleName(tag, 'Component') });
+/**
+ * The unit test of the component `tag`: it mounts it and expects its host in the document. With
+ * its fixture (CLI-49), with the props of its `base` case: a required prop added later is filled
+ * there once, for the test and the criteria, and the test does not fail for the lack of it.
+ */
+export function componentTest(tag: string, withFixture: boolean): string {
+  return renderTemplate(withFixture ? 'component/test-fixture.ts.tmpl' : 'component/test.ts.tmpl', {
+    tag,
+    module: moduleName(tag, 'Component'),
+  });
 }
 
 /** The `.fudspec` of a new component: one real criterion, `renders`, in stock terms. */

@@ -865,3 +865,17 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Dónde aparece.** `plans/add.ts:130`, que solo reescribe la llamada `visit(…)`.
 - **Resuelto el 2026-12-10.** `add i18n` cambia también la ruta en el nombre de un test que visita
   esa misma ruta: `answers /` pasa a `answers /en/`.
+
+## 49. El test que genera `fudic g component` falla en cuanto el componente tiene una prop obligatoria
+
+- **Qué pasó.** En la pasada final de `verify:tutorials` (2026-12-10), las soluciones de `props` y
+  `spread-and-rest` fallan en `fudic test`: `mount(<myapp-alert>) needs the prop "text": pass it in
+  props`. El test que escribe `fudic g component` monta el componente sin props, y el tutorial le
+  añade después una prop obligatoria. Desde el arreglo del 140, `mount` la exige; antes el test
+  pasaba sin darla. El fixture, que la CLI escribe a la vez, sí la tiene: el typecheck obliga a
+  rellenar su caso `base`.
+- **Qué debería hacer.** Montar con las props del caso `base` del fixture, para que una prop
+  obligatoria se rellene en un solo sitio.
+- **Resuelto el 2026-12-10.** Con fixture (todo `fudic g component` sin `--skip-spec`), el test
+  generado importa el fixture y monta con `{ props: cases.base }`. Sin fixture, como antes. Las
+  soluciones de `props` y `spread-and-rest` llevan el test nuevo.

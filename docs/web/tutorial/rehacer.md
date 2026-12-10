@@ -91,6 +91,6 @@ no se manda HSTS a la propia máquina.
 
 ## Al terminar
 
-- Una pasada entera de `pnpm verify:tutorials`. Con todo en verde, ese commit es la versión que se
+- Una pasada entera de `pnpm verify:tutorials`: hecha el 2026-12-10, las 79 en verde (76 a la primera; `props`, `spread-and-rest` y `observatory` tras el CLI-49 y el check del 143). Ese commit es la versión que se
   puede fijar.
 - El test de colores de `node-deps` de la CLI: resuelto el 2026-12-10. Arranca servidores Vite reales y les daba 20 s fijos para su primera línea; con la máquina cargada el arranque en frío se los comía. Ahora tienen 60 s cada espera y 180 s el test.
