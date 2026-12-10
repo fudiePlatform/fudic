@@ -18,7 +18,7 @@ vi.mock('../src/project.js', () => ({
 }));
 
 vi.mock('../src/execute-fixtures.js', () => ({
-  executeFixtures: async (_root: string, files: readonly string[]) => ({ fixtures: new Map([[files[0], { only: { value: 1 } }]]), diagnostics: [] }),
+  executeFixtures: async (_root: string, files: readonly string[]) => ({ fixtures: new Map([[files[0], { only: { value: 1 } }]]), services: new Map(), diagnostics: [] }),
 }));
 
 const { lookInBrowser } = await import('../src/paint.js');

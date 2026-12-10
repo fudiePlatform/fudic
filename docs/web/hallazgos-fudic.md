@@ -2943,3 +2943,93 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que un `visit` de otro idioma pueda hidratar sus componentes en el mismo
   fichero: un registro por página visitada, o que el arnés sustituya la definición del tag cuando
   cambia el idioma.
+- **Resuelto el 2026-12-10.** El registro del entorno recuerda qué definió cada idioma. Antes de
+  pintar una página, `visit` y `mount` le dicen su idioma y sus componentes: el tag que definió
+  otro idioma sale del registro (la página lo parsea como elemento sin definir y su propio módulo
+  lo define), y el que este idioma ya definió vuelve a ser el suyo, aunque su módulo, ya
+  importado, no vuelva a ejecutarse. Un tag que ninguna página carga, el de una librería, no se
+  toca, y definir dos veces un tag en el mismo idioma sigue fallando como en el navegador
+  (`packages/testing/src/upgrade.ts`). Lo prueban `test/locales-app/locales.test.ts`, que en un
+  mismo test pulsa en `/es/`, en `/en/` y otra vez en `/es/`, y `test/upgrade.test.ts`.
+
+## 149. `fudic_render`, `fudic_look` y el escaparate no dan servicios a un componente que inyecta lo que provee un antecesor
+
+- **Qué pasó.** Tras el arreglo del 86 (2026-12-10), un componente que inyecta un servicio que solo
+  provee un antecesor se prueba en su `.fudspec` con `services <grupo>`, del `export const services`
+  de su fixture. Pero pintarlo fuera de un criterio fallaba igual que antes: `fudic_render` (en
+  happy-dom y en el navegador), `fudic_look` y `fudic g showcase` lo montaban solo, sin nadie que
+  proveyera el servicio.
+- **Por qué.** Solo el banco del `.fudspec` leía el `export const services`; los otros tres
+  caminos solo leían los casos del `export default`.
+- **Resuelto el 2026-12-10.** Los cuatro usan el mismo `export const services` y eligen el grupo
+  con una regla de `@fudic/spec` (`servicesGroup`): el que se pide por nombre; si no, el que se
+  llama como el caso; si no, el único. Con varios y ninguno de esos no se adivina: `FUD1430`
+  (nuevo, en la fixture) dice qué grupos hay. `fudic_render` tiene el parámetro `services`; en
+  happy-dom el test que escribe `renderPiece` importa el grupo de la fixture y `mount` lo recibe
+  como `providers`; en el navegador, `renderInBrowser`, `lookInBrowser` y el escaparate montan el
+  caso dentro de un host que hace `provide()` de cada servicio, como el banco. `fudic_look` y el
+  escaparate dejan fuera, con `FUD1430`, el caso que no sabe su grupo. Lo cuentan la guía del MCP
+  (`fudspec.md`, en inglés y en `es/`) y la página de `fudic_render` de la web. Por el camino: el
+  ejemplo que el 86 puso en esa guía no compilaba (`FUD0949` y `FUD0953`: tenía la fixture y el
+  `.fudspec` de `app-product`, pero no el componente, su servicio ni el padre que lo provee, y
+  `guide-examples.test.ts` fallaba); ahora los trae. Tests:
+  `packages/testing/test/render-run.test.ts` y `test/app/render.test.ts`,
+  `packages/workbench/test/paint.test.ts`, `showcase.test.ts` y `test/browser/services.test.ts`
+  (Chrome de verdad), `packages/mcp/test/render.test.ts` y `look.test.ts`,
+  `packages/cli/test/showcase.test.ts` y `packages/spec/test/services-group.test.ts`.
+
+## 150. Con un `baseline` mal escrito, `fudic dev` calla el `FUD0725` y avisa contra el nivel por defecto
+
+- **Qué pasó.** Rehaciendo el tutorial `baseline` (2026-12-10), con `fudic dev` en marcha y
+  `"baseline": { "target": "widely", "allow": ["starting-style"] }` en `fudic.json`. Al cambiar
+  `"widely"` por `"2023"` (el año entre comillas), la terminal no da el `FUD0725` que sí da
+  `fudic build` («"target": "2023" is a string: write the year without quotes, 2023»). En su lugar
+  saca un `FUD1524` de `@starting-style` contra «Baseline (widely available)», el nivel por
+  defecto: el `allow` se ha perdido con el fichero entero. La página se sigue sirviendo con un
+  200. Es el tercer síntoma del nº 100, que el build ya no tiene y `fudic dev` sí.
+- **Cómo se resolvió en el tutorial.** No hace falta: el tutorial escribe el año como número.
+- **Qué debería hacer.** Lo mismo que el build: dar el `FUD0725` con su span en `fudic.json` y no
+  comprobar contra un nivel que el autor no ha escrito.
+- **Resuelto el 2026-12-10.** `fudic dev` dice el `FUD0725` al releer un `fudic.json` que no se
+  lee, como el build, y el typecheck no juzga el Baseline de un proyecto cuyo `fudic.json` no se
+  lee: ni un aviso contra un nivel que nadie escribió (`packages/vite/test/dev-reload.test.ts`,
+  `packages/typecheck/test/baseline.test.ts`).
+
+## 151. `fudic dev` no dice nada cuando se van los avisos
+
+- **Qué pasó.** Rehaciendo el tutorial `baseline` (2026-12-10), con `fudic dev` en marcha. Un
+  `field-sizing: content` da dos `FUD1524` en la terminal. Al moverlo a un `@supports` con la
+  bombilla y guardar, los avisos se van del editor, pero la terminal solo dice `page reload` y
+  los dos avisos siguen siendo lo último que se lee en ella. Lo mismo al añadir un `allow` a
+  `fudic.json`: el typecheck vuelve a comprobar (al quitar el `allow`, el aviso sale otra vez),
+  pero no escribe nada. `startLiveCheck` (`packages/vite/src/dev-typecheck.ts`) solo dice
+  «the typecheck is clean again» cuando antes había un error, no un aviso. El tutorial, escrito el
+  2026-11-26, enseñaba esa línea en este paso.
+- **Cómo se resolvió en el tutorial.** Se cuenta lo que sale: la terminal solo recarga la página, y
+  el aviso de `allow` «no sale más».
+- **Qué debería hacer.** Decir que el proyecto vuelve a estar limpio también cuando lo que se va
+  son avisos, para que la terminal no se quede con un aviso que ya no existe.
+- **Resuelto el 2026-12-10.** Cuando se van los avisos, `fudic dev` dice «the typecheck is clean
+  again», sin recargar la página, que un aviso nunca bloqueó (`packages/vite/test/dev-typecheck.test.ts`).
+
+## 152. Sin un `fudic_status` antes, el MCP no ve los JSDoc de las props y pide documentar lo documentado
+
+- **Qué pasó.** Rehaciendo el tutorial `mcp` (2026-12-10), con un cliente MCP por stdio y
+  `<myapp-stock-status>` con un JSDoc en el componente y otro en su única prop. Con una sesión
+  nueva del MCP cuya primera llamada es `fudic_spec_run` (en verde) o `fudic_record` (`look`), su
+  `next` dice «Document …: a JSDoc on the component and one on each prop (0/1 props have one).»,
+  y `fudic_record` responde `state.phase: "document"`. En esa misma sesión, el `fudic_status`
+  siguiente dice `documented: "1/1"` y la fase `look` o `done`. Si la sesión empieza por
+  `fudic_status`, todo cuadra. Le pasa a un agente que reinicia el servidor a mitad de una pieza.
+- **Por qué (probable).** `phasesOf` cuenta las props documentadas con el `ProjectService`, que
+  lee los JSDoc de las props con el TypeScript del primer check (`checks.ts`, `openProject(…,
+  { typescript: () => checked[0]?.checker.languageService?.() })`). `fudic_status` hace un check
+  antes; `fudic_spec_run` y `fudic_record`, no, y sin ese programa `typedContract` da las props
+  sin su `doc`.
+- **De paso.** El `next` de `fudic_look` dice «Show the user the before and after» también la
+  primera vez, con `look: "none"` y cada caso en `verdict: "new"`, sin un antes que enseñar.
+- **Cómo se resolvió en el tutorial.** No se nota: el tutorial cuenta una sola sesión, que empieza
+  por `fudic_status`.
+- **Qué debería hacer.** Que la fase de una pieza no dependa de qué herramienta se llamó primero:
+  contar los JSDoc con el programa ya montado en cualquier llamada. Y que el `next` de
+  `fudic_look` pida enseñar las capturas, sin «antes», cuando no hay aspecto aprobado.

@@ -67,6 +67,54 @@ Cada clave del `export default` del fixture es un caso: un conjunto de props con
 - `$content` es HTML que se coloca dentro del host como sus hijos: así se rellena un slot.
 - Una prop `Signal` toma su valor inicial, que debe ser JSON plano (`FUD0974`).
 - Un componente que inyecta un servicio que provee su antecesor (`provide(Cart, …)` en un padre) se monta solo, sin antecesor: su fixture da el servicio en `services`, un export propio junto a los casos, y `services <nombre>` en `given` elige un grupo. El banco lo provee alrededor del componente, en el servidor y en el navegador. Un nombre que no tiene es `FUD0950`.
+- Fuera de un criterio, `fudic_render`, `fudic_look` y `fudic g showcase` también proveen un grupo: el que `fudic_render` nombra en `services`, si no el grupo que se llama como el caso, y si no el único. Con varios y ninguno de esos, `FUD1430` los lista.
+
+```ts path=src/services/cart.service.ts
+import { signal } from '@fudic/core';
+
+export class Cart {
+  readonly items = signal<string[]>([]);
+
+  add(name: string): void {
+    this.items.set([...this.items(), name]);
+  }
+}
+```
+
+```fud path=src/components/app-product/app-product.fud
+@code {
+  import { inject } from "@fudic/di";
+  import { Cart } from "../../services/cart.service";
+
+  const { name } = props<{ name: string }>();
+  const cart = inject(Cart);
+}
+
+<app-product>
+  <template shadowrootmode="open">
+    <p>@name</p>
+    <button type="button" @click=@cart.add(name)>Add</button>
+    <output>Items: @cart.items().length</output>
+  </template>
+</app-product>
+```
+
+```fud path=src/components/app-shop/app-shop.fud
+<link rel="component" href="../app-product/app-product.fud">
+
+@code {
+  import { provide } from "@fudic/di";
+  import { Cart } from "../../services/cart.service";
+
+  provide(Cart, () => new Cart());
+}
+
+<app-shop>
+  <template shadowrootmode="open">
+    <app-product .name=@("Coffee beans")></app-product>
+  </template>
+</app-shop>
+```
 
 ```ts path=src/components/app-product/app-product.fixture.ts
 import type { Services } from '@fudic/spec';

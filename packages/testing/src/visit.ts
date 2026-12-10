@@ -18,6 +18,7 @@ import { settled } from './pending.js';
 import { projectOf } from './project.js';
 import type { ProviderOverride } from './providers.js';
 import { enterWorld, harnessOf, type Harness, type WorldOptions } from './session.js';
+import { enterLocale } from './upgrade.js';
 import { applyFixture, type FixtureLines } from './fixture.js';
 
 declare global {
@@ -195,9 +196,12 @@ export async function showDocument(
   providers: readonly ProviderOverride[],
   locale?: string,
 ): Promise<Visited> {
-  const body = showPage(html);
   // The minimal error page has no module, and nothing on it to hydrate.
-  if (file !== undefined) hydrate(body, withRoute(chunkMap(graphOf(file).components.values(), locale), document, file, locale), providers);
+  const chunks = file === undefined ? undefined : chunkMap(graphOf(file).components.values(), locale);
+  // Before the page is parsed: its components are its locale's, whatever an earlier page defined.
+  enterLocale(locale ?? projectOf().locale, chunks?.keys() ?? []);
+  const body = showPage(html);
+  if (chunks !== undefined) hydrate(body, withRoute(chunks, document, file!, locale), providers);
   await settled();
   // Onto the harness, not spread from it: `invalidated` is a getter, and a spread would freeze it.
   return Object.assign(harnessOf(document), { document, status });

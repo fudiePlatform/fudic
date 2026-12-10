@@ -28,4 +28,20 @@ describe('an app with two locales', () => {
     await page.click(page.getByRole('button', { name: 'Sumar' }));
     expect(page.query('main > output')).toHaveTextContent('1');
   });
+
+  // A browser loads each page with a registry of its own; a test file keeps one window for all its
+  // visits, and each locale's module defines the same tag again (finding 148).
+  test('one file visits both locales and a component of each repaints in its own', async () => {
+    const es = await visit('/es/contador');
+    const precio = (): Element => es.document.querySelector('l-precio')!;
+    await es.click(precio().shadowRoot!.querySelector('button')!);
+    expect(precio().shadowRoot!.querySelector('output')).toHaveTextContent('3,00 €');
+    const en = await visit('/en/contador');
+    await en.click(precio().shadowRoot!.querySelector('button')!);
+    expect(precio().shadowRoot!.querySelector('output')).toHaveTextContent('€3.00');
+    // And back: the first locale's module, already imported, defines the tag once more.
+    const again = await visit('/es/contador');
+    await again.click(precio().shadowRoot!.querySelector('button')!);
+    expect(precio().shadowRoot!.querySelector('output')).toHaveTextContent('3,00 €');
+  });
 });

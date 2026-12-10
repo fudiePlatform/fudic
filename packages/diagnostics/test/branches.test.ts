@@ -278,6 +278,10 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0790({ agent: 'emacs', agents: ['claude'] }), 'fudic add agent does not know "emacs"'],
   [c.FUD1429({ tag: 'app-card', missing: ['title'], fixture: true }), 'without its required prop title: paint a case of its fixture ("fixture": "base") or give it in "props"'],
   [c.FUD1429({ tag: 'app-card', missing: ['title', 'price'], fixture: false }), 'without its required props title, price: give them in "props"'],
+  [c.FUD1430({ file: F, tag: 'app-card', asked: 'vip', groups: ['basic'] }), 'has no services "vip"; its groups are: basic'],
+  [c.FUD1430({ file: F, tag: 'app-card', asked: 'vip', groups: [] }), 'its groups are: (none)'],
+  [c.FUD1430({ file: F, tag: 'app-card', case: 'full', groups: ['a', 'b'] }), 'has 2 groups of services and none is named after the case "full": give one of them (a, b), or name one after the case'],
+  [c.FUD1430({ file: F, tag: 'app-card', groups: ['a', 'b'] }), 'has 2 groups of services and none was given: give one of them (a, b)'],
 ];
 
 describe('every variant says its own sentence', () => {

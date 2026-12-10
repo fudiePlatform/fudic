@@ -25,6 +25,7 @@ import type { ProviderOverride } from './providers.js';
 import { serverRoot } from './api.js';
 import { enterWorld, harnessOf, type Harness, type WorldOptions } from './session.js';
 import { explainUnregistered } from './unregistered.js';
+import { enterLocale } from './upgrade.js';
 
 /** What `import * as X from './x.fud'` gives in the `fudic` environment. */
 export interface FudModule {
@@ -229,6 +230,7 @@ export async function mount<P extends object = Record<string, unknown>>(
   assertRequired(component.tag, declared, props);
   const page =graphOf(component[FILE_EXPORT]).components.values();
   const chunks = chunkMap([{ tag: component.tag, path: component[FILE_EXPORT] }, ...page]);
+  enterLocale(projectOf().locale, chunks.keys());
   // A provided service the test does not give fails in the render; the error says who injects it
   // and how the test gives it (finding 86).
   const host = await (options.via === 'client'

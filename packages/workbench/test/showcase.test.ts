@@ -258,6 +258,34 @@ describe('criterion 7: one variable per case', () => {
   });
 });
 
+describe('a component whose services an ancestor provides (finding 149)', () => {
+  const provider = [{ provide: 'cart', use: () => 1 }];
+
+  it('each case in a host that provides the group named after it, or the only one', () => {
+    const named = { ...component('acme-product', { guest: { name: 'Tea' }, member: {} }), services: { guest: provider, member: [...provider, ...provider] } };
+    const only = { ...component('acme-basket', { full: {} }), services: { cart: provider } };
+    const plan = planShowcase(input({ components: [named, only] }));
+    expect(plan.diagnostics).toEqual([]);
+    const files = written(plan);
+    const guest = files.get(`${HOSTS}/showcase-acme-product-guest.fud`)!;
+    expect(guest).toContain('import { services } from "@acme/ui/acme-product.fixture";');
+    expect(guest).toContain('  const { name } = fixtures.guest;\n');
+    expect(guest).toContain('  provide(services.guest[0].provide, services.guest[0].use);\n');
+    expect(files.get(`${HOSTS}/showcase-acme-product-member.fud`)).toContain('provide(services.member[1].provide');
+    expect(files.get(`${HOSTS}/showcase-acme-basket-full.fud`)).toContain('provide(services.cart[0].provide');
+    expect(files.get(`${ROUTES}/acme-product.fud`)).toContain('<showcase-acme-product-guest></showcase-acme-product-guest>');
+  });
+
+  it('several groups and none named after the case: FUD1430, and its block is left out', () => {
+    const several = { ...component('acme-product', { full: {}, guest: {} }), services: { guest: provider, member: provider } };
+    const plan = planShowcase(input({ components: [several] }));
+    expect(plan.diagnostics.map((d) => d.message)).toEqual([
+      'the fixture of <acme-product> has 2 groups of services and none is named after the case "full": give one of them (guest, member), or name one after the case',
+    ]);
+    expect(written(plan).get(`${ROUTES}/acme-product.fud`)).not.toContain('<h2>full</h2>');
+  });
+});
+
 describe('criterion 8: run it again', () => {
   const first = planShowcase(input());
   const existing = new Map(first.changes.map((change) => [change.path, change.contents]));
@@ -355,7 +383,12 @@ describe('executeFixtures', () => {
     writeFileSync(good, "export default { base: { title: 'T' } };\n");
     writeFileSync(bad, "throw new Error('broken fixture');\n");
     writeFileSync(none, 'export const x = 1;\n');
-    const { fixtures, diagnostics } = await executeFixtures(root, [good, bad, none]);
+    const provided = join(root, 'provided.fixture.ts');
+    writeFileSync(provided, "export default { base: {} };\nexport const services = { cart: [{ provide: 'cart', use: () => 1 }] };\n");
+    const { fixtures, services, diagnostics } = await executeFixtures(root, [good, bad, none, provided]);
+    // Its `export const services` too, for the fixture that has one (finding 149).
+    expect(Object.keys(services.get(provided)!)).toEqual(['cart']);
+    expect(services.has(good)).toBe(false);
     expect(fixtures.get(good)).toEqual({ base: { title: 'T' } });
     expect(fixtures.get(none)).toEqual({});
     expect(fixtures.has(bad)).toBe(false);

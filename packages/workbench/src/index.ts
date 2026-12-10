@@ -15,6 +15,18 @@ export { isShowcaseFile, planShowcase, showcaseMark } from './showcase.js';
 export type { ShowcaseChange, ShowcaseComponent, ShowcaseInput, ShowcasePlan } from './showcase.js';
 export { executeFixtures } from './execute-fixtures.js';
 export type { ExecutedProject } from './execute-fixtures.js';
-export type { ExecutedFixtures } from './pages.js';
+export type { ExecutedFixtures, ExecutedServices } from './pages.js';
 export { casePage, casesOf, lookInBrowser, paintCases, renderInBrowser } from './paint.js';
-export type { BrowserLook, BrowserLookInput, BrowserRender, BrowserRenderInput, PaintCase, PaintedCase, PaintInput } from './paint.js';
+export type {
+  BrowserLook,
+  BrowserLookInput,
+  BrowserRender,
+  BrowserRenderInput,
+  CaseFiles,
+  LookedCase,
+  NoServices,
+  PaintCase,
+  PaintedCase,
+  PaintInput,
+  PaintServices,
+} from './paint.js';

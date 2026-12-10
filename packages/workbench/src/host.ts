@@ -36,6 +36,8 @@ export interface HostInput {
   readonly signals: readonly { readonly prop: string; readonly literal: string }[];
   /** The other props, forwarded from the fixture. */
   readonly forwarded: readonly string[];
+  /** Props written down as JSON literals instead: a paint's, whose props go on top of the case. */
+  readonly literals?: readonly { readonly prop: string; readonly literal: string }[];
   /** Every prop in fixture order: the order of the attributes. */
   readonly order: readonly string[];
   /** The fixture's `$content`: the component's children. */
@@ -57,7 +59,8 @@ export function hostComponent(input: HostInput): string {
     input.forwarded.length === 0
       ? `${di}\n`
       : `  import fixtures from "${specifier}";\n${di}\n` + `  const { ${input.forwarded.join(', ')} } = ${fixtureOf(input.fixture.name)};\n\n`;
-  const signals = input.signals.map((s) => `  const ${s.prop} = signal(${s.literal});\n`).join('');
+  const literals = (input.literals ?? []).map((l) => `  const ${l.prop} = ${l.literal};\n`).join('');
+  const signals = literals + input.signals.map((s) => `  const ${s.prop} = signal(${s.literal});\n`).join('');
   const attrs = propAttrs(input.order, (prop) => prop);
   return (
     `<link rel="component" href="${input.component}">\n\n` +

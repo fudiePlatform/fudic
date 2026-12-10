@@ -31,22 +31,29 @@ beforeAll(async () => {
   real = (await import(pathToFileURL(join(WORKBENCH, 'dist/index.js')).href)) as ShowcaseKit;
 });
 
-/** A workbench whose fixtures are the given cases, by component folder; a `null` one throws. */
-function kit(cases: Readonly<Record<string, Cases | null>>, seen: string[] = []): (dir: string) => Promise<ShowcaseKit> {
+type Groups = Readonly<Record<string, readonly unknown[]>>;
+
+/**
+ * A workbench whose fixtures are the given cases, by component folder; a `null` one throws. With
+ * `services`, the groups of a component's `export const services`, by the same key.
+ */
+function kit(cases: Readonly<Record<string, Cases | null>>, seen: string[] = [], services: Readonly<Record<string, Groups>> = {}): (dir: string) => Promise<ShowcaseKit> {
   return (dir) => {
     seen.push(dir.replace(/\\/gu, '/'));
     return Promise.resolve({
       planShowcase: real.planShowcase,
       executeFixtures: (_root, files) => {
         const fixtures = new Map<string, Cases>();
+        const groups = new Map<string, Groups>();
         const diagnostics: { code: 'FUD0973'; severity: 'error'; message: string }[] = [];
         for (const file of files) {
           const tag = file.slice(file.lastIndexOf('/') + 1).replace(/\.fixture\.ts$/u, '');
           const one = cases[tag];
           if (one === null) diagnostics.push({ code: 'FUD0973', severity: 'error', message: `${file} threw: broken` });
           else fixtures.set(file, one ?? {});
+          if (services[tag] !== undefined) groups.set(file, services[tag]);
         }
-        return Promise.resolve({ fixtures, diagnostics } as unknown as Awaited<ReturnType<ShowcaseKit['executeFixtures']>>);
+        return Promise.resolve({ fixtures, services: groups, diagnostics } as unknown as Awaited<ReturnType<ShowcaseKit['executeFixtures']>>);
       },
     });
   };
@@ -132,6 +139,18 @@ describe('criterion 6: g showcase ui in a workspace (the plan)', () => {
     expect(out).toContain('FUD0443');
     expect(out).toContain('index.fud');
     expect(fs.exists(`${SHOP}/apps/web/src/routes/ui-card.fud`)).toBe(false);
+  });
+
+  it('a component whose services an ancestor provides: each case in a host that provides its fixture\'s group (finding 149)', async () => {
+    const fs = await shop();
+    const services = { 'ui-card': { cart: [{ provide: 'cart', use: () => 1 }] } };
+    const { code, out } = await cli(fs, kit(CASES, [], services), 'g', 'showcase', 'ui', '--cwd', SHOP);
+    expect(out).not.toMatch(/FUD\d{4}/u);
+    expect(code).toBe(0);
+    const host = fs.at('shop/apps/showcase/src/components/showcase/showcase-ui-card-base.fud');
+    expect(host).toContain('import { services } from "@shop/ui/ui-card.fixture";');
+    expect(host).toContain('provide(services.cart[0].provide, services.cart[0].use);');
+    expect(fs.at(`${PAGES}/ui-card.fud`)).toContain('<showcase-ui-card-base></showcase-ui-card-base>');
   });
 
   it('a case with a signal prop goes through a host in src/components/showcase of the app (criterion 7)', async () => {

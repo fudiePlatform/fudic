@@ -423,6 +423,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1427: ['error', "The look was not shown"],
   FUD1428: ['error', "Props that cannot be rendered"],
   FUD1429: ['warning', "Painted without its required props"],
+  FUD1430: ['error', "No group of services to provide"],
   FUD1440: ['warning', "A piece of the guide is not adopted"],
   FUD1441: ['warning', "An adopted piece styles nothing here"],
   FUD1442: ['error', "A piece name that cannot be adopted"],

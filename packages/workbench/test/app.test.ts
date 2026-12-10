@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import { installedBench } from '@fudic/vite';
 import type { Plugin, PreviewServer, ViteDevServer } from 'vite';
-import { startApp, type Preview, type PreviewStarter } from '../src/app.js';
+import { MANIFEST_URL, startApp, type Preview, type PreviewStarter } from '../src/app.js';
 import { inFlight, pageRecord } from '../src/browser.js';
 
 type FakeVite = ViteDevServer & { change(path: string): void };
@@ -63,6 +63,20 @@ describe('startApp', () => {
     await app.close();
     expect(closed).toEqual(['vite']);
     expect(installedBench()).toBeUndefined();
+  });
+
+  it('asks for the routes of the Service Worker before any criterion: its first link pass is long (example-green under load)', async () => {
+    const closed: string[] = [];
+    const asked: string[] = [];
+    const vite = fakeVite(closed);
+    const serve = vite.middlewares as unknown as (req: { url: string }, res: unknown, next: () => void) => void;
+    (vite as unknown as { middlewares: typeof serve }).middlewares = (req, res, next) => {
+      asked.push(req.url);
+      serve(req, res, next);
+    };
+    const app = await startApp('C:/p', 'C:/p/out', { vite: async () => vite });
+    expect(asked).toEqual([MANIFEST_URL]);
+    await app.close();
   });
 
   it('a Vite that does not start takes the bench away with it', async () => {

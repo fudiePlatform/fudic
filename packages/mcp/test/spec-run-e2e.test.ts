@@ -139,7 +139,7 @@ describe('fudic_spec_run of a page and a flow (criterion 37)', () => {
     expect(fixture).toContain("'de-verdad': { find: 'de verdad' }");
     expect(readFileSync(join(app.root, 'src/routes/gente.fudspec'), 'utf8')).toContain('    data de-verdad\n    answers de-verdad\n');
     const again = await specRun({ spec: '/gente', criteria: ['de-verdad'] });
-    expect(again.body['summary']).toEqual({ pass: 1, fail: 0, error: 0 });
+    expect(again.body['summary'], JSON.stringify(again.body).slice(0, 3000)).toEqual({ pass: 1, fail: 0, error: 0 });
     expect(again.body['calls']).toEqual([expect.objectContaining({ id: 'de-verdad', calls: [expect.objectContaining({ faked: true })] })]);
   }, SLOW);
 });

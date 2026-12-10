@@ -43,6 +43,7 @@
     <tr><td><code>route</code> <small>opcional</small></td><td>texto</td><td>Una URL concreta de una ruta: <code>/products/42</code>.</td></tr>
     <tr><td><code>fixture</code> <small>opcional</small></td><td>texto u objeto</td><td>En un componente, un caso de su fixture. En una ruta, lo que se le pide a su fixture: <code>data</code>, <code>answers</code> y <code>services</code>.</td></tr>
     <tr><td><code>props</code> <small>opcional</small></td><td>objeto</td><td>Props en JSON, encima del caso.</td></tr>
+    <tr><td><code>services</code> <small>opcional</small></td><td>texto</td><td>En un componente que inyecta lo que provee un antecesor, el grupo del <code>export const services</code> de su fixture que se le da. Sin él, el grupo que se llama como el caso, y si no, el único.</td></tr>
     <tr><td><code>as</code> <small>opcional</small></td><td><code>outline</code>, <code>html</code></td><td><code>outline</code>, la estructura, o <code>html</code>. Por defecto, <code>"outline"</code>.</td></tr>
     <tr><td><code>select</code> <small>opcional</small></td><td>texto</td><td>Un selector CSS, que atraviesa los shadow roots, para responder solo una parte.</td></tr>
     <tr><td><code>engine</code> <small>opcional</small></td><td><code>happy-dom</code>, <code>browser</code></td><td><code>happy-dom</code>, el de los tests unitarios, o <code>browser</code>, un navegador de verdad, para cuando importan el CSS y la maquetación. Por defecto, <code>"happy-dom"</code>.</td></tr>

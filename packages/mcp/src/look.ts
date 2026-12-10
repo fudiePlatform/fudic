@@ -8,7 +8,7 @@
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import { FUD1207, FUD1404, FUD1405, FUD1420, FUD1421, FUD1426, FUD1428 } from '@fudic/diagnostics';
+import { FUD1207, FUD1404, FUD1405, FUD1420, FUD1421, FUD1426, FUD1428, FUD1430 } from '@fudic/diagnostics';
 import { nodeIo, unitState } from '@fudic/history';
 import type { Piece } from '@fudic/language-server/project';
 import { parseSpec } from '@fudic/spec';
@@ -19,6 +19,7 @@ import type { Problem } from './diagnostics.js';
 import { loadRunners, type Runners } from './fudic.js';
 import { locate } from './locate.js';
 import { lookHashOf } from './look-hash.js';
+import { fixtureFile } from './piece.js';
 import { isFudicProject, projectOf, type Project } from './project.js';
 import type { Answer } from './respond.js';
 import type { RunQueue } from './runs.js';
@@ -147,6 +148,11 @@ export async function lookTool(project: Project, checks: Checks, queue: RunQueue
   for (const one of result.painted) {
     if ('notJson' in one) {
       diagnostics.push(FUD1428({ prop: one.notJson }));
+      continue;
+    }
+    // Several groups of services, and none named after the case: it was not painted (finding 149).
+    if ('groups' in one) {
+      diagnostics.push(FUD1430({ file: fixtureFile(piece)!, tag, case: one.name, groups: one.groups }));
       continue;
     }
     if ('error' in one || one.errors.length > 0 || one.png === undefined) {

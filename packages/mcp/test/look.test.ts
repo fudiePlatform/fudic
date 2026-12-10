@@ -9,7 +9,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import type { BrowserLook, PaintedCase } from '@fudic/workbench';
+import type { BrowserLook, LookedCase, PaintedCase } from '@fudic/workbench';
 import { Checks } from '../src/checks.js';
 import type { Runners } from '../src/fudic.js';
 import { LOOKS_DIR, lookDir, lookTool, type LookDeps } from '../src/look.js';
@@ -58,7 +58,7 @@ function bench(answer: BrowserLook): LookDeps & { asked: unknown[] } {
   return { asked, runners: async () => ({ lookInBrowser }) };
 }
 
-const looked = (painted: readonly PaintedCase[], cases = painted.map((p) => p.name)): BrowserLook => ({ kind: 'looked', cases, painted });
+const looked = (painted: readonly LookedCase[], cases = painted.map((p) => p.name)): BrowserLook => ({ kind: 'looked', cases, painted });
 
 const codes = (answer: Answer): readonly string[] => (answer.diagnostics ?? []).map((d) => d.code);
 const cases = (answer: Answer): readonly Record<string, unknown>[] => answer.body['cases'] as Record<string, unknown>[];
@@ -208,20 +208,24 @@ describe('a look, approved, and its change (criteria 11–13)', { timeout: 60_00
   });
 
   it('a case that is no JSON, one that threw, one with errors in its page, one with nothing to photograph', async () => {
-    const painted: PaintedCase[] = [
+    const painted: LookedCase[] = [
       { name: 'signal', notJson: 'count' },
       { name: 'broken', error: 'the page answered 500' },
       { name: 'noisy', outline: '', html: '', png: png('N'), errors: ['TypeError: x is undefined'] },
       { name: 'empty', outline: '', html: '', errors: [] },
+      // Several groups of services and none named after it: not painted (finding 149).
+      { name: 'provided', groups: ['guest', 'member'] },
       shot('destacada', 'B1'),
     ];
     const answer = await lookTool(project(), checks, queue, { piece: PIECE, cases: painted.map((p) => p.name) }, bench(looked(painted)));
-    expect(codes(answer)).toEqual(['FUD1428', 'FUD1420', 'FUD1420', 'FUD1420']);
+    expect(codes(answer)).toEqual(['FUD1428', 'FUD1420', 'FUD1420', 'FUD1420', 'FUD1430']);
     expect(answer.diagnostics?.map((d) => d.message).slice(1)).toEqual([
       'app-card (broken) threw while rendering: the page answered 500',
       'app-card (noisy) threw while rendering: TypeError: x is undefined',
       'app-card (empty) threw while rendering: it drew nothing to photograph',
+      'the fixture of <app-card> has 2 groups of services and none is named after the case "provided": give one of them (guest, member), or name one after the case',
     ]);
+    expect(answer.diagnostics?.[4]).toMatchObject({ file: expect.stringMatching(/app-card\.fixture\.ts$/u) as unknown });
     expect(cases(answer)).toEqual([{ case: 'destacada', criteria: [], verdict: 'same' }]);
     expect(answer.failed).toBeUndefined();
   });

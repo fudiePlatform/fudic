@@ -60,8 +60,8 @@ export interface PageLike {
   /** An element by CSS selector: the mounted component. */
   locate(css: string): LocatorLike;
   evaluate<R>(script: PageScript, arg?: unknown): Promise<R>;
-  /** Resolves when `script(arg)` is truthy in the page. */
-  waitFor(script: PageScript, arg: unknown): Promise<void>;
+  /** Resolves when `script(arg)` is truthy in the page, within `timeout` ms (a term's call by default). */
+  waitFor(script: PageScript, arg: unknown, timeout?: number): Promise<void>;
   /** Source run in every document of this page before its own scripts. */
   addInitScript(source: string): Promise<void>;
   /** Answers by nobody the WebSockets whose URL matches. */
@@ -263,8 +263,8 @@ function adaptPage(page: Page, closed: () => void): PageLike {
       return adaptLocator(page.locator(css));
     },
     evaluate: (script, arg) => page.evaluate(inPage(script, 'arg') as never, arg),
-    async waitFor(script, arg) {
-      await page.waitForFunction(inPage(script, 'arg') as never, arg, { timeout: CALL_TIMEOUT });
+    async waitFor(script, arg, timeout = CALL_TIMEOUT) {
+      await page.waitForFunction(inPage(script, 'arg') as never, arg, { timeout });
     },
     async addInitScript(source) {
       await page.addInitScript(source);

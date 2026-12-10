@@ -20,6 +20,7 @@ import { settled } from './pending.js';
 import { loadWrapper, routeFacts } from './page.js';
 import type { FixtureLines } from './fixture.js';
 import { projectOf } from './project.js';
+import type { ProviderOverride } from './providers.js';
 import { previewDocument, serialize } from './serialize.js';
 import { takeUnexpected, visit } from './visit.js';
 
@@ -69,6 +70,8 @@ export type RenderTarget =
       /** The case of the fixture to paint. */
       readonly case?: string;
       readonly props?: Readonly<Record<string, unknown>>;
+      /** A group of the fixture's services: what an ancestor provides it in the app. */
+      readonly providers?: readonly ProviderOverride[];
     };
 
 export interface RenderJob {
@@ -170,7 +173,7 @@ async function paint(job: RenderJob): Promise<RenderOutcome> {
   } else {
     const asked = propsOf(target);
     if ('cases' in asked) return { kind: 'no-case', cases: asked.cases };
-    root = (await mount(target.component, { props: asked.props })).host;
+    root = (await mount(target.component, { props: asked.props, ...(target.providers !== undefined ? { providers: target.providers } : {}) })).host;
     if (asked.content !== undefined) root.insertAdjacentHTML('beforeend', asked.content);
   }
   // A `task` of the hydration calls its function once the page's client halves are registered,

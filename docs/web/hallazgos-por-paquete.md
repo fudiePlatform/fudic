@@ -21,8 +21,8 @@ aparece.
 |---|---|---|---|---|
 | @fudic/compiler | 28 | 27 |  | 1 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
-| @fudic/typecheck | 4 | 4 |  | 0 |
-| @fudic/vite | 30 | 30 |  | 0 |
+| @fudic/typecheck | 5 | 5 |  | 0 |
+| @fudic/vite | 32 | 32 |  | 0 |
 | @fudic/formatter | 1 | 1 |  | 0 |
 | @fudic/config | 6 | 6 |  | 0 |
 | @fudic/server | 6 | 6 |  | 0 |
@@ -33,15 +33,15 @@ aparece.
 | @fudic/forms | 5 | 5 |  | 0 |
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 2 | 2 |  | 0 |
-| @fudic/testing | 10 | 10 |  | 0 |
-| @fudic/spec y @fudic/workbench | 6 | 6 |  | 0 |
+| @fudic/testing | 12 | 12 |  | 0 |
+| @fudic/spec y @fudic/workbench | 7 | 7 |  | 0 |
 | @fudic/cli | 50 | 50 |  | 0 |
-| @fudic/mcp | 10 | 10 |  | 0 |
+| @fudic/mcp | 11 | 11 |  | 0 |
 | @fudic/language-server | 4 | 4 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **206** | **205** |  | **1** |
+| **Total** | **213** | **212** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -136,7 +136,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 58 | Errores con los tipos internos `$Missing`, `$Slots` y `$Scalar` |
 | ✅ 64 | Leer un `ref` en la plantilla da un error que manda al `.fudapi` |
 
-### @fudic/typecheck (4)
+### @fudic/typecheck (5)
 
 | Nº | Hallazgo |
 |---|---|
@@ -144,8 +144,9 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 70 | Un fixture que no da una prop obligatoria no es un error: `$Props` llega como `any` a los `.ts` (desde `testing`) |
 | ✅ 136 | En `fudic dev`, dos cambios seguidos dejan la comprobación con errores viejos, y un fixture nuevo no se comprueba (→ `vite`) |
 | ✅ 142 | `fudic dev` no ve un paquete instalado mientras está en marcha: `TS2307` hasta reiniciar (→ `vite`) |
+| ✅ 150 | Con un `fudic.json` que no se lee, el typecheck juzgaba el Baseline contra el nivel por defecto (→ `vite`: el `FUD0725` en `fudic dev`) |
 
-### @fudic/vite (30)
+### @fudic/vite (32)
 
 | Nº | Hallazgo |
 |---|---|
@@ -179,6 +180,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 132 | En `fudic dev`, un aviso del compilador sale envuelto en el formato de Vite |
 | ✅ 141 | `fudic dev` se queda con un `fudic.json` a medio escribir (vaciado y rellenado en dos escrituras rápidas) |
 | ✅ 142 | `fudic dev` no ve un paquete instalado mientras está en marcha (→ `typecheck`: el checker empieza de cero) |
+| ✅ 150 | `fudic dev` no decía el `FUD0725` de un `fudic.json` que no se lee (y `typecheck`) |
+| ✅ 151 | `fudic dev` no decía nada cuando se iban los avisos |
 
 ### @fudic/formatter (1)
 
@@ -270,7 +273,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 44 | `destroy` no llega a los hijos |
 | ✅ 147 | Sus `.map` sin los fuentes: ocho avisos en cada `fudic test` desde que vitest lo procesa (el 79 otra vez) |
 
-### @fudic/testing (10)
+### @fudic/testing (12)
 
 | Nº | Hallazgo |
 |---|---|
@@ -284,8 +287,10 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 138 | `renderSnippet` señala el cuerpo del snippet cuando falla la llamada del test (→ `compiler`: los diagnósticos del propio fichero no pasan otra vez por la tabla de la expansión) |
 | ✅ 140 | `mount` sin una prop obligatoria deja que reviente el render (`value is not a function`) en vez de decir qué prop falta |
 | ✅ 146 | En un proyecto instalado, un test no hidrata una página con dueños: `@fudic/di` no pasaba por el grafo de vitest |
+| ✅ 148 | Un test que visita `/en/` y `/es/` con un componente hidratado falla: el tag se define dos veces, una por idioma |
+| ✅ 149 | `renderJob` no daba a un componente los servicios que provee un antecesor (→ `mcp`, `workbench`) |
 
-### @fudic/spec y @fudic/workbench (6)
+### @fudic/spec y @fudic/workbench (7)
 
 | Nº | Hallazgo |
 |---|---|
@@ -295,6 +300,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 105 | El primer `fudic spec` de un proyecto nuevo acaba en error (Vite optimiza a mitad de la ejecución) |
 | ✅ 131 | Los tests del workbench sobre `examples/basic` fallan cuando hay carga |
 | ✅ 135 | El formateador de `.fudspec` pega el criterio comentado a la cabecera |
+| ✅ 149 | El render en el navegador, `fudic_look` y el escaparate no daban a un componente los servicios de su fixture (`servicesGroup` en `spec`) |
 
 ### @fudic/cli (47)
 
@@ -351,7 +357,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-47 | `fudic spec` falla sin decir por qué cuando pnpm no puede instalar antes de ejecutar |
 | ✅ CLI-48 | `add i18n` cambia la URL del test pero no su nombre |
 
-### @fudic/mcp (10)
+### @fudic/mcp (11)
 
 | Nº | Hallazgo |
 |---|---|
@@ -365,6 +371,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 119 | Guías: 43 000 tokens sin secciones, ejemplos que no cuadran, sin tabla de Razor/Blazor |
 | ✅ 120 | `mount` sin `$content` (→ `testing`); línea del `fail`; `slotted`; criterio sin captura |
 | ✅ 121 | `render` y `preview`: errores sin sobre, lo que el modelo no ve; `status` sin la lista de errores (por reproducir) |
+| ✅ 149 | `fudic_render` y `fudic_look` de un componente que inyecta lo que provee un antecesor: parámetro `services` y `FUD1430` |
 
 ### @fudic/language-server (4)
 

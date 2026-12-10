@@ -14,6 +14,8 @@ const at = (path: string): string => fileURLToPath(new URL(path, import.meta.url
 const ROOT = at('./render-project/');
 const TILE = at('./render-project/src/components/x-tile.fud');
 const FIXTURE = at('./render-project/src/components/x-tile.fixture.ts');
+const GREET = at('./render-project/src/components/x-greet.fud');
+const GREET_FIXTURE = at('./render-project/src/components/x-greet.fixture.ts');
 
 /** A vitest run inside a test is a whole run: seconds, not milliseconds. */
 const SLOW = 120_000;
@@ -60,6 +62,14 @@ describe('the test file that paints', () => {
     expect(source).toContain('renderJob({ target: { component: piece, fixture, case: "big", props: {"n":1} }, select: "b" })');
   });
 
+  test('a group of services comes from the fixture\'s own export, and from nowhere without a fixture (finding 149)', () => {
+    const out = resolve('/p/.fudic/render/out.json');
+    const source = renderSource({ root: '/p', target: { component: resolve('/p/src/x.fud'), fixture: resolve('/p/src/x.fixture.ts'), services: 'warm' } }, out);
+    expect(source).toContain('import fixture, { services } from "./../../src/x.fixture.ts";');
+    expect(source).toContain('renderJob({ target: { component: piece, fixture, providers: services["warm"] } })');
+    expect(renderSource({ root: '/p', target: { component: resolve('/p/src/x.fud'), services: 'warm' } }, out)).not.toContain('services');
+  });
+
   test('a component alone', () => {
     const source = renderSource({ root: '/p', target: { component: resolve('/p/src/x.fud') } }, resolve('/p/.fudic/render/out.json'));
     expect(source).not.toContain('fixture');
@@ -79,6 +89,22 @@ describe('a piece painted by the project', () => {
         html: '<x-tile><template shadowrootmode="open"> <button disabled="">Keep</button> </template></x-tile>',
         calls: [],
       });
+      expect(leftBehind(ROOT)).toEqual([]);
+    },
+    SLOW,
+  );
+
+  test(
+    'a component that injects what an ancestor provides, with a group of its fixture\'s services (finding 149)',
+    async () => {
+      const target = { component: GREET, fixture: GREET_FIXTURE, case: 'base' };
+      expect(await renderPiece({ root: ROOT, target: { ...target, services: 'warm' } })).toMatchObject({
+        kind: 'rendered',
+        outline: '- paragraph: Warm welcome',
+      });
+      // Without it, what a test without its providers gets.
+      const bare = await renderPiece({ root: ROOT, target });
+      expect(bare).toMatchObject({ kind: 'threw', error: { message: expect.stringContaining('<x-greet> injects Greeting and nothing registers it') as unknown } });
       expect(leftBehind(ROOT)).toEqual([]);
     },
     SLOW,

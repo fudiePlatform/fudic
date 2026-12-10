@@ -70,6 +70,44 @@ describe('vite dev — "dev": "preview" (finding 15)', () => {
     expect((await fetch(`${origin}/sw/c/nope-dev.js`)).status).toBe(404);
   }, 60_000);
 
+  it('links again only for a change of the app: what fudic writes under .fudic is not one', async () => {
+    const page = join(root, 'src/routes/index.fud');
+    /** The next event of the watcher for `file`, once the server has heard it too. */
+    const heard = (file: string): Promise<void> =>
+      new Promise((resolve) => {
+        const on = (path: string): void => {
+          if (path.replace(/\\/gu, '/') !== file.replace(/\\/gu, '/')) return;
+          server.watcher.off('add', on);
+          server.watcher.off('change', on);
+          resolve();
+        };
+        server.watcher.on('add', on);
+        server.watcher.on('change', on);
+      });
+    // The page reads a word from a module the watcher does not look at (it ignores node_modules):
+    // only a new link pass reads it again.
+    const word = join(root, 'node_modules/words/word.js');
+    mkdirSync(join(root, 'node_modules/words'), { recursive: true });
+    writeFileSync(word, 'export const word = "uno";\n');
+    writeFileSync(
+      page,
+      '<link rel="layout" href="./_layout.fud">\n@code {\n  import { word } from "../../node_modules/words/word.js";\n}\n<head><title>Home</title></head>\n<p>@word</p>\n',
+    );
+    await expect.poll(async () => (await chunk()).text(), { timeout: 30_000, interval: 200 }).toContain('uno');
+    writeFileSync(word, 'export const word = "dos";\n');
+    // The CSP needs, the shots of a workbench run: written under .fudic while the app runs.
+    mkdirSync(join(root, '.fudic/runs'), { recursive: true });
+    const shot = join(root, '.fudic/runs/shot.png');
+    const written = heard(shot);
+    writeFileSync(shot, 'png');
+    await written;
+    expect(await (await chunk()).text()).toContain('uno');
+    // A file of the app does.
+    writeFileSync(join(root, 'src/note.ts'), 'export const note = 1;\n');
+    await expect.poll(async () => (await chunk()).text(), { timeout: 30_000, interval: 200 }).toContain('dos');
+    writeFileSync(page, PAGE('second'));
+  }, 60_000);
+
   it('a page the link pass cannot compile is an error of the server, not a manifest', async () => {
     writeFileSync(join(root, 'src/routes/index.fud'), '<link rel="layout" href="./_layout.fud">\n<p>@(</p>\n');
     await expect.poll(async () => (await fetch(`${origin}/fudic-routes.json`)).status, { timeout: 30_000, interval: 200 }).toBe(500);

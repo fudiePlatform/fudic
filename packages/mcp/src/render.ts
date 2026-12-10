@@ -6,7 +6,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   FUD1207,
@@ -17,9 +17,11 @@ import {
   FUD1423,
   FUD1428,
   FUD1429,
+  FUD1430,
   type WireDiagnostic,
 } from '@fudic/diagnostics';
 import type { Piece, ProjectService } from '@fudic/language-server/project';
+import { readFixtures, servicesGroup } from '@fudic/spec';
 import { VIEW_META_KEY } from './apps.js';
 import type { Checks } from './checks.js';
 import type { Problem } from './diagnostics.js';
@@ -39,6 +41,8 @@ export interface RenderInput {
   /** A component: a case of its fixture. A route: what its fixture is asked for; a name alone is its `data`. */
   readonly fixture?: string | RouteFixture;
   readonly props?: Readonly<Record<string, unknown>>;
+  /** A component: the group of its fixture's `services` to provide it, what an ancestor provides in the app. */
+  readonly services?: string;
   readonly as: (typeof RENDER_AS)[number];
   readonly select?: string;
   readonly engine: (typeof ENGINES)[number];
@@ -68,6 +72,12 @@ function requiredLeft(service: ProjectService, tag: string, props: Readonly<Reco
   // `componentOf` found the tag already: its description is a component's.
   const { contract } = service.describe(tag) as Extract<ReturnType<ProjectService['describe']>, { kind: 'component' }>;
   return contract.props.filter((prop) => prop.required && prop.default === undefined && !(props !== undefined && prop.name in props)).map((prop) => prop.name);
+}
+
+/** The groups of a component fixture's `export const services`, read without running it. */
+function servicesOf(fixture: string | undefined): readonly string[] {
+  if (fixture === undefined) return [];
+  return readFixtures(readFileSync(fixture, 'utf8'), fixture).services?.names.map((name) => name.text) ?? [];
 }
 
 /** The folder of a route: in a workspace, the app that holds its `.fud`. */
@@ -116,9 +126,21 @@ export async function renderTool(project: Project, checks: Checks, queue: RunQue
   // is asked for, checked against it before anything runs (SDD-82 §3.10). A name alone is `data`.
   let caseName: string | undefined;
   let lines: FixtureLines | undefined;
+  // What an ancestor provides a component in the app: a group of its fixture's `services`, the one
+  // asked, the one named after the case or the only one (finding 149).
+  let group: string | undefined;
+  const fixture = 'component' in asked ? fixtureFile(piece!) : undefined;
   if ('component' in asked) {
     if (typeof input.fixture === 'object') return fail([FUD1207({ reason: 'a component is painted with a case of its fixture: "fixture" is the name of the case' })]);
     caseName = input.fixture;
+    const choice = servicesGroup(servicesOf(fixture), caseName, input.services);
+    if ('groups' in choice) {
+      const { asked: name, groups } = choice;
+      return fail([FUD1430({ file: fixture ?? piece!.file, tag: asked.component, ...(name !== undefined ? { asked: name } : {}), ...(caseName !== undefined ? { case: caseName } : {}), groups })]);
+    }
+    group = choice.group;
+  } else if (input.services !== undefined) {
+    return fail([FUD1207({ reason: '"services" is a group of a component fixture\'s services: a route names its own in "fixture": { "services": "…" }' })]);
   } else if (input.fixture !== undefined && piece !== undefined) {
     const checked = fixtureLines(piece.file, typeof input.fixture === 'string' ? { data: input.fixture } : input.fixture);
     if ('problem' in checked) return fail([checked.problem]);
@@ -150,11 +172,17 @@ export async function renderTool(project: Project, checks: Checks, queue: RunQue
         component: piece!.file,
         ...(caseName !== undefined ? { case: caseName } : {}),
         ...(input.props !== undefined ? { props: input.props } : {}),
+        ...(group !== undefined ? { services: group } : {}),
         ...(input.select !== undefined ? { select: input.select } : {}),
       }),
     );
     if ('diagnostic' in result) return fail([result.diagnostic]);
     if (result.kind === 'no-case') return fail([FUD1421({ tag: asked.component, name: caseName!, cases: result.cases })]);
+    // The groups as the fixture runs them, when they are not the ones it reads as.
+    if (result.kind === 'no-services') {
+      const { asked: name, groups } = result;
+      return fail([FUD1430({ file: fixture ?? piece!.file, tag: asked.component, ...(name !== undefined ? { asked: name } : {}), ...(caseName !== undefined ? { case: caseName } : {}), groups })]);
+    }
     if (result.kind === 'not-json') return fail([FUD1428({ prop: result.prop })]);
     if (result.kind === 'threw') return threw(result.message, '');
     return {
@@ -174,7 +202,6 @@ export async function renderTool(project: Project, checks: Checks, queue: RunQue
     return fail([FUD1207({ reason: '@fudic/testing is not installed in the project: pnpm add -D @fudic/testing' })]);
   }
   const renderPiece = runners.renderPiece;
-  const fixture = piece !== undefined && 'component' in asked ? fixtureFile(piece) : undefined;
   if ('component' in asked && caseName !== undefined && fixture === undefined) {
     return fail([FUD1421({ tag: asked.component, name: caseName, cases: [] })]);
   }
@@ -185,6 +212,7 @@ export async function renderTool(project: Project, checks: Checks, queue: RunQue
           ...(fixture !== undefined ? { fixture } : {}),
           ...(caseName !== undefined ? { case: caseName } : {}),
           ...(input.props !== undefined ? { props: input.props } : {}),
+          ...(group !== undefined ? { services: group } : {}),
         }
       : { route: asked.route, ...(lines !== undefined ? { fixture: lines } : {}) };
   const result = await queue.run(() => renderPiece({ root: folder, target, ...(input.select !== undefined ? { select: input.select } : {}) }));

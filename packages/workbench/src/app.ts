@@ -70,6 +70,14 @@ export const startUserPreview: PreviewStarter = async (root, outDir, extra) => {
   return { origin: `http://127.0.0.1:${port}`, close: () => server.close() };
 };
 
+/** Where the dev server publishes the routes the Service Worker reads. */
+export const MANIFEST_URL = '/fudic-routes.json';
+
+/** Ask `url` and read it whole; what it answers does not matter. */
+async function warm(url: string): Promise<void> {
+  await (await fetch(url)).arrayBuffer();
+}
+
 /** A change under these is the bench's own or a build's, never the app's. */
 const NOT_THE_APP = /[\\/](?:node_modules|\.fudic|dist)[\\/]/u;
 
@@ -107,6 +115,10 @@ export async function startApp(root: string, outDir: string, starters: AppStarte
   });
   await new Promise<void>((resolve) => http.listen(0, '127.0.0.1', resolve));
   const { port } = http.address() as AddressInfo;
+  // The routes the Service Worker asks for, linked once before any criterion: the first link pass
+  // of the app is long, and on a loaded machine it outlasted the quiet wait of every criterion
+  // that started meanwhile. An app without a worker answers it with a 404, and costs nothing.
+  await warm(`http://127.0.0.1:${port}${MANIFEST_URL}`);
 
   // Any change of the app makes the next offline criterion build it again.
   let changed = false;

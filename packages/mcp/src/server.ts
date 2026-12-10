@@ -333,6 +333,13 @@ export function createServer(options: ServerOptions): McpServer {
           .optional()
           .describe('A component: a case of its fixture. A route: what its fixture is asked for; a name alone is its data'),
         props: z.record(z.string(), z.unknown()).optional().describe('Props, as JSON, on top of the case'),
+        services: z
+          .string()
+          .optional()
+          .describe(
+            "A component: the group of its fixture's `export const services` to provide it, what an ancestor provides in the app. " +
+              'Without it, the group named after the case, or the only one',
+          ),
         as: z.enum(RENDER_AS).default('outline'),
         select: z.string().optional().describe('A CSS selector, through shadow roots, that narrows what is answered'),
         engine: z.enum(ENGINES).default('happy-dom'),
@@ -340,7 +347,7 @@ export function createServer(options: ServerOptions): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       _meta: VIEW_TOOL_META,
     },
-    async ({ component, route, fixture, props, as, select, engine }) =>
+    async ({ component, route, fixture, props, services, as, select, engine }) =>
       respond(
         project,
         forChat(server, site, await renderTool(project, checks, queue, {
@@ -350,6 +357,7 @@ export function createServer(options: ServerOptions): McpServer {
           ...(route !== undefined ? { route } : {}),
           ...(fixture !== undefined ? { fixture: typeof fixture === 'string' ? fixture : routeFixture(fixture) } : {}),
           ...(props !== undefined ? { props } : {}),
+          ...(services !== undefined ? { services } : {}),
           ...(select !== undefined ? { select } : {}),
         })),
       ),

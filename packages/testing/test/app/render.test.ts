@@ -11,6 +11,8 @@ import * as XBoom from './src/components/x-boom.fud';
 import * as XCard from './src/components/x-card.fud';
 import fixture from './src/components/x-card.fixture';
 import * as XFinder from './src/components/x-finder.fud';
+import * as XProduct from './src/components/x-product.fud';
+import { Cart } from './src/services/cart';
 
 // The data edge of the blog route, mocked as in `visit.test.ts`: `nope` is a post that is not there.
 const findPost = vi.hoisted(() => vi.fn());
@@ -48,6 +50,11 @@ describe('criterion 2: a component with a case of its fixture', () => {
   test('props alone, with no case: the defaults under them', async () => {
     expect(rendered(await renderJob({ target: { component: XCard, props: { label: 'Mine' } } })).outline).toContain('heading "Mine"');
     expect(rendered(await renderJob({ target: { component: XCard, fixture } })).outline).toContain('heading "none"');
+  });
+
+  test('a group of services: what an ancestor provides it in the app (finding 149)', async () => {
+    const out = rendered(await renderJob({ target: { component: XProduct, providers: [{ provide: Cart, use: () => new Cart() }] } }));
+    expect(out.outline).toBe('- paragraph: "Items: 0"');
   });
 
   test('$content is the children of a case, not a prop: written inside the host, as the bench does', async () => {

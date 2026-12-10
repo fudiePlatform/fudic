@@ -262,6 +262,9 @@ const slash = (path: string): string => path.replace(/\\/gu, '/');
  * than the watcher's own grouping of the events of one file, and still unnoticed after a save.
  */
 const SHEETS_SETTLE_MS = 150;
+
+/** What changes under a project and is no part of its app: fudic's own folder, installs and builds. */
+const NOT_THE_APP = /[\\/](?:node_modules|\.fudic|dist)[\\/]/u;
 /**
  * The drive letter in upper case. Windows reads `c:` and `C:` as one drive, so an id that reaches
  * the plugin in one case names the same file as the root written in the other: VS Code opens a
@@ -1388,7 +1391,13 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       };
       const devLinkOf = (): Promise<DevLink> => (devLink ??= linkNow());
       if (swPreview) {
-        for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, () => (devLink = undefined));
+        // Only a change of the app links it again. What fudic itself writes under `.fudic` — the
+        // CSP needs on every compile, the shots of a workbench run — is no part of it, and linking
+        // the whole app again on each one made every `fudic-routes.json` a cold link pass.
+        const onAppFile = (path: string): void => {
+          if (!NOT_THE_APP.test(path)) devLink = undefined;
+        };
+        for (const event of ['add', 'change', 'unlink'] as const) server.watcher.on(event, onAppFile);
       }
       const devHeaders = (): ManifestHeaders => devHeadersOf(manifestHeadersOf(acceptedHeadersOf(appHeaders)));
       server.middlewares.use((req, res, next) => {

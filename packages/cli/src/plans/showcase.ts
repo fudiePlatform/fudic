@@ -28,7 +28,12 @@ import { planApp } from './app.js';
 
 /** What the CLI needs of `@fudic/workbench`: its two functions, by their shape. */
 export interface ShowcaseKit {
-  executeFixtures(root: string, files: readonly string[]): Promise<{ readonly fixtures: ReadonlyMap<string, Readonly<Record<string, Readonly<Record<string, unknown>>>>>; readonly diagnostics: readonly CliError[] }>;
+  executeFixtures(root: string, files: readonly string[]): Promise<{
+    readonly fixtures: ReadonlyMap<string, Readonly<Record<string, Readonly<Record<string, unknown>>>>>;
+    /** A component fixture's `export const services`, by file: what an ancestor provides it. */
+    readonly services: ReadonlyMap<string, Readonly<Record<string, readonly unknown[]>>>;
+    readonly diagnostics: readonly CliError[];
+  }>;
   planShowcase(input: {
     readonly command: string;
     readonly components: readonly {
@@ -37,6 +42,7 @@ export interface ShowcaseKit {
       readonly fixture: string;
       readonly fromHosts: { readonly href: string; readonly fixture: string };
       readonly cases: Readonly<Record<string, Readonly<Record<string, unknown>>>>;
+      readonly services?: Readonly<Record<string, readonly unknown[]>>;
       readonly file: string;
     }[];
     readonly routesDir: string;
@@ -174,7 +180,7 @@ export async function planShowcase(
 
   const shown = componentsOf(source.path, io);
   const kit = await kitOf(source.path);
-  const executed = shown.length === 0 ? { fixtures: new Map(), diagnostics: [] } : await kit.executeFixtures(source.path, shown.map((one) => one.fixture));
+  const executed = shown.length === 0 ? { fixtures: new Map(), services: new Map(), diagnostics: [] } : await kit.executeFixtures(source.path, shown.map((one) => one.fixture));
 
   // The app as it will be once its own plan is applied: its layout, its base, its routes.
   const view = overlay(io, cwd, app.plan.changes);
@@ -193,7 +199,18 @@ export async function planShowcase(
     command,
     components: shown
       .filter((one) => executed.fixtures.has(one.fixture))
-      .map((one) => ({ tag: one.tag, ...fromPage(one), fromHosts: fromHosts(one), cases: executed.fixtures.get(one.fixture)!, file: relativeTo(cwd, one.fixture) })),
+      .map((one) => {
+        // What an ancestor provides it in the app: a case is shown in a host that provides it.
+        const services = executed.services.get(one.fixture);
+        return {
+          tag: one.tag,
+          ...fromPage(one),
+          fromHosts: fromHosts(one),
+          cases: executed.fixtures.get(one.fixture)!,
+          ...(services !== undefined ? { services } : {}),
+          file: relativeTo(cwd, one.fixture),
+        };
+      }),
     routesDir: relativeTo(cwd, routesDir),
     hostsDir: relativeTo(cwd, hostsDir),
     hostsHref: hrefBetween(joinPosix(routesDir, 'x.fud'), hostsDir),

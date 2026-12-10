@@ -30,6 +30,8 @@ export type RenderPieceTarget =
       readonly case?: string;
       /** JSON: they are written into the test file as a literal. */
       readonly props?: Readonly<Record<string, unknown>>;
+      /** The group of the fixture's `export const services` to provide it, already chosen: what an ancestor provides in the app. */
+      readonly services?: string;
     };
 
 export interface RenderPieceOptions {
@@ -64,12 +66,17 @@ export function renderSource(options: RenderPieceOptions, out: string): string {
   if ('route' in target) job = JSON.stringify(target);
   else {
     imports.push(`import * as piece from ${from(out, target.component)};`);
-    if (target.fixture !== undefined) imports.push(`import fixture from ${from(out, target.fixture)};`);
+    // A group of services comes from the fixture's own export: there is none without a fixture.
+    const group = target.fixture === undefined ? undefined : target.services;
+    if (target.fixture !== undefined) {
+      imports.push(`import fixture${group === undefined ? '' : ', { services }'} from ${from(out, target.fixture)};`);
+    }
     const fields = [
       'component: piece',
       ...(target.fixture !== undefined ? ['fixture'] : []),
       ...(target.case !== undefined ? [`case: ${JSON.stringify(target.case)}`] : []),
       ...(target.props !== undefined ? [`props: ${JSON.stringify(target.props)}`] : []),
+      ...(group !== undefined ? [`providers: services[${JSON.stringify(group)}]`] : []),
     ];
     job = `{ ${fields.join(', ')} }`;
   }

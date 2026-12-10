@@ -5,6 +5,7 @@
  */
 
 import { afterEach, describe, expect, it } from 'vitest';
+import { lookInBrowser, renderInBrowser } from '../../src/paint.js';
 import type { BenchMessage } from '../../src/protocol.js';
 import { runSpecs } from '../../src/run.js';
 import { isFailure } from '../../src/types.js';
@@ -54,5 +55,21 @@ describe('a component whose services an ancestor provides (finding 86)', () => {
       ['sin-props', 'pass', []],
       ['con-props', 'pass', []],
     ]);
+  }, 180_000);
+
+  // Finding 149: painted out of its .fudspec — fudic_render with engine browser, fudic_look —
+  // it gets the group named after the case, or the only one.
+  it('paints a case, and looks at every case, with the group its fixture exports', async () => {
+    project = tempProject('services-paint');
+    project.write('src/services/cart.ts', CART);
+    project.write('src/components/app-product.fud', PRODUCT);
+    project.write('src/components/app-product.fixture.ts', FIXTURE);
+    const component = `${project.root}/src/components/app-product.fud`;
+    const rendered = await renderInBrowser({ component, case: 'coffee' });
+    expect(rendered).toMatchObject({ kind: 'rendered', errors: [] });
+    expect((rendered as { outline: string }).outline).toContain('paragraph: Coffee');
+    expect((rendered as { outline: string }).outline).toContain('status: "Items: 0"');
+    const looked = await lookInBrowser({ component });
+    expect(looked).toMatchObject({ kind: 'looked', painted: [{ name: 'coffee', errors: [], png: expect.any(Buffer) as unknown }] });
   }, 180_000);
 });

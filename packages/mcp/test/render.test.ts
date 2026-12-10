@@ -46,6 +46,10 @@ beforeAll(() => {
     'src/components/acme-button/acme-button.fud': '',
     'src/components/acme-button/acme-button.fixture.ts': 'export default {};',
     'src/components/acme-card/acme-card.fud': '',
+    'src/components/acme-cart/acme-cart.fud': '',
+    'src/components/acme-cart/acme-cart.fixture.ts': 'export default { full: {}, guest: {} };\nexport const services = { guest: [], member: [] };\n',
+    'src/components/acme-basket/acme-basket.fud': '',
+    'src/components/acme-basket/acme-basket.fixture.ts': 'export default { full: {} };\nexport const services = { cart: [] };\n',
     'src/server/routes.ts': LOAD_SOURCE,
   })) {
     mkdirSync(join(root, path, '..'), { recursive: true });
@@ -60,7 +64,9 @@ function pieces(): readonly Piece[] {
   return [
     piece('component', 'acme-button', at('src/components/acme-button/acme-button.fud')),
     piece('component', 'acme-card', at('src/components/acme-card/acme-card.fud')),
-    piece('route', '/', at('src/routes/index.fud'), 'routes/index'),
+    piece('component', 'acme-cart', at('src/components/acme-cart/acme-cart.fud')),
+    piece('component', 'acme-basket', at('src/components/acme-basket/acme-basket.fud')),
+    piece('route', '/',at('src/routes/index.fud'), 'routes/index'),
     piece('route', '/productos/:id', at('src/routes/productos/[id].fud'), 'routes/productos/[id]'),
     piece('route', '/sin', at('src/routes/sin.fud')),
     piece('route', '/vacia', at('src/routes/vacia.fud'), 'routes/vacia'),
@@ -369,6 +375,48 @@ describe('with happy-dom', () => {
     const none = runners();
     await renderTool(project, checks([], [other, join(root, 'more')]), queue, input({ route: '/nada/aqui' }), none.deps);
     expect(none.asked.roots).toEqual([other]);
+  });
+});
+
+describe('a component whose services an ancestor provides (finding 149)', () => {
+  const cart = (): string => at('src/components/acme-cart/acme-cart.fixture.ts');
+
+  it('the group asked, the one named after the case, or the only one, goes to the run', async () => {
+    const { deps, asked } = runners();
+    await renderTool(project, checks(), queue, input({ component: 'acme-cart', fixture: 'full', services: 'member' }), deps);
+    await renderTool(project, checks(), queue, input({ component: 'acme-cart', fixture: 'guest' }), deps);
+    await renderTool(project, checks(), queue, input({ component: 'acme-basket', fixture: 'full' }), deps);
+    await renderTool(project, checks(), queue, input({ component: 'acme-button' }), deps);
+    expect(asked.piece.map((options) => ('services' in options.target ? options.target.services : undefined))).toEqual(['member', 'guest', 'cart', undefined]);
+  });
+
+  it('one it cannot tell: FUD1430 on the fixture, with the groups it has, and nothing runs', async () => {
+    const { deps, asked } = runners();
+    const several = await renderTool(project, checks(), queue, input({ component: 'acme-cart', fixture: 'full' }), deps);
+    expect(several).toMatchObject({
+      failed: true,
+      diagnostics: [{ code: 'FUD1430', file: cart(), message: expect.stringContaining('none is named after the case "full": give one of them (guest, member)') }],
+    });
+    const unknown = await renderTool(project, checks(), queue, input({ component: 'acme-cart', services: 'vip' }), deps);
+    expect(unknown.diagnostics?.[0]).toMatchObject({ code: 'FUD1430', message: expect.stringContaining('has no services "vip"; its groups are: guest, member') });
+    // Without a fixture there are none, and the component's own file is where it is said.
+    const none = await renderTool(project, checks(), queue, input({ component: 'acme-card', services: 'cart' }), deps);
+    expect(none.diagnostics?.[0]).toMatchObject({ code: 'FUD1430', file: at('src/components/acme-card/acme-card.fud'), message: expect.stringContaining('its groups are: (none)') });
+    expect(asked.piece).toEqual([]);
+  });
+
+  it('a route names its services in its fixture: FUD1207', async () => {
+    const answer = await renderTool(project, checks(), queue, input({ route: '/', services: 'cart' }), runners().deps);
+    expect(answer.diagnostics?.[0]).toMatchObject({ code: 'FUD1207', message: expect.stringContaining('"fixture": { "services"') });
+  });
+
+  it('in the browser too; the groups as the fixture runs them, when they differ, are FUD1430', async () => {
+    const { deps, asked } = runners({ browser: { kind: 'no-services', groups: ['a', 'b'] } });
+    const answer = await renderTool(project, checks(), queue, input({ component: 'acme-cart', fixture: 'guest', engine: 'browser' }), deps);
+    expect(asked.browser[0]).toMatchObject({ case: 'guest', services: 'guest' });
+    expect(answer.diagnostics?.[0]).toMatchObject({ code: 'FUD1430', message: expect.stringContaining('none is named after the case "guest"') });
+    const named = await renderTool(project, checks(), queue, input({ component: 'acme-basket', services: 'cart', engine: 'browser' }), runners({ browser: { kind: 'no-services', asked: 'cart', groups: [] } }).deps);
+    expect(named.diagnostics?.[0]).toMatchObject({ code: 'FUD1430', message: expect.stringContaining('has no services "cart"') });
   });
 });
 
