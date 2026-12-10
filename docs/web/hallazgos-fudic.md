@@ -1387,6 +1387,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Recargar bien cualquier cambio del `.fudapi`, y que un fallo del render
   salga en la terminal (lo mismo que el nº 73).
 - **Resuelto el 2026-12-02.** Ya no se reproduce: quitar el `required` de `alias` en `validation`, o declarar con el servidor en marcha la regla `remote` de `custom-rules` con su `rules.ts` y usarla en el formulario, recarga la página entera, sin reiniciar. Y si un render falla, sale en la terminal y en la página (lo del 73).
+- **Con su test, el 2026-12-10.** `packages/vite/test/dev-form-reload.test.ts` levanta `fudic dev`
+  con el formulario de `validation`, quita el `required` de `alias`, espera la recarga y pide la
+  página: sale entera, hasta `</html>`. Lo mismo al volver a ponerlo.
 
 ## 76. `throw redirect()` en una función de un formulario no navega sin `error-pages`
 
@@ -2804,3 +2807,18 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-12-10.** `@fudic/server` solo manda HSTS por HTTPS y a un host que no es la
   propia máquina (`localhost`, `*.localhost`, `127.x.x.x`, `[::1]`). El resto de `page.headers`
   sale igual.
+
+## 144. Un `fudic:error` que nadie escucha no hace nada, y la Documentación dice que lleva a la página de error
+
+- **Qué pasó.** Rehaciendo el tutorial `form-events` (2026-12-10), con un formulario
+  `form:=@subscribe @fudic:result=@done` sin `@fudic:error`, y un handler que lanza: la función
+  responde `500` y la página se queda igual, sin aviso, sin navegar y sin nada en la consola. Es lo
+  que ya apuntaba el 76 («Lo mismo con `fudic:error`»), que se cerró solo con la redirección.
+  «Resultado y error» (`/docs/forms/events#error`) sigue diciendo «Si nadie escucha `fudic:error`,
+  el error lleva a la página de error».
+- **Por qué.** `bindForm` (`packages/forms/src/dom/bind-form.ts:178`) lanza el evento y no mira si
+  alguien lo ha recogido.
+- **Cómo se resolvió en el tutorial.** Es el paso 4: enseña que sin manejador la página no se
+  entera, y añade el manejador.
+- **Qué debería hacer.** Lo que dice la Documentación (si nadie cancela el evento, ir a la página
+  de error), o que la Documentación diga que el error se pierde.
