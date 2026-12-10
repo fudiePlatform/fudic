@@ -29,7 +29,7 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 | 9 | pages-and-layout, dynamic-routes, error-page, route-data | Hecha | ver git log | 142 (arreglado) |
 | 10 | alternate-layouts, slow-pages, page-maps, early-hints | Hecha | ver git log | 67 vuelto a salir con `.fudapi` (arreglado) |
 | 11 | first-form, validation, submitting, file-upload | Hecha | ver git log | ninguno |
-| 12 | form-events, form-control, custom-rules | Pendiente | | |
+| 12 | form-events, form-control, custom-rules | Hecha | ver git log | 144 y 104 vuelto a salir (arreglados) |
 | 13 | server-functions, task, json-api, server-types | Pendiente | | |
 | 14 | middlewares, pipes, session, live-search, production-server | Pendiente | | |
 | 15 | services, providers, server-di | Pendiente | | |
