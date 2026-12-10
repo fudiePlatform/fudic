@@ -213,14 +213,76 @@ describe('the graph of a build with no worker', () => {
     expect(await graph('/elsewhere.js')).toEqual([]);
   });
 
-  it('a different set of tags is a different coordinator, and no tags is an empty graph', async () => {
+  it('a different set of tags is a different coordinator', () => {
     const one = coordinatorFor({ hydrates: true, injects: false, warms: ['a-x'] }, params(true))!;
     const two = coordinatorFor({ hydrates: true, injects: false, warms: ['a-y'] }, params(true))!;
     expect(one.name).not.toBe(two.name);
-    const none = coordinatorFor({ hydrates: true, injects: false }, params(true))!.source;
-    expect(none).toContain(graphToken([]));
-    const graph = run(none.replace(GRAPH_TOKEN_RE, () => JSON.stringify('{}')), neverFetched)!;
-    expect(await graph(chunk('a-x'))).toEqual([]);
+  });
+
+  it('criterion 10: nothing to warm, no table, no warm piece, no nameOf and no channel', () => {
+    for (const facts of [
+      { hydrates: true, injects: false },
+      { hydrates: true, injects: false, warms: [] },
+    ]) {
+      const source = coordinatorFor(facts, params(true))!.source;
+      expect(source).not.toContain(GRAPH_TOKEN);
+      expect(source).not.toContain('$graphs');
+      expect(source).not.toContain('$warm');
+      expect(source).not.toContain('hydrateNameOf');
+      expect(source).not.toContain('warm:');
+      let handed: Record<string, unknown> | undefined;
+      const body = source.replace(/^import .*$/gmu, '');
+      // eslint-disable-next-line @typescript-eslint/no-implied-eval
+      new Function('$hydrate', '$resolver', 'document', body)(
+        (options: Record<string, unknown>) => {
+          handed = options;
+        },
+        createUrlResolver,
+        { baseURI: PAGE },
+      );
+      // `install` gets the null channel: no `warm` at all.
+      expect(handed).toBeDefined();
+      expect(handed).not.toHaveProperty('warm');
+    }
+  });
+
+  it('criterion 11: the runtime pieces under "*" reach the channel once, apart from each tag', async () => {
+    const source = coordinatorFor({ hydrates: true, injects: false, warms: ['ui-nav'] }, params(true))!.source;
+    let handed: { graph?: (url: string) => Promise<readonly string[]>; runtime?: readonly string[] } | undefined;
+    const filled = source.replace(GRAPH_TOKEN_RE, () =>
+      JSON.stringify(JSON.stringify({ '*': ['/_fudic/0.0.1-ab/core/element.js'], 'ui-nav': ['/assets/shared-x.js'] })),
+    );
+    const body = filled.replace(/^import .*$/gmu, '');
+    // eslint-disable-next-line @typescript-eslint/no-implied-eval
+    new Function('$hydrate', '$warm', '$resolver', '$nameOf', 'fetch', 'document', body)(
+      () => undefined,
+      (config?: typeof handed) => {
+        handed = config;
+        return {};
+      },
+      createUrlResolver,
+      hydrateNameOf,
+      neverFetched,
+      { baseURI: PAGE },
+    );
+    expect(handed?.runtime).toEqual(['/_fudic/0.0.1-ab/core/element.js']);
+    expect(await handed!.graph!(chunk('ui-nav'))).toEqual(['/assets/shared-x.js']);
+
+    // A table with no "*" (no tag loads a piece) hands an empty list.
+    const bare = source.replace(GRAPH_TOKEN_RE, () => JSON.stringify(JSON.stringify({})));
+    // eslint-disable-next-line @typescript-eslint/no-implied-eval
+    new Function('$hydrate', '$warm', '$resolver', '$nameOf', 'fetch', 'document', bare.replace(/^import .*$/gmu, ''))(
+      () => undefined,
+      (config?: typeof handed) => {
+        handed = config;
+        return {};
+      },
+      createUrlResolver,
+      hydrateNameOf,
+      neverFetched,
+      { baseURI: PAGE },
+    );
+    expect(handed?.runtime).toEqual([]);
   });
 
   it('criterion 9: without a graph to carry — dev, or a worker — the channel gets none', () => {

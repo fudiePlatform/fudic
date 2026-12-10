@@ -208,9 +208,15 @@ describe('a build with "locales": ["es", "en"]', () => {
   });
 
   it('BUG-53 criterion 4: each locale’s chunk carries its runtime pieces, every one copied', () => {
-    const manifest = JSON.parse(text(output, 'fudic-routes.json')) as { hydrate: Record<string, string[]> };
+    const manifest = JSON.parse(text(output, 'fudic-routes.json')) as {
+      hydrate: Record<string, string[]>;
+      hydrateRuntime?: string[];
+    };
     for (const locale of ['es', 'en']) {
-      const pieces = manifest.hydrate[`${locale}/app-total`]!.filter((d) => d.startsWith('/_fudic/'));
+      // Its own pieces, and the ones every hydration loads, named once (SDD-93 §3.3).
+      const pieces = [...manifest.hydrate[`${locale}/app-total`]!, ...(manifest.hydrateRuntime ?? [])].filter((d) =>
+        d.startsWith('/_fudic/'),
+      );
       // `signal` is the component's own import; what it pulls in comes with it, transitively.
       expect(pieces.some((p) => p.endsWith('/core/signal.js')), pieces.join(', ')).toBe(true);
       for (const piece of pieces) expect(output.some((o) => `/${o.fileName}` === piece), piece).toBe(true);

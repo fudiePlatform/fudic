@@ -78,6 +78,16 @@ describe('buildManifest — what a hydration chunk imports (SDD-17 §4.7)', () =
     });
   });
 
+  it('names the runtime pieces of every hydration once, and only when there are any', () => {
+    const runtime = ['/_fudic/0.0.1-ab/core/element.js', '/_fudic/0.0.1-ab/dom/browser.js'];
+    const { file } = buildManifest([routeBuild('/', { mode: 'ssg' })], { ...INPUTS, hydrateRuntime: runtime });
+    expect(file.hydrateRuntime).toEqual(runtime);
+    expect(buildManifest([routeBuild('/', { mode: 'ssg' })], { ...INPUTS, hydrateRuntime: [] }).file).not.toHaveProperty(
+      'hydrateRuntime',
+    );
+    expect(buildManifest([routeBuild('/', { mode: 'ssg' })], INPUTS).file).not.toHaveProperty('hydrateRuntime');
+  });
+
   it('says nothing when there is nothing to say', () => {
     // An empty object in the file would read as "asked and answered nothing"; the key is
     // absent instead, which is what the Service Worker's `?? []` already means.

@@ -143,6 +143,46 @@ describe('the modulepreload channel with a graph', () => {
     expect(seen).toEqual([]);
   });
 
+  it('the runtime pieces, named once, join the graph of every tag at low priority', async () => {
+    const seen = listen();
+    const runtime = ['/_fudic/core/element.js', '/_fudic/dom/template.js'];
+    const channel = createPreloadWarmChannel({ document, graph, runtime });
+    channel.warm(['/h/app-counter.js', '/h/app-toggle.js'], ['app-counter', 'app-toggle']);
+    await flush();
+    // Each URL once, though both tags' graphs carry the pieces.
+    expect(hrefs().toSorted()).toEqual(
+      [
+        '/_fudic/core/element.js',
+        '/_fudic/core/live.js',
+        '/_fudic/core/signal.js',
+        '/_fudic/dom/template.js',
+        '/assets/element.js',
+        '/h/app-counter.js',
+        '/h/app-toggle.js',
+      ].toSorted(),
+    );
+    // Still the viewport's warm: background network.
+    expect(new Set(links().map((l) => l.getAttribute('fetchpriority')))).toEqual(new Set(['low']));
+
+    // A tag is warm only once the pieces landed too.
+    land('/h/app-toggle.js', '/assets/element.js', '/_fudic/core/signal.js');
+    await flush();
+    expect(seen).toEqual([]);
+    land('/_fudic/core/element.js', '/_fudic/dom/template.js');
+    await flush();
+    expect(seen).toEqual(['app-toggle']);
+  });
+
+  it('a page whose graph is empty still preloads the runtime pieces with the chunk', async () => {
+    createPreloadWarmChannel({
+      document,
+      graph: () => Promise.resolve([]),
+      runtime: ['/_fudic/core/element.js'],
+    }).warm(['/h/app-solo.js'], ['app-solo']);
+    await flush();
+    expect(hrefs()).toEqual(['/h/app-solo.js', '/_fudic/core/element.js']);
+  });
+
   it('criterion 7: an empty graph preloads the chunk alone', async () => {
     const seen = listen();
     createPreloadWarmChannel({ document, graph: () => Promise.resolve([]) }).warm(

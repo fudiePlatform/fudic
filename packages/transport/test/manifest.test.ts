@@ -114,6 +114,25 @@ describe('compileManifest', () => {
     expect(compileManifest(file).hydrateDeps('en/app-counter')).toEqual(graph('en/app-counter'));
   });
 
+  it('the runtime pieces, named once in the file, join the graph of every tag', () => {
+    const runtime = ['/_fudic/0.0.1-ab/core/element.js', '/_fudic/0.0.1-ab/dom/template.js'];
+    const file: ManifestFile = {
+      ...FILE,
+      assets: 'assets/',
+      hydrate: { 'app-counter': ['element', '/_fudic/0.0.1-ab/core/live.js'] },
+      hydrateRuntime: runtime,
+    };
+    const graph = hydrateGraphOf(file);
+    expect(graph('app-counter')).toEqual([
+      '/assets/element-a3f9c1.js',
+      '/_fudic/0.0.1-ab/core/live.js',
+      ...runtime,
+    ]);
+    // A tag with no entry of its own still hydrates on the same runtime.
+    expect(graph('app-toggle')).toEqual(runtime);
+    expect(compileManifest(file).hydrateDeps('app-toggle')).toEqual(runtime);
+  });
+
   it('a build where nothing shares code publishes no map at all', () => {
     expect(compileManifest(FILE).hydrateDeps('app-counter')).toEqual([]);
   });
