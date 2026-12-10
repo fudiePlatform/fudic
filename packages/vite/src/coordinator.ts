@@ -57,6 +57,11 @@ export type ChunkResolution =
        * which deposits the graph itself and must not be shadowed by a preload.
        */
       readonly embedsGraph?: boolean;
+      /**
+       * Tag prefix → the folder of the library that published those tags, for the libraries
+       * this route hydrates from. Absent when it uses none, and then there is no table.
+       */
+      readonly libs?: Readonly<Record<string, string>>;
     }
   | { readonly mode: 'dev'; readonly urlPrefix: string };
 
@@ -217,7 +222,13 @@ function coordinatorSource(facts: RouteFacts, params: CoordinatorParams): string
       `// The folder and the build id: the two facts of this application, in the one module`,
       `// that is allowed to hold them (§1.5 rule 3). The id is substituted in generateBundle`,
       `// like every other token — same length, so the source map still describes this.`,
-      `const $urls = $resolver(${JSON.stringify(chunks.base)}, ${JSON.stringify(BUILD_TOKEN)});`,
+      ...(chunks.libs === undefined
+        ? [`const $urls = $resolver(${JSON.stringify(chunks.base)}, ${JSON.stringify(BUILD_TOKEN)});`]
+        : [
+            `// The libraries this route hydrates from, each published once for every app of the origin.`,
+            `const $libs = ${JSON.stringify(chunks.libs)};`,
+            `const $urls = $resolver(${JSON.stringify(chunks.base)}, ${JSON.stringify(BUILD_TOKEN)}, $libs);`,
+          ]),
       chunks.dir === undefined
         ? `const $chunk = (tag) => $urls.hydrateUrl(tag);`
         : `const $chunk = (tag) => $urls.hydrateUrl(${JSON.stringify(chunks.dir)} + tag);`,

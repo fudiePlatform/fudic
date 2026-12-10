@@ -4,7 +4,7 @@
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 11 / 31 — `Listo` (2026-12-10).
+> **Progreso:** 20 / 31 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que carga una página (fase 1), porque la librería publicada (fase 3) cambia
 > las URLs que esas listas nombran, y es más fácil comprobarlas antes. Después el arranque (fase 2),
@@ -34,7 +34,7 @@
 - [x] **31. La página prerenderizada sin cargador inline** (`@fudic/transport` `static-page.ts`):
   estudiada y descartada; el cargador se queda (§8.1). Ninguna alternativa da `304` sin nonce en
   un host estático (SDD-92) y funciona en Safari con `'strict-dynamic'`. Sin cambios en el código.
-- [ ] **7. Tests de la fase**: vite, core y transport al 100 % en lo nuevo, y el warm del viewport
+- [x] **7. Tests de la fase**: vite, core y transport al 100 % en lo nuevo, y el warm del viewport
   sigue en `low` (criterio 14).
 
 ## Fase 2 — El arranque en idle
@@ -53,26 +53,26 @@
 
 ## Fase 3 — La librería, una vez por versión
 
-- [ ] **13. La pasada de la librería** (`@fudic/vite`, §4.1): una por librería de la cadena, en orden
+- [x] **13. La pasada de la librería** (`@fudic/vite`, §4.1): una por librería de la cadena, en orden
   de dependencia. Entradas: todos sus componentes con parte de cliente y los módulos de navegador de
   su `exports`; el framework externo por URL; otra librería, por la URL de su publicación.
-- [ ] **14. Los idiomas**: un chunk por idioma de la app bajo `h/<locale>/` (criterio 5).
-- [ ] **15. La huella y la colocación** (§3.1): SHA-256 de todos los ficheros en orden de ruta,
+- [x] **14. Los idiomas**: un chunk por idioma de la app bajo `h/<locale>/` (criterio 5).
+- [x] **15. La huella y la colocación** (§3.1): SHA-256 de todos los ficheros en orden de ruta,
   versión del `package.json` o `0.0.0`, y `/_fudic/<versión>-<huella>/<corto>/{h,r,m,c}/`. Se copia
   en cada `dist` (criterios 1, 2).
-- [ ] **16. El render del service worker** (`r/`): la pasada `link` de la librería con el mismo
+- [x] **16. El render del service worker** (`r/`): la pasada `link` de la librería con el mismo
   formato que la de la app, publicada en la misma carpeta.
-- [ ] **17. La app importa la librería por URL**: la pasada de cliente y la `link` de la app tratan
+- [x] **17. La app importa la librería por URL**: la pasada de cliente y la `link` de la app tratan
   la librería como externa y reescriben sus imports a la publicación. Un módulo existe una vez en el
   navegador (criterio 4).
-- [ ] **18. La tabla de prefijos** (§3.2): `$libs` en el coordinador, `resolveChunk` por prefijo; el
+- [x] **18. La tabla de prefijos** (§3.2): `$libs` en el coordinador, `resolveChunk` por prefijo; el
   mismo criterio en `createUrlResolver` (`hydrateUrl`, `depUrl`) y en `hydrateNameOf`
   (`@fudic/transport`). Sin librerías, sin tabla.
-- [ ] **19. El manifiesto con los prefijos**, para el service worker: el worker resuelve `h/` y `r/`
+- [x] **19. El manifiesto con los prefijos**, para el service worker: el worker resuelve `h/` y `r/`
   de una librería con ellos, y deja de precachear sus chunks en `shell-<app>-<build>` (§4.2).
 - [ ] **20. Dos versiones del framework**: un workspace de prueba con una app en cada versión y una
   librería común saca dos carpetas de la librería (criterio 3).
-- [ ] **21. `dev` sin cambios**: los componentes de una librería se sirven desde el código fuente y
+- [x] **21. `dev` sin cambios**: los componentes de una librería se sirven desde el código fuente y
   el cambio en caliente funciona (criterio 6).
 - [ ] **22. Tests de la fase**: vite y transport al 100 % en lo nuevo.
 

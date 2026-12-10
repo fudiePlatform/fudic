@@ -61,6 +61,8 @@ export interface ManifestInputs {
   readonly hydratePieces?: Readonly<Record<string, readonly string[]>>;
   /** The pieces the first hydration of any tag loads, left out of `hydratePieces` (`hydrateRuntime`). */
   readonly hydrateRuntime?: readonly string[];
+  /** Tag prefix → the folder of the library that published those tags (`libs`). */
+  readonly libs?: Readonly<Record<string, string>>;
   /**
    * The early hints of a route, as `Link` values (SDD-70 §3.10). Absent when the app turned them
    * off (`earlyHints: false`), and then no route carries any.
@@ -220,6 +222,7 @@ export function buildManifest(
       ...(inputs.hydrateRuntime === undefined || inputs.hydrateRuntime.length === 0
         ? {}
         : { hydrateRuntime: inputs.hydrateRuntime }),
+      ...(inputs.libs === undefined || Object.keys(inputs.libs).length === 0 ? {} : { libs: inputs.libs }),
       ...(assets === '' ? {} : { assets }),
       ...(errorHints.length === 0 ? {} : { errorHints }),
     },

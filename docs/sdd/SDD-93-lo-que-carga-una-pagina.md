@@ -413,6 +413,26 @@ Nada.
   envía un gesto, y ese gesto ya levanta antes a su dueño.
 - **`fud:ready` sale al terminar el segundo tiempo**, cuando los bloques están leídos, y no al
   ejecutarse `main`.
+- **La librería se compila con lo que la app da a cualquier compilación**: sus estilos, sus
+  idiomas, su `target` y sus ficheros enlazados. Si algo de eso cambia un byte, la huella cambia y
+  esa app tiene su propia carpeta. Es lo que §3.1 promete con «nunca dos contenidos en una URL».
+  Una app con otro `base` que enlace un fichero desde un componente de la librería sale con otra
+  carpeta, y es correcto: la URL de ese fichero está dentro del chunk.
+- **Sin source maps en la publicación.** Un map nombra los ficheros de los que sale, y esas rutas
+  son de la máquina que compila. Con ellos, dos máquinas sacarían dos huellas.
+- **La forma de la carpeta**: `h/<tag>.js` y `h/<tag>.ioc.js` para el navegador, `m/<subruta>.js`
+  para los módulos de `exports`, `c/` para lo que comparten, y `r/<tag>.js` con `r/c/` para el
+  render del service worker, en el formato del enlazador. Lo que no es un script, los tests, las
+  fixtures y `server/` no son módulos de navegador.
+- **La app importa por URL solo lo que nombra con el paquete de la librería** (`@web/ui/pipes/x`).
+  Un import relativo que entre en una librería se compila como hoy.
+- **El render de un componente de librería se pide por su URL.** El `deps` de una ruta en el
+  manifiesto lo lleva entero (`/_fudic/…/ui/r/ui-theme.js`), detrás de lo que esa URL requiere
+  primero, y `depUrl` devuelve tal cual un nombre que empieza por `/`. El enlazador del service
+  worker resuelve un `require` que empieza por `/` contra la URL de quien lo pide, como uno
+  relativo.
+- **Los módulos de la librería no se compilan por idioma**, como cualquier módulo de un paquete.
+  Sus componentes sí, uno por idioma.
 - **El cargador inline de la página prerenderizada se queda** (Pedro, 2026-12-10: «haz de verdad
   una solución y si no, lo dejas así»). Se buscó quitarlo sin perder el `304` y no hay forma que
   valga en todos los navegadores ni en un host estático (SDD-92: la página sale del build con su
