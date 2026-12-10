@@ -52,7 +52,7 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
@@ -60,9 +60,10 @@ npx fudic g api src/routes/index.fud</code></pre>
 <pre class="output"><code>  create  src/routes/index.fudapi
   create  src/server/routes/index.ts
   modify  src/routes/index.fud
-  modify  package.json</code></pre>
+  modify  package.json
+  run     pnpm install (in .)</code></pre>
 
-<p><code>fudic g api</code> le da a la página de inicio su servidor: el contrato (<code>index.fudapi</code>), el código que lo cumple (<code>src/server/routes/index.ts</code>) y el <code>&lt;link rel="server"&gt;</code> que los enlaza desde la página. Añade además <code>@@fudic/http</code> al proyecto y lo instala.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>fudic g api</code> le da su servidor: el contrato (<code>index.fudapi</code>), el código que lo cumple (<code>src/server/routes/index.ts</code>) y el <code>&lt;link rel="server"&gt;</code> que los enlaza desde la página. Añade además <code>@@fudic/http</code> al proyecto y lo instala.</p>
 
 <h2 id="declare">2. Declara e implementa la función</h2>
 
@@ -165,7 +166,7 @@ greet.handle((ctx) =&gt; &#123;
 &#125;</code></pre>
 </ui-code>
 
-<p>Pulsa otra vez con el campo vacío: sale «400: Write a name.». Con «Ana», «Hello, Ana!». Funciona igual tras <code>pnpm build</code> y <code>npx fudic preview</code>. Un error cualquiera, que no sea de <code>@@fudic/http</code>, llega como un <code>500</code>, y su mensaje solo en desarrollo.</p>
+<p>Pulsa otra vez con el campo vacío: sale «400: Write a name.». Con «Ana», «Hello, Ana!». Funciona igual tras <code>npx fudic build</code> y <code>npx fudic preview</code>. Un error cualquiera, que no sea de <code>@@fudic/http</code>, llega como un <code>500</code>, y su mensaje solo en desarrollo.</p>
 
 <p>Un <code>try</code> por llamada se hace largo en cuanto la página quiere enseñar también que la llamada está en marcha. Eso lo resuelve <code>task</code>, en <a href="/tutorials/task">El estado de una llamada con task</a>. Todo lo que admite una función (el <code>ctx</code>, otros verbos, cómo viaja) está en <a href="/docs/server/functions">Funciones de servidor</a>, y el contrato entero, en <a href="/docs/server">El contrato .fudapi</a>.</p>
 

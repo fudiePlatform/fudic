@@ -540,6 +540,56 @@ export const CHECKS = {
       absent: ['Checking…'],
     },
   ],
+  'server-functions': [
+    {
+      path: '/',
+      contains: ['<h1>Home</h1><input aria-label="Name"><button type="button">Greet</button><p></p>'],
+    },
+    {
+      path: '/_fudic/fn/routes/index/greet?name=Ana',
+      request: { 'fud-sig': '3bc1f111' },
+      contains: ['Hello, Ana!'],
+      headers: { 'content-type': 'application/fud+bin' },
+    },
+    {
+      path: '/_fudic/fn/routes/index/greet?name=',
+      request: { 'fud-sig': '3bc1f111' },
+      status: 400,
+      contains: ['Write a name.'],
+    },
+  ],
+  task: [
+    {
+      path: '/',
+      contains: [
+        '<input aria-label="Shop name"><button type="button">Save</button><p>Current name: none</p><p role="alert"></p>',
+      ],
+      absent: ['Saving…', '<button type="button" disabled'],
+    },
+  ],
+  'json-api': [
+    {
+      path: '/_fudic/fn/routes/index/products?q=tea',
+      contains: ['[{"id":1,"name":"Green tea","price":4.5},{"id":2,"name":"Black tea","price":3.9}]'],
+      headers: { 'content-type': 'application/json' },
+    },
+    {
+      path: '/_fudic/fn/routes/index/products',
+      status: 400,
+      contains: ['{"status":400,"title":"Bad Request","detail":"argument q is missing"}'],
+      headers: { 'content-type': 'application/problem+json' },
+    },
+    { path: '/_fudic/fn/routes/index/addProduct', status: 405 },
+  ],
+  'server-types': [
+    {
+      path: '/',
+      contains: [
+        '<h1>Orders</h1><ul> <!----> <li> #1 Green tea: on its way <!----> </li>',
+        '<li> #2 Coffee: waiting <!----> <small>Gift wrap</small> <!----> </li>',
+      ],
+    },
+  ],
   'security-headers': [
     {
       path: '/',

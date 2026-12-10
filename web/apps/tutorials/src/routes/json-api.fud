@@ -52,7 +52,7 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
@@ -60,9 +60,10 @@ npx fudic g api src/routes/index.fud</code></pre>
 <pre class="output"><code>  create  src/routes/index.fudapi
   create  src/server/routes/index.ts
   modify  src/routes/index.fud
-  modify  package.json</code></pre>
+  modify  package.json
+  run     pnpm install (in .)</code></pre>
 
-<p>Las funciones viven en el <code>.fudapi</code> de una página o de un componente. Aquí, en el de la página de inicio.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Las funciones viven en el <code>.fudapi</code> de una página o de un componente. Aquí, en el de la página de inicio.</p>
 
 <h2 id="search">2. Una búsqueda en JSON</h2>
 
@@ -102,6 +103,7 @@ products.handle((ctx) =&gt; catalog.filter((p) =&gt; p.name.toLowerCase().includ
 </ui-code>
 
 <pre class="output"><code>HTTP/1.1 200 OK
+vary: Origin
 content-type: application/json
 
 [&#123;"id":1,"name":"Green tea","price":4.5&#125;,&#123;"id":2,"name":"Black tea","price":3.9&#125;]</code></pre>
@@ -119,6 +121,7 @@ content-type: application/json
 </ui-code>
 
 <pre class="output"><code>HTTP/1.1 400 Bad Request
+vary: Origin
 content-type: application/problem+json
 
 &#123;"status":400,"title":"Bad Request","detail":"argument q is missing"&#125;</code></pre>
@@ -157,6 +160,7 @@ addProduct.handle((ctx) =&gt; &#123;
 </ui-code>
 
 <pre class="output"><code>HTTP/1.1 200 OK
+vary: Origin
 content-type: application/json
 
 &#123;"id":4,"name":"Mate","price":5&#125;</code></pre>
@@ -164,11 +168,12 @@ content-type: application/json
 <p>Busca <code>?q=ma</code> y sale el mate. Ahora manda un precio que no es un número, <code>"price":"cheap"</code>:</p>
 
 <pre class="output"><code>HTTP/1.1 400 Bad Request
+vary: Origin
 content-type: application/problem+json
 
 &#123;"status":400,"title":"Bad Request","detail":"argument price is not a valid f64"&#125;</code></pre>
 
-<p>El tipo <code>f64</code> del contrato ya valida. Y un <code>GET</code> a <code>addProduct</code> responde <code>405 Method Not Allowed</code>: cada función solo acepta su verbo. Todo funciona igual tras <code>pnpm build</code> y <code>npx fudic preview</code>. El catálogo está en memoria, así que el mate desaparece al reiniciar el servidor.</p>
+<p>El tipo <code>f64</code> del contrato ya valida. Y un <code>GET</code> a <code>addProduct</code> responde <code>405 Method Not Allowed</code>: cada función solo acepta su verbo. Todo funciona igual tras <code>npx fudic build</code> y <code>npx fudic preview</code>. El catálogo está en memoria, así que el mate desaparece al reiniciar el servidor.</p>
 
 <p>Cómo viaja cada llamada, en binario o en JSON, está en <a href="/docs/server/functions">Funciones de servidor</a>, y los tipos que admite un contrato, en <a href="/docs/server/types">Tipos</a>.</p>
 

@@ -40,8 +40,8 @@ aparece.
 | @fudic/language-server | 4 | 4 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
-| Documentación | 15 | 15 |  | 0 |
-| **Total** | **202** | **201** |  | **1** |
+| Documentación | 16 | 16 |  | 0 |
+| **Total** | **203** | **202** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -407,6 +407,7 @@ Son textos que no cambian lo que hace el código:
 | ✅ 94 | Una línea en `FUD0907.md` sobre los globales del navegador |
 | ✅ 125 | El README del repo, el índice de `examples/` y la descripción de `@fudic/transport` |
 | ✅ 126 | El README de `examples/basic` y su portada |
+| ✅ 145 | «Funciones de servidor» decía que el servidor no manda el texto de un `fails`; lo manda tal como lo escribe el contrato |
 
 ## Decisiones pendientes
 

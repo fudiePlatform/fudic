@@ -121,7 +121,7 @@ find.handle(async (ctx) =&gt; &#123;
 &#125;);</code></pre>
 </ui-code>
 
-<p>El servidor solo manda el status y el código. El texto lo pone el navegador desde el <code>.fudapi</code>, en el idioma de la página, así que el servidor no traduce nada.</p>
+<p>El servidor manda el status, el código en la cabecera <code>fud-code</code> y el texto tal como lo escribe el <code>.fudapi</code>, que es lo que lee un cliente que no es una página. El navegador pinta en su lugar el texto de ese código en el idioma de la página, así que el servidor no traduce nada.</p>
 
 <h3 id="redirect">Redirigir</h3>
 

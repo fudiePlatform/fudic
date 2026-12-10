@@ -53,7 +53,7 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
@@ -61,9 +61,10 @@ npx fudic g api src/routes/index.fud</code></pre>
 <pre class="output"><code>  create  src/routes/index.fudapi
   create  src/server/routes/index.ts
   modify  src/routes/index.fud
-  modify  package.json</code></pre>
+  modify  package.json
+  run     pnpm install (in .)</code></pre>
 
-<p>La página de inicio tiene ya su contrato y su código de servidor, y el proyecto, <code>@@fudic/http</code> instalado.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Tiene ya su contrato y su código de servidor, y el proyecto, <code>@@fudic/http</code> instalado.</p>
 
 <h2 id="slow">2. Una función que tarda</h2>
 
@@ -173,7 +174,7 @@ rename.handle(async (ctx) =&gt; &#123;
 
 <p>Guarda «Corner Shop» y después «Admin». La petición responde <code>409</code> y sale «That name is taken.», mientras «Current name» sigue en «Corner Shop». Guarda «Corner Shop» otra vez: el mensaje desaparece.</p>
 
-<p>No hay ningún <code>try</code>, porque <code>run</code> nunca lanza: el error queda en la tarea. El servidor solo manda el status y el código, <code>taken</code>. El texto lo pone el navegador desde el contrato, así que se traduce con la página y el servidor no escribe ningún mensaje.</p>
+<p>No hay ningún <code>try</code>, porque <code>run</code> nunca lanza: el error queda en la tarea. La respuesta lleva el código, <code>taken</code>, en la cabecera <code>fud-code</code>, y el navegador pinta el texto de ese código desde el contrato, así que se traduce con la página.</p>
 
 <h2 id="queue">5. Dos clics seguidos</h2>
 

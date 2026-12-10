@@ -1,9 +1,9 @@
 /**
  * The `fails` of a function or a middleware (SDD-60 §3.3): named rejections the handler throws,
  * `throw SaveFails.reserved()`, each with its status, its `code` and the `detail` its declaration
- * wrote. The code travels in the problem, and the browser paints the text of that code in the
- * language of the page (SDD-74 decision 175): the server, in whatever language it is written,
- * never says the text itself.
+ * wrote. The code travels in the problem with that `detail` as the contract writes it, which is
+ * what a client that is not a page reads; the browser paints instead the text of that code in the
+ * language of the page (SDD-74 decision 175), so the server never translates.
  */
 
 import { HttpError } from '../errors.js';

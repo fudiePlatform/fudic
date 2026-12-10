@@ -4,14 +4,14 @@ get products
   q  str
   -> Product[]
 
+type Product
+  id     i32
+  name   str
+  price  f64
+
 # Adds a product to the catalog.
 post addProduct
   use json
   name   str
   price  f64
   -> Product
-
-type Product
-  id     i32
-  name   str
-  price  f64

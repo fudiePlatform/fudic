@@ -2839,3 +2839,28 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   lleva a la página de error de su `status` (`/_fudic/error/<status>`), como `error-pages`. Un
   manejador escrito a mano lo recoge con `event.preventDefault()`. El paso 4 de `form-events`
   enseña ahora la página de error antes de añadir el manejador, y la Documentación lo dice así.
+
+## 145. Un error de `fails` lleva su texto en la respuesta, y la Documentación dice que el servidor solo manda el código
+
+- **Qué pasó.** Rehaciendo el tutorial `task` (2026-12-10), con `fails taken 409 "That name is
+  taken."` y `throw RenameFails.taken()`: la respuesta es un `409` con `fud-code: taken` y, en el
+  cuerpo, el problema con su `detail`, «That name is taken.». «Funciones de servidor»
+  (`/docs/server/functions`, bajo el ejemplo de `fails`) dice «El servidor solo manda el status y
+  el código. El texto lo pone el navegador desde el `.fudapi`», y el tutorial decía «el servidor
+  no escribe ningún mensaje». La cabecera de `packages/http/src/contract/fails.ts` dice lo mismo
+  («the server … never says the text itself»), pero `fails()` mete el texto del contrato en
+  `detail`.
+- **Por qué.** `fails()` crea el `HttpError` con el `detail` de su declaración. En el navegador no
+  se nota: `decode` (`client/codec.ts:50`) cambia ese `detail` por el texto del contrato de la
+  página, así que la vista enseña el de su idioma.
+- **Cómo se resolvió en el tutorial.** El paso 4 dice ahora que la respuesta lleva el código en
+  `fud-code` y que el navegador pinta el texto de ese código desde el contrato, sin decir que el
+  servidor no manda texto.
+- **Qué debería hacer.** Decidir cuál de los dos vale. Para un cliente que no es una página (`use
+  json`), el `detail` es lo único que explica el error, así que lo razonable parece que la
+  Documentación y el comentario digan que el servidor manda el texto del contrato y el navegador lo
+  cambia por el de su idioma.
+- **Resuelto el 2026-12-10.** Vale lo que hace el código, que es la decisión 175: el servidor manda
+  el texto del contrato tal como está escrito, para quien no es una página, y el navegador lo
+  cambia por el de su idioma. «Funciones de servidor» y el comentario de `fails.ts` lo dicen ahora
+  así.

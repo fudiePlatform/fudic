@@ -52,7 +52,7 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
@@ -60,7 +60,10 @@ npx fudic g api src/routes/index.fud</code></pre>
 <pre class="output"><code>  create  src/routes/index.fudapi
   create  src/server/routes/index.ts
   modify  src/routes/index.fud
-  modify  package.json</code></pre>
+  modify  package.json
+  run     pnpm install (in .)</code></pre>
+
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>fudic g api</code> le da su contrato y su código de servidor, y añade <code>@@fudic/http</code> al proyecto.</p>
 
 <h2 id="declare">2. Un tipo y un enum</h2>
 
@@ -165,7 +168,7 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
     &lt;/li&gt;</code></pre>
 </ui-code>
 
-<p>El café sale con «Gift wrap», y el té, sin nada más. Funciona igual tras <code>pnpm build</code> y <code>npx fudic preview</code>.</p>
+<p>El café sale con «Gift wrap», y el té, sin nada más. Funciona igual tras <code>npx fudic build</code> y <code>npx fudic preview</code>.</p>
 
 <p>Los tipos de un <code>.fudapi</code> son del proyecto entero: cualquier otro contrato usa <code>Order</code> sin importarlo. Los demás tipos (listas, mapas, fechas, ficheros) están en <a href="/docs/server/types">Tipos</a>.</p>
 
