@@ -119,8 +119,8 @@ const EXCEPTIONS = {
       why: 'BUG-57: the server half of `@fudic/http` — serving the contracts, running `load`, the request of a handler, the server half of CSRF, the signature a backend computes, the chains a `runs remote` rule is checked through (`ruleChains`, installed by the dispatcher and by `@fudic/testing`), and the workbench hooks the server reads (SDD-82). None of it reaches a browser; the browser half is `http/contract`, `http/bin`, `http/files`, `http/json` and `http/registry` (BUG-62).',
     },
     {
-      match: /^@fudic\/forms:src\/contract\/rule\.ts:(remoteRule|runRulesWith)$/,
-      why: 'SDD-80: the server half of a `runs remote` rule — the registry its route looks rules up in, and the runner `@fudic/http` installs for the middlewares around a check. Only `@fudic/http` on the server calls them; the browser half is `forms/remote`.',
+      match: /^@fudic\/forms:src\/contract\/rule\.ts:(remoteRule|runRulesWith|askRemoteRulesHere)$/,
+      why: 'SDD-80: the server half of a `runs remote` rule — the registry its route looks rules up in, and the runner `@fudic/http` installs for the middlewares around a check. Only `@fudic/http` on the server calls them; the browser half is `forms/remote`. `askRemoteRulesHere` is the switch `@fudic/testing` turns on in Node, where browser and server are one process.',
     },
     {
       match: /^@fudic\/dom:src\/(url\.ts:(isTrustedUrl|safeUrl|guardUrl|INERT_URL)|html\.ts:(isTrustedHtml|htmlOf)|attrs\.ts:|classes\.ts:|escape\.ts:|styles\.ts:)/,
