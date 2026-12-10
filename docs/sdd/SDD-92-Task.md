@@ -23,10 +23,12 @@
 ## Fase 1 — El contrato y la configuración
 
 - [ ] **4. `@fudic/deploy`**, paquete nuevo con umbrales al 100 % en las cuatro métricas y
-  `coverage.include: ['src/**/*.ts']`: `Adapter`, `BuiltApp`, `DeployUnit`, `adapterFor`
+  `coverage.include: ['src/**/*.ts']`: `Adapter` (con su `schema`), `BuiltApp`, `DeployUnit`,
+  `FileKind`, `adapterFor`
   (`FUD0447`, `FUD1615`), `deployUnits`.
-- [ ] **5. `deploy` en el esquema de `@fudic/config`** (§3.1): `target`, `worker`, `limits` con sus
-  valores por defecto; su lector y sus tests (criterio 1).
+- [ ] **5. `deploy` en el esquema de `@fudic/config`** (§3.1): `target` y `group`; la sección de
+  cada destino validada con el `schema` de su adaptador (la de Cloudflare, `limits` con sus valores
+  por defecto); su lector y sus tests (criterio 1).
 - [ ] **6. `FUD1610`–`FUD1619` en `@fudic/diagnostics`**: un fichero y su `.md` por código, y su
   línea en `index.ts`.
 - [ ] **7. `.fudic/edge/deploy.json`** desde el plugin de Vite (§3.4): base, dist, `server.mjs`,
@@ -39,7 +41,7 @@
 
 ## Fase 2 — Lo que corre en el Worker (`@fudic/cloudflare/worker`)
 
-- [ ] **10. `@fudic/cloudflare`**, paquete nuevo con umbrales al 100 %; la parte de `worker` se
+- [ ] **10. `@fudic/cloudflare`**, paquete nuevo con umbrales al 100 %; la parte de `@fudic/cloudflare/worker` se
   prueba en `workerd` y cuenta en la cobertura.
 - [ ] **11. `createWorker`** (§4.2): la app por el `base` más largo; `fetch`, luego los estáticos
   con `staticHeaders` encima, luego `notFound`; el servidor una vez por isolate; `prerendered` por
@@ -77,7 +79,7 @@
 ## Fase 5 — La CLI
 
 - [ ] **23. `fudic deploy`** con `--project` y `--dry-run`, por unidades; `FUD1610`; su ayuda.
-- [ ] **24. `fudic add cloudflare`** con `--worker`, y `--project` en un workspace (criterio 25).
+- [ ] **24. `fudic add cloudflare`** con `--group`, y `--project` en un workspace (criterio 25).
 - [ ] **25. `fudic new --target cloudflare`**; `AVAILABLE_TARGETS` con `cloudflare`; el snapshot de
   `new` y su ayuda (criterio 24).
 - [ ] **26. `fudic build`** prepara y comprueba las apps con `deploy`; **`fudic preview`** las sirve

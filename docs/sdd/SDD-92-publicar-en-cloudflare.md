@@ -112,19 +112,23 @@ subidas grandes, ni el aislamiento entre peticiones.
 {
   "deploy": {
     "target": "cloudflare",          // the adapter: `@fudic/cloudflare`
-    "worker": "tienda",              // the Worker this app goes in; default: the app's `id`
-    "limits": {                      // the plan's, checked at build; default: the free plans'
-      "body": "100mb",               // largest request body (Free/Pro 100mb, Business 200mb…)
-      "workerSize": "3mb",           // largest Worker, compressed (paid: 10mb)
-      "files": 20000                 // most static files per version (paid: 100000)
+    "group": "tienda",               // apps of one group go out together; default: the app's `id`
+    "cloudflare": {                  // what only this target reads
+      "limits": {                    // the plan's, checked at build; default: the free plans'
+        "body": "100mb",             // largest request body (Free/Pro 100mb, Business 200mb…)
+        "workerSize": "3mb",         // largest Worker, compressed (paid: 10mb)
+        "files": 20000               // most static files per version (paid: 100000)
+      }
     }
   }
 }
 ```
 
 Sin `deploy`, la app no se publica con `fudic deploy` (`FUD1610`). Dos apps de un workspace con el
-mismo `worker` van en el mismo Worker; con distinto, cada una en el suyo. El esquema de
-`@fudic/config` lo valida como el resto (`FUD0725` para un valor que no encaja).
+mismo `group` salen juntas; con distinto, cada una por su lado. En Cloudflare, un grupo es un
+Worker. `target` y `group` son de todos los destinos y los valida `@fudic/config`; lo de un
+destino va bajo su nombre (`deploy.cloudflare`) y lo valida el esquema que trae su adaptador
+(`Adapter.schema`), con el mismo `FUD0725` para un valor que no encaja.
 
 ### 3.2. El fichero de Wrangler del desarrollador
 
@@ -135,9 +139,9 @@ desarrollador:
 | Proyecto | Fichero |
 |---|---|
 | Una app suelta | `wrangler.jsonc`, junto a su `fudic.json` |
-| Un workspace | `wrangler.<worker>.jsonc` en la raíz, uno por Worker |
+| Un workspace | `wrangler.<group>.jsonc` en la raíz, uno por grupo |
 
-fudic escribe y es dueño de: `name` (el `worker`), `main`, `assets`, el binding `FUDIC_UPLOADS` y
+fudic escribe y es dueño de: `name` (el `group`), `main`, `assets`, el binding `FUDIC_UPLOADS` y
 `upload_source_maps`. Si el fichero del desarrollador escribe una de esas claves con otro valor,
 `FUD1611`. `compatibility_flags` es de los dos: fudic añade `nodejs_compat` y
 `enable_request_signal` a los que haya.
@@ -146,7 +150,7 @@ fudic escribe y es dueño de: `name` (el `worker`), `main`, `assets`, el binding
 
 ```text
 fudic new <name> --target cloudflare     # scaffolds the app ready for Cloudflare
-fudic add cloudflare [--worker <name>]   # an app you already have; in a workspace, with --project
+fudic add cloudflare [--group <name>]    # an app you already have; in a workspace, with --project
 fudic build                              # also prepares .fudic/cloudflare/ and checks it (§4.9)
 fudic preview                            # a Cloudflare app runs in wrangler dev (workerd)
 fudic deploy [--project <name>] [--dry-run]
@@ -155,12 +159,12 @@ fudic deploy [--project <name>] [--dry-run]
 - `fudic add cloudflare` escribe `deploy` en `fudic.json`, el fichero de Wrangler (con
   `compatibility_date` de ese día y `observability.enabled`), añade `@fudic/cloudflare` y `wrangler`
   (versiones exactas) a `devDependencies` y la línea de tipos de Wrangler al `tsconfig.json`
-  (§4.11). `--worker` pone el nombre; sin él, el `id` de la app.
+  (§4.11). `--group` pone el grupo; sin él, el `id` de la app.
 - `fudic new --target cloudflare` es `new` + `add cloudflare`. `AVAILABLE_TARGETS` pasa a
   `['static', 'cloudflare']`.
 - `fudic deploy` compila, prepara, sube el secreto y crea el bucket de subidas si hacen falta
   (§4.10), y despliega con `wrangler deploy`. Escribe la URL de cada Worker. En un workspace,
-  despliega cada Worker de las apps con `deploy`; con `--project`, el Worker de esa app entero.
+  despliega cada grupo de las apps con `deploy`; con `--project`, el grupo de esa app entero.
   `--dry-run` hace todo menos subir.
 
 ### 3.4. El contrato de un adaptador (`@fudic/deploy`)
@@ -180,14 +184,19 @@ interface BuiltApp {
   readonly deploy: DeployConfig;    // its `deploy` of fudic.json
 }
 
-/** A set of apps that go out together: one Worker, for Cloudflare. */
+/** A group: the apps that go out together (one Worker, on Cloudflare). */
 interface DeployUnit {
   readonly name: string;
   readonly apps: readonly BuiltApp[];
 }
 
+/** What a file of the unit is: the adapter decides from it what its function serves. */
+type FileKind = 'immutable' | 'page' | 'own' | 'other'; // hashed · prerendered HTML · worker/manifest · the rest
+
 interface Adapter {
   readonly target: string;
+  /** The JSON Schema of `deploy.<target>` in fudic.json. */
+  readonly schema: JsonSchema;
   /** Modules the server build leaves as imports for the platform (`cloudflare:*`). */
   external(id: string): boolean;
   /** What dev and tests resolve those modules to, in Node. */
@@ -203,10 +212,15 @@ interface Adapter {
 }
 
 function adapterFor(target: string, projectRoot: string): Promise<Adapter>; // FUD0447 if none
-function deployUnits(apps: readonly BuiltApp[]): readonly DeployUnit[];  // grouped by `worker`
-function assetLayout(unit: DeployUnit): readonly LaidFile[];              // §4.3
+function deployUnits(apps: readonly BuiltApp[]): readonly DeployUnit[];  // by `group`
+function assetLayout(unit: DeployUnit): readonly LaidFile[];              // §4.3, each with its FileKind
 function resolvedAssetHeaders(unit: DeployUnit): readonly HeaderRule[];   // §4.4
 ```
+
+`@fudic/deploy` dice qué es cada fichero (`FileKind`), pero no quién lo sirve: qué va directo de
+la plataforma y qué pasa por la función lo decide cada adaptador. Cloudflare lo decide en §4.1;
+otra plataforma que sirva primero los estáticos y pueda poner cabeceras por ruta decidiría otra
+cosa con los mismos datos.
 
 Cada `BuiltApp` lo escribe el build de la app, con o sin `deploy`, en `.fudic/edge/deploy.json`
 junto a `server.mjs`: el plugin es quien sabe qué `.fudapi` reciben ficheros y con qué `max-size`.
@@ -236,7 +250,7 @@ export const env: Record<string, unknown>;
 ### 3.6. Lo que escribe `prepare`
 
 ```text
-.fudic/cloudflare/<worker>/          # in the app; in a workspace, at the root
+.fudic/cloudflare/<group>/           # in the app; in a workspace, at the root
 ├── worker.mjs                       # the entry: createWorker([...the apps' server.mjs])
 ├── wrangler.json                    # the developer's file + what fudic owns
 └── assets/                          # what Cloudflare serves
@@ -252,12 +266,12 @@ export const env: Record<string, unknown>;
 | `FUD1610` | `fudic deploy` en un proyecto sin ninguna app con `deploy`, o con `target: "static"` (no hay nada que subir: `dist/` se publica en cualquier servidor de ficheros) | CLI |
 | `FUD1611` | El fichero de Wrangler escribe una clave de fudic con otro valor (§3.2) | build |
 | `FUD1612` | `assets.headers` traducido no cabe en `_headers`: más de 100 reglas o una línea de más de 2000 caracteres; dice cuántas y cuál | build |
-| `FUD1613` | Un límite de subida (`serve.uploads` o un `max-size` de un `.fudapi`) por encima de `deploy.limits.body`; dice el campo y los dos valores | build |
+| `FUD1613` | Un límite de subida (`serve.uploads` o un `max-size` de un `.fudapi`) por encima de `deploy.cloudflare.limits.body`; dice el campo y los dos valores | build |
 | `FUD1614` | Dos apps del mismo Worker con el mismo `base` | build |
 | `FUD1615` | Falta el adaptador o `wrangler` en el proyecto; dice el comando que los instala | CLI, build |
 | `FUD1616` | El código de servidor importa algo que el Worker no tiene: el error de empaquetado de Wrangler, con el fichero y la línea de `src/server` | build |
-| `FUD1617` | El Worker comprimido pasa de `deploy.limits.workerSize`; dice el tamaño | build |
-| `FUD1618` | Los ficheros estáticos pasan de `deploy.limits.files`, o uno pasa de 25 MiB; dice cuál | build |
+| `FUD1617` | El Worker comprimido pasa de `deploy.cloudflare.limits.workerSize`; dice el tamaño | build |
+| `FUD1618` | Los ficheros estáticos pasan de `deploy.cloudflare.limits.files`, o uno pasa de 25 MiB; dice cuál | build |
 | `FUD1619` | `wrangler` falló al desplegar: su mensaje, sin su pila | CLI |
 
 Cada código es un fichero en `@fudic/diagnostics/src/codes/` con su `.md`, como manda el catálogo.
@@ -349,10 +363,10 @@ Un Worker tiene 128 MB de memoria y una subida grande no cabe (§1.3). Una app q
 - El handler recibe un `File` de verdad cuyos bytes siguen en R2: `size`, `name` y `type` sin leer
   nada; `stream()`, `arrayBuffer()`, `text()` y `slice()` leen de R2 al usarse.
 - `release()` borra del bucket lo que puso la petición, también si se canceló a medias.
-- El bucket es `<worker>-uploads`, con el binding `FUDIC_UPLOADS`. `fudic deploy` lo crea si no
+- El bucket es `<group>-uploads`, con el binding `FUDIC_UPLOADS`. `fudic deploy` lo crea si no
   existe (`wrangler r2 bucket create`). En `fudic preview`, Wrangler lo simula en local.
 - El límite de cuerpo del plan no lo cambia nada: un límite de subida por encima de
-  `deploy.limits.body` es `FUD1613` en el build.
+  `deploy.cloudflare.limits.body` es `FUD1613` en el build.
 
 ### 4.7. Lo que la app lee del entorno
 
@@ -389,7 +403,7 @@ pasan a construirse con `fudic build`.
 
 1. `fudic build` de las apps con `deploy` (o la de `--project` y las de su Worker).
 2. Por cada unidad: el bucket si hace falta (§4.6), el secreto si falta (§4.8), y
-   `wrangler deploy --config .fudic/cloudflare/<worker>/wrangler.json`.
+   `wrangler deploy --config .fudic/cloudflare/<group>/wrangler.json`.
 3. Escribe la URL de cada Worker. Si Wrangler falla, `FUD1619` con su mensaje y exit 1.
 
 La cuenta y la sesión son de Wrangler (`wrangler login` o `CLOUDFLARE_API_TOKEN`): fudic no las
@@ -435,8 +449,9 @@ por §4.7.
 
 **El contrato y la configuración**
 
-1. `deploy` en `fudic.json` se valida con su esquema; `worker` por defecto es el `id`; los límites
-   por defecto son los de los planes gratuitos.
+1. `deploy` en `fudic.json` se valida: `target` y `group` con el esquema de `@fudic/config`,
+   `deploy.cloudflare` con el de su adaptador (`FUD0725` en los dos); `group` por defecto es el
+   `id`; los límites por defecto son los de los planes gratuitos.
 2. `fudic deploy` sin ninguna app con `deploy`, o con `static`: `FUD1610`, exit 1, nada escrito.
 3. Un `target` sin adaptador instalado: `FUD1615` con el comando; uno que no existe: `FUD0447`.
 4. Un fichero de Wrangler que escribe `main`, `assets`, `name` (distinto) o el binding
@@ -454,11 +469,11 @@ por §4.7.
 
 **El build**
 
-10. `max-size 300mb` en un `.fudapi` con `limits.body` de `100mb`: `FUD1613` con el campo; con
+10. `max-size 300mb` en un `.fudapi` con `cloudflare.limits.body` de `100mb`: `FUD1613` con el campo; con
     `200mb` de límite y `150mb` de campo, nada.
 11. Un `src/server` que importa un módulo que el Worker no tiene: `FUD1616` con su fichero y línea.
-12. Un Worker por encima de `limits.workerSize`: `FUD1617` con el tamaño.
-13. Más ficheros que `limits.files`, o uno de más de 25 MiB: `FUD1618`.
+12. Un Worker por encima de `cloudflare.limits.workerSize`: `FUD1617` con el tamaño.
+13. Más ficheros que `cloudflare.limits.files`, o uno de más de 25 MiB: `FUD1618`.
 14. Cambiar el fichero de Wrangler regenera `worker-configuration.d.ts` en el siguiente build.
 
 **El Worker, en `wrangler dev`**
@@ -496,7 +511,7 @@ por §4.7.
 
 28. `fudic deploy` de `examples/basic` deja la app en una URL pública: la suite `preview` pasa
     contra ella, salvo la subida de 200 MB, que en Free y Pro da `413` de Cloudflare, como dice la
-    documentación de `limits.body`.
+    documentación de `cloudflare.limits.body`.
 29. El secreto se crea en el primer despliegue y el segundo no lo cambia (una sesión abierta sigue
     valiendo).
 30. Un cliente que se va a mitad de una página lenta (`/espera`): el Worker ve `request.signal`
@@ -553,3 +568,14 @@ Nada.
   producción es una acción de la persona, con su sesión de Wrangler, no del agente.
 - **Los límites del plan en `fudic.json`, sin nombres de plan.** Los planes de Cloudflare cambian de
   nombre y de cifras; el desarrollador pone las del suyo y el build las comprueba.
+- **Un contrato que no habla de Cloudflare** (revisión del 2026-12-10, a petición de Pedro, pensando
+  en Netlify y Vercel). Lo común tiene nombres neutros: `group` y no `worker`, y `DeployUnit` es un
+  grupo. Lo de cada destino cuelga de su nombre (`deploy.cloudflare.limits`) y lo valida el esquema
+  de su adaptador, porque cada plataforma tiene sus propios límites. `@fudic/deploy` clasifica los
+  ficheros (`FileKind`) y deja a cada adaptador decidir qué sirve su función. Un adaptador nuevo es
+  así su pegamento: la entrada de su función, su configuración, su `preview` y su `deploy`.
+- **Lo que este contrato no resuelve para otra plataforma.** Donde la función acepta poco cuerpo por
+  petición (en Vercel y en Netlify, unos pocos MB según su documentación), las subidas de SDD-81, que
+  pasan por el servidor, no caben: allí el navegador tendría que subir directo al almacenamiento con
+  una URL firmada. Eso es el adaptador de esa plataforma y su propia SDD, no un pendiente de esta:
+  en Cloudflare las subidas caben, por R2.
