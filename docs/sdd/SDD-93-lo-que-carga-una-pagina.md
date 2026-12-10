@@ -182,12 +182,14 @@ eventos en high; el resto, en low»):
 
 1. **Lo que arranca el capturador**, el cierre estático de `main`, sin atributo: en el `103` y en
    el `<head>`, en el mismo orden.
-2. **Lo que se levanta al cargar** (§4.3), cada chunk con su grafo y las piezas del runtime, con
-   `fetchpriority="low"`: solo en el `<head>`. Un `Link` no tiene forma de decir esa prioridad, y
-   sin ella competiría con lo que espera el primer pintado.
+2. **El resto del runtime y lo que se levanta al cargar** (§4.3), cada chunk con su grafo y las
+   piezas del runtime, con `fetchpriority="low"` en el `<head>` y `; fetchpriority=low` en el
+   `103`.
 
-Ninguna URL sale dos veces. En `fudic-routes.json`, el `Link` de cada ruta lleva la primera
-lista, ya calculada. Un backend que no es Node envía lo mismo sin ejecutar fudic.
+El `103` y el `<head>` llevan la misma lista, en el mismo orden (Pedro, 2026-12-10). Ninguna URL
+sale dos veces. Los dos scripts de entrada no van en el `103`: su `<script>` lleva `integrity` y
+un `Link` no puede llevarla. En `fudic-routes.json`, el `Link` de cada ruta lleva la lista ya
+calculada. Un backend que no es Node envía lo mismo sin ejecutar fudic.
 
 ### 3.5. El arranque en dos tiempos
 
@@ -377,8 +379,7 @@ Nada.
 - **Solo el capturador va sin `low`** (Pedro, 2026-12-10, al implementar; sustituye a «ningún
   `low` en lo que se necesita al cargar»). Lo que importa `main` va con la prioridad normal; lo
   que se levanta al cargar, en `low`, «y así ha funcionado hasta ahora». El `low` del warm se queda.
-- **El `103` lleva solo lo que arranca el capturador.** Lo que va en `low` no entra, porque un
-  `Link` no puede decir la prioridad y, sin ella, esos ficheros competirían con el primer pintado.
+- **El `103` lleva lo mismo que el `<head>`, prioridad incluida** (Pedro, 2026-12-10; sustituye a «el `103` solo con el capturador»). Lo que va en `low` sale con `; fetchpriority=low`.
 - **Lo que se levanta al cargar incluye el dueño y el subárbol** (§4.3). Es lo que el runtime hace
   de verdad; la lista de antes solo tenía los tags marcados.
 - **`requestIdleCallback` sin timeout para el arranque** (Pedro: «no antes»). El tope de 800 ms del

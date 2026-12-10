@@ -2850,15 +2850,20 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           return item.type === 'chunk' && id !== undefined && item.facadeModuleId === id;
         });
         const graph = key === undefined ? [] : reachableChunks(hintItems, (i) => i.fileName === key);
-        // Only what starts the capturer: what the page raises at load goes in its head at low
-        // priority, and a `Link` has no priority to say it with. Not the two entries: their
+        // What starts the capturer, as the head names it at normal priority. Not the two entries: their
         // `<script>` carries an `integrity` a `Link` cannot, so a hint of either is a second
         // download the browser reports as an unused preload, and the head asks for both at once.
         const modules = [
           ...graph.filter((k) => k !== key).map((k) => `${base}${bundle[k]!.fileName}`),
           ...loadedPieces(graph.map((k) => codeOf.get(k)).join('\n'), runtime),
         ];
-        return routeHints(pageHints.get(pageHintKey(rb.absPath, rb.locale)) ?? [], modules);
+        // And what the head preloads at low priority, at low priority: the `103` and the page name
+        // the same files.
+        const low =
+          coordinator === null || swConfig !== null
+            ? []
+            : [...idlePieces(coordinator.source), ...(eagerFiles.get(eagerToken(rb.route.pattern)) ?? [])];
+        return routeHints(pageHints.get(pageHintKey(rb.absPath, rb.locale)) ?? [], modules, low);
       };
       // `_error.fud` is no input of this bundle, so no `transform` here saw its head: it is the
       // edge pass's, and the build's memory hands back what that pass compiled (SDD-73 §3.3).
