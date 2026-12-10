@@ -103,6 +103,27 @@ export default &#123;
 
 <p>El fixture es TypeScript con el tipo de las props: un caso al que le falta una prop obligatoria se marca en el editor.</p>
 
+<p>Si el componente inyecta un servicio que en la app le provee un antecesor, en el banco no hay antecesor: el fixture lo da en <code>services</code>, un export aparte de los casos, y el criterio elige el grupo con <code>services</code>. El banco lo provee alrededor del componente, en el servidor y en el navegador:</p>
+
+<ui-code>
+<pre><code>import type &#123; Services &#125; from "&#64;fudic/spec";
+import &#123; Cart &#125; from "../../services/cart.service";
+
+export const services = &#123;
+  cart: [&#123; provide: Cart, use: () =&gt; new Cart() &#125;],
+&#125; satisfies Services;</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>criterion adds-to-cart
+  given
+    services cart
+  when
+    click role:button/"Add"
+  then
+    text app-product "Items: 1"</code></pre>
+</ui-code>
+
 <h2 id="create">Crearlo</h2>
 
 <p><code>fudic g component</code> ya crea el <code>.fudspec</code> y su fixture junto al componente. Para un componente que no los tiene:</p>

@@ -66,6 +66,35 @@ Cada clave del `export default` del fixture es un caso: un conjunto de props con
 - Tipalo con `satisfies Fixtures<$Props>`: una prop obligatoria que falta es un error de tipos.
 - `$content` es HTML que se coloca dentro del host como sus hijos: así se rellena un slot.
 - Una prop `Signal` toma su valor inicial, que debe ser JSON plano (`FUD0974`).
+- Un componente que inyecta un servicio que provee su antecesor (`provide(Cart, …)` en un padre) se monta solo, sin antecesor: su fixture da el servicio en `services`, un export propio junto a los casos, y `services <nombre>` en `given` elige un grupo. El banco lo provee alrededor del componente, en el servidor y en el navegador. Un nombre que no tiene es `FUD0950`.
+
+```ts path=src/components/app-product/app-product.fixture.ts
+import type { Services } from '@fudic/spec';
+import type { Fixtures } from '@fudic/terms';
+import { Cart } from '../../services/cart.service';
+import type { $Props } from './app-product.fud';
+
+export default {
+  base: { name: 'Coffee beans' },
+} satisfies Fixtures<$Props>;
+
+export const services = {
+  cart: [{ provide: Cart, use: () => new Cart() }],
+} satisfies Services;
+```
+
+```fudspec path=src/components/app-product/app-product.fudspec
+component app-product
+
+criterion adds-to-cart
+  given
+    props base
+    services cart
+  when
+    click role:button/"Add"
+  then
+    text app-product "Items: 1"
+```
 
 ```fud path=src/components/app-post/app-post.fud
 @code {
@@ -178,6 +207,7 @@ Vienen con `@fudic/terms`; no hay ningún fichero que escribir.
 | Bloque | Término | Pasa cuando / hace |
 |---|---|---|
 | `given` | `props <fixture>` | monta con ese caso |
+| `given` | `services <nombre>` | provee ese grupo del `services` del fixture alrededor del componente |
 | `when` | `click <target>` | hace clic en él y espera hasta que la página haya atendido el clic |
 | `when` | `press <target> "<key>"` | le da el foco y pulsa `x`, `Enter`, `Shift+Tab`… |
 | `when` | `type <target> "<text>"` | escribe en él, tecla a tecla |

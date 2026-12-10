@@ -53,7 +53,7 @@
 <h2 id="create">1. Crea la app con dos idiomas</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic add i18n --locales en,es</code></pre>
 </ui-code>
@@ -61,9 +61,11 @@ npx fudic add i18n --locales en,es</code></pre>
 <pre class="output"><code>Added @@fudic/i18n 0.0.1 to my-app
   Installed dependencies (pnpm)
   locales en, es in fudic.json: fudic translate writes their catalogs
+  site https://example.com in fudic.json: change it to your domain before you deploy
+  src/layouts/_layout.fud: no lang on &lt;html&gt;, fudic writes the locale of each page
   src/routes/index.test.ts: its visits go to /en/, the first locale</code></pre>
 
-<p>El comando instala <code>@@fudic/i18n</code> y escribe <code>"locales": ["en", "es"]</code> en <code>fudic.json</code>. Con dos idiomas, cada página tiene el prefijo del suyo, así que también cambia el test que generó <code>fudic new</code>: visitaba <code>/</code>, y ahora visita <code>/en/</code>. El orden importa. El primero es el idioma en que escribes el código, así que los textos de tus <code>.fud</code> van en inglés, y el español es su traducción.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El comando instala <code>@@fudic/i18n</code> y escribe <code>"locales": ["en", "es"]</code> en <code>fudic.json</code>. El orden importa. El primero es el idioma en que escribes el código, así que los textos de tus <code>.fud</code> van en inglés, y el español es su traducción. Las otras tres líneas las verás en los pasos 4 y 5.</p>
 
 <h2 id="page">2. Escribe la página</h2>
 
@@ -158,7 +160,7 @@ npx fudic add i18n --locales en,es</code></pre>
 &#125;</code></pre>
 </ui-code>
 
-<p>Recarga <code>/es/</code>: sigue en inglés. <code>fudic dev</code> no ve un catálogo que no existía cuando compiló la página. Páralo con <kbd>Ctrl</kbd>+<kbd>C</kbd>, vuelve a arrancarlo con <code>npx fudic dev</code> y recarga. Ya sale en español:</p>
+<p>Guarda el catálogo. <code>/es/</code> se recarga sola, y ya sale en español:</p>
 
 <pre class="output"><code>Sunrise Coffee
 Te damos la bienvenida a la tienda
@@ -173,30 +175,7 @@ Hola, Ana. Hoy tenemos café recién hecho.</code></pre>
 
 <h2 id="lang">4. El idioma de la página</h2>
 
-<p>Mira el código fuente de <code>/es/</code>. El texto está en español, pero la primera línea dice otra cosa:</p>
-
-<pre class="output"><code>&lt;!DOCTYPE html&gt;&lt;html lang="en"&gt;&lt;head&gt;</code></pre>
-
-<p>El layout que escribió <code>fudic new</code> lleva <code>lang="en"</code>, y lo que escribe el layout manda. Quítalo, para que Fudic ponga el de cada página:</p>
-
-<ui-code .path="src/layouts/_layout.fud">
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    @@* Keep this line: fudic puts its scripts here. *@@
-    &lt;script type="module" src="fudic:runtime"&gt;&lt;/script&gt;
-    @@RenderHead()
-  &lt;/head&gt;
-  &lt;body&gt;
-
-    &lt;main&gt;@@RenderBody()&lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-</ui-code>
-
-<p>Ahora <code>/es/</code> sale con <code>lang="es"</code> y <code>/en/</code> con <code>lang="en"</code>. Con él, el lector de pantalla pronuncia bien cada idioma. En el <code>&lt;head&gt;</code> de cada versión, Fudic ha añadido también un enlace a sí misma y uno a cada una de las otras:</p>
+<p>Mira el código fuente de <code>/es/</code>. Fudic ha escrito el idioma de la página en el <code>&lt;html&gt;</code>, y en el <code>&lt;head&gt;</code> un enlace a sí misma y uno a cada una de las otras versiones:</p>
 
 <pre class="output"><code>&lt;html lang="es"&gt;
 &lt;link rel="canonical" href="http://localhost:5173/es/"&gt;
@@ -204,41 +183,23 @@ Hola, Ana. Hoy tenemos café recién hecho.</code></pre>
 &lt;link rel="alternate" hreflang="es" href="http://localhost:5173/es/"&gt;
 &lt;link rel="alternate" hreflang="x-default" href="http://localhost:5173/"&gt;</code></pre>
 
-<p>Así un buscador enseña a cada persona la versión de su idioma. Los prefijos, los enlaces y el selector de idioma están en <a href="/docs/i18n/urls">Idiomas y URLs</a>.</p>
+<p>En <code>/en/</code>, el mismo layout sale con <code>lang="en"</code>. Lo que escribe el layout manda, por eso <code>fudic add i18n</code> le quitó el <code>lang="en"</code> que traía de <code>fudic new</code>: con él, <code>/es/</code> diría que está en inglés, y el lector de pantalla leería el español con la voz inglesa. Los enlaces sirven para que un buscador enseñe a cada persona la versión de su idioma. Los prefijos, los enlaces y el selector de idioma están en <a href="/docs/i18n/urls">Idiomas y URLs</a>.</p>
 
 <h2 id="build">5. Constrúyela y pruébala</h2>
 
 <ui-code>
-<pre><code>pnpm build</code></pre>
+<pre><code>npx fudic build</code></pre>
 </ui-code>
 
-<p>El build se para, seguido de la pila de Vite:</p>
+<p>Entre lo que escribe en <code>dist/</code> están las dos versiones de la página, y una tercera sin prefijo:</p>
 
-<pre class="output"><code>✗ Build failed in 4.25s
-error during build:
-Build failed with 1 error:
-
-[plugin fudic]
-Error: error FUD1027: this app has two or more "locales" and no "site" in fudic.json: its canonical and hreflang links must be absolute URLs, and a prerendered page has no request to take the origin from. Add "site": "https://example.com", the origin the app is published at.</code></pre>
-
-<p>En <code>fudic dev</code>, los enlaces del paso anterior salían del origen de cada petición. Una página que se genera al construir no tiene petición, así que el build necesita saber dónde se publicará la app. Añade <code>site</code> al final de <code>fudic.json</code>:</p>
-
-<ui-code .path="fudic.json">
-<pre><code>  "locales": [
-    "en",
-    "es"
-  ],
-  "site": "https://example.com"
-&#125;</code></pre>
-</ui-code>
-
-<p>Vuelve a ejecutar <code>pnpm build</code>. Entre lo que escribe en <code>dist/</code> están las dos versiones de la página, y una tercera sin prefijo:</p>
-
-<pre class="output"><code>dist/index.html                                    0.35 kB │ gzip: 0.19 kB
-dist/en/index.html                                 0.76 kB │ gzip: 0.42 kB
-dist/es/index.html                                 0.79 kB │ gzip: 0.45 kB</code></pre>
+<pre class="output"><code>dist/index.html                                       0.35 kB │ gzip: 0.19 kB
+dist/en/index.html                                    3.92 kB │ gzip: 1.54 kB
+dist/es/index.html                                    3.95 kB │ gzip: 1.56 kB</code></pre>
 
 <p>En una página estática no hay servidor que mire el idioma del navegador, así que <code>dist/index.html</code> lleva siempre al primero de la lista, <code>/en/</code>.</p>
+
+<p>En <code>fudic dev</code>, los enlaces del paso anterior salían del origen de cada petición. Una página que se genera al construir no tiene petición, así que el build los escribe sobre el <code>site</code> de <code>fudic.json</code>, el que puso <code>fudic add i18n</code>: en <code>dist/es/index.html</code> dicen <code>https://example.com/es/</code>. Antes de publicar, cámbialo por tu dominio.</p>
 
 <p>Falta el test del español. El de <code>fudic new</code>, que <code>fudic add i18n</code> pasó a <code>/en/</code>, solo mira que la portada responde. <code>/</code> ya no es una página, solo una redirección: <code>visit('/')</code> diría <code>visit('/'): redirected with 302 to /en/ — visit that URL instead</code>. Cámbialo por uno que visite cada idioma y mire su título:</p>
 
@@ -259,7 +220,7 @@ test('answers /es/ in Spanish', async () =&gt; &#123;
 &#125;);</code></pre>
 </ui-code>
 
-<p><code>pnpm test</code> pasa. Por qué Fudic traduce al compilar, y no mientras pinta como React, Vue o Angular, está en <a href="/docs/i18n">Traducir una app</a>.</p>
+<p><code>npx fudic test</code> pasa. Por qué Fudic traduce al compilar, y no mientras pinta como React, Vue o Angular, está en <a href="/docs/i18n">Traducir una app</a>.</p>
 
 <h2 id="solution">Solución</h2>
 

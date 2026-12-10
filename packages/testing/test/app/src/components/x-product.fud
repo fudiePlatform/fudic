@@ -1,0 +1,12 @@
+@code {
+  import { inject } from "@fudic/di";
+  import { Cart } from "../services/cart";
+
+  const cart = inject(Cart);
+}
+
+<x-product>
+  <template shadowrootmode="open">
+    <p>Items: @cart.items</p>
+  </template>
+</x-product>

@@ -52,13 +52,13 @@
 <h2 id="create">1. Crea la app y un carrito</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic add i18n --locales en,es
 npx fudic g component cart --in src/routes/index.fud</code></pre>
 </ui-code>
 
-<p>El carrito recibe un título por prop, suma un café con cada clic y escribe cuántos hay y el total:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El carrito recibe un título por prop, suma un café con cada clic y escribe cuántos hay y el total:</p>
 
 <ui-code .path="src/components/myapp-cart/myapp-cart.fud">
 <pre><code>@@code &#123;
@@ -83,7 +83,7 @@ npx fudic g component cart --in src/routes/index.fud</code></pre>
 &lt;/myapp-cart&gt;</code></pre>
 </ui-code>
 
-<p>Ponlo en la portada con su título, y quita el <code>lang="en"</code> del <code>&lt;html&gt;</code> de <code>src/layouts/_layout.fud</code>, para que cada página lleve el de su idioma:</p>
+<p>Ponlo en la portada con su título:</p>
 
 <ui-code .path="src/routes/index.fud">
 <pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
@@ -163,7 +163,7 @@ Total: €1.20</code></pre>
 &#125;</code></pre>
 </ui-code>
 
-<p>Pon también <code>"translation": "Inicio"</code> al mensaje «Home» de <code>src/locales/es/routes/index.json</code>. Reinicia <code>fudic dev</code>, porque no ve los catálogos que se crearon después de arrancar, y pulsa dos veces en <code>/en/</code>:</p>
+<p>Pon también <code>"translation": "Inicio"</code> al mensaje «Home» de <code>src/locales/es/routes/index.json</code>. Guarda los catálogos y pulsa dos veces en <code>/en/</code>:</p>
 
 <pre class="output"><code>The cart is empty
 1 coffee in the cart
@@ -223,9 +223,13 @@ Total: 1,20 €</code></pre>
 
 <p>Prueba lo último: escribe <code>const label = "Your cart";</code> en el <code>@@code</code> y <code>.title=@@t(label)</code>. La página responde <code>500</code>, y la terminal de <code>fudic dev</code> dice por qué:</p>
 
-<pre class="output"><code>  my-app   src/routes/index.fud:14:23 - error FUD1020: `t()` takes a string literal as its first argument: a computed message cannot be extracted or translated</code></pre>
+<pre class="output"><code>  my-app   src/routes/index.fud:14:23 - error FUD1020: `t()` takes a string literal as its first argument: a computed message cannot be extracted or translated
+  my-app     14  &lt;myapp-cart .title=@@t(label)&gt;&lt;/myapp-cart&gt;
+  my-app                               ─────
+  my-app     https://fudic.dev/docs/reference/diagnostics/FUD1020
+  my-app   the typecheck failed: 1 error in 1 file</code></pre>
 
-<p>Vuelve a <code>t("Your cart")</code> antes de ejecutar otra vez <code>fudic translate</code>. Con la variable, el mensaje deja de existir y se borra del catálogo con su traducción.</p>
+<p><code>npx fudic translate</code> da el mismo error, termina sin cambiar el catálogo de la página y «Tu carrito» sigue ahí. Vuelve a <code>t("Your cart")</code> y la terminal de <code>fudic dev</code> dice <code>the typecheck is clean again</code>.</p>
 
 <p>En la vista no hace falta <code>t()</code>, porque el texto que se pinta ya se traduce solo. Fuera de ella sí: en una prop, como aquí, y en un módulo <code>.ts</code>, donde además admite huecos. Los dos casos están en <a href="/docs/i18n/code">Textos en el código</a>, y los plurales y <code>select</code>, en <a href="/docs/i18n/catalogs">Los catálogos</a>.</p>
 

@@ -53,7 +53,7 @@
 <h2 id="create">1. Crea la app y una segunda página</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic add i18n --locales en,es
 npx fudic g page about</code></pre>
@@ -62,32 +62,22 @@ npx fudic g page about</code></pre>
 <pre class="output"><code>  create  src/routes/about.fud
   create  src/routes/about.test.ts</code></pre>
 
-<p>La app tiene dos idiomas, inglés el del código, y dos páginas, la portada y <code>about</code>. Cada página existe una vez por idioma, bajo su prefijo: <code>src/routes/about.fud</code> se sirve como <code>/en/about</code> y como <code>/es/about</code>. La ruta no cambia; Fudic pone el prefijo.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La app tiene dos idiomas, inglés el del código, y dos páginas, la portada y <code>about</code>. Cada página existe una vez por idioma, bajo su prefijo: <code>src/routes/about.fud</code> se sirve como <code>/en/about</code> y como <code>/es/about</code>. La ruta no cambia; Fudic pone el prefijo.</p>
 
 <h2 id="links">2. Enlaces que siguen al idioma</h2>
 
-<p>Escribe un menú en el layout, con enlaces normales que empiezan por <code>/</code>. Quita también el <code>lang="en"</code> del <code>&lt;html&gt;</code>, para que cada página lleve el de su idioma:</p>
+<p>Escribe un menú en el <code>&lt;body&gt;</code> del layout, con enlaces normales que empiezan por <code>/</code>:</p>
 
 <ui-code .path="src/layouts/_layout.fud">
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    @@* Keep this line: fudic puts its scripts here. *@@
-    &lt;script type="module" src="fudic:runtime"&gt;&lt;/script&gt;
-    @@RenderHead()
-  &lt;/head&gt;
-  &lt;body&gt;
+<pre><code>  &lt;body&gt;
     &lt;header&gt;
       &lt;nav&gt;&lt;a href="/"&gt;Home&lt;/a&gt; · &lt;a href="/about"&gt;About us&lt;/a&gt;&lt;/nav&gt;
     &lt;/header&gt;
     &lt;main&gt;@@RenderBody()&lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+  &lt;/body&gt;</code></pre>
 </ui-code>
 
-<p>Arranca el servidor con <code>npx fudic dev</code>, abre <code>http://localhost:5173/es/about</code> y mira el código fuente. El menú no lleva a <code>/about</code>:</p>
+<p>Arranca el servidor con <code>npx fudic dev</code>, abre <code>http://localhost:5173/es/about</code> y mira el código fuente. El <code>&lt;html&gt;</code> lleva el idioma de la página, porque <code>fudic add i18n</code> quitó el <code>lang="en"</code> del layout, y el menú no lleva a <code>/about</code>:</p>
 
 <pre class="output"><code>&lt;html lang="es"&gt;
 &lt;nav&gt;&lt;a href="/es/"&gt;Home&lt;/a&gt; · &lt;a href="/es/about"&gt;About us&lt;/a&gt;&lt;/nav&gt;</code></pre>
@@ -148,7 +138,7 @@ npx fudic g page about</code></pre>
 
 <p>Las etiquetas <code>&lt;0&gt;</code> y <code>&lt;1&gt;</code> son los dos <code>&lt;a&gt;</code>. Sus <code>href</code> no viajan al catálogo, así que quien traduce no puede romper un enlace. Rellena igual los otros dos: <code>"translation": "Inicio"</code> en <code>src/locales/es/routes/index.json</code> y <code>"translation": "Quiénes somos"</code> en <code>src/locales/es/routes/about.json</code>.</p>
 
-<p>Reinicia <code>fudic dev</code>, porque no ve los catálogos que se crearon después de arrancar, y abre <code>/es/about</code>:</p>
+<p>Guarda los catálogos y mira otra vez el código fuente de <code>/es/about</code>:</p>
 
 <pre class="output"><code>&lt;title&gt;Quiénes somos&lt;/title&gt;
 &lt;nav&gt;&lt;a href="/es/"&gt;Inicio&lt;/a&gt; · &lt;a href="/es/about"&gt;Quiénes somos&lt;/a&gt;&lt;/nav&gt;

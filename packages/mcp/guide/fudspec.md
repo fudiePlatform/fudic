@@ -66,6 +66,35 @@ Each key of the fixture's `export default` is one case: a set of props the compo
 - Type it with `satisfies Fixtures<$Props>`: a missing required prop is a type error.
 - `$content` is HTML placed inside the host as its children: how a slot gets filled.
 - A `Signal` prop takes its initial value, which must be plain JSON (`FUD0974`).
+- A component that injects a service its ancestor provides (`provide(Cart, …)` in a parent) is mounted alone, with no ancestor: its fixture gives the service in `services`, an export of its own beside the cases, and `services <name>` in `given` picks a group. The bench provides it around the component, on the server and in the browser. A name it does not have is `FUD0950`.
+
+```ts path=src/components/app-product/app-product.fixture.ts
+import type { Services } from '@fudic/spec';
+import type { Fixtures } from '@fudic/terms';
+import { Cart } from '../../services/cart.service';
+import type { $Props } from './app-product.fud';
+
+export default {
+  base: { name: 'Coffee beans' },
+} satisfies Fixtures<$Props>;
+
+export const services = {
+  cart: [{ provide: Cart, use: () => new Cart() }],
+} satisfies Services;
+```
+
+```fudspec path=src/components/app-product/app-product.fudspec
+component app-product
+
+criterion adds-to-cart
+  given
+    props base
+    services cart
+  when
+    click role:button/"Add"
+  then
+    text app-product "Items: 1"
+```
 
 ```fud path=src/components/app-post/app-post.fud
 @code {
@@ -178,6 +207,7 @@ They come with `@fudic/terms`; no file to write.
 | Block | Term | Passes when / does |
 |---|---|---|
 | `given` | `props <fixture>` | mounts with that case |
+| `given` | `services <name>` | provides that group of the fixture's `services` around the component |
 | `when` | `click <target>` | clicks it, and waits until the page served the click |
 | `when` | `press <target> "<key>"` | focuses it and presses `x`, `Enter`, `Shift+Tab`… |
 | `when` | `type <target> "<text>"` | types into it, key by key |

@@ -1647,6 +1647,12 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   answered 500`, y un fixture de componente no admite `services` (solo los de página y flujo).
   El tutorial genera el producto con `--skip-test --skip-spec` y lo dice: el test de la tienda lo
   monta dentro.
+- **Resuelto del todo el 2026-12-10.** `mount` sin `providers` sigue fallando, pero dice qué
+  componente inyecta el servicio, que lo provee un antecesor y el `mount(X, { providers: […] })`
+  que lo da. El fixture de un componente exporta sus grupos aparte de los casos
+  (`export const services = { … } satisfies Services`) y el criterio elige uno con `services
+  <grupo>`: lo validan `@fudic/spec` y el editor, y el banco lo provee con un host alrededor del
+  componente, en el servidor y en el navegador.
 
 ## 87. Sin un componente dueño en la página, el navegador tira lo que publicó el servidor
 
@@ -2897,3 +2903,43 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-12-10.** `fudicTest()` procesa también `@fudic/di`, así que el `import()` de
   `installPage` pasa por el grafo de vitest en un proyecto instalado
   (`packages/testing/test/config.test.ts`).
+
+## 147. `fudic test` imprime ocho avisos de sourcemap de `@fudic/di`, aunque la app no lo use
+
+- **Qué pasó.** Rehaciendo el tutorial `two-languages` (2026-12-10), en una app de
+  `fudic new --bare` con `@fudic/i18n` y sin `@fudic/di`: `npx fudic test` escribe, antes de los
+  resultados, ocho líneas «Sourcemap for ".../@fudic/di/dist/index.js" points to missing source
+  files» (`index`, `container`, `ambient`, `resolve`, `registry`, `seed`, `token`, `page`). Sale
+  igual en `localized-urls` y `plurals-and-formats`, en cualquier app.
+- **Por qué.** Es el 79 otra vez, ahora con `@fudic/di`. Desde el arreglo del 146, `fudicTest()`
+  hace que vitest procese `@fudic/di` (`INLINE`), y sus `.map` apuntan a `../src/*.ts`, que el
+  paquete no publica: `packages/di/tsconfig.build.json` no lleva `inlineSources`, que sí llevan
+  `http`, `forms`, `history`, `mcp` y `testing`.
+- **Cómo se resolvió en el tutorial.** No se enseña: los tutoriales citan solo el resultado de
+  `fudic test`. El aviso le saldrá igual a quien lo siga.
+- **Qué debería hacer.** Publicar los `.map` de `@fudic/di` con el fuente dentro
+  (`inlineSources`), como los demás paquetes que vitest procesa.
+- **Resuelto el 2026-12-10.** `@fudic/di` se construye con `inlineSources`. Un test de
+  `@fudic/testing` comprueba que cada paquete que `INLINE` pasa por vitest lo lleva, para que el
+  próximo que se añada no repita el 79 (`packages/testing/test/config.test.ts`).
+
+## 148. Un test que visita `/en/` y `/es/` con un componente hidratado falla con `myapp-cart has already been used`
+
+- **Qué pasó.** Rehaciendo el tutorial `plurals-and-formats` (2026-12-10), con un `<myapp-cart>`
+  que se hidrata al pulsar su botón. En un mismo fichero de test, uno visita `/en/` y pulsa, y
+  otro visita `/es/` y pulsa. El primero pasa; el segundo no repinta («El carrito está vacío» en
+  vez de «1 café en el carrito»), y vitest da un `Unhandled Rejection`:
+  `DOMException: Failed to execute 'define' on 'CustomElementRegistry': the name "myapp-cart" has
+  already been used with this registry`, desde `myapp-cart.fud?client&locale=es`. La ejecución
+  termina con código 1. Cada idioma en su propio fichero pasa: `/es/` repinta «1 café en el
+  carrito» y «Total: 1,20 €». Visitar los dos sin pulsar también pasa.
+- **Por qué, probablemente.** Cada idioma compila su propio módulo de cliente del componente
+  (`?client&locale=en`, `?client&locale=es`), y los dos hacen `customElements.define` del mismo
+  tag en el registro del entorno, que dura todo el fichero (`upgradeInPlaceOnDefine`,
+  `packages/testing/src/upgrade.ts:88`). En el navegador no pasa, porque una página es de un solo
+  idioma.
+- **Cómo se resolvió en el tutorial.** No sale: el tutorial no escribe ese test. Sin él, nada
+  automático comprueba el plural ni la moneda en el navegador.
+- **Qué debería hacer.** Que un `visit` de otro idioma pueda hidratar sus componentes en el mismo
+  fichero: un registro por página visitada, o que el arnés sustituya la definición del tag cuando
+  cambia el idioma.

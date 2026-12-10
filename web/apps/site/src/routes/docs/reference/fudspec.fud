@@ -130,7 +130,7 @@ criterion adds-one
   <li><strong><code>props &lt;case&gt;</code></strong>, en un componente: sus props. Obligatoria si tiene props obligatorias.</li>
   <li><strong><code>data &lt;name&gt;…</code></strong>, en una página: lo que devuelve <code>load</code>; el primero para la página y los siguientes para cada vez que pide sus datos otra vez.</li>
   <li><strong><code>answers &lt;name&gt;…</code></strong>, en una página o un flujo: lo que responden sus funciones, del grupo <code>calls</code>.</li>
-  <li><strong><code>services &lt;name&gt;</code></strong>, en una página o un flujo: servicios en lugar de los reales.</li>
+  <li><strong><code>services &lt;name&gt;</code></strong>, en una página o un flujo: servicios en lugar de los reales. En un componente: los servicios que en la app le provee un antecesor; su fixture los exporta aparte, <code>export const services = &#123; … &#125; satisfies Services</code>, y el banco los provee alrededor del componente.</li>
   <li><strong><code>path &lt;value&gt;</code></strong>, en una página: el valor del parámetro, uno de los que da <code>paths</code>.</li>
   <li><strong><code>url &lt;url&gt;</code></strong>, en una página o un flujo: la URL entera, con query.</li>
 </ul>

@@ -55,6 +55,7 @@ export type {
   Later,
   Redirected,
   ServiceOverride,
+  Services,
 } from './fixture-types.js';
 export { fails, file, later, redirects } from './helpers.js';
 

@@ -205,6 +205,7 @@ export default &#123;
   <li><strong><code>file</code></strong>: la ruta es relativa a la fixture, y solo vale para una función <code>-&gt; file</code>.</li>
   <li><strong><code>later</code></strong> cuenta el tiempo con el reloj del criterio.</li>
   <li><strong>Una fixture de flujo</strong> se tipa con <code>FlowFixtures</code>: <code>services</code> y <code>calls</code>.</li>
+  <li><strong>Una fixture de componente</strong> exporta sus grupos de servicios aparte de sus casos, <code>export const services = &#123; … &#125; satisfies Services</code>: los que en la app le provee un antecesor.</li>
 </ul>
 
 <h2 id="details">Detalles</h2>

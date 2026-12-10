@@ -849,3 +849,19 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
   `pnpm --silent --config.verify-deps-before-run=false run …`: pnpm ya no instala a escondidas antes
   de ejecutarlo. Si falta una dependencia, el error es el del propio script, entero, y no un
   `FAILED` mudo tras 70 s de reintentos.
+
+## 48. `fudic add i18n` cambia la URL del test pero no su nombre
+
+- **Qué pasó.** Rehaciendo el tutorial `two-languages` (2026-12-10): `fudic new my-app --bare` y
+  `fudic add i18n --locales en,es`. El comando lleva el `visit('/')` del test de la portada a
+  `visit('/en/')` y lo dice, pero el test se sigue llamando `answers /`. `fudic test` informa de
+  que `/` responde, y lo que visita es `/en/`; `/` ya solo redirige. `fudic g page about`, en la
+  misma app, escribe su test con nombre y URL de acuerdo (`answers /en/about`).
+- **Cómo se resolvió en el tutorial.** No hace falta: el último paso de `two-languages` cambia ese
+  test por uno por idioma. En `localized-urls` y `plurals-and-formats`, la solución también lo
+  reescribe.
+- **Qué debería hacer.** Cambiar la ruta también en el nombre del test cuando es la misma que la
+  del `visit` (`answers /` → `answers /en/`).
+- **Dónde aparece.** `plans/add.ts:130`, que solo reescribe la llamada `visit(…)`.
+- **Resuelto el 2026-12-10.** `add i18n` cambia también la ruta en el nombre de un test que visita
+  esa misma ruta: `answers /` pasa a `answers /en/`.

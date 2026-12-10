@@ -9,7 +9,8 @@
  */
 
 import { FUD1510, span, type SourceDiagnostic } from '@fudic/diagnostics';
-import { keyName, objectLiteral, parseModule, properties, unwrap } from '../static.js';
+import type { ExportDefaultDeclarationKind, Program } from 'oxc-parser';
+import { exportedBindings, keyName, objectLiteral, parseModule, properties, unwrap } from '../static.js';
 import { keyOf, objectOf, type PropField } from './shape.js';
 
 /** One fixture entry: `<key>: { … }`, with the required props that have a sample. */
@@ -38,6 +39,11 @@ export interface RecordedEntry {
   readonly name: string;
   /** Written for the indentation of an entry inside its group: four spaces. */
   readonly value: string;
+  /**
+   * The group is a component's `services`: an `export const services` of its own, written when
+   * the file has none, because its `export default` is its cases.
+   */
+  readonly exported?: true;
 }
 
 /** What a page's or a flow's new fixture starts with: its type, and where it comes from. */
@@ -128,23 +134,50 @@ function append(text: string, open: number, close: number, item: string, indent:
 
 function writeEntry(text: string, path: string, entry: RecordedEntry): string | SourceDiagnostic {
   const program = parseModule(path, text, 'ts').program;
+  const item = `${keyOf(entry.name)}: ${entry.value}`;
+  if (entry.exported === true) return writeExported(text, path, program, entry, item);
   const declaration = program.body.find((s) => s.type === 'ExportDefaultDeclaration');
   const object = declaration === undefined ? undefined : objectLiteral(declaration.declaration);
   const at = declaration === undefined ? span(0, 0) : span(declaration.start, declaration.end);
   if (object === undefined) return FUD1510({ span: at, file: path, group: entry.group, expected: 'an export default object literal' });
-  const item = `${keyOf(entry.name)}: ${entry.value}`;
   const group = properties(object).find((p) => keyName(p) === entry.group);
   if (group === undefined) {
     const inner = `${indentAt(text, object.start)}  `;
     return append(text, object.start, object.end - 1, `${entry.group}: {\n${inner}  ${item},\n${inner}}`, inner);
   }
-  const value = unwrap(group.value);
+  return writeInto(text, path, entry, unwrap(group.value), item, `${indentAt(text, group.start)}  `);
+}
+
+/** `item` in the group's object literal, replacing what had its name. */
+function writeInto(text: string, path: string, entry: RecordedEntry, value: ExportDefaultDeclarationKind, item: string, indent: string): string | SourceDiagnostic {
   if (value.type !== 'ObjectExpression') {
     return FUD1510({ span: span(value.start, value.end), file: path, group: entry.group, expected: 'an object literal' });
   }
   const same = properties(value).find((p) => keyName(p) === entry.name);
   if (same !== undefined) return text.slice(0, same.start) + item + text.slice(same.end);
-  return append(text, value.start, value.end - 1, item, `${indentAt(text, group.start)}  `);
+  return append(text, value.start, value.end - 1, item, indent);
+}
+
+/** A component's group, exported on its own: into its `export const`, or a new one at the end, typed. */
+function writeExported(text: string, path: string, program: Program, entry: RecordedEntry, item: string): string | SourceDiagnostic {
+  const init = exportedBindings(program).get(entry.group)?.init;
+  if (init !== undefined) return writeInto(text, path, entry, unwrap(init), item, `${indentAt(text, init.start)}  `);
+  const typed = program.body.some(
+    (s) => s.type === 'ImportDeclaration' && s.source.value === '@fudic/spec' && s.specifiers.some((x) => x.local.name === SERVICES_TYPE),
+  );
+  const declared = `${text.trimEnd()}\n\nexport const ${entry.group} = {\n  ${item},\n} satisfies ${SERVICES_TYPE};\n`;
+  return typed ? declared : afterImports(declared, program, `import type { ${SERVICES_TYPE} } from '@fudic/spec';\n`);
+}
+
+/** The type a component's `export const services` satisfies. */
+const SERVICES_TYPE = 'Services';
+
+/** `line` after the last import of `program` (parsed from `text`'s start), or first without one. */
+function afterImports(text: string, program: Program, line: string): string {
+  const after = program.body.filter((s) => s.type === 'ImportDeclaration').at(-1);
+  if (after === undefined) return line + text;
+  const cut = text.indexOf('\n', after.end) + 1 || text.length;
+  return text.slice(0, cut) + line + text.slice(cut);
 }
 
 /** The helpers `names` imported from `@fudic/spec`: added to its import, or a new one. */
@@ -158,9 +191,5 @@ function importHelpers(text: string, path: string, names: readonly string[]): st
   if (missing.length === 0) return text;
   const last = own?.specifiers.at(-1);
   if (last !== undefined) return `${text.slice(0, last.end)}, ${missing.join(', ')}${text.slice(last.end)}`;
-  const line = `import { ${missing.join(', ')} } from '@fudic/spec';\n`;
-  const after = imports.at(-1);
-  if (after === undefined) return line + text;
-  const cut = text.indexOf('\n', after.end) + 1 || text.length;
-  return text.slice(0, cut) + line + text.slice(cut);
+  return afterImports(text, program, `import { ${missing.join(', ')} } from '@fudic/spec';\n`);
 }

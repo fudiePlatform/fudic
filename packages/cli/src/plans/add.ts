@@ -108,6 +108,9 @@ function langLayouts(target: Target, cwd: string, io: ReadIo): readonly { readon
 /** `visit('/about')` with its path written as a literal: what a generated test asks for. */
 const VISIT = /\bvisit\((['"`])(\/[^'"`]*)\1/gu;
 
+/** The name of a test, `test('answers /about'` or `it(…`, written as a literal. */
+const TITLE = /\b(?:test|it)\((['"`])([^'"`]*)\1/gu;
+
 /**
  * The tests of `target` with every literal `visit` of a path without a locale prefix sent to the
  * same page in the first locale — where the dev server redirects it, with no `Accept-Language` —
@@ -126,9 +129,20 @@ function prefixedVisits(
   const lines: string[] = [];
   for (const file of walkFiles(target.path, io, '.test.ts')) {
     const text = io.read(joinPosix(target.path, file));
-    const next = text.replace(VISIT, (call: string, quote: string, path: string) =>
-      prefixed(path) ? call : `visit(${quote}/${first}${path}${quote}`,
-    );
+    const moved = new Set<string>();
+    const visits = text.replace(VISIT, (call: string, quote: string, path: string) => {
+      if (prefixed(path)) return call;
+      moved.add(path);
+      return `visit(${quote}/${first}${path}${quote}`;
+    });
+    // A test named after the path it visits keeps saying it: `answers /` becomes `answers /en/`.
+    const next = visits.replace(TITLE, (call: string, quote: string, title: string) => {
+      const named = title
+        .split(' ')
+        .map((word) => (moved.has(word) ? `/${first}${word}` : word))
+        .join(' ');
+      return call.replace(`${quote}${title}${quote}`, `${quote}${named}${quote}`);
+    });
     if (next === text) continue;
     changes.push(targetChange(cwd, joinPosix(target.dir, file), next, true, io).change as FileChange);
     lines.push(`  ${file}: its visits go to /${first}/, the first locale`);

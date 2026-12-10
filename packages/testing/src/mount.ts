@@ -24,6 +24,7 @@ import { settled, track } from './pending.js';
 import type { ProviderOverride } from './providers.js';
 import { serverRoot } from './api.js';
 import { enterWorld, harnessOf, type Harness, type WorldOptions } from './session.js';
+import { explainUnregistered } from './unregistered.js';
 
 /** What `import * as X from './x.fud'` gives in the `fudic` environment. */
 export interface FudModule {
@@ -228,10 +229,14 @@ export async function mount<P extends object = Record<string, unknown>>(
   assertRequired(component.tag, declared, props);
   const page =graphOf(component[FILE_EXPORT]).components.values();
   const chunks = chunkMap([{ tag: component.tag, path: component[FILE_EXPORT] }, ...page]);
-  const host =
-    options.via === 'client'
-      ? await viaClient(component, props, url, declared, chunks, providers)
-      : await viaSsr(component, props, url, chunks, providers);
+  // A provided service the test does not give fails in the render; the error says who injects it
+  // and how the test gives it (finding 86).
+  const host = await (options.via === 'client'
+    ? viaClient(component, props, url, declared, chunks, providers)
+    : viaSsr(component, props, url, chunks, providers)
+  ).catch((error: unknown) => {
+    throw explainUnregistered(error, component[FILE_EXPORT], component.tag);
+  });
   if (content !== undefined) host.insertAdjacentHTML('beforeend', String(content));
   await settled();
   const root = host.shadowRoot!;

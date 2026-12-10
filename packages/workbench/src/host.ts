@@ -40,20 +40,29 @@ export interface HostInput {
   readonly order: readonly string[];
   /** The fixture's `$content`: the component's children. */
   readonly content: string;
+  /** The group of the fixture's `services` the criterion names, and how many it holds: the host provides each one. */
+  readonly services?: { readonly group: string; readonly count: number };
 }
 
 export function hostComponent(input: HostInput): string {
+  const { specifier } = input.fixture;
+  const services = input.services;
+  // What an ancestor provides in the app, the host provides here: the component under it injects
+  // it, on the server and in the browser (finding 86). One top-level `provide` per service, as an
+  // author writes it: only those run on the server too.
+  const di = services === undefined ? '' : `  import { provide } from "@fudic/di";\n  import { services } from "${specifier}";\n`;
+  const group = services === undefined ? '' : fixtureOf(services.group, 'services');
+  const provides = Array.from({ length: services?.count ?? 0 }, (_, i) => `  provide(${group}[${i}].provide, ${group}[${i}].use);\n`).join('');
   const imports =
     input.forwarded.length === 0
-      ? '\n'
-      : `  import fixtures from "${input.fixture.specifier}";\n\n` +
-        `  const { ${input.forwarded.join(', ')} } = ${fixtureOf(input.fixture.name)};\n\n`;
+      ? `${di}\n`
+      : `  import fixtures from "${specifier}";\n${di}\n` + `  const { ${input.forwarded.join(', ')} } = ${fixtureOf(input.fixture.name)};\n\n`;
   const signals = input.signals.map((s) => `  const ${s.prop} = signal(${s.literal});\n`).join('');
   const attrs = propAttrs(input.order, (prop) => prop);
   return (
     `<link rel="component" href="${input.component}">\n\n` +
     // One `@code`, browser code (SDD-60 §4.8): the signals the markup reads are the browser's.
-    `@code {\n  import { signal } from "@fudic/core";\n${imports}${signals}}\n\n` +
+    `@code {\n  import { signal } from "@fudic/core";\n${imports}${signals}${provides}}\n\n` +
     `<${input.tag}>\n  <template shadowrootmode="open">\n` +
     `    <${input.componentTag}${attrs}>${input.content}</${input.componentTag}>\n` +
     `  </template>\n</${input.tag}>\n`

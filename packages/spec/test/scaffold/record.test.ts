@@ -149,6 +149,27 @@ describe('recordFixture', () => {
     expect(recordFixture("import x from 'y';", PATH, [], ['file'])).toEqual({ source: "import x from 'y';import { file } from '@fudic/spec';\n" });
   });
 
+  it("a component's services: its own export, made typed when there is none (finding 86)", () => {
+    const CARD = '/p/src/components/x-card/x-card.fixture.ts';
+    const cases = "import type { Fixtures } from '@fudic/terms';\n\nexport default { base: {} } satisfies Fixtures<never>;\n";
+    const entry = { group: 'services', name: 'with-cart', value: '[]', exported: true } as const;
+    const made = recordFixture(cases, CARD, [entry], []);
+    expect(made).toEqual({
+      source:
+        "import type { Fixtures } from '@fudic/terms';\nimport type { Services } from '@fudic/spec';\n\n" +
+        "export default { base: {} } satisfies Fixtures<never>;\n\nexport const services = {\n  'with-cart': [],\n} satisfies Services;\n",
+    });
+    const source = (made as { source: string }).source;
+    expect(readFixtures(source, CARD).services?.names.map((n) => n.text)).toEqual(['with-cart']);
+    // Into the one there is, without importing the type again.
+    expect(recordFixture(source, CARD, [{ ...entry, name: 'empty' }], [])).toEqual({
+      source: source.replace("  'with-cart': [],\n", "  'with-cart': [],\n  empty: [],\n"),
+    });
+    const typed = "import type { Services } from '@fudic/spec';\nexport default {};";
+    expect(recordFixture(typed, CARD, [entry], [])).toEqual({ source: `${typed}\n\nexport const services = {\n  'with-cart': [],\n} satisfies Services;\n` });
+    expect(recordFixture('export const services = make();', CARD, [entry], [])).toMatchObject({ problem: { code: 'FUD1510' } });
+  });
+
   it('FUD1510 when the export default or the group is not an object literal', () => {
     const noDefault = recordFixture('export const x = 1;', PATH, [{ group: 'data', name: 'a', value: '1' }], []);
     expect(noDefault).toMatchObject({ problem: { code: 'FUD1510', span: { start: 0, end: 0 } } });

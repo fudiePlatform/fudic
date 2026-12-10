@@ -32,16 +32,16 @@ aparece.
 | @fudic/api | 6 | 6 |  | 0 |
 | @fudic/forms | 5 | 5 |  | 0 |
 | @fudic/http | 3 | 3 |  | 0 |
-| @fudic/di | 1 | 1 |  | 0 |
+| @fudic/di | 2 | 2 |  | 0 |
 | @fudic/testing | 10 | 10 |  | 0 |
 | @fudic/spec y @fudic/workbench | 6 | 6 |  | 0 |
-| @fudic/cli | 49 | 49 |  | 0 |
+| @fudic/cli | 50 | 50 |  | 0 |
 | @fudic/mcp | 10 | 10 |  | 0 |
 | @fudic/language-server | 4 | 4 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **204** | **203** |  | **1** |
+| **Total** | **206** | **205** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -263,11 +263,12 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 76 | `throw redirect()` no navega sin `error-pages`: el cliente la sigue solo |
 | ✅ 79 | Publica los `.map` sin `impl/` |
 
-### @fudic/di (1)
+### @fudic/di (2)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 44 | `destroy` no llega a los hijos |
+| ✅ 147 | Sus `.map` sin los fuentes: ocho avisos en cada `fudic test` desde que vitest lo procesa (el 79 otra vez) |
 
 ### @fudic/testing (10)
 
@@ -295,7 +296,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 131 | Los tests del workbench sobre `examples/basic` fallan cuando hay carga |
 | ✅ 135 | El formateador de `.fudspec` pega el criterio comentado a la cabecera |
 
-### @fudic/cli (46)
+### @fudic/cli (47)
 
 | Nº | Hallazgo |
 |---|---|
@@ -348,6 +349,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-45 | Lo que escribe `fudic new` no pasa `fudic fmt --check` (→ `formatter`, `api`, `spec`: 133, 134 y 135) |
 | ✅ CLI-46 | `fudic fmt` formatea los ficheros de `.fudic/` |
 | ✅ CLI-47 | `fudic spec` falla sin decir por qué cuando pnpm no puede instalar antes de ejecutar |
+| ✅ CLI-48 | `add i18n` cambia la URL del test pero no su nombre |
 
 ### @fudic/mcp (10)
 

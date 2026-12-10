@@ -337,7 +337,10 @@ describe('startVite — criterion 2', () => {
       const http = createServer();
       const v = await start({ root: tmpdir(), routesDir: 'routes', http, onProcessed: () => undefined });
       await v.close();
-      expect(options).toEqual([{ routesDir: 'routes', liveCheck: false, serverReload: false, sourceLocations: true }]);
+      // `providedByHost`: the bench's pages answer no FUD0680, their host provides (finding 86).
+      expect(options).toEqual([
+        { routesDir: 'routes', liveCheck: false, serverReload: false, sourceLocations: true, providedByHost: /[\\/]\.fudic-bench[\\/]/u },
+      ]);
     } finally {
       vi.doUnmock('@fudic/vite');
       vi.resetModules();

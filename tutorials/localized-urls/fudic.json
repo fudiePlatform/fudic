@@ -5,8 +5,6 @@
   "server": "src/server",
   "browser": "src/browser",
   "baseline": "widely",
-  "locales": [
-    "en",
-    "es"
-  ]
+  "locales": ["en", "es"],
+  "site": "https://example.com"
 }

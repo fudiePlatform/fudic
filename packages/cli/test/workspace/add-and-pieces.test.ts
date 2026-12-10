@@ -128,6 +128,8 @@ Added @fudic/i18n 0.0.1 to web
 `);
     // From one language to two, the page the test visits gained its prefix (finding 88).
     expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("visit('/es/')");
+    // And its name says the URL it visits (CLI-48).
+    expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("test('answers /es/'");
     expect(fs.at('shop/apps/web/src/routes/other.test.ts')).toBe(other);
     expect(json(fs, 'shop/apps/web/fudic.json')).toEqual({ id: 'web', kind: 'app', prefix: 'web', server: 'src/server', browser: 'src/browser', baseline: 'widely', locales: ['es', 'en'], site: 'https://example.com' });
     // The page's locale is the `lang` of its <html>: the layout no longer says "en" (CLI-29).

@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -213,5 +213,21 @@ describe('a test in an app with locales (SDD-58 §4.6)', () => {
     expect(await resolveIn('./c-if.fud', `${conformance}/parts/c-card.fud`)).toBeNull();
     expect(await resolveIn('./c-if.fud')).toBeNull();
     expect(await resolverIn(app)('./x.fud', `${app}/a.test.ts`)).toBeNull();
+  });
+});
+
+describe('what INLINE hands to vitest carries its sources (hallazgos 79 and 147)', () => {
+  // A package vitest transforms is read through its source maps: without the sources inside them,
+  // every test run warns "points to missing source files" once per module.
+  const packages = INLINE.source.match(/testing\|[a-z|]+/u)![0].split('|');
+
+  test.each(packages)('@fudic/%s is built with inlineSources', (name) => {
+    // Read as text: a tsconfig may carry comments, which JSON.parse refuses.
+    const config = readFileSync(fileURLToPath(new URL(`../../${name}/tsconfig.build.json`, import.meta.url)), 'utf8');
+    expect(config).toMatch(/"inlineSources":\s*true/u);
+  });
+
+  test('the list is the one INLINE names', () => {
+    expect(packages).toEqual(['testing', 'http', 'forms', 'di']);
   });
 });

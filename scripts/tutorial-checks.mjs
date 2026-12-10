@@ -691,6 +691,80 @@ export const CHECKS = {
     { path: '/?user=Luis', contains: ['<p>Hello, Luis.</p>'] },
     { path: '/', contains: ['<p>Hello, guest.</p>'] },
   ],
+  'two-languages': [
+    {
+      path: '/',
+      request: { 'accept-language': 'es' },
+      status: 302,
+      headers: { location: '/es/', vary: 'Accept-Language' },
+    },
+    {
+      path: '/es/',
+      contains: [
+        '<html lang="es">',
+        '<link rel="canonical" href="https://example.com/es/">',
+        '<link rel="alternate" hreflang="en" href="https://example.com/en/">',
+        '<title>Inicio</title>',
+        '<p translate="no">Sunrise Coffee</p><h1>Te damos la bienvenida a la tienda</h1>',
+        '<p>Hola, <b>Ana</b>. Hoy tenemos café recién hecho.</p>',
+        '<input type="search" placeholder="Busca en la tienda">',
+      ],
+      findings: ['CLI-29', 'CLI-30'],
+    },
+    {
+      path: '/en/',
+      contains: ['<html lang="en">', '<h1>Welcome to the shop</h1>'],
+      findings: ['CLI-29'],
+    },
+  ],
+  'localized-urls': [
+    {
+      path: '/es/about',
+      contains: [
+        '<html lang="es">',
+        '<title>Quiénes somos</title>',
+        '<nav><a href="/es/">Inicio</a> · <a href="/es/about">Quiénes somos</a></nav>',
+        '<p translate="no"><a href="/es/" lang="es">Español</a> · <a href="/en/" lang="en">English</a></p>',
+        '<h1>Quiénes somos</h1>',
+      ],
+      findings: ['CLI-29'],
+    },
+    {
+      path: '/en/about',
+      request: { 'accept-language': 'es' },
+      contains: ['<nav><a href="/en/">Home</a> · <a href="/en/about">About us</a></nav>'],
+    },
+    {
+      path: '/about',
+      request: { 'accept-language': 'es-MX,es;q=0.9' },
+      status: 302,
+      headers: { location: '/es/about' },
+    },
+    {
+      path: '/about',
+      request: { 'accept-language': 'fr-FR' },
+      status: 302,
+      headers: { location: '/en/about' },
+    },
+  ],
+  'plurals-and-formats': [
+    {
+      path: '/en/',
+      contains: [
+        '<p><strong>Your cart</strong></p> <button type="button">Add a coffee</button> <p>The cart is empty</p><p>Total: €0.00</p>',
+      ],
+    },
+    {
+      path: '/es/',
+      contains: [
+        '<html lang="es">',
+        '<h1>Inicio</h1>',
+        '<p><strong>Tu carrito</strong></p> <button type="button">Añadir un café</button> <p>El carrito está vacío</p><p>Total: 0,00',
+      ],
+      absent: ['Your cart'],
+      findings: ['CLI-29'],
+    },
+  ],
   'security-headers': [
     {
       path: '/',
