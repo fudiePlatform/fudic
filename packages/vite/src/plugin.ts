@@ -731,6 +731,18 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     const entries = runtimeUrlsFor(pattern);
     return { ...entries, bootIntegrity: integrity.placeholder(entries.boot), mainIntegrity: integrity.placeholder(entries.main) };
   };
+  /**
+   * What the runtime asks for once the browser is idle, by every page that hydrates: `core/start`,
+   * which `core/hydrate` imports with `import()`, and what it imports itself. Not what the
+   * coordinator already loads, which the head names at normal priority.
+   */
+  const idlePieces = (coordinatorSource: string): readonly string[] => {
+    const start = pieceUrl(runtime, '@fudic/core', 'start');
+    const piece = start === undefined ? undefined : runtime.byUrl.get(start);
+    if (start === undefined || piece === undefined) return [];
+    const head = new Set(loadedPieces(coordinatorSource, runtime));
+    return [start, ...loadedPieces(piece.code, runtime)].filter((url) => !head.has(url));
+  };
   const runtimeUrlsFor = (pattern: string): RuntimeEntries => {
     const coordinator = coordinators.get(pattern) ?? null;
     // A route with nothing to hydrate still registers the worker — fudic is offline-first,
@@ -739,7 +751,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     if (coordinator === null) return runtimeUrls(base, '', [], '', swConfig !== null);
     // What it raises at load, chunk and graph, filled by the bundle once that graph exists: in
     // the head at low priority, and not in the `103`, which has no priority to say it with.
-    const later = swConfig === null && loadByPattern.has(pattern) ? { later: [eagerToken(pattern)] } : {};
+    const low = swConfig === null ? [...idlePieces(coordinator.source), ...(loadByPattern.has(pattern) ? [eagerToken(pattern)] : [])] : [];
+    const later = low.length === 0 ? {} : { later: low };
     const entries = runtimeUrls(
       base,
       coordinator.name,
@@ -2641,7 +2654,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       const eagerFiles = new Map(
         [...loadByPattern].map(([pattern, tags]) => {
           // A route is in `loadByPattern` only when it has a coordinator.
-          const head = new Set(loadedPieces(coordinators.get(pattern)!.source, runtime));
+          const source = coordinators.get(pattern)!.source;
+          const head = new Set([...loadedPieces(source, runtime), ...idlePieces(source)]);
           // And every tag raised at load hydrates, so it has a chunk and a graph.
           const files = tags.flatMap((tag) => filesOf.get(tag)!);
           return [eagerToken(pattern), [...new Set(files)].filter((url) => !head.has(url))] as const;
@@ -2815,7 +2829,6 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // bundled into the app) and the published pieces under all of them (a linked runtime).
       const hintItems = bundleItems(bundle);
       const hintsOf = (rb: RouteBuild): readonly string[] => {
-        const boot = runtimeEntriesFor(rb.route.pattern).boot.split(BUILD_TOKEN).join(buildId);
         const coordinator = coordinators.get(rb.route.pattern) ?? null;
         const id = coordinator === null ? undefined : coordinatorIds.get(coordinator.source);
         const key = Object.keys(bundle).find((k) => {
@@ -2824,10 +2837,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         });
         const graph = key === undefined ? [] : reachableChunks(hintItems, (i) => i.fileName === key);
         // Only what starts the capturer: what the page raises at load goes in its head at low
-        // priority, and a `Link` has no priority to say it with.
+        // priority, and a `Link` has no priority to say it with. Not the two entries: their
+        // `<script>` carries an `integrity` a `Link` cannot, so a hint of either is a second
+        // download the browser reports as an unused preload, and the head asks for both at once.
         const modules = [
-          boot,
-          ...graph.map((k) => `${base}${bundle[k]!.fileName}`),
+          ...graph.filter((k) => k !== key).map((k) => `${base}${bundle[k]!.fileName}`),
           ...loadedPieces(graph.map((k) => codeOf.get(k)).join('\n'), runtime),
         ];
         return routeHints(pageHints.get(pageHintKey(rb.absPath, rb.locale)) ?? [], modules);

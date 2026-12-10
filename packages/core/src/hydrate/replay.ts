@@ -92,6 +92,45 @@ export function opensPicker(target: EventTarget): boolean {
   return el.localName === 'input' && el.type === 'file';
 }
 
+/** Input types whose default action is NOT typing: cancelling them loses no character. */
+const NON_TEXT_INPUTS = new Set([
+  'checkbox',
+  'radio',
+  'button',
+  'submit',
+  'reset',
+  'image',
+  'file',
+  'color',
+  'range',
+  'hidden',
+]);
+
+/**
+ * Whether the gesture's target is somewhere the user WRITES.
+ *
+ * There the default action is the point: a `keydown` cancelled on a text field is a character
+ * that never appears, and a synthetic event does not type it back. Duck-typed, like the rest
+ * of this runtime, because what matters is what the node offers and not its class.
+ */
+function isEditable(target: EventTarget): boolean {
+  const el = target as Partial<HTMLInputElement>;
+  if (el.isContentEditable === true) return true;
+  if (el.localName === 'textarea' || el.localName === 'select') return true;
+  // An `<input>` always answers `type` — `text` when nobody wrote one.
+  return el.localName === 'input' && !NON_TEXT_INPUTS.has((target as HTMLInputElement).type);
+}
+
+/**
+ * Cancel a gesture the handler is not there to see, keeping what the user typed — and the file
+ * dialog a click on a file input opens: the browser shows it only for the user's own click, so a
+ * cancelled one would leave the user with no dialog, and the choice arrives later as a `change`.
+ */
+export function withhold(event: Event, target: EventTarget): void {
+  if (!isEditable(target) && !opensPicker(target)) event.preventDefault();
+  event.stopImmediatePropagation();
+}
+
 /**
  * Snapshot the gesture NOW and hand back the one function that repeats it.
  *

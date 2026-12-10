@@ -382,13 +382,22 @@ export function printOf(files: ReadonlyMap<string, string>): string {
   return hash.digest('hex').slice(0, 8);
 }
 
-/** The imports of `fileName` in `items`, transitively, depth first: what it loads, in order. */
-function closureOf(fileName: string, items: ReadonlyMap<string, OutputItem>): readonly string[] {
+/**
+ * The imports of `fileName` in `items`, transitively, depth first: what it loads, in order. Its
+ * own files and other libraries', never the framework's pieces: the bundler lists every piece a
+ * shim could offer, and which ones the code really imports is read off the code by whoever asks.
+ */
+function closureOf(
+  fileName: string,
+  items: ReadonlyMap<string, OutputItem>,
+  isPiece: (url: string) => boolean,
+): readonly string[] {
   const out: string[] = [];
   const seen = new Set<string>([fileName]);
   const visit = (name: string): void => {
     for (const imported of items.get(name)?.imports ?? []) {
-      if (seen.has(imported)) continue;
+      // A bare specifier (`@fudic/ssr`, the worker's builtin) is nobody's file to load.
+      if (seen.has(imported) || isPiece(imported) || (!items.has(imported) && !imported.startsWith('/'))) continue;
       seen.add(imported);
       visit(imported);
       out.push(imported);
@@ -406,6 +415,7 @@ export async function publishLibraries(
   sources: readonly LibrarySource[],
   ctx: LibraryContext,
 ): Promise<readonly PublishedLibrary[]> {
+  const isPiece = (url: string): boolean => ctx.runtime.byUrl.has(url);
   const published: PublishedLibrary[] = [];
   /** Absolute path of a module or a component of an earlier library → its URL, per half. */
   const modules = new Map<string, string>();
@@ -426,7 +436,7 @@ export async function publishLibraries(
     for (const item of client) {
       if (item.isEntry !== true || !item.fileName.startsWith('h/')) continue;
       const name = item.fileName.slice(2, -3);
-      hydrateDeps.set(name, closureOf(item.fileName, clientItems).map(url));
+      hydrateDeps.set(name, closureOf(item.fileName, clientItems, isPiece).map(url));
     }
 
     const renderItems = new Map(render.map((item) => [item.fileName, item]));
@@ -434,7 +444,7 @@ export async function publishLibraries(
     for (const item of render) {
       if (item.isEntry !== true || !item.fileName.startsWith('r/') || item.fileName.startsWith('r/c/')) continue;
       // An earlier library's chunk brings what it requires itself, ahead of it.
-      const chain = closureOf(item.fileName, renderItems).flatMap((name) => {
+      const chain = closureOf(item.fileName, renderItems, isPiece).flatMap((name) => {
         const full = url(name);
         return [...(renderChains.get(full) ?? []), full];
       });

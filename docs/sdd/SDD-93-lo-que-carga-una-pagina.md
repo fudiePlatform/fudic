@@ -405,6 +405,19 @@ Nada.
   piezas que un tag no usa.
 - **Sin tags que adelantar, `install` no recibe canal.** «El canal nulo» de §3.3 es no pasar
   `warm`: sin canal no hay observador, y no se importa ninguna pieza de warm.
+- **`core/hydrate` es solo el arranque; el resto es `core/start`** (Pedro, 2026-12-10: «el
+  hydrate en high tendría que ser ridículo»). `hydrate` pone los escuchadores, encola las partes y
+  programa el idle. Pasa de 9,4 KB a 2,2 KB. `start` lleva el capturador, los mapas, la cascada y
+  el observador: se pide con `import()` en idle o en el primer gesto, y el `<head>` lo precarga en
+  `low` con lo que importa (`registry`). Un gesto anterior se retiene y se repite cuando `start`
+  llega, y entonces el capturador lo trata como cualquier gesto sobre un componente frío.
+  `withhold` y `replayer` viven en el arranque y se le prestan a `start`, para que ningún módulo
+  esté en dos piezas. `install` devuelve `started`, una promesa con las celdas.
+- **El `103` no lleva los dos scripts de entrada.** Su `<script>` lleva `integrity` y un `Link`
+  no puede llevarlo: el navegador descargaba `main` dos veces y avisaba de una precarga sin usar.
+- **La lista de un chunk de librería sale de su código.** El bundler da como imports todas las
+  piezas que el shim podría ofrecer, no las que el chunk usa. Por eso la portada precargaba casi
+  todo el runtime, y las piezas que ninguna página enlaza no se copiaban: eran los 404.
 - **El planificador del idle es la opción `idle` de `install`.** `@fudic/testing` pasa uno que
   arranca al momento: un test monta y actúa, y lo que se levanta al cargar ya tiene que estar en
   marcha, como en una página que el navegador ya ha asentado.
@@ -435,6 +448,11 @@ Nada.
   relativo.
 - **Los módulos de la librería no se compilan por idioma**, como cualquier módulo de un paquete.
   Sus componentes sí, uno por idioma.
+- **El `diff -r` de `dist/_fudic` del criterio 1 compara lo común.** Una app copia las piezas que
+  enlaza, y una app en la que ninguna página adelanta nada por el viewport no lleva
+  `warm-preload.js`, por el criterio 10. Medido en la web: `site` lo lleva, y `mcp` y `tutorials`
+  no. En el resto, las tres carpetas son iguales byte a byte, la de `ui` incluida
+  (`0.0.0-a792d884`). Desplegar las tres en un origen junta los ficheros sin pisar ninguno.
 - **El cargador inline de la página prerenderizada se queda** (Pedro, 2026-12-10: «haz de verdad
   una solución y si no, lo dejas así»). Se buscó quitarlo sin perder el `304` y no hay forma que
   valga en todos los navegadores ni en un host estático (SDD-92: la página sale del build con su
