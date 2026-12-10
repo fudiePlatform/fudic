@@ -1,7 +1,7 @@
 # SDD-90 §4.2.1, criterion 16: the development certificate on the three systems. Started by hand.
 # Linux runs the Docker script (with and without the NSS tools). Windows and macOS have no one to
 # confirm the user's store, so the certificate is trusted in the machine's store as an
-# administrator, and the rest is checked with the CLI, curl and the browsers in headless mode.
+# administrator, and the rest is checked with the CLI, an HTTP/2 request and the browsers in headless mode.
 name: https-cert
 
 on:
@@ -11,7 +11,7 @@ jobs:
   linux:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: bash scripts/https-cert/run.sh
 
   windows-macos:
@@ -26,8 +26,8 @@ jobs:
     env:
       URL: https://localhost:4173/
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: corepack enable
@@ -56,8 +56,8 @@ jobs:
           for _ in $(seq 1 90); do grep -q "ready in" "$RUNNER_TEMP/preview.log" && break; sleep 1; done
           cat "$RUNNER_TEMP/preview.log"
 
-      - name: curl
-        run: curl -sSf --http2 -o /dev/null -w "%{http_version} %{http_code}\n" "$URL"
+      - name: HTTP/2 against the system's store
+        run: node scripts/https-cert/h2.mjs "$URL"
 
       - name: Chrome and Firefox
         run: |
