@@ -76,9 +76,15 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
     expect(html).toContain('<script nonce="N0" type="importmap">{"imports":{}}</script>');
     expect(html).toContain('<script type="application/ld+json">');
     expect(html).toContain('<script type="module" nonce="N0" src="/boot.js"></script>');
-    // What the page needs at load carries no priority of its own: `low` is the viewport's warm.
+    // What starts the capturer carries no priority of its own; with nothing raised at load, no
+    // low preload either.
     expect(html).toContain('<link rel="modulepreload" nonce="N0" href="/p1.js"><link rel="modulepreload" nonce="N0" href="/p2.js">');
     expect(html).not.toContain('fetchpriority');
+    // What the page raises at load follows, at low priority and with the nonce, before `main`.
+    const later = await drain(render({}, { ...minimalSsr(), nonce: 'N0', runtime: { ...RUNTIME, later: ['/h/x.js'] } }));
+    expect(later).toContain(
+      '<link rel="modulepreload" nonce="N0" href="/p2.js"><link rel="modulepreload" fetchpriority="low" nonce="N0" href="/h/x.js"><script type="module" nonce="N0" src="/main.js">',
+    );
     expect(html).toContain('<script type="module" nonce="N0" src="/main.js"></script>');
     // The page's own inline things, as before.
     expect(html).toContain('<script nonce="N0">');

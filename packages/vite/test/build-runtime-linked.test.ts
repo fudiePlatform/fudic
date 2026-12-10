@@ -315,8 +315,11 @@ describe('BUG-53 §4.1: the manifest names the runtime under each hydration chun
 describe('BUG-53 §4.3: with no worker, the head preloads what the page hydrates at load', () => {
   const html = (name: string): string =>
     String(output.find((o) => o.fileName === name)?.source ?? '');
+  /** Every modulepreload of the head, whatever its priority. */
   const preloads = (name: string): string[] =>
-    [...html(name).matchAll(/<link rel="modulepreload"(?: nonce="[^"]*")? href="([^"]+)">/gu)].map((m) => m[1]!);
+    [...html(name).matchAll(/<link rel="modulepreload"(?: fetchpriority="low")?(?: nonce="[^"]*")? href="([^"]+)">/gu)].map((m) => m[1]!);
+  const lowPreloads = (name: string): string[] =>
+    [...html(name).matchAll(/<link rel="modulepreload" fetchpriority="low"(?: nonce="[^"]*")? href="([^"]+)">/gu)].map((m) => m[1]!);
 
   it('names the eager chunk and its whole graph, each once, and nothing for a lazy page', () => {
     const file = JSON.parse(String(output.find((o) => o.fileName === 'fudic-routes.json')!.source)) as {
@@ -330,8 +333,8 @@ describe('BUG-53 §4.3: with no worker, the head preloads what the page hydrates
     for (const piece of [...(file.hydrate['app-ticker'] ?? []), ...file.hydrateRuntime].filter((d) => d.startsWith('/_fudic/'))) {
       expect(live).toContain(piece);
     }
-    // SDD-93 §4.4: nothing the page needs at load carries a priority of its own.
-    expect(html('live/index.html')).not.toContain('fetchpriority');
+    // SDD-93 §4.4: what comes up at load is needed at idle, and waits at low priority.
+    expect(lowPreloads('live/index.html')).toContain(`/assets/h/app-ticker-${file.build}.js`);
     expect(live.some((u) => u.endsWith('/dom/browser.js'))).toBe(true);
     expect(new Set(live).size).toBe(live.length);
     // `app-counter` waits for a gesture: its page preloads the coordinator's closure alone.
@@ -370,9 +373,13 @@ describe('SDD-93: what a page loads, named once', () => {
   const manifest = (): { build: string; routes: Route[]; hydrateRuntime: string[] } =>
     JSON.parse(String(output.find((o) => o.fileName === 'fudic-routes.json')!.source)) as never;
   const html = (name: string): string => String(output.find((o) => o.fileName === name)?.source ?? '');
+  /** What starts the capturer: the head's preloads with no attribute. */
   const preloads = (name: string): string[] =>
     [...html(name).matchAll(/<link rel="modulepreload"(?: nonce="[^"]*")? href="([^"]+)">/gu)].map((m) => m[1]!);
-  const mainOf = (name: string): string => /<script type="module"(?: nonce="[^"]*")? src="([^"]+)"/u.exec(html(name))![1]!;
+  /** What the page raises at load: the head's preloads at low priority. */
+  const lowPreloads = (name: string): string[] =>
+    [...html(name).matchAll(/<link rel="modulepreload" fetchpriority="low"(?: nonce="[^"]*")? href="([^"]+)">/gu)].map((m) => m[1]!);
+  const mainOf =(name: string): string => /<script type="module"(?: nonce="[^"]*")? src="([^"]+)"/u.exec(html(name))![1]!;
   /** The modules of a route's `Link`, in order, without the coordinator the head loads by `<script>`. */
   const hinted = (pattern: string, main: string): string[] =>
     (manifest().routes.find((r) => r.pattern === pattern)?.hints ?? [])
@@ -382,7 +389,7 @@ describe('SDD-93: what a page loads, named once', () => {
   const coordinator = (name: string): string =>
     output.find((o) => `/${o.fileName}` === mainOf(name))!.code!;
 
-  it('criterion 9: the 103 and the head preload the same list, in the same order, each URL once', () => {
+  it('criteria 9 and 13: the 103 and the head preload what starts the capturer, the same list in the same order', () => {
     for (const [file, pattern] of [
       ['live/index.html', '/live'],
       ['clock/index.html', '/clock'],
@@ -390,11 +397,18 @@ describe('SDD-93: what a page loads, named once', () => {
       ['index.html', '/'],
     ] as const) {
       const head = preloads(file);
+      const low = lowPreloads(file);
       expect(head.length, file).toBeGreaterThan(0);
+      expect(head.some((u) => u.includes('/core/hydrate.js')), file).toBe(true);
       expect(hinted(pattern, mainOf(file)), file).toEqual(head);
-      expect(new Set(head).size, file).toBe(head.length);
-      expect(html(file), file).not.toContain('fetchpriority');
+      // What comes up at load is in the head alone, at low priority: a `Link` cannot say low.
+      for (const url of low) expect(hinted(pattern, mainOf(file)), `${file} ${url}`).not.toContain(url);
+      // No URL twice, across both lists.
+      expect(new Set([...head, ...low]).size, file).toBe(head.length + low.length);
     }
+    // A page that raises something at load has those files; one that raises nothing has none.
+    expect(lowPreloads('live/index.html').length).toBeGreaterThan(0);
+    expect(lowPreloads('index.html')).toEqual([]);
   });
 
   it('criterion 10: a page whose every component comes up at load carries no table and no warm', () => {
@@ -404,15 +418,15 @@ describe('SDD-93: what a page loads, named once', () => {
     expect(main).not.toContain('hydrateNameOf');
     expect(main).not.toMatch(/\bwarm:/u);
     // Nor does the head or the 103 preload the warm piece for it.
-    expect(preloads('live/index.html').some((u) => u.includes('warm'))).toBe(false);
+    expect([...preloads('live/index.html'), ...lowPreloads('live/index.html')].some((u) => u.includes('warm'))).toBe(false);
   });
 
-  it('criterion 12: the child of a component raised at load is in the 103 and the head, not in the table', () => {
+  it('criterion 12: the child of a component raised at load is in the head at low, not in the table', () => {
     const { build } = manifest();
-    const head = preloads('clock/index.html');
-    expect(head).toContain(`/assets/h/app-clock-${build}.js`);
-    expect(head).toContain(`/assets/h/app-counter-${build}.js`);
-    expect(hinted('/clock', mainOf('clock/index.html'))).toContain(`/assets/h/app-counter-${build}.js`);
+    const low = lowPreloads('clock/index.html');
+    expect(low).toContain(`/assets/h/app-clock-${build}.js`);
+    expect(low).toContain(`/assets/h/app-counter-${build}.js`);
+    expect(hinted('/clock', mainOf('clock/index.html'))).not.toContain(`/assets/h/app-counter-${build}.js`);
     const main = coordinator('clock/index.html');
     expect(main).not.toContain('$graphs');
     expect(main).not.toContain('app-counter');
@@ -420,7 +434,7 @@ describe('SDD-93: what a page loads, named once', () => {
 
   it('criteria 11 and 14: what the viewport warms is in the table, with the pieces once under "*"', () => {
     const { build } = manifest();
-    const head = preloads('mixed/index.html');
+    const head = lowPreloads('mixed/index.html');
     // The ticker comes up at load: in the head. The counter waits for the viewport: not there.
     expect(head).toContain(`/assets/h/app-ticker-${build}.js`);
     expect(head).not.toContain(`/assets/h/app-counter-${build}.js`);

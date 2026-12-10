@@ -134,11 +134,12 @@ describe('config / configResolved', () => {
 });
 
 describe('resolveId', () => {
-  it('claims the virtual ids and ignores the rest', () => {
+  it('claims the virtual ids and ignores the rest', async () => {
     const p = setup('build');
-    expect(p.resolveId(MAIN_ID)).toBe(MAIN_ID);
-    expect(p.resolveId(WRAPPER_PREFIX + '/home')).toBe(WRAPPER_PREFIX + '/home');
-    expect(p.resolveId('./something.ts')).toBeNull();
+    // Asynchronous since a library's modules are resolved to their published URL (SDD-93 §4.1).
+    expect(await p.resolveId(MAIN_ID)).toBe(MAIN_ID);
+    expect(await p.resolveId(WRAPPER_PREFIX + '/home')).toBe(WRAPPER_PREFIX + '/home');
+    expect(await p.resolveId('./something.ts')).toBeNull();
   });
 });
 
