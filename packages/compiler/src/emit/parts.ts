@@ -666,14 +666,14 @@ export function writeRuntimeTags(
   w.dedent();
   w.line('}');
   if (hydrates && form === 'file') {
-    // One `<link>` per piece THIS route names, so the browser opens every connection while
-    // it is still reading the head instead of discovering them inside the coordinator.
-    // At low priority: none of them paints anything, and at the default they share the first
-    // round trips with the font and the sheets the first paint waits for. Measured on fudic.dev
-    // (Lighthouse, mobile): first paint 1.37 s with them high, 0.95 s low, and the page
-    // interactive at the same instant.
+    // One `<link>` per file THIS page needs at load — what the coordinator imports and what it
+    // raises before any gesture — so the browser opens every connection while it is still
+    // reading the head instead of discovering them inside the coordinator. With no priority of
+    // their own: the coordinator asks for them at once and the browser raises them anyway, and
+    // a module does not hold up the first paint. `low` belongs to the viewport's warm alone,
+    // which is background network and inserts its links by script.
     w.line(
-      "head += io.runtime.pieces.map(function (u) { return '<link rel=\"modulepreload\" fetchpriority=\"low\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
+      "head += io.runtime.pieces.map(function (u) { return '<link rel=\"modulepreload\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
     );
     w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';`);
   }

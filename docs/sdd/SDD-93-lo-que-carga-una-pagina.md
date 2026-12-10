@@ -386,3 +386,35 @@ Nada.
   debe retrasarse más de lo que la tarea en curso tarda en acabar.
 - **Los escuchadores, al ejecutarse `main`.** Esperar también para ellos dejaría sin recoger los
   gestos de ese hueco. Unos `addEventListener` no se notan.
+
+### 8.2. Tomadas al implementar
+
+- **Bajo una ruta reactiva, la ruta es el dueño de todo** (§4.3). La ruta reclama el `<body>`, y
+  el runtime sube hasta el `[data-fud-id]` más externo. Si hay algo que levantar al cargar, la
+  ruta se levanta con lo que ella pasa a sus hijos, y después cada tag marcado con su subárbol.
+  Sin ruta reactiva, el dueño es la raíz de cada cadena en `fud-tree`. Un ancestro que solo
+  envuelve en light DOM no cuenta: el árbol estático no lo ve, y si existe, su chunk se pide al
+  hidratar.
+- **`"*"` de `main.js` y `hydrateRuntime` del manifiesto no son la misma lista.** En `main.js`,
+  `"*"` es la unión de las piezas de los tags que la ruta adelanta: así ninguna pieza sale dos
+  veces en la tabla. En el manifiesto, `hydrateRuntime` son las piezas que `deferredPieces` ya
+  calcula, las que carga toda hidratación (§8.1), y cada tag conserva las suyas propias. El
+  manifiesto es de toda la app, y unir todas sus piezas en una lista haría precargar al worker
+  piezas que un tag no usa.
+- **Sin tags que adelantar, `install` no recibe canal.** «El canal nulo» de §3.3 es no pasar
+  `warm`: sin canal no hay observador, y no se importa ninguna pieza de warm.
+- **El cargador inline de la página prerenderizada se queda** (Pedro, 2026-12-10: «haz de verdad
+  una solución y si no, lo dejas así»). Se buscó quitarlo sin perder el `304` y no hay forma que
+  valga en todos los navegadores ni en un host estático (SDD-92: la página sale del build con su
+  CSP en un `<meta>` y la sirve el CDN sin código):
+  - Un `<script type="module" src integrity>` aprobado por su hash SRI no basta. Con
+    `'strict-dynamic'`, lo que importa un script escrito por el parser hereda esa marca y solo
+    entra con nonce, así que los imports de `main` quedarían bloqueados.
+  - Un cargador externo con `defer`, aprobado por su hash SRI, sí funciona en Chrome, Edge y
+    Firefox. Pero Safari bloquea los scripts externos aprobados por hash cuando la CSP lleva
+    `'strict-dynamic'` (WebKit 270784), y fudic corre en Safari.
+  - Un nonce que el `ETag` repite en el `304` exige un servidor que rellene el nonce en cada
+    respuesta, y una página `ssg` en un host estático no lo tiene.
+
+  El cargador es el único camino que cumple las tres cosas: sin nonce, con `304` y en todos los
+  navegadores.

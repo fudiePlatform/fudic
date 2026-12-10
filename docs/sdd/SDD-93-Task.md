@@ -4,7 +4,7 @@
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 0 / 30 — `Listo` (2026-12-10).
+> **Progreso:** 7 / 31 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que carga una página (fase 1), porque la librería publicada (fase 3) cambia
 > las URLs que esas listas nombran, y es más fácil comprobarlas antes. Después el arranque (fase 2),
@@ -14,23 +14,26 @@
 
 ## Fase 1 — El `103`, el `<head>` y `main.js` salen de una cuenta
 
-- [ ] **1. Lo que se levanta al cargar** (`@fudic/vite` `client.ts`, §4.3): una función que, del
+- [x] **1. Lo que se levanta al cargar** (`@fudic/vite` `client.ts`, §4.3): una función que, del
   grafo de la ruta, devuelve el dueño más externo de cada tag de `fud-eager`, su cierre por
   `fud-tree` y `fud-bus`, y la ruta si está. Con sus tests, incluido el hijo de un componente que se
   levanta al cargar (criterio 12).
-- [ ] **2. Una lista para el `103` y el `<head>`** (`plugin.ts`): el cierre de `main` y los ficheros
+- [x] **2. Una lista para el `103` y el `<head>`** (`plugin.ts`): el cierre de `main` y los ficheros
   de la tarea 1 (chunk, grafo y piezas), en un orden y sin repetir. El token de lo que se hidrata al
   cargar se rellena con ella, y `routeHints` recibe la misma (criterios 9, 13).
-- [ ] **3. Sin `fetchpriority="low"` en el `<head>`** (`@fudic/compiler` `parts.ts`,
+- [x] **3. Sin `fetchpriority="low"` en el `<head>`** (`@fudic/compiler` `parts.ts`,
   `writeRuntimeTags`): el comentario del `low` se sustituye por la regla de §4.4. El golden se
   regenera.
-- [ ] **4. La tabla de `main.js` sin lo que se levanta al cargar** (`coordinator.ts`, `plugin.ts`):
+- [x] **4. La tabla de `main.js` sin lo que se levanta al cargar** (`coordinator.ts`, `plugin.ts`):
   `warms` menos el conjunto de la tarea 1. Sin tags, sin tabla, sin `warm-preload` y sin
   `hydrateNameOf`, y `install` con el canal nulo (criterio 10).
-- [ ] **5. Las piezas del runtime una vez** (§3.3): la clave `"*"` en la tabla, y
+- [x] **5. Las piezas del runtime una vez** (§3.3): la clave `"*"` en la tabla, y
   `createPreloadWarmChannel` la suma al grafo de cada tag (`@fudic/core`) (criterio 11).
-- [ ] **6. Lo mismo en el manifiesto** (`manifest.ts`, `@fudic/transport`): `hydrateRuntime` una
+- [x] **6. Lo mismo en el manifiesto** (`manifest.ts`, `@fudic/transport`): `hydrateRuntime` una
   vez, `hydratePieces` sin repetirlas, y el canal del service worker las suma (criterio 13).
+- [x] **31. La página prerenderizada sin cargador inline** (`@fudic/transport` `static-page.ts`):
+  estudiada y descartada; el cargador se queda (§8.1). Ninguna alternativa da `304` sin nonce en
+  un host estático (SDD-92) y funciona en Safari con `'strict-dynamic'`. Sin cambios en el código.
 - [ ] **7. Tests de la fase**: vite, core y transport al 100 % en lo nuevo, y el warm del viewport
   sigue en `low` (criterio 14).
 

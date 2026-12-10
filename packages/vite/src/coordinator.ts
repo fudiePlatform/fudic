@@ -185,17 +185,19 @@ function coordinatorName(source: string): string {
  */
 function coordinatorSource(facts: RouteFacts, params: CoordinatorParams): string {
   const { chunks, pieces } = params;
-  const wanted: Array<readonly [PieceRef, string]> = [
-    [pieces.hydrate, '$hydrate'],
-    [pieces.warm, '$warm'],
-  ];
+  const embeds = chunks.mode === 'build' && chunks.embedsGraph === true;
+  // A page with no worker whose every component comes up at load has nothing for the viewport
+  // to warm: their files are in its head already. No table, no channel and no piece for it.
+  const warmsNothing = embeds && (facts.warms ?? []).length === 0;
+  const graph = embeds && !warmsNothing ? (facts.warms ?? []) : undefined;
+  const wanted: Array<readonly [PieceRef, string]> = [[pieces.hydrate, '$hydrate']];
+  if (!warmsNothing) wanted.push([pieces.warm, '$warm']);
   // Named only when the route publishes a map: then, and only then, does the piece exist for
   // this route — not downloaded, not preloaded, not precached on its account.
   if (facts.injects) wanted.push([pieces.di, '$di']);
   if (facts.parted === true) wanted.push([pieces.parts, '$parts']);
   if (chunks.mode === 'build') wanted.push([pieces.urls, '$resolver']);
   // The name of a chunk off its URL travels in the same piece as the arithmetic (BUG-53 §3).
-  const graph = chunks.mode === 'build' && chunks.embedsGraph === true ? (facts.warms ?? []) : undefined;
   if (graph !== undefined) wanted.push([{ from: pieces.urls.from, name: 'hydrateNameOf' }, '$nameOf']);
 
   // ONE statement per source. In a build every piece is its own URL and this changes nothing;
@@ -227,6 +229,7 @@ function coordinatorSource(facts: RouteFacts, params: CoordinatorParams): string
         `// them. Written into this module by the build, for this route's tags only — the page`,
         `// never downloads the manifest, which holds the graph of every tag of the application.`,
         `// Same build as this file by construction: both carry its id.`,
+        `// The runtime pieces go once, under "*", and the channel adds them to every tag's graph.`,
         `const $graphs = JSON.parse(${graphToken(graph)});`,
         `const $graph = (url) => {`,
         `  const name = $nameOf($urls, url, document.baseURI);`,
@@ -255,7 +258,9 @@ function coordinatorSource(facts: RouteFacts, params: CoordinatorParams): string
     `$hydrate({`,
     `  root: document,`,
     `  resolveChunk: $chunk,`,
-    graph === undefined ? `  warm: $warm(),` : `  warm: $warm({ graph: $graph }),`,
+    ...(warmsNothing
+      ? []
+      : [graph === undefined ? `  warm: $warm(),` : `  warm: $warm({ graph: $graph, runtime: $graphs["*"] ?? [] }),`]),
     // The injection tree has to stand before the first component wakes up. The runtime stands
     // it from the map and the seed the page published, read into memory with the rest of its
     // blocks (SDD-70 §4.4) — after the last part, on a page in parts — and holds every chunk

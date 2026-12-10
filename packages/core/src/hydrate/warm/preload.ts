@@ -40,11 +40,17 @@ export interface PreloadChannelConfig {
    * preloads the chunk alone.
    */
   readonly graph?: (chunkUrl: string) => Promise<readonly string[]>;
+  /**
+   * The runtime pieces every chunk's first hydration loads, named once by the page instead of in
+   * the graph of each tag. They join the graph of any chunk the channel warms.
+   */
+  readonly runtime?: readonly string[];
 }
 
 export function createPreloadWarmChannel(config: PreloadChannelConfig = {}): WarmChannel {
   const doc = config.document ?? document;
   const { graph } = config;
+  const runtime = config.runtime ?? [];
   /** Absolute URL → whether its preload landed. One link per URL, whoever asked first. */
   const placed = new Map<string, Promise<boolean>>();
 
@@ -95,7 +101,7 @@ export function createPreloadWarmChannel(config: PreloadChannelConfig = {}): War
         // chunk's critical path.
         const files = [
           preload(url),
-          ...(graph === undefined ? [] : [graph(url).then((deps) => Promise.all(deps.map(preload)))]),
+          ...(graph === undefined ? [] : [graph(url).then((deps) => Promise.all([...deps, ...runtime].map(preload)))]),
         ];
         // Announced once every file of the tag has landed, the ones that were already there
         // included; one that failed keeps the tag unannounced — the worker's rule.

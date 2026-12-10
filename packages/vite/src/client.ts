@@ -19,6 +19,8 @@
 
 import {
   eagerTags,
+  fudBus,
+  fudTree,
   hasDependencyInjection,
   hydratableTags,
   inParts,
@@ -28,6 +30,7 @@ import {
   ownsContainer,
   usesDependencyInjection,
   type ResolveIo,
+  type TagMap,
 } from '@fudic/compiler';
 import { safeName } from '@fudic/transport';
 import { type RouteBuild } from './discover.js';
@@ -147,13 +150,63 @@ export function routeInParts(absPath: string, io: ResolveIo): boolean {
 }
 
 /**
- * What a route's page hydrates at LOAD, with no gesture: the compiler's own `fud-eager` list,
- * asked of the same graph (BUG-53 §4.3). The route itself is in it under its chunk name,
- * `safeName(pattern)`, when it has a client half that comes up on its own.
+ * Everything a route's page RAISES at load, by the name the runtime asks for it: what
+ * `raiseEager` brings up, computed over the same maps it walks.
+ *
+ * For each tag of `fud-eager`, its outermost owners in the static tree of the route — the
+ * runtime climbs to the outermost `[data-fud-id]` — and, from each, the closure through
+ * `fud-tree` (the subtree a cascade raises) and `fud-bus` (the receivers raised before it). A
+ * reactive route claims the `<body>`, which is then the outermost owner of everything: the
+ * route comes up, and with it what it hands a value to. The marked tags themselves are in it
+ * too, because the runtime raises each instance after its owner.
+ *
+ * Empty when nothing is eager: then nothing comes up until a gesture or the viewport asks.
  */
-export function routeEagerTags(absPath: string, io: ResolveIo, pattern: string): readonly string[] {
+export function loadRaisedTags(
+  eager: readonly string[],
+  tree: TagMap,
+  bus: TagMap,
+  routeName?: string,
+): readonly string[] {
+  if (eager.length === 0) return [];
+  const parents = new Map<string, string[]>();
+  for (const [parent, children] of Object.entries(tree)) {
+    if (parent === routeName) continue;
+    for (const child of children) parents.set(child, [...(parents.get(child) ?? []), parent]);
+  }
+  const roots = (tag: string, seen: Set<string>): readonly string[] => {
+    const up = (parents.get(tag) ?? []).filter((p) => !seen.has(p));
+    if (up.length === 0) return [tag];
+    for (const p of up) seen.add(p);
+    return up.flatMap((p) => roots(p, seen));
+  };
+  const marked = eager.filter((tag) => tag !== routeName);
+  // Under a reactive route the `<body>` is the outermost owner of every instance, so what comes
+  // up is the route and then each marked instance; otherwise the root of each one's chain.
+  const start =
+    routeName === undefined
+      ? marked.flatMap((tag) => [...roots(tag, new Set([tag])), tag])
+      : [routeName, ...marked];
+  const out = new Set<string>();
+  const visit = (tag: string): void => {
+    if (out.has(tag)) return;
+    out.add(tag);
+    for (const next of [...(bus[tag] ?? []), ...(tree[tag] ?? [])]) visit(next);
+  };
+  for (const tag of start) visit(tag);
+  return [...out].toSorted();
+}
+
+/**
+ * What a route's page raises at load (`loadRaisedTags`), asked of its graph: the compiler's own
+ * `fud-eager`, `fud-tree` and `fud-bus`, and the route under its chunk name when it has a client
+ * half.
+ */
+export function routeLoadTags(absPath: string, io: ResolveIo, pattern: string): readonly string[] {
   const doc = graphOf(absPath, io);
-  return eagerTags(doc, hydratableTags(doc), isReactiveRoute(doc) ? safeName(pattern) : undefined);
+  const hydratable = hydratableTags(doc);
+  const routeName = isReactiveRoute(doc) ? safeName(pattern) : undefined;
+  return loadRaisedTags(eagerTags(doc, hydratable, routeName), fudTree(doc, hydratable, routeName), fudBus(doc), routeName);
 }
 
 /**

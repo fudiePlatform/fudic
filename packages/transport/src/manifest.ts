@@ -132,6 +132,12 @@ export interface ManifestFile {
    */
   readonly hydrate?: Readonly<Record<string, readonly string[]>>;
   /**
+   * The published runtime pieces the first hydration of ANY tag loads, by their origin-absolute
+   * URL: named once here and left out of every `hydrate` entry, and added back to the graph of
+   * each tag by `hydrateGraphOf`. Absent when there are none.
+   */
+  readonly hydrateRuntime?: readonly string[];
+  /**
    * The directory every `hydrate` name is relative to, trailing slash included — stated ONCE
    * instead of on each of the hundreds of entries below it (BUG-31 §T5).
    *
@@ -307,12 +313,16 @@ export function hydrateGraphOf(file: ManifestFile): HydrateGraph {
   // A leading `/` is a published runtime piece (BUG-53 §4.1): origin-absolute and outside
   // `base`, so it is written as it will be asked for.
   const dir = file.assets ?? '';
-  return (name) =>
-    (file.hydrate?.[name] ?? []).map((dep) =>
+  // The pieces every hydration loads, stated once in the file, belong to the graph of each tag.
+  const runtime = file.hydrateRuntime ?? [];
+  return (name) => [
+    ...(file.hydrate?.[name] ?? []).map((dep) =>
       dep.startsWith('/')
         ? dep
         : urls.assetUrl(dir + (dep.endsWith('.js') ? dep : `${dep}-${file.build}.js`)),
-    );
+    ),
+    ...runtime,
+  ];
 }
 
 /**
