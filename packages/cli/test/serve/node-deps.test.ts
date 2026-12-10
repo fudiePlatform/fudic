@@ -13,6 +13,13 @@ import { nodeServeDeps } from '../../src/serve/workspace.js';
 import type { ServedApp } from '../../src/workspace/bases.js';
 
 const deps = nodeServeDeps();
+
+/**
+ * A real Vite starting cold: a few seconds alone, far more while other suites compile beside it.
+ * What each wait gives a server to say its line, and what a test with two of them gets in all.
+ */
+const SLOW_START = 60_000;
+const SLOW_TEST = 180_000;
 let root: string;
 
 beforeAll(() => {
@@ -67,7 +74,7 @@ describe('nodeServeDeps', () => {
     } finally {
       running.stop();
     }
-  }, 60_000);
+  }, SLOW_TEST);
 
   it('turns colour off with no TTY, even where the child would paint anyway (BUG-52)', async () => {
     // `picocolors` paints on Windows with no TTY, and anywhere with `FORCE_COLOR`: the second is
@@ -83,13 +90,13 @@ describe('nodeServeDeps', () => {
     vi.unstubAllEnvs();
     try {
       await deps.ready(port, '/');
-      await vi.waitFor(() => expect(lines.some(([text]) => text.includes(String(port)))).toBe(true), { timeout: 20_000 });
+      await vi.waitFor(() => expect(lines.some(([text]) => text.includes(String(port)))).toBe(true), { timeout: SLOW_START });
       expect(lines.some(([text]) => text.includes('\u001b[')), JSON.stringify(lines)).toBe(false);
       expect(lines.some(([text]) => text.includes('NO_COLOR'))).toBe(false);
     } finally {
       running.stop();
     }
-  }, 60_000);
+  }, SLOW_TEST);
 
   it('in colour when the terminal has colour, and what goes to stderr comes back as err', async () => {
     const port = await deps.freePort();
@@ -116,17 +123,17 @@ describe('nodeServeDeps', () => {
     try {
       await deps.ready(port, '/');
       await vi.waitFor(() => expect(lines.some(([text]) => text.includes('\u001b[')), JSON.stringify(lines)).toBe(true), {
-        timeout: 20_000,
+        timeout: SLOW_START,
       });
       await vi.waitFor(() => expect(lines.some(([, stream]) => stream === 'err'), JSON.stringify(lines)).toBe(true), {
-        timeout: 20_000,
+        timeout: SLOW_START,
       });
     } finally {
       coloured.stop();
       failing.stop();
       rmSync(bare, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 });
     }
-  }, 60_000);
+  }, SLOW_TEST);
 
   it('keeps the NO_COLOR of the user on a TTY: no colour forced, and no warning of Node about both', async () => {
     const port = await deps.freePort();
@@ -139,13 +146,13 @@ describe('nodeServeDeps', () => {
     vi.unstubAllEnvs();
     try {
       await deps.ready(port, '/');
-      await vi.waitFor(() => expect(lines.some(([text]) => text.includes(String(port)))).toBe(true), { timeout: 20_000 });
+      await vi.waitFor(() => expect(lines.some(([text]) => text.includes(String(port)))).toBe(true), { timeout: SLOW_START });
       expect(lines.some(([text]) => text.includes('\u001b['))).toBe(false);
       expect(lines.some(([text]) => text.includes('NO_COLOR'))).toBe(false);
     } finally {
       running.stop();
     }
-  }, 60_000);
+  }, SLOW_TEST);
 
   it('gives up when nothing answers in time', async () => {
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('ECONNREFUSED'));
@@ -247,10 +254,10 @@ describe('nodeServeDeps with --https (SDD-90 §3.5)', () => {
     vi.unstubAllEnvs();
     try {
       await deps.ready(port, '/');
-      await vi.waitFor(() => expect(lines.some((l) => l.startsWith('FUDIC_FRONT='))).toBe(true), { timeout: 20_000 });
+      await vi.waitFor(() => expect(lines.some((l) => l.startsWith('FUDIC_FRONT='))).toBe(true), { timeout: SLOW_START });
       expect(lines.filter((l) => l.startsWith('FUDIC_FRONT='))[0]).toBe(said);
     } finally {
       running.stop();
     }
-  }, 60_000);
+  }, SLOW_TEST);
 });

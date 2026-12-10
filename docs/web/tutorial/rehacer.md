@@ -93,5 +93,4 @@ no se manda HSTS a la propia máquina.
 
 - Una pasada entera de `pnpm verify:tutorials`. Con todo en verde, ese commit es la versión que se
   puede fijar.
-- El test de colores de `node-deps` de la CLI, que falló una vez con la suite cargada: investigarlo
-  con su error.
+- El test de colores de `node-deps` de la CLI: resuelto el 2026-12-10. Arranca servidores Vite reales y les daba 20 s fijos para su primera línea; con la máquina cargada el arranque en frío se los comía. Ahora tienen 60 s cada espera y 180 s el test.
