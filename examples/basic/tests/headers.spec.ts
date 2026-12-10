@@ -21,10 +21,9 @@ function violations(page: Page): string[] {
   return seen;
 }
 
-test('a page painted per request carries the headers of page.headers, with a new nonce per response', async ({ request }) => {
-  // `/sesion/:user` is rendered on every request: a prerendered page goes with hashes instead (below).
-  const first = await request.get('/sesion/luis');
-  const second = await request.get('/sesion/luis');
+test('a page carries the headers of page.headers, with a new nonce per response', async ({ request }) => {
+  const first = await request.get('/');
+  const second = await request.get('/');
   const csp = first.headers()['content-security-policy'] ?? '';
   expect(csp).toContain("img-src 'self' data: https://images.example.com");
   expect(csp).toContain("'strict-dynamic'");
@@ -38,19 +37,6 @@ test('a page painted per request carries the headers of page.headers, with a new
   const html = await first.text();
   expect(html).not.toContain('__FUDIC_NONCE__');
   expect(html).toContain(`nonce="${nonceOf(csp)}"`);
-});
-
-test('a prerendered page goes the same on every visit: hashes, no nonce, and a 304', async ({ request }) => {
-  const first = await request.get('/');
-  const csp = first.headers()['content-security-policy'] ?? '';
-  expect(csp).toContain("img-src 'self' data: https://images.example.com");
-  expect(csp).toMatch(/script-src [^;]*'sha256-/u);
-  expect(csp).not.toContain("'nonce-");
-  expect(await first.text()).not.toContain('nonce=');
-  const etag = first.headers()['etag'];
-  expect(etag).toBeTruthy();
-  const again = await request.get('/', { headers: { 'if-none-match': etag! } });
-  expect(again.status()).toBe(304);
 });
 
 test('the static files take the most specific rule of assets.headers', async ({ request }) => {

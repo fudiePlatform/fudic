@@ -7,8 +7,8 @@
  *
  *  - an inline `<script>` or `<style>`: its hash, and no `nonce` attribute;
  *  - a `<link>` (a module preload): only the attribute goes, `'strict-dynamic'` trusts its fetch;
- *  - a module script, external or inline: an inline loader that creates it (`loaderOf`), whose hash
- *    goes in the policy and whose script `'strict-dynamic'` trusts, with all it imports.
+ *  - an external module script: an inline loader that creates it (`loaderOf`), whose hash goes in
+ *    the policy and whose script `'strict-dynamic'` trusts, with all it imports.
  *
  * Anything else that carries the token (a classic external script) cannot be proved by a hash:
  * the page is `null`, and goes out with a nonce as before.
@@ -79,37 +79,26 @@ export async function hashSource(text: string): Promise<string> {
 /** A JSON string that cannot end the `<script>` it is written in. */
 const literal = (value: string): string => JSON.stringify(value).replace(/</gu, '\\u003c');
 
-/** What a loader puts in the script it creates: the URL of an external one, or the text of an inline one. */
-type Load = { readonly src: string } | { readonly text: string };
-
 /**
- * The inline script that stands in for a module script: it creates the script element itself,
- * with the same attributes, and its `src` or its text. Only that way does `'strict-dynamic'` trust
- * what it imports: a script the parser wrote, and every `import` and `import()` of it, counts as
- * written by the parser, and only a nonce let those in. An inline module keeps its hash: the
- * created script is still checked by it, and only its imports change hands.
+ * The inline script that stands in for an external module script: it creates the script element
+ * itself, with the same attributes. Only that way does `'strict-dynamic'` trust it and what it
+ * imports: a script the parser wrote, and every `import` and `import()` of it, counts as written
+ * by the parser, and only a nonce let those in.
  *
- * Under Trusted Types its `src` has to be a `TrustedScriptURL`, and its text a `TrustedScript`. The
- * loader makes the `fudic` policy, the one the page's runtime would make, and leaves it where the
- * runtime looks for it (`@fudic/dom`'s `trusted.ts`): a second `createPolicy('fudic')` would throw.
- * Where the policy cannot be made, the runtime could not make it either, and the value goes as a
- * string. `async` off, unless the page asked for it: the modules run in the order the page wrote them.
+ * Under Trusted Types its `src` has to be a `TrustedScriptURL`. The loader makes the `fudic`
+ * policy, the one the page's runtime would make, and leaves it where the runtime looks for it
+ * (`@fudic/dom`'s `trusted.ts`): a second `createPolicy('fudic')` would throw. Where the policy
+ * cannot be made, the runtime could not make it either, and the URL goes as a string.
  */
-function loaderOf(load: Load, attrs: readonly Attr[]): string {
+function loaderOf(src: string, attrs: readonly Attr[]): string {
   const set = attrs.map((a) => `s.setAttribute(${literal(a.name)},${literal(a.value)});`).join('');
-  const put =
-    'src' in load
-      ? 's.src=g[k]?g[k].createScriptURL(u):u;'
-      : 's.text=g[k]&&g[k].createScript?g[k].createScript(u):u;';
   return (
     '(function(){var g=globalThis,k=Symbol.for("fudic.trusted-types"),u=' +
-    literal('src' in load ? load.src : load.text) +
+    literal(src) +
     ',s=document.createElement("script");' +
-    'if(!(k in g)&&g.trustedTypes)try{g[k]=g.trustedTypes.createPolicy("fudic",{createHTML:function(t){return t},createScript:function(t){return t},createScriptURL:function(t){return t}})}catch(e){}' +
-    's.async=false;' +
+    'if(!(k in g)&&g.trustedTypes)try{g[k]=g.trustedTypes.createPolicy("fudic",{createHTML:function(t){return t},createScriptURL:function(t){return t}})}catch(e){}' +
     set +
-    put +
-    'document.currentScript.after(s)})();'
+    's.src=g[k]?g[k].createScriptURL(u):u;document.currentScript.after(s)})();'
   );
 }
 
@@ -141,23 +130,15 @@ export async function staticPage(html: string): Promise<StaticPage | null> {
     if (!attrs.some(carriesToken)) continue;
     const kept = attrs.filter((a) => !carriesToken(a));
     const src = kept.find((a) => a.name === 'src');
-    const module = name === 'script' && kept.find((a) => a.name === 'type')?.value.trim().toLowerCase() === 'module';
     let element: string;
-    if (src === undefined && !module) {
+    if (src === undefined) {
       (name === 'style' ? styles : scripts).push(await hashSource(body));
       element = `${tag(m[1]!, kept)}${body}${close[0]}`;
     } else {
+      const type = kept.find((a) => a.name === 'type')?.value.trim().toLowerCase();
       // A classic script would not run the same as a module: the page keeps its nonce.
-      if (!module) return null;
-      let loader: string;
-      if (src === undefined) {
-        // The created script's text is checked by its hash, as the parser would have left it.
-        const text = body.replace(/\r\n?/gu, '\n');
-        scripts.push(await hashSource(text));
-        loader = loaderOf({ text }, kept);
-      } else {
-        loader = loaderOf({ src: src.value }, kept.filter((a) => a !== src));
-      }
+      if (type !== 'module') return null;
+      const loader = loaderOf(src.value, kept.filter((a) => a !== src));
       scripts.push(await hashSource(loader));
       imports = true;
       element = `<script>${loader}</script>`;
