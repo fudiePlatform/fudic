@@ -34,7 +34,7 @@ Para parar todo, basta con decirlo: la tanda en curso se queda sin commit y no s
 | 14 | middlewares, pipes, session, live-search, production-server | Hecha | ver git log | ninguno |
 | 15 | services, providers, server-di | Hecha | ver git log | 146 (arreglado), 86 vuelto a salir |
 | 16 | two-languages, localized-urls, plurals-and-formats | Hecha | ver git log | 147 y CLI-48 (arreglados), 148 |
-| 17 | service-worker, offline, isomorphic | Pendiente | | |
+| 17 | service-worker, offline, isomorphic | Hecha | ver git log | ninguno |
 | 19 | caching, lighthouse, baseline, workspace | Pendiente | | |
 | 20 | unit-tests, page-tests, load-tests, function-tests | Pendiente | | |
 | 21 | form-tests, custom-terms, showcase, user-flows, history | Pendiente | | |

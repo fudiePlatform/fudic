@@ -765,6 +765,51 @@ export const CHECKS = {
       findings: ['CLI-29'],
     },
   ],
+  'service-worker': [
+    {
+      path: '/about',
+      contains: ['<title>About</title>', '<main><h1>About us</h1></main>', 'u="/fudic-boot-'],
+    },
+    {
+      path: '/fudic-sw.js',
+      headers: {
+        'service-worker-allowed': '/',
+        'content-security-policy': "script-src 'self' 'unsafe-eval'",
+        'cache-control': 'no-cache',
+      },
+    },
+    {
+      path: '/fudic-routes.json',
+      contains: ['{"pattern":"/about","mode":"ssg","deps":["_layout"]'],
+    },
+  ],
+  offline: [
+    { path: '/news', contains: ['<main><h1>News</h1><p>Data from the server at '] },
+    { path: '/live', contains: ['<main><h1>Live</h1><p>Data from the server at '] },
+    {
+      path: '/fudic-routes.json',
+      contains: [
+        '{"pattern":"/live","mode":"sw","deps":["_layout"],"dataPolicy":{"policy":"network-first","ttl":null}',
+        '{"pattern":"/news","mode":"sw","deps":["_layout"],"dataPolicy":{"policy":"cache-first","ttl":10000}',
+      ],
+    },
+    { path: '/_fudic/data/news', headers: { 'content-type': 'application/fud+frames' } },
+    {
+      path: '/fudic-sw.js',
+      headers: { 'content-security-policy': "script-src 'self' 'unsafe-eval'" },
+    },
+  ],
+  isomorphic: [
+    {
+      path: '/',
+      contains: [
+        '<main><h1>Home</h1><myapp-counter data-fud-id="0" data-fud-adopt="base button p"><template shadowrootmode="open" shadowrootadoptedstylesheets="base button p"> <button type="button">1 · 2</button> <p>Window: 0px</p> </template></myapp-counter></main>',
+        '<title>Home</title>',
+      ],
+    },
+    { path: '/fudic-routes.json', contains: ['{"pattern":"/","mode":"ssg"'] },
+    { path: '/fudic-sw.js', headers: { 'service-worker-allowed': '/' } },
+  ],
   'security-headers': [
     {
       path: '/',

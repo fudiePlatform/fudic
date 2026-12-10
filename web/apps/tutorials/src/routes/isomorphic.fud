@@ -52,12 +52,12 @@
 <h2 id="create">1. Crea la app y un contador</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare --sw
 cd my-app
 npx fudic g component counter --in src/routes/index.fud</code></pre>
 </ui-code>
 
-<p>El contador muestra un número y su doble, pone el número en el título de la pestaña y suma uno con cada clic:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <code>--sw</code>, la app nace con service worker, el tercer sitio que pinta. El contador muestra un número y su doble, pone el número en el título de la pestaña y suma uno con cada clic:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
 <pre><code>@@code &#123;
@@ -126,13 +126,13 @@ npx fudic g component counter --in src/routes/index.fud</code></pre>
 
 <p>Guarda. La página da un error, y la terminal dice por qué:</p>
 
-<pre class="output"><code>my-app   src/components/myapp-counter/myapp-counter.fud:6:24 - error FUD0907: this name is not available to the view: the only global is `undefined`; declare or import the rest in `@@code`
-my-app     6    const width = signal(window.innerWidth);
-my-app                               ──────
-my-app     https://fudic.dev/docs/reference/diagnostics/FUD0907
-my-app   the typecheck failed: 1 error in 1 file</code></pre>
+<pre class="output"><code>  my-app   src/components/myapp-counter/myapp-counter.fud:6:24 - error FUD0907: this name is not available to the view: `window` exists only in the browser: start with a fixed value and set the real one in `afterHydrate` or an `effect`
+  my-app     6    const width = signal(window.innerWidth);
+  my-app                               ──────
+  my-app     https://fudic.dev/docs/reference/diagnostics/FUD0907
+  my-app   the typecheck failed: 1 error in 1 file</code></pre>
 
-<p><code>width</code> se muestra, así que se ejecuta también en el servidor y en el service worker, donde no hay <code>window</code>. Fudic lo detecta al compilar, y el editor subraya <code>window</code> con el mismo error. Dale al signal un valor fijo y pon el de verdad en un <code>afterHydrate</code>, que solo se ejecuta en el navegador:</p>
+<p><code>width</code> se muestra, así que se ejecuta también en el servidor y en el service worker, donde no hay <code>window</code>. Fudic lo detecta al compilar, y el editor subraya <code>window</code> con el mismo error. El mensaje dice qué hacer: dale al signal un valor fijo y pon el de verdad en un <code>afterHydrate</code>, que solo se ejecuta en el navegador:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
 <pre><code>  const width = signal(0);
@@ -153,7 +153,7 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
 <p>Para <code>fudic dev</code> con Ctrl+C. La página no tiene datos, así que es <code>ssg</code>: la pinta el build, una vez, y la guarda en un fichero. Constrúyela:</p>
 
 <ui-code>
-<pre><code>pnpm build</code></pre>
+<pre><code>npx fudic build</code></pre>
 </ui-code>
 
 <p>Abre <code>dist/index.html</code>. Su <code>&lt;main&gt;</code> es el mismo que envió el servidor:</p>

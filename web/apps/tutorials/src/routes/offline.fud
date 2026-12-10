@@ -53,13 +53,13 @@
 <h2 id="create">1. Crea la app y dos páginas con datos</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --sw
+<pre><code>npx @@fudic/cli new my-app --bare --sw
 cd my-app
 npx fudic g page news --server
 npx fudic g page live --server</code></pre>
 </ui-code>
 
-<p>Con <code>--sw</code>, la app nace con Service Worker: <code>sw.json</code> y <code>sw.headers</code> en la raíz. Con <code>--server</code>, cada página tiene además su contrato (<code>.fudapi</code>) y el código del servidor que calcula sus datos. Cómo encajan los tres ficheros lo cuenta <a href="/tutorials/route-data">Datos del servidor para la página</a>.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <code>--sw</code>, la app nace con Service Worker: <code>sw.json</code> y <code>sw.headers</code> en la raíz. Con <code>--server</code>, cada página tiene además su contrato (<code>.fudapi</code>) y el código del servidor que calcula sus datos. Cómo encajan los tres ficheros lo cuenta <a href="/tutorials/route-data">Datos del servidor para la página</a>.</p>
 
 <p>Las dos páginas devuelven lo mismo: un título y la hora del servidor. Así verás en cada visita si los datos son nuevos o guardados.</p>
 
@@ -110,7 +110,7 @@ load.handle(() =&gt; (&#123;
 <p><code>fudic dev</code> no registra el service worker, así que construye y sirve el build:</p>
 
 <ui-code>
-<pre><code>pnpm build
+<pre><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
@@ -149,17 +149,17 @@ Content-Security-Policy:
   default-src 'self'
   script-src 'self' 'unsafe-eval'</code></pre>
 
-<p>Quita <code>'unsafe-eval'</code> de la última línea y construye otra vez, sin abrir el navegador:</p>
+<p>Quita <code>'unsafe-eval'</code> de la última línea y construye otra vez:</p>
 
 <ui-code>
-<pre><code>pnpm build</code></pre>
+<pre><code>npx fudic build</code></pre>
 </ui-code>
 
 <pre class="output"><code>[plugin fudic] sw.headers:7:3 - warning FUD1548: script-src blocks the Service Worker linker, which needs 'unsafe-eval': the Service Worker installs but paints no page, and every page goes to the server
 
   https://fudic.dev/docs/reference/diagnostics/FUD1548</code></pre>
 
-<p>Con esa cabecera, el service worker se instala pero no pinta ninguna página: todas van al servidor. Vuelve a poner <code>'unsafe-eval'</code>. El permiso vale solo dentro del service worker, y la página sigue sin él. Por qué hace falta está en <a href="/docs/service-worker/headers">Las cabeceras del Service Worker</a>.</p>
+<p>Con esa cabecera, el service worker se instala pero no pinta ninguna página: todas van al servidor. Vuelve a poner <code>'unsafe-eval'</code> y construye. El build sale con otro id, porque las cabeceras del service worker cuentan para él, así que un navegador que llegó a instalar el anterior, el que no podía pintar, lo cambia por el nuevo en su próxima visita. El permiso vale solo dentro del service worker, y la página sigue sin él. Por qué hace falta está en <a href="/docs/service-worker/headers">Las cabeceras del Service Worker</a>.</p>
 
 <h2 id="solution">Solución</h2>
 
