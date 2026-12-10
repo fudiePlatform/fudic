@@ -30,6 +30,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          # v5 caches the `packageManager` of package.json by default, and looks for pnpm before
+          # corepack has enabled it.
+          package-manager-cache: false
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter "@fudic/cli..." --filter "@fudic/example-basic..." build
