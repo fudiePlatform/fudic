@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { HttpError } from '@fudic/http';
 import { respondProblem, visit } from '@fudic/testing';
+import { HttpError } from '@fudic/http';
 import { login, secret } from 'fudic:routes/index';
 
 test('answers /', async () => {

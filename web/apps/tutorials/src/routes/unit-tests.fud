@@ -51,8 +51,10 @@
 
 <h2 id="generate">1. Crea el componente y su test</h2>
 
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador:</p>
+
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g component counter</code></pre>
 </ui-code>
@@ -60,8 +62,8 @@ npx fudic g component counter</code></pre>
 <pre class="output"><code>Created &lt;myapp-counter&gt; in src/components/myapp-counter/
 
   myapp-counter.fud         the component
-  myapp-counter.test.ts     unit test               pnpm test
-  myapp-counter.fudspec     acceptance criteria     pnpm spec
+  myapp-counter.test.ts     unit test               fudic test
+  myapp-counter.fudspec     acceptance criteria     fudic spec
   myapp-counter.fixture.ts  the props the criteria mount it with</code></pre>
 
 <p>Junto al componente, la CLI deja un test unitario. Un test unitario es un fichero de <a href="https://vitest.dev/" target="_blank" rel="noopener">Vitest</a> que se ejecuta en Node, sin abrir un navegador. El que deja la CLI comprueba que el componente se monta:</p>
@@ -135,7 +137,7 @@ test('adds one on each click', async () =&gt; &#123;
 <pre class="output"><code> Test Files  3 passed (3)
       Tests  4 passed (4)
 
-fudic test · 1 project · passed · 4.6 s</code></pre>
+fudic test · 1 project · passed · 16.5 s</code></pre>
 
 <p>Son cuatro tests porque <code>fudic new</code> dejó uno para la portada y otro para el layout.</p>
 

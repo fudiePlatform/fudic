@@ -38,7 +38,7 @@
 
 <h1>Probar el load de una página</h1>
 
-<p class="lede">Pruebas una lista de libros que sale del servidor, con sus datos de verdad, vacía, cuando falla y con datos que le das tú, y una página con un dato que llega más tarde.</p>
+<p class="lede">Pruebas una lista de libros que sale del servidor, con sus datos de verdad, vacía, cuando falla y con datos que le das tú, y con un dato que llega más tarde.</p>
 
 <section class="objectives" aria-labelledby="objectives">
   <h2 id="objectives">Objetivos</h2>
@@ -54,12 +54,12 @@
 <h2 id="page">1. Crea una página con datos</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g page books --server</code></pre>
 </ui-code>
 
-<p>Con <code>--server</code>, la página tiene su <code>.fudapi</code>, el contrato con lo que lee del servidor, y el handler que lo cumple. Haz que lea una lista de libros:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <code>--server</code>, la página tiene su <code>.fudapi</code>, el contrato con lo que lee del servidor, y el handler que lo cumple. Haz que lea una lista de libros:</p>
 
 <ui-code .path="src/routes/books.fudapi">
 <pre><code># The books on the shelf, read on the server: its handler is in src/server/routes/books.ts.
@@ -115,12 +115,12 @@ load.handle(async () =&gt; (&#123; books: await allBooks() &#125;));</code></pre
 <ui-code .path="src/routes/books.test.ts">
 <pre><code>test('lists every book that load returns', async () =&gt; &#123;
   const page = await visit('/books');
-  expect(page.document.querySelectorAll('li')).toHaveLength(3);
+  expect(page.getAllByRole('listitem')).toHaveLength(3);
   expect(page.getByText('Dune')).toBeInTheDocument();
 &#125;);</code></pre>
 </ui-code>
 
-<p><code>visit</code> ejecuta el <code>load</code> de verdad, con su handler y su módulo de datos, y pinta la página con lo que devuelve. No hay que levantar ningún servidor.</p>
+<p><code>getAllByRole</code> trae todos los elementos con ese rol, y cada <code>&lt;li&gt;</code> es un <code>listitem</code>. <code>visit</code> ejecuta el <code>load</code> de verdad, con su handler y su módulo de datos, y pinta la página con lo que devuelve. No hay que levantar ningún servidor.</p>
 
 <h2 id="mock">3. Cambia lo que devuelven los datos</h2>
 
@@ -168,7 +168,7 @@ test('shows the error page when the books cannot be read', async () =&gt; &#123;
 &#125;);</code></pre>
 </ui-code>
 
-<p><code>mockClear</code> borra la cuenta de llamadas de los tests anteriores. La última línea comprueba que nadie leyó los libros.</p>
+<p><code>mockClear</code> borra la cuenta de llamadas de los tests anteriores. La última línea comprueba que nadie leyó los libros. <code>data</code> tiene el tipo de lo que devuelve el <code>load</code> de <code>/books</code>: con <code>&#123; bookz: [] &#125;</code>, el editor subraya el error.</p>
 
 <h2 id="later">5. Prueba un dato que llega tarde</h2>
 
@@ -182,75 +182,83 @@ export async function bestseller() &#123;
 &#125;</code></pre>
 </ui-code>
 
-<ui-code>
-<pre><code>npx fudic g page week --server</code></pre>
+<p>Márcalo <code>later</code> en el contrato, y el handler lo devuelve como promesa, sin <code>await</code>:</p>
+
+<ui-code .path="src/routes/books.fudapi">
+<pre><code># The books on the shelf, read on the server: its handler is in src/server/routes/books.ts.
+load
+  books       Book[]
+  bestseller  str     later
+
+type Book
+  id     i32
+  title  str</code></pre>
 </ui-code>
 
-<ui-code .path="src/routes/week.fudapi">
-<pre><code># The page goes out at once; the best seller arrives later, from a slow service.
-load ssr
-  bestseller  str  later</code></pre>
+<ui-code .path="src/server/routes/books.ts">
+<pre><code>import &#123; load &#125; from 'fudic:routes/books';
+import &#123; allBooks, bestseller &#125; from '../books';
+
+load.handle(async () =&gt; (&#123; books: await allBooks(), bestseller: bestseller() &#125;));</code></pre>
 </ui-code>
 
-<ui-code .path="src/server/routes/week.ts">
-<pre><code>import &#123; load &#125; from 'fudic:routes/week';
-import &#123; bestseller &#125; from '../books';
+<p>La página lo espera con <code>@@await</code>, y <code>@@catch</code> pinta otra cosa si falla. Añádelo al final de <code>books.fud</code>:</p>
 
-load.handle(() =&gt; (&#123; bestseller: bestseller() &#125;));</code></pre>
-</ui-code>
-
-<p>El handler devuelve la promesa sin <code>await</code>. La página la espera con <code>@@await</code>, y <code>@@catch</code> pinta otra cosa si falla:</p>
-
-<ui-code .path="src/routes/week.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
-&lt;link rel="server" href="./week.fudapi"&gt;
-&lt;head&gt;
-  &lt;title&gt;This week&lt;/title&gt;
-&lt;/head&gt;
-
-&lt;h1&gt;This week&lt;/h1&gt;
-@@await data.bestseller &#123;
+<ui-code .path="src/routes/books.fud">
+<pre><code>@@await data.bestseller &#123;
   &lt;p&gt;Best seller of the week: @@data.bestseller&lt;/p&gt;
 &#125; @@catch (e) &#123;
   &lt;p role="alert"&gt;The best seller could not be loaded.&lt;/p&gt;
 &#125;</code></pre>
 </ui-code>
 
-<p>Con <code>npx fudic dev</code>, <code>/week</code> empieza a llegar a los 0,07 segundos y el best seller, a los dos. En el test no hace falta esperar dos segundos: se simula el servicio, como en el paso 3, y <code>visit</code> espera a que llegue el dato:</p>
+<p>Con <code>npx fudic dev</code>, <code>/books</code> empieza a llegar a la décima de segundo y el best seller, a los dos. En el test no hace falta esperar dos segundos: simula también el servicio en el <code>vi.mock</code> del paso 3, y <code>visit</code> espera a que llegue el dato:</p>
 
-<ui-code .path="src/routes/week.test.ts">
-<pre><code>import &#123; expect, test, vi &#125; from 'vitest';
-import &#123; visit &#125; from '@@fudic/testing';
-import &#123; bestseller &#125; from '../server/books';
+<ui-code .path="src/routes/books.test.ts">
+<pre><code>import &#123; allBooks, bestseller &#125; from '../server/books';
 
 vi.mock('../server/books', async (importOriginal) =&gt; &#123;
   const real = await importOriginal&lt;typeof import('../server/books')&gt;();
-  return &#123; ...real, bestseller: vi.fn(async () =&gt; 'Dune') &#125;;
+  return &#123; allBooks: vi.fn(real.allBooks), bestseller: vi.fn(async () =&gt; 'Dune') &#125;;
+&#125;);</code></pre>
+</ui-code>
+
+<p>El test del paso 4 tiene que dar ahora también el campo nuevo, como valor o como promesa. Cámbialo y añade dos tests al final:</p>
+
+<ui-code .path="src/routes/books.test.ts">
+<pre><code>test('paints the data it is given, without running load', async () =&gt; &#123;
+  vi.mocked(allBooks).mockClear();
+  const page = await visit('/books', &#123;
+    data: &#123; books: [&#123; id: 9, title: 'Ulysses' &#125;], bestseller: 'Emma' &#125;,
+  &#125;);
+  expect(page.getByText('Ulysses')).toBeInTheDocument();
+  expect(page.getByText('Best seller of the week: Emma')).toBeInTheDocument();
+  expect(allBooks).not.toHaveBeenCalled();
 &#125;);
 
 test('paints the best seller when it arrives', async () =&gt; &#123;
-  const page = await visit('/week');
+  const page = await visit('/books');
   expect(page.getByText('Best seller of the week: Dune')).toBeInTheDocument();
 &#125;);
 
 test('says so when the best seller cannot be read', async () =&gt; &#123;
   vi.mocked(bestseller).mockRejectedValueOnce(new Error('the service is down'));
-  const page = await visit('/week');
+  const page = await visit('/books');
   expect(page.status).toBe(200);
   expect(page.getByRole('alert')).toHaveTextContent('The best seller could not be loaded.');
 &#125;);</code></pre>
 </ui-code>
 
-<p>Cuando falla un dato <code>later</code>, la página ya ha salido con un 200: solo cambia ese trozo, que pinta su <code>@@catch</code>. Por eso el segundo test espera un 200 y no un 500.</p>
+<p>Cuando falla un dato <code>later</code>, la página ya ha salido con un 200: solo cambia ese trozo, que pinta su <code>@@catch</code>. Por eso el último test espera un 200 y no un 500, como el de los libros.</p>
 
 <ui-code>
 <pre><code>npx fudic test</code></pre>
 </ui-code>
 
-<pre class="output"><code> Test Files  4 passed (4)
+<pre class="output"><code> Test Files  3 passed (3)
       Tests  9 passed (9)
 
-fudic test · 1 project · passed · 5.4 s</code></pre>
+fudic test · 1 project · passed · 24.3 s</code></pre>
 
 <p>Los mismos datos con nombre, compartidos con los criterios del <code>.fudspec</code>, se llaman fixture. Lo explica <a href="/docs/testing/pages-and-flows">Páginas y flujos</a>.</p>
 

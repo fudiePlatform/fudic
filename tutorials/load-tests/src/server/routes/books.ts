@@ -1,4 +1,4 @@
 import { load } from 'fudic:routes/books';
-import { allBooks } from '../books';
+import { allBooks, bestseller } from '../books';
 
-load.handle(async () => ({ books: await allBooks() }));
+load.handle(async () => ({ books: await allBooks(), bestseller: bestseller() }));

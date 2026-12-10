@@ -54,12 +54,12 @@
 <h2 id="server">1. Escribe dos funciones y un middleware</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
 
-<p><code>g api</code> le da a la portada su <code>.fudapi</code> y su handler. Cambia el contrato por dos funciones: <code>login</code> entra con un nombre y <code>secret</code> devuelve un texto. La cadena <code>use auth</code> hace que todas pasen por el middleware <code>auth</code>, salvo <code>login</code>, que se lo salta:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>g api</code> le da a la portada su <code>.fudapi</code> y su handler. Cambia el contrato por dos funciones: <code>login</code> entra con un nombre y <code>secret</code> devuelve un texto. La cadena <code>use auth</code> hace que todas pasen por el middleware <code>auth</code>, salvo <code>login</code>, que se lo salta:</p>
 
 <ui-code .path="src/routes/index.fudapi">
 <pre><code># Every function of this file asks who is calling.
@@ -246,7 +246,7 @@ test('while the app is closed, every function answers 503, even login', async ()
 <pre class="output"><code> Test Files  3 passed (3)
       Tests  8 passed (8)
 
-fudic test · 1 project · passed · 6.9 s</code></pre>
+fudic test · 1 project · passed · 24.3 s</code></pre>
 
 <p>Las funciones del <code>.fudapi</code> de un componente se prueban igual, con <code>mount</code> en vez de <code>visit</code>. Lo cuenta <a href="/docs/testing/unit">Tests unitarios</a>.</p>
 

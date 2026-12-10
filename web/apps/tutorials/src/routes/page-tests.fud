@@ -44,7 +44,7 @@
   <ul>
     <li>Pintar un layout en un test con <code>renderLayout</code>, con un cuerpo de prueba.</li>
     <li>Probar un pipe propio con <code>format</code>, en más de un idioma.</li>
-    <li>Visitar una página con <code>visit</code> y comprobar su título, su encabezado y lo que pone el layout.</li>
+    <li>Visitar una página con <code>visit</code> y comprobar su título, su encabezado y lo que pone el layout, y el 404 de una URL que no existe.</li>
   </ul>
   <p>Necesitas Node.js 22.12 o posterior y pnpm.</p>
 </section>
@@ -52,11 +52,11 @@
 <h2 id="layout">1. Prueba el layout</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre><code>npx @@fudic/cli new my-app --bare
 cd my-app</code></pre>
 </ui-code>
 
-<p>El layout es el marco de todas las páginas. Añádele un menú encima del <code>&lt;main&gt;</code>:</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El layout es el marco de todas las páginas. Añádele un menú encima del <code>&lt;main&gt;</code>:</p>
 
 <ui-code .path="src/layouts/_layout.fud">
 <pre><code>  &lt;body&gt;
@@ -91,7 +91,9 @@ cd my-app</code></pre>
 <pre class="output"><code>Created pipe shout in src/pipes/
   shout.fudapi     the contract: what it formats, on str
   shout.ts         its one implementation: the view, the server and the browser import it
-  shout.test.ts    unit test</code></pre>
+  shout.test.ts    unit test
+
+Use it in a view:  @@code &#123; import shout from '…/pipes/shout'; &#125;  then  @@(value | shout)</code></pre>
 
 <p>El contrato, <code>shout.fudapi</code>, dice que formatea textos. La implementación recibe el valor y el idioma de la página:</p>
 
@@ -167,6 +169,18 @@ test('shouts its notice', async () =&gt; &#123;
 
 <p><code>visit</code> pide la página por su URL y la pinta como lo haría <code>fudic dev</code>, con su layout alrededor. Por eso encuentra el enlace «Home», que no está en la página sino en el layout. <code>page.query</code> busca con un selector de CSS.</p>
 
+<p>Una URL sin página también se prueba. Añade un test al de la portada:</p>
+
+<ui-code .path="src/routes/index.test.ts">
+<pre><code>test('answers 404 to a page that does not exist', async () =&gt; &#123;
+  const page = await visit('/nope');
+  expect(page.status).toBe(404);
+  expect(page.getByRole('heading', &#123; level: 1 &#125;)).toHaveTextContent('404');
+&#125;);</code></pre>
+</ui-code>
+
+<p><code>visit</code> responde como <code>fudic dev</code>: un <code>404</code> con la página de error. Si el proyecto tiene un <code>src/routes/_error.fud</code>, es la suya; si no, la mínima de Fudic, con «404» en su encabezado.</p>
+
 <h2 id="run">4. Ejecútalos</h2>
 
 <ui-code>
@@ -174,9 +188,9 @@ test('shouts its notice', async () =&gt; &#123;
 </ui-code>
 
 <pre class="output"><code> Test Files  4 passed (4)
-      Tests  8 passed (8)
+      Tests  9 passed (9)
 
-fudic test · 1 project · passed · 4.9 s</code></pre>
+fudic test · 1 project · passed · 20.4 s</code></pre>
 
 <p>Cada pieza tiene su test. Si mañana cambias el menú, falla el test del layout. Si cambias el pipe, falla el suyo. La página solo comprueba que todo está junto. Las tres funciones están en <a href="/docs/testing/unit">Tests unitarios</a>.</p>
 

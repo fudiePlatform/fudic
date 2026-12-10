@@ -923,6 +923,29 @@ export const CHECKS = {
     },
     { path: '/admin/assets/inter-tight-wght-400-600-2y8XCkcG.woff2', headers: { 'content-type': 'font/woff2' } },
   ],
+  'page-tests': [
+    {
+      path: '/about',
+      contains: [
+        '<title>About us</title>',
+        '<a href="/">Home</a> <a href="/about">About</a>',
+        '<p class="notice">NEW BOOKS EVERY WEEK</p>',
+      ],
+    },
+    { path: '/nope', status: 404, contains: ['<h1>404</h1>'] },
+  ],
+  'load-tests': [
+    {
+      path: '/books',
+      contains: ['<li>The Hobbit</li>', '<li>Dune</li>', '<li>Emma</li>', '<p>Best seller of the week: Dune</p>'],
+    },
+  ],
+  'function-tests': [
+    {
+      path: '/',
+      contains: ['<button type="button">Read the secret</button><p></p><p role="alert"></p>'],
+    },
+  ],
 };
 
 /**
@@ -933,4 +956,6 @@ export const CHECKS = {
  */
 export const BACKED_BY_TESTS = {
   'signal-props': ['70'],
+  'page-tests': ['102'],
+  'load-tests': ['103', '106'],
 };

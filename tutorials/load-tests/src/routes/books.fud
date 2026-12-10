@@ -12,3 +12,8 @@
     <li>No books yet.</li>
   }
 </ul>
+@await data.bestseller {
+  <p>Best seller of the week: @data.bestseller</p>
+} @catch (e) {
+  <p role="alert">The best seller could not be loaded.</p>
+}
