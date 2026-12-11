@@ -187,8 +187,7 @@ eventos en high; el resto, en low»):
    `103`.
 
 El `103` y el `<head>` llevan la misma lista, en el mismo orden (Pedro, 2026-12-10). Ninguna URL
-sale dos veces. Los dos scripts de entrada no van en el `103`: su `<script>` lleva `integrity` y
-un `Link` no puede llevarla. En `fudic-routes.json`, el `Link` de cada ruta lleva la lista ya
+sale dos veces. `main` va el primero, sin `integrity` (§8.2). En `fudic-routes.json`, el `Link` de cada ruta lleva la lista ya
 calculada. Un backend que no es Node envía lo mismo sin ejecutar fudic.
 
 ### 3.5. El arranque en dos tiempos
@@ -414,8 +413,10 @@ Nada.
   llega, y entonces el capturador lo trata como cualquier gesto sobre un componente frío.
   `withhold` y `replayer` viven en el arranque y se le prestan a `start`, para que ningún módulo
   esté en dos piezas. `install` devuelve `started`, una promesa con las celdas.
-- **El `103` no lleva los dos scripts de entrada.** Su `<script>` lleva `integrity` y un `Link`
-  no puede llevarlo: el navegador descargaba `main` dos veces y avisaba de una precarga sin usar.
+- **`main` va el primero en el `103` y en el `<head>`** (sustituye a «el `103` no lleva los dos
+  scripts de entrada»). Mientras el `<script>` llevaba `integrity`, el navegador descargaba `main`
+  dos veces. Sin `integrity` (ver la entrada del cargador inline), la precarga y el script
+  comparten la descarga. `boot` no se precarga: registra el worker y no es del capturador.
 - **La tabla de `main.js` no nombra nada que el `<head>` precargue** (Pedro, 2026-12-10, al ver la
   portada de `/docs`). Ni lo que el runtime pide en idle (`start` y lo que importa) ni los
   ficheros de lo que se levanta al cargar. En la primera versión, `"*"` repetía once piezas del
@@ -465,18 +466,20 @@ Nada.
   `warm-preload.js`, por el criterio 10. Medido en la web: `site` lo lleva, y `mcp` y `tutorials`
   no. En el resto, las tres carpetas son iguales byte a byte, la de `ui` incluida
   (`0.0.0-a792d884`). Desplegar las tres en un origen junta los ficheros sin pisar ninguno.
-- **El cargador inline de la página prerenderizada se queda** (Pedro, 2026-12-10: «haz de verdad
-  una solución y si no, lo dejas así»). Se buscó quitarlo sin perder el `304` y no hay forma que
-  valga en todos los navegadores ni en un host estático (SDD-92: la página sale del build con su
-  CSP en un `<meta>` y la sirve el CDN sin código):
-  - Un `<script type="module" src integrity>` aprobado por su hash SRI no basta. Con
-    `'strict-dynamic'`, lo que importa un script escrito por el parser hereda esa marca y solo
-    entra con nonce, así que los imports de `main` quedarían bloqueados.
-  - Un cargador externo con `defer`, aprobado por su hash SRI, sí funciona en Chrome, Edge y
-    Firefox. Pero Safari bloquea los scripts externos aprobados por hash cuando la CSP lleva
-    `'strict-dynamic'` (WebKit 270784), y fudic corre en Safari.
-  - Un nonce que el `ETag` repite en el `304` exige un servidor que rellene el nonce en cada
-    respuesta, y una página `ssg` en un host estático no lo tiene.
-
-  El cargador es el único camino que cumple las tres cosas: sin nonce, con `304` y en todos los
-  navegadores.
+- **Sin cargador inline y sin `'strict-dynamic'`** (Pedro, 2026-12-11; sustituye a «el cargador
+  se queda»). Todos los scripts de fudic son del propio origen, así que la plantilla de la CSP pasa
+  a `script-src 'self' 'nonce-{nonce}'`. `'self'` deja entrar `main`, `boot` y todo lo que
+  importan, en todos los navegadores. El nonce (o el hash en una página prerenderizada) sigue
+  aprobando los scripts inline. Sin `'strict-dynamic'`, que haría al navegador ignorar `'self'`.
+  - La página prerenderizada sale con su `<script type="module" src>` tal cual, sin el atributo
+    `nonce`: los mismos bytes en cada visita y `304`. Con una CSP que aún lleva
+    `'strict-dynamic'`, la página sale con nonce como antes, sin `304`.
+  - Sin `integrity`: solo probaba la entrada y no lo que importa, todo es del origen y con hash
+    en el nombre, y un `Link` no puede llevarla. Con eso `main` entra el primero en el `103`, en
+    el `Link` y en el `<head>`, sin atributo de prioridad.
+  - La política `fudic` vive en una variable de `dom/trusted` y no en `globalThis`: nadie más en
+    la página puede usarla ni suplantarla. Hay una sola copia del módulo porque `boot` y el
+    runtime importan la misma pieza. `createScriptURL` solo firma URLs del origen. Si la CSP no
+    admite la política, se dice en la consola qué falta.
+  - El análisis de Pedro hablaba de una errata en la CSP del `103` (`https` sin los dos puntos).
+    No existe: medido en el preview, el `103` y el `200` llevaban `https:` igual.

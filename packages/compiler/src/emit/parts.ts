@@ -648,9 +648,8 @@ export function writeRuntimeTags(
   const main = parted ? '<script type="module" async' : '<script type="module"';
   w.line('if (io.runtime !== undefined) {');
   w.indent();
-  // Subresource Integrity (finding 128): a build hands the hash of each entry it wrote, and the
-  // tag carries it; dev and a standalone render hand none, and then there is no attribute.
-  w.line("var $integrity = function (v) { return v ? ' integrity=\"' + v + '\"' : ''; };");
+  // No `integrity`: it would prove the entry and none of what it imports, every file is of this
+  // origin and named by its hash, and a `Link` cannot carry it, so `main` could not be hinted.
   // The `<link rel="alternate" hreflang>` of a page compiled for one of two or more locales
   // (SDD-58 §4.7): the wrapper composes them from the request's URL, and they go where the
   // runtime goes. Written only then, so every other page stays byte for byte what it was.
@@ -661,24 +660,24 @@ export function writeRuntimeTags(
   w.line("if (io.runtime.boot !== '') {");
   w.indent();
   w.line(
-    "head += '<script type=\"module\"' + $nonce + ' src=\"' + io.runtime.boot + '\"' + $integrity(io.runtime.bootIntegrity) + '></script>';",
+    "head += '<script type=\"module\"' + $nonce + ' src=\"' + io.runtime.boot + '\"></script>';",
   );
   w.dedent();
   w.line('}');
   if (hydrates && form === 'file') {
-    // One `<link>` per file the coordinator imports — what starts the capturer — so the browser
-    // opens every connection while it is still reading the head instead of discovering them
-    // inside the coordinator. With no priority of their own: a gesture can come at any moment,
-    // and these are what catches it.
+    // One `<link>` for `main` and one per file it imports — what starts the capturer — so the
+    // browser opens every connection while it is still reading the head instead of discovering
+    // them inside the coordinator, and the `103` can name the same list. With no priority of their
+    // own: a gesture can come at any moment, and these are what catches it.
     w.line(
-      "head += io.runtime.pieces.map(function (u) { return '<link rel=\"modulepreload\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
+      "head += [io.runtime.main].concat(io.runtime.pieces).map(function (u) { return '<link rel=\"modulepreload\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
     );
     // And what the page raises at load, chunk and graph, at low priority: it is needed once the
     // browser is idle, and must not share the first round trips with what the first paint waits for.
     w.line(
       "if (io.runtime.later !== undefined) head += io.runtime.later.map(function (u) { return '<link rel=\"modulepreload\" fetchpriority=\"low\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
     );
-    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';`);
+    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"></script>';`);
   }
   if (hydrates && form === 'inline') {
     // The nonce, because an inline module is exactly what a strict `script-src` refuses
@@ -693,7 +692,7 @@ export function writeRuntimeTags(
     w.dedent();
     w.line('} else {');
     w.indent();
-    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';`);
+    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"></script>';`);
     w.dedent();
     w.line('}');
   }

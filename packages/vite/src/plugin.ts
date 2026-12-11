@@ -130,7 +130,6 @@ import {
 import { checkLinks } from './link-check.js';
 import { checkPeers } from './peer-check.js';
 import { readSwConfig, type ResolvedSwConfig } from './swconfig.js';
-import { fillIntegrity, IntegrityTable } from './sri.js';
 import { baselineTarget, nodeConfigIo, readProject, type ProjectResult } from './config.js';
 import { ProjectStyleChains } from './styles.js';
 import { nodeGuideFs, nodePackageFs } from '@fudic/resolve';
@@ -350,9 +349,6 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   let appId = '';
   /** Where the edge pass writes and the preview reads the server bundle (`edgeDir`). */
   let edgeDir = '';
-  /** The entries each head names with an integrity placeholder, and the id their names carry. */
-  let integrity = new IntegrityTable();
-  let lastBuildId = '';
   /**
    * The workbench's own build (SDD-82 §4.7): a build or a preview in a process where the bench is
    * installed. Its routes and functions answer the bench's criteria with their fixtures, and its
@@ -711,6 +707,18 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   const coordinatorSources = new Map<string, string>();
 
   /**
+   * What the runtime asks for once the browser is idle, by every page that hydrates: `core/start`,
+   * which `core/hydrate` imports with `import()`, and what it imports itself. Not what the
+   * coordinator already loads, which the head names at normal priority.
+   */
+  const idlePieces = (coordinatorSource: string): readonly string[] => {
+    const start = pieceUrl(runtime, '@fudic/core', 'start');
+    const piece = start === undefined ? undefined : runtime.byUrl.get(start);
+    if (start === undefined || piece === undefined) return [];
+    const head = new Set(loadedPieces(coordinatorSource, runtime));
+    return [start, ...loadedPieces(piece.code, runtime)].filter((url) => !head.has(url));
+  };
+  /**
    * What a route's head is handed about the runtime in a BUILD (SDD-45 §3.6, §4.5).
    *
    * Everything empty when the route has no coordinator, and that is not a degraded case: a
@@ -728,22 +736,6 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
    * embedded module ends up with the same build id as the one on disk.
    */
   const runtimeEntriesFor = (pattern: string): RuntimeEntries => {
-    const entries = runtimeUrlsFor(pattern);
-    return { ...entries, bootIntegrity: integrity.placeholder(entries.boot), mainIntegrity: integrity.placeholder(entries.main) };
-  };
-  /**
-   * What the runtime asks for once the browser is idle, by every page that hydrates: `core/start`,
-   * which `core/hydrate` imports with `import()`, and what it imports itself. Not what the
-   * coordinator already loads, which the head names at normal priority.
-   */
-  const idlePieces = (coordinatorSource: string): readonly string[] => {
-    const start = pieceUrl(runtime, '@fudic/core', 'start');
-    const piece = start === undefined ? undefined : runtime.byUrl.get(start);
-    if (start === undefined || piece === undefined) return [];
-    const head = new Set(loadedPieces(coordinatorSource, runtime));
-    return [start, ...loadedPieces(piece.code, runtime)].filter((url) => !head.has(url));
-  };
-  const runtimeUrlsFor = (pattern: string): RuntimeEntries => {
     const coordinator = coordinators.get(pattern) ?? null;
     // A route with nothing to hydrate still registers the worker — fudic is offline-first,
     // and the first visit to a static route must not leave the app with none — unless the
@@ -2237,18 +2229,6 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       await settleCheck(this);
     },
 
-    /**
-     * The integrity of each entry, now that it is on disk (finding 128): over its placeholder in
-     * every page and chunk of the build and of the edge.
-     */
-    writeBundle() {
-      if (isDev || lastBuildId === '') return;
-      const missing = fillIntegrity([outDir, edgeDir], integrity, (url) =>
-        join(outDir, url.slice(base.length).split(BUILD_TOKEN).join(lastBuildId)),
-      );
-      for (const url of missing) this.warn(`fudic: ${url} was not written, so its <script integrity> cannot be filled`);
-      integrity = new IntegrityTable();
-    },
     async generateBundle(_outputOptions, bundle) {
       // Every file name this build produces. The declared `shell` is checked against it
       // at the end: an entry that does not exist is a BUILD diagnostic (BUG-01 §4.4),
@@ -2414,7 +2394,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //    under `/assets/`, a change to `@fudic/transport` moves no file name at all. An
       //    id derived from names would then never move — and a browser that never sees a
       //    new SW never purges the old caches (BUG-03 §4.3).
-      const buildId = (lastBuildId = createHash('sha256')
+      const buildId = createHash('sha256')
         .update([...Object.keys(bundle), ...link.chunks.map((c) => c.fileName)].sort().join('|'))
         .update(sw === null ? '' : `|${sw.fileName}|${sw.code}`)
         // And what the worker reads besides its code (finding 92): `fudic-routes.json` has a fixed
@@ -2424,7 +2404,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         .update(JSON.stringify(builds.map((b) => [b.route.pattern, b.decision, b.analysis.strategy])))
         .update(JSON.stringify(manifestHeadersOf(appHeaders.config)))
         .digest('hex')
-        .slice(0, BUILD_ID_LENGTH));
+        .slice(0, BUILD_ID_LENGTH);
       // Substituted in the SW's code before it is emitted. A surviving token produces caches
       // called `shell-<token>` that `isStaleCache` never purges — silently, forever. That is
       // what §6.4 exists to catch.
@@ -2851,10 +2831,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           return item.type === 'chunk' && id !== undefined && item.facadeModuleId === id;
         });
         const graph = key === undefined ? [] : reachableChunks(hintItems, (i) => i.fileName === key);
-        // What starts the capturer, as the head names it at normal priority. Not the two entries: their
-        // `<script>` carries an `integrity` a `Link` cannot, so a hint of either is a second
-        // download the browser reports as an unused preload, and the head asks for both at once.
+        // What starts the capturer, as the head names it at normal priority: `main` first, then
+        // what it imports.
         const modules = [
+          ...(key === undefined ? [] : [`${base}${bundle[key]!.fileName}`]),
           ...graph.filter((k) => k !== key).map((k) => `${base}${bundle[k]!.fileName}`),
           ...loadedPieces(graph.map((k) => codeOf.get(k)).join('\n'), runtime),
         ];

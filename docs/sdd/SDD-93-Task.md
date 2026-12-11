@@ -31,9 +31,11 @@
   `createPreloadWarmChannel` la suma al grafo de cada tag (`@fudic/core`) (criterio 11).
 - [x] **6. Lo mismo en el manifiesto** (`manifest.ts`, `@fudic/transport`): `hydrateRuntime` una
   vez, `hydratePieces` sin repetirlas, y el canal del service worker las suma (criterio 13).
-- [x] **31. La página prerenderizada sin cargador inline** (`@fudic/transport` `static-page.ts`):
-  estudiada y descartada; el cargador se queda (§8.1). Ninguna alternativa da `304` sin nonce en
-  un host estático (SDD-92) y funciona en Safari con `'strict-dynamic'`. Sin cambios en el código.
+- [x] **31. La página prerenderizada sin cargador inline** (§8.2, Pedro 2026-12-11): CSP con
+  `'self'` y sin `'strict-dynamic'` (plantilla, la web y `examples/basic`), `<script src>` tal
+  cual y `304`, sin `integrity` (`sri.ts` fuera), `main` el primero en el `103` y el `<head>`, y
+  la política `fudic` en el módulo, sin `globalThis`, con `createScriptURL` solo del origen y aviso
+  en consola.
 - [x] **7. Tests de la fase**: vite, core y transport al 100 % en lo nuevo, y el warm del viewport
   sigue en `low` (criterio 14).
 

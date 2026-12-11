@@ -153,9 +153,6 @@ export interface RuntimeEntries {
    */
   readonly later?: readonly string[];
   readonly inline: string;
-  /** The `integrity` of `boot` and of `main` in a build (finding 128); absent in dev. */
-  readonly bootIntegrity?: string;
-  readonly mainIntegrity?: string;
 }
 
 /**

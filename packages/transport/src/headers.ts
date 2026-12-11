@@ -63,8 +63,8 @@ const NONCE_SOURCE = "'nonce-{nonce}'";
 export interface PageHashes {
   readonly scripts: readonly string[];
   readonly styles: readonly string[];
-  /** Whether the page imports a script whose `import` only `'strict-dynamic'` lets in. */
-  readonly imports: boolean;
+  /** Whether the page loads a script by URL, which only a host source such as `'self'` lets in. */
+  readonly external: boolean;
 }
 
 /** The hashes each directive proves its elements with: a `default-src` stands in for both. */
@@ -96,8 +96,11 @@ export function hashPolicy(csp: string, page: PageHashes): string {
     .join(';');
 }
 
-/** Whether `csp` lets an inline `import` load what it imports, whatever its host: `'strict-dynamic'`. */
-function trustsImports(csp: string): boolean {
+/**
+ * Whether `csp` trusts scripts only through what loaded them: `'strict-dynamic'`, behind which a
+ * browser ignores `'self'` and every host, so a script by URL gets in only with the nonce.
+ */
+function strictDynamic(csp: string): boolean {
   const directives = new Map(csp.split(';').map((part) => {
     const [name = '', ...sources] = part.trim().split(/\s+/u);
     return [name.toLowerCase(), sources] as const;
@@ -108,8 +111,8 @@ function trustsImports(csp: string): boolean {
 
 /**
  * The page headers of a prerendered page served as it is, its hashes where `page.headers` says
- * `'nonce-{nonce}'`. `null` when the page cannot go without a nonce: it imports a script, and a
- * policy without `'strict-dynamic'` would block what that script loads.
+ * `'nonce-{nonce}'`. `null` when the page cannot go without a nonce: it loads a script by URL, and
+ * behind `'strict-dynamic'` only the nonce lets that script in.
  */
 export function staticPageHeadersFor(headers: ManifestHeaders, page: PageHashes): Headers | null {
   const out = new Headers();
@@ -118,7 +121,7 @@ export function staticPageHeadersFor(headers: ManifestHeaders, page: PageHashes)
       out.set(name, value);
       continue;
     }
-    if (page.imports && value.includes(NONCE_SOURCE) && !trustsImports(value)) return null;
+    if (page.external && value.includes(NONCE_SOURCE) && strictDynamic(value)) return null;
     out.set(name, hashPolicy(value, page));
   }
   return out;
