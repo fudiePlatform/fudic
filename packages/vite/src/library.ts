@@ -37,7 +37,7 @@ import {
   shimSpecifier,
   type RuntimeLinkage,
 } from './runtime-link.js';
-import { NO_STYLES, transformFudClient, transformFudIoc, type ProjectStyles } from './transform.js';
+import { transformFudClient, transformFudIoc, type ProjectStyles } from './transform.js';
 import { IOC_SUFFIX } from '@fudic/compiler';
 
 /** A component of a library, by its tag. */
@@ -90,10 +90,10 @@ export interface PublishedLibrary {
 /** What compiling a library needs of the app that builds it. */
 export interface LibraryContext {
   readonly io: ResolveIo;
-  readonly styles?: ProjectStyles;
+  readonly styles: ProjectStyles;
   readonly assets?: LinkedAssets;
-  /** The app's languages, when it has two or more: one chunk per language under `h/<locale>/`. */
-  readonly locale?: LocaleContext;
+  /** The app's languages: with two or more, one chunk per language under `h/<locale>/`. */
+  readonly locale: LocaleContext;
   readonly nested: NestedOutputOptions;
   readonly runtime: RuntimeLinkage;
   readonly reporter?: BuildReporter;
@@ -102,7 +102,7 @@ export interface LibraryContext {
    * app that resolves `@fudic/*` through aliases rather than `node_modules` would not resolve
    * them here.
    */
-  readonly alias?: unknown;
+  readonly alias: unknown;
 }
 
 const posix = (path: string): string => path.replace(/\\/gu, '/');
@@ -177,7 +177,8 @@ export const shortName = (name: string): string => name.slice(name.lastIndexOf('
 export function librarySources(projectRoot: string, fs: LibraryFs, io: ResolveIo): readonly LibrarySource[] {
   const out: LibrarySource[] = [];
   for (const lib of findLibraries(projectRoot, fs)) {
-    const manifest = JSON.parse(fs.readFile(`${lib.root}/package.json`) ?? '{}') as {
+    // A library is found by its manifest, so it has one.
+    const manifest = JSON.parse(fs.readFile(`${lib.root}/package.json`)!) as {
       readonly version?: unknown;
       readonly exports?: unknown;
     };
@@ -219,7 +220,6 @@ function runtimeAndLibraries(
   return {
     async resolveId(id, importer) {
       if (ctx.runtime.byUrl.has(id)) return { id, external: 'absolute', moduleSideEffects: false };
-      if (id.startsWith(RUNTIME_SHIM)) return id;
       const fromShim = importer?.startsWith(RUNTIME_SHIM) ?? false;
       if (!fromShim && !insidePublisher(importer, ctx.runtime, id) && publisherOf(id, ctx.runtime.packages) !== null) {
         return shimIdFor(id, importer);
@@ -232,9 +232,9 @@ function runtimeAndLibraries(
     },
     load(id) {
       if (id.startsWith(RUNTIME_SHIM)) {
+        // A shim is only made for a publisher's specifier.
         const specifier = shimSpecifier(id);
-        const pkg = publisherOf(specifier, ctx.runtime.packages);
-        return pkg === null ? null : runtimeShim(pkg, ctx.runtime, specifier);
+        return runtimeShim(publisherOf(specifier, ctx.runtime.packages)!, ctx.runtime, specifier);
       }
       return loadWithSourceMap(id);
     },
@@ -252,7 +252,7 @@ function splitClientId(id: string): { readonly path: string; readonly query: str
 
 /** The locales a library compiles for: one chunk per language when the app has two or more. */
 function localesOf(ctx: LibraryContext): readonly (string | undefined)[] {
-  const locales = ctx.locale?.locales ?? [];
+  const { locales } = ctx.locale;
   return locales.length < 2 ? [undefined] : locales;
 }
 
@@ -289,15 +289,13 @@ async function clientPass(
       const { path, query } = splitClientId(id);
       if (!path.endsWith('.fud')) return null;
       const target = localeTarget(ctx.locale, ctx.io, id);
+      // Only `?ioc` of a component that owns a container, and `?client`: the pass's own inputs.
       if (query === 'ioc') {
-        const ioc = transformFudIoc(path, target.io);
-        if (ioc === null) return null;
+        const ioc = transformFudIoc(path, target.io)!;
         ctx.reporter?.report(this, ioc.diagnostics, path);
         return (await transformWithOxc(ioc.code, `${path}.ts`, { lang: 'ts' })).code;
       }
-      if (query !== 'client') return null;
-      const chunk = transformFudClient(path, target.io, ctx.styles ?? NO_STYLES, ctx.assets);
-      if (chunk === null) return null;
+      const chunk = transformFudClient(path, target.io, ctx.styles, ctx.assets)!;
       ctx.reporter?.report(this, chunk.diagnostics, path);
       return (await transformWithOxc(chunk.code, `${path}.ts`, { lang: 'ts' }, chunk.map)).code;
     },
@@ -330,8 +328,7 @@ async function renderPass(
       if (id.startsWith('\0')) return null;
       const target = localeTarget(ctx.locale, ctx.io, id);
       if (!target.path.endsWith('.fud')) return null;
-      const compiled = await compileFud(target.path, target.io, undefined, ctx.styles ?? NO_STYLES, ctx.assets, target.i18n);
-      if (compiled === null) return null;
+      const compiled = (await compileFud(target.path, target.io, undefined, ctx.styles, ctx.assets, target.i18n))!;
       ctx.reporter?.report(this, compiled.result.diagnostics, target.path);
       return compiled.module;
     },
@@ -355,9 +352,9 @@ async function run(
     base: '/',
     logLevel: 'error',
     publicDir: false,
-    ...(ctx.alias === undefined ? {} : { resolve: { alias: ctx.alias as never } }),
+    resolve: { alias: ctx.alias as never },
     // Ours first: it sees an import before the language does, and resolves through it.
-    plugins: [plugin, ...(ctx.locale === undefined ? [] : [localePlugin(ctx.locale)])],
+    plugins: [plugin, localePlugin(ctx.locale)],
     build: {
       write: false,
       emptyOutDir: false,
@@ -434,7 +431,7 @@ export async function publishLibraries(
       clientPass(lib, ctx, (path) => modules.get(path)),
       renderPass(lib, ctx, (key) => renders.get(key)),
     ]);
-    const files = new Map<string, string>([...client, ...render].map((item) => [item.fileName, item.code ?? '']));
+    const files = new Map<string, string>([...client, ...render].map((item) => [item.fileName, item.code!]));
     const dir = `/_fudic/${lib.version}-${printOf(files)}/${lib.short}/`;
     const url = (fileName: string): string => (fileName.startsWith('/') ? fileName : `${dir}${fileName}`);
 
