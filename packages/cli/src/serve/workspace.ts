@@ -204,12 +204,26 @@ export function nodeServeDeps(): ServeDeps {
       throw new Error(`nothing answered on port ${port} within 60 s`);
     },
     listen: async (server, port) => {
-      let at = port;
-      while (await inUse(at)) at += 1;
-      return new Promise((resolve, reject) => {
-        server.once('error', reject);
-        server.listen(at, () => resolve({ server, port: at }));
-      });
+      // The probe misses a server on the wildcard on some systems (Windows does not refuse an
+      // exclusive `::1` beside `::`), so the real `listen` is the last word: taken, the next one.
+      const attempt = (at: number): Promise<boolean> =>
+        new Promise((resolve, reject) => {
+          const failed = (error: NodeJS.ErrnoException): void => {
+            server.off('listening', listening);
+            if (error.code === 'EADDRINUSE') resolve(false);
+            else reject(error);
+          };
+          const listening = (): void => {
+            server.off('error', failed);
+            resolve(true);
+          };
+          server.once('error', failed);
+          server.once('listening', listening);
+          server.listen(at);
+        });
+      for (let at = port; ; at += 1) {
+        if (!(await inUse(at)) && (await attempt(at))) return { server, port: at };
+      }
     },
     // Ctrl-C, or whoever started it asking it to stop: either way the apps stop with it.
     stopped: () =>

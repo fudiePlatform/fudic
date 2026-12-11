@@ -575,6 +575,21 @@ Versión de la CLI: la del repo, publicada en Verdaccio (`pnpm registry`) e inst
 - **Qué debería hacer.** Comprobar el puerto en `localhost` como lo resolverá el navegador (IPv4 e
   IPv6), y pasar al siguiente libre o fallar con un mensaje, como hace Vite con `strictPort`.
 - **Resuelto el 2026-12-02.** Antes de escuchar, comprueba el puerto en `::1` y en `127.0.0.1`. Si otro servidor lo tiene, sirve en el siguiente libre y lo dice («port 4173 is in use by another server: serving on 4174»), y el banner anuncia ese.
+- **Vuelto a comprobar (tutoriales `hydration` y `page-maps` rehechos), el 2026-12-11: falla
+  otra vez, con otro servidor escuchando en todas las direcciones.** Con un `fudic preview --https`
+  de otra terminal en `0.0.0.0:4173` y `[::]:4173`, `fudic preview` dice `my-app   started in
+  3.0 s` y termina con `error listen EADDRINUSE: address already in use :::4173`, sin pasar al
+  4174 ni explicar qué ocupa el puerto. En Windows, la sonda de `inUse`
+  (`packages/cli/src/serve/workspace.ts`) escucha en `::1` y en `127.0.0.1` con `exclusive: true`
+  y no choca con quien escucha en el comodín, así que da el puerto por libre; el `listen` de
+  verdad, en `::`, sí choca. `fudic dev` sí pasó al 5174 con un servidor de Vitest en el 5173.
+- **Cómo se resolvió en los tutoriales.** No sale en ellos: es del montaje. Se sirvió con
+  `--port 4183` y las páginas citan el 4173.
+- **Qué debería hacer.** Probar también el comodín (`::` y `0.0.0.0`), o capturar el
+  `EADDRINUSE` del `listen` y pasar al siguiente puerto, como promete el arreglo.
+- **Resuelto otra vez el 2026-12-11.** El `listen` de verdad es la última palabra: si da
+  `EADDRINUSE`, prueba el siguiente puerto. Con dos `fudic preview --port 4300`, el segundo dice
+  «port 4300 is in use by another server: serving on 4301».
 
 ## 32. `fudic g showcase` en una app dice «Showcase of  in»
 
