@@ -204,8 +204,13 @@ async function build() {
   if (ssr === null) return null;`
       : ''
   }
+  // A library's render chunk is published under \`/_fudic/\` like the runtime: it
+  // lives in the shared cache, where the next application of the origin finds it, and the
+  // app's own chunks in this application's.
+  const sourceStore = (url) =>
+    runtime !== null && new URL(url, self.location.href).pathname.startsWith(RUNTIME_PREFIX) ? runtime : stores.routes;
   const linker = createLinker({
-    fetchSource: (url) => stores.routes.get(url, 'cache-first', null).then((r) => r.text()),
+    fetchSource: (url) => sourceStore(url).get(url, 'cache-first', null).then((r) => r.text()),
     // Handed to chunks as a builtin: it would otherwise be downloaded and evaluated again
     // per chunk.
     builtins: { '@fudic/ssr': ssr },
@@ -223,6 +228,9 @@ async function build() {
     // version and neither the app nor the build, which is what lets two applications of one
     // origin share it and what keeps a deploy from throwing it away.
     ...(runtime === null ? {} : { runtime: { prefix: RUNTIME_PREFIX, store: runtime } }),
+    // A page this worker was going to paint and could not: the network answers it, and the
+    // console of the worker says why, or the failure would only show as a slower page.
+    onError: (pathname, error) => console.error(\`fudic: the Service Worker could not paint \${pathname}; the network answers it.\`, error),
   });
   await r.ready();
   controlBus().on((msg) => {

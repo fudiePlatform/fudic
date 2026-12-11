@@ -264,6 +264,14 @@ describe('createProjectChecker — what it reports', () => {
 
     expect(shown(report, root)).toEqual(['src/routes/index.fud TS2322 tone']);
   });
+
+  it('works with a case-insensitive file system too', () => {
+    const root = project({ ...BASE, 'src/routes/index.fud': page('42') });
+    const sys = { ...ts.sys, useCaseSensitiveFileNames: false };
+    const report = createProjectChecker({ root, typescript: typescriptWith({ sys }) }).check();
+
+    expect(shown(report, root)).toEqual(['src/routes/index.fud TS2322 tone']);
+  });
 });
 
 describe('createProjectChecker — the live program (§4.5)', () => {

@@ -28,10 +28,20 @@ export function linkValue(hint: EarlyHint): string {
  * depth (the build's). An empty URL is an entry this page does not load, and it is skipped; a URL
  * named twice is hinted once.
  */
-export function routeHints(sheets: readonly EarlyHint[], modules: readonly string[]): readonly string[] {
+export function routeHints(
+  sheets: readonly EarlyHint[],
+  modules: readonly string[],
+  /** What the head preloads at low priority, after the rest and saying so: the same list as the page. */
+  low: readonly string[] = [],
+): readonly string[] {
   const all = [
     ...sheets,
     ...modules.filter((href) => href !== '').map((href): EarlyHint => ({ href, rel: 'modulepreload' })),
-  ];
-  return [...new Set(all.map(linkValue))];
+  ].map(linkValue);
+  const named = new Set(all);
+  const later = low
+    .map((href) => linkValue({ href, rel: 'modulepreload' }))
+    .filter((value) => !named.has(value))
+    .map((value) => `${value}; fetchpriority=low`);
+  return [...new Set([...all, ...later])];
 }

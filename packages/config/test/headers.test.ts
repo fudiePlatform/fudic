@@ -50,9 +50,10 @@ describe('the templates', () => {
       'Strict-Transport-Security',
     ]);
     // What HTTP Observatory scores highest (finding 128): nothing by default, <style> by nonce,
-    // only the `style="…"` attributes inline, and forms to the page's own origin.
+    // only the `style="…"` attributes inline, and forms to the page's own origin. Scripts by
+    // origin and the inline ones by nonce, with no `strict-dynamic` (SDD-93 task 31).
     expect(entries[0]!.value).toBe(
-      "default-src 'none'; script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:; style-src 'self' 'nonce-{nonce}'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types fudic",
+      "default-src 'none'; script-src 'self' 'nonce-{nonce}'; style-src 'self' 'nonce-{nonce}'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types fudic",
     );
     expect(entries.find((e) => e.name === 'Cross-Origin-Embedder-Policy')!.value).toBe('credentialless');
     expect(entries.find((e) => e.name === 'Cross-Origin-Resource-Policy')!.value).toBe('same-origin');

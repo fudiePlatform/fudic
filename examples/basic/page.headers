@@ -5,7 +5,7 @@
 
 Content-Security-Policy:
   default-src 'none'
-  script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
+  script-src 'self' 'nonce-{nonce}'
   style-src 'self' 'nonce-{nonce}'
   style-src-attr 'unsafe-inline'
   # An image source from outside: one more host at the end of the directive.

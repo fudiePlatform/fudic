@@ -235,6 +235,8 @@ export function createRouter(config: RouterConfig): Router {
 
   /** Templates whose chunk + deps are known to be in `routes-<build>`. */
   const warmed = new Set<string>();
+  /** The templates being warmed right now, by pattern. */
+  const warming = new Map<string, Promise<void>>();
   /** Concrete page URLs known to be in `pages-<build>`. In memory: the decision is sync. */
   const pages = new Set<string>();
   /** Patterns that failed to link; not retried until the SW restarts (§4.13). */
@@ -465,13 +467,25 @@ export function createRouter(config: RouterConfig): Router {
     }
     const { record } = hit;
     const chunkUrl = table.urls.renderUrl(record);
-    if (record.mode !== 'ssr' && chunkUrl !== null && !warmed.has(record.pattern)) {
-      for (const dep of record.deps ?? []) {
-        await stores.routes.get(abs(table.urls.depUrl(dep)), 'cache-first', null);
+    if (record.mode === 'ssr' || chunkUrl === null || warmed.has(record.pattern)) return;
+    // One warm per template at a time: a second notice while the first is still downloading
+    // waits for it instead of asking the network for the same files again.
+    const running = warming.get(record.pattern);
+    if (running !== undefined) return running;
+    const run = (async (): Promise<void> => {
+      // A record with a render chunk always lists its deps: `renderUrl` answers only then.
+      for (const dep of record.deps!) {
+        // A library's render chunk is published under the runtime's prefix: it goes to the
+        // shared cache, where the linker reads it and the next app of the origin finds it.
+        const url = abs(table.urls.depUrl(dep));
+        const store = isRuntimePiece(new URL(url).pathname) ? config.runtime!.store : stores.routes;
+        await store.get(url, 'cache-first', null);
       }
       await stores.routes.get(abs(chunkUrl), 'cache-first', null);
       warmed.add(record.pattern);
-    }
+    })().finally(() => warming.delete(record.pattern));
+    warming.set(record.pattern, run);
+    return run;
   };
 
   /**

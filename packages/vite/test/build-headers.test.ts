@@ -84,7 +84,10 @@ beforeAll(async () => {
 describe('vite build — the headers of the app (SDD-84)', () => {
   it('criterion 3: without any file, the manifest and the server carry the templates', () => {
     const manifest = JSON.parse(text(template, 'fudic-routes.json')) as { headers: { page: Record<string, string>; sw: Record<string, string>; assets: unknown[] } };
-    expect(manifest.headers.page['Content-Security-Policy']).toContain("script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:");
+    // SDD-93 task 31: the app's own scripts by origin and the inline ones by nonce, with no
+    // `strict-dynamic`, so a prerendered page loads `main` as written.
+    expect(manifest.headers.page['Content-Security-Policy']).toContain("script-src 'self' 'nonce-{nonce}'");
+    expect(manifest.headers.page['Content-Security-Policy']).not.toContain('strict-dynamic');
     expect(Object.keys(manifest.headers.page)).toEqual([
       'Content-Security-Policy',
       'Referrer-Policy',

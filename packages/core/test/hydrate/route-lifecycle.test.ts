@@ -12,7 +12,7 @@ import { browserDom } from '@fudic/dom';
 import { followPage } from '../../src/hydrate/page-life.js';
 import { installHydration } from '../../src/hydrate/install.js';
 import { signal } from '../../src/signal.js';
-import { publish, TestRegistry } from './_page.js';
+import { publish, START_NOW, TestRegistry } from './_page.js';
 import type { RouteController } from '../../src/hydrate/chunks.js';
 
 /** A page transition event as the browser fires it: `persisted` says whether the page is kept. */
@@ -130,6 +130,7 @@ describe('installHydration raises the route and follows the window (§4.1)', () 
       root: document,
       document,
       registry: new TestRegistry(),
+      ...START_NOW,
       importDeferred: async () => ({ dom: browserDom, signal }),
       resolveChunk: (name) => name,
       importModule: async (url) => (url === 'ruta' ? { default: () => route(log, live) } : undefined),

@@ -60,9 +60,13 @@ export function canLink(): boolean {
   }
 }
 
-/** Resolve a relative specifier against the URL of the module requiring it. */
+/**
+ * Resolve a relative or root-relative specifier against the URL of the module requiring it. A
+ * library's render chunk is required by its root-relative URL, and the module it names was
+ * linked under the same spelling as its requirer.
+ */
 function resolveUrl(specifier: string, from: string): string {
-  if (!specifier.startsWith('.')) {
+  if (!specifier.startsWith('.') && !specifier.startsWith('/')) {
     return specifier;
   }
   const base = from.startsWith('http') ? from : `http://fudic.invalid${from}`;

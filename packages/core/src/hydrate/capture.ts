@@ -24,12 +24,18 @@
  * replay, which here would be a second execution.
  */
 
-import { opensPicker, replayer } from './replay.js';
 import { ID_ATTR, idOf, type ElementRegistry, type InstanceState } from './registry.js';
 
 export interface CaptureConfig {
   readonly state: InstanceState;
   readonly registry: ElementRegistry;
+  /**
+   * How a gesture is held and repeated (`replay.ts`). Handed in rather than imported: the
+   * listeners the load installs own them, and hold a gesture with them before this module has
+   * even arrived.
+   */
+  readonly withhold: (event: Event, target: EventTarget) => void;
+  readonly replayer: (event: Event, target: EventTarget) => () => void;
   /**
    * Path 2, delegated. The capturer decides WHICH path an event takes; the order
    * bus→cascade→host→replay is the orchestrator's, and that is why this module depends on
@@ -79,47 +85,8 @@ function targeted(
 
 const NOBODY_AROUND = (): boolean => false;
 
-/** Input types whose default action is NOT typing: cancelling them loses no character. */
-const NON_TEXT_INPUTS = new Set([
-  'checkbox',
-  'radio',
-  'button',
-  'submit',
-  'reset',
-  'image',
-  'file',
-  'color',
-  'range',
-  'hidden',
-]);
-
-/**
- * Whether the gesture's target is somewhere the user WRITES.
- *
- * There the default action is the point: a `keydown` cancelled on a text field is a character
- * that never appears, and a synthetic event does not type it back. Duck-typed, like the rest
- * of this runtime, because what matters is what the node offers and not its class.
- */
-function isEditable(target: EventTarget): boolean {
-  const el = target as Partial<HTMLInputElement>;
-  if (el.isContentEditable === true) return true;
-  if (el.localName === 'textarea' || el.localName === 'select') return true;
-  // An `<input>` always answers `type` — `text` when nobody wrote one.
-  return el.localName === 'input' && !NON_TEXT_INPUTS.has((target as HTMLInputElement).type);
-}
-
-/**
- * Cancel a gesture the handler is not there to see, keeping what the user typed — and the file
- * dialog a click on a file input opens: the browser shows it only for the user's own click, so a
- * cancelled one would leave the user with no dialog, and the choice arrives later as a `change`.
- */
-function withhold(event: Event, target: EventTarget): void {
-  if (!isEditable(target) && !opensPicker(target)) event.preventDefault();
-  event.stopImmediatePropagation();
-}
-
 export function createCapturer(config: CaptureConfig): (event: Event) => void {
-  const { state, registry, onCold, onShared, listensAround = NOBODY_AROUND } = config;
+  const { state, registry, onCold, onShared, withhold, replayer, listensAround = NOBODY_AROUND } = config;
   /**
    * The gestures that landed on an instance while its path 2 is in flight, in arrival order.
    *

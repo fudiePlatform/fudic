@@ -697,6 +697,12 @@
     "tag": "admin-panel",
     "hydrates": false
   },
+  "examples/workspace/apps/admin/src/routes/compartida/[nombre].fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
   "examples/workspace/apps/admin/src/routes/entrar.fud": {
     "kind": "route",
     "reactive": false,
@@ -744,6 +750,12 @@
     "hydration": "gesture",
     "hydrates": []
   },
+  "examples/workspace/apps/tienda/src/routes/compartida/[nombre].fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
   "examples/workspace/apps/tienda/src/routes/index.fud": {
     "kind": "route",
     "reactive": false,
@@ -760,6 +772,11 @@
     "kind": "component",
     "tag": "ui-card",
     "hydrates": false
+  },
+  "examples/workspace/libs/ui/src/components/ui-toggle/ui-toggle.fud": {
+    "kind": "component",
+    "tag": "ui-toggle",
+    "hydrates": true
   },
   "examples/workspace/libs/ui/src/layouts/_layout.fud": {
     "kind": "route",

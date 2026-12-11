@@ -217,14 +217,14 @@ describe('in dev, a route chunk is served at the same stable prefix (SDD-39 §4.
     return p;
   })();
 
-  it('resolves `@fudic/h/<name>.js` to the route’s own `?client` module', () => {
+  it('resolves `@fudic/h/<name>.js` to the route’s own `?client` module', async () => {
     // Dev builds nothing, so the URL is the one the bootstrap baked in — `CHUNKS + name` —
     // and what answers at it is the module the `?client` transform produces.
-    const id = plugin.resolveId('/@fudic/h/viva.js');
+    const id = await plugin.resolveId('/@fudic/h/viva.js');
     expect(id).toBe(clientId(join(root, 'routes', 'viva.fud')));
   });
 
-  it('and a name that is neither a tag nor a route falls through', () => {
-    expect(plugin.resolveId('/@fudic/h/no-existe.js')).toBeNull();
+  it('and a name that is neither a tag nor a route falls through', async () => {
+    expect(await plugin.resolveId('/@fudic/h/no-existe.js')).toBeNull();
   });
 });

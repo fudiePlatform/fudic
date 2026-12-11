@@ -96,6 +96,8 @@
 
 <p>El código de Fudic que llega al navegador no es un fichero único: son piezas pequeñas, y cada página pide solo las que usa. Una página sin formularios no descarga nada de formularios. Las piezas llevan la versión en la URL y se quedan en caché para siempre (<a href="/docs/performance/caching#runtime">Las cachés del navegador</a>).</p>
 
+<p>Una librería de componentes se publica del mismo modo: se compila una vez por versión y la comparten todas las apps del sitio. Lo cuenta <a href="/docs/performance/caching#libraries">Las librerías de componentes</a>.</p>
+
 <h2 id="mdn">El estándar, en MDN</h2>
 
 <ul>

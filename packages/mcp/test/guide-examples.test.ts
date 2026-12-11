@@ -68,7 +68,11 @@ function project(blocks: readonly Block[]): string {
 
 function node(dir: string, args: readonly string[]): Promise<Run> {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, args, { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    // Plain text whatever the terminal: on CI the tools colour their output, and the colour
+    // codes would sit between the words the assertions read.
+    const { FORCE_COLOR: _forced, ...inherited } = process.env;
+    const env = { ...inherited, NO_COLOR: '1' };
+    const child = spawn(process.execPath, args, { cwd: dir, env, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
     let text = '';
     child.stdout.on('data', (c: Buffer) => (text += c.toString('utf8')));
     child.stderr.on('data', (c: Buffer) => (text += c.toString('utf8')));

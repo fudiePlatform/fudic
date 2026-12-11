@@ -107,6 +107,11 @@ export function hydrate(root: HTMLElement, chunks: ChunkMap, providers: readonly
     importDeferred,
     registry: pageRegistry(),
     ready: track(standTree(resolveChunk, providers)),
+    // At once and not at the browser's idle: a test mounts and acts, and what comes up at load
+    // has to be coming up by then, as it is on a page the browser had time to settle.
+    idle: (start) => {
+      start();
+    },
     // A page with `@await` is read part by part, as the coordinator reads it (SDD-70 §4.4).
     ...(document.querySelector(`script[${PART_ATTR}]`) === null ? {} : { parts: readParts }),
   });

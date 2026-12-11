@@ -27,7 +27,9 @@ test('a page painted per request carries the headers of page.headers, with a new
   const second = await request.get('/sesion/luis');
   const csp = first.headers()['content-security-policy'] ?? '';
   expect(csp).toContain("img-src 'self' data: https://images.example.com");
-  expect(csp).toContain("'strict-dynamic'");
+  // The app's own scripts by origin, the inline ones by nonce (SDD-93 task 31).
+  expect(csp).toMatch(/script-src 'self' 'nonce-[^']+'/u);
+  expect(csp).not.toContain("'strict-dynamic'");
   expect(csp).toContain('require-trusted-types-for');
   const nonceOf = (value: string) => /'nonce-([^']+)'/u.exec(value)?.[1];
   expect(nonceOf(csp)).toBeTruthy();
@@ -50,6 +52,22 @@ test('a prerendered page goes the same on every visit: hashes, no nonce, and a 3
   const etag = first.headers()['etag'];
   expect(etag).toBeTruthy();
   const again = await request.get('/', { headers: { 'if-none-match': etag! } });
+  expect(again.status()).toBe(304);
+});
+
+test('SDD-93 task 31: a prerendered page that hydrates loads main as written, let in by self, and answers 304', async ({ request }, info) => {
+  const first = await request.get('/hidratacion');
+  const csp = first.headers()['content-security-policy'] ?? '';
+  expect(csp).toMatch(/script-src 'self'/u);
+  expect(csp).not.toContain("'nonce-");
+  const html = await first.text();
+  // No loader writes it in: the script is the page's own, without its nonce. Without a worker a
+  // preload heads it; with one nothing is preloaded, or the file would be downloaded twice.
+  const preloaded = /<link rel="modulepreload" href="\/fudic-main-[^"]+\.js">/u.test(html);
+  expect(preloaded).toBe(info.project.name === 'nosw');
+  expect(html).toMatch(/<script type="module" src="\/fudic-main-[^"]+\.js"><\/script>/u);
+  expect(html).not.toContain('nonce=');
+  const again = await request.get('/hidratacion', { headers: { 'if-none-match': first.headers()['etag']! } });
   expect(again.status()).toBe(304);
 });
 

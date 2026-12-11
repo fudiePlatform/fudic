@@ -1,6 +1,9 @@
 import { defineConfig } from 'vitest/config';
 import { fileURLToPath } from 'node:url';
 
+/** One part of a run split across machines: its coverage is partial, checked once the parts merge. */
+const PART = process.env['FUDIC_COVERAGE_PART'] !== undefined;
+
 export default defineConfig({
   test: {
     // Each run in a temporary folder of its own, removed at the end (finding 130).
@@ -19,7 +22,7 @@ export default defineConfig({
       // Anchored to this package: vitest matches the glob anywhere in the absolute path,
       // so a bare `src/**` would also count every file under a parent folder named `src`.
       include: ['src/**/*.ts'].map((glob) => fileURLToPath(new URL(glob, import.meta.url)).replace(/\\/gu, '/')),
-      thresholds: {
+      thresholds: PART ? {} : {
         lines: 100,
         functions: 100,
         branches: 100,

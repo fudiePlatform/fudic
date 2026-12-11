@@ -48,29 +48,42 @@ interface PolicyFactory {
 }
 
 /**
- * Where the policy lives once created: on the realm, not in this module. The always-on boot that
- * registers the Service Worker is its own bundle with its own copy of this file, and the runtime
- * piece has another; a second `createPolicy('fudic')` throws under the directive, so whichever copy
- * runs first creates it and every other one finds it here.
+ * The only script URL the policy signs: one of this origin. fudic hands the browser one script URL
+ * itself, its Service Worker, and a worker is same-origin by definition; anything else is refused,
+ * so the policy cannot be used to load a script from elsewhere.
  */
-const REALM_KEY = Symbol.for('fudic.trusted-types');
-
-interface Realm {
-  trustedTypes?: PolicyFactory;
-  [REALM_KEY]?: FudicPolicy | null;
+function sameOrigin(url: string): string {
+  const { origin } = globalThis.location;
+  if (new URL(url, globalThis.location.href).origin !== origin) {
+    throw new TypeError(`The "${POLICY_NAME}" policy only signs script URLs of ${origin}, not ${url}`);
+  }
+  return url;
 }
 
-/** The policy of this realm, created on first use and only then; `null` without Trusted Types. */
+/**
+ * The policy, created on first use and kept in this module, never on the realm: nothing else on
+ * the page can reach it. Every script of fudic that paints HTML or registers the worker imports the
+ * one published piece of this file, so there is one module and one `createPolicy('fudic')`.
+ * `undefined` until asked; `null` without Trusted Types or when the page's CSP refuses the name.
+ */
+let policy: FudicPolicy | null | undefined;
+
 function policyOf(): FudicPolicy | null {
-  const realm = globalThis as Realm;
-  if (!(REALM_KEY in realm)) {
-    const factory = realm.trustedTypes;
-    realm[REALM_KEY] =
-      factory === undefined
-        ? null
-        : factory.createPolicy(POLICY_NAME, { createHTML: (text) => text, createScriptURL: (url) => url });
+  if (policy !== undefined) return policy;
+  const factory = (globalThis as { trustedTypes?: PolicyFactory }).trustedTypes;
+  policy = null;
+  if (factory === undefined) return policy;
+  try {
+    policy = factory.createPolicy(POLICY_NAME, { createHTML: (text) => text, createScriptURL: sameOrigin });
+  } catch (error) {
+    // The CSP does not list the name in `trusted-types`: every write below is a plain string, and
+    // under `require-trusted-types-for` the browser refuses it. Said once, with what to change.
+    console.error(
+      `fudic: the Trusted Types policy "${POLICY_NAME}" could not be created, so fudic cannot paint HTML or register its Service Worker. Add "${POLICY_NAME}" to the trusted-types directive of the page's Content-Security-Policy.`,
+      error,
+    );
   }
-  return realm[REALM_KEY] ?? null;
+  return policy;
 }
 
 /**

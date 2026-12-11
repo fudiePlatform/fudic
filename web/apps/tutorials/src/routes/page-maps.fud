@@ -79,7 +79,7 @@ npx fudic g component counter</code></pre>
 &lt;/myapp-counter&gt;</code></pre>
 </ui-code>
 
-<p><code>start</code> es obligatoria, así que el fixture que generó la CLI, que lo monta sin props, ya no vale: dale un valor, o el typecheck lo marca con un <code>TS2322</code>.</p>
+<p><code>start</code> es obligatoria, así que el fixture que generó la CLI, que lo monta sin props, ya no vale: dale un valor, o el typecheck lo marca con un <code>TS2322</code>. El test que generó la CLI monta el componente con ese mismo caso, así que no hay que tocarlo.</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fixture.ts">
 <pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
@@ -88,12 +88,6 @@ import type &#123; $Props &#125; from './myapp-counter.fud';
 export default &#123;
   base: &#123; start: 1 &#125;,
 &#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
-</ui-code>
-
-<p>El test que generó la CLI también lo monta sin props, y <code>fudic test</code> falla con «mount(&lt;myapp-counter&gt;) needs the prop "start": pass it in props». Dale el mismo valor:</p>
-
-<ui-code .path="src/components/myapp-counter/myapp-counter.test.ts">
-<pre><code>  const t = await mount(MyappCounter, &#123; props: &#123; start: 1 &#125; &#125;);</code></pre>
 </ui-code>
 
 <p>Ponlo dos veces en la página, cada uno con su valor:</p>
@@ -160,7 +154,7 @@ export default &#123;
 &lt;/myapp-panel&gt;</code></pre>
 </ui-code>
 
-<p>Su fixture y su test, con las dos props obligatorias:</p>
+<p>Su fixture, con las dos props obligatorias:</p>
 
 <ui-code .path="src/components/myapp-panel/myapp-panel.fixture.ts">
 <pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
@@ -169,10 +163,6 @@ import type &#123; $Props &#125; from './myapp-panel.fud';
 export default &#123;
   base: &#123; label: 'Visits today', start: 100 &#125;,
 &#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
-</ui-code>
-
-<ui-code .path="src/components/myapp-panel/myapp-panel.test.ts">
-<pre><code>  const t = await mount(MyappPanel, &#123; props: &#123; label: 'Visits today', start: 100 &#125; &#125;);</code></pre>
 </ui-code>
 
 <p>Añádelo a la página, después de los dos contadores, con su <code>&lt;link rel="component"&gt;</code> arriba:</p>
@@ -204,14 +194,17 @@ export default &#123;
 npx fudic preview</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:4173/</code> con la pestaña Red abierta y filtra por JS. Al cargar baja el runtime, pero ningún componente: los tres hosts siguen sin definir, y aun así se ven pintados, porque su HTML llegó completo. Pulsa Hide en el panel:</p>
+<p>Abre <code>http://localhost:4173/</code> con la pestaña Red abierta y filtra por JS. Al cargar baja el runtime y, detrás, el código de los dos componentes:</p>
 
-<pre class="output"><code>/assets/h/myapp-counter-347edf9e.js
-…
-/assets/h/myapp-panel-347edf9e.js</code></pre>
+<pre class="output"><code>/assets/h/myapp-counter-388f021e.js
+/assets/h/myapp-panel-388f021e.js</code></pre>
+
+<p>Los tres hosts están en pantalla, así que el runtime adelanta su código, con prioridad baja, para que el primer clic no espere a la red. Pero no lo ejecuta. En la consola, <code>customElements.get("myapp-panel") !== undefined</code> responde <code>false</code>: los hosts siguen sin definir, y aun así se ven pintados, porque su HTML llegó completo.</p>
+
+<p>Pulsa Hide en el panel. No baja nada más, y la misma línea en la consola responde ahora <code>true</code>.</p>
 
 <ul>
-  <li><strong>El hijo baja antes que el padre.</strong> El runtime lee en <code>fud-tree</code> que el panel monta un contador, y lo prepara primero. Cuando el panel se engancha, su hijo ya responde.</li>
+  <li><strong>El hijo se define antes que el padre.</strong> El runtime lee en <code>fud-tree</code> que el panel monta un contador, y lo prepara primero. Cuando el panel se engancha, su hijo ya responde.</li>
   <li><strong>El código va por tag.</strong> Con <code>myapp-counter</code> definido, los tres contadores quedan listos, también los dos de la página, sin descargar nada más.</li>
   <li><strong>Cada uno arranca donde estaba.</strong> Pulsa +1 en el primer contador: pasa a 2, porque leyó su <code>1</code> de <code>fud-state</code>.</li>
 </ul>

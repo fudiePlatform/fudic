@@ -13,7 +13,7 @@ import { installHydration } from '../../src/hydrate/install.js';
 import { readParts, PART_ATTR, PART_END } from '../../src/hydrate/parts.js';
 import { readPageMaps, type PartBlock } from '../../src/hydrate/maps.js';
 import { signal } from '../../src/signal.js';
-import { host, publish, TestRegistry } from './_page.js';
+import { host, publish, START_NOW, TestRegistry } from './_page.js';
 
 async function settle(): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 0));
@@ -134,6 +134,7 @@ function run(options: { inject?: boolean } = {}): Run {
     root: document,
     document,
     registry,
+    ...START_NOW,
     parts: readParts,
     importDeferred: async () => ({ dom: browserDom, signal }),
     resolveChunk: (name) => name,

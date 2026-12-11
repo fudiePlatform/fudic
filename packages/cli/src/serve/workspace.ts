@@ -23,7 +23,8 @@ export const FRONT_PORT: Readonly<Record<ServeKind, number>> = { dev: 5173, prev
 
 /** A running app server. */
 export interface AppProcess {
-  stop(): void;
+  /** Stop it; resolves once it has exited, and what it held (its folder, its port) is free. */
+  stop(): Promise<void>;
 }
 
 /** Which stream a line of an app's server came on. */
@@ -142,7 +143,7 @@ export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[]
     server.close();
     return 0;
   } finally {
-    for (const app of running) app.stop();
+    await Promise.all(running.map((app) => app.stop()));
   }
 }
 
@@ -189,7 +190,14 @@ export function nodeServeDeps(): ServeDeps {
       const child = spawn(process.execPath, args, { cwd: app.path, stdio: ['ignore', 'pipe', 'pipe'], env });
       createInterface({ input: child.stdout }).on('line', (text) => line(text, 'out'));
       createInterface({ input: child.stderr }).on('line', (text) => line(text, 'err'));
-      return { stop: () => child.kill() };
+      // Listened for from the start, so a child that is already gone resolves it too.
+      const exited = new Promise<void>((resolve) => child.once('exit', () => resolve()));
+      return {
+        stop: () => {
+          child.kill();
+          return exited;
+        },
+      };
     },
     ready: async (port, base) => {
       const deadline = Date.now() + 60_000;
@@ -204,12 +212,26 @@ export function nodeServeDeps(): ServeDeps {
       throw new Error(`nothing answered on port ${port} within 60 s`);
     },
     listen: async (server, port) => {
-      let at = port;
-      while (await inUse(at)) at += 1;
-      return new Promise((resolve, reject) => {
-        server.once('error', reject);
-        server.listen(at, () => resolve({ server, port: at }));
-      });
+      // The probe misses a server on the wildcard on some systems (Windows does not refuse an
+      // exclusive `::1` beside `::`), so the real `listen` is the last word: taken, the next one.
+      const attempt = (at: number): Promise<boolean> =>
+        new Promise((resolve, reject) => {
+          const failed = (error: NodeJS.ErrnoException): void => {
+            server.off('listening', listening);
+            if (error.code === 'EADDRINUSE') resolve(false);
+            else reject(error);
+          };
+          const listening = (): void => {
+            server.off('error', failed);
+            resolve(true);
+          };
+          server.once('error', failed);
+          server.once('listening', listening);
+          server.listen(at);
+        });
+      for (let at = port; ; at += 1) {
+        if (!(await inUse(at)) && (await attempt(at))) return { server, port: at };
+      }
     },
     // Ctrl-C, or whoever started it asking it to stop: either way the apps stop with it.
     stopped: () =>

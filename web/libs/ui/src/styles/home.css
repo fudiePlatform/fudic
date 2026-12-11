@@ -349,6 +349,9 @@
 }
 
 .home .pyro {
+  /* Measured: 456px tall on a phone, about 254px from 35rem up. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 456px;
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -642,6 +645,10 @@
 }
 
 @media (min-width: 35rem) {
+  .home .pyro {
+    contain-intrinsic-size: auto 254px;
+  }
+
   .home .proofs {
     grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
   }

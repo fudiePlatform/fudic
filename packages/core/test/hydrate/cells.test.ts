@@ -362,7 +362,7 @@ describe('installHydration hands the registry back (§6.16)', () => {
     publish({ state: [[0, 2, 3], [0, 5, { $: [0, 1] }]], eager: ['cell-parent'] });
     host('cell-parent', 0);
     const registry = new TestRegistry();
-    const { cells } = installHydration({
+    const { started } = installHydration({
       root: document,
       document,
       registry,
@@ -372,6 +372,8 @@ describe('installHydration hands the registry back (§6.16)', () => {
       },
       importDeferred: async () => ({ dom: browserDom, signal }),
     });
+    // The registry is the runtime's once it is up: at the idle, or at the first gesture.
+    const { cells } = await started;
     await new Promise((resolve) => setTimeout(resolve, 0));
     await new Promise((resolve) => setTimeout(resolve, 0));
 

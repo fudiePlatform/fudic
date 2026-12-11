@@ -120,8 +120,9 @@ describe('fudic new → vite build (§6.1)', () => {
     // FUD0363 from the asset check and FUD0391 from the Service Worker shell, on every
     // generated project.
     // With the response's nonce right after its type (SDD-84 §4.7), as the prerender leaves it,
-    // and its Subresource Integrity after the name (finding 128).
-    expect(text).toMatch(/<script type="module" nonce="__FUDIC_NONCE__" src="\/fudic-(main|boot)-[0-9a-f]+\.js" integrity="sha384-/u);
+    // and no integrity: it proved the entry and none of its imports (SDD-93 task 31).
+    expect(text).toMatch(/<script type="module" nonce="__FUDIC_NONCE__" src="\/fudic-(main|boot)-[0-9a-f]+\.js"><\/script>/u);
+    expect(text).not.toContain('integrity=');
     expect(text).not.toContain('"/fudic-main.js"');
   });
 

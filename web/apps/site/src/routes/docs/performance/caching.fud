@@ -25,6 +25,7 @@
         <li><a href="#http">La caché HTTP</a></li>
         <li><a href="#headers">Configurarla: assets.headers</a></li>
         <li><a href="#runtime">El runtime de Fudic</a></li>
+        <li><a href="#libraries">Las librerías de componentes</a></li>
         <li><a href="#service-worker">Con Service Worker</a></li>
         <li><a href="#bfcache">Volver atrás sin recargar: la bfcache</a></li>
         <li><a href="#details">Detalles</a></li>
@@ -89,6 +90,21 @@
   <li><strong>Cada página pide solo sus piezas</strong>. Si no hay Service Worker, las anuncia con <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/modulepreload" target="_blank" rel="noopener"><code>modulepreload</code></a> para que se descarguen en paralelo.</li>
   <li><strong>No cambian nunca</strong>: una versión nueva de Fudic, o un paquete que cambia, es una URL nueva.</li>
   <li><strong>Se comparten entre apps.</strong> Dos apps del mismo origen con la misma versión piden la misma URL, y el navegador la descarga una vez. Con versiones distintas, cada una tiene la suya y no se estorban.</li>
+</ul>
+
+<h2 id="libraries">Las librerías de componentes</h2>
+
+<p>Una librería de componentes se publica igual que el runtime. El build la compila aparte, una vez, y la deja bajo <code>/_fudic/</code> con su versión y un hash de todo lo que contiene:</p>
+
+<ui-code>
+<pre><code>/_fudic/0.0.0-3f2a91c0/ui/h/ui-theme.js
+/_fudic/0.0.0-3f2a91c0/ui/m/pipes/format.js</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong>Las apps del sitio la comparten.</strong> Si tres apps usan la misma librería con el mismo Fudic, piden las mismas URLs, y desplegar una no obliga a descargarla otra vez.</li>
+  <li><strong>Un cambio es una carpeta nueva.</strong> Cambiar un componente de la librería, o la versión de Fudic, cambia el hash. Nunca hay dos contenidos en una URL.</li>
+  <li><strong>Un módulo existe una vez.</strong> Si la app y un componente de la librería importan el mismo store, los dos usan la misma instancia.</li>
 </ul>
 
 <h2 id="service-worker">Con Service Worker</h2>

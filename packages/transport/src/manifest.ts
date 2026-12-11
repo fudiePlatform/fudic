@@ -132,6 +132,18 @@ export interface ManifestFile {
    */
   readonly hydrate?: Readonly<Record<string, readonly string[]>>;
   /**
+   * The published runtime pieces the first hydration of ANY tag loads, by their origin-absolute
+   * URL: named once here and left out of every `hydrate` entry, and added back to the graph of
+   * each tag by `hydrateGraphOf`. Absent when there are none.
+   */
+  readonly hydrateRuntime?: readonly string[];
+  /**
+   * Tag prefix → the folder of the library that published those tags (`/_fudic/<version>-<print>/
+   * <short>/`): its hydration chunks under `h/` and its render chunks under `r/`, shared by every
+   * app of the origin. Absent when the app uses no library.
+   */
+  readonly libs?: Readonly<Record<string, string>>;
+  /**
    * The directory every `hydrate` name is relative to, trailing slash included — stated ONCE
    * instead of on each of the hundreds of entries below it (BUG-31 §T5).
    *
@@ -268,7 +280,7 @@ export function compileManifest(file: ManifestFile): RouteTable {
     }
     return null;
   };
-  const urls = createUrlResolver(file.base, file.build);
+  const urls = createUrlResolver(file.base, file.build, file.libs);
   return {
     build: file.build,
     headers: file.headers,
@@ -300,19 +312,23 @@ export type HydrateGraph = (name: string) => readonly string[];
  * build. Two readers would drift exactly like two `hydrateUrl`s.
  */
 export function hydrateGraphOf(file: ManifestFile): HydrateGraph {
-  const urls = createUrlResolver(file.base, file.build);
+  const urls = createUrlResolver(file.base, file.build, file.libs);
   // The names are relative to `file.assets` and carry the build id implicitly, both
   // stated once for all of them (BUG-31 §T5). A name that already ends in `.js` kept a
   // content hash — a collision `planRename` declined to resolve — and is used as it is.
   // A leading `/` is a published runtime piece (BUG-53 §4.1): origin-absolute and outside
   // `base`, so it is written as it will be asked for.
   const dir = file.assets ?? '';
-  return (name) =>
-    (file.hydrate?.[name] ?? []).map((dep) =>
+  // The pieces every hydration loads, stated once in the file, belong to the graph of each tag.
+  const runtime = file.hydrateRuntime ?? [];
+  return (name) => [
+    ...(file.hydrate?.[name] ?? []).map((dep) =>
       dep.startsWith('/')
         ? dep
         : urls.assetUrl(dir + (dep.endsWith('.js') ? dep : `${dep}-${file.build}.js`)),
-    );
+    ),
+    ...runtime,
+  ];
 }
 
 /**

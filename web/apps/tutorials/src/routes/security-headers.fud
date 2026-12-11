@@ -66,7 +66,7 @@ cd my-app</code></pre>
 
 Content-Security-Policy:
   default-src 'none'
-  script-src 'nonce-&#123;nonce&#125;' 'strict-dynamic' 'unsafe-inline' https:
+  script-src 'self' 'nonce-&#123;nonce&#125;'
   style-src 'self' 'nonce-&#123;nonce&#125;'
   style-src-attr 'unsafe-inline'
   img-src 'self' data:
@@ -172,17 +172,17 @@ npx fudic preview --https</code></pre>
 
 <pre class="output"><code>HTTP/2 200
 vary: Origin, Accept-Encoding
-content-security-policy: default-src 'none'; script-src 'sha256-FO8Ntwyrq2g71e3sTUTMwIgB+f0jdu0Rgl3tUMMmXW0=' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'strict-dynamic' 'unsafe-inline' https:; …
+content-security-policy: default-src 'none'; script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA='; …
 content-type: text/html; charset=utf-8
 cross-origin-embedder-policy: credentialless
 cross-origin-opener-policy: same-origin
 cross-origin-resource-policy: same-origin
-etag: "7sRLUNxSqLnVT2nQhjyz1AsuohI"
+etag: "bwfSb3oED7L5f9le833-eAPojeh"
 link: &lt;/assets/inter-tight-wght-400-600-2y8XCkcG.woff2&gt;; rel=preload; as=font; type="font/woff2"; crossorigin, …
 permissions-policy: camera=(), geolocation=()
 referrer-policy: strict-origin-when-cross-origin
 x-content-type-options: nosniff
-date: Thu, 10 Dec 2026 15:33:52 GMT</code></pre>
+date: Fri, 11 Dec 2026 08:24:32 GMT</code></pre>
 
 <p>La CSP sale, porque esto es el build. <code>strict-transport-security</code> le dice al navegador que, durante dos años, entre solo por HTTPS, también en los subdominios. Por HTTP no tendría sentido, porque cualquiera en medio podría quitarla, así que Fudic solo la manda por HTTPS. Y aquí tampoco sale, aunque sea HTTPS: Fudic no la manda a tu propia máquina, porque el navegador la guardaría para todos los puertos de <code>localhost</code> y <code>fudic dev</code>, que va por HTTP, dejaría de abrirse. Con tu dominio sí sale, y lo ves en <a href="/tutorials/observatory">Medir con HTTP Observatory</a>. Qué hace cada cabecera, y las que pone Fudic por su cuenta, está en <a href="/docs/security/headers">Las cabeceras</a>.</p>
 

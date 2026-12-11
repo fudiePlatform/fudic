@@ -25,6 +25,7 @@
       <ul>
         <li><a href="#which">Qué se hidrata</a></li>
         <li><a href="#when">Cuándo</a></li>
+        <li><a href="#start">Cuándo empieza el runtime</a></li>
         <li><a href="#no-lost-clicks">Ningún clic se pierde</a></li>
         <li><a href="#state">El estado viaja con el HTML</a></li>
         <li><a href="#details">Detalles</a></li>
@@ -57,9 +58,17 @@
   <p>Por eso, usa <code>effect</code> u <code>onConnect</code> solo para lo que tiene que pasar sin que nadie toque nada. Para lo demás, basta un handler.</p>
 </ui-note>
 
+<h2 id="start">Cuándo empieza el runtime</h2>
+
+<p>El runtime de Fudic no trabaja hasta que el navegador está libre. Al cargarse solo pone sus escuchadores de clics y teclas. Lee la página, despierta lo que tiene que estar despierto al cargar y empieza a vigilar la pantalla cuando el navegador ya no tiene nada que hacer. La página ya está pintada, así que nadie espera por él.</p>
+
+<p>Un gesto que llega antes no espera a ese momento: arranca el runtime en el acto.</p>
+
 <h2 id="no-lost-clicks">Ningún clic se pierde</h2>
 
 <p>Si el primer clic llega antes de que termine la descarga, Fudic lo guarda, descarga el código, hidrata el componente y repite el clic. El contador pasa de 10 a 11 en ese primer clic, no en el segundo.</p>
+
+<p>Con un formulario pasa lo mismo. Si se envía antes de que sus controles hayan despertado, el envío espera a que despierten y se repite. Sus valores llegan completos.</p>
 
 <h2 id="state">El estado viaja con el HTML</h2>
 
@@ -91,6 +100,7 @@
 <ul>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM#declaratively_with_html" target="_blank" rel="noopener">Declarative Shadow DOM</a>: por qué el componente se ve antes de hidratarse.</li>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/define" target="_blank" rel="noopener"><code>customElements.define()</code></a>: registrar un tag activa todas sus instancias.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback" target="_blank" rel="noopener"><code>requestIdleCallback()</code></a>: cómo sabe el runtime que el navegador está libre.</li>
 </ul>
 
 @render pager(prev: "/docs/reactivity/lifecycle", prevTitle: "Ciclo de vida", next: "/docs/styles", nextTitle: "El CSS de un componente")

@@ -1,9 +1,11 @@
 /**
  * What the CLI writes, and what a missing file reads as: one text, so the two never differ.
  * The page policy is the strict CSP Lighthouse asks for, and what HTTP Observatory scores highest
- * (finding 128): `default-src 'none'`, each kind the page loads named, `<style>` by nonce (by hash
- * on a prerendered page) and only `style="…"` attributes inline. `'unsafe-inline' https:` behind
- * `'strict-dynamic'` only count in browsers without nonces.
+ * (finding 128): `default-src 'none'`, each kind the page loads named, inline `<script>` and
+ * `<style>` by nonce (by hash on a prerendered page) and only `style="…"` attributes inline. Every
+ * script fudic loads by URL is of this origin, so `'self'` lets it in with all it imports, and a
+ * prerendered page keeps its `<script src>` as written: without `'strict-dynamic'`, which would
+ * make the browser ignore `'self'` and ask a nonce of every script.
  */
 
 import type { HeadersKind } from './segments.js';
@@ -19,7 +21,7 @@ export const HEADERS_TEMPLATES: Readonly<Record<HeadersKind, string>> = {
 
 Content-Security-Policy:
   default-src 'none'
-  script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
+  script-src 'self' 'nonce-{nonce}'
   style-src 'self' 'nonce-{nonce}'
   style-src-attr 'unsafe-inline'
   img-src 'self' data:

@@ -63,8 +63,12 @@ const NONCE_SOURCE = "'nonce-{nonce}'";
 export interface PageHashes {
   readonly scripts: readonly string[];
   readonly styles: readonly string[];
-  /** Whether the page imports a script whose `import` only `'strict-dynamic'` lets in. */
-  readonly imports: boolean;
+  /** Whether the page loads a script by URL, which only a host source such as `'self'` lets in. */
+  readonly external: boolean;
+  /** Whether one of those scripts is of the page's own origin: only `'self'`, `*` or `https:` lets it in. */
+  readonly own: boolean;
+  /** The origins of the scripts it loads from elsewhere: only a source that names them lets them in. */
+  readonly origins: readonly string[];
 }
 
 /** The hashes each directive proves its elements with: a `default-src` stands in for both. */
@@ -96,20 +100,52 @@ export function hashPolicy(csp: string, page: PageHashes): string {
     .join(';');
 }
 
-/** Whether `csp` lets an inline `import` load what it imports, whatever its host: `'strict-dynamic'`. */
-function trustsImports(csp: string): boolean {
+/**
+ * The sources the browser checks a `<script src>` against: the first of its directives `csp` has.
+ * `undefined` without any of them, and then every script gets in.
+ */
+function scriptSources(csp: string): readonly string[] | undefined {
   const directives = new Map(csp.split(';').map((part) => {
     const [name = '', ...sources] = part.trim().split(/\s+/u);
     return [name.toLowerCase(), sources] as const;
   }));
-  const script = directives.get('script-src-elem') ?? directives.get('script-src') ?? directives.get('default-src') ?? [];
-  return script.includes("'strict-dynamic'");
+  return directives.get('script-src-elem') ?? directives.get('script-src') ?? directives.get('default-src');
+}
+
+/**
+ * Whether a source lets in a script of `origin` (`https://w.example`): `*`, its scheme, or a host
+ * source for its host (and port), with or without the scheme, `*.` matching any subdomain. Paths
+ * and port wildcards are not looked at: the page is served with its nonce whenever this says no,
+ * so a no to a source that would have let the script in costs a `304`, never a broken page.
+ */
+function allows(source: string, origin: string): boolean {
+  const [scheme, host] = origin.split('://') as [string, string];
+  if (source === '*' || source.toLowerCase() === `${scheme}:`) return true;
+  if (source.startsWith("'")) return false;
+  const [, sourceScheme, sourceHost] = /^(?:([a-z][a-z0-9+.-]*):\/\/)?([^/]*)/iu.exec(source)!;
+  if (sourceScheme !== undefined && sourceScheme.toLowerCase() !== scheme) return false;
+  const want = sourceHost!.toLowerCase();
+  return want.startsWith('*.') ? host.endsWith(want.slice(1)) : host === want;
+}
+
+/**
+ * Whether the scripts a prerendered page loads by URL still get in once their nonce is gone: those
+ * of its own origin by `'self'` (behind `'strict-dynamic'` a browser ignores it and every host), and
+ * those of another origin by a source that names it.
+ */
+function letsInWithoutNonce(csp: string, page: PageHashes): boolean {
+  const sources = scriptSources(csp);
+  if (sources === undefined) return true;
+  if (sources.includes("'strict-dynamic'")) return false;
+  // The page's own host is not known here, and a page with a policy is served over HTTPS.
+  if (page.own && !sources.some((source) => ["'self'", '*', 'https:'].includes(source.toLowerCase()))) return false;
+  return page.origins.every((origin) => sources.some((source) => allows(source, origin)));
 }
 
 /**
  * The page headers of a prerendered page served as it is, its hashes where `page.headers` says
- * `'nonce-{nonce}'`. `null` when the page cannot go without a nonce: it imports a script, and a
- * policy without `'strict-dynamic'` would block what that script loads.
+ * `'nonce-{nonce}'`. `null` when the page cannot go without a nonce: it loads a script by URL that
+ * only the nonce lets in, because the policy has `'strict-dynamic'` or does not name its origin.
  */
 export function staticPageHeadersFor(headers: ManifestHeaders, page: PageHashes): Headers | null {
   const out = new Headers();
@@ -118,7 +154,7 @@ export function staticPageHeadersFor(headers: ManifestHeaders, page: PageHashes)
       out.set(name, value);
       continue;
     }
-    if (page.imports && value.includes(NONCE_SOURCE) && !trustsImports(value)) return null;
+    if (page.external && value.includes(NONCE_SOURCE) && !letsInWithoutNonce(value, page)) return null;
     out.set(name, hashPolicy(value, page));
   }
   return out;

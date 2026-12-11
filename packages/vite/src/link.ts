@@ -28,6 +28,7 @@ import { loadWithSourceMap } from './inputmaps.js';
 import { nestedTarget, serializeMap, type NestedOutputOptions } from './nested.js';
 import { LinkedAssets } from './linked-assets.js';
 import { alternatesOf, localeChunkFileNames, localePlugin, localeTarget, pageModuleOf, type LocaleContext } from './i18n.js';
+import { renderKey, type PublishedLibrary } from './library.js';
 
 export interface LinkChunk {
   readonly fileName: string;
@@ -146,10 +147,40 @@ function linkPlugin(
   };
 }
 
-/** Depth-first post-order over the chunk graph: a chunk's imports come before it. */
+/**
+ * A library's component, in the link pass: required by the URL of its published render chunk
+ * instead of bundled into the app's. First of all the plugins, so the id it resolves is already
+ * the one for its language when there are several.
+ */
+function libraryRenderPlugin(libraries: readonly PublishedLibrary[]): Plugin {
+  const published = new Map(
+    libraries.flatMap((lib) =>
+      [...lib.renderNames].map(([key, name]) => [key, lib.renderDeps.get(name)!.at(-1)!] as const),
+    ),
+  );
+  return {
+    name: 'fudic:link-library',
+    enforce: 'pre',
+    async resolveId(id, importer) {
+      if (importer === undefined || id.startsWith('\0') || !id.includes('.fud')) return null;
+      const resolved = await this.resolve(id, importer, { skipSelf: true });
+      const url =
+        resolved === null || resolved.external !== false
+          ? undefined
+          : published.get(renderKey(resolved.id.replace(/\\/gu, '/')));
+      return url === undefined ? null : { id: url, external: 'absolute' };
+    },
+  };
+}
+
+/**
+ * Depth-first post-order over the chunk graph: a chunk's imports come before it. A library's
+ * render chunk, required by its URL, brings what it requires itself ahead of it (`chains`).
+ */
 function topologicalDeps(
   entry: string,
   importsOf: ReadonlyMap<string, readonly string[]>,
+  chains: ReadonlyMap<string, readonly string[]> = new Map(),
 ): string[] {
   const ordered: string[] = [];
   const seen = new Set<string>([entry]);
@@ -160,6 +191,11 @@ function topologicalDeps(
       }
       seen.add(imported);
       visit(imported);
+      for (const url of chains.get(imported) ?? []) {
+        if (seen.has(url)) continue;
+        seen.add(url);
+        ordered.push(url);
+      }
       ordered.push(imported);
     }
   };
@@ -204,6 +240,8 @@ export async function runLinkPass(
    * (SDD-60 §3.11): a page the Service Worker renders reads its forms from them.
    */
   api?: (id: string) => string | undefined,
+  /** The libraries of the chain, published (`publishLibraries`): their components are required by URL. */
+  libraries: readonly PublishedLibrary[] = [],
 ): Promise<LinkResult> {
   const linkable = builds.filter((rb) => isLinkable(rb.decision));
   if (linkable.length === 0) {
@@ -221,6 +259,7 @@ export async function runLinkPass(
     base,
     logLevel: 'error',
     plugins: [
+      ...(libraries.length === 0 ? [] : [libraryRenderPlugin(libraries)]),
       ...(locale === undefined ? [] : [localePlugin(locale)]),
       linkPlugin(linkable, io, base, styles, assets, runtimeFor, reporter, locale, api),
     ],
@@ -277,6 +316,10 @@ export async function runLinkPass(
     }
   }
 
+  // A library's render chunk → what it requires first, in the publication.
+  const chains = new Map(
+    libraries.flatMap((lib) => [...lib.renderDeps.values()].map((list) => [list.at(-1)!, list.slice(0, -1)] as const)),
+  );
   const entries = new Map<string, string>();
   const deps = new Map<string, readonly string[]>();
   for (const rb of linkable) {
@@ -285,7 +328,7 @@ export async function runLinkPass(
       continue;
     }
     entries.set(rb.route.pattern, fileName);
-    deps.set(rb.route.pattern, topologicalDeps(fileName, importsOf));
+    deps.set(rb.route.pattern, topologicalDeps(fileName, importsOf, chains));
   }
 
   return { chunks, entries, deps };

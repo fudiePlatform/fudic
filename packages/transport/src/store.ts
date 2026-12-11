@@ -195,26 +195,26 @@ export function createStore(config: StoreConfig): Store {
   const fromNetwork = async (target: Request | string, key: string, keep = true): Promise<Response> => {
     let pending = inFlight.get(key);
     if (pending === undefined) {
-      pending = net(typeof target === 'string' ? new Request(target) : target).finally(() => {
-        inFlight.delete(key);
-      });
+      // The download stays in flight until its copy is written: a caller that came in between
+      // would find neither, and download the same file again.
+      pending = net(typeof target === 'string' ? new Request(target) : target)
+        .then(async (master) => {
+          // What depended on who is asking is kept by no cache, whatever the policy (SDD-69
+          // §4.3), and a copy from when it did not depend on it goes too.
+          if (isPrivate(master)) await config.cache.delete(key, QUERY).catch(() => undefined);
+          // Caching is best-effort; serving is not. `status === 200` and not `ok`, because
+          // `cache.put` THROWS on a 206 and a `<video>` with a `Range` is enough to hit it; and
+          // the `catch` so that an exhausted quota cannot turn a good response into a network
+          // error (BUG-04 §4.4).
+          else if (keep && master.status === 200) await put(key, master.clone()).catch(() => undefined);
+          return master;
+        })
+        .finally(() => {
+          inFlight.delete(key);
+        });
       inFlight.set(key, pending);
     }
-    const master = await pending;
-    // What depended on who is asking is kept by no cache, whatever the policy (SDD-69 §4.3),
-    // and a copy from when it did not depend on it goes too.
-    if (isPrivate(master)) {
-      await config.cache.delete(key, QUERY).catch(() => undefined);
-      return master.clone();
-    }
-    // Caching is best-effort; serving is not. `status === 200` and not `ok`, because
-    // `cache.put` THROWS on a 206 and a `<video>` with a `Range` is enough to hit it; and
-    // the `catch` so that an exhausted quota cannot turn a good response into a network
-    // error (BUG-04 §4.4).
-    if (keep && master.status === 200) {
-      await put(key, master.clone()).catch(() => undefined);
-    }
-    return master.clone();
+    return (await pending).clone();
   };
 
   const store: Store = {

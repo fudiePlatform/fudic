@@ -260,6 +260,15 @@ describe('Store — the key is the URL (BUG-04)', () => {
     expect(await store.keys()).toEqual([URL_MAIN]);
   });
 
+  it('§6.4 a fresh copy replaces the one there, whoever asked for either', async () => {
+    let version = 0;
+    const { store } = varyingStore(() => varying(`v${++version}`));
+    await store.get(moduleRequest(), 'network-first', null);
+    await store.get(new Request(URL_MAIN, { headers: { accept: 'image/*' } }), 'network-first', null);
+    expect(await store.keys()).toEqual([URL_MAIN]);
+    expect(await (await store.get(URL_MAIN, 'cache-first', null)).text()).toBe('v2');
+  });
+
   it('§6.4 the entry budget therefore counts resources, not combinations', async () => {
     const { store } = varyingStore(() => varying('x'));
     await store.get(new Request(`${URL_MAIN}?a`, { headers: { origin: 'https://app.test' } }), 'cache-first', null);
@@ -280,6 +289,46 @@ describe('Store — the key is the URL (BUG-04)', () => {
     expect(calls, 'the two forms must be one key').toHaveLength(1);
     expect(await a.text()).toBe('once');
     expect(await b.text()).toBe('once');
+  });
+
+  it('SDD-93: a download stays in flight until its copy is written, so a caller in between waits for it', async () => {
+    // A modulepreload and its import: the second arrives once the network has answered the first
+    // and before the copy is in the cache. It must not download the file again.
+    const { cache, fake } = fakeCache();
+    let release!: () => void;
+    const writing = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let answered!: () => void;
+    const networkAnswered = new Promise<void>((resolve) => {
+      answered = resolve;
+    });
+    const put = cache.put.bind(cache);
+    cache.put = async (request, response) => {
+      answered();
+      await writing;
+      return put(request, response);
+    };
+    const calls: string[] = [];
+    const store = createStore({
+      cache,
+      net: async (request) => {
+        calls.push(request.url);
+        return new Response('piece');
+      },
+    });
+    const first = store.get(URL_MAIN, 'cache-first', null);
+    await networkAnswered;
+    // The network has answered, the copy is being written: nothing in the cache yet.
+    expect(fake.entries.size).toBe(0);
+    const second = store.get(URL_MAIN, 'cache-first', null);
+    release();
+    expect(await (await first).text()).toBe('piece');
+    expect(await (await second).text()).toBe('piece');
+    expect(calls).toEqual([URL_MAIN]);
+    // And once written, the next one is the cache's.
+    expect(await (await store.get(URL_MAIN, 'cache-first', null)).text()).toBe('piece');
+    expect(calls).toEqual([URL_MAIN]);
   });
 
   it('§6.6 the network leg gets the ORIGINAL request, headers included', async () => {

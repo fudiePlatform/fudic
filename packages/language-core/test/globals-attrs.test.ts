@@ -55,10 +55,8 @@ function check(body: string): readonly Complaint[] {
       return text === undefined ? undefined : ts.createSourceFile(f, text, v, true);
     },
     getDefaultLibFileName: () =>
-      posix.join(
-        ...ts.getDefaultLibFilePath(OPTIONS).split(/[\\/]/).slice(0, -1),
-        'lib.es2023.full.d.ts',
-      ),
+      // Forward slashes on every system, and the leading one kept: on Linux the folder is absolute.
+      posix.join(posix.dirname(ts.getDefaultLibFilePath(OPTIONS).replaceAll('\\', '/')), 'lib.es2023.full.d.ts'),
     writeFile: () => undefined,
     getCurrentDirectory: () => ROOT,
     getCanonicalFileName: (f) => f,

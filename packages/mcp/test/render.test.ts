@@ -417,6 +417,9 @@ describe('a component whose services an ancestor provides (finding 149)', () => 
     expect(answer.diagnostics?.[0]).toMatchObject({ code: 'FUD1430', message: expect.stringContaining('none is named after the case "guest"') });
     const named = await renderTool(project, checks(), queue, input({ component: 'acme-basket', services: 'cart', engine: 'browser' }), runners({ browser: { kind: 'no-services', asked: 'cart', groups: [] } }).deps);
     expect(named.diagnostics?.[0]).toMatchObject({ code: 'FUD1430', message: expect.stringContaining('has no services "cart"') });
+    // A component without a fixture: said on its own file.
+    const bare = await renderTool(project, checks(), queue, input({ component: 'acme-card', engine: 'browser' }), runners({ browser: { kind: 'no-services', groups: [] } }).deps);
+    expect(bare.diagnostics?.[0]).toMatchObject({ code: 'FUD1430', file: at('src/components/acme-card/acme-card.fud') });
   });
 });
 

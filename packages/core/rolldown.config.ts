@@ -66,6 +66,9 @@ const published = (pkg: string, piece: string): string =>
  */
 const PIECES: Readonly<Record<string, string>> = {
   hydrate: 'bundle/hydrate.ts',
+  // The rest of hydration — the capturer, the maps, the cascade, the observer — which `hydrate`
+  // asks for once the browser is idle: what is paid for before the paint is only the listeners.
+  start: 'src/hydrate/start.ts',
   'warm-sw': 'bundle/warm-sw.ts',
   'warm-preload': 'bundle/warm-preload.ts',
   parts: 'bundle/parts.ts',
@@ -115,6 +118,7 @@ const PIECES: Readonly<Record<string, string>> = {
  * CALLS it.
  */
 const FRONTIERS: Readonly<Record<string, string>> = {
+  'src/hydrate/start.ts': 'start',
   'src/hydrate/registry.ts': 'registry',
   'src/hydrate/live.ts': 'live',
   'src/signal.ts': 'signal',

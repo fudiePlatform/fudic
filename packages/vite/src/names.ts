@@ -33,6 +33,11 @@ export function chunkNameOf(fileName: string): string | null {
 export function chunkNamesOf(fileNames: readonly string[]): readonly string[] {
   const names: string[] = [];
   for (const fileName of fileNames) {
+    // A library's render chunk is named by its URL, which nothing derives: kept whole.
+    if (fileName.startsWith('/')) {
+      names.push(fileName);
+      continue;
+    }
     const name = chunkNameOf(fileName);
     if (name !== null) {
       names.push(name);

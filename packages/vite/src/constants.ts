@@ -146,10 +146,13 @@ export interface RuntimeEntries {
   readonly boot: string;
   readonly main: string;
   readonly pieces: readonly string[];
+  /**
+   * What the page raises at load past the coordinator's own closure: preloaded by the head at low
+   * priority, so only what starts the capturer competes with the first paint. Absent when it
+   * raises nothing, or has a worker.
+   */
+  readonly later?: readonly string[];
   readonly inline: string;
-  /** The `integrity` of `boot` and of `main` in a build (finding 128); absent in dev. */
-  readonly bootIntegrity?: string;
-  readonly mainIntegrity?: string;
 }
 
 /**

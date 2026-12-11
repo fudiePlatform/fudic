@@ -134,11 +134,12 @@ describe('config / configResolved', () => {
 });
 
 describe('resolveId', () => {
-  it('claims the virtual ids and ignores the rest', () => {
+  it('claims the virtual ids and ignores the rest', async () => {
     const p = setup('build');
-    expect(p.resolveId(MAIN_ID)).toBe(MAIN_ID);
-    expect(p.resolveId(WRAPPER_PREFIX + '/home')).toBe(WRAPPER_PREFIX + '/home');
-    expect(p.resolveId('./something.ts')).toBeNull();
+    // Asynchronous since a library's modules are resolved to their published URL (SDD-93 §4.1).
+    expect(await p.resolveId(MAIN_ID)).toBe(MAIN_ID);
+    expect(await p.resolveId(WRAPPER_PREFIX + '/home')).toBe(WRAPPER_PREFIX + '/home');
+    expect(await p.resolveId('./something.ts')).toBeNull();
   });
 });
 
@@ -149,9 +150,12 @@ describe('load — with and without sw.json', () => {
     await p.buildStart.call(ctx);
     const main = p.load(MAIN_ID);
     // It used to be `export {};` here, which made "no Service Worker" mean "no hydration".
-    // With no worker, the links name each chunk's graph, which the coordinator carries: the
-    // page never asks for the manifest (BUG-53 §4.3).
-    expect(main).toContain('warm: $warm({ graph: $graph }),');
+    // With no worker, the coordinator carries the graph of what the viewport warms and the
+    // page never asks for the manifest (BUG-53 §4.3). This one is asked for no tag to warm,
+    // so it carries no table and hands `install` no channel (SDD-93 §3.3).
+    expect(main).toContain('$hydrate({');
+    expect(main).not.toContain('$warm');
+    expect(main).not.toContain('$graphs');
     expect(main).not.toContain('fudic-routes.json');
     expect(main).not.toContain('registerRenderServiceWorker');
     // The home wrapper, and no Service Worker chunk. (The client chunks of the three

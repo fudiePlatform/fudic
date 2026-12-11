@@ -21,14 +21,8 @@ import type { RuntimeEntry } from '../src/runtime-entry.js';
  */
 export const install: RuntimeEntry<HydrationOptions>['install'] = installHydration;
 
-export {
-  installHydration,
-  READY_EVENT,
-  HYDRATED_EVENT,
-  type Hydration,
-  type HydrationOptions,
-  type HydratedDetail,
-} from '../src/hydrate/install.js';
+// `READY_EVENT` and `HYDRATED_EVENT` are `core/start`'s: it is the piece that dispatches them.
+export { installHydration, type Hydration, type HydrationOptions } from '../src/hydrate/install.js';
 
 /**
  * `isCellMark` and the six block ids are deliberately NOT re-exported here, and the fourth

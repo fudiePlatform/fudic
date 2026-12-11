@@ -28,6 +28,8 @@ export const LINK_DIR = 'sw/c';
 export const CLIENT_DIR = 'assets/h';
 
 export interface UrlResolver {
+  /** Tag prefix → the folder of the library that published it: what the resolver was given. */
+  readonly libs: Readonly<Record<string, string>>;
   /**
    * The route's own render chunk, or `null` when the Service Worker cannot render this
    * route at all — see `RouteRecord.deps`. A record with no `deps` is not a record with
@@ -79,24 +81,57 @@ export function hydrateNameOf(
   url: string,
   location: string,
 ): string | undefined {
-  const [head, tail] = new URL(urls.hydrateUrl('*'), location).href.split('*') as [string, string];
   const href = new URL(url, location).href;
-  return href.length > head.length + tail.length && href.startsWith(head) && href.endsWith(tail)
-    ? href.slice(head.length, -tail.length)
-    : undefined;
+  // The app's own chunks, then each library's: a name is found under the one that published it.
+  for (const pattern of [urls.hydrateUrl('*'), ...Object.values(urls.libs).map((dir) => `${dir}${LIBRARY_CLIENT}*.js`)]) {
+    const [head, tail] = new URL(pattern, location).href.split('*') as [string, string];
+    if (href.length > head.length + tail.length && href.startsWith(head) && href.endsWith(tail)) {
+      return href.slice(head.length, -tail.length);
+    }
+  }
+  return undefined;
 }
 
-export function createUrlResolver(base: string, build: string): UrlResolver {
+/** Where a published library keeps its hydration chunks and its render chunks, under its folder. */
+const LIBRARY_CLIENT = 'h/';
+const LIBRARY_RENDER = 'r/';
+
+/**
+ * A library's folder for `name`, or `undefined` when no library published it: the prefix of its
+ * tag (`ui-theme` → `ui`), past the locale's directory (`en/ui-theme`), looked up in `libs`.
+ */
+function libraryOf(libs: Readonly<Record<string, string>>, name: string): { readonly dir: string; readonly rest: string } | undefined {
+  const tag = name.slice(name.lastIndexOf('/') + 1);
+  const dash = tag.indexOf('-');
+  const dir = dash === -1 ? undefined : libs[tag.slice(0, dash)];
+  return dir === undefined ? undefined : { dir, rest: name };
+}
+
+export function createUrlResolver(
+  base: string,
+  build: string,
+  /**
+   * Tag prefix → the folder of the library that published those tags, once per version of it
+   * (`{ "ui": "/_fudic/0.0.0-3f2a91c0/ui/" }`). A tag of a library is found there and not
+   * under the app; absent, the app has no library.
+   */
+  libs: Readonly<Record<string, string>> = {},
+): UrlResolver {
   const chunk = (dir: string, name: string): string => join(base, `${dir}/${name}-${build}.js`);
   return {
+    libs,
     renderUrl(record: RouteRecord): string | null {
       return record.deps === undefined ? null : chunk(LINK_DIR, safeName(record.pattern));
     },
     depUrl(name: string): string {
-      return chunk(LINK_DIR, name);
+      // A dependency a library published is named by its URL, which is already whole.
+      if (name.startsWith('/')) return name;
+      const lib = libraryOf(libs, name);
+      return lib === undefined ? chunk(LINK_DIR, name) : `${lib.dir}${LIBRARY_RENDER}${lib.rest}.js`;
     },
     hydrateUrl(name: string): string {
-      return chunk(CLIENT_DIR, name);
+      const lib = libraryOf(libs, name);
+      return lib === undefined ? chunk(CLIENT_DIR, name) : `${lib.dir}${LIBRARY_CLIENT}${lib.rest}.js`;
     },
     dataUrl(pattern: string): string {
       return join(base, `${DATA_PREFIX}${pattern}`);

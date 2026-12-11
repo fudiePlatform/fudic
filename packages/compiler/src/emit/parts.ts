@@ -35,9 +35,6 @@ import { POLYFILL_NEEDS } from './polyfill.js';
  *   worker — which the host knows and the compiler does not, so the host records it.
  * - What goes INSIDE the page — the runtime with `?inline`, the import map, a `<style>` — is let in
  *   by the nonce of the response.
- * - A module `<script src>` of a prerendered page is served through a loader that creates the
- *   `fudic` policy to hand the browser its URL (`@fudic/transport`'s `static-page.ts`), so it
- *   needs the policy's name too. A classic one keeps the nonce and no loader.
  */
 export const HEAD_NEEDS = {
   // The registration hands the browser the worker's URL through the `fudic` policy (SDD-84 §4.6).
@@ -49,7 +46,7 @@ export const HEAD_NEEDS = {
   embeddedSheet: [{ loads: 'inline-style', piece: 'an embedded stylesheet' }],
   pageSheet: [{ loads: 'inline-style', piece: "the page's stylesheet" }],
   headScript: [{ loads: 'script', piece: 'a <script src> of the head' }],
-  headModule: [{ loads: 'script', piece: 'a <script src> of the head' }, ...TRUSTED_TYPES_NEEDS],
+  headModule: [{ loads: 'script', piece: 'a <script type="module" src> of the head' }],
   importMap: [{ loads: 'inline-script', piece: 'the import map' }],
 } as const satisfies Readonly<Record<string, readonly CspNeed[]>>;
 
@@ -59,7 +56,7 @@ export const HEAD_NEEDS = {
  */
 const BODY_NEEDS = {
   script: [{ loads: 'script', piece: 'a <script src> of the body' }],
-  module: [{ loads: 'script', piece: 'a <script src> of the body' }, ...TRUSTED_TYPES_NEEDS],
+  module: [{ loads: 'script', piece: 'a <script type="module" src> of the body' }],
   inlineScript: [{ loads: 'inline-script', piece: 'a <script> of the body' }],
 } as const satisfies Readonly<Record<string, readonly CspNeed[]>>;
 
@@ -648,9 +645,8 @@ export function writeRuntimeTags(
   const main = parted ? '<script type="module" async' : '<script type="module"';
   w.line('if (io.runtime !== undefined) {');
   w.indent();
-  // Subresource Integrity (finding 128): a build hands the hash of each entry it wrote, and the
-  // tag carries it; dev and a standalone render hand none, and then there is no attribute.
-  w.line("var $integrity = function (v) { return v ? ' integrity=\"' + v + '\"' : ''; };");
+  // No `integrity`: it would prove the entry and none of what it imports, every file is of this
+  // origin and named by its hash, and a `Link` cannot carry it, so `main` could not be hinted.
   // The `<link rel="alternate" hreflang>` of a page compiled for one of two or more locales
   // (SDD-58 §4.7): the wrapper composes them from the request's URL, and they go where the
   // runtime goes. Written only then, so every other page stays byte for byte what it was.
@@ -661,21 +657,25 @@ export function writeRuntimeTags(
   w.line("if (io.runtime.boot !== '') {");
   w.indent();
   w.line(
-    "head += '<script type=\"module\"' + $nonce + ' src=\"' + io.runtime.boot + '\"' + $integrity(io.runtime.bootIntegrity) + '></script>';",
+    "head += '<script type=\"module\"' + $nonce + ' src=\"' + io.runtime.boot + '\"></script>';",
   );
   w.dedent();
   w.line('}');
   if (hydrates && form === 'file') {
-    // One `<link>` per piece THIS route names, so the browser opens every connection while
-    // it is still reading the head instead of discovering them inside the coordinator.
-    // At low priority: none of them paints anything, and at the default they share the first
-    // round trips with the font and the sheets the first paint waits for. Measured on fudic.dev
-    // (Lighthouse, mobile): first paint 1.37 s with them high, 0.95 s low, and the page
-    // interactive at the same instant.
+    // One `<link>` for `main` and one per file it imports — what starts the capturer — so the
+    // browser opens every connection while it is still reading the head instead of discovering
+    // them inside the coordinator, and the `103` can name the same list. With no priority of their
+    // own: a gesture can come at any moment, and these are what catches it. No pieces is an app
+    // with a worker, which preloads nothing: `main` neither, or it would be downloaded twice.
     w.line(
-      "head += io.runtime.pieces.map(function (u) { return '<link rel=\"modulepreload\" fetchpriority=\"low\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
+      "head += (io.runtime.pieces.length === 0 ? [] : [io.runtime.main].concat(io.runtime.pieces)).map(function (u) { return '<link rel=\"modulepreload\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
     );
-    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';`);
+    // And what the page raises at load, chunk and graph, at low priority: it is needed once the
+    // browser is idle, and must not share the first round trips with what the first paint waits for.
+    w.line(
+      "if (io.runtime.later !== undefined) head += io.runtime.later.map(function (u) { return '<link rel=\"modulepreload\" fetchpriority=\"low\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
+    );
+    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"></script>';`);
   }
   if (hydrates && form === 'inline') {
     // The nonce, because an inline module is exactly what a strict `script-src` refuses
@@ -690,7 +690,7 @@ export function writeRuntimeTags(
     w.dedent();
     w.line('} else {');
     w.indent();
-    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"' + $integrity(io.runtime.mainIntegrity) + '></script>';`);
+    w.line(`head += '${main}' + $nonce + ' src="' + io.runtime.main + '"></script>';`);
     w.dedent();
     w.line('}');
   }

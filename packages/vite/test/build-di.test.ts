@@ -150,7 +150,20 @@ describe('the IoC modules in the build output', () => {
 
   it('leaves the tree builder in the bootstrap, reachable and not pruned', () => {
     const main = output.find((o) => o.fileName.startsWith('fudic-main-'))!;
-    expect(main.code).toContain('fud-ioc');
+    expect(main.code).toContain('installPage');
+    // The page's map is read by the rest of the runtime, which `main` asks for once the browser is
+    // idle (SDD-93 §3.5): reachable from it, by a static or a dynamic import.
+    const reached = new Set<string>();
+    const walk = (code: string, from: string): void => {
+      for (const [, spec] of code.matchAll(/["'](\.{1,2}\/[^"']+\.js)["']/gu)) {
+        const file = new URL(spec!, `https://x/${from}`).pathname.slice(1);
+        if (reached.has(file)) continue;
+        reached.add(file);
+        walk(output.find((o) => o.fileName === file)?.code ?? '', file);
+      }
+    };
+    walk(main.code!, main.fileName);
+    expect([...reached].some((file) => output.find((o) => o.fileName === file)?.code?.includes('fud-ioc'))).toBe(true);
     // Whatever chunk it ended up in, the bootstrap's import has to resolve to a file that
     // is still in the output — the prune runs after, and a 404 here is a dead page.
     for (const spec of main.code!.matchAll(/from\s*"(\.\/[^"]+\.js)"/gu)) {

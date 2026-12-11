@@ -220,8 +220,10 @@ describe('a generated workspace builds (criterion 13)', () => {
     expect(text.match(/rel="icon"/gu)).toHaveLength(1);
   });
 
-  it('emits the client chunk of the library component', () => {
-    expect(output.some((file) => /^assets\/h\/ui-card-.*\.js$/u.test(file.fileName))).toBe(true);
+  it('publishes the client chunk of the library component under the library’s folder', () => {
+    // SDD-93 §3.1: compiled once per version and shared by the origin, not the app's own asset.
+    expect(output.some((file) => /^_fudic\/[^/]+-[0-9a-f]{8}\/ui\/h\/ui-card\.js$/u.test(file.fileName))).toBe(true);
+    expect(output.some((file) => /^assets\/h\/ui-card-/u.test(file.fileName))).toBe(false);
   });
 
   it('wrote the dependency as workspace:*, and no link for it', () => {

@@ -71,12 +71,12 @@ npx fudic preview</code></pre>
 <p>Entre sus mensajes, <code>cloudflared</code> escribe la dirección del túnel, una distinta cada vez:</p>
 
 <pre class="output"><code>INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
-INF |  https://clerk-distributor-fountain-burns.trycloudflare.com                                |</code></pre>
+INF |  https://include-permitted-decreased-bandwidth.trycloudflare.com                           |</code></pre>
 
 <p>Ábrela en el navegador. En vez de tu app sale un aviso de Vite:</p>
 
-<pre class="output"><code>Blocked request. This host ("clerk-distributor-fountain-burns.trycloudflare.com") is not allowed.
-To allow this host, add "clerk-distributor-fountain-burns.trycloudflare.com" to `preview.allowedHosts` in vite.config.js.</code></pre>
+<pre class="output"><code>Blocked request. This host ("include-permitted-decreased-bandwidth.trycloudflare.com") is not allowed.
+To allow this host, add "include-permitted-decreased-bandwidth.trycloudflare.com" to `preview.allowedHosts` in vite.config.js.</code></pre>
 
 <p>La preview solo responde a los nombres que conoce, para que otra web no la use a tus espaldas. Permite los de los túneles:</p>
 
@@ -99,15 +99,15 @@ export default defineConfig(&#123;
 <p>Abre <a href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener">HTTP Observatory</a>, escribe el nombre del túnel (sin <code>https://</code>) y analízalo. La misma prueba se puede lanzar desde la terminal, con su API:</p>
 
 <ui-code>
-<pre><code>curl -s -X POST "https://observatory-api.mdn.mozilla.net/api/v2/scan?host=clerk-distributor-fountain-burns.trycloudflare.com"</code></pre>
+<pre><code>curl -s -X POST "https://observatory-api.mdn.mozilla.net/api/v2/scan?host=include-permitted-decreased-bandwidth.trycloudflare.com"</code></pre>
 </ui-code>
 
-<pre class="output"><code>&#123;"id":139816960, … ,"grade":"B+","score":80,"status_code":200,"tests_failed":1,"tests_passed":11,"tests_quantity":12&#125;</code></pre>
+<pre class="output"><code>&#123;"id":140057943, … ,"grade":"B+","score":80,"status_code":200,"tests_failed":1,"tests_passed":11,"tests_quantity":12&#125;</code></pre>
 
 <p>Una B+. La web dice qué test falla: <code>Strict-Transport-Security</code> no llega. Compruébalo:</p>
 
 <ui-code>
-<pre><code>curl -sI https://clerk-distributor-fountain-burns.trycloudflare.com/</code></pre>
+<pre><code>curl -sI https://include-permitted-decreased-bandwidth.trycloudflare.com/</code></pre>
 </ui-code>
 
 <p>La respuesta trae la CSP, <code>referrer-policy</code> y las tres <code>cross-origin-…</code>, pero no <code>strict-transport-security</code>. Cloudflare habla HTTPS con el navegador y HTTP con tu preview, y Fudic solo manda HSTS por HTTPS. Por HTTP no tendría sentido, porque cualquiera en medio podría quitarla. La terminal de la preview ya lo había avisado con la primera petición del túnel:</p>
@@ -127,11 +127,11 @@ export default defineConfig(&#123;
 <p>Actívalo solo cuando la app esté detrás de un proxy en el que confíes, como aquí. Para la preview, constrúyela y sírvela otra vez, y repite el análisis:</p>
 
 <ui-code>
-<pre><code>pnpm build
+<pre><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
-<pre class="output"><code>&#123;"id":139817120, … ,"grade":"A+","score":150,"status_code":200,"tests_failed":0,"tests_passed":12,"tests_quantity":12&#125;</code></pre>
+<pre class="output"><code>&#123;"id":140058041, … ,"grade":"A+","score":150,"status_code":200,"tests_failed":0,"tests_passed":12,"tests_quantity":12&#125;</code></pre>
 
 <p>Un A+ con 150, y los doce tests pasados. Observatory suma por encima de 100 lo que va más allá del mínimo, y casi todo lo pone la plantilla de <code>page.headers</code>: la CSP con <code>default-src 'none'</code>, las tres <code>Cross-Origin-…</code>, <code>Referrer-Policy</code> y <code>frame-ancestors</code>. Los 15 puntos que faltan hasta su máximo son la integridad de los scripts, la lista de precarga de HSTS y las cookies, y por qué no se suman lo cuenta <a href="/docs/security/headers#observatory">Las cabeceras</a>.</p>
 

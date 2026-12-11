@@ -57,6 +57,11 @@ export type ChunkResolution =
        * which deposits the graph itself and must not be shadowed by a preload.
        */
       readonly embedsGraph?: boolean;
+      /**
+       * Tag prefix → the folder of the library that published those tags, for the libraries
+       * this route hydrates from. Absent when it uses none, and then there is no table.
+       */
+      readonly libs?: Readonly<Record<string, string>>;
     }
   | { readonly mode: 'dev'; readonly urlPrefix: string };
 
@@ -89,6 +94,11 @@ export interface RouteFacts {
    * part of what the route needs, and the name is the hash of the source.
    */
   readonly warms?: readonly string[];
+  /**
+   * What the page raises at load (`routeLoadTags`), whose files its head preloads: the table
+   * leaves them out, so no file is named twice.
+   */
+  readonly loads?: readonly string[];
 }
 
 /**
@@ -99,7 +109,8 @@ export interface RouteFacts {
 export const GRAPH_TOKEN = '__fudic_graph__:';
 
 /** The literal of `tags` as the coordinator's source writes it. */
-export const graphToken = (tags: readonly string[]): string => JSON.stringify(`${GRAPH_TOKEN}${tags.join(',')}`);
+export const graphToken = (tags: readonly string[], loads: readonly string[] = []): string =>
+  JSON.stringify(`${GRAPH_TOKEN}${tags.join(',')}|${loads.join(',')}`);
 
 /** The placeholder in any quoting a minifier may have chosen, with its tags. */
 export const GRAPH_TOKEN_RE = /(["'`])__fudic_graph__:([^"'`]*)\1/gu;
@@ -185,18 +196,18 @@ function coordinatorName(source: string): string {
  */
 function coordinatorSource(facts: RouteFacts, params: CoordinatorParams): string {
   const { chunks, pieces } = params;
-  const wanted: Array<readonly [PieceRef, string]> = [
-    [pieces.hydrate, '$hydrate'],
-    [pieces.warm, '$warm'],
-  ];
+  const embeds = chunks.mode === 'build' && chunks.embedsGraph === true;
+  // A page with no worker whose every component comes up at load has nothing for the viewport
+  // to warm: their files are in its head already. No table, no channel and no piece for it.
+  const warmsNothing = embeds && (facts.warms ?? []).length === 0;
+  const graph = embeds && !warmsNothing ? (facts.warms ?? []) : undefined;
+  const wanted: Array<readonly [PieceRef, string]> = [[pieces.hydrate, '$hydrate']];
+  if (!warmsNothing) wanted.push([pieces.warm, '$warm']);
   // Named only when the route publishes a map: then, and only then, does the piece exist for
   // this route — not downloaded, not preloaded, not precached on its account.
   if (facts.injects) wanted.push([pieces.di, '$di']);
   if (facts.parted === true) wanted.push([pieces.parts, '$parts']);
   if (chunks.mode === 'build') wanted.push([pieces.urls, '$resolver']);
-  // The name of a chunk off its URL travels in the same piece as the arithmetic (BUG-53 §3).
-  const graph = chunks.mode === 'build' && chunks.embedsGraph === true ? (facts.warms ?? []) : undefined;
-  if (graph !== undefined) wanted.push([{ from: pieces.urls.from, name: 'hydrateNameOf' }, '$nameOf']);
 
   // ONE statement per source. In a build every piece is its own URL and this changes nothing;
   // in dev two of them come out of `@fudic/core`, and two imports of one module would be a
@@ -215,7 +226,13 @@ function coordinatorSource(facts: RouteFacts, params: CoordinatorParams): string
       `// The folder and the build id: the two facts of this application, in the one module`,
       `// that is allowed to hold them (§1.5 rule 3). The id is substituted in generateBundle`,
       `// like every other token — same length, so the source map still describes this.`,
-      `const $urls = $resolver(${JSON.stringify(chunks.base)}, ${JSON.stringify(BUILD_TOKEN)});`,
+      ...(chunks.libs === undefined
+        ? [`const $urls = $resolver(${JSON.stringify(chunks.base)}, ${JSON.stringify(BUILD_TOKEN)});`]
+        : [
+            `// The libraries this route hydrates from, each published once for every app of the origin.`,
+            `const $libs = ${JSON.stringify(chunks.libs)};`,
+            `const $urls = $resolver(${JSON.stringify(chunks.base)}, ${JSON.stringify(BUILD_TOKEN)}, $libs);`,
+          ]),
       chunks.dir === undefined
         ? `const $chunk = (tag) => $urls.hydrateUrl(tag);`
         : `const $chunk = (tag) => $urls.hydrateUrl(${JSON.stringify(chunks.dir)} + tag);`,
@@ -227,11 +244,9 @@ function coordinatorSource(facts: RouteFacts, params: CoordinatorParams): string
         `// them. Written into this module by the build, for this route's tags only — the page`,
         `// never downloads the manifest, which holds the graph of every tag of the application.`,
         `// Same build as this file by construction: both carry its id.`,
-        `const $graphs = JSON.parse(${graphToken(graph)});`,
-        `const $graph = (url) => {`,
-        `  const name = $nameOf($urls, url, document.baseURI);`,
-        `  return Promise.resolve((name === undefined ? undefined : $graphs[name]) ?? []);`,
-        `};`,
+        `// By the tag the channel is asked for, and nothing the head preloads already; what any of`,
+        `// them loads goes once, under "*".`,
+        `const $graphs = JSON.parse(${graphToken(graph, facts.loads ?? [])});`,
       );
     }
   } else {
@@ -255,7 +270,9 @@ function coordinatorSource(facts: RouteFacts, params: CoordinatorParams): string
     `$hydrate({`,
     `  root: document,`,
     `  resolveChunk: $chunk,`,
-    graph === undefined ? `  warm: $warm(),` : `  warm: $warm({ graph: $graph }),`,
+    ...(warmsNothing
+      ? []
+      : [graph === undefined ? `  warm: $warm(),` : `  warm: $warm({ graphs: $graphs }),`]),
     // The injection tree has to stand before the first component wakes up. The runtime stands
     // it from the map and the seed the page published, read into memory with the rest of its
     // blocks (SDD-70 §4.4) — after the last part, on a page in parts — and holds every chunk

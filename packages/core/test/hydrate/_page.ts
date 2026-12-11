@@ -8,6 +8,20 @@
  */
 
 import { type TagMap } from '../../src/hydrate/maps.js';
+import { startHydration } from '../../src/hydrate/start.js';
+
+/**
+ * The runtime up as soon as it is installed: an idle that has already come, and the rest of the
+ * runtime at hand instead of behind an `import()` the test would have to wait for. What these
+ * options leave to test is what the runtime does once it works; WHEN it starts working is
+ * `install-idle.test.ts`'s question.
+ */
+export const START_NOW = {
+  idle: (start: () => void): void => {
+    start();
+  },
+  importStart: async (): Promise<typeof startHydration> => startHydration,
+} as const;
 import { allInstances, type ElementRegistry } from '../../src/hydrate/registry.js';
 
 export interface PagePayload {

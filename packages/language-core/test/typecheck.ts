@@ -288,7 +288,7 @@ const BARE_ANCHOR = resolve(fileURLToPath(new URL('../../http/src/index.ts', imp
  */
 const DOM_ANCHOR = resolve(fileURLToPath(new URL('../../core/src/index.ts', import.meta.url)));
 /** The only stretch of the disk a bare specifier may land in. */
-const PACKAGES = posix.join(...resolve(fileURLToPath(new URL('../..', import.meta.url))).split(/[\\/]/));
+const PACKAGES = resolve(fileURLToPath(new URL('../..', import.meta.url))).replaceAll('\\', '/');
 
 /**
  * One module specifier, resolved by hand: `'./app-badge.fud'` must find `app-badge.fud.ts` in
@@ -319,7 +319,8 @@ function resolveLiteral(
 
 /** A compiler host over the in-memory map, with the module resolution of `resolveLiteral`. */
 function hostFor(files: ReadonlyMap<string, string>): ts.CompilerHost {
-  const libDir = posix.join(...dirname(ts.getDefaultLibFilePath({})).split(/[\\/]/));
+  // Forward slashes on every system, and the leading one kept: on Linux the folder is absolute.
+  const libDir = dirname(ts.getDefaultLibFilePath({})).replaceAll('\\', '/');
   const onDisk = (fileName: string): boolean => fileName.includes('lib.') || fileName.startsWith(PACKAGES);
 
   const read = (fileName: string): string | undefined =>

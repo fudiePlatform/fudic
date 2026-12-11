@@ -48,7 +48,7 @@ import {
   discoverReactiveRoutes,
   iocChunkName,
   iocId,
-  routeEagerTags,
+  routeLoadTags,
   routeWarmTags,
   routeHydrates,
   routeNameLookup,
@@ -130,13 +130,13 @@ import {
 import { checkLinks } from './link-check.js';
 import { checkPeers } from './peer-check.js';
 import { readSwConfig, type ResolvedSwConfig } from './swconfig.js';
-import { fillIntegrity, IntegrityTable } from './sri.js';
 import { baselineTarget, nodeConfigIo, readProject, type ProjectResult } from './config.js';
 import { ProjectStyleChains } from './styles.js';
 import { nodeGuideFs, nodePackageFs } from '@fudic/resolve';
 import { CONFIG_FILE, HEADERS_FILES, readHeaders, type CspNeed, type HeadersRead, type ServeConfig } from '@fudic/config';
 import { LinkedAssets } from './linked-assets.js';
 import { runLinkPass, safeName, type LinkResult } from './link.js';
+import { libraryTable, librarySources, nodeLibraryFs, publishLibraries, type PublishedLibrary } from './library.js';
 import { runEdgePass, type EdgeExtras } from './edge.js';
 import { buildServiceWorker } from './swbuild.js';
 import { emitPlan, type NestedArtifact, type NestedOutputOptions } from './nested.js';
@@ -349,9 +349,6 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
   let appId = '';
   /** Where the edge pass writes and the preview reads the server bundle (`edgeDir`). */
   let edgeDir = '';
-  /** The entries each head names with an integrity placeholder, and the id their names carry. */
-  let integrity = new IntegrityTable();
-  let lastBuildId = '';
   /**
    * The workbench's own build (SDD-82 §4.7): a build or a preview in a process where the bench is
    * installed. Its routes and functions answer the bench's criteria with their fixtures, and its
@@ -623,6 +620,28 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
    * included (SDD-71 §4.5), and not only when the app declares a `.fudapi` of its own.
    */
   const linkApi = (): typeof browserApi | undefined => (api.sources.length > 0 ? browserApi : undefined);
+  /**
+   * What the pass of a library is handed for `fudic:<id>`: the app's module when the app knows
+   * the id, else the library's own. A library compiles every pipe it has, used by the app or
+   * not, and the pipes of a library another library brings are no dependency of the app. Only a
+   * contract with nothing to implement: one with halves registers them in the app's root.
+   * Read once per build, a project per library.
+   */
+  const libraryApi = (): ((id: string, libRoot: string) => string | undefined) => {
+    const projects = new Map<string, ApiProject>();
+    return (tagged, libRoot) => {
+      const known = browserApi(tagged);
+      const id = idWithoutLocale(tagged);
+      if (known !== undefined || !id.startsWith(API_SCHEME)) return known;
+      const project = projects.get(libRoot) ?? new ApiProject(libRoot);
+      projects.set(libRoot, project);
+      const bare = id.slice(API_SCHEME.length);
+      const source = project.source(bare);
+      if (source === undefined || !nothingToImplement(source)) return undefined;
+      const i18n = compileFor(localeOf(tagged));
+      return project.module(bare, 'browser', { base, ...(i18n !== undefined ? { i18n } : {}) });
+    };
+  };
   const linkCheckIo = nodeLinkCheckIo();
   const runtimeFs = nodeRuntimeFs();
   /**
@@ -687,16 +706,40 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     };
   };
   /**
-   * Route pattern → what its page hydrates at LOAD, by the name the runtime asks for it, the
-   * locale's directory included (BUG-53 §4.3). Filled with the coordinators, and only in a
-   * build with no worker: with one the head preloads nothing.
+   * Route pattern → what its page raises at LOAD (`routeLoadTags`), by the name the runtime asks
+   * for it, the locale's directory included. Filled with the coordinators, and only in a build
+   * with no worker: with one the head preloads nothing.
    */
-  let eagerByPattern = new Map<string, readonly string[]>();
+  let loadByPattern = new Map<string, readonly string[]>();
+  /**
+   * The libraries of the chain, each compiled once and published under `/_fudic/` (§4.1 of the
+   * library's publication), in dependency order. Empty in dev: there a library's components are
+   * served from their source, as the app's are.
+   */
+  let libraries: readonly PublishedLibrary[] = [];
+  /** The tags a library published: the app emits no chunk of its own for them. */
+  let libraryTags: ReadonlySet<string> = new Set();
+  /** Absolute path of a library's browser module → its published URL. */
+  let libraryModules: ReadonlyMap<string, string> = new Map();
+  /** The tag prefix → library folder of the tags a route can hydrate. */
+  const libsFor = (tags: readonly string[]): Readonly<Record<string, string>> => libraryTable(libraries, tags);
   /** Source → the id it is emitted under, so one combination produces one chunk. */
   const coordinatorIds = new Map<string, string>();
   /** Id → source, for `load`. The inverse of the map above, kept rather than searched. */
   const coordinatorSources = new Map<string, string>();
 
+  /**
+   * What the runtime asks for once the browser is idle, by every page that hydrates: `core/start`,
+   * which `core/hydrate` imports with `import()`, and what it imports itself. Not what the
+   * coordinator already loads, which the head names at normal priority.
+   */
+  const idlePieces = (coordinatorSource: string): readonly string[] => {
+    const start = pieceUrl(runtime, '@fudic/core', 'start');
+    const piece = start === undefined ? undefined : runtime.byUrl.get(start);
+    if (start === undefined || piece === undefined) return [];
+    const head = new Set(loadedPieces(coordinatorSource, runtime));
+    return [start, ...loadedPieces(piece.code, runtime)].filter((url) => !head.has(url));
+  };
   /**
    * What a route's head is handed about the runtime in a BUILD (SDD-45 §3.6, §4.5).
    *
@@ -715,16 +758,16 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
    * embedded module ends up with the same build id as the one on disk.
    */
   const runtimeEntriesFor = (pattern: string): RuntimeEntries => {
-    const entries = runtimeUrlsFor(pattern);
-    return { ...entries, bootIntegrity: integrity.placeholder(entries.boot), mainIntegrity: integrity.placeholder(entries.main) };
-  };
-  const runtimeUrlsFor = (pattern: string): RuntimeEntries => {
     const coordinator = coordinators.get(pattern) ?? null;
     // A route with nothing to hydrate still registers the worker — fudic is offline-first,
     // and the first visit to a static route must not leave the app with none — unless the
     // project has no worker at all, and then there is nothing to register (§4.11).
     if (coordinator === null) return runtimeUrls(base, '', [], '', swConfig !== null);
-    return runtimeUrls(
+    // What it raises at load, chunk and graph, filled by the bundle once that graph exists: in
+    // the head at low priority, and not in the `103`, which has no priority to say it with.
+    const low = swConfig === null ? [...idlePieces(coordinator.source), ...(loadByPattern.has(pattern) ? [eagerToken(pattern)] : [])] : [];
+    const later = low.length === 0 ? {} : { later: low };
+    const entries = runtimeUrls(
       base,
       coordinator.name,
       // **No preloads when this application has a Service Worker**, and it is measured rather
@@ -740,17 +783,12 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // ONE uncontrolled load — a round trip against a duplicated download of every piece,
       // every load, forever.
       //
-      // Without one, the head also preloads what the page hydrates at LOAD, chunk and graph
-      // (BUG-53 §4.3), through a token the bundle fills once that graph exists.
-      swConfig === null
-        ? [
-            ...loadedPieces(coordinator.source, runtime),
-            ...(eagerByPattern.has(pattern) ? [eagerToken(pattern)] : []),
-          ]
-        : [],
+      // Without one, what starts the capturer: the coordinator's own closure.
+      swConfig === null ? loadedPieces(coordinator.source, runtime) : [],
       coordinator.source,
       swConfig !== null,
     );
+    return { ...entries, ...later };
   };
 
   /**
@@ -1660,8 +1698,27 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // link pass and the edge pass — and a route whose head named a different module in each
       // would be a page that disagrees with itself depending on who rendered it.
       coordinators = new Map();
-      eagerByPattern = new Map();
+      loadByPattern = new Map();
       coordinatorIds.clear();
+      // The libraries first: a coordinator names the folder of each one it hydrates from, and
+      // that folder is the print of what the library compiled to. Each in its own pass, in
+      // dependency order, with what the app gives every compile (its styles, its languages).
+      libraries = isDev
+        ? []
+        : await publishLibraries(librarySources(root, nodeLibraryFs(), io), {
+            io,
+            styles: projectStyles,
+            assets: linked,
+            // Set when the config is resolved, before any build starts.
+            locale: localeContext()!,
+            nested,
+            runtime,
+            reporter,
+            alias: resolveAlias,
+            api: libraryApi(),
+          });
+      libraryTags = new Set(libraries.flatMap((lib) => lib.source.components.map((comp) => comp.tag)));
+      libraryModules = new Map(libraries.flatMap((lib) => [...lib.moduleUrls]));
       if (!isDev) {
         const { missing } = coordinatorParams({ mode: 'build', base });
         await report(this, missing.map((name) => FUD0801({ name })));
@@ -1669,22 +1726,34 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           if (rb.decision.mode === 'excluded') continue;
           // A locale's coordinator resolves its chunks under the locale's directory (SDD-58).
           const dir = chunkDir(rb.locale, locales);
-          const { params } = coordinatorParams({ mode: 'build', base, ...(dir === '' ? {} : { dir }) });
+          // A tag a library published is found in that library's folder (§3.2 of the publication).
+          const libs = libsFor(routeWarmTags(rb.absPath, io, rb.route.pattern));
+          const { params } = coordinatorParams({
+            mode: 'build',
+            base,
+            ...(dir === '' ? {} : { dir }),
+            ...(Object.keys(libs).length === 0 ? {} : { libs }),
+          });
+          // What comes up at load goes in the `103` and the head, and only the rest is warmed by
+          // the viewport: one set decides both, so no file is named in two places.
+          const load = routeLoadTags(rb.absPath, io, rb.route.pattern).map((tag) => `${dir}${tag}`);
+          const raised = new Set(load);
           const coordinator = coordinatorFor(
             {
               hydrates: routeHydrates(rb.absPath, io),
               injects: routeUsesDi(rb.absPath, io),
               parted: routeInParts(rb.absPath, io),
               // Only read with no worker: then the coordinator carries their graph.
-              warms: routeWarmTags(rb.absPath, io, rb.route.pattern).map((tag) => `${dir}${tag}`),
+              warms: routeWarmTags(rb.absPath, io, rb.route.pattern)
+                .map((tag) => `${dir}${tag}`)
+                .filter((tag) => !raised.has(tag)),
+              // And what it raises at load: the head preloads their files, so the table does not.
+              loads: load,
             },
             params,
           );
           coordinators.set(rb.route.pattern, coordinator);
-          if (coordinator !== null && swConfig === null) {
-            const eager = routeEagerTags(rb.absPath, io, rb.route.pattern);
-            if (eager.length > 0) eagerByPattern.set(rb.route.pattern, eager.map((tag) => `${dir}${tag}`));
-          }
+          if (coordinator !== null && swConfig === null && load.length > 0) loadByPattern.set(rb.route.pattern, load);
           if (coordinator === null || coordinatorIds.has(coordinator.source)) continue;
           // One emit per distinct SOURCE: that is what makes «same needs, same file» a
           // property of the build rather than something to check afterwards.
@@ -1765,6 +1834,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       for (const locale of chunkLocales) {
         const dir = chunkDir(locale, locales);
         for (const comp of discoverComponents(pages(), io)) {
+          // A library's component has its chunk in the library's publication, not in the app.
+          if (libraryTags.has(comp.tag)) continue;
           this.emitFile({
             type: 'chunk',
             id: localized(clientId(comp.path), locale),
@@ -1815,7 +1886,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       }
     },
 
-    resolveId(id, importer) {
+    async resolveId(id, importer) {
       if (
         id === MAIN_ID ||
         id.startsWith(`${MAIN_ID}?`) ||
@@ -1874,6 +1945,19 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       ) {
         // Per importer, so it is never a shared chunk: see `shimIdFor`.
         return shimIdFor(id, importer);
+      }
+      // A browser module a library exports, imported by the app: it leaves as the URL of the
+      // library's publication, so the app and the library's components share one instance of it.
+      // Asked only of a specifier that names a library: anything else resolves as it always has.
+      if (
+        libraryModules.size > 0 &&
+        !forTheWorker &&
+        importer !== undefined &&
+        libraries.some((lib) => id === lib.source.name || id.startsWith(`${lib.source.name}/`))
+      ) {
+        const resolved = await this.resolve(id, importer, { skipSelf: true });
+        const url = resolved === null || resolved.external !== false ? undefined : libraryModules.get(slash(resolved.id));
+        if (url !== undefined) return { id: url, external: 'absolute' };
       }
       // A module compiled for a locale hands it on (SDD-58 §4.6): every `.fud`, and every
       // `.ts`/`.js` of the project outside `node_modules`, is that locale's module too. A
@@ -2169,18 +2253,6 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       await settleCheck(this);
     },
 
-    /**
-     * The integrity of each entry, now that it is on disk (finding 128): over its placeholder in
-     * every page and chunk of the build and of the edge.
-     */
-    writeBundle() {
-      if (isDev || lastBuildId === '') return;
-      const missing = fillIntegrity([outDir, edgeDir], integrity, (url) =>
-        join(outDir, url.slice(base.length).split(BUILD_TOKEN).join(lastBuildId)),
-      );
-      for (const url of missing) this.warn(`fudic: ${url} was not written, so its <script integrity> cannot be filled`);
-      integrity = new IntegrityTable();
-    },
     async generateBundle(_outputOptions, bundle) {
       // Every file name this build produces. The declared `shell` is checked against it
       // at the end: an entry that does not exist is a BUILD diagnostic (BUG-01 §4.4),
@@ -2208,6 +2280,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
               reporter,
               localeContext(),
               linkApi(),
+              libraries,
             );
       // A nested build's output is emitted as an ASSET, so nothing writes its `.map` or
       // appends its `sourceMappingURL` unless we do (BUG-05 §4.3).
@@ -2345,7 +2418,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //    under `/assets/`, a change to `@fudic/transport` moves no file name at all. An
       //    id derived from names would then never move — and a browser that never sees a
       //    new SW never purges the old caches (BUG-03 §4.3).
-      const buildId = (lastBuildId = createHash('sha256')
+      const buildId = createHash('sha256')
         .update([...Object.keys(bundle), ...link.chunks.map((c) => c.fileName)].sort().join('|'))
         .update(sw === null ? '' : `|${sw.fileName}|${sw.code}`)
         // And what the worker reads besides its code (finding 92): `fudic-routes.json` has a fixed
@@ -2355,7 +2428,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         .update(JSON.stringify(builds.map((b) => [b.route.pattern, b.decision, b.analysis.strategy])))
         .update(JSON.stringify(manifestHeadersOf(appHeaders.config)))
         .digest('hex')
-        .slice(0, BUILD_ID_LENGTH));
+        .slice(0, BUILD_ID_LENGTH);
       // Substituted in the SW's code before it is emitted. A surviving token produces caches
       // called `shell-<token>` that `isStaleCache` never purges — silently, forever. That is
       // what §6.4 exists to catch.
@@ -2513,8 +2586,16 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         Object.entries(bundle).flatMap(([key, item]) => (item.type === 'chunk' ? [[key, item.code] as const] : [])),
       );
       const deferred = deferredPieces(runtime);
+      // What the hydration runtime loads the first time it hydrates anything is the same for
+      // every tag: named once in the manifest, and left out of each tag's list.
+      const hydrateRuntime = [...deferred].toSorted((a, b) => a.localeCompare(b));
+      const runtimeOnce = new Set(hydrateRuntime);
       const resolver = createUrlResolver(base, buildId);
       const filesOf = new Map<string, readonly string[]>();
+      /** Tag → its chunk and the chunks it imports, as URLs: its graph without the pieces. */
+      const chunkFilesOf = new Map<string, readonly string[]>();
+      /** Tag → the published pieces its first hydration loads. */
+      const piecesOf = new Map<string, readonly string[]>();
       for (const [key, item] of Object.entries(bundle)) {
         // A locale's chunk is `x.fud?client&locale=en`, and the runtime asks for it as
         // `en/<tag>` (SDD-58 §4.6): filed under that name, or the worker warms another file.
@@ -2538,15 +2619,36 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         const pieces = [...new Set([...linkedPieces([code], runtime).map((p) => p.url), ...deferred])].toSorted(
           (a, b) => a.localeCompare(b),
         );
-        if (pieces.length > 0) {
-          hydratePieces[tag] = pieces;
+        const own = pieces.filter((url) => !runtimeOnce.has(url));
+        if (own.length > 0) {
+          hydratePieces[tag] = own;
         }
-        // The whole graph as URLs, for the head of a page that hydrates this tag at load.
-        filesOf.set(tag, [
-          resolver.hydrateUrl(tag),
-          ...deps.map((fileName) => resolver.assetUrl(fileName)),
-          ...pieces,
-        ]);
+        const chunkFiles = [resolver.hydrateUrl(tag), ...deps.map((fileName) => resolver.assetUrl(fileName))];
+        chunkFilesOf.set(tag, chunkFiles);
+        piecesOf.set(tag, pieces);
+        // The whole graph as URLs, for the head of a page that raises this tag at load.
+        filesOf.set(tag, [...chunkFiles, ...pieces]);
+      }
+      // A library's tags, from its own publication: its chunk, what it imports there and in
+      // earlier libraries, and the pieces under all of it. Absolute URLs, like the pieces, so
+      // the manifest names them as they are.
+      const libraryCode = new Map(
+        libraries.flatMap((lib) => [...lib.files].map(([fileName, code]) => [`${lib.dir}${fileName}`, code] as const)),
+      );
+      for (const lib of libraries) {
+        for (const [name, deps] of lib.hydrateDeps) {
+          if (name.endsWith(IOC_SUFFIX)) continue;
+          const own = `${lib.dir}h/${name}.js`;
+          const code = [own, ...deps].map((url) => libraryCode.get(url) ?? '');
+          const pieces = [...new Set([...linkedPieces(code, runtime).map((p) => p.url), ...deferred])].toSorted((a, b) =>
+            a.localeCompare(b),
+          );
+          const listed = [...deps, ...pieces.filter((url) => !runtimeOnce.has(url))];
+          if (listed.length > 0) hydratePieces[name] = listed;
+          chunkFilesOf.set(name, [own, ...deps]);
+          piecesOf.set(name, pieces);
+          filesOf.set(name, [own, ...deps, ...pieces]);
+        }
       }
 
       // 3b-ter. The head of a page with no worker preloads what that page hydrates at LOAD,
@@ -2557,10 +2659,11 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //     every pass that renders a head. Not what the head already preloads for the
       //     coordinator, so no URL is named twice.
       const eagerFiles = new Map(
-        [...eagerByPattern].map(([pattern, tags]) => {
-          // A route is in `eagerByPattern` only when it has a coordinator.
-          const head = new Set(loadedPieces(coordinators.get(pattern)!.source, runtime));
-          // And every eager tag hydrates, so it has a chunk and a graph (`fud-eager` §4.5).
+        [...loadByPattern].map(([pattern, tags]) => {
+          // A route is in `loadByPattern` only when it has a coordinator.
+          const source = coordinators.get(pattern)!.source;
+          const head = new Set([...loadedPieces(source, runtime), ...idlePieces(source)]);
+          // And every tag raised at load hydrates, so it has a chunk and a graph.
           const files = tags.flatMap((tag) => filesOf.get(tag)!);
           return [eagerToken(pattern), [...new Set(files)].filter((url) => !head.has(url))] as const;
         }),
@@ -2577,17 +2680,32 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //     which holds the graph of every tag of the application. The literal is JSON text.
       //     Every tag a route warms has a chunk: its components and its own client half are
       //     emitted for every route that is not excluded, and only those get a coordinator.
-      const graphLiteral = (tags: string): string =>
-        JSON.stringify(
-          JSON.stringify(
-            Object.fromEntries(
-              tags
-                .split(',')
-                .filter((tag) => tag !== '')
-                .map((tag) => [tag, filesOf.get(tag)!.slice(1)]),
-            ),
-          ),
+      //     The pieces go once, under `"*"`, and the channel adds them to the graph of any tag:
+      //     every chunk hydrates on the same runtime, so they are the one list every entry
+      //     repeated.
+      //     And nothing the head already preloads: what the runtime asks for at idle, and the
+      //     files of what the page raises at load (the token's second list).
+      const idleAll = idlePieces('');
+      const graphLiteral = (list: string): string => {
+        const [warmList = '', loadList = ''] = list.split('|');
+        const tags = warmList.split(',').filter((tag) => tag !== '');
+        const preloaded = new Set([
+          ...idleAll,
+          ...loadList.split(',').filter((tag) => tag !== '').flatMap((tag) => filesOf.get(tag) ?? []),
+        ]);
+        const fresh = (url: string): boolean => !preloaded.has(url);
+        const pieces = [...new Set(tags.flatMap((tag) => piecesOf.get(tag)!))]
+          .filter(fresh)
+          .toSorted((a, b) => a.localeCompare(b));
+        const entries = tags.flatMap((tag) => {
+          const files = chunkFilesOf.get(tag)!.slice(1).filter(fresh);
+          // Keyed as the channel is asked: the tag, without the directory of its language.
+          return files.length === 0 ? [] : [[tag.slice(tag.lastIndexOf('/') + 1), files] as const];
+        });
+        return JSON.stringify(
+          JSON.stringify(Object.fromEntries([...(pieces.length === 0 ? [] : [['*', pieces] as const]), ...entries])),
         );
+      };
       // Inside a coordinator, and inside a head that inlines one, where the source is itself a
       // string literal and the placeholder's quotes arrive escaped.
       const fillGraph = (code: string): string =>
@@ -2694,6 +2812,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
             // piece nobody copies is a 404 on the first navigation the worker tries to
             // render — offline, where there is no server to fall through to.
             ...(swCode === null ? [] : [swCode]),
+            // And the libraries' publications, which name pieces the app's own code may not.
+            ...libraryCode.values(),
           ],
           runtime,
         ),
@@ -2710,6 +2830,13 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         this.emitFile({ type: 'asset', fileName: file.fileName, source: file.code });
         emitted.add(file.fileName);
       }
+      // 3c-ter. Each library's publication, whole, in this `dist` as in every other: the same
+      //     bytes at the same URL, so any app deploys first.
+      for (const [url, code] of libraryCode) {
+        const fileName = url.slice(1);
+        this.emitFile({ type: 'asset', fileName, source: code });
+        emitted.add(fileName);
+      }
 
       // 4. The manifest: the one contract, emitted at a fixed URL.
       const unlinked: FudDiagnostic[] = [];
@@ -2721,7 +2848,6 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // bundled into the app) and the published pieces under all of them (a linked runtime).
       const hintItems = bundleItems(bundle);
       const hintsOf = (rb: RouteBuild): readonly string[] => {
-        const boot = runtimeEntriesFor(rb.route.pattern).boot.split(BUILD_TOKEN).join(buildId);
         const coordinator = coordinators.get(rb.route.pattern) ?? null;
         const id = coordinator === null ? undefined : coordinatorIds.get(coordinator.source);
         const key = Object.keys(bundle).find((k) => {
@@ -2729,12 +2855,24 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           return item.type === 'chunk' && id !== undefined && item.facadeModuleId === id;
         });
         const graph = key === undefined ? [] : reachableChunks(hintItems, (i) => i.fileName === key);
-        const modules = [
-          boot,
-          ...graph.map((k) => `${base}${bundle[k]!.fileName}`),
-          ...loadedPieces(graph.map((k) => codeOf.get(k)).join('\n'), runtime),
-        ];
-        return routeHints(pageHints.get(pageHintKey(rb.absPath, rb.locale)) ?? [], modules);
+        // What starts the capturer, as the head names it at normal priority: `main` first, then
+        // what it imports. Nothing with a worker, as in the head: what it serves and what a hint
+        // preloaded are two downloads of one file.
+        const modules =
+          swConfig !== null
+            ? []
+            : [
+                ...(key === undefined ? [] : [`${base}${bundle[key]!.fileName}`]),
+                ...graph.filter((k) => k !== key).map((k) => `${base}${bundle[k]!.fileName}`),
+                ...loadedPieces(graph.map((k) => codeOf.get(k)).join('\n'), runtime),
+              ];
+        // And what the head preloads at low priority, at low priority: the `103` and the page name
+        // the same files.
+        const low =
+          coordinator === null || swConfig !== null
+            ? []
+            : [...idlePieces(coordinator.source), ...(eagerFiles.get(eagerToken(rb.route.pattern)) ?? [])];
+        return routeHints(pageHints.get(pageHintKey(rb.absPath, rb.locale)) ?? [], modules, low);
       };
       // `_error.fud` is no input of this bundle, so no `transform` here saw its head: it is the
       // edge pass's, and the build's memory hands back what that pass compiled (SDD-73 §3.3).
@@ -2761,6 +2899,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         serviceWorker: swConfig !== null,
         hydrateDeps,
         hydratePieces,
+        // Only when something hydrates: an app with no chunk loads none of them.
+        hydrateRuntime: filesOf.size === 0 ? [] : hydrateRuntime,
+        libs: libraryTable(libraries),
         ...(project.config?.earlyHints === false ? {} : { hintsOf }),
         depsOf: (rb) => {
           if (!link.entries.has(rb.route.pattern)) {

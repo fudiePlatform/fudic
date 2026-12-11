@@ -114,6 +114,39 @@ describe('compileManifest', () => {
     expect(compileManifest(file).hydrateDeps('en/app-counter')).toEqual(graph('en/app-counter'));
   });
 
+  it('the runtime pieces, named once in the file, join the graph of every tag', () => {
+    const runtime = ['/_fudic/0.0.1-ab/core/element.js', '/_fudic/0.0.1-ab/dom/template.js'];
+    const file: ManifestFile = {
+      ...FILE,
+      assets: 'assets/',
+      hydrate: { 'app-counter': ['element', '/_fudic/0.0.1-ab/core/live.js'] },
+      hydrateRuntime: runtime,
+    };
+    const graph = hydrateGraphOf(file);
+    expect(graph('app-counter')).toEqual([
+      '/assets/element-a3f9c1.js',
+      '/_fudic/0.0.1-ab/core/live.js',
+      ...runtime,
+    ]);
+    // A tag with no entry of its own still hydrates on the same runtime.
+    expect(graph('app-toggle')).toEqual(runtime);
+    expect(compileManifest(file).hydrateDeps('app-toggle')).toEqual(runtime);
+  });
+
+  it('SDD-93 §4.2: the worker resolves a library’s chunks through the table the file carries', () => {
+    const UI = '/_fudic/0.0.0-3f2a91c0/ui/';
+    const file: ManifestFile = {
+      ...FILE,
+      libs: { ui: UI },
+      hydrate: { 'ui-theme': [`${UI}c/shared-x.js`] },
+    };
+    const table = compileManifest(file);
+    expect(table.urls.depUrl('ui-theme')).toBe(`${UI}r/ui-theme.js`);
+    expect(table.urls.hydrateUrl('ui-theme')).toBe(`${UI}h/ui-theme.js`);
+    // A library's graph is already in URLs, origin-absolute, and is kept as it is.
+    expect(table.hydrateDeps('ui-theme')).toEqual([`${UI}c/shared-x.js`]);
+  });
+
   it('a build where nothing shares code publishes no map at all', () => {
     expect(compileManifest(FILE).hydrateDeps('app-counter')).toEqual([]);
   });

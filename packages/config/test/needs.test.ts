@@ -85,6 +85,8 @@ describe('FUD1545: the page policy blocks what fudic emits (criterion 10)', () =
 
   it("a script from the app: with 'strict-dynamic' only the nonce; without it, 'self' or a scheme", () => {
     expect(findings('page', csp("script-src 'strict-dynamic' 'self'"), [main])).toEqual(["FUD1545 add script-src 'nonce-{nonce}' @script-src"]);
+    // A policy that keeps 'strict-dynamic' with the nonce still lets it in, by the nonce.
+    expect(findings('page', csp("script-src 'nonce-{nonce}' 'strict-dynamic'"), [main])).toEqual([]);
     expect(findings('page', csp('script-src https:'), [main])).toEqual([]);
     expect(findings('page', csp("script-src 'nonce-{nonce}'"), [main])).toEqual([]);
     expect(findings('page', csp("script-src 'none'"), [main])).toEqual(["FUD1545 add script-src 'self' @script-src"]);

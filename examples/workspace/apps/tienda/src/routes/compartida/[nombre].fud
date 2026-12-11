@@ -1,0 +1,18 @@
+<link rel="layout" href="../../layouts/_layout.fud">
+<link rel="component" href="@fudic/example-ui/ui-card.fud">
+<link rel="component" href="@fudic/example-ui/ui-toggle.fud">
+
+<head>
+  <title>Compartida — Tienda</title>
+</head>
+
+<h1 data-app="tienda">Compartida</h1>
+
+<p>
+  Una ruta con parámetro y sin <code>paths</code> no se puede escribir en el build: la pinta el
+  Service Worker, con el render de la librería, el mismo fichero de <code>/_fudic/</code> que usa
+  <code>/admin/compartida/…</code>. Sin <code>load</code>, no pide datos a ningún servidor.
+</p>
+
+<ui-card data-shared .title="Tarjeta compartida">Pintada por el Service Worker.</ui-card>
+<ui-toggle data-shared .label="Avisos"></ui-toggle>

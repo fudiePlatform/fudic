@@ -13,6 +13,7 @@ import {
   PLACEHOLDERS,
   wantsNonce,
   type ManifestHeaders,
+  type PageHashes,
 } from '../src/headers.js';
 import { LINKER_NEEDS } from '../src/linker.js';
 import { HEADERS } from './helpers.js';
@@ -83,7 +84,7 @@ describe('the linker', () => {
 });
 
 describe('the headers of a prerendered page served as it is (finding 107)', () => {
-  const HASHES = { scripts: ["'sha256-s'"], styles: ["'sha256-c'"], imports: false };
+  const HASHES: PageHashes = { scripts: ["'sha256-s'"], styles: ["'sha256-c'"], external: false, own: false, origins: [] };
 
   it("fills 'nonce-{nonce}' of each directive with the hashes it proves its elements with", () => {
     const csp =
@@ -96,7 +97,7 @@ describe('the headers of a prerendered page served as it is (finding 107)', () =
   });
 
   it("drops 'unsafe-inline' where no hash is left, which the nonce kept ignored", () => {
-    const none = { scripts: [], styles: [], imports: false };
+    const none = { scripts: [], styles: [], external: false, own: false, origins: [] };
     expect(hashPolicy("script-src 'nonce-{nonce}' 'unsafe-inline' https:; style-src-attr 'unsafe-inline'", none)).toBe(
       "script-src https:; style-src-attr 'unsafe-inline'",
     );
@@ -120,15 +121,54 @@ describe('the headers of a prerendered page served as it is (finding 107)', () =
     expect(headers.get('referrer-policy')).toBe('no-referrer');
   });
 
-  it("with a loader, needs 'strict-dynamic' where scripts are decided; null without it", () => {
-    const loads = { ...HASHES, imports: true };
-    const page = (csp: string): ManifestHeaders => ({ ...HEADERS, page: { 'Content-Security-Policy': csp } });
-    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}' 'strict-dynamic'"), loads)).not.toBeNull();
-    expect(staticPageHeadersFor(page("default-src 'nonce-{nonce}' 'strict-dynamic';"), loads)).not.toBeNull();
-    expect(staticPageHeadersFor(page("script-src 'strict-dynamic'; script-src-elem 'nonce-{nonce}'"), loads)).toBeNull();
-    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}' 'self'"), loads)).toBeNull();
-    expect(staticPageHeadersFor(page("img-src 'nonce-{nonce}'"), loads)).toBeNull();
-    // A policy that names no nonce has nothing a loader could break.
-    expect(staticPageHeadersFor(page("script-src 'self'"), loads)).not.toBeNull();
+  const page = (csp: string): ManifestHeaders => ({ ...HEADERS, page: { 'Content-Security-Policy': csp } });
+
+  it("SDD-93 task 31: a script of its own origin goes in by 'self'; behind 'strict-dynamic', only with its nonce", () => {
+    const loads = { ...HASHES, external: true, own: true };
+    expect(staticPageHeadersFor(page("script-src 'self' 'nonce-{nonce}'"), loads)!.get('content-security-policy')).toBe(
+      "script-src 'self' 'sha256-s'",
+    );
+    // Behind 'strict-dynamic' a browser ignores 'self': the page keeps its nonce, wherever the
+    // directive that decides scripts is.
+    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}' 'strict-dynamic'"), loads)).toBeNull();
+    expect(staticPageHeadersFor(page("default-src 'nonce-{nonce}' 'strict-dynamic';"), loads)).toBeNull();
+    expect(staticPageHeadersFor(page("script-src 'self'; script-src-elem 'nonce-{nonce}' 'strict-dynamic'"), loads)).toBeNull();
+    // A page that loads nothing by URL has no script a nonce was letting in.
+    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}' 'strict-dynamic'"), HASHES)).not.toBeNull();
+    // Nor does a policy that names no nonce.
+    expect(staticPageHeadersFor(page("script-src 'strict-dynamic' 'self'"), loads)).not.toBeNull();
+    // Without 'self' only the nonce let it in, so the page keeps it; `*` and `https:` also let it in.
+    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}'"), loads)).toBeNull();
+    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}' *"), loads)).not.toBeNull();
+    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}' HTTPS:"), loads)).not.toBeNull();
+    // Scripts of elsewhere only, named by the policy: no 'self' is needed.
+    expect(
+      staticPageHeadersFor(page("script-src 'nonce-{nonce}' https://w.example"), { ...HASHES, external: true, origins: ['https://w.example'] }),
+    ).not.toBeNull();
+  });
+
+  it('a script of another origin goes in only by a source that names it', () => {
+    const at = (origin: string): typeof HASHES => ({ ...HASHES, external: true, origins: [origin] });
+    const csp = (sources: string): ManifestHeaders => page(`script-src 'self' 'nonce-{nonce}' ${sources}`.trim());
+    // Not named: only the nonce let it in, so the page keeps it.
+    expect(staticPageHeadersFor(csp(''), at('https://w.example'))).toBeNull();
+    // Named by `*`, by its scheme, by its host with or without the scheme, or by a wildcard.
+    expect(staticPageHeadersFor(csp('*'), at('https://w.example'))).not.toBeNull();
+    expect(staticPageHeadersFor(csp('HTTPS:'), at('https://w.example'))).not.toBeNull();
+    expect(staticPageHeadersFor(csp('https://w.example'), at('https://w.example'))).not.toBeNull();
+    expect(staticPageHeadersFor(csp('W.example/path/'), at('https://w.example'))).not.toBeNull();
+    expect(staticPageHeadersFor(csp('*.example'), at('https://cdn.w.example'))).not.toBeNull();
+    expect(staticPageHeadersFor(csp('w.example:8080'), at('http://w.example:8080'))).not.toBeNull();
+    // Another scheme, another host, a keyword, a wildcard that is not its domain: no.
+    expect(staticPageHeadersFor(csp('http://w.example'), at('https://w.example'))).toBeNull();
+    expect(staticPageHeadersFor(csp('x.example'), at('https://w.example'))).toBeNull();
+    expect(staticPageHeadersFor(csp("'unsafe-inline'"), at('https://w.example'))).toBeNull();
+    expect(staticPageHeadersFor(csp('*.other'), at('https://w.example'))).toBeNull();
+    // Every origin has to be named, not one of them.
+    expect(
+      staticPageHeadersFor(csp('https://w.example'), { ...HASHES, external: true, origins: ['https://w.example', 'https://x.example'] }),
+    ).toBeNull();
+    // A policy with no directive for scripts lets every one in.
+    expect(staticPageHeadersFor(page("style-src 'nonce-{nonce}'"), at('https://w.example'))).not.toBeNull();
   });
 });

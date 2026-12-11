@@ -58,15 +58,16 @@ describe('the plugin resolves them before anything else can', () => {
     expect((fudic() as AnyHook).enforce).toBe('pre');
   });
 
-  it('and claims its own ids: `resolveId` returns them unchanged', () => {
+  // Asynchronous since a library's modules resolve to their published URL (SDD-93 §4.1).
+  it('and claims its own ids: `resolveId` returns them unchanged', async () => {
     const plugin = configured();
     for (const id of [SW_ID, MAIN_ID, BOOT_ID]) {
-      expect(plugin.resolveId(id)).toBe(id);
+      expect(await plugin.resolveId(id)).toBe(id);
     }
   });
 
-  it('while leaving anything else to whoever owns it', () => {
-    expect(configured().resolveId('./some/real/file.ts')).toBeNull();
+  it('while leaving anything else to whoever owns it', async () => {
+    expect(await configured().resolveId('./some/real/file.ts')).toBeNull();
   });
 });
 
@@ -79,11 +80,11 @@ describe('the server and browser roots, whatever the case of the drive letter', 
     return plugin;
   }
 
-  it('resolves the root file asked for as c: to the one the plugin loads, as C:', () => {
+  it('resolves the root file asked for as c: to the one the plugin loads, as C:', async () => {
     const plugin = onDrive();
     for (const side of ['server', 'browser']) {
-      expect(plugin.resolveId(`c:/apps/shop/fudic-root.${side}.js`)).toBe(`C:/apps/shop/fudic-root.${side}.js`);
-      expect(plugin.resolveId(`C:/apps/shop/fudic-root.${side}.js`)).toBe(`C:/apps/shop/fudic-root.${side}.js`);
+      expect(await plugin.resolveId(`c:/apps/shop/fudic-root.${side}.js`)).toBe(`C:/apps/shop/fudic-root.${side}.js`);
+      expect(await plugin.resolveId(`C:/apps/shop/fudic-root.${side}.js`)).toBe(`C:/apps/shop/fudic-root.${side}.js`);
     }
   });
 });

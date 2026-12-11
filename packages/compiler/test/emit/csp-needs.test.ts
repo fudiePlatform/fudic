@@ -76,7 +76,15 @@ describe('the nonce on everything the parser meets (§4.7)', () => {
     expect(html).toContain('<script nonce="N0" type="importmap">{"imports":{}}</script>');
     expect(html).toContain('<script type="application/ld+json">');
     expect(html).toContain('<script type="module" nonce="N0" src="/boot.js"></script>');
-    expect(html).toContain('<link rel="modulepreload" fetchpriority="low" nonce="N0" href="/p1.js"><link rel="modulepreload" fetchpriority="low" nonce="N0" href="/p2.js">');
+    // What starts the capturer carries no priority of its own; with nothing raised at load, no
+    // low preload either.
+    expect(html).toContain('<link rel="modulepreload" nonce="N0" href="/p1.js"><link rel="modulepreload" nonce="N0" href="/p2.js">');
+    expect(html).not.toContain('fetchpriority');
+    // What the page raises at load follows, at low priority and with the nonce, before `main`.
+    const later = await drain(render({}, { ...minimalSsr(), nonce: 'N0', runtime: { ...RUNTIME, later: ['/h/x.js'] } }));
+    expect(later).toContain(
+      '<link rel="modulepreload" nonce="N0" href="/p2.js"><link rel="modulepreload" fetchpriority="low" nonce="N0" href="/h/x.js"><script type="module" nonce="N0" src="/main.js">',
+    );
     expect(html).toContain('<script type="module" nonce="N0" src="/main.js"></script>');
     // The page's own inline things, as before.
     expect(html).toContain('<script nonce="N0">');
@@ -168,8 +176,8 @@ describe('what each writer records (§3.4)', () => {
       '/x-count.fud': COUNTER,
     });
     expect(route).toEqual([...POLYFILL_NEEDS, ...HEAD_NEEDS.styleModules, ...HEAD_NEEDS.runtime]);
-    // The module one is served through the loader, which creates the `fudic` policy (finding 139).
-    expect(layout).toEqual([...HEAD_NEEDS.importMap, ...HEAD_NEEDS.headScript, ...TRUSTED_TYPES_NEEDS, ...HEAD_NEEDS.headStyle]);
+    // The module one is loaded as written: a script, and no policy of its own (SDD-93 task 31).
+    expect(layout).toEqual([...HEAD_NEEDS.importMap, ...HEAD_NEEDS.headScript, ...HEAD_NEEDS.headModule, ...HEAD_NEEDS.headStyle]);
   });
 
   it('a route with nothing inline and nothing to hydrate needs nothing', () => {
@@ -242,7 +250,13 @@ describe('what each writer records (§3.4)', () => {
     const layout =
       '<!DOCTYPE html><html><head>@RenderHead()</head><body>@RenderBody()@RenderSection("aside", false)<script src="/l.js"></script></body></html>';
     const graph = resolveDocument('/r.fud', memoryIo({ '/r.fud': route, '/l.fud': layout })).value;
-    expect(emitRouteModuleMapped(graph).needs).toEqual([src, ...TRUSTED_TYPES_NEEDS, inline, ...HEAD_NEEDS.importMap]);
+    // In the order first met: the module of <main>, the inline script, the import map, the section's.
+    expect(emitRouteModuleMapped(graph).needs).toEqual([
+      { loads: 'script', piece: 'a <script type="module" src> of the body' },
+      inline,
+      ...HEAD_NEEDS.importMap,
+      src,
+    ]);
     expect(emitLayoutModuleMapped(graph, graph.layouts[0]!).needs).toEqual([src]);
   });
 });
@@ -298,7 +312,8 @@ describe('the pieces of the decision', () => {
     expect(headScriptNeeds(element('<script type="application/x-ecmascript" src="/a.js"></script>'))).toBe(HEAD_NEEDS.headScript);
     expect(headScriptNeeds(element('<script type="module" src="/a.js"></script>'))).toBe(HEAD_NEEDS.headModule);
     expect(headScriptNeeds(element('<script type="module">go()</script>'))).toBe(HEAD_NEEDS.headScript);
-    expect(HEAD_NEEDS.headModule).toEqual([...HEAD_NEEDS.headScript, ...TRUSTED_TYPES_NEEDS]);
+    // A module by URL is a script, and needs nothing else: no loader makes a policy for it.
+    expect(HEAD_NEEDS.headModule).toEqual([{ loads: 'script', piece: 'a <script type="module" src> of the head' }]);
     expect(HEAD_NEEDS.runtime).toContainEqual(TRUSTED_TYPES_NEEDS[0]);
     expect(headScriptNeeds(element('<script type=" ImportMap ">{}</script>'))).toBe(HEAD_NEEDS.importMap);
     expect(headScriptNeeds(element('<script type="application/ld+json">{}</script>'))).toBeNull();

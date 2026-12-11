@@ -140,11 +140,11 @@ npx fudic g component likes --in src/routes/index.fud</code></pre>
 npx fudic preview</code></pre>
 </ui-code>
 
-<p>Abre <code>http://localhost:4173/</code>. Lo que hace <code>fudic preview</code> lo cuenta <a href="/tutorials/first-app#preview">Tu primera app</a>.</p>
+<p>No abras la página todavía. Lo que hace <code>fudic preview</code> lo cuenta <a href="/tutorials/first-app#preview">Tu primera app</a>.</p>
 
 <h2 id="network">4. Mira la pestaña Red</h2>
 
-<p>Abre las herramientas de Chrome con F12, ve a la pestaña Red (Network), escribe <code>/h/</code> en el filtro y recarga. Los ficheros de <code>/assets/h/</code> son el código de cada componente, uno por tag.</p>
+<p>Abre una ventana de incógnito con Ctrl+Mayús+N, para que el service worker empiece con la caché vacía. Abre las herramientas con F12, ve a la pestaña Red (Network), escribe <code>/h/</code> en el filtro y entra en <code>http://localhost:4173/</code>. Los ficheros de <code>/assets/h/</code> son el código de cada componente, uno por tag.</p>
 
 <ol>
   <li><strong>Al cargar</strong> aparece <code>myapp-counter-….js</code>, pedido por el service worker: el contador está en pantalla y su código se guarda en caché sin que hagas nada. No aparecen ni <code>myapp-note</code> ni <code>myapp-likes</code>.</li>

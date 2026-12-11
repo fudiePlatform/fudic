@@ -353,7 +353,7 @@ describe('over examples/workspace/apps/tienda', () => {
   });
 
   it('routes are the app\'s own: a library\'s files are no page', () => {
-    expect(service.symbols('routes').map((s) => s.name)).toEqual(['/', '/catalogo']);
+    expect(service.symbols('routes').map((s) => s.name)).toEqual(['/', '/catalogo', '/compartida/:nombre']);
   });
 
   it('a component of a library comes from its package', () => {

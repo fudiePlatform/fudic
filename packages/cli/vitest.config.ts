@@ -2,6 +2,9 @@ import { defineConfig } from 'vitest/config';
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+/** One part of a run split across machines: its coverage is partial, checked once the parts merge. */
+const PART = process.env['FUDIC_COVERAGE_PART'] !== undefined;
+
 export default defineConfig({
   // The real name of the folder, drive letter in upper case: VS Code opens it as `c:\`, and a
   // module id in one case and its mock in the other are two modules (bin.test.ts).
@@ -15,7 +18,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
-      thresholds: {
+      thresholds: PART ? {} : {
         lines: 80,
         functions: 80,
         branches: 75,

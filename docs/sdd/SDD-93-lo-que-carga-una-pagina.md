@@ -1,6 +1,6 @@
 # SDD-93 — Lo que carga una página: la librería una vez por versión, precargas que dicen lo mismo y el arranque en idle
 
-> **Estado:** `Listo` (2026-12-10) — [tareas](./SDD-93-Task.md).
+> **Estado:** `Hecho` (2026-12-11) — [tareas](./SDD-93-Task.md).
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales cuya salida cambia
 > **Depende de:** SDD-17 (warm), SDD-34 (hidratación al cargar), SDD-45 (el runtime publicado y su
@@ -177,17 +177,18 @@ piezas una vez, y `hydratePieces[tag]` sin repetirlas. El canal del service work
 
 ### 3.4. El `103` y el `<head>`
 
-Ambos precargan la **misma lista, en el mismo orden**:
+Salen de una sola cuenta, partida por la prioridad (Pedro, 2026-12-10: «solo el capturador de
+eventos en high; el resto, en low»):
 
-1. lo que importa `main` (su cierre estático);
-2. los ficheros de lo que se levanta al cargar (§4.3): cada chunk, su grafo y las piezas del
-   runtime.
+1. **Lo que arranca el capturador**, el cierre estático de `main`, sin atributo: en el `103` y en
+   el `<head>`, en el mismo orden.
+2. **El resto del runtime y lo que se levanta al cargar** (§4.3), cada chunk con su grafo y las
+   piezas del runtime, con `fetchpriority="low"` en el `<head>` y `; fetchpriority=low` en el
+   `103`.
 
-Ninguna lleva `fetchpriority="low"`. `low` queda solo para el warm del viewport, que inserta sus
-`<link>` por script.
-
-En `fudic-routes.json`, el `Link` de cada ruta lleva la lista completa, ya calculada. Un backend
-que no es Node envía lo mismo sin ejecutar fudic.
+El `103` y el `<head>` llevan la misma lista, en el mismo orden (Pedro, 2026-12-10). Ninguna URL
+sale dos veces. `main` va el primero, sin `integrity` (§8.2). En `fudic-routes.json`, el `Link` de cada ruta lleva la lista ya
+calculada. Un backend que no es Node envía lo mismo sin ejecutar fudic.
 
 ### 3.5. El arranque en dos tiempos
 
@@ -256,8 +257,9 @@ Una sola función del build devuelve este conjunto. La usan el `103`, el `<head>
 
 ### 4.4. Prioridades
 
-- Lo que importa `main` y lo que se levanta al cargar se precarga **sin atributo**, con la
-  prioridad que el navegador le da. Chrome la sube a `High` de todos modos al pedirlo `main`.
+- Lo que importa `main` se precarga **sin atributo**: es el capturador, y un gesto puede llegar en
+  cualquier momento.
+- Lo que se levanta al cargar va en **`low`**: hace falta en idle (§3.5), no antes del pintado.
 - El warm del viewport sigue en `low`: es red de fondo y no debe competir.
 - El comentario de `writeRuntimeTags` sobre el `low` se sustituye por esta regla.
 
@@ -301,16 +303,16 @@ Una sola función del build devuelve este conjunto. La usan el `103`, el `<head>
 
 **Lo que carga la página**
 
-9. La portada de `/tutorials`: el `103` y el `<head>` precargan la misma lista, en el mismo orden:
-   el cierre de `main` (`hydrate`, `registry`, `urls`), `ui-theme` y sus piezas. Ninguna lleva
-   `fetchpriority`, y ninguna URL sale dos veces.
+9. La portada de `/tutorials`: el `103` y el `<head>` precargan, en el mismo orden y sin
+   atributo, el cierre de `main` (`hydrate`, `registry`, `urls`). El `<head>` precarga además
+   `ui-theme` y sus piezas con `fetchpriority="low"`, y el `103` no. Ninguna URL sale dos veces.
 10. El `main.js` de esa portada no importa `warm-preload` ni `hydrateNameOf`, y no lleva tabla.
 11. El `main.js` de una página de `/docs` con `ui-code`, `ui-nav`, `ui-theme` y `ui-toc`: la clave
     `"*"` lleva las piezas una vez, y ninguna entrada repite una URL de `"*"`.
 12. Un componente que se hidrata al cargar con un hijo hidratable: el chunk del hijo está en el
-    `103` y en el `<head>`, y no en la tabla.
-13. `fudic-routes.json` lleva en el `Link` de cada ruta la misma lista que el `<head>` de su página,
-    y su grafo con `hydrateRuntime` sin repeticiones.
+    `<head>`, en `low`, y no en la tabla.
+13. `fudic-routes.json` lleva en el `Link` de cada ruta las mismas precargas que el `<head>` de su
+    página sin atributo, y su grafo con `hydrateRuntime` sin repeticiones.
 14. El warm del viewport sigue igual: un componente debajo del pliegue no se descarga hasta que
     entra en el viewport, y entonces va en `low`.
 
@@ -373,10 +375,10 @@ Nada.
   pasar.
 - **La clave `"*"` en la tabla y `hydrateRuntime` en el manifiesto.** Son las piezas que
   `deferredPieces` ya calcula, nombradas una vez donde antes salían en cada tag.
-- **Ningún `low` en lo que se necesita al cargar** (Pedro, §1.2). El `low` del warm se queda, porque
-  ahí sí es red de fondo.
-- **El `103` con la lista completa**, la misma que el `<head>`. Al no haber `low` en ninguno de los
-  dos, no hay prioridad que el `Link` tenga que expresar.
+- **Solo el capturador va sin `low`** (Pedro, 2026-12-10, al implementar; sustituye a «ningún
+  `low` en lo que se necesita al cargar»). Lo que importa `main` va con la prioridad normal; lo
+  que se levanta al cargar, en `low`, «y así ha funcionado hasta ahora». El `low` del warm se queda.
+- **El `103` lleva lo mismo que el `<head>`, prioridad incluida** (Pedro, 2026-12-10; sustituye a «el `103` solo con el capturador»). Lo que va en `low` sale con `; fetchpriority=low`.
 - **Lo que se levanta al cargar incluye el dueño y el subárbol** (§4.3). Es lo que el runtime hace
   de verdad; la lista de antes solo tenía los tags marcados.
 - **`requestIdleCallback` sin timeout para el arranque** (Pedro: «no antes»). El tope de 800 ms del
@@ -386,3 +388,104 @@ Nada.
   debe retrasarse más de lo que la tarea en curso tarda en acabar.
 - **Los escuchadores, al ejecutarse `main`.** Esperar también para ellos dejaría sin recoger los
   gestos de ese hueco. Unos `addEventListener` no se notan.
+
+### 8.2. Tomadas al implementar
+
+- **Bajo una ruta reactiva, la ruta es el dueño de todo** (§4.3). La ruta reclama el `<body>`, y
+  el runtime sube hasta el `[data-fud-id]` más externo. Si hay algo que levantar al cargar, la
+  ruta se levanta con lo que ella pasa a sus hijos, y después cada tag marcado con su subárbol.
+  Sin ruta reactiva, el dueño es la raíz de cada cadena en `fud-tree`. Un ancestro que solo
+  envuelve en light DOM no cuenta: el árbol estático no lo ve, y si existe, su chunk se pide al
+  hidratar.
+- **`"*"` de `main.js` y `hydrateRuntime` del manifiesto no son la misma lista.** En `main.js`,
+  `"*"` es la unión de las piezas de los tags que la ruta adelanta: así ninguna pieza sale dos
+  veces en la tabla. En el manifiesto, `hydrateRuntime` son las piezas que `deferredPieces` ya
+  calcula, las que carga toda hidratación (§8.1), y cada tag conserva las suyas propias. El
+  manifiesto es de toda la app, y unir todas sus piezas en una lista haría precargar al worker
+  piezas que un tag no usa.
+- **Sin tags que adelantar, `install` no recibe canal.** «El canal nulo» de §3.3 es no pasar
+  `warm`: sin canal no hay observador, y no se importa ninguna pieza de warm.
+- **`core/hydrate` es solo el arranque; el resto es `core/start`** (Pedro, 2026-12-10: «el
+  hydrate en high tendría que ser ridículo»). `hydrate` pone los escuchadores, encola las partes y
+  programa el idle. Pasa de 9,4 KB a 2,2 KB. `start` lleva el capturador, los mapas, la cascada y
+  el observador: se pide con `import()` en idle o en el primer gesto, y el `<head>` lo precarga en
+  `low` con lo que importa (`registry`). Un gesto anterior se retiene y se repite cuando `start`
+  llega, y entonces el capturador lo trata como cualquier gesto sobre un componente frío.
+  `withhold` y `replayer` viven en el arranque y se le prestan a `start`, para que ningún módulo
+  esté en dos piezas. `install` devuelve `started`, una promesa con las celdas.
+- **Con service worker, ni el `<head>` ni el `103` precargan módulos.** Lo que sirve el worker y
+  lo que precarga una pista son dos descargas del mismo fichero. El `<head>` ya no los precargaba,
+  pero el `103` sí, y con `main` en la lista el `<head>` también: ahora los dos dicen lo mismo.
+- **`main` va el primero en el `103` y en el `<head>`** (sustituye a «el `103` no lleva los dos
+  scripts de entrada»). Mientras el `<script>` llevaba `integrity`, el navegador descargaba `main`
+  dos veces. Sin `integrity` (ver la entrada del cargador inline), la precarga y el script
+  comparten la descarga. `boot` no se precarga: registra el worker y no es del capturador.
+- **La tabla de `main.js` no nombra nada que el `<head>` precargue** (Pedro, 2026-12-10, al ver la
+  portada de `/docs`). Ni lo que el runtime pide en idle (`start` y lo que importa) ni los
+  ficheros de lo que se levanta al cargar. En la primera versión, `"*"` repetía once piezas del
+  `<head>`. La tabla va por el nombre del tag que se pide al canal, y el canal la consulta él
+  mismo. `main.js` ya no importa `hydrateNameOf` ni lleva la función que traducía URLs. Si a
+  ningún tag le queda nada, la tabla sale vacía y el canal solo precarga el chunk del tag.
+- **La lista de un chunk de librería sale de su código.** El bundler da como imports todas las
+  piezas que el shim podría ofrecer, no las que el chunk usa. Por eso la portada precargaba casi
+  todo el runtime, y las piezas que ninguna página enlaza no se copiaban: eran los 404.
+- **El planificador del idle es la opción `idle` de `install`.** `@fudic/testing` pasa uno que
+  arranca al momento: un test monta y actúa, y lo que se levanta al cargar ya tiene que estar en
+  marcha, como en una página que el navegador ya ha asentado.
+- **El envío que espera al control** (criterio 18) es un escuchador de `submit` en `root`,
+  puesto al ejecutarse `main`. Si queda algo de lo que se levanta al cargar por subir, cancela el
+  envío, espera a que termine y lo repite con `requestSubmit(submitter)`. Solo oye los formularios
+  del documento: el `submit` no cruza el shadow DOM. Un formulario dentro de un componente lo
+  envía un gesto, y ese gesto ya levanta antes a su dueño.
+- **`fud:ready` sale al terminar el segundo tiempo**, cuando los bloques están leídos, y no al
+  ejecutarse `main`.
+- **La librería se compila con lo que la app da a cualquier compilación**: sus estilos, sus
+  idiomas, su `target` y sus ficheros enlazados. Si algo de eso cambia un byte, la huella cambia y
+  esa app tiene su propia carpeta. Es lo que §3.1 promete con «nunca dos contenidos en una URL».
+  Una app con otro `base` que enlace un fichero desde un componente de la librería sale con otra
+  carpeta, y es correcto: la URL de ese fichero está dentro del chunk.
+- **Sin source maps en la publicación.** Un map nombra los ficheros de los que sale, y esas rutas
+  son de la máquina que compila. Con ellos, dos máquinas sacarían dos huellas.
+- **La forma de la carpeta**: `h/<tag>.js` y `h/<tag>.ioc.js` para el navegador, `m/<subruta>.js`
+  para los módulos de `exports`, `c/` para lo que comparten, y `r/<tag>.js` con `r/c/` para el
+  render del service worker, en el formato del enlazador. Lo que no es un script, los tests, las
+  fixtures y `server/` no son módulos de navegador.
+- **La app importa por URL solo lo que nombra con el paquete de la librería** (`@web/ui/pipes/x`).
+  Un import relativo que entre en una librería se compila como hoy.
+- **El render de un componente de librería se pide por su URL.** El `deps` de una ruta en el
+  manifiesto lo lleva entero (`/_fudic/…/ui/r/ui-theme.js`), detrás de lo que esa URL requiere
+  primero, y `depUrl` devuelve tal cual un nombre que empieza por `/`. El enlazador del service
+  worker resuelve un `require` que empieza por `/` contra la URL de quien lo pide, como uno
+  relativo.
+- **El framework de una librería es el de la app** (criterio 3). Al buscar las piezas, la app
+  encuentra su copia de cada paquete del framework y también la que ve cada librería desde su
+  carpeta. Si son dos versiones, cada nombre lo ofrecen dos URLs, el shim no responde ninguno y el
+  framework acababa dentro de la librería. Gana la primera copia que encuentra la búsqueda, que es
+  la de la app porque se recorre antes que sus librerías.
+- **Los módulos de la librería no se compilan por idioma**, como cualquier módulo de un paquete.
+  Sus componentes sí, uno por idioma.
+- **El `diff -r` de `dist/_fudic` del criterio 1 compara lo común.** Una app copia las piezas que
+  enlaza, y una app en la que ninguna página adelanta nada por el viewport no lleva
+  `warm-preload.js`, por el criterio 10. Medido en la web: `site` lo lleva, y `mcp` y `tutorials`
+  no. En el resto, las tres carpetas son iguales byte a byte, la de `ui` incluida
+  (`0.0.0-a792d884`). Desplegar las tres en un origen junta los ficheros sin pisar ninguno.
+- **Sin cargador inline y sin `'strict-dynamic'`** (Pedro, 2026-12-11; sustituye a «el cargador
+  se queda»). Todos los scripts de fudic son del propio origen, así que la plantilla de la CSP pasa
+  a `script-src 'self' 'nonce-{nonce}'`. `'self'` deja entrar `main`, `boot` y todo lo que
+  importan, en todos los navegadores. El nonce (o el hash en una página prerenderizada) sigue
+  aprobando los scripts inline. Sin `'strict-dynamic'`, que haría al navegador ignorar `'self'`.
+  - La página prerenderizada sale con su `<script type="module" src>` tal cual, sin el atributo
+    `nonce`: los mismos bytes en cada visita y `304`. Con una CSP que aún lleva
+    `'strict-dynamic'`, la página sale con nonce como antes, sin `304`.
+  - Un `<script src>` de otro origen en una página prerenderizada solo pierde el nonce si la CSP
+    ya nombra ese origen (su host, su esquema o `*`). Si no, la página sale con nonce, sin `304`,
+    y el script entra. Sin esto, el navegador lo bloqueaba y nadie lo decía.
+  - Sin `integrity`: solo probaba la entrada y no lo que importa, todo es del origen y con hash
+    en el nombre, y un `Link` no puede llevarla. Con eso `main` entra el primero en el `103`, en
+    el `Link` y en el `<head>`, sin atributo de prioridad.
+  - La política `fudic` vive en una variable de `dom/trusted` y no en `globalThis`: nadie más en
+    la página puede usarla ni suplantarla. Hay una sola copia del módulo porque `boot` y el
+    runtime importan la misma pieza. `createScriptURL` solo firma URLs del origen. Si la CSP no
+    admite la política, se dice en la consola qué falta.
+  - El análisis de Pedro hablaba de una errata en la CSP del `103` (`https` sin los dos puntos).
+    No existe: medido en el preview, el `103` y el `200` llevaban `https:` igual.

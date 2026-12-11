@@ -72,7 +72,7 @@ describe('nodeServeDeps', () => {
       expect(lines.every(([text, stream]) => !text.includes('\n') && stream === 'out')).toBe(true);
       expect(lines.some(([text]) => text.includes('\u001b['))).toBe(false);
     } finally {
-      running.stop();
+      await running.stop();
     }
   }, SLOW_TEST);
 
@@ -94,7 +94,7 @@ describe('nodeServeDeps', () => {
       expect(lines.some(([text]) => text.includes('\u001b[')), JSON.stringify(lines)).toBe(false);
       expect(lines.some(([text]) => text.includes('NO_COLOR'))).toBe(false);
     } finally {
-      running.stop();
+      await running.stop();
     }
   }, SLOW_TEST);
 
@@ -129,8 +129,7 @@ describe('nodeServeDeps', () => {
         timeout: SLOW_START,
       });
     } finally {
-      coloured.stop();
-      failing.stop();
+      await Promise.all([coloured.stop(), failing.stop()]);
       rmSync(bare, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 });
     }
   }, SLOW_TEST);
@@ -150,7 +149,7 @@ describe('nodeServeDeps', () => {
       expect(lines.some(([text]) => text.includes('\u001b['))).toBe(false);
       expect(lines.some(([text]) => text.includes('NO_COLOR'))).toBe(false);
     } finally {
-      running.stop();
+      await running.stop();
     }
   }, SLOW_TEST);
 
@@ -161,7 +160,9 @@ describe('nodeServeDeps', () => {
   });
 
   // CLI-31: `localhost` is `::1` before `127.0.0.1`; a server on either one has the port.
-  it.each(['::1', '127.0.0.1'])('takes the next port when another server has it on %s', async (host) => {
+  // `::` is CLI-31: on Windows the probe on `::1` and `127.0.0.1` does not collide with a server on
+  // the wildcard, so only the real `listen` finds the port taken.
+  it.each(['::1', '127.0.0.1', '::'])('takes the next port when another server has it on %s', async (host) => {
     const port = await deps.freePort();
     const other = createServer();
     await new Promise<void>((resolve) => other.listen(port, host, () => resolve()));
@@ -174,6 +175,41 @@ describe('nodeServeDeps', () => {
       proxy.close();
       other.close();
     }
+  });
+
+  it('CLI-31: a listen that fails for any other reason than a taken port is an error, not the next port', async () => {
+    const port = await deps.freePort();
+    const proxy = createServer();
+    const refused = Object.assign(new Error('listen EACCES: permission denied'), { code: 'EACCES' });
+    const tried: number[] = [];
+    const before = proxy.listenerCount('listening');
+    proxy.listen = ((at: number) => {
+      tried.push(at);
+      queueMicrotask(() => proxy.emit('error', refused));
+      return proxy;
+    }) as typeof proxy.listen;
+    await expect(deps.listen(proxy, port)).rejects.toBe(refused);
+    expect(tried).toEqual([port]);
+    // Nothing of that attempt is left listening on the server.
+    expect(proxy.listenerCount('listening')).toBe(before);
+  });
+
+  it('CLI-31: a port the probe saw free and the real listen finds taken goes to the next one, on any system', async () => {
+    // What Windows does with a server on the wildcard; elsewhere the probe already sees it.
+    const port = await deps.freePort();
+    const proxy = createServer();
+    const taken = Object.assign(new Error('listen EADDRINUSE: address already in use'), { code: 'EADDRINUSE' });
+    const tried: number[] = [];
+    const before = proxy.listenerCount('error');
+    proxy.listen = ((at: number) => {
+      tried.push(at);
+      queueMicrotask(() => proxy.emit(at === port ? 'error' : 'listening', taken));
+      return proxy;
+    }) as typeof proxy.listen;
+    expect((await deps.listen(proxy, port)).port).toBe(port + 1);
+    expect(tried).toEqual([port, port + 1]);
+    // Nothing of either attempt is left waiting on the server.
+    expect(proxy.listenerCount('error')).toBe(before);
   });
 
   it('takes the port it is given when nothing has it', async () => {
@@ -257,7 +293,7 @@ describe('nodeServeDeps with --https (SDD-90 §3.5)', () => {
       await vi.waitFor(() => expect(lines.some((l) => l.startsWith('FUDIC_FRONT='))).toBe(true), { timeout: SLOW_START });
       expect(lines.filter((l) => l.startsWith('FUDIC_FRONT='))[0]).toBe(said);
     } finally {
-      running.stop();
+      await running.stop();
     }
   }, SLOW_TEST);
 });

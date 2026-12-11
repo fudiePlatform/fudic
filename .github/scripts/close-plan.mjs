@@ -1,0 +1,89 @@
+// The jobs of the close workflow. Arguments: the JSON of `pnpm -r ls --json --depth -1`, and the
+// scope: `all`, or `affected` for the packages the branch changed since main and the ones that
+// depend on them. Writes three JSON lists to GITHUB_OUTPUT (the package jobs, the merges of the
+// packages split in parts, the end-to-end jobs) and each list's count.
+import { execFileSync } from 'node:child_process';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { relative } from 'node:path';
+
+/** The slow suites, split across machines: how many parts each. */
+const PARTS = { '@fudic/cli': 3, '@fudic/workbench': 3, '@fudic/typecheck': 2 };
+
+/** The end-to-end suites split across machines: the Playwright arguments of each part. */
+const E2E_PARTS = {
+  '@fudic/example-basic': ['--project=preview --shard=1/2', '--project=preview --shard=2/2', '--project=dev', '--project=nosw'],
+};
+
+/**
+ * Changed files outside every package that run nothing: documents, the workflows, the agents' own
+ * files, and the tutorials' solutions, which no package reads.
+ */
+const INERT = /^(?:docs\/|\.github\/|\.claude\/|tutorials\/)|\.md$/u;
+
+/** What the branch is measured against; another range only to try this script by hand. */
+const RANGE = process.env['CLOSE_RANGE'] ?? 'origin/main...HEAD';
+
+const [listing, scope = 'all'] = process.argv.slice(2);
+const root = process.cwd();
+const slug = (name) => name.replace(/[@/]/gu, '-').replace(/^-/u, '');
+
+// Every package but the root: its test and coverage fan out to all the others, in series.
+const workspace = JSON.parse(readFileSync(listing, 'utf8'))
+  .map(({ name, path }) => ({ name, dir: relative(root, path).replaceAll('\\', '/') }))
+  .filter(({ dir }) => dir !== '')
+  .map((pkg) => ({ ...pkg, manifest: JSON.parse(readFileSync(`${pkg.dir}/package.json`, 'utf8')) }));
+
+const chosen = scope === 'affected' ? affected() : workspace;
+
+const packages = [];
+const merges = [];
+const e2e = [];
+for (const { name, dir, manifest } of chosen) {
+  const scripts = manifest.scripts ?? {};
+  if (scripts['test:e2e'] !== undefined) {
+    for (const args of E2E_PARTS[name] ?? ['']) e2e.push({ app: name, args, label: `${name} ${args}`.trim() });
+  }
+  const suite = scripts.coverage !== undefined ? 'coverage' : scripts.test !== undefined ? 'test' : null;
+  if (suite === null) continue;
+  const typecheck = scripts.typecheck !== undefined;
+  const parts = suite === 'coverage' ? (PARTS[name] ?? 1) : 1;
+  if (parts === 1) {
+    packages.push({ name, dir, suite, typecheck, slug: slug(name), part: 0, shard: '', label: name });
+    continue;
+  }
+  for (let part = 1; part <= parts; part++) {
+    packages.push({ name, dir, suite, typecheck: typecheck && part === 1, slug: slug(name), part, shard: `${part}/${parts}`, label: `${name} ${part}/${parts}` });
+  }
+  merges.push({ name, dir, slug: slug(name) });
+}
+
+for (const [key, value] of Object.entries({ packages, merges, e2e })) {
+  appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${JSON.stringify(value)}\n${key}-count=${value.length}\n`);
+}
+console.log(`scope ${scope}: ${chosen.map((p) => p.name).join(', ') || 'nothing'}`);
+
+/** The packages holding a file changed since main, and every package that depends on one of them. */
+function affected() {
+  const changed = execFileSync('git', ['diff', '--name-only', RANGE], { encoding: 'utf8' }).split('\n').filter(Boolean);
+  const owner = (file) =>
+    workspace.filter(({ dir }) => file.startsWith(`${dir}/`)).sort((a, b) => b.dir.length - a.dir.length)[0];
+  const hit = new Set();
+  for (const file of changed) {
+    const pkg = owner(file);
+    if (pkg !== undefined) hit.add(pkg.name);
+    // A file of the whole repo (the lockfile, the shared tsconfig, scripts/): everything.
+    else if (!INERT.test(file)) return workspace;
+  }
+  const dependsOn = (pkg) =>
+    Object.keys({ ...pkg.manifest.dependencies, ...pkg.manifest.devDependencies, ...pkg.manifest.peerDependencies });
+  for (let grown = true; grown; ) {
+    grown = false;
+    for (const pkg of workspace) {
+      if (!hit.has(pkg.name) && dependsOn(pkg).some((dep) => hit.has(dep))) {
+        hit.add(pkg.name);
+        grown = true;
+      }
+    }
+  }
+  return workspace.filter(({ name }) => hit.has(name));
+}

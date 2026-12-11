@@ -94,8 +94,10 @@ comando.
 
 ## 2. Dependencias
 
-- **SDD-91** — `staticPage(html)` en `@fudic/transport`: quita el marcador, calcula los hashes y
-  pone los cargadores; `hashPolicy` y `staticPageHeadersFor`. Hoy se llaman al servir.
+- **SDD-91**, con lo que cambió **SDD-93 §8.2** — `staticPage(html)` en `@fudic/transport`: quita
+  el marcador y calcula los hashes de lo que va en línea. Los `<script src>` quedan tal cual, sin
+  cargador, y los deja entrar el `'self'` de la CSP. Junto a eso, `hashPolicy` y
+  `staticPageHeadersFor`, que hoy se llaman al servir.
 - **SDD-84** — `page.headers`, `assets.headers`, `sw.headers`; "la más específica gana, cabecera a
   cabecera"; un valor vacío no sale; el `103` lleva la CSP y la `Referrer-Policy`.
 - **SDD-81 §3.10** — `createServer(app, options)`, `fetch`, `notFound`, `staticHeaders`,
@@ -115,7 +117,7 @@ El prerender de `@fudic/vite` escribe cada página `ssg` ya en su forma final:
 ```html
 <!DOCTYPE html><html lang="es"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-…' 'strict-dynamic'; style-src 'self' 'sha256-…'; …; require-trusted-types-for 'script'; trusted-types fudic">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-…'; style-src 'self' 'sha256-…'; …; require-trusted-types-for 'script'; trusted-types fudic">
 …
 ```
 
@@ -124,12 +126,13 @@ El prerender de `@fudic/vite` escribe cada página `ssg` ya en su forma final:
 - **Va justo detrás de `<meta charset>`**, y antes de cualquier `<script>`, `<style>` o `<link>`: una
   CSP en `<meta>` solo vale para lo que viene después, y `<meta charset>` tiene que seguir en los
   primeros 1024 bytes.
-- **Sin nonce y sin marcador**, con los cargadores de SDD-91 en lugar de los módulos.
+- **Sin nonce y sin marcador**, con sus `<script src>` tal cual (SDD-93 §8.2).
 - **`frame-ancestors`, `report-uri` y `sandbox`** van en la cabecera `Content-Security-Policy`, que
   sirve quien sirva la página (§3.5, §4.4). Son de toda la app.
-- **Una página que no se puede probar con hashes** (un `<script src>` clásico, o un cargador con una
-  CSP sin `'strict-dynamic'`) se queda como hoy, con su marcador: no es estática y la sirve el
-  servidor con nonce (§4.3).
+- **Una página que no puede salir sin nonce** se queda como hoy, con su marcador: no es estática y
+  la sirve el servidor con nonce (§4.3). Le pasa a una CSP con `'strict-dynamic'`, que ignora
+  `'self'`, y a un `<script src>` de otro origen que la CSP no nombra (`staticPageHeadersFor` da
+  `null`).
 
 ### 3.2. Lo que el build escribe para servirla
 
@@ -333,14 +336,15 @@ Las páginas no estáticas son la única excepción, y van en `run_worker_first`
 ### 4.3. Las páginas `ssg`, en el build
 
 1. El prerender pinta la página como hoy, con el marcador.
-2. `staticPage` la deja sin nonce, con sus cargadores y sus hashes. Si no puede, se queda como está
-   y su `pages[].static` es `false`.
+2. `staticPage` la deja sin nonce, con sus hashes. Si no puede, se queda como está y su
+   `pages[].static` es `false`.
 3. La CSP de `page.headers` con sus hashes se parte en dos: lo que vale en `<meta>` va al `<meta>`
    detrás de `<meta charset>`; `frame-ancestors`, `report-uri` y `sandbox` van a `pageHeaders`.
 4. El HTML resultante es lo que se escribe en `dist`.
 
-Un script de un tercero que solo usa una página tiene su cargador, y su hash, solo en la CSP de esa
-página. Un `<script src>` clásico de un tercero deja la página sin estática, como hoy.
+Un script en línea que solo usa una página tiene su hash solo en la CSP de esa página. Un
+`<script src>` de otro origen deja la página sin estática, salvo que la CSP de `page.headers` ya
+nombre ese origen (SDD-93 §8.2).
 
 ### 4.4. Las cabeceras de lo que sirve el host
 
@@ -463,7 +467,8 @@ acepta, además de una carpeta, el catálogo ya cargado.
 - **`setSourceMapsEnabled`** (`@fudic/vite`, `api-root.ts`), dentro de un `try`.
 - **El módulo en línea de una página estática** (`@fudic/transport`, `static-page.ts`): un cargador
   que lo crea con su texto, por `createScript`; su hash y el del cargador en la CSP; `async = false`
-  antes de los atributos. Probado en Chrome, Edge y Firefox.
+  antes de los atributos. Probado en Chrome, Edge y Firefox. **Sustituido por SDD-93 §8.2:** sin
+  cargador; el módulo en línea va por su hash y lo que importa, por `'self'`.
 - **Los e2e de `examples/basic`**: cabeceras (el nonce en una página SSR; la estática, con hashes,
   `ETag` y `304`) y `forms` (la cuenta de envíos se espera, por BUG-62).
 
@@ -476,9 +481,10 @@ acepta, además de una carpeta, el catálogo ya cargado.
    antes de cualquier `<script>`, `<style>` o `<link>`.
 2. Ese `<meta>` es la CSP de `page.headers` con los hashes exactos de la página, y sin
    `frame-ancestors`, `report-uri` ni `sandbox`.
-3. Dos páginas con scripts distintos tienen CSP distintas: el cargador de un script de un tercero
-   que solo usa una página solo aparece en la CSP de esa página.
-4. Una página con un `<script src>` clásico conserva su marcador y `pages[].static` es `false`.
+3. Dos páginas con scripts distintos tienen CSP distintas: el hash de un script en línea que solo
+   usa una página solo aparece en la CSP de esa página.
+4. Una página con un `<script src>` de otro origen que la CSP no nombra conserva su marcador, y su
+   `pages[].static` es `false`.
 5. Chrome, Edge y Firefox cargan páginas `ssg` de la web servidas como ficheros, sin ninguna
    violación de la CSP, con el runtime arrancado y la política `fudic` creada; un script en línea
    añadido y no listado queda bloqueado (contraprueba).

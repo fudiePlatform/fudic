@@ -118,6 +118,21 @@ describe('createLinker', () => {
     expect(mod['v']).toBe(5);
   });
 
+  it('SDD-93: a root-relative require names a library’s render chunk, under its requirer’s origin', async () => {
+    const lib = '/_fudic/0.0.0-3f2a91c0/ui/r/ui-theme.js';
+    const { fetchSource } = sources({
+      [`https://app.test${lib}`]: 'exports.v = 7;',
+      'https://app.test/sw/c/home.js': `exports.v = require("${lib}").v;`,
+      [lib]: 'exports.v = 8;',
+      '/sw/c/page.js': `exports.v = require("${lib}").v;`,
+    });
+    const linker = createLinker({ fetchSource });
+    // Linked under the same spelling as the requirer: an absolute URL resolves to one too.
+    expect((await linker.link('https://app.test/sw/c/home.js', [`https://app.test${lib}`]))['v']).toBe(7);
+    // And a path-only requirer resolves it to the path itself.
+    expect((await linker.link('/sw/c/page.js', [lib]))['v']).toBe(8);
+  });
+
   it('honours a module that reassigns module.exports', async () => {
     const { fetchSource } = sources({ '/c.js': 'module.exports = { v: 3 };' });
     const linker = createLinker({ fetchSource });

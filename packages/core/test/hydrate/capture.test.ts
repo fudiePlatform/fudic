@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { createCapturer } from '../../src/hydrate/capture.js';
+import { replayer, withhold } from '../../src/hydrate/replay.js';
 import { instanceState, type InstanceState } from '../../src/hydrate/registry.js';
 import { host, publish, TestRegistry } from './_page.js';
 
@@ -32,6 +33,8 @@ function install(listensAround?: (host: Element) => boolean): Harness {
   const capture = createCapturer({
     state: h.state,
     registry: h.registry,
+    withhold,
+    replayer,
     onCold: (element, id, replay) => {
       h.cold.push(`${element.localName}#${id}`);
       h.replay = replay;
