@@ -29,6 +29,8 @@ jobs:
             const ws = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
             const out = [];
             for (const { name, path } of ws) {
+              // The root fans out to every package: running it would be the whole suite again, in series.
+              if (require("node:path").resolve(path) === process.cwd()) continue;
               const s = JSON.parse(fs.readFileSync(path + "/package.json", "utf8")).scripts ?? {};
               const suite = s.coverage ? "coverage" : s.test ? "test" : null;
               const dir = require("node:path").relative(process.cwd(), path).replaceAll("\\", "/");
