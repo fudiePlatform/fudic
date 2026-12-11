@@ -26,8 +26,12 @@
   "types": "./dist/index.d.ts",
   "typesVersions": {
     "*": {
-      "worker": ["./dist/worker/index.d.ts"],
-      "dev": ["./dist/dev/index.d.ts"]
+      "worker": [
+        "./dist/worker/index.d.ts"
+      ],
+      "dev": [
+        "./dist/dev/index.d.ts"
+      ]
     }
   },
   "exports": {
@@ -70,9 +74,11 @@
     "wrangler": "4.172.1"
   },
   "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.23.0",
     "@fudic/config": "workspace:*",
     "@fudic/tsconfig": "workspace:*",
     "@types/node": "22.20.0",
+    "@vitest/coverage-istanbul": "4.1.9",
     "wrangler": "4.172.1"
   }
 }
