@@ -21,10 +21,9 @@ async function freshTrusted(): Promise<typeof import('../src/trusted.js')> {
   return import('../src/trusted.js');
 }
 
-/** The realm, as the policy keeps itself on it. */
+/** The realm, without the browser's Trusted Types. */
 function resetRealm(): void {
   delete (globalThis as { trustedTypes?: unknown }).trustedTypes;
-  delete (globalThis as Record<symbol, unknown>)[Symbol.for('fudic.trusted-types')];
 }
 
 beforeEach(resetRealm);
@@ -73,14 +72,52 @@ describe('trustedScriptUrlOf', () => {
     expect(trustedScriptUrlOf('/fudic-sw.js')).toBe('/fudic-sw.js');
   });
 
-  it('with them, a script URL of the same policy: two copies of the module, one createPolicy', async () => {
+  it('with them, a script URL of the same policy as the HTML: one module, one createPolicy', async () => {
     const tt = fakeTrustedTypes();
     (globalThis as { trustedTypes?: unknown }).trustedTypes = tt;
-    // The boot bundle and the runtime piece each carry a copy; the realm holds the one policy.
-    const boot = await freshTrusted();
-    const piece = await freshTrusted();
-    expect(boot.trustedScriptUrlOf('/fudic-sw.js')).toEqual({ policy: 'fudic', url: '/fudic-sw.js' });
-    piece.trustedHtmlOf('<i>x</i>');
+    const trusted = await freshTrusted();
+    expect(trusted.trustedScriptUrlOf('/fudic-sw.js')).toEqual({ policy: 'fudic', url: '/fudic-sw.js' });
+    trusted.trustedHtmlOf('<i>x</i>');
     expect(tt.createPolicy).toHaveBeenCalledTimes(1);
+  });
+
+  it('signs only a script URL of this origin: any other is refused', async () => {
+    (globalThis as { trustedTypes?: unknown }).trustedTypes = fakeTrustedTypes();
+    const { trustedScriptUrlOf } = await freshTrusted();
+    expect(trustedScriptUrlOf(`${location.origin}/admin/fudic-sw.js`)).toMatchObject({ policy: 'fudic' });
+    expect(() => trustedScriptUrlOf('https://elsewhere.test/evil.js')).toThrow(TypeError);
+    expect(() => trustedScriptUrlOf('https://elsewhere.test/evil.js')).toThrow(/only signs script URLs of/u);
+  });
+
+  it('the policy lives in the module, not on the realm: a second copy makes its own', async () => {
+    const tt = fakeTrustedTypes();
+    (globalThis as { trustedTypes?: unknown }).trustedTypes = tt;
+    (await freshTrusted()).trustedHtmlOf('<i>a</i>');
+    (await freshTrusted()).trustedHtmlOf('<i>b</i>');
+    // Nothing else on the page can reach it; one published piece is what keeps it to one.
+    expect(tt.createPolicy).toHaveBeenCalledTimes(2);
+    expect(Object.getOwnPropertySymbols(globalThis).map(String)).not.toContain('Symbol(fudic.trusted-types)');
+  });
+});
+
+describe('a page whose CSP refuses the name', () => {
+  it('says so once, with what to change, and hands back plain strings', async () => {
+    const refused = new Error('Policy "fudic" disallowed.');
+    (globalThis as { trustedTypes?: unknown }).trustedTypes = {
+      createPolicy: vi.fn(() => {
+        throw refused;
+      }),
+    };
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      const { trustedHtmlOf, trustedScriptUrlOf } = await freshTrusted();
+      expect(trustedHtmlOf('<b>x</b>')).toBe('<b>x</b>');
+      expect(trustedScriptUrlOf('/fudic-sw.js')).toBe('/fudic-sw.js');
+      expect(error).toHaveBeenCalledTimes(1);
+      expect(String(error.mock.calls[0]![0])).toMatch(/Add "fudic" to the trusted-types directive/u);
+      expect(error.mock.calls[0]![1]).toBe(refused);
+    } finally {
+      error.mockRestore();
+    }
   });
 });
