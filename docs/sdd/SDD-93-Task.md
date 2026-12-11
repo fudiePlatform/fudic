@@ -4,7 +4,7 @@
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 30 / 31 — `Listo` (2026-12-10).
+> **Progreso:** 31 / 31 — `Hecho` (2026-12-11).
 >
 > **Orden.** Primero lo que carga una página (fase 1), porque la librería publicada (fase 3) cambia
 > las URLs que esas listas nombran, y es más fácil comprobarlas antes. Después el arranque (fase 2),
@@ -97,11 +97,11 @@
   `observatory` y `caching`, y los capítulos de seguridad de `/docs` (e6ef217f, 70312dad).
 - [x] **29. El capítulo de hidratación de `/docs`**: el arranque en idle, lo que precargan el `103` y
   el `<head>`, y la librería publicada (criterio 21).
-- [ ] **30. Cierre**: `pnpm typecheck`, `pnpm test`, `pnpm build` y los e2e de `examples/basic` y
+- [x] **30. Cierre**: `pnpm typecheck`, `pnpm test`, `pnpm build` y los e2e de `examples/basic` y
   `examples/workspace` en verde; estado `Hecho` y registro en el INDEX (criterio 20).
   Suelo de cobertura medido en `main` (835b8e2a), statements/branches/functions/lines:
   transport 99 / 97,61 / 98,35 / 99,03; compiler 99,61 / 99,04 / 99,64 / 99,83; vite 99,44 /
-  97,29 / 99,7 / 99,68. `core` y los ficheros nuevos (`start.ts`, `library.ts`), al 100.
+  97,29 / 99,7 / 99,68; cli 98,65 / 97,2 / 98,91 / 99,22. `core` y los ficheros nuevos (`start.ts`, `library.ts`), al 100.
 
 ---
 
@@ -248,5 +248,6 @@ tutoriales rehechos (`e6ef217f`), y Pedro lo probó en el navegador (tarea 27).
 4. Marcar `Hecho` en `docs/sdd/INDEX.md` (tabla, fila 93) y añadir la línea al registro de
    progreso. Marcar la tarea 30 y el estado de la SDD. Commit y push.
 
-**Para decidir con Pedro (sin hacer):** el compilador no avisa de un `let` que la vista pinta y
-un manejador reasigna (la vista no se actualiza). Salió con `ui-toggle` (`b63025a9`).
+**Decidido con Pedro (2026-12-11):** el compilador no avisa de un `let` que la vista pinta y un
+manejador reasigna (salió con `ui-toggle`, `b63025a9`). La vista se actualiza con una signal y con
+nada más, y eso está claro para el usuario: un aviso daría más problemas que beneficios.

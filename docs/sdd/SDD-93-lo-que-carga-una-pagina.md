@@ -1,6 +1,6 @@
 # SDD-93 — Lo que carga una página: la librería una vez por versión, precargas que dicen lo mismo y el arranque en idle
 
-> **Estado:** `Listo` (2026-12-10) — [tareas](./SDD-93-Task.md).
+> **Estado:** `Hecho` (2026-12-11) — [tareas](./SDD-93-Task.md).
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales cuya salida cambia
 > **Depende de:** SDD-17 (warm), SDD-34 (hidratación al cargar), SDD-45 (el runtime publicado y su
