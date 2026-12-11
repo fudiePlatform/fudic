@@ -117,10 +117,11 @@ describe('vite dev — the pruned sheets of a page (SDD-49 §4.10)', () => {
     // A new prune is new bytes, and the name is the hash of the bytes.
     await expect.poll(sheetUrl, NEXT_NAVIGATION).not.toBe(before);
     // One save can reach the watcher as more than one change (the file emptied, then written), and
-    // each is a prune with a name of its own: the sheet is read until it is the last one.
-    await expect.poll(sheetText, NEXT_NAVIGATION).toContain('.title{color:blue;}');
-    const css = await sheetText();
-    expect(css).toContain('.title{color:blue;}');
+    // each one empties the dev server's sheets until the page renders again: the sheet is read
+    // until it is the last one, and that reading is the one checked — a second request could fall
+    // between a late change and the next render, and 404.
+    let css = '';
+    await expect.poll(async () => (css = await sheetText()), NEXT_NAVIGATION).toContain('.title{color:blue;}');
     expect(css).not.toContain('.unused');
   }, 30000);
 
@@ -129,9 +130,9 @@ describe('vite dev — the pruned sheets of a page (SDD-49 §4.10)', () => {
       join(stylesDir, 'main.css'),
       '@import "./parts.css";\nh1 { margin: 1px; }\nmain { padding: 0; }\n',
     );
-    await expect.poll(sheetText, NEXT_NAVIGATION).toContain('h1{margin:1px;}');
-    const css = await sheetText();
-    expect(css).toContain('h1{margin:1px;}');
+    // Read once, the reading the poll ended on: see the edit above.
+    let css = '';
+    await expect.poll(async () => (css = await sheetText()), NEXT_NAVIGATION).toContain('h1{margin:1px;}');
     expect(css).toContain('main{padding:0;}');
     expect(css).not.toContain('margin:0');
   }, 30000);

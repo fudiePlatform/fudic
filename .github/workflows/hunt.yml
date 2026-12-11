@@ -10,6 +10,9 @@ on:
       times:
         description: 'How many times each part runs.'
         default: '3'
+      command:
+        description: 'One command to run instead of the whole suite, `times` times: one suspect, hunted alone.'
+        default: ''
 
 jobs:
   plan:
@@ -51,8 +54,34 @@ jobs:
           path: ${{ runner.temp }}/build.tgz
           retention-days: 1
 
+  # One suspect, `times` times.
+  suspect:
+    needs: [plan, build]
+    if: inputs.command != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        run: ${{ fromJSON(needs.plan.outputs.runs) }}
+    name: suspect · run ${{ matrix.run }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v7
+        with:
+          name: build
+          path: ${{ runner.temp }}
+      - run: tar -xzf "$RUNNER_TEMP/build.tgz"
+      - run: ${{ inputs.command }}
+
   package:
     needs: [plan, build]
+    if: inputs.command == ''
     strategy:
       fail-fast: false
       matrix:
@@ -83,6 +112,7 @@ jobs:
 
   e2e:
     needs: [plan, build]
+    if: inputs.command == ''
     strategy:
       fail-fast: false
       matrix:

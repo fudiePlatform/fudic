@@ -44,8 +44,10 @@ describe('the binary on examples/basic', () => {
     const proc = spawn(process.execPath, [BIN, 'run'], { cwd: EXAMPLE });
     let out = '';
     proc.stdout.on('data', (chunk: Buffer) => (out += String(chunk)));
+    proc.stderr.on('data', (chunk: Buffer) => (out += String(chunk)));
     const code = await new Promise<number | null>((done) => proc.on('exit', done));
-    expect(code).toBe(0);
+    // What it printed, whole, when it fails: the criterion that broke and why.
+    expect(code, out).toBe(0);
     const lines = out.split(/\r?\n/u);
     const card = lines.indexOf('app-card');
     expect(card).toBeGreaterThanOrEqual(0);
