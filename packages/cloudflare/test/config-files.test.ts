@@ -1,0 +1,144 @@
+/**
+ * SDD-92 §3.5, §3.8, §4.4, criteria 14 and 18: what `prepare` writes from the config — the plan's
+ * limits, `_headers` in Cloudflare's format, and `wrangler.json` from the developer's file.
+ */
+
+import { describe, expect, it } from 'vitest';
+import { checkOptions, type HeaderPlan } from '@fudic/deploy';
+import { bytesOf, FREE_LIMITS, limitsOf, MAX_ASSET_SIZE, SCHEMA } from '../src/adapter/limits.js';
+import { cloudflarePattern, headersFile, MAX_LINE, MAX_RULES } from '../src/adapter/headers-file.js';
+import { bucketOf, DEFAULT_COMPATIBILITY_DATE, ownedClashes, UPLOADS_BINDING, wranglerConfig } from '../src/adapter/wrangler-config.js';
+
+const MB = 1024 * 1024;
+
+describe('the limits of deploy.cloudflare', () => {
+  it('the free plans’ by default, and the largest file Cloudflare serves', () => {
+    expect(FREE_LIMITS).toEqual({ body: 100 * MB, workerSize: 3 * MB, files: 20_000 });
+    expect(limitsOf({})).toEqual(FREE_LIMITS);
+    expect(limitsOf({ limits: {} })).toEqual(FREE_LIMITS);
+    expect(MAX_ASSET_SIZE).toBe(25 * MB);
+  });
+
+  it('sizes as bytes or with a unit, any case, with decimals', () => {
+    expect(limitsOf({ limits: { body: '200mb', workerSize: '10MB', files: 100_000 } })).toEqual({ body: 200 * MB, workerSize: 10 * MB, files: 100_000 });
+    expect(bytesOf(1234)).toBe(1234);
+    expect(bytesOf(' 1.5 gb ')).toBe(1.5 * 1024 * MB);
+    expect(bytesOf('512kb')).toBe(512 * 1024);
+    expect(bytesOf('1000')).toBe(1000);
+  });
+
+  it('the schema: what it takes and what it refuses (FUD0725 with the path)', () => {
+    const check = (options: Record<string, unknown>) => checkOptions({ target: 'cloudflare', group: 'g', options }, SCHEMA).map((d) => d.message);
+    expect(check({ limits: { body: '200mb', workerSize: 3_000_000, files: 1 } })).toEqual([]);
+    expect(check({ limits: { body: '200 tb' } })[0]).toContain('deploy.cloudflare.limits.body');
+    expect(check({ limits: { files: 0 } })[0]).toContain('deploy.cloudflare.limits.files');
+    expect(check({ limits: { other: 1 } })[0]).toContain('deploy.cloudflare.limits.other');
+    expect(check({ limit: {} })[0]).toContain('deploy.cloudflare.limit');
+  });
+});
+
+describe('_headers (criterion 18)', () => {
+  const plan = (rules: HeaderPlan['rules']): HeaderPlan => ({ rules, diagnostics: [] });
+
+  it('** is *, and a header a later rule also writes is cleared first, so only the most specific goes out', () => {
+    const { text, diagnostics } = headersFile(
+      plan([
+        { pattern: '/assets/**', headers: { 'Cache-Control': 'public, max-age=31536000, immutable' } },
+        { pattern: '/**', headers: { 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' } },
+      ]),
+      'g',
+    );
+    expect(diagnostics).toEqual([]);
+    expect(text).toBe(
+      '/assets/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  Cache-Control: no-cache\n  X-Content-Type-Options: nosniff\n',
+    );
+    expect(cloudflarePattern('/a/**/b/**')).toBe('/a/*/b/*');
+  });
+
+  it('a header turned off is only its `! Name`; with nothing later to clear, the rule is left out and not counted', () => {
+    const { text } = headersFile(
+      plan([
+        { pattern: '/bare', headers: { Link: '' } },
+        { pattern: '/quiet', headers: { 'X-None': '' } },
+        { pattern: '/**', headers: { link: '</a.js>; rel=modulepreload' } },
+      ]),
+      'g',
+    );
+    expect(text).toBe('/bare\n  ! Link\n/*\n  link: </a.js>; rel=modulepreload\n');
+    expect(headersFile(plan([]), 'g').text).toBe('');
+  });
+
+  it(`criterion 18: ${MAX_RULES + 1} rules is FUD1612; ${MAX_RULES} is not`, () => {
+    const rules = (n: number) => Array.from({ length: n }, (_, i) => ({ pattern: `/p${i}`, headers: { 'X-A': '1' } }));
+    expect(headersFile(plan(rules(MAX_RULES)), 'g').diagnostics).toEqual([]);
+    const over = headersFile(plan(rules(MAX_RULES + 1)), 'tienda').diagnostics;
+    expect(over.map((d) => d.code)).toEqual(['FUD1612']);
+    expect(over[0]!.message).toContain('group "tienda" need 101 rules in _headers, and Cloudflare takes 100');
+  });
+
+  it(`criterion 18: a line of ${MAX_LINE + 1} characters is FUD1612 naming its rule; ${MAX_LINE} is not`, () => {
+    const line = (n: number) => 'x'.repeat(n - 'X-Long: '.length);
+    expect(headersFile(plan([{ pattern: '/a', headers: { 'X-Long': line(MAX_LINE) } }]), 'g').diagnostics).toEqual([]);
+    const over = headersFile(plan([{ pattern: '/a/**', headers: { 'X-Long': line(MAX_LINE + 1) } }]), 'g').diagnostics;
+    expect(over.map((d) => d.code)).toEqual(['FUD1612']);
+    expect(over[0]!.message).toContain('a header of /a/* in group "g" is a line of 2001 characters');
+  });
+});
+
+describe('wrangler.json', () => {
+  const OWN = { group: 'tienda', workerFirst: [], uploads: false };
+
+  it('criterion 14: a key of fudic’s written with another value is FUD1611, each', () => {
+    const found = ownedClashes(
+      {
+        name: 'other',
+        main: 'src/index.ts',
+        assets: { directory: 'public' },
+        upload_source_maps: false,
+        r2_buckets: [{ binding: UPLOADS_BINDING, bucket_name: 'mine' }],
+      },
+      OWN,
+      'wrangler.jsonc',
+    );
+    expect(found.map((d) => d.code)).toEqual(['FUD1611', 'FUD1611', 'FUD1611', 'FUD1611', 'FUD1611']);
+    expect(found.map((d) => d.message).join('\n')).toMatch(/name[\s\S]*main[\s\S]*assets[\s\S]*upload_source_maps[\s\S]*FUDIC_UPLOADS/u);
+  });
+
+  it('the same values, or none: nothing to say', () => {
+    expect(ownedClashes({}, OWN, 'w')).toEqual([]);
+    expect(
+      ownedClashes({ name: 'tienda', upload_source_maps: true, r2_buckets: [{ binding: UPLOADS_BINDING, bucket_name: bucketOf('tienda') }, { binding: 'OTHER' }] }, OWN, 'w'),
+    ).toEqual([]);
+    expect(ownedClashes({ r2_buckets: 'not a list' }, OWN, 'w')).toEqual([]);
+  });
+
+  it('the developer’s keys, and fudic’s: name, main, the date by default, the flags added once, assets', () => {
+    const config = wranglerConfig({ vars: { A: '1' }, compatibility_flags: ['nodejs_compat', 'mine'], routes: ['x.dev/*'] }, OWN);
+    expect(config).toEqual({
+      vars: { A: '1' },
+      routes: ['x.dev/*'],
+      name: 'tienda',
+      main: 'worker.mjs',
+      compatibility_date: DEFAULT_COMPATIBILITY_DATE,
+      compatibility_flags: ['nodejs_compat', 'mine', 'enable_request_signal'],
+      assets: { directory: 'assets', binding: 'ASSETS', html_handling: 'auto-trailing-slash', not_found_handling: 'none' },
+      upload_source_maps: true,
+    });
+    expect(wranglerConfig({ compatibility_date: '2027-01-01' }, OWN)['compatibility_date']).toBe('2027-01-01');
+  });
+
+  it('the pages that kept their token go to the Worker first; uploads add their bucket beside the developer’s', () => {
+    const config = wranglerConfig(
+      { r2_buckets: [{ binding: 'PHOTOS', bucket_name: 'photos' }, { binding: UPLOADS_BINDING, bucket_name: 'tienda-uploads' }] },
+      { group: 'tienda', workerFirst: ['/cuenta'], uploads: true },
+    );
+    expect((config['assets'] as Record<string, unknown>)['run_worker_first']).toEqual(['/cuenta']);
+    expect(config['r2_buckets']).toEqual([
+      { binding: 'PHOTOS', bucket_name: 'photos' },
+      { binding: UPLOADS_BINDING, bucket_name: 'tienda-uploads' },
+    ]);
+    // The developer's buckets stay without uploads; none at all, no key.
+    expect(wranglerConfig({ r2_buckets: [{ binding: 'PHOTOS', bucket_name: 'photos' }] }, OWN)['r2_buckets']).toEqual([{ binding: 'PHOTOS', bucket_name: 'photos' }]);
+    expect(wranglerConfig({}, OWN)).not.toHaveProperty('r2_buckets');
+  });
+});
