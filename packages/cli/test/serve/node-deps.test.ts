@@ -72,7 +72,7 @@ describe('nodeServeDeps', () => {
       expect(lines.every(([text, stream]) => !text.includes('\n') && stream === 'out')).toBe(true);
       expect(lines.some(([text]) => text.includes('\u001b['))).toBe(false);
     } finally {
-      running.stop();
+      await running.stop();
     }
   }, SLOW_TEST);
 
@@ -94,7 +94,7 @@ describe('nodeServeDeps', () => {
       expect(lines.some(([text]) => text.includes('\u001b[')), JSON.stringify(lines)).toBe(false);
       expect(lines.some(([text]) => text.includes('NO_COLOR'))).toBe(false);
     } finally {
-      running.stop();
+      await running.stop();
     }
   }, SLOW_TEST);
 
@@ -129,8 +129,7 @@ describe('nodeServeDeps', () => {
         timeout: SLOW_START,
       });
     } finally {
-      coloured.stop();
-      failing.stop();
+      await Promise.all([coloured.stop(), failing.stop()]);
       rmSync(bare, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 });
     }
   }, SLOW_TEST);
@@ -150,7 +149,7 @@ describe('nodeServeDeps', () => {
       expect(lines.some(([text]) => text.includes('\u001b['))).toBe(false);
       expect(lines.some(([text]) => text.includes('NO_COLOR'))).toBe(false);
     } finally {
-      running.stop();
+      await running.stop();
     }
   }, SLOW_TEST);
 
@@ -276,7 +275,7 @@ describe('nodeServeDeps with --https (SDD-90 §3.5)', () => {
       await vi.waitFor(() => expect(lines.some((l) => l.startsWith('FUDIC_FRONT='))).toBe(true), { timeout: SLOW_START });
       expect(lines.filter((l) => l.startsWith('FUDIC_FRONT='))[0]).toBe(said);
     } finally {
-      running.stop();
+      await running.stop();
     }
   }, SLOW_TEST);
 });

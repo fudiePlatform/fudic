@@ -203,7 +203,12 @@ function fakeDeps(
     start: (a: ServedApp, kind: ServeKind, port: number, line): AppProcess => {
       log.push(`start ${kind} ${a.name} ${port}`);
       for (const [text, stream] of options.lines?.[a.name] ?? []) line(text, stream);
-      return { stop: () => log.push(`stop ${a.name}`) };
+      return {
+        stop: () => {
+          log.push(`stop ${a.name}`);
+          return Promise.resolve();
+        },
+      };
     },
     ready: (port, base) => {
       log.push(`ready ${port} ${base}`);

@@ -23,7 +23,8 @@ export const FRONT_PORT: Readonly<Record<ServeKind, number>> = { dev: 5173, prev
 
 /** A running app server. */
 export interface AppProcess {
-  stop(): void;
+  /** Stop it; resolves once it has exited, and what it held (its folder, its port) is free. */
+  stop(): Promise<void>;
 }
 
 /** Which stream a line of an app's server came on. */
@@ -142,7 +143,7 @@ export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[]
     server.close();
     return 0;
   } finally {
-    for (const app of running) app.stop();
+    await Promise.all(running.map((app) => app.stop()));
   }
 }
 
@@ -189,7 +190,14 @@ export function nodeServeDeps(): ServeDeps {
       const child = spawn(process.execPath, args, { cwd: app.path, stdio: ['ignore', 'pipe', 'pipe'], env });
       createInterface({ input: child.stdout }).on('line', (text) => line(text, 'out'));
       createInterface({ input: child.stderr }).on('line', (text) => line(text, 'err'));
-      return { stop: () => child.kill() };
+      // Listened for from the start, so a child that is already gone resolves it too.
+      const exited = new Promise<void>((resolve) => child.once('exit', () => resolve()));
+      return {
+        stop: () => {
+          child.kill();
+          return exited;
+        },
+      };
     },
     ready: async (port, base) => {
       const deadline = Date.now() + 60_000;
