@@ -196,12 +196,17 @@ jobs:
           name: build
           path: ${{ runner.temp }}
       - run: tar -xzf "$RUNNER_TEMP/build.tgz"
+      # The website runs in Firefox too (SDD-92 criterion 5): Playwright drives only its own build.
+      - if: matrix.part.app == 'web'
+        run: pnpm --filter web exec playwright install --with-deps firefox
       - run: pnpm --filter "${{ matrix.part.app }}" test:e2e ${{ matrix.part.args }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: playwright-${{ strategy.job-index }}
-          path: examples/**/test-results/
+          path: |
+            examples/**/test-results/
+            web/test-results/
           retention-days: 7
 
   # The one verdict: green only if everything that had to run did, and passed.
