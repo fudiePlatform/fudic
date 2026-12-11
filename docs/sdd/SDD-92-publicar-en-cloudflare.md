@@ -7,7 +7,7 @@
 > **Depende de:** SDD-45 (el runtime publicado), SDD-60 (las funciones de servidor), SDD-73 (el
 > `103`), SDD-81 (el servidor y los ficheros), SDD-84 (las cabeceras de la app), SDD-91 (las páginas
 > estáticas con hashes) — todas en `Hecho`.
-> **Rango de diagnósticos:** `FUD1610`–`FUD1629` (usa `FUD1610`–`FUD1620`).
+> **Rango de diagnósticos:** `FUD1610`–`FUD1629` (usa `FUD1610`–`FUD1621`).
 > **Decisiones de gramática:** ninguna.
 > **Origen:** conversación con Pedro del 2026-12-10, y lo medido con `wrangler dev`, con la web de
 > fudic y en Chrome, Edge y Firefox (§1.3).
@@ -311,6 +311,7 @@ fichero los escribe con otro valor, `FUD1611`. En `compatibility_flags`, fudic a
 | `FUD1618` | Los ficheros pasan de `deploy.cloudflare.limits.files`, o uno de 25 MiB; dice cuál | build |
 | `FUD1619` | `wrangler` falló al publicar: su mensaje, sin su pila | CLI |
 | `FUD1620` | `page.headers` y `assets.headers` escriben la misma cabecera con valores distintos, y el host sirve las páginas como ficheros: no las puede distinguir; dice la cabecera y los dos valores | build |
+| `FUD1621` | Dos apps de un grupo encuentran ficheros de Wrangler distintos; dice el grupo y los ficheros | build |
 
 Cada código es un fichero en `@fudic/diagnostics/src/codes/` con su `.md`.
 
@@ -694,9 +695,13 @@ Nada.
   `FUDIC_SECRET` aleatorio si no trae uno.
 - **El secreto**: se mira con `wrangler secret list --name <group>`; si falla (el Worker aún no
   existe) se cuenta como que no hay, y va uno nuevo con `--secrets-file`.
-- **`fudic add cloudflare`**: el fichero de Wrangler va junto a `fudic.json` cuando el grupo es el
-  `id` de la app; con un grupo con nombre propio en un workspace, `wrangler.<group>.jsonc` en su
-  raíz. `@fudic/cloudflare` va a la versión de fudic que ya usa el proyecto (`workspace:*` dentro
+- **`fudic add cloudflare`**: el fichero de Wrangler va como dice §3.8: `wrangler.jsonc` junto a
+  `fudic.json` en una app suelta; en un workspace, siempre `wrangler.<group>.jsonc` en su raíz,
+  también para un grupo de una sola app (si no, una segunda app que se une al grupo crea otro
+  fichero). Si la app ya encuentra el del grupo en una carpeta de encima, se usa ese. Un fichero
+  del grupo puede moverse a mano a cualquier carpeta de encima de todas sus apps (`web/`,
+  `examples/workspace/`): se busca subiendo. Si dos apps de un grupo encuentran ficheros
+  distintos, `FUD1621`. `@fudic/cloudflare` va a la versión de fudic que ya usa el proyecto (`workspace:*` dentro
   del repo) y `wrangler` a 4.172.1. Los tipos de Wrangler entran por el `include` del
   `tsconfig.json`, no por `compilerOptions.types`, que dejaría fuera los demás `@types`; se
   generan con rutas relativas, el mismo fichero en cualquier máquina. La CLI depende de

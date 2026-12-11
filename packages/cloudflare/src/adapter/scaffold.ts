@@ -3,13 +3,15 @@
  * file, `@fudic/cloudflare` and `wrangler` at exact versions, and the types of the bindings in the
  * app's `tsconfig.json`.
  *
- * An app in a group of its own — the default, its `id` — keeps `wrangler.jsonc` beside its
- * `fudic.json`; a group named apart, `wrangler.<group>.jsonc` at the root of the workspace.
+ * An app alone keeps `wrangler.jsonc` beside its `fudic.json`; an app of a workspace, its group's
+ * `wrangler.<group>.jsonc` at the root of the workspace — even a group of one, so that another app
+ * that joins it later finds the same file.
  */
 
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import type { ScaffoldInput, ScaffoldPlan } from '@fudic/deploy';
+import { groupWranglerFile } from '../wrangler-file.js';
 import { TYPES_FILE } from './types-file.js';
 import { DEFAULT_COMPATIBILITY_DATE } from './wrangler-config.js';
 
@@ -19,11 +21,10 @@ export const WRANGLER_VERSION = '4.172.1';
 /** This package's own version: what the app installs. */
 const OWN_VERSION = (JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { readonly version: string }).version;
 
-/** Where the Wrangler file of `project` goes. */
+/** Where the Wrangler file of `project` goes: in a workspace, the group's file it already finds, if any. */
 export function wranglerFileFor(project: ScaffoldInput): string {
-  return project.workspace === undefined || project.group === project.id
-    ? join(project.root, 'wrangler.jsonc')
-    : join(project.workspace, `wrangler.${project.group}.jsonc`);
+  if (project.workspace === undefined) return join(project.root, 'wrangler.jsonc');
+  return groupWranglerFile(dirname(project.root), project.group) ?? join(project.workspace, `wrangler.${project.group}.jsonc`);
 }
 
 export function scaffoldPlan(project: ScaffoldInput): ScaffoldPlan {

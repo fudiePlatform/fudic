@@ -523,6 +523,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1618: ['error', "Too many files, or one too large"],
   FUD1619: ['error', "Wrangler could not publish"],
   FUD1620: ['error', "A header the host cannot tell apart"],
+  FUD1621: ['error', "Two Wrangler files for one group"],
 };
 
 /** Every retired code: its title and the codes that replaced it. */

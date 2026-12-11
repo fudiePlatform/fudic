@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "src/**/*.fud", ".fudic/api/**/*.d.ts"]
+  "include": ["worker-configuration.d.ts", "src/**/*.ts", "src/**/*.fud", ".fudic/api/**/*.d.ts"]
 }
