@@ -96,6 +96,9 @@
   el `<head>`, y la librería publicada (criterio 21).
 - [ ] **30. Cierre**: `pnpm typecheck`, `pnpm test`, `pnpm build` y los e2e de `examples/basic` y
   `examples/workspace` en verde; estado `Hecho` y registro en el INDEX (criterio 20).
+  Suelo de cobertura medido en `main` (835b8e2a), statements/branches/functions/lines:
+  transport 99 / 97,61 / 98,35 / 99,03; compiler 99,61 / 99,04 / 99,64 / 99,83; vite 99,44 /
+  97,29 / 99,7 / 99,68. `core` y los ficheros nuevos (`start.ts`, `library.ts`), al 100.
 
 ---
 
