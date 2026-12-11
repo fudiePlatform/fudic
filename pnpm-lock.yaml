@@ -206,6 +206,9 @@ importers:
       '@fudic/example-ui':
         specifier: workspace:*
         version: link:../../libs/ui
+      '@fudic/http':
+        specifier: workspace:*
+        version: link:../../../../packages/http
       '@fudic/ssr':
         specifier: workspace:*
         version: link:../../../../packages/ssr
