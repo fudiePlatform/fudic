@@ -98,13 +98,16 @@ export function hashPolicy(csp: string, page: PageHashes): string {
     .join(';');
 }
 
-/** The sources the browser checks a `<script src>` against: the first of its directives `csp` has. */
-function scriptSources(csp: string): readonly string[] {
+/**
+ * The sources the browser checks a `<script src>` against: the first of its directives `csp` has.
+ * `undefined` without any of them, and then every script gets in.
+ */
+function scriptSources(csp: string): readonly string[] | undefined {
   const directives = new Map(csp.split(';').map((part) => {
     const [name = '', ...sources] = part.trim().split(/\s+/u);
     return [name.toLowerCase(), sources] as const;
   }));
-  return directives.get('script-src-elem') ?? directives.get('script-src') ?? directives.get('default-src') ?? [];
+  return directives.get('script-src-elem') ?? directives.get('script-src') ?? directives.get('default-src');
 }
 
 /**
@@ -130,6 +133,7 @@ function allows(source: string, origin: string): boolean {
  */
 function letsInWithoutNonce(csp: string, page: PageHashes): boolean {
   const sources = scriptSources(csp);
+  if (sources === undefined) return true;
   if (sources.includes("'strict-dynamic'")) return false;
   return page.origins.every((origin) => sources.some((source) => allows(source, origin)));
 }
