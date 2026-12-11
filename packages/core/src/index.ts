@@ -59,14 +59,9 @@ export { relativeTime } from './pipes/relative-time.js';
 export { list } from './pipes/list.js';
 export { locale, format } from './compiled-away.js';
 
-export {
-  installHydration,
-  READY_EVENT,
-  HYDRATED_EVENT,
-  type Hydration,
-  type HydrationOptions,
-  type HydratedDetail,
-} from './hydrate/install.js';
+export { installHydration, type Hydration, type HydrationOptions } from './hydrate/install.js';
+// Dispatched by the second time of the start, so declared where it dispatches them: one piece.
+export { READY_EVENT, HYDRATED_EVENT, type HydratedDetail } from './hydrate/start.js';
 export { live, ownScope, scopeOf, SCOPE_ATTR } from './hydrate/live.js';
 export { isCellMark, type CellMark, type CellRef, type Cells } from './hydrate/cells.js';
 export type {

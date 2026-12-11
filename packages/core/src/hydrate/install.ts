@@ -19,22 +19,10 @@ import type { PartsOptions } from './parts.js';
 import type { Cells } from './cells.js';
 import type { ImportModule, ResolveChunk } from './chunks.js';
 import type { ImportDeferred } from './deferred.js';
-import type { ElementRegistry, HydratedFrom } from './registry.js';
+import type { ElementRegistry } from './registry.js';
 import type { WarmChannel } from './warm/channel.js';
 import type { Started, startHydration } from './start.js';
 import { replayer, withhold } from './replay.js';
-
-/** Runtime installed, and not one line of component JavaScript evaluated yet. */
-export const READY_EVENT = 'fud:ready';
-/** One instance is live. `detail: { id, tag, ms, from }` (SDD-17 §3). */
-export const HYDRATED_EVENT = 'fud:hydrated';
-
-export interface HydratedDetail {
-  readonly id: number;
-  readonly tag: string;
-  readonly ms: string;
-  readonly from: HydratedFrom;
-}
 
 /**
  * The event types the capturer listens to.
