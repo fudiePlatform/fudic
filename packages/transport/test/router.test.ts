@@ -1205,3 +1205,70 @@ describe('createRouter.keepRuntime (SDD-45)', () => {
     expect(h.network).toEqual([]);
   });
 });
+
+/**
+ * SDD-93 §4.2: a route whose render requires a library's render chunk, published under
+ * `/_fudic/` and named by its URL in `deps`. Warming the route writes that chunk to the origin's
+ * runtime cache, where the next application finds it, and the route's own chunk to `routes`.
+ */
+describe('createRouter.warm — a library render among the deps (SDD-93)', () => {
+  const LIB = `${ORIGIN}_fudic/0.0.0-3f2a91c0/ui/r/ui-card.js`;
+  const CARD: ManifestFile = {
+    ...FILE,
+    routes: [{ pattern: '/card', mode: 'sw', deps: ['dep', '/_fudic/0.0.0-3f2a91c0/ui/r/ui-card.js'] }],
+  };
+
+  function setup(net?: (request: Request) => Promise<Response>): {
+    readonly h: ReturnType<typeof harness>;
+    readonly r: Router;
+    readonly shared: ReturnType<typeof fakeCache>['fake'];
+  } {
+    const h = harness();
+    h.sources.set(LIB, 'exports.card = 1;');
+    h.sources.set(`${ORIGIN}sw/c/card-b1.js`, CHUNK_SOURCE);
+    const { cache, fake } = fakeCache();
+    const r = createRouter({
+      table: compileManifest(CARD),
+      linker: linkerOver(h.stores.routes),
+      stores: h.stores,
+      origin: ORIGIN,
+      net: h.net,
+      nonce: () => 'n',
+      runtime: { prefix: '/_fudic/', store: createStore({ cache, net: net ?? h.net }) },
+    });
+    return { h, r, shared: fake };
+  }
+
+  it('writes the library chunk to the shared runtime cache, and the app’s own to routes', async () => {
+    const { h, r, shared } = setup();
+    await r.warm('/card');
+    expect([...shared.entries.keys()]).toEqual([LIB]);
+    expect(h.network.toSorted()).toEqual([`${ORIGIN}sw/c/card-b1.js`, `${ORIGIN}sw/c/dep-b1.js`, LIB].toSorted());
+    // Warm: the next navigation is the worker's.
+    const navigation = fetchEvent(`${ORIGIN}card`);
+    r.handle(navigation);
+    expect(navigation.responded).not.toBeNull();
+  });
+
+  it('a second notice while the first is still downloading waits for it: each file once', async () => {
+    let open!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      open = resolve;
+    });
+    const { h, r } = setup(async (request) => {
+      await gate;
+      return h.net(request);
+    });
+    const one = r.warm('/card');
+    const two = r.warm('/card');
+    open();
+    await Promise.all([one, two]);
+    // The library chunk went out once, and so did every file of the template.
+    expect(h.network.filter((url) => url === LIB)).toHaveLength(1);
+    expect(h.network.filter((url) => url.endsWith('/sw/c/card-b1.js'))).toHaveLength(1);
+    // And once it is warm, a third notice asks for nothing.
+    const before = h.network.length;
+    await r.warm('/card');
+    expect(h.network).toHaveLength(before);
+  });
+});

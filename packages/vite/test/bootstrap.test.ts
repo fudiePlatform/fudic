@@ -24,6 +24,19 @@ describe('emitSwBootstrap', () => {
     renderer: '/_fudic/0.0.1/ssr/index.js',
   });
 
+  it('SDD-93 §4.2: the linker reads a /_fudic/ URL from the shared runtime cache, the rest from routes', () => {
+    // A library's render chunk lives where the runtime does: the next app of the origin finds it.
+    // That it really paints from there is examples/workspace's libreria-publicada.spec.ts.
+    expect(code).toContain(
+      'runtime !== null && new URL(url, self.location.href).pathname.startsWith(RUNTIME_PREFIX) ? runtime : stores.routes',
+    );
+    expect(code).toContain("fetchSource: (url) => sourceStore(url).get(url, 'cache-first', null)");
+  });
+
+  it('says in its console which page it could not paint, and why', () => {
+    expect(code).toMatch(/onError: \(pathname, error\) => console\.error\(`fudic: the Service Worker could not paint \$\{pathname\}[^`]*`, error\)/u);
+  });
+
   it('renders in the Service Worker itself: linker, stores and router', () => {
     expect(code).toContain('createLinker');
     expect(code).toContain('createRouter({');
