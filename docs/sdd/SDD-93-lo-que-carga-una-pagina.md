@@ -453,6 +453,11 @@ Nada.
   primero, y `depUrl` devuelve tal cual un nombre que empieza por `/`. El enlazador del service
   worker resuelve un `require` que empieza por `/` contra la URL de quien lo pide, como uno
   relativo.
+- **El framework de una librería es el de la app** (criterio 3). Al buscar las piezas, la app
+  encuentra su copia de cada paquete del framework y también la que ve cada librería desde su
+  carpeta. Si son dos versiones, cada nombre lo ofrecen dos URLs, el shim no responde ninguno y el
+  framework acababa dentro de la librería. Gana la primera copia que encuentra la búsqueda, que es
+  la de la app porque se recorre antes que sus librerías.
 - **Los módulos de la librería no se compilan por idioma**, como cualquier módulo de un paquete.
   Sus componentes sí, uno por idioma.
 - **El `diff -r` de `dist/_fudic` del criterio 1 compara lo común.** Una app copia las piezas que

@@ -91,6 +91,12 @@ export function runtimePieces(projectRoot: string, io: RuntimeFs): RuntimePieces
     if (manifest === undefined) return;
 
     const declared = runtimeDirOf(manifest);
+    // One copy of a publisher per build, the first the walk reaches: the project's own, since it
+    // is walked before its libraries. A library installed against another version of the
+    // framework is compiled against the app's, and two copies would offer every name twice, so
+    // the shim would answer none of them and bundle the framework into the library instead.
+    const name = stringField(manifest, 'name');
+    if (declared !== undefined && name !== undefined && published.some((p) => p.pkg === name)) return;
     if (declared !== undefined) collect(root, manifest, declared, io, published, diagnostics);
     // A package that publishes nothing is not a link in this graph: reading its dependencies
     // would put the whole store back on the bill, which is the argument `@fudic/resolve`

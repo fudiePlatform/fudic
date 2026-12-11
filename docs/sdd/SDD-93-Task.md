@@ -4,7 +4,7 @@
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 24 / 31 — `Listo` (2026-12-10).
+> **Progreso:** 25 / 31 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que carga una página (fase 1), porque la librería publicada (fase 3) cambia
 > las URLs que esas listas nombran, y es más fácil comprobarlas antes. Después el arranque (fase 2),
@@ -70,7 +70,7 @@
   (`@fudic/transport`). Sin librerías, sin tabla.
 - [x] **19. El manifiesto con los prefijos**, para el service worker: el worker resuelve `h/` y `r/`
   de una librería con ellos, y deja de precachear sus chunks en `shell-<app>-<build>` (§4.2).
-- [ ] **20. Dos versiones del framework**: un workspace de prueba con una app en cada versión y una
+- [x] **20. Dos versiones del framework**: un workspace de prueba con una app en cada versión y una
   librería común saca dos carpetas de la librería (criterio 3).
 - [x] **21. `dev` sin cambios**: los componentes de una librería se sirven desde el código fuente y
   el cambio en caliente funciona (criterio 6).
