@@ -15,6 +15,7 @@ import {
   serveWorkspace,
   type AppProcess,
   type AppStream,
+  type PreviewGroup,
   type ServeDeps,
   type ServeKind,
 } from '../../src/serve/workspace.js';
@@ -310,6 +311,24 @@ describe('serveWorkspace', () => {
     expect(await serving).toBe(0);
     expect(machine.log).toContain('out \n  port 4173 is in use by another server: serving on 4174\n');
     expect(machine.log).toContain(`out ${serveBanner('preview', apps, 4174, 900)}`);
+  });
+
+  it('deploy groups: one server per group for all its apps, each started once the one before answers', async () => {
+    const machine = fakeDeps();
+    const group = (name: string, apps: readonly string[]): PreviewGroup => ({
+      paths: new Set(apps.map((app) => `${ROOT}/apps/${app}`)),
+      start: (port) => {
+        machine.log.push(`group ${name} ${port}`);
+        return { stop: () => Promise.resolve() };
+      },
+    });
+    const apps = [served('tienda', '/'), served('admin', '/admin/'), served('blog', '/blog/'), served('web', '/web/')];
+    const serving = serveWorkspace('preview', apps, 4173, machine.deps, '', undefined, [group('shop', ['tienda', 'blog']), group('admin', ['admin'])]);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    machine.stop();
+    expect(await serving).toBe(0);
+    const order = machine.log.filter((l) => /^(group|ready|start) /u.test(l));
+    expect(order.slice(0, 5)).toEqual(['group shop 41000', 'ready 41000 /', 'group admin 41001', 'ready 41001 /admin/', 'start preview web 41002']);
   });
 
   it('stops what it started when an app never answers', async () => {
