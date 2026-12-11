@@ -55,14 +55,16 @@ test('a prerendered page goes the same on every visit: hashes, no nonce, and a 3
   expect(again.status()).toBe(304);
 });
 
-test('SDD-93 task 31: a prerendered page that hydrates loads main as written, let in by self, and answers 304', async ({ request }) => {
+test('SDD-93 task 31: a prerendered page that hydrates loads main as written, let in by self, and answers 304', async ({ request }, info) => {
   const first = await request.get('/hidratacion');
   const csp = first.headers()['content-security-policy'] ?? '';
   expect(csp).toMatch(/script-src 'self'/u);
   expect(csp).not.toContain("'nonce-");
   const html = await first.text();
-  // No loader writes it in: the script is the page's own, without its nonce, and a preload heads it.
-  expect(html).toMatch(/<link rel="modulepreload" href="\/fudic-main-[^"]+\.js">/u);
+  // No loader writes it in: the script is the page's own, without its nonce. Without a worker a
+  // preload heads it; with one nothing is preloaded, or the file would be downloaded twice.
+  const preloaded = /<link rel="modulepreload" href="\/fudic-main-[^"]+\.js">/u.test(html);
+  expect(preloaded).toBe(info.project.name === 'nosw');
   expect(html).toMatch(/<script type="module" src="\/fudic-main-[^"]+\.js"><\/script>/u);
   expect(html).not.toContain('nonce=');
   const again = await request.get('/hidratacion', { headers: { 'if-none-match': first.headers()['etag']! } });
