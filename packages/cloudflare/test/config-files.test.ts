@@ -120,11 +120,19 @@ describe('wrangler.json', () => {
       name: 'tienda',
       main: 'worker.mjs',
       compatibility_date: DEFAULT_COMPATIBILITY_DATE,
-      compatibility_flags: ['nodejs_compat', 'mine', 'enable_request_signal'],
+      compatibility_flags: ['nodejs_compat', 'mine'],
       assets: { directory: 'assets', binding: 'ASSETS', html_handling: 'auto-trailing-slash', not_found_handling: 'none' },
       upload_source_maps: true,
     });
     expect(wranglerConfig({ compatibility_date: '2027-01-01' }, OWN)['compatibility_date']).toBe('2027-01-01');
+    // A date that is not one: the default.
+    expect(wranglerConfig({ compatibility_date: 20261201 }, OWN)['compatibility_date']).toBe(DEFAULT_COMPATIBILITY_DATE);
+  });
+
+  it('enable_request_signal only for a date before it became the default (2026-11-17)', () => {
+    expect(wranglerConfig({ compatibility_date: '2026-11-16' }, OWN)['compatibility_flags']).toEqual(['nodejs_compat', 'enable_request_signal']);
+    expect(wranglerConfig({ compatibility_date: '2026-11-17' }, OWN)['compatibility_flags']).toEqual(['nodejs_compat']);
+    expect(wranglerConfig({ compatibility_date: '2026-11-16', compatibility_flags: ['enable_request_signal'] }, OWN)['compatibility_flags']).toEqual(['enable_request_signal', 'nodejs_compat']);
   });
 
   it('the pages that kept their token go to the Worker first; uploads add their bucket beside the developer’s', () => {
