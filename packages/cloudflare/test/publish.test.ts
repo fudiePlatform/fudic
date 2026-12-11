@@ -123,6 +123,8 @@ describe('scaffold (criteria 32, 33)', () => {
     expect(plan.files[0]!.content).toContain('group "tienda"');
     expect(plan.devDependencies).toEqual({ '@fudic/cloudflare': '0.0.1', wrangler: WRANGLER_VERSION });
     expect(plan.types).toEqual([TYPES_FILE]);
+    // Wrangler's binaries come from these install scripts.
+    expect(plan.allowBuilds).toEqual(['esbuild', 'workerd']);
   });
 
   it('in a workspace: always wrangler.<group>.jsonc at its root, a group of one included', () => {
@@ -136,6 +138,19 @@ describe('scaffold (criteria 32, 33)', () => {
     const ws = mkdtempSync(join(tmpdir(), 'fudic-cf-scaffold-'));
     onDisk(join(ws, 'apps', 'wrangler.shop.json'), '{}');
     expect(wranglerFileFor({ root: join(ws, 'apps', 'b'), id: 'b', group: 'shop', workspace: ws })).toBe(join(ws, 'apps', 'wrangler.shop.json'));
+  });
+});
+
+describe('the package', () => {
+  it('wrangler is an optional peer: the CLI depends on this package, and a plain `fudic new` must not install Wrangler', () => {
+    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
+      peerDependencies: Record<string, string>;
+      peerDependenciesMeta?: Record<string, { optional?: boolean }>;
+      dependencies: Record<string, string>;
+    };
+    expect(pkg.peerDependencies['wrangler']).toBe(WRANGLER_VERSION);
+    expect(pkg.peerDependenciesMeta?.['wrangler']?.optional).toBe(true);
+    expect(Object.keys(pkg.dependencies)).not.toContain('wrangler');
   });
 });
 

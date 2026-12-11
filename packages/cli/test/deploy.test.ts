@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { parseArgs } from '../src/args.js';
+import { allowBuildsChange } from '../src/plans/target.js';
 import { run } from '../src/run.js';
 import { captureStreams, MemoryFs, RecordingRunner } from './helpers.js';
 
@@ -48,6 +49,7 @@ export const adapter = {
       files: [{ path: project.root + '/wrangler.jsonc', content: '{ "compatibility_date": "2026-12-01" }\\n' }],
       devDependencies: { '@fudic/cloudflare': '0.0.1', wrangler: '4.172.1' },
       types: ['worker-configuration.d.ts'],
+      allowBuilds: ['esbuild', 'workerd'],
     };
   },
 };
@@ -287,6 +289,38 @@ describe('fudic add <target> (criterion 33)', () => {
     expect(fs.at('tsconfig.json')).toBe('{\n  // mine\n  "compilerOptions": { "strict": true },\n  "include": ["worker-configuration.d.ts", "src"]\n}\n');
     expect(ran.commands.length).toBe(1);
     expect(ran.out).toContain('deploys to cloudflare: fudic build prepares it, fudic deploy publishes it');
+    // Wrangler's binaries come from install scripts: allowed in the pnpm-workspace.yaml pnpm reads.
+    expect(fs.at('pnpm-workspace.yaml')).toBe('allowBuilds:\n  esbuild: true\n  workerd: true\n');
+    expect(ran.out).toContain('esbuild, workerd allowed to build in pnpm-workspace.yaml');
+  });
+
+  it('an app alone with a settings-only pnpm-workspace.yaml is not a workspace: wrangler.jsonc beside it, allowBuilds added there', async () => {
+    const { fs, root } = appFs({ id: 'demo' }, { 'pnpm-workspace.yaml': 'overrides:\n  foo: 1.0.0\n' });
+    installAdapter(root);
+    const ran = await cli(fs, 'add', 'cloudflare');
+    expect(ran.code).toBe(0);
+    expect(calls().log).toEqual([['scaffold', 'demo', 'demo', null]]);
+    expect(fs.exists(`${root}/wrangler.jsonc`)).toBe(true);
+    expect(fs.at('pnpm-workspace.yaml')).toBe('overrides:\n  foo: 1.0.0\nallowBuilds:\n  esbuild: true\n  workerd: true\n');
+  });
+
+  it('in a workspace: the scaffold gets its root, and allowBuilds goes to the root file', async () => {
+    const root = realRoot();
+    const fs = new MemoryFs(
+      {
+        'pnpm-workspace.yaml': "packages:\n  - 'apps/*'\n",
+        'package.json': JSON.stringify({ name: 'ws', private: true }),
+        'apps/demo/fudic.json': JSON.stringify({ kind: 'app', id: 'demo' }),
+        'apps/demo/package.json': PACKAGE('demo'),
+      },
+      root,
+    );
+    installAdapter(root);
+    const ran = await cli(fs, 'add', 'cloudflare', '--project', 'demo');
+    expect(ran.err).toBe('');
+    expect(ran.code).toBe(0);
+    expect(calls().log).toEqual([['scaffold', 'demo', 'demo', root]]);
+    expect(fs.at('pnpm-workspace.yaml')).toBe("packages:\n  - 'apps/*'\nallowBuilds:\n  esbuild: true\n  workerd: true\n");
   });
 
   it('a second add keeps the wrangler file, installs nothing new, and keeps deploy.cloudflare', async () => {
@@ -335,6 +369,52 @@ describe('fudic add <target> (criterion 33)', () => {
     const pkg = JSON.parse(fs.at('package.json')) as { devDependencies: Record<string, string> };
     expect(Object.keys(pkg.devDependencies)).toEqual(expect.arrayContaining(['@fudic/cloudflare', 'wrangler']));
     expect(ran.commands.length).toBe(1);
+  });
+});
+
+describe('allowBuildsChange: the packages pnpm lets build', () => {
+  const at = (files: Readonly<Record<string, string>>): MemoryFs => new MemoryFs(files, '/p');
+  const PKGS = ['esbuild', 'workerd'];
+  /** The text a change writes. */
+  const text = (dir: string, files: Readonly<Record<string, string>>): string | undefined => {
+    const change = allowBuildsChange(dir, PKGS, '/p', at(files));
+    return change !== undefined && 'contents' in change ? change.contents : undefined;
+  };
+
+  it('nothing asked: no change', () => {
+    expect(allowBuildsChange('/p', [], '/p', at({}))).toBeUndefined();
+  });
+
+  it('no file: created with the block', () => {
+    expect(allowBuildsChange('/p', PKGS, '/p', at({}))).toEqual({ kind: 'create', path: 'pnpm-workspace.yaml', contents: 'allowBuilds:\n  esbuild: true\n  workerd: true\n' });
+  });
+
+  it('a file without the block, with or without its last newline, or empty: the block appended', () => {
+    expect(text('/p', { 'pnpm-workspace.yaml': 'overrides: {}' })).toBe('overrides: {}\nallowBuilds:\n  esbuild: true\n  workerd: true\n');
+    expect(text('/p', { 'pnpm-workspace.yaml': '' })).toBe('allowBuilds:\n  esbuild: true\n  workerd: true\n');
+  });
+
+  it("pnpm's placeholder, a false and a quoted key: rewritten to true; others and what follows the block kept", () => {
+    const before = "allowBuilds:\n  esbuild: set this to true or false\n  'workerd': false\n  sharp: true\npackages:\n  - a\n";
+    const change = allowBuildsChange('/p', PKGS, '/p', at({ 'pnpm-workspace.yaml': before }));
+    expect(change).toEqual({
+      kind: 'modify',
+      path: 'pnpm-workspace.yaml',
+      before,
+      contents: 'allowBuilds:\n  esbuild: true\n  workerd: true\n  sharp: true\npackages:\n  - a\n',
+    });
+  });
+
+  it('a block missing one: that one added at its end', () => {
+    expect(text('/p', { 'pnpm-workspace.yaml': 'allowBuilds:\n  esbuild: true\n' })).toBe('allowBuilds:\n  esbuild: true\n  workerd: true\n');
+  });
+
+  it('all already true: no change', () => {
+    expect(allowBuildsChange('/p', PKGS, '/p', at({ 'pnpm-workspace.yaml': 'allowBuilds:\n  workerd: true\n  esbuild: true\n' }))).toBeUndefined();
+  });
+
+  it('the path is relative to where the command runs', () => {
+    expect(allowBuildsChange('/p', PKGS, '/p/apps/a', at({}))?.path).toBe('../../pnpm-workspace.yaml');
   });
 });
 
