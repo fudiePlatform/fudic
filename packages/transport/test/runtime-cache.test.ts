@@ -111,6 +111,56 @@ describe('isStaleCache and the shared runtime cache', () => {
   });
 });
 
+/**
+ * SDD-93 criterion 8: a published library lives in the runtime cache of the framework it was
+ * compiled with, so it goes when that version goes — when the last application stops marking it.
+ */
+describe('a library in the runtime cache, across a change of framework version', () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  const start = Date.parse('2026-03-01T00:00:00Z');
+  /** One activation of an application's worker, on its version, on a day. */
+  const activate = (storage: FakeCacheStorage, app: string, version: string, day: number): Promise<readonly string[]> =>
+    sweepRuntimeCaches({
+      caches: storage as unknown as CacheStorage,
+      cache: `${PREFIX}${version}`,
+      prefix: PREFIX,
+      marker: `/_fudic/marker/${app}`,
+      now: () => start + day * DAY,
+    });
+
+  it('the old version, with its library, stays while any app marks it and goes when every mark expires', async () => {
+    const storage = new FakeCacheStorage();
+    // Both apps on 0.0.1, and the library compiled for it, fetched into its cache.
+    await activate(storage, 'shop', '0.0.1', 0);
+    await activate(storage, 'admin', '0.0.1', 0);
+    const old = storage.caches.get(`${PREFIX}0.0.1`)!;
+    await old.put('/_fudic/0.0.0-3f2a91c0/ui/h/ui-card.js', new Response('export {}'));
+    await old.put('/_fudic/0.0.0-3f2a91c0/ui/r/ui-card.js', new Response('exports.x = 1'));
+
+    // The shop moves to 0.0.2 and stops marking 0.0.1; the admin still marks it.
+    expect(await activate(storage, 'shop', '0.0.2', 1)).toEqual([]);
+    expect(await activate(storage, 'admin', '0.0.1', 10)).toEqual([]);
+    // Thirty days after the shop's last mark, the admin's keeps the old version and its library.
+    expect(await activate(storage, 'shop', '0.0.2', 31)).toEqual([]);
+    expect(storage.caches.has(`${PREFIX}0.0.1`)).toBe(true);
+
+    // The admin moves too: from then on nobody marks 0.0.1.
+    expect(await activate(storage, 'admin', '0.0.2', 12)).toEqual([]);
+    // One day short of thirty after its last mark, still there.
+    expect(await activate(storage, 'shop', '0.0.2', 39)).toEqual([]);
+    expect(storage.caches.has(`${PREFIX}0.0.1`)).toBe(true);
+    // Every mark expired: the version goes, and the library compiled for it with it.
+    expect(await activate(storage, 'shop', '0.0.2', 40)).toEqual([`${PREFIX}0.0.1`]);
+    expect(storage.caches.has(`${PREFIX}0.0.1`)).toBe(false);
+    // The new version is untouched, with both apps' marks.
+    const fresh = storage.caches.get(`${PREFIX}0.0.2`)!;
+    expect((await fresh.keys()).map((r) => new URL(r.url).pathname).toSorted()).toEqual([
+      '/_fudic/marker/admin',
+      '/_fudic/marker/shop',
+    ]);
+  });
+});
+
 describe('sweepRuntimeCaches', () => {
   it('writes this application mark, with the date, into its own cache', async () => {
     const storage = new FakeCacheStorage();
