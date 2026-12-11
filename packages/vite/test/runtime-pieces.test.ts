@@ -466,6 +466,54 @@ describe('runtimePieces — how far the walk goes', () => {
     expect(pieces).toHaveLength(3);
   });
 
+  it('SDD-93 criterion 3: two copies of a publisher, the app’s and a library’s, link the app’s alone', () => {
+    const LIB = '/repo/libs/ui';
+    const { pieces, diagnostics } = runtimePieces(
+      PROJECT,
+      fs(
+        {
+          [`${PROJECT}/package.json`]: manifest({
+            name: 'app',
+            dependencies: { '@fudic/core': '*', '@acme/ui': '*' },
+          }),
+          [`${PROJECT}/node_modules/@fudic/core/package.json`]: manifest({
+            name: '@fudic/core',
+            version: '0.0.2',
+            fudic: { runtime: 'runtime' },
+          }),
+          // A workspace library installed as a link, with its own copy of the framework.
+          [`${PROJECT}/node_modules/@acme/ui/package.json`]: manifest({
+            name: '@acme/ui',
+            dependencies: { '@fudic/core': '*' },
+          }),
+          [`${LIB}/package.json`]: manifest({ name: '@acme/ui', dependencies: { '@fudic/core': '*' } }),
+          [`${LIB}/fudic.json`]: JSON.stringify({ kind: 'lib', prefix: 'ui' }),
+          [`${LIB}/node_modules/@fudic/core/package.json`]: manifest({
+            name: '@fudic/core',
+            version: '0.0.1',
+            fudic: { runtime: 'runtime' },
+            dependencies: { '@fudic/dom': '*' },
+          }),
+          [`${LIB}/node_modules/@fudic/dom/package.json`]: publisher('@fudic/dom'),
+        },
+        {
+          [`${PROJECT}/node_modules/@fudic/core/runtime`]: ['hydrate.js'],
+          [`${LIB}/node_modules/@fudic/core/runtime`]: ['hydrate.js', 'signal.js'],
+          [`${LIB}/node_modules/@fudic/dom/runtime`]: ['browser.js'],
+        },
+        { [`${PROJECT}/node_modules/@acme/ui`]: LIB },
+      ),
+    );
+
+    // One `@fudic/core`, the app's: had both been kept, each name would have two URLs, the shim
+    // would answer none, and the library would carry the framework inside it.
+    const core = pieces.filter((p) => p.pkg === '@fudic/core');
+    expect(core.map((p) => p.url)).toEqual([expect.stringMatching(/^\/_fudic\/0\.0\.2-[0-9a-f]{8}\/core\/hydrate\.js$/u)]);
+    // The library's copy is not walked through either: what only it reaches is not linked.
+    expect(pieces.some((p) => p.pkg === '@fudic/dom')).toBe(false);
+    expect(diagnostics).toEqual([]);
+  });
+
   it('a dependency that is not installed is not a diagnostic here', () => {
     const { pieces, diagnostics } = runtimePieces(
       PROJECT,

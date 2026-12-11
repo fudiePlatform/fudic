@@ -179,9 +179,12 @@ describe('a library holds plain JS', () => {
     expect(html()).toContain('<h2>HOLA</h2>');
   });
 
-  it('and ships it to the browser as a chunk of the consumer’s bundle', () => {
-    // Which is the point of publishing source: the library brings no bundle of its own, so
-    // its JavaScript is chunked, hashed and served by whoever consumes it.
-    expect(published('assets/format-')).toMatch(/^assets\/format-[\w-]+\.js$/u);
+  it('and ships it to the browser in the library’s own publication, not the consumer’s bundle', () => {
+    // The library is compiled once per version and published under `/_fudic/` (SDD-93 §4.1):
+    // its JavaScript is the library's, at a URL every app of the origin shares.
+    expect(published('assets/format-')).toBe('');
+    const library = output.filter((o) => /^_fudic\/[^/]+\/ui\/[hmc]\//u.test(o.fileName));
+    // Copied into the output as assets, like the framework's pieces.
+    expect(library.some((o) => String(o.source ?? '').includes('toUpperCase'))).toBe(true);
   });
 });

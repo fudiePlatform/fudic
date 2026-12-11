@@ -351,12 +351,18 @@ describe('BUG-53 §4.3: with no worker, the head preloads what the page hydrates
     expect(page).not.toContain('__fudic_graph__');
     expect(page).not.toContain('fudic-routes.json');
     // The graph of `app-counter` is in the page, as the JSON text the coordinator parses: its
-    // pieces under "*", once, and no entry of its own because it shares no chunk.
+    // pieces under "*", once, no entry of its own because it shares no chunk, and nothing the
+    // head preloads already (SDD-93 §3.3).
     const graph = /JSON\.parse\((".*?[^\\]")\)/u.exec(page)![1]!;
     const table = JSON.parse(JSON.parse(graph) as string) as Record<string, string[]>;
     expect(Object.keys(table)).toEqual(['*']);
+    // Nor the rest of the runtime, which the page asks for itself at the idle.
+    const headed = new Set(preloads('inline/index.html'));
+    const idle = (u: string): boolean => /\/core\/(?:start|registry)\.js$/u.test(u);
     expect(table['*']!.toSorted()).toEqual(
-      [...new Set([...(file.hydrate['app-counter'] ?? []), ...file.hydrateRuntime])].toSorted(),
+      [...new Set([...(file.hydrate['app-counter'] ?? []), ...file.hydrateRuntime])]
+        .filter((u) => !headed.has(u) && !idle(u))
+        .toSorted(),
     );
     for (const chunk of output.filter((o) => o.type === 'chunk')) {
       expect(chunk.code).not.toContain('__fudic_graph__');
@@ -380,16 +386,15 @@ describe('SDD-93: what a page loads, named once', () => {
   const lowPreloads = (name: string): string[] =>
     [...html(name).matchAll(/<link rel="modulepreload" fetchpriority="low"(?: nonce="[^"]*")? href="([^"]+)">/gu)].map((m) => m[1]!);
   const mainOf =(name: string): string => /<script type="module"(?: nonce="[^"]*")? src="([^"]+)"/u.exec(html(name))![1]!;
-  /** The modules of a route's `Link`, in order, without the coordinator the head loads by `<script>`. */
-  const hinted = (pattern: string, main: string): string[] =>
+  /** The modules of a route's `Link`, in order, each with `low` when it says so. */
+  const hinted = (pattern: string): string[] =>
     (manifest().routes.find((r) => r.pattern === pattern)?.hints ?? [])
       .filter((v) => v.includes('rel=modulepreload'))
-      .map((v) => /^<([^>]+)>/u.exec(v)![1]!)
-      .filter((u) => u !== main);
+      .map((v) => `${/^<([^>]+)>/u.exec(v)![1]!}${v.endsWith('; fetchpriority=low') ? ' low' : ''}`);
   const coordinator = (name: string): string =>
     output.find((o) => `/${o.fileName}` === mainOf(name))!.code!;
 
-  it('criteria 9 and 13: the 103 and the head preload what starts the capturer, the same list in the same order', () => {
+  it('criteria 9 and 13: the 103 preloads what the head does, in the same order, low where the head says low', () => {
     for (const [file, pattern] of [
       ['live/index.html', '/live'],
       ['clock/index.html', '/clock'],
@@ -399,16 +404,18 @@ describe('SDD-93: what a page loads, named once', () => {
       const head = preloads(file);
       const low = lowPreloads(file);
       expect(head.length, file).toBeGreaterThan(0);
+      // What starts the capturer is at normal priority; the rest of the runtime waits for the idle.
       expect(head.some((u) => u.includes('/core/hydrate.js')), file).toBe(true);
-      expect(hinted(pattern, mainOf(file)), file).toEqual(head);
-      // What comes up at load is in the head alone, at low priority: a `Link` cannot say low.
-      for (const url of low) expect(hinted(pattern, mainOf(file)), `${file} ${url}`).not.toContain(url);
+      expect(low.some((u) => u.includes('/core/start.js')), file).toBe(true);
+      expect(hinted(pattern), file).toEqual([...head, ...low.map((u) => `${u} low`)]);
+      // Neither entry: their `<script>` carries an `integrity` a `Link` cannot.
+      expect(hinted(pattern).some((u) => u.includes('fudic-main-') || u.includes('fudic-boot-')), file).toBe(false);
       // No URL twice, across both lists.
       expect(new Set([...head, ...low]).size, file).toBe(head.length + low.length);
     }
-    // A page that raises something at load has those files; one that raises nothing has none.
-    expect(lowPreloads('live/index.html').length).toBeGreaterThan(0);
-    expect(lowPreloads('index.html')).toEqual([]);
+    // What the page raises at load is among the low ones; a page that raises nothing has none of it.
+    expect(lowPreloads('live/index.html').some((u) => u.includes('/assets/h/'))).toBe(true);
+    expect(lowPreloads('index.html').some((u) => u.includes('/assets/h/'))).toBe(false);
   });
 
   it('criterion 10: a page whose every component comes up at load carries no table and no warm', () => {
@@ -421,12 +428,12 @@ describe('SDD-93: what a page loads, named once', () => {
     expect([...preloads('live/index.html'), ...lowPreloads('live/index.html')].some((u) => u.includes('warm'))).toBe(false);
   });
 
-  it('criterion 12: the child of a component raised at load is in the head at low, not in the table', () => {
+  it('criterion 12: the child of a component raised at load is in the head and the 103 at low, not in the table', () => {
     const { build } = manifest();
     const low = lowPreloads('clock/index.html');
     expect(low).toContain(`/assets/h/app-clock-${build}.js`);
     expect(low).toContain(`/assets/h/app-counter-${build}.js`);
-    expect(hinted('/clock', mainOf('clock/index.html'))).not.toContain(`/assets/h/app-counter-${build}.js`);
+    expect(hinted('/clock')).toContain(`/assets/h/app-counter-${build}.js low`);
     const main = coordinator('clock/index.html');
     expect(main).not.toContain('$graphs');
     expect(main).not.toContain('app-counter');
@@ -443,13 +450,17 @@ describe('SDD-93: what a page loads, named once', () => {
     const literal = /JSON\.parse\((".*?[^\\]")\)/u.exec(main)![1]!;
     const table = JSON.parse(JSON.parse(literal) as string) as Record<string, string[]>;
     expect(table).not.toHaveProperty('app-ticker');
-    const star = new Set(table['*']);
-    expect(star.size).toBe(table['*']!.length);
+    // Nothing the head preloads: here the ticker's load already brings every piece the counter
+    // needs, so there is no "*" left to name.
+    const headed = new Set([...preloads('mixed/index.html'), ...head]);
+    const star = new Set(table['*'] ?? []);
+    expect(star.size).toBe((table['*'] ?? []).length);
     for (const [tag, files] of Object.entries(table)) {
+      for (const url of files) expect(headed.has(url), `${tag} names ${url}, which the head preloads`).toBe(false);
       if (tag !== '*') for (const url of files) expect(star.has(url), `${tag} repeats ${url}`).toBe(false);
     }
-    // The channel is still the viewport's, handed the runtime once.
-    expect(main).toMatch(/runtime: \$graphs\["\*"\] \?\? \[\]/u);
+    // The channel is still the viewport's, handed the table by tag.
+    expect(main).toMatch(/graphs: \$graphs/u);
   });
 });
 

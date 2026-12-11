@@ -96,35 +96,36 @@ describe('the early hints in the route manifest (criterion 30)', () => {
     manifest = await built({});
   }, 120_000);
 
-  it('a page that hydrates: its sheet, `boot`, `main` and the runtime under `main`', () => {
+  it('a page that hydrates: its sheet and what `main` imports; not the two entries', () => {
     const hints = hintsOf(manifest, '/')!;
     expect(hints[0]).toMatch(/^<\/assets\/site-[\w-]+\.css>; rel=preload; as=style$/u);
-    expect(hints[1]).toBe(`</fudic-boot-${manifest.build}.js>; rel=modulepreload`);
-    expect(hints[2]!.startsWith('</fudic-main-')).toBe(true);
-    expect(hints[2]!.endsWith(`-${manifest.build}.js>; rel=modulepreload`)).toBe(true);
+    // SDD-93 §3.4: `boot` and `main` carry an `integrity` a `Link` cannot, so a hint of either
+    // is a second download; the head asks for both at once.
+    expect(hints.some((h) => h.includes('fudic-boot-'))).toBe(false);
+    expect(hints.some((h) => h.includes('fudic-main-'))).toBe(false);
     // Here the runtime is bundled into the app (the test aliases it to `dist`), so what `main`
     // imports are chunks of the bundle; a linked runtime puts its `/_fudic/` pieces here instead.
-    const imported = hints.slice(3);
+    const imported = hints.slice(1);
     expect(imported.length).toBeGreaterThan(0);
-    for (const hint of imported) expect(hint).toMatch(/^<\/assets\/[^>]+\.js>; rel=modulepreload$/u);
+    for (const hint of imported) {
+      expect(hint).toMatch(/^<\/assets\/[^>]+\.js>; rel=modulepreload(?:; fetchpriority=low)?$/u);
+    }
     // No component chunk: those are asked for when they hydrate.
     expect(hints.some((h) => h.includes('x-counter'))).toBe(false);
   });
 
-  it('a page that does not hydrate: its sheet and `boot`, and no `main`', () => {
+  it('a page that does not hydrate: its sheet alone', () => {
     const hints = hintsOf(manifest, '/quieta')!;
-    expect(hints).toHaveLength(2);
+    expect(hints).toHaveLength(1);
     expect(hints[0]).toMatch(/^<\/assets\/site-[\w-]+\.css>; rel=preload; as=style$/u);
-    expect(hints[1]).toBe(`</fudic-boot-${manifest.build}.js>; rel=modulepreload`);
   });
 });
 
 describe('`errorHints`: the hints of `_error.fud` (SDD-73 §3.3, criterion 1)', () => {
-  it('its sheet and `boot`, at the top of the manifest; none without `_error.fud`', async () => {
+  it('its sheet, at the top of the manifest; none without `_error.fud`', async () => {
     const manifest = await built({}, true);
-    expect(manifest.errorHints).toHaveLength(2);
+    expect(manifest.errorHints).toHaveLength(1);
     expect(manifest.errorHints![0]).toMatch(/^<\/assets\/error-[\w-]+\.css>; rel=preload; as=style$/u);
-    expect(manifest.errorHints![1]).toBe(`</fudic-boot-${manifest.build}.js>; rel=modulepreload`);
     expect('errorHints' in (await built({}))).toBe(false);
   }, 240_000);
 });

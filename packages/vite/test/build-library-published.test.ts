@@ -191,7 +191,9 @@ function workspace(
   }
   const modules = join(ws, 'node_modules');
   mkdirSync(join(modules, '@acme'), { recursive: true });
-  symlinkSync(join(ws, 'libs', 'ui'), join(modules, '@acme', 'ui'), 'junction');
+  // Every library of the workspace, installed as pnpm installs a member: a link at the root.
+  const libs = new Set(Object.keys(tree).flatMap((path) => /^libs\/([^/]+)\//u.exec(path)?.[1] ?? []));
+  for (const lib of libs) symlinkSync(join(ws, 'libs', lib), join(modules, '@acme', lib), 'junction');
   installFramework(modules);
   for (const [name, options] of Object.entries(apps)) {
     if (options.core !== undefined) installFramework(join(ws, 'apps', name, 'node_modules'), options.core);
@@ -355,6 +357,184 @@ describe('an app with a Service Worker (§4.2)', () => {
   });
 });
 
+/**
+ * §4.1: a library that uses another one, compiled after it and importing it by the URL of its
+ * publication; and a component that declares a provider, whose IoC module is published too.
+ */
+describe('a library on top of another library', () => {
+  const BASE_SERVICES = 'export class Tone {\n  name = "base";\n}\n';
+  const BASE_TONE = 'export const tone = (text: string): string => `~${text}~`;\n';
+  const BASE_ICON = `@code {
+  let on = false;
+  function flip(): void { on = !on; }
+}
+
+<base-icon>
+  <template shadowrootmode="open"><i @click="@flip">icon</i></template>
+</base-icon>
+`;
+  const BASE_OWNER = `@code {
+  import { provide } from '@fudic/di';
+  import { Tone } from './services.ts';
+
+  provide(Tone, () => new Tone());
+}
+
+<base-owner>
+  <template shadowrootmode="open"><slot></slot></template>
+</base-owner>
+`;
+  const CARD = `<link rel="component" href="@acme/base/base-icon.fud">
+@code {
+  import { tone } from "@acme/base/pipes/tone";
+  function say(): void { console.log(tone("card")); }
+}
+
+<ui-card>
+  <template shadowrootmode="open">
+    <button @click="@say">card</button>
+    <base-icon></base-icon>
+  </template>
+</ui-card>
+`;
+  const PAGE = `<link rel="layout" href="../layouts/_layout.fud">
+<link rel="component" href="@acme/ui/ui-card.fud">
+<link rel="component" href="@acme/base/base-owner.fud">
+<head><title>Card</title></head>
+<base-owner><ui-card></ui-card></base-owner>
+`;
+
+  let output: OutFile[];
+  const folder = (lib: string): string => {
+    const dirs = new Set(
+      output.flatMap((o) => new RegExp(`^(_fudic/[^/]+/${lib}/)`, 'u').exec(o.fileName)?.[1] ?? []),
+    );
+    expect([...dirs]).toHaveLength(1);
+    return `/${[...dirs][0]!}`;
+  };
+  const file = (url: string): string => text(output.find((o) => `/${o.fileName}` === url)!);
+
+  beforeAll(async () => {
+    const ws = workspace(
+      { shop: { sw: true } },
+      {
+        'libs/base/package.json': json({
+          name: '@acme/base',
+          type: 'module',
+          dependencies: { '@fudic/core': '*', '@fudic/di': '*' },
+          exports: {
+            './base-icon.fud': './src/base-icon.fud',
+            './base-owner.fud': './src/base-owner.fud',
+            './pipes/*': './src/pipes/*.ts',
+          },
+        }),
+        'libs/base/fudic.json': json({ kind: 'lib', prefix: 'base' }),
+        'libs/base/src/base-icon.fud': BASE_ICON,
+        'libs/base/src/base-owner.fud': BASE_OWNER,
+        'libs/base/src/services.ts': BASE_SERVICES,
+        'libs/base/src/pipes/tone.ts': BASE_TONE,
+        'libs/ui/package.json': json({
+          name: '@acme/ui',
+          type: 'module',
+          dependencies: { '@fudic/core': '*', '@acme/base': '*' },
+          exports: {
+            './ui-theme.fud': './src/ui-theme.fud',
+            './ui-badge.fud': './src/ui-badge.fud',
+            './ui-card.fud': './src/ui-card.fud',
+            './pipes/*': './src/pipes/*.ts',
+          },
+        }),
+        'libs/ui/src/ui-card.fud': CARD,
+        // A component with nothing to hydrate is published all the same, with no client half.
+        'libs/base/src/base-plain.fud': '<base-plain><template shadowrootmode="open"><p>plain</p></template></base-plain>\n',
+        // Two renders of the base library share a module: a chunk of its own under `r/c/`.
+        'libs/base/src/base-tag.fud': `@code {
+  import { Tone } from './services.ts';
+  const label = new Tone().name;
+}
+
+<base-tag>
+  <template shadowrootmode="open"><b>@label</b></template>
+</base-tag>
+`,
+        'libs/base/src/base-mark.fud': `@code {
+  import { Tone } from './services.ts';
+  const label = new Tone().name;
+}
+
+<base-mark>
+  <template shadowrootmode="open"><u>@label</u></template>
+</base-mark>
+`,
+        // A library with browser modules and no component: only `m/`.
+        'libs/kit/package.json': json({ name: '@acme/kit', type: 'module', exports: { './*': './src/*.ts' } }),
+        'libs/kit/fudic.json': json({ kind: 'lib', prefix: 'kit' }),
+        'libs/kit/src/greet.ts': 'export const greet = (who: string): string => `hola ${who}`;\n',
+        'apps/shop/src/routes/card.fud': PAGE,
+      },
+    );
+    // The app names the base library and the kit too.
+    const pkg = join(ws.app('shop'), 'package.json');
+    const manifest = JSON.parse(readFileSync(pkg, 'utf8')) as { dependencies: Record<string, string> };
+    writeFileSync(
+      pkg,
+      json({ ...manifest, dependencies: { ...manifest.dependencies, '@acme/base': '*', '@acme/kit': '*' } }),
+    );
+    output = await buildApp(ws.app('shop'));
+  }, 300000);
+
+  it('each library has its folder, the base one with the IoC module of its provider', () => {
+    const base = folder('base');
+    expect(folder('ui')).not.toBe(base);
+    const names = output.map((o) => `/${o.fileName}`);
+    expect(names).toEqual(expect.arrayContaining([`${base}h/base-icon.js`, `${base}h/base-owner.ioc.js`, `${base}m/pipes/tone.js`]));
+  });
+
+  it('a static component has its render and no client half; shared render code goes to r/c/', () => {
+    const base = folder('base');
+    const names = output.map((o) => `/${o.fileName}`);
+    expect(names).toContain(`${base}r/base-plain.js`);
+    expect(names.some((n) => n.startsWith(`${base}r/c/`))).toBe(true);
+    // Each render that uses the shared chunk names it in its requires.
+    const shared = names.find((n) => n.startsWith(`${base}r/c/`))!;
+    expect(file(`${base}r/base-tag.js`)).toContain(shared.slice(shared.lastIndexOf('/') + 1));
+  });
+
+  it('a library of modules alone publishes its m/ and nothing else', () => {
+    const kit = folder('kit');
+    const names = output.filter((o) => o.fileName.startsWith(kit.slice(1))).map((o) => `/${o.fileName}`);
+    expect(names).toContain(`${kit}m/greet.js`);
+    expect(names.every((n) => n.startsWith(`${kit}m/`) || n.startsWith(`${kit}c/`))).toBe(true);
+  });
+
+  it('the library on top imports the one below by its published URLs, in both halves', () => {
+    const base = folder('base');
+    const ui = folder('ui');
+    // The browser half: the module of the base library, not a copy of it.
+    const client = output.filter((o) => o.fileName.startsWith(`${ui.slice(1)}h/`) || o.fileName.startsWith(`${ui.slice(1)}c/`));
+    expect(client.some((o) => text(o).includes(`${base}m/pipes/tone.js`))).toBe(true);
+    expect(client.some((o) => text(o).includes('`~${'))).toBe(false);
+    // The worker's half: the base component's render, required by URL.
+    expect(file(`${ui}r/ui-card.js`)).toContain(`${base}r/base-icon.js`);
+  });
+
+  it('the route’s render brings the base render before the card that requires it', () => {
+    const base = folder('base');
+    const ui = folder('ui');
+    const manifest = JSON.parse(text(output.find((o) => o.fileName === 'fudic-routes.json')!)) as {
+      libs: Record<string, string>;
+      routes: { pattern: string; deps?: string[] }[];
+    };
+    expect(manifest.libs).toEqual({ base, ui });
+    const deps = manifest.routes.find((r) => r.pattern === '/card')!.deps!;
+    const icon = deps.indexOf(`${base}r/base-icon.js`);
+    const card = deps.indexOf(`${ui}r/ui-card.js`);
+    expect(icon).toBeGreaterThan(-1);
+    expect(card).toBeGreaterThan(icon);
+    expect(new Set(deps).size).toBe(deps.length);
+  });
+});
+
 describe('dev (criterion 6)', () => {
   let server: ViteDevServer;
   let origin: string;
@@ -411,8 +591,7 @@ describe('two versions of the framework (criterion 3)', () => {
         .map(([, c]) => c)
         .join('\n');
       const found = new Set([...code.matchAll(/\/_fudic\/([^/]+)\/core\//gu)].map((m) => m[1]!));
-      const summary = [...libraryFiles(output)].map(([name, c]) => `${name}: ${[...new Set([...c.matchAll(/\/_fudic\/([^/]+)\/(\w+)\//gu)].map((m) => `${m[1]!}/${m[2]!}`))].join(',')}`);
-      expect([...found], summary.join('\n')).toHaveLength(1);
+      expect([...found]).toHaveLength(1);
       return [...found][0]!;
     };
     const coreOne = coreOf(one, dirOne);
