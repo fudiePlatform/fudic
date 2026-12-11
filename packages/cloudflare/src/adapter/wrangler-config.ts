@@ -60,8 +60,9 @@ export function wranglerConfig(developer: Readonly<Record<string, unknown>>, own
     assets: {
       directory: 'assets',
       binding: 'ASSETS',
-      // `/about/index.html` answers `/about`, the URL fudic writes; what is no file goes to the Worker.
-      html_handling: 'drop-trailing-slash',
+      // `about.html` answers `/about` and `mcp/index.html` answers `/mcp/`: the URLs fudic writes,
+      // with no redirect (the pages are laid so). What is no file goes to the Worker.
+      html_handling: 'auto-trailing-slash',
       not_found_handling: 'none',
       ...(own.workerFirst.length > 0 ? { run_worker_first: own.workerFirst } : {}),
     },

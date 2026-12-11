@@ -529,7 +529,8 @@ acepta, además de una carpeta, el catálogo ya cargado.
 
 25. La web de fudic en `fudic preview`: cada página `ssg` la sirve Cloudflare (no aparece en el
     registro del Worker), con su CSP en `<meta>`, sus cabeceras, `ETag` y `304`; los diagnósticos y
-    el `404` los pinta el Worker; el Worker pesa unos 100 KiB.
+    el `404` los pinta el Worker; el Worker pesa unos 215 KiB comprimido (las tres apps y el
+    catálogo de diagnósticos).
 26. La suite `preview` de `examples/basic`, en un proyecto `cloudflare` de su Playwright contra
     `fudic preview`, pasa entera; el test de cancelación de subidas mira el bucket de R2 local.
 27. Tres `/sesion/ana` y tres `/sesion/luis` cruzadas: cada respuesta con su usuario.
@@ -553,8 +554,11 @@ acepta, además de una carpeta, el catálogo ya cargado.
 
 36. `fudic deploy` de la web de fudic: sus tres apps en una URL pública; cada página `ssg` desde la
     caché de Cloudflare (`CF-Cache-Status`) con su CSP en `<meta>` y `304`; los diagnósticos desde el
-    Worker. `examples/basic` no se publica (Pedro, 2026-12-11): sirvió para probar, y su suite
-    corre contra `wrangler dev` (criterio 26).
+    Worker. `examples/basic` se publica solo para medir lo que solo se ve publicado (criterio 37 y lo
+    demás de este bloque que lo necesite) y se borra después (Pedro, 2026-12-11). El plan con que se
+    publica lo decide Pedro al publicar (pagar uno vale): según el plan, su subida de 200 MB llega
+    o recibe el `413` de Cloudflare. Su suite corre contra
+    `wrangler dev` (criterio 26).
 37. Un cliente que se va a mitad de `/espera`: el Worker ve `request.signal` abortado y el render
     se para.
 38. El secreto se crea en el primer despliegue y el segundo no lo cambia.
@@ -696,7 +700,22 @@ Nada.
   `tsconfig.json`, no por `compilerOptions.types`, que dejaría fuera los demás `@types`; se
   generan con rutas relativas, el mismo fichero en cualquier máquina. La CLI depende de
   `@fudic/cloudflare`: es la que lo instala en una app que aún no lo tiene.
-- **`examples/basic` no se publica** (Pedro): su `deploy.cloudflare.limits.body` es `300mb`, el de
-  su `max-size`, para probar en `wrangler dev` la subida grande.
+- **`examples/basic` se publica para medir y se borra** (Pedro, 2026-12-11): solo para lo que no se
+  ve en local (`request.signal` en `/espera`, criterio 37); medido, Pedro lo borra. Su
+  `deploy.cloudflare.limits.body` es `300mb`, el de su `max-size`, para probar en `wrangler dev` la
+  subida grande. Con qué plan se publica queda para Pedro (pagar uno vale): con Free o Pro (100 MB)
+  esa subida recibe el `413` de Cloudflare; con Business (200 MB), llega.
+- **Las páginas en `assets/`, sin redirecciones**: `html_handling` es `auto-trailing-slash`, y cada
+  página que no es la raíz de su app va como `<página>.html` (`/docs/cli` → `docs/cli.html`); la
+  raíz, como `index.html` bajo su `base` (`/mcp/` → `mcp/index.html`). Así `/docs/cli` y `/mcp/`
+  responden `200` sin redirigir; con `drop-trailing-slash`, `/mcp/` redirigía a `/mcp`.
+- **El catálogo de diagnósticos, importable**: el script del catálogo genera también
+  `explanations.generated.ts`, que `@fudic/diagnostics/explanations` exporta (`EXPLANATIONS`:
+  código → texto de su `.md`), y `explain(code, from)` acepta una carpeta o el catálogo. En el
+  Worker de la web son unos 58 KiB comprimidos; el Worker entero, unos 215 KiB.
+- **El JSONC vive en `@fudic/deploy`** (`parseJsonc`, `stripJsonc`): lo comparten el adaptador y la
+  CLI. Las comas finales se quitan en la misma pasada que salta las cadenas.
+- **El fichero de Wrangler de la web va en `web/`** (`web/wrangler.fudic.jsonc`), donde se juntan
+  sus apps: `wranglerFileOf` lo encuentra subiendo desde cada una.
 - **`wrangler` va como `peerDependency` exacta** de `@fudic/cloudflare` (4.172.1, la medida), y
   `esbuild` y `workerd` se permiten en `allowBuilds`: Wrangler instala sus binarios.

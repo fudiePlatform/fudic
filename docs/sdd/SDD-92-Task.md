@@ -5,7 +5,7 @@
 > `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
 > la web de fudic · documentación y un tutorial
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 39 / 49 — `Listo` (2026-12-10).
+> **Progreso:** 40 / 49 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que vale para cualquier host: la página `ssg` terminada en el build y el
 > servidor que solo lleva lo que se pinta en cada petición (fase 1). Después lo común a todo
@@ -108,9 +108,9 @@
 
 ## Fase 5 — La web de fudic y los ejemplos, en `workerd`
 
-- [ ] **39. Los diagnósticos de la web, sin disco** (§4.13): el catálogo de `.md` entra en el build;
+- [x] **39. Los diagnósticos de la web, sin disco** (§4.13): el catálogo de `.md` entra en el build;
   `@fudic/diagnostics/explain` acepta el catálogo cargado.
-- [ ] **40. La web de fudic con `deploy`**: el grupo `fudic` con `site`, `mcp` y `tutorials`; en
+- [x] **40. La web de fudic con `deploy`**: el grupo `fudic` con `site`, `mcp` y `tutorials`; en
   `fudic preview` (criterio 25).
 - [ ] **41. `examples/basic` con `deploy`**: proyecto `cloudflare` en su Playwright contra
   `fudic preview`; el test de cancelación mira el bucket (criterios 26, 27).
@@ -120,8 +120,9 @@
 ## Fase 6 — El despliegue real (con Pedro y su cuenta)
 
 - [ ] **44. La web de fudic publicada** con `fudic deploy` (criterio 36).
-- [x] **45. ~~`examples/basic` publicado~~**: no se publica (Pedro, 2026-12-11); su suite corre
-  contra `wrangler dev` (tarea 41).
+- [ ] **45. `examples/basic` publicado para medir y borrado después** (Pedro, 2026-12-11): solo
+  para lo que no se ve en local (`request.signal`, criterio 37). El plan lo decide Pedro al
+  publicar; medido, se borra. Su suite corre contra `wrangler dev` (tarea 41).
 - [ ] **46. Lo que solo se ve publicado**: `request.signal` (37), el secreto en dos despliegues (38),
   el `103` en un dominio propio (39), Observatory A+ (40), HSTS y `FUD1604` (41), la CPU del Worker
   en el plan gratuito (42). Lo que falle se arregla aquí y se vuelve a medir.

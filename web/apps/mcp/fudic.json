@@ -4,5 +4,9 @@
   "prefix": "mcp",
   "server": "src/server",
   "browser": "src/browser",
-  "baseline": "widely"
+  "baseline": "widely",
+  "deploy": {
+    "target": "cloudflare",
+    "group": "fudic"
+  }
 }

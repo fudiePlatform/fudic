@@ -1,0 +1,6 @@
+// Your Wrangler settings for the Worker of group "fudic": routes, vars, your own bindings.
+// fudic writes name, main, assets, upload_source_maps and the FUDIC_UPLOADS binding itself.
+{
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true }
+}

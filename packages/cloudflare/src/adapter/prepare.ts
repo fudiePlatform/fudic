@@ -57,6 +57,16 @@ export function workerModule(unit: DeployUnit, dir: string, entry = WORKER_ENTRY
   ].join('\n');
 }
 
+/**
+ * Where a file goes in `assets/`. A page is asked at its path with no slash (`/about`) and an app's
+ * home at its `base` (`/mcp/`); with `html_handling: auto-trailing-slash` Cloudflare answers the first
+ * from `about.html` and the second from `mcp/index.html`, both without a redirect.
+ */
+export function assetPath(laid: LaidFile): string {
+  const page = laid.page;
+  return page === undefined || page === laid.app.base ? laid.path : `${page}.html`;
+}
+
 /** The limits of the plan against the group: uploads (`FUD1613`) and files (`FUD1618`). */
 export function limitProblems(unit: DeployUnit, layout: readonly LaidFile[], limits: CloudflareLimits, sizeOf: (file: string) => number): readonly FudDiagnostic[] {
   const out: FudDiagnostic[] = [];
@@ -106,7 +116,7 @@ export async function prepareUnit(unit: DeployUnit, io: DeployIo): Promise<Prepa
 
   const layout = assetLayout(unit);
   for (const laid of layout) {
-    const to = join(dir, 'assets', laid.path);
+    const to = join(dir, 'assets', assetPath(laid));
     mkdirSync(dirname(to), { recursive: true });
     copyFileSync(laid.from, to);
   }
