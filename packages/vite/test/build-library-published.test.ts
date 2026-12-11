@@ -485,6 +485,20 @@ describe('a library on top of another library', () => {
   <template shadowrootmode="open"><span>@label</span></template>
 </base-remote>
 `,
+        // A pipe declared in a `.fudapi`: its implementation imports the contract by `fudic:`,
+        // in the module the library publishes and in the component that paints with it.
+        'libs/base/src/pipes/upper.fudapi': 'pipe upper\n  on str\n',
+        'libs/base/src/pipes/upper.ts':
+          "import { upper } from 'fudic:@acme/base/pipes/upper';\n\nexport default upper.implement((value) => value.toUpperCase());\n",
+        'libs/base/src/base-shout.fud': `@code {
+  import upper from "./pipes/upper.ts";
+  const who = "ada";
+}
+
+<base-shout>
+  <template shadowrootmode="open"><p>@who|upper</p></template>
+</base-shout>
+`,
         // A library with browser modules and no component: only `m/`.
         'libs/kit/package.json': json({ name: '@acme/kit', type: 'module', exports: { './*': './src/*.ts' } }),
         'libs/kit/fudic.json': json({ kind: 'lib', prefix: 'kit' }),
@@ -526,6 +540,17 @@ describe('a library on top of another library', () => {
     expect(file(`${base}r/base-cdn.js`)).not.toContain('https://cdn.example.test/greet.js');
     // What the page paints from, the render requires by URL as it was written.
     expect(file(`${base}r/base-remote.js`)).toContain('https://cdn.example.test/label.js');
+  });
+
+  it('a pipe of a .fudapi: its contract is compiled into the published module and the render', () => {
+    const base = folder('base');
+    const names = output.map((o) => `/${o.fileName}`);
+    expect(names).toContain(`${base}m/pipes/upper.js`);
+    // No `fudic:` left for a browser or the worker to fail on.
+    for (const o of output.filter((f) => f.fileName.startsWith(base.slice(1)))) {
+      expect(text(o), o.fileName).not.toContain('fudic:@acme');
+    }
+    expect(file(`${base}r/base-shout.js`)).toContain('toUpperCase');
   });
 
   it('a library of modules alone publishes its m/ and nothing else', () => {
@@ -633,13 +658,53 @@ describe('two versions of the framework (criterion 3)', () => {
   }, 600000);
 });
 
+describe('a contract the library cannot compile on its own', () => {
+  const failure = async (files: Readonly<Record<string, string>>): Promise<string> => {
+    const ws = workspace({ site: {} }, files);
+    try {
+      await buildApp(ws.app('site'));
+      return '';
+    } catch (error) {
+      return String(error);
+    }
+  };
+
+  it('a `fudic:` the library has no .fudapi for does not resolve', async () => {
+    const message = await failure({
+      'libs/ui/src/pipes/gone.ts': "import { gone } from 'fudic:@acme/ui/pipes/gone';\nexport default gone;\n",
+    });
+    expect(message).toMatch(/fudic:@acme\/ui\/pipes\/gone/u);
+  }, 300000);
+
+  it('nor one with halves to implement: those register in the app’s root, not in a library', async () => {
+    const message = await failure({
+      'libs/ui/src/pipes/audit.fudapi': 'middleware audit\n  client\n  server\n',
+      'libs/ui/src/pipes/audit.ts': "import { audit } from 'fudic:@acme/ui/pipes/audit';\nexport default audit;\n",
+    });
+    expect(message).toMatch(/fudic:@acme\/ui\/pipes\/audit/u);
+  }, 300000);
+});
+
 describe('languages (criterion 5)', () => {
   it('one chunk per language under h/<locale>/, and the page asks for its own', async () => {
-    const ws = workspace({ intl: { locales: ['es', 'en'] } });
+    // With a pipe of the library's own `.fudapi` that no page uses: its contract is compiled per
+    // language too.
+    const ws = workspace(
+      { intl: { locales: ['es', 'en'] } },
+      {
+        'libs/ui/src/pipes/upper.fudapi': 'pipe upper\n  on str\n',
+        'libs/ui/src/pipes/upper.ts':
+          "import { upper } from 'fudic:@acme/ui/pipes/upper';\n\nexport default upper.implement((value) => value.toUpperCase());\n",
+        'libs/ui/src/ui-shout.fud':
+          '@code {\n  import upper from "./pipes/upper.ts";\n  const who = "ada";\n}\n\n<ui-shout>\n  <template shadowrootmode="open"><p>@who|upper</p></template>\n</ui-shout>\n',
+      },
+    );
     const output = await buildApp(ws.app('intl'));
     const dir = libraryDir(output);
     const names = [...libraryFiles(output).keys()].map((n) => n.replace(dir, ''));
     expect(names).toEqual(expect.arrayContaining(['h/es/ui-theme.js', 'h/en/ui-theme.js', 'r/es/ui-theme.js', 'r/en/ui-theme.js']));
+    expect(names).toEqual(expect.arrayContaining(['r/es/ui-shout.js', 'r/en/ui-shout.js']));
+    expect([...libraryFiles(output).values()].some((code) => code.includes('fudic:@acme'))).toBe(false);
     // The runtime resolves `en/ui-theme` through the prefix table into the library's folder.
     const { createUrlResolver } = await import('@fudic/transport');
     const urls = createUrlResolver('/', 'x', { ui: `/${dir}` });
