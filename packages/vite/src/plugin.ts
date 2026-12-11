@@ -1699,6 +1699,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
             nested,
             runtime,
             reporter,
+            ...(resolveAlias === undefined ? {} : { alias: resolveAlias }),
           });
       libraryTags = new Set(libraries.flatMap((lib) => lib.source.components.map((comp) => comp.tag)));
       libraryModules = new Map(libraries.flatMap((lib) => [...lib.moduleUrls]));

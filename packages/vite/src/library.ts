@@ -97,6 +97,12 @@ export interface LibraryContext {
   readonly nested: NestedOutputOptions;
   readonly runtime: RuntimeLinkage;
   readonly reporter?: BuildReporter;
+  /**
+   * The app's `resolve.alias`, forwarded verbatim: the pass runs with `configFile: false`, so an
+   * app that resolves `@fudic/*` through aliases rather than `node_modules` would not resolve
+   * them here.
+   */
+  readonly alias?: unknown;
 }
 
 const posix = (path: string): string => path.replace(/\\/gu, '/');
@@ -349,6 +355,7 @@ async function run(
     base: '/',
     logLevel: 'error',
     publicDir: false,
+    ...(ctx.alias === undefined ? {} : { resolve: { alias: ctx.alias as never } }),
     // Ours first: it sees an import before the language does, and resolves through it.
     plugins: [plugin, ...(ctx.locale === undefined ? [] : [localePlugin(ctx.locale)])],
     build: {
