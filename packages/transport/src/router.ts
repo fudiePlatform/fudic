@@ -473,7 +473,8 @@ export function createRouter(config: RouterConfig): Router {
     const running = warming.get(record.pattern);
     if (running !== undefined) return running;
     const run = (async (): Promise<void> => {
-      for (const dep of record.deps ?? []) {
+      // A record with a render chunk always lists its deps: `renderUrl` answers only then.
+      for (const dep of record.deps!) {
         // A library's render chunk is published under the runtime's prefix: it goes to the
         // shared cache, where the linker reads it and the next app of the origin finds it.
         const url = abs(table.urls.depUrl(dep));
