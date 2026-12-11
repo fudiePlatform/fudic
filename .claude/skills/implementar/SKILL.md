@@ -77,8 +77,8 @@ referencia al § afectado, y espera decisión. No lo arregles por tu cuenta.
   sobra código o falta un test.
 
 La cobertura de un paquete se mide **en GitHub**, no en local (§4). Para un paquete con deuda,
-el suelo es la cifra que da el workflow `cierre` lanzado sobre `main`
-(`gh workflow run cierre --ref main`); en el cierre se compara contra ese suelo, no contra el
+el suelo es la cifra que da el workflow `close` lanzado sobre `main`
+(`gh workflow run close --ref main`); en el cierre se compara contra ese suelo, no contra el
 `thresholds` del `vitest.config`.
 
 ## 4. Comandos
@@ -87,7 +87,7 @@ el suelo es la cifra que da el workflow `cierre` lanzado sobre `main`
 
 La suite entera es inviable en la máquina de Pedro. **En local solo se corren los tests de lo
 que ha cambiado, nunca un paquete entero.** La suite completa, la cobertura y el build corren
-en GitHub, en el workflow `cierre`.
+en GitHub, en el workflow `close`.
 
 - **Mientras trabajas:** solo el fichero de test que estás escribiendo
   (`pnpm --filter @fudic/<pkg> exec vitest run test/x.test.ts`).
@@ -141,18 +141,18 @@ Si hace falta uno, se pide — que es justo lo que debe pasar.
 ## 6. Cierre
 
 La sección *Cierre* del Task, tarea a tarea. Las tareas de `pnpm typecheck`, `pnpm test`,
-`pnpm build`, la cobertura y los e2e se cumplen con **el workflow `cierre` en verde en
+`pnpm build`, la cobertura y los e2e se cumplen con **el workflow `close` en verde en
 GitHub**, no en local:
 
 1. Con todo commiteado, pide a Pedro que empuje la rama (tú no haces push).
-2. `gh workflow run cierre --ref <rama>`, y sigue la ejecución con `gh run watch`.
+2. `gh workflow run close --ref <rama>`, y sigue la ejecución con `gh run watch`.
 3. Si algo falla: `gh run view <id> --log-failed` (solo el log de lo que falló), arréglalo,
    comprueba en local solo ese test, commit, Pedro empuja y se lanza de nuevo. Un
    `gh run rerun` repite el commit viejo: no sirve para un arreglo.
 4. Paquetes con deuda: cada paquete deja en su log una línea `COVERAGE <paquete> lines …
    branches … functions … statements …`
    (`gh run view <id> --log | grep "COVERAGE "`). Compárala con el suelo anotado en el Task.
-5. Solo con el job `cierre` en verde, y sin ningún paquete por debajo de su suelo, se marca
+5. Solo con el job `close` en verde, y sin ningún paquete por debajo de su suelo, se marca
    nada como hecho.
 
 Después, los criterios extremo a extremo que no cubra el workflow; marcar el BUG/SDD como `Hecho` en su `INDEX.md`

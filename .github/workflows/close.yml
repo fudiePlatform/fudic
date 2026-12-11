@@ -1,15 +1,15 @@
 # The close of a BUG or an SDD: the whole suite, run on GitHub instead of a laptop. Started by hand
-# on the branch to close (`gh workflow run cierre --ref <branch>`). The build runs once and its
+# on the branch to close (`gh workflow run close --ref <branch>`). The build runs once and its
 # output is shared; then every package runs its typecheck and its coverage on a machine of its own,
-# and the end-to-end suites run beside them. Only the last job, `cierre`, needs to be read.
-name: cierre
+# and the end-to-end suites run beside them. Only the last job, `close`, needs to be read.
+name: close
 
 on:
   workflow_dispatch:
 
 # A second run on the same branch replaces the first: only the latest commit is worth closing.
 concurrency:
-  group: cierre-${{ github.ref }}
+  group: close-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -141,7 +141,7 @@ jobs:
           retention-days: 7
 
   # The one verdict: green only if the build, every package and every end-to-end suite are.
-  cierre:
+  close:
     needs: [build, package, e2e]
     if: always()
     runs-on: ubuntu-latest
