@@ -5,7 +5,7 @@
  */
 
 import { existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import type { BuiltApp, DeployUnit, FileKind, LaidFile } from './types.js';
 
 /** Every file under `dir`, as `a/b.js`. */
@@ -13,7 +13,7 @@ function filesUnder(dir: string): readonly string[] {
   if (!existsSync(dir)) return [];
   return (readdirSync(dir, { recursive: true, withFileTypes: true }))
     .filter((entry) => entry.isFile())
-    .map((entry) => join(entry.parentPath, entry.name).slice(dir.length + 1).replace(/\\/gu, '/'))
+    .map((entry) => relative(dir, join(entry.parentPath, entry.name)).replace(/\\/gu, '/'))
     .sort();
 }
 
