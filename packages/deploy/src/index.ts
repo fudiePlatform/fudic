@@ -18,6 +18,7 @@ export type {
   JsonSchema,
   LaidFile,
   Prepared,
+  RunningCommand,
   RunningPreview,
   ScaffoldInput,
   ScaffoldPlan,

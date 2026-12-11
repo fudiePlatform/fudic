@@ -513,8 +513,15 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1603: ['info', "Chrome and Firefox need certutil"],
   FUD1604: ['warning', "Proxy headers without trustProxy"],
   FUD1610: ['error', "Nothing to deploy"],
+  FUD1611: ['error', "A Wrangler key fudic owns"],
+  FUD1612: ['error', "Headers that do not fit in `_headers`"],
+  FUD1613: ['error', "Upload limit above the plan's"],
   FUD1614: ['error', "Two apps of a group at one base"],
   FUD1615: ['error', "Deploy adapter not installed"],
+  FUD1616: ['error', "Server code the Worker cannot run"],
+  FUD1617: ['error', "Worker too large"],
+  FUD1618: ['error', "Too many files, or one too large"],
+  FUD1619: ['error', "Wrangler could not publish"],
   FUD1620: ['error', "A header the host cannot tell apart"],
 };
 

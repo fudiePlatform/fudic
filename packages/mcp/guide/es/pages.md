@@ -541,6 +541,22 @@ sirve el servidor.
 - Publicar es del usuario, con su propia sesión de la plataforma: nunca lances `fudic deploy` por
   él.
 
+En Cloudflare un grupo es un Worker con ficheros estáticos: Cloudflare sirve cada fichero desde su
+caché (con su `ETag` y su `304`) y llama al Worker para lo demás.
+
+- `wrangler.jsonc` junto a `fudic.json` (`wrangler.<group>.jsonc` en la raíz del workspace para un
+  grupo con nombre propio) es del usuario: rutas, `vars`, sus bindings, `compatibility_date`. fudic
+  escribe él mismo `name`, `main`, `assets`, `upload_source_maps` y `FUDIC_UPLOADS` (`FUD1611`).
+- Lee la configuración y los secretos con `process.env.X`: vale igual en Node y en el Worker. Otros
+  bindings, con `import { env } from 'cloudflare:workers'`; en `fudic dev` y en los tests es la
+  simulación de Wrangler del mismo fichero.
+- El código de servidor no lee nada del disco al servir: un Worker no tiene. Lo que necesite, lo
+  `import`a, y entra en el build (`FUD1616` dice el fichero y la línea que no se empaqueta).
+- Las subidas esperan en R2 (`<group>-uploads`, lo crea `fudic deploy`); el handler recibe un `File`
+  que lee al usarse. Los límites del plan van en `"deploy": { "cloudflare": { "limits": { "body":
+  "100mb", "workerSize": "3mb", "files": 20000 } } }`, por defecto los de los planes gratuitos
+  (`FUD1613`, `FUD1617`, `FUD1618`).
+
 ## Traducciones, en breve
 
 `"locales": ["en", "es"]` y `"site": "https://example.com"` en `fudic.json` construyen cada página

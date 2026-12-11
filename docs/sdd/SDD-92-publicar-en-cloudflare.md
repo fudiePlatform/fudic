@@ -553,8 +553,8 @@ acepta, además de una carpeta, el catálogo ya cargado.
 
 36. `fudic deploy` de la web de fudic: sus tres apps en una URL pública; cada página `ssg` desde la
     caché de Cloudflare (`CF-Cache-Status`) con su CSP en `<meta>` y `304`; los diagnósticos desde el
-    Worker. `examples/basic` también, con su suite (la subida de 200 MB da el `413` de Cloudflare en
-    Free y Pro).
+    Worker. `examples/basic` no se publica (Pedro, 2026-12-11): sirvió para probar, y su suite
+    corre contra `wrangler dev` (criterio 26).
 37. Un cliente que se va a mitad de `/espera`: el Worker ve `request.signal` abortado y el render
     se para.
 38. El secreto se crea en el primer despliegue y el segundo no lo cambia.
@@ -671,5 +671,32 @@ Nada.
   `size`, `stream()`, `arrayBuffer()`, `text()`, `bytes()` y `slice()` leen de R2 por rango.
 - **`@fudic/cloudflare/dev`** toma el fichero de Wrangler de la app (`wranglerFileOf`: el suyo o
   `wrangler.<group>.jsonc` subiendo hasta la raíz) y `getPlatformProxy` con `persist`.
+- **`DeployIo.start`**: el preview necesita un proceso que siga vivo (`wrangler dev`); devuelve
+  `{ exited, stop }` y manda cada línea a quien lo arranca.
+- **`_headers`**: cada cabecera que también escribe una regla posterior se limpia antes con
+  `! Nombre`, haya solape o no (limpiar de más no cambia nada). Cuenta como regla solo la que
+  escribe algo.
+- **`wrangler.json`**: `assets.html_handling` es `drop-trailing-slash` (`/about/index.html`
+  responde en `/about`, la URL de fudic) y `not_found_handling` es `none`; `run_worker_first`
+  lleva la ruta exacta de cada página no estática. Sin `compatibility_date` en el fichero del
+  desarrollador, `2026-12-01`.
+- **Dónde se prepara un grupo**: junto a su fichero de Wrangler; sin él, en su única app o donde se
+  juntan sus apps.
+- **`worker.mjs` importa `@fudic/cloudflare/worker` por su ruta** en el paquete instalado, no por
+  nombre: el directorio preparado puede estar fuera de cualquier `node_modules`.
+- **El tamaño del Worker** es la suma de lo que Wrangler deja en `--outdir`, comprimido con gzip.
+- **El preview** escribe `.dev.vars` junto a lo preparado: el del desarrollador más un
+  `FUDIC_SECRET` aleatorio si no trae uno.
+- **El secreto**: se mira con `wrangler secret list --name <group>`; si falla (el Worker aún no
+  existe) se cuenta como que no hay, y va uno nuevo con `--secrets-file`.
+- **`fudic add cloudflare`**: el fichero de Wrangler va junto a `fudic.json` cuando el grupo es el
+  `id` de la app; con un grupo con nombre propio en un workspace, `wrangler.<group>.jsonc` en su
+  raíz. `@fudic/cloudflare` va a la versión de fudic que ya usa el proyecto (`workspace:*` dentro
+  del repo) y `wrangler` a 4.172.1. Los tipos de Wrangler entran por el `include` del
+  `tsconfig.json`, no por `compilerOptions.types`, que dejaría fuera los demás `@types`; se
+  generan con rutas relativas, el mismo fichero en cualquier máquina. La CLI depende de
+  `@fudic/cloudflare`: es la que lo instala en una app que aún no lo tiene.
+- **`examples/basic` no se publica** (Pedro): su `deploy.cloudflare.limits.body` es `300mb`, el de
+  su `max-size`, para probar en `wrangler dev` la subida grande.
 - **`wrangler` va como `peerDependency` exacta** de `@fudic/cloudflare` (4.172.1, la medida), y
   `esbuild` y `workerd` se permiten en `allowBuilds`: Wrangler instala sus binarios.

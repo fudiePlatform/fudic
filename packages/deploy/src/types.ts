@@ -124,6 +124,20 @@ export interface DeployIo {
     args: readonly string[],
     options?: { readonly cwd?: string; readonly env?: Readonly<Record<string, string>>; readonly stream?: boolean },
   ): Promise<CommandResult>;
+  /** Starts a command that runs until stopped (`wrangler dev`); each line it writes goes to `line`. */
+  start(
+    command: string,
+    args: readonly string[],
+    options: { readonly cwd?: string; readonly env?: Readonly<Record<string, string>>; readonly line: (text: string) => void },
+  ): RunningCommand;
+}
+
+/** A command that runs until it is stopped. */
+export interface RunningCommand {
+  /** Settles with its exit code when it ends on its own or is stopped. */
+  readonly exited: Promise<number>;
+  /** Stops it; resolves once it has exited. */
+  stop(): Promise<number>;
 }
 
 /** A unit prepared for its platform. */
@@ -168,7 +182,7 @@ export interface ScaffoldPlan {
   readonly files: readonly { readonly path: string; readonly content: string }[];
   /** Packages to install as dev dependencies, with their exact versions. */
   readonly devDependencies: Readonly<Record<string, string>>;
-  /** Entries for `compilerOptions.types` of the app's `tsconfig.json`. */
+  /** Type files the app's `tsconfig.json` includes (`worker-configuration.d.ts`). */
   readonly types: readonly string[];
 }
 

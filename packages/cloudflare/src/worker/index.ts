@@ -8,6 +8,7 @@
  * on its first request: Cloudflare counts the start apart from the CPU of a request.
  */
 
+import { FUD1604 } from '@fudic/diagnostics';
 import { createServer, type FudicServer, type ServerApp, type ServerOptions } from '@fudic/server';
 import { r2Spool, type R2BucketLike } from './r2-spool.js';
 
@@ -42,6 +43,9 @@ export interface FudicWorker {
   /** Settles once every module the servers paint with is loaded. `worker.mjs` awaits it at its top. */
   readonly ready: Promise<void>;
 }
+
+/** Proxy headers while `trustProxy` is off: said nowhere in a Worker. */
+const PROXY_HEADERS = FUD1604().code;
 
 /** The host the prerendered pages are asked to `ASSETS` with: it reads only the path. */
 const ASSETS_ORIGIN = 'https://assets.invalid';
@@ -90,7 +94,7 @@ export function createWorker(apps: readonly AppModule[], env: WorkerEnv): FudicW
       ...(mod.uploads === true && bucket !== undefined ? { spool: () => r2Spool(bucket) } : {}),
       // In a Worker `request.url` is already the public one: the proxy headers say nothing new.
       onWarning: (diagnostic) => {
-        if (diagnostic.code !== 'FUD1604') console.warn(`${diagnostic.code}: ${diagnostic.message}`);
+        if (diagnostic.code !== PROXY_HEADERS) console.warn(`${diagnostic.code}: ${diagnostic.message}`);
       },
     });
     return { base: mod.base, app, server };

@@ -5,7 +5,7 @@
 > `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
 > la web de fudic · documentación y un tutorial
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 26 / 49 — `Listo` (2026-12-10).
+> **Progreso:** 39 / 49 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que vale para cualquier host: la página `ssg` terminada en el build y el
 > servidor que solo lleva lo que se pinta en cada petición (fase 1). Después lo común a todo
@@ -86,24 +86,24 @@
 
 ## Fase 4 — Cloudflare: el adaptador en Node (`@fudic/cloudflare`)
 
-- [ ] **27. Los códigos de Cloudflare**: `FUD1611`–`FUD1613` y `FUD1616`–`FUD1619`.
-- [ ] **28. El `schema` de `deploy.cloudflare`**: `limits` con los valores de los planes gratuitos.
-- [ ] **29. `_headers` desde `headerPlan`**: `**` → `*`, `! Nombre` donde una regla más específica
+- [x] **27. Los códigos de Cloudflare**: `FUD1611`–`FUD1613` y `FUD1616`–`FUD1619`.
+- [x] **28. El `schema` de `deploy.cloudflare`**: `limits` con los valores de los planes gratuitos.
+- [x] **29. `_headers` desde `headerPlan`**: `**` → `*`, `! Nombre` donde una regla más específica
   gana, un valor vacío como `! Nombre`, `FUD1612` (criterios 17, 18).
-- [ ] **30. `prepare`** (§3.8): `worker.mjs`, `wrangler.json` con las claves de fudic (`FUD1611`,
+- [x] **30. `prepare`** (§3.8): `worker.mjs`, `wrangler.json` con las claves de fudic (`FUD1611`,
   criterio 14), `assets/` con su `_headers`, `run_worker_first` solo para las páginas no estáticas,
   el binding de subidas si alguna app recibe ficheros.
-- [ ] **31. Los límites**: `FUD1613` y `FUD1618` (criterios 20, 23).
-- [ ] **32. El empaquetado de Wrangler** (`--dry-run --outdir`): `FUD1616` con fichero y línea,
+- [x] **31. Los límites**: `FUD1613` y `FUD1618` (criterios 20, 23).
+- [x] **32. El empaquetado de Wrangler** (`--dry-run --outdir`): `FUD1616` con fichero y línea,
   `FUD1617` (criterios 21, 22).
-- [ ] **33. `preview`**: `wrangler dev` con lo preparado.
-- [ ] **34. `deploy`**: bucket, secreto (`--secrets-file` temporal; uno existente no se toca),
+- [x] **33. `preview`**: `wrangler dev` con lo preparado.
+- [x] **34. `deploy`**: bucket, secreto (`--secrets-file` temporal; uno existente no se toca),
   `wrangler deploy`, sus URLs, `FUD1619` (criterios 34, 38).
-- [ ] **35. `scaffold`**: el fichero de Wrangler, `@fudic/cloudflare` y `wrangler` con versión
+- [x] **35. `scaffold`**: el fichero de Wrangler, `@fudic/cloudflare` y `wrangler` con versión
   exacta, los tipos en el `tsconfig.json` (criterios 32, 33).
-- [ ] **36. `external` y `devAliases` de Cloudflare**: `cloudflare:*` y `cloudflare:workers`.
-- [ ] **37. `worker-configuration.d.ts`** al cambiar el fichero de Wrangler (criterio 24).
-- [ ] **38. La guía del MCP, Cloudflare**: el fichero de Wrangler, R2, `process.env`,
+- [x] **36. `external` y `devAliases` de Cloudflare**: `cloudflare:*` y `cloudflare:workers`.
+- [x] **37. `worker-configuration.d.ts`** al cambiar el fichero de Wrangler (criterio 24).
+- [x] **38. La guía del MCP, Cloudflare**: el fichero de Wrangler, R2, `process.env`,
   `cloudflare:workers` y no leer del disco al servir.
 
 ## Fase 5 — La web de fudic y los ejemplos, en `workerd`
@@ -120,7 +120,8 @@
 ## Fase 6 — El despliegue real (con Pedro y su cuenta)
 
 - [ ] **44. La web de fudic publicada** con `fudic deploy` (criterio 36).
-- [ ] **45. `examples/basic` publicado** y su suite contra la URL pública (criterio 36).
+- [x] **45. ~~`examples/basic` publicado~~**: no se publica (Pedro, 2026-12-11); su suite corre
+  contra `wrangler dev` (tarea 41).
 - [ ] **46. Lo que solo se ve publicado**: `request.signal` (37), el secreto en dos despliegues (38),
   el `103` en un dominio propio (39), Observatory A+ (40), HSTS y `FUD1604` (41), la CPU del Worker
   en el plan gratuito (42). Lo que falle se arregla aquí y se vuelve a medir.

@@ -13,7 +13,7 @@ import { adapterFor, type Adapter } from '@fudic/deploy';
 import { joinPosix, relativeTo } from '../paths.js';
 import { configChange, readConfigObject } from '../workspace/config-edit.js';
 import { workspaceRoot } from '../workspace/discover.js';
-import { installFor, projectName } from '../workspace/modules.js';
+import { fudicVersionOf, installFor, projectName } from '../workspace/modules.js';
 import { resolveTarget, type Target } from '../workspace/target.js';
 import type { ReadIo } from '../io.js';
 import { EMPTY_PLAN, type AddOptions, type FileChange, type Plan } from '../types.js';
@@ -41,18 +41,23 @@ function devDependenciesChange(target: Target, packages: Readonly<Record<string,
   return { kind: 'modify', path: joinPosix(target.dir, 'package.json'), contents: `${JSON.stringify(next, null, 2)}\n`, before };
 }
 
-/** `tsconfig.json` of `target` with `types` in its `compilerOptions.types`; nothing when they are there or it has none. */
-function typesChange(target: Target, types: readonly string[], io: ReadIo): FileChange | undefined {
+/**
+ * `tsconfig.json` of `target` with `files` in its `include`, written into the text so the rest stays
+ * as the author wrote it; nothing when they are there, or it has no `include` to add them to.
+ */
+function includeChange(target: Target, files: readonly string[], io: ReadIo): FileChange | undefined {
   const file = joinPosix(target.path, 'tsconfig.json');
-  if (types.length === 0 || !io.exists(file)) return undefined;
+  if (files.length === 0 || !io.exists(file)) return undefined;
   const before = io.read(file);
-  const json = JSON.parse(before) as Record<string, unknown>;
-  const options = isObject(json['compilerOptions']) ? json['compilerOptions'] : {};
-  const had = Array.isArray(options['types']) ? (options['types'] as string[]) : [];
-  const missing = types.filter((type) => !had.includes(type));
-  if (missing.length === 0) return undefined;
-  const next = { ...json, compilerOptions: { ...options, types: [...had, ...missing] } };
-  return { kind: 'modify', path: joinPosix(target.dir, 'tsconfig.json'), contents: `${JSON.stringify(next, null, 2)}\n`, before };
+  const json = JSON.parse(before) as { readonly include?: unknown };
+  const had = Array.isArray(json.include) ? (json.include as unknown[]) : undefined;
+  const missing = files.filter((one) => !(had ?? []).includes(one));
+  const open = /"include"\s*:\s*\[/u.exec(before);
+  if (had === undefined || missing.length === 0 || open === null) return undefined;
+  const at = open.index + open[0].length;
+  const added = missing.map((one) => JSON.stringify(one)).join(', ');
+  const contents = `${before.slice(0, at)}${added}${had.length > 0 ? ', ' : ''}${before.slice(at)}`;
+  return { kind: 'modify', path: joinPosix(target.dir, 'tsconfig.json'), contents, before };
 }
 
 export async function planAddTarget(name: string, opts: AddOptions, io: ReadIo): Promise<Plan> {
@@ -81,12 +86,18 @@ export async function planAddTarget(name: string, opts: AddOptions, io: ReadIo):
     changes.push({ kind: 'create', path: relativeTo(opts.cwd, file.path), contents: file.content });
     lines.push(`  ${relativeTo(target.path, file.path)}: yours, beside fudic.json`);
   }
-  const packages = devDependenciesChange(target, scaffold.devDependencies, io);
+  // A package of fudic at the version the project already uses for fudic (`workspace:*` inside a
+  // workspace of the repository), as every other `fudic add`.
+  const fudic = fudicVersionOf(target, io);
+  const wanted = Object.fromEntries(
+    Object.entries(scaffold.devDependencies).map(([pkg, version]) => [pkg, pkg.startsWith('@fudic/') ? fudic : version]),
+  );
+  const packages = devDependenciesChange(target, wanted, io);
   if (packages !== undefined) {
     changes.push(packages);
-    lines.push(`  ${Object.entries(scaffold.devDependencies).map(([pkg, version]) => `${pkg} ${version}`).join(', ')} in devDependencies`);
+    lines.push(`  ${Object.entries(wanted).map(([pkg, version]) => `${pkg} ${version}`).join(', ')} in devDependencies`);
   }
-  const types = typesChange(target, scaffold.types, io);
+  const types = includeChange(target, scaffold.types, io);
   if (types !== undefined) changes.push(types);
   return {
     ...EMPTY_PLAN,

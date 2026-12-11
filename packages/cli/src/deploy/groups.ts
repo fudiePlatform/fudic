@@ -129,5 +129,25 @@ export function nodeDeployIo(root: string, out: (text: string) => void): DeployI
         child.once('error', (error) => resolve({ code: 1, stdout, stderr: `${stderr}${error.message}\n` }));
         child.once('close', (code) => resolve({ code: code ?? 1, stdout, stderr }));
       }),
+    start: (command, args, options) => {
+      const child = spawn(command, [...args], {
+        cwd: options.cwd ?? root,
+        env: { ...process.env, ...options.env },
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+      createInterface({ input: child.stdout }).on('line', options.line);
+      createInterface({ input: child.stderr }).on('line', options.line);
+      const exited = new Promise<number>((resolve) => {
+        child.once('error', () => resolve(1));
+        child.once('close', (code) => resolve(code ?? 0));
+      });
+      return {
+        exited,
+        stop: () => {
+          child.kill();
+          return exited;
+        },
+      };
+    },
   };
 }

@@ -1,0 +1,44 @@
+/**
+ * What `fudic add cloudflare` writes and installs (SDD-92 §3.6, §3.8): the developer's Wrangler
+ * file, `@fudic/cloudflare` and `wrangler` at exact versions, and the types of the bindings in the
+ * app's `tsconfig.json`.
+ *
+ * An app in a group of its own — the default, its `id` — keeps `wrangler.jsonc` beside its
+ * `fudic.json`; a group named apart, `wrangler.<group>.jsonc` at the root of the workspace.
+ */
+
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { ScaffoldInput, ScaffoldPlan } from '@fudic/deploy';
+import { TYPES_FILE } from './types-file.js';
+import { DEFAULT_COMPATIBILITY_DATE } from './wrangler-config.js';
+
+/** The version of Wrangler fudic measured with, installed exactly. */
+export const WRANGLER_VERSION = '4.172.1';
+
+/** This package's own version: what the app installs. */
+const OWN_VERSION = (JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { readonly version: string }).version;
+
+/** Where the Wrangler file of `project` goes. */
+export function wranglerFileFor(project: ScaffoldInput): string {
+  return project.workspace === undefined || project.group === project.id
+    ? join(project.root, 'wrangler.jsonc')
+    : join(project.workspace, `wrangler.${project.group}.jsonc`);
+}
+
+export function scaffoldPlan(project: ScaffoldInput): ScaffoldPlan {
+  const content = [
+    `// Your Wrangler settings for the Worker of group "${project.group}": routes, vars, your own bindings.`,
+    '// fudic writes name, main, assets, upload_source_maps and the FUDIC_UPLOADS binding itself.',
+    '{',
+    `  "compatibility_date": "${DEFAULT_COMPATIBILITY_DATE}",`,
+    '  "observability": { "enabled": true }',
+    '}',
+    '',
+  ].join('\n');
+  return {
+    files: [{ path: wranglerFileFor(project), content }],
+    devDependencies: { '@fudic/cloudflare': OWN_VERSION, wrangler: WRANGLER_VERSION },
+    types: [TYPES_FILE],
+  };
+}
