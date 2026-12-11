@@ -152,6 +152,9 @@ export async function serveWorkspace(
         else {
           groupPorts.set(group, internal);
           running.push(group.start(internal, say));
+          // One group at a time: two platform servers starting together pick the same free port
+          // for their own sockets (wrangler dev: "Address already in use").
+          await deps.ready(internal, app.base);
         }
       }
       deps.out(`${prefix}starting\n`);
