@@ -455,6 +455,7 @@ describe('over a client', () => {
       // A route's fixture, whole or empty, as the schemas take it: here no route answers, and no app is served.
       expect(await answer('fudic_render', { route: '/', fixture: { data: 'x', answers: ['a'], services: 's' } })).toEqual(['FUD1207']);
       expect(await answer('fudic_render', { route: '/', fixture: 'x' })).toEqual(['FUD1207']);
+      expect(await answer('fudic_render', { route: '/', services: 's' })).toEqual(['FUD1207']);
       expect(await answer('fudic_preview', { fixture: {} })).toEqual(['FUD1207']);
       await client.close();
     } finally {
