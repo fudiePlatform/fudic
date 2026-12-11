@@ -29,6 +29,8 @@ import {
   type Decl,
   type LoadDecl,
   type Side,
+  type Uploads,
+  uploadsOf,
 } from '@fudic/api';
 import {
   apiContextOf,
@@ -182,6 +184,12 @@ export class ApiProject {
           : [],
       ),
     );
+  }
+
+  /** What the functions of the whole project receive as files: whether any call may carry one, and every `max-size`. */
+  uploads(): Uploads {
+    const each = this.sources.map((source) => uploadsOf(source, this.#read().index));
+    return { files: each.some((u) => u.files), limits: each.flatMap((u) => u.limits) };
   }
 
   /** What the `.fudapi` at `path` declares about the page it serves (SDD-60 §3.4, §4.5). */

@@ -5,7 +5,7 @@
 > `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
 > la web de fudic · documentación y un tutorial
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 3 / 49 — `Listo` (2026-12-10).
+> **Progreso:** 10 / 49 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que vale para cualquier host: la página `ssg` terminada en el build y el
 > servidor que solo lleva lo que se pinta en cada petición (fase 1). Después lo común a todo
@@ -27,22 +27,22 @@
 
 ## Fase 1 — La página `ssg` que se basta sola (cualquier host)
 
-- [ ] **4. La CSP de la página, partida** (`@fudic/transport`): de la CSP de `page.headers` con los
+- [x] **4. La CSP de la página, partida** (`@fudic/transport`): de la CSP de `page.headers` con los
   hashes de la página, lo que vale en `<meta>` y lo que va en cabecera (`frame-ancestors`,
   `report-uri`, `sandbox`), con sus tests.
-- [ ] **5. El prerender escribe la página terminada** (`@fudic/vite`, §4.3): `staticPage`, el
+- [x] **5. El prerender escribe la página terminada** (`@fudic/vite`, §4.3): `staticPage`, el
   `<meta>` detrás de `<meta charset>` y antes de cualquier `<script>`, `<style>` o `<link>`; la que
   no se puede, con su marcador (criterios 1–4).
-- [ ] **6. `.fudic/edge/deploy.json`** (§3.2): `pages` con su `Link` y si es estática,
+- [x] **6. `.fudic/edge/deploy.json`** (§3.2): `pages` con su `Link` y si es estática,
   `pageHeaders`, cabeceras, subidas, prefijo del runtime (criterio 6).
-- [ ] **7. `server.mjs` solo con lo que se pinta en cada petición** (§3.3), `renders: false` para el
+- [x] **7. `server.mjs` solo con lo que se pinta en cada petición** (§3.3), `renders: false` para el
   resto (criterio 7).
-- [ ] **8. `@fudic/server` sirve la página estática tal cual** (§3.4): `pageHeaders`, `Link`,
+- [x] **8. `@fudic/server` sirve la página estática tal cual** (§3.4): `pageHeaders`, `Link`,
   `ETag`, `304`, su `103`; la no estática, con nonce como hoy (criterios 8, 9).
-- [ ] **9. En el navegador**: páginas de la web servidas como ficheros, en Chrome, Edge y Firefox,
+- [x] **9. En el navegador**: páginas de la web servidas como ficheros, en Chrome, Edge y Firefox,
   sin violaciones, con el runtime y la política `fudic`; contraprueba con un script no listado
   (criterio 5).
-- [ ] **10. `prerender: false`** construye y sirve sin páginas estáticas, en Node (criterio 10).
+- [x] **10. `prerender: false`** construye y sirve sin páginas estáticas, en Node (criterio 10).
 
 ## Fase 2 — Lo común a todo adaptador
 

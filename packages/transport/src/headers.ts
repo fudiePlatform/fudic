@@ -160,6 +160,45 @@ export function staticPageHeadersFor(headers: ManifestHeaders, page: PageHashes)
   return out;
 }
 
+/** The directives a browser ignores in a `<meta>` policy: only a header carries them. */
+const HEADER_ONLY: ReadonlySet<string> = new Set(['frame-ancestors', 'report-uri', 'sandbox']);
+
+/** A policy in two: what a page's `<meta>` can carry, and what only a header can. Either may be `''`. */
+export interface SplitPolicy {
+  readonly meta: string;
+  readonly header: string;
+}
+
+/** `csp` split by directive: `frame-ancestors`, `report-uri` and `sandbox` to the header, the rest to the `<meta>`. */
+export function splitPolicy(csp: string): SplitPolicy {
+  const meta: string[] = [];
+  const header: string[] = [];
+  for (const part of csp.split(';')) {
+    const directive = part.trim();
+    if (directive === '') continue;
+    (HEADER_ONLY.has(directive.split(/\s+/u)[0]!.toLowerCase()) ? header : meta).push(directive);
+  }
+  return { meta: meta.join('; '), header: header.join('; ') };
+}
+
+/**
+ * What every response of a page that carries its policy in a `<meta>` goes out with: `page.headers`,
+ * its `Content-Security-Policy` cut to what only a header carries (gone when nothing is left).
+ * The same for every page of the app, so a host serves it with one rule.
+ */
+export function staticPageHeaders(headers: ManifestHeaders): Readonly<Record<string, string>> {
+  const out: Record<string, string> = {};
+  for (const [name, value] of Object.entries(headers.page)) {
+    if (name.toLowerCase() !== 'content-security-policy') {
+      out[name] = value;
+      continue;
+    }
+    const { header } = splitPolicy(value);
+    if (header !== '') out[name] = header;
+  }
+  return out;
+}
+
 /** `/assets/**` matches `/assets/a/b.png`; `*` does not cross a `/`. The pattern of `sw.json`. */
 export function globMatches(pattern: string, pathname: string): boolean {
   const source = pattern

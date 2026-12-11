@@ -14,7 +14,8 @@ import { pathToFileURL } from 'node:url';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { dirname, join, relative, resolve as resolvePath, sep } from 'node:path';
 import { type EnvironmentModuleGraph, type Logger, type Plugin, type ViteDevServer, transformWithOxc } from 'vite';
-import { createUrlResolver, LINKER_NEEDS, wantsNonce, type ManifestHeaders } from '@fudic/transport';
+import { createUrlResolver, finishPage, LINKER_NEEDS, wantsNonce, type ManifestHeaders } from '@fudic/transport';
+import { builtApp, pagePathOf } from './deploy-file.js';
 import { type FudicOptions, type ResolvedOptions, resolveOptions } from './options.js';
 import { discoverRoutes, type DiscoverResult, type RouteBuild } from './discover.js';
 import { appRoutes, withGuidePage } from './guide-page.js';
@@ -204,6 +205,7 @@ import {
   BOOT_ID,
   FUNCTIONS_FILE,
   SERVER_FILE,
+  DEPLOY_FILE,
   BUILD_TOKEN,
   BUILD_ID_LENGTH,
   DEV_MAIN_URL,
@@ -2915,6 +2917,17 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       this.emitFile({ type: 'asset', fileName: manifestFileName, source: JSON.stringify(file) });
       emitted.add(manifestFileName);
 
+      /**
+       * Whether a route can be painted on a request: anything but a page the build writes, and
+       * that one too when the Service Worker asks the server for its data. The workbench's own
+       * build paints every criterion on demand.
+       */
+      const rendersOnRequest = (pattern: string): boolean => {
+        const rb = builds.find((b) => b.route.pattern === pattern);
+        if (benchBuild || rb === undefined || rb.decision.mode !== 'ssg') return true;
+        return swConfig !== null && (rb.analysis.hasLoad || rb.analysis.hasLayout);
+      };
+
       // 4-bis. The app for `createServer` (SDD-81 §3.10), beside the edge chunks it imports:
       //     what preview mounts, and what an adapter mounts the same way. Never in `outDir`.
       if (writeToDisk) {
@@ -2931,7 +2944,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           // allowed the app's whole scope with `sw.headers`.
           files: { manifest: `/${manifestFileName}`, ...(swConfig === null ? {} : { worker: `/${DEV_SW_URL}` }) },
           routes: file.routes.map((record) => {
-            const chunk = edge.entries.get(record.pattern);
+            // Only the module of a route painted on a request: the code of a page the build
+            // already wrote is never run again, and a host would carry it for nothing.
+            const chunk = rendersOnRequest(record.pattern) ? edge.entries.get(record.pattern) : undefined;
             return {
               pattern: record.pattern,
               hints: record.hints ?? [],
@@ -2958,6 +2973,20 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       const prerenders = builds.filter((b) => b.decision.prerender);
       // The token only when `page.headers` asks for a nonce (SDD-84 §4.7): none otherwise.
       const nonced = wantsNonce(file.headers);
+      /** Every page the build writes, for whoever serves `outDir`: its path, whether it goes as it is, its `Link`. */
+      const writtenPages: { readonly path: string; readonly static: boolean; readonly link: readonly string[] }[] = [];
+      /**
+       * A page in its final form (SDD-92 §4.3): without the nonce token, its policy with its hashes
+       * in its own `<meta>`, so any file server serves it right. One that cannot go without a nonce
+       * keeps its token, and only a server that fills one serves it.
+       */
+      const writePage = async (fileName: string, html: string, link: readonly string[]): Promise<void> => {
+        const page = await finishPage(html, file.headers);
+        this.emitFile({ type: 'asset', fileName, source: page.html });
+        emitted.add(fileName);
+        writtenPages.push({ path: pagePathOf(fileName), static: page.static, link });
+      };
+      const linkOf = (pattern: string): readonly string[] => file.routes.find((r) => r.pattern === pattern)?.hints ?? [];
       // Every route that broke, and not only the first: one build tells all of them (SDD-35).
       const prerenderDiagnostics: FudDiagnostic[] = [];
       if (prerenders.length > 0 || edge.root !== undefined) {
@@ -2997,17 +3026,13 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
             try {
               if (rb.decision.enumerate) {
                 const { files, incomplete } = await prerenderEnumerated(chunkPath, rb.route.pattern, { nonce: nonced });
-                for (const f of files) {
-                  this.emitFile({ type: 'asset', fileName: f.path, source: f.html });
-                  emitted.add(f.path);
-                }
+                for (const f of files) await writePage(f.path, f.html, linkOf(rb.route.pattern));
                 for (const bad of incomplete) {
                   prerenderDiagnostics.push(FUD0362({ entry: bad, pattern: rb.route.pattern }));
                 }
               } else if (!rb.route.pattern.includes(':')) {
                 const html = await renderChunkToHtml(chunkPath, rb.route.pattern, { nonce: nonced });
-                this.emitFile({ type: 'asset', fileName: htmlPathFor(rb.route.pattern), source: html });
-                emitted.add(htmlPathFor(rb.route.pattern));
+                await writePage(htmlPathFor(rb.route.pattern), html, linkOf(rb.route.pattern));
               }
             } catch (err) {
               // A page for nobody, served to everyone (SDD-69 §4.4): on the route's `load`. A
@@ -3032,10 +3057,32 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // (SDD-58 §4.5): `/` and `/blog/hola` are the `x-default` of their pages, and a host
       // that cannot negotiate serves this one, which sends the browser to the first locale.
       if (locales.length >= 2) {
-        for (const page of unprefixedPages(emitted, locales)) {
-          this.emitFile({ type: 'asset', fileName: page.fileName, source: redirectHtml(page, base, site) });
-          emitted.add(page.fileName);
-        }
+        for (const page of unprefixedPages(emitted, locales)) await writePage(page.fileName, redirectHtml(page, base, site), []);
+      }
+
+      // 5-bis. `deploy.json` (SDD-92 §3.2): the app as built, for any server or deploy adapter.
+      if (writeToDisk) {
+        mkdirSync(edgeDir, { recursive: true });
+        writeFileSync(
+          join(edgeDir, DEPLOY_FILE),
+          `${JSON.stringify(
+            builtApp({
+              id: project.config?.id ?? '',
+              root,
+              base,
+              dist: outDir,
+              server: join(edgeDir, SERVER_FILE),
+              runtimePrefix: `/${RUNTIME_DIR}/`,
+              pages: writtenPages,
+              headers: file.headers,
+              serviceWorker: swConfig !== null,
+              uploads: api.uploads(),
+              ...(project.config?.serve?.uploads?.maxFileSize !== undefined ? { maxFileSize: project.config.serve.uploads.maxFileSize } : {}),
+            }),
+            null,
+            2,
+          )}\n`,
+        );
       }
 
       // 5a. A public file somebody reached by a relative path (FUD0366). Reported here

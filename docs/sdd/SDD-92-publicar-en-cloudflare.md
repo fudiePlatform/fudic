@@ -146,7 +146,7 @@ interface BuiltApp {
   readonly base: string;                 // Vite's base, with its trailing slash
   readonly dist: string;                 // outDir
   readonly server: string;               // .fudic/edge/server.mjs
-  readonly runtimePrefix: string;        // `/_fudic/0.0.1-` of this build
+  readonly runtimePrefix: string;        // `/_fudic/`: the runtime and the libraries' publications (§8.1)
   /** Every prerendered page, by path without `base`. */
   readonly pages: readonly {
     readonly path: string;
@@ -158,7 +158,8 @@ interface BuiltApp {
   readonly assetsHeaders: ManifestHeaders['assets'];
   readonly swHeaders?: Readonly<Record<string, string>>;
   readonly uploads: boolean;             // some .fudapi declares a `file` field
-  readonly maxUpload: number;            // the largest body a call of it may send
+  readonly maxUpload: number;            // the largest file a call may send; 0 without uploads
+  readonly maxUploadField?: string;      // where it is written: serve.uploads.maxFileSize or `<id> <fn>.<slot>`
   readonly deploy?: DeployConfig;        // its `deploy` of fudic.json
 }
 ```
@@ -612,3 +613,28 @@ Nada.
   Un adaptador nuevo es su pegamento. Donde la función acepte poco cuerpo por petición (Vercel y
   Netlify, unos pocos MB según su documentación), las subidas tendrían que ir directas al
   almacenamiento: eso es la SDD de ese adaptador, no un pendiente de esta.
+
+### 8.2. Tomadas al implementar
+
+- **`finishPage(html, headers)` en `@fudic/transport`** hace los pasos 2 y 3 de §4.3 y lo llama el
+  prerender; `splitPolicy` parte la CSP y `staticPageHeaders` da `pageHeaders`. `etagOf` es el
+  `ETag` de un HTML, el mismo en cualquier host.
+- **Una `Content-Security-Policy-Report-Only` que pide nonce deja la página sin estática**: un
+  `<meta>` no la admite y por página no cabe en ninguna cabecera. Sin `{nonce}`, va tal cual en
+  `pageHeaders`.
+- **Dónde va el `<meta>`**: detrás de `<meta charset>`; si no lo hay antes del primer `<script>`,
+  `<style>` o `<link>`, detrás de `<head>`, `<html>` o el doctype; y si nada de eso, justo antes
+  del primer recurso. Así cualquier página prerenderizada queda estática si puede ir sin nonce.
+- **El servidor distingue por el marcador**: una página prerenderizada sin él es estática y sale
+  tal cual con `pageHeaders`; con él, con nonce nuevo. No necesita `deploy.json`.
+- **`runtimePrefix` es `/_fudic/`**, no el de la versión: bajo él van también las publicaciones de
+  las librerías, y el adaptador funde la carpeta entera.
+- **`maxUpload` es el fichero más grande que admite una llamada**: el mayor de
+  `serve.uploads.maxFileSize` (10 MB por defecto) y cada `max-size`. `maxUploadField` dice dónde
+  está escrito, para que `FUD1613` lo nombre. Lo calcula `uploadsOf` de `@fudic/api`, la misma
+  lectura que escribe `fileLimits` en el módulo de servidor.
+- **Una `ssg` con `layout` cuenta como con `load`** para §3.3: el Service Worker pide sus datos
+  igual. Y en el build del workbench `server.mjs` lleva todas las rutas: pinta cada criterio.
+- **Las páginas de redirección sin prefijo de idioma** (SDD-58 §4.5) también salen terminadas y
+  van en `pages`, sin `Link`.
+- **`BuiltApp` lo exporta `@fudic/vite`**, que es quien lo escribe; las rutas, con `/`.

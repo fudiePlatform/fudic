@@ -15,8 +15,8 @@
  *  8. a route: its prerendered HTML as it is, or its render as it comes.
  *
  * Every page and every `_error` goes out with `page.headers` (SDD-84 §4.1), over what `load` wrote,
- * and with a nonce of its own only when those headers ask for one. A prerendered page proves its
- * scripts and styles by their hashes instead, so it can be the same on every visit and a `304`.
+ * and with a nonce of its own only when those headers ask for one. A prerendered page carries its
+ * policy, with its hashes, in its own `<meta>`: it goes as the build wrote it, and a `304`.
  *
  * `null` for anything else: a static file, the host's.
  */
@@ -26,12 +26,12 @@ import { CSRF_PATH, DATA_PREFIX, ERROR_PREFIX, FN_PREFIX, RULE_PREFIX } from '@f
 import {
   applyNonce,
   assetDecisionsFor,
+  etagOf,
   newNonce,
+  NONCE_TOKEN,
   pageHeadersFor,
-  staticPage,
-  staticPageHeadersFor,
+  staticPageHeaders,
   wantsNonce,
-  type StaticPage,
 } from '@fudic/transport';
 import { noneMatch } from './etag.js';
 import {
@@ -275,39 +275,40 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
     }
   };
 
-  /** Each prerendered page as served without a nonce, by path, with the file it was made from. */
-  const statics = new Map<string, { readonly source: string; readonly page: StaticPage | null }>();
-  const staticOf = async (pathname: string, source: string): Promise<StaticPage | null> => {
-    const known = statics.get(pathname);
-    if (known?.source === source) return known.page;
-    const page = await staticPage(source);
-    statics.set(pathname, { source, page });
-    return page;
+  /** The tag of each static page, by path, with the file it was made from. */
+  const tags = new Map<string, { readonly source: string; readonly etag: string }>();
+  const etagFor = async (pathname: string, source: string): Promise<string> => {
+    const known = tags.get(pathname);
+    if (known?.source === source) return known.etag;
+    const etag = await etagOf(source);
+    tags.set(pathname, { source, etag });
+    return etag;
   };
 
   /**
-   * A route's prerendered HTML, or `null` when it has none. The same bytes on every visit, its
-   * scripts and styles proved by their hashes, and a `304` to a browser that has them (finding
-   * 107). A page that cannot go without a nonce goes with a new one, as a rendered page does.
+   * A route's prerendered HTML, or `null` when it has none. The build wrote it finished: its
+   * policy in its own `<meta>`, so it goes as it is — the same bytes on every visit, with the rest
+   * of `page.headers` and a `304` to a browser that has them (finding 107). A page that kept its
+   * nonce token goes with a new nonce, as a rendered page does.
    */
   const prerenderedPage = async (route: AppRoute, pathname: string, request: Request, hooks: FetchHooks | undefined): Promise<Response | null> => {
     const prerendered = await app.prerendered(pathname);
     if (prerendered === null) return null;
     const hints = await route.hints();
-    const page = await staticOf(pathname, prerendered);
-    const policies = page === null ? null : staticPageHeadersFor(app.headers, page);
-    if (page === null || policies === null) {
+    if (prerendered.includes(NONCE_TOKEN)) {
       const nonce = nonceFor();
       hint(hooks, hints, policiesOf(nonce));
       const headers = pageHeaders(request, new Headers({ 'content-type': HTML_TYPE }), policiesOf(nonce), hints);
       return new Response(nonce === undefined ? prerendered : applyNonce(prerendered, nonce), { status: 200, headers });
     }
-    const headers = pageHeaders(request, new Headers({ etag: page.etag }), policies, hints);
+    const etag = await etagFor(pathname, prerendered);
+    const policies = new Headers(staticPageHeaders(app.headers));
+    const headers = pageHeaders(request, new Headers({ etag }), policies, hints);
     // What the browser has is this page: its headers again, and no body (RFC 9110 §15.4.5).
-    if (noneMatch(request.headers.get('if-none-match'), page.etag)) return new Response(null, { status: 304, headers });
+    if (noneMatch(request.headers.get('if-none-match'), etag)) return new Response(null, { status: 304, headers });
     hint(hooks, hints, policies);
     headers.set('content-type', HTML_TYPE);
-    return new Response(page.html, { status: 200, headers });
+    return new Response(prerendered, { status: 200, headers });
   };
 
   const page = async (route: AppRoute, pathname: string, url: string, request: Request, hooks: FetchHooks | undefined): Promise<Response | null> => {

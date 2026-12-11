@@ -14,6 +14,7 @@
  */
 
 import { NONCE_TOKEN } from './csp.js';
+import { splitPolicy, staticPageHeadersFor, type ManifestHeaders } from './headers.js';
 
 /** What a prerendered page is, once it needs no nonce. */
 export interface StaticPage {
@@ -131,7 +132,61 @@ export async function staticPage(html: string): Promise<StaticPage | null> {
   }
   out += html.slice(from);
   if (out.includes(NONCE_TOKEN)) return null;
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(out));
-  const etag = `"${base64(digest).slice(0, 27).replace(/\+/gu, '-').replace(/\//gu, '_')}"`;
-  return { html: out, scripts: [...new Set(scripts)], styles: [...new Set(styles)], external, own, origins: [...origins], etag };
+  return { html: out, scripts: [...new Set(scripts)], styles: [...new Set(styles)], external, own, origins: [...origins], etag: await etagOf(out) };
+}
+
+/** A strong validator of `html`, quoted: the same bytes give the same tag on any host. */
+export async function etagOf(html: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(html));
+  return `"${base64(digest).slice(0, 27).replace(/\+/gu, '-').replace(/\//gu, '_')}"`;
+}
+
+/** A prerendered page in the form the build writes it. */
+export interface FinishedPage {
+  readonly html: string;
+  /**
+   * Whether it goes as it is, its policy in its own `<meta>`: any file server serves it right. When
+   * `false` it kept its nonce token, and only a server that fills a new nonce serves it.
+   */
+  readonly static: boolean;
+}
+
+/** The first element a `<meta>` policy has to come before: it only governs what follows it. */
+const FIRST_RESOURCE = /<(?:script|style|link)[\s>/]/iu;
+
+/** Where the policy goes: behind `<meta charset>`, else behind the first opening that comes before any resource. */
+function metaPoint(html: string): number {
+  const resource = FIRST_RESOURCE.exec(html)?.index ?? html.length;
+  for (const opening of [/<meta\s[^>]*\bcharset\s*=[^>]*>/iu, /<head(?:\s[^>]*)?>/iu, /<html(?:\s[^>]*)?>/iu, /<!doctype[^>]*>/iu]) {
+    const m = opening.exec(html);
+    if (m !== null && m.index + m[0].length <= resource) return m.index + m[0].length;
+  }
+  return resource;
+}
+
+const attribute = (value: string): string => value.replace(/&/gu, '&amp;').replace(/"/gu, '&quot;');
+
+/**
+ * `html`, rendered with the nonce token, as a host that only serves files can serve it: without the
+ * token, its inline scripts and styles proved by their hashes, and the part of `page.headers`'s
+ * policy a `<meta>` can carry in a `<meta>` of its own, right behind `<meta charset>`. The rest of the
+ * policy is the app's, the same for every page (`staticPageHeaders`).
+ *
+ * A page that cannot go without a nonce keeps its token: it loads a script only the nonce lets in
+ * (`'strict-dynamic'`, or another origin the policy does not name), or a report-only policy asks for
+ * a nonce, which no `<meta>` can carry.
+ */
+export async function finishPage(html: string, headers: ManifestHeaders): Promise<FinishedPage> {
+  const kept: FinishedPage = { html, static: false };
+  const reportOnly = Object.entries(headers.page).find(([name]) => name.toLowerCase() === 'content-security-policy-report-only');
+  if (reportOnly?.[1].includes('{nonce}') === true) return kept;
+  const page = await staticPage(html);
+  if (page === null) return kept;
+  const policies = staticPageHeadersFor(headers, page);
+  if (policies === null) return kept;
+  const { meta } = splitPolicy(policies.get('content-security-policy') ?? '');
+  if (meta === '') return { html: page.html, static: true };
+  const at = metaPoint(page.html);
+  const element = `<meta http-equiv="Content-Security-Policy" content="${attribute(meta)}">`;
+  return { html: `${page.html.slice(0, at)}${element}${page.html.slice(at)}`, static: true };
 }

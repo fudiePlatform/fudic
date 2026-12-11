@@ -10,12 +10,13 @@
 
 import { ruleCall } from '../rule-call.js';
 import { withSize } from '../size-text.js';
-import type { CompressClause, Decl, FailsClause, FnDecl, FormMember, LoadDecl, MiddlewareArg, MiddlewareDecl, PipeDecl, RuleDecl, RuleUse, SkipClause, UseClause } from '../ast.js';
+import type { CompressClause, Decl, FailsClause, FnDecl, LoadDecl, MiddlewareArg, MiddlewareDecl, PipeDecl, RuleDecl, RuleUse, SkipClause, UseClause } from '../ast.js';
 import { fileIn } from '../types-check.js';
 import type { ApiIndex, ApiSource } from '../index-api.js';
 import type { ApiContext } from '../validate.js';
 import { localizedTexts, type ApiLocale } from '../messages.js';
-import { isArgRule, isFile } from '../validate-form.js';
+import { isArgRule } from '../validate-form.js';
+import { carriesFiles as carriesFilesOf, maxSizes } from '../uploads.js';
 import { formCode } from './form.js';
 import { askedType, canonical, fnv1a, ruleCanonical } from './signature.js';
 import {
@@ -394,39 +395,14 @@ function capability(c: ModuleCtx, name: 'upload' | 'download'): string {
   return `${name}: $${name}`;
 }
 
-/**
- * Whether a call of `d` may carry a file (SDD-81 §3.3): one of its body arguments reaches a
- * `file`, or a field of its form is one.
- */
-function carriesFiles(d: FnDecl, c: ModuleCtx): boolean {
-  const form = d.form === undefined ? undefined : c.index.lookup('form', d.form.name.text);
-  const inForm = (members: readonly FormMember[]): boolean =>
-    members.some((m) => (m.kind === 'form-group' ? inForm(m.fields) : isFile(m.type)));
-  if (form?.decl.kind === 'form' && inForm(form.decl.fields)) return true;
-  return d.args.some((a) => a.place === 'body' && fileIn(a.type, c.index, c.source.path) !== undefined);
-}
+/** Whether a call of `d` may carry a file (SDD-81 §3.3). */
+const carriesFiles = (d: FnDecl, c: ModuleCtx): boolean => carriesFilesOf(d, c.index, c.source.path);
 
 /**
  * The `max-size` of each file slot that declares one, by path (SDD-81 §3.5): the server cuts a
- * part at it while it reads, instead of after. A `file[]` says it once for all its elements.
+ * part at it while it reads, instead of after.
  */
 function fileLimits(d: FnDecl, c: ModuleCtx): string[] | undefined {
-  const out: string[] = [];
-  const add = (path: string, rules: readonly RuleUse[]): void => {
-    const use = rules.find((r) => r.name.text === 'max-size');
-    const rule = use === undefined ? undefined : c.index.lookup('rule', 'max-size');
-    const n = use === undefined || rule?.decl.kind !== 'rule' ? undefined : ruleCall(use, rule.decl.params).args[0];
-    if (n?.kind === 'number') out.push(`${str(path)}: ${n.value}`);
-  };
-  const form = d.form === undefined ? undefined : c.index.lookup('form', d.form.name.text);
-  const walk = (members: readonly FormMember[], prefix: string): void => {
-    for (const m of members) {
-      const path = prefix === '' ? m.name.text : `${prefix}.${m.name.text}`;
-      if (m.kind === 'form-group') walk(m.fields, path);
-      else if (isFile(m.type)) add(path, m.rules);
-    }
-  };
-  if (form?.decl.kind === 'form') walk(form.decl.fields, '');
-  for (const a of d.args) if (a.place === 'body' && isFile(a.type)) add(a.name.text, a.rules);
+  const out = maxSizes(d, c.index).map(([path, n]) => `${str(path)}: ${n}`);
   return out.length === 0 ? undefined : [`fileLimits: { ${out.join(', ')} }`];
 }
