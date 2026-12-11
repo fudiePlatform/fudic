@@ -665,9 +665,10 @@ export function writeRuntimeTags(
     // One `<link>` for `main` and one per file it imports — what starts the capturer — so the
     // browser opens every connection while it is still reading the head instead of discovering
     // them inside the coordinator, and the `103` can name the same list. With no priority of their
-    // own: a gesture can come at any moment, and these are what catches it.
+    // own: a gesture can come at any moment, and these are what catches it. No pieces is an app
+    // with a worker, which preloads nothing: `main` neither, or it would be downloaded twice.
     w.line(
-      "head += [io.runtime.main].concat(io.runtime.pieces).map(function (u) { return '<link rel=\"modulepreload\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
+      "head += (io.runtime.pieces.length === 0 ? [] : [io.runtime.main].concat(io.runtime.pieces)).map(function (u) { return '<link rel=\"modulepreload\"' + $nonce + ' href=\"' + u + '\">'; }).join('');",
     );
     // And what the page raises at load, chunk and graph, at low priority: it is needed once the
     // browser is idle, and must not share the first round trips with what the first paint waits for.

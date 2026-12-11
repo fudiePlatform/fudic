@@ -413,6 +413,9 @@ Nada.
   llega, y entonces el capturador lo trata como cualquier gesto sobre un componente frío.
   `withhold` y `replayer` viven en el arranque y se le prestan a `start`, para que ningún módulo
   esté en dos piezas. `install` devuelve `started`, una promesa con las celdas.
+- **Con service worker, ni el `<head>` ni el `103` precargan módulos.** Lo que sirve el worker y
+  lo que precarga una pista son dos descargas del mismo fichero. El `<head>` ya no los precargaba,
+  pero el `103` sí, y con `main` en la lista el `<head>` también: ahora los dos dicen lo mismo.
 - **`main` va el primero en el `103` y en el `<head>`** (sustituye a «el `103` no lleva los dos
   scripts de entrada»). Mientras el `<script>` llevaba `integrity`, el navegador descargaba `main`
   dos veces. Sin `integrity` (ver la entrada del cargador inline), la precarga y el script

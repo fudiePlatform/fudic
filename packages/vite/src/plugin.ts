@@ -2856,12 +2856,16 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         });
         const graph = key === undefined ? [] : reachableChunks(hintItems, (i) => i.fileName === key);
         // What starts the capturer, as the head names it at normal priority: `main` first, then
-        // what it imports.
-        const modules = [
-          ...(key === undefined ? [] : [`${base}${bundle[key]!.fileName}`]),
-          ...graph.filter((k) => k !== key).map((k) => `${base}${bundle[k]!.fileName}`),
-          ...loadedPieces(graph.map((k) => codeOf.get(k)).join('\n'), runtime),
-        ];
+        // what it imports. Nothing with a worker, as in the head: what it serves and what a hint
+        // preloaded are two downloads of one file.
+        const modules =
+          swConfig !== null
+            ? []
+            : [
+                ...(key === undefined ? [] : [`${base}${bundle[key]!.fileName}`]),
+                ...graph.filter((k) => k !== key).map((k) => `${base}${bundle[k]!.fileName}`),
+                ...loadedPieces(graph.map((k) => codeOf.get(k)).join('\n'), runtime),
+              ];
         // And what the head preloads at low priority, at low priority: the `103` and the page name
         // the same files.
         const low =
