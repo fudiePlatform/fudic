@@ -90,7 +90,8 @@ export function headerPlan(unit: DeployUnit): HeaderPlan {
   for (const { app, rules: own } of perApp) {
     // What an enclosing app writes and this one does not: off under this one's base.
     const enclosing = perApp.filter((other) => other.app !== app && app.base.startsWith(other.app.base));
-    const written = new Set(own.flatMap((rule) => namesOf(rule.headers)));
+    // Against what its own `<base>**` writes: a narrower rule of it (`assets/**`) covers only its files.
+    const written = new Set(own.filter((rule) => rule.pattern === `${app.base}**`).flatMap((rule) => namesOf(rule.headers)));
     const off: Record<string, string> = {};
     for (const other of enclosing) {
       for (const rule of other.rules) {
