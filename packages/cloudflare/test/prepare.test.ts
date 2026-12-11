@@ -194,6 +194,20 @@ describe('prepareUnit', () => {
     expect(beside.dir).toBe(join(root, '.fudic', 'cloudflare', 'g'));
   });
 
+  it('types that are fresh are not written again; an app without deploy takes the free plans’ limits', async () => {
+    const root = project();
+    const site = app(root, 'site', '/', { 'index.html': '' });
+    const { deploy: _dropped, ...bare } = site;
+    onDisk(join(site.root, 'wrangler.jsonc'), '{}');
+    onDisk(join(site.root, TYPES_FILE), '');
+    utimesSync(join(site.root, 'wrangler.jsonc'), new Date(1000), new Date(1000));
+    const { io, asked } = fakeIo(root, { bundleBytes: 4 * MB });
+    const prepared = await prepareUnit(unit([bare as BuiltApp]), io);
+    expect(asked.map((a) => a.args[0])).toEqual(['deploy']);
+    // 4 MB of noise is over the free 3 MB.
+    expect(prepared.diagnostics.map((d) => d.code)).toEqual(['FUD1617']);
+  });
+
   it('a types file failing is said, and does not stop the group', async () => {
     const root = project();
     const site = app(root, 'site', '/', { 'index.html': '' });

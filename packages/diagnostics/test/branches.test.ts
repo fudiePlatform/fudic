@@ -431,6 +431,18 @@ describe('publishing (SDD-92 §3.9)', () => {
   });
 });
 
+describe('the Cloudflare adapter (SDD-92 §3.9)', () => {
+  it('FUD1612: too many rules, or a line too long', () => {
+    expect(c.FUD1612({ problem: 'rules', group: 'g', rules: 101, max: 100 }).message).toContain('need 101 rules in _headers, and Cloudflare takes 100');
+    expect(c.FUD1612({ problem: 'line', group: 'g', pattern: '/*', length: 2001, max: 2000 }).message).toContain('a header of /* in group "g" is a line of 2001 characters');
+  });
+
+  it('FUD1618: too many files, or one too big', () => {
+    expect(c.FUD1618({ problem: 'count', group: 'g', files: 3, max: 2 }).message).toContain('group "g" has 3 files, and a version takes 2');
+    expect(c.FUD1618({ problem: 'size', group: 'g', file: '/a.mp4', size: 26 * 1048576, max: 25 * 1048576 }).message).toContain('/a.mp4 of group "g" is 26 MiB');
+  });
+});
+
 describe('the development certificate and the proxy (SDD-90 §3.7)', () => {
   it('FUD1600 is an error on the file, with the reason', () => {
     const d = c.FUD1600({ file: '~/.fudic/https/localhost.key', reason: 'EACCES' });

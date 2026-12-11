@@ -159,3 +159,18 @@ describe('explain', () => {
     });
   });
 });
+
+describe('explain from the catalog already loaded (SDD-92 §4.13: a server with no disk)', () => {
+  it('reads the same explanation the file has', async () => {
+    const { EXPLANATIONS } = await import('../src/explanations.generated.js');
+    expect(explain('FUD0540', EXPLANATIONS)).toEqual(explain('FUD0540'));
+    expect(Object.keys(EXPLANATIONS).length).toBe(readdirSync(CODES).filter((f) => f.endsWith('.md')).length);
+  });
+
+  it('a code the catalog does not have, or one of its prototype, is undefined', () => {
+    expect(explain('FUD9999', { FUD0001: '# FUD0001 — X\n**error**\n\nBody.' })).toBeUndefined();
+    expect(explain('FUD0001', Object.create({ FUD0001: '# FUD0001 — X\n**error**\n\nBody.' }) as Record<string, string>)).toBeUndefined();
+    expect(explain('FUD0001', { FUD0001: '# FUD0001 — X\n**error**\n\nBody.' })).toMatchObject({ title: 'X', severity: 'error' });
+    expect(explain('FUD0001', { FUD0001: 'not the shape' })).toBeUndefined();
+  });
+});
