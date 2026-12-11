@@ -4,7 +4,7 @@
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 25 / 31 — `Listo` (2026-12-10).
+> **Progreso:** 26 / 31 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que carga una página (fase 1), porque la librería publicada (fase 3) cambia
 > las URLs que esas listas nombran, y es más fácil comprobarlas antes. Después el arranque (fase 2),
@@ -89,7 +89,7 @@
   la caché vieja, con su librería, que se borra al caducar (criterio 8).
 - [x] **26. La portada de `/tutorials` y una página de `/docs`**, comprobadas en el `dist`: el `103`
   y el `<head>` con el capturador igual y lo demás en `low` solo en el `<head>`, `main.js` sin tabla en la portada, la clave `"*"` en `/docs` (criterios 9–11).
-- [ ] **27. En el navegador**: Chrome, Edge y Firefox; se pinta, el tema cambia al primer clic y no
+- [x] **27. En el navegador** (Pedro, 2026-12-11, con la tarea 31 incluida): Chrome, Edge y Firefox; se pinta, el tema cambia al primer clic y no
   hay avisos de precargas sin usar. Lo prueba Pedro (criterio 19).
 - [ ] **28. Los tutoriales cuya salida cambia** (`early-hints`, `hydration`, `lifecycle`,
   `route-signals`, `page-maps`): se rehacen con la salida real. Antes se avisa a la sesión de
