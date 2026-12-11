@@ -215,20 +215,21 @@ const frameOf = (request: Request): Frame | null => (request.serviceWorker() ===
  */
 export function inFlight(context: Pick<BrowserContext, 'on'>): () => readonly string[] {
   const open = new Set<Request>();
-  // TEMPORARY TRACE, never merged: what the context reports of the worker's requests.
-  const trace = (event: string, request: Request): void => {
-    if (process.env['FUDIC_TRACE_SW'] === undefined || !/sw\.js|serviceworker/iu.test(request.url() + request.resourceType())) return;
-    console.error(`[sw-trace] ${Date.now()} ${event} ${request.method()} ${new URL(request.url()).pathname} sw=${request.serviceWorker() !== null} type=${request.resourceType()} nav=${request.isNavigationRequest()} open=${open.has(request)}`);
-  };
   context.on('request', (request) => {
     if (!STREAMS.has(request.resourceType())) open.add(request);
-    trace('request', request);
   });
   const done = (request: Request): void => void open.delete(request);
-  context.on('requestfinished', (r) => { trace('finished', r); done(r); });
-  context.on('requestfailed', (r) => { trace('failed', r); done(r); });
+  context.on('requestfinished', done);
+  context.on('requestfailed', done);
+  // A worker that goes away says nothing more of what it asked either. Chrome checks a page's
+  // worker for an update on every navigation, with a worker of its own that fetches the script
+  // and is dropped when the bytes are the same: its request may never be told finished.
+  context.on('serviceworker', (worker) => {
+    worker.on('close', () => {
+      for (const request of open) if (request.serviceWorker() === worker) open.delete(request);
+    });
+  });
   context.on('response', (response) => {
-    trace(`response ${response.status()}`, response.request());
     const navigation = response.request();
     const frame = frameOf(navigation);
     if (frame === null || !navigation.isNavigationRequest()) return;

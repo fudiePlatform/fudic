@@ -225,6 +225,9 @@ describe('§3.7 — when', () => {
     await page.waitForLoadState();
     expect(await page.title()).toBe('Second');
     expect(await run('when', 'go', { url: 'nada' })).toEqual({ pass: true, evidence: 'went to nada: 404' });
+    // As the workbench does between steps: the page settles before the next one. A `#part` while
+    // the 404 still loads is a new navigation in Chrome, not a move inside the document.
+    await page.waitForLoadState();
     expect(await run('when', 'go', { url: '#part' })).toEqual({ pass: true, evidence: 'went to #part: the same document' });
   });
 
