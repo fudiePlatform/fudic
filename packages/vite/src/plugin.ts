@@ -1693,6 +1693,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
             runtime,
             reporter,
             alias: resolveAlias,
+            api: browserApi,
           });
       libraryTags = new Set(libraries.flatMap((lib) => lib.source.components.map((comp) => comp.tag)));
       libraryModules = new Map(libraries.flatMap((lib) => [...lib.moduleUrls]));

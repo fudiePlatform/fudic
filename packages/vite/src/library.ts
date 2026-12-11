@@ -103,6 +103,12 @@ export interface LibraryContext {
    * them here.
    */
   readonly alias: unknown;
+  /**
+   * The browser variant of a generated module (`fudic:<id>`, the contract of a `.fudapi`), or
+   * `undefined` for any other id: a library's pipe imports its own contract, and only the app's
+   * plugin knows how to write it.
+   */
+  readonly api: (id: string) => string | undefined;
 }
 
 const posix = (path: string): string => path.replace(/\\/gu, '/');
@@ -220,6 +226,7 @@ function runtimeAndLibraries(
   return {
     async resolveId(id, importer) {
       if (ctx.runtime.byUrl.has(id)) return { id, external: 'absolute', moduleSideEffects: false };
+      if (ctx.api(id) !== undefined) return id;
       const fromShim = importer?.startsWith(RUNTIME_SHIM) ?? false;
       if (!fromShim && !insidePublisher(importer, ctx.runtime, id) && publisherOf(id, ctx.runtime.packages) !== null) {
         return shimIdFor(id, importer);
@@ -236,7 +243,7 @@ function runtimeAndLibraries(
         const specifier = shimSpecifier(id);
         return runtimeShim(publisherOf(specifier, ctx.runtime.packages)!, ctx.runtime, specifier);
       }
-      return loadWithSourceMap(id);
+      return ctx.api(id) ?? loadWithSourceMap(id);
     },
   };
 }
@@ -317,13 +324,14 @@ async function renderPass(
     name: 'fudic:library-render',
     enforce: 'pre',
     async resolveId(id, importer) {
+      if (ctx.api(id) !== undefined) return id;
       if (importer === undefined || id.startsWith('\0') || id === '@fudic/ssr') return null;
       const resolved = await this.resolve(id, importer, { skipSelf: true });
       if (resolved === null || resolved.external !== false) return null;
       const url = earlier(renderKey(posix(resolved.id)));
       return url === undefined ? null : { id: url, external: 'absolute' };
     },
-    load: (id) => loadWithSourceMap(id),
+    load: (id) => ctx.api(id) ?? loadWithSourceMap(id),
     async transform(_code, id) {
       if (id.startsWith('\0')) return null;
       const target = localeTarget(ctx.locale, ctx.io, id);
