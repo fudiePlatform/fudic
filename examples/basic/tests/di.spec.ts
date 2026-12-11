@@ -32,8 +32,10 @@ test.describe('/di — a service shared by components that cannot see each other
     // It declares a provider and injects nothing, so it never hydrates.
     await expect(page.locator('di-owner')).not.toHaveAttribute('data-fud-id', /./u);
     expect(asked.some((p) => /di-owner-[0-9a-f]+\.js$/u.test(p))).toBe(false);
-    // Its factory still reaches the browser — through its IoC module, which is not its chunk.
-    expect(asked.some((p) => /di-owner\.ioc/u.test(p))).toBe(true);
+    // Its factory still reaches the browser — through its IoC module, which is not its chunk. The
+    // tree is stood up once the browser is idle (SDD-93 §3.5), after the server's paint is there.
+    await expect.poll(() => asked.some((p) => /di-owner\.ioc/u.test(p))).toBe(true);
+    expect(asked.some((p) => /di-owner-[0-9a-f]+\.js$/u.test(p))).toBe(false);
   });
 
   test('the page publishes the container tree and the seed', async ({ page }) => {
