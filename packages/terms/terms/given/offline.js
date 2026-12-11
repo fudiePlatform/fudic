@@ -8,9 +8,11 @@ export const meta = {
 };
 
 // Runs in the page, so it travels as source text: once the page's worker is active and controls
-// the page, whether there is one.
+// the page, whether there is one. The `register()` calls the page made (kept by the stock
+// extension's setup) are waited for first: a registration asked for a moment ago may not be
+// recorded yet.
 const WORKER = new Function(
-  `return navigator.serviceWorker.getRegistration().then(async (registration) => {
+  `return Promise.all(globalThis.__fudicRegistering ?? []).then(() => navigator.serviceWorker.getRegistration()).then(async (registration) => {
     if (registration === undefined) return false;
     await navigator.serviceWorker.ready;
     if (navigator.serviceWorker.controller === null) {

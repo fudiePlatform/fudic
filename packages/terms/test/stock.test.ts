@@ -8,6 +8,7 @@ import { isAbsolute, join } from 'node:path';
 import type { Browser, Page } from 'playwright-core';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { defineExtension, stock, termsDir, type BenchExtension, type TermContext } from '../src/index.js';
+import { SERVICE_WORKER_PROBE } from '../src/service-worker.js';
 import { fakeHost, launch, SPEC_DIR, type FakeHost } from './browser.js';
 
 let browser: Browser;
@@ -73,8 +74,10 @@ describe('stock', () => {
     expect(await built.text(built.locate('ui-a'))).toBe('hi');
   });
 
-  it('has no setup: it does not prepare the page', () => {
-    expect(stock.setup).toBeUndefined();
+  it('its setup keeps the page\'s register() calls before any script of the page runs', async () => {
+    const scripts: unknown[] = [];
+    await stock.setup!({ addInitScript: async (script: unknown) => void scripts.push(script) } as never);
+    expect(scripts).toEqual([SERVICE_WORKER_PROBE]);
   });
 });
 

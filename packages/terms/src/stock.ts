@@ -6,6 +6,7 @@
 import type { Locator } from 'playwright-core';
 import { FLAT_TEXT } from './flat-text.js';
 import { guardedLocator, unguarded } from './locate.js';
+import { SERVICE_WORKER_PROBE } from './service-worker.js';
 import type { BenchExtension, TermContext, TermHost } from './types.js';
 
 /** Writes an extension with its types: what goes in, what comes out. */
@@ -40,5 +41,9 @@ export function stockContext(host: TermHost): TermContext {
 }
 
 export const stock: BenchExtension = defineExtension({
+  // Before the page's own scripts: the Service Worker it asks for, kept for `offline`.
+  setup: async (page) => {
+    await page.addInitScript(SERVICE_WORKER_PROBE);
+  },
   context: (_ctx: TermContext, host: TermHost) => stockContext(host),
 });

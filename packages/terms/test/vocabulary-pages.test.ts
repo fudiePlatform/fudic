@@ -73,6 +73,8 @@ afterAll(async () => {
 beforeEach(async () => {
   context = await browser.newContext();
   page = await context.newPage();
+  // As the workbench does with every page: the stock extension's setup, before any navigation.
+  await stock.setup!(page);
   page.setDefaultTimeout(5000);
   host = fakeHost(page);
   host.record.url = `${origin}/`;

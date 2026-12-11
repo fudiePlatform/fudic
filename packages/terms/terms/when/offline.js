@@ -9,9 +9,10 @@ export const meta = {
 };
 
 // Runs in the page, so it travels as source text: once the page's worker, if any, is active and
-// controls the page.
+// controls the page. The `register()` calls the page made (kept by the stock extension's setup)
+// are waited for first: a registration asked for a moment ago may not be recorded yet.
 const WORKER = new Function(
-  `return navigator.serviceWorker.getRegistration().then(async (registration) => {
+  `return Promise.all(globalThis.__fudicRegistering ?? []).then(() => navigator.serviceWorker.getRegistration()).then(async (registration) => {
     if (registration === undefined) return false;
     await navigator.serviceWorker.ready;
     if (navigator.serviceWorker.controller === null) {
@@ -23,10 +24,6 @@ const WORKER = new Function(
 
 /** @type {import('@fudic/terms').Term['run']} */
 export async function run(ctx) {
-  // A worker the page asked for a moment ago may not be registered yet. Its script is a request,
-  // and the registration exists before that request goes: once the network is idle, it is there.
-  // A page that polls never goes idle: it is not waited for longer than a few seconds.
-  await ctx.page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => undefined);
   const worker = await ctx.page.evaluate(WORKER);
   await ctx.page.context().setOffline(true);
   return { pass: true, evidence: worker ? 'the network went; the Service Worker stays' : 'the network went' };
