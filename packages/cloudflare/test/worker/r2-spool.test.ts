@@ -150,8 +150,9 @@ describe('r2Spool', () => {
     vi.spyOn(bucket, 'createMultipartUpload').mockImplementation(async (key, options) => {
       const upload = await create(key, options);
       const abort = upload.abort.bind(upload);
-      opened = Object.assign(upload, { abort: () => (aborted(), abort()) });
-      return opened;
+      const wrapped = Object.assign(upload, { abort: () => (aborted(), abort()) });
+      opened = wrapped;
+      return wrapped;
     });
     // A put still running: its first part is up, the rest has not come.
     let release!: () => void;
