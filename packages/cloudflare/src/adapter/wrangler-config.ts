@@ -10,8 +10,14 @@ import { FUD1611, type FudDiagnostic } from '@fudic/diagnostics';
 /** The binding the uploads of a group wait in. */
 export const UPLOADS_BINDING = 'FUDIC_UPLOADS';
 
-/** The compatibility flags fudic needs, added to the developer's. */
-const FLAGS = ['nodejs_compat', 'enable_request_signal'];
+/**
+ * The compatibility flags fudic needs, added to the developer's. `enable_request_signal` is on by
+ * itself from `REQUEST_SIGNAL_DATE`: named only for an older date, where workerd would warn it is not
+ * needed.
+ */
+const REQUEST_SIGNAL_DATE = '2026-11-17';
+const flagsFor = (date: string): readonly string[] =>
+  date < REQUEST_SIGNAL_DATE ? ['nodejs_compat', 'enable_request_signal'] : ['nodejs_compat'];
 
 /** The date of the runtime when the developer's file says none. */
 export const DEFAULT_COMPATIBILITY_DATE = '2026-12-01';
@@ -51,12 +57,13 @@ export function ownedClashes(developer: Readonly<Record<string, unknown>>, own: 
 export function wranglerConfig(developer: Readonly<Record<string, unknown>>, own: OwnKeys): Record<string, unknown> {
   const flags = Array.isArray(developer['compatibility_flags']) ? (developer['compatibility_flags'] as string[]) : [];
   const buckets = (Array.isArray(developer['r2_buckets']) ? (developer['r2_buckets'] as R2Binding[]) : []).filter((b) => b.binding !== UPLOADS_BINDING);
+  const date = typeof developer['compatibility_date'] === 'string' ? developer['compatibility_date'] : DEFAULT_COMPATIBILITY_DATE;
   return {
     ...developer,
     name: own.group,
     main: 'worker.mjs',
-    compatibility_date: developer['compatibility_date'] ?? DEFAULT_COMPATIBILITY_DATE,
-    compatibility_flags: [...new Set([...flags, ...FLAGS])],
+    compatibility_date: date,
+    compatibility_flags: [...new Set([...flags, ...flagsFor(date)])],
     assets: {
       directory: 'assets',
       binding: 'ASSETS',

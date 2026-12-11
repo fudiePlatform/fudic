@@ -281,7 +281,8 @@ Lo que es de la cuenta y no de fudic (dominio y rutas, `vars`, bindings propios,
 `fudic.json` en una app suelta, `wrangler.<group>.jsonc` en la raíz de un workspace. fudic es dueño
 de `name` (el `group`), `main`, `assets`, el binding `FUDIC_UPLOADS` y `upload_source_maps`; si el
 fichero los escribe con otro valor, `FUD1611`. En `compatibility_flags`, fudic añade
-`nodejs_compat` y `enable_request_signal` a los que haya.
+`nodejs_compat` a los que haya, y `enable_request_signal` si la `compatibility_date` es anterior a
+2026-11-17 (desde esa fecha viene puesto, y `workerd` avisa de que sobra).
 
 `prepare` escribe:
 
@@ -715,6 +716,8 @@ Nada.
   Worker de la web son unos 58 KiB comprimidos; el Worker entero, unos 215 KiB.
 - **El JSONC vive en `@fudic/deploy`** (`parseJsonc`, `stripJsonc`): lo comparten el adaptador y la
   CLI. Las comas finales se quitan en la misma pasada que salta las cadenas.
+- **El aviso del Worker, una función propia** (`workerWarning`): calla `FUD1604` y dice cualquier
+  otro; se prueba sola, porque hoy el servidor no da otro aviso.
 - **El fichero de Wrangler de la web va en `web/`** (`web/wrangler.fudic.jsonc`), donde se juntan
   sus apps: `wranglerFileOf` lo encuentra subiendo desde cada una.
 - **`wrangler` va como `peerDependency` exacta** de `@fudic/cloudflare` (4.172.1, la medida), y
