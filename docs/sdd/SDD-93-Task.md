@@ -4,7 +4,7 @@
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 28 / 31 — `Listo` (2026-12-10).
+> **Progreso:** 30 / 31 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que carga una página (fase 1), porque la librería publicada (fase 3) cambia
 > las URLs que esas listas nombran, y es más fácil comprobarlas antes. Después el arranque (fase 2),
@@ -76,13 +76,13 @@
   librería común saca dos carpetas de la librería (criterio 3).
 - [x] **21. `dev` sin cambios**: los componentes de una librería se sirven desde el código fuente y
   el cambio en caliente funciona (criterio 6).
-- [ ] **22. Tests de la fase**: vite y transport al 100 % en lo nuevo.
+- [x] **22. Tests de la fase**: vite y transport al 100 % en lo nuevo.
 
 ## Fase 4 — La web, los ejemplos y la documentación
 
 - [x] **23. La web**: `pnpm build` de las tres apps; ningún `ui-*` en `assets/h` ni `sw/c`, la misma
   carpeta de `ui` en las tres y `diff -r` de `dist/_fudic` limpio (criterio 1).
-- [ ] **24. `examples/workspace` con service worker**: `admin` y `tienda` en un origen; tras visitar
+- [x] **24. `examples/workspace` con service worker** (59d6ed6c): `admin` y `tienda` en un origen; tras visitar
   una, la otra carga `ui-*` desde `fudic-runtime-<versión>` sin red, comprobado con CDP. Se añade a
   sus e2e (criterio 7).
 - [x] **25. Las marcas** (sesión de tests, 0ad1bffc): test con reloj inyectado de una app que cambia de versión del framework y
@@ -209,3 +209,44 @@ tres del punto 3 del relevo de implementación. Lo que vi:
 3. Los tres e2e: primero contra `main`, luego (b) con `poll` y diagnosticar (c).
 4. Tarea 22 (fase 3, vite y transport al 100 % en lo nuevo) y los tests de las tareas 24 y 25
    (`examples/workspace` con service worker y CDP; las marcas con reloj inyectado).
+
+## Relevo (2026-12-11, cierre)
+
+**Estado.** Toda la implementación y los tests están hechos y con push (rama
+`sdd-93-lo-que-carga-una-pagina`). Solo falta la tarea 30, el cierre. Lo que se hizo el 11, por
+commits: el criterio 3 (`f95853c0`), el alias de la app en la pasada de la librería (`0c9528af`), la
+tarea 31 (`2cd7d5a0`, `70312dad`, `1ff6873a`, más SDD-92 al día en `1d9e749d`), los contratos
+`fudic:` de una librería (`11f97de9`, `643fd937`), el worker que enlaza el render de la librería
+desde la caché compartida (`47660d7a`), una descarga que no se repite (`b9a9bffd`), los eventos en
+una sola pieza (`7efe5bdd`), sin precargas con worker (`6b832352`) y CLI-31 (`eea8e207`). Diez
+tutoriales rehechos (`e6ef217f`), y Pedro lo probó en el navegador (tarea 27).
+
+**Ya en verde, sin repetir:**
+- `pnpm typecheck`: limpio tras `c4d5f3a5`.
+- `pnpm build`: verde sobre `7efe5bdd`. Después solo cambiaron `parts.ts` y `plugin.ts`
+  (`6b832352`) y el CSS de la portada, ya construidos en sus paquetes y en la web.
+- e2e de `examples/basic`: dev+nosw 157 y preview 206, sin fallos (`6644f16e`).
+- e2e de `examples/workspace`: 15 en verde (`59d6ed6c`).
+- `cli`: 1250 tests en verde, cobertura 98,65 / 97,21 / 98,91 / 99,22 (sobre una pasada anterior a
+  `6b832352`).
+- Cobertura medida por la sesión de tests: `core`, `dom`, `config` y `library.ts` al 100;
+  `transport` 99,04 / 97,78 / 98,38 / 99,06; `vite` 99,5 / 97,32 / 99,72 / 99,7; `compiler`
+  99,61 / 99,04 / 99,64 / 99,83. Todos por encima del suelo de `main` (anotado en la tarea 30).
+
+**Lo que queda para cerrar, en este orden:**
+1. `pnpm coverage` de todo el monorepo, una sola pasada (se cortó a medias por el contexto). Cada
+   paquete tocado no puede bajar del suelo de `main`. Los ficheros nuevos (`start.ts` y
+   `library.ts`) van al 100: tienen su umbral en `vitest.config`, y `core` entero al 100.
+2. El suelo de `cli` en `main`, que falta. En `C:\Users\Home\AppData\Local\Temp\claude\s\827417207322\scratchpad\main-wt`:
+   `pnpm --filter @fudic/cli exec vitest run --coverage.enabled --coverage.reportOnFailure`. Hay que
+   comparar con el nuestro y después borrar ese worktree con `git worktree remove`.
+3. El test intermitente de `cli` `serve/node-deps.test.ts`, «in colour when the terminal has
+   colour»: también falla en `main`. `rmSync` del temp `fudic-serve-bare-*` da `EBUSY` porque
+   `stop()` (`serve/workspace.ts:192`, `child.kill()`) no espera a que el proceso salga. Arreglo
+   propuesto: `stop()` devuelve una promesa que se resuelve en el `exit` del hijo y el test la
+   espera. Hay que tocar el fake de `serve/serve.test.ts:206`.
+4. Marcar `Hecho` en `docs/sdd/INDEX.md` (tabla, fila 93) y añadir la línea al registro de
+   progreso. Marcar la tarea 30 y el estado de la SDD. Commit y push.
+
+**Para decidir con Pedro (sin hacer):** el compilador no avisa de un `let` que la vista pinta y
+un manejador reasigna (la vista no se actualiza). Salió con `ui-toggle` (`b63025a9`).
