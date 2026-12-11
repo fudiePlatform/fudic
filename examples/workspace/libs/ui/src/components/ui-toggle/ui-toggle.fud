@@ -1,4 +1,6 @@
 @code {
+  import { signal } from "@fudic/core";
+
   /**
    * A button that switches between on and off. It hydrates on the first click: its code is the
    * library's, published once under /_fudic/ and shared by every app of the origin.
@@ -7,9 +9,9 @@
     /** What the button switches, in a few words. */
     label: string;
   }>();
-  let on = false;
+  const on = signal(false);
   function flip(): void {
-    on = !on;
+    on.set(!on());
   }
 }
 
@@ -27,6 +29,6 @@
 
 <ui-toggle>
   <template shadowrootmode="open">
-    <button @click="@flip" aria-pressed="@(on ? 'true' : 'false')">@label: @(on ? 'sí' : 'no')</button>
+    <button @click="@flip" aria-pressed="@(on() ? 'true' : 'false')">@label: @(on() ? 'sí' : 'no')</button>
   </template>
 </ui-toggle>
