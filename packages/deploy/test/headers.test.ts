@@ -1,0 +1,130 @@
+/** SDD-92 §4.4, criterion 19: the headers of what a host serves as files, in no host's format. */
+
+import { describe, expect, it } from 'vitest';
+import { globMatches } from '@fudic/transport';
+import { headerPlan, type HeaderPlan } from '../src/index.js';
+import { app, unit } from './helpers.js';
+
+/** What a host following the plan sends for `path`: per header, the first rule that matches and names it. */
+function headersFor(plan: HeaderPlan, path: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  const decided = new Set<string>();
+  for (const rule of plan.rules) {
+    if (!globMatches(rule.pattern, path)) continue;
+    for (const [name, value] of Object.entries(rule.headers)) {
+      if (decided.has(name.toLowerCase())) continue;
+      decided.add(name.toLowerCase());
+      if (value !== '') out[name] = value;
+    }
+  }
+  return out;
+}
+
+const IMMUTABLE = { 'Cache-Control': 'public, max-age=31536000, immutable' };
+const LINK_A = '</fudic-main-a.js>; rel=modulepreload';
+const LINK_B = '</fudic-main-b.js>; rel=modulepreload';
+
+const SITE = app({
+  id: 'site',
+  base: '/',
+  pages: [
+    { path: '/', static: true, link: [LINK_A] },
+    { path: '/docs', static: true, link: [LINK_A] },
+    { path: '/play', static: true, link: [LINK_B, '</x.css>; rel=preload; as=style'] },
+    { path: '/bare', static: true, link: [] },
+  ],
+  pageHeaders: { 'Content-Security-Policy': "frame-ancestors 'none'", 'X-Content-Type-Options': 'nosniff' },
+  assetsHeaders: [
+    { pattern: '/**', headers: { 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' } },
+    { pattern: '/assets/**', headers: IMMUTABLE },
+  ],
+  swHeaders: { 'Content-Security-Policy': "default-src 'self'" },
+  ownFiles: { manifest: '/fudic-routes.json', worker: '/fudic-sw.js' },
+});
+
+describe('headerPlan: one app', () => {
+  const plan = headerPlan(unit([SITE]));
+
+  it('rules most specific first: exact paths, then the longest patterns', () => {
+    const patterns = plan.rules.map((r) => r.pattern);
+    expect(patterns.slice(0, 4).sort()).toEqual(['/bare', '/fudic-routes.json', '/fudic-sw.js', '/play']);
+    expect(patterns.slice(4)).toEqual(['/assets/**', '/**']);
+    expect(plan.diagnostics).toEqual([]);
+  });
+
+  it('a page: pageHeaders, the Link most pages carry, and assets.headers', () => {
+    expect(headersFor(plan, '/docs')).toEqual({
+      'Cache-Control': 'no-cache',
+      'X-Content-Type-Options': 'nosniff',
+      'Content-Security-Policy': "frame-ancestors 'none'",
+      Link: LINK_A,
+    });
+  });
+
+  it('a page with another Link has an exact rule; one with none turns it off', () => {
+    expect(headersFor(plan, '/play').Link).toBe(`${LINK_B}, </x.css>; rel=preload; as=style`);
+    expect(plan.rules.find((r) => r.pattern === '/bare')!.headers).toEqual({ Link: '' });
+    expect(headersFor(plan, '/bare')).not.toHaveProperty('Link');
+  });
+
+  it('a hashed file: the most specific rule of assets.headers wins, header by header', () => {
+    expect(headersFor(plan, '/assets/app-1.js')).toMatchObject({ 'Cache-Control': IMMUTABLE['Cache-Control'], 'X-Content-Type-Options': 'nosniff' });
+  });
+
+  it('the manifest no-cache; the worker with sw.headers, no-cache and its scope', () => {
+    expect(headersFor(plan, '/fudic-routes.json')['Cache-Control']).toBe('no-cache');
+    expect(plan.rules.find((r) => r.pattern === '/fudic-sw.js')!.headers).toEqual({
+      'Content-Security-Policy': "default-src 'self'",
+      'Cache-Control': 'no-cache',
+      'Service-Worker-Allowed': '/',
+    });
+  });
+
+  it('most pages without a Link: no Link on the app rule', () => {
+    const quiet = app({ pages: [{ path: '/', static: true, link: [] }, { path: '/a', static: true, link: [] }, { path: '/b', static: true, link: [LINK_A] }] });
+    const rules = headerPlan(unit([quiet])).rules;
+    expect(rules.find((r) => r.pattern === '/**')!.headers).toEqual({});
+    expect(rules.find((r) => r.pattern === '/b')!.headers).toEqual({ Link: LINK_A });
+    // No worker: no rule for it.
+    expect(rules.map((r) => r.pattern)).not.toContain('/fudic-sw.js');
+  });
+});
+
+describe('headerPlan: apps under one another', () => {
+  const mcp = app({
+    id: 'mcp',
+    base: '/mcp/',
+    root: '/apps/mcp',
+    pages: [{ path: '/', static: true, link: [] }],
+    pageHeaders: { 'X-Frame-Options': 'DENY' },
+    assetsHeaders: [{ pattern: '/assets/**', headers: IMMUTABLE }],
+  });
+  const plan = headerPlan(unit([SITE, mcp]));
+
+  it('each app under its base; the inner one turns off what only the outer one writes', () => {
+    expect(headersFor(plan, '/mcp/assets/x.js')).toEqual({ ...IMMUTABLE, 'X-Frame-Options': 'DENY' });
+    const inner = headersFor(plan, '/mcp/');
+    expect(inner).toEqual({ 'X-Frame-Options': 'DENY' });
+    // The outer one is as it was.
+    expect(headersFor(plan, '/docs')['Content-Security-Policy']).toBe("frame-ancestors 'none'");
+    expect(headersFor(plan, '/docs')).not.toHaveProperty('X-Frame-Options');
+    expect(plan.rules.find((r) => r.pattern === '/mcp/fudic-routes.json')!.headers).toEqual({ 'Cache-Control': 'no-cache' });
+  });
+});
+
+describe('FUD1620 (criterion 19)', () => {
+  it('assets.headers writes a header of pageHeaders with another value where a page is', () => {
+    const clash = app({
+      pages: [{ path: '/', static: true, link: [] }],
+      pageHeaders: { 'X-Content-Type-Options': 'nosniff', 'Cross-Origin-Resource-Policy': 'same-origin' },
+      assetsHeaders: [
+        { pattern: '/**', headers: { 'x-content-type-options': 'none', 'Cross-Origin-Resource-Policy': 'same-origin' } },
+        // Where no page is, any value.
+        { pattern: '/assets/**', headers: { 'X-Content-Type-Options': 'other' } },
+      ],
+    });
+    const { diagnostics } = headerPlan(unit([clash]));
+    expect(diagnostics.map((d) => d.code)).toEqual(['FUD1620']);
+    expect(diagnostics[0]!.message).toContain('X-Content-Type-Options is "nosniff" in page.headers and "none" in assets.headers (/**)');
+  });
+});

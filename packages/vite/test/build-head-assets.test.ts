@@ -129,9 +129,9 @@ describe('vite build — what a <head> links', () => {
   });
 
   it('leaves a <script src> alone: a module is not an asset, and never a data: URI', () => {
-    // Its URL as written; the nonce of the response right after its name (SDD-84 §4.7), as the
-    // prerender leaves it for the server to fill.
-    expect(html()).toMatch(/<script nonce="[^"]+" src="\.\/analytics\.js">/u);
+    // Its URL as written. The page is finished at build (SDD-92): a script of its own origin
+    // goes without a nonce, let in by 'self'.
+    expect(html()).toContain('<script src="./analytics.js"></script>');
     expect(output.some((o) => /^assets\/analytics-/u.test(o.fileName))).toBe(false);
   });
 
@@ -161,6 +161,7 @@ describe('vite build — what a <head> links', () => {
   it('writes no data: URI anywhere in the document', () => {
     // The favicon was the one that made this obvious: three hundred bytes, once per page,
     // in every page of the site, forever.
-    expect(html()).not.toContain('data:');
+    // The policy in the page's `<meta>` names the scheme (`img-src 'self' data:`): no URI.
+    expect(html().replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*">/u, '')).not.toContain('data:');
   });
 });
