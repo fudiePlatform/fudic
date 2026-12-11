@@ -80,6 +80,15 @@ export type FUD0725Problem =
       readonly problem: 'baseline';
       /** What is wrong with it: not a level, a year out of range, an `allow` that is not ids. */
       readonly reason: string;
+    }
+  /**
+   * `deploy` that is not `{ target, group?, <target>? }`, or a `deploy.<target>` its adapter's
+   * schema refuses (SDD-92 §3.5).
+   */
+  | {
+      readonly problem: 'deploy';
+      /** What is wrong with it, naming the field. */
+      readonly reason: string;
     };
 
 /** Parameters of `FUD0725`. */
@@ -130,6 +139,8 @@ function describe(p: FUD0725Problem): string {
       return `fudic.json "diagnostics" must be an object of "FUDnnnn" or "warnings" to "off", "hint", "info", "warning" or "error": ${p.reason}`;
     case 'baseline':
       return `fudic.json "baseline" must be "widely", "newly", a year, or { "target": …, "allow"?: ["feature-id"] }: ${p.reason}`;
+    case 'deploy':
+      return `fudic.json "deploy" must be { "target": "cloudflare", "group"?: "name", "cloudflare"?: { … } }: ${p.reason}`;
   }
 }
 

@@ -1,0 +1,97 @@
+/**
+ * `fudic add <target>` (SDD-92 §3.6): where the app is deployed. `deploy` in its `fudic.json`,
+ * with `--group` or the app's `id`; and, for a target with an adapter, what its `scaffold` says —
+ * its files, its packages at exact versions, and the types of its `tsconfig.json`.
+ *
+ * The adapter is the project's when it has one, else the one this CLI carries: before `add`, the
+ * project does not have it yet.
+ */
+
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { adapterFor, type Adapter } from '@fudic/deploy';
+import { joinPosix, relativeTo } from '../paths.js';
+import { configChange, readConfigObject } from '../workspace/config-edit.js';
+import { workspaceRoot } from '../workspace/discover.js';
+import { installFor, projectName } from '../workspace/modules.js';
+import { resolveTarget, type Target } from '../workspace/target.js';
+import type { ReadIo } from '../io.js';
+import { EMPTY_PLAN, type AddOptions, type FileChange, type Plan } from '../types.js';
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  value !== null && typeof value === 'object' && !Array.isArray(value);
+
+/** The adapter of `name`: the project's, or this CLI's own. */
+async function adapterOf(name: string, project: string): Promise<{ readonly adapter?: Adapter; readonly plan?: Plan }> {
+  const own = await adapterFor(name, project);
+  if ('adapter' in own) return { adapter: own.adapter };
+  const carried = await adapterFor(name, dirname(fileURLToPath(import.meta.url)));
+  return 'adapter' in carried ? { adapter: carried.adapter } : { plan: { ...EMPTY_PLAN, errors: [own.diagnostic] } };
+}
+
+/** `package.json` of `target` with `packages` in its `devDependencies`; nothing when they are all there. */
+function devDependenciesChange(target: Target, packages: Readonly<Record<string, string>>, io: ReadIo): FileChange | undefined {
+  const file = joinPosix(target.path, 'package.json');
+  const before = io.read(file);
+  const json = JSON.parse(before) as Record<string, unknown>;
+  const dev = isObject(json['devDependencies']) ? json['devDependencies'] : {};
+  const missing = Object.entries(packages).filter(([name, version]) => dev[name] !== version);
+  if (missing.length === 0) return undefined;
+  const next = { ...json, devDependencies: { ...dev, ...Object.fromEntries(missing) } };
+  return { kind: 'modify', path: joinPosix(target.dir, 'package.json'), contents: `${JSON.stringify(next, null, 2)}\n`, before };
+}
+
+/** `tsconfig.json` of `target` with `types` in its `compilerOptions.types`; nothing when they are there or it has none. */
+function typesChange(target: Target, types: readonly string[], io: ReadIo): FileChange | undefined {
+  const file = joinPosix(target.path, 'tsconfig.json');
+  if (types.length === 0 || !io.exists(file)) return undefined;
+  const before = io.read(file);
+  const json = JSON.parse(before) as Record<string, unknown>;
+  const options = isObject(json['compilerOptions']) ? json['compilerOptions'] : {};
+  const had = Array.isArray(options['types']) ? (options['types'] as string[]) : [];
+  const missing = types.filter((type) => !had.includes(type));
+  if (missing.length === 0) return undefined;
+  const next = { ...json, compilerOptions: { ...options, types: [...had, ...missing] } };
+  return { kind: 'modify', path: joinPosix(target.dir, 'tsconfig.json'), contents: `${JSON.stringify(next, null, 2)}\n`, before };
+}
+
+export async function planAddTarget(name: string, opts: AddOptions, io: ReadIo): Promise<Plan> {
+  const resolved = resolveTarget(opts, io);
+  if (resolved.target === undefined) return { ...EMPTY_PLAN, errors: resolved.errors };
+  const target = resolved.target;
+  const config = readConfigObject(target, io);
+  const previous = isObject(config['deploy']) ? config['deploy'] : {};
+  const group = opts.group ?? target.config.deploy?.group ?? target.config.id;
+  // What the app wrote for this same target stays; another target's goes with it.
+  const deploy = {
+    target: name,
+    ...(opts.group === undefined ? {} : { group: opts.group }),
+    ...(previous['target'] === name && isObject(previous[name]) ? { [name]: previous[name] } : {}),
+  };
+  const changes: FileChange[] = [configChange(target, { ...config, deploy }, io)];
+  const lines = [`  deploy in fudic.json: ${name}, group ${group}`];
+  if (name === 'static') return { ...EMPTY_PLAN, changes, report: ['', `${projectName(target)} deploys to static: its dist/ goes to any file server`, ...lines] };
+
+  const found = await adapterOf(name, target.path);
+  if (found.adapter === undefined) return found.plan!;
+  const root = workspaceRoot(target.path, io);
+  const scaffold = found.adapter.scaffold({ root: target.path, id: target.config.id, group, ...(root === null ? {} : { workspace: root }) });
+  for (const file of scaffold.files) {
+    if (io.exists(file.path)) continue;
+    changes.push({ kind: 'create', path: relativeTo(opts.cwd, file.path), contents: file.content });
+    lines.push(`  ${relativeTo(target.path, file.path)}: yours, beside fudic.json`);
+  }
+  const packages = devDependenciesChange(target, scaffold.devDependencies, io);
+  if (packages !== undefined) {
+    changes.push(packages);
+    lines.push(`  ${Object.entries(scaffold.devDependencies).map(([pkg, version]) => `${pkg} ${version}`).join(', ')} in devDependencies`);
+  }
+  const types = typesChange(target, scaffold.types, io);
+  if (types !== undefined) changes.push(types);
+  return {
+    ...EMPTY_PLAN,
+    changes,
+    commands: packages === undefined ? [] : [installFor(target, opts.cwd, io)],
+    report: ['', `${projectName(target)} deploys to ${name}: fudic build prepares it, fudic deploy publishes it`, ...lines],
+  };
+}

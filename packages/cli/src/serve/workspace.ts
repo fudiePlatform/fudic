@@ -106,10 +106,30 @@ const VITE_NOISE = /^\s*$|VITE v\d|➜|press h|ready in \d|use --host to expose|
 const plain = (text: string): string => text.replace(/\u001b\[[0-9;]*m/gu, '');
 
 /**
+ * A deploy group `fudic preview` serves as its platform would (SDD-92 §4.9): one server for all
+ * its apps, started once, behind the same proxy.
+ */
+export interface PreviewGroup {
+  /** The paths of its apps, absolute, POSIX. */
+  readonly paths: ReadonlySet<string>;
+  /** Starts it on `port`; every line it writes is handed to `line`. */
+  start(port: number, line: (text: string, stream: AppStream) => void): AppProcess;
+}
+
+/**
  * Serve every app until stopped; the exit code. With `tls` (`--https`, SDD-90 §3.4) the proxy
  * serves HTTPS and HTTP/2, and each app starts knowing it sits behind it (`FUDIC_FRONT=https`).
+ * An app of one of `groups` is served by its group's server instead of its own `vite preview`.
  */
-export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[], port: number, deps: ServeDeps, page = '', tls?: ProxyTls): Promise<number> {
+export async function serveWorkspace(
+  kind: ServeKind,
+  apps: readonly ServedApp[],
+  port: number,
+  deps: ServeDeps,
+  page = '',
+  tls?: ProxyTls,
+  groups: readonly PreviewGroup[] = [],
+): Promise<number> {
   const https = tls !== undefined;
   const running: AppProcess[] = [];
   const width = nameWidth(apps);
@@ -117,15 +137,23 @@ export async function serveWorkspace(kind: ServeKind, apps: readonly ServedApp[]
   try {
     deps.out(serveHeading(kind, apps));
     const backends = [];
+    const groupPorts = new Map<PreviewGroup, number>();
     for (const app of apps) {
-      const internal = await deps.freePort();
       const prefix = `  ${app.name.padEnd(width)}`;
-      running.push(
-        deps.start(app, kind, internal, (text, stream) => {
-          if (VITE_NOISE.test(plain(text))) return;
-          (stream === 'err' ? deps.err : deps.out)(`${prefix}${text}\n`);
-        }, https),
-      );
+      const say = (text: string, stream: AppStream): void => {
+        if (VITE_NOISE.test(plain(text))) return;
+        (stream === 'err' ? deps.err : deps.out)(`${prefix}${text}\n`);
+      };
+      const group = groups.find((g) => g.paths.has(app.path));
+      let internal = group === undefined ? undefined : groupPorts.get(group);
+      if (internal === undefined) {
+        internal = await deps.freePort();
+        if (group === undefined) running.push(deps.start(app, kind, internal, say, https));
+        else {
+          groupPorts.set(group, internal);
+          running.push(group.start(internal, say));
+        }
+      }
       deps.out(`${prefix}starting\n`);
       backends.push({ app, prefix, base: app.base, port: internal });
     }

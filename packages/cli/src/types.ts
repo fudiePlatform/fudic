@@ -328,6 +328,8 @@ export interface AddOptions extends TargetedOptions {
   readonly agent?: string;
   /** `--only`, with `add agent`: take the server out of the other agents' files. */
   readonly only: boolean;
+  /** `--group <name>`, with a deploy target: its `deploy.group` (SDD-92 §3.6). */
+  readonly group?: string;
 }
 
 /** `fudic g service <name>` (BUG-50 §4.7). */

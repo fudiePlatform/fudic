@@ -98,8 +98,9 @@ export function resolveMode(
 ): ModeResult {
   const resolved = resolveDeclared(hasParams, facts, paramFallback, file);
   // `prerender: false` (the plugin's option): no page is written at build time. What would be
-  // `ssg` is rendered when it is asked for, as an `sw` route is — enumerated values included.
-  if (prerender || resolved.decision.mode !== 'ssg') return resolved;
+  // `ssg` is rendered when it is asked for, as an `sw` route is — enumerated values included, and
+  // those of an `sw` route with `paths()` (`paramFallback: 'lazy'`) too.
+  if (prerender || !resolved.decision.prerender) return resolved;
   return { decision: decision('sw', false, false, false), diagnostics: resolved.diagnostics };
 }
 

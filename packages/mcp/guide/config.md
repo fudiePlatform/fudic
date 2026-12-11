@@ -26,6 +26,7 @@ At the root of every app and library. Every key is optional; a key fudic does no
 | `css` | `"inline"` or `"link"` | `"inline"` | Where a page's CSS lives: inside the page, or a file per sheet, hinted before it. |
 | `guide` | `{ "sheet": "…", "icon": "…" }` | none | The style guide the project carries: `sheet` is its entry sheet, `icon` the favicon of its pages. See `html-css`. |
 | `serve` | `{ "trustProxy": …, "uploads": … }` | none | How the app is served. `trustProxy`: the server believes the `X-Forwarded-*` of the proxy in front. `uploads`: `maxFileSize` (10 MB), `maxFiles` (20), `maxArgs` (1 MB), as bytes or `"50mb"`. |
+| `deploy` | `{ "target": …, "group"?: …, "<target>"?: {…} }` | none | Where `fudic deploy` publishes the app: `target` `static` or `cloudflare`, the apps of one `group` together (the `id` by default), and what only that target reads. `fudic add <target>` writes it. See `pages`. |
 | `diagnostics` | `{ "FUDnnnn": level, "warnings": level }` | `{}` | How the project reports each code: `off`, `hint`, `info`, `warning` or `error`; `warnings` sets every code that is a warning by default. An error is never lowered. See `overview`. |
 | `baseline` | `"widely"`, `"newly"`, a year, or `{ "target": …, "allow": [ids] }` | `"widely"` | The browsers of the users: what is newer than `target` is `FUD1524`. `allow` lists the web-features ids used knowingly. See `overview`. |
 
@@ -98,7 +99,7 @@ X-Custom: anything
 - One header per line, `Name: value`, the name at column 0. Names are not case sensitive.
 - An indented line continues the header above, joined with `; ` in the CSP (a directive per line)
   and with `, ` in `Cache-Control`, `Permissions-Policy` and `Reporting-Endpoints`.
-- `{nonce}` is the nonce of each response, and only goes in `page.headers` as `'nonce-{nonce}'`. A prerendered page gets the hashes of its scripts and styles there instead, so it is the same on every visit and the server answers `304`.
+- `{nonce}` is the nonce of each response, and only goes in `page.headers` as `'nonce-{nonce}'`. A prerendered page gets the hashes of its scripts and styles there instead, in a `<meta>` of its own: it is the same on every visit, any file server serves it, and the answer is a `304`. `frame-ancestors`, `report-uri` and `sandbox` stay in the header, the same for every page.
   Without it there is no nonce: the server does not make one and the HTML carries none.
 - `# fud-disable-next-line FUD1547: why` silences a warning on the next line, as in any file.
 

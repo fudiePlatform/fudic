@@ -51,6 +51,7 @@
   "dependencies": {
     "@fudic/cli": "workspace:*",
     "@fudic/conventions": "workspace:*",
+    "@fudic/deploy": "workspace:*",
     "@fudic/diagnostics": "workspace:*",
     "@fudic/history": "workspace:*",
     "@fudic/language-server": "workspace:*",

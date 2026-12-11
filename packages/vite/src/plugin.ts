@@ -16,6 +16,7 @@ import { dirname, join, relative, resolve as resolvePath, sep } from 'node:path'
 import { type EnvironmentModuleGraph, type Logger, type Plugin, type ViteDevServer, transformWithOxc } from 'vite';
 import { createUrlResolver, finishPage, LINKER_NEEDS, wantsNonce, type ManifestHeaders } from '@fudic/transport';
 import { builtApp, pagePathOf } from './deploy-file.js';
+import { platformOf, registerAliases, type Platform } from './platform.js';
 import { type FudicOptions, type ResolvedOptions, resolveOptions } from './options.js';
 import { discoverRoutes, type DiscoverResult, type RouteBuild } from './discover.js';
 import { appRoutes, withGuidePage } from './guide-page.js';
@@ -358,6 +359,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
    * has the bench installed.
    */
   let benchBuild = false;
+  /** The deploy target's platform (SDD-92 §4.7), read in `configResolved`; `null` without one. */
+  let platform: Platform | null = null;
+  /** What is wrong with the deploy target: its adapter missing, or `deploy.<target>` its schema refuses. */
+  let platformDiagnostics: readonly FudDiagnostic[] = [];
   /** Set by `config`: this Vite is a `vite preview`. */
   let previewing = false;
   /**
@@ -1055,7 +1060,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       };
     },
 
-    configResolved(config) {
+    async configResolved(config) {
       root = config.root;
       base = config.base;
       logger = config.logger;
@@ -1096,6 +1101,12 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // Who this project is (SDD-41). Read here, next to `sw.json`, and reported in
       // `buildStart`, which is the first hook with a context to report through.
       project = readProject(root, swConfig !== null, configIo);
+      // Its deploy target's platform (SDD-92 §4.7): the modules it gives the server code, left as
+      // imports by the server build and, in Node, the adapter's stand-ins for them.
+      const looked = await platformOf(root, project.config?.deploy);
+      platform = looked.platform;
+      platformDiagnostics = looked.diagnostics;
+      if (platform !== null) registerAliases(platform.aliases);
       // Its headers (SDD-84 §4.2): what the server, the worker and the manifest send.
       appHeaders = readAppHeaders();
       // Pruned copies are served from memory in dev, under a prefix no file of the project
@@ -1610,6 +1621,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       //
       // Every batch of `buildStart` goes through `report`, which lets the typecheck speak first.
       await report(this, project.errors);
+      // The deploy target: an adapter missing or a `deploy.<target>` it refuses stops a build;
+      // dev says it and serves (SDD-92 §3.9).
+      if (isDev && logger !== undefined) sayInDev(logger, platformDiagnostics);
+      else await report(this, platformDiagnostics);
       // `sw.json` (SDD-20 §4.7): a file that does not parse leaves the app without a worker, and a
       // `ttl` that does not read drops its class. Neither is silent.
       // Dev says them and serves without the worker, as the headers below.
@@ -1889,6 +1904,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
     },
 
     async resolveId(id, importer) {
+      // A module of the deploy target's platform, in dev: the adapter's stand-in (SDD-92 §4.7).
+      // A build leaves it as an import, for the platform.
+      const stand = isDev ? platform?.aliases[id] : undefined;
+      if (stand !== undefined) return stand;
       if (
         id === MAIN_ID ||
         id.startsWith(`${MAIN_ID}?`) ||
@@ -2322,6 +2341,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           ...(api.sources.length > 0 ? { api: serverApi } : {}),
           ...(contracts ? { root: SERVER_ROOT_ID } : {}),
           ...(benchBuild ? { bench: true } : {}),
+          ...(platform !== null ? { external: platform.external } : {}),
         };
       };
       const [link, edge] = await Promise.all([
@@ -3075,9 +3095,10 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
               runtimePrefix: `/${RUNTIME_DIR}/`,
               pages: writtenPages,
               headers: file.headers,
-              serviceWorker: swConfig !== null,
+              ownFiles: { manifest: `/${manifestFileName}`, ...(swConfig === null ? {} : { worker: `/${DEV_SW_URL}` }) },
               uploads: api.uploads(),
               ...(project.config?.serve?.uploads?.maxFileSize !== undefined ? { maxFileSize: project.config.serve.uploads.maxFileSize } : {}),
+              ...(project.config?.deploy !== undefined ? { deploy: project.config.deploy } : {}),
             }),
             null,
             2,

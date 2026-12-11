@@ -5,7 +5,7 @@
  */
 
 import { readFileSync } from 'node:fs';
-import { basename, relative } from 'node:path';
+import { basename, join, relative } from 'node:path';
 import { ROUTES_DIR } from '@fudic/conventions';
 import { errorPageOf, nodePackageFs } from '@fudic/resolve';
 import { FUD1401 } from '@fudic/diagnostics';
@@ -56,9 +56,34 @@ function errorPageField(root: string): Readonly<Record<string, unknown>> {
 /** What the project is: an app, a library or a workspace, the prefix of its tags and its error page. */
 function projectOf(project: Project, folders: readonly string[]): Readonly<Record<string, unknown>> {
   const { root } = project;
-  if (isWorkspace(root)) return { name: project.name, kind: 'workspace', projects: folders.map((f) => posix(relative(root, f))) };
+  if (isWorkspace(root)) {
+    const deploys = folders.flatMap((f) => {
+      const deploy = deployOf(f);
+      return deploy === undefined ? [] : [{ project: posix(relative(root, f)), ...deploy }];
+    });
+    return { name: project.name, kind: 'workspace', projects: folders.map((f) => posix(relative(root, f))), ...(deploys.length > 0 ? { deploy: deploys } : {}) };
+  }
   const prefix = prefixOf(root);
-  return { name: project.name, kind: isLibrary(root) ? 'lib' : 'app', ...(prefix !== undefined ? { prefix } : {}), errorPage: errorPageField(root) };
+  const deploy = deployOf(root);
+  return {
+    name: project.name,
+    kind: isLibrary(root) ? 'lib' : 'app',
+    ...(prefix !== undefined ? { prefix } : {}),
+    errorPage: errorPageField(root),
+    ...(deploy !== undefined ? { deploy } : {}),
+  };
+}
+
+/** Where the app at `dir` is deployed (SDD-92 §3.5): its target and its group, the `id` when it names none. */
+function deployOf(dir: string): { readonly target: string; readonly group: string } | undefined {
+  try {
+    const config = JSON.parse(readFileSync(join(dir, 'fudic.json'), 'utf8')) as { readonly id?: unknown; readonly deploy?: { readonly target?: unknown; readonly group?: unknown } };
+    const { deploy } = config;
+    if (typeof deploy?.target !== 'string') return undefined;
+    return { target: deploy.target, group: typeof deploy.group === 'string' ? deploy.group : String(config.id ?? '') };
+  } catch {
+    return undefined;
+  }
 }
 
 /** A piece as the answer lists it. */

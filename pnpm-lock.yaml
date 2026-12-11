@@ -319,6 +319,9 @@ importers:
       '@fudic/conventions':
         specifier: workspace:*
         version: link:../conventions
+      '@fudic/deploy':
+        specifier: workspace:*
+        version: link:../deploy
       '@fudic/diagnostics':
         specifier: workspace:*
         version: link:../diagnostics
@@ -470,6 +473,25 @@ importers:
       rolldown:
         specifier: 1.2.1
         version: 1.2.1
+
+  packages/deploy:
+    dependencies:
+      '@fudic/config':
+        specifier: workspace:*
+        version: link:../config
+      '@fudic/diagnostics':
+        specifier: workspace:*
+        version: link:../diagnostics
+      '@fudic/transport':
+        specifier: workspace:*
+        version: link:../transport
+    devDependencies:
+      '@fudic/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      '@types/node':
+        specifier: 22.20.0
+        version: 22.20.0
 
   packages/di:
     devDependencies:
@@ -764,6 +786,9 @@ importers:
       '@fudic/conventions':
         specifier: workspace:*
         version: link:../conventions
+      '@fudic/deploy':
+        specifier: workspace:*
+        version: link:../deploy
       '@fudic/diagnostics':
         specifier: workspace:*
         version: link:../diagnostics
@@ -1108,6 +1133,9 @@ importers:
       '@fudic/conventions':
         specifier: workspace:*
         version: link:../conventions
+      '@fudic/deploy':
+        specifier: workspace:*
+        version: link:../deploy
       '@fudic/diagnostics':
         specifier: workspace:*
         version: link:../diagnostics

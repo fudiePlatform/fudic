@@ -1,0 +1,133 @@
+/**
+ * The deploy groups of the project the CLI runs in (SDD-92 §4.9): which apps say `deploy`, which
+ * groups they make, and each group prepared by its adapter, from what the build left in
+ * `.fudic/edge/deploy.json`.
+ */
+
+import { spawn } from 'node:child_process';
+import { createInterface } from 'node:readline';
+import type { DeployConfig } from '@fudic/config';
+import { adapterFor, deployUnits, readBuiltApp, type Adapter, type DeployIo, type Prepared } from '@fudic/deploy';
+import type { FudDiagnostic } from '@fudic/diagnostics';
+import { findProjects, workspaceRoot, type Project } from '../workspace/discover.js';
+import { resolveTarget } from '../workspace/target.js';
+import { absolute, toPosix } from '../paths.js';
+import type { ReadIo } from '../io.js';
+import type { CliError, TargetedOptions } from '../types.js';
+
+/** One app of the project, with its `deploy`. */
+export interface DeployApp {
+  readonly name: string;
+  /** Absolute, POSIX. */
+  readonly path: string;
+  readonly deploy?: DeployConfig;
+}
+
+/** The apps a command is about, and every app of the workspace (whose runtime each group carries). */
+export interface DeployScope {
+  readonly chosen: readonly DeployApp[];
+  readonly all: readonly DeployApp[];
+  readonly errors: readonly CliError[];
+}
+
+const appOf = (project: Project): DeployApp => ({
+  name: project.name,
+  path: project.path,
+  ...(project.config.deploy === undefined ? {} : { deploy: project.config.deploy }),
+});
+
+const within = (path: string, dir: string): boolean => path === dir || path.startsWith(`${dir}/`);
+
+/** A path as two writings of it compare: Windows does not tell `C:` from `c:`. */
+const samePath = (path: string): string => (process.platform === 'win32' ? path.toLowerCase() : path);
+
+/**
+ * The apps of the command: the one `--project` names; in a workspace, the one the command runs in,
+ * or every app under it; otherwise the app it runs in.
+ */
+export function deployScope(opts: TargetedOptions, io: ReadIo): DeployScope {
+  const root = workspaceRoot(opts.cwd, io);
+  const all = root === null ? [] : findProjects(root, io).filter((p) => p.config.kind === 'app').map(appOf);
+  if (opts.project === undefined && root !== null) {
+    const here = toPosix(absolute(opts.cwd, '.'));
+    const inside = all.find((app) => within(here, app.path));
+    return { chosen: inside === undefined ? all.filter((app) => within(app.path, here)) : [inside], all, errors: [] };
+  }
+  const resolved = resolveTarget(opts, io);
+  if (resolved.target === undefined) return { chosen: [], all, errors: resolved.errors };
+  const { path, config } = resolved.target;
+  const app = appOf({ name: path.slice(path.lastIndexOf('/') + 1), path, config });
+  return { chosen: [app], all: root === null ? [app] : all, errors: [] };
+}
+
+/** The apps that go out with the chosen ones: every app of their groups. Static ones stay out. */
+export function groupMembers(scope: DeployScope): readonly DeployApp[] {
+  const groups = new Set(scope.chosen.flatMap((app) => (app.deploy === undefined || app.deploy.target === 'static' ? [] : [app.deploy.group])));
+  return scope.all.filter((app) => app.deploy !== undefined && groups.has(app.deploy.group) && app.deploy.target !== 'static');
+}
+
+/** A group ready for its platform. */
+export interface ReadyGroup {
+  readonly adapter: Adapter;
+  readonly prepared: Prepared;
+}
+
+export interface PreparedGroups {
+  readonly groups: readonly ReadyGroup[];
+  readonly diagnostics: readonly FudDiagnostic[];
+}
+
+/**
+ * The groups of `members`, each prepared by its adapter from what the build left. The runtime of
+ * every built app of the workspace goes in each (SDD-92 §4.2).
+ */
+export async function prepareGroups(members: readonly DeployApp[], all: readonly DeployApp[], io: DeployIo): Promise<PreparedGroups> {
+  const built = all.flatMap((app) => {
+    const found = readBuiltApp(app.path);
+    return found === undefined ? [] : [found];
+  });
+  const paths = new Set(members.map((app) => samePath(app.path)));
+  const { units, diagnostics } = deployUnits(built);
+  const out: FudDiagnostic[] = [...diagnostics];
+  const groups: ReadyGroup[] = [];
+  for (const unit of units.filter((u) => u.apps.some((app) => paths.has(samePath(app.root))))) {
+    const first = unit.apps[0]!;
+    const found = await adapterFor(first.deploy!.target, first.root);
+    if ('diagnostic' in found) {
+      out.push(found.diagnostic);
+      continue;
+    }
+    const prepared = await found.adapter.prepare(unit, io);
+    out.push(...prepared.diagnostics);
+    groups.push({ adapter: found.adapter, prepared });
+  }
+  return { groups, diagnostics: out };
+}
+
+/** The machine an adapter runs on: commands with this Node's environment, their lines to `out`. */
+export function nodeDeployIo(root: string, out: (text: string) => void): DeployIo {
+  return {
+    root,
+    log: (line) => out(`${line}\n`),
+    run: (command, args, options = {}) =>
+      new Promise((resolve) => {
+        const child = spawn(command, [...args], {
+          cwd: options.cwd ?? root,
+          env: { ...process.env, ...options.env },
+          stdio: ['ignore', 'pipe', 'pipe'],
+        });
+        let stdout = '';
+        let stderr = '';
+        createInterface({ input: child.stdout }).on('line', (line) => {
+          stdout += `${line}\n`;
+          if (options.stream === true) out(`  ${line}\n`);
+        });
+        createInterface({ input: child.stderr }).on('line', (line) => {
+          stderr += `${line}\n`;
+          if (options.stream === true) out(`  ${line}\n`);
+        });
+        child.once('error', (error) => resolve({ code: 1, stdout, stderr: `${stderr}${error.message}\n` }));
+        child.once('close', (code) => resolve({ code: code ?? 1, stdout, stderr }));
+      }),
+  };
+}

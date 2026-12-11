@@ -508,6 +508,39 @@ listen(nodeApp(server, 'dist')).listen(3000);
   cadena de la función dice `use csrf` y debajo `token true`: el navegador lo pide a
   `/_fudic/csrf` contra una cookie `HttpOnly`, y el servidor necesita `FUDIC_SECRET`.
 
+## Publicar: `fudic deploy`
+
+Toda página prerenderizada sale del build terminada: sin nonce, con los scripts y estilos en línea
+probados por su hash, y su propia política en un `<meta>` justo detrás de `<meta charset>`:
+
+```html
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-…'; …">
+```
+
+Así cualquier servidor de ficheros sirve bien `dist/`, sin código. Lo que un `<meta>` no admite
+—`frame-ancestors`, `report-uri`, `sandbox`— y el resto de `page.headers` son iguales para todas
+las páginas: el host los manda como cabeceras. El servidor solo lleva lo que se pinta en cada
+petición: rutas `ssr` y `sw`, `_error.fud`, las funciones. Una página que no puede ir sin nonce
+(`'strict-dynamic'`, o un script de otro origen que la política no nombra) lo conserva, y solo la
+sirve el servidor.
+
+`fudic add cloudflare` escribe dónde se publica la app e instala su adaptador:
+
+```json
+{
+  "id": "tienda",
+  "deploy": { "target": "cloudflare", "group": "tienda" }
+}
+```
+
+- `target`: `static` (`dist/` en cualquier host, nada que publicar) o `cloudflare`. `group`: las
+  apps de un grupo salen juntas, cada una bajo su `base` de Vite; por defecto, el `id` de la app.
+- `fudic build` además prepara cada grupo y lo comprueba; `fudic preview` lo sirve como lo haría su
+  plataforma; `fudic deploy` construye y publica cada grupo, `--project <app>` solo el de esa app,
+  `--dry-run` todo menos publicar.
+- Publicar es del usuario, con su propia sesión de la plataforma: nunca lances `fudic deploy` por
+  él.
+
 ## Traducciones, en breve
 
 `"locales": ["en", "es"]` y `"site": "https://example.com"` en `fudic.json` construyen cada página

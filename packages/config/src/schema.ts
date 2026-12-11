@@ -11,6 +11,7 @@
 import { features, FIRST_YEAR, lastYear } from '@fudic/baseline/config';
 import { liveCodes } from '@fudic/diagnostics';
 import { ID_PATTERN, PREFIX_PATTERN, STYLE_NAME_PATTERN } from './constants.js';
+import { TARGET_PATTERN } from './deploy.js';
 
 type Schema = Readonly<Record<string, unknown>>;
 
@@ -144,6 +145,16 @@ export function projectConfigSchema(): Schema {
             },
           },
         },
+      },
+      deploy: {
+        type: 'object',
+        description: 'Where `fudic deploy` publishes the app. The target\'s own key is its adapter\'s to describe.',
+        required: ['target'],
+        properties: {
+          target: { type: 'string', pattern: pattern(TARGET_PATTERN), description: 'The adapter: `cloudflare` is `@fudic/cloudflare`.' },
+          group: { type: 'string', pattern: pattern(ID_PATTERN), description: 'The apps of one group go out together. The `id` when absent.' },
+        },
+        additionalProperties: { type: 'object' },
       },
       diagnostics: diagnosticsSchema(),
       baseline: baselineSchema(),

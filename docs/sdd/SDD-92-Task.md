@@ -5,7 +5,7 @@
 > `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
 > la web de fudic · documentación y un tutorial
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 10 / 49 — `Listo` (2026-12-10).
+> **Progreso:** 22 / 49 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que vale para cualquier host: la página `ssg` terminada en el build y el
 > servidor que solo lleva lo que se pinta en cada petición (fase 1). Después lo común a todo
@@ -46,29 +46,29 @@
 
 ## Fase 2 — Lo común a todo adaptador
 
-- [ ] **11. `@fudic/deploy`**, paquete nuevo con umbrales al 100 % y
+- [x] **11. `@fudic/deploy`**, paquete nuevo con umbrales al 100 % y
   `coverage.include: ['src/**/*.ts']`: `Adapter` (con su `schema`), `DeployUnit`, `FileKind`,
   `adapterFor` (`FUD0447`, `FUD1615`), `deployUnits` por `group`. Un adaptador de prueba en sus tests.
-- [ ] **12. `deploy` en `@fudic/config`** (§3.5): `target` y `group`; `deploy.<target>` con el
+- [x] **12. `deploy` en `@fudic/config`** (§3.5): `target` y `group`; `deploy.<target>` con el
   `schema` de su adaptador; `FUD0725` (criterio 11).
-- [ ] **13. Los códigos comunes**: `FUD1610`, `FUD1614`, `FUD1615`, `FUD1620`, con su fichero, su
+- [x] **13. Los códigos comunes**: `FUD1610`, `FUD1614`, `FUD1615`, `FUD1620`, con su fichero, su
   `.md` y su línea en `index.ts`.
-- [ ] **14. `assetLayout`** (§4.2): cada `dist` bajo su `base`, el runtime fundido y unido en un
+- [x] **14. `assetLayout`** (§4.2): cada `dist` bajo su `base`, el runtime fundido y unido en un
   workspace, el `FileKind` de cada fichero, `FUD1614` (criterios 15, 16).
-- [ ] **15. `headerPlan`** (§4.4): `assets.headers` con su `base`, `pageHeaders` por app, el `Link`
+- [x] **15. `headerPlan`** (§4.4): `assets.headers` con su `base`, `pageHeaders` por app, el `Link`
   por defecto y sus excepciones, `sw.headers`; `FUD1620` (criterio 19).
-- [ ] **16. El build y el dev preguntan al adaptador**: `external` y `devAliases`, probados con el
+- [x] **16. El build y el dev preguntan al adaptador**: `external` y `devAliases`, probados con el
   adaptador de prueba.
-- [ ] **17. `fudic deploy`** con `--project` y `--dry-run`, por grupos; `FUD1610`; su ayuda
+- [x] **17. `fudic deploy`** con `--project` y `--dry-run`, por grupos; `FUD1610`; su ayuda
   (criterio 12).
-- [ ] **18. `fudic add <destino>`** con `--group`, y `--project` en un workspace.
-- [ ] **19. `fudic new --target <destino>`**: `AVAILABLE_TARGETS` desde los adaptadores; snapshot y
+- [x] **18. `fudic add <destino>`** con `--group`, y `--project` en un workspace.
+- [x] **19. `fudic new --target <destino>`**: `AVAILABLE_TARGETS` desde los adaptadores; snapshot y
   ayuda.
-- [ ] **20. `fudic build` y `fudic preview` con adaptador**: `prepare` en el build; el `preview` del
+- [x] **20. `fudic build` y `fudic preview` con adaptador**: `prepare` en el build; el `preview` del
   adaptador detrás del proxy de BUG-50.
-- [ ] **21. El MCP**: `fudic_status` con el destino y el grupo; `fudic_add` y `fudic_new` con los
+- [x] **21. El MCP**: `fudic_status` con el destino y el grupo; `fudic_add` y `fudic_new` con los
   destinos (criterio 35).
-- [ ] **22. La guía del MCP, lo común**: la página `ssg` con su CSP en `<meta>`, `deploy`, `group` y
+- [x] **22. La guía del MCP, lo común**: la página `ssg` con su CSP en `<meta>`, `deploy`, `group` y
   `fudic deploy`, en inglés y en español, con ejemplos que compilan.
 
 ## Fase 3 — Cloudflare: lo que corre en el Worker (`@fudic/cloudflare/worker`)

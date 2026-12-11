@@ -119,4 +119,5 @@ export {
 } from './bench-hooks.js';
 /** The id dev loads a route's wrapper by: `<prefix><pattern>`, with its `paths()` (SDD-82 §3.7). */
 export { DEPLOY_FILE, EDGE_DIR, SERVER_FILE, WRAPPER_PREFIX } from './constants.js';
-export { type BuiltApp, type BuiltPage, builtApp, pagePathOf } from './deploy-file.js';
+export { builtApp, pagePathOf } from './deploy-file.js';
+export type { BuiltApp, BuiltPage } from '@fudic/deploy';

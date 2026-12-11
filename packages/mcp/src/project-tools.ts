@@ -6,6 +6,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { AVAILABLE_TARGETS } from '@fudic/deploy';
 import { FUD1404, FUD1408, FUD1409, FUD1412, FUD1582 } from '@fudic/diagnostics';
 import { nodeIo, record } from '@fudic/history';
 import type { Plan } from '@fudic/cli';
@@ -107,6 +108,9 @@ function generateArgv(kind: string, name: string | undefined, input: { file?: st
   return ['g', kind, ...(name === undefined ? [] : [name])];
 }
 
+/** The deploy targets `fudic_new` and `fudic_add` take, as `z.enum` wants them. */
+const DEPLOY_TARGETS = AVAILABLE_TARGETS as readonly [string, ...string[]];
+
 export function registerProjectTools(server: McpServer, project: Project, checks: Checks): void {
   // What comes after a plan: the compass.
   const then = 'Call fudic_status.';
@@ -127,7 +131,7 @@ export function registerProjectTools(server: McpServer, project: Project, checks
         id: z.string().optional(),
         layout: z.string().optional().describe('its own layout by name (default _layout), or a library layout by its href'),
         sw: z.boolean().optional().describe('with a Service Worker, its sw.json and sw.headers; without it, fudic_generate sw adds them later'),
-        target: z.string().optional(),
+        target: z.enum(DEPLOY_TARGETS).optional().describe('where it is deployed: static (default), or cloudflare, as fudic_add does'),
         locale: z.string().optional(),
         dryRun,
       },
@@ -203,11 +207,15 @@ export function registerProjectTools(server: McpServer, project: Project, checks
     'fudic_add',
     {
       title: 'fudic add',
-      description: 'Adds a fudic module to the project — di, forms, http, i18n or a library of the workspace — as `fudic add` does, and installs it.',
+      description:
+        'Adds a fudic module to the project — di, forms, http, i18n or a library of the workspace — or where the app is ' +
+        'deployed (cloudflare, static), as `fudic add` does, and installs it. Publishing is the user\'s: `fudic deploy`, with ' +
+        'their own session of the platform; never run it for them.',
       inputSchema: {
-        module: z.string().describe('di, forms, http, i18n, or the name of a library of the workspace'),
+        module: z.string().describe(`di, forms, http, i18n, the name of a library of the workspace, or a deploy target: ${DEPLOY_TARGETS.join(', ')}`),
         project: z.string().optional().describe('In a workspace: the app or library it goes in'),
         locales: list.optional().describe('i18n: the languages, the first one the default'),
+        group: z.string().optional().describe('a deploy target: the group whose apps go out together; by default the app\'s id'),
         dryRun,
       },
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },

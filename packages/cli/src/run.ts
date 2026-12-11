@@ -35,6 +35,8 @@ import { FUD1595 } from '@fudic/diagnostics';
 import type { HistoryDeps } from './plans/history.js';
 import type { ShowcaseKit } from './plans/showcase.js';
 import type { CertMachine } from './cert/machine.js';
+import type { DeployDeps } from './deploy/command.js';
+import { nodeDeployIo } from './deploy/groups.js';
 
 /**
  * The errors that mean "a source file could not be read", which is exit code 2: `--in` that
@@ -43,7 +45,7 @@ import type { CertMachine } from './cert/machine.js';
 const BROKEN_SOURCE: ReadonlySet<FudCode> = new Set<FudCode>(['FUD0445', 'FUD0450']);
 
 /** A parsed command that is a plan: not help, not an error, not a server, not a history read. */
-export type PlannedCommand = Exclude<ReturnType<typeof parseArgs>, { kind: 'help' } | { kind: 'version' } | { kind: 'error' } | { kind: 'serve' } | { kind: 'history' } | { kind: 'guide-list' } | { kind: 'cert' }>;
+export type PlannedCommand = Exclude<ReturnType<typeof parseArgs>, { kind: 'help' } | { kind: 'version' } | { kind: 'error' } | { kind: 'serve' } | { kind: 'history' } | { kind: 'guide-list' } | { kind: 'cert' } | { kind: 'deploy' }>;
 
 /** Output seam: tests capture, the binary writes to the real streams. */
 export interface Streams {
@@ -75,6 +77,8 @@ export interface RunDeps {
   readonly ask?: (question: string) => Promise<string | null>;
   /** The development certificate and the system's trust store (SDD-90); the real ones when absent. */
   readonly cert?: CertMachine;
+  /** What the deploy adapters run on (SDD-92); the machine when absent. */
+  readonly deploy?: DeployDeps;
 }
 
 function nodeStreams(): Streams {
@@ -122,12 +126,16 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
       for (const error of errors) deps.streams.err(`${formatError(error)}\n`);
       return 1;
     }
-    if (command.opts.https !== true) return serveWorkspace(command.serve, apps, command.opts.port, machine, command.page);
+    // `preview` of an app with `deploy`: its group as its platform serves it (SDD-92 §4.9).
+    const { previewGroups } = await import('./deploy/command.js');
+    const groups = command.serve === 'preview' ? await previewGroups(command.opts, deployDepsOf(deps)) : [];
+    if (groups === null) return 1;
+    if (command.opts.https !== true) return serveWorkspace(command.serve, apps, command.opts.port, machine, command.page, undefined, groups);
     // `--https` (SDD-90 §3.4): the certificate first, made if it is missing.
     const { certificateForHttps } = await import('./cert/command.js');
     const tls = certificateForHttps(deps.cert ?? (await import('./cert/machine.js')).nodeCertMachine(), deps.streams.err);
     if (tls === null) return 1;
-    return serveWorkspace(command.serve, apps, command.opts.port, machine, command.page, tls);
+    return serveWorkspace(command.serve, apps, command.opts.port, machine, command.page, tls, groups);
   }
   // Not a plan: the user's certificate, outside any project (SDD-90 §3.1).
   if (command.kind === 'cert') {
@@ -135,6 +143,8 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
     const machine = deps.cert ?? (await import('./cert/machine.js')).nodeCertMachine();
     return runCert(command.action, { ...machine, cwd: command.opts.cwd, out: deps.streams.out, err: deps.streams.err });
   }
+  // Not a plan: it builds, prepares and publishes (SDD-92 §4.9). `--dry-run` is its own.
+  if (command.kind === 'deploy') return runDeploy(command.opts, command.flags.dryRun, deps);
   // Not a plan either: it changes nothing, it says what the history says.
   if (command.kind === 'history') return showHistory(command.piece, command.opts, command.flags.json, deps);
   // Not a plan either: the guide the project receives, file by file (SDD-89 §4.5).
@@ -180,7 +190,13 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
   // `fudic test` / `fudic spec` are not applied like a plan: every project runs even when one
   // fails, and the end says how they went (BUG-51). Errors, `--json` and `--dry-run` are the
   // plan's, above.
-  if (command.kind === 'check') return runChecks(command.check, plan as CheckPlan, command.opts.cwd, deps);
+  if (command.kind === 'check') {
+    const code = await runChecks(command.check, plan as CheckPlan, command.opts.cwd, deps);
+    if (code !== 0 || command.check !== 'build') return code;
+    // Built: each group with `deploy` of what was built, prepared and checked (SDD-92 §4.9).
+    const { prepareAfterBuild } = await import('./deploy/command.js');
+    return (await prepareAfterBuild(command.opts, deployDepsOf(deps))).code;
+  }
 
   const applied = await apply(plan, command.opts, deps.writeIo, deps.runner);
   // A plan with errors is never applied: nothing was removed either.
@@ -311,6 +327,45 @@ async function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: Ru
   const tail = failed.length === 0 ? '' : ` · ${failed.length} failed: ${failed.join(', ')}`;
   deps.streams.out(`\nfudic ${kind} · ${projects} · ${passed} passed${tail} · ${duration(clock() - started)}\n`);
   return failed.length === 0 ? 0 : 1;
+}
+
+/** What the build and the deploy run adapters with: the test's, or the machine's. */
+function deployDepsOf(deps: RunDeps): DeployDeps {
+  return (
+    deps.deploy ?? {
+      readIo: deps.readIo,
+      io: (root) => nodeDeployIo(absolute(root, '.'), deps.streams.out),
+      out: deps.streams.out,
+      err: deps.streams.err,
+    }
+  );
+}
+
+/**
+ * `fudic deploy`: every app of the groups asked for built, as `fudic build` builds it; each group
+ * prepared; then published, or with `--dry-run` only said (SDD-92 §3.6).
+ */
+async function runDeploy(opts: TargetedOptions, dryRun: boolean, deps: RunDeps): Promise<number> {
+  const { appsToBuild, nothingToDeploy, prepareScope, publish } = await import('./deploy/command.js');
+  const { deployScope } = await import('./deploy/groups.js');
+  const { planCheck } = await import('./plans/check.js');
+  const scope = deployScope(opts, deps.readIo);
+  if (scope.errors.length > 0) {
+    for (const error of scope.errors) deps.streams.err(`${formatError(error)}\n`);
+    return 1;
+  }
+  const none = nothingToDeploy(scope);
+  if (none !== undefined) {
+    deps.streams.err(`${format(none)}\n`);
+    return 1;
+  }
+  const plans = await Promise.all(appsToBuild(scope).map((project) => planCheck('build', { ...opts, project }, deps.readIo)));
+  const commands = plans.flatMap((plan) => plan.commands);
+  const built = await runChecks('build', { ...plans[0]!, commands, shared: false }, opts.cwd, deps);
+  if (built !== 0) return built;
+  const ready = await prepareScope(scope, opts.cwd, deployDepsOf(deps));
+  if (ready.code !== 0) return ready.code;
+  return publish(ready.groups, dryRun, opts.cwd, deployDepsOf(deps));
 }
 
 /**

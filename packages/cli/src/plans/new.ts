@@ -9,6 +9,7 @@
  * case that is still the common one.
  */
 
+import { fileURLToPath } from 'node:url';
 import { appFiles, scaffoldChanges, scaffoldRefusal } from './scaffold.js';
 import { DEV_PORT } from '../workspace/bases.js';
 import { nearestWith, WORKSPACE_FILE } from '../workspace/discover.js';
@@ -82,6 +83,11 @@ export function surroundingsOf(cwd: string, io: ReadIo): Surroundings {
 export function setupCommands(dir: string, opts: NewOptions, message: string, around: Surroundings, installDir = dir): readonly PlanCommand[] {
   const commands: PlanCommand[] = [];
   if (opts.install) commands.push({ command: opts.pm, args: ['install'], dir: installDir, quiet: true });
+  // `--target <t>` is `new` + `add <t>` (SDD-92 §3.6): the add that writes `deploy` and installs
+  // the adapter, run by this same CLI in the new app. `static`, the default, needs nothing.
+  if (opts.target !== 'static') {
+    commands.push({ command: process.execPath, args: [fileURLToPath(new URL('../bin.js', import.meta.url)), 'add', opts.target], dir, quiet: true });
+  }
   if (opts.git && around.repo === null) {
     commands.push({ command: 'git', args: ['init', '-b', 'main'], dir, quiet: true });
     commands.push({ command: 'git', args: ['add', '-A'], dir, quiet: true });
@@ -94,6 +100,7 @@ export function setupCommands(dir: string, opts: NewOptions, message: string, ar
 export function setupReport(opts: NewOptions, message: string, around: Surroundings): readonly string[] {
   const lines = [
     ...(opts.install ? [`  Installed dependencies (${opts.pm})`] : []),
+    ...(opts.target !== 'static' ? [`  Ready to deploy to ${opts.target}: fudic add ${opts.target}`] : []),
     ...(opts.git && around.repo === null ? [`  Committed: "${message}"`] : []),
     ...(opts.git && around.repo !== null ? [`  Inside the git repository at ${around.repo}: no git init, nothing committed`] : []),
   ];

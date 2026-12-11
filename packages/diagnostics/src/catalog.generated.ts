@@ -512,6 +512,10 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1602: ['error', "The certificate could not be trusted"],
   FUD1603: ['info', "Chrome and Firefox need certutil"],
   FUD1604: ['warning', "Proxy headers without trustProxy"],
+  FUD1610: ['error', "Nothing to deploy"],
+  FUD1614: ['error', "Two apps of a group at one base"],
+  FUD1615: ['error', "Deploy adapter not installed"],
+  FUD1620: ['error', "A header the host cannot tell apart"],
 };
 
 /** Every retired code: its title and the codes that replaced it. */

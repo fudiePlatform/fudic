@@ -22,6 +22,7 @@ export {
   type ProjectStylesResult,
 } from './styles.js';
 export { readServe, sizeOf, type ServeConfig, type UploadsConfig } from './serve.js';
+export { readDeploy, TARGET_PATTERN, type DeployConfig, type DeployRead } from './deploy.js';
 export {
   readProjectConfig,
   type ConfigIo,

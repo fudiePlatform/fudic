@@ -32,6 +32,7 @@ export type Topic =
   | 'dev'
   | 'preview'
   | 'build'
+  | 'deploy'
   | 'test'
   | 'spec'
   | 'fmt'
@@ -76,7 +77,7 @@ the app and the libraries you name, each depending on @fudic/guide.`,
       ['--prefix <p>', 'what turns "button" into <p-button>   (default: the app\'s name)'],
       ['--layout <name|href>', "a name: the app's own layout   (default: _layout). An href: a library's, e.g. @shop/ui/layouts/main.fud"],
       ['--locale <tag>', "the app's language, a BCP 47 tag   (default: en)"],
-      ['--target <name>', 'where you deploy it   (default: static)'],
+      ['--target <name>', 'where you deploy it: static or cloudflare, as fudic add <target>   (default: static)'],
       ['--pm <pnpm|npm|yarn>', 'the package manager   (default: pnpm)'],
       ['--no-install', 'do not install the dependencies'],
       ['--no-git', 'no git repository and no first commit'],
@@ -413,14 +414,16 @@ for what the stock steps do not say.`,
   },
   add: {
     usage: 'fudic add <module>',
-    about: `Adds to a project you already have an optional module of fudic, or a library of the
-workspace, and installs it. fudic add agent <agent> writes the file where a coding agent finds
-the fudic MCP server: claude, vscode, cursor, windsurf, antigravity, gemini or codex.`,
+    about: `Adds to a project you already have an optional module of fudic, a library of the
+workspace, or where it is deployed, and installs it. fudic add agent <agent> writes the file
+where a coding agent finds the fudic MCP server: claude, vscode, cursor, windsurf, antigravity,
+gemini or codex. fudic add cloudflare makes the app ready for fudic deploy.`,
     args: [
       [
         '<module>',
         `di (services), forms, http (a chain for the server functions, in src/http.fudapi),
-i18n (translations), the name of a library of the workspace, or agent <agent>`,
+i18n (translations), the name of a library of the workspace, agent <agent>, or a deploy
+target: cloudflare, static`,
       ],
     ],
     options: [
@@ -428,9 +431,10 @@ i18n (translations), the name of a library of the workspace, or agent <agent>`,
       ['--locales <a,b>', 'with i18n: the languages of the app, the first one that of the code'],
       ['--site <url>', 'with i18n: the public origin of the app (default: https://example.com)'],
       ['--only', 'with agent: take the server out of the files of the other agents, Claude Code\'s included'],
+      ['--group <name>', 'with a deploy target: the apps of one group go out together (default: the app\'s id)'],
       DRY_RUN,
     ],
-    examples: ['fudic add ui --project web', 'fudic add i18n --locales es,en', 'fudic add agent cursor --only'],
+    examples: ['fudic add ui --project web', 'fudic add i18n --locales es,en', 'fudic add cloudflare --group shop'],
   },
   dev: {
     usage: 'fudic dev',
@@ -478,6 +482,15 @@ fails, it says why and where, without the stack of Vite.`,
     args: [],
     options: [['--project <name>', 'only that app']],
     examples: ['fudic build', 'fudic build --project admin'],
+  },
+  deploy: {
+    usage: 'fudic deploy',
+    about: `Builds and publishes every app whose fudic.json has "deploy", group by group: the
+apps of one group go out together. With --project, the whole group of that app. The session
+is the platform's own (wrangler login, or CLOUDFLARE_API_TOKEN).`,
+    args: [],
+    options: [['--project <name>', 'only the group of that app'], ['--dry-run', 'build and prepare everything, publish nothing, and say what it would publish']],
+    examples: ['fudic deploy', 'fudic deploy --project admin --dry-run'],
   },
   test: {
     usage: 'fudic test',

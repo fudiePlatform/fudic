@@ -54,6 +54,8 @@ const EMPTY: EdgeResult = { chunks: [], entries: new Map() };
 
 /** What the edge pass builds besides the routes (SDD-56). */
 export interface EdgeExtras {
+  /** Modules the deploy target's platform gives (SDD-92 §4.7): left as imports, like Node's builtins. */
+  readonly external?: (id: string) => boolean;
   /**
    * `_error.fud`, rendered under `/_fudic/error/:status` and in no route table: once per
    * locale, each under its own pattern, when the app has two or more (SDD-58 §4.5).
@@ -273,7 +275,7 @@ export async function runEdgePass(
         // Node reads this output, so its builtins stay imports: bundled, each one would be
         // the browser stub Vite leaves in their place — `AsyncLocalStorage` behind every
         // `inject()` of a request (SDD-56 §4.6), or a `node:crypto` of a `@server`.
-        external: isNodeBuiltin,
+        external: extras.external === undefined ? isNodeBuiltin : (id: string) => isNodeBuiltin(id) || extras.external!(id),
         // `render`, `data` and `paths` are reached through the manifest and by the
         // prerender, never through a static import the bundler can see.
         preserveEntrySignatures: 'strict',

@@ -637,4 +637,26 @@ Nada.
   igual. Y en el build del workbench `server.mjs` lleva todas las rutas: pinta cada criterio.
 - **Las páginas de redirección sin prefijo de idioma** (SDD-58 §4.5) también salen terminadas y
   van en `pages`, sin `Link`.
-- **`BuiltApp` lo exporta `@fudic/vite`**, que es quien lo escribe; las rutas, con `/`.
+- **`BuiltApp` vive en `@fudic/deploy`** (`@fudic/vite` lo reexporta como tipo y lo escribe), con
+  `ownFiles` (el manifiesto y el worker: `own` en `FileKind` y `no-cache` en el plan) además de
+  §3.2; las rutas, con `/`.
+- **`adapterFor` devuelve el adaptador o el diagnóstico**, sin lanzar: busca `@fudic/<target>`
+  subiendo por los `node_modules` del proyecto. Uno de `KNOWN_TARGETS` que falta es `FUD1615`;
+  cualquier otro, `FUD0447`. `fudic add` usa el del proyecto o, si aún no lo tiene, el que lleva
+  la CLI.
+- **`deployUnits` devuelve `{ units, diagnostics }`**, y cada `DeployUnit` lleva `runtime`: las
+  apps cuyo runtime funde (§4.2). Dos apps de un grupo con destinos distintos: `FUD0725`
+  (`deploy`), "un grupo, un destino".
+- **`FileKind`**: `immutable` es el runtime (`/_fudic/`) y el `assets/` de Vite.
+- **`headerPlan`**: `pageHeaders` y el `Link` común van en la regla `<base>**` de cada app, y las
+  excepciones de `Link` como regla exacta de la página. Una app dentro del `base` de otra apaga en
+  su `<base>**` (valor `''`) lo que la de fuera escribe y ella no.
+- **Los módulos de la plataforma en Node**: en dev, por el `resolveId` del plugin; en el
+  prerender y en `vite preview`, enseñándoselos al cargador de Node (`module.register`), porque
+  ahí se importa `.fudic/edge` tal cual.
+- **`fudic add <destino>`** pone los paquetes del adaptador en `devDependencies` y sus tipos en
+  `compilerOptions.types`; `fudic new --target` lanza ese mismo `add` tras instalar.
+- **`fudic preview`** con grupos: cada grupo arranca una vez y todas sus apps van a su puerto
+  detrás del proxy.
+- **Con `prerender: false` tampoco se escriben las rutas con `paths()` en `lazy`** (hallazgo de
+  la sesión de tests): ninguna página sale del build.
