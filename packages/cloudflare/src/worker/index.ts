@@ -76,6 +76,8 @@ async function loadAll(app: ServerApp): Promise<void> {
  */
 export function createWorker(apps: readonly AppModule[], env: WorkerEnv): FudicWorker {
   const secret = processEnv('FUDIC_SECRET');
+  // `fudic preview` serves over http, as on Node: its cookies go out without `Secure`.
+  const insecure = processEnv('FUDIC_SECURE_COOKIES') === 'false';
   const mounted: Mounted[] = apps.map((mod) => {
     const app = mod.createApp({
       // A page that kept its nonce token is a file the Worker reads and fills: `run_worker_first`.
@@ -89,6 +91,7 @@ export function createWorker(apps: readonly AppModule[], env: WorkerEnv): FudicW
     const server = createServer(app, {
       ...mod.config,
       ...(secret !== undefined ? { secret } : {}),
+      ...(insecure ? { secureCookies: false } : {}),
       ...(mod.uploads === true && bucket !== undefined ? { spool: () => r2Spool(bucket) } : {}),
       onWarning: workerWarning,
     });

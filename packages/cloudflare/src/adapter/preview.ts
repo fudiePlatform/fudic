@@ -16,15 +16,18 @@ export function randomSecret(): string {
 }
 
 /**
- * `.dev.vars` beside the prepared `wrangler.json`: the developer's, beside their Wrangler file, and
- * a `FUDIC_SECRET` when it has none — the CSRF token is signed with it.
+ * `.dev.vars` beside the prepared `wrangler.json`: the developer's, beside their Wrangler file; a
+ * `FUDIC_SECRET` when it has none — the CSRF token is signed with it; and, unless it says
+ * otherwise, cookies without `Secure`: the preview is served over http, as on Node.
  */
 export function devVars(prepared: Prepared): string {
   const file = wranglerFileOf(prepared.unit.apps[0]!.root);
   const own = file === undefined ? undefined : join(dirname(file), '.dev.vars');
   const text = own !== undefined && existsSync(own) ? readFileSync(own, 'utf8') : '';
-  const lines = text === '' || text.endsWith('\n') ? text : `${text}\n`;
-  return /^FUDIC_SECRET\s*=/mu.test(lines) ? lines : `${lines}FUDIC_SECRET=${randomSecret()}\n`;
+  let lines = text === '' || text.endsWith('\n') ? text : `${text}\n`;
+  if (!/^FUDIC_SECRET\s*=/mu.test(lines)) lines += `FUDIC_SECRET=${randomSecret()}\n`;
+  if (!/^FUDIC_SECURE_COOKIES\s*=/mu.test(lines)) lines += 'FUDIC_SECURE_COOKIES=false\n';
+  return lines;
 }
 
 /** Resolves once something answers on `port`; rejects when `exited` settles first. */

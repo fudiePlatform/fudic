@@ -3,7 +3,8 @@
  *
  *  - `assets.headers` of each app, its `base` in front, "the most specific wins, header by header";
  *  - `pageHeaders` of each app over all of it: a host cannot tell a page from a file, so a header
- *    `assets.headers` writes with another value where a page is would be wrong (`FUD1620`);
+ *    `assets.headers` writes with another value where a page is would be wrong (`FUD1620`). A rule
+ *    of `assets.headers` no page matches covers only files, and turns them off;
  *  - the `Link` most of an app's pages carry, and an exact rule for each page that carries another;
  *  - `sw.headers` for the Service Worker, and `no-cache` for it and the manifest (SDD-20 §4.11).
  *
@@ -73,8 +74,16 @@ function appRules(app: BuiltApp): HeaderRule[] {
     const value = linkValue(page.link);
     if (value !== link) add(underBase(app.base, page.path), { Link: value });
   }
-  for (const rule of orderAssetRules(app.assetsHeaders)) add(underBase(app.base, rule.pattern), rule.headers);
-  add(`${app.base}**`, { ...app.pageHeaders, ...(link === '' ? {} : { Link: link }) });
+  const pageOnly = { ...app.pageHeaders, ...(link === '' ? {} : { Link: link }) };
+  // A rule no page matches (`/assets/**`) covers only files: there what only the pages carry is
+  // off, as on a server that tells a page from a file. What `assets.headers` writes stays.
+  const fileNames = new Set(app.assetsHeaders.flatMap((rule) => namesOf(rule.headers)));
+  const off = Object.fromEntries(Object.keys(pageOnly).filter((name) => !fileNames.has(name.toLowerCase())).map((name) => [name, '']));
+  for (const rule of orderAssetRules(app.assetsHeaders)) {
+    add(underBase(app.base, rule.pattern), rule.headers);
+    if (!app.pages.some((page) => globMatches(rule.pattern, page.path))) add(underBase(app.base, rule.pattern), off);
+  }
+  add(`${app.base}**`, pageOnly);
   return [...rules].map(([pattern, headers]) => ({ pattern, headers }));
 }
 

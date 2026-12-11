@@ -22,6 +22,9 @@ export interface DeployDeps {
   err(text: string): void;
 }
 
+/** How many of its last lines a preview that stopped before answering says again, on stderr. */
+const PREVIEW_TAIL = 30;
+
 /** Every diagnostic said; whether one was an error. */
 function say(diagnostics: readonly FudDiagnostic[], deps: DeployDeps): boolean {
   for (const diagnostic of diagnostics) (diagnostic.severity === 'error' ? deps.err : deps.out)(`${format(diagnostic)}\n`);
@@ -76,7 +79,20 @@ export async function previewGroups(opts: TargetedOptions, deps: DeployDeps): Pr
     paths: new Set(members.filter((app) => app.deploy!.group === prepared.unit.name).map((app) => app.path)),
     start: (port, line) => {
       const io = deps.io(opts.cwd);
-      const running = adapter.preview(prepared, port, { ...io, log: (text) => line(text, 'out') });
+      // The last lines it wrote: what it said before stopping, if it stops before it answers.
+      const last: string[] = [];
+      const running = adapter.preview(prepared, port, {
+        ...io,
+        log: (text) => {
+          last.push(text);
+          if (last.length > PREVIEW_TAIL) last.shift();
+          line(text, 'out');
+        },
+      });
+      running.ready.catch((error: unknown) => {
+        line(`${String(error)}; its last lines:`, 'err');
+        for (const text of last) line(`  ${text}`, 'err');
+      });
       return { stop: () => running.close() };
     },
   }));
