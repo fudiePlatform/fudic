@@ -282,6 +282,46 @@ describe('Store — the key is the URL (BUG-04)', () => {
     expect(await b.text()).toBe('once');
   });
 
+  it('SDD-93: a download stays in flight until its copy is written, so a caller in between waits for it', async () => {
+    // A modulepreload and its import: the second arrives once the network has answered the first
+    // and before the copy is in the cache. It must not download the file again.
+    const { cache, fake } = fakeCache();
+    let release!: () => void;
+    const writing = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let answered!: () => void;
+    const networkAnswered = new Promise<void>((resolve) => {
+      answered = resolve;
+    });
+    const put = cache.put.bind(cache);
+    cache.put = async (request, response) => {
+      answered();
+      await writing;
+      return put(request, response);
+    };
+    const calls: string[] = [];
+    const store = createStore({
+      cache,
+      net: async (request) => {
+        calls.push(request.url);
+        return new Response('piece');
+      },
+    });
+    const first = store.get(URL_MAIN, 'cache-first', null);
+    await networkAnswered;
+    // The network has answered, the copy is being written: nothing in the cache yet.
+    expect(fake.entries.size).toBe(0);
+    const second = store.get(URL_MAIN, 'cache-first', null);
+    release();
+    expect(await (await first).text()).toBe('piece');
+    expect(await (await second).text()).toBe('piece');
+    expect(calls).toEqual([URL_MAIN]);
+    // And once written, the next one is the cache's.
+    expect(await (await store.get(URL_MAIN, 'cache-first', null)).text()).toBe('piece');
+    expect(calls).toEqual([URL_MAIN]);
+  });
+
   it('§6.6 the network leg gets the ORIGINAL request, headers included', async () => {
     const seen: Request[] = [];
     const { cache } = varyingCache();

@@ -13,6 +13,7 @@ import {
   PLACEHOLDERS,
   wantsNonce,
   type ManifestHeaders,
+  type PageHashes,
 } from '../src/headers.js';
 import { LINKER_NEEDS } from '../src/linker.js';
 import { HEADERS } from './helpers.js';
@@ -83,7 +84,7 @@ describe('the linker', () => {
 });
 
 describe('the headers of a prerendered page served as it is (finding 107)', () => {
-  const HASHES = { scripts: ["'sha256-s'"], styles: ["'sha256-c'"], external: false, origins: [] };
+  const HASHES: PageHashes = { scripts: ["'sha256-s'"], styles: ["'sha256-c'"], external: false, origins: [] };
 
   it("fills 'nonce-{nonce}' of each directive with the hashes it proves its elements with", () => {
     const csp =
