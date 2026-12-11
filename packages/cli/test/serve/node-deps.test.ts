@@ -194,6 +194,24 @@ describe('nodeServeDeps', () => {
     expect(proxy.listenerCount('listening')).toBe(before);
   });
 
+  it('CLI-31: a port the probe saw free and the real listen finds taken goes to the next one, on any system', async () => {
+    // What Windows does with a server on the wildcard; elsewhere the probe already sees it.
+    const port = await deps.freePort();
+    const proxy = createServer();
+    const taken = Object.assign(new Error('listen EADDRINUSE: address already in use'), { code: 'EADDRINUSE' });
+    const tried: number[] = [];
+    const before = proxy.listenerCount('error');
+    proxy.listen = ((at: number) => {
+      tried.push(at);
+      queueMicrotask(() => proxy.emit(at === port ? 'error' : 'listening', taken));
+      return proxy;
+    }) as typeof proxy.listen;
+    expect((await deps.listen(proxy, port)).port).toBe(port + 1);
+    expect(tried).toEqual([port, port + 1]);
+    // Nothing of either attempt is left waiting on the server.
+    expect(proxy.listenerCount('error')).toBe(before);
+  });
+
   it('takes the port it is given when nothing has it', async () => {
     const port = await deps.freePort();
     const proxy = createServer();
