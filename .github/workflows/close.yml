@@ -1,47 +1,62 @@
-# The close of a BUG or an SDD: the whole suite, run on GitHub instead of a laptop. Started by hand
-# on the branch to close (`gh workflow run close --ref <branch>`). The build runs once and its
-# output is shared; then every package runs its typecheck and its coverage on a machine of its own,
-# and the end-to-end suites run beside them. Only the last job, `close`, needs to be read.
+# The tests of a BUG or an SDD, run on GitHub instead of a laptop. Two ways in:
+# - A push to an sdd-* or bug-* branch runs what the branch affects: the packages it changed since
+#   main, the ones that depend on them, and the end-to-end suites of the apps among them.
+# - By hand, `gh workflow run close --ref <branch>`, runs everything: the close of a BUG or an SDD.
+# The build runs once and its output is shared; then every package runs its typecheck and its
+# coverage on a machine of its own, the slow ones split in parts. Only the last job, `close`,
+# needs to be read.
 name: close
 
 on:
+  push:
+    branches: ['sdd-*', 'bug-*']
+    # A push of documents alone runs nothing.
+    paths-ignore: ['docs/**', '**/*.md']
   workflow_dispatch:
+    inputs:
+      scope:
+        description: 'all: the whole suite, the close. affected: what the branch changed since main.'
+        type: choice
+        options: [all, affected]
+        default: all
 
-# A second run on the same branch replaces the first: only the latest commit is worth closing.
+# A second run on the same branch replaces the first. Nothing is lost: what is affected is
+# measured against main, so the latest run covers every commit before it.
 concurrency:
   group: close-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  SCOPE: ${{ github.event_name == 'push' && 'affected' || inputs.scope }}
+
 jobs:
-  # The packages with a test suite, read from the workspace: a new package joins without editing this.
+  # What runs, read from the workspace: a new package joins without editing this file. The split
+  # in parts and the end-to-end parts are in .github/scripts/close-plan.mjs.
   plan:
     runs-on: ubuntu-latest
     outputs:
       packages: ${{ steps.list.outputs.packages }}
+      packages-count: ${{ steps.list.outputs.packages-count }}
+      merges: ${{ steps.list.outputs.merges }}
+      merges-count: ${{ steps.list.outputs.merges-count }}
+      e2e: ${{ steps.list.outputs.e2e }}
+      e2e-count: ${{ steps.list.outputs.e2e-count }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The history to main, to tell what the branch changed.
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6
       - id: list
         run: |
           pnpm -r ls --json --depth -1 > "$RUNNER_TEMP/ws.json"
-          node -e '
-            const fs = require("node:fs");
-            const ws = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-            const out = [];
-            for (const { name, path } of ws) {
-              // The root fans out to every package: running it would be the whole suite again, in series.
-              if (require("node:path").resolve(path) === process.cwd()) continue;
-              const s = JSON.parse(fs.readFileSync(path + "/package.json", "utf8")).scripts ?? {};
-              const suite = s.coverage ? "coverage" : s.test ? "test" : null;
-              const dir = require("node:path").relative(process.cwd(), path).replaceAll("\\", "/");
-              if (suite) out.push({ name, dir, suite, typecheck: Boolean(s.typecheck) });
-            }
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, "packages=" + JSON.stringify(out) + "\n");
-          ' "$RUNNER_TEMP/ws.json"
+          node .github/scripts/close-plan.mjs "$RUNNER_TEMP/ws.json" "$SCOPE"
 
   # `pnpm build` once. Everything git ignores except dependencies and reports is what the build
   # made (dist, runtime, bundles, vendored binaries), and it travels to the other jobs as one archive.
   build:
+    needs: plan
+    if: needs.plan.outputs.packages-count != '0' || needs.plan.outputs.e2e-count != '0'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -63,13 +78,15 @@ jobs:
           path: ${{ runner.temp }}/build.tgz
           retention-days: 3
 
+  # One machine per package, or per part of a package split in parts.
   package:
     needs: [plan, build]
+    if: needs.plan.outputs.packages-count != '0'
     strategy:
       fail-fast: false
       matrix:
         pkg: ${{ fromJSON(needs.plan.outputs.packages) }}
-    name: ${{ matrix.pkg.name }}
+    name: ${{ matrix.pkg.label }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -90,34 +107,68 @@ jobs:
       - name: test
         if: matrix.pkg.suite == 'test' && (success() || failure())
         run: pnpm --filter "${{ matrix.pkg.name }}" test
-      # The thresholds of vitest.config still decide pass or fail. The four totals are also printed
-      # on one line, `COVERAGE <package> lines … branches … functions … statements …`, so a close can
+      # The thresholds of vitest.config decide pass or fail. The four totals are also printed on one
+      # line, `COVERAGE <package> lines … branches … functions … statements …`, so a close can
       # compare a package with debt against the floor its Task wrote down.
       - name: coverage
-        if: matrix.pkg.suite == 'coverage' && (success() || failure())
+        if: matrix.pkg.suite == 'coverage' && matrix.pkg.part == 0 && (success() || failure())
         run: pnpm --filter "${{ matrix.pkg.name }}" run coverage --coverage.reporter=text --coverage.reporter=json-summary
       - name: coverage totals
-        if: matrix.pkg.suite == 'coverage' && (success() || failure())
-        run: |
-          node -e '
-            const fs = require("node:fs");
-            const file = process.argv[1] + "/coverage/coverage-summary.json";
-            if (!fs.existsSync(file)) { console.log("COVERAGE " + process.argv[2] + " no summary"); process.exit(0); }
-            const t = JSON.parse(fs.readFileSync(file, "utf8")).total;
-            const line = "COVERAGE " + process.argv[2] + " " +
-              ["lines", "branches", "functions", "statements"].map((k) => k + " " + t[k].pct).join(" ");
-            console.log(line);
-            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, line + "\n");
-          ' "${{ matrix.pkg.dir }}" "${{ matrix.pkg.name }}"
+        if: matrix.pkg.suite == 'coverage' && matrix.pkg.part == 0 && (success() || failure())
+        run: node .github/scripts/close-totals.mjs "${{ matrix.pkg.dir }}" "${{ matrix.pkg.name }}"
+      # A part runs its share of the files and keeps what it saw for the merge; its partial coverage
+      # checks no threshold (FUDIC_COVERAGE_PART, read by the package's vitest.config).
+      - name: coverage, part ${{ matrix.pkg.shard }}
+        if: matrix.pkg.part != 0 && (success() || failure())
+        env:
+          FUDIC_COVERAGE_PART: ${{ matrix.pkg.shard }}
+        run: pnpm --filter "${{ matrix.pkg.name }}" exec vitest run --coverage --shard=${{ matrix.pkg.shard }} --reporter=default --reporter=blob
+      - uses: actions/upload-artifact@v4
+        if: matrix.pkg.part != 0 && (success() || failure())
+        with:
+          name: blob-${{ matrix.pkg.slug }}-${{ matrix.pkg.part }}
+          path: ${{ matrix.pkg.dir }}/.vitest-reports/
+          include-hidden-files: true
+          retention-days: 1
 
-  # The end-to-end suites. They drive the system Chrome, which the Ubuntu runner already has.
-  e2e:
-    needs: build
+  # A package split in parts: its parts merged, its coverage whole, its thresholds checked.
+  merge:
+    needs: [plan, package]
+    if: always() && needs.plan.outputs.merges-count != '0' && needs.package.result != 'skipped'
     strategy:
       fail-fast: false
       matrix:
-        app: ['@fudic/example-basic', '@fudic/example-workspace']
-    name: e2e ${{ matrix.app }}
+        pkg: ${{ fromJSON(needs.plan.outputs.merges) }}
+    name: ${{ matrix.pkg.name }} merged
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: blob-${{ matrix.pkg.slug }}-*
+          path: ${{ matrix.pkg.dir }}/.vitest-reports
+          merge-multiple: true
+      - name: coverage, merged
+        run: pnpm --filter "${{ matrix.pkg.name }}" exec vitest run --merge-reports --coverage --coverage.reporter=text --coverage.reporter=json-summary
+      - name: coverage totals
+        if: success() || failure()
+        run: node .github/scripts/close-totals.mjs "${{ matrix.pkg.dir }}" "${{ matrix.pkg.name }}"
+
+  # The end-to-end suites. They drive the system Chrome, which the Ubuntu runner already has.
+  e2e:
+    needs: [plan, build]
+    if: needs.plan.outputs.e2e-count != '0'
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.e2e) }}
+    name: e2e ${{ matrix.part.label }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -132,7 +183,7 @@ jobs:
           name: build
           path: ${{ runner.temp }}
       - run: tar -xzf "$RUNNER_TEMP/build.tgz"
-      - run: pnpm --filter "${{ matrix.app }}" test:e2e
+      - run: pnpm --filter "${{ matrix.part.app }}" test:e2e ${{ matrix.part.args }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -140,14 +191,17 @@ jobs:
           path: examples/**/test-results/
           retention-days: 7
 
-  # The one verdict: green only if the build, every package and every end-to-end suite are.
+  # The one verdict: green only if everything that had to run did, and passed.
   close:
-    needs: [build, package, e2e]
+    needs: [plan, build, package, merge, e2e]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "build=${{ needs.build.result }} packages=${{ needs.package.result }} e2e=${{ needs.e2e.result }}"
-          test "${{ needs.build.result }}" = success
-          test "${{ needs.package.result }}" = success
-          test "${{ needs.e2e.result }}" = success
+          echo "scope=$SCOPE plan=${{ needs.plan.result }} build=${{ needs.build.result }} packages=${{ needs.package.result }} merges=${{ needs.merge.result }} e2e=${{ needs.e2e.result }}"
+          ok() { [ "$1" = success ] || [ "$1" = skipped ]; }
+          [ "${{ needs.plan.result }}" = success ]
+          ok "${{ needs.build.result }}"
+          ok "${{ needs.package.result }}"
+          ok "${{ needs.merge.result }}"
+          ok "${{ needs.e2e.result }}"

@@ -44,6 +44,28 @@ Luego, dentro del worktree: `pnpm install`. Un worktree nace **sin** `node_modul
 
 **Nunca** se implementa en el working tree principal: puede haber otra sesión viva en él.
 
+## 1.1 Dos sesiones, un worktree, y ninguna se detiene
+
+Un BUG o un SDD lo llevan **dos sesiones a la vez**, en el mismo worktree y la misma rama:
+
+- **La de implementación** escribe el código. Commitea en local, por ruta, y **nunca empuja**.
+  Sus commits no lanzan nada.
+- **La de tests** escribe los tests. Commitea por ruta y **empuja la rama del worktree**
+  (`git push origin <rama>`; nunca `main`). Ese push lanza solo el workflow `close` en GitHub
+  con lo afectado: los paquetes que la rama cambió respecto a `main`, los que dependen de ellos y
+  los e2e de las apps entre ellos. El push sube también los commits de implementación que haya
+  debajo; lo afectado se mide contra `main`, así que nada se queda sin probar.
+
+**Ninguna sesión se detiene a esperar a GitHub.** La de tests sigue la ejecución en segundo
+plano (`gh run watch <id>` con `run_in_background`) y sigue trabajando; cuando acaba, lee el
+resultado. Si algo falla, lee solo ese log (`gh run view <id> --log-failed`) y lo arregla quien
+sea dueño del fichero: el código, la de implementación; el test, la de tests. Se avisan con
+`SendMessage`. Un push nuevo cancela la ejecución anterior de la rama: es lo que se quiere.
+
+Cada sesión commitea **solo sus ficheros, por ruta** (`git commit -- <rutas>`); nunca
+`git add -A` ni `git commit -a`, que se llevarían el trabajo a medias de la otra. Un push que solo
+toca `docs/` o ficheros `.md` no lanza nada.
+
 ## 2. El bucle de fases
 
 Por cada fase del Task, en su orden:
@@ -51,8 +73,9 @@ Por cada fase del Task, en su orden:
 1. Al inicio de cada fase muestra las fases como **TODOS**.
 2. Implementa **todas** sus tareas. Ninguna depende de fases posteriores; si parece que
    sí, es un fallo del Task y hay que decirlo.
-3. Verifica **una sola vez**: `typecheck` de los paquetes tocados y los tests de lo que cambió
-   en la fase (§4). Nunca el paquete entero ni la suite: eso es del cierre, en GitHub.
+3. Verifica en local solo lo barato: `typecheck` de los paquetes tocados y el fichero de test
+   que escribiste (§4). Los tests de lo afectado corren en GitHub con el push de la sesión de
+   tests (§1.1); la fase no espera a que terminen.
 4. Marca `[x]` cada tarea de la fase y actualiza la línea `Progreso: N / M` del Task.
    Sin esto no hay forma de saber por dónde vamos.
 5. **Commit** con todo lo de la fase, spec y Task actualizados incluidos (§5).
@@ -85,28 +108,29 @@ el suelo es la cifra que da el workflow `close` lanzado sobre `main`
 
 ### Cuánto se corre, y cuándo — la suite completa es cara
 
-La suite entera es inviable en la máquina de Pedro. **En local solo se corren los tests de lo
-que ha cambiado, nunca un paquete entero.** La suite completa, la cobertura y el build corren
-en GitHub, en el workflow `close`.
+La suite entera es inviable en la máquina de Pedro. **Los tests corren en GitHub**, en el
+workflow `close`: en cada push de la sesión de tests, lo afectado; en el cierre, todo. En local
+solo lo que se está escribiendo:
 
-- **Mientras trabajas:** solo el fichero de test que estás escribiendo
+- **Mientras escribes un test:** solo ese fichero
   (`pnpm --filter @fudic/<pkg> exec vitest run test/x.test.ts`).
-- **Al cerrar una fase:** los tests de lo que cambió respecto a `main`, paquete a paquete
-  (`pnpm --filter @fudic/<pkg> exec vitest run --changed main`: corre los tests cambiados y
-  los que importan un fichero cambiado), y `typecheck` de los paquetes tocados. Si algo falla,
-  se arregla y se vuelve a correr **solo lo que falló**.
-- **Ni `pnpm test`, ni `pnpm coverage`, ni `pnpm build`, ni `coverage` de un paquete en
-  local.** Eso es el cierre (§6), y va en GitHub.
+- **Al terminar una fase:** `typecheck` de los paquetes tocados, y el push (sesión de tests).
+- **Ni `pnpm test`, ni `pnpm coverage`, ni `pnpm build`, ni `test` o `coverage` de un paquete
+  entero en local.** Eso lo hace GitHub.
 - Sin pasadas «de confirmación»: si la última ejecución fue verde y no lo has vuelto a tocar,
   no se repite.
 
 Desde la raíz del worktree:
 
 ```sh
-pnpm install                                              # obligatorio al crear el worktree
-pnpm --filter @fudic/<pkg> typecheck                      # tsc --noEmit estricto
-pnpm --filter @fudic/<pkg> exec vitest run --changed main # los tests de lo cambiado
+pnpm install                                               # obligatorio al crear el worktree
+pnpm --filter @fudic/<pkg> typecheck                       # tsc --noEmit estricto
+pnpm --filter @fudic/<pkg> exec vitest run test/x.test.ts  # el test que escribes
 ```
+
+En GitHub (`close`): el build una vez; cada paquete en su máquina, y los lentos (`cli`,
+`workbench`, `typecheck`) partidos en trozos que luego se juntan para la cobertura; los e2e de
+`basic` partidos por variante. El reparto vive en `.github/scripts/close-plan.mjs`.
 
 Si un test necesita el `dist` de otro paquete que cambió, construye **ese** paquete
 (`pnpm --filter @fudic/<pkg> build`), no el monorepo.
@@ -136,7 +160,8 @@ Si hace falta uno, se pide — que es justo lo que debe pasar.
 - **En inglés**, asunto + cuerpo. **Sin** `Co-Authored-By`, firmas ni trailer alguno.
 - Uno **por fase**, y dentro va también la spec/Task que esa fase modificó.
 - Estilo del repo (`git log`): `fix(bug-12): …`, `feat(sdd-26): …`, `docs(sdd-29): …`.
-- **No hagas push.** Se pide explícitamente cuando toca.
+- **Push:** solo la sesión de tests, y solo de la rama del worktree (§1.1). La de implementación
+  no empuja nunca. Nadie empuja a `main`: eso es el merge de Pedro.
 
 ## 6. Cierre
 
@@ -144,11 +169,13 @@ La sección *Cierre* del Task, tarea a tarea. Las tareas de `pnpm typecheck`, `p
 `pnpm build`, la cobertura y los e2e se cumplen con **el workflow `close` en verde en
 GitHub**, no en local:
 
-1. Con todo commiteado, pide a Pedro que empuje la rama (tú no haces push).
-2. `gh workflow run close --ref <rama>`, y sigue la ejecución con `gh run watch`.
-3. Si algo falla: `gh run view <id> --log-failed` (solo el log de lo que falló), arréglalo,
-   comprueba en local solo ese test, commit, Pedro empuja y se lanza de nuevo. Un
-   `gh run rerun` repite el commit viejo: no sirve para un arreglo.
+1. Con todo commiteado por las dos sesiones, se empuja todo (`git push origin <rama>`).
+2. `gh workflow run close --ref <rama>`: a mano corre **todo** (scope `all`), no solo lo
+   afectado. Se sigue en segundo plano con `gh run watch`.
+3. Si algo falla: `gh run view <id> --log-failed` (solo el log de lo que falló), lo arregla el
+   dueño del fichero, comprueba en local solo ese test, commit, push y se lanza de nuevo. Un
+   `gh run rerun` (o «Re-run failed jobs» en la web) repite el commit viejo: no sirve para un
+   arreglo.
 4. Paquetes con deuda: cada paquete deja en su log una línea `COVERAGE <paquete> lines …
    branches … functions … statements …`
    (`gh run view <id> --log | grep "COVERAGE "`). Compárala con el suelo anotado en el Task.
