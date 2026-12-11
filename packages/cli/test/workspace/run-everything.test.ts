@@ -154,7 +154,7 @@ Next
   });
 
   it('has nothing to say of the setup when nothing ran', () => {
-    const opts = { install: false, git: false, pm: 'pnpm' } as NewOptions;
+    const opts = { install: false, git: false, pm: 'pnpm', target: 'static' } as NewOptions;
     expect(setupReport(opts, 'x', { repo: null, workspace: null })).toEqual([]);
   });
 

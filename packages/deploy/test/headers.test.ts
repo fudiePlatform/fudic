@@ -112,6 +112,16 @@ describe('headerPlan: apps under one another', () => {
   });
 });
 
+describe('headerPlan: a header both apps write', () => {
+  it('under the inner base, the inner app’s value; the outer one is not turned off', () => {
+    const inner = app({ id: 'docs', base: '/docs/', root: '/apps/docs', pageHeaders: { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' } });
+    const plan = headerPlan(unit([SITE, inner]));
+    expect(plan.rules.find((r) => r.pattern === '/docs/**')!.headers['X-Content-Type-Options']).toBe('nosniff');
+    expect(headersFor(plan, '/docs/x')).toMatchObject({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' });
+    expect(headersFor(plan, '/docs/x')).not.toHaveProperty('Cache-Control');
+  });
+});
+
 describe('FUD1620 (criterion 19)', () => {
   it('assets.headers writes a header of pageHeaders with another value where a page is', () => {
     const clash = app({

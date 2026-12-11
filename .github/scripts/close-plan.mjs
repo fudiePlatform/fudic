@@ -1,7 +1,11 @@
-// The jobs of the close workflow. Arguments: the JSON of `pnpm -r ls --json --depth -1`, and the
+// The jobs of the close workflow. Arguments: the JSON of `pnpm -r ls --json --depth -1`, the
 // scope: `all`, or `affected` for the packages the branch changed since main and the ones that
-// depend on them. Writes three JSON lists to GITHUB_OUTPUT (the package jobs, the merges of the
-// packages split in parts, the end-to-end jobs) and each list's count.
+// depend on them; and `only`, a list of packages separated by commas or spaces (`deploy,
+// @fudic/config, example-basic`, `@fudic/` may be left out) that runs those and nothing else —
+// not their dependents — to try a change in minutes instead of running what it affects. Writes
+// three JSON lists to GITHUB_OUTPUT (the package jobs, the merges of the packages split in parts,
+// the end-to-end jobs), each list's count, and `build-filter`: the pnpm filters that build only
+// what `only` needs, or nothing for the whole build.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { relative } from 'node:path';
@@ -23,7 +27,7 @@ const INERT = /^(?:docs\/|\.github\/|\.claude\/|tutorials\/)|\.md$/u;
 /** What the branch is measured against; another range only to try this script by hand. */
 const RANGE = process.env['CLOSE_RANGE'] ?? 'origin/main...HEAD';
 
-const [listing, scope = 'all'] = process.argv.slice(2);
+const [listing, scope = 'all', onlyList = ''] = process.argv.slice(2);
 const root = process.cwd();
 const slug = (name) => name.replace(/[@/]/gu, '-').replace(/^-/u, '');
 
@@ -33,7 +37,10 @@ const workspace = JSON.parse(readFileSync(listing, 'utf8'))
   .filter(({ dir }) => dir !== '')
   .map((pkg) => ({ ...pkg, manifest: JSON.parse(readFileSync(`${pkg.dir}/package.json`, 'utf8')) }));
 
-const chosen = scope === 'affected' ? affected() : workspace;
+const asked = onlyList.split(/[\s,]+/u).filter(Boolean);
+const chosen = asked.length > 0 ? only(asked) : scope === 'affected' ? affected() : workspace;
+// With `only`, the build makes what those packages need and no more: each with its dependencies.
+const buildFilter = asked.length > 0 ? chosen.map(({ name }) => `--filter "...${name}"`).join(' ') : '';
 
 const packages = [];
 const merges = [];
@@ -60,7 +67,17 @@ for (const { name, dir, manifest } of chosen) {
 for (const [key, value] of Object.entries({ packages, merges, e2e })) {
   appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${JSON.stringify(value)}\n${key}-count=${value.length}\n`);
 }
-console.log(`scope ${scope}: ${chosen.map((p) => p.name).join(', ') || 'nothing'}`);
+appendFileSync(process.env.GITHUB_OUTPUT, `build-filter=${buildFilter}\n`);
+console.log(`scope ${asked.length > 0 ? 'only' : scope}: ${chosen.map((p) => p.name).join(', ') || 'nothing'}`);
+
+/** The packages `names` names, as written or with `@fudic/` in front; one that names none stops the plan. */
+function only(names) {
+  return names.map((name) => {
+    const pkg = workspace.find((p) => p.name === name || p.name === `@fudic/${name}`);
+    if (pkg === undefined) throw new Error(`only: no package of the workspace is called "${name}"`);
+    return pkg;
+  });
+}
 
 /** The packages holding a file changed since main, and every package that depends on one of them. */
 function affected() {

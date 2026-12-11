@@ -47,7 +47,7 @@ export const adapter = {
     return {
       files: [{ path: project.root + '/wrangler.jsonc', content: '{ "compatibility_date": "2026-12-01" }\\n' }],
       devDependencies: { '@fudic/cloudflare': '0.0.1', wrangler: '4.172.1' },
-      types: ['./worker-configuration.d.ts'],
+      types: ['worker-configuration.d.ts'],
     };
   },
 };
@@ -271,8 +271,9 @@ describe('fudic add <target> (criterion 33)', () => {
     expect(config(fs)['deploy']).toEqual({ target: 'static', group: 'tienda' });
   });
 
-  it('cloudflare: deploy, the adapter’s files, its packages at exact versions, the tsconfig types and the install', async () => {
-    const { fs, root } = appFs({ id: 'demo' }, { 'tsconfig.json': JSON.stringify({ compilerOptions: { strict: true, types: ['node'] } }) });
+  it('cloudflare: deploy, the adapter’s files, its packages at exact versions, the types file in the tsconfig include, and the install', async () => {
+    const tsconfig = '{\n  // mine\n  "compilerOptions": { "strict": true },\n  "include": ["src"]\n}\n';
+    const { fs, root } = appFs({ id: 'demo' }, { 'tsconfig.json': tsconfig });
     installAdapter(root);
     const ran = await cli(fs, 'add', 'cloudflare', '--group', 'tienda');
     expect(ran.err).toBe('');
@@ -282,8 +283,8 @@ describe('fudic add <target> (criterion 33)', () => {
     expect(fs.at('wrangler.jsonc')).toContain('compatibility_date');
     const pkg = JSON.parse(fs.at('package.json')) as { devDependencies: Record<string, string> };
     expect(pkg.devDependencies).toEqual({ '@fudic/cloudflare': '0.0.1', wrangler: '4.172.1' });
-    const ts = JSON.parse(fs.at('tsconfig.json')) as { compilerOptions: { types: string[]; strict: boolean } };
-    expect(ts.compilerOptions).toEqual({ strict: true, types: ['node', './worker-configuration.d.ts'] });
+    // Into the text: the author's comment and layout stay.
+    expect(fs.at('tsconfig.json')).toBe('{\n  // mine\n  "compilerOptions": { "strict": true },\n  "include": ["worker-configuration.d.ts", "src"]\n}\n');
     expect(ran.commands.length).toBe(1);
     expect(ran.out).toContain('deploys to cloudflare: fudic build prepares it, fudic deploy publishes it');
   });
@@ -293,7 +294,7 @@ describe('fudic add <target> (criterion 33)', () => {
       { id: 'demo', deploy: { target: 'cloudflare', cloudflare: { limits: { body: '200mb' } } } },
       {
         'wrangler.jsonc': '{ "mine": true }\n',
-        'tsconfig.json': JSON.stringify({ compilerOptions: { types: ['./worker-configuration.d.ts'] } }),
+        'tsconfig.json': JSON.stringify({ include: ['src', 'worker-configuration.d.ts'] }),
       },
     );
     const pkg = JSON.parse(fs.at('package.json')) as Record<string, unknown>;
@@ -306,6 +307,17 @@ describe('fudic add <target> (criterion 33)', () => {
     expect(fs.at('tsconfig.json')).toBe(tsBefore);
     expect(ran.commands).toEqual([]);
     expect(config(fs)['deploy']).toEqual({ target: 'cloudflare', cloudflare: { limits: { body: '200mb' } } });
+  });
+
+  it('a tsconfig without include, or with an empty one', async () => {
+    const bare = appFs({ id: 'demo' }, { 'tsconfig.json': '{ "compilerOptions": {} }\n' });
+    installAdapter(bare.root);
+    await cli(bare.fs, 'add', 'cloudflare');
+    expect(bare.fs.at('tsconfig.json')).toBe('{ "compilerOptions": {} }\n');
+    const empty = appFs({ id: 'demo' }, { 'tsconfig.json': '{ "include": [] }\n' });
+    installAdapter(empty.root);
+    await cli(empty.fs, 'add', 'cloudflare');
+    expect(empty.fs.at('tsconfig.json')).toBe('{ "include": ["worker-configuration.d.ts"] }\n');
   });
 
   it('another target drops what the old one wrote', async () => {

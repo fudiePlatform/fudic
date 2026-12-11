@@ -2,6 +2,8 @@
 # - A push to an sdd-* or bug-* branch runs what the branch affects: the packages it changed since
 #   main, the ones that depend on them, and the end-to-end suites of the apps among them.
 # - By hand, `gh workflow run close --ref <branch>`, runs everything: the close of a BUG or an SDD.
+#   With `-f only="deploy, config"`, those packages and nothing else, built with what they need:
+#   a change tried in minutes, while the tests are being written.
 # The build runs once and its output is shared; then every package runs its typecheck and its
 # coverage on a machine of its own, the slow ones split in parts. Only the last job, `close`,
 # needs to be read.
@@ -19,6 +21,10 @@ on:
         type: choice
         options: [all, affected]
         default: all
+      only:
+        description: 'These packages and nothing else, not their dependents: "deploy, config, example-basic". Overrides scope.'
+        type: string
+        default: ''
 
 # A second run on the same branch replaces the first. Nothing is lost: what is affected is
 # measured against main, so the latest run covers every commit before it.
@@ -41,6 +47,7 @@ jobs:
       merges-count: ${{ steps.list.outputs.merges-count }}
       e2e: ${{ steps.list.outputs.e2e }}
       e2e-count: ${{ steps.list.outputs.e2e-count }}
+      build-filter: ${{ steps.list.outputs.build-filter }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -50,7 +57,9 @@ jobs:
       - id: list
         run: |
           pnpm -r ls --json --depth -1 > "$RUNNER_TEMP/ws.json"
-          node .github/scripts/close-plan.mjs "$RUNNER_TEMP/ws.json" "$SCOPE"
+          node .github/scripts/close-plan.mjs "$RUNNER_TEMP/ws.json" "$SCOPE" "$ONLY"
+        env:
+          ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.only || '' }}
 
   # `pnpm build` once. Everything git ignores except dependencies and reports is what the build
   # made (dist, runtime, bundles, vendored binaries), and it travels to the other jobs as one archive.
@@ -66,7 +75,11 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      # With `only`, what those packages need; otherwise the whole build.
+      - run: |
+          if [ -n "$FILTER" ]; then eval "pnpm $FILTER build"; else pnpm build; fi
+        env:
+          FILTER: ${{ needs.plan.outputs.build-filter }}
       - name: Pack the build output
         run: |
           git ls-files -z --others --ignored --exclude-standard --directory \

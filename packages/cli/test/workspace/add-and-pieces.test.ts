@@ -263,7 +263,7 @@ describe('parsing fudic add', () => {
       hints: ['the locales are those of fudic add i18n --locales es,en'],
     });
     expect(parseArgs(['add', 'i18n', '--locales', 'es,en'])).toMatchObject({ kind: 'add', module: 'i18n', opts: { locales: ['es', 'en'] } });
-    expect(parseArgs(['add', 'ui', '--zz'])).toMatchObject({ kind: 'error', hints: ['it takes: --project, --locales, --site, --only, --dry-run, --force'] });
+    expect(parseArgs(['add', 'ui', '--zz'])).toMatchObject({ kind: 'error', hints: ['it takes: --project, --locales, --site, --only, --group, --dry-run, --force'] });
   });
 });
 

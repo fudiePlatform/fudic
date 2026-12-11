@@ -271,11 +271,12 @@ describe('fudic new', () => {
 
   it('rejects an unknown adapter and writes nothing (§6.11)', async () => {
     const fs = new MemoryFs({}, CWD);
-    const plan = await planNew('demo', options({ target: 'cloudflare' }), fs);
+    // cloudflare has one since SDD-92: a target nobody publishes.
+    const plan = await planNew('demo', options({ target: 'netlifyy' }), fs);
     expect(plan.changes).toEqual([]);
     expect(plan.commands).toEqual([]);
     expect(plan.errors.map((e) => e.code)).toEqual(['FUD0447']);
-    expect(plan.errors[0]!.message).toContain("adapter 'cloudflare' is not available");
+    expect(plan.errors[0]!.message).toContain("adapter 'netlifyy' is not available; installed adapters: static, cloudflare");
 
     const runner = new RecordingRunner();
     await apply(plan, options(), fs, runner);
