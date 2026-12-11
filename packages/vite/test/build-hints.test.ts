@@ -96,16 +96,15 @@ describe('the early hints in the route manifest (criterion 30)', () => {
     manifest = await built({});
   }, 120_000);
 
-  it('a page that hydrates: its sheet and what `main` imports; not the two entries', () => {
+  it('a page that hydrates: its sheet, `main` first and what it imports; not `boot`', () => {
     const hints = hintsOf(manifest, '/')!;
     expect(hints[0]).toMatch(/^<\/assets\/site-[\w-]+\.css>; rel=preload; as=style$/u);
-    // SDD-93 §3.4: `boot` and `main` carry an `integrity` a `Link` cannot, so a hint of either
-    // is a second download; the head asks for both at once.
+    // SDD-93 §3.4: `main` heads what starts the capturer, as the head names it.
+    expect(hints[1]).toMatch(new RegExp(`^</fudic-main-[^>]+-${manifest.build}\\.js>; rel=modulepreload$`, 'u'));
     expect(hints.some((h) => h.includes('fudic-boot-'))).toBe(false);
-    expect(hints.some((h) => h.includes('fudic-main-'))).toBe(false);
     // Here the runtime is bundled into the app (the test aliases it to `dist`), so what `main`
     // imports are chunks of the bundle; a linked runtime puts its `/_fudic/` pieces here instead.
-    const imported = hints.slice(1);
+    const imported = hints.slice(2);
     expect(imported.length).toBeGreaterThan(0);
     for (const hint of imported) {
       expect(hint).toMatch(/^<\/assets\/[^>]+\.js>; rel=modulepreload(?:; fetchpriority=low)?$/u);

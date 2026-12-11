@@ -46,7 +46,7 @@ describe('what the manifest carries', () => {
   it('each file by name, and the rules of assets.headers most specific first', () => {
     const headers = manifestHeadersOf(app().config);
     expect(headers.page['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
-    expect(headers.page['Content-Security-Policy']).toContain("script-src 'nonce-{nonce}' 'strict-dynamic'");
+    expect(headers.page['Content-Security-Policy']).toContain("script-src 'self' 'nonce-{nonce}'");
     expect(headers.sw).toEqual({ 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-eval'" });
     expect(headers.assets.map((rule) => rule.pattern)).toEqual(['/fudic-main-*.js', '/fudic-boot-*.js', '/assets/**', '/_fudic/**', '/**']);
   });

@@ -408,8 +408,9 @@ describe('SDD-93: what a page loads, named once', () => {
       expect(head.some((u) => u.includes('/core/hydrate.js')), file).toBe(true);
       expect(low.some((u) => u.includes('/core/start.js')), file).toBe(true);
       expect(hinted(pattern), file).toEqual([...head, ...low.map((u) => `${u} low`)]);
-      // Neither entry: their `<script>` carries an `integrity` a `Link` cannot.
-      expect(hinted(pattern).some((u) => u.includes('fudic-main-') || u.includes('fudic-boot-')), file).toBe(false);
+      // `main` heads both lists, as the coordinator it is; `boot` is in neither.
+      expect(head[0], file).toBe(mainOf(file));
+      expect(hinted(pattern).some((u) => u.includes('fudic-boot-')), file).toBe(false);
       // No URL twice, across both lists.
       expect(new Set([...head, ...low]).size, file).toBe(head.length + low.length);
     }

@@ -466,6 +466,25 @@ describe('a library on top of another library', () => {
   <template shadowrootmode="open"><u>@label</u></template>
 </base-mark>
 `,
+        // An import by URL stays an import by URL, in both halves: it is nobody's to bundle.
+        'libs/base/src/base-cdn.fud': `@code {
+  import { greet } from "https://cdn.example.test/greet.js";
+  function go(): void { greet(); }
+}
+
+<base-cdn>
+  <template shadowrootmode="open"><a @click="@go">cdn</a></template>
+</base-cdn>
+`,
+        // And one the page paints from, which the render keeps by URL too.
+        'libs/base/src/base-remote.fud': `@code {
+  import { label } from "https://cdn.example.test/label.js";
+}
+
+<base-remote>
+  <template shadowrootmode="open"><span>@label</span></template>
+</base-remote>
+`,
         // A library with browser modules and no component: only `m/`.
         'libs/kit/package.json': json({ name: '@acme/kit', type: 'module', exports: { './*': './src/*.ts' } }),
         'libs/kit/fudic.json': json({ kind: 'lib', prefix: 'kit' }),
@@ -498,6 +517,15 @@ describe('a library on top of another library', () => {
     // Each render that uses the shared chunk names it in its requires.
     const shared = names.find((n) => n.startsWith(`${base}r/c/`))!;
     expect(file(`${base}r/base-tag.js`)).toContain(shared.slice(shared.lastIndexOf('/') + 1));
+  });
+
+  it('an import by URL is left as it is in the hydration, and the render builds without it', () => {
+    const base = folder('base');
+    expect(file(`${base}h/base-cdn.js`)).toContain('https://cdn.example.test/greet.js');
+    // Only a handler reads it, and the render keeps nothing the page does not paint.
+    expect(file(`${base}r/base-cdn.js`)).not.toContain('https://cdn.example.test/greet.js');
+    // What the page paints from, the render requires by URL as it was written.
+    expect(file(`${base}r/base-remote.js`)).toContain('https://cdn.example.test/label.js');
   });
 
   it('a library of modules alone publishes its m/ and nothing else', () => {
