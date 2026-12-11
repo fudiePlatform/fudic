@@ -7,7 +7,7 @@
   "scripts": {
     "apps": "pnpm --filter @fudic/example-tienda build && pnpm --filter @fudic/example-admin build",
     "serve": "node serve.mjs",
-    "test:e2e": "pnpm apps && playwright test"
+    "test:e2e": "node e2e.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.62.0"

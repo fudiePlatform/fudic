@@ -6,14 +6,16 @@
  * rule, its error page and the routes of `error-pages`. `tienda` depends on `ui` too, and paints
  * with its own page: the app's own wins.
  *
- * Each app is served by its own `vite preview` (see `playwright.config.ts`); every path the
- * browser asks is recorded, so where a call went is read, not assumed.
+ * Each app is served by its own `vite preview` (see `playwright.config.ts`), or both by one
+ * `fudic preview` on Cloudflare; every path the browser asks is recorded, so where a call went is
+ * read, not assumed.
  */
 
 import { test, expect, type Page } from '@playwright/test';
-/** The two `vite preview` servers of `playwright.config.ts`. */
-const ADMIN = 'http://localhost:4374';
-const TIENDA = 'http://localhost:4375';
+/** The two `vite preview` servers of `playwright.config.ts`, or the one origin of Cloudflare. */
+const ORIGIN = process.env['FUDIC_E2E_ORIGIN'];
+const ADMIN = ORIGIN ?? 'http://localhost:4374';
+const TIENDA = ORIGIN ?? 'http://localhost:4375';
 
 /** Every path the page asks for, from now on. */
 function asked(page: Page): string[] {
