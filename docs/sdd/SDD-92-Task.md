@@ -20,6 +20,8 @@
 - [x] **2. El módulo en línea de una página estática** (`@fudic/transport`, `static-page.ts`): un
   cargador que lo crea con su texto, por `createScript`; hash del texto y del cargador;
   `async = false` antes de los atributos. Tests al 100 %; probado en Chrome, Edge y Firefox.
+  Sustituido por SDD-93 §8.2: sin cargador, el módulo en línea por su hash y lo que importa por
+  `'self'`.
 - [x] **3. Los e2e de `examples/basic`**: cabeceras (nonce en `/sesion/luis`; la estática con
   hashes, `ETag` y `304`) y `forms` (la cuenta de envíos se espera, por BUG-62).
 
