@@ -46,15 +46,25 @@ export function explanationFile(code: FudCode, dir: string = explanationsDir()):
 const SHAPE =
   /^# FUD\d{4} — (.+)\n\*\*(error|warning|info|hint|retired)\*\*\n\n([\s\S]*?)(?:\n\*\*(Fix|Replaced by):\*\* (.*))?$/u;
 
-/** Reads and splits a code's .md. Undefined for a code with no .md. Never throws. */
-export function explain(code: string, dir: string = explanationsDir()): Explanation | undefined {
+/**
+ * Reads and splits a code's .md, from the folder `from` or from the catalog already loaded
+ * (`EXPLANATIONS` of `@fudic/diagnostics/explanations`, for a server with no disk). Undefined for a
+ * code with no .md. Never throws.
+ */
+export function explain(code: string, from: string | Readonly<Record<string, string>> = explanationsDir()): Explanation | undefined {
   // The code may come from a caller that is not the compiler: it never becomes a path unchecked.
   if (!/^FUD\d{4}$/u.test(code)) return undefined;
   let text: string;
-  try {
-    text = readFileSync(explanationFile(code as FudCode, dir), 'utf8');
-  } catch {
-    return undefined;
+  if (typeof from !== 'string') {
+    const found = Object.hasOwn(from, code) ? from[code] : undefined;
+    if (found === undefined) return undefined;
+    text = found;
+  } else {
+    try {
+      text = readFileSync(explanationFile(code as FudCode, from), 'utf8');
+    } catch {
+      return undefined;
+    }
   }
   const m = SHAPE.exec(text.replace(/\r\n/gu, '\n').trimEnd());
   if (m === null) return undefined;
