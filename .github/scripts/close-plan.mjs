@@ -40,7 +40,7 @@ const workspace = JSON.parse(readFileSync(listing, 'utf8'))
 const asked = onlyList.split(/[\s,]+/u).filter(Boolean);
 const chosen = asked.length > 0 ? only(asked) : scope === 'affected' ? affected() : workspace;
 // With `only`, the build makes what those packages need and no more: each with its dependencies.
-const buildFilter = asked.length > 0 ? chosen.map(({ name }) => `--filter "...${name}"`).join(' ') : '';
+const buildFilter = asked.length > 0 ? chosen.map(({ name }) => `--filter "${name}..."`).join(' ') : '';
 
 const packages = [];
 const merges = [];
