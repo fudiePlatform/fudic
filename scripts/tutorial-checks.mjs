@@ -467,6 +467,18 @@ export const CHECKS = {
       headers: { link: '/assets/inter-tight-wght-400-600-' },
     },
     { path: '/report', headers: { link: 'rel=preload; as=font; type="font/woff2"; crossorigin' } },
+    {
+      path: '/',
+      headers: { link: 'crossorigin, </fudic-main-' },
+    },
+    {
+      path: '/',
+      headers: { link: '/core/hydrate.js>; rel=modulepreload, </_fudic/' },
+    },
+    {
+      path: '/',
+      headers: { link: '/core/start.js>; rel=modulepreload; fetchpriority=low' },
+    },
   ],
   'first-form': [
     {
@@ -837,7 +849,7 @@ export const CHECKS = {
     {
       path: '/',
       headers: {
-        'content-security-policy': "default-src 'none'; script-src 'sha256-",
+        'content-security-policy': "default-src 'none'; script-src 'self' 'sha256-",
       },
       findings: ['128'],
     },
@@ -845,9 +857,9 @@ export const CHECKS = {
     { path: '/', headers: { 'content-security-policy': "form-action 'self'" }, findings: ['128'] },
     {
       path: '/',
-      contains: ['<h1>Home</h1><script>(function(){', 'u="/hello.js"'],
-      absent: ['nonce=', '<script type="module" src="/hello.js">'],
-      findings: ['97', '107'],
+      contains: ['</div><script type="module" src="/hello.js"></script></main>'],
+      absent: ['nonce=', 'integrity=', "'strict-dynamic'", 'fudic.trusted-types'],
+      findings: ['107'],
     },
     { path: '/', request: { 'if-none-match': '@etag' }, status: 304, findings: ['107'] },
   ],

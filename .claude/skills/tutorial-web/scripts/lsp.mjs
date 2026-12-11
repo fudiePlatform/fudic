@@ -18,7 +18,9 @@ const uri = pathToFileURL(file).href;
 await req('initialize', { processId: process.pid, rootUri: pathToFileURL(root).href, capabilities: { textDocument: { codeAction: { codeActionLiteralSupport: { codeActionKind: { valueSet: ['quickfix', ''] } } } } }, workspaceFolders: [{ uri: pathToFileURL(root).href, name: 'app' }] });
 send({ method: 'initialized', params: {} });
 const diags = new Promise((r) => { onDiag = r; });
-send({ method: 'textDocument/didOpen', params: { textDocument: { uri, languageId: 'fud', version: 1, text: readFileSync(file, 'utf8') } } });
+// The language the editor gives each kind of file: a `.headers` file is only checked as `fudheaders`.
+const languageId = file.endsWith('.headers') ? 'fudheaders' : file.endsWith('.fudapi') ? 'fudapi' : file.endsWith('.fudspec') ? 'fudspec' : 'fudic';
+send({ method: 'textDocument/didOpen', params: { textDocument: { uri, languageId, version: 1, text: readFileSync(file, 'utf8') } } });
 const ds = await Promise.race([diags, new Promise((r) => setTimeout(() => r([]), 30000))]);
 for (const d of ds) console.log('DIAG', d.code, d.severity, JSON.stringify(d.range), d.message);
 if (ds[0]) { const acts = await req('textDocument/codeAction', { textDocument: { uri }, range: ds[0].range, context: { diagnostics: ds } }); for (const a of acts || []) console.log('ACTION', a.kind, '|', a.title, a.edit ? JSON.stringify(a.edit).slice(0, 300) : ''); }
