@@ -1,0 +1,76 @@
+# The hunt for tests that fail now and then: the suites that drive a real browser, run several
+# times over at once, each on a machine of its own. A test that fails in any run is named in the
+# last job. Started by hand: `gh workflow run hunt --ref main` (optionally `-f times=5`).
+name: hunt
+
+on:
+  workflow_dispatch:
+    inputs:
+      times:
+        description: 'How many times each suite runs.'
+        default: '5'
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      runs: ${{ steps.runs.outputs.runs }}
+    steps:
+      - id: runs
+        run: echo "runs=$(seq -s, 1 ${{ inputs.times }} | sed 's/^/[/;s/$/]/')" >> "$GITHUB_OUTPUT"
+
+  # `pnpm build` once, shared as in the close workflow.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Pack the build output
+        run: |
+          git ls-files -z --others --ignored --exclude-standard --directory \
+            | grep -zv -e 'node_modules/' -e 'coverage/' -e 'test-results/' -e 'playwright-report/' \
+            | tar --null -czf "$RUNNER_TEMP/build.tgz" -T -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: ${{ runner.temp }}/build.tgz
+          retention-days: 1
+
+  hunt:
+    needs: [plan, build]
+    strategy:
+      fail-fast: false
+      matrix:
+        run: ${{ fromJSON(needs.plan.outputs.runs) }}
+        suite:
+          - { label: 'terms', command: 'pnpm --filter @fudic/terms test' }
+          - { label: 'workbench 1/3', command: 'pnpm --filter @fudic/workbench exec vitest run --shard=1/3' }
+          - { label: 'workbench 2/3', command: 'pnpm --filter @fudic/workbench exec vitest run --shard=2/3' }
+          - { label: 'workbench 3/3', command: 'pnpm --filter @fudic/workbench exec vitest run --shard=3/3' }
+          - { label: 'e2e basic preview 1/2', command: 'pnpm --filter @fudic/example-basic test:e2e --project=preview --shard=1/2' }
+          - { label: 'e2e basic preview 2/2', command: 'pnpm --filter @fudic/example-basic test:e2e --project=preview --shard=2/2' }
+          - { label: 'e2e basic dev', command: 'pnpm --filter @fudic/example-basic test:e2e --project=dev' }
+          - { label: 'e2e basic nosw', command: 'pnpm --filter @fudic/example-basic test:e2e --project=nosw' }
+          - { label: 'e2e workspace', command: 'pnpm --filter @fudic/example-workspace test:e2e' }
+    name: ${{ matrix.suite.label }} · run ${{ matrix.run }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v7
+        with:
+          name: build
+          path: ${{ runner.temp }}
+      - run: tar -xzf "$RUNNER_TEMP/build.tgz"
+      - run: ${{ matrix.suite.command }}
