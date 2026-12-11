@@ -54,13 +54,20 @@ Un BUG o un SDD lo llevan **dos sesiones a la vez**, en el mismo worktree y la m
   (`git push origin <rama>`; nunca `main`). Ese push lanza solo el workflow `close` en GitHub
   con lo afectado: los paquetes que la rama cambió respecto a `main`, los que dependen de ellos y
   los e2e de las apps entre ellos. El push sube también los commits de implementación que haya
-  debajo; lo afectado se mide contra `main`, así que nada se queda sin probar.
+  debajo; lo afectado se mide contra `main`, así que nada se queda sin probar. Ojo: el push solo
+  lanza `close` en ramas `sdd-*` o `bug-*`; la `worktree-…` que crea `EnterWorktree` no lo lanza,
+  y ahí se lanza a mano (`gh workflow run close --ref <rama>`, con `-f only="pkg, pkg"` para
+  unos paquetes sin sus dependientes).
 
 **Ninguna sesión se detiene a esperar a GitHub.** La de tests sigue la ejecución en segundo
 plano (`gh run watch <id>` con `run_in_background`) y sigue trabajando; cuando acaba, lee el
 resultado. Si algo falla, lee solo ese log (`gh run view <id> --log-failed`) y lo arregla quien
 sea dueño del fichero: el código, la de implementación; el test, la de tests. Se avisan con
 `SendMessage`. Un push nuevo cancela la ejecución anterior de la rama: es lo que se quiere.
+
+**`close` no es para iterar.** Cada vuelta construye todo y espera a los paquetes lentos: unos
+10 minutos. Un fallo se arregla y se comprueba **en local** (§4, «Iterar sobre un fallo»), y en
+GitHub solo se vuelve a lanzar cuando se cree que todo está verde. Nunca un `close` por arreglo.
 
 Cada sesión commitea **solo sus ficheros, por ruta** (`git commit -- <rutas>`); nunca
 `git add -A` ni `git commit -a`, que se llevarían el trabajo a medias de la otra. Un push que solo
@@ -99,7 +106,8 @@ referencia al § afectado, y espera decisión. No lo arregles por tu cuenta.
 - Nada de `/* v8 ignore */` para llegar al número. Si una rama no se puede provocar, o
   sobra código o falta un test.
 
-La cobertura de un paquete se mide **en GitHub**, no en local (§4). Para un paquete con deuda,
+La cobertura de un paquete **ligero** (§4) se mide en local mientras se trabaja: tarda segundos
+y es donde más falla un cierre. La de los pesados, en GitHub. Para un paquete con deuda,
 el suelo es la cifra que da el workflow `close` lanzado sobre `main`
 (`gh workflow run close --ref main`); en el cierre se compara contra ese suelo, no contra el
 `thresholds` del `vitest.config`.
@@ -115,10 +123,24 @@ solo lo que se está escribiendo:
 - **Mientras escribes un test:** solo ese fichero
   (`pnpm --filter @fudic/<pkg> exec vitest run test/x.test.ts`).
 - **Al terminar una fase:** `typecheck` de los paquetes tocados, y el push (sesión de tests).
-- **Ni `pnpm test`, ni `pnpm coverage`, ni `pnpm build`, ni `test` o `coverage` de un paquete
-  entero en local.** Eso lo hace GitHub.
+- **Un paquete ligero, entero en local:** `test` y `coverage` de los que tardan menos de un
+  minuto (`deploy`, `cloudflare`, `diagnostics`, `config`, `http`, `server`… y cualquier paquete
+  nuevo). Se pasa su `coverage` antes de dar por hecha una fase que lo toca.
+- **Nunca en local:** `pnpm test`, `pnpm coverage`, `pnpm build` del monorepo, ni `test` o
+  `coverage` entero de un paquete pesado (`cli`, `vite`, `mcp`, `workbench`, `compiler`,
+  `typecheck`, `language-server`). Eso lo hace GitHub.
 - Sin pasadas «de confirmación»: si la última ejecución fue verde y no lo has vuelto a tocar,
   no se repite.
+
+### Iterar sobre un fallo — en local, no en GitHub
+
+1. Un `close` da **la lista entera** de lo que falla. Se lee cada job en cuanto acaba
+   (`gh run view <id> --json jobs`, y `gh run view --job <job-id> --log-failed`), sin esperar a
+   los lentos: un fallo de un paquete rápido se arregla mientras los demás corren.
+2. Cada fallo se reproduce y se comprueba en local: su fichero de test; en un paquete ligero, su
+   `coverage` entero; en uno pesado, el fichero que falla y, si es cobertura, solo los tests de
+   ese fichero de código con `--coverage --coverage.include=src/<fichero>.ts`.
+3. Con **todos** los fallos arreglados y comprobados así, commit, push y **un** `close`.
 
 Desde la raíz del worktree:
 
@@ -172,8 +194,8 @@ GitHub**, no en local:
 1. Con todo commiteado por las dos sesiones, se empuja todo (`git push origin <rama>`).
 2. `gh workflow run close --ref <rama>`: a mano corre **todo** (scope `all`), no solo lo
    afectado. Se sigue en segundo plano con `gh run watch`.
-3. Si algo falla: `gh run view <id> --log-failed` (solo el log de lo que falló), lo arregla el
-   dueño del fichero, comprueba en local solo ese test, commit, push y se lanza de nuevo. Un
+3. Si algo falla: se arreglan **todos** los fallos en local como dice §4 («Iterar sobre un
+   fallo»), cada uno su dueño, y solo entonces commit, push y un `close` nuevo. Un
    `gh run rerun` (o «Re-run failed jobs» en la web) repite el commit viejo: no sirve para un
    arreglo.
 4. Paquetes con deuda: cada paquete deja en su log una línea `COVERAGE <paquete> lines …
