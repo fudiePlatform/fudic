@@ -23,9 +23,13 @@ packages:
 # `vsce publish` does. The extension only ever runs `vsce package` (SDD-25 §4.5), and
 # publishing is explicitly out of scope (§7). Compiling native code for a command the repo
 # does not run buys nothing and can fail the install on a machine without a toolchain.
+# `esbuild` and `workerd` come with Wrangler (@fudic/cloudflare, SDD-92): each installs the binary
+# of its platform, which `wrangler dev` and `wrangler deploy --dry-run` run.
 allowBuilds:
   '@vscode/vsce-sign': false
+  esbuild: true
   keytar: false
+  workerd: true
 
 # pnpm >=10 blocks dependency build scripts unless allowlisted here.
 # oxc-parser ships a native NAPI binary and needs its build step. Since pnpm 11

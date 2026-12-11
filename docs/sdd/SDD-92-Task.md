@@ -5,7 +5,7 @@
 > `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
 > la web de fudic · documentación y un tutorial
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 22 / 49 — `Listo` (2026-12-10).
+> **Progreso:** 26 / 49 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que vale para cualquier host: la página `ssg` terminada en el build y el
 > servidor que solo lleva lo que se pinta en cada petición (fase 1). Después lo común a todo
@@ -73,15 +73,15 @@
 
 ## Fase 3 — Cloudflare: lo que corre en el Worker (`@fudic/cloudflare/worker`)
 
-- [ ] **23. `@fudic/cloudflare`**, paquete nuevo con umbrales al 100 %; `@fudic/cloudflare/worker` se
+- [x] **23. `@fudic/cloudflare`**, paquete nuevo con umbrales al 100 %; `@fudic/cloudflare/worker` se
   prueba en `workerd` y cuenta.
-- [ ] **24. `createWorker`** (§4.5): la app por el `base` más largo, `fetch` y `notFound`; el servidor
+- [x] **24. `createWorker`** (§4.5): la app por el `base` más largo, `fetch` y `notFound`; el servidor
   una vez por isolate; `prerendered` por `env.ASSETS` para las no estáticas; el secreto de
   `process.env`; `onWarning` sin `FUD1604` (criterio 30); los servidores y los módulos de sus rutas,
   cargados en el ámbito global de `worker.mjs`, no en la primera petición.
-- [ ] **25. `r2Spool`** (§4.6): partes de 10 MB, el `File` que lee al usarse, `release` también tras
+- [x] **25. `r2Spool`** (§4.6): partes de 10 MB, el `File` que lee al usarse, `release` también tras
   un error a mitad (criterio 28).
-- [ ] **26. `@fudic/cloudflare/dev`**: `env` de `getPlatformProxy` con el fichero de Wrangler
+- [x] **26. `@fudic/cloudflare/dev`**: `env` de `getPlatformProxy` con el fichero de Wrangler
   (criterio 29).
 
 ## Fase 4 — Cloudflare: el adaptador en Node (`@fudic/cloudflare`)

@@ -1,0 +1,78 @@
+{
+  "name": "@fudic/cloudflare",
+  "version": "0.0.1",
+  "description": "Deploys a fudic app to Cloudflare Workers: its files from Cloudflare's cache, and a Worker for what is not a file.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Pedro Hurtado",
+  "homepage": "https://github.com/fudiePlatform/fudic/tree/main/packages/cloudflare#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fudiePlatform/fudic.git",
+    "directory": "packages/cloudflare"
+  },
+  "bugs": {
+    "url": "https://github.com/fudiePlatform/fudic/issues"
+  },
+  "keywords": [
+    "fudic",
+    "fudie",
+    "cloudflare",
+    "workers",
+    "deploy",
+    "adapter"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "worker": ["./dist/worker/index.d.ts"],
+      "dev": ["./dist/dev/index.d.ts"]
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./worker": {
+      "types": "./dist/worker/index.d.ts",
+      "import": "./dist/worker/index.js"
+    },
+    "./dev": {
+      "types": "./dist/dev/index.d.ts",
+      "import": "./dist/dev/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@fudic/deploy": "workspace:*",
+    "@fudic/diagnostics": "workspace:*",
+    "@fudic/http": "workspace:*",
+    "@fudic/server": "workspace:*"
+  },
+  "peerDependencies": {
+    "wrangler": "4.172.1"
+  },
+  "devDependencies": {
+    "@fudic/config": "workspace:*",
+    "@fudic/tsconfig": "workspace:*",
+    "@types/node": "22.20.0",
+    "wrangler": "4.172.1"
+  }
+}

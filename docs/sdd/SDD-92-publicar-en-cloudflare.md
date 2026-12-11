@@ -660,3 +660,16 @@ Nada.
   detrás del proxy.
 - **Con `prerender: false` tampoco se escriben las rutas con `paths()` en `lazy`** (hallazgo de
   la sesión de tests): ninguna página sale del build.
+- **`createWorker(apps, env)`** recibe el `env` de `cloudflare:workers` (lo importa `worker.mjs`),
+  y devuelve `{ fetch, ready }`: `ready` se cumple con los módulos de todas las rutas que se
+  pintan, y `worker.mjs` lo espera en su nivel superior (`await worker.ready`), que es el arranque.
+  Cada `AppModule` lleva su `base` y `uploads` de `deploy.json`. Lo que ninguna app responde, un
+  `404` de texto.
+- **`r2Spool(bucket)`** acepta cualquier objeto con la forma de `R2Bucket` que usa (`put`, `get`,
+  `delete`, `createMultipartUpload`). Un fichero de una sola parte va con un `put`; uno mayor, por
+  multiparte con partes iguales de 10 MB, como pide R2. El `File` es una subclase de `File` cuyos
+  `size`, `stream()`, `arrayBuffer()`, `text()`, `bytes()` y `slice()` leen de R2 por rango.
+- **`@fudic/cloudflare/dev`** toma el fichero de Wrangler de la app (`wranglerFileOf`: el suyo o
+  `wrangler.<group>.jsonc` subiendo hasta la raíz) y `getPlatformProxy` con `persist`.
+- **`wrangler` va como `peerDependency` exacta** de `@fudic/cloudflare` (4.172.1, la medida), y
+  `esbuild` y `workerd` se permiten en `allowBuilds`: Wrangler instala sus binarios.
