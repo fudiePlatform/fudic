@@ -151,6 +151,15 @@ importers:
 
   examples/workspace:
     devDependencies:
+      '@fudic/cli':
+        specifier: workspace:*
+        version: link:../../packages/cli
+      '@fudic/example-admin':
+        specifier: workspace:*
+        version: link:apps/admin
+      '@fudic/example-tienda':
+        specifier: workspace:*
+        version: link:apps/tienda
       '@playwright/test':
         specifier: 1.62.0
         version: 1.62.0

@@ -10,6 +10,9 @@
     "test:e2e": "node e2e.mjs"
   },
   "devDependencies": {
+    "@fudic/cli": "workspace:*",
+    "@fudic/example-admin": "workspace:*",
+    "@fudic/example-tienda": "workspace:*",
     "@playwright/test": "1.62.0"
   }
 }
