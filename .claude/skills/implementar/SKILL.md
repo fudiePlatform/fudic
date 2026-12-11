@@ -51,8 +51,8 @@ Por cada fase del Task, en su orden:
 1. Al inicio de cada fase muestra las fases como **TODOS**.
 2. Implementa **todas** sus tareas. Ninguna depende de fases posteriores; si parece que
    sí, es un fallo del Task y hay que decirlo.
-3. Verifica **una sola vez**: `typecheck` + `coverage` de los paquetes tocados (§4). Nunca
-   `test` y luego `coverage`: la cobertura ya corre todos los tests.
+3. Verifica **una sola vez**: `typecheck` de los paquetes tocados y los tests de lo que cambió
+   en la fase (§4). Nunca el paquete entero ni la suite: eso es del cierre, en GitHub.
 4. Marca `[x]` cada tarea de la fase y actualiza la línea `Progreso: N / M` del Task.
    Sin esto no hay forma de saber por dónde vamos.
 5. **Commit** con todo lo de la fase, spec y Task actualizados incluidos (§5).
@@ -76,41 +76,40 @@ referencia al § afectado, y espera decisión. No lo arregles por tu cuenta.
 - Nada de `/* v8 ignore */` para llegar al número. Si una rama no se puede provocar, o
   sobra código o falta un test.
 
-Antes de tocar un paquete con deuda, **mide el suelo**: `pnpm --filter <pkg> coverage` y
-anota las cuatro cifras. Al cerrar la fase se compara contra ese suelo, no contra el
+La cobertura de un paquete se mide **en GitHub**, no en local (§4). Para un paquete con deuda,
+el suelo es la cifra que da el workflow `cierre` lanzado sobre `main`
+(`gh workflow run cierre --ref main`); en el cierre se compara contra ese suelo, no contra el
 `thresholds` del `vitest.config`.
 
 ## 4. Comandos
 
 ### Cuánto se corre, y cuándo — la suite completa es cara
 
-La suite entera tarda mucho y se corre en serie. Correrla tres o cuatro veces por fase hace
-inviable cerrar nada. Por eso:
+La suite entera es inviable en la máquina de Pedro. **En local solo se corren los tests de lo
+que ha cambiado, nunca un paquete entero.** La suite completa, la cobertura y el build corren
+en GitHub, en el workflow `cierre`.
 
 - **Mientras trabajas:** solo el fichero de test que estás escribiendo
   (`pnpm --filter @fudic/<pkg> exec vitest run test/x.test.ts`).
-- **Al cerrar una fase:** una pasada de `pnpm --filter @fudic/<pkg> coverage` por cada paquete
-  tocado y por los que dependen de lo que cambió en su API pública (no de todo el monorepo), y
-  `typecheck` de esos mismos. Si algo falla, se arregla y se vuelve a correr **solo lo que
-  falló** (el fichero, luego su paquete), no todo.
-- **La suite completa** (`pnpm test` / `pnpm coverage`) y `pnpm build`: **una sola vez, en el
-  cierre del BUG/SDD.** Nunca al cerrar una fase intermedia. Si falla, se reintenta solo el
-  paquete roto.
-- Sin pasadas «de confirmación»: si la última ejecución de un paquete fue verde y no lo has
-  vuelto a tocar, no se repite.
+- **Al cerrar una fase:** los tests de lo que cambió respecto a `main`, paquete a paquete
+  (`pnpm --filter @fudic/<pkg> exec vitest run --changed main`: corre los tests cambiados y
+  los que importan un fichero cambiado), y `typecheck` de los paquetes tocados. Si algo falla,
+  se arregla y se vuelve a correr **solo lo que falló**.
+- **Ni `pnpm test`, ni `pnpm coverage`, ni `pnpm build`, ni `coverage` de un paquete en
+  local.** Eso es el cierre (§6), y va en GitHub.
+- Sin pasadas «de confirmación»: si la última ejecución fue verde y no lo has vuelto a tocar,
+  no se repite.
 
 Desde la raíz del worktree:
 
 ```sh
-pnpm install      # obligatorio al crear el worktree
-pnpm typecheck    # tsc --noEmit estricto, todos los paquetes
-pnpm test         # vitest run
-pnpm build        # incluye examples/basic: si el ejemplo se rompe, el build falla
-pnpm coverage
+pnpm install                                              # obligatorio al crear el worktree
+pnpm --filter @fudic/<pkg> typecheck                      # tsc --noEmit estricto
+pnpm --filter @fudic/<pkg> exec vitest run --changed main # los tests de lo cambiado
 ```
 
-Acotado a un paquete: `pnpm --filter @fudic/<pkg> <script>` — `test`, `test:watch`,
-`typecheck`, `build`, `coverage`.
+Si un test necesita el `dist` de otro paquete que cambió, construye **ese** paquete
+(`pnpm --filter @fudic/<pkg> build`), no el monorepo.
 
 Paquetes: `cli` `compiler` `core` `dom` `formatter` `language-core` `language-server`
 `ssr` `transport` `vite` (+ `fudic-vscode`, `@fudic/example-basic`).
@@ -141,8 +140,22 @@ Si hace falta uno, se pide — que es justo lo que debe pasar.
 
 ## 6. Cierre
 
-La sección *Cierre* del Task, tarea a tarea: `pnpm typecheck`, `pnpm test` y `pnpm build`
-en verde; los criterios extremo a extremo; marcar el BUG/SDD como `Hecho` en su `INDEX.md`
+La sección *Cierre* del Task, tarea a tarea. Las tareas de `pnpm typecheck`, `pnpm test`,
+`pnpm build`, la cobertura y los e2e se cumplen con **el workflow `cierre` en verde en
+GitHub**, no en local:
+
+1. Con todo commiteado, pide a Pedro que empuje la rama (tú no haces push).
+2. `gh workflow run cierre --ref <rama>`, y sigue la ejecución con `gh run watch`.
+3. Si algo falla: `gh run view <id> --log-failed` (solo el log de lo que falló), arréglalo,
+   comprueba en local solo ese test, commit, Pedro empuja y se lanza de nuevo. Un
+   `gh run rerun` repite el commit viejo: no sirve para un arreglo.
+4. Paquetes con deuda: cada paquete deja en su log una línea `COVERAGE <paquete> lines …
+   branches … functions … statements …`
+   (`gh run view <id> --log | grep "COVERAGE "`). Compárala con el suelo anotado en el Task.
+5. Solo con el job `cierre` en verde, y sin ningún paquete por debajo de su suelo, se marca
+   nada como hecho.
+
+Después, los criterios extremo a extremo que no cubra el workflow; marcar el BUG/SDD como `Hecho` en su `INDEX.md`
 —**tabla y registro de progreso**—; y las anotaciones cruzadas en otros documentos que la
 spec pida.
 

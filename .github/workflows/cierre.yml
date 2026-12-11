@@ -1,0 +1,151 @@
+# The close of a BUG or an SDD: the whole suite, run on GitHub instead of a laptop. Started by hand
+# on the branch to close (`gh workflow run cierre --ref <branch>`). The build runs once and its
+# output is shared; then every package runs its typecheck and its coverage on a machine of its own,
+# and the end-to-end suites run beside them. Only the last job, `cierre`, needs to be read.
+name: cierre
+
+on:
+  workflow_dispatch:
+
+# A second run on the same branch replaces the first: only the latest commit is worth closing.
+concurrency:
+  group: cierre-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The packages with a test suite, read from the workspace: a new package joins without editing this.
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.list.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - id: list
+        run: |
+          pnpm -r ls --json --depth -1 > "$RUNNER_TEMP/ws.json"
+          node -e '
+            const fs = require("node:fs");
+            const ws = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            const out = [];
+            for (const { name, path } of ws) {
+              const s = JSON.parse(fs.readFileSync(path + "/package.json", "utf8")).scripts ?? {};
+              const suite = s.coverage ? "coverage" : s.test ? "test" : null;
+              const dir = require("node:path").relative(process.cwd(), path).replaceAll("\\", "/");
+              if (suite) out.push({ name, dir, suite, typecheck: Boolean(s.typecheck) });
+            }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "packages=" + JSON.stringify(out) + "\n");
+          ' "$RUNNER_TEMP/ws.json"
+
+  # `pnpm build` once. Everything git ignores except dependencies and reports is what the build
+  # made (dist, runtime, bundles, vendored binaries), and it travels to the other jobs as one archive.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Pack the build output
+        run: |
+          git ls-files -z --others --ignored --exclude-standard --directory \
+            | grep -zv -e 'node_modules/' -e 'coverage/' -e 'test-results/' -e 'playwright-report/' \
+            | tar --null -czf "$RUNNER_TEMP/build.tgz" -T -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: ${{ runner.temp }}/build.tgz
+          retention-days: 3
+
+  package:
+    needs: [plan, build]
+    strategy:
+      fail-fast: false
+      matrix:
+        pkg: ${{ fromJSON(needs.plan.outputs.packages) }}
+    name: ${{ matrix.pkg.name }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v5
+        with:
+          name: build
+          path: ${{ runner.temp }}
+      - run: tar -xzf "$RUNNER_TEMP/build.tgz"
+      - name: typecheck
+        if: matrix.pkg.typecheck
+        run: pnpm --filter "${{ matrix.pkg.name }}" typecheck
+      - name: test
+        if: matrix.pkg.suite == 'test' && (success() || failure())
+        run: pnpm --filter "${{ matrix.pkg.name }}" test
+      # The thresholds of vitest.config still decide pass or fail. The four totals are also printed
+      # on one line, `COVERAGE <package> lines … branches … functions … statements …`, so a close can
+      # compare a package with debt against the floor its Task wrote down.
+      - name: coverage
+        if: matrix.pkg.suite == 'coverage' && (success() || failure())
+        run: pnpm --filter "${{ matrix.pkg.name }}" run coverage --coverage.reporter=text --coverage.reporter=json-summary
+      - name: coverage totals
+        if: matrix.pkg.suite == 'coverage' && (success() || failure())
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const file = process.argv[1] + "/coverage/coverage-summary.json";
+            if (!fs.existsSync(file)) { console.log("COVERAGE " + process.argv[2] + " no summary"); process.exit(0); }
+            const t = JSON.parse(fs.readFileSync(file, "utf8")).total;
+            const line = "COVERAGE " + process.argv[2] + " " +
+              ["lines", "branches", "functions", "statements"].map((k) => k + " " + t[k].pct).join(" ");
+            console.log(line);
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, line + "\n");
+          ' "${{ matrix.pkg.dir }}" "${{ matrix.pkg.name }}"
+
+  # The end-to-end suites. They drive the system Chrome, which the Ubuntu runner already has.
+  e2e:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ['@fudic/example-basic', '@fudic/example-workspace']
+    name: e2e ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v5
+        with:
+          name: build
+          path: ${{ runner.temp }}
+      - run: tar -xzf "$RUNNER_TEMP/build.tgz"
+      - run: pnpm --filter "${{ matrix.app }}" test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-${{ strategy.job-index }}
+          path: examples/**/test-results/
+          retention-days: 7
+
+  # The one verdict: green only if the build, every package and every end-to-end suite are.
+  cierre:
+    needs: [build, package, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "build=${{ needs.build.result }} packages=${{ needs.package.result }} e2e=${{ needs.e2e.result }}"
+          test "${{ needs.build.result }}" = success
+          test "${{ needs.package.result }}" = success
+          test "${{ needs.e2e.result }}" = success
