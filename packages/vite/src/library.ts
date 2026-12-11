@@ -104,11 +104,11 @@ export interface LibraryContext {
    */
   readonly alias: unknown;
   /**
-   * The browser variant of a generated module (`fudic:<id>`, the contract of a `.fudapi`), or
-   * `undefined` for any other id: a library's pipe imports its own contract, and only the app's
-   * plugin knows how to write it.
+   * The browser variant of a generated module (`fudic:<id>`, the contract of a `.fudapi`) as the
+   * library at `root` sees it, or `undefined` for any other id: a library's pipe imports its own
+   * contract, and only the app's plugin knows how to write it.
    */
-  readonly api: (id: string) => string | undefined;
+  readonly api: (id: string, root: string) => string | undefined;
 }
 
 const posix = (path: string): string => path.replace(/\\/gu, '/');
@@ -220,13 +220,14 @@ interface OutputItem {
 
 /** The ids the plugin of a library pass claims: published pieces, shims, and earlier libraries. */
 function runtimeAndLibraries(
+  lib: LibrarySource,
   ctx: LibraryContext,
   earlier: (path: string) => string | undefined,
 ): Pick<Plugin, 'resolveId' | 'load'> {
   return {
     async resolveId(id, importer) {
       if (ctx.runtime.byUrl.has(id)) return { id, external: 'absolute', moduleSideEffects: false };
-      if (ctx.api(id) !== undefined) return id;
+      if (ctx.api(id, lib.root) !== undefined) return id;
       const fromShim = importer?.startsWith(RUNTIME_SHIM) ?? false;
       if (!fromShim && !insidePublisher(importer, ctx.runtime, id) && publisherOf(id, ctx.runtime.packages) !== null) {
         return shimIdFor(id, importer);
@@ -243,7 +244,7 @@ function runtimeAndLibraries(
         const specifier = shimSpecifier(id);
         return runtimeShim(publisherOf(specifier, ctx.runtime.packages)!, ctx.runtime, specifier);
       }
-      return ctx.api(id) ?? loadWithSourceMap(id);
+      return ctx.api(id, lib.root) ?? loadWithSourceMap(id);
     },
   };
 }
@@ -289,7 +290,7 @@ async function clientPass(
   const plugin: Plugin = {
     name: 'fudic:library-client',
     enforce: 'pre',
-    ...runtimeAndLibraries(ctx, earlier),
+    ...runtimeAndLibraries(lib, ctx, earlier),
     async transform(_code, id) {
       // A generated module (a runtime shim) carries its importer in its id, and is no `.fud`.
       if (id.startsWith('\0')) return null;
@@ -324,14 +325,14 @@ async function renderPass(
     name: 'fudic:library-render',
     enforce: 'pre',
     async resolveId(id, importer) {
-      if (ctx.api(id) !== undefined) return id;
+      if (ctx.api(id, lib.root) !== undefined) return id;
       if (importer === undefined || id.startsWith('\0') || id === '@fudic/ssr') return null;
       const resolved = await this.resolve(id, importer, { skipSelf: true });
       if (resolved === null || resolved.external !== false) return null;
       const url = earlier(renderKey(posix(resolved.id)));
       return url === undefined ? null : { id: url, external: 'absolute' };
     },
-    load: (id) => ctx.api(id) ?? loadWithSourceMap(id),
+    load: (id) => ctx.api(id, lib.root) ?? loadWithSourceMap(id),
     async transform(_code, id) {
       if (id.startsWith('\0')) return null;
       const target = localeTarget(ctx.locale, ctx.io, id);

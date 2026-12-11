@@ -620,6 +620,28 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
    * included (SDD-71 §4.5), and not only when the app declares a `.fudapi` of its own.
    */
   const linkApi = (): typeof browserApi | undefined => (api.sources.length > 0 ? browserApi : undefined);
+  /**
+   * What the pass of a library is handed for `fudic:<id>`: the app's module when the app knows
+   * the id, else the library's own. A library compiles every pipe it has, used by the app or
+   * not, and the pipes of a library another library brings are no dependency of the app. Only a
+   * contract with nothing to implement: one with halves registers them in the app's root.
+   * Read once per build, a project per library.
+   */
+  const libraryApi = (): ((id: string, libRoot: string) => string | undefined) => {
+    const projects = new Map<string, ApiProject>();
+    return (tagged, libRoot) => {
+      const known = browserApi(tagged);
+      const id = idWithoutLocale(tagged);
+      if (known !== undefined || !id.startsWith(API_SCHEME)) return known;
+      const project = projects.get(libRoot) ?? new ApiProject(libRoot);
+      projects.set(libRoot, project);
+      const bare = id.slice(API_SCHEME.length);
+      const source = project.source(bare);
+      if (source === undefined || !nothingToImplement(source)) return undefined;
+      const i18n = compileFor(localeOf(tagged));
+      return project.module(bare, 'browser', { base, ...(i18n !== undefined ? { i18n } : {}) });
+    };
+  };
   const linkCheckIo = nodeLinkCheckIo();
   const runtimeFs = nodeRuntimeFs();
   /**
@@ -1693,7 +1715,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
             runtime,
             reporter,
             alias: resolveAlias,
-            api: browserApi,
+            api: libraryApi(),
           });
       libraryTags = new Set(libraries.flatMap((lib) => lib.source.components.map((comp) => comp.tag)));
       libraryModules = new Map(libraries.flatMap((lib) => [...lib.moduleUrls]));
