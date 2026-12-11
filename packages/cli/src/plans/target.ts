@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { adapterFor, parseJsonc, type Adapter } from '@fudic/deploy';
 import { joinPosix, relativeTo } from '../paths.js';
 import { configChange, readConfigObject } from '../workspace/config-edit.js';
-import { workspaceRoot } from '../workspace/discover.js';
+import { WORKSPACE_FILE, workspaceOf, workspaceRoot } from '../workspace/discover.js';
 import { fudicVersionOf, installFor, projectName } from '../workspace/modules.js';
 import { resolveTarget, type Target } from '../workspace/target.js';
 import type { ReadIo } from '../io.js';
@@ -61,6 +61,35 @@ function includeChange(target: Target, files: readonly string[], io: ReadIo): Fi
   return { kind: 'modify', path: joinPosix(target.dir, 'tsconfig.json'), contents, before };
 }
 
+/**
+ * `pnpm-workspace.yaml` at `dir` with each of `packages` set to `true` in its `allowBuilds`: the
+ * file made when there is none, the block added when it has none, a line already there (`false`,
+ * or pnpm's own "set this to true or false") rewritten. Nothing when they are all allowed. Written
+ * by hand, as the rest of the CLI reads the file.
+ */
+export function allowBuildsChange(dir: string, packages: readonly string[], cwd: string, io: ReadIo): FileChange | undefined {
+  if (packages.length === 0) return undefined;
+  const file = joinPosix(dir, WORKSPACE_FILE);
+  const path = relativeTo(cwd, file);
+  const allow = (pkg: string): string => `  ${pkg}: true`;
+  if (!io.exists(file)) return { kind: 'create', path, contents: `allowBuilds:\n${packages.map(allow).join('\n')}\n` };
+  const before = io.read(file);
+  const lines = before.split(/\r?\n/u);
+  const at = lines.findIndex((line) => /^allowBuilds\s*:/u.test(line));
+  if (at < 0) {
+    const sep = before.length === 0 || before.endsWith('\n') ? '' : '\n';
+    return { kind: 'modify', path, contents: `${before}${sep}allowBuilds:\n${packages.map(allow).join('\n')}\n`, before };
+  }
+  let end = at + 1;
+  while (end < lines.length && /^\s+\S/u.test(lines[end]!)) end += 1;
+  const block = lines.slice(at + 1, end);
+  const keyOf = (line: string): string => line.trim().split(':')[0]!.replace(/^['"]|['"]$/gu, '');
+  const next = block.map((line) => (packages.includes(keyOf(line)) ? allow(keyOf(line)) : line));
+  const added = packages.filter((pkg) => !block.some((line) => keyOf(line) === pkg)).map(allow);
+  const result = [...lines.slice(0, at + 1), ...next, ...added, ...lines.slice(end)].join('\n');
+  return result === lines.join('\n') ? undefined : { kind: 'modify', path, contents: result, before };
+}
+
 export async function planAddTarget(name: string, opts: AddOptions, io: ReadIo): Promise<Plan> {
   const resolved = resolveTarget(opts, io);
   if (resolved.target === undefined) return { ...EMPTY_PLAN, errors: resolved.errors };
@@ -80,8 +109,11 @@ export async function planAddTarget(name: string, opts: AddOptions, io: ReadIo):
 
   const found = await adapterOf(name, target.path);
   if (found.adapter === undefined) return found.plan!;
+  // A workspace is a `pnpm-workspace.yaml` that lists packages; an app alone may have one that only
+  // keeps pnpm's settings, and that is where `allowBuilds` goes then.
+  const workspace = workspaceOf(target.path, io);
   const root = workspaceRoot(target.path, io);
-  const scaffold = found.adapter.scaffold({ root: target.path, id: target.config.id, group, ...(root === null ? {} : { workspace: root }) });
+  const scaffold = found.adapter.scaffold({ root: target.path, id: target.config.id, group, ...(workspace === null ? {} : { workspace }) });
   for (const file of scaffold.files) {
     if (io.exists(file.path)) continue;
     changes.push({ kind: 'create', path: relativeTo(opts.cwd, file.path), contents: file.content });
@@ -100,6 +132,11 @@ export async function planAddTarget(name: string, opts: AddOptions, io: ReadIo):
   }
   const types = includeChange(target, scaffold.types, io);
   if (types !== undefined) changes.push(types);
+  const builds = allowBuildsChange(root ?? target.path, scaffold.allowBuilds, opts.cwd, io);
+  if (builds !== undefined) {
+    changes.push(builds);
+    lines.push(`  ${scaffold.allowBuilds.join(', ')} allowed to build in ${builds.path}`);
+  }
   return {
     ...EMPTY_PLAN,
     changes,

@@ -725,5 +725,13 @@ Nada.
   otro; se prueba sola, porque hoy el servidor no da otro aviso.
 - **El fichero de Wrangler de la web va en `web/`** (`web/wrangler.fudic.jsonc`), donde se juntan
   sus apps: `wranglerFileOf` lo encuentra subiendo desde cada una.
-- **`wrangler` va como `peerDependency` exacta** de `@fudic/cloudflare` (4.172.1, la medida), y
-  `esbuild` y `workerd` se permiten en `allowBuilds`: Wrangler instala sus binarios.
+- **`wrangler` va como `peerDependency` exacta y opcional** de `@fudic/cloudflare` (4.172.1, la
+  medida): la CLI depende del adaptador, y con la `peer` obligatoria pnpm instalaba Wrangler en
+  todo proyecto nuevo, cuyo `pnpm install` fallaba por sus binarios sin permitir. La instala
+  `fudic add cloudflare`; si falta, `FUD1615`.
+- **`esbuild` y `workerd`, permitidos por el adaptador**: `ScaffoldPlan.allowBuilds` lista los
+  paquetes cuyo script de instalación tiene que correr, y `fudic add` los pone a `true` en el
+  `allowBuilds` del `pnpm-workspace.yaml` que lee pnpm (lo crea si no hay; reescribe el
+  "set this to true or false" que deja pnpm).
+- **Un `pnpm-workspace.yaml` solo con ajustes no es un workspace** para el scaffold: una app
+  suelta lleva su `wrangler.jsonc` aunque pnpm le haya escrito ese fichero.

@@ -184,6 +184,8 @@ export interface ScaffoldPlan {
   readonly devDependencies: Readonly<Record<string, string>>;
   /** Type files the app's `tsconfig.json` includes (`worker-configuration.d.ts`). */
   readonly types: readonly string[];
+  /** Packages whose install scripts must run: pnpm's `allowBuilds` (Wrangler's `esbuild`, `workerd`). */
+  readonly allowBuilds: readonly string[];
 }
 
 /** A deploy adapter: `@fudic/<target>` exports one as `adapter`. */

@@ -41,5 +41,7 @@ export function scaffoldPlan(project: ScaffoldInput): ScaffoldPlan {
     files: [{ path: wranglerFileFor(project), content }],
     devDependencies: { '@fudic/cloudflare': OWN_VERSION, wrangler: WRANGLER_VERSION },
     types: [TYPES_FILE],
+    // Wrangler's binaries come from install scripts, which pnpm runs only when allowed.
+    allowBuilds: ['esbuild', 'workerd'],
   };
 }
