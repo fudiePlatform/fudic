@@ -10,10 +10,11 @@
  */
 
 import { test, expect, type Page } from '@playwright/test';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 declare global {
   interface Window {
@@ -61,8 +62,20 @@ function bigFile(size: number, name: string): string {
   return path;
 }
 
-/** The temporary directories of the disk spool (`@fudic/server/node`) there are now. */
+/** Where `wrangler dev` keeps the group's local R2 (SDD-92 §4.6): beside what `fudic preview` prepared. */
+const LOCAL_R2 = fileURLToPath(new URL('../.fudic/cloudflare/basic/.wrangler/state/v3/r2/', import.meta.url));
+
+/** Every file under `dir`; none when it is not there. */
+function filesUnder(dir: string): string[] {
+  return existsSync(dir) ? readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name)) : [];
+}
+
+/**
+ * What the server holds of uploads now: the temporary directories of the disk spool
+ * (`@fudic/server/node`), or in the Worker the blobs of the `basic-uploads` bucket in R2.
+ */
 function spools(): Set<string> {
+  if (test.info().project.name === 'cloudflare') return new Set(filesUnder(LOCAL_R2).filter((file) => /[\\/]blobs[\\/]/u.test(file)));
   return new Set(readdirSync(tmpdir()).filter((name) => name.startsWith('fudic-upload-')));
 }
 
@@ -226,6 +239,7 @@ test.describe('app-adjuntos', () => {
   test('200 MB go up with the bar moving, and the server says what arrived', async ({ page }) => {
     test.setTimeout(240_000);
     const path = bigFile(200 * MB, 'grande.bin');
+    const before = spools();
     try {
       await open(page, '/formularios');
       await adjuntos(page).getByLabel('Documentos').focus();
@@ -237,6 +251,9 @@ test.describe('app-adjuntos', () => {
         timeout: 200_000,
       });
       await expect(adjuntos(page).getByRole('progressbar')).toHaveCount(0);
+      // What the request held is gone once it ended: the temporary file, or in the Worker the
+      // bucket (SDD-92 criterion 28).
+      await expect.poll(() => [...spools()].filter((d) => !before.has(d)), { timeout: 30_000 }).toEqual([]);
     } finally {
       rmSync(join(path, '..'), { recursive: true, force: true });
     }

@@ -437,6 +437,12 @@ describe('the Cloudflare adapter (SDD-92 §3.9)', () => {
     expect(c.FUD1612({ problem: 'line', group: 'g', pattern: '/*', length: 2001, max: 2000 }).message).toContain('a header of /* in group "g" is a line of 2001 characters');
   });
 
+  it('FUD1621 names the group and the files its apps read', () => {
+    const d = c.FUD1621({ group: 'shop', files: ['a/wrangler.jsonc', 'b/wrangler.jsonc'] });
+    expect(d).toMatchObject({ code: 'FUD1621', severity: 'error' });
+    expect(d.message).toBe('the apps of group "shop" read different Wrangler files (a/wrangler.jsonc, b/wrangler.jsonc): a group has one, wrangler.shop.jsonc where its apps meet');
+  });
+
   it('FUD1618: too many files, or one too big', () => {
     expect(c.FUD1618({ problem: 'count', group: 'g', files: 3, max: 2 }).message).toContain('group "g" has 3 files, and a version takes 2');
     expect(c.FUD1618({ problem: 'size', group: 'g', file: '/a.mp4', size: 26 * 1048576, max: 25 * 1048576 }).message).toContain('/a.mp4 of group "g" is 26 MiB');

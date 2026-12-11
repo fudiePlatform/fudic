@@ -34,7 +34,7 @@ declare global {
 }
 
 /** The only difference between the three shapes, and the one thing the tests branch on. */
-const hasWorker = (): boolean => test.info().project.name === 'preview';
+const hasWorker = (): boolean => ['preview', 'cloudflare'].includes(test.info().project.name);
 
 /** Every component chunk the browser asked for, in order. Both URL shapes, one filter. */
 function watchChunks(page: Page): string[] {

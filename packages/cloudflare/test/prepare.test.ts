@@ -208,6 +208,21 @@ describe('prepareUnit', () => {
     expect(prepared.diagnostics.map((d) => d.code)).toEqual(['FUD1617']);
   });
 
+  it('two apps of a group that read different Wrangler files: FUD1621 naming both, nothing prepared', async () => {
+    const root = project();
+    const site = app(root, 'apps/site', '/', { 'index.html': '' });
+    const admin = app(root, 'apps/admin', '/admin/', { 'index.html': '' });
+    onDisk(join(site.root, 'wrangler.jsonc'), '{}');
+    onDisk(join(admin.root, 'wrangler.jsonc'), '{}');
+    const { io, asked } = fakeIo(root);
+    const prepared = await prepareUnit(unit([site, admin]), io);
+    expect(prepared.dir).toBe('');
+    expect(prepared.diagnostics.map((d) => d.code)).toEqual(['FUD1621']);
+    expect(prepared.diagnostics[0]!.message).toContain('the apps of group "g" read different Wrangler files');
+    expect(prepared.diagnostics[0]!.message).toContain(join(admin.root, 'wrangler.jsonc'));
+    expect(asked).toEqual([]);
+  });
+
   it('a types file failing is said, and does not stop the group', async () => {
     const root = project();
     const site = app(root, 'site', '/', { 'index.html': '' });

@@ -15,7 +15,7 @@ const PARTS = { '@fudic/cli': 3, '@fudic/workbench': 3, '@fudic/typecheck': 2 };
 
 /** The end-to-end suites split across machines: the Playwright arguments of each part. */
 const E2E_PARTS = {
-  '@fudic/example-basic': ['--project=preview --shard=1/2', '--project=preview --shard=2/2', '--project=dev', '--project=nosw'],
+  '@fudic/example-basic': ['--project=preview --shard=1/2', '--project=preview --shard=2/2', '--project=dev', '--project=nosw', '--project=cloudflare'],
 };
 
 /**

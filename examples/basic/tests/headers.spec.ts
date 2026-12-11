@@ -6,7 +6,8 @@
 
 import { test, expect, type Page } from '@playwright/test';
 
-const hasWorker = (name: string): boolean => name === 'preview';
+// The build with `sw.json`, served by Node (preview) or by Cloudflare's `wrangler dev` (cloudflare, SDD-92).
+const hasWorker = (name: string): boolean => name === 'preview' || name === 'cloudflare';
 
 /** Every CSP or Trusted Types violation the page reports while it loads and hydrates. */
 function violations(page: Page): string[] {

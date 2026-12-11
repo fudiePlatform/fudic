@@ -41,6 +41,12 @@ describe('fudic_status: deploy (criterion 35)', () => {
     expect((await projectBlock(root))['deploy']).toEqual({ target: 'static', group: 'tienda' });
   });
 
+  it('without group and without id, the group is empty', async () => {
+    const root = tempDir().root;
+    app(root, { deploy: { target: 'cloudflare' } });
+    expect((await projectBlock(root))['deploy']).toEqual({ target: 'cloudflare', group: '' });
+  });
+
   it('without deploy, or one that is not read, or a file that does not parse: none', async () => {
     for (const config of [{ id: 'a' }, { id: 'a', deploy: { group: 'g' } }, '{ not json']) {
       const root = tempDir().root;

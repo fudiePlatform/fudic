@@ -125,9 +125,17 @@ describe('scaffold (criteria 32, 33)', () => {
     expect(plan.types).toEqual([TYPES_FILE]);
   });
 
-  it('in a workspace: beside fudic.json when the group is the app’s id, else wrangler.<group>.jsonc at the root', () => {
-    expect(wranglerFileFor({ root: '/w/apps/a', id: 'a', group: 'a', workspace: '/w' })).toBe(join('/w/apps/a', 'wrangler.jsonc'));
-    expect(wranglerFileFor({ root: '/w/apps/a', id: 'a', group: 'shop', workspace: '/w' })).toBe(join('/w', 'wrangler.shop.jsonc'));
+  it('in a workspace: always wrangler.<group>.jsonc at its root, a group of one included', () => {
+    const ws = mkdtempSync(join(tmpdir(), 'fudic-cf-scaffold-'));
+    const a = join(ws, 'apps', 'a');
+    expect(wranglerFileFor({ root: a, id: 'a', group: 'a', workspace: ws })).toBe(join(ws, 'wrangler.a.jsonc'));
+    expect(wranglerFileFor({ root: a, id: 'a', group: 'shop', workspace: ws })).toBe(join(ws, 'wrangler.shop.jsonc'));
+  });
+
+  it('in a workspace: the group’s file found above the app is the one, so a second app joins it', () => {
+    const ws = mkdtempSync(join(tmpdir(), 'fudic-cf-scaffold-'));
+    onDisk(join(ws, 'apps', 'wrangler.shop.json'), '{}');
+    expect(wranglerFileFor({ root: join(ws, 'apps', 'b'), id: 'b', group: 'shop', workspace: ws })).toBe(join(ws, 'apps', 'wrangler.shop.json'));
   });
 });
 
