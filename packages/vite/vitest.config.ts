@@ -53,6 +53,8 @@ export default defineConfig({
         'src/api-root.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
         // SDD-82: the workbench's hooks, born at 100.
         'src/bench-hooks.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
+        // SDD-93: a library compiled once and published under /_fudic, born at 100.
+        'src/library.ts': { lines: 100, functions: 100, branches: 100, statements: 100 },
       },
     },
   },
