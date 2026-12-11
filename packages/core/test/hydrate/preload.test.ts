@@ -76,24 +76,23 @@ describe('the modulepreload channel', () => {
   });
 });
 
-/** BUG-53 §4.3: with the manifest's graph, a link per file of the chunk's graph. */
-describe('the modulepreload channel with a graph', () => {
+/**
+ * BUG-53 §4.3 and SDD-93 §3.3: with the graphs the build wrote into the page, a link per file of
+ * each tag's graph, and the files every tag loads named once under `"*"`.
+ */
+describe('the modulepreload channel with graphs', () => {
   beforeEach(() => {
     document.head.innerHTML = '';
   });
 
-  const GRAPH: Readonly<Record<string, readonly string[]>> = {
-    '/h/app-counter.js': ['/assets/element.js', '/_fudic/core/live.js'],
-    '/h/app-toggle.js': ['/assets/element.js', '/_fudic/core/signal.js'],
+  const GRAPHS: Readonly<Record<string, readonly string[]>> = {
+    'app-counter': ['/assets/element.js', '/_fudic/core/live.js'],
+    'app-toggle': ['/assets/element.js', '/_fudic/core/signal.js'],
   };
-  const graph = (url: string): Promise<readonly string[]> => Promise.resolve(GRAPH[url] ?? []);
   const hrefs = (): string[] => links().map((l) => new URL(l.href).pathname);
 
-  it('preloads the chunk at once and its graph when known, all at a low priority', async () => {
-    createPreloadWarmChannel({ document, graph }).warm(['/h/app-counter.js'], ['app-counter']);
-    // The chunk does not wait for the manifest.
-    expect(hrefs()).toEqual(['/h/app-counter.js']);
-    await flush();
+  it('preloads the chunk and its graph in the same batch, all at a low priority', () => {
+    createPreloadWarmChannel({ document, graphs: GRAPHS }).warm(['/h/app-counter.js'], ['app-counter']);
     expect(hrefs()).toEqual(['/h/app-counter.js', '/assets/element.js', '/_fudic/core/live.js']);
     expect(new Set(links().map((l) => l.getAttribute('fetchpriority')))).toEqual(new Set(['low']));
   });
@@ -106,9 +105,8 @@ describe('the modulepreload channel with a graph', () => {
     document.head.appendChild(head);
     const seen = listen();
 
-    const channel = createPreloadWarmChannel({ document, graph });
+    const channel = createPreloadWarmChannel({ document, graphs: GRAPHS });
     channel.warm(['/h/app-counter.js', '/h/app-toggle.js'], ['app-counter', 'app-toggle']);
-    await flush();
     expect(hrefs().toSorted()).toEqual(
       [
         '/_fudic/core/live.js',
@@ -133,8 +131,7 @@ describe('the modulepreload channel with a graph', () => {
 
   it('criterion 6: a file of the graph that fails keeps the tag unannounced', async () => {
     const seen = listen();
-    createPreloadWarmChannel({ document, graph }).warm(['/h/app-counter.js'], ['app-counter']);
-    await flush();
+    createPreloadWarmChannel({ document, graphs: GRAPHS }).warm(['/h/app-counter.js'], ['app-counter']);
     land('/h/app-counter.js', '/assets/element.js');
     links()
       .find((l) => l.href.endsWith('/_fudic/core/live.js'))
@@ -143,13 +140,14 @@ describe('the modulepreload channel with a graph', () => {
     expect(seen).toEqual([]);
   });
 
-  it('the runtime pieces, named once, join the graph of every tag at low priority', async () => {
+  it('criterion 11: what every tag loads, under "*", joins each tag once, at low priority', async () => {
     const seen = listen();
-    const runtime = ['/_fudic/core/element.js', '/_fudic/dom/template.js'];
-    const channel = createPreloadWarmChannel({ document, graph, runtime });
-    channel.warm(['/h/app-counter.js', '/h/app-toggle.js'], ['app-counter', 'app-toggle']);
-    await flush();
-    // Each URL once, though both tags' graphs carry the pieces.
+    const graphs = { ...GRAPHS, '*': ['/_fudic/core/element.js', '/_fudic/dom/template.js'] };
+    createPreloadWarmChannel({ document, graphs }).warm(
+      ['/h/app-counter.js', '/h/app-toggle.js'],
+      ['app-counter', 'app-toggle'],
+    );
+    // Each URL once, though both tags load the shared files.
     expect(hrefs().toSorted()).toEqual(
       [
         '/_fudic/core/element.js',
@@ -161,10 +159,9 @@ describe('the modulepreload channel with a graph', () => {
         '/h/app-toggle.js',
       ].toSorted(),
     );
-    // Still the viewport's warm: background network.
     expect(new Set(links().map((l) => l.getAttribute('fetchpriority')))).toEqual(new Set(['low']));
 
-    // A tag is warm only once the pieces landed too.
+    // A tag is warm only once the shared files landed too.
     land('/h/app-toggle.js', '/assets/element.js', '/_fudic/core/signal.js');
     await flush();
     expect(seen).toEqual([]);
@@ -173,23 +170,17 @@ describe('the modulepreload channel with a graph', () => {
     expect(seen).toEqual(['app-toggle']);
   });
 
-  it('a page whose graph is empty still preloads the runtime pieces with the chunk', async () => {
-    createPreloadWarmChannel({
-      document,
-      graph: () => Promise.resolve([]),
-      runtime: ['/_fudic/core/element.js'],
-    }).warm(['/h/app-solo.js'], ['app-solo']);
-    await flush();
+  it('a tag with no entry of its own preloads its chunk and the shared files', () => {
+    createPreloadWarmChannel({ document, graphs: { '*': ['/_fudic/core/element.js'] } }).warm(
+      ['/h/app-solo.js'],
+      ['app-solo'],
+    );
     expect(hrefs()).toEqual(['/h/app-solo.js', '/_fudic/core/element.js']);
   });
 
-  it('criterion 7: an empty graph preloads the chunk alone', async () => {
+  it('criterion 7: a tag with nothing in the graphs preloads the chunk alone', async () => {
     const seen = listen();
-    createPreloadWarmChannel({ document, graph: () => Promise.resolve([]) }).warm(
-      ['/h/app-counter.js'],
-      ['app-counter'],
-    );
-    await flush();
+    createPreloadWarmChannel({ document, graphs: {} }).warm(['/h/app-counter.js'], ['app-counter']);
     expect(hrefs()).toEqual(['/h/app-counter.js']);
     land('/h/app-counter.js');
     await flush();

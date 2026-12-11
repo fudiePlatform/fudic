@@ -7,7 +7,7 @@ import {
 } from '../../src/hydrate/install.js';
 import { browserDom } from '@fudic/dom';
 import { signal } from '../../src/signal.js';
-import { host, publish, TestRegistry } from './_page.js';
+import { host, publish, START_NOW, TestRegistry } from './_page.js';
 
 /**
  * The pieces the load does not pay for (SDD-45 §4.4.1), off-network like every other port
@@ -18,11 +18,6 @@ const deferred = async (): Promise<{ dom: typeof browserDom; signal: typeof sign
   dom: browserDom,
   signal,
 });
-
-/** An idle that has already come: the second half of installing runs inside `install`. */
-const now = (start: () => void): void => {
-  start();
-};
 
 /** One macrotask turn drains every microtask the runtime chained; two, with room to spare. */
 async function settle(): Promise<void> {
@@ -79,7 +74,7 @@ function run(
     resolveChunk: (tag) => tag,
     // The browser idle at once: what these tests ask of the runtime is what it does once it
     // works. When it starts working is `install-idle.test.ts`'s question.
-    idle: now,
+    ...START_NOW,
     importModule: async (tag) => {
       // A chunk that is still in flight, so a gesture can land while the runtime waits for
       // it. It is the only way to observe what two paths racing for one host do.
@@ -115,8 +110,9 @@ describe('the runtime installed', () => {
     document.body.appendChild(app);
   });
 
-  it('announces itself with zero component JavaScript evaluated', () => {
+  it('announces itself with zero component JavaScript evaluated', async () => {
     const r = run();
+    await settle();
     expect(r.ready).toBe(1);
     expect(r.trace).toEqual([]);
   });
@@ -384,7 +380,7 @@ describe('the runtime installed', () => {
     }
   });
 
-  it('with a channel it warms what is visible, closure included, out of the gesture', () => {
+  it('with a channel it warms what is visible, closure included, out of the gesture', async () => {
     publish({ tree: { 'ins-warm': ['ins-warm-kid'] } });
     app = document.createElement('div');
     document.body.appendChild(app);
@@ -410,15 +406,15 @@ describe('the runtime installed', () => {
     const idle: (() => void)[] = [];
     vi.stubGlobal('requestIdleCallback', (task: () => void) => idle.push(task));
     try {
-      installHydration({
+      await installHydration({
         root: app,
         document,
         registry: new TestRegistry(),
         importDeferred: deferred,
         resolveChunk: (tag) => `/h/${tag}.js`,
-        idle: now,
+        ...START_NOW,
         warm: { warm: (_urls, tags) => orders.push([...tags]) },
-      });
+      }).started;
 
       scrollIntoView.forEach((show) => show());
       expect(orders).toEqual([]); // idle, not now
@@ -436,7 +432,8 @@ describe('the runtime installed', () => {
       addEventListener: (type: string, _l: unknown, capture: boolean) => heard.push([type, capture]),
     } as unknown as EventTarget;
 
-    installHydration({ root, document, registry: new TestRegistry(), resolveChunk: (tag) => tag, idle: now });
+    // An idle that never comes: what is counted is what installing listens to, and nothing else.
+    installHydration({ root, document, registry: new TestRegistry(), resolveChunk: (tag) => tag, idle: () => undefined });
 
     expect(heard).toEqual(
       [
@@ -491,7 +488,7 @@ describe('the runtime installed', () => {
     document.addEventListener(HYDRATED_EVENT, (e) => {
       seen.push((e as CustomEvent<HydratedDetail>).detail);
     });
-    installHydration({ root: app, resolveChunk: (tag) => tag });
+    installHydration({ root: app, resolveChunk: (tag) => tag, ...START_NOW });
 
     click(el);
     await settle();
@@ -521,6 +518,7 @@ describe('the runtime installed', () => {
       open = resolve;
     });
     const r = run(undefined, gate);
+    await settle();
 
     // Announced and listening with the gate still shut: no chunk has been asked for.
     expect(r.ready).toBe(1);

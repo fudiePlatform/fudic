@@ -1,11 +1,13 @@
 /**
  * SDD-93 §3.5 and §4.5: the runtime installs in two halves. When `main` runs it only listens;
- * everything else waits for the browser's idle, unless a gesture gets there first.
+ * the rest is its own piece (`start.ts`), asked for once the browser is idle, unless a gesture
+ * on a component gets there first.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { browserDom } from '@fudic/dom';
 import { installHydration, READY_EVENT, type HydrationOptions } from '../../src/hydrate/install.js';
+import { startHydration } from '../../src/hydrate/start.js';
 import type { PartBlock } from '../../src/hydrate/maps.js';
 import type { PartsOptions } from '../../src/hydrate/parts.js';
 import { signal } from '../../src/signal.js';
@@ -16,8 +18,10 @@ async function settle(): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 0));
 }
 
-function click(target: EventTarget): void {
-  target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
+function click(target: EventTarget): MouseEvent {
+  const event = new MouseEvent('click', { bubbles: true, cancelable: true, composed: true });
+  target.dispatchEvent(event);
+  return event;
 }
 
 /** An idle the test opens by hand: `start` runs the second half when the test says. */
@@ -60,7 +64,10 @@ let app: HTMLElement;
 interface Run {
   readonly trace: string[];
   readonly asked: string[];
+  /** How many times the second half was asked for: what downloads `core/start`. */
+  readonly starts: number;
   readonly ready: number;
+  readonly started: Promise<unknown>;
 }
 
 /**
@@ -70,16 +77,21 @@ interface Run {
 function run(options: Partial<HydrationOptions> = {}, hold?: { tag: string; until: Promise<void> }): Run {
   const trace: string[] = [];
   const asked: string[] = [];
+  let starts = 0;
   let ready = 0;
   document.addEventListener(READY_EVENT, () => {
     ready += 1;
   });
   const registry = new TestRegistry();
-  installHydration({
+  const { started } = installHydration({
     root: app,
     document,
     registry,
     importDeferred: async () => ({ dom: browserDom, signal }),
+    importStart: async () => {
+      starts += 1;
+      return startHydration;
+    },
     resolveChunk: (tag) => {
       asked.push(tag);
       return tag;
@@ -104,9 +116,13 @@ function run(options: Partial<HydrationOptions> = {}, hold?: { tag: string; unti
   return {
     trace,
     asked,
+    get starts(): number {
+      return starts;
+    },
     get ready(): number {
       return ready;
     },
+    started,
   };
 }
 
@@ -121,7 +137,7 @@ afterEach(() => {
 });
 
 describe('the first half: listening, and nothing else', () => {
-  it('criterion 15: before the idle no block is read, no chunk asked for and nothing observed', async () => {
+  it('criterion 15: before the idle the rest is not asked for, no block is read and nothing observed', async () => {
     vi.stubGlobal(
       'IntersectionObserver',
       class {
@@ -131,19 +147,18 @@ describe('the first half: listening, and nothing else', () => {
       },
     );
     const { idle } = heldIdle();
-    // The blocks are published AFTER install: had it read them, it would have read nothing.
     const r = run({ idle, warm: { warm: () => undefined } });
     publish({ eager: ['ins-eager'], state: [[0, 1], ['E']] });
-    app = document.body;
-    host('ins-eager', 0, app);
+    host('ins-eager', 0);
     await settle();
 
+    expect(r.starts).toBe(0);
     expect(r.asked).toEqual([]);
     expect(r.trace).toEqual([]);
     expect(r.ready).toBe(0);
   });
 
-  it('at the idle it reads the blocks, raises what comes up at load and announces itself', async () => {
+  it('at the idle it asks for the rest once, reads the blocks, raises what comes up at load and announces itself', async () => {
     const { idle, open } = heldIdle();
     const r = run({ idle });
     // Published after install and before the idle: the second half is the one that reads them.
@@ -153,12 +168,14 @@ describe('the first half: listening, and nothing else', () => {
     expect(r.trace).toEqual([]);
 
     open();
+    await r.started;
     await settle();
+    expect(r.starts).toBe(1);
     expect(r.ready).toBe(1);
     expect(r.trace).toEqual(['define:ins-eager', 'h:ins-eager#0:["E"]']);
   });
 
-  it('the viewport observer starts at the idle and not before', () => {
+  it('the viewport observer starts at the idle and not before', async () => {
     let observers = 0;
     vi.stubGlobal(
       'IntersectionObserver',
@@ -176,15 +193,31 @@ describe('the first half: listening, and nothing else', () => {
     );
     host('ins-warm', 0, app);
     const { idle, open } = heldIdle();
-    run({ idle, warm: { warm: () => undefined } });
+    const r = run({ idle, warm: { warm: () => undefined } });
+    await settle();
     expect(observers).toBe(0);
     open();
+    await r.started;
     expect(observers).toBe(1);
+  });
+
+  it('`started` settles once the rest is up, and hands back its cells', async () => {
+    const { idle, open } = heldIdle();
+    const r = run({ idle });
+    let up = false;
+    void r.started.then(() => {
+      up = true;
+    });
+    await settle();
+    expect(up).toBe(false);
+    open();
+    const { cells } = (await r.started) as { cells: unknown };
+    expect(cells).toBeDefined();
   });
 });
 
 describe('a gesture before the idle', () => {
-  it('criterion 16: runs the second half at once, hydrates the component and replays the click once', async () => {
+  it('criterion 16: on a component it asks for the rest, hydrates the component and the handler hears it once', async () => {
     publish({ state: [[0, 1], ['C']] });
     app = document.createElement('div');
     document.body.appendChild(app);
@@ -194,32 +227,57 @@ describe('a gesture before the idle', () => {
     const { idle, open } = heldIdle();
     const r = run({ idle });
 
-    click(button);
+    const first = click(button);
+    // Held: the component is not there to see it yet.
+    expect(first.defaultPrevented).toBe(true);
+    await r.started;
     await settle();
+    expect(r.starts).toBe(1);
     expect(r.ready).toBe(1);
     expect(r.trace).toEqual(['define:ins-cold', 'h:ins-cold#0:["C"]', 'handler:ins-cold']);
 
-    // The idle that comes later finds the work done: it does not start a second time.
+    // The idle that comes later finds the work done: it asks for nothing a second time.
     open();
     await settle();
+    expect(r.starts).toBe(1);
     expect(r.ready).toBe(1);
     expect(r.trace.filter((t) => t.startsWith('handler:'))).toHaveLength(1);
   });
 
-  it('reading the cells starts the second half too', () => {
-    publish({ state: [[0, 1], ['C']] });
+  it('a gesture on no component is left alone and asks for nothing', async () => {
+    const outside = document.createElement('button');
+    app.appendChild(outside);
     const { idle } = heldIdle();
-    let ready = 0;
-    document.addEventListener(READY_EVENT, () => {
-      ready += 1;
-    });
-    const hydration = installHydration({ root: app, document, registry: new TestRegistry(), resolveChunk: (t) => t, idle });
-    expect(ready).toBe(0);
-    expect(hydration.cells).toBeDefined();
-    expect(ready).toBe(1);
-    // And again, the same cells, not a second start.
-    expect(hydration.cells).toBe(hydration.cells);
-    expect(ready).toBe(1);
+    const r = run({ idle });
+    expect(click(outside).defaultPrevented).toBe(false);
+    await settle();
+    expect(r.starts).toBe(0);
+  });
+
+  it('once the rest is up, a gesture goes straight to its capturer', async () => {
+    publish({ state: [[0, 1], ['C']] });
+    app = document.createElement('div');
+    document.body.appendChild(app);
+    const el = host('ins-late', 0, app);
+    const button = document.createElement('button');
+    el.shadowRoot!.appendChild(button);
+    const { idle, open } = heldIdle();
+    const r = run({ idle });
+    open();
+    await r.started;
+    click(button);
+    await settle();
+    expect(r.trace).toEqual(['define:ins-late', 'h:ins-late#0:["C"]', 'handler:ins-late']);
+  });
+
+  it('an event with no path is not a gesture on anything', async () => {
+    const { idle } = heldIdle();
+    const r = run({ idle });
+    const bare = new Event('click');
+    Object.defineProperty(bare, 'composedPath', { value: () => [] });
+    app.dispatchEvent(bare);
+    await settle();
+    expect(r.starts).toBe(0);
   });
 });
 
@@ -235,6 +293,7 @@ describe('the parts of a page that arrive before the idle', () => {
     expect(r.trace).toEqual([]);
 
     open();
+    await r.started;
     await settle();
     expect(r.trace).toEqual(['define:ins-late', 'h:ins-late#0:["L"]']);
   });
@@ -246,6 +305,7 @@ describe('the parts of a page that arrive before the idle', () => {
     host('ins-one', 0, app);
     fed.feed({ eager: ['ins-one'], state: [0, [0, 1], ['1']] });
     open();
+    await r.started;
     await settle();
     expect(r.trace).toEqual(['define:ins-one', 'h:ins-one#0:["1"]']);
 
@@ -275,13 +335,13 @@ describe('a form sent before what comes up at load is up (criterion 18)', () => 
   }
 
   function submit(target: HTMLFormElement, submitter: HTMLElement | null): Event {
-    const event = new Event('submit', { bubbles: true, cancelable: true }) as Event & { submitter: HTMLElement | null };
+    const event = new Event('submit', { bubbles: true, cancelable: true });
     Object.defineProperty(event, 'submitter', { value: submitter });
     target.dispatchEvent(event);
     return event;
   }
 
-  it('waits for the control, and goes again with its submitter once it is up', async () => {
+  it('before the rest is up a send waits for it and for its control, and goes again with its submitter', async () => {
     publish({ eager: ['ins-control'], state: [[0, 1], ['V']] });
     app = document.createElement('div');
     document.body.appendChild(app);
@@ -294,9 +354,10 @@ describe('a form sent before what comes up at load is up (criterion 18)', () => 
     const { idle } = heldIdle();
     const r = run({ idle }, { tag: 'ins-control', until });
 
-    // Before the idle: the send starts the runtime, and is held.
     const event = submit(f, button);
     expect(event.defaultPrevented).toBe(true);
+    await r.started;
+    await settle();
     expect(resent).toEqual([]);
 
     release();
@@ -308,25 +369,45 @@ describe('a form sent before what comes up at load is up (criterion 18)', () => 
     expect(submit(f, button).defaultPrevented).toBe(false);
   });
 
-  it('a send with no submitter goes again with none', async () => {
-    publish({ eager: ['ins-control'], state: [[0, 1], ['V']] });
-    app = document.createElement('div');
-    document.body.appendChild(app);
-    host('ins-control', 0, app);
+  it('a send before the rest is up, on a page with nothing to raise, goes again at once, with no submitter', async () => {
     const { form: f, resent } = form();
     const { idle } = heldIdle();
-    run({ idle });
+    const r = run({ idle });
     expect(submit(f, null).defaultPrevented).toBe(true);
+    await r.started;
     await settle();
     expect(resent).toEqual([undefined]);
   });
 
-  it('with nothing coming up at load, a send is not touched', () => {
+  it('once the rest is up with nothing coming up, a send is not touched', async () => {
     const { form: f, button, resent } = form();
-    const { idle } = heldIdle();
-    run({ idle });
+    const { idle, open } = heldIdle();
+    const r = run({ idle });
+    open();
+    await r.started;
+    await settle();
     expect(submit(f, button).defaultPrevented).toBe(false);
     expect(resent).toEqual([]);
+  });
+
+  it('once the rest is up, a send while the control is coming up waits for it', async () => {
+    publish({ eager: ['ins-control'], state: [[0, 1], ['V']] });
+    app = document.createElement('div');
+    document.body.appendChild(app);
+    host('ins-control', 0, app);
+    const { form: f, button, resent } = form();
+    let release!: () => void;
+    const until = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const { idle, open } = heldIdle();
+    const r = run({ idle }, { tag: 'ins-control', until });
+    open();
+    await r.started;
+    expect(submit(f, button).defaultPrevented).toBe(true);
+    release();
+    await settle();
+    expect(resent).toEqual([button]);
   });
 
   it('a control that fails to come up still lets the form go, and its error is not swallowed', async () => {
@@ -342,13 +423,14 @@ describe('a form sent before what comes up at load is up (criterion 18)', () => 
     process.on('unhandledRejection', (reason) => unhandled.push(reason));
     try {
       const { idle } = heldIdle();
-      run({
+      const r = run({
         idle,
         importModule: async () => {
           throw new Error('the chunk did not load');
         },
       });
       expect(submit(f, button).defaultPrevented).toBe(true);
+      await r.started;
       await settle();
       expect(resent).toEqual([button]);
       expect(unhandled.map((e) => (e as Error).message)).toContain('the chunk did not load');
@@ -359,27 +441,42 @@ describe('a form sent before what comes up at load is up (criterion 18)', () => 
   });
 });
 
-describe('the default idle', () => {
-  it('is requestIdleCallback with no timeout', async () => {
+describe('the defaults', () => {
+  it('the idle is requestIdleCallback with no timeout', async () => {
     const calls: unknown[][] = [];
     vi.stubGlobal('requestIdleCallback', (...args: unknown[]) => {
       calls.push(args);
       return 1;
     });
-    const r = run();
+    const r = run({});
     expect(calls).toHaveLength(1);
     // No options: no timeout that would run it before the browser is idle.
     expect(calls[0]).toHaveLength(1);
-    expect(r.ready).toBe(0);
+    expect(r.starts).toBe(0);
     (calls[0]![0] as () => void)();
+    await r.started;
     expect(r.ready).toBe(1);
   });
 
-  it('is a setTimeout of 0 where there is no requestIdleCallback', async () => {
+  it('the idle is a setTimeout of 0 where there is no requestIdleCallback', async () => {
     vi.stubGlobal('requestIdleCallback', undefined);
-    const r = run();
-    expect(r.ready).toBe(0);
-    await settle();
+    const r = run({});
+    expect(r.starts).toBe(0);
+    await r.started;
     expect(r.ready).toBe(1);
+  });
+
+  it('the rest is fetched with import(), as a piece of its own', async () => {
+    const { idle, open } = heldIdle();
+    const { started } = installHydration({
+      root: app,
+      document,
+      registry: new TestRegistry(),
+      resolveChunk: (tag) => tag,
+      idle,
+    });
+    open();
+    const { cells } = await started;
+    expect(cells).toBeDefined();
   });
 });
