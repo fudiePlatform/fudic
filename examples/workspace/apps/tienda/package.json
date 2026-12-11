@@ -15,7 +15,6 @@
     "@fudic/example-ui": "workspace:*",
     "@fudic/core": "workspace:*",
     "@fudic/dom": "workspace:*",
-    "@fudic/http": "workspace:*",
     "@fudic/ssr": "workspace:*",
     "@fudic/transport": "workspace:*"
   },

@@ -1,3 +1,0 @@
-# The Service Worker paints it: the render of the library's components comes from /_fudic/.
-load sw
-  titulo  str
