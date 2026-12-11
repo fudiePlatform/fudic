@@ -94,7 +94,7 @@ describe('over examples/workspace/apps/tienda (criteria 15 and 16)', () => {
     const { body } = await call(client, 'fudic_symbols', {});
     const kinds = (body['symbols'] as Body[]).map((s) => s['kind']);
     expect([...new Set(kinds)]).toEqual(['routes', 'components', 'pipes', 'tokens']);
-    expect((body['symbols'] as Body[]).filter((s) => s['kind'] === 'routes').map((s) => s['name'])).toEqual(['/', '/catalogo']);
+    expect((body['symbols'] as Body[]).filter((s) => s['kind'] === 'routes').map((s) => s['name'])).toEqual(['/', '/catalogo', '/compartida/:nombre']);
   }, 120_000);
 
   it('describe ui-card: the contract, its link, where it is used, and an example', async () => {
@@ -116,7 +116,10 @@ describe('over examples/workspace/apps/tienda (criteria 15 and 16)', () => {
       events: [],
       tokens: ['--guia-line', '--guia-accent', '--guia-radius', '--guia-pad', '--guia-surface'],
     });
-    expect(body['usedIn']).toEqual([expect.stringMatching(/^src\/routes\/index\.fud:\d+:\d+$/u)]);
+    expect(body['usedIn']).toEqual([
+      expect.stringMatching(/^src\/routes\/compartida\/\[nombre\]\.fud:\d+:\d+$/u),
+      expect.stringMatching(/^src\/routes\/index\.fud:\d+:\d+$/u),
+    ]);
   }, 120_000);
 
   it('the example, pasted in a route with its link, compiles', async () => {

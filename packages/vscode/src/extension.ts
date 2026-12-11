@@ -139,7 +139,7 @@ export const createWorkbenchResults = (): WorkbenchResultsPort & vscode.Disposab
     show(spec, views) {
       kept.set(samePath(spec), views);
       problems.set(
-        vscode.Uri.file(spec),
+        vscode.Uri.file(samePath(spec)),
         problemLines(views).map((problem) => {
           const range = new vscode.Range(problem.line, 0, problem.line, Number.MAX_SAFE_INTEGER);
           const diagnostic = new vscode.Diagnostic(range, problem.message, vscode.DiagnosticSeverity.Error);
@@ -151,7 +151,7 @@ export const createWorkbenchResults = (): WorkbenchResultsPort & vscode.Disposab
     },
     clear(spec) {
       kept.delete(samePath(spec));
-      problems.delete(vscode.Uri.file(spec));
+      problems.delete(vscode.Uri.file(samePath(spec)));
       repaint();
     },
     repaint,

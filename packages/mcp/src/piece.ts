@@ -42,7 +42,7 @@ export function routeOf(service: ProjectService, url: string): Piece | undefined
 }
 
 /** A frame of a stack: `at fn (C:/x/y.ts:3:7)` or `at C:/x/y.ts:3:7`, `file:///` or not. */
-const FRAME = /(?:\(|at )(?:file:\/\/\/?)?([^()\s]+?):(\d+):(\d+)\)?$/u;
+const FRAME = /(?:\(|at )(?:file:\/\/)?([^()\s]+?):(\d+):(\d+)\)?$/u;
 
 /**
  * The first frame of `stack` in a file of the project — not what it installed, not the files a
