@@ -161,7 +161,9 @@ describe('nodeServeDeps', () => {
   });
 
   // CLI-31: `localhost` is `::1` before `127.0.0.1`; a server on either one has the port.
-  it.each(['::1', '127.0.0.1'])('takes the next port when another server has it on %s', async (host) => {
+  // `::` is CLI-31: on Windows the probe on `::1` and `127.0.0.1` does not collide with a server on
+  // the wildcard, so only the real `listen` finds the port taken.
+  it.each(['::1', '127.0.0.1', '::'])('takes the next port when another server has it on %s', async (host) => {
     const port = await deps.freePort();
     const other = createServer();
     await new Promise<void>((resolve) => other.listen(port, host, () => resolve()));
@@ -174,6 +176,23 @@ describe('nodeServeDeps', () => {
       proxy.close();
       other.close();
     }
+  });
+
+  it('CLI-31: a listen that fails for any other reason than a taken port is an error, not the next port', async () => {
+    const port = await deps.freePort();
+    const proxy = createServer();
+    const refused = Object.assign(new Error('listen EACCES: permission denied'), { code: 'EACCES' });
+    const tried: number[] = [];
+    const before = proxy.listenerCount('listening');
+    proxy.listen = ((at: number) => {
+      tried.push(at);
+      queueMicrotask(() => proxy.emit('error', refused));
+      return proxy;
+    }) as typeof proxy.listen;
+    await expect(deps.listen(proxy, port)).rejects.toBe(refused);
+    expect(tried).toEqual([port]);
+    // Nothing of that attempt is left listening on the server.
+    expect(proxy.listenerCount('listening')).toBe(before);
   });
 
   it('takes the port it is given when nothing has it', async () => {
