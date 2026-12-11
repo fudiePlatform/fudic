@@ -1,4 +1,4 @@
-/** JSON with comments and trailing commas, as Wrangler's `.jsonc` files are written. */
+/** JSON with comments and trailing commas, as Wrangler's `.jsonc` files and `tsconfig.json` are written. */
 
 /** `text` without its comments and its trailing commas: plain JSON. Strings are kept as written. */
 export function stripJsonc(text: string): string {

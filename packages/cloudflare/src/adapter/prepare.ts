@@ -13,11 +13,10 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, w
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { assetLayout, headerPlan, type BuiltApp, type DeployIo, type DeployUnit, type LaidFile, type Prepared } from '@fudic/deploy';
+import { assetLayout, headerPlan, parseJsonc, type BuiltApp, type DeployIo, type DeployUnit, type LaidFile, type Prepared } from '@fudic/deploy';
 import { FUD1613, FUD1616, FUD1617, FUD1618, type FudDiagnostic } from '@fudic/diagnostics';
 import { wranglerFileOf } from '../wrangler-file.js';
 import { headersFile } from './headers-file.js';
-import { parseJsonc } from './jsonc.js';
 import { limitsOf, MAX_ASSET_SIZE, type CloudflareLimits } from './limits.js';
 import { ensureTypes } from './types-file.js';
 import { runWrangler, noWrangler, wranglerBin, wranglerError } from './wrangler.js';

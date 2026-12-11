@@ -9,7 +9,7 @@
 
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { adapterFor, type Adapter } from '@fudic/deploy';
+import { adapterFor, parseJsonc, type Adapter } from '@fudic/deploy';
 import { joinPosix, relativeTo } from '../paths.js';
 import { configChange, readConfigObject } from '../workspace/config-edit.js';
 import { workspaceRoot } from '../workspace/discover.js';
@@ -49,7 +49,8 @@ function includeChange(target: Target, files: readonly string[], io: ReadIo): Fi
   const file = joinPosix(target.path, 'tsconfig.json');
   if (files.length === 0 || !io.exists(file)) return undefined;
   const before = io.read(file);
-  const json = JSON.parse(before) as { readonly include?: unknown };
+  // TypeScript reads it as JSON with comments: so does this.
+  const json = parseJsonc(before) as { readonly include?: unknown };
   const had = Array.isArray(json.include) ? (json.include as unknown[]) : undefined;
   const missing = files.filter((one) => !(had ?? []).includes(one));
   const open = /"include"\s*:\s*\[/u.exec(before);
@@ -84,7 +85,7 @@ export async function planAddTarget(name: string, opts: AddOptions, io: ReadIo):
   for (const file of scaffold.files) {
     if (io.exists(file.path)) continue;
     changes.push({ kind: 'create', path: relativeTo(opts.cwd, file.path), contents: file.content });
-    lines.push(`  ${relativeTo(target.path, file.path)}: yours, beside fudic.json`);
+    lines.push(`  ${relativeTo(opts.cwd, file.path)}: yours, for what is your account's (routes, vars, bindings)`);
   }
   // A package of fudic at the version the project already uses for fudic (`workspace:*` inside a
   // workspace of the repository), as every other `fudic add`.
