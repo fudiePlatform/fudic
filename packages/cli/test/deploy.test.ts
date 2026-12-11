@@ -13,6 +13,8 @@ import { dirname, join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { parseArgs } from '../src/args.js';
 import { allowBuildsChange } from '../src/plans/target.js';
+import { previewGroups, type DeployDeps } from '../src/deploy/command.js';
+import { nodeDeployIo } from '../src/deploy/groups.js';
 import { run } from '../src/run.js';
 import { captureStreams, MemoryFs, RecordingRunner } from './helpers.js';
 
@@ -20,6 +22,8 @@ interface Calls {
   log: unknown[][];
   prepare?: unknown[];
   deploy?: unknown[];
+  previewFails?: boolean;
+  noise?: number;
 }
 const calls = (): Calls => (globalThis as unknown as { __fake92: Calls }).__fake92;
 
@@ -35,8 +39,14 @@ export const adapter = {
     state().log.push(['prepare', unit.name, unit.apps.map((a) => a.base), unit.runtime.length]);
     return { unit, dir: '/prepared/' + unit.name, diagnostics: state().prepare ?? [] };
   },
-  preview(prepared, port) {
+  preview(prepared, port, io) {
     state().log.push(['preview', prepared.unit.name, port]);
+    io.log('starting on ' + port);
+    if (state().previewFails) {
+      for (let i = 0; i < (state().noise ?? 0); i += 1) io.log('noise ' + i);
+      io.log('Address already in use');
+      return { ready: Promise.reject(new Error('wrangler dev stopped before it answered')), close: async () => {} };
+    }
     return { ready: Promise.resolve('http://localhost:' + port), close: async () => {} };
   },
   async deploy(prepared, io, options) {
@@ -252,6 +262,48 @@ describe('fudic build with deploy prepares each group', () => {
     const ran = await cli(fs, 'build');
     expect(ran.code).toBe(1);
     expect(ran.err).toContain('worker too big');
+  });
+});
+
+describe('fudic preview of a group', () => {
+  /** The groups of an app with deploy, started on 4500; the lines they hand to the proxy. */
+  async function started(): Promise<{ lines: [string, string][]; err: string }> {
+    const { fs, root } = appFs({ id: 'demo', deploy: { target: 'cloudflare' } });
+    installAdapter(root);
+    built(root, 'demo', '/', { target: 'cloudflare', group: 'demo', options: {} });
+    let err = '';
+    const deps: DeployDeps = { readIo: fs, io: (at) => nodeDeployIo(at, () => undefined), out: () => undefined, err: (text) => (err += text) };
+    const groups = await previewGroups({ cwd: fs.cwd, force: false }, deps);
+    const lines: [string, string][] = [];
+    const app = groups![0]!.start(4500, (text, stream) => lines.push([stream, text]));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await app.stop();
+    return { lines, err };
+  }
+
+  it('its lines go to the proxy’s output', async () => {
+    const { lines } = await started();
+    expect(calls().log.at(-1)).toEqual(['preview', 'demo', 4500]);
+    expect(lines).toEqual([['out', 'starting on 4500']]);
+  });
+
+  it('one that stops before it answers says so on stderr, with its last lines, and does not crash', async () => {
+    calls().previewFails = true;
+    const { lines } = await started();
+    expect(lines.filter(([stream]) => stream === 'err')).toEqual([
+      ['err', 'Error: wrangler dev stopped before it answered; its last lines:'],
+      ['err', '  starting on 4500'],
+      ['err', '  Address already in use'],
+    ]);
+  });
+
+  it('of a long output, only its last 30 lines', async () => {
+    calls().previewFails = true;
+    calls().noise = 40;
+    const said = (await started()).lines.filter(([stream]) => stream === 'err').map(([, text]) => text);
+    expect(said.length).toBe(31);
+    expect(said[1]).toBe('  noise 11');
+    expect(said.at(-1)).toBe('  Address already in use');
   });
 });
 

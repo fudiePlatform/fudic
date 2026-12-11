@@ -73,15 +73,15 @@ describe('the Wrangler file of an app', () => {
 });
 
 describe('preview: wrangler dev on what was prepared', () => {
-  it('.dev.vars: the developer’s, with a secret when it has none', () => {
+  it('.dev.vars: the developer’s, with a secret and cookies without Secure when it does not say', () => {
     const root = temp();
     const prepared = preparedAt(root);
-    expect(devVars(prepared)).toMatch(/^FUDIC_SECRET=[\w-]{43}\n$/u);
+    expect(devVars(prepared)).toMatch(/^FUDIC_SECRET=[\w-]{43}\nFUDIC_SECURE_COOKIES=false\n$/u);
     onDisk(join(root, 'wrangler.jsonc'), '{}');
     onDisk(join(root, '.dev.vars'), 'API_KEY=1');
-    expect(devVars(prepared)).toMatch(/^API_KEY=1\nFUDIC_SECRET=[\w-]{43}\n$/u);
-    onDisk(join(root, '.dev.vars'), 'FUDIC_SECRET=mine\n');
-    expect(devVars(prepared)).toBe('FUDIC_SECRET=mine\n');
+    expect(devVars(prepared)).toMatch(/^API_KEY=1\nFUDIC_SECRET=[\w-]{43}\nFUDIC_SECURE_COOKIES=false\n$/u);
+    onDisk(join(root, '.dev.vars'), 'FUDIC_SECRET=mine\nFUDIC_SECURE_COOKIES=true\n');
+    expect(devVars(prepared)).toBe('FUDIC_SECRET=mine\nFUDIC_SECURE_COOKIES=true\n');
     expect(randomSecret()).not.toBe(randomSecret());
   });
 

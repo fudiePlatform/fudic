@@ -71,6 +71,14 @@ describe('headerPlan: one app', () => {
     expect(headersFor(plan, '/assets/app-1.js')).toMatchObject({ 'Cache-Control': IMMUTABLE['Cache-Control'], 'X-Content-Type-Options': 'nosniff' });
   });
 
+  it('criterion 17: a rule no page matches covers only files — what only the pages carry is off there, what assets.headers writes stays', () => {
+    // As Node serves it: assets.headers, and nothing of the pages.
+    expect(headersFor(plan, '/assets/app-1.js')).toEqual({ 'Cache-Control': IMMUTABLE['Cache-Control'], 'X-Content-Type-Options': 'nosniff' });
+    expect(plan.rules.find((r) => r.pattern === '/assets/**')!.headers).toEqual({ ...IMMUTABLE, 'Content-Security-Policy': '', Link: '' });
+    // `/**` matches pages: nothing turned off there.
+    expect(headersFor(plan, '/docs')['Content-Security-Policy']).toBe("frame-ancestors 'none'");
+  });
+
   it('the manifest no-cache; the worker with sw.headers, no-cache and its scope', () => {
     expect(headersFor(plan, '/fudic-routes.json')['Cache-Control']).toBe('no-cache');
     expect(plan.rules.find((r) => r.pattern === '/fudic-sw.js')!.headers).toEqual({
@@ -102,7 +110,8 @@ describe('headerPlan: apps under one another', () => {
   const plan = headerPlan(unit([SITE, mcp]));
 
   it('each app under its base; the inner one turns off what only the outer one writes', () => {
-    expect(headersFor(plan, '/mcp/assets/x.js')).toEqual({ ...IMMUTABLE, 'X-Frame-Options': 'DENY' });
+    // A hashed file of mcp: only what assets.headers says, as Node serves it.
+    expect(headersFor(plan, '/mcp/assets/x.js')).toEqual(IMMUTABLE);
     const inner = headersFor(plan, '/mcp/');
     expect(inner).toEqual({ 'X-Frame-Options': 'DENY' });
     // The outer one is as it was.

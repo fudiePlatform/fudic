@@ -20,6 +20,24 @@ const lines = (page: Page): Promise<string[]> => registro(page).allTextContents(
 const of = (all: readonly string[], who: string): string[] =>
   all.filter((l) => l.startsWith(`${who} · `)).map((l) => l.slice(who.length + 3));
 
+/** The counter the route saved in IndexedDB (`fudic-ciclo` · `kv` · `contador`), read as the page reads it. */
+function storedCounter(page: Page): Promise<number> {
+  return page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        const open = indexedDB.open('fudic-ciclo', 1);
+        open.onupgradeneeded = () => open.result.createObjectStore('kv');
+        open.onsuccess = () => {
+          const get = open.result.transaction('kv', 'readonly').objectStore('kv').get('contador');
+          get.onsuccess = () => {
+            open.result.close();
+            resolve(typeof get.result === 'number' ? get.result : 0);
+          };
+        };
+      }),
+  );
+}
+
 /** The console errors of the page, collected from the first load. */
 function errorsOf(page: Page): string[] {
   const errors: string[] = [];
@@ -108,6 +126,9 @@ test.describe('the hooks of the route (criterion 1)', () => {
     await page.locator('button.sumar').click();
     await page.locator('button.sumar').click();
     await expect(page.locator('output.contador')).toHaveText('2');
+    // The save is an IndexedDB write that ends after the screen says 2: a reload before it commits
+    // loses it. Wait for the fact — the number in the store — not for the screen.
+    await expect.poll(() => storedCounter(page)).toBe(2);
     await page.reload();
     await expect(page.locator('output.contador')).toHaveText('2');
     expect(errors).toEqual([]);

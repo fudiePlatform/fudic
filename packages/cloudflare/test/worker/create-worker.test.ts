@@ -164,6 +164,21 @@ describe('createWorker', () => {
     expect(noBucket.functions[0]).not.toHaveProperty('secret');
   });
 
+  it('cookies are Secure, unless FUDIC_SECURE_COOKIES is "false" (fudic preview, over http)', () => {
+    const env = (globalThis as { process: { env: Record<string, string> } }).process.env;
+    const secure = fresh();
+    createWorker([appModule({ base: '/' }, secure)], {});
+    expect(secure.functions[0]!.secureCookies).toBe(true);
+    env['FUDIC_SECURE_COOKIES'] = 'false';
+    try {
+      const preview = fresh();
+      createWorker([appModule({ base: '/' }, preview)], {});
+      expect(preview.functions[0]!.secureCookies).toBe(false);
+    } finally {
+      delete env['FUDIC_SECURE_COOKIES'];
+    }
+  });
+
   it('criterion 30: proxy headers without trustProxy say nothing in a Worker', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const worker = createWorker([appModule({ base: '/', routes: [{ pattern: '/', renders: true }] }, fresh())], {});
