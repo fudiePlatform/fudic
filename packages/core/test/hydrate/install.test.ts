@@ -1,10 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import {
-  installHydration,
-  HYDRATED_EVENT,
-  READY_EVENT,
-  type HydratedDetail,
-} from '../../src/hydrate/install.js';
+import { installHydration } from '../../src/hydrate/install.js';
+import { HYDRATED_EVENT, READY_EVENT, type HydratedDetail } from '../../src/hydrate/start.js';
 import { browserDom } from '@fudic/dom';
 import { signal } from '../../src/signal.js';
 import { host, publish, START_NOW, TestRegistry } from './_page.js';

@@ -6,8 +6,8 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { browserDom } from '@fudic/dom';
-import { installHydration, READY_EVENT, type HydrationOptions } from '../../src/hydrate/install.js';
-import { startHydration } from '../../src/hydrate/start.js';
+import { installHydration, type HydrationOptions } from '../../src/hydrate/install.js';
+import { READY_EVENT, startHydration } from '../../src/hydrate/start.js';
 import type { PartBlock } from '../../src/hydrate/maps.js';
 import type { PartsOptions } from '../../src/hydrate/parts.js';
 import { signal } from '../../src/signal.js';
