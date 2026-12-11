@@ -97,7 +97,7 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains; preload</code></
 <p><a href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener">HTTP Observatory</a>, de Mozilla, mide las cabeceras de seguridad de una web. Parte de 100, resta lo que falta y suma por lo que va más allá. Una app de Fudic con la plantilla, servida en HTTPS, saca 150 (A+) y pasa los 12 tests. Lo que queda hasta su máximo:</p>
 
 <ul>
-  <li><strong>La integridad de los scripts</strong>, 5 puntos. Fudic la pone (<a href="/docs/security/csp#integrity">La CSP</a>), pero en el script del runtime que crea la página, y Observatory solo cuenta los <code>&lt;script src&gt;</code> que ya vienen en el HTML.</li>
+  <li><strong>La integridad de los scripts</strong>, 5 puntos. Observatory los suma si cada <code>&lt;script src&gt;</code> lleva el atributo <code>integrity</code>, y Fudic no lo pone. Todos sus scripts son del propio origen y llevan el hash del contenido en el nombre, y un <code>Link</code> no puede llevar <code>integrity</code>, así que el runtime no podría anunciarse antes que la página.</li>
   <li><strong>La lista de precarga de HSTS</strong>, 5 puntos más. Hay que dar de alta el dominio en la <a href="https://hstspreload.org/" target="_blank" rel="noopener">lista de precarga</a>, con el dominio de verdad ya publicado.</li>
   <li><strong>Las cookies</strong>, otros 5. Solo cuentan si la página pone alguna, y entonces tienen que ir con <code>Secure</code>, <code>HttpOnly</code> y <code>SameSite</code>, que es como Fudic las escribe (<a href="/docs/server/session">Sesión y cookies</a>). Una página sin cookies no los suma.</li>
 </ul>

@@ -474,6 +474,9 @@ Nada.
   - La página prerenderizada sale con su `<script type="module" src>` tal cual, sin el atributo
     `nonce`: los mismos bytes en cada visita y `304`. Con una CSP que aún lleva
     `'strict-dynamic'`, la página sale con nonce como antes, sin `304`.
+  - Un `<script src>` de otro origen en una página prerenderizada solo pierde el nonce si la CSP
+    ya nombra ese origen (su host, su esquema o `*`). Si no, la página sale con nonce, sin `304`,
+    y el script entra. Sin esto, el navegador lo bloqueaba y nadie lo decía.
   - Sin `integrity`: solo probaba la entrada y no lo que importa, todo es del origen y con hash
     en el nombre, y un `Link` no puede llevarla. Con eso `main` entra el primero en el `103`, en
     el `Link` y en el `<head>`, sin atributo de prioridad.

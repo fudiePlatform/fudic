@@ -24,6 +24,8 @@ export interface StaticPage {
   readonly styles: readonly string[];
   /** Whether it loads a script by URL: only a host source such as `'self'` lets that in. */
   readonly external: boolean;
+  /** The origins of the scripts it loads from elsewhere (`https://widget.example`), without repeats. */
+  readonly origins: readonly string[];
   /** A strong validator of `html`, quoted. */
   readonly etag: string;
 }
@@ -75,11 +77,22 @@ export async function hashSource(text: string): Promise<string> {
   return `'sha256-${base64(digest)}'`;
 }
 
+/**
+ * The origin of a script URL that names one: `https://w.example/x.js` and `//w.example/x.js` give
+ * `https://w.example` (a protocol-relative URL is the page's scheme, and a page with a CSP is
+ * served over HTTPS). A path is of the page's own origin: `undefined`.
+ */
+function originOf(src: string): string | undefined {
+  const match = /^(?:(https?):)?\/\/([^/?#]+)/iu.exec(src.trim());
+  return match === null ? undefined : `${(match[1] ?? 'https').toLowerCase()}://${match[2]!.toLowerCase()}`;
+}
+
 /** `html` with every element that carries the nonce token proved without it. */
 export async function staticPage(html: string): Promise<StaticPage | null> {
   const scripts: string[] = [];
   const styles: string[] = [];
   let external = false;
+  const origins = new Set<string>();
   let out = '';
   let from = 0;
   TAG.lastIndex = 0;
@@ -102,8 +115,13 @@ export async function staticPage(html: string): Promise<StaticPage | null> {
     TAG.lastIndex = end.lastIndex;
     if (!attrs.some(carriesToken)) continue;
     const kept = attrs.filter((a) => !carriesToken(a));
-    if (kept.some((a) => a.name === 'src')) external = true;
-    else (name === 'style' ? styles : scripts).push(await hashSource(body));
+    const src = kept.find((a) => a.name === 'src');
+    if (src === undefined) (name === 'style' ? styles : scripts).push(await hashSource(body));
+    else {
+      external = true;
+      const origin = originOf(src.value);
+      if (origin !== undefined) origins.add(origin);
+    }
     out += html.slice(from, m.index) + `${tag(m[1]!, kept)}${body}${close[0]}`;
     from = TAG.lastIndex;
   }
@@ -111,5 +129,5 @@ export async function staticPage(html: string): Promise<StaticPage | null> {
   if (out.includes(NONCE_TOKEN)) return null;
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(out));
   const etag = `"${base64(digest).slice(0, 27).replace(/\+/gu, '-').replace(/\//gu, '_')}"`;
-  return { html: out, scripts: [...new Set(scripts)], styles: [...new Set(styles)], external, etag };
+  return { html: out, scripts: [...new Set(scripts)], styles: [...new Set(styles)], external, origins: [...origins], etag };
 }

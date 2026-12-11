@@ -35,9 +35,6 @@ import { POLYFILL_NEEDS } from './polyfill.js';
  *   worker — which the host knows and the compiler does not, so the host records it.
  * - What goes INSIDE the page — the runtime with `?inline`, the import map, a `<style>` — is let in
  *   by the nonce of the response.
- * - A module `<script src>` of a prerendered page is served through a loader that creates the
- *   `fudic` policy to hand the browser its URL (`@fudic/transport`'s `static-page.ts`), so it
- *   needs the policy's name too. A classic one keeps the nonce and no loader.
  */
 export const HEAD_NEEDS = {
   // The registration hands the browser the worker's URL through the `fudic` policy (SDD-84 §4.6).
@@ -49,7 +46,7 @@ export const HEAD_NEEDS = {
   embeddedSheet: [{ loads: 'inline-style', piece: 'an embedded stylesheet' }],
   pageSheet: [{ loads: 'inline-style', piece: "the page's stylesheet" }],
   headScript: [{ loads: 'script', piece: 'a <script src> of the head' }],
-  headModule: [{ loads: 'script', piece: 'a <script src> of the head' }, ...TRUSTED_TYPES_NEEDS],
+  headModule: [{ loads: 'script', piece: 'a <script type="module" src> of the head' }],
   importMap: [{ loads: 'inline-script', piece: 'the import map' }],
 } as const satisfies Readonly<Record<string, readonly CspNeed[]>>;
 
@@ -59,7 +56,7 @@ export const HEAD_NEEDS = {
  */
 const BODY_NEEDS = {
   script: [{ loads: 'script', piece: 'a <script src> of the body' }],
-  module: [{ loads: 'script', piece: 'a <script src> of the body' }, ...TRUSTED_TYPES_NEEDS],
+  module: [{ loads: 'script', piece: 'a <script type="module" src> of the body' }],
   inlineScript: [{ loads: 'inline-script', piece: 'a <script> of the body' }],
 } as const satisfies Readonly<Record<string, readonly CspNeed[]>>;
 
