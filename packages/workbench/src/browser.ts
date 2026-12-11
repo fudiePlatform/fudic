@@ -221,6 +221,14 @@ export function inFlight(context: Pick<BrowserContext, 'on'>): () => readonly st
   const done = (request: Request): void => void open.delete(request);
   context.on('requestfinished', done);
   context.on('requestfailed', done);
+  // A worker that goes away says nothing more of what it asked either. Chrome checks a page's
+  // worker for an update on every navigation, with a worker of its own that fetches the script
+  // and is dropped when the bytes are the same: its request may never be told finished.
+  context.on('serviceworker', (worker) => {
+    worker.on('close', () => {
+      for (const request of open) if (request.serviceWorker() === worker) open.delete(request);
+    });
+  });
   context.on('response', (response) => {
     const navigation = response.request();
     const frame = frameOf(navigation);

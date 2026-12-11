@@ -198,6 +198,25 @@ describe('inFlight', () => {
     listeners.get('request')!(fresh);
     expect(pending()).toEqual(['GET /sw-warm.js', 'GET /frame.js', 'GET /cuenta', 'GET /cuenta.js']);
   });
+
+  it('a worker that closes ends what it asked: an update check of identical bytes says nothing more', () => {
+    const listeners = new Map<string, (value: unknown) => void>();
+    const pending = inFlight({ on: ((event: string, listener: (value: unknown) => void) => void listeners.set(event, listener)) as never });
+    const worker = (): { on: (event: string, listener: () => void) => void; close: () => void } => {
+      let closed = (): void => undefined;
+      return { on: (_event, listener) => void (closed = listener), close: () => closed() };
+    };
+    const checking = worker();
+    const running = worker();
+    const request = (path: string, by: unknown) => ({ resourceType: () => 'script', method: () => 'GET', url: () => `http://x${path}`, serviceWorker: () => by });
+    listeners.get('serviceworker')!(checking);
+    listeners.get('serviceworker')!(running);
+    listeners.get('request')!(request('/fudic-sw.js', checking));
+    listeners.get('request')!(request('/precache.css', running));
+    listeners.get('request')!(request('/page.js', null));
+    checking.close();
+    expect(pending()).toEqual(['GET /precache.css', 'GET /page.js']);
+  });
 });
 
 describe('pageRecord', () => {
