@@ -417,3 +417,46 @@ describe('guide (SDD-79 §3.1, criterion 1)', () => {
     expect(text.slice(d.span!.start, d.span!.end)).toBe('"guide"');
   });
 });
+
+describe('deploy (SDD-92 §3.5, criterion 11)', () => {
+  it('target, group and the target’s own object, as written', () => {
+    const result = readProjectConfig(ROOT, io('{"id":"shop","deploy":{"target":"cloudflare","group":"tienda","cloudflare":{"limits":{"body":"200mb"}}}}'));
+    expect(result.diagnostics).toEqual([]);
+    expect(result.config?.deploy).toEqual({ target: 'cloudflare', group: 'tienda', options: { limits: { body: '200mb' } } });
+  });
+
+  it('without group, the id; without the target’s object, {}', () => {
+    expect(readProjectConfig(ROOT, io('{"id":"shop","deploy":{"target":"static"}}')).config?.deploy).toEqual({ target: 'static', group: 'shop', options: {} });
+  });
+
+  it('a file without deploy has none', () => {
+    expect(readProjectConfig(ROOT, io('{"id":"shop"}')).config).not.toHaveProperty('deploy');
+  });
+
+  it.each([
+    ['not an object', '"cloudflare"', 'it is not an object'],
+    ['an array', '[]', 'it is not an object'],
+    ['null', 'null', 'it is not an object'],
+    ['no target', '{"group":"g"}', '"target" must name an adapter, like "cloudflare" or "static"; it is undefined'],
+    ['a target that is no package name', '{"target":"Cloud Flare"}', 'it is "Cloud Flare"'],
+    ['a target that is not a string', '{"target":3}', 'it is 3'],
+    ['a group with capitals', '{"target":"cloudflare","group":"Tienda"}', '"group" must be lowercase and may contain hyphens, like an "id"; it is "Tienda"'],
+    ['a group that is not a string', '{"target":"cloudflare","group":1}', 'it is 1'],
+    ['an unknown key', '{"target":"cloudflare","vercel":{}}', '"vercel" is not "target", "group" or "cloudflare"'],
+    ['the target’s key not an object', '{"target":"cloudflare","cloudflare":true}', '"cloudflare" is not an object'],
+  ])('%s is FUD0725 problem deploy over the field', (_case, value, reason) => {
+    const text = `{"id":"shop","deploy":${value}}`;
+    const result = readProjectConfig(ROOT, io(text));
+    const d = result.diagnostics[0]!;
+    expect(d.code).toBe('FUD0725');
+    expect(d.message).toContain('fudic.json "deploy" must be { "target": "cloudflare", "group"?: "name", "cloudflare"?: { … } }');
+    expect(d.message).toContain(reason);
+    expect(text.slice(d.span!.start, d.span!.end)).toBe('"deploy"');
+  });
+
+  it('no group and no id to take it from', () => {
+    const d = readProjectConfig(ROOT, io('{"deploy":{"target":"cloudflare"}}')).diagnostics[0]!;
+    expect(d.code).toBe('FUD0725');
+    expect(d.message).toContain('"group" is missing, and the file has no "id" to take it from');
+  });
+});

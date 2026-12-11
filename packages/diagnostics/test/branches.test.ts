@@ -136,6 +136,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0725({ file: F, problem: 'guide', reason: '"sheet" or "pieces" is missing' }), 'fudic.json "guide" must be { "sheet": "guide.css" } (a whole guide) or { "pieces": "src/guide" } (files that replace the guide\'s), with an optional "icon" and paths inside the project: "sheet" or "pieces" is missing'],
   [c.FUD0725({ file: F, problem: 'early-hints' }),'fudic.json "earlyHints" must be true or false'],
   [c.FUD0725({ file: F, problem: 'css' }), 'fudic.json "css" must be "inline" (the CSS inside the page) or "link" (a file per sheet)'],
+  [c.FUD0725({ file: F, problem: 'deploy', reason: 'it is not an object' }), 'fudic.json "deploy" must be { "target": "cloudflare", "group"?: "name", "cloudflare"?: { … } }: it is not an object'],
   [c.FUD0740({ file: F, name: 'theme', entry: 'x.css', problem: 'missing' }), '"x.css" does not exist.'],
   [c.FUD0740({ file: F, name: 'theme', entry: 'x.css', problem: 'unreadable', reason: 'EISDIR' }), 'could not be read: EISDIR'],
   [c.FUD0741({ file: F, where: 'project', name: 'theme' }), 'is both in "globalStyles" and in "styles"'],
@@ -399,6 +400,34 @@ describe('SDD-89: the open guide', () => {
     expect(d).toMatchObject({ severity: 'error', code: 'FUD1595' });
     expect(d.message).toContain('name them');
     expect(d.message).toContain('--all');
+  });
+});
+
+describe('publishing (SDD-92 §3.9)', () => {
+  it('FUD1610: no app with deploy, or one that deploys to static', () => {
+    expect(c.FUD1610({ reason: 'none' })).toMatchObject({ code: 'FUD1610', severity: 'error' });
+    expect(c.FUD1610({ reason: 'none' }).message).toContain('found no app with "deploy" in its fudic.json: add one with `fudic add <target>`');
+    expect(c.FUD1610({ reason: 'static', app: 'tienda' }).message).toBe(
+      'tienda deploys to "static": its dist/ is ready for any file server, and there is nothing for fudic deploy to publish',
+    );
+  });
+
+  it('FUD1614 names the group, the base and both apps', () => {
+    const d = c.FUD1614({ group: 'g', base: '/', apps: ['a', 'b'] });
+    expect(d).toMatchObject({ code: 'FUD1614', severity: 'error' });
+    expect(d.message).toBe('a and b go out together in group "g" and both live at "/": give one of them another base');
+  });
+
+  it('FUD1615 says what is missing and the command that installs it', () => {
+    const d = c.FUD1615({ target: 'cloudflare', missing: '@fudic/cloudflare', install: 'fudic add cloudflare' });
+    expect(d).toMatchObject({ code: 'FUD1615', severity: 'error' });
+    expect(d.message).toBe('deploying to "cloudflare" needs @fudic/cloudflare, which the project does not have: run `fudic add cloudflare`');
+  });
+
+  it('FUD1620 says the header, both values and the pattern', () => {
+    const d = c.FUD1620({ header: 'X-A', page: '1', asset: '2', pattern: '/**' });
+    expect(d).toMatchObject({ code: 'FUD1620', severity: 'error' });
+    expect(d.message).toContain('X-A is "1" in page.headers and "2" in assets.headers (/**)');
   });
 });
 

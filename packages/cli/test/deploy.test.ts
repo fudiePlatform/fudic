@@ -1,0 +1,352 @@
+/**
+ * SDD-92 §3.6, §4.9, criteria 12, 13, 33, 34: `fudic deploy`, `fudic add <target>`, `fudic new
+ * --target` and the build that prepares each group.
+ *
+ * The project lives in memory, but at a real folder of this run: the adapter is loaded from the
+ * project's `node_modules` on disk, and the build's `deploy.json` is read from disk. The adapter
+ * there is a stand-in for `@fudic/cloudflare` that writes down what it is asked.
+ */
+
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { parseArgs } from '../src/args.js';
+import { run } from '../src/run.js';
+import { captureStreams, MemoryFs, RecordingRunner } from './helpers.js';
+
+interface Calls {
+  log: unknown[][];
+  prepare?: unknown[];
+  deploy?: unknown[];
+}
+const calls = (): Calls => (globalThis as unknown as { __fake92: Calls }).__fake92;
+
+/** The stand-in adapter: what it is asked goes to `globalThis.__fake92`. */
+const ADAPTER = `
+const state = () => globalThis.__fake92;
+export const adapter = {
+  target: 'cloudflare',
+  schema: { type: 'object', additionalProperties: false, properties: { limits: { type: 'object' } } },
+  external: (id) => id.startsWith('cloudflare:'),
+  devAliases: async () => ({}),
+  async prepare(unit) {
+    state().log.push(['prepare', unit.name, unit.apps.map((a) => a.base), unit.runtime.length]);
+    return { unit, dir: '/prepared/' + unit.name, diagnostics: state().prepare ?? [] };
+  },
+  preview(prepared, port) {
+    state().log.push(['preview', prepared.unit.name, port]);
+    return { ready: Promise.resolve('http://localhost:' + port), close: async () => {} };
+  },
+  async deploy(prepared, io, options) {
+    state().log.push(['deploy', prepared.unit.name, options.dryRun]);
+    return { urls: ['https://' + prepared.unit.name + '.example.dev'], diagnostics: state().deploy ?? [] };
+  },
+  scaffold(project) {
+    state().log.push(['scaffold', project.id, project.group, project.workspace ?? null]);
+    return {
+      files: [{ path: project.root + '/wrangler.jsonc', content: '{ "compatibility_date": "2026-12-01" }\\n' }],
+      devDependencies: { '@fudic/cloudflare': '0.0.1', wrangler: '4.172.1' },
+      types: ['./worker-configuration.d.ts'],
+    };
+  },
+};
+`;
+
+/** A real folder of this run, as a POSIX path. */
+function realRoot(): string {
+  return mkdtempSync(join(tmpdir(), 'fudic-cli-deploy-')).replace(/\\/gu, '/');
+}
+
+function onDisk(path: string, text: string): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, text);
+}
+
+/** Installs the stand-in adapter under `root`. */
+function installAdapter(root: string): void {
+  onDisk(`${root}/node_modules/@fudic/cloudflare/package.json`, JSON.stringify({ name: '@fudic/cloudflare', exports: { '.': { import: './index.mjs' } } }));
+  onDisk(`${root}/node_modules/@fudic/cloudflare/index.mjs`, ADAPTER);
+}
+
+/** What the build leaves for an app at `path`. */
+function built(path: string, id: string, base: string, deploy: Record<string, unknown> | undefined): void {
+  const app = {
+    id,
+    root: path,
+    base,
+    dist: `${path}/dist`,
+    server: `${path}/.fudic/edge/server.mjs`,
+    runtimePrefix: '/_fudic/',
+    pages: [],
+    pageHeaders: {},
+    assetsHeaders: [],
+    ownFiles: { manifest: '/fudic-routes.json' },
+    uploads: false,
+    maxUpload: 0,
+    ...(deploy === undefined ? {} : { deploy }),
+  };
+  onDisk(`${path}/.fudic/edge/deploy.json`, JSON.stringify(app));
+}
+
+const PACKAGE = (name: string): string =>
+  JSON.stringify({ name, private: true, scripts: { build: 'node build.mjs' }, devDependencies: {} }, null, 2);
+
+/** An app at a real folder: its fudic.json and package.json in memory. */
+function appFs(config: Record<string, unknown>, extra: Readonly<Record<string, string>> = {}): { fs: MemoryFs; root: string } {
+  const root = realRoot();
+  const fs = new MemoryFs({ 'fudic.json': JSON.stringify({ kind: 'app', ...config }), 'package.json': PACKAGE(String(config['id'] ?? 'x')), ...extra }, root);
+  return { fs, root };
+}
+
+interface Ran {
+  readonly code: number;
+  readonly out: string;
+  readonly err: string;
+  readonly commands: readonly string[];
+}
+
+async function cli(fs: MemoryFs, ...argv: string[]): Promise<Ran> {
+  const capture = captureStreams();
+  const runner = new RecordingRunner();
+  const code = await run([...argv, '--cwd', fs.cwd], { readIo: fs, writeIo: fs, runner, streams: capture.streams });
+  // A plan's errors go to stdout with its report; a command's, to stderr: both are what the person reads.
+  return { code, out: capture.stdout(), err: `${capture.stderr()}${code === 0 ? '' : capture.stdout()}`, commands: runner.commands };
+}
+
+beforeEach(() => {
+  (globalThis as unknown as { __fake92: Calls }).__fake92 = { log: [] };
+});
+
+describe('the arguments', () => {
+  it('deploy takes --project and --dry-run, and nothing else', () => {
+    expect(parseArgs(['deploy', '--dry-run'])).toMatchObject({ kind: 'deploy', flags: { dryRun: true } });
+    expect(parseArgs(['deploy', '--project', 'tienda'])).toMatchObject({ kind: 'deploy', opts: { project: 'tienda' } });
+    expect(parseArgs(['deploy', 'tienda'])).toMatchObject({ kind: 'error' });
+    expect(parseArgs(['deploy', '--group', 'g'])).toMatchObject({ kind: 'error' });
+  });
+
+  it('add --group only for a target', () => {
+    expect(parseArgs(['add', 'cloudflare', '--group', 'shop'])).toMatchObject({ kind: 'add', opts: { group: 'shop' } });
+    expect(parseArgs(['add', 'static', '--group', 'shop'])).toMatchObject({ kind: 'add', opts: { group: 'shop' } });
+    expect(parseArgs(['add', 'forms', '--group', 'shop'])).toMatchObject({ kind: 'error' });
+  });
+});
+
+describe('fudic deploy: nothing to publish (criterion 12)', () => {
+  it('no app with deploy: FUD1610, exit 1', async () => {
+    const { fs } = appFs({ id: 'demo' });
+    const ran = await cli(fs, 'deploy');
+    expect(ran.code).toBe(1);
+    expect(ran.err).toContain('FUD1610');
+    expect(ran.err).toContain('add one with `fudic add <target>`');
+    expect(ran.commands).toEqual([]);
+  });
+
+  it('an app that deploys to static: FUD1610 naming it, exit 1', async () => {
+    const { fs } = appFs({ id: 'demo', deploy: { target: 'static' } });
+    const ran = await cli(fs, 'deploy');
+    expect(ran.code).toBe(1);
+    expect(ran.err).toContain('deploys to "static"');
+  });
+});
+
+describe('fudic deploy: build, prepare, publish', () => {
+  const DEPLOY = { target: 'cloudflare', group: 'demo', options: {} };
+
+  it('criterion 34: --dry-run builds, prepares and says what it would publish, without publishing', async () => {
+    const { fs, root } = appFs({ id: 'demo', deploy: { target: 'cloudflare' } });
+    installAdapter(root);
+    built(root, 'demo', '/', DEPLOY);
+    const ran = await cli(fs, 'deploy', '--dry-run');
+    expect(ran.err).toBe('');
+    expect(ran.code).toBe(0);
+    // The build ran first, as fudic build runs it.
+    expect(ran.commands.length).toBeGreaterThan(0);
+    expect(calls().log).toEqual([
+      ['prepare', 'demo', ['/'], 1],
+      ['deploy', 'demo', true],
+    ]);
+    expect(ran.out).toContain('prepared demo · / · /prepared/demo');
+    expect(ran.out).toContain('▸ demo  would publish to cloudflare');
+    expect(ran.out).toContain('https://demo.example.dev');
+  });
+
+  it('without --dry-run it publishes', async () => {
+    const { fs, root } = appFs({ id: 'demo', deploy: { target: 'cloudflare' } });
+    installAdapter(root);
+    built(root, 'demo', '/', DEPLOY);
+    const ran = await cli(fs, 'deploy');
+    expect(ran.code).toBe(0);
+    expect(calls().log.at(-1)).toEqual(['deploy', 'demo', false]);
+    expect(ran.out).toContain('▸ demo  publishing to cloudflare');
+  });
+
+  it('a build that fails stops before preparing', async () => {
+    const { fs, root } = appFs({ id: 'demo', deploy: { target: 'cloudflare' } });
+    installAdapter(root);
+    built(root, 'demo', '/', DEPLOY);
+    const capture = captureStreams();
+    const code = await run(['deploy', '--cwd', fs.cwd], { readIo: fs, writeIo: fs, runner: new RecordingRunner({ pnpm: 1, npm: 1, node: 1 }), streams: capture.streams });
+    expect(code).not.toBe(0);
+    expect(calls().log).toEqual([]);
+  });
+
+  it('an error the preparation finds: exit 1, nothing published', async () => {
+    const { fs, root } = appFs({ id: 'demo', deploy: { target: 'cloudflare' } });
+    installAdapter(root);
+    built(root, 'demo', '/', DEPLOY);
+    calls().prepare = [{ severity: 'error', code: 'FUD1612', message: 'too many rules' }];
+    const ran = await cli(fs, 'deploy');
+    expect(ran.code).toBe(1);
+    expect(ran.err).toContain('too many rules');
+    expect(calls().log.map((c) => c[0])).toEqual(['prepare']);
+  });
+
+  it('an error publishing: exit 1, said', async () => {
+    const { fs, root } = appFs({ id: 'demo', deploy: { target: 'cloudflare' } });
+    installAdapter(root);
+    built(root, 'demo', '/', DEPLOY);
+    calls().deploy = [{ severity: 'error', code: 'FUD1619', message: 'wrangler said no' }];
+    const ran = await cli(fs, 'deploy');
+    expect(ran.code).toBe(1);
+    expect(ran.err).toContain('wrangler said no');
+  });
+
+  it('criterion 13: the adapter not installed: FUD1615 with the command', async () => {
+    const { fs, root } = appFs({ id: 'demo', deploy: { target: 'cloudflare' } });
+    built(root, 'demo', '/', DEPLOY);
+    const ran = await cli(fs, 'deploy', '--dry-run');
+    expect(ran.code).toBe(1);
+    expect(ran.err).toContain('FUD1615');
+    expect(ran.err).toContain('fudic add cloudflare');
+  });
+});
+
+describe('fudic build with deploy prepares each group', () => {
+  it('after a green build, the group is prepared and checked', async () => {
+    const { fs, root } = appFs({ id: 'demo', deploy: { target: 'cloudflare' } });
+    installAdapter(root);
+    built(root, 'demo', '/', { target: 'cloudflare', group: 'demo', options: {} });
+    const ran = await cli(fs, 'build');
+    expect(ran.code).toBe(0);
+    expect(calls().log).toEqual([['prepare', 'demo', ['/'], 1]]);
+    expect(ran.out).toContain('prepared demo');
+  });
+
+  it('without deploy, nothing is prepared', async () => {
+    const { fs, root } = appFs({ id: 'demo' });
+    built(root, 'demo', '/', undefined);
+    const ran = await cli(fs, 'build');
+    expect(ran.code).toBe(0);
+    expect(calls().log).toEqual([]);
+  });
+
+  it('a preparation error fails the build', async () => {
+    const { fs, root } = appFs({ id: 'demo', deploy: { target: 'cloudflare' } });
+    installAdapter(root);
+    built(root, 'demo', '/', { target: 'cloudflare', group: 'demo', options: {} });
+    calls().prepare = [{ severity: 'error', code: 'FUD1617', message: 'worker too big' }];
+    const ran = await cli(fs, 'build');
+    expect(ran.code).toBe(1);
+    expect(ran.err).toContain('worker too big');
+  });
+});
+
+describe('fudic add <target> (criterion 33)', () => {
+  const config = (fs: MemoryFs): Record<string, unknown> => JSON.parse(fs.at('fudic.json')) as Record<string, unknown>;
+
+  it('static: only deploy in fudic.json, and nothing installed', async () => {
+    const { fs } = appFs({ id: 'demo' });
+    const ran = await cli(fs, 'add', 'static');
+    expect(ran.code).toBe(0);
+    expect(config(fs)['deploy']).toEqual({ target: 'static' });
+    expect(ran.out).toContain('deploys to static: its dist/ goes to any file server');
+    expect(ran.commands).toEqual([]);
+  });
+
+  it('--group writes the group', async () => {
+    const { fs } = appFs({ id: 'demo' });
+    await cli(fs, 'add', 'static', '--group', 'tienda');
+    expect(config(fs)['deploy']).toEqual({ target: 'static', group: 'tienda' });
+  });
+
+  it('cloudflare: deploy, the adapter’s files, its packages at exact versions, the tsconfig types and the install', async () => {
+    const { fs, root } = appFs({ id: 'demo' }, { 'tsconfig.json': JSON.stringify({ compilerOptions: { strict: true, types: ['node'] } }) });
+    installAdapter(root);
+    const ran = await cli(fs, 'add', 'cloudflare', '--group', 'tienda');
+    expect(ran.err).toBe('');
+    expect(ran.code).toBe(0);
+    expect(config(fs)['deploy']).toEqual({ target: 'cloudflare', group: 'tienda' });
+    expect(calls().log).toEqual([['scaffold', 'demo', 'tienda', null]]);
+    expect(fs.at('wrangler.jsonc')).toContain('compatibility_date');
+    const pkg = JSON.parse(fs.at('package.json')) as { devDependencies: Record<string, string> };
+    expect(pkg.devDependencies).toEqual({ '@fudic/cloudflare': '0.0.1', wrangler: '4.172.1' });
+    const ts = JSON.parse(fs.at('tsconfig.json')) as { compilerOptions: { types: string[]; strict: boolean } };
+    expect(ts.compilerOptions).toEqual({ strict: true, types: ['node', './worker-configuration.d.ts'] });
+    expect(ran.commands.length).toBe(1);
+    expect(ran.out).toContain('deploys to cloudflare: fudic build prepares it, fudic deploy publishes it');
+  });
+
+  it('a second add keeps the wrangler file, installs nothing new, and keeps deploy.cloudflare', async () => {
+    const { fs, root } = appFs(
+      { id: 'demo', deploy: { target: 'cloudflare', cloudflare: { limits: { body: '200mb' } } } },
+      {
+        'wrangler.jsonc': '{ "mine": true }\n',
+        'tsconfig.json': JSON.stringify({ compilerOptions: { types: ['./worker-configuration.d.ts'] } }),
+      },
+    );
+    const pkg = JSON.parse(fs.at('package.json')) as Record<string, unknown>;
+    fs.write(`${root}/package.json`, JSON.stringify({ ...pkg, devDependencies: { '@fudic/cloudflare': '0.0.1', wrangler: '4.172.1' } }));
+    installAdapter(root);
+    const tsBefore = fs.at('tsconfig.json');
+    const ran = await cli(fs, 'add', 'cloudflare');
+    expect(ran.code).toBe(0);
+    expect(fs.at('wrangler.jsonc')).toBe('{ "mine": true }\n');
+    expect(fs.at('tsconfig.json')).toBe(tsBefore);
+    expect(ran.commands).toEqual([]);
+    expect(config(fs)['deploy']).toEqual({ target: 'cloudflare', cloudflare: { limits: { body: '200mb' } } });
+  });
+
+  it('another target drops what the old one wrote', async () => {
+    const { fs } = appFs({ id: 'demo', deploy: { target: 'cloudflare', group: 'g', cloudflare: { limits: {} } } });
+    await cli(fs, 'add', 'static');
+    expect(config(fs)['deploy']).toEqual({ target: 'static' });
+  });
+
+  it('criterion 33: cloudflare in an app that does not have the adapter yet — add is what installs it', async () => {
+    const { fs } = appFs({ id: 'demo' });
+    const ran = await cli(fs, 'add', 'cloudflare');
+    expect(ran.err).toBe('');
+    expect(ran.code).toBe(0);
+    expect(config(fs)['deploy']).toEqual({ target: 'cloudflare' });
+    const pkg = JSON.parse(fs.at('package.json')) as { devDependencies: Record<string, string> };
+    expect(Object.keys(pkg.devDependencies)).toEqual(expect.arrayContaining(['@fudic/cloudflare', 'wrangler']));
+    expect(ran.commands.length).toBe(1);
+  });
+});
+
+describe('fudic new --target', () => {
+  it('a target that does not exist: FUD0447 with the ones that do', async () => {
+    const fs = new MemoryFs({}, realRoot());
+    const ran = await cli(fs, 'new', 'demo', '--target', 'nowhere');
+    expect(ran.code).toBe(1);
+    expect(ran.err).toContain('FUD0447');
+    expect(ran.err).toContain('cloudflare');
+  });
+
+  it('cloudflare: new, then this CLI’s add cloudflare in the new app', async () => {
+    const fs = new MemoryFs({}, realRoot());
+    const ran = await cli(fs, 'new', 'demo', '--target', 'cloudflare');
+    expect(ran.code).toBe(0);
+    expect(ran.commands.some((c) => /bin\.js add cloudflare @ .*\/demo$/u.test(c))).toBe(true);
+    expect(ran.out).toContain('Ready to deploy to cloudflare');
+  });
+
+  it('static: nothing more', async () => {
+    const fs = new MemoryFs({}, realRoot());
+    const ran = await cli(fs, 'new', 'demo');
+    expect(ran.commands.some((c) => c.includes('bin.js add'))).toBe(false);
+    expect(ran.out).not.toContain('Ready to deploy');
+  });
+});
