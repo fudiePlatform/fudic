@@ -6,11 +6,13 @@
   "scripts": {
     "build": "pnpm --filter \"./apps/*\" build",
     "dev": "fudic dev",
-    "preview": "fudic preview"
+    "preview": "fudic preview",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@fudic/cli": "workspace:*",
     "@fudic/mcp": "workspace:*",
+    "@playwright/test": "1.62.0",
     "typescript": "5.9.3"
   }
 }
