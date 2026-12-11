@@ -116,6 +116,9 @@ describe('vite dev — the pruned sheets of a page (SDD-49 §4.10)', () => {
     writeFileSync(join(stylesDir, 'parts.css'), '.title { color: blue; }\n.unused { color: red; }\n');
     // A new prune is new bytes, and the name is the hash of the bytes.
     await expect.poll(sheetUrl, NEXT_NAVIGATION).not.toBe(before);
+    // One save can reach the watcher as more than one change (the file emptied, then written), and
+    // each is a prune with a name of its own: the sheet is read until it is the last one.
+    await expect.poll(sheetText, NEXT_NAVIGATION).toContain('.title{color:blue;}');
     const css = await sheetText();
     expect(css).toContain('.title{color:blue;}');
     expect(css).not.toContain('.unused');
