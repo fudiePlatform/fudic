@@ -4,7 +4,7 @@
 > **Paquetes:** `@fudic/vite` · `@fudic/core` · `@fudic/transport` · `@fudic/compiler` · la web de
 > fudic · `examples/workspace` · documentación y tutoriales
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 26 / 31 — `Listo` (2026-12-10).
+> **Progreso:** 28 / 31 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que carga una página (fase 1), porque la librería publicada (fase 3) cambia
 > las URLs que esas listas nombran, y es más fácil comprobarlas antes. Después el arranque (fase 2),
@@ -85,15 +85,16 @@
 - [ ] **24. `examples/workspace` con service worker**: `admin` y `tienda` en un origen; tras visitar
   una, la otra carga `ui-*` desde `fudic-runtime-<versión>` sin red, comprobado con CDP. Se añade a
   sus e2e (criterio 7).
-- [ ] **25. Las marcas**: test con reloj inyectado de una app que cambia de versión del framework y
+- [x] **25. Las marcas** (sesión de tests, 0ad1bffc): test con reloj inyectado de una app que cambia de versión del framework y
   la caché vieja, con su librería, que se borra al caducar (criterio 8).
 - [x] **26. La portada de `/tutorials` y una página de `/docs`**, comprobadas en el `dist`: el `103`
   y el `<head>` con el capturador igual y lo demás en `low` solo en el `<head>`, `main.js` sin tabla en la portada, la clave `"*"` en `/docs` (criterios 9–11).
 - [x] **27. En el navegador** (Pedro, 2026-12-11, con la tarea 31 incluida): Chrome, Edge y Firefox; se pinta, el tema cambia al primer clic y no
   hay avisos de precargas sin usar. Lo prueba Pedro (criterio 19).
-- [ ] **28. Los tutoriales cuya salida cambia** (`early-hints`, `hydration`, `lifecycle`,
+- [x] **28. Los tutoriales cuya salida cambia** (`early-hints`, `hydration`, `lifecycle`,
   `route-signals`, `page-maps`): se rehacen con la salida real. Antes se avisa a la sesión de
-  tutoriales (criterio 21).
+  tutoriales (criterio 21). Con la tarea 31, también `csp`, `security-headers`, `trusted-types`,
+  `observatory` y `caching`, y los capítulos de seguridad de `/docs` (e6ef217f, 70312dad).
 - [x] **29. El capítulo de hidratación de `/docs`**: el arranque en idle, lo que precargan el `103` y
   el `<head>`, y la librería publicada (criterio 21).
 - [ ] **30. Cierre**: `pnpm typecheck`, `pnpm test`, `pnpm build` y los e2e de `examples/basic` y
