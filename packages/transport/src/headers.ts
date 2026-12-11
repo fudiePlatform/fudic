@@ -65,6 +65,8 @@ export interface PageHashes {
   readonly styles: readonly string[];
   /** Whether the page loads a script by URL, which only a host source such as `'self'` lets in. */
   readonly external: boolean;
+  /** Whether one of those scripts is of the page's own origin: only `'self'`, `*` or `https:` lets it in. */
+  readonly own: boolean;
   /** The origins of the scripts it loads from elsewhere: only a source that names them lets them in. */
   readonly origins: readonly string[];
 }
@@ -135,6 +137,8 @@ function letsInWithoutNonce(csp: string, page: PageHashes): boolean {
   const sources = scriptSources(csp);
   if (sources === undefined) return true;
   if (sources.includes("'strict-dynamic'")) return false;
+  // The page's own host is not known here, and a page with a policy is served over HTTPS.
+  if (page.own && !sources.some((source) => ["'self'", '*', 'https:'].includes(source.toLowerCase()))) return false;
   return page.origins.every((origin) => sources.some((source) => allows(source, origin)));
 }
 

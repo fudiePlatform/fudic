@@ -84,7 +84,7 @@ describe('the linker', () => {
 });
 
 describe('the headers of a prerendered page served as it is (finding 107)', () => {
-  const HASHES: PageHashes = { scripts: ["'sha256-s'"], styles: ["'sha256-c'"], external: false, origins: [] };
+  const HASHES: PageHashes = { scripts: ["'sha256-s'"], styles: ["'sha256-c'"], external: false, own: false, origins: [] };
 
   it("fills 'nonce-{nonce}' of each directive with the hashes it proves its elements with", () => {
     const csp =
@@ -97,7 +97,7 @@ describe('the headers of a prerendered page served as it is (finding 107)', () =
   });
 
   it("drops 'unsafe-inline' where no hash is left, which the nonce kept ignored", () => {
-    const none = { scripts: [], styles: [], external: false, origins: [] };
+    const none = { scripts: [], styles: [], external: false, own: false, origins: [] };
     expect(hashPolicy("script-src 'nonce-{nonce}' 'unsafe-inline' https:; style-src-attr 'unsafe-inline'", none)).toBe(
       "script-src https:; style-src-attr 'unsafe-inline'",
     );
@@ -124,7 +124,7 @@ describe('the headers of a prerendered page served as it is (finding 107)', () =
   const page = (csp: string): ManifestHeaders => ({ ...HEADERS, page: { 'Content-Security-Policy': csp } });
 
   it("SDD-93 task 31: a script of its own origin goes in by 'self'; behind 'strict-dynamic', only with its nonce", () => {
-    const loads = { ...HASHES, external: true };
+    const loads = { ...HASHES, external: true, own: true };
     expect(staticPageHeadersFor(page("script-src 'self' 'nonce-{nonce}'"), loads)!.get('content-security-policy')).toBe(
       "script-src 'self' 'sha256-s'",
     );
@@ -137,6 +137,14 @@ describe('the headers of a prerendered page served as it is (finding 107)', () =
     expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}' 'strict-dynamic'"), HASHES)).not.toBeNull();
     // Nor does a policy that names no nonce.
     expect(staticPageHeadersFor(page("script-src 'strict-dynamic' 'self'"), loads)).not.toBeNull();
+    // Without 'self' only the nonce let it in, so the page keeps it; `*` and `https:` also let it in.
+    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}'"), loads)).toBeNull();
+    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}' *"), loads)).not.toBeNull();
+    expect(staticPageHeadersFor(page("script-src 'nonce-{nonce}' HTTPS:"), loads)).not.toBeNull();
+    // Scripts of elsewhere only, named by the policy: no 'self' is needed.
+    expect(
+      staticPageHeadersFor(page("script-src 'nonce-{nonce}' https://w.example"), { ...HASHES, external: true, origins: ['https://w.example'] }),
+    ).not.toBeNull();
   });
 
   it('a script of another origin goes in only by a source that names it', () => {

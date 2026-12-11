@@ -33,6 +33,7 @@ describe('staticPage', () => {
     expect(out.scripts).toEqual([sha('theme()')]);
     expect(out.styles).toEqual([sha('p{}')]);
     expect(out.external).toBe(false);
+    expect(out.own).toBe(false);
     expect(out.origins).toEqual([]);
   });
 
@@ -74,6 +75,7 @@ describe('staticPage', () => {
     expect(out.html).toBe('<script type="module" src="/main.js?a=1&amp;b=2" async></script>');
     expect(out.scripts).toEqual([]);
     expect(out.external).toBe(true);
+    expect(out.own).toBe(true);
     expect(out.origins).toEqual([]);
   });
 
@@ -103,7 +105,10 @@ describe('staticPage', () => {
       ].join(''),
     );
     expect(out.origins).toEqual(['https://w.example', 'https://cdn.example', 'http://h.example:8080']);
+    expect(out.own).toBe(true);
     expect(out.external).toBe(true);
+    // Only scripts of elsewhere: none of its own origin.
+    expect((await page(`<script ${N} src="https://w.example/x.js"></script>`)).own).toBe(false);
   });
 
   it('is null while the token is anywhere else, or in an element left open', async () => {

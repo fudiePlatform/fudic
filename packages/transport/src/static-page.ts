@@ -24,6 +24,8 @@ export interface StaticPage {
   readonly styles: readonly string[];
   /** Whether it loads a script by URL: only a host source such as `'self'` lets that in. */
   readonly external: boolean;
+  /** Whether it loads a script of its own origin (`/main.js`), which only `'self'` and the like let in. */
+  readonly own: boolean;
   /** The origins of the scripts it loads from elsewhere (`https://widget.example`), without repeats. */
   readonly origins: readonly string[];
   /** A strong validator of `html`, quoted. */
@@ -92,6 +94,7 @@ export async function staticPage(html: string): Promise<StaticPage | null> {
   const scripts: string[] = [];
   const styles: string[] = [];
   let external = false;
+  let own = false;
   const origins = new Set<string>();
   let out = '';
   let from = 0;
@@ -120,7 +123,8 @@ export async function staticPage(html: string): Promise<StaticPage | null> {
     else {
       external = true;
       const origin = originOf(src.value);
-      if (origin !== undefined) origins.add(origin);
+      if (origin === undefined) own = true;
+      else origins.add(origin);
     }
     out += html.slice(from, m.index) + `${tag(m[1]!, kept)}${body}${close[0]}`;
     from = TAG.lastIndex;
@@ -129,5 +133,5 @@ export async function staticPage(html: string): Promise<StaticPage | null> {
   if (out.includes(NONCE_TOKEN)) return null;
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(out));
   const etag = `"${base64(digest).slice(0, 27).replace(/\+/gu, '-').replace(/\//gu, '_')}"`;
-  return { html: out, scripts: [...new Set(scripts)], styles: [...new Set(styles)], external, origins: [...origins], etag };
+  return { html: out, scripts: [...new Set(scripts)], styles: [...new Set(styles)], external, own, origins: [...origins], etag };
 }

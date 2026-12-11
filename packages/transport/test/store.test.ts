@@ -260,6 +260,15 @@ describe('Store — the key is the URL (BUG-04)', () => {
     expect(await store.keys()).toEqual([URL_MAIN]);
   });
 
+  it('§6.4 a fresh copy replaces the one there, whoever asked for either', async () => {
+    let version = 0;
+    const { store } = varyingStore(() => varying(`v${++version}`));
+    await store.get(moduleRequest(), 'network-first', null);
+    await store.get(new Request(URL_MAIN, { headers: { accept: 'image/*' } }), 'network-first', null);
+    expect(await store.keys()).toEqual([URL_MAIN]);
+    expect(await (await store.get(URL_MAIN, 'cache-first', null)).text()).toBe('v2');
+  });
+
   it('§6.4 the entry budget therefore counts resources, not combinations', async () => {
     const { store } = varyingStore(() => varying('x'));
     await store.get(new Request(`${URL_MAIN}?a`, { headers: { origin: 'https://app.test' } }), 'cache-first', null);

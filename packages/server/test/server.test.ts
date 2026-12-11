@@ -295,7 +295,7 @@ describe('a route (step 8)', () => {
       { pattern: '/classic', prerendered: classic, hints: ['</a.css>'] },
       { pattern: '/loader', prerendered: loader },
     ];
-    // A classic external script, whatever the policy; a loader, under a policy without 'strict-dynamic'.
+    // A script of its own origin, classic or module, under a policy without 'self': only the nonce lets it in.
     const server = createServer(testApp({ csp: CSP, routes }));
     for (const path of ['/classic', '/loader']) {
       const hints = vi.fn();
@@ -307,17 +307,31 @@ describe('a route (step 8)', () => {
       expect(first!.headers.has('etag')).toBe(false);
       if (path === '/classic') expect(hints.mock.calls[0]![0]['content-security-policy']).toBe(first!.headers.get('content-security-policy'));
     }
-    // With 'strict-dynamic', the loader goes without a nonce.
-    const strict = createServer(testApp({ csp: "script-src 'nonce-{nonce}' 'strict-dynamic'", routes }));
-    const loaded = await strict.fetch(navigate('/loader'));
-    expect(loaded!.headers.has('etag')).toBe(true);
-    expect(await loaded!.text()).not.toContain('nonce');
+    // With 'self', both go without a nonce; behind 'strict-dynamic' a browser ignores 'self', so they keep it.
+    const self = createServer(testApp({ csp: "script-src 'self' 'nonce-{nonce}'", routes }));
+    const strict = createServer(testApp({ csp: "script-src 'self' 'nonce-{nonce}' 'strict-dynamic'", routes }));
+    for (const path of ['/classic', '/loader']) {
+      const loaded = await self.fetch(navigate(path));
+      expect(loaded!.headers.has('etag')).toBe(true);
+      expect(await loaded!.text()).not.toContain('nonce');
+      const kept = await strict.fetch(navigate(path));
+      expect(kept!.headers.has('etag')).toBe(false);
+      expect(await kept!.text()).toContain('nonce="');
+    }
+  });
+
+  it('without {nonce} in the headers, a script by URL goes as written, without the token, and with an ETag', async () => {
+    // No policy checks scripts: nothing the nonce was letting in.
+    const classic = `<script nonce="${NONCE_TOKEN}" src="/legacy.js"></script>`;
+    const response = await createServer(testApp({ routes: [{ pattern: '/', prerendered: classic }] })).fetch(navigate('/'));
+    expect(await response!.text()).toBe('<script src="/legacy.js"></script>');
+    expect(response!.headers.has('etag')).toBe(true);
   });
 
   it('without {nonce} in the headers, a page a hash cannot prove goes as it is', async () => {
-    const classic = `<script nonce="${NONCE_TOKEN}" src="/legacy.js"></script>`;
-    const response = await createServer(testApp({ routes: [{ pattern: '/', prerendered: classic }] })).fetch(navigate('/'));
-    expect(await response!.text()).toBe(classic);
+    const unproved = `<p data-n="${NONCE_TOKEN}"></p>`;
+    const response = await createServer(testApp({ routes: [{ pattern: '/', prerendered: unproved }] })).fetch(navigate('/'));
+    expect(await response!.text()).toBe(unproved);
     expect(response!.headers.has('etag')).toBe(false);
   });
 
