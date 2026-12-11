@@ -5,7 +5,7 @@
 > `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
 > la web de fudic · documentación y un tutorial
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 41 / 49 — `Listo` (2026-12-10).
+> **Progreso:** 43 / 49 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que vale para cualquier host: la página `ssg` terminada en el build y el
 > servidor que solo lleva lo que se pinta en cada petición (fase 1). Después lo común a todo
@@ -112,9 +112,10 @@
   `@fudic/diagnostics/explain` acepta el catálogo cargado.
 - [x] **40. La web de fudic con `deploy`**: el grupo `fudic` con `site`, `mcp` y `tutorials`; en
   `fudic preview` (criterio 25).
-- [ ] **41. `examples/basic` con `deploy`**: proyecto `cloudflare` en su Playwright contra
+- [x] **41. `examples/basic` con `deploy`**: proyecto `cloudflare` en su Playwright contra
   `fudic preview`; el test de cancelación mira el bucket (criterios 26, 27).
-- [ ] **42. `examples/workspace`** en las dos formas (criterio 31).
+- [x] **42. `examples/workspace`** en las dos formas (criterio 31): `node e2e.mjs
+  --cloudflare=one|two`, las dos en el workflow `close`.
 - [x] **43. Un proyecto nuevo** con `fudic new demo --target cloudflare` (criterio 32).
 
 ## Fase 6 — El despliegue real (con Pedro y su cuenta)

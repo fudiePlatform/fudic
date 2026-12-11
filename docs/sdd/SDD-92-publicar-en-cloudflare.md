@@ -735,3 +735,18 @@ Nada.
   "set this to true or false" que deja pnpm).
 - **Un `pnpm-workspace.yaml` solo con ajustes no es un workspace** para el scaffold: una app
   suelta lleva su `wrangler.jsonc` aunque pnpm le haya escrito ese fichero.
+- **Una regla de `assets.headers` que no casa con ninguna página solo cubre ficheros**
+  (`/assets/**`, `/fonts/**`): ahí `headerPlan` apaga (valor `''`) lo que solo llevan las páginas
+  (`pageHeaders` y el `Link`) y no escribe ninguna regla de `assets.headers`. Un fichero con hash
+  sale con las cabeceras que le da Node (criterio 17). Los ficheros sueltos bajo `/**`
+  (`/logo.svg`) siguen llevando las de las páginas: una regla por fichero no cabe.
+- **Las cookies de `fudic preview` en Cloudflare, sin `Secure`**, como en Node por `http`: el
+  `.dev.vars` del preview lleva `FUDIC_SECURE_COOKIES=false` salvo que el del desarrollador diga
+  otra cosa, y el Worker con esa variable crea el servidor con `secureCookies: false`. Publicado,
+  `Secure`.
+- **`fudic preview` arranca los grupos de uno en uno**: dos `wrangler dev` a la vez eligen el
+  mismo puerto libre para sus sockets internos y el segundo cae («Address already in use», en
+  Linux). Si uno se para antes de responder, la CLI lo dice en stderr con sus 30 últimas líneas.
+- **`examples/workspace` en tres formas** (`e2e.mjs`): en un host estático; `--cloudflare=one`, un
+  grupo `tienda` (lo commiteado); `--cloudflare=two`, admin en su propio grupo mientras se
+  construye y corre la suite, y su `fudic.json` vuelve a como estaba al acabar.
