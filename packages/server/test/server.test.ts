@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it, vi } from 'vitest';
-import { NONCE_TOKEN, hashSource, orderAssetRules, type ManifestHeaders } from '@fudic/transport';
+import { NONCE_TOKEN, etagOf, orderAssetRules, type ManifestHeaders } from '@fudic/transport';
 import { createServer, matchRoute, type EarlyHints, type FunctionsOptions, type RenderModule } from '../src/index.js';
 import { errorModule, failing, httpError, navigate, pageModule, redirect, streamOf, testApp } from './helpers.js';
 
@@ -240,26 +240,36 @@ describe('_error.fud at its own URL (step 7)', () => {
 });
 
 describe('a route (step 8)', () => {
-  it('its prerendered HTML the same on every visit: its scripts by hash, an ETag, and its Link (finding 107)', async () => {
-    const app = testApp({
-      csp: CSP,
-      routes: [{ pattern: '/about', prerendered: `<script nonce="${NONCE_TOKEN}">a()</script>`, hints: ['</a.css>; rel=preload; as=style'] }],
-    });
+  /** A page the build finished: its policy in its own `<meta>`, no token left. */
+  const FINISHED = `<html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-x'"><script>a()</script></head></html>`;
+  /** `page.headers` with a part only a header carries. */
+  const SPLIT = "script-src 'nonce-{nonce}'; frame-ancestors 'none'";
+
+  it('a page the build finished goes as it is, the same on every visit: an ETag, its Link, and only the header part of the CSP (criterion 8)', async () => {
+    const app = testApp({ csp: SPLIT, routes: [{ pattern: '/about', prerendered: FINISHED, hints: ['</a.css>; rel=preload; as=style'] }] });
     const server = createServer(app);
     const first = await server.fetch(navigate('/about'));
     const second = await server.fetch(navigate('/about'));
-    expect(await first!.text()).toBe('<script>a()</script>');
-    expect(await second!.text()).toBe('<script>a()</script>');
-    expect(first!.headers.get('content-security-policy')).toBe(`script-src ${await hashSource('a()')}`);
-    expect(first!.headers.get('etag')).toMatch(/^"[^"]+"$/u);
+    expect(await first!.text()).toBe(FINISHED);
+    expect(await second!.text()).toBe(FINISHED);
+    expect(first!.headers.get('content-security-policy')).toBe("frame-ancestors 'none'");
+    expect(first!.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
+    expect(first!.headers.get('etag')).toBe(await etagOf(FINISHED));
     expect(second!.headers.get('etag')).toBe(first!.headers.get('etag'));
     expect(first!.headers.get('link')).toBe('</a.css>; rel=preload; as=style');
     expect(first!.headers.get('content-type')).toBe('text/html; charset=utf-8');
   });
 
+  it('a finished page whose whole policy fits its <meta> goes without a CSP header', async () => {
+    const response = await createServer(testApp({ csp: CSP, routes: [{ pattern: '/', prerendered: FINISHED }] })).fetch(navigate('/'));
+    expect(response!.headers.has('content-security-policy')).toBe(false);
+    expect(response!.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
+    expect(response!.headers.has('etag')).toBe(true);
+  });
+
   it('a browser that has the page gets a 304: no body, the same headers, no 103', async () => {
-    const routes = [{ pattern: '/about', prerendered: `<style nonce="${NONCE_TOKEN}">p{}</style>`, hints: ['</a.css>'] }];
-    const server = createServer(testApp({ csp: "style-src 'nonce-{nonce}'", routes }));
+    const routes = [{ pattern: '/about', prerendered: FINISHED, hints: ['</a.css>'] }];
+    const server = createServer(testApp({ csp: SPLIT, routes }));
     const full = await server.fetch(navigate('/about'));
     const etag = full!.headers.get('etag')!;
     for (const tag of [etag, `W/${etag}`, `"other", ${etag}`, '*']) {
@@ -269,7 +279,7 @@ describe('a route (step 8)', () => {
       expect(answer!.status).toBe(304);
       expect(answer!.body).toBeNull();
       expect(answer!.headers.get('etag')).toBe(etag);
-      expect(answer!.headers.get('content-security-policy')).toBe(full!.headers.get('content-security-policy'));
+      expect(answer!.headers.get('content-security-policy')).toBe("frame-ancestors 'none'");
       expect(answer!.headers.get('link')).toBe('</a.css>');
       expect(hints).not.toHaveBeenCalled();
     }
@@ -277,69 +287,57 @@ describe('a route (step 8)', () => {
     expect(stale!.status).toBe(200);
   });
 
-  it('a page that changed on disk gets its hashes and its ETag again', async () => {
-    const pages: Record<string, string> = { '/blog/a': `<script nonce="${NONCE_TOKEN}">one()</script>` };
+  it('a page that changed on disk gets its ETag again', async () => {
+    const pages: Record<string, string> = { '/blog/a': '<p>one</p>' };
     const server = createServer(testApp({ csp: CSP, routes: [{ pattern: '/blog/:slug' }], pages }));
     const before = await server.fetch(navigate('/blog/a'));
-    pages['/blog/a'] = `<script nonce="${NONCE_TOKEN}">two()</script>`;
+    pages['/blog/a'] = '<p>two</p>';
     const after = await server.fetch(navigate('/blog/a'));
-    expect(await after!.text()).toBe('<script>two()</script>');
-    expect(after!.headers.get('content-security-policy')).toBe(`script-src ${await hashSource('two()')}`);
+    expect(await after!.text()).toBe('<p>two</p>');
+    expect(after!.headers.get('etag')).toBe(await etagOf('<p>two</p>'));
     expect(after!.headers.get('etag')).not.toBe(before!.headers.get('etag'));
+    // The same bytes again: the tag it had.
+    pages['/blog/a'] = '<p>one</p>';
+    expect((await server.fetch(navigate('/blog/a')))!.headers.get('etag')).toBe(before!.headers.get('etag'));
   });
 
-  it('a page a hash cannot prove goes with a fresh nonce, as before, and without an ETag', async () => {
-    const classic = `<script nonce="${NONCE_TOKEN}" src="/legacy.js"></script>`;
-    const loader = `<script type="module" nonce="${NONCE_TOKEN}" src="/main.js"></script>`;
-    const routes = [
-      { pattern: '/classic', prerendered: classic, hints: ['</a.css>'] },
-      { pattern: '/loader', prerendered: loader },
-    ];
-    // A script of its own origin, classic or module, under a policy without 'self': only the nonce lets it in.
-    const server = createServer(testApp({ csp: CSP, routes }));
-    for (const path of ['/classic', '/loader']) {
-      const hints = vi.fn();
-      const first = await server.fetch(navigate(path), { earlyHints: hints });
-      const second = await server.fetch(navigate(path));
-      const nonce = nonceOf(first!.headers.get('content-security-policy'));
-      expect(await first!.text()).toContain(`nonce="${nonce}"`);
-      expect(nonce).not.toBe(nonceOf(second!.headers.get('content-security-policy')));
-      expect(first!.headers.has('etag')).toBe(false);
-      if (path === '/classic') expect(hints.mock.calls[0]![0]['content-security-policy']).toBe(first!.headers.get('content-security-policy'));
-    }
-    // With 'self', both go without a nonce; behind 'strict-dynamic' a browser ignores 'self', so they keep it.
-    const self = createServer(testApp({ csp: "script-src 'self' 'nonce-{nonce}'", routes }));
-    const strict = createServer(testApp({ csp: "script-src 'self' 'nonce-{nonce}' 'strict-dynamic'", routes }));
-    for (const path of ['/classic', '/loader']) {
-      const loaded = await self.fetch(navigate(path));
-      expect(loaded!.headers.has('etag')).toBe(true);
-      expect(await loaded!.text()).not.toContain('nonce');
-      const kept = await strict.fetch(navigate(path));
-      expect(kept!.headers.has('etag')).toBe(false);
-      expect(await kept!.text()).toContain('nonce="');
-    }
+  it('a page that kept its nonce token goes with a fresh nonce, as before, and without an ETag (criterion 9)', async () => {
+    const classic = `<script nonce="${NONCE_TOKEN}" src="https://cdn.example/x.js"></script>`;
+    const routes = [{ pattern: '/classic', prerendered: classic, hints: ['</a.css>'] }];
+    const server = createServer(testApp({ csp: SPLIT, routes }));
+    const hints = vi.fn<(h: EarlyHints) => void>();
+    const first = await server.fetch(navigate('/classic'), { earlyHints: hints });
+    const second = await server.fetch(navigate('/classic'));
+    const csp = first!.headers.get('content-security-policy');
+    const nonce = nonceOf(csp);
+    expect(nonce).not.toBe('');
+    expect(csp).toBe(`script-src 'nonce-${nonce}'; frame-ancestors 'none'`);
+    expect(await first!.text()).toBe(`<script nonce="${nonce}" src="https://cdn.example/x.js"></script>`);
+    expect(nonce).not.toBe(nonceOf(second!.headers.get('content-security-policy')));
+    expect(first!.headers.has('etag')).toBe(false);
+    expect(hints.mock.calls[0]![0]['content-security-policy']).toBe(csp);
+    // A browser's tag does not make it a 304: it is a new page every time.
+    const asked = await server.fetch(new Request('http://localhost/classic', { headers: { accept: 'text/html', 'if-none-match': '*' } }));
+    expect(asked!.status).toBe(200);
   });
 
-  it('without {nonce} in the headers, a script by URL goes as written, without the token, and with an ETag', async () => {
-    // No policy checks scripts: nothing the nonce was letting in.
-    const classic = `<script nonce="${NONCE_TOKEN}" src="/legacy.js"></script>`;
-    const response = await createServer(testApp({ routes: [{ pattern: '/', prerendered: classic }] })).fetch(navigate('/'));
-    expect(await response!.text()).toBe('<script src="/legacy.js"></script>');
-    expect(response!.headers.has('etag')).toBe(true);
-  });
-
-  it('without {nonce} in the headers, a page a hash cannot prove goes as it is', async () => {
+  it('without {nonce} in the headers, a page that kept its token goes as it is', async () => {
     const unproved = `<p data-n="${NONCE_TOKEN}"></p>`;
     const response = await createServer(testApp({ routes: [{ pattern: '/', prerendered: unproved }] })).fetch(navigate('/'));
     expect(await response!.text()).toBe(unproved);
     expect(response!.headers.has('etag')).toBe(false);
   });
 
-  it('the 103 of a prerendered page carries its hashes', async () => {
+  it('the 103 of a finished page carries its Link, the header part of the CSP and the Referrer-Policy (criterion 8)', async () => {
     const hints = vi.fn<(h: EarlyHints) => void>();
-    const routes = [{ pattern: '/', prerendered: `<script nonce="${NONCE_TOKEN}">a()</script>`, hints: ['</a.css>'] }];
-    const response = await createServer(testApp({ csp: CSP, routes })).fetch(navigate('/'), { earlyHints: hints });
-    expect(hints.mock.calls[0]![0]['content-security-policy']).toBe(response!.headers.get('content-security-policy'));
+    const routes = [{ pattern: '/', prerendered: FINISHED, hints: ['</a.css>'] }];
+    await createServer(testApp({ csp: SPLIT, routes })).fetch(navigate('/'), { earlyHints: hints });
+    expect(hints).toHaveBeenCalledOnce();
+    expect(hints.mock.calls[0]![0]).toEqual({
+      link: ['</a.css>'],
+      'content-security-policy': "frame-ancestors 'none'",
+      'referrer-policy': 'strict-origin-when-cross-origin',
+    });
   });
 
   it('in the workbench’s own build, a criterion’s request is painted on demand, never prerendered (SDD-82 §4.2, §4.7)', async () => {

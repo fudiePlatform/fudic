@@ -728,23 +728,38 @@ describe('configurePreviewServer middleware', () => {
     return { root: previewRoot, outDir };
   }
 
-  it('BUG-02 §6.13 serves the prerendered file with a CSP that names its scripts by hash, without record.html', async () => {
+  it('BUG-02 §6.13 serves the prerendered file as the build finished it, without record.html', async () => {
     // The edge locates the file by convention (`htmlPathFor`): the route has no chunk at all.
     const { root: r, outDir } = built({ routes: [{ pattern: '/about', hints: ['</a.css>; rel=preload; as=style'] }] });
     mkdirSync(join(outDir, 'about'), { recursive: true });
-    writeFileSync(join(outDir, 'about', 'index.html'), '<script nonce="__FUDIC_NONCE__"></script>');
+    // SDD-92: the policy, with its hashes, in the page's own `<meta>`.
+    const finished = `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-x'"><script></script>`;
+    writeFileSync(join(outDir, 'about', 'index.html'), finished);
     const { app } = withPreview(outDir, r);
     const res = endingRes();
     app(navigation('/about'), res, () => expect.unreachable('should not fall through'));
     await res.ended;
     expect(res.statusCode).toBe(200);
-    // The same bytes on every visit (SDD-91): no nonce, the script named by its hash instead.
-    expect(res.body).not.toContain('__FUDIC_NONCE__');
-    expect(res.body).not.toMatch(/nonce="/u);
-    expect(res.headers['content-security-policy']).toMatch(/'sha256-[\w+/=]+'/u);
-    expect(res.headers['content-security-policy']).not.toContain("'nonce-");
+    expect(res.body).toBe(finished);
+    // All of `script-src` fits the `<meta>`: no CSP header is left.
+    expect(res.headers['content-security-policy']).toBeUndefined();
+    expect(res.headers['etag']).toMatch(/^"[^"]+"$/u);
     expect(res.headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
     expect(res.headers['link']).toBe('</a.css>; rel=preload; as=style');
+  });
+
+  it('SDD-92 serves a prerendered file that kept its token with a fresh nonce', async () => {
+    const { root: r, outDir } = built({ routes: [{ pattern: '/about', hints: [] }] });
+    mkdirSync(join(outDir, 'about'), { recursive: true });
+    writeFileSync(join(outDir, 'about', 'index.html'), '<script nonce="__FUDIC_NONCE__" src="https://cdn.example/x.js"></script>');
+    const { app } = withPreview(outDir, r);
+    const res = endingRes();
+    app(navigation('/about'), res, () => expect.unreachable('should not fall through'));
+    await res.ended;
+    const nonce = /'nonce-([^']+)'/u.exec(String(res.headers['content-security-policy']))?.[1];
+    expect(nonce).toBeTruthy();
+    expect(res.body).toBe(`<script nonce="${nonce}" src="https://cdn.example/x.js"></script>`);
+    expect(res.headers['etag']).toBeUndefined();
   });
 
   it('BUG-02 the generated data endpoint answers for an `ssg` route too', async () => {
