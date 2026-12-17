@@ -206,7 +206,7 @@ jobs:
       - run: jq -r '.groups[].urls[]' deployed.json | xargs -n1 curl -fsS -o /dev/null</code></pre>
 </ui-code>
 
-<p>Si un grupo falla al publicar, <code>fudic deploy</code> termina con error y el workflow se detiene. Si una URL no responde, <code>curl -f</code> falla el último paso. El token se crea en el panel de Cloudflare con la plantilla <em>Edit Cloudflare Workers</em>.</p>
+<p>Si un grupo falla al publicar, <code>fudic deploy</code> termina con error y el workflow se detiene. Si una URL no responde, <code>curl -f</code> falla el último paso. El token se crea en el panel de Cloudflare con la plantilla <em>Edit Cloudflare Workers</em>. Esa plantilla trae una política de zona que pide un dominio: si publicas en <code>workers.dev</code>, bórrala, y la de cuenta basta.</p>
 
 <h2 id="domain">Tu dominio</h2>
 

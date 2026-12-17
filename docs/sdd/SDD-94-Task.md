@@ -5,7 +5,7 @@
 > `@fudic/vite` · `examples/connector-folder` (nuevo) · la web de fudic
 > **Rama:** propia, en un worktree aislado: desde `main` si SDD-92 ya está fundida, si no desde su
 > rama; commit y push por fase.
-> **Progreso:** 19 / 20 — `Listo` (2026-12-17).
+> **Progreso:** 20 / 20 — `Hecho` (2026-12-17).
 >
 > **Orden.** Primero el contrato con su nombre y su número (fase 1), porque todo lo demás lo usa.
 > Después lo que se añade: entornos, deshacer y `--json` (fase 2). Después el conector de ejemplo
@@ -63,9 +63,14 @@
 
 ## Fase 5 — Con Pedro y su cuenta
 
-- [ ] **18. `.github/workflows/deploy-web.yml`**, a mano: instala, `fudic deploy --json` con
+- [x] **18. `.github/workflows/deploy-web.yml`**, a mano: instala, `fudic deploy --json` con
   `CLOUDFLARE_API_TOKEN` y `curl` a cada URL. Corrido de verdad; sale tal cual en «Cloudflare»
-  (criterio 10).
+  (criterio 10). Hecho (2026-12-17): run 50162971871 en verde, publica
+  `https://fudic.pedrohurt.workers.dev` (versión `8fcb7484-e903-400f-a121-d58735f4b8b8`) y la URL
+  responde. Salieron dos fallos del workflow, propios del monorepo: `pnpm install` no enlaza el
+  `fudic` de una CLI sin `dist` (ahora `pnpm rebuild --filter web` tras el build) y, con `--json`,
+  un `Publish` fallido dejaba el log vacío (el JSON se imprime siempre). En «Cloudflare», la
+  plantilla del token pide una zona: sin dominio propio, se borra su política de zona.
 - [x] **19. Staging y deshacer, publicados** (criterio 6): la web en `--env staging`, su Worker y su
   secreto, la de por defecto sin cambios; `undo` ejecutado vuelve a la versión anterior. Lo que
   salga, en las páginas de la fase 4.
