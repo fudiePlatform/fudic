@@ -1,0 +1,221 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Escribir un conector · Fudic</title>
+  <meta name="description" content="Un conector de Fudic es un paquete de npm que exporta un objeto adapter. Cualquiera puede escribir uno para su plataforma: Fudic le da la app compilada, con cada fichero y sus cabeceras, y el conector la prepara, la sirve en local y la publica.">
+  <link rel="canonical" href="https://fudic.dev/docs/deploy/connectors/write">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Escribir un conector · Fudic">
+  <meta property="og:description" content="El contrato entre fudic deploy y una plataforma: qué recibe un conector, qué devuelve y cómo monta el servidor de la app.">
+  <meta property="og:url" content="https://fudic.dev/docs/deploy/connectors/write">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("deploy-write")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#package">El paquete</a></li>
+        <li><a href="#use">Usarlo en una app</a></li>
+        <li><a href="#unit">Lo que recibe</a></li>
+        <li><a href="#prepare">Preparar</a></li>
+        <li><a href="#server">El servidor de la app</a></li>
+        <li><a href="#preview-deploy">La preview y la publicación</a></li>
+        <li><a href="#scaffold">Lo que escribe fudic add</a></li>
+        <li><a href="#dev">En desarrollo</a></li>
+        <li><a href="#rules">Las reglas</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Escribir un conector</h1>
+
+<p>Un conector es un paquete de npm que exporta un objeto <code>adapter</code>. Cualquiera puede escribir uno para su plataforma y publicarlo con el nombre que quiera. Fudic le da la app compilada, con cada fichero y las cabeceras que le tocan, y el conector la prepara, la sirve en local y la publica.</p>
+
+<h2 id="package">El paquete</h2>
+
+<p>El paquete depende de <code>@@fudic/deploy</code>, que define el contrato, y exporta el conector con el nombre <code>adapter</code>. Su <code>target</code> es el nombre del propio paquete:</p>
+
+<ui-code .path="package.json">
+<pre><code>&#123;
+  "name": "@@acme/fudic-host",
+  "type": "module",
+  "exports": &#123; ".": "./dist/index.js" &#125;,
+  "dependencies": &#123;
+    "@@fudic/deploy": "0.0.1",
+    "@@fudic/diagnostics": "0.0.1",
+    "@@fudic/server": "0.0.1"
+  &#125;
+&#125;</code></pre>
+</ui-code>
+
+<ui-code .path="src/index.ts">
+<pre><code>import type &#123; Adapter &#125; from '@@fudic/deploy';
+import &#123; prepare &#125; from './prepare.js';
+import &#123; preview &#125; from './preview.js';
+import &#123; deploy &#125; from './deploy.js';
+import &#123; scaffold &#125; from './scaffold.js';
+
+export const adapter: Adapter = &#123;
+  target: '@@acme/fudic-host',
+  // What the app may write under deploy["@@acme/fudic-host"] in fudic.json.
+  schema: &#123; type: 'object', additionalProperties: false, properties: &#123; region: &#123; type: 'string' &#125; &#125; &#125;,
+  external: (id) =&gt; id.startsWith('acme:'),
+  devAliases: async () =&gt; (&#123;&#125;),
+  prepare,
+  preview,
+  deploy,
+  scaffold,
+&#125;;</code></pre>
+</ui-code>
+
+<p>Cada miembro del conector responde a un momento. <code>prepare</code> trabaja en <code>fudic build</code>, <code>preview</code> en <code>fudic preview</code>, <code>deploy</code> en <code>fudic deploy</code> y <code>scaffold</code> en <code>fudic add</code>. <code>external</code> y <code>devAliases</code> sirven al build y a <code>fudic dev</code>.</p>
+
+<h2 id="use">Usarlo en una app</h2>
+
+<p>Quien usa el conector lo instala con su gestor de paquetes, y <code>fudic add</code> lo reconoce por el nombre del paquete:</p>
+
+<ui-code>
+<pre><code>pnpm add -D @@acme/fudic-host
+fudic add @@acme/fudic-host</code></pre>
+</ui-code>
+
+<p><code>fudic add</code> escribe el destino en <code>fudic.json</code>. Las opciones del conector van bajo su nombre, y Fudic las comprueba con el <code>schema</code> del conector:</p>
+
+<ui-code .path="fudic.json">
+<pre><code>"deploy": &#123;
+  "target": "@@acme/fudic-host",
+  "@@acme/fudic-host": &#123; "region": "eu" &#125;
+&#125;</code></pre>
+</ui-code>
+
+<p>Fudic carga el conector del <code>node_modules</code> del proyecto, a la versión exacta que el proyecto instaló. Los conectores de Fudic, como <code>cloudflare</code>, se nombran con su nombre corto, y el resto, con el nombre de su paquete.</p>
+
+<h2 id="unit">Lo que recibe</h2>
+
+<p>Fudic agrupa las apps que salen juntas y le da al conector un grupo, una <code>DeployUnit</code>. El grupo tiene su nombre, sus apps ya construidas y las apps cuyo runtime lleva. De cada app, el conector recibe un <code>BuiltApp</code>:</p>
+
+<ul>
+  <li><strong><code>base</code></strong> es la URL de la app, y <code>dist</code> la carpeta que se sirve bajo ella.</li>
+  <li><strong><code>server</code></strong> es <code>.fudic/edge/server.mjs</code>, el servidor de lo que se pinta en cada petición.</li>
+  <li><strong><code>pages</code></strong> dice de cada página si sale terminada del build o necesita el servidor.</li>
+  <li><strong><code>pageHeaders</code></strong>, <code>assetsHeaders</code> y <code>swHeaders</code> son las cabeceras de la app.</li>
+  <li><strong><code>uploads</code></strong> y <code>maxUpload</code> dicen si alguna función recibe ficheros, y de qué tamaño.</li>
+</ul>
+
+<p>Dos funciones de <code>@@fudic/deploy</code> hacen el trabajo común a todos los conectores. <code>assetLayout(unit)</code> da cada fichero del grupo con la URL donde se sirve y lo que es. <code>headerPlan(unit)</code> da las cabeceras de cada fichero como reglas, de la más específica a la más general, y <code>headersAt(plan, path)</code> las resuelve para una ruta.</p>
+
+<p>Lo que es cada fichero decide quién lo sirve:</p>
+
+<ul>
+  <li><strong><code>immutable</code></strong>: su nombre cambia con su contenido, como el runtime o lo que hay en <code>assets/</code>. Se puede cachear para siempre.</li>
+  <li><strong><code>page</code></strong>: una página terminada en el build. La plataforma la sirve tal cual.</li>
+  <li><strong><code>dynamic-page</code></strong>: una página que el build pintó pero lleva un nonce por rellenar. Solo la sirve el servidor.</li>
+  <li><strong><code>own</code></strong>: el manifiesto o el Service Worker, que nunca se cachean.</li>
+  <li><strong><code>other</code></strong>: el resto, como <code>/logo.svg</code>.</li>
+</ul>
+
+<h2 id="prepare">Preparar</h2>
+
+<p><code>prepare</code> deja en una carpeta lo que la plataforma se lleva: los ficheros, sus cabeceras en el formato de la plataforma y la función que monta el servidor. Devuelve esa carpeta y lo que encontró al comprobarla:</p>
+
+<ui-code .path="src/prepare.ts">
+<pre><code>import &#123; assetLayout, headerPlan, type DeployIo, type DeployUnit, type Prepared &#125; from '@@fudic/deploy';
+
+export async function prepare(unit: DeployUnit, io: DeployIo): Promise&lt;Prepared&gt; &#123;
+  const dir = join(unit.apps[0]!.root, '.fudic', 'acme', unit.name);
+  for (const file of assetLayout(unit)) &#123;
+    // A page with a nonce to fill goes where the function reads it, never served as it is.
+    copy(file.from, join(dir, file.kind === 'dynamic-page' ? 'pages' : 'public', file.path));
+  &#125;
+  writeFileSync(join(dir, 'public', '_headers'), headersFile(headerPlan(unit)));
+  writeFileSync(join(dir, 'function.mjs'), functionModule(unit));
+  return &#123; unit, dir, diagnostics: [] &#125;;
+&#125;</code></pre>
+</ui-code>
+
+<p>Una regla del plan con el valor vacío dice que esa cabecera no debe salir en esa ruta, aunque una regla más general la ponga. Cada plataforma lo escribe a su manera. Las comprobaciones de la plataforma también van aquí, como el tamaño de la función o el número de ficheros. Un error detiene el build.</p>
+
+<h2 id="server">El servidor de la app</h2>
+
+<p>La función de la plataforma recibe una petición estándar y devuelve una respuesta estándar. El servidor de Fudic trabaja igual, con <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank" rel="noopener"><code>Request</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank" rel="noopener"><code>Response</code></a>, así que montarlo son unas pocas líneas:</p>
+
+<ui-code .path="function.mjs">
+<pre><code>import &#123; createServer &#125; from '@@fudic/server';
+import &#123; createApp, config &#125; from './.fudic/edge/server.mjs';
+
+const app = createApp(&#123;
+  // The text of a page with a nonce to fill, or null: the server fills the nonce.
+  prerendered: async (pathname) =&gt; readPage(pathname),
+&#125;);
+const server = createServer(app, &#123; ...config, secret: process.env.FUDIC_SECRET &#125;);
+
+export default async function handle(request) &#123;
+  return (await server.fetch(request)) ?? (await server.notFound(request)) ?? new Response('Not Found', &#123; status: 404 &#125;);
+&#125;</code></pre>
+</ui-code>
+
+<p><code>server.fetch</code> responde lo que es de la app y devuelve <code>null</code> para un fichero, que es de la plataforma. <code>server.notFound</code> da la página de error de la app cuando nadie respondió. En un grupo con varias apps, la función elige el servidor por la <code>base</code> más larga que empiece la ruta. El secreto firma el token CSRF, y la plataforma lo guarda como un secreto suyo.</p>
+
+<h2 id="preview-deploy">La preview y la publicación</h2>
+
+<ul>
+  <li><strong><code>preview(prepared, port, io)</code></strong> sirve lo preparado como lo serviría la plataforma, con su servidor local si lo tiene. Devuelve <code>ready</code>, que se resuelve con la URL cuando responde, y <code>close</code>, que lo detiene.</li>
+  <li><strong><code>deploy(prepared, io, &#123; dryRun &#125;)</code></strong> publica con la herramienta de la plataforma y la sesión que ya tenga quien publica. Devuelve las URLs públicas. Con <code>dryRun</code>, cuenta qué publicaría sin publicar nada.</li>
+</ul>
+
+<p>Los dos lanzan la herramienta de la plataforma con <code>io.run</code>, que espera a que termine, o con <code>io.start</code>, para lo que corre hasta que se detiene. Lo que el conector quiera contar va por <code>io.log</code>.</p>
+
+<h2 id="scaffold">Lo que escribe fudic add</h2>
+
+<p><code>scaffold</code> no escribe nada por su cuenta: dice a <code>fudic add</code> qué hace falta, y la CLI lo escribe y lo enseña.</p>
+
+<ul>
+  <li><strong><code>files</code></strong>: los ficheros que la plataforma necesita, como su configuración. Uno que ya existe se deja como está.</li>
+  <li><strong><code>devDependencies</code></strong>: los paquetes que se instalan, con su versión exacta, como la herramienta de la plataforma.</li>
+  <li><strong><code>types</code></strong>: los ficheros de tipos que se añaden al <code>include</code> del <code>tsconfig.json</code>.</li>
+  <li><strong><code>allowBuilds</code></strong>: los paquetes cuyos scripts de instalación deben correr.</li>
+  <li><strong><code>ignored</code></strong>: lo que git no debe guardar, como los secretos locales de la plataforma.</li>
+</ul>
+
+<h2 id="dev">En desarrollo</h2>
+
+<p>Una plataforma puede dar módulos propios al código del servidor, como <code>cloudflare:workers</code>. <code>external</code> dice al build cuáles deja como <code>import</code>, porque los pone la plataforma. <code>devAliases</code> dice a <code>fudic dev</code> y a los tests con qué fichero sustituirlos en Node, para que el mismo código corra en tu máquina.</p>
+
+<h2 id="rules">Las reglas</h2>
+
+<ul>
+  <li><strong>Nunca lanzar.</strong> Un problema es un diagnóstico en lo que devuelve el conector. <a href="/docs/reference/diagnostics/FUD1622"><code>FUD1622</code></a> es un error con el mensaje del conector, y <a href="/docs/reference/diagnostics/FUD1623"><code>FUD1623</code></a> un aviso.</li>
+  <li><strong>Nunca <code>process</code> directamente.</strong> Todo comando va por el <code>io</code> que recibe el conector, así un test le da uno propio y comprueba qué se pidió.</li>
+  <li><strong>La herramienta de la plataforma es del proyecto.</strong> El conector la usa a la versión que el proyecto instaló, nunca la trae como dependencia suya. <code>importFromProject</code> la carga desde el proyecto.</li>
+  <li><strong>Lo que es de la cuenta es del usuario.</strong> El dominio, las variables y los servicios de la plataforma siguen en su fichero de configuración. El conector solo fija lo que necesita para servir la app.</li>
+</ul>
+
+<p>El conector de Cloudflare, <code>@@fudic/cloudflare</code>, cumple este contrato entero, y su código sirve de modelo. Cómo lo usa una app está en <a href="/docs/deploy/connectors/cloudflare">Cloudflare</a>.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><strong>Un destino que no es de Fudic ni un paquete instalado</strong> es <a href="/docs/reference/diagnostics/FUD0447"><code>FUD0447</code></a>. Lo es también un paquete que no exporta <code>adapter</code>, o cuyo <code>target</code> no es su nombre.</li>
+  <li><strong>Unas opciones que el <code>schema</code> del conector no admite</strong> son <a href="/docs/reference/diagnostics/FUD0725"><code>FUD0725</code></a>, con su ruta.</li>
+  <li><strong><code>fudic new --target</code></strong> solo acepta los conectores de Fudic, porque el proyecto aún no tiene el paquete instalado. Con uno de otro, se crea la app, se instala el conector y se añade con <code>fudic add</code>.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank" rel="noopener"><code>Request</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank" rel="noopener"><code>Response</code></a>: lo único que el servidor de Fudic necesita de una plataforma.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener"><code>Cache-Control</code></a>: lo que cada fichero dice a la caché de la plataforma.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy" target="_blank" rel="noopener"><code>Content-Security-Policy</code></a>: la cabecera que las páginas terminadas llevan además de su <code>&lt;meta&gt;</code>.</li>
+</ul>
+
+@render pager(prev: "/docs/deploy/connectors/cloudflare", prevTitle: "Cloudflare", next: "/docs/editors", nextTitle: "VS Code y compatibles")

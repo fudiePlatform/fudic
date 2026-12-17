@@ -255,13 +255,14 @@
         </details>
       </li>
       <li>
-        <details class="chapter" open=@(current === "deploy" || current === "deploy-connectors" || current === "deploy-cloudflare")>
+        <details class="chapter" open=@(current === "deploy" || current === "deploy-connectors" || current === "deploy-cloudflare" || current === "deploy-write")>
           <summary>Publicar</summary>
           <ol>
             <li><a href="/docs/deploy" aria-current=@(current === "deploy" ? "page" : null)>Publicar una app</a></li>
             <li><a href="/docs/deploy/connectors" aria-current=@(current === "deploy-connectors" ? "page" : null)>Conectores</a>
               <ol>
                 <li><a href="/docs/deploy/connectors/cloudflare" aria-current=@(current === "deploy-cloudflare" ? "page" : null)>Cloudflare</a></li>
+                <li><a href="/docs/deploy/connectors/write" aria-current=@(current === "deploy-write" ? "page" : null)>Escribir un conector</a></li>
               </ol>
             </li>
         </ol>

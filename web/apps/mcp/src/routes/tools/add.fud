@@ -39,7 +39,7 @@
     <tr><th scope="col">Argumento</th><th scope="col">Tipo</th><th scope="col">Qué es</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>module</code></td><td>texto</td><td><code>di</code>, <code>forms</code>, <code>http</code>, <code>i18n</code>, el nombre de una librería del workspace, o un destino: <code>static</code> o <code>cloudflare</code> (<a href="/docs/deploy/connectors">Conectores</a>).</td></tr>
+    <tr><td><code>module</code></td><td>texto</td><td><code>di</code>, <code>forms</code>, <code>http</code>, <code>i18n</code>, el nombre de una librería del workspace, o un destino: <code>static</code>, <code>cloudflare</code> o el paquete de un conector instalado en el proyecto (<a href="/docs/deploy/connectors">Conectores</a>).</td></tr>
     <tr><td><code>project</code> <small>opcional</small></td><td>texto</td><td>En un workspace, la app o la librería que lo recibe.</td></tr>
     <tr><td><code>group</code> <small>opcional</small></td><td>texto</td><td>Con un destino, el grupo de apps que se publican juntas. Por defecto, el <code>id</code> de la app.</td></tr>
     <tr><td><code>locales</code> <small>opcional</small></td><td>lista</td><td>Con <code>i18n</code>, los idiomas. El primero es el de por defecto.</td></tr>

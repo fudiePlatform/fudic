@@ -37,7 +37,7 @@
 
 <h2 id="what">Qué hace un conector</h2>
 
-<p>Cada conector es un paquete, <code>@@fudic/&lt;destino&gt;</code>, que se instala en el proyecto. Con él, los comandos de siempre trabajan para esa plataforma:</p>
+<p>Cada conector es un paquete de npm que se instala en el proyecto. Los de Fudic se llaman <code>@@fudic/&lt;destino&gt;</code>, y cualquiera puede escribir y publicar el suyo con el nombre que quiera. Con el conector instalado, los comandos de siempre trabajan para esa plataforma:</p>
 
 <ul>
   <li><strong><code>fudic build</code></strong> prepara la app para la plataforma y comprueba sus límites: el tamaño de la función, el número de ficheros, el cuerpo de una subida.</li>
@@ -52,6 +52,7 @@
 <ul>
   <li><strong><a href="/docs/deploy/connectors/cloudflare">Cloudflare</a></strong>: los ficheros desde la caché de Cloudflare y un Worker para lo demás.</li>
   <li><strong><code>static</code></strong>: no es un paquete. Dice que la app se publica copiando <code>dist/</code> a un host estático, y <code>fudic deploy</code> no tiene nada que hacer con ella.</li>
+  <li><strong>Los de otros</strong>: cualquier paquete que exporte un conector. Se nombra por el nombre de su paquete, como <code>@@acme/fudic-host</code>. Cómo se escribe uno está en <a href="/docs/deploy/connectors/write">Escribir un conector</a>.</li>
 </ul>
 
 <h2 id="add">Añadir uno</h2>
@@ -68,13 +69,20 @@
 <pre><code>fudic new my-app --target cloudflare</code></pre>
 </ui-code>
 
-<p><code>fudic add</code> escribe <code>deploy</code> en <code>fudic.json</code>, instala el conector y su herramienta, y deja los ficheros que la plataforma necesita. En un workspace, <code>--project</code> elige la app y <code>--group</code> el grupo (<a href="/docs/deploy#groups">Grupos</a>).</p>
+<p><code>fudic add</code> escribe <code>deploy</code> en <code>fudic.json</code>, instala el conector y su herramienta, y deja los ficheros que la plataforma necesita. En un workspace, <code>--project</code> elige la app y <code>--group</code> el grupo. Lo explica <a href="/docs/deploy#groups">Grupos</a>.</p>
+
+<p>El conector de otro se instala primero con el gestor de paquetes, y después <code>fudic add</code> lo reconoce por el nombre de su paquete:</p>
+
+<ui-code>
+<pre><code>pnpm add -D @@acme/fudic-host
+fudic add @@acme/fudic-host</code></pre>
+</ui-code>
 
 <h2 id="details">Detalles</h2>
 
 <ul>
-  <li><strong>Un destino que no existe</strong> es <a href="/docs/reference/diagnostics/FUD0447"><code>FUD0447</code></a>, con la lista de los que hay.</li>
-  <li><strong>Un destino cuyo conector no está instalado</strong> es <a href="/docs/reference/diagnostics/FUD1615"><code>FUD1615</code></a>, con el comando que lo instala.</li>
+  <li><strong>Un destino que no es de Fudic ni un paquete instalado</strong> es <a href="/docs/reference/diagnostics/FUD0447"><code>FUD0447</code></a>, con la lista de los de Fudic.</li>
+  <li><strong>Un destino de Fudic cuyo conector no está instalado</strong> es <a href="/docs/reference/diagnostics/FUD1615"><code>FUD1615</code></a>, con el comando que lo instala.</li>
   <li><strong>La clave del conector en <code>fudic.json</code></strong>, como <code>deploy.cloudflare</code>, la comprueba el propio conector. Un valor que no admite es <a href="/docs/reference/diagnostics/FUD0725"><code>FUD0725</code></a>, con su ruta.</li>
 </ul>
 

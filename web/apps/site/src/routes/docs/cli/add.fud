@@ -49,6 +49,7 @@
   <tbody>
     <tr><td><code>&lt;module&gt;</code></td><td>Un módulo o el nombre de una librería del workspace. Los módulos son <code>di</code>, para los servicios; <code>forms</code>, que trae también <code>@@fudic/http</code>, porque un formulario llama a su servidor; <code>http</code>, una cadena para las funciones de servidor en <code>src/http.fudapi</code>; e <code>i18n</code>, para las traducciones.</td></tr>
     <tr><td><code>cloudflare</code> o <code>static</code></td><td>El destino donde se publica la app (<a href="/docs/deploy/connectors">Conectores</a>). Escribe <code>deploy</code> en <code>fudic.json</code> e instala el conector con su herramienta. <code>static</code> solo escribe <code>deploy</code>: <code>dist/</code> se publica en cualquier host estático.</td></tr>
+    <tr><td>El paquete de un conector</td><td>Un conector que escribió otro, ya instalado en el proyecto, por el nombre de su paquete: <code>@@acme/fudic-host</code>. Escribe <code>deploy</code> en <code>fudic.json</code> y lo que pida el conector. Lo cuenta <a href="/docs/deploy/connectors/write">Escribir un conector</a>.</td></tr>
     <tr><td><code>agent &lt;agent&gt;</code></td><td>El agente de código para el que se configura el MCP: <code>claude</code>, <code>vscode</code>, <code>cursor</code>, <code>windsurf</code>, <code>antigravity</code>, <code>gemini</code> o <code>codex</code>. No instala nada: <code>fudic new</code> ya instaló el MCP.</td></tr>
   </tbody>
 </table>

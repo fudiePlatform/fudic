@@ -138,9 +138,9 @@ const photos = env.PHOTOS;</code></pre>
 
 <h2 id="domain">Tu dominio</h2>
 
-<p>En <code>workers.dev</code>, Cloudflare quita el <code>ETag</code> de las páginas: lo hace en cualquier zona con funciones que reescriben el HTML, y la de <code>workers.dev</code> no se puede cambiar. Las páginas se sirven bien, pero cada visita las baja enteras, sin <code>304</code>.</p>
+<p>En <code>workers.dev</code>, las páginas llevan su <code>ETag</code> y un navegador que ya las tiene recibe un <code>304</code>. Si la respuesta va comprimida, el <code>ETag</code> es débil (<code>W/"…"</code>), y el <code>304</code> llega igual.</p>
 
-<p>En tu dominio, añade su ruta al fichero de Wrangler y apaga en su zona Email Obfuscation, Automatic HTTPS Rewrites y Rocket Loader, o activa <a href="https://developers.cloudflare.com/cache/reference/etag-headers/" target="_blank" rel="noopener">Respect Strong ETags</a> en una Cache Rule. Activa también <a href="https://developers.cloudflare.com/cache/advanced-configuration/early-hints/" target="_blank" rel="noopener">Early Hints</a>: Cloudflare manda el <code>103</code> de cada página a partir de su <code>Link</code>.</p>
+<p>En tu dominio, añade su ruta al fichero de Wrangler. Las funciones de la zona que reescriben el HTML, como Email Obfuscation, Automatic HTTPS Rewrites o Rocket Loader, hacen que Cloudflare quite el <code>ETag</code>, y cada visita baja la página entera. Apágalas en la zona, o activa <a href="https://developers.cloudflare.com/cache/reference/etag-headers/" target="_blank" rel="noopener">Respect Strong ETags</a> en una Cache Rule, que las apaga por su cuenta. Activa también <a href="https://developers.cloudflare.com/cache/advanced-configuration/early-hints/" target="_blank" rel="noopener">Early Hints</a>: Cloudflare manda el <code>103</code> de cada página a partir de su <code>Link</code>.</p>
 
 <ui-code .path="wrangler.jsonc">
 <pre><code>"routes": [&#123; "pattern": "example.com", "custom_domain": true &#125;]</code></pre>
@@ -186,4 +186,4 @@ const photos = env.PHOTOS;</code></pre>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/File" target="_blank" rel="noopener"><code>File</code></a>: lo que recibe tu función por cada fichero subido.</li>
 </ul>
 
-@render pager(prev: "/docs/deploy/connectors", prevTitle: "Conectores", next: "/docs/editors", nextTitle: "VS Code y compatibles")
+@render pager(prev: "/docs/deploy/connectors", prevTitle: "Conectores", next: "/docs/deploy/connectors/write", nextTitle: "Escribir un conector")
