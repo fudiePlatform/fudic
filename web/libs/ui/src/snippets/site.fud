@@ -289,7 +289,7 @@
         </details>
       </li>
       <li>
-        <details class="chapter" open=@(current === "reference" || current === "reference-core" || current === "reference-dom" || current === "reference-forms" || current === "reference-di" || current === "reference-i18n" || current === "reference-http" || current === "reference-server" || current === "reference-testing" || current === "reference-fudapi" || current === "reference-fudspec" || current === "reference-diagnostics")>
+        <details class="chapter" open=@(current === "reference" || current === "reference-core" || current === "reference-dom" || current === "reference-forms" || current === "reference-di" || current === "reference-i18n" || current === "reference-http" || current === "reference-server" || current === "reference-deploy" || current === "reference-testing" || current === "reference-fudapi" || current === "reference-fudspec" || current === "reference-diagnostics")>
           <summary>Referencia</summary>
           <ol>
             <li><a href="/docs/reference" aria-current=@(current === "reference" ? "page" : null)>La referencia</a></li>
@@ -300,6 +300,7 @@
             <li><a href="/docs/reference/i18n" aria-current=@(current === "reference-i18n" ? "page" : null)><code>@@fudic/i18n</code></a></li>
             <li><a href="/docs/reference/http" aria-current=@(current === "reference-http" ? "page" : null)><code>@@fudic/http</code></a></li>
             <li><a href="/docs/reference/server" aria-current=@(current === "reference-server" ? "page" : null)><code>@@fudic/server</code></a></li>
+            <li><a href="/docs/reference/deploy" aria-current=@(current === "reference-deploy" ? "page" : null)><code>@@fudic/deploy</code></a></li>
             <li><a href="/docs/reference/testing" aria-current=@(current === "reference-testing" ? "page" : null)><code>@@fudic/testing</code></a></li>
             <li><a href="/docs/reference/fudapi" aria-current=@(current === "reference-fudapi" ? "page" : null)>El lenguaje <code>.fudapi</code></a></li>
             <li><a href="/docs/reference/fudspec" aria-current=@(current === "reference-fudspec" ? "page" : null)>El lenguaje <code>.fudspec</code></a></li>

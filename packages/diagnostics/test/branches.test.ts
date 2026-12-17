@@ -431,7 +431,30 @@ describe('publishing (SDD-92 §3.9)', () => {
   });
 });
 
-describe('the Cloudflare adapter (SDD-92 §3.9)', () => {
+describe('the contract of a connector (SDD-94 §3.5)', () => {
+  it('FUD1630: the package, its version, both numbers and what to update', () => {
+    const lower = c.FUD1630({ name: '@acme/fudic-host', version: '1.2.0', contract: 0, expected: 1 });
+    expect(lower).toMatchObject({ code: 'FUD1630', severity: 'error' });
+    expect(lower.message).toBe('connector @acme/fudic-host 1.2.0 speaks contract 0 and this fudic speaks 1: update @acme/fudic-host');
+    expect(c.FUD1630({ name: 'x', version: '', contract: 2, expected: 1 }).message).toBe('connector x speaks contract 2 and this fudic speaks 1: update fudic');
+  });
+
+  it('FUD1631: the environment, the file and the ones it declares', () => {
+    const d = c.FUD1631({ env: 'staging', file: 'wrangler.jsonc', declared: ['dev', 'qa'] });
+    expect(d).toMatchObject({ code: 'FUD1631', severity: 'error' });
+    expect(d.message).toBe('environment "staging" is not declared in wrangler.jsonc: it declares dev, qa');
+    expect(c.FUD1631({ env: 'staging', file: 'wrangler.jsonc', declared: [] }).message).toBe(
+      'environment "staging" is not declared in wrangler.jsonc: it declares none; add it under "env"',
+    );
+  });
+
+  it('FUD0447 and FUD1615 say connector', () => {
+    expect(c.FUD0447({ target: 'netlifyy', available: ['static', 'cloudflare'] }).message).toContain("connector 'netlifyy' is not available");
+    expect(c.FUD1615({ target: 'cloudflare', missing: '@fudic/cloudflare', install: 'fudic add cloudflare' }).message).not.toContain('adapter');
+  });
+});
+
+describe('the Cloudflare connector (SDD-92 §3.9)', () => {
   it('FUD1612: too many rules, or a line too long', () => {
     expect(c.FUD1612({ problem: 'rules', group: 'g', rules: 101, max: 100 }).message).toContain('need 101 rules in _headers, and Cloudflare takes 100');
     expect(c.FUD1612({ problem: 'line', group: 'g', pattern: '/*', length: 2001, max: 2000 }).message).toContain('a header of /* in group "g" is a line of 2001 characters');

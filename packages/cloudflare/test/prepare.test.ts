@@ -9,10 +9,10 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { BuiltApp, CommandResult, DeployIo, DeployUnit } from '@fudic/deploy';
-import { assetPath, limitProblems, prepareUnit, workerModule } from '../src/adapter/prepare.js';
-import { FREE_LIMITS } from '../src/adapter/limits.js';
-import { typesArgs, typesStale, TYPES_FILE } from '../src/adapter/types-file.js';
-import { wranglerError } from '../src/adapter/wrangler.js';
+import { assetPath, limitProblems, prepareUnit, workerModule } from '../src/connector/prepare.js';
+import { FREE_LIMITS } from '../src/connector/limits.js';
+import { typesArgs, typesStale, TYPES_FILE } from '../src/connector/types-file.js';
+import { wranglerError } from '../src/connector/wrangler.js';
 
 const MB = 1024 * 1024;
 
@@ -109,9 +109,19 @@ describe('prepareUnit', () => {
     expect(wrangler['name']).toBe('g');
     expect((wrangler['assets'] as Record<string, unknown>)['run_worker_first']).toEqual(['/cuenta']);
     expect(wrangler).not.toHaveProperty('r2_buckets');
+    // An app that asks for no maps: the Worker's do not go up (finding 154).
+    expect(wrangler['upload_source_maps']).toBe(false);
     expect(readFileSync(at('worker.mjs'), 'utf8')).toContain('await worker.ready;');
     expect(asked.map((a) => a.args[0])).toEqual(['deploy']);
     expect(asked[0]!.args).toEqual(['deploy', '--dry-run', '--outdir', at('bundle'), '--config', at('wrangler.json')]);
+  });
+
+  it('finding 154: one app of the group that asks for maps sends the Worker’s', async () => {
+    const root = project();
+    const site = app(root, 'site', '/', { 'index.html': '' });
+    const admin = app(root, 'admin', '/admin/', { 'index.html': '' }, { sourcemap: true });
+    const prepared = await prepareUnit(unit([site, admin]), fakeIo(root).io);
+    expect(JSON.parse(readFileSync(join(prepared.dir, 'wrangler.json'), 'utf8'))['upload_source_maps']).toBe(true);
   });
 
   it('prepared again: what it had is gone but what a running preview keeps, .wrangler/ and .dev.vars', async () => {

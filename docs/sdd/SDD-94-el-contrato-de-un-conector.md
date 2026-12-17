@@ -339,4 +339,58 @@ En `@fudic/cli`, `@fudic/mcp` y `@fudic/vite`, lo nuevo al 100 % y el resto sin 
 
 ### 8.2. Tomadas al implementar
 
-(vacío)
+- **`adapter` queda en un sitio del código**: `connectorFor` mira si el paquete exporta `adapter`
+  para dar `FUD1630` en vez de `FUD0447` (§4.1). Es la única mención, y es a propósito.
+- **Cómo se nombra el conector.** `cloudflare (@fudic/cloudflare 0.0.1)` cuando el destino es un
+  nombre corto; `@acme/x 1.2.0` cuando es el propio paquete, sin repetirlo. El build y la preview lo
+  dicen en su línea `prepared <grupo> with …`; `fudic deploy`, en la de `▸`.
+- **`fudic add` con un conector del proyecto para otro contrato** da `FUD1630` y no cae al que
+  trae la CLI: lo instalado manda, y cambiarlo sin decirlo escondería el problema. La CLI lo sabe
+  por `otherContract` en lo que devuelve `connectorFor`, no comparando el código.
+- **`--json` y lo que no es JSON.** Con `--json`, todo lo que la CLI dice va a stderr, también la
+  salida de cada build (su stdout se lleva al stderr del proceso). Si para antes de publicar
+  (nada que publicar, un build o una preparación que falla), escribe `{ "groups": [] }` y el error
+  por stderr, con el código de salida de siempre. Los diagnósticos de cada grupo van como
+  `{ code, severity, message }`.
+- **El bucket de un entorno** es `<group>-uploads-<env>`, el de por defecto con el entorno detrás.
+  La lista de buckets se lee por palabras: `tienda-uploads` ya no se da por creado porque exista
+  `tienda-uploads-staging`.
+- **Criterio 5, comprobado con Wrangler 4.124.0**: el `wrangler.json` con `env.staging` escrito por
+  fudic, empaquetado con `--dry-run --outdir --env staging` en `examples/basic`, da el bucket
+  `basic-uploads-staging`, las `vars` del entorno y los ficheros. La versión sale de la línea
+  `Current Version ID:` de Wrangler, y `undo` es `npx wrangler rollback --name <worker>`, que sin
+  id vuelve a la versión anterior.
+- **El conector de ejemplo, como quedó.** En vez de `headers.json` con el plan, `prepare` escribe
+  `files.json`: cada URL que se sirve como fichero, con su fichero y sus cabeceras, ya resueltas con
+  `headersAt`. Así el servidor de la carpeta (`serve.mjs`, en `runtime/` del paquete) no importa
+  nada de fudic para los ficheros. `function.mjs` importa `@fudic/server` y el `server.mjs` de cada
+  app por su URL de fichero en el proyecto: la carpeta publicada sirve en la máquina que la publicó,
+  y así lo dice la página. `deploy` deja en la carpeta `start.mjs` (sirve la versión de `current`)
+  y `undo.mjs` (vuelve a la anterior), y no da URLs: no hay ninguna hasta que alguien arranca
+  `start.mjs`. La app de prueba es `examples/connector-folder/demo`, en el workspace, y publica en
+  su propia carpeta `published/`, ignorada por git. Probado a mano con la CLI del repo: `add` (con
+  la línea de conector de terceros), `build`, `preview` (`200` con `ETag`, `304`, la página de cada
+  petición con nonce, `404`), `deploy --dry-run`, dos `deploy` (el secreto solo en el primero),
+  `--json`, `--env staging`, `undo.mjs` y `start.mjs` sirviendo la carpeta.
+- **La documentación.** «Escribir un conector» copia cada fichero del ejemplo entero; los dos
+  trozos de sus tests (el `DeployIo` falso y el test de la primera publicación) llevan
+  `data-excerpt` en su `<ui-code>`, y su test comprueba que aparecen dentro del fichero en vez de
+  ser iguales a él. En `/docs/reference/deploy` cada export tiene un `<h3>` con su nombre en
+  kebab-case como `id` (`header-plan` es la función y `header-plan-type` el tipo). Las salidas de
+  publicar en Cloudflare con versión (`version 3f2a9c1e-…`, en «Conectores» y «Cloudflare») son
+  de muestra hasta la fase 5, que las cambia por las de la publicación real; las de `--dry-run`,
+  `--env`, `FUD1631` y `--json` de la página de `fudic deploy` son de una ejecución real. Sin la
+  ronda de notas previa de la skill `capitulo-web`: Pedro pidió no pararse, y lo que lleva cada
+  página ya lo fija §4.4.
+- **Criterio 6, publicado (2026-12-17).** La web, dos veces con `--env staging`: el Worker
+  `fudic-staging`, el secreto creado en la primera y no en la segunda, las versiones `ee131ee2` y
+  `5d0efe03`; `wrangler rollback --name fudic-staging` dejó activa `ee131ee2`. Producción, sin
+  tocar. Sus salidas sustituyen a las de muestra en «Conectores» y «Cloudflare».
+- **El mapa del Worker, solo con `build.sourcemap` (hallazgo 154).** Publicando salió que cada
+  `fudic deploy` subía 1,9 MB de `worker.js.map` aunque la app no pidiera mapas: el conector
+  fijaba `upload_source_maps: true`. `BuiltApp` gana `sourcemap` (campo opcional nuevo: no sube
+  `CONTRACT`), el build lo escribe con el `build.sourcemap` de la app, y Cloudflare pone
+  `upload_source_maps` a `true` solo si alguna app del grupo lo pide; otro valor en el fichero de
+  Wrangler es `FUD1611`. Los mapas del build de servidor siguen en `.fudic/edge`, en local, para los
+  errores en Node. La lentitud de fondo era la subida de esta conexión, unos 10 KB/s a cualquier
+  servidor.

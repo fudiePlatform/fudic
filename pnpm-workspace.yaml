@@ -9,6 +9,8 @@ packages:
   # list — so its members are declared here.
   - 'examples/workspace/apps/*'
   - 'examples/workspace/libs/*'
+  # The app `fudic-connector-folder` (an example connector, in `examples/*`) is tried with.
+  - 'examples/connector-folder/demo'
   # The app `@fudic/testing` tests itself against: a project of its own, whose `package.json`
   # names the libraries whose `fudapi/` it reads (SDD-60 §3.10).
   - 'packages/testing/test/app'

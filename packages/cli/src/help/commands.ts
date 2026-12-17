@@ -488,10 +488,16 @@ fails, it says why and where, without the stack of Vite.`,
     usage: 'fudic deploy',
     about: `Builds and publishes every app whose fudic.json has "deploy", group by group: the
 apps of one group go out together. With --project, the whole group of that app. The session
-is the platform's own (wrangler login, or CLOUDFLARE_API_TOKEN).`,
+is the platform's own (wrangler login, or CLOUDFLARE_API_TOKEN). After publishing it says
+the version published and the command that undoes it, when the platform has them.`,
     args: [],
-    options: [['--project <name>', 'only the group of that app'], ['--dry-run', 'build and prepare everything, publish nothing, and say what it would publish']],
-    examples: ['fudic deploy', 'fudic deploy --project admin --dry-run'],
+    options: [
+      ['--project <name>', 'only the group of that app'],
+      ['--env <name>', 'publish to that environment of the platform instead of the default (on Cloudflare, one the Wrangler file declares)'],
+      ['--dry-run', 'build and prepare everything, publish nothing, and say what it would publish'],
+      ['--json', 'write only the result, as JSON, on stdout: each group with its URLs, version and undo'],
+    ],
+    examples: ['fudic deploy', 'fudic deploy --project admin --dry-run', 'fudic deploy --env staging', 'fudic deploy --json'],
   },
   test: {
     usage: 'fudic test',

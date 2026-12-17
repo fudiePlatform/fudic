@@ -1,5 +1,5 @@
 /**
- * `.fudic/edge/deploy.json` (SDD-92 §3.2): the app as built, for any server or deploy adapter.
+ * `.fudic/edge/deploy.json` (SDD-92 §3.2): the app as built, for any server or deploy connector.
  * What it serves as files and what only its server answers, and the headers of each, read without
  * running anything of the build. Its shape is `BuiltApp` of `@fudic/deploy`.
  */
@@ -28,6 +28,8 @@ export interface BuiltAppInput {
   /** `serve.uploads.maxFileSize`, when `fudic.json` writes it. */
   readonly maxFileSize?: number;
   readonly deploy?: DeployConfig;
+  /** Vite's `build.sourcemap` is on (`true`, `'inline'` or `'hidden'`). */
+  readonly sourcemap: boolean;
 }
 
 /** The largest file a call may send, and where that is written. */
@@ -60,6 +62,7 @@ export function builtApp(input: BuiltAppInput): BuiltApp {
     maxUpload: upload.bytes,
     ...(upload.field !== undefined ? { maxUploadField: upload.field } : {}),
     ...(input.deploy !== undefined ? { deploy: input.deploy } : {}),
+    sourcemap: input.sourcemap,
   };
 }
 

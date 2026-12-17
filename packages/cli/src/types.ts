@@ -55,7 +55,7 @@ export interface CommandFailure {
 
 /**
  * A CLI error that does NOT come from a source file: an invalid tag, a collision, a
- * missing adapter. It cannot be a source diagnostic — that requires a span, and here there
+ * missing connector. It cannot be a source diagnostic — that requires a span, and here there
  * is no source to point at. Faking one would be exactly the lie SDD-22 §5 forbids. So it is
  * about a file, or about nothing in particular (SDD-50).
  */

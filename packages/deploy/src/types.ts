@@ -1,6 +1,6 @@
 /**
- * The contract between `fudic deploy` and an adapter: what the build hands over (`BuiltApp`, in
- * `.fudic/edge/deploy.json`), what goes out together (`DeployUnit`), and what an adapter does with
+ * The contract between `fudic deploy` and a connector: what the build hands over (`BuiltApp`, in
+ * `.fudic/edge/deploy.json`), what goes out together (`DeployUnit`), and what a connector does with
  * it. Nothing here names a platform.
  */
 
@@ -48,6 +48,11 @@ export interface BuiltApp {
   readonly maxUploadField?: string;
   /** Its `deploy` of `fudic.json`. */
   readonly deploy?: DeployConfig;
+  /**
+   * Whether the app asks for source maps (Vite's `build.sourcemap`): a connector publishes the
+   * maps of its server only then. Absent in a `deploy.json` written before it existed: none.
+   */
+  readonly sourcemap?: boolean;
 }
 
 /** A group: the apps that go out together (one Worker, on Cloudflare). */
@@ -63,7 +68,7 @@ export interface DeployUnit {
 }
 
 /**
- * What a file of a unit is; the adapter decides from it who serves it.
+ * What a file of a unit is; the connector decides from it who serves it.
  *
  *  - `immutable`: its name changes with its bytes (the runtime, Vite's `assets/`);
  *  - `page`: a prerendered page that goes as it is;
@@ -102,17 +107,17 @@ export interface HeaderPlan {
   readonly diagnostics: readonly FudDiagnostic[];
 }
 
-/** A JSON Schema, as an adapter describes its `deploy.<target>`. */
+/** A JSON Schema, as a connector describes its `deploy.<target>`. */
 export type JsonSchema = Readonly<Record<string, unknown>>;
 
-/** The result of a command an adapter runs. */
+/** The result of a command a connector runs. */
 export interface CommandResult {
   readonly code: number;
   readonly stdout: string;
   readonly stderr: string;
 }
 
-/** What an adapter is given to work with: never `process` directly, so a test hands its own. */
+/** What a connector is given to work with: never `process` directly, so a test hands its own. */
 export interface DeployIo {
   /** Where the CLI runs: the app, or the workspace's root. */
   readonly root: string;
@@ -143,7 +148,7 @@ export interface RunningCommand {
 /** A unit prepared for its platform. */
 export interface Prepared {
   readonly unit: DeployUnit;
-  /** Where the adapter wrote what the platform takes. */
+  /** Where the connector wrote what the platform takes. */
   readonly dir: string;
   /** What the preparation found: an error stops the build. */
   readonly diagnostics: readonly FudDiagnostic[];
@@ -161,7 +166,19 @@ export interface RunningPreview {
 export interface DeployResult {
   /** The public URLs of the unit. */
   readonly urls: readonly string[];
+  /** The platform's id of what was published, when it has one. */
+  readonly version?: string;
+  /** The command that puts back what was there before, as the person would type it. */
+  readonly undo?: string;
   readonly diagnostics: readonly FudDiagnostic[];
+}
+
+/** How `fudic deploy` asks a connector to publish. */
+export interface DeployOptions {
+  /** Say what would be published, publish nothing. */
+  readonly dryRun: boolean;
+  /** `fudic deploy --env <name>`: where to publish instead of the default. What it is, the connector says. */
+  readonly env?: string;
 }
 
 /** What `fudic add <target>` knows of the app. */
@@ -193,9 +210,12 @@ export interface ScaffoldPlan {
   readonly ignored: { readonly dir: string; readonly entries: readonly string[] };
 }
 
-/** A deploy adapter: `@fudic/<target>` exports one as `adapter`. */
-export interface Adapter {
+/** A deploy connector: its package exports one as `connector`. */
+export interface Connector {
+  /** Its package's name; fudic's own use their short name (`cloudflare`). */
   readonly target: string;
+  /** The `CONTRACT` it was written against: `import { CONTRACT } from '@fudic/deploy'`. */
+  readonly contract: number;
   /** The JSON Schema of `deploy.<target>` in `fudic.json`. */
   readonly schema: JsonSchema;
   /** Modules the server build leaves as imports for the platform (`cloudflare:*`). */
@@ -207,7 +227,7 @@ export interface Adapter {
   /** Serves the prepared unit as the platform would, on `port`. */
   preview(prepared: Prepared, port: number, io: DeployIo): RunningPreview;
   /** Publishes it; resolves with its public URLs. */
-  deploy(prepared: Prepared, io: DeployIo, options: { readonly dryRun: boolean }): Promise<DeployResult>;
+  deploy(prepared: Prepared, io: DeployIo, options: DeployOptions): Promise<DeployResult>;
   /** The files `fudic add <target>` writes and the packages it installs. */
   scaffold(project: ScaffoldInput): ScaffoldPlan;
 }

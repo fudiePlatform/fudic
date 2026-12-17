@@ -638,6 +638,24 @@
       "vivo-otro"
     ]
   },
+  "examples/connector-folder/demo/src/layouts/_layout.fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
+  "examples/connector-folder/demo/src/routes/hello/[name].fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
+  "examples/connector-folder/demo/src/routes/index.fud": {
+    "kind": "route",
+    "reactive": false,
+    "hydration": "gesture",
+    "hydrates": []
+  },
   "examples/i18n/src/components/app-banner.fud": {
     "kind": "component",
     "tag": "app-banner",

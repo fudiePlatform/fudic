@@ -29,6 +29,9 @@
         <li><a href="#uploads">Las subidas, en R2</a></li>
         <li><a href="#preview">La preview</a></li>
         <li><a href="#deploy">Publicar</a></li>
+        <li><a href="#environments">Entornos</a></li>
+        <li><a href="#undo">Deshacer una publicación</a></li>
+        <li><a href="#ci">Publicar desde CI</a></li>
         <li><a href="#domain">Tu dominio</a></li>
         <li><a href="#limits">Los límites de tu plan</a></li>
         <li><a href="#details">Detalles</a></li>
@@ -80,7 +83,7 @@
 &#125;</code></pre>
 </ui-code>
 
-<p>Fudic escribe <code>name</code>, que es el grupo, <code>main</code>, <code>assets</code>, <code>upload_source_maps</code> y el binding <code>FUDIC_UPLOADS</code>. A <code>compatibility_flags</code> le añade <code>nodejs_compat</code>. En un workspace, el fichero de un grupo es <code>wrangler.&lt;grupo&gt;.jsonc</code>, en una carpeta que contenga todas sus apps.</p>
+<p>Fudic escribe <code>name</code>, que es el grupo, <code>main</code>, <code>assets</code>, el binding <code>FUDIC_UPLOADS</code> y <code>upload_source_maps</code>, que sube los source maps del Worker solo si tu app los pide con <code>build.sourcemap</code>. A <code>compatibility_flags</code> le añade <code>nodejs_compat</code>. En un workspace, el fichero de un grupo es <code>wrangler.&lt;grupo&gt;.jsonc</code>, en una carpeta que contenga todas sus apps.</p>
 
 <h2 id="env">Variables y bindings</h2>
 
@@ -134,7 +137,76 @@ const photos = env.PHOTOS;</code></pre>
 <pre><code>fudic deploy</code></pre>
 </ui-code>
 
-<p>La primera vez, Fudic crea el secreto del Worker, <code>FUDIC_SECRET</code>, con 32 bytes al azar. En las siguientes no lo toca, porque cambiarlo cerraría las sesiones abiertas. Al acabar, <code>fudic deploy</code> dice la URL del Worker.</p>
+<p>La primera vez, Fudic crea el secreto del Worker, <code>FUDIC_SECRET</code>, con 32 bytes al azar. En las siguientes no lo toca, porque cambiarlo cerraría las sesiones abiertas. Al acabar, <code>fudic deploy</code> dice la URL del Worker, la versión que publicó y el comando que la deshace.</p>
+
+<h2 id="environments">Entornos</h2>
+
+<p>Un entorno, como uno de pruebas, es otro Worker con su propia configuración. Se declara en el fichero de Wrangler, bajo <code>env</code>, con lo que cambia en él:</p>
+
+<ui-code .path="wrangler.jsonc">
+<pre><code>&#123;
+  "compatibility_date": "2026-12-01",
+  "vars": &#123; "MAIL_FROM": "hello@@example.com" &#125;,
+  "env": &#123;
+    "staging": &#123;
+      "vars": &#123; "MAIL_FROM": "staging@@example.com" &#125;
+    &#125;
+  &#125;
+&#125;</code></pre>
+</ui-code>
+
+<ui-code>
+<pre><code>fudic deploy --env staging</code></pre>
+</ui-code>
+
+<p>El entorno <code>staging</code> del grupo <code>my-app</code> es el Worker <code>my-app-staging</code>. Tiene su propio secreto, que <code>fudic deploy</code> crea la primera vez, y su propio bucket de subidas, <code>my-app-uploads-staging</code>. Lo que Fudic escribe en el fichero de Wrangler, lo escribe también en cada entorno. Wrangler no pasa a un entorno ni las <code>vars</code> ni los bindings de arriba, así que cada entorno declara los suyos.</p>
+
+<p><code>fudic preview</code> sirve siempre el entorno por defecto.</p>
+
+<h2 id="undo">Deshacer una publicación</h2>
+
+<p>Cloudflare guarda cada versión de un Worker, con sus ficheros. Tras publicar, <code>fudic deploy</code> enseña la versión y el comando que vuelve a la anterior:</p>
+
+<pre class="output"><code>▸ fudic (staging)  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
+  …
+  https://fudic-staging.pedrohurt.workers.dev
+  version 5d0efe03-5f9f-43af-89fd-a4e9381dc839  ·  to undo: npx wrangler rollback --name fudic-staging</code></pre>
+
+<p><a href="https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/" target="_blank" rel="noopener"><code>wrangler rollback</code></a> sin versión vuelve a la anterior; con una, a esa. Antes de hacerlo, pregunta si de verdad quieres llevar esa versión al 100 % del tráfico:</p>
+
+<pre class="output"><code>? Are you sure you want to deploy this Worker Version to 100% of traffic?
+…
+╰  SUCCESS  Worker Version ee131ee2-f3d4-409c-8d89-a2766b5ea4a3 has been deployed to 100% of traffic.</code></pre>
+
+<p>El secreto no cambia.</p>
+
+<h2 id="ci">Publicar desde CI</h2>
+
+<p>En CI no hay <code>wrangler login</code>. Wrangler usa un token de la API de Cloudflare, en <code>CLOUDFLARE_API_TOKEN</code>, y el id de tu cuenta, en <code>CLOUDFLARE_ACCOUNT_ID</code>. <code>fudic deploy --json</code> deja en un fichero las URLs publicadas, y el último paso comprueba que cada una responde:</p>
+
+<ui-code .path=".github/workflows/deploy.yml">
+<pre><code>name: deploy
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@@v4
+      - uses: pnpm/action-setup@@v4
+      - uses: actions/setup-node@@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec fudic deploy --json &gt; deployed.json
+        env:
+          CLOUDFLARE_API_TOKEN: $&#123;&#123; secrets.CLOUDFLARE_API_TOKEN &#125;&#125;
+          CLOUDFLARE_ACCOUNT_ID: $&#123;&#123; secrets.CLOUDFLARE_ACCOUNT_ID &#125;&#125;
+      - run: jq -r '.groups[].urls[]' deployed.json | xargs -n1 curl -fsS -o /dev/null</code></pre>
+</ui-code>
+
+<p>Si un grupo falla al publicar, <code>fudic deploy</code> termina con error y el workflow se detiene. Si una URL no responde, <code>curl -f</code> falla el último paso. El token se crea en el panel de Cloudflare con la plantilla <em>Edit Cloudflare Workers</em>.</p>
 
 <h2 id="domain">Tu dominio</h2>
 
@@ -173,6 +245,7 @@ const photos = env.PHOTOS;</code></pre>
   <li><strong>Un límite de subida mayor que <code>limits.body</code></strong> es <a href="/docs/reference/diagnostics/FUD1613"><code>FUD1613</code></a>: esa subida recibiría el <code>413</code> de Cloudflare.</li>
   <li><strong>Un import que el Worker no tiene</strong> es <a href="/docs/reference/diagnostics/FUD1616"><code>FUD1616</code></a>, con el fichero y la línea de tu código.</li>
   <li><strong>Un Worker mayor que <code>limits.workerSize</code></strong> es <a href="/docs/reference/diagnostics/FUD1617"><code>FUD1617</code></a>, y más ficheros que <code>limits.files</code>, o uno de más de 25 MiB, <a href="/docs/reference/diagnostics/FUD1618"><code>FUD1618</code></a>.</li>
+  <li><strong><code>fudic deploy --env</code> con un entorno que el fichero de Wrangler no declara</strong> es <a href="/docs/reference/diagnostics/FUD1631"><code>FUD1631</code></a>, con los que declara.</li>
   <li><strong>Un error de Wrangler al publicar</strong> es <a href="/docs/reference/diagnostics/FUD1619"><code>FUD1619</code></a>, con su mensaje.</li>
   <li><strong>Dos apps de un grupo que encuentran ficheros de Wrangler distintos</strong> son <a href="/docs/reference/diagnostics/FUD1621"><code>FUD1621</code></a>.</li>
   <li><strong>Detrás del proxy de Cloudflare</strong>, el Worker ya recibe la URL pública, y no hace falta <code>serve.trustProxy</code>.</li>

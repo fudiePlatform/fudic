@@ -5,11 +5,11 @@
 
 <head>
   <title>Escribir un conector · Fudic</title>
-  <meta name="description" content="Un conector de Fudic es un paquete de npm que exporta un objeto adapter. Cualquiera puede escribir uno para su plataforma: Fudic le da la app compilada, con cada fichero y sus cabeceras, y el conector la prepara, la sirve en local y la publica.">
+  <meta name="description" content="Un conector de Fudic es un paquete de npm que exporta un objeto connector. Esta página escribe uno entero, que publica en una carpeta y la sirve con Node: cada fichero, su test y cada comando con su salida.">
   <link rel="canonical" href="https://fudic.dev/docs/deploy/connectors/write">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Escribir un conector · Fudic">
-  <meta property="og:description" content="El contrato entre fudic deploy y una plataforma: qué recibe un conector, qué devuelve y cómo monta el servidor de la app.">
+  <meta property="og:description" content="Un conector completo, fichero a fichero: prepararlo, servirlo en local, publicarlo, deshacerlo y probarlo.">
   <meta property="og:url" content="https://fudic.dev/docs/deploy/connectors/write">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -23,13 +23,17 @@
     <details class="toggle"><summary>En esta página</summary></details>
       <ul>
         <li><a href="#package">El paquete</a></li>
-        <li><a href="#use">Usarlo en una app</a></li>
-        <li><a href="#unit">Lo que recibe</a></li>
+        <li><a href="#connector">El conector</a></li>
+        <li><a href="#options">Sus opciones</a></li>
         <li><a href="#prepare">Preparar</a></li>
         <li><a href="#server">El servidor de la app</a></li>
-        <li><a href="#preview-deploy">La preview y la publicación</a></li>
+        <li><a href="#preview">La preview</a></li>
+        <li><a href="#deploy">Publicar y deshacer</a></li>
         <li><a href="#scaffold">Lo que escribe fudic add</a></li>
-        <li><a href="#dev">En desarrollo</a></li>
+        <li><a href="#test">Probarlo</a></li>
+        <li><a href="#use">Usarlo en una app</a></li>
+        <li><a href="#contract">Versiones del contrato</a></li>
+        <li><a href="#trust">Lo que puede hacer un conector</a></li>
         <li><a href="#rules">Las reglas</a></li>
         <li><a href="#details">Detalles</a></li>
         <li><a href="#mdn">El estándar, en MDN</a></li>
@@ -39,157 +43,630 @@
 
 <h1>Escribir un conector</h1>
 
-<p>Un conector es un paquete de npm que exporta un objeto <code>adapter</code>. Cualquiera puede escribir uno para su plataforma y publicarlo con el nombre que quiera. Fudic le da la app compilada, con cada fichero y las cabeceras que le tocan, y el conector la prepara, la sirve en local y la publica.</p>
+<p>Un conector es un paquete de npm que exporta un objeto <code>connector</code>. Fudic le da la app compilada, con cada fichero y las cabeceras que le tocan, y el conector la prepara para su plataforma, la sirve en local y la publica. Cualquiera puede escribir uno y publicarlo con el nombre que quiera.</p>
+
+<p>Esta página escribe uno entero, <code>fudic-connector-folder</code>. Su «plataforma» es una carpeta de la misma máquina, servida con Node, para que todo se pueda ejecutar sin una cuenta en ningún sitio. Tiene lo que tiene una plataforma de verdad: ficheros con sus cabeceras, una función para lo demás, un secreto, versiones, entornos y un comando para deshacer. Cada tipo y cada función del contrato están en la referencia de <a href="/docs/reference/deploy"><code>@@fudic/deploy</code></a>.</p>
 
 <h2 id="package">El paquete</h2>
 
-<p>El paquete depende de <code>@@fudic/deploy</code>, que define el contrato, y exporta el conector con el nombre <code>adapter</code>. Su <code>target</code> es el nombre del propio paquete:</p>
+<p>El paquete depende de <code>@@fudic/deploy</code>, que define el contrato, y de <code>@@fudic/diagnostics</code>, para sus errores. Lleva además la carpeta <code>runtime/</code>, con el servidor de la carpeta publicada:</p>
 
 <ui-code .path="package.json">
 <pre><code>&#123;
-  "name": "@@acme/fudic-host",
+  "name": "fudic-connector-folder",
+  "version": "0.0.0",
+  "private": true,
   "type": "module",
-  "exports": &#123; ".": "./dist/index.js" &#125;,
+  "description": "A fudic deploy connector that publishes to a folder of the same machine and serves it with Node: the one «Writing a connector» walks through.",
+  "exports": &#123;
+    ".": "./dist/index.js"
+  &#125;,
+  "files": [
+    "dist",
+    "runtime"
+  ],
+  "scripts": &#123;
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage"
+  &#125;,
   "dependencies": &#123;
-    "@@fudic/deploy": "0.0.1",
-    "@@fudic/diagnostics": "0.0.1",
-    "@@fudic/server": "0.0.1"
+    "@@fudic/deploy": "workspace:*",
+    "@@fudic/diagnostics": "workspace:*"
+  &#125;,
+  "devDependencies": &#123;
+    "@@fudic/tsconfig": "workspace:*",
+    "@@types/node": "22.20.0"
   &#125;
 &#125;</code></pre>
 </ui-code>
 
-<ui-code .path="src/index.ts">
-<pre><code>import type &#123; Adapter &#125; from '@@fudic/deploy';
-import &#123; prepare &#125; from './prepare.js';
-import &#123; preview &#125; from './preview.js';
-import &#123; deploy &#125; from './deploy.js';
-import &#123; scaffold &#125; from './scaffold.js';
+<p>Vive en el repositorio de Fudic, y por eso sus dependencias son <code>workspace:*</code>. Uno publicado en npm las fija con su versión exacta.</p>
 
-export const adapter: Adapter = &#123;
-  target: '@@acme/fudic-host',
-  // What the app may write under deploy["@@acme/fudic-host"] in fudic.json.
-  schema: &#123; type: 'object', additionalProperties: false, properties: &#123; region: &#123; type: 'string' &#125; &#125; &#125;,
-  external: (id) =&gt; id.startsWith('acme:'),
-  devAliases: async () =&gt; (&#123;&#125;),
-  prepare,
-  preview,
-  deploy,
-  scaffold,
+<h2 id="connector">El conector</h2>
+
+<p>El conector es un objeto con un miembro para cada momento: <code>prepare</code> trabaja en <code>fudic build</code>, <code>preview</code> en <code>fudic preview</code>, <code>deploy</code> en <code>fudic deploy</code> y <code>scaffold</code> en <code>fudic add</code>. <code>contract</code> es la versión del contrato con la que se escribió, importada del propio paquete.</p>
+
+<ui-code .path="src/index.ts">
+<pre><code>/**
+ * `fudic-connector-folder`: a deploy connector that publishes to a folder of this machine and
+ * serves it with Node. Every member of the contract, in its own file.
+ */
+
+import &#123; CONTRACT, type Connector &#125; from '@@fudic/deploy';
+import &#123; deployUnit &#125; from './deploy.js';
+import &#123; SCHEMA, TARGET &#125; from './options.js';
+import &#123; prepareUnit &#125; from './prepare.js';
+import &#123; previewUnit &#125; from './preview.js';
+import &#123; scaffoldPlan &#125; from './scaffold.js';
+
+export const connector: Connector = &#123;
+  target: TARGET,
+  contract: CONTRACT,
+  schema: SCHEMA,
+  // The folder gives the server code no modules of its own: nothing to leave as an import,
+  // nothing to stand in for in Node.
+  external: () =&gt; false,
+  devAliases: () =&gt; Promise.resolve(&#123;&#125;),
+  prepare: prepareUnit,
+  preview: previewUnit,
+  deploy: deployUnit,
+  scaffold: scaffoldPlan,
 &#125;;</code></pre>
 </ui-code>
 
-<p>Cada miembro del conector responde a un momento. <code>prepare</code> trabaja en <code>fudic build</code>, <code>preview</code> en <code>fudic preview</code>, <code>deploy</code> en <code>fudic deploy</code> y <code>scaffold</code> en <code>fudic add</code>. <code>external</code> y <code>devAliases</code> sirven al build y a <code>fudic dev</code>.</p>
+<p><code>external</code> y <code>devAliases</code> son para una plataforma que da módulos propios al código del servidor. El de Cloudflare dice que <code>cloudflare:workers</code> se queda como <code>import</code>, porque lo pone Cloudflare, y en Node lo sustituye por un fichero que lo simula. La carpeta no da ninguno.</p>
 
-<h2 id="use">Usarlo en una app</h2>
+<h2 id="options">Sus opciones</h2>
 
-<p>Quien usa el conector lo instala con su gestor de paquetes, y <code>fudic add</code> lo reconoce por el nombre del paquete:</p>
+<p>Lo que la app escribe bajo <code>deploy["fudic-connector-folder"]</code> en su <code>fudic.json</code> lo describe un JSON Schema. Fudic comprueba las opciones con él antes de llamar al conector, así que el conector las recibe ya válidas:</p>
 
-<ui-code>
-<pre><code>pnpm add -D @@acme/fudic-host
-fudic add @@acme/fudic-host</code></pre>
-</ui-code>
+<ui-code .path="src/options.ts">
+<pre><code>/** What an app may write under `deploy["fudic-connector-folder"]` in `fudic.json`. */
 
-<p><code>fudic add</code> escribe el destino en <code>fudic.json</code>. Las opciones del conector van bajo su nombre, y Fudic las comprueba con el <code>schema</code> del conector:</p>
+import &#123; resolve &#125; from 'node:path';
+import type &#123; DeployUnit, JsonSchema &#125; from '@@fudic/deploy';
 
-<ui-code .path="fudic.json">
-<pre><code>"deploy": &#123;
-  "target": "@@acme/fudic-host",
-  "@@acme/fudic-host": &#123; "region": "eu" &#125;
+/** The connector's name: its package's, as `fudic.json` writes it in `deploy.target`. */
+export const TARGET = 'fudic-connector-folder';
+
+/** fudic checks the options against it, with `FUD0725`, before the connector sees them. */
+export const SCHEMA: JsonSchema = &#123;
+  type: 'object',
+  additionalProperties: false,
+  required: ['to'],
+  properties: &#123;
+    // Where it publishes, relative to the app.
+    to: &#123; type: 'string' &#125;,
+    // The most files a group may have: a limit of the "platform", checked at build.
+    maxFiles: &#123; type: 'integer', minimum: 1 &#125;,
+  &#125;,
+&#125;;
+
+export interface FolderOptions &#123;
+  /** Absolute: where the group is published. */
+  readonly to: string;
+  readonly maxFiles?: number;
+&#125;
+
+/** The options of a group: those of its first app, already checked against `SCHEMA`. */
+export function optionsOf(unit: DeployUnit): FolderOptions &#123;
+  const app = unit.apps[0]!;
+  const options = app.deploy?.options ?? &#123;&#125;;
+  const maxFiles = options['maxFiles'];
+  return &#123;
+    to: resolve(app.root, String(options['to'])),
+    ...(typeof maxFiles === 'number' ? &#123; maxFiles &#125; : &#123;&#125;),
+  &#125;;
 &#125;</code></pre>
 </ui-code>
-
-<p>Fudic carga el conector del <code>node_modules</code> del proyecto, a la versión exacta que el proyecto instaló. Los conectores de Fudic, como <code>cloudflare</code>, se nombran con su nombre corto, y el resto, con el nombre de su paquete.</p>
-
-<h2 id="unit">Lo que recibe</h2>
-
-<p>Fudic agrupa las apps que salen juntas y le da al conector un grupo, una <code>DeployUnit</code>. El grupo tiene su nombre, sus apps ya construidas y las apps cuyo runtime lleva. De cada app, el conector recibe un <code>BuiltApp</code>:</p>
-
-<ul>
-  <li><strong><code>base</code></strong> es la URL de la app, y <code>dist</code> la carpeta que se sirve bajo ella.</li>
-  <li><strong><code>server</code></strong> es <code>.fudic/edge/server.mjs</code>, el servidor de lo que se pinta en cada petición.</li>
-  <li><strong><code>pages</code></strong> dice de cada página si sale terminada del build o necesita el servidor.</li>
-  <li><strong><code>pageHeaders</code></strong>, <code>assetsHeaders</code> y <code>swHeaders</code> son las cabeceras de la app.</li>
-  <li><strong><code>uploads</code></strong> y <code>maxUpload</code> dicen si alguna función recibe ficheros, y de qué tamaño.</li>
-</ul>
-
-<p>Dos funciones de <code>@@fudic/deploy</code> hacen el trabajo común a todos los conectores. <code>assetLayout(unit)</code> da cada fichero del grupo con la URL donde se sirve y lo que es. <code>headerPlan(unit)</code> da las cabeceras de cada fichero como reglas, de la más específica a la más general, y <code>headersAt(plan, path)</code> las resuelve para una ruta.</p>
-
-<p>Lo que es cada fichero decide quién lo sirve:</p>
-
-<ul>
-  <li><strong><code>immutable</code></strong>: su nombre cambia con su contenido, como el runtime o lo que hay en <code>assets/</code>. Se puede cachear para siempre.</li>
-  <li><strong><code>page</code></strong>: una página terminada en el build. La plataforma la sirve tal cual.</li>
-  <li><strong><code>dynamic-page</code></strong>: una página que el build pintó pero lleva un nonce por rellenar. Solo la sirve el servidor.</li>
-  <li><strong><code>own</code></strong>: el manifiesto o el Service Worker, que nunca se cachean.</li>
-  <li><strong><code>other</code></strong>: el resto, como <code>/logo.svg</code>.</li>
-</ul>
 
 <h2 id="prepare">Preparar</h2>
 
-<p><code>prepare</code> deja en una carpeta lo que la plataforma se lleva: los ficheros, sus cabeceras en el formato de la plataforma y la función que monta el servidor. Devuelve esa carpeta y lo que encontró al comprobarla:</p>
+<p><code>prepare</code> recibe un grupo, las apps que salen juntas, y deja en una carpeta lo que la plataforma se lleva. Dos funciones de <code>@@fudic/deploy</code> hacen la parte que no depende de la plataforma. <code>assetLayout</code> da cada fichero con la URL donde se sirve y lo que es, y <code>headerPlan</code> da las cabeceras de cada uno. Lo que es cada fichero decide quién lo sirve. Una página que el build dejó con un nonce por rellenar, <code>dynamic-page</code>, solo la sirve la función. Todo lo demás se sirve tal cual.</p>
 
 <ui-code .path="src/prepare.ts">
-<pre><code>import &#123; assetLayout, headerPlan, type DeployIo, type DeployUnit, type Prepared &#125; from '@@fudic/deploy';
+<pre><code>/**
+ * A group prepared for the folder "platform":
+ *
+ *     .fudic/folder/&lt;group&gt;/   in its first app
+ *     ├── public/              what is served as a file
+ *     ├── pages/               the pages that kept their nonce token: only the function reads them
+ *     ├── files.json           each served URL: its file and its headers
+ *     ├── function.mjs         the apps' servers, for what is not a file
+ *     └── serve.mjs            the platform itself: a Node server of the above
+ *
+ * and checked: the platform's own limit, `maxFiles`.
+ */
 
-export async function prepare(unit: DeployUnit, io: DeployIo): Promise&lt;Prepared&gt; &#123;
-  const dir = join(unit.apps[0]!.root, '.fudic', 'acme', unit.name);
-  for (const file of assetLayout(unit)) &#123;
-    // A page with a nonce to fill goes where the function reads it, never served as it is.
-    copy(file.from, join(dir, file.kind === 'dynamic-page' ? 'pages' : 'public', file.path));
+import &#123; copyFileSync, mkdirSync, rmSync, writeFileSync &#125; from 'node:fs';
+import &#123; dirname, join &#125; from 'node:path';
+import &#123; fileURLToPath &#125; from 'node:url';
+import &#123; assetLayout, headerPlan, headersAt, type DeployIo, type DeployUnit, type LaidFile, type Prepared &#125; from '@@fudic/deploy';
+import &#123; FUD1622, type FudDiagnostic &#125; from '@@fudic/diagnostics';
+import &#123; functionModule, serverEntries &#125; from './function-module.js';
+import &#123; optionsOf, TARGET &#125; from './options.js';
+
+/** What the connector ships to run the platform: `serve.mjs`, `start.mjs`, `undo.mjs`. */
+export const RUNTIME = fileURLToPath(new URL('../runtime/', import.meta.url));
+
+/** Where a group is prepared. */
+export const preparedDir = (unit: DeployUnit): string =&gt; join(unit.apps[0]!.root, '.fudic', 'folder', unit.name);
+
+/** Where a laid file goes: a page with a nonce to fill under `pages/`, anything else under `public/`. */
+export const placeOf = (laid: LaidFile): string =&gt; join(laid.kind === 'dynamic-page' ? 'pages' : 'public', laid.path);
+
+/** The URL a file is asked at: a page by its path (`/about`), anything else by its own. */
+export const servedAt = (laid: LaidFile): string =&gt; laid.page ?? laid.path;
+
+export interface ServedFile &#123;
+  /** Relative to the prepared folder, POSIX. */
+  readonly file: string;
+  readonly headers: Readonly&lt;Record&lt;string, string&gt;&gt;;
+&#125;
+
+/** `files.json`: every file served as it is, by the URL it is asked at, with its headers. */
+export function servedFiles(layout: readonly LaidFile[], plan: ReturnType&lt;typeof headerPlan&gt;): Readonly&lt;Record&lt;string, ServedFile&gt;&gt; &#123;
+  return Object.fromEntries(
+    layout
+      .filter((laid) =&gt; laid.kind !== 'dynamic-page')
+      .map((laid) =&gt; [servedAt(laid), &#123; file: placeOf(laid).replace(/\\/gu, '/'), headers: headersAt(plan, servedAt(laid)) &#125;]),
+  );
+&#125;
+
+const fail = (unit: DeployUnit, message: string): Prepared =&gt; (&#123; unit, dir: '', diagnostics: [FUD1622(&#123; target: TARGET, message &#125;)] &#125;);
+
+export async function prepareUnit(unit: DeployUnit, io: DeployIo): Promise&lt;Prepared&gt; &#123;
+  const entries = serverEntries(unit.apps[0]!.root);
+  if (entries === undefined) return fail(unit, 'the project needs @@fudic/server: pnpm add -D @@fudic/server');
+  const dir = preparedDir(unit);
+  rmSync(dir, &#123; recursive: true, force: true &#125;);
+
+  const layout = assetLayout(unit);
+  for (const laid of layout) &#123;
+    const to = join(dir, placeOf(laid));
+    mkdirSync(dirname(to), &#123; recursive: true &#125;);
+    copyFileSync(laid.from, to);
   &#125;
-  writeFileSync(join(dir, 'public', '_headers'), headersFile(headerPlan(unit)));
-  writeFileSync(join(dir, 'function.mjs'), functionModule(unit));
-  return &#123; unit, dir, diagnostics: [] &#125;;
+  const plan = headerPlan(unit);
+  writeFileSync(join(dir, 'files.json'), `$&#123;JSON.stringify(servedFiles(layout, plan), null, 2)&#125;\n`);
+  writeFileSync(join(dir, 'function.mjs'), functionModule(unit, entries));
+  copyFileSync(join(RUNTIME, 'serve.mjs'), join(dir, 'serve.mjs'));
+  io.log(`  $&#123;layout.length&#125; files, $&#123;layout.filter((laid) =&gt; laid.kind === 'dynamic-page').length&#125; of them for the function`);
+
+  const &#123; maxFiles &#125; = optionsOf(unit);
+  const found: FudDiagnostic[] = [...plan.diagnostics];
+  if (maxFiles !== undefined &amp;&amp; layout.length &gt; maxFiles) &#123;
+    found.push(FUD1622(&#123; target: TARGET, message: `group "$&#123;unit.name&#125;" has $&#123;layout.length&#125; files, and maxFiles is $&#123;maxFiles&#125;` &#125;));
+  &#125;
+  return &#123; unit, dir, diagnostics: found &#125;;
 &#125;</code></pre>
 </ui-code>
 
-<p>Una regla del plan con el valor vacío dice que esa cabecera no debe salir en esa ruta, aunque una regla más general la ponga. Cada plataforma lo escribe a su manera. Las comprobaciones de la plataforma también van aquí, como el tamaño de la función o el número de ficheros. Un error detiene el build.</p>
+<p>Las comprobaciones de la plataforma van aquí, como <code>maxFiles</code>. Un problema es un diagnóstico en lo que devuelve, nunca una excepción. <code>FUD1622</code> es un error con el mensaje del conector, y detiene el build.</p>
+
+<p>Cada plataforma escribe las cabeceras a su manera. Cloudflare las quiere en un fichero <code>_headers</code>, con sus reglas. Esta carpeta las resuelve ya para cada URL con <code>headersAt</code>, en <code>files.json</code>, y su servidor solo tiene que leerlas.</p>
 
 <h2 id="server">El servidor de la app</h2>
 
-<p>La función de la plataforma recibe una petición estándar y devuelve una respuesta estándar. El servidor de Fudic trabaja igual, con <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank" rel="noopener"><code>Request</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank" rel="noopener"><code>Response</code></a>, así que montarlo son unas pocas líneas:</p>
+<p>La función de una plataforma recibe una petición estándar y devuelve una respuesta estándar. El servidor de Fudic trabaja igual, con <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank" rel="noopener"><code>Request</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank" rel="noopener"><code>Response</code></a>, así que montarlo son unas pocas líneas. <code>prepare</code> genera <code>function.mjs</code> con ellas, una vez por grupo:</p>
 
-<ui-code .path="function.mjs">
-<pre><code>import &#123; createServer &#125; from '@@fudic/server';
-import &#123; createApp, config &#125; from './.fudic/edge/server.mjs';
+<ui-code .path="src/function-module.ts">
+<pre><code>/**
+ * `function.mjs` of a prepared group: the "function" of this platform. It mounts each app's
+ * `.fudic/edge/server.mjs` with `@@fudic/server`, and answers what is not a file. It is imported by
+ * file URL from the project, so the published folder runs on the machine that published it.
+ */
 
-const app = createApp(&#123;
-  // The text of a page with a nonce to fill, or null: the server fills the nonce.
-  prerendered: async (pathname) =&gt; readPage(pathname),
-&#125;);
-const server = createServer(app, &#123; ...config, secret: process.env.FUDIC_SECRET &#125;);
+import &#123; readFileSync &#125; from 'node:fs';
+import &#123; join &#125; from 'node:path';
+import &#123; pathToFileURL &#125; from 'node:url';
+import &#123; packageDir, type DeployUnit &#125; from '@@fudic/deploy';
 
-export default async function handle(request) &#123;
-  return (await server.fetch(request)) ?? (await server.notFound(request)) ?? new Response('Not Found', &#123; status: 404 &#125;);
+/** The file `import` of `name` (or of its `subpath`, `./node`) loads, as the project at `root` installed it. */
+export function entryOf(root: string, name: string, subpath = '.'): string | undefined &#123;
+  const dir = packageDir(root, name);
+  if (dir === undefined) return undefined;
+  const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as &#123;
+    readonly exports?: Readonly&lt;Record&lt;string, string | &#123; readonly import?: string; readonly default?: string &#125;&gt;&gt;;
+  &#125;;
+  const entry = manifest.exports?.[subpath];
+  const file = typeof entry === 'string' ? entry : (entry?.import ?? entry?.default);
+  return file === undefined ? undefined : join(dir, file);
+&#125;
+
+/** The two entries of `@@fudic/server` the function imports; `undefined` when the project has none. */
+export function serverEntries(root: string): &#123; readonly server: string; readonly node: string &#125; | undefined &#123;
+  const server = entryOf(root, '@@fudic/server');
+  const node = entryOf(root, '@@fudic/server', './node');
+  return server === undefined || node === undefined ? undefined : &#123; server, node &#125;;
+&#125;
+
+const url = (file: string): string =&gt; JSON.stringify(pathToFileURL(file).href);
+
+/** The text of `function.mjs` for `unit`, with `@@fudic/server` from `entries`. */
+export function functionModule(unit: DeployUnit, entries: &#123; readonly server: string; readonly node: string &#125;): string &#123;
+  // The longest base first: `/admin/` answers before `/`.
+  const apps = unit.apps.map((app, i) =&gt; (&#123; app, i &#125;)).sort((a, b) =&gt; b.app.base.length - a.app.base.length);
+  return [
+    `// Generated by fudic-connector-folder: the server of group "$&#123;unit.name&#125;". Do not edit.`,
+    "import &#123; fileURLToPath &#125; from 'node:url';",
+    `import &#123; createServer &#125; from $&#123;url(entries.server)&#125;;`,
+    `import &#123; diskSpool, sendResponse, staticPages, toRequest &#125; from $&#123;url(entries.node)&#125;;`,
+    ...unit.apps.map((app, i) =&gt; `import * as app$&#123;i&#125; from $&#123;url(app.server)&#125;;`),
+    '',
+    'const options = &#123;',
+    '  secret: process.env.FUDIC_SECRET,',
+    "  secureCookies: process.env.FUDIC_SECURE_COOKIES !== 'false',",
+    '&#125;;',
+    '',
+    '// A page that kept its nonce token is read from pages/, and the server fills the nonce.',
+    'const pagesOf = (base) =&gt; staticPages(fileURLToPath(new URL(`pages$&#123;base&#125;`, import.meta.url)));',
+    '',
+    'const mounted = [',
+    ...apps.map((&#123; app, i &#125;) =&gt; &#123;
+      const spool = app.uploads ? ', spool: diskSpool' : '';
+      return `  &#123; base: $&#123;JSON.stringify(app.base)&#125;, server: createServer(app$&#123;i&#125;.createApp(&#123; prerendered: pagesOf($&#123;JSON.stringify(app.base)&#125;) &#125;), &#123; ...app$&#123;i&#125;.config, ...options$&#123;spool&#125; &#125;) &#125;,`;
+    &#125;),
+    '];',
+    '',
+    '/** The response of the app whose base starts the path: its own, its error page, or a bare 404. */',
+    'export async function handle(request) &#123;',
+    '  const &#123; pathname &#125; = new URL(request.url);',
+    '  const app = mounted.find((m) =&gt; pathname.startsWith(m.base)) ?? mounted[mounted.length - 1];',
+    "  return (await app.server.fetch(request)) ?? (await app.server.notFound(request)) ?? new Response('Not Found', &#123; status: 404 &#125;);",
+    '&#125;',
+    '',
+    'export &#123; sendResponse, toRequest &#125;;',
+    '',
+  ].join('\n');
 &#125;</code></pre>
 </ui-code>
 
-<p><code>server.fetch</code> responde lo que es de la app y devuelve <code>null</code> para un fichero, que es de la plataforma. <code>server.notFound</code> da la página de error de la app cuando nadie respondió. En un grupo con varias apps, la función elige el servidor por la <code>base</code> más larga que empiece la ruta. El secreto firma el token CSRF, y la plataforma lo guarda como un secreto suyo.</p>
+<p>Cada app del grupo trae su <code>.fudic/edge/server.mjs</code>, con lo que se pinta en cada petición. <code>createApp</code> recibe <code>prerendered</code>, que lee una página que el build dejó con su nonce por rellenar. <code>server.fetch</code> responde lo que es de la app y da <code>null</code> para lo demás, y <code>server.notFound</code> da la página de error cuando nadie respondió. El secreto firma el token CSRF y la plataforma lo guarda como un secreto suyo. Todo esto está en <a href="/docs/reference/server"><code>@@fudic/server</code></a>.</p>
 
-<h2 id="preview-deploy">La preview y la publicación</h2>
+<p>El servidor de la carpeta publicada es la plataforma misma. Sirve cada fichero con sus cabeceras, su <code>ETag</code> y su <code>304</code>, y pasa lo demás a <code>function.mjs</code>:</p>
+
+<ui-code .path="runtime/serve.mjs">
+<pre><code>// The folder "platform": a Node server of a prepared group. Its files as they are, with the headers
+// of files.json, an ETag and a 304; everything else through function.mjs. PORT, default 3000.
+import &#123; createHash &#125; from 'node:crypto';
+import &#123; readFileSync &#125; from 'node:fs';
+import &#123; createServer &#125; from 'node:http';
+import &#123; extname &#125; from 'node:path';
+import &#123; handle, sendResponse, toRequest &#125; from './function.mjs';
+
+const here = new URL('.', import.meta.url);
+const files = JSON.parse(readFileSync(new URL('files.json', here), 'utf8'));
+
+const TYPES = &#123;
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json',
+  '.map': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml',
+&#125;;
+
+/** A served file, read once: its bytes and its ETag. */
+const cache = new Map();
+function read(file) &#123;
+  let found = cache.get(file);
+  if (found === undefined) &#123;
+    const body = readFileSync(new URL(file, here));
+    found = &#123; body, etag: `"$&#123;createHash('sha256').update(body).digest('base64url').slice(0, 27)&#125;"` &#125;;
+    cache.set(file, found);
+  &#125;
+  return found;
+&#125;
+
+const server = createServer(async (req, res) =&gt; &#123;
+  const &#123; pathname &#125; = new URL(req.url ?? '/', 'http://localhost');
+  const file = req.method === 'GET' || req.method === 'HEAD' ? files[decodeURIComponent(pathname)] : undefined;
+  if (file !== undefined) &#123;
+    const &#123; body, etag &#125; = read(file.file);
+    const headers = &#123; ...file.headers, ETag: etag &#125;;
+    if (req.headers['if-none-match'] === etag) return void res.writeHead(304, headers).end();
+    res.writeHead(200, &#123; 'Content-Type': TYPES[extname(file.file)] ?? 'application/octet-stream', 'Content-Length': body.length, ...headers &#125;);
+    return void res.end(req.method === 'HEAD' ? undefined : body);
+  &#125;
+  try &#123;
+    await sendResponse(res, await handle(toRequest(req, res)));
+  &#125; catch (error) &#123;
+    console.error(error);
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
+  &#125;
+&#125;);
+
+const port = Number(process.env.PORT ?? 3000);
+server.listen(port, '127.0.0.1', () =&gt; console.log(`serving on http://127.0.0.1:$&#123;port&#125;/`));</code></pre>
+</ui-code>
+
+<h2 id="preview">La preview</h2>
+
+<p><code>preview</code> sirve lo preparado como lo serviría la plataforma. Lanza su servidor con <code>io.start</code>, nunca con <code>process</code> directamente, y devuelve <code>ready</code>, que se resuelve con la URL cuando responde, y <code>close</code>, que lo detiene:</p>
+
+<ui-code .path="src/preview.ts">
+<pre><code>/** `fudic preview` of a group: the prepared folder, served by its own `serve.mjs`, as it will be once published. */
+
+import &#123; randomBytes &#125; from 'node:crypto';
+import &#123; join &#125; from 'node:path';
+import type &#123; DeployIo, Prepared, RunningPreview &#125; from '@@fudic/deploy';
+
+/** A `FUDIC_SECRET` for a preview: it signs the CSRF token. */
+export const randomSecret = (): string =&gt; randomBytes(32).toString('base64url');
+
+/** Resolves with `url` once something answers there; rejects when `exited` settles first. */
+export async function answering(url: string, exited: Promise&lt;number&gt;, wait = 100): Promise&lt;string&gt; &#123;
+  let gone = false;
+  void exited.then(() =&gt; &#123;
+    gone = true;
+  &#125;);
+  for (;;) &#123;
+    if (gone) throw new Error('the server stopped before it answered');
+    try &#123;
+      await fetch(url, &#123; method: 'HEAD' &#125;);
+      return url;
+    &#125; catch &#123;
+      await new Promise((resolve) =&gt; setTimeout(resolve, wait));
+    &#125;
+  &#125;
+&#125;
+
+export function previewUnit(prepared: Prepared, port: number, io: DeployIo): RunningPreview &#123;
+  const running = io.start(process.execPath, [join(prepared.dir, 'serve.mjs')], &#123;
+    cwd: prepared.dir,
+    // Served over http, as fudic preview serves on Node: cookies without `Secure`.
+    env: &#123; PORT: String(port), FUDIC_SECRET: randomSecret(), FUDIC_SECURE_COOKIES: 'false' &#125;,
+    line: io.log,
+  &#125;);
+  return &#123;
+    ready: answering(`http://127.0.0.1:$&#123;port&#125;/`, running.exited),
+    close: async () =&gt; &#123;
+      await running.stop();
+    &#125;,
+  &#125;;
+&#125;</code></pre>
+</ui-code>
+
+<h2 id="deploy">Publicar y deshacer</h2>
+
+<p><code>deploy</code> publica lo preparado y devuelve sus URLs. Una plataforma de verdad lanza aquí su herramienta con <code>io.run</code>, con la sesión que ya tenga quien publica. Esta copia la carpeta como una versión nueva, la marca como la actual y deja dos ficheros: <code>start.mjs</code>, que sirve la actual, y <code>undo.mjs</code>, que vuelve a la anterior.</p>
+
+<ui-code .path="src/deploy.ts">
+<pre><code>/**
+ * `fudic deploy` of a group: a copy of what was prepared, as a new release.
+ *
+ *     &lt;to&gt;/                    `deploy["fudic-connector-folder"].to`; with --env, &lt;to&gt;/&lt;env&gt;/
+ *     ├── releases/1/, 2/ …    each publication, kept
+ *     ├── current              the number of the release served
+ *     ├── secret               FUDIC_SECRET: created once, never touched again
+ *     ├── start.mjs            node start.mjs serves the current release
+ *     └── undo.mjs             node undo.mjs serves the one before
+ */
+
+import &#123; copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, writeFileSync &#125; from 'node:fs';
+import &#123; join &#125; from 'node:path';
+import &#123; shownPath, type DeployIo, type DeployOptions, type DeployResult, type Prepared &#125; from '@@fudic/deploy';
+import &#123; optionsOf &#125; from './options.js';
+import &#123; RUNTIME &#125; from './prepare.js';
+import &#123; randomSecret &#125; from './preview.js';
+
+/** The releases already in `target`, by number. */
+export function releasesIn(target: string): readonly number[] &#123;
+  const dir = join(target, 'releases');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((name) =&gt; /^\d+$/u.test(name))
+    .map(Number)
+    .sort((a, b) =&gt; a - b);
+&#125;
+
+/** Where a group publishes: its `to`, or the folder of `env` in it. */
+export const targetOf = (to: string, env?: string): string =&gt; (env === undefined ? to : join(to, env));
+
+export function deployUnit(prepared: Prepared, io: DeployIo, options: DeployOptions): Promise&lt;DeployResult&gt; &#123;
+  const target = targetOf(optionsOf(prepared.unit).to, options.env);
+  const release = (releasesIn(target).at(-1) ?? 0) + 1;
+  const into = join(target, 'releases', String(release));
+  if (options.dryRun) &#123;
+    io.log(`  would publish release $&#123;release&#125; to $&#123;shownPath(io.root, into)&#125;`);
+    return Promise.resolve(&#123; urls: [], diagnostics: [] &#125;);
+  &#125;
+  mkdirSync(into, &#123; recursive: true &#125;);
+  cpSync(prepared.dir, into, &#123; recursive: true &#125;);
+  writeFileSync(join(target, 'current'), `$&#123;release&#125;\n`);
+  // A secret that exists is never touched: changing it would sign out every open session.
+  if (!existsSync(join(target, 'secret'))) &#123;
+    writeFileSync(join(target, 'secret'), `$&#123;randomSecret()&#125;\n`);
+    io.log('  FUDIC_SECRET: a new one, in secret');
+  &#125;
+  for (const name of ['start.mjs', 'undo.mjs']) copyFileSync(join(RUNTIME, name), join(target, name));
+  io.log(`  release $&#123;release&#125; in $&#123;shownPath(io.root, target)&#125;: node $&#123;shownPath(io.root, join(target, 'start.mjs'))&#125; serves it`);
+  return Promise.resolve(&#123;
+    urls: [],
+    version: String(release),
+    undo: `node $&#123;shownPath(io.root, join(target, 'undo.mjs'))&#125;`,
+    diagnostics: [],
+  &#125;);
+&#125;</code></pre>
+</ui-code>
 
 <ul>
-  <li><strong><code>preview(prepared, port, io)</code></strong> sirve lo preparado como lo serviría la plataforma, con su servidor local si lo tiene. Devuelve <code>ready</code>, que se resuelve con la URL cuando responde, y <code>close</code>, que lo detiene.</li>
-  <li><strong><code>deploy(prepared, io, &#123; dryRun &#125;)</code></strong> publica con la herramienta de la plataforma y la sesión que ya tenga quien publica. Devuelve las URLs públicas. Con <code>dryRun</code>, cuenta qué publicaría sin publicar nada.</li>
+  <li><strong><code>dryRun</code></strong> es <code>fudic deploy --dry-run</code>. El conector dice qué publicaría y no publica nada.</li>
+  <li><strong><code>env</code></strong> es <code>fudic deploy --env &lt;nombre&gt;</code>. Qué es un entorno lo decide el conector. Aquí es otra carpeta dentro de <code>to</code>, con sus versiones y su secreto. Un conector sin entornos responde con <code>FUD1622</code> y lo dice.</li>
+  <li><strong><code>version</code> y <code>undo</code></strong> son la versión publicada y el comando que la deshace, tal como lo escribiría una persona. <code>fudic deploy</code> los enseña tras las URLs.</li>
+  <li><strong>El secreto</strong> se crea en la primera publicación y no se toca en las siguientes, porque cambiarlo cerraría las sesiones abiertas.</li>
 </ul>
 
-<p>Los dos lanzan la herramienta de la plataforma con <code>io.run</code>, que espera a que termine, o con <code>io.start</code>, para lo que corre hasta que se detiene. Lo que el conector quiera contar va por <code>io.log</code>.</p>
+<p>Las URLs están vacías porque nadie sirve la carpeta hasta que alguien arranca <code>start.mjs</code>. La carpeta publicada importa <code>@@fudic/server</code> y el servidor de la app desde el proyecto, así que sirve en la máquina que la publicó.</p>
 
 <h2 id="scaffold">Lo que escribe fudic add</h2>
 
-<p><code>scaffold</code> no escribe nada por su cuenta: dice a <code>fudic add</code> qué hace falta, y la CLI lo escribe y lo enseña.</p>
+<p><code>scaffold</code> no escribe nada por su cuenta. Dice a <code>fudic add</code> qué hace falta, y la CLI lo escribe y lo enseña. Puede pedir ficheros, como la configuración de la plataforma, paquetes con su versión exacta, tipos para el <code>tsconfig.json</code>, paquetes cuyos scripts de instalación deben correr y líneas del <code>.gitignore</code>. Esta carpeta solo pide una línea:</p>
 
-<ul>
-  <li><strong><code>files</code></strong>: los ficheros que la plataforma necesita, como su configuración. Uno que ya existe se deja como está.</li>
-  <li><strong><code>devDependencies</code></strong>: los paquetes que se instalan, con su versión exacta, como la herramienta de la plataforma.</li>
-  <li><strong><code>types</code></strong>: los ficheros de tipos que se añaden al <code>include</code> del <code>tsconfig.json</code>.</li>
-  <li><strong><code>allowBuilds</code></strong>: los paquetes cuyos scripts de instalación deben correr.</li>
-  <li><strong><code>ignored</code></strong>: lo que git no debe guardar, como los secretos locales de la plataforma.</li>
-</ul>
+<ui-code .path="src/scaffold.ts">
+<pre><code>/** What `fudic add fudic-connector-folder` writes: nothing but a line of `.gitignore`. */
 
-<h2 id="dev">En desarrollo</h2>
+import type &#123; ScaffoldInput, ScaffoldPlan &#125; from '@@fudic/deploy';
 
-<p>Una plataforma puede dar módulos propios al código del servidor, como <code>cloudflare:workers</code>. <code>external</code> dice al build cuáles deja como <code>import</code>, porque los pone la plataforma. <code>devAliases</code> dice a <code>fudic dev</code> y a los tests con qué fichero sustituirlos en Node, para que el mismo código corra en tu máquina.</p>
+export function scaffoldPlan(project: ScaffoldInput): ScaffoldPlan &#123;
+  return &#123;
+    files: [],
+    devDependencies: &#123;&#125;,
+    types: [],
+    allowBuilds: [],
+    // What is prepared is rebuilt by every fudic build: git does not keep it.
+    ignored: &#123; dir: project.root, entries: ['.fudic/folder/'] &#125;,
+  &#125;;
+&#125;</code></pre>
+</ui-code>
+
+<h2 id="test">Probarlo</h2>
+
+<p>Como todo comando pasa por <code>io</code>, un test le da uno propio que no ejecuta nada y anota lo que se le pidió:</p>
+
+<ui-code .path="test/helpers.ts" data-excerpt>
+<pre><code>/** A `DeployIo` that runs nothing and writes down what it was asked. */
+export function fakeIo(root: string, exited: Promise&lt;number&gt; = new Promise(() =&gt; &#123;&#125;)) &#123;
+  const logged: string[] = [];
+  const started: Started[] = [];
+  let stops = 0;
+  const io: DeployIo = &#123;
+    root,
+    log: (line) =&gt; void logged.push(line),
+    run: (): Promise&lt;CommandResult&gt; =&gt; Promise.reject(new Error('the folder connector runs no command')),
+    start: (command, args, options): RunningCommand =&gt; &#123;
+      started.push(&#123; command, args, options &#125;);
+      return &#123;
+        exited,
+        stop: () =&gt; &#123;
+          stops += 1;
+          return Promise.resolve(0);
+        &#125;,
+      &#125;;
+    &#125;,
+  &#125;;
+  return &#123; io, logged, started, stops: () =&gt; stops &#125;;
+&#125;</code></pre>
+</ui-code>
+
+<p>Con él, el test de la primera publicación comprueba la carpeta, lo que devuelve <code>deploy</code> y lo que dijo:</p>
+
+<ui-code .path="test/deploy.test.ts" data-excerpt>
+<pre><code>  it('the first deploy: release 1, current, a new secret, start.mjs and undo.mjs; its version and undo', async () =&gt; &#123;
+    const root = tempDir('first');
+    const &#123; io, logged &#125; = fakeIo(root);
+    const result = await deployUnit(prepared(root), io, &#123; dryRun: false &#125;);
+    const target = join(root, 'published');
+    expect(result).toEqual(&#123; urls: [], version: '1', undo: 'node published/undo.mjs', diagnostics: [] &#125;);
+    expect(readFileSync(join(target, 'releases', '1', 'public', 'index.html'), 'utf8')).toBe('&lt;p&gt;home&lt;/p&gt;');
+    expect(readFileSync(join(target, 'current'), 'utf8')).toBe('1\n');
+    expect(readFileSync(join(target, 'secret'), 'utf8').trim().length).toBeGreaterThanOrEqual(43);
+    for (const name of ['start.mjs', 'undo.mjs']) expect(readFileSync(join(target, name), 'utf8')).toBe(readFileSync(join(RUNTIME, name), 'utf8'));
+    expect(logged).toEqual(['  FUDIC_SECRET: a new one, in secret', '  release 1 in published: node published/start.mjs serves it']);
+  &#125;);</code></pre>
+</ui-code>
+
+<h2 id="use">Usarlo en una app</h2>
+
+<p>Quien usa el conector lo instala con su gestor de paquetes, y <code>fudic add</code> lo reconoce por el nombre del paquete. Al no ser de Fudic, lo dice:</p>
+
+<ui-code>
+<pre><code>pnpm add -D fudic-connector-folder
+fudic add fudic-connector-folder</code></pre>
+</ui-code>
+
+<pre class="output"><code>demo deploys to fudic-connector-folder: fudic build prepares it, fudic deploy publishes it
+  deploy in fudic.json: fudic-connector-folder, group demo
+  fudic-connector-folder 0.0.0 is not part of fudic: it runs on this machine with your session of its platform.
+  .fudic/folder/ ignored by git in .gitignore</code></pre>
+
+<p>Las opciones del conector van bajo su nombre, en <code>fudic.json</code>:</p>
+
+<ui-code .path="fudic.json">
+<pre><code>"deploy": &#123;
+  "target": "fudic-connector-folder",
+  "fudic-connector-folder": &#123;
+    "to": "published"
+  &#125;
+&#125;</code></pre>
+</ui-code>
+
+<p><code>fudic build</code> construye la app y la prepara con el conector:</p>
+
+<pre class="output"><code>fudic build · 1 project · 1 passed · 4.9 s
+  2 files, 0 of them for the function
+  prepared demo with fudic-connector-folder 0.0.0 · / · .fudic/folder/demo</code></pre>
+
+<p><code>fudic preview</code> la sirve con la <code>preview</code> del conector. La página pintada en el build sale como fichero, con su <code>ETag</code>, y un navegador que ya la tiene recibe un <code>304</code>. La página de cada petición la pinta la función, con su nonce:</p>
+
+<ui-code>
+<pre><code>curl -I http://localhost:4391/
+curl -H 'If-None-Match: "8emxMx3fL87bp8CoA8jpRMYGOEm"' -o /dev/null -w "%&#123;http_code&#125;\n" http://localhost:4391/</code></pre>
+</ui-code>
+
+<pre class="output"><code>HTTP/1.1 200 OK
+content-type: text/html; charset=utf-8
+content-length: 736
+cache-control: no-cache
+x-content-type-options: nosniff
+cross-origin-resource-policy: same-origin
+content-security-policy: script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+referrer-policy: strict-origin-when-cross-origin
+cross-origin-opener-policy: same-origin
+cross-origin-embedder-policy: credentialless
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+etag: "8emxMx3fL87bp8CoA8jpRMYGOEm"
+…
+304</code></pre>
+
+<p><code>fudic deploy</code> publica una versión nueva cada vez. El secreto se crea solo en la primera:</p>
+
+<pre class="output"><code>▸ demo  publishing to fudic-connector-folder 0.0.0
+  FUDIC_SECRET: a new one, in secret
+  release 1 in published: node published/start.mjs serves it
+  version 1  ·  to undo: node published/undo.mjs
+
+▸ demo  publishing to fudic-connector-folder 0.0.0
+  release 2 in published: node published/start.mjs serves it
+  version 2  ·  to undo: node published/undo.mjs</code></pre>
+
+<p>El comando de deshacer vuelve a la versión anterior, y <code>start.mjs</code> sirve la que toque:</p>
+
+<ui-code>
+<pre><code>node published/undo.mjs</code></pre>
+</ui-code>
+
+<pre class="output"><code>current: release 1 (was 2)</code></pre>
+
+<p>Con <code>--env</code>, la publicación va a su propio entorno, con su propio secreto:</p>
+
+<pre class="output"><code>▸ demo (staging)  publishing to fudic-connector-folder 0.0.0
+  FUDIC_SECRET: a new one, in secret
+  release 1 in published/staging: node published/staging/start.mjs serves it
+  version 1  ·  to undo: node published/staging/undo.mjs</code></pre>
+
+<h2 id="contract">Versiones del contrato</h2>
+
+<p>El contrato tiene un número, <code>CONTRACT</code>, y el conector lo copia en su <code>contract</code> importándolo de su propia copia de <code>@@fudic/deploy</code>. Así lleva siempre el de la versión con la que se compiló. Fudic solo carga un conector que habla su mismo número. Si no coincide, el build se detiene con <a href="/docs/reference/diagnostics/FUD1630"><code>FUD1630</code></a>, que dice si hay que actualizar el conector o Fudic.</p>
+
+<p>El número sube solo con un cambio que rompe: quitar o cambiar un campo de algo que el conector recibe o devuelve. Un campo opcional nuevo no lo sube, y un conector que no lo conoce lo ignora.</p>
+
+<h2 id="trust">Lo que puede hacer un conector</h2>
+
+<p>Un conector corre en la máquina de quien construye y publica, con sus permisos y con su sesión de la plataforma. Puede leer y escribir ficheros y lanzar comandos, como cualquier otra dependencia. Fudic no lo aísla. Pedirle que todo comando pase por <code>io</code> sirve para probarlo, no para ponerle una barrera. Quien instala un conector lo hace como con cualquier dependencia: uno de quien confía, a versión exacta.</p>
 
 <h2 id="rules">Las reglas</h2>
 
@@ -200,12 +677,12 @@ export default async function handle(request) &#123;
   <li><strong>Lo que es de la cuenta es del usuario.</strong> El dominio, las variables y los servicios de la plataforma siguen en su fichero de configuración. El conector solo fija lo que necesita para servir la app.</li>
 </ul>
 
-<p>El conector de Cloudflare, <code>@@fudic/cloudflare</code>, cumple este contrato entero, y su código sirve de modelo. Cómo lo usa una app está en <a href="/docs/deploy/connectors/cloudflare">Cloudflare</a>.</p>
+<p>El conector de Cloudflare, <code>@@fudic/cloudflare</code>, cumple el mismo contrato con una plataforma de verdad. Cómo lo usa una app está en <a href="/docs/deploy/connectors/cloudflare">Cloudflare</a>.</p>
 
 <h2 id="details">Detalles</h2>
 
 <ul>
-  <li><strong>Un destino que no es de Fudic ni un paquete instalado</strong> es <a href="/docs/reference/diagnostics/FUD0447"><code>FUD0447</code></a>. Lo es también un paquete que no exporta <code>adapter</code>, o cuyo <code>target</code> no es su nombre.</li>
+  <li><strong>Un destino que no es de Fudic ni un paquete instalado</strong> es <a href="/docs/reference/diagnostics/FUD0447"><code>FUD0447</code></a>. Lo es también un paquete que no exporta <code>connector</code>, o cuyo <code>target</code> no es su nombre.</li>
   <li><strong>Unas opciones que el <code>schema</code> del conector no admite</strong> son <a href="/docs/reference/diagnostics/FUD0725"><code>FUD0725</code></a>, con su ruta.</li>
   <li><strong><code>fudic new --target</code></strong> solo acepta los conectores de Fudic, porque el proyecto aún no tiene el paquete instalado. Con uno de otro, se crea la app, se instala el conector y se añade con <code>fudic add</code>.</li>
 </ul>
@@ -214,7 +691,7 @@ export default async function handle(request) &#123;
 
 <ul>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank" rel="noopener"><code>Request</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank" rel="noopener"><code>Response</code></a>: lo único que el servidor de Fudic necesita de una plataforma.</li>
-  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener"><code>Cache-Control</code></a>: lo que cada fichero dice a la caché de la plataforma.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag" target="_blank" rel="noopener"><code>ETag</code></a>: lo que permite el <code>304</code> de un fichero.</li>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy" target="_blank" rel="noopener"><code>Content-Security-Policy</code></a>: la cabecera que las páginas terminadas llevan además de su <code>&lt;meta&gt;</code>.</li>
 </ul>
 

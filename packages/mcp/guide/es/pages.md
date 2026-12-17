@@ -526,7 +526,7 @@ petición: rutas `ssr` y `sw`, `_error.fud`, las funciones. Una página que no p
 (`'strict-dynamic'`, o un script de otro origen que la política no nombra) lo conserva, y solo la
 sirve el servidor.
 
-`fudic add cloudflare` escribe dónde se publica la app e instala su adaptador:
+`fudic add cloudflare` escribe dónde se publica la app e instala su conector:
 
 ```json
 {
@@ -555,7 +555,8 @@ o "Respect Strong ETags" en una Cache Rule.
 
 - `wrangler.jsonc` junto a `fudic.json` (`wrangler.<group>.jsonc` en la raíz del workspace para un
   grupo con nombre propio) es del usuario: rutas, `vars`, sus bindings, `compatibility_date`. fudic
-  escribe él mismo `name`, `main`, `assets`, `upload_source_maps` y `FUDIC_UPLOADS` (`FUD1611`).
+  escribe él mismo `name`, `main`, `assets`, `upload_source_maps` (true solo con `build.sourcemap`)
+  y `FUDIC_UPLOADS` (`FUD1611`).
 - Lee la configuración y los secretos con `process.env.X`: vale igual en Node y en el Worker. Otros
   bindings, con `import { env } from 'cloudflare:workers'`; en `fudic dev` y en los tests es la
   simulación de Wrangler del mismo fichero.

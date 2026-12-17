@@ -103,6 +103,53 @@ importers:
         specifier: 4.172.1
         version: 4.172.1(@types/node@22.20.0)(vitest@4.1.9)
 
+  examples/connector-folder:
+    dependencies:
+      '@fudic/deploy':
+        specifier: workspace:*
+        version: link:../../packages/deploy
+      '@fudic/diagnostics':
+        specifier: workspace:*
+        version: link:../../packages/diagnostics
+    devDependencies:
+      '@fudic/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
+      '@types/node':
+        specifier: 22.20.0
+        version: 22.20.0
+
+  examples/connector-folder/demo:
+    dependencies:
+      '@fudic/core':
+        specifier: workspace:*
+        version: link:../../../packages/core
+      '@fudic/dom':
+        specifier: workspace:*
+        version: link:../../../packages/dom
+      '@fudic/http':
+        specifier: workspace:*
+        version: link:../../../packages/http
+      '@fudic/ssr':
+        specifier: workspace:*
+        version: link:../../../packages/ssr
+      '@fudic/transport':
+        specifier: workspace:*
+        version: link:../../../packages/transport
+    devDependencies:
+      '@fudic/server':
+        specifier: workspace:*
+        version: link:../../../packages/server
+      '@fudic/vite':
+        specifier: workspace:*
+        version: link:../../../packages/vite
+      fudic-connector-folder:
+        specifier: workspace:*
+        version: link:..
+      vite:
+        specifier: 8.0.16
+        version: 8.0.16(@types/node@22.20.0)(esbuild@0.28.2)
+
   examples/fudapi-editor:
     dependencies:
       '@fudic/forms':

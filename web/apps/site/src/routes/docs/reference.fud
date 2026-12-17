@@ -32,7 +32,7 @@
 
 <p>La referencia recoge cada export que usa una app: su firma, qué hace y sus opciones. La guía explica cómo se usa cada cosa; esta parte dice exactamente qué hay. Cada entrada enlaza a la página de la guía que la explica.</p>
 
-<p>Solo están los paquetes que importa quien hace una app. El compilador, el plugin de Vite, el language server y el resto son piezas internas: los usa Fudic, no tu código.</p>
+<p>Solo están los paquetes que importa quien hace una app, y el contrato que importa quien escribe un conector. El compilador, el plugin de Vite, el language server y el resto son piezas internas: los usa Fudic, no tu código.</p>
 
 <h2 id="packages">Los paquetes</h2>
 
@@ -44,6 +44,7 @@
   <li><a href="/docs/reference/i18n"><code>@@fudic/i18n</code></a>: textos traducidos y URLs por idioma.</li>
   <li><a href="/docs/reference/http"><code>@@fudic/http</code></a>: el <code>ctx</code> de un handler, los middlewares, los errores HTTP y las cookies.</li>
   <li><a href="/docs/reference/server"><code>@@fudic/server</code></a>: servir una app ya construida, en Node o detrás de cualquier adaptador.</li>
+  <li><a href="/docs/reference/deploy"><code>@@fudic/deploy</code></a>: el contrato de un conector, para escribir uno que publique en otra plataforma.</li>
   <li><a href="/docs/reference/testing"><code>@@fudic/testing</code></a>: montar un componente o visitar una ruta en un test unitario.</li>
 </ul>
 

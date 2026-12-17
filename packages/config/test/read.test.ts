@@ -443,7 +443,7 @@ describe('deploy (SDD-92 §3.5, criterion 11)', () => {
     ['not an object', '"cloudflare"', 'it is not an object'],
     ['an array', '[]', 'it is not an object'],
     ['null', 'null', 'it is not an object'],
-    ['no target', '{"group":"g"}', '"target" must name an adapter, like "cloudflare", "static" or the package of a connector; it is undefined'],
+    ['no target', '{"group":"g"}', '"target" must name a connector, like "cloudflare", "static" or the package of a connector; it is undefined'],
     ['a target that is no package name', '{"target":"Cloud Flare"}', 'it is "Cloud Flare"'],
     ['a target that is not a string', '{"target":3}', 'it is 3'],
     ['a group with capitals', '{"target":"cloudflare","group":"Tienda"}', '"group" must be lowercase and may contain hyphens, like an "id"; it is "Tienda"'],

@@ -1,7 +1,7 @@
 /**
  * `deploy` in `fudic.json` (SDD-92 §3.5): where `fudic deploy` publishes the app. `target` names
- * the adapter (`cloudflare` is `@fudic/cloudflare`; another connector, its package's name);
- * `group` joins the apps that go out together; `deploy.<target>` is what only that adapter reads,
+ * the connector (`cloudflare` is `@fudic/cloudflare`; any other, its package's name);
+ * `group` joins the apps that go out together; `deploy.<target>` is what only that connector reads,
  * and its own schema validates it, not this reader.
  */
 
@@ -9,11 +9,11 @@ import { ID_PATTERN } from './constants.js';
 
 /** What a project says about where it is published. */
 export interface DeployConfig {
-  /** The adapter: `cloudflare` is `@fudic/cloudflare`; `static` is `dist/` on any file server; any other, the package of a connector (`@acme/fudic-netlify`). */
+  /** The connector: `cloudflare` is `@fudic/cloudflare`; `static` is `dist/` on any file server; any other, the package of a connector (`@acme/fudic-netlify`). */
   readonly target: string;
   /** The apps of one group go out together. The app's `id` when the file declares none. */
   readonly group: string;
-  /** `deploy.<target>`, as written: its adapter validates it. `{}` when absent. */
+  /** `deploy.<target>`, as written: its connector validates it. `{}` when absent. */
   readonly options: Readonly<Record<string, unknown>>;
 }
 
@@ -31,7 +31,7 @@ export function readDeploy(value: unknown, id: string): DeployRead {
   if (!isObject(value)) return { reason: 'it is not an object' };
   const { target, group, ...rest } = value;
   if (typeof target !== 'string' || !TARGET_PATTERN.test(target)) {
-    return { reason: `"target" must name an adapter, like "cloudflare", "static" or the package of a connector; it is ${JSON.stringify(target)}` };
+    return { reason: `"target" must name a connector, like "cloudflare", "static" or the package of a connector; it is ${JSON.stringify(target)}` };
   }
   if (group !== undefined && (typeof group !== 'string' || !ID_PATTERN.test(group))) {
     return { reason: `"group" must be lowercase and may contain hyphens, like an "id"; it is ${JSON.stringify(group)}` };

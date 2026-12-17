@@ -1,14 +1,13 @@
 # @fudic/deploy
 
-What every fudic deploy adapter shares. It knows no platform.
+What a fudic deploy connector is written with. It knows no platform.
 
-- `BuiltApp`: what `vite build` writes in `.fudic/edge/deploy.json` — the pages, whether each goes
-  as a file, their `Link`, the headers every page and file carries, the uploads.
-- `deployUnits(apps)`: the apps with `deploy` in `fudic.json`, joined by `group`.
+- `Connector`: what a connector's package exports as `connector` — `prepare`, `preview`, `deploy`,
+  `scaffold`, the modules its platform gives the server code, and `contract`.
+- `CONTRACT`: the contract version this copy speaks; a connector sets its `contract` to it.
+- `BuiltApp` and `DeployUnit`: what `vite build` writes in `.fudic/edge/deploy.json`, and the apps
+  that go out together.
 - `assetLayout(unit)`: every file of a group, where it is served and what it is (`FileKind`).
-- `headerPlan(unit)`: the headers of each file, most specific rule first, in no host's format.
-- `Adapter`: what `@fudic/<target>` exports as `adapter` — `prepare`, `preview`, `deploy`,
-  `scaffold`, and the modules its platform gives the server code.
-- `adapterFor(target, root)`: the adapter installed in the project.
+- `headerPlan(unit)` and `headersAt(plan, path)`: the headers of each file, in no host's format.
 
-`fudic build`, `fudic preview` and `fudic deploy` use it; an app does not import it.
+`@fudic/deploy/host` is what fudic itself uses to load connectors; a connector does not import it.

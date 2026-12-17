@@ -2,5 +2,11 @@
 // fudic writes name, main, assets, upload_source_maps and the FUDIC_UPLOADS binding itself.
 {
   "compatibility_date": "2026-12-01",
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // fudic deploy --env staging: the Worker fudic-staging, with a secret of its own.
+  "env": {
+    "staging": {
+      "observability": { "enabled": true }
+    }
+  }
 }

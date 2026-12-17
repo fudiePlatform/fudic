@@ -1,7 +1,7 @@
 /** SDD-92 §3.5, §4.2, criterion 16: the deploy groups of a project, and `readBuiltApp`. */
 
 import { describe, expect, it } from 'vitest';
-import { appName, deployUnits, readBuiltApp } from '../src/index.js';
+import { appName, deployUnits, readBuiltApp } from '../src/host.js';
 import { app, deploy, tempDir, write } from './helpers.js';
 
 describe('appName', () => {

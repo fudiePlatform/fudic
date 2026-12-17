@@ -21,6 +21,7 @@ const input = (over: Partial<BuiltAppInput> = {}): BuiltAppInput => ({
   headers: HEADERS,
   ownFiles: { manifest: '/fudic-routes.json' },
   uploads: { files: false, limits: [] },
+  sourcemap: false,
   ...over,
 });
 
@@ -41,7 +42,12 @@ describe('builtApp', () => {
       ownFiles: { manifest: '/fudic-routes.json' },
       uploads: false,
       maxUpload: 0,
+      sourcemap: false,
     });
+  });
+
+  it('finding 154: sourcemap, whether build.sourcemap is on', () => {
+    expect(builtApp(input({ sourcemap: true })).sourcemap).toBe(true);
   });
 
   it('sw.headers when the app has a Service Worker', () => {

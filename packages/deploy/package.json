@@ -1,7 +1,7 @@
 {
   "name": "@fudic/deploy",
   "version": "0.0.1",
-  "description": "What every fudic deploy adapter shares: the contract, the deploy groups, which file is what, and the headers each one carries.",
+  "description": "What a fudic deploy connector is written with: the contract, which file is what, and the headers each one carries.",
   "type": "module",
   "license": "MIT",
   "author": "Pedro Hurtado",
@@ -18,7 +18,7 @@
     "fudic",
     "fudie",
     "deploy",
-    "adapter"
+    "connector"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -26,6 +26,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./host": {
+      "types": "./dist/host.d.ts",
+      "import": "./dist/host.js"
     },
     "./package.json": "./package.json"
   },

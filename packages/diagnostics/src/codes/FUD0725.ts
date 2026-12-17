@@ -82,7 +82,7 @@ export type FUD0725Problem =
       readonly reason: string;
     }
   /**
-   * `deploy` that is not `{ target, group?, <target>? }`, or a `deploy.<target>` its adapter's
+   * `deploy` that is not `{ target, group?, <target>? }`, or a `deploy.<target>` its connector's
    * schema refuses (SDD-92 §3.5).
    */
   | {
