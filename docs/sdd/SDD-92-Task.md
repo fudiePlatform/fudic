@@ -137,9 +137,50 @@
 
 ## Fase 7 — Documentación y cierre
 
-- [ ] **47. La documentación** con la skill `capitulo-web`: la página `ssg` con su CSP en `<meta>`
-  (`docs/security/csp` y el build), publicar con `fudic deploy`, Cloudflare.
+- [x] **47. La documentación** con la skill `capitulo-web`: la página `ssg` con su CSP en `<meta>`
+  (`docs/security/csp` y el build), publicar con `fudic deploy`, Cloudflare. Hecho (2026-12-17):
+  capítulo «Publicar» (`/docs/deploy`, `/docs/deploy/connectors`, `/docs/deploy/connectors/cloudflare`,
+  con Conectores como apartado, Pedro), `cli/deploy` nueva, y al día `csp`, `headers`, `vite/build`
+  (cómo se configuran los source maps), `server/running`, `configuration/generated`, `cli/add|new|build|preview`;
+  sección MCP (`tools/add|new|status`) y la guía del MCP (`packages/mcp/guide`, en y es).
 - [ ] **48. El tutorial `cloudflare`** con la skill `tutorial-web` y ejecuciones reales (criterio 43).
+  **Notas para la siguiente sesión** (Pedro lo pidió expresamente: la pausa de tutoriales no aplica):
+  - Ya creado con la CLI: `web/apps/tutorials/src/routes/cloudflare.fud` (esqueleto vacío) y su
+    `cloudflare.test.ts`. Falta escribirlo copiando `workspace.fud` como modelo.
+  - Título «Publicar en Cloudflare», nivel `intermediate`, categoría Proyecto y build, **entre
+    `baseline` y `workspace`**: tocar `projectNav` en `src/snippets/tutorials.fud`, el `pager` de
+    `baseline` (next) y de `workspace` (prev), y la tarjeta `project` de `src/routes/index.fud`
+    (3 tutoriales, resumen con «publicarla en Cloudflare»).
+  - Pasos: 1. `npx @fudic/cli new my-app` y `cd my-app`; 2. `npx fudic add cloudflare`;
+    3. `npx fudic build` (la página sale terminada con su CSP en `<meta>`, el grupo preparado en
+    `.fudic/cloudflare/my-app`); 4. `npx fudic preview` + `curl -I` (200 con `etag` y la cabecera
+    `script-src 'self' 'sha256-…' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'`)
+    y el `304` con `If-None-Match`; 5. `npx wrangler login` y `npx fudic deploy --dry-run`, y que
+    `fudic deploy` publica y da la URL (sin salida inventada: no se publicó `my-app`).
+  - Salidas reales ya sacadas de una ejecución con los paquetes finales, en el scratchpad de la
+    sesión anterior (`tut5/`: `add.log`, `adddry.log`, `build.log`, `dry.log`). Si ya no están,
+    repetir: `pnpm -r --filter "./packages/**" pack`, app con `node packages/cli/dist/bin.js new my-app
+    --no-install --no-git`, `pnpm-workspace.yaml` con overrides a los tarballs, `pnpm install`,
+    `npx fudic add cloudflare`, y dejar el `pnpm-workspace.yaml` solo con su `allowBuilds`.
+    En Windows `fudic preview` deja huérfanos el proxy (4173) y `workerd`: pararlos por PID.
+  - Solución en `tutorials/cloudflare/` (sin `node_modules`, `dist`, `.fudic`, `pnpm-lock.yaml`);
+    lleva `wrangler.jsonc`, `worker-configuration.d.ts`, el `.gitignore` con `.dev.vars*` y `.wrangler/`.
+  - Al acabar: vitest y build de `web/apps/tutorials`, `anchors.cjs` (`broken: 0`), Lighthouse,
+    `docs/web/tutorial/README.md` (§3.15 fila nueva y registro §7).
+  - **Además**: rehacer el tutorial `csp` (`tutorials/csp/`, `web/apps/tutorials/src/routes/csp.fud`):
+    enseña la CSP de una página estática en la cabecera, y desde SDD-92 va en su `<meta>`, con la
+    cabecera estricta compartida. Revisar también `observatory` y `security-headers` por lo mismo.
 - [ ] **49. Las suites y el cierre**: `@fudic/deploy` y `@fudic/cloudflare` al 100 %; el resto sin
   bajar y lo nuevo al 100 %; `pnpm typecheck` y `pnpm build`; los hallazgos en
   `hallazgos-fudic.md`; `INDEX.md` y el SDD en `Hecho`.
+  **Notas**: todo lo de 2026-12-17 está en §8.2 de la SDD (orden de `_headers`, mapas del runtime
+  por `build.sourcemap` y en la huella, runtime fundido solo de la carpeta común, `'unsafe-inline'`
+  en la plantilla, cabecera estricta de las páginas terminadas, Wrangler sin `peer`, rutas
+  relativas en las salidas, `.gitignore`). Suites que se tocaron y pasan en local: `deploy` y
+  `cloudflare` al 100 %, `cli`, `vite` (entera), `transport`, `server`, `config`, `diagnostics`,
+  `mcp`, `language-server`. Falta la suite completa en el workflow `close` (no en local). La web
+  publicada en `fudic.pedrohurt.workers.dev` lleva todo menos los últimos textos de `docs/security/csp`
+  y `cli/add` (publicar de nuevo al cerrar). Lighthouse en producción: 0 avisos de CSP y 0 errores de
+  consola; Observatory local: la CSP con +10 (la redirección necesita la lista de precarga real,
+  que no se pudo bajar en la sesión; comprobarlo en la web de Observatory). Las tareas 45 y 46
+  siguen aparcadas hasta el dominio propio.

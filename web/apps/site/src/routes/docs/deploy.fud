@@ -74,7 +74,7 @@
 <pre><code>fudic deploy --dry-run</code></pre>
 </ui-code>
 
-<pre class="output"><code>fudic build · 1 project · 1 passed · 6.5 s
+<pre class="output"><code>fudic build · 1 project · 1 passed · 7.0 s
   prepared my-app · / · .fudic/cloudflare/my-app
 ▸ my-app  would publish to cloudflare
   Worker "my-app": / · 20 files

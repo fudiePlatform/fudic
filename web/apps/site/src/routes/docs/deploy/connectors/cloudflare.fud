@@ -51,7 +51,8 @@
   deploy in fudic.json: cloudflare, group my-app
   wrangler.jsonc: yours, for what is your account's (routes, vars, bindings)
   @@fudic/cloudflare 0.0.1, wrangler 4.172.1 in devDependencies
-  esbuild, workerd allowed to build in pnpm-workspace.yaml</code></pre>
+  esbuild, workerd allowed to build in pnpm-workspace.yaml
+  .dev.vars*, .wrangler/ ignored by git in .gitignore</code></pre>
 
 <p>Desde ahí, <code>fudic build</code> prepara la app en <code>.fudic/cloudflare/my-app/</code>: el Worker, la configuración de Wrangler y la carpeta de ficheros que sirve Cloudflare.</p>
 

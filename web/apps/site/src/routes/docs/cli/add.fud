@@ -124,6 +124,7 @@ dry run — nothing written
   modify  package.json
   modify  tsconfig.json
   create  pnpm-workspace.yaml
+  modify  .gitignore
   run     pnpm install (in .)
 --- fudic.json
 +++ fudic.json
@@ -144,10 +145,15 @@ dry run — nothing written
 +++ tsconfig.json
 @@@@ line 15 @@@@
 -  "include": ["**/*.ts", "**/*.fud", "fudic-globals.d.ts", ".fudic/api/**/*.d.ts"]
-+  "include": ["worker-configuration.d.ts", "**/*.ts", "**/*.fud", "fudic-globals.d.ts", ".fudic/api/**/*.d.ts"]</code></pre>
++  "include": ["worker-configuration.d.ts", "**/*.ts", "**/*.fud", "fudic-globals.d.ts", ".fudic/api/**/*.d.ts"]
+--- .gitignore
++++ .gitignore
+@@@@ line 6 @@@@
++.dev.vars*
++.wrangler/</code></pre>
 </ui-code>
 
-<p><code>wrangler.jsonc</code> es tu configuración de Cloudflare, y <code>pnpm-workspace.yaml</code> deja a pnpm instalar los binarios de Wrangler. Lo cuenta <a href="/docs/deploy/connectors/cloudflare">Cloudflare</a>.</p>
+<p><code>wrangler.jsonc</code> es tu configuración de Cloudflare, <code>pnpm-workspace.yaml</code> deja a pnpm instalar los binarios de Wrangler, y <code>.gitignore</code> deja fuera de git los secretos de la preview (<code>.dev.vars</code>) y lo que Wrangler guarda en local. Lo cuenta <a href="/docs/deploy/connectors/cloudflare">Cloudflare</a>.</p>
 
 <h2 id="agent">El MCP de un agente</h2>
 

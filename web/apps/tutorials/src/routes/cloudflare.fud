@@ -1,0 +1,13 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+
+<head>
+  <title>Cloudflare</title>
+</head>
+
+@section nav {
+}
+
+@section toc {
+}
+
+<h1>Cloudflare</h1>
