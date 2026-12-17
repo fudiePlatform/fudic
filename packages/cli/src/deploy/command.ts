@@ -101,15 +101,57 @@ export async function previewGroups(opts: TargetedOptions, deps: DeployDeps): Pr
   }));
 }
 
-/** Each group published, or with `dryRun` only said; the exit code. */
-export async function publish(groups: readonly ReadyGroup[], dryRun: boolean, root: string, deps: DeployDeps): Promise<number> {
+/** How `fudic deploy` publishes: `--dry-run` and `--env`. */
+export interface PublishOptions {
+  readonly dryRun: boolean;
+  readonly env?: string;
+}
+
+/** What one group gave, as `fudic deploy --json` writes it. */
+export interface PublishedGroup {
+  readonly group: string;
+  readonly target: string;
+  readonly connector: { readonly name: string; readonly version: string };
+  readonly env?: string;
+  readonly urls: readonly string[];
+  readonly version?: string;
+  readonly undo?: string;
+  readonly diagnostics: readonly { readonly code: string; readonly severity: string; readonly message: string }[];
+}
+
+export interface PublishOutcome {
+  /** 0, or 1 when a group failed. */
+  readonly code: number;
+  readonly groups: readonly PublishedGroup[];
+}
+
+/** Each group published, or with `dryRun` only said, and what each gave. */
+export async function publish(groups: readonly ReadyGroup[], options: PublishOptions, root: string, deps: DeployDeps): Promise<PublishOutcome> {
   let failed = false;
+  const out: PublishedGroup[] = [];
+  const env = options.env === undefined ? {} : { env: options.env };
   for (const group of groups) {
     const { connector, prepared } = group;
-    deps.out(`\n▸ ${prepared.unit.name}  ${dryRun ? 'would publish' : 'publishing'} to ${connectorLabel(connector.target, group.package)}\n`);
-    const result = await connector.deploy(prepared, deps.io(root), { dryRun });
+    const where = options.env === undefined ? '' : ` (${options.env})`;
+    deps.out(`\n▸ ${prepared.unit.name}${where}  ${options.dryRun ? 'would publish' : 'publishing'} to ${connectorLabel(connector.target, group.package)}\n`);
+    const result = await connector.deploy(prepared, deps.io(root), { dryRun: options.dryRun, ...env });
     failed = say(result.diagnostics, deps) || failed;
     for (const url of result.urls) deps.out(`  ${url}\n`);
+    const after = [
+      ...(result.version === undefined ? [] : [`version ${result.version}`]),
+      ...(result.undo === undefined ? [] : [`to undo: ${result.undo}`]),
+    ];
+    if (after.length > 0) deps.out(`  ${after.join('  ·  ')}\n`);
+    out.push({
+      group: prepared.unit.name,
+      target: connector.target,
+      connector: group.package,
+      ...env,
+      urls: result.urls,
+      ...(result.version === undefined ? {} : { version: result.version }),
+      ...(result.undo === undefined ? {} : { undo: result.undo }),
+      diagnostics: result.diagnostics.map(({ code, severity, message }) => ({ code, severity, message })),
+    });
   }
-  return failed ? 1 : 0;
+  return { code: failed ? 1 : 0, groups: out };
 }

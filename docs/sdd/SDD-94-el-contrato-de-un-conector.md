@@ -345,4 +345,18 @@ En `@fudic/cli`, `@fudic/mcp` y `@fudic/vite`, lo nuevo al 100 % y el resto sin 
   nombre corto; `@acme/x 1.2.0` cuando es el propio paquete, sin repetirlo. El build y la preview lo
   dicen en su línea `prepared <grupo> with …`; `fudic deploy`, en la de `▸`.
 - **`fudic add` con un conector del proyecto para otro contrato** da `FUD1630` y no cae al que
-  trae la CLI: lo instalado manda, y cambiarlo sin decirlo escondería el problema.
+  trae la CLI: lo instalado manda, y cambiarlo sin decirlo escondería el problema. La CLI lo sabe
+  por `otherContract` en lo que devuelve `connectorFor`, no comparando el código.
+- **`--json` y lo que no es JSON.** Con `--json`, todo lo que la CLI dice va a stderr, también la
+  salida de cada build (su stdout se lleva al stderr del proceso). Si para antes de publicar
+  (nada que publicar, un build o una preparación que falla), escribe `{ "groups": [] }` y el error
+  por stderr, con el código de salida de siempre. Los diagnósticos de cada grupo van como
+  `{ code, severity, message }`.
+- **El bucket de un entorno** es `<group>-uploads-<env>`, el de por defecto con el entorno detrás.
+  La lista de buckets se lee por palabras: `tienda-uploads` ya no se da por creado porque exista
+  `tienda-uploads-staging`.
+- **Criterio 5, comprobado con Wrangler 4.124.0**: el `wrangler.json` con `env.staging` escrito por
+  fudic, empaquetado con `--dry-run --outdir --env staging` en `examples/basic`, da el bucket
+  `basic-uploads-staging`, las `vars` del entorno y los ficheros. La versión sale de la línea
+  `Current Version ID:` de Wrangler, y `undo` es `npx wrangler rollback --name <worker>`, que sin
+  id vuelve a la versión anterior.

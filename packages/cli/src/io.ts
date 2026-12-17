@@ -52,7 +52,8 @@ export interface WriteIo {
  * and gets a different message.
  */
 export interface CommandRunner {
-  run(command: string, args: readonly string[], dir: string, quiet?: boolean): number | null;
+  /** `toStderr`: what the command writes on stdout goes to stderr (`fudic deploy --json` keeps stdout for its JSON). */
+  run(command: string, args: readonly string[], dir: string, quiet?: boolean, toStderr?: boolean): number | null;
 }
 
 export function nodeReadIo(): ReadIo {
@@ -103,14 +104,14 @@ export function needsShell(command: string, platform: NodeJS.Platform): boolean 
 
 export function nodeCommandRunner(): CommandRunner {
   return {
-    run: (command, args, dir, quiet = false) => {
+    run: (command, args, dir, quiet = false, toStderr = false) => {
       mkdirSync(dir, { recursive: true });
       // Inherited, so the user sees what runs — tests, criteria; the CLI never asks anything
       // itself (§4.1). A quiet one is kept, and shown only when it fails: that is when the user
       // needs pnpm's or git's own words.
       const result = spawnSync(command, [...args], {
         cwd: dir,
-        stdio: quiet ? 'pipe' : 'inherit',
+        stdio: quiet ? 'pipe' : toStderr ? ['inherit', 2, 'inherit'] : 'inherit',
         shell: needsShell(command, process.platform),
       });
       if (quiet && result.status !== 0) process.stderr.write(`${result.stdout ?? ''}${result.stderr ?? ''}`);

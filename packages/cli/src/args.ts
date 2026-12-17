@@ -87,7 +87,8 @@ export type ParsedCommand =
   | { readonly kind: 'history'; readonly piece: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'guide-list'; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'cert'; readonly action: CertAction; readonly opts: BaseOptions; readonly flags: GlobalFlags }
-  | { readonly kind: 'deploy'; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
+  /** `env`: `--env <name>`, where the connector publishes instead of its default. */
+  | { readonly kind: 'deploy'; readonly opts: TargetedOptions; readonly env?: string; readonly flags: GlobalFlags }
   | { readonly kind: 'guide-eject'; readonly names: readonly string[]; readonly opts: GuideEjectOptions; readonly flags: GlobalFlags }
   /** `topic: null` is the general help. */
   | { readonly kind: 'help'; readonly topic: Topic | null }
@@ -174,7 +175,7 @@ interface Tokens {
 function tokenize(argv: readonly string[]): Tokens {
   const positionals: string[] = [];
   const flags = new Map<string, string[]>();
-  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site', 'purpose', 'runs', 'export', 'group']);
+  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site', 'purpose', 'runs', 'export', 'group', 'env']);
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i] ?? '';
@@ -436,15 +437,16 @@ function parseCheck(check: CheckKind, tokens: Tokens, rest: readonly string[], b
   return { kind: 'check', check, opts: { ...base, ...target(tokens) }, flags };
 }
 
-/** `fudic deploy` (SDD-92 §3.6): no argument; `--project` and `--dry-run`. */
+/** `fudic deploy`: no argument; `--project`, `--env`, `--dry-run` and `--json`. */
 function parseDeploy(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
-  const unknown = unknownFlag(tokens, [...GLOBAL, 'project'], 'deploy');
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'env'], 'deploy');
   if (unknown !== null) return unknown;
   const extra = rest[0];
   if (extra !== undefined) {
     return fail({ problem: 'unexpected-argument', command: 'deploy', value: extra }, 'deploy', 'it publishes every group with "deploy", or the group of the app --project names');
   }
-  return { kind: 'deploy', opts: { ...base, ...target(tokens) }, flags };
+  const env = tokens.flags.get('env')?.at(-1);
+  return { kind: 'deploy', opts: { ...base, ...target(tokens) }, ...(env === undefined ? {} : { env }), flags };
 }
 
 /**

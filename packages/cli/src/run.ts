@@ -35,7 +35,7 @@ import { FUD1595 } from '@fudic/diagnostics';
 import type { HistoryDeps } from './plans/history.js';
 import type { ShowcaseKit } from './plans/showcase.js';
 import type { CertMachine } from './cert/machine.js';
-import type { DeployDeps } from './deploy/command.js';
+import type { DeployDeps, PublishOptions, PublishOutcome } from './deploy/command.js';
 import { nodeDeployIo } from './deploy/groups.js';
 
 /**
@@ -144,7 +144,10 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
     return runCert(command.action, { ...machine, cwd: command.opts.cwd, out: deps.streams.out, err: deps.streams.err });
   }
   // Not a plan: it builds, prepares and publishes (SDD-92 §4.9). `--dry-run` is its own.
-  if (command.kind === 'deploy') return runDeploy(command.opts, command.flags.dryRun, deps);
+  if (command.kind === 'deploy') {
+    const options = { dryRun: command.flags.dryRun, ...(command.env === undefined ? {} : { env: command.env }) };
+    return command.flags.json ? runDeployJson(command.opts, options, deps) : runDeploy(command.opts, options, deps);
+  }
   // Not a plan either: it changes nothing, it says what the history says.
   if (command.kind === 'history') return showHistory(command.piece, command.opts, command.flags.json, deps);
   // Not a plan either: the guide the project receives, file by file (SDD-89 §4.5).
@@ -345,27 +348,50 @@ function deployDepsOf(deps: RunDeps): DeployDeps {
  * `fudic deploy`: every app of the groups asked for built, as `fudic build` builds it; each group
  * prepared; then published, or with `--dry-run` only said (SDD-92 §3.6).
  */
-async function runDeploy(opts: TargetedOptions, dryRun: boolean, deps: RunDeps): Promise<number> {
+async function runDeploy(opts: TargetedOptions, options: PublishOptions, deps: RunDeps): Promise<number> {
+  return (await deployGroups(opts, options, deps)).code;
+}
+
+/**
+ * `fudic deploy --json`: the same, with everything it says on stderr — the builds' own output
+ * included — and on stdout only `{ "groups": [...] }`, which is empty when it stopped before
+ * publishing (SDD-94 §3.3).
+ */
+async function runDeployJson(opts: TargetedOptions, options: PublishOptions, deps: RunDeps): Promise<number> {
+  const quiet: RunDeps = {
+    ...deps,
+    streams: { ...deps.streams, out: deps.streams.err },
+    runner: { run: (command, args, dir, silent) => deps.runner.run(command, args, dir, silent, true) },
+    ...(deps.deploy === undefined ? {} : { deploy: { ...deps.deploy, out: deps.deploy.err } }),
+  };
+  const outcome = await deployGroups(opts, options, quiet);
+  deps.streams.out(`${JSON.stringify({ groups: outcome.groups }, null, 2)}\n`);
+  return outcome.code;
+}
+
+/** Builds, prepares and publishes, as `fudic deploy` does; what each group gave. */
+async function deployGroups(opts: TargetedOptions, options: PublishOptions, deps: RunDeps): Promise<PublishOutcome> {
+  const stopped = (code: number): PublishOutcome => ({ code, groups: [] });
   const { appsToBuild, nothingToDeploy, prepareScope, publish } = await import('./deploy/command.js');
   const { deployScope } = await import('./deploy/groups.js');
   const { planCheck } = await import('./plans/check.js');
   const scope = deployScope(opts, deps.readIo);
   if (scope.errors.length > 0) {
     for (const error of scope.errors) deps.streams.err(`${formatError(error)}\n`);
-    return 1;
+    return stopped(1);
   }
   const none = nothingToDeploy(scope);
   if (none !== undefined) {
     deps.streams.err(`${format(none)}\n`);
-    return 1;
+    return stopped(1);
   }
   const plans = await Promise.all(appsToBuild(scope).map((project) => planCheck('build', { ...opts, project }, deps.readIo)));
   const commands = plans.flatMap((plan) => plan.commands);
   const built = await runChecks('build', { ...plans[0]!, commands, shared: false }, opts.cwd, deps);
-  if (built !== 0) return built;
+  if (built !== 0) return stopped(built);
   const ready = await prepareScope(scope, opts.cwd, deployDepsOf(deps));
-  if (ready.code !== 0) return ready.code;
-  return publish(ready.groups, dryRun, opts.cwd, deployDepsOf(deps));
+  if (ready.code !== 0) return stopped(ready.code);
+  return publish(ready.groups, options, opts.cwd, deployDepsOf(deps));
 }
 
 /**

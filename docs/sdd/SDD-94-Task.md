@@ -5,7 +5,7 @@
 > `@fudic/vite` · `examples/connector-folder` (nuevo) · la web de fudic
 > **Rama:** propia, en un worktree aislado: desde `main` si SDD-92 ya está fundida, si no desde su
 > rama; commit y push por fase.
-> **Progreso:** 6 / 20 — `Listo` (2026-12-17).
+> **Progreso:** 10 / 20 — `Listo` (2026-12-17).
 >
 > **Orden.** Primero el contrato con su nombre y su número (fase 1), porque todo lo demás lo usa.
 > Después lo que se añade: entornos, deshacer y `--json` (fase 2). Después el conector de ejemplo
@@ -31,13 +31,13 @@
 
 ## Fase 2 — Entornos, deshacer y `--json`
 
-- [ ] **7. `fudic deploy --env` y `--json`** (§3.3, §4.2): el flag, su ayuda, `options.env`, y el
+- [x] **7. `fudic deploy --env` y `--json`** (§3.3, §4.2): el flag, su ayuda, `options.env`, y el
   JSON de §3.3 también con `--dry-run` y con error (criterio 4).
-- [ ] **8. `version` y `undo`** en `DeployResult`, enseñados tras publicar.
-- [ ] **9. Cloudflare por entornos** (§3.4, §4.3): el bloque `env.<name>` completo en
+- [x] **8. `version` y `undo`** en `DeployResult`, enseñados tras publicar.
+- [x] **9. Cloudflare por entornos** (§3.4, §4.3): el bloque `env.<name>` completo en
   `wrangler.json`, `FUD1611` dentro de cada `env`, `--env` a Wrangler, secreto y bucket por
   entorno, `FUD1631`; empaquetado con `--dry-run --outdir` (criterio 5).
-- [ ] **10. Cloudflare: `version` y `undo`** del id que imprime Wrangler.
+- [x] **10. Cloudflare: `version` y `undo`** del id que imprime Wrangler.
 
 ## Fase 3 — `examples/connector-folder`
 
