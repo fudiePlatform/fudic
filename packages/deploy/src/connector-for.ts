@@ -66,7 +66,8 @@ export interface ConnectorPackage {
 
 export type ConnectorLookup =
   | { readonly connector: Connector; readonly package: ConnectorPackage }
-  | { readonly diagnostic: ProjectDiagnostic };
+  /** `otherContract`: the package is a connector, for another contract (`FUD1630`). */
+  | { readonly diagnostic: ProjectDiagnostic; readonly otherContract: boolean };
 
 /** The connector of `target`, loaded from the project at `projectRoot`. */
 export async function connectorFor(target: string, projectRoot: string): Promise<ConnectorLookup> {
@@ -77,17 +78,19 @@ export async function connectorFor(target: string, projectRoot: string): Promise
       diagnostic: KNOWN_TARGETS.includes(target)
         ? FUD1615({ target, missing: name, install: installCommand(target) })
         : FUD0447({ target, available: [...AVAILABLE_TARGETS] }),
+      otherContract: false,
     };
   }
   const found: ConnectorPackage = { name, version: manifestOf(dir).version ?? '' };
   const loaded = (await import(pathToFileURL(entryOf(dir)).href)) as { readonly connector?: Connector; readonly adapter?: unknown };
-  const unavailable = { diagnostic: FUD0447({ target, available: [...AVAILABLE_TARGETS] }) };
+  const unavailable = { diagnostic: FUD0447({ target, available: [...AVAILABLE_TARGETS] }), otherContract: false };
+  const other = (contract: number): ConnectorLookup => ({ diagnostic: FUD1630({ ...found, contract, expected: CONTRACT }), otherContract: true });
   if (loaded.connector === undefined) {
     // An `adapter` is a connector written before the contract had a number: contract 0.
-    return loaded.adapter === undefined ? unavailable : { diagnostic: FUD1630({ ...found, contract: 0, expected: CONTRACT }) };
+    return loaded.adapter === undefined ? unavailable : other(0);
   }
   const contract = typeof loaded.connector.contract === 'number' ? loaded.connector.contract : 0;
-  if (contract !== CONTRACT) return { diagnostic: FUD1630({ ...found, contract, expected: CONTRACT }) };
+  if (contract !== CONTRACT) return other(contract);
   if (loaded.connector.target !== target) return unavailable;
   return { connector: loaded.connector, package: found };
 }

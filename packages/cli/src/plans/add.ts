@@ -42,7 +42,7 @@ export function planAdd(module: string, opts: AddOptions, io: ReadIo = nodeReadI
 async function addOther(module: string, target: Target, opts: AddOptions, io: ReadIo): Promise<Plan> {
   const found = await connectorFor(module, target.path);
   // A connector, or one for another contract: `add` says which (FUD1630).
-  if ('connector' in found || found.diagnostic.code === 'FUD1630') return planAddTarget(module, opts, io);
+  if ('connector' in found || found.otherContract) return planAddTarget(module, opts, io);
   if (opts.group !== undefined) {
     return { ...EMPTY_PLAN, errors: [FUD0448({ problem: 'unknown-flag', name: 'group' })] };
   }

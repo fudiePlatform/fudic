@@ -36,7 +36,7 @@ async function connectorOf(name: string, project: string): Promise<FoundConnecto
   const own = await connectorFor(name, project);
   if ('connector' in own) return own;
   const failed = { plan: { ...EMPTY_PLAN, errors: [own.diagnostic] } };
-  if (own.diagnostic.code === 'FUD1630') return failed;
+  if (own.otherContract) return failed;
   const carried = await connectorFor(name, dirname(fileURLToPath(import.meta.url)));
   return 'connector' in carried ? carried : failed;
 }
