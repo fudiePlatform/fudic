@@ -8,7 +8,7 @@ import type { HeaderPlan } from '@fudic/deploy';
 import { checkOptions } from '@fudic/deploy/host';
 import { bytesOf, FREE_LIMITS, limitsOf, MAX_ASSET_SIZE, SCHEMA } from '../src/connector/limits.js';
 import { cloudflareOrder, cloudflarePattern, headersFile, MAX_LINE, MAX_RULES } from '../src/connector/headers-file.js';
-import { bucketOf, DEFAULT_COMPATIBILITY_DATE, ownedClashes, UPLOADS_BINDING, wranglerConfig } from '../src/connector/wrangler-config.js';
+import { bucketOf, DEFAULT_COMPATIBILITY_DATE, environmentsOf, ownedClashes, UPLOADS_BINDING, workerOf, wranglerConfig } from '../src/connector/wrangler-config.js';
 
 const MB = 1024 * 1024;
 
@@ -205,5 +205,103 @@ describe('wrangler.json', () => {
     // The developer's buckets stay without uploads; none at all, no key.
     expect(wranglerConfig({ r2_buckets: [{ binding: 'PHOTOS', bucket_name: 'photos' }] }, OWN)['r2_buckets']).toEqual([{ binding: 'PHOTOS', bucket_name: 'photos' }]);
     expect(wranglerConfig({}, OWN)).not.toHaveProperty('r2_buckets');
+  });
+});
+
+describe('wrangler.json by environment (SDD-94 §4.3, criterion 5)', () => {
+  const OWN = { group: 'tienda', workerFirst: ['/cuenta'], uploads: true };
+  const ASSETS = {
+    directory: 'assets',
+    binding: 'ASSETS',
+    html_handling: 'auto-trailing-slash',
+    not_found_handling: 'none',
+    run_worker_first: ['/cuenta'],
+  };
+
+  it('the Worker and the bucket of an environment', () => {
+    expect(workerOf('tienda')).toBe('tienda');
+    expect(workerOf('tienda', 'staging')).toBe('tienda-staging');
+    expect(bucketOf('tienda')).toBe('tienda-uploads');
+    expect(bucketOf('tienda', 'staging')).toBe('tienda-uploads-staging');
+  });
+
+  it('environmentsOf: the blocks of env that are objects; none without env, or with one that is not an object', () => {
+    expect(environmentsOf({ env: { staging: { vars: {} }, broken: 3, list: [] } })).toEqual({ staging: { vars: {} } });
+    expect(environmentsOf({})).toEqual({});
+    expect(environmentsOf({ env: [] })).toEqual({});
+    expect(environmentsOf({ env: null })).toEqual({});
+  });
+
+  it('each environment written whole: the developer’s keys, and every one of fudic’s, so nothing depends on what Wrangler inherits', () => {
+    const config = wranglerConfig(
+      {
+        compatibility_date: '2026-12-01',
+        compatibility_flags: ['mine'],
+        vars: { STAGE: 'prod' },
+        env: {
+          staging: { vars: { STAGE: 'staging' }, routes: ['staging.x.dev/*'], r2_buckets: [{ binding: 'PHOTOS', bucket_name: 'photos-staging' }] },
+          qa: { compatibility_date: '2026-11-16', compatibility_flags: ['qa-flag'] },
+        },
+      },
+      OWN,
+    );
+    expect(config['name']).toBe('tienda');
+    expect((config['env'] as Record<string, unknown>)['staging']).toEqual({
+      vars: { STAGE: 'staging' },
+      routes: ['staging.x.dev/*'],
+      name: 'tienda-staging',
+      main: 'worker.mjs',
+      // The top's date and flags, when the environment says none.
+      compatibility_date: '2026-12-01',
+      compatibility_flags: ['mine', 'nodejs_compat'],
+      assets: ASSETS,
+      upload_source_maps: true,
+      r2_buckets: [
+        { binding: 'PHOTOS', bucket_name: 'photos-staging' },
+        { binding: UPLOADS_BINDING, bucket_name: 'tienda-uploads-staging' },
+      ],
+    });
+    // Its own date and flags, when it says them; the flag of its date added.
+    expect((config['env'] as Record<string, Record<string, unknown>>)['qa']).toMatchObject({
+      name: 'tienda-qa',
+      compatibility_date: '2026-11-16',
+      compatibility_flags: ['qa-flag', 'nodejs_compat', 'enable_request_signal'],
+      r2_buckets: [{ binding: UPLOADS_BINDING, bucket_name: 'tienda-uploads-qa' }],
+    });
+  });
+
+  it('without env, no env key; an env with no block in it is left as the developer wrote it, for Wrangler to say', () => {
+    expect(wranglerConfig({}, OWN)).not.toHaveProperty('env');
+    expect(wranglerConfig({ env: { x: 1 } }, OWN)['env']).toEqual({ x: 1 });
+  });
+
+  it('FUD1611 inside each env, named env.<name>.<key>; the same values, nothing to say', () => {
+    const found = ownedClashes(
+      {
+        env: {
+          staging: {
+            name: 'tienda',
+            main: 'src/index.ts',
+            assets: {},
+            upload_source_maps: false,
+            r2_buckets: [{ binding: UPLOADS_BINDING, bucket_name: 'tienda-uploads' }],
+          },
+        },
+      },
+      OWN,
+      'wrangler.jsonc',
+    );
+    expect(found.map((d) => d.code)).toEqual(['FUD1611', 'FUD1611', 'FUD1611', 'FUD1611', 'FUD1611']);
+    const text = found.map((d) => d.message).join('\n');
+    expect(text).toMatch(/env\.staging\.name[\s\S]*env\.staging\.main[\s\S]*env\.staging\.assets[\s\S]*env\.staging\.upload_source_maps[\s\S]*env\.staging\.FUDIC_UPLOADS/u);
+    expect(text).toContain('"tienda-staging", the group and its environment');
+    expect(text).toContain('the bucket "tienda-uploads-staging"');
+    expect(
+      ownedClashes(
+        { env: { staging: { name: 'tienda-staging', upload_source_maps: true, r2_buckets: [{ binding: UPLOADS_BINDING, bucket_name: 'tienda-uploads-staging' }] } } },
+        OWN,
+        'w',
+      ),
+    ).toEqual([]);
   });
 });

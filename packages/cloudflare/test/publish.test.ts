@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import type { BuiltApp, CommandResult, DeployIo, Prepared } from '@fudic/deploy';
 import { CONTRACT } from '@fudic/deploy';
 import { connector, devAliasesOf } from '../src/connector/index.js';
-import { publishUnit, urlsOf } from '../src/connector/publish.js';
+import { listsBucket, publishUnit, undoOf, urlsOf, versionOf } from '../src/connector/publish.js';
 import { scaffoldPlan, WRANGLER_VERSION, wranglerFileFor } from '../src/connector/scaffold.js';
 import { SCHEMA } from '../src/connector/limits.js';
 import { TYPES_FILE } from '../src/connector/types-file.js';
@@ -21,11 +21,12 @@ function onDisk(path: string, text: string): void {
 }
 
 /** A prepared group of one app, in a project with Wrangler. */
-function prepared(uploads: boolean): Prepared {
+function prepared(uploads: boolean, wranglerJson = ''): Prepared {
   const root = mkdtempSync(join(tmpdir(), 'fudic-cf-publish-'));
   onDisk(join(root, 'node_modules', 'wrangler', 'package.json'), '{}');
   const dir = join(root, '.fudic', 'cloudflare', 'tienda');
-  for (const file of ['assets/index.html', 'assets/a/b.js', 'assets/_headers', 'wrangler.json']) onDisk(join(dir, file), '');
+  for (const file of ['assets/index.html', 'assets/a/b.js', 'assets/_headers']) onDisk(join(dir, file), '');
+  onDisk(join(dir, 'wrangler.json'), wranglerJson);
   const app = { root, base: '/', uploads } as BuiltApp;
   return { unit: { name: 'tienda', apps: [app], runtime: [app] }, dir, diagnostics: [] };
 }
@@ -70,7 +71,7 @@ describe('publishUnit', () => {
   it('criterion 38: the first deploy creates the bucket and sends a new secret, from a file that is gone after', async () => {
     const { io, asked, secrets, logged } = wrangler({ 'r2 bucket list': ok('other-uploads\n'), deploy: DEPLOYED });
     const result = await publishUnit(prepared(true), io, { dryRun: false });
-    expect(result).toEqual({ urls: ['https://tienda.example.workers.dev'], diagnostics: [] });
+    expect(result).toEqual({ urls: ['https://tienda.example.workers.dev'], undo: 'npx wrangler rollback --name tienda', diagnostics: [] });
     expect(asked).toEqual(['r2 bucket list', 'r2 bucket create tienda-uploads', 'secret list --name tienda', 'deploy --config --secrets-file (streamed)']);
     expect(secrets).toHaveLength(1);
     const secret = (JSON.parse(secrets[0]!) as { FUDIC_SECRET: string }).FUDIC_SECRET;
@@ -113,6 +114,92 @@ describe('publishUnit', () => {
   it('urlsOf: every https URL once', () => {
     expect(urlsOf('see https://a.dev and https://b.dev/x then https://a.dev')).toEqual(['https://a.dev', 'https://b.dev/x']);
     expect(urlsOf('nothing')).toEqual([]);
+  });
+
+  it('versionOf: the id Wrangler prints after "Current Version ID:"; none without it', () => {
+    expect(versionOf('Deployed tienda triggers\nCurrent Version ID: 3f2a9c1e-0b7d-4c55-9e10-6a2b8f4d1c07\n')).toBe('3f2a9c1e-0b7d-4c55-9e10-6a2b8f4d1c07');
+    expect(versionOf('Deployed tienda triggers\n')).toBeUndefined();
+  });
+
+  it('undoOf: wrangler rollback of the Worker', () => {
+    expect(undoOf('tienda-staging')).toBe('npx wrangler rollback --name tienda-staging');
+  });
+
+  it('listsBucket: a whole word of the list, not a name inside a longer one', () => {
+    expect(listsBucket('name: tienda-uploads\ncreation_date: x\n', 'tienda-uploads')).toBe(true);
+    expect(listsBucket('name: tienda-uploads-staging\n', 'tienda-uploads')).toBe(false);
+    expect(listsBucket('', 'tienda-uploads')).toBe(false);
+  });
+
+  it('SDD-94 §3.4: a deploy that prints its version gives it, with the undo', async () => {
+    const { io } = wrangler({ 'secret list': ok('FUDIC_SECRET'), deploy: ok(`${DEPLOYED.stdout}Current Version ID: v-94\n`) });
+    const result = await publishUnit(prepared(false), io, { dryRun: false });
+    expect(result).toEqual({ urls: ['https://tienda.example.workers.dev'], version: 'v-94', undo: 'npx wrangler rollback --name tienda', diagnostics: [] });
+  });
+});
+
+describe('publishUnit by environment (SDD-94 §3.4, criterion 5)', () => {
+  const STAGING = JSON.stringify({ name: 'tienda', env: { staging: { name: 'tienda-staging' }, qa: { name: 'tienda-qa' } } });
+
+  it('--dry-run --env staging: the Worker and the bucket of the environment, and the --env Wrangler would get', async () => {
+    const { io, asked, logged } = wrangler({});
+    const result = await publishUnit(prepared(true, STAGING), io, { dryRun: true, env: 'staging' });
+    expect(result).toEqual({ urls: [], diagnostics: [] });
+    expect(asked).toEqual([]);
+    expect(logged[0]).toBe('  Worker "tienda-staging": / · 2 files · uploads in R2 "tienda-uploads-staging"');
+    expect(logged[1]).toMatch(/^ {2}nothing published: wrangler deploy --config .*wrangler\.json --env staging$/u);
+  });
+
+  it('an environment the file does not declare: FUD1631 with the ones it does, in a dry run too, nothing run', async () => {
+    for (const dryRun of [true, false]) {
+      const { io, asked } = wrangler({});
+      const result = await publishUnit(prepared(true, STAGING), io, { dryRun, env: 'prod' });
+      expect(result.urls).toEqual([]);
+      expect(result.diagnostics.map((d) => d.code)).toEqual(['FUD1631']);
+      expect(result.diagnostics[0]!.message).toMatch(/^environment "prod" is not declared in .*wrangler\.jsonc: it declares staging, qa$/u);
+      expect(asked).toEqual([]);
+    }
+  });
+
+  it('a file without env: FUD1631 says to add it under "env", naming the developer’s file when it has one', async () => {
+    const group = prepared(false, JSON.stringify({ name: 'tienda' }));
+    onDisk(join(group.unit.apps[0]!.root, 'wrangler.jsonc'), '{}');
+    const { io } = wrangler({});
+    const result = await publishUnit(group, { ...io, root: group.unit.apps[0]!.root }, { dryRun: true, env: 'staging' });
+    expect(result.diagnostics[0]!.message).toBe('environment "staging" is not declared in wrangler.jsonc: it declares none; add it under "env"');
+  });
+
+  it('the first deploy of an environment: its own bucket (a longer name is not it), its own secret, --env, and its undo', async () => {
+    const { io, asked, secrets, logged } = wrangler({
+      'r2 bucket list': ok('tienda-uploads\ntienda-uploads-staging-old\n'),
+      deploy: ok(`${DEPLOYED.stdout}Current Version ID: v-staging\n`),
+    });
+    const result = await publishUnit(prepared(true, STAGING), io, { dryRun: false, env: 'staging' });
+    expect(asked).toEqual([
+      'r2 bucket list',
+      'r2 bucket create tienda-uploads-staging',
+      'secret list --name tienda-staging',
+      'deploy --config --env staging --secrets-file (streamed)',
+    ]);
+    expect(secrets).toHaveLength(1);
+    expect(logged).toContain('  created R2 bucket tienda-uploads-staging');
+    expect(result).toEqual({
+      urls: ['https://tienda.example.workers.dev'],
+      version: 'v-staging',
+      undo: 'npx wrangler rollback --name tienda-staging',
+      diagnostics: [],
+    });
+  });
+
+  it('a second deploy of an environment leaves its bucket and its secret', async () => {
+    const { io, asked, secrets } = wrangler({
+      'r2 bucket list': ok('tienda-uploads-staging\n'),
+      'secret list': ok('[{"name":"FUDIC_SECRET"}]'),
+      deploy: DEPLOYED,
+    });
+    await publishUnit(prepared(true, STAGING), io, { dryRun: false, env: 'staging' });
+    expect(asked).toEqual(['r2 bucket list', 'secret list --name tienda-staging', 'deploy --config --env staging (streamed)']);
+    expect(secrets).toEqual([]);
   });
 });
 

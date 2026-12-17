@@ -23,6 +23,8 @@ interface Calls {
   prepare?: unknown[];
   deploy?: unknown[];
   previewFails?: boolean;
+  /** `version` and `undo` the stand-in's deploy gives. */
+  result?: { version?: string; undo?: string };
   noise?: number;
 }
 const calls = (): Calls => (globalThis as unknown as { __fake92: Calls }).__fake92;
@@ -51,8 +53,8 @@ export const connector = {
     return { ready: Promise.resolve('http://localhost:' + port), close: async () => {} };
   },
   async deploy(prepared, io, options) {
-    state().log.push(['deploy', prepared.unit.name, options.dryRun]);
-    return { urls: ['https://' + prepared.unit.name + '.example.dev'], diagnostics: state().deploy ?? [] };
+    state().log.push(['deploy', prepared.unit.name, options.dryRun, ...(options.env === undefined ? [] : [options.env])]);
+    return { urls: ['https://' + prepared.unit.name + '.example.dev'], ...(state().result ?? {}), diagnostics: state().deploy ?? [] };
   },
   scaffold(project) {
     state().log.push(['scaffold', project.id, project.group, project.workspace ?? null]);
@@ -133,9 +135,12 @@ beforeEach(() => {
 });
 
 describe('the arguments', () => {
-  it('deploy takes --project and --dry-run, and nothing else', () => {
+  it('deploy takes --project, --env, --dry-run and --json, and nothing else', () => {
     expect(parseArgs(['deploy', '--dry-run'])).toMatchObject({ kind: 'deploy', flags: { dryRun: true } });
     expect(parseArgs(['deploy', '--project', 'tienda'])).toMatchObject({ kind: 'deploy', opts: { project: 'tienda' } });
+    expect(parseArgs(['deploy', '--env', 'staging', '--json'])).toMatchObject({ kind: 'deploy', env: 'staging', flags: { json: true } });
+    // Without --env, no env at all.
+    expect(parseArgs(['deploy'])).not.toHaveProperty('env');
     expect(parseArgs(['deploy', 'tienda'])).toMatchObject({ kind: 'error' });
     expect(parseArgs(['deploy', '--group', 'g'])).toMatchObject({ kind: 'error' });
   });
@@ -312,6 +317,168 @@ describe('connectorLabel: how the CLI names a connector', () => {
     expect(connectorLabel('cloudflare', { name: '@fudic/cloudflare', version: '0.0.1' })).toBe('cloudflare (@fudic/cloudflare 0.0.1)');
     expect(connectorLabel('@acme/x', { name: '@acme/x', version: '1.2.0' })).toBe('@acme/x 1.2.0');
     expect(connectorLabel('@acme/x', { name: '@acme/x', version: '' })).toBe('@acme/x');
+  });
+});
+
+describe('fudic deploy --env, version and undo (SDD-94 §3.3, §4.2)', () => {
+  const DEPLOY = { target: 'cloudflare', group: 'demo', options: {} };
+  /** An app with deploy, its connector and its build. */
+  function ready(): MemoryFs {
+    const { fs, root } = appFs({ id: 'demo', deploy: { target: 'cloudflare' } });
+    installConnector(root);
+    built(root, 'demo', '/', DEPLOY);
+    return fs;
+  }
+
+  it('--env goes to the connector, and the heading names it; --dry-run with it too', async () => {
+    const ran = await cli(ready(), 'deploy', '--env', 'staging', '--dry-run');
+    expect(ran.code).toBe(0);
+    expect(calls().log.at(-1)).toEqual(['deploy', 'demo', true, 'staging']);
+    expect(ran.out).toContain('▸ demo (staging)  would publish to cloudflare (@fudic/cloudflare 0.0.1)\n');
+  });
+
+  it('without --env the connector gets none', async () => {
+    await cli(ready(), 'deploy');
+    expect(calls().log.at(-1)).toEqual(['deploy', 'demo', false]);
+  });
+
+  it('version and undo, under the URLs', async () => {
+    calls().result = { version: '3f2a', undo: 'npx wrangler rollback --name demo' };
+    const ran = await cli(ready(), 'deploy');
+    expect(ran.out).toContain('  https://demo.example.dev\n  version 3f2a  ·  to undo: npx wrangler rollback --name demo\n');
+  });
+
+  it('either alone when the connector gives only one; neither, no line', async () => {
+    calls().result = { undo: 'undo-it' };
+    expect((await cli(ready(), 'deploy')).out).toContain('  https://demo.example.dev\n  to undo: undo-it\n');
+    calls().result = { version: 'v7' };
+    expect((await cli(ready(), 'deploy')).out).toContain('  https://demo.example.dev\n  version v7\n');
+    calls().result = {};
+    const plain = await cli(ready(), 'deploy');
+    expect(plain.out).not.toContain('version');
+    expect(plain.out).not.toContain('to undo');
+  });
+});
+
+describe('fudic deploy --json (SDD-94 criterion 4)', () => {
+  const DEPLOY = { target: 'cloudflare', group: 'demo', options: {} };
+
+  /** A runner that records whether each command's stdout was sent to stderr. */
+  class StderrRunner extends RecordingRunner {
+    readonly toStderr: (boolean | undefined)[] = [];
+    override run(command: string, args: readonly string[], dir: string, quiet?: boolean, toStderr?: boolean): number | null {
+      this.toStderr.push(toStderr);
+      return super.run(command, args, dir);
+    }
+  }
+
+  async function json(fs: MemoryFs, ...argv: string[]): Promise<{ code: number; stdout: string; stderr: string; runner: StderrRunner }> {
+    const capture = captureStreams();
+    const runner = new StderrRunner();
+    const code = await run(['deploy', '--json', ...argv, '--cwd', fs.cwd], { readIo: fs, writeIo: fs, runner, streams: capture.streams });
+    return { code, stdout: capture.stdout(), stderr: capture.stderr(), runner };
+  }
+
+  function ready(): MemoryFs {
+    const { fs, root } = appFs({ id: 'demo', deploy: { target: 'cloudflare' } });
+    installConnector(root);
+    built(root, 'demo', '/', DEPLOY);
+    return fs;
+  }
+
+  it('stdout is only the JSON of each group; what it says goes to stderr, the builds’ output too', async () => {
+    calls().result = { version: '3f2a', undo: 'npx wrangler rollback --name demo' };
+    const ran = await json(ready(), '--env', 'staging');
+    expect(ran.code).toBe(0);
+    expect(JSON.parse(ran.stdout)).toEqual({
+      groups: [
+        {
+          group: 'demo',
+          target: 'cloudflare',
+          connector: { name: '@fudic/cloudflare', version: '0.0.1' },
+          env: 'staging',
+          urls: ['https://demo.example.dev'],
+          version: '3f2a',
+          undo: 'npx wrangler rollback --name demo',
+          diagnostics: [],
+        },
+      ],
+    });
+    expect(ran.stdout.endsWith('}\n')).toBe(true);
+    expect(ran.stderr).toContain('prepared demo with cloudflare (@fudic/cloudflare 0.0.1)');
+    expect(ran.stderr).toContain('▸ demo (staging)  publishing to cloudflare');
+    expect(ran.stderr).toContain('version 3f2a');
+    // Every build command it ran wrote on stderr.
+    expect(ran.runner.toStderr.length).toBeGreaterThan(0);
+    expect(ran.runner.toStderr.every((flag) => flag === true)).toBe(true);
+  });
+
+  it('--dry-run: the same shape, without env, version or undo when there are none', async () => {
+    const ran = await json(ready(), '--dry-run');
+    expect(ran.code).toBe(0);
+    expect(calls().log.at(-1)).toEqual(['deploy', 'demo', true]);
+    const group = (JSON.parse(ran.stdout) as { groups: Record<string, unknown>[] }).groups[0]!;
+    expect(Object.keys(group)).toEqual(['group', 'target', 'connector', 'urls', 'diagnostics']);
+  });
+
+  it('an error publishing: its diagnostics in the JSON as code, severity and message; exit 1', async () => {
+    calls().deploy = [{ severity: 'error', code: 'FUD1619', message: 'wrangler said no', file: 'x', extra: 1 }];
+    const ran = await json(ready());
+    expect(ran.code).toBe(1);
+    expect((JSON.parse(ran.stdout) as { groups: { diagnostics: unknown[] }[] }).groups[0]!.diagnostics).toEqual([
+      { code: 'FUD1619', severity: 'error', message: 'wrangler said no' },
+    ]);
+    expect(ran.stderr).toContain('wrangler said no');
+  });
+
+  it('stopped before publishing: { "groups": [] } and the same exit code, the error on stderr', async () => {
+    // Nothing to publish.
+    const none = await json(appFs({ id: 'demo' }).fs);
+    expect(none.code).toBe(1);
+    expect(JSON.parse(none.stdout)).toEqual({ groups: [] });
+    expect(none.stderr).toContain('FUD1610');
+    // A preparation that fails.
+    calls().prepare = [{ severity: 'error', code: 'FUD1612', message: 'too many rules' }];
+    const prepared = await json(ready());
+    expect(prepared.code).toBe(1);
+    expect(JSON.parse(prepared.stdout)).toEqual({ groups: [] });
+    expect(prepared.stderr).toContain('too many rules');
+    // A project that does not exist.
+    const unknown = await json(ready(), '--project', 'nope94');
+    expect(unknown.code).toBe(1);
+    expect(JSON.parse(unknown.stdout)).toEqual({ groups: [] });
+  });
+
+  it('with deploy machinery of its own, what it says goes to that machinery’s err', async () => {
+    const fs = ready();
+    const capture = captureStreams();
+    let out = '';
+    let err = '';
+    const deploy: DeployDeps = {
+      readIo: fs,
+      io: (at) => nodeDeployIo(at, () => undefined),
+      out: (text) => (out += text),
+      err: (text) => (err += text),
+    };
+    const code = await run(['deploy', '--json', '--cwd', fs.cwd], { readIo: fs, writeIo: fs, runner: new RecordingRunner(), streams: capture.streams, deploy });
+    expect(code).toBe(0);
+    expect(out).toBe('');
+    expect(err).toContain('▸ demo  publishing to cloudflare');
+    expect((JSON.parse(capture.stdout()) as { groups: unknown[] }).groups).toHaveLength(1);
+  });
+
+  it('a build that fails: { "groups": [] } with the build’s exit code', async () => {
+    const fs = ready();
+    const capture = captureStreams();
+    const code = await run(['deploy', '--json', '--cwd', fs.cwd], {
+      readIo: fs,
+      writeIo: fs,
+      runner: new RecordingRunner({ pnpm: 1, npm: 1, node: 1 }),
+      streams: capture.streams,
+    });
+    expect(code).not.toBe(0);
+    expect(JSON.parse(capture.stdout())).toEqual({ groups: [] });
+    expect(calls().log).toEqual([]);
   });
 });
 
