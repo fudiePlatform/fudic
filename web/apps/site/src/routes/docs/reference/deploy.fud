@@ -109,6 +109,7 @@
   <li><strong><code>maxUpload</code></strong>: el fichero más grande que puede enviar una llamada, en bytes. <code>0</code> sin subidas.</li>
   <li><strong><code>maxUploadField</code></strong>: dónde se escribe ese límite, para nombrarlo en un diagnóstico.</li>
   <li><strong><code>deploy</code></strong>: el <code>deploy</code> de su <code>fudic.json</code>: <code>target</code>, <code>group</code> y <code>options</code>, las opciones del conector.</li>
+  <li><strong><code>sourcemap</code></strong>: si la app pide source maps, con <code>build.sourcemap</code> de Vite. El conector publica los mapas de su servidor solo entonces.</li>
 </ul>
 
 <h3 id="built-page"><code>BuiltPage</code></h3>
