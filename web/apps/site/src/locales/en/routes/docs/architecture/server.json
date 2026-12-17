@@ -1,0 +1,204 @@
+{
+  "routes/docs/architecture/server.fud": {
+    "1e3f1e5b": {
+      "source": "La frontera con el servidor · Fudic",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 0
+    },
+    "4616ac57": {
+      "source": "La arquitectura de la frontera entre el navegador y el servidor en Fudic: un contrato .fudapi del que salen los dos lados, un contenedor de dependencias por petición y otro por página, llamadas binarias firmadas y el viaje completo de un formulario.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 1
+    },
+    "aa491cfd": {
+      "source": "En esta página",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 2
+    },
+    "79dafdf0": {
+      "source": "Un contrato, dos lados",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 3
+    },
+    "7b120dbb": {
+      "source": "Un contenedor por petición, otro por página",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 4
+    },
+    "d4ca13be": {
+      "source": "Una llamada",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 5
+    },
+    "5630390c": {
+      "source": "El viaje de un formulario",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 6
+    },
+    "835c4e9e": {
+      "source": "Lo que guarda la frontera",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 7
+    },
+    "0459d03b": {
+      "source": "Detalles",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 8
+    },
+    "c72be320": {
+      "source": "El estándar, en MDN",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 9
+    },
+    "ace36a0c": {
+      "source": "La frontera con el servidor",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 10
+    },
+    "4ea84aca": {
+      "source": "La inyección de dependencias, los formularios y las llamadas al servidor son la misma idea vista desde tres sitios. Un contrato, el <0>.fudapi</0>, genera los dos lados, y los dos lados nunca comparten objetos vivos: solo se pasan valores.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 11
+    },
+    "771d8099": {
+      "source": "A la izquierda, lo que vive una petición; a la derecha, lo que vive una página. Por el medio solo cruzan valores.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 12
+    },
+    "e216f196": {
+      "source": "El <0>.fudapi</0> declara los tipos, las reglas, las funciones y los formularios. De él salen los handlers que implementa el servidor, en <1>src/server</1>, y las funciones que llama el navegador por su nombre. El código de <2>src/server</2> nunca llega al navegador. Lo cuenta <3>El contrato <4>.fudapi</4></3>.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 13
+    },
+    "b1e000ab": {
+      "source": "El contrato no es código de ningún lenguaje. Hoy el servidor es TypeScript sobre Node; C#, Java, Go, Rust y Python están diseñados para cumplir el mismo contrato y servir la misma página sin tocarla.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 14
+    },
+    "232741ae": {
+      "source": "Un <0>contenedor</0> es donde viven los servicios que se piden con <1>inject</1>. El contenedor raíz es la ruta: en el servidor dura una petición, y en el navegador, una página. No hay un contenedor de aplicación que compartan dos usuarios.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 15
+    },
+    "e1113be3": {
+      "source": "Un servicio no cruza la frontera como objeto. El servidor publica sus valores con <0>publish</0>, viajan en el bloque <1>fud-ioc</1> de la página, y el navegador reconstruye el servicio con ellos. Lo cuenta <2>Servidor y navegador</2>.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 16
+    },
+    "a547672f": {
+      "source": "En el navegador, una función de servidor se llama como cualquier función de TypeScript. Por debajo pasa esto:",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 17
+    },
+    "090f2a1f": {
+      "source": "Los argumentos pasan las reglas del contrato antes de salir. Si no las cumplen, la llamada no sale.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 18
+    },
+    "1564cb30": {
+      "source": "La llamada viaja en binario, <0>application/fud+bin</0>, con la firma de los tipos del build. Si el servidor tiene otra versión del contrato, contesta <1>412</1>.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 19
+    },
+    "c21bd8ef": {
+      "source": "El servidor vuelve a pasar las reglas, porque nunca se fía de lo que llega, y responde el resultado o un error.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 20
+    },
+    "dd686a34": {
+      "source": "Con <0>task()</0>, un <1>get</1> nuevo cancela el anterior y las mutaciones van en cola.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 21
+    },
+    "ecab9039": {
+      "source": "Lo cuenta <0>Funciones de servidor</0>.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 22
+    },
+    "e5b4a863": {
+      "source": "Un formulario se declara en el <0>.fudapi</0> y tiene una copia en cada lado. Este es su viaje completo:",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 23
+    },
+    "73f03010": {
+      "source": "Los controles son form-associated y despiertan al cargar la página, para tener su etiqueta y su validez desde el principio.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 24
+    },
+    "2a1ca632": {
+      "source": "<0>form:=@save</0> recoge los campos tipados y pasa las reglas. Si fallan, la llamada no sale y <1>error=@</1> pinta el mensaje junto al campo.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 25
+    },
+    "94276fe5": {
+      "source": "Sale un <0>POST</0> en binario, con la firma de los tipos.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 26
+    },
+    "567285f4": {
+      "source": "La copia del servidor vuelve a pasar las reglas, y el handler corre con el contenedor de la petición y la sesión de la cookie.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 27
+    },
+    "2d44b361": {
+      "source": "El servidor responde el resultado, o un error con el campo que falló.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 28
+    },
+    "b6474a04": {
+      "source": "La página recibe <0>@fudic:result</0> o <1>@fudic:error</1>. Si la función declara <2>invalidates</2>, la página vuelve a pedir sus datos y se repinta sin recargar.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 29
+    },
+    "d6b6f46e": {
+      "source": "Lo cuenta <0>El formulario</0>.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 30
+    },
+    "d390452e": {
+      "source": "<0>La sesión</0> va en una cookie <1>HttpOnly</1>, que ningún script de la página puede leer. Fudic hace de backend de su propio frontend. Lo cuenta <2>La sesión</2>.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 31
+    },
+    "574a0f78": {
+      "source": "<0>CSRF</0>: una web ajena no puede llamar a tus funciones con las cookies del usuario. Lo pone <1>fudic add http</1>.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 32
+    },
+    "5aa07e3b": {
+      "source": "<0>Los secretos</0> se quedan en <1>src/server</1>, que nunca se envía al navegador.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 33
+    },
+    "e89b7602": {
+      "source": "Para un cliente que no es una página de Fudic, <0>use json</0> pasa una función a JSON. Cada función habla un solo formato.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 34
+    },
+    "f6ade92d": {
+      "source": "Los errores viajan como <0>application/problem+fud</0>, la versión binaria de un Problem Details; con <1>use json</1>, como <2>application/problem+json</2>.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 35
+    },
+    "ea12d452": {
+      "source": "En el servidor, un <0>inject</0> fuera de un componente encuentra el contenedor de la petición en curso.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 36
+    },
+    "20529fe5": {
+      "source": "<0>Fetch API</0>: lo que hace el navegador en cada llamada.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 37
+    },
+    "41278d8b": {
+      "source": "<0><1>ElementInternals</1></0>: cómo un custom element es un control de formulario.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 38
+    },
+    "9db54c64": {
+      "source": "<0><1>Set-Cookie</1></0>: qué hacen <2>HttpOnly</2>, <3>Secure</3> y <4>SameSite</4>.",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 39
+    }
+  }
+}

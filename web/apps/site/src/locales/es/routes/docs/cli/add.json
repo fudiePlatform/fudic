@@ -1,0 +1,316 @@
+{
+  "routes/docs/cli/add.fud": {
+    "af34bb7c": {
+      "source": "fudic add · Fudic",
+      "translation": "fudic add · Fudic",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 0
+    },
+    "0a9af318": {
+      "source": "fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, una librería del workspace o un destino donde publicarlo, como cloudflare. fudic add agent configura el MCP para tu agente.",
+      "translation": "fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, una librería del workspace o un destino donde publicarlo, como cloudflare. fudic add agent configura el MCP para tu agente.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 1
+    },
+    "b82fd478": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 2
+    },
+    "509a0faa": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 3
+    },
+    "07425b47": {
+      "source": "Opciones",
+      "translation": "Opciones",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 4
+    },
+    "07934ec9": {
+      "source": "Ejemplos",
+      "translation": "Ejemplos",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 5
+    },
+    "0bb2d421": {
+      "source": "Lo que escribe",
+      "translation": "Lo que escribe",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 6
+    },
+    "47520cb8": {
+      "source": "El MCP de un agente",
+      "translation": "El MCP de un agente",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 7
+    },
+    "e6bdc37f": {
+      "source": "En la guía",
+      "translation": "En la guía",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 8
+    },
+    "514a0a7e": {
+      "source": "fudic add",
+      "translation": "fudic add",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 9
+    },
+    "7371da40": {
+      "source": "Añade un módulo opcional de Fudic, una librería del workspace o un destino donde publicar, a un proyecto que ya tienes. También lo instala. Con <0>agent</0>, configura el <1>MCP de Fudic</1> para tu agente de código.",
+      "translation": "Añade un módulo opcional de Fudic, una librería del workspace o un destino donde publicar, a un proyecto que ya tienes. También lo instala. Con <0>agent</0>, configura el <1>MCP de Fudic</1> para tu agente de código.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 10
+    },
+    "4f4bd334": {
+      "source": "fudic add <module>",
+      "translation": "fudic add <module>",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 11
+    },
+    "54da0802": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 12
+    },
+    "cf39bc0d": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 13
+    },
+    "3689fab0": {
+      "source": "<module>",
+      "translation": "<module>",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 14
+    },
+    "fa548d95": {
+      "source": "Un módulo o el nombre de una librería del workspace. Los módulos son <0>di</0>, para los servicios; <1>forms</1>, que trae también <2>@fudic/http</2>, porque un formulario llama a su servidor; <3>http</3>, una cadena para las funciones de servidor en <4>src/http.fudapi</4>; e <5>i18n</5>, para las traducciones.",
+      "translation": "Un módulo o el nombre de una librería del workspace. Los módulos son <0>di</0>, para los servicios; <1>forms</1>, que trae también <2>@fudic/http</2>, porque un formulario llama a su servidor; <3>http</3>, una cadena para las funciones de servidor en <4>src/http.fudapi</4>; e <5>i18n</5>, para las traducciones.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 15
+    },
+    "1573f899": {
+      "source": "<0>cloudflare</0> o <1>static</1>",
+      "translation": "<0>cloudflare</0> o <1>static</1>",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 16
+    },
+    "2cbae855": {
+      "source": "El destino donde se publica la app (<0>Conectores</0>). Escribe <1>deploy</1> en <2>fudic.json</2> e instala el conector con su herramienta. <3>static</3> solo escribe <4>deploy</4>: <5>dist/</5> se publica en cualquier host estático.",
+      "translation": "El destino donde se publica la app (<0>Conectores</0>). Escribe <1>deploy</1> en <2>fudic.json</2> e instala el conector con su herramienta. <3>static</3> solo escribe <4>deploy</4>: <5>dist/</5> se publica en cualquier host estático.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 17
+    },
+    "5cc6c534": {
+      "source": "El paquete de un conector",
+      "translation": "El paquete de un conector",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 18
+    },
+    "66604c11": {
+      "source": "Un conector que escribió otro, ya instalado en el proyecto, por el nombre de su paquete: <0>@acme/fudic-host</0>. Escribe <1>deploy</1> en <2>fudic.json</2> y lo que pida el conector. Lo cuenta <3>Escribir un conector</3>.",
+      "translation": "Un conector que escribió otro, ya instalado en el proyecto, por el nombre de su paquete: <0>@acme/fudic-host</0>. Escribe <1>deploy</1> en <2>fudic.json</2> y lo que pida el conector. Lo cuenta <3>Escribir un conector</3>.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 19
+    },
+    "f0ff993c": {
+      "source": "agent <agent>",
+      "translation": "agent <agent>",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 20
+    },
+    "b04ff045": {
+      "source": "El agente de código para el que se configura el MCP: <0>claude</0>, <1>vscode</1>, <2>cursor</2>, <3>windsurf</3>, <4>antigravity</4>, <5>gemini</5> o <6>codex</6>. No instala nada: <7>fudic new</7> ya instaló el MCP.",
+      "translation": "El agente de código para el que se configura el MCP: <0>claude</0>, <1>vscode</1>, <2>cursor</2>, <3>windsurf</3>, <4>antigravity</4>, <5>gemini</5> o <6>codex</6>. No instala nada: <7>fudic new</7> ya instaló el MCP.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 21
+    },
+    "74345fa9": {
+      "source": "Opción",
+      "translation": "Opción",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 22
+    },
+    "b2e7ec99": {
+      "source": "Qué hace",
+      "translation": "Qué hace",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 23
+    },
+    "b2f8ecaa": {
+      "source": "--project <name>",
+      "translation": "--project <name>",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 24
+    },
+    "a4b02db7": {
+      "source": "La app o la librería a la que se añade. Por defecto, la que tiene la carpeta en la que estás.",
+      "translation": "La app o la librería a la que se añade. Por defecto, la que tiene la carpeta en la que estás.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 25
+    },
+    "6c6ad2c3": {
+      "source": "--locales <a,b>",
+      "translation": "--locales <a,b>",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 26
+    },
+    "53b42a4b": {
+      "source": "Con <0>i18n</0>, los idiomas de la app. El primero es el idioma en el que está escrito el código. Si la app pasa de un idioma a dos o más, cada página gana el prefijo de su idioma, y los tests que visitan una página sin él pasan a visitarla en el primero: <1>visit(''/'')</1> queda <2>visit(''/es/'')</2>. Además quita el <3>lang</3> del <4><html></4> de los layouts de la app: Fudic escribe el idioma de cada página.",
+      "translation": "Con <0>i18n</0>, los idiomas de la app. El primero es el idioma en el que está escrito el código. Si la app pasa de un idioma a dos o más, cada página gana el prefijo de su idioma, y los tests que visitan una página sin él pasan a visitarla en el primero: <1>visit(''/'')</1> queda <2>visit(''/es/'')</2>. Además quita el <3>lang</3> del <4><html></4> de los layouts de la app: Fudic escribe el idioma de cada página.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 27
+    },
+    "e764ed3d": {
+      "source": "--site <url>",
+      "translation": "--site <url>",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 28
+    },
+    "a36d9fb5": {
+      "source": "Con <0>i18n</0>, el origen público de la app, <1>\"site\"</1> en <2>fudic.json</2>. El build lo necesita para los enlaces a cada idioma. Sin ella, si la app no tiene <3>site</3>, escribe <4>https://example.com</4> y avisa de que lo cambies antes de desplegar.",
+      "translation": "Con <0>i18n</0>, el origen público de la app, <1>\"site\"</1> en <2>fudic.json</2>. El build lo necesita para los enlaces a cada idioma. Sin ella, si la app no tiene <3>site</3>, escribe <4>https://example.com</4> y avisa de que lo cambies antes de desplegar.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 29
+    },
+    "2092d1f5": {
+      "source": "--group <name>",
+      "translation": "--group <name>",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 30
+    },
+    "d9b33b65": {
+      "source": "Con un destino, el grupo de la app: las apps de un grupo se publican juntas (<0>Grupos</0>). Por defecto, el <1>id</1> de la app.",
+      "translation": "Con un destino, el grupo de la app: las apps de un grupo se publican juntas (<0>Grupos</0>). Por defecto, el <1>id</1> de la app.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 31
+    },
+    "9a7cfab4": {
+      "source": "--only",
+      "translation": "--only",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 32
+    },
+    "da979758": {
+      "source": "Con <0>agent</0>, quita el servidor de Fudic de los ficheros de los demás agentes, el de Claude Code incluido, y deja configurado solo el que nombras.",
+      "translation": "Con <0>agent</0>, quita el servidor de Fudic de los ficheros de los demás agentes, el de Claude Code incluido, y deja configurado solo el que nombras.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 33
+    },
+    "d5c85677": {
+      "source": "--force",
+      "translation": "--force",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 34
+    },
+    "de0cd632": {
+      "source": "Con <0>agent</0>, vuelve a escribir el servidor de Fudic si el fichero ya lo tiene y lo cambiaste a mano.",
+      "translation": "Con <0>agent</0>, vuelve a escribir el servidor de Fudic si el fichero ya lo tiene y lo cambiaste a mano.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 35
+    },
+    "09da9201": {
+      "source": "--dry-run",
+      "translation": "--dry-run",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 36
+    },
+    "311c0340": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 37
+    },
+    "824dbd27": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 38
+    },
+    "bbe40178": {
+      "source": "fudic add ui --project web\nfudic add i18n --locales es,en\nfudic add cloudflare --project admin --group shop\nfudic add agent cursor --only",
+      "translation": "fudic add ui --project web\nfudic add i18n --locales es,en\nfudic add cloudflare --project admin --group shop\nfudic add agent cursor --only",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 39
+    },
+    "5ec5bed1": {
+      "source": "fudic add i18n --locales es,en --dry-run\ndry run — nothing written\n  modify  package.json\n  modify  fudic.json\n  modify  src/layouts/_layout.fud\n  modify  src/routes/index.test.ts\n  run     pnpm install (in .)\n--- package.json\n+++ package.json\n@@ line 17 @@\n+    \"@fudic/i18n\": \"0.0.1\",\n--- fudic.json\n+++ fudic.json\n@@ line 7 @@\n-  \"baseline\": \"widely\"\n+  \"baseline\": \"widely\",\n+  \"locales\": [\"es\", \"en\"],\n+  \"site\": \"https://example.com\"\n--- src/layouts/_layout.fud\n+++ src/layouts/_layout.fud\n@@ line 2 @@\n-<html lang=\"en\">\n+<html>\n--- src/routes/index.test.ts\n+++ src/routes/index.test.ts\n@@ line 5 @@\n-  const page = await visit(''/'');\n+  const page = await visit(''/es/'');",
+      "translation": "fudic add i18n --locales es,en --dry-run\ndry run — nothing written\n  modify  package.json\n  modify  fudic.json\n  modify  src/layouts/_layout.fud\n  modify  src/routes/index.test.ts\n  run     pnpm install (in .)\n--- package.json\n+++ package.json\n@@ line 17 @@\n+    \"@fudic/i18n\": \"0.0.1\",\n--- fudic.json\n+++ fudic.json\n@@ line 7 @@\n-  \"baseline\": \"widely\"\n+  \"baseline\": \"widely\",\n+  \"locales\": [\"es\", \"en\"],\n+  \"site\": \"https://example.com\"\n--- src/layouts/_layout.fud\n+++ src/layouts/_layout.fud\n@@ line 2 @@\n-<html lang=\"en\">\n+<html>\n--- src/routes/index.test.ts\n+++ src/routes/index.test.ts\n@@ line 5 @@\n-  const page = await visit(''/'');\n+  const page = await visit(''/es/'');",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 40
+    },
+    "ccc06070": {
+      "source": "Un destino, en una app recién creada:",
+      "translation": "Un destino, en una app recién creada:",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 41
+    },
+    "9ae92ef0": {
+      "source": "fudic add cloudflare --dry-run\ndry run — nothing written\n  modify  fudic.json\n  create  wrangler.jsonc\n  modify  package.json\n  modify  tsconfig.json\n  create  pnpm-workspace.yaml\n  modify  .gitignore\n  run     pnpm install (in .)\n--- fudic.json\n+++ fudic.json\n@@ line 7 @@\n-  \"baseline\": \"widely\"\n+  \"baseline\": \"widely\",\n+  \"deploy\": '{'\n+    \"target\": \"cloudflare\"\n+  '}'\n--- package.json\n+++ package.json\n@@ line 29 @@\n-    \"vitest\": \"4.1.9\"\n+    \"vitest\": \"4.1.9\",\n+    \"@fudic/cloudflare\": \"0.0.1\",\n+    \"wrangler\": \"4.172.1\"\n--- tsconfig.json\n+++ tsconfig.json\n@@ line 15 @@\n-  \"include\": [\"**/*.ts\", \"**/*.fud\", \"fudic-globals.d.ts\", \".fudic/api/**/*.d.ts\"]\n+  \"include\": [\"worker-configuration.d.ts\", \"**/*.ts\", \"**/*.fud\", \"fudic-globals.d.ts\", \".fudic/api/**/*.d.ts\"]\n--- .gitignore\n+++ .gitignore\n@@ line 6 @@\n+.dev.vars*\n+.wrangler/",
+      "translation": "fudic add cloudflare --dry-run\ndry run — nothing written\n  modify  fudic.json\n  create  wrangler.jsonc\n  modify  package.json\n  modify  tsconfig.json\n  create  pnpm-workspace.yaml\n  modify  .gitignore\n  run     pnpm install (in .)\n--- fudic.json\n+++ fudic.json\n@@ line 7 @@\n-  \"baseline\": \"widely\"\n+  \"baseline\": \"widely\",\n+  \"deploy\": '{'\n+    \"target\": \"cloudflare\"\n+  '}'\n--- package.json\n+++ package.json\n@@ line 29 @@\n-    \"vitest\": \"4.1.9\"\n+    \"vitest\": \"4.1.9\",\n+    \"@fudic/cloudflare\": \"0.0.1\",\n+    \"wrangler\": \"4.172.1\"\n--- tsconfig.json\n+++ tsconfig.json\n@@ line 15 @@\n-  \"include\": [\"**/*.ts\", \"**/*.fud\", \"fudic-globals.d.ts\", \".fudic/api/**/*.d.ts\"]\n+  \"include\": [\"worker-configuration.d.ts\", \"**/*.ts\", \"**/*.fud\", \"fudic-globals.d.ts\", \".fudic/api/**/*.d.ts\"]\n--- .gitignore\n+++ .gitignore\n@@ line 6 @@\n+.dev.vars*\n+.wrangler/",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 42
+    },
+    "0ad6be3a": {
+      "source": "<0>wrangler.jsonc</0> es tu configuración de Cloudflare, <1>pnpm-workspace.yaml</1> deja a pnpm instalar los binarios de Wrangler, y <2>.gitignore</2> deja fuera de git los secretos de la preview (<3>.dev.vars</3>) y lo que Wrangler guarda en local. Lo cuenta <4>Cloudflare</4>.",
+      "translation": "<0>wrangler.jsonc</0> es tu configuración de Cloudflare, <1>pnpm-workspace.yaml</1> deja a pnpm instalar los binarios de Wrangler, y <2>.gitignore</2> deja fuera de git los secretos de la preview (<3>.dev.vars</3>) y lo que Wrangler guarda en local. Lo cuenta <4>Cloudflare</4>.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 43
+    },
+    "986fe5ba": {
+      "source": "<0>fudic new</0> deja el MCP configurado para Claude Code, en <1>.mcp.json</1>. Cada uno de los demás agentes lo busca en su propio fichero, y <2>fudic add agent</2> lo escribe en la raíz del proyecto, junto al <3>AGENTS.md</3>. Si el fichero ya existe, le añade el servidor de Fudic y deja los demás. Si ya hay otro agente configurado, lo dice:",
+      "translation": "<0>fudic new</0> deja el MCP configurado para Claude Code, en <1>.mcp.json</1>. Cada uno de los demás agentes lo busca en su propio fichero, y <2>fudic add agent</2> lo escribe en la raíz del proyecto, junto al <3>AGENTS.md</3>. Si el fichero ya existe, le añade el servidor de Fudic y deja los demás. Si ya hay otro agente configurado, lo dice:",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 44
+    },
+    "ad389c74": {
+      "source": "fudic add agent cursor\n\nConfigured the fudic MCP server for Cursor in .cursor/mcp.json\n  turn the server on in Customize\n\nAlso configured for Claude Code (.mcp.json)\n  fudic add agent cursor --only leaves Cursor the only one\n\nCheck it: ask the agent to call fudic_status",
+      "translation": "fudic add agent cursor\n\nConfigured the fudic MCP server for Cursor in .cursor/mcp.json\n  turn the server on in Customize\n\nAlso configured for Claude Code (.mcp.json)\n  fudic add agent cursor --only leaves Cursor the only one\n\nCheck it: ask the agent to call fudic_status",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 45
+    },
+    "e1694681": {
+      "source": "El fichero de cada agente, y cómo comprobar que el MCP está conectado, están en <0>Desde un agente</0>.",
+      "translation": "El fichero de cada agente, y cómo comprobar que el MCP está conectado, están en <0>Desde un agente</0>.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 46
+    },
+    "95bef026": {
+      "source": "<0>Servicios</0>: lo que trae <1>di</1>.",
+      "translation": "<0>Servicios</0>: lo que trae <1>di</1>.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 47
+    },
+    "1828df47": {
+      "source": "<0>El formulario</0>: lo que trae <1>forms</1>.",
+      "translation": "<0>El formulario</0>: lo que trae <1>forms</1>.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 48
+    },
+    "23e8944a": {
+      "source": "<0>Middlewares y cadena</0>: la cadena de <1>http</1>.",
+      "translation": "<0>Middlewares y cadena</0>: la cadena de <1>http</1>.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 49
+    },
+    "9c3d28c7": {
+      "source": "<0>Traducir una app</0>: lo que trae <1>i18n</1>.",
+      "translation": "<0>Traducir una app</0>: lo que trae <1>i18n</1>.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 50
+    },
+    "a40c6d20": {
+      "source": "<0>Desde un agente</0>: el fichero de cada agente.",
+      "translation": "<0>Desde un agente</0>: el fichero de cada agente.",
+      "where": "src/routes/docs/cli/add.fud",
+      "at": 51
+    }
+  }
+}

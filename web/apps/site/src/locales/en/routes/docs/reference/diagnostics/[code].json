@@ -1,0 +1,57 @@
+{
+  "routes/docs/reference/diagnostics/[code].fud": {
+    "40dc57d7": {
+      "source": "Diagnóstico no encontrado · Fudic",
+      "where": "src/routes/docs/reference/diagnostics/[code].fud",
+      "at": 0
+    },
+    "3769ab18": {
+      "source": "No hay ningún diagnóstico de Fudic con ese código.",
+      "where": "src/routes/docs/reference/diagnostics/[code].fud",
+      "at": 1
+    },
+    "d5cbaeb2": {
+      "source": "Código",
+      "where": "src/routes/docs/reference/diagnostics/[code].fud",
+      "at": 2
+    },
+    "f112bf10": {
+      "source": "FUD0010",
+      "where": "src/routes/docs/reference/diagnostics/[code].fud",
+      "at": 3
+    },
+    "a550a2d2": {
+      "source": "Buscar",
+      "where": "src/routes/docs/reference/diagnostics/[code].fud",
+      "at": 4
+    },
+    "db2f8964": {
+      "source": "Fix",
+      "where": "src/routes/docs/reference/diagnostics/[code].fud",
+      "at": 5
+    },
+    "2c3763ae": {
+      "source": "Replaced by",
+      "where": "src/routes/docs/reference/diagnostics/[code].fud",
+      "at": 6
+    },
+    "d2fdf792": {
+      "source": "Diagnóstico no encontrado",
+      "where": "src/routes/docs/reference/diagnostics/[code].fud",
+      "at": 7
+    },
+    "117e55b8": {
+      "source": "No hay ningún diagnóstico <0>{asked}</0>. Un código es <1>FUD</1> y cuatro cifras, como <2>FUD0010</2>.",
+      "holes": {
+        "asked": "data.asked"
+      },
+      "where": "src/routes/docs/reference/diagnostics/[code].fud",
+      "at": 8
+    },
+    "38fea5e0": {
+      "source": "Todos los diagnósticos: de dónde salen y cómo se buscan",
+      "where": "src/routes/docs/reference/diagnostics/[code].fud",
+      "at": 9
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "routes/docs/terms/anatomy.fud": {
+    "52eaca4b": {
+      "source": "Referencia de un término · Fudic",
+      "translation": "Referencia de un término · Fudic",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 0
+    },
+    "c948f708": {
+      "source": "Todo lo que puede llevar un término del .fudspec: cada campo de meta, lo que recibe y devuelve run, el ctx entero, cómo ejecuta Fudic cada bloque y sus códigos.",
+      "translation": "Todo lo que puede llevar un término del .fudspec: cada campo de meta, lo que recibe y devuelve run, el ctx entero, cómo ejecuta Fudic cada bloque y sus códigos.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 1
+    },
+    "32ffe595": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 2
+    },
+    "c9d00615": {
+      "source": "meta",
+      "translation": "meta",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 3
+    },
+    "68871d3c": {
+      "source": "run",
+      "translation": "run",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 4
+    },
+    "186b84c4": {
+      "source": "El <0>ctx</0>",
+      "translation": "El <0>ctx</0>",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 5
+    },
+    "ea526715": {
+      "source": "Cómo se ejecuta cada bloque",
+      "translation": "Cómo se ejecuta cada bloque",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 6
+    },
+    "57eb8296": {
+      "source": "Lo que enseña el workbench",
+      "translation": "Lo que enseña el workbench",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 7
+    },
+    "9fd626cc": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 8
+    },
+    "c4dee01a": {
+      "source": "Referencia de un término",
+      "translation": "Referencia de un término",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 9
+    },
+    "68fcfaa0": {
+      "source": "Todo lo que puede llevar un término, campo a campo. Para escribir el primero no hace falta nada de esto: basta con <0>Tus propios pasos</0>. Un término vive en <1>fudic/terms/<block>/<name>.js</1> y exporta <2>meta</2> y <3>run</3>.",
+      "translation": "Todo lo que puede llevar un término, campo a campo. Para escribir el primero no hace falta nada de esto: basta con <0>Tus propios pasos</0>. Un término vive en <1>fudic/terms/<block>/<name>.js</1> y exporta <2>meta</2> y <3>run</3>.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 10
+    },
+    "aaf042d0": {
+      "source": "<0><1>name</1></0> y <2><3>block</3></2>: los de su fichero y su carpeta (<4><5>FUD0942</5></4>, <6><7>FUD0943</7></6>).",
+      "translation": "<0><1>name</1></0> y <2><3>block</3></2>: los de su fichero y su carpeta (<4><5>FUD0942</5></4>, <6><7>FUD0943</7></6>).",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 11
+    },
+    "c6dc5dae": {
+      "source": "<0><1>params</1></0>: los argumentos, en el orden en que se escriben en la línea. El tipo dice qué acepta: <2>number</2>, un número; <3>string</3>, una palabra o un texto entre comillas; <4>token</4>, una palabra; <5>element</5>, una referencia como <6>role:button/\"Save\"</6> o un tag.",
+      "translation": "<0><1>params</1></0>: los argumentos, en el orden en que se escriben en la línea. El tipo dice qué acepta: <2>number</2>, un número; <3>string</3>, una palabra o un texto entre comillas; <4>token</4>, una palabra; <5>element</5>, una referencia como <6>role:button/\"Save\"</6> o un tag.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 12
+    },
+    "7c8429d4": {
+      "source": "<0><1>describe</1></0>: una función que recibe los argumentos y devuelve la frase que sale en el workbench, <2>the cart has 3 items</2>. Sin ella, sale la línea tal cual.",
+      "translation": "<0><1>describe</1></0>: una función que recibe los argumentos y devuelve la frase que sale en el workbench, <2>the cart has 3 items</2>. Sin ella, sale la línea tal cual.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 13
+    },
+    "59146d5b": {
+      "source": "<0><1>negative</1></0>: <2>true</2> en un <3>then</3> que comprueba que algo no está, o una función que lo decide según los argumentos. Lo explica <4>Cómo se ejecuta cada bloque</4>.",
+      "translation": "<0><1>negative</1></0>: <2>true</2> en un <3>then</3> que comprueba que algo no está, o una función que lo decide según los argumentos. Lo explica <4>Cómo se ejecuta cada bloque</4>.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 14
+    },
+    "09b9de18": {
+      "source": "<0>meta</0> tiene que ser un objeto escrito ahí mismo, con textos literales: el editor la lee sin ejecutar el módulo. Por eso marca un <1>cart-has</1> sin número, o con una palabra, mientras escribes el <2>.fudspec</2> (<3><4>FUD0947</4></3>, <5><6>FUD0948</6></5>).",
+      "translation": "<0>meta</0> tiene que ser un objeto escrito ahí mismo, con textos literales: el editor la lee sin ejecutar el módulo. Por eso marca un <1>cart-has</1> sin número, o con una palabra, mientras escribes el <2>.fudspec</2> (<3><4>FUD0947</4></3>, <5><6>FUD0948</6></5>).",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 15
+    },
+    "2322f57e": {
+      "source": "run(ctx: TermContext, args: Record<string, string | number>): Promise<'{' pass: boolean; evidence: … '}'>",
+      "translation": "run(ctx: TermContext, args: Record<string, string | number>): Promise<'{' pass: boolean; evidence: … '}'>",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 16
+    },
+    "89468f3a": {
+      "source": "<0><1>args</1></0> trae los argumentos por nombre: un <2>number</2> ya como número, el resto como texto, sin comillas.",
+      "translation": "<0><1>args</1></0> trae los argumentos por nombre: un <2>number</2> ya como número, el resto como texto, sin comillas.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 17
+    },
+    "26f495a9": {
+      "source": "<0><1>pass</1></0>: si se cumple. Solo cuenta en un <2>then</2>.",
+      "translation": "<0><1>pass</1></0>: si se cumple. Solo cuenta en un <2>then</2>.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 18
+    },
+    "9ca135b8": {
+      "source": "<0><1>evidence</1></0>: lo que lees cuando falla. En un <2>then</2>, mejor <3>'{' expected, actual '}'</3> en texto: lo que buscó y lo que encontró. El workbench los enseña uno frente al otro. En un <4>given</4> o un <5>when</5>, un texto con lo que hizo.",
+      "translation": "<0><1>evidence</1></0>: lo que lees cuando falla. En un <2>then</2>, mejor <3>'{' expected, actual '}'</3> en texto: lo que buscó y lo que encontró. El workbench los enseña uno frente al otro. En un <4>given</4> o un <5>when</5>, un texto con lo que hizo.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 19
+    },
+    "e3b0ae8c": {
+      "source": "El módulo lo carga Vite, así que puede importar otros módulos de tu proyecto.",
+      "translation": "El módulo lo carga Vite, así que puede importar otros módulos de tu proyecto.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 20
+    },
+    "6c2cfce2": {
+      "source": "<0>run</0> recibe un <1>ctx</1> por cada persona del criterio. Trae esto:",
+      "translation": "<0>run</0> recibe un <1>ctx</1> por cada persona del criterio. Trae esto:",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 21
+    },
+    "209a01b6": {
+      "source": "<0><1>locate(ref)</1></0>: busca con las mismas referencias que un criterio, entrando en los shadow roots. Devuelve un <2><3>Locator</3></2> de Playwright. Si al usarlo encuentra más de uno, detiene el criterio (<4><5>FUD1203</5></4>); si encuentra uno, lo marca en la captura.",
+      "translation": "<0><1>locate(ref)</1></0>: busca con las mismas referencias que un criterio, entrando en los shadow roots. Devuelve un <2><3>Locator</3></2> de Playwright. Si al usarlo encuentra más de uno, detiene el criterio (<4><5>FUD1203</5></4>); si encuentra uno, lo marca en la captura.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 22
+    },
+    "f1b784ca": {
+      "source": "<0><1>text(target)</1></0>: el texto que ve una persona, con lo que llega por cada slot.",
+      "translation": "<0><1>text(target)</1></0>: el texto que ve una persona, con lo que llega por cada slot.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 23
+    },
+    "0068699a": {
+      "source": "<0><1>act(target, gesture)</1></0>: hace un gesto y espera a que la página termine de responder a él: peticiones, código e hidratación. Todo <2>when</2> que toca la página lo usa.",
+      "translation": "<0><1>act(target, gesture)</1></0>: hace un gesto y espera a que la página termine de responder a él: peticiones, código e hidratación. Todo <2>when</2> que toca la página lo usa.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 24
+    },
+    "4536584d": {
+      "source": "<0><1>page</1></0>: la página de Playwright, para todo lo demás: teclado, ratón, <2>evaluate</2>, cookies.",
+      "translation": "<0><1>page</1></0>: la página de Playwright, para todo lo demás: teclado, ratón, <2>evaluate</2>, cookies.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 25
+    },
+    "48dc6273": {
+      "source": "<0><1>url</1></0>: la URL donde se abre el criterio. <2><3>resolve(path)</3></2>: convierte en absoluta una ruta relativa al <4>.fudspec</4>.",
+      "translation": "<0><1>url</1></0>: la URL donde se abre el criterio. <2><3>resolve(path)</3></2>: convierte en absoluta una ruta relativa al <4>.fudspec</4>.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 26
+    },
+    "eb625285": {
+      "source": "<0><1>quiet()</1></0>: espera a que la página quede quieta: sin peticiones, sin timers cortos, sin animaciones.",
+      "translation": "<0><1>quiet()</1></0>: espera a que la página quede quieta: sin peticiones, sin timers cortos, sin animaciones.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 27
+    },
+    "3ecc1b77": {
+      "source": "<0><1>clock(at)</1></0> y <2><3>advance(ms)</3></2>: paran el reloj del navegador y del servidor, y lo avanzan.",
+      "translation": "<0><1>clock(at)</1></0> y <2><3>advance(ms)</3></2>: paran el reloj del navegador y del servidor, y lo avanzan.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 28
+    },
+    "bdfcb9a3": {
+      "source": "<0><1>calls()</1></0>: las llamadas al servidor que hizo el criterio, con sus argumentos y su status.",
+      "translation": "<0><1>calls()</1></0>: las llamadas al servidor que hizo el criterio, con sus argumentos y su status.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 29
+    },
+    "354657cc": {
+      "source": "<0><1>response()</1></0>, <2><3>lastWhen()</3></2>, <4><5>reloaded()</5></4> y <6><7>paths()</7></6>: devuelven, por este orden, la última respuesta del documento, las peticiones y descargas del último <8>when</8>, si la página se recargó y los valores de <9>paths</9>.",
+      "translation": "<0><1>response()</1></0>, <2><3>lastWhen()</3></2>, <4><5>reloaded()</5></4> y <6><7>paths()</7></6>: devuelven, por este orden, la última respuesta del documento, las peticiones y descargas del último <8>when</8>, si la página se recargó y los valores de <9>paths</9>.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 30
+    },
+    "2fbd4a56": {
+      "source": "<0><1>given</1></0>, antes de abrir la página. Lo que pone (una cookie, un idioma, un reloj) ya está cuando la página carga. <2>ctx.page</2> aún no ha navegado.",
+      "translation": "<0><1>given</1></0>, antes de abrir la página. Lo que pone (una cookie, un idioma, un reloj) ya está cuando la página carga. <2>ctx.page</2> aún no ha navegado.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 31
+    },
+    "28519d16": {
+      "source": "<0>Se abre la página</0>, en una pestaña nueva: ningún criterio hereda nada de otro.",
+      "translation": "<0>Se abre la página</0>, en una pestaña nueva: ningún criterio hereda nada de otro.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 32
+    },
+    "726e9f48": {
+      "source": "<0><1>when</1></0>, en orden. Después de cada uno, Fudic espera a que la página quede quieta, aunque el término no use <2>act</2>.",
+      "translation": "<0><1>when</1></0>, en orden. Después de cada uno, Fudic espera a que la página quede quieta, aunque el término no use <2>act</2>.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 33
+    },
+    "08c634f9": {
+      "source": "<0><1>then</1></0>, sobre la página quieta. Si no se cumple, se vuelve a leer cada 50 ms durante 5 segundos: un texto que llega tarde no hace fallar el criterio. Un <2>then</2> con <3>negative</3> se lee una sola vez: esperar no cambia que algo no esté.",
+      "translation": "<0><1>then</1></0>, sobre la página quieta. Si no se cumple, se vuelve a leer cada 50 ms durante 5 segundos: un texto que llega tarde no hace fallar el criterio. Un <2>then</2> con <3>negative</3> se lee una sola vez: esperar no cambia que algo no esté.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 34
+    },
+    "b9c67870": {
+      "source": "Después de un <0>then</0> puede venir otro <1>when</1>. Un <2>then</2> que falla no para el criterio: siguen los pasos, y el informe enseña el primero en rojo.",
+      "translation": "Después de un <0>then</0> puede venir otro <1>when</1>. Un <2>then</2> que falla no para el criterio: siguen los pasos, y el informe enseña el primero en rojo.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 35
+    },
+    "6a8ce10f": {
+      "source": "Un <0>given</0> o un <1>when</1> que no puede hacer su trabajo tiene dos salidas. Si devuelve <2>pass: false</2>, el criterio falla en ese paso, con su evidencia. Si lanza un error, el criterio se detiene con <3><4>FUD1204</4></3> y el mensaje. En los dos casos no sigue sobre una página que no es la que crees.",
+      "translation": "Un <0>given</0> o un <1>when</1> que no puede hacer su trabajo tiene dos salidas. Si devuelve <2>pass: false</2>, el criterio falla en ese paso, con su evidencia. Si lanza un error, el criterio se detiene con <3><4>FUD1204</4></3> y el mensaje. En los dos casos no sigue sobre una página que no es la que crees.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 36
+    },
+    "6fbdd6ba": {
+      "source": "<0>La frase de <1>describe</1></0>, en cada paso, enlazada al fichero del término y a su línea en el <2>.fudspec</2>.",
+      "translation": "<0>La frase de <1>describe</1></0>, en cada paso, enlazada al fichero del término y a su línea en el <2>.fudspec</2>.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 37
+    },
+    "0e6fd710": {
+      "source": "<0>Un <1>then</1> que falla</0>, con <2>expected</2> y <3>actual</3> uno frente al otro y la diferencia resaltada.",
+      "translation": "<0>Un <1>then</1> que falla</0>, con <2>expected</2> y <3>actual</3> uno frente al otro y la diferencia resaltada.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 38
+    },
+    "4cb8fae6": {
+      "source": "<0>La captura</0>, con un recuadro en cada elemento que encontró <1>locate</1>, y la línea del <2>.fud</2> que lo pintó.",
+      "translation": "<0>La captura</0>, con un recuadro en cada elemento que encontró <1>locate</1>, y la línea del <2>.fud</2> que lo pintó.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 39
+    },
+    "d9347cb9": {
+      "source": "Al guardar un término, el workbench vuelve a ejecutar los criterios abiertos (<0>El workbench</0>).",
+      "translation": "Al guardar un término, el workbench vuelve a ejecutar los criterios abiertos (<0>El workbench</0>).",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 40
+    },
+    "1c44ad1d": {
+      "source": "<0>Los errores del módulo</0>, en cada línea del <1>.fudspec</1> que lo usa: <2><3>FUD0941</3></2>, <4>meta</4> no es literal; <5><6>FUD0944</6></5>, un tipo que no existe; <7><8>FUD0945</8></7>, falta <9>run</9>; <10><11>FUD0954</11></10>, un parámetro repetido.",
+      "translation": "<0>Los errores del módulo</0>, en cada línea del <1>.fudspec</1> que lo usa: <2><3>FUD0941</3></2>, <4>meta</4> no es literal; <5><6>FUD0944</6></5>, un tipo que no existe; <7><8>FUD0945</8></7>, falta <9>run</9>; <10><11>FUD0954</11></10>, un parámetro repetido.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 41
+    },
+    "6c0cafed": {
+      "source": "<0>Los de la ejecución</0>: <1><2>FUD1202</2></1>, una llamada de Playwright agotó su tiempo; <3><4>FUD1203</4></3>, una referencia ambigua; <5><6>FUD1204</6></5>, el término lanzó; <7><8>FUD1508</8></7>, la página no se quedó quieta.",
+      "translation": "<0>Los de la ejecución</0>: <1><2>FUD1202</2></1>, una llamada de Playwright agotó su tiempo; <3><4>FUD1203</4></3>, una referencia ambigua; <5><6>FUD1204</6></5>, el término lanzó; <7><8>FUD1508</8></7>, la página no se quedó quieta.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 42
+    },
+    "bbf85cbc": {
+      "source": "<0>Un nombre de término en camelCase</0> en el <1>.fudspec</1> se lee en kebab-case: <2>cartHas</2> es <3>cart-has</3>.",
+      "translation": "<0>Un nombre de término en camelCase</0> en el <1>.fudspec</1> se lee en kebab-case: <2>cartHas</2> es <3>cart-has</3>.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 43
+    },
+    "1928b7da": {
+      "source": "<0>Los tiempos</0> (5 segundos, cada 50 ms) son fijos.",
+      "translation": "<0>Los tiempos</0> (5 segundos, cada 50 ms) son fijos.",
+      "where": "src/routes/docs/terms/anatomy.fud",
+      "at": 44
+    }
+  }
+}

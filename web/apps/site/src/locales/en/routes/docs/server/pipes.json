@@ -1,0 +1,159 @@
+{
+  "routes/docs/server/pipes.fud": {
+    "63428399": {
+      "source": "<0>Usa el idioma que recibes</0>, no uno fijo: no todos los idiomas pasan a mayúsculas igual.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 25
+    },
+    "2784836e": {
+      "source": "Pipes · Fudic",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 0
+    },
+    "c4dd11a6": {
+      "source": "Pipes en Fudic: los formatos que trae Fudic sobre Intl (fechas, números, monedas, porcentajes, tiempo relativo y listas) y cómo escribir uno propio que formatea igual en el servidor y en el navegador.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 1
+    },
+    "c6d9bbbc": {
+      "source": "En esta página",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 2
+    },
+    "7e774410": {
+      "source": "Qué es un pipe",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 3
+    },
+    "53791f91": {
+      "source": "Los que trae Fudic",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 4
+    },
+    "e8804ef9": {
+      "source": "Escribir un pipe",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 5
+    },
+    "85b02cf6": {
+      "source": "El estándar, en MDN",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 6
+    },
+    "037f8db5": {
+      "source": "Pipes",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 7
+    },
+    "0d6fab3f": {
+      "source": "Un pipe convierte un valor en el texto que se pinta, en el idioma de la página: <0>@(total() | euros)</0> escribe <1>1.234,50 €</1> en una página en español y <2>€1,234.50</2> en una en inglés. Se aplica en la vista con <3>|</3> (<4>Expresiones</4>).",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 8
+    },
+    "06640094": {
+      "source": "Da el mismo texto en el servidor y en el navegador. Un <0>toLocaleDateString()</0> escrito a mano depende de cada máquina, y la página cambiaría al hidratarse.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 9
+    },
+    "841fc404": {
+      "source": "<0>@fudic/core</0> trae seis, sobre <1><2>Intl</2></1>, el estándar de JavaScript para formatear según el idioma. Sus opciones son las de <3>Intl</3>:",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 10
+    },
+    "05262eb7": {
+      "source": "<0>date(options)</0>: una fecha.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 11
+    },
+    "ad40cf68": {
+      "source": "<0>number(options)</0>: un número.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 12
+    },
+    "ee25f500": {
+      "source": "<0>currency(\"EUR\")</0>: un importe.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 13
+    },
+    "5b5fe5dc": {
+      "source": "<0>percent()</0>: una fracción, <1>0.25</1> es «25 %».",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 14
+    },
+    "cccae9ec": {
+      "source": "<0>relativeTime(\"day\")</0>: <1>-1</1> es «ayer».",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 15
+    },
+    "96f5bd3d": {
+      "source": "<0>list()</0>: «Ana, Luis y Marta».",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 16
+    },
+    "a9e05e93": {
+      "source": "@code '{'\n  import '{' date '}' from \"@fudic/core\";\n\n  const day = date('{' dateStyle: \"long\", timeZone: \"Europe/Madrid\" '}');\n'}'\n\n<p>Published on @(post.published | day)</p>",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 17
+    },
+    "64f9aac9": {
+      "source": "<0>date</0> exige <1>timeZone</1>: sin ella, el servidor y el navegador formatearían la misma fecha en zonas distintas.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 18
+    },
+    "28e52c10": {
+      "source": "El idioma no se le pasa al pipe: lo pone la página. Con varios idiomas, cada página se compila en el suyo.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 19
+    },
+    "579e9af8": {
+      "source": "Para un formato que <0>Intl</0> no trae, <1>fudic g pipe initials --on str</1> crea tres ficheros en <2>src/pipes/</2>: la declaración, la implementación y su test.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 20
+    },
+    "7496da39": {
+      "source": "# The initials of a name: \"ada lovelace\" → \"AL\".\npipe initials\n  on str",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 21
+    },
+    "807a4f54": {
+      "source": "import '{' initials '}' from \"fudic:pipes/initials\";\n\nexport default initials.implement((value, locale) =>\n  value.split(/\\s+/u).map((w) => w.charAt(0).toLocaleUpperCase(locale)).join(\"\"),\n);",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 22
+    },
+    "3d05c0ba": {
+      "source": "@code '{'\n  import initials from \"../pipes/initials\";\n'}'\n\n<span class=\"avatar\">@(user.name | initials)</span>",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 23
+    },
+    "9b89cb66": {
+      "source": "<0><1>src/pipes</1> no es ni de servidor ni de navegador</0>: su código se ejecuta en los dos.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 24
+    },
+    "3d85ad2a": {
+      "source": "<0>Un pipe puede recibir parámetros</0>, declarados con su tipo (<1>max u16</1>). Entonces se configura como los de Fudic: <2>const corto = truncar('{' max: 40 '}')</2>.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 26
+    },
+    "ef155bf9": {
+      "source": "<0>Una librería publica sus pipes igual</0>, y una app los importa por el nombre del paquete.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 27
+    },
+    "22cd2124": {
+      "source": "<0><1>Intl</1></0>: el formateo según el idioma.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 28
+    },
+    "530d4b12": {
+      "source": "<0><1>Intl.DateTimeFormat</1></0>: las opciones de <2>date</2>.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 29
+    },
+    "ecee565d": {
+      "source": "<0><1>Intl.NumberFormat</1></0>: las de <2>number</2>, <3>currency</3> y <4>percent</4>.",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 30
+    }
+  }
+}

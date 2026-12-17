@@ -1,0 +1,199 @@
+{
+  "routes/docs/service-worker.fud": {
+    "90905906": {
+      "source": "En <0>fudic dev</0> no se registra, para que lo que ves sea siempre lo último que guardaste.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 31
+    },
+    "e3fe00db": {
+      "source": "Qué hace el Service Worker · Fudic",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 0
+    },
+    "52e38135": {
+      "source": "El Service Worker de Fudic pinta las páginas en el navegador, con el mismo código que el servidor y con los datos que tiene guardados: desde la segunda visita no espera al servidor, y sin conexión se siguen viendo.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 1
+    },
+    "ff52709e": {
+      "source": "En esta página",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 2
+    },
+    "476c60d8": {
+      "source": "Un Service Worker",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 3
+    },
+    "889f9359": {
+      "source": "Una navegación",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 4
+    },
+    "03977abd": {
+      "source": "La primera visita y las siguientes",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 5
+    },
+    "c0464518": {
+      "source": "Un despliegue nuevo",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 6
+    },
+    "b8a2ffac": {
+      "source": "Tenerlo o no",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 7
+    },
+    "01e8824e": {
+      "source": "Detalles",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 8
+    },
+    "a9a63175": {
+      "source": "El estándar, en MDN",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 9
+    },
+    "dd4cb7a1": {
+      "source": "Qué hace el Service Worker",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 10
+    },
+    "2aff9a6c": {
+      "source": "El Service Worker de Fudic pinta las páginas en el navegador del usuario, con el mismo código que el servidor y con los datos que tiene guardados. Desde la segunda visita, una página no espera al servidor, y sin conexión se sigue viendo.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 11
+    },
+    "cd1d1dd1": {
+      "source": "Un <0>Service Worker</0> es un script estándar que el navegador instala para un sitio. Se pone entre la página y la red: cada petición del sitio pasa por él, y puede responderla con algo que tiene guardado.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 12
+    },
+    "f321b606": {
+      "source": "El de Fudic hace además lo que normalmente solo hace el servidor: escribe el HTML de la página. El resultado es el mismo documento, con Declarative Shadow DOM, sin el viaje al servidor.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 13
+    },
+    "f1cd368d": {
+      "source": "Cuando el usuario sigue un enlace, el Service Worker:",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 14
+    },
+    "d6142ae1": {
+      "source": "mira si la URL es una página de la app y si su modo lo deja pintar: <0>sw</0> o <1>ssg</1>, nunca <2>ssr</2> (<3>Cuándo se pinta: los modos</3>);",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 15
+    },
+    "361292f0": {
+      "source": "busca el código de esa página entre lo que tiene guardado;",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 16
+    },
+    "f3961b03": {
+      "source": "toma sus datos de la caché, o los pide al servidor, según diga la página (<0>Datos y páginas en caché</0>);",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 17
+    },
+    "7649b0d1": {
+      "source": "ejecuta el código de la ruta y responde con el HTML.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 18
+    },
+    "82b2109f": {
+      "source": "Si no puede pintarla, la deja pasar a la red, y el servidor responde como siempre.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 19
+    },
+    "188a9e7f": {
+      "source": "<0>La primera visita</0> a una ruta la responde el servidor. Mientras, el Service Worker se guarda el código de esa ruta.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 20
+    },
+    "aaa37076": {
+      "source": "<0>Desde la segunda</0>, la pinta el Service Worker.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 21
+    },
+    "428c7d27": {
+      "source": "<0>Sin conexión</0>, se sigue pintando toda ruta cuyo código y datos tiene guardados.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 22
+    },
+    "efc72f3d": {
+      "source": "Al instalarse no descarga la app entera, solo lo que dice <0>shell</0> en <1>sw.json</1>. El código de cada ruta lo guarda cuando se visita. El JavaScript de los componentes que la página tiene a la vista lo guarda antes de que el usuario los toque.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 23
+    },
+    "60ce69f6": {
+      "source": "Cada build escribe un Service Worker nuevo. El navegador nota el cambio, lo instala, y el nuevo toma el control enseguida, sin esperar a que se cierren las pestañas. Después borra las cachés de los builds anteriores de su app y deja las de las demás apps del dominio.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 24
+    },
+    "bb7f24b1": {
+      "source": "Cada build tiene sus cachés, así que nunca se mezclan el código de uno y los datos de otro.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 25
+    },
+    "c8e1542f": {
+      "source": "Una app tiene Service Worker si tiene <0>sw.json</0> en su raíz (<1><2>sw.json</2></1>). Una app nueva empieza sin él. Se pide al crearla, con <3>--sw</3> en <4>fudic new</4> o en <5>fudic g app</5>:",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 26
+    },
+    "08119086": {
+      "source": "fudic new my-app --sw",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 27
+    },
+    "182405a4": {
+      "source": "A una app que ya existe se le añade con <0>fudic g sw</0> (<1><2>fudic generate sw</2></1>). Las dos formas escriben los mismos dos ficheros, <3>sw.json</3> y <4>sw.headers</4>:",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 28
+    },
+    "64e08ae4": {
+      "source": "fudic g sw",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 29
+    },
+    "7b0d47c6": {
+      "source": "Para quitarlo, se borran <0>sw.json</0> y <1>sw.headers</1>. Sin Service Worker todo funciona igual, pintado por el servidor (<2>Sin Service Worker</2>). Esta web no lo tiene: sus páginas son <3>ssg</3> y cambian con cada despliegue.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 30
+    },
+    "a5a7574b": {
+      "source": "Una página que pinta el Service Worker lleva las cabeceras de <0>page.headers</0> y su propio nonce, igual que si la mandara el servidor (<1>El nonce</1>).",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 32
+    },
+    "d92c9449": {
+      "source": "Con <0>page persist</0>, sirve el HTML guardado de la URL en vez de pintarla (<1>Guardar el HTML</1>).",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 33
+    },
+    "aad193a7": {
+      "source": "También sirve desde su caché el runtime de Fudic, las URLs que lista <0>shell</0> y lo que casa con un patrón de <1>resources</1>.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 34
+    },
+    "1123dddf": {
+      "source": "Las funciones de servidor y el token de <0>csrf</0> no los toca nunca: van siempre a la red.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 35
+    },
+    "bc8df88e": {
+      "source": "<0>Usar Service Workers</0>: instalar, activar y tomar el control.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 36
+    },
+    "c866a31f": {
+      "source": "<0><1>Cache</1></0>: donde guarda el código y los datos.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 37
+    },
+    "2439e6fe": {
+      "source": "<0><1>FetchEvent.respondWith()</1></0>: cómo responde a una navegación.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 38
+    }
+  }
+}

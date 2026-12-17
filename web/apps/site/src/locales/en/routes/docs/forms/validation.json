@@ -1,0 +1,209 @@
+{
+  "routes/docs/forms/validation.fud": {
+    "f66c5e99": {
+      "source": "Validación y validez · Fudic",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 0
+    },
+    "90ee5015": {
+      "source": "Las reglas de un formulario de Fudic: las de cada campo, las del resumen, sus textos, las que se preguntan al servidor y la validez silenciosa con $valid().",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 1
+    },
+    "a259466a": {
+      "source": "En esta página",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 2
+    },
+    "29021c63": {
+      "source": "Las reglas de un campo",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 3
+    },
+    "1f911fc4": {
+      "source": "Los textos",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 4
+    },
+    "cf8e06aa": {
+      "source": "Errores de varios campos",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 5
+    },
+    "f4e9ac94": {
+      "source": "Reglas del servidor",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 6
+    },
+    "815d408c": {
+      "source": "Validez: lo que no se muestra",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 7
+    },
+    "d4eb9624": {
+      "source": "Detalles",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 8
+    },
+    "1aa393b2": {
+      "source": "El estándar, en MDN",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 9
+    },
+    "fadc6a93": {
+      "source": "Validación y validez",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 10
+    },
+    "b9949fd3": {
+      "source": "Un formulario responde a dos preguntas distintas. <0>¿Qué error le enseño al usuario?</0> Depende de por dónde ha pasado. <1>¿Cumplen los valores las reglas?</1> La respuesta sirve, por ejemplo, para habilitar un botón sin pintar ningún mensaje. En Fudic, los errores son lo que se muestra, y la validez es silenciosa.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 11
+    },
+    "5e002f7f": {
+      "source": "form userForm\n  alias  str = \"\"\n    required              \"Choose an alias.\"\n    min-length 3          \"At least '{'n'}' characters.\"\n    alias-taken           \"That alias is already taken.\"\n  web  str = \"\"\n    pattern web-url       \"The website starts with http:// or https://.\"",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 12
+    },
+    "b57086cf": {
+      "source": "<0>Van en orden, y la comprobación se detiene en la primera que falla.</0> Un alias vacío dice «Choose an alias», y no se pregunta al servidor si está cogido.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 13
+    },
+    "d983bce4": {
+      "source": "<0>Salvo <1>required</1>, todas aceptan el campo vacío.</0> <2>web</2> es opcional, pero si se escribe tiene que ser una URL.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 14
+    },
+    "7ad27822": {
+      "source": "<0>Las de serie no se importan</0>: <1>required</1>, <2>min</2>, <3>max</3>, <4>min-length</4>, <5>max-length</5>, <6>pattern</6>… Las propias, como <7>alias-taken</7>, se declaran en el <8>.fudapi</8> (<9>Reglas y patrones</9>).",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 15
+    },
+    "ecc17f51": {
+      "source": "Una regla falla con un código, y su texto se busca en este orden: el que va al lado de la regla, el del bloque <0>messages</0> del proyecto, y si no hay ninguno, el propio código.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 16
+    },
+    "bcba8fb6": {
+      "source": "messages\n  required    \"This field is required.\"\n  min-length  \"At least '{'n'}' characters.\"",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 17
+    },
+    "d55b9afe": {
+      "source": "Los textos están en el <0>.fudapi</0>, no en el servidor: el navegador los pinta en el idioma de la página, y se traducen con el resto de la app.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 18
+    },
+    "98ac1183": {
+      "source": "Un error que depende de dos campos va en el <0>summary</0> del formulario o del grupo, con <1>require</1>: un código, la condición que tiene que cumplirse y su texto.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 19
+    },
+    "265b7034": {
+      "source": "summary\n    require same-as-name  empty alias or alias != name  \"The alias cannot be your name.\"",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 20
+    },
+    "1b4068c2": {
+      "source": "La condición admite campos, textos y números, comparaciones, <0>contains</0>, <1>empty</1>, <2>length</2>, <3>and</3>, <4>or</4> y <5>not</5>.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 21
+    },
+    "76a1f508": {
+      "source": "Al contrario que las reglas de un campo, los <0>require</0> se comprueban todos, y el resumen muestra todos sus errores a la vez.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 22
+    },
+    "7f5ab92a": {
+      "source": "<0>on field</0> pinta el error en ese campo, y <1>when</1> agrupa los <2>require</2> que solo cuentan si se cumple una condición.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 23
+    },
+    "f1bcb859": {
+      "source": "Saber si un alias ya está cogido necesita datos que solo tiene el servidor. Al declarar la regla, <0>runs</0> dice dónde se ejecuta:",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 24
+    },
+    "174467d7": {
+      "source": "<0>both</0>: en el navegador mientras se escribe, y otra vez en el servidor al enviar.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 25
+    },
+    "500b1f5b": {
+      "source": "<0>server</0>: solo en el servidor, al enviar.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 26
+    },
+    "969635d3": {
+      "source": "<0>remote</0>: el navegador se la pregunta al servidor mientras se escribe, y el servidor la vuelve a ejecutar al enviar.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 27
+    },
+    "41a96b38": {
+      "source": "rule alias-taken\n  on field str\n  runs remote\n  fails alias-taken",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 28
+    },
+    "91b37a71": {
+      "source": "Con <0>remote</0>, el navegador pregunta cuando el usuario hace una pausa, y no repite una pregunta ya hecha. Mientras espera, el campo está <1>pending()</1>, y la vista lo puede pintar:",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 29
+    },
+    "3acdc56f": {
+      "source": "@if (userForm.alias.pending()) '{'\n  <small role=\"status\">Checking…</small>\n'}'",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 30
+    },
+    "f22b697e": {
+      "source": "Si la pregunta falla, por falta de red o por un <0>500</0>, el campo pasa como válido: al enviar decide el servidor.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 31
+    },
+    "31f1688d": {
+      "source": "<0>valid()</0> en un campo y <1>$valid()</1> en el formulario dicen si los valores cumplen las reglas, sin pintar ningún error. Un botón puede seguirlas:",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 32
+    },
+    "6e4baf36": {
+      "source": "<button type=\"submit\" disabled=@(!userForm.$valid())>Save</button>",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 33
+    },
+    "ca2e048a": {
+      "source": "Por defecto, la validez solo tiene en cuenta los campos por los que el usuario ya ha pasado, así que el botón nace habilitado. Con <0>validity rules</0>, cuentan todas las reglas desde el principio, y el botón nace deshabilitado.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 34
+    },
+    "ee54c9fb": {
+      "source": "En la duda, no deshabilites el botón. Un envío fallido muestra todos los errores y lleva el foco al primero. Un botón gris no dice por qué.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 35
+    },
+    "4afb0fe1": {
+      "source": "<0>await userForm.$validate()</0> valida desde el código, y <1>$setErrors('{' … '}')</1> pone errores que llegan de fuera, como los de otra API.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 36
+    },
+    "4c356532": {
+      "source": "Una respuesta del servidor que llega tarde nunca pinta el error de un valor que el usuario ya cambió.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 37
+    },
+    "2dde0a06": {
+      "source": "No combines <0>validate-on submit</0>, una regla <1>remote</1> y un botón deshabilitado por <2>$valid()</2>: la regla espera al envío, y el botón no deja enviar.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 38
+    },
+    "b9743afb": {
+      "source": "<0>Validación de formularios en el cliente</0>, y por qué no basta sin la del servidor.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 39
+    },
+    "8da6228b": {
+      "source": "<0>Expresiones regulares</0>: la sintaxis de los patrones.",
+      "where": "src/routes/docs/forms/validation.fud",
+      "at": 40
+    }
+  }
+}

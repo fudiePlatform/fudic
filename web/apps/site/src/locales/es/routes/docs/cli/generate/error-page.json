@@ -1,0 +1,172 @@
+{
+  "routes/docs/cli/generate/error-page.fud": {
+    "664633b9": {
+      "source": "fudic generate error-page · Fudic",
+      "translation": "fudic generate error-page · Fudic",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 0
+    },
+    "f19050c4": {
+      "source": "fudic generate error-page escribe la página de error de una app o la que una librería ofrece a sus apps. Todas sus opciones.",
+      "translation": "fudic generate error-page escribe la página de error de una app o la que una librería ofrece a sus apps. Todas sus opciones.",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 1
+    },
+    "8d6c0390": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 2
+    },
+    "b54b9c08": {
+      "source": "Opciones",
+      "translation": "Opciones",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 3
+    },
+    "6ab9a205": {
+      "source": "Ejemplos",
+      "translation": "Ejemplos",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 4
+    },
+    "aff6e95e": {
+      "source": "Lo que escribe",
+      "translation": "Lo que escribe",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 5
+    },
+    "0fec4a8e": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 6
+    },
+    "53ca921b": {
+      "source": "En la guía",
+      "translation": "En la guía",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 7
+    },
+    "3ab5a21b": {
+      "source": "fudic generate error-page",
+      "translation": "fudic generate error-page",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 8
+    },
+    "3661e8e1": {
+      "source": "Escribe la página de error del proyecto, una página que enlaza un layout como cualquier otra.",
+      "translation": "Escribe la página de error del proyecto, una página que enlaza un layout como cualquier otra.",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 9
+    },
+    "3054b36a": {
+      "source": "fudic generate error-page [--layout <path|href>]",
+      "translation": "fudic generate error-page [--layout <path|href>]",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 10
+    },
+    "266dc811": {
+      "source": "Opción",
+      "translation": "Opción",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 11
+    },
+    "cd99632f": {
+      "source": "Qué hace",
+      "translation": "Qué hace",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 12
+    },
+    "be156c43": {
+      "source": "--project <name>",
+      "translation": "--project <name>",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 13
+    },
+    "2d549259": {
+      "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
+      "translation": "La app o la librería donde se crea. Por defecto, en la que estás.",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 14
+    },
+    "e816bd44": {
+      "source": "--layout <path|href>",
+      "translation": "--layout <path|href>",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 15
+    },
+    "f2a017ea": {
+      "source": "Usa este layout en lugar del que elegiría el comando. La ruta se lee desde la carpeta donde ejecutas el comando. Uno de una librería se puede pasar por su href, como <0>@shop/ui/layouts/main.fud</0>, o por su ruta: la página lo enlaza igualmente por el href.",
+      "translation": "Usa este layout en lugar del que elegiría el comando. La ruta se lee desde la carpeta donde ejecutas el comando. Uno de una librería se puede pasar por su href, como <0>@shop/ui/layouts/main.fud</0>, o por su ruta: la página lo enlaza igualmente por el href.",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 16
+    },
+    "4e5172d8": {
+      "source": "--dry-run",
+      "translation": "--dry-run",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 17
+    },
+    "a708f52d": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 18
+    },
+    "7b1e3227": {
+      "source": "--force",
+      "translation": "--force",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 19
+    },
+    "3744fb58": {
+      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "translation": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 20
+    },
+    "15393a6f": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 21
+    },
+    "61ea11b9": {
+      "source": "fudic g error-page\nfudic g error-page --project ui",
+      "translation": "fudic g error-page\nfudic g error-page --project ui",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 22
+    },
+    "62fc1a6d": {
+      "source": "fudic g error-page --dry-run\ndry run — nothing written\n  create  src/routes/_error.fud",
+      "translation": "fudic g error-page --dry-run\ndry run — nothing written\n  create  src/routes/_error.fud",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 23
+    },
+    "13bfc64b": {
+      "source": "En una app es <0>src/routes/_error.fud</0>, y enlaza el layout que elegiría <1>fudic g page</1>.",
+      "translation": "En una app es <0>src/routes/_error.fud</0>, y enlaza el layout que elegiría <1>fudic g page</1>.",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 24
+    },
+    "a558c844": {
+      "source": "En una librería es <0>src/_error.fud</0>, y enlaza el <1>src/layouts/_layout.fud</1> de la librería. Toda app que depende de la librería y no tiene su propio <2>_error.fud</2> pinta sus errores con esta página.",
+      "translation": "En una librería es <0>src/_error.fud</0>, y enlaza el <1>src/layouts/_layout.fud</1> de la librería. Toda app que depende de la librería y no tiene su propio <2>_error.fud</2> pinta sus errores con esta página.",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 25
+    },
+    "53bbd2a2": {
+      "source": "Sin layout que enlazar, no escribe nada y dice cómo crear uno.",
+      "translation": "Sin layout que enlazar, no escribe nada y dice cómo crear uno.",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 26
+    },
+    "eded3d71": {
+      "source": "<0>La página de error</0>: qué recibe y cuándo se pinta.",
+      "translation": "<0>La página de error</0>: qué recibe y cuándo se pinta.",
+      "where": "src/routes/docs/cli/generate/error-page.fud",
+      "at": 27
+    }
+  }
+}

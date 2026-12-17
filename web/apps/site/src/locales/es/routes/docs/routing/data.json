@@ -1,0 +1,304 @@
+{
+  "routes/docs/routing/data.fud": {
+    "18175886": {
+      "source": "<0>Los middlewares lo envuelven</0>: con <1>use auth</1> en su <2>load</2>, la página no se pinta sin sesión.",
+      "translation": "<0>Los middlewares lo envuelven</0>: con <1>use auth</1> en su <2>load</2>, la página no se pinta sin sesión.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 26
+    },
+    "a8198f9e": {
+      "source": "Los datos de la página · Fudic",
+      "translation": "Los datos de la página · Fudic",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 0
+    },
+    "eec15c0b": {
+      "source": "Los datos de una página de Fudic se declaran en su .fudapi: load los trae en el servidor, data los lee la vista, paths enumera los parámetros que se prerenderizan y layout da sus props al layout.",
+      "translation": "Los datos de una página de Fudic se declaran en su .fudapi: load los trae en el servidor, data los lee la vista, paths enumera los parámetros que se prerenderizan y layout da sus props al layout.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 1
+    },
+    "30db46ed": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 2
+    },
+    "e76fac35": {
+      "source": "load y data",
+      "translation": "load y data",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 3
+    },
+    "ee2cf758": {
+      "source": "El ctx de load",
+      "translation": "El ctx de load",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 4
+    },
+    "9aebb3d2": {
+      "source": "Cuando no hay página",
+      "translation": "Cuando no hay página",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 5
+    },
+    "53c3c1ed": {
+      "source": "Lo que tarda",
+      "translation": "Lo que tarda",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 6
+    },
+    "19d3b903": {
+      "source": "paths",
+      "translation": "paths",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 7
+    },
+    "8e0c5945": {
+      "source": "layout: las props del layout",
+      "translation": "layout: las props del layout",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 8
+    },
+    "b4778caa": {
+      "source": "Datos que cambian",
+      "translation": "Datos que cambian",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 9
+    },
+    "900bdda5": {
+      "source": "El estándar, en MDN",
+      "translation": "El estándar, en MDN",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 10
+    },
+    "b2d978ca": {
+      "source": "Los datos de la página",
+      "translation": "Los datos de la página",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 11
+    },
+    "bba56d57": {
+      "source": "Los datos de una página se declaran en su <0>.fudapi</0>, el mismo contrato donde van sus funciones (<1>todo lo que admite un <2>.fudapi</2></1>). Para una página hay tres piezas, que solo existen en el contrato de una ruta:",
+      "translation": "Los datos de una página se declaran en su <0>.fudapi</0>, el mismo contrato donde van sus funciones (<1>todo lo que admite un <2>.fudapi</2></1>). Para una página hay tres piezas, que solo existen en el contrato de una ruta:",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 12
+    },
+    "9494a954": {
+      "source": "<0>load</0>: los datos con los que se pinta.",
+      "translation": "<0>load</0>: los datos con los que se pinta.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 13
+    },
+    "07b49190": {
+      "source": "<0>paths</0>: los valores de sus parámetros, para prerenderizarla.",
+      "translation": "<0>paths</0>: los valores de sus parámetros, para prerenderizarla.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 14
+    },
+    "f88fa68f": {
+      "source": "<0>layout</0>: las props que le da a su layout.",
+      "translation": "<0>layout</0>: las props que le da a su layout.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 15
+    },
+    "6b36e287": {
+      "source": "<0>load</0> y <1>data</1>",
+      "translation": "<0>load</0> y <1>data</1>",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 16
+    },
+    "e3cea795": {
+      "source": "<0>load</0> declara los datos de la página, con sus tipos:",
+      "translation": "<0>load</0> declara los datos de la página, con sus tipos:",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 17
+    },
+    "6c643bd7": {
+      "source": "load\n  title  str\n  posts  Post[]\n\ntype Post\n  slug   str\n  title  str",
+      "translation": "load\n  title  str\n  posts  Post[]\n\ntype Post\n  slug   str\n  title  str",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 18
+    },
+    "e3d8fcea": {
+      "source": "Su handler, en el servidor, los devuelve:",
+      "translation": "Su handler, en el servidor, los devuelve:",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 19
+    },
+    "360b5d26": {
+      "source": "import '{' load '}' from \"fudic:routes/blog/index\";\n\nload.handle(async () => ('{' title: \"Blog\", posts: await listPosts() '}'));",
+      "translation": "import '{' load '}' from \"fudic:routes/blog/index\";\n\nload.handle(async () => ('{' title: \"Blog\", posts: await listPosts() '}'));",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 20
+    },
+    "6ecaa0a9": {
+      "source": "Y la página los lee como <0>data</0>, tipado y sin importarlo:",
+      "translation": "Y la página los lee como <0>data</0>, tipado y sin importarlo:",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 21
+    },
+    "4b66bad1": {
+      "source": "<link rel=\"layout\" href=\"../../layouts/_layout.fud\">\n<link rel=\"server\" href=\"./index.fudapi\">\n\n<h1>@data.title</h1>\n@foreach (const post of data.posts) key (post.slug) '{'\n  <h2><a href=@(\"/blog/\" + post.slug)>@post.title</a></h2>\n'}'",
+      "translation": "<link rel=\"layout\" href=\"../../layouts/_layout.fud\">\n<link rel=\"server\" href=\"./index.fudapi\">\n\n<h1>@data.title</h1>\n@foreach (const post of data.posts) key (post.slug) '{'\n  <h2><a href=@(\"/blog/\" + post.slug)>@post.title</a></h2>\n'}'",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 22
+    },
+    "f1d3ad44": {
+      "source": "<0><1>load</1> siempre se ejecuta en el servidor.</0> Su modo decide si se ejecuta en el build o en cada petición: <2>load ssr</2>, <3>load ssg</3> o <4>load sw</4> (<5>Los modos</5>).",
+      "translation": "<0><1>load</1> siempre se ejecuta en el servidor.</0> Su modo decide si se ejecuta en el build o en cada petición: <2>load ssr</2>, <3>load ssg</3> o <4>load sw</4> (<5>Los modos</5>).",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 23
+    },
+    "42f69215": {
+      "source": "<0><1>data</1> no se escribe.</0> Lo que cambia en el navegador va en un signal que arranca con él: <2>signal(data.posts)</2>.",
+      "translation": "<0><1>data</1> no se escribe.</0> Lo que cambia en el navegador va en un signal que arranca con él: <2>signal(data.posts)</2>.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 24
+    },
+    "ff2fe5e3": {
+      "source": "<0>Al navegador solo viajan los datos que lee el código de la página.</0> Lo que solo pinta la vista ya está en el HTML.",
+      "translation": "<0>Al navegador solo viajan los datos que lee el código de la página.</0> Lo que solo pinta la vista ya está en el HTML.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 25
+    },
+    "eda92faa": {
+      "source": "El <0>ctx</0> de <1>load</1>",
+      "translation": "El <0>ctx</0> de <1>load</1>",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 27
+    },
+    "7fd00840": {
+      "source": "El handler recibe el <0>ctx</0> de una <1>función de servidor</1>, con los parámetros de la URL ya tipados:",
+      "translation": "El handler recibe el <0>ctx</0> de una <1>función de servidor</1>, con los parámetros de la URL ya tipados:",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 28
+    },
+    "e5235302": {
+      "source": "import '{' load '}' from \"fudic:routes/blog/[slug]\";\n\nload.handle(async (ctx) => '{'\n  const post = await findPost(ctx.params.slug);\n  if (post === undefined) throw notFound();\n  return '{' title: post.title, body: post.body '}';\n'}');",
+      "translation": "import '{' load '}' from \"fudic:routes/blog/[slug]\";\n\nload.handle(async (ctx) => '{'\n  const post = await findPost(ctx.params.slug);\n  if (post === undefined) throw notFound();\n  return '{' title: post.title, body: post.body '}';\n'}');",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 29
+    },
+    "842560d0": {
+      "source": "Además de <0>params</0>, trae <1>url</1> (con su query string), <2>cookies</2>, <3>headers</3>, y <4>response</4> para poner el status o una cabecera.",
+      "translation": "Además de <0>params</0>, trae <1>url</1> (con su query string), <2>cookies</2>, <3>headers</3>, y <4>response</4> para poner el status o una cabecera.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 30
+    },
+    "17b07bd1": {
+      "source": "Si <0>load</0> lanza, la página no se pinta:",
+      "translation": "Si <0>load</0> lanza, la página no se pinta:",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 31
+    },
+    "33c2b70f": {
+      "source": "<0>notFound()</0> u otro error de <1>@fudic/http</1>: la <2>página de error</2>, con su status. Un <3>/blog/no-existe</3> responde un <4>404</4> de verdad.",
+      "translation": "<0>notFound()</0> u otro error de <1>@fudic/http</1>: la <2>página de error</2>, con su status. Un <3>/blog/no-existe</3> responde un <4>404</4> de verdad.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 32
+    },
+    "2eaea681": {
+      "source": "<0>redirect(\"/login\")</0>: la redirección.",
+      "translation": "<0>redirect(\"/login\")</0>: la redirección.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 33
+    },
+    "f0c67799": {
+      "source": "Cualquier otro error: la página de error con un <0>500</0>.",
+      "translation": "Cualquier otro error: la página de error con un <0>500</0>.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 34
+    },
+    "764ae10c": {
+      "source": "Un campo marcado con <0>later</0> no retiene la página. El handler lo devuelve como una promesa y la página sale con lo demás. Cuando el campo llega, <1><2>@await</2></1> pinta ese trozo.",
+      "translation": "Un campo marcado con <0>later</0> no retiene la página. El handler lo devuelve como una promesa y la página sale con lo demás. Cuando el campo llega, <1><2>@await</2></1> pinta ese trozo.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 35
+    },
+    "7e93d539": {
+      "source": "load ssr\n  title    str\n  summary  Summary  later",
+      "translation": "load ssr\n  title    str\n  summary  Summary  later",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 36
+    },
+    "ee27e8b2": {
+      "source": "Una página con parámetros puede decir qué valores existen, para que el build escriba una página por cada uno (<0>Los modos</0>):",
+      "translation": "Una página con parámetros puede decir qué valores existen, para que el build escriba una página por cada uno (<0>Los modos</0>):",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 37
+    },
+    "0a730aef": {
+      "source": "load\n  title  str\n  body   str\n\npaths",
+      "translation": "load\n  title  str\n  body   str\n\npaths",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 38
+    },
+    "d89f6da7": {
+      "source": "paths.handle(async () => await listSlugs());",
+      "translation": "paths.handle(async () => await listSlugs());",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 39
+    },
+    "368b4659": {
+      "source": "<0>layout</0>: las props del layout",
+      "translation": "<0>layout</0>: las props del layout",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 40
+    },
+    "268ff1d4": {
+      "source": "Si el layout declara props (<0>Rutas y layouts</0>), cada ruta se las da con <1>layout</1>. Se ejecuta después de <2>load</2> y recibe sus datos:",
+      "translation": "Si el layout declara props (<0>Rutas y layouts</0>), cada ruta se las da con <1>layout</1>. Se ejecuta después de <2>load</2> y recibe sus datos:",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 41
+    },
+    "8f6616f4": {
+      "source": "load\n  title  str\n  lang   str\n\nlayout",
+      "translation": "load\n  title  str\n  lang   str\n\nlayout",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 42
+    },
+    "24396ad8": {
+      "source": "layout.handle((ctx, data) => ('{' culture: data.lang '}'));",
+      "translation": "layout.handle((ctx, data) => ('{' culture: data.lang '}'));",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 43
+    },
+    "2a390d02": {
+      "source": "Así un artículo en inglés sale con <0><html lang=\"en\"></0> y otro en español con <1>lang=\"es\"</1>, desde el mismo layout.",
+      "translation": "Así un artículo en inglés sale con <0><html lang=\"en\"></0> y otro en español con <1>lang=\"es\"</1>, desde el mismo layout.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 44
+    },
+    "0c394aeb": {
+      "source": "Una función con <0>invalidates</0> hace que la página pida sus datos otra vez al terminar, y se repinte sin recargar (<1><2>invalidates</2></1>):",
+      "translation": "Una función con <0>invalidates</0> hace que la página pida sus datos otra vez al terminar, y se repinte sin recargar (<1><2>invalidates</2></1>):",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 45
+    },
+    "72ae47ad": {
+      "source": "post login\n  invalidates /users\n  user  str",
+      "translation": "post login\n  invalidates /users\n  user  str",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 46
+    },
+    "1092c5a4": {
+      "source": "El navegador los pide a <0>/_fudic/data/<route></0>, en el formato binario de Fudic: primero los datos de <1>load</1>, y después un bloque por cada campo <2>later</2>, según llegan (<3>Cómo viaja</3>).",
+      "translation": "El navegador los pide a <0>/_fudic/data/<route></0>, en el formato binario de Fudic: primero los datos de <1>load</1>, y después un bloque por cada campo <2>later</2>, según llegan (<3>Cómo viaja</3>).",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 47
+    },
+    "298ce870": {
+      "source": "<0><1>URL.searchParams</1></0>: la query string, desde <2>ctx.url</2>.",
+      "translation": "<0><1>URL.searchParams</1></0>: la query string, desde <2>ctx.url</2>.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 48
+    },
+    "efa558a6": {
+      "source": "<0><1>lang</1></0>: el idioma del documento, que puede venir de los datos.",
+      "translation": "<0><1>lang</1></0>: el idioma del documento, que puede venir de los datos.",
+      "where": "src/routes/docs/routing/data.fud",
+      "at": 49
+    }
+  }
+}

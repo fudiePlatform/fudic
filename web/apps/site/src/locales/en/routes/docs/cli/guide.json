@@ -1,0 +1,264 @@
+{
+  "routes/docs/cli/guide.fud": {
+    "71615009": {
+      "source": "En esta página",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 2
+    },
+    "73620409": {
+      "source": "fudic guide eject\n     piece       paints                                           from\n  1  tokens      :root                                            src/guide/tokens.css   (extracted)\n…\n 33  input       input                                            src/guide/input.css   (extracted)\n 34  select      select, optgroup, option                         @fudic/guide\n…\nPieces to extract (numbers or names, separated by spaces; empty to cancel): button 34",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 39
+    },
+    "77659374": {
+      "source": "Argumento",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 12
+    },
+    "7d76e519": {
+      "source": "fudic guide · Fudic",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 0
+    },
+    "9122d768": {
+      "source": "fudic guide list enseña las piezas de la guía de estilos que recibe el proyecto, fudic guide eject las copia al proyecto para cambiarlas y fudic guide show la abre en el navegador. Todas sus opciones.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 1
+    },
+    "a07e1fd6": {
+      "source": "Argumentos",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 3
+    },
+    "8732d0ce": {
+      "source": "Opciones",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 4
+    },
+    "9fbde0e9": {
+      "source": "Ejemplos",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 5
+    },
+    "5470ed08": {
+      "source": "Lo que escribe",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 6
+    },
+    "685dafc3": {
+      "source": "Detalles",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 7
+    },
+    "bb892497": {
+      "source": "En la guía",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 8
+    },
+    "daf6bca5": {
+      "source": "fudic guide",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 9
+    },
+    "f72b6ba0": {
+      "source": "<0>fudic guide list</0> enseña cada fichero de la guía de estilos que recibe el proyecto, qué pinta y de dónde sale. <1>fudic guide eject</1> copia los que nombres a la carpeta de piezas del proyecto, para cambiarlos. Cada copia sustituye al fichero de <2>@fudic/guide</2> con el mismo nombre, y el resto sigue llegando del paquete. <3>fudic guide show</3> arranca <4>fudic dev</4> y abre la guía tal como la reciben las páginas del proyecto, en <5>/_guide</5>.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 10
+    },
+    "ecb87521": {
+      "source": "fudic guide list\nfudic guide eject [piece…]\nfudic guide show",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 11
+    },
+    "ab0dbb3d": {
+      "source": "Qué es",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 13
+    },
+    "1e8702c5": {
+      "source": "[piece…]",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 14
+    },
+    "b3826796": {
+      "source": "Con <0>eject</0>, los nombres que enseña <1>fudic guide list</1>: una pieza como <2>input</2>, o <3>tokens</3>, <4>document</4>, <5>base</5> y <6>guide</6>. Sin nombres, en una terminal, enseña la lista para elegir.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 15
+    },
+    "99bc63cb": {
+      "source": "Opción",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 16
+    },
+    "4334ba88": {
+      "source": "Qué hace",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 17
+    },
+    "6c5251fc": {
+      "source": "--all",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 18
+    },
+    "b9e5331b": {
+      "source": "Con <0>eject</0>, copia todos los ficheros de la guía. Es lo mismo que <1>fudic g guide</1>.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 19
+    },
+    "8c5acf57": {
+      "source": "--project <name>",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 20
+    },
+    "d9b98f02": {
+      "source": "El proyecto que se lista, al que se copia o que se enseña. En un workspace, por defecto, <0>eject</0> copia a la librería que declara <1>guide.pieces</1>: la <2>libs/brand</2> que crea <3>fudic new --workspace</3>.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 21
+    },
+    "73af5051": {
+      "source": "--json",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 22
+    },
+    "c27360b0": {
+      "source": "Con <0>list</0>, la lista en JSON: un array de <1>'{' name, paints, from '}'</1>.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 23
+    },
+    "4081f28f": {
+      "source": "--port <n>",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 24
+    },
+    "b701941e": {
+      "source": "Con <0>show</0>, el puerto en el que sirve. Por defecto, <1>5173</1>.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 25
+    },
+    "6fa67f06": {
+      "source": "--force",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 26
+    },
+    "454ad5e2": {
+      "source": "Con <0>eject</0>, sobrescribe una pieza que ya está en la carpeta.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 27
+    },
+    "692995a9": {
+      "source": "--dry-run",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 28
+    },
+    "da01f723": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 29
+    },
+    "c6f1bd00": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 30
+    },
+    "5f7b93fb": {
+      "source": "fudic guide list\nfudic guide eject input tokens\nfudic guide eject\nfudic guide eject --all --project web\nfudic guide show",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 31
+    },
+    "f47d91b7": {
+      "source": "<0>list</0>, en una app recién creada:",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 32
+    },
+    "c112c84d": {
+      "source": "fudic guide list\npiece       paints                                           from\ntokens      :root                                            @fudic/guide\ndocument    html, body                                       @fudic/guide\nbase        *, *::before, *::after                           @fudic/guide\nh1          h1                                               @fudic/guide\n…\nselect      select, optgroup, option                         @fudic/guide\n…\nguide       42 pieces                                        @fudic/guide",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 33
+    },
+    "de3cd8c9": {
+      "source": "<0>eject</0> con dos piezas, con <1>--dry-run</1>. La primera vez, añade la carpeta a <2>fudic.json</2>:",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 34
+    },
+    "52c14a11": {
+      "source": "fudic guide eject input tokens --dry-run\ndry run — nothing written\n  create  src/guide/input.css\n  create  src/guide/tokens.css\n  modify  fudic.json\n…\n+  \"baseline\": \"widely\",\n+  \"guide\": '{'\n+    \"pieces\": \"src/guide\"\n+  '}'\n+'}'",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 35
+    },
+    "b34c9d75": {
+      "source": "Una pieza que dibuja un icono lo copia con ella:",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 36
+    },
+    "8218d138": {
+      "source": "fudic guide eject select --dry-run\ndry run — nothing written\n  create  src/guide/select.css\n  create  src/guide/icons/arrow.svg\n  modify  fudic.json\n…",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 37
+    },
+    "b1d59d7d": {
+      "source": "Sin nombres, en una terminal, enseña la lista numerada y marca las piezas que el proyecto ya copió. Se eligen por número o por nombre, y una respuesta vacía sale sin escribir nada:",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 38
+    },
+    "1356ff1d": {
+      "source": "<0>show</0> arranca <1>fudic dev</1> y dice dónde está la guía de cada app:",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 40
+    },
+    "5344173f": {
+      "source": "fudic guide show\nfudic dev — 1 app on one port\n\n  shop    starting\n  shop    started in 4.2 s\n\n  shop    http://localhost:5173/_guide\n\n  ready in 4.2 s · Ctrl+C stops it · fudic guide show --port <n> serves on another port",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 41
+    },
+    "9c317ce1": {
+      "source": "Lo que enseña esa página está en <0>Ver la guía</0>.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 42
+    },
+    "4eef42fa": {
+      "source": "<0>eject</0> copia el fichero que recibe hoy el proyecto: el de <1>@fudic/guide</1>, o el que ya copió una librería de la que depende.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 43
+    },
+    "d3d3e647": {
+      "source": "<0>eject</0> nunca toca <1>package.json</1>: el proyecto sigue dependiendo de <2>@fudic/guide</2>, también tras <3>--all</3>.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 44
+    },
+    "297ddab2": {
+      "source": "Un nombre que la guía no tiene es un error, y no se copia nada (<0><1>FUD1593</1></0>).",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 45
+    },
+    "d4aebdca": {
+      "source": "Sin nombres ni <0>--all</0> fuera de una terminal, como en la integración continua, no hay a quién preguntar (<1><2>FUD1595</2></1>).",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 46
+    },
+    "2d6b6554": {
+      "source": "En un workspace sin una librería que declare <0>guide.pieces</0>, <1>eject</1> pide <2>--project</2> (<3><4>FUD1594</4></3>).",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 47
+    },
+    "c3f7353c": {
+      "source": "Una pieza que ya está en la carpeta no se sobrescribe sin <0>--force</0> (<1><2>FUD0443</2></1>).",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 48
+    },
+    "67acc866": {
+      "source": "<0>Ver la guía</0>: la página <1>/_guide</1> de <2>fudic dev</2>.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 49
+    },
+    "b28d2dba": {
+      "source": "<0>Hacer tuya una pieza</0>: qué cambia en la página y en los componentes.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 50
+    },
+    "75039cfb": {
+      "source": "<0>Quién gana</0>: entre la app, una librería y <1>@fudic/guide</1>.",
+      "where": "src/routes/docs/cli/guide.fud",
+      "at": 51
+    }
+  }
+}

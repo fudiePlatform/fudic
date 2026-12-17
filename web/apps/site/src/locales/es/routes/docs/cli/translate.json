@@ -1,0 +1,118 @@
+{
+  "routes/docs/cli/translate.fud": {
+    "5b2e43c4": {
+      "source": "fudic translate · Fudic",
+      "translation": "fudic translate · Fudic",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 0
+    },
+    "551fcc1f": {
+      "source": "fudic translate extrae los textos de la app a sus catálogos, uno por idioma de fudic.json, sin perder lo traducido.",
+      "translation": "fudic translate extrae los textos de la app a sus catálogos, uno por idioma de fudic.json, sin perder lo traducido.",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 1
+    },
+    "aad0bda9": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 2
+    },
+    "22aef198": {
+      "source": "Opciones",
+      "translation": "Opciones",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 3
+    },
+    "f71caacd": {
+      "source": "Ejemplos",
+      "translation": "Ejemplos",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 4
+    },
+    "d9c513b0": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 5
+    },
+    "7a2089c7": {
+      "source": "En la guía",
+      "translation": "En la guía",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 6
+    },
+    "3cb34378": {
+      "source": "fudic translate",
+      "translation": "fudic translate",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 7
+    },
+    "fb77bbfc": {
+      "source": "Extrae a <0>src/locales/<locale>/</0> los textos que hay que traducir, para cada idioma de <1>fudic.json</1>. Escribe un fichero por cada fichero de código. Lo que ya tradujiste se conserva.",
+      "translation": "Extrae a <0>src/locales/<locale>/</0> los textos que hay que traducir, para cada idioma de <1>fudic.json</1>. Escribe un fichero por cada fichero de código. Lo que ya tradujiste se conserva.",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 8
+    },
+    "4b5ba3c1": {
+      "source": "Opción",
+      "translation": "Opción",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 9
+    },
+    "a07bd44b": {
+      "source": "Qué hace",
+      "translation": "Qué hace",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 10
+    },
+    "2d39a0b1": {
+      "source": "--project <name>",
+      "translation": "--project <name>",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 11
+    },
+    "0b74c18a": {
+      "source": "La app cuyos textos extrae. Por defecto, la app en la que estás.",
+      "translation": "La app cuyos textos extrae. Por defecto, la app en la que estás.",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 12
+    },
+    "03fba8ee": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 13
+    },
+    "7291e409": {
+      "source": "fudic translate\nfudic translate --project web",
+      "translation": "fudic translate\nfudic translate --project web",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 14
+    },
+    "4d17f1a1": {
+      "source": "Lee los <0>.fud</0>, <1>.fudapi</1> y <2>.ts</2> de <3>src</3>, y los de las librerías de Fudic de las que depende la app. Dos ejecuciones sobre el mismo código dan los mismos ficheros.",
+      "translation": "Lee los <0>.fud</0>, <1>.fudapi</1> y <2>.ts</2> de <3>src</3>, y los de las librerías de Fudic de las que depende la app. Dos ejecuciones sobre el mismo código dan los mismos ficheros.",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 15
+    },
+    "b72cda34": {
+      "source": "Una app en un solo idioma no tiene nada que traducir: hay que añadir los demás idiomas a <0>locales</0> en <1>fudic.json</1>, a mano o con <2>fudic add i18n --locales es,en</2>.",
+      "translation": "Una app en un solo idioma no tiene nada que traducir: hay que añadir los demás idiomas a <0>locales</0> en <1>fudic.json</1>, a mano o con <2>fudic add i18n --locales es,en</2>.",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 16
+    },
+    "cda16dfd": {
+      "source": "Ni <0>fudic dev</0> ni el build ejecutan <1>fudic translate</1>: los catálogos solo cambian cuando lo ejecutas tú.",
+      "translation": "Ni <0>fudic dev</0> ni el build ejecutan <1>fudic translate</1>: los catálogos solo cambian cuando lo ejecutas tú.",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 17
+    },
+    "7cdbd48b": {
+      "source": "<0>Los catálogos</0>: el formato de cada fichero, plurales y lo que falta.",
+      "translation": "<0>Los catálogos</0>: el formato de cada fichero, plurales y lo que falta.",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 18
+    }
+  }
+}

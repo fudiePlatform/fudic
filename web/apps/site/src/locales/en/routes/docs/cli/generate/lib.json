@@ -1,0 +1,164 @@
+{
+  "routes/docs/cli/generate/lib.fud": {
+    "53205039": {
+      "source": "fudic generate lib",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 9
+    },
+    "4df7d66b": {
+      "source": "fudic generate lib · Fudic",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 0
+    },
+    "fce65a58": {
+      "source": "fudic generate lib crea una librería de componentes en el workspace. Todas sus opciones.",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 1
+    },
+    "3a4bd551": {
+      "source": "En esta página",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 2
+    },
+    "e37117a5": {
+      "source": "Argumentos",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 3
+    },
+    "22538e5b": {
+      "source": "Opciones",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 4
+    },
+    "64acf822": {
+      "source": "Ejemplos",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 5
+    },
+    "26cb2f6e": {
+      "source": "Lo que escribe",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 6
+    },
+    "edd74bb9": {
+      "source": "Detalles",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 7
+    },
+    "a5287c9e": {
+      "source": "En la guía",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 8
+    },
+    "661984dd": {
+      "source": "Crea una librería en <0>libs/</0>, dentro del workspace. Una librería tiene componentes que tus apps usan, con lo necesario para probarlos. No se sirve.",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 10
+    },
+    "0e07e743": {
+      "source": "fudic generate lib <name>",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 11
+    },
+    "d719b2ba": {
+      "source": "Argumento",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 12
+    },
+    "4dbdb4e2": {
+      "source": "Qué es",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 13
+    },
+    "df922f26": {
+      "source": "<name>",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 14
+    },
+    "6a40412e": {
+      "source": "La carpeta y el nombre de la librería.",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 15
+    },
+    "35664d20": {
+      "source": "Opción",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 16
+    },
+    "ebdcdf7c": {
+      "source": "Qué hace",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 17
+    },
+    "95934af4": {
+      "source": "--prefix <p>",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 18
+    },
+    "474a3cff": {
+      "source": "Lo que convierte <0>button</0> en <1><p-button></1>. Por defecto, el nombre de la librería.",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 19
+    },
+    "3d680979": {
+      "source": "--uses <lib>",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 20
+    },
+    "fad19f38": {
+      "source": "Otra librería del workspace que usa. Se repite.",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 21
+    },
+    "42c11a8e": {
+      "source": "--dir <path>",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 22
+    },
+    "a92c4f90": {
+      "source": "Otra carpeta del workspace. Por defecto, <0>libs</0>.",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 23
+    },
+    "4d53c59d": {
+      "source": "--dry-run",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 24
+    },
+    "8c6df429": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 25
+    },
+    "a9f0f6d5": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 26
+    },
+    "db376ca3": {
+      "source": "fudic g lib ui\nfudic g lib forms --uses ui",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 27
+    },
+    "2de5cccd": {
+      "source": "fudic g lib ui --dry-run\ndry run — nothing written\n  create  libs/ui/package.json\n  create  libs/ui/README.md\n  create  libs/ui/.gitignore\n  create  libs/ui/fudic.json\n  create  libs/ui/tsconfig.json\n  create  libs/ui/vitest.config.ts\n  create  libs/ui/src/fudic-env.d.ts\n  create  libs/ui/src/components/.gitkeep\n  run     pnpm install (in .)",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 28
+    },
+    "171187db": {
+      "source": "La carpeta <0>libs/</0> es la más cercana a donde ejecutas el comando, como el <1>apps/</1> de <2><3>fudic g app</3></2>; si no hay ninguna, la de la raíz.",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 29
+    },
+    "6d1538ae": {
+      "source": "Para que una app use la librería, ejecuta <0>fudic add ui --project web</0>. Si la app aún no existe, créala con <1>fudic g app admin --uses ui</1>. Sus componentes se crean con <2>fudic g component button --project ui</2>.",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 30
+    },
+    "61e70279": {
+      "source": "<0><1>fudic add</1></0>: para que una app use la librería.",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 31
+    }
+  }
+}

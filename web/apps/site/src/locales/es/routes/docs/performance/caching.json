@@ -1,0 +1,280 @@
+{
+  "routes/docs/performance/caching.fud": {
+    "64756728": {
+      "source": "<0>Un fichero sin hash</0>, como un favicon o el HTML, puede cambiar con el mismo nombre. Con <1>no-cache</1>, el navegador lo guarda pero pregunta al servidor si sigue valiendo antes de usarlo.",
+      "translation": "<0>Un fichero sin hash</0>, como un favicon o el HTML, puede cambiar con el mismo nombre. Con <1>no-cache</1>, el navegador lo guarda pero pregunta al servidor si sigue valiendo antes de usarlo.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 15
+    },
+    "6e7cc4c6": {
+      "source": "Las cachés del navegador · Fudic",
+      "translation": "Las cachés del navegador · Fudic",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 0
+    },
+    "825796a4": {
+      "source": "Las cachés del navegador en Fudic: la caché HTTP de los ficheros con hash, configurada en assets.headers; el runtime versionado y compartido; el Service Worker; y la bfcache para volver atrás sin recargar.",
+      "translation": "Las cachés del navegador en Fudic: la caché HTTP de los ficheros con hash, configurada en assets.headers; el runtime versionado y compartido; el Service Worker; y la bfcache para volver atrás sin recargar.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 1
+    },
+    "9acc78b6": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 2
+    },
+    "a98e9e6b": {
+      "source": "La caché HTTP",
+      "translation": "La caché HTTP",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 3
+    },
+    "b3ca66ce": {
+      "source": "Configurarla: assets.headers",
+      "translation": "Configurarla: assets.headers",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 4
+    },
+    "02fed678": {
+      "source": "El runtime de Fudic",
+      "translation": "El runtime de Fudic",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 5
+    },
+    "e9dd2600": {
+      "source": "Las librerías de componentes",
+      "translation": "Las librerías de componentes",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 6
+    },
+    "4fc0f207": {
+      "source": "Con Service Worker",
+      "translation": "Con Service Worker",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 7
+    },
+    "ed9b67ac": {
+      "source": "Volver atrás sin recargar: la bfcache",
+      "translation": "Volver atrás sin recargar: la bfcache",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 8
+    },
+    "001296b7": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 9
+    },
+    "680eba1d": {
+      "source": "El estándar, en MDN",
+      "translation": "El estándar, en MDN",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 10
+    },
+    "6e7e0658": {
+      "source": "Las cachés del navegador",
+      "translation": "Las cachés del navegador",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 11
+    },
+    "f98a69ef": {
+      "source": "Lo más rápido es lo que no se descarga otra vez. El navegador tiene varias cachés estándar, y Fudic deja cada fichero listo para que las aproveche: con un nombre que cambia cuando cambia su contenido, y con las cabeceras que dicen cuánto guardarlo.",
+      "translation": "Lo más rápido es lo que no se descarga otra vez. El navegador tiene varias cachés estándar, y Fudic deja cada fichero listo para que las aproveche: con un nombre que cambia cuando cambia su contenido, y con las cabeceras que dicen cuánto guardarlo.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 12
+    },
+    "a28fc164": {
+      "source": "El navegador guarda cada fichero tanto como diga su cabecera <0><1>Cache-Control</1></0>. Hay dos casos:",
+      "translation": "El navegador guarda cada fichero tanto como diga su cabecera <0><1>Cache-Control</1></0>. Hay dos casos:",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 13
+    },
+    "de458cda": {
+      "source": "<0>Un fichero con hash en el nombre</0>, como <1>docs-yCBtJ0qT.css</1>, no cambia nunca: si cambia su contenido, cambia su nombre. Se puede guardar un año con <2>immutable</2>, y el navegador ni pregunta.",
+      "translation": "<0>Un fichero con hash en el nombre</0>, como <1>docs-yCBtJ0qT.css</1>, no cambia nunca: si cambia su contenido, cambia su nombre. Se puede guardar un año con <2>immutable</2>, y el navegador ni pregunta.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 14
+    },
+    "5e3a9fb3": {
+      "source": "El build pone hash a todo el CSS, el JavaScript, las fuentes y las imágenes que importa la app.",
+      "translation": "El build pone hash a todo el CSS, el JavaScript, las fuentes y las imágenes que importa la app.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 16
+    },
+    "d2ab3ab5": {
+      "source": "Configurarla: <0>assets.headers</0>",
+      "translation": "Configurarla: <0>assets.headers</0>",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 17
+    },
+    "a879bfb4": {
+      "source": "Las cabeceras de los ficheros estáticos se escriben en <0>assets.headers</0>, en la raíz de la app, por ruta. Una app nueva nace con este:",
+      "translation": "Las cabeceras de los ficheros estáticos se escriben en <0>assets.headers</0>, en la raíz de la app, por ruta. Una app nueva nace con este:",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 18
+    },
+    "df56aa33": {
+      "source": "/**\n  Cache-Control: no-cache\n  X-Content-Type-Options: nosniff\n\n/assets/**\n/_fudic/**\n/fudic-main-*.js\n/fudic-boot-*.js\n  Cache-Control: public, max-age=31536000, immutable",
+      "translation": "/**\n  Cache-Control: no-cache\n  X-Content-Type-Options: nosniff\n\n/assets/**\n/_fudic/**\n/fudic-main-*.js\n/fudic-boot-*.js\n  Cache-Control: public, max-age=31536000, immutable",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 19
+    },
+    "91d7fe31": {
+      "source": "<0>Por defecto, <1>no-cache</1></0>: lo que no tiene hash se comprueba siempre.",
+      "translation": "<0>Por defecto, <1>no-cache</1></0>: lo que no tiene hash se comprueba siempre.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 20
+    },
+    "a64bec8c": {
+      "source": "<0><1>/assets/**</1></0> es lo que emite el build con hash.",
+      "translation": "<0><1>/assets/**</1></0> es lo que emite el build con hash.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 21
+    },
+    "ecf6ce50": {
+      "source": "<0><1>/_fudic/**</1></0> es el runtime de Fudic, que lleva la versión y un hash en la URL.",
+      "translation": "<0><1>/_fudic/**</1></0> es el runtime de Fudic, que lleva la versión y un hash en la URL.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 22
+    },
+    "e8631bc6": {
+      "source": "<0><1>/fudic-main-*.js</1> y <2>/fudic-boot-*.js</2></0> son el arranque de cada página, también con hash.",
+      "translation": "<0><1>/fudic-main-*.js</1> y <2>/fudic-boot-*.js</2></0> son el arranque de cada página, también con hash.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 23
+    },
+    "d6d409f4": {
+      "source": "Varias rutas, una debajo de otra, comparten las cabeceras que van sangradas debajo de la última. Así, todo lo que lleva hash se guarda un año sin repetir el bloque.",
+      "translation": "Varias rutas, una debajo de otra, comparten las cabeceras que van sangradas debajo de la última. Así, todo lo que lleva hash se guarda un año sin repetir el bloque.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 24
+    },
+    "a556059c": {
+      "source": "Si varios patrones casan con un fichero, cada cabecera sale del patrón más concreto que la define. El mismo <0>assets.headers</0> vale en <1>fudic dev</1>, en la preview y en el servidor de Fudic.",
+      "translation": "Si varios patrones casan con un fichero, cada cabecera sale del patrón más concreto que la define. El mismo <0>assets.headers</0> vale en <1>fudic dev</1>, en la preview y en el servidor de Fudic.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 25
+    },
+    "c64d8482": {
+      "source": "El código de Fudic se publica en piezas, cada una en una URL con la versión y un hash de su paquete dentro:",
+      "translation": "El código de Fudic se publica en piezas, cada una en una URL con la versión y un hash de su paquete dentro:",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 26
+    },
+    "cf780613": {
+      "source": "/_fudic/0.0.1-689426ec/core/signal.js\n/_fudic/0.0.1-689426ec/core/hydrate.js\n/_fudic/0.0.1-5b9fd610/forms/bind-form.js",
+      "translation": "/_fudic/0.0.1-689426ec/core/signal.js\n/_fudic/0.0.1-689426ec/core/hydrate.js\n/_fudic/0.0.1-5b9fd610/forms/bind-form.js",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 27
+    },
+    "a1f2e955": {
+      "source": "<0>Cada página pide solo sus piezas</0>. Si no hay Service Worker, las anuncia con <1><2>modulepreload</2></1> para que se descarguen en paralelo.",
+      "translation": "<0>Cada página pide solo sus piezas</0>. Si no hay Service Worker, las anuncia con <1><2>modulepreload</2></1> para que se descarguen en paralelo.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 28
+    },
+    "ab7479d2": {
+      "source": "<0>No cambian nunca</0>: una versión nueva de Fudic, o un paquete que cambia, es una URL nueva.",
+      "translation": "<0>No cambian nunca</0>: una versión nueva de Fudic, o un paquete que cambia, es una URL nueva.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 29
+    },
+    "36adf25d": {
+      "source": "<0>Se comparten entre apps.</0> Dos apps del mismo origen con la misma versión piden la misma URL, y el navegador la descarga una vez. Con versiones distintas, cada una tiene la suya y no se estorban.",
+      "translation": "<0>Se comparten entre apps.</0> Dos apps del mismo origen con la misma versión piden la misma URL, y el navegador la descarga una vez. Con versiones distintas, cada una tiene la suya y no se estorban.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 30
+    },
+    "ba27357f": {
+      "source": "Una librería de componentes se publica igual que el runtime. El build la compila aparte, una vez, y la deja bajo <0>/_fudic/</0> con su versión y un hash de todo lo que contiene:",
+      "translation": "Una librería de componentes se publica igual que el runtime. El build la compila aparte, una vez, y la deja bajo <0>/_fudic/</0> con su versión y un hash de todo lo que contiene:",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 31
+    },
+    "76497e8b": {
+      "source": "/_fudic/0.0.0-3f2a91c0/ui/h/ui-theme.js\n/_fudic/0.0.0-3f2a91c0/ui/m/pipes/format.js",
+      "translation": "/_fudic/0.0.0-3f2a91c0/ui/h/ui-theme.js\n/_fudic/0.0.0-3f2a91c0/ui/m/pipes/format.js",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 32
+    },
+    "54e77ba4": {
+      "source": "<0>Las apps del sitio la comparten.</0> Si tres apps usan la misma librería con el mismo Fudic, piden las mismas URLs, y desplegar una no obliga a descargarla otra vez.",
+      "translation": "<0>Las apps del sitio la comparten.</0> Si tres apps usan la misma librería con el mismo Fudic, piden las mismas URLs, y desplegar una no obliga a descargarla otra vez.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 33
+    },
+    "a7e6ec3a": {
+      "source": "<0>Un cambio es una carpeta nueva.</0> Cambiar un componente de la librería, o la versión de Fudic, cambia el hash. Nunca hay dos contenidos en una URL.",
+      "translation": "<0>Un cambio es una carpeta nueva.</0> Cambiar un componente de la librería, o la versión de Fudic, cambia el hash. Nunca hay dos contenidos en una URL.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 34
+    },
+    "de8d5d65": {
+      "source": "<0>Un módulo existe una vez.</0> Si la app y un componente de la librería importan el mismo store, los dos usan la misma instancia.",
+      "translation": "<0>Un módulo existe una vez.</0> Si la app y un componente de la librería importan el mismo store, los dos usan la misma instancia.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 35
+    },
+    "9234679c": {
+      "source": "Con Service Worker, las páginas, sus datos y sus ficheros salen de su caché, también sin red (<0>Datos y páginas en caché</0>). El runtime tiene una caché aparte, compartida por todo el origen. Guarda cada pieza la primera vez que una página la pide, nunca antes. Las demás apps del origen la usan también, y se borra sola cuando ninguna app la ha usado en treinta días.",
+      "translation": "Con Service Worker, las páginas, sus datos y sus ficheros salen de su caché, también sin red (<0>Datos y páginas en caché</0>). El runtime tiene una caché aparte, compartida por todo el origen. Guarda cada pieza la primera vez que una página la pide, nunca antes. Las demás apps del origen la usan también, y se borra sola cuando ninguna app la ha usado en treinta días.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 36
+    },
+    "b4b168fe": {
+      "source": "Al pulsar «atrás», el navegador puede devolver la página tal como estaba, sin pedirla ni ejecutarla otra vez: es la <0>bfcache</0>, la caché de ida y vuelta. Es la navegación más rápida que existe, pero el navegador descarta una página que escucha <1>unload</1>.",
+      "translation": "Al pulsar «atrás», el navegador puede devolver la página tal como estaba, sin pedirla ni ejecutarla otra vez: es la <0>bfcache</0>, la caché de ida y vuelta. Es la navegación más rápida que existe, pero el navegador descarta una página que escucha <1>unload</1>.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 37
+    },
+    "8fb54426": {
+      "source": "Fudic nunca la escucha. Los hooks del ciclo de vida de una ruta responden a <0>pagehide</0> y <1>pageshow</1>: <2>onDisconnect</2> al irse, y <3>onConnect</3> otra vez al volver de la bfcache (<4>Ciclo de vida</4>). Una página de Fudic entra en la bfcache salvo que tu propio código lo impida.",
+      "translation": "Fudic nunca la escucha. Los hooks del ciclo de vida de una ruta responden a <0>pagehide</0> y <1>pageshow</1>: <2>onDisconnect</2> al irse, y <3>onConnect</3> otra vez al volver de la bfcache (<4>Ciclo de vida</4>). Una página de Fudic entra en la bfcache salvo que tu propio código lo impida.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 38
+    },
+    "3a3fe2b7": {
+      "source": "Para comprobarlo, en la pestaña Application de sus herramientas Chrome tiene una prueba, <0>Back/forward cache</0>, que dice si la página entra y, si no, por qué.",
+      "translation": "Para comprobarlo, en la pestaña Application de sus herramientas Chrome tiene una prueba, <0>Back/forward cache</0>, que dice si la página entra y, si no, por qué.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 39
+    },
+    "a66491b9": {
+      "source": "<0>Un <1>immutable</1> o un <2>max-age</2> de un día o más sobre un fichero sin hash</0> es un aviso del build, <3><4>FUD1552</4></3>: cuando cambie, el navegador seguirá usando el viejo.",
+      "translation": "<0>Un <1>immutable</1> o un <2>max-age</2> de un día o más sobre un fichero sin hash</0> es un aviso del build, <3><4>FUD1552</4></3>: cuando cambie, el navegador seguirá usando el viejo.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 40
+    },
+    "b5a807ca": {
+      "source": "<0>Una respuesta que leyó la sesión</0> sale con <1>private, no-store</1>, y el Service Worker no la guarda (<2>Sesión y cookies</2>).",
+      "translation": "<0>Una respuesta que leyó la sesión</0> sale con <1>private, no-store</1>, y el Service Worker no la guarda (<2>Sesión y cookies</2>).",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 41
+    },
+    "ae4e962d": {
+      "source": "<0>La caché HTTP</0>: cómo decide el navegador qué guarda y cuánto.",
+      "translation": "<0>La caché HTTP</0>: cómo decide el navegador qué guarda y cuánto.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 42
+    },
+    "981aca7b": {
+      "source": "<0><1>Cache-Control</1></0>: <2>immutable</2>, <3>max-age</3>, <4>no-cache</4> y <5>no-store</5>.",
+      "translation": "<0><1>Cache-Control</1></0>: <2>immutable</2>, <3>max-age</3>, <4>no-cache</4> y <5>no-store</5>.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 43
+    },
+    "b3a4a564": {
+      "source": "<0>bfcache</0>: la página que vuelve con «atrás».",
+      "translation": "<0>bfcache</0>: la página que vuelve con «atrás».",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 44
+    },
+    "007828b1": {
+      "source": "<0><1>pageshow</1></0> y <2><3>pagehide</3></2>: los eventos de ir y volver.",
+      "translation": "<0><1>pageshow</1></0> y <2><3>pagehide</3></2>: los eventos de ir y volver.",
+      "where": "src/routes/docs/performance/caching.fud",
+      "at": 45
+    }
+  }
+}

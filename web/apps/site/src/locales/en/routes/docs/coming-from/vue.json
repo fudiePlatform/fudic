@@ -1,0 +1,464 @@
+{
+  "routes/docs/coming-from/vue.fud": {
+    "72227787": {
+      "source": "Eventos",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 30
+    },
+    "76986907": {
+      "source": "@foreach (…) key (item.id)",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 23
+    },
+    "82d3e039": {
+      "source": "Vienes de Vue · Fudic",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 0
+    },
+    "aa9e2133": {
+      "source": "De Vue a Fudic: componentes de fichero único, el mismo @click, provide e inject, y el shadow DOM en lugar de scoped. Cada concepto con su equivalente y su capítulo, lo que cambia y el mismo componente escrito en los dos.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 1
+    },
+    "c7ec9bdc": {
+      "source": "En esta página",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 2
+    },
+    "62d0ef14": {
+      "source": "Equivalencias",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 3
+    },
+    "0238ac60": {
+      "source": "Lo que hay que desaprender",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 4
+    },
+    "46f4b86a": {
+      "source": "El mismo componente",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 5
+    },
+    "8b36cbe4": {
+      "source": "Cuándo no elegir Fudic",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 6
+    },
+    "0d9a999b": {
+      "source": "El estándar, en MDN",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 7
+    },
+    "6fd48b20": {
+      "source": "Vienes de Vue",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 8
+    },
+    "bea4be29": {
+      "source": "Un <0>.fud</0> es un componente de fichero único, como un <1>.vue</1>: el código, el markup y el estilo en el mismo fichero. Lo que cambia es que el markup es Declarative Shadow DOM estándar, y que el shadow DOM aísla el estilo. La tabla se refiere a Vue 3.5 y Nuxt, a noviembre de 2026.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 9
+    },
+    "63bf01c5": {
+      "source": "En Vue",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 10
+    },
+    "6c6c8068": {
+      "source": "En Fudic",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 11
+    },
+    "dc897cc5": {
+      "source": "Dónde se explica",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 12
+    },
+    "dfb0883b": {
+      "source": "Un <0>.vue</0>: <1><script setup></1>, <2><template></2>, <3><style scoped></3>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 13
+    },
+    "28449d04": {
+      "source": "Un <0>.fud</0>: <1>@code</1>, el tag del componente con su <2><template shadowrootmode></2>, un <3><style></3> en el <4><head></4>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 14
+    },
+    "a4879313": {
+      "source": "Componentes",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 15
+    },
+    "0e73512c": {
+      "source": "'{{' value '}}'",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 16
+    },
+    "722707b1": {
+      "source": "@value",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 17
+    },
+    "94783c6e": {
+      "source": "Expresiones y control de flujo",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 18
+    },
+    "133cfead": {
+      "source": "<0>v-if</0>, <1>v-else-if</1>, <2>v-else</2>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 19
+    },
+    "c24a734a": {
+      "source": "<0>@if</0>, <1>else if</1>, <2>else</2>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 20
+    },
+    "a308530c": {
+      "source": "Condiciones",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 21
+    },
+    "ac9ef8f1": {
+      "source": "<0>v-for</0> con <1>:key</1>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 22
+    },
+    "2b49033f": {
+      "source": "Bucles",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 24
+    },
+    "dd6034ed": {
+      "source": "<0>:title=\"x\"</0>, <1>:class=\"'{' done '}'\"</1>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 25
+    },
+    "8bbbece3": {
+      "source": "<0>title=@x</0>, <1>class:done=@done</1>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 26
+    },
+    "3545c9f5": {
+      "source": "Atributos y propiedades",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 27
+    },
+    "c55a6950": {
+      "source": "@click=\"save\"",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 28
+    },
+    "868ec5ae": {
+      "source": "@click=@save",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 29
+    },
+    "923e6645": {
+      "source": "defineProps",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 31
+    },
+    "266f3125": {
+      "source": "<0>props<T>()</0>, con la misma desestructuración",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 32
+    },
+    "5d2f7e73": {
+      "source": "Props",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 33
+    },
+    "ca58493e": {
+      "source": "defineModel",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 34
+    },
+    "2491ab55": {
+      "source": "Una prop <0>Signal<T></0>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 35
+    },
+    "3fa25f65": {
+      "source": "Para que el hijo cambie un valor del padre",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 36
+    },
+    "4bfeb3f2": {
+      "source": "defineEmits",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 37
+    },
+    "1280dbaf": {
+      "source": "Una prop función, o el bus de eventos",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 38
+    },
+    "0db65c4c": {
+      "source": "Para que el hijo avise al padre",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 39
+    },
+    "8dc56c0d": {
+      "source": "<0><slot name=\"title\"></0> y <1><template #title></1>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 40
+    },
+    "ba0c42f9": {
+      "source": "<0><slot name=\"title\"></0> y <1>slot=\"title\"</1>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 41
+    },
+    "ff867c79": {
+      "source": "Slots",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 42
+    },
+    "ebe82204": {
+      "source": "<0>ref</0>, <1>computed</1>, <2>watch</2>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 43
+    },
+    "1335e8ca": {
+      "source": "<0>signal</0>, <1>computed</1>, <2>effect</2>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 44
+    },
+    "0d33cf40": {
+      "source": "Signals",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 45
+    },
+    "0d061d79": {
+      "source": "<0>onMounted</0>, <1>onUnmounted</1>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 46
+    },
+    "e085af0f": {
+      "source": "<0>afterHydrate</0>, <1>onDispose</1>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 47
+    },
+    "b8b525ff": {
+      "source": "Ciclo de vida",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 48
+    },
+    "04d327dd": {
+      "source": "<0>provide</0> e <1>inject</1>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 49
+    },
+    "d22e7798": {
+      "source": "<0>provide</0> e <1>inject</1>, con una clase o un token",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 50
+    },
+    "2cb16c98": {
+      "source": "Dueños y subárboles",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 51
+    },
+    "0a2c70b3": {
+      "source": "Pinia",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 52
+    },
+    "f1c61f9a": {
+      "source": "Un módulo que exporta signals",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 53
+    },
+    "6be10128": {
+      "source": "Compartir estado",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 54
+    },
+    "c598ac01": {
+      "source": "<0>pages/blog/[slug].vue</0> de Nuxt",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 55
+    },
+    "ce561782": {
+      "source": "src/routes/blog/[slug].fud",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 56
+    },
+    "aa12d96c": {
+      "source": "Rutas por carpetas",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 57
+    },
+    "21740ac0": {
+      "source": "Vue Router",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 58
+    },
+    "8142af5b": {
+      "source": "Un <0><a href></0>, sin router en el navegador",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 59
+    },
+    "148540a9": {
+      "source": "Navegar",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 60
+    },
+    "593204c1": {
+      "source": "<0>useFetch</0> y las rutas de servidor de Nuxt",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 61
+    },
+    "86fe9e36": {
+      "source": "El <0>.fudapi</0>: <1>load</1> y funciones de servidor",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 62
+    },
+    "291b4121": {
+      "source": "El contrato <0>.fudapi</0>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 63
+    },
+    "7b100467": {
+      "source": "<0>v-model</0> y VeeValidate",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 64
+    },
+    "b3f7f9e3": {
+      "source": "Un <0>form</0> en el <1>.fudapi</1>, y <2>control=@form.field</2>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 65
+    },
+    "55a067d8": {
+      "source": "El formulario",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 66
+    },
+    "df2a2b9d": {
+      "source": "vue-i18n",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 67
+    },
+    "5f4601ec": {
+      "source": "Una compilación por idioma",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 68
+    },
+    "0da1a76c": {
+      "source": "Traducir una app",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 69
+    },
+    "9601fef2": {
+      "source": "Vitest y Vue Test Utils",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 70
+    },
+    "b2bf2c55": {
+      "source": "<0>fudic test</0>, sobre Vitest, y <1>fudic spec</1>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 71
+    },
+    "94078e9e": {
+      "source": "Criterios",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 72
+    },
+    "8ea5dc43": {
+      "source": "Vite",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 73
+    },
+    "d7971cf3": {
+      "source": "Vite, con el plugin de Fudic",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 74
+    },
+    "9c572a20": {
+      "source": "El plugin de Vite",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 75
+    },
+    "4855972c": {
+      "source": "<0>No hay <1>.value</1>.</0> Un signal se lee llamándolo, <2>count()</2>, y se escribe con <3>count.set(…)</3>, también en la plantilla.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 76
+    },
+    "f396b746": {
+      "source": "<0><1>scoped</1> pasa a ser shadow DOM.</0> Vue aísla el estilo añadiendo atributos a cada elemento. En Fudic lo aísla el navegador, y no hay <2>:deep()</2>. El estilo entra en un componente por las custom properties y por <3>::part()</3>. Lo explica <4>Lo que cruza la frontera</4>.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 77
+    },
+    "b57ca6fd": {
+      "source": "<0>La plantilla no llama a métodos.</0> En Fudic, una expresión admite una lista cerrada de operaciones, para que la misma vista se pueda pintar en un servidor de otro lenguaje. La lógica va en un <1>computed</1>. La lista está en <2>Lo que admite una expresión</2>.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 78
+    },
+    "a4ae6145": {
+      "source": "<0>No se hidrata la página entera.</0> Cada componente se hidrata por su cuenta, en su primera interacción. Lo explica <1>Hidratación</1>.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 79
+    },
+    "a2000ae8": {
+      "source": "Un contador que empieza en el valor de una prop y avisa al pasar de diez. En Vue:",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 80
+    },
+    "172e088a": {
+      "source": "<script setup lang=\"ts\">\nimport '{' computed, ref '}' from \"vue\";\n\nconst '{' start = 0 '}' = defineProps<'{' start?: number '}'>();\nconst count = ref(start);\nconst many = computed(() => count.value >= 10);\n</script>\n\n<template>\n  <button type=\"button\" @click=\"count++\">+1</button>\n  <output>'{{' count '}}'</output>\n  <p v-if=\"many\">That is a lot.</p>\n</template>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 81
+    },
+    "fef2e8aa": {
+      "source": "En Fudic:",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 82
+    },
+    "5cbaabfb": {
+      "source": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 83
+    },
+    "997b9412": {
+      "source": "El <0><template></0> de Vue pasa a ser el tag del componente, que envuelve un <1><template shadowrootmode></1>. Se usa como <2><myapp-counter .start=10></2>.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 84
+    },
+    "bef18dc8": {
+      "source": "El handler es una función del <0>@code</0>. Un <1>count++</1> en la plantilla no cabe, porque un signal se escribe con <2>set</2>.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 85
+    },
+    "0df986c1": {
+      "source": "El servidor envía el contador ya pintado, con su número. El código del botón llega cuando el contador entra en pantalla.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 86
+    },
+    "2b89abc4": {
+      "source": "<0>Si tu app es una sola pantalla con mucho estado en el cliente</0>, como un editor que nunca cambia de página. El fuerte de Fudic son las páginas que llegan pintadas del servidor.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 87
+    },
+    "424ca301": {
+      "source": "<0>Si tu interfaz descansa en una librería de componentes de Vue</0>, como Vuetify. En Fudic tendrías que escribir esos componentes.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 88
+    },
+    "2ce615c8": {
+      "source": "<0>Usar shadow DOM</0>: lo que hace el papel de <1>scoped</1>.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 89
+    },
+    "9d63d0d1": {
+      "source": "<0>Using templates and slots</0>: los slots del estándar, en los que se inspiran los de Vue.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 90
+    },
+    "3429a489": {
+      "source": "<0><1>::part()</1></0>: dar estilo a un componente desde fuera, sin <2>:deep()</2>.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 91
+    }
+  }
+}

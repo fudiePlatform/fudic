@@ -1,0 +1,226 @@
+{
+  "routes/docs/reference/dom.fud": {
+    "49669399": {
+      "source": "<0><1>detail</1></0> tiene el tipo que fijan los receptores de ese nombre, y tiene que valer para el parámetro de todos ellos. Es opcional solo si todos aceptan <2>undefined</2>.",
+      "translation": "<0><1>detail</1></0> tiene el tipo que fijan los receptores de ese nombre, y tiene que valer para el parámetro de todos ellos. Es opcional solo si todos aceptan <2>undefined</2>.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 16
+    },
+    "1b0400b8": {
+      "source": "@fudic/dom · Fudic",
+      "translation": "@fudic/dom · Fudic",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 0
+    },
+    "588c8deb": {
+      "source": "Referencia de @fudic/dom: emit para el bus de eventos, trustedHtml y trustedUrl para marcar HTML y URLs de confianza, y la guarda de URLs.",
+      "translation": "Referencia de @fudic/dom: emit para el bus de eventos, trustedHtml y trustedUrl para marcar HTML y URLs de confianza, y la guarda de URLs.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 1
+    },
+    "b2583e6b": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 2
+    },
+    "83f75d31": {
+      "source": "emit",
+      "translation": "emit",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 3
+    },
+    "9740352a": {
+      "source": "trustedHtml",
+      "translation": "trustedHtml",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 4
+    },
+    "1fe3fdc1": {
+      "source": "trustedUrl",
+      "translation": "trustedUrl",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 5
+    },
+    "dcfee2c5": {
+      "source": "La guarda de URLs",
+      "translation": "La guarda de URLs",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 6
+    },
+    "e487f881": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 7
+    },
+    "3f30ff23": {
+      "source": "@fudic/dom",
+      "translation": "@fudic/dom",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 8
+    },
+    "818e19ac": {
+      "source": "Lo que el código de un componente necesita del DOM: anunciar un evento a toda la página y marcar un HTML o una URL como de confianza. El resto del paquete lo usa el runtime.",
+      "translation": "Lo que el código de un componente necesita del DOM: anunciar un evento a toda la página y marcar un HTML o una URL como de confianza. El resto del paquete lo usa el runtime.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 9
+    },
+    "e6d4d190": {
+      "source": "import '{' emit, trustedHtml, trustedUrl '}' from \"@fudic/dom\";",
+      "translation": "import '{' emit, trustedHtml, trustedUrl '}' from \"@fudic/dom\";",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 10
+    },
+    "7972c54e": {
+      "source": "emit<K extends string>(name: K, ...detail: BusArgs<K>): void",
+      "translation": "emit<K extends string>(name: K, ...detail: BusArgs<K>): void",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 11
+    },
+    "780e2b29": {
+      "source": "Anuncia un evento del bus desde el componente. Sale como un <0><1>CustomEvent</1></0> estándar con <2>bubbles</2> y <3>composed</3>, así que cruza los shadow roots. Lo recibe cualquier elemento con <4>bus:name</4>. Fudic hidrata antes a los receptores, así que el primer evento no se pierde. Guía: <5>Eventos</5>.",
+      "translation": "Anuncia un evento del bus desde el componente. Sale como un <0><1>CustomEvent</1></0> estándar con <2>bubbles</2> y <3>composed</3>, así que cruza los shadow roots. Lo recibe cualquier elemento con <4>bus:name</4>. Fudic hidrata antes a los receptores, así que el primer evento no se pierde. Guía: <5>Eventos</5>.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 12
+    },
+    "735d83a1": {
+      "source": "@code '{'\n  import '{' emit '}' from \"@fudic/dom\";\n\n  function pick(label: string) '{'\n    emit(\"picked\", label);\n  '}'\n'}'",
+      "translation": "@code '{'\n  import '{' emit '}' from \"@fudic/dom\";\n\n  function pick(label: string) '{'\n    emit(\"picked\", label);\n  '}'\n'}'",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 13
+    },
+    "bad7fbdb": {
+      "source": "<p bus:picked=@onPicked>…</p>",
+      "translation": "<p bus:picked=@onPicked>…</p>",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 14
+    },
+    "542cdda8": {
+      "source": "<0><1>name</1></0> es un texto fijo: el nombre del canal.",
+      "translation": "<0><1>name</1></0> es un texto fijo: el nombre del canal.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 15
+    },
+    "7b68dfd2": {
+      "source": "<0>Solo funciona en el <1>@code</1> de un <2>.fud</2></0> que importa <3>emit</3> de <4>@fudic/dom</4>: el compilador le pasa a <5>emit</5> el componente desde el que sale el evento. Desde un módulo <6>.ts</6> lanza un error.",
+      "translation": "<0>Solo funciona en el <1>@code</1> de un <2>.fud</2></0> que importa <3>emit</3> de <4>@fudic/dom</4>: el compilador le pasa a <5>emit</5> el componente desde el que sale el evento. Desde un módulo <6>.ts</6> lanza un error.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 17
+    },
+    "c4d1a9d7": {
+      "source": "Los tipos que calculan esos argumentos: <0>BusDetail<K></0>, lo que tiene que llevar el evento <1>K</1>; <2>BusParam<F></2>, el primer parámetro de un handler; y <3>BusArgs<K></3>, los argumentos de <4>emit</4> después del nombre.",
+      "translation": "Los tipos que calculan esos argumentos: <0>BusDetail<K></0>, lo que tiene que llevar el evento <1>K</1>; <2>BusParam<F></2>, el primer parámetro de un handler; y <3>BusArgs<K></3>, los argumentos de <4>emit</4> después del nombre.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 18
+    },
+    "64e793ed": {
+      "source": "trustedHtml(html: string): TrustedHTML\nisTrustedHtml(value: unknown): value is TrustedHTML",
+      "translation": "trustedHtml(html: string): TrustedHTML\nisTrustedHtml(value: unknown): value is TrustedHTML",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 19
+    },
+    "e2733757": {
+      "source": "Marca un texto como HTML del que respondes tú, para que <0>@raw(…)</0> lo escriba como markup. Sin la marca, <1>@raw</1> lo escapa. No limpia nada. Guía: <2><3>ref</3> y <4>@raw</4></2>.",
+      "translation": "Marca un texto como HTML del que respondes tú, para que <0>@raw(…)</0> lo escriba como markup. Sin la marca, <1>@raw</1> lo escapa. No limpia nada. Guía: <2><3>ref</3> y <4>@raw</4></2>.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 20
+    },
+    "ff7d8411": {
+      "source": "@code '{'\n  import '{' trustedHtml '}' from \"@fudic/dom\";\n\n  const intro = trustedHtml(\"<p>With <em>emphasis</em>.</p>\");\n'}'\n\n<div class=\"post\">@raw(intro)</div>",
+      "translation": "@code '{'\n  import '{' trustedHtml '}' from \"@fudic/dom\";\n\n  const intro = trustedHtml(\"<p>With <em>emphasis</em>.</p>\");\n'}'\n\n<div class=\"post\">@raw(intro)</div>",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 21
+    },
+    "80d62e53": {
+      "source": "<0>La marca está en el valor</0>: la pone <1>trustedHtml</1> en el <2>@code</2>, o el tipo <3>html</3> de un campo del <4>.fudapi</4>, que llega marcado. Cualquier otro texto que llegue del servidor o de una petición se escapa.",
+      "translation": "<0>La marca está en el valor</0>: la pone <1>trustedHtml</1> en el <2>@code</2>, o el tipo <3>html</3> de un campo del <4>.fudapi</4>, que llega marcado. Cualquier otro texto que llegue del servidor o de una petición se escapa.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 22
+    },
+    "6d7c7e4c": {
+      "source": "<0><1>@raw</1> es el único contenido</0> de su elemento (<2><3>FUD0990</3></2>).",
+      "translation": "<0><1>@raw</1> es el único contenido</0> de su elemento (<2><3>FUD0990</3></2>).",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 23
+    },
+    "dda315b4": {
+      "source": "<0>En el navegador</0> se escribe por la política de <1>Trusted Types</1> de Fudic.",
+      "translation": "<0>En el navegador</0> se escribe por la política de <1>Trusted Types</1> de Fudic.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 24
+    },
+    "ab3c807b": {
+      "source": "trustedUrl(url: string): TrustedURL\nisTrustedUrl(value: unknown): value is TrustedURL",
+      "translation": "trustedUrl(url: string): TrustedURL\nisTrustedUrl(value: unknown): value is TrustedURL",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 25
+    },
+    "021ea538": {
+      "source": "Marca una URL para que la guarda la deje pasar, sea cual sea su esquema. Como con el HTML, la marca se pone en el <0>@code</0>, donde la ve quien revisa el código. Ningún dato la lleva.",
+      "translation": "Marca una URL para que la guarda la deje pasar, sea cual sea su esquema. Como con el HTML, la marca se pone en el <0>@code</0>, donde la ve quien revisa el código. Ningún dato la lleva.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 26
+    },
+    "4b7e7772": {
+      "source": "const open = trustedUrl(\"myapp:open\");\n…\n<a href=@open>Open in the app</a>",
+      "translation": "const open = trustedUrl(\"myapp:open\");\n…\n<a href=@open>Open in the app</a>",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 27
+    },
+    "2b23fc57": {
+      "source": "Cuando el texto de un <0>href</0> o un <1>src</1> no fija el origen de la URL, el valor pasa por la guarda antes de escribirse, igual en el servidor que en el navegador. Si la URL no es segura, se escribe <2>INERT_URL</2>, que vale <3>\"about:blank\"</3>. Guía: <4>Atributos y propiedades</4>.",
+      "translation": "Cuando el texto de un <0>href</0> o un <1>src</1> no fija el origen de la URL, el valor pasa por la guarda antes de escribirse, igual en el servidor que en el navegador. Si la URL no es segura, se escribe <2>INERT_URL</2>, que vale <3>\"about:blank\"</3>. Guía: <4>Atributos y propiedades</4>.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 28
+    },
+    "d35f8463": {
+      "source": "<0>Pasan</0> <1>http:</1>, <2>https:</2>, <3>mailto:</3>, <4>tel:</4>, las URLs relativas y una <5>trustedUrl</5>.",
+      "translation": "<0>Pasan</0> <1>http:</1>, <2>https:</2>, <3>mailto:</3>, <4>tel:</4>, las URLs relativas y una <5>trustedUrl</5>.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 29
+    },
+    "c4a395cf": {
+      "source": "<0><1>data:image/…</1></0> solo en el <2>src</2> y el <3>srcset</3> de una imagen.",
+      "translation": "<0><1>data:image/…</1></0> solo en el <2>src</2> y el <3>srcset</3> de una imagen.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 30
+    },
+    "cbc4df30": {
+      "source": "<0>No pasan</0> <1>javascript:</1> ni otro esquema, ni una URL que empieza por <2>//</2>, que apunta a otro origen.",
+      "translation": "<0>No pasan</0> <1>javascript:</1> ni otro esquema, ni una URL que empieza por <2>//</2>, que apunta a otro origen.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 31
+    },
+    "c7fda984": {
+      "source": "<0>En una lista</0> (<1>srcset</1>, <2>ping</2>) tiene que pasar cada URL, o se cambia el valor entero.",
+      "translation": "<0>En una lista</0> (<1>srcset</1>, <2>ping</2>) tiene que pasar cada URL, o se cambia el valor entero.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 32
+    },
+    "05c397b0": {
+      "source": "<0>href=\"/posts/@id\"</0> no pasa por la guarda: el texto ya fija el origen. En desarrollo, cada URL cambiada avisa en la consola.",
+      "translation": "<0>href=\"/posts/@id\"</0> no pasa por la guarda: el texto ya fija el origen. En desarrollo, cada URL cambiada avisa en la consola.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 33
+    },
+    "bd39725f": {
+      "source": "<0><1>safeUrl</1> y <2>guardUrl</2></0> son la guarda: la primera es la regla, la segunda la usa el runtime y avisa en desarrollo. Tu código no las llama.",
+      "translation": "<0><1>safeUrl</1> y <2>guardUrl</2></0> son la guarda: la primera es la regla, la segunda la usa el runtime y avisa en desarrollo. Tu código no las llama.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 34
+    },
+    "a31dcfa4": {
+      "source": "<0>Lo que la guarda no cubre</0> lo avisa el compilador con <1><2>FUD0915</2></1>: un <3>javascript:</3> escrito a mano, <4>srcdoc</4>, un <5><meta http-equiv=\"refresh\"></5>, un <6><base></6> dinámico o un <7>style</7> dinámico, que se escribe con <8><9>style:</9></8>.",
+      "translation": "<0>Lo que la guarda no cubre</0> lo avisa el compilador con <1><2>FUD0915</2></1>: un <3>javascript:</3> escrito a mano, <4>srcdoc</4>, un <5><meta http-equiv=\"refresh\"></5>, un <6><base></6> dinámico o un <7>style</7> dinámico, que se escribe con <8><9>style:</9></8>.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 35
+    },
+    "283c3b17": {
+      "source": "<0>El resto de exports</0> (<1>browserDom</1>, <2>escapeText</2>, <3>escapeAttr</3>, <4>template</4>, los diffs de atributos y clases) los usa el código que genera el compilador.",
+      "translation": "<0>El resto de exports</0> (<1>browserDom</1>, <2>escapeText</2>, <3>escapeAttr</3>, <4>template</4>, los diffs de atributos y clases) los usa el código que genera el compilador.",
+      "where": "src/routes/docs/reference/dom.fud",
+      "at": 36
+    }
+  }
+}

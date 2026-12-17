@@ -1,0 +1,134 @@
+{
+  "routes/docs/cli/generate/showcase.fud": {
+    "39785300": {
+      "source": "Argumentos",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 3
+    },
+    "d2d6fa00": {
+      "source": "fudic generate showcase · Fudic",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 0
+    },
+    "5933eea1": {
+      "source": "fudic generate showcase escribe una página por componente con cada caso de su fixture. Todas sus opciones.",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 1
+    },
+    "e45558fe": {
+      "source": "En esta página",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 2
+    },
+    "2f00b1a7": {
+      "source": "Opciones",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 4
+    },
+    "31767fca": {
+      "source": "Ejemplos",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 5
+    },
+    "b3c5df28": {
+      "source": "Detalles",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 6
+    },
+    "6fcaa7d8": {
+      "source": "En la guía",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 7
+    },
+    "cee6ff39": {
+      "source": "fudic generate showcase",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 8
+    },
+    "61a559aa": {
+      "source": "Escribe una página por componente, con un bloque por cada caso de su fixture, y un índice. En un workspace, las páginas van en una app que usa la librería. En una app sola, van en <0>src/routes/showcase</0>.",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 9
+    },
+    "1f5eff2a": {
+      "source": "fudic generate showcase [<library>]",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 10
+    },
+    "4000a18e": {
+      "source": "Argumento",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 11
+    },
+    "70a70121": {
+      "source": "Qué es",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 12
+    },
+    "83af87b6": {
+      "source": "<library>",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 13
+    },
+    "953907e2": {
+      "source": "En un workspace, la librería que se enseña: <0>ui</0>.",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 14
+    },
+    "f7ab999a": {
+      "source": "Opción",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 15
+    },
+    "70d707ab": {
+      "source": "Qué hace",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 16
+    },
+    "2df15dd1": {
+      "source": "--app <name>",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 17
+    },
+    "e14ab57e": {
+      "source": "La app que enseña la librería. Por defecto, <0>showcase</0>. Si esa app no existe, la crea.",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 18
+    },
+    "7bc31a00": {
+      "source": "--dry-run",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 19
+    },
+    "895d66a4": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 20
+    },
+    "fd18c073": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 21
+    },
+    "135e1d99": {
+      "source": "fudic g showcase ui\nfudic g showcase",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 22
+    },
+    "4e9bbf51": {
+      "source": "Ejecuta los fixtures para saber qué enseñar, así que necesita las dependencias del proyecto instaladas.",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 23
+    },
+    "3289e76b": {
+      "source": "Cuando cambia un fixture, hay que volver a ejecutar el comando, que reescribe las páginas que generó. <0>fudic dev</0> no lo hace por su cuenta.",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 24
+    },
+    "ebe8b141": {
+      "source": "<0>Las props de cada caso</0>: el fixture del que sale cada bloque.",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 25
+    }
+  }
+}

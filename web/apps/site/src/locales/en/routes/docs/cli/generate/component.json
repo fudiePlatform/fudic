@@ -1,0 +1,229 @@
+{
+  "routes/docs/cli/generate/component.fud": {
+    "9fce0612": {
+      "source": "fudic generate component · Fudic",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 0
+    },
+    "26d4cf52": {
+      "source": "fudic generate component crea un componente en su carpeta, con su test unitario, sus criterios .fudspec y su fixture. Todas sus opciones.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 1
+    },
+    "3d90fe19": {
+      "source": "En esta página",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 2
+    },
+    "38840f2f": {
+      "source": "Argumentos",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 3
+    },
+    "6f560e37": {
+      "source": "Opciones",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 4
+    },
+    "22b83d67": {
+      "source": "Ejemplos",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 5
+    },
+    "1e463fdb": {
+      "source": "Lo que escribe",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 6
+    },
+    "a1a33dc7": {
+      "source": "En la guía",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 7
+    },
+    "4f6ed5f0": {
+      "source": "fudic generate component",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 8
+    },
+    "c77f3819": {
+      "source": "Crea una carpeta en <0>src/components</0> con el componente, su test unitario, sus criterios <1>.fudspec</1> y su fixture.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 9
+    },
+    "0bece0fe": {
+      "source": "fudic generate component <name>",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 10
+    },
+    "cf941aaa": {
+      "source": "Su alias es <0>fudic g c</0>.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 11
+    },
+    "b3c08e83": {
+      "source": "Argumento",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 12
+    },
+    "2d7d89a8": {
+      "source": "Qué es",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 13
+    },
+    "e2ad16df": {
+      "source": "<name>",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 14
+    },
+    "58fbe4a2": {
+      "source": "<0>button</0> se convierte en <1><shop-button></1> con el prefijo del proyecto. Un nombre con guion, como <2>shop-button</2>, se usa tal cual.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 15
+    },
+    "9c78f89c": {
+      "source": "Opción",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 16
+    },
+    "fec577b6": {
+      "source": "Qué hace",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 17
+    },
+    "77111ca9": {
+      "source": "--project <name>",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 18
+    },
+    "d315aa93": {
+      "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 19
+    },
+    "6f67b085": {
+      "source": "--dir <path>",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 20
+    },
+    "7f32fd64": {
+      "source": "Otra carpeta del proyecto, como <0>src/routes/blog/components</0>.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 21
+    },
+    "b7b6f9a4": {
+      "source": "--skip-test",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 22
+    },
+    "0bd2e827": {
+      "source": "Sin test unitario.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 23
+    },
+    "ffe70292": {
+      "source": "--skip-spec",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 24
+    },
+    "bade95c0": {
+      "source": "Sin <0>.fudspec</0> y sin fixture.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 25
+    },
+    "7bff404c": {
+      "source": "--slot",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 26
+    },
+    "d74fdd7d": {
+      "source": "Pone un <0><slot></0> en el markup, para que el componente pinte lo que le pongan dentro.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 27
+    },
+    "8c33cfe5": {
+      "source": "--no-style",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 28
+    },
+    "2f58cbaf": {
+      "source": "Sin <0><style></0>.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 29
+    },
+    "0f4d10a2": {
+      "source": "--in <file>",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 30
+    },
+    "12fbdc1e": {
+      "source": "Además lo enlaza desde esa página o ese layout, con su <0><link rel=\"component\"></0>. Se repite.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 31
+    },
+    "5d1ee7bf": {
+      "source": "--purpose <text>",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 32
+    },
+    "2e864525": {
+      "source": "Para qué sirve, en una frase. Es la primera línea de su <0><1>.fudlog</1></0>, la misma que escribe el MCP al crear un componente.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 33
+    },
+    "d3dc3517": {
+      "source": "--dry-run",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 34
+    },
+    "f20dee1e": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 35
+    },
+    "7b501f9e": {
+      "source": "--force",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 36
+    },
+    "5c81c936": {
+      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 37
+    },
+    "eda3309e": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 38
+    },
+    "41c2d2d1": {
+      "source": "fudic g component button --project ui\nfudic g c card --in src/routes/index.fud",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 39
+    },
+    "b7b9b493": {
+      "source": "fudic g component button --dry-run\ndry run — nothing written\n  create  src/components/shop-button/shop-button.fud\n  create  src/components/shop-button/shop-button.test.ts\n  create  src/components/shop-button/shop-button.fudspec\n  create  src/components/shop-button/shop-button.fixture.ts",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 40
+    },
+    "c29efade": {
+      "source": "El componente que escribe:",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 41
+    },
+    "b881f488": {
+      "source": "<head>\n  <style></style>\n</head>\n\n<shop-button>\n  <template shadowrootmode=\"open\">\n  </template>\n</shop-button>",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 42
+    },
+    "97f659d9": {
+      "source": "<0>Componentes</0>: qué es un componente y cómo se escribe.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 43
+    },
+    "40d61906": {
+      "source": "<0>Criterios</0>: el <1>.fudspec</1> y su fixture.",
+      "where": "src/routes/docs/cli/generate/component.fud",
+      "at": 44
+    }
+  }
+}

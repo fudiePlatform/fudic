@@ -1,0 +1,184 @@
+{
+  "routes/docs/cli/generate/form.fud": {
+    "50972219": {
+      "source": "--skip-test",
+      "translation": "--skip-test",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 19
+    },
+    "6cb7049c": {
+      "source": "fudic generate form · Fudic",
+      "translation": "fudic generate form · Fudic",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 0
+    },
+    "5dd93e26": {
+      "source": "fudic generate form crea un formulario en su .fudapi, con un campo obligatorio, y su test unitario. Todas sus opciones.",
+      "translation": "fudic generate form crea un formulario en su .fudapi, con un campo obligatorio, y su test unitario. Todas sus opciones.",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 1
+    },
+    "87cf4cf6": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 2
+    },
+    "39bebcdb": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 3
+    },
+    "5524656c": {
+      "source": "Opciones",
+      "translation": "Opciones",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 4
+    },
+    "59cf3775": {
+      "source": "Ejemplos",
+      "translation": "Ejemplos",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 5
+    },
+    "f51f8e8b": {
+      "source": "Lo que escribe",
+      "translation": "Lo que escribe",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 6
+    },
+    "47b9bcf7": {
+      "source": "En la guía",
+      "translation": "En la guía",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 7
+    },
+    "0a5f7a22": {
+      "source": "fudic generate form",
+      "translation": "fudic generate form",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 8
+    },
+    "55b17e45": {
+      "source": "Crea un formulario en <0>src/forms</0>, con un campo <1>name</1> obligatorio, y su test unitario. Añade al proyecto <2>@fudic/forms</2> y <3>@fudic/http</3>, con la que el formulario llama a su servidor, si no los tiene, y los instala.",
+      "translation": "Crea un formulario en <0>src/forms</0>, con un campo <1>name</1> obligatorio, y su test unitario. Añade al proyecto <2>@fudic/forms</2> y <3>@fudic/http</3>, con la que el formulario llama a su servidor, si no los tiene, y los instala.",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 9
+    },
+    "d1f66bea": {
+      "source": "fudic generate form <name>",
+      "translation": "fudic generate form <name>",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 10
+    },
+    "035d9050": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 11
+    },
+    "55b34785": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 12
+    },
+    "f8388640": {
+      "source": "<name>",
+      "translation": "<name>",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 13
+    },
+    "c798a833": {
+      "source": "<0>person</0> es <1>personForm</1> en <2>src/forms/person.fudapi</2>.",
+      "translation": "<0>person</0> es <1>personForm</1> en <2>src/forms/person.fudapi</2>.",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 14
+    },
+    "78c70f16": {
+      "source": "Opción",
+      "translation": "Opción",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 15
+    },
+    "ecb41ceb": {
+      "source": "Qué hace",
+      "translation": "Qué hace",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 16
+    },
+    "bad6c8db": {
+      "source": "--project <name>",
+      "translation": "--project <name>",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 17
+    },
+    "b03b9a6e": {
+      "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
+      "translation": "La app o la librería donde se crea. Por defecto, en la que estás.",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 18
+    },
+    "c8a3d836": {
+      "source": "Sin test unitario.",
+      "translation": "Sin test unitario.",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 20
+    },
+    "03d0ee1a": {
+      "source": "--dry-run",
+      "translation": "--dry-run",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 21
+    },
+    "cda89ed0": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 22
+    },
+    "6e811333": {
+      "source": "--force",
+      "translation": "--force",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 23
+    },
+    "3d64e27d": {
+      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "translation": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 24
+    },
+    "6f28539f": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 25
+    },
+    "5e3ebc14": {
+      "source": "fudic g form person\nfudic g form person --project web",
+      "translation": "fudic g form person\nfudic g form person --project web",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 26
+    },
+    "7ffb4040": {
+      "source": "El formulario que escribe <0>fudic g form person</0>:",
+      "translation": "El formulario que escribe <0>fudic g form person</0>:",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 27
+    },
+    "0f58686e": {
+      "source": "# Every field says its type, its rules and their texts; both ends take it from here.\nform personForm\n  name  str = \"\"\n    required  \"Name is required.\"",
+      "translation": "# Every field says its type, its rules and their texts; both ends take it from here.\nform personForm\n  name  str = \"\"\n    required  \"Name is required.\"",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 28
+    },
+    "e0725651": {
+      "source": "<0>El formulario</0>: una declaración para el navegador y el servidor.",
+      "translation": "<0>El formulario</0>: una declaración para el navegador y el servidor.",
+      "where": "src/routes/docs/cli/generate/form.fud",
+      "at": 29
+    }
+  }
+}

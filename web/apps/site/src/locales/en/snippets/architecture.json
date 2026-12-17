@@ -1,0 +1,904 @@
+{
+  "snippets/architecture.fud": {
+    "31633372": {
+      "source": "Su copia del formulario",
+      "where": "src/snippets/architecture.fud",
+      "at": 153
+    },
+    "64154134": {
+      "source": "Contenedor DI de la página",
+      "where": "src/snippets/architecture.fud",
+      "at": 157
+    },
+    "68824947": {
+      "source": "inject vía AsyncLocalStorage",
+      "where": "src/snippets/architecture.fud",
+      "at": 150
+    },
+    "05db2797": {
+      "source": "Un fichero .fud entra en el compilador y salen cuatro cosas: HTML con Declarative Shadow DOM, que pinta el servidor; un chunk por tag, solo de lo interactivo, para el navegador; solo el CSS que pinta cada página; y un contrato con el servidor del que se generan los dos lados.",
+      "where": "src/snippets/architecture.fud",
+      "at": 0
+    },
+    "0b7e0e79": {
+      "source": "reservas.fud",
+      "where": "src/snippets/architecture.fud",
+      "at": 1
+    },
+    "55e263d1": {
+      "source": "@code",
+      "where": "src/snippets/architecture.fud",
+      "at": 2
+    },
+    "362ff40f": {
+      "source": "<style>",
+      "where": "src/snippets/architecture.fud",
+      "at": 3
+    },
+    "6c08ed4d": {
+      "source": "<template>",
+      "where": "src/snippets/architecture.fud",
+      "at": 4
+    },
+    "04e24ab1": {
+      "source": "<link rel=server>",
+      "where": "src/snippets/architecture.fud",
+      "at": 5
+    },
+    "15d84a24": {
+      "source": "compilador",
+      "where": "src/snippets/architecture.fud",
+      "at": 6
+    },
+    "be2a78b7": {
+      "source": "el mismo que usa tu LLM",
+      "where": "src/snippets/architecture.fud",
+      "at": 7
+    },
+    "0ed79c8c": {
+      "source": "fudic_check",
+      "where": "src/snippets/architecture.fud",
+      "at": 8
+    },
+    "a77ab5c4": {
+      "source": "servidor",
+      "where": "src/snippets/architecture.fud",
+      "at": 9
+    },
+    "f1be280f": {
+      "source": "HTML con Declarative Shadow DOM",
+      "where": "src/snippets/architecture.fud",
+      "at": 10
+    },
+    "770e96ab": {
+      "source": "se ve antes de que cargue una línea de JavaScript",
+      "where": "src/snippets/architecture.fud",
+      "at": 11
+    },
+    "deddff86": {
+      "source": "navegador",
+      "where": "src/snippets/architecture.fud",
+      "at": 12
+    },
+    "19a72fdd": {
+      "source": "Un chunk por tag, solo de lo interactivo",
+      "where": "src/snippets/architecture.fud",
+      "at": 13
+    },
+    "f4c50f1c": {
+      "source": "lo que no tiene estado ni eventos no envía nada",
+      "where": "src/snippets/architecture.fud",
+      "at": 14
+    },
+    "430d407b": {
+      "source": "Solo el CSS que pinta cada página",
+      "where": "src/snippets/architecture.fud",
+      "at": 15
+    },
+    "917b2bf8": {
+      "source": "hojas adoptadas, compartidas entre componentes",
+      "where": "src/snippets/architecture.fud",
+      "at": 16
+    },
+    "76f4ffdc": {
+      "source": "servidor y navegador",
+      "where": "src/snippets/architecture.fud",
+      "at": 17
+    },
+    "acf60a49": {
+      "source": "Un contrato con el servidor",
+      "where": "src/snippets/architecture.fud",
+      "at": 18
+    },
+    "077ca0f9": {
+      "source": "handlers y stubs generados; mañana, otros lenguajes",
+      "where": "src/snippets/architecture.fud",
+      "at": 19
+    },
+    "930a9355": {
+      "source": "Todo sale preparado para la CSP: hashes en lo que se pinta una vez, nonce en cada petición.",
+      "where": "src/snippets/architecture.fud",
+      "at": 20
+    },
+    "dec4ea02": {
+      "source": "se ve antes de que cargue una línea de JS",
+      "where": "src/snippets/architecture.fud",
+      "at": 21
+    },
+    "1673438b": {
+      "source": "Un chunk por tag, solo lo interactivo",
+      "where": "src/snippets/architecture.fud",
+      "at": 22
+    },
+    "ea1a2b8f": {
+      "source": "sin estado ni eventos, no envía nada",
+      "where": "src/snippets/architecture.fud",
+      "at": 23
+    },
+    "226e0d5c": {
+      "source": "en hojas adoptadas y compartidas",
+      "where": "src/snippets/architecture.fud",
+      "at": 24
+    },
+    "6fc57181": {
+      "source": "genera los dos lados; mañana, otros lenguajes",
+      "where": "src/snippets/architecture.fud",
+      "at": 25
+    },
+    "5ef15038": {
+      "source": "Todo sale preparado para la CSP: hashes en lo",
+      "where": "src/snippets/architecture.fud",
+      "at": 26
+    },
+    "f805bfd6": {
+      "source": "estático, nonce en cada petición.",
+      "where": "src/snippets/architecture.fud",
+      "at": 27
+    },
+    "d13b2628": {
+      "source": "Dos filas. En ssg, render se ejecuta una vez en el build y el servidor sirve el fichero con un 103 y después un 200 o un 304. En ssr, el servidor manda el 103, ejecuta load y render, y envía el HTML en streaming. En los dos casos el navegador recibe HTML ya pintado.",
+      "where": "src/snippets/architecture.fud",
+      "at": 28
+    },
+    "95817bce": {
+      "source": "En el build",
+      "where": "src/snippets/architecture.fud",
+      "at": 29
+    },
+    "e4cc4bb8": {
+      "source": "una vez, antes de desplegar",
+      "where": "src/snippets/architecture.fud",
+      "at": 30
+    },
+    "3f3732e4": {
+      "source": "En el servidor",
+      "where": "src/snippets/architecture.fud",
+      "at": 31
+    },
+    "bb785bb9": {
+      "source": "sirve las dos, con su 103",
+      "where": "src/snippets/architecture.fud",
+      "at": 32
+    },
+    "c7e2598a": {
+      "source": "Navegador",
+      "where": "src/snippets/architecture.fud",
+      "at": 33
+    },
+    "3518e0b8": {
+      "source": "lo recibe pintado",
+      "where": "src/snippets/architecture.fud",
+      "at": 34
+    },
+    "873b57a3": {
+      "source": "ssg",
+      "where": "src/snippets/architecture.fud",
+      "at": 35
+    },
+    "47037cd2": {
+      "source": "estática",
+      "where": "src/snippets/architecture.fud",
+      "at": 36
+    },
+    "a0e9bc27": {
+      "source": "ssr",
+      "where": "src/snippets/architecture.fud",
+      "at": 37
+    },
+    "8a2cc10a": {
+      "source": "por petición",
+      "where": "src/snippets/architecture.fud",
+      "at": 38
+    },
+    "5ec5f1db": {
+      "source": "render(ctx)",
+      "where": "src/snippets/architecture.fud",
+      "at": 39
+    },
+    "5b9d80e1": {
+      "source": "index.html",
+      "where": "src/snippets/architecture.fud",
+      "at": 40
+    },
+    "37b355ec": {
+      "source": "ETag",
+      "where": "src/snippets/architecture.fud",
+      "at": 41
+    },
+    "6b9a4b89": {
+      "source": "200, o 304 sin cuerpo",
+      "where": "src/snippets/architecture.fud",
+      "at": 42
+    },
+    "dbd17a34": {
+      "source": "se ve sin JavaScript",
+      "where": "src/snippets/architecture.fud",
+      "at": 43
+    },
+    "58dbf6e7": {
+      "source": "solo se compila",
+      "where": "src/snippets/architecture.fud",
+      "at": 44
+    },
+    "137b2308": {
+      "source": "load",
+      "where": "src/snippets/architecture.fud",
+      "at": 45
+    },
+    "8daed559": {
+      "source": "streaming",
+      "where": "src/snippets/architecture.fud",
+      "at": 46
+    },
+    "5308cf69": {
+      "source": "se pinta según llega",
+      "where": "src/snippets/architecture.fud",
+      "at": 47
+    },
+    "3a3d1cdd": {
+      "source": "Dos columnas. En ssg, render se ejecuta una vez en el build y el servidor sirve el fichero con un 103 y después un 200 o un 304. En ssr, el servidor manda el 103, ejecuta load y render, y envía el HTML en streaming. En los dos casos el navegador recibe HTML ya pintado.",
+      "where": "src/snippets/architecture.fud",
+      "at": 48
+    },
+    "71a86645": {
+      "source": "una vez",
+      "where": "src/snippets/architecture.fud",
+      "at": 49
+    },
+    "8c30d1de": {
+      "source": "Servidor",
+      "where": "src/snippets/architecture.fud",
+      "at": 50
+    },
+    "ebfb7517": {
+      "source": "sirve las dos",
+      "where": "src/snippets/architecture.fud",
+      "at": 51
+    },
+    "ea749713": {
+      "source": "lo recibe",
+      "where": "src/snippets/architecture.fud",
+      "at": 52
+    },
+    "96764eaf": {
+      "source": "200, o 304",
+      "where": "src/snippets/architecture.fud",
+      "at": 53
+    },
+    "0bf02a20": {
+      "source": "sin cuerpo",
+      "where": "src/snippets/architecture.fud",
+      "at": 54
+    },
+    "90139ae9": {
+      "source": "se ve sin JS",
+      "where": "src/snippets/architecture.fud",
+      "at": 55
+    },
+    "946c71bb": {
+      "source": "según llega",
+      "where": "src/snippets/architecture.fud",
+      "at": 56
+    },
+    "b6603a0f": {
+      "source": "La ruta avanza por una vía con tres agujas. Primera: si load declara el modo, sale a lo declarado. Segunda: si no tiene parámetros, sale a ssg. Tercera: si exporta paths, sale a ssg con una página por valor. Si no, llega al final de la vía y se pinta en cada petición.",
+      "where": "src/snippets/architecture.fud",
+      "at": 57
+    },
+    "0d809373": {
+      "source": "ruta",
+      "where": "src/snippets/architecture.fud",
+      "at": 58
+    },
+    "7592ed0b": {
+      "source": "¿load declara el modo?",
+      "where": "src/snippets/architecture.fud",
+      "at": 59
+    },
+    "7ddeb472": {
+      "source": "¿tiene parámetros?",
+      "where": "src/snippets/architecture.fud",
+      "at": 60
+    },
+    "27e52644": {
+      "source": "¿exporta paths?",
+      "where": "src/snippets/architecture.fud",
+      "at": 61
+    },
+    "555d85ab": {
+      "source": "sí",
+      "where": "src/snippets/architecture.fud",
+      "at": 62
+    },
+    "07d5f087": {
+      "source": "no",
+      "where": "src/snippets/architecture.fud",
+      "at": 63
+    },
+    "df124aa8": {
+      "source": "lo declarado",
+      "where": "src/snippets/architecture.fud",
+      "at": 64
+    },
+    "afc1f6df": {
+      "source": "ssg, una por valor",
+      "where": "src/snippets/architecture.fud",
+      "at": 65
+    },
+    "36bf99af": {
+      "source": "en cada petición",
+      "where": "src/snippets/architecture.fud",
+      "at": 66
+    },
+    "3453c28f": {
+      "source": "La ruta baja por una vía con tres agujas. Primera: si load declara el modo, sale a lo declarado. Segunda: si no tiene parámetros, sale a ssg. Tercera: si exporta paths, sale a ssg con una página por valor. Si no, llega al final de la vía y se pinta en cada petición.",
+      "where": "src/snippets/architecture.fud",
+      "at": 67
+    },
+    "6f881e25": {
+      "source": "Línea de tiempo de una petición ssr. El servidor manda el 103 nada más llegar la petición, y el navegador empieza a pedir CSS, fuentes y runtime mientras corre load. Cuando load termina sale la cabecera con el status, y el HTML llega en trozos que el navegador pinta según llegan. Al final llegan los campos later de await.",
+      "where": "src/snippets/architecture.fud",
+      "at": 68
+    },
+    "0585ba4f": {
+      "source": "petición",
+      "where": "src/snippets/architecture.fud",
+      "at": 69
+    },
+    "40da0ad2": {
+      "source": "ya pide CSS, fuentes y runtime",
+      "where": "src/snippets/architecture.fud",
+      "at": 70
+    },
+    "5dbde28e": {
+      "source": "head: el status ya está decidido",
+      "where": "src/snippets/architecture.fud",
+      "at": 71
+    },
+    "b67368b3": {
+      "source": "HTML en trozos",
+      "where": "src/snippets/architecture.fud",
+      "at": 72
+    },
+    "56d282de": {
+      "source": "pinta según llega",
+      "where": "src/snippets/architecture.fud",
+      "at": 73
+    },
+    "a5ef09b9": {
+      "source": "later (@await)",
+      "where": "src/snippets/architecture.fud",
+      "at": 74
+    },
+    "b0cbc05e": {
+      "source": "rellena los huecos",
+      "where": "src/snippets/architecture.fud",
+      "at": 75
+    },
+    "8662bb1a": {
+      "source": "tiempo",
+      "where": "src/snippets/architecture.fud",
+      "at": 76
+    },
+    "955b9bab": {
+      "source": "Línea de tiempo de una petición ssr, de arriba abajo. El servidor manda el 103 nada más llegar la petición, y el navegador empieza a pedir CSS, fuentes y runtime mientras corre load. Cuando load termina sale la cabecera con el status, y el HTML llega en trozos que el navegador pinta según llegan. Al final llegan los campos later de await.",
+      "where": "src/snippets/architecture.fud",
+      "at": 77
+    },
+    "e3f85f53": {
+      "source": "ya pide CSS, fuentes",
+      "where": "src/snippets/architecture.fud",
+      "at": 78
+    },
+    "13b98096": {
+      "source": "y runtime",
+      "where": "src/snippets/architecture.fud",
+      "at": 79
+    },
+    "c01cd0b7": {
+      "source": "head: el status ya",
+      "where": "src/snippets/architecture.fud",
+      "at": 80
+    },
+    "451359c8": {
+      "source": "está decidido",
+      "where": "src/snippets/architecture.fud",
+      "at": 81
+    },
+    "21997b6b": {
+      "source": "en trozos",
+      "where": "src/snippets/architecture.fud",
+      "at": 82
+    },
+    "7547a066": {
+      "source": "pinta según",
+      "where": "src/snippets/architecture.fud",
+      "at": 83
+    },
+    "e575866b": {
+      "source": "llega",
+      "where": "src/snippets/architecture.fud",
+      "at": 84
+    },
+    "3aecc485": {
+      "source": "Una página de reservas: la cabecera y la carta son N1, solo HTML. El selector de comensales y el calendario son N3, con data-fud-id 0 y 1; el calendario se hidrata al cargar. Al final del documento van los bloques JSON con su estado, que no ejecutan nada.",
+      "where": "src/snippets/architecture.fud",
+      "at": 85
+    },
+    "28adc058": {
+      "source": "/reservas/42",
+      "where": "src/snippets/architecture.fud",
+      "at": 86
+    },
+    "1de959b8": {
+      "source": "Casa Lola",
+      "where": "src/snippets/architecture.fud",
+      "at": 87
+    },
+    "8bff3f05": {
+      "source": "Carta · Reservas · Contacto",
+      "where": "src/snippets/architecture.fud",
+      "at": 88
+    },
+    "f444e269": {
+      "source": "<site-header> N1",
+      "where": "src/snippets/architecture.fud",
+      "at": 89
+    },
+    "b03c43c1": {
+      "source": "<menu-list> N1",
+      "where": "src/snippets/architecture.fud",
+      "at": 90
+    },
+    "20c88930": {
+      "source": "Arroz negro",
+      "where": "src/snippets/architecture.fud",
+      "at": 91
+    },
+    "3f225d81": {
+      "source": "Croquetas de jamón",
+      "where": "src/snippets/architecture.fud",
+      "at": 92
+    },
+    "763d6a97": {
+      "source": "Pulpo a la brasa",
+      "where": "src/snippets/architecture.fud",
+      "at": 93
+    },
+    "238fce7a": {
+      "source": "Tarta de queso",
+      "where": "src/snippets/architecture.fud",
+      "at": 94
+    },
+    "a1059e76": {
+      "source": "<party-size> N3",
+      "where": "src/snippets/architecture.fud",
+      "at": 95
+    },
+    "932ee881": {
+      "source": "Comensales",
+      "where": "src/snippets/architecture.fud",
+      "at": 96
+    },
+    "8e7b761f": {
+      "source": "data-fud-id=\"0\"",
+      "where": "src/snippets/architecture.fud",
+      "at": 97
+    },
+    "8fe85b8e": {
+      "source": "<date-picker> N3",
+      "where": "src/snippets/architecture.fud",
+      "at": 98
+    },
+    "a1dc5a01": {
+      "source": "al cargar",
+      "where": "src/snippets/architecture.fud",
+      "at": 99
+    },
+    "bd6111e5": {
+      "source": "Sábado 17, 21:00",
+      "where": "src/snippets/architecture.fud",
+      "at": 100
+    },
+    "e20a407c": {
+      "source": "data-fud-id=\"1\"",
+      "where": "src/snippets/architecture.fud",
+      "at": 101
+    },
+    "ea2b6c4f": {
+      "source": "al final del HTML",
+      "where": "src/snippets/architecture.fud",
+      "at": 102
+    },
+    "e8d8cd3e": {
+      "source": "fud-state",
+      "where": "src/snippets/architecture.fud",
+      "at": 103
+    },
+    "694cd252": {
+      "source": "estado por posición",
+      "where": "src/snippets/architecture.fud",
+      "at": 104
+    },
+    "0bc57fba": {
+      "source": "fud-tree",
+      "where": "src/snippets/architecture.fud",
+      "at": 105
+    },
+    "815d4bfb": {
+      "source": "tag → tags hijos",
+      "where": "src/snippets/architecture.fud",
+      "at": 106
+    },
+    "69ac6f89": {
+      "source": "fud-bus",
+      "where": "src/snippets/architecture.fud",
+      "at": 107
+    },
+    "153476e1": {
+      "source": "quién escucha a quién",
+      "where": "src/snippets/architecture.fud",
+      "at": 108
+    },
+    "c2ede86e": {
+      "source": "fud-ioc",
+      "where": "src/snippets/architecture.fud",
+      "at": 109
+    },
+    "7fb94fa1": {
+      "source": "valores del DI",
+      "where": "src/snippets/architecture.fud",
+      "at": 110
+    },
+    "f308724b": {
+      "source": "fud-route",
+      "where": "src/snippets/architecture.fud",
+      "at": 111
+    },
+    "4234a501": {
+      "source": "la parte de la ruta",
+      "where": "src/snippets/architecture.fud",
+      "at": 112
+    },
+    "c79b3602": {
+      "source": "fud-eager",
+      "where": "src/snippets/architecture.fud",
+      "at": 113
+    },
+    "1c401020": {
+      "source": "qué va al cargar",
+      "where": "src/snippets/architecture.fud",
+      "at": 114
+    },
+    "34647af4": {
+      "source": "fud-data",
+      "where": "src/snippets/architecture.fud",
+      "at": 115
+    },
+    "91364b5f": {
+      "source": "los datos de la ruta",
+      "where": "src/snippets/architecture.fud",
+      "at": 116
+    },
+    "332c3338": {
+      "source": "Una página de reservas: la cabecera y la carta son N1, solo HTML. El selector de comensales y el calendario son N3, con data-fud-id 0 y 1; el calendario se hidrata al cargar. Debajo, los bloques JSON con su estado que van al final del documento y no ejecutan nada.",
+      "where": "src/snippets/architecture.fud",
+      "at": 117
+    },
+    "268dfc38": {
+      "source": "Croquetas",
+      "where": "src/snippets/architecture.fud",
+      "at": 118
+    },
+    "d357d065": {
+      "source": "Pulpo",
+      "where": "src/snippets/architecture.fud",
+      "at": 119
+    },
+    "d1670873": {
+      "source": "Cuatro fotogramas de la misma página. Uno: se ve y se lee, sin JavaScript. Dos: fudic-main.js escucha en captura, y el calendario, que va al cargar, ya está hidratado. Tres: el selector de comensales entra en el viewport y su chunk baja en idle. Cuatro: primer clic; se cancela, se hidratan los hijos antes que el padre y se repite el clic.",
+      "where": "src/snippets/architecture.fud",
+      "at": 120
+    },
+    "e95b35e2": {
+      "source": "comensales",
+      "where": "src/snippets/architecture.fud",
+      "at": 121
+    },
+    "12ab3ddf": {
+      "source": "calendario",
+      "where": "src/snippets/architecture.fud",
+      "at": 122
+    },
+    "1ae0b47b": {
+      "source": "1. Se ve y se lee",
+      "where": "src/snippets/architecture.fud",
+      "at": 123
+    },
+    "836ba7f3": {
+      "source": "Declarative Shadow DOM",
+      "where": "src/snippets/architecture.fud",
+      "at": 124
+    },
+    "36d6feeb": {
+      "source": "pintado, sin JavaScript.",
+      "where": "src/snippets/architecture.fud",
+      "at": 125
+    },
+    "fa7b9fb2": {
+      "source": "2. Escucha",
+      "where": "src/snippets/architecture.fud",
+      "at": 126
+    },
+    "684584f7": {
+      "source": "fudic-main.js escucha en",
+      "where": "src/snippets/architecture.fud",
+      "at": 127
+    },
+    "1cdf058d": {
+      "source": "captura, sin descargar nada.",
+      "where": "src/snippets/architecture.fud",
+      "at": 128
+    },
+    "2b611b8a": {
+      "source": "El calendario ya despierta.",
+      "where": "src/snippets/architecture.fud",
+      "at": 129
+    },
+    "8f372154": {
+      "source": "3. Calienta",
+      "where": "src/snippets/architecture.fud",
+      "at": 130
+    },
+    "c2209412": {
+      "source": "Entra en el viewport:",
+      "where": "src/snippets/architecture.fud",
+      "at": 131
+    },
+    "7e50e410": {
+      "source": "el chunk de su tag",
+      "where": "src/snippets/architecture.fud",
+      "at": 132
+    },
+    "c7d99867": {
+      "source": "baja en segundo plano.",
+      "where": "src/snippets/architecture.fud",
+      "at": 133
+    },
+    "f55f43c7": {
+      "source": "4. Primer gesto",
+      "where": "src/snippets/architecture.fud",
+      "at": 134
+    },
+    "ff4b313d": {
+      "source": "Cancela el clic, hidrata",
+      "where": "src/snippets/architecture.fud",
+      "at": 135
+    },
+    "050149c4": {
+      "source": "los hijos antes que el",
+      "where": "src/snippets/architecture.fud",
+      "at": 136
+    },
+    "81fdd1c4": {
+      "source": "padre y repite el clic.",
+      "where": "src/snippets/architecture.fud",
+      "at": 137
+    },
+    "19e1183e": {
+      "source": "Cuatro fotogramas de la misma página. Uno: se ve y se lee, sin JavaScript. Dos: fudic-main.js escucha en captura, y el calendario, que va al cargar, ya está hidratado. Tres: el selector de comensales entra en el viewport y su chunk baja en segundo plano. Cuatro: primer clic; se cancela, se hidratan los hijos antes que el padre y se repite el clic.",
+      "where": "src/snippets/architecture.fud",
+      "at": 138
+    },
+    "9de670e8": {
+      "source": "captura, sin descargar.",
+      "where": "src/snippets/architecture.fud",
+      "at": 139
+    },
+    "dcd00622": {
+      "source": "Entra en el viewport: el",
+      "where": "src/snippets/architecture.fud",
+      "at": 140
+    },
+    "27c9c216": {
+      "source": "chunk de su tag baja en",
+      "where": "src/snippets/architecture.fud",
+      "at": 141
+    },
+    "807881bd": {
+      "source": "segundo plano.",
+      "where": "src/snippets/architecture.fud",
+      "at": 142
+    },
+    "affe4a15": {
+      "source": "Cancela el clic, hidrata los",
+      "where": "src/snippets/architecture.fud",
+      "at": 143
+    },
+    "77cbc8de": {
+      "source": "hijos antes que el padre",
+      "where": "src/snippets/architecture.fud",
+      "at": 144
+    },
+    "063b7dd2": {
+      "source": "y repite el clic.",
+      "where": "src/snippets/architecture.fud",
+      "at": 145
+    },
+    "f659e4b0": {
+      "source": "Servidor y navegador, cada uno con su contenedor de DI, su copia del formulario y sus reglas. Por el cable, del servidor al navegador viajan el HTML con fud-ioc, los resultados y el aviso de invalidar; del navegador al servidor, llamadas binarias firmadas. Debajo, el .fudapi del que salen los dos lados.",
+      "where": "src/snippets/architecture.fud",
+      "at": 146
+    },
+    "af71f3a9": {
+      "source": "una petición, un contenedor",
+      "where": "src/snippets/architecture.fud",
+      "at": 147
+    },
+    "d69ab70c": {
+      "source": "una página, un contenedor",
+      "where": "src/snippets/architecture.fud",
+      "at": 148
+    },
+    "31060f1c": {
+      "source": "Contenedor DI de la petición",
+      "where": "src/snippets/architecture.fud",
+      "at": 149
+    },
+    "48962af1": {
+      "source": "Handlers en src/server",
+      "where": "src/snippets/architecture.fud",
+      "at": 151
+    },
+    "55bcfb48": {
+      "source": "nunca llegan al navegador",
+      "where": "src/snippets/architecture.fud",
+      "at": 152
+    },
+    "caae056b": {
+      "source": "reglas que fallan: 400",
+      "where": "src/snippets/architecture.fud",
+      "at": 154
+    },
+    "3a8750eb": {
+      "source": "load y la sesión",
+      "where": "src/snippets/architecture.fud",
+      "at": 155
+    },
+    "388ddeb9": {
+      "source": "cookie HttpOnly: Fudic es un BFF",
+      "where": "src/snippets/architecture.fud",
+      "at": 156
+    },
+    "0fba2408": {
+      "source": "rehecho desde fud-ioc",
+      "where": "src/snippets/architecture.fud",
+      "at": 158
+    },
+    "1b993e2f": {
+      "source": "Stubs generados",
+      "where": "src/snippets/architecture.fud",
+      "at": 159
+    },
+    "dfa2f0a3": {
+      "source": "search('{' q '}'), por su nombre",
+      "where": "src/snippets/architecture.fud",
+      "at": 160
+    },
+    "c1b1b303": {
+      "source": "Formulario y controles N3",
+      "where": "src/snippets/architecture.fud",
+      "at": 161
+    },
+    "8889ca44": {
+      "source": "reglas que fallan: no sale",
+      "where": "src/snippets/architecture.fud",
+      "at": 162
+    },
+    "5e8529e8": {
+      "source": "task()",
+      "where": "src/snippets/architecture.fud",
+      "at": 163
+    },
+    "03308359": {
+      "source": "un get cancela; mutaciones en cola",
+      "where": "src/snippets/architecture.fud",
+      "at": 164
+    },
+    "c7fd9514": {
+      "source": "HTML + fud-ioc",
+      "where": "src/snippets/architecture.fud",
+      "at": 165
+    },
+    "afb36625": {
+      "source": "valores, no instancias",
+      "where": "src/snippets/architecture.fud",
+      "at": 166
+    },
+    "215d8582": {
+      "source": "application/fud+bin",
+      "where": "src/snippets/architecture.fud",
+      "at": 167
+    },
+    "e9da5f65": {
+      "source": "firmada con fud-sig",
+      "where": "src/snippets/architecture.fud",
+      "at": 168
+    },
+    "4038ed68": {
+      "source": "resultado o problem+fud",
+      "where": "src/snippets/architecture.fud",
+      "at": 169
+    },
+    "92bf90ef": {
+      "source": "412 si la firma no cuadra",
+      "where": "src/snippets/architecture.fud",
+      "at": 170
+    },
+    "7c7709f7": {
+      "source": "invalidates",
+      "where": "src/snippets/architecture.fud",
+      "at": 171
+    },
+    "8d817d46": {
+      "source": "la página vuelve a pedir su data",
+      "where": "src/snippets/architecture.fud",
+      "at": 172
+    },
+    "f042234b": {
+      "source": "genera los handlers",
+      "where": "src/snippets/architecture.fud",
+      "at": 173
+    },
+    "8b4bd7b4": {
+      "source": "genera los stubs",
+      "where": "src/snippets/architecture.fud",
+      "at": 174
+    },
+    "bbb7c987": {
+      "source": ".fudapi",
+      "where": "src/snippets/architecture.fud",
+      "at": 175
+    },
+    "7da2daf4": {
+      "source": "el contrato: tipos, reglas, funciones y formularios. Hoy TypeScript; en camino, otros lenguajes.",
+      "where": "src/snippets/architecture.fud",
+      "at": 176
+    },
+    "7fafc24c": {
+      "source": "Arriba el servidor y abajo el navegador, cada uno con su contenedor de DI, su copia del formulario y sus reglas. Por el cable, del servidor al navegador bajan el HTML con fud-ioc, los resultados y el aviso de invalidar; del navegador al servidor suben llamadas binarias firmadas. Al final, el .fudapi del que salen los dos lados.",
+      "where": "src/snippets/architecture.fud",
+      "at": 177
+    },
+    "27695ef5": {
+      "source": "el contrato: tipos, reglas, funciones y formularios.",
+      "where": "src/snippets/architecture.fud",
+      "at": 178
+    },
+    "e78f7fdb": {
+      "source": "Hoy TypeScript; en camino, otros lenguajes.",
+      "where": "src/snippets/architecture.fud",
+      "at": 179
+    }
+  }
+}

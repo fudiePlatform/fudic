@@ -1,0 +1,109 @@
+{
+  "routes/docs/coming-from.fud": {
+    "bc9c0c0e": {
+      "source": "Vienes de otro framework · Fudic",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 0
+    },
+    "74a3f6ac": {
+      "source": "Si trabajas con React, Angular, Vue o Web Components, casi todo lo de Fudic tiene un equivalente en lo que ya conoces. Una página por framework, con cada concepto traducido y enlazado a su capítulo.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 1
+    },
+    "2f3786b6": {
+      "source": "En esta página",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 2
+    },
+    "622075df": {
+      "source": "Elige el tuyo",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 3
+    },
+    "cec3bd55": {
+      "source": "Lo que cambia para todos",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 4
+    },
+    "3bde052b": {
+      "source": "El estándar, en MDN",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 5
+    },
+    "3963f0c8": {
+      "source": "Vienes de otro framework",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 6
+    },
+    "6e439598": {
+      "source": "Si trabajas con React, Angular, Vue o Web Components, casi todo lo de Fudic tiene un equivalente en lo que ya conoces. Cada página de esta sección traduce los conceptos de un framework y enlaza al capítulo que explica cada uno.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 7
+    },
+    "8a2f8d3c": {
+      "source": "<0>Vienes de React</0>: JSX, hooks, Context y Next.js, escritos en Fudic.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 8
+    },
+    "3475b2d9": {
+      "source": "<0>Vienes de Angular</0>: el más cercano, con el mismo control de flujo, los mismos signals y la misma inyección de dependencias.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 9
+    },
+    "defad50a": {
+      "source": "<0>Vienes de Vue</0>: componentes de fichero único, como en Vue, con el shadow DOM en lugar de <1>scoped</1>.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 10
+    },
+    "7ac25935": {
+      "source": "<0>Vienes de Web Components</0>: lo que hoy escribes a mano, en nativo o con Lit, y Fudic escribe por ti.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 11
+    },
+    "92a9a9b1": {
+      "source": "Vengas de donde vengas, hay cuatro ideas nuevas:",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 12
+    },
+    "b6867a21": {
+      "source": "<0>El HTML llega pintado.</0> Cada componente sale del servidor como <1>Declarative Shadow DOM</1>, y el navegador lo muestra antes de cargar una línea de JavaScript.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 13
+    },
+    "140d3848": {
+      "source": "<0>Cada componente se hidrata por su cuenta.</0> Un componente descarga su código cuando entra en pantalla y se activa en su primera interacción. Uno sin estado ni eventos no descarga nada. Lo explica <1>Hidratación</1>.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 14
+    },
+    "ba71f2c4": {
+      "source": "<0>No hay router en el navegador.</0> Cada página es un documento completo, y se navega con un <1><a href></1> estándar. Lo explica <2>Navegar</2>.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 15
+    },
+    "089c9d31": {
+      "source": "<0>La vista rellena huecos.</0> Una expresión de la plantilla admite una lista cerrada de operaciones, para que la misma vista se pueda pintar en servidores de otros lenguajes. La lógica va en el <1>@code</1>. Lo explica <2>La vista rellena huecos</2>.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 16
+    },
+    "8d83bc74": {
+      "source": "Lo demás es estándar: el markup es HTML, los estilos son CSS y el código es TypeScript.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 17
+    },
+    "5345f3fa": {
+      "source": "<0>Web Components</0>: los estándares sobre los que se construye cada componente de Fudic.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 18
+    },
+    "235b5738": {
+      "source": "<0>Declarative Shadow DOM</0>: el shadow DOM escrito en HTML, que el servidor puede enviar.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 19
+    },
+    "3ee8d28e": {
+      "source": "<0>Using custom elements</0>: el tag propio de cada componente.",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 20
+    }
+  }
+}

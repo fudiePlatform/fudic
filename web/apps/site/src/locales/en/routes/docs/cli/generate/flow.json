@@ -1,0 +1,149 @@
+{
+  "routes/docs/cli/generate/flow.fud": {
+    "e9dbbdb7": {
+      "source": "fudic generate flow · Fudic",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 0
+    },
+    "003e9b57": {
+      "source": "fudic generate flow escribe los criterios .fudspec de un flujo entre páginas, y su fixture. Todas sus opciones.",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 1
+    },
+    "30e3b2d9": {
+      "source": "En esta página",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 2
+    },
+    "d2cab39e": {
+      "source": "Argumentos",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 3
+    },
+    "fcd457be": {
+      "source": "Opciones",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 4
+    },
+    "2770827d": {
+      "source": "Ejemplos",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 5
+    },
+    "31842f8f": {
+      "source": "Lo que escribe",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 6
+    },
+    "99877d78": {
+      "source": "Detalles",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 7
+    },
+    "5f9f2f1b": {
+      "source": "En la guía",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 8
+    },
+    "54ac32da": {
+      "source": "fudic generate flow",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 9
+    },
+    "4a3f45f7": {
+      "source": "Escribe en <0>src/flows/<name>.fudspec</0> los criterios de un flujo entre páginas, y su fixture. El fixture todavía no sustituye ningún servicio.",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 10
+    },
+    "719c86ec": {
+      "source": "fudic generate flow <name>",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 11
+    },
+    "1eda86b5": {
+      "source": "Argumento",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 12
+    },
+    "03e90718": {
+      "source": "Qué es",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 13
+    },
+    "239f8e85": {
+      "source": "<name>",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 14
+    },
+    "3664712e": {
+      "source": "Palabras en minúscula unidas por guiones: <0>sign-up</0>.",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 15
+    },
+    "8a92d755": {
+      "source": "Opción",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 16
+    },
+    "1e8012c9": {
+      "source": "Qué hace",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 17
+    },
+    "a210adb7": {
+      "source": "--project <name>",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 18
+    },
+    "012d7eff": {
+      "source": "La app donde se crea. Por defecto, en la que estás.",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 19
+    },
+    "93bab2c6": {
+      "source": "--dry-run",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 20
+    },
+    "870fce67": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 21
+    },
+    "d58b3803": {
+      "source": "--force",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 22
+    },
+    "9a1b55b9": {
+      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 23
+    },
+    "09fe639c": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 24
+    },
+    "a9ecc7c6": {
+      "source": "fudic g flow sign-up\nfudic g flow checkout --project web",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 25
+    },
+    "b15f9f35": {
+      "source": "fudic g flow checkout --dry-run\ndry run — nothing written\n  create  src/flows/checkout.fudspec\n  create  src/flows/checkout.fixture.ts",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 26
+    },
+    "a5c514b3": {
+      "source": "Cada criterio se ejecuta contra el servidor real. Si el fixture declara un grupo de servicios, esos servicios se sustituyen por otros en memoria.",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 27
+    },
+    "504866b2": {
+      "source": "<0>Páginas y flujos</0>: cómo se escribe un <1>flow</1>.",
+      "where": "src/routes/docs/cli/generate/flow.fud",
+      "at": 28
+    }
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "routes/docs/deploy/connectors/write.fud": {
+    "12555684": {
+      "source": "<0><1>dryRun</1></0> es <2>fudic deploy --dry-run</2>. El conector dice qué publicaría y no publica nada.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 42
+    },
+    "67762736": {
+      "source": "<0>Unas opciones que el <1>schema</1> del conector no admite</0> son <2><3>FUD0725</3></2>, con su ruta.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 79
+    },
+    "f2b893a0": {
+      "source": "Escribir un conector · Fudic",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 0
+    },
+    "6c2b8e60": {
+      "source": "Un conector de Fudic es un paquete de npm que exporta un objeto connector. Esta página escribe uno entero, que publica en una carpeta y la sirve con Node: cada fichero, su test y cada comando con su salida.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 1
+    },
+    "6dfc5859": {
+      "source": "En esta página",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 2
+    },
+    "1204d250": {
+      "source": "El paquete",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 3
+    },
+    "d09eeac6": {
+      "source": "El conector",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 4
+    },
+    "52b5aea6": {
+      "source": "Sus opciones",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 5
+    },
+    "83faf1a5": {
+      "source": "Preparar",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 6
+    },
+    "d2a1bcd6": {
+      "source": "El servidor de la app",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 7
+    },
+    "454780a4": {
+      "source": "La preview",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 8
+    },
+    "b3e595a1": {
+      "source": "Publicar y deshacer",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 9
+    },
+    "bb1d345d": {
+      "source": "Lo que escribe fudic add",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 10
+    },
+    "d0f27a38": {
+      "source": "Probarlo",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 11
+    },
+    "a919aeb6": {
+      "source": "Usarlo en una app",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 12
+    },
+    "561dd583": {
+      "source": "Versiones del contrato",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 13
+    },
+    "b1387414": {
+      "source": "Lo que puede hacer un conector",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 14
+    },
+    "257438a4": {
+      "source": "Las reglas",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 15
+    },
+    "a37cc12d": {
+      "source": "Detalles",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 16
+    },
+    "dcc1a302": {
+      "source": "El estándar, en MDN",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 17
+    },
+    "428f2ff5": {
+      "source": "Escribir un conector",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 18
+    },
+    "2d7d874d": {
+      "source": "Un conector es un paquete de npm que exporta un objeto <0>connector</0>. Fudic le da la app compilada, con cada fichero y las cabeceras que le tocan, y el conector la prepara para su plataforma, la sirve en local y la publica. Cualquiera puede escribir uno y publicarlo con el nombre que quiera.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 19
+    },
+    "9ac4256e": {
+      "source": "Esta página escribe uno entero, <0>fudic-connector-folder</0>. Su «plataforma» es una carpeta de la misma máquina, servida con Node, para que todo se pueda ejecutar sin una cuenta en ningún sitio. Tiene lo que tiene una plataforma de verdad: ficheros con sus cabeceras, una función para lo demás, un secreto, versiones, entornos y un comando para deshacer. Cada tipo y cada función del contrato están en la referencia de <1><2>@fudic/deploy</2></1>.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 20
+    },
+    "cac238b3": {
+      "source": "El paquete depende de <0>@fudic/deploy</0>, que define el contrato, y de <1>@fudic/diagnostics</1>, para sus errores. Lleva además la carpeta <2>runtime/</2>, con el servidor de la carpeta publicada:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 21
+    },
+    "16b5b3e5": {
+      "source": "'{'\n  \"name\": \"fudic-connector-folder\",\n  \"version\": \"0.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"description\": \"A fudic deploy connector that publishes to a folder of the same machine and serves it with Node: the one «Writing a connector» walks through.\",\n  \"exports\": '{'\n    \".\": \"./dist/index.js\"\n  '}',\n  \"files\": [\n    \"dist\",\n    \"runtime\"\n  ],\n  \"scripts\": '{'\n    \"build\": \"tsc -p tsconfig.build.json\",\n    \"typecheck\": \"tsc --noEmit\",\n    \"test\": \"vitest run\",\n    \"coverage\": \"vitest run --coverage\"\n  '}',\n  \"dependencies\": '{'\n    \"@fudic/deploy\": \"workspace:*\",\n    \"@fudic/diagnostics\": \"workspace:*\"\n  '}',\n  \"devDependencies\": '{'\n    \"@fudic/tsconfig\": \"workspace:*\",\n    \"@types/node\": \"22.20.0\"\n  '}'\n'}'",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 22
+    },
+    "b32be744": {
+      "source": "Vive en el repositorio de Fudic, y por eso sus dependencias son <0>workspace:*</0>. Uno publicado en npm las fija con su versión exacta.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 23
+    },
+    "0583c6a6": {
+      "source": "El conector es un objeto con un miembro para cada momento: <0>prepare</0> trabaja en <1>fudic build</1>, <2>preview</2> en <3>fudic preview</3>, <4>deploy</4> en <5>fudic deploy</5> y <6>scaffold</6> en <7>fudic add</7>. <8>contract</8> es la versión del contrato con la que se escribió, importada del propio paquete.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 24
+    },
+    "85d5bd9c": {
+      "source": "/**\n * `fudic-connector-folder`: a deploy connector that publishes to a folder of this machine and\n * serves it with Node. Every member of the contract, in its own file.\n */\n\nimport '{' CONTRACT, type Connector '}' from ''@fudic/deploy'';\nimport '{' deployUnit '}' from ''./deploy.js'';\nimport '{' SCHEMA, TARGET '}' from ''./options.js'';\nimport '{' prepareUnit '}' from ''./prepare.js'';\nimport '{' previewUnit '}' from ''./preview.js'';\nimport '{' scaffoldPlan '}' from ''./scaffold.js'';\n\nexport const connector: Connector = '{'\n  target: TARGET,\n  contract: CONTRACT,\n  schema: SCHEMA,\n  // The folder gives the server code no modules of its own: nothing to leave as an import,\n  // nothing to stand in for in Node.\n  external: () => false,\n  devAliases: () => Promise.resolve('{}'),\n  prepare: prepareUnit,\n  preview: previewUnit,\n  deploy: deployUnit,\n  scaffold: scaffoldPlan,\n'}';",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 25
+    },
+    "a674b3b1": {
+      "source": "<0>external</0> y <1>devAliases</1> son para una plataforma que da módulos propios al código del servidor. El de Cloudflare dice que <2>cloudflare:workers</2> se queda como <3>import</3>, porque lo pone Cloudflare, y en Node lo sustituye por un fichero que lo simula. La carpeta no da ninguno.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 26
+    },
+    "bdae4976": {
+      "source": "Lo que la app escribe bajo <0>deploy[\"fudic-connector-folder\"]</0> en su <1>fudic.json</1> lo describe un JSON Schema. Fudic comprueba las opciones con él antes de llamar al conector, así que el conector las recibe ya válidas:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 27
+    },
+    "c2a8c7e0": {
+      "source": "/** What an app may write under `deploy[\"fudic-connector-folder\"]` in `fudic.json`. */\n\nimport '{' resolve '}' from ''node:path'';\nimport type '{' DeployUnit, JsonSchema '}' from ''@fudic/deploy'';\n\n/** The connector''s name: its package''s, as `fudic.json` writes it in `deploy.target`. */\nexport const TARGET = ''fudic-connector-folder'';\n\n/** fudic checks the options against it, with `FUD0725`, before the connector sees them. */\nexport const SCHEMA: JsonSchema = '{'\n  type: ''object'',\n  additionalProperties: false,\n  required: [''to''],\n  properties: '{'\n    // Where it publishes, relative to the app.\n    to: '{' type: ''string'' '}',\n    // The most files a group may have: a limit of the \"platform\", checked at build.\n    maxFiles: '{' type: ''integer'', minimum: 1 '}',\n  '}',\n'}';\n\nexport interface FolderOptions '{'\n  /** Absolute: where the group is published. */\n  readonly to: string;\n  readonly maxFiles?: number;\n'}'\n\n/** The options of a group: those of its first app, already checked against `SCHEMA`. */\nexport function optionsOf(unit: DeployUnit): FolderOptions '{'\n  const app = unit.apps[0]!;\n  const options = app.deploy?.options ?? '{}';\n  const maxFiles = options[''maxFiles''];\n  return '{'\n    to: resolve(app.root, String(options[''to''])),\n    ...(typeof maxFiles === ''number'' ? '{' maxFiles '}' : '{}'),\n  '}';\n'}'",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 28
+    },
+    "dfae57ce": {
+      "source": "<0>prepare</0> recibe un grupo, las apps que salen juntas, y deja en una carpeta lo que la plataforma se lleva. Dos funciones de <1>@fudic/deploy</1> hacen la parte que no depende de la plataforma. <2>assetLayout</2> da cada fichero con la URL donde se sirve y lo que es, y <3>headerPlan</3> da las cabeceras de cada uno. Lo que es cada fichero decide quién lo sirve. Una página que el build dejó con un nonce por rellenar, <4>dynamic-page</4>, solo la sirve la función. Todo lo demás se sirve tal cual.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 29
+    },
+    "31c9fa37": {
+      "source": "/**\n * A group prepared for the folder \"platform\":\n *\n *     .fudic/folder/<group>/   in its first app\n *     ├── public/              what is served as a file\n *     ├── pages/               the pages that kept their nonce token: only the function reads them\n *     ├── files.json           each served URL: its file and its headers\n *     ├── function.mjs         the apps'' servers, for what is not a file\n *     └── serve.mjs            the platform itself: a Node server of the above\n *\n * and checked: the platform''s own limit, `maxFiles`.\n */\n\nimport '{' copyFileSync, mkdirSync, rmSync, writeFileSync '}' from ''node:fs'';\nimport '{' dirname, join '}' from ''node:path'';\nimport '{' fileURLToPath '}' from ''node:url'';\nimport '{' assetLayout, headerPlan, headersAt, type DeployIo, type DeployUnit, type LaidFile, type Prepared '}' from ''@fudic/deploy'';\nimport '{' FUD1622, type FudDiagnostic '}' from ''@fudic/diagnostics'';\nimport '{' functionModule, serverEntries '}' from ''./function-module.js'';\nimport '{' optionsOf, TARGET '}' from ''./options.js'';\n\n/** What the connector ships to run the platform: `serve.mjs`, `start.mjs`, `undo.mjs`. */\nexport const RUNTIME = fileURLToPath(new URL(''../runtime/'', import.meta.url));\n\n/** Where a group is prepared. */\nexport const preparedDir = (unit: DeployUnit): string => join(unit.apps[0]!.root, ''.fudic'', ''folder'', unit.name);\n\n/** Where a laid file goes: a page with a nonce to fill under `pages/`, anything else under `public/`. */\nexport const placeOf = (laid: LaidFile): string => join(laid.kind === ''dynamic-page'' ? ''pages'' : ''public'', laid.path);\n\n/** The URL a file is asked at: a page by its path (`/about`), anything else by its own. */\nexport const servedAt = (laid: LaidFile): string => laid.page ?? laid.path;\n\nexport interface ServedFile '{'\n  /** Relative to the prepared folder, POSIX. */\n  readonly file: string;\n  readonly headers: Readonly<Record<string, string>>;\n'}'\n\n/** `files.json`: every file served as it is, by the URL it is asked at, with its headers. */\nexport function servedFiles(layout: readonly LaidFile[], plan: ReturnType<typeof headerPlan>): Readonly<Record<string, ServedFile>> '{'\n  return Object.fromEntries(\n    layout\n      .filter((laid) => laid.kind !== ''dynamic-page'')\n      .map((laid) => [servedAt(laid), '{' file: placeOf(laid).replace(/\\\\/gu, ''/''), headers: headersAt(plan, servedAt(laid)) '}']),\n  );\n'}'\n\nconst fail = (unit: DeployUnit, message: string): Prepared => ('{' unit, dir: '''', diagnostics: [FUD1622('{' target: TARGET, message '}')] '}');\n\nexport async function prepareUnit(unit: DeployUnit, io: DeployIo): Promise<Prepared> '{'\n  const entries = serverEntries(unit.apps[0]!.root);\n  if (entries === undefined) return fail(unit, ''the project needs @fudic/server: pnpm add -D @fudic/server'');\n  const dir = preparedDir(unit);\n  rmSync(dir, '{' recursive: true, force: true '}');\n\n  const layout = assetLayout(unit);\n  for (const laid of layout) '{'\n    const to = join(dir, placeOf(laid));\n    mkdirSync(dirname(to), '{' recursive: true '}');\n    copyFileSync(laid.from, to);\n  '}'\n  const plan = headerPlan(unit);\n  writeFileSync(join(dir, ''files.json''), `$'{'JSON.stringify(servedFiles(layout, plan), null, 2)'}'\\n`);\n  writeFileSync(join(dir, ''function.mjs''), functionModule(unit, entries));\n  copyFileSync(join(RUNTIME, ''serve.mjs''), join(dir, ''serve.mjs''));\n  io.log(`  $'{'layout.length'}' files, $'{'layout.filter((laid) => laid.kind === ''dynamic-page'').length'}' of them for the function`);\n\n  const '{' maxFiles '}' = optionsOf(unit);\n  const found: FudDiagnostic[] = [...plan.diagnostics];\n  if (maxFiles !== undefined && layout.length > maxFiles) '{'\n    found.push(FUD1622('{' target: TARGET, message: `group \"$'{'unit.name'}'\" has $'{'layout.length'}' files, and maxFiles is $'{'maxFiles'}'` '}'));\n  '}'\n  return '{' unit, dir, diagnostics: found '}';\n'}'",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 30
+    },
+    "f64c23c0": {
+      "source": "Las comprobaciones de la plataforma van aquí, como <0>maxFiles</0>. Un problema es un diagnóstico en lo que devuelve, nunca una excepción. <1>FUD1622</1> es un error con el mensaje del conector, y detiene el build.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 31
+    },
+    "c5d77d53": {
+      "source": "Cada plataforma escribe las cabeceras a su manera. Cloudflare las quiere en un fichero <0>_headers</0>, con sus reglas. Esta carpeta las resuelve ya para cada URL con <1>headersAt</1>, en <2>files.json</2>, y su servidor solo tiene que leerlas.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 32
+    },
+    "ef6a93d7": {
+      "source": "La función de una plataforma recibe una petición estándar y devuelve una respuesta estándar. El servidor de Fudic trabaja igual, con <0><1>Request</1></0> y <2><3>Response</3></2>, así que montarlo son unas pocas líneas. <4>prepare</4> genera <5>function.mjs</5> con ellas, una vez por grupo:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 33
+    },
+    "6de6236e": {
+      "source": "/**\n * `function.mjs` of a prepared group: the \"function\" of this platform. It mounts each app''s\n * `.fudic/edge/server.mjs` with `@fudic/server`, and answers what is not a file. It is imported by\n * file URL from the project, so the published folder runs on the machine that published it.\n */\n\nimport '{' readFileSync '}' from ''node:fs'';\nimport '{' join '}' from ''node:path'';\nimport '{' pathToFileURL '}' from ''node:url'';\nimport '{' packageDir, type DeployUnit '}' from ''@fudic/deploy'';\n\n/** The file `import` of `name` (or of its `subpath`, `./node`) loads, as the project at `root` installed it. */\nexport function entryOf(root: string, name: string, subpath = ''.''): string | undefined '{'\n  const dir = packageDir(root, name);\n  if (dir === undefined) return undefined;\n  const manifest = JSON.parse(readFileSync(join(dir, ''package.json''), ''utf8'')) as '{'\n    readonly exports?: Readonly<Record<string, string | '{' readonly import?: string; readonly default?: string '}'>>;\n  '}';\n  const entry = manifest.exports?.[subpath];\n  const file = typeof entry === ''string'' ? entry : (entry?.import ?? entry?.default);\n  return file === undefined ? undefined : join(dir, file);\n'}'\n\n/** The two entries of `@fudic/server` the function imports; `undefined` when the project has none. */\nexport function serverEntries(root: string): '{' readonly server: string; readonly node: string '}' | undefined '{'\n  const server = entryOf(root, ''@fudic/server'');\n  const node = entryOf(root, ''@fudic/server'', ''./node'');\n  return server === undefined || node === undefined ? undefined : '{' server, node '}';\n'}'\n\nconst url = (file: string): string => JSON.stringify(pathToFileURL(file).href);\n\n/** The text of `function.mjs` for `unit`, with `@fudic/server` from `entries`. */\nexport function functionModule(unit: DeployUnit, entries: '{' readonly server: string; readonly node: string '}'): string '{'\n  // The longest base first: `/admin/` answers before `/`.\n  const apps = unit.apps.map((app, i) => ('{' app, i '}')).sort((a, b) => b.app.base.length - a.app.base.length);\n  return [\n    `// Generated by fudic-connector-folder: the server of group \"$'{'unit.name'}'\". Do not edit.`,\n    \"import '{' fileURLToPath '}' from ''node:url'';\",\n    `import '{' createServer '}' from $'{'url(entries.server)'}';`,\n    `import '{' diskSpool, sendResponse, staticPages, toRequest '}' from $'{'url(entries.node)'}';`,\n    ...unit.apps.map((app, i) => `import * as app$'{'i'}' from $'{'url(app.server)'}';`),\n    '''',\n    ''const options = '{''',\n    ''  secret: process.env.FUDIC_SECRET,'',\n    \"  secureCookies: process.env.FUDIC_SECURE_COOKIES !== ''false'',\",\n    '''}';'',\n    '''',\n    ''// A page that kept its nonce token is read from pages/, and the server fills the nonce.'',\n    ''const pagesOf = (base) => staticPages(fileURLToPath(new URL(`pages$'{'base'}'`, import.meta.url)));'',\n    '''',\n    ''const mounted = ['',\n    ...apps.map(('{' app, i '}') => '{'\n      const spool = app.uploads ? '', spool: diskSpool'' : '''';\n      return `  '{' base: $'{'JSON.stringify(app.base)'}', server: createServer(app$'{'i'}'.createApp('{' prerendered: pagesOf($'{'JSON.stringify(app.base)'}') '}'), '{' ...app$'{'i'}'.config, ...options$'{'spool'}' '}') '}',`;\n    '}'),\n    ''];'',\n    '''',\n    ''/** The response of the app whose base starts the path: its own, its error page, or a bare 404. */'',\n    ''export async function handle(request) '{''',\n    ''  const '{' pathname '}' = new URL(request.url);'',\n    ''  const app = mounted.find((m) => pathname.startsWith(m.base)) ?? mounted[mounted.length - 1];'',\n    \"  return (await app.server.fetch(request)) ?? (await app.server.notFound(request)) ?? new Response(''Not Found'', '{' status: 404 '}');\",\n    '''}''',\n    '''',\n    ''export '{' sendResponse, toRequest '}';'',\n    '''',\n  ].join(''\\n'');\n'}'",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 34
+    },
+    "a9ef5661": {
+      "source": "Cada app del grupo trae su <0>.fudic/edge/server.mjs</0>, con lo que se pinta en cada petición. <1>createApp</1> recibe <2>prerendered</2>, que lee una página que el build dejó con su nonce por rellenar. <3>server.fetch</3> responde lo que es de la app y da <4>null</4> para lo demás, y <5>server.notFound</5> da la página de error cuando nadie respondió. El secreto firma el token CSRF y la plataforma lo guarda como un secreto suyo. Todo esto está en <6><7>@fudic/server</7></6>.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 35
+    },
+    "0e46982d": {
+      "source": "El servidor de la carpeta publicada es la plataforma misma. Sirve cada fichero con sus cabeceras, su <0>ETag</0> y su <1>304</1>, y pasa lo demás a <2>function.mjs</2>:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 36
+    },
+    "a4746431": {
+      "source": "// The folder \"platform\": a Node server of a prepared group. Its files as they are, with the headers\n// of files.json, an ETag and a 304; everything else through function.mjs. PORT, default 3000.\nimport '{' createHash '}' from ''node:crypto'';\nimport '{' readFileSync '}' from ''node:fs'';\nimport '{' createServer '}' from ''node:http'';\nimport '{' extname '}' from ''node:path'';\nimport '{' handle, sendResponse, toRequest '}' from ''./function.mjs'';\n\nconst here = new URL(''.'', import.meta.url);\nconst files = JSON.parse(readFileSync(new URL(''files.json'', here), ''utf8''));\n\nconst TYPES = '{'\n  ''.html'': ''text/html; charset=utf-8'',\n  ''.js'': ''text/javascript; charset=utf-8'',\n  ''.mjs'': ''text/javascript; charset=utf-8'',\n  ''.css'': ''text/css; charset=utf-8'',\n  ''.json'': ''application/json'',\n  ''.webmanifest'': ''application/manifest+json'',\n  ''.map'': ''application/json'',\n  ''.svg'': ''image/svg+xml'',\n  ''.png'': ''image/png'',\n  ''.jpg'': ''image/jpeg'',\n  ''.webp'': ''image/webp'',\n  ''.ico'': ''image/x-icon'',\n  ''.woff2'': ''font/woff2'',\n  ''.txt'': ''text/plain; charset=utf-8'',\n  ''.xml'': ''application/xml'',\n'}';\n\n/** A served file, read once: its bytes and its ETag. */\nconst cache = new Map();\nfunction read(file) '{'\n  let found = cache.get(file);\n  if (found === undefined) '{'\n    const body = readFileSync(new URL(file, here));\n    found = '{' body, etag: `\"$'{'createHash(''sha256'').update(body).digest(''base64url'').slice(0, 27)'}'\"` '}';\n    cache.set(file, found);\n  '}'\n  return found;\n'}'\n\nconst server = createServer(async (req, res) => '{'\n  const '{' pathname '}' = new URL(req.url ?? ''/'', ''http://localhost'');\n  const file = req.method === ''GET'' || req.method === ''HEAD'' ? files[decodeURIComponent(pathname)] : undefined;\n  if (file !== undefined) '{'\n    const '{' body, etag '}' = read(file.file);\n    const headers = '{' ...file.headers, ETag: etag '}';\n    if (req.headers[''if-none-match''] === etag) return void res.writeHead(304, headers).end();\n    res.writeHead(200, '{' ''Content-Type'': TYPES[extname(file.file)] ?? ''application/octet-stream'', ''Content-Length'': body.length, ...headers '}');\n    return void res.end(req.method === ''HEAD'' ? undefined : body);\n  '}'\n  try '{'\n    await sendResponse(res, await handle(toRequest(req, res)));\n  '}' catch (error) '{'\n    console.error(error);\n    if (!res.headersSent) res.writeHead(500);\n    res.end();\n  '}'\n'}');\n\nconst port = Number(process.env.PORT ?? 3000);\nserver.listen(port, ''127.0.0.1'', () => console.log(`serving on http://127.0.0.1:$'{'port'}'/`));",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 37
+    },
+    "58647ff9": {
+      "source": "<0>preview</0> sirve lo preparado como lo serviría la plataforma. Lanza su servidor con <1>io.start</1>, nunca con <2>process</2> directamente, y devuelve <3>ready</3>, que se resuelve con la URL cuando responde, y <4>close</4>, que lo detiene:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 38
+    },
+    "21d836ad": {
+      "source": "/** `fudic preview` of a group: the prepared folder, served by its own `serve.mjs`, as it will be once published. */\n\nimport '{' randomBytes '}' from ''node:crypto'';\nimport '{' join '}' from ''node:path'';\nimport type '{' DeployIo, Prepared, RunningPreview '}' from ''@fudic/deploy'';\n\n/** A `FUDIC_SECRET` for a preview: it signs the CSRF token. */\nexport const randomSecret = (): string => randomBytes(32).toString(''base64url'');\n\n/** Resolves with `url` once something answers there; rejects when `exited` settles first. */\nexport async function answering(url: string, exited: Promise<number>, wait = 100): Promise<string> '{'\n  let gone = false;\n  void exited.then(() => '{'\n    gone = true;\n  '}');\n  for (;;) '{'\n    if (gone) throw new Error(''the server stopped before it answered'');\n    try '{'\n      await fetch(url, '{' method: ''HEAD'' '}');\n      return url;\n    '}' catch '{'\n      await new Promise((resolve) => setTimeout(resolve, wait));\n    '}'\n  '}'\n'}'\n\nexport function previewUnit(prepared: Prepared, port: number, io: DeployIo): RunningPreview '{'\n  const running = io.start(process.execPath, [join(prepared.dir, ''serve.mjs'')], '{'\n    cwd: prepared.dir,\n    // Served over http, as fudic preview serves on Node: cookies without `Secure`.\n    env: '{' PORT: String(port), FUDIC_SECRET: randomSecret(), FUDIC_SECURE_COOKIES: ''false'' '}',\n    line: io.log,\n  '}');\n  return '{'\n    ready: answering(`http://127.0.0.1:$'{'port'}'/`, running.exited),\n    close: async () => '{'\n      await running.stop();\n    '}',\n  '}';\n'}'",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 39
+    },
+    "83f874fb": {
+      "source": "<0>deploy</0> publica lo preparado y devuelve sus URLs. Una plataforma de verdad lanza aquí su herramienta con <1>io.run</1>, con la sesión que ya tenga quien publica. Esta copia la carpeta como una versión nueva, la marca como la actual y deja dos ficheros: <2>start.mjs</2>, que sirve la actual, y <3>undo.mjs</3>, que vuelve a la anterior.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 40
+    },
+    "1aedd8a0": {
+      "source": "/**\n * `fudic deploy` of a group: a copy of what was prepared, as a new release.\n *\n *     <to>/                    `deploy[\"fudic-connector-folder\"].to`; with --env, <to>/<env>/\n *     ├── releases/1/, 2/ …    each publication, kept\n *     ├── current              the number of the release served\n *     ├── secret               FUDIC_SECRET: created once, never touched again\n *     ├── start.mjs            node start.mjs serves the current release\n *     └── undo.mjs             node undo.mjs serves the one before\n */\n\nimport '{' copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, writeFileSync '}' from ''node:fs'';\nimport '{' join '}' from ''node:path'';\nimport '{' shownPath, type DeployIo, type DeployOptions, type DeployResult, type Prepared '}' from ''@fudic/deploy'';\nimport '{' optionsOf '}' from ''./options.js'';\nimport '{' RUNTIME '}' from ''./prepare.js'';\nimport '{' randomSecret '}' from ''./preview.js'';\n\n/** The releases already in `target`, by number. */\nexport function releasesIn(target: string): readonly number[] '{'\n  const dir = join(target, ''releases'');\n  if (!existsSync(dir)) return [];\n  return readdirSync(dir)\n    .filter((name) => /^\\d+$/u.test(name))\n    .map(Number)\n    .sort((a, b) => a - b);\n'}'\n\n/** Where a group publishes: its `to`, or the folder of `env` in it. */\nexport const targetOf = (to: string, env?: string): string => (env === undefined ? to : join(to, env));\n\nexport function deployUnit(prepared: Prepared, io: DeployIo, options: DeployOptions): Promise<DeployResult> '{'\n  const target = targetOf(optionsOf(prepared.unit).to, options.env);\n  const release = (releasesIn(target).at(-1) ?? 0) + 1;\n  const into = join(target, ''releases'', String(release));\n  if (options.dryRun) '{'\n    io.log(`  would publish release $'{'release'}' to $'{'shownPath(io.root, into)'}'`);\n    return Promise.resolve('{' urls: [], diagnostics: [] '}');\n  '}'\n  mkdirSync(into, '{' recursive: true '}');\n  cpSync(prepared.dir, into, '{' recursive: true '}');\n  writeFileSync(join(target, ''current''), `$'{'release'}'\\n`);\n  // A secret that exists is never touched: changing it would sign out every open session.\n  if (!existsSync(join(target, ''secret''))) '{'\n    writeFileSync(join(target, ''secret''), `$'{'randomSecret()'}'\\n`);\n    io.log(''  FUDIC_SECRET: a new one, in secret'');\n  '}'\n  for (const name of [''start.mjs'', ''undo.mjs'']) copyFileSync(join(RUNTIME, name), join(target, name));\n  io.log(`  release $'{'release'}' in $'{'shownPath(io.root, target)'}': node $'{'shownPath(io.root, join(target, ''start.mjs''))'}' serves it`);\n  return Promise.resolve('{'\n    urls: [],\n    version: String(release),\n    undo: `node $'{'shownPath(io.root, join(target, ''undo.mjs''))'}'`,\n    diagnostics: [],\n  '}');\n'}'",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 41
+    },
+    "d68f49e7": {
+      "source": "<0><1>env</1></0> es <2>fudic deploy --env <nombre></2>. Qué es un entorno lo decide el conector. Aquí es otra carpeta dentro de <3>to</3>, con sus versiones y su secreto. Un conector sin entornos responde con <4>FUD1622</4> y lo dice.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 43
+    },
+    "1867059d": {
+      "source": "<0><1>version</1> y <2>undo</2></0> son la versión publicada y el comando que la deshace, tal como lo escribiría una persona. <3>fudic deploy</3> los enseña tras las URLs.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 44
+    },
+    "fcc0ee64": {
+      "source": "<0>El secreto</0> se crea en la primera publicación y no se toca en las siguientes, porque cambiarlo cerraría las sesiones abiertas.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 45
+    },
+    "6411761e": {
+      "source": "Las URLs están vacías porque nadie sirve la carpeta hasta que alguien arranca <0>start.mjs</0>. La carpeta publicada importa <1>@fudic/server</1> y el servidor de la app desde el proyecto, así que sirve en la máquina que la publicó.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 46
+    },
+    "3ad6bfd3": {
+      "source": "<0>scaffold</0> no escribe nada por su cuenta. Dice a <1>fudic add</1> qué hace falta, y la CLI lo escribe y lo enseña. Puede pedir ficheros, como la configuración de la plataforma, paquetes con su versión exacta, tipos para el <2>tsconfig.json</2>, paquetes cuyos scripts de instalación deben correr y líneas del <3>.gitignore</3>. Esta carpeta solo pide una línea:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 47
+    },
+    "51fa8b50": {
+      "source": "/** What `fudic add fudic-connector-folder` writes: nothing but a line of `.gitignore`. */\n\nimport type '{' ScaffoldInput, ScaffoldPlan '}' from ''@fudic/deploy'';\n\nexport function scaffoldPlan(project: ScaffoldInput): ScaffoldPlan '{'\n  return '{'\n    files: [],\n    devDependencies: '{}',\n    types: [],\n    allowBuilds: [],\n    // What is prepared is rebuilt by every fudic build: git does not keep it.\n    ignored: '{' dir: project.root, entries: [''.fudic/folder/''] '}',\n  '}';\n'}'",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 48
+    },
+    "18c9eeba": {
+      "source": "Como todo comando pasa por <0>io</0>, un test le da uno propio que no ejecuta nada y anota lo que se le pidió:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 49
+    },
+    "2852627a": {
+      "source": "/** A `DeployIo` that runs nothing and writes down what it was asked. */\nexport function fakeIo(root: string, exited: Promise<number> = new Promise(() => '{}')) '{'\n  const logged: string[] = [];\n  const started: Started[] = [];\n  let stops = 0;\n  const io: DeployIo = '{'\n    root,\n    log: (line) => void logged.push(line),\n    run: (): Promise<CommandResult> => Promise.reject(new Error(''the folder connector runs no command'')),\n    start: (command, args, options): RunningCommand => '{'\n      started.push('{' command, args, options '}');\n      return '{'\n        exited,\n        stop: () => '{'\n          stops += 1;\n          return Promise.resolve(0);\n        '}',\n      '}';\n    '}',\n  '}';\n  return '{' io, logged, started, stops: () => stops '}';\n'}'",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 50
+    },
+    "d11ee3de": {
+      "source": "Con él, el test de la primera publicación comprueba la carpeta, lo que devuelve <0>deploy</0> y lo que dijo:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 51
+    },
+    "86b8b59e": {
+      "source": "it(''the first deploy: release 1, current, a new secret, start.mjs and undo.mjs; its version and undo'', async () => '{'\n    const root = tempDir(''first'');\n    const '{' io, logged '}' = fakeIo(root);\n    const result = await deployUnit(prepared(root), io, '{' dryRun: false '}');\n    const target = join(root, ''published'');\n    expect(result).toEqual('{' urls: [], version: ''1'', undo: ''node published/undo.mjs'', diagnostics: [] '}');\n    expect(readFileSync(join(target, ''releases'', ''1'', ''public'', ''index.html''), ''utf8'')).toBe(''<p>home</p>'');\n    expect(readFileSync(join(target, ''current''), ''utf8'')).toBe(''1\\n'');\n    expect(readFileSync(join(target, ''secret''), ''utf8'').trim().length).toBeGreaterThanOrEqual(43);\n    for (const name of [''start.mjs'', ''undo.mjs'']) expect(readFileSync(join(target, name), ''utf8'')).toBe(readFileSync(join(RUNTIME, name), ''utf8''));\n    expect(logged).toEqual([''  FUDIC_SECRET: a new one, in secret'', ''  release 1 in published: node published/start.mjs serves it'']);\n  '}');",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 52
+    },
+    "8cc4011d": {
+      "source": "Quien usa el conector lo instala con su gestor de paquetes, y <0>fudic add</0> lo reconoce por el nombre del paquete. Al no ser de Fudic, lo dice:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 53
+    },
+    "8a97bd37": {
+      "source": "pnpm add -D fudic-connector-folder\nfudic add fudic-connector-folder",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 54
+    },
+    "06e70fc1": {
+      "source": "demo deploys to fudic-connector-folder: fudic build prepares it, fudic deploy publishes it\n  deploy in fudic.json: fudic-connector-folder, group demo\n  fudic-connector-folder 0.0.0 is not part of fudic: it runs on this machine with your session of its platform.\n  .fudic/folder/ ignored by git in .gitignore",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 55
+    },
+    "72ea18c1": {
+      "source": "Las opciones del conector van bajo su nombre, en <0>fudic.json</0>:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 56
+    },
+    "a598927d": {
+      "source": "\"deploy\": '{'\n  \"target\": \"fudic-connector-folder\",\n  \"fudic-connector-folder\": '{'\n    \"to\": \"published\"\n  '}'\n'}'",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 57
+    },
+    "dd893d78": {
+      "source": "<0>fudic build</0> construye la app y la prepara con el conector:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 58
+    },
+    "630a3cc5": {
+      "source": "fudic build · 1 project · 1 passed · 4.9 s\n  2 files, 0 of them for the function\n  prepared demo with fudic-connector-folder 0.0.0 · / · .fudic/folder/demo",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 59
+    },
+    "33aabc30": {
+      "source": "<0>fudic preview</0> la sirve con la <1>preview</1> del conector. La página pintada en el build sale como fichero, con su <2>ETag</2>, y un navegador que ya la tiene recibe un <3>304</3>. La página de cada petición la pinta la función, con su nonce:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 60
+    },
+    "32d6b964": {
+      "source": "curl -I http://localhost:4391/\ncurl -H ''If-None-Match: \"8emxMx3fL87bp8CoA8jpRMYGOEm\"'' -o /dev/null -w \"%'{'http_code'}'\\n\" http://localhost:4391/",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 61
+    },
+    "baec235f": {
+      "source": "HTTP/1.1 200 OK\ncontent-type: text/html; charset=utf-8\ncontent-length: 736\ncache-control: no-cache\nx-content-type-options: nosniff\ncross-origin-resource-policy: same-origin\ncontent-security-policy: script-src ''self''; object-src ''none''; base-uri ''none''; frame-ancestors ''none''\nreferrer-policy: strict-origin-when-cross-origin\ncross-origin-opener-policy: same-origin\ncross-origin-embedder-policy: credentialless\nstrict-transport-security: max-age=63072000; includeSubDomains; preload\netag: \"8emxMx3fL87bp8CoA8jpRMYGOEm\"\n…\n304",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 62
+    },
+    "7abb366b": {
+      "source": "<0>fudic deploy</0> publica una versión nueva cada vez. El secreto se crea solo en la primera:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 63
+    },
+    "14f448cf": {
+      "source": "▸ demo  publishing to fudic-connector-folder 0.0.0\n  FUDIC_SECRET: a new one, in secret\n  release 1 in published: node published/start.mjs serves it\n  version 1  ·  to undo: node published/undo.mjs\n\n▸ demo  publishing to fudic-connector-folder 0.0.0\n  release 2 in published: node published/start.mjs serves it\n  version 2  ·  to undo: node published/undo.mjs",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 64
+    },
+    "baf58f36": {
+      "source": "El comando de deshacer vuelve a la versión anterior, y <0>start.mjs</0> sirve la que toque:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 65
+    },
+    "c14c0b1d": {
+      "source": "node published/undo.mjs",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 66
+    },
+    "478b4bb7": {
+      "source": "current: release 1 (was 2)",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 67
+    },
+    "4e155be7": {
+      "source": "Con <0>--env</0>, la publicación va a su propio entorno, con su propio secreto:",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 68
+    },
+    "f5ce6eb8": {
+      "source": "▸ demo (staging)  publishing to fudic-connector-folder 0.0.0\n  FUDIC_SECRET: a new one, in secret\n  release 1 in published/staging: node published/staging/start.mjs serves it\n  version 1  ·  to undo: node published/staging/undo.mjs",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 69
+    },
+    "341e6a29": {
+      "source": "El contrato tiene un número, <0>CONTRACT</0>, y el conector lo copia en su <1>contract</1> importándolo de su propia copia de <2>@fudic/deploy</2>. Así lleva siempre el de la versión con la que se compiló. Fudic solo carga un conector que habla su mismo número. Si no coincide, el build se detiene con <3><4>FUD1630</4></3>, que dice si hay que actualizar el conector o Fudic.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 70
+    },
+    "88c1feca": {
+      "source": "El número sube solo con un cambio que rompe: quitar o cambiar un campo de algo que el conector recibe o devuelve. Un campo opcional nuevo no lo sube, y un conector que no lo conoce lo ignora.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 71
+    },
+    "7097edc4": {
+      "source": "Un conector corre en la máquina de quien construye y publica, con sus permisos y con su sesión de la plataforma. Puede leer y escribir ficheros y lanzar comandos, como cualquier otra dependencia. Fudic no lo aísla. Pedirle que todo comando pase por <0>io</0> sirve para probarlo, no para ponerle una barrera. Quien instala un conector lo hace como con cualquier dependencia: uno de quien confía, a versión exacta.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 72
+    },
+    "aeb72192": {
+      "source": "<0>Nunca lanzar.</0> Un problema es un diagnóstico en lo que devuelve el conector. <1><2>FUD1622</2></1> es un error con el mensaje del conector, y <3><4>FUD1623</4></3> un aviso.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 73
+    },
+    "c83c2222": {
+      "source": "<0>Nunca <1>process</1> directamente.</0> Todo comando va por el <2>io</2> que recibe el conector, así un test le da uno propio y comprueba qué se pidió.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 74
+    },
+    "6b4cdc5b": {
+      "source": "<0>La herramienta de la plataforma es del proyecto.</0> El conector la usa a la versión que el proyecto instaló, nunca la trae como dependencia suya. <1>importFromProject</1> la carga desde el proyecto.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 75
+    },
+    "847e7cc5": {
+      "source": "<0>Lo que es de la cuenta es del usuario.</0> El dominio, las variables y los servicios de la plataforma siguen en su fichero de configuración. El conector solo fija lo que necesita para servir la app.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 76
+    },
+    "a7621141": {
+      "source": "El conector de Cloudflare, <0>@fudic/cloudflare</0>, cumple el mismo contrato con una plataforma de verdad. Cómo lo usa una app está en <1>Cloudflare</1>.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 77
+    },
+    "e10b09c3": {
+      "source": "<0>Un destino que no es de Fudic ni un paquete instalado</0> es <1><2>FUD0447</2></1>. Lo es también un paquete que no exporta <3>connector</3>, o cuyo <4>target</4> no es su nombre.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 78
+    },
+    "14150f9c": {
+      "source": "<0><1>fudic new --target</1></0> solo acepta los conectores de Fudic, porque el proyecto aún no tiene el paquete instalado. Con uno de otro, se crea la app, se instala el conector y se añade con <2>fudic add</2>.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 80
+    },
+    "dfbb65a7": {
+      "source": "<0><1>Request</1></0> y <2><3>Response</3></2>: lo único que el servidor de Fudic necesita de una plataforma.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 81
+    },
+    "0e7b8e80": {
+      "source": "<0><1>ETag</1></0>: lo que permite el <2>304</2> de un fichero.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 82
+    },
+    "bf1b2889": {
+      "source": "<0><1>Content-Security-Policy</1></0>: la cabecera que las páginas terminadas llevan además de su <2><meta></2>.",
+      "where": "src/routes/docs/deploy/connectors/write.fud",
+      "at": 83
+    }
+  }
+}

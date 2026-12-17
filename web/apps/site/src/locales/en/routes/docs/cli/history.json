@@ -1,0 +1,129 @@
+{
+  "routes/docs/cli/history.fud": {
+    "51e0382b": {
+      "source": "fudic history · Fudic",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 0
+    },
+    "e7053917": {
+      "source": "fudic history dice si la aprobación de una pieza sigue valiendo y si sus tests y criterios pasaron con los ficheros como están.",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 1
+    },
+    "7ca7fc1f": {
+      "source": "En esta página",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 2
+    },
+    "0df530d3": {
+      "source": "Argumentos",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 3
+    },
+    "f62841ed": {
+      "source": "Opciones",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 4
+    },
+    "a5d99793": {
+      "source": "Ejemplos",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 5
+    },
+    "e7484980": {
+      "source": "Lo que escribe",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 6
+    },
+    "274160d0": {
+      "source": "En la guía",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 7
+    },
+    "f1317c3a": {
+      "source": "fudic history",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 8
+    },
+    "8ed01c77": {
+      "source": "Enseña lo que dice ahora el historial de una pieza: si su aprobación sigue valiendo y si sus tests y sus criterios pasaron con los ficheros como están.",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 9
+    },
+    "7495baad": {
+      "source": "fudic history <piece>",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 10
+    },
+    "9c8a69f4": {
+      "source": "Argumento",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 11
+    },
+    "10ba6440": {
+      "source": "Qué es",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 12
+    },
+    "4d414033": {
+      "source": "<piece>",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 13
+    },
+    "defdf831": {
+      "source": "El <0>.fud</0> de un componente o de una ruta, o su carpeta.",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 14
+    },
+    "f055ffa5": {
+      "source": "Opción",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 15
+    },
+    "3a94ec6d": {
+      "source": "Qué hace",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 16
+    },
+    "433c2b36": {
+      "source": "--json",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 17
+    },
+    "ca8a8196": {
+      "source": "El estado entero, en JSON.",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 18
+    },
+    "f605e756": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 19
+    },
+    "697f3b35": {
+      "source": "fudic history src/components/shop-cart\nfudic history src/routes/blog --json",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 20
+    },
+    "d1762251": {
+      "source": "Una pieza recién creada:",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 21
+    },
+    "9aa60455": {
+      "source": "fudic history src/components/shop-cart\nshop-cart  not approved · tests not run · spec not run",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 22
+    },
+    "472fca64": {
+      "source": "Cuando hay historial, cada parte dice algo así: <0>approved by ana (valid)</0> o <1>(expired)</1>, y <2>tests pass 6/6</2>. <3>spec stale (was pass)</3> significa que los criterios pasaron, pero los ficheros han cambiado desde entonces.",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 23
+    },
+    "061f743e": {
+      "source": "<0>¿Sigue valiendo?</0>: cómo se calcula el estado.",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 24
+    }
+  }
+}

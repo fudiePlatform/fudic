@@ -1,0 +1,214 @@
+{
+  "routes/docs/cli/generate/layout.fud": {
+    "72275773": {
+      "source": "En la guía",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 8
+    },
+    "7433fc40": {
+      "source": "fudic generate layout · Fudic",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 0
+    },
+    "062629be": {
+      "source": "fudic generate layout crea un layout, el marco de las páginas de debajo, su hoja y su test unitario. Todas sus opciones.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 1
+    },
+    "8385bd06": {
+      "source": "En esta página",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 2
+    },
+    "cc6c8d24": {
+      "source": "Argumentos",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 3
+    },
+    "0b813e21": {
+      "source": "Opciones",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 4
+    },
+    "440c7a14": {
+      "source": "Ejemplos",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 5
+    },
+    "48e20c66": {
+      "source": "Lo que escribe",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 6
+    },
+    "1040600a": {
+      "source": "Detalles",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 7
+    },
+    "a1dfdd9b": {
+      "source": "fudic generate layout",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 9
+    },
+    "6a9a68f8": {
+      "source": "Crea un layout en <0>src/layouts</0>, su hoja en <1>src/styles</1>, que el layout enlaza, y su test unitario. Un layout es el marco en el que se escriben las páginas que tiene debajo, y su hoja estiliza lo que tienen fuera de los componentes: la cabecera, las columnas, el pie.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 10
+    },
+    "64ab5e34": {
+      "source": "fudic generate layout <name>",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 11
+    },
+    "0b81a075": {
+      "source": "Su alias es <0>fudic g l</0>.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 12
+    },
+    "34a81bea": {
+      "source": "Argumento",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 13
+    },
+    "7702431b": {
+      "source": "Qué es",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 14
+    },
+    "715d0a57": {
+      "source": "<name>",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 15
+    },
+    "062730f6": {
+      "source": "<0>docs</0> es <1>src/layouts/docs.fud</1>.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 16
+    },
+    "3c53aef0": {
+      "source": "Opción",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 17
+    },
+    "c7499b27": {
+      "source": "Qué hace",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 18
+    },
+    "949d6290": {
+      "source": "--project <name>",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 19
+    },
+    "d0cabf0b": {
+      "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 20
+    },
+    "736d7a25": {
+      "source": "--dir <path>",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 21
+    },
+    "5879f186": {
+      "source": "Otra carpeta para los layouts. Por defecto, <0>src/layouts</0>.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 22
+    },
+    "aaaa5378": {
+      "source": "--sections <a,b>",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 23
+    },
+    "7d6d3d74": {
+      "source": "Las secciones con nombre que sus páginas pueden rellenar, como <0>nav</0> o <1>aside</1>.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 24
+    },
+    "5faab28e": {
+      "source": "--no-head",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 25
+    },
+    "077e0c21": {
+      "source": "Sus páginas no pueden añadir nada al <0><head></0>.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 26
+    },
+    "ee5bf64d": {
+      "source": "--no-style",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 27
+    },
+    "a5066a29": {
+      "source": "Sin hoja propia.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 28
+    },
+    "7c274bbe": {
+      "source": "--skip-test",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 29
+    },
+    "384427a2": {
+      "source": "Sin test unitario.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 30
+    },
+    "ceb5970a": {
+      "source": "--dry-run",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 31
+    },
+    "ba21d331": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 32
+    },
+    "e1cb3071": {
+      "source": "--force",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 33
+    },
+    "e85dff6d": {
+      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 34
+    },
+    "6b2fcc79": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 35
+    },
+    "b5a548ba": {
+      "source": "fudic g layout docs\nfudic g l docs --sections nav,aside",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 36
+    },
+    "ac39f394": {
+      "source": "El layout que escribe <0>fudic g layout docs --sections nav,aside</0> en una app hecha con <1>fudic new</1>:",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 37
+    },
+    "898750ac": {
+      "source": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    @* The brand: its favicon, its font fetched with the HTML instead of after the CSS, and its tokens. *@\n    <link rel=\"icon\" href=\"../brand/favicon.svg\">\n    <link\n      rel=\"preload\"\n      href=\"../brand/fonts/inter-tight-wght-400-600.woff2\"\n      as=\"font\"\n      type=\"font/woff2\"\n      crossorigin>\n    <link rel=\"stylesheet\" href=\"../brand/fonts.css\">\n    <link rel=\"stylesheet\" href=\"../brand/tokens.css\">\n    @* The pages'' own stylesheet: header, columns, footer. Components do not see it. *@\n    <link rel=\"stylesheet\" href=\"../styles/docs.css\">\n    @* The page''s one stylesheet, in the page: the style guide and every sheet above, pruned. *@\n    <link rel=\"stylesheet\" href=\"fudic:css?inline\">\n    @* Keep this line: fudic puts its scripts here. *@\n    <script type=\"module\" src=\"fudic:runtime\"></script>\n    @RenderHead()\n  </head>\n  <body>\n    @RenderSection(nav)\n    @RenderSection(aside)\n    <main>@RenderBody()</main>\n  </body>\n</html>",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 38
+    },
+    "ee713b5c": {
+      "source": "La hoja de <0>_layout</0> es <1>src/styles/layout.css</1>. Va antes del marcador <2>fudic:css</2>, que la junta con el resto del CSS de la página (<3>Una hoja por página</3>).",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 39
+    },
+    "ecfc7d23": {
+      "source": "Si el layout está en una librería, las apps que lo usan lo enlazan por el nombre del paquete: <0><link rel=\"layout\" href=\"@shop/ui/layouts/main.fud\"></0>.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 40
+    },
+    "324b499d": {
+      "source": "<0>Rutas y layouts</0>: los huecos de un layout y cómo los rellena una página.",
+      "where": "src/routes/docs/cli/generate/layout.fud",
+      "at": 41
+    }
+  }
+}

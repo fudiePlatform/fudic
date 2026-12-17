@@ -1,0 +1,130 @@
+{
+  "routes/docs/routing/early-hints.fud": {
+    "27748727": {
+      "source": "Early hints · Fudic",
+      "translation": "Early hints · Fudic",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 0
+    },
+    "bfbc9c69": {
+      "source": "Early hints en Fudic: mientras load trabaja, el servidor envía un 103 con el CSS y los módulos que la página va a necesitar, calculados en el build.",
+      "translation": "Early hints en Fudic: mientras load trabaja, el servidor envía un 103 con el CSS y los módulos que la página va a necesitar, calculados en el build.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 1
+    },
+    "82fd7c39": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 2
+    },
+    "b8499ea9": {
+      "source": "Las pistas de cada página",
+      "translation": "Las pistas de cada página",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 3
+    },
+    "5bab99c5": {
+      "source": "Cuándo se envía",
+      "translation": "Cuándo se envía",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 4
+    },
+    "9dac96dd": {
+      "source": "Apagarlo",
+      "translation": "Apagarlo",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 5
+    },
+    "abd5a492": {
+      "source": "El estándar, en MDN",
+      "translation": "El estándar, en MDN",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 6
+    },
+    "5d1116eb": {
+      "source": "Early hints",
+      "translation": "Early hints",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 7
+    },
+    "073a54f3": {
+      "source": "Mientras el servidor prepara una página, el navegador espera: no sabe qué CSS ni qué JavaScript necesitará hasta que llega el HTML. <0><1>103 Early Hints</1></0> es una respuesta estándar que el servidor envía antes de la de verdad, con lo que conviene ir descargando.",
+      "translation": "Mientras el servidor prepara una página, el navegador espera: no sabe qué CSS ni qué JavaScript necesitará hasta que llega el HTML. <0><1>103 Early Hints</1></0> es una respuesta estándar que el servidor envía antes de la de verdad, con lo que conviene ir descargando.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 8
+    },
+    "9fc0a96a": {
+      "source": "Se nota en una página <0>ssr</0> cuyo <1>load</1> tarda: cuando llega el HTML, su CSS y sus módulos ya están en el navegador.",
+      "translation": "Se nota en una página <0>ssr</0> cuyo <1>load</1> tarda: cuando llega el HTML, su CSS y sus módulos ya están en el navegador.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 9
+    },
+    "2e608d0f": {
+      "source": "Fudic sabe en el build qué necesita cada página: sus hojas de estilo, ya podadas, y los módulos de JavaScript con los que arranca. Las guarda como una cabecera <0>Link</0>:",
+      "translation": "Fudic sabe en el build qué necesita cada página: sus hojas de estilo, ya podadas, y los módulos de JavaScript con los que arranca. Las guarda como una cabecera <0>Link</0>:",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 10
+    },
+    "73d891e0": {
+      "source": "Link: </assets/tokens-BqSaBSRF.css>; rel=preload; as=style,\n      </fudic-boot-b0dcce6d.js>; rel=modulepreload",
+      "translation": "Link: </assets/tokens-BqSaBSRF.css>; rel=preload; as=style,\n      </fudic-boot-b0dcce6d.js>; rel=modulepreload",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 11
+    },
+    "b0330121": {
+      "source": "Como se calculan en el build, el servidor no tiene que pintar la página para saberlas.",
+      "translation": "Como se calculan en el build, el servidor no tiene que pintar la página para saberlas.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 12
+    },
+    "629f4247": {
+      "source": "La cabecera <0>Link</0>, siempre, en la respuesta de cada página.",
+      "translation": "La cabecera <0>Link</0>, siempre, en la respuesta de cada página.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 13
+    },
+    "b26ed728": {
+      "source": "El <0>103</0>, en una navegación por HTTP/2 o superior. Un navegador que no lo entiende lo ignora.",
+      "translation": "El <0>103</0>, en una navegación por HTTP/2 o superior. Un navegador que no lo entiende lo ignora.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 14
+    },
+    "23e07561": {
+      "source": "La <0>página de error</0> tiene sus propias pistas: un <1>404</1> también llega con su CSS precargado.",
+      "translation": "La <0>página de error</0> tiene sus propias pistas: un <1>404</1> también llega con su CSS precargado.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 15
+    },
+    "79df2354": {
+      "source": "Solo las páginas llevan pistas, no las funciones de servidor ni los ficheros estáticos. El <0>103</0> lleva también la política de seguridad de la página.",
+      "translation": "Solo las páginas llevan pistas, no las funciones de servidor ni los ficheros estáticos. El <0>103</0> lleva también la política de seguridad de la página.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 16
+    },
+    "6678f0eb": {
+      "source": "Para verlo, sirve la app por HTTP/2 con <0><1>fudic preview --https</1></0> y mira la pestaña Network de las herramientas del navegador: el CSS y el JavaScript salen con iniciador <2>early-hints</2>.",
+      "translation": "Para verlo, sirve la app por HTTP/2 con <0><1>fudic preview --https</1></0> y mira la pestaña Network de las herramientas del navegador: el CSS y el JavaScript salen con iniciador <2>early-hints</2>.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 17
+    },
+    "0c5083b1": {
+      "source": "Las early hints están activadas por defecto, porque no cuestan nada a la página. Se apagan en <0>fudic.json</0> con <1>\"earlyHints\": false</1>.",
+      "translation": "Las early hints están activadas por defecto, porque no cuestan nada a la página. Se apagan en <0>fudic.json</0> con <1>\"earlyHints\": false</1>.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 18
+    },
+    "1ac4900e": {
+      "source": "<0><1>103 Early Hints</1></0> y la cabecera <2><3>Link</3></2>.",
+      "translation": "<0><1>103 Early Hints</1></0> y la cabecera <2><3>Link</3></2>.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 19
+    },
+    "f820e825": {
+      "source": "<0><1>rel=preload</1></0> y <2><3>rel=modulepreload</3></2>: lo que pide cada pista.",
+      "translation": "<0><1>rel=preload</1></0> y <2><3>rel=modulepreload</3></2>: lo que pide cada pista.",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 20
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "routes/docs/configuration/generated.fud": {
+    "07ac392d": {
+      "source": "Lo que genera Fudic · Fudic",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 0
+    },
+    "cef5c7d0": {
+      "source": "Los ficheros y carpetas que escribe Fudic y que no se tocan a mano: .fudic, dist, fudic-globals.d.ts y .fudlog, qué hace cada uno y cuáles van a git.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 1
+    },
+    "04663f18": {
+      "source": "En esta página",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 2
+    },
+    "f0446a54": {
+      "source": "No se tocan",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 3
+    },
+    "69f51eae": {
+      "source": ".fudic",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 4
+    },
+    "53a417d0": {
+      "source": "dist",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 5
+    },
+    "f7a7c7ab": {
+      "source": "fudic-globals.d.ts",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 6
+    },
+    "d716d0e8": {
+      "source": "fudic-env.d.ts",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 7
+    },
+    "657e9213": {
+      "source": ".fudlog",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 8
+    },
+    "42eb7f1e": {
+      "source": "Los catálogos",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 9
+    },
+    "983c0f4a": {
+      "source": "Lo que genera Fudic",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 10
+    },
+    "8b48be5f": {
+      "source": "Fudic escribe algunos ficheros por su cuenta y los reescribe en cada build o cada guardado. No se editan a mano: el cambio se pierde la próxima vez. Esta página dice qué es cada uno.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 11
+    },
+    "d38ddf40": {
+      "source": "web/\n├── fudic-globals.d.ts      ← written by fudic new, kept in git\n└── apps/site/\n    ├── .fudic/             ← build and editor files, not in git\n    ├── dist/               ← what gets published, not in git\n    └── src/\n        ├── fudic-env.d.ts  ← lets a .ts import a .fud, kept in git\n        └── components/app-tabs/\n            └── app-tabs.fudlog ← the piece''s history, kept in git",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 12
+    },
+    "b71df314": {
+      "source": "<0>fudic new</0> deja <1>.fudic/</1> y <2>dist/</2> en el <3>.gitignore</3> de cada proyecto. Si se borran, el próximo <4>fudic dev</4> o build los vuelve a escribir.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 13
+    },
+    "2c95b44c": {
+      "source": "Lo que el build y el editor necesitan y no se publica. Cada proyecto tiene la suya:",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 14
+    },
+    "bf2ff34c": {
+      "source": "<0><1>.fudic/api/</1></0>: los tipos de TypeScript que Fudic genera de cada <2>.fudapi</2> y de los componentes, un <3>.d.ts</3> por pieza. Los lee el editor para completar y comprobar los tipos, y también la comprobación de tipos del build.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 15
+    },
+    "f0faf31b": {
+      "source": "<0><1>.fudic/edge/</1></0>: la app compilada para el servidor. <2>server.mjs</2> es lo que se monta con <3>createServer</3> (<4>El servidor</4>), y solo lleva el código de las rutas que se pintan en cada petición, de la página de error y de las funciones de servidor. Una página que ya está en <5>dist</5> no lleva su código. <6>deploy.json</6> describe la app compilada para quien la publica: sus páginas, sus cabeceras y su <7>base</7>. La carpeta vive fuera de <8>dist</8> a propósito: lleva el código del servidor, que nunca se publica como fichero.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 16
+    },
+    "193e6b17": {
+      "source": "<0><1>.fudic/cloudflare/<grupo>/</1></0>, solo con <2>deploy</2> a Cloudflare: lo que <3>fudic build</3> prepara para publicar, el Worker, la configuración de Wrangler y los ficheros que sirve Cloudflare (<4>Cloudflare</4>).",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 17
+    },
+    "439c5717": {
+      "source": "<0><1>.fudic/csp-needs.json</1></0>: lo que las páginas necesitan de la CSP, según el último build o <2>fudic dev</2>. Con él, el editor avisa en <3>page.headers</3> y <4>sw.headers</4> de lo que falta y de lo que sobra (<5>Lo que falta y lo que sobra</5>).",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 18
+    },
+    "ca6ad806": {
+      "source": "Lo que se publica, el resultado de <0>vite build</0>:",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 19
+    },
+    "a4e8f163": {
+      "source": "<0>Las páginas prerenderizadas</0>, como <1>index.html</1> o <2>docs/…/index.html</2>, las que salen en modo <3>ssg</3> (<4>Cuándo se pinta: los modos</4>). Salen terminadas, con su CSP en un <5><meta></5>, y cualquier servidor de ficheros las sirve tal cual (<6>Publicar una app</6>).",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 20
+    },
+    "2ba70a75": {
+      "source": "<0><1>assets/</1></0>: las hojas, el JavaScript de cada componente, las imágenes y las fuentes, cada fichero con un hash en el nombre. Un contenido nuevo es un nombre nuevo, así que se guardan en caché para siempre.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 21
+    },
+    "eaf5ab01": {
+      "source": "<0><1>_fudic/<version>/</1></0>: el runtime de Fudic, versionado y compartido por todas las apps del mismo dominio (<2>El runtime de Fudic</2>).",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 22
+    },
+    "93f135dc": {
+      "source": "<0><1>fudic-main-….js</1></0>: el arranque de cada página, uno por cada combinación de piezas que se usan juntas.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 23
+    },
+    "2944f6db": {
+      "source": "<0><1>fudic-routes.json</1></0>: el manifiesto de rutas. Lista cada ruta con su modo, sus cabeceras y sus early hints. Lo leen el servidor y el Service Worker.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 24
+    },
+    "c34f9d45": {
+      "source": "<0><1>fudic-sw.js</1> y <2>sw/</2></0>, solo con <3>sw.json</3>: el Service Worker y el código de las rutas que pinta él (<4><5>sw.json</5></4>).",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 25
+    },
+    "75aa0bfd": {
+      "source": "En la raíz del workspace. Declara para TypeScript lo que un <0>.fud</0> usa sin importarlo, como <1>props()</1> o los hooks del ciclo de vida, para que <2>tsc</2> y la integración continua vean lo mismo que el editor. Lo escribe <3>fudic new</3> y empieza con «Generated by fudic. Do not edit.».",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 26
+    },
+    "46ae95d5": {
+      "source": "Va en git. El editor y la comprobación del build usan su propia copia, la de su versión de Fudic, así que una copia antigua en disco no los rompe.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 27
+    },
+    "aa7ba70b": {
+      "source": "En el <0>src/</0> de cada proyecto. Deja que un fichero <1>.ts</1>, como un test o un fixture, importe un componente <2>.fud</2>:",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 28
+    },
+    "ba1e7ce7": {
+      "source": "// Lets a .ts file import a .fud component: its tests and its fixtures.\ndeclare module ''*.fud'' '{'\n  export type $Props = any;\n  export const tag: string;\n  …\n'}'",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 29
+    },
+    "4080547f": {
+      "source": "Hace falta porque un <0>.ts</0> lo analiza el TypeScript de VS Code, que no sabe qué es un <1>.fud</1>. Cuando lo analiza Fudic, en el build o en <2>fudic test</2>, resuelve el <3>.fud</3> de verdad y este fichero no cuenta.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 30
+    },
+    "b56ac16a": {
+      "source": "Lo escribe <0>fudic new</0>, y <1>fudic g spec</1> si crea un fixture en un proyecto que aún no lo tiene. Va en git.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 31
+    },
+    "e6917e6d": {
+      "source": "El historial de una pieza, junto a su <0>.fud</0> y con el mismo nombre: los criterios que se ejecutaron y lo que se aprobó. Lo escriben <1>fudic approve</1>, <2>fudic accept</2>, <3>fudic test</3>, <4>fudic spec</4> y el servidor MCP, y lo leen el editor y el workbench (<5>Historial y aprobación</5>).",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 32
+    },
+    "382a04cc": {
+      "source": "Va en git: es la memoria de la pieza, y sirve a quien llegue después.",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 33
+    },
+    "7f4c58cc": {
+      "source": "Los <0>src/locales/<locale>.json</0> son generados a medias: los crea y los pone al día <1>fudic translate</1>, pero las traducciones las escribes tú, y van en git (<2>Los catálogos</2>).",
+      "where": "src/routes/docs/configuration/generated.fud",
+      "at": 34
+    }
+  }
+}

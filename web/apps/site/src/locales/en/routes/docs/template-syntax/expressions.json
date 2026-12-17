@@ -1,0 +1,259 @@
+{
+  "routes/docs/template-syntax/expressions.fud": {
+    "1435a018": {
+      "source": "Expresiones y control de flujo · Fudic",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 0
+    },
+    "2911e4a5": {
+      "source": "Expresiones y control de flujo en las plantillas de Fudic: escribir valores, lo que admite una expresión, condiciones, bucles con key, pipes y comentarios.",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 1
+    },
+    "e811b7ca": {
+      "source": "En esta página",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 2
+    },
+    "54d49bb2": {
+      "source": "Escribir un valor",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 3
+    },
+    "263db385": {
+      "source": "Lo que admite una expresión",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 4
+    },
+    "9ba8f273": {
+      "source": "Condiciones",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 5
+    },
+    "f4d763eb": {
+      "source": "Bucles",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 6
+    },
+    "c1c1535f": {
+      "source": "Pipes: dar formato",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 7
+    },
+    "80dcb9b7": {
+      "source": "Comentarios y variables",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 8
+    },
+    "d9021d33": {
+      "source": "Expresiones y control de flujo",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 9
+    },
+    "e18227f0": {
+      "source": "Una expresión escribe un valor en la plantilla, y el control de flujo decide qué se pinta y cuántas veces. Las dos usan la <0>@</0>.",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 10
+    },
+    "ccd27062": {
+      "source": "<0>@</0> seguido de un nombre escribe su valor. Para una operación, se usan paréntesis:",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 11
+    },
+    "3a3ca323": {
+      "source": "<p>Hello, @user.name</p>\n<p>You have clicked @count() times</p>\n<p>@(stock > 0 ? \"In stock\" : \"Sold out\")</p>",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 12
+    },
+    "e021af14": {
+      "source": "Lo que se escribe así siempre llega como texto: un <0><</0> nunca se convierte en una etiqueta. Para escribir HTML está <1><2>@raw</2></1>.",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 13
+    },
+    "cfc1a779": {
+      "source": "Una expresión de la plantilla admite solo lo que se puede traducir a cualquier lenguaje de servidor (<0>Vistas políglotas</0>):",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 14
+    },
+    "4d0ef97c": {
+      "source": "literales, nombres de <0>@code</0> y <1>data</1>, y accesos (<2>post.author?.name</2>, <3>items[0]</3>);",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 15
+    },
+    "652c13d6": {
+      "source": "aritmética, comparaciones con <0>===</0>, <1>&&</1>, <2>||</2>, <3>!</3>, <4>??</4> y el ternario;",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 16
+    },
+    "02e56fd6": {
+      "source": "plantillas de texto y la lectura de un signal (<0>count()</0>);",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 17
+    },
+    "4c65385a": {
+      "source": "cinco operaciones de lista: <0>filter</0>, <1>map</1>, <2>reduce</2>, <3>toSorted</3> y <4>.length</4>;",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 18
+    },
+    "da269671": {
+      "source": "un pipe: <0>price | euros</0>.",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 19
+    },
+    "8359b36b": {
+      "source": "No admite llamar a funciones, ni otros métodos, ni <0>new</0>, ni <1>Math</1> o <2>Date</2>. Si escribes algo de eso, el editor lo subraya y te dice cómo se escribe. Las equivalencias más comunes:",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 20
+    },
+    "c5daad24": {
+      "source": "En lugar de…",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 21
+    },
+    "8d1b69c8": {
+      "source": "Escribe",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 22
+    },
+    "3a81a991": {
+      "source": "xs.find(x => x.id === id)",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 23
+    },
+    "1b8648b1": {
+      "source": "xs.filter(x => x.id === id)[0]",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 24
+    },
+    "b60d2607": {
+      "source": "xs.some(x => x.ok)",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 25
+    },
+    "62cd14f8": {
+      "source": "xs.filter(x => x.ok).length > 0",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 26
+    },
+    "4a539d94": {
+      "source": "xs.slice(0, 3)",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 27
+    },
+    "253adace": {
+      "source": "xs.filter((x, i) => i < 3)",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 28
+    },
+    "195f62f8": {
+      "source": "n.toFixed(2)",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 29
+    },
+    "9c3546c6": {
+      "source": "un pipe <0>number</0>",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 30
+    },
+    "b41bc256": {
+      "source": "@if (name)",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 31
+    },
+    "5f61701c": {
+      "source": "@if (name !== \"\")",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 32
+    },
+    "3ef26ade": {
+      "source": "title || \"Untitled\"",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 33
+    },
+    "e66d208a": {
+      "source": "title ?? \"Untitled\"",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 34
+    },
+    "7b0ff6f7": {
+      "source": "Las dos últimas filas se deben a que una condición tiene que ser un booleano. <0>\"\"</0> y <1>0</1> no cuentan como falso, porque cada lenguaje lo decide de una forma distinta.",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 35
+    },
+    "8d87ffd0": {
+      "source": "Un cálculo largo se escribe en <0>@code</0>, con un <1><2>computed</2></1>, y la plantilla solo lo lee.",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 36
+    },
+    "5272691f": {
+      "source": "@if (user === null) '{'\n  <a href=\"/login\">Log in</a>\n'}' else '{'\n  <span>Hello, @user.name</span>\n'}'",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 37
+    },
+    "9f276bc1": {
+      "source": "Para elegir entre varios valores, <0>@switch</0>. Cada <1>case</1> va sin <2>break</2>:",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 38
+    },
+    "a1c2d36a": {
+      "source": "@switch (order.status) '{'\n  case \"pending\":\n    <p>We are getting it ready.</p>\n  default:\n    <p>Delivered.</p>\n'}'",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 39
+    },
+    "27ad0851": {
+      "source": "<0>@foreach</0> recorre una lista, y <1>siempre lleva una <2>key</2></1> que identifica cada fila:",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 40
+    },
+    "60e4cb87": {
+      "source": "<ul>\n  @foreach (const task of tasks()) key (task.id) '{'\n    <li>@task.title</li>\n  '}' @empty '{'\n    <li>No tasks.</li>\n  '}'\n</ul>",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 41
+    },
+    "2852e077": {
+      "source": "<0>La key</0> hace que, si la lista se reordena, cada fila conserve su estado: el foco, lo escrito, un componente. Sin key no compila.",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 42
+    },
+    "4a8727b0": {
+      "source": "<0><1>@empty</1></0> se pinta si la lista está vacía.",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 43
+    },
+    "8b33421b": {
+      "source": "<0><1>@for</1></0> es el <2>for</2> con índice de siempre, y <3><4>@while</4></3>, el <5>while</5>. Los dos llevan su key.",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 44
+    },
+    "4dd9dc77": {
+      "source": "Un pipe convierte un valor en texto, en el idioma de la página. Se crea en <0>@code</0> y se aplica con <1>|</1>:",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 45
+    },
+    "a5d5c55f": {
+      "source": "@code '{'\n  import '{' currency '}' from \"@fudic/core\";\n\n  const euros = currency(\"EUR\");\n'}'\n\n<p>Total: @(total() | euros)</p>",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 46
+    },
+    "1dcc3dbf": {
+      "source": "Fudic trae <0>date</0>, <1>number</1>, <2>currency</2>, <3>percent</3>, <4>relativeTime</4> y <5>list</5>, y puedes escribir los tuyos (<6>Pipes</6>).",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 47
+    },
+    "72fea6e3": {
+      "source": "@* This does not reach the HTML. *@\n<!-- This does: it is an HTML comment. -->\n\n@'{' const subtotal = line.price * line.qty; '}'\n<td>@(subtotal | euros)</td>",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 48
+    },
+    "b7ec95ed": {
+      "source": "<0>@'{' … '}'</0> declara una variable para lo que sigue en la plantilla.",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 49
+    },
+    "d4cb3631": {
+      "source": "Dentro de un <0>@if</0> o un bucle, <1>'}'</1> cierra el bloque. Para una llave literal, escribe <2>&#125;</2>.",
+      "where": "src/routes/docs/template-syntax/expressions.fud",
+      "at": 50
+    }
+  }
+}

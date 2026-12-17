@@ -1,0 +1,159 @@
+{
+  "routes/docs/cli/generate/pipe.fud": {
+    "3c5fa7a8": {
+      "source": "fudic generate pipe · Fudic",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 0
+    },
+    "02c44691": {
+      "source": "fudic generate pipe crea un pipe: su contrato en .fudapi, su implementación y su test unitario. Todas sus opciones.",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 1
+    },
+    "b75d2107": {
+      "source": "En esta página",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 2
+    },
+    "31d046ca": {
+      "source": "Argumentos",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 3
+    },
+    "849b9fd7": {
+      "source": "Opciones",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 4
+    },
+    "8da3422d": {
+      "source": "Ejemplos",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 5
+    },
+    "96b4c8c5": {
+      "source": "Lo que escribe",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 6
+    },
+    "86890b55": {
+      "source": "En la guía",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 7
+    },
+    "a44f0eeb": {
+      "source": "fudic generate pipe",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 8
+    },
+    "d306830b": {
+      "source": "Crea un pipe en <0>src/pipes</0>: su contrato en <1><name>.fudapi</1>, su implementación en <2><name>.ts</2> y su test unitario. La implementación es única: la importan la vista, el servidor y el navegador. Una vista lo usa como <3>@(value | name)</3>.",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 9
+    },
+    "6c88a274": {
+      "source": "fudic generate pipe <name>",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 10
+    },
+    "8e4b4ee4": {
+      "source": "Argumento",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 11
+    },
+    "4842167a": {
+      "source": "Qué es",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 12
+    },
+    "ad57f502": {
+      "source": "<name>",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 13
+    },
+    "eba9835e": {
+      "source": "<0>truncate</0> es el pipe <1>truncate</1> en <2>src/pipes/truncate.fudapi</2>.",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 14
+    },
+    "771706bb": {
+      "source": "Opción",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 15
+    },
+    "056b9538": {
+      "source": "Qué hace",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 16
+    },
+    "99b97e6c": {
+      "source": "--on <type>",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 17
+    },
+    "dcfde861": {
+      "source": "Lo que formatea: un tipo del <0>.fudapi</0>. Por defecto, <1>str</1>.",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 18
+    },
+    "6375930d": {
+      "source": "--project <name>",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 19
+    },
+    "4e6ab621": {
+      "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 20
+    },
+    "87e351ca": {
+      "source": "--dry-run",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 21
+    },
+    "47329c53": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 22
+    },
+    "f9af17a6": {
+      "source": "--force",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 23
+    },
+    "14f69e92": {
+      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 24
+    },
+    "af4e0965": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 25
+    },
+    "59eedd6f": {
+      "source": "fudic g pipe truncate\nfudic g pipe initials --on Person --project ui",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 26
+    },
+    "a03dfe15": {
+      "source": "El contrato y la implementación que escribe <0>fudic g pipe truncate</0>:",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 27
+    },
+    "c41a9c31": {
+      "source": "pipe truncate\n  on str",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 28
+    },
+    "a73227dd": {
+      "source": "import '{' truncate '}' from ''fudic:pipes/truncate'';\n\nexport default truncate.implement((value, locale) => value);",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 29
+    },
+    "c5808d98": {
+      "source": "<0>Pipes</0>: qué es un pipe y los que trae Fudic de serie.",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 30
+    }
+  }
+}

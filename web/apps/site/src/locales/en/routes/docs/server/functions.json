@@ -1,0 +1,354 @@
+{
+  "routes/docs/server/functions.fud": {
+    "58285167": {
+      "source": "<0>Métodos HTTP</0> y <1>códigos de status</1>.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 68
+    },
+    "31bae609": {
+      "source": "Funciones de servidor · Fudic",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 0
+    },
+    "cdb36aee": {
+      "source": "Funciones de servidor en Fudic: se declaran en el .fudapi, se implementan con handle y la página las llama por su nombre. Errores, invalidación, enlaces y cómo viajan.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 1
+    },
+    "b3a399df": {
+      "source": "En esta página",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 2
+    },
+    "3f3c5c31": {
+      "source": "Declarar, implementar y llamar",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 3
+    },
+    "413cfa93": {
+      "source": "El handler y su ctx",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 4
+    },
+    "b0eab799": {
+      "source": "Errores",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 5
+    },
+    "69a33bcd": {
+      "source": "Páginas que se quedan viejas",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 6
+    },
+    "a9b5fe9d": {
+      "source": "Una función como enlace",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 7
+    },
+    "baf775aa": {
+      "source": "Cómo viaja una llamada",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 8
+    },
+    "d1709391": {
+      "source": "Detalles",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 9
+    },
+    "035d172c": {
+      "source": "El estándar, en MDN",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 10
+    },
+    "ac2d77e2": {
+      "source": "Funciones de servidor",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 11
+    },
+    "b5a99f59": {
+      "source": "Una función de servidor es código que se ejecuta en el servidor y que la página llama por su nombre, como si fuera suya. Fudic se encarga de la petición HTTP, de comprobar los tipos y de cómo viajan los datos.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 12
+    },
+    "415c1446": {
+      "source": "Se declara en el <0>.fudapi</0> con su verbo HTTP, sus argumentos y lo que devuelve tras <1>-></1>:",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 13
+    },
+    "3f2ca77f": {
+      "source": "get search\n  q  str\n  -> Person[]",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 14
+    },
+    "bd295e60": {
+      "source": "Se implementa en <0>src/server</0> con <1>handle</1>:",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 15
+    },
+    "52f8bc8c": {
+      "source": "search.handle((ctx) => db.users.find(ctx.args.q));",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 16
+    },
+    "e2f3a544": {
+      "source": "Y la página la llama sin importarla, con un objeto con sus argumentos:",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 17
+    },
+    "a3acf563": {
+      "source": "const people = await search('{' q: \"mar\" '}');   // Person[]",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 18
+    },
+    "a0083270": {
+      "source": "<0>El verbo dice lo que hace</0>, como en HTTP: <1>get</1> lee, <2>post</2> crea, <3>put</3> y <4>patch</4> cambian, <5>delete</5> borra.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 19
+    },
+    "c71fff09": {
+      "source": "<0>Sin <1>-></1></0>, no devuelve nada.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 20
+    },
+    "60bb40b5": {
+      "source": "<0>Con <1>use auth</1></0> debajo, pasa por ese middleware (<2>Middlewares y cadena</2>).",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 21
+    },
+    "63bd21b1": {
+      "source": "<0>Con <1>form</1></0> debajo, recibe un formulario (<2>Enviar al servidor</2>).",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 22
+    },
+    "a5f08cd0": {
+      "source": "Llamarla con <0>await</0> es lo más directo. Para pintar su estado, si está en marcha, su valor o su error, usa <1><2>task</2></1>.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 23
+    },
+    "0e83afda": {
+      "source": "El handler y su <0>ctx</0>",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 24
+    },
+    "e96de2ee": {
+      "source": "El handler recibe un argumento, <0>ctx</0>, tipado por la declaración:",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 25
+    },
+    "baf388f9": {
+      "source": "<0>ctx.args</0>: los argumentos.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 26
+    },
+    "469b5a3d": {
+      "source": "<0>ctx.params</0>: los parámetros de la URL, como el <1>slug</1> de <2>/blog/[slug]</2>.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 27
+    },
+    "f6b28780": {
+      "source": "<0>ctx.form</0>: el formulario, ya validado, si la función lo recibe.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 28
+    },
+    "2346f492": {
+      "source": "<0>ctx.cookies</0>, <1>ctx.headers</1>: los de la petición (<2>Sesión y cookies</2>).",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 29
+    },
+    "eb62819b": {
+      "source": "<0>ctx.response</0>: el status y las cabeceras de la respuesta.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 30
+    },
+    "f2a7c318": {
+      "source": "Lo que añada un middleware, como <0>ctx.user</0> tras <1>use auth</1>.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 31
+    },
+    "7abbe145": {
+      "source": "Los servicios se piden con <0>inject</0>, de <1>@fudic/di</1>. Cada petición tiene los suyos.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 32
+    },
+    "ef9ae687": {
+      "source": "Un handler falla lanzando un error de <0>@fudic/http</0>: <1>badRequest</1>, <2>unauthorized</2>, <3>forbidden</3>, <4>notFound</4> o <5>conflict</5>.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 33
+    },
+    "afaa3aed": {
+      "source": "import '{' notFound '}' from \"@fudic/http\";\n\nfind.handle(async (ctx) => '{'\n  const post = await posts.find(ctx.args.slug);\n  if (post === undefined) throw notFound();\n  return post;\n'}');",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 34
+    },
+    "2af806d7": {
+      "source": "En el navegador, el <0>await</0> lanza el mismo error, con su <1>status</1>. Cualquier otro error del handler es un <2>500</2>, y su mensaje solo llega al navegador en desarrollo.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 35
+    },
+    "321e6ea7": {
+      "source": "Un error que nadie espera lleva a la página de error (<0><1>error-pages</1></0>).",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 36
+    },
+    "a6b46b48": {
+      "source": "Errores que se quedan en la página",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 37
+    },
+    "d8499e01": {
+      "source": "Algunos errores son para el usuario, que puede corregir algo. <0>catches</0> dice qué status se quedan en la página, y <1>fails</1> les da un código y un texto:",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 38
+    },
+    "675eb242": {
+      "source": "put save\n  catches 409\n  fails ana 409 \"Ana cannot be deactivated.\"\n  id      i32\n  active  bool",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 39
+    },
+    "7668505e": {
+      "source": "save.handle((ctx) => '{'\n  if (ctx.args.id === 1) throw SaveFails.ana();\n  …\n'}');",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 40
+    },
+    "90668e7f": {
+      "source": "El servidor manda el status, el código en la cabecera <0>fud-code</0> y el texto tal como lo escribe el <1>.fudapi</1>, que es lo que lee un cliente que no es una página. El navegador pinta en su lugar el texto de ese código en el idioma de la página, así que el servidor no traduce nada.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 41
+    },
+    "f21c486d": {
+      "source": "Redirigir",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 42
+    },
+    "c23a8ae5": {
+      "source": "<0>throw redirect(\"/account\")</0>, de <1>@fudic/http</1>, hace que la página navegue a ese destino. Las cookies que el handler puso antes viajan con la redirección.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 43
+    },
+    "8deb6ac0": {
+      "source": "Una función que cambia datos puede decir qué páginas se quedan viejas con <0>invalidates</0>:",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 44
+    },
+    "20393ff1": {
+      "source": "post create\n  invalidates /users\n  name  str",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 45
+    },
+    "cc494b05": {
+      "source": "Cuando la llamada sale bien, si la página está en <0>/users</0>, pide sus datos otra vez y se repinta, sin recargar. Sin <1>invalidates</1> no se repinta nada. Si la página ya sabe qué ha cambiado, actualiza ella misma sus signals, que es más rápido.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 46
+    },
+    "06420203": {
+      "source": "Un <0>get</0> tiene <1>url()</1>, que devuelve la URL que llama a esa función con los argumentos que le pases. Sirve para un <2>href</2> o un <3>src</3>, y el navegador la pide sin JavaScript:",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 47
+    },
+    "2a7bf10c": {
+      "source": "<img src=@avatar.url('{' id: p.id '}') alt=@p.name>\n<a href=@csv.url() download>Export CSV</a>",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 48
+    },
+    "d5efb46a": {
+      "source": "Por defecto, los argumentos y la respuesta viajan en <0><1>fud-bin</1></0>, el formato binario de Fudic (<2>application/fud+bin</2>). Es de la misma familia que <3>Protocol Buffers</3> o <4>MessagePack</4>, con una diferencia: su esquema es el propio <5>.fudapi</5>, así que no hay nada más que escribir ni que mantener.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 49
+    },
+    "68c516fa": {
+      "source": "El navegador y el servidor ya conocen el contrato, así que no hace falta mandar lo que los dos saben.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 50
+    },
+    "6c517e90": {
+      "source": "Compáralo con JSON. Para <0>'{' id: 3, active: true '}'</0>, JSON manda los nombres de los campos, las comillas y los números como texto. El binario de Fudic manda solo los valores, en el orden del contrato:",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 51
+    },
+    "c137aff9": {
+      "source": "Los nombres de los campos no viajan: los dos lados saben que primero va <0>id</0> y después <1>active</1>.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 52
+    },
+    "e7217036": {
+      "source": "Un número ocupa su ancho declarado: un <0>u8</0>, un byte, y un <1>i32</1>, cuatro.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 53
+    },
+    "0b2c033c": {
+      "source": "Los <0>bool</0> van juntos como bits, ocho por byte, y un campo opcional vacío se marca también con un bit.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 54
+    },
+    "595782bf": {
+      "source": "Un texto es su longitud y sus bytes en UTF-8. Las longitudes van en varint, el truco de Protocol Buffers con el que un número pequeño ocupa un byte. Una fecha son los milisegundos desde 1970, en seis bytes.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 55
+    },
+    "bbab835d": {
+      "source": "Una lista es cuántos elementos tiene y después los elementos. Un <0>enum</0> es la posición de su valor.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 56
+    },
+    "f7bc1c8c": {
+      "source": "Pesa menos y se lee más rápido. Además, el servidor no se fía de lo que llega: unos bytes que no encajan con el contrato son un <0>400</0>.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 57
+    },
+    "c14c60e4": {
+      "source": "<0>Cada llamada lleva una firma</0> de la forma de su contrato, en la cabecera <1>fud-sig</1>. Si la página es de una versión anterior a la del servidor, la llamada falla con un <2>412</2> en vez de leer datos con otra forma.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 58
+    },
+    "c0b2c5cb": {
+      "source": "<0>Los datos de una página</0> viajan en el mismo formato, en trozos (<1>application/fud+frames</1>): primero lo que devuelve <2>load</2>, y después cada campo <3>later</3> según llega.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 59
+    },
+    "6f3f0831": {
+      "source": "<0>El formato está documentado</0>, para que otro backend pueda cumplirlo.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 60
+    },
+    "1299ac6e": {
+      "source": "Para un cliente que no es una página de Fudic, por ejemplo <0>curl</0> u otra app, la función se declara con <1>use json</1> y viaja en JSON normal:",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 61
+    },
+    "2a1b76d5": {
+      "source": "get searchJson\n  use json\n  q  str\n  -> Person[]",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 62
+    },
+    "60ac4234": {
+      "source": "curl \"https://example.com/_fudic/fn/routes/users/searchJson?q=mar\"",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 63
+    },
+    "3138a192": {
+      "source": "En un <0>get</0>, los argumentos viajan en la URL. En los demás, en el cuerpo. En ellos, <1>query name type</1> manda un argumento en la URL, y <2>patch rename /:id</2> pone <3>id</3> en la ruta.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 64
+    },
+    "5917892a": {
+      "source": "Una llamada se cancela con un <0>AbortSignal</0> estándar: <1>search('{' q '}', '{' signal '}')</1>. En el servidor, <2>ctx.signal</2> se aborta si el navegador se va. Fudic no pone timeouts.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 65
+    },
+    "5cce251a": {
+      "source": "Una función declarada que nadie implementa responde <0>404</0>.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 66
+    },
+    "c65ef3f1": {
+      "source": "Con <0>csrf</0> en la cadena, una llamada que no es <1>get</1> necesita su cabecera (<2>CSRF</2>).",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 67
+    },
+    "57f924c2": {
+      "source": "<0><1>AbortSignal</1></0>: cancelar una llamada.",
+      "where": "src/routes/docs/server/functions.fud",
+      "at": 69
+    }
+  }
+}

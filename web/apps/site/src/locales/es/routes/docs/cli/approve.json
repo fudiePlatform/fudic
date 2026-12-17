@@ -1,0 +1,142 @@
+{
+  "routes/docs/cli/approve.fud": {
+    "1ab3836c": {
+      "source": "fudic approve · Fudic",
+      "translation": "fudic approve · Fudic",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 0
+    },
+    "0a66ef43": {
+      "source": "fudic approve aprueba los criterios y las props de una pieza en su .fudlog, con tu nombre de git y el hash de sus criterios.",
+      "translation": "fudic approve aprueba los criterios y las props de una pieza en su .fudlog, con tu nombre de git y el hash de sus criterios.",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 1
+    },
+    "3c946776": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 2
+    },
+    "bd616c3e": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 3
+    },
+    "743d85b1": {
+      "source": "Opciones",
+      "translation": "Opciones",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 4
+    },
+    "670ba578": {
+      "source": "Ejemplos",
+      "translation": "Ejemplos",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 5
+    },
+    "f76a1e26": {
+      "source": "Lo que escribe",
+      "translation": "Lo que escribe",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 6
+    },
+    "d800e044": {
+      "source": "En la guía",
+      "translation": "En la guía",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 7
+    },
+    "2bc397b3": {
+      "source": "fudic approve",
+      "translation": "fudic approve",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 8
+    },
+    "8444f318": {
+      "source": "Aprueba los criterios y las props de un componente o de una ruta. La aprobación queda apuntada en el <0>.fudlog</0> de la pieza, con tu nombre de git y el hash de su <1>.fudspec</1> y de su fixture. Si tocas cualquiera de los dos, la aprobación caduca.",
+      "translation": "Aprueba los criterios y las props de un componente o de una ruta. La aprobación queda apuntada en el <0>.fudlog</0> de la pieza, con tu nombre de git y el hash de su <1>.fudspec</1> y de su fixture. Si tocas cualquiera de los dos, la aprobación caduca.",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 9
+    },
+    "540af021": {
+      "source": "fudic approve <piece>",
+      "translation": "fudic approve <piece>",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 10
+    },
+    "2a1b77e2": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 11
+    },
+    "d9056591": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 12
+    },
+    "2308dddb": {
+      "source": "<piece>",
+      "translation": "<piece>",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 13
+    },
+    "6c622715": {
+      "source": "El <0>.fud</0> de un componente o de una ruta, o su carpeta.",
+      "translation": "El <0>.fud</0> de un componente o de una ruta, o su carpeta.",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 14
+    },
+    "bf2df1b6": {
+      "source": "Opción",
+      "translation": "Opción",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 15
+    },
+    "fca75f97": {
+      "source": "Qué hace",
+      "translation": "Qué hace",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 16
+    },
+    "8dad5d15": {
+      "source": "--dry-run",
+      "translation": "--dry-run",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 17
+    },
+    "f2c98467": {
+      "source": "Enseña lo que haría, sin escribir nada.",
+      "translation": "Enseña lo que haría, sin escribir nada.",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 18
+    },
+    "a6859259": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 19
+    },
+    "b24ef092": {
+      "source": "fudic approve src/components/shop-cart\nfudic approve src/routes/blog/index.fud",
+      "translation": "fudic approve src/components/shop-cart\nfudic approve src/routes/blog/index.fud",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 20
+    },
+    "e3d18ad1": {
+      "source": "fudic approve src/components/shop-cart --dry-run\ndry run — nothing written\n  create  src/components/shop-cart/shop-cart.fudlog",
+      "translation": "fudic approve src/components/shop-cart --dry-run\ndry run — nothing written\n  create  src/components/shop-cart/shop-cart.fudlog",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 21
+    },
+    "03be7295": {
+      "source": "<0>Aprobar los criterios</0>: qué guarda la aprobación y cuándo caduca.",
+      "translation": "<0>Aprobar los criterios</0>: qué guarda la aprobación y cuándo caduca.",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 22
+    }
+  }
+}

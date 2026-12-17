@@ -1,0 +1,99 @@
+{
+  "routes/docs/cli/test.fud": {
+    "59268505": {
+      "source": "Ejecuta los tests unitarios, <0>src/**/*.test.ts</0>, del proyecto en el que estás, o los de todos los proyectos desde la raíz del workspace.",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 8
+    },
+    "835c60db": {
+      "source": "fudic test · Fudic",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 0
+    },
+    "511ccf6c": {
+      "source": "fudic test ejecuta los tests unitarios de un proyecto, o de todos desde la raíz del workspace.",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 1
+    },
+    "718e6907": {
+      "source": "En esta página",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 2
+    },
+    "8eae809e": {
+      "source": "Opciones",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 3
+    },
+    "ccdeb936": {
+      "source": "Ejemplos",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 4
+    },
+    "f5ed1d45": {
+      "source": "Detalles",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 5
+    },
+    "142af488": {
+      "source": "En la guía",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 6
+    },
+    "91b524c4": {
+      "source": "fudic test",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 7
+    },
+    "56d01f26": {
+      "source": "Opción",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 9
+    },
+    "44f539cc": {
+      "source": "Qué hace",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 10
+    },
+    "576d8358": {
+      "source": "--project <name>",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 11
+    },
+    "02db4fa7": {
+      "source": "Solo esa app o librería.",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 12
+    },
+    "cbf672de": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 13
+    },
+    "de39bd09": {
+      "source": "fudic test\nfudic test --project ui",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 14
+    },
+    "ac21c3b7": {
+      "source": "Desde la raíz ejecuta el script <0>test</0> de cada proyecto que lo tiene, en el orden del workspace. No para en el primero que falla: al final dice cómo fue cada uno.",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 15
+    },
+    "d71cb6c3": {
+      "source": "Si todos usan el <0>vitest run</0> que escribe <1>fudic new</1>, un solo Vitest los ejecuta juntos.",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 16
+    },
+    "e428e3e6": {
+      "source": "Cómo salieron los tests de cada pieza queda en su <0>.fudlog</0>, y <1><2>fudic history</2></1> lo enseña. Con un script <3>test</3> propio no se apunta.",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 17
+    },
+    "3e2d6dc0": {
+      "source": "<0>Tests unitarios</0>: <1>mount</1>, <2>visit</2> y cuándo usar cada uno.",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 18
+    }
+  }
+}

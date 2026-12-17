@@ -1,0 +1,19 @@
+{
+  "ui-command": {
+    "ea820e04": {
+      "source": "Copiado",
+      "where": "../../libs/ui/src/components/ui-command/ui-command.fud",
+      "at": 0
+    },
+    "c187f18b": {
+      "source": "Copiar",
+      "where": "../../libs/ui/src/components/ui-command/ui-command.fud",
+      "at": 1
+    },
+    "eecffc13": {
+      "source": "Comando copiado",
+      "where": "../../libs/ui/src/components/ui-command/ui-command.fud",
+      "at": 2
+    }
+  }
+}

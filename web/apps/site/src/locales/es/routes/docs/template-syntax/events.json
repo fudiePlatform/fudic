@@ -1,0 +1,220 @@
+{
+  "routes/docs/template-syntax/events.fud": {
+    "ad4b32ad": {
+      "source": "Eventos · Fudic",
+      "translation": "Eventos · Fudic",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 0
+    },
+    "d0079123": {
+      "source": "Eventos en Fudic: handlers, $event y $value, delegación en listas y el bus de eventos.",
+      "translation": "Eventos en Fudic: handlers, $event y $value, delegación en listas y el bus de eventos.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 1
+    },
+    "d24c492b": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 2
+    },
+    "2cc7b77c": {
+      "source": "Escuchar un evento",
+      "translation": "Escuchar un evento",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 3
+    },
+    "ddf00c0a": {
+      "source": "$value: el valor del control",
+      "translation": "$value: el valor del control",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 4
+    },
+    "36bf7ae4": {
+      "source": "Eventos en una lista",
+      "translation": "Eventos en una lista",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 5
+    },
+    "9d0b40be": {
+      "source": "El bus de eventos",
+      "translation": "El bus de eventos",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 6
+    },
+    "de096764": {
+      "source": "El estándar, en MDN",
+      "translation": "El estándar, en MDN",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 7
+    },
+    "0d0df9af": {
+      "source": "Eventos",
+      "translation": "Eventos",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 8
+    },
+    "e6517827": {
+      "source": "Un evento se escucha con <0>@</0> delante de su nombre, y su handler es TypeScript completo. Esta página explica también cómo escuchar en una lista y cómo avisar a toda la página con el bus.",
+      "translation": "Un evento se escucha con <0>@</0> delante de su nombre, y su handler es TypeScript completo. Esta página explica también cómo escuchar en una lista y cómo avisar a toda la página con el bus.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 9
+    },
+    "c38f77cf": {
+      "source": "<0>@</0> delante del nombre de un evento lo conecta con una función de <1>@code</1>:",
+      "translation": "<0>@</0> delante del nombre de un evento lo conecta con una función de <1>@code</1>:",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 10
+    },
+    "e1c0aea1": {
+      "source": "<button type=\"button\" @click=@save>Save</button>\n<button type=\"button\" @click=@remove(item.id)>Delete</button>\n<input @keydown=@onKey($event)>",
+      "translation": "<button type=\"button\" @click=@save>Save</button>\n<button type=\"button\" @click=@remove(item.id)>Delete</button>\n<input @keydown=@onKey($event)>",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 11
+    },
+    "ae82fca4": {
+      "source": "Con <0>@save</0>, la función recibe el evento. Con <1>@remove(item.id)</1>, recibe lo que le pasas, y <2>$event</2> es el evento.",
+      "translation": "Con <0>@save</0>, la función recibe el evento. Con <1>@remove(item.id)</1>, recibe lo que le pasas, y <2>$event</2> es el evento.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 12
+    },
+    "59ed0fd6": {
+      "source": "Vale cualquier evento del DOM y cualquier evento propio con guion.",
+      "translation": "Vale cualquier evento del DOM y cualquier evento propio con guion.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 13
+    },
+    "9ed855b4": {
+      "source": "Los handlers son TypeScript completo, porque solo se ejecutan en el navegador.",
+      "translation": "Los handlers son TypeScript completo, porque solo se ejecutan en el navegador.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 14
+    },
+    "b43347a2": {
+      "source": "No hay modificadores como <0>.prevent</0>: el handler llama a <1>preventDefault()</1> cuando lo necesita, como en cualquier código del DOM.",
+      "translation": "No hay modificadores como <0>.prevent</0>: el handler llama a <1>preventDefault()</1> cuando lo necesita, como en cualquier código del DOM.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 15
+    },
+    "6194eaa5": {
+      "source": "En un componente, un <0>@click</0> en su propio tag escucha en el host (<1>El host</1>).",
+      "translation": "En un componente, un <0>@click</0> en su propio tag escucha en el host (<1>El host</1>).",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 16
+    },
+    "40864c09": {
+      "source": "<0>$value</0>: el valor del control",
+      "translation": "<0>$value</0>: el valor del control",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 17
+    },
+    "a6645bba": {
+      "source": "En un <0><input></0>, un <1><select></1> o un <2><textarea></2>, <3>$value</3> es su valor, ya con su tipo:",
+      "translation": "En un <0><input></0>, un <1><select></1> o un <2><textarea></2>, <3>$value</3> es su valor, ya con su tipo:",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 18
+    },
+    "04c865ee": {
+      "source": "<input type=\"search\" @input=@search($value)>         @* string *@\n<input type=\"checkbox\" @change=@setActive($value)>   @* boolean *@\n<input type=\"number\" @input=@setAge($value)>         @* number, or null if empty *@",
+      "translation": "<input type=\"search\" @input=@search($value)>         @* string *@\n<input type=\"checkbox\" @change=@setActive($value)>   @* boolean *@\n<input type=\"number\" @input=@setAge($value)>         @* number, or null if empty *@",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 19
+    },
+    "1ead918a": {
+      "source": "Así no hace falta escribir <0>(event.target as HTMLInputElement).checked</0>.",
+      "translation": "Así no hace falta escribir <0>(event.target as HTMLInputElement).checked</0>.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 20
+    },
+    "880b5856": {
+      "source": "Un <0>@click</0> dentro de un <1>@foreach</1> pone un listener por fila. Es mejor <2>delegar</2>: un solo listener en la lista, y una marca en cada fila. Fudic te avisa si no lo haces (<3><4>FUD1380</4></3>).",
+      "translation": "Un <0>@click</0> dentro de un <1>@foreach</1> pone un listener por fila. Es mejor <2>delegar</2>: un solo listener en la lista, y una marca en cada fila. Fudic te avisa si no lo haces (<3><4>FUD1380</4></3>).",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 21
+    },
+    "0ec2d5f8": {
+      "source": "<ul @click=@remove(task)>\n  @foreach (const task of tasks()) key (task.id) '{'\n    <li>\n      @task.title\n      <button type=\"button\" delegate:task=\"click\">Delete</button>\n    </li>\n  '}'\n</ul>",
+      "translation": "<ul @click=@remove(task)>\n  @foreach (const task of tasks()) key (task.id) '{'\n    <li>\n      @task.title\n      <button type=\"button\" delegate:task=\"click\">Delete</button>\n    </li>\n  '}'\n</ul>",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 22
+    },
+    "4544c56e": {
+      "source": "<0>delegate:task</0> marca el botón, y <1>remove</1> recibe la fila (<2>task</2>) de ese botón, con su tipo.",
+      "translation": "<0>delegate:task</0> marca el botón, y <1>remove</1> recibe la fila (<2>task</2>) de ese botón, con su tipo.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 23
+    },
+    "96f79dcc": {
+      "source": "Un clic fuera de un botón marcado no llama a <0>remove</0>.",
+      "translation": "Un clic fuera de un botón marcado no llama a <0>remove</0>.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 24
+    },
+    "599f8a7e": {
+      "source": "Si una fila tiene dos botones con el mismo evento, dale un nombre a cada handler: <0>@click.view</0> y <1>@click.remove</1> en la lista, y <2>delegate:task=\"click.view\"</2> en el botón.",
+      "translation": "Si una fila tiene dos botones con el mismo evento, dale un nombre a cada handler: <0>@click.view</0> y <1>@click.remove</1> en la lista, y <2>delegate:task=\"click.view\"</2> en el botón.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 25
+    },
+    "f831aa5d": {
+      "source": "Para que un componente avise a su padre, se le pasa una función (<0>Componentes</0>). Para avisar a cualquiera de la página, está el bus: <1>emit</1> anuncia un evento y <2>bus:</2> lo recibe.",
+      "translation": "Para que un componente avise a su padre, se le pasa una función (<0>Componentes</0>). Para avisar a cualquiera de la página, está el bus: <1>emit</1> anuncia un evento y <2>bus:</2> lo recibe.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 26
+    },
+    "6ead714c": {
+      "source": "@code '{'\n  import '{' emit '}' from \"@fudic/dom\";\n\n  function add(product: Product) '{'\n    emit(\"cart-add\", product);\n  '}'\n'}'",
+      "translation": "@code '{'\n  import '{' emit '}' from \"@fudic/dom\";\n\n  function add(product: Product) '{'\n    emit(\"cart-add\", product);\n  '}'\n'}'",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 27
+    },
+    "4c02d22c": {
+      "source": "<span bus:cart-add=@added>Cart (@items().length)</span>",
+      "translation": "<span bus:cart-add=@added>Cart (@items().length)</span>",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 28
+    },
+    "1bd7e335": {
+      "source": "<0>El handler recibe el dato</0> (aquí, el producto), con su tipo.",
+      "translation": "<0>El handler recibe el dato</0> (aquí, el producto), con su tipo.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 29
+    },
+    "d5c1cd0d": {
+      "source": "<0>Emisor y receptores no se conocen</0>, ni tienen que estar uno dentro del otro.",
+      "translation": "<0>Emisor y receptores no se conocen</0>, ni tienen que estar uno dentro del otro.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 30
+    },
+    "ce921c7e": {
+      "source": "<0>El primer evento no se pierde</0>, aunque el receptor aún no esté hidratado.",
+      "translation": "<0>El primer evento no se pierde</0>, aunque el receptor aún no esté hidratado.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 31
+    },
+    "2a09a014": {
+      "source": "Por debajo es un <0><1>CustomEvent</1></0> estándar que cruza los shadow roots hasta el documento.",
+      "translation": "Por debajo es un <0><1>CustomEvent</1></0> estándar que cruza los shadow roots hasta el documento.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 32
+    },
+    "58cdcea7": {
+      "source": "<0>Introducción a los eventos</0>: qué es un evento y cómo se escucha.",
+      "translation": "<0>Introducción a los eventos</0>: qué es un evento y cómo se escucha.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 33
+    },
+    "8c5943d6": {
+      "source": "<0>Delegación de eventos</0>: un listener para toda una lista.",
+      "translation": "<0>Delegación de eventos</0>: un listener para toda una lista.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 34
+    },
+    "10eb4ae6": {
+      "source": "<0><1>CustomEvent</1></0>: eventos propios con un dato.",
+      "translation": "<0><1>CustomEvent</1></0>: eventos propios con un dato.",
+      "where": "src/routes/docs/template-syntax/events.fud",
+      "at": 35
+    }
+  }
+}

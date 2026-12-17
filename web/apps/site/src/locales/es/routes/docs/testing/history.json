@@ -1,0 +1,160 @@
+{
+  "routes/docs/testing/history.fud": {
+    "3ec5db85": {
+      "source": "Historial y aprobación · Fudic",
+      "translation": "Historial y aprobación · Fudic",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 0
+    },
+    "9fec709d": {
+      "source": "El historial de cada pieza en Fudic: un .fudlog en git que solo crece. Guarda quién aprobó sus criterios, cómo salieron sus ejecuciones y qué aceptó el cliente, con un hash que dice si siguen valiendo. fudic approve, fudic accept y fudic history.",
+      "translation": "El historial de cada pieza en Fudic: un .fudlog en git que solo crece. Guarda quién aprobó sus criterios, cómo salieron sus ejecuciones y qué aceptó el cliente, con un hash que dice si siguen valiendo. fudic approve, fudic accept y fudic history.",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 1
+    },
+    "111b692f": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 2
+    },
+    "311f19ec": {
+      "source": "El .fudlog",
+      "translation": "El .fudlog",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 3
+    },
+    "28dec152": {
+      "source": "Aprobar los criterios",
+      "translation": "Aprobar los criterios",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 4
+    },
+    "72d1c86a": {
+      "source": "La aceptación del cliente",
+      "translation": "La aceptación del cliente",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 5
+    },
+    "39923ece": {
+      "source": "¿Sigue valiendo?",
+      "translation": "¿Sigue valiendo?",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 6
+    },
+    "4c9250df": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 7
+    },
+    "4efbe773": {
+      "source": "Historial y aprobación",
+      "translation": "Historial y aprobación",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 8
+    },
+    "e5415ec1": {
+      "source": "Junto a cada componente y cada ruta vive un <0>.fudlog</0> que solo crece: quién aprobó sus criterios, cómo salieron sus ejecuciones y qué aceptó el cliente. Cada línea lleva un hash de los ficheros en ese momento, así que siempre se sabe si una aprobación o un verde siguen valiendo.",
+      "translation": "Junto a cada componente y cada ruta vive un <0>.fudlog</0> que solo crece: quién aprobó sus criterios, cómo salieron sus ejecuciones y qué aceptó el cliente. Cada línea lleva un hash de los ficheros en ese momento, así que siempre se sabe si una aprobación o un verde siguen valiendo.",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 9
+    },
+    "ad581bdd": {
+      "source": "El <0>.fudlog</0>",
+      "translation": "El <0>.fudlog</0>",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 10
+    },
+    "ac21e329": {
+      "source": "2026-11-20T10:20Z d4e5f6a approved    by ana  spec 3 hash 2b8f3c91aa04\n2026-11-20T10:48Z 7f6e5d4 spec_run    fail 2/3  hash 4471a0c2be6d  marks-the-tab\n2026-11-20T10:52Z 3c2b1a0 spec_run    pass 3/3  hash 5e7a90c3d211\n2026-11-21T09:15Z 9d8c7b6 accepted    by ana  \"Approved in the demo\"  tag accepted/app-tabs/2026-11-21",
+      "translation": "2026-11-20T10:20Z d4e5f6a approved    by ana  spec 3 hash 2b8f3c91aa04\n2026-11-20T10:48Z 7f6e5d4 spec_run    fail 2/3  hash 4471a0c2be6d  marks-the-tab\n2026-11-20T10:52Z 3c2b1a0 spec_run    pass 3/3  hash 5e7a90c3d211\n2026-11-21T09:15Z 9d8c7b6 accepted    by ana  \"Approved in the demo\"  tag accepted/app-tabs/2026-11-21",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 11
+    },
+    "6701bdcd": {
+      "source": "Cada línea lleva el minuto en UTC, el commit en que se escribió, lo que pasó y sus datos. Es texto en git: se revisa en un pull request como cualquier otro cambio, y nadie lo reescribe.",
+      "translation": "Cada línea lleva el minuto en UTC, el commit en que se escribió, lo que pasó y sus datos. Es texto en git: se revisa en un pull request como cualquier otro cambio, y nadie lo reescribe.",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 12
+    },
+    "8f0a1c63": {
+      "source": "Los criterios son el acuerdo de lo que la pieza tiene que hacer. Quien los revisa los aprueba:",
+      "translation": "Los criterios son el acuerdo de lo que la pieza tiene que hacer. Quien los revisa los aprueba:",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 13
+    },
+    "5c60e1ce": {
+      "source": "fudic approve src/components/app-tabs",
+      "translation": "fudic approve src/components/app-tabs",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 14
+    },
+    "425c00eb": {
+      "source": "Apunta tu nombre de git y el hash del <0>.fudspec</0> y su fixture. Si el <1>.fudspec</1> o su fixture cambian después, la aprobación caduca: un criterio nuevo, o uno que se relaja para que pase, vuelve a necesitar el visto bueno.",
+      "translation": "Apunta tu nombre de git y el hash del <0>.fudspec</0> y su fixture. Si el <1>.fudspec</1> o su fixture cambian después, la aprobación caduca: un criterio nuevo, o uno que se relaja para que pase, vuelve a necesitar el visto bueno.",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 15
+    },
+    "2d3f670e": {
+      "source": "fudic accept src/components/app-tabs \"Approved in the demo\"",
+      "translation": "fudic accept src/components/app-tabs \"Approved in the demo\"",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 16
+    },
+    "d78ed917": {
+      "source": "Apunta lo que dijo el cliente y etiqueta el commit en que estás, <0>accepted/app-tabs/2026-11-21</0>. Meses después se sabe qué versión exacta se aceptó.",
+      "translation": "Apunta lo que dijo el cliente y etiqueta el commit en que estás, <0>accepted/app-tabs/2026-11-21</0>. Meses después se sabe qué versión exacta se aceptó.",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 17
+    },
+    "c89f4c0c": {
+      "source": "fudic history src/components/app-tabs",
+      "translation": "fudic history src/components/app-tabs",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 18
+    },
+    "1ac80adb": {
+      "source": "app-tabs  approved by ana (valid) · tests not run · spec pass 3/3 · accepted accepted/app-tabs/2026-11-21",
+      "translation": "app-tabs  approved by ana (valid) · tests not run · spec pass 3/3 · accepted accepted/app-tabs/2026-11-21",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 19
+    },
+    "5f132299": {
+      "source": "Una ejecución vale mientras no cambie nada de lo que puede cambiar su resultado: el <0>.fud</0> y sus hermanos (<1>.fudspec</1>, fixture, test, <2>.fudapi</2>), los <3>.fud</3> que enlaza y los módulos del proyecto que importa. Si algo cambia, sale como <4>stale (was pass)</4>: el verde ya no dice nada de los ficheros de ahora.",
+      "translation": "Una ejecución vale mientras no cambie nada de lo que puede cambiar su resultado: el <0>.fud</0> y sus hermanos (<1>.fudspec</1>, fixture, test, <2>.fudapi</2>), los <3>.fud</3> que enlaza y los módulos del proyecto que importa. Si algo cambia, sale como <4>stale (was pass)</4>: el verde ya no dice nada de los ficheros de ahora.",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 20
+    },
+    "47156f7f": {
+      "source": "<0>Las ejecuciones</0> las apuntan <1><2>fudic test</2></1> y <3><4>fudic spec</4></3>, y el servidor MCP de Fudic cuando un agente ejecuta los tests o los criterios con él. La aprobación y la aceptación las apuntan las órdenes de arriba.",
+      "translation": "<0>Las ejecuciones</0> las apuntan <1><2>fudic test</2></1> y <3><4>fudic spec</4></3>, y el servidor MCP de Fudic cuando un agente ejecuta los tests o los criterios con él. La aprobación y la aceptación las apuntan las órdenes de arriba.",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 21
+    },
+    "26c84eaa": {
+      "source": "<0>Dos ramas que añaden líneas</0> se juntan sin conflicto con <1>*.fudlog merge=union</1> en <2>.gitattributes</2>. <3>fudic new</3> ya lo pone.",
+      "translation": "<0>Dos ramas que añaden líneas</0> se juntan sin conflicto con <1>*.fudlog merge=union</1> en <2>.gitattributes</2>. <3>fudic new</3> ya lo pone.",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 22
+    },
+    "04c14947": {
+      "source": "<0>Los paquetes publicados</0> no entran en el hash; las librerías del workspace, sí. Los finales de línea no lo cambian.",
+      "translation": "<0>Los paquetes publicados</0> no entran en el hash; las librerías del workspace, sí. Los finales de línea no lo cambian.",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 23
+    },
+    "ea817fa0": {
+      "source": "<0><1>--dry-run</1></0> en <2>approve</2> y <3>accept</3> enseña la línea y la etiqueta sin escribirlas, y <4>fudic history --json</4> da el estado entero.",
+      "translation": "<0><1>--dry-run</1></0> en <2>approve</2> y <3>accept</3> enseña la línea y la etiqueta sin escribirlas, y <4>fudic history --json</4> da el estado entero.",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 24
+    },
+    "27675a4a": {
+      "source": "<0>Una línea que no se entiende</0> es un aviso, <1><2>FUD1220</2></1>, y se salta.",
+      "translation": "<0>Una línea que no se entiende</0> es un aviso, <1><2>FUD1220</2></1>, y se salta.",
+      "where": "src/routes/docs/testing/history.fud",
+      "at": 25
+    }
+  }
+}

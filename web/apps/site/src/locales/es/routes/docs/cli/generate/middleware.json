@@ -1,0 +1,202 @@
+{
+  "routes/docs/cli/generate/middleware.fud": {
+    "69682ec0": {
+      "source": "fudic generate middleware · Fudic",
+      "translation": "fudic generate middleware · Fudic",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 0
+    },
+    "da883890": {
+      "source": "fudic generate middleware declara un middleware en un .fudapi y escribe sus mitades de servidor y de cliente. Todas sus opciones.",
+      "translation": "fudic generate middleware declara un middleware en un .fudapi y escribe sus mitades de servidor y de cliente. Todas sus opciones.",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 1
+    },
+    "a28513b2": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 2
+    },
+    "088904dd": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 3
+    },
+    "c2672fae": {
+      "source": "Opciones",
+      "translation": "Opciones",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 4
+    },
+    "2d11e890": {
+      "source": "Ejemplos",
+      "translation": "Ejemplos",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 5
+    },
+    "a60454c8": {
+      "source": "Lo que escribe",
+      "translation": "Lo que escribe",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 6
+    },
+    "9b5f352f": {
+      "source": "En la guía",
+      "translation": "En la guía",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 7
+    },
+    "5f0f5709": {
+      "source": "fudic generate middleware",
+      "translation": "fudic generate middleware",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 8
+    },
+    "c586c107": {
+      "source": "Declara un middleware en <0>src/middlewares/<name>.fudapi</0> y escribe cada mitad que declara, que de momento deja seguir la llamada: la de servidor en <1>src/server</1>, alrededor del handler, y la de cliente en <2>src/browser</2>, alrededor de la petición. Una cadena lo usa con <3>use <name></3>.",
+      "translation": "Declara un middleware en <0>src/middlewares/<name>.fudapi</0> y escribe cada mitad que declara, que de momento deja seguir la llamada: la de servidor en <1>src/server</1>, alrededor del handler, y la de cliente en <2>src/browser</2>, alrededor de la petición. Una cadena lo usa con <3>use <name></3>.",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 9
+    },
+    "2ac09881": {
+      "source": "fudic generate middleware <name> [--client] [--server]",
+      "translation": "fudic generate middleware <name> [--client] [--server]",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 10
+    },
+    "d37db1e6": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 11
+    },
+    "84c5ecaa": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 12
+    },
+    "a60a9248": {
+      "source": "<name>",
+      "translation": "<name>",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 13
+    },
+    "86dc4cbf": {
+      "source": "En minúsculas y con guiones: <0>auth</0> es <1>src/middlewares/auth.fudapi</1>.",
+      "translation": "En minúsculas y con guiones: <0>auth</0> es <1>src/middlewares/auth.fudapi</1>.",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 14
+    },
+    "c3100903": {
+      "source": "Opción",
+      "translation": "Opción",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 15
+    },
+    "6e779347": {
+      "source": "Qué hace",
+      "translation": "Qué hace",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 16
+    },
+    "f0ccb7ba": {
+      "source": "--server",
+      "translation": "--server",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 17
+    },
+    "a74642c3": {
+      "source": "Una mitad de servidor. Es la que escribe si no se pasa ninguna de las dos.",
+      "translation": "Una mitad de servidor. Es la que escribe si no se pasa ninguna de las dos.",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 18
+    },
+    "46b12055": {
+      "source": "--client",
+      "translation": "--client",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 19
+    },
+    "c8c49891": {
+      "source": "Una mitad de cliente. Con <0>--server</0>, las dos.",
+      "translation": "Una mitad de cliente. Con <0>--server</0>, las dos.",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 20
+    },
+    "76b5f791": {
+      "source": "--project <name>",
+      "translation": "--project <name>",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 21
+    },
+    "902ec993": {
+      "source": "La app donde se crea. Por defecto, en la que estás. En una librería no se genera todavía.",
+      "translation": "La app donde se crea. Por defecto, en la que estás. En una librería no se genera todavía.",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 22
+    },
+    "acdcdbaf": {
+      "source": "--dry-run",
+      "translation": "--dry-run",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 23
+    },
+    "1a7826e7": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 24
+    },
+    "0c052abe": {
+      "source": "--force",
+      "translation": "--force",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 25
+    },
+    "046c83c2": {
+      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "translation": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 26
+    },
+    "28c2fde0": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 27
+    },
+    "ec10e1b9": {
+      "source": "fudic g middleware auth\nfudic g middleware log --client --server",
+      "translation": "fudic g middleware auth\nfudic g middleware log --client --server",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 28
+    },
+    "a3eeefc9": {
+      "source": "La declaración y la mitad de servidor que escribe <0>fudic g middleware auth</0>. Si la app no tiene <1>@fudic/http</1>, lo añade e instala:",
+      "translation": "La declaración y la mitad de servidor que escribe <0>fudic g middleware auth</0>. Si la app no tiene <1>@fudic/http</1>, lo añade e instala:",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 29
+    },
+    "e24ec963": {
+      "source": "# What auth does around each call whose chain uses it: `use auth`.\nmiddleware auth\n  server",
+      "translation": "# What auth does around each call whose chain uses it: `use auth`.\nmiddleware auth\n  server",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 30
+    },
+    "4942637e": {
+      "source": "import '{' auth '}' from ''fudic:middlewares/auth'';\n\n// Around the handler of each call that uses auth: refuse it with a throw, or leave something\n// in ctx (declare it under `adds`) and let it go on.\nauth.server((ctx, next) => next(ctx));",
+      "translation": "import '{' auth '}' from ''fudic:middlewares/auth'';\n\n// Around the handler of each call that uses auth: refuse it with a throw, or leave something\n// in ctx (declare it under `adds`) and let it go on.\nauth.server((ctx, next) => next(ctx));",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 31
+    },
+    "40482a56": {
+      "source": "<0>Middlewares y cadena</0>: qué hace cada mitad, la cadena y lo que un middleware deja en el <1>ctx</1>.",
+      "translation": "<0>Middlewares y cadena</0>: qué hace cada mitad, la cadena y lo que un middleware deja en el <1>ctx</1>.",
+      "where": "src/routes/docs/cli/generate/middleware.fud",
+      "at": 32
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "../../libs/ui/src/_error.fud": {
+    "68555509": {
+      "source": "Trabajar con el MCP",
+      "where": "../../libs/ui/src/_error.fud",
+      "at": 9
+    },
+    "3cf6862b": {
+      "source": "{arg1} · Fudic",
+      "holes": {
+        "arg1": "data.status === 404 ? \"Página no encontrada\" : \"Algo ha fallado\""
+      },
+      "where": "../../libs/ui/src/_error.fud",
+      "at": 0
+    },
+    "558275cb": {
+      "source": "Página no encontrada",
+      "where": "../../libs/ui/src/_error.fud",
+      "at": 1
+    },
+    "2104de53": {
+      "source": "Algo ha fallado",
+      "where": "../../libs/ui/src/_error.fud",
+      "at": 2
+    },
+    "eb0df1ae": {
+      "source": "Esta página no existe",
+      "where": "../../libs/ui/src/_error.fud",
+      "at": 3
+    },
+    "21d7f357": {
+      "source": "No hay ninguna página en esta dirección. Estas te pueden servir:",
+      "where": "../../libs/ui/src/_error.fud",
+      "at": 4
+    },
+    "2d0f7b6e": {
+      "source": "El servidor respondió con un error {status}. Prueba otra vez dentro de un momento.",
+      "holes": {
+        "status": "data.status"
+      },
+      "where": "../../libs/ui/src/_error.fud",
+      "at": 5
+    },
+    "5ae9995f": {
+      "source": "Volver a la página anterior",
+      "where": "../../libs/ui/src/_error.fud",
+      "at": 6
+    },
+    "486b00b7": {
+      "source": "Ir al inicio de esta sección",
+      "where": "../../libs/ui/src/_error.fud",
+      "at": 7
+    },
+    "14f48d10": {
+      "source": "Empezar con Fudic",
+      "where": "../../libs/ui/src/_error.fud",
+      "at": 8
+    }
+  }
+}

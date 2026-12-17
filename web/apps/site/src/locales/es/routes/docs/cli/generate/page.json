@@ -1,0 +1,262 @@
+{
+  "routes/docs/cli/generate/page.fud": {
+    "72ddccb9": {
+      "source": "fudic generate page · Fudic",
+      "translation": "fudic generate page · Fudic",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 0
+    },
+    "0ae4cca7": {
+      "source": "fudic generate page crea la página que responde a una ruta, enlazada a su layout, y su test unitario. Todas sus opciones.",
+      "translation": "fudic generate page crea la página que responde a una ruta, enlazada a su layout, y su test unitario. Todas sus opciones.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 1
+    },
+    "198d8e45": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 2
+    },
+    "4dbda1ca": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 3
+    },
+    "c77829ef": {
+      "source": "Opciones",
+      "translation": "Opciones",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 4
+    },
+    "438a7f8a": {
+      "source": "Ejemplos",
+      "translation": "Ejemplos",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 5
+    },
+    "eb825eb0": {
+      "source": "Lo que escribe",
+      "translation": "Lo que escribe",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 6
+    },
+    "199bc1e0": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 7
+    },
+    "c413fd88": {
+      "source": "En la guía",
+      "translation": "En la guía",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 8
+    },
+    "67ef796b": {
+      "source": "fudic generate page",
+      "translation": "fudic generate page",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 9
+    },
+    "9d520bfe": {
+      "source": "Crea en <0>src/routes</0> la página que responde a una ruta, y su test unitario. La página enlaza el layout más cercano.",
+      "translation": "Crea en <0>src/routes</0> la página que responde a una ruta, y su test unitario. La página enlaza el layout más cercano.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 10
+    },
+    "02cb3fd6": {
+      "source": "fudic generate page <route>",
+      "translation": "fudic generate page <route>",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 11
+    },
+    "2e7888a9": {
+      "source": "Su alias es <0>fudic g p</0>.",
+      "translation": "Su alias es <0>fudic g p</0>.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 12
+    },
+    "067ce30a": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 13
+    },
+    "c4d084c5": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 14
+    },
+    "c51b7566": {
+      "source": "<route>",
+      "translation": "<route>",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 15
+    },
+    "db1e1e30": {
+      "source": "<0>about</0> es <1>/about</1>, <2>blog/:slug</2> es <3>/blog/any-post</3> y <4>/</4> es la página de inicio. Los ficheros son <5>src/routes/about.fud</5>, <6>src/routes/blog/[slug].fud</6> y <7>src/routes/index.fud</7>.",
+      "translation": "<0>about</0> es <1>/about</1>, <2>blog/:slug</2> es <3>/blog/any-post</3> y <4>/</4> es la página de inicio. Los ficheros son <5>src/routes/about.fud</5>, <6>src/routes/blog/[slug].fud</6> y <7>src/routes/index.fud</7>.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 16
+    },
+    "1e124c4b": {
+      "source": "Opción",
+      "translation": "Opción",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 17
+    },
+    "8c3dad07": {
+      "source": "Qué hace",
+      "translation": "Qué hace",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 18
+    },
+    "52a6b802": {
+      "source": "--project <name>",
+      "translation": "--project <name>",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 19
+    },
+    "127f8568": {
+      "source": "La app donde se crea. Por defecto, en la que estás.",
+      "translation": "La app donde se crea. Por defecto, en la que estás.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 20
+    },
+    "0b3e8d2b": {
+      "source": "--dir <path>",
+      "translation": "--dir <path>",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 21
+    },
+    "dfe7918d": {
+      "source": "Otra carpeta para las rutas. Por defecto, <0>src/routes</0>.",
+      "translation": "Otra carpeta para las rutas. Por defecto, <0>src/routes</0>.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 22
+    },
+    "cba13800": {
+      "source": "--layout <path|href>",
+      "translation": "--layout <path|href>",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 23
+    },
+    "627da690": {
+      "source": "Usa este layout en vez del más cercano. La ruta se lee desde la carpeta donde ejecutas el comando. Uno de una librería se puede pasar por su href, como <0>@shop/ui/layouts/main.fud</0>, o por su ruta: la página lo enlaza igualmente por el href.",
+      "translation": "Usa este layout en vez del más cercano. La ruta se lee desde la carpeta donde ejecutas el comando. Uno de una librería se puede pasar por su href, como <0>@shop/ui/layouts/main.fud</0>, o por su ruta: la página lo enlaza igualmente por el href.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 24
+    },
+    "bd53e31c": {
+      "source": "--server",
+      "translation": "--server",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 25
+    },
+    "c76d2f8b": {
+      "source": "Crea la página con un <0>load</0>, declarado en su <1>.fudapi</1> e implementado en <2>src/server</2>. Añade <3>@fudic/http</3> al proyecto si no lo tiene.",
+      "translation": "Crea la página con un <0>load</0>, declarado en su <1>.fudapi</1> e implementado en <2>src/server</2>. Añade <3>@fudic/http</3> al proyecto si no lo tiene.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 26
+    },
+    "bcfe2362": {
+      "source": "--sections <a,b>",
+      "translation": "--sections <a,b>",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 27
+    },
+    "afa4409b": {
+      "source": "Rellena solo esas secciones del layout. Por defecto, todas.",
+      "translation": "Rellena solo esas secciones del layout. Por defecto, todas.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 28
+    },
+    "a419db74": {
+      "source": "--skip-test",
+      "translation": "--skip-test",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 29
+    },
+    "a1d37b8e": {
+      "source": "Sin test unitario.",
+      "translation": "Sin test unitario.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 30
+    },
+    "d00328a8": {
+      "source": "--purpose <text>",
+      "translation": "--purpose <text>",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 31
+    },
+    "42341cdf": {
+      "source": "Para qué sirve, en una frase. Es la primera línea de su <0><1>.fudlog</1></0>, la misma que escribe el MCP al crear una página.",
+      "translation": "Para qué sirve, en una frase. Es la primera línea de su <0><1>.fudlog</1></0>, la misma que escribe el MCP al crear una página.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 32
+    },
+    "a9a08248": {
+      "source": "--dry-run",
+      "translation": "--dry-run",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 33
+    },
+    "ae2f42c3": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 34
+    },
+    "eaef7f7e": {
+      "source": "--force",
+      "translation": "--force",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 35
+    },
+    "ce912d75": {
+      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "translation": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 36
+    },
+    "71f96276": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 37
+    },
+    "d95c04dd": {
+      "source": "fudic g page about\nfudic g p blog/:slug --server",
+      "translation": "fudic g page about\nfudic g p blog/:slug --server",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 38
+    },
+    "57b38ef9": {
+      "source": "fudic g page blog/:slug --server --dry-run\ndry run — nothing written\n  create  src/routes/blog/[slug].fud\n  create  src/routes/blog/[slug].fudapi\n  create  src/server/routes/blog/[slug].ts\n  create  src/routes/blog/[slug].test.ts\n  modify  package.json\n  run     pnpm install (in .)\n--- package.json\n+++ package.json\n@@ line 14 @@\n+    \"@fudic/http\": \"0.0.1\",",
+      "translation": "fudic g page blog/:slug --server --dry-run\ndry run — nothing written\n  create  src/routes/blog/[slug].fud\n  create  src/routes/blog/[slug].fudapi\n  create  src/server/routes/blog/[slug].ts\n  create  src/routes/blog/[slug].test.ts\n  modify  package.json\n  run     pnpm install (in .)\n--- package.json\n+++ package.json\n@@ line 14 @@\n+    \"@fudic/http\": \"0.0.1\",",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 39
+    },
+    "2dc1fa0b": {
+      "source": "Toda página enlaza un layout. Si no hay ninguno que enlazar, no escribe nada. Dice cómo crear uno, con <0>fudic g layout _layout</0>, o cómo elegir uno con <1>--layout</1>.",
+      "translation": "Toda página enlaza un layout. Si no hay ninguno que enlazar, no escribe nada. Dice cómo crear uno, con <0>fudic g layout _layout</0>, o cómo elegir uno con <1>--layout</1>.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 40
+    },
+    "850538ad": {
+      "source": "<0>Rutas por carpetas</0>: cómo una carpeta se convierte en una URL.",
+      "translation": "<0>Rutas por carpetas</0>: cómo una carpeta se convierte en una URL.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 41
+    },
+    "0e783dac": {
+      "source": "<0>Los datos de la página</0>: el <1>load</1> que escribe <2>--server</2>.",
+      "translation": "<0>Los datos de la página</0>: el <1>load</1> que escribe <2>--server</2>.",
+      "where": "src/routes/docs/cli/generate/page.fud",
+      "at": 42
+    }
+  }
+}

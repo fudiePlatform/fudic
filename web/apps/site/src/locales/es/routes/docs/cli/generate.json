@@ -1,0 +1,370 @@
+{
+  "routes/docs/cli/generate.fud": {
+    "26706452": {
+      "source": "layout",
+      "translation": "layout",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 18
+    },
+    "65467790": {
+      "source": "rule",
+      "translation": "rule",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 36
+    },
+    "76595a55": {
+      "source": "fudic generate · Fudic",
+      "translation": "fudic generate · Fudic",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 0
+    },
+    "9d0667a4": {
+      "source": "fudic generate añade una pieza a un proyecto: un componente, una página, un layout, un servicio, un formulario y más.",
+      "translation": "fudic generate añade una pieza a un proyecto: un componente, una página, un layout, un servicio, un formulario y más.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 1
+    },
+    "aba0315b": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 2
+    },
+    "6db8c996": {
+      "source": "Lo que crea",
+      "translation": "Lo que crea",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 3
+    },
+    "e432476a": {
+      "source": "Opciones",
+      "translation": "Opciones",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 4
+    },
+    "bc0582bb": {
+      "source": "Ejemplos",
+      "translation": "Ejemplos",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 5
+    },
+    "26b20a57": {
+      "source": "fudic generate",
+      "translation": "fudic generate",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 6
+    },
+    "c87e6c9b": {
+      "source": "Añade una pieza a un proyecto: la app o la librería en la que estás, o la que nombra <0>--project</0>. Cada tipo tiene su página, con sus opciones.",
+      "translation": "Añade una pieza a un proyecto: la app o la librería en la que estás, o la que nombra <0>--project</0>. Cada tipo tiene su página, con sus opciones.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 7
+    },
+    "1509191b": {
+      "source": "fudic generate <type> <name>",
+      "translation": "fudic generate <type> <name>",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 8
+    },
+    "a2d2564f": {
+      "source": "Su alias es <0>fudic g</0>.",
+      "translation": "Su alias es <0>fudic g</0>.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 9
+    },
+    "9bc64502": {
+      "source": "Tipo",
+      "translation": "Tipo",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 10
+    },
+    "9a561c7d": {
+      "source": "Qué crea",
+      "translation": "Qué crea",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 11
+    },
+    "a60581cf": {
+      "source": "component",
+      "translation": "component",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 12
+    },
+    "e57637e6": {
+      "source": "c",
+      "translation": "c",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 13
+    },
+    "baabfb64": {
+      "source": "Un componente en su carpeta, con su test unitario, sus criterios y su fixture.",
+      "translation": "Un componente en su carpeta, con su test unitario, sus criterios y su fixture.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 14
+    },
+    "ee4321ea": {
+      "source": "page",
+      "translation": "page",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 15
+    },
+    "5076029f": {
+      "source": "p",
+      "translation": "p",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 16
+    },
+    "abf7d843": {
+      "source": "Una página y su test unitario.",
+      "translation": "Una página y su test unitario.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 17
+    },
+    "559031f7": {
+      "source": "l",
+      "translation": "l",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 19
+    },
+    "89ee71b7": {
+      "source": "Un layout, su hoja y su test unitario.",
+      "translation": "Un layout, su hoja y su test unitario.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 20
+    },
+    "163070a6": {
+      "source": "app",
+      "translation": "app",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 21
+    },
+    "75db68af": {
+      "source": "a",
+      "translation": "a",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 22
+    },
+    "b885e6c6": {
+      "source": "Otra app en el workspace.",
+      "translation": "Otra app en el workspace.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 23
+    },
+    "b5aec7b6": {
+      "source": "lib",
+      "translation": "lib",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 24
+    },
+    "884fd8f9": {
+      "source": "Una librería de componentes en el workspace.",
+      "translation": "Una librería de componentes en el workspace.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 25
+    },
+    "aa8d401d": {
+      "source": "guide",
+      "translation": "guide",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 26
+    },
+    "0cd076f9": {
+      "source": "Una copia de la guía de estilos entera, para cambiarla. Es <0>fudic guide eject --all</0>.",
+      "translation": "Una copia de la guía de estilos entera, para cambiarla. Es <0>fudic guide eject --all</0>.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 27
+    },
+    "08fc445f": {
+      "source": "service",
+      "translation": "service",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 28
+    },
+    "08b72528": {
+      "source": "Un servicio que se pide con <0>inject()</0>.",
+      "translation": "Un servicio que se pide con <0>inject()</0>.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 29
+    },
+    "255ba492": {
+      "source": "form",
+      "translation": "form",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 30
+    },
+    "2637504f": {
+      "source": "Un formulario y su test unitario.",
+      "translation": "Un formulario y su test unitario.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 31
+    },
+    "333d50ba": {
+      "source": "pipe",
+      "translation": "pipe",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 32
+    },
+    "9c3065e6": {
+      "source": "Un pipe: su contrato, su implementación y su test unitario.",
+      "translation": "Un pipe: su contrato, su implementación y su test unitario.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 33
+    },
+    "e0af15a1": {
+      "source": "middleware",
+      "translation": "middleware",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 34
+    },
+    "4ad553db": {
+      "source": "Un middleware: su <0>.fudapi</0> y las mitades que declara.",
+      "translation": "Un middleware: su <0>.fudapi</0> y las mitades que declara.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 35
+    },
+    "1c766c44": {
+      "source": "Una regla de validación: su <0>.fudapi</0> y su <1>check</1>.",
+      "translation": "Una regla de validación: su <0>.fudapi</0> y su <1>check</1>.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 37
+    },
+    "e153e1a3": {
+      "source": "style",
+      "translation": "style",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 38
+    },
+    "00c2c9a8": {
+      "source": "Una hoja del proyecto, global o para los componentes que la eligen.",
+      "translation": "Una hoja del proyecto, global o para los componentes que la eligen.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 39
+    },
+    "67d2c40b": {
+      "source": "snippet",
+      "translation": "snippet",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 40
+    },
+    "ac6b23d4": {
+      "source": "Un snippet en un fichero de snippets, y su test unitario.",
+      "translation": "Un snippet en un fichero de snippets, y su test unitario.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 41
+    },
+    "0852c1ca": {
+      "source": "spec",
+      "translation": "spec",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 42
+    },
+    "b750d505": {
+      "source": "s",
+      "translation": "s",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 43
+    },
+    "77f4d4b3": {
+      "source": "Los criterios <0>.fudspec</0> de un componente o de una página.",
+      "translation": "Los criterios <0>.fudspec</0> de un componente o de una página.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 44
+    },
+    "8cdc923e": {
+      "source": "flow",
+      "translation": "flow",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 45
+    },
+    "5a1aa1a9": {
+      "source": "Los criterios <0>.fudspec</0> de un flujo entre páginas.",
+      "translation": "Los criterios <0>.fudspec</0> de un flujo entre páginas.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 46
+    },
+    "d5f9c076": {
+      "source": "term",
+      "translation": "term",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 47
+    },
+    "8155416b": {
+      "source": "t",
+      "translation": "t",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 48
+    },
+    "a1e829bc": {
+      "source": "Un paso propio para los criterios.",
+      "translation": "Un paso propio para los criterios.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 49
+    },
+    "d41121ef": {
+      "source": "api",
+      "translation": "api",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 50
+    },
+    "4cd89980": {
+      "source": "El servidor de una ruta o de un componente: su <0>.fudapi</0>, su handler y su enlace.",
+      "translation": "El servidor de una ruta o de un componente: su <0>.fudapi</0>, su handler y su enlace.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 51
+    },
+    "282badde": {
+      "source": "showcase",
+      "translation": "showcase",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 52
+    },
+    "ca943117": {
+      "source": "Una página por componente que enseña cada caso de su fixture.",
+      "translation": "Una página por componente que enseña cada caso de su fixture.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 53
+    },
+    "c76c7950": {
+      "source": "error-page",
+      "translation": "error-page",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 54
+    },
+    "5d32ecd1": {
+      "source": "La página de error: la de una app, o la que una librería ofrece a sus apps.",
+      "translation": "La página de error: la de una app, o la que una librería ofrece a sus apps.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 55
+    },
+    "b2ecbac8": {
+      "source": "sw",
+      "translation": "sw",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 56
+    },
+    "abfeefac": {
+      "source": "El Service Worker de una app que empezó sin él: su <0>sw.json</0> y su <1>sw.headers</1>.",
+      "translation": "El Service Worker de una app que empezó sin él: su <0>sw.json</0> y su <1>sw.headers</1>.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 57
+    },
+    "55e6adf5": {
+      "source": "La letra al lado de un tipo es su alias: <0>fudic g c button</0> es <1>fudic generate component button</1>.",
+      "translation": "La letra al lado de un tipo es su alias: <0>fudic g c button</0> es <1>fudic generate component button</1>.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 58
+    },
+    "fdf5ae44": {
+      "source": "Cada tipo explica sus opciones en su página. Sirven además las opciones de todos los comandos, explicadas en <0>Opciones de todos los comandos</0>.",
+      "translation": "Cada tipo explica sus opciones en su página. Sirven además las opciones de todos los comandos, explicadas en <0>Opciones de todos los comandos</0>.",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 59
+    },
+    "b9df3fbd": {
+      "source": "fudic g component button --project ui\nfudic g page about",
+      "translation": "fudic g component button --project ui\nfudic g page about",
+      "where": "src/routes/docs/cli/generate.fud",
+      "at": 60
+    }
+  }
+}

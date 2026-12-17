@@ -1,0 +1,238 @@
+{
+  "routes/docs/configuration/baseline.fud": {
+    "95790917": {
+      "source": "<0>Permitirlo</0> en <1>allow</1>, si lo que pasa en un navegador antiguo te vale.",
+      "translation": "<0>Permitirlo</0> en <1>allow</1>, si lo que pasa en un navegador antiguo te vale.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 23
+    },
+    "b8214728": {
+      "source": "Baseline · Fudic",
+      "translation": "Baseline · Fudic",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 0
+    },
+    "111d2302": {
+      "source": "El campo baseline de fudic.json: a qué navegadores llega la app, el aviso de lo que va más allá en HTML, CSS y TypeScript, cómo se resuelve y el build.target de Vite.",
+      "translation": "El campo baseline de fudic.json: a qué navegadores llega la app, el aviso de lo que va más allá en HTML, CSS y TypeScript, cómo se resuelve y el build.target de Vite.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 1
+    },
+    "51a8e36c": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 2
+    },
+    "f7194c63": {
+      "source": "Qué es Baseline",
+      "translation": "Qué es Baseline",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 3
+    },
+    "ce92ee4e": {
+      "source": "El nivel",
+      "translation": "El nivel",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 4
+    },
+    "271fda4d": {
+      "source": "El aviso",
+      "translation": "El aviso",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 5
+    },
+    "29ddc4c5": {
+      "source": "allow",
+      "translation": "allow",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 6
+    },
+    "26f7f4f2": {
+      "source": "El build",
+      "translation": "El build",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 7
+    },
+    "2173ea46": {
+      "source": "Las librerías",
+      "translation": "Las librerías",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 8
+    },
+    "9695a11a": {
+      "source": "Lo que necesita Fudic",
+      "translation": "Lo que necesita Fudic",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 9
+    },
+    "03b09a80": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 10
+    },
+    "5228b2be": {
+      "source": "El estándar",
+      "translation": "El estándar",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 11
+    },
+    "dca9ec64": {
+      "source": "Baseline",
+      "translation": "Baseline",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 12
+    },
+    "f3933079": {
+      "source": "<0>baseline</0> dice a qué navegadores llega la app. Fudic avisa de todo lo que uses en HTML, CSS o TypeScript que no llegue a ellos, y compila el JavaScript para esos navegadores.",
+      "translation": "<0>baseline</0> dice a qué navegadores llega la app. Fudic avisa de todo lo que uses en HTML, CSS o TypeScript que no llegue a ellos, y compila el JavaScript para esos navegadores.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 13
+    },
+    "b28bd404": {
+      "source": "'{'\n  \"baseline\": \"widely\"\n'}'",
+      "translation": "'{'\n  \"baseline\": \"widely\"\n'}'",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 14
+    },
+    "faf5a45b": {
+      "source": "<0>Baseline</0> dice desde cuándo una función de la plataforma funciona en todos los navegadores principales: Chrome, Edge, Firefox y Safari, en escritorio y en móvil. Lo mantiene el WebDX Community Group del W3C, con los datos del proyecto <1>web-features</1>, y es lo que muestran MDN y <2>webstatus.dev</2> en cada función.",
+      "translation": "<0>Baseline</0> dice desde cuándo una función de la plataforma funciona en todos los navegadores principales: Chrome, Edge, Firefox y Safari, en escritorio y en móvil. Lo mantiene el WebDX Community Group del W3C, con los datos del proyecto <1>web-features</1>, y es lo que muestran MDN y <2>webstatus.dev</2> en cada función.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 15
+    },
+    "b76323eb": {
+      "source": "<0><1>\"widely\"</1></0>, por defecto: lo que funciona en todos los navegadores principales desde hace al menos 30 meses. Llega a casi todos los usuarios.",
+      "translation": "<0><1>\"widely\"</1></0>, por defecto: lo que funciona en todos los navegadores principales desde hace al menos 30 meses. Llega a casi todos los usuarios.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 16
+    },
+    "c77908f5": {
+      "source": "<0><1>\"newly\"</1></0>: lo que ya funciona en todos, aunque sea desde la última versión.",
+      "translation": "<0><1>\"newly\"</1></0>: lo que ya funciona en todos, aunque sea desde la última versión.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 17
+    },
+    "e24c84a3": {
+      "source": "<0>Un año</0>, como <1>2024</1>: lo que funcionaba en todos al acabar ese año.",
+      "translation": "<0>Un año</0>, como <1>2024</1>: lo que funcionaba en todos al acabar ese año.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 18
+    },
+    "88874d29": {
+      "source": "Las fechas salen de los datos que trae cada versión de Fudic, no del reloj: la misma versión da la misma respuesta hoy y dentro de un año.",
+      "translation": "Las fechas salen de los datos que trae cada versión de Fudic, no del reloj: la misma versión da la misma respuesta hoy y dentro de un año.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 19
+    },
+    "197d64fa": {
+      "source": "Si usas algo más nuevo que tu nivel, Fudic avisa en el editor y en el build (<0><1>FUD1524</1></0>), con el nombre de la función y desde cuándo está en cada navegador. En un navegador más antiguo, ese CSS se ignora y ese JavaScript lanza un error.",
+      "translation": "Si usas algo más nuevo que tu nivel, Fudic avisa en el editor y en el build (<0><1>FUD1524</1></0>), con el nombre de la función y desde cuándo está en cada navegador. En un navegador más antiguo, ese CSS se ignora y ese JavaScript lanza un error.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 20
+    },
+    "dd149c04": {
+      "source": "Hay tres salidas:",
+      "translation": "Hay tres salidas:",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 21
+    },
+    "633dbf07": {
+      "source": "<0>Protegerlo</0> para que solo se use donde existe: el CSS dentro de <1><2>@supports</2></1>, el JavaScript detrás de <3>''name'' in object</3> o <4>typeof X === \"function\"</4>. Lo protegido no avisa.",
+      "translation": "<0>Protegerlo</0> para que solo se use donde existe: el CSS dentro de <1><2>@supports</2></1>, el JavaScript detrás de <3>''name'' in object</3> o <4>typeof X === \"function\"</4>. Lo protegido no avisa.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 22
+    },
+    "752254cc": {
+      "source": "<0>Subir el nivel</0>, si tus usuarios tienen navegadores recientes.",
+      "translation": "<0>Subir el nivel</0>, si tus usuarios tienen navegadores recientes.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 24
+    },
+    "04239a20": {
+      "source": "Las funciones que usas a sabiendas por encima del nivel. Con <0>allow</0>, <1>baseline</1> pasa a ser un objeto:",
+      "translation": "Las funciones que usas a sabiendas por encima del nivel. Con <0>allow</0>, <1>baseline</1> pasa a ser un objeto:",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 25
+    },
+    "3e0f2817": {
+      "source": "'{'\n  \"baseline\": '{'\n    \"target\": \"widely\",\n    \"allow\": [\"starting-style\", \"view-transitions\"]\n  '}'\n'}'",
+      "translation": "'{'\n  \"baseline\": '{'\n    \"target\": \"widely\",\n    \"allow\": [\"starting-style\", \"view-transitions\"]\n  '}'\n'}'",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 26
+    },
+    "fc588ed5": {
+      "source": "Cada id es el de web-features, el mismo que aparece en la URL de la función en webstatus.dev. El editor los completa todos, con su nombre.",
+      "translation": "Cada id es el de web-features, el mismo que aparece en la URL de la función en webstatus.dev. El editor los completa todos, con su nombre.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 27
+    },
+    "1254081c": {
+      "source": "El nivel decide también el <0><1>build.target</1></0> de Vite: la última versión de cada navegador principal en la fecha del nivel. El JavaScript que sale usa solo la sintaxis que esos navegadores entienden.",
+      "translation": "El nivel decide también el <0><1>build.target</1></0> de Vite: la última versión de cada navegador principal en la fecha del nivel. El JavaScript que sale usa solo la sintaxis que esos navegadores entienden.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 28
+    },
+    "c6361e1b": {
+      "source": "Cada librería tiene su propio <0>baseline</0> y se comprueba con él. Si una librería usa algo que no llega al nivel de la app y no lo protege, la app recibe el aviso (<1><2>FUD1526</2></1>). Hay tres salidas: permitir esas funciones en la app, subir el nivel de la app o pedir a la librería que las proteja.",
+      "translation": "Cada librería tiene su propio <0>baseline</0> y se comprueba con él. Si una librería usa algo que no llega al nivel de la app y no lo protege, la app recibe el aviso (<1><2>FUD1526</2></1>). Hay tres salidas: permitir esas funciones en la app, subir el nivel de la app o pedir a la librería que las proteja.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 29
+    },
+    "02358566": {
+      "source": "Fudic escribe en cada página cosas que los navegadores antiguos no tienen y que no puede sustituir, como el <0>Declarative Shadow DOM</0>. Por eso una app de Fudic necesita navegadores de 2024 en adelante. Un nivel anterior avisa (<1><2>FUD1525</2></1>), porque ninguna página de Fudic funciona en esos navegadores. <3>\"widely\"</3> ya está por encima.",
+      "translation": "Fudic escribe en cada página cosas que los navegadores antiguos no tienen y que no puede sustituir, como el <0>Declarative Shadow DOM</0>. Por eso una app de Fudic necesita navegadores de 2024 en adelante. Un nivel anterior avisa (<1><2>FUD1525</2></1>), porque ninguna página de Fudic funciona en esos navegadores. <3>\"widely\"</3> ya está por encima.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 30
+    },
+    "79765e24": {
+      "source": "Un id de <0>allow</0> que no existe no permite nada (<1><2>FUD1527</2></1>). Si la función se renombró o se dividió, también avisa, pero permite la función o funciones que la sustituyen.",
+      "translation": "Un id de <0>allow</0> que no existe no permite nada (<1><2>FUD1527</2></1>). Si la función se renombró o se dividió, también avisa, pero permite la función o funciones que la sustituyen.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 31
+    },
+    "bdec5789": {
+      "source": "Un id de <0>allow</0> que ya nada usa es una pista (<1><2>FUD1528</2></1>): hoy no hace daño, pero mañana dejaría entrar esa función sin que nadie lo note.",
+      "translation": "Un id de <0>allow</0> que ya nada usa es una pista (<1><2>FUD1528</2></1>): hoy no hace daño, pero mañana dejaría entrar esa función sin que nadie lo note.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 32
+    },
+    "80ee2494": {
+      "source": "En el objeto, <0>target</0> es opcional y vale <1>\"widely\"</1> por defecto. Un año puede ir de 2015 al año de los datos que trae Fudic.",
+      "translation": "En el objeto, <0>target</0> es opcional y vale <1>\"widely\"</1> por defecto. Un año puede ir de 2015 al año de los datos que trae Fudic.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 33
+    },
+    "913a2a71": {
+      "source": "Un <0>baseline</0> que no es un nivel ni un objeto con <1>target</1> y <2>allow</2> invalida <3>fudic.json</3> entero (<4><5>FUD0725</5></4>).",
+      "translation": "Un <0>baseline</0> que no es un nivel ni un objeto con <1>target</1> y <2>allow</2> invalida <3>fudic.json</3> entero (<4><5>FUD0725</5></4>).",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 34
+    },
+    "ec0c07b8": {
+      "source": "<0>Baseline</0>, en web.dev: qué es y cómo se decide.",
+      "translation": "<0>Baseline</0>, en web.dev: qué es y cómo se decide.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 35
+    },
+    "f23e9be9": {
+      "source": "<0>webstatus.dev</0>: el estado de cada función y su id.",
+      "translation": "<0>webstatus.dev</0>: el estado de cada función y su id.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 36
+    },
+    "e77e1c73": {
+      "source": "<0>Baseline</0>, en el glosario de MDN.",
+      "translation": "<0>Baseline</0>, en el glosario de MDN.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 37
+    },
+    "e7094cd7": {
+      "source": "<0><1>@supports</1></0>, en MDN: proteger el CSS nuevo.",
+      "translation": "<0><1>@supports</1></0>, en MDN: proteger el CSS nuevo.",
+      "where": "src/routes/docs/configuration/baseline.fud",
+      "at": 38
+    }
+  }
+}

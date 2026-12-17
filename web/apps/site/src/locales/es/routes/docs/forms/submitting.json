@@ -1,0 +1,214 @@
+{
+  "routes/docs/forms/submitting.fud": {
+    "15280553": {
+      "source": "put save\n  form personForm\n  fails reserved 409 \"That name is reserved.\"",
+      "translation": "put save\n  form personForm\n  fails reserved 409 \"That name is reserved.\"",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 25
+    },
+    "936a9c30": {
+      "source": "Enviar al servidor · Fudic",
+      "translation": "Enviar al servidor · Fudic",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 0
+    },
+    "99070abf": {
+      "source": "Cómo envía Fudic un formulario a una función de servidor con form:=, cómo lo valida el servidor y qué errores se quedan en el formulario.",
+      "translation": "Cómo envía Fudic un formulario a una función de servidor con form:=, cómo lo valida el servidor y qué errores se quedan en el formulario.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 1
+    },
+    "5d694d20": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 2
+    },
+    "952c1e6c": {
+      "source": "form:=",
+      "translation": "form:=",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 3
+    },
+    "a60e9568": {
+      "source": "La función que lo recibe",
+      "translation": "La función que lo recibe",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 4
+    },
+    "8451947a": {
+      "source": "Cómo lo recibe el servidor",
+      "translation": "Cómo lo recibe el servidor",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 5
+    },
+    "4d1af285": {
+      "source": "Los errores que se quedan en el formulario",
+      "translation": "Los errores que se quedan en el formulario",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 6
+    },
+    "e11a2174": {
+      "source": "Cómo viaja",
+      "translation": "Cómo viaja",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 7
+    },
+    "cc34eac2": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 8
+    },
+    "772c4b53": {
+      "source": "El estándar, en MDN",
+      "translation": "El estándar, en MDN",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 9
+    },
+    "0b398bed": {
+      "source": "Enviar al servidor",
+      "translation": "Enviar al servidor",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 10
+    },
+    "b51d104b": {
+      "source": "Un formulario válido se envía a una <0>función de servidor</0> del mismo <1>.fudapi</1>, y el servidor lo vuelve a validar antes de dárselo a su handler. No hay que escribir el <2>fetch</2>, ni convertir los datos, ni pintar a mano los errores del servidor.",
+      "translation": "Un formulario válido se envía a una <0>función de servidor</0> del mismo <1>.fudapi</1>, y el servidor lo vuelve a validar antes de dárselo a su handler. No hay que escribir el <2>fetch</2>, ni convertir los datos, ni pintar a mano los errores del servidor.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 11
+    },
+    "e725e833": {
+      "source": "<link rel=\"server\" href=\"./login.fudapi\">\n\n<form control=@loginForm form:=@login>\n  <label for=\"user\">User</label>\n  <input id=\"user\" type=\"text\" control=@loginForm.user>\n  <small error=@loginForm.user></small>\n  <button type=\"submit\">Log in</button>\n</form>",
+      "translation": "<link rel=\"server\" href=\"./login.fudapi\">\n\n<form control=@loginForm form:=@login>\n  <label for=\"user\">User</label>\n  <input id=\"user\" type=\"text\" control=@loginForm.user>\n  <small error=@loginForm.user></small>\n  <button type=\"submit\">Log in</button>\n</form>",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 12
+    },
+    "4ac05f4c": {
+      "source": "<0>form:=@login</0> hace que un envío válido llame a la función <1>login</1> en vez de navegar. Lo que responde llega por dos eventos (<2>Resultado y error</2>).",
+      "translation": "<0>form:=@login</0> hace que un envío válido llame a la función <1>login</1> en vez de navegar. Lo que responde llega por dos eventos (<2>Resultado y error</2>).",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 13
+    },
+    "f7188f45": {
+      "source": "En el <0>.fudapi</0>, la función recibe el formulario con <1>form</1>, en lugar de argumentos:",
+      "translation": "En el <0>.fudapi</0>, la función recibe el formulario con <1>form</1>, en lugar de argumentos:",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 14
+    },
+    "15ba559e": {
+      "source": "post login\n  form loginForm\n\nform loginForm\n  user  str = \"\"\n    required  \"Enter your user name.\"",
+      "translation": "post login\n  form loginForm\n\nform loginForm\n  user  str = \"\"\n    required  \"Enter your user name.\"",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 15
+    },
+    "aacbed58": {
+      "source": "En el handler, el formulario está en <0>ctx.form</0>, ya validado y con sus tipos:",
+      "translation": "En el handler, el formulario está en <0>ctx.form</0>, ya validado y con sus tipos:",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 16
+    },
+    "c6a24cf4": {
+      "source": "import '{' redirect '}' from \"@fudic/http\";\nimport '{' login '}' from \"fudic:routes/login\";\n\nlogin.handle((ctx) => '{'\n  const '{' user '}' = ctx.form.$value();\n  // …start the session for user\n  throw redirect(\"/account\");\n'}');",
+      "translation": "import '{' redirect '}' from \"@fudic/http\";\nimport '{' login '}' from \"fudic:routes/login\";\n\nlogin.handle((ctx) => '{'\n  const '{' user '}' = ctx.form.$value();\n  // …start the session for user\n  throw redirect(\"/account\");\n'}');",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 17
+    },
+    "7ce33f56": {
+      "source": "El navegador valida para avisar antes. Quien decide es el servidor, que no se fía de lo que llega:",
+      "translation": "El navegador valida para avisar antes. Quien decide es el servidor, que no se fía de lo que llega:",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 18
+    },
+    "a1f60dc7": {
+      "source": "Hace una copia nueva del formulario para esta petición, y le pone los datos con <0>$set</0>. Si falta un campo, responde <1>400</1>.",
+      "translation": "Hace una copia nueva del formulario para esta petición, y le pone los datos con <0>$set</0>. Si falta un campo, responde <1>400</1>.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 19
+    },
+    "1e320d7a": {
+      "source": "La valida con todas sus reglas, también las que solo corren en el servidor. Si falla, responde <0>422</0> con el error de cada campo.",
+      "translation": "La valida con todas sus reglas, también las que solo corren en el servidor. Si falla, responde <0>422</0> con el error de cada campo.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 20
+    },
+    "1ce120e7": {
+      "source": "El navegador pinta esos errores en su sitio, como si los hubiera encontrado él.",
+      "translation": "El navegador pinta esos errores en su sitio, como si los hubiera encontrado él.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 21
+    },
+    "b79f723a": {
+      "source": "Una petición hecha con <0>curl</0> pasa por las mismas reglas que la de la página.",
+      "translation": "Una petición hecha con <0>curl</0> pasa por las mismas reglas que la de la página.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 22
+    },
+    "fae6b224": {
+      "source": "Algunos errores son del usuario, como un email que ya existe, y no deben llevar a la página de error. <0>catches</0> dice qué status se quedan en el formulario, y por defecto son <1>400</1>, <2>409</2> y <3>422</3>.",
+      "translation": "Algunos errores son del usuario, como un email que ya existe, y no deben llevar a la página de error. <0>catches</0> dice qué status se quedan en el formulario, y por defecto son <1>400</1>, <2>409</2> y <3>422</3>.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 23
+    },
+    "b2112c04": {
+      "source": "Un error propio del handler se declara en la función con <0>fails</0>, con su status y su texto:",
+      "translation": "Un error propio del handler se declara en la función con <0>fails</0>, con su status y su texto:",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 24
+    },
+    "28a66b7e": {
+      "source": "Un <0>422</0> se pinta en cada campo. Un <1>409</1>, que no es de un campo, se pinta en el resumen. En los dos casos el foco va al resumen, si tiene <2>fields</2>, o al primer campo con error.",
+      "translation": "Un <0>422</0> se pinta en cada campo. Un <1>409</1>, que no es de un campo, se pinta en el resumen. En los dos casos el foco va al resumen, si tiene <2>fields</2>, o al primer campo con error.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 26
+    },
+    "96cb9433": {
+      "source": "El formulario viaja en el formato binario de Fudic. Los nombres de los campos no viajan, porque el navegador y el servidor los conocen por la declaración, y cada valor ocupa lo que dice su tipo: un <0>u8</0>, un byte. El formato se explica entero en <1>Funciones de servidor</1>.",
+      "translation": "El formulario viaja en el formato binario de Fudic. Los nombres de los campos no viajan, porque el navegador y el servidor los conocen por la declaración, y cada valor ocupa lo que dice su tipo: un <0>u8</0>, un byte. El formato se explica entero en <1>Funciones de servidor</1>.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 27
+    },
+    "d8f19440": {
+      "source": "Si el formulario tiene ficheros, viaja en <0>multipart/form-data</0> (<1>Ficheros</1>).",
+      "translation": "Si el formulario tiene ficheros, viaja en <0>multipart/form-data</0> (<1>Ficheros</1>).",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 28
+    },
+    "8643676c": {
+      "source": "Con <0>use json</0> en la función, el formulario viaja en JSON con los campos por su nombre, para clientes que no son una página de Fudic.",
+      "translation": "Con <0>use json</0> en la función, el formulario viaja en JSON con los campos por su nombre, para clientes que no son una página de Fudic.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 29
+    },
+    "fd78afa1": {
+      "source": "La función también se llama desde el código, con el formulario: <0>await save(personForm)</0>. Valida antes de enviar.",
+      "translation": "La función también se llama desde el código, con el formulario: <0>await save(personForm)</0>. Valida antes de enviar.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 30
+    },
+    "638edfd6": {
+      "source": "Un handler que lanza <0>redirect</0> lleva al usuario a otra página, con las cookies que haya puesto.",
+      "translation": "Un handler que lanza <0>redirect</0> lleva al usuario a otra página, con las cookies que haya puesto.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 31
+    },
+    "7cda9e15": {
+      "source": "El formulario se ve sin JavaScript, pero <0>form:=</0> necesita JavaScript para enviarse. Si tiene que funcionar sin él, escribe tú el <1>action</1>, el <2>method</2> y los <3>name</3>, sin <4>form:=</4>.",
+      "translation": "El formulario se ve sin JavaScript, pero <0>form:=</0> necesita JavaScript para enviarse. Si tiene que funcionar sin él, escribe tú el <1>action</1>, el <2>method</2> y los <3>name</3>, sin <4>form:=</4>.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 32
+    },
+    "99a727dd": {
+      "source": "<0>Enviar los datos de un formulario</0>: <1>action</1>, <2>method</2> y <3>name</3>.",
+      "translation": "<0>Enviar los datos de un formulario</0>: <1>action</1>, <2>method</2> y <3>name</3>.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 33
+    },
+    "55a00e38": {
+      "source": "<0><1>422 Unprocessable Content</1></0>: los datos llegan, pero no cumplen las reglas.",
+      "translation": "<0><1>422 Unprocessable Content</1></0>: los datos llegan, pero no cumplen las reglas.",
+      "where": "src/routes/docs/forms/submitting.fud",
+      "at": 34
+    }
+  }
+}

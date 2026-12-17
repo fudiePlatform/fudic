@@ -1,0 +1,160 @@
+{
+  "routes/docs/di/server.fud": {
+    "db8cf935": {
+      "source": "Servidor y navegador · Fudic",
+      "translation": "Servidor y navegador · Fudic",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 0
+    },
+    "ab3d4bde": {
+      "source": "Servicios en el servidor y en el navegador con Fudic: un contenedor por petición, valores que viajan con publish() en vez de instancias, y servicios falsos en las pruebas.",
+      "translation": "Servicios en el servidor y en el navegador con Fudic: un contenedor por petición, valores que viajan con publish() en vez de instancias, y servicios falsos en las pruebas.",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 1
+    },
+    "b145e268": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 2
+    },
+    "9e2d3a6e": {
+      "source": "El mismo código a los dos lados",
+      "translation": "El mismo código a los dos lados",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 3
+    },
+    "973196b6": {
+      "source": "Un contenedor por petición",
+      "translation": "Un contenedor por petición",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 4
+    },
+    "3bdf9965": {
+      "source": "Viajan valores, no instancias",
+      "translation": "Viajan valores, no instancias",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 5
+    },
+    "83c00aaf": {
+      "source": "Otro servicio en las pruebas",
+      "translation": "Otro servicio en las pruebas",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 6
+    },
+    "10ba5f50": {
+      "source": "Servidor y navegador",
+      "translation": "Servidor y navegador",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 7
+    },
+    "eec28201": {
+      "source": "Un servicio se escribe una vez y se usa en el servidor y en el navegador. En el servidor cada petición tiene sus propias instancias, y lo que el navegador necesita para construir las suyas viaja como un valor, nunca como un objeto.",
+      "translation": "Un servicio se escribe una vez y se usa en el servidor y en el navegador. En el servidor cada petición tiene sus propias instancias, y lo que el navegador necesita para construir las suyas viaja como un valor, nunca como un objeto.",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 8
+    },
+    "adc015cb": {
+      "source": "El <0>@code</0> de un componente corre en el servidor, que pinta el HTML, y en el navegador, cuando se hidrata. <1>inject(Cart)</1> se ejecuta en los dos, y cada lado crea su <2>Cart</2>. Lo que cambia es quién crea la raíz: una petición en el servidor y una página en el navegador.",
+      "translation": "El <0>@code</0> de un componente corre en el servidor, que pinta el HTML, y en el navegador, cuando se hidrata. <1>inject(Cart)</1> se ejecuta en los dos, y cada lado crea su <2>Cart</2>. Lo que cambia es quién crea la raíz: una petición en el servidor y una página en el navegador.",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 9
+    },
+    "4257647f": {
+      "source": "Cada navegación crea una página nueva y, con ella, una raíz nueva. Un servicio vive lo que vive la página.",
+      "translation": "Cada navegación crea una página nueva y, con ella, una raíz nueva. Un servicio vive lo que vive la página.",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 10
+    },
+    "bfec3373": {
+      "source": "En el servidor, un handler pide sus servicios con el mismo <0>inject()</0>:",
+      "translation": "En el servidor, un handler pide sus servicios con el mismo <0>inject()</0>:",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 11
+    },
+    "7e0609e3": {
+      "source": "import '{' inject '}' from \"@fudic/di\";\nimport '{' search '}' from \"fudic:routes/users\";\nimport '{' Users '}' from \"../services/users\";\n\nsearch.handle((ctx) => inject(Users).find(ctx.args.q));",
+      "translation": "import '{' inject '}' from \"@fudic/di\";\nimport '{' search '}' from \"fudic:routes/users\";\nimport '{' Users '}' from \"../services/users\";\n\nsearch.handle((ctx) => inject(Users).find(ctx.args.q));",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 12
+    },
+    "b8e2028a": {
+      "source": "Cada petición tiene su propio contenedor raíz, donde viven sus instancias, y ese contenedor la sigue a través de cada <0>await</0>. Dos visitantes a la vez nunca comparten una instancia: un servicio puede guardar datos de quien lo pide sin que el otro los vea.",
+      "translation": "Cada petición tiene su propio contenedor raíz, donde viven sus instancias, y ese contenedor la sigue a través de cada <0>await</0>. Dos visitantes a la vez nunca comparten una instancia: un servicio puede guardar datos de quien lo pide sin que el otro los vea.",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 13
+    },
+    "50dc9ea0": {
+      "source": "Es lo contrario de una variable en un módulo, que en el servidor comparten todas las peticiones del proceso.",
+      "translation": "Es lo contrario de una variable en un módulo, que en el servidor comparten todas las peticiones del proceso.",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 14
+    },
+    "ca33079b": {
+      "source": "El <0>Cart</0> del servidor pintó tres líneas. El del navegador nace vacío, y al primer cambio pintaría cero líneas. Para que nazca igual, el servidor publica bajo un token el valor con el que se construye:",
+      "translation": "El <0>Cart</0> del servidor pintó tres líneas. El del navegador nace vacío, y al primer cambio pintaría cero líneas. Para que nazca igual, el servidor publica bajo un token el valor con el que se construye:",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 15
+    },
+    "2f25c5f0": {
+      "source": "export const LINES = token<readonly string[]>(\"lines\");\n\nexport class Cart '{'\n  readonly lines: string[] = [...(inject(LINES, '{' optional: true '}') ?? [])];\n  …\n'}'",
+      "translation": "export const LINES = token<readonly string[]>(\"lines\");\n\nexport class Cart '{'\n  readonly lines: string[] = [...(inject(LINES, '{' optional: true '}') ?? [])];\n  …\n'}'",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 16
+    },
+    "0fe89a53": {
+      "source": "import '{' publish '}' from \"@fudic/di\";\nimport '{' load '}' from \"fudic:routes/cart\";\nimport '{' LINES '}' from \"../services/cart\";\n\nload.handle(() => '{'\n  const lines = [\"apples\", \"pears\", \"plums\"];\n  publish(LINES, lines);\n  return '{' lines '}';\n'}');",
+      "translation": "import '{' publish '}' from \"@fudic/di\";\nimport '{' load '}' from \"fudic:routes/cart\";\nimport '{' LINES '}' from \"../services/cart\";\n\nload.handle(() => '{'\n  const lines = [\"apples\", \"pears\", \"plums\"];\n  publish(LINES, lines);\n  return '{' lines '}';\n'}');",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 17
+    },
+    "78e7f643": {
+      "source": "<0>Solo cruza lo que se publica</0>, como JSON dentro de la página. El <1>Cart</1> del navegador inyecta <2>LINES</2> y nace con las mismas tres líneas.",
+      "translation": "<0>Solo cruza lo que se publica</0>, como JSON dentro de la página. El <1>Cart</1> del navegador inyecta <2>LINES</2> y nace con las mismas tres líneas.",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 18
+    },
+    "e00bc7b1": {
+      "source": "<0>Lo que no se publica se queda en el servidor.</0> Una conexión a la base de datos o una clave nunca llegan al navegador por inyectarlas.",
+      "translation": "<0>Lo que no se publica se queda en el servidor.</0> Una conexión a la base de datos o una clave nunca llegan al navegador por inyectarlas.",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 19
+    },
+    "1c39ba94": {
+      "source": "<0>El nombre del token es la clave</0> en la página, así que no se puede repetir en una misma ruta.",
+      "translation": "<0>El nombre del token es la clave</0> en la página, así que no se puede repetir en una misma ruta.",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 20
+    },
+    "de25c21f": {
+      "source": "El <0>load</0> y los handlers se explican en <1>Los datos de la página</1> y <2>Funciones de servidor</2>.",
+      "translation": "El <0>load</0> y los handlers se explican en <1>Los datos de la página</1> y <2>Funciones de servidor</2>.",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 21
+    },
+    "73b1ba3b": {
+      "source": "Un criterio del <0>.fudspec</0> puede cambiar un servicio por otro, sin tocar el código. El fixture, el fichero <1>.fixture.ts</1> que acompaña al flujo, da nombre a cada grupo de servicios:",
+      "translation": "Un criterio del <0>.fudspec</0> puede cambiar un servicio por otro, sin tocar el código. El fixture, el fichero <1>.fixture.ts</1> que acompaña al flujo, da nombre a cada grupo de servicios:",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 22
+    },
+    "31c4a62d": {
+      "source": "import type '{' FlowFixtures '}' from \"@fudic/spec\";\nimport '{' Users '}' from \"../services/users\";\nimport '{' MemoryUsers '}' from \"../services/memory-users\";\n\nconst ana = '{' id: 1, name: \"Ana\" '}';\nconst luis = '{' id: 2, name: \"Luis\" '}';\n\nexport default '{'\n  services: '{'\n    \"two-people\": ['{' provide: Users, use: () => new MemoryUsers([ana, luis]) '}'],\n  '}',\n'}' satisfies FlowFixtures;",
+      "translation": "import type '{' FlowFixtures '}' from \"@fudic/spec\";\nimport '{' Users '}' from \"../services/users\";\nimport '{' MemoryUsers '}' from \"../services/memory-users\";\n\nconst ana = '{' id: 1, name: \"Ana\" '}';\nconst luis = '{' id: 2, name: \"Luis\" '}';\n\nexport default '{'\n  services: '{'\n    \"two-people\": ['{' provide: Users, use: () => new MemoryUsers([ana, luis]) '}'],\n  '}',\n'}' satisfies FlowFixtures;",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 23
+    },
+    "153804e7": {
+      "source": "flow sign-up\n\ncriterion signing-in-opens-the-account\n  given\n    services two-people\n    url /sign-in\n  …",
+      "translation": "flow sign-up\n\ncriterion signing-in-opens-the-account\n  given\n    services two-people\n    url /sign-in\n  …",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 24
+    },
+    "abbcd4ea": {
+      "source": "El servicio de la prueba se registra en la raíz, en el servidor y en el navegador, y sustituye al que registra <0>Service</0>. <1>fudic spec</1> ejecuta el criterio en un navegador de verdad, y en VS Code el workbench (Ctrl+K V) lo repite en cada guardado.",
+      "translation": "El servicio de la prueba se registra en la raíz, en el servidor y en el navegador, y sustituye al que registra <0>Service</0>. <1>fudic spec</1> ejecuta el criterio en un navegador de verdad, y en VS Code el workbench (Ctrl+K V) lo repite en cada guardado.",
+      "where": "src/routes/docs/di/server.fud",
+      "at": 25
+    }
+  }
+}

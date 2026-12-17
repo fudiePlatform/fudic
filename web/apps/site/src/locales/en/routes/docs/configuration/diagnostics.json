@@ -1,0 +1,169 @@
+{
+  "routes/docs/configuration/diagnostics.fud": {
+    "2dc331bc": {
+      "source": "Diagnósticos · Fudic",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 0
+    },
+    "4f5a13ab": {
+      "source": "Cómo decide un proyecto de Fudic el nivel de cada aviso en fudic.json, cómo se silencia un aviso en una línea con su motivo y por qué un error nunca se rebaja.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 1
+    },
+    "c17dd274": {
+      "source": "En esta página",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 2
+    },
+    "e849a9ae": {
+      "source": "Los códigos",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 3
+    },
+    "811de889": {
+      "source": "Para todo el proyecto",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 4
+    },
+    "d3984c61": {
+      "source": "En una línea, con su motivo",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 5
+    },
+    "4c456894": {
+      "source": "Un error no se rebaja",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 6
+    },
+    "7465df0a": {
+      "source": "Detalles",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 7
+    },
+    "1d22e19e": {
+      "source": "Diagnósticos",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 8
+    },
+    "6a124686": {
+      "source": "Cada proyecto decide cómo se le avisa de cada código: apagado, como pista o como error. Para todo el proyecto, en <0>fudic.json</0>; para una línea, en un comentario con su motivo. Un error nunca se rebaja.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 9
+    },
+    "d1741de3": {
+      "source": "Todo lo que Fudic avisa lleva un código, <0>FUD</0> y cuatro cifras, y un nivel por defecto:",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 10
+    },
+    "d4dd1fda": {
+      "source": "<0><1>error</1></0>: lo que sale estaría mal. Rompe el build.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 11
+    },
+    "25fc908b": {
+      "source": "<0><1>warning</1></0>: funciona, pero seguramente no como querías.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 12
+    },
+    "36c79214": {
+      "source": "<0><1>info</1></0> y <2><3>hint</3></2>: algo que sobra o se puede mejorar, como una función permitida en <4>baseline</4> que ya nada usa.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 13
+    },
+    "8a8b1dec": {
+      "source": "Es el mismo aviso en el editor y en el build, con el mismo código y en la misma línea.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 14
+    },
+    "c4775bea": {
+      "source": "<0>diagnostics</0> da a cada código el nivel que quieras, o <1>\"off\"</1> para no verlo:",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 15
+    },
+    "fdb95fe1": {
+      "source": "'{'\n  \"diagnostics\": '{'\n    \"warnings\": \"error\",\n    \"FUD1528\": \"off\",\n    \"FUD0721\": \"hint\"\n  '}'\n'}'",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 16
+    },
+    "b03764c8": {
+      "source": "<0><1>\"warnings\"</1></0> cambia de golpe todos los códigos que por defecto son <2>warning</2>. Con <3>\"error\"</3>, un aviso rompe el build: es lo habitual en integración continua.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 17
+    },
+    "fbf94e07": {
+      "source": "<0>Un código</0> tiene su propia entrada, que gana a <1>\"warnings\"</1>.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 18
+    },
+    "213d5106": {
+      "source": "Un aviso con otro nivel lo dice en su mensaje («warning by default; error in this project»). Así se sabe que el nivel de la explicación del código no es el que usa el proyecto.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 19
+    },
+    "46524f12": {
+      "source": "Un aviso que has visto y quieres dejar se silencia donde ocurre, en un comentario, con el código y el motivo detrás de dos puntos:",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 20
+    },
+    "d64f93b2": {
+      "source": "<style>\n  /* fud-disable-next-line FUD1524: without it, older browsers show the menu without the animation */\n  @starting-style '{' [popover]:popover-open '{' opacity: 0; '}' '}'\n</style>",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 21
+    },
+    "a1d37a83": {
+      "source": "<0><1>fud-disable-next-line</1></0> silencia la línea siguiente.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 22
+    },
+    "9a01902e": {
+      "source": "<0><1>fud-disable</1></0> silencia el fichero entero.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 23
+    },
+    "d0a91835": {
+      "source": "Se escribe en el comentario que ya tiene cada lenguaje: <0>@* … *@</0> en el markup de un <1>.fud</1>, <2>/* … */</2> en CSS, <3>//</3> en TypeScript y <4>#</4> en un <5>.fudapi</5>, un <6>.fudspec</6> o un <7>.headers</7>. Varios códigos van separados por comas: <8>fud-disable-next-line FUD1380, FUD1524: why it is fine here</8>.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 24
+    },
+    "b0ebf4d6": {
+      "source": "El motivo es obligatorio. Quien lea el código después sabrá que el aviso se vio y se dejó a propósito.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 25
+    },
+    "029a7de2": {
+      "source": "Un error quiere decir que lo que sale estaría mal, así que siempre rompe el build: ni <0>fudic.json</0> lo rebaja a <1>warning</1> ni un comentario lo silencia. Se arregla lo que dice. En el editor, cada código de <2>diagnostics</2> solo ofrece los niveles que puede tener: a un error, solo <3>\"error\"</3>.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 26
+    },
+    "a3b248ab": {
+      "source": "Un comentario <0>fud-disable</0> gana a <1>diagnostics</1>: lo que silencia no se ve, sea cual sea su nivel en el proyecto.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 27
+    },
+    "e760d52e": {
+      "source": "Un comentario solo silencia los avisos de su propio fichero.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 28
+    },
+    "ebf28bbd": {
+      "source": "Un código que no existe o que Fudic retiró es un aviso, y esa entrada no hace nada (<0><1>FUD1520</1></0>). Si el código cambió de número, el mensaje dice el nuevo.",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 29
+    },
+    "c354b1bb": {
+      "source": "Una entrada que rebaja un error se ignora, y el error sigue saliendo (<0><1>FUD1521</1></0>).",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 30
+    },
+    "a0c6de9a": {
+      "source": "Un comentario sin código o sin motivo no silencia nada (<0><1>FUD1522</1></0>). Un comentario que ya no silencia nada porque el aviso desapareció también avisa (<2><3>FUD1523</3></2>).",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 31
+    },
+    "51b4d17e": {
+      "source": "Un <0>diagnostics</0> que no es un objeto de código y nivel invalida <1>fudic.json</1> entero (<2><3>FUD0725</3></2>).",
+      "where": "src/routes/docs/configuration/diagnostics.fud",
+      "at": 32
+    }
+  }
+}

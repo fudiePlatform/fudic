@@ -1,0 +1,204 @@
+{
+  "routes/docs/vite/build.fud": {
+    "44170633": {
+      "source": "Así ves la lista entera en el primer intento, y no un error por build.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 14
+    },
+    "f0c3ca1c": {
+      "source": "El build y la preview · Fudic",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 0
+    },
+    "cffe2df0": {
+      "source": "El build de Fudic comprueba los tipos de todo el proyecto, prerenderiza las páginas ssg y deja el servidor listo; fudic preview lo sirve igual que producción.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 1
+    },
+    "fc62cd61": {
+      "source": "En esta página",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 2
+    },
+    "ded3ae99": {
+      "source": "Primero, los tipos",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 3
+    },
+    "10f6fdcd": {
+      "source": "Qué hace el build",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 4
+    },
+    "2192db29": {
+      "source": "La preview",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 5
+    },
+    "e4b76b58": {
+      "source": "Del JavaScript a tu <0>.fud</0>",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 6
+    },
+    "7380bc58": {
+      "source": "Hoy Node, mañana otros lenguajes",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 7
+    },
+    "dcd42efa": {
+      "source": "El estándar, en MDN",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 8
+    },
+    "8d289268": {
+      "source": "El build y la preview",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 9
+    },
+    "8991f443": {
+      "source": "<0>fudic build</0> ejecuta <1>vite build</1> en cada app: comprueba los tipos de todo el proyecto, prerenderiza las páginas <2>ssg</2> y deja el servidor listo para desplegar. <3>fudic preview</3> sirve el resultado igual que producción.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 10
+    },
+    "4dd10508": {
+      "source": "El build comprueba los tipos de todo el proyecto, también los de un componente que todavía no usa ninguna página. Marca lo mismo que el editor. La comprobación corre en paralelo mientras se empaqueta, así que no alarga el build.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 11
+    },
+    "7b37be2e": {
+      "source": "Si hay errores, los enseña todos, cada uno con su fichero, su línea y el trozo de código, y falla una sola vez, con el número total de errores:",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 12
+    },
+    "51c63cbc": {
+      "source": "the typecheck failed: 2 errors in 2 files",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 13
+    },
+    "2c2ad64f": {
+      "source": "<0>Compila</0> cada <1>.fud</1> al que llega alguna ruta, con sus componentes y sus layouts, y cada idioma de la app.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 15
+    },
+    "856cfc8d": {
+      "source": "<0>Empaqueta</0> el JavaScript del navegador: un fichero por componente, solo lo que se usa en cada página y el runtime de Fudic en piezas.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 16
+    },
+    "d3649729": {
+      "source": "<0>Construye el servidor</0> en <1>.fudic/edge/server.mjs</1>: las rutas, los contratos del <2>.fudapi</2> y sus handlers (<3>El servidor</3>).",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 17
+    },
+    "4e34b266": {
+      "source": "<0>Construye el Service Worker</0>, en su propio build, si hay <1>sw.json</1>.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 18
+    },
+    "50ecf083": {
+      "source": "<0>Prerenderiza</0> las páginas <1>ssg</1>: ejecuta su <2>load</2> y escribe su HTML, una por cada valor de <3>paths</3> (<4>Cuándo se pinta: los modos</4>).",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 19
+    },
+    "52404a47": {
+      "source": "Lo que queda en <0>dist</0>, fichero a fichero, está en <1>Lo que genera Fudic</1>.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 20
+    },
+    "6d570a7d": {
+      "source": "Un error que solo se ve al pintar, como un <0>load</0> que lanza, también detiene el build, y dice la ruta que falló.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 21
+    },
+    "08caf8fb": {
+      "source": "fudic build\nfudic preview                # port 4173",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 22
+    },
+    "b5454885": {
+      "source": "<0>fudic preview</0> ejecuta el <1>server.mjs</1> del build con las páginas prerenderizadas de <2>dist</2>, igual que lo hará el servidor de producción. Manda las cabeceras y la CSP, contesta <3>304</3> a una página que el navegador ya tiene (<4>Las páginas pintadas en el build</4>) y registra el Service Worker.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 23
+    },
+    "c649abba": {
+      "source": "En la preview se prueba lo que no hay en desarrollo, y se mide el rendimiento (<0>Medir con Lighthouse</0>).",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 24
+    },
+    "aa98d2e1": {
+      "source": "El secreto con el que se firman la sesión y el token de <0>csrf</0> sale de <1>FUDIC_SECRET</1>. Si no está, la preview se inventa uno en cada arranque. En producción hay que darlo siempre.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 25
+    },
+    "0c46b01d": {
+      "source": "El JavaScript que sale de un <0>.fud</0> lleva su source map, que apunta a la línea del <1>.fud</1>. Un error en el navegador, o un punto de parada en las herramientas de desarrollo, te lleva a tu fichero y no al código generado.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 26
+    },
+    "adb0056f": {
+      "source": "En desarrollo se genera siempre. En el build, los source maps se publican solo si los pides, con <0>build.sourcemap</0> de Vite en el <1>vite.config.ts</1> de la app:",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 27
+    },
+    "a7970608": {
+      "source": "export default defineConfig('{'\n  plugins: [fudic()],\n  build: '{' sourcemap: true '}',\n'}');",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 28
+    },
+    "4ac271ad": {
+      "source": "La opción vale para todo lo que se publica: tu código, el del Service Worker y el runtime de Fudic bajo <0>/_fudic/</0>.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 29
+    },
+    "6f827618": {
+      "source": "<0><1>false</1></0>, el valor por defecto: no se publica ningún mapa, y ningún fichero nombra uno.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 30
+    },
+    "551dd773": {
+      "source": "<0><1>true</1></0>: cada fichero lleva su mapa al lado, y lo nombra en su última línea. Las herramientas de desarrollo de cualquier visitante te llevan a tu <2>.fud</2> y al código del framework.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 31
+    },
+    "45d61d1f": {
+      "source": "<0><1>''hidden''</1></0>: los mapas se escriben, pero ningún fichero los nombra. Sirve para subirlos a un servicio que recoge errores sin que el navegador los pida.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 32
+    },
+    "e2bc5ac0": {
+      "source": "<0><1>''inline''</1></0>: cada mapa va dentro de su fichero. Los ficheros pesan mucho más.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 33
+    },
+    "506a0f2c": {
+      "source": "Un mapa lleva dentro el código fuente entero. Con <0>true</0>, cualquiera que abra tu web lo puede leer.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 34
+    },
+    "a266b5c9": {
+      "source": "Cada valor publica otros bytes en las mismas rutas, así que el runtime de <0>/_fudic/</0> cambia de URL con él. Dos apps de un mismo dominio con el mismo valor comparten el runtime y su caché.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 35
+    },
+    "e3024f15": {
+      "source": "Hoy el build deja un servidor de Node. La vista y el <0>.fudapi</0> están diseñados para traducirse a C#, Java, Go, Rust y Python; cuando lleguen, la misma app se desplegará sin Node. En el navegador, siempre TypeScript (<1>Otros entornos y otros lenguajes</1>).",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 36
+    },
+    "b5cc8867": {
+      "source": "<0>Source map</0>: cómo el navegador lleva el código servido a tu fichero.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 37
+    },
+    "4f3b17d7": {
+      "source": "<0>Módulos de JavaScript</0>: el formato de todo lo que sale del build.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 38
+    },
+    "fc57bebb": {
+      "source": "<0>Caché HTTP</0>: por qué cada fichero lleva un hash en el nombre.",
+      "where": "src/routes/docs/vite/build.fud",
+      "at": 39
+    }
+  }
+}

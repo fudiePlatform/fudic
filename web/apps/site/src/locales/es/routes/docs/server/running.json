@@ -1,0 +1,190 @@
+{
+  "routes/docs/server/running.fud": {
+    "8c2a1057": {
+      "source": "El servidor · Fudic",
+      "translation": "El servidor · Fudic",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 0
+    },
+    "fe975a9f": {
+      "source": "El servidor de Fudic: un Request entra y una Response sale, con el mismo código en desarrollo, en la preview y en producción, y cómo se monta en Node.",
+      "translation": "El servidor de Fudic: un Request entra y una Response sale, con el mismo código en desarrollo, en la preview y en producción, y cómo se monta en Node.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 1
+    },
+    "1fe511a7": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 2
+    },
+    "effed872": {
+      "source": "Un Request, una Response",
+      "translation": "Un Request, una Response",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 3
+    },
+    "a13f5c23": {
+      "source": "Desarrollo y preview",
+      "translation": "Desarrollo y preview",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 4
+    },
+    "f33afb82": {
+      "source": "En producción, en Node",
+      "translation": "En producción, en Node",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 5
+    },
+    "24a0d46e": {
+      "source": "serve, en fudic.json",
+      "translation": "serve, en fudic.json",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 6
+    },
+    "818a97a2": {
+      "source": "Otros entornos y otros lenguajes",
+      "translation": "Otros entornos y otros lenguajes",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 7
+    },
+    "3046a4c1": {
+      "source": "El estándar, en MDN",
+      "translation": "El estándar, en MDN",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 8
+    },
+    "6aab680c": {
+      "source": "El servidor",
+      "translation": "El servidor",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 9
+    },
+    "d51cdce4": {
+      "source": "Un <0>Request</0>, una <1>Response</1>",
+      "translation": "Un <0>Request</0>, una <1>Response</1>",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 10
+    },
+    "21a23113": {
+      "source": "El servidor de una app de Fudic, <0>@fudic/server</0>, recibe un <1><2>Request</2></1> estándar y devuelve una <3><4>Response</4></3>, o <5>null</5> si la petición no es suya, por ejemplo la de un fichero estático:",
+      "translation": "El servidor de una app de Fudic, <0>@fudic/server</0>, recibe un <1><2>Request</2></1> estándar y devuelve una <3><4>Response</4></3>, o <5>null</5> si la petición no es suya, por ejemplo la de un fichero estático:",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 11
+    },
+    "cba5cfaa": {
+      "source": "import '{' createServer '}' from \"@fudic/server\";\nimport '{' staticPages '}' from \"@fudic/server/node\";\nimport '{' config, createApp '}' from \"./.fudic/edge/server.mjs\";\n\nconst server = createServer(createApp('{' prerendered: staticPages(\"dist\") '}'), config);\nconst response = await server.fetch(request);",
+      "translation": "import '{' createServer '}' from \"@fudic/server\";\nimport '{' staticPages '}' from \"@fudic/server/node\";\nimport '{' config, createApp '}' from \"./.fudic/edge/server.mjs\";\n\nconst server = createServer(createApp('{' prerendered: staticPages(\"dist\") '}'), config);\nconst response = await server.fetch(request);",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 12
+    },
+    "2558463a": {
+      "source": "<0>server.mjs</0> lo escribe el build: es la app, con sus rutas, sus contratos y sus handlers. <1>prerendered</1> le dice dónde leer las páginas que ya pintó el build. Es el mismo código en desarrollo, en la preview y en producción.",
+      "translation": "<0>server.mjs</0> lo escribe el build: es la app, con sus rutas, sus contratos y sus handlers. <1>prerendered</1> le dice dónde leer las páginas que ya pintó el build. Es el mismo código en desarrollo, en la preview y en producción.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 13
+    },
+    "83cafa59": {
+      "source": "Responde a las funciones de servidor, a los datos de las páginas, a la página de error y a las páginas, que salen prerenderizadas o pintadas en el momento (<0>Cuándo se pinta: los modos</0>).",
+      "translation": "Responde a las funciones de servidor, a los datos de las páginas, a la página de error y a las páginas, que salen prerenderizadas o pintadas en el momento (<0>Cuándo se pinta: los modos</0>).",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 14
+    },
+    "d6b00157": {
+      "source": "<0><1>fudic dev</1></0> arranca todas las apps del workspace en un puerto (5173), pinta cada página en cada petición y enseña los errores de los handlers en el navegador, con la línea de tu <2>.ts</2>.",
+      "translation": "<0><1>fudic dev</1></0> arranca todas las apps del workspace en un puerto (5173), pinta cada página en cada petición y enseña los errores de los handlers en el navegador, con la línea de tu <2>.ts</2>.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 15
+    },
+    "219e5f59": {
+      "source": "<0><1>fudic build</1> y después <2>fudic preview</2></0> sirven lo construido igual que producción. Es donde se mide de verdad, con Lighthouse por ejemplo.",
+      "translation": "<0><1>fudic build</1> y después <2>fudic preview</2></0> sirven lo construido igual que producción. Es donde se mide de verdad, con Lighthouse por ejemplo.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 16
+    },
+    "fb778119": {
+      "source": "<0>@fudic/server/node</0> trae lo necesario para montarlo sobre <1>node:http</1>:",
+      "translation": "<0>@fudic/server/node</0> trae lo necesario para montarlo sobre <1>node:http</1>:",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 17
+    },
+    "08a63f3e": {
+      "source": "<0>nodeApp(server, dir)</0>: la app entera. Responde con las páginas, después con los ficheros del build y, al final, con la página de error para lo que nadie ha respondido.",
+      "translation": "<0>nodeApp(server, dir)</0>: la app entera. Responde con las páginas, después con los ficheros del build y, al final, con la página de error para lo que nadie ha respondido.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 18
+    },
+    "6094dd92": {
+      "source": "<0>staticPages(dir)</0>: las páginas que el build dejó prerenderizadas.",
+      "translation": "<0>staticPages(dir)</0>: las páginas que el build dejó prerenderizadas.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 19
+    },
+    "c0856d5d": {
+      "source": "<0>diskSpool()</0>: guarda en disco los ficheros que se suben, en vez de en memoria.",
+      "translation": "<0>diskSpool()</0>: guarda en disco los ficheros que se suben, en vez de en memoria.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 20
+    },
+    "f2a8c599": {
+      "source": "El orden de <0>nodeApp</0> es el único que funciona: con la página de error antes que los ficheros, una pestaña abierta en <1>/robots.txt</1> pide HTML y recibe la página de error. Si montas las piezas a mano (<2>Referencia</2>), respeta ese orden.",
+      "translation": "El orden de <0>nodeApp</0> es el único que funciona: con la página de error antes que los ficheros, una pestaña abierta en <1>/robots.txt</1> pide HTML y recibe la página de error. Si montas las piezas a mano (<2>Referencia</2>), respeta ese orden.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 21
+    },
+    "8b9dfa8d": {
+      "source": "El puerto y el secreto de <0>csrf</0> vienen del entorno. El secreto solo hace falta con <1>token true</1>, y suele ir en <2>FUDIC_SECRET</2>.",
+      "translation": "El puerto y el secreto de <0>csrf</0> vienen del entorno. El secreto solo hace falta con <1>token true</1>, y suele ir en <2>FUDIC_SECRET</2>.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 22
+    },
+    "da709c6e": {
+      "source": "<0>serve</0>, en <1>fudic.json</1>",
+      "translation": "<0>serve</0>, en <1>fudic.json</1>",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 23
+    },
+    "9920d83e": {
+      "source": "'{'\n  \"serve\": '{'\n    \"trustProxy\": true,\n    \"uploads\": '{' \"maxFileSize\": \"50mb\", \"maxFiles\": 10 '}'\n  '}'\n'}'",
+      "translation": "'{'\n  \"serve\": '{'\n    \"trustProxy\": true,\n    \"uploads\": '{' \"maxFileSize\": \"50mb\", \"maxFiles\": 10 '}'\n  '}'\n'}'",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 24
+    },
+    "5880a7dc": {
+      "source": "<0><1>trustProxy</1></0>: detrás de un proxy, la URL pública sale de las cabeceras <2>Forwarded</2>. Actívalo solo detrás de un proxy en el que confíes. Si llegan esas cabeceras y está apagado, el servidor lo avisa una vez con <3><4>FUD1604</4></3>: tu app cree que va por HTTP y no manda HSTS. Si no hay proxy delante, ignora el aviso, porque cualquier cliente puede mandar esas cabeceras.",
+      "translation": "<0><1>trustProxy</1></0>: detrás de un proxy, la URL pública sale de las cabeceras <2>Forwarded</2>. Actívalo solo detrás de un proxy en el que confíes. Si llegan esas cabeceras y está apagado, el servidor lo avisa una vez con <3><4>FUD1604</4></3>: tu app cree que va por HTTP y no manda HSTS. Si no hay proxy delante, ignora el aviso, porque cualquier cliente puede mandar esas cabeceras.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 25
+    },
+    "e8c3fc66": {
+      "source": "<0><1>uploads</1></0>: los límites de una subida (<2>Ficheros</2>).",
+      "translation": "<0><1>uploads</1></0>: los límites de una subida (<2>Ficheros</2>).",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 26
+    },
+    "4a2182e4": {
+      "source": "Como recibe un <0>Request</0> y devuelve una <1>Response</1>, el servidor puede correr sin Node, en Deno, Bun o el edge. Además de Node, hoy corre en un Worker de Cloudflare, que <2>fudic deploy</2> publica con su conector (<3>Cloudflare</3>).",
+      "translation": "Como recibe un <0>Request</0> y devuelve una <1>Response</1>, el servidor puede correr sin Node, en Deno, Bun o el edge. Además de Node, hoy corre en un Worker de Cloudflare, que <2>fudic deploy</2> publica con su conector (<3>Cloudflare</3>).",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 27
+    },
+    "03243a8e": {
+      "source": "El contrato está pensado para que otro lenguaje pueda cumplirlo: la vista solo admite lo que se traduce igual a otros lenguajes, el formato binario de las llamadas está documentado (<0>Cómo viaja una llamada</0>) y el servidor manda códigos de error, nunca textos. Pero hoy el único servidor que existe es el de TypeScript.",
+      "translation": "El contrato está pensado para que otro lenguaje pueda cumplirlo: la vista solo admite lo que se traduce igual a otros lenguajes, el formato binario de las llamadas está documentado (<0>Cómo viaja una llamada</0>) y el servidor manda códigos de error, nunca textos. Pero hoy el único servidor que existe es el de TypeScript.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 28
+    },
+    "e4fa80d6": {
+      "source": "<0><1>Request</1></0> y <2><3>Response</3></2>: lo que entra y lo que sale del servidor.",
+      "translation": "<0><1>Request</1></0> y <2><3>Response</3></2>: lo que entra y lo que sale del servidor.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 29
+    },
+    "e2e6a1c9": {
+      "source": "<0><1>Forwarded</1></0>: la cabecera que lee <2>trustProxy</2>.",
+      "translation": "<0><1>Forwarded</1></0>: la cabecera que lee <2>trustProxy</2>.",
+      "where": "src/routes/docs/server/running.fud",
+      "at": 30
+    }
+  }
+}

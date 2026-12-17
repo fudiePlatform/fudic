@@ -1,0 +1,719 @@
+{
+  "routes/docs/reference/fudapi.fud": {
+    "58529166": {
+      "source": "string",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 69
+    },
+    "80864670": {
+      "source": "<0>Cada <1>type</1> y <2>enum</2></0>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 135
+    },
+    "84a3d606": {
+      "source": "El lenguaje .fudapi · Fudic",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 0
+    },
+    "ed04e269": {
+      "source": "La gramática completa del .fudapi: líneas y sangría, funciones y sus cláusulas, load, paths, layout, chain, type, enum, form, messages, rule, middleware, pattern y pipe, los tipos, las reglas y lo que genera.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 1
+    },
+    "b54cfbae": {
+      "source": "En esta página",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 2
+    },
+    "5e17ad25": {
+      "source": "Líneas",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 3
+    },
+    "6f7b695c": {
+      "source": "Ficheros y nombres",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 4
+    },
+    "a66c5894": {
+      "source": "Funciones",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 5
+    },
+    "c89c0af1": {
+      "source": "<0>load</0>, <1>paths</1> y <2>layout</2>",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 6
+    },
+    "1e6ea5a6": {
+      "source": "chain",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 7
+    },
+    "a3a6a777": {
+      "source": "<0>type</0>, <1>enum</1> y los tipos",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 8
+    },
+    "0a99ee99": {
+      "source": "<0>form</0> y <1>messages</1>",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 9
+    },
+    "cb3804dc": {
+      "source": "Reglas, middlewares, patrones y pipes",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 10
+    },
+    "9e58d293": {
+      "source": "Lo que trae Fudic",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 11
+    },
+    "526adc5b": {
+      "source": "Lo que genera",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 12
+    },
+    "6acdc6af": {
+      "source": "Detalles",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 13
+    },
+    "c48839a0": {
+      "source": "El lenguaje <0>.fudapi</0>",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 14
+    },
+    "7aa27417": {
+      "source": "El contrato del servidor de una ruta o un componente: sus datos, sus funciones y sus tipos, en un fichero al lado de su <0>.fud</0>. Fudic genera de él los tipos de TypeScript, las llamadas del navegador y la validación de los dos lados. No depende de TypeScript: está diseñado para generar también el servidor en otros lenguajes. Guía: <1>Servidor y datos</1>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 15
+    },
+    "609f7ff1": {
+      "source": "<0>Una declaración por línea</0>, y debajo, sangradas, sus partes. La sangría es de dos espacios por nivel: un tabulador, un número impar de espacios o un nivel saltado dan <1><2>FUD1061</2></1>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 16
+    },
+    "3598039c": {
+      "source": "<0>Las palabras</0> se separan con espacios. Un texto va entre comillas, <1>\"…\"</1>, con <2>\\\"</2> y <3>\\\\</3> como únicos escapes, y no pasa de una línea.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 17
+    },
+    "aadba82e": {
+      "source": "<0><1>#</1></0> al empezar una palabra comenta el resto de la línea. Las líneas <2>#</2> justo encima de una declaración, un campo o un argumento son su documentación: salen en el editor y en los tipos generados. Una línea en blanco las corta.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 18
+    },
+    "9ff1110f": {
+      "source": "<0>Una línea que empieza por un texto</0> y va más sangrada de la cuenta continúa la de arriba.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 19
+    },
+    "9d0c5dbd": {
+      "source": "# Turns a person on or off.\nput save\n  use auth\n  id      i32\n  active  bool",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 20
+    },
+    "58ca91da": {
+      "source": "Un <0>.fudapi</0> es de uno de dos tipos, según su primera declaración:",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 21
+    },
+    "d0b9f938": {
+      "source": "<0>Un contrato</0>, al lado de una ruta o un componente: funciones, <1>load</1>, <2>paths</2>, <3>layout</3>, <4>chain</4>, <5>form</5> y <6>messages</6>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 22
+    },
+    "4407d2a0": {
+      "source": "<0>Extensiones</0>, en cualquier carpeta: <1>rule</1>, <2>middleware</2>, <3>pattern</3> y <4>pipe</4>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 23
+    },
+    "adf5f218": {
+      "source": "<0>type</0> y <1>enum</1> caben en los dos tipos de fichero. Mezclar contrato y extensiones en un mismo fichero es <2><3>FUD1078</3></2>. <4>load</4>, <5>paths</5> y <6>layout</6> solo van al lado de una ruta, y <7>src/http.fudapi</7> guarda la <8>chain</8> de toda la app.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 24
+    },
+    "582d9042": {
+      "source": "Cada nombre tiene su forma (<0><1>FUD1070</1></0>):",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 25
+    },
+    "df7dda32": {
+      "source": "<0>Funciones, formularios, campos y argumentos</0>: un identificador, <1>saveUser</1>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 26
+    },
+    "419cde5c": {
+      "source": "<0>Middlewares, reglas, patrones, pipes y códigos de error</0>: en kebab-case, <1>email-taken</1>. En TypeScript salen en camelCase, <2>emailTaken</2>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 27
+    },
+    "ff7792dd": {
+      "source": "<0><1>type</1> y <2>enum</2></0>: en PascalCase, <3>Person</3>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 28
+    },
+    "101c0da9": {
+      "source": "Los tipos, los formularios, las reglas, los middlewares, los patrones y los pipes se ven en todo el proyecto sin importarlos: dos con el mismo nombre son <0><1>FUD1081</1></0>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 29
+    },
+    "0f649ce1": {
+      "source": "get|post|put|patch|delete <name> [<route>]",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 30
+    },
+    "96cde351": {
+      "source": "Una función de servidor que el navegador llama por su nombre. Si se da <0><route></0>, añade segmentos a su URL, como <1>/items/:id</1>. Cada <2>:param</2> necesita un argumento con ese nombre. Guía: <3>Funciones</3>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 31
+    },
+    "fa48d27e": {
+      "source": "Debajo van sus cláusulas:",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 32
+    },
+    "da881fe8": {
+      "source": "<0><1><arg> <type></1></0>: un argumento, con sus <2>reglas</2> debajo. Va en la ruta si se llama como un parámetro; si no, en el cuerpo, o en la query si la función es <3>get</3>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 33
+    },
+    "5a09b3f0": {
+      "source": "<0><1>query <arg> <type></1></0>: un argumento que va en la query string.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 34
+    },
+    "fe0a0b5b": {
+      "source": "<0><1>-> <type></1></0>: lo que devuelve. Sin ella, nada.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 35
+    },
+    "9237f82a": {
+      "source": "<0><1>use <middleware>…</1></0>: añade middlewares a su cadena. Los parámetros van en líneas debajo y son del último middleware de la línea.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 36
+    },
+    "1cd266ae": {
+      "source": "<0><1>skip <middleware>…</1></0> o <2><3>skip *</3></2>: quita middlewares heredados.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 37
+    },
+    "ae7fbae7": {
+      "source": "<0><1>form <formName></1></0>: recibe un formulario. No va con argumentos de cuerpo.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 38
+    },
+    "f4961ab5": {
+      "source": "<0><1>fails <code> <status> [\"<text>\"]</1></0>: un rechazo con nombre, que el handler lanza y el navegador pinta con su texto. Status entre <2>400</2> y <3>599</3>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 39
+    },
+    "89cf5093": {
+      "source": "<0><1>catches <status>…</1></0>: los status que llegan a quien llama, en vez de al middleware <2>error-pages</2>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 40
+    },
+    "5180cb8f": {
+      "source": "<0><1>invalidates <path>…</1></0>: al terminar bien, la página de esa ruta pide sus datos otra vez. <2>/users</2> o <3>/users/:id</3>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 41
+    },
+    "0e2dc91f": {
+      "source": "<0><1>compress gzip|deflate|deflate-raw [<bytes>]</1></0> o <2><3>compress off</3></2>: comprime la respuesta a partir de ese tamaño.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 42
+    },
+    "08239885": {
+      "source": "get search\n  q  str\n    max-length 80\n  -> Person[]\n\nget find /:id\n  id  i32\n  query q  str?\n  -> Person?\n\nput save\n  use auth\n  catches 409\n  fails protected 409 \"This person cannot be turned off.\"\n  id      i32\n  active  bool\n\npost signIn\n  invalidates /users\n  user  str",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 43
+    },
+    "ffdd71c3": {
+      "source": "Los argumentos que van en la URL (los de la ruta, los de <0>query</0> y todos los de una <1>get</1>) tienen que ser un tipo simple o un <2>enum</2> (<3><4>FUD1101</4></3>), y nunca <5>file</5> (<6><7>FUD1480</7></6>).",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 44
+    },
+    "a6be1b23": {
+      "source": "load [ssg|ssr|sw] [ttl <duration>] [<policy>] [page never|persist [<duration>]] [buffer <bytes>]\n  <field>  <type>  [later]",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 45
+    },
+    "c84597e1": {
+      "source": "Los datos de la página, que el handler devuelve y la vista lee como <0>data</0>. Guía: <1>Los datos de la página</1> y <2>Los modos</2>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 46
+    },
+    "0ef6087f": {
+      "source": "<0>El modo</0>: <1>ssg</1>, en el build; <2>ssr</2>, en cada petición; <3>sw</3>, en el Service Worker. Si no se escribe, se deduce: una ruta sin parámetros es <4>sw</4> si tiene <5>load</5> y <6>ssg</6> si no lo tiene; una ruta con parámetros es <7>ssg</7> si tiene <8>paths</8> y <9>sw</9> si no. <10>ssr</10> nunca se deduce.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 47
+    },
+    "aa9f2c02": {
+      "source": "<0><1>ttl</1></0>: cuánto valen los datos en la caché, <2>30s</2>, <3>5m</3>, <4>2h</4>, <5>7d</5>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 48
+    },
+    "dce63fd5": {
+      "source": "<0>La política</0>: <1>cache-first</1>, <2>network-first</2>, <3>stale-while-revalidate</3> o <4>network-only</4>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 49
+    },
+    "222f9e94": {
+      "source": "<0><1>page</1></0>: si la página pintada se guarda, <2>never</2> o <3>persist</3>, con su duración (<4>Datos y páginas en caché</4>).",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 50
+    },
+    "55e9e77c": {
+      "source": "<0><1>buffer</1></0>: cuántos bytes junta antes de mandar el primer trozo, <2>0</2>, <3>4096</3> o <4>16k</4>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 51
+    },
+    "3e7280ad": {
+      "source": "<0><1>later</1></0> en un campo: no retiene la página; el handler lo devuelve como promesa y llega después (<2><3>@await</3></2>).",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 52
+    },
+    "a0200770": {
+      "source": "<0>Debajo</0> van también <1>use</1> y <2>skip</2>. <3>fails</3> no: <4>load</4> lanza el error (<5><6>FUD1360</6></5>).",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 53
+    },
+    "1a9331b0": {
+      "source": "load ssr\n  title    str\n  summary  Summary  later",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 54
+    },
+    "8edd7a33": {
+      "source": "<0><1>paths</1></0>, sola: el handler dice qué valores del parámetro existen, y el build pinta una página por cada uno. Solo en una ruta con parámetros.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 55
+    },
+    "679c65ab": {
+      "source": "<0><1>layout</1></0>, sola: el handler da las props del layout.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 56
+    },
+    "cee3760a": {
+      "source": "La cadena de middlewares de un fichero, o de toda la app en <0>src/http.fudapi</0>. Lleva <1>use</1>, <2>skip</2> y <3>compress</3>. Una función hereda la cadena global, menos lo que quite el <4>skip</4> de su fichero y más lo que añada la <5>chain</5> de su fichero. Guía: <6>Middlewares</6>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 57
+    },
+    "7bcb679a": {
+      "source": "chain\n  use log\n  use error-pages\n    routes  403 /sign-in\n  use csrf\n  compress gzip 200",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 58
+    },
+    "2fe248b5": {
+      "source": "type Person\n  id      i32\n  name    str\n  email   str?\n  tags    str[]\n\nenum Tone\n  info\n  warning",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 59
+    },
+    "590a0ab1": {
+      "source": "Un <0>type</0> sale como <1>interface</1> y un <2>enum</2> como una unión de textos. Un <3>type</3> no puede contenerse a sí mismo a través de campos obligatorios (<4><5>FUD1088</5></4>). Guía: <6>Tipos</6>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 60
+    },
+    "a3def6fb": {
+      "source": "Cómo se escribe un tipo:",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 61
+    },
+    "21f67acb": {
+      "source": "<0><1>T[]</1></0>: una lista, <2>readonly T[]</2>. Se puede repetir, <3>T[][]</3>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 62
+    },
+    "b73c1e80": {
+      "source": "<0><1>T?</1></0>: opcional. La <2>?</2> va al final, <3>T[]?</3>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 63
+    },
+    "ee7cfb07": {
+      "source": "<0><1>map K V</1></0>: un diccionario. La clave es <2>str</2>, <3>uuid</3> o un entero.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 64
+    },
+    "c300fc72": {
+      "source": "Tipo",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 65
+    },
+    "68a472f4": {
+      "source": "En TypeScript",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 66
+    },
+    "9334c246": {
+      "source": "Valores",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 67
+    },
+    "de07e841": {
+      "source": "str",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 68
+    },
+    "fee64c2f": {
+      "source": "bool",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 70
+    },
+    "c57f99fa": {
+      "source": "boolean",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 71
+    },
+    "f3ff68cf": {
+      "source": "date",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 72
+    },
+    "369920f1": {
+      "source": "Date",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 73
+    },
+    "27f6e0df": {
+      "source": "uuid",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 74
+    },
+    "fa349819": {
+      "source": "html",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 75
+    },
+    "1e2910bd": {
+      "source": "TrustedHTML",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 76
+    },
+    "3ec27b56": {
+      "source": "se pinta escapado (<0><1>trustedHtml</1></0>)",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 77
+    },
+    "e9b5f2e2": {
+      "source": "file",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 78
+    },
+    "6b1c0f2d": {
+      "source": "File",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 79
+    },
+    "211ca6a1": {
+      "source": "solo argumentos y respuestas",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 80
+    },
+    "4ebe17d8": {
+      "source": "<0>u8</0> · <1>i8</1>",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 81
+    },
+    "9c931441": {
+      "source": "number",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 82
+    },
+    "91b4642b": {
+      "source": "0 a 255 · −128 a 127",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 83
+    },
+    "a3adc8cb": {
+      "source": "<0>u16</0> · <1>i16</1>",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 84
+    },
+    "89581b1b": {
+      "source": "0 a 65535 · −32768 a 32767",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 85
+    },
+    "5046c59c": {
+      "source": "<0>u32</0> · <1>i32</1>",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 86
+    },
+    "d8355f49": {
+      "source": "0 a 4294967295 · −2147483648 a 2147483647",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 87
+    },
+    "3e671969": {
+      "source": "<0>f32</0> · <1>f64</1>",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 88
+    },
+    "095a3556": {
+      "source": "cualquier número finito",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 89
+    },
+    "9b53aa96": {
+      "source": "No hay <0>number</0>: se elige el ancho, porque cada lenguaje del servidor lo necesita.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 90
+    },
+    "0fd9e41c": {
+      "source": "form <name>\n  validate-on submit|blur|input…\n  validity rules|interacted\n  catches <status>…\n  <field>  <type>  [= <initial>]\n    <rule> <arg>… [\"<text>\"]\n  <group>  group\n  summary\n    <rule>\n    require <code> <expr> [\"<text>\"] [on <field>]\n    when <expr>\n      require …",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 91
+    },
+    "92e616bb": {
+      "source": "Un formulario: sus campos, sus reglas y cuándo valida. Guía: <0>El formulario</0> y <1>Validación y validez</1>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 92
+    },
+    "2d83199f": {
+      "source": "<0>Un campo</0>: su tipo, su valor inicial (un texto, un número, <1>true</1>, <2>false</2> o <3>[]</3>) y sus reglas. Un <4>file</4> no tiene valor inicial.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 93
+    },
+    "13600a47": {
+      "source": "<0><1>validate-on</1></0>: cuándo valida, al enviar, al salir del campo o al escribir. Se pone en el formulario, en un grupo o en un campo.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 94
+    },
+    "4826eb11": {
+      "source": "<0><1>validity</1></0>: con <2>rules</2>, la validez cuenta en cuanto se cumplen las reglas; con <3>interacted</3>, el valor por defecto, solo cuenta cuando el usuario pasó por el campo.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 95
+    },
+    "9e8fd987": {
+      "source": "<0><1>catches</1></0>: los status de un rechazo que se quedan en el formulario. Por defecto, <2>400</2>, <3>409</3> y <4>422</4>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 96
+    },
+    "56c5484e": {
+      "source": "<0><1>group</1></0>: un grupo, con sus campos, su <2>validate-on</2>, su <3>validity</3> y su <4>summary</4>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 97
+    },
+    "183fcccf": {
+      "source": "<0><1>range \"<text>\"</1></0> en un campo: el texto de <2>min</2> y <3>max</3> juntos, con <4>'{'min'}'</4> y <5>'{'max'}'</5>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 98
+    },
+    "31dd0b6f": {
+      "source": "<0><1>summary</1></0>: las reglas del formulario o del grupo. Admite reglas declaradas <2>on form</2> u <3>on group</3>, <4>require</4> con una expresión, y <5>when</5>, que agrupa varios <6>require</6> bajo una condición.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 99
+    },
+    "b6a8cc8f": {
+      "source": "Una expresión lee campos por su ruta, contada desde el formulario o el grupo de su <0>summary</0>: <1>password</1> dentro de <2>access</2>, <3>access.password</3> desde el formulario. Puede usar <4>or</4>, <5>and</5> y <6>not</6>; las comparaciones <7>==</7>, <8>!=</8>, <9><</9>, <10><=</10>, <11>></11> y <12>>=</12>; <13>contains</13>; y <14>valid x</14>, <15>empty x</15> y <16>length x</16>. Las comparaciones de orden son para números y fechas.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 100
+    },
+    "cf48ffb2": {
+      "source": "form userForm\n  validate-on blur\n  name  str\n    required\n    min-length 2\n  access  group\n    password  str\n      required\n      min-length 8\n    confirm  str\n    summary\n      require same-password  password == confirm  \"The passwords do not match.\"  on confirm",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 101
+    },
+    "719329fb": {
+      "source": "<0>messages</0>, una por proyecto, da el texto por defecto de cada código de error:",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 102
+    },
+    "03f8cf19": {
+      "source": "messages\n  required  \"This field is required.\"\n  min-length  \"At least '{'n'}' characters.\"",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 103
+    },
+    "c8501e77": {
+      "source": "Un texto solo puede usar los huecos que le corresponden: los parámetros del <0>fails</0> de su regla, como <1>'{'n'}'</1>, y <2>'{'detail'}'</2> en una regla <3>server</3> o <4>remote</4> (<5><6>FUD1085</6></5>).",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 104
+    },
+    "d97f164d": {
+      "source": "rule",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 105
+    },
+    "c45d71ba": {
+      "source": "rule <name>\n  on field <type>… | on group | on form\n  runs both|server|remote\n  async\n  debounce <ms>\n  use|skip …\n  <param>  <type>\n  fails <code> [<param>…]",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 106
+    },
+    "433a4ea4": {
+      "source": "Una regla propia, que se implementa con <0>check</0>. <1>on</1>, <2>runs</2> y al menos un <3>fails</3> son obligatorios (<4><5>FUD1097</5></4>). En <6>on field</6>, <7>*</7> es cualquier tipo y <8>*[]</8> cualquier lista. <9>debounce</9> solo vale en una regla <10>remote</10>, y por defecto es de 300 ms. <11>use</11> y <12>skip</12> no valen en una regla <13>both</13>. Guía: <14>Reglas</14>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 107
+    },
+    "c445c81e": {
+      "source": "rule alias-taken\n  on field str\n  runs remote\n  fails alias-taken",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 108
+    },
+    "0b27a458": {
+      "source": "middleware",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 109
+    },
+    "9dd2ede9": {
+      "source": "middleware <name>\n  client\n  server\n  <param>  <type>\n  adds\n    <field>  <type>\n  fails <code> <status> [\"<text>\"]",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 110
+    },
+    "58eef9e7": {
+      "source": "<0>client</0> y <1>server</1> dicen qué mitades tiene. <2>adds</2> declara lo que añade al <3>ctx</3> de quien viene detrás. Un middleware sin mitades es una marca que lee el compilador. Guía: <4>Middlewares</4>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 111
+    },
+    "c53e7246": {
+      "source": "middleware auth\n  server\n  adds\n    user  User",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 112
+    },
+    "6b3a95fc": {
+      "source": "Los parámetros se le dan debajo de cada <0>use</0>, uno por línea; una lista lleva sus valores o <1>[]</1>, y un <2>map</2> repite la línea <3>key value</3> (<4><5>FUD1087</5></4>).",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 113
+    },
+    "2d3eb648": {
+      "source": "pattern",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 114
+    },
+    "924e53bc": {
+      "source": "pattern web-url  https?://.+",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 115
+    },
+    "a771e42b": {
+      "source": "Una expresión regular con nombre, para la regla <0>pattern</0>. La expresión es todo lo que va detrás del nombre, <1>#</1> incluido. Se escribe sin <2>^</2> ni <3>$</3>: Fudic la ajusta a todo el valor.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 116
+    },
+    "2a21fe05": {
+      "source": "pipe",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 117
+    },
+    "b664e851": {
+      "source": "pipe initials\n  on str",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 118
+    },
+    "32deedbd": {
+      "source": "Un pipe propio, para <0>@(x | initials)</0>. <1>on</1> dice qué tipos formatea (<2><3>FUD1340</3></2>), y debajo van sus parámetros. Guía: <4>Pipes</4>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 119
+    },
+    "fb055720": {
+      "source": "Las reglas",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 120
+    },
+    "71874c57": {
+      "source": "<0><1>required</1></0>: cualquier tipo.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 121
+    },
+    "34a20866": {
+      "source": "<0><1>min <n></1></0> y <2><3>max <n></3></2>: números.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 122
+    },
+    "0ff7e6d9": {
+      "source": "<0><1>min-length <n></1></0> y <2><3>max-length <n></3></2>: textos y listas.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 123
+    },
+    "7af07a98": {
+      "source": "<0><1>pattern <name></1></0>: textos. Fudic trae <2>email</2>, el patrón del estándar HTML.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 124
+    },
+    "c8834c7e": {
+      "source": "<0><1>max-size <n></1></0>: ficheros, con tamaños como <2>2mb</2>, <3>500kb</3> o <4>1.5gb</4>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 125
+    },
+    "29532e91": {
+      "source": "<0><1>accept \"<types>\"</1></0>: ficheros, con la sintaxis del atributo <2><3>accept</3></2>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 126
+    },
+    "49f7aeda": {
+      "source": "Las ocho valen en los argumentos de una función y en los campos de un formulario, y se comprueban en los dos lados. Un texto al final de la línea es su mensaje: <0>required \"Tell us your name.\"</0>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 127
+    },
+    "4dbde5fc": {
+      "source": "Los middlewares",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 128
+    },
+    "d140465d": {
+      "source": "<0><1>csrf</1></0>: rechaza las llamadas de otro sitio con un <2>403</2>. Con <3>token true</3>, además exige un token firmado (<4>Middlewares</4>).",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 129
+    },
+    "75e5e983": {
+      "source": "<0><1>error-pages</1></0>: lleva el navegador a la página de error de un status, o a la ruta de <2>routes</2>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 130
+    },
+    "ea20f795": {
+      "source": "<0><1>json</1></0>: la función habla JSON, para un cliente que no es una página de Fudic.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 131
+    },
+    "3fd3397c": {
+      "source": "Cada <0>.fudapi</0> es un módulo <1>fudic:<id></1>, donde <2><id></2> es su ruta dentro de <3>src</3>, sin extensión: <4>fudic:routes/users</4>, <5>fudic:forms/user</5>. Exporta, con el mismo nombre en el servidor y en el navegador:",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 132
+    },
+    "02925a29": {
+      "source": "<0>Cada función</0>, para llamarla en el navegador e implementarla con <1>.handle</1> en el servidor, más <2><Name>Ctx</2>, <3><Name>Handler</3> y <4><Name>Fails</4>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 133
+    },
+    "d8520a82": {
+      "source": "<0><1>load</1>, <2>paths</2> y <3>layout</3></0>, con <4>LoadData</4> y <5>LoadCtx</5>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 134
+    },
+    "e3e178ec": {
+      "source": "<0>Cada formulario</0>, y su <1><Name>Value</1>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 136
+    },
+    "b981a8f3": {
+      "source": "<0>Cada regla, middleware, patrón y pipe</0>, para implementarlos.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 137
+    },
+    "fce4cb06": {
+      "source": "<0><1>Fixtures</1> y <2>Calls</2></0> en una ruta, para tipar su fixture.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 138
+    },
+    "f4d30802": {
+      "source": "Lo que hace cada pieza al implementarla está en <0><1>@fudic/http</1></0>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 139
+    },
+    "f71d5649": {
+      "source": "<0>Los diagnósticos del <1>.fudapi</1></0> van de <2><3>FUD1060</3></2> a <4><5>FUD1101</5></4>, más algunos sueltos: <6><7>FUD1324</7></6>, <8>later</8> fuera de <9>load</9>; <10><11>FUD1360</11></10>, <12>fails</12> en <13>load</13>; <14><15>FUD1460</15></14> y <16><17>FUD1461</17></16>, reglas; <18><19>FUD1480</19></18> a <20><21>FUD1487</21></20>, ficheros y tamaños. Cada uno tiene su explicación en <22>Diagnósticos</22>.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 140
+    },
+    "c84df8f5": {
+      "source": "<0>Un tamaño</0> (<1>kb</1>, <2>mb</2>, <3>gb</3>, en base 1024) es un número: vale en cualquier parámetro numérico.",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 141
+    },
+    "61d5cd4e": {
+      "source": "<0><1>fud-disable</1></0> se escribe en un comentario <2>#</2> (<3>Diagnósticos de la configuración</3>).",
+      "where": "src/routes/docs/reference/fudapi.fud",
+      "at": 142
+    }
+  }
+}

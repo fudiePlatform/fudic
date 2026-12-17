@@ -1,0 +1,104 @@
+{
+  "routes/docs/cli/spec.fud": {
+    "02950afb": {
+      "source": "fudic spec · Fudic",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 0
+    },
+    "6ec76031": {
+      "source": "fudic spec ejecuta en un navegador los criterios .fudspec de un proyecto, o de todos desde la raíz del workspace.",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 1
+    },
+    "c854457f": {
+      "source": "En esta página",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 2
+    },
+    "84695f93": {
+      "source": "Opciones",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 3
+    },
+    "03e1e961": {
+      "source": "Ejemplos",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 4
+    },
+    "8f332f28": {
+      "source": "Detalles",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 5
+    },
+    "a444b626": {
+      "source": "En la guía",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 6
+    },
+    "b33998ff": {
+      "source": "fudic spec",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 7
+    },
+    "bfafe8cb": {
+      "source": "Ejecuta en un navegador los criterios <0>.fudspec</0> del proyecto en el que estás: los de sus componentes, sus páginas y sus flujos. Desde la raíz del workspace, ejecuta los de todos los proyectos.",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 8
+    },
+    "ec615cc3": {
+      "source": "Opción",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 9
+    },
+    "112869da": {
+      "source": "Qué hace",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 10
+    },
+    "b019d5c5": {
+      "source": "--project <name>",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 11
+    },
+    "ff0ba6c6": {
+      "source": "Solo esa app o librería.",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 12
+    },
+    "7310404d": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 13
+    },
+    "6e4ee595": {
+      "source": "fudic spec\nfudic spec --project ui",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 14
+    },
+    "4652d2ac": {
+      "source": "Desde la raíz, ejecuta los proyectos uno detrás de otro, porque cada uno abre un navegador. No se detiene en el primero que falla.",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 15
+    },
+    "66dde62d": {
+      "source": "Cómo salieron los criterios de cada pieza queda en su <0>.fudlog</0>, y <1><2>fudic history</2></1> lo enseña.",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 16
+    },
+    "2169e0f5": {
+      "source": "Mientras escribes, los mismos criterios se ejecutan en el workbench del editor en cada guardado. <0>fudic spec</0> es para la terminal y la integración continua.",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 17
+    },
+    "0732c421": {
+      "source": "<0>Ejecutarlo: <1>fudic spec</1></0>: lo que enseña cuando un criterio falla.",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 18
+    },
+    "831e36bc": {
+      "source": "<0>El workbench</0>: los criterios en el editor.",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 19
+    }
+  }
+}

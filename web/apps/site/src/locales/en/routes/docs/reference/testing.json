@@ -1,0 +1,364 @@
+{
+  "routes/docs/reference/testing.fud": {
+    "d22b8270": {
+      "source": "@fudic/testing · Fudic",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 0
+    },
+    "512a0c64": {
+      "source": "Referencia de @fudic/testing: fudicTest, mount, visit, renderLayout, renderSnippet, las consultas y los gestos, shadowOf, outline, respond y las fixtures de @fudic/spec.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 1
+    },
+    "3247dff8": {
+      "source": "En esta página",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 2
+    },
+    "e1423ad9": {
+      "source": "fudicTest",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 3
+    },
+    "82480e86": {
+      "source": "mount",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 4
+    },
+    "acadfedf": {
+      "source": "visit",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 5
+    },
+    "68f9175a": {
+      "source": "Layouts y snippets",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 6
+    },
+    "48b751d1": {
+      "source": "Consultas y gestos",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 7
+    },
+    "463c167e": {
+      "source": "Inspeccionar",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 8
+    },
+    "3d9df26e": {
+      "source": "Respuestas y servicios falsos",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 9
+    },
+    "28073a92": {
+      "source": "Las fixtures",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 10
+    },
+    "c8378df8": {
+      "source": "Detalles",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 11
+    },
+    "da7ca573": {
+      "source": "@fudic/testing",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 12
+    },
+    "14773b9f": {
+      "source": "Tests unitarios en <0>Vitest</0>: monta un componente o visita una ruta con el HTML que pinta el servidor y la hidratación del navegador, en un DOM simulado. Para probar en un navegador de verdad están los criterios del <1>.fudspec</1>, que ejecuta <2>fudic spec</2>; lo explica <3>Probar</3>. Guía: <4>El test unitario</4>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 13
+    },
+    "65735d60": {
+      "source": "import '{' mount, visit '}' from \"@fudic/testing\";",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 14
+    },
+    "0c0be012": {
+      "source": "import '{' defineConfig '}' from \"vitest/config\";\nimport '{' fudicTest '}' from \"@fudic/testing/config\";\n\nexport default defineConfig('{'\n  plugins: [fudicTest()],\n  test: '{' include: [\"src/**/*.test.ts\"] '}',\n'}');",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 15
+    },
+    "c7a467fa": {
+      "source": "Compila los <0>.fud</0> como lo hace el plugin de Vite, con sus mismas opciones, y prepara el entorno: un DOM de <1>happy-dom</1>, los matchers de <2>jest-dom</2> y un servidor en memoria. Después de cada test deja la página en blanco y limpia la URL, las cookies y lo que se cambió.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 16
+    },
+    "c4849297": {
+      "source": "mount<P>(component: FudModule, options?: MountOptions<P>): Promise<Mounted<P>>",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 17
+    },
+    "3bee7d7b": {
+      "source": "Monta un componente. <0>component</0> es el módulo del <1>.fud</1>, <2>import * as AppCounter from \"./app-counter.fud\"</2>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 18
+    },
+    "b687f3ce": {
+      "source": "<0><1>props</1></0>: sus props. Un nombre que el componente no declara lanza un error.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 19
+    },
+    "e0096cef": {
+      "source": "<0><1>via</1></0>: con <2>\"ssr\"</2>, el valor por defecto, lo pinta el servidor y el navegador lo hidrata; las props tienen que ser JSON o <3>Date</3>. Con <4>\"client\"</4>, lo crea el navegador.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 20
+    },
+    "2e76141a": {
+      "source": "<0><1>url</1></0>: la URL de la página. Por defecto, <2>\"/\"</2>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 21
+    },
+    "78de5d66": {
+      "source": "<0><1>providers</1></0>, <2><3>fetch</3></2> y <4><5>sw</5></4>: <6>Respuestas y servicios falsos</6>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 22
+    },
+    "761befb6": {
+      "source": "Devuelve un <0>Mounted</0>: las <1>consultas y los gestos</1>, y además:",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 23
+    },
+    "fcdd254e": {
+      "source": "<0><1>host</1></0> y <2><3>root</3></2>: el elemento y su shadow root.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 24
+    },
+    "e8ecb756": {
+      "source": "<0><1>props(next)</1></0>: cambia props como lo haría el padre, y espera a que se repinte.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 25
+    },
+    "93b93b9d": {
+      "source": "<0><1>unmount()</1></0>: lo quita.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 26
+    },
+    "ea8615dd": {
+      "source": "const t = await mount(AppCounter, '{' props: '{' start: 2 '}' '}');\nawait t.click(t.getByRole(\"button\", '{' name: \"+1\" '}'));\nexpect(t.query(\"output\")).toHaveTextContent(\"3\");",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 27
+    },
+    "3c7c41ed": {
+      "source": "<0>renderToHtml(component, '{' props?, url? '}')</0> devuelve solo el HTML de la página que responde el servidor, sin DOM.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 28
+    },
+    "036cd5e2": {
+      "source": "visit(url: string, options?: VisitOptions): Promise<Visited>",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 29
+    },
+    "d6d8d1e9": {
+      "source": "Pinta una ruta como la pinta <0>fudic dev</0>, con su <1>load</1> de verdad y su layout. Si <2>load</2> lanza, pinta <3>_error.fud</3> con su status, y una URL que no es de ninguna ruta, con un <4>404</4>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 30
+    },
+    "6e0eddb3": {
+      "source": "<0><1>data</1></0>: ocupa el lugar de lo que devuelve <2>load</2>, con su mismo tipo. Un campo <3>later</3> va como valor o como promesa. <4>layout</4> se ejecuta igual.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 31
+    },
+    "a867e385": {
+      "source": "<0><1>fixture</1></0>: uno o varios nombres del grupo <2>data</2> de la fixture de la ruta. El primero es para la página, y los siguientes para cada vez que pide sus datos otra vez. No se combina con la opción <3>data</3>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 32
+    },
+    "a0fb8c8c": {
+      "source": "<0><1>answers</1></0> y <2><3>services</3></2>: nombres de los grupos <4>calls</4> y <5>services</5> de la fixture, respectivamente.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 33
+    },
+    "68c9d9c3": {
+      "source": "Devuelve un <0>Visited</0>: las consultas y los gestos, <1>document</1> y <2>status</2>. Una redirección lanza un error que dice adónde. En una app con varios idiomas, una página sin el prefijo del idioma también es una redirección: <3>visit(''/'')</3> dice que vayas a <4>/en/</4>, el primero de la lista.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 34
+    },
+    "0a022470": {
+      "source": "const page = await visit(\"/blog/hello\", '{' data: '{' title: \"Hello\", lang: \"en\" '}' '}');\nexpect(page.getByRole(\"heading\", '{' level: 1 '}')).toHaveTextContent(\"Hello\");",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 35
+    },
+    "f3d78b09": {
+      "source": "renderLayout(layout: FudModule, options?: LayoutOptions): Promise<Visited>\nrenderSnippet(file: string, call: string, options?: SnippetOptions): Promise<Mounted>",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 36
+    },
+    "1b413cd9": {
+      "source": "<0><1>renderLayout</1></0>: pinta un layout solo. <2>props</2>, y si falta, cada prop toma su valor por defecto; <3>body</3>, el HTML de <4>@RenderBody()</4>; <5>sections</5>, el de cada <6>@RenderSection</6>; <7>head</7>, el de <8>@RenderHead()</8>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 37
+    },
+    "967e4832": {
+      "source": "<0><1>renderSnippet</1></0>: pinta un snippet. <2>file</2> es relativo al test, <3>call</3> lo que va detrás de <4>@render</4>, y <5>scope</5> los valores que lee con <6>@</6>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 38
+    },
+    "c7259a44": {
+      "source": "const t = await renderSnippet(\"./ui.fud\", \"note(@text)\", '{' scope: '{' text: \"Saved\" '}' '}');",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 39
+    },
+    "1be978eb": {
+      "source": "Lo que tienen <0>Mounted</0> y <1>Visited</1>. Las consultas buscan dentro de cada shadow root. Las de rol y texto siguen a <2>Testing Library</2>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 40
+    },
+    "eb62c5bd": {
+      "source": "<0><1>getByRole(role, options?)</1></0>, <2><3>getByLabelText(text)</3></2> y <4><5>getByText(text)</5></4>: exactamente un elemento, o lanza un error.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 41
+    },
+    "8fce20e3": {
+      "source": "<0><1>queryByRole(role, options?)</1></0>: el elemento, o <2>null</2>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 42
+    },
+    "012e3130": {
+      "source": "<0><1>getAllByRole</1></0>, <2><3>getAllByLabelText</3></2> y <4><5>getAllByText</5></4>: todos los elementos, al menos uno, o lanza un error.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 43
+    },
+    "e822fb24": {
+      "source": "<0><1>queryAllByRole</1></0>, <2><3>queryAllByLabelText</3></2> y <4><5>queryAllByText</5></4>: todos los elementos, o una lista vacía.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 44
+    },
+    "2553ae24": {
+      "source": "<0><1>query(selector)</1></0>: un selector CSS que también entra en los shadow roots. <2><3>queryAll(selector)</3></2>, todos los que encuentra.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 45
+    },
+    "61700fde": {
+      "source": "<0><1>errorOf(label)</1></0>: el texto del error del campo con esa etiqueta, o <2>null</2>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 46
+    },
+    "04383e57": {
+      "source": "Cada gesto resuelve cuando ha terminado todo lo que provocó: peticiones, chunks y signals.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 47
+    },
+    "38e11826": {
+      "source": "<0><1>click(el)</1></0>, <2><3>type(el, text)</3></2>, <4><5>clear(el)</5></4> y <6><7>blur(el)</7></6>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 48
+    },
+    "2b2922f7": {
+      "source": "<0><1>upload(el, files)</1></0>: uno o varios <2>File</2>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 49
+    },
+    "4d652fe5": {
+      "source": "<0><1>submit(form?)</1></0>: pulsa el botón de enviar del único formulario, o del que se da.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 50
+    },
+    "b0a1e669": {
+      "source": "<0><1>settled()</1></0>: espera a que no quede nada pendiente.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 51
+    },
+    "4390a13b": {
+      "source": "<0><1>invalidated</1></0>: las rutas que se pidió invalidar al Service Worker simulado.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 52
+    },
+    "7063a2f0": {
+      "source": "<0><1>shadowOf(host)</1></0>: las opciones con las que se pidió el shadow root, que son <2>mode</2>, <3>delegatesFocus</3>, <4>clonable</4>, <5>serializable</5>, <6>referenceTarget</6> y <7>adoptedStyleSheets</7>. En <8>adoptedStyleSheets</8>, <9>\"self\"</9> es la hoja del propio componente.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 53
+    },
+    "be5e4668": {
+      "source": "<0><1>outline(root)</1></0>: el árbol de accesibilidad en texto, con el formato de los snapshots ARIA de <2>Playwright</2>, cruzando shadow roots y slots.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 54
+    },
+    "8d6c9c95": {
+      "source": "<0><1>expect(clientGraphOf(Component)).toReach(path)</1></0>: si el código que llega al navegador incluye un fichero. Guía: <2>El test unitario</2>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 55
+    },
+    "346f164c": {
+      "source": "<0><1>expect(html).toContainTemplate(attrs)</1></0>: el primer <2><template></2> declarativo lleva exactamente esos atributos <3>shadowroot*</3>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 56
+    },
+    "a2df259d": {
+      "source": "expect(outline(t.root)).toBe(''- button \"Save\" [disabled]'');",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 57
+    },
+    "fcc230b0": {
+      "source": "<0><1>providers</1></0>: <2>['{' provide: Cart, use: () => fakeCart '}']</2>, servicios en lugar de los reales, en el servidor y en el navegador (<3>ProviderOverride</3>).",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 58
+    },
+    "cbd532bb": {
+      "source": "<0><1>fetch</1></0>: responde a cada petición en lugar del servidor en memoria. Con <2>respond(fn, value)</2> la respuesta va en el formato de esa función; con <3>respondProblem(fn, problem)</3>, un error.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 59
+    },
+    "4bd1d3c5": {
+      "source": "<0><1>sw</1></0>: un Service Worker simulado.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 60
+    },
+    "0997a0ea": {
+      "source": "Las respuestas de una fixture (<0><route>.fixture.ts</0>, <1><tag>.fixture.ts</1>) se escriben con los ayudantes de <2>@fudic/spec</2>. Devuelven datos, no promesas: el editor lee la fixture sin ejecutarla. Guía: <3>Páginas y flujos</3>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 61
+    },
+    "0fd4190d": {
+      "source": "fails(status: number, title: string): Failed\nfails(code: string): Failed                         // a fails code of the .fudapi\nredirects(location: string, status = 303): Redirected\nfile(path: string, options?: '{' type?: string; name?: string '}'): FileAnswer\nlater(ms: number, value: T): Later<T>\nlater.never(): Later<never>\nlater.fails(ms: number, status: number, title: string): Later<never>",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 62
+    },
+    "8f56aa07": {
+      "source": "import '{' fails, file, later, redirects '}' from \"@fudic/spec\";\nimport type '{' Fixtures '}' from \"fudic:routes/users\";\n\nexport default '{'\n  data: '{'\n    down: fails(503, \"Service unavailable\"),\n    \"signed-out\": redirects(\"/sign-in\"),\n  '}',\n  calls: '{'\n    searching: '{' search: later.never() '}',\n    protected: '{' save: fails(\"protected\") '}',\n    csv: '{' exportCsv: file(\"./fixtures/people.csv\", '{' type: \"text/csv\" '}') '}',\n  '}',\n'}' satisfies Fixtures;",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 63
+    },
+    "dcd33800": {
+      "source": "<0><1>fails</1></0> con status <2>0</2> es un fallo de red.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 64
+    },
+    "7bd2103b": {
+      "source": "<0><1>file</1></0>: la ruta es relativa a la fixture, y solo vale para una función <2>-> file</2>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 65
+    },
+    "e7c35338": {
+      "source": "<0><1>later</1></0> cuenta el tiempo con el reloj del criterio.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 66
+    },
+    "36cbcb0c": {
+      "source": "<0>Una fixture de flujo</0> se tipa con <1>FlowFixtures</1>: <2>services</2> y <3>calls</3>.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 67
+    },
+    "03738382": {
+      "source": "<0>Una fixture de componente</0> exporta sus grupos de servicios aparte de sus casos, <1>export const services = '{' … '}' satisfies Services</1>: los que en la app le provee un antecesor.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 68
+    },
+    "b672c9cb": {
+      "source": "<0>Los matchers de jest-dom</0> ya están registrados. No hay <1>getAll*</1> ni <2>findBy*</2>: un gesto ya espera a que todo termine.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 69
+    },
+    "18ff25a8": {
+      "source": "<0>Los errores de una fixture</0> en el editor: <1><2>FUD1510</2></1>, un valor que no se puede leer sin ejecutarla, como un spread; <3><4>FUD1514</4></3>, una respuesta del tipo equivocado.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 70
+    },
+    "961021ad": {
+      "source": "<0><1>@fudic/testing/run</1> y <2>/render</2></0> los usan <3>fudic test</3> y el workbench.",
+      "where": "src/routes/docs/reference/testing.fud",
+      "at": 71
+    }
+  }
+}

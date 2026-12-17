@@ -1,0 +1,129 @@
+{
+  "routes/docs/cli/accept.fud": {
+    "51839429": {
+      "source": "fudic accept <piece> \"<text>\"",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 10
+    },
+    "adeba063": {
+      "source": "fudic accept · Fudic",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 0
+    },
+    "4a8ca884": {
+      "source": "fudic accept deja constancia en el .fudlog de que el cliente aceptó una pieza, y etiqueta el commit.",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 1
+    },
+    "b74a60ae": {
+      "source": "En esta página",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 2
+    },
+    "94d972a8": {
+      "source": "Argumentos",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 3
+    },
+    "daa31173": {
+      "source": "Opciones",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 4
+    },
+    "13d5440c": {
+      "source": "Ejemplos",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 5
+    },
+    "bab28dd6": {
+      "source": "Detalles",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 6
+    },
+    "3d03cb02": {
+      "source": "En la guía",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 7
+    },
+    "d01b3246": {
+      "source": "fudic accept",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 8
+    },
+    "c15cf771": {
+      "source": "Apunta que el cliente aceptó una pieza en el <0>.fudlog</0> de esa pieza. Además, etiqueta el commit en el que estás como <1>accepted/<name>/<date></1>.",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 9
+    },
+    "f8b5fd87": {
+      "source": "Argumento",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 11
+    },
+    "af842bca": {
+      "source": "Qué es",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 12
+    },
+    "e3ee38c7": {
+      "source": "<piece>",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 13
+    },
+    "4a2f4a0f": {
+      "source": "El <0>.fud</0> de un componente o de una ruta, o su carpeta.",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 14
+    },
+    "aa6e0a70": {
+      "source": "<text>",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 15
+    },
+    "662307b6": {
+      "source": "Lo que dijo el cliente.",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 16
+    },
+    "e47eb9c5": {
+      "source": "Opción",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 17
+    },
+    "44e27c5b": {
+      "source": "Qué hace",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 18
+    },
+    "a8f68f70": {
+      "source": "--dry-run",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 19
+    },
+    "3a069821": {
+      "source": "Enseña la línea del <0>.fudlog</0> y la etiqueta, sin escribir ninguna.",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 20
+    },
+    "bb7b5ff3": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 21
+    },
+    "0a09879a": {
+      "source": "fudic accept src/components/shop-cart \"Client accepted it\"\nfudic accept src/routes/blog \"Approved in the demo\" --dry-run",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 22
+    },
+    "1538bded": {
+      "source": "La etiqueta de <0>src/components/shop-cart</0>, aceptado el 23 de noviembre de 2026, es <1>accepted/shop-cart/2026-11-23</1>.",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 23
+    },
+    "60d9bbb5": {
+      "source": "<0>La aceptación del cliente</0>: qué queda en el <1>.fudlog</1> y en git.",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 24
+    }
+  }
+}

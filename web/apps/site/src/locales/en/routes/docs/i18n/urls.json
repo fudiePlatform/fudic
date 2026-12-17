@@ -1,0 +1,244 @@
+{
+  "routes/docs/i18n/urls.fud": {
+    "ab55261e": {
+      "source": "Idiomas y URLs · Fudic",
+      "translation": "Languages and URLs · Fudic",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 0
+    },
+    "27ffc964": {
+      "source": "Cada página vive bajo el prefijo de su idioma.",
+      "translation": "Every page lives under the prefix of its language.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 1
+    },
+    "bc5027df": {
+      "source": "Idiomas y URLs en Fudic: cada página vive bajo el prefijo de su idioma, / redirige según Accept-Language, los enlaces reciben el prefijo, y cada versión enlaza a las demás con hreflang.",
+      "translation": "Languages and URLs in Fudic: every page lives under the prefix of its language, / redirects by Accept-Language, links get the prefix, and every version links to the others with hreflang.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 2
+    },
+    "207224bb": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 3
+    },
+    "529bcf3b": {
+      "source": "Un prefijo por idioma",
+      "translation": "One prefix per language",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 4
+    },
+    "20daa6ad": {
+      "source": "La página sin prefijo",
+      "translation": "The page without a prefix",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 5
+    },
+    "36fd2c3d": {
+      "source": "Enlaces y selector de idioma",
+      "translation": "Links and language switcher",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 6
+    },
+    "6b7612f0": {
+      "source": "lang y dir",
+      "translation": "lang and dir",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 7
+    },
+    "fb2e6264": {
+      "source": "Las otras versiones de una página",
+      "translation": "The other versions of a page",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 8
+    },
+    "ebede178": {
+      "source": "Probarlo",
+      "translation": "Testing it",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 9
+    },
+    "e6bba541": {
+      "source": "Detalles",
+      "translation": "Details",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 10
+    },
+    "a957dd70": {
+      "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 11
+    },
+    "204c9a67": {
+      "source": "Idiomas y URLs",
+      "translation": "Languages and URLs",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 12
+    },
+    "3c970e19": {
+      "source": "Con dos idiomas o más, cada página existe una vez por idioma, bajo su prefijo: <0>/es/about</0> y <1>/en/about</1>. El idioma está en la URL, así que un enlace, un buscador o una caché siempre saben qué versión es.",
+      "translation": "With two languages or more, every page exists once per language, under its prefix: <0>/es/about</0> and <1>/en/about</1>. The language is in the URL, so a link, a search engine or a cache always knows which version it is.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 13
+    },
+    "b4b7cfe8": {
+      "source": "Las rutas no se tocan: <0>src/routes/about.fud</0> sigue siendo <1>/about</1>, y Fudic la sirve como <2>/es/about</2> y <3>/en/about</3>. Una ruta con parámetros también: <4>/blog/:slug</4> es <5>/es/blog/:slug</5> y <6>/en/blog/:slug</6>.",
+      "translation": "Routes stay as they are: <0>src/routes/about.fud</0> is still <1>/about</1>, and Fudic serves it as <2>/es/about</2> and <3>/en/about</3>. So does a route with parameters: <4>/blog/:slug</4> is <5>/es/blog/:slug</5> and <6>/en/blog/:slug</6>.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 14
+    },
+    "6db2be3f": {
+      "source": "Con un solo idioma no hay prefijo, y las URL son las de siempre.",
+      "translation": "With a single language there is no prefix, and the URLs are the usual ones.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 15
+    },
+    "b40051ed": {
+      "source": "<0>/</0>, o <1>/about</1> sin prefijo, redirige a la misma página en el idioma que el navegador prefiere. El navegador lo dice en la cabecera estándar <2><3>Accept-Language</3></2>, y Fudic elige el que mejor encaja: el mismo idioma y región, después el mismo idioma, y si no, el primero de <4>locales</4>.",
+      "translation": "<0>/</0>, or <1>/about</1> without a prefix, redirects to the same page in the language the browser prefers. The browser says so in the standard <2><3>Accept-Language</3></2> header, and Fudic picks the best match: the same language and region, then the same language, and otherwise the first of <4>locales</4>.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 16
+    },
+    "5ef6fbf4": {
+      "source": "En una página estática no hay servidor que mire la cabecera: la versión sin prefijo es un HTML que lleva al primer idioma. Una URL con prefijo nunca redirige.",
+      "translation": "On a static page there is no server to read the header: the version without a prefix is an HTML file that leads to the first language. A URL with a prefix never redirects.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 17
+    },
+    "e84947b6": {
+      "source": "Un enlace que empieza por <0>/</0> recibe el prefijo de la página en que está. En una página en inglés, <1><a href=\"/about\"></1> va a <2>/en/about</2>, así que los enlaces se escriben una vez para todos los idiomas.",
+      "translation": "A link that starts with <0>/</0> gets the prefix of the page it is on. On an English page, <1><a href=\"/about\"></1> goes to <2>/en/about</2>, so links are written once for every language.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 18
+    },
+    "b07b2bf8": {
+      "source": "Un enlace que ya lleva un prefijo se queda como está. Así se escribe un selector de idioma:",
+      "translation": "A link that already has a prefix stays as it is. This is how a language switcher is written:",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 19
+    },
+    "0e654b60": {
+      "source": "El nombre de cada idioma va en su idioma, con su <0>lang</0>, y bajo <1>translate=\"no\"</1> para que no se traduzca.",
+      "translation": "Each language's name is written in that language, with its <0>lang</0>, and under <1>translate=\"no\"</1> so it is not translated.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 20
+    },
+    "3d8d6f49": {
+      "source": "<0>lang</0> y <1>dir</1>",
+      "translation": "<0>lang</0> and <1>dir</1>",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 21
+    },
+    "5814dff6": {
+      "source": "Si el <0><html></0> del layout no escribe <1><2>lang</2></1>, Fudic pone el del idioma de la página. Con él, el lector de pantalla pronuncia bien y el navegador elige las comillas, las mayúsculas y la separación de palabras de ese idioma.",
+      "translation": "If the layout's <0><html></0> does not write <1><2>lang</2></1>, Fudic sets the one of the page's language. With it, a screen reader pronounces correctly and the browser picks that language's quotes, capitals and hyphenation.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 22
+    },
+    "334cc435": {
+      "source": "En un idioma que se escribe de derecha a izquierda, como el árabe o el hebreo, añade también <0><1>dir=\"rtl\"</1></0>. Si el layout escribe uno de los dos, manda el layout.",
+      "translation": "In a language written right to left, such as Arabic or Hebrew, it also adds <0><1>dir=\"rtl\"</1></0>. If the layout writes either of the two, the layout wins.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 23
+    },
+    "6effc728": {
+      "source": "Cada versión de una página lleva en su <0><head></0> un enlace a sí misma y uno a cada versión, con su idioma:",
+      "translation": "Every version of a page carries in its <0><head></0> a link to itself and one to each version, with its language:",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 24
+    },
+    "28cc0796": {
+      "source": "<0>Un buscador enseña a cada persona la versión de su idioma</0>, y no cuenta las demás como contenido duplicado (<1>las versiones localizadas, según Google</1>).",
+      "translation": "<0>A search engine shows each person the version in their language</0>, and does not count the others as duplicate content (<1>localized versions, according to Google</1>).",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 25
+    },
+    "eb6252a0": {
+      "source": "<0><1>x-default</1></0> es la página sin prefijo, la que redirige según el idioma.",
+      "translation": "<0><1>x-default</1></0> is the page without a prefix, the one that redirects by language.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 26
+    },
+    "210c7ed1": {
+      "source": "<0>Las URL son absolutas</0>, sobre el <1>site</1> de <2>fudic.json</2>. En <3>fudic dev</3>, sobre el origen de cada petición.",
+      "translation": "<0>The URLs are absolute</0>, on the <1>site</1> of <2>fudic.json</2>. In <3>fudic dev</3>, on the origin of each request.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 27
+    },
+    "018dc685": {
+      "source": "Un criterio del <0>.fudspec</0> puede decir qué idioma habla el navegador, con <1>locale</1>. El workbench lo ejecuta en un navegador de verdad, así que se prueba la redirección real:",
+      "translation": "A criterion of the <0>.fudspec</0> can say which language the browser speaks, with <1>locale</1>. The workbench runs it in a real browser, so the real redirect is tested:",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 28
+    },
+    "f9e7914a": {
+      "source": "<0>fudic spec</0> lo ejecuta junto al resto de criterios, y en VS Code el workbench (Ctrl+K V) lo repite en cada guardado.",
+      "translation": "<0>fudic spec</0> runs it with the rest of the criteria, and in VS Code the workbench (Ctrl+K V) repeats it on every save.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 29
+    },
+    "469c9af8": {
+      "source": "<0>No reciben prefijo</0> los enlaces que empiezan por <1>//</1> o por <2>/_fudic/</2>, ni los que acaban en un fichero, como <3>/guide.pdf</3>. Un <4>action</4> de <5><form></5> sigue la misma regla que un enlace.",
+      "translation": "<0>No prefix is given</0> to links that start with <1>//</1> or with <2>/_fudic/</2>, nor to those that end in a file, like <3>/guide.pdf</3>. A <5><form></5>'s <4>action</4> follows the same rule as a link.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 30
+    },
+    "d5b1a4c6": {
+      "source": "<0><1>paths()</1> se llama una vez por idioma</0>, y puede devolver slugs distintos en cada uno leyendo <2>locale</2> (<3>El contenido de los datos</3>).",
+      "translation": "<0><1>paths()</1> is called once per language</0>, and can return different slugs in each by reading <2>locale</2> (<3>The content of the data</3>).",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 31
+    },
+    "9835fe27": {
+      "source": "<0>La página de error también existe por idioma</0>, y una página que falla pinta la de su idioma (<1>La página de error</1>).",
+      "translation": "<0>The error page also exists per language</0>, and a page that fails paints the one of its language (<1>The error page</1>).",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 32
+    },
+    "adf13a23": {
+      "source": "<0>Si hay dos idiomas o más y falta <1>site</1></0>, el build se detiene con <2><3>FUD1027</3></2>.",
+      "translation": "<0>With two languages or more and no <1>site</1></0>, the build stops with <2><3>FUD1027</3></2>.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 33
+    },
+    "743a5b60": {
+      "source": "<0><1>Accept-Language</1></0>: los idiomas que prefiere el navegador.",
+      "translation": "<0><1>Accept-Language</1></0>: the languages the browser prefers.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 34
+    },
+    "36affe76": {
+      "source": "<0><1>lang</1></0>: el idioma de la página.",
+      "translation": "<0><1>lang</1></0>: the language of the page.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 35
+    },
+    "39b04271": {
+      "source": "<0><1>dir</1></0>: la dirección del texto.",
+      "translation": "<0><1>dir</1></0>: the direction of the text.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 36
+    },
+    "f98af38b": {
+      "source": "<0><1>rel=\"alternate\"</1></0>: otra versión de la página, con <2>hreflang</2>.",
+      "translation": "<0><1>rel=\"alternate\"</1></0>: another version of the page, with <2>hreflang</2>.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 37
+    },
+    "0a40d04a": {
+      "source": "Los catálogos",
+      "translation": "The catalogs",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 38
+    },
+    "0d07aa10": {
+      "source": "Servicios",
+      "translation": "Services",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 39
+    }
+  }
+}

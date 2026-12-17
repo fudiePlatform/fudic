@@ -61,3 +61,7 @@ Reescribir textos de la web: se traduce lo que hay. Los tutoriales siguen con su
   y hacer el build»). Se descartó reescribir los `.fud` en inglés.
 - **8.2 Las URL entre apps.** El idioma va tras el `base` de la app destino. Las bases salen de
   las apps del mismo `deploy.group`, que son las que salen juntas a un origen.
+- **8.3 Nada repetido en cada página** (2026-12-18). Las páginas pierden `canonical`, `og:url`,
+  `og:title` y `og:description`: los dos primeros los escribe Fudic con el idioma, y los otros dos
+  repiten `<title>` y `description`, que se traducen solos. Los títulos que una página pasa al
+  paginador los extrae el compilador (tarea 4.0), sin `t()` en cada página.

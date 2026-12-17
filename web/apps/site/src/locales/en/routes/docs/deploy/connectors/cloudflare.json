@@ -1,0 +1,379 @@
+{
+  "routes/docs/deploy/connectors/cloudflare.fud": {
+    "36872045": {
+      "source": "name: deploy\non:\n  workflow_dispatch:\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: pnpm/action-setup@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: pnpm\n      - run: pnpm install --frozen-lockfile\n      - run: pnpm exec fudic deploy --json > deployed.json\n        env:\n          CLOUDFLARE_API_TOKEN: $'{{' secrets.CLOUDFLARE_API_TOKEN '}}'\n          CLOUDFLARE_ACCOUNT_ID: $'{{' secrets.CLOUDFLARE_ACCOUNT_ID '}}'\n      - run: jq -r ''.groups[].urls[]'' deployed.json | xargs -n1 curl -fsS -o /dev/null",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 53
+    },
+    "49509e2b": {
+      "source": "Cloudflare · Fudic",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 0
+    },
+    "9a6bd7fd": {
+      "source": "Publicar una app de Fudic en Cloudflare: los ficheros desde su caché y un Worker solo para lo que no es un fichero. fudic add cloudflare, el fichero de Wrangler, las variables, las subidas en R2 y fudic deploy.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 1
+    },
+    "fff22b8d": {
+      "source": "En esta página",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 2
+    },
+    "9008d686": {
+      "source": "Añadirlo",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 3
+    },
+    "2781c52d": {
+      "source": "Ficheros y Worker",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 4
+    },
+    "e1be11f7": {
+      "source": "El fichero de Wrangler",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 5
+    },
+    "da30deca": {
+      "source": "Variables y bindings",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 6
+    },
+    "8bd8221d": {
+      "source": "Las subidas, en R2",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 7
+    },
+    "a4ebbfa1": {
+      "source": "La preview",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 8
+    },
+    "488f46b6": {
+      "source": "Publicar",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 9
+    },
+    "03ccb137": {
+      "source": "Entornos",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 10
+    },
+    "ea1de932": {
+      "source": "Deshacer una publicación",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 11
+    },
+    "dfa97ec2": {
+      "source": "Publicar desde CI",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 12
+    },
+    "e8084fb3": {
+      "source": "Tu dominio",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 13
+    },
+    "716bd5ed": {
+      "source": "Los límites de tu plan",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 14
+    },
+    "afcf886e": {
+      "source": "Detalles",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 15
+    },
+    "c2571db8": {
+      "source": "El estándar, en MDN",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 16
+    },
+    "13005a0f": {
+      "source": "Cloudflare",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 17
+    },
+    "a0380322": {
+      "source": "Cloudflare sirve los ficheros de la app desde su caché, cerca de quien la visita, y un Worker solo lo que no es un fichero. Fudic prepara las dos partes, y <0>Wrangler</0>, la herramienta de Cloudflare, las publica.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 18
+    },
+    "1f0a27fa": {
+      "source": "fudic add cloudflare",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 19
+    },
+    "d0fa27fb": {
+      "source": "my-app deploys to cloudflare: fudic build prepares it, fudic deploy publishes it\n  deploy in fudic.json: cloudflare, group my-app\n  wrangler.jsonc: yours, for what is your account''s (routes, vars, bindings)\n  @fudic/cloudflare 0.0.1, wrangler 4.172.1 in devDependencies\n  esbuild, workerd allowed to build in pnpm-workspace.yaml\n  .dev.vars*, .wrangler/ ignored by git in .gitignore",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 20
+    },
+    "33210a31": {
+      "source": "Desde ahí, <0>fudic build</0> prepara la app en <1>.fudic/cloudflare/my-app/</1>: el Worker, la configuración de Wrangler y la carpeta de ficheros que sirve Cloudflare.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 21
+    },
+    "918dbe41": {
+      "source": "Cloudflare busca primero un fichero con la ruta de la petición y, si no lo hay, llama al Worker. No hay que configurar nada:",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 22
+    },
+    "eadb318e": {
+      "source": "<0>Los ficheros</0> salen de la caché de Cloudflare con su <1>ETag</1>: las páginas pintadas en el build, ya terminadas con su CSP, el runtime, el JavaScript y el CSS con hash, las fuentes.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 23
+    },
+    "e5c8ba2d": {
+      "source": "<0>El Worker</0> pinta las rutas que cambian en cada petición, responde a las funciones de servidor, y da la página de error y el <1>404</1>. Solo lleva el código de esas rutas.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 24
+    },
+    "222a2ff3": {
+      "source": "Las cabeceras de cada fichero, las de <0>page.headers</0> y <1>assets.headers</1> y el <2>Link</2> de cada página, van en el <3><4>_headers</4></3> que Fudic escribe. Salen las mismas que en Node.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 25
+    },
+    "d7dc206a": {
+      "source": "<0>fudic add</0> deja un <1>wrangler.jsonc</1> junto a <2>fudic.json</2>. Es tuyo, para lo que es de tu cuenta: las rutas y el dominio, las variables y tus propios bindings.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 26
+    },
+    "5664762d": {
+      "source": "// Your Wrangler settings for the Worker of group \"my-app\": routes, vars, your own bindings.\n// fudic writes name, main, assets, upload_source_maps and the FUDIC_UPLOADS binding itself.\n'{'\n  \"compatibility_date\": \"2026-12-01\",\n  \"observability\": '{' \"enabled\": true '}'\n'}'",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 27
+    },
+    "95a6bca2": {
+      "source": "Fudic escribe <0>name</0>, que es el grupo, <1>main</1>, <2>assets</2>, el binding <3>FUDIC_UPLOADS</3> y <4>upload_source_maps</4>, que sube los source maps del Worker solo si tu app los pide con <5>build.sourcemap</5>. A <6>compatibility_flags</6> le añade <7>nodejs_compat</7>. En un workspace, el fichero de un grupo es <8>wrangler.<grupo>.jsonc</8>, en una carpeta que contenga todas sus apps.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 28
+    },
+    "7125941b": {
+      "source": "Las variables de tu fichero de Wrangler y los secretos llegan por <0>process.env</0>, igual que en Node. Es la forma que funciona en las dos:",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 29
+    },
+    "c39937af": {
+      "source": "const key = process.env.MAIL_KEY;",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 30
+    },
+    "44e7ae32": {
+      "source": "Un binding de Cloudflare, como un bucket de R2 o una base de datos D1, se lee de <0>cloudflare:workers</0>. El build lo deja como import para el Worker, y en <1>fudic dev</1> y en los tests Fudic lo simula con la misma configuración:",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 31
+    },
+    "f96c4b94": {
+      "source": "import '{' env '}' from ''cloudflare:workers'';\n\nconst photos = env.PHOTOS;",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 32
+    },
+    "a07b8b73": {
+      "source": "Los tipos de tus bindings los genera Wrangler en <0>worker-configuration.d.ts</0>, y el build los regenera cuando cambia el fichero de Wrangler.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 33
+    },
+    "f6b96f10": {
+      "source": "Un Worker no tiene disco. Lo que el servidor lea de un fichero al servir, impórtalo, y entrará en el build.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 34
+    },
+    "6797d7c4": {
+      "source": "Si una función de tu app recibe ficheros (<0>Ficheros</0>), cada fichero se guarda en <1>R2</1> por partes, sin cargarlo entero en memoria. Tu función recibe un <2>File</2> estándar cuyos bytes siguen en R2 y se leen al usarlos. Al acabar la petición, aunque se cancele, se borra lo que subió. El bucket se llama <3><grupo>-uploads</3>, y <4>fudic deploy</4> lo crea si falta.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 35
+    },
+    "2f04577f": {
+      "source": "<0>fudic preview</0> sirve la app con <1>wrangler dev</1>, que lleva el mismo motor que Cloudflare. Las páginas salen de los ficheros con su <2>ETag</2> y su <3>304</3>, y el resto, del Worker:",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 36
+    },
+    "9659458d": {
+      "source": "fudic preview — 1 app on one port\n\n  my-app    ⛅️ wrangler 4.172.1 (update available 4.175.0)\n  my-app   ───────────────────────────────────────────────\n  my-app   Using secrets defined in .dev.vars\n  …\n  my-app   [wrangler:info] ✨ Parsed 6 valid header rules.\n  …\n  my-app   [wrangler:info] Ready on http://127.0.0.1:56653\n  …\n  my-app   started in 3.5 s\n\n  my-app   http://localhost:4173/",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 37
+    },
+    "9a227059": {
+      "source": "Los secretos de la preview van en <0>.dev.vars</0>. Si no hay uno para el de Fudic, la preview pone uno al azar.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 38
+    },
+    "158a8b14": {
+      "source": "La sesión es la de Wrangler. Inicia una con <0>npx wrangler login</0>, o en CI define <1>CLOUDFLARE_API_TOKEN</1>, y publica:",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 39
+    },
+    "1f51da6a": {
+      "source": "fudic deploy",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 40
+    },
+    "2acf5524": {
+      "source": "La primera vez, Fudic crea el secreto del Worker, <0>FUDIC_SECRET</0>, con 32 bytes al azar. En las siguientes no lo toca, porque cambiarlo cerraría las sesiones abiertas. Al acabar, <1>fudic deploy</1> dice la URL del Worker, la versión que publicó y el comando que la deshace.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 41
+    },
+    "d8282e2b": {
+      "source": "Un entorno, como uno de pruebas, es otro Worker con su propia configuración. Se declara en el fichero de Wrangler, bajo <0>env</0>, con lo que cambia en él:",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 42
+    },
+    "b4f3c513": {
+      "source": "'{'\n  \"compatibility_date\": \"2026-12-01\",\n  \"vars\": '{' \"MAIL_FROM\": \"hello@example.com\" '}',\n  \"env\": '{'\n    \"staging\": '{'\n      \"vars\": '{' \"MAIL_FROM\": \"staging@example.com\" '}'\n    '}'\n  '}'\n'}'",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 43
+    },
+    "20adde52": {
+      "source": "fudic deploy --env staging",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 44
+    },
+    "db3f7d61": {
+      "source": "El entorno <0>staging</0> del grupo <1>my-app</1> es el Worker <2>my-app-staging</2>. Tiene su propio secreto, que <3>fudic deploy</3> crea la primera vez, y su propio bucket de subidas, <4>my-app-uploads-staging</4>. Lo que Fudic escribe en el fichero de Wrangler, lo escribe también en cada entorno. Wrangler no pasa a un entorno ni las <5>vars</5> ni los bindings de arriba, así que cada entorno declara los suyos.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 45
+    },
+    "425560b0": {
+      "source": "<0>fudic preview</0> sirve siempre el entorno por defecto.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 46
+    },
+    "fa9c053e": {
+      "source": "Cloudflare guarda cada versión de un Worker, con sus ficheros. Tras publicar, <0>fudic deploy</0> enseña la versión y el comando que vuelve a la anterior:",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 47
+    },
+    "cb19e53b": {
+      "source": "▸ fudic (staging)  publishing to cloudflare (@fudic/cloudflare 0.0.1)\n  …\n  https://fudic-staging.pedrohurt.workers.dev\n  version 5d0efe03-5f9f-43af-89fd-a4e9381dc839  ·  to undo: npx wrangler rollback --name fudic-staging",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 48
+    },
+    "eda4bb7d": {
+      "source": "<0><1>wrangler rollback</1></0> sin versión vuelve a la anterior; con una, a esa. Antes de hacerlo, pregunta si de verdad quieres llevar esa versión al 100 % del tráfico:",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 49
+    },
+    "a561e2e8": {
+      "source": "? Are you sure you want to deploy this Worker Version to 100% of traffic?\n…\n╰  SUCCESS  Worker Version ee131ee2-f3d4-409c-8d89-a2766b5ea4a3 has been deployed to 100% of traffic.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 50
+    },
+    "cb2705ec": {
+      "source": "El secreto no cambia.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 51
+    },
+    "3edcbe0b": {
+      "source": "En CI no hay <0>wrangler login</0>. Wrangler usa un token de la API de Cloudflare, en <1>CLOUDFLARE_API_TOKEN</1>, y el id de tu cuenta, en <2>CLOUDFLARE_ACCOUNT_ID</2>. <3>fudic deploy --json</3> deja en un fichero las URLs publicadas, y el último paso comprueba que cada una responde:",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 52
+    },
+    "96a273ee": {
+      "source": "Si un grupo falla al publicar, <0>fudic deploy</0> termina con error y el workflow se detiene. Si una URL no responde, <1>curl -f</1> falla el último paso. El token se crea en el panel de Cloudflare con la plantilla <2>Edit Cloudflare Workers</2>. Esa plantilla trae una política de zona que pide un dominio: si publicas en <3>workers.dev</3>, bórrala, y la de cuenta basta.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 54
+    },
+    "a47de276": {
+      "source": "En <0>workers.dev</0>, las páginas llevan su <1>ETag</1> y un navegador que ya las tiene recibe un <2>304</2>. Si la respuesta va comprimida, el <3>ETag</3> es débil (<4>W/\"…\"</4>), y el <5>304</5> llega igual.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 55
+    },
+    "2285b6ac": {
+      "source": "En tu dominio, añade su ruta al fichero de Wrangler. Las funciones de la zona que reescriben el HTML, como Email Obfuscation, Automatic HTTPS Rewrites o Rocket Loader, hacen que Cloudflare quite el <0>ETag</0>, y cada visita baja la página entera. Apágalas en la zona, o activa <1>Respect Strong ETags</1> en una Cache Rule, que las apaga por su cuenta. Activa también <2>Early Hints</2>: Cloudflare manda el <3>103</3> de cada página a partir de su <4>Link</4>.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 56
+    },
+    "26ef02e9": {
+      "source": "\"routes\": ['{' \"pattern\": \"example.com\", \"custom_domain\": true '}']",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 57
+    },
+    "fe674ad0": {
+      "source": "El build comprueba la app contra los límites del plan gratuito. Si tu plan admite más, dilo en <0>deploy.cloudflare.limits</0>:",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 58
+    },
+    "b203aa58": {
+      "source": "\"deploy\": '{'\n  \"target\": \"cloudflare\",\n  \"cloudflare\": '{'\n    \"limits\": '{' \"body\": \"200mb\", \"workerSize\": \"10mb\", \"files\": 100000 '}'\n  '}'\n'}'",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 59
+    },
+    "9e7cce92": {
+      "source": "<0><1>body</1></0>: el cuerpo más grande de una petición. Cloudflare admite 100 MB en Free y Pro, y 200 MB en Business.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 60
+    },
+    "93e6a6c7": {
+      "source": "<0><1>workerSize</1></0>: el Worker comprimido. 3 MB gratis y 10 MB de pago.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 61
+    },
+    "49bbab07": {
+      "source": "<0><1>files</1></0>: los ficheros de una versión. 20 000 gratis y 100 000 de pago.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 62
+    },
+    "d6af7eec": {
+      "source": "<0>Una clave de Fudic escrita en tu fichero de Wrangler</0> con otro valor es <1><2>FUD1611</2></1>. Para cambiar el nombre del Worker, cambia <3>deploy.group</3>.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 63
+    },
+    "949e4fcb": {
+      "source": "<0>Las cabeceras que no caben en <1>_headers</1></0>, más de 100 reglas o una línea de más de 2000 caracteres, son <2><3>FUD1612</3></2>.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 64
+    },
+    "b2a12c91": {
+      "source": "<0>Un límite de subida mayor que <1>limits.body</1></0> es <2><3>FUD1613</3></2>: esa subida recibiría el <4>413</4> de Cloudflare.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 65
+    },
+    "a5f84b28": {
+      "source": "<0>Un import que el Worker no tiene</0> es <1><2>FUD1616</2></1>, con el fichero y la línea de tu código.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 66
+    },
+    "0f2eaf0e": {
+      "source": "<0>Un Worker mayor que <1>limits.workerSize</1></0> es <2><3>FUD1617</3></2>, y más ficheros que <4>limits.files</4>, o uno de más de 25 MiB, <5><6>FUD1618</6></5>.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 67
+    },
+    "d1eaac2d": {
+      "source": "<0><1>fudic deploy --env</1> con un entorno que el fichero de Wrangler no declara</0> es <2><3>FUD1631</3></2>, con los que declara.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 68
+    },
+    "b38ef966": {
+      "source": "<0>Un error de Wrangler al publicar</0> es <1><2>FUD1619</2></1>, con su mensaje.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 69
+    },
+    "ba35c20b": {
+      "source": "<0>Dos apps de un grupo que encuentran ficheros de Wrangler distintos</0> son <1><2>FUD1621</2></1>.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 70
+    },
+    "7e6f0b27": {
+      "source": "<0>Detrás del proxy de Cloudflare</0>, el Worker ya recibe la URL pública, y no hace falta <1>serve.trustProxy</1>.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 71
+    },
+    "b9c31695": {
+      "source": "<0><1>103 Early Hints</1></0>: lo que Cloudflare manda antes de la página.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 72
+    },
+    "3de70be8": {
+      "source": "<0><1>ETag</1></0>: lo que permite el <2>304</2>.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 73
+    },
+    "96bf9cc7": {
+      "source": "<0><1>File</1></0>: lo que recibe tu función por cada fichero subido.",
+      "where": "src/routes/docs/deploy/connectors/cloudflare.fud",
+      "at": 74
+    }
+  }
+}

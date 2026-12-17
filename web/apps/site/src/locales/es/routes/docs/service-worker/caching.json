@@ -1,0 +1,232 @@
+{
+  "routes/docs/service-worker/caching.fud": {
+    "cc5c5f3d": {
+      "source": "Datos y páginas en caché · Fudic",
+      "translation": "Datos y páginas en caché · Fudic",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 0
+    },
+    "2d3e7ff9": {
+      "source": "Cómo guarda el Service Worker de Fudic los datos de cada página: ttl y política en la línea de load, lo privado que nunca se guarda, la invalidación tras una llamada y page persist para guardar el HTML.",
+      "translation": "Cómo guarda el Service Worker de Fudic los datos de cada página: ttl y política en la línea de load, lo privado que nunca se guarda, la invalidación tras una llamada y page persist para guardar el HTML.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 1
+    },
+    "24988cc6": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 2
+    },
+    "abcbfe83": {
+      "source": "Se guardan los datos",
+      "translation": "Se guardan los datos",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 3
+    },
+    "09d8da85": {
+      "source": "ttl",
+      "translation": "ttl",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 4
+    },
+    "630f547f": {
+      "source": "Las políticas",
+      "translation": "Las políticas",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 5
+    },
+    "adf722d0": {
+      "source": "Lo privado no se guarda",
+      "translation": "Lo privado no se guarda",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 6
+    },
+    "e68fd4c1": {
+      "source": "Invalidar",
+      "translation": "Invalidar",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 7
+    },
+    "ea6d2bee": {
+      "source": "Guardar el HTML",
+      "translation": "Guardar el HTML",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 8
+    },
+    "8081c3b8": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 9
+    },
+    "976f11f8": {
+      "source": "El estándar, en MDN",
+      "translation": "El estándar, en MDN",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 10
+    },
+    "d8a083da": {
+      "source": "Datos y páginas en caché",
+      "translation": "Datos y páginas en caché",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 11
+    },
+    "2b744128": {
+      "source": "El Service Worker guarda los datos de cada página, no su HTML: lo vuelve a pintar en cada navegación con lo que tiene. Cuánto valen esos datos y de dónde salen lo dice la línea <0>load</0> de la página.",
+      "translation": "El Service Worker guarda los datos de cada página, no su HTML: lo vuelve a pintar en cada navegación con lo que tiene. Cuánto valen esos datos y de dónde salen lo dice la línea <0>load</0> de la página.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 12
+    },
+    "03094b01": {
+      "source": "load sw ttl 5m cache-first\n  title  str\n  posts  Post[]",
+      "translation": "load sw ttl 5m cache-first\n  title  str\n  posts  Post[]",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 13
+    },
+    "1a29448a": {
+      "source": "Lo guardado es la respuesta de <0>load</0>. Pintar con ella cuesta unos milisegundos. Como el HTML sale siempre de los datos guardados, nunca sale una página vieja con datos nuevos, ni al revés.",
+      "translation": "Lo guardado es la respuesta de <0>load</0>. Pintar con ella cuesta unos milisegundos. Como el HTML sale siempre de los datos guardados, nunca sale una página vieja con datos nuevos, ni al revés.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 14
+    },
+    "e956ddcd": {
+      "source": "Todo esto solo tiene efecto con Service Worker. Sin él, el servidor pinta cada vez (<0>Sin Service Worker</0>).",
+      "translation": "Todo esto solo tiene efecto con Service Worker. Sin él, el servidor pinta cada vez (<0>Sin Service Worker</0>).",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 15
+    },
+    "0665534a": {
+      "source": "Cuánto valen los datos guardados: <0>30s</0>, <1>5m</1>, <2>2h</2>, <3>7d</3>. Pasado ese tiempo, la política decide qué hacer.",
+      "translation": "Cuánto valen los datos guardados: <0>30s</0>, <1>5m</1>, <2>2h</2>, <3>7d</3>. Pasado ese tiempo, la política decide qué hacer.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 16
+    },
+    "019823b2": {
+      "source": "Sin <0>ttl</0>, valen hasta el siguiente despliegue o hasta que una llamada los invalida.",
+      "translation": "Sin <0>ttl</0>, valen hasta el siguiente despliegue o hasta que una llamada los invalida.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 17
+    },
+    "b6fb5d13": {
+      "source": "<0><1>cache-first</1></0>, por defecto: usa lo guardado mientras vale; si no, pide a la red, y si la red falla, sirve lo guardado aunque haya caducado. Para lo que cambia poco, como un blog o un catálogo.",
+      "translation": "<0><1>cache-first</1></0>, por defecto: usa lo guardado mientras vale; si no, pide a la red, y si la red falla, sirve lo guardado aunque haya caducado. Para lo que cambia poco, como un blog o un catálogo.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 18
+    },
+    "55a703fe": {
+      "source": "<0><1>stale-while-revalidate</1></0>: sirve lo guardado al momento y, si ha caducado, lo renueva por detrás para la próxima vez. Para lo que puede llegar un poco tarde a cambio de pintar ya.",
+      "translation": "<0><1>stale-while-revalidate</1></0>: sirve lo guardado al momento y, si ha caducado, lo renueva por detrás para la próxima vez. Para lo que puede llegar un poco tarde a cambio de pintar ya.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 19
+    },
+    "fd9d098b": {
+      "source": "<0><1>network-first</1></0>: pide siempre a la red, y usa lo guardado solo si la red falla. Para lo que tiene que estar al día pero debe verse sin conexión.",
+      "translation": "<0><1>network-first</1></0>: pide siempre a la red, y usa lo guardado solo si la red falla. Para lo que tiene que estar al día pero debe verse sin conexión.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 20
+    },
+    "785630d8": {
+      "source": "<0><1>network-only</1></0>: pide siempre a la red. Para lo que no tiene sentido sin conexión.",
+      "translation": "<0><1>network-only</1></0>: pide siempre a la red. Para lo que no tiene sentido sin conexión.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 21
+    },
+    "6b07bb26": {
+      "source": "Una respuesta con <0>Cache-Control: private</0> o <1>no-store</1> no se guarda nunca, con ninguna política, y si había una copia de esa URL, se borra. Fudic marca así, por su cuenta, toda respuesta de un <2>load</2> que lee la sesión (<3>Sesión y cookies</3>). Los datos de un usuario nunca se quedan en un navegador compartido.",
+      "translation": "Una respuesta con <0>Cache-Control: private</0> o <1>no-store</1> no se guarda nunca, con ninguna política, y si había una copia de esa URL, se borra. Fudic marca así, por su cuenta, toda respuesta de un <2>load</2> que lee la sesión (<3>Sesión y cookies</3>). Los datos de un usuario nunca se quedan en un navegador compartido.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 22
+    },
+    "1bccdaf9": {
+      "source": "Una función que cambia datos dice qué rutas deja viejas, con <0>invalidates</0> (<1><2>invalidates</2></1>):",
+      "translation": "Una función que cambia datos dice qué rutas deja viejas, con <0>invalidates</0> (<1><2>invalidates</2></1>):",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 23
+    },
+    "e51186dd": {
+      "source": "put publish\n  invalidates /blog /blog/:slug\n  slug  str",
+      "translation": "put publish\n  invalidates /blog /blog/:slug\n  slug  str",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 24
+    },
+    "274b7dbc": {
+      "source": "Cuando la llamada sale bien, el Service Worker borra lo guardado de esas rutas antes de que la llamada termine. <0>/blog/:slug</0> cubre todas sus URLs, así que borra todos los artículos. Si el usuario está en una de esas rutas, la página pide sus datos otra vez y se repinta.",
+      "translation": "Cuando la llamada sale bien, el Service Worker borra lo guardado de esas rutas antes de que la llamada termine. <0>/blog/:slug</0> cubre todas sus URLs, así que borra todos los artículos. Si el usuario está en una de esas rutas, la página pide sus datos otra vez y se repinta.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 25
+    },
+    "18f62eb8": {
+      "source": "Con <0>page persist</0>, el Service Worker guarda también el HTML de cada URL la primera vez que la pinta, y después lo sirve tal cual, con un nonce nuevo. Cada página se pinta una vez, cuando alguien la pide, y queda guardada.",
+      "translation": "Con <0>page persist</0>, el Service Worker guarda también el HTML de cada URL la primera vez que la pinta, y después lo sirve tal cual, con un nonce nuevo. Cada página se pinta una vez, cuando alguien la pide, y queda guardada.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 26
+    },
+    "a364b276": {
+      "source": "load sw ttl 1h page persist\n  title  str\n  body   str",
+      "translation": "load sw ttl 1h page persist\n  title  str\n  body   str",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 27
+    },
+    "fb0f148f": {
+      "source": "El HTML caduca con sus datos, se borra cuando se invalidan y se borra entero con un despliegue nuevo.",
+      "translation": "El HTML caduca con sus datos, se borra cuando se invalidan y se borra entero con un despliegue nuevo.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 28
+    },
+    "0f3ddb0a": {
+      "source": "Casi nunca hace falta: pintar con los datos guardados cuesta unos milisegundos, y guardar el HTML abre la puerta a servir una página que no corresponde a sus datos. <0>page never</0>, el valor por defecto, es lo seguro.",
+      "translation": "Casi nunca hace falta: pintar con los datos guardados cuesta unos milisegundos, y guardar el HTML abre la puerta a servir una página que no corresponde a sus datos. <0>page never</0>, el valor por defecto, es lo seguro.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 29
+    },
+    "aa512bcf": {
+      "source": "Sin nada en la línea de <0>load</0>, la política es <1>cache-first</1> sin caducidad.",
+      "translation": "Sin nada en la línea de <0>load</0>, la política es <1>cache-first</1> sin caducidad.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 30
+    },
+    "150ffc79": {
+      "source": "Una llamada que no es <0>get</0> borra siempre lo guardado de la página en la que está el usuario, aunque no lo diga <1>invalidates</1>.",
+      "translation": "Una llamada que no es <0>get</0> borra siempre lo guardado de la página en la que está el usuario, aunque no lo diga <1>invalidates</1>.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 31
+    },
+    "4ce8d9b8": {
+      "source": "Dos navegaciones a la misma URL a la vez comparten una sola petición a la red, y solo se guardan las respuestas <0>200</0>.",
+      "translation": "Dos navegaciones a la misma URL a la vez comparten una sola petición a la red, y solo se guardan las respuestas <0>200</0>.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 32
+    },
+    "b0eea8c4": {
+      "source": "Una página nunca tiene dos caducidades: un <0>page persist 2h</0> con <1>ttl 1h</1> avisa, y gana el <2>ttl</2> (<3><4>FUD0396</4></3>).",
+      "translation": "Una página nunca tiene dos caducidades: un <0>page persist 2h</0> con <1>ttl 1h</1> avisa, y gana el <2>ttl</2> (<3><4>FUD0396</4></3>).",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 33
+    },
+    "0d71da52": {
+      "source": "Un HTML con datos privados no se guarda nunca, aunque la página diga <0>page persist</0>.",
+      "translation": "Un HTML con datos privados no se guarda nunca, aunque la página diga <0>page persist</0>.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 34
+    },
+    "f1516dd1": {
+      "source": "Los ficheros que no son páginas se guardan según <0>resources</0>, en <1>sw.json</1> (<2><3>resources</3></2>).",
+      "translation": "Los ficheros que no son páginas se guardan según <0>resources</0>, en <1>sw.json</1> (<2><3>resources</3></2>).",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 35
+    },
+    "ca4059f1": {
+      "source": "<0><1>Cache</1></0>: donde se guardan los datos y el HTML.",
+      "translation": "<0><1>Cache</1></0>: donde se guardan los datos y el HTML.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 36
+    },
+    "40146d1b": {
+      "source": "<0><1>Cache-Control</1></0>: <2>private</2>, <3>no-store</3> y <4>stale-while-revalidate</4>, de donde vienen los nombres.",
+      "translation": "<0><1>Cache-Control</1></0>: <2>private</2>, <3>no-store</3> y <4>stale-while-revalidate</4>, de donde vienen los nombres.",
+      "where": "src/routes/docs/service-worker/caching.fud",
+      "at": 37
+    }
+  }
+}
