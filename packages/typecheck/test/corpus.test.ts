@@ -28,6 +28,7 @@ const REPO = `${toPosix(fileURLToPath(new URL('../../../', import.meta.url))).re
 /** Every project of the repository that holds a `.fud`, by its folder from the root. */
 const ROOTS = [
   'examples/basic',
+  'examples/connector-folder/demo',
   'examples/i18n',
   'examples/fudapi-editor',
   'examples/workspace/apps/admin',
