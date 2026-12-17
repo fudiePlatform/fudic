@@ -70,14 +70,6 @@
     "@fudic/http": "workspace:*",
     "@fudic/server": "workspace:*"
   },
-  "peerDependencies": {
-    "wrangler": "4.172.1"
-  },
-  "peerDependenciesMeta": {
-    "wrangler": {
-      "optional": true
-    }
-  },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "1.11.1",
     "@fudic/config": "workspace:*",

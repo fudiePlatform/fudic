@@ -2,7 +2,7 @@
 
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { adapterFor, AVAILABLE_TARGETS, installCommand, KNOWN_TARGETS, packageDir } from '../src/index.js';
+import { adapterFor, AVAILABLE_TARGETS, importFromProject, installCommand, KNOWN_TARGETS, packageDir } from '../src/index.js';
 import { tempDir, write } from './helpers.js';
 
 /** An adapter module exporting `adapter` with `target`. */
@@ -73,6 +73,16 @@ describe('adapterFor', () => {
       const found = await adapterFor(target, root);
       expect('adapter' in found && found.adapter.target).toBe(target);
     }
+  });
+
+  it('importFromProject: a platform’s tool as the project installed it, exports["."].default too; undefined without it', async () => {
+    const root = tempDir('tool');
+    write(root, {
+      'node_modules/tool92/package.json': JSON.stringify({ exports: { '.': { types: './t.d.ts', default: './t.mjs' } } }),
+      'node_modules/tool92/t.mjs': 'export const name = "tool92";\n',
+    });
+    expect(await importFromProject(root, 'tool92')).toMatchObject({ name: 'tool92' });
+    expect(await importFromProject(root, 'none92')).toBeUndefined();
   });
 
   it('a package without an adapter, or with another target’s: FUD0447', async () => {

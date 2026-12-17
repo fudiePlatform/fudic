@@ -31,10 +31,19 @@ export function packageDir(from: string, name: string): string | undefined {
 function entryOf(dir: string): string {
   const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as {
     readonly main?: string;
-    readonly exports?: { readonly '.'?: { readonly import?: string } | string };
+    readonly exports?: { readonly '.'?: { readonly import?: string; readonly default?: string } | string };
   };
   const dot = manifest.exports?.['.'];
-  return join(dir, (typeof dot === 'string' ? dot : dot?.import) ?? manifest.main ?? 'index.js');
+  return join(dir, (typeof dot === 'string' ? dot : (dot?.import ?? dot?.default)) ?? manifest.main ?? 'index.js');
+}
+
+/**
+ * Package `name` as the project at `from` installed it, imported; `undefined` when it has none.
+ * A platform's tool is the project's, at its exact version, never a dependency of an adapter.
+ */
+export async function importFromProject(from: string, name: string): Promise<unknown> {
+  const dir = packageDir(from, name);
+  return dir === undefined ? undefined : import(pathToFileURL(entryOf(dir)).href);
 }
 
 export type AdapterLookup = { readonly adapter: Adapter } | { readonly diagnostic: ProjectDiagnostic };

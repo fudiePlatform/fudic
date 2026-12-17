@@ -142,15 +142,17 @@ describe('scaffold (criteria 32, 33)', () => {
 });
 
 describe('the package', () => {
-  it('wrangler is an optional peer: the CLI depends on this package, and a plain `fudic new` must not install Wrangler', () => {
+  it('wrangler is the project’s, never this package’s: a plain `fudic new` installs no Wrangler, and installing it moves no folder of the store', () => {
+    // The CLI depends on this package. As a peer, installing Wrangler gave this package and the
+    // CLI a new folder in pnpm's store, and on Windows the `fudic.cmd` running `fudic add
+    // cloudflare` was rewritten under it: the command ended in an error after doing its work.
     const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
-      peerDependencies: Record<string, string>;
-      peerDependenciesMeta?: Record<string, { optional?: boolean }>;
+      peerDependencies?: Record<string, string>;
       dependencies: Record<string, string>;
     };
-    expect(pkg.peerDependencies['wrangler']).toBe(WRANGLER_VERSION);
-    expect(pkg.peerDependenciesMeta?.['wrangler']?.optional).toBe(true);
+    expect(Object.keys(pkg.peerDependencies ?? {})).not.toContain('wrangler');
     expect(Object.keys(pkg.dependencies)).not.toContain('wrangler');
+    expect(WRANGLER_VERSION).toBe('4.172.1');
   });
 });
 

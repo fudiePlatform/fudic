@@ -7,7 +7,7 @@
 import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { DeployIo, DeployResult, Prepared } from '@fudic/deploy';
+import { shownPath, type DeployIo, type DeployResult, type Prepared } from '@fudic/deploy';
 import { FUD1619 } from '@fudic/diagnostics';
 import { randomSecret } from './preview.js';
 import { bucketOf } from './wrangler-config.js';
@@ -26,7 +26,7 @@ export async function publishUnit(prepared: Prepared, io: DeployIo, options: { r
   const uploads = unit.apps.some((app) => app.uploads);
   if (options.dryRun) {
     io.log(`  Worker "${group}": ${unit.apps.map((app) => app.base).join(' ')} · ${fileCount(join(dir, 'assets'))} files${uploads ? ` · uploads in R2 "${bucketOf(group)}"` : ''}`);
-    io.log(`  nothing published: wrangler deploy --config ${join(dir, 'wrangler.json')}`);
+    io.log(`  nothing published: wrangler deploy --config ${shownPath(io.root, join(dir, 'wrangler.json'))}`);
     return { urls: [], diagnostics: [] };
   }
   const bin = wranglerBin(unit.apps[0]!.root)!;

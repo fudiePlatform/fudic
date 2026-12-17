@@ -14,7 +14,18 @@ import type { BuiltApp, DeployIo, Prepared } from '@fudic/deploy';
 import { devVars, previewUnit, randomSecret } from '../src/adapter/preview.js';
 import { groupWranglerFile, wranglerFileOf } from '../src/wrangler-file.js';
 
-vi.mock('wrangler', () => ({ getPlatformProxy: async () => ({ env: { FROM: 'the module' } }) }));
+// The module's own `env` loads Wrangler from where the tests run: a stand-in there, the real
+// lookup anywhere else.
+vi.mock('@fudic/deploy', async (original) => {
+  const actual = await original<typeof import('@fudic/deploy')>();
+  return {
+    ...actual,
+    importFromProject: async (from: string, name: string) =>
+      from === process.cwd() && name === 'wrangler'
+        ? { getPlatformProxy: async () => ({ env: { FROM: 'the module' } }) }
+        : actual.importFromProject(from, name),
+  };
+});
 
 function onDisk(path: string, text: string): void {
   mkdirSync(dirname(path), { recursive: true });
@@ -143,5 +154,14 @@ describe('@fudic/cloudflare/dev (criterion 29)', () => {
   it('env: what the module gives, from where it runs', async () => {
     const { env } = await import('../src/dev/index.js');
     expect(env).toEqual({ FROM: 'the module' });
+  });
+
+  it('projectWrangler: the project’s own Wrangler; without one, FUD1615 with the command that installs it', async () => {
+    const { projectWrangler } = await import('../src/dev/index.js');
+    const root = temp();
+    onDisk(join(root, 'node_modules', 'wrangler', 'package.json'), JSON.stringify({ exports: { '.': { default: './cli.mjs' } } }));
+    onDisk(join(root, 'node_modules', 'wrangler', 'cli.mjs'), 'export const getPlatformProxy = async () => ({ env: { OWN: "1" } });\n');
+    expect(await (await projectWrangler(root)).getPlatformProxy({})).toEqual({ env: { OWN: '1' } });
+    await expect(projectWrangler(temp())).rejects.toThrow(/FUD1615[\s\S]*fudic add cloudflare/u);
   });
 });
