@@ -251,7 +251,7 @@ describe('preview serves the finished page as it is (criterion 8)', () => {
     const first = await get('/about');
     expect(first.status).toBe(200);
     expect(await first.text()).toBe(page('about/index.html'));
-    expect(first.headers.get('content-security-policy')).toBe("frame-ancestors 'none'");
+    expect(first.headers.get('content-security-policy')).toBe("script-src 'self'; frame-ancestors 'none'");
     expect(first.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
     // The page's own tag; preview's compression weakens it (`W/`), and a 304 still answers it.
     const etag = first.headers.get('etag');
