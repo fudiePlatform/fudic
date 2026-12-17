@@ -114,6 +114,21 @@ describe('prepareUnit', () => {
     expect(asked[0]!.args).toEqual(['deploy', '--dry-run', '--outdir', at('bundle'), '--config', at('wrangler.json')]);
   });
 
+  it('prepared again: what it had is gone but what a running preview keeps, .wrangler/ and .dev.vars', async () => {
+    const root = project();
+    const site = app(root, 'site', '/', { 'index.html': '<p>home</p>' });
+    const dir = join(site.root, '.fudic', 'cloudflare', 'g');
+    onDisk(join(dir, 'assets', 'gone.html'), 'old');
+    onDisk(join(dir, '.wrangler', 'state', 'r2.sqlite'), 'kept');
+    onDisk(join(dir, '.dev.vars'), 'FUDIC_SECRET=s\n');
+    const prepared = await prepareUnit(unit([site]), fakeIo(root).io);
+    expect(prepared.diagnostics).toEqual([]);
+    expect(existsSync(join(dir, 'assets', 'gone.html'))).toBe(false);
+    expect(existsSync(join(dir, 'assets', 'index.html'))).toBe(true);
+    expect(readFileSync(join(dir, '.wrangler', 'state', 'r2.sqlite'), 'utf8')).toBe('kept');
+    expect(readFileSync(join(dir, '.dev.vars'), 'utf8')).toBe('FUDIC_SECRET=s\n');
+  });
+
   it('the developer’s Wrangler file is read (JSONC), its clashes are FUD1611, and nothing is bundled after an error', async () => {
     const root = project();
     const site = app(root, 'site', '/', { 'index.html': '' });

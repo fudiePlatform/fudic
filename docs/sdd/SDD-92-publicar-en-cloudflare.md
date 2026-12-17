@@ -811,3 +811,12 @@ Nada.
 - **`examples/workspace` en tres formas** (`e2e.mjs`): en un host estático; `--cloudflare=one`, un
   grupo `tienda` (lo commiteado); `--cloudflare=two`, admin en su propio grupo mientras se
   construye y corre la suite, y su `fudic.json` vuelve a como estaba al acabar.
+- **Preparar con `fudic preview` en marcha** (2026-12-17, escribiendo el tutorial): en Windows,
+  `fudic build` o `fudic deploy` fallaban con un `EBUSY` crudo, porque `wrangler dev` tiene abiertas
+  la carpeta preparada y su `.wrangler/`. Ahora se vacía la carpeta en vez de borrarla, sin tocar
+  `.wrangler/` (el R2 simulado) ni el `.dev.vars` del preview: sin él, la preview que recarga lo
+  nuevo se quedaba sin `FUDIC_SECRET`. `wrangler deploy` no usa ninguno de los dos.
+- **El `304` del HTML va por h2 y el resto «por h3»** (Pedro, en `workers.dev`): no es de fudic.
+  Los scripts salen de la caché de disco y Chrome les pone el protocolo con el que se bajaron; el
+  HTML (`no-cache`) se revalida en la red por la conexión que Chrome tenga abierta, a menudo la TCP
+  (h2), que vive más que la QUIC ociosa. El protocolo lo negocian Chrome y Cloudflare.

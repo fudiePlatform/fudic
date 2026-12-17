@@ -9,7 +9,7 @@
  * and checked: the plan's limits, and the Worker as Wrangler bundles it (`--dry-run --outdir`).
  */
 
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -105,6 +105,19 @@ function preparedDir(unit: DeployUnit, file: string | undefined): string {
   return join(base, '.fudic', 'cloudflare', unit.name);
 }
 
+/**
+ * What a running `fudic preview` keeps in the prepared folder: Wrangler's local state (R2
+ * simulated), held open — on Windows neither it nor the folder can be removed —, and the
+ * `.dev.vars` it wrote, which the preview reads again when it reloads. `wrangler deploy` uses neither.
+ */
+const PREVIEW_OWN = new Set(['.wrangler', '.dev.vars']);
+
+/** Empties the prepared folder, all but what a running preview keeps. */
+function emptyPrepared(dir: string): void {
+  if (!existsSync(dir)) return;
+  for (const name of readdirSync(dir)) if (!PREVIEW_OWN.has(name)) rmSync(join(dir, name), { recursive: true, force: true });
+}
+
 export async function prepareUnit(unit: DeployUnit, io: DeployIo): Promise<Prepared> {
   const first = unit.apps[0]!;
   const bin = wranglerBin(first.root);
@@ -114,7 +127,7 @@ export async function prepareUnit(unit: DeployUnit, io: DeployIo): Promise<Prepa
   const file = files[0];
   const developer = file === undefined ? {} : parseJsonc(readFileSync(file, 'utf8'));
   const dir = preparedDir(unit, file);
-  rmSync(dir, { recursive: true, force: true });
+  emptyPrepared(dir);
 
   const layout = assetLayout(unit);
   for (const laid of layout) {
