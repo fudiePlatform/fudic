@@ -548,10 +548,10 @@ sirve el servidor.
   dentro. Un mapa lleva el código fuente entero: con `true`, cualquiera puede leerlo.
 
 En Cloudflare un grupo es un Worker con ficheros estáticos: Cloudflare sirve cada fichero desde su
-caché (con su `ETag` y su `304`) y llama al Worker para lo demás. En `workers.dev` Cloudflare quita
-el `ETag` de las páginas HTML (su zona reescribe el HTML), así que ahí no tienen `304`; en el
-dominio propio del usuario sí, con Email Obfuscation, Automatic HTTPS Rewrites y Rocket Loader
-apagados en su zona.
+caché (con su `ETag` y su `304`, también en `workers.dev`) y llama al Worker para lo demás. En el
+dominio propio del usuario, las funciones de la zona que reescriben el HTML (Email Obfuscation,
+Automatic HTTPS Rewrites, Rocket Loader) hacen que Cloudflare quite el `ETag`: se apagan en su zona,
+o "Respect Strong ETags" en una Cache Rule.
 
 - `wrangler.jsonc` junto a `fudic.json` (`wrangler.<group>.jsonc` en la raíz del workspace para un
   grupo con nombre propio) es del usuario: rutas, `vars`, sus bindings, `compatibility_date`. fudic

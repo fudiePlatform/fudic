@@ -524,6 +524,8 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1619: ['error', "Wrangler could not publish"],
   FUD1620: ['error', "A header the host cannot tell apart"],
   FUD1621: ['error', "Two Wrangler files for one group"],
+  FUD1622: ['error', "A connector's error"],
+  FUD1623: ['warning', "A connector's warning"],
 };
 
 /** Every retired code: its title and the codes that replaced it. */

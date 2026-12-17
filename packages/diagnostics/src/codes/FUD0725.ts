@@ -140,7 +140,7 @@ function describe(p: FUD0725Problem): string {
     case 'baseline':
       return `fudic.json "baseline" must be "widely", "newly", a year, or { "target": …, "allow"?: ["feature-id"] }: ${p.reason}`;
     case 'deploy':
-      return `fudic.json "deploy" must be { "target": "cloudflare", "group"?: "name", "cloudflare"?: { … } }: ${p.reason}`;
+      return `fudic.json "deploy" must be { "target": "<target>", "group"?: "name", "<target>"?: { … } }: ${p.reason}`;
   }
 }
 

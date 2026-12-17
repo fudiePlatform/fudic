@@ -5,7 +5,7 @@
  */
 
 import { COMPONENTS_DIR, LAYOUTS_DIR, ROUTES_DIR } from '@fudic/conventions';
-import { AVAILABLE_TARGETS } from '@fudic/deploy';
+import { MODULES } from './workspace/modules.js';
 import { FUD0448, type FUD0448Params } from '@fudic/diagnostics';
 import type { Topic } from './help/commands.js';
 import { COMMANDS, GENERATES, type UsageError } from './help/usage.js';
@@ -389,7 +389,7 @@ function parseAdd(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
   if (unknown !== null) return unknown;
   const [module] = rest;
   if (module === undefined) {
-    return fail({ problem: 'add-needs-module' }, 'add', 'it adds di, forms, http, i18n, a library of the workspace or the MCP file of an agent: fudic add forms');
+    return fail({ problem: 'add-needs-module' }, 'add', 'it adds di, forms, http, i18n, a library of the workspace, a deploy target or the MCP file of an agent: fudic add forms');
   }
   const locales = list(tokens, 'locales');
   if (locales !== null && module !== 'i18n') {
@@ -404,7 +404,8 @@ function parseAdd(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
     return fail({ problem: 'unknown-flag', name: 'only' }, 'add', 'it leaves one agent configured: fudic add agent cursor --only');
   }
   const group = tokens.flags.get('group')?.at(-1);
-  if (group !== undefined && !AVAILABLE_TARGETS.includes(module)) {
+  // A target of fudic's or a connector's package: a module or an agent is never one.
+  if (group !== undefined && (module === 'agent' || module in MODULES)) {
     return fail({ problem: 'unknown-flag', name: 'group' }, 'add', 'it names the deploy group: fudic add cloudflare --group shop');
   }
   const agent = module === 'agent' ? rest[1] : undefined;

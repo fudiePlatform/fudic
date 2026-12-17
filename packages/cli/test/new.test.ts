@@ -276,7 +276,7 @@ describe('fudic new', () => {
     expect(plan.changes).toEqual([]);
     expect(plan.commands).toEqual([]);
     expect(plan.errors.map((e) => e.code)).toEqual(['FUD0447']);
-    expect(plan.errors[0]!.message).toContain("adapter 'netlifyy' is not available; installed adapters: static, cloudflare");
+    expect(plan.errors[0]!.message).toContain("adapter 'netlifyy' is not available; fudic's: static, cloudflare");
 
     const runner = new RecordingRunner();
     await apply(plan, options(), fs, runner);

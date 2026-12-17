@@ -121,6 +121,7 @@ describe('scaffold (criteria 32, 33)', () => {
     expect(plan.files.map((f) => f.path)).toEqual([join('/apps/tienda', 'wrangler.jsonc')]);
     expect(plan.files[0]!.content).toContain('"compatibility_date": "2026-12-01"');
     expect(plan.files[0]!.content).toContain('group "tienda"');
+    expect(plan.files[0]!.about).toBe("yours, for what is your account's (routes, vars, bindings)");
     expect(plan.devDependencies).toEqual({ '@fudic/cloudflare': '0.0.1', wrangler: WRANGLER_VERSION });
     expect(plan.types).toEqual([TYPES_FILE]);
     // Wrangler's binaries come from these install scripts.

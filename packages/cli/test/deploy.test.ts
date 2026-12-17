@@ -143,6 +143,9 @@ describe('the arguments', () => {
     expect(parseArgs(['add', 'cloudflare', '--group', 'shop'])).toMatchObject({ kind: 'add', opts: { group: 'shop' } });
     expect(parseArgs(['add', 'static', '--group', 'shop'])).toMatchObject({ kind: 'add', opts: { group: 'shop' } });
     expect(parseArgs(['add', 'forms', '--group', 'shop'])).toMatchObject({ kind: 'error' });
+    expect(parseArgs(['add', 'agent', 'claude', '--group', 'shop'])).toMatchObject({ kind: 'error' });
+    // A connector of another package: what it is, the plan knows.
+    expect(parseArgs(['add', '@acme/fudic-host92', '--group', 'shop'])).toMatchObject({ kind: 'add', opts: { group: 'shop' } });
   });
 });
 
@@ -378,12 +381,36 @@ describe('fudic add <target> (criterion 33)', () => {
     expect(fs.at('tsconfig.json')).toBe('{\n  // mine\n  "compilerOptions": { "strict": true },\n  "include": ["worker-configuration.d.ts", "src"]\n}\n');
     expect(ran.commands.length).toBe(1);
     expect(ran.out).toContain('deploys to cloudflare: fudic build prepares it, fudic deploy publishes it');
+    // A file the connector says nothing of is yours.
+    expect(ran.out).toContain('  wrangler.jsonc: yours\n');
     // Wrangler's binaries come from install scripts: allowed in the pnpm-workspace.yaml pnpm reads.
     expect(fs.at('pnpm-workspace.yaml')).toBe('allowBuilds:\n  esbuild: true\n  workerd: true\n');
     expect(ran.out).toContain('esbuild, workerd allowed to build in pnpm-workspace.yaml');
     // The platform's local secrets and state, out of git.
     expect(fs.at('.gitignore')).toBe('.dev.vars*\n.wrangler/\n');
     expect(ran.out).toContain('.dev.vars*, .wrangler/ ignored by git in .gitignore');
+  });
+
+  it('a connector someone else wrote: installed in the project, added by its package name', async () => {
+    const { fs, root } = appFs({ id: 'demo' });
+    const name = '@acme/fudic-host92';
+    onDisk(`${root}/node_modules/${name}/package.json`, JSON.stringify({ name, exports: { '.': './index.mjs' } }));
+    onDisk(`${root}/node_modules/${name}/index.mjs`, ADAPTER.replace("target: 'cloudflare'", `target: '${name}'`).replace("{ path: project.root + '/wrangler.jsonc',", "{ about: 'the settings of your host account', path: project.root + '/host.json',"));
+    const ran = await cli(fs, 'add', name, '--group', 'tienda');
+    expect(ran.err).toBe('');
+    expect(ran.code).toBe(0);
+    expect(config(fs)['deploy']).toEqual({ target: name, group: 'tienda' });
+    expect(calls().log).toEqual([['scaffold', 'demo', 'tienda', null]]);
+    expect(ran.out).toContain(`deploys to ${name}: fudic build prepares it, fudic deploy publishes it`);
+    // What the connector says of its own file.
+    expect(ran.out).toContain('  host.json: the settings of your host account');
+  });
+
+  it('--group with what is neither a target nor a connector: an error, not a library added', async () => {
+    const { fs } = appFs({ id: 'demo' });
+    const ran = await cli(fs, 'add', 'nothing92', '--group', 'tienda');
+    expect(ran.code).toBe(1);
+    expect(ran.err).toContain('--group');
   });
 
   it('a .gitignore of the app gets what it lacks, once, after what it has', async () => {

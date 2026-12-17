@@ -212,7 +212,7 @@ export function registerProjectTools(server: McpServer, project: Project, checks
         'deployed (cloudflare, static), as `fudic add` does, and installs it. Publishing is the user\'s: `fudic deploy`, with ' +
         'their own session of the platform; never run it for them.',
       inputSchema: {
-        module: z.string().describe(`di, forms, http, i18n, the name of a library of the workspace, or a deploy target: ${DEPLOY_TARGETS.join(', ')}`),
+        module: z.string().describe(`di, forms, http, i18n, the name of a library of the workspace, or a deploy target: ${DEPLOY_TARGETS.join(', ')}, or the package name of a connector installed in the project`),
         project: z.string().optional().describe('In a workspace: the app or library it goes in'),
         locales: list.optional().describe('i18n: the languages, the first one the default'),
         group: z.string().optional().describe('a deploy target: the group whose apps go out together; by default the app\'s id'),

@@ -546,9 +546,9 @@ server serves it.
   source: with `true`, anyone can read it.
 
 On Cloudflare a group is one Worker with static files: Cloudflare serves every file from its cache
-(with its `ETag` and `304`) and calls the Worker for the rest. On `workers.dev` Cloudflare drops the
-`ETag` of HTML pages (its zone rewrites HTML), so they have no `304` there; on the user's own domain
-they do, with Email Obfuscation, Automatic HTTPS Rewrites and Rocket Loader off in its zone.
+(with its `ETag` and `304`, also on `workers.dev`) and calls the Worker for the rest. On the user's own
+domain, zone features that rewrite HTML (Email Obfuscation, Automatic HTTPS Rewrites, Rocket Loader)
+make Cloudflare drop the `ETag`: they go off in its zone, or "Respect Strong ETags" in a Cache Rule.
 
 - `wrangler.jsonc` beside `fudic.json` (`wrangler.<group>.jsonc` at the workspace root for a group
   named apart) is the user's: routes, `vars`, their own bindings, `compatibility_date`. fudic writes

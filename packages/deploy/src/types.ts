@@ -178,8 +178,11 @@ export interface ScaffoldInput {
 
 /** What `fudic add <target>` writes and installs. */
 export interface ScaffoldPlan {
-  /** Files to write, by absolute path; one that exists is kept as it is. */
-  readonly files: readonly { readonly path: string; readonly content: string }[];
+  /**
+   * Files to write, by absolute path; one that exists is kept as it is. `about` is what `fudic add`
+   * says of it after its path; without it, `yours`.
+   */
+  readonly files: readonly { readonly path: string; readonly content: string; readonly about?: string }[];
   /** Packages to install as dev dependencies, with their exact versions. */
   readonly devDependencies: Readonly<Record<string, string>>;
   /** Type files the app's `tsconfig.json` includes (`worker-configuration.d.ts`). */

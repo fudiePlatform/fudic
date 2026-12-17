@@ -122,7 +122,8 @@
 
 - [x] **44. La web de fudic publicada** con `fudic deploy` (criterio 36). Publicada en
   `workers.dev` salieron dos fallos (§8.2): la portada con dos `Link` (`_headers` en el orden de
-  Cloudflare, arreglado) y el HTML sin `ETag` (la zona de `workers.dev`; el `304` se mide en el
+  Cloudflare, arreglado) y el HTML sin `ETag` (se achacó a la zona de `workers.dev` sin comprobarlo; el 2026-12-17 sí lleva
+  `ETag` y da `304`, §8.2; el `304` se medía en el
   dominio propio). Revisando lo publicado, dos más, arreglados: los mapas del runtime salían
   siempre (ahora, `build.sourcemap` de la app, y en la huella) y el grupo fundía el runtime de
   los ejemplos (ahora, solo de su carpeta común).

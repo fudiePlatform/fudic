@@ -7,7 +7,7 @@
 > **Depende de:** SDD-45 (el runtime publicado), SDD-60 (las funciones de servidor), SDD-73 (el
 > `103`), SDD-81 (el servidor y los ficheros), SDD-84 (las cabeceras de la app), SDD-91 (las páginas
 > estáticas con hashes) — todas en `Hecho`.
-> **Rango de diagnósticos:** `FUD1610`–`FUD1629` (usa `FUD1610`–`FUD1621`).
+> **Rango de diagnósticos:** `FUD1610`–`FUD1629` (usa `FUD1610`–`FUD1623`).
 > **Decisiones de gramática:** ninguna.
 > **Origen:** conversación con Pedro del 2026-12-10, y lo medido con `wrangler dev`, con la web de
 > fudic y en Chrome, Edge y Firefox (§1.3).
@@ -735,14 +735,15 @@ Nada.
 - **Las salidas, legibles**: `prepared` y `nothing published` dan la ruta relativa a donde se lanza
   el comando (`shownPath`), y `fudic new --target` dice `fudic add cloudflare`, no las rutas de
   Node y de `bin.js` de la máquina (`PlanCommand.shown`).
-- **Sin `ETag` en el HTML en `workers.dev`** (hallado al publicar, tarea 44): Cloudflare quita el
-  `ETag` de las respuestas HTML cuando la zona tiene Email Obfuscation, Automatic HTTPS Rewrites o
-  Rocket Loader, y la de `workers.dev` es de Cloudflare: no se tocan. Los demás ficheros lo llevan
-  (débil si va comprimido), y en `wrangler dev` las páginas también. `Cache-Control: no-transform`
-  lo evitaría, pero apaga también la compresión del HTML: no se usa. El `304` de las páginas
-  (criterio 36) se mide en el dominio propio del criterio 39, con esas tres funciones apagadas en
-  su zona (o "Respect Strong ETags" en una Cache Rule); la documentación de publicar (tarea 47) lo
-  dice.
+- **El `ETag` del HTML en `workers.dev`**: al publicar la web por primera vez (tarea 44) el HTML
+  salió sin `ETag`, y se achacó a que la zona de `workers.dev` reescribe el HTML, sin comprobarlo.
+  Medido el 2026-12-17 por la tarde (Pedro lo vio en el navegador): las páginas llevan `ETag`, débil
+  si van comprimidas, en `MISS` y en `HIT`, y responden `304`. Ningún cambio de fudic entre las dos
+  publicaciones toca el `ETag` ni el `Cache-Control`, y la documentación de Cloudflare no dice nada
+  de `workers.dev`: la causa de aquella vez no está demostrada. Lo que sí documenta Cloudflare: en una
+  zona con Email Obfuscation, Automatic HTTPS Rewrites o Rocket Loader quita el `ETag`; en el dominio
+  propio se apagan, o "Respect Strong ETags" en una Cache Rule. La página de Cloudflare y la guía del
+  MCP decían lo contrario para `workers.dev`; corregidas.
 - **`wrangler.json`**: `assets.html_handling` es `drop-trailing-slash` (`/about/index.html`
   responde en `/about`, la URL de fudic) y `not_found_handling` es `none`; `run_worker_first`
   lleva la ruta exacta de cada página no estática. Sin `compatibility_date` en el fichero del
@@ -816,6 +817,19 @@ Nada.
   la carpeta preparada y su `.wrangler/`. Ahora se vacía la carpeta en vez de borrarla, sin tocar
   `.wrangler/` (el R2 simulado) ni el `.dev.vars` del preview: sin él, la preview que recarga lo
   nuevo se quedaba sin `FUDIC_SECRET`. `wrangler deploy` no usa ninguno de los dos.
+- **Un conector lo puede escribir cualquiera** (Pedro, 2026-12-17: «se diseñó para que cualquiera
+  pudiese hacer un conector»). `adapterFor` solo buscaba `@fudic/<target>` y la CLI solo aceptaba
+  la lista cerrada, así que nadie de fuera podía. Ahora un destino es uno de fudic (`cloudflare`,
+  que es `@fudic/cloudflare`) o el nombre del paquete del conector (`fudic-netlify`,
+  `@acme/fudic-netlify`), cuyo `adapter.target` es ese mismo nombre, con sus opciones en
+  `deploy.<ese nombre>` (`TARGET_PATTERN` admite nombres de paquete de npm). Se instala con el
+  gestor de paquetes y `fudic add <paquete>` lo reconoce porque lo carga del proyecto; `--group`
+  vale con cualquier cosa que no sea un módulo ni `agent`, y con una librería es `FUD0448`.
+  `fudic new --target` sigue siendo solo para los de fudic: el proyecto aún no tiene el paquete.
+  `FUD0447` lo dice. El contrato (`Adapter` y lo que exporta `@fudic/deploy`) se documenta en
+  `/docs/deploy/connectors/write`. Un conector da sus problemas con `FUD1622` (error) y `FUD1623`
+  (aviso), con su destino y su mensaje: los códigos son de `@fudic/diagnostics` y uno de fuera no
+  puede añadir los suyos.
 - **El `304` del HTML va por h2 y el resto «por h3»** (Pedro, en `workers.dev`): no es de fudic.
   Los scripts salen de la caché de disco y Chrome les pone el protocolo con el que se bajaron; el
   HTML (`no-cache`) se revalida en la red por la conexión que Chrome tenga abierta, a menudo la TCP

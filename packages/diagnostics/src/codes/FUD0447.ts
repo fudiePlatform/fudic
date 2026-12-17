@@ -3,16 +3,16 @@ import type { ProjectDiagnostic } from '../types.js';
 
 /** Parameters of `FUD0447`. */
 export interface FUD0447Params {
-  /** The adapter requested. */
+  /** The target requested. */
   readonly target: string;
-  /** The adapters installed. */
+  /** The targets fudic itself publishes. */
   readonly available: readonly string[];
 }
 
-/** `fudic new --target` names an adapter that is not available (SDD-22). */
+/** A deploy target names no connector: not one of fudic's, nor a package of the project that exports one (SDD-22, SDD-92). */
 export const FUD0447 = (p: FUD0447Params): ProjectDiagnostic =>
   project(
     'FUD0447',
     'error',
-    `adapter '${p.target}' is not available; installed adapters: ${p.available.join(', ')}`,
+    `adapter '${p.target}' is not available; fudic's: ${p.available.join(', ')}; any other connector is the name of its package, installed in the project`,
   );

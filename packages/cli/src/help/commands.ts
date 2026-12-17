@@ -417,13 +417,14 @@ for what the stock steps do not say.`,
     about: `Adds to a project you already have an optional module of fudic, a library of the
 workspace, or where it is deployed, and installs it. fudic add agent <agent> writes the file
 where a coding agent finds the fudic MCP server: claude, vscode, cursor, windsurf, antigravity,
-gemini or codex. fudic add cloudflare makes the app ready for fudic deploy.`,
+gemini or codex. fudic add cloudflare makes the app ready for fudic deploy; a connector
+someone else wrote is added by its package name, once installed.`,
     args: [
       [
         '<module>',
         `di (services), forms, http (a chain for the server functions, in src/http.fudapi),
 i18n (translations), the name of a library of the workspace, agent <agent>, or a deploy
-target: cloudflare, static`,
+target: cloudflare, static, or the package of a connector you installed`,
       ],
     ],
     options: [

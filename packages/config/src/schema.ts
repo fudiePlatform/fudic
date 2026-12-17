@@ -151,7 +151,7 @@ export function projectConfigSchema(): Schema {
         description: 'Where `fudic deploy` publishes the app. The target\'s own key is its adapter\'s to describe.',
         required: ['target'],
         properties: {
-          target: { type: 'string', pattern: pattern(TARGET_PATTERN), description: 'The adapter: `cloudflare` is `@fudic/cloudflare`.' },
+          target: { type: 'string', pattern: pattern(TARGET_PATTERN), description: 'The adapter: `cloudflare` is `@fudic/cloudflare`; any other, the package of a connector.' },
           group: { type: 'string', pattern: pattern(ID_PATTERN), description: 'The apps of one group go out together. The `id` when absent.' },
         },
         additionalProperties: { type: 'object' },

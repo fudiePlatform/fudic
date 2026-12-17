@@ -254,7 +254,7 @@ describe('parsing fudic add', () => {
   it('needs a module, and takes --locales only with i18n', () => {
     expect(parseArgs(['add'])).toMatchObject({
       kind: 'error',
-      hints: ['it adds di, forms, http, i18n, a library of the workspace or the MCP file of an agent: fudic add forms'],
+      hints: ['it adds di, forms, http, i18n, a library of the workspace, a deploy target or the MCP file of an agent: fudic add forms'],
       topic: 'add',
     });
     expect(parseArgs(['add', 'forms', '--locales', 'es'])).toMatchObject({

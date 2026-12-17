@@ -8,7 +8,7 @@
  */
 
 import { HTTP_FILE, LAYOUTS_DIR } from '@fudic/conventions';
-import { FUD0455 } from '@fudic/diagnostics';
+import { FUD0448, FUD0455 } from '@fudic/diagnostics';
 import { joinPosix } from '../paths.js';
 import { parseFud } from '../parse.js';
 import { targetChange } from '../project.js';
@@ -20,7 +20,7 @@ import { MODULES, dependOn, dependOnModules, fudicVersionOf, installFor, project
 import { GUIDE_PACKAGE } from './guide-files.js';
 import { planAgent } from './agent.js';
 import { planAddTarget } from './target.js';
-import { AVAILABLE_TARGETS } from '@fudic/deploy';
+import { adapterFor, AVAILABLE_TARGETS } from '@fudic/deploy';
 import { resolveTarget, type Target } from '../workspace/target.js';
 import { nodeReadIo, walkFiles, walkFud, type ReadIo } from '../io.js';
 import { EMPTY_PLAN, type AddOptions, type FileChange, type Plan } from '../types.js';
@@ -34,7 +34,17 @@ export function planAdd(module: string, opts: AddOptions, io: ReadIo = nodeReadI
   if (resolved.target === undefined) return Promise.resolve({ ...EMPTY_PLAN, errors: resolved.errors });
   const target = resolved.target;
   const pkg = MODULES[module];
-  return Promise.resolve(pkg === undefined ? addLibrary(module, target, opts, io) : addModule(module, pkg, target, opts, io));
+  if (pkg !== undefined) return Promise.resolve(addModule(module, pkg, target, opts, io));
+  return addOther(module, target, opts, io);
+}
+
+/** A connector someone else wrote, installed in the project and named by its package; else a library. */
+async function addOther(module: string, target: Target, opts: AddOptions, io: ReadIo): Promise<Plan> {
+  if ('adapter' in (await adapterFor(module, target.path))) return planAddTarget(module, opts, io);
+  if (opts.group !== undefined) {
+    return { ...EMPTY_PLAN, errors: [FUD0448({ problem: 'unknown-flag', name: 'group' })] };
+  }
+  return addLibrary(module, target, opts, io);
 }
 
 function addModule(module: string, pkg: string, target: Target, opts: AddOptions, io: ReadIo): Plan {

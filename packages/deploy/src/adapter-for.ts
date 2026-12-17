@@ -1,6 +1,8 @@
 /**
- * The adapter of a target, from the project's own `node_modules` (SDD-92 §3.7): `cloudflare` is
- * `@fudic/cloudflare`, at the exact version the project installed. Errors are diagnostics.
+ * The adapter of a target, from the project's own `node_modules` (SDD-92 §3.7), at the exact
+ * version the project installed: `cloudflare` is `@fudic/cloudflare`, and any other target is the
+ * name of the package of a connector someone else wrote (`@acme/fudic-netlify`). Errors are
+ * diagnostics.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -14,6 +16,9 @@ export const KNOWN_TARGETS: readonly string[] = ['cloudflare'];
 
 /** What `fudic new --target` and `fudic add` accept: every adapter, and `static`, which needs none. */
 export const AVAILABLE_TARGETS: readonly string[] = ['static', ...KNOWN_TARGETS];
+
+/** The package of a target's adapter: fudic's own under `@fudic/`, any other is its package's name. */
+export const adapterPackage = (target: string): string => (KNOWN_TARGETS.includes(target) ? `@fudic/${target}` : target);
 
 /** The command that installs what a target needs into a project. */
 export const installCommand = (target: string): string => `fudic add ${target}`;
@@ -50,7 +55,7 @@ export type AdapterLookup = { readonly adapter: Adapter } | { readonly diagnosti
 
 /** The adapter of `target`, loaded from the project at `projectRoot`. */
 export async function adapterFor(target: string, projectRoot: string): Promise<AdapterLookup> {
-  const name = `@fudic/${target}`;
+  const name = adapterPackage(target);
   const dir = packageDir(projectRoot, name);
   if (dir === undefined) {
     return {

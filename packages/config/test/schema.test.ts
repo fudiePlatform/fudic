@@ -26,7 +26,9 @@ describe('the schema of fudic.json', () => {
   it('SDD-92: deploy takes a target, a group like an id, and the target’s own object', () => {
     const deploy = props['deploy']!;
     expect(deploy['required']).toEqual(['target']);
-    expect(deploy.properties!['target']!['pattern']).toBe('^[a-z][a-z0-9-]*$');
+    const target = new RegExp(deploy.properties!['target']!['pattern'] as string, 'u');
+    for (const name of ['cloudflare', 'fudic-netlify', '@acme/fudic-netlify']) expect(target.test(name), name).toBe(true);
+    for (const name of ['Cloud Flare', '@acme', '@acme/', '-x']) expect(target.test(name), name).toBe(false);
     expect(deploy.properties!['group']!['pattern']).toBe(props['id']!['pattern']);
     expect(deploy['additionalProperties']).toEqual({ type: 'object' });
   });

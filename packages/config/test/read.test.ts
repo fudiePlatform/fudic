@@ -429,6 +429,12 @@ describe('deploy (SDD-92 §3.5, criterion 11)', () => {
     expect(readProjectConfig(ROOT, io('{"id":"shop","deploy":{"target":"static"}}')).config?.deploy).toEqual({ target: 'static', group: 'shop', options: {} });
   });
 
+  it('a connector of another package is named by its package, its options under that name', () => {
+    const text = '{"id":"shop","deploy":{"target":"@acme/fudic-netlify","@acme/fudic-netlify":{"region":"eu"}}}';
+    expect(readProjectConfig(ROOT, io(text)).config?.deploy).toEqual({ target: '@acme/fudic-netlify', group: 'shop', options: { region: 'eu' } });
+    expect(readProjectConfig(ROOT, io('{"id":"shop","deploy":{"target":"fudic-netlify"}}')).config?.deploy?.target).toBe('fudic-netlify');
+  });
+
   it('a file without deploy has none', () => {
     expect(readProjectConfig(ROOT, io('{"id":"shop"}')).config).not.toHaveProperty('deploy');
   });
@@ -437,7 +443,7 @@ describe('deploy (SDD-92 §3.5, criterion 11)', () => {
     ['not an object', '"cloudflare"', 'it is not an object'],
     ['an array', '[]', 'it is not an object'],
     ['null', 'null', 'it is not an object'],
-    ['no target', '{"group":"g"}', '"target" must name an adapter, like "cloudflare" or "static"; it is undefined'],
+    ['no target', '{"group":"g"}', '"target" must name an adapter, like "cloudflare", "static" or the package of a connector; it is undefined'],
     ['a target that is no package name', '{"target":"Cloud Flare"}', 'it is "Cloud Flare"'],
     ['a target that is not a string', '{"target":3}', 'it is 3'],
     ['a group with capitals', '{"target":"cloudflare","group":"Tienda"}', '"group" must be lowercase and may contain hyphens, like an "id"; it is "Tienda"'],
@@ -449,7 +455,7 @@ describe('deploy (SDD-92 §3.5, criterion 11)', () => {
     const result = readProjectConfig(ROOT, io(text));
     const d = result.diagnostics[0]!;
     expect(d.code).toBe('FUD0725');
-    expect(d.message).toContain('fudic.json "deploy" must be { "target": "cloudflare", "group"?: "name", "cloudflare"?: { … } }');
+    expect(d.message).toContain('fudic.json "deploy" must be { "target": "<target>", "group"?: "name", "<target>"?: { … } }');
     expect(d.message).toContain(reason);
     expect(text.slice(d.span!.start, d.span!.end)).toBe('"deploy"');
   });

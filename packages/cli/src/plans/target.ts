@@ -130,7 +130,7 @@ export async function planAddTarget(name: string, opts: AddOptions, io: ReadIo):
   for (const file of scaffold.files) {
     if (io.exists(file.path)) continue;
     changes.push({ kind: 'create', path: relativeTo(opts.cwd, file.path), contents: file.content });
-    lines.push(`  ${relativeTo(opts.cwd, file.path)}: yours, for what is your account's (routes, vars, bindings)`);
+    lines.push(`  ${relativeTo(opts.cwd, file.path)}: ${file.about ?? 'yours'}`);
   }
   // A package of fudic at the version the project already uses for fudic (`workspace:*` inside a
   // workspace of the repository), as every other `fudic add`.
