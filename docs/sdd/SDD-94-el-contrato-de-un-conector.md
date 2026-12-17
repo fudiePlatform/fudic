@@ -1,6 +1,6 @@
 # SDD-94 — El contrato de un conector: un nombre, una versión, su referencia y un conector de ejemplo
 
-> **Estado:** `Listo` (2026-12-17) — [tareas](./SDD-94-Task.md).
+> **Estado:** `Hecho` (2026-12-17) — [tareas](./SDD-94-Task.md).
 > **Paquetes:** `@fudic/deploy` · `@fudic/cloudflare` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
 > `@fudic/vite` · `examples/connector-folder` (nuevo) · la web de fudic (Publicar y la referencia)
 > **Depende de:** SDD-92 (publicar en cualquier sitio), en `Listo`: todo lo que esta SDD toca ya está
