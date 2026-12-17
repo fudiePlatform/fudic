@@ -49,8 +49,10 @@ const metaPolicyOf = (html: string): string =>
 
 test('SDD-92: a prerendered page goes the same on every visit: its policy with hashes in its <meta>, the header part in the header, and a 304', async ({ request }) => {
   const first = await request.get('/');
-  // Only what a `<meta>` cannot carry goes in the header: the same for every page.
-  expect(first.headers()['content-security-policy']).toBe("frame-ancestors 'none'");
+  // The header is a strict policy on its own, the same for every finished page: the guards against
+  // an injected script, with the hashes of every such page, and what a `<meta>` cannot carry.
+  const header = first.headers()['content-security-policy'] ?? '';
+  expect(header).toMatch(/^script-src 'self'( 'sha256-[^']+')+ 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'$/u);
   const html = await first.text();
   expect(html).not.toContain('nonce=');
   expect(html).not.toContain('__FUDIC_NONCE__');
@@ -59,6 +61,8 @@ test('SDD-92: a prerendered page goes the same on every visit: its policy with h
   const meta = metaPolicyOf(html);
   expect(meta).toContain("img-src 'self' data: https://images.example.com");
   expect(meta).toMatch(/script-src 'self'[^;]*'sha256-/u);
+  // A script the <meta> lets in, the header lets in too: the browser runs it only if both do.
+  for (const hash of /script-src ([^;]*)/u.exec(meta)![1]!.match(/'sha256-[^']+'/gu)!) expect(header).toContain(hash);
   expect(meta).not.toContain("'nonce-");
   expect(meta).not.toContain('frame-ancestors');
   const etag = first.headers()['etag'];
