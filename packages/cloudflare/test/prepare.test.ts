@@ -109,9 +109,19 @@ describe('prepareUnit', () => {
     expect(wrangler['name']).toBe('g');
     expect((wrangler['assets'] as Record<string, unknown>)['run_worker_first']).toEqual(['/cuenta']);
     expect(wrangler).not.toHaveProperty('r2_buckets');
+    // An app that asks for no maps: the Worker's do not go up (finding 154).
+    expect(wrangler['upload_source_maps']).toBe(false);
     expect(readFileSync(at('worker.mjs'), 'utf8')).toContain('await worker.ready;');
     expect(asked.map((a) => a.args[0])).toEqual(['deploy']);
     expect(asked[0]!.args).toEqual(['deploy', '--dry-run', '--outdir', at('bundle'), '--config', at('wrangler.json')]);
+  });
+
+  it('finding 154: one app of the group that asks for maps sends the Worker’s', async () => {
+    const root = project();
+    const site = app(root, 'site', '/', { 'index.html': '' });
+    const admin = app(root, 'admin', '/admin/', { 'index.html': '' }, { sourcemap: true });
+    const prepared = await prepareUnit(unit([site, admin]), fakeIo(root).io);
+    expect(JSON.parse(readFileSync(join(prepared.dir, 'wrangler.json'), 'utf8'))['upload_source_maps']).toBe(true);
   });
 
   it('prepared again: what it had is gone but what a running preview keeps, .wrangler/ and .dev.vars', async () => {

@@ -193,6 +193,8 @@ describe('deploy.json (criterion 6)', () => {
     expect(app.assetsHeaders.length).toBeGreaterThan(0);
     // No Service Worker in this app: nothing of sw.headers.
     expect(app).not.toHaveProperty('swHeaders');
+    // build.sourcemap is off by default: the deploy is told so (finding 154).
+    expect(app.sourcemap).toBe(false);
   });
 
   it('lists every written page, sorted, static, with its Link', () => {

@@ -143,7 +143,7 @@ describe('_headers (criterion 18)', () => {
 });
 
 describe('wrangler.json', () => {
-  const OWN = { group: 'tienda', workerFirst: [], uploads: false };
+  const OWN = { group: 'tienda', workerFirst: [], uploads: false, sourcemaps: false };
 
   it('criterion 14: a key of fudic’s written with another value is FUD1611, each', () => {
     const found = ownedClashes(
@@ -151,7 +151,7 @@ describe('wrangler.json', () => {
         name: 'other',
         main: 'src/index.ts',
         assets: { directory: 'public' },
-        upload_source_maps: false,
+        upload_source_maps: true,
         r2_buckets: [{ binding: UPLOADS_BINDING, bucket_name: 'mine' }],
       },
       OWN,
@@ -164,7 +164,7 @@ describe('wrangler.json', () => {
   it('the same values, or none: nothing to say', () => {
     expect(ownedClashes({}, OWN, 'w')).toEqual([]);
     expect(
-      ownedClashes({ name: 'tienda', upload_source_maps: true, r2_buckets: [{ binding: UPLOADS_BINDING, bucket_name: bucketOf('tienda') }, { binding: 'OTHER' }] }, OWN, 'w'),
+      ownedClashes({ name: 'tienda', upload_source_maps: false, r2_buckets: [{ binding: UPLOADS_BINDING, bucket_name: bucketOf('tienda') }, { binding: 'OTHER' }] }, OWN, 'w'),
     ).toEqual([]);
     expect(ownedClashes({ r2_buckets: 'not a list' }, OWN, 'w')).toEqual([]);
   });
@@ -179,7 +179,7 @@ describe('wrangler.json', () => {
       compatibility_date: DEFAULT_COMPATIBILITY_DATE,
       compatibility_flags: ['nodejs_compat', 'mine'],
       assets: { directory: 'assets', binding: 'ASSETS', html_handling: 'auto-trailing-slash', not_found_handling: 'none' },
-      upload_source_maps: true,
+      upload_source_maps: false,
     });
     expect(wranglerConfig({ compatibility_date: '2027-01-01' }, OWN)['compatibility_date']).toBe('2027-01-01');
     // A date that is not one: the default.
@@ -195,7 +195,7 @@ describe('wrangler.json', () => {
   it('the pages that kept their token go to the Worker first; uploads add their bucket beside the developer’s', () => {
     const config = wranglerConfig(
       { r2_buckets: [{ binding: 'PHOTOS', bucket_name: 'photos' }, { binding: UPLOADS_BINDING, bucket_name: 'tienda-uploads' }] },
-      { group: 'tienda', workerFirst: ['/cuenta'], uploads: true },
+      { group: 'tienda', workerFirst: ['/cuenta'], uploads: true, sourcemaps: false },
     );
     expect((config['assets'] as Record<string, unknown>)['run_worker_first']).toEqual(['/cuenta']);
     expect(config['r2_buckets']).toEqual([
@@ -208,8 +208,32 @@ describe('wrangler.json', () => {
   });
 });
 
+describe('the Worker’s source maps, as the apps’ build.sourcemap says (finding 154)', () => {
+  const MAPS = { group: 'tienda', workerFirst: [], uploads: false, sourcemaps: true };
+  const NONE = { ...MAPS, sourcemaps: false };
+
+  it('they go up only when an app asks for maps, at the top and in each environment', () => {
+    const asked = wranglerConfig({ env: { staging: {} } }, MAPS);
+    expect(asked['upload_source_maps']).toBe(true);
+    expect((asked['env'] as Record<string, Record<string, unknown>>)['staging']!['upload_source_maps']).toBe(true);
+    const not = wranglerConfig({ env: { staging: {} } }, NONE);
+    expect(not['upload_source_maps']).toBe(false);
+    expect((not['env'] as Record<string, Record<string, unknown>>)['staging']!['upload_source_maps']).toBe(false);
+  });
+
+  it('the Wrangler file saying otherwise is FUD1611, with what build.sourcemap says; saying the same, nothing', () => {
+    const top = ownedClashes({ upload_source_maps: true }, NONE, 'wrangler.jsonc');
+    expect(top.map((d) => d.code)).toEqual(['FUD1611']);
+    expect(top[0]!.message).toContain("false, as build.sourcemap of the group's apps says");
+    const env = ownedClashes({ env: { staging: { upload_source_maps: false } } }, MAPS, 'wrangler.jsonc');
+    expect(env[0]!.message).toContain('env.staging.upload_source_maps');
+    expect(env[0]!.message).toContain("true, as build.sourcemap of the group's apps says");
+    expect(ownedClashes({ upload_source_maps: true, env: { staging: { upload_source_maps: true } } }, MAPS, 'w')).toEqual([]);
+  });
+});
+
 describe('wrangler.json by environment (SDD-94 §4.3, criterion 5)', () => {
-  const OWN = { group: 'tienda', workerFirst: ['/cuenta'], uploads: true };
+  const OWN = { group: 'tienda', workerFirst: ['/cuenta'], uploads: true, sourcemaps: false };
   const ASSETS = {
     directory: 'assets',
     binding: 'ASSETS',
@@ -255,7 +279,7 @@ describe('wrangler.json by environment (SDD-94 §4.3, criterion 5)', () => {
       compatibility_date: '2026-12-01',
       compatibility_flags: ['mine', 'nodejs_compat'],
       assets: ASSETS,
-      upload_source_maps: true,
+      upload_source_maps: false,
       r2_buckets: [
         { binding: 'PHOTOS', bucket_name: 'photos-staging' },
         { binding: UPLOADS_BINDING, bucket_name: 'tienda-uploads-staging' },
@@ -283,7 +307,7 @@ describe('wrangler.json by environment (SDD-94 §4.3, criterion 5)', () => {
             name: 'tienda',
             main: 'src/index.ts',
             assets: {},
-            upload_source_maps: false,
+            upload_source_maps: true,
             r2_buckets: [{ binding: UPLOADS_BINDING, bucket_name: 'tienda-uploads' }],
           },
         },
@@ -298,7 +322,7 @@ describe('wrangler.json by environment (SDD-94 §4.3, criterion 5)', () => {
     expect(text).toContain('the bucket "tienda-uploads-staging"');
     expect(
       ownedClashes(
-        { env: { staging: { name: 'tienda-staging', upload_source_maps: true, r2_buckets: [{ binding: UPLOADS_BINDING, bucket_name: 'tienda-uploads-staging' }] } } },
+        { env: { staging: { name: 'tienda-staging', upload_source_maps: false, r2_buckets: [{ binding: UPLOADS_BINDING, bucket_name: 'tienda-uploads-staging' }] } } },
         OWN,
         'w',
       ),
