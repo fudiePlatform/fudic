@@ -3038,3 +3038,20 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `fudic_status` (`packages/mcp/test/first-call.test.ts`,
   `packages/typecheck/test/fudspec-check.test.ts`). Y el `next` de `fudic_look` pide enseñar «the
   shots» cuando no hay un aspecto aprobado con el que compararlas.
+
+## 153. Con `fudic preview` en marcha, `fudic build` y `fudic deploy` de una app de Cloudflare fallan en Windows con `EBUSY`
+
+- **Qué pasó.** Escribiendo el tutorial `cloudflare` (2026-12-17), con `fudic preview` sirviendo
+  `my-app` y `npx fudic deploy --dry-run` en otra terminal. El build pasa y después sale
+  `error EBUSY: resource busy or locked, rmdir '…\.fudic\cloudflare\my-app'`, sin más. Preparar
+  el grupo borraba la carpeta entera, y `wrangler dev` tiene abiertas la carpeta y su `.wrangler/`.
+  En Linux el borrado pasa, pero la preview, que recarga lo nuevo, se quedaba sin el `.dev.vars`
+  que escribió, y con él sin `FUDIC_SECRET`.
+- **Cómo se resolvió en el tutorial.** El tutorial para la preview antes de publicar, que es su
+  orden natural, así que no se nota.
+- **Qué debería hacer.** Preparar el grupo con la preview en marcha, y que la preview siga
+  sirviendo lo nuevo.
+- **Resuelto el 2026-12-17.** Preparar vacía la carpeta en vez de borrarla, sin tocar `.wrangler/`
+  (el R2 simulado) ni `.dev.vars`, que `wrangler deploy` no usa (`packages/cloudflare/test/prepare.test.ts`).
+  Con la preview en marcha, `fudic deploy --dry-run` termina y la preview recarga con su secreto
+  (SDD-92 §8.2).

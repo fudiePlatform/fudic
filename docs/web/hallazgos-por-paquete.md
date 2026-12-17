@@ -39,9 +39,10 @@ aparece.
 | @fudic/mcp | 12 | 12 |  | 0 |
 | @fudic/language-server | 4 | 4 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
+| @fudic/cloudflare | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **216** | **215** |  | **1** |
+| **Total** | **217** | **216** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -390,6 +391,12 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | Nº | Hallazgo |
 |---|---|
 | ✅ 34 | Quitar «Toggle Comment» |
+
+### @fudic/cloudflare (1)
+
+| Nº | Hallazgo |
+|---|---|
+| ✅ 153 | Con `fudic preview` en marcha, preparar el grupo fallaba en Windows con `EBUSY`, y en Linux la preview recargada perdía su `FUDIC_SECRET` |
 
 ### examples/basic (3)
 
