@@ -77,12 +77,24 @@ export interface PreparedGroups {
   readonly diagnostics: readonly FudDiagnostic[];
 }
 
+/** The folder all of `paths` (POSIX, absolute, never none) are in; `''` when they share none. */
+export function commonDir(paths: readonly string[]): string {
+  return paths.reduce((common, path) => {
+    let dir = common;
+    while (dir !== '' && !within(samePath(path), samePath(dir))) dir = dir.slice(0, dir.lastIndexOf('/'));
+    return dir;
+  });
+}
+
 /**
- * The groups of `members`, each prepared by its adapter from what the build left. The runtime of
- * every built app of the workspace goes in each (SDD-92 §4.2).
+ * The groups of `members`, each prepared by its adapter from what the build left. Each carries the
+ * runtime of every built app where those groups meet (SDD-92 §4.2): groups that share an origin go
+ * out together from their common folder, and an app outside it — another project of the same
+ * pnpm workspace — is not theirs.
  */
 export async function prepareGroups(members: readonly DeployApp[], all: readonly DeployApp[], io: DeployIo): Promise<PreparedGroups> {
-  const built = all.flatMap((app) => {
+  const scope = samePath(commonDir(members.map((app) => app.path)));
+  const built = all.filter((app) => within(samePath(app.path), scope)).flatMap((app) => {
     const found = readBuiltApp(app.path);
     return found === undefined ? [] : [found];
   });

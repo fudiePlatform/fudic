@@ -332,8 +332,9 @@ Las páginas no estáticas son la única excepción, y van en `run_worker_first`
 ### 4.2. Los ficheros, colocados
 
 - Cada `dist` bajo su `base`; el runtime (`_fudic/…`) fundido en la raíz, porque es del origen.
-- En un workspace, cada grupo lleva la unión del runtime de todas las apps con `deploy`: dos grupos
-  en un mismo dominio reciben cada uno las peticiones de `/_fudic/` que les tocan.
+- En un workspace, cada grupo lleva la unión del runtime de todas las apps con `deploy` de la
+  carpeta donde se juntan los grupos que se publican: dos grupos en un mismo dominio, publicados
+  juntos, reciben cada uno las peticiones de `/_fudic/` que les tocan (§8.2).
 - Dos apps de un grupo con el mismo `base`: `FUD1614`.
 
 ### 4.3. Las páginas `ssg`, en el build
@@ -701,7 +702,16 @@ Nada.
   TypeScript del framework dentro (`sourcesContent`), aunque la app no pidiera mapas. Ahora
   `piecesToCopy` sigue el `build.sourcemap` de la app con el mismo `emitPlan` de los builds
   anidados: por defecto (`false`) ni mapa ni `sourceMappingURL`; `true`, al lado y nombrado;
-  `'hidden'`, al lado sin nombrar; `'inline'`, dentro.
+  `'hidden'`, al lado sin nombrar; `'inline'`, dentro. Cada modo publica otros bytes bajo la URL,
+  así que el modo entra en su huella (`runtimePieces`): `true` es el paquete tal cual, y cualquier
+  otro suma su nombre. Una URL, unos bytes, también entre apps de un origen con modos distintos.
+- **El runtime fundido, solo de donde se juntan los grupos que salen** (tarea 44): la web publicó
+  el runtime de `examples/basic` y `examples/workspace` (`forms`, `di`, `http`, `ssr`,
+  `example-ui`, con sus mapas de un build antiguo), porque desde `web/` el workspace de pnpm es el
+  repo entero. Ahora cada grupo lleva el runtime de las apps construidas en la carpeta común de
+  los grupos que se publican (`commonDir` en `prepareGroups`). Dos grupos de un mismo origen se
+  publican juntos desde su carpeta común (`examples/workspace`). La web pasó de 402 ficheros
+  (58 mapas) a 295, ninguno de fuera.
 - **Sin `ETag` en el HTML en `workers.dev`** (hallado al publicar, tarea 44): Cloudflare quita el
   `ETag` de las respuestas HTML cuando la zona tiene Email Obfuscation, Automatic HTTPS Rewrites o
   Rocket Loader, y la de `workers.dev` es de Cloudflare: no se tocan. Los demás ficheros lo llevan

@@ -1660,7 +1660,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       // Not in dev (§4.15): there the runtime comes out of Vite's module graph, unversioned
       // and hot-reloadable, and an empty linkage is exactly the instruction to bundle it.
       if (!isDev) {
-        const discovery = runtimePieces(root, runtimeFs);
+        const discovery = runtimePieces(root, runtimeFs, nested.sourcemap);
         await report(this, discovery.diagnostics);
         runtime = runtimeLinkage(discovery.pieces, runtimeFs);
       }

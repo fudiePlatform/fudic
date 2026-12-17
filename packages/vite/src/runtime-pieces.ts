@@ -33,6 +33,7 @@ import { createHash } from 'node:crypto';
 import { RUNTIME_DIR } from '@fudic/conventions';
 import { dependencyChain, type PackageFs } from '@fudic/resolve';
 import { FUD0804, FUD0805, type FileDiagnostic } from '@fudic/diagnostics';
+import type { NestedOutputOptions } from './nested.js';
 
 /** One published piece this build links. */
 export interface RuntimePiece {
@@ -78,7 +79,15 @@ const DEPENDENCY_FIELDS = ['dependencies', 'devDependencies', 'peerDependencies'
  * pieces — `@fudic/core` imports `@fudic/dom`'s `browser` and declares it external (§4.3) —
  * so a package the application never names still ends up in the origin.
  */
-export function runtimePieces(projectRoot: string, io: RuntimeFs): RuntimePiecesResult {
+export function runtimePieces(
+  projectRoot: string,
+  io: RuntimeFs,
+  /**
+   * The app's `build.sourcemap`: the pieces go out as it says, so their URL says it too. Without
+   * it, the package's files as they are, maps named: what `true` publishes.
+   */
+  sourcemap: NestedOutputOptions['sourcemap'] = true,
+): RuntimePiecesResult {
   const published: PublishedRuntime[] = [];
   const diagnostics: FileDiagnostic[] = [];
   const seen = new Set<string>();
@@ -97,7 +106,7 @@ export function runtimePieces(projectRoot: string, io: RuntimeFs): RuntimePieces
     // the shim would answer none of them and bundle the framework into the library instead.
     const name = stringField(manifest, 'name');
     if (declared !== undefined && name !== undefined && published.some((p) => p.pkg === name)) return;
-    if (declared !== undefined) collect(root, manifest, declared, io, published, diagnostics);
+    if (declared !== undefined) collect(root, manifest, declared, io, published, diagnostics, sourcemap);
     // A package that publishes nothing is not a link in this graph: reading its dependencies
     // would put the whole store back on the bill, which is the argument `@fudic/resolve`
     // already makes about walking through a library and not through everything.
@@ -221,6 +230,7 @@ function collect(
   io: RuntimeFs,
   published: PublishedRuntime[],
   diagnostics: FileDiagnostic[],
+  sourcemap: NestedOutputOptions['sourcemap'],
 ): void {
   const name = stringField(manifest, 'name');
   const label = name ?? root; // a manifest with no name still has to be nameable in a message
@@ -245,6 +255,9 @@ function collect(
   if (name === undefined || version === undefined) return;
 
   const hash = createHash('sha256');
+  // The package's files are what `sourcemap: true` publishes; any other mode publishes other
+  // bytes under this URL (no map, or no `sourceMappingURL`, or the map inside), so it is named.
+  if (sourcemap !== true) hash.update(`sourcemap\0${String(sourcemap)}\0`);
   const reaches = new Set<string>();
   for (const file of files) {
     const bytes = io.readBytes(`${dir}/${file}`);

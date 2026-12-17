@@ -123,7 +123,9 @@
 - [ ] **44. La web de fudic publicada** con `fudic deploy` (criterio 36). Publicada en
   `workers.dev` salieron dos fallos (§8.2): la portada con dos `Link` (`_headers` en el orden de
   Cloudflare, arreglado) y el HTML sin `ETag` (la zona de `workers.dev`; el `304` se mide en el
-  dominio propio).
+  dominio propio). Revisando lo publicado, dos más, arreglados: los mapas del runtime salían
+  siempre (ahora, `build.sourcemap` de la app, y en la huella) y el grupo fundía el runtime de
+  los ejemplos (ahora, solo de su carpeta común).
 - [ ] **45. `examples/basic` publicado para medir y borrado después** (Pedro, 2026-12-11): solo
   para lo que no se ve en local (`request.signal`, criterio 37). El plan lo decide Pedro al
   publicar; medido, se borra. Su suite corre contra `wrangler dev` (tarea 41).

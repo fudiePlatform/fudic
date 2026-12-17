@@ -14,7 +14,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { parseArgs } from '../src/args.js';
 import { allowBuildsChange } from '../src/plans/target.js';
 import { previewGroups, type DeployDeps } from '../src/deploy/command.js';
-import { nodeDeployIo } from '../src/deploy/groups.js';
+import { commonDir, nodeDeployIo, prepareGroups } from '../src/deploy/groups.js';
 import { run } from '../src/run.js';
 import { captureStreams, MemoryFs, RecordingRunner } from './helpers.js';
 
@@ -232,6 +232,42 @@ describe('fudic deploy: build, prepare, publish', () => {
     expect(ran.code).toBe(1);
     expect(ran.err).toContain('FUD1615');
     expect(ran.err).toContain('fudic add cloudflare');
+  });
+});
+
+describe('the runtime each group carries (§4.2)', () => {
+  const CF = (group: string) => ({ target: 'cloudflare', group, options: {} });
+
+  it('the folder the apps meet in; none when they share none', () => {
+    expect(commonDir(['/r/web/apps/site', '/r/web/apps/mcp'])).toBe('/r/web/apps');
+    expect(commonDir(['/r/web/apps/site'])).toBe('/r/web/apps/site');
+    expect(commonDir(['/r/web/apps/site', '/r/web/apps/site-two'])).toBe('/r/web/apps');
+    expect(commonDir(['C:/a/x', 'D:/b/y'])).toBe('');
+  });
+
+  it('only the apps where the groups that go out meet: another project of the pnpm workspace is not theirs', async () => {
+    const root = realRoot();
+    installAdapter(root);
+    const app = (path: string, id: string, base: string, group: string) => {
+      built(`${root}/${path}`, id, base, CF(group));
+      return { name: id, path: `${root}/${path}`, deploy: { target: 'cloudflare', group, options: {} } };
+    };
+    const site = app('web/apps/site', 'site', '/', 'web');
+    const mcp = app('web/apps/mcp', 'mcp', '/mcp/', 'web');
+    const example = app('examples/basic', 'basic', '/', 'basic');
+    const unbuilt = { name: 'docs', path: `${root}/web/apps/docs` };
+    const io = nodeDeployIo(root, () => {});
+
+    await prepareGroups([site, mcp], [site, mcp, example, unbuilt], io);
+    expect(calls().log).toEqual([['prepare', 'web', ['/', '/mcp/'], 2]]);
+
+    // Going out together, they share their runtime.
+    calls().log = [];
+    await prepareGroups([site, mcp, example], [site, mcp, example], io);
+    expect(calls().log).toEqual([
+      ['prepare', 'web', ['/', '/mcp/'], 3],
+      ['prepare', 'basic', ['/'], 3],
+    ]);
   });
 });
 

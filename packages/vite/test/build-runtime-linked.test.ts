@@ -191,15 +191,13 @@ describe('a build that links the published runtime', () => {
     }
   });
 
-  it('brings each piece’s source map with it', () => {
-    // What a browser downloads from `/_fudic/` is minified framework code, and a piece
-    // without its map is undebuggable exactly where this framework runs. The piece names it
-    // in its last line, so copying one without the other is a 404 in anybody's devtools.
+  it('the pieces’ source maps as the app’s build.sourcemap says: by Vite’s default, none, and none named', () => {
+    // Whether the framework's code goes out with its maps is the app's choice, as for the rest
+    // of its build (`piecesToCopy` has each mode).
     const js = pieces().filter((o) => o.fileName.endsWith('.js'));
-    const maps = new Set(pieces().map((o) => o.fileName));
-    for (const file of js) {
-      expect(maps.has(`${file.fileName}.map`)).toBe(true);
-    }
+    expect(js.length).toBeGreaterThan(0);
+    expect(pieces().filter((o) => o.fileName.endsWith('.map'))).toEqual([]);
+    for (const file of js) expect(String(file.code ?? file.source)).not.toContain('sourceMappingURL');
   });
 
   it('leaves not one file of the framework in `assets/`', () => {
