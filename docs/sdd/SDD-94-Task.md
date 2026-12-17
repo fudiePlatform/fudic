@@ -5,7 +5,7 @@
 > `@fudic/vite` · `examples/connector-folder` (nuevo) · la web de fudic
 > **Rama:** propia, en un worktree aislado: desde `main` si SDD-92 ya está fundida, si no desde su
 > rama; commit y push por fase.
-> **Progreso:** 18 / 20 — `Listo` (2026-12-17).
+> **Progreso:** 19 / 20 — `Listo` (2026-12-17).
 >
 > **Orden.** Primero el contrato con su nombre y su número (fase 1), porque todo lo demás lo usa.
 > Después lo que se añade: entornos, deshacer y `--json` (fase 2). Después el conector de ejemplo
@@ -69,5 +69,9 @@
 - [x] **19. Staging y deshacer, publicados** (criterio 6): la web en `--env staging`, su Worker y su
   secreto, la de por defecto sin cambios; `undo` ejecutado vuelve a la versión anterior. Lo que
   salga, en las páginas de la fase 4.
-- [ ] **20. Las suites y el cierre**: el workflow `close` completo en verde, `pnpm typecheck` y
-  `pnpm build`; los hallazgos en `hallazgos-fudic.md`; el índice y el registro de progreso.
+- [x] **20. Las suites y el cierre**: el workflow `close` completo en verde, `pnpm typecheck` y
+  `pnpm build`; los hallazgos en `hallazgos-fudic.md`; el índice y el registro de progreso. Hecho
+  (2026-12-17): `close` con `scope=all` en verde (run 50141599111, sobre 05aa3f50). Frente a la base
+  (run 50076033487), `vite`, `compiler` y `transport` iguales y `cli` sube (líneas 98,59→98,66,
+  ramas 96,63→96,82); `fudic-connector-folder` al 100. El hallazgo 154, arreglado y anotado. **La
+  SDD sigue en `Listo`**: pasa a `Hecho` con la tarea 18, que solo corre con el workflow en `main`.
