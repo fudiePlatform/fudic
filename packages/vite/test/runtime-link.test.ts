@@ -526,7 +526,7 @@ describe('piecesToCopy', () => {
   });
 
   it('copies each piece to the path its URL names, outside every app’s `base`', () => {
-    const { files, diagnostics } = piecesToCopy([linked()], () => undefined);
+    const { files, diagnostics } = piecesToCopy([linked()], () => undefined, false);
 
     // `url` is origin-absolute and outside every app's `base` (§3.1); the file it names sits
     // at the same path inside the output, which is what makes a `dist` deployable on its own.
@@ -536,21 +536,29 @@ describe('piecesToCopy', () => {
     expect(diagnostics).toEqual([]);
   });
 
-  it('copies the source map beside the piece', () => {
-    const { files } = piecesToCopy([linked({ map: '{"version":3}' })], () => undefined);
+  it('the source map as the app’s build.sourcemap says: none by default, named with true, unnamed with hidden', () => {
+    const withMap = linked({ code: 'export{r as signal};\n//# sourceMappingURL=signal.js.map', map: '{"version":3}' });
+    const out = (mode: boolean | 'hidden' | 'inline') => piecesToCopy([withMap], () => undefined, mode).files;
 
-    // The piece names its map in its last line, so a piece without it is undebuggable
-    // exactly where this framework runs.
-    expect(files.map((f) => f.fileName)).toEqual([
-      '_fudic/0.0.1/core/signal.js',
-      '_fudic/0.0.1/core/signal.js.map',
+    // Vite's default: the framework's code goes out without its map, and without naming it.
+    expect(out(false)).toEqual([{ fileName: '_fudic/0.0.1/core/signal.js', code: 'export{r as signal};' }]);
+    expect(out(true)).toEqual([
+      { fileName: '_fudic/0.0.1/core/signal.js', code: 'export{r as signal};\n//# sourceMappingURL=signal.js.map\n' },
+      { fileName: '_fudic/0.0.1/core/signal.js.map', code: '{"version":3}' },
     ]);
+    expect(out('hidden')).toEqual([
+      { fileName: '_fudic/0.0.1/core/signal.js', code: 'export{r as signal};' },
+      { fileName: '_fudic/0.0.1/core/signal.js.map', code: '{"version":3}' },
+    ]);
+    // A piece published without a map: nothing to name, whatever the mode.
+    expect(piecesToCopy([linked()], () => undefined, true).files).toEqual([{ fileName: '_fudic/0.0.1/core/signal.js', code: 'export{r as signal};' }]);
   });
 
   it('FUD0806: a piece carrying the build token is NOT copied', () => {
     const { files, diagnostics } = piecesToCopy(
       [linked({ code: `export{r as signal};//${BUILD_TOKEN}` })],
       () => undefined,
+      false,
     );
 
     // Bytes shared by two applications cannot hold a fact of one (§4.13), and the whole
@@ -562,8 +570,10 @@ describe('piecesToCopy', () => {
   });
 
   it('FUD0802: the output already holds that URL with different bytes', () => {
-    const { files, diagnostics } = piecesToCopy([linked()], (name) =>
-      name === '_fudic/0.0.1/core/signal.js' ? 'export{q as signal};' : undefined,
+    const { files, diagnostics } = piecesToCopy(
+      [linked()],
+      (name) => (name === '_fudic/0.0.1/core/signal.js' ? 'export{q as signal};' : undefined),
+      false,
     );
 
     // It should not be possible (§4.2): the same version of a package was built by the same
@@ -577,8 +587,10 @@ describe('piecesToCopy', () => {
   });
 
   it('FUD0802 for the MAP too, under the same argument', () => {
-    const { diagnostics } = piecesToCopy([linked({ map: '{"version":3}' })], (name) =>
-      name.endsWith('.map') ? '{"version":3,"other":1}' : undefined,
+    const { diagnostics } = piecesToCopy(
+      [linked({ map: '{"version":3}' })],
+      (name) => (name.endsWith('.map') ? '{"version":3,"other":1}' : undefined),
+      true,
     );
 
     expect(diagnostics.map((d) => d.code)).toEqual(['FUD0802']);
@@ -591,6 +603,7 @@ describe('piecesToCopy', () => {
     const { files, diagnostics } = piecesToCopy(
       [linked({ map: '{"version":3}' })],
       (name) => (name.endsWith('.map') ? '{"version":3}' : 'export{r as signal};'),
+      'hidden',
     );
 
     expect(diagnostics).toEqual([]);

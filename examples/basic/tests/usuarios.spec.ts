@@ -174,7 +174,7 @@ test.describe('SDD-69: /cuenta renders in the Service Worker and keeps nobody’
    */
   async function cuenta(page: Page): Promise<string> {
     await page.goto('/cuenta');
-    if (test.info().project.name === 'preview') {
+    if (['preview', 'cloudflare'].includes(test.info().project.name)) {
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, undefined, { timeout: 10_000 });
       await page.reload();
     }

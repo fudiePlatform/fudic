@@ -84,4 +84,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" target="_blank" rel="noopener">Propiedades personalizadas de CSS</a>: los tokens que completa tras <code>var(--</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/vite/build", prevTitle: "El build y la preview", next: "/docs/editors/writing", nextTitle: "Escribir con el editor")
+@render pager(prev: "/docs/deploy/connectors/cloudflare", prevTitle: "Cloudflare", next: "/docs/editors/writing", nextTitle: "Escribir con el editor")

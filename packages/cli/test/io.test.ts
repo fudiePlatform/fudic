@@ -13,6 +13,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { needsShell, nodeCommandRunner, nodeReadIo, nodeWriteIo, walkFud } from '../src/io.js';
 import { planToJson } from '../src/report.js';
 import { MemoryFs } from './helpers.js';
@@ -101,6 +102,29 @@ describe('nodeCommandRunner', () => {
 
     // Nothing by this name exists, so the process never started: `null`, not an exit code.
     expect(runner.run('fudic-no-such-binary', [], dir)).toBeNull();
+  });
+
+  it('toStderr: what the command writes on stdout goes to stderr (SDD-94, fudic deploy --json)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fudic-to-stderr-'));
+    // In a process of its own, so its stdout and stderr can be read apart.
+    const io = pathToFileURL(fileURLToPath(new URL('../src/io.ts', import.meta.url))).href;
+    const child = spawnSync(
+      process.execPath,
+      [
+        '--experimental-strip-types',
+        '--no-warnings',
+        '--input-type=module',
+        '-e',
+        `const { nodeCommandRunner } = await import(${JSON.stringify(io)});
+         const code = nodeCommandRunner().run(process.execPath, ['-e', 'process.stdout.write("built")'], ${JSON.stringify(dir)}, false, true);
+         process.stdout.write('code ' + code);`,
+      ],
+      { encoding: 'utf8' },
+    );
+    expect(child.stdout).toBe('code 0');
+    expect(child.stderr).toContain('built');
+    // And here, where the coverage is counted.
+    expect(nodeCommandRunner().run(process.execPath, ['-e', '0'], dir, false, true)).toBe(0);
   });
 
   it('keeps a quiet command to itself, and shows what it said only when it fails (BUG-50 §6.2)', () => {

@@ -105,6 +105,7 @@
   <li><a href="/docs/cli/dev"><code>fudic dev</code></a>: sirve todas las apps en un solo puerto, cada una en su URL base.</li>
   <li><a href="/docs/cli/preview"><code>fudic preview</code></a>: lo mismo, con el build de cada app.</li>
   <li><a href="/docs/cli/build"><code>fudic build</code></a>: construye cada app, o la que estás, en su <code>dist/</code>.</li>
+  <li><a href="/docs/cli/deploy"><code>fudic deploy</code></a>: publica cada app con <code>deploy</code> en su destino.</li>
   <li><a href="/docs/cli/test"><code>fudic test</code></a>: ejecuta los tests unitarios.</li>
   <li><a href="/docs/cli/spec"><code>fudic spec</code></a>: ejecuta los criterios <code>.fudspec</code> en un navegador.</li>
   <li><a href="/docs/cli/cert"><code>fudic cert</code></a>: el certificado para <code>localhost</code> con el que <code>dev</code> y <code>preview</code> sirven en HTTPS.</li>

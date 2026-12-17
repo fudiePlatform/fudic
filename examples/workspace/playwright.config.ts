@@ -19,6 +19,15 @@ import { defineConfig } from '@playwright/test';
 const ADMIN = 'http://localhost:4374';
 const TIENDA = 'http://localhost:4375';
 
+/**
+ * On Cloudflare (`node e2e.mjs --cloudflare=one|two`, SDD-92 criterion 31) one `fudic preview` is
+ * the origin and serves everything: the files, the error pages and the functions of both apps,
+ * whether they are one group or two. The specs read it from `FUDIC_E2E_ORIGIN`.
+ */
+const CLOUDFLARE = process.env['FUDIC_E2E_CLOUDFLARE'];
+const ORIGIN = 'http://localhost:4376';
+if (CLOUDFLARE !== undefined) process.env['FUDIC_E2E_ORIGIN'] = ORIGIN;
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: false,
@@ -29,9 +38,16 @@ export default defineConfig({
   use: {
     channel: 'chrome',
     serviceWorkers: 'allow',
-    baseURL: 'http://localhost:4373',
+    baseURL: CLOUDFLARE === undefined ? 'http://localhost:4373' : ORIGIN,
   },
-  webServer: [
+  webServer: CLOUDFLARE !== undefined ? [
+    {
+      command: 'node ../../packages/cli/dist/bin.js preview --port 4376',
+      url: `${ORIGIN}/admin/`,
+      reuseExistingServer: false,
+      timeout: 180_000,
+    },
+  ] : [
     {
       command: 'node serve.mjs',
       url: 'http://localhost:4373/',

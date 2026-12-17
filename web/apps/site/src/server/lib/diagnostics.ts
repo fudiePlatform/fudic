@@ -1,14 +1,11 @@
 /**
- * One diagnostic, read from its `FUDnnnn.md` in `@fudic/diagnostics`: the same file the editor's
- * "Explain" action and the MCP read. Nothing is copied into the site.
+ * One diagnostic, from its `FUDnnnn.md` in `@fudic/diagnostics`: the same text the editor's
+ * "Explain" action and the MCP read. Imported, so it goes into the build: the server reads nothing
+ * from a disk while it serves, and a Worker has none.
  */
 
-import { createRequire } from 'node:module';
-import { dirname, join } from 'node:path';
 import { explain } from '@fudic/diagnostics/explain';
-
-/** The explanations as the package ships them: `src/codes/*.md` beside its `package.json`. */
-const codes = join(dirname(createRequire(import.meta.url).resolve('@fudic/diagnostics/package.json')), 'src', 'codes');
+import { EXPLANATIONS } from '@fudic/diagnostics/explanations';
 
 /** Where every code has its page. */
 export const BASE = '/docs/reference/diagnostics';
@@ -36,7 +33,7 @@ export function parts(text: string): Part[] {
 
 /** A code's explanation, ready for the page; undefined when there is no such code. */
 export function lookup(code: string) {
-  const found = explain(code, codes);
+  const found = explain(code, EXPLANATIONS);
   if (found === undefined) return undefined;
   return {
     code: found.code,

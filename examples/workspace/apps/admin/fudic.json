@@ -2,5 +2,9 @@
   "id": "tienda-admin",
   "kind": "app",
   "prefix": "admin",
-  "globalStyles": { "admin": "src/admin.css" }
+  "globalStyles": { "admin": "src/admin.css" },
+  "deploy": {
+    "target": "cloudflare",
+    "group": "tienda"
+  }
 }

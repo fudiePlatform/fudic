@@ -92,10 +92,13 @@ export {
   hashPolicy,
   orderAssetRules,
   pageHeadersFor,
+  splitPolicy,
+  type SplitPolicy,
+  staticPageHeaders,
   staticPageHeadersFor,
   wantsNonce,
 } from './headers.js';
-export { type StaticPage, hashSource, staticPage } from './static-page.js';
+export { type FinishedPage, type StaticPage, etagOf, finishPage, hashSource, staticPage } from './static-page.js';
 export {
   type FetchEvent,
   type LayoutResolver,

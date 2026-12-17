@@ -81,6 +81,25 @@
 &#125;</code></pre>
 </ui-code>
 
+<p>Una app con un destino donde publicarse lleva además su <code>deploy</code> en <code>project</code>, con el grupo con el que sale. En un workspace, <code>deploy</code> es una lista, con cada app que tiene uno:</p>
+
+<ui-code>
+<pre><code>"project": &#123;
+  "name": "my-app",
+  "kind": "app",
+  "prefix": "myapp",
+  "errorPage": &#123;
+    "from": "none"
+  &#125;,
+  "deploy": &#123;
+    "target": "cloudflare",
+    "group": "my-app"
+  &#125;
+&#125;</code></pre>
+</ui-code>
+
+<p>El modelo no publica: <code>fudic deploy</code> lo lanza quien tiene la sesión de la plataforma (<a href="/docs/deploy">Publicar una app</a>).</p>
+
 <p>En una carpeta sin proyecto, <code>phase</code> es <code>"none"</code> y <code>next</code> dice qué preguntar para crearlo con <a href="/mcp/tools/new"><code>fudic_new</code></a>. Las fases y lo que hace el modelo en cada una las cuenta <a href="/mcp/phases">Las fases de una pieza</a>.</p>
 
 @render pager(prev: "/mcp/tools", prevTitle: "Las herramientas", next: "/mcp/tools/guide", nextTitle: "fudic_guide")

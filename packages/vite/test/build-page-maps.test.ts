@@ -264,7 +264,10 @@ describe('the Service Worker renders the same page, id for id', () => {
   it('and the whole document is the same bytes: one pass, two roads', () => {
     // The strongest form of the criterion. It holds because both roads run the SAME `page`
     // with the same data and the same nonce placeholder — anything that made the ids depend
-    // on WHO renders would show up here first.
-    expect(linked).toBe(prerendered);
+    // on WHO renders would show up here first. The build then finishes its copy (SDD-92): the
+    // policy in a `<meta>` of its own, which the worker's response carries as a header instead.
+    const meta = /<meta http-equiv="Content-Security-Policy" content="[^"]*">/u;
+    expect(prerendered).toMatch(meta);
+    expect(linked).toBe(prerendered.replace(meta, ''));
   });
 });

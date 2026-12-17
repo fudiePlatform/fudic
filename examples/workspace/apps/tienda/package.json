@@ -24,6 +24,8 @@
     "@fudic/vite": "workspace:*",
     "@fudic/workbench": "workspace:*",
     "vite": "8.0.16",
-    "vitest": "4.1.9"
+    "vitest": "4.1.9",
+    "@fudic/cloudflare": "workspace:*",
+    "wrangler": "4.172.1"
   }
 }

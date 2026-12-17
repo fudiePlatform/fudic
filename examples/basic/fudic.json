@@ -5,5 +5,9 @@
   "globalStyles": { "theme": "src/styles/theme.css" },
   "styles": { "panel": "src/styles/panel.css" },
   "baseline": { "target": "widely", "allow": ["state"] },
-  "diagnostics": { "warnings": "error" }
+  "diagnostics": { "warnings": "error" },
+  "deploy": {
+    "target": "cloudflare",
+    "cloudflare": { "limits": { "body": "300mb" } }
+  }
 }

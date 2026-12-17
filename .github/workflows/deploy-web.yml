@@ -1,0 +1,37 @@
+# Publishes the fudic website (web/) to Cloudflare with `fudic deploy`, by hand, and checks that
+# every URL it published answers. The session is a Cloudflare API token: the repository secrets
+# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+name: deploy-web
+
+on:
+  workflow_dispatch:
+    inputs:
+      env:
+        description: 'An environment of web/wrangler.fudic.jsonc (empty: the default one)'
+        required: false
+        default: ''
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # What the website's apps and its CLI are built with: fudic deploy builds the apps themselves.
+      - run: pnpm --filter "web^..." --filter "./web/apps/*^..." build
+      - name: Publish
+        working-directory: web
+        run: pnpm exec fudic deploy --json ${ENV_NAME:+--env "$ENV_NAME"} > "$RUNNER_TEMP/deployed.json"
+        env:
+          ENV_NAME: ${{ inputs.env }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: What was published
+        run: cat "$RUNNER_TEMP/deployed.json"
+      - name: Every URL answers
+        run: jq -r '.groups[].urls[]' "$RUNNER_TEMP/deployed.json" | xargs -n1 curl -fsS -o /dev/null

@@ -86,6 +86,16 @@ describe('BUG-47 criterion 6: the runtime cache', () => {
     expect(cacheOf('export const signal = 1;')).toBe(cacheOf('export const signal = 1;'));
   });
 
+  it('the app’s build.sourcemap is part of it: each mode publishes other bytes under the URL', () => {
+    const io = world('export const signal = 1;');
+    const of = (mode: boolean | 'hidden' | 'inline') => runtimeCacheOf(runtimeLinkage(runtimePieces(PROJECT, io, mode).pieces, io));
+    const caches = [of(true), of(false), of('hidden'), of('inline')];
+    expect(new Set(caches).size).toBe(4);
+    // Without a mode, the package's files as they are: what `true` publishes. The same mode, the same URL.
+    expect(of(true)).toBe(cacheOf('export const signal = 1;'));
+    expect(of('hidden')).toBe(of('hidden'));
+  });
+
   it('a cache of another fingerprint with its marks expired is swept; one still marked stays', async () => {
     const old = cacheOf('export const signal = 1;');
     const current = cacheOf('export const signal = 2;');

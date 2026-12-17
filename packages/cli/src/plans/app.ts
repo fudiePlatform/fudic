@@ -35,7 +35,7 @@ const KEEP = '.gitkeep';
  * What the app tree needs beyond what `fudic g app` is given.
  *
  * A workspace is a pnpm workspace by definition — its root file says so — and the layout name
- * and the adapter are the defaults `fudic new` uses. `install` and `git` are false here because
+ * and the deploy target are the defaults `fudic new` uses. `install` and `git` are false here because
  * the install is the WORKSPACE's, run from its root by this plan, and the repository already
  * exists.
  */

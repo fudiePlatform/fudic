@@ -508,6 +508,65 @@ listen(nodeApp(server, 'dist')).listen(3000);
   cadena de la función dice `use csrf` y debajo `token true`: el navegador lo pide a
   `/_fudic/csrf` contra una cookie `HttpOnly`, y el servidor necesita `FUDIC_SECRET`.
 
+## Publicar: `fudic deploy`
+
+Toda página prerenderizada sale del build terminada: sin nonce, con los scripts y estilos en línea
+probados por su hash, y su propia política en un `<meta>` justo detrás de `<meta charset>`:
+
+```html
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-…' 'unsafe-inline'; …">
+```
+
+Así cualquier servidor de ficheros sirve bien `dist/`, sin código. Lo que un `<meta>` no admite
+—`frame-ancestors`, `report-uri`, `sandbox`— y el resto de `page.headers` son iguales para todas
+las páginas: el host los manda como cabeceras. Esa cabecera lleva además `script-src`, `object-src`
+y `base-uri` con los hashes de todas las páginas de la app, para que sea estricta por sí misma; el
+navegador aplica las dos políticas, y el `<meta>` de cada página la limita a sus propios scripts. El servidor solo lleva lo que se pinta en cada
+petición: rutas `ssr` y `sw`, `_error.fud`, las funciones. Una página que no puede ir sin nonce
+(`'strict-dynamic'`, o un script de otro origen que la política no nombra) lo conserva, y solo la
+sirve el servidor.
+
+`fudic add cloudflare` escribe dónde se publica la app e instala su conector:
+
+```json
+{
+  "id": "tienda",
+  "deploy": { "target": "cloudflare", "group": "tienda" }
+}
+```
+
+- `target`: `static` (`dist/` en cualquier host, nada que publicar) o `cloudflare`. `group`: las
+  apps de un grupo salen juntas, cada una bajo su `base` de Vite; por defecto, el `id` de la app.
+- `fudic build` además prepara cada grupo y lo comprueba; `fudic preview` lo sirve como lo haría su
+  plataforma; `fudic deploy` construye y publica cada grupo, `--project <app>` solo el de esa app,
+  `--dry-run` todo menos publicar.
+- Publicar es del usuario, con su propia sesión de la plataforma: nunca lances `fudic deploy` por
+  él.
+- Los source maps salen solo como diga `build.sourcemap` de `vite.config.ts`, también los del
+  runtime del framework bajo `/_fudic/`: por defecto ninguno; `true`, junto a cada fichero y
+  nombrado en él; `'hidden'`, junto a él sin nombrarlo (para un servicio de errores); `'inline'`,
+  dentro. Un mapa lleva el código fuente entero: con `true`, cualquiera puede leerlo.
+
+En Cloudflare un grupo es un Worker con ficheros estáticos: Cloudflare sirve cada fichero desde su
+caché (con su `ETag` y su `304`, también en `workers.dev`) y llama al Worker para lo demás. En el
+dominio propio del usuario, las funciones de la zona que reescriben el HTML (Email Obfuscation,
+Automatic HTTPS Rewrites, Rocket Loader) hacen que Cloudflare quite el `ETag`: se apagan en su zona,
+o "Respect Strong ETags" en una Cache Rule.
+
+- `wrangler.jsonc` junto a `fudic.json` (`wrangler.<group>.jsonc` en la raíz del workspace para un
+  grupo con nombre propio) es del usuario: rutas, `vars`, sus bindings, `compatibility_date`. fudic
+  escribe él mismo `name`, `main`, `assets`, `upload_source_maps` (true solo con `build.sourcemap`)
+  y `FUDIC_UPLOADS` (`FUD1611`).
+- Lee la configuración y los secretos con `process.env.X`: vale igual en Node y en el Worker. Otros
+  bindings, con `import { env } from 'cloudflare:workers'`; en `fudic dev` y en los tests es la
+  simulación de Wrangler del mismo fichero.
+- El código de servidor no lee nada del disco al servir: un Worker no tiene. Lo que necesite, lo
+  `import`a, y entra en el build (`FUD1616` dice el fichero y la línea que no se empaqueta).
+- Las subidas esperan en R2 (`<group>-uploads`, lo crea `fudic deploy`); el handler recibe un `File`
+  que lee al usarse. Los límites del plan van en `"deploy": { "cloudflare": { "limits": { "body":
+  "100mb", "workerSize": "3mb", "files": 20000 } } }`, por defecto los de los planes gratuitos
+  (`FUD1613`, `FUD1617`, `FUD1618`).
+
 ## Traducciones, en breve
 
 `"locales": ["en", "es"]` y `"site": "https://example.com"` en `fudic.json` construyen cada página

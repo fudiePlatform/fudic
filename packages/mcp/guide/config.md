@@ -26,6 +26,7 @@ At the root of every app and library. Every key is optional; a key fudic does no
 | `css` | `"inline"` or `"link"` | `"inline"` | Where a page's CSS lives: inside the page, or a file per sheet, hinted before it. |
 | `guide` | `{ "sheet": "…", "icon": "…" }` | none | The style guide the project carries: `sheet` is its entry sheet, `icon` the favicon of its pages. See `html-css`. |
 | `serve` | `{ "trustProxy": …, "uploads": … }` | none | How the app is served. `trustProxy`: the server believes the `X-Forwarded-*` of the proxy in front. `uploads`: `maxFileSize` (10 MB), `maxFiles` (20), `maxArgs` (1 MB), as bytes or `"50mb"`. |
+| `deploy` | `{ "target": …, "group"?: …, "<target>"?: {…} }` | none | Where `fudic deploy` publishes the app: `target` `static` or `cloudflare`, the apps of one `group` together (the `id` by default), and what only that target reads. `fudic add <target>` writes it. See `pages`. |
 | `diagnostics` | `{ "FUDnnnn": level, "warnings": level }` | `{}` | How the project reports each code: `off`, `hint`, `info`, `warning` or `error`; `warnings` sets every code that is a warning by default. An error is never lowered. See `overview`. |
 | `baseline` | `"widely"`, `"newly"`, a year, or `{ "target": …, "allow": [ids] }` | `"widely"` | The browsers of the users: what is newer than `target` is `FUD1524`. `allow` lists the web-features ids used knowingly. See `overview`. |
 
@@ -90,7 +91,7 @@ The syntax:
 # A comment: from # to the end of the line, alone on its line.
 Content-Security-Policy:
   default-src 'self'
-  script-src 'nonce-{nonce}' 'strict-dynamic'
+  script-src 'self' 'nonce-{nonce}'
 Referrer-Policy: strict-origin-when-cross-origin
 X-Custom: anything
 ```
@@ -98,7 +99,7 @@ X-Custom: anything
 - One header per line, `Name: value`, the name at column 0. Names are not case sensitive.
 - An indented line continues the header above, joined with `; ` in the CSP (a directive per line)
   and with `, ` in `Cache-Control`, `Permissions-Policy` and `Reporting-Endpoints`.
-- `{nonce}` is the nonce of each response, and only goes in `page.headers` as `'nonce-{nonce}'`. A prerendered page gets the hashes of its scripts and styles there instead, so it is the same on every visit and the server answers `304`.
+- `{nonce}` is the nonce of each response, and only goes in `page.headers` as `'nonce-{nonce}'`. A prerendered page gets the hashes of its scripts and styles there instead, in a `<meta>` of its own: it is the same on every visit, any file server serves it, and the answer is a `304`. `frame-ancestors`, `report-uri` and `sandbox` stay in the header, the same for every page.
   Without it there is no nonce: the server does not make one and the HTML carries none.
 - `# fud-disable-next-line FUD1547: why` silences a warning on the next line, as in any file.
 
@@ -133,7 +134,7 @@ The template of `page.headers` is the strict CSP Lighthouse asks for, and what H
 ```text path=page.headers
 Content-Security-Policy:
   default-src 'none'
-  script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
+  script-src 'self' 'nonce-{nonce}' 'unsafe-inline'
   style-src 'self' 'nonce-{nonce}'
   style-src-attr 'unsafe-inline'
   img-src 'self' data:
@@ -155,6 +156,7 @@ X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 ```
 
+- Every script fudic loads by URL is of the app's origin: `'self'` lets it in with all it imports. Inline scripts go by the nonce, or by their hashes on a prerendered page. `'unsafe-inline'` is only for browsers older than nonces: the rest ignore it, and fudic drops it from a page with no script to hash. Do not add `'strict-dynamic'`: the browser would ignore `'self'`, and a prerendered page that loads a script could not leave the build finished.
 - To load images from another site, add it to `img-src`: `img-src 'self' data: https://cdn.example.com`.
 - Each kind of file the page loads has its own directive, and `default-src 'none'` blocks the rest: a font from another site goes in `font-src`, a `fetch` to another API in `connect-src`, a form that posts elsewhere in `form-action`.
 - A `<style>` only loads with the nonce, which fudic writes by itself; `style-src-attr 'unsafe-inline'` keeps `style="…"` attributes working.

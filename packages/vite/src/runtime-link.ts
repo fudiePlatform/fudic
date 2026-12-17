@@ -34,6 +34,7 @@ import { BUILD_TOKEN } from './constants.js';
 import { FUD0802, FUD0806, type FileDiagnostic } from '@fudic/diagnostics';
 import { type RuntimePiece } from './runtime-pieces.js';
 import { rewritePieceUrls } from './piece-rewrite.js';
+import { emitPlan, type NestedOutputOptions } from './nested.js';
 
 /** What linking needs of the world: the text of a file, if it is there. */
 export interface RuntimeLinkIo {
@@ -49,10 +50,9 @@ export interface LinkedPiece extends RuntimePiece {
   /**
    * Its source map, when the publisher emitted one — absent, not `undefined`, when it did not.
    *
-   * It travels with the piece for one reason: what a browser downloads from `/_fudic/` is
-   * minified framework code, and a piece without its map is undebuggable exactly where this
-   * framework runs. The piece names it in its last line, so copying one without the other is a
-   * 404 in the devtools of anybody who opens them.
+   * It travels with the piece so the app can choose: what a browser downloads from `/_fudic/` is
+   * minified framework code, and whether its map goes out beside it is the app's
+   * `build.sourcemap`, as for the rest of its build (`piecesToCopy`).
    */
   readonly map?: string;
 }
@@ -455,6 +455,8 @@ export interface PieceFile {
 export function piecesToCopy(
   pieces: readonly LinkedPiece[],
   onDisk: (fileName: string) => string | undefined,
+  /** The app's `build.sourcemap`: whether the framework's maps go out, and how. */
+  sourcemap: NestedOutputOptions['sourcemap'],
 ): { readonly files: readonly PieceFile[]; readonly diagnostics: readonly FileDiagnostic[] } {
   const files: PieceFile[] = [];
   const diagnostics: FileDiagnostic[] = [];
@@ -467,21 +469,22 @@ export function piecesToCopy(
     // `url` is origin-absolute and outside every app's `base` (§3.1); the file it names sits
     // at the same path inside the output, which is what makes a `dist` deployable on its own.
     const fileName = piece.url.slice(1);
+    // Its map as the app's `build.sourcemap` says, like every other file of the build: none by
+    // default, beside it and named with `true`, beside it and unnamed with `'hidden'`.
+    const plan = emitPlan({ fileName, code: piece.code, ...(piece.map === undefined ? {} : { map: piece.map }) }, sourcemap);
     const existing = onDisk(fileName);
-    if (existing !== undefined && existing !== piece.code) {
+    if (existing !== undefined && existing !== plan.code) {
       diagnostics.push(FUD0802({ file: fileName, what: 'piece', url: piece.url, pkg: piece.pkg }));
     }
-    files.push({ fileName, code: piece.code });
-    // The map beside it, under the same rule: same URL, same bytes, written by the framework's
-    // build and not by this one. It is checked like the piece because the argument is the same
-    // — two applications of an origin write this file too.
-    if (piece.map !== undefined) {
-      const mapName = `${fileName}.map`;
-      const onDiskMap = onDisk(mapName);
-      if (onDiskMap !== undefined && onDiskMap !== piece.map) {
-        diagnostics.push(FUD0802({ file: mapName, what: 'map', url: piece.url, pkg: piece.pkg }));
+    files.push({ fileName, code: plan.code });
+    // The map beside it, under the same rule: same URL, same bytes. It is checked like the piece
+    // because the argument is the same — two applications of an origin write this file too.
+    if (plan.map !== undefined) {
+      const onDiskMap = onDisk(plan.map.fileName);
+      if (onDiskMap !== undefined && onDiskMap !== plan.map.source) {
+        diagnostics.push(FUD0802({ file: plan.map.fileName, what: 'map', url: piece.url, pkg: piece.pkg }));
       }
-      files.push({ fileName: mapName, code: piece.map });
+      files.push({ fileName: plan.map.fileName, code: plan.map.source });
     }
   }
   return { files, diagnostics };

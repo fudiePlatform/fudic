@@ -199,7 +199,7 @@ describe('a generated workspace builds (criterion 13)', () => {
 
   it('puts @fudic/guide in the page, links the brand by package name, and the library component adopts its base', () => {
     const text = String(output.find((file) => file.fileName === 'index.html')!.source);
-    const style = /<style nonce="[^"]*">([\s\S]*?)<\/style>/u.exec(text)?.[1];
+    const style = /<style>([\s\S]*?)<\/style>/u.exec(text)?.[1];
     expect(style, text).toBeDefined();
     expect(style).toContain('color-scheme');
     expect(style).toContain('@font-face');

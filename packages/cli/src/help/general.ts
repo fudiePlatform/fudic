@@ -35,12 +35,13 @@ Add to a project
   generate showcase [<library>]   a page per component that shows each case of its fixture
   generate error-page             the error page: an app's own, or the one a library offers its apps
   generate sw                     the Service Worker of an app: its sw.json and sw.headers
-  add <module>                    an optional module (di, forms, http, i18n) or a library of the workspace
+  add <module>                    an optional module (di, forms, http, i18n), a library of the workspace or a deploy target (cloudflare)
 
 Run
   dev                             serve every app on one port, each under its base URL
   preview                         the same, with each app's build
   build                           build every app, or the one you are in, into its dist/
+  deploy                          build and publish every app with "deploy" in its fudic.json
   test                            run the unit tests
   spec                            run the .fudspec criteria in a browser
   cert                            the certificate for localhost that dev and preview --https use

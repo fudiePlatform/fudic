@@ -1,0 +1,3 @@
+# Where the app publishes: `deploy["fudic-connector-folder"].to` in fudic.json.
+published/
+.fudic/folder/

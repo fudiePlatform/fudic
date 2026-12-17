@@ -63,6 +63,7 @@ fudic build &amp;&amp; fudic preview</code></pre>
 
 <ul>
   <li>Desde la raíz ejecuta el script <code>build</code> de cada proyecto que lo tiene, en el orden del workspace. No para en el primero que falla: al final dice cómo fue cada uno.</li>
+  <li>Con <code>deploy</code> en <code>fudic.json</code>, después de construir prepara cada grupo para su destino y comprueba que cabe en él. Un error ahí hace fallar el build (<a href="/docs/deploy">Publicar una app</a>).</li>
   <li>Una librería no se construye por su cuenta: publica sus <code>.fud</code> tal cual y las compilan las apps que la usan. Con <code>--project</code> sobre una librería, lo dice y termina sin error.</li>
   <li>Si el build falla, dice el diagnóstico con su código, su sitio y su enlace, sin la pila de Rolldown y de Vite que imprime <code>vite build</code>. Eso pasa con el <code>vite build</code> que escribe <code>fudic new</code>; un script <code>build</code> propio se ejecuta tal como está escrito.</li>
 </ul>
@@ -73,4 +74,4 @@ fudic build &amp;&amp; fudic preview</code></pre>
   <li><a href="/docs/vite/build">El build y la preview</a>: lo que comprueba el build, lo que deja en <code>dist</code> y cómo se sirve.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/preview", prevTitle: "fudic preview", next: "/docs/cli/test", nextTitle: "fudic test")
+@render pager(prev: "/docs/cli/preview", prevTitle: "fudic preview", next: "/docs/cli/deploy", nextTitle: "fudic deploy")

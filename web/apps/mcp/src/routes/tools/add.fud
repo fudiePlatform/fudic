@@ -30,7 +30,7 @@
 
 <h1>fudic_add</h1>
 
-<p><code>fudic_add</code> añade al proyecto <code>di</code>, <code>forms</code>, <code>http</code>, <code>i18n</code> o una librería del workspace, igual que <a href="/docs/cli/add"><code>fudic add</code></a>, y lo instala.</p>
+<p><code>fudic_add</code> añade al proyecto <code>di</code>, <code>forms</code>, <code>http</code>, <code>i18n</code>, una librería del workspace o un destino donde publicar, igual que <a href="/docs/cli/add"><code>fudic add</code></a>, y lo instala.</p>
 
 <h2 id="arguments">Argumentos</h2>
 
@@ -39,8 +39,9 @@
     <tr><th scope="col">Argumento</th><th scope="col">Tipo</th><th scope="col">Qué es</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>module</code></td><td>texto</td><td><code>di</code>, <code>forms</code>, <code>http</code>, <code>i18n</code> o el nombre de una librería del workspace.</td></tr>
+    <tr><td><code>module</code></td><td>texto</td><td><code>di</code>, <code>forms</code>, <code>http</code>, <code>i18n</code>, el nombre de una librería del workspace, o un destino: <code>static</code>, <code>cloudflare</code> o el paquete de un conector instalado en el proyecto (<a href="/docs/deploy/connectors">Conectores</a>).</td></tr>
     <tr><td><code>project</code> <small>opcional</small></td><td>texto</td><td>En un workspace, la app o la librería que lo recibe.</td></tr>
+    <tr><td><code>group</code> <small>opcional</small></td><td>texto</td><td>Con un destino, el grupo de apps que se publican juntas. Por defecto, el <code>id</code> de la app.</td></tr>
     <tr><td><code>locales</code> <small>opcional</small></td><td>lista</td><td>Con <code>i18n</code>, los idiomas. El primero es el de por defecto.</td></tr>
     <tr><td><code>dryRun</code> <small>opcional</small></td><td>booleano</td><td>Solo dice qué escribiría y qué ejecutaría. Por defecto, <code>false</code>.</td></tr>
   </tbody>

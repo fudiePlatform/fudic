@@ -1,5 +1,9 @@
 {
   "id": "tienda",
   "kind": "app",
-  "prefix": "tienda"
+  "prefix": "tienda",
+  "deploy": {
+    "target": "cloudflare",
+    "group": "tienda"
+  }
 }

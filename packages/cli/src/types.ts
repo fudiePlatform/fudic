@@ -37,6 +37,8 @@ export interface PlanCommand {
    * line of the report, not a screen of it. Absent ⇒ the user sees it as it runs.
    */
   readonly quiet?: true;
+  /** How the report names it, when what runs is not what a person types: `fudic add cloudflare`. */
+  readonly shown?: string;
 }
 
 /**
@@ -53,7 +55,7 @@ export interface CommandFailure {
 
 /**
  * A CLI error that does NOT come from a source file: an invalid tag, a collision, a
- * missing adapter. It cannot be a source diagnostic — that requires a span, and here there
+ * missing connector. It cannot be a source diagnostic — that requires a span, and here there
  * is no source to point at. Faking one would be exactly the lie SDD-22 §5 forbids. So it is
  * about a file, or about nothing in particular (SDD-50).
  */
@@ -328,6 +330,8 @@ export interface AddOptions extends TargetedOptions {
   readonly agent?: string;
   /** `--only`, with `add agent`: take the server out of the other agents' files. */
   readonly only: boolean;
+  /** `--group <name>`, with a deploy target: its `deploy.group` (SDD-92 §3.6). */
+  readonly group?: string;
 }
 
 /** `fudic g service <name>` (BUG-50 §4.7). */

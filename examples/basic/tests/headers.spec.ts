@@ -6,7 +6,8 @@
 
 import { test, expect, type Page } from '@playwright/test';
 
-const hasWorker = (name: string): boolean => name === 'preview';
+// The build with `sw.json`, served by Node (preview) or by Cloudflare's `wrangler dev` (cloudflare, SDD-92).
+const hasWorker = (name: string): boolean => name === 'preview' || name === 'cloudflare';
 
 /** Every CSP or Trusted Types violation the page reports while it loads and hydrates. */
 function violations(page: Page): string[] {
@@ -42,13 +43,28 @@ test('a page painted per request carries the headers of page.headers, with a new
   expect(html).toContain(`nonce="${nonceOf(csp)}"`);
 });
 
-test('a prerendered page goes the same on every visit: hashes, no nonce, and a 304', async ({ request }) => {
+/** The policy a finished page carries in its own `<meta>`, unescaped. */
+const metaPolicyOf = (html: string): string =>
+  (/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/u.exec(html)?.[1] ?? '').replace(/&quot;/gu, '"').replace(/&amp;/gu, '&');
+
+test('SDD-92: a prerendered page goes the same on every visit: its policy with hashes in its <meta>, the header part in the header, and a 304', async ({ request }) => {
   const first = await request.get('/');
-  const csp = first.headers()['content-security-policy'] ?? '';
-  expect(csp).toContain("img-src 'self' data: https://images.example.com");
-  expect(csp).toMatch(/script-src [^;]*'sha256-/u);
-  expect(csp).not.toContain("'nonce-");
-  expect(await first.text()).not.toContain('nonce=');
+  // The header is a strict policy on its own, the same for every finished page: the guards against
+  // an injected script, with the hashes of every such page, and what a `<meta>` cannot carry.
+  const header = first.headers()['content-security-policy'] ?? '';
+  expect(header).toMatch(/^script-src 'self'( 'sha256-[^']+')+ 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'$/u);
+  const html = await first.text();
+  expect(html).not.toContain('nonce=');
+  expect(html).not.toContain('__FUDIC_NONCE__');
+  // Right behind `<meta charset>`, before any script, style or link.
+  expect(html).toMatch(/<meta charset="utf-8">\s*<meta http-equiv="Content-Security-Policy" content="/iu);
+  const meta = metaPolicyOf(html);
+  expect(meta).toContain("img-src 'self' data: https://images.example.com");
+  expect(meta).toMatch(/script-src 'self'[^;]*'sha256-/u);
+  // A script the <meta> lets in, the header lets in too: the browser runs it only if both do.
+  for (const hash of /script-src ([^;]*)/u.exec(meta)![1]!.match(/'sha256-[^']+'/gu)!) expect(header).toContain(hash);
+  expect(meta).not.toContain("'nonce-");
+  expect(meta).not.toContain('frame-ancestors');
   const etag = first.headers()['etag'];
   expect(etag).toBeTruthy();
   const again = await request.get('/', { headers: { 'if-none-match': etag! } });
@@ -57,10 +73,10 @@ test('a prerendered page goes the same on every visit: hashes, no nonce, and a 3
 
 test('SDD-93 task 31: a prerendered page that hydrates loads main as written, let in by self, and answers 304', async ({ request }, info) => {
   const first = await request.get('/hidratacion');
-  const csp = first.headers()['content-security-policy'] ?? '';
+  const html = await first.text();
+  const csp = metaPolicyOf(html);
   expect(csp).toMatch(/script-src 'self'/u);
   expect(csp).not.toContain("'nonce-");
-  const html = await first.text();
   // No loader writes it in: the script is the page's own, without its nonce. Without a worker a
   // preload heads it; with one nothing is preloaded, or the file would be downloaded twice.
   const preloaded = /<link rel="modulepreload" href="\/fudic-main-[^"]+\.js">/u.test(html);

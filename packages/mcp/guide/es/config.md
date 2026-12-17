@@ -26,6 +26,7 @@ conoce es `FUD0725`, y también lo es un valor con otra forma.
 | `css` | `"inline"` o `"link"` | `"inline"` | Dónde vive el CSS de una página: dentro de ella, o un fichero por hoja, anunciado antes. |
 | `guide` | `{ "sheet": "…", "icon": "…" }` | ninguna | La guía de estilo que lleva el proyecto: `sheet` es su hoja de entrada, `icon` el favicon de sus páginas. Ver `html-css`. |
 | `serve` | `{ "trustProxy": …, "uploads": … }` | ninguno | Cómo se sirve la app. `trustProxy`: el servidor se cree los `X-Forwarded-*` del proxy de delante. `uploads`: `maxFileSize` (10 MB), `maxFiles` (20), `maxArgs` (1 MB), en bytes o `"50mb"`. |
+| `deploy` | `{ "target": …, "group"?: …, "<target>"?: {…} }` | ninguno | Dónde publica `fudic deploy` la app: `target` `static` o `cloudflare`, las apps de un `group` juntas (por defecto, el `id`), y lo que solo lee ese destino. Lo escribe `fudic add <destino>`. Ver `pages`. |
 | `diagnostics` | `{ "FUDnnnn": nivel, "warnings": nivel }` | `{}` | Cómo informa el proyecto de cada código: `off`, `hint`, `info`, `warning` o `error`; `warnings` fija todos los que son warning por defecto. Un error nunca se baja. Ver `overview`. |
 | `baseline` | `"widely"`, `"newly"`, un año, o `{ "target": …, "allow": [ids] }` | `"widely"` | Los navegadores de los usuarios: lo más nuevo que `target` es `FUD1524`. `allow` lista los ids de web-features que se usan a sabiendas. Ver `overview`. |
 
@@ -91,7 +92,7 @@ La sintaxis:
 # A comment: from # to the end of the line, alone on its line.
 Content-Security-Policy:
   default-src 'self'
-  script-src 'nonce-{nonce}' 'strict-dynamic'
+  script-src 'self' 'nonce-{nonce}'
 Referrer-Policy: strict-origin-when-cross-origin
 X-Custom: anything
 ```
@@ -101,7 +102,10 @@ X-Custom: anything
 - Una línea sangrada continúa la cabecera de arriba: se une con `; ` en la CSP (una directiva por
   línea) y con `, ` en `Cache-Control`, `Permissions-Policy` y `Reporting-Endpoints`.
 - `{nonce}` es el nonce de cada respuesta, y solo va en `page.headers` como `'nonce-{nonce}'`. Sin
-  él no hay nonce: el servidor no lo genera y el HTML no lo lleva.
+  él no hay nonce: el servidor no lo genera y el HTML no lo lleva. Una página prerenderizada lleva
+  en su lugar los hashes de sus scripts y estilos, en un `<meta>` propio: es igual en cada visita,
+  la sirve cualquier servidor de ficheros y responde `304`. `frame-ancestors`, `report-uri` y
+  `sandbox` siguen en la cabecera, iguales para todas las páginas.
 - `# fud-disable-next-line FUD1547: por qué` silencia un warning en la línea siguiente, como en
   cualquier fichero.
 
@@ -136,7 +140,7 @@ La plantilla de `page.headers` es la CSP estricta que pide Lighthouse, y la que 
 ```text path=page.headers
 Content-Security-Policy:
   default-src 'none'
-  script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
+  script-src 'self' 'nonce-{nonce}' 'unsafe-inline'
   style-src 'self' 'nonce-{nonce}'
   style-src-attr 'unsafe-inline'
   img-src 'self' data:
@@ -158,6 +162,7 @@ X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 ```
 
+- Todos los scripts que fudic carga por URL son del origen de la app: `'self'` los deja entrar con todo lo que importan. Los scripts en línea entran por el nonce, o por sus hashes en una página prerenderizada. `'unsafe-inline'` es solo para los navegadores anteriores al nonce: los demás lo ignoran, y fudic lo quita de una página sin ningún script que probar. No añadas `'strict-dynamic'`: el navegador ignoraría `'self'`, y una página prerenderizada que carga un script no podría salir terminada del build.
 - Para cargar imágenes de otro sitio, añádelo a `img-src`: `img-src 'self' data: https://cdn.example.com`.
 - Cada tipo de fichero que carga la página tiene su directiva, y `default-src 'none'` bloquea el resto: una fuente de otro sitio va en `font-src`, un `fetch` a otra API en `connect-src`, un formulario que envía a otro sitio en `form-action`.
 - Un `<style>` solo carga con el nonce, que fudic escribe por su cuenta; `style-src-attr 'unsafe-inline'` deja funcionar los atributos `style="…"`.

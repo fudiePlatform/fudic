@@ -79,7 +79,27 @@ fudic preview                # port 4173</code></pre>
 
 <p>El JavaScript que sale de un <code>.fud</code> lleva su source map, que apunta a la línea del <code>.fud</code>. Un error en el navegador, o un punto de parada en las herramientas de desarrollo, te lleva a tu fichero y no al código generado.</p>
 
-<p>En el build, el source map depende de <code>build.sourcemap</code> de Vite, como el del resto del JavaScript (<a href="/docs/vite#vite-config">Lo que lee de Vite</a>). En desarrollo se genera siempre.</p>
+<p>En desarrollo se genera siempre. En el build, los source maps se publican solo si los pides, con <code>build.sourcemap</code> de Vite en el <code>vite.config.ts</code> de la app:</p>
+
+<ui-code .path="vite.config.ts">
+<pre><code>export default defineConfig(&#123;
+  plugins: [fudic()],
+  build: &#123; sourcemap: true &#125;,
+&#125;);</code></pre>
+</ui-code>
+
+<p>La opción vale para todo lo que se publica: tu código, el del Service Worker y el runtime de Fudic bajo <code>/_fudic/</code>.</p>
+
+<ul>
+  <li><strong><code>false</code></strong>, el valor por defecto: no se publica ningún mapa, y ningún fichero nombra uno.</li>
+  <li><strong><code>true</code></strong>: cada fichero lleva su mapa al lado, y lo nombra en su última línea. Las herramientas de desarrollo de cualquier visitante te llevan a tu <code>.fud</code> y al código del framework.</li>
+  <li><strong><code>'hidden'</code></strong>: los mapas se escriben, pero ningún fichero los nombra. Sirve para subirlos a un servicio que recoge errores sin que el navegador los pida.</li>
+  <li><strong><code>'inline'</code></strong>: cada mapa va dentro de su fichero. Los ficheros pesan mucho más.</li>
+</ul>
+
+<p>Un mapa lleva dentro el código fuente entero. Con <code>true</code>, cualquiera que abra tu web lo puede leer.</p>
+
+<p>Cada valor publica otros bytes en las mismas rutas, así que el runtime de <code>/_fudic/</code> cambia de URL con él. Dos apps de un mismo dominio con el mismo valor comparten el runtime y su caché.</p>
 
 <h2 id="languages">Hoy Node, mañana otros lenguajes</h2>
 
@@ -93,4 +113,4 @@ fudic preview                # port 4173</code></pre>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" target="_blank" rel="noopener">Caché HTTP</a>: por qué cada fichero lleva un hash en el nombre.</li>
 </ul>
 
-@render pager(prev: "/docs/vite/dev", prevTitle: "En desarrollo", next: "/docs/editors", nextTitle: "VS Code y compatibles")
+@render pager(prev: "/docs/vite/dev", prevTitle: "En desarrollo", next: "/docs/deploy", nextTitle: "Publicar una app")

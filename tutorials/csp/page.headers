@@ -2,10 +2,12 @@
 # The 103 Early Hints carry only the Content-Security-Policy and the Referrer-Policy.
 # {nonce}: fudic proves its own scripts and styles with it. A page painted per request gets a new
 # nonce on each response; a prerendered page, their hashes, so it is the same on every visit (a 304).
+# 'unsafe-inline' beside them is only for browsers older than nonces: the rest ignore it, and fudic
+# drops it from a prerendered page with no script to hash.
 
 Content-Security-Policy:
   default-src 'none'
-  script-src 'self' 'nonce-{nonce}'
+  script-src 'self' 'nonce-{nonce}' 'unsafe-inline'
   style-src 'self' 'nonce-{nonce}'
   style-src-attr 'unsafe-inline'
   img-src 'self' data:

@@ -1,0 +1,128 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>Conectores · Fudic</title>
+  <meta name="description" content="Un conector publica una app de Fudic en una plataforma: decide qué sirve la plataforma como fichero, qué su función, y en qué formato van las cabeceras. Se añade con fudic add.">
+  <link rel="canonical" href="https://fudic.dev/docs/deploy/connectors">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Conectores · Fudic">
+  <meta property="og:description" content="Qué es un conector de Fudic, cuáles hay y cómo se añade a una app.">
+  <meta property="og:url" content="https://fudic.dev/docs/deploy/connectors">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("deploy-connectors")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#what">Qué hace un conector</a></li>
+        <li><a href="#list">Los que hay</a></li>
+        <li><a href="#add">Añadir uno</a></li>
+        <li><a href="#environments">Entornos y deshacer</a></li>
+        <li><a href="#trust">Lo que puede hacer un conector</a></li>
+        <li><a href="#details">Detalles</a></li>
+        <li><a href="#mdn">El estándar, en MDN</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1>Conectores</h1>
+
+<p>Un conector publica una app de Fudic en una plataforma. Fudic le da la app compilada, con cada fichero y las cabeceras que le tocan, y el conector la deja como esa plataforma la quiere: qué sirve como fichero, qué pasa por su función y en qué formato van las cabeceras.</p>
+
+<h2 id="what">Qué hace un conector</h2>
+
+<p>Cada conector es un paquete de npm que se instala en el proyecto. Los de Fudic se llaman <code>@@fudic/&lt;destino&gt;</code>, y cualquiera puede escribir y publicar el suyo con el nombre que quiera. Con el conector instalado, los comandos de siempre trabajan para esa plataforma:</p>
+
+<ul>
+  <li><strong><code>fudic build</code></strong> prepara la app para la plataforma y comprueba sus límites: el tamaño de la función, el número de ficheros, el cuerpo de una subida.</li>
+  <li><strong><code>fudic preview</code></strong> la sirve como la serviría la plataforma, en tu máquina.</li>
+  <li><strong><code>fudic deploy</code></strong> la publica con la herramienta de la plataforma y la sesión que ya tengas en ella.</li>
+</ul>
+
+<p>Lo que es de tu cuenta, como el dominio, las variables o los servicios de la plataforma, sigue en el fichero de configuración de la plataforma, que es tuyo. Fudic solo fija lo que necesita para servir la app.</p>
+
+<h2 id="list">Los que hay</h2>
+
+<ul>
+  <li><strong><a href="/docs/deploy/connectors/cloudflare">Cloudflare</a></strong>: los ficheros desde la caché de Cloudflare y un Worker para lo demás.</li>
+  <li><strong><code>static</code></strong>: no es un paquete. Dice que la app se publica copiando <code>dist/</code> a un host estático, y <code>fudic deploy</code> no tiene nada que hacer con ella.</li>
+  <li><strong>Los de otros</strong>: cualquier paquete que exporte un conector. Se nombra por el nombre de su paquete, como <code>@@acme/fudic-host</code>. Cómo se escribe uno está en <a href="/docs/deploy/connectors/write">Escribir un conector</a>.</li>
+</ul>
+
+<h2 id="add">Añadir uno</h2>
+
+<p>A una app que ya tienes:</p>
+
+<ui-code>
+<pre><code>fudic add cloudflare</code></pre>
+</ui-code>
+
+<p>A una app nueva, con <code>--target</code>:</p>
+
+<ui-code>
+<pre><code>fudic new my-app --target cloudflare</code></pre>
+</ui-code>
+
+<p><code>fudic add</code> escribe <code>deploy</code> en <code>fudic.json</code>, instala el conector y su herramienta, y deja los ficheros que la plataforma necesita. En un workspace, <code>--project</code> elige la app y <code>--group</code> el grupo. Lo explica <a href="/docs/deploy#groups">Grupos</a>.</p>
+
+<p>El conector de otro se instala primero con el gestor de paquetes, y después <code>fudic add</code> lo reconoce por el nombre de su paquete:</p>
+
+<ui-code>
+<pre><code>pnpm add -D @@acme/fudic-host
+fudic add @@acme/fudic-host</code></pre>
+</ui-code>
+
+<p><code>fudic add</code> avisa en una línea cuando el conector no es de Fudic, y <code>fudic build</code>, <code>fudic preview</code> y <code>fudic deploy</code> dicen siempre qué conector usan y en qué versión.</p>
+
+<h2 id="environments">Entornos y deshacer</h2>
+
+<p>Con <code>--env</code>, <code>fudic deploy</code> publica en otro entorno de la plataforma, como uno de pruebas, en vez de en el de por defecto. Qué es un entorno lo decide cada conector. En Cloudflare, es uno de los que declara tu fichero de Wrangler.</p>
+
+<ui-code>
+<pre><code>fudic deploy --env staging</code></pre>
+</ui-code>
+
+<p>Tras publicar, <code>fudic deploy</code> enseña la versión publicada y el comando que la deshace, si la plataforma los tiene:</p>
+
+<ui-code>
+<pre><code>▸ fudic (staging)  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
+  …
+  https://fudic-staging.pedrohurt.workers.dev
+  version 5d0efe03-5f9f-43af-89fd-a4e9381dc839  ·  to undo: npx wrangler rollback --name fudic-staging</code></pre>
+</ui-code>
+
+<p>Deshacer es cosa de la plataforma, y el comando es el suyo. Fudic solo lo dice.</p>
+
+<p>Para un script o un CI, <code>--json</code> escribe en la salida estándar solo el resultado: cada grupo con su conector, sus URLs, su versión y su comando para deshacer. Todo lo demás va a la salida de errores. Hay un ejemplo completo en <a href="/docs/deploy/connectors/cloudflare#ci">Cloudflare</a>.</p>
+
+<h2 id="trust">Lo que puede hacer un conector</h2>
+
+<p>Un conector es un paquete de npm que corre en la máquina de quien construye y publica, con sus permisos y con su sesión de la plataforma. Puede leer y escribir ficheros y lanzar comandos, como cualquier otra dependencia. Fudic no lo aísla. Le pide que todo comando pase por lo que Fudic le da, y eso sirve para probarlo, no para ponerle una barrera.</p>
+
+<p>Instala un conector como cualquier dependencia: uno de quien confías, a versión exacta.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><strong>Un conector escrito para otra versión del contrato</strong> no se carga: es <a href="/docs/reference/diagnostics/FUD1630"><code>FUD1630</code></a>, que dice si hay que actualizar el conector o Fudic.</li>
+  <li><strong>Un destino que no es de Fudic ni un paquete instalado</strong> es <a href="/docs/reference/diagnostics/FUD0447"><code>FUD0447</code></a>, con la lista de los de Fudic.</li>
+  <li><strong>Un destino de Fudic cuyo conector no está instalado</strong> es <a href="/docs/reference/diagnostics/FUD1615"><code>FUD1615</code></a>, con el comando que lo instala.</li>
+  <li><strong>La clave del conector en <code>fudic.json</code></strong>, como <code>deploy.cloudflare</code>, la comprueba el propio conector. Un valor que no admite es <a href="/docs/reference/diagnostics/FUD0725"><code>FUD0725</code></a>, con su ruta.</li>
+</ul>
+
+<h2 id="mdn">El estándar, en MDN</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank" rel="noopener"><code>Request</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank" rel="noopener"><code>Response</code></a>: lo único que el servidor de Fudic necesita de una plataforma.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener"><code>Cache-Control</code></a>: lo que cada fichero dice a la caché de la plataforma.</li>
+</ul>
+
+@render pager(prev: "/docs/deploy", prevTitle: "Publicar una app", next: "/docs/deploy/connectors/cloudflare", nextTitle: "Cloudflare")

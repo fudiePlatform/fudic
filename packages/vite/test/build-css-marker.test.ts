@@ -13,6 +13,7 @@ import { build, createServer, type Logger, type ViteDevServer } from 'vite';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fudic } from '../src/index.js';
 import { runtimeAlias } from './helpers/alias.js';
 import { manifestFile } from './helpers/manifest.js';
@@ -196,13 +197,16 @@ describe('fudic:css?inline — the page carries its sheet (criterion 18)', () =>
     built = await buildApp({ 'src/layouts/_layout.fud': LAYOUT('<link rel="stylesheet" href="fudic:css?inline">') }, true);
   }, 300000);
 
-  it('one <style> with the nonce where the marker was, and no sheet linked', () => {
+  it('one <style> where the marker was, proved by its hash in the page’s <meta>, and no sheet linked', () => {
     expect(built.error).toBeUndefined();
     const html = page(built);
     expect(sheetsIn(html)).toEqual([]);
-    const styles = [...html.matchAll(/<style([^>]*)>/gu)];
+    const styles = [...html.matchAll(/<style([^>]*)>([\s\S]*?)<\/style>/gu)];
     expect(styles).toHaveLength(1);
-    expect(styles[0]![1]).toContain('nonce=');
+    // Finished at build (SDD-92): no nonce, its hash in the policy of the page.
+    expect(styles[0]![1]).not.toContain('nonce=');
+    const hash = `'sha256-${createHash('sha256').update(styles[0]![2]!, 'utf8').digest('base64')}'`;
+    expect(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/u.exec(html)?.[1]).toContain(hash);
     const css = html.slice(html.indexOf('<style'), html.indexOf('</style>'));
     expect(css).toContain('.layout-rule');
     expect(css).toContain('.route-style');

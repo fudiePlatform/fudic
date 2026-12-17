@@ -1,0 +1,12 @@
+{
+  "id": "demo",
+  "kind": "app",
+  "prefix": "demo",
+  "server": "src/server",
+  "deploy": {
+    "target": "fudic-connector-folder",
+    "fudic-connector-folder": {
+      "to": "published"
+    }
+  }
+}

@@ -5,6 +5,7 @@
  */
 
 import { COMPONENTS_DIR, LAYOUTS_DIR, ROUTES_DIR } from '@fudic/conventions';
+import { MODULES } from './workspace/modules.js';
 import { FUD0448, type FUD0448Params } from '@fudic/diagnostics';
 import type { Topic } from './help/commands.js';
 import { COMMANDS, GENERATES, type UsageError } from './help/usage.js';
@@ -86,6 +87,8 @@ export type ParsedCommand =
   | { readonly kind: 'history'; readonly piece: string; readonly opts: BaseOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'guide-list'; readonly opts: TargetedOptions; readonly flags: GlobalFlags }
   | { readonly kind: 'cert'; readonly action: CertAction; readonly opts: BaseOptions; readonly flags: GlobalFlags }
+  /** `env`: `--env <name>`, where the connector publishes instead of its default. */
+  | { readonly kind: 'deploy'; readonly opts: TargetedOptions; readonly env?: string; readonly flags: GlobalFlags }
   | { readonly kind: 'guide-eject'; readonly names: readonly string[]; readonly opts: GuideEjectOptions; readonly flags: GlobalFlags }
   /** `topic: null` is the general help. */
   | { readonly kind: 'help'; readonly topic: Topic | null }
@@ -153,7 +156,7 @@ const EXAMPLE: Readonly<Record<GenerateType, string>> = {
 function topicOf(positionals: readonly string[]): Topic | null {
   const [command, type] = positionals;
   if (command === 'new' || command === 'fmt' || command === 'translate') return command;
-  if (command === 'dev' || command === 'preview' || command === 'test' || command === 'spec' || command === 'build' || command === 'add') return command;
+  if (command === 'dev' || command === 'preview' || command === 'test' || command === 'spec' || command === 'build' || command === 'add' || command === 'deploy') return command;
   if (command === 'approve' || command === 'accept' || command === 'history') return command;
   if (command === 'guide' || command === 'cert') return command;
   if (command !== 'generate' && command !== 'g') return null;
@@ -172,7 +175,7 @@ interface Tokens {
 function tokenize(argv: readonly string[]): Tokens {
   const positionals: string[] = [];
   const flags = new Map<string, string[]>();
-  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site', 'purpose', 'runs', 'export']);
+  const valued = new Set(['base', 'cwd', 'pm', 'layout', 'target', 'dir', 'in', 'sections', 'print-width', 'tab-width', 'quote', 'end-of-line', 'id', 'prefix', 'app', 'uses', 'lib', 'project', 'param', 'port', 'locales', 'locale', 'on', 'site', 'purpose', 'runs', 'export', 'group', 'env']);
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i] ?? '';
@@ -282,6 +285,7 @@ export function parseArgs(argv: readonly string[]): ParsedCommand {
   if (command === 'translate') return parseTranslate(tokens, rest, { cwd, force }, flags);
   if (command === 'dev' || command === 'preview') return parseServe(command, tokens, rest, { cwd, force }, flags);
   if (command === 'test' || command === 'spec' || command === 'build') return parseCheck(command, tokens, rest, { cwd, force }, flags);
+  if (command === 'deploy') return parseDeploy(tokens, rest, { cwd, force }, flags);
   if (command === 'new') return parseNew(tokens, rest, { cwd, force }, flags);
   if (command === 'generate' || command === 'g') return parseGenerate(tokens, rest, { cwd, force }, flags);
   if (command === 'add') return parseAdd(tokens, rest, { cwd, force }, flags);
@@ -382,11 +386,11 @@ function parseServe(serve: ServeKind, tokens: Tokens, rest: readonly string[], b
 
 /** `fudic add <module>` (BUG-50 §4.6): `--project`, `--locales` with `i18n`, and `agent <agent> [--only]` (CLI-20). */
 function parseAdd(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
-  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'locales', 'site', 'only'], 'add');
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'locales', 'site', 'only', 'group'], 'add');
   if (unknown !== null) return unknown;
   const [module] = rest;
   if (module === undefined) {
-    return fail({ problem: 'add-needs-module' }, 'add', 'it adds di, forms, http, i18n, a library of the workspace or the MCP file of an agent: fudic add forms');
+    return fail({ problem: 'add-needs-module' }, 'add', 'it adds di, forms, http, i18n, a library of the workspace, a deploy target or the MCP file of an agent: fudic add forms');
   }
   const locales = list(tokens, 'locales');
   if (locales !== null && module !== 'i18n') {
@@ -400,11 +404,24 @@ function parseAdd(tokens: Tokens, rest: readonly string[], base: Base, flags: Gl
   if (only && module !== 'agent') {
     return fail({ problem: 'unknown-flag', name: 'only' }, 'add', 'it leaves one agent configured: fudic add agent cursor --only');
   }
+  const group = tokens.flags.get('group')?.at(-1);
+  // A target of fudic's or a connector's package: a module or an agent is never one.
+  if (group !== undefined && (module === 'agent' || module in MODULES)) {
+    return fail({ problem: 'unknown-flag', name: 'group' }, 'add', 'it names the deploy group: fudic add cloudflare --group shop');
+  }
   const agent = module === 'agent' ? rest[1] : undefined;
   return {
     kind: 'add',
     module,
-    opts: { ...base, ...target(tokens), locales: locales ?? [], ...(site === undefined ? {} : { site }), ...(agent === undefined ? {} : { agent }), only },
+    opts: {
+      ...base,
+      ...target(tokens),
+      locales: locales ?? [],
+      ...(site === undefined ? {} : { site }),
+      ...(agent === undefined ? {} : { agent }),
+      ...(group === undefined ? {} : { group }),
+      only,
+    },
     flags,
   };
 }
@@ -418,6 +435,18 @@ function parseCheck(check: CheckKind, tokens: Tokens, rest: readonly string[], b
     return fail({ problem: 'unexpected-argument', command: check, value: extra }, check, 'it runs the project you are in, every project from the workspace root, or the one --project names');
   }
   return { kind: 'check', check, opts: { ...base, ...target(tokens) }, flags };
+}
+
+/** `fudic deploy`: no argument; `--project`, `--env`, `--dry-run` and `--json`. */
+function parseDeploy(tokens: Tokens, rest: readonly string[], base: Base, flags: GlobalFlags): ParsedCommand {
+  const unknown = unknownFlag(tokens, [...GLOBAL, 'project', 'env'], 'deploy');
+  if (unknown !== null) return unknown;
+  const extra = rest[0];
+  if (extra !== undefined) {
+    return fail({ problem: 'unexpected-argument', command: 'deploy', value: extra }, 'deploy', 'it publishes every group with "deploy", or the group of the app --project names');
+  }
+  const env = tokens.flags.get('env')?.at(-1);
+  return { kind: 'deploy', opts: { ...base, ...target(tokens) }, ...(env === undefined ? {} : { env }), flags };
 }
 
 /**

@@ -15,12 +15,22 @@ describe('the schema of fudic.json', () => {
   it('names every key the reader knows, and no other', () => {
     expect(Object.keys(props).sort()).toEqual(
       [
-        'api', 'baseline', 'browser', 'css', 'diagnostics', 'earlyHints', 'globalStyles', 'guide', 'id', 'kind',
+        'api', 'baseline', 'browser', 'css', 'deploy', 'diagnostics', 'earlyHints', 'globalStyles', 'guide', 'id', 'kind',
         'locales', 'pipes', 'prefix', 'serve', 'server', 'site', 'styles',
       ].sort(),
     );
     expect(schema.additionalProperties).toBe(false);
     expect(props['id']!.pattern).toBe('^[a-z][a-z0-9-]*$');
+  });
+
+  it('SDD-92: deploy takes a target, a group like an id, and the target’s own object', () => {
+    const deploy = props['deploy']!;
+    expect(deploy['required']).toEqual(['target']);
+    const target = new RegExp(deploy.properties!['target']!['pattern'] as string, 'u');
+    for (const name of ['cloudflare', 'fudic-netlify', '@acme/fudic-netlify']) expect(target.test(name), name).toBe(true);
+    for (const name of ['Cloud Flare', '@acme', '@acme/', '-x']) expect(target.test(name), name).toBe(false);
+    expect(deploy.properties!['group']!['pattern']).toBe(props['id']!['pattern']);
+    expect(deploy['additionalProperties']).toEqual({ type: 'object' });
   });
 
   it('diagnostics: each live code with its title, `warnings`, and an error only as an error', () => {

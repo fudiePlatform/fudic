@@ -20,6 +20,7 @@ import { FUD0725, type FUD0725Problem, type FileDiagnostic, type Policy, type Sp
 import { floorWarning, readBaseline, type BaselineConfig } from './baseline.js';
 import { readPolicy } from './policy.js';
 import { readServe, type ServeConfig } from './serve.js';
+import { readDeploy, type DeployConfig } from './deploy.js';
 
 /** What the file declares, with every default already filled. */
 export interface ProjectConfig {
@@ -96,6 +97,8 @@ export interface ProjectConfig {
   readonly guide?: GuideConfig;
   /** How the app is served (SDD-81): a trusted proxy, the limits of an upload. Absent when the file declares none. */
   readonly serve?: ServeConfig;
+  /** Where `fudic deploy` publishes it (SDD-92 §3.5). Absent when the file declares none. */
+  readonly deploy?: DeployConfig;
   /**
    * How this project reports each code (SDD-83 §3.1): off, or as another severity, by code or
    * for every warning at once. Empty when the file declares none: every code as it is.
@@ -198,6 +201,10 @@ export function readProjectConfig(root: string, io: ConfigIo): ConfigResult {
   const css = readCss(fields, ctx);
   const guide = readGuide(fields, ctx);
   const serve = readServe(fields, ctx.diagnostics, (field) => fieldSpan(ctx.text, field));
+  const deployRead = fields['deploy'] === undefined ? undefined : readDeploy(fields['deploy'], id);
+  if (deployRead !== undefined && 'reason' in deployRead) {
+    ctx.diagnostics.push(malformed({ problem: 'deploy', reason: deployRead.reason }, fieldSpan(ctx.text, 'deploy')));
+  }
   const policy = readPolicy(fields['diagnostics'], (key) =>
     fieldSpan(ctx.text, key, fieldSpan(ctx.text, 'diagnostics')?.end ?? 0),
   );
@@ -248,6 +255,7 @@ export function readProjectConfig(root: string, io: ConfigIo): ConfigResult {
       css,
       ...(guide === undefined ? {} : { guide }),
       ...(fields['serve'] === undefined ? {} : { serve }),
+      ...(deployRead !== undefined && 'deploy' in deployRead ? { deploy: deployRead.deploy } : {}),
       diagnostics: policy.policy,
       // Where `"baseline"` is written, for what the project says of the whole field (`FUD1526`).
       baseline: baselineKey === undefined ? baseline.baseline : { ...baseline.baseline, span: baselineKey },

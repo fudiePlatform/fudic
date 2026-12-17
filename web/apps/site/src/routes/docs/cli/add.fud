@@ -5,11 +5,11 @@
 
 <head>
   <title>fudic add · Fudic</title>
-  <meta name="description" content="fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, o una librería del workspace. fudic add agent configura el MCP para tu agente.">
+  <meta name="description" content="fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, una librería del workspace o un destino donde publicarlo, como cloudflare. fudic add agent configura el MCP para tu agente.">
   <link rel="canonical" href="https://fudic.dev/docs/cli/add">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic add · Fudic">
-  <meta property="og:description" content="fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, o una librería del workspace. fudic add agent configura el MCP para tu agente.">
+  <meta property="og:description" content="fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, una librería del workspace o un destino donde publicarlo, como cloudflare. fudic add agent configura el MCP para tu agente.">
   <meta property="og:url" content="https://fudic.dev/docs/cli/add">
   <meta property="og:site_name" content="Fudic">
 </head>
@@ -34,7 +34,7 @@
 
 <h1><code>fudic add</code></h1>
 
-<p>Añade un módulo opcional de Fudic, o una librería del workspace, a un proyecto que ya tienes. También lo instala. Con <code>agent</code>, configura el <a href="/mcp/">MCP de Fudic</a> para tu agente de código.</p>
+<p>Añade un módulo opcional de Fudic, una librería del workspace o un destino donde publicar, a un proyecto que ya tienes. También lo instala. Con <code>agent</code>, configura el <a href="/mcp/">MCP de Fudic</a> para tu agente de código.</p>
 
 <ui-code>
 <pre><code>fudic add &lt;module&gt;</code></pre>
@@ -48,6 +48,8 @@
   </thead>
   <tbody>
     <tr><td><code>&lt;module&gt;</code></td><td>Un módulo o el nombre de una librería del workspace. Los módulos son <code>di</code>, para los servicios; <code>forms</code>, que trae también <code>@@fudic/http</code>, porque un formulario llama a su servidor; <code>http</code>, una cadena para las funciones de servidor en <code>src/http.fudapi</code>; e <code>i18n</code>, para las traducciones.</td></tr>
+    <tr><td><code>cloudflare</code> o <code>static</code></td><td>El destino donde se publica la app (<a href="/docs/deploy/connectors">Conectores</a>). Escribe <code>deploy</code> en <code>fudic.json</code> e instala el conector con su herramienta. <code>static</code> solo escribe <code>deploy</code>: <code>dist/</code> se publica en cualquier host estático.</td></tr>
+    <tr><td>El paquete de un conector</td><td>Un conector que escribió otro, ya instalado en el proyecto, por el nombre de su paquete: <code>@@acme/fudic-host</code>. Escribe <code>deploy</code> en <code>fudic.json</code> y lo que pida el conector. Lo cuenta <a href="/docs/deploy/connectors/write">Escribir un conector</a>.</td></tr>
     <tr><td><code>agent &lt;agent&gt;</code></td><td>El agente de código para el que se configura el MCP: <code>claude</code>, <code>vscode</code>, <code>cursor</code>, <code>windsurf</code>, <code>antigravity</code>, <code>gemini</code> o <code>codex</code>. No instala nada: <code>fudic new</code> ya instaló el MCP.</td></tr>
   </tbody>
 </table>
@@ -62,6 +64,7 @@
     <tr><td><code>--project &lt;name&gt;</code></td><td>La app o la librería a la que se añade. Por defecto, la que tiene la carpeta en la que estás.</td></tr>
     <tr><td><code>--locales &lt;a,b&gt;</code></td><td>Con <code>i18n</code>, los idiomas de la app. El primero es el idioma en el que está escrito el código. Si la app pasa de un idioma a dos o más, cada página gana el prefijo de su idioma, y los tests que visitan una página sin él pasan a visitarla en el primero: <code>visit('/')</code> queda <code>visit('/es/')</code>. Además quita el <code>lang</code> del <code>&lt;html&gt;</code> de los layouts de la app: Fudic escribe el idioma de cada página.</td></tr>
     <tr><td><code>--site &lt;url&gt;</code></td><td>Con <code>i18n</code>, el origen público de la app, <code>"site"</code> en <code>fudic.json</code>. El build lo necesita para los enlaces a cada idioma. Sin ella, si la app no tiene <code>site</code>, escribe <code>https://example.com</code> y avisa de que lo cambies antes de desplegar.</td></tr>
+    <tr><td><code>--group &lt;name&gt;</code></td><td>Con un destino, el grupo de la app: las apps de un grupo se publican juntas (<a href="/docs/deploy#groups">Grupos</a>). Por defecto, el <code>id</code> de la app.</td></tr>
     <tr><td><code>--only</code></td><td>Con <code>agent</code>, quita el servidor de Fudic de los ficheros de los demás agentes, el de Claude Code incluido, y deja configurado solo el que nombras.</td></tr>
     <tr><td><code>--force</code></td><td>Con <code>agent</code>, vuelve a escribir el servidor de Fudic si el fichero ya lo tiene y lo cambiaste a mano.</td></tr>
     <tr><td><code>--dry-run</code></td><td>Enseña lo que crearía y lo que cambiaría, sin escribir nada.</td></tr>
@@ -75,6 +78,7 @@
 <ui-code>
 <pre><code>fudic add ui --project web
 fudic add i18n --locales es,en
+fudic add cloudflare --project admin --group shop
 fudic add agent cursor --only</code></pre>
 </ui-code>
 
@@ -110,6 +114,47 @@ dry run — nothing written
 -  const page = await visit('/');
 +  const page = await visit('/es/');</code></pre>
 </ui-code>
+
+<p>Un destino, en una app recién creada:</p>
+
+<ui-code>
+<pre><code>fudic add cloudflare --dry-run
+dry run — nothing written
+  modify  fudic.json
+  create  wrangler.jsonc
+  modify  package.json
+  modify  tsconfig.json
+  create  pnpm-workspace.yaml
+  modify  .gitignore
+  run     pnpm install (in .)
+--- fudic.json
++++ fudic.json
+@@@@ line 7 @@@@
+-  "baseline": "widely"
++  "baseline": "widely",
++  "deploy": &#123;
++    "target": "cloudflare"
++  &#125;
+--- package.json
++++ package.json
+@@@@ line 29 @@@@
+-    "vitest": "4.1.9"
++    "vitest": "4.1.9",
++    "@@fudic/cloudflare": "0.0.1",
++    "wrangler": "4.172.1"
+--- tsconfig.json
++++ tsconfig.json
+@@@@ line 15 @@@@
+-  "include": ["**/*.ts", "**/*.fud", "fudic-globals.d.ts", ".fudic/api/**/*.d.ts"]
++  "include": ["worker-configuration.d.ts", "**/*.ts", "**/*.fud", "fudic-globals.d.ts", ".fudic/api/**/*.d.ts"]
+--- .gitignore
++++ .gitignore
+@@@@ line 6 @@@@
++.dev.vars*
++.wrangler/</code></pre>
+</ui-code>
+
+<p><code>wrangler.jsonc</code> es tu configuración de Cloudflare, <code>pnpm-workspace.yaml</code> deja a pnpm instalar los binarios de Wrangler, y <code>.gitignore</code> deja fuera de git los secretos de la preview (<code>.dev.vars</code>) y lo que Wrangler guarda en local. Lo cuenta <a href="/docs/deploy/connectors/cloudflare">Cloudflare</a>.</p>
 
 <h2 id="agent">El MCP de un agente</h2>
 

@@ -119,9 +119,9 @@ describe('fudic new → vite build (§6.1)', () => {
     // template used to write `/fudic-main.js` by hand, which named a file no build produces:
     // FUD0363 from the asset check and FUD0391 from the Service Worker shell, on every
     // generated project.
-    // With the response's nonce right after its type (SDD-84 §4.7), as the prerender leaves it,
+    // Finished at build (SDD-92): no nonce, let in by 'self' of the policy in its <meta>,
     // and no integrity: it proved the entry and none of its imports (SDD-93 task 31).
-    expect(text).toMatch(/<script type="module" nonce="__FUDIC_NONCE__" src="\/fudic-(main|boot)-[0-9a-f]+\.js"><\/script>/u);
+    expect(text).toMatch(/<script type="module" src="\/fudic-(main|boot)-[0-9a-f]+\.js"><\/script>/u);
     expect(text).not.toContain('integrity=');
     expect(text).not.toContain('"/fudic-main.js"');
   });
@@ -130,7 +130,7 @@ describe('fudic new → vite build (§6.1)', () => {
     const text = String(output.find((file) => file.fileName === 'index.html')!.source);
     expect(text).not.toContain('fudic:css');
     expect(text).not.toMatch(/<link rel="stylesheet" href="\/assets\/guide-/u);
-    const style = /<style nonce="[^"]*">([\s\S]*?)<\/style>/u.exec(text)?.[1];
+    const style = /<style>([\s\S]*?)<\/style>/u.exec(text)?.[1];
     expect(style, text).toBeDefined();
     expect(style).toContain('light-dark(');
     // The page writes text, so the guide names the font, and the brand's face stays (§4.2).
@@ -139,7 +139,7 @@ describe('fudic new → vite build (§6.1)', () => {
 
   it("puts the brand's tokens.css after the guide's tokens, so the brand's value wins (CLI-41)", () => {
     const text = String(output.find((file) => file.fileName === 'index.html')!.source);
-    const style = /<style nonce="[^"]*">([\s\S]*?)<\/style>/u.exec(text)![1]!;
+    const style = /<style>([\s\S]*?)<\/style>/u.exec(text)![1]!;
     const accents = [...style.matchAll(/--guide-accent:/gu)].map((m) => m.index);
     expect(accents).toHaveLength(2);
     // The guide's comes with the rest of its tokens, the brand's after them.

@@ -15,6 +15,11 @@ export interface ManifestHeaders {
   readonly sw: Readonly<Record<string, string>>;
   /** Most specific first; `''` = not sent. */
   readonly assets: readonly AssetHeaders[];
+  /**
+   * What a page the build finished goes out with, its policy in a `<meta>` (`staticPageHeaders`
+   * with the hashes of every such page). Written by the build once it has painted them.
+   */
+  readonly static?: Readonly<Record<string, string>>;
 }
 
 /** One block of `assets.headers`: its path pattern (without `base`) and its headers. */
@@ -156,6 +161,63 @@ export function staticPageHeadersFor(headers: ManifestHeaders, page: PageHashes)
     }
     if (page.external && value.includes(NONCE_SOURCE) && !letsInWithoutNonce(value, page)) return null;
     out.set(name, hashPolicy(value, page));
+  }
+  return out;
+}
+
+/** The directives a browser ignores in a `<meta>` policy: only a header carries them. */
+const HEADER_ONLY: ReadonlySet<string> = new Set(['frame-ancestors', 'report-uri', 'sandbox']);
+
+/** A policy in two: what a page's `<meta>` can carry, and what only a header can. Either may be `''`. */
+export interface SplitPolicy {
+  readonly meta: string;
+  readonly header: string;
+}
+
+/** `csp` split by directive: `frame-ancestors`, `report-uri` and `sandbox` to the header, the rest to the `<meta>`. */
+export function splitPolicy(csp: string): SplitPolicy {
+  const meta: string[] = [];
+  const header: string[] = [];
+  for (const part of csp.split(';')) {
+    const directive = part.trim();
+    if (directive === '') continue;
+    (HEADER_ONLY.has(directive.split(/\s+/u)[0]!.toLowerCase()) ? header : meta).push(directive);
+  }
+  return { meta: meta.join('; '), header: header.join('; ') };
+}
+
+/** The directives that guard against an injected script: in the header too, so it is strict on its own. */
+const GUARDS: ReadonlySet<string> = new Set(['script-src', 'script-src-elem', 'object-src', 'base-uri']);
+
+/** The guards of `csp`, `'nonce-{nonce}'` filled with `scripts`: the hashes of every page of the app. */
+function guardsOf(csp: string, scripts: readonly string[]): string {
+  const guards = csp
+    .split(';')
+    .map((part) => part.trim())
+    .filter((directive) => GUARDS.has(directive.split(/\s+/u)[0]!.toLowerCase()));
+  return hashPolicy(guards.join('; '), { scripts, styles: [], external: false, own: false, origins: [] });
+}
+
+/**
+ * What every response of a page that carries its policy in a `<meta>` goes out with: `page.headers`,
+ * its `Content-Security-Policy` cut to what only a header carries (gone when nothing is left).
+ * The same for every page of the app, so a host serves it with one rule.
+ *
+ * With `scripts`, the hashes of the inline scripts of every such page, the header also carries the
+ * guards of the policy (`script-src`, `object-src`, `base-uri`) with those hashes: a policy strict
+ * on its own, as Lighthouse asks of a page whose policy is in a `<meta>`. The browser enforces both,
+ * so a script runs only if the page's own `<meta>` lets it in: a page allows nothing another uses.
+ */
+export function staticPageHeaders(headers: ManifestHeaders, scripts?: readonly string[]): Readonly<Record<string, string>> {
+  const out: Record<string, string> = {};
+  for (const [name, value] of Object.entries(headers.page)) {
+    if (name.toLowerCase() !== 'content-security-policy') {
+      out[name] = value;
+      continue;
+    }
+    const { header } = splitPolicy(value);
+    const policy = [scripts === undefined ? '' : guardsOf(value, scripts), header].filter((part) => part !== '').join('; ');
+    if (policy !== '') out[name] = policy;
   }
   return out;
 }

@@ -506,6 +506,64 @@ listen(nodeApp(server, 'dist')).listen(3000);
   well, the function's chain says `use csrf` and under it `token true`: the browser fetches it
   from `/_fudic/csrf` against an `HttpOnly` cookie, and the server needs `FUDIC_SECRET`.
 
+## Deploying: `fudic deploy`
+
+Every prerendered page leaves the build finished: no nonce, its inline scripts and styles proved
+by their hashes, and its own policy in a `<meta>` right behind `<meta charset>`:
+
+```html
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-…' 'unsafe-inline'; …">
+```
+
+So any file server serves `dist/` right, with no code. What a `<meta>` cannot carry —
+`frame-ancestors`, `report-uri`, `sandbox` — and the rest of `page.headers` are the same for every
+page: the host sends them as headers. That header also carries `script-src`, `object-src` and
+`base-uri` with the hashes of every page of the app, so it is strict on its own; the browser
+enforces both policies, and each page's `<meta>` keeps it to its own scripts. The server keeps only what is painted on each request:
+`ssr` and `sw` routes, `_error.fud`, the functions. A page that cannot go without a nonce
+(`'strict-dynamic'`, or a script of another origin the policy does not name) keeps it, and only the
+server serves it.
+
+`fudic add cloudflare` writes where the app goes, and installs its connector:
+
+```json
+{
+  "id": "shop",
+  "deploy": { "target": "cloudflare", "group": "shop" }
+}
+```
+
+- `target`: `static` (`dist/` on any host, nothing to publish) or `cloudflare`. `group`: the apps
+  of one group go out together, each under its Vite `base`; by default the app's `id`.
+- `fudic build` also prepares each group and checks it; `fudic preview` serves it as its platform
+  would; `fudic deploy` builds and publishes every group, `--project <app>` only that app's,
+  `--dry-run` everything but the publishing.
+- Publishing is the user's, with their own session of the platform: never run `fudic deploy` for
+  them.
+- Source maps go out only as `build.sourcemap` of `vite.config.ts` says, the framework's runtime
+  under `/_fudic/` included: none by default; `true`, beside each file and named in it; `'hidden'`,
+  beside it and not named (for an error reporter); `'inline'`, inside it. A map carries the whole
+  source: with `true`, anyone can read it.
+
+On Cloudflare a group is one Worker with static files: Cloudflare serves every file from its cache
+(with its `ETag` and `304`, also on `workers.dev`) and calls the Worker for the rest. On the user's own
+domain, zone features that rewrite HTML (Email Obfuscation, Automatic HTTPS Rewrites, Rocket Loader)
+make Cloudflare drop the `ETag`: they go off in its zone, or "Respect Strong ETags" in a Cache Rule.
+
+- `wrangler.jsonc` beside `fudic.json` (`wrangler.<group>.jsonc` at the workspace root for a group
+  named apart) is the user's: routes, `vars`, their own bindings, `compatibility_date`. fudic writes
+  `name`, `main`, `assets`, `upload_source_maps` (true only with `build.sourcemap`) and
+  `FUDIC_UPLOADS` itself (`FUD1611`).
+- Read settings and secrets with `process.env.X`: it works the same in Node and in the Worker.
+  Other bindings with `import { env } from 'cloudflare:workers'`; in `fudic dev` and the tests it
+  is Wrangler's simulation of the same file.
+- Server code reads nothing from the disk while serving: a Worker has none. What it needs, it
+  `import`s, and it goes in the build (`FUD1616` names the file and line that does not bundle).
+- Uploads wait in R2 (`<group>-uploads`, created by `fudic deploy`); the handler gets a `File` that
+  reads when used. The plan's limits go in `"deploy": { "cloudflare": { "limits": { "body": "100mb",
+  "workerSize": "3mb", "files": 20000 } } }`, the free plans' by default (`FUD1613`, `FUD1617`,
+  `FUD1618`).
+
 ## Translations, briefly
 
 `"locales": ["en", "es"]` and `"site": "https://example.com"` in `fudic.json` build each page

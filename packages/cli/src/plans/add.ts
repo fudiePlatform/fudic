@@ -8,7 +8,7 @@
  */
 
 import { HTTP_FILE, LAYOUTS_DIR } from '@fudic/conventions';
-import { FUD0455 } from '@fudic/diagnostics';
+import { FUD0448, FUD0455 } from '@fudic/diagnostics';
 import { joinPosix } from '../paths.js';
 import { parseFud } from '../parse.js';
 import { targetChange } from '../project.js';
@@ -19,6 +19,8 @@ import { librarySpecifier } from '../workspace/link.js';
 import { MODULES, dependOn, dependOnModules, fudicVersionOf, installFor, projectName, withoutDependency } from '../workspace/modules.js';
 import { GUIDE_PACKAGE } from './guide-files.js';
 import { planAgent } from './agent.js';
+import { planAddTarget } from './target.js';
+import { AVAILABLE_TARGETS, connectorFor } from '@fudic/deploy/host';
 import { resolveTarget, type Target } from '../workspace/target.js';
 import { nodeReadIo, walkFiles, walkFud, type ReadIo } from '../io.js';
 import { EMPTY_PLAN, type AddOptions, type FileChange, type Plan } from '../types.js';
@@ -26,11 +28,25 @@ import { EMPTY_PLAN, type AddOptions, type FileChange, type Plan } from '../type
 export function planAdd(module: string, opts: AddOptions, io: ReadIo = nodeReadIo()): Promise<Plan> {
   // Not a module: the file where a coding agent finds the MCP server (CLI-20).
   if (module === 'agent') return planAgent(opts.agent, opts, io);
+  // Not a module either: where the app is deployed (SDD-92 §3.6).
+  if (AVAILABLE_TARGETS.includes(module)) return planAddTarget(module, opts, io);
   const resolved = resolveTarget(opts, io);
   if (resolved.target === undefined) return Promise.resolve({ ...EMPTY_PLAN, errors: resolved.errors });
   const target = resolved.target;
   const pkg = MODULES[module];
-  return Promise.resolve(pkg === undefined ? addLibrary(module, target, opts, io) : addModule(module, pkg, target, opts, io));
+  if (pkg !== undefined) return Promise.resolve(addModule(module, pkg, target, opts, io));
+  return addOther(module, target, opts, io);
+}
+
+/** A connector someone else wrote, installed in the project and named by its package; else a library. */
+async function addOther(module: string, target: Target, opts: AddOptions, io: ReadIo): Promise<Plan> {
+  const found = await connectorFor(module, target.path);
+  // A connector, or one for another contract: `add` says which (FUD1630).
+  if ('connector' in found || found.otherContract) return planAddTarget(module, opts, io);
+  if (opts.group !== undefined) {
+    return { ...EMPTY_PLAN, errors: [FUD0448({ problem: 'unknown-flag', name: 'group' })] };
+  }
+  return addLibrary(module, target, opts, io);
 }
 
 function addModule(module: string, pkg: string, target: Target, opts: AddOptions, io: ReadIo): Plan {

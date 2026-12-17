@@ -122,7 +122,7 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains; preload</code></
 
 <h2 id="early-hints">En el 103</h2>
 
-<p>La respuesta <code>103</code> que se adelanta a la página lleva solo la CSP y <code>Referrer-Policy</code>, con el mismo nonce que la página, o los mismos hashes si se pintó en el build: son las que deciden si el navegador puede descargar lo que se le anuncia (<a href="/docs/routing/early-hints">Early hints</a>).</p>
+<p>La respuesta <code>103</code> que se adelanta a la página lleva solo la CSP y <code>Referrer-Policy</code>, con el mismo nonce que la página: son las que deciden si el navegador puede descargar lo que se le anuncia (<a href="/docs/routing/early-hints">Early hints</a>). Una página pintada en el build lleva su política dentro, en un <code>&lt;meta&gt;</code>, y su <code>103</code> lleva la cabecera que comparten todas esas páginas (<a href="/docs/security/csp#hashes">La CSP</a>).</p>
 
 <h2 id="details">Detalles</h2>
 

@@ -136,6 +136,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0725({ file: F, problem: 'guide', reason: '"sheet" or "pieces" is missing' }), 'fudic.json "guide" must be { "sheet": "guide.css" } (a whole guide) or { "pieces": "src/guide" } (files that replace the guide\'s), with an optional "icon" and paths inside the project: "sheet" or "pieces" is missing'],
   [c.FUD0725({ file: F, problem: 'early-hints' }),'fudic.json "earlyHints" must be true or false'],
   [c.FUD0725({ file: F, problem: 'css' }), 'fudic.json "css" must be "inline" (the CSS inside the page) or "link" (a file per sheet)'],
+  [c.FUD0725({ file: F, problem: 'deploy', reason: 'it is not an object' }), 'fudic.json "deploy" must be { "target": "<target>", "group"?: "name", "<target>"?: { … } }: it is not an object'],
   [c.FUD0740({ file: F, name: 'theme', entry: 'x.css', problem: 'missing' }), '"x.css" does not exist.'],
   [c.FUD0740({ file: F, name: 'theme', entry: 'x.css', problem: 'unreadable', reason: 'EISDIR' }), 'could not be read: EISDIR'],
   [c.FUD0741({ file: F, where: 'project', name: 'theme' }), 'is both in "globalStyles" and in "styles"'],
@@ -399,6 +400,77 @@ describe('SDD-89: the open guide', () => {
     expect(d).toMatchObject({ severity: 'error', code: 'FUD1595' });
     expect(d.message).toContain('name them');
     expect(d.message).toContain('--all');
+  });
+});
+
+describe('publishing (SDD-92 §3.9)', () => {
+  it('FUD1610: no app with deploy, or one that deploys to static', () => {
+    expect(c.FUD1610({ reason: 'none' })).toMatchObject({ code: 'FUD1610', severity: 'error' });
+    expect(c.FUD1610({ reason: 'none' }).message).toContain('found no app with "deploy" in its fudic.json: add one with `fudic add <target>`');
+    expect(c.FUD1610({ reason: 'static', app: 'tienda' }).message).toBe(
+      'tienda deploys to "static": its dist/ is ready for any file server, and there is nothing for fudic deploy to publish',
+    );
+  });
+
+  it('FUD1614 names the group, the base and both apps', () => {
+    const d = c.FUD1614({ group: 'g', base: '/', apps: ['a', 'b'] });
+    expect(d).toMatchObject({ code: 'FUD1614', severity: 'error' });
+    expect(d.message).toBe('a and b go out together in group "g" and both live at "/": give one of them another base');
+  });
+
+  it('FUD1615 says what is missing and the command that installs it', () => {
+    const d = c.FUD1615({ target: 'cloudflare', missing: '@fudic/cloudflare', install: 'fudic add cloudflare' });
+    expect(d).toMatchObject({ code: 'FUD1615', severity: 'error' });
+    expect(d.message).toBe('deploying to "cloudflare" needs @fudic/cloudflare, which the project does not have: run `fudic add cloudflare`');
+  });
+
+  it('FUD1620 says the header, both values and the pattern', () => {
+    const d = c.FUD1620({ header: 'X-A', page: '1', asset: '2', pattern: '/**' });
+    expect(d).toMatchObject({ code: 'FUD1620', severity: 'error' });
+    expect(d.message).toContain('X-A is "1" in page.headers and "2" in assets.headers (/**)');
+  });
+});
+
+describe('the contract of a connector (SDD-94 §3.5)', () => {
+  it('FUD1630: the package, its version, both numbers and what to update', () => {
+    const lower = c.FUD1630({ name: '@acme/fudic-host', version: '1.2.0', contract: 0, expected: 1 });
+    expect(lower).toMatchObject({ code: 'FUD1630', severity: 'error' });
+    expect(lower.message).toBe('connector @acme/fudic-host 1.2.0 speaks contract 0 and this fudic speaks 1: update @acme/fudic-host');
+    expect(c.FUD1630({ name: 'x', version: '', contract: 2, expected: 1 }).message).toBe('connector x speaks contract 2 and this fudic speaks 1: update fudic');
+  });
+
+  it('FUD1631: the environment, the file and the ones it declares', () => {
+    const d = c.FUD1631({ env: 'staging', file: 'wrangler.jsonc', declared: ['dev', 'qa'] });
+    expect(d).toMatchObject({ code: 'FUD1631', severity: 'error' });
+    expect(d.message).toBe('environment "staging" is not declared in wrangler.jsonc: it declares dev, qa');
+    expect(c.FUD1631({ env: 'staging', file: 'wrangler.jsonc', declared: [] }).message).toBe(
+      'environment "staging" is not declared in wrangler.jsonc: it declares none; add it under "env"',
+    );
+  });
+
+  it('FUD0447 and FUD1615 say connector', () => {
+    expect(c.FUD0447({ target: 'netlifyy', available: ['static', 'cloudflare'] }).message).toContain("connector 'netlifyy' is not available");
+    expect(c.FUD1615({ target: 'cloudflare', missing: '@fudic/cloudflare', install: 'fudic add cloudflare' }).message).not.toContain('adapter');
+  });
+});
+
+describe('the Cloudflare connector (SDD-92 §3.9)', () => {
+  it('FUD1612: too many rules, or a line too long', () => {
+    expect(c.FUD1612({ problem: 'rules', group: 'g', rules: 101, max: 100 }).message).toContain('need 101 rules in _headers, and Cloudflare takes 100');
+    expect(c.FUD1612({ problem: 'line', group: 'g', pattern: '/*', length: 2001, max: 2000 }).message).toContain('a header of /* in group "g" is a line of 2001 characters');
+    expect(c.FUD1612({ problem: 'order', group: 'g', path: '/2fa', header: 'link', more: 0 }).message).toContain('would send /2fa another link: give');
+    expect(c.FUD1612({ problem: 'order', group: 'g', path: '/2fa', header: 'link', more: 2 }).message).toContain('would send /2fa another link (and 2 more): give');
+  });
+
+  it('FUD1621 names the group and the files its apps read', () => {
+    const d = c.FUD1621({ group: 'shop', files: ['a/wrangler.jsonc', 'b/wrangler.jsonc'] });
+    expect(d).toMatchObject({ code: 'FUD1621', severity: 'error' });
+    expect(d.message).toBe('the apps of group "shop" read different Wrangler files (a/wrangler.jsonc, b/wrangler.jsonc): a group has one, wrangler.shop.jsonc where its apps meet');
+  });
+
+  it('FUD1618: too many files, or one too big', () => {
+    expect(c.FUD1618({ problem: 'count', group: 'g', files: 3, max: 2 }).message).toContain('group "g" has 3 files, and a version takes 2');
+    expect(c.FUD1618({ problem: 'size', group: 'g', file: '/a.mp4', size: 26 * 1048576, max: 25 * 1048576 }).message).toContain('/a.mp4 of group "g" is 26 MiB');
   });
 });
 

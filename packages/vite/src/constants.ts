@@ -203,6 +203,9 @@ export const FUNCTIONS_FILE = 'functions.mjs';
  */
 export const SERVER_FILE = 'server.mjs';
 
+/** The app as built, for any server or deploy adapter, inside `EDGE_DIR` (SDD-92 §3.2). */
+export const DEPLOY_FILE = 'deploy.json';
+
 /** The id of the module the edge pass builds `FUNCTIONS_FILE` from. */
 export const FUNCTIONS_ID = '\0fudic:functions';
 

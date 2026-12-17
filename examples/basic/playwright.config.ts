@@ -73,6 +73,10 @@ export default defineConfig({
       use: { baseURL: 'http://localhost:5273' },
     },
     { name: 'nosw', testMatch: [THREE_WAY, HEADERS, CREATE], use: { baseURL: 'http://localhost:4273' } },
+    // The same build as `preview`, served as Cloudflare serves it (SDD-92 criteria 26, 27): its files
+    // from Cloudflare's, the rest by the Worker, through `fudic preview` and `wrangler dev`. The
+    // whole preview suite, and the concurrency one too: a Worker answers two requests at once.
+    { name: 'cloudflare', use: { baseURL: 'http://localhost:4473' } },
   ],
   webServer: [
     {
@@ -88,6 +92,14 @@ export default defineConfig({
       url: 'http://localhost:5273/fudic-routes.json',
       reuseExistingServer: true,
       timeout: 60_000,
+    },
+    {
+      // This repository's CLI, as `fudic preview` runs for an app with `deploy`: the group prepared
+      // from the build and served by `wrangler dev`, behind the proxy.
+      command: 'node ../../packages/cli/dist/bin.js preview --port 4473',
+      url: 'http://localhost:4473/',
+      reuseExistingServer: true,
+      timeout: 180_000,
     },
     {
       command: 'vite preview --config nosw/vite.config.ts --port 4273 --strictPort',

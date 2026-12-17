@@ -63,10 +63,12 @@ cd my-app</code></pre>
 # The 103 Early Hints carry only the Content-Security-Policy and the Referrer-Policy.
 # &#123;nonce&#125;: fudic proves its own scripts and styles with it. A page painted per request gets a new
 # nonce on each response; a prerendered page, their hashes, so it is the same on every visit (a 304).
+# 'unsafe-inline' beside them is only for browsers older than nonces: the rest ignore it, and fudic
+# drops it from a prerendered page with no script to hash.
 
 Content-Security-Policy:
   default-src 'none'
-  script-src 'self' 'nonce-&#123;nonce&#125;'
+  script-src 'self' 'nonce-&#123;nonce&#125;' 'unsafe-inline'
   style-src 'self' 'nonce-&#123;nonce&#125;'
   style-src-attr 'unsafe-inline'
   img-src 'self' data:
@@ -148,7 +150,7 @@ Permissions-Policy: camera=(), geolocation=()</code></pre>
 
 <p>Guarda. La terminal de <code>fudic dev</code> lo dice:</p>
 
-<pre class="output"><code>  my-app   page.headers:28:21 - error FUD1543: Permissions-Policy does not accept "camera=none": expected camera=() to allow it nowhere
+<pre class="output"><code>  my-app   page.headers:30:21 - error FUD1543: Permissions-Policy does not accept "camera=none": expected camera=() to allow it nowhere
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD1543</code></pre>
 
 <p>Dentro de los paréntesis solo caben <code>*</code>, <code>self</code>, <code>src</code> y orígenes entre comillas dobles. El navegador descarta lo que no entiende, así que <code>camera=none</code> no apagaría la cámara. Mientras el error siga, <code>fudic dev</code> sirve la página sin esa línea: repite el <code>curl</code> y <code>permissions-policy</code> ya no sale. El editor subraya <code>camera=none</code> con el mismo error, y la bombilla ofrece «Explain FUD1543». <code>npx fudic build</code> también se para en él, así que un valor que no vale nunca llega a producción. Vuelve a escribir <code>camera=()</code> y guarda.</p>
@@ -172,19 +174,19 @@ npx fudic preview --https</code></pre>
 
 <pre class="output"><code>HTTP/2 200
 vary: Origin, Accept-Encoding
-content-security-policy: default-src 'none'; script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA='; …
+content-security-policy: script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
 content-type: text/html; charset=utf-8
 cross-origin-embedder-policy: credentialless
 cross-origin-opener-policy: same-origin
 cross-origin-resource-policy: same-origin
-etag: "bwfSb3oED7L5f9le833-eAPojeh"
+etag: "kg4GEiOeKbzls6ztAskOPv_JKK-"
 link: &lt;/assets/inter-tight-wght-400-600-2y8XCkcG.woff2&gt;; rel=preload; as=font; type="font/woff2"; crossorigin, …
 permissions-policy: camera=(), geolocation=()
 referrer-policy: strict-origin-when-cross-origin
 x-content-type-options: nosniff
-date: Fri, 11 Dec 2026 08:24:32 GMT</code></pre>
+date: Thu, 17 Dec 2026 13:30:26 GMT</code></pre>
 
-<p>La CSP sale, porque esto es el build. <code>strict-transport-security</code> le dice al navegador que, durante dos años, entre solo por HTTPS, también en los subdominios. Por HTTP no tendría sentido, porque cualquiera en medio podría quitarla, así que Fudic solo la manda por HTTPS. Y aquí tampoco sale, aunque sea HTTPS: Fudic no la manda a tu propia máquina, porque el navegador la guardaría para todos los puertos de <code>localhost</code> y <code>fudic dev</code>, que va por HTTP, dejaría de abrirse. Con tu dominio sí sale, y lo ves en <a href="/tutorials/observatory">Medir con HTTP Observatory</a>. Qué hace cada cabecera, y las que pone Fudic por su cuenta, está en <a href="/docs/security/headers">Las cabeceras</a>.</p>
+<p>La CSP sale, porque esto es el build. La portada se pinta en el build, así que lleva su política completa en un <code>&lt;meta&gt;</code> dentro de la página, y la cabecera es una segunda política, corta: lo cuenta <a href="/tutorials/csp">Content Security Policy</a>. <code>strict-transport-security</code> le dice al navegador que, durante dos años, entre solo por HTTPS, también en los subdominios. Por HTTP no tendría sentido, porque cualquiera en medio podría quitarla, así que Fudic solo la manda por HTTPS. Y aquí tampoco sale, aunque sea HTTPS: Fudic no la manda a tu propia máquina, porque el navegador la guardaría para todos los puertos de <code>localhost</code> y <code>fudic dev</code>, que va por HTTP, dejaría de abrirse. Con tu dominio sí sale, y lo ves en <a href="/tutorials/observatory">Medir con HTTP Observatory</a>. Qué hace cada cabecera, y las que pone Fudic por su cuenta, está en <a href="/docs/security/headers">Las cabeceras</a>.</p>
 
 <h2 id="solution">Solución</h2>
 

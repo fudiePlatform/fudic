@@ -57,6 +57,7 @@
     "@fudic/api": "workspace:*",
     "@fudic/compiler": "workspace:*",
     "@fudic/config": "workspace:*",
+    "@fudic/deploy": "workspace:*",
     "@fudic/diagnostics": "workspace:*",
     "@fudic/conventions": "workspace:*",
     "@fudic/i18n": "workspace:*",

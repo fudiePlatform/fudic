@@ -48,7 +48,7 @@
   </tbody>
 </table>
 
-<p>Los demás argumentos (<code>uses</code>, <code>id</code>, <code>layout</code>, <code>sw</code>, <code>target</code>, <code>locale</code>) son las opciones de <a href="/docs/cli/new"><code>fudic new</code></a>, con el mismo nombre: <code>sw: true</code> es <code>--sw</code>, y la app empieza con Service Worker. Sin él, <code>fudic_generate</code> con <code>kind: "sw"</code> se lo añade después.</p>
+<p>Los demás argumentos (<code>uses</code>, <code>id</code>, <code>layout</code>, <code>sw</code>, <code>target</code>, <code>locale</code>) son las opciones de <a href="/docs/cli/new"><code>fudic new</code></a>, con el mismo nombre: <code>sw: true</code> es <code>--sw</code>, y la app empieza con Service Worker. Sin él, <code>fudic_generate</code> con <code>kind: "sw"</code> se lo añade después. <code>target: "cloudflare"</code> deja la app lista para publicarse en Cloudflare, como <a href="/mcp/tools/add"><code>fudic_add</code></a> con ese destino.</p>
 
 <h2 id="example">Ejemplo</h2>
 
