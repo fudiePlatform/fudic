@@ -360,3 +360,15 @@ En `@fudic/cli`, `@fudic/mcp` y `@fudic/vite`, lo nuevo al 100 % y el resto sin 
   `basic-uploads-staging`, las `vars` del entorno y los ficheros. La versión sale de la línea
   `Current Version ID:` de Wrangler, y `undo` es `npx wrangler rollback --name <worker>`, que sin
   id vuelve a la versión anterior.
+- **El conector de ejemplo, como quedó.** En vez de `headers.json` con el plan, `prepare` escribe
+  `files.json`: cada URL que se sirve como fichero, con su fichero y sus cabeceras, ya resueltas con
+  `headersAt`. Así el servidor de la carpeta (`serve.mjs`, en `runtime/` del paquete) no importa
+  nada de fudic para los ficheros. `function.mjs` importa `@fudic/server` y el `server.mjs` de cada
+  app por su URL de fichero en el proyecto: la carpeta publicada sirve en la máquina que la publicó,
+  y así lo dice la página. `deploy` deja en la carpeta `start.mjs` (sirve la versión de `current`)
+  y `undo.mjs` (vuelve a la anterior), y no da URLs: no hay ninguna hasta que alguien arranca
+  `start.mjs`. La app de prueba es `examples/connector-folder/demo`, en el workspace, y publica en
+  su propia carpeta `published/`, ignorada por git. Probado a mano con la CLI del repo: `add` (con
+  la línea de conector de terceros), `build`, `preview` (`200` con `ETag`, `304`, la página de cada
+  petición con nonce, `404`), `deploy --dry-run`, dos `deploy` (el secreto solo en el primero),
+  `--json`, `--env staging`, `undo.mjs` y `start.mjs` sirviendo la carpeta.

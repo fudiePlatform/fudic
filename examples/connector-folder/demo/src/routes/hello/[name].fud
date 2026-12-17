@@ -1,0 +1,9 @@
+<link rel="layout" href="../../layouts/_layout.fud">
+<link rel="server" href="./[name].fudapi">
+
+<head>
+  <title>Hello, @data.name</title>
+</head>
+
+<h1>Hello, @data.name</h1>
+<p>This page is painted on every request, by the connector's function.</p>

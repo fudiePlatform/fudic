@@ -5,7 +5,7 @@
 > `@fudic/vite` · `examples/connector-folder` (nuevo) · la web de fudic
 > **Rama:** propia, en un worktree aislado: desde `main` si SDD-92 ya está fundida, si no desde su
 > rama; commit y push por fase.
-> **Progreso:** 10 / 20 — `Listo` (2026-12-17).
+> **Progreso:** 12 / 20 — `Listo` (2026-12-17).
 >
 > **Orden.** Primero el contrato con su nombre y su número (fase 1), porque todo lo demás lo usa.
 > Después lo que se añade: entornos, deshacer y `--json` (fase 2). Después el conector de ejemplo
@@ -41,10 +41,10 @@
 
 ## Fase 3 — `examples/connector-folder`
 
-- [ ] **11. El paquete** con umbrales al 100 % y `coverage.include: ['src/**/*.ts']`: `prepare`,
+- [x] **11. El paquete** con umbrales al 100 % y `coverage.include: ['src/**/*.ts']`: `prepare`,
   `preview`, `deploy` (versiones, `current`, entornos, secreto una vez, `undo`, `dryRun`),
   `scaffold`, `external`, `devAliases`, el `maxFiles` con `FUD1622`; tests con un `DeployIo` falso.
-- [ ] **12. Su app de prueba de punta a punta** (criterio 7): `add`, `build`, `preview` con `200`,
+- [x] **12. Su app de prueba de punta a punta** (criterio 7): `add`, `build`, `preview` con `200`,
   `ETag`, `304` y una ruta de servidor; `deploy` dos veces, `--env`, `undo`, `--dry-run`; en el
   workflow `close`.
 

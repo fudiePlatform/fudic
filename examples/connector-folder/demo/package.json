@@ -1,0 +1,25 @@
+{
+  "name": "@fudic/example-connector-demo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The app fudic-connector-folder is tried with: a page painted at build and one painted on every request.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fudic/core": "workspace:*",
+    "@fudic/dom": "workspace:*",
+    "@fudic/http": "workspace:*",
+    "@fudic/ssr": "workspace:*",
+    "@fudic/transport": "workspace:*"
+  },
+  "devDependencies": {
+    "@fudic/server": "workspace:*",
+    "@fudic/vite": "workspace:*",
+    "fudic-connector-folder": "workspace:*",
+    "vite": "8.0.16"
+  }
+}

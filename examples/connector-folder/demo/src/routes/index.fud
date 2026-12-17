@@ -1,0 +1,9 @@
+<link rel="layout" href="../layouts/_layout.fud">
+
+<head>
+  <title>Published to a folder</title>
+</head>
+
+<h1>Published to a folder</h1>
+<p>This page was painted at build: the folder serves it as a file, with its ETag.</p>
+<p><a href="/hello/ana">A page painted on every request</a></p>
