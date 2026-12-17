@@ -31,7 +31,9 @@ jobs:
           ENV_NAME: ${{ inputs.env }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Also when Publish fails: with --json the error is in this file, not in the log.
       - name: What was published
+        if: always()
         run: cat "$RUNNER_TEMP/deployed.json"
       - name: Every URL answers
         run: jq -r '.groups[].urls[]' "$RUNNER_TEMP/deployed.json" | xargs -n1 curl -fsS -o /dev/null
