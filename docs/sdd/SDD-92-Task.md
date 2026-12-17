@@ -5,7 +5,7 @@
 > `@fudic/cloudflare` (nuevo) · `@fudic/config` · `@fudic/cli` · `@fudic/mcp` · `@fudic/diagnostics` ·
 > la web de fudic · documentación y un tutorial
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 46 / 49 — `Listo` (2026-12-10).
+> **Progreso:** 47 / 49 — `Listo` (2026-12-10).
 >
 > **Orden.** Primero lo que vale para cualquier host: la página `ssg` terminada en el build y el
 > servidor que solo lleva lo que se pinta en cada petición (fase 1). Después lo común a todo
@@ -151,17 +151,11 @@
   `csp` y `security-headers` rehechos con la CSP en `<meta>` y la cabecera corta; `observatory`,
   revisado sin cambios (la CSP sigue sumando 10). Salió el hallazgo 153 (`EBUSY` al preparar con
   la preview en marcha), arreglado.
-- [ ] **49. Las suites y el cierre**: `@fudic/deploy` y `@fudic/cloudflare` al 100 %; el resto sin
+- [x] **49. Las suites y el cierre**: `@fudic/deploy` y `@fudic/cloudflare` al 100 %; el resto sin
   bajar y lo nuevo al 100 %; `pnpm typecheck` y `pnpm build`; los hallazgos en
-  `hallazgos-fudic.md`; `INDEX.md` y el SDD en `Hecho`.
-  **Notas**: todo lo de 2026-12-17 está en §8.2 de la SDD (orden de `_headers`, mapas del runtime
-  por `build.sourcemap` y en la huella, runtime fundido solo de la carpeta común, `'unsafe-inline'`
-  en la plantilla, cabecera estricta de las páginas terminadas, Wrangler sin `peer`, rutas
-  relativas en las salidas, `.gitignore`). Suites que se tocaron y pasan en local: `deploy` y
-  `cloudflare` al 100 %, `cli`, `vite` (entera), `transport`, `server`, `config`, `diagnostics`,
-  `mcp`, `language-server`. Falta la suite completa en el workflow `close` (no en local). La web
-  publicada en `fudic.pedrohurt.workers.dev` lleva todo menos los últimos textos de `docs/security/csp`
-  y `cli/add` (publicar de nuevo al cerrar). Lighthouse en producción: 0 avisos de CSP y 0 errores de
-  consola; Observatory local: la CSP con +10 (la redirección necesita la lista de precarga real,
-  que no se pudo bajar en la sesión; comprobarlo en la web de Observatory). Las tareas 45 y 46
-  siguen aparcadas hasta el dominio propio.
+  `hallazgos-fudic.md`. Hecho (2026-12-17): el workflow `close` completo en verde (run 50076033487,
+  `scope=all`), tras arreglar tres tests que esperaban la cabecera antigua de las páginas terminadas.
+  El hallazgo 153, arreglado y anotado en `hallazgos-fudic.md` y `hallazgos-por-paquete.md`. En la
+  misma sesión: conectores de cualquiera (`FUD1622`, `FUD1623`, «Escribir un conector») y el `ETag`
+  de `workers.dev` medido (§8.2). La web, publicada de nuevo con todo. **La SDD sigue en `Listo`**:
+  pasa a `Hecho` con las tareas 45 y 46, aparcadas hasta el dominio propio.
