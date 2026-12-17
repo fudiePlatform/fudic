@@ -186,6 +186,8 @@ export interface ScaffoldPlan {
   readonly types: readonly string[];
   /** Packages whose install scripts must run: pnpm's `allowBuilds` (Wrangler's `esbuild`, `workerd`). */
   readonly allowBuilds: readonly string[];
+  /** What git must not keep, in the `.gitignore` of `dir`: the platform's local secrets and state. */
+  readonly ignored: { readonly dir: string; readonly entries: readonly string[] };
 }
 
 /** A deploy adapter: `@fudic/<target>` exports one as `adapter`. */

@@ -37,11 +37,14 @@ export function scaffoldPlan(project: ScaffoldInput): ScaffoldPlan {
     '}',
     '',
   ].join('\n');
+  const file = wranglerFileFor(project);
   return {
-    files: [{ path: wranglerFileFor(project), content }],
+    files: [{ path: file, content }],
     devDependencies: { '@fudic/cloudflare': OWN_VERSION, wrangler: WRANGLER_VERSION },
     types: [TYPES_FILE],
     // Wrangler's binaries come from install scripts, which pnpm runs only when allowed.
     allowBuilds: ['esbuild', 'workerd'],
+    // Beside the Wrangler file: the secrets of `wrangler dev` and what it keeps between runs.
+    ignored: { dir: dirname(file), entries: ['.dev.vars*', '.wrangler/'] },
   };
 }

@@ -60,6 +60,7 @@ export const adapter = {
       devDependencies: { '@fudic/cloudflare': '0.0.1', wrangler: '4.172.1' },
       types: ['worker-configuration.d.ts'],
       allowBuilds: ['esbuild', 'workerd'],
+      ignored: { dir: project.root, entries: ['.dev.vars*', '.wrangler/'] },
     };
   },
 };
@@ -380,6 +381,20 @@ describe('fudic add <target> (criterion 33)', () => {
     // Wrangler's binaries come from install scripts: allowed in the pnpm-workspace.yaml pnpm reads.
     expect(fs.at('pnpm-workspace.yaml')).toBe('allowBuilds:\n  esbuild: true\n  workerd: true\n');
     expect(ran.out).toContain('esbuild, workerd allowed to build in pnpm-workspace.yaml');
+    // The platform's local secrets and state, out of git.
+    expect(fs.at('.gitignore')).toBe('.dev.vars*\n.wrangler/\n');
+    expect(ran.out).toContain('.dev.vars*, .wrangler/ ignored by git in .gitignore');
+  });
+
+  it('a .gitignore of the app gets what it lacks, once, after what it has', async () => {
+    const { fs, root } = appFs({ id: 'demo' }, { '.gitignore': 'node_modules/\n.wrangler/' });
+    installAdapter(root);
+    expect((await cli(fs, 'add', 'cloudflare')).code).toBe(0);
+    expect(fs.at('.gitignore')).toBe('node_modules/\n.wrangler/\n.dev.vars*\n');
+    // A second add finds both: nothing to add.
+    const again = await cli(fs, 'add', 'cloudflare');
+    expect(again.out).not.toContain('ignored by git');
+    expect(fs.at('.gitignore')).toBe('node_modules/\n.wrangler/\n.dev.vars*\n');
   });
 
   it('an app alone with a settings-only pnpm-workspace.yaml is not a workspace: wrangler.jsonc beside it, allowBuilds added there', async () => {

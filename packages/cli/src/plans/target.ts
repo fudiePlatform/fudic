@@ -10,7 +10,7 @@
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { adapterFor, parseJsonc, type Adapter } from '@fudic/deploy';
-import { joinPosix, relativeTo } from '../paths.js';
+import { joinPosix, relativeTo, toPosix } from '../paths.js';
 import { configChange, readConfigObject } from '../workspace/config-edit.js';
 import { WORKSPACE_FILE, workspaceOf, workspaceRoot } from '../workspace/discover.js';
 import { fudicVersionOf, installFor, projectName } from '../workspace/modules.js';
@@ -90,6 +90,19 @@ export function allowBuildsChange(dir: string, packages: readonly string[], cwd:
   return result === lines.join('\n') ? undefined : { kind: 'modify', path, contents: result, before };
 }
 
+/** The `.gitignore` of `dir` with `entries` it lacks; `undefined` when it has them all. */
+export function gitignoreChange(dir: string, entries: readonly string[], cwd: string, io: ReadIo): FileChange | undefined {
+  const file = joinPosix(dir, '.gitignore');
+  const path = relativeTo(cwd, file);
+  if (!io.exists(file)) return entries.length === 0 ? undefined : { kind: 'create', path, contents: `${entries.join('\n')}\n` };
+  const before = io.read(file);
+  const has = new Set(before.split(/\r?\n/u).map((line) => line.trim()));
+  const missing = entries.filter((entry) => !has.has(entry));
+  if (missing.length === 0) return undefined;
+  const sep = before.length === 0 || before.endsWith('\n') ? '' : '\n';
+  return { kind: 'modify', path, contents: `${before}${sep}${missing.join('\n')}\n`, before };
+}
+
 export async function planAddTarget(name: string, opts: AddOptions, io: ReadIo): Promise<Plan> {
   const resolved = resolveTarget(opts, io);
   if (resolved.target === undefined) return { ...EMPTY_PLAN, errors: resolved.errors };
@@ -136,6 +149,11 @@ export async function planAddTarget(name: string, opts: AddOptions, io: ReadIo):
   if (builds !== undefined) {
     changes.push(builds);
     lines.push(`  ${scaffold.allowBuilds.join(', ')} allowed to build in ${builds.path}`);
+  }
+  const ignored = gitignoreChange(toPosix(scaffold.ignored.dir), scaffold.ignored.entries, opts.cwd, io);
+  if (ignored !== undefined) {
+    changes.push(ignored);
+    lines.push(`  ${scaffold.ignored.entries.join(', ')} ignored by git in ${ignored.path}`);
   }
   return {
     ...EMPTY_PLAN,

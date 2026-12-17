@@ -125,6 +125,8 @@ describe('scaffold (criteria 32, 33)', () => {
     expect(plan.types).toEqual([TYPES_FILE]);
     // Wrangler's binaries come from these install scripts.
     expect(plan.allowBuilds).toEqual(['esbuild', 'workerd']);
+    // The secrets of `wrangler dev` and its state, out of git, beside the Wrangler file.
+    expect(plan.ignored).toEqual({ dir: join('/apps/tienda'), entries: ['.dev.vars*', '.wrangler/'] });
   });
 
   it('in a workspace: always wrangler.<group>.jsonc at its root, a group of one included', () => {
