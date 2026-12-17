@@ -10,5 +10,6 @@
     "group": "fudic"
   },
   "locales": ["en", "es"],
+  "sourceLocale": "es",
   "site": "https://fudic.dev"
 }

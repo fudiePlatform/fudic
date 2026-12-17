@@ -5,27 +5,34 @@
  * compiler applies the rule to a static `href` while it compiles, by calling this same
  * function, and wraps a dynamic one in a call to it — so both follow one rule, written once.
  *
+ * The prefix goes right after the base of the app the link goes to. The apps that go out together
+ * to one origin are served each at its base, and each puts its languages after it: `/mcp/x` is
+ * `/mcp/en/x`, and `/docs/x`, of the app at `/`, is `/en/docs/x`. `bases` are those apps' bases,
+ * longest first; `['/']` for an app alone at the root.
+ *
  * Left as they are:
  * - what does not start with `/`, or starts with `//` (another origin);
- * - what already starts with a configured language: that is how a language switcher is written;
- * - what starts with `/_fudic/`: the framework's own URLs;
+ * - what is under no base of `bases`: no app of the origin serves it;
+ * - what already has a configured language after its base: that is how a language switcher is
+ *   written;
+ * - what has `_fudic/` after its base: the framework's own URLs;
  * - what has a file extension in its last segment (`/doc.pdf`).
  */
 
 import { RUNTIME_DIR } from '@fudic/conventions';
 
 /** `value` with the prefix of `locale` when the rule asks for one; anything else untouched. */
-export function $href<T>(value: T, locale: string, locales: readonly string[]): T {
-  if (typeof value !== 'string' || !localizable(value, locales)) return value;
-  // `/` becomes `/en/`, and `/about?x#y` becomes `/en/about?x#y`.
-  return `/${locale}${value}` as T;
-}
-
-function localizable(href: string, locales: readonly string[]): boolean {
-  if (!href.startsWith('/') || href.startsWith('//') || href.startsWith(`/${RUNTIME_DIR}/`)) return false;
-  const path = href.replace(/[?#].*$/su, '');
-  const first = path.split('/')[1]!;
-  if (locales.includes(first)) return false;
-  const last = path.slice(path.lastIndexOf('/') + 1);
-  return !last.includes('.');
+export function $href<T>(value: T, locale: string, locales: readonly string[], bases: readonly string[] = ['/']): T {
+  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return value;
+  const cut = value.search(/[?#]/u);
+  const path = cut === -1 ? value : value.slice(0, cut);
+  // `/mcp` is the app at `/mcp/` as much as `/mcp/` is.
+  const base = bases.find((b) => path.startsWith(b) || path === b.slice(0, -1));
+  if (base === undefined) return value;
+  const rest = path.slice(base.length);
+  const first = rest.split('/')[0]!;
+  if (locales.includes(first) || first === RUNTIME_DIR) return value;
+  if (rest.slice(rest.lastIndexOf('/') + 1).includes('.')) return value;
+  // `/` becomes `/en/`, `/about?x#y` becomes `/en/about?x#y`, `/mcp` becomes `/mcp/en/`.
+  return `${base}${locale}/${rest}${cut === -1 ? '' : value.slice(cut)}` as T;
 }

@@ -1560,6 +1560,9 @@ importers:
       '@fudic/dom':
         specifier: workspace:*
         version: link:../../../packages/dom
+      '@fudic/i18n':
+        specifier: workspace:*
+        version: link:../../../packages/i18n
       '@fudic/ssr':
         specifier: workspace:*
         version: link:../../../packages/ssr

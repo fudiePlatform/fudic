@@ -7,7 +7,8 @@
  * with the original text, silently (§4.10). `fudic translate` is the one that speaks.
  */
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { groupBases, normalizeBase, type WorkspaceIo } from '@fudic/config';
 import { join, relative } from 'node:path';
 import type { Plugin } from 'vite';
 import { localizedIo, translateScript, type LocaleCompile, type ResolveIo } from '@fudic/compiler';
@@ -199,6 +200,8 @@ export class Catalogs {
     private readonly root: string,
     readonly locales: readonly string[],
     private readonly fresh: boolean,
+    /** The bases of the apps on the app's origin, longest first: where a link takes its language. */
+    private readonly bases: readonly string[] = ['/'],
   ) {}
 
   /** The catalog of `locale`; empty when it is not there or cannot be read. */
@@ -222,6 +225,7 @@ export class Catalogs {
     return {
       locale,
       locales: this.locales,
+      bases: this.bases,
       relative: (path) => relative(this.root, path).replace(/\\/gu, '/'),
       translate: (message) => {
         const entry = Object.hasOwn(catalog, message.context) ? catalog[message.context]![message.key] : undefined;
@@ -324,6 +328,21 @@ export function redirectHtml(page: UnprefixedPage, base: string, site: string | 
     `${alternates}<link rel="alternate" hreflang="x-default" href="${at}${page.rest}">` +
     `</head><body><a href="${first}">${first}</a></body></html>\n`
   );
+}
+
+/**
+ * The bases of the apps served on the origin of the app at `root`, whose own base is `base`:
+ * the apps of its `deploy.group` in its workspace, read from disk.
+ */
+export function originBases(root: string, base: string): readonly string[] {
+  const io: WorkspaceIo = {
+    exists: existsSync,
+    read: (path) => readFileSync(path, 'utf8'),
+    // Only the folders of the workspace are listed, and only what a listing named is asked about.
+    list: (dir) => readdirSync(dir),
+    isDirectory: (path) => statSync(path).isDirectory(),
+  };
+  return groupBases(root.replace(/\\/gu, '/'), io, normalizeBase(base));
 }
 
 /** What a nested pass needs to compile one locale's graph like the host does. */

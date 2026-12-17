@@ -69,6 +69,7 @@ import {
 } from '@fudic/compiler';
 import {
   Catalogs,
+  originBases,
   LocaleIos,
   alternatesOf,
   catalogFileOf,
@@ -1125,7 +1126,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       site = project.config?.site;
       // Dev re-reads the catalogs and the files on every compile: a save is seen without a
       // restart (§4.10, criterion 34). A build reads each once.
-      catalogs = new Catalogs(root, locales, isDev);
+      // A link takes its language after the base of the app it goes to (finding 157): only the
+      // apps of a group with two languages or more need to be looked for.
+      catalogs = new Catalogs(root, locales, isDev, locales.length < 2 ? ['/'] : originBases(root, base));
       localeIos = new LocaleIos(catalogs, isDev);
       // The project's style guide (SDD-42), read here for the same reason the id is: it is
       // a property of the project, it is needed before anything is emitted, and every emit

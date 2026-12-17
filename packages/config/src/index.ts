@@ -32,6 +32,20 @@ export {
   type ProjectConfig,
 } from './read.js';
 export { tagOf } from './tag.js';
+export {
+  appBase,
+  findProjects,
+  groupBases,
+  nearestWith,
+  normalizeBase,
+  parentDir,
+  SKIPPED,
+  workspaceOf,
+  workspacePackages,
+  WORKSPACE_FILE,
+  type Project,
+  type WorkspaceIo,
+} from './workspace.js';
 export { readPolicy, ProjectPolicies, type PolicyRead, type ProjectAt } from './policy.js';
 export {
   allowedFeatures,

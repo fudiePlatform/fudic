@@ -21,12 +21,14 @@
   },
   "peerDependencies": {
     "@fudic/core": "workspace:*",
-    "@fudic/dom": "workspace:*"
+    "@fudic/dom": "workspace:*",
+    "@fudic/i18n": "workspace:*"
   },
   "devDependencies": {
     "@fudic/cli": "workspace:*",
     "@fudic/core": "workspace:*",
     "@fudic/dom": "workspace:*",
+    "@fudic/i18n": "workspace:*",
     "@fudic/ssr": "workspace:*",
     "@fudic/terms": "workspace:*",
     "@fudic/testing": "workspace:*",

@@ -116,6 +116,17 @@ describe('the catalogs it writes', () => {
     expect(entry(fs, 'en', 'app-card', 'Cerrar')?.translation).toBeUndefined();
   });
 
+  it('finding 158: with sourceLocale, the language of the code is that one, not the first', async () => {
+    const fs = project({}, JSON.stringify({ id: 'demo', kind: 'app', prefix: 'app', locales: ['en', 'es'], sourceLocale: 'es' }));
+    const plan = await translate(fs);
+    expect(entry(fs, 'es', 'app-card', 'Cerrar')?.translation).toBe('Cerrar');
+    expect(entry(fs, 'en', 'app-card', 'Cerrar')?.translation).toBeUndefined();
+    expect(plan.summary.map((s) => [s.locale, s.missing])).toEqual([
+      ['en', 2],
+      ['es', 0],
+    ]);
+  });
+
   it('where is the file, never the line, and holes keep their expression', async () => {
     const fs = project({ 'src/components/app-hello.fud': GREETING });
     await translate(fs);

@@ -11,7 +11,9 @@ stays without JavaScript, and the browser downloads only its own language.
 { "kind": "app", "locales": ["es", "en"], "site": "https://example.com" }
 ```
 
-The first locale is the language the code is written in. With two or more, every route is
+The first locale is the default one, and the language the code is written in unless
+`sourceLocale` names another: `"locales": ["en", "es"], "sourceLocale": "es"` is an app written in
+Spanish whose default language is English. With two or more, every route is
 served under its prefix (`/es/about`, `/en/about`), and `/` or a page asked without its prefix
 (`/about`) redirects to the best match of `Accept-Language`. Links that start with `/` get the
 prefix of the page they are on.

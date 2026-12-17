@@ -3081,6 +3081,10 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   traducción escapando el `&`: `&#38;lt;`, que en pantalla es «&lt;». Lo fijaban dos tests del
   propio compilador, uno a cada lado. La web tiene cientos de `&lt;`.
 - **Qué debería hacer.** Que el mensaje sea el texto que lee una persona: «<a href="/about">».
+- **Resuelto el 2026-12-17.** El mensaje se extrae con las entidades ya leídas, en el texto y en
+  los atributos, y un texto hecho solo de entidades de signos no es un mensaje
+  (`packages/compiler/test/i18n/extract.test.ts`, `localize.test.ts`). En `/en/` la web pinta
+  «<a href="/about">».
 
 ## 156. Un bloque de código traducido sale en una sola línea
 
@@ -3089,6 +3093,9 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   junta los espacios y los saltos de línea, también dentro de un `<pre>`. Su traducción sale así.
 - **Qué debería hacer.** Dentro de un `<pre>`, los espacios y los saltos de línea son parte del
   texto.
+- **Resuelto el 2026-12-17.** Dentro de un `<pre>` el mensaje solo pierde los espacios de sus dos
+  extremos, y la traducción se escribe con sus saltos de línea (`extract.test.ts`,
+  `localize.test.ts`). El `.fudspec` de «Idiomas y URLs» sale con sus líneas en `/en/`.
 
 ## 157. Un enlace a otra app del mismo dominio pierde el idioma
 
@@ -3098,6 +3105,12 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   enlaces así.
 - **Qué debería hacer.** El idioma va tras el `base` de la app a la que va el enlace. Las apps de
   un dominio son las de su `deploy.group`.
+- **Resuelto el 2026-12-17.** `$href` recibe los `base` de las apps del grupo de la app, el suyo
+  incluido, y pone el idioma tras el de la app a la que va el enlace. Un enlace que no es de
+  ninguna se queda como está. El plugin los lee del workspace con `@fudic/config`, que ahora tiene
+  la lectura del workspace que antes solo tenía la CLI (`packages/i18n/test/href.test.ts`,
+  `packages/config/test/workspace.test.ts`, `packages/vite/test/i18n.test.ts`). Desde `/en/docs/…`,
+  el pie de página lleva a `/mcp/en/` y a `/tutorials/en/`.
 
 ## 158. Con el código en un idioma que no es el primero de `locales`, `fudic translate` lo da todo por hecho y por pendiente
 
@@ -3106,6 +3119,10 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `en 6623 messages · 0 untranslated` (rellenado con el español) y `es … 6623 untranslated`.
 - **Qué debería hacer.** Saber en qué idioma está el código aunque no sea el primero, que es el
   de `/` y el de quien no pide ninguno de los otros.
+- **Resuelto el 2026-12-17.** `fudic.json` tiene `sourceLocale`, el idioma del código, uno de
+  `locales`; sin él, el primero. Otro valor es `FUD0725`. `fudic translate` da por traducido el de
+  `sourceLocale` (`packages/config/test/read.test.ts`, `packages/cli/test/translate.test.ts`). Con
+  `"sourceLocale": "es"`, la web da `en 6730 … 6730 untranslated` y `es … 0 untranslated`.
 
 ## 159. Una página sin `@code` con un enlace dinámico no compila en varios idiomas: `FUD0421`
 
@@ -3114,6 +3131,10 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   el prefijo del idioma, el compilador le añade un `@code` con el import de `$href` al principio
   del fichero, delante del `<link rel="layout">`.
 - **Qué debería hacer.** Poner el `@code` donde va: tras los `<link>` de cabecera.
+- **Resuelto el 2026-12-17.** El `@code` va tras los `<link>` del fichero; en un layout, dentro de
+  su `<head>`. Y el `@code` de un layout admite el import de `@fudic/i18n`, que su módulo escribe:
+  antes era `FUD0700`, así que un layout con un enlace dinámico tampoco compilaba en dos idiomas
+  (`packages/compiler/test/i18n/localize.test.ts`, `test/emit/layout-props.test.ts`).
 
 ## 160. Un enlace dinámico dentro de un `@snippet` rompe la página: `$href is not defined`
 
@@ -3121,19 +3142,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   is not defined`. El `pager` de `snippets/site.fud` tiene `href=@prev`: el import de `$href` va
   al fichero del snippet, pero el snippet se pinta en la página que lo usa, que no lo importa.
 - **Qué debería hacer.** Que la página que usa el snippet tenga lo que el snippet llama.
-
-## 161. `og:title` y `og:description` no se traducen
-
-- **Qué pasó.** En `/en/docs/i18n/urls`, el `<title>` y la `description` salen en inglés, y
-  `og:title` y `og:description` en español. Son el texto de la tarjeta que se ve al compartir el
-  enlace.
-- **Qué debería hacer.** Traducir también los `content` de Open Graph que son texto para una
-  persona.
-
-## 162. `fudic add i18n` deja el `lang` de un layout que viene de una librería
-
-- **Qué pasó.** `fudic add i18n` en las apps de la web. Sus layouts son de `@web/ui` y escriben
-  `<html lang="es">`: `/en/…` sale con `lang="es"`. El CLI-29 quitó el `lang` del layout de la app,
-  pero no mira los de una librería del workspace.
-- **Qué debería hacer.** Avisar del `lang` de los layouts que usa la app y que no son suyos, y
-  quitarlo si son del workspace.
+- **Resuelto el 2026-12-17.** Un fichero de snippets no recibe el import, porque no puede tener
+  `@code`. La expansión, que copia los cuerpos en la página, mira en el AST qué piezas de
+  `@fudic/i18n` llaman sin importarlas y las añade al `@code` de la página, como ya hacía con los
+  componentes de un snippet (`packages/compiler/test/snippet/expand.test.ts`). El paginador de la
+  web lleva a `/en/docs/…` desde `/en/` y a `/es/docs/…` desde `/es/`.

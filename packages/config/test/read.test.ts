@@ -210,6 +210,35 @@ describe('readProjectConfig', () => {
       expect(text.slice(d.span!.start, d.span!.end)).toBe('"locales"');
     });
 
+    describe('sourceLocale (finding 158)', () => {
+      it('is absent when the file declares none', () => {
+        const result = readProjectConfig(ROOT, io('{"locales":["en","es"]}'));
+
+        expect(result.config).not.toHaveProperty('sourceLocale');
+      });
+
+      it('is one of locales, canonical', () => {
+        const result = readProjectConfig(ROOT, io('{"locales":["en","es"],"sourceLocale":"ES"}'));
+
+        expect(result.config?.sourceLocale).toBe('es');
+        expect(result.diagnostics).toEqual([]);
+      });
+
+      it.each([
+        ['a language that is not one of locales', '"fr"', '"fr"'],
+        ['what is not a tag', '42', '"42"'],
+      ])('%s is FUD0725 problem source-locale', (_case, value, shown) => {
+        const text = `{"locales":["en","es"],"sourceLocale":${value}}`;
+        const result = readProjectConfig(ROOT, io(text));
+
+        expect(result.config).toBeNull();
+        const d = result.diagnostics[0]!;
+        expect(d.code).toBe('FUD0725');
+        expect(d.message).toBe(`fudic.json "sourceLocale" must be one of "locales" (en, es); it is ${shown}`);
+        expect(text.slice(d.span!.start, d.span!.end)).toBe('"sourceLocale"');
+      });
+    });
+
     it('a bad locales does not rescue the other fields, and adds to their diagnostics', () => {
       const result = readProjectConfig(ROOT, io('{"id":"Shop","locales":[]}'));
 

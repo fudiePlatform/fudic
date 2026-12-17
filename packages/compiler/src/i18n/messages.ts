@@ -13,7 +13,7 @@
 import { compileMessage, messageKey, shapeOf } from '@fudic/i18n';
 import { FUD1020, FUD1025 } from '@fudic/diagnostics';
 import type { RazorExpression } from '../at/index.js';
-import type { Attribute, ElementNode, HtmlContent } from '../html/index.js';
+import { decodeEntities, type Attribute, type ElementNode, type HtmlContent } from '../html/index.js';
 import type { OxcNode } from '../oxc/index.js';
 import type { Diagnostic, Span } from '../types/index.js';
 import { span as makeSpan } from '../types/index.js';
@@ -142,6 +142,8 @@ class Collector {
   readonly #calls = new Map<OxcNode, TCall>();
   readonly #diagnostics: Diagnostic[] = [];
   readonly #conflicts: Diagnostic[] = [];
+  /** How many `<pre>` the walk is inside: there, the spaces of a phrase are its text. */
+  #pre = 0;
 
   constructor(src: CallSource, view?: MessageSource) {
     this.#src = src;
@@ -209,7 +211,11 @@ class Collector {
       case 'element':
         if (translateNo(node) || node.kind === 'raw') return;
         this.#attributesOf(node);
-        this.#list(node.children);
+        if (node.name.toLowerCase() === 'pre') {
+          this.#pre += 1;
+          this.#list(node.children);
+          this.#pre -= 1;
+        } else this.#list(node.children);
         return;
       case 'if':
         for (const branch of n['branches'] as readonly { readonly body: readonly HtmlContent[] }[]) this.#list(branch.body);
@@ -286,7 +292,8 @@ class Collector {
         text = '';
       };
       for (const item of list) {
-        if (item.type === 'text') text += item.value;
+        // The text a person reads: `&lt;` is `<`, as the translation that replaces it will be.
+        if (item.type === 'text') text += decodeEntities(item.value);
         else if (item.type === 'razor-expression') {
           flush();
           out += `{${holes.name(item)}}`;
@@ -300,7 +307,8 @@ class Collector {
       flush();
       return out;
     };
-    const source = normalizeSpace(write(items));
+    // Inside a `<pre>` the spaces and the line breaks are part of what is painted.
+    const source = this.#pre > 0 ? write(items).trim() : normalizeSpace(write(items));
     const first = items[0]!;
     const last = items.at(-1)!;
     const draft: Draft = {
@@ -323,10 +331,10 @@ class Collector {
       if (!translatableAttr(el, attr)) continue;
       const parts = attr.value;
       for (const part of parts) if (part.type === 'razor-expression') this.#painted(part);
-      if (!parts.some((p) => p.type === 'attribute-text' && LETTER.test(p.value))) continue;
+      if (!parts.some((p) => p.type === 'attribute-text' && LETTER.test(decodeEntities(p.value)))) continue;
       const holes = new Holes(this.#doc);
       const source = normalizeSpace(
-        parts.map((p) => (p.type === 'attribute-text' ? escapeIcu(p.value) : `{${holes.name(p)}}`)).join(''),
+        parts.map((p) => (p.type === 'attribute-text' ? escapeIcu(decodeEntities(p.value)) : `{${holes.name(p)}}`)).join(''),
       );
       const draft: Draft = {
         context: this.#src.context,
@@ -517,7 +525,7 @@ export function isInline(node: HtmlContent): boolean {
 }
 
 function hasLetter(node: HtmlContent): boolean {
-  if (node.type === 'text') return LETTER.test(node.value);
+  if (node.type === 'text') return LETTER.test(decodeEntities(node.value));
   return node.type === 'element' && node.children.some(hasLetter);
 }
 

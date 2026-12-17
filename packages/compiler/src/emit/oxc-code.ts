@@ -244,6 +244,8 @@ export interface NeutralStatement {
   readonly anchors: readonly Anchor[];
   /** An `import` is only legal at module scope; everything else goes inside the function. */
   readonly hoisted: boolean;
+  /** The module an `import` reads, as written: `@fudic/i18n`. Absent for any other statement. */
+  readonly from?: string;
   /**
    * Whether this line REGISTERS something (SDD-38 §4.5).
    *
@@ -1713,7 +1715,9 @@ function neutralStatement(
   const value = valueImport(stmt, source, map, consumed);
   // Same as above: `valueImport` returns the verbatim text only when nothing was a type, and
   // a rebuilt import is a single line. Anchoring the statement is right in both cases.
-  return value === null ? undefined : { text: value, at, anchors: [], hoisted: true };
+  return value === null
+    ? undefined
+    : { text: value, at, anchors: [], hoisted: true, from: String((stmt['source'] as OxcNode)['value']) };
 }
 
 /**

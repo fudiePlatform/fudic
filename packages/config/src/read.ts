@@ -50,14 +50,20 @@ export interface ProjectConfig {
    */
   readonly styles: readonly NamedStyle[];
   /**
-   * The languages of the app (SDD-58), canonical BCP 47, the first one the language the code
-   * is written in. `[DEFAULT_LOCALE]` when the file declares none (SDD-71 §3.1): every app has
-   * a language, and one language has no prefix and no catalog, so its URLs are the same.
+   * The languages of the app (SDD-58), canonical BCP 47, the first one the default: the language
+   * of a page asked without a prefix by a browser that prefers none of them. `[DEFAULT_LOCALE]`
+   * when the file declares none (SDD-71 §3.1): every app has a language, and one language has no
+   * prefix and no catalog, so its URLs are the same.
    *
    * A library has none of its own — the app that compiles its `.fud` gives them its own — so
    * in a library this is read and validated as in an app, and nobody uses it.
    */
   readonly locales: readonly string[];
+  /**
+   * The language the code is written in, one of `locales`: its messages are translated as they
+   * are written. Absent when the file declares none: then it is the first of `locales`.
+   */
+  readonly sourceLocale?: string;
   /**
    * The origin the app is published at (SDD-58), like `https://example.com`, without a trailing
    * slash. What the build writes into the absolute URLs of `canonical` and `hreflang`, which
@@ -192,6 +198,7 @@ export function readProjectConfig(root: string, io: ConfigIo): ConfigResult {
   const globalStyles = readStyleMap(fields, 'globalStyles', ctx);
   const styles = readStyleMap(fields, 'styles', ctx);
   const locales = readLocales(fields, ctx);
+  const sourceLocale = readSourceLocale(fields, locales, ctx);
   const site = readSite(fields, ctx);
   const server = readFolder(fields, 'server', SERVER_DIR, ctx);
   const browser = readFolder(fields, 'browser', BROWSER_DIR, ctx);
@@ -246,6 +253,7 @@ export function readProjectConfig(root: string, io: ConfigIo): ConfigResult {
       globalStyles,
       styles,
       locales,
+      ...(sourceLocale === undefined ? {} : { sourceLocale }),
       ...(site === undefined ? {} : { site }),
       server,
       browser,
@@ -370,6 +378,21 @@ function readLocales(fields: Record<string, unknown>, ctx: Ctx): readonly string
     locales.push(canonical);
   }
   return locales;
+}
+
+/**
+ * An absent `sourceLocale` stays absent; a present one is one of `locales`, read with the same
+ * canonical spelling, so `"ES"` is `"es"`.
+ */
+function readSourceLocale(fields: Record<string, unknown>, locales: readonly string[], ctx: Ctx): string | undefined {
+  const value = fields['sourceLocale'];
+  if (value === undefined) return undefined;
+  const canonical = canonicalLocale(value);
+  if (canonical !== undefined && locales.includes(canonical)) return canonical;
+  ctx.diagnostics.push(
+    malformed({ problem: 'source-locale', value: String(value), locales }, fieldSpan(ctx.text, 'sourceLocale')),
+  );
+  return undefined;
 }
 
 /**

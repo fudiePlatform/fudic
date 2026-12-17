@@ -57,11 +57,22 @@ export interface LayoutCode {
    * reactive default does not reach the emitted module. A layout that degrades still paints.
    */
   readonly props: readonly Prop[];
+  /**
+   * Its imports of `@fudic/i18n`, verbatim: the pieces the compiler calls in a language's version
+   * of the markup (`$href`, `$message`), which the layout module writes as its own.
+   */
+  readonly i18n: readonly string[];
   readonly diagnostics: readonly Diagnostic[];
 }
 
 /** A statement that IS an exported `load`: `FUD0430` speaks for it, not `FUD0700`. */
 const LOAD_STATEMENT = new RegExp(`^(?:${EXPORTED_LOAD.source})`, 'u');
+
+/**
+ * The package of the translations: an import of it is what the version of a layout in a
+ * language brings, the pieces its markup calls, and it runs in the server render alone.
+ */
+const I18N_PACKAGE = '@fudic/i18n';
 
 /**
  * Read a layout's `@code`: its props, plus what is wrong with the rest of it.
@@ -81,8 +92,13 @@ export function layoutCodeOf(source: string, doc: LayoutDocument): LayoutCode {
   // Its lifecycle hooks are the exception, and the imports they read: both travel in the route's
   // chunk, which hydrates the page the layout is part of, and run there (`layoutHooksOf`).
   const hooked = code.client.body.length > 0;
+  const i18n: string[] = [];
   for (const statement of code.neutral) {
     if (LOAD_STATEMENT.test(statement.text)) continue;
+    if (statement.from === I18N_PACKAGE) {
+      i18n.push(statement.text);
+      continue;
+    }
     if (hooked && statement.hoisted) continue;
     diagnostics.push(
       FUD0700({ span: span(statement.at, statement.at + statement.text.length), kind: 'statement' }),
@@ -110,7 +126,7 @@ export function layoutCodeOf(source: string, doc: LayoutDocument): LayoutCode {
       declared: code.declared,
     }),
   );
-  return { props, diagnostics };
+  return { props, i18n, diagnostics };
 }
 
 /**

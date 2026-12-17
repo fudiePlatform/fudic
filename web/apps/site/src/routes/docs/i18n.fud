@@ -68,6 +68,7 @@
 
 <ul>
   <li><strong>El primero es el idioma en que está escrito el código.</strong> En este ejemplo, los textos de los <code>.fud</code> están en español, y el inglés es una traducción.</li>
+  <li><strong>Si el código está en otro, lo dice <code>sourceLocale</code>.</strong> El primero de <code>locales</code> es también el idioma por defecto: el de quien no pide ninguno de los otros. Con <code>"locales": ["en", "es"]</code> y <code>"sourceLocale": "es"</code>, el código está en español y quien llega sin preferencia ve la web en inglés.</li>
   <li><strong><code>site</code> es el origen en que se publica la app.</strong> Con dos idiomas o más, el build lo necesita para escribir las URL absolutas de cada versión (<a href="/docs/i18n/urls#alternates">Las otras versiones de una página</a>).</li>
 </ul>
 

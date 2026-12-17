@@ -46,6 +46,12 @@ export type FUD0725Problem =
       /** What is wrong with it: not an array, empty, a repeated tag or an invalid one. */
       readonly reason: string;
     }
+  /** `sourceLocale` that is not one of `locales`. */
+  | {
+      readonly problem: 'source-locale';
+      readonly value: string;
+      readonly locales: readonly string[];
+    }
   /** `site` that is not the origin of an http(s) URL (SDD-58). */
   | {
       readonly problem: 'site';
@@ -122,6 +128,8 @@ function describe(p: FUD0725Problem): string {
       return `--${p.field} "${p.value}" is not usable in fudic.json: it must match ${p.pattern}`;
     case 'locales':
       return `fudic.json "locales" must be a non-empty array of distinct BCP 47 tags: ${p.reason}`;
+    case 'source-locale':
+      return `fudic.json "sourceLocale" must be one of "locales" (${p.locales.join(', ')}); it is ${JSON.stringify(p.value)}`;
     case 'site':
       return `fudic.json "site" must be the origin of an http(s) URL, like "https://example.com": ${p.reason}`;
     case 'folder':

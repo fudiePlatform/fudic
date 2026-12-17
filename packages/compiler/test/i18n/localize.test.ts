@@ -71,6 +71,18 @@ describe('phrases (§4.2)', () => {
     );
   });
 
+  it('a source with entities is found by its text, and the translation is written escaped', () => {
+    expect(view('<p>Usa <code>&lt;nav&gt;</code></p>', { 'Usa <0><nav></0>': 'Use <0><nav></0>' })).toBe(
+      '<p>Use <code>&#60;nav&#62;</code></p>',
+    );
+  });
+
+  it('inside <pre>, the translation keeps its line breaks', () => {
+    expect(
+      view('<pre><code>// Hola\nx = 1;</code></pre>', { '// Hola\nx = 1;': '// Hello\nx = 1;' }),
+    ).toBe('<pre><code>// Hello\nx = 1;</code></pre>');
+  });
+
   it('a plural becomes a call to $message, with the hole expressions, and imports it', () => {
     const out = whole(component('<p>Tienes @count() mensajes</p>'), {
       'Tienes {count} mensajes': 'You have {count, plural, one {# message} other {# messages}}',
@@ -339,9 +351,23 @@ describe('the document (§4.7, §4.8)', () => {
 
   it('criterion 29: a dynamic href goes through $href at runtime, and imports it', () => {
     const out = whole(component('<a href=@url()>x</a><a href="/blog/@slug?x=@q">y</a>'));
-    expect(out).toContain('<a href=@($href((url()),`en`,[`es`,`en`]))>x</a>');
-    expect(out).toContain('<a href="@($href(`/blog/${(slug)}?x=${(q)}`,`en`,[`es`,`en`]))">y</a>');
+    expect(out).toContain('<a href=@($href((url()),`en`,[`es`,`en`],[`/`]))>x</a>');
+    expect(out).toContain('<a href="@($href(`/blog/${(slug)}?x=${(q)}`,`en`,[`es`,`en`],[`/`]))">y</a>');
     expect(out).toContain("import { $href } from '@fudic/i18n';");
+  });
+
+  describe('with the bases of the apps of the origin (finding 157)', () => {
+    const at = (): LocaleCompile => ({ ...i18nOf({}), bases: ['/mcp/', '/'] });
+
+    it('a static href takes its language after the base of the app it goes to', () => {
+      expect(view('<a href="/mcp/tools">a</a><a href="/docs/x">b</a>', {}, '', at())).toBe(
+        '<a href="/mcp/en/tools">a</a><a href="/en/docs/x">b</a>',
+      );
+    });
+
+    it('a dynamic href carries them to $href', () => {
+      expect(whole(component('<a href=@u>x</a>'), {}, at())).toContain('@($href((u),`en`,[`es`,`en`],[`/mcp/`,`/`]))');
+    });
   });
 
   it('special characters of the static part of a dynamic href are escaped in its template', () => {
@@ -384,6 +410,30 @@ describe('the import of the runtime pieces (§4.6)', () => {
     expect(out.match(/import \{[^}]*\} from '@fudic\/i18n';/gu)).toEqual([
       "import { $href, $message } from '@fudic/i18n';",
     ]);
+  });
+
+  it('in a route, after its links: the top level puts @code there (finding 159)', () => {
+    const route = '<link rel="layout" href="./l.fud">\n<link rel="component" href="./c.fud">\n<p><a href=@u>x</a></p>\n';
+    expect(whole(route)).toBe(
+      '<link rel="layout" href="./l.fud">\n<link rel="component" href="./c.fud">\n' +
+        "@code { import { $href } from '@fudic/i18n'; }\n\n<p><a href=@($href((u),`en`,[`es`,`en`],[`/`]))>x</a></p>\n",
+    );
+  });
+
+  it('in a layout, inside its <head>, after its links (finding 159)', () => {
+    const layout = '<!DOCTYPE html>\n<html lang="en"><head><link rel="snippet" href="./s.fud"></head><body><a href=@u>x</a>@RenderBody()</body></html>\n';
+    expect(whole(layout)).toContain(
+      "<head><link rel=\"snippet\" href=\"./s.fud\">\n@code { import { $href } from '@fudic/i18n'; }\n</head>",
+    );
+    const bare = '<!DOCTYPE html>\n<html lang="en"><head></head><body><a href=@u>x</a>@RenderBody()</body></html>\n';
+    expect(whole(bare)).toContain("<head>\n@code { import { $href } from '@fudic/i18n'; }\n</head>");
+  });
+
+  it('none in a snippet file: its bodies are copied, and the expansion brings it (finding 160)', () => {
+    const snippets = '@snippet pager(next: string = "") {\n  <a href=@next>x</a>\n}\n';
+    const out = whole(snippets);
+    expect(out).toContain('@($href((next),');
+    expect(out).not.toContain('import');
   });
 
   it('nothing when nothing calls a piece', () => {

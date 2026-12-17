@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 @* The home page of the site: the site header, one centred column and the footer. *@
-<html lang="es">
+<html>
   <head>
     <link rel="snippet" href="../snippets/site.fud">
     <link rel="component" href="../components/ui-theme/ui-theme.fud">

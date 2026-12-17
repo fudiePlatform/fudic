@@ -110,7 +110,11 @@ export function projectConfigSchema(): Schema {
         minItems: 1,
         uniqueItems: true,
         items: { type: 'string' },
-        description: 'The languages of the app, BCP 47; the first is the one the code is written in.',
+        description: 'The languages of the app, BCP 47; the first is the default one.',
+      },
+      sourceLocale: {
+        type: 'string',
+        description: 'The language the code is written in, one of `locales`. The first of `locales` when absent.',
       },
       site: { type: 'string', format: 'uri', description: 'The origin the app is published at, like `https://example.com`.' },
       server: folder('Where the implementations that run only on the server live. `src/server` when absent.'),

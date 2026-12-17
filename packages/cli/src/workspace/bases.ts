@@ -7,6 +7,7 @@
  * `server.port` is on Vite's default.
  */
 
+import { appBase } from '@fudic/config';
 import { joinPosix } from '../paths.js';
 import type { ReadIo } from '../io.js';
 import type { Project } from './discover.js';
@@ -25,14 +26,10 @@ export interface ServedApp {
   readonly port: number;
 }
 
-const BASE = /\bbase:\s*['"]([^'"]*)['"]/u;
 const PORT = /\bport:\s*(\d+)/u;
 
 /** `admin`, `/admin` or `admin/` → `/admin/`; `''` → `/`. */
-export function normalizeBase(raw: string): string {
-  const trimmed = raw.replace(/^\/+|\/+$/gu, '');
-  return trimmed === '' ? '/' : `/${trimmed}/`;
-}
+export { normalizeBase } from '@fudic/config';
 
 /** Every app of `projects`, with its base and port, longest base first: the order a request is matched in. */
 export function servedApps(projects: readonly Project[], io: ReadIo): readonly ServedApp[] {
@@ -41,12 +38,11 @@ export function servedApps(projects: readonly Project[], io: ReadIo): readonly S
     .map((project) => {
       const file = joinPosix(project.path, 'vite.config.ts');
       const source = io.exists(file) ? io.read(file) : '';
-      const base = BASE.exec(source)?.[1];
       const port = PORT.exec(source)?.[1];
       return {
         name: project.name,
         path: project.path,
-        base: normalizeBase(base ?? '/'),
+        base: appBase(project.path, io),
         port: port === undefined ? DEV_PORT : Number(port),
       };
     })

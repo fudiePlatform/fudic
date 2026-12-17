@@ -41,6 +41,8 @@ import type { RazorExpression } from '../at/index.js';
 import type { RenderCallNode, SnippetDeclNode } from '../snippet/index.js';
 import { checkRenderCall, type BoundArgument, type SnippetFrame } from './check.js';
 import { ExpandedText, type OffsetMap } from './offsets.js';
+import { importPlace } from '../i18n/localize.js';
+import { missingPieces } from '../i18n/pieces.js';
 import { SnippetRegistry, type ResolvedSnippet, type SnippetScope } from './scope.js';
 
 /** What a build gets back from the expansion. */
@@ -276,15 +278,24 @@ function expandsToChain(frame: Frame, arg: BoundArgument): boolean {
   return ref.at.start === arg.value.start && ref.at.end === arg.value.end && expandsToChain(caller, caller.args[ref.index]!);
 }
 
+/** Text the expansion writes into the caller's own text, at an offset of it. */
+interface Injection {
+  readonly at: number;
+  readonly text: string;
+}
+
 class Expander {
   readonly #out = new ExpandedText();
   readonly #diagnostics: Diagnostic[] = [];
   readonly #dragged: DraggedLink[] = [];
   readonly #seenLinks = new Set<string>();
   readonly #entry: string;
+  readonly #inject: Injection | undefined;
+  #injected = false;
 
-  constructor(entry: string) {
+  constructor(entry: string, inject?: Injection) {
     this.#entry = entry;
+    this.#inject = inject;
   }
 
   get diagnostics(): readonly Diagnostic[] {
@@ -333,6 +344,13 @@ class Expander {
     }
     for (const call of frame.plan.renders) {
       if (inside(at, call.span)) edits.push({ at: call.span, apply: () => this.#call(frame, call) });
+    }
+    // In the caller's own text, and once: it falls in no call, which is where its place is.
+    const inject = this.#inject;
+    if (inject !== undefined && !this.#injected && frame.outer === null && inject.at >= at.start && inject.at <= at.end) {
+      this.#injected = true;
+      const point = span(inject.at, inject.at);
+      edits.push({ at: point, apply: () => this.#out.synthetic(inject.text, { file: frame.file, at: point }) });
     }
     edits.sort((a, b) => a.at.start - b.at.start);
 
@@ -505,25 +523,44 @@ export function expandDocument(
     };
   }
 
-  const expander = new Expander(path);
-  const frame: Frame = {
-    file: path,
-    source,
-    plan: { ...NO_PLAN, renders: calls },
-    args: [],
-    outer: null,
-    scope,
-    stack: [],
+  const run = (inject?: Injection): { readonly expander: Expander; readonly document: StructuredDocument } => {
+    const expander = new Expander(path, inject);
+    const frame: Frame = {
+      file: path,
+      source,
+      plan: { ...NO_PLAN, renders: calls },
+      args: [],
+      outer: null,
+      scope,
+      stack: [],
+    };
+    expander.file(
+      frame,
+      span(0, source.length),
+      document.snippets.map((s) => s.span),
+    );
+    const reparsed = parseDocument(expander.text, { atConstructs });
+    return { expander, document: structureDocument(expander.text, reparsed.value).value };
   };
-  expander.file(
-    frame,
-    span(0, source.length),
-    document.snippets.map((s) => s.span),
-  );
+
+  let { expander, document: expanded } = run();
+  // The bodies of a language's version call the pieces of `@fudic/i18n` their file could not
+  // import: they come with them, into the caller's `@code`, as their components do. Asked of the
+  // text first, so a file whose snippets call none is not parsed again.
+  const text = expander.text;
+  if (text.includes('$href') || text.includes('$message')) {
+    const missing = missingPieces(text, expanded);
+    if (missing.length > 0) {
+      const place = importPlace(source, document);
+      ({ expander, document: expanded } = run({
+        at: place.at,
+        text: place.wrap(`import { ${missing.join(', ')} } from '@fudic/i18n';`),
+      }));
+    }
+  }
 
   const expandedSource = expander.text;
-  const reparsed = parseDocument(expandedSource, { atConstructs });
-  const structured = structureDocument(expandedSource, reparsed.value);
+  const structured = { value: expanded };
   return {
     source: expandedSource,
     document: structured.value,

@@ -343,6 +343,19 @@ describe('§6.2 — `FUD0700`: a layout `@code` declares props and nothing else'
     expect(layoutDiagnostics(layout)).toEqual([{ code: 'FUD0700', span: at(layout, statement) }]);
   });
 
+  it('admits an import of @fudic/i18n, and the layout module writes it (finding 159)', () => {
+    const statement = "import { $href } from '@fudic/i18n';";
+    const layout = layoutSource({ code: statement });
+    expect(layoutDiagnostics(layout)).toEqual([]);
+    expect(chain(layout).layout).toContain(statement);
+  });
+
+  it('still reports an import of anything else', () => {
+    const statement = "import { x } from './x.js';";
+    const layout = layoutSource({ code: statement });
+    expect(layoutDiagnostics(layout)).toEqual([{ code: 'FUD0700', span: at(layout, statement) }]);
+  });
+
   it('reports a reactive declaration, which the loose statements do not carry', () => {
     const layout = layoutSource({ code: 'const n = signal(0);' });
     expect(layoutDiagnostics(layout)).toEqual([

@@ -74,7 +74,7 @@ export async function planTranslate(opts: TranslateOptions, io: ReadIo = nodeRea
   const errors: FileDiagnostic[] = [];
   const summary: LocaleSummary[] = [];
 
-  locales.forEach((locale, index) => {
+  locales.forEach((locale) => {
     // A folder per locale, one file per source file: what a team edits apart stays apart.
     const folder = joinPosix(LOCALES_DIR, locale);
     const absolute = joinPosix(target.path, folder);
@@ -94,8 +94,8 @@ export async function planTranslate(opts: TranslateOptions, io: ReadIo = nodeRea
     }
     if (unreadable) return;
     const previous = joinCatalogs(parts);
-    // The first locale is the one the code is written in: its new messages enter translated.
-    const merged = mergeCatalog(previous, found.map((f) => f.extracted), index === 0);
+    // The language the code is written in: its new messages enter translated.
+    const merged = mergeCatalog(previous, found.map((f) => f.extracted), locale === (target.config.sourceLocale ?? locales[0]));
     const after = splitCatalog(merged);
     for (const [rel, part] of after) {
       if (kept.has(rel)) continue;

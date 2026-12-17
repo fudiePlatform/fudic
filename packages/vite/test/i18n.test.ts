@@ -29,6 +29,7 @@ import {
   localeTarget,
   localizeRoutes,
   negotiate,
+  originBases,
   pageModuleOf,
   prefixPattern,
   resolveForLocale,
@@ -300,6 +301,11 @@ describe('catalogs, read and never written (§4.10)', () => {
     expect(new Catalogs(root, ['es', 'en'], false).of('fr')).toEqual({});
   });
 
+  it('hands the compile the bases of the apps of the origin, / when it is given none (finding 157)', () => {
+    expect(new Catalogs(root, ['es', 'en'], false).compileFor('en').bases).toEqual(['/']);
+    expect(new Catalogs(root, ['es', 'en'], false, ['/mcp/', '/']).compileFor('en').bases).toEqual(['/mcp/', '/']);
+  });
+
   it('a build reads each once; dev, on every compile', () => {
     write({ Hola: 'Hello' });
     const build = new Catalogs(root, ['es', 'en'], false);
@@ -429,5 +435,24 @@ describe('what a nested pass compiles with', () => {
     const context = { resolve: async () => ({ id: 'C:/app/src/lib.ts' }) };
     expect(await resolveId.call(context, './lib', 'C:/app/src/a.ts?locale=en')).toBe('C:/app/src/lib.ts?locale=en');
     expect(await resolveId.call(context, './lib', 'C:/app/src/a.ts')).toBeNull();
+  });
+});
+
+describe('originBases (finding 157)', () => {
+  it('reads the apps of its deploy group in its workspace from disk, its own base as given', () => {
+    const repo = mkdtempSync(join(tmpdir(), 'fudic-origin-'));
+    const app = (dir: string, config: object, vite?: string): void => {
+      mkdirSync(join(repo, dir), { recursive: true });
+      writeFileSync(join(repo, dir, 'fudic.json'), JSON.stringify(config));
+      if (vite !== undefined) writeFileSync(join(repo, dir, 'vite.config.ts'), vite);
+    };
+    writeFileSync(join(repo, 'pnpm-workspace.yaml'), "packages:\n  - 'apps/*'\n");
+    const web = { target: 'cloudflare', group: 'web' };
+    app('apps/site', { kind: 'app', deploy: web });
+    app('apps/mcp', { kind: 'app', deploy: web }, "defineConfig({ base: '/mcp/' })");
+    app('apps/shop', { kind: 'app' }, "defineConfig({ base: '/shop/' })");
+
+    expect(originBases(join(repo, 'apps', 'site'), '/')).toEqual(['/mcp/', '/']);
+    expect(originBases(join(repo, 'apps', 'shop'), '/shop')).toEqual(['/shop/']);
   });
 });

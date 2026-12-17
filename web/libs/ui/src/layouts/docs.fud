@@ -2,7 +2,7 @@
 @* The documentation: the site header, the chapters on the left, the page in the middle and its
    headings on the right. A page fills `nav` with the chapter list marking itself, and `toc`
    with the links to its own headings. *@
-<html lang="es">
+<html>
   <head>
     <link rel="snippet" href="../snippets/site.fud">
     <link rel="component" href="../components/ui-nav/ui-nav.fud">

@@ -314,6 +314,34 @@ describe('what an expansion drags with it (§4.5)', () => {
   });
 });
 
+describe('the pieces of @fudic/i18n a body calls come with it (finding 160)', () => {
+  const SNIPPETS = '/app/s.fud';
+  const pager = (call: string): string => `@snippet pager(next: string = "") {\n  <a href=@(${call})>x</a>\n}\n`;
+  const ROUTE = '<link rel="layout" href="./l.fud">\n<link rel="snippet" href="./s.fud">\n<p>@render pager("/a")</p>\n';
+
+  it('into a @code of its own after the links of the caller', () => {
+    const { source, document } = expand({ [ENTRY]: ROUTE, [SNIPPETS]: pager('$href(next, "en", ["en"])') });
+    expect(source).toBe(
+      '<link rel="layout" href="./l.fud">\n<link rel="snippet" href="./s.fud">\n' +
+        "@code { import { $href } from '@fudic/i18n'; }\n\n" +
+        '<p><a href=@($href(("/a"), "en", ["en"]))>x</a></p>\n',
+    );
+    expect(document.code).toBeDefined();
+  });
+
+  it('at the head of the @code it has, only what it does not import already', () => {
+    const caller = ROUTE.replace('<p>', "@code { import { $href } from '@fudic/i18n'; const a = 1; }\n<p>");
+    const { source } = expand({ [ENTRY]: caller, [SNIPPETS]: pager('$message($href(next, "en", ["en"]), {}, "en")') });
+    expect(source).toContain("@code {import { $message } from '@fudic/i18n';\n import { $href } from '@fudic/i18n'; const a = 1; }");
+  });
+
+  it('nothing when the name is only text', () => {
+    const body = '@snippet pager() {\n  <p>$href</p>\n}\n';
+    const { source } = expand({ [ENTRY]: ROUTE.replace('pager("/a")', 'pager()'), [SNIPPETS]: body });
+    expect(source).not.toContain('import');
+  });
+});
+
 describe('every role of document expands (§4.9)', () => {
   const card = '@snippet card(t: string) { <i>@t</i> }';
 

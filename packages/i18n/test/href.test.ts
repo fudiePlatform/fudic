@@ -45,6 +45,36 @@ describe('$href (§4.8)', () => {
     expect(href(undefined)).toBeUndefined();
   });
 
+  describe('with the bases of the apps of one origin (finding 157)', () => {
+    const BASES = ['/tutorials/', '/mcp/', '/'];
+    const at = (value: string): string => $href(value, 'en', LOCALES, BASES);
+
+    it.each([
+      ['/docs/x', '/en/docs/x'],
+      ['/', '/en/'],
+      ['/mcp/tools', '/mcp/en/tools'],
+      ['/mcp/', '/mcp/en/'],
+      ['/mcp', '/mcp/en/'],
+      ['/mcp?x=1', '/mcp/en/?x=1'],
+      ['/tutorials/signals#a', '/tutorials/en/signals#a'],
+      ['/mcpx/a', '/en/mcpx/a'],
+    ])('%s → %s', (value, expected) => {
+      expect(at(value)).toBe(expected);
+    });
+
+    it.each([
+      ['a link that already has a language after its base', '/mcp/es/tools'],
+      ['the framework URLs of an app', '/mcp/_fudic/x'],
+      ['a file of an app', '/tutorials/a.zip'],
+    ])('leaves %s as it is', (_case, value) => {
+      expect(at(value)).toBe(value);
+    });
+
+    it('leaves a link under no base of the origin as it is', () => {
+      expect($href('/docs/x', 'en', LOCALES, ['/mcp/'])).toBe('/docs/x');
+    });
+  });
+
   it('uses the locales it is given', () => {
     expect($href('/fr/about', 'en', ['en', 'fr'])).toBe('/fr/about');
     expect($href('/fr/about', 'en', ['en'])).toBe('/en/fr/about');

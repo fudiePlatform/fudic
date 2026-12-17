@@ -34,8 +34,13 @@ import { collectMessages, type Message, type ViewMessages } from './messages.js'
 /** How a module is compiled for one locale. */
 export interface LocaleCompile {
   readonly locale: string;
-  /** All configured locales, first one the source language: drives href prefixes and alternates. */
+  /** All configured locales, first one the default: drives href prefixes and alternates. */
   readonly locales: readonly string[];
+  /**
+   * The bases of the apps served on the app's origin, its own included, longest first: a link
+   * takes its language after the base of the app it goes to. Absent, `['/']`.
+   */
+  readonly bases?: readonly string[];
   /** The text for a message in `locale`, or undefined when it is missing (§4.10). */
   readonly translate: (message: Message) => CompiledMessage | undefined;
   /**
@@ -119,6 +124,10 @@ class Rewriter {
 
   #edit(at: Span, produce: () => readonly Piece[]): void {
     this.#edits.push({ at, produce });
+  }
+
+  get #bases(): readonly string[] {
+    return this.i18n.bases ?? ['/'];
   }
 
   #span(node: OxcNode): Span {
@@ -327,7 +336,7 @@ class Rewriter {
     const quote = this.#quoteOf(attr);
     if (parts.every((p) => p.type === 'attribute-text')) {
       const href = parts.map((p) => (p as { value: string }).value).join('');
-      const prefixed = $href(href, this.i18n.locale, this.i18n.locales);
+      const prefixed = $href(href, this.i18n.locale, this.i18n.locales, this.#bases);
       if (prefixed !== href) this.#edit(at, () => [{ text: attrText(prefixed, quote ?? '"') }]);
       return;
     }
@@ -335,7 +344,7 @@ class Rewriter {
     this.#edit(at, () => [
       { text: '@($href(' },
       ...this.#template(parts),
-      { text: `,${this.#locale},${jsValue(this.i18n.locales)}))` },
+      { text: `,${this.#locale},${jsValue(this.i18n.locales)},${jsValue(this.#bases)}))` },
     ]);
   }
 
@@ -353,17 +362,17 @@ class Rewriter {
 
   // ── Imports of the runtime pieces ──
 
-  /** `import { $message } from '@fudic/i18n';` at the head of `@code`, or a `@code` of its own. */
+  /**
+   * `import { $message } from '@fudic/i18n';` at the head of `@code`, or a `@code` of its own
+   * right after the links of the file, where the order of the top level puts it.
+   *
+   * A snippet file has no `@code`: its bodies are copied into the file that renders them, and
+   * the expansion brings what they call along with them.
+   */
   importRuntime(document: StructuredDocument): void {
-    const code = document.code;
-    if (code === undefined) {
-      const at = this.source.startsWith('﻿') ? 1 : 0;
-      this.#edit(span(at, at), () => this.#importStatement((s) => `@code { ${s} }\n`));
-      return;
-    }
-    const first = code.parts[0];
-    const at = first === undefined ? code.span.end - 1 : first.span.start;
-    this.#edit(span(at, at), () => this.#importStatement((s) => `${s}\n`));
+    if (document.type === 'snippet-document') return;
+    const place = importPlace(this.source, document);
+    this.#edit(span(place.at, place.at), () => this.#importStatement(place.wrap));
   }
 
   importScript(): void {
@@ -416,6 +425,35 @@ class Rewriter {
 }
 
 // ── Helpers ──
+
+/** Where an `import` goes in a document, and the text that wraps it there. */
+export interface ImportPlace {
+  readonly at: number;
+  wrap(statement: string): string;
+}
+
+/**
+ * Where an `import` of the compiler's own goes in a document that is not a snippet file: at the
+ * head of its `@code`, or in a `@code` of its own where the order of the top level puts one —
+ * after the links of the file, which a layout writes inside its `<head>`.
+ */
+export function importPlace(source: string, document: Exclude<StructuredDocument, { type: 'snippet-document' }>): ImportPlace {
+  const code = document.code;
+  if (code !== undefined) {
+    const first = code.parts[0];
+    return { at: first === undefined ? code.span.end - 1 : first.span.start, wrap: (s) => `${s}\n` };
+  }
+  const links = [
+    ...(document.type === 'route-document' ? [document.layoutLink] : []),
+    ...document.links,
+    ...(document.type === 'layout-document' ? [] : (document.serverLinks ?? [])),
+    ...document.snippetLinks,
+  ];
+  const start = document.type === 'layout-document' ? document.head.openSpan.end : source.startsWith('﻿') ? 1 : 0;
+  const at = Math.max(start, ...links.map((l) => l.span.end));
+  const lead = at === 0 || source[at - 1] === '﻿' ? '' : '\n';
+  return { at, wrap: (s) => `${lead}@code { ${s} }\n` };
+}
 
 function inverse<K, V>(map: ReadonlyMap<K, V>): Map<V, K> {
   const out = new Map<V, K>();

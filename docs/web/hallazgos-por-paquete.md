@@ -4,7 +4,7 @@ Resumen de la conversación del 2026-11-26 sobre [hallazgos-fudic.md](hallazgos-
 clasificación por paquete, cómo se van a arreglar y por qué los tests al 100 % no los cazaron.
 Del 84 al 106, los que salieron al terminar los tutoriales, se añadieron el 2026-11-27. Del 118 al
 121, los de las pruebas del MCP (`apptest`) y las opiniones de Claude y Grok, el 2026-12-03. Del 122 al
-124, el 2026-12-04.
+124, el 2026-12-04. Del 155 al 160, los de traducir la web al inglés, el 2026-12-17.
 
 Clasifica también los de [hallazgos-cli.md](hallazgos-cli.md), que tiene su propia numeración.
 Para distinguirlos, aquí llevan delante «CLI-»: «CLI-6» es el nº 6 de `hallazgos-cli.md`, y un
@@ -19,12 +19,13 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 28 | 27 |  | 1 |
+| @fudic/compiler | 32 | 31 |  | 1 |
+| @fudic/i18n | 1 | 1 |  | 0 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 6 | 6 |  | 0 |
 | @fudic/vite | 32 | 32 |  | 0 |
 | @fudic/formatter | 1 | 1 |  | 0 |
-| @fudic/config | 6 | 6 |  | 0 |
+| @fudic/config | 7 | 7 |  | 0 |
 | @fudic/server | 6 | 6 |  | 0 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
@@ -42,7 +43,7 @@ aparece.
 | @fudic/cloudflare | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **217** | **216** |  | **1** |
+| **Total** | **223** | **222** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -95,7 +96,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 ## Clasificación
 
-### @fudic/compiler (28)
+### @fudic/compiler (32)
 
 | Nº | Hallazgo |
 |---|---|
@@ -127,6 +128,16 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 110 | La vista de un `task` no se repinta con `progress()` ni con un `error()` en cola |
 | ✅ 122 | La tabla de hidratación no tiene los `.fud` nuevos (la bienvenida y `x-slotted`) |
 | ✅ 139 | Un `<script type="module" src>` no declara la política `fudic` que crea su cargador, y el editor propone quitarla de `trusted-types` |
+| ✅ 155 | Un texto con `&lt;` se traduce y sale «&lt;» en pantalla |
+| ✅ 156 | Un bloque de código traducido sale en una sola línea |
+| ✅ 159 | Una página sin `@code` con un enlace dinámico no compila en varios idiomas; un layout, tampoco (`FUD0700`) |
+| ✅ 160 | Un enlace dinámico dentro de un `@snippet` rompe la página: `$href is not defined` |
+
+### @fudic/i18n (1)
+
+| Nº | Hallazgo |
+|---|---|
+| ✅ 157 | Un enlace a otra app del mismo dominio pierde el idioma (→ `config`: la lectura del workspace; → `vite`: los `base` del grupo) |
 
 ### @fudic/language-core: proyección y tipos (4)
 
@@ -191,7 +202,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 |---|---|
 | ✅ 133 | `fudic fmt` cambia `@@` por `@` en un atributo |
 
-### @fudic/config (6)
+### @fudic/config (7)
 
 | Nº | Hallazgo |
 |---|---|
@@ -201,6 +212,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 96 | `Permissions-Policy` solo se comprueba por su sintaxis (y `vite`: `fudic dev` deja de mandar el valor tras el `FUD1543`) |
 | ✅ 100 | Un `baseline` mal escrito trae un `FUD0726` falso; `"2024"` entre comillas (→ `vite`: el `FUD1524` de antes de fallar) |
 | ✅ CLI-3 | La plantilla de `page.headers` sin Service Worker (→ `cli`) |
+| ✅ 158 | Con el código en un idioma que no es el primero de `locales`, `fudic translate` lo da todo por hecho y por pendiente: `sourceLocale` (→ `cli`) |
 
 ### @fudic/server (6)
 

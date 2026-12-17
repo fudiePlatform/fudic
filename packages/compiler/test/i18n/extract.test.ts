@@ -86,8 +86,24 @@ describe('the phrase is the unit (§4.2)', () => {
 
   it('literal braces and apostrophes are ICU-escaped', () => {
     expect(sources(component("<p>It's {not} a hole, nor &lt;0&gt;</p>"))).toEqual([
-      "It''s '{'not'}' a hole, nor &lt;0&gt;",
+      "It''s '{'not'}' a hole, nor '<'0>",
     ]);
+  });
+
+  it('entities are the text they stand for, in a phrase and in an attribute', () => {
+    expect(sources(component('<p>Use <code>&lt;nav&gt;</code> &amp; more</p><img alt="&quot;Cat&quot;">'))).toEqual([
+      'Use <0><nav></0> & more',
+      '"Cat"',
+    ]);
+  });
+
+  it('text made only of entities of signs is not a message', () => {
+    expect(sources(component('<p>&lt;/&gt;</p>'))).toEqual([]);
+  });
+
+  it('inside <pre>, the spaces and line breaks are kept, only the ends trimmed', () => {
+    const source = component('<pre><code>&lt;nav&gt;\n  Hola\n\n  mundo\n</code></pre><p>a\n  b</p>');
+    expect(sources(source)).toEqual(['<nav>\n  Hola\n\n  mundo', 'a b']);
   });
 
   it('so is tag-like text in an attribute', () => {

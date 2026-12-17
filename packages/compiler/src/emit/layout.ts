@@ -217,6 +217,9 @@ function buildLayoutModule(
 
   const w = new CodeWriter();
   writeImports(w, em.used, specifierResolver(graph, options.componentSpecifier, ext), linker);
+  // The pieces of `@fudic/i18n` the compiler imports for a language's version: a dynamic link
+  // or a plural of the layout's own markup calls them.
+  for (const statement of code.i18n) w.line(statement);
   w.line('');
 
   // The fourth parameter is the route's container, handed over untouched: a layout owns no

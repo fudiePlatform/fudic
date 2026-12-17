@@ -14,6 +14,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
+import { SKIPPED } from '@fudic/config';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 
@@ -123,7 +124,7 @@ export function nodeCommandRunner(): CommandRunner {
 }
 
 /** Directories a project scan never descends into. `.fudic` holds what Fudic writes, not source. */
-export const SKIPPED: ReadonlySet<string> = new Set(['node_modules', 'dist', '.git', 'coverage', '.vite', '.fudic']);
+export { SKIPPED };
 
 /**
  * Every `.fud` under `root`, as paths relative to it with POSIX separators. Used to find

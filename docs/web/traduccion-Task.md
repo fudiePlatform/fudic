@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 4 / 21
+Spec: [traduccion.md](traduccion.md). Progreso: 11 / 20
 
 ## Fase 1 — El i18n en la web, y los fallos reproducidos con `main`
 
@@ -11,15 +11,19 @@ Spec: [traduccion.md](traduccion.md). Progreso: 4 / 21
 
 ## Fase 2 — Los arreglos del framework
 
-- [ ] 2.1 Entidades en el mensaje (155), con su test.
-- [ ] 2.2 Espacios dentro de `<pre>` (156), con su test.
-- [ ] 2.3 El idioma tras el `base` de la app destino (157), con sus tests.
-- [ ] 2.4 El idioma del código, distinto del primero de `locales` (158), con sus tests.
-- [ ] 2.5 El `@code` añadido, tras los `<link>` de cabecera (159), con su test.
-- [ ] 2.6 Lo que llama un `@snippet`, en la página que lo usa (160), con su test.
-- [ ] 2.7 `og:title` y `og:description` traducibles (161), con su test.
-- [ ] 2.8 `fudic add i18n` y el `lang` de un layout de librería (162), con su test.
-- [ ] 2.9 La página de 1.2, otra vez: sale bien en `/en/` y en `/es/`.
+- [x] 2.1 Entidades en el mensaje (155), con su test.
+- [x] 2.2 Espacios dentro de `<pre>` (156), con su test.
+- [x] 2.3 El idioma tras el `base` de la app destino (157), con sus tests.
+- [x] 2.4 El idioma del código, distinto del primero de `locales`: `sourceLocale` (158), con sus
+  tests.
+- [x] 2.5 El `@code` añadido, tras los `<link>` de cabecera; en un layout, dentro del `<head>` y
+  sin `FUD0700` (159), con su test.
+- [x] 2.6 Lo que llama un `@snippet`, en la página que lo usa (160), con su test.
+- [x] 2.7 La página de 1.2, otra vez: sale bien en `/en/` y en `/es/` (`pnpm build`).
+
+Lo que el usuario ya resuelve con lo que hay no es hallazgo: `og:title` con `content=@t("…")`,
+el `lang` de un layout de librería quitándolo, y `@fudic/i18n` como dependencia de la librería
+cuyos `.fud` se traducen.
 
 ## Fase 3 — El layout
 
