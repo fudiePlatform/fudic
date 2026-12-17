@@ -269,14 +269,14 @@ describe('fudic new', () => {
     expect(commandFailed(broken.failed!).code).toBe('FUD0451');
   });
 
-  it('rejects an unknown adapter and writes nothing (§6.11)', async () => {
+  it('rejects an unknown connector and writes nothing (§6.11)', async () => {
     const fs = new MemoryFs({}, CWD);
     // cloudflare has one since SDD-92: a target nobody publishes.
     const plan = await planNew('demo', options({ target: 'netlifyy' }), fs);
     expect(plan.changes).toEqual([]);
     expect(plan.commands).toEqual([]);
     expect(plan.errors.map((e) => e.code)).toEqual(['FUD0447']);
-    expect(plan.errors[0]!.message).toContain("adapter 'netlifyy' is not available; fudic's: static, cloudflare");
+    expect(plan.errors[0]!.message).toContain("connector 'netlifyy' is not available; fudic's: static, cloudflare");
 
     const runner = new RecordingRunner();
     await apply(plan, options(), fs, runner);

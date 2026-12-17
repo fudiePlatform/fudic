@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { BuiltApp, DeployIo, Prepared } from '@fudic/deploy';
-import { devVars, previewUnit, randomSecret } from '../src/adapter/preview.js';
+import { devVars, previewUnit, randomSecret } from '../src/connector/preview.js';
 import { groupWranglerFile, wranglerFileOf } from '../src/wrangler-file.js';
 
 // The module's own `env` loads Wrangler from where the tests run: a stand-in there, the real

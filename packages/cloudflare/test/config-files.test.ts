@@ -4,10 +4,11 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { checkOptions, type HeaderPlan } from '@fudic/deploy';
-import { bytesOf, FREE_LIMITS, limitsOf, MAX_ASSET_SIZE, SCHEMA } from '../src/adapter/limits.js';
-import { cloudflareOrder, cloudflarePattern, headersFile, MAX_LINE, MAX_RULES } from '../src/adapter/headers-file.js';
-import { bucketOf, DEFAULT_COMPATIBILITY_DATE, ownedClashes, UPLOADS_BINDING, wranglerConfig } from '../src/adapter/wrangler-config.js';
+import type { HeaderPlan } from '@fudic/deploy';
+import { checkOptions } from '@fudic/deploy/host';
+import { bytesOf, FREE_LIMITS, limitsOf, MAX_ASSET_SIZE, SCHEMA } from '../src/connector/limits.js';
+import { cloudflareOrder, cloudflarePattern, headersFile, MAX_LINE, MAX_RULES } from '../src/connector/headers-file.js';
+import { bucketOf, DEFAULT_COMPATIBILITY_DATE, ownedClashes, UPLOADS_BINDING, wranglerConfig } from '../src/connector/wrangler-config.js';
 
 const MB = 1024 * 1024;
 

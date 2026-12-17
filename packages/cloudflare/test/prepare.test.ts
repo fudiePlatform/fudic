@@ -9,10 +9,10 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { BuiltApp, CommandResult, DeployIo, DeployUnit } from '@fudic/deploy';
-import { assetPath, limitProblems, prepareUnit, workerModule } from '../src/adapter/prepare.js';
-import { FREE_LIMITS } from '../src/adapter/limits.js';
-import { typesArgs, typesStale, TYPES_FILE } from '../src/adapter/types-file.js';
-import { wranglerError } from '../src/adapter/wrangler.js';
+import { assetPath, limitProblems, prepareUnit, workerModule } from '../src/connector/prepare.js';
+import { FREE_LIMITS } from '../src/connector/limits.js';
+import { typesArgs, typesStale, TYPES_FILE } from '../src/connector/types-file.js';
+import { wranglerError } from '../src/connector/wrangler.js';
 
 const MB = 1024 * 1024;
 

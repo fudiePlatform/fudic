@@ -1,7 +1,7 @@
-/** SDD-92 §3.5, criterion 11: `deploy.<target>` against its adapter's schema, with `FUD0725`. */
+/** SDD-92 §3.5, criterion 11: `deploy.<target>` against its connector's schema, with `FUD0725`. */
 
 import { describe, expect, it } from 'vitest';
-import { checkOptions, schemaProblem } from '../src/index.js';
+import { checkOptions, schemaProblem } from '../src/host.js';
 import { deploy } from './helpers.js';
 
 describe('schemaProblem', () => {

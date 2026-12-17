@@ -1,6 +1,6 @@
 /**
  * SDD-92 §4.6, §4.8, §3.8, criteria 32–34 and 38: publishing a prepared group with Wrangler (a
- * stand-in that writes down what it is asked), what `fudic add cloudflare` writes, and the adapter.
+ * stand-in that writes down what it is asked), what `fudic add cloudflare` writes, and the connector.
  */
 
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -8,11 +8,12 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { BuiltApp, CommandResult, DeployIo, Prepared } from '@fudic/deploy';
-import { adapter, devAliasesOf } from '../src/adapter/index.js';
-import { publishUnit, urlsOf } from '../src/adapter/publish.js';
-import { scaffoldPlan, WRANGLER_VERSION, wranglerFileFor } from '../src/adapter/scaffold.js';
-import { SCHEMA } from '../src/adapter/limits.js';
-import { TYPES_FILE } from '../src/adapter/types-file.js';
+import { CONTRACT } from '@fudic/deploy';
+import { connector, devAliasesOf } from '../src/connector/index.js';
+import { publishUnit, urlsOf } from '../src/connector/publish.js';
+import { scaffoldPlan, WRANGLER_VERSION, wranglerFileFor } from '../src/connector/scaffold.js';
+import { SCHEMA } from '../src/connector/limits.js';
+import { TYPES_FILE } from '../src/connector/types-file.js';
 
 function onDisk(path: string, text: string): void {
   mkdirSync(dirname(path), { recursive: true });
@@ -159,18 +160,19 @@ describe('the package', () => {
   });
 });
 
-describe('the adapter', () => {
+describe('the connector', () => {
   it('cloudflare: its schema, cloudflare:* left to the platform, and its pieces', () => {
-    expect(adapter.target).toBe('cloudflare');
-    expect(adapter.schema).toBe(SCHEMA);
-    expect(adapter.external('cloudflare:workers')).toBe(true);
-    expect(adapter.external('node:fs')).toBe(false);
-    expect(adapter.scaffold).toBe(scaffoldPlan);
+    expect(connector.target).toBe('cloudflare');
+    expect(connector.contract).toBe(CONTRACT);
+    expect(connector.schema).toBe(SCHEMA);
+    expect(connector.external('cloudflare:workers')).toBe(true);
+    expect(connector.external('node:fs')).toBe(false);
+    expect(connector.scaffold).toBe(scaffoldPlan);
   });
 
   it('devAliases: cloudflare:workers is its dev module; the types written again only when stale and Wrangler is there', async () => {
     const root = mkdtempSync(join(tmpdir(), 'fudic-cf-alias-'));
-    const aliases = await adapter.devAliases(root);
+    const aliases = await connector.devAliases(root);
     expect(Object.keys(aliases)).toEqual(['cloudflare:workers']);
     expect(aliases['cloudflare:workers']!.replace(/\\/gu, '/')).toMatch(/\/dev\/index\.js$/u);
     // A Wrangler file and a Wrangler that writes the types file when run.

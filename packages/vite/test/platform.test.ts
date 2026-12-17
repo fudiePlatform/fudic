@@ -1,4 +1,4 @@
-/** SDD-92 §4.7: the platform of the app's deploy target, from its adapter, as the build and dev ask it. */
+/** SDD-92 §4.7: the platform of the app's deploy target, from its connector, as the build and dev ask it. */
 
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,22 +11,23 @@ vi.mock('node:module', async (original) => ({ ...(await original<typeof import('
 
 const { platformOf, registerAliases } = await import('../src/platform.js');
 
-const ADAPTER = `
-export const adapter = {
+const CONNECTOR = `
+export const connector = {
   target: 'cloudflare',
+  contract: 1,
   schema: { type: 'object', additionalProperties: false, properties: { limits: { type: 'object' } } },
   external: (id) => id.startsWith('cloudflare:'),
   devAliases: async (root) => ({ 'cloudflare:workers': root + '/stand-in.mjs' }),
 };
 `;
 
-function project(withAdapter: boolean): string {
+function project(withConnector: boolean): string {
   const root = mkdtempSync(join(tmpdir(), 'fudic-platform-'));
-  if (withAdapter) {
+  if (withConnector) {
     const dir = join(root, 'node_modules', '@fudic', 'cloudflare');
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'package.json'), JSON.stringify({ exports: { '.': { import: './index.mjs' } } }));
-    writeFileSync(join(dir, 'index.mjs'), ADAPTER);
+    writeFileSync(join(dir, 'index.mjs'), CONNECTOR);
   }
   return root;
 }
@@ -39,19 +40,27 @@ describe('platformOf', () => {
     expect(await platformOf(project(false), deploy('static'))).toEqual({ platform: null, diagnostics: [] });
   });
 
-  it('a target whose adapter is not installed: no platform, FUD1615', async () => {
+  it('a target whose connector is not installed: no platform, FUD1615', async () => {
     const found = await platformOf(project(false), deploy('cloudflare'));
     expect(found.platform).toBeNull();
     expect(found.diagnostics.map((d) => d.code)).toEqual(['FUD1615']);
   });
 
-  it('the adapter’s externals and its stand-ins in Node', async () => {
+  it('the connector’s externals and its stand-ins in Node', async () => {
     const root = project(true);
     const found = await platformOf(root, deploy('cloudflare'));
     expect(found.diagnostics).toEqual([]);
     expect(found.platform!.external('cloudflare:workers')).toBe(true);
     expect(found.platform!.external('node:fs')).toBe(false);
     expect(found.platform!.aliases).toEqual({ 'cloudflare:workers': `${root}/stand-in.mjs` });
+  });
+
+  it('SDD-94 criterion 2: a connector of another contract: no platform, FUD1630', async () => {
+    const root = project(true);
+    writeFileSync(join(root, 'node_modules', '@fudic', 'cloudflare', 'index.mjs'), CONNECTOR.replace('  contract: 1,\n', ''));
+    const found = await platformOf(root, deploy('cloudflare'));
+    expect(found.platform).toBeNull();
+    expect(found.diagnostics.map((d) => d.code)).toEqual(['FUD1630']);
   });
 
   it('deploy.<target> its schema refuses: FUD0725, and the platform all the same', async () => {
