@@ -90,7 +90,7 @@ const response = await server.fetch(request);</code></pre>
 
 <h2 id="other">Otros entornos y otros lenguajes</h2>
 
-<p>Como recibe un <code>Request</code> y devuelve una <code>Response</code>, el servidor puede correr sin Node, en Deno, Bun o el edge. Hoy, el único adaptador con piezas propias es el de Node.</p>
+<p>Como recibe un <code>Request</code> y devuelve una <code>Response</code>, el servidor puede correr sin Node, en Deno, Bun o el edge. Además de Node, hoy corre en un Worker de Cloudflare, que <code>fudic deploy</code> publica con su conector (<a href="/docs/deploy/connectors/cloudflare">Cloudflare</a>).</p>
 
 <p>El contrato está pensado para que otro lenguaje pueda cumplirlo: la vista solo admite lo que se traduce igual a otros lenguajes, el formato binario de las llamadas está documentado (<a href="/docs/server/functions#wire">Cómo viaja una llamada</a>) y el servidor manda códigos de error, nunca textos. Pero hoy el único servidor que existe es el de TypeScript.</p>
 

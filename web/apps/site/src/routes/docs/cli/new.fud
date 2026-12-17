@@ -65,7 +65,7 @@
     <tr><td><code>--prefix &lt;p&gt;</code></td><td>Lo que convierte <code>button</code> en <code>&lt;p-button&gt;</code>. Por defecto, el nombre de la app.</td></tr>
     <tr><td><code>--layout &lt;name|href&gt;</code></td><td>Si es un nombre, crea un layout propio de la app; por defecto, <code>_layout</code>. Si es un href, la app usa ese layout de una librería, como <code>@@shop/ui/layouts/main.fud</code>.</td></tr>
     <tr><td><code>--locale &lt;tag&gt;</code></td><td>El idioma de la app, una etiqueta BCP 47 como <code>es</code> o <code>en-GB</code>. Por defecto, <code>en</code>.</td></tr>
-    <tr><td><code>--target &lt;name&gt;</code></td><td>Dónde se despliega. Hoy solo existe <code>static</code>, el valor por defecto.</td></tr>
+    <tr><td><code>--target &lt;name&gt;</code></td><td>Dónde se publica: <code>static</code>, el valor por defecto, o <code>cloudflare</code>. Con un conector, tras instalar ejecuta <code>fudic add &lt;name&gt;</code> en la app nueva (<a href="/docs/deploy/connectors">Conectores</a>).</td></tr>
     <tr><td><code>--pm &lt;pnpm|npm|yarn&gt;</code></td><td>El gestor de paquetes. Por defecto, <code>pnpm</code>.</td></tr>
     <tr><td><code>--no-install</code></td><td>No instala las dependencias.</td></tr>
     <tr><td><code>--no-git</code></td><td>Sin repositorio git y sin primer commit.</td></tr>
@@ -80,6 +80,7 @@
 
 <ui-code>
 <pre><code>fudic new shop --locale es
+fudic new shop --target cloudflare
 fudic new shop --workspace --lib ui
 fudic new acme --workspace --app web --lib ui</code></pre>
 </ui-code>

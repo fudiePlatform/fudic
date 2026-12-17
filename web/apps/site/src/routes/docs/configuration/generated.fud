@@ -59,7 +59,8 @@
 
 <ul>
   <li><strong><code>.fudic/api/</code></strong>: los tipos de TypeScript que Fudic genera de cada <code>.fudapi</code> y de los componentes, un <code>.d.ts</code> por pieza. Los lee el editor para completar y comprobar los tipos, y también la comprobación de tipos del build.</li>
-  <li><strong><code>.fudic/edge/</code></strong>: la app compilada para el servidor. <code>server.mjs</code> es la app entera, la que se monta con <code>createServer</code> (<a href="/docs/server/running">El servidor</a>). Al lado están las rutas con su <code>load</code> y las funciones de servidor. Vive fuera de <code>dist</code> a propósito: lleva el código del servidor, que nunca se publica.</li>
+  <li><strong><code>.fudic/edge/</code></strong>: la app compilada para el servidor. <code>server.mjs</code> es lo que se monta con <code>createServer</code> (<a href="/docs/server/running">El servidor</a>), y solo lleva el código de las rutas que se pintan en cada petición, de la página de error y de las funciones de servidor. Una página que ya está en <code>dist</code> no lleva su código. <code>deploy.json</code> describe la app compilada para quien la publica: sus páginas, sus cabeceras y su <code>base</code>. La carpeta vive fuera de <code>dist</code> a propósito: lleva el código del servidor, que nunca se publica como fichero.</li>
+  <li><strong><code>.fudic/cloudflare/&lt;grupo&gt;/</code></strong>, solo con <code>deploy</code> a Cloudflare: lo que <code>fudic build</code> prepara para publicar, el Worker, la configuración de Wrangler y los ficheros que sirve Cloudflare (<a href="/docs/deploy/connectors/cloudflare">Cloudflare</a>).</li>
   <li><strong><code>.fudic/csp-needs.json</code></strong>: lo que las páginas necesitan de la CSP, según el último build o <code>fudic dev</code>. Con él, el editor avisa en <code>page.headers</code> y <code>sw.headers</code> de lo que falta y de lo que sobra (<a href="/docs/security/csp#checks">Lo que falta y lo que sobra</a>).</li>
 </ul>
 
@@ -68,7 +69,7 @@
 <p>Lo que se publica, el resultado de <code>vite build</code>:</p>
 
 <ul>
-  <li><strong>Las páginas prerenderizadas</strong>, como <code>index.html</code> o <code>docs/…/index.html</code>, las que salen en modo <code>ssg</code> (<a href="/docs/routing/rendering">Cuándo se pinta: los modos</a>).</li>
+  <li><strong>Las páginas prerenderizadas</strong>, como <code>index.html</code> o <code>docs/…/index.html</code>, las que salen en modo <code>ssg</code> (<a href="/docs/routing/rendering">Cuándo se pinta: los modos</a>). Salen terminadas, con su CSP en un <code>&lt;meta&gt;</code>, y cualquier servidor de ficheros las sirve tal cual (<a href="/docs/deploy">Publicar una app</a>).</li>
   <li><strong><code>assets/</code></strong>: las hojas, el JavaScript de cada componente, las imágenes y las fuentes, cada fichero con un hash en el nombre. Un contenido nuevo es un nombre nuevo, así que se guardan en caché para siempre.</li>
   <li><strong><code>_fudic/&lt;version&gt;/</code></strong>: el runtime de Fudic, versionado y compartido por todas las apps del mismo dominio (<a href="/docs/performance/caching#runtime">El runtime de Fudic</a>).</li>
   <li><strong><code>fudic-main-….js</code></strong>: el arranque de cada página, uno por cada combinación de piezas que se usan juntas.</li>

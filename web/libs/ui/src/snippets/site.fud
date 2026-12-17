@@ -255,6 +255,19 @@
         </details>
       </li>
       <li>
+        <details class="chapter" open=@(current === "deploy" || current === "deploy-connectors" || current === "deploy-cloudflare")>
+          <summary>Publicar</summary>
+          <ol>
+            <li><a href="/docs/deploy" aria-current=@(current === "deploy" ? "page" : null)>Publicar una app</a></li>
+            <li><a href="/docs/deploy/connectors" aria-current=@(current === "deploy-connectors" ? "page" : null)>Conectores</a>
+              <ol>
+                <li><a href="/docs/deploy/connectors/cloudflare" aria-current=@(current === "deploy-cloudflare" ? "page" : null)>Cloudflare</a></li>
+              </ol>
+            </li>
+        </ol>
+        </details>
+      </li>
+      <li>
         <details class="chapter" open=@(current === "editors" || current === "editors-writing" || current === "editors-reference" || current === "editors-other")>
           <summary>Editores</summary>
           <ol>

@@ -24,6 +24,7 @@
       <ul>
         <li><a href="#options">Opciones</a></li>
         <li><a href="#https">En HTTPS</a></li>
+        <li><a href="#deploy">Con un destino</a></li>
         <li><a href="#examples">Ejemplos</a></li>
         <li><a href="#guide">En la guía</a></li>
       </ul>
@@ -56,6 +57,10 @@
 <h2 id="https">En HTTPS</h2>
 
 <p>Con <code>--https</code>, el proxy de delante sirve en HTTPS y HTTP/2, y cada app de detrás sabe que el navegador llega así. Así Lighthouse mide en local lo mismo que medirá en producción. Las páginas mandan lo que solo sale por HTTPS, como <a href="/docs/security/headers#hsts"><code>Strict-Transport-Security</code></a>, y el <code>103</code> de <a href="/docs/routing/early-hints">Early hints</a>, que solo va por HTTP/2. Para que el navegador no avise, el sistema tiene que confiar en el certificado: <code>fudic cert --trust</code> lo hace una vez.</p>
+
+<h2 id="deploy">Con un destino</h2>
+
+<p>Una app con <code>deploy</code> en <code>fudic.json</code> se sirve como la serviría su plataforma, detrás del mismo proxy. En Cloudflare, con <code>wrangler dev</code>: las páginas salen de los ficheros y el resto, del Worker (<a href="/docs/deploy/connectors/cloudflare#preview">Cloudflare</a>). Las apps de un grupo comparten un mismo servidor.</p>
 
 <h2 id="examples">Ejemplos</h2>
 
