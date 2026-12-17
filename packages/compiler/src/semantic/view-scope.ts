@@ -314,8 +314,10 @@ function collectFragments(input: SemanticInput): readonly ViewFragment[] {
     render(node) {
       // Only an argument that reads the scope, written `@name` or `@( … )` (decision 135). One
       // with no `@` is a literal, or `FUD0894` already — a second error on it would say less.
+      // An argument is the value of a snippet's prop, and is read as a `.prop`'s: the place
+      // where `t()` may be written, for a text the snippet paints.
       for (const arg of node.args) {
-        if (input.source[arg.value.start - 1] === '@') add(arg, 'expression', current);
+        if (input.source[arg.value.start - 1] === '@') add(arg, 'prop', current);
       }
     },
     control(node) {

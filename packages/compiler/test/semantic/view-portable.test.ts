@@ -72,6 +72,18 @@ describe('calls (criterion 2, §3.3)', () => {
     expect(portable('<x-b .label=@(t("Hola {n}", { n: a, b }))></x-b>')).toEqual([]);
   });
 
+  it('t() as an argument of a @render, the value of a prop of the snippet, is not', () => {
+    const snippet = '@snippet titulo(texto: string) { <h2>@texto</h2> }\n';
+    const said = (arg: string): readonly string[] => {
+      const text = `${snippet}${source(`@render titulo(texto: ${arg})`)}`;
+      return analyze({ ...viewInput(text), apis: FORMS })
+        .diagnostics.filter((d) => OWN.test(d.code))
+        .map((d) => `${d.code} ${text.slice(d.span.start, d.span.end)}`);
+    };
+    expect(said('@t("Hola")')).toEqual([]);
+    expect(said('@formatea(1)')).toEqual(['FUD1140 formatea']);
+  });
+
   it("a server function's url(args) is a link, anywhere in the view (SDD-81 §3.4)", () => {
     expect(portable('<img src=@avatar.url({ id: a })>')).toEqual([]);
     expect(portable('<a href=@avatar.url({})>x</a> <a href=@avatar.url()>y</a>')).toEqual([]);

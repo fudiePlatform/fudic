@@ -3161,3 +3161,16 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-12-18.** El reparto mira también las expresiones del `<head>` de la ruta
   (`packages/compiler/test/emit/route-head-code.test.ts`). El `og:title` de «Idiomas y URLs» sale
   en inglés en `/en/` y en español en `/es/`.
+
+## 162. `t()` en el argumento de un `@render` es `FUD1140`
+
+- **Qué pasó.** El paginador de la web recibe los títulos de las páginas como argumentos:
+  `@render pager(prevTitle: "Los catálogos", …)`. Un texto escrito como argumento no se extrae, y
+  la guía dice que, donde el compilador no distingue un texto de un valor, se marca con `t()`. Con
+  `prevTitle: @t("Los catálogos")`, el build se para con `FUD1140: t(…) does not port`: la vista
+  solo admitía `t()` como valor de una `.prop`, y un argumento de un snippet es la prop de ese
+  snippet (`FUD0894` lo dice así: «se escribe con `@`, como una prop»).
+- **Qué debería hacer.** Admitir `t()` en un argumento de `@render`, como en una `.prop`.
+- **Resuelto el 2026-12-18.** Un argumento de `@render` se lee como el valor de una `.prop`
+  (`packages/compiler/test/semantic/view-portable.test.ts`). El paginador de «Idiomas y URLs»
+  dice «The catalogs» y «Services» en `/en/`.
