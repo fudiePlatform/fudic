@@ -712,6 +712,29 @@ Nada.
   los grupos que se publican (`commonDir` en `prepareGroups`). Dos grupos de un mismo origen se
   publican juntos desde su carpeta común (`examples/workspace`). La web pasó de 402 ficheros
   (58 mapas) a 295, ninguno de fuera.
+- **La cabecera de las páginas terminadas, estricta por sí misma** (Pedro, tarea 47: «salir de esta
+  sesión sin ese mensaje en Lighthouse»). Lighthouse (`csp-xss`, leído en su código 12.8.2) avisa
+  de una CSP en `<meta>` si la de la cabecera, sola, no es estricta, y solo llevaba
+  `frame-ancestors`. Ahora el build junta los hashes de los scripts en línea de todas las páginas
+  que termina y la cabecera lleva además `script-src`, `object-src` y `base-uri` de `page.headers`
+  con esos hashes (`staticPageHeaders(headers, scripts)`; `default-src` y `style-src` no, que
+  bloquearían lo que cada `<meta>` deja pasar). No es unir las CSP de las páginas (§8.1): el
+  navegador aplica las dos y un script corre solo si lo dejan ambas, así que cada página sigue con
+  exactamente lo suyo. Viaja como `headers.static` en el manifiesto, `server.mjs` y `deploy.json`
+  (el manifiesto se emite tras el prerender: Rolldown no deja cambiar un asset ya emitido). En la
+  web, 2 hashes por app; en `wrangler dev`, Lighthouse sin avisos de CSP y sin errores de consola.
+- **`'unsafe-inline'` junto al nonce en la plantilla** (Pedro, tarea 47): Lighthouse pedía el
+  respaldo para navegadores anteriores al nonce. Quien conoce nonce o hashes lo ignora,
+  Observatory 1.7.2 lo descarta si los hay, y `hashPolicy` ya lo quita de una directiva sin hashes.
+- **Wrangler, del proyecto y no `peer` de `@fudic/cloudflare`** (hallado escribiendo el tutorial):
+  la CLI depende del adaptador, y al instalarse Wrangler el `peer` movía el adaptador y la CLI a otra
+  carpeta de pnpm; en Windows `fudic add cloudflare` acababa con «El sistema no puede encontrar la
+  ruta especificada» y código 1, por el `fudic.cmd` reescrito bajo `cmd`. `@fudic/cloudflare/dev`
+  importa el Wrangler del proyecto (`importFromProject` de `@fudic/deploy`), como el build ya
+  ejecutaba su binario. Sustituye a «`wrangler` va como `peerDependency` exacta y opcional».
+- **Las salidas, legibles**: `prepared` y `nothing published` dan la ruta relativa a donde se lanza
+  el comando (`shownPath`), y `fudic new --target` dice `fudic add cloudflare`, no las rutas de
+  Node y de `bin.js` de la máquina (`PlanCommand.shown`).
 - **Sin `ETag` en el HTML en `workers.dev`** (hallado al publicar, tarea 44): Cloudflare quita el
   `ETag` de las respuestas HTML cuando la zona tiene Email Obfuscation, Automatic HTTPS Rewrites o
   Rocket Loader, y la de `workers.dev` es de Cloudflare: no se tocan. Los demás ficheros lo llevan
@@ -763,7 +786,7 @@ Nada.
   otro; se prueba sola, porque hoy el servidor no da otro aviso.
 - **El fichero de Wrangler de la web va en `web/`** (`web/wrangler.fudic.jsonc`), donde se juntan
   sus apps: `wranglerFileOf` lo encuentra subiendo desde cada una.
-- **`wrangler` va como `peerDependency` exacta y opcional** de `@fudic/cloudflare` (4.172.1, la
+- **Sustituida más abajo («Wrangler, del proyecto»).** **`wrangler` va como `peerDependency` exacta y opcional** de `@fudic/cloudflare` (4.172.1, la
   medida): la CLI depende del adaptador, y con la `peer` obligatoria pnpm instalaba Wrangler en
   todo proyecto nuevo, cuyo `pnpm install` fallaba por sus binarios sin permitir. La instala
   `fudic add cloudflare`; si falta, `FUD1615`.

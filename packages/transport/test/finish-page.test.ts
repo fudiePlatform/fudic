@@ -72,6 +72,21 @@ describe('staticPageHeaders', () => {
   it('nothing in, nothing out', () => {
     expect(staticPageHeaders(headersOf({}))).toEqual({});
   });
+
+  it('with the hashes of every finished page: the guards of the policy too, so the header is strict on its own', () => {
+    const policy = `default-src 'none'; script-src 'self' 'nonce-{nonce}' 'unsafe-inline'; style-src 'self' 'nonce-{nonce}'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'`;
+    // Only what guards against an injected script: a `default-src` or a `style-src` in the header
+    // would block what each page's own `<meta>` lets in.
+    expect(staticPageHeaders(headersOf({ 'Content-Security-Policy': policy }), ["'sha256-a'", "'sha256-b'"])).toEqual({
+      'Content-Security-Policy': "script-src 'self' 'sha256-a' 'sha256-b' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+    });
+    // No page with an inline script: no hash, and no 'unsafe-inline' left to let one in.
+    expect(staticPageHeaders(headersOf({ 'Content-Security-Policy': policy }), [])['Content-Security-Policy']).toBe(
+      "script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+    );
+    // A policy with no guard and nothing for the header: no header.
+    expect(staticPageHeaders(headersOf({ 'Content-Security-Policy': "img-src 'self'" }), ["'sha256-a'"])).toEqual({});
+  });
 });
 
 describe('etagOf', () => {
@@ -122,7 +137,7 @@ describe('finishPage', () => {
   it('criterion 4: a script of an origin the policy does not name keeps its token, and the page is not static', async () => {
     const html = doc(`<script ${N} src="https://cdn.example/x.js"></script>`);
     const out = await finishPage(html, headersOf({ 'Content-Security-Policy': STRICT }));
-    expect(out).toEqual({ html, static: false });
+    expect(out).toEqual({ html, static: false, scripts: [] });
   });
 
   it('a script of an origin the policy names goes without its nonce', async () => {
@@ -136,18 +151,18 @@ describe('finishPage', () => {
   it("behind 'strict-dynamic' a script by URL keeps its token: the browser ignores 'self'", async () => {
     const html = doc(`<script type="module" ${N} src="/main.js"></script>`);
     const out = await finishPage(html, headersOf({ 'Content-Security-Policy': "script-src 'self' 'nonce-{nonce}' 'strict-dynamic'" }));
-    expect(out).toEqual({ html, static: false });
+    expect(out).toEqual({ html, static: false, scripts: [] });
   });
 
   it('a page with the token somewhere no hash proves keeps it', async () => {
     const html = doc('', `<p data-n="${NONCE_TOKEN}"></p>`);
-    expect(await finishPage(html, headersOf({ 'Content-Security-Policy': STRICT }))).toEqual({ html, static: false });
+    expect(await finishPage(html, headersOf({ 'Content-Security-Policy': STRICT }))).toEqual({ html, static: false, scripts: [] });
   });
 
   it('a report-only policy that asks for a nonce keeps the token: no <meta> carries one', async () => {
     const html = doc(`<script ${N}>a()</script>`);
     const headers = headersOf({ 'Content-Security-Policy': STRICT, 'content-security-policy-report-only': "script-src 'nonce-{nonce}'" });
-    expect(await finishPage(html, headers)).toEqual({ html, static: false });
+    expect(await finishPage(html, headers)).toEqual({ html, static: false, scripts: [] });
   });
 
   it('a report-only policy without a nonce does not stop it', async () => {
@@ -158,9 +173,10 @@ describe('finishPage', () => {
   it('with no policy, or one only a header carries, the page goes without a <meta>', async () => {
     const html = doc(`<script ${N}>a()</script>`);
     const bare = await finishPage(html, headersOf({ 'Referrer-Policy': 'no-referrer' }));
-    expect(bare).toEqual({ html: doc('<script>a()</script>'), static: true });
+    // With the hash of its script: what the app's header lets in.
+    expect(bare).toEqual({ html: doc('<script>a()</script>'), static: true, scripts: [sha('a()')] });
     const headerOnly = await finishPage(html, headersOf({ 'Content-Security-Policy': "frame-ancestors 'none'" }));
-    expect(headerOnly).toEqual({ html: doc('<script>a()</script>'), static: true });
+    expect(headerOnly).toEqual({ html: doc('<script>a()</script>'), static: true, scripts: [sha('a()')] });
   });
 
   it('escapes the policy as an attribute value', async () => {

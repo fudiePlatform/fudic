@@ -52,7 +52,7 @@ export function builtApp(input: BuiltAppInput): BuiltApp {
     server: posix(input.server),
     runtimePrefix: input.runtimePrefix,
     pages: [...input.pages].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)),
-    pageHeaders: staticPageHeaders(input.headers),
+    pageHeaders: input.headers.static ?? staticPageHeaders(input.headers),
     assetsHeaders: input.headers.assets,
     ...(input.ownFiles.worker !== undefined ? { swHeaders: input.headers.sw } : {}),
     ownFiles: input.ownFiles,

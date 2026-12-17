@@ -183,8 +183,10 @@ describe('deploy.json (criterion 6)', () => {
     expect(app.dist).toBe(join(root, 'dist').replace(/\\/gu, '/'));
     expect(app.server).toBe(join(root, '.fudic', 'edge', 'server.mjs').replace(/\\/gu, '/'));
     expect(app.runtimePrefix).toBe('/_fudic/');
+    // The guards of the policy with the hashes of every finished page (none has an inline script
+    // here), and what only a header carries: strict on its own, each page's <meta> narrowing it.
     expect(app.pageHeaders).toEqual({
-      'Content-Security-Policy': "frame-ancestors 'none'",
+      'Content-Security-Policy': "script-src 'self'; frame-ancestors 'none'",
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'X-Content-Type-Options': 'nosniff',
     });

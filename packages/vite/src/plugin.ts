@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { dirname, join, relative, resolve as resolvePath, sep } from 'node:path';
 import { type EnvironmentModuleGraph, type Logger, type Plugin, type ViteDevServer, transformWithOxc } from 'vite';
-import { createUrlResolver, finishPage, LINKER_NEEDS, wantsNonce, type ManifestHeaders } from '@fudic/transport';
+import { createUrlResolver, finishPage, LINKER_NEEDS, staticPageHeaders, wantsNonce, type ManifestHeaders } from '@fudic/transport';
 import { builtApp, pagePathOf } from './deploy-file.js';
 import { platformOf, registerAliases, type Platform } from './platform.js';
 import { type FudicOptions, type ResolvedOptions, resolveOptions } from './options.js';
@@ -39,7 +39,7 @@ import { BROWSER_ROOT_ID, ROOT_FILE_PREFIX, SERVER_ROOT_ID, emitRoot } from './a
 import { emitFunctionsModule, isFnPath, noFunction, type ContractsHandler } from './functions.js';
 import { createServer, type FudicServer, type ServerApp, type ServerOptions } from '@fudic/server';
 import { diskSpool, nodeMiddleware, staticPages } from '@fudic/server/node';
-import { emitServerModule } from './server-module.js';
+import { emitServerModule, type ServerModuleInput } from './server-module.js';
 import { loadWithSourceMap } from './inputmaps.js';
 import {
   CLIENT_QUERY,
@@ -2935,7 +2935,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         },
       });
       reporter.report(this, [...unlinked, ...diagnostics]);
-      this.emitFile({ type: 'asset', fileName: manifestFileName, source: JSON.stringify(file) });
+      // Emitted after the prerender, with the header of the pages it finished (5-ter).
       emitted.add(manifestFileName);
 
       /**
@@ -2951,13 +2951,15 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
 
       // 4-bis. The app for `createServer` (SDD-81 §3.10), beside the edge chunks it imports:
       //     what preview mounts, and what an adapter mounts the same way. Never in `outDir`.
+      //     Written again after the prerender, with the header of the pages it finished.
+      let serverInput: ServerModuleInput | undefined;
       if (writeToDisk) {
         const edgeFiles = new Set(edge.chunks.map((c) => c.fileName));
         const chunkOf = (pattern: string): string | undefined => {
           const name = `${safeName(pattern)}.js`;
           return edgeFiles.has(name) ? name : undefined;
         };
-        const server = emitServerModule({
+        serverInput = {
           base,
           locales: locales.length < 2 ? [] : locales,
           headers: file.headers,
@@ -2985,9 +2987,9 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           ...(edgeFiles.has(FUNCTIONS_FILE) ? { functions: FUNCTIONS_FILE } : {}),
           config: project.config?.serve ?? {},
           ...(benchBuild ? { bench: true } : {}),
-        });
+        };
         mkdirSync(edgeDir, { recursive: true });
-        writeFileSync(join(edgeDir, SERVER_FILE), server);
+        writeFileSync(join(edgeDir, SERVER_FILE), emitServerModule(serverInput));
       }
 
       // 5. Prerender: run each prerenderable route's BUILT chunk and write its `.html`.
@@ -2996,6 +2998,8 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
       const nonced = wantsNonce(file.headers);
       /** Every page the build writes, for whoever serves `outDir`: its path, whether it goes as it is, its `Link`. */
       const writtenPages: { readonly path: string; readonly static: boolean; readonly link: readonly string[] }[] = [];
+      /** The hashes of the inline scripts of every page that goes as it is: what the app's header lets in. */
+      const staticScripts = new Set<string>();
       /**
        * A page in its final form (SDD-92 §4.3): without the nonce token, its policy with its hashes
        * in its own `<meta>`, so any file server serves it right. One that cannot go without a nonce
@@ -3003,6 +3007,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
        */
       const writePage = async (fileName: string, html: string, link: readonly string[]): Promise<void> => {
         const page = await finishPage(html, file.headers);
+        for (const hash of page.scripts) staticScripts.add(hash);
         this.emitFile({ type: 'asset', fileName, source: page.html });
         emitted.add(fileName);
         writtenPages.push({ path: pagePathOf(fileName), static: page.static, link });
@@ -3081,6 +3086,13 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         for (const page of unprefixedPages(emitted, locales)) await writePage(page.fileName, redirectHtml(page, base, site), []);
       }
 
+      // 5-ter. The header of every page the build finished: the guards of the policy with the
+      //     hashes of all of them, so the header is strict on its own and each page's `<meta>`
+      //     narrows it to its own. In the manifest, `server.mjs` and `deploy.json`: any host sends it.
+      const headers: ManifestHeaders = { ...file.headers, static: staticPageHeaders(file.headers, [...staticScripts].sort()) };
+      this.emitFile({ type: 'asset', fileName: manifestFileName, source: JSON.stringify({ ...file, headers }) });
+      if (serverInput !== undefined) writeFileSync(join(edgeDir, SERVER_FILE), emitServerModule({ ...serverInput, headers }));
+
       // 5-bis. `deploy.json` (SDD-92 §3.2): the app as built, for any server or deploy adapter.
       if (writeToDisk) {
         mkdirSync(edgeDir, { recursive: true });
@@ -3095,7 +3107,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
               server: join(edgeDir, SERVER_FILE),
               runtimePrefix: `/${RUNTIME_DIR}/`,
               pages: writtenPages,
-              headers: file.headers,
+              headers,
               ownFiles: { manifest: `/${manifestFileName}`, ...(swConfig === null ? {} : { worker: `/${DEV_SW_URL}` }) },
               uploads: api.uploads(),
               ...(project.config?.serve?.uploads?.maxFileSize !== undefined ? { maxFileSize: project.config.serve.uploads.maxFileSize } : {}),

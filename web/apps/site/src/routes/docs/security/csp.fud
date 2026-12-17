@@ -95,7 +95,16 @@
 
 <p>Cada página lleva exactamente la suya. El hash de un script que solo usa una página solo aparece en la política de esa página. El navegador calcula el hash de cada script en línea antes de ejecutarlo y lo compara con la lista. Un script colado no tiene un hash de la lista, así que no se ejecuta, igual que sin el nonce.</p>
 
-<p>Un <code>&lt;meta&gt;</code> no admite <code>frame-ancestors</code>, <code>report-uri</code> ni <code>sandbox</code>. Esas directivas son de toda la app y siguen en la cabecera <code>Content-Security-Policy</code>, que manda quien sirve la página. La plantilla solo pone ahí <code>frame-ancestors 'none'</code>.</p>
+<p>Las páginas pintadas en el build comparten además una cabecera <code>Content-Security-Policy</code>, la misma para todas, que manda quien sirve la página:</p>
+
+<ui-code>
+<pre><code>script-src 'self' 'sha256-40flGW7j…' 'sha256-veaHWA9u…' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>script-src</code>, <code>object-src</code> y <code>base-uri</code></strong> son las directivas que frenan un script colado, con los hashes de los scripts en línea de todas las páginas de la app. Así la cabecera es estricta por sí misma, como pide Lighthouse a una página con la política en un <code>&lt;meta&gt;</code>. El navegador aplica las dos políticas, y un script solo se ejecuta si lo dejan pasar ambas: cada página sigue limitada a lo suyo.</li>
+  <li><strong><code>frame-ancestors</code>, <code>report-uri</code> y <code>sandbox</code></strong> solo valen en una cabecera, porque un <code>&lt;meta&gt;</code> no los admite.</li>
+</ul>
 
 <p>Como la página es la misma en cada visita, lleva un <code>ETag</code>, y a un navegador que ya la tiene el servidor le contesta <code>304 Not Modified</code>, sin volver a mandarla. Lo mismo hace un host de ficheros como Cloudflare (<a href="/docs/deploy">Publicar una app</a>).</p>
 

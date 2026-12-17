@@ -149,6 +149,8 @@ export interface FinishedPage {
    * `false` it kept its nonce token, and only a server that fills a new nonce serves it.
    */
   readonly static: boolean;
+  /** The hash sources of its inline scripts, when it goes as it is: what the app's header lets in. */
+  readonly scripts: readonly string[];
 }
 
 /** The first element a `<meta>` policy has to come before: it only governs what follows it. */
@@ -177,7 +179,7 @@ const attribute = (value: string): string => value.replace(/&/gu, '&amp;').repla
  * a nonce, which no `<meta>` can carry.
  */
 export async function finishPage(html: string, headers: ManifestHeaders): Promise<FinishedPage> {
-  const kept: FinishedPage = { html, static: false };
+  const kept: FinishedPage = { html, static: false, scripts: [] };
   const reportOnly = Object.entries(headers.page).find(([name]) => name.toLowerCase() === 'content-security-policy-report-only');
   if (reportOnly?.[1].includes('{nonce}') === true) return kept;
   const page = await staticPage(html);
@@ -185,8 +187,8 @@ export async function finishPage(html: string, headers: ManifestHeaders): Promis
   const policies = staticPageHeadersFor(headers, page);
   if (policies === null) return kept;
   const { meta } = splitPolicy(policies.get('content-security-policy') ?? '');
-  if (meta === '') return { html: page.html, static: true };
+  if (meta === '') return { html: page.html, static: true, scripts: page.scripts };
   const at = metaPoint(page.html);
   const element = `<meta http-equiv="Content-Security-Policy" content="${attribute(meta)}">`;
-  return { html: `${page.html.slice(0, at)}${element}${page.html.slice(at)}`, static: true };
+  return { html: `${page.html.slice(0, at)}${element}${page.html.slice(at)}`, static: true, scripts: page.scripts };
 }

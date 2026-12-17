@@ -126,6 +126,8 @@
   dominio propio). Revisando lo publicado, dos más, arreglados: los mapas del runtime salían
   siempre (ahora, `build.sourcemap` de la app, y en la huella) y el grupo fundía el runtime de
   los ejemplos (ahora, solo de su carpeta común).
+> **Aparcadas** (Pedro, 2026-12-17): 45 y 46 esperan al dominio propio; la fase 7 va antes.
+
 - [ ] **45. `examples/basic` publicado para medir y borrado después** (Pedro, 2026-12-11): solo
   para lo que no se ve en local (`request.signal`, criterio 37). El plan lo decide Pedro al
   publicar; medido, se borra. Su suite corre contra `wrangler dev` (tarea 41).

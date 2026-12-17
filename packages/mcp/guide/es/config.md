@@ -92,7 +92,7 @@ La sintaxis:
 # A comment: from # to the end of the line, alone on its line.
 Content-Security-Policy:
   default-src 'self'
-  script-src 'nonce-{nonce}' 'strict-dynamic'
+  script-src 'self' 'nonce-{nonce}'
 Referrer-Policy: strict-origin-when-cross-origin
 X-Custom: anything
 ```
@@ -140,7 +140,7 @@ La plantilla de `page.headers` es la CSP estricta que pide Lighthouse, y la que 
 ```text path=page.headers
 Content-Security-Policy:
   default-src 'none'
-  script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
+  script-src 'self' 'nonce-{nonce}' 'unsafe-inline'
   style-src 'self' 'nonce-{nonce}'
   style-src-attr 'unsafe-inline'
   img-src 'self' data:
@@ -162,6 +162,7 @@ X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 ```
 
+- Todos los scripts que fudic carga por URL son del origen de la app: `'self'` los deja entrar con todo lo que importan. Los scripts en línea entran por el nonce, o por sus hashes en una página prerenderizada. `'unsafe-inline'` es solo para los navegadores anteriores al nonce: los demás lo ignoran, y fudic lo quita de una página sin ningún script que probar. No añadas `'strict-dynamic'`: el navegador ignoraría `'self'`, y una página prerenderizada que carga un script no podría salir terminada del build.
 - Para cargar imágenes de otro sitio, añádelo a `img-src`: `img-src 'self' data: https://cdn.example.com`.
 - Cada tipo de fichero que carga la página tiene su directiva, y `default-src 'none'` bloquea el resto: una fuente de otro sitio va en `font-src`, un `fetch` a otra API en `connect-src`, un formulario que envía a otro sitio en `form-action`.
 - Un `<style>` solo carga con el nonce, que fudic escribe por su cuenta; `style-src-attr 'unsafe-inline'` deja funcionar los atributos `style="…"`.

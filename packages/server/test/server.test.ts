@@ -260,6 +260,14 @@ describe('a route (step 8)', () => {
     expect(first!.headers.get('content-type')).toBe('text/html; charset=utf-8');
   });
 
+  it('with the header the build wrote for its finished pages, that one: the same in Node as on any host', async () => {
+    const policies = { 'Content-Security-Policy': "script-src 'self' 'sha256-x'; frame-ancestors 'none'", 'Referrer-Policy': 'no-referrer' };
+    const headers = { page: { 'Content-Security-Policy': SPLIT }, sw: {}, assets: [], static: policies };
+    const response = await createServer(testApp({ headers, routes: [{ pattern: '/about', prerendered: FINISHED }] })).fetch(navigate('/about'));
+    expect(response!.headers.get('content-security-policy')).toBe("script-src 'self' 'sha256-x'; frame-ancestors 'none'");
+    expect(response!.headers.get('referrer-policy')).toBe('no-referrer');
+  });
+
   it('a finished page whose whole policy fits its <meta> goes without a CSP header', async () => {
     const response = await createServer(testApp({ csp: CSP, routes: [{ pattern: '/', prerendered: FINISHED }] })).fetch(navigate('/'));
     expect(response!.headers.has('content-security-policy')).toBe(false);

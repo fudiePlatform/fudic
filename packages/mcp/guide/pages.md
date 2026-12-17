@@ -512,12 +512,14 @@ Every prerendered page leaves the build finished: no nonce, its inline scripts a
 by their hashes, and its own policy in a `<meta>` right behind `<meta charset>`:
 
 ```html
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-…'; …">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-…' 'unsafe-inline'; …">
 ```
 
 So any file server serves `dist/` right, with no code. What a `<meta>` cannot carry —
 `frame-ancestors`, `report-uri`, `sandbox` — and the rest of `page.headers` are the same for every
-page: the host sends them as headers. The server keeps only what is painted on each request:
+page: the host sends them as headers. That header also carries `script-src`, `object-src` and
+`base-uri` with the hashes of every page of the app, so it is strict on its own; the browser
+enforces both policies, and each page's `<meta>` keeps it to its own scripts. The server keeps only what is painted on each request:
 `ssr` and `sw` routes, `_error.fud`, the functions. A page that cannot go without a nonce
 (`'strict-dynamic'`, or a script of another origin the policy does not name) keeps it, and only the
 server serves it.
@@ -538,9 +540,15 @@ server serves it.
   `--dry-run` everything but the publishing.
 - Publishing is the user's, with their own session of the platform: never run `fudic deploy` for
   them.
+- Source maps go out only as `build.sourcemap` of `vite.config.ts` says, the framework's runtime
+  under `/_fudic/` included: none by default; `true`, beside each file and named in it; `'hidden'`,
+  beside it and not named (for an error reporter); `'inline'`, inside it. A map carries the whole
+  source: with `true`, anyone can read it.
 
 On Cloudflare a group is one Worker with static files: Cloudflare serves every file from its cache
-(with its `ETag` and `304`) and calls the Worker for the rest.
+(with its `ETag` and `304`) and calls the Worker for the rest. On `workers.dev` Cloudflare drops the
+`ETag` of HTML pages (its zone rewrites HTML), so they have no `304` there; on the user's own domain
+they do, with Email Obfuscation, Automatic HTTPS Rewrites and Rocket Loader off in its zone.
 
 - `wrangler.jsonc` beside `fudic.json` (`wrangler.<group>.jsonc` at the workspace root for a group
   named apart) is the user's: routes, `vars`, their own bindings, `compatibility_date`. fudic writes

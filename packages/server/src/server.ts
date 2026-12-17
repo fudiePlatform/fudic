@@ -302,7 +302,7 @@ export function createServer(app: ServerApp, given: ServerOptions = {}): FudicSe
       return new Response(nonce === undefined ? prerendered : applyNonce(prerendered, nonce), { status: 200, headers });
     }
     const etag = await etagFor(pathname, prerendered);
-    const policies = new Headers(staticPageHeaders(app.headers));
+    const policies = new Headers(app.headers.static ?? staticPageHeaders(app.headers));
     const headers = pageHeaders(request, new Headers({ etag }), policies, hints);
     // What the browser has is this page: its headers again, and no body (RFC 9110 §15.4.5).
     if (noneMatch(request.headers.get('if-none-match'), etag)) return new Response(null, { status: 304, headers });

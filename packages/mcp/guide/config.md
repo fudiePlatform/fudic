@@ -91,7 +91,7 @@ The syntax:
 # A comment: from # to the end of the line, alone on its line.
 Content-Security-Policy:
   default-src 'self'
-  script-src 'nonce-{nonce}' 'strict-dynamic'
+  script-src 'self' 'nonce-{nonce}'
 Referrer-Policy: strict-origin-when-cross-origin
 X-Custom: anything
 ```
@@ -134,7 +134,7 @@ The template of `page.headers` is the strict CSP Lighthouse asks for, and what H
 ```text path=page.headers
 Content-Security-Policy:
   default-src 'none'
-  script-src 'nonce-{nonce}' 'strict-dynamic' 'unsafe-inline' https:
+  script-src 'self' 'nonce-{nonce}' 'unsafe-inline'
   style-src 'self' 'nonce-{nonce}'
   style-src-attr 'unsafe-inline'
   img-src 'self' data:
@@ -156,6 +156,7 @@ X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 ```
 
+- Every script fudic loads by URL is of the app's origin: `'self'` lets it in with all it imports. Inline scripts go by the nonce, or by their hashes on a prerendered page. `'unsafe-inline'` is only for browsers older than nonces: the rest ignore it, and fudic drops it from a page with no script to hash. Do not add `'strict-dynamic'`: the browser would ignore `'self'`, and a prerendered page that loads a script could not leave the build finished.
 - To load images from another site, add it to `img-src`: `img-src 'self' data: https://cdn.example.com`.
 - Each kind of file the page loads has its own directive, and `default-src 'none'` blocks the rest: a font from another site goes in `font-src`, a `fetch` to another API in `connect-src`, a form that posts elsewhere in `form-action`.
 - A `<style>` only loads with the nonce, which fudic writes by itself; `style-src-attr 'unsafe-inline'` keeps `style="…"` attributes working.
