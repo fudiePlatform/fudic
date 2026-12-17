@@ -521,6 +521,10 @@ describe('fudic new --target', () => {
     expect(ran.code).toBe(0);
     expect(ran.commands.some((c) => /bin\.js add cloudflare @ .*\/demo$/u.test(c))).toBe(true);
     expect(ran.out).toContain('Ready to deploy to cloudflare');
+    // The report names it as a person types it, not with this machine's paths.
+    const dry = await cli(new MemoryFs({}, realRoot()), 'new', 'shop', '--target', 'cloudflare', '--dry-run');
+    expect(dry.out).toContain('  run     fudic add cloudflare (in shop)');
+    expect(dry.out).not.toContain('bin.js');
   });
 
   it('static: nothing more', async () => {

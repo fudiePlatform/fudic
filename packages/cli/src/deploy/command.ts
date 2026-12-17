@@ -7,7 +7,7 @@
  */
 
 import { format, FUD1610, type FudDiagnostic } from '@fudic/diagnostics';
-import type { DeployIo } from '@fudic/deploy';
+import { shownPath, type DeployIo } from '@fudic/deploy';
 import type { ReadIo } from '../io.js';
 import type { TargetedOptions } from '../types.js';
 import type { PreviewGroup } from '../serve/workspace.js';
@@ -42,7 +42,7 @@ export async function prepareScope(scope: DeployScope, root: string, deps: Deplo
   const members = groupMembers(scope);
   if (members.length === 0) return { code: 0, groups: [] };
   const { groups, diagnostics } = await prepareGroups(members, scope.all, deps.io(root));
-  for (const { prepared } of groups) deps.out(`  prepared ${prepared.unit.name} · ${prepared.unit.apps.map((app) => app.base).join(' ')} · ${prepared.dir}\n`);
+  for (const { prepared } of groups) deps.out(`  prepared ${prepared.unit.name} · ${prepared.unit.apps.map((app) => app.base).join(' ')} · ${shownPath(root, prepared.dir)}\n`);
   return { code: say(diagnostics, deps) ? 1 : 0, groups };
 }
 

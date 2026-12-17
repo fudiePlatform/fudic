@@ -7,7 +7,7 @@
  */
 
 import { format } from '@fudic/diagnostics';
-import type { CliError, FileChange, Plan, PlanDiagnostic } from './types.js';
+import type { CliError, FileChange, Plan, PlanCommand, PlanDiagnostic } from './types.js';
 
 export function formatChange(change: FileChange): string {
   if ('bytes' in change) return `  create  ${change.path} (${sizeOf(change.bytes.length)})`;
@@ -19,11 +19,14 @@ function sizeOf(bytes: number): string {
   return bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`;
 }
 
+/** A command of a plan as its report says it ran or would run. */
+export const formatCommand = (c: PlanCommand): string => `  run     ${c.shown ?? [c.command, ...c.args].join(' ')} (in ${c.dir})`;
+
 export function formatPlan(plan: Plan): readonly string[] {
   return [
     ...plan.changes.map(formatChange),
     ...(plan.deletions ?? []).map((path) => `  delete  ${path}`),
-    ...plan.commands.map((c) => `  run     ${[c.command, ...c.args].join(' ')} (in ${c.dir})`),
+    ...plan.commands.map(formatCommand),
   ];
 }
 

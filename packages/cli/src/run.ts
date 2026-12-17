@@ -28,7 +28,7 @@ import type { HistoryIo } from '@fudic/history';
 import { fileURLToPath } from 'node:url';
 import { SCAFFOLD_BUILD_SCRIPT, type CheckCommand, type CheckKind, type CheckPlan } from './plans/check.js';
 import { duration, nodeServeDeps, serveWorkspace, type ServeDeps } from './serve/workspace.js';
-import { formatDiff, formatError, formatDiagnostic, formatPlan, planToJson } from './report.js';
+import { formatCommand, formatDiff, formatError, formatDiagnostic, formatPlan, planToJson } from './report.js';
 import { nodeCommandRunner, nodeReadIo, nodeWriteIo, type CommandRunner, type ReadIo, type WriteIo } from './io.js';
 import type { BaseOptions, Plan, TargetedOptions, TranslatePlan } from './types.js';
 import { FUD1595 } from '@fudic/diagnostics';
@@ -209,7 +209,7 @@ async function execute(argv: readonly string[], deps: RunDeps): Promise<number> 
   else if (!flags.json) {
     // What ran too, as `--dry-run` lists it: an install is not silent (CLI-24). A failed one is
     // said below, as an error.
-    const ran = (applied.failed === undefined ? plan.commands : []).map((c) => `  run     ${[c.command, ...c.args].join(' ')} (in ${c.dir})`);
+    const ran = (applied.failed === undefined ? plan.commands : []).map(formatCommand);
     human(`${[...applied.changes.map((change) => (change.kind === 'create' ? `  create  ${change.path}` : `  modify  ${change.path}`)), ...removed, ...ran].join('\n')}\n`);
   }
 

@@ -86,7 +86,13 @@ export function setupCommands(dir: string, opts: NewOptions, message: string, ar
   // `--target <t>` is `new` + `add <t>` (SDD-92 §3.6): the add that writes `deploy` and installs
   // the adapter, run by this same CLI in the new app. `static`, the default, needs nothing.
   if (opts.target !== 'static') {
-    commands.push({ command: process.execPath, args: [fileURLToPath(new URL('../bin.js', import.meta.url)), 'add', opts.target], dir, quiet: true });
+    commands.push({
+      command: process.execPath,
+      args: [fileURLToPath(new URL('../bin.js', import.meta.url)), 'add', opts.target],
+      dir,
+      quiet: true,
+      shown: `fudic add ${opts.target}`,
+    });
   }
   if (opts.git && around.repo === null) {
     commands.push({ command: 'git', args: ['init', '-b', 'main'], dir, quiet: true });

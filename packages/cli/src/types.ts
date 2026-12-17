@@ -37,6 +37,8 @@ export interface PlanCommand {
    * line of the report, not a screen of it. Absent ⇒ the user sees it as it runs.
    */
   readonly quiet?: true;
+  /** How the report names it, when what runs is not what a person types: `fudic add cloudflare`. */
+  readonly shown?: string;
 }
 
 /**
