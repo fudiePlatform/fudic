@@ -3,14 +3,20 @@
 <link rel="component" href="@web/ui/ui-code.fud">
 <link rel="component" href="@web/ui/ui-toc.fud">
 
+@code {
+  import { t } from '@fudic/i18n';
+
+  // The card a shared link shows: Open Graph is not text HTML knows to translate.
+  const cardTitle = t("Idiomas y URLs · Fudic");
+  const cardDescription = t("Cada página vive bajo el prefijo de su idioma.");
+}
+
 <head>
   <title>Idiomas y URLs · Fudic</title>
   <meta name="description" content="Idiomas y URLs en Fudic: cada página vive bajo el prefijo de su idioma, / redirige según Accept-Language, los enlaces reciben el prefijo, y cada versión enlaza a las demás con hreflang.">
-  <link rel="canonical" href="https://fudic.dev/docs/i18n/urls">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Idiomas y URLs · Fudic">
-  <meta property="og:description" content="Cada página vive bajo el prefijo de su idioma.">
-  <meta property="og:url" content="https://fudic.dev/docs/i18n/urls">
+  <meta property="og:title" content=@cardTitle>
+  <meta property="og:description" content=@cardDescription>
   <meta property="og:site_name" content="Fudic">
 </head>
 
@@ -57,7 +63,7 @@
 <p>Un enlace que ya lleva un prefijo se queda como está. Así se escribe un selector de idioma:</p>
 
 <ui-code>
-<pre><code>&lt;nav translate="no"&gt;
+<pre translate="no"><code>&lt;nav translate="no"&gt;
   &lt;a href="/es/" lang="es"&gt;Español&lt;/a&gt;
   &lt;a href="/en/" lang="en"&gt;English&lt;/a&gt;
 &lt;/nav&gt;</code></pre>
@@ -76,7 +82,7 @@
 <p>Cada versión de una página lleva en su <code>&lt;head&gt;</code> un enlace a sí misma y uno a cada versión, con su idioma:</p>
 
 <ui-code>
-<pre><code>&lt;link rel="canonical" href="https://example.com/en/about"&gt;
+<pre translate="no"><code>&lt;link rel="canonical" href="https://example.com/en/about"&gt;
 &lt;link rel="alternate" hreflang="es" href="https://example.com/es/about"&gt;
 &lt;link rel="alternate" hreflang="en" href="https://example.com/en/about"&gt;
 &lt;link rel="alternate" hreflang="x-default" href="https://example.com/about"&gt;</code></pre>
@@ -93,7 +99,7 @@
 <p>Un criterio del <code>.fudspec</code> puede decir qué idioma habla el navegador, con <code>locale</code>. El workbench lo ejecuta en un navegador de verdad, así que se prueba la redirección real:</p>
 
 <ui-code>
-<pre><code>page /
+<pre translate="no"><code>page /
 
 criterion an-english-browser-lands-in-english
   given

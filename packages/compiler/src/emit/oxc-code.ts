@@ -574,6 +574,8 @@ export function templateRootsOf(doc: CodeDocument): readonly HtmlContent[] {
 
 function collectDocumentJs(doc: CodeDocument, register: JsFragmentVisitor): void {
   if (doc.type === 'route-document') {
+    // Its `<head>` too: the server paints it from the same `@code`, so what it reads is in the cut.
+    if (doc.head !== undefined) collectTemplateJs(doc.head.children, register);
     collectTemplateJs(doc.markup, register);
     for (const section of doc.sections) collectTemplateJs(section.children, register);
     return;

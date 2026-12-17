@@ -1,0 +1,23 @@
+@code {
+  /**
+   * The language switcher. The links are the ones written between its tags, one per language
+   * with its `hreflang`, and they work without any script: each goes to the home of its language.
+   * This only points each at the same page in that language, which the page already names in its
+   * head as `<link rel="alternate" hreflang>`, and keeps the section being read.
+   */
+  onConnect((host) => {
+    for (const link of host.querySelectorAll<HTMLAnchorElement>("a[hreflang]")) {
+      const lang = link.getAttribute("hreflang");
+      const version = document.head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${lang}"]`);
+      if (version === null) continue;
+      const url = new URL(version.href);
+      link.href = `${url.pathname}${url.search}${location.hash}`;
+    }
+  });
+}
+
+<ui-lang>
+  <template shadowrootmode="open">
+    <slot></slot>
+  </template>
+</ui-lang>

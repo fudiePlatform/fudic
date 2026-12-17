@@ -4,7 +4,7 @@ Resumen de la conversación del 2026-11-26 sobre [hallazgos-fudic.md](hallazgos-
 clasificación por paquete, cómo se van a arreglar y por qué los tests al 100 % no los cazaron.
 Del 84 al 106, los que salieron al terminar los tutoriales, se añadieron el 2026-11-27. Del 118 al
 121, los de las pruebas del MCP (`apptest`) y las opiniones de Claude y Grok, el 2026-12-03. Del 122 al
-124, el 2026-12-04. Del 155 al 160, los de traducir la web al inglés, el 2026-12-17.
+124, el 2026-12-04. Del 155 al 161, los de traducir la web al inglés, el 2026-12-17 y el 18.
 
 Clasifica también los de [hallazgos-cli.md](hallazgos-cli.md), que tiene su propia numeración.
 Para distinguirlos, aquí llevan delante «CLI-»: «CLI-6» es el nº 6 de `hallazgos-cli.md`, y un
@@ -19,7 +19,7 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 32 | 31 |  | 1 |
+| @fudic/compiler | 33 | 32 |  | 1 |
 | @fudic/i18n | 1 | 1 |  | 0 |
 | @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
 | @fudic/typecheck | 6 | 6 |  | 0 |
@@ -43,7 +43,7 @@ aparece.
 | @fudic/cloudflare | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **223** | **222** |  | **1** |
+| **Total** | **224** | **223** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -96,7 +96,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 ## Clasificación
 
-### @fudic/compiler (32)
+### @fudic/compiler (33)
 
 | Nº | Hallazgo |
 |---|---|
@@ -132,6 +132,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 156 | Un bloque de código traducido sale en una sola línea |
 | ✅ 159 | Una página sin `@code` con un enlace dinámico no compila en varios idiomas; un layout, tampoco (`FUD0700`) |
 | ✅ 160 | Un enlace dinámico dentro de un `@snippet` rompe la página: `$href is not defined` |
+| ✅ 161 | Una constante del `@code` que solo lee el `<head>` de una ruta no existe al pintarla |
 
 ### @fudic/i18n (1)
 

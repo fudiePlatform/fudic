@@ -189,6 +189,7 @@ describe('extraction', () => {
         at: 10,
         anchors: [],
         hoisted: true,
+        from: './services/cart.js',
         provides: false,
       },
       { text: 'const total = Cart.zero;', at: 55, anchors: [], hoisted: false, provides: false },

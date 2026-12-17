@@ -3147,3 +3147,17 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `@fudic/i18n` llaman sin importarlas y las añade al `@code` de la página, como ya hacía con los
   componentes de un snippet (`packages/compiler/test/snippet/expand.test.ts`). El paginador de la
   web lleva a `/en/docs/…` desde `/en/` y a `/es/docs/…` desde `/es/`.
+
+## 161. Una constante del `@code` que solo lee el `<head>` de una ruta no existe al pintarla
+
+- **Qué pasó.** Traduciendo la web, el `og:title` de una página pasa a una constante del `@code`,
+  `const cardTitle = t("…")`, que lee `<meta property="og:title" content=@cardTitle>`. El
+  typecheck pasa y el build se para al pintar: `FUD0620 … cardTitle is not defined`. Pasa también
+  sin idiomas. El compilador reparte el `@code` entre lo que pinta el servidor y lo que es solo del
+  navegador mirando lo que lee el marcado y las secciones de la ruta, no su `<head>`: la constante
+  se quedaba en el lado del navegador.
+- **Qué debería hacer.** Lo que lee el `<head>` de una ruta se pinta en el servidor, como su
+  cuerpo.
+- **Resuelto el 2026-12-18.** El reparto mira también las expresiones del `<head>` de la ruta
+  (`packages/compiler/test/emit/route-head-code.test.ts`). El `og:title` de «Idiomas y URLs» sale
+  en inglés en `/en/` y en español en `/es/`.

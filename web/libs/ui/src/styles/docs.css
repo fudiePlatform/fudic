@@ -71,6 +71,23 @@
   color: var(--guide-ink);
 }
 
+/* The language switcher sits between the links and the theme button, and the language of the page
+   is the one that reads as chosen. */
+.site-header .lang {
+  margin-inline-start: 0;
+}
+
+.site-header .lang ui-lang {
+  display: flex;
+  gap: var(--guide-space-3);
+}
+
+:root:lang(en) .site-header .lang a[hreflang="en"],
+:root:lang(es) .site-header .lang a[hreflang="es"] {
+  color: var(--guide-ink);
+  font-weight: var(--guide-weight-medium);
+}
+
 /* The three columns */
 
 .docs {

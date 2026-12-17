@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 11 / 20
+Spec: [traduccion.md](traduccion.md). Progreso: 14 / 20
 
 ## Fase 1 — El i18n en la web, y los fallos reproducidos con `main`
 
@@ -27,15 +27,21 @@ cuyos `.fud` se traducen.
 
 ## Fase 3 — El layout
 
-- [ ] 3.1 Selector de idioma en la cabecera, a la misma página en el otro idioma.
-- [ ] 3.2 Sin `canonical` ni `og:url` duplicados: el `<head>` de cada página con los de Fudic.
-- [ ] 3.3 `translate="no"` en los bloques de código sin texto para una persona.
+- [x] 3.1 Selector de idioma en la cabecera (`ui-lang`): sin JavaScript lleva a la portada de cada
+  idioma; con él, a la misma página, que cada página nombra en sus `<link rel="alternate">`.
+- [x] 3.2 La forma del `<head>` de una página, probada en «Idiomas y URLs»: sin `canonical` ni
+  `og:url` propios (los escribe Fudic con el idioma), y `og:title` y `og:description` con `t()` en
+  el `@code`. Salió el hallazgo 161.
+- [x] 3.3 `translate="no"` en los bloques de código sin texto para una persona, probado en la
+  misma página.
 
 ## Fase 4 — La traducción
 
-- [ ] 4.1 Catálogos `en` de `site`.
-- [ ] 4.2 Catálogos `en` de `mcp`.
-- [ ] 4.3 Catálogos `en` de `tutorials` y de `@web/ui`.
+En cada página: el `<head>` de 3.2, el `translate="no"` de 3.3 y sus catálogos `en`.
+
+- [ ] 4.1 `site`.
+- [ ] 4.2 `mcp`.
+- [ ] 4.3 `tutorials` y `@web/ui`.
 
 ## Fase 5 — Pruebas de la web
 
