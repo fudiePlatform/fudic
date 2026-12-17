@@ -110,7 +110,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD0444: ['error', "`--in` file not found"],
   FUD0445: ['error', "`--in` file does not parse"],
   FUD0446: ['error', "Section the layout does not render"],
-  FUD0447: ['error', "Adapter unavailable"],
+  FUD0447: ['error', "Connector unavailable"],
   FUD0448: ['error', "CLI usage error"],
   FUD0449: ['error', "`--layout` is not a layout"],
   FUD0450: ['error', "File to format does not parse"],
@@ -517,7 +517,7 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1612: ['error', "Headers that do not fit in `_headers`"],
   FUD1613: ['error', "Upload limit above the plan's"],
   FUD1614: ['error', "Two apps of a group at one base"],
-  FUD1615: ['error', "Deploy adapter not installed"],
+  FUD1615: ['error', "Deploy connector not installed"],
   FUD1616: ['error', "Server code the Worker cannot run"],
   FUD1617: ['error', "Worker too large"],
   FUD1618: ['error', "Too many files, or one too large"],
@@ -526,6 +526,8 @@ export const LIVE: Readonly<Record<string, readonly [Severity, string]>> = {
   FUD1621: ['error', "Two Wrangler files for one group"],
   FUD1622: ['error', "A connector's error"],
   FUD1623: ['warning', "A connector's warning"],
+  FUD1630: ['error', "Connector for another contract"],
+  FUD1631: ['error', "Unknown deploy environment"],
 };
 
 /** Every retired code: its title and the codes that replaced it. */

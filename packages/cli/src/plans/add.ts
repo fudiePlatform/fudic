@@ -20,7 +20,7 @@ import { MODULES, dependOn, dependOnModules, fudicVersionOf, installFor, project
 import { GUIDE_PACKAGE } from './guide-files.js';
 import { planAgent } from './agent.js';
 import { planAddTarget } from './target.js';
-import { adapterFor, AVAILABLE_TARGETS } from '@fudic/deploy';
+import { AVAILABLE_TARGETS, connectorFor } from '@fudic/deploy/host';
 import { resolveTarget, type Target } from '../workspace/target.js';
 import { nodeReadIo, walkFiles, walkFud, type ReadIo } from '../io.js';
 import { EMPTY_PLAN, type AddOptions, type FileChange, type Plan } from '../types.js';
@@ -40,7 +40,9 @@ export function planAdd(module: string, opts: AddOptions, io: ReadIo = nodeReadI
 
 /** A connector someone else wrote, installed in the project and named by its package; else a library. */
 async function addOther(module: string, target: Target, opts: AddOptions, io: ReadIo): Promise<Plan> {
-  if ('adapter' in (await adapterFor(module, target.path))) return planAddTarget(module, opts, io);
+  const found = await connectorFor(module, target.path);
+  // A connector, or one for another contract: `add` says which (FUD1630).
+  if ('connector' in found || found.diagnostic.code === 'FUD1630') return planAddTarget(module, opts, io);
   if (opts.group !== undefined) {
     return { ...EMPTY_PLAN, errors: [FUD0448({ problem: 'unknown-flag', name: 'group' })] };
   }

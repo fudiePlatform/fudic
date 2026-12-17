@@ -2,7 +2,7 @@
  * `fudic build` with `deploy`, and `fudic deploy` (SDD-92 §4.9).
  *
  * After every app built, the build prepares each group with `deploy` the apps belong to, through
- * its adapter, and checks it: an error there fails the build as one of Vite's would. `fudic
+ * its connector, and checks it: an error there fails the build as one of Vite's would. `fudic
  * deploy` is that build, and then each group published; with `--dry-run`, all but the publishing.
  */
 
@@ -11,12 +11,12 @@ import { shownPath, type DeployIo } from '@fudic/deploy';
 import type { ReadIo } from '../io.js';
 import type { TargetedOptions } from '../types.js';
 import type { PreviewGroup } from '../serve/workspace.js';
-import { deployScope, groupMembers, prepareGroups, type DeployScope, type ReadyGroup } from './groups.js';
+import { connectorLabel, deployScope, groupMembers, prepareGroups, type DeployScope, type ReadyGroup } from './groups.js';
 
 /** What the build and the deploy need of the machine. */
 export interface DeployDeps {
   readonly readIo: ReadIo;
-  /** The adapter's machine, rooted where the command runs. */
+  /** The connector's machine, rooted where the command runs. */
   io(root: string): DeployIo;
   out(text: string): void;
   err(text: string): void;
@@ -42,7 +42,10 @@ export async function prepareScope(scope: DeployScope, root: string, deps: Deplo
   const members = groupMembers(scope);
   if (members.length === 0) return { code: 0, groups: [] };
   const { groups, diagnostics } = await prepareGroups(members, scope.all, deps.io(root));
-  for (const { prepared } of groups) deps.out(`  prepared ${prepared.unit.name} · ${prepared.unit.apps.map((app) => app.base).join(' ')} · ${shownPath(root, prepared.dir)}\n`);
+  for (const group of groups) {
+    const { unit, dir } = group.prepared;
+    deps.out(`  prepared ${unit.name} with ${connectorLabel(group.connector.target, group.package)} · ${unit.apps.map((app) => app.base).join(' ')} · ${shownPath(root, dir)}\n`);
+  }
   return { code: say(diagnostics, deps) ? 1 : 0, groups };
 }
 
@@ -75,13 +78,13 @@ export async function previewGroups(opts: TargetedOptions, deps: DeployDeps): Pr
   const ready = await prepareScope(scope, opts.cwd, deps);
   if (ready.code !== 0) return null;
   const members = groupMembers(scope);
-  return ready.groups.map(({ adapter, prepared }) => ({
+  return ready.groups.map(({ connector, prepared }) => ({
     paths: new Set(members.filter((app) => app.deploy!.group === prepared.unit.name).map((app) => app.path)),
     start: (port, line) => {
       const io = deps.io(opts.cwd);
       // The last lines it wrote: what it said before stopping, if it stops before it answers.
       const last: string[] = [];
-      const running = adapter.preview(prepared, port, {
+      const running = connector.preview(prepared, port, {
         ...io,
         log: (text) => {
           last.push(text);
@@ -101,9 +104,10 @@ export async function previewGroups(opts: TargetedOptions, deps: DeployDeps): Pr
 /** Each group published, or with `dryRun` only said; the exit code. */
 export async function publish(groups: readonly ReadyGroup[], dryRun: boolean, root: string, deps: DeployDeps): Promise<number> {
   let failed = false;
-  for (const { adapter, prepared } of groups) {
-    deps.out(`\n▸ ${prepared.unit.name}  ${dryRun ? 'would publish' : 'publishing'} to ${adapter.target}\n`);
-    const result = await adapter.deploy(prepared, deps.io(root), { dryRun });
+  for (const group of groups) {
+    const { connector, prepared } = group;
+    deps.out(`\n▸ ${prepared.unit.name}  ${dryRun ? 'would publish' : 'publishing'} to ${connectorLabel(connector.target, group.package)}\n`);
+    const result = await connector.deploy(prepared, deps.io(root), { dryRun });
     failed = say(result.diagnostics, deps) || failed;
     for (const url of result.urls) deps.out(`  ${url}\n`);
   }

@@ -84,7 +84,7 @@ export function setupCommands(dir: string, opts: NewOptions, message: string, ar
   const commands: PlanCommand[] = [];
   if (opts.install) commands.push({ command: opts.pm, args: ['install'], dir: installDir, quiet: true });
   // `--target <t>` is `new` + `add <t>` (SDD-92 §3.6): the add that writes `deploy` and installs
-  // the adapter, run by this same CLI in the new app. `static`, the default, needs nothing.
+  // the connector, run by this same CLI in the new app. `static`, the default, needs nothing.
   if (opts.target !== 'static') {
     commands.push({
       command: process.execPath,

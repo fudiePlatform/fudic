@@ -4,13 +4,13 @@
  * file — the same bindings, simulated, that `wrangler dev` gives the Worker.
  *
  * Wrangler is the project's, loaded from where the app runs, as `fudic build` runs its binary: the
- * adapter never depends on it, so installing it does not move the adapter (nor the CLI, which
- * depends on the adapter) to another folder of pnpm's store.
+ * connector never depends on it, so installing it does not move the connector (nor the CLI, which
+ * depends on the connector) to another folder of pnpm's store.
  */
 
 import { importFromProject } from '@fudic/deploy';
 import { format } from '@fudic/diagnostics';
-import { noWrangler } from '../adapter/wrangler.js';
+import { noWrangler } from '../connector/wrangler.js';
 import { wranglerFileOf } from '../wrangler-file.js';
 
 /** What of Wrangler this reads. */

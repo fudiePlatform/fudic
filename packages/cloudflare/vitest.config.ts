@@ -3,7 +3,7 @@ import { cloudflareTest } from '@cloudflare/vitest-plugin';
 import { defineConfig } from 'vitest/config';
 
 /**
- * Two projects: what runs in Node (the adapter, `dev`, the Wrangler file), and what runs in the
+ * Two projects: what runs in Node (the connector, `dev`, the Wrangler file), and what runs in the
  * Worker, tested in `workerd` itself — Cloudflare's runtime, with R2 and `ASSETS` as Wrangler
  * simulates them. Coverage is istanbul's: v8's does not reach into `workerd`, and both projects
  * count towards one total.

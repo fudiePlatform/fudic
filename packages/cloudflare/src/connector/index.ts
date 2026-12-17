@@ -1,8 +1,8 @@
-/** The Cloudflare adapter (SDD-92 §3.8): Workers with static files, prepared and published with Wrangler. */
+/** The Cloudflare connector: Workers with static files, prepared and published with Wrangler. */
 
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import type { Adapter } from '@fudic/deploy';
+import { CONTRACT, type Connector } from '@fudic/deploy';
 import { wranglerFileOf } from '../wrangler-file.js';
 import { SCHEMA } from './limits.js';
 import { prepareUnit } from './prepare.js';
@@ -32,8 +32,9 @@ export function devAliasesOf(root: string): Readonly<Record<string, string>> {
   return { 'cloudflare:workers': DEV_ENTRY };
 }
 
-export const adapter: Adapter = {
+export const connector: Connector = {
   target: 'cloudflare',
+  contract: CONTRACT,
   schema: SCHEMA,
   external: (id) => id.startsWith('cloudflare:'),
   devAliases: (root) => Promise.resolve(devAliasesOf(root)),

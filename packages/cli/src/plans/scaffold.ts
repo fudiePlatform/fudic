@@ -9,7 +9,7 @@
  */
 
 import { CONFIG_FILE, HEADERS_FILES, HEADERS_TEMPLATES, ID_PATTERN, PAGE_HEADERS_WITHOUT_SW, PREFIX_PATTERN } from '@fudic/config';
-import { AVAILABLE_TARGETS as DEPLOY_TARGETS } from '@fudic/deploy';
+import { AVAILABLE_TARGETS as DEPLOY_TARGETS } from '@fudic/deploy/host';
 import { FUD0443, FUD0447, FUD0725 } from '@fudic/diagnostics';
 import { API_TYPES_DIR, BROWSER_DIR, COMPONENTS_DIR, DEFAULT_LOCALE, LAYOUTS_DIR, ROUTES_DIR, SERVER_DIR } from '@fudic/conventions';
 import { GLOBALS_DTS, GLOBALS_FILE_NAME } from '@fudic/language-core';
@@ -24,7 +24,7 @@ import { LIBS_DIR } from '../workspace/place.js';
 import type { ReadIo } from '../io.js';
 import type { AppLayout, BaseOptions, CliError, FileChange, NewOptions } from '../types.js';
 
-/** `static`, and every target fudic publishes an adapter for. Anything else is rejected, never ignored (§4.6). */
+/** `static`, and every target fudic publishes a connector for. Anything else is rejected, never ignored (§4.6). */
 export const AVAILABLE_TARGETS: readonly string[] = DEPLOY_TARGETS;
 
 /** One file of a scaffold: where it goes, and what is in it — text, or bytes copied as they are. */

@@ -526,7 +526,7 @@ petición: rutas `ssr` y `sw`, `_error.fud`, las funciones. Una página que no p
 (`'strict-dynamic'`, o un script de otro origen que la política no nombra) lo conserva, y solo la
 sirve el servidor.
 
-`fudic add cloudflare` escribe dónde se publica la app e instala su adaptador:
+`fudic add cloudflare` escribe dónde se publica la app e instala su conector:
 
 ```json
 {

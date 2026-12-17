@@ -14,5 +14,5 @@ export const FUD0447 = (p: FUD0447Params): ProjectDiagnostic =>
   project(
     'FUD0447',
     'error',
-    `adapter '${p.target}' is not available; fudic's: ${p.available.join(', ')}; any other connector is the name of its package, installed in the project`,
+    `connector '${p.target}' is not available; fudic's: ${p.available.join(', ')}; any other connector is the name of its package, installed in the project`,
   );

@@ -6,7 +6,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { AVAILABLE_TARGETS } from '@fudic/deploy';
+import { AVAILABLE_TARGETS } from '@fudic/deploy/host';
 import { FUD1404, FUD1408, FUD1409, FUD1412, FUD1582 } from '@fudic/diagnostics';
 import { nodeIo, record } from '@fudic/history';
 import type { Plan } from '@fudic/cli';

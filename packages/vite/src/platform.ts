@@ -1,13 +1,13 @@
 /**
  * What the app's deploy target says about its server code (SDD-92 §4.7): the modules the platform
  * gives (`cloudflare:*`), which the server build leaves as imports, and what they are in Node —
- * in dev, in the prerender and in `vite preview` — the same file the adapter hands over.
+ * in dev, in the prerender and in `vite preview` — the same file the connector hands over.
  */
 
 import { register } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import type { DeployConfig } from '@fudic/config';
-import { adapterFor, checkOptions } from '@fudic/deploy';
+import { checkOptions, connectorFor } from '@fudic/deploy/host';
 import type { FudDiagnostic } from '@fudic/diagnostics';
 
 /** The platform of the app's deploy target, as the build and dev ask it. */
@@ -18,21 +18,21 @@ export interface Platform {
   readonly aliases: Readonly<Record<string, string>>;
 }
 
-/** The target's platform, and what is wrong with it; `null` without a target that has an adapter. */
+/** The target's platform, and what is wrong with it; `null` without a target that has a connector. */
 export interface PlatformLookup {
   readonly platform: Platform | null;
   readonly diagnostics: readonly FudDiagnostic[];
 }
 
-/** The platform of `deploy`, from the adapter installed in the project at `root`. */
+/** The platform of `deploy`, from the connector installed in the project at `root`. */
 export async function platformOf(root: string, deploy: DeployConfig | undefined): Promise<PlatformLookup> {
   if (deploy === undefined || deploy.target === 'static') return { platform: null, diagnostics: [] };
-  const found = await adapterFor(deploy.target, root);
+  const found = await connectorFor(deploy.target, root);
   if ('diagnostic' in found) return { platform: null, diagnostics: [found.diagnostic] };
-  const { adapter } = found;
+  const { connector } = found;
   return {
-    platform: { external: (id) => adapter.external(id), aliases: await adapter.devAliases(root) },
-    diagnostics: checkOptions(deploy, adapter.schema),
+    platform: { external: (id) => connector.external(id), aliases: await connector.devAliases(root) },
+    diagnostics: checkOptions(deploy, connector.schema),
   };
 }
 

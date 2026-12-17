@@ -1,5 +1,5 @@
 /**
- * `.fudic/edge/deploy.json` (SDD-92 §3.2): the app as built, for any server or deploy adapter.
+ * `.fudic/edge/deploy.json` (SDD-92 §3.2): the app as built, for any server or deploy connector.
  * What it serves as files and what only its server answers, and the headers of each, read without
  * running anything of the build. Its shape is `BuiltApp` of `@fudic/deploy`.
  */

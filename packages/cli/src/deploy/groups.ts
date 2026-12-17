@@ -1,13 +1,14 @@
 /**
  * The deploy groups of the project the CLI runs in (SDD-92 §4.9): which apps say `deploy`, which
- * groups they make, and each group prepared by its adapter, from what the build left in
+ * groups they make, and each group prepared by its connector, from what the build left in
  * `.fudic/edge/deploy.json`.
  */
 
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import type { DeployConfig } from '@fudic/config';
-import { adapterFor, deployUnits, readBuiltApp, type Adapter, type DeployIo, type Prepared } from '@fudic/deploy';
+import type { Connector, DeployIo, Prepared } from '@fudic/deploy';
+import { connectorFor, deployUnits, readBuiltApp, type ConnectorPackage } from '@fudic/deploy/host';
 import type { FudDiagnostic } from '@fudic/diagnostics';
 import { findProjects, workspaceRoot, type Project } from '../workspace/discover.js';
 import { resolveTarget } from '../workspace/target.js';
@@ -68,8 +69,16 @@ export function groupMembers(scope: DeployScope): readonly DeployApp[] {
 
 /** A group ready for its platform. */
 export interface ReadyGroup {
-  readonly adapter: Adapter;
+  readonly connector: Connector;
+  /** The package it was loaded from. */
+  readonly package: ConnectorPackage;
   readonly prepared: Prepared;
+}
+
+/** How the CLI names a group's connector: `cloudflare (@fudic/cloudflare 0.0.1)`, `@acme/x 1.2.0`. */
+export function connectorLabel(target: string, found: ConnectorPackage): string {
+  const pkg = found.version === '' ? found.name : `${found.name} ${found.version}`;
+  return target === found.name ? pkg : `${target} (${pkg})`;
 }
 
 export interface PreparedGroups {
@@ -87,7 +96,7 @@ export function commonDir(paths: readonly string[]): string {
 }
 
 /**
- * The groups of `members`, each prepared by its adapter from what the build left. Each carries the
+ * The groups of `members`, each prepared by its connector from what the build left. Each carries the
  * runtime of every built app where those groups meet (SDD-92 §4.2): groups that share an origin go
  * out together from their common folder, and an app outside it — another project of the same
  * pnpm workspace — is not theirs.
@@ -104,19 +113,19 @@ export async function prepareGroups(members: readonly DeployApp[], all: readonly
   const groups: ReadyGroup[] = [];
   for (const unit of units.filter((u) => u.apps.some((app) => paths.has(samePath(app.root))))) {
     const first = unit.apps[0]!;
-    const found = await adapterFor(first.deploy!.target, first.root);
+    const found = await connectorFor(first.deploy!.target, first.root);
     if ('diagnostic' in found) {
       out.push(found.diagnostic);
       continue;
     }
-    const prepared = await found.adapter.prepare(unit, io);
+    const prepared = await found.connector.prepare(unit, io);
     out.push(...prepared.diagnostics);
-    groups.push({ adapter: found.adapter, prepared });
+    groups.push({ connector: found.connector, package: found.package, prepared });
   }
   return { groups, diagnostics: out };
 }
 
-/** The machine an adapter runs on: commands with this Node's environment, their lines to `out`. */
+/** The machine a connector runs on: commands with this Node's environment, their lines to `out`. */
 export function nodeDeployIo(root: string, out: (text: string) => void): DeployIo {
   return {
     root,

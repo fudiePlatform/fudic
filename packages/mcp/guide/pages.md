@@ -524,7 +524,7 @@ enforces both policies, and each page's `<meta>` keeps it to its own scripts. Th
 (`'strict-dynamic'`, or a script of another origin the policy does not name) keeps it, and only the
 server serves it.
 
-`fudic add cloudflare` writes where the app goes, and installs its adapter:
+`fudic add cloudflare` writes where the app goes, and installs its connector:
 
 ```json
 {

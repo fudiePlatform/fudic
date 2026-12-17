@@ -77,7 +77,7 @@ export interface RunDeps {
   readonly ask?: (question: string) => Promise<string | null>;
   /** The development certificate and the system's trust store (SDD-90); the real ones when absent. */
   readonly cert?: CertMachine;
-  /** What the deploy adapters run on (SDD-92); the machine when absent. */
+  /** What the deploy connectors run on (SDD-92); the machine when absent. */
   readonly deploy?: DeployDeps;
 }
 
@@ -329,7 +329,7 @@ async function runChecks(kind: CheckKind, plan: CheckPlan, cwd: string, deps: Ru
   return failed.length === 0 ? 0 : 1;
 }
 
-/** What the build and the deploy run adapters with: the test's, or the machine's. */
+/** What the build and the deploy run connectors with: the test's, or the machine's. */
 function deployDepsOf(deps: RunDeps): DeployDeps {
   return (
     deps.deploy ?? {

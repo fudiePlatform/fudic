@@ -1,8 +1,8 @@
 /**
- * `deploy.<target>` against its adapter's schema (SDD-92 §3.5): what only the adapter knows, said
- * with the same `FUD0725` as any other field of `fudic.json`.
+ * `deploy.<target>` against its connector's schema (SDD-92 §3.5): what only the connector knows,
+ * said with the same `FUD0725` as any other field of `fudic.json`.
  *
- * The schema is read with the part of JSON Schema an adapter writes: `type`, `properties`,
+ * The schema is read with the part of JSON Schema a connector writes: `type`, `properties`,
  * `required`, `additionalProperties`, `enum`, `pattern`, `minimum` and `anyOf`.
  */
 

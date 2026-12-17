@@ -5,7 +5,7 @@
 > `@fudic/vite` · `examples/connector-folder` (nuevo) · la web de fudic
 > **Rama:** propia, en un worktree aislado: desde `main` si SDD-92 ya está fundida, si no desde su
 > rama; commit y push por fase.
-> **Progreso:** 0 / 20 — `Listo` (2026-12-17).
+> **Progreso:** 6 / 20 — `Listo` (2026-12-17).
 >
 > **Orden.** Primero el contrato con su nombre y su número (fase 1), porque todo lo demás lo usa.
 > Después lo que se añade: entornos, deshacer y `--json` (fase 2). Después el conector de ejemplo
@@ -16,17 +16,17 @@
 
 ## Fase 1 — Un nombre y un número
 
-- [ ] **1. `Connector` en `@fudic/deploy`** (§3.1): el tipo, `CONTRACT = 1`, `DeployOptions`;
+- [x] **1. `Connector` en `@fudic/deploy`** (§3.1): el tipo, `CONTRACT = 1`, `DeployOptions`;
   `adapter*` desaparece sin alias. Sus tests renombrados.
-- [ ] **2. `@fudic/deploy/host`** (§3.2): lo que solo usa fudic, en su entrada; la principal, solo lo
+- [x] **2. `@fudic/deploy/host`** (§3.2): lo que solo usa fudic, en su entrada; la principal, solo lo
   de §3.1 (criterio 1).
-- [ ] **3. `connectorFor`** (§4.1): nombre y versión del paquete, y `FUD1630` en los tres casos, con
+- [x] **3. `connectorFor`** (§4.1): nombre y versión del paquete, y `FUD1630` en los tres casos, con
   paquetes de prueba (criterio 2).
-- [ ] **4. Los diagnósticos**: `FUD1630` y `FUD1631` con su fichero, su `.md` y su línea en
+- [x] **4. Los diagnósticos**: `FUD1630` y `FUD1631` con su fichero, su `.md` y su línea en
   `index.ts`; «connector» en `FUD0447`, `FUD0725` y `FUD1615`.
-- [ ] **5. Los que lo usan**: `@fudic/cloudflare` exporta `connector` con `contract`; la CLI, el
+- [x] **5. Los que lo usan**: `@fudic/cloudflare` exporta `connector` con `contract`; la CLI, el
   plugin de Vite y el MCP importan de `/host`; ningún `adapter` queda en el repo (criterio 1).
-- [ ] **6. Lo que se carga, dicho** (§3.3): conector y versión en `build`, `preview` y `deploy`; la
+- [x] **6. Lo que se carga, dicho** (§3.3): conector y versión en `build`, `preview` y `deploy`; la
   línea de `fudic add` para uno que no es de fudic (criterio 3).
 
 ## Fase 2 — Entornos, deshacer y `--json`

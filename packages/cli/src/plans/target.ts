@@ -1,15 +1,16 @@
 /**
  * `fudic add <target>` (SDD-92 §3.6): where the app is deployed. `deploy` in its `fudic.json`,
- * with `--group` or the app's `id`; and, for a target with an adapter, what its `scaffold` says —
+ * with `--group` or the app's `id`; and, for a target with a connector, what its `scaffold` says —
  * its files, its packages at exact versions, and the types of its `tsconfig.json`.
  *
- * The adapter is the project's when it has one, else the one this CLI carries: before `add`, the
+ * The connector is the project's when it has one, else the one this CLI carries: before `add`, the
  * project does not have it yet.
  */
 
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { adapterFor, parseJsonc, type Adapter } from '@fudic/deploy';
+import { parseJsonc, type Connector } from '@fudic/deploy';
+import { connectorFor, KNOWN_TARGETS, type ConnectorPackage } from '@fudic/deploy/host';
 import { joinPosix, relativeTo, toPosix } from '../paths.js';
 import { configChange, readConfigObject } from '../workspace/config-edit.js';
 import { WORKSPACE_FILE, workspaceOf, workspaceRoot } from '../workspace/discover.js';
@@ -21,12 +22,23 @@ import { EMPTY_PLAN, type AddOptions, type FileChange, type Plan } from '../type
 const isObject = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 
-/** The adapter of `name`: the project's, or this CLI's own. */
-async function adapterOf(name: string, project: string): Promise<{ readonly adapter?: Adapter; readonly plan?: Plan }> {
-  const own = await adapterFor(name, project);
-  if ('adapter' in own) return { adapter: own.adapter };
-  const carried = await adapterFor(name, dirname(fileURLToPath(import.meta.url)));
-  return 'adapter' in carried ? { adapter: carried.adapter } : { plan: { ...EMPTY_PLAN, errors: [own.diagnostic] } };
+interface FoundConnector {
+  readonly connector?: Connector;
+  readonly package?: ConnectorPackage;
+  readonly plan?: Plan;
+}
+
+/**
+ * The connector of `name`: the project's, or this CLI's own when the project has none. One the
+ * project has for another contract is an error, never replaced by the CLI's.
+ */
+async function connectorOf(name: string, project: string): Promise<FoundConnector> {
+  const own = await connectorFor(name, project);
+  if ('connector' in own) return own;
+  const failed = { plan: { ...EMPTY_PLAN, errors: [own.diagnostic] } };
+  if (own.diagnostic.code === 'FUD1630') return failed;
+  const carried = await connectorFor(name, dirname(fileURLToPath(import.meta.url)));
+  return 'connector' in carried ? carried : failed;
 }
 
 /** `package.json` of `target` with `packages` in its `devDependencies`; nothing when they are all there. */
@@ -120,13 +132,17 @@ export async function planAddTarget(name: string, opts: AddOptions, io: ReadIo):
   const lines = [`  deploy in fudic.json: ${name}, group ${group}`];
   if (name === 'static') return { ...EMPTY_PLAN, changes, report: ['', `${projectName(target)} deploys to static: its dist/ goes to any file server`, ...lines] };
 
-  const found = await adapterOf(name, target.path);
-  if (found.adapter === undefined) return found.plan!;
+  const found = await connectorOf(name, target.path);
+  if (found.connector === undefined) return found.plan!;
+  if (!KNOWN_TARGETS.includes(name)) {
+    const pkg = found.package!.version === '' ? found.package!.name : `${found.package!.name} ${found.package!.version}`;
+    lines.push(`  ${pkg} is not part of fudic: it runs on this machine with your session of its platform.`);
+  }
   // A workspace is a `pnpm-workspace.yaml` that lists packages; an app alone may have one that only
   // keeps pnpm's settings, and that is where `allowBuilds` goes then.
   const workspace = workspaceOf(target.path, io);
   const root = workspaceRoot(target.path, io);
-  const scaffold = found.adapter.scaffold({ root: target.path, id: target.config.id, group, ...(workspace === null ? {} : { workspace }) });
+  const scaffold = found.connector.scaffold({ root: target.path, id: target.config.id, group, ...(workspace === null ? {} : { workspace }) });
   for (const file of scaffold.files) {
     if (io.exists(file.path)) continue;
     changes.push({ kind: 'create', path: relativeTo(opts.cwd, file.path), contents: file.content });

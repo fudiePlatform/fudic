@@ -339,4 +339,10 @@ En `@fudic/cli`, `@fudic/mcp` y `@fudic/vite`, lo nuevo al 100 % y el resto sin 
 
 ### 8.2. Tomadas al implementar
 
-(vacío)
+- **`adapter` queda en un sitio del código**: `connectorFor` mira si el paquete exporta `adapter`
+  para dar `FUD1630` en vez de `FUD0447` (§4.1). Es la única mención, y es a propósito.
+- **Cómo se nombra el conector.** `cloudflare (@fudic/cloudflare 0.0.1)` cuando el destino es un
+  nombre corto; `@acme/x 1.2.0` cuando es el propio paquete, sin repetirlo. El build y la preview lo
+  dicen en su línea `prepared <grupo> with …`; `fudic deploy`, en la de `▸`.
+- **`fudic add` con un conector del proyecto para otro contrato** da `FUD1630` y no cae al que
+  trae la CLI: lo instalado manda, y cambiarlo sin decirlo escondería el problema.
