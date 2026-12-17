@@ -120,7 +120,7 @@
 
 ## Fase 6 — El despliegue real (con Pedro y su cuenta)
 
-- [ ] **44. La web de fudic publicada** con `fudic deploy` (criterio 36). Publicada en
+- [x] **44. La web de fudic publicada** con `fudic deploy` (criterio 36). Publicada en
   `workers.dev` salieron dos fallos (§8.2): la portada con dos `Link` (`_headers` en el orden de
   Cloudflare, arreglado) y el HTML sin `ETag` (la zona de `workers.dev`; el `304` se mide en el
   dominio propio). Revisando lo publicado, dos más, arreglados: los mapas del runtime salían
