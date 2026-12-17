@@ -92,6 +92,21 @@ function specificity(pattern: string): number {
   return pattern.includes('*') ? pattern.replace(/\*/gu, '').length : Number.MAX_SAFE_INTEGER;
 }
 
+/** What a host following `plan` sends for `path`: per header, the first rule that matches and names it. */
+export function headersAt(plan: HeaderPlan, path: string): Readonly<Record<string, string>> {
+  const out: Record<string, string> = {};
+  const decided = new Set<string>();
+  for (const rule of plan.rules) {
+    if (!globMatches(rule.pattern, path)) continue;
+    for (const [name, value] of Object.entries(rule.headers)) {
+      if (decided.has(name.toLowerCase())) continue;
+      decided.add(name.toLowerCase());
+      if (value !== '') out[name] = value;
+    }
+  }
+  return out;
+}
+
 /** The header plan of `unit`, rules most specific first. */
 export function headerPlan(unit: DeployUnit): HeaderPlan {
   const perApp = unit.apps.map((app) => ({ app, rules: appRules(app) }));

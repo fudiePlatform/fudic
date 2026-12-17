@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkOptions, type HeaderPlan } from '@fudic/deploy';
 import { bytesOf, FREE_LIMITS, limitsOf, MAX_ASSET_SIZE, SCHEMA } from '../src/adapter/limits.js';
-import { cloudflarePattern, headersFile, MAX_LINE, MAX_RULES } from '../src/adapter/headers-file.js';
+import { cloudflareOrder, cloudflarePattern, headersFile, MAX_LINE, MAX_RULES } from '../src/adapter/headers-file.js';
 import { bucketOf, DEFAULT_COMPATIBILITY_DATE, ownedClashes, UPLOADS_BINDING, wranglerConfig } from '../src/adapter/wrangler-config.js';
 
 const MB = 1024 * 1024;
@@ -40,46 +40,102 @@ describe('the limits of deploy.cloudflare', () => {
 describe('_headers (criterion 18)', () => {
   const plan = (rules: HeaderPlan['rules']): HeaderPlan => ({ rules, diagnostics: [] });
 
-  it('** is *, and a header a later rule also writes is cleared first, so only the most specific goes out', () => {
+  it('** is *; rules in Cloudflare’s order, each clearing first what an earlier one writes, so only the most specific goes out', () => {
     const { text, diagnostics } = headersFile(
       plan([
         { pattern: '/assets/**', headers: { 'Cache-Control': 'public, max-age=31536000, immutable' } },
         { pattern: '/**', headers: { 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' } },
       ]),
       'g',
+      ['/', '/assets/a.js'],
     );
     expect(diagnostics).toEqual([]);
     expect(text).toBe(
-      '/assets/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  Cache-Control: no-cache\n  X-Content-Type-Options: nosniff\n',
+      '/*\n  Cache-Control: no-cache\n  X-Content-Type-Options: nosniff\n/assets/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n',
     );
     expect(cloudflarePattern('/a/**/b/**')).toBe('/a/*/b/*');
   });
 
-  it('a header turned off is only its `! Name`; with nothing later to clear, the rule is left out and not counted', () => {
-    const { text } = headersFile(
+  it('Cloudflare’s order: the paths, byte by byte (`*` before any letter, a path before its own `*`)', () => {
+    expect(['/docs', '/:fudic*', '/', '/*', '/assets/*'].sort(cloudflareOrder)).toEqual(['/', '/*', '/:fudic*', '/assets/*', '/docs']);
+  });
+
+  it('a header turned off is only its `! Name`; with nothing earlier to clear, the rule is left out and not counted', () => {
+    const { text, diagnostics } = headersFile(
       plan([
         { pattern: '/bare', headers: { Link: '' } },
         { pattern: '/quiet', headers: { 'X-None': '' } },
         { pattern: '/**', headers: { link: '</a.js>; rel=modulepreload' } },
       ]),
       'g',
+      ['/bare', '/quiet', '/x'],
     );
-    expect(text).toBe('/bare\n  ! Link\n/*\n  link: </a.js>; rel=modulepreload\n');
-    expect(headersFile(plan([]), 'g').text).toBe('');
+    expect(text).toBe('/*\n  link: </a.js>; rel=modulepreload\n/bare\n  ! Link\n');
+    expect(diagnostics).toEqual([]);
+    expect(headersFile(plan([]), 'g', ['/']).text).toBe('');
+  });
+
+  it('an app’s home sorts before its <base>*: what it also writes goes to <base>:fudic*, everything under the base but the base', () => {
+    const LINK_HOME = '</fudic-main-home.js>; rel=modulepreload';
+    const LINK_APP = '</fudic-main-app.js>; rel=modulepreload';
+    const { text, diagnostics } = headersFile(
+      plan([
+        { pattern: '/', headers: { Link: LINK_HOME } },
+        { pattern: '/docs/', headers: { Link: '' } },
+        { pattern: '/docs/**', headers: { 'X-App': 'docs', Link: LINK_APP } },
+        { pattern: '/**', headers: { 'X-App': 'site', Link: LINK_APP } },
+      ]),
+      'g',
+      ['/', '/about', '/docs/', '/docs/cli', '/logo.svg'],
+    );
+    expect(diagnostics).toEqual([]);
+    expect(text).toBe(
+      [
+        '/',
+        `  Link: ${LINK_HOME}`,
+        '/*',
+        '  X-App: site',
+        '/:fudic*',
+        '  ! Link',
+        `  Link: ${LINK_APP}`,
+        '/docs/',
+        '  ! Link',
+        '/docs/*',
+        '  ! X-App',
+        '  X-App: docs',
+        '/docs/:fudic*',
+        '  ! Link',
+        `  Link: ${LINK_APP}`,
+        '',
+      ].join('\n'),
+    );
+  });
+
+  it('a path that sorts before the rule it overrides is FUD1612, with the first one and how many more', () => {
+    const rules = plan([
+      { pattern: '/', headers: { Link: '</home.js>' } },
+      { pattern: '/2fa', headers: { Link: '</2fa.js>' } },
+      { pattern: '/3d', headers: { Link: '</3d.js>' } },
+      { pattern: '/**', headers: { Link: '</app.js>' } },
+    ]);
+    const found = headersFile(rules, 'tienda', ['/', '/2fa', '/3d', '/about']).diagnostics;
+    expect(found.map((d) => d.code)).toEqual(['FUD1612']);
+    expect(found[0]!.message).toContain('in group "tienda", Cloudflare applies the rules of _headers in the order of their paths and would send /2fa another link (and 1 more)');
+    expect(headersFile(rules, 'tienda', ['/2fa']).diagnostics[0]!.message).toContain('would send /2fa another link: give');
   });
 
   it(`criterion 18: ${MAX_RULES + 1} rules is FUD1612; ${MAX_RULES} is not`, () => {
     const rules = (n: number) => Array.from({ length: n }, (_, i) => ({ pattern: `/p${i}`, headers: { 'X-A': '1' } }));
-    expect(headersFile(plan(rules(MAX_RULES)), 'g').diagnostics).toEqual([]);
-    const over = headersFile(plan(rules(MAX_RULES + 1)), 'tienda').diagnostics;
+    expect(headersFile(plan(rules(MAX_RULES)), 'g', []).diagnostics).toEqual([]);
+    const over = headersFile(plan(rules(MAX_RULES + 1)), 'tienda', []).diagnostics;
     expect(over.map((d) => d.code)).toEqual(['FUD1612']);
     expect(over[0]!.message).toContain('group "tienda" need 101 rules in _headers, and Cloudflare takes 100');
   });
 
   it(`criterion 18: a line of ${MAX_LINE + 1} characters is FUD1612 naming its rule; ${MAX_LINE} is not`, () => {
     const line = (n: number) => 'x'.repeat(n - 'X-Long: '.length);
-    expect(headersFile(plan([{ pattern: '/a', headers: { 'X-Long': line(MAX_LINE) } }]), 'g').diagnostics).toEqual([]);
-    const over = headersFile(plan([{ pattern: '/a/**', headers: { 'X-Long': line(MAX_LINE + 1) } }]), 'g').diagnostics;
+    expect(headersFile(plan([{ pattern: '/a', headers: { 'X-Long': line(MAX_LINE) } }]), 'g', []).diagnostics).toEqual([]);
+    const over = headersFile(plan([{ pattern: '/a/**', headers: { 'X-Long': line(MAX_LINE + 1) } }]), 'g', []).diagnostics;
     expect(over.map((d) => d.code)).toEqual(['FUD1612']);
     expect(over[0]!.message).toContain('a header of /a/* in group "g" is a line of 2001 characters');
   });

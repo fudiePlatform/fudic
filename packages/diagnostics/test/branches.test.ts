@@ -435,6 +435,8 @@ describe('the Cloudflare adapter (SDD-92 §3.9)', () => {
   it('FUD1612: too many rules, or a line too long', () => {
     expect(c.FUD1612({ problem: 'rules', group: 'g', rules: 101, max: 100 }).message).toContain('need 101 rules in _headers, and Cloudflare takes 100');
     expect(c.FUD1612({ problem: 'line', group: 'g', pattern: '/*', length: 2001, max: 2000 }).message).toContain('a header of /* in group "g" is a line of 2001 characters');
+    expect(c.FUD1612({ problem: 'order', group: 'g', path: '/2fa', header: 'link', more: 0 }).message).toContain('would send /2fa another link: give');
+    expect(c.FUD1612({ problem: 'order', group: 'g', path: '/2fa', header: 'link', more: 2 }).message).toContain('would send /2fa another link (and 2 more): give');
   });
 
   it('FUD1621 names the group and the files its apps read', () => {

@@ -123,7 +123,9 @@ export async function prepareUnit(unit: DeployUnit, io: DeployIo): Promise<Prepa
     copyFileSync(laid.from, to);
   }
   const plan = headerPlan(unit);
-  const headers = headersFile(plan, unit.name);
+  // What Cloudflare serves as files, at the path each is asked by: the Worker's pages go without `_headers`.
+  const served = layout.flatMap((laid) => (laid.kind === 'dynamic-page' ? [] : [laid.page ?? laid.path]));
+  const headers = headersFile(plan, unit.name, served);
   mkdirSync(join(dir, 'assets'), { recursive: true });
   writeFileSync(join(dir, 'assets', '_headers'), headers.text);
 

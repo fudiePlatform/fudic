@@ -27,6 +27,6 @@ export { adapterFor, AVAILABLE_TARGETS, installCommand, KNOWN_TARGETS, packageDi
 export { checkOptions, schemaProblem } from './options.js';
 export { appName, deployUnits, type DeployUnits } from './units.js';
 export { assetLayout } from './layout.js';
-export { headerPlan } from './headers.js';
+export { headerPlan, headersAt } from './headers.js';
 export { readBuiltApp } from './built.js';
 export { parseJsonc, stripJsonc } from './jsonc.js';

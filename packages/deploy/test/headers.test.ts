@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { globMatches } from '@fudic/transport';
-import { headerPlan, type HeaderPlan } from '../src/index.js';
+import { headerPlan, headersAt, type HeaderPlan } from '../src/index.js';
 import { app, unit } from './helpers.js';
 
 /** What a host following the plan sends for `path`: per header, the first rule that matches and names it. */
@@ -128,6 +128,16 @@ describe('headerPlan: a header both apps write', () => {
     expect(plan.rules.find((r) => r.pattern === '/docs/**')!.headers['X-Content-Type-Options']).toBe('nosniff');
     expect(headersFor(plan, '/docs/x')).toMatchObject({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' });
     expect(headersFor(plan, '/docs/x')).not.toHaveProperty('Cache-Control');
+  });
+});
+
+describe('headersAt', () => {
+  it('per header, the first rule that matches and names it; a header turned off does not go out', () => {
+    const plan = headerPlan(unit([SITE]));
+    for (const path of ['/', '/docs', '/play', '/bare', '/assets/app-1.js', '/fudic-sw.js', '/logo.svg']) {
+      expect(headersAt(plan, path)).toEqual(headersFor(plan, path));
+    }
+    expect(headersAt({ rules: [{ pattern: '/a', headers: { Link: '' } }, { pattern: '/**', headers: { link: 'x', 'X-A': '1' } }], diagnostics: [] }, '/a')).toEqual({ 'X-A': '1' });
   });
 });
 

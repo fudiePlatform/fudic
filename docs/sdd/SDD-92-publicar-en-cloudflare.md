@@ -64,7 +64,7 @@ tres apps de `web/` (`site`, `mcp`, `tutorials`):
 | ¿Y Observatory? | Leído en su código (1.7.2): une la CSP de la cabecera y la del `<meta>`, no penaliza el `<meta>`, y toma `frame-ancestors` solo de la cabecera |
 | Lo que no vale en `<meta>` | `frame-ancestors`, `report-uri` y `sandbox` (estándar CSP). En `page.headers` son de toda la app: caben en una regla |
 | El `Link` de cada página (el `103`) | 3 variantes en `site`, 1 en `mcp`, 2 en `tutorials`; solo cambia el coordinador `fudic-main-…`. Un `Link` por defecto por app y una excepción por página distinta: unas 15 reglas |
-| ¿`_headers` respeta "la más específica gana"? | No: **acumula** (`no-cache, public, max-age=31536000, immutable`). Con `! Nombre` en la regla más específica queda solo la suya, en cualquier orden |
+| ¿`_headers` respeta "la más específica gana"? | No: **acumula** (`no-cache, public, max-age=31536000, immutable`). Con `! Nombre` en la regla más específica queda solo la suya, si va detrás en el orden de Cloudflare: sus rutas, byte a byte (corregido al publicar, §8.2) |
 | `AsyncLocalStorage` (`nodejs_compat`) | Aísla las peticiones: `/sesion/ana` lentas cruzadas con `/sesion/luis` rápidas, cada una con lo suyo |
 | `process.env` en el Worker | Trae las `vars` y los secretos de Wrangler, como en Node |
 | Una subida de 200 MB | En memoria revienta (`Blob size … exceeds limit 134217728`); por R2 en partes de 10 MB llega con su hash, como un `File` que lee al usarse |
@@ -302,7 +302,7 @@ fichero los escribe con otro valor, `FUD1611`. En `compatibility_flags`, fudic a
 |---|---|---|
 | `FUD1610` | `fudic deploy` sin ninguna app con `deploy`, o con `target: "static"` (`dist/` ya se publica en cualquier servidor de ficheros) | CLI |
 | `FUD1611` | El fichero de Wrangler escribe una clave de fudic con otro valor | build |
-| `FUD1612` | El plan de cabeceras no cabe en `_headers`: más de 100 reglas o una línea de más de 2000 caracteres; dice cuántas y cuál | build |
+| `FUD1612` | El plan de cabeceras no cabe en `_headers`: más de 100 reglas, una línea de más de 2000 caracteres, o una ruta que Cloudflare serviría con otra cabecera por el orden de sus reglas; dice cuántas y cuál | build |
 | `FUD1613` | Un límite de subida (`serve.uploads` o un `max-size`) por encima de `deploy.cloudflare.limits.body`; dice el campo y los dos valores | build |
 | `FUD1614` | Dos apps del mismo grupo con el mismo `base` | build |
 | `FUD1615` | Falta el adaptador o su herramienta (`wrangler`) en el proyecto; dice el comando que los instala | CLI, build |
@@ -362,9 +362,13 @@ nombre ese origen (SDD-93 §8.2).
   página que lleva otro.
 - **`sw.headers`** para el Service Worker, y `no-cache` para él y el manifiesto (SDD-20 §4.11).
 
-Cloudflare lo escribe en `_headers`: `/**` es `/*`; donde una regla más específica gana, `! Nombre`
-antes del suyo (`_headers` acumula, §1.3); un valor vacío es solo `! Nombre`; más de 100 reglas o una
-línea de más de 2000 caracteres, `FUD1612`. En la web de fudic salen unas 30 reglas.
+Cloudflare lo escribe en `_headers`: `/**` es `/*`; las reglas, en el orden en que Cloudflare las
+aplica (sus rutas, byte a byte), y en cada una `! Nombre` antes de una cabecera que ya escribe una
+anterior (`_headers` acumula, §1.3); un valor vacío es solo `! Nombre`. La raíz de una app va antes
+que su `<base>*`: lo que la raíz también escribe pasa a `<base>:fudic*`, que casa con todo lo de
+debajo menos la raíz y va detrás. Lo escrito se comprueba simulando Cloudflare ruta a ruta contra el
+plan; una ruta que saldría con otra cabecera, más de 100 reglas o una línea de más de 2000
+caracteres, `FUD1612`. En la web de fudic salen 31 reglas.
 
 ### 4.5. El Worker
 
@@ -679,9 +683,28 @@ Nada.
   `wrangler.<group>.jsonc` subiendo hasta la raíz) y `getPlatformProxy` con `persist`.
 - **`DeployIo.start`**: el preview necesita un proceso que siga vivo (`wrangler dev`); devuelve
   `{ exited, stop }` y manda cada línea a quien lo arranca.
-- **`_headers`**: cada cabecera que también escribe una regla posterior se limpia antes con
-  `! Nombre`, haya solape o no (limpiar de más no cambia nada). Cuenta como regla solo la que
-  escribe algo.
+- **`_headers`**: cada cabecera que también escribe una regla anterior en el orden de Cloudflare se
+  limpia antes con `! Nombre`, haya solape o no (limpiar de más no cambia nada). Cuenta como regla
+  solo la que escribe algo.
+- **`_headers` en el orden de Cloudflare** (hallado al publicar, tarea 44): Wrangler ordena las
+  reglas por su ruta, byte a byte (`orderHeaderRulesForAssetWorker`), sin mirar el orden del
+  fichero; cada `!` borra lo de las anteriores y una cabecera repetida se suma. `/` iba antes que
+  `/*`, y la portada salía con dos `Link` (dos `fudic-main-…` descargados); en `/tutorials/` el
+  `! Link` de `/tutorials/*` borraba el suyo. Lo de §1.3 se midió solo con páginas que no son la
+  raíz. Ahora: la regla general de una app cede a `<base>:fudic*` (un segmento, así que no casa con
+  la raíz, y `:` va detrás de `*`) lo que su raíz también escribe; y `headersFile` simula Cloudflare
+  con cada ruta que sirve contra `headersAt` del plan (`@fudic/deploy`). Lo que no cuadra es
+  `FUD1612` (`problem: 'order'`): le pasaría a una ruta que empieza por un dígito, `-` o `.` justo
+  detrás de su `base` con un `Link` propio, que va antes de `<base>:fudic*`. En la web, las 247
+  páginas en `wrangler dev` con su `Link` exacto, 31 reglas.
+- **Sin `ETag` en el HTML en `workers.dev`** (hallado al publicar, tarea 44): Cloudflare quita el
+  `ETag` de las respuestas HTML cuando la zona tiene Email Obfuscation, Automatic HTTPS Rewrites o
+  Rocket Loader, y la de `workers.dev` es de Cloudflare: no se tocan. Los demás ficheros lo llevan
+  (débil si va comprimido), y en `wrangler dev` las páginas también. `Cache-Control: no-transform`
+  lo evitaría, pero apaga también la compresión del HTML: no se usa. El `304` de las páginas
+  (criterio 36) se mide en el dominio propio del criterio 39, con esas tres funciones apagadas en
+  su zona (o "Respect Strong ETags" en una Cache Rule); la documentación de publicar (tarea 47) lo
+  dice.
 - **`wrangler.json`**: `assets.html_handling` es `drop-trailing-slash` (`/about/index.html`
   responde en `/about`, la URL de fudic) y `not_found_handling` es `none`; `run_worker_first`
   lleva la ruta exacta de cada página no estática. Sin `compatibility_date` en el fichero del

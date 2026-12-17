@@ -120,7 +120,10 @@
 
 ## Fase 6 — El despliegue real (con Pedro y su cuenta)
 
-- [ ] **44. La web de fudic publicada** con `fudic deploy` (criterio 36).
+- [ ] **44. La web de fudic publicada** con `fudic deploy` (criterio 36). Publicada en
+  `workers.dev` salieron dos fallos (§8.2): la portada con dos `Link` (`_headers` en el orden de
+  Cloudflare, arreglado) y el HTML sin `ETag` (la zona de `workers.dev`; el `304` se mide en el
+  dominio propio).
 - [ ] **45. `examples/basic` publicado para medir y borrado después** (Pedro, 2026-12-11): solo
   para lo que no se ve en local (`request.signal`, criterio 37). El plan lo decide Pedro al
   publicar; medido, se borra. Su suite corre contra `wrangler dev` (tarea 41).
