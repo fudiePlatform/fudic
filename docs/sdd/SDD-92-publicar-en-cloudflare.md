@@ -697,6 +697,11 @@ Nada.
   `FUD1612` (`problem: 'order'`): le pasaría a una ruta que empieza por un dígito, `-` o `.` justo
   detrás de su `base` con un `Link` propio, que va antes de `<base>:fudic*`. En la web, las 247
   páginas en `wrangler dev` con su `Link` exacto, 31 reglas.
+- **Los mapas del runtime, como diga la app** (Pedro, tarea 44): se publicaban siempre, con el
+  TypeScript del framework dentro (`sourcesContent`), aunque la app no pidiera mapas. Ahora
+  `piecesToCopy` sigue el `build.sourcemap` de la app con el mismo `emitPlan` de los builds
+  anidados: por defecto (`false`) ni mapa ni `sourceMappingURL`; `true`, al lado y nombrado;
+  `'hidden'`, al lado sin nombrar; `'inline'`, dentro.
 - **Sin `ETag` en el HTML en `workers.dev`** (hallado al publicar, tarea 44): Cloudflare quita el
   `ETag` de las respuestas HTML cuando la zona tiene Email Obfuscation, Automatic HTTPS Rewrites o
   Rocket Loader, y la de `workers.dev` es de Cloudflare: no se tocan. Los demás ficheros lo llevan

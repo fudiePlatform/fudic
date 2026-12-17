@@ -2846,6 +2846,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
           const abs = join(outDir, fileName);
           return existsSync(abs) ? readFileSync(abs, 'utf8') : undefined;
         },
+        nested.sourcemap,
       );
       reporter.report(this, copy.diagnostics);
       for (const file of copy.files) {
