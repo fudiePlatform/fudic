@@ -372,3 +372,13 @@ En `@fudic/cli`, `@fudic/mcp` y `@fudic/vite`, lo nuevo al 100 % y el resto sin 
   la línea de conector de terceros), `build`, `preview` (`200` con `ETag`, `304`, la página de cada
   petición con nonce, `404`), `deploy --dry-run`, dos `deploy` (el secreto solo en el primero),
   `--json`, `--env staging`, `undo.mjs` y `start.mjs` sirviendo la carpeta.
+- **La documentación.** «Escribir un conector» copia cada fichero del ejemplo entero; los dos
+  trozos de sus tests (el `DeployIo` falso y el test de la primera publicación) llevan
+  `data-excerpt` en su `<ui-code>`, y su test comprueba que aparecen dentro del fichero en vez de
+  ser iguales a él. En `/docs/reference/deploy` cada export tiene un `<h3>` con su nombre en
+  kebab-case como `id` (`header-plan` es la función y `header-plan-type` el tipo). Las salidas de
+  publicar en Cloudflare con versión (`version 3f2a9c1e-…`, en «Conectores» y «Cloudflare») son
+  de muestra hasta la fase 5, que las cambia por las de la publicación real; las de `--dry-run`,
+  `--env`, `FUD1631` y `--json` de la página de `fudic deploy` son de una ejecución real. Sin la
+  ronda de notas previa de la skill `capitulo-web`: Pedro pidió no pararse, y lo que lleva cada
+  página ya lo fija §4.4.

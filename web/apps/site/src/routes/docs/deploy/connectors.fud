@@ -25,6 +25,8 @@
         <li><a href="#what">Qué hace un conector</a></li>
         <li><a href="#list">Los que hay</a></li>
         <li><a href="#add">Añadir uno</a></li>
+        <li><a href="#environments">Entornos y deshacer</a></li>
+        <li><a href="#trust">Lo que puede hacer un conector</a></li>
         <li><a href="#details">Detalles</a></li>
         <li><a href="#mdn">El estándar, en MDN</a></li>
       </ul>
@@ -78,9 +80,38 @@
 fudic add @@acme/fudic-host</code></pre>
 </ui-code>
 
+<p><code>fudic add</code> avisa en una línea cuando el conector no es de Fudic, y <code>fudic build</code>, <code>fudic preview</code> y <code>fudic deploy</code> dicen siempre qué conector usan y en qué versión.</p>
+
+<h2 id="environments">Entornos y deshacer</h2>
+
+<p>Con <code>--env</code>, <code>fudic deploy</code> publica en otro entorno de la plataforma, como uno de pruebas, en vez de en el de por defecto. Qué es un entorno lo decide cada conector. En Cloudflare, es uno de los que declara tu fichero de Wrangler.</p>
+
+<ui-code>
+<pre><code>fudic deploy --env staging</code></pre>
+</ui-code>
+
+<p>Tras publicar, <code>fudic deploy</code> enseña la versión publicada y el comando que la deshace, si la plataforma los tiene:</p>
+
+<ui-code>
+<pre><code>▸ tienda  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
+  https://tienda.example.workers.dev
+  version 3f2a9c1e-…  ·  to undo: npx wrangler rollback --name tienda</code></pre>
+</ui-code>
+
+<p>Deshacer es cosa de la plataforma, y el comando es el suyo. Fudic solo lo dice.</p>
+
+<p>Para un script o un CI, <code>--json</code> escribe en la salida estándar solo el resultado: cada grupo con su conector, sus URLs, su versión y su comando para deshacer. Todo lo demás va a la salida de errores. Hay un ejemplo completo en <a href="/docs/deploy/connectors/cloudflare#ci">Cloudflare</a>.</p>
+
+<h2 id="trust">Lo que puede hacer un conector</h2>
+
+<p>Un conector es un paquete de npm que corre en la máquina de quien construye y publica, con sus permisos y con su sesión de la plataforma. Puede leer y escribir ficheros y lanzar comandos, como cualquier otra dependencia. Fudic no lo aísla. Le pide que todo comando pase por lo que Fudic le da, y eso sirve para probarlo, no para ponerle una barrera.</p>
+
+<p>Instala un conector como cualquier dependencia: uno de quien confías, a versión exacta.</p>
+
 <h2 id="details">Detalles</h2>
 
 <ul>
+  <li><strong>Un conector escrito para otra versión del contrato</strong> no se carga: es <a href="/docs/reference/diagnostics/FUD1630"><code>FUD1630</code></a>, que dice si hay que actualizar el conector o Fudic.</li>
   <li><strong>Un destino que no es de Fudic ni un paquete instalado</strong> es <a href="/docs/reference/diagnostics/FUD0447"><code>FUD0447</code></a>, con la lista de los de Fudic.</li>
   <li><strong>Un destino de Fudic cuyo conector no está instalado</strong> es <a href="/docs/reference/diagnostics/FUD1615"><code>FUD1615</code></a>, con el comando que lo instala.</li>
   <li><strong>La clave del conector en <code>fudic.json</code></strong>, como <code>deploy.cloudflare</code>, la comprueba el propio conector. Un valor que no admite es <a href="/docs/reference/diagnostics/FUD0725"><code>FUD0725</code></a>, con su ruta.</li>

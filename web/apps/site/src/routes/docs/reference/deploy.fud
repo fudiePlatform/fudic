@@ -1,0 +1,336 @@
+<link rel="layout" href="@web/ui/layouts/docs.fud">
+<link rel="snippet" href="@web/ui/snippets/site.fud">
+<link rel="component" href="@web/ui/ui-code.fud">
+<link rel="component" href="@web/ui/ui-toc.fud">
+
+<head>
+  <title>&#64;fudic/deploy · Fudic</title>
+  <meta name="description" content="Referencia de &#64;fudic/deploy, el contrato de un conector: Connector y CONTRACT, lo que recibe (DeployUnit, BuiltApp), los ficheros y sus cabeceras (assetLayout, headerPlan, headersAt), DeployIo y lo que devuelve.">
+  <link rel="canonical" href="https://fudic.dev/docs/reference/deploy">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="&#64;fudic/deploy · Fudic">
+  <meta property="og:description" content="El contrato de un conector, export a export.">
+  <meta property="og:url" content="https://fudic.dev/docs/reference/deploy">
+  <meta property="og:site_name" content="Fudic">
+</head>
+
+@section nav {
+  @render docsNav("reference-deploy")
+}
+
+@section toc {
+  <ui-toc>
+    <details class="toggle"><summary>En esta página</summary></details>
+      <ul>
+        <li><a href="#connector-contract">El conector</a></li>
+        <li><a href="#input">Lo que recibe</a></li>
+        <li><a href="#files">Los ficheros y sus cabeceras</a></li>
+        <li><a href="#machine">La máquina</a></li>
+        <li><a href="#output">Lo que devuelve</a></li>
+        <li><a href="#helpers">Ayudas</a></li>
+        <li><a href="#details">Detalles</a></li>
+      </ul>
+  </ui-toc>
+}
+
+<h1><code>@@fudic/deploy</code></h1>
+
+<p>El contrato entre Fudic y un conector: lo que Fudic le da, lo que el conector hace con ello y lo que devuelve. No nombra ninguna plataforma. Un conector depende de este paquete; una app, no. Guía: <a href="/docs/deploy/connectors/write">Escribir un conector</a>.</p>
+
+<h2 id="connector-contract">El conector</h2>
+
+<h3 id="connector"><code>Connector</code></h3>
+
+<p>Lo que exporta el paquete de un conector con el nombre <code>connector</code>.</p>
+
+<ui-code>
+<pre><code>interface Connector &#123;
+  readonly target: string;
+  readonly contract: number;
+  readonly schema: JsonSchema;
+  external(id: string): boolean;
+  devAliases(root: string): Promise&lt;Readonly&lt;Record&lt;string, string&gt;&gt;&gt;;
+  prepare(unit: DeployUnit, io: DeployIo): Promise&lt;Prepared&gt;;
+  preview(prepared: Prepared, port: number, io: DeployIo): RunningPreview;
+  deploy(prepared: Prepared, io: DeployIo, options: DeployOptions): Promise&lt;DeployResult&gt;;
+  scaffold(project: ScaffoldInput): ScaffoldPlan;
+&#125;</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>target</code></strong>: el nombre del paquete. Es lo que la app escribe en <code>deploy.target</code>. Los conectores de Fudic usan su nombre corto, como <code>cloudflare</code>.</li>
+  <li><strong><code>contract</code></strong>: el <a href="#contract"><code>CONTRACT</code></a> con el que se escribió el conector.</li>
+  <li><strong><code>schema</code></strong>: el JSON Schema de las opciones que la app escribe bajo <code>deploy["&lt;target&gt;"]</code> en <code>fudic.json</code>. Fudic las comprueba con él antes de llamar al conector.</li>
+  <li><strong><code>external(id)</code></strong>: si el build deja <code>id</code> como <code>import</code>, porque lo pone la plataforma, como <code>cloudflare:workers</code>.</li>
+  <li><strong><code>devAliases(root)</code></strong>: con qué fichero se sustituye cada uno de esos módulos en Node, en <code>fudic dev</code> y en los tests.</li>
+  <li><strong><code>prepare(unit, io)</code></strong>: en <code>fudic build</code>, escribe lo que la plataforma se lleva y lo comprueba.</li>
+  <li><strong><code>preview(prepared, port, io)</code></strong>: en <code>fudic preview</code>, sirve lo preparado en <code>port</code> como lo serviría la plataforma.</li>
+  <li><strong><code>deploy(prepared, io, options)</code></strong>: en <code>fudic deploy</code>, publica lo preparado.</li>
+  <li><strong><code>scaffold(project)</code></strong>: en <code>fudic add</code>, dice qué ficheros y paquetes necesita la app. La CLI los escribe.</li>
+</ul>
+
+<h3 id="contract"><code>CONTRACT</code></h3>
+
+<ui-code>
+<pre><code>const CONTRACT: number</code></pre>
+</ui-code>
+
+<p>La versión del contrato que habla esta copia del paquete. Un conector la importa y la pone en su <code>contract</code>, así lleva siempre la de la versión con la que se compiló. Fudic solo carga un conector que habla su misma versión. Sube solo cuando un cambio rompe: quitar o cambiar un campo de algo que el conector recibe o devuelve. Un campo opcional nuevo no la sube.</p>
+
+<h2 id="input">Lo que recibe</h2>
+
+<h3 id="deploy-unit"><code>DeployUnit</code></h3>
+
+<p>Un grupo: las apps que salen juntas, las que tienen el mismo <code>deploy.group</code>.</p>
+
+<ul>
+  <li><strong><code>name</code></strong>: el nombre del grupo.</li>
+  <li><strong><code>apps</code></strong>: sus apps ya construidas, cada una un <a href="#built-app"><code>BuiltApp</code></a>.</li>
+  <li><strong><code>runtime</code></strong>: las apps cuyo runtime lleva el grupo. Son todas las apps con <code>deploy</code> del proyecto, para que dos grupos en un mismo dominio respondan los dos a <code>/_fudic/</code>.</li>
+</ul>
+
+<h3 id="built-app"><code>BuiltApp</code></h3>
+
+<p>Una app tal como la deja el build en <code>.fudic/edge/deploy.json</code>.</p>
+
+<ul>
+  <li><strong><code>id</code></strong>: el <code>id</code> de su <code>fudic.json</code>, o <code>''</code> si no tiene.</li>
+  <li><strong><code>root</code></strong>: la carpeta de la app.</li>
+  <li><strong><code>base</code></strong>: la URL de la app, con la barra final, como <code>/</code> o <code>/admin/</code>.</li>
+  <li><strong><code>dist</code></strong>: la carpeta del build, lo que se sirve bajo <code>base</code>.</li>
+  <li><strong><code>server</code></strong>: <code>.fudic/edge/server.mjs</code>, el servidor de lo que se pinta en cada petición. Se monta con <a href="/docs/reference/server"><code>@@fudic/server</code></a>.</li>
+  <li><strong><code>runtimePrefix</code></strong>: dónde viven el runtime y las librerías publicadas en el origen, <code>/_fudic/</code>.</li>
+  <li><strong><code>pages</code></strong>: las páginas que escribió el build, cada una un <a href="#built-page"><code>BuiltPage</code></a>.</li>
+  <li><strong><code>pageHeaders</code></strong>: las cabeceras de cada respuesta de página, además de su propio <code>&lt;meta&gt;</code>.</li>
+  <li><strong><code>assetsHeaders</code></strong>: las reglas de <code>assets.headers</code> de la app.</li>
+  <li><strong><code>swHeaders</code></strong>: las de <code>sw.headers</code>, si la app tiene Service Worker.</li>
+  <li><strong><code>ownFiles</code></strong>: los ficheros que gobiernan las actualizaciones y nunca se cachean, el manifiesto (<code>manifest</code>) y el Service Worker (<code>worker</code>), por su ruta sin <code>base</code>.</li>
+  <li><strong><code>uploads</code></strong>: si alguna función de la app recibe ficheros.</li>
+  <li><strong><code>maxUpload</code></strong>: el fichero más grande que puede enviar una llamada, en bytes. <code>0</code> sin subidas.</li>
+  <li><strong><code>maxUploadField</code></strong>: dónde se escribe ese límite, para nombrarlo en un diagnóstico.</li>
+  <li><strong><code>deploy</code></strong>: el <code>deploy</code> de su <code>fudic.json</code>: <code>target</code>, <code>group</code> y <code>options</code>, las opciones del conector.</li>
+</ul>
+
+<h3 id="built-page"><code>BuiltPage</code></h3>
+
+<ul>
+  <li><strong><code>path</code></strong>: su ruta sin <code>base</code>, como <code>/</code> o <code>/blog/hola</code>.</li>
+  <li><strong><code>static</code></strong>: <code>true</code> si sale terminada del build. Con <code>false</code>, la página guarda la marca del nonce y solo la sirve un servidor que lo rellena.</li>
+  <li><strong><code>link</code></strong>: los valores de su cabecera <code>Link</code>, lo que anuncian su respuesta y su <code>103</code>.</li>
+</ul>
+
+<h2 id="files">Los ficheros y sus cabeceras</h2>
+
+<h3 id="asset-layout"><code>assetLayout</code></h3>
+
+<ui-code>
+<pre><code>assetLayout(unit: DeployUnit): readonly LaidFile[]</code></pre>
+</ui-code>
+
+<p>Cada fichero del grupo, con la URL donde se sirve y lo que es. El <code>dist</code> de cada app va bajo su <code>base</code>, y el runtime de todas, una sola vez en la raíz.</p>
+
+<ui-code>
+<pre><code>for (const file of assetLayout(unit)) &#123;
+  copy(file.from, join(dir, file.path));
+&#125;</code></pre>
+</ui-code>
+
+<h3 id="laid-file"><code>LaidFile</code></h3>
+
+<ul>
+  <li><strong><code>from</code></strong>: el fichero en el disco.</li>
+  <li><strong><code>path</code></strong>: la ruta de URL donde se sirve, con la <code>base</code> de su app delante, como <code>/about/index.html</code>.</li>
+  <li><strong><code>kind</code></strong>: lo que es, un <a href="#file-kind"><code>FileKind</code></a>.</li>
+  <li><strong><code>app</code></strong>: la app de la que viene.</li>
+  <li><strong><code>page</code></strong>: en una página, la ruta con la que se pide, como <code>/about</code>.</li>
+</ul>
+
+<h3 id="file-kind"><code>FileKind</code></h3>
+
+<ui-code>
+<pre><code>type FileKind = 'immutable' | 'page' | 'dynamic-page' | 'own' | 'other'</code></pre>
+</ui-code>
+
+<ul>
+  <li><strong><code>immutable</code></strong>: su nombre cambia con su contenido, como el runtime o lo que hay en <code>assets/</code>. Se puede cachear para siempre.</li>
+  <li><strong><code>page</code></strong>: una página terminada en el build. La plataforma la sirve tal cual.</li>
+  <li><strong><code>dynamic-page</code></strong>: una página que el build pintó pero lleva un nonce por rellenar. Solo la sirve el servidor.</li>
+  <li><strong><code>own</code></strong>: el manifiesto o el Service Worker, que nunca se cachean.</li>
+  <li><strong><code>other</code></strong>: el resto, como <code>/logo.svg</code>.</li>
+</ul>
+
+<h3 id="header-plan"><code>headerPlan</code></h3>
+
+<ui-code>
+<pre><code>headerPlan(unit: DeployUnit): HeaderPlan</code></pre>
+</ui-code>
+
+<p>Las cabeceras de cada fichero del grupo, como reglas en ningún formato de plataforma. Junta <code>assets.headers</code>, las cabeceras de página, el <code>Link</code> de cada página y <code>sw.headers</code>. Cada conector las traduce al formato de su plataforma, o las resuelve con <a href="#headers-at"><code>headersAt</code></a>.</p>
+
+<h3 id="header-plan-type"><code>HeaderPlan</code></h3>
+
+<ul>
+  <li><strong><code>rules</code></strong>: las reglas, de la más específica a la más general. Cada una es un <a href="#header-rule"><code>HeaderRule</code></a>.</li>
+  <li><strong><code>diagnostics</code></strong>: lo que encontró al juntarlas, como <a href="/docs/reference/diagnostics/FUD1620"><code>FUD1620</code></a>.</li>
+</ul>
+
+<h3 id="header-rule"><code>HeaderRule</code></h3>
+
+<ul>
+  <li><strong><code>pattern</code></strong>: el patrón de URL, como <code>/**</code>, <code>/admin/assets/**</code> o <code>/about</code>.</li>
+  <li><strong><code>headers</code></strong>: sus cabeceras. Un valor <code>''</code> dice que esa cabecera no sale en esas rutas, aunque una regla más general la ponga.</li>
+</ul>
+
+<h3 id="headers-at"><code>headersAt</code></h3>
+
+<ui-code>
+<pre><code>headersAt(plan: HeaderPlan, path: string): Readonly&lt;Record&lt;string, string&gt;&gt;</code></pre>
+</ui-code>
+
+<p>Las cabeceras que manda para <code>path</code> una plataforma que sigue el plan. Para cada cabecera decide la primera regla que coincide con la ruta y la nombra. Las cabeceras con valor <code>''</code> no salen.</p>
+
+<ui-code>
+<pre><code>headersAt(headerPlan(unit), '/about')
+// &#123; 'content-security-policy': "frame-ancestors 'none'", link: '&lt;/assets/…&gt;; rel=preload; as=style', … &#125;</code></pre>
+</ui-code>
+
+<h2 id="machine">La máquina</h2>
+
+<h3 id="deploy-io"><code>DeployIo</code></h3>
+
+<p>Con lo que trabaja el conector. Todo comando va por aquí y nunca por <code>process</code>, así un test le da uno propio y comprueba qué se pidió.</p>
+
+<ul>
+  <li><strong><code>root</code></strong>: donde corre la CLI, la app o la raíz del workspace.</li>
+  <li><strong><code>log(line)</code></strong>: una línea para quien ejecuta el comando.</li>
+  <li><strong><code>run(command, args, options?)</code></strong>: ejecuta un comando y espera a que termine. Devuelve un <a href="#command-result"><code>CommandResult</code></a>. Sus opciones son <code>cwd</code>, <code>env</code> y <code>stream</code>, que enseña su salida mientras corre.</li>
+  <li><strong><code>start(command, args, options)</code></strong>: arranca un comando que corre hasta que se detiene, como un servidor local. Cada línea que escribe va a <code>options.line</code>. Devuelve un <a href="#running-command"><code>RunningCommand</code></a>.</li>
+</ul>
+
+<h3 id="command-result"><code>CommandResult</code></h3>
+
+<ul>
+  <li><strong><code>code</code></strong>: el código de salida.</li>
+  <li><strong><code>stdout</code></strong> y <strong><code>stderr</code></strong>: lo que escribió en cada salida.</li>
+</ul>
+
+<h3 id="running-command"><code>RunningCommand</code></h3>
+
+<ul>
+  <li><strong><code>exited</code></strong>: se resuelve con el código de salida cuando el comando termina, por su cuenta o detenido.</li>
+  <li><strong><code>stop()</code></strong>: lo detiene, y se resuelve cuando ha salido.</li>
+</ul>
+
+<h2 id="output">Lo que devuelve</h2>
+
+<h3 id="prepared"><code>Prepared</code></h3>
+
+<p>Lo que devuelve <code>prepare</code>, y lo que reciben después <code>preview</code> y <code>deploy</code>.</p>
+
+<ul>
+  <li><strong><code>unit</code></strong>: el grupo preparado.</li>
+  <li><strong><code>dir</code></strong>: la carpeta donde el conector escribió lo que se lleva la plataforma. Es del conector.</li>
+  <li><strong><code>diagnostics</code></strong>: lo que encontró al comprobarlo. Un error detiene el build.</li>
+</ul>
+
+<h3 id="running-preview"><code>RunningPreview</code></h3>
+
+<ul>
+  <li><strong><code>ready</code></strong>: se resuelve con la URL cuando la preview responde, o se rechaza si se detiene antes.</li>
+  <li><strong><code>close()</code></strong>: la detiene.</li>
+</ul>
+
+<h3 id="deploy-options"><code>DeployOptions</code></h3>
+
+<ul>
+  <li><strong><code>dryRun</code></strong>: con <code>true</code>, dice qué publicaría y no publica nada. Es <code>fudic deploy --dry-run</code>.</li>
+  <li><strong><code>env</code></strong>: el entorno de <code>fudic deploy --env &lt;nombre&gt;</code>, donde publicar en vez del de por defecto. Qué es un entorno lo decide el conector.</li>
+</ul>
+
+<h3 id="deploy-result"><code>DeployResult</code></h3>
+
+<ul>
+  <li><strong><code>urls</code></strong>: las URLs públicas del grupo.</li>
+  <li><strong><code>version</code></strong>: el identificador de lo publicado en la plataforma, si lo tiene.</li>
+  <li><strong><code>undo</code></strong>: el comando que vuelve a lo que había antes, tal como lo escribiría una persona. La CLI lo enseña tras publicar.</li>
+  <li><strong><code>diagnostics</code></strong>: lo que pasó al publicar.</li>
+</ul>
+
+<h3 id="scaffold-input"><code>ScaffoldInput</code></h3>
+
+<ul>
+  <li><strong><code>root</code></strong>: la carpeta de la app.</li>
+  <li><strong><code>id</code></strong>: su <code>id</code>.</li>
+  <li><strong><code>group</code></strong>: su grupo.</li>
+  <li><strong><code>workspace</code></strong>: la raíz del workspace, si la app es una de varias.</li>
+</ul>
+
+<h3 id="scaffold-plan"><code>ScaffoldPlan</code></h3>
+
+<ul>
+  <li><strong><code>files</code></strong>: los ficheros que se escriben, por ruta absoluta, con su <code>content</code> y una frase <code>about</code> que <code>fudic add</code> enseña. Uno que ya existe se deja como está.</li>
+  <li><strong><code>devDependencies</code></strong>: los paquetes que se instalan, con su versión exacta.</li>
+  <li><strong><code>types</code></strong>: los ficheros de tipos que se añaden al <code>include</code> del <code>tsconfig.json</code>.</li>
+  <li><strong><code>allowBuilds</code></strong>: los paquetes cuyos scripts de instalación deben correr.</li>
+  <li><strong><code>ignored</code></strong>: lo que git no debe guardar, las entradas <code>entries</code> del <code>.gitignore</code> de la carpeta <code>dir</code>.</li>
+</ul>
+
+<h3 id="json-schema"><code>JsonSchema</code></h3>
+
+<ui-code>
+<pre><code>type JsonSchema = Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></pre>
+</ui-code>
+
+<p>Un <a href="https://json-schema.org/understanding-json-schema/reference" target="_blank" rel="noopener">JSON Schema</a>. Fudic lee <code>type</code>, <code>properties</code>, <code>required</code>, <code>additionalProperties</code>, <code>enum</code>, <code>pattern</code>, <code>minimum</code> y <code>anyOf</code>.</p>
+
+<h2 id="helpers">Ayudas</h2>
+
+<h3 id="import-from-project"><code>importFromProject</code></h3>
+
+<ui-code>
+<pre><code>importFromProject(from: string, name: string): Promise&lt;unknown&gt;</code></pre>
+</ui-code>
+
+<p>Importa el paquete <code>name</code> tal como lo instaló el proyecto en <code>from</code>, o da <code>undefined</code> si no lo tiene. La herramienta de la plataforma es del proyecto, y el conector la carga así en vez de traerla como dependencia suya.</p>
+
+<h3 id="package-dir"><code>packageDir</code></h3>
+
+<ui-code>
+<pre><code>packageDir(from: string, name: string): string | undefined</code></pre>
+</ui-code>
+
+<p>La carpeta del paquete <code>name</code>, buscando en el <code>node_modules</code> más cercano desde <code>from</code> hacia arriba.</p>
+
+<h3 id="parse-jsonc"><code>parseJsonc</code></h3>
+
+<ui-code>
+<pre><code>parseJsonc(text: string): Record&lt;string, unknown&gt;</code></pre>
+</ui-code>
+
+<p>El objeto de un fichero JSON con comentarios y comas finales, como los <code>.jsonc</code>.</p>
+
+<h3 id="strip-jsonc"><code>stripJsonc</code></h3>
+
+<ui-code>
+<pre><code>stripJsonc(text: string): string</code></pre>
+</ui-code>
+
+<p>El mismo texto sin sus comentarios ni sus comas finales: JSON estándar. Las cadenas quedan como están.</p>
+
+<h3 id="shown-path"><code>shownPath</code></h3>
+
+<ui-code>
+<pre><code>shownPath(from: string, path: string): string</code></pre>
+</ui-code>
+
+<p>Una ruta como la enseña un comando que corre en <code>from</code>: relativa y con <code>/</code> si está dentro, entera si está fuera.</p>
+
+<h2 id="details">Detalles</h2>
+
+<ul>
+  <li><strong>Un conector que no habla el <code>CONTRACT</code> de Fudic</strong> no se carga: es <a href="/docs/reference/diagnostics/FUD1630"><code>FUD1630</code></a>, que dice qué actualizar.</li>
+  <li><strong>Un error del conector</strong> va como diagnóstico en lo que devuelve, nunca como excepción: <a href="/docs/reference/diagnostics/FUD1622"><code>FUD1622</code></a> con su mensaje, o <a href="/docs/reference/diagnostics/FUD1623"><code>FUD1623</code></a> si es un aviso.</li>
+  <li><strong><code>@@fudic/deploy/host</code></strong> es lo que usa Fudic para encontrar y cargar conectores. No es parte del contrato y un conector no lo importa.</li>
+</ul>
+
+@render pager(prev: "/docs/reference/server", prevTitle: "@fudic/server", next: "/docs/reference/testing", nextTitle: "@fudic/testing")

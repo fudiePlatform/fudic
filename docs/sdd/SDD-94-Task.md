@@ -5,7 +5,7 @@
 > `@fudic/vite` · `examples/connector-folder` (nuevo) · la web de fudic
 > **Rama:** propia, en un worktree aislado: desde `main` si SDD-92 ya está fundida, si no desde su
 > rama; commit y push por fase.
-> **Progreso:** 12 / 20 — `Listo` (2026-12-17).
+> **Progreso:** 17 / 20 — `Listo` (2026-12-17).
 >
 > **Orden.** Primero el contrato con su nombre y su número (fase 1), porque todo lo demás lo usa.
 > Después lo que se añade: entornos, deshacer y `--json` (fase 2). Después el conector de ejemplo
@@ -50,16 +50,16 @@
 
 ## Fase 4 — La documentación
 
-- [ ] **13. `/docs/reference/deploy`** con la skill `capitulo-web` (§4.4): cada exportación con sus
+- [x] **13. `/docs/reference/deploy`** con la skill `capitulo-web` (§4.4): cada exportación con sus
   campos y un ejemplo; en el índice de la referencia; su test contra las exportaciones del paquete
   (criterio 8).
-- [ ] **14. «Escribir un conector», rehecha** con la skill `capitulo-web`: el ejemplo fichero a
+- [x] **14. «Escribir un conector», rehecha** con la skill `capitulo-web`: el ejemplo fichero a
   fichero, sus tests, la app de prueba con salidas reales, «Versiones del contrato» y «Lo que un
   conector puede hacer»; el test que compara cada bloque con su fichero (criterio 9).
-- [ ] **15. «Conectores», «Cloudflare» y `cli/deploy`**: `--env`, deshacer, `--json`, lo que un
+- [x] **15. «Conectores», «Cloudflare» y `cli/deploy`**: `--env`, deshacer, `--json`, lo que un
   conector puede hacer; en «Cloudflare», entornos y `wrangler rollback`.
-- [ ] **16. La guía del MCP** (en y es) y `tools/add|new|status`: «connector».
-- [ ] **17. Lighthouse 100** en lo nuevo y lo rehecho (criterio 11).
+- [x] **16. La guía del MCP** (en y es) y `tools/add|new|status`: «connector».
+- [x] **17. Lighthouse 100** en lo nuevo y lo rehecho (criterio 11).
 
 ## Fase 5 — Con Pedro y su cuenta
 
