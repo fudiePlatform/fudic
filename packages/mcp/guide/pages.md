@@ -552,7 +552,8 @@ make Cloudflare drop the `ETag`: they go off in its zone, or "Respect Strong ETa
 
 - `wrangler.jsonc` beside `fudic.json` (`wrangler.<group>.jsonc` at the workspace root for a group
   named apart) is the user's: routes, `vars`, their own bindings, `compatibility_date`. fudic writes
-  `name`, `main`, `assets`, `upload_source_maps` and `FUDIC_UPLOADS` itself (`FUD1611`).
+  `name`, `main`, `assets`, `upload_source_maps` (true only with `build.sourcemap`) and
+  `FUDIC_UPLOADS` itself (`FUD1611`).
 - Read settings and secrets with `process.env.X`: it works the same in Node and in the Worker.
   Other bindings with `import { env } from 'cloudflare:workers'`; in `fudic dev` and the tests it
   is Wrangler's simulation of the same file.

@@ -28,6 +28,8 @@ export interface BuiltAppInput {
   /** `serve.uploads.maxFileSize`, when `fudic.json` writes it. */
   readonly maxFileSize?: number;
   readonly deploy?: DeployConfig;
+  /** Vite's `build.sourcemap` is on (`true`, `'inline'` or `'hidden'`). */
+  readonly sourcemap: boolean;
 }
 
 /** The largest file a call may send, and where that is written. */
@@ -60,6 +62,7 @@ export function builtApp(input: BuiltAppInput): BuiltApp {
     maxUpload: upload.bytes,
     ...(upload.field !== undefined ? { maxUploadField: upload.field } : {}),
     ...(input.deploy !== undefined ? { deploy: input.deploy } : {}),
+    sourcemap: input.sourcemap,
   };
 }
 

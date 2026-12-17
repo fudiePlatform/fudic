@@ -3112,6 +3112,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
               uploads: api.uploads(),
               ...(project.config?.serve?.uploads?.maxFileSize !== undefined ? { maxFileSize: project.config.serve.uploads.maxFileSize } : {}),
               ...(project.config?.deploy !== undefined ? { deploy: project.config.deploy } : {}),
+              sourcemap: nested.sourcemap !== false,
             }),
             null,
             2,

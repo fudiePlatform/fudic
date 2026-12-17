@@ -93,9 +93,10 @@ fudic add @@acme/fudic-host</code></pre>
 <p>Tras publicar, <code>fudic deploy</code> enseña la versión publicada y el comando que la deshace, si la plataforma los tiene:</p>
 
 <ui-code>
-<pre><code>▸ tienda  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
-  https://tienda.example.workers.dev
-  version 3f2a9c1e-…  ·  to undo: npx wrangler rollback --name tienda</code></pre>
+<pre><code>▸ fudic (staging)  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
+  …
+  https://fudic-staging.pedrohurt.workers.dev
+  version 5d0efe03-5f9f-43af-89fd-a4e9381dc839  ·  to undo: npx wrangler rollback --name fudic-staging</code></pre>
 </ui-code>
 
 <p>Deshacer es cosa de la plataforma, y el comando es el suyo. Fudic solo lo dice.</p>

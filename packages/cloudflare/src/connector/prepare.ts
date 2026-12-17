@@ -146,6 +146,7 @@ export async function prepareUnit(unit: DeployUnit, io: DeployIo): Promise<Prepa
     group: unit.name,
     workerFirst: layout.flatMap((laid) => (laid.kind === 'dynamic-page' ? [laid.page!] : [])),
     uploads: unit.apps.some((app) => app.uploads),
+    sourcemaps: unit.apps.some((app) => app.sourcemap === true),
   };
   writeFileSync(join(dir, 'wrangler.json'), `${JSON.stringify(wranglerConfig(developer, own), null, 2)}\n`);
   writeFileSync(join(dir, 'worker.mjs'), workerModule(unit, dir));

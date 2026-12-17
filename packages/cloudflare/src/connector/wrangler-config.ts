@@ -30,6 +30,8 @@ export interface OwnKeys {
   readonly workerFirst: readonly string[];
   /** Whether an app of the group receives files: then its bucket. */
   readonly uploads: boolean;
+  /** Whether an app of the group asks for source maps (`build.sourcemap`): then the Worker's go up too. */
+  readonly sourcemaps: boolean;
 }
 
 /** The Worker of a group, or of one of its environments: `<group>-<env>`. */
@@ -53,16 +55,18 @@ export function environmentsOf(developer: Readonly<Record<string, unknown>>): Re
 }
 
 /** What one block of the file (the top, or `env.<name>`) writes against fudic's keys. */
-function blockClashes(block: Readonly<Record<string, unknown>>, group: string, env: string | undefined, file: string): FudDiagnostic[] {
+function blockClashes(block: Readonly<Record<string, unknown>>, own: OwnKeys, env: string | undefined, file: string): FudDiagnostic[] {
   const out: FudDiagnostic[] = [];
   const at = env === undefined ? '' : `env.${env}.`;
   const clash = (key: string, expected: string): void => void out.push(FUD1611({ file, key: `${at}${key}`, expected }));
-  const worker = workerOf(group, env);
-  const bucket = bucketOf(group, env);
+  const worker = workerOf(own.group, env);
+  const bucket = bucketOf(own.group, env);
   if (block['name'] !== undefined && block['name'] !== worker) clash('name', env === undefined ? `"${worker}", the group` : `"${worker}", the group and its environment`);
   if (block['main'] !== undefined) clash('main', 'the Worker it prepares');
   if (block['assets'] !== undefined) clash('assets', 'the files of the group');
-  if (block['upload_source_maps'] !== undefined && block['upload_source_maps'] !== true) clash('upload_source_maps', 'true');
+  if (block['upload_source_maps'] !== undefined && block['upload_source_maps'] !== own.sourcemaps) {
+    clash('upload_source_maps', `${own.sourcemaps}, as build.sourcemap of the group's apps says`);
+  }
   const buckets = Array.isArray(block['r2_buckets']) ? (block['r2_buckets'] as R2Binding[]) : [];
   const mine = buckets.find((b) => b.binding === UPLOADS_BINDING);
   if (mine !== undefined && mine.bucket_name !== bucket) clash(UPLOADS_BINDING, `the bucket "${bucket}"`);
@@ -72,8 +76,8 @@ function blockClashes(block: Readonly<Record<string, unknown>>, group: string, e
 /** What `developer` (the file, read) writes against fudic's keys, at its top and in each `env`. */
 export function ownedClashes(developer: Readonly<Record<string, unknown>>, own: OwnKeys, file: string): readonly FudDiagnostic[] {
   return [
-    ...blockClashes(developer, own.group, undefined, file),
-    ...Object.entries(environmentsOf(developer)).flatMap(([name, block]) => blockClashes(block, own.group, name, file)),
+    ...blockClashes(developer, own, undefined, file),
+    ...Object.entries(environmentsOf(developer)).flatMap(([name, block]) => blockClashes(block, own, name, file)),
   ];
 }
 
@@ -98,7 +102,8 @@ function ownBlock(block: Readonly<Record<string, unknown>>, own: OwnKeys, date: 
       not_found_handling: 'none',
       ...(own.workerFirst.length > 0 ? { run_worker_first: own.workerFirst } : {}),
     },
-    upload_source_maps: true,
+    // The Worker's maps go up only when the apps ask for maps: they are most of its upload.
+    upload_source_maps: own.sourcemaps,
     ...(own.uploads || buckets.length > 0
       ? { r2_buckets: [...buckets, ...(own.uploads ? [{ binding: UPLOADS_BINDING, bucket_name: bucketOf(own.group, env) }] : [])] }
       : {}),

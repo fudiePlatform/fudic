@@ -83,7 +83,7 @@
 &#125;</code></pre>
 </ui-code>
 
-<p>Fudic escribe <code>name</code>, que es el grupo, <code>main</code>, <code>assets</code>, <code>upload_source_maps</code> y el binding <code>FUDIC_UPLOADS</code>. A <code>compatibility_flags</code> le añade <code>nodejs_compat</code>. En un workspace, el fichero de un grupo es <code>wrangler.&lt;grupo&gt;.jsonc</code>, en una carpeta que contenga todas sus apps.</p>
+<p>Fudic escribe <code>name</code>, que es el grupo, <code>main</code>, <code>assets</code>, el binding <code>FUDIC_UPLOADS</code> y <code>upload_source_maps</code>, que sube los source maps del Worker solo si tu app los pide con <code>build.sourcemap</code>. A <code>compatibility_flags</code> le añade <code>nodejs_compat</code>. En un workspace, el fichero de un grupo es <code>wrangler.&lt;grupo&gt;.jsonc</code>, en una carpeta que contenga todas sus apps.</p>
 
 <h2 id="env">Variables y bindings</h2>
 
@@ -167,11 +167,18 @@ const photos = env.PHOTOS;</code></pre>
 
 <p>Cloudflare guarda cada versión de un Worker, con sus ficheros. Tras publicar, <code>fudic deploy</code> enseña la versión y el comando que vuelve a la anterior:</p>
 
-<pre class="output"><code>▸ my-app  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
-  https://my-app.example.workers.dev
-  version 3f2a9c1e-…  ·  to undo: npx wrangler rollback --name my-app</code></pre>
+<pre class="output"><code>▸ fudic (staging)  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
+  …
+  https://fudic-staging.pedrohurt.workers.dev
+  version 5d0efe03-5f9f-43af-89fd-a4e9381dc839  ·  to undo: npx wrangler rollback --name fudic-staging</code></pre>
 
-<p><a href="https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/" target="_blank" rel="noopener"><code>wrangler rollback</code></a> sin versión vuelve a la anterior; con una, a esa. El secreto no cambia.</p>
+<p><a href="https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/" target="_blank" rel="noopener"><code>wrangler rollback</code></a> sin versión vuelve a la anterior; con una, a esa. Antes de hacerlo, pregunta si de verdad quieres llevar esa versión al 100 % del tráfico:</p>
+
+<pre class="output"><code>? Are you sure you want to deploy this Worker Version to 100% of traffic?
+…
+╰  SUCCESS  Worker Version ee131ee2-f3d4-409c-8d89-a2766b5ea4a3 has been deployed to 100% of traffic.</code></pre>
+
+<p>El secreto no cambia.</p>
 
 <h2 id="ci">Publicar desde CI</h2>
 

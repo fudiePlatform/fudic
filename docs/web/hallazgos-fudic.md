@@ -3055,3 +3055,20 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   (el R2 simulado) ni `.dev.vars`, que `wrangler deploy` no usa (`packages/cloudflare/test/prepare.test.ts`).
   Con la preview en marcha, `fudic deploy --dry-run` termina y la preview recarga con su secreto
   (SDD-92 §8.2).
+
+## 154. El Worker de Cloudflare sube siempre su source map, aunque la app no pida mapas
+
+- **Qué pasó.** Publicando la web en `staging` (SDD-94, 2026-12-17), cada `fudic deploy` tardaba
+  15 minutos o más. Con la subida de esta conexión a unos 10 KB/s, el Worker pesaba 3,2 MB: 1,3 MB
+  de `worker.js` y 1,9 MB de `worker.js.map`. `@fudic/cloudflare` escribía `upload_source_maps:
+  true` en cada grupo, y Wrangler armaba y subía el mapa del Worker con los mapas del build de
+  servidor. La web decía «por defecto no se publica ninguno», y para el Worker no era verdad: el
+  arreglo de los mapas de esa mañana cubrió el runtime del navegador, no el servidor.
+- **Qué debería hacer.** El mapa del Worker sale solo si la app pide mapas con `build.sourcemap`,
+  como el resto.
+- **Resuelto el 2026-12-17.** `deploy.json` lleva `sourcemap` (el `build.sourcemap` de la app), y
+  el conector de Cloudflare escribe `upload_source_maps` con él: `true` si alguna app del grupo
+  pide mapas. Un fichero de Wrangler que escriba otro valor es `FUD1611`. Comprobado con la web: sin
+  `build.sourcemap`, el grupo preparado ya no tiene `worker.js.map`. Los mapas del build de
+  servidor siguen en `.fudic/edge`, en local, para que un error en Node diga su `.ts` y su línea
+  (SDD-94 §8.2).

@@ -48,6 +48,11 @@ export interface BuiltApp {
   readonly maxUploadField?: string;
   /** Its `deploy` of `fudic.json`. */
   readonly deploy?: DeployConfig;
+  /**
+   * Whether the app asks for source maps (Vite's `build.sourcemap`): a connector publishes the
+   * maps of its server only then. Absent in a `deploy.json` written before it existed: none.
+   */
+  readonly sourcemap?: boolean;
 }
 
 /** A group: the apps that go out together (one Worker, on Cloudflare). */

@@ -5,7 +5,7 @@
 > `@fudic/vite` · `examples/connector-folder` (nuevo) · la web de fudic
 > **Rama:** propia, en un worktree aislado: desde `main` si SDD-92 ya está fundida, si no desde su
 > rama; commit y push por fase.
-> **Progreso:** 17 / 20 — `Listo` (2026-12-17).
+> **Progreso:** 18 / 20 — `Listo` (2026-12-17).
 >
 > **Orden.** Primero el contrato con su nombre y su número (fase 1), porque todo lo demás lo usa.
 > Después lo que se añade: entornos, deshacer y `--json` (fase 2). Después el conector de ejemplo
@@ -66,7 +66,7 @@
 - [ ] **18. `.github/workflows/deploy-web.yml`**, a mano: instala, `fudic deploy --json` con
   `CLOUDFLARE_API_TOKEN` y `curl` a cada URL. Corrido de verdad; sale tal cual en «Cloudflare»
   (criterio 10).
-- [ ] **19. Staging y deshacer, publicados** (criterio 6): la web en `--env staging`, su Worker y su
+- [x] **19. Staging y deshacer, publicados** (criterio 6): la web en `--env staging`, su Worker y su
   secreto, la de por defecto sin cambios; `undo` ejecutado vuelve a la versión anterior. Lo que
   salga, en las páginas de la fase 4.
 - [ ] **20. Las suites y el cierre**: el workflow `close` completo en verde, `pnpm typecheck` y

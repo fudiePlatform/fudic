@@ -382,3 +382,15 @@ En `@fudic/cli`, `@fudic/mcp` y `@fudic/vite`, lo nuevo al 100 % y el resto sin 
   `--env`, `FUD1631` y `--json` de la página de `fudic deploy` son de una ejecución real. Sin la
   ronda de notas previa de la skill `capitulo-web`: Pedro pidió no pararse, y lo que lleva cada
   página ya lo fija §4.4.
+- **Criterio 6, publicado (2026-12-17).** La web, dos veces con `--env staging`: el Worker
+  `fudic-staging`, el secreto creado en la primera y no en la segunda, las versiones `ee131ee2` y
+  `5d0efe03`; `wrangler rollback --name fudic-staging` dejó activa `ee131ee2`. Producción, sin
+  tocar. Sus salidas sustituyen a las de muestra en «Conectores» y «Cloudflare».
+- **El mapa del Worker, solo con `build.sourcemap` (hallazgo 154).** Publicando salió que cada
+  `fudic deploy` subía 1,9 MB de `worker.js.map` aunque la app no pidiera mapas: el conector
+  fijaba `upload_source_maps: true`. `BuiltApp` gana `sourcemap` (campo opcional nuevo: no sube
+  `CONTRACT`), el build lo escribe con el `build.sourcemap` de la app, y Cloudflare pone
+  `upload_source_maps` a `true` solo si alguna app del grupo lo pide; otro valor en el fichero de
+  Wrangler es `FUD1611`. Los mapas del build de servidor siguen en `.fudic/edge`, en local, para los
+  errores en Node. La lentitud de fondo era la subida de esta conexión, unos 10 KB/s a cualquier
+  servidor.
