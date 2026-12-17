@@ -8,12 +8,14 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "spec": "fudic-workbench run --pass-with-no-specs"
+    "spec": "fudic-workbench run --pass-with-no-specs",
+    "translate": "fudic translate"
   },
   "dependencies": {
     "@fudic/core": "workspace:*",
     "@fudic/dom": "workspace:*",
     "@fudic/guide": "workspace:*",
+    "@fudic/i18n": "workspace:*",
     "@fudic/ssr": "workspace:*",
     "@fudic/transport": "workspace:*",
     "@web/ui": "workspace:*"

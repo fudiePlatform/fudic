@@ -1385,6 +1385,9 @@ importers:
       '@fudic/guide':
         specifier: workspace:*
         version: link:../../../packages/guide
+      '@fudic/i18n':
+        specifier: workspace:*
+        version: link:../../../packages/i18n
       '@fudic/ssr':
         specifier: workspace:*
         version: link:../../../packages/ssr
@@ -1443,6 +1446,9 @@ importers:
       '@fudic/http':
         specifier: workspace:*
         version: link:../../../packages/http
+      '@fudic/i18n':
+        specifier: workspace:*
+        version: link:../../../packages/i18n
       '@fudic/ssr':
         specifier: workspace:*
         version: link:../../../packages/ssr
@@ -1495,6 +1501,9 @@ importers:
       '@fudic/guide':
         specifier: workspace:*
         version: link:../../../packages/guide
+      '@fudic/i18n':
+        specifier: workspace:*
+        version: link:../../../packages/i18n
       '@fudic/ssr':
         specifier: workspace:*
         version: link:../../../packages/ssr

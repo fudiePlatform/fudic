@@ -8,5 +8,7 @@
   "deploy": {
     "target": "cloudflare",
     "group": "fudic"
-  }
+  },
+  "locales": ["en", "es"],
+  "site": "https://fudic.dev"
 }

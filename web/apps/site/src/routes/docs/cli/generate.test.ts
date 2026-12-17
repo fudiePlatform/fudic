@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { visit } from '@fudic/testing';
 
-test('answers /docs/cli/generate', async () => {
-  const page = await visit('/docs/cli/generate');
+test('answers /en/docs/cli/generate', async () => {
+  const page = await visit('/en/docs/cli/generate');
   expect(page.status).toBe(200);
 });

@@ -38,8 +38,8 @@ function expectedIds(): string[] {
   return [...taken, ...types.map((name) => (taken.has(kebab(name)) ? `${kebab(name)}-type` : kebab(name)))].sort();
 }
 
-test('answers /docs/reference/deploy', async () => {
-  const page = await visit('/docs/reference/deploy');
+test('answers /en/docs/reference/deploy', async () => {
+  const page = await visit('/en/docs/reference/deploy');
   expect(page.status).toBe(200);
 });
 
@@ -55,7 +55,7 @@ test('reads the exports of the entry, values and types', () => {
 });
 
 test('criterion 8: a section for every export of @fudic/deploy, and none for what it does not export', async () => {
-  const page = await visit('/docs/reference/deploy');
+  const page = await visit('/en/docs/reference/deploy');
   const ids = [...page.document.querySelectorAll('h3[id]')].map((h3) => h3.id).sort();
   expect(ids).toEqual(expectedIds());
 });

@@ -3072,3 +3072,68 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `build.sourcemap`, el grupo preparado ya no tiene `worker.js.map`. Los mapas del build de
   servidor siguen en `.fudic/edge`, en local, para que un error en Node diga su `.ts` y su línea
   (SDD-94 §8.2).
+
+## 155. Un texto con `&lt;` se traduce y sale «&lt;» en pantalla
+
+- **Qué pasó.** Traduciendo la web al inglés ([traduccion.md](traduccion.md), 2026-12-17). El
+  catálogo guarda el texto con las entidades escritas: «En una página en inglés,
+  <1>&lt;a href="/about"&gt;</1> va a…». Quien traduce las copia, y el compilador escribe la
+  traducción escapando el `&`: `&#38;lt;`, que en pantalla es «&lt;». Lo fijaban dos tests del
+  propio compilador, uno a cada lado. La web tiene cientos de `&lt;`.
+- **Qué debería hacer.** Que el mensaje sea el texto que lee una persona: «<a href="/about">».
+
+## 156. Un bloque de código traducido sale en una sola línea
+
+- **Qué pasó.** En el mismo catálogo, el `.fudspec` de ejemplo de «Idiomas y URLs» sale como
+  `page / criterion an-english-browser-lands-in-english given locale en then url /en …`: el mensaje
+  junta los espacios y los saltos de línea, también dentro de un `<pre>`. Su traducción sale así.
+- **Qué debería hacer.** Dentro de un `<pre>`, los espacios y los saltos de línea son parte del
+  texto.
+
+## 157. Un enlace a otra app del mismo dominio pierde el idioma
+
+- **Qué pasó.** La web son tres apps en un dominio: `/`, `/mcp/` y `/tutorials/`. El prefijo del
+  idioma siempre va delante: desde `/en/docs/…`, `/mcp/tools` iría a `/en/mcp/tools`, que no
+  existe, y dentro de `/mcp/` lo mismo. La app MCP sirve `/mcp/en/tools`. La web tiene unos 200
+  enlaces así.
+- **Qué debería hacer.** El idioma va tras el `base` de la app a la que va el enlace. Las apps de
+  un dominio son las de su `deploy.group`.
+
+## 158. Con el código en un idioma que no es el primero de `locales`, `fudic translate` lo da todo por hecho y por pendiente
+
+- **Qué pasó.** La web está escrita en español y su idioma principal es el inglés:
+  `"locales": ["en", "es"]`. `fudic translate` da por hecho que el código está en el primero:
+  `en 6623 messages · 0 untranslated` (rellenado con el español) y `es … 6623 untranslated`.
+- **Qué debería hacer.** Saber en qué idioma está el código aunque no sea el primero, que es el
+  de `/` y el de quien no pide ninguno de los otros.
+
+## 159. Una página sin `@code` con un enlace dinámico no compila en varios idiomas: `FUD0421`
+
+- **Qué pasó.** `pnpm build` de la web se para en `libs/ui/src/_error.fud`: `FUD0421: Top-level
+  order must be layout link → … → @code`. La página tiene `href=@data.back` y ningún `@code`. Para
+  el prefijo del idioma, el compilador le añade un `@code` con el import de `$href` al principio
+  del fichero, delante del `<link rel="layout">`.
+- **Qué debería hacer.** Poner el `@code` donde va: tras los `<link>` de cabecera.
+
+## 160. Un enlace dinámico dentro de un `@snippet` rompe la página: `$href is not defined`
+
+- **Qué pasó.** Con el 159 sorteado, `fudic dev` en `/en/docs/i18n/urls` da `ReferenceError: $href
+  is not defined`. El `pager` de `snippets/site.fud` tiene `href=@prev`: el import de `$href` va
+  al fichero del snippet, pero el snippet se pinta en la página que lo usa, que no lo importa.
+- **Qué debería hacer.** Que la página que usa el snippet tenga lo que el snippet llama.
+
+## 161. `og:title` y `og:description` no se traducen
+
+- **Qué pasó.** En `/en/docs/i18n/urls`, el `<title>` y la `description` salen en inglés, y
+  `og:title` y `og:description` en español. Son el texto de la tarjeta que se ve al compartir el
+  enlace.
+- **Qué debería hacer.** Traducir también los `content` de Open Graph que son texto para una
+  persona.
+
+## 162. `fudic add i18n` deja el `lang` de un layout que viene de una librería
+
+- **Qué pasó.** `fudic add i18n` en las apps de la web. Sus layouts son de `@web/ui` y escriben
+  `<html lang="es">`: `/en/…` sale con `lang="es"`. El CLI-29 quitó el `lang` del layout de la app,
+  pero no mira los de una librería del workspace.
+- **Qué debería hacer.** Avisar del `lang` de los layouts que usa la app y que no son suyos, y
+  quitarlo si son del workspace.
