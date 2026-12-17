@@ -24,6 +24,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # What the website's apps and its CLI are built with: fudic deploy builds the apps themselves.
       - run: pnpm --filter "web^..." --filter "./web/apps/*^..." build
+      # pnpm install skips the `fudic` bin while the CLI has no dist yet: link it now that it has.
+      - run: pnpm rebuild --filter web
       - name: Publish
         working-directory: web
         run: pnpm exec fudic deploy --json ${ENV_NAME:+--env "$ENV_NAME"} > "$RUNNER_TEMP/deployed.json"
