@@ -46,6 +46,12 @@ export default defineConfig({
         root: 'test/locales-app',
         test: { name: 'locales-app', include: ['*.test.ts'] },
       },
+      // Two locales and a base its `vite.config.ts` names: where a link takes its language.
+      {
+        plugins: [fudicTest()],
+        root: 'test/locales-base-app',
+        test: { name: 'locales-base-app', include: ['*.test.ts'] },
+      },
       // An app under `/admin/` without `_error.fud`, whose library offers one (SDD-87 §3.2).
       {
         plugins: [fudicTest()],

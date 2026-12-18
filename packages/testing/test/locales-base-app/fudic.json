@@ -1,0 +1,6 @@
+{
+  "id": "locales-base-app",
+  "kind": "app",
+  "prefix": "lb",
+  "locales": ["es", "en"]
+}

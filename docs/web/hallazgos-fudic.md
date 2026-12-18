@@ -3271,3 +3271,16 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-12-18.** El plan busca el `Link` de la mayoría también en cada carpeta, y le
   da una regla cuando ahorra reglas; la web pasa de 526 a 46
   (`deploy/test/headers.test.ts`).
+
+## 169. En un test, el enlace de una app con `base` y dos idiomas lleva el idioma delante de la base
+
+- **Qué pasó.** En la fase 6, al poner los tests de tutoriales a visitar `/es/expressions`: el
+  enlace del menú salía `/es/tutorials/expressions`, y en el build `/tutorials/es/expressions`. Un
+  enlace toma el idioma tras la base de la app a la que va (hallazgo 157), y el plugin la saca de
+  la `base` de Vite. Vitest sirve siempre en `/`, aunque su configuración diga otra base: en un
+  test, `/tutorials/` no era la base de ninguna app, y el enlace caía bajo la de `/`. Le pasa a
+  cualquier app con `base` en un workspace con dos idiomas.
+- **Qué debería hacer.** En un test, los enlaces como en `fudic dev` y en el build.
+- **Resuelto el 2026-12-18.** `fudicTest()` le pide al plugin que lea la base de la app de su
+  `vite.config.ts`, como ya hace para las otras apps del grupo (`testing/test/locales-base-app`,
+  `vite/test/i18n.test.ts`).

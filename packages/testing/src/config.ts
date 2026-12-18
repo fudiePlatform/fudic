@@ -95,7 +95,9 @@ export function fudicTest(options: FudicOptions = {}): Plugin[] {
     // No live type check: nobody watches an overlay in a test run (decision 8.1.13). And the host
     // pages of `mount` and the rest live in the cache: their root registry is the test's, filled
     // with its `providers`, so an `inject` none of them registers is no error there (finding 86).
-    fudic({ liveCheck: false, providedByHost: HOST_PAGES, ...options }),
+    // Vitest serves every project at `/`: a link takes its language after the app's own base,
+    // the one its `vite.config.ts` names (finding 169).
+    fudic({ liveCheck: false, providedByHost: HOST_PAGES, baseFromViteConfig: true, ...options }),
     {
       name: 'fudic:test',
       config: (user) => ({

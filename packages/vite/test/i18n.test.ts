@@ -460,5 +460,8 @@ describe('originBases (finding 157)', () => {
 
     expect(originBases(join(repo, 'apps', 'site'), '/')).toEqual(['/mcp/', '/']);
     expect(originBases(join(repo, 'apps', 'shop'), '/shop')).toEqual(['/shop/']);
+    // Without a base, its own is its vite.config.ts's too: what a test run asks, where Vitest
+    // serves at `/` (finding 169).
+    expect(originBases(join(repo, 'apps', 'mcp'))).toEqual(['/mcp/', '/']);
   });
 });

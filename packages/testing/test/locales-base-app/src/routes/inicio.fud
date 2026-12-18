@@ -1,0 +1,12 @@
+<link rel="layout" href="../layouts/_layout.fud">
+
+@code {
+  const slug = "otra";
+}
+
+<head>
+  <title>Inicio</title>
+</head>
+
+<a href="/sub/otra">Escrito</a>
+<a href=@("/sub/" + slug)>Calculado</a>

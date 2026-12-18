@@ -34,7 +34,7 @@ aparece.
 | @fudic/forms | 5 | 5 |  | 0 |
 | @fudic/http | 3 | 3 |  | 0 |
 | @fudic/di | 2 | 2 |  | 0 |
-| @fudic/testing | 12 | 12 |  | 0 |
+| @fudic/testing | 13 | 13 |  | 0 |
 | @fudic/spec y @fudic/workbench | 7 | 7 |  | 0 |
 | @fudic/cli | 52 | 52 |  | 0 |
 | @fudic/mcp | 12 | 12 |  | 0 |
@@ -44,7 +44,7 @@ aparece.
 | @fudic/deploy | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **237** | **236** |  | **1** |
+| **Total** | **238** | **237** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -68,7 +68,7 @@ Tres cosas a tener en cuenta:
   y `cli`), 87 (`core` y `compiler`), 88 (`testing` y `cli`), 95 (`cli`, `config` y `vite`),
   96 (`config` y `vite`), 108 (`compiler` y `vite`), 99 (`language-server` y `compiler`), 120 (`mcp` y `testing`), 100 (`config` y `vite`), CLI-3
   (`cli` y `config`), CLI-26 (`cli` y `forms`), CLI-30 (`cli` y `vite`), 163 (`compiler`, `config`
-  y `cli`), 164 (`compiler`, `config` e `i18n`) , 165 (`compiler` y `language-core`) y 166 (`compiler` y `language-server`).
+  y `cli`), 164 (`compiler`, `config` e `i18n`) , 165 (`compiler` y `language-core`), 166 (`compiler` y `language-server`) y 169 (`testing` y `vite`).
 - **Decisiones pendientes de Pedro.** Hay que tomarlas antes de empezar el paquete (ver más abajo).
 - **Orden.** Primero un paquete pequeño, para fijar el ritmo (`api` o `transport`). Después `vite`,
   que es lo que más se nota en los tutoriales.
@@ -300,7 +300,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 44 | `destroy` no llega a los hijos |
 | ✅ 147 | Sus `.map` sin los fuentes: ocho avisos en cada `fudic test` desde que vitest lo procesa (el 79 otra vez) |
 
-### @fudic/testing (12)
+### @fudic/testing (13)
 
 | Nº | Hallazgo |
 |---|---|
@@ -316,6 +316,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 146 | En un proyecto instalado, un test no hidrata una página con dueños: `@fudic/di` no pasaba por el grafo de vitest |
 | ✅ 148 | Un test que visita `/en/` y `/es/` con un componente hidratado falla: el tag se define dos veces, una por idioma |
 | ✅ 149 | `renderJob` no daba a un componente los servicios que provee un antecesor (→ `mcp`, `workbench`) |
+| ✅ 169 | En un test, un enlace de una app con `base` y dos idiomas sale `/es/tutorials/x`: Vitest sirve en `/` (→ `vite`: la base de `vite.config.ts`) |
 
 ### @fudic/spec y @fudic/workbench (7)
 

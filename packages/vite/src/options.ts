@@ -68,6 +68,12 @@ export interface FudicOptions {
    * `inject` nothing registers — is not asked of them: what registers is not in the page.
    */
   readonly providedByHost?: RegExp;
+  /**
+   * Where a link takes its language (SDD-58 §4.8), read the app's base from its `vite.config.ts`
+   * instead of the bundler's: `@fudic/testing`'s, since Vitest serves every project at `/`, and a
+   * link to `/sub/x` of an app under `/sub/` came out as `/es/sub/x` (finding 169).
+   */
+  readonly baseFromViteConfig?: boolean;
 }
 
 export interface ResolvedOptions {

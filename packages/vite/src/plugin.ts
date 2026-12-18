@@ -1132,7 +1132,7 @@ export function fudic(userOptions: FudicOptions = {}): Plugin {
         root,
         locales,
         isDev,
-        locales.length < 2 ? ['/'] : originBases(root, base),
+        locales.length < 2 ? ['/'] : originBases(root, userOptions.baseFromViteConfig === true ? undefined : base),
         site,
         project.config?.i18nMeta,
       );

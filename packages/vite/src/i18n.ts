@@ -338,9 +338,10 @@ export function redirectHtml(page: UnprefixedPage, base: string, site: string | 
 
 /**
  * The bases of the apps served on the origin of the app at `root`, whose own base is `base`:
- * the apps of its `deploy.group` in its workspace, read from disk.
+ * the apps of its `deploy.group` in its workspace, read from disk. Without `base`, its own is read
+ * from its `vite.config.ts` too.
  */
-export function originBases(root: string, base: string): readonly string[] {
+export function originBases(root: string, base?: string): readonly string[] {
   const io: WorkspaceIo = {
     exists: existsSync,
     read: (path) => readFileSync(path, 'utf8'),
@@ -348,7 +349,7 @@ export function originBases(root: string, base: string): readonly string[] {
     list: (dir) => readdirSync(dir),
     isDirectory: (path) => statSync(path).isDirectory(),
   };
-  return groupBases(root.replace(/\\/gu, '/'), io, normalizeBase(base));
+  return groupBases(root.replace(/\\/gu, '/'), io, base === undefined ? undefined : normalizeBase(base));
 }
 
 /** What a nested pass needs to compile one locale's graph like the host does. */
