@@ -3207,3 +3207,15 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `fudic-globals.d.ts`, ofrecida por el autocompletado, y sin import. Si el fichero declara o
   importa su propia `t`, gana la suya. Toda app tiene un idioma (SDD-71), así que `t` vale en
   cualquiera; en una de un idioma, su texto es el texto.
+
+## 166. En la vista, `@t("…")` vale en unos sitios y en otros es `FUD1140`, y el autocompletado no la ofrece
+
+- **Qué pasó.** Probando el 165 en el editor: `prevTitle: @t("Los catálogos")` en un `@render` vale,
+  y `<h2>@t("El estándar, en MDN")</h2>` es `FUD1140`. La vista solo admitía `t()` como valor de
+  una `.prop` (decisión 161, SDD-61) y, desde el 162, como argumento de `@render`. Escrita sin
+  `@`, `<h2>t("…")</h2>` no da error porque es texto: la página pinta `t("…")` tal cual. Y tras
+  `@`, el autocompletado ofrece `data` y lo del `@code`, pero no `t`.
+- **Qué debería hacer.** Una sola regla: en la vista, `@t("…")` en cualquier sitio (contenido,
+  atributos, props, argumentos de `@render`), ofrecida tras `@` como `@data`; en el `@code`,
+  `t("…")`. Su texto se reemplaza al compilar cada idioma, así que es un literal en todos los
+  sitios.

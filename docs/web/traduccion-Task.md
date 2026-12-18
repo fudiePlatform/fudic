@@ -119,10 +119,14 @@ Lo que el usuario ya resuelve con lo que hay no es hallazgo: el `lang` de un lay
   en el servidor de lenguaje. Un fichero que declara una `t` propia en cualquier sitio se queda
   con la suya. `t` usada como valor, sin llamarla, es `FUD1020` («not-called»). `keywords` no
   entra en la lista del estándar: el SDD-58 lo dejó fuera y un test lo fija.
+- [x] 4.3 bis 166: en la vista, `@t("…")` en cualquier sitio (contenido, atributos, props,
+  argumentos de `@render`), ofrecida tras `@` como `@data`; en el `@code`, `t("…")`. Se
+  actualizarán los tutoriales con esa regla.
 - Tests que fijan el comportamiento de antes y se reescriben con el ok de Pedro:
   `compiler/test/i18n/extract.test.ts` («with only format imported, no call is looked at»: ahora
   `t(x)` sin import es `FUD1020`), `config/test/schema.test.ts` (una clave más) y dos de
-  `cli/test/workspace/add-and-pieces.test.ts` (`add i18n` escribe `i18nMeta`).
+  `cli/test/workspace/add-and-pieces.test.ts` (`add i18n` escribe `i18nMeta`), y
+  `compiler/test/semantic/view-portable.test.ts` (`<p>@(t("x"))</p>` ya no es `FUD1140`).
 - [ ] 4.4 Ejemplo para Pedro: `urls.fud` en su forma sencilla, con sus `og:` y `@t()` en el
   paginador, en `/en/` y `/es/`. Con su ok, los tests de cada uno y los hallazgos marcados.
 - [ ] 4.5 Documentación: «Idiomas y URLs», «El código», la referencia de `@fudic/i18n` y los campos

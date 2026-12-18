@@ -22,7 +22,7 @@
  * cannot reach them. Offering one would be offering an error.
  */
 
-import type { FragmentId, OxcNode } from '@fudic/compiler';
+import { IMPLICIT_T, type FragmentId, type OxcNode } from '@fudic/compiler';
 import type { CachedDocument } from '../document-cache.js';
 
 /**
@@ -64,6 +64,8 @@ export function templateScope(
   // A name the `@code` declares again is the `@code`'s, whatever it holds.
   for (const name of functions) if (!names.has(name)) names.set(name, 'server');
   if (!layout && cached.document.type !== 'component-document') names.set('data', 'value');
+  // `t`, which a `.fud` calls without importing it (`fudic-globals.d.ts`), unless the file's own.
+  if (!names.has(IMPLICIT_T)) names.set(IMPLICIT_T, 'function');
   if (offset !== undefined) addLoopBindings(cached, offset, names);
   return names;
 }

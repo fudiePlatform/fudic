@@ -19,7 +19,7 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 37 | 33 |  | 4 |
+| @fudic/compiler | 38 | 33 |  | 5 |
 | @fudic/i18n | 2 | 1 |  | 1 |
 | @fudic/language-core: proyección y tipos | 5 | 4 |  | 1 |
 | @fudic/typecheck | 6 | 6 |  | 0 |
@@ -38,12 +38,12 @@ aparece.
 | @fudic/spec y @fudic/workbench | 7 | 7 |  | 0 |
 | @fudic/cli | 52 | 51 |  | 1 |
 | @fudic/mcp | 12 | 12 |  | 0 |
-| @fudic/language-server | 4 | 4 |  | 0 |
+| @fudic/language-server | 5 | 4 |  | 1 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | @fudic/cloudflare | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **233** | **224** |  | **9** |
+| **Total** | **235** | **224** |  | **11** |
 
 ## Cómo se arreglan
 
@@ -67,7 +67,7 @@ Tres cosas a tener en cuenta:
   y `cli`), 87 (`core` y `compiler`), 88 (`testing` y `cli`), 95 (`cli`, `config` y `vite`),
   96 (`config` y `vite`), 108 (`compiler` y `vite`), 99 (`language-server` y `compiler`), 120 (`mcp` y `testing`), 100 (`config` y `vite`), CLI-3
   (`cli` y `config`), CLI-26 (`cli` y `forms`), CLI-30 (`cli` y `vite`), 163 (`compiler`, `config`
-  y `cli`), 164 (`compiler`, `config` e `i18n`) y 165 (`compiler` y `language-core`).
+  y `cli`), 164 (`compiler`, `config` e `i18n`) , 165 (`compiler` y `language-core`) y 166 (`compiler` y `language-server`).
 - **Decisiones pendientes de Pedro.** Hay que tomarlas antes de empezar el paquete (ver más abajo).
 - **Orden.** Primero un paquete pequeño, para fijar el ritmo (`api` o `transport`). Después `vite`,
   que es lo que más se nota en los tutoriales.
@@ -97,7 +97,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 ## Clasificación
 
-### @fudic/compiler (37)
+### @fudic/compiler (38)
 
 | Nº | Hallazgo |
 |---|---|
@@ -138,6 +138,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | 163 | Las `meta` de Open Graph y Twitter no se traducen: el proyecto las nombra en `fudic.json` (→ `config`; → `cli`: `fudic add i18n`; → la guía del MCP y la web) |
 | 164 | `og:url` se queda sin el idioma: las `meta` con URL, en `fudic.json` (→ `config`; → `i18n`: `$href` con `site`) |
 | 165 | `t` hay que importarla en cada `.fud`: declarada en `fudic-globals.d.ts`, sin import (→ `language-core`) |
+| 166 | `@t("…")` en cualquier sitio de la vista, no solo en una prop (→ `language-server`: el autocompletado tras `@`) |
 
 ### @fudic/i18n (2)
 
@@ -400,7 +401,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 149 | `fudic_render` y `fudic_look` de un componente que inyecta lo que provee un antecesor: parámetro `services` y `FUD1430` |
 | ✅ 152 | Sin un `fudic_status` antes, pedía documentar lo documentado; y el `next` del primer `fudic_look` hablaba de un «antes» (y `typecheck`) |
 
-### @fudic/language-server (4)
+### @fudic/language-server (5)
 
 | Nº | Hallazgo |
 |---|---|
@@ -408,6 +409,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 137 | La bombilla de un slot mal escrito propone primero el que menos se parece (→ `api`: su distancia) |
 | ✅ 98 | `FUD1547` no ofrece quitar lo que debilita la política; `FUD1545` sale una vez en el build y dos en el editor |
 | ✅ 99 | `FUD1555` no ofrece «Explain» ni «Use textContent» (→ `compiler`: `FUD1140` con `signal(trustedHtml(""))`) |
+| 166 | Tras `@` en la vista, el autocompletado ofrece `t` (desde `compiler`) |
 
 ### @fudic/vscode (1)
 

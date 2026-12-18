@@ -194,8 +194,6 @@ export class PortableCheck {
   readonly #frames: Map<string, Local>[] = [];
   /** The neutral `let`s this `@{ }` has already reassigned plainly, in its own order. */
   readonly #seeded = new Set<string>();
-  /** Whether the fragment is the value of a `.prop`: the one place `t()` goes (§3.3). */
-  #prop = false;
   /** For a `@while` header: every name an `@{ }` of its body writes. */
   #bodyWrites: ReadonlySet<string> = new Set();
   /**
@@ -517,7 +515,7 @@ export class PortableCheck {
     if (computed) this.#expression(property);
   }
 
-  /** A call: a reactive read, a collection operation, `t()` on a prop — or `FUD1140` (§3.3). */
+  /** A call: a reactive read, a collection operation, `t()` — or `FUD1140` (§3.3). */
   #call(node: OxcNode): void {
     const callee = child(node, 'callee')!;
     const args = children(node, 'arguments');
@@ -540,7 +538,9 @@ export class PortableCheck {
       this.#report('expression', FUD0912(this.#span(node)));
       return;
     }
-    if (!optional && catalogue === TRANSLATE && this.#prop) {
+    // `t("…")` anywhere in the view (finding 166): each language's compile writes its text in its
+    // place, so what is left in the view is a literal wherever it was.
+    if (!optional && catalogue === TRANSLATE) {
       this.#translate(args);
       return;
     }
@@ -597,8 +597,9 @@ export class PortableCheck {
   }
 
   /**
-   * The arguments of `t("…", { holes })` as the value of a prop (decision 161), or of a server
-   * function's `url({ args })` (SDD-81 §3.4): an object literal of plain properties (§3.13).
+   * The arguments of `t("…", { holes })`, anywhere in the view (decision 161, widened by finding
+   * 166), or of a server function's `url({ args })` (SDD-81 §3.4): an object literal of plain
+   * properties (§3.13).
    */
   #translate(args: readonly OxcNode[]): void {
     for (const arg of args) {
@@ -619,14 +620,13 @@ export class PortableCheck {
   /**
    * The value of a `.prop`. A callback — the whole value an arrow, or a function of `@code`
    * handed by name — is browser code like a handler (§3.1, §3.11); anything else is a value of
-   * the view, and the one place `t()` may be written.
+   * the view.
    */
   #propValue(node: OxcNode): void {
     if (isCallback(node, this.#view, this.#template)) {
       this.#handler(node);
       return;
     }
-    this.#prop = true;
     this.#expression(node);
   }
 
