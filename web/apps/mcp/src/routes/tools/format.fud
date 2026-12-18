@@ -6,7 +6,6 @@
 <head>
   <title>fudic_format · Fudic</title>
   <meta name="description" content="fudic_format, la herramienta del MCP de Fudic: formatea como fudic fmt. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/format">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_format · Fudic">
   <meta property="og:description" content="fudic_format, la herramienta del MCP de Fudic: formatea como fudic fmt. Sus argumentos y una llamada real con su respuesta.">
@@ -47,11 +46,11 @@
 <h2 id="example">Ejemplo</h2>
 
 <ui-code>
-<pre><code>fudic_format &#123; "dryRun": true &#125;</code></pre>
+<pre translate="no"><code>fudic_format &#123; "dryRun": true &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "formatted": [
     "src/components/shop-button/shop-button.fud",
     "src/layouts/_layout.fud"
@@ -63,4 +62,4 @@
 &#125;</code></pre>
 </ui-code>
 
-@render pager(prev: "/mcp/tools/fix", prevTitle: "fudic_fix", next: "/mcp/tools/symbols", nextTitle: "fudic_symbols")
+@render pager(prev: "/mcp/tools/fix", prevTitle: @t("fudic_fix"), next: "/mcp/tools/symbols", nextTitle: @t("fudic_symbols"))

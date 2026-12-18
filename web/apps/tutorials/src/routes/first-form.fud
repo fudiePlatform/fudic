@@ -7,7 +7,6 @@
 <head>
   <title>Un formulario con binding · Tutoriales de Fudic</title>
   <meta name="description" content="Crea con fudic g form un formulario de contacto, declara sus campos y sus reglas en un .fudapi, enlázalo a un form estándar y pruébalo en el navegador y en un test.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/first-form">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Un formulario con binding · Tutoriales de Fudic">
   <meta property="og:description" content="Tu primer formulario de Fudic: declarado una vez, enlazado a HTML estándar y probado.">
@@ -53,12 +52,12 @@
 <h2 id="create">1. Crea la app y el formulario</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g form contact</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created form contactForm in src/forms/
+<pre class="output" translate="no"><code>Created form contactForm in src/forms/
   contact.fudapi     its fields, their rules and their texts: import it from fudic:forms/contact
   contact.test.ts    unit test
 
@@ -72,7 +71,7 @@ npx fudic g form contact</code></pre>
 <p>Un formulario de Fudic no se escribe en la página: se declara en un <code>.fudapi</code>, y el navegador y el servidor lo construyen desde esa declaración. Cada campo lleva su tipo y su valor inicial, y debajo, sus reglas con el texto de su error. Sustituye el que ha creado la CLI por este:</p>
 
 <ui-code .path="src/forms/contact.fudapi">
-<pre><code># Every field says its type, its rules and their texts; both ends take it from here.
+<pre translate="no"><code># Every field says its type, its rules and their texts; both ends take it from here.
 form contactForm
   name  str = ""
     required  "Enter your name."
@@ -92,7 +91,7 @@ form contactForm
 <p>La página enlaza el <code>.fudapi</code> con <code>&lt;link rel="server"&gt;</code>, y escribe un <code>&lt;form&gt;</code> normal, con un atributo más en cada elemento:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="../forms/contact.fudapi"&gt;
 
 &lt;head&gt;
@@ -121,7 +120,7 @@ form contactForm
 
 <p>Arranca <code>npx fudic dev</code>, abre <code>http://localhost:5173/</code> y mira el código fuente con Ctrl+U:</p>
 
-<pre class="output"><code>&lt;form novalidate=""&gt; &lt;label for="name"&gt;Name&lt;/label&gt; &lt;input id="name" type="text" aria-describedby="fud-e-contactForm-name"&gt; &lt;small id="fud-e-contactForm-name"&gt;&lt;/small&gt; …</code></pre>
+<pre class="output" translate="no"><code>&lt;form novalidate=""&gt; &lt;label for="name"&gt;Name&lt;/label&gt; &lt;input id="name" type="text" aria-describedby="fud-e-contactForm-name"&gt; &lt;small id="fud-e-contactForm-name"&gt;&lt;/small&gt; …</code></pre>
 
 <p>El compilador ha dado un <code>id</code> a cada <code>&lt;small&gt;</code> y ha escrito en su campo el <code>aria-describedby</code> que apunta a él, para que un lector de pantalla lea el error al llegar al campo. Y ha puesto <code>novalidate</code>, para que la validación del navegador no se adelante a la tuya. Todo eso sale ya del servidor, antes de cargar JavaScript.</p>
 
@@ -141,10 +140,10 @@ form contactForm
 <p>El formulario no tiene DOM, así que se prueba sin navegador. Ejecuta los tests de la app:</p>
 
 <ui-code>
-<pre><code>npx fudic test</code></pre>
+<pre translate="no"><code>npx fudic test</code></pre>
 </ui-code>
 
-<pre class="output"><code> FAIL  src/forms/contact.test.ts &gt; asks for the name
+<pre class="output" translate="no"><code> FAIL  src/forms/contact.test.ts &gt; asks for the name
 AssertionError: expected false to be true // Object.is equality
 …
 fudic test · 1 project · FAILED · 7.6 s</code></pre>
@@ -152,7 +151,7 @@ fudic test · 1 project · FAILED · 7.6 s</code></pre>
 <p>El test que creó la CLI solo escribe el nombre, y ahora el email también es obligatorio. Cámbialo para que pruebe los dos campos:</p>
 
 <ui-code .path="src/forms/contact.test.ts">
-<pre><code>import &#123; expect, test &#125; from 'vitest';
+<pre translate="no"><code>import &#123; expect, test &#125; from 'vitest';
 import &#123; contactForm &#125; from 'fudic:forms/contact';
 
 test('asks for the name and a valid email', async () =&gt; &#123;
@@ -166,7 +165,7 @@ test('asks for the name and a valid email', async () =&gt; &#123;
 &#125;);</code></pre>
 </ui-code>
 
-<pre class="output"><code>fudic test · 1 project · passed · 6.3 s</code></pre>
+<pre class="output" translate="no"><code>fudic test · 1 project · passed · 6.3 s</code></pre>
 
 <p>Un campo se escribe con <code>set</code> y se lee llamándolo, como un signal. <code>message()</code> da el texto de su error, y <code>$validate()</code> valida el formulario entero. Todo lo que tiene un formulario está en <a href="/docs/forms">El formulario</a>, y los tres atributos de la vista, en <a href="/docs/forms/binding">Enlazar la vista</a>.</p>
 
@@ -174,4 +173,4 @@ test('asks for the name and a valid email', async () =&gt; &#123;
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/first-form" target="_blank" rel="noopener">la solución de Un formulario con binding, en GitHub</a>. Compara tu <code>contact.fudapi</code> y tu <code>index.fud</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/early-hints", prevTitle: "Early hints", next: "/tutorials/validation", nextTitle: "Validación y mensajes de error")
+@render pager(prev: "/tutorials/early-hints", prevTitle: @t("Early hints"), next: "/tutorials/validation", nextTitle: @t("Validación y mensajes de error"))

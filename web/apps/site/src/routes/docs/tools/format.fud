@@ -6,7 +6,6 @@
 <head>
   <title>El formateador · Fudic</title>
   <meta name="description" content="El formateador de Fudic formatea los .fud, .fudapi y .fudspec: markup, directivas, TypeScript y CSS de una pasada. El mismo en el editor y en la terminal con fudic fmt, y en CI con --check.">
-  <link rel="canonical" href="https://fudic.dev/docs/tools/format">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El formateador · Fudic">
   <meta property="og:description" content="Un formateador para .fud, .fudapi y .fudspec, el mismo en el editor y en la terminal.">
@@ -40,7 +39,7 @@
 <p>Un <code>.fud</code> mezcla cuatro lenguajes, y el formateador los trata de una pasada: el markup, las directivas con <code>@@</code>, el TypeScript de <code>@@code</code> y el CSS del <code>&lt;style&gt;</code>. Un componente escrito con prisa:</p>
 
 <ui-code>
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
 &lt;style&gt;
 :host&#123;display:block&#125;
   ul&#123;margin:0;padding:0&#125;
@@ -64,7 +63,7 @@ let items:&#123;name:string,price:number&#125;[]=[]
 <p>Después de <code>fudic fmt</code>:</p>
 
 <ui-code>
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   &lt;style&gt;
     :host &#123;
       display: block;
@@ -95,7 +94,7 @@ let items:&#123;name:string,price:number&#125;[]=[]
 <h2 id="terminal">Desde la terminal</h2>
 
 <ui-code>
-<pre><code>fudic fmt                 # everything under the folder you are in
+<pre translate="no"><code>fudic fmt                 # everything under the folder you are in
 fudic fmt src/components  # only there
 fudic fmt --dry-run       # show the diff, write nothing</code></pre>
 </ui-code>
@@ -107,7 +106,7 @@ fudic fmt --dry-run       # show the diff, write nothing</code></pre>
 <p>Con <code>--check</code> no escribe nada: dice qué ficheros están sin formatear y sale con código 1.</p>
 
 <ui-code>
-<pre><code>fudic fmt src --check
+<pre translate="no"><code>fudic fmt src --check
   would format  src/components/shop-cart/shop-cart.fud</code></pre>
 </ui-code>
 
@@ -128,4 +127,4 @@ fudic fmt --dry-run       # show the diff, write nothing</code></pre>
   <li>Una expresión que no se puede leer, como un <code>@@(…)</code> a medio escribir, se deja tal cual, y se formatea el resto del fichero.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/history", prevTitle: "fudic history", next: "/docs/reference", nextTitle: "La referencia")
+@render pager(prev: "/docs/cli/history", prevTitle: @t("fudic history"), next: "/docs/reference", nextTitle: @t("La referencia"))

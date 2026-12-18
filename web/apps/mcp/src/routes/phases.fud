@@ -6,7 +6,6 @@
 <head>
   <title>Las fases de una pieza · Fudic</title>
   <meta name="description" content="Cada componente y cada página que construye un modelo con el MCP de Fudic pasa por las mismas fases, en el mismo orden. En dos de ellas habla la persona.">
-  <link rel="canonical" href="https://fudic.dev/mcp/phases">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Las fases de una pieza · Fudic">
   <meta property="og:description" content="Las fases por las que pasa cada pieza que construye un modelo con el MCP de Fudic, y en cuáles habla la persona.">
@@ -56,7 +55,7 @@
 <p>En <a href="/mcp/conversation">la conversación de ejemplo</a>, los tests salieron rotos dos veces antes de fallar como debían:</p>
 
 <ui-code>
-<pre><code>2026-11-23T20:16Z 2f3a378 tests       broken 0/8  hash f30f8f283e41
+<pre translate="no"><code>2026-11-23T20:16Z 2f3a378 tests       broken 0/8  hash f30f8f283e41
 2026-11-23T20:17Z 2f3a378 tests       broken 0/8  hash 945afa51a450
 2026-11-23T20:18Z 2f3a378 tests       red 0/8  hash 87829e018cf7</code></pre>
 </ui-code>
@@ -74,4 +73,4 @@
   <li><strong>Terminar antes de tiempo.</strong> Si el modelo da por terminada una pieza a la que le falta una fase, el MCP responde <a href="/docs/reference/diagnostics/FUD1407"><code>FUD1407</code></a> con la fase que falta.</li>
 </ul>
 
-@render pager(prev: "/mcp/connect/chat", prevTitle: "Desde un chat", next: "/mcp/approval", nextTitle: "Aprobar, caducar y reabrir")
+@render pager(prev: "/mcp/connect/chat", prevTitle: @t("Desde un chat"), next: "/mcp/approval", nextTitle: @t("Aprobar, caducar y reabrir"))

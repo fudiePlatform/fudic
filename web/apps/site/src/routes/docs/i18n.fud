@@ -6,7 +6,6 @@
 <head>
   <title>Traducir una app · Fudic</title>
   <meta name="description" content="Traducir una app en Fudic: el texto se traduce al compilar, cada idioma tiene su propio HTML y una página sin JavaScript sigue sin JavaScript. Qué se traduce solo y por qué la unidad es la frase.">
-  <link rel="canonical" href="https://fudic.dev/docs/i18n">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Traducir una app · Fudic">
   <meta property="og:description" content="El texto se traduce al compilar: cada idioma tiene su propio HTML.">
@@ -53,13 +52,13 @@
 <p>Toda app tiene un idioma: el de <code>fudic new --locale</code>, o inglés si no se dijo otro. Para traducirla a más, se añade el módulo con sus idiomas:</p>
 
 <ui-code>
-<pre><code>fudic add i18n --locales es,en</code></pre>
+<pre translate="no"><code>fudic add i18n --locales es,en</code></pre>
 </ui-code>
 
 <p>Instala <code>@@fudic/i18n</code> y escribe la lista en <code>fudic.json</code>:</p>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "kind": "app",
   "locales": ["es", "en"],
   "site": "https://example.com",
@@ -89,7 +88,7 @@
 </ul>
 
 <ui-code>
-<pre><code>&lt;app-search&gt;
+<pre translate="no"><code>&lt;app-search&gt;
   &lt;template shadowrootmode="open"&gt;
     &lt;input type="search" placeholder="Search the store" aria-label="Search"&gt;
     &lt;p translate="no"&gt;Fudic Store&lt;/p&gt;
@@ -106,13 +105,13 @@
 <p>Un mensaje no es cada trozo de texto, sino la frase entera, con lo que lleva dentro:</p>
 
 <ui-code>
-<pre><code>&lt;p&gt;Hello &lt;b&gt;@@user.name&lt;/b&gt;, you have @@count messages&lt;/p&gt;</code></pre>
+<pre translate="no"><code>&lt;p&gt;Hello &lt;b&gt;@@user.name&lt;/b&gt;, you have @@count messages&lt;/p&gt;</code></pre>
 </ui-code>
 
 <p>Es un solo mensaje:</p>
 
 <ui-code>
-<pre><code>Hello &lt;0&gt;&#123;name&#125;&lt;/0&gt;, you have &#123;count&#125; messages</code></pre>
+<pre translate="no"><code>Hello &lt;0&gt;&#123;name&#125;&lt;/0&gt;, you have &#123;count&#125; messages</code></pre>
 </ui-code>
 
 <ul>
@@ -131,4 +130,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl" target="_blank" rel="noopener"><code>Intl</code></a>: lo que el estándar de JavaScript sabe de cada idioma, y en lo que se apoyan los pipes.</li>
 </ul>
 
-@render pager(prev: "/docs/service-worker/headers", prevTitle: "Las cabeceras del Service Worker", next: "/docs/i18n/code", nextTitle: "Textos en el código")
+@render pager(prev: "/docs/service-worker/headers", prevTitle: @t("Las cabeceras del Service Worker"), next: "/docs/i18n/code", nextTitle: @t("Textos en el código"))

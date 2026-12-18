@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate rule · Fudic</title>
   <meta name="description" content="fudic generate rule declara una regla de validación en un .fudapi y escribe su check donde se ejecuta. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/rule">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate rule · Fudic">
   <meta property="og:description" content="fudic generate rule declara una regla de validación en un .fudapi y escribe su check donde se ejecuta. Todas sus opciones.">
@@ -36,7 +35,7 @@
 <p>Declara una regla de validación en <code>src/rules/&lt;name&gt;.fudapi</code>, sobre un campo de texto y con su propio nombre como código de error, y escribe su <code>check</code> donde se ejecuta: en <code>src/browser</code> si la ejecutan los dos lados, en <code>src/server</code> si solo la ejecuta el servidor. Un campo de un formulario la usa con el texto de su error: <code>&lt;name&gt; "…"</code>.</p>
 
 <ui-code>
-<pre><code>fudic generate rule &lt;name&gt; [--runs both|server|remote]</code></pre>
+<pre translate="no"><code>fudic generate rule &lt;name&gt; [--runs both|server|remote]</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -69,7 +68,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g rule no-spaces
+<pre translate="no"><code>fudic g rule no-spaces
 fudic g rule alias-taken --runs remote</code></pre>
 </ui-code>
 
@@ -78,7 +77,7 @@ fudic g rule alias-taken --runs remote</code></pre>
 <p>La declaración y el <code>check</code> que escribe <code>fudic g rule alias-taken --runs remote</code>. Si la app no tiene <code>@@fudic/forms</code>, lo añade e instala; si la regla la ejecuta el servidor, también <code>@@fudic/http</code>:</p>
 
 <ui-code>
-<pre><code># What alias-taken checks. A field of a form uses it with the text of its error: alias-taken  "…".
+<pre translate="no"><code># What alias-taken checks. A field of a form uses it with the text of its error: alias-taken  "…".
 rule alias-taken
   on field str
   runs remote
@@ -86,7 +85,7 @@ rule alias-taken
 </ui-code>
 
 <ui-code>
-<pre><code>import &#123; aliasTaken &#125; from 'fudic:rules/alias-taken';
+<pre translate="no"><code>import &#123; aliasTaken &#125; from 'fudic:rules/alias-taken';
 
 // Whether the value is valid: true lets it through, false fails it with alias-taken.
 aliasTaken.check((value) =&gt; value !== '');</code></pre>
@@ -98,4 +97,4 @@ aliasTaken.check((value) =&gt; value !== '');</code></pre>
   <li><a href="/docs/server/rules">Reglas y patrones</a>: dónde se ejecuta una regla, sus parámetros y las que trae Fudic.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/middleware", prevTitle: "fudic generate middleware", next: "/docs/cli/generate/style", nextTitle: "fudic generate style")
+@render pager(prev: "/docs/cli/generate/middleware", prevTitle: @t("fudic generate middleware"), next: "/docs/cli/generate/style", nextTitle: @t("fudic generate style"))

@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate app · Fudic</title>
   <meta name="description" content="fudic generate app crea otra app en el workspace, servida en su propia URL base. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/app">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate app · Fudic">
   <meta property="og:description" content="fudic generate app crea otra app en el workspace, servida en su propia URL base. Todas sus opciones.">
@@ -37,7 +36,7 @@
 <p>Crea otra app del workspace en <code>apps/</code> e instala sus dependencias. La app se sirve en su propia URL base.</p>
 
 <ui-code>
-<pre><code>fudic generate app &lt;name&gt;</code></pre>
+<pre translate="no"><code>fudic generate app &lt;name&gt;</code></pre>
 </ui-code>
 
 <p>Su alias es <code>fudic g a</code>.</p>
@@ -77,14 +76,14 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g app admin --uses ui
+<pre translate="no"><code>fudic g app admin --uses ui
 fudic g app admin --layout @@shop/ui/layouts/main.fud</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
 
 <ui-code>
-<pre><code>fudic g app admin --uses ui --dry-run
+<pre translate="no"><code>fudic g app admin --uses ui --dry-run
 dry run — nothing written
   create  apps/admin/package.json
   create  apps/admin/vite.config.ts
@@ -110,4 +109,4 @@ dry run — nothing written
   <li><a href="/docs/cli/dev"><code>fudic dev</code></a>: todas las apps del workspace en un solo puerto.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/layout", prevTitle: "fudic generate layout", next: "/docs/cli/generate/lib", nextTitle: "fudic generate lib")
+@render pager(prev: "/docs/cli/generate/layout", prevTitle: @t("fudic generate layout"), next: "/docs/cli/generate/lib", nextTitle: @t("fudic generate lib"))

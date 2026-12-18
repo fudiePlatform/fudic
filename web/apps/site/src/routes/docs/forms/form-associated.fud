@@ -7,7 +7,6 @@
 <head>
   <title>Controles form-associated · Fudic</title>
   <meta name="description" content="Un componente de Fudic que es un campo de formulario de verdad: formassociated, ElementInternals y shadowrootreferencetarget para el label.">
-  <link rel="canonical" href="https://fudic.dev/docs/forms/form-associated">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Controles form-associated · Fudic">
   <meta property="og:description" content="Componentes web que son campos de formulario de verdad: etiquetables, con valor y con validez.">
@@ -48,7 +47,7 @@
 <p>En Fudic basta con un marcador en la plantilla del componente:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import type &#123; Control &#125; from "@@fudic/forms";
 
   const &#123; ctrl &#125; = props&lt;&#123; ctrl: Control&lt;unknown&gt; &#125;&gt;();
@@ -65,7 +64,7 @@
 <p>La página le pasa el campo con <code>control</code>, como a un <code>&lt;input&gt;</code>, y escribe fuera su label y su error:</p>
 
 <ui-code>
-<pre><code>&lt;label for="ali"&gt;Alias&lt;/label&gt;
+<pre translate="no"><code>&lt;label for="ali"&gt;Alias&lt;/label&gt;
 &lt;app-input id="ali" control=@@userForm.alias&gt;&lt;/app-input&gt;
 &lt;app-error error=@@userForm.alias&gt;&lt;/app-error&gt;</code></pre>
 </ui-code>
@@ -89,7 +88,7 @@
 <p>Un <code>&lt;label&gt;</code> dentro de un componente solo puede apuntar dentro de ese componente. Por eso el label lo escribe la página. Si quieres un componente que lo decore, recíbelo con un <code>&lt;slot&gt;</code>:</p>
 
 <ui-code>
-<pre><code>&lt;app-label&gt;&lt;label for="email"&gt;Email&lt;/label&gt;&lt;/app-label&gt;
+<pre translate="no"><code>&lt;app-label&gt;&lt;label for="email"&gt;Email&lt;/label&gt;&lt;/app-label&gt;
 &lt;app-input id="email" control=@@userForm.email&gt;&lt;/app-input&gt;</code></pre>
 </ui-code>
 
@@ -105,4 +104,4 @@
   <li><a href="https://github.com/WICG/webcomponents/blob/gh-pages/proposals/reference-target-explainer.md" target="_blank" rel="noopener">La propuesta de Reference Target</a>, en el WICG.</li>
 </ul>
 
-@render pager(prev: "/docs/forms/files", prevTitle: "Ficheros", next: "/docs/service-worker", nextTitle: "Qué hace")
+@render pager(prev: "/docs/forms/files", prevTitle: @t("Ficheros"), next: "/docs/service-worker", nextTitle: @t("Qué hace"))

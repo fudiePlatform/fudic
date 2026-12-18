@@ -7,7 +7,6 @@
 <head>
   <title>Un contador con signals · Tutoriales de Fudic</title>
   <meta name="description" content="Un contador de Fudic con signal y computed: el valor se lee llamándolo, se escribe con set y la plantilla se actualiza sola.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/signals">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Un contador con signals · Tutoriales de Fudic">
   <meta property="og:description" content="Un contador que se actualiza solo, con un valor derivado que lo sigue.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -65,13 +64,13 @@ npx fudic dev</code></pre>
 <p>En otra terminal, dentro de <code>my-app</code>:</p>
 
 <ui-code>
-<pre><code>npx fudic g component counter --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component counter --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>La CLI crea <code>&lt;myapp-counter&gt;</code> en <code>src/components/myapp-counter/</code> y lo enlaza desde la página de inicio. Escribe el tag debajo del título:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-counter/myapp-counter.fud"&gt;
 
 &lt;head&gt;
@@ -87,7 +86,7 @@ npx fudic dev</code></pre>
 <p>Sustituye el contenido del componente por este:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
 
   const count = signal(0);
@@ -117,7 +116,7 @@ npx fudic dev</code></pre>
 
 <p>Abre el código fuente con Ctrl+U. El servidor ya pintó el valor inicial:</p>
 
-<pre class="output"><code>&lt;myapp-counter data-fud-id="0" data-fud-adopt="base button output p"&gt;&lt;template shadowrootmode="open" shadowrootadoptedstylesheets="base button output p"&gt; &lt;p&gt;&lt;button type="button"&gt;+1&lt;/button&gt; &lt;output&gt;0&lt;/output&gt;&lt;/p&gt; &lt;/template&gt;&lt;/myapp-counter&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;myapp-counter data-fud-id="0" data-fud-adopt="base button output p"&gt;&lt;template shadowrootmode="open" shadowrootadoptedstylesheets="base button output p"&gt; &lt;p&gt;&lt;button type="button"&gt;+1&lt;/button&gt; &lt;output&gt;0&lt;/output&gt;&lt;/p&gt; &lt;/template&gt;&lt;/myapp-counter&gt;</code></pre>
 
 <p>En el servidor nada reacciona: un signal es su valor inicial. El navegador recibe ese HTML, y el componente se engancha a él con el primer clic.</p>
 
@@ -126,7 +125,7 @@ npx fudic dev</code></pre>
 <p>Añade el doble del contador. Cambia la línea del <code>import</code>, declara <code>double</code> y escríbelo en la plantilla:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; computed, signal &#125; from "@@fudic/core";
 
   const count = signal(0);
@@ -157,12 +156,12 @@ npx fudic dev</code></pre>
 <p>El error más común es escribir el signal en la plantilla sin llamarlo. Prueba:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>      &lt;output&gt;@@count&lt;/output&gt;</code></pre>
+<pre translate="no"><code>      &lt;output&gt;@@count&lt;/output&gt;</code></pre>
 </ui-code>
 
 <p>Al guardar, la terminal de <code>fudic dev</code> lo rechaza:</p>
 
-<pre class="output"><code>  my-app   src/components/myapp-counter/myapp-counter.fud:16:16 - error FUD1156: `count` is a signal: write `count()` to read its value
+<pre class="output" translate="no"><code>  my-app   src/components/myapp-counter/myapp-counter.fud:16:16 - error FUD1156: `count` is a signal: write `count()` to read its value
   my-app     16        &lt;output&gt;@@count&lt;/output&gt;
   my-app                        ─────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD1156
@@ -176,4 +175,4 @@ npx fudic dev</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/signals" target="_blank" rel="noopener">la solución de Un contador con signals, en GitHub</a>. Compara tu <code>myapp-counter.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/route-events", prevTitle: "Manejadores en la ruta", next: "/tutorials/signal-store", nextTitle: "Un signal compartido")
+@render pager(prev: "/tutorials/route-events", prevTitle: @t("Manejadores en la ruta"), next: "/tutorials/signal-store", nextTitle: @t("Un signal compartido"))

@@ -6,7 +6,6 @@
 <head>
   <title>Las cabeceras · Fudic</title>
   <meta name="description" content="Las cabeceras de seguridad en Fudic: tres ficheros de texto en la raíz de la app, page.headers, sw.headers y assets.headers, que el editor comprueba mientras escribes. Referrer-Policy, COOP, HSTS y Permissions-Policy.">
-  <link rel="canonical" href="https://fudic.dev/docs/security/headers">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Las cabeceras · Fudic">
   <meta property="og:description" content="Las cabeceras de seguridad, en tres ficheros de texto que el editor comprueba.">
@@ -54,7 +53,7 @@
 <h2 id="format">El formato</h2>
 
 <ui-code>
-<pre><code># The headers of every page.
+<pre translate="no"><code># The headers of every page.
 
 Referrer-Policy: strict-origin-when-cross-origin
 Content-Security-Policy:
@@ -75,7 +74,7 @@ Content-Security-Policy:
 <p>Además de la CSP, que tiene su página (<a href="/docs/security/csp">La CSP</a>), la plantilla trae seis cabeceras:</p>
 
 <ui-code>
-<pre><code>Referrer-Policy: strict-origin-when-cross-origin
+<pre translate="no"><code>Referrer-Policy: strict-origin-when-cross-origin
 Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: credentialless
 Cross-Origin-Resource-Policy: same-origin
@@ -109,7 +108,7 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains; preload</code></
 <p>Una cabecera nueva es una línea más. Por ejemplo, <code>Permissions-Policy</code> apaga la cámara y la ubicación para la página y para todo lo que cargue:</p>
 
 <ui-code>
-<pre><code>Permissions-Policy: camera=(), geolocation=()</code></pre>
+<pre translate="no"><code>Permissions-Policy: camera=(), geolocation=()</code></pre>
 </ui-code>
 
 <p>Los paréntesis vacíos son «nadie». Dentro solo caben <code>*</code>, <code>self</code>, <code>src</code> y orígenes entre comillas dobles, como <code>"https://example.com"</code>. Escribir <code>camera=none</code> no apaga la cámara, porque el navegador descarta lo que no entiende: es un error, y el mensaje propone <code>camera=()</code>.</p>
@@ -142,4 +141,4 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains; preload</code></
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy" target="_blank" rel="noopener"><code>Permissions-Policy</code></a>: qué funciones del navegador puede usar la página.</li>
 </ul>
 
-@render pager(prev: "/docs/security", prevTitle: "Lo que trae de serie", next: "/docs/security/csp", nextTitle: "La CSP")
+@render pager(prev: "/docs/security", prevTitle: @t("Lo que trae de serie"), next: "/docs/security/csp", nextTitle: @t("La CSP"))

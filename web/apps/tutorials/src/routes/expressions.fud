@@ -8,7 +8,6 @@
 <head>
   <title>Pintar valores con &#64;(…) · Tutoriales de Fudic</title>
   <meta name="description" content="Escribe valores en una plantilla de Fudic: nombres, operaciones, un pipe que da formato y cálculos sobre una lista, y mira qué hace el compilador con lo que la vista no admite.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/expressions">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Pintar valores con &#64;(…) · Tutoriales de Fudic">
   <meta property="og:description" content="Nombres, operaciones, un pipe y cálculos sobre una lista, escritos en la plantilla.">
@@ -54,7 +53,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -66,7 +65,7 @@ npx fudic dev</code></pre>
 <p>Sustituye la página de inicio por esta:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 
 @@code &#123;
   const name = "Ana";
@@ -89,7 +88,7 @@ npx fudic dev</code></pre>
 
 <p>Guarda, y el navegador se recarga con esto:</p>
 
-<pre class="output"><code>Home
+<pre class="output" translate="no"><code>Home
 Hello, Ana.
 Total: 37.5
 In stock
@@ -108,7 +107,7 @@ In stock
 <p>Un pipe convierte un valor en texto con formato: una moneda, una fecha, un porcentaje. Se crea en el <code>@@code</code> y se aplica con <code>|</code>. Cambia el <code>@@code</code> y la línea del total:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; currency &#125; from "@@fudic/core";
 
   const name = "Ana";
@@ -120,10 +119,10 @@ In stock
 </ui-code>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;p&gt;Total: @@(price * quantity | euros)&lt;/p&gt;</code></pre>
+<pre translate="no"><code>&lt;p&gt;Total: @@(price * quantity | euros)&lt;/p&gt;</code></pre>
 </ui-code>
 
-<pre class="output"><code>Total: €37.50</code></pre>
+<pre class="output" translate="no"><code>Total: €37.50</code></pre>
 
 <p>El formato sigue el idioma de la página, que en la app recién creada es el inglés. Fudic trae pipes para fechas, números, monedas, porcentajes, tiempos relativos y listas, y puedes escribir los tuyos. Están todos en <a href="/docs/server/pipes">Pipes</a>.</p>
 
@@ -132,20 +131,20 @@ In stock
 <p>Añade una lista de notas al <code>@@code</code>, debajo de <code>euros</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>  const scores = [7, 9, 4, 10, 6];</code></pre>
+<pre translate="no"><code>  const scores = [7, 9, 4, 10, 6];</code></pre>
 </ui-code>
 
 <p>Y estas líneas al final de la página:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;p&gt;Scores: @@scores.length&lt;/p&gt;
+<pre translate="no"><code>&lt;p&gt;Scores: @@scores.length&lt;/p&gt;
 &lt;p&gt;Passed: @@(scores.filter(s =&gt; s &gt;= 5).length)&lt;/p&gt;
 &lt;p&gt;Best: @@(scores.reduce((best, s) =&gt; s &gt; best ? s : best, 0))&lt;/p&gt;
 &lt;p&gt;Average: @@(scores.reduce((sum, s) =&gt; sum + s, 0) / scores.length)&lt;/p&gt;
 &lt;p&gt;First: @@scores[0]&lt;/p&gt;</code></pre>
 </ui-code>
 
-<pre class="output"><code>Scores: 5
+<pre class="output" translate="no"><code>Scores: 5
 Passed: 4
 Best: 10
 Average: 7.2
@@ -158,12 +157,12 @@ First: 7</code></pre>
 <p>Busca la primera nota por encima de 8 con <code>find</code>, como lo harías en JavaScript. Añade esta línea al final:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;p&gt;Above 8: @@(scores.find(s =&gt; s &gt; 8))&lt;/p&gt;</code></pre>
+<pre translate="no"><code>&lt;p&gt;Above 8: @@(scores.find(s =&gt; s &gt; 8))&lt;/p&gt;</code></pre>
 </ui-code>
 
 <p>Al guardar, la terminal de <code>fudic dev</code> lo rechaza, y el navegador enseña el mismo error:</p>
 
-<pre class="output"><code>  my-app   src/routes/index.fud:29:15 - error FUD1140: `scores.find(…)` does not port: the view only reads values and uses `filter`, `map`, `reduce` and `toSorted`
+<pre class="output" translate="no"><code>  my-app   src/routes/index.fud:29:15 - error FUD1140: `scores.find(…)` does not port: the view only reads values and uses `filter`, `map`, `reduce` and `toSorted`
   my-app     29&lt;p&gt;Above 8: @@(scores.find(s =&gt; s &gt; 8))&lt;/p&gt;
   my-app                       ───────────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD1140
@@ -172,10 +171,10 @@ First: 7</code></pre>
 <p>La plantilla de Fudic no es JavaScript. Lo que escribes en ella se traduce al lenguaje de cualquier servidor, y por eso admite una lista cerrada de operaciones. <code>find</code> no está, pero se escribe con <code>filter</code>. Cambia la línea por esta:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;p&gt;Above 8: @@(scores.filter(s =&gt; s &gt; 8)[0])&lt;/p&gt;</code></pre>
+<pre translate="no"><code>&lt;p&gt;Above 8: @@(scores.filter(s =&gt; s &gt; 8)[0])&lt;/p&gt;</code></pre>
 </ui-code>
 
-<pre class="output"><code>  my-app   fudic: the typecheck is clean again</code></pre>
+<pre class="output" translate="no"><code>  my-app   fudic: the typecheck is clean again</code></pre>
 
 <p>Y la página enseña <code>Above 8: 9</code>. En el editor, el mismo error sale subrayado, y la bombilla ofrece «Explain FUD1140», que abre su explicación.</p>
 
@@ -189,4 +188,4 @@ First: 7</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/expressions" target="_blank" rel="noopener">la solución de Pintar valores con @@(…), en GitHub</a>. Compara tu <code>index.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/editor", prevTitle: "El editor a tu favor", next: "/tutorials/if-and-foreach", nextTitle: "Condiciones y listas")
+@render pager(prev: "/tutorials/editor", prevTitle: @t("El editor a tu favor"), next: "/tutorials/if-and-foreach", nextTitle: @t("Condiciones y listas"))

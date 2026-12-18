@@ -19,7 +19,7 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 38 | 37 |  | 1 |
+| @fudic/compiler | 39 | 38 |  | 1 |
 | @fudic/i18n | 2 | 2 |  | 0 |
 | @fudic/language-core: proyección y tipos | 5 | 5 |  | 0 |
 | @fudic/typecheck | 6 | 6 |  | 0 |
@@ -43,7 +43,7 @@ aparece.
 | @fudic/cloudflare | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **235** | **234** |  | **1** |
+| **Total** | **236** | **235** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -97,7 +97,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 ## Clasificación
 
-### @fudic/compiler (38)
+### @fudic/compiler (39)
 
 | Nº | Hallazgo |
 |---|---|
@@ -139,6 +139,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 164 | `og:url` se queda sin el idioma: las `meta` con URL, en `fudic.json` (→ `config`; → `i18n`: `$href` con `site`) |
 | ✅ 165 | `t` hay que importarla en cada `.fud`: declarada en `fudic-globals.d.ts`, sin import (→ `language-core`) |
 | ✅ 166 | `@t("…")` en cualquier sitio de la vista, no solo en una prop (→ `language-server`: el autocompletado tras `@`) |
+| ✅ 167 | `@t("Pintar valores con @(…)")` en un `@render` es `FUD0895`: un paréntesis dentro de la llamada la cortaba |
 
 ### @fudic/i18n (2)
 

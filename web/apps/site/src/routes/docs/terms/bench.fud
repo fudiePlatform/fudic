@@ -6,7 +6,6 @@
 <head>
   <title>Lo que comparten tus términos · Fudic</title>
   <meta name="description" content="Lo que necesitan varios términos se escribe una vez en fudic/bench.js y aparece en el ctx de todos. Con setup, además, cada navegador sale preparado antes de abrir la página.">
-  <link rel="canonical" href="https://fudic.dev/docs/terms/bench">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Lo que comparten tus términos · Fudic">
   <meta property="og:description" content="fudic/bench.js: lo común de tus términos, en el ctx de todos.">
@@ -37,7 +36,7 @@
 <h2 id="extension"><code>fudic/bench.js</code></h2>
 
 <ui-code .path="fudic/bench.js">
-<pre><code>import &#123; defineExtension &#125; from '@@fudic/terms';
+<pre translate="no"><code>import &#123; defineExtension &#125; from '@@fudic/terms';
 
 export default defineExtension(&#123;
   context: (ctx) =&gt; (&#123;
@@ -56,13 +55,13 @@ export default defineExtension(&#123;
 <p>Un carrito vacío, como paso propio:</p>
 
 <ui-code>
-<pre><code>fudic g term then cart-is-empty</code></pre>
+<pre translate="no"><code>fudic g term then cart-is-empty</code></pre>
 </ui-code>
 
 <p>Si <code>fudic/bench.js</code> existe, la CLI escribe en el término una línea de tipo más larga, que incluye lo que añade <code>bench.js</code>. Con ella, el editor completa <code>ctx.cart()</code>:</p>
 
 <ui-code .path="fudic/terms/then/cart-is-empty.js">
-<pre><code>export const meta = &#123;
+<pre translate="no"><code>export const meta = &#123;
   name: 'cart-is-empty',
   block: 'then',
   params: [],
@@ -80,7 +79,7 @@ export async function run(ctx) &#123;
 <p><code>negative: true</code> dice que el término comprueba que algo no está. Fudic lo lee una sola vez, porque esperar 5 segundos no cambia que un carrito vacío esté vacío.</p>
 
 <ui-code .path="src/routes/shop.fudspec">
-<pre><code>criterion nothing-added
+<pre translate="no"><code>criterion nothing-added
   then
     cart-is-empty</code></pre>
 </ui-code>
@@ -92,7 +91,7 @@ export async function run(ctx) &#123;
 <p><code>setup</code> recibe la página de Playwright antes de que se abra, en todos los criterios del proyecto. Por ejemplo, para probarlo todo con el tema oscuro:</p>
 
 <ui-code .path="fudic/bench.js">
-<pre><code>export default defineExtension(&#123;
+<pre translate="no"><code>export default defineExtension(&#123;
   async setup(page) &#123;
     await page.emulateMedia(&#123; colorScheme: 'dark' &#125;);
   &#125;,
@@ -111,4 +110,4 @@ export async function run(ctx) &#123;
   <li><strong>El <code>ctx</code> que trae Fudic</strong>, miembro a miembro, está en <a href="/docs/terms/anatomy#ctx">Referencia de un término</a>.</li>
 </ul>
 
-@render pager(prev: "/docs/terms/step-by-step", prevTitle: "Preparar y actuar", next: "/docs/terms/sharing", nextTitle: "Sustituir y compartir")
+@render pager(prev: "/docs/terms/step-by-step", prevTitle: @t("Preparar y actuar"), next: "/docs/terms/sharing", nextTitle: @t("Sustituir y compartir"))

@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate sw · Fudic</title>
   <meta name="description" content="fudic generate sw le da Service Worker a una app que empezó sin él: escribe su sw.json y su sw.headers. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/sw">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate sw · Fudic">
   <meta property="og:description" content="fudic generate sw le da Service Worker a una app que empezó sin él: escribe su sw.json y su sw.headers. Todas sus opciones.">
@@ -36,7 +35,7 @@
 <p>Le da Service Worker a una app que empezó sin él. Escribe los dos ficheros que escribe <code>fudic new --sw</code>: <code>sw.json</code>, lo que cachea, y <code>sw.headers</code>, las cabeceras con las que se sirve.</p>
 
 <ui-code>
-<pre><code>fudic generate sw</code></pre>
+<pre translate="no"><code>fudic generate sw</code></pre>
 </ui-code>
 
 <h2 id="options">Opciones</h2>
@@ -57,14 +56,14 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g sw
+<pre translate="no"><code>fudic g sw
 fudic g sw --project admin</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
 
 <ui-code>
-<pre><code>fudic g sw
+<pre translate="no"><code>fudic g sw
 
 Service Worker for shop
   sw.json     what it caches
@@ -89,4 +88,4 @@ Service Worker for shop
   <li><a href="/docs/service-worker/headers">Las cabeceras del Service Worker</a>: lo que hay en <code>sw.headers</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/error-page", prevTitle: "fudic generate error-page", next: "/docs/cli/add", nextTitle: "fudic add")
+@render pager(prev: "/docs/cli/generate/error-page", prevTitle: @t("fudic generate error-page"), next: "/docs/cli/add", nextTitle: @t("fudic add"))

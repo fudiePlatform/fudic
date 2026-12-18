@@ -6,7 +6,6 @@
 <head>
   <title>Pipes · Fudic</title>
   <meta name="description" content="Pipes en Fudic: los formatos que trae Fudic sobre Intl (fechas, números, monedas, porcentajes, tiempo relativo y listas) y cómo escribir uno propio que formatea igual en el servidor y en el navegador.">
-  <link rel="canonical" href="https://fudic.dev/docs/server/pipes">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Pipes · Fudic">
   <meta property="og:description" content="Los pipes de Fudic y cómo se escribe uno propio.">
@@ -52,7 +51,7 @@
 </ul>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; date &#125; from "@@fudic/core";
 
   const day = date(&#123; dateStyle: "long", timeZone: "Europe/Madrid" &#125;);
@@ -70,13 +69,13 @@
 <p>Para un formato que <code>Intl</code> no trae, <code>fudic g pipe initials --on str</code> crea tres ficheros en <code>src/pipes/</code>: la declaración, la implementación y su test.</p>
 
 <ui-code>
-<pre><code># The initials of a name: "ada lovelace" → "AL".
+<pre translate="no"><code># The initials of a name: "ada lovelace" → "AL".
 pipe initials
   on str</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>import &#123; initials &#125; from "fudic:pipes/initials";
+<pre translate="no"><code>import &#123; initials &#125; from "fudic:pipes/initials";
 
 export default initials.implement((value, locale) =&gt;
   value.split(/\s+/u).map((w) =&gt; w.charAt(0).toLocaleUpperCase(locale)).join(""),
@@ -84,7 +83,7 @@ export default initials.implement((value, locale) =&gt;
 </ui-code>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import initials from "../pipes/initials";
 &#125;
 
@@ -106,4 +105,4 @@ export default initials.implement((value, locale) =&gt;
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat" target="_blank" rel="noopener"><code>Intl.NumberFormat</code></a>: las de <code>number</code>, <code>currency</code> y <code>percent</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/server/rules", prevTitle: "Reglas y patrones", next: "/docs/server/session", nextTitle: "Sesión y cookies")
+@render pager(prev: "/docs/server/rules", prevTitle: @t("Reglas y patrones"), next: "/docs/server/session", nextTitle: @t("Sesión y cookies"))

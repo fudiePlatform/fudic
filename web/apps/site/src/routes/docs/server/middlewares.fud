@@ -6,7 +6,6 @@
 <head>
   <title>Middlewares y cadena · Fudic</title>
   <meta name="description" content="Middlewares en Fudic: lo que envuelve a cada llamada en el navegador y en el servidor, la cadena en tres niveles y los que trae Fudic: csrf, error-pages y json.">
-  <link rel="canonical" href="https://fudic.dev/docs/server/middlewares">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Middlewares y cadena · Fudic">
   <meta property="og:description" content="Middlewares de dos mitades, la cadena en tres niveles y los que trae Fudic.">
@@ -58,7 +57,7 @@
 </ul>
 
 <ui-code>
-<pre><code>chain
+<pre translate="no"><code>chain
   use log
   use error-pages
     routes  403 /login
@@ -66,7 +65,7 @@
 </ui-code>
 
 <ui-code>
-<pre><code>delete remove
+<pre translate="no"><code>delete remove
   use auth
   skip csrf
   id  i32</code></pre>
@@ -79,7 +78,7 @@
 <p>Se declara en un <code>.fudapi</code>, por convención en <code>src/middlewares/</code>, con sus mitades. Lo que deja en el <code>ctx</code> va en <code>adds</code>:</p>
 
 <ui-code>
-<pre><code># Who is calling. The server half reads the session cookie.
+<pre translate="no"><code># Who is calling. The server half reads the session cookie.
 middleware auth
   server
   adds
@@ -89,7 +88,7 @@ middleware auth
 <p>Cada mitad se implementa en su carpeta (<code>src/server</code> o <code>src/browser</code>) con una función que recibe el <code>ctx</code> y <code>next</code>:</p>
 
 <ui-code>
-<pre><code>auth.server((ctx, next) =&gt; &#123;
+<pre translate="no"><code>auth.server((ctx, next) =&gt; &#123;
   const session = ctx.cookies.get(SESSION_COOKIE);
   if (session === undefined) throw unauthorized();
   return next(Object.assign(ctx, &#123; user: sessions.verify(session) &#125;));
@@ -143,4 +142,4 @@ middleware auth
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Compression_Streams_API" target="_blank" rel="noopener">Compression Streams API</a>: los formatos de <code>compress</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/server/task", prevTitle: "task", next: "/docs/server/rules", nextTitle: "Reglas y patrones")
+@render pager(prev: "/docs/server/task", prevTitle: @t("task"), next: "/docs/server/rules", nextTitle: @t("Reglas y patrones"))

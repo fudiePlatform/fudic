@@ -6,7 +6,6 @@
 <head>
   <title>Tipos · Fudic</title>
   <meta name="description" content="Los tipos del contrato .fudapi de Fudic: primitivos con ancho, listas, opcionales, mapas, type y enum, comprobados al cruzar entre el navegador y el servidor.">
-  <link rel="canonical" href="https://fudic.dev/docs/server/types">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Tipos · Fudic">
   <meta property="og:description" content="Primitivos, listas, opcionales, mapas, type y enum en el contrato .fudapi.">
@@ -60,7 +59,7 @@
 <h2 id="modifiers">Listas, opcionales y mapas</h2>
 
 <ui-code>
-<pre><code>load
+<pre translate="no"><code>load
   tags     str[]          # a list
   author   Author?        # optional: it may be missing
   stock    map str i32    # a dictionary from str to i32</code></pre>
@@ -73,7 +72,7 @@
 <p>Un <code>type</code> es un tipo con nombre, con un campo por línea. Un <code>enum</code>, un valor de una lista cerrada:</p>
 
 <ui-code>
-<pre><code>type Person
+<pre translate="no"><code>type Person
   id      i32
   name    str
   # Shown in the editor when you hover over `tone`.
@@ -93,7 +92,7 @@ enum Tone
 <p id="arg-rules">Un argumento puede llevar además reglas de validación debajo, con la misma doble comprobación:</p>
 
 <ui-code>
-<pre><code>get search
+<pre translate="no"><code>get search
   q  str
     max-length 80
   -&gt; Person[]</code></pre>
@@ -111,7 +110,7 @@ enum Tone
 </ul>
 
 <ui-code>
-<pre><code>post upload
+<pre translate="no"><code>post upload
   photo  file
     max-size 2mb
     accept "image/png, image/jpeg"</code></pre>
@@ -126,4 +125,4 @@ enum Tone
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept" target="_blank" rel="noopener"><code>accept</code></a>: la sintaxis de la regla del mismo nombre.</li>
 </ul>
 
-@render pager(prev: "/docs/server", prevTitle: "El contrato .fudapi", next: "/docs/server/functions", nextTitle: "Funciones de servidor")
+@render pager(prev: "/docs/server", prevTitle: @t("El contrato .fudapi"), next: "/docs/server/functions", nextTitle: @t("Funciones de servidor"))

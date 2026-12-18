@@ -7,7 +7,6 @@
 <head>
   <title>Empezar con Fudic</title>
   <meta name="description" content="Fudic es un framework de componentes web estándar pintados en el servidor: el navegador recibe HTML ya pintado y el JavaScript llega solo donde hace falta. Crea tu app y tu primer componente en cinco minutos.">
-  <link rel="canonical" href="https://fudic.dev/docs/getting-started">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Empezar con Fudic">
   <meta property="og:description" content="Componentes web estándar pintados en el servidor. Tu app y tu primer componente en cinco minutos.">
@@ -47,7 +46,7 @@
 <p>Fudic es un framework de <strong><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components" target="_blank" rel="noopener">componentes web</a> estándar, pintados en el servidor</strong>. Escribes esto:</p>
 
 <ui-code>
-<pre><code>&lt;myapp-counter&gt;
+<pre translate="no"><code>&lt;myapp-counter&gt;
   &lt;template shadowrootmode="open"&gt;
     &lt;button @@click=@@inc&gt;+1&lt;/button&gt;
     &lt;output&gt;@@n()&lt;/output&gt;
@@ -58,7 +57,7 @@
 <p>Y el navegador recibe esto, ya pintado:</p>
 
 <ui-code>
-<pre><code>&lt;myapp-counter&gt;
+<pre translate="no"><code>&lt;myapp-counter&gt;
   &lt;template shadowrootmode="open"&gt;
     &lt;button&gt;+1&lt;/button&gt;
     &lt;output&gt;10&lt;/output&gt;
@@ -94,7 +93,7 @@
 <h2 id="create-an-app">1. Crea tu app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre translate="no"><code>npx @@fudic/cli new my-app
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -104,7 +103,7 @@ npx fudic dev</code></pre>
 <h2 id="first-component">2. Crea un componente</h2>
 
 <ui-code>
-<pre><code>npx fudic g component counter --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component counter --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>La CLI crea <code>&lt;myapp-counter&gt;</code> en <code>src/components/</code>, con su test, y lo enlaza desde la página de inicio. El nombre lleva el prefijo de la app porque el estándar exige un guion en todo <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements" target="_blank" rel="noopener">custom element</a>.</p>
@@ -116,7 +115,7 @@ npx fudic dev</code></pre>
 <p>Sustituye su contenido por este:</p>
 
 <ui-code>
-<pre><code>@@code {
+<pre translate="no"><code>@@code {
   import { signal } from "@@fudic/core";
 
   const { start = 0 } = props&lt;{ start?: number }&gt;();
@@ -153,7 +152,7 @@ npx fudic dev</code></pre>
 <h2 id="use-it">4. Úsalo en la página</h2>
 
 <ui-code>
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-counter/myapp-counter.fud"&gt;
 
 &lt;head&gt;
@@ -176,7 +175,7 @@ npx fudic dev</code></pre>
 <p>Guarda, recarga y mira el código fuente de la página:</p>
 
 <ui-code>
-<pre><code>&lt;h1&gt;Home&lt;/h1&gt;
+<pre translate="no"><code>&lt;h1&gt;Home&lt;/h1&gt;
 &lt;myapp-counter&gt;
   &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="base button output myapp-counter"&gt;
     &lt;div class="counter"&gt;
@@ -201,7 +200,7 @@ npx fudic dev</code></pre>
 <p>Junto al componente, la CLI creó un <code>.fudspec</code>: sus <strong>criterios de aceptación</strong>, escritos en pasos que se leen como frases. Escribe en él lo que tiene que pasar:</p>
 
 <ui-code>
-<pre><code>component myapp-counter
+<pre translate="no"><code>component myapp-counter
 
 criterion starts-at-ten
   given
@@ -221,7 +220,7 @@ criterion adds-one-on-click
 <p><code>props ten</code> son las props con las que se monta el componente. Están en su fixture, al lado del <code>.fudspec</code>:</p>
 
 <ui-code>
-<pre><code>export default &#123;
+<pre translate="no"><code>export default &#123;
   ten: &#123; start: 10 &#125;,
 &#125; satisfies Fixtures&lt;$Props&gt;;</code></pre>
 </ui-code>
@@ -239,7 +238,7 @@ criterion adds-one-on-click
 <h2 id="inside-the-app">Qué hay dentro</h2>
 
 <ui-code>
-<pre><code>my-app/
+<pre translate="no"><code>my-app/
 ├── fudic.json        the app: its id and the prefix of its tags
 ├── page.headers      the headers of every page, with its security policy
 ├── vite.config.ts    the Fudic plugin; there is nothing else to configure
@@ -298,4 +297,4 @@ criterion adds-one-on-click
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements" target="_blank" rel="noopener">Using custom elements</a>: etiquetas propias con su comportamiento.</li>
 </ul>
 
-@render pager(next: "/docs/architecture", nextTitle: "Dónde se pinta")
+@render pager(next: "/docs/architecture", nextTitle: @t("Dónde se pinta"))

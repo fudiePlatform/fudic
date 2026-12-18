@@ -6,7 +6,6 @@
 <head>
   <title>Funciones de servidor · Fudic</title>
   <meta name="description" content="Funciones de servidor en Fudic: se declaran en el .fudapi, se implementan con handle y la página las llama por su nombre. Errores, invalidación, enlaces y cómo viajan.">
-  <link rel="canonical" href="https://fudic.dev/docs/server/functions">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Funciones de servidor · Fudic">
   <meta property="og:description" content="Declarar, implementar y llamar a una función de servidor en Fudic.">
@@ -43,7 +42,7 @@
 <p>Se declara en el <code>.fudapi</code> con su verbo HTTP, sus argumentos y lo que devuelve tras <code>-&gt;</code>:</p>
 
 <ui-code>
-<pre><code>get search
+<pre translate="no"><code>get search
   q  str
   -&gt; Person[]</code></pre>
 </ui-code>
@@ -51,13 +50,13 @@
 <p>Se implementa en <code>src/server</code> con <code>handle</code>:</p>
 
 <ui-code>
-<pre><code>search.handle((ctx) =&gt; db.users.find(ctx.args.q));</code></pre>
+<pre translate="no"><code>search.handle((ctx) =&gt; db.users.find(ctx.args.q));</code></pre>
 </ui-code>
 
 <p>Y la página la llama sin importarla, con un objeto con sus argumentos:</p>
 
 <ui-code>
-<pre><code>const people = await search(&#123; q: "mar" &#125;);   // Person[]</code></pre>
+<pre translate="no"><code>const people = await search(&#123; q: "mar" &#125;);   // Person[]</code></pre>
 </ui-code>
 
 <ul>
@@ -89,7 +88,7 @@
 <p>Un handler falla lanzando un error de <code>@@fudic/http</code>: <code>badRequest</code>, <code>unauthorized</code>, <code>forbidden</code>, <code>notFound</code> o <code>conflict</code>.</p>
 
 <ui-code>
-<pre><code>import &#123; notFound &#125; from "@@fudic/http";
+<pre translate="no"><code>import &#123; notFound &#125; from "@@fudic/http";
 
 find.handle(async (ctx) =&gt; &#123;
   const post = await posts.find(ctx.args.slug);
@@ -107,7 +106,7 @@ find.handle(async (ctx) =&gt; &#123;
 <p>Algunos errores son para el usuario, que puede corregir algo. <code>catches</code> dice qué status se quedan en la página, y <code>fails</code> les da un código y un texto:</p>
 
 <ui-code>
-<pre><code>put save
+<pre translate="no"><code>put save
   catches 409
   fails ana 409 "Ana cannot be deactivated."
   id      i32
@@ -115,7 +114,7 @@ find.handle(async (ctx) =&gt; &#123;
 </ui-code>
 
 <ui-code>
-<pre><code>save.handle((ctx) =&gt; &#123;
+<pre translate="no"><code>save.handle((ctx) =&gt; &#123;
   if (ctx.args.id === 1) throw SaveFails.ana();
   …
 &#125;);</code></pre>
@@ -132,7 +131,7 @@ find.handle(async (ctx) =&gt; &#123;
 <p>Una función que cambia datos puede decir qué páginas se quedan viejas con <code>invalidates</code>:</p>
 
 <ui-code>
-<pre><code>post create
+<pre translate="no"><code>post create
   invalidates /users
   name  str</code></pre>
 </ui-code>
@@ -144,7 +143,7 @@ find.handle(async (ctx) =&gt; &#123;
 <p>Un <code>get</code> tiene <code>url()</code>, que devuelve la URL que llama a esa función con los argumentos que le pases. Sirve para un <code>href</code> o un <code>src</code>, y el navegador la pide sin JavaScript:</p>
 
 <ui-code>
-<pre><code>&lt;img src=@@avatar.url(&#123; id: p.id &#125;) alt=@@p.name&gt;
+<pre translate="no"><code>&lt;img src=@@avatar.url(&#123; id: p.id &#125;) alt=@@p.name&gt;
 &lt;a href=@@csv.url() download&gt;Export CSV&lt;/a&gt;</code></pre>
 </ui-code>
 
@@ -175,14 +174,14 @@ find.handle(async (ctx) =&gt; &#123;
 <p>Para un cliente que no es una página de Fudic, por ejemplo <code>curl</code> u otra app, la función se declara con <code>use json</code> y viaja en JSON normal:</p>
 
 <ui-code>
-<pre><code>get searchJson
+<pre translate="no"><code>get searchJson
   use json
   q  str
   -&gt; Person[]</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>curl "https://example.com/_fudic/fn/routes/users/searchJson?q=mar"</code></pre>
+<pre translate="no"><code>curl "https://example.com/_fudic/fn/routes/users/searchJson?q=mar"</code></pre>
 </ui-code>
 
 <h2 id="details">Detalles</h2>
@@ -201,4 +200,4 @@ find.handle(async (ctx) =&gt; &#123;
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal" target="_blank" rel="noopener"><code>AbortSignal</code></a>: cancelar una llamada.</li>
 </ul>
 
-@render pager(prev: "/docs/server/types", prevTitle: "Tipos", next: "/docs/server/task", nextTitle: "task")
+@render pager(prev: "/docs/server/types", prevTitle: @t("Tipos"), next: "/docs/server/task", nextTitle: @t("task"))

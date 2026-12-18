@@ -7,7 +7,6 @@
 <head>
   <title>El estado de una llamada con task · Tutoriales de Fudic</title>
   <meta name="description" content="Envuelve una función de servidor de Fudic con task y pinta, sin try ni variables de estado, si la llamada está en marcha, su último valor y su error, con los cambios en fila.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/task">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El estado de una llamada con task · Tutoriales de Fudic">
   <meta property="og:description" content="En marcha, valor y error de una función de servidor, como signals.">
@@ -53,12 +52,12 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
 
-<pre class="output"><code>  create  src/routes/index.fudapi
+<pre class="output" translate="no"><code>  create  src/routes/index.fudapi
   create  src/server/routes/index.ts
   modify  src/routes/index.fud
   modify  package.json
@@ -71,7 +70,7 @@ npx fudic g api src/routes/index.fud</code></pre>
 <p>Una función que cambia el nombre de la tienda. Como cambia datos, es un <code>put</code>:</p>
 
 <ui-code .path="src/routes/index.fudapi">
-<pre><code># Renames the shop. Takes a second, like a slow database.
+<pre translate="no"><code># Renames the shop. Takes a second, like a slow database.
 put rename
   name  str
   -&gt; str</code></pre>
@@ -80,7 +79,7 @@ put rename
 <p>Su handler espera un segundo, como una base de datos lenta, y escribe en la terminal cuándo empieza y cuándo acaba cada llamada:</p>
 
 <ui-code .path="src/server/routes/index.ts">
-<pre><code>import &#123; rename &#125; from 'fudic:routes/index';
+<pre translate="no"><code>import &#123; rename &#125; from 'fudic:routes/index';
 
 rename.handle(async (ctx) =&gt; &#123;
   console.log(`saving $&#123;ctx.args.name&#125;…`);
@@ -97,7 +96,7 @@ rename.handle(async (ctx) =&gt; &#123;
 <p><code>task</code>, de <code>@@fudic/core</code>, envuelve la función y lleva su estado como signals. Recibe la función, sin llamarla, y la llamas cuando quieras con <code>run</code> y sus argumentos:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./index.fudapi"&gt;
 
 @@code &#123;
@@ -126,7 +125,7 @@ rename.handle(async (ctx) =&gt; &#123;
 
 <p>Arranca <code>npx fudic dev</code>, abre <code>http://localhost:5173/</code>, escribe «Corner Shop» y pulsa <strong>Save</strong>. Durante un segundo el botón está desactivado y sale «Saving…»; después, «Current name: Corner Shop». La terminal lo cuenta desde el servidor:</p>
 
-<pre class="output"><code>my-app   saving Corner Shop…
+<pre class="output" translate="no"><code>my-app   saving Corner Shop…
 my-app   saved Corner Shop</code></pre>
 
 <p>La vista no ha cambiado nada a mano: lee la tarea, y la tarea avisa cuando cambia. Lo que se lee de una tarea:</p>
@@ -144,7 +143,7 @@ my-app   saved Corner Shop</code></pre>
 <p>Haz que el servidor rechace un nombre. Declara el error en la función con <code>fails</code>: su código, su status y el texto que verá el usuario:</p>
 
 <ui-code .path="src/routes/index.fudapi">
-<pre><code># Renames the shop. Takes a second, like a slow database.
+<pre translate="no"><code># Renames the shop. Takes a second, like a slow database.
 put rename
   fails taken 409 "That name is taken."
   name  str
@@ -154,7 +153,7 @@ put rename
 <p>El contrato genera <code>RenameFails</code>, con una función por código. Lánzala en el handler cuando el nombre sea «Admin»:</p>
 
 <ui-code .path="src/server/routes/index.ts">
-<pre><code>import &#123; rename, RenameFails &#125; from 'fudic:routes/index';
+<pre translate="no"><code>import &#123; rename, RenameFails &#125; from 'fudic:routes/index';
 
 rename.handle(async (ctx) =&gt; &#123;
   console.log(`saving $&#123;ctx.args.name&#125;…`);
@@ -168,7 +167,7 @@ rename.handle(async (ctx) =&gt; &#123;
 <p>Y pinta <code>message()</code> al final de la página, en un <code>role="alert"</code> para que un lector de pantalla lo anuncie:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;p&gt;Current name: @@(saving.value() ?? "none")&lt;/p&gt;
+<pre translate="no"><code>&lt;p&gt;Current name: @@(saving.value() ?? "none")&lt;/p&gt;
 &lt;p role="alert"&gt;@@saving.message()&lt;/p&gt;</code></pre>
 </ui-code>
 
@@ -180,7 +179,7 @@ rename.handle(async (ctx) =&gt; &#123;
 
 <p>¿Qué pasa si el usuario guarda dos veces antes de que responda la primera? Para verlo, quita del botón <code>disabled=@@saving.pending()</code>. Escribe «One», pulsa <strong>Save</strong>, cambia a «Two» enseguida y pulsa otra vez:</p>
 
-<pre class="output"><code>my-app   saving One…
+<pre class="output" translate="no"><code>my-app   saving One…
 my-app   saved One
 my-app   saving Two…
 my-app   saved Two</code></pre>
@@ -195,4 +194,4 @@ my-app   saved Two</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/task" target="_blank" rel="noopener">la solución de El estado de una llamada con task, en GitHub</a>. Compara tu <code>index.fudapi</code>, tu <code>src/server/routes/index.ts</code> y tu <code>index.fud</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/server-functions", prevTitle: "Funciones de servidor", next: "/tutorials/json-api", nextTitle: "Una API con su .fudapi")
+@render pager(prev: "/tutorials/server-functions", prevTitle: @t("Funciones de servidor"), next: "/tutorials/json-api", nextTitle: @t("Una API con su .fudapi"))

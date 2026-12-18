@@ -6,7 +6,6 @@
 <head>
   <title>Textos en el código · Fudic</title>
   <meta name="description" content="Textos en el código en Fudic: t() marca los textos de una prop, de un snippet o de un módulo TypeScript, sin importarla en un .fud; los del .fudapi se traducen solos, y el contenido de los datos se elige con locale.">
-  <link rel="canonical" href="https://fudic.dev/docs/i18n/code">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Textos en el código · Fudic">
   <meta property="og:description" content="t() marca los textos que el compilador no puede distinguir de un valor.">
@@ -47,13 +46,13 @@
 <p>El valor de una prop puede ser un texto, como un título, o un valor, como <code>"highlight"</code>. El compilador solo lo traduce si se marca:</p>
 
 <ui-code>
-<pre><code>&lt;app-card .title=@@t("About") .variant="highlight"&gt;&lt;/app-card&gt;</code></pre>
+<pre translate="no"><code>&lt;app-card .title=@@t("About") .variant="highlight"&gt;&lt;/app-card&gt;</code></pre>
 </ui-code>
 
 <p>El título se traduce; <code>"highlight"</code> sigue igual en todos los idiomas. El argumento de un <code>@@render</code> es una prop del snippet, y se marca igual:</p>
 
 <ui-code>
-<pre><code>@@render pager(prev: "/docs/i18n", prevTitle: @@t("Translating an app"))</code></pre>
+<pre translate="no"><code>@@render pager(prev: "/docs/i18n", prevTitle: @@t("Translating an app"))</code></pre>
 </ui-code>
 
 <p><code>prev</code> es una URL y no se traduce. <code>prevTitle</code> es el texto del enlace.</p>
@@ -63,7 +62,7 @@
 <p>En el <code>@@code</code> de un <code>.fud</code>, <code>t()</code> se usa sin importarla. Un módulo <code>.ts</code> de la app la importa de <code>@@fudic/i18n</code>, y funciona igual. Un hueco se escribe <code>&#123;name&#125;</code> y su valor va en el segundo argumento:</p>
 
 <ui-code>
-<pre><code>import &#123; t &#125; from "@@fudic/i18n";
+<pre translate="no"><code>import &#123; t &#125; from "@@fudic/i18n";
 
 export function notFound(slug: string): string &#123;
   return t("There is no post called &#123;slug&#125;", &#123; slug &#125;);
@@ -81,7 +80,7 @@ export function notFound(slug: string): string &#123;
 <p>Los textos de las reglas de un formulario y el <code>detail</code> de un <code>fails</code> también son mensajes, y no se marcan:</p>
 
 <ui-code>
-<pre><code>form userForm
+<pre translate="no"><code>form userForm
   alias  str = ""
     required              "Choose an alias."
     min-length 3          "At least &#123;n&#125; characters."</code></pre>
@@ -94,7 +93,7 @@ export function notFound(slug: string): string &#123;
 <p>El título de un artículo no es interfaz: es contenido, y llega de los datos en cada idioma. Para elegirlo está <code>locale</code>, el idioma de la página que se está pintando:</p>
 
 <ui-code>
-<pre><code>import &#123; locale &#125; from "@@fudic/core";
+<pre translate="no"><code>import &#123; locale &#125; from "@@fudic/core";
 
 const POSTS: Record&lt;string, &#123; title: Record&lt;string, string&gt; &#125;&gt; = &#123;
   hello: &#123; title: &#123; es: "Hola, mundo", en: "Hello, world" &#125; &#125;,
@@ -117,4 +116,4 @@ export function titleOf(slug: string): string &#123;
   <li><strong><a href="/docs/reference/diagnostics/FUD1020"><code>FUD1020</code></a></strong> es el error de un <code>t()</code> cuyo texto no es un string escrito tal cual, al que le falta la clave de un hueco, o de un <code>t</code> que se pasa como valor en vez de llamarla.</li>
 </ul>
 
-@render pager(prev: "/docs/i18n", prevTitle: "Traducir una app", next: "/docs/i18n/catalogs", nextTitle: "Los catálogos")
+@render pager(prev: "/docs/i18n", prevTitle: @t("Traducir una app"), next: "/docs/i18n/catalogs", nextTitle: @t("Los catálogos"))

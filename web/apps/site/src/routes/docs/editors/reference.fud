@@ -5,7 +5,6 @@
 <head>
   <title>Snippets, órdenes y ajustes · Fudic</title>
   <meta name="description" content="Todos los snippets de .fud, .fudapi y .fudspec, las órdenes de la paleta y los ajustes de la extensión de Fudic para VS Code.">
-  <link rel="canonical" href="https://fudic.dev/docs/editors/reference">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Snippets, órdenes y ajustes · Fudic">
   <meta property="og:description" content="La referencia de la extensión de Fudic para VS Code.">
@@ -134,4 +133,4 @@
 
 <p>Para los ficheros de Fudic, la extensión también deja puestos dos espacios de sangría y el formato al guardar.</p>
 
-@render pager(prev: "/docs/editors/writing", prevTitle: "Escribir con el editor", next: "/docs/editors/other", nextTitle: "Otros editores")
+@render pager(prev: "/docs/editors/writing", prevTitle: @t("Escribir con el editor"), next: "/docs/editors/other", nextTitle: @t("Otros editores"))

@@ -6,7 +6,6 @@
 <head>
   <title>En desarrollo · Fudic</title>
   <meta name="description" content="fudic dev pinta cada página en cada petición, comprueba los tipos en vivo y no sirve una página con errores: en su lugar sale el error, con la línea que marca el editor.">
-  <link rel="canonical" href="https://fudic.dev/docs/vite/dev">
   <meta property="og:type" content="article">
   <meta property="og:title" content="En desarrollo · Fudic">
   <meta property="og:description" content="Cada página en cada petición, con los tipos comprobados en vivo.">
@@ -38,7 +37,7 @@
 <h2 id="serve">Cada página, en cada petición</h2>
 
 <ui-code>
-<pre><code>fudic dev                    # every app of the workspace, on port 5173
+<pre translate="no"><code>fudic dev                    # every app of the workspace, on port 5173
 fudic dev --project admin    # only that app
 fudic dev --port 3000</code></pre>
 </ui-code>
@@ -52,7 +51,7 @@ fudic dev --port 3000</code></pre>
 <p>Al arrancar, <code>fudic dev</code> comprueba los tipos de todo el proyecto: los <code>.fud</code>, los <code>.ts</code> y los <code>.fudapi</code>. Después vuelve a comprobar cada fichero que guardas.</p>
 
 <ui-code>
-<pre><code>&lt;p&gt;@@data.user.nmae&lt;/p&gt;</code></pre>
+<pre translate="no"><code>&lt;p&gt;@@data.user.nmae&lt;/p&gt;</code></pre>
 </ui-code>
 
 <p>Con un error así, la página no se pinta. En su lugar, el navegador enseña el error con su fichero y su línea, los mismos que marca el editor. En la terminal sale entero. El error de un componente bloquea también las páginas que lo usan.</p>
@@ -85,4 +84,4 @@ fudic dev --port 3000</code></pre>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSocket" target="_blank" rel="noopener"><code>WebSocket</code></a>: el canal por el que Vite avisa al navegador de que recargue o enseñe un error.</li>
 </ul>
 
-@render pager(prev: "/docs/vite", prevTitle: "El plugin", next: "/docs/vite/build", nextTitle: "El build y la preview")
+@render pager(prev: "/docs/vite", prevTitle: @t("El plugin"), next: "/docs/vite/build", nextTitle: @t("El build y la preview"))

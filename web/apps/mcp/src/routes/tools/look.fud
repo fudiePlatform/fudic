@@ -6,7 +6,6 @@
 <head>
   <title>fudic_look · Fudic</title>
   <meta name="description" content="fudic_look, la herramienta del MCP de Fudic: cada caso de un componente fotografiado, junto al último aspecto aprobado. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/look">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_look · Fudic">
   <meta property="og:description" content="fudic_look, la herramienta del MCP de Fudic: cada caso de un componente fotografiado, junto al último aspecto aprobado. Sus argumentos y una llamada real con su respuesta.">
@@ -50,11 +49,11 @@
 <p>Un botón que nunca se aprobó, desde un agente:</p>
 
 <ui-code>
-<pre><code>fudic_look &#123; "piece": "src/components/shop-button" &#125;</code></pre>
+<pre translate="no"><code>fudic_look &#123; "piece": "src/components/shop-button" &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "piece": "src/components/shop-button/shop-button.fud",
   "look": "none",
   "hash": "adb1110ddcd3",
@@ -94,4 +93,4 @@
   <li>Las capturas quedan en <code>.fudic/looks/&lt;tag&gt;/&lt;hash&gt;/</code>, que git ignora. El hash es de los ficheros que pueden cambiar cómo se dibuja, nunca de los píxeles.</li>
 </ul>
 
-@render pager(prev: "/mcp/tools/preview", prevTitle: "fudic_preview", next: "/mcp/tools/record", nextTitle: "fudic_record")
+@render pager(prev: "/mcp/tools/preview", prevTitle: @t("fudic_preview"), next: "/mcp/tools/record", nextTitle: @t("fudic_record"))

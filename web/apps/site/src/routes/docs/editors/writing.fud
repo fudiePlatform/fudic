@@ -6,7 +6,6 @@
 <head>
   <title>Escribir con el editor · Fudic</title>
   <meta name="description" content="El editor lee un .fud como un solo lenguaje: los tipos llegan al markup, cada componente se explica al pasar el ratón y la bombilla arregla lo que se puede arreglar.">
-  <link rel="canonical" href="https://fudic.dev/docs/editors/writing">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Escribir con el editor · Fudic">
   <meta property="og:description" content="Un .fud, un solo lenguaje: tipos, componentes y arreglos rápidos.">
@@ -44,7 +43,7 @@
 <p>Los datos de la página salen de su <code>.fudapi</code>, y el editor los conoce en el markup:</p>
 
 <ui-code>
-<pre><code>&lt;h1&gt;@@data.title&lt;/h1&gt;
+<pre translate="no"><code>&lt;h1&gt;@@data.title&lt;/h1&gt;
 @@foreach (const post of data.posts) key (post.slug) &#123;
   &lt;h2&gt;@@post.titel&lt;/h2&gt;
 &#125;</code></pre>
@@ -75,7 +74,7 @@
 <p>Dentro del <code>&lt;style&gt;</code> de un <code>.fud</code> funciona el completado estándar de CSS. Tras <code>var(--</code>, además, los tokens de tus hojas y de las de tus librerías, con su valor:</p>
 
 <ui-code>
-<pre><code>:host &#123;
+<pre translate="no"><code>:host &#123;
   padding: var(--space-m);
   color: var(--color-text);
 &#125;</code></pre>
@@ -154,4 +153,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/slot" target="_blank" rel="noopener"><code>&lt;slot&gt;</code></a>: los huecos que enseña la tarjeta de un componente.</li>
 </ul>
 
-@render pager(prev: "/docs/editors", prevTitle: "VS Code y compatibles", next: "/docs/editors/reference", nextTitle: "Snippets, órdenes y ajustes")
+@render pager(prev: "/docs/editors", prevTitle: @t("VS Code y compatibles"), next: "/docs/editors/reference", nextTitle: @t("Snippets, órdenes y ajustes"))

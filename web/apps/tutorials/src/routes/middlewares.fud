@@ -7,7 +7,6 @@
 <head>
   <title>Un middleware de login · Tutoriales de Fudic</title>
   <meta name="description" content="Escribe un middleware de Fudic que lee la cookie de sesión y deja el usuario en el ctx, protege una función con use auth y todas las de un fichero con chain y skip.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/middlewares">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Un middleware de login · Tutoriales de Fudic">
   <meta property="og:description" content="Un middleware que comprueba la sesión y deja el usuario en el ctx.">
@@ -55,19 +54,19 @@
 <p>Un middleware es código que envuelve a una llamada: hace algo antes, la deja seguir y puede hacer algo después. Los middlewares de una llamada forman su <strong>cadena</strong>. Crea la app, el contrato de la página de inicio y la cadena global:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud
 npx fudic add http</code></pre>
 </ui-code>
 
-<pre class="output"><code>Updated my-app
+<pre class="output" translate="no"><code>Updated my-app
   src/http.fudapi: the chain every server function goes through</code></pre>
 
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>fudic g api</code> le da su contrato y su código de servidor, y <code>fudic add http</code> escribe la cadena global:</p>
 
 <ui-code .path="src/http.fudapi">
-<pre><code># The global chain: csrf refuses a call another site's page makes with the user's cookies.
+<pre translate="no"><code># The global chain: csrf refuses a call another site's page makes with the user's cookies.
 chain
   use csrf</code></pre>
 </ui-code>
@@ -79,17 +78,17 @@ chain
 <p>Un middleware se declara en un <code>.fudapi</code>, en <code>src/middlewares/</code>, y su código va aparte. La CLI crea los dos ficheros:</p>
 
 <ui-code>
-<pre><code>npx fudic g middleware auth</code></pre>
+<pre translate="no"><code>npx fudic g middleware auth</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created middleware auth in my-app
+<pre class="output" translate="no"><code>Created middleware auth in my-app
   src/middlewares/auth.fudapi       the declaration: its halves, and what it adds to ctx
   src/server/middlewares/auth.ts    the server half: around the handler, it can refuse the call</code></pre>
 
 <p>Sin opciones, el middleware solo tiene mitad de servidor. Este deja en el <code>ctx</code> un <code>user</code>, que <code>adds</code> declara con su tipo:</p>
 
 <ui-code .path="src/middlewares/auth.fudapi">
-<pre><code># Who is calling. The server half reads the session cookie and leaves the user in ctx.
+<pre translate="no"><code># Who is calling. The server half reads the session cookie and leaves the user in ctx.
 middleware auth
   server
   adds
@@ -99,7 +98,7 @@ middleware auth
 <p>La mitad de servidor recibe el <code>ctx</code> y <code>next</code>, la llamada que envuelve. Sin cookie lanza <code>unauthorized</code>, un <code>401</code>, y con ella sigue con el usuario en el <code>ctx</code>:</p>
 
 <ui-code .path="src/server/middlewares/auth.ts">
-<pre><code>import &#123; unauthorized &#125; from '@@fudic/http';
+<pre translate="no"><code>import &#123; unauthorized &#125; from '@@fudic/http';
 import &#123; auth &#125; from 'fudic:middlewares/auth';
 
 auth.server((ctx, next) =&gt; &#123;
@@ -116,7 +115,7 @@ auth.server((ctx, next) =&gt; &#123;
 <p>Dos funciones: <code>login</code> pone la cookie, y <code>secret</code> solo responde a quien tiene sesión, porque lleva <code>use auth</code> debajo:</p>
 
 <ui-code .path="src/routes/index.fudapi">
-<pre><code># Signs in as `user`: the session cookie holds the name.
+<pre translate="no"><code># Signs in as `user`: the session cookie holds the name.
 post login
   user  str
 
@@ -129,7 +128,7 @@ get secret
 <p><code>setCookie</code>, de <code>@@fudic/http</code>, escribe la cookie en la respuesta. El handler de <code>secret</code> lee el usuario que dejó el middleware:</p>
 
 <ui-code .path="src/server/routes/index.ts">
-<pre><code>import &#123; setCookie &#125; from '@@fudic/http';
+<pre translate="no"><code>import &#123; setCookie &#125; from '@@fudic/http';
 import &#123; login, secret &#125; from 'fudic:routes/index';
 
 login.handle((ctx) =&gt; &#123;
@@ -142,7 +141,7 @@ secret.handle((ctx) =&gt; `The code is 42, $&#123;ctx.user&#125;.`);</code></pre
 <p>La página tiene un botón para cada una. El secreto se lee con una tarea, que pinta su valor o su error:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./index.fudapi"&gt;
 
 @@code &#123;
@@ -178,7 +177,7 @@ secret.handle((ctx) =&gt; `The code is 42, $&#123;ctx.user&#125;.`);</code></pre
 
 <p>Solo las funciones con <code>use auth</code> ven <code>ctx.user</code>. Quita esa línea de <code>secret</code> y guarda:</p>
 
-<pre class="output"><code>my-app   src/server/routes/index.ts:8:47 - error TS2339: Property 'user' does not exist on type 'SecretCtx'.
+<pre class="output" translate="no"><code>my-app   src/server/routes/index.ts:8:47 - error TS2339: Property 'user' does not exist on type 'SecretCtx'.
 my-app     8  secret.handle((ctx) =&gt; `The code is 42, $&#123;ctx.user&#125;.`);
 my-app                                                      ────
 my-app   the typecheck failed: 1 error in 1 file</code></pre>
@@ -190,7 +189,7 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
 <p>Si casi todas las funciones de un fichero necesitan sesión, ponlo una vez en la cadena del fichero, con <code>chain</code>, y quítaselo a la que no la necesita con <code>skip</code>:</p>
 
 <ui-code .path="src/routes/index.fudapi">
-<pre><code># Every function of this file asks who is calling.
+<pre translate="no"><code># Every function of this file asks who is calling.
 chain
   use auth
 
@@ -212,4 +211,4 @@ get secret
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/middlewares" target="_blank" rel="noopener">la solución de Un middleware de login, en GitHub</a>. Compara tu <code>auth.fudapi</code>, tu <code>src/server/middlewares/auth.ts</code> y tu <code>index.fudapi</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/server-types", prevTitle: "Tipos compartidos", next: "/tutorials/pipes", nextTitle: "Los pipes de Fudic, y uno propio")
+@render pager(prev: "/tutorials/server-types", prevTitle: @t("Tipos compartidos"), next: "/tutorials/pipes", nextTitle: @t("Los pipes de Fudic, y uno propio"))

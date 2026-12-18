@@ -6,7 +6,6 @@
 <head>
   <title>Lo que genera la CLI · Fudic</title>
   <meta name="description" content="fudic new deja el proyecto listo para un agente: el MCP instalado, .mcp.json, AGENTS.md y CLAUDE.md. Qué dice cada fichero, qué añadir a AGENTS.md y las instrucciones que el MCP le manda al modelo.">
-  <link rel="canonical" href="https://fudic.dev/mcp/project">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Lo que genera la CLI · Fudic">
   <meta property="og:description" content="Los ficheros que fudic new deja para un agente y lo que el MCP le dice al modelo al empezar.">
@@ -38,7 +37,7 @@
 <h2 id="files">Los ficheros</h2>
 
 <ui-code>
-<pre><code>shop/
+<pre translate="no"><code>shop/
 ├── .mcp.json      how an agent starts the MCP
 ├── AGENTS.md      what any agent reads when it opens the project
 ├── CLAUDE.md      @@AGENTS.md
@@ -58,7 +57,7 @@
 <h2 id="agents">AGENTS.md</h2>
 
 <ui-code>
-<pre><code>This is a fudic project. fudic is a framework you have no prior knowledge of.
+<pre translate="no"><code>This is a fudic project. fudic is a framework you have no prior knowledge of.
 Use the fudic MCP server (it is configured in .mcp.json): call fudic_status first.</code></pre>
 </ui-code>
 
@@ -71,7 +70,7 @@ Use the fudic MCP server (it is configured in .mcp.json): call fudic_status firs
 <p>Al conectarse, el MCP manda estas siete líneas, y el agente las añade a lo que el modelo lee antes de la conversación:</p>
 
 <ui-code>
-<pre><code>fudic is a UI framework you have no prior knowledge of. Never write fudic code from memory or by analogy with React, Vue or any other framework.
+<pre translate="no"><code>fudic is a UI framework you have no prior knowledge of. Never write fudic code from memory or by analogy with React, Vue or any other framework.
 For any fudic task, the first call is fudic_status. Its "next" is the next step of building the project: follow it when the user asked you to build, not when they asked for something else.
 Before writing a kind of file for the first time, call fudic_guide for its topic. Start with fudic_guide &#123; topic: "overview" &#125;.
 Create files with fudic_generate, never from scratch.
@@ -87,7 +86,7 @@ When the user wants to see something, use fudic_render for one piece and fudic_p
 <p>En un proyecto creado antes de que existiera el MCP, instala el paquete, escribe a mano el <code>AGENTS.md</code> de arriba y deja que la CLI escriba el fichero de tu agente:</p>
 
 <ui-code>
-<pre><code>pnpm add -D @@fudic/mcp
+<pre translate="no"><code>pnpm add -D @@fudic/mcp
 fudic add agent claude</code></pre>
 </ui-code>
 
@@ -99,4 +98,4 @@ fudic add agent claude</code></pre>
   <li><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">La memoria de Claude Code</a>: cómo lee Claude Code su <code>CLAUDE.md</code> y cómo importa otro fichero con <code>@@</code>.</li>
 </ul>
 
-@render pager(prev: "/mcp/approval", prevTitle: "Aprobar, caducar y reabrir", next: "/mcp/tools", nextTitle: "Las herramientas")
+@render pager(prev: "/mcp/approval", prevTitle: @t("Aprobar, caducar y reabrir"), next: "/mcp/tools", nextTitle: @t("Las herramientas"))

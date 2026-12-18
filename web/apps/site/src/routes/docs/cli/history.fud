@@ -6,7 +6,6 @@
 <head>
   <title>fudic history · Fudic</title>
   <meta name="description" content="fudic history dice si la aprobación de una pieza sigue valiendo y si sus tests y criterios pasaron con los ficheros como están.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/history">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic history · Fudic">
   <meta property="og:description" content="fudic history dice si la aprobación de una pieza sigue valiendo y si sus tests y criterios pasaron con los ficheros como están.">
@@ -36,7 +35,7 @@
 <p>Enseña lo que dice ahora el historial de una pieza: si su aprobación sigue valiendo y si sus tests y sus criterios pasaron con los ficheros como están.</p>
 
 <ui-code>
-<pre><code>fudic history &lt;piece&gt;</code></pre>
+<pre translate="no"><code>fudic history &lt;piece&gt;</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -66,7 +65,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic history src/components/shop-cart
+<pre translate="no"><code>fudic history src/components/shop-cart
 fudic history src/routes/blog --json</code></pre>
 </ui-code>
 
@@ -75,7 +74,7 @@ fudic history src/routes/blog --json</code></pre>
 <p>Una pieza recién creada:</p>
 
 <ui-code>
-<pre><code>fudic history src/components/shop-cart
+<pre translate="no"><code>fudic history src/components/shop-cart
 shop-cart  not approved · tests not run · spec not run</code></pre>
 </ui-code>
 
@@ -87,4 +86,4 @@ shop-cart  not approved · tests not run · spec not run</code></pre>
   <li><a href="/docs/testing/history#state">¿Sigue valiendo?</a>: cómo se calcula el estado.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/accept", prevTitle: "fudic accept", next: "/docs/tools/format", nextTitle: "El formateador")
+@render pager(prev: "/docs/cli/accept", prevTitle: @t("fudic accept"), next: "/docs/tools/format", nextTitle: @t("El formateador"))

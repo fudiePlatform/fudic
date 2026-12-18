@@ -6,7 +6,6 @@
 <head>
   <title>Historial y aprobación · Fudic</title>
   <meta name="description" content="El historial de cada pieza en Fudic: un .fudlog en git que solo crece. Guarda quién aprobó sus criterios, cómo salieron sus ejecuciones y qué aceptó el cliente, con un hash que dice si siguen valiendo. fudic approve, fudic accept y fudic history.">
-  <link rel="canonical" href="https://fudic.dev/docs/testing/history">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Historial y aprobación · Fudic">
   <meta property="og:description" content="Quién aprobó los criterios de una pieza, y si esa aprobación sigue valiendo.">
@@ -38,7 +37,7 @@
 <h2 id="fudlog">El <code>.fudlog</code></h2>
 
 <ui-code>
-<pre><code>2026-11-20T10:20Z d4e5f6a approved    by ana  spec 3 hash 2b8f3c91aa04
+<pre translate="no"><code>2026-11-20T10:20Z d4e5f6a approved    by ana  spec 3 hash 2b8f3c91aa04
 2026-11-20T10:48Z 7f6e5d4 spec_run    fail 2/3  hash 4471a0c2be6d  marks-the-tab
 2026-11-20T10:52Z 3c2b1a0 spec_run    pass 3/3  hash 5e7a90c3d211
 2026-11-21T09:15Z 9d8c7b6 accepted    by ana  "Approved in the demo"  tag accepted/app-tabs/2026-11-21</code></pre>
@@ -51,7 +50,7 @@
 <p>Los criterios son el acuerdo de lo que la pieza tiene que hacer. Quien los revisa los aprueba:</p>
 
 <ui-code>
-<pre><code>fudic approve src/components/app-tabs</code></pre>
+<pre translate="no"><code>fudic approve src/components/app-tabs</code></pre>
 </ui-code>
 
 <p>Apunta tu nombre de git y el hash del <code>.fudspec</code> y su fixture. Si el <code>.fudspec</code> o su fixture cambian después, la aprobación caduca: un criterio nuevo, o uno que se relaja para que pase, vuelve a necesitar el visto bueno.</p>
@@ -59,7 +58,7 @@
 <h2 id="accept">La aceptación del cliente</h2>
 
 <ui-code>
-<pre><code>fudic accept src/components/app-tabs "Approved in the demo"</code></pre>
+<pre translate="no"><code>fudic accept src/components/app-tabs "Approved in the demo"</code></pre>
 </ui-code>
 
 <p>Apunta lo que dijo el cliente y etiqueta el commit en que estás, <code>accepted/app-tabs/2026-11-21</code>. Meses después se sabe qué versión exacta se aceptó.</p>
@@ -67,11 +66,11 @@
 <h2 id="state">¿Sigue valiendo?</h2>
 
 <ui-code>
-<pre><code>fudic history src/components/app-tabs</code></pre>
+<pre translate="no"><code>fudic history src/components/app-tabs</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>app-tabs  approved by ana (valid) · tests not run · spec pass 3/3 · accepted accepted/app-tabs/2026-11-21</code></pre>
+<pre translate="no"><code>app-tabs  approved by ana (valid) · tests not run · spec pass 3/3 · accepted accepted/app-tabs/2026-11-21</code></pre>
 </ui-code>
 
 <p>Una ejecución vale mientras no cambie nada de lo que puede cambiar su resultado: el <code>.fud</code> y sus hermanos (<code>.fudspec</code>, fixture, test, <code>.fudapi</code>), los <code>.fud</code> que enlaza y los módulos del proyecto que importa. Si algo cambia, sale como <code>stale (was pass)</code>: el verde ya no dice nada de los ficheros de ahora.</p>
@@ -86,4 +85,4 @@
   <li><strong>Una línea que no se entiende</strong> es un aviso, <a href="/docs/reference/diagnostics/FUD1220"><code>FUD1220</code></a>, y se salta.</li>
 </ul>
 
-@render pager(prev: "/docs/testing/unit", prevTitle: "Tests unitarios", next: "/docs/terms", nextTitle: "Tus propios pasos")
+@render pager(prev: "/docs/testing/unit", prevTitle: @t("Tests unitarios"), next: "/docs/terms", nextTitle: @t("Tus propios pasos"))

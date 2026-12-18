@@ -6,7 +6,6 @@
 <head>
   <title>Vienes de React · Fudic</title>
   <meta name="description" content="De React a Fudic: JSX, hooks, Context, Suspense y las rutas de Next.js, cada uno con su equivalente en Fudic y su capítulo. Lo que cambia y el mismo componente escrito en los dos.">
-  <link rel="canonical" href="https://fudic.dev/docs/coming-from/react">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Vienes de React · Fudic">
   <meta property="og:description" content="JSX, hooks, Context y Next.js, traducidos a Fudic.">
@@ -79,7 +78,7 @@
 <p>Un contador que empieza en el valor de una prop y avisa al pasar de diez. En React:</p>
 
 <ui-code .path="Counter.tsx">
-<pre><code>import &#123; useState &#125; from "react";
+<pre translate="no"><code>import &#123; useState &#125; from "react";
 
 export function Counter(&#123; start = 0 &#125;: &#123; start?: number &#125;) &#123;
   const [count, setCount] = useState(start);
@@ -97,7 +96,7 @@ export function Counter(&#123; start = 0 &#125;: &#123; start?: number &#125;) &
 <p>En Fudic:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; computed, signal &#125; from "@@fudic/core";
 
   const &#123; start = 0 &#125; = props&lt;&#123; start?: number &#125;&gt;();
@@ -142,4 +141,4 @@ export function Counter(&#123; start = 0 &#125;: &#123; start?: number &#125;) &
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a" target="_blank" rel="noopener"><code>&lt;a&gt;</code></a>: con lo que se navega, sin router.</li>
 </ul>
 
-@render pager(prev: "/docs/coming-from", prevTitle: "Vienes de otro framework", next: "/docs/coming-from/angular", nextTitle: "Vienes de Angular")
+@render pager(prev: "/docs/coming-from", prevTitle: @t("Vienes de otro framework"), next: "/docs/coming-from/angular", nextTitle: @t("Vienes de Angular"))

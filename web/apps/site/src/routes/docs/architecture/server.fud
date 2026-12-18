@@ -6,7 +6,6 @@
 <head>
   <title>La frontera con el servidor · Fudic</title>
   <meta name="description" content="La arquitectura de la frontera entre el navegador y el servidor en Fudic: un contrato .fudapi del que salen los dos lados, un contenedor de dependencias por petición y otro por página, llamadas binarias firmadas y el viaje completo de un formulario.">
-  <link rel="canonical" href="https://fudic.dev/docs/architecture/server">
   <meta property="og:type" content="article">
   <meta property="og:title" content="La frontera con el servidor · Fudic">
   <meta property="og:description" content="Un contrato del que salen los dos lados, y dos lados que solo se pasan valores.">
@@ -106,4 +105,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie" target="_blank" rel="noopener"><code>Set-Cookie</code></a>: qué hacen <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/architecture/hydration", prevTitle: "Cuándo despierta un componente", next: "/docs/template-syntax", nextTitle: "Sintaxis de plantillas")
+@render pager(prev: "/docs/architecture/hydration", prevTitle: @t("Cuándo despierta un componente"), next: "/docs/template-syntax", nextTitle: @t("Sintaxis de plantillas"))

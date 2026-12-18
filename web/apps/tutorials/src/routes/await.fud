@@ -8,7 +8,6 @@
 <head>
   <title>Esperar datos con &#64;await · Tutoriales de Fudic</title>
   <meta name="description" content="Envía la página de Fudic antes de tener todos sus datos: cada bloque &#64;await se pinta cuando llega el suyo, en orden, con &#64;catch para los errores y sin JavaScript.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/await">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Esperar datos con &#64;await · Tutoriales de Fudic">
   <meta property="og:description" content="La página sale en cuanto tiene lo rápido, y cada &#64;await se pinta cuando llega su dato.">
@@ -54,7 +53,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -66,10 +65,10 @@ npx fudic dev</code></pre>
 <p>Los datos de una página los da su servidor. En otra terminal, dentro de <code>my-app</code>, genéraselo a la página de inicio:</p>
 
 <ui-code>
-<pre><code>npx fudic g api src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
 
-<pre class="output"><code>  create  src/routes/index.fudapi
+<pre class="output" translate="no"><code>  create  src/routes/index.fudapi
   create  src/server/routes/index.ts
   modify  src/routes/index.fud
   modify  package.json
@@ -78,7 +77,7 @@ npx fudic dev</code></pre>
 <p>La CLI crea el contrato de los datos (<code>index.fudapi</code>), el código que los calcula (<code>src/server/routes/index.ts</code>), enlaza el contrato desde la página, añade <code>@@fudic/http</code> al <code>package.json</code> y lo instala. Sustituye el contrato por este:</p>
 
 <ui-code .path="src/routes/index.fudapi">
-<pre><code># The data of the page, read on the server: its handler is in src/server/routes/index.ts.
+<pre translate="no"><code># The data of the page, read on the server: its handler is in src/server/routes/index.ts.
 load ssr
   title  str
   stats  Stats  later
@@ -92,7 +91,7 @@ type Stats
 <p><code>later</code> marca un dato que puede llegar después que la página. Y el código, con dos datos lentos a propósito:</p>
 
 <ui-code .path="src/server/routes/index.ts">
-<pre><code>import &#123; notFound &#125; from '@@fudic/http';
+<pre translate="no"><code>import &#123; notFound &#125; from '@@fudic/http';
 import &#123; load &#125; from 'fudic:routes/index';
 
 /** A value that arrives after `ms` milliseconds. */
@@ -116,7 +115,7 @@ load.handle(() =&gt; (&#123;
 <p>Sustituye la página de inicio por esta:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./index.fudapi"&gt;
 
 &lt;head&gt;
@@ -132,7 +131,7 @@ load.handle(() =&gt; (&#123;
 
 <p>Recarga el navegador. <code>Dashboard</code> sale enseguida, y dos segundos después aparece debajo <code>87 of 120 users are active.</code> Leída como flujo, la respuesta llega así:</p>
 
-<pre class="output"><code>0.1s  &lt;h1&gt;Dashboard&lt;/h1&gt;
+<pre class="output" translate="no"><code>0.1s  &lt;h1&gt;Dashboard&lt;/h1&gt;
 2.1s  &lt;p&gt;87 of 120 users are active.&lt;/p&gt;</code></pre>
 
 <ul>
@@ -146,14 +145,14 @@ load.handle(() =&gt; (&#123;
 <p>Añade al final un bloque para las noticias, con su <code>@@catch</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>@@await data.news &#123;
+<pre translate="no"><code>@@await data.news &#123;
   &lt;p&gt;@@data.news&lt;/p&gt;
 &#125; @@catch (e) &#123;
   &lt;p role="alert"&gt;The news could not be loaded (@@e.status @@e.title).&lt;/p&gt;
 &#125;</code></pre>
 </ui-code>
 
-<pre class="output"><code>0.2s  &lt;h1&gt;Dashboard&lt;/h1&gt;
+<pre class="output" translate="no"><code>0.2s  &lt;h1&gt;Dashboard&lt;/h1&gt;
 2.2s  &lt;p&gt;87 of 120 users are active.&lt;/p&gt;
 3.2s  &lt;p role="alert"&gt;The news could not be loaded (404 Not Found).&lt;/p&gt;
 status 200</code></pre>
@@ -168,7 +167,7 @@ status 200</code></pre>
 <p>Pon el bloque de las noticias, el lento, encima del de las cifras:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;h1&gt;@@data.title&lt;/h1&gt;
+<pre translate="no"><code>&lt;h1&gt;@@data.title&lt;/h1&gt;
 
 @@await data.news &#123;
   &lt;p&gt;@@data.news&lt;/p&gt;
@@ -181,7 +180,7 @@ status 200</code></pre>
 &#125;</code></pre>
 </ui-code>
 
-<pre class="output"><code>0.2s  &lt;h1&gt;Dashboard&lt;/h1&gt;
+<pre class="output" translate="no"><code>0.2s  &lt;h1&gt;Dashboard&lt;/h1&gt;
 3.2s  &lt;p role="alert"&gt;The news could not be loaded (404 Not Found).&lt;/p&gt; &lt;p&gt;87 of 120 users are active.&lt;/p&gt;</code></pre>
 
 <p>Las cifras estaban listas a los dos segundos, pero ahora salen a los tres, junto a las noticias. Las promesas arrancan a la vez, y los bloques se pintan en el orden del documento: cada uno espera al anterior. Pon lo más lento al final, y deja los bloques como estaban.</p>
@@ -196,4 +195,4 @@ status 200</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/await" target="_blank" rel="noopener">la solución de Esperar datos con @@await, en GitHub</a>. Compara tu <code>index.fud</code> y tu <code>src/server/routes/index.ts</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/raw", prevTitle: "HTML sin escapar con @raw", next: "/tutorials/safe-urls", nextTitle: "URLs en atributos")
+@render pager(prev: "/tutorials/raw", prevTitle: @t("HTML sin escapar con @raw"), next: "/tutorials/safe-urls", nextTitle: @t("URLs en atributos"))

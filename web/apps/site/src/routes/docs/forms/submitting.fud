@@ -6,7 +6,6 @@
 <head>
   <title>Enviar al servidor · Fudic</title>
   <meta name="description" content="Cómo envía Fudic un formulario a una función de servidor con form:=, cómo lo valida el servidor y qué errores se quedan en el formulario.">
-  <link rel="canonical" href="https://fudic.dev/docs/forms/submitting">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Enviar al servidor · Fudic">
   <meta property="og:description" content="De un submit a ctx.form: el viaje de un formulario de Fudic hasta el servidor y de vuelta.">
@@ -40,7 +39,7 @@
 <h2 id="form-send"><code>form:=</code></h2>
 
 <ui-code>
-<pre><code>&lt;link rel="server" href="./login.fudapi"&gt;
+<pre translate="no"><code>&lt;link rel="server" href="./login.fudapi"&gt;
 
 &lt;form control=@@loginForm form:=@@login&gt;
   &lt;label for="user"&gt;User&lt;/label&gt;
@@ -57,7 +56,7 @@
 <p>En el <code>.fudapi</code>, la función recibe el formulario con <code>form</code>, en lugar de argumentos:</p>
 
 <ui-code>
-<pre><code>post login
+<pre translate="no"><code>post login
   form loginForm
 
 form loginForm
@@ -68,7 +67,7 @@ form loginForm
 <p>En el handler, el formulario está en <code>ctx.form</code>, ya validado y con sus tipos:</p>
 
 <ui-code>
-<pre><code>import &#123; redirect &#125; from "@@fudic/http";
+<pre translate="no"><code>import &#123; redirect &#125; from "@@fudic/http";
 import &#123; login &#125; from "fudic:routes/login";
 
 login.handle((ctx) =&gt; &#123;
@@ -97,7 +96,7 @@ login.handle((ctx) =&gt; &#123;
 <p>Un error propio del handler se declara en la función con <code>fails</code>, con su status y su texto:</p>
 
 <ui-code>
-<pre><code>put save
+<pre translate="no"><code>put save
   form personForm
   fails reserved 409 "That name is reserved."</code></pre>
 </ui-code>
@@ -126,4 +125,4 @@ login.handle((ctx) =&gt; &#123;
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/422" target="_blank" rel="noopener"><code>422 Unprocessable Content</code></a>: los datos llegan, pero no cumplen las reglas.</li>
 </ul>
 
-@render pager(prev: "/docs/forms/validation", prevTitle: "Validación y validez", next: "/docs/forms/events", nextTitle: "Resultado y error")
+@render pager(prev: "/docs/forms/validation", prevTitle: @t("Validación y validez"), next: "/docs/forms/events", nextTitle: @t("Resultado y error"))

@@ -6,7 +6,6 @@
 <head>
   <title>fudic_guide · Fudic</title>
   <meta name="description" content="fudic_guide, la herramienta del MCP de Fudic: un tema de la guía, o un código de diagnóstico explicado. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/guide">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_guide · Fudic">
   <meta property="og:description" content="fudic_guide, la herramienta del MCP de Fudic: un tema de la guía, o un código de diagnóstico explicado. Sus argumentos y una llamada real con su respuesta.">
@@ -47,11 +46,11 @@
 <h2 id="example">Ejemplo</h2>
 
 <ui-code>
-<pre><code>fudic_guide &#123; "topic": "FUD0907" &#125;</code></pre>
+<pre translate="no"><code>fudic_guide &#123; "topic": "FUD0907" &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "topic": "FUD0907",
   "related": [
     "components",
@@ -87,4 +86,4 @@
 </table>
 <p>La guía está en inglés, como todo lo que el MCP le dice al modelo.</p>
 
-@render pager(prev: "/mcp/tools/status", prevTitle: "fudic_status", next: "/mcp/tools/new", nextTitle: "fudic_new")
+@render pager(prev: "/mcp/tools/status", prevTitle: @t("fudic_status"), next: "/mcp/tools/new", nextTitle: @t("fudic_new"))

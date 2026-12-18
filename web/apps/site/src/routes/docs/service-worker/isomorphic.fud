@@ -7,7 +7,6 @@
 <head>
   <title>Render isomórfico · Fudic</title>
   <meta name="description" content="El render isomórfico de Fudic: el mismo código de cada página pinta al construir, en el servidor y en el Service Worker. Qué parte del &#64;code se ejecuta al pintar y qué se queda en el navegador o en el servidor.">
-  <link rel="canonical" href="https://fudic.dev/docs/service-worker/isomorphic">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Render isomórfico · Fudic">
   <meta property="og:description" content="El mismo código pinta al construir, en el servidor y en el Service Worker.">
@@ -53,7 +52,7 @@
 <p>El compilador separa del <code>@@code</code> lo que el HTML muestra: las props, los signals y los <code>computed</code> que aparecen en el markup, junto con todo lo que estos usan, y los servicios de <code>inject</code> y <code>provide</code>. Solo eso se ejecuta al pintar. Lo demás se queda para el navegador:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal, computed, effect &#125; from "@@fudic/core";
 
   const count = signal(1);                       // painted: runs everywhere
@@ -100,4 +99,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" target="_blank" rel="noopener">Service Worker API</a>: donde ocurre el tercero.</li>
 </ul>
 
-@render pager(prev: "/docs/service-worker/caching", prevTitle: "Datos y páginas en caché", next: "/docs/service-worker/headers", nextTitle: "Las cabeceras del Service Worker")
+@render pager(prev: "/docs/service-worker/caching", prevTitle: @t("Datos y páginas en caché"), next: "/docs/service-worker/headers", nextTitle: @t("Las cabeceras del Service Worker"))

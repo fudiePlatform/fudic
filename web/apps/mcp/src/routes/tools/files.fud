@@ -6,7 +6,6 @@
 <head>
   <title>fudic_files · Fudic</title>
   <meta name="description" content="fudic_files, la herramienta del MCP de Fudic: los ficheros del proyecto. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/files">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_files · Fudic">
   <meta property="og:description" content="fudic_files, la herramienta del MCP de Fudic: los ficheros del proyecto. Sus argumentos y una llamada real con su respuesta.">
@@ -46,11 +45,11 @@
 <h2 id="example">Ejemplo</h2>
 
 <ui-code>
-<pre><code>fudic_files &#123; "under": "src" &#125;</code></pre>
+<pre translate="no"><code>fudic_files &#123; "under": "src" &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "files": [
     "src/browser/.gitkeep",
     "src/components/shop-button/shop-button.fixture.ts",
@@ -62,4 +61,4 @@
 &#125;</code></pre>
 </ui-code>
 
-@render pager(prev: "/mcp/tools/record", prevTitle: "fudic_record", next: "/mcp/tools/read", nextTitle: "fudic_read")
+@render pager(prev: "/mcp/tools/record", prevTitle: @t("fudic_record"), next: "/mcp/tools/read", nextTitle: @t("fudic_read"))

@@ -6,7 +6,6 @@
 <head>
   <title>Resultado y error · Fudic</title>
   <meta name="description" content="fudic:result y fudic:error, los dos eventos de un formulario de Fudic: llevan lo que respondió el servidor, con su tipo, y cruzan el shadow DOM hasta la página.">
-  <link rel="canonical" href="https://fudic.dev/docs/forms/events">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Resultado y error · Fudic">
   <meta property="og:description" content="Dos eventos que cruzan el shadow DOM: la página se entera de lo que el servidor respondió.">
@@ -44,7 +43,7 @@
 <h2 id="result"><code>fudic:result</code></h2>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   function done(person: Person) &#123;
     notice.set(`Saved with id $&#123;person.id&#125;.`);
     personForm.$reset();
@@ -61,7 +60,7 @@
 <h2 id="error"><code>fudic:error</code></h2>
 
 <ui-code>
-<pre><code>&lt;form control=@@personForm form:=@@save @@fudic:error=@@failed&gt;</code></pre>
+<pre translate="no"><code>&lt;form control=@@personForm form:=@@save @@fudic:error=@@failed&gt;</code></pre>
 </ui-code>
 
 <p><code>failed</code> recibe un <code>Error</code>. Si el error viene del servidor, es un <code>HttpError</code>, con su <code>status</code>. Un <code>@@fudic:error</code> recoge el error y la página se queda donde está. Si nadie lo recoge, el error lleva a la página de error de su <code>status</code>. Un manejador escrito a mano con <code>addEventListener</code> lo recoge llamando a <code>event.preventDefault()</code>.</p>
@@ -71,7 +70,7 @@
 <p>Los dos eventos son <a href="https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent" target="_blank" rel="noopener"><code>CustomEvent</code></a> estándar que salen del componente y suben por la página. Así, la página que usa un componente con un formulario se entera de lo que respondió el servidor sin que el componente haga nada:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   const people = signal(data.users);
 
   function added(person: Person) &#123;
@@ -95,4 +94,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/composed" target="_blank" rel="noopener"><code>Event.composed</code></a>: cómo un evento sale de un shadow root.</li>
 </ul>
 
-@render pager(prev: "/docs/forms/submitting", prevTitle: "Enviar al servidor", next: "/docs/forms/files", nextTitle: "Ficheros")
+@render pager(prev: "/docs/forms/submitting", prevTitle: @t("Enviar al servidor"), next: "/docs/forms/files", nextTitle: @t("Ficheros"))

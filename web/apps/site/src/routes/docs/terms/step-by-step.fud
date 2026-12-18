@@ -6,7 +6,6 @@
 <head>
   <title>Preparar y actuar · Fudic</title>
   <meta name="description" content="Un given propio prepara el navegador antes de abrir la página, como entrar con un usuario. Un when propio hace lo que haría el usuario y espera a que la página responda con ctx.act.">
-  <link rel="canonical" href="https://fudic.dev/docs/terms/step-by-step">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Preparar y actuar · Fudic">
   <meta property="og:description" content="Un given y un when propios, con lo que trae de nuevo cada uno.">
@@ -39,7 +38,7 @@
 <p>La misma tienda, ahora con un usuario que ha entrado y un libro que se añade por su nombre:</p>
 
 <ui-code .path="src/routes/shop.fudspec">
-<pre><code>page /shop
+<pre translate="no"><code>page /shop
 
 criterion adding-a-book
   given
@@ -52,7 +51,7 @@ criterion adding-a-book
 </ui-code>
 
 <ui-code>
-<pre><code>fudic g term given signed-in-as --param user:token
+<pre translate="no"><code>fudic g term given signed-in-as --param user:token
 fudic g term when add-to-cart --param product:string</code></pre>
 </ui-code>
 
@@ -63,7 +62,7 @@ fudic g term when add-to-cart --param product:string</code></pre>
 <p>La tienda sabe quién ha entrado por la cookie <code>session</code>. <code>signed-in-as</code> la pone en el navegador, y cuando la página se abre ya viaja con la primera petición:</p>
 
 <ui-code .path="fudic/terms/given/signed-in-as.js">
-<pre><code>export const meta = &#123;
+<pre translate="no"><code>export const meta = &#123;
   name: 'signed-in-as',
   block: 'given',
   params: [
@@ -88,7 +87,7 @@ export async function run(ctx, &#123; user &#125;) &#123;
 <p>Un <code>when</code> hace el gesto dentro de <code>ctx.act</code>. Así Fudic espera a que la página termine de responder antes del paso siguiente:</p>
 
 <ui-code .path="fudic/terms/when/add-to-cart.js">
-<pre><code>export const meta = &#123;
+<pre translate="no"><code>export const meta = &#123;
   name: 'add-to-cart',
   block: 'when',
   params: [
@@ -107,18 +106,18 @@ export async function run(ctx, &#123; product &#125;) &#123;
 
 <p>La referencia al botón está aquí y no en cada criterio. Si el botón cambia de texto, se cambia esta línea. <code>ctx.act</code> recibe el elemento y el gesto, y espera a las peticiones que lanza el clic, al código que pinta el resultado y a que el componente se active si era su primer clic.</p>
 
-<pre class="output"><code>page-shop
+<pre class="output" translate="no"><code>page-shop
   ✓ adding-a-book  1207 ms</code></pre>
 
 <h2 id="failing">Cuando no puede hacer su trabajo</h2>
 
 <p>Un <code>given</code> o un <code>when</code> que no puede hacer su trabajo para el criterio en ese paso. Si devuelve <code>pass: false</code>, el criterio falla con la evidencia del paso. Si lanza un error, el criterio no puede terminar. Con <code>add-to-cart "Emma"</code>, un libro que la tienda no tiene, el clic espera 5 segundos al botón y lanza:</p>
 
-<pre class="output"><code>page-shop
+<pre class="output" translate="no"><code>page-shop
   ! adding-a-book  5967 ms
       when the user adds "Emma" to the cart
         error: locator.evaluate: Timeout 5000ms exceeded.</code></pre>
 
 <p>El <code>!</code> marca un criterio que no pudo terminar. Un <code>✗</code> es un <code>then</code> que no se cumplió.</p>
 
-@render pager(prev: "/docs/terms", prevTitle: "Tus propios pasos", next: "/docs/terms/bench", nextTitle: "Lo que comparten tus términos")
+@render pager(prev: "/docs/terms", prevTitle: @t("Tus propios pasos"), next: "/docs/terms/bench", nextTitle: @t("Lo que comparten tus términos"))

@@ -6,7 +6,6 @@
 <head>
   <title>fudic accept · Fudic</title>
   <meta name="description" content="fudic accept deja constancia en el .fudlog de que el cliente aceptó una pieza, y etiqueta el commit.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/accept">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic accept · Fudic">
   <meta property="og:description" content="fudic accept deja constancia en el .fudlog de que el cliente aceptó una pieza, y etiqueta el commit.">
@@ -36,7 +35,7 @@
 <p>Apunta que el cliente aceptó una pieza en el <code>.fudlog</code> de esa pieza. Además, etiqueta el commit en el que estás como <code>accepted/&lt;name&gt;/&lt;date&gt;</code>.</p>
 
 <ui-code>
-<pre><code>fudic accept &lt;piece&gt; "&lt;text&gt;"</code></pre>
+<pre translate="no"><code>fudic accept &lt;piece&gt; "&lt;text&gt;"</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -67,7 +66,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic accept src/components/shop-cart "Client accepted it"
+<pre translate="no"><code>fudic accept src/components/shop-cart "Client accepted it"
 fudic accept src/routes/blog "Approved in the demo" --dry-run</code></pre>
 </ui-code>
 
@@ -81,4 +80,4 @@ fudic accept src/routes/blog "Approved in the demo" --dry-run</code></pre>
   <li><a href="/docs/testing/history#accept">La aceptación del cliente</a>: qué queda en el <code>.fudlog</code> y en git.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/approve", prevTitle: "fudic approve", next: "/docs/cli/history", nextTitle: "fudic history")
+@render pager(prev: "/docs/cli/approve", prevTitle: @t("fudic approve"), next: "/docs/cli/history", nextTitle: @t("fudic history"))

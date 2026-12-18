@@ -7,7 +7,6 @@
 <head>
   <title>Trabajar con el MCP · Fudic</title>
   <meta name="description" content="Construye una app con Fudic hablando con un modelo: qué le dices, qué te pregunta, qué apruebas tú y qué frases lo devuelven al camino. El MCP de Fudic le enseña Fudic y comprueba cada paso.">
-  <link rel="canonical" href="https://fudic.dev/mcp/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Trabajar con el MCP · Fudic">
   <meta property="og:description" content="Qué le dices al modelo, qué te pregunta y qué apruebas tú, con el MCP de Fudic.">
@@ -45,7 +44,7 @@
 <p><a href="/docs/cli/new"><code>fudic new</code></a> crea el proyecto con el MCP ya instalado y configurado:</p>
 
 <ui-code>
-<pre><code>fudic new shop</code></pre>
+<pre translate="no"><code>fudic new shop</code></pre>
 </ui-code>
 
 <p>Abre tu agente en la carpeta <code>shop</code>. Un agente es el asistente de IA de tu editor o tu terminal, como Claude Code o Copilot. Con Claude Code no hay nada más que hacer. Con Copilot, Cursor, Codex u otro agente, copia el fichero de configuración que da <a href="/mcp/connect">Desde un agente</a>. También se puede trabajar <a href="/mcp/connect/chat">desde un chat</a>.</p>
@@ -115,4 +114,4 @@
   <li><a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md</a>: el fichero que leen los agentes al abrir un proyecto, y con el que <code>fudic new</code> les dice que usen el MCP.</li>
 </ul>
 
-@render pager(next: "/mcp/fudic", nextTitle: "Qué es Fudic")
+@render pager(next: "/mcp/fudic", nextTitle: @t("Qué es Fudic"))

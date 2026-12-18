@@ -6,7 +6,6 @@
 <head>
   <title>Las cachés del navegador · Fudic</title>
   <meta name="description" content="Las cachés del navegador en Fudic: la caché HTTP de los ficheros con hash, configurada en assets.headers; el runtime versionado y compartido; el Service Worker; y la bfcache para volver atrás sin recargar.">
-  <link rel="canonical" href="https://fudic.dev/docs/performance/caching">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Las cachés del navegador · Fudic">
   <meta property="og:description" content="La caché HTTP, el runtime versionado, el Service Worker y la bfcache.">
@@ -54,7 +53,7 @@
 <p>Las cabeceras de los ficheros estáticos se escriben en <code>assets.headers</code>, en la raíz de la app, por ruta. Una app nueva nace con este:</p>
 
 <ui-code>
-<pre><code>/**
+<pre translate="no"><code>/**
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff
 
@@ -81,7 +80,7 @@
 <p>El código de Fudic se publica en piezas, cada una en una URL con la versión y un hash de su paquete dentro:</p>
 
 <ui-code>
-<pre><code>/_fudic/0.0.1-689426ec/core/signal.js
+<pre translate="no"><code>/_fudic/0.0.1-689426ec/core/signal.js
 /_fudic/0.0.1-689426ec/core/hydrate.js
 /_fudic/0.0.1-5b9fd610/forms/bind-form.js</code></pre>
 </ui-code>
@@ -97,7 +96,7 @@
 <p>Una librería de componentes se publica igual que el runtime. El build la compila aparte, una vez, y la deja bajo <code>/_fudic/</code> con su versión y un hash de todo lo que contiene:</p>
 
 <ui-code>
-<pre><code>/_fudic/0.0.0-3f2a91c0/ui/h/ui-theme.js
+<pre translate="no"><code>/_fudic/0.0.0-3f2a91c0/ui/h/ui-theme.js
 /_fudic/0.0.0-3f2a91c0/ui/m/pipes/format.js</code></pre>
 </ui-code>
 
@@ -135,4 +134,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/pageshow_event" target="_blank" rel="noopener"><code>pageshow</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/pagehide_event" target="_blank" rel="noopener"><code>pagehide</code></a>: los eventos de ir y volver.</li>
 </ul>
 
-@render pager(prev: "/docs/performance", prevTitle: "Qué la hace rápida", next: "/docs/performance/lighthouse", nextTitle: "Medir con Lighthouse")
+@render pager(prev: "/docs/performance", prevTitle: @t("Qué la hace rápida"), next: "/docs/performance/lighthouse", nextTitle: @t("Medir con Lighthouse"))

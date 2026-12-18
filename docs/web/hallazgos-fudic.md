@@ -3244,3 +3244,16 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   vista la quitaba con los demás globales (`compiler/test/semantic/view-portable.test.ts`,
   `language-server/test/acceptance/completion.test.ts`). Corrige la decisión 161 y el SDD-61, que
   solo la admitían en una prop.
+
+## 167. `@t("…")` en un `@render` es `FUD0895` si su texto lleva un paréntesis
+
+- **Qué pasó.** En la tarea 5.1, los títulos del paginador pasaron a `@t("…")`, y la build de los
+  tutoriales falló en cuatro páginas: `nextTitle: @t("Pintar valores con @(…)")` y
+  `@t("Plurales, moneda y t()")` dan `FUD0895` («an argument after a bare `@` is a name or a
+  path»). El compilador reconocía el camino tras `@` con una expresión regular que no admite
+  paréntesis dentro de la llamada, ni siquiera dentro de una cadena.
+- **Qué debería hacer.** Tras un `@` sin paréntesis, un nombre y su camino, cada tramo llamado o
+  no, con cualquier cosa dentro de la llamada: `@t("…(…)…")`, `@a.b(f(1)).c(g())`.
+- **Resuelto el 2026-12-18.** Los argumentos de cada llamada los lee el mismo balanceador que
+  `@( … )`, así que una cadena o una llamada anidada no cortan el camino; lo que siga a la
+  llamada sigue siendo `FUD0895` (`compiler/test/snippet/parser.test.ts`).

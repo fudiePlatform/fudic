@@ -7,7 +7,6 @@
 <head>
   <title>Sintaxis de plantillas · Fudic</title>
   <meta name="description" content="La sintaxis de plantillas de Fudic: HTML estándar con una sola marca, la &#64;, al estilo de Razor y con TypeScript. Las cuatro piezas de un proyecto y las vistas que se pintan en cualquier servidor.">
-  <link rel="canonical" href="https://fudic.dev/docs/template-syntax">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Sintaxis de plantillas · Fudic">
   <meta property="og:description" content="HTML estándar con una sola marca, la &#64;, al estilo de Razor y con TypeScript.">
@@ -38,7 +37,7 @@
 <p>Un fichero <code>.fud</code> es HTML estándar con una sola marca añadida: la <code>@@</code>. Donde hay una <code>@@</code> entra código; el resto es HTML y CSS, tal como los lee el navegador.</p>
 
 <ui-code>
-<pre><code>&lt;ul&gt;
+<pre translate="no"><code>&lt;ul&gt;
   @@foreach (const post of posts) key (post.id) &#123;
     &lt;li&gt;&lt;a href=@@post.url&gt;@@post.title&lt;/a&gt;&lt;/li&gt;
   &#125;
@@ -85,7 +84,7 @@
 </ul>
 
 <ui-code>
-<pre><code>&lt;myapp-badge&gt;
+<pre translate="no"><code>&lt;myapp-badge&gt;
   &lt;template shadowrootmode="open"&gt;
     &lt;span class="badge"&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/span&gt;
   &lt;/template&gt;
@@ -93,7 +92,7 @@
 </ui-code>
 
 <ui-code>
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 
 &lt;h1&gt;About us&lt;/h1&gt;</code></pre>
 </ui-code>
@@ -105,7 +104,7 @@
 <p>En la plantilla se pueden leer valores, compararlos, combinarlos y recorrer listas, pero solo se pueden llamar las funciones de una lista cerrada:</p>
 
 <ui-code>
-<pre><code>&lt;p&gt;@@(items().filter(i =&gt; i.done).length) done&lt;/p&gt;   ✓
+<pre translate="no"><code>&lt;p&gt;@@(items().filter(i =&gt; i.done).length) done&lt;/p&gt;   ✓
 &lt;p&gt;@@items().find(i =&gt; i.done).title&lt;/p&gt;             ✗ FUD1140</code></pre>
 </ui-code>
 
@@ -120,13 +119,13 @@
 <p>Esta línea de un <code>.fud</code>:</p>
 
 <ui-code>
-<pre><code>const done = computed(() =&gt; tasks().filter(t =&gt; t.done).length);</code></pre>
+<pre translate="no"><code>const done = computed(() =&gt; tasks().filter(t =&gt; t.done).length);</code></pre>
 </ui-code>
 
 <p>se traduciría así en C#:</p>
 
 <ui-code>
-<pre><code>var done = (double) tasks.Where(t =&gt; t.Done).ToList().Count;</code></pre>
+<pre translate="no"><code>var done = (double) tasks.Where(t =&gt; t.Done).ToList().Count;</code></pre>
 </ui-code>
 
 <ui-note .kind="important">
@@ -140,4 +139,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements" target="_blank" rel="noopener">Using custom elements</a>: por qué el tag de un componente lleva guion.</li>
 </ul>
 
-@render pager(prev: "/docs/architecture/server", prevTitle: "La frontera con el servidor", next: "/docs/template-syntax/components", nextTitle: "Componentes")
+@render pager(prev: "/docs/architecture/server", prevTitle: @t("La frontera con el servidor"), next: "/docs/template-syntax/components", nextTitle: @t("Componentes"))

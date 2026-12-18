@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate guide · Fudic</title>
   <meta name="description" content="fudic generate guide copia al proyecto todos los ficheros de la guía de estilos, para cambiarlos. Es lo mismo que fudic guide eject --all.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/guide">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate guide · Fudic">
   <meta property="og:description" content="fudic generate guide copia al proyecto todos los ficheros de la guía de estilos, para cambiarlos. Es lo mismo que fudic guide eject --all.">
@@ -36,7 +35,7 @@
 <p>Copia al proyecto todos los ficheros de <code>@@fudic/guide</code>, para cambiarlos. Es lo mismo que <a href="/docs/cli/guide"><code>fudic guide eject --all</code></a>: el proyecto sigue dependiendo de <code>@@fudic/guide</code>, y cada copia sustituye al fichero con el mismo nombre.</p>
 
 <ui-code>
-<pre><code>fudic generate guide</code></pre>
+<pre translate="no"><code>fudic generate guide</code></pre>
 </ui-code>
 
 <h2 id="options">Opciones</h2>
@@ -56,14 +55,14 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g guide
+<pre translate="no"><code>fudic g guide
 fudic g guide --project web</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
 
 <ui-code>
-<pre><code>fudic g guide --dry-run
+<pre translate="no"><code>fudic g guide --dry-run
 dry run — nothing written
   create  src/guide/tokens.css
   create  src/guide/document.css
@@ -84,4 +83,4 @@ dry run — nothing written
   <li><a href="/docs/styles/guide#eject">Hacer tuya una pieza</a>: qué cambia en la página y en los componentes.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/lib", prevTitle: "fudic generate lib", next: "/docs/cli/generate/service", nextTitle: "fudic generate service")
+@render pager(prev: "/docs/cli/generate/lib", prevTitle: @t("fudic generate lib"), next: "/docs/cli/generate/service", nextTitle: @t("fudic generate service"))

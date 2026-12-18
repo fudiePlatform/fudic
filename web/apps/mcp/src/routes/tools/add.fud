@@ -6,7 +6,6 @@
 <head>
   <title>fudic_add · Fudic</title>
   <meta name="description" content="fudic_add, la herramienta del MCP de Fudic: añade un módulo o una librería del workspace, como fudic add. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/add">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_add · Fudic">
   <meta property="og:description" content="fudic_add, la herramienta del MCP de Fudic: añade un módulo o una librería del workspace, como fudic add. Sus argumentos y una llamada real con su respuesta.">
@@ -52,11 +51,11 @@
 <p>Las reglas de un argumento, como <code>min-length</code>, son de <code>@@fudic/forms</code>:</p>
 
 <ui-code>
-<pre><code>fudic_add &#123; "module": "forms" &#125;</code></pre>
+<pre translate="no"><code>fudic_add &#123; "module": "forms" &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "command": "fudic add forms",
   "changes": [
     &#123;
@@ -84,4 +83,4 @@
 &#125;</code></pre>
 </ui-code>
 
-@render pager(prev: "/mcp/tools/generate", prevTitle: "fudic_generate", next: "/mcp/tools/check", nextTitle: "fudic_check")
+@render pager(prev: "/mcp/tools/generate", prevTitle: @t("fudic_generate"), next: "/mcp/tools/check", nextTitle: @t("fudic_check"))

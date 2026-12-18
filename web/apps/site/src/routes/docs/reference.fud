@@ -5,7 +5,6 @@
 <head>
   <title>La referencia · Fudic</title>
   <meta name="description" content="La API de cada paquete de Fudic que usa una app, miembro a miembro, y la gramática completa del .fudapi y del .fudspec.">
-  <link rel="canonical" href="https://fudic.dev/docs/reference">
   <meta property="og:type" content="article">
   <meta property="og:title" content="La referencia · Fudic">
   <meta property="og:description" content="Cada paquete de Fudic, miembro a miembro, y la gramática del .fudapi y del .fudspec.">
@@ -61,4 +60,4 @@
 
 <p>Cada código <code>FUDnnnn</code> que ves en el editor o en la terminal tiene su explicación en <a href="/docs/reference/diagnostics">Diagnósticos</a>, con un buscador.</p>
 
-@render pager(prev: "/docs/tools/format", prevTitle: "El formateador", next: "/docs/reference/core", nextTitle: "@fudic/core")
+@render pager(prev: "/docs/tools/format", prevTitle: @t("El formateador"), next: "/docs/reference/core", nextTitle: @t("@fudic/core"))

@@ -6,7 +6,6 @@
 <head>
   <title>El servidor · Fudic</title>
   <meta name="description" content="El servidor de Fudic: un Request entra y una Response sale, con el mismo código en desarrollo, en la preview y en producción, y cómo se monta en Node.">
-  <link rel="canonical" href="https://fudic.dev/docs/server/running">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El servidor · Fudic">
   <meta property="og:description" content="El mismo servidor en desarrollo, en la preview y en producción.">
@@ -39,7 +38,7 @@
 <p>El servidor de una app de Fudic, <code>@@fudic/server</code>, recibe un <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank" rel="noopener"><code>Request</code></a> estándar y devuelve una <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank" rel="noopener"><code>Response</code></a>, o <code>null</code> si la petición no es suya, por ejemplo la de un fichero estático:</p>
 
 <ui-code>
-<pre><code>import &#123; createServer &#125; from "@@fudic/server";
+<pre translate="no"><code>import &#123; createServer &#125; from "@@fudic/server";
 import &#123; staticPages &#125; from "@@fudic/server/node";
 import &#123; config, createApp &#125; from "./.fudic/edge/server.mjs";
 
@@ -75,7 +74,7 @@ const response = await server.fetch(request);</code></pre>
 <h2 id="serve"><code>serve</code>, en <code>fudic.json</code></h2>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "serve": &#123;
     "trustProxy": true,
     "uploads": &#123; "maxFileSize": "50mb", "maxFiles": 10 &#125;
@@ -101,4 +100,4 @@ const response = await server.fetch(request);</code></pre>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Forwarded" target="_blank" rel="noopener"><code>Forwarded</code></a>: la cabecera que lee <code>trustProxy</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/server/session", prevTitle: "Sesión y cookies", next: "/docs/routing", nextTitle: "Rutas por carpetas")
+@render pager(prev: "/docs/server/session", prevTitle: @t("Sesión y cookies"), next: "/docs/routing", nextTitle: @t("Rutas por carpetas"))

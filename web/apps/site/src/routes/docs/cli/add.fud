@@ -6,7 +6,6 @@
 <head>
   <title>fudic add · Fudic</title>
   <meta name="description" content="fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, una librería del workspace o un destino donde publicarlo, como cloudflare. fudic add agent configura el MCP para tu agente.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/add">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic add · Fudic">
   <meta property="og:description" content="fudic add añade a un proyecto un módulo opcional de Fudic, como di, forms, http o i18n, una librería del workspace o un destino donde publicarlo, como cloudflare. fudic add agent configura el MCP para tu agente.">
@@ -37,7 +36,7 @@
 <p>Añade un módulo opcional de Fudic, una librería del workspace o un destino donde publicar, a un proyecto que ya tienes. También lo instala. Con <code>agent</code>, configura el <a href="/mcp/">MCP de Fudic</a> para tu agente de código.</p>
 
 <ui-code>
-<pre><code>fudic add &lt;module&gt;</code></pre>
+<pre translate="no"><code>fudic add &lt;module&gt;</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -76,7 +75,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic add ui --project web
+<pre translate="no"><code>fudic add ui --project web
 fudic add i18n --locales es,en
 fudic add cloudflare --project admin --group shop
 fudic add agent cursor --only</code></pre>
@@ -85,7 +84,7 @@ fudic add agent cursor --only</code></pre>
 <h2 id="output">Lo que escribe</h2>
 
 <ui-code>
-<pre><code>fudic add i18n --locales es,en --dry-run
+<pre translate="no"><code>fudic add i18n --locales es,en --dry-run
 dry run — nothing written
   modify  package.json
   modify  fudic.json
@@ -118,7 +117,7 @@ dry run — nothing written
 <p>Un destino, en una app recién creada:</p>
 
 <ui-code>
-<pre><code>fudic add cloudflare --dry-run
+<pre translate="no"><code>fudic add cloudflare --dry-run
 dry run — nothing written
   modify  fudic.json
   create  wrangler.jsonc
@@ -161,7 +160,7 @@ dry run — nothing written
 <p><code>fudic new</code> deja el MCP configurado para Claude Code, en <code>.mcp.json</code>. Cada uno de los demás agentes lo busca en su propio fichero, y <code>fudic add agent</code> lo escribe en la raíz del proyecto, junto al <code>AGENTS.md</code>. Si el fichero ya existe, le añade el servidor de Fudic y deja los demás. Si ya hay otro agente configurado, lo dice:</p>
 
 <ui-code>
-<pre><code>fudic add agent cursor
+<pre translate="no"><code>fudic add agent cursor
 
 Configured the fudic MCP server for Cursor in .cursor/mcp.json
   turn the server on in Customize
@@ -184,4 +183,4 @@ Check it: ask the agent to call fudic_status</code></pre>
   <li><a href="/mcp/connect">Desde un agente</a>: el fichero de cada agente.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/sw", prevTitle: "fudic generate sw", next: "/docs/cli/dev", nextTitle: "fudic dev")
+@render pager(prev: "/docs/cli/generate/sw", prevTitle: @t("fudic generate sw"), next: "/docs/cli/dev", nextTitle: @t("fudic dev"))

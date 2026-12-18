@@ -5,7 +5,6 @@
 <head>
   <title>Vienes de otro framework · Fudic</title>
   <meta name="description" content="Si trabajas con React, Angular, Vue o Web Components, casi todo lo de Fudic tiene un equivalente en lo que ya conoces. Una página por framework, con cada concepto traducido y enlazado a su capítulo.">
-  <link rel="canonical" href="https://fudic.dev/docs/coming-from">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Vienes de otro framework · Fudic">
   <meta property="og:description" content="React, Angular, Vue y Web Components, traducidos a Fudic concepto a concepto.">
@@ -62,4 +61,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements" target="_blank" rel="noopener">Using custom elements</a>: el tag propio de cada componente.</li>
 </ul>
 
-@render pager(prev: "/docs/getting-started", prevTitle: "Empezar con Fudic", next: "/docs/coming-from/react", nextTitle: "Vienes de React")
+@render pager(prev: "/docs/getting-started", prevTitle: @t("Empezar con Fudic"), next: "/docs/coming-from/react", nextTitle: @t("Vienes de React"))

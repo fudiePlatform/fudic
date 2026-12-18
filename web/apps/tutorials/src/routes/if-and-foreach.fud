@@ -8,7 +8,6 @@
 <head>
   <title>Condiciones y listas · Tutoriales de Fudic</title>
   <meta name="description" content="Decide qué se pinta con &#64;if y pinta una lista con &#64;foreach en una plantilla de Fudic: la key de cada fila y lo que sale cuando la lista está vacía.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/if-and-foreach">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Condiciones y listas · Tutoriales de Fudic">
   <meta property="og:description" content="&#64;if para decidir qué se pinta, &#64;foreach para pintar una lista, con su key y su &#64;empty.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -65,7 +64,7 @@ npx fudic dev</code></pre>
 <p>Sustituye la página de inicio por esta:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 
 @@code &#123;
   const stock: number = 3;
@@ -95,7 +94,7 @@ npx fudic dev</code></pre>
 
 <ui-note>
   <p>El <code>: number</code> hace falta. Sin él, TypeScript da a <code>stock</code> el tipo exacto <code>3</code>, y la terminal rechaza la comparación con <code>0</code>:</p>
-  <pre class="output"><code>  my-app   src/routes/index.fud:13:6 - error TS2367: This comparison appears to be unintentional because the types '3' and '0' have no overlap.
+  <pre class="output" translate="no"><code>  my-app   src/routes/index.fud:13:6 - error TS2367: This comparison appears to be unintentional because the types '3' and '0' have no overlap.
   my-app     13  @@if (stock === 0) &#123;
   my-app              ───────────
   my-app   the typecheck failed: 1 error in 1 file</code></pre>
@@ -108,13 +107,13 @@ npx fudic dev</code></pre>
 <p>Añade la lista de tareas al <code>@@code</code>, debajo de <code>stock</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>  const tasks = ["Buy bread", "Call Ana", "Write the report"];</code></pre>
+<pre translate="no"><code>  const tasks = ["Buy bread", "Call Ana", "Write the report"];</code></pre>
 </ui-code>
 
 <p>Y al final de la página, un <code>@@foreach</code> que pinta una fila por tarea:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;ul&gt;
+<pre translate="no"><code>&lt;ul&gt;
   @@foreach (const task of tasks) &#123;
     &lt;li&gt;@@task&lt;/li&gt;
   &#125;
@@ -123,7 +122,7 @@ npx fudic dev</code></pre>
 
 <p>Al guardar, la terminal de <code>fudic dev</code> lo rechaza:</p>
 
-<pre class="output"><code>  my-app   src/routes/index.fud:23:12 - error FUD0540: a loop must declare 'key (…)'
+<pre class="output" translate="no"><code>  my-app   src/routes/index.fud:23:12 - error FUD0540: a loop must declare 'key (…)'
   my-app     23    @@foreach (const task of tasks) &#123;
   my-app                    ─────────────────────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD0540
@@ -132,10 +131,10 @@ npx fudic dev</code></pre>
 <p>Todo bucle de Fudic dice cómo se identifica cada fila. Si la lista cambia, Fudic conserva, mueve o quita cada fila por su key, en vez de rehacer la lista entera y perder el foco o lo escrito. Aquí cada tarea es distinta, así que la propia tarea sirve de key. En el editor, la bombilla lo escribe por ti con «Add key (task)»:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>  @@foreach (const task of tasks) key (task) &#123;</code></pre>
+<pre translate="no"><code>  @@foreach (const task of tasks) key (task) &#123;</code></pre>
 </ui-code>
 
-<pre class="output"><code>Only 3 left.
+<pre class="output" translate="no"><code>Only 3 left.
 • Buy bread
 • Call Ana
 • Write the report</code></pre>
@@ -147,7 +146,7 @@ npx fudic dev</code></pre>
 <p>Añade un <code>@@empty</code> detrás del bucle:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;ul&gt;
+<pre translate="no"><code>&lt;ul&gt;
   @@foreach (const task of tasks) key (task) &#123;
     &lt;li&gt;@@task&lt;/li&gt;
   &#125; @@empty &#123;
@@ -159,10 +158,10 @@ npx fudic dev</code></pre>
 <p>Para verlo, vacía la lista:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>  const tasks: string[] = [];</code></pre>
+<pre translate="no"><code>  const tasks: string[] = [];</code></pre>
 </ui-code>
 
-<pre class="output"><code>Only 3 left.
+<pre class="output" translate="no"><code>Only 3 left.
 • Nothing to do.</code></pre>
 
 <p>El bloque de <code>@@empty</code> se pinta solo si la lista no tiene ninguna fila, y entonces se pinta solo él. Deja luego las tres tareas como estaban.</p>
@@ -171,4 +170,4 @@ npx fudic dev</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/if-and-foreach" target="_blank" rel="noopener">la solución de Condiciones y listas, en GitHub</a>. Compara tu <code>index.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/expressions", prevTitle: "Pintar valores con @(…)", next: "/tutorials/props", nextTitle: "Pasar datos a un hijo")
+@render pager(prev: "/tutorials/expressions", prevTitle: @t("Pintar valores con @(…)"), next: "/tutorials/props", nextTitle: @t("Pasar datos a un hijo"))

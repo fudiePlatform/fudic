@@ -6,7 +6,6 @@
 <head>
   <title>task · Fudic</title>
   <meta name="description" content="task en Fudic: una función de servidor con su estado como signals (valor, en marcha, error, progreso), que cancela la búsqueda anterior y pone en fila los cambios.">
-  <link rel="canonical" href="https://fudic.dev/docs/server/task">
   <meta property="og:type" content="article">
   <meta property="og:title" content="task · Fudic">
   <meta property="og:description" content="Una función de servidor con su estado como signals.">
@@ -38,7 +37,7 @@
 <p>Una llamada con <code>await</code> devuelve el valor, pero la vista necesita más: saber si la llamada sigue en marcha, enseñar el error y evitar que una búsqueda vieja pise a la nueva. <code>task</code>, de <code>@@fudic/core</code>, envuelve una función y lleva todo eso como <a href="/docs/reactivity">signals</a>:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; task &#125; from "@@fudic/core";
 
   const saving = task(save);
@@ -64,7 +63,7 @@
 <p>El segundo argumento de <code>task</code> es una función que devuelve los argumentos de la llamada. La tarea llama sola cada vez que cambia un signal que lee esa función:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   const query = signal("");
   const found = task(search, () =&gt; (&#123; q: query() &#125;), &#123; initial: data.users &#125;);
 &#125;
@@ -82,7 +81,7 @@
 <p>Sin fuente, la tarea llama cuando se lo pides, con <code>run(args)</code>. <code>run</code> nunca lanza. Devuelve <code>&#123; ok: true, value &#125;</code> si sale bien, <code>&#123; ok: false, error &#125;</code> si falla y <code>&#123; ok: false &#125;</code>, sin <code>error</code>, si se canceló (<a href="/docs/reference/core#task-result"><code>TaskResult</code></a>). Así se escribe sin <code>try</code> un cambio optimista, el que se pinta antes de que responda el servidor:</p>
 
 <ui-code>
-<pre><code>async function activate(p: Person, active: boolean) &#123;
+<pre translate="no"><code>async function activate(p: Person, active: boolean) &#123;
   mark(p.id, active);                          // paint it first
   const r = await saving.run(&#123; id: p.id, active &#125;);
   if (!r.ok) mark(p.id, !active);              // undo it if the server says no
@@ -105,4 +104,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live" target="_blank" rel="noopener"><code>aria-live</code></a>: anunciar «Buscando…» a un lector de pantalla.</li>
 </ul>
 
-@render pager(prev: "/docs/server/functions", prevTitle: "Funciones de servidor", next: "/docs/server/middlewares", nextTitle: "Middlewares y cadena")
+@render pager(prev: "/docs/server/functions", prevTitle: @t("Funciones de servidor"), next: "/docs/server/middlewares", nextTitle: @t("Middlewares y cadena"))

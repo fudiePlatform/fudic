@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate lib · Fudic</title>
   <meta name="description" content="fudic generate lib crea una librería de componentes en el workspace. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/lib">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate lib · Fudic">
   <meta property="og:description" content="fudic generate lib crea una librería de componentes en el workspace. Todas sus opciones.">
@@ -37,7 +36,7 @@
 <p>Crea una librería en <code>libs/</code>, dentro del workspace. Una librería tiene componentes que tus apps usan, con lo necesario para probarlos. No se sirve.</p>
 
 <ui-code>
-<pre><code>fudic generate lib &lt;name&gt;</code></pre>
+<pre translate="no"><code>fudic generate lib &lt;name&gt;</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -70,14 +69,14 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g lib ui
+<pre translate="no"><code>fudic g lib ui
 fudic g lib forms --uses ui</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
 
 <ui-code>
-<pre><code>fudic g lib ui --dry-run
+<pre translate="no"><code>fudic g lib ui --dry-run
 dry run — nothing written
   create  libs/ui/package.json
   create  libs/ui/README.md
@@ -102,4 +101,4 @@ dry run — nothing written
   <li><a href="/docs/cli/add"><code>fudic add</code></a>: para que una app use la librería.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/app", prevTitle: "fudic generate app", next: "/docs/cli/generate/guide", nextTitle: "fudic generate guide")
+@render pager(prev: "/docs/cli/generate/app", prevTitle: @t("fudic generate app"), next: "/docs/cli/generate/guide", nextTitle: @t("fudic generate guide"))

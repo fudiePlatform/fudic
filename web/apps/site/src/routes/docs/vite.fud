@@ -6,7 +6,6 @@
 <head>
   <title>El plugin de Vite · Fudic</title>
   <meta name="description" content="&#64;fudic/vite: Vite sirve y empaqueta, Fudic compila los .fud. Sin opciones basta; con ellas se cambia la carpeta de rutas, el modo por defecto o el prerender.">
-  <link rel="canonical" href="https://fudic.dev/docs/vite">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El plugin de Vite · Fudic">
   <meta property="og:description" content="Vite sirve y empaqueta, Fudic compila los .fud.">
@@ -40,7 +39,7 @@
 <p><code>fudic new</code> deja este <code>vite.config.ts</code>, y no hace falta nada más:</p>
 
 <ui-code>
-<pre><code>import &#123; defineConfig &#125; from "vite";
+<pre translate="no"><code>import &#123; defineConfig &#125; from "vite";
 import &#123; fudic &#125; from "@@fudic/vite";
 
 export default defineConfig(&#123;
@@ -64,7 +63,7 @@ export default defineConfig(&#123;
 <p>Una app servida bajo <code>/admin/</code>:</p>
 
 <ui-code>
-<pre><code>export default defineConfig(&#123;
+<pre translate="no"><code>export default defineConfig(&#123;
   base: "/admin/",
   plugins: [fudic()],
 &#125;);</code></pre>
@@ -75,7 +74,7 @@ export default defineConfig(&#123;
 <h2 id="options">Las opciones</h2>
 
 <ui-code>
-<pre><code>fudic(&#123;
+<pre translate="no"><code>fudic(&#123;
   routesDir: "pages",
   prerender: true,
   paramFallback: "notFound",
@@ -110,4 +109,4 @@ export default defineConfig(&#123;
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/base" target="_blank" rel="noopener"><code>&lt;base&gt;</code></a>: el elemento estándar para la URL base de un documento. El <code>base</code> de Vite no lo usa: reescribe cada URL en el build.</li>
 </ul>
 
-@render pager(prev: "/docs/configuration/generated", prevTitle: "Lo que genera Fudic", next: "/docs/vite/dev", nextTitle: "En desarrollo")
+@render pager(prev: "/docs/configuration/generated", prevTitle: @t("Lo que genera Fudic"), next: "/docs/vite/dev", nextTitle: @t("En desarrollo"))

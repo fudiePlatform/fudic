@@ -7,7 +7,6 @@
 <head>
   <title>Atributos y propiedades · Fudic</title>
   <meta name="description" content="Atributos y propiedades en Fudic: atributos con expresión, clases, estilos en línea, propiedades del DOM, props de un componente, spread y resto.">
-  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/attributes-and-properties">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Atributos y propiedades · Fudic">
   <meta property="og:description" content="Atributos, clases, propiedades del DOM, props, spread y resto en Fudic.">
@@ -42,7 +41,7 @@
 <p>Un atributo toma su valor de una expresión con <code>@@</code>. Si el valor mezcla texto y expresión, va entre comillas:</p>
 
 <ui-code>
-<pre><code>&lt;img src=@@photo.url alt=@@photo.caption&gt;
+<pre translate="no"><code>&lt;img src=@@photo.url alt=@@photo.caption&gt;
 &lt;a href="/blog/@@post.slug"&gt;@@post.title&lt;/a&gt;
 &lt;button disabled=@@saving()&gt;Save&lt;/button&gt;</code></pre>
 </ui-code>
@@ -58,7 +57,7 @@
 <p>Para encender o apagar una clase se usa <code>class:name=@@condition</code>:</p>
 
 <ui-code>
-<pre><code>&lt;li class="item" class:done=@@task.done&gt;@@task.title&lt;/li&gt;</code></pre>
+<pre translate="no"><code>&lt;li class="item" class:done=@@task.done&gt;@@task.title&lt;/li&gt;</code></pre>
 </ui-code>
 
 <p>Fudic solo toca las clases que escribe él: las que añada otro código se respetan.</p>
@@ -72,7 +71,7 @@
 <p>Una propiedad de CSS que cambia con el estado se escribe con <code>style:propiedad=@@valor</code>:</p>
 
 <ui-code>
-<pre><code>&lt;li class="task" style:color=@@color&gt;@@task.title&lt;/li&gt;</code></pre>
+<pre translate="no"><code>&lt;li class="task" style:color=@@color&gt;@@task.title&lt;/li&gt;</code></pre>
 </ui-code>
 
 <p>En el servidor sale dentro del atributo <code>style</code>, detrás de lo que tenga escrito a mano, y en el navegador se cambia con <code>style.setProperty</code>. Con <code>null</code>, <code>undefined</code> o <code>false</code>, la propiedad se quita. Un valor con <code>url(…)</code>, <code>;</code> o llaves no se escribe, porque colaría otra regla o cargaría algo de fuera.</p>
@@ -89,7 +88,7 @@
 </ul>
 
 <ui-code>
-<pre><code>&lt;myapp-alert .text="Saved"&gt;&lt;/myapp-alert&gt;      @@* a string *@@
+<pre translate="no"><code>&lt;myapp-alert .text="Saved"&gt;&lt;/myapp-alert&gt;      @@* a string *@@
 &lt;myapp-pager .page=3 .loop=true&gt;&lt;/myapp-pager&gt;  @@* a number, a boolean *@@
 &lt;myapp-alert .text=@@message&gt;&lt;/myapp-alert&gt;     @@* an expression *@@</code></pre>
 </ui-code>
@@ -107,13 +106,13 @@
 <p id="spread"><strong>Spread</strong> pasa un objeto entero a un componente. Solo llegan las claves que el componente declara, y una prop escrita en el tag gana:</p>
 
 <ui-code>
-<pre><code>&lt;myapp-product ...product .badge="Sale"&gt;&lt;/myapp-product&gt;</code></pre>
+<pre translate="no"><code>&lt;myapp-product ...product .badge="Sale"&gt;&lt;/myapp-product&gt;</code></pre>
 </ui-code>
 
 <p id="rest"><strong>Resto</strong> recoge las props que no nombras, para pasarlas a otro elemento:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   const &#123; label, ...rest &#125; = props&lt;&#123;
     label: string;
     placeholder?: string;
@@ -139,4 +138,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/classList" target="_blank" rel="noopener"><code>Element.classList</code></a>: encender y apagar clases sin tocar las demás.</li>
 </ul>
 
-@render pager(prev: "/docs/template-syntax/await", prevTitle: "@await", next: "/docs/template-syntax/events", nextTitle: "Eventos")
+@render pager(prev: "/docs/template-syntax/await", prevTitle: @t("@await"), next: "/docs/template-syntax/events", nextTitle: @t("Eventos"))

@@ -6,7 +6,6 @@
 <head>
   <title>Snippets · Fudic</title>
   <meta name="description" content="Snippets en Fudic: un trozo de markup con nombre y parámetros que se expande al compilar, sin JavaScript ni shadow DOM.">
-  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/snippets">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Snippets · Fudic">
   <meta property="og:description" content="Markup con nombre y parámetros, sin JavaScript ni shadow DOM.">
@@ -38,7 +37,7 @@
 <p>Se declara con <code>@@snippet</code> y se usa con <code>@@render</code>:</p>
 
 <ui-code>
-<pre><code>@@snippet row(label: string, value: string) &#123;
+<pre translate="no"><code>@@snippet row(label: string, value: string) &#123;
   &lt;dt&gt;@@label&lt;/dt&gt;
   &lt;dd&gt;@@value&lt;/dd&gt;
 &#125;
@@ -56,7 +55,7 @@
 <p>Un snippet que solo usa un fichero se declara en ese fichero. Para compartirlo, va en un fichero de snippets en <code>src/snippets/</code>, que se crea con <code>fudic g snippet ui priceTag</code>. Después se enlaza con <code>&lt;link rel="snippet"&gt;</code>:</p>
 
 <ui-code>
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="snippet" href="../snippets/ui.fud"&gt;
 
 @@render priceTag(9)</code></pre>
@@ -73,4 +72,4 @@
 
 <p>Un snippet no tiene estilos: toma los del sitio donde se usa. Por eso, uno que pinta un encabezado solo se usa en una ruta o un layout, nunca dentro de un componente.</p>
 
-@render pager(prev: "/docs/template-syntax/routes-and-layouts", prevTitle: "Rutas y layouts", next: "/docs/template-syntax/expressions", nextTitle: "Expresiones y control de flujo")
+@render pager(prev: "/docs/template-syntax/routes-and-layouts", prevTitle: @t("Rutas y layouts"), next: "/docs/template-syntax/expressions", nextTitle: @t("Expresiones y control de flujo"))

@@ -6,7 +6,6 @@
 <head>
   <title>Los datos de la página · Fudic</title>
   <meta name="description" content="Los datos de una página de Fudic se declaran en su .fudapi: load los trae en el servidor, data los lee la vista, paths enumera los parámetros que se prerenderizan y layout da sus props al layout.">
-  <link rel="canonical" href="https://fudic.dev/docs/routing/data">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Los datos de la página · Fudic">
   <meta property="og:description" content="load, data, paths y layout: los datos de una página de Fudic, declarados en su .fudapi.">
@@ -49,7 +48,7 @@
 <p><code>load</code> declara los datos de la página, con sus tipos:</p>
 
 <ui-code>
-<pre><code>load
+<pre translate="no"><code>load
   title  str
   posts  Post[]
 
@@ -61,7 +60,7 @@ type Post
 <p>Su handler, en el servidor, los devuelve:</p>
 
 <ui-code>
-<pre><code>import &#123; load &#125; from "fudic:routes/blog/index";
+<pre translate="no"><code>import &#123; load &#125; from "fudic:routes/blog/index";
 
 load.handle(async () =&gt; (&#123; title: "Blog", posts: await listPosts() &#125;));</code></pre>
 </ui-code>
@@ -69,7 +68,7 @@ load.handle(async () =&gt; (&#123; title: "Blog", posts: await listPosts() &#125
 <p id="data">Y la página los lee como <code>data</code>, tipado y sin importarlo:</p>
 
 <ui-code>
-<pre><code>&lt;link rel="layout" href="../../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./index.fudapi"&gt;
 
 &lt;h1&gt;@@data.title&lt;/h1&gt;
@@ -90,7 +89,7 @@ load.handle(async () =&gt; (&#123; title: "Blog", posts: await listPosts() &#125
 <p>El handler recibe el <code>ctx</code> de una <a href="/docs/server/functions#handler">función de servidor</a>, con los parámetros de la URL ya tipados:</p>
 
 <ui-code>
-<pre><code>import &#123; load &#125; from "fudic:routes/blog/[slug]";
+<pre translate="no"><code>import &#123; load &#125; from "fudic:routes/blog/[slug]";
 
 load.handle(async (ctx) =&gt; &#123;
   const post = await findPost(ctx.params.slug);
@@ -116,7 +115,7 @@ load.handle(async (ctx) =&gt; &#123;
 <p>Un campo marcado con <code>later</code> no retiene la página. El handler lo devuelve como una promesa y la página sale con lo demás. Cuando el campo llega, <a href="/docs/template-syntax/await"><code>@@await</code></a> pinta ese trozo.</p>
 
 <ui-code>
-<pre><code>load ssr
+<pre translate="no"><code>load ssr
   title    str
   summary  Summary  later</code></pre>
 </ui-code>
@@ -126,7 +125,7 @@ load.handle(async (ctx) =&gt; &#123;
 <p>Una página con parámetros puede decir qué valores existen, para que el build escriba una página por cada uno (<a href="/docs/routing/rendering#paths">Los modos</a>):</p>
 
 <ui-code>
-<pre><code>load
+<pre translate="no"><code>load
   title  str
   body   str
 
@@ -134,7 +133,7 @@ paths</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>paths.handle(async () =&gt; await listSlugs());</code></pre>
+<pre translate="no"><code>paths.handle(async () =&gt; await listSlugs());</code></pre>
 </ui-code>
 
 <h2 id="layout"><code>layout</code>: las props del layout</h2>
@@ -142,7 +141,7 @@ paths</code></pre>
 <p>Si el layout declara props (<a href="/docs/template-syntax/routes-and-layouts#layout-props">Rutas y layouts</a>), cada ruta se las da con <code>layout</code>. Se ejecuta después de <code>load</code> y recibe sus datos:</p>
 
 <ui-code>
-<pre><code>load
+<pre translate="no"><code>load
   title  str
   lang   str
 
@@ -150,7 +149,7 @@ layout</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>layout.handle((ctx, data) =&gt; (&#123; culture: data.lang &#125;));</code></pre>
+<pre translate="no"><code>layout.handle((ctx, data) =&gt; (&#123; culture: data.lang &#125;));</code></pre>
 </ui-code>
 
 <p>Así un artículo en inglés sale con <code>&lt;html lang="en"&gt;</code> y otro en español con <code>lang="es"</code>, desde el mismo layout.</p>
@@ -160,7 +159,7 @@ layout</code></pre>
 <p>Una función con <code>invalidates</code> hace que la página pida sus datos otra vez al terminar, y se repinte sin recargar (<a href="/docs/server/functions#invalidates"><code>invalidates</code></a>):</p>
 
 <ui-code>
-<pre><code>post login
+<pre translate="no"><code>post login
   invalidates /users
   user  str</code></pre>
 </ui-code>
@@ -174,4 +173,4 @@ layout</code></pre>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang" target="_blank" rel="noopener"><code>lang</code></a>: el idioma del documento, que puede venir de los datos.</li>
 </ul>
 
-@render pager(prev: "/docs/routing", prevTitle: "Rutas por carpetas", next: "/docs/routing/rendering", nextTitle: "Cuándo se pinta: los modos")
+@render pager(prev: "/docs/routing", prevTitle: @t("Rutas por carpetas"), next: "/docs/routing/rendering", nextTitle: @t("Cuándo se pinta: los modos"))

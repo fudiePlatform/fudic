@@ -7,7 +7,6 @@
 <head>
   <title>Componentes creados en el navegador · Tutoriales de Fudic</title>
   <meta name="description" content="Componentes de Fudic que el servidor no pintó: los crea un @foreach en el navegador, responden igual que los demás y conservan su estado al reordenarse.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/client-components">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Componentes creados en el navegador · Tutoriales de Fudic">
   <meta property="og:description" content="Una lista que crece en el navegador, con componentes vivos que se mueven sin rehacerse.">
@@ -52,7 +51,7 @@
 <h2 id="create">1. Crea la app y el componente</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g component item --in src/routes/index.fud
 npx fudic dev</code></pre>
@@ -61,7 +60,7 @@ npx fudic dev</code></pre>
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Sustituye el contenido del componente. Cada elemento recibe su etiqueta por prop, cuenta sus clics y anota en la consola cómo nació:</p>
 
 <ui-code .path="src/components/myapp-item/myapp-item.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
 
   const &#123; label = "" &#125; = props&lt;&#123; label?: string &#125;&gt;();
@@ -87,7 +86,7 @@ npx fudic dev</code></pre>
 <p>La página guarda las etiquetas en un signal y pinta un <code>&lt;myapp-item&gt;</code> por cada una:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-item/myapp-item.fud"&gt;
 
 @@code &#123;
@@ -122,7 +121,7 @@ npx fudic dev</code></pre>
 
 <p>Abre el código fuente con Ctrl+U. El servidor solo pintó el primero:</p>
 
-<pre class="output"><code>&lt;ul&gt; &lt;!----&gt; &lt;li&gt;&lt;myapp-item data-fud-id="0" data-fud-adopt="base button"&gt;&lt;template shadowrootmode="open" shadowrootadoptedstylesheets="base button"&gt; &lt;button type="button"&gt;First · 0&lt;/button&gt; &lt;/template&gt;&lt;/myapp-item&gt;&lt;/li&gt; &lt;!----&gt; &lt;/ul&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;ul&gt; &lt;!----&gt; &lt;li&gt;&lt;myapp-item data-fud-id="0" data-fud-adopt="base button"&gt;&lt;template shadowrootmode="open" shadowrootadoptedstylesheets="base button"&gt; &lt;button type="button"&gt;First · 0&lt;/button&gt; &lt;/template&gt;&lt;/myapp-item&gt;&lt;/li&gt; &lt;!----&gt; &lt;/ul&gt;</code></pre>
 
 <p>Los comentarios vacíos marcan dónde empieza y acaba el bucle, para que el navegador sepa dónde poner las filas nuevas.</p>
 
@@ -130,7 +129,7 @@ npx fudic dev</code></pre>
 
 <p>Abre la consola con F12 y recarga. La consola escribe <code>First: hydrated</code>: el componente que vino del servidor se engancha a su HTML. Pulsa Add dos veces:</p>
 
-<pre class="output"><code>Item 2: created in the browser
+<pre class="output" translate="no"><code>Item 2: created in the browser
 Item 3: created in the browser</code></pre>
 
 <p>Nadie escribió Item 2 ni Item 3 en el HTML. El navegador los crea desde la plantilla del componente, con su shadow root. Pulsa cada botón: los tres cuentan sus clics igual, porque hidratarse y crearse acaban en el mismo sitio.</p>
@@ -139,7 +138,7 @@ Item 3: created in the browser</code></pre>
 
 <p>Pulsa First una vez, Item 2 dos veces e Item 3 tres veces. Los botones dicen First · 1, Item 2 · 2 e Item 3 · 3. Pulsa Reverse:</p>
 
-<pre class="output"><code>Item 3 · 3
+<pre class="output" translate="no"><code>Item 3 · 3
 Item 2 · 2
 First · 1</code></pre>
 
@@ -151,4 +150,4 @@ First · 1</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/client-components" target="_blank" rel="noopener">la solución de Componentes creados en el navegador, en GitHub</a>. Compara tu página y tu <code>myapp-item.fud</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/hydration", prevTitle: "Hidratación guiada por el gesto", next: "/tutorials/scoped-styles", nextTitle: "El <style> del componente")
+@render pager(prev: "/tutorials/hydration", prevTitle: @t("Hidratación guiada por el gesto"), next: "/tutorials/scoped-styles", nextTitle: @t("El <style> del componente"))

@@ -7,7 +7,6 @@
 <head>
   <title>Medir con HTTP Observatory · Tutoriales de Fudic</title>
   <meta name="description" content="Mide las cabeceras de seguridad de una app de Fudic con HTTP Observatory de MDN: un túnel de Cloudflare hasta la preview, la nota que da, por qué falta HSTS detrás de un proxy y cómo llegar a un A+ con todos los tests.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/observatory">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Medir con HTTP Observatory · Tutoriales de Fudic">
   <meta property="og:description" content="Un túnel hasta tu preview, la nota de HTTP Observatory y lo que falta para pasar todos sus tests.">
@@ -54,7 +53,7 @@
 <p><a href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener">HTTP Observatory</a> es la herramienta de MDN que puntúa las cabeceras de seguridad de una web. Mide lo que se despliega, así que sirve el build:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre translate="no"><code>npx @@fudic/cli new my-app
 cd my-app
 npx fudic build
 npx fudic preview</code></pre>
@@ -65,23 +64,23 @@ npx fudic preview</code></pre>
 <p>Observatory analiza tu web desde internet, por HTTPS y con un certificado de verdad, y no puede llegar a <code>localhost</code>. Un túnel rápido de Cloudflare le da a tu preview una dirección pública con HTTPS. En otra terminal:</p>
 
 <ui-code>
-<pre><code>cloudflared tunnel --url http://localhost:4173</code></pre>
+<pre translate="no"><code>cloudflared tunnel --url http://localhost:4173</code></pre>
 </ui-code>
 
 <p>Entre sus mensajes, <code>cloudflared</code> escribe la dirección del túnel, una distinta cada vez:</p>
 
-<pre class="output"><code>INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
+<pre class="output" translate="no"><code>INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
 INF |  https://include-permitted-decreased-bandwidth.trycloudflare.com                           |</code></pre>
 
 <p>Ábrela en el navegador. En vez de tu app sale un aviso de Vite:</p>
 
-<pre class="output"><code>Blocked request. This host ("include-permitted-decreased-bandwidth.trycloudflare.com") is not allowed.
+<pre class="output" translate="no"><code>Blocked request. This host ("include-permitted-decreased-bandwidth.trycloudflare.com") is not allowed.
 To allow this host, add "include-permitted-decreased-bandwidth.trycloudflare.com" to `preview.allowedHosts` in vite.config.js.</code></pre>
 
 <p>La preview solo responde a los nombres que conoce, para que otra web no la use a tus espaldas. Permite los de los túneles:</p>
 
 <ui-code .path="vite.config.ts">
-<pre><code>import &#123; defineConfig &#125; from 'vite';
+<pre translate="no"><code>import &#123; defineConfig &#125; from 'vite';
 import &#123; fudic &#125; from '@@fudic/vite';
 
 // Pages are the .fud files under src/routes/; fudic() needs nothing else to serve and build them.
@@ -99,27 +98,27 @@ export default defineConfig(&#123;
 <p>Abre <a href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener">HTTP Observatory</a>, escribe el nombre del túnel (sin <code>https://</code>) y analízalo. La misma prueba se puede lanzar desde la terminal, con su API:</p>
 
 <ui-code>
-<pre><code>curl -s -X POST "https://observatory-api.mdn.mozilla.net/api/v2/scan?host=include-permitted-decreased-bandwidth.trycloudflare.com"</code></pre>
+<pre translate="no"><code>curl -s -X POST "https://observatory-api.mdn.mozilla.net/api/v2/scan?host=include-permitted-decreased-bandwidth.trycloudflare.com"</code></pre>
 </ui-code>
 
-<pre class="output"><code>&#123;"id":140057943, … ,"grade":"B+","score":80,"status_code":200,"tests_failed":1,"tests_passed":11,"tests_quantity":12&#125;</code></pre>
+<pre class="output" translate="no"><code>&#123;"id":140057943, … ,"grade":"B+","score":80,"status_code":200,"tests_failed":1,"tests_passed":11,"tests_quantity":12&#125;</code></pre>
 
 <p>Una B+. La web dice qué test falla: <code>Strict-Transport-Security</code> no llega. Compruébalo:</p>
 
 <ui-code>
-<pre><code>curl -sI https://include-permitted-decreased-bandwidth.trycloudflare.com/</code></pre>
+<pre translate="no"><code>curl -sI https://include-permitted-decreased-bandwidth.trycloudflare.com/</code></pre>
 </ui-code>
 
 <p>La respuesta trae la CSP, <code>referrer-policy</code> y las tres <code>cross-origin-…</code>, pero no <code>strict-transport-security</code>. Cloudflare habla HTTPS con el navegador y HTTP con tu preview, y Fudic solo manda HSTS por HTTPS. Por HTTP no tendría sentido, porque cualquiera en medio podría quitarla. La terminal de la preview ya lo había avisado con la primera petición del túnel:</p>
 
-<pre class="output"><code>  my-app   FUD1604: Requests carry proxy headers but serve.trustProxy is off: the app sees plain HTTP and sends no HSTS. If a proxy that terminates TLS sits in front, turn serve.trustProxy on; if not, ignore this: turning it on would let any client fake the protocol and host</code></pre>
+<pre class="output" translate="no"><code>  my-app   FUD1604: Requests carry proxy headers but serve.trustProxy is off: the app sees plain HTTP and sends no HSTS. If a proxy that terminates TLS sits in front, turn serve.trustProxy on; if not, ignore this: turning it on would let any client fake the protocol and host</code></pre>
 
 <h2 id="proxy">4. Detrás de un proxy</h2>
 
 <p>Cloudflare, como cualquier proxy, cuenta en sus propias cabeceras cómo le llegó la petición, también que fue por HTTPS. Fudic no las lee salvo que se lo pidas, porque cualquier cliente puede inventárselas. Añade <code>serve</code> al final de <code>fudic.json</code>:</p>
 
 <ui-code .path="fudic.json">
-<pre><code>  "baseline": "widely",
+<pre translate="no"><code>  "baseline": "widely",
   "serve": &#123; "trustProxy": true &#125;
 &#125;</code></pre>
 </ui-code>
@@ -127,11 +126,11 @@ export default defineConfig(&#123;
 <p>Actívalo solo cuando la app esté detrás de un proxy en el que confíes, como aquí. Para la preview, constrúyela y sírvela otra vez, y repite el análisis:</p>
 
 <ui-code>
-<pre><code>npx fudic build
+<pre translate="no"><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
-<pre class="output"><code>&#123;"id":140058041, … ,"grade":"A+","score":150,"status_code":200,"tests_failed":0,"tests_passed":12,"tests_quantity":12&#125;</code></pre>
+<pre class="output" translate="no"><code>&#123;"id":140058041, … ,"grade":"A+","score":150,"status_code":200,"tests_failed":0,"tests_passed":12,"tests_quantity":12&#125;</code></pre>
 
 <p>Un A+ con 150, y los doce tests pasados. Observatory suma por encima de 100 lo que va más allá del mínimo, y casi todo lo pone la plantilla de <code>page.headers</code>: la CSP con <code>default-src 'none'</code>, las tres <code>Cross-Origin-…</code>, <code>Referrer-Policy</code> y <code>frame-ancestors</code>. Los 15 puntos que faltan hasta su máximo son la integridad de los scripts, la lista de precarga de HSTS y las cookies, y por qué no se suman lo cuenta <a href="/docs/security/headers#observatory">Las cabeceras</a>.</p>
 
@@ -141,4 +140,4 @@ npx fudic preview</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/observatory" target="_blank" rel="noopener">la solución de Medir con HTTP Observatory, en GitHub</a>. Compara tu <code>fudic.json</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/security-headers", prevTitle: "Cabeceras de seguridad", next: "/tutorials/csp", nextTitle: "Content Security Policy")
+@render pager(prev: "/tutorials/security-headers", prevTitle: @t("Cabeceras de seguridad"), next: "/tutorials/csp", nextTitle: @t("Content Security Policy"))

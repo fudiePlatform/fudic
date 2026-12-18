@@ -5,7 +5,6 @@
 <head>
   <title>Lo que trae de serie · Fudic</title>
   <meta name="description" content="La seguridad de una app de Fudic: protegida de serie contra XSS, CSRF, clickjacking y robo de sesión, con los estándares del navegador y de HTTP, y avisos en el editor si la debilitas.">
-  <link rel="canonical" href="https://fudic.dev/docs/security">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Lo que trae de serie · Fudic">
   <meta property="og:description" content="Una app de Fudic sale protegida contra los ataques más comunes de la web.">
@@ -80,4 +79,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Clickjacking" target="_blank" rel="noopener">Clickjacking</a>: lo que impide <code>frame-ancestors</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/performance/lighthouse", prevTitle: "Medir con Lighthouse", next: "/docs/security/headers", nextTitle: "Las cabeceras")
+@render pager(prev: "/docs/performance/lighthouse", prevTitle: @t("Medir con Lighthouse"), next: "/docs/security/headers", nextTitle: @t("Las cabeceras"))

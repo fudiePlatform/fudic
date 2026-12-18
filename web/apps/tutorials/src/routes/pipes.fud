@@ -7,7 +7,6 @@
 <head>
   <title>Los pipes de Fudic, y uno propio · Tutoriales de Fudic</title>
   <meta name="description" content="Formatea una fecha y una lista con los pipes date y list de Fudic, que pintan lo mismo en el servidor y en el navegador, y crea un pipe propio con fudic g pipe, con su test.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/pipes">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Los pipes de Fudic, y uno propio · Tutoriales de Fudic">
   <meta property="og:description" content="date, list y un pipe propio creado con fudic g pipe.">
@@ -54,7 +53,7 @@
 <p>Un pipe convierte un valor en el texto que se pinta, en el idioma de la página, y da el mismo texto en el servidor y en el navegador. Para tener algo que formatear, la página de inicio enseña un artículo que llega del servidor:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
@@ -62,7 +61,7 @@ npx fudic g api src/routes/index.fud</code></pre>
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <code>fudic g api</code> le da su contrato y su código de servidor. Escribe en ellos el artículo:</p>
 
 <ui-code .path="src/routes/index.fudapi">
-<pre><code># The post the page shows.
+<pre translate="no"><code># The post the page shows.
 load
   title      str
   author     str
@@ -71,7 +70,7 @@ load
 </ui-code>
 
 <ui-code .path="src/server/routes/index.ts">
-<pre><code>import &#123; load &#125; from 'fudic:routes/index';
+<pre translate="no"><code>import &#123; load &#125; from 'fudic:routes/index';
 
 load.handle(() =&gt; (&#123;
   title: 'Pipes in five minutes',
@@ -86,7 +85,7 @@ load.handle(() =&gt; (&#123;
 <p><code>@@fudic/core</code> trae seis pipes, sobre <code>Intl</code>, el estándar de JavaScript para formatear según el idioma. Cada uno se configura una vez en el <code>@@code</code> y se aplica en la vista con <code>|</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./index.fudapi"&gt;
 
 @@code &#123;
@@ -107,12 +106,12 @@ load.handle(() =&gt; (&#123;
 
 <p>Arranca <code>npx fudic dev</code> y abre <code>http://localhost:5173/</code>:</p>
 
-<pre class="output"><code>By ada lovelace, on November 26, 2026
+<pre class="output" translate="no"><code>By ada lovelace, on November 26, 2026
 Tags: views, server, and i18n</code></pre>
 
 <p>Las opciones de <code>date</code> son las de <code>Intl.DateTimeFormat</code>, con una diferencia: <code>timeZone</code> es obligatoria. Quítala y guarda:</p>
 
-<pre class="output"><code>my-app   src/routes/index.fud:7:20 - error TS2345: Argument of type '&#123; dateStyle: "long"; &#125;' is not assignable to parameter of type 'DateTimeFormatOptions &amp; &#123; timeZone: string; &#125;'.
+<pre class="output" translate="no"><code>my-app   src/routes/index.fud:7:20 - error TS2345: Argument of type '&#123; dateStyle: "long"; &#125;' is not assignable to parameter of type 'DateTimeFormatOptions &amp; &#123; timeZone: string; &#125;'.
 my-app     Property 'timeZone' is missing in type '&#123; dateStyle: "long"; &#125;' but required in type '&#123; timeZone: string; &#125;'.
 my-app     7    const day = date(&#123; dateStyle: "long" &#125;);
 my-app                           ─────────────────────
@@ -125,10 +124,10 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
 <p>Para un formato que <code>Intl</code> no trae, como las iniciales de un nombre, crea un pipe:</p>
 
 <ui-code>
-<pre><code>npx fudic g pipe initials</code></pre>
+<pre translate="no"><code>npx fudic g pipe initials</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created pipe initials in src/pipes/
+<pre class="output" translate="no"><code>Created pipe initials in src/pipes/
   initials.fudapi     the contract: what it formats, on str
   initials.ts         its one implementation: the view, the server and the browser import it
   initials.test.ts    unit test
@@ -138,7 +137,7 @@ Use it in a view:  @@code &#123; import initials from '…/pipes/initials'; &#12
 <p>El contrato dice qué formatea: un <code>str</code>. Añádele un comentario encima, que el editor enseña al pasar el ratón:</p>
 
 <ui-code .path="src/pipes/initials.fudapi">
-<pre><code># The initials of a name: "ada lovelace" is "AL".
+<pre translate="no"><code># The initials of a name: "ada lovelace" is "AL".
 pipe initials
   on str</code></pre>
 </ui-code>
@@ -146,7 +145,7 @@ pipe initials
 <p>La implementación recibe el valor y el idioma de la página. Usa ese idioma para pasar a mayúsculas, porque no todos los idiomas lo hacen igual:</p>
 
 <ui-code .path="src/pipes/initials.ts">
-<pre><code>import &#123; initials &#125; from 'fudic:pipes/initials';
+<pre translate="no"><code>import &#123; initials &#125; from 'fudic:pipes/initials';
 
 export default initials.implement((value, locale) =&gt;
   value.split(/\s+/u).map((word) =&gt; word.charAt(0).toLocaleUpperCase(locale)).join(''),
@@ -156,7 +155,7 @@ export default initials.implement((value, locale) =&gt;
 <p><code>src/pipes</code> no es ni de servidor ni de navegador: su código se ejecuta en los dos. Impórtalo en la página y úsalo como los de Fudic:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; date, list &#125; from "@@fudic/core";
   import initials from "../pipes/initials";
   …
@@ -172,10 +171,10 @@ export default initials.implement((value, locale) =&gt;
 <p>La CLI dejó un test para el pipe. Ejecuta los tests del proyecto:</p>
 
 <ui-code>
-<pre><code>npx fudic test</code></pre>
+<pre translate="no"><code>npx fudic test</code></pre>
 </ui-code>
 
-<pre class="output"><code> FAIL  src/pipes/initials.test.ts &gt; initials formats a value
+<pre class="output" translate="no"><code> FAIL  src/pipes/initials.test.ts &gt; initials formats a value
 AssertionError: expected 'F' to be 'fudic' // Object.is equality
 Expected: "fudic"
 Received: "F"</code></pre>
@@ -183,7 +182,7 @@ Received: "F"</code></pre>
 <p>El test generado espera que el pipe devuelva el valor tal cual, que es lo que hacía antes de implementarlo. Cámbialo por lo que debe hacer ahora:</p>
 
 <ui-code .path="src/pipes/initials.test.ts">
-<pre><code>import &#123; expect, test &#125; from 'vitest';
+<pre translate="no"><code>import &#123; expect, test &#125; from 'vitest';
 import initials from './initials';
 
 test('initials takes the first letter of each word, in upper case', () =&gt; &#123;
@@ -199,4 +198,4 @@ test('initials takes the first letter of each word, in upper case', () =&gt; &#1
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/pipes" target="_blank" rel="noopener">la solución de Los pipes de Fudic, y uno propio, en GitHub</a>. Compara tu <code>src/pipes/</code> y tu <code>index.fud</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/middlewares", prevTitle: "Un middleware de login", next: "/tutorials/session", nextTitle: "Sesión con una cookie")
+@render pager(prev: "/tutorials/middlewares", prevTitle: @t("Un middleware de login"), next: "/tutorials/session", nextTitle: @t("Sesión con una cookie"))

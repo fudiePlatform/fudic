@@ -6,7 +6,6 @@
 <head>
   <title>fudic build · Fudic</title>
   <meta name="description" content="fudic build construye la app en la que estás, o todas las del workspace desde su raíz, y si falla dice por qué sin la pila de Vite.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/build">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic build · Fudic">
   <meta property="og:description" content="fudic build construye la app en la que estás, o todas las del workspace desde su raíz, y si falla dice por qué sin la pila de Vite.">
@@ -35,7 +34,7 @@
 <p>Construye la app en la que estás en su <code>dist/</code>, o todas las apps del workspace desde su raíz, una detrás de otra. Es lo que después sirve <code>fudic preview</code> y lo que se despliega.</p>
 
 <ui-code>
-<pre><code>fudic build</code></pre>
+<pre translate="no"><code>fudic build</code></pre>
 </ui-code>
 
 <h2 id="options">Opciones</h2>
@@ -54,7 +53,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic build
+<pre translate="no"><code>fudic build
 fudic build --project admin
 fudic build &amp;&amp; fudic preview</code></pre>
 </ui-code>
@@ -74,4 +73,4 @@ fudic build &amp;&amp; fudic preview</code></pre>
   <li><a href="/docs/vite/build">El build y la preview</a>: lo que comprueba el build, lo que deja en <code>dist</code> y cómo se sirve.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/preview", prevTitle: "fudic preview", next: "/docs/cli/deploy", nextTitle: "fudic deploy")
+@render pager(prev: "/docs/cli/preview", prevTitle: @t("fudic preview"), next: "/docs/cli/deploy", nextTitle: @t("fudic deploy"))

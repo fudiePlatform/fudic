@@ -7,7 +7,6 @@
 <head>
   <title>Datos del servidor para la página · Tutoriales de Fudic</title>
   <meta name="description" content="Declara los datos de una página de Fudic con sus tipos, calcúlalos en el servidor con load, píntalos con data y fíltralos por la query string.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/route-data">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Datos del servidor para la página · Tutoriales de Fudic">
   <meta property="og:description" content="Un contrato con tipos, un load en el servidor y data en la página.">
@@ -54,12 +53,12 @@
 <h2 id="create">1. Crea la app y la página</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g page blog --server</code></pre>
 </ui-code>
 
-<pre class="output"><code>  create  src/routes/blog.fud
+<pre class="output" translate="no"><code>  create  src/routes/blog.fud
   create  src/routes/blog.fudapi
   create  src/server/routes/blog.ts
   create  src/routes/blog.test.ts
@@ -73,7 +72,7 @@ npx fudic g page blog --server</code></pre>
 <p>En el contrato, <code>load</code> lista los datos de la página con su tipo. Un tipo propio, como un artículo, se declara con <code>type</code>:</p>
 
 <ui-code .path="src/routes/blog.fudapi">
-<pre><code># The data of the page, read on the server: its handler is in src/server/routes/blog.ts.
+<pre translate="no"><code># The data of the page, read on the server: its handler is in src/server/routes/blog.ts.
 load
   title  str
   posts  Post[]
@@ -87,7 +86,7 @@ type Post
 <p><code>str</code> es un texto, y <code>Post[]</code>, una lista de artículos. Calcúlalos en el servidor. Aquí la lista está escrita a mano; en una app de verdad saldría de una base de datos:</p>
 
 <ui-code .path="src/server/routes/blog.ts">
-<pre><code>import &#123; load &#125; from 'fudic:routes/blog';
+<pre translate="no"><code>import &#123; load &#125; from 'fudic:routes/blog';
 
 const posts = [
   &#123; slug: 'hello', title: 'Hello, world', tag: 'news' &#125;,
@@ -105,7 +104,7 @@ load.handle(() =&gt; (&#123; title: 'Blog', posts &#125;));</code></pre>
 <p>La página lee los datos como <code>data</code>, sin importarlos:</p>
 
 <ui-code .path="src/routes/blog.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./blog.fudapi"&gt;
 &lt;head&gt;
   &lt;title&gt;@@data.title&lt;/title&gt;
@@ -121,7 +120,7 @@ load.handle(() =&gt; (&#123; title: 'Blog', posts &#125;));</code></pre>
 
 <p>Arranca <code>npx fudic dev</code> y abre <code>http://localhost:5173/blog</code>: el título y los tres artículos, cada uno con su etiqueta. <code>&lt;link rel="server"&gt;</code> enlaza el contrato, y con él <code>data</code> está tipado. Cambia <code>@@post.tag</code> por <code>@@post.author</code> y guarda:</p>
 
-<pre class="output"><code>my-app   src/routes/blog.fud:10:34 - error TS2339: Property 'author' does not exist on type 'Post'.
+<pre class="output" translate="no"><code>my-app   src/routes/blog.fud:10:34 - error TS2339: Property 'author' does not exist on type 'Post'.
 my-app     10      &lt;li&gt;@@post.title &lt;small&gt;@@post.author&lt;/small&gt;&lt;/li&gt;
 my-app                                          ──────
 my-app   the typecheck failed: 1 error in 1 file</code></pre>
@@ -133,7 +132,7 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
 <p>Filtra por etiqueta con la query string: <code>/blog?tag=guides</code>. El servidor recibe la URL de la petición en <code>ctx.url</code>, y <code>searchParams</code> la lee:</p>
 
 <ui-code .path="src/server/routes/blog.ts">
-<pre><code>load.handle((ctx) =&gt; &#123;
+<pre translate="no"><code>load.handle((ctx) =&gt; &#123;
   const tag = ctx.url.searchParams.get('tag');
   return &#123;
     title: tag === null ? 'Blog' : `Blog: $&#123;tag&#125;`,
@@ -145,7 +144,7 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
 <p>Convierte cada etiqueta en un enlace a su filtro, y añade un <code>@@empty</code> para cuando no hay ninguno:</p>
 
 <ui-code .path="src/routes/blog.fud">
-<pre><code>  @@foreach (const post of data.posts) key (post.slug) &#123;
+<pre translate="no"><code>  @@foreach (const post of data.posts) key (post.slug) &#123;
     &lt;li&gt;@@post.title &lt;a href=@@("/blog?tag=" + post.tag)&gt;@@post.tag&lt;/a&gt;&lt;/li&gt;
   &#125; @@empty &#123;
     &lt;li&gt;No posts with that tag.&lt;/li&gt;
@@ -159,7 +158,7 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
 <p>El layout también puede pintar datos de la página, como el nombre de la sección en su cabecera. Primero los declara, con <code>props</code> en un <code>@@code</code> dentro de su <code>&lt;head&gt;</code>:</p>
 
 <ui-code .path="src/layouts/_layout.fud">
-<pre><code>  &lt;head&gt;
+<pre translate="no"><code>  &lt;head&gt;
     @@code &#123;
       const &#123; area = "Home" &#125; = props&lt;&#123; area?: string &#125;&gt;();
     &#125;
@@ -175,21 +174,21 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
 <p>El resto del <code>&lt;head&gt;</code>, la marca de la app y <code>@@RenderHead()</code>, se queda como está. Guarda: todas las páginas dicen «My app › Home», el valor por defecto. La página del blog le da otro desde su contrato, con <code>layout</code>, al final de <code>blog.fudapi</code>:</p>
 
 <ui-code .path="src/routes/blog.fudapi">
-<pre><code># The props of the layout, from what load brought.
+<pre translate="no"><code># The props of the layout, from what load brought.
 layout</code></pre>
 </ui-code>
 
 <p><code>layout</code> no lista campos: sus tipos son las props que declara el layout. Su handler se ejecuta después de <code>load</code> y recibe sus datos. Añádelo al final del fichero del servidor, e impórtalo junto a <code>load</code>:</p>
 
 <ui-code .path="src/server/routes/blog.ts">
-<pre><code>import &#123; layout, load &#125; from 'fudic:routes/blog';
+<pre translate="no"><code>import &#123; layout, load &#125; from 'fudic:routes/blog';
 …
 layout.handle((ctx, data) =&gt; (&#123; area: data.title &#125;));</code></pre>
 </ui-code>
 
 <p>La cabecera de <code>/blog</code> dice «My app › Blog», y la de <code>/blog?tag=guides</code>, «My app › Blog: guides». La de <code>/</code> sigue en «Home». El handler está tipado con las props del layout: devuelve <code>areaa</code> y guarda.</p>
 
-<pre class="output"><code>my-app   src/server/routes/blog.ts:17:30 - error TS2322: Type '&#123; areaa: string; &#125;' is not assignable to type '&#123; area?: string; &#125; | Promise&lt;&#123; area?: string; &#125;&gt;'.</code></pre>
+<pre class="output" translate="no"><code>my-app   src/server/routes/blog.ts:17:30 - error TS2322: Type '&#123; areaa: string; &#125;' is not assignable to type '&#123; area?: string; &#125; | Promise&lt;&#123; area?: string; &#125;&gt;'.</code></pre>
 
 <p>Vuelve a escribir <code>area</code>. No llames a la prop <code>section</code>: en el markup, <code>@@section</code> no pinta su valor, sino que abre una sección, y el layout da <code>FUD0427</code>.</p>
 
@@ -199,4 +198,4 @@ layout.handle((ctx, data) =&gt; (&#123; area: data.title &#125;));</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/route-data" target="_blank" rel="noopener">la solución de Datos del servidor para la página, en GitHub</a>. Compara tu <code>blog.fudapi</code>, tu <code>src/server/routes/blog.ts</code> y tu <code>_layout.fud</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/error-page", prevTitle: "Tu página de error", next: "/tutorials/alternate-layouts", nextTitle: "Varios layouts")
+@render pager(prev: "/tutorials/error-page", prevTitle: @t("Tu página de error"), next: "/tutorials/alternate-layouts", nextTitle: @t("Varios layouts"))

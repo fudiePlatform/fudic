@@ -6,7 +6,6 @@
 <head>
   <title>La CLI · Fudic</title>
   <meta name="description" content="La CLI de Fudic crea proyectos, les añade piezas y los ejecuta. Si le falta algo, lo dice y sale con un código de error, así que funciona igual en un script o en la integración continua. Todos sus comandos.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli">
   <meta property="og:type" content="article">
   <meta property="og:title" content="La CLI · Fudic">
   <meta property="og:description" content="fudic crea proyectos, les añade piezas y los ejecuta. Todos sus comandos.">
@@ -43,7 +42,7 @@
 <p>El primer proyecto se crea sin instalar nada:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new shop</code></pre>
+<pre translate="no"><code>npx @@fudic/cli new shop</code></pre>
 </ui-code>
 
 <p><code>fudic new</code> deja la CLI en el proyecto como dependencia de desarrollo. Dentro, se usa con <code>npx fudic</code>, o desde los scripts de <code>package.json</code>.</p>
@@ -137,7 +136,7 @@
 <p>Un workspace con una app y una librería, y un botón en la librería. Con <code>--dry-run</code>, el último comando enseña lo que haría sin escribir nada:</p>
 
 <ui-code>
-<pre><code>fudic new acme --workspace --app web --lib ui
+<pre translate="no"><code>fudic new acme --workspace --app web --lib ui
 cd acme
 fudic g component button --project ui --dry-run
 dry run — nothing written
@@ -170,7 +169,7 @@ dry run — nothing written
 <p>Un error dice qué pasó, cómo seguir y dónde está la ayuda del comando, pero no enseña la ayuda entera:</p>
 
 <ui-code>
-<pre><code>fudic g component
+<pre translate="no"><code>fudic g component
 
 error  fudic generate component needs a name
        e.g. fudic g component button
@@ -192,4 +191,4 @@ error  fudic generate component needs a name
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootmode" target="_blank" rel="noopener"><code>shadowrootmode</code></a>: el <code>&lt;template&gt;</code> que escribe cada componente nuevo.</li>
 </ul>
 
-@render pager(prev: "/docs/editors/other", prevTitle: "Otros editores", next: "/docs/cli/new", nextTitle: "fudic new")
+@render pager(prev: "/docs/editors/other", prevTitle: @t("Otros editores"), next: "/docs/cli/new", nextTitle: @t("fudic new"))

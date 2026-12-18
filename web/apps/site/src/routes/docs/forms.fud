@@ -6,7 +6,6 @@
 <head>
   <title>El formulario · Fudic</title>
   <meta name="description" content="Un formulario de Fudic se declara una vez en el .fudapi, con sus tipos y sus reglas, y el navegador y el servidor lo construyen desde esa misma declaración.">
-  <link rel="canonical" href="https://fudic.dev/docs/forms">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El formulario · Fudic">
   <meta property="og:description" content="Una declaración, los dos extremos: el modelo de formularios de Fudic.">
@@ -51,7 +50,7 @@
 <p><code>fudic g form person</code> lo crea en <code>src/forms/</code>, con su test. Cada campo lleva su tipo, su valor inicial y, debajo, sus reglas con el texto de su error:</p>
 
 <ui-code>
-<pre><code>form personForm
+<pre translate="no"><code>form personForm
   name  str = ""
     required             "Enter the name."
   email  str = ""
@@ -81,7 +80,7 @@
 <p>Un grupo es un formulario dentro de otro, con sus propias reglas, como «las dos contraseñas coinciden». En la vista se enlaza a un <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset" target="_blank" rel="noopener"><code>&lt;fieldset&gt;</code></a>:</p>
 
 <ui-code>
-<pre><code>form userForm
+<pre translate="no"><code>form userForm
   access  group
     password  str = ""
     repeat    str = ""
@@ -94,7 +93,7 @@
 <p>Un campo se lee llamándolo y se escribe con <code>set</code>, como un <a href="/docs/reactivity">signal</a>:</p>
 
 <ui-code>
-<pre><code>personForm.name.set("Ada");
+<pre translate="no"><code>personForm.name.set("Ada");
 personForm.name();       // "Ada"
 personForm.$value();     // &#123; name: "Ada", email: "", age: null, active: true &#125;</code></pre>
 </ui-code>
@@ -128,7 +127,7 @@ personForm.$value();     // &#123; name: "Ada", email: "", age: null, active: tr
 <p>Como no tiene DOM, se prueba sin navegador, con <code>fudic test</code>:</p>
 
 <ui-code>
-<pre><code>import &#123; expect, test &#125; from "vitest";
+<pre translate="no"><code>import &#123; expect, test &#125; from "vitest";
 import &#123; personForm &#125; from "fudic:forms/person";
 
 test("asks for the name", async () =&gt; &#123;
@@ -145,4 +144,4 @@ test("asks for the name", async () =&gt; &#123;
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset" target="_blank" rel="noopener"><code>&lt;fieldset&gt;</code></a>: agrupar campos con un nombre.</li>
 </ul>
 
-@render pager(prev: "/docs/routing/early-hints", prevTitle: "Early hints", next: "/docs/forms/binding", nextTitle: "Enlazar la vista")
+@render pager(prev: "/docs/routing/early-hints", prevTitle: @t("Early hints"), next: "/docs/forms/binding", nextTitle: @t("Enlazar la vista"))

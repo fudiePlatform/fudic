@@ -7,7 +7,6 @@
 <head>
   <title>Varios layouts · Tutoriales de Fudic</title>
   <meta name="description" content="Un segundo layout en tu app de Fudic, con la rejilla en un componente con slots y una sección que toda página tiene que rellenar.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/alternate-layouts">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Varios layouts · Tutoriales de Fudic">
   <meta property="og:description" content="Cada página elige su layout, y un layout puede ser un componente con slots.">
@@ -52,12 +51,12 @@
 <h2 id="create">1. Crea la app y otro layout</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre translate="no"><code>npx @@fudic/cli new my-app
 cd my-app
 npx fudic g layout docs --sections nav</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created layout docs in src/layouts/
+<pre class="output" translate="no"><code>Created layout docs in src/layouts/
 
   docs.fud                the layout
   ../styles/docs.css      its stylesheet: the pages' header, columns, footer
@@ -68,7 +67,7 @@ Use it from a page of src/routes
 
 <p>La app ya tenía <code>_layout.fud</code>, el de la página de bienvenida. El nuevo, <code>docs.fud</code>, trae su propia hoja de estilos y un hueco <code>nav</code> antes del contenido:</p>
 
-<pre class="output"><code>  &lt;body&gt;
+<pre class="output" translate="no"><code>  &lt;body&gt;
     @@RenderSection(nav)
 
     &lt;main&gt;@@RenderBody()&lt;/main&gt;
@@ -79,13 +78,13 @@ Use it from a page of src/routes
 <p>Cada página elige su layout. La CLI enlaza el más cercano, <code>_layout.fud</code>, salvo que le digas otro:</p>
 
 <ui-code>
-<pre><code>npx fudic g page guide --layout src/layouts/docs.fud</code></pre>
+<pre translate="no"><code>npx fudic g page guide --layout src/layouts/docs.fud</code></pre>
 </ui-code>
 
 <p>La página enlaza <code>docs.fud</code> y trae su <code>@@section nav</code> vacía. Rellénala:</p>
 
 <ui-code .path="src/routes/guide.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/docs.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/docs.fud"&gt;
 
 &lt;head&gt;
   &lt;title&gt;Guide&lt;/title&gt;
@@ -107,11 +106,11 @@ Use it from a page of src/routes
 <p>Para poner el menú a la izquierda hace falta una rejilla. Ponla en un componente, con un slot para cada hueco: la rejilla y su CSS van juntos, en su shadow root, y otro layout la puede usar igual.</p>
 
 <ui-code>
-<pre><code>npx fudic g component frame --slot</code></pre>
+<pre translate="no"><code>npx fudic g component frame --slot</code></pre>
 </ui-code>
 
 <ui-code .path="src/components/myapp-frame/myapp-frame.fud">
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   &lt;style&gt;
     .frame &#123;
       display: grid;
@@ -134,7 +133,7 @@ Use it from a page of src/routes
 <p>El layout lo enlaza, lo pone en su <code>&lt;body&gt;</code> y dice en qué slot cae cada hueco:</p>
 
 <ui-code .path="src/layouts/docs.fud">
-<pre><code>  &lt;head&gt;
+<pre translate="no"><code>  &lt;head&gt;
     &lt;link rel="component" href="../components/myapp-frame/myapp-frame.fud"&gt;
     &lt;meta charset="utf-8"&gt;
     …
@@ -149,7 +148,7 @@ Use it from a page of src/routes
 
 <p>El resto del <code>&lt;head&gt;</code> se queda como está, y el <code>&lt;main&gt;</code> deja su sitio al marco. Guarda: el menú queda a la izquierda, en una columna de 12rem. Abre el código fuente con Ctrl+U:</p>
 
-<pre class="output"><code>&lt;a href="/guide" slot="nav"&gt;Guide&lt;/a&gt; &lt;a href="/" slot="nav"&gt;Home&lt;/a&gt;  &lt;h1 slot="content"&gt;Guide&lt;/h1&gt;&lt;p slot="content"&gt;Every page of the guide shares this frame.&lt;/p&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;a href="/guide" slot="nav"&gt;Guide&lt;/a&gt; &lt;a href="/" slot="nav"&gt;Home&lt;/a&gt;  &lt;h1 slot="content"&gt;Guide&lt;/h1&gt;&lt;p slot="content"&gt;Every page of the guide shares this frame.&lt;/p&gt;</code></pre>
 
 <p>Cada elemento de la página sale con su <code>slot</code>, y la página no lo ha escrito: lo pone el layout. La página no sabe qué slots tiene el marco, y su <code>&lt;h1&gt;</code> sigue en el documento, donde lo encuentran un buscador y un lector de pantalla.</p>
 
@@ -158,18 +157,18 @@ Use it from a page of src/routes
 <p>Una página de la guía sin menú se queda coja. Márcalo como obligatorio en el layout:</p>
 
 <ui-code .path="src/layouts/docs.fud">
-<pre><code>      @@RenderSection(nav, required: true, slot: "nav")</code></pre>
+<pre translate="no"><code>      @@RenderSection(nav, required: true, slot: "nav")</code></pre>
 </ui-code>
 
 <p>Crea otra página de la guía y borra su <code>@@section nav</code>:</p>
 
 <ui-code>
-<pre><code>npx fudic g page guide/install --layout src/layouts/docs.fud</code></pre>
+<pre translate="no"><code>npx fudic g page guide/install --layout src/layouts/docs.fud</code></pre>
 </ui-code>
 
 <p>Al guardarla sin la sección, la terminal de <code>fudic dev</code> dice qué falta:</p>
 
-<pre class="output"><code>my-app   src/routes/guide/install.fud:1:1 - error FUD0890: the layout requires the section `nav`: declare it with `@@section name &#123; … &#125;`
+<pre class="output" translate="no"><code>my-app   src/routes/guide/install.fud:1:1 - error FUD0890: the layout requires the section `nav`: declare it with `@@section name &#123; … &#125;`
 my-app     1  &lt;link rel="layout" href="../../layouts/docs.fud"&gt;
 my-app        ─────────────────────────────────────────────────
 my-app     https://fudic.dev/docs/reference/diagnostics/FUD0890
@@ -177,12 +176,12 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
 
 <p><code>/guide/install</code> enseña el mismo error en lugar de la página, y el editor subraya el <code>&lt;link rel="layout"&gt;</code>. Su bombilla ofrece:</p>
 
-<pre class="output"><code>Add the layout's required sections (nav)</code></pre>
+<pre class="output" translate="no"><code>Add the layout's required sections (nav)</code></pre>
 
 <p>Acéptala, o escribe tú la sección con sus enlaces: la terminal dice «the typecheck is clean again» y la página vuelve. El test que escribió la CLI para el layout también falla, porque lo pinta sin <code>nav</code>. Dale la sección, y comprueba de paso los slots:</p>
 
 <ui-code .path="src/layouts/docs.test.ts">
-<pre><code>import &#123; expect, test &#125; from 'vitest';
+<pre translate="no"><code>import &#123; expect, test &#125; from 'vitest';
 import &#123; renderLayout &#125; from '@@fudic/testing';
 import * as Docs from './docs.fud';
 
@@ -202,4 +201,4 @@ test('puts the page and its nav in the frame', async () =&gt; &#123;
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/alternate-layouts" target="_blank" rel="noopener">la solución de Varios layouts, en GitHub</a>. Compara tu <code>docs.fud</code> y tu <code>myapp-frame.fud</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/route-data", prevTitle: "Datos del servidor para la página", next: "/tutorials/slow-pages", nextTitle: "Páginas lentas")
+@render pager(prev: "/tutorials/route-data", prevTitle: @t("Datos del servidor para la página"), next: "/tutorials/slow-pages", nextTitle: @t("Páginas lentas"))

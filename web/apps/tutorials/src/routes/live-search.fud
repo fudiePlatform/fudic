@@ -7,7 +7,6 @@
 <head>
   <title>Una búsqueda que sigue a un signal · Tutoriales de Fudic</title>
   <meta name="description" content="Una búsqueda de Fudic que llama al servidor sola cada vez que cambia un signal, con task y una fuente: cada tecla cancela la búsqueda anterior, también en el servidor, y siempre gana la última.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/live-search">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Una búsqueda que sigue a un signal · Tutoriales de Fudic">
   <meta property="og:description" content="task con una fuente: busca a cada tecla y cancela la búsqueda anterior.">
@@ -53,12 +52,12 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
 
-<pre class="output"><code>  create  src/routes/index.fudapi
+<pre class="output" translate="no"><code>  create  src/routes/index.fudapi
   create  src/server/routes/index.ts
   modify  src/routes/index.fud
   modify  package.json
@@ -71,7 +70,7 @@ npx fudic g api src/routes/index.fud</code></pre>
 <p>La página trae el catálogo entero con <code>load</code>, y una función busca en él por nombre:</p>
 
 <ui-code .path="src/routes/index.fudapi">
-<pre><code># The whole catalog, painted before the first search.
+<pre translate="no"><code># The whole catalog, painted before the first search.
 load ssr
   products  Product[]
 
@@ -88,7 +87,7 @@ type Product
 <p>La búsqueda tarda medio segundo, para que dé tiempo a escribir antes de que responda. Escribe en la terminal cada búsqueda que empieza y cada una que se cancela: <code>ctx.signal</code> es un <code>AbortSignal</code> estándar, que se aborta si el navegador deja de esperar la respuesta.</p>
 
 <ui-code .path="src/server/routes/index.ts">
-<pre><code>import &#123; load, search &#125; from 'fudic:routes/index';
+<pre translate="no"><code>import &#123; load, search &#125; from 'fudic:routes/index';
 
 const catalog = [
   &#123; id: 1, name: 'Green tea' &#125;,
@@ -113,7 +112,7 @@ search.handle(async (ctx) =&gt; &#123;
 <p>En <a href="/tutorials/task">el tutorial de <code>task</code></a>, la tarea llamaba cuando tú le decías, con <code>run</code>. Aquí recibe un segundo argumento, su <strong>fuente</strong>: una función que devuelve los argumentos de la llamada. La tarea llama sola cada vez que cambia un signal que lee esa función:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./index.fudapi"&gt;
 
 @@code &#123;
@@ -157,7 +156,7 @@ search.handle(async (ctx) =&gt; &#123;
 
 <p>La cancelación no se queda en el navegador: el servidor deja de trabajar en una búsqueda que ya nadie espera. Mira la terminal de <code>fudic dev</code>. Al escribir «tea» deprisa, contó esto:</p>
 
-<pre class="output"><code>my-app   searching "t"
+<pre class="output" translate="no"><code>my-app   searching "t"
 my-app   cancelled "t"
 my-app   searching "te"
 my-app   cancelled "te"
@@ -171,4 +170,4 @@ my-app   searching "tea"</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/live-search" target="_blank" rel="noopener">la solución de Una búsqueda que sigue a un signal, en GitHub</a>. Compara tu <code>index.fudapi</code>, tu <code>src/server/routes/index.ts</code> y tu <code>index.fud</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/session", prevTitle: "Sesión con una cookie", next: "/tutorials/production-server", nextTitle: "Arrancarlo en Node")
+@render pager(prev: "/tutorials/session", prevTitle: @t("Sesión con una cookie"), next: "/tutorials/production-server", nextTitle: @t("Arrancarlo en Node"))

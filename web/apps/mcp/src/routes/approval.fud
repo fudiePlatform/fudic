@@ -6,7 +6,6 @@
 <head>
   <title>Aprobar, caducar y reabrir · Fudic</title>
   <meta name="description" content="Con el MCP de Fudic, solo la persona aprueba los criterios de una pieza y el aspecto de un componente. El MCP lo apunta en el historial y da la aprobación por caducada en cuanto cambia lo aprobado.">
-  <link rel="canonical" href="https://fudic.dev/mcp/approval">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Aprobar, caducar y reabrir · Fudic">
   <meta property="og:description" content="Qué aprueba la persona, cuándo caduca una aprobación y cómo se reabre una pieza terminada.">
@@ -40,7 +39,7 @@
 <p>Los criterios del <code>.fudspec</code> y los casos de su fixture se aprueban juntos. Cuando dices que sí, el modelo llama a <code>fudic_record</code>, que hace lo mismo que <a href="/docs/cli/approve"><code>fudic approve</code></a> en la terminal. En el <code>.fudlog</code> de la pieza queda tu nombre de git, cuántos criterios aprobaste y una huella de lo aprobado, un hash que cambia si cambia cualquier letra:</p>
 
 <ui-code>
-<pre><code>2026-11-23T20:11Z 2f3a378 approved    by Pedro-Hurtado  spec 9 hash 78d405c0391d</code></pre>
+<pre translate="no"><code>2026-11-23T20:11Z 2f3a378 approved    by Pedro-Hurtado  spec 9 hash 78d405c0391d</code></pre>
 </ui-code>
 
 <p>El <code>.fudlog</code> es el historial de la pieza: un fichero de texto en git que solo crece. Lo explica <a href="/docs/testing/history">Historial y aprobación</a>.</p>
@@ -76,4 +75,4 @@
   <li><strong>Las capturas</strong> se guardan en <code>.fudic/looks/</code>, que no va a git.</li>
 </ul>
 
-@render pager(prev: "/mcp/phases", prevTitle: "Las fases de una pieza", next: "/mcp/project", nextTitle: "Lo que genera la CLI")
+@render pager(prev: "/mcp/phases", prevTitle: @t("Las fases de una pieza"), next: "/mcp/project", nextTitle: @t("Lo que genera la CLI"))

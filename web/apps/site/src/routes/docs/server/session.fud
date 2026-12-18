@@ -6,7 +6,6 @@
 <head>
   <title>Sesión y cookies · Fudic</title>
   <meta name="description" content="La sesión en Fudic: una cookie HttpOnly que pone y lee el servidor, con valores seguros por defecto, respuestas privadas que ninguna caché guarda y páginas con sesión que no se prerenderizan.">
-  <link rel="canonical" href="https://fudic.dev/docs/server/session">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Sesión y cookies · Fudic">
   <meta property="og:description" content="La sesión por cookie en Fudic, con valores seguros por defecto.">
@@ -47,7 +46,7 @@
 <p><code>setCookie</code> y <code>deleteCookie</code>, de <code>@@fudic/http</code>, escriben la cookie en la respuesta de un handler:</p>
 
 <ui-code>
-<pre><code>import &#123; deleteCookie, setCookie &#125; from "@@fudic/http";
+<pre translate="no"><code>import &#123; deleteCookie, setCookie &#125; from "@@fudic/http";
 
 login.handle((ctx) =&gt; &#123;
   setCookie(ctx, SESSION_COOKIE, sessions.open(ctx.args.user));
@@ -79,4 +78,4 @@ logout.handle((ctx) =&gt; &#123;
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener"><code>Cache-Control</code></a>: qué significan <code>private</code> y <code>no-store</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/server/pipes", prevTitle: "Pipes", next: "/docs/server/running", nextTitle: "El servidor")
+@render pager(prev: "/docs/server/pipes", prevTitle: @t("Pipes"), next: "/docs/server/running", nextTitle: @t("El servidor"))

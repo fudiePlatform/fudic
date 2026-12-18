@@ -6,7 +6,6 @@
 <head>
   <title>Early hints · Fudic</title>
   <meta name="description" content="Early hints en Fudic: mientras load trabaja, el servidor envía un 103 con el CSS y los módulos que la página va a necesitar, calculados en el build.">
-  <link rel="canonical" href="https://fudic.dev/docs/routing/early-hints">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Early hints · Fudic">
   <meta property="og:description" content="El 103 con lo que la página va a necesitar, mientras load trabaja.">
@@ -41,7 +40,7 @@
 <p>Fudic sabe en el build qué necesita cada página: sus hojas de estilo, ya podadas, y los módulos de JavaScript con los que arranca. Las guarda como una cabecera <code>Link</code>:</p>
 
 <ui-code>
-<pre><code>Link: &lt;/assets/tokens-BqSaBSRF.css&gt;; rel=preload; as=style,
+<pre translate="no"><code>Link: &lt;/assets/tokens-BqSaBSRF.css&gt;; rel=preload; as=style,
       &lt;/fudic-boot-b0dcce6d.js&gt;; rel=modulepreload</code></pre>
 </ui-code>
 
@@ -70,4 +69,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload" target="_blank" rel="noopener"><code>rel=preload</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/modulepreload" target="_blank" rel="noopener"><code>rel=modulepreload</code></a>: lo que pide cada pista.</li>
 </ul>
 
-@render pager(prev: "/docs/routing/error-page", prevTitle: "La página de error", next: "/docs/forms", nextTitle: "El formulario")
+@render pager(prev: "/docs/routing/error-page", prevTitle: @t("La página de error"), next: "/docs/forms", nextTitle: @t("El formulario"))

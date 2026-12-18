@@ -6,7 +6,6 @@
 <head>
   <title>fudic cert · Fudic</title>
   <meta name="description" content="fudic cert crea el certificado de desarrollo para localhost con el que fudic dev y fudic preview sirven en HTTPS y HTTP/2.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/cert">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic cert · Fudic">
   <meta property="og:description" content="fudic cert crea el certificado de desarrollo para localhost con el que fudic dev y fudic preview sirven en HTTPS y HTTP/2.">
@@ -37,7 +36,7 @@
 <p>Crea el certificado de desarrollo para <code>localhost</code> y dice dónde está y si el sistema confía en él. Con ese certificado, <a href="/docs/cli/dev"><code>fudic dev --https</code></a> y <a href="/docs/cli/preview"><code>fudic preview --https</code></a> sirven tus apps en HTTPS y HTTP/2, con el candado del navegador y sin avisos.</p>
 
 <ui-code>
-<pre><code>fudic cert --trust</code></pre>
+<pre translate="no"><code>fudic cert --trust</code></pre>
 </ui-code>
 
 <p>Hay un solo certificado por usuario, y vale para todos tus proyectos. Vive en <code>~/.fudic/https/</code>, nunca dentro de un proyecto, y solo vale para <code>localhost</code>, <code>127.0.0.1</code> y <code>::1</code>. Fudic lo crea por su cuenta, sin instalar nada: la clave y la firma salen del módulo <code>crypto</code> de Node. Dura un año, y se rehace solo cuando le quedan menos de 30 días.</p>
@@ -74,14 +73,14 @@
 <p>Así lo cuenta <code>--check</code> en Windows, con el certificado de confianza:</p>
 
 <ui-code>
-<pre><code>Certificate  C:\Users\ana\.fudic\https\localhost.crt (valid until 2027-12-09)
+<pre translate="no"><code>Certificate  C:\Users\ana\.fudic\https\localhost.crt (valid until 2027-12-09)
   Windows: trusted in the user's Root store</code></pre>
 </ui-code>
 
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic cert --trust
+<pre translate="no"><code>fudic cert --trust
 fudic cert --check
 fudic cert --export ./certs</code></pre>
 </ui-code>
@@ -109,4 +108,4 @@ fudic cert --export ./certs</code></pre>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security" target="_blank" rel="noopener"><code>Strict-Transport-Security</code></a>: la cabecera que obliga a entrar por HTTPS.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/spec", prevTitle: "fudic spec", next: "/docs/cli/fmt", nextTitle: "fudic fmt")
+@render pager(prev: "/docs/cli/spec", prevTitle: @t("fudic spec"), next: "/docs/cli/fmt", nextTitle: @t("fudic fmt"))

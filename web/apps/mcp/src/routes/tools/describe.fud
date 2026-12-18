@@ -6,7 +6,6 @@
 <head>
   <title>fudic_describe · Fudic</title>
   <meta name="description" content="fudic_describe, la herramienta del MCP de Fudic: una cosa del proyecto entera, con un ejemplo de uso que compila. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/describe">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_describe · Fudic">
   <meta property="og:description" content="fudic_describe, la herramienta del MCP de Fudic: una cosa del proyecto entera, con un ejemplo de uso que compila. Sus argumentos y una llamada real con su respuesta.">
@@ -46,11 +45,11 @@
 <h2 id="example">Ejemplo</h2>
 
 <ui-code>
-<pre><code>fudic_describe &#123; "name": "shop-button" &#125;</code></pre>
+<pre translate="no"><code>fudic_describe &#123; "name": "shop-button" &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "kind": "component",
   "name": "shop-button",
   "from": null,
@@ -94,4 +93,4 @@
 &#125;</code></pre>
 </ui-code>
 
-@render pager(prev: "/mcp/tools/symbols", prevTitle: "fudic_symbols", next: "/mcp/tools/contract", nextTitle: "fudic_contract")
+@render pager(prev: "/mcp/tools/symbols", prevTitle: @t("fudic_symbols"), next: "/mcp/tools/contract", nextTitle: @t("fudic_contract"))

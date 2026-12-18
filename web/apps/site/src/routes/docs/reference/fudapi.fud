@@ -6,7 +6,6 @@
 <head>
   <title>El lenguaje .fudapi · Fudic</title>
   <meta name="description" content="La gramática completa del .fudapi: líneas y sangría, funciones y sus cláusulas, load, paths, layout, chain, type, enum, form, messages, rule, middleware, pattern y pipe, los tipos, las reglas y lo que genera.">
-  <link rel="canonical" href="https://fudic.dev/docs/reference/fudapi">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El lenguaje .fudapi · Fudic">
   <meta property="og:description" content="Cada declaración y cláusula del .fudapi, con su sintaxis.">
@@ -51,7 +50,7 @@
 </ul>
 
 <ui-code>
-<pre><code># Turns a person on or off.
+<pre translate="no"><code># Turns a person on or off.
 put save
   use auth
   id      i32
@@ -82,7 +81,7 @@ put save
 <h2 id="functions">Funciones</h2>
 
 <ui-code>
-<pre><code>get|post|put|patch|delete &lt;name&gt; [&lt;route&gt;]</code></pre>
+<pre translate="no"><code>get|post|put|patch|delete &lt;name&gt; [&lt;route&gt;]</code></pre>
 </ui-code>
 
 <p>Una función de servidor que el navegador llama por su nombre. Si se da <code>&lt;route&gt;</code>, añade segmentos a su URL, como <code>/items/:id</code>. Cada <code>:param</code> necesita un argumento con ese nombre. Guía: <a href="/docs/server/functions">Funciones</a>.</p>
@@ -103,7 +102,7 @@ put save
 </ul>
 
 <ui-code>
-<pre><code>get search
+<pre translate="no"><code>get search
   q  str
     max-length 80
   -&gt; Person[]
@@ -130,7 +129,7 @@ post signIn
 <h2 id="load"><code>load</code>, <code>paths</code> y <code>layout</code></h2>
 
 <ui-code>
-<pre><code>load [ssg|ssr|sw] [ttl &lt;duration&gt;] [&lt;policy&gt;] [page never|persist [&lt;duration&gt;]] [buffer &lt;bytes&gt;]
+<pre translate="no"><code>load [ssg|ssr|sw] [ttl &lt;duration&gt;] [&lt;policy&gt;] [page never|persist [&lt;duration&gt;]] [buffer &lt;bytes&gt;]
   &lt;field&gt;  &lt;type&gt;  [later]</code></pre>
 </ui-code>
 
@@ -147,7 +146,7 @@ post signIn
 </ul>
 
 <ui-code>
-<pre><code>load ssr
+<pre translate="no"><code>load ssr
   title    str
   summary  Summary  later</code></pre>
 </ui-code>
@@ -162,7 +161,7 @@ post signIn
 <p>La cadena de middlewares de un fichero, o de toda la app en <code>src/http.fudapi</code>. Lleva <code>use</code>, <code>skip</code> y <code>compress</code>. Una función hereda la cadena global, menos lo que quite el <code>skip</code> de su fichero y más lo que añada la <code>chain</code> de su fichero. Guía: <a href="/docs/server/middlewares#chain">Middlewares</a>.</p>
 
 <ui-code>
-<pre><code>chain
+<pre translate="no"><code>chain
   use log
   use error-pages
     routes  403 /sign-in
@@ -173,7 +172,7 @@ post signIn
 <h2 id="types"><code>type</code>, <code>enum</code> y los tipos</h2>
 
 <ui-code>
-<pre><code>type Person
+<pre translate="no"><code>type Person
   id      i32
   name    str
   email   str?
@@ -215,7 +214,7 @@ enum Tone
 <h2 id="forms"><code>form</code> y <code>messages</code></h2>
 
 <ui-code>
-<pre><code>form &lt;name&gt;
+<pre translate="no"><code>form &lt;name&gt;
   validate-on submit|blur|input…
   validity rules|interacted
   catches &lt;status&gt;…
@@ -244,7 +243,7 @@ enum Tone
 <p>Una expresión lee campos por su ruta, contada desde el formulario o el grupo de su <code>summary</code>: <code>password</code> dentro de <code>access</code>, <code>access.password</code> desde el formulario. Puede usar <code>or</code>, <code>and</code> y <code>not</code>; las comparaciones <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> y <code>&gt;=</code>; <code>contains</code>; y <code>valid x</code>, <code>empty x</code> y <code>length x</code>. Las comparaciones de orden son para números y fechas.</p>
 
 <ui-code>
-<pre><code>form userForm
+<pre translate="no"><code>form userForm
   validate-on blur
   name  str
     required
@@ -261,7 +260,7 @@ enum Tone
 <p><code>messages</code>, una por proyecto, da el texto por defecto de cada código de error:</p>
 
 <ui-code>
-<pre><code>messages
+<pre translate="no"><code>messages
   required  "This field is required."
   min-length  "At least &#123;n&#125; characters."</code></pre>
 </ui-code>
@@ -273,7 +272,7 @@ enum Tone
 <h3 id="rule"><code>rule</code></h3>
 
 <ui-code>
-<pre><code>rule &lt;name&gt;
+<pre translate="no"><code>rule &lt;name&gt;
   on field &lt;type&gt;… | on group | on form
   runs both|server|remote
   async
@@ -286,7 +285,7 @@ enum Tone
 <p>Una regla propia, que se implementa con <code>check</code>. <code>on</code>, <code>runs</code> y al menos un <code>fails</code> son obligatorios (<a href="/docs/reference/diagnostics/FUD1097"><code>FUD1097</code></a>). En <code>on field</code>, <code>*</code> es cualquier tipo y <code>*[]</code> cualquier lista. <code>debounce</code> solo vale en una regla <code>remote</code>, y por defecto es de 300 ms. <code>use</code> y <code>skip</code> no valen en una regla <code>both</code>. Guía: <a href="/docs/server/rules">Reglas</a>.</p>
 
 <ui-code>
-<pre><code>rule alias-taken
+<pre translate="no"><code>rule alias-taken
   on field str
   runs remote
   fails alias-taken</code></pre>
@@ -295,7 +294,7 @@ enum Tone
 <h3 id="middleware"><code>middleware</code></h3>
 
 <ui-code>
-<pre><code>middleware &lt;name&gt;
+<pre translate="no"><code>middleware &lt;name&gt;
   client
   server
   &lt;param&gt;  &lt;type&gt;
@@ -307,7 +306,7 @@ enum Tone
 <p><code>client</code> y <code>server</code> dicen qué mitades tiene. <code>adds</code> declara lo que añade al <code>ctx</code> de quien viene detrás. Un middleware sin mitades es una marca que lee el compilador. Guía: <a href="/docs/server/middlewares">Middlewares</a>.</p>
 
 <ui-code>
-<pre><code>middleware auth
+<pre translate="no"><code>middleware auth
   server
   adds
     user  User</code></pre>
@@ -318,7 +317,7 @@ enum Tone
 <h3 id="pattern"><code>pattern</code></h3>
 
 <ui-code>
-<pre><code>pattern web-url  https?://.+</code></pre>
+<pre translate="no"><code>pattern web-url  https?://.+</code></pre>
 </ui-code>
 
 <p>Una expresión regular con nombre, para la regla <code>pattern</code>. La expresión es todo lo que va detrás del nombre, <code>#</code> incluido. Se escribe sin <code>^</code> ni <code>$</code>: Fudic la ajusta a todo el valor.</p>
@@ -326,7 +325,7 @@ enum Tone
 <h3 id="pipe"><code>pipe</code></h3>
 
 <ui-code>
-<pre><code>pipe initials
+<pre translate="no"><code>pipe initials
   on str</code></pre>
 </ui-code>
 
@@ -378,4 +377,4 @@ enum Tone
   <li><strong><code>fud-disable</code></strong> se escribe en un comentario <code>#</code> (<a href="/docs/configuration/diagnostics#line">Diagnósticos de la configuración</a>).</li>
 </ul>
 
-@render pager(prev: "/docs/reference/testing", prevTitle: "@fudic/testing", next: "/docs/reference/fudspec", nextTitle: "El lenguaje .fudspec")
+@render pager(prev: "/docs/reference/testing", prevTitle: @t("@fudic/testing"), next: "/docs/reference/fudspec", nextTitle: @t("El lenguaje .fudspec"))

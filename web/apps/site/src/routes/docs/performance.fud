@@ -6,7 +6,6 @@
 <head>
   <title>Qué la hace rápida · Fudic</title>
   <meta name="description" content="Qué hace rápida una página de Fudic: HTML y CSS estándar, JavaScript solo donde algo se toca, el CSS justo, early hints y el runtime en piezas que cada página pide.">
-  <link rel="canonical" href="https://fudic.dev/docs/performance">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Qué la hace rápida · Fudic">
   <meta property="og:description" content="Una página de Fudic es HTML y CSS; el JavaScript llega solo donde algo se toca.">
@@ -64,7 +63,7 @@
 <p>Un dato lento no retrasa el primer byte. Con <code>@@await</code>, la página sale con lo que ya tiene, y cada bloque se escribe en su sitio cuando llega su dato, sin JavaScript (<a href="/docs/template-syntax/await"><code>@@await</code></a>):</p>
 
 <ui-code>
-<pre><code>&lt;h1&gt;@@data.title&lt;/h1&gt;
+<pre translate="no"><code>&lt;h1&gt;@@data.title&lt;/h1&gt;
 @@await data.summary &#123;
   &lt;p&gt;@@data.summary.active of @@data.summary.total active&lt;/p&gt;
 &#125;</code></pre>
@@ -107,4 +106,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/103" target="_blank" rel="noopener"><code>103 Early Hints</code></a>: lo que conviene ir descargando.</li>
 </ul>
 
-@render pager(prev: "/docs/di/server", prevTitle: "Servidor y navegador", next: "/docs/performance/caching", nextTitle: "Las cachés del navegador")
+@render pager(prev: "/docs/di/server", prevTitle: @t("Servidor y navegador"), next: "/docs/performance/caching", nextTitle: @t("Las cachés del navegador"))

@@ -6,7 +6,6 @@
 <head>
   <title>Criterios · Fudic</title>
   <meta name="description" content="Criterios de aceptación en Fudic: lo que un componente tiene que cumplir, escrito al lado en un .fudspec con given, when y then, y ejecutado en un navegador de verdad con fudic spec.">
-  <link rel="canonical" href="https://fudic.dev/docs/testing">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Criterios · Fudic">
   <meta property="og:description" content="Lo que un componente tiene que cumplir, en un .fudspec que se ejecuta en un navegador de verdad.">
@@ -40,7 +39,7 @@
 <h2 id="criterion">Un criterio</h2>
 
 <ui-code>
-<pre><code>component app-tabs
+<pre translate="no"><code>component app-tabs
 
 # The first tab is the one open when the page loads.
 criterion starts-on-a
@@ -81,7 +80,7 @@ criterion switches-tab
 <p>Si el componente tiene props, cada caso se escribe con su nombre en un fixture, un fichero TypeScript junto al componente:</p>
 
 <ui-code>
-<pre><code>import type &#123; $Props &#125; from "./app-card.fud";
+<pre translate="no"><code>import type &#123; $Props &#125; from "./app-card.fud";
 
 export default &#123;
   "long-title": &#123; title: "A title long enough to wrap onto a second line", href: "/blog/long" &#125;,
@@ -92,7 +91,7 @@ export default &#123;
 <p>Un criterio elige su caso con <code>props</code>:</p>
 
 <ui-code>
-<pre><code>criterion long-title-is-visible
+<pre translate="no"><code>criterion long-title-is-visible
   given
     props long-title
     viewport 360 640
@@ -106,7 +105,7 @@ export default &#123;
 <p>Si el componente inyecta un servicio que en la app le provee un antecesor, en el banco no hay antecesor: el fixture lo da en <code>services</code>, un export aparte de los casos, y el criterio elige el grupo con <code>services</code>. El banco lo provee alrededor del componente, en el servidor y en el navegador:</p>
 
 <ui-code>
-<pre><code>import type &#123; Services &#125; from "&#64;fudic/spec";
+<pre translate="no"><code>import type &#123; Services &#125; from "&#64;fudic/spec";
 import &#123; Cart &#125; from "../../services/cart.service";
 
 export const services = &#123;
@@ -115,7 +114,7 @@ export const services = &#123;
 </ui-code>
 
 <ui-code>
-<pre><code>criterion adds-to-cart
+<pre translate="no"><code>criterion adds-to-cart
   given
     services cart
   when
@@ -129,7 +128,7 @@ export const services = &#123;
 <p><code>fudic g component</code> ya crea el <code>.fudspec</code> y su fixture junto al componente. Para un componente que no los tiene:</p>
 
 <ui-code>
-<pre><code>fudic g spec app-card</code></pre>
+<pre translate="no"><code>fudic g spec app-card</code></pre>
 </ui-code>
 
 <p>El editor comprueba cada línea mientras escribes y marca un paso que no existe, un argumento que no le toca o un caso que el fixture no tiene.</p>
@@ -139,7 +138,7 @@ export const services = &#123;
 <p>Mientras trabajas, el <a href="/docs/testing/workbench">workbench</a> ejecuta los criterios en cada guardado. Desde la terminal, <code>fudic spec</code> ejecuta todos los del proyecto:</p>
 
 <ui-code>
-<pre><code>app-card
+<pre translate="no"><code>app-card
   ✓ long-title-is-visible          252 ms
   ✗ featured-on-variant            268 ms
       then role:link/"Featured" is visible
@@ -166,4 +165,4 @@ export const services = &#123;
   <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/What_is_accessibility" target="_blank" rel="noopener">Qué es la accesibilidad</a>: por qué nombrar por rol es probar como una persona.</li>
 </ul>
 
-@render pager(prev: "/docs/security/trusted-types", prevTitle: "HTML seguro", next: "/docs/testing/workbench", nextTitle: "El workbench")
+@render pager(prev: "/docs/security/trusted-types", prevTitle: @t("HTML seguro"), next: "/docs/testing/workbench", nextTitle: @t("El workbench"))

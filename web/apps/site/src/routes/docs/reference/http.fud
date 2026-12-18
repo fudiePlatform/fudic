@@ -6,7 +6,6 @@
 <head>
   <title>&#64;fudic/http · Fudic</title>
   <meta name="description" content="Referencia de &#64;fudic/http: el ctx de un handler, los handle de load, paths, layout y las funciones, los middlewares, los errores HTTP y las cookies.">
-  <link rel="canonical" href="https://fudic.dev/docs/reference/http">
   <meta property="og:type" content="article">
   <meta property="og:title" content="&#64;fudic/http · Fudic">
   <meta property="og:description" content="El ctx, los handlers, los middlewares, los errores y las cookies.">
@@ -38,7 +37,7 @@
 <p>Lo que ve el código del servidor: el <code>ctx</code> de cada handler, los errores que se lanzan y las cookies. Las piezas que se implementan (<code>load</code>, cada función, cada middleware) llegan del módulo <code>fudic:&lt;id&gt;</code> que genera su <code>.fudapi</code>. Guía: <a href="/docs/server">Servidor y datos</a>.</p>
 
 <ui-code>
-<pre><code>import &#123; notFound, redirect, setCookie &#125; from "@@fudic/http";</code></pre>
+<pre translate="no"><code>import &#123; notFound, redirect, setCookie &#125; from "@@fudic/http";</code></pre>
 </ui-code>
 
 <h2 id="handlers">Los handlers</h2>
@@ -46,7 +45,7 @@
 <p>Cada pieza del <code>.fudapi</code> se implementa con <code>.handle</code>, en un fichero de <code>src/server</code>. Implementarla dos veces, o fuera de esa carpeta, lanza un error. Una función sin handler responde <code>404</code>.</p>
 
 <ui-code>
-<pre><code>load.handle((ctx: LoadCtx) =&gt; LoadData | Promise&lt;LoadData&gt;)
+<pre translate="no"><code>load.handle((ctx: LoadCtx) =&gt; LoadData | Promise&lt;LoadData&gt;)
 paths.handle(() =&gt; readonly string[] | Promise&lt;readonly string[]&gt;)
 layout.handle((ctx, data) =&gt; LayoutProps | Promise&lt;LayoutProps&gt;)
 save.handle((ctx: SaveCtx) =&gt; R | Promise&lt;R&gt;)</code></pre>
@@ -62,7 +61,7 @@ save.handle((ctx: SaveCtx) =&gt; R | Promise&lt;R&gt;)</code></pre>
 <p>Por cada <code>fails</code>, el módulo exporta <code>&lt;Name&gt;Fails</code>, con una función por código que devuelve el error:</p>
 
 <ui-code>
-<pre><code>import &#123; save, SaveFails &#125; from "fudic:routes/users";
+<pre translate="no"><code>import &#123; save, SaveFails &#125; from "fudic:routes/users";
 
 save.handle(async (ctx) =&gt; &#123;
   if (ctx.args.id === ADA) throw SaveFails.protected();
@@ -94,7 +93,7 @@ save.handle(async (ctx) =&gt; &#123;
 <p>Un middleware se declara en un <code>.fudapi</code> y cada mitad se implementa en su carpeta: <code>.server</code> en <code>src/server</code>, <code>.client</code> en <code>src/browser</code>. Guía: <a href="/docs/server/middlewares">Middlewares</a>.</p>
 
 <ui-code>
-<pre><code>import &#123; log &#125; from "fudic:middlewares/log";
+<pre translate="no"><code>import &#123; log &#125; from "fudic:middlewares/log";
 
 log.server(async (ctx, next) =&gt; &#123;
   const start = performance.now();
@@ -118,7 +117,7 @@ log.server(async (ctx, next) =&gt; &#123;
 <p>En el navegador, una función del <code>.fudapi</code> es una función asíncrona, <code>ServerFunction</code>, con su verbo en <code>method</code>. Lo normal es pasarla a <a href="/docs/reference/core#task"><code>task</code></a>.</p>
 
 <ui-code>
-<pre><code>save(args, options?: CallOptions): Promise&lt;R&gt;</code></pre>
+<pre translate="no"><code>save(args, options?: CallOptions): Promise&lt;R&gt;</code></pre>
 </ui-code>
 
 <ul>
@@ -130,7 +129,7 @@ log.server(async (ctx, next) =&gt; &#123;
 <p id="url">Una <code>get</code> tiene además <code>url(args?)</code>: la URL de la llamada, con la <code>base</code> y la firma, para un <code>href</code> o un <code>src</code>. Funciona también al pintar en el servidor. Guía: <a href="/docs/server/functions#url">Funciones</a>.</p>
 
 <ui-code>
-<pre><code>&lt;img src=@@avatar.url(&#123; id: p.id &#125;) alt=""&gt;
+<pre translate="no"><code>&lt;img src=@@avatar.url(&#123; id: p.id &#125;) alt=""&gt;
 &lt;a href=@@exportCsv.url() download&gt;Download&lt;/a&gt;</code></pre>
 </ui-code>
 
@@ -141,19 +140,19 @@ log.server(async (ctx, next) =&gt; &#123;
 <h3 id="helpers"><code>badRequest</code>, <code>unauthorized</code>, <code>forbidden</code>, <code>notFound</code> y <code>conflict</code></h3>
 
 <ui-code>
-<pre><code>notFound(detail?: string): HttpError</code></pre>
+<pre translate="no"><code>notFound(detail?: string): HttpError</code></pre>
 </ui-code>
 
 <p>Devuelven el error con su status: <code>400</code>, <code>401</code>, <code>403</code>, <code>404</code> y <code>409</code>. <code>detail</code> va al problema solo si se da.</p>
 
 <ui-code>
-<pre><code>if (post === undefined) throw notFound(`no post "$&#123;ctx.params.slug&#125;"`);</code></pre>
+<pre translate="no"><code>if (post === undefined) throw notFound(`no post "$&#123;ctx.params.slug&#125;"`);</code></pre>
 </ui-code>
 
 <h3 id="redirect"><code>redirect</code></h3>
 
 <ui-code>
-<pre><code>redirect(location: string, status: 301 | 302 | 303 | 307 | 308 = 303): Redirect</code></pre>
+<pre translate="no"><code>redirect(location: string, status: 301 | 302 | 303 | 307 | 308 = 303): Redirect</code></pre>
 </ui-code>
 
 <p>Desde <code>load</code> o <code>layout</code>, es una redirección de verdad, con <code>Location</code>. Lanzada desde una función, la redirección viaja en el problema y la sigue el middleware <code>error-pages</code>. Sin ese middleware, quien llama recibe el <code>Redirect</code>. Las cookies puestas antes salen con la redirección.</p>
@@ -169,7 +168,7 @@ log.server(async (ctx, next) =&gt; &#123;
 <h3 id="problem"><code>Problem</code></h3>
 
 <ui-code>
-<pre><code>interface Problem &#123;
+<pre translate="no"><code>interface Problem &#123;
   status: number;
   title: string;
   detail?: string;
@@ -195,7 +194,7 @@ log.server(async (ctx, next) =&gt; &#123;
 <h2 id="cookies">Las cookies</h2>
 
 <ui-code>
-<pre><code>setCookie(ctx: ServerContext, name: string, value: string, options?: CookieOptions): void
+<pre translate="no"><code>setCookie(ctx: ServerContext, name: string, value: string, options?: CookieOptions): void
 deleteCookie(ctx: ServerContext, name: string, options?: &#123; path?; domain?; secure? &#125;): void</code></pre>
 </ui-code>
 
@@ -223,4 +222,4 @@ deleteCookie(ctx: ServerContext, name: string, options?: &#123; path?; domain?; 
   <li><strong>Los subpaths</strong> <code>@@fudic/http/contract</code>, <code>/server</code>, <code>/client</code> y <code>/wire</code> los usan el código generado, el plugin y los adaptadores.</li>
 </ul>
 
-@render pager(prev: "/docs/reference/i18n", prevTitle: "@fudic/i18n", next: "/docs/reference/server", nextTitle: "@fudic/server")
+@render pager(prev: "/docs/reference/i18n", prevTitle: @t("@fudic/i18n"), next: "/docs/reference/server", nextTitle: @t("@fudic/server"))

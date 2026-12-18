@@ -6,7 +6,6 @@
 <head>
   <title>La página de error · Fudic</title>
   <meta name="description" content="La página de error de Fudic: un _error.fud con layout, sin URL propia, que pinta un 404, un load que falla o una llamada que falla sin que nadie recoja el error.">
-  <link rel="canonical" href="https://fudic.dev/docs/routing/error-page">
   <meta property="og:type" content="article">
   <meta property="og:title" content="La página de error · Fudic">
   <meta property="og:description" content="Un _error.fud para el 404, el load que falla y la llamada cuyo error nadie recoge.">
@@ -38,7 +37,7 @@
 <h2 id="file"><code>_error.fud</code></h2>
 
 <ui-code>
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 
 &lt;h1&gt;@@data.status · @@data.title&lt;/h1&gt;
 @@if (data.back !== undefined) &#123;
@@ -83,4 +82,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referer" target="_blank" rel="noopener"><code>Referer</code></a>: de donde sale <code>back</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/routing/rendering", prevTitle: "Cuándo se pinta: los modos", next: "/docs/routing/early-hints", nextTitle: "Early hints")
+@render pager(prev: "/docs/routing/rendering", prevTitle: @t("Cuándo se pinta: los modos"), next: "/docs/routing/early-hints", nextTitle: @t("Early hints"))

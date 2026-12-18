@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate showcase · Fudic</title>
   <meta name="description" content="fudic generate showcase escribe una página por componente con cada caso de su fixture. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/showcase">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate showcase · Fudic">
   <meta property="og:description" content="fudic generate showcase escribe una página por componente con cada caso de su fixture. Todas sus opciones.">
@@ -36,7 +35,7 @@
 <p>Escribe una página por componente, con un bloque por cada caso de su fixture, y un índice. En un workspace, las páginas van en una app que usa la librería. En una app sola, van en <code>src/routes/showcase</code>.</p>
 
 <ui-code>
-<pre><code>fudic generate showcase [&lt;library&gt;]</code></pre>
+<pre translate="no"><code>fudic generate showcase [&lt;library&gt;]</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -67,7 +66,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g showcase ui
+<pre translate="no"><code>fudic g showcase ui
 fudic g showcase</code></pre>
 </ui-code>
 
@@ -84,4 +83,4 @@ fudic g showcase</code></pre>
   <li><a href="/docs/testing#fixture">Las props de cada caso</a>: el fixture del que sale cada bloque.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/api", prevTitle: "fudic generate api", next: "/docs/cli/generate/error-page", nextTitle: "fudic generate error-page")
+@render pager(prev: "/docs/cli/generate/api", prevTitle: @t("fudic generate api"), next: "/docs/cli/generate/error-page", nextTitle: @t("fudic generate error-page"))

@@ -7,7 +7,6 @@
 <head>
   <title>Subir ficheros · Tutoriales de Fudic</title>
   <meta name="description" content="Un campo de ficheros en un formulario de Fudic: sus reglas de número, tipo y tamaño, que el navegador comprueba sin subir nada, y la subida en multipart a una función de servidor.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/file-upload">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Subir ficheros · Tutoriales de Fudic">
   <meta property="og:description" content="Ficheros en un formulario de Fudic: reglas, comprobación en el navegador y subida al servidor.">
@@ -52,7 +51,7 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud
 npx fudic add forms</code></pre>
@@ -65,7 +64,7 @@ npx fudic add forms</code></pre>
 <p>Sustituye el contrato por una función que recibe un formulario con un solo campo, una lista de ficheros:</p>
 
 <ui-code .path="src/routes/index.fudapi">
-<pre><code># Up to three PDFs, a megabyte each: the browser checks on choosing, the server again while it reads.
+<pre translate="no"><code># Up to three PDFs, a megabyte each: the browser checks on choosing, the server again while it reads.
 post attach
   form attachForm
 
@@ -89,7 +88,7 @@ form attachForm
 <p>En la página, el campo se enlaza a un <code>&lt;input type="file"&gt;</code>, con <code>multiple</code> para poder elegir varios:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./index.fudapi"&gt;
 
 &lt;head&gt;
@@ -109,7 +108,7 @@ form attachForm
 <p>En el handler, cada fichero es un <a href="https://developer.mozilla.org/en-US/docs/Web/API/File" target="_blank" rel="noopener"><code>File</code></a> estándar, ya comprobado. Por ahora, escribe en la terminal el nombre y el tamaño de cada uno:</p>
 
 <ui-code .path="src/server/routes/index.ts">
-<pre><code>import &#123; attach &#125; from 'fudic:routes/index';
+<pre translate="no"><code>import &#123; attach &#125; from 'fudic:routes/index';
 
 attach.handle((ctx) =&gt; &#123;
   const &#123; docs &#125; = ctx.form.$value();
@@ -119,7 +118,7 @@ attach.handle((ctx) =&gt; &#123;
 
 <p>Para guardarlo de verdad, un <code>File</code> se lee con su <code>stream()</code>, sin cargarlo entero en memoria. Arranca <code>npx fudic dev</code>, abre <code>http://localhost:5173/</code> y mira el código fuente con Ctrl+U:</p>
 
-<pre class="output"><code>&lt;input id="docs" type="file" multiple="" aria-describedby="fud-e-attachForm-docs" accept="application/pdf"&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;input id="docs" type="file" multiple="" aria-describedby="fud-e-attachForm-docs" accept="application/pdf"&gt;</code></pre>
 
 <p>El compilador ha copiado en el <code>&lt;input&gt;</code> el <code>accept</code> de la regla, así que el diálogo del sistema ya solo enseña los PDF.</p>
 
@@ -136,7 +135,7 @@ attach.handle((ctx) =&gt; &#123;
 
 <p>En ninguno de los cuatro casos aparece una petición en la pestaña Red: el navegador comprueba las reglas al elegir, sin subir ni un byte. Ahora elige dos PDF pequeños y pulsa Attach. Sale un <code>POST</code> a <code>/_fudic/fn/routes/index/attach</code> en <code>multipart/form-data</code>, que responde <code>204</code>, y en la terminal de <code>fudic dev</code>, una línea por fichero:</p>
 
-<pre class="output"><code>  my-app   [attach] invoice.pdf · 48213 bytes
+<pre class="output" translate="no"><code>  my-app   [attach] invoice.pdf · 48213 bytes
   my-app   [attach] contract.pdf · 120544 bytes</code></pre>
 
 <p>Un formulario con ficheros sube en <code>multipart/form-data</code>, una parte por fichero, y el servidor vuelve a comprobar las reglas, como con cualquier formulario. Una barra de progreso con <code>$progress()</code>, cancelar la subida y los límites del servidor en <code>fudic.json</code> están en <a href="/docs/forms/files">Ficheros</a>.</p>
@@ -145,4 +144,4 @@ attach.handle((ctx) =&gt; &#123;
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/file-upload" target="_blank" rel="noopener">la solución de Subir ficheros, en GitHub</a>. Compara tu <code>index.fudapi</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/submitting", prevTitle: "Enviar al servidor", next: "/tutorials/form-events", nextTitle: "Eventos del formulario")
+@render pager(prev: "/tutorials/submitting", prevTitle: @t("Enviar al servidor"), next: "/tutorials/form-events", nextTitle: @t("Eventos del formulario"))

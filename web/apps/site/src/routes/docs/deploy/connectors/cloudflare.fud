@@ -6,7 +6,6 @@
 <head>
   <title>Cloudflare · Fudic</title>
   <meta name="description" content="Publicar una app de Fudic en Cloudflare: los ficheros desde su caché y un Worker solo para lo que no es un fichero. fudic add cloudflare, el fichero de Wrangler, las variables, las subidas en R2 y fudic deploy.">
-  <link rel="canonical" href="https://fudic.dev/docs/deploy/connectors/cloudflare">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Cloudflare · Fudic">
   <meta property="og:description" content="Los ficheros desde la caché de Cloudflare y un Worker para lo demás, con fudic deploy.">
@@ -47,10 +46,10 @@
 <h2 id="add">Añadirlo</h2>
 
 <ui-code>
-<pre><code>fudic add cloudflare</code></pre>
+<pre translate="no"><code>fudic add cloudflare</code></pre>
 </ui-code>
 
-<pre class="output"><code>my-app deploys to cloudflare: fudic build prepares it, fudic deploy publishes it
+<pre class="output" translate="no"><code>my-app deploys to cloudflare: fudic build prepares it, fudic deploy publishes it
   deploy in fudic.json: cloudflare, group my-app
   wrangler.jsonc: yours, for what is your account's (routes, vars, bindings)
   @@fudic/cloudflare 0.0.1, wrangler 4.172.1 in devDependencies
@@ -75,7 +74,7 @@
 <p><code>fudic add</code> deja un <code>wrangler.jsonc</code> junto a <code>fudic.json</code>. Es tuyo, para lo que es de tu cuenta: las rutas y el dominio, las variables y tus propios bindings.</p>
 
 <ui-code .path="wrangler.jsonc">
-<pre><code>// Your Wrangler settings for the Worker of group "my-app": routes, vars, your own bindings.
+<pre translate="no"><code>// Your Wrangler settings for the Worker of group "my-app": routes, vars, your own bindings.
 // fudic writes name, main, assets, upload_source_maps and the FUDIC_UPLOADS binding itself.
 &#123;
   "compatibility_date": "2026-12-01",
@@ -90,13 +89,13 @@
 <p>Las variables de tu fichero de Wrangler y los secretos llegan por <code>process.env</code>, igual que en Node. Es la forma que funciona en las dos:</p>
 
 <ui-code .path="src/server/lib/mail.ts">
-<pre><code>const key = process.env.MAIL_KEY;</code></pre>
+<pre translate="no"><code>const key = process.env.MAIL_KEY;</code></pre>
 </ui-code>
 
 <p>Un binding de Cloudflare, como un bucket de R2 o una base de datos D1, se lee de <code>cloudflare:workers</code>. El build lo deja como import para el Worker, y en <code>fudic dev</code> y en los tests Fudic lo simula con la misma configuración:</p>
 
 <ui-code .path="src/server/lib/files.ts">
-<pre><code>import &#123; env &#125; from 'cloudflare:workers';
+<pre translate="no"><code>import &#123; env &#125; from 'cloudflare:workers';
 
 const photos = env.PHOTOS;</code></pre>
 </ui-code>
@@ -113,7 +112,7 @@ const photos = env.PHOTOS;</code></pre>
 
 <p><code>fudic preview</code> sirve la app con <code>wrangler dev</code>, que lleva el mismo motor que Cloudflare. Las páginas salen de los ficheros con su <code>ETag</code> y su <code>304</code>, y el resto, del Worker:</p>
 
-<pre class="output"><code>fudic preview — 1 app on one port
+<pre class="output" translate="no"><code>fudic preview — 1 app on one port
 
   my-app    ⛅️ wrangler 4.172.1 (update available 4.175.0)
   my-app   ───────────────────────────────────────────────
@@ -134,7 +133,7 @@ const photos = env.PHOTOS;</code></pre>
 <p>La sesión es la de Wrangler. Inicia una con <code>npx wrangler login</code>, o en CI define <code>CLOUDFLARE_API_TOKEN</code>, y publica:</p>
 
 <ui-code>
-<pre><code>fudic deploy</code></pre>
+<pre translate="no"><code>fudic deploy</code></pre>
 </ui-code>
 
 <p>La primera vez, Fudic crea el secreto del Worker, <code>FUDIC_SECRET</code>, con 32 bytes al azar. En las siguientes no lo toca, porque cambiarlo cerraría las sesiones abiertas. Al acabar, <code>fudic deploy</code> dice la URL del Worker, la versión que publicó y el comando que la deshace.</p>
@@ -144,7 +143,7 @@ const photos = env.PHOTOS;</code></pre>
 <p>Un entorno, como uno de pruebas, es otro Worker con su propia configuración. Se declara en el fichero de Wrangler, bajo <code>env</code>, con lo que cambia en él:</p>
 
 <ui-code .path="wrangler.jsonc">
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "compatibility_date": "2026-12-01",
   "vars": &#123; "MAIL_FROM": "hello@@example.com" &#125;,
   "env": &#123;
@@ -156,7 +155,7 @@ const photos = env.PHOTOS;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>fudic deploy --env staging</code></pre>
+<pre translate="no"><code>fudic deploy --env staging</code></pre>
 </ui-code>
 
 <p>El entorno <code>staging</code> del grupo <code>my-app</code> es el Worker <code>my-app-staging</code>. Tiene su propio secreto, que <code>fudic deploy</code> crea la primera vez, y su propio bucket de subidas, <code>my-app-uploads-staging</code>. Lo que Fudic escribe en el fichero de Wrangler, lo escribe también en cada entorno. Wrangler no pasa a un entorno ni las <code>vars</code> ni los bindings de arriba, así que cada entorno declara los suyos.</p>
@@ -167,14 +166,14 @@ const photos = env.PHOTOS;</code></pre>
 
 <p>Cloudflare guarda cada versión de un Worker, con sus ficheros. Tras publicar, <code>fudic deploy</code> enseña la versión y el comando que vuelve a la anterior:</p>
 
-<pre class="output"><code>▸ fudic (staging)  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
+<pre class="output" translate="no"><code>▸ fudic (staging)  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
   …
   https://fudic-staging.pedrohurt.workers.dev
   version 5d0efe03-5f9f-43af-89fd-a4e9381dc839  ·  to undo: npx wrangler rollback --name fudic-staging</code></pre>
 
 <p><a href="https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/" target="_blank" rel="noopener"><code>wrangler rollback</code></a> sin versión vuelve a la anterior; con una, a esa. Antes de hacerlo, pregunta si de verdad quieres llevar esa versión al 100 % del tráfico:</p>
 
-<pre class="output"><code>? Are you sure you want to deploy this Worker Version to 100% of traffic?
+<pre class="output" translate="no"><code>? Are you sure you want to deploy this Worker Version to 100% of traffic?
 …
 ╰  SUCCESS  Worker Version ee131ee2-f3d4-409c-8d89-a2766b5ea4a3 has been deployed to 100% of traffic.</code></pre>
 
@@ -185,7 +184,7 @@ const photos = env.PHOTOS;</code></pre>
 <p>En CI no hay <code>wrangler login</code>. Wrangler usa un token de la API de Cloudflare, en <code>CLOUDFLARE_API_TOKEN</code>, y el id de tu cuenta, en <code>CLOUDFLARE_ACCOUNT_ID</code>. <code>fudic deploy --json</code> deja en un fichero las URLs publicadas, y el último paso comprueba que cada una responde:</p>
 
 <ui-code .path=".github/workflows/deploy.yml">
-<pre><code>name: deploy
+<pre translate="no"><code>name: deploy
 on:
   workflow_dispatch:
 jobs:
@@ -215,7 +214,7 @@ jobs:
 <p>En tu dominio, añade su ruta al fichero de Wrangler. Las funciones de la zona que reescriben el HTML, como Email Obfuscation, Automatic HTTPS Rewrites o Rocket Loader, hacen que Cloudflare quite el <code>ETag</code>, y cada visita baja la página entera. Apágalas en la zona, o activa <a href="https://developers.cloudflare.com/cache/reference/etag-headers/" target="_blank" rel="noopener">Respect Strong ETags</a> en una Cache Rule, que las apaga por su cuenta. Activa también <a href="https://developers.cloudflare.com/cache/advanced-configuration/early-hints/" target="_blank" rel="noopener">Early Hints</a>: Cloudflare manda el <code>103</code> de cada página a partir de su <code>Link</code>.</p>
 
 <ui-code .path="wrangler.jsonc">
-<pre><code>"routes": [&#123; "pattern": "example.com", "custom_domain": true &#125;]</code></pre>
+<pre translate="no"><code>"routes": [&#123; "pattern": "example.com", "custom_domain": true &#125;]</code></pre>
 </ui-code>
 
 <h2 id="limits">Los límites de tu plan</h2>
@@ -223,7 +222,7 @@ jobs:
 <p>El build comprueba la app contra los límites del plan gratuito. Si tu plan admite más, dilo en <code>deploy.cloudflare.limits</code>:</p>
 
 <ui-code .path="fudic.json">
-<pre><code>"deploy": &#123;
+<pre translate="no"><code>"deploy": &#123;
   "target": "cloudflare",
   "cloudflare": &#123;
     "limits": &#123; "body": "200mb", "workerSize": "10mb", "files": 100000 &#125;
@@ -259,4 +258,4 @@ jobs:
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/File" target="_blank" rel="noopener"><code>File</code></a>: lo que recibe tu función por cada fichero subido.</li>
 </ul>
 
-@render pager(prev: "/docs/deploy/connectors", prevTitle: "Conectores", next: "/docs/deploy/connectors/write", nextTitle: "Escribir un conector")
+@render pager(prev: "/docs/deploy/connectors", prevTitle: @t("Conectores"), next: "/docs/deploy/connectors/write", nextTitle: @t("Escribir un conector"))

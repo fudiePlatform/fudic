@@ -6,7 +6,6 @@
 <head>
   <title>fudic approve · Fudic</title>
   <meta name="description" content="fudic approve aprueba los criterios y las props de una pieza en su .fudlog, con tu nombre de git y el hash de sus criterios.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/approve">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic approve · Fudic">
   <meta property="og:description" content="fudic approve aprueba los criterios y las props de una pieza en su .fudlog, con tu nombre de git y el hash de sus criterios.">
@@ -36,7 +35,7 @@
 <p>Aprueba los criterios y las props de un componente o de una ruta. La aprobación queda apuntada en el <code>.fudlog</code> de la pieza, con tu nombre de git y el hash de su <code>.fudspec</code> y de su fixture. Si tocas cualquiera de los dos, la aprobación caduca.</p>
 
 <ui-code>
-<pre><code>fudic approve &lt;piece&gt;</code></pre>
+<pre translate="no"><code>fudic approve &lt;piece&gt;</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -66,14 +65,14 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic approve src/components/shop-cart
+<pre translate="no"><code>fudic approve src/components/shop-cart
 fudic approve src/routes/blog/index.fud</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
 
 <ui-code>
-<pre><code>fudic approve src/components/shop-cart --dry-run
+<pre translate="no"><code>fudic approve src/components/shop-cart --dry-run
 dry run — nothing written
   create  src/components/shop-cart/shop-cart.fudlog</code></pre>
 </ui-code>
@@ -84,4 +83,4 @@ dry run — nothing written
   <li><a href="/docs/testing/history#approve">Aprobar los criterios</a>: qué guarda la aprobación y cuándo caduca.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/guide", prevTitle: "fudic guide", next: "/docs/cli/accept", nextTitle: "fudic accept")
+@render pager(prev: "/docs/cli/guide", prevTitle: @t("fudic guide"), next: "/docs/cli/accept", nextTitle: @t("fudic accept"))

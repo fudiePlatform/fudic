@@ -6,7 +6,6 @@
 <head>
   <title>Vienes de Web Components · Fudic</title>
   <meta name="description" content="Si escribes componentes web nativos o con Lit, Fudic genera el mismo estándar que ya usas: custom elements con Declarative Shadow DOM. Lo que hoy escribes a mano y Fudic escribe por ti, y el mismo componente escrito en los tres.">
-  <link rel="canonical" href="https://fudic.dev/docs/coming-from/web-components">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Vienes de Web Components · Fudic">
   <meta property="og:description" content="Componentes web nativos y Lit: lo que hoy escribes a mano, Fudic lo escribe por ti.">
@@ -87,7 +86,7 @@
 <p>Un contador que empieza en el valor de una prop y avisa al pasar de diez. Nativo:</p>
 
 <ui-code .path="my-counter.js">
-<pre><code>class MyCounter extends HTMLElement &#123;
+<pre translate="no"><code>class MyCounter extends HTMLElement &#123;
   #count = 0;
 
   connectedCallback() &#123;
@@ -116,7 +115,7 @@ customElements.define("my-counter", MyCounter);</code></pre>
 <p>Con Lit:</p>
 
 <ui-code .path="my-counter.ts">
-<pre><code>import &#123; LitElement, html, nothing &#125; from "lit";
+<pre translate="no"><code>import &#123; LitElement, html, nothing &#125; from "lit";
 import &#123; customElement, property, state &#125; from "lit/decorators.js";
 
 @@customElement("my-counter")
@@ -138,7 +137,7 @@ export class MyCounter extends LitElement &#123;
 <p>En Fudic:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; computed, signal &#125; from "@@fudic/core";
 
   const &#123; start = 0 &#125; = props&lt;&#123; start?: number &#125;&gt;();
@@ -181,4 +180,4 @@ export class MyCounter extends LitElement &#123;
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals" target="_blank" rel="noopener"><code>ElementInternals</code></a>: lo que hay debajo de <code>formassociated</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/coming-from/vue", prevTitle: "Vienes de Vue", next: "/docs/architecture", nextTitle: "Dónde se pinta")
+@render pager(prev: "/docs/coming-from/vue", prevTitle: @t("Vienes de Vue"), next: "/docs/architecture", nextTitle: @t("Dónde se pinta"))

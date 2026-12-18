@@ -6,7 +6,6 @@
 <head>
   <title>fudic preview · Fudic</title>
   <meta name="description" content="fudic preview sirve el build de cada app en un solo puerto, que es lo que desplegarías.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/preview">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic preview · Fudic">
   <meta property="og:description" content="fudic preview sirve el build de cada app en un solo puerto, que es lo que desplegarías.">
@@ -36,7 +35,7 @@
 <p>Hace lo mismo que <code>fudic dev</code>, pero sirve el build de cada app, que es lo que desplegarías. Antes hay que construir con <a href="/docs/cli/build"><code>fudic build</code></a>.</p>
 
 <ui-code>
-<pre><code>fudic preview</code></pre>
+<pre translate="no"><code>fudic preview</code></pre>
 </ui-code>
 
 <h2 id="options">Opciones</h2>
@@ -65,7 +64,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic preview
+<pre translate="no"><code>fudic preview
 fudic build &amp;&amp; fudic preview
 fudic preview --port 8080
 fudic preview --https</code></pre>
@@ -77,4 +76,4 @@ fudic preview --https</code></pre>
   <li><a href="/docs/vite/build#preview">La preview</a>: lo que sirve y lo que se prueba en ella.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/dev", prevTitle: "fudic dev", next: "/docs/cli/build", nextTitle: "fudic build")
+@render pager(prev: "/docs/cli/dev", prevTitle: @t("fudic dev"), next: "/docs/cli/build", nextTitle: @t("fudic build"))

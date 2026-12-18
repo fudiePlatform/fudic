@@ -7,7 +7,6 @@
 <head>
   <title>Publicar en Cloudflare · Tutoriales de Fudic</title>
   <meta name="description" content="Prepara una app de Fudic para Cloudflare con fudic add cloudflare, pruébala en local como la serviría Cloudflare con fudic preview y publícala con fudic deploy.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/cloudflare">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Publicar en Cloudflare · Tutoriales de Fudic">
   <meta property="og:description" content="Una app nueva, publicada en Cloudflare con tres comandos de la CLI.">
@@ -54,14 +53,14 @@
 <p>Crea una app y dile que se publica en Cloudflare:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre translate="no"><code>npx @@fudic/cli new my-app
 cd my-app
 npx fudic add cloudflare</code></pre>
 </ui-code>
 
 <p>La CLI cuenta lo que ha cambiado:</p>
 
-<pre class="output"><code>my-app deploys to cloudflare: fudic build prepares it, fudic deploy publishes it
+<pre class="output" translate="no"><code>my-app deploys to cloudflare: fudic build prepares it, fudic deploy publishes it
   deploy in fudic.json: cloudflare, group my-app
   wrangler.jsonc: yours, for what is your account's (routes, vars, bindings)
   @@fudic/cloudflare 0.0.1, wrangler 4.172.1 in devDependencies
@@ -70,7 +69,7 @@ npx fudic add cloudflare</code></pre>
 
 <p>El destino queda en <code>fudic.json</code>, en <code>"deploy": &#123; "target": "cloudflare" &#125;</code>. <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> es la CLI de Cloudflare, y Fudic la usa por debajo. El fichero <code>wrangler.jsonc</code> es tuyo, para lo que es de tu cuenta, como un dominio o tus variables:</p>
 
-<pre class="output"><code>// Your Wrangler settings for the Worker of group "my-app": routes, vars, your own bindings.
+<pre class="output" translate="no"><code>// Your Wrangler settings for the Worker of group "my-app": routes, vars, your own bindings.
 // fudic writes name, main, assets, upload_source_maps and the FUDIC_UPLOADS binding itself.
 &#123;
   "compatibility_date": "2026-12-01",
@@ -80,12 +79,12 @@ npx fudic add cloudflare</code></pre>
 <h2 id="build">2. Construye</h2>
 
 <ui-code>
-<pre><code>npx fudic build</code></pre>
+<pre translate="no"><code>npx fudic build</code></pre>
 </ui-code>
 
 <p>Después del build de siempre, la CLI prepara la app para Cloudflare:</p>
 
-<pre class="output"><code>fudic build · 1 project · 1 passed · 7.4 s
+<pre class="output" translate="no"><code>fudic build · 1 project · 1 passed · 7.4 s
   prepared my-app · / · .fudic/cloudflare/my-app</code></pre>
 
 <p>La portada se pinta en el build, así que sale terminada en <code>dist/index.html</code>, con su CSP en un <code>&lt;meta&gt;</code> al principio del <code>&lt;head&gt;</code>. Esa página no necesita servidor: Cloudflare la sirve como un fichero, igual que los scripts y la fuente. Lo que se pinta en cada petición va al Worker, el servidor de Cloudflare, en <code>.fudic/cloudflare/my-app/worker.mjs</code>. El build también escribe <code>worker-configuration.d.ts</code>, los tipos de tu <code>wrangler.jsonc</code>. Cómo se reparte una app entre ficheros y servidor está en <a href="/docs/deploy">Publicar una app</a>.</p>
@@ -95,22 +94,22 @@ npx fudic add cloudflare</code></pre>
 <p>La preview sirve lo preparado con Wrangler en tu máquina, como lo serviría Cloudflare:</p>
 
 <ui-code>
-<pre><code>npx fudic preview</code></pre>
+<pre translate="no"><code>npx fudic preview</code></pre>
 </ui-code>
 
-<pre class="output"><code>  my-app   http://localhost:4173/
+<pre class="output" translate="no"><code>  my-app   http://localhost:4173/
 
   ready in 3.1 s · Ctrl+C stops it · fudic preview --port &lt;n&gt; serves on another port</code></pre>
 
 <p>En otra terminal, pide las cabeceras de la portada:</p>
 
 <ui-code>
-<pre><code>curl -sI http://localhost:4173/</code></pre>
+<pre translate="no"><code>curl -sI http://localhost:4173/</code></pre>
 </ui-code>
 
 <p>Entre ellas están estas:</p>
 
-<pre class="output"><code>HTTP/1.1 200 OK
+<pre class="output" translate="no"><code>HTTP/1.1 200 OK
 cache-control: no-cache
 etag: "7adb4ef70ff1824ea1ecf880b0f34baa"
 content-security-policy: script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'</code></pre>
@@ -118,10 +117,10 @@ content-security-policy: script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5u
 <p>La CSP completa va en el <code>&lt;meta&gt;</code> de la página. La de la cabecera es corta y estricta, con lo que un <code>&lt;meta&gt;</code> no puede decir, como <code>frame-ancestors</code>. El navegador cumple las dos. El <code>etag</code> es la huella de la página. Pídela otra vez con ella, como hace el navegador al volver:</p>
 
 <ui-code>
-<pre><code>curl -sI -H 'If-None-Match: "7adb4ef70ff1824ea1ecf880b0f34baa"' http://localhost:4173/</code></pre>
+<pre translate="no"><code>curl -sI -H 'If-None-Match: "7adb4ef70ff1824ea1ecf880b0f34baa"' http://localhost:4173/</code></pre>
 </ui-code>
 
-<pre class="output"><code>HTTP/1.1 304 Not Modified</code></pre>
+<pre class="output" translate="no"><code>HTTP/1.1 304 Not Modified</code></pre>
 
 <p>Un <code>304</code> no lleva cuerpo: el navegador usa la copia que ya tiene. Para la preview con Ctrl+C. Las dos CSP están explicadas en <a href="/docs/security/csp#hashes">La CSP</a>.</p>
 
@@ -130,23 +129,23 @@ content-security-policy: script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5u
 <p>Entra en tu cuenta de Cloudflare. Wrangler abre el navegador para que lo autorices:</p>
 
 <ui-code>
-<pre><code>npx wrangler login</code></pre>
+<pre translate="no"><code>npx wrangler login</code></pre>
 </ui-code>
 
 <p>Antes de publicar, mira qué se publicaría:</p>
 
 <ui-code>
-<pre><code>npx fudic deploy --dry-run</code></pre>
+<pre translate="no"><code>npx fudic deploy --dry-run</code></pre>
 </ui-code>
 
-<pre class="output"><code>▸ my-app  would publish to cloudflare
+<pre class="output" translate="no"><code>▸ my-app  would publish to cloudflare
   Worker "my-app": / · 20 files
   nothing published: wrangler deploy --config .fudic/cloudflare/my-app/wrangler.json</code></pre>
 
 <p>La app se publica como un Worker que se llama como ella, con sus 20 ficheros. Publícala:</p>
 
 <ui-code>
-<pre><code>npx fudic deploy</code></pre>
+<pre translate="no"><code>npx fudic deploy</code></pre>
 </ui-code>
 
 <p>La CLI construye, publica con Wrangler y termina con la URL de tu app en <code>workers.dev</code>. Ábrela: es la misma portada de la preview. Para servirla en tu dominio, para el secreto de las sesiones y para los límites del plan gratuito, sigue con <a href="/docs/deploy/connectors/cloudflare">Cloudflare</a>. Las opciones del comando están en <a href="/docs/cli/deploy"><code>fudic deploy</code></a>.</p>
@@ -155,4 +154,4 @@ content-security-policy: script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5u
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/cloudflare" target="_blank" rel="noopener">la solución de Publicar en Cloudflare, en GitHub</a>. Compara tu <code>fudic.json</code> y tu <code>wrangler.jsonc</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/baseline", prevTitle: "Baseline: qué navegadores soportas", next: "/tutorials/workspace", nextTitle: "Dos apps y una librería")
+@render pager(prev: "/tutorials/baseline", prevTitle: @t("Baseline: qué navegadores soportas"), next: "/tutorials/workspace", nextTitle: @t("Dos apps y una librería"))

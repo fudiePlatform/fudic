@@ -6,7 +6,6 @@
 <head>
   <title>Dónde se pinta · Fudic</title>
   <meta name="description" content="La arquitectura de Fudic: el compilador parte cada componente en HTML que pinta el servidor, JavaScript solo para lo interactivo, el CSS justo y un contrato con el servidor. Dónde y cuándo se pinta el HTML: una vez en el build o en cada petición.">
-  <link rel="canonical" href="https://fudic.dev/docs/architecture">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Dónde se pinta · Fudic">
   <meta property="og:description" content="Un componente entra en el compilador y salen cuatro cosas, cada una a su sitio. El HTML lo pinta siempre el servidor.">
@@ -118,4 +117,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src" target="_blank" rel="noopener"><code>script-src</code></a>: hashes y nonces en la Content Security Policy.</li>
 </ul>
 
-@render pager(prev: "/docs/getting-started", prevTitle: "Empezar con Fudic", next: "/docs/architecture/hydration", nextTitle: "Cuándo despierta un componente")
+@render pager(prev: "/docs/getting-started", prevTitle: @t("Empezar con Fudic"), next: "/docs/architecture/hydration", nextTitle: @t("Cuándo despierta un componente"))

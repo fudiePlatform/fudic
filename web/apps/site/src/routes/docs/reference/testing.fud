@@ -6,7 +6,6 @@
 <head>
   <title>&#64;fudic/testing · Fudic</title>
   <meta name="description" content="Referencia de &#64;fudic/testing: fudicTest, mount, visit, renderLayout, renderSnippet, las consultas y los gestos, shadowOf, outline, respond y las fixtures de &#64;fudic/spec.">
-  <link rel="canonical" href="https://fudic.dev/docs/reference/testing">
   <meta property="og:type" content="article">
   <meta property="og:title" content="&#64;fudic/testing · Fudic">
   <meta property="og:description" content="mount, visit, las consultas, los gestos y las fixtures.">
@@ -40,13 +39,13 @@
 <p>Tests unitarios en <a href="https://vitest.dev/" target="_blank" rel="noopener">Vitest</a>: monta un componente o visita una ruta con el HTML que pinta el servidor y la hidratación del navegador, en un DOM simulado. Para probar en un navegador de verdad están los criterios del <code>.fudspec</code>, que ejecuta <code>fudic spec</code>; lo explica <a href="/docs/testing">Probar</a>. Guía: <a href="/docs/testing/unit">El test unitario</a>.</p>
 
 <ui-code>
-<pre><code>import &#123; mount, visit &#125; from "@@fudic/testing";</code></pre>
+<pre translate="no"><code>import &#123; mount, visit &#125; from "@@fudic/testing";</code></pre>
 </ui-code>
 
 <h2 id="config"><code>fudicTest</code></h2>
 
 <ui-code>
-<pre><code>import &#123; defineConfig &#125; from "vitest/config";
+<pre translate="no"><code>import &#123; defineConfig &#125; from "vitest/config";
 import &#123; fudicTest &#125; from "@@fudic/testing/config";
 
 export default defineConfig(&#123;
@@ -60,7 +59,7 @@ export default defineConfig(&#123;
 <h2 id="mount"><code>mount</code></h2>
 
 <ui-code>
-<pre><code>mount&lt;P&gt;(component: FudModule, options?: MountOptions&lt;P&gt;): Promise&lt;Mounted&lt;P&gt;&gt;</code></pre>
+<pre translate="no"><code>mount&lt;P&gt;(component: FudModule, options?: MountOptions&lt;P&gt;): Promise&lt;Mounted&lt;P&gt;&gt;</code></pre>
 </ui-code>
 
 <p>Monta un componente. <code>component</code> es el módulo del <code>.fud</code>, <code>import * as AppCounter from "./app-counter.fud"</code>.</p>
@@ -81,7 +80,7 @@ export default defineConfig(&#123;
 </ul>
 
 <ui-code>
-<pre><code>const t = await mount(AppCounter, &#123; props: &#123; start: 2 &#125; &#125;);
+<pre translate="no"><code>const t = await mount(AppCounter, &#123; props: &#123; start: 2 &#125; &#125;);
 await t.click(t.getByRole("button", &#123; name: "+1" &#125;));
 expect(t.query("output")).toHaveTextContent("3");</code></pre>
 </ui-code>
@@ -91,7 +90,7 @@ expect(t.query("output")).toHaveTextContent("3");</code></pre>
 <h2 id="visit"><code>visit</code></h2>
 
 <ui-code>
-<pre><code>visit(url: string, options?: VisitOptions): Promise&lt;Visited&gt;</code></pre>
+<pre translate="no"><code>visit(url: string, options?: VisitOptions): Promise&lt;Visited&gt;</code></pre>
 </ui-code>
 
 <p>Pinta una ruta como la pinta <code>fudic dev</code>, con su <code>load</code> de verdad y su layout. Si <code>load</code> lanza, pinta <code>_error.fud</code> con su status, y una URL que no es de ninguna ruta, con un <code>404</code>.</p>
@@ -105,14 +104,14 @@ expect(t.query("output")).toHaveTextContent("3");</code></pre>
 <p>Devuelve un <code>Visited</code>: las consultas y los gestos, <code>document</code> y <code>status</code>. Una redirección lanza un error que dice adónde. En una app con varios idiomas, una página sin el prefijo del idioma también es una redirección: <code>visit('/')</code> dice que vayas a <code>/en/</code>, el primero de la lista.</p>
 
 <ui-code>
-<pre><code>const page = await visit("/blog/hello", &#123; data: &#123; title: "Hello", lang: "en" &#125; &#125;);
+<pre translate="no"><code>const page = await visit("/blog/hello", &#123; data: &#123; title: "Hello", lang: "en" &#125; &#125;);
 expect(page.getByRole("heading", &#123; level: 1 &#125;)).toHaveTextContent("Hello");</code></pre>
 </ui-code>
 
 <h2 id="layouts-and-snippets">Layouts y snippets</h2>
 
 <ui-code>
-<pre><code>renderLayout(layout: FudModule, options?: LayoutOptions): Promise&lt;Visited&gt;
+<pre translate="no"><code>renderLayout(layout: FudModule, options?: LayoutOptions): Promise&lt;Visited&gt;
 renderSnippet(file: string, call: string, options?: SnippetOptions): Promise&lt;Mounted&gt;</code></pre>
 </ui-code>
 
@@ -122,7 +121,7 @@ renderSnippet(file: string, call: string, options?: SnippetOptions): Promise&lt;
 </ul>
 
 <ui-code>
-<pre><code>const t = await renderSnippet("./ui.fud", "note(@@text)", &#123; scope: &#123; text: "Saved" &#125; &#125;);</code></pre>
+<pre translate="no"><code>const t = await renderSnippet("./ui.fud", "note(@@text)", &#123; scope: &#123; text: "Saved" &#125; &#125;);</code></pre>
 </ui-code>
 
 <h2 id="harness">Consultas y gestos</h2>
@@ -158,7 +157,7 @@ renderSnippet(file: string, call: string, options?: SnippetOptions): Promise&lt;
 </ul>
 
 <ui-code>
-<pre><code>expect(outline(t.root)).toBe('- button "Save" [disabled]');</code></pre>
+<pre translate="no"><code>expect(outline(t.root)).toBe('- button "Save" [disabled]');</code></pre>
 </ui-code>
 
 <h2 id="fake">Respuestas y servicios falsos</h2>
@@ -174,7 +173,7 @@ renderSnippet(file: string, call: string, options?: SnippetOptions): Promise&lt;
 <p>Las respuestas de una fixture (<code>&lt;route&gt;.fixture.ts</code>, <code>&lt;tag&gt;.fixture.ts</code>) se escriben con los ayudantes de <code>@@fudic/spec</code>. Devuelven datos, no promesas: el editor lee la fixture sin ejecutarla. Guía: <a href="/docs/testing/pages-and-flows#fixture">Páginas y flujos</a>.</p>
 
 <ui-code>
-<pre><code>fails(status: number, title: string): Failed
+<pre translate="no"><code>fails(status: number, title: string): Failed
 fails(code: string): Failed                         // a fails code of the .fudapi
 redirects(location: string, status = 303): Redirected
 file(path: string, options?: &#123; type?: string; name?: string &#125;): FileAnswer
@@ -184,7 +183,7 @@ later.fails(ms: number, status: number, title: string): Later&lt;never&gt;</code
 </ui-code>
 
 <ui-code>
-<pre><code>import &#123; fails, file, later, redirects &#125; from "@@fudic/spec";
+<pre translate="no"><code>import &#123; fails, file, later, redirects &#125; from "@@fudic/spec";
 import type &#123; Fixtures &#125; from "fudic:routes/users";
 
 export default &#123;
@@ -216,4 +215,4 @@ export default &#123;
   <li><strong><code>@@fudic/testing/run</code> y <code>/render</code></strong> los usan <code>fudic test</code> y el workbench.</li>
 </ul>
 
-@render pager(prev: "/docs/reference/deploy", prevTitle: "@fudic/deploy", next: "/docs/reference/fudapi", nextTitle: "El lenguaje .fudapi")
+@render pager(prev: "/docs/reference/deploy", prevTitle: @t("@fudic/deploy"), next: "/docs/reference/fudapi", nextTitle: @t("El lenguaje .fudapi"))

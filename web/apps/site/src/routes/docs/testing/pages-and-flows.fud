@@ -6,7 +6,6 @@
 <head>
   <title>Páginas y flujos · Fudic</title>
   <meta name="description" content="Criterios de páginas y flujos en Fudic. page abre una ruta por su URL con su layout: lo que nombra el fixture es falso y el resto es real. flow recorre varias páginas contra el servidor de verdad.">
-  <link rel="canonical" href="https://fudic.dev/docs/testing/pages-and-flows">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Páginas y flujos · Fudic">
   <meta property="og:description" content="Una ruta con sus datos falsos, o varias páginas contra el servidor de verdad.">
@@ -42,7 +41,7 @@
 <p>El <code>.fudspec</code> va junto a la ruta y empieza por <code>page</code> y la ruta tal como está en disco:</p>
 
 <ui-code>
-<pre><code>page /users
+<pre translate="no"><code>page /users
 
 criterion lists-the-people
   given
@@ -73,7 +72,7 @@ criterion down-shows-the-error
 <h2 id="fixture">Lo que el fixture nombra es falso</h2>
 
 <ui-code>
-<pre><code>import type &#123; Fixtures, Person &#125; from "fudic:routes/users";
+<pre translate="no"><code>import type &#123; Fixtures, Person &#125; from "fudic:routes/users";
 import &#123; fails, later, redirects &#125; from "@@fudic/spec";
 
 const ana: Person = &#123; id: 1, name: "Ana", email: "ana@@example.com", … &#125;;
@@ -114,7 +113,7 @@ export default &#123;
 <p>Una ruta como <code>/blog/[slug]</code> se abre de dos formas: con <code>path</code> y uno de los valores de su <code>paths</code>, o con <code>url</code> y una URL cualquiera:</p>
 
 <ui-code>
-<pre><code>page /blog/[slug]
+<pre translate="no"><code>page /blog/[slug]
 
 criterion unknown-slug
   given
@@ -129,7 +128,7 @@ criterion unknown-slug
 <p>Un flujo prueba lo que cruza varias páginas: entrar, crear algo y encontrarlo después. Vive en <code>src/flows</code> y lo crea <code>fudic g flow sign-up</code>. Aquí el servidor es el de verdad:</p>
 
 <ui-code>
-<pre><code>flow sign-up
+<pre translate="no"><code>flow sign-up
 
 criterion created-user-is-found
   given
@@ -157,7 +156,7 @@ criterion created-user-is-found
 <p>Con <code>as</code>, los pasos que siguen los hace otra persona, con su navegador y sus cookies. Así se prueba que una persona no ve lo de otra:</p>
 
 <ui-code>
-<pre><code>criterion luis-does-not-see-ana
+<pre translate="no"><code>criterion luis-does-not-see-ana
   given
     services two-people
     url /sign-in
@@ -183,4 +182,4 @@ criterion created-user-is-found
   <li><strong>Un fichero</strong> se sube con <code>upload</code>. Un fixture devuelve uno con <code>file("./fixtures/people.csv")</code>, y <code>downloaded "people.csv"</code> comprueba la descarga.</li>
 </ul>
 
-@render pager(prev: "/docs/testing/workbench", prevTitle: "El workbench", next: "/docs/testing/unit", nextTitle: "Tests unitarios")
+@render pager(prev: "/docs/testing/workbench", prevTitle: @t("El workbench"), next: "/docs/testing/unit", nextTitle: @t("Tests unitarios"))

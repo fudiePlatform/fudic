@@ -7,7 +7,6 @@
 <head>
   <title>Funciones de servidor · Tutoriales de Fudic</title>
   <meta name="description" content="Declara una función de servidor de Fudic en el .fudapi, impleméntala con handle, llámala desde un clic como una función más y recoge su error con su status.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/server-functions">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Funciones de servidor · Tutoriales de Fudic">
   <meta property="og:description" content="Declarar, implementar y llamar a una función de servidor desde el navegador.">
@@ -52,12 +51,12 @@
 <h2 id="create">1. Crea la app y su contrato</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g api src/routes/index.fud</code></pre>
 </ui-code>
 
-<pre class="output"><code>  create  src/routes/index.fudapi
+<pre class="output" translate="no"><code>  create  src/routes/index.fudapi
   create  src/server/routes/index.ts
   modify  src/routes/index.fud
   modify  package.json
@@ -70,7 +69,7 @@ npx fudic g api src/routes/index.fud</code></pre>
 <p>El contrato dice qué funciones tiene la página: su verbo HTTP, su nombre, sus argumentos con su tipo y, tras <code>-&gt;</code>, lo que devuelve. Cambia todo el fichero por una función que saluda:</p>
 
 <ui-code .path="src/routes/index.fudapi">
-<pre><code># Greets someone by name.
+<pre translate="no"><code># Greets someone by name.
 get greet
   name  str
   -&gt; str</code></pre>
@@ -79,7 +78,7 @@ get greet
 <p><code>get</code> porque solo lee, como en HTTP. Impleméntala en el servidor con <code>handle</code>, que recibe un <code>ctx</code> con los argumentos en <code>ctx.args</code>, ya con su tipo:</p>
 
 <ui-code .path="src/server/routes/index.ts">
-<pre><code>import &#123; greet &#125; from 'fudic:routes/index';
+<pre translate="no"><code>import &#123; greet &#125; from 'fudic:routes/index';
 
 greet.handle((ctx) =&gt; `Hello, $&#123;ctx.args.name&#125;!`);</code></pre>
 </ui-code>
@@ -91,7 +90,7 @@ greet.handle((ctx) =&gt; `Hello, $&#123;ctx.args.name&#125;!`);</code></pre>
 <p>La página llama a <code>greet</code> por su nombre, sin importarla: la trae el <code>&lt;link rel="server"&gt;</code>. Recibe un objeto con los argumentos y devuelve una promesa con la respuesta:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./index.fudapi"&gt;
 
 @@code &#123;
@@ -121,7 +120,7 @@ greet.handle((ctx) =&gt; `Hello, $&#123;ctx.args.name&#125;!`);</code></pre>
 
 <p>La llamada está tipada por ese contrato. Escribe <code>user</code> en vez de <code>name</code> y guarda:</p>
 
-<pre class="output"><code>my-app   src/routes/index.fud:11:30 - error TS2353: Object literal may only specify known properties, and 'user' does not exist in type '&#123; readonly name: string; &#125;'.
+<pre class="output" translate="no"><code>my-app   src/routes/index.fud:11:30 - error TS2353: Object literal may only specify known properties, and 'user' does not exist in type '&#123; readonly name: string; &#125;'.
 my-app     11      answer.set(await greet(&#123; user: name() &#125;));
 my-app                                      ────
 my-app   the typecheck failed: 1 error in 1 file</code></pre>
@@ -133,7 +132,7 @@ my-app   the typecheck failed: 1 error in 1 file</code></pre>
 <p>Un handler falla lanzando un error de <code>@@fudic/http</code>, con el status que le corresponde. Rechaza un nombre vacío con <code>badRequest</code>, un <code>400</code>:</p>
 
 <ui-code .path="src/server/routes/index.ts">
-<pre><code>import &#123; badRequest &#125; from '@@fudic/http';
+<pre translate="no"><code>import &#123; badRequest &#125; from '@@fudic/http';
 import &#123; greet &#125; from 'fudic:routes/index';
 
 greet.handle((ctx) =&gt; &#123;
@@ -144,12 +143,12 @@ greet.handle((ctx) =&gt; &#123;
 
 <p>Recarga y pulsa <strong>Greet</strong> con el campo vacío. La petición responde <code>400</code> y la página no cambia: el <code>await</code> lanza el error, nadie lo recoge y solo lo ves en la terminal:</p>
 
-<pre class="output"><code>my-app   9:32:24 [vite] (client) [Unhandled rejection] HttpError: Write a name.</code></pre>
+<pre class="output" translate="no"><code>my-app   9:32:24 [vite] (client) [Unhandled rejection] HttpError: Write a name.</code></pre>
 
 <p>En el navegador, el <code>await</code> lanza el mismo error que el handler: un <code>HttpError</code>, con su <code>status</code> y su mensaje. Recógelo con un <code>try</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
   import &#123; HttpError &#125; from "@@fudic/http";
 
@@ -174,4 +173,4 @@ greet.handle((ctx) =&gt; &#123;
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/server-functions" target="_blank" rel="noopener">la solución de Funciones de servidor, en GitHub</a>. Compara tu <code>index.fudapi</code>, tu <code>src/server/routes/index.ts</code> y tu <code>index.fud</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/custom-rules", prevTitle: "Reglas y patrones propios", next: "/tutorials/task", nextTitle: "El estado de una llamada con task")
+@render pager(prev: "/tutorials/custom-rules", prevTitle: @t("Reglas y patrones propios"), next: "/tutorials/task", nextTitle: @t("El estado de una llamada con task"))

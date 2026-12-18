@@ -7,7 +7,6 @@
 <head>
   <title>Lo que la página le cuenta al runtime · Tutoriales de Fudic</title>
   <meta name="description" content="Los bloques JSON que el servidor de Fudic escribe al final de la página, fud-state y fud-tree, y lo que el runtime hace con ellos al primer clic.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/page-maps">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Lo que la página le cuenta al runtime · Tutoriales de Fudic">
   <meta property="og:description" content="Quién se hidrata, con qué valores y en qué orden, leído en el código fuente.">
@@ -52,7 +51,7 @@
 <h2 id="create">1. Crea la app y un contador</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g component counter</code></pre>
 </ui-code>
@@ -60,7 +59,7 @@ npx fudic g component counter</code></pre>
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador. El tuyo arranca en el valor que le pasan:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
 
   const &#123; start &#125; = props&lt;&#123; start: number &#125;&gt;();
@@ -82,7 +81,7 @@ npx fudic g component counter</code></pre>
 <p><code>start</code> es obligatoria, así que el fixture que generó la CLI, que lo monta sin props, ya no vale: dale un valor, o el typecheck lo marca con un <code>TS2322</code>. El test que generó la CLI monta el componente con ese mismo caso, así que no hay que tocarlo.</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fixture.ts">
-<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+<pre translate="no"><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
 import type &#123; $Props &#125; from './myapp-counter.fud';
 
 export default &#123;
@@ -93,7 +92,7 @@ export default &#123;
 <p>Ponlo dos veces en la página, cada uno con su valor:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-counter/myapp-counter.fud"&gt;
 
 &lt;head&gt;
@@ -109,7 +108,7 @@ export default &#123;
 
 <p>Arranca <code>npx fudic dev</code>, abre <code>http://localhost:5173/</code> y mira el código fuente con Ctrl+U. Cada contador llega pintado, con su número, y al final del <code>&lt;body&gt;</code> hay un bloque JSON:</p>
 
-<pre class="output"><code>&lt;myapp-counter data-fud-id="0" …&gt; … &lt;output&gt;1&lt;/output&gt; … &lt;/myapp-counter&gt;
+<pre class="output" translate="no"><code>&lt;myapp-counter data-fud-id="0" …&gt; … &lt;output&gt;1&lt;/output&gt; … &lt;/myapp-counter&gt;
 &lt;myapp-counter data-fud-id="1" …&gt; … &lt;output&gt;10&lt;/output&gt; … &lt;/myapp-counter&gt;
 &lt;script type="application/json" id="fud-state"&gt;[[0,1,2],[1,10]]&lt;/script&gt;</code></pre>
 
@@ -127,11 +126,11 @@ export default &#123;
 <p>Crea un panel que monta su propio contador y lo puede ocultar:</p>
 
 <ui-code>
-<pre><code>npx fudic g component panel</code></pre>
+<pre translate="no"><code>npx fudic g component panel</code></pre>
 </ui-code>
 
 <ui-code .path="src/components/myapp-panel/myapp-panel.fud">
-<pre><code>&lt;link rel="component" href="../myapp-counter/myapp-counter.fud"&gt;
+<pre translate="no"><code>&lt;link rel="component" href="../myapp-counter/myapp-counter.fud"&gt;
 
 @@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
@@ -157,7 +156,7 @@ export default &#123;
 <p>Su fixture, con las dos props obligatorias:</p>
 
 <ui-code .path="src/components/myapp-panel/myapp-panel.fixture.ts">
-<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+<pre translate="no"><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
 import type &#123; $Props &#125; from './myapp-panel.fud';
 
 export default &#123;
@@ -168,14 +167,14 @@ export default &#123;
 <p>Añádelo a la página, después de los dos contadores, con su <code>&lt;link rel="component"&gt;</code> arriba:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="component" href="../components/myapp-panel/myapp-panel.fud"&gt;
+<pre translate="no"><code>&lt;link rel="component" href="../components/myapp-panel/myapp-panel.fud"&gt;
 …
 &lt;myapp-panel .label="Visits today" .start=@@(100)&gt;&lt;/myapp-panel&gt;</code></pre>
 </ui-code>
 
 <p>Guarda y vuelve a mirar el final del código fuente:</p>
 
-<pre class="output"><code>&lt;script type="application/json" id="fud-state"&gt;[[0,1,2,4,5],[1,10,"Visits today",100,100]]&lt;/script&gt;
+<pre class="output" translate="no"><code>&lt;script type="application/json" id="fud-state"&gt;[[0,1,2,4,5],[1,10,"Visits today",100,100]]&lt;/script&gt;
 &lt;script type="application/json" id="fud-tree"&gt;&#123;"myapp-panel":["myapp-counter"]&#125;&lt;/script&gt;</code></pre>
 
 <ul>
@@ -190,13 +189,13 @@ export default &#123;
 <p>Construye la app y sírvela como en producción, para ver las descargas de verdad:</p>
 
 <ui-code>
-<pre><code>npx fudic build
+<pre translate="no"><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
 <p>Abre <code>http://localhost:4173/</code> con la pestaña Red abierta y filtra por JS. Al cargar baja el runtime y, detrás, el código de los dos componentes:</p>
 
-<pre class="output"><code>/assets/h/myapp-counter-388f021e.js
+<pre class="output" translate="no"><code>/assets/h/myapp-counter-388f021e.js
 /assets/h/myapp-panel-388f021e.js</code></pre>
 
 <p>Los tres hosts están en pantalla, así que el runtime adelanta su código, con prioridad baja, para que el primer clic no espere a la red. Pero no lo ejecuta. En la consola, <code>customElements.get("myapp-panel") !== undefined</code> responde <code>false</code>: los hosts siguen sin definir, y aun así se ven pintados, porque su HTML llegó completo.</p>
@@ -215,4 +214,4 @@ npx fudic preview</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/page-maps" target="_blank" rel="noopener">la solución de Lo que la página le cuenta al runtime, en GitHub</a>. Compara tu <code>myapp-panel.fud</code> y tu <code>index.fud</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/slow-pages", prevTitle: "Páginas lentas", next: "/tutorials/early-hints", nextTitle: "Early hints")
+@render pager(prev: "/tutorials/slow-pages", prevTitle: @t("Páginas lentas"), next: "/tutorials/early-hints", nextTitle: @t("Early hints"))

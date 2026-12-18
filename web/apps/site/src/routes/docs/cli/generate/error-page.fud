@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate error-page · Fudic</title>
   <meta name="description" content="fudic generate error-page escribe la página de error de una app o la que una librería ofrece a sus apps. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/error-page">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate error-page · Fudic">
   <meta property="og:description" content="fudic generate error-page escribe la página de error de una app o la que una librería ofrece a sus apps. Todas sus opciones.">
@@ -36,7 +35,7 @@
 <p>Escribe la página de error del proyecto, una página que enlaza un layout como cualquier otra.</p>
 
 <ui-code>
-<pre><code>fudic generate error-page [--layout &lt;path|href&gt;]</code></pre>
+<pre translate="no"><code>fudic generate error-page [--layout &lt;path|href&gt;]</code></pre>
 </ui-code>
 
 <h2 id="options">Opciones</h2>
@@ -58,14 +57,14 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g error-page
+<pre translate="no"><code>fudic g error-page
 fudic g error-page --project ui</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
 
 <ui-code>
-<pre><code>fudic g error-page --dry-run
+<pre translate="no"><code>fudic g error-page --dry-run
 dry run — nothing written
   create  src/routes/_error.fud</code></pre>
 </ui-code>
@@ -84,4 +83,4 @@ dry run — nothing written
   <li><a href="/docs/routing/error-page">La página de error</a>: qué recibe y cuándo se pinta.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/showcase", prevTitle: "fudic generate showcase", next: "/docs/cli/generate/sw", nextTitle: "fudic generate sw")
+@render pager(prev: "/docs/cli/generate/showcase", prevTitle: @t("fudic generate showcase"), next: "/docs/cli/generate/sw", nextTitle: @t("fudic generate sw"))

@@ -6,7 +6,6 @@
 <head>
   <title>fudic.json · Fudic</title>
   <meta name="description" content="fudic.json dice qué es un proyecto de Fudic: su identidad, si es una app o una librería, el prefijo de sus componentes y dónde están sus carpetas.">
-  <link rel="canonical" href="https://fudic.dev/docs/configuration">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic.json · Fudic">
   <meta property="og:description" content="Qué es un proyecto de Fudic y cómo se declara.">
@@ -45,7 +44,7 @@
 <p>Una carpeta con un <code>fudic.json</code> es un proyecto de Fudic. Cada fichero pertenece al proyecto del <code>fudic.json</code> más cercano por encima de él. En un workspace, cada app y cada librería tiene el suyo, y la raíz no tiene ninguno:</p>
 
 <ui-code>
-<pre><code>web/
+<pre translate="no"><code>web/
 ├── apps/site/fudic.json    ← an app
 └── libs/ui/fudic.json      ← a library the app uses</code></pre>
 </ui-code>
@@ -57,7 +56,7 @@
 <p>Estos son los de esta web, el de la app y el de su librería de componentes:</p>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "id": "site",
   "kind": "app",
   "prefix": "site",
@@ -68,7 +67,7 @@
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "kind": "lib",
   "prefix": "ui",
   "baseline": "widely"
@@ -114,7 +113,7 @@
 </ul>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "server": "src/backend",
   "browser": "src/client"
 &#125;</code></pre>
@@ -150,4 +149,4 @@
   <li><a href="https://json-schema.org/" target="_blank" rel="noopener">JSON Schema</a>: con lo que el editor completa y valida <code>fudic.json</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/terms/anatomy", prevTitle: "Referencia de un término", next: "/docs/configuration/fields", nextTitle: "Estilos, idiomas y servidor")
+@render pager(prev: "/docs/terms/anatomy", prevTitle: @t("Referencia de un término"), next: "/docs/configuration/fields", nextTitle: @t("Estilos, idiomas y servidor"))

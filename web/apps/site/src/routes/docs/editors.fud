@@ -6,7 +6,6 @@
 <head>
   <title>VS Code y compatibles · Fudic</title>
   <meta name="description" content="La extensión de Fudic da IntelliSense a todos los ficheros de una app: .fud, .fudapi, .fudspec, los .headers y fudic.json. En VS Code y, por Open VSX, en Antigravity, Cursor, Windsurf y VSCodium.">
-  <link rel="canonical" href="https://fudic.dev/docs/editors">
   <meta property="og:type" content="article">
   <meta property="og:title" content="VS Code y compatibles · Fudic">
   <meta property="og:description" content="IntelliSense para todos los ficheros de una app de Fudic.">
@@ -51,7 +50,7 @@
 <p>En VS Code, búscala como <strong>Fudic</strong> en la vista de extensiones, o desde la paleta de órdenes:</p>
 
 <ui-code>
-<pre><code>ext install fudic.fudic-vscode</code></pre>
+<pre translate="no"><code>ext install fudic.fudic-vscode</code></pre>
 </ui-code>
 
 <p>Antigravity, Cursor, Windsurf y VSCodium instalan sus extensiones desde <a href="https://open-vsx.org/" target="_blank" rel="noopener">Open VSX</a>, y la extensión de Fudic también está allí, la misma.</p>
@@ -84,4 +83,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" target="_blank" rel="noopener">Propiedades personalizadas de CSS</a>: los tokens que completa tras <code>var(--</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/deploy/connectors/cloudflare", prevTitle: "Cloudflare", next: "/docs/editors/writing", nextTitle: "Escribir con el editor")
+@render pager(prev: "/docs/deploy/connectors/cloudflare", prevTitle: @t("Cloudflare"), next: "/docs/editors/writing", nextTitle: @t("Escribir con el editor"))

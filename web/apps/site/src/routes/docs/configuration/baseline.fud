@@ -6,7 +6,6 @@
 <head>
   <title>Baseline · Fudic</title>
   <meta name="description" content="El campo baseline de fudic.json: a qué navegadores llega la app, el aviso de lo que va más allá en HTML, CSS y TypeScript, cómo se resuelve y el build.target de Vite.">
-  <link rel="canonical" href="https://fudic.dev/docs/configuration/baseline">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Baseline · Fudic">
   <meta property="og:description" content="A qué navegadores llega la app, y el aviso de lo que va más allá.">
@@ -40,7 +39,7 @@
 <p><code>baseline</code> dice a qué navegadores llega la app. Fudic avisa de todo lo que uses en HTML, CSS o TypeScript que no llegue a ellos, y compila el JavaScript para esos navegadores.</p>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "baseline": "widely"
 &#125;</code></pre>
 </ui-code>
@@ -76,7 +75,7 @@
 <p>Las funciones que usas a sabiendas por encima del nivel. Con <code>allow</code>, <code>baseline</code> pasa a ser un objeto:</p>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "baseline": &#123;
     "target": "widely",
     "allow": ["starting-style", "view-transitions"]
@@ -116,4 +115,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40supports" target="_blank" rel="noopener"><code>@@supports</code></a>, en MDN: proteger el CSS nuevo.</li>
 </ul>
 
-@render pager(prev: "/docs/configuration/diagnostics", prevTitle: "Diagnósticos", next: "/docs/configuration/sw-json", nextTitle: "sw.json")
+@render pager(prev: "/docs/configuration/diagnostics", prevTitle: @t("Diagnósticos"), next: "/docs/configuration/sw-json", nextTitle: @t("sw.json"))

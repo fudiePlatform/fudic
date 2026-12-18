@@ -6,7 +6,6 @@
 <head>
   <title>La CSP · Fudic</title>
   <meta name="description" content="La Content Security Policy de Fudic: estricta, con los scripts del propio origen y un nonce nuevo en cada respuesta para lo que va en línea. Fudic pone el nonce en sus scripts, y el build y el editor dicen qué le falta a la política y qué le sobra.">
-  <link rel="canonical" href="https://fudic.dev/docs/security/csp">
   <meta property="og:type" content="article">
   <meta property="og:title" content="La CSP · Fudic">
   <meta property="og:description" content="Una CSP estricta con nonce, que el editor comprueba contra lo que Fudic pone en la página.">
@@ -47,7 +46,7 @@
 <h2 id="template">La de la plantilla</h2>
 
 <ui-code>
-<pre><code>Content-Security-Policy:
+<pre translate="no"><code>Content-Security-Policy:
   default-src 'none'
   script-src 'self' 'nonce-&#123;nonce&#125;' 'unsafe-inline'
   style-src 'self' 'nonce-&#123;nonce&#125;'
@@ -89,7 +88,7 @@
 <p>Una página pintada en el build sale del build terminada, con su CSP dentro, y cualquier servidor de ficheros la sirve bien sin ejecutar nada. No lleva nonce: con uno nuevo en cada visita, el navegador tendría que bajarla entera cada vez. En su lugar, el build rellena <code>'nonce-&#123;nonce&#125;'</code> con el hash de cada script en línea y de cada <code>&lt;style&gt;</code> que Fudic puso en esa página, y escribe la política en un <code>&lt;meta&gt;</code> justo detrás de <code>&lt;meta charset&gt;</code>:</p>
 
 <ui-code>
-<pre><code>&lt;meta charset="utf-8"&gt;
+<pre translate="no"><code>&lt;meta charset="utf-8"&gt;
 &lt;meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-40flGW7j…' 'sha256-veaHWA9u…' 'unsafe-inline'; style-src 'self' 'sha256-JMv4F6/i…' …"&gt;</code></pre>
 </ui-code>
 
@@ -98,7 +97,7 @@
 <p>Las páginas pintadas en el build comparten además una cabecera <code>Content-Security-Policy</code>, la misma para todas, que manda quien sirve la página:</p>
 
 <ui-code>
-<pre><code>script-src 'self' 'sha256-40flGW7j…' 'sha256-veaHWA9u…' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'</code></pre>
+<pre translate="no"><code>script-src 'self' 'sha256-40flGW7j…' 'sha256-veaHWA9u…' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'</code></pre>
 </ui-code>
 
 <ul>
@@ -111,7 +110,7 @@
 <p>El script del runtime no está en la página, se carga de un fichero. Sale tal como está escrito, sin atributo <code>nonce</code>, y entra por <code>'self'</code> con todo lo que importa:</p>
 
 <ui-code>
-<pre><code>&lt;script type="module" src="/fudic-main-a0fa9bbf-cfee5b49.js"&gt;&lt;/script&gt;</code></pre>
+<pre translate="no"><code>&lt;script type="module" src="/fudic-main-a0fa9bbf-cfee5b49.js"&gt;&lt;/script&gt;</code></pre>
 </ui-code>
 
 <p>Si tu política lleva <code>'strict-dynamic'</code>, el navegador ignora <code>'self'</code> y solo deja entrar un fichero de script con nonce. Entonces una página pintada en el build que carga un script de un fichero no puede salir terminada. El build la deja con nonce, y la sirve el servidor, con un nonce nuevo en cada visita y sin <code>304</code>.</p>
@@ -119,7 +118,7 @@
 <p>Un <code>&lt;script&gt;</code> que escribas en el <code>&lt;head&gt;</code> de una página o de un layout recibe el nonce igual, venga de donde venga:</p>
 
 <ui-code>
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   &lt;title&gt;Support&lt;/title&gt;
   &lt;script type="module" src="https://widgets.example.com/chat.js"&gt;&lt;/script&gt;
 &lt;/head&gt;</code></pre>
@@ -134,7 +133,7 @@
 <p>Para permitir un origen de fuera, añade su host al final de la directiva que le toca. Para las imágenes de un CDN:</p>
 
 <ui-code>
-<pre><code>  img-src 'self' data: https://images.example.com</code></pre>
+<pre translate="no"><code>  img-src 'self' data: https://images.example.com</code></pre>
 </ui-code>
 
 <p>Con <code>default-src 'none'</code>, lo que no tiene directiva no se carga. Una fuente de un CDN va en <code>font-src</code>, un vídeo en <code>media-src</code>, un <code>&lt;iframe&gt;</code> en <code>frame-src</code> y un formulario que envía a otro sitio en <code>form-action</code>. El navegador lo dice en la consola, con la directiva que lo bloqueó.</p>
@@ -177,4 +176,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce" target="_blank" rel="noopener"><code>nonce</code></a>: el atributo que lleva cada script.</li>
 </ul>
 
-@render pager(prev: "/docs/security/headers", prevTitle: "Las cabeceras", next: "/docs/security/trusted-types", nextTitle: "HTML seguro")
+@render pager(prev: "/docs/security/headers", prevTitle: @t("Las cabeceras"), next: "/docs/security/trusted-types", nextTitle: @t("HTML seguro"))

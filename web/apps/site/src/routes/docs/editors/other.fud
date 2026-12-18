@@ -6,7 +6,6 @@
 <head>
   <title>Otros editores · Fudic</title>
   <meta name="description" content="Todo el IntelliSense de Fudic vive en un language server estándar: fudic-language-server --stdio funciona en Neovim y en cualquier editor con cliente LSP.">
-  <link rel="canonical" href="https://fudic.dev/docs/editors/other">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Otros editores · Fudic">
   <meta property="og:description" content="El language server de Fudic, en cualquier editor con cliente LSP.">
@@ -44,7 +43,7 @@
 <h2 id="run">Arrancarlo</h2>
 
 <ui-code>
-<pre><code>pnpm add -D @@fudic/language-server
+<pre translate="no"><code>pnpm add -D @@fudic/language-server
 fudic-language-server --stdio</code></pre>
 </ui-code>
 
@@ -57,7 +56,7 @@ fudic-language-server --stdio</code></pre>
 <p>Con Neovim 0.11 o posterior:</p>
 
 <ui-code>
-<pre><code>vim.filetype.add(&#123; extension = &#123; fud = "fudic", fudapi = "fudapi", fudspec = "fudspec" &#125; &#125;)
+<pre translate="no"><code>vim.filetype.add(&#123; extension = &#123; fud = "fudic", fudapi = "fudapi", fudspec = "fudspec" &#125; &#125;)
 
 vim.lsp.config("fudic", &#123;
   cmd = &#123; "fudic-language-server", "--stdio" &#125;,
@@ -89,4 +88,4 @@ vim.lsp.enable("fudic")</code></pre>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener">Módulos de JavaScript</a>: lo que el servidor le enseña a TypeScript de cada <code>.fud</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/editors/reference", prevTitle: "Snippets, órdenes y ajustes", next: "/docs/cli", nextTitle: "La CLI")
+@render pager(prev: "/docs/editors/reference", prevTitle: @t("Snippets, órdenes y ajustes"), next: "/docs/cli", nextTitle: @t("La CLI"))

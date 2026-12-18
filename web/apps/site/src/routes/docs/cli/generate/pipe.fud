@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate pipe · Fudic</title>
   <meta name="description" content="fudic generate pipe crea un pipe: su contrato en .fudapi, su implementación y su test unitario. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/pipe">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate pipe · Fudic">
   <meta property="og:description" content="fudic generate pipe crea un pipe: su contrato en .fudapi, su implementación y su test unitario. Todas sus opciones.">
@@ -36,7 +35,7 @@
 <p>Crea un pipe en <code>src/pipes</code>: su contrato en <code>&lt;name&gt;.fudapi</code>, su implementación en <code>&lt;name&gt;.ts</code> y su test unitario. La implementación es única: la importan la vista, el servidor y el navegador. Una vista lo usa como <code>@@(value | name)</code>.</p>
 
 <ui-code>
-<pre><code>fudic generate pipe &lt;name&gt;</code></pre>
+<pre translate="no"><code>fudic generate pipe &lt;name&gt;</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -69,7 +68,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g pipe truncate
+<pre translate="no"><code>fudic g pipe truncate
 fudic g pipe initials --on Person --project ui</code></pre>
 </ui-code>
 
@@ -78,12 +77,12 @@ fudic g pipe initials --on Person --project ui</code></pre>
 <p>El contrato y la implementación que escribe <code>fudic g pipe truncate</code>:</p>
 
 <ui-code>
-<pre><code>pipe truncate
+<pre translate="no"><code>pipe truncate
   on str</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>import &#123; truncate &#125; from 'fudic:pipes/truncate';
+<pre translate="no"><code>import &#123; truncate &#125; from 'fudic:pipes/truncate';
 
 export default truncate.implement((value, locale) =&gt; value);</code></pre>
 </ui-code>
@@ -94,4 +93,4 @@ export default truncate.implement((value, locale) =&gt; value);</code></pre>
   <li><a href="/docs/server/pipes">Pipes</a>: qué es un pipe y los que trae Fudic de serie.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/form", prevTitle: "fudic generate form", next: "/docs/cli/generate/middleware", nextTitle: "fudic generate middleware")
+@render pager(prev: "/docs/cli/generate/form", prevTitle: @t("fudic generate form"), next: "/docs/cli/generate/middleware", nextTitle: @t("fudic generate middleware"))

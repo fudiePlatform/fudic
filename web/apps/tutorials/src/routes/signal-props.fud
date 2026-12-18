@@ -7,7 +7,6 @@
 <head>
   <title>Valor o signal en una prop · Tutoriales de Fudic</title>
   <meta name="description" content="Pasa a un hijo de Fudic el valor de un signal o el signal entero: con el signal, el hijo puede derivar de él y escribirlo.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/signal-props">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Valor o signal en una prop · Tutoriales de Fudic">
   <meta property="og:description" content="Un contador que pasa a su hijo un número, y luego el signal entero.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app y los dos componentes</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -61,14 +60,14 @@ npx fudic dev</code></pre>
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. En otra terminal, dentro de <code>my-app</code>, genera el padre en la página de inicio y el hijo dentro del padre:</p>
 
 <ui-code>
-<pre><code>npx fudic g component counter --in src/routes/index.fud
+<pre translate="no"><code>npx fudic g component counter --in src/routes/index.fud
 npx fudic g component display --in src/components/myapp-counter/myapp-counter.fud</code></pre>
 </ui-code>
 
 <p>Con <code>--in</code>, la CLI escribe el <code>&lt;link rel="component"&gt;</code> en el fichero que le das: el del hijo queda en el padre. Escribe el padre en la página, debajo del título:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;h1&gt;Home&lt;/h1&gt;
+<pre translate="no"><code>&lt;h1&gt;Home&lt;/h1&gt;
 &lt;myapp-counter&gt;&lt;/myapp-counter&gt;</code></pre>
 </ui-code>
 
@@ -77,7 +76,7 @@ npx fudic g component display --in src/components/myapp-counter/myapp-counter.fu
 <p>El hijo recibe un número y lo enseña:</p>
 
 <ui-code .path="src/components/myapp-display/myapp-display.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   const &#123; value = 0 &#125; = props&lt;&#123; value?: number &#125;&gt;();
 &#125;
 
@@ -91,7 +90,7 @@ npx fudic g component display --in src/components/myapp-counter/myapp-counter.fu
 <p>El padre tiene el signal y le pasa su valor:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>&lt;link rel="component" href="../myapp-display/myapp-display.fud"&gt;
+<pre translate="no"><code>&lt;link rel="component" href="../myapp-display/myapp-display.fud"&gt;
 
 @@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
@@ -121,7 +120,7 @@ npx fudic g component display --in src/components/myapp-counter/myapp-counter.fu
 <p>Ahora el hijo quiere enseñar también el doble. Cámbialo así:</p>
 
 <ui-code .path="src/components/myapp-display/myapp-display.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; computed &#125; from "@@fudic/core";
 
   const &#123; value = 0 &#125; = props&lt;&#123; value?: number &#125;&gt;();
@@ -142,7 +141,7 @@ npx fudic g component display --in src/components/myapp-counter/myapp-counter.fu
 <p>Para derivar, el hijo necesita el signal. Declara la prop como <code>Signal&lt;number&gt;</code> y léela llamándola:</p>
 
 <ui-code .path="src/components/myapp-display/myapp-display.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; computed, type Signal &#125; from "@@fudic/core";
 
   const &#123; value &#125; = props&lt;&#123; value: Signal&lt;number&gt; &#125;&gt;();
@@ -158,7 +157,7 @@ npx fudic g component display --in src/components/myapp-counter/myapp-counter.fu
 
 <p>Al guardar, la terminal señala dos sitios que siguen sin dar el signal al hijo:</p>
 
-<pre class="output"><code>  my-app   src/components/myapp-counter/myapp-counter.fud:19:20 - error FUD0200: `.value` takes a Signal by reference: name a signal(…) or computed(…)
+<pre class="output" translate="no"><code>  my-app   src/components/myapp-counter/myapp-counter.fud:19:20 - error FUD0200: `.value` takes a Signal by reference: name a signal(…) or computed(…)
   my-app     19      &lt;myapp-display .value=@@count()&gt;&lt;/myapp-display&gt;
   my-app                            ───────────────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD0200
@@ -171,13 +170,13 @@ npx fudic g component display --in src/components/myapp-counter/myapp-counter.fu
 <p>El primero es el padre, que sigue pasando el valor. Quita los paréntesis:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>    &lt;myapp-display .value=@@count&gt;&lt;/myapp-display&gt;</code></pre>
+<pre translate="no"><code>    &lt;myapp-display .value=@@count&gt;&lt;/myapp-display&gt;</code></pre>
 </ui-code>
 
 <p>El segundo es el fixture del hijo, que generó la CLI cuando el hijo no tenía props. Dale su signal:</p>
 
 <ui-code .path="src/components/myapp-display/myapp-display.fixture.ts">
-<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+<pre translate="no"><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
 import &#123; signal &#125; from '@@fudic/core';
 import type &#123; $Props &#125; from './myapp-display.fud';
 
@@ -189,7 +188,7 @@ export default &#123;
 <p>Su test también lo monta sin props, y <code>npx fudic test</code> falla con <code>Error: mount(&lt;myapp-display&gt;) needs the prop "value": pass it in props</code>. Dale el mismo signal, con <code>via: 'client'</code>: un signal no viaja en el HTML del servidor, así que el test crea el hijo como lo crea el padre en el navegador.</p>
 
 <ui-code .path="src/components/myapp-display/myapp-display.test.ts">
-<pre><code>import &#123; expect, test &#125; from 'vitest';
+<pre translate="no"><code>import &#123; expect, test &#125; from 'vitest';
 import &#123; signal &#125; from '@@fudic/core';
 import &#123; mount &#125; from '@@fudic/testing';
 import * as MyappDisplay from './myapp-display.fud';
@@ -207,7 +206,7 @@ test('renders', async () =&gt; &#123;
 <p>Con el signal, el hijo también puede cambiarlo. Añade un botón que lo vuelva a 0:</p>
 
 <ui-code .path="src/components/myapp-display/myapp-display.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; computed, type Signal &#125; from "@@fudic/core";
 
   const &#123; value &#125; = props&lt;&#123; value: Signal&lt;number&gt; &#125;&gt;();
@@ -239,4 +238,4 @@ test('renders', async () =&gt; &#123;
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/signal-props" target="_blank" rel="noopener">la solución de Valor o signal en una prop, en GitHub</a>. Compara tus dos componentes con los suyos.</p>
 
-@render pager(prev: "/tutorials/signal-store", prevTitle: "Un signal compartido", next: "/tutorials/route-signals", nextTitle: "Un signal en la página")
+@render pager(prev: "/tutorials/signal-store", prevTitle: @t("Un signal compartido"), next: "/tutorials/route-signals", nextTitle: @t("Un signal en la página"))

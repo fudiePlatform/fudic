@@ -7,7 +7,6 @@
 <head>
   <title>Manejadores en la ruta · Tutoriales de Fudic</title>
   <meta name="description" content="Un manejador de eventos escrito en la página de Fudic, sin componente, y la diferencia entre escuchar en el host de un componente y en su shadow root.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/route-events">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Manejadores en la ruta · Tutoriales de Fudic">
   <meta property="og:description" content="Un clic atendido por la página, y un componente que escucha en dos sitios: su host y su shadow root.">
@@ -52,7 +51,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -64,7 +63,7 @@ npx fudic dev</code></pre>
 <p>Una página también tiene su <code>@@code</code>, y sus funciones atienden eventos igual que las de un componente. Sustituye la página de inicio por esta:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 
 @@code &#123;
   let clicks = 0;
@@ -99,19 +98,19 @@ npx fudic dev</code></pre>
 <p>Genera un buscador, en otra terminal dentro de <code>my-app</code>:</p>
 
 <ui-code>
-<pre><code>npx fudic g component search --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component search --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>Escribe el tag al final de la página, debajo del <code>&lt;p&gt;</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;myapp-search&gt;&lt;/myapp-search&gt;</code></pre>
+<pre translate="no"><code>&lt;myapp-search&gt;&lt;/myapp-search&gt;</code></pre>
 </ui-code>
 
 <p>Y sustituye el contenido del componente por este, que escucha <code>click</code> y <code>change</code> en dos sitios:</p>
 
 <ui-code .path="src/components/myapp-search/myapp-search.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   function onHost(event: Event) &#123;
     console.log(`host heard $&#123;event.type&#125;`);
   &#125;
@@ -140,12 +139,12 @@ npx fudic dev</code></pre>
 
 <p>Abre la consola del navegador con F12. Pulsa Search:</p>
 
-<pre class="output"><code>shadow root heard click
+<pre class="output" translate="no"><code>shadow root heard click
 host heard click</code></pre>
 
 <p>Escribe «shoes» en el campo y pulsa Search otra vez. Al salir del campo, el navegador lanza <code>change</code>:</p>
 
-<pre class="output"><code>shadow root heard change
+<pre class="output" translate="no"><code>shadow root heard change
 shadow root heard click
 host heard click</code></pre>
 
@@ -161,4 +160,4 @@ host heard click</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/route-events" target="_blank" rel="noopener">la solución de Manejadores en la ruta, en GitHub</a>. Compara tu página y tu <code>myapp-search.fud</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/event-bus", prevTitle: "Un bus entre componentes", next: "/tutorials/signals", nextTitle: "Un contador con signals")
+@render pager(prev: "/tutorials/event-bus", prevTitle: @t("Un bus entre componentes"), next: "/tutorials/signals", nextTitle: @t("Un contador con signals"))

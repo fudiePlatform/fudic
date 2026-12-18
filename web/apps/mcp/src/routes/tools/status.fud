@@ -6,7 +6,6 @@
 <head>
   <title>fudic_status · Fudic</title>
   <meta name="description" content="fudic_status, la herramienta del MCP de Fudic: dónde está el proyecto y el siguiente paso. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/status">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_status · Fudic">
   <meta property="og:description" content="fudic_status, la herramienta del MCP de Fudic: dónde está el proyecto y el siguiente paso. Sus argumentos y una llamada real con su respuesta.">
@@ -41,11 +40,11 @@
 <p>En un proyecto recién creado con <code>fudic new shop</code>:</p>
 
 <ui-code>
-<pre><code>fudic_status &#123;&#125;</code></pre>
+<pre translate="no"><code>fudic_status &#123;&#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "phase": "criteria",
   "project": &#123;
     "name": "shop",
@@ -84,7 +83,7 @@
 <p>Una app con un destino donde publicarse lleva además su <code>deploy</code> en <code>project</code>, con el grupo con el que sale. En un workspace, <code>deploy</code> es una lista, con cada app que tiene uno:</p>
 
 <ui-code>
-<pre><code>"project": &#123;
+<pre translate="no"><code>"project": &#123;
   "name": "my-app",
   "kind": "app",
   "prefix": "myapp",
@@ -102,4 +101,4 @@
 
 <p>En una carpeta sin proyecto, <code>phase</code> es <code>"none"</code> y <code>next</code> dice qué preguntar para crearlo con <a href="/mcp/tools/new"><code>fudic_new</code></a>. Las fases y lo que hace el modelo en cada una las cuenta <a href="/mcp/phases">Las fases de una pieza</a>.</p>
 
-@render pager(prev: "/mcp/tools", prevTitle: "Las herramientas", next: "/mcp/tools/guide", nextTitle: "fudic_guide")
+@render pager(prev: "/mcp/tools", prevTitle: @t("Las herramientas"), next: "/mcp/tools/guide", nextTitle: @t("fudic_guide"))

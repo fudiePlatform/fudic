@@ -6,7 +6,6 @@
 <head>
   <title>El build y la preview · Fudic</title>
   <meta name="description" content="El build de Fudic comprueba los tipos de todo el proyecto, prerenderiza las páginas ssg y deja el servidor listo; fudic preview lo sirve igual que producción.">
-  <link rel="canonical" href="https://fudic.dev/docs/vite/build">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El build y la preview · Fudic">
   <meta property="og:description" content="Qué hace el build de Fudic y cómo se prueba antes de desplegar.">
@@ -43,7 +42,7 @@
 <p>Si hay errores, los enseña todos, cada uno con su fichero, su línea y el trozo de código, y falla una sola vez, con el número total de errores:</p>
 
 <ui-code>
-<pre><code>the typecheck failed: 2 errors in 2 files</code></pre>
+<pre translate="no"><code>the typecheck failed: 2 errors in 2 files</code></pre>
 </ui-code>
 
 <p>Así ves la lista entera en el primer intento, y no un error por build.</p>
@@ -65,7 +64,7 @@
 <h2 id="preview">La preview</h2>
 
 <ui-code>
-<pre><code>fudic build
+<pre translate="no"><code>fudic build
 fudic preview                # port 4173</code></pre>
 </ui-code>
 
@@ -82,7 +81,7 @@ fudic preview                # port 4173</code></pre>
 <p>En desarrollo se genera siempre. En el build, los source maps se publican solo si los pides, con <code>build.sourcemap</code> de Vite en el <code>vite.config.ts</code> de la app:</p>
 
 <ui-code .path="vite.config.ts">
-<pre><code>export default defineConfig(&#123;
+<pre translate="no"><code>export default defineConfig(&#123;
   plugins: [fudic()],
   build: &#123; sourcemap: true &#125;,
 &#125;);</code></pre>
@@ -113,4 +112,4 @@ fudic preview                # port 4173</code></pre>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" target="_blank" rel="noopener">Caché HTTP</a>: por qué cada fichero lleva un hash en el nombre.</li>
 </ul>
 
-@render pager(prev: "/docs/vite/dev", prevTitle: "En desarrollo", next: "/docs/deploy", nextTitle: "Publicar una app")
+@render pager(prev: "/docs/vite/dev", prevTitle: @t("En desarrollo"), next: "/docs/deploy", nextTitle: @t("Publicar una app"))

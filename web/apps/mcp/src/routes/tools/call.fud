@@ -6,7 +6,6 @@
 <head>
   <title>fudic_call · Fudic</title>
   <meta name="description" content="fudic_call, la herramienta del MCP de Fudic: lo que responde una función de un .fudapi. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/call">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_call · Fudic">
   <meta property="og:description" content="fudic_call, la herramienta del MCP de Fudic: lo que responde una función de un .fudapi. Sus argumentos y una llamada real con su respuesta.">
@@ -49,11 +48,11 @@
 <h2 id="example">Ejemplo</h2>
 
 <ui-code>
-<pre><code>fudic_call &#123; "fn": "routes/products.search", "args": &#123; "q": "table" &#125; &#125;</code></pre>
+<pre translate="no"><code>fudic_call &#123; "fn": "routes/products.search", "args": &#123; "q": "table" &#125; &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "fn": "routes/products.search",
   "status": 200,
   "value": [
@@ -76,11 +75,11 @@
 <p>Con un argumento que no cumple su regla, <code>min-length 2</code>:</p>
 
 <ui-code>
-<pre><code>fudic_call &#123; "fn": "routes/products.search", "args": &#123; "q": "m" &#125; &#125;</code></pre>
+<pre translate="no"><code>fudic_call &#123; "fn": "routes/products.search", "args": &#123; "q": "m" &#125; &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "fn": "routes/products.search",
   "status": 400,
   "problem": &#123;
@@ -99,4 +98,4 @@
   <li>La llamada va sin sesión: una función que necesita una responde su <code>401</code>.</li>
 </ul>
 
-@render pager(prev: "/mcp/tools/spec-run", prevTitle: "fudic_spec_run", next: "/mcp/tools/render", nextTitle: "fudic_render")
+@render pager(prev: "/mcp/tools/spec-run", prevTitle: @t("fudic_spec_run"), next: "/mcp/tools/render", nextTitle: @t("fudic_render"))

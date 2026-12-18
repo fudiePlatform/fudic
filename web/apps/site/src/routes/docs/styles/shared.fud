@@ -6,7 +6,6 @@
 <head>
   <title>Hojas compartidas · Fudic</title>
   <meta name="description" content="Cómo se comparte CSS en Fudic: una hoja para la página, hojas para los componentes declaradas en fudic.json, y los tokens en el :root de la página.">
-  <link rel="canonical" href="https://fudic.dev/docs/styles/shared">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Hojas compartidas · Fudic">
   <meta property="og:description" content="Una hoja para la página, hojas para los componentes y los tokens en el :root.">
@@ -52,7 +51,7 @@
 <p>Es un <code>&lt;link rel="stylesheet"&gt;</code> estándar en el <code>&lt;head&gt;</code> de un layout, y estiliza todas las páginas que lo usan:</p>
 
 <ui-code>
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   &lt;link rel="stylesheet" href="../styles/docs.css"&gt;
 &lt;/head&gt;</code></pre>
 </ui-code>
@@ -69,7 +68,7 @@
 </ul>
 
 <ui-code>
-<pre><code>{
+<pre translate="no"><code>{
   "globalStyles": { "base": "src/styles/base.css" },
   "styles": { "panel": "src/styles/panel.css" }
 }</code></pre>
@@ -78,7 +77,7 @@
 <p>Un componente nombra las de <code>styles</code> en <code>shadowrootadoptedstylesheets</code>:</p>
 
 <ui-code>
-<pre><code>&lt;app-counter&gt;
+<pre translate="no"><code>&lt;app-counter&gt;
   &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="panel"&gt;
     &lt;div class="panel"&gt;…&lt;/div&gt;
   &lt;/template&gt;
@@ -94,13 +93,13 @@
 <p>Los valores de diseño (colores, espacios) son custom properties en el <code>:root</code> de la hoja de la página. Se heredan, así que los componentes los usan sin declararlos:</p>
 
 <ui-code>
-<pre><code>:root {
+<pre translate="no"><code>:root {
   --gap: 0.75rem;
 }</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>.panel {
+<pre translate="no"><code>.panel {
   padding: var(--gap);
 }</code></pre>
 </ui-code>
@@ -127,4 +126,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" target="_blank" rel="noopener">Custom properties</a>: por qué un token de la página llega a un componente.</li>
 </ul>
 
-@render pager(prev: "/docs/styles", prevTitle: "El CSS de un componente", next: "/docs/styles/guide", nextTitle: "La guía de estilos")
+@render pager(prev: "/docs/styles", prevTitle: @t("El CSS de un componente"), next: "/docs/styles/guide", nextTitle: @t("La guía de estilos"))

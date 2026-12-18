@@ -6,7 +6,6 @@
 <head>
   <title>fudic deploy · Fudic</title>
   <meta name="description" content="fudic deploy construye, prepara y publica cada app con deploy en fudic.json, con el conector de su destino. Con --dry-run hace todo menos publicar.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/deploy">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic deploy · Fudic">
   <meta property="og:description" content="fudic deploy construye, prepara y publica cada app con deploy en fudic.json, con el conector de su destino.">
@@ -36,7 +35,7 @@
 <p>Construye, prepara y publica cada app con <code>deploy</code> en su <code>fudic.json</code>, con el conector de su destino. Desde la raíz de un workspace, publica todos los grupos.</p>
 
 <ui-code>
-<pre><code>fudic deploy</code></pre>
+<pre translate="no"><code>fudic deploy</code></pre>
 </ui-code>
 
 <h2 id="options">Opciones</h2>
@@ -58,7 +57,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic deploy
+<pre translate="no"><code>fudic deploy
 fudic deploy --dry-run
 fudic deploy --project admin
 fudic deploy --env staging
@@ -68,7 +67,7 @@ fudic deploy --json &gt; deployed.json</code></pre>
 <h2 id="output">Lo que dice</h2>
 
 <ui-code>
-<pre><code>fudic deploy --dry-run
+<pre translate="no"><code>fudic deploy --dry-run
 …
 fudic build · 1 project · 1 passed · 11.7 s
   prepared basic with cloudflare (@@fudic/cloudflare 0.0.1) · / · .fudic/cloudflare/basic
@@ -81,7 +80,7 @@ fudic build · 1 project · 1 passed · 11.7 s
 <p>Cada grupo sale con su conector y su versión, sus <code>base</code> y lo que publicaría. Sin <code>--dry-run</code>, la plataforma publica, y cada grupo dice sus URLs, la versión publicada y el comando que la deshace. Con <code>--env</code>, el entorno va junto al grupo:</p>
 
 <ui-code>
-<pre><code>▸ basic (staging)  would publish to cloudflare (@@fudic/cloudflare 0.0.1)
+<pre translate="no"><code>▸ basic (staging)  would publish to cloudflare (@@fudic/cloudflare 0.0.1)
   Worker "basic-staging": / · 461 files · uploads in R2 "basic-uploads-staging"
   nothing published: wrangler deploy --config .fudic/cloudflare/basic/wrangler.json --env staging</code></pre>
 </ui-code>
@@ -89,7 +88,7 @@ fudic build · 1 project · 1 passed · 11.7 s
 <p>Con <code>--json</code>, la salida estándar es solo esto:</p>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "groups": [
     &#123;
       "group": "basic",
@@ -124,4 +123,4 @@ fudic build · 1 project · 1 passed · 11.7 s
   <li><a href="/docs/deploy/connectors/cloudflare">Cloudflare</a>: el conector y su configuración.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/build", prevTitle: "fudic build", next: "/docs/cli/test", nextTitle: "fudic test")
+@render pager(prev: "/docs/cli/build", prevTitle: @t("fudic build"), next: "/docs/cli/test", nextTitle: @t("fudic test"))

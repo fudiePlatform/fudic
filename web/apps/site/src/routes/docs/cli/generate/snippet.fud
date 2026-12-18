@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate snippet · Fudic</title>
   <meta name="description" content="fudic generate snippet añade un snippet a un fichero de snippets, y su test unitario. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/snippet">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate snippet · Fudic">
   <meta property="og:description" content="fudic generate snippet añade un snippet a un fichero de snippets, y su test unitario. Todas sus opciones.">
@@ -37,7 +36,7 @@
 <p>Añade un snippet a <code>src/snippets/&lt;file&gt;.fud</code> y su test unitario a <code>&lt;file&gt;.test.ts</code>. Si el fichero aún no existe, lo crea con ese primer snippet.</p>
 
 <ui-code>
-<pre><code>fudic generate snippet &lt;file&gt; &lt;name&gt;</code></pre>
+<pre translate="no"><code>fudic generate snippet &lt;file&gt; &lt;name&gt;</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -71,14 +70,14 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g snippet ui productCard --project ui
+<pre translate="no"><code>fudic g snippet ui productCard --project ui
 fudic g snippet fields textField</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
 
 <ui-code>
-<pre><code>fudic g snippet ui productCard --dry-run
+<pre translate="no"><code>fudic g snippet ui productCard --dry-run
 dry run — nothing written
   create  src/snippets/ui.fud
   create  src/snippets/ui.test.ts</code></pre>
@@ -94,4 +93,4 @@ dry run — nothing written
   <li><a href="/docs/template-syntax/snippets">Snippets</a>: qué es un snippet y cómo se pinta.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/style", prevTitle: "fudic generate style", next: "/docs/cli/generate/spec", nextTitle: "fudic generate spec")
+@render pager(prev: "/docs/cli/generate/style", prevTitle: @t("fudic generate style"), next: "/docs/cli/generate/spec", nextTitle: @t("fudic generate spec"))

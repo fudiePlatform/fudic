@@ -7,7 +7,6 @@
 <head>
   <title>Funcionar sin red: estrategias de caché · Tutoriales de Fudic</title>
   <meta name="description" content="Dos páginas de Fudic con datos, una con cache-first y ttl y otra con network-first: mira cuándo pide cada una sus datos al servidor y cómo siguen viéndose con el servidor parado.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/offline">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Funcionar sin red: estrategias de caché · Tutoriales de Fudic">
   <meta property="og:description" content="cache-first, network-first y un ttl: de dónde salen los datos de cada página, con red y sin ella.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app y dos páginas con datos</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare --sw
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare --sw
 cd my-app
 npx fudic g page news --server
 npx fudic g page live --server</code></pre>
@@ -64,7 +63,7 @@ npx fudic g page live --server</code></pre>
 <p>Las dos páginas devuelven lo mismo: un título y la hora del servidor. Así verás en cada visita si los datos son nuevos o guardados.</p>
 
 <ui-code .path="src/server/routes/news.ts">
-<pre><code>import &#123; load &#125; from 'fudic:routes/news';
+<pre translate="no"><code>import &#123; load &#125; from 'fudic:routes/news';
 
 load.handle(() =&gt; (&#123;
   title: 'News',
@@ -73,7 +72,7 @@ load.handle(() =&gt; (&#123;
 </ui-code>
 
 <ui-code .path="src/routes/news.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./news.fudapi"&gt;
 &lt;head&gt;
   &lt;title&gt;@@data.title&lt;/title&gt;
@@ -90,7 +89,7 @@ load.handle(() =&gt; (&#123;
 <p>El service worker guarda los datos de cada página, no su HTML, y la vuelve a pintar con ellos. La línea <code>load</code> del contrato dice cuánto valen y de dónde salen. Las noticias valen 10 segundos y salen de la caché mientras valen:</p>
 
 <ui-code .path="src/routes/news.fudapi">
-<pre><code>load sw ttl 10s cache-first
+<pre translate="no"><code>load sw ttl 10s cache-first
   title  str
   time   str</code></pre>
 </ui-code>
@@ -98,7 +97,7 @@ load.handle(() =&gt; (&#123;
 <p>La página en directo pide siempre datos nuevos, y usa los guardados solo si la red falla:</p>
 
 <ui-code .path="src/routes/live.fudapi">
-<pre><code>load sw network-first
+<pre translate="no"><code>load sw network-first
   title  str
   time   str</code></pre>
 </ui-code>
@@ -110,7 +109,7 @@ load.handle(() =&gt; (&#123;
 <p><code>fudic dev</code> no registra el service worker, así que construye y sirve el build:</p>
 
 <ui-code>
-<pre><code>npx fudic build
+<pre translate="no"><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
@@ -141,7 +140,7 @@ npx fudic preview</code></pre>
 
 <p>Para pintar una página, el service worker carga su código cuando se visita, y eso necesita <code>'unsafe-eval'</code> en su Content Security Policy. Está en <code>sw.headers</code>, en la raíz:</p>
 
-<pre class="output"><code># The headers of /fudic-sw.js. A Service Worker does not inherit the page's policy.
+<pre class="output" translate="no"><code># The headers of /fudic-sw.js. A Service Worker does not inherit the page's policy.
 # 'unsafe-eval' is what lets it link the route chunks: without it the worker installs
 # but paints no page, and every page goes to the server.
 
@@ -152,10 +151,10 @@ Content-Security-Policy:
 <p>Quita <code>'unsafe-eval'</code> de la última línea y construye otra vez:</p>
 
 <ui-code>
-<pre><code>npx fudic build</code></pre>
+<pre translate="no"><code>npx fudic build</code></pre>
 </ui-code>
 
-<pre class="output"><code>[plugin fudic] sw.headers:7:3 - warning FUD1548: script-src blocks the Service Worker linker, which needs 'unsafe-eval': the Service Worker installs but paints no page, and every page goes to the server
+<pre class="output" translate="no"><code>[plugin fudic] sw.headers:7:3 - warning FUD1548: script-src blocks the Service Worker linker, which needs 'unsafe-eval': the Service Worker installs but paints no page, and every page goes to the server
 
   https://fudic.dev/docs/reference/diagnostics/FUD1548</code></pre>
 
@@ -165,4 +164,4 @@ Content-Security-Policy:
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/offline" target="_blank" rel="noopener">la solución de Funcionar sin red, en GitHub</a>. Compara tus dos <code>.fudapi</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/service-worker", prevTitle: "Arrancar el service worker", next: "/tutorials/isomorphic", nextTitle: "Render isomórfico: el mismo HTML en tres sitios")
+@render pager(prev: "/tutorials/service-worker", prevTitle: @t("Arrancar el service worker"), next: "/tutorials/isomorphic", nextTitle: @t("Render isomórfico: el mismo HTML en tres sitios"))

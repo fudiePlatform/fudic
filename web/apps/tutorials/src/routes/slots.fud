@@ -8,7 +8,6 @@
 <head>
   <title>Contenido por slot · Tutoriales de Fudic</title>
   <meta name="description" content="Crea un componente de Fudic que recibe markup de la página por slots, con nombre y por defecto, y deja los encabezados en la página, que decide su nivel.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/slots">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Contenido por slot · Tutoriales de Fudic">
   <meta property="og:description" content="Un componente que recibe markup por slots, con los encabezados en la página.">
@@ -54,7 +53,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app</code></pre>
 </ui-code>
 
@@ -63,10 +62,10 @@ cd my-app</code></pre>
 <h2 id="generate">2. Genera el componente con un slot</h2>
 
 <ui-code>
-<pre><code>npx fudic g component card --slot --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component card --slot --in src/routes/index.fud</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created &lt;myapp-card&gt; in src/components/myapp-card/
+<pre class="output" translate="no"><code>Created &lt;myapp-card&gt; in src/components/myapp-card/
 
   myapp-card.fud          the component
   myapp-card.test.ts      unit test               fudic test
@@ -76,7 +75,7 @@ cd my-app</code></pre>
 
 <p>Con <code>--slot</code>, el componente nace con un <code>&lt;slot&gt;</code> dentro:</p>
 
-<pre class="output"><code>&lt;myapp-card&gt;
+<pre class="output" translate="no"><code>&lt;myapp-card&gt;
   &lt;template shadowrootmode="open"&gt;
     &lt;slot&gt;&lt;/slot&gt;
   &lt;/template&gt;
@@ -87,7 +86,7 @@ cd my-app</code></pre>
 <p>Arranca ahora la app, con el componente ya creado:</p>
 
 <ui-code>
-<pre><code>npx fudic dev</code></pre>
+<pre translate="no"><code>npx fudic dev</code></pre>
 </ui-code>
 
 <p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Al arrancar, la terminal avisa con <code>FUD0721</code> de que la página enlaza <code>&lt;myapp-card&gt;</code> y aún no lo usa. El aviso desaparece en el paso 4.</p>
@@ -97,7 +96,7 @@ cd my-app</code></pre>
 <p>Sustituye el contenido del componente por este:</p>
 
 <ui-code .path="src/components/myapp-card/myapp-card.fud">
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   &lt;style&gt;
     .card &#123;
       padding: 1rem 1.25rem;
@@ -138,7 +137,7 @@ cd my-app</code></pre>
 <p>La CLI ya enlazó el componente. Sustituye la página de inicio por esta:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-card/myapp-card.fud"&gt;
 
 &lt;head&gt;
@@ -163,7 +162,7 @@ cd my-app</code></pre>
 
 <p>Abre el código fuente con Ctrl+U. La tarjeta de Pro llega así, ordenada aquí para leerla mejor:</p>
 
-<pre class="output"><code>&lt;myapp-card data-fud-adopt="base myapp-card"&gt;
+<pre class="output" translate="no"><code>&lt;myapp-card data-fud-adopt="base myapp-card"&gt;
   &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="base myapp-card"&gt;
     &lt;article class="card"&gt;
       &lt;slot name="title"&gt;&lt;/slot&gt;
@@ -193,12 +192,12 @@ cd my-app</code></pre>
 <p>Escribe mal el nombre del slot en la tarjeta de Pro:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>  &lt;h2 slot="titel"&gt;Pro&lt;/h2&gt;</code></pre>
+<pre translate="no"><code>  &lt;h2 slot="titel"&gt;Pro&lt;/h2&gt;</code></pre>
 </ui-code>
 
 <p>En el navegador, ese encabezado ya no tendría dónde ir y no se vería. Fudic lo para antes, en la terminal de <code>fudic dev</code>:</p>
 
-<pre class="output"><code>  my-app   src/routes/index.fud:16:13 - error FUD1155: no slot "titel" in the component it goes into: its slots are "title", "footer"
+<pre class="output" translate="no"><code>  my-app   src/routes/index.fud:16:13 - error FUD1155: no slot "titel" in the component it goes into: its slots are "title", "footer"
   my-app     16    &lt;h2 slot="titel"&gt;Pro&lt;/h2&gt;
   my-app                     ─────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD1155
@@ -210,4 +209,4 @@ cd my-app</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/slots" target="_blank" rel="noopener">la solución de Contenido por slot, en GitHub</a>. Compara tu <code>myapp-card.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/props", prevTitle: "Pasar datos a un hijo", next: "/tutorials/snippets", nextTitle: "Crear un snippet")
+@render pager(prev: "/tutorials/props", prevTitle: @t("Pasar datos a un hijo"), next: "/tutorials/snippets", nextTitle: @t("Crear un snippet"))

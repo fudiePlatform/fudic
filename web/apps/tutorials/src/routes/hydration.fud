@@ -7,7 +7,6 @@
 <head>
   <title>Hidratación guiada por el gesto · Tutoriales de Fudic</title>
   <meta name="description" content="Mira en la pestaña Red cuándo baja el código de cada componente de Fudic: el estático nunca, el visible al cargar, el de abajo al acercarse, y el clic se sirve de la caché.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/hydration">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Hidratación guiada por el gesto · Tutoriales de Fudic">
   <meta property="og:description" content="Tres componentes y la pestaña Red: qué se descarga, cuándo y quién lo pide.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app y tres componentes</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare --sw
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare --sw
 cd my-app
 npx fudic g component note --in src/routes/index.fud
 npx fudic g component counter --in src/routes/index.fud
@@ -63,7 +62,7 @@ npx fudic g component likes --in src/routes/index.fud</code></pre>
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <code>--sw</code>, la app lleva un service worker, que es quien descarga el código en segundo plano. Sustituye el contenido de cada componente. La nota no tiene nada que hacer en el navegador:</p>
 
 <ui-code .path="src/components/myapp-note/myapp-note.fud">
-<pre><code>&lt;myapp-note&gt;
+<pre translate="no"><code>&lt;myapp-note&gt;
   &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="p"&gt;
     &lt;p&gt;This note is plain HTML and CSS.&lt;/p&gt;
   &lt;/template&gt;
@@ -73,7 +72,7 @@ npx fudic g component likes --in src/routes/index.fud</code></pre>
 <p>El contador empieza en 10:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
 
   const count = signal(10);
@@ -93,7 +92,7 @@ npx fudic g component likes --in src/routes/index.fud</code></pre>
 <p>Y un botón de me gusta, que irá al final de la página:</p>
 
 <ui-code .path="src/components/myapp-likes/myapp-likes.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
 
   const likes = signal(0);
@@ -115,7 +114,7 @@ npx fudic g component likes --in src/routes/index.fud</code></pre>
 <p>Un párrafo alto deja el me gusta por debajo del pliegue, fuera de la pantalla al cargar:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-note/myapp-note.fud"&gt;
 &lt;link rel="component" href="../components/myapp-counter/myapp-counter.fud"&gt;
 &lt;link rel="component" href="../components/myapp-likes/myapp-likes.fud"&gt;
@@ -136,7 +135,7 @@ npx fudic g component likes --in src/routes/index.fud</code></pre>
 <p><code>fudic dev</code> no arranca el service worker. Mídelo sobre el build:</p>
 
 <ui-code>
-<pre><code>npx fudic build
+<pre translate="no"><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
@@ -159,7 +158,7 @@ npx fudic preview</code></pre>
 
 <p>La nota no aparece nunca en la pestaña Red. Abre el código fuente con Ctrl+U y compárala con el contador:</p>
 
-<pre class="output"><code>&lt;myapp-note data-fud-adopt="base p"&gt;…&lt;/myapp-note&gt;
+<pre class="output" translate="no"><code>&lt;myapp-note data-fud-adopt="base p"&gt;…&lt;/myapp-note&gt;
 &lt;myapp-counter data-fud-id="0" data-fud-adopt="base button"&gt;…&lt;/myapp-counter&gt;
 …
 &lt;script type="application/json" id="fud-state"&gt;[[0,0,0],[]]&lt;/script&gt;</code></pre>
@@ -175,4 +174,4 @@ npx fudic preview</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/hydration" target="_blank" rel="noopener">la solución de Hidratación guiada por el gesto, en GitHub</a>. Compara tus componentes y tu página con los suyos.</p>
 
-@render pager(prev: "/tutorials/lifecycle", prevTitle: "El ciclo de vida", next: "/tutorials/client-components", nextTitle: "Componentes creados en el navegador")
+@render pager(prev: "/tutorials/lifecycle", prevTitle: @t("El ciclo de vida"), next: "/tutorials/client-components", nextTitle: @t("Componentes creados en el navegador"))

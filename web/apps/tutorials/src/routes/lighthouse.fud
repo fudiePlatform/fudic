@@ -7,7 +7,6 @@
 <head>
   <title>Un 100 en Lighthouse · Tutoriales de Fudic</title>
   <meta name="description" content="Lleva una app de Fudic a 100 en los cuatro apartados de Lighthouse: medir el build y no fudic dev, la meta description, el alt y el tamaño de una imagen, el texto de un enlace y lo que cuesta la fuente en móvil.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/lighthouse">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Un 100 en Lighthouse · Tutoriales de Fudic">
   <meta property="og:description" content="Mide tu app con Lighthouse y corrige lo que baja la nota, hasta 100 en móvil y escritorio.">
@@ -55,7 +54,7 @@
 <p>Lighthouse mide una página en cuatro apartados: rendimiento, accesibilidad, buenas prácticas y SEO. Crea una app y arráncala como mientras trabajas en ella:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -63,12 +62,12 @@ npx fudic dev</code></pre>
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. En otra terminal, mídela con la CLI de Lighthouse. Abre Chrome, analiza la página como un móvil y enseña el informe:</p>
 
 <ui-code>
-<pre><code>npx lighthouse@@12.8.2 http://localhost:5173/ --view</code></pre>
+<pre translate="no"><code>npx lighthouse@@12.8.2 http://localhost:5173/ --view</code></pre>
 </ui-code>
 
 <p>Rendimiento entre 97 y 100 según la pasada, accesibilidad 100, buenas prácticas 100 y SEO 90. Aun con 100, el informe pide en rendimiento, con sus títulos en inglés:</p>
 
-<pre class="output"><code>Minify JavaScript                Est savings of 177 KiB
+<pre class="output" translate="no"><code>Minify JavaScript                Est savings of 177 KiB
 Reduce unused JavaScript         Est savings of 24 KiB
 Enable text compression          Est savings of 166 KiB</code></pre>
 
@@ -79,24 +78,24 @@ Enable text compression          Est savings of 166 KiB</code></pre>
 <p>Construye la app y sirve el build, que es lo que verá quien la visite:</p>
 
 <ui-code>
-<pre><code>npx fudic build
+<pre translate="no"><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
 <p>Mídela otra vez, ahora en el puerto de la preview:</p>
 
 <ui-code>
-<pre><code>npx lighthouse@@12.8.2 http://localhost:4173/ --view</code></pre>
+<pre translate="no"><code>npx lighthouse@@12.8.2 http://localhost:4173/ --view</code></pre>
 </ui-code>
 
 <p>Rendimiento 100, con el primer pintado en 0,6 segundos, accesibilidad 100, buenas prácticas 100 y SEO 90. Lo único que falla:</p>
 
-<pre class="output"><code>Document does not have a meta description</code></pre>
+<pre class="output" translate="no"><code>Document does not have a meta description</code></pre>
 
 <p>Es el resumen que enseña un buscador bajo el título. Añádelo en el <code>&lt;head&gt;</code> de la página:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   &lt;title&gt;Home&lt;/title&gt;
   &lt;meta name="description" content="Fresh coffee every morning, roasted in the shop."&gt;
 &lt;/head&gt;</code></pre>
@@ -109,26 +108,26 @@ npx fudic preview</code></pre>
 <p>Una página con un título siempre saca buena nota. Dale una imagen y un enlace. Guarda una imagen en <code>public/coffee.svg</code>:</p>
 
 <ui-code .path="public/coffee.svg">
-<pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"&gt;&lt;rect width="1200" height="800" fill="#6f4e37"/&gt;&lt;circle cx="600" cy="400" r="220" fill="#f5e6d3"/&gt;&lt;/svg&gt;</code></pre>
+<pre translate="no"><code>&lt;svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"&gt;&lt;rect width="1200" height="800" fill="#6f4e37"/&gt;&lt;circle cx="600" cy="400" r="220" fill="#f5e6d3"/&gt;&lt;/svg&gt;</code></pre>
 </ui-code>
 
 <p>Crea la página a la que va el enlace:</p>
 
 <ui-code>
-<pre><code>npx fudic g page menu</code></pre>
+<pre translate="no"><code>npx fudic g page menu</code></pre>
 </ui-code>
 
 <p>Y escribe esto debajo del <code>&lt;h1&gt;</code> de la portada:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;h1&gt;Home&lt;/h1&gt;
+<pre translate="no"><code>&lt;h1&gt;Home&lt;/h1&gt;
 &lt;img src="/coffee.svg"&gt;
 &lt;p&gt;Fresh coffee every morning. To see the menu, click &lt;a href="/menu"&gt;here&lt;/a&gt;.&lt;/p&gt;</code></pre>
 </ui-code>
 
 <p>Construye, sirve y mide. Accesibilidad baja a 87 y SEO a 82, por tres fallos:</p>
 
-<pre class="output"><code>Image elements do not have `[alt]` attributes
+<pre class="output" translate="no"><code>Image elements do not have `[alt]` attributes
 Image elements do not have explicit `width` and `height`
 Links do not have descriptive text</code></pre>
 
@@ -141,20 +140,20 @@ Links do not have descriptive text</code></pre>
 <p>Corrige los tres:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;img src="/coffee.svg" alt="A cup of coffee seen from above" width="1200" height="800"&gt;
+<pre translate="no"><code>&lt;img src="/coffee.svg" alt="A cup of coffee seen from above" width="1200" height="800"&gt;
 &lt;p&gt;Fresh coffee every morning. &lt;a href="/menu"&gt;See the menu&lt;/a&gt;.&lt;/p&gt;</code></pre>
 </ui-code>
 
 <p>Construye, sirve y mide: accesibilidad y SEO vuelven a 100, y rendimiento sigue en 100:</p>
 
-<pre class="output"><code>First Contentful Paint      0.6 s
+<pre class="output" translate="no"><code>First Contentful Paint      0.6 s
 Largest Contentful Paint    1.1 s</code></pre>
 
 <h2 id="font">4. La fuente, en móvil</h2>
 
 <p>Lighthouse simula un móvil lento con una red 4G mala, y el primer pintado de la página con texto es el mismo que el de la página con solo su título, 0,6 segundos. El texto se pinta con la fuente de la marca, Inter Tight, que no lo retrasa. El principio de <code>src/brand/fonts.css</code> cuenta por qué:</p>
 
-<pre class="output"><code>/* The brand's font: Inter Tight, cut to what a page uses so it weighs ~23 KB.
+<pre class="output" translate="no"><code>/* The brand's font: Inter Tight, cut to what a page uses so it weighs ~23 KB.
    - The weight axis keeps 400–600, the three weights the guide's tokens name.
    - The characters are Latin-1 plus typographic punctuation; anything else falls back to the
      system font, which unicode-range tells the browser before it downloads.
@@ -164,10 +163,10 @@ Largest Contentful Paint    1.1 s</code></pre>
 <p>La fuente completa de Inter pesa unos 350 KB, y en móvil el primer pintado la esperaría. Recortada a lo que usa la página, son 23 KB. La precarga llega en la cabecera <code>Link</code> de la respuesta, así que el navegador la pide antes de leer el HTML. Compruébalo:</p>
 
 <ui-code>
-<pre><code>curl -sI http://localhost:4173/</code></pre>
+<pre translate="no"><code>curl -sI http://localhost:4173/</code></pre>
 </ui-code>
 
-<pre class="output"><code>…
+<pre class="output" translate="no"><code>…
 link: &lt;/assets/inter-tight-wght-400-600-2y8XCkcG.woff2&gt;; rel=preload; as=font; type="font/woff2"; crossorigin
 …</code></pre>
 
@@ -178,7 +177,7 @@ link: &lt;/assets/inter-tight-wght-400-600-2y8XCkcG.woff2&gt;; rel=preload; as=f
 <p>Por defecto, Lighthouse mide como un móvil. Para escritorio:</p>
 
 <ui-code>
-<pre><code>npx lighthouse@@12.8.2 http://localhost:4173/ --preset=desktop --view</code></pre>
+<pre translate="no"><code>npx lighthouse@@12.8.2 http://localhost:4173/ --preset=desktop --view</code></pre>
 </ui-code>
 
 <p>100 en los cuatro, con el primer pintado en 0,2 segundos. Lo mismo sale en la pestaña Lighthouse de las herramientas de Chrome, en una ventana de incógnito para que no cuenten las extensiones.</p>
@@ -189,4 +188,4 @@ link: &lt;/assets/inter-tight-wght-400-600-2y8XCkcG.woff2&gt;; rel=preload; as=f
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/lighthouse" target="_blank" rel="noopener">la solución de Un 100 en Lighthouse, en GitHub</a>. Compara tu <code>src/routes/index.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/caching", prevTitle: "Caché HTTP de páginas y assets", next: "/tutorials/unit-tests", nextTitle: "Probar un componente")
+@render pager(prev: "/tutorials/caching", prevTitle: @t("Caché HTTP de páginas y assets"), next: "/tutorials/unit-tests", nextTitle: @t("Probar un componente"))

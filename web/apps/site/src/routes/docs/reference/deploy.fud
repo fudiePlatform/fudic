@@ -6,7 +6,6 @@
 <head>
   <title>&#64;fudic/deploy · Fudic</title>
   <meta name="description" content="Referencia de &#64;fudic/deploy, el contrato de un conector: Connector y CONTRACT, lo que recibe (DeployUnit, BuiltApp), los ficheros y sus cabeceras (assetLayout, headerPlan, headersAt), DeployIo y lo que devuelve.">
-  <link rel="canonical" href="https://fudic.dev/docs/reference/deploy">
   <meta property="og:type" content="article">
   <meta property="og:title" content="&#64;fudic/deploy · Fudic">
   <meta property="og:description" content="El contrato de un conector, export a export.">
@@ -44,7 +43,7 @@
 <p>Lo que exporta el paquete de un conector con el nombre <code>connector</code>.</p>
 
 <ui-code>
-<pre><code>interface Connector &#123;
+<pre translate="no"><code>interface Connector &#123;
   readonly target: string;
   readonly contract: number;
   readonly schema: JsonSchema;
@@ -72,7 +71,7 @@
 <h3 id="contract"><code>CONTRACT</code></h3>
 
 <ui-code>
-<pre><code>const CONTRACT: number</code></pre>
+<pre translate="no"><code>const CONTRACT: number</code></pre>
 </ui-code>
 
 <p>La versión del contrato que habla esta copia del paquete. Un conector la importa y la pone en su <code>contract</code>, así lleva siempre la de la versión con la que se compiló. Fudic solo carga un conector que habla su misma versión. Sube solo cuando un cambio rompe: quitar o cambiar un campo de algo que el conector recibe o devuelve. Un campo opcional nuevo no la sube.</p>
@@ -125,13 +124,13 @@
 <h3 id="asset-layout"><code>assetLayout</code></h3>
 
 <ui-code>
-<pre><code>assetLayout(unit: DeployUnit): readonly LaidFile[]</code></pre>
+<pre translate="no"><code>assetLayout(unit: DeployUnit): readonly LaidFile[]</code></pre>
 </ui-code>
 
 <p>Cada fichero del grupo, con la URL donde se sirve y lo que es. El <code>dist</code> de cada app va bajo su <code>base</code>, y el runtime de todas, una sola vez en la raíz.</p>
 
 <ui-code>
-<pre><code>for (const file of assetLayout(unit)) &#123;
+<pre translate="no"><code>for (const file of assetLayout(unit)) &#123;
   copy(file.from, join(dir, file.path));
 &#125;</code></pre>
 </ui-code>
@@ -149,7 +148,7 @@
 <h3 id="file-kind"><code>FileKind</code></h3>
 
 <ui-code>
-<pre><code>type FileKind = 'immutable' | 'page' | 'dynamic-page' | 'own' | 'other'</code></pre>
+<pre translate="no"><code>type FileKind = 'immutable' | 'page' | 'dynamic-page' | 'own' | 'other'</code></pre>
 </ui-code>
 
 <ul>
@@ -163,7 +162,7 @@
 <h3 id="header-plan"><code>headerPlan</code></h3>
 
 <ui-code>
-<pre><code>headerPlan(unit: DeployUnit): HeaderPlan</code></pre>
+<pre translate="no"><code>headerPlan(unit: DeployUnit): HeaderPlan</code></pre>
 </ui-code>
 
 <p>Las cabeceras de cada fichero del grupo, como reglas en ningún formato de plataforma. Junta <code>assets.headers</code>, las cabeceras de página, el <code>Link</code> de cada página y <code>sw.headers</code>. Cada conector las traduce al formato de su plataforma, o las resuelve con <a href="#headers-at"><code>headersAt</code></a>.</p>
@@ -185,13 +184,13 @@
 <h3 id="headers-at"><code>headersAt</code></h3>
 
 <ui-code>
-<pre><code>headersAt(plan: HeaderPlan, path: string): Readonly&lt;Record&lt;string, string&gt;&gt;</code></pre>
+<pre translate="no"><code>headersAt(plan: HeaderPlan, path: string): Readonly&lt;Record&lt;string, string&gt;&gt;</code></pre>
 </ui-code>
 
 <p>Las cabeceras que manda para <code>path</code> una plataforma que sigue el plan. Para cada cabecera decide la primera regla que coincide con la ruta y la nombra. Las cabeceras con valor <code>''</code> no salen.</p>
 
 <ui-code>
-<pre><code>headersAt(headerPlan(unit), '/about')
+<pre translate="no"><code>headersAt(headerPlan(unit), '/about')
 // &#123; 'content-security-policy': "frame-ancestors 'none'", link: '&lt;/assets/…&gt;; rel=preload; as=style', … &#125;</code></pre>
 </ui-code>
 
@@ -279,7 +278,7 @@
 <h3 id="json-schema"><code>JsonSchema</code></h3>
 
 <ui-code>
-<pre><code>type JsonSchema = Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></pre>
+<pre translate="no"><code>type JsonSchema = Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></pre>
 </ui-code>
 
 <p>Un <a href="https://json-schema.org/understanding-json-schema/reference" target="_blank" rel="noopener">JSON Schema</a>. Fudic lee <code>type</code>, <code>properties</code>, <code>required</code>, <code>additionalProperties</code>, <code>enum</code>, <code>pattern</code>, <code>minimum</code> y <code>anyOf</code>.</p>
@@ -289,7 +288,7 @@
 <h3 id="import-from-project"><code>importFromProject</code></h3>
 
 <ui-code>
-<pre><code>importFromProject(from: string, name: string): Promise&lt;unknown&gt;</code></pre>
+<pre translate="no"><code>importFromProject(from: string, name: string): Promise&lt;unknown&gt;</code></pre>
 </ui-code>
 
 <p>Importa el paquete <code>name</code> tal como lo instaló el proyecto en <code>from</code>, o da <code>undefined</code> si no lo tiene. La herramienta de la plataforma es del proyecto, y el conector la carga así en vez de traerla como dependencia suya.</p>
@@ -297,7 +296,7 @@
 <h3 id="package-dir"><code>packageDir</code></h3>
 
 <ui-code>
-<pre><code>packageDir(from: string, name: string): string | undefined</code></pre>
+<pre translate="no"><code>packageDir(from: string, name: string): string | undefined</code></pre>
 </ui-code>
 
 <p>La carpeta del paquete <code>name</code>, buscando en el <code>node_modules</code> más cercano desde <code>from</code> hacia arriba.</p>
@@ -305,7 +304,7 @@
 <h3 id="parse-jsonc"><code>parseJsonc</code></h3>
 
 <ui-code>
-<pre><code>parseJsonc(text: string): Record&lt;string, unknown&gt;</code></pre>
+<pre translate="no"><code>parseJsonc(text: string): Record&lt;string, unknown&gt;</code></pre>
 </ui-code>
 
 <p>El objeto de un fichero JSON con comentarios y comas finales, como los <code>.jsonc</code>.</p>
@@ -313,7 +312,7 @@
 <h3 id="strip-jsonc"><code>stripJsonc</code></h3>
 
 <ui-code>
-<pre><code>stripJsonc(text: string): string</code></pre>
+<pre translate="no"><code>stripJsonc(text: string): string</code></pre>
 </ui-code>
 
 <p>El mismo texto sin sus comentarios ni sus comas finales: JSON estándar. Las cadenas quedan como están.</p>
@@ -321,7 +320,7 @@
 <h3 id="shown-path"><code>shownPath</code></h3>
 
 <ui-code>
-<pre><code>shownPath(from: string, path: string): string</code></pre>
+<pre translate="no"><code>shownPath(from: string, path: string): string</code></pre>
 </ui-code>
 
 <p>Una ruta como la enseña un comando que corre en <code>from</code>: relativa y con <code>/</code> si está dentro, entera si está fuera.</p>
@@ -334,4 +333,4 @@
   <li><strong><code>@@fudic/deploy/host</code></strong> es lo que usa Fudic para encontrar y cargar conectores. No es parte del contrato y un conector no lo importa.</li>
 </ul>
 
-@render pager(prev: "/docs/reference/server", prevTitle: "@fudic/server", next: "/docs/reference/testing", nextTitle: "@fudic/testing")
+@render pager(prev: "/docs/reference/server", prevTitle: @t("@fudic/server"), next: "/docs/reference/testing", nextTitle: @t("@fudic/testing"))

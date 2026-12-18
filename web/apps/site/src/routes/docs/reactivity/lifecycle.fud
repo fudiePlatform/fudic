@@ -7,7 +7,6 @@
 <head>
   <title>Ciclo de vida · Fudic</title>
   <meta name="description" content="Los hooks del ciclo de vida en Fudic: qué pasa al hidratarse, al entrar y salir de la página y al destruirse, en un componente y en una página.">
-  <link rel="canonical" href="https://fudic.dev/docs/reactivity/lifecycle">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Ciclo de vida · Fudic">
   <meta property="og:description" content="Los hooks de componente y de página en Fudic.">
@@ -59,7 +58,7 @@
 <p>Son funciones de <code>@@code</code> que no se importan. Cada hook recibe una función, y Fudic la ejecuta en su momento pasándole <code>host</code>, el tag del componente:</p>
 
 <ui-code>
-<pre><code>@@code {
+<pre translate="no"><code>@@code {
   import { signal } from "@@fudic/core";
 
   const width = signal(0);
@@ -114,7 +113,7 @@
 <p>Este ejemplo guarda un carrito en el navegador: lo lee al hidratar y lo guarda cada vez que cambia.</p>
 
 <ui-code>
-<pre><code>@@code {
+<pre translate="no"><code>@@code {
   import { effect } from "@@fudic/core";
   import { items } from "../stores/cart";
   import { readList, saveList } from "../stores/saved";
@@ -161,4 +160,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver" target="_blank" rel="noopener"><code>ResizeObserver</code></a>: el observer del ejemplo.</li>
 </ul>
 
-@render pager(prev: "/docs/reactivity", prevTitle: "Signals", next: "/docs/reactivity/hydration", nextTitle: "Hidratación")
+@render pager(prev: "/docs/reactivity", prevTitle: @t("Signals"), next: "/docs/reactivity/hydration", nextTitle: @t("Hidratación"))

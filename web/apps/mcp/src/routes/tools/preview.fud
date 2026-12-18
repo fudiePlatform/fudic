@@ -6,7 +6,6 @@
 <head>
   <title>fudic_preview · Fudic</title>
   <meta name="description" content="fudic_preview, la herramienta del MCP de Fudic: la app entera, en una URL. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/preview">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_preview · Fudic">
   <meta property="og:description" content="fudic_preview, la herramienta del MCP de Fudic: la app entera, en una URL. Sus argumentos y una llamada real con su respuesta.">
@@ -50,11 +49,11 @@
 <p>Desde un agente:</p>
 
 <ui-code>
-<pre><code>fudic_preview &#123; "route": "/products" &#125;</code></pre>
+<pre translate="no"><code>fudic_preview &#123; "route": "/products" &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "state": "ready",
   "local": "http://127.0.0.1:4318/products",
   "routes": [
@@ -72,4 +71,4 @@
   <li>Desde un agente, escucha en <code>127.0.0.1:4318</code>, o en el siguiente puerto libre. Desde un chat, la URL se abre también en el móvil.</li>
 </ul>
 
-@render pager(prev: "/mcp/tools/render", prevTitle: "fudic_render", next: "/mcp/tools/look", nextTitle: "fudic_look")
+@render pager(prev: "/mcp/tools/render", prevTitle: @t("fudic_render"), next: "/mcp/tools/look", nextTitle: @t("fudic_look"))

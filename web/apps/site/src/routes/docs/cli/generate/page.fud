@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate page · Fudic</title>
   <meta name="description" content="fudic generate page crea la página que responde a una ruta, enlazada a su layout, y su test unitario. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/page">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate page · Fudic">
   <meta property="og:description" content="fudic generate page crea la página que responde a una ruta, enlazada a su layout, y su test unitario. Todas sus opciones.">
@@ -37,7 +36,7 @@
 <p>Crea en <code>src/routes</code> la página que responde a una ruta, y su test unitario. La página enlaza el layout más cercano.</p>
 
 <ui-code>
-<pre><code>fudic generate page &lt;route&gt;</code></pre>
+<pre translate="no"><code>fudic generate page &lt;route&gt;</code></pre>
 </ui-code>
 
 <p>Su alias es <code>fudic g p</code>.</p>
@@ -77,14 +76,14 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g page about
+<pre translate="no"><code>fudic g page about
 fudic g p blog/:slug --server</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
 
 <ui-code>
-<pre><code>fudic g page blog/:slug --server --dry-run
+<pre translate="no"><code>fudic g page blog/:slug --server --dry-run
 dry run — nothing written
   create  src/routes/blog/[slug].fud
   create  src/routes/blog/[slug].fudapi
@@ -109,4 +108,4 @@ dry run — nothing written
   <li><a href="/docs/routing/data">Los datos de la página</a>: el <code>load</code> que escribe <code>--server</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/component", prevTitle: "fudic generate component", next: "/docs/cli/generate/layout", nextTitle: "fudic generate layout")
+@render pager(prev: "/docs/cli/generate/component", prevTitle: @t("fudic generate component"), next: "/docs/cli/generate/layout", nextTitle: @t("fudic generate layout"))

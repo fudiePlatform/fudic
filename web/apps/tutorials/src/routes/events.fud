@@ -7,7 +7,6 @@
 <head>
   <title>Responder a un clic · Tutoriales de Fudic</title>
   <meta name="description" content="Escucha eventos en un componente de Fudic con &#64;click y &#64;input, y lee el valor de un campo con $value, ya con su tipo.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/events">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Responder a un clic · Tutoriales de Fudic">
   <meta property="og:description" content="Un botón que cuenta sus clics y un campo que cuenta los caracteres que quedan.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -65,7 +64,7 @@ npx fudic dev</code></pre>
 <p>En otra terminal, dentro de <code>my-app</code>:</p>
 
 <ui-code>
-<pre><code>npx fudic g component like --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component like --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>La CLI crea <code>&lt;myapp-like&gt;</code> en <code>src/components/myapp-like/</code> y lo enlaza desde la página de inicio. Qué es cada fichero lo cuenta <a href="/tutorials/first-component">Tu primer componente</a>.</p>
@@ -75,7 +74,7 @@ npx fudic dev</code></pre>
 <p>Sustituye el contenido del componente por este:</p>
 
 <ui-code .path="src/components/myapp-like/myapp-like.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   let likes = 0;
 
   function like(event: MouseEvent) &#123;
@@ -95,7 +94,7 @@ npx fudic dev</code></pre>
 <p>Y escribe el tag debajo del título de la página:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-like/myapp-like.fud"&gt;
 
 &lt;head&gt;
@@ -120,7 +119,7 @@ npx fudic dev</code></pre>
 <p>Añade un campo para un comentario de 40 caracteres como mucho, y un contador de los que quedan. El <code>@@code</code> gana una variable y una función:</p>
 
 <ui-code .path="src/components/myapp-like/myapp-like.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   let likes = 0;
   let left: HTMLOutputElement | null = null;
 
@@ -159,12 +158,12 @@ npx fudic dev</code></pre>
 <p><code>$value</code> no es siempre un texto: depende del campo. Cambia el campo a uno de números:</p>
 
 <ui-code .path="src/components/myapp-like/myapp-like.fud">
-<pre><code>      &lt;input type="number" maxlength="40" placeholder="Leave a comment" @@input=@@count($value)&gt;</code></pre>
+<pre translate="no"><code>      &lt;input type="number" maxlength="40" placeholder="Leave a comment" @@input=@@count($value)&gt;</code></pre>
 </ui-code>
 
 <p>Al guardar, la terminal de <code>fudic dev</code> lo rechaza:</p>
 
-<pre class="output"><code>  my-app   src/components/myapp-like/myapp-like.fud:20:87 - error TS2345: Argument of type 'number | null' is not assignable to parameter of type 'string'.
+<pre class="output" translate="no"><code>  my-app   src/components/myapp-like/myapp-like.fud:20:87 - error TS2345: Argument of type 'number | null' is not assignable to parameter of type 'string'.
   my-app     Type 'null' is not assignable to type 'string'.
   my-app     20        &lt;input type="number" maxlength="40" placeholder="Leave a comment" @@input=@@count($value)&gt;
   my-app                                                                                               ──────
@@ -178,4 +177,4 @@ npx fudic dev</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/events" target="_blank" rel="noopener">la solución de Responder a un clic, en GitHub</a>. Compara tu <code>myapp-like.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/safe-urls", prevTitle: "URLs en atributos", next: "/tutorials/delegation", nextTitle: "Delegación de eventos")
+@render pager(prev: "/tutorials/safe-urls", prevTitle: @t("URLs en atributos"), next: "/tutorials/delegation", nextTitle: @t("Delegación de eventos"))

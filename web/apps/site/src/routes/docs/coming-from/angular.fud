@@ -6,7 +6,6 @@
 <head>
   <title>Vienes de Angular · Fudic</title>
   <meta name="description" content="De Angular a Fudic: el mismo control de flujo, los mismos signals y la misma inyección de dependencias. Cada concepto con su equivalente y su capítulo, lo que cambia y el mismo componente escrito en los dos.">
-  <link rel="canonical" href="https://fudic.dev/docs/coming-from/angular">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Vienes de Angular · Fudic">
   <meta property="og:description" content="Control de flujo, signals e inyección de dependencias, traducidos a Fudic.">
@@ -84,7 +83,7 @@
 <p>Un contador que empieza en el valor de una prop y avisa al pasar de diez. En Angular:</p>
 
 <ui-code .path="counter.ts">
-<pre><code>import &#123; Component, computed, input, linkedSignal &#125; from "@@angular/core";
+<pre translate="no"><code>import &#123; Component, computed, input, linkedSignal &#125; from "@@angular/core";
 
 @@Component(&#123;
   selector: "app-counter",
@@ -110,7 +109,7 @@ export class Counter &#123;
 <p>En Fudic:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; computed, signal &#125; from "@@fudic/core";
 
   const &#123; start = 0 &#125; = props&lt;&#123; start?: number &#125;&gt;();
@@ -154,4 +153,4 @@ export class Counter &#123;
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::part" target="_blank" rel="noopener"><code>::part()</code></a>: dar estilo a un componente desde fuera, sin <code>::ng-deep</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/coming-from/react", prevTitle: "Vienes de React", next: "/docs/coming-from/vue", nextTitle: "Vienes de Vue")
+@render pager(prev: "/docs/coming-from/react", prevTitle: @t("Vienes de React"), next: "/docs/coming-from/vue", nextTitle: @t("Vienes de Vue"))

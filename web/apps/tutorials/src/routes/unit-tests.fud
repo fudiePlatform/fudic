@@ -7,7 +7,6 @@
 <head>
   <title>Probar un componente · Tutoriales de Fudic</title>
   <meta name="description" content="Monta un componente en un test de Vitest con mount, búscalo por su rol, pulsa su botón y comprueba lo que pinta. Ejecútalo con fudic test y lee un fallo.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/unit-tests">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Probar un componente · Tutoriales de Fudic">
   <meta property="og:description" content="Un contador, dos tests y un fallo leído en la terminal.">
@@ -54,12 +53,12 @@
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g component counter</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created &lt;myapp-counter&gt; in src/components/myapp-counter/
+<pre class="output" translate="no"><code>Created &lt;myapp-counter&gt; in src/components/myapp-counter/
 
   myapp-counter.fud         the component
   myapp-counter.test.ts     unit test               fudic test
@@ -68,7 +67,7 @@ npx fudic g component counter</code></pre>
 
 <p>Junto al componente, la CLI deja un test unitario. Un test unitario es un fichero de <a href="https://vitest.dev/" target="_blank" rel="noopener">Vitest</a> que se ejecuta en Node, sin abrir un navegador. El que deja la CLI comprueba que el componente se monta:</p>
 
-<pre class="output"><code>import &#123; expect, test &#125; from 'vitest';
+<pre class="output" translate="no"><code>import &#123; expect, test &#125; from 'vitest';
 import &#123; mount &#125; from '@@fudic/testing';
 import * as MyappCounter from './myapp-counter.fud';
 
@@ -84,7 +83,7 @@ test('renders', async () =&gt; &#123;
 <p>Un botón que suma uno y un <code>&lt;output&gt;</code> con la cuenta, que empieza en la prop <code>start</code>:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
 
   const &#123; start = 0 &#125; = props&lt;&#123; start?: number &#125;&gt;();
@@ -108,7 +107,7 @@ test('renders', async () =&gt; &#123;
 <p>Cambia el test por estos dos:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.test.ts">
-<pre><code>import &#123; expect, test &#125; from 'vitest';
+<pre translate="no"><code>import &#123; expect, test &#125; from 'vitest';
 import &#123; mount &#125; from '@@fudic/testing';
 import * as MyappCounter from './myapp-counter.fud';
 
@@ -131,10 +130,10 @@ test('adds one on each click', async () =&gt; &#123;
 </ul>
 
 <ui-code>
-<pre><code>npx fudic test</code></pre>
+<pre translate="no"><code>npx fudic test</code></pre>
 </ui-code>
 
-<pre class="output"><code> Test Files  3 passed (3)
+<pre class="output" translate="no"><code> Test Files  3 passed (3)
       Tests  4 passed (4)
 
 fudic test · 1 project · passed · 16.5 s</code></pre>
@@ -145,7 +144,7 @@ fudic test · 1 project · passed · 16.5 s</code></pre>
 
 <p>Un test sirve cuando falla. Cambia <code>count() + 1</code> por <code>count() + 2</code> en el componente y vuelve a ejecutar <code>npx fudic test</code>:</p>
 
-<pre class="output"><code> FAIL  src/components/myapp-counter/myapp-counter.test.ts &gt; adds one on each click
+<pre class="output" translate="no"><code> FAIL  src/components/myapp-counter/myapp-counter.test.ts &gt; adds one on each click
 Error: expect(element).toHaveTextContent()
 
 Expected element to have text content:
@@ -167,4 +166,4 @@ Received:
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/unit-tests" target="_blank" rel="noopener">la solución de Probar un componente, en GitHub</a>.</p>
 
-@render pager(prev: "/tutorials/lighthouse", prevTitle: "Un 100 en Lighthouse", next: "/tutorials/page-tests", nextTitle: "Probar una página, su layout y un pipe")
+@render pager(prev: "/tutorials/lighthouse", prevTitle: @t("Un 100 en Lighthouse"), next: "/tutorials/page-tests", nextTitle: @t("Probar una página, su layout y un pipe"))

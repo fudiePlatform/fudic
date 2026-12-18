@@ -6,7 +6,6 @@
 <head>
   <title>fudic new · Fudic</title>
   <meta name="description" content="fudic new crea una app o un workspace: su marca, sus dependencias y el primer commit. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/new">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic new · Fudic">
   <meta property="og:description" content="fudic new crea una app o un workspace: su marca, sus dependencias y el primer commit. Todas sus opciones.">
@@ -36,7 +35,7 @@
 <p>Crea una app en una carpeta nueva, con su marca en <code>src/brand/</code>, instala sus dependencias y hace el primer commit. La app depende de <code>@@fudic/guide</code>, la guía de estilos. Con <code>--workspace</code> crea un workspace en lugar de una app: un solo repo con <code>apps/</code> y <code>libs/</code>, con la marca en la librería <code>libs/brand</code> y con las apps y librerías que nombres.</p>
 
 <ui-code>
-<pre><code>fudic new &lt;name&gt;</code></pre>
+<pre translate="no"><code>fudic new &lt;name&gt;</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -79,7 +78,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic new shop --locale es
+<pre translate="no"><code>fudic new shop --locale es
 fudic new shop --target cloudflare
 fudic new shop --workspace --lib ui
 fudic new acme --workspace --app web --lib ui</code></pre>
@@ -90,7 +89,7 @@ fudic new acme --workspace --app web --lib ui</code></pre>
 <p>Una app, con <code>--dry-run</code>:</p>
 
 <ui-code>
-<pre><code>fudic new shop --dry-run
+<pre translate="no"><code>fudic new shop --dry-run
 dry run — nothing written
   create  shop/package.json
   create  shop/vite.config.ts
@@ -124,4 +123,4 @@ dry run — nothing written
   <li><a href="/docs/configuration"><code>fudic.json</code></a>: lo que guarda <code>id</code>, <code>prefix</code> y el resto.</li>
 </ul>
 
-@render pager(prev: "/docs/cli", prevTitle: "La CLI", next: "/docs/cli/generate", nextTitle: "fudic generate")
+@render pager(prev: "/docs/cli", prevTitle: @t("La CLI"), next: "/docs/cli/generate", nextTitle: @t("fudic generate"))

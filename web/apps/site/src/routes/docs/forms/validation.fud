@@ -7,7 +7,6 @@
 <head>
   <title>Validación y validez · Fudic</title>
   <meta name="description" content="Las reglas de un formulario de Fudic: las de cada campo, las del resumen, sus textos, las que se preguntan al servidor y la validez silenciosa con $valid().">
-  <link rel="canonical" href="https://fudic.dev/docs/forms/validation">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Validación y validez · Fudic">
   <meta property="og:description" content="Errores que se muestran y validez que no hace ruido: las reglas de un formulario de Fudic.">
@@ -41,7 +40,7 @@
 <h2 id="field">Las reglas de un campo</h2>
 
 <ui-code>
-<pre><code>form userForm
+<pre translate="no"><code>form userForm
   alias  str = ""
     required              "Choose an alias."
     min-length 3          "At least &#123;n&#125; characters."
@@ -61,7 +60,7 @@
 <p>Una regla falla con un código, y su texto se busca en este orden: el que va al lado de la regla, el del bloque <code>messages</code> del proyecto, y si no hay ninguno, el propio código.</p>
 
 <ui-code>
-<pre><code>messages
+<pre translate="no"><code>messages
   required    "This field is required."
   min-length  "At least &#123;n&#125; characters."</code></pre>
 </ui-code>
@@ -73,7 +72,7 @@
 <p>Un error que depende de dos campos va en el <code>summary</code> del formulario o del grupo, con <code>require</code>: un código, la condición que tiene que cumplirse y su texto.</p>
 
 <ui-code>
-<pre><code>  summary
+<pre translate="no"><code>  summary
     require same-as-name  empty alias or alias != name  "The alias cannot be your name."</code></pre>
 </ui-code>
 
@@ -94,7 +93,7 @@
 </ul>
 
 <ui-code>
-<pre><code>rule alias-taken
+<pre translate="no"><code>rule alias-taken
   on field str
   runs remote
   fails alias-taken</code></pre>
@@ -103,7 +102,7 @@
 <p>Con <code>remote</code>, el navegador pregunta cuando el usuario hace una pausa, y no repite una pregunta ya hecha. Mientras espera, el campo está <code>pending()</code>, y la vista lo puede pintar:</p>
 
 <ui-code>
-<pre><code>@@if (userForm.alias.pending()) &#123;
+<pre translate="no"><code>@@if (userForm.alias.pending()) &#123;
   &lt;small role="status"&gt;Checking…&lt;/small&gt;
 &#125;</code></pre>
 </ui-code>
@@ -115,7 +114,7 @@
 <p><code>valid()</code> en un campo y <code>$valid()</code> en el formulario dicen si los valores cumplen las reglas, sin pintar ningún error. Un botón puede seguirlas:</p>
 
 <ui-code>
-<pre><code>&lt;button type="submit" disabled=@@(!userForm.$valid())&gt;Save&lt;/button&gt;</code></pre>
+<pre translate="no"><code>&lt;button type="submit" disabled=@@(!userForm.$valid())&gt;Save&lt;/button&gt;</code></pre>
 </ui-code>
 
 <p>Por defecto, la validez solo tiene en cuenta los campos por los que el usuario ya ha pasado, así que el botón nace habilitado. Con <code>validity rules</code>, cuentan todas las reglas desde el principio, y el botón nace deshabilitado.</p>
@@ -139,4 +138,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions" target="_blank" rel="noopener">Expresiones regulares</a>: la sintaxis de los patrones.</li>
 </ul>
 
-@render pager(prev: "/docs/forms/binding", prevTitle: "Enlazar la vista", next: "/docs/forms/submitting", nextTitle: "Enviar al servidor")
+@render pager(prev: "/docs/forms/binding", prevTitle: @t("Enlazar la vista"), next: "/docs/forms/submitting", nextTitle: @t("Enviar al servidor"))

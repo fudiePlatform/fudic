@@ -6,7 +6,6 @@
 <head>
   <title>Lo que genera Fudic · Fudic</title>
   <meta name="description" content="Los ficheros y carpetas que escribe Fudic y que no se tocan a mano: .fudic, dist, fudic-globals.d.ts y .fudlog, qué hace cada uno y cuáles van a git.">
-  <link rel="canonical" href="https://fudic.dev/docs/configuration/generated">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Lo que genera Fudic · Fudic">
   <meta property="og:description" content="Los ficheros que escribe Fudic, y qué hace cada uno.">
@@ -40,7 +39,7 @@
 <h2 id="rule">No se tocan</h2>
 
 <ui-code>
-<pre><code>web/
+<pre translate="no"><code>web/
 ├── fudic-globals.d.ts      ← written by fudic new, kept in git
 └── apps/site/
     ├── .fudic/             ← build and editor files, not in git
@@ -88,7 +87,7 @@
 <p>En el <code>src/</code> de cada proyecto. Deja que un fichero <code>.ts</code>, como un test o un fixture, importe un componente <code>.fud</code>:</p>
 
 <ui-code>
-<pre><code>// Lets a .ts file import a .fud component: its tests and its fixtures.
+<pre translate="no"><code>// Lets a .ts file import a .fud component: its tests and its fixtures.
 declare module '*.fud' &#123;
   export type $Props = any;
   export const tag: string;
@@ -110,4 +109,4 @@ declare module '*.fud' &#123;
 
 <p>Los <code>src/locales/&lt;locale&gt;.json</code> son generados a medias: los crea y los pone al día <code>fudic translate</code>, pero las traducciones las escribes tú, y van en git (<a href="/docs/i18n/catalogs">Los catálogos</a>).</p>
 
-@render pager(prev: "/docs/configuration/sw-json", prevTitle: "sw.json", next: "/docs/vite", nextTitle: "El plugin")
+@render pager(prev: "/docs/configuration/sw-json", prevTitle: @t("sw.json"), next: "/docs/vite", nextTitle: @t("El plugin"))

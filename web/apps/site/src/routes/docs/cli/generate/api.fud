@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate api · Fudic</title>
   <meta name="description" content="fudic generate api da su servidor a una ruta o a un componente: su .fudapi, su handler y su enlace. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/api">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate api · Fudic">
   <meta property="og:description" content="fudic generate api da su servidor a una ruta o a un componente: su .fudapi, su handler y su enlace. Todas sus opciones.">
@@ -37,7 +36,7 @@
 <p>Da su servidor a una ruta o a un componente que ya existe. Escribe el <code>.fudapi</code> al lado de la pieza y el handler en <code>src/server</code>, y añade el <code>&lt;link rel="server"&gt;</code> al <code>.fud</code>.</p>
 
 <ui-code>
-<pre><code>fudic generate api &lt;piece&gt;</code></pre>
+<pre translate="no"><code>fudic generate api &lt;piece&gt;</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -69,14 +68,14 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g api src/components/shop-cart
+<pre translate="no"><code>fudic g api src/components/shop-cart
 fudic g api src/routes/about.fud --project web</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
 
 <ui-code>
-<pre><code>fudic g api src/routes/about.fud --dry-run
+<pre translate="no"><code>fudic g api src/routes/about.fud --dry-run
 dry run — nothing written
   create  src/routes/about.fudapi
   create  src/server/routes/about.ts
@@ -103,4 +102,4 @@ dry run — nothing written
   <li><a href="/docs/server">El contrato <code>.fudapi</code></a>: lo que se declara en él y cómo se implementa.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/term", prevTitle: "fudic generate term", next: "/docs/cli/generate/showcase", nextTitle: "fudic generate showcase")
+@render pager(prev: "/docs/cli/generate/term", prevTitle: @t("fudic generate term"), next: "/docs/cli/generate/showcase", nextTitle: @t("fudic generate showcase"))

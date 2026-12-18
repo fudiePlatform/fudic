@@ -7,7 +7,6 @@
 <head>
   <title>Delegación de eventos · Tutoriales de Fudic</title>
   <meta name="description" content="Un solo listener para toda una lista en Fudic: el aviso FUD1380, delegate: en cada fila y los listeners contados en la consola de Chrome.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/delegation">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Delegación de eventos · Tutoriales de Fudic">
   <meta property="og:description" content="Cinco botones con un listener cada uno, y luego uno solo para todos, medido.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -65,13 +64,13 @@ npx fudic dev</code></pre>
 <p>En otra terminal, dentro de <code>my-app</code>:</p>
 
 <ui-code>
-<pre><code>npx fudic g component sizes --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component sizes --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>La CLI crea <code>&lt;myapp-sizes&gt;</code> en <code>src/components/myapp-sizes/</code> y lo enlaza desde la página de inicio. Escribe el tag debajo del título:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-sizes/myapp-sizes.fud"&gt;
 
 &lt;head&gt;
@@ -87,7 +86,7 @@ npx fudic dev</code></pre>
 <p>Escribe el componente como saldría a la primera, con un <code>@@click</code> en cada botón del bucle:</p>
 
 <ui-code .path="src/components/myapp-sizes/myapp-sizes.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   const sizes = ["XS", "S", "M", "L", "XL"];
   let chosen: HTMLOutputElement | null = null;
 
@@ -121,7 +120,7 @@ npx fudic dev</code></pre>
 
 <p>Funciona: pulsa M y debajo pone Size: M. Pero la terminal de <code>fudic dev</code> avisa:</p>
 
-<pre class="output"><code>  my-app   src/components/myapp-sizes/myapp-sizes.fud:25:35 - warning FUD1380: an `@@click` inside a loop adds one listener per item. Delegate it: put the handler on an element outside the loop, pass it `size`, and mark this element with `delegate:size`
+<pre class="output" translate="no"><code>  my-app   src/components/myapp-sizes/myapp-sizes.fud:25:35 - warning FUD1380: an `@@click` inside a loop adds one listener per item. Delegate it: put the handler on an element outside the loop, pass it `size`, and mark this element with `delegate:size`
   my-app     25          &lt;li&gt;&lt;button type="button" @@click=@@pick(size)&gt;@@size&lt;/button&gt;&lt;/li&gt;
   my-app                                           ──────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD1380</code></pre>
@@ -133,7 +132,7 @@ npx fudic dev</code></pre>
 <p>Pulsa cualquier talla para que el componente se hidrate. Abre las herramientas de Chrome con F12, ve a la pestaña Console y pega esta línea:</p>
 
 <ui-code>
-<pre><code>[...document.querySelector("myapp-sizes").shadowRoot.querySelectorAll("*")].filter(el =&gt; getEventListeners(el).click).length</code></pre>
+<pre translate="no"><code>[...document.querySelector("myapp-sizes").shadowRoot.querySelectorAll("*")].filter(el =&gt; getEventListeners(el).click).length</code></pre>
 </ui-code>
 
 <p>Responde <code>5</code>: cinco elementos del componente tienen un listener de <code>click</code>, uno por botón. <a href="https://developer.chrome.com/docs/devtools/console/utilities#getEventListeners-function" target="_blank" rel="noopener"><code>getEventListeners</code></a> es una utilidad de la consola de Chrome, no de la página. Con cinco tallas no pesa; con una tabla de mil filas son mil listeners, y cada fila que entra o sale pone o quita el suyo.</p>
@@ -143,7 +142,7 @@ npx fudic dev</code></pre>
 <p>Lleva el <code>@@click</code> a la <code>&lt;ul&gt;</code> que envuelve el bucle, y marca cada botón con <code>delegate:size</code>:</p>
 
 <ui-code .path="src/components/myapp-sizes/myapp-sizes.fud">
-<pre><code>    &lt;ul class="sizes" @@click=@@pick(size)&gt;
+<pre translate="no"><code>    &lt;ul class="sizes" @@click=@@pick(size)&gt;
       @@foreach (const size of sizes) key (size) &#123;
         &lt;li&gt;&lt;button type="button" delegate:size="click"&gt;@@size&lt;/button&gt;&lt;/li&gt;
       &#125;
@@ -164,4 +163,4 @@ npx fudic dev</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/delegation" target="_blank" rel="noopener">la solución de Delegación de eventos, en GitHub</a>. Compara tu <code>myapp-sizes.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/events", prevTitle: "Responder a un clic", next: "/tutorials/event-bus", nextTitle: "Un bus entre componentes")
+@render pager(prev: "/tutorials/events", prevTitle: @t("Responder a un clic"), next: "/tutorials/event-bus", nextTitle: @t("Un bus entre componentes"))

@@ -6,7 +6,6 @@
 <head>
   <title>fudic_new · Fudic</title>
   <meta name="description" content="fudic_new, la herramienta del MCP de Fudic: crea la app, o un workspace, en la carpeta del MCP. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/new">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_new · Fudic">
   <meta property="og:description" content="fudic_new, la herramienta del MCP de Fudic: crea la app, o un workspace, en la carpeta del MCP. Sus argumentos y una llamada real con su respuesta.">
@@ -55,11 +54,11 @@
 <p>En una carpeta vacía, sin escribir nada:</p>
 
 <ui-code>
-<pre><code>fudic_new &#123; "name": "shop", "dryRun": true &#125;</code></pre>
+<pre translate="no"><code>fudic_new &#123; "name": "shop", "dryRun": true &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "command": "fudic new shop",
   "changes": [
     &#123;
@@ -85,4 +84,4 @@
 &#125;</code></pre>
 </ui-code>
 
-@render pager(prev: "/mcp/tools/guide", prevTitle: "fudic_guide", next: "/mcp/tools/generate", nextTitle: "fudic_generate")
+@render pager(prev: "/mcp/tools/guide", prevTitle: @t("fudic_guide"), next: "/mcp/tools/generate", nextTitle: @t("fudic_generate"))

@@ -7,7 +7,6 @@
 <head>
   <title>Datos y páginas en caché · Fudic</title>
   <meta name="description" content="Cómo guarda el Service Worker de Fudic los datos de cada página: ttl y política en la línea de load, lo privado que nunca se guarda, la invalidación tras una llamada y page persist para guardar el HTML.">
-  <link rel="canonical" href="https://fudic.dev/docs/service-worker/caching">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Datos y páginas en caché · Fudic">
   <meta property="og:description" content="ttl, políticas, invalidación y page persist en el Service Worker de Fudic.">
@@ -42,7 +41,7 @@
 <h2 id="data">Se guardan los datos</h2>
 
 <ui-code>
-<pre><code>load sw ttl 5m cache-first
+<pre translate="no"><code>load sw ttl 5m cache-first
   title  str
   posts  Post[]</code></pre>
 </ui-code>
@@ -75,7 +74,7 @@
 <p>Una función que cambia datos dice qué rutas deja viejas, con <code>invalidates</code> (<a href="/docs/server/functions#invalidates"><code>invalidates</code></a>):</p>
 
 <ui-code>
-<pre><code>put publish
+<pre translate="no"><code>put publish
   invalidates /blog /blog/:slug
   slug  str</code></pre>
 </ui-code>
@@ -87,7 +86,7 @@
 <p>Con <code>page persist</code>, el Service Worker guarda también el HTML de cada URL la primera vez que la pinta, y después lo sirve tal cual, con un nonce nuevo. Cada página se pinta una vez, cuando alguien la pide, y queda guardada.</p>
 
 <ui-code>
-<pre><code>load sw ttl 1h page persist
+<pre translate="no"><code>load sw ttl 1h page persist
   title  str
   body   str</code></pre>
 </ui-code>
@@ -116,4 +115,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener"><code>Cache-Control</code></a>: <code>private</code>, <code>no-store</code> y <code>stale-while-revalidate</code>, de donde vienen los nombres.</li>
 </ul>
 
-@render pager(prev: "/docs/service-worker", prevTitle: "Qué hace", next: "/docs/service-worker/isomorphic", nextTitle: "Render isomórfico")
+@render pager(prev: "/docs/service-worker", prevTitle: @t("Qué hace"), next: "/docs/service-worker/isomorphic", nextTitle: @t("Render isomórfico"))

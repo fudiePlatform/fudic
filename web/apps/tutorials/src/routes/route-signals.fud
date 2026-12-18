@@ -7,7 +7,6 @@
 <head>
   <title>Un signal en la página · Tutoriales de Fudic</title>
   <meta name="description" content="Signals en el código de una página de Fudic, sin ningún componente: una lista con @if y @foreach que se actualiza, y un effect que cuenta segundos.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/route-signals">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Un signal en la página · Tutoriales de Fudic">
   <meta property="og:description" content="Una lista de tareas reactiva y un contador de segundos, escritos en la página.">
@@ -52,7 +51,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -64,7 +63,7 @@ npx fudic dev</code></pre>
 <p>Sustituye la página de inicio por esta:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 
 @@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
@@ -104,7 +103,7 @@ npx fudic dev</code></pre>
 <p>Añade un contador de los segundos que llevas en la página. Cambia el <code>@@code</code> y escribe el párrafo debajo del título:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; effect, signal &#125; from "@@fudic/core";
 
   const tasks = signal&lt;readonly string[]&gt;(["Buy bread"]);
@@ -122,7 +121,7 @@ npx fudic dev</code></pre>
 </ui-code>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;h1&gt;Home&lt;/h1&gt;
+<pre translate="no"><code>&lt;h1&gt;Home&lt;/h1&gt;
 &lt;p&gt;You have been here for @@seconds() s.&lt;/p&gt;</code></pre>
 </ui-code>
 
@@ -138,7 +137,7 @@ npx fudic dev</code></pre>
 
 <p>Abre el código fuente con Ctrl+U. Al final del <code>&lt;body&gt;</code> está esta línea:</p>
 
-<pre class="output"><code>&lt;script type="application/json" id="fud-eager"&gt;["index"]&lt;/script&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;script type="application/json" id="fud-eager"&gt;["index"]&lt;/script&gt;</code></pre>
 
 <p>Todo lo que hace un handler puede esperar a un gesto: el código baja con el primer clic. Un <code>effect</code> no, porque tiene que estar escuchando desde el principio. Por eso Fudic apunta la página, <code>index</code>, entre lo que se activa al cargar. Usa <code>effect</code> solo para lo que tiene que pasar sin que nadie toque nada.</p>
 
@@ -148,4 +147,4 @@ npx fudic dev</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/route-signals" target="_blank" rel="noopener">la solución de Un signal en la página, en GitHub</a>. Compara tu <code>src/routes/index.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/signal-props", prevTitle: "Valor o signal en una prop", next: "/tutorials/lifecycle", nextTitle: "El ciclo de vida")
+@render pager(prev: "/tutorials/signal-props", prevTitle: @t("Valor o signal en una prop"), next: "/tutorials/lifecycle", nextTitle: @t("El ciclo de vida"))

@@ -7,7 +7,6 @@
 <head>
   <title>El CSS de un componente · Fudic</title>
   <meta name="description" content="El CSS de un componente de Fudic es CSS estándar: el shadow DOM lo aísla, unas pocas cosas cruzan la frontera y cada hoja viaja una sola vez por página.">
-  <link rel="canonical" href="https://fudic.dev/docs/styles">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El CSS de un componente · Fudic">
   <meta property="og:description" content="CSS estándar, aislado por el shadow DOM, y una sola copia por página.">
@@ -42,7 +41,7 @@
 <p>Un componente lleva su CSS en un <code>&lt;style&gt;</code>, dentro del <code>&lt;head&gt;</code> de su <code>.fud</code>:</p>
 
 <ui-code>
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   &lt;style&gt;
     :host { display: block; }
     .title { font-weight: 600; }
@@ -74,7 +73,7 @@
 <p>Este ejemplo usa dos de ellas. El componente marca su barra con <code>part="bar"</code> y lee su ancho de <code>--progress</code>. La página le da forma con <code>::part()</code> y valor con <code>--progress</code>:</p>
 
 <ui-code>
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   &lt;style&gt;
     myapp-progress::part(bar) { block-size: 4px; }
   &lt;/style&gt;
@@ -88,7 +87,7 @@
 <p>Si cada instancia llevara su CSS, cien tarjetas serían cien copias del mismo <code>&lt;style&gt;</code>. Fudic lo escribe una vez en el <code>&lt;head&gt;</code>, con un nombre, y cada instancia lo adopta por ese nombre:</p>
 
 <ui-code>
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   &lt;style type="module" specifier="myapp-card"&gt;…&lt;/style&gt;
 &lt;/head&gt;
 
@@ -131,4 +130,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/adoptedStyleSheets" target="_blank" rel="noopener"><code>ShadowRoot.adoptedStyleSheets</code></a>: una hoja para muchos shadow roots.</li>
 </ul>
 
-@render pager(prev: "/docs/reactivity/hydration", prevTitle: "Hidratación", next: "/docs/styles/shared", nextTitle: "Hojas compartidas")
+@render pager(prev: "/docs/reactivity/hydration", prevTitle: @t("Hidratación"), next: "/docs/styles/shared", nextTitle: @t("Hojas compartidas"))

@@ -7,7 +7,6 @@
 <head>
   <title>La guía de estilos · Fudic</title>
   <meta name="description" content="La guía de estilos de Fudic es el paquete &#64;fudic/guide: una hoja de CSS estándar por elemento, que se puede hacer propia pieza a pieza con fudic guide eject.">
-  <link rel="canonical" href="https://fudic.dev/docs/styles/guide">
   <meta property="og:type" content="article">
   <meta property="og:title" content="La guía de estilos · Fudic">
   <meta property="og:description" content="Una hoja por elemento, reglas en :where(), y cada pieza se puede hacer propia sin perder las demás.">
@@ -62,7 +61,7 @@
 <p>Las notas de esta web solo tienen párrafos, y adoptan solo <code>p</code>:</p>
 
 <ui-code>
-<pre><code>&lt;ui-note&gt;
+<pre translate="no"><code>&lt;ui-note&gt;
   &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="p"&gt;
     &lt;slot&gt;&lt;/slot&gt;
   &lt;/template&gt;
@@ -76,7 +75,7 @@
 <p>La guía da valores por defecto, y un valor por defecto debe perder ante cualquier regla tuya. Por eso todas sus reglas van dentro de <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:where" target="_blank" rel="noopener"><code>:where()</code></a>, que tiene especificidad cero:</p>
 
 <ui-code>
-<pre><code>:where(button) &#123;
+<pre translate="no"><code>:where(button) &#123;
   background: var(--guide-accent);
 &#125;</code></pre>
 </ui-code>
@@ -88,7 +87,7 @@
 <p>Los colores de la guía son tokens, custom properties de <code>tokens.css</code> escritas con <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark" target="_blank" rel="noopener"><code>light-dark()</code></a>: un valor para el modo claro y otro para el oscuro.</p>
 
 <ui-code .path="tokens.css">
-<pre><code>:root &#123;
+<pre translate="no"><code>:root &#123;
   color-scheme: light dark;
   --guide-ink: light-dark(#141413, #eeece4);
   --guide-accent: light-dark(#a9472a, #e99a7e);
@@ -106,7 +105,7 @@
 <p><code>fudic guide list</code> enseña cada fichero de la guía que recibe el proyecto, qué pinta y de dónde sale:</p>
 
 <ui-code>
-<pre><code>fudic guide list
+<pre translate="no"><code>fudic guide list
 piece       paints                                           from
 tokens      :root                                            @@fudic/guide
 document    html, body                                       @@fudic/guide
@@ -126,7 +125,7 @@ guide       42 pieces                                        @@fudic/guide</code
 <p>Antes de empezar una app se fijan sus colores, su fuente y sus formas, y es difícil recordar cómo quedan juntos sin verlos. <code>fudic dev</code> sirve una página con la guía tal como la reciben las páginas del proyecto, en <code>/_guide</code>. <code>fudic guide show</code> arranca <code>fudic dev</code> y te da su dirección:</p>
 
 <ui-code>
-<pre><code>fudic guide show</code></pre>
+<pre translate="no"><code>fudic guide show</code></pre>
 </ui-code>
 
 <p>La página enseña:</p>
@@ -149,7 +148,7 @@ guide       42 pieces                                        @@fudic/guide</code
 <p><code>fudic guide eject</code> copia al proyecto las piezas que nombras:</p>
 
 <ui-code>
-<pre><code>fudic guide eject input tokens
+<pre translate="no"><code>fudic guide eject input tokens
 Extracted input, tokens into src/guide
 
   each file replaces the guide's of the same name, in the page and in every component
@@ -162,7 +161,7 @@ Extracted input, tokens into src/guide
 <p>La carpeta la declara el campo <code>guide.pieces</code> de <code>fudic.json</code>, que el comando añade la primera vez:</p>
 
 <ui-code .path="fudic.json">
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "guide": &#123; "pieces": "src/guide" &#125;
 &#125;</code></pre>
 </ui-code>
@@ -170,7 +169,7 @@ Extracted input, tokens into src/guide
 <p>Sin nombres, en una terminal, <code>fudic guide eject</code> enseña la lista numerada, con las piezas que ya copiaste marcadas, y eliges por número o por nombre:</p>
 
 <ui-code>
-<pre><code>fudic guide eject
+<pre translate="no"><code>fudic guide eject
      piece       paints                                           from
   1  tokens      :root                                            src/guide/tokens.css   (extracted)
   2  document    html, body                                       @@fudic/guide
@@ -196,7 +195,7 @@ Pieces to extract (numbers or names, separated by spaces; empty to cancel): butt
 <p>En un workspace, la marca es la librería <code>libs/brand</code>, de la que dependen todas las apps y librerías. Por eso <code>fudic guide eject</code> copia ahí por defecto, y la pieza cambia en todo el workspace:</p>
 
 <ui-code>
-<pre><code>fudic guide eject input
+<pre translate="no"><code>fudic guide eject input
 Extracted input into libs/brand/src/guide
 …</code></pre>
 </ui-code>
@@ -222,7 +221,7 @@ Extracted input into libs/brand/src/guide
 <p>La guía es un fichero por elemento porque hoy el estándar no permite nombrar varias hojas dentro de un fichero. La propuesta <a href="https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/AtSheet/explainer.md" target="_blank" rel="noopener"><code>@@sheet</code></a> lo permitiría:</p>
 
 <ui-code>
-<pre><code>@@sheet button &#123; :where(button) &#123; … &#125; &#125;
+<pre translate="no"><code>@@sheet button &#123; :where(button) &#123; … &#125; &#125;
 @@sheet input  &#123; :where(input) &#123; … &#125; &#125;</code></pre>
 </ui-code>
 
@@ -248,4 +247,4 @@ Extracted input into libs/brand/src/guide
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@import" target="_blank" rel="noopener"><code>@@import</code></a>: cómo <code>guide.css</code> reúne sus piezas.</li>
 </ul>
 
-@render pager(prev: "/docs/styles/shared", prevTitle: "Hojas compartidas", next: "/docs/styles/brand", nextTitle: "La marca")
+@render pager(prev: "/docs/styles/shared", prevTitle: @t("Hojas compartidas"), next: "/docs/styles/brand", nextTitle: @t("La marca"))

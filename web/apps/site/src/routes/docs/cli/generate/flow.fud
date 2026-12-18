@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate flow · Fudic</title>
   <meta name="description" content="fudic generate flow escribe los criterios .fudspec de un flujo entre páginas, y su fixture. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/flow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate flow · Fudic">
   <meta property="og:description" content="fudic generate flow escribe los criterios .fudspec de un flujo entre páginas, y su fixture. Todas sus opciones.">
@@ -37,7 +36,7 @@
 <p>Escribe en <code>src/flows/&lt;name&gt;.fudspec</code> los criterios de un flujo entre páginas, y su fixture. El fixture todavía no sustituye ningún servicio.</p>
 
 <ui-code>
-<pre><code>fudic generate flow &lt;name&gt;</code></pre>
+<pre translate="no"><code>fudic generate flow &lt;name&gt;</code></pre>
 </ui-code>
 
 <h2 id="arguments">Argumentos</h2>
@@ -69,14 +68,14 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g flow sign-up
+<pre translate="no"><code>fudic g flow sign-up
 fudic g flow checkout --project web</code></pre>
 </ui-code>
 
 <h2 id="output">Lo que escribe</h2>
 
 <ui-code>
-<pre><code>fudic g flow checkout --dry-run
+<pre translate="no"><code>fudic g flow checkout --dry-run
 dry run — nothing written
   create  src/flows/checkout.fudspec
   create  src/flows/checkout.fixture.ts</code></pre>
@@ -92,4 +91,4 @@ dry run — nothing written
   <li><a href="/docs/testing/pages-and-flows">Páginas y flujos</a>: cómo se escribe un <code>flow</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/spec", prevTitle: "fudic generate spec", next: "/docs/cli/generate/term", nextTitle: "fudic generate term")
+@render pager(prev: "/docs/cli/generate/spec", prevTitle: @t("fudic generate spec"), next: "/docs/cli/generate/term", nextTitle: @t("fudic generate term"))

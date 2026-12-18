@@ -6,7 +6,6 @@
 <head>
   <title>fudic translate · Fudic</title>
   <meta name="description" content="fudic translate extrae los textos de la app a sus catálogos, uno por idioma de fudic.json, sin perder lo traducido.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/translate">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic translate · Fudic">
   <meta property="og:description" content="fudic translate extrae los textos de la app a sus catálogos, uno por idioma de fudic.json, sin perder lo traducido.">
@@ -35,7 +34,7 @@
 <p>Extrae a <code>src/locales/&lt;locale&gt;/</code> los textos que hay que traducir, para cada idioma de <code>fudic.json</code>. Escribe un fichero por cada fichero de código. Lo que ya tradujiste se conserva.</p>
 
 <ui-code>
-<pre><code>fudic translate</code></pre>
+<pre translate="no"><code>fudic translate</code></pre>
 </ui-code>
 
 <h2 id="options">Opciones</h2>
@@ -54,7 +53,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic translate
+<pre translate="no"><code>fudic translate
 fudic translate --project web</code></pre>
 </ui-code>
 
@@ -72,4 +71,4 @@ fudic translate --project web</code></pre>
   <li><a href="/docs/i18n/catalogs">Los catálogos</a>: el formato de cada fichero, plurales y lo que falta.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/fmt", prevTitle: "fudic fmt", next: "/docs/cli/guide", nextTitle: "fudic guide")
+@render pager(prev: "/docs/cli/fmt", prevTitle: @t("fudic fmt"), next: "/docs/cli/guide", nextTitle: @t("fudic guide"))

@@ -7,7 +7,6 @@
 <head>
   <title>Referencias con ref · Tutoriales de Fudic</title>
   <meta name="description" content="Guarda un elemento de un componente de Fudic en una variable con ref y ábrelo desde un manejador: un diálogo de confirmación con el &lt;dialog&gt; estándar.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/ref">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Referencias con ref · Tutoriales de Fudic">
   <meta property="og:description" content="Un diálogo de confirmación: el elemento en una variable con ref, y abierto desde un clic.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -65,7 +64,7 @@ npx fudic dev</code></pre>
 <p>En otra terminal, dentro de <code>my-app</code>:</p>
 
 <ui-code>
-<pre><code>npx fudic g component confirm --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component confirm --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>La CLI crea <code>&lt;myapp-confirm&gt;</code> en <code>src/components/myapp-confirm/</code> y lo enlaza desde la página de inicio. Qué es cada fichero lo cuenta <a href="/tutorials/first-component">Tu primer componente</a>.</p>
@@ -75,7 +74,7 @@ npx fudic dev</code></pre>
 <p>Sustituye el contenido del componente por este:</p>
 
 <ui-code .path="src/components/myapp-confirm/myapp-confirm.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   let dialog: HTMLDialogElement | null = null;
 
   function open() &#123;
@@ -108,7 +107,7 @@ npx fudic dev</code></pre>
 <p>La CLI ya puso el <code>&lt;link rel="component"&gt;</code>. Escribe el tag debajo del título:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-confirm/myapp-confirm.fud"&gt;
 
 &lt;head&gt;
@@ -123,7 +122,7 @@ npx fudic dev</code></pre>
 
 <p>Abre el código fuente con Ctrl+U. El componente llega así, ordenado aquí para leerlo mejor:</p>
 
-<pre class="output"><code>&lt;myapp-confirm data-fud-id="0" data-fud-adopt="base button dialog p"&gt;
+<pre class="output" translate="no"><code>&lt;myapp-confirm data-fud-id="0" data-fud-adopt="base button dialog p"&gt;
   &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="base button dialog p"&gt;
     &lt;button type="button"&gt;Delete account&lt;/button&gt;
     &lt;dialog&gt;&lt;p&gt;Delete your account? This cannot be undone.&lt;/p&gt;&lt;form method="dialog"&gt;&lt;button&gt;Cancel&lt;/button&gt;&lt;/form&gt;&lt;/dialog&gt;
@@ -137,7 +136,7 @@ npx fudic dev</code></pre>
 
 <p>El servidor que pinta la plantilla no tiene elementos. Pruébalo: escribe <code>&lt;p&gt;@@dialog&lt;/p&gt;</code> debajo del botón. Al guardar, la terminal de <code>fudic dev</code> lo rechaza:</p>
 
-<pre class="output"><code>  my-app   src/components/myapp-confirm/myapp-confirm.fud:12:9 - error FUD1157: `dialog` is an element, set by `ref` in the browser: read it in a handler or an effect
+<pre class="output" translate="no"><code>  my-app   src/components/myapp-confirm/myapp-confirm.fud:12:9 - error FUD1157: `dialog` is an element, set by `ref` in the browser: read it in a handler or an effect
   my-app     12      &lt;p&gt;@@dialog&lt;/p&gt;
   my-app                 ──────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD1157
@@ -150,14 +149,14 @@ npx fudic dev</code></pre>
 <p>Prueba a guardar con <code>ref</code> una fila de una lista. Añade al <code>@@code</code>:</p>
 
 <ui-code .path="src/components/myapp-confirm/myapp-confirm.fud">
-<pre><code>  let item: HTMLElement | null = null;
+<pre translate="no"><code>  let item: HTMLElement | null = null;
   const names = ["Ana", "Luis"];</code></pre>
 </ui-code>
 
 <p>Y la lista, encima del <code>&lt;dialog&gt;</code>:</p>
 
 <ui-code .path="src/components/myapp-confirm/myapp-confirm.fud">
-<pre><code>    &lt;ul&gt;
+<pre translate="no"><code>    &lt;ul&gt;
       @@foreach (const name of names) key (name) &#123;
         &lt;li ref="@@item"&gt;@@name&lt;/li&gt;
       &#125;
@@ -166,7 +165,7 @@ npx fudic dev</code></pre>
 
 <p>Al guardar, la terminal de <code>fudic dev</code> lo rechaza:</p>
 
-<pre class="output"><code>  my-app   src/components/myapp-confirm/myapp-confirm.fud:16:13 - error FUD0192: `ref` is not allowed inside a loop (@@foreach/@@for/@@while)
+<pre class="output" translate="no"><code>  my-app   src/components/myapp-confirm/myapp-confirm.fud:16:13 - error FUD0192: `ref` is not allowed inside a loop (@@foreach/@@for/@@while)
   my-app     16          &lt;li ref="@@item"&gt;@@name&lt;/li&gt;
   my-app                     ───────────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD0192
@@ -180,4 +179,4 @@ npx fudic dev</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/ref" target="_blank" rel="noopener">la solución de Referencias con ref, en GitHub</a>. Compara tu <code>myapp-confirm.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/spread-and-rest", prevTitle: "Spread y resto de props", next: "/tutorials/raw", nextTitle: "HTML sin escapar con @raw")
+@render pager(prev: "/tutorials/spread-and-rest", prevTitle: @t("Spread y resto de props"), next: "/tutorials/raw", nextTitle: @t("HTML sin escapar con @raw"))

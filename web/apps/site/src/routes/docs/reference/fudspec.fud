@@ -6,7 +6,6 @@
 <head>
   <title>El lenguaje .fudspec · Fudic</title>
   <meta name="description" content="La gramática completa del .fudspec: cabeceras, criterios, given, when y then, pasos y referencias, líneas de fixture, as, cómo se resuelven los términos y todos los términos que trae Fudic.">
-  <link rel="canonical" href="https://fudic.dev/docs/reference/fudspec">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El lenguaje .fudspec · Fudic">
   <meta property="og:description" content="Cada línea del .fudspec y cada término que trae Fudic.">
@@ -40,7 +39,7 @@
 <p>Los criterios de aceptación de un componente, una página o un flujo, escritos al lado de su código. <code>fudic spec</code> y el workbench los ejecutan en un navegador de verdad. Cada paso es un término: Fudic trae los suyos y el proyecto puede añadir más. Guía: <a href="/docs/testing">Probar</a>.</p>
 
 <ui-code>
-<pre><code>component app-counter
+<pre translate="no"><code>component app-counter
 
 criterion adds-one
   given
@@ -72,7 +71,7 @@ criterion adds-one
 <h2 id="criteria">Criterios y bloques</h2>
 
 <ui-code>
-<pre><code>criterion &lt;slug&gt;
+<pre translate="no"><code>criterion &lt;slug&gt;
   given
     …
   when
@@ -92,7 +91,7 @@ criterion adds-one
 <h2 id="steps">Pasos y referencias</h2>
 
 <ui-code>
-<pre><code>&lt;term&gt; &lt;arg&gt;…</code></pre>
+<pre translate="no"><code>&lt;term&gt; &lt;arg&gt;…</code></pre>
 </ui-code>
 
 <p>Un paso es un término y sus argumentos. El nombre del término va sin comillas, y un nombre en camelCase se lee en kebab-case: <code>minHeight</code> es <code>min-height</code>.</p>
@@ -107,7 +106,7 @@ criterion adds-one
 </ul>
 
 <ui-code>
-<pre><code>  when
+<pre translate="no"><code>  when
     uncheck role:row/~"Ada"&gt;role:checkbox/"Active"
   then
     checked role:row/~"Ada"&gt;role:checkbox/"Active"</code></pre>
@@ -138,7 +137,7 @@ criterion adds-one
 <p>Cada una va una vez. Una página con parámetros necesita <code>path</code> o <code>url</code> (<a href="/docs/reference/diagnostics/FUD1504"><code>FUD1504</code></a>).</p>
 
 <ui-code>
-<pre><code>page /blog/[slug]
+<pre translate="no"><code>page /blog/[slug]
 
 criterion lists-the-first-post
   given
@@ -153,7 +152,7 @@ criterion lists-the-first-post
 <p><code>as &lt;who&gt;</code>, en cualquier bloque: lo que sigue lo hace otra persona, con su navegador y sus cookies. <code>as main</code> vuelve a la primera. Sirve para probar lo que ve cada usuario en un flujo.</p>
 
 <ui-code>
-<pre><code>  when
+<pre translate="no"><code>  when
     as luis
     go "/users"
   then
@@ -172,7 +171,7 @@ criterion lists-the-first-post
 <p>Gana el primero que tiene el fichero. El editor los lee sin ejecutarlos, así que su <code>meta</code> tiene que ser literal:</p>
 
 <ui-code>
-<pre><code>export const meta = &#123;
+<pre translate="no"><code>export const meta = &#123;
   name: "cart-has",
   block: "then",
   params: [&#123; name: "count", type: "number" &#125;],
@@ -242,4 +241,4 @@ export async function run(ctx, &#123; count &#125;) &#123;
   <li><strong>Un nombre de <code>as</code></strong> no puede ser el de un término (<a href="/docs/reference/diagnostics/FUD1512"><code>FUD1512</code></a>).</li>
 </ul>
 
-@render pager(prev: "/docs/reference/fudapi", prevTitle: "El lenguaje .fudapi", next: "/docs/reference/diagnostics", nextTitle: "Diagnósticos")
+@render pager(prev: "/docs/reference/fudapi", prevTitle: @t("El lenguaje .fudapi"), next: "/docs/reference/diagnostics", nextTitle: @t("Diagnósticos"))

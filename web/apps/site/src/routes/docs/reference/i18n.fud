@@ -6,7 +6,6 @@
 <head>
   <title>&#64;fudic/i18n · Fudic</title>
   <meta name="description" content="Referencia de &#64;fudic/i18n: t() y sus mensajes ICU, MessageArg, y lo que hace el compilador con los enlaces de cada idioma.">
-  <link rel="canonical" href="https://fudic.dev/docs/reference/i18n">
   <meta property="og:type" content="article">
   <meta property="og:title" content="&#64;fudic/i18n · Fudic">
   <meta property="og:description" content="t(), sus mensajes y los enlaces por idioma.">
@@ -37,7 +36,7 @@
 <h2 id="t"><code>t</code></h2>
 
 <ui-code>
-<pre><code>t(message: string, args?: Readonly&lt;Record&lt;string, MessageArg&gt;&gt;): string
+<pre translate="no"><code>t(message: string, args?: Readonly&lt;Record&lt;string, MessageArg&gt;&gt;): string
 
 type MessageArg = string | number | bigint</code></pre>
 </ui-code>
@@ -51,14 +50,14 @@ type MessageArg = string | number | bigint</code></pre>
 </ul>
 
 <ui-code>
-<pre><code>// src/server/posts.ts
+<pre translate="no"><code>// src/server/posts.ts
 import &#123; t &#125; from "@@fudic/i18n";
 
 throw notFound(t("There is no post called &#123;slug&#125;", &#123; slug &#125;));</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&lt;app-banner .title=@@t("Welcome back")&gt;&lt;/app-banner&gt;</code></pre>
+<pre translate="no"><code>&lt;app-banner .title=@@t("Welcome back")&gt;&lt;/app-banner&gt;</code></pre>
 </ui-code>
 
 <h2 id="messages">Los mensajes</h2>
@@ -93,4 +92,4 @@ throw notFound(t("There is no post called &#123;slug&#125;", &#123; slug &#125;)
   <li><strong><code>$message</code> y <code>$href</code></strong> los llama el código que genera el compilador. Las funciones de catálogo (<code>parseCatalog</code>, <code>mergeCatalog</code>…) las usan <code>fudic translate</code> y el editor.</li>
 </ul>
 
-@render pager(prev: "/docs/reference/di", prevTitle: "@fudic/di", next: "/docs/reference/http", nextTitle: "@fudic/http")
+@render pager(prev: "/docs/reference/di", prevTitle: @t("@fudic/di"), next: "/docs/reference/http", nextTitle: @t("@fudic/http"))

@@ -6,7 +6,6 @@
 <head>
   <title>Las herramientas · Fudic</title>
   <meta name="description" content="Las 21 herramientas del MCP de Fudic, agrupadas por lo que hacen, y la forma común de sus respuestas: versión, commit, diagnósticos y el siguiente paso.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Las herramientas · Fudic">
   <meta property="og:description" content="Las 21 herramientas del MCP de Fudic, agrupadas por lo que hacen, y la forma común de sus respuestas: versión, commit, diagnósticos y el siguiente paso.">
@@ -77,7 +76,7 @@
 <p>Cada respuesta empieza con la versión de Fudic del proyecto y el commit en el que está, sigue con lo que dice la herramienta y termina con sus diagnósticos y <code>next</code>, el siguiente paso en una frase, o <code>null</code>. Los ejemplos de cada herramienta omiten la versión y el commit.</p>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "fudicVersion": "0.0.1",
   "commit": "c6e20ef",
   "written": "src/routes/index.fud",
@@ -114,4 +113,4 @@
 
 <p>Una herramienta que no puede hacer lo que se le pide responde igual, con un diagnóstico que dice por qué, y no escribe nada. Dos valen para todas. <a href="/docs/reference/diagnostics/FUD1404"><code>FUD1404</code></a> dice que en la carpeta no hay un proyecto de Fudic, y <a href="/docs/reference/diagnostics/FUD1400"><code>FUD1400</code></a>, que una ruta sale del proyecto.</p>
 
-@render pager(prev: "/mcp/project", prevTitle: "Lo que genera la CLI", next: "/mcp/tools/status", nextTitle: "fudic_status")
+@render pager(prev: "/mcp/project", prevTitle: @t("Lo que genera la CLI"), next: "/mcp/tools/status", nextTitle: @t("fudic_status"))

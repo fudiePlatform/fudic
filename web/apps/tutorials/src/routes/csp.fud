@@ -7,7 +7,6 @@
 <head>
   <title>Content Security Policy · Tutoriales de Fudic</title>
   <meta name="description" content="La Content Security Policy de una app de Fudic: los hashes de una página pintada en el build y su 304, un script tuyo que se ejecuta, uno colado que el navegador bloquea, y lo que dicen el build y el editor si quitas el nonce o debilitas la política.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/csp">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Content Security Policy · Tutoriales de Fudic">
   <meta property="og:description" content="Solo se ejecutan los scripts que Fudic ha puesto en la página. Míralo en el navegador, y deja que el build vigile la política.">
@@ -54,7 +53,7 @@
 <p><code>fudic dev</code> no manda la CSP, porque el cliente de Vite que recarga la página no lleva nonce. La política se prueba con el build y la preview, que la mandan igual que en producción:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app
+<pre translate="no"><code>npx @@fudic/cli new my-app
 cd my-app
 npx fudic build
 npx fudic preview</code></pre>
@@ -62,7 +61,7 @@ npx fudic preview</code></pre>
 
 <p>Abre <code>http://localhost:4173/</code> y su código fuente con Ctrl+U. La portada se pinta en el build, así que sale terminada, con su CSP en un <code>&lt;meta&gt;</code> justo detrás de <code>&lt;meta charset&gt;</code>:</p>
 
-<pre class="output"><code>&lt;meta charset="utf-8"&gt;&lt;meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'unsafe-inline'; style-src 'self' 'sha256-qyjTG+rE…' …"&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;meta charset="utf-8"&gt;&lt;meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'unsafe-inline'; style-src 'self' 'sha256-qyjTG+rE…' …"&gt;</code></pre>
 
 <p>Es la de <code>page.headers</code>, donde dice <code>script-src 'self' 'nonce-&#123;nonce&#125;' 'unsafe-inline'</code>. Cada parte aprueba una clase de script:</p>
 
@@ -75,11 +74,11 @@ npx fudic preview</code></pre>
 <p>En otra terminal, pide la portada dos veces y quédate con la cabecera de la CSP y el <code>etag</code>:</p>
 
 <ui-code>
-<pre><code>curl -sI http://localhost:4173/
+<pre translate="no"><code>curl -sI http://localhost:4173/
 curl -sI http://localhost:4173/</code></pre>
 </ui-code>
 
-<pre class="output"><code>content-security-policy: script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+<pre class="output" translate="no"><code>content-security-policy: script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
 etag: "5p4hwn_jDsiHg_GkVmsbCI2GeZm"
 content-security-policy: script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
 etag: "5p4hwn_jDsiHg_GkVmsbCI2GeZm"</code></pre>
@@ -89,10 +88,10 @@ etag: "5p4hwn_jDsiHg_GkVmsbCI2GeZm"</code></pre>
 <p>Las dos respuestas son iguales, así que la página lleva un <code>etag</code>. Pide la portada como un navegador que ya la tiene:</p>
 
 <ui-code>
-<pre><code>curl -sI -H 'If-None-Match: "5p4hwn_jDsiHg_GkVmsbCI2GeZm"' http://localhost:4173/</code></pre>
+<pre translate="no"><code>curl -sI -H 'If-None-Match: "5p4hwn_jDsiHg_GkVmsbCI2GeZm"' http://localhost:4173/</code></pre>
 </ui-code>
 
-<pre class="output"><code>HTTP/1.1 304 Not Modified</code></pre>
+<pre class="output" translate="no"><code>HTTP/1.1 304 Not Modified</code></pre>
 
 <p>El servidor no la vuelve a mandar. Una página que se pinta en cada petición no puede llevar hashes, porque cambia en cada visita: lleva la CSP en la cabecera, con un nonce, un valor al azar distinto en cada respuesta. Lo cuenta <a href="/docs/security/csp#hashes">La CSP</a>.</p>
 
@@ -101,24 +100,24 @@ etag: "5p4hwn_jDsiHg_GkVmsbCI2GeZm"</code></pre>
 <p>Para la preview con Ctrl+C. Crea un script tuyo en <code>public/</code>, la carpeta de los ficheros que se sirven tal cual:</p>
 
 <ui-code .path="public/hello.js">
-<pre><code>console.log("hello.js ran");</code></pre>
+<pre translate="no"><code>console.log("hello.js ran");</code></pre>
 </ui-code>
 
 <p>Cárgalo al final de la portada, después del último <code>&lt;/div&gt;</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;/div&gt;
+<pre translate="no"><code>&lt;/div&gt;
 &lt;script type="module" src="/hello.js"&gt;&lt;/script&gt;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>npx fudic build
+<pre translate="no"><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
 <p>Abre la portada con la consola de las herramientas de desarrollo abierta. Dice <code>hello.js ran</code>, y el código fuente enseña tu script tal como lo escribiste:</p>
 
-<pre class="output"><code>&lt;/div&gt;&lt;script type="module" src="/hello.js"&gt;&lt;/script&gt;&lt;/main&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;/div&gt;&lt;script type="module" src="/hello.js"&gt;&lt;/script&gt;&lt;/main&gt;</code></pre>
 
 <p>No has tocado la política. <code>hello.js</code> es un fichero de tu origen, así que <code>'self'</code> lo deja pasar, igual que al runtime. Un script de otro dominio no entra hasta que añadas su origen a <code>script-src</code>.</p>
 
@@ -127,12 +126,12 @@ npx fudic preview</code></pre>
 <p>Ahora haz de atacante. Con la preview en marcha, abre <code>dist/index.html</code>, el HTML que sirve, y añade un script justo antes de <code>&lt;/body&gt;</code>:</p>
 
 <ui-code .path="dist/index.html">
-<pre><code>&lt;script&gt;console.log("injected")&lt;/script&gt;&lt;/body&gt;</code></pre>
+<pre translate="no"><code>&lt;script&gt;console.log("injected")&lt;/script&gt;&lt;/body&gt;</code></pre>
 </ui-code>
 
 <p>Recarga la portada. La consola dice <code>hello.js ran</code>, pero el script colado no se ejecuta. Lo bloquean las dos políticas, el <code>&lt;meta&gt;</code> y la cabecera, así que el error sale dos veces:</p>
 
-<pre class="output"><code>Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'unsafe-inline''. Note that 'unsafe-inline' is ignored if either a hash or nonce value is present in the source list. The action has been blocked.</code></pre>
+<pre class="output" translate="no"><code>Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-veaHWA9ue04PxTDawQZSWTzaIOS5uwijWk2qvaagGPA=' 'unsafe-inline''. Note that 'unsafe-inline' is ignored if either a hash or nonce value is present in the source list. The action has been blocked.</code></pre>
 
 <p>El build no lo puso, así que Fudic no lo avala: su hash no está en la lista. Es lo que le pasaría a un script que alguien consiguiera meter en tu página. <code>'self'</code> tampoco lo salva, porque solo vale para ficheros, no para el código escrito dentro de un <code>&lt;script&gt;</code>. Y <code>'unsafe-inline'</code> no cuenta, como dice el propio Chrome, porque hay un hash.</p>
 
@@ -141,21 +140,21 @@ npx fudic preview</code></pre>
 <p>Para la preview. Quita <code>'nonce-&#123;nonce&#125;'</code> de <code>script-src</code> en <code>page.headers</code>:</p>
 
 <ui-code .path="page.headers">
-<pre><code>  script-src 'self' 'unsafe-inline'</code></pre>
+<pre translate="no"><code>  script-src 'self' 'unsafe-inline'</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>npx fudic build</code></pre>
+<pre translate="no"><code>npx fudic build</code></pre>
 </ui-code>
 
-<pre class="output"><code>[plugin fudic] page.headers:10:21 - warning FUD1547: 'unsafe-inline' in script-src lets in more than the page needs
+<pre class="output" translate="no"><code>[plugin fudic] page.headers:10:21 - warning FUD1547: 'unsafe-inline' in script-src lets in more than the page needs
   https://fudic.dev/docs/reference/diagnostics/FUD1547</code></pre>
 
 <p>El build termina, pero avisa. Sin un hash al lado, el navegador ya no ignora <code>'unsafe-inline'</code>, que deja pasar cualquier script en línea. Repite el paso 3 y el script colado se ejecuta: la consola dice <code>injected</code>.</p>
 
 <p>El editor subraya <code>'unsafe-inline'</code> con el mismo aviso <code>FUD1547</code>, y la bombilla ofrece «Remove 'unsafe-inline'». Acéptala. Ahora <code>script-src</code> se queda en <code>'self'</code>, y el build se para:</p>
 
-<pre class="output"><code>✗ Build failed in 4.36s
+<pre class="output" translate="no"><code>✗ Build failed in 4.36s
 page.headers:10:3 - error FUD1545: script-src blocks the style polyfill: it needs 'nonce-&#123;nonce&#125;'
   https://fudic.dev/docs/reference/diagnostics/FUD1545
   my-app  FAILED in 5.0 s
@@ -171,4 +170,4 @@ fudic build · 1 project · 0 passed · 1 failed: my-app · 5.8 s</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/csp" target="_blank" rel="noopener">la solución de Content Security Policy, en GitHub</a>. Compara tu página con la suya.</p>
 
-@render pager(prev: "/tutorials/observatory", prevTitle: "Medir con HTTP Observatory", next: "/tutorials/trusted-types", nextTitle: "Trusted Types")
+@render pager(prev: "/tutorials/observatory", prevTitle: @t("Medir con HTTP Observatory"), next: "/tutorials/trusted-types", nextTitle: @t("Trusted Types"))

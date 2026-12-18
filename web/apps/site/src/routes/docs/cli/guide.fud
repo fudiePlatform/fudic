@@ -6,7 +6,6 @@
 <head>
   <title>fudic guide · Fudic</title>
   <meta name="description" content="fudic guide list enseña las piezas de la guía de estilos que recibe el proyecto, fudic guide eject las copia al proyecto para cambiarlas y fudic guide show la abre en el navegador. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/guide">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic guide · Fudic">
   <meta property="og:description" content="fudic guide list enseña las piezas de la guía de estilos que recibe el proyecto, fudic guide eject las copia al proyecto para cambiarlas y fudic guide show la abre en el navegador. Todas sus opciones.">
@@ -37,7 +36,7 @@
 <p><code>fudic guide list</code> enseña cada fichero de la guía de estilos que recibe el proyecto, qué pinta y de dónde sale. <code>fudic guide eject</code> copia los que nombres a la carpeta de piezas del proyecto, para cambiarlos. Cada copia sustituye al fichero de <code>@@fudic/guide</code> con el mismo nombre, y el resto sigue llegando del paquete. <code>fudic guide show</code> arranca <code>fudic dev</code> y abre la guía tal como la reciben las páginas del proyecto, en <code>/_guide</code>.</p>
 
 <ui-code>
-<pre><code>fudic guide list
+<pre translate="no"><code>fudic guide list
 fudic guide eject [piece…]
 fudic guide show</code></pre>
 </ui-code>
@@ -74,7 +73,7 @@ fudic guide show</code></pre>
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic guide list
+<pre translate="no"><code>fudic guide list
 fudic guide eject input tokens
 fudic guide eject
 fudic guide eject --all --project web
@@ -86,7 +85,7 @@ fudic guide show</code></pre>
 <p><code>list</code>, en una app recién creada:</p>
 
 <ui-code>
-<pre><code>fudic guide list
+<pre translate="no"><code>fudic guide list
 piece       paints                                           from
 tokens      :root                                            @@fudic/guide
 document    html, body                                       @@fudic/guide
@@ -101,7 +100,7 @@ guide       42 pieces                                        @@fudic/guide</code
 <p><code>eject</code> con dos piezas, con <code>--dry-run</code>. La primera vez, añade la carpeta a <code>fudic.json</code>:</p>
 
 <ui-code>
-<pre><code>fudic guide eject input tokens --dry-run
+<pre translate="no"><code>fudic guide eject input tokens --dry-run
 dry run — nothing written
   create  src/guide/input.css
   create  src/guide/tokens.css
@@ -117,7 +116,7 @@ dry run — nothing written
 <p>Una pieza que dibuja un icono lo copia con ella:</p>
 
 <ui-code>
-<pre><code>fudic guide eject select --dry-run
+<pre translate="no"><code>fudic guide eject select --dry-run
 dry run — nothing written
   create  src/guide/select.css
   create  src/guide/icons/arrow.svg
@@ -128,7 +127,7 @@ dry run — nothing written
 <p>Sin nombres, en una terminal, enseña la lista numerada y marca las piezas que el proyecto ya copió. Se eligen por número o por nombre, y una respuesta vacía sale sin escribir nada:</p>
 
 <ui-code>
-<pre><code>fudic guide eject
+<pre translate="no"><code>fudic guide eject
      piece       paints                                           from
   1  tokens      :root                                            src/guide/tokens.css   (extracted)
 …
@@ -141,7 +140,7 @@ Pieces to extract (numbers or names, separated by spaces; empty to cancel): butt
 <p><code>show</code> arranca <code>fudic dev</code> y dice dónde está la guía de cada app:</p>
 
 <ui-code>
-<pre><code>fudic guide show
+<pre translate="no"><code>fudic guide show
 fudic dev — 1 app on one port
 
   shop    starting
@@ -173,4 +172,4 @@ fudic dev — 1 app on one port
   <li><a href="/docs/styles/guide#who-wins">Quién gana</a>: entre la app, una librería y <code>@@fudic/guide</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/translate", prevTitle: "fudic translate", next: "/docs/cli/approve", nextTitle: "fudic approve")
+@render pager(prev: "/docs/cli/translate", prevTitle: @t("fudic translate"), next: "/docs/cli/approve", nextTitle: @t("fudic approve"))

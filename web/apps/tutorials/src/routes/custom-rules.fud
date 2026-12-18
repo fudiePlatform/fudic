@@ -7,7 +7,6 @@
 <head>
   <title>Reglas y patrones propios · Tutoriales de Fudic</title>
   <meta name="description" content="Un patrón con nombre y una regla propia que el navegador pregunta al servidor mientras el usuario escribe, con su indicador de espera, en un formulario de Fudic.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/custom-rules">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Reglas y patrones propios · Tutoriales de Fudic">
   <meta property="og:description" content="Tus propias reglas de validación, también las que solo puede responder el servidor.">
@@ -52,7 +51,7 @@
 <h2 id="create">1. Crea la app y el formulario</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g form signup --skip-test</code></pre>
 </ui-code>
@@ -60,7 +59,7 @@ npx fudic g form signup --skip-test</code></pre>
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea el formulario sin su test y añade los dos paquetes que necesita, el de formularios y <code>@@fudic/http</code>. Pon el formulario en la página, con un solo campo:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="../forms/signup.fudapi"&gt;
 
 &lt;head&gt;
@@ -82,14 +81,14 @@ npx fudic g form signup --skip-test</code></pre>
 <p>Un patrón es una expresión regular con nombre, para la regla <code>pattern</code>. Las reglas y los patrones propios se declaran en un <code>.fudapi</code>, por convención en <code>src/rules/</code>. Crea este fichero a mano:</p>
 
 <ui-code .path="src/rules/aliases.fudapi">
-<pre><code># Lowercase letters, digits and hyphens, nothing else.
+<pre translate="no"><code># Lowercase letters, digits and hyphens, nothing else.
 pattern alias  [a-z0-9-]+</code></pre>
 </ui-code>
 
 <p>El patrón casa con el texto entero, así que no hace falta escribir <code>^</code> ni <code>$</code>. Úsalo en el campo por su nombre:</p>
 
 <ui-code .path="src/forms/signup.fudapi">
-<pre><code># Every field says its type, its rules and their texts; both ends take it from here.
+<pre translate="no"><code># Every field says its type, its rules and their texts; both ends take it from here.
 form signupForm
   alias  str = ""
     required       "Choose an alias."
@@ -103,10 +102,10 @@ form signupForm
 <p>Saber si un alias ya está cogido necesita la lista de alias, que no sale del servidor. Con <code>fudic dev</code> en marcha, crea la regla desde otra terminal:</p>
 
 <ui-code>
-<pre><code>npx fudic g rule alias-taken --runs remote</code></pre>
+<pre translate="no"><code>npx fudic g rule alias-taken --runs remote</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created rule alias-taken in my-app
+<pre class="output" translate="no"><code>Created rule alias-taken in my-app
   src/rules/alias-taken.fudapi       the declaration: on a field of text, runs remote
   src/server/rules/alias-taken.ts    its check, on the server
 
@@ -115,7 +114,7 @@ Use it on a field of a form, with the text of its error:
 
 <p>La CLI escribe la declaración de la regla:</p>
 
-<pre class="output"><code># What alias-taken checks. A field of a form uses it with the text of its error: alias-taken  "…".
+<pre class="output" translate="no"><code># What alias-taken checks. A field of a form uses it with the text of its error: alias-taken  "…".
 rule alias-taken
   on field str
   runs remote
@@ -130,7 +129,7 @@ rule alias-taken
 <p>Y su implementación en el servidor, con <code>check</code>, que recibe el valor y devuelve si es válido. La que escribe la CLI acepta cualquier valor que no esté vacío. Sustitúyela por la de verdad. La espera de un segundo hace de base de datos lenta, para que en el paso siguiente se vea la pregunta:</p>
 
 <ui-code .path="src/server/rules/alias-taken.ts">
-<pre><code>import &#123; aliasTaken &#125; from 'fudic:rules/alias-taken';
+<pre translate="no"><code>import &#123; aliasTaken &#125; from 'fudic:rules/alias-taken';
 
 const taken = ['admin', 'ada', 'grace'];
 
@@ -143,7 +142,7 @@ aliasTaken.check(async (value) =&gt; &#123;
 <p>Y añádela al campo, después del patrón, con su texto:</p>
 
 <ui-code .path="src/forms/signup.fudapi">
-<pre><code>  alias  str = ""
+<pre translate="no"><code>  alias  str = ""
     required       "Choose an alias."
     pattern alias  "Only lowercase letters, digits and hyphens."
     alias-taken    "That alias is already taken."</code></pre>
@@ -158,7 +157,7 @@ aliasTaken.check(async (value) =&gt; &#123;
 <p>Ese segundo de espera, el usuario no sabe si el alias vale. Mientras espera la respuesta, el campo está <code>pending()</code>, y la página lo puede enseñar:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>  &lt;input id="alias" type="text" control=@@signupForm.alias&gt;
+<pre translate="no"><code>  &lt;input id="alias" type="text" control=@@signupForm.alias&gt;
   @@if (signupForm.alias.pending()) &#123;
     &lt;small role="status"&gt;Checking…&lt;/small&gt;
   &#125;
@@ -179,4 +178,4 @@ aliasTaken.check(async (value) =&gt; &#123;
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/custom-rules" target="_blank" rel="noopener">la solución de Reglas y patrones propios, en GitHub</a>. Compara tu <code>aliases.fudapi</code> y tu <code>src/server/rules/alias-taken.ts</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/form-control", prevTitle: "Un control form-associated", next: "/tutorials/server-functions", nextTitle: "Funciones de servidor")
+@render pager(prev: "/tutorials/form-control", prevTitle: @t("Un control form-associated"), next: "/tutorials/server-functions", nextTitle: @t("Funciones de servidor"))

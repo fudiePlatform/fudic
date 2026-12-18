@@ -6,7 +6,6 @@
 <head>
   <title>Estilos, idiomas y servidor · Fudic</title>
   <meta name="description" content="Los campos de fudic.json para las hojas de estilo, los idiomas, el origen de la app, las early hints, el proxy y los límites de subida, uno a uno.">
-  <link rel="canonical" href="https://fudic.dev/docs/configuration/fields">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Estilos, idiomas y servidor · Fudic">
   <meta property="og:description" content="Los campos de fudic.json para estilos, idiomas y servidor.">
@@ -38,7 +37,7 @@
 <h2 id="styles">Estilos</h2>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "globalStyles": &#123; "base": "src/styles/base.css" &#125;,
   "styles": &#123; "panel": "src/styles/panel.css" &#125;,
   "css": "inline"
@@ -53,7 +52,7 @@
 </ul>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "guide": &#123; "pieces": "src/guide" &#125;
 &#125;</code></pre>
 </ui-code>
@@ -63,7 +62,7 @@
 <h2 id="locales">Idiomas y publicación</h2>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "locales": ["es", "en"],
   "site": "https://example.com"
 &#125;</code></pre>
@@ -81,7 +80,7 @@
 <h2 id="serve">Servir</h2>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "earlyHints": true,
   "serve": &#123;
     "trustProxy": true,
@@ -120,4 +119,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/103" target="_blank" rel="noopener"><code>103 Early Hints</code></a>: lo que envía <code>earlyHints</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/configuration", prevTitle: "fudic.json", next: "/docs/configuration/diagnostics", nextTitle: "Diagnósticos")
+@render pager(prev: "/docs/configuration", prevTitle: @t("fudic.json"), next: "/docs/configuration/diagnostics", nextTitle: @t("Diagnósticos"))

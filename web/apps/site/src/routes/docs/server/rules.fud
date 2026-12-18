@@ -6,7 +6,6 @@
 <head>
   <title>Reglas y patrones · Fudic</title>
   <meta name="description" content="Reglas y patrones en Fudic: validaciones con nombre que comparten el navegador y el servidor, las que trae Fudic y cómo escribir las tuyas.">
-  <link rel="canonical" href="https://fudic.dev/docs/server/rules">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Reglas y patrones · Fudic">
   <meta property="og:description" content="Validaciones que comparten el navegador y el servidor, y las que trae Fudic.">
@@ -41,7 +40,7 @@
 <p>Su sitio principal son los campos de un formulario, con el texto de su error (<a href="/docs/forms/validation">Validación y validez</a>):</p>
 
 <ui-code>
-<pre><code>form person
+<pre translate="no"><code>form person
   name  str = ""
     required    "Enter your name."
     max-length 60 "At most &#123;n&#125; letters."</code></pre>
@@ -68,7 +67,7 @@
 <p>Un patrón es una expresión regular con nombre, para la regla <code>pattern</code>. Casa con el texto entero, sin escribir <code>^</code> ni <code>$</code>:</p>
 
 <ui-code>
-<pre><code>pattern web-url  https?://.+</code></pre>
+<pre translate="no"><code>pattern web-url  https?://.+</code></pre>
 </ui-code>
 
 <p>Fudic trae uno, <code>email</code>: el mismo con el que el HTML valida un <code>&lt;input type="email"&gt;</code>.</p>
@@ -78,7 +77,7 @@
 <p>Una regla propia se declara en un <code>.fudapi</code>, por convención en <code>src/rules/</code>. La declaración dice qué valida, dónde se ejecuta y con qué código falla:</p>
 
 <ui-code>
-<pre><code># The alias is taken. Asked while the user types, and checked again on submit.
+<pre translate="no"><code># The alias is taken. Asked while the user types, and checked again on submit.
 rule alias-taken
   on field str
   runs remote
@@ -88,7 +87,7 @@ rule alias-taken
 <p>Se implementa con <code>check</code>, que recibe el valor y devuelve si es válido:</p>
 
 <ui-code>
-<pre><code>aliasTaken.check(async (value) =&gt; !(await aliases.exists(value)));</code></pre>
+<pre translate="no"><code>aliasTaken.check(async (value) =&gt; !(await aliases.exists(value)));</code></pre>
 </ui-code>
 
 <p id="runs"><code>runs</code> dice dónde se ejecuta:</p>
@@ -116,4 +115,4 @@ rule alias-taken
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions" target="_blank" rel="noopener">Expresiones regulares</a>: la sintaxis de un patrón.</li>
 </ul>
 
-@render pager(prev: "/docs/server/middlewares", prevTitle: "Middlewares y cadena", next: "/docs/server/pipes", nextTitle: "Pipes")
+@render pager(prev: "/docs/server/middlewares", prevTitle: @t("Middlewares y cadena"), next: "/docs/server/pipes", nextTitle: @t("Pipes"))

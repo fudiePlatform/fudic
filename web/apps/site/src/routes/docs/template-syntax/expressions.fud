@@ -6,7 +6,6 @@
 <head>
   <title>Expresiones y control de flujo · Fudic</title>
   <meta name="description" content="Expresiones y control de flujo en las plantillas de Fudic: escribir valores, lo que admite una expresión, condiciones, bucles con key, pipes y comentarios.">
-  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/expressions">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Expresiones y control de flujo · Fudic">
   <meta property="og:description" content="Valores, condiciones, bucles con key y pipes en las plantillas de Fudic.">
@@ -41,7 +40,7 @@
 <p><code>@@</code> seguido de un nombre escribe su valor. Para una operación, se usan paréntesis:</p>
 
 <ui-code>
-<pre><code>&lt;p&gt;Hello, @@user.name&lt;/p&gt;
+<pre translate="no"><code>&lt;p&gt;Hello, @@user.name&lt;/p&gt;
 &lt;p&gt;You have clicked @@count() times&lt;/p&gt;
 &lt;p&gt;@@(stock &gt; 0 ? "In stock" : "Sold out")&lt;/p&gt;</code></pre>
 </ui-code>
@@ -83,7 +82,7 @@
 <h2 id="conditions">Condiciones</h2>
 
 <ui-code>
-<pre><code>@@if (user === null) &#123;
+<pre translate="no"><code>@@if (user === null) &#123;
   &lt;a href="/login"&gt;Log in&lt;/a&gt;
 &#125; else &#123;
   &lt;span&gt;Hello, @@user.name&lt;/span&gt;
@@ -93,7 +92,7 @@
 <p>Para elegir entre varios valores, <code>@@switch</code>. Cada <code>case</code> va sin <code>break</code>:</p>
 
 <ui-code>
-<pre><code>@@switch (order.status) &#123;
+<pre translate="no"><code>@@switch (order.status) &#123;
   case "pending":
     &lt;p&gt;We are getting it ready.&lt;/p&gt;
   default:
@@ -106,7 +105,7 @@
 <p><code>@@foreach</code> recorre una lista, y <strong>siempre lleva una <code>key</code></strong> que identifica cada fila:</p>
 
 <ui-code>
-<pre><code>&lt;ul&gt;
+<pre translate="no"><code>&lt;ul&gt;
   @@foreach (const task of tasks()) key (task.id) &#123;
     &lt;li&gt;@@task.title&lt;/li&gt;
   &#125; @@empty &#123;
@@ -126,7 +125,7 @@
 <p>Un pipe convierte un valor en texto, en el idioma de la página. Se crea en <code>@@code</code> y se aplica con <code>|</code>:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; currency &#125; from "@@fudic/core";
 
   const euros = currency("EUR");
@@ -140,7 +139,7 @@
 <h2 id="comments">Comentarios y variables</h2>
 
 <ui-code>
-<pre><code>@@* This does not reach the HTML. *@@
+<pre translate="no"><code>@@* This does not reach the HTML. *@@
 &lt;!-- This does: it is an HTML comment. --&gt;
 
 @@&#123; const subtotal = line.price * line.qty; &#125;
@@ -152,4 +151,4 @@
   <li>Dentro de un <code>@@if</code> o un bucle, <code>&#125;</code> cierra el bloque. Para una llave literal, escribe <code>&amp;#125;</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/template-syntax/snippets", prevTitle: "Snippets", next: "/docs/template-syntax/await", nextTitle: "@await")
+@render pager(prev: "/docs/template-syntax/snippets", prevTitle: @t("Snippets"), next: "/docs/template-syntax/await", nextTitle: @t("@await"))

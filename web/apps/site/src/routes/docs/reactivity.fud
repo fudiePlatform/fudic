@@ -6,7 +6,6 @@
 <head>
   <title>Signals · Fudic</title>
   <meta name="description" content="La reactividad de Fudic: signal, computed y effect, qué hace el servidor con ellos y cómo compartir estado entre componentes con un store.">
-  <link rel="canonical" href="https://fudic.dev/docs/reactivity">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Signals · Fudic">
   <meta property="og:description" content="signal, computed y effect en Fudic, y el patrón store.">
@@ -43,7 +42,7 @@
 <h2 id="signal"><code>signal</code>: un valor que avisa</h2>
 
 <ui-code>
-<pre><code>@@code {
+<pre translate="no"><code>@@code {
   import { computed, signal } from "@@fudic/core";
 
   const price = signal(12);
@@ -74,7 +73,7 @@
 <p>Se calcula a partir de otros signals y se recalcula solo cuando cambian. No tiene <code>set</code>:</p>
 
 <ui-code>
-<pre><code>const freeShipping = computed(() =&gt; total() &gt; 100);</code></pre>
+<pre translate="no"><code>const freeShipping = computed(() =&gt; total() &gt; 100);</code></pre>
 </ui-code>
 
 <p id="computed-syntax">Si la plantilla lee un <code>computed</code>, el servidor también lo calcula, y ese servidor puede no ser Node (<a href="/docs/template-syntax#polyglot-views">vistas políglotas</a>). Por eso se escribe como una expresión de la plantilla: una flecha sin llaves y la <a href="/docs/template-syntax/expressions#the-closed-list">lista de operaciones de la vista</a>. Un <code>find</code>, por ejemplo, da error (<a href="/docs/reference/diagnostics/FUD1140"><code>FUD1140</code></a>); en su lugar se escribe <code>filter(…)[0]</code>.</p>
@@ -86,7 +85,7 @@
 <p>Ejecuta una función, y la repite cada vez que cambia algo de lo que leyó. Sirve para tocar lo que está fuera del componente: el título del documento, el almacenamiento del navegador, una librería de terceros.</p>
 
 <ui-code>
-<pre><code>effect(() =&gt; {
+<pre translate="no"><code>effect(() =&gt; {
   document.title = `Order: ${total()} €`;
 });</code></pre>
 </ui-code>
@@ -99,7 +98,7 @@
 </ul>
 
 <ui-code>
-<pre><code>effect(() =&gt; {
+<pre translate="no"><code>effect(() =&gt; {
   const timer = setInterval(refresh, 60_000);
   return () =&gt; clearInterval(timer);
 }, []);</code></pre>
@@ -122,7 +121,7 @@
 <p>Un signal declarado en un módulo es el mismo para todos los componentes que lo importan. Es lo que se llama un <strong>store</strong>:</p>
 
 <ui-code>
-<pre><code>import { computed, signal } from "@@fudic/core";
+<pre translate="no"><code>import { computed, signal } from "@@fudic/core";
 
 export const items = signal&lt;readonly string[]&gt;([]);
 export const count = computed(() =&gt; items().length);
@@ -133,7 +132,7 @@ export function add(name: string): void {
 </ui-code>
 
 <ui-code>
-<pre><code>@@code {
+<pre translate="no"><code>@@code {
   import { count } from "../../stores/cart";
 }
 
@@ -185,4 +184,4 @@ export function add(name: string): void {
   <li><a href="https://github.com/tc39/proposal-signals" target="_blank" rel="noopener">La propuesta de signals del TC39</a>, que aún no está en MDN porque no es estándar.</li>
 </ul>
 
-@render pager(prev: "/docs/template-syntax/ref-and-raw", prevTitle: "ref y @raw", next: "/docs/reactivity/lifecycle", nextTitle: "Ciclo de vida")
+@render pager(prev: "/docs/template-syntax/ref-and-raw", prevTitle: @t("ref y @raw"), next: "/docs/reactivity/lifecycle", nextTitle: @t("Ciclo de vida"))

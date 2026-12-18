@@ -6,7 +6,6 @@
 <head>
   <title>Desde un chat · Fudic</title>
   <meta name="description" content="Desde un chat, como Claude en la web, el MCP de Fudic trabaja igual que con un agente. Cambian dos cosas: trae sus herramientas de ficheros y lo que construye el modelo se ve en la conversación.">
-  <link rel="canonical" href="https://fudic.dev/mcp/connect/chat">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Desde un chat · Fudic">
   <meta property="og:description" content="El MCP de Fudic desde un chat: sus herramientas de ficheros, la pieza en la conversación y la app en una URL.">
@@ -43,7 +42,7 @@
 <p><code>fudic_write</code> responde en el momento con los errores de lo que acaba de escribir, así que el modelo los ve y los corrige sin pedirlo:</p>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "written": "src/routes/index.fud",
   "diagnostics": [
     &#123;
@@ -74,4 +73,4 @@
   <li><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Custom connectors</a>: cómo se añade un servidor MCP remoto a Claude.</li>
 </ul>
 
-@render pager(prev: "/mcp/connect", prevTitle: "Desde un agente", next: "/mcp/phases", nextTitle: "Las fases de una pieza")
+@render pager(prev: "/mcp/connect", prevTitle: @t("Desde un agente"), next: "/mcp/phases", nextTitle: @t("Las fases de una pieza"))

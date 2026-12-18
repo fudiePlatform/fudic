@@ -6,7 +6,6 @@
 <head>
   <title>Publicar una app · Fudic</title>
   <meta name="description" content="El build deja cada página terminada, con su CSP dentro, para cualquier servidor de ficheros. El servidor solo pinta lo que cambia en cada petición. fudic deploy publica la app con un conector.">
-  <link rel="canonical" href="https://fudic.dev/docs/deploy">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Publicar una app · Fudic">
   <meta property="og:description" content="Qué sirve el host como fichero, qué pinta el servidor, y fudic deploy con sus conectores.">
@@ -60,7 +59,7 @@
 <p>La clave <code>deploy</code> de <code>fudic.json</code> dice a dónde va la app. <code>fudic add</code> la escribe y deja instalado su conector:</p>
 
 <ui-code .path="fudic.json">
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "id": "my-app",
   "deploy": &#123;
     "target": "cloudflare"
@@ -71,10 +70,10 @@
 <p><code>fudic deploy</code> compila, prepara y publica. Con <code>--dry-run</code> hace todo menos publicar y dice qué publicaría:</p>
 
 <ui-code>
-<pre><code>fudic deploy --dry-run</code></pre>
+<pre translate="no"><code>fudic deploy --dry-run</code></pre>
 </ui-code>
 
-<pre class="output"><code>fudic build · 1 project · 1 passed · 7.0 s
+<pre class="output" translate="no"><code>fudic build · 1 project · 1 passed · 7.0 s
   prepared my-app · / · .fudic/cloudflare/my-app
 ▸ my-app  would publish to cloudflare
   Worker "my-app": / · 20 files
@@ -87,7 +86,7 @@
 <p>Las apps de un grupo se publican juntas: en Cloudflare, un grupo es un Worker. Por defecto, cada app es su propio grupo, con el nombre de su <code>id</code>. Para que varias apps de un workspace compartan uno, dales el mismo <code>group</code>:</p>
 
 <ui-code .path="apps/admin/fudic.json">
-<pre><code>"deploy": &#123; "target": "cloudflare", "group": "shop" &#125;</code></pre>
+<pre translate="no"><code>"deploy": &#123; "target": "cloudflare", "group": "shop" &#125;</code></pre>
 </ui-code>
 
 <p>Cada app del grupo va bajo su <code>base</code> de Vite. El runtime de Fudic va una sola vez en <code>/_fudic/</code>, en la raíz del origen, con el de todas las apps que se publican juntas. Dos grupos que comparten dominio se publican a la vez, con <code>fudic deploy</code> desde la carpeta que los contiene, y cada uno lleva el runtime de los dos.</p>
@@ -116,4 +115,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/http-equiv" target="_blank" rel="noopener"><code>&lt;meta http-equiv&gt;</code></a>: la CSP dentro de la página.</li>
 </ul>
 
-@render pager(prev: "/docs/vite/build", prevTitle: "El build y la preview", next: "/docs/deploy/connectors", nextTitle: "Conectores")
+@render pager(prev: "/docs/vite/build", prevTitle: @t("El build y la preview"), next: "/docs/deploy/connectors", nextTitle: @t("Conectores"))

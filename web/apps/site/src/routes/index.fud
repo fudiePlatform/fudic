@@ -5,7 +5,6 @@
 <head>
   <title>Fudic: lo que aprendes es la web, no Fudic</title>
   <meta name="description" content="Fudic es un framework de componentes web estándar pintados en el servidor: 100 en Lighthouse en móvil y escritorio, la seguridad del navegador puesta de serie y un MCP para que tu LLM lo escriba contigo.">
-  <link rel="canonical" href="https://fudic.dev/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Fudic: lo que aprendes es la web, no Fudic">
   <meta property="og:description" content="Componentes web estándar pintados en el servidor: 100 en Lighthouse, seguridad de serie y un MCP para tu LLM.">
@@ -42,7 +41,7 @@
   <div class="panes">
     <div class="pane">
       <div class="pane-head"><span class="file">myapp-counter.fud</span><span class="who">Lo que escribes</span></div>
-<pre><code><span class="at">@@code</span> {
+<pre translate="no"><code><span class="at">@@code</span> {
   <span class="at">import</span> { signal } <span class="at">from</span> <span class="str">"@@fudic/core"</span>;
 
   <span class="at">const</span> n = signal(<span class="str">0</span>);
@@ -62,7 +61,7 @@
     </div>
     <div class="pane">
       <div class="pane-head"><span class="file">GET /</span><span class="who painted">Pintado sin JavaScript</span></div>
-<pre><code>&lt;myapp-counter&gt;
+<pre translate="no"><code>&lt;myapp-counter&gt;
   &lt;template shadowrootmode=<span class="str">"open"</span>
             shadowrootadoptedstylesheets=<span class="str">"base myapp-counter"</span>&gt;
     &lt;button&gt;+1&lt;/button&gt;

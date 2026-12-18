@@ -6,7 +6,6 @@
 <head>
   <title>fudic_read · Fudic</title>
   <meta name="description" content="fudic_read, la herramienta del MCP de Fudic: un fichero, con sus números de línea. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/read">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_read · Fudic">
   <meta property="og:description" content="fudic_read, la herramienta del MCP de Fudic: un fichero, con sus números de línea. Sus argumentos y una llamada real con su respuesta.">
@@ -48,11 +47,11 @@
 <h2 id="example">Ejemplo</h2>
 
 <ui-code>
-<pre><code>fudic_read &#123; "path": "src/routes/index.fud" &#125;</code></pre>
+<pre translate="no"><code>fudic_read &#123; "path": "src/routes/index.fud" &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "path": "src/routes/index.fud",
   "lines": "1-7",
   "total": 7,
@@ -62,4 +61,4 @@
 &#125;</code></pre>
 </ui-code>
 
-@render pager(prev: "/mcp/tools/files", prevTitle: "fudic_files", next: "/mcp/tools/write", nextTitle: "fudic_write")
+@render pager(prev: "/mcp/tools/files", prevTitle: @t("fudic_files"), next: "/mcp/tools/write", nextTitle: @t("fudic_write"))

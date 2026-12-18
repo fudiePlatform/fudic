@@ -7,7 +7,6 @@
 <head>
   <title>Proveedores en el servidor, por petición · Tutoriales de Fudic</title>
   <meta name="description" content="Construye un servicio de Fudic con un valor que publica el load, comprueba con dos peticiones a la vez que cada una tiene su instancia, y que el navegador construye la suya con el mismo valor.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/server-di">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Proveedores en el servidor, por petición · Tutoriales de Fudic">
   <meta property="og:description" content="Una sesión por petición en el servidor, y la misma en el navegador, sin que viaje el objeto.">
@@ -54,14 +53,14 @@
 <p>Una sesión para toda la página, el contrato de la página de inicio con su <code>load</code> y el saludo, enlazado desde esa página:</p>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g service session
 npx fudic g api src/routes/index.fud
 npx fudic g component hello --in src/routes/index.fud</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created service Session in src/services/
+<pre class="output" translate="no"><code>Created service Session in src/services/
   session.service.ts         class Session, registered in the root: inject(Session) anywhere
   session.service.test.ts    unit test
 
@@ -74,7 +73,7 @@ npx fudic g component hello --in src/routes/index.fud</code></pre>
 <p>La sesión no recibe el nombre por constructor: lo pide con <code>inject</code> a un token, el valor con nombre que el servidor publica. Si nadie lo publica, es <code>guest</code>:</p>
 
 <ui-code .path="src/services/session.service.ts">
-<pre><code>import &#123; inject, Service, token &#125; from '@@fudic/di';
+<pre translate="no"><code>import &#123; inject, Service, token &#125; from '@@fudic/di';
 
 // The name the server publishes for each request: the browser builds its Session from it.
 export const USER = token&lt;string&gt;('user');
@@ -89,13 +88,13 @@ Service(Session);</code></pre>
 <p>El <code>load</code> lee el nombre de la URL, espera un segundo, como si consultara una base de datos, y lo publica bajo <code>USER</code>. Es <code>ssr</code> porque cambia en cada petición:</p>
 
 <ui-code .path="src/routes/index.fudapi">
-<pre><code># The data of the page, read on the server: its handler is in src/server/routes/index.ts.
+<pre translate="no"><code># The data of the page, read on the server: its handler is in src/server/routes/index.ts.
 load ssr
   user  str</code></pre>
 </ui-code>
 
 <ui-code .path="src/server/routes/index.ts">
-<pre><code>import &#123; publish &#125; from '@@fudic/di';
+<pre translate="no"><code>import &#123; publish &#125; from '@@fudic/di';
 import &#123; load &#125; from 'fudic:routes/index';
 import &#123; USER &#125; from '../../services/session.service';
 
@@ -110,7 +109,7 @@ load.handle(async (ctx) =&gt; &#123;
 <p>El saludo pide la sesión:</p>
 
 <ui-code .path="src/components/myapp-hello/myapp-hello.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
   import &#123; inject &#125; from "@@fudic/di";
   import &#123; Session &#125; from "../../services/session.service";
@@ -135,16 +134,16 @@ load.handle(async (ctx) =&gt; &#123;
 <p>Escribe el saludo en la página, debajo del título:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;myapp-hello&gt;&lt;/myapp-hello&gt;</code></pre>
+<pre translate="no"><code>&lt;myapp-hello&gt;&lt;/myapp-hello&gt;</code></pre>
 </ui-code>
 
 <p>Arranca <code>npx fudic dev</code> y pide la página como Ana:</p>
 
 <ui-code>
-<pre><code>curl -s -H "Accept: text/html" "http://localhost:5173/?user=Ana" | grep -o "&lt;p&gt;Hello[^&lt;]*&lt;/p&gt;"</code></pre>
+<pre translate="no"><code>curl -s -H "Accept: text/html" "http://localhost:5173/?user=Ana" | grep -o "&lt;p&gt;Hello[^&lt;]*&lt;/p&gt;"</code></pre>
 </ui-code>
 
-<pre class="output"><code>&lt;p&gt;Hello, Ana.&lt;/p&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;p&gt;Hello, Ana.&lt;/p&gt;</code></pre>
 
 <p><code>publish</code> llega después del <code>await</code>, y aun así la sesión lo encuentra: el contenedor de la petición la sigue a través de cada <code>await</code>.</p>
 
@@ -153,10 +152,10 @@ load.handle(async (ctx) =&gt; &#123;
 <p>En el servidor, cada petición tiene su propio contenedor raíz, donde viven sus instancias. Pide la página como Ana y como Luis a la vez:</p>
 
 <ui-code>
-<pre><code>curl -s --parallel --parallel-immediate -H "Accept: text/html" "http://localhost:5173/?user=Ana" "http://localhost:5173/?user=Luis" | grep -o "&lt;p&gt;Hello[^&lt;]*&lt;/p&gt;"</code></pre>
+<pre translate="no"><code>curl -s --parallel --parallel-immediate -H "Accept: text/html" "http://localhost:5173/?user=Ana" "http://localhost:5173/?user=Luis" | grep -o "&lt;p&gt;Hello[^&lt;]*&lt;/p&gt;"</code></pre>
 </ui-code>
 
-<pre class="output"><code>&lt;p&gt;Hello, Ana.&lt;/p&gt;
+<pre class="output" translate="no"><code>&lt;p&gt;Hello, Ana.&lt;/p&gt;
 &lt;p&gt;Hello, Luis.&lt;/p&gt;</code></pre>
 
 <p>Las dos respuestas llegan en algo más de un segundo, así que las dos peticiones esperaban a la vez, y cada una saludó a su visitante. El orden de las dos líneas puede cambiar.</p>
@@ -164,7 +163,7 @@ load.handle(async (ctx) =&gt; &#123;
 <p>Mira qué pasaría con una variable de módulo. Cambia el servicio y el <code>load</code> por estos, que están mal a propósito:</p>
 
 <ui-code .path="src/services/session.service.ts">
-<pre><code>import &#123; Service &#125; from '@@fudic/di';
+<pre translate="no"><code>import &#123; Service &#125; from '@@fudic/di';
 
 // Wrong on purpose: one variable for every request of the server.
 let current = 'guest';
@@ -180,7 +179,7 @@ Service(Session);</code></pre>
 </ui-code>
 
 <ui-code .path="src/server/routes/index.ts">
-<pre><code>import &#123; load &#125; from 'fudic:routes/index';
+<pre translate="no"><code>import &#123; load &#125; from 'fudic:routes/index';
 import &#123; setCurrent &#125; from '../../services/session.service';
 
 load.handle(async (ctx) =&gt; &#123;
@@ -193,7 +192,7 @@ load.handle(async (ctx) =&gt; &#123;
 
 <p>Repite el mismo <code>curl</code>:</p>
 
-<pre class="output"><code>&lt;p&gt;Hello, Luis.&lt;/p&gt;
+<pre class="output" translate="no"><code>&lt;p&gt;Hello, Luis.&lt;/p&gt;
 &lt;p&gt;Hello, Luis.&lt;/p&gt;</code></pre>
 
 <p>Ana recibe la página de Luis. Una variable de módulo la comparten todas las peticiones del proceso, y la de Luis escribió encima mientras la de Ana esperaba. Puede salir Ana dos veces: gana la última que llega. Vuelve a poner los dos ficheros del paso 2.</p>
@@ -202,12 +201,12 @@ load.handle(async (ctx) =&gt; &#123;
 
 <p>Abre <code>http://localhost:5173/?user=Ana</code> y pulsa <strong>Wave</strong>:</p>
 
-<pre class="output"><code>Hello, Ana.
+<pre class="output" translate="no"><code>Hello, Ana.
 Ana waved from the browser.</code></pre>
 
 <p>La sesión del navegador también se llama Ana, y nadie le pasó el objeto del servidor. Abre el código fuente con <kbd>Ctrl</kbd>+<kbd>U</kbd>. Al final está lo que se publicó, con el nombre del token como clave:</p>
 
-<pre class="output"><code>&lt;script type="application/json" id="fud-di"&gt;&#123;"user":"Ana"&#125;&lt;/script&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;script type="application/json" id="fud-di"&gt;&#123;"user":"Ana"&#125;&lt;/script&gt;</code></pre>
 
 <ul>
   <li><strong>Viajan valores, no instancias.</strong> El navegador construye su propia sesión, y su <code>inject(USER)</code> encuentra el valor que publicó el servidor.</li>
@@ -221,4 +220,4 @@ Ana waved from the browser.</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/server-di" target="_blank" rel="noopener">la solución de Proveedores en el servidor, por petición, en GitHub</a>. Compara tu <code>session.service.ts</code> y tu <code>src/server/routes/index.ts</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/providers", prevTitle: "Un servicio compartido por quien no se ve", next: "/tutorials/two-languages", nextTitle: "Tu app en dos idiomas")
+@render pager(prev: "/tutorials/providers", prevTitle: @t("Un servicio compartido por quien no se ve"), next: "/tutorials/two-languages", nextTitle: @t("Tu app en dos idiomas"))

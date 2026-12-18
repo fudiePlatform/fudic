@@ -4,7 +4,6 @@
 <head>
   <title>Tutoriales de Fudic: aprende haciéndolo</title>
   <meta name="description" content="Tutoriales de Fudic de principiante a avanzado: cada uno con su objetivo, unos pocos pasos con la CLI y el proyecto terminado en GitHub.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tutoriales de Fudic: aprende haciéndolo">
   <meta property="og:description" content="De principiante a avanzado: un objetivo, unos pocos pasos con la CLI y el proyecto terminado.">

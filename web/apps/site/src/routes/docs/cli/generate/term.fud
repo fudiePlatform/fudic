@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate term · Fudic</title>
   <meta name="description" content="fudic generate term escribe un paso propio para los criterios .fudspec. Todas sus opciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate/term">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate term · Fudic">
   <meta property="og:description" content="fudic generate term escribe un paso propio para los criterios .fudspec. Todas sus opciones.">
@@ -36,7 +35,7 @@
 <p>Escribe en <code>fudic/terms/&lt;kind&gt;/&lt;name&gt;.js</code> un paso propio para los criterios <code>.fudspec</code>. Sirve para decir lo que los pasos de serie no dicen.</p>
 
 <ui-code>
-<pre><code>fudic generate term &lt;kind&gt; &lt;name&gt;</code></pre>
+<pre translate="no"><code>fudic generate term &lt;kind&gt; &lt;name&gt;</code></pre>
 </ui-code>
 
 <p>Su alias es <code>fudic g t</code>.</p>
@@ -72,7 +71,7 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g term then cart-has --param count:number
+<pre translate="no"><code>fudic g term then cart-has --param count:number
 fudic g t when log-in</code></pre>
 </ui-code>
 
@@ -81,7 +80,7 @@ fudic g t when log-in</code></pre>
 <p>El paso que escribe <code>fudic g term then cart-has --param count:number</code>:</p>
 
 <ui-code>
-<pre><code>export const meta = &#123;
+<pre translate="no"><code>export const meta = &#123;
   name: 'cart-has',
   block: 'then',
   params: [
@@ -101,4 +100,4 @@ export async function run(ctx, &#123; count &#125;) &#123;
   <li><a href="/docs/terms/anatomy">Referencia de un término</a>: <code>meta</code>, <code>run</code> y <code>ctx</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/cli/generate/flow", prevTitle: "fudic generate flow", next: "/docs/cli/generate/api", nextTitle: "fudic generate api")
+@render pager(prev: "/docs/cli/generate/flow", prevTitle: @t("fudic generate flow"), next: "/docs/cli/generate/api", nextTitle: @t("fudic generate api"))

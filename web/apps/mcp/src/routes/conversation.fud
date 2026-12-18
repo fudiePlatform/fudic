@@ -6,7 +6,6 @@
 <head>
   <title>Una conversación de principio a fin · Fudic</title>
   <meta name="description" content="Una conversación real con un agente que no sabía nada de Fudic: de pedir tres componentes a tener el primero, un botón, aprobado y terminado con el MCP de Fudic.">
-  <link rel="canonical" href="https://fudic.dev/mcp/conversation">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Una conversación de principio a fin · Fudic">
   <meta property="og:description" content="Una conversación real con el MCP de Fudic, de la petición al primer componente terminado.">
@@ -51,7 +50,7 @@
 <p>El modelo propuso cinco props, entre ellas la variante, el tamaño y si el botón está deshabilitado, y nueve criterios. Estos son dos de ellos:</p>
 
 <ui-code>
-<pre><code># An out-of-stock product cannot be added: the button is there, it can be read, and it does not respond.
+<pre translate="no"><code># An out-of-stock product cannot be added: the button is there, it can be read, and it does not respond.
 criterion out-of-stock-does-not-respond
   given
     props disabled
@@ -117,7 +116,7 @@ criterion can-be-tapped-with-a-finger
 <p>El modelo apuntó el aspecto, documentó el botón y lo marcó como terminado. El historial del botón guarda la conversación entera:</p>
 
 <ui-code>
-<pre><code>2026-11-23T20:01Z 2f3a378 started     by agent  "A button for the shop: …"
+<pre translate="no"><code>2026-11-23T20:01Z 2f3a378 started     by agent  "A button for the shop: …"
 2026-11-23T20:11Z 2f3a378 approved    by Pedro-Hurtado  spec 9 hash 78d405c0391d
 2026-11-23T20:16Z 2f3a378 tests       broken 0/8  hash f30f8f283e41
 2026-11-23T20:17Z 2f3a378 tests       broken 0/8  hash 945afa51a450
@@ -138,4 +137,4 @@ criterion can-be-tapped-with-a-finger
 
 <p>La persona escribió seis mensajes en una hora y tomó tres decisiones: aprobó los criterios, aprobó el criterio reescrito y aprobó el aspecto. El resto lo hizo el modelo.</p>
 
-@render pager(prev: "/mcp/fudic", prevTitle: "Qué es Fudic", next: "/mcp/connect", nextTitle: "Desde un agente")
+@render pager(prev: "/mcp/fudic", prevTitle: @t("Qué es Fudic"), next: "/mcp/connect", nextTitle: @t("Desde un agente"))

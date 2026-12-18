@@ -8,7 +8,6 @@
 <head>
   <title>Crear un snippet · Tutoriales de Fudic</title>
   <meta name="description" content="Declara un snippet de Fudic en una página, pásale valores de la página con &#64; y llévalo a un fichero propio con fudic g snippet para usarlo desde cualquier página.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/snippets">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Crear un snippet · Tutoriales de Fudic">
   <meta property="og:description" content="Un snippet declarado en la página, con valores de la página, y compartido en su propio fichero.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -65,7 +64,7 @@ npx fudic dev</code></pre>
 <p>Un snippet es un trozo de markup con nombre y parámetros, para no repetirlo. Sustituye la página de inicio por esta:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 
 &lt;head&gt;
   &lt;title&gt;Home&lt;/title&gt;
@@ -86,7 +85,7 @@ npx fudic dev</code></pre>
 
 <p>Guarda y abre el código fuente con Ctrl+U. La lista llega así, ordenada aquí para leerla mejor:</p>
 
-<pre class="output"><code>&lt;h1&gt;Home&lt;/h1&gt;
+<pre class="output" translate="no"><code>&lt;h1&gt;Home&lt;/h1&gt;
 &lt;dl&gt;
   &lt;dt&gt;Plan&lt;/dt&gt; &lt;dd&gt;Basic&lt;/dd&gt;
   &lt;dt&gt;Users&lt;/dt&gt; &lt;dd&gt;Up to 5&lt;/dd&gt;
@@ -102,7 +101,7 @@ npx fudic dev</code></pre>
 <p>Añade un precio al <code>@@code</code> y una tercera fila que lo use:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 
 @@code &#123;
   const price = "$9 a month";
@@ -110,12 +109,12 @@ npx fudic dev</code></pre>
 </ui-code>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>  @@render row("Price", price)</code></pre>
+<pre translate="no"><code>  @@render row("Price", price)</code></pre>
 </ui-code>
 
 <p>Al guardar, la terminal de <code>fudic dev</code> lo rechaza:</p>
 
-<pre class="output"><code>  my-app   src/routes/index.fud:16:24 - error FUD0894: an argument that reads the scope is written with `@@`, as a prop is: `@@name`, `@@a.b` or `@@( … )`; only a literal goes bare
+<pre class="output" translate="no"><code>  my-app   src/routes/index.fud:16:24 - error FUD0894: an argument that reads the scope is written with `@@`, as a prop is: `@@name`, `@@a.b` or `@@( … )`; only a literal goes bare
   my-app     16    @@render row("Price", price)
   my-app                                ─────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD0894
@@ -124,7 +123,7 @@ npx fudic dev</code></pre>
 <p>Un texto fijo, como <code>"Price"</code>, se pasa tal cual. Un valor de la página se pasa con <code>@@</code> delante, como en el resto de la plantilla. En el editor, la bombilla lo corrige con «Write @@price»:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>  @@render row("Price", @@price)</code></pre>
+<pre translate="no"><code>  @@render row("Price", @@price)</code></pre>
 </ui-code>
 
 <p>Y la lista gana su tercera fila, <code>Price</code> con <code>$9 a month</code>.</p>
@@ -134,10 +133,10 @@ npx fudic dev</code></pre>
 <p>Un snippet declarado en una página solo lo usa esa página. Para usarlo desde cualquiera, va en un fichero de snippets. Créalo con la CLI:</p>
 
 <ui-code>
-<pre><code>npx fudic g snippet ui row</code></pre>
+<pre translate="no"><code>npx fudic g snippet ui row</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created snippet row in src/snippets/ui.fud
+<pre class="output" translate="no"><code>Created snippet row in src/snippets/ui.fud
 
   ui.fud                  the snippet file
   ui.test.ts              unit test               fudic test
@@ -149,7 +148,7 @@ Use it from a page of src/routes
 <p>Lleva a <code>ui.fud</code> el snippet de la página, en lugar del que generó la CLI:</p>
 
 <ui-code .path="src/snippets/ui.fud">
-<pre><code>@@snippet row(label: string, value: string) &#123;
+<pre translate="no"><code>@@snippet row(label: string, value: string) &#123;
   &lt;dt&gt;@@label&lt;/dt&gt;
   &lt;dd&gt;@@value&lt;/dd&gt;
 &#125;</code></pre>
@@ -158,7 +157,7 @@ Use it from a page of src/routes
 <p>En la página, quita la declaración y enlaza el fichero con <code>&lt;link rel="snippet"&gt;</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="snippet" href="../snippets/ui.fud"&gt;
 
 @@code &#123;
@@ -183,7 +182,7 @@ Use it from a page of src/routes
 <p>El test que generó la CLI busca el <code>.row</code> del snippet de muestra. Cámbialo para que pruebe el tuyo, y <code>npx fudic test</code> pasa:</p>
 
 <ui-code .path="src/snippets/ui.test.ts">
-<pre><code>import &#123; expect, test &#125; from 'vitest';
+<pre translate="no"><code>import &#123; expect, test &#125; from 'vitest';
 import &#123; renderSnippet &#125; from '@@fudic/testing';
 
 test('row renders the label and the value', async () =&gt; &#123;
@@ -203,4 +202,4 @@ test('row renders the label and the value', async () =&gt; &#123;
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/snippets" target="_blank" rel="noopener">la solución de Crear un snippet, en GitHub</a>. Compara tu <code>ui.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/slots", prevTitle: "Contenido por slot", next: "/tutorials/attributes-and-classes", nextTitle: "Atributos, propiedades y clases")
+@render pager(prev: "/tutorials/slots", prevTitle: @t("Contenido por slot"), next: "/tutorials/attributes-and-classes", nextTitle: @t("Atributos, propiedades y clases"))

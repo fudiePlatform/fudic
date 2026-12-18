@@ -6,7 +6,6 @@
 <head>
   <title>El workbench · Fudic</title>
   <meta name="description" content="El workbench de Fudic: Ctrl+K V abre junto al editor un componente con sus criterios, que se ejecutan en un navegador de verdad en cada guardado. Capturas, esperado contra obtenido, y Live para tocarlo.">
-  <link rel="canonical" href="https://fudic.dev/docs/testing/workbench">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El workbench · Fudic">
   <meta property="og:description" content="Un componente y sus criterios, en verde o en rojo en cada guardado.">
@@ -47,7 +46,7 @@
 <p>A <code>app-tabs</code> le añadimos un criterio: la pestaña que eliges tiene que decir que es la elegida.</p>
 
 <ui-code>
-<pre><code>criterion marks-the-tab
+<pre translate="no"><code>criterion marks-the-tab
   when
     click role:tab/"Tab B"
   then
@@ -70,7 +69,7 @@
 <p>El arreglo va en el componente: cada pestaña dice si es la elegida.</p>
 
 <ui-code>
-<pre><code>&lt;button role="tab" aria-selected=@@(active() === 0 ? "true" : "false") @@click=@@pickA&gt;Tab A&lt;/button&gt;
+<pre translate="no"><code>&lt;button role="tab" aria-selected=@@(active() === 0 ? "true" : "false") @@click=@@pickA&gt;Tab A&lt;/button&gt;
 &lt;button role="tab" aria-selected=@@(active() === 1 ? "true" : "false") @@click=@@pickB&gt;Tab B&lt;/button&gt;</code></pre>
 </ui-code>
 
@@ -104,4 +103,4 @@
   <li><strong>El workbench no abre un layout</strong> ni una ruta sin su <code>.fudspec</code>: <a href="/docs/reference/diagnostics/FUD0970"><code>FUD0970</code></a>. Sin navegador, <a href="/docs/reference/diagnostics/FUD0975"><code>FUD0975</code></a>.</li>
 </ul>
 
-@render pager(prev: "/docs/testing", prevTitle: "Criterios", next: "/docs/testing/pages-and-flows", nextTitle: "Páginas y flujos")
+@render pager(prev: "/docs/testing", prevTitle: @t("Criterios"), next: "/docs/testing/pages-and-flows", nextTitle: @t("Páginas y flujos"))

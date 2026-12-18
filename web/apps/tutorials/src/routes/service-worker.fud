@@ -7,7 +7,6 @@
 <head>
   <title>Arrancar el service worker · Tutoriales de Fudic</title>
   <meta name="description" content="Construye una app de Fudic, mira en Chrome su service worker y sus cachés, y comprueba que la segunda visita a una página ya no sale del servidor.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/service-worker">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Arrancar el service worker · Tutoriales de Fudic">
   <meta property="og:description" content="El service worker de Fudic en marcha: dónde verlo, qué guarda y cómo se renueva con cada build.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app y una segunda página</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g sw
 npx fudic g page about</code></pre>
@@ -61,14 +60,14 @@ npx fudic g page about</code></pre>
 
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Un service worker es un script estándar que el navegador instala para un sitio y que se pone entre la página y la red. Una app nueva no lo trae, y <code>fudic g sw</code> se lo añade:</p>
 
-<pre class="output"><code>Service Worker for my-app
+<pre class="output" translate="no"><code>Service Worker for my-app
   sw.json     what it caches
   sw.headers  the headers of /fudic-sw.js
   the build emits /fudic-sw.js and every page registers it</code></pre>
 
 <p>Basta con que exista <code>sw.json</code> para activarlo. Con <code>fudic new my-app --sw</code> la app habría nacido con los dos ficheros. Este es <code>sw.json</code>:</p>
 
-<pre class="output"><code>&#123;
+<pre class="output" translate="no"><code>&#123;
   "shell": [],
   "resources": &#123;
     "assets": &#123;
@@ -88,13 +87,13 @@ npx fudic g page about</code></pre>
 <p>Con <code>"dev": "off"</code>, <code>fudic dev</code> no lo registra, para que lo que ves sea siempre lo último que guardaste. Para verlo, construye la app y sírvela:</p>
 
 <ui-code>
-<pre><code>npx fudic build
+<pre translate="no"><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
 <p>Entre los ficheros del build están el propio service worker y el código de cada página, que él usará para pintarlas:</p>
 
-<pre class="output"><code>dist/sw/c/_layout-4164c81a.js                         0.92 kB
+<pre class="output" translate="no"><code>dist/sw/c/_layout-4164c81a.js                         0.92 kB
 dist/sw/c/index-4164c81a.js                           3.44 kB
 dist/sw/c/about-4164c81a.js                           3.44 kB
 dist/fudic-sw.js                                     25.19 kB</code></pre>
@@ -110,7 +109,7 @@ dist/fudic-sw.js                                     25.19 kB</code></pre>
   <li><strong>En Almacenamiento en caché</strong> (Cache storage) hay cinco cachés:</li>
 </ul>
 
-<pre class="output"><code>shell-my-app-4164c81a
+<pre class="output" translate="no"><code>shell-my-app-4164c81a
 fudic-runtime-0.0.1-d11c6430
 routes-my-app-4164c81a
 pages-my-app-4164c81a
@@ -131,7 +130,7 @@ data-my-app-4164c81a</code></pre>
 <p>Cambia el título de la página, sin parar <code>fudic preview</code>:</p>
 
 <ui-code .path="src/routes/about.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 
 &lt;head&gt;
   &lt;title&gt;About&lt;/title&gt;
@@ -143,7 +142,7 @@ data-my-app-4164c81a</code></pre>
 <p>Y construye otra vez, en otra terminal:</p>
 
 <ui-code>
-<pre><code>npx fudic build</code></pre>
+<pre translate="no"><code>npx fudic build</code></pre>
 </ui-code>
 
 <p>El código de cada página sale ahora con otro id, <code>about-a2ed126a.js</code>. Recarga <code>/about</code>. Sigue diciendo About: esa recarga la ha atendido el service worker de antes, y es al cargar cuando el navegador descubre que hay uno nuevo y lo instala. Recarga otra vez y sale About us.</p>
@@ -154,4 +153,4 @@ data-my-app-4164c81a</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/service-worker" target="_blank" rel="noopener">la solución de Arrancar el service worker, en GitHub</a>. Compara tu <code>src/routes/about.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/plurals-and-formats", prevTitle: "Plurales, moneda y t()", next: "/tutorials/offline", nextTitle: "Funcionar sin red: estrategias de caché")
+@render pager(prev: "/tutorials/plurals-and-formats", prevTitle: @t("Plurales, moneda y t()"), next: "/tutorials/offline", nextTitle: @t("Funcionar sin red: estrategias de caché"))

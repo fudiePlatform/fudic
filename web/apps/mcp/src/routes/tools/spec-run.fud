@@ -6,7 +6,6 @@
 <head>
   <title>fudic_spec_run · Fudic</title>
   <meta name="description" content="fudic_spec_run, la herramienta del MCP de Fudic: los criterios de los .fudspec, en un navegador. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/spec-run">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_spec_run · Fudic">
   <meta property="og:description" content="fudic_spec_run, la herramienta del MCP de Fudic: los criterios de los .fudspec, en un navegador. Sus argumentos y una llamada real con su respuesta.">
@@ -49,11 +48,11 @@
 <h2 id="example">Ejemplo</h2>
 
 <ui-code>
-<pre><code>fudic_spec_run &#123; "spec": "shop-button" &#125;</code></pre>
+<pre translate="no"><code>fudic_spec_run &#123; "spec": "shop-button" &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "summary": &#123;
     "pass": 1,
     "fail": 0,
@@ -67,4 +66,4 @@
 &#125;</code></pre>
 </ui-code>
 
-@render pager(prev: "/mcp/tools/test", prevTitle: "fudic_test", next: "/mcp/tools/call", nextTitle: "fudic_call")
+@render pager(prev: "/mcp/tools/test", prevTitle: @t("fudic_test"), next: "/mcp/tools/call", nextTitle: @t("fudic_call"))

@@ -6,7 +6,6 @@
 <head>
   <title>fudic_contract · Fudic</title>
   <meta name="description" content="fudic_contract, la herramienta del MCP de Fudic: lo que pide implementar un .fudapi, y un esqueleto. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/contract">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_contract · Fudic">
   <meta property="og:description" content="fudic_contract, la herramienta del MCP de Fudic: lo que pide implementar un .fudapi, y un esqueleto. Sus argumentos y una llamada real con su respuesta.">
@@ -48,11 +47,11 @@
 <p>Con la función <code>search</code> recién declarada y sin handler:</p>
 
 <ui-code>
-<pre><code>fudic_contract &#123; "id": "routes/products" &#125;</code></pre>
+<pre translate="no"><code>fudic_contract &#123; "id": "routes/products" &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "id": "routes/products",
   "handlers": [
     &#123;
@@ -86,4 +85,4 @@
 &#125;</code></pre>
 </ui-code>
 
-@render pager(prev: "/mcp/tools/describe", prevTitle: "fudic_describe", next: "/mcp/tools/test", nextTitle: "fudic_test")
+@render pager(prev: "/mcp/tools/describe", prevTitle: @t("fudic_describe"), next: "/mcp/tools/test", nextTitle: @t("fudic_test"))

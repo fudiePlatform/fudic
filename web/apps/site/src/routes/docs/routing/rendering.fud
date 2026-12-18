@@ -6,7 +6,6 @@
 <head>
   <title>Cuándo se pinta: los modos · Fudic</title>
   <meta name="description" content="Los tres modos de una página de Fudic: ssg se pinta en el build, ssr en el servidor en cada petición y sw en el navegador, con su Service Worker. Cuál elegir y cuál se usa si no se declara.">
-  <link rel="canonical" href="https://fudic.dev/docs/routing/rendering">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Cuándo se pinta: los modos · Fudic">
   <meta property="og:description" content="ssg, ssr y sw: dónde y cuándo se pinta cada página de Fudic.">
@@ -43,7 +42,7 @@
 <p>El modo se declara en la línea de <code>load</code> de su <code>.fudapi</code>:</p>
 
 <ui-code>
-<pre><code>load ssr
+<pre translate="no"><code>load ssr
   users  Person[]</code></pre>
 </ui-code>
 
@@ -76,7 +75,7 @@
 </ol>
 
 <ui-code>
-<pre><code>load sw ttl 5m cache-first
+<pre translate="no"><code>load sw ttl 5m cache-first
   posts  Post[]</code></pre>
 </ui-code>
 
@@ -113,7 +112,7 @@
 <h2 id="line">La línea de <code>load</code>, entera</h2>
 
 <ui-code>
-<pre><code>load [ssg|ssr|sw] [ttl &lt;duration&gt;] [&lt;policy&gt;] [page never|persist] [buffer &lt;bytes&gt;]</code></pre>
+<pre translate="no"><code>load [ssg|ssr|sw] [ttl &lt;duration&gt;] [&lt;policy&gt;] [page never|persist] [buffer &lt;bytes&gt;]</code></pre>
 </ui-code>
 
 <p><code>ttl</code>, la política y <code>page</code> son del <a href="/docs/service-worker/caching">Service Worker</a>. <code>buffer</code> es cuántos bytes junta el streaming antes de enviarlos.</p>
@@ -125,4 +124,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener"><code>Cache-Control</code></a>: por qué una respuesta privada no se guarda.</li>
 </ul>
 
-@render pager(prev: "/docs/routing/data", prevTitle: "Los datos de la página", next: "/docs/routing/error-page", nextTitle: "La página de error")
+@render pager(prev: "/docs/routing/data", prevTitle: @t("Los datos de la página"), next: "/docs/routing/error-page", nextTitle: @t("La página de error"))

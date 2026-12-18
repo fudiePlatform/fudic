@@ -7,7 +7,6 @@
 <head>
   <title>Tu primer paso propio en un .fudspec · Tutoriales de Fudic</title>
   <meta name="description" content="Un criterio con tres clics y un texto se convierte en adds 3 y shows 3: dos pasos propios creados con fudic g term, de diez líneas cada uno, que se reutilizan en el siguiente criterio.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/custom-terms">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Tu primer paso propio en un .fudspec · Tutoriales de Fudic">
   <meta property="og:description" content="Escribe el criterio como lo dirías, y crea los pasos que faltan.">
@@ -52,7 +51,7 @@
 <h2 id="criterion">1. Un contador y su criterio</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g component counter</code></pre>
 </ui-code>
@@ -60,7 +59,7 @@ npx fudic g component counter</code></pre>
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador. Escribe un contador con un botón que suma uno:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
 
   const &#123; start = 0 &#125; = props&lt;&#123; start?: number &#125;&gt;();
@@ -82,7 +81,7 @@ npx fudic g component counter</code></pre>
 <p>Un criterio dice qué tiene que pasar, y Fudic lo comprueba en un navegador de verdad. La CLI dejó uno al lado del componente. Cámbialo por este, que pulsa tres veces y mira el número:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fudspec">
-<pre><code>component myapp-counter
+<pre translate="no"><code>component myapp-counter
 
 criterion adds-three
   given
@@ -98,10 +97,10 @@ criterion adds-three
 <p><code>given</code> prepara el componente, con las props de <code>base</code>. <code>when</code> dice lo que hace el usuario y <code>then</code>, lo que debe verse. Cada línea es un paso, y <code>click</code> y <code>text</code> son dos de los que trae Fudic.</p>
 
 <ui-code>
-<pre><code>npx fudic spec</code></pre>
+<pre translate="no"><code>npx fudic spec</code></pre>
 </ui-code>
 
-<pre class="output"><code>myapp-counter
+<pre class="output" translate="no"><code>myapp-counter
   ✓ adds-three  7013 ms
 1 criteria · 1 pass · 0 fail · 0 error · 8.4 s · chrome</code></pre>
 
@@ -110,7 +109,7 @@ criterion adds-three
 <p>El criterio funciona, pero dice cómo está hecha la pantalla: tres clics en un botón y el texto de un <code>&lt;output&gt;</code>. Quien pidió el contador diría «suma 3 y enseña 3». Escríbelo así:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fudspec">
-<pre><code>component myapp-counter
+<pre translate="no"><code>component myapp-counter
 
 criterion adds-three
   given
@@ -123,7 +122,7 @@ criterion adds-three
 
 <p><code>fudic spec</code> no los conoce todavía:</p>
 
-<pre class="output"><code>myapp-counter
+<pre class="output" translate="no"><code>myapp-counter
   error FUD0940 unknown `when` term `adds`; `when` terms: [back, check, click, focus, forward, go, hover, offline, online, press, reload, select, set-attribute, type, uncheck, upload, wait] — …/my-app/src/components/myapp-counter/myapp-counter.fudspec:7:5
   error FUD0940 unknown `then` term `shows`; `then` terms: [attribute, called, checked, count, disabled, downloaded, enabled, focused, header, hidden, lists, min-height, min-width, not-reloaded, present, requests, sent, slotted, status, text, title, unchecked, url, value, visible] — …/my-app/src/components/myapp-counter/myapp-counter.fudspec:9:5
 1 criteria · 0 pass · 0 fail · 1 error · 1.0 s · chrome</code></pre>
@@ -133,13 +132,13 @@ criterion adds-three
 <h2 id="when">3. Crea el paso que actúa</h2>
 
 <ui-code>
-<pre><code>npx fudic g term when adds --param times:number</code></pre>
+<pre translate="no"><code>npx fudic g term when adds --param times:number</code></pre>
 </ui-code>
 
 <p>La CLI crea <code>fudic/terms/when/adds.js</code>. Un paso propio es eso, un fichero de JavaScript: <code>meta</code> dice cómo se escribe y <code>run</code>, qué hace. Rellénalo así:</p>
 
 <ui-code .path="fudic/terms/when/adds.js">
-<pre><code>export const meta = &#123;
+<pre translate="no"><code>export const meta = &#123;
   name: 'adds',
   block: 'when',
   params: [
@@ -168,13 +167,13 @@ export async function run(ctx, &#123; times &#125;) &#123;
 <h2 id="then">4. Crea el paso que comprueba</h2>
 
 <ui-code>
-<pre><code>npx fudic g term then shows --param count:number</code></pre>
+<pre translate="no"><code>npx fudic g term then shows --param count:number</code></pre>
 </ui-code>
 
 <p>Un paso de <code>then</code> mira la página y devuelve <code>pass</code>, si se cumple, y <code>evidence</code>, lo que esperaba frente a lo que encontró:</p>
 
 <ui-code .path="fudic/terms/then/shows.js">
-<pre><code>export const meta = &#123;
+<pre translate="no"><code>export const meta = &#123;
   name: 'shows',
   block: 'then',
   params: [
@@ -192,13 +191,13 @@ export async function run(ctx, &#123; count &#125;) &#123;
 
 <p>Ejecuta <code>npx fudic spec</code> y el criterio vuelve a pasar:</p>
 
-<pre class="output"><code>myapp-counter
+<pre class="output" translate="no"><code>myapp-counter
   ✓ adds-three  1333 ms
 1 criteria · 1 pass · 0 fail · 0 error · 2.5 s · chrome</code></pre>
 
 <p>Para ver qué pasa cuando no se cumple, cambia <code>count() + 1</code> por <code>count() + 2</code> en el componente y ejecútalo otra vez:</p>
 
-<pre class="output"><code>myapp-counter
+<pre class="output" translate="no"><code>myapp-counter
   ✗ adds-three  6480 ms
       then the counter shows 3
         expected  3
@@ -208,7 +207,7 @@ export async function run(ctx, &#123; count &#125;) &#123;
 <p>El fallo se lee con la frase de <code>describe</code> y con la <code>evidence</code> de tu paso. Deja el <code>+ 1</code> como estaba. Desde ahora, cada criterio nuevo del contador se escribe con tus dos pasos:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fudspec">
-<pre><code>criterion adds-ten
+<pre translate="no"><code>criterion adds-ten
   given
     props base
   when
@@ -217,7 +216,7 @@ export async function run(ctx, &#123; count &#125;) &#123;
     shows 10</code></pre>
 </ui-code>
 
-<pre class="output"><code>myapp-counter
+<pre class="output" translate="no"><code>myapp-counter
   ✓ adds-three  1430 ms
   ✓ adds-ten    1913 ms
 2 criteria · 2 pass · 0 fail · 0 error · 3.3 s · chrome</code></pre>
@@ -228,4 +227,4 @@ export async function run(ctx, &#123; count &#125;) &#123;
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/custom-terms" target="_blank" rel="noopener">la solución de Tu primer paso propio en un .fudspec, en GitHub</a>.</p>
 
-@render pager(prev: "/tutorials/form-tests", prevTitle: "Probar un formulario y sus reglas", next: "/tutorials/showcase", nextTitle: "Un showcase de cada componente")
+@render pager(prev: "/tutorials/form-tests", prevTitle: @t("Probar un formulario y sus reglas"), next: "/tutorials/showcase", nextTitle: @t("Un showcase de cada componente"))

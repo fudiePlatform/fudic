@@ -5,7 +5,6 @@
 <head>
   <title>Rutas por carpetas · Fudic</title>
   <meta name="description" content="Las rutas de Fudic salen de las carpetas: cada .fud de src/routes es una URL, con parámetros entre corchetes y la navegación estándar del navegador.">
-  <link rel="canonical" href="https://fudic.dev/docs/routing">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Rutas por carpetas · Fudic">
   <meta property="og:description" content="Cada .fud de src/routes es una URL, con parámetros entre corchetes.">
@@ -84,4 +83,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL_Pattern_API" target="_blank" rel="noopener">URL Pattern API</a>: la sintaxis <code>:name</code> de los patrones de ruta, en el estándar.</li>
 </ul>
 
-@render pager(prev: "/docs/server/running", prevTitle: "El servidor", next: "/docs/routing/data", nextTitle: "Los datos de la página")
+@render pager(prev: "/docs/server/running", prevTitle: @t("El servidor"), next: "/docs/routing/data", nextTitle: @t("Los datos de la página"))

@@ -6,7 +6,6 @@
 <head>
   <title>Eventos · Fudic</title>
   <meta name="description" content="Eventos en Fudic: handlers, $event y $value, delegación en listas y el bus de eventos.">
-  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/events">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Eventos · Fudic">
   <meta property="og:description" content="Handlers, $value, delegación en listas y el bus de eventos en Fudic.">
@@ -40,7 +39,7 @@
 <p><code>@@</code> delante del nombre de un evento lo conecta con una función de <code>@@code</code>:</p>
 
 <ui-code>
-<pre><code>&lt;button type="button" @@click=@@save&gt;Save&lt;/button&gt;
+<pre translate="no"><code>&lt;button type="button" @@click=@@save&gt;Save&lt;/button&gt;
 &lt;button type="button" @@click=@@remove(item.id)&gt;Delete&lt;/button&gt;
 &lt;input @@keydown=@@onKey($event)&gt;</code></pre>
 </ui-code>
@@ -59,7 +58,7 @@
 <p>En un <code>&lt;input&gt;</code>, un <code>&lt;select&gt;</code> o un <code>&lt;textarea&gt;</code>, <code>$value</code> es su valor, ya con su tipo:</p>
 
 <ui-code>
-<pre><code>&lt;input type="search" @@input=@@search($value)&gt;         @@* string *@@
+<pre translate="no"><code>&lt;input type="search" @@input=@@search($value)&gt;         @@* string *@@
 &lt;input type="checkbox" @@change=@@setActive($value)&gt;   @@* boolean *@@
 &lt;input type="number" @@input=@@setAge($value)&gt;         @@* number, or null if empty *@@</code></pre>
 </ui-code>
@@ -71,7 +70,7 @@
 <p>Un <code>@@click</code> dentro de un <code>@@foreach</code> pone un listener por fila. Es mejor <strong>delegar</strong>: un solo listener en la lista, y una marca en cada fila. Fudic te avisa si no lo haces (<a href="/docs/reference/diagnostics/FUD1380"><code>FUD1380</code></a>).</p>
 
 <ui-code>
-<pre><code>&lt;ul @@click=@@remove(task)&gt;
+<pre translate="no"><code>&lt;ul @@click=@@remove(task)&gt;
   @@foreach (const task of tasks()) key (task.id) &#123;
     &lt;li&gt;
       @@task.title
@@ -92,7 +91,7 @@
 <p>Para que un componente avise a su padre, se le pasa una función (<a href="/docs/template-syntax/components#function-prop">Componentes</a>). Para avisar a cualquiera de la página, está el bus: <code>emit</code> anuncia un evento y <code>bus:</code> lo recibe.</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; emit &#125; from "@@fudic/dom";
 
   function add(product: Product) &#123;
@@ -102,7 +101,7 @@
 </ui-code>
 
 <ui-code>
-<pre><code>&lt;span bus:cart-add=@@added&gt;Cart (@@items().length)&lt;/span&gt;</code></pre>
+<pre translate="no"><code>&lt;span bus:cart-add=@@added&gt;Cart (@@items().length)&lt;/span&gt;</code></pre>
 </ui-code>
 
 <ul>
@@ -121,4 +120,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent" target="_blank" rel="noopener"><code>CustomEvent</code></a>: eventos propios con un dato.</li>
 </ul>
 
-@render pager(prev: "/docs/template-syntax/attributes-and-properties", prevTitle: "Atributos y propiedades", next: "/docs/template-syntax/ref-and-raw", nextTitle: "ref y @raw")
+@render pager(prev: "/docs/template-syntax/attributes-and-properties", prevTitle: @t("Atributos y propiedades"), next: "/docs/template-syntax/ref-and-raw", nextTitle: @t("ref y @raw"))

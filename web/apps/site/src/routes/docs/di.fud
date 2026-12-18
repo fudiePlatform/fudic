@@ -7,7 +7,6 @@
 <head>
   <title>Servicios · Fudic</title>
   <meta name="description" content="Servicios en Fudic: una clase que varios componentes comparten sin pasarla por props, pedida con inject() y sin constructores con parámetros. Tokens para lo que no es una clase.">
-  <link rel="canonical" href="https://fudic.dev/docs/di">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Servicios · Fudic">
   <meta property="og:description" content="Una clase que varios componentes comparten, pedida con inject().">
@@ -42,7 +41,7 @@
 <p>Un servicio es una clase normal de TypeScript. <code>Service</code> la registra en la raíz, así que toda la página comparte una sola instancia:</p>
 
 <ui-code>
-<pre><code>import &#123; Service &#125; from "@@fudic/di";
+<pre translate="no"><code>import &#123; Service &#125; from "@@fudic/di";
 
 export class Logger &#123;
   readonly entries: string[] = [];
@@ -63,7 +62,7 @@ Service(Logger);</code></pre>
 <p>Un componente lo pide en su <code>@@code</code>:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; inject &#125; from "@@fudic/di";
   import &#123; Logger &#125; from "../../services/logger";
 
@@ -88,7 +87,7 @@ Service(Logger);</code></pre>
 <p>Dentro de un servicio, <code>inject()</code> va en un campo de la clase:</p>
 
 <ui-code>
-<pre><code>import &#123; inject, Service &#125; from "@@fudic/di";
+<pre translate="no"><code>import &#123; inject, Service &#125; from "@@fudic/di";
 import &#123; Logger &#125; from "./logger";
 
 export class Cart &#123;
@@ -110,7 +109,7 @@ Service(Cart);</code></pre>
 <p>Una URL, un número o una configuración no tienen clase con la que pedirlos. Se crea un token, que lleva su tipo:</p>
 
 <ui-code>
-<pre><code>import &#123; provide, token &#125; from "@@fudic/di";
+<pre translate="no"><code>import &#123; provide, token &#125; from "@@fudic/di";
 
 export const API_URL = token&lt;string&gt;("api-url");
 
@@ -133,4 +132,4 @@ provide(API_URL, () =&gt; "https://api.example.com");</code></pre>
   <li><strong><a href="/docs/reference/diagnostics/FUD0680"><code>FUD0680</code></a></strong> sale al compilar la página, en <code>fudic dev</code> y en el build, cuando un componente inyecta una clase que nadie registra: ni su módulo ni ningún componente por encima.</li>
 </ul>
 
-@render pager(prev: "/docs/i18n/urls", prevTitle: "Idiomas y URLs", next: "/docs/di/providers", nextTitle: "Dueños y subárboles")
+@render pager(prev: "/docs/i18n/urls", prevTitle: @t("Idiomas y URLs"), next: "/docs/di/providers", nextTitle: @t("Dueños y subárboles"))

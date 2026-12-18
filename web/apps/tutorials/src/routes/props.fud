@@ -7,7 +7,6 @@
 <head>
   <title>Pasar datos a un hijo · Tutoriales de Fudic</title>
   <meta name="description" content="Declara las props de un componente de Fudic, pásaselas desde la página y mira cómo avisa el editor cuando falta una o no encaja.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/props">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Pasar datos a un hijo · Tutoriales de Fudic">
   <meta property="og:description" content="Declara las props de un componente, pásaselas desde la página y deja que el editor las compruebe.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app</code></pre>
 </ui-code>
 
@@ -62,10 +61,10 @@ cd my-app</code></pre>
 <h2 id="generate">2. Genera el componente</h2>
 
 <ui-code>
-<pre><code>npx fudic g component alert --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component alert --in src/routes/index.fud</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created &lt;myapp-alert&gt; in src/components/myapp-alert/
+<pre class="output" translate="no"><code>Created &lt;myapp-alert&gt; in src/components/myapp-alert/
 
   myapp-alert.fud         the component
   myapp-alert.test.ts     unit test               fudic test
@@ -78,7 +77,7 @@ cd my-app</code></pre>
 <p>Arranca ahora la app, con el componente ya creado. Si <code>fudic dev</code> está en marcha mientras se genera, su comprobación de tipos no ve el fixture nuevo hasta que lo reinicias.</p>
 
 <ui-code>
-<pre><code>npx fudic dev</code></pre>
+<pre translate="no"><code>npx fudic dev</code></pre>
 </ui-code>
 
 <p>Abre <code>http://localhost:5173/</code> y deja la terminal a la vista. Al arrancar, la terminal avisa con <code>FUD0721</code> de que la página enlaza <code>&lt;myapp-alert&gt;</code> y aún no lo usa. El aviso desaparece en el paso 4.</p>
@@ -88,7 +87,7 @@ cd my-app</code></pre>
 <p>Sustituye el contenido del componente por este:</p>
 
 <ui-code .path="src/components/myapp-alert/myapp-alert.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   const &#123; text, tone = "info" &#125; = props&lt;&#123;
     /** What the alert says. */
     text: string;
@@ -128,7 +127,7 @@ cd my-app</code></pre>
 
 <p>Al guardar, la terminal de <code>fudic dev</code> marca el fixture:</p>
 
-<pre class="output"><code>  my-app   src/components/myapp-alert/myapp-alert.fixture.ts:5:3 - error TS2322: Type '&#123;&#125;' is not assignable to type '&#123; text: string; tone?: "info" | "danger"; &#125; &amp; &#123; readonly $content?: string; &#125;'.
+<pre class="output" translate="no"><code>  my-app   src/components/myapp-alert/myapp-alert.fixture.ts:5:3 - error TS2322: Type '&#123;&#125;' is not assignable to type '&#123; text: string; tone?: "info" | "danger"; &#125; &amp; &#123; readonly $content?: string; &#125;'.
   my-app     Property 'text' is missing in type '&#123;&#125;' but required in type '&#123; text: string; tone?: "info" | "danger"; &#125;'.
   my-app     5    base: &#123;&#125;,
   my-app          ────
@@ -137,7 +136,7 @@ cd my-app</code></pre>
 <p>El fixture que generó la CLI monta el aviso sin props, y ahora <code>text</code> es obligatoria. Dale un texto:</p>
 
 <ui-code .path="src/components/myapp-alert/myapp-alert.fixture.ts">
-<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+<pre translate="no"><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
 import type &#123; $Props &#125; from './myapp-alert.fud';
 
 export default &#123;
@@ -152,7 +151,7 @@ export default &#123;
 <p>La CLI ya enlazó el componente desde la página. Añade dos avisos debajo del título:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-alert/myapp-alert.fud"&gt;
 
 &lt;head&gt;
@@ -179,12 +178,12 @@ export default &#123;
 <p>Añade un tercer aviso sin texto:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;myapp-alert&gt;&lt;/myapp-alert&gt;</code></pre>
+<pre translate="no"><code>&lt;myapp-alert&gt;&lt;/myapp-alert&gt;</code></pre>
 </ui-code>
 
 <p>Al guardar, la terminal de <code>fudic dev</code> lo rechaza:</p>
 
-<pre class="output"><code>  my-app   src/routes/index.fud:12:2 - error FUD1154: &lt;myapp-alert&gt; needs the prop `text`
+<pre class="output" translate="no"><code>  my-app   src/routes/index.fud:12:2 - error FUD1154: &lt;myapp-alert&gt; needs the prop `text`
   my-app     12  &lt;myapp-alert&gt;&lt;/myapp-alert&gt;
   my-app          ───────────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD1154
@@ -193,12 +192,12 @@ export default &#123;
 <p>Falta <code>text</code>, que es obligatoria. En el editor, el tag sale subrayado, y la bombilla ofrece «Add the required props of &lt;myapp-alert&gt;», que escribe <code>.text=""</code>. Rellénalo, y prueba de paso un tono que el aviso no tiene:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;myapp-alert .text="Check your email." .tone="warning"&gt;&lt;/myapp-alert&gt;</code></pre>
+<pre translate="no"><code>&lt;myapp-alert .text="Check your email." .tone="warning"&gt;&lt;/myapp-alert&gt;</code></pre>
 </ui-code>
 
 <p>Ahora el texto está, pero <code>"warning"</code> no es uno de los tonos que acepta el aviso:</p>
 
-<pre class="output"><code>  my-app   src/routes/index.fud:12:41 - error TS2322: Type '"warning"' is not assignable to type '"info" | "danger"'.
+<pre class="output" translate="no"><code>  my-app   src/routes/index.fud:12:41 - error TS2322: Type '"warning"' is not assignable to type '"info" | "danger"'.
   my-app     12  &lt;myapp-alert .text="Check your email." .tone="warning"&gt;&lt;/myapp-alert&gt;
   my-app                                                 ────
   my-app   the typecheck failed: 1 error in 1 file</code></pre>
@@ -209,4 +208,4 @@ export default &#123;
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/props" target="_blank" rel="noopener">la solución de Pasar datos a un hijo, en GitHub</a>. Compara tu <code>myapp-alert.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/if-and-foreach", prevTitle: "Condiciones y listas", next: "/tutorials/slots", nextTitle: "Contenido por slot")
+@render pager(prev: "/tutorials/if-and-foreach", prevTitle: @t("Condiciones y listas"), next: "/tutorials/slots", nextTitle: @t("Contenido por slot"))

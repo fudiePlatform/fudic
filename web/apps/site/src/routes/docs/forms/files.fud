@@ -6,7 +6,6 @@
 <head>
   <title>Ficheros · Fudic</title>
   <meta name="description" content="Campos de fichero en un formulario de Fudic: sus reglas, cómo suben, los límites del servidor, el progreso de la subida y cómo se cancela.">
-  <link rel="canonical" href="https://fudic.dev/docs/forms/files">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Ficheros · Fudic">
   <meta property="og:description" content="Subir ficheros con un formulario de Fudic: reglas, límites, progreso y cancelación.">
@@ -41,7 +40,7 @@
 <p>Hay tres tipos: <code>file</code> (uno), <code>file?</code> (uno, opcional) y <code>file[]</code> (una lista). Sus reglas:</p>
 
 <ui-code>
-<pre><code>form personForm
+<pre translate="no"><code>form personForm
   avatar  file?
     accept "image/png, image/jpeg"  "It must be a PNG or a JPEG."
     max-size 2mb                     "At most &#123;n&#125;."</code></pre>
@@ -58,7 +57,7 @@
 <h2 id="bind">En la vista</h2>
 
 <ui-code>
-<pre><code>&lt;form control=@@attachForm form:=@@attach&gt;
+<pre translate="no"><code>&lt;form control=@@attachForm form:=@@attach&gt;
   &lt;label for="docs"&gt;Documents&lt;/label&gt;
   &lt;input id="docs" type="file" multiple control=@@attachForm.docs&gt;
   &lt;small error=@@attachForm.docs&gt;&lt;/small&gt;
@@ -79,7 +78,7 @@
 <p>Por defecto, el servidor acepta ficheros de hasta 10 MB y hasta 20 por llamada. Se cambia en <code>fudic.json</code>:</p>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "serve": &#123;
     "uploads": &#123; "maxFileSize": "50mb", "maxFiles": 10 &#125;
   &#125;
@@ -93,7 +92,7 @@
 <p>Mientras sube, <code>$progress()</code> dice cuánto lleva, y <code>$cancel()</code> corta la subida:</p>
 
 <ui-code>
-<pre><code>@@if (attachForm.$progress() !== null) &#123;
+<pre translate="no"><code>@@if (attachForm.$progress() !== null) &#123;
   &lt;progress aria-label="Uploading"
             value=@@(attachForm.$progress()?.loaded)
             max=@@(attachForm.$progress()?.total)&gt;&lt;/progress&gt;
@@ -111,4 +110,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress" target="_blank" rel="noopener"><code>&lt;progress&gt;</code></a>: la barra de progreso.</li>
 </ul>
 
-@render pager(prev: "/docs/forms/events", prevTitle: "Resultado y error", next: "/docs/forms/form-associated", nextTitle: "Controles form-associated")
+@render pager(prev: "/docs/forms/events", prevTitle: @t("Resultado y error"), next: "/docs/forms/form-associated", nextTitle: @t("Controles form-associated"))

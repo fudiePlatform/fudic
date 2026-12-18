@@ -6,7 +6,6 @@
 <head>
   <title>Dueños y subárboles · Fudic</title>
   <meta name="description" content="Dueños y subárboles en Fudic: un componente que hace provide() es el dueño de un servicio para todo lo que tiene debajo, sin hidratarse, y cada descendiente recibe su instancia.">
-  <link rel="canonical" href="https://fudic.dev/docs/di/providers">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Dueños y subárboles · Fudic">
   <meta property="og:description" content="Un componente que hace provide() es el dueño de un servicio para su subárbol.">
@@ -40,7 +39,7 @@
 <p>Dos carritos en la misma página, el de la compra y el de la lista de deseos, cada uno con sus líneas. Aquí <code>Cart</code> no lleva <code>Service</code>: lo provee cada componente que lo necesita para su parte de la página.</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; provide &#125; from "@@fudic/di";
   import &#123; Cart &#125; from "../../services/cart";
 
@@ -91,4 +90,4 @@
   <li><strong><a href="/docs/reference/diagnostics/FUD0684"><code>FUD0684</code></a></strong> sale al compilar la página, en <code>fudic dev</code> y en el build, cuando un componente provee el mismo token dos veces: la segunda reemplazaría a la primera.</li>
 </ul>
 
-@render pager(prev: "/docs/di", prevTitle: "Servicios", next: "/docs/di/server", nextTitle: "Servidor y navegador")
+@render pager(prev: "/docs/di", prevTitle: @t("Servicios"), next: "/docs/di/server", nextTitle: @t("Servidor y navegador"))

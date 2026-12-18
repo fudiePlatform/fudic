@@ -6,7 +6,6 @@
 <head>
   <title>Vienes de Vue · Fudic</title>
   <meta name="description" content="De Vue a Fudic: componentes de fichero único, el mismo &#64;click, provide e inject, y el shadow DOM en lugar de scoped. Cada concepto con su equivalente y su capítulo, lo que cambia y el mismo componente escrito en los dos.">
-  <link rel="canonical" href="https://fudic.dev/docs/coming-from/vue">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Vienes de Vue · Fudic">
   <meta property="og:description" content="Componentes de fichero único, reactividad, provide e inject y Nuxt, traducidos a Fudic.">
@@ -80,7 +79,7 @@
 <p>Un contador que empieza en el valor de una prop y avisa al pasar de diez. En Vue:</p>
 
 <ui-code .path="Counter.vue">
-<pre><code>&lt;script setup lang="ts"&gt;
+<pre translate="no"><code>&lt;script setup lang="ts"&gt;
 import &#123; computed, ref &#125; from "vue";
 
 const &#123; start = 0 &#125; = defineProps&lt;&#123; start?: number &#125;&gt;();
@@ -98,7 +97,7 @@ const many = computed(() =&gt; count.value &gt;= 10);
 <p>En Fudic:</p>
 
 <ui-code .path="src/components/myapp-counter/myapp-counter.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; computed, signal &#125; from "@@fudic/core";
 
   const &#123; start = 0 &#125; = props&lt;&#123; start?: number &#125;&gt;();
@@ -142,4 +141,4 @@ const many = computed(() =&gt; count.value &gt;= 10);
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::part" target="_blank" rel="noopener"><code>::part()</code></a>: dar estilo a un componente desde fuera, sin <code>:deep()</code>.</li>
 </ul>
 
-@render pager(prev: "/docs/coming-from/angular", prevTitle: "Vienes de Angular", next: "/docs/coming-from/web-components", nextTitle: "Vienes de Web Components")
+@render pager(prev: "/docs/coming-from/angular", prevTitle: @t("Vienes de Angular"), next: "/docs/coming-from/web-components", nextTitle: @t("Vienes de Web Components"))

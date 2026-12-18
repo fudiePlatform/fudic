@@ -6,7 +6,6 @@
 <head>
   <title>Servidor y navegador · Fudic</title>
   <meta name="description" content="Servicios en el servidor y en el navegador con Fudic: un contenedor por petición, valores que viajan con publish() en vez de instancias, y servicios falsos en las pruebas.">
-  <link rel="canonical" href="https://fudic.dev/docs/di/server">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Servidor y navegador · Fudic">
   <meta property="og:description" content="Un contenedor por petición, y valores que viajan en vez de instancias.">
@@ -45,7 +44,7 @@
 <p>En el servidor, un handler pide sus servicios con el mismo <code>inject()</code>:</p>
 
 <ui-code>
-<pre><code>import &#123; inject &#125; from "@@fudic/di";
+<pre translate="no"><code>import &#123; inject &#125; from "@@fudic/di";
 import &#123; search &#125; from "fudic:routes/users";
 import &#123; Users &#125; from "../services/users";
 
@@ -61,7 +60,7 @@ search.handle((ctx) =&gt; inject(Users).find(ctx.args.q));</code></pre>
 <p>El <code>Cart</code> del servidor pintó tres líneas. El del navegador nace vacío, y al primer cambio pintaría cero líneas. Para que nazca igual, el servidor publica bajo un token el valor con el que se construye:</p>
 
 <ui-code>
-<pre><code>export const LINES = token&lt;readonly string[]&gt;("lines");
+<pre translate="no"><code>export const LINES = token&lt;readonly string[]&gt;("lines");
 
 export class Cart &#123;
   readonly lines: string[] = [...(inject(LINES, &#123; optional: true &#125;) ?? [])];
@@ -70,7 +69,7 @@ export class Cart &#123;
 </ui-code>
 
 <ui-code>
-<pre><code>import &#123; publish &#125; from "@@fudic/di";
+<pre translate="no"><code>import &#123; publish &#125; from "@@fudic/di";
 import &#123; load &#125; from "fudic:routes/cart";
 import &#123; LINES &#125; from "../services/cart";
 
@@ -94,7 +93,7 @@ load.handle(() =&gt; &#123;
 <p>Un criterio del <code>.fudspec</code> puede cambiar un servicio por otro, sin tocar el código. El fixture, el fichero <code>.fixture.ts</code> que acompaña al flujo, da nombre a cada grupo de servicios:</p>
 
 <ui-code>
-<pre><code>import type &#123; FlowFixtures &#125; from "@@fudic/spec";
+<pre translate="no"><code>import type &#123; FlowFixtures &#125; from "@@fudic/spec";
 import &#123; Users &#125; from "../services/users";
 import &#123; MemoryUsers &#125; from "../services/memory-users";
 
@@ -109,7 +108,7 @@ export default &#123;
 </ui-code>
 
 <ui-code>
-<pre><code>flow sign-up
+<pre translate="no"><code>flow sign-up
 
 criterion signing-in-opens-the-account
   given
@@ -120,4 +119,4 @@ criterion signing-in-opens-the-account
 
 <p>El servicio de la prueba se registra en la raíz, en el servidor y en el navegador, y sustituye al que registra <code>Service</code>. <code>fudic spec</code> ejecuta el criterio en un navegador de verdad, y en VS Code el workbench (Ctrl+K V) lo repite en cada guardado.</p>
 
-@render pager(prev: "/docs/di/providers", prevTitle: "Dueños y subárboles", next: "/docs/performance", nextTitle: "Qué la hace rápida")
+@render pager(prev: "/docs/di/providers", prevTitle: @t("Dueños y subárboles"), next: "/docs/performance", nextTitle: @t("Qué la hace rápida"))

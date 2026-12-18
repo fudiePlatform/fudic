@@ -7,7 +7,6 @@
 <head>
   <title>El contrato .fudapi · Fudic</title>
   <meta name="description" content="El contrato .fudapi de Fudic: declara todo lo que una ruta o un componente necesita del servidor, para que el cliente solo llame a la función con sus datos y el servidor pueda escribirse en cualquier lenguaje.">
-  <link rel="canonical" href="https://fudic.dev/docs/server">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El contrato .fudapi · Fudic">
   <meta property="og:description" content="El cliente solo llama a la función con sus datos, y el servidor puede escribirse en cualquier lenguaje.">
@@ -48,7 +47,7 @@
 <p><strong>1. En el cliente no escribes nada más que la llamada.</strong> Llamas a la función con sus datos, como a cualquier función de TypeScript:</p>
 
 <ui-code>
-<pre><code>const people = await search(&#123; q: "mar" &#125;);   // Person[]</code></pre>
+<pre translate="no"><code>const people = await search(&#123; q: "mar" &#125;);   // Person[]</code></pre>
 </ui-code>
 
 <p>No escribes un <code>fetch</code>, ni una URL, ni cabeceras, ni cómo se serializan los datos, ni cómo se validan antes de salir, ni cómo se lee la respuesta o el error. Todo eso sale del contrato, y llega tipado al editor.</p>
@@ -62,7 +61,7 @@
 <p>Una página que lista personas y las busca. El contrato:</p>
 
 <ui-code>
-<pre><code># The data of the page.
+<pre translate="no"><code># The data of the page.
 load ssr
   users  Person[]
 
@@ -79,7 +78,7 @@ type Person
 <p>Quien lo cumple, en <code>src/server</code>:</p>
 
 <ui-code>
-<pre><code>import &#123; load, search &#125; from "fudic:routes/users";
+<pre translate="no"><code>import &#123; load, search &#125; from "fudic:routes/users";
 
 load.handle(() =&gt; (&#123; users: db.users.all() &#125;));
 search.handle((ctx) =&gt; db.users.find(ctx.args.q));</code></pre>
@@ -88,7 +87,7 @@ search.handle((ctx) =&gt; db.users.find(ctx.args.q));</code></pre>
 <p>Y la página, que lo enlaza con <code>&lt;link rel="server"&gt;</code> y lo usa sin importar nada:</p>
 
 <ui-code>
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="server" href="./users.fudapi"&gt;
 
 &lt;ul&gt;
@@ -167,4 +166,4 @@ search.handle((ctx) =&gt; db.users.find(ctx.args.q));</code></pre>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" target="_blank" rel="noopener">Fetch API</a>: lo que hace el navegador en cada llamada.</li>
 </ul>
 
-@render pager(prev: "/docs/styles/delivery", prevTitle: "Cómo llega el CSS", next: "/docs/server/types", nextTitle: "Tipos")
+@render pager(prev: "/docs/styles/delivery", prevTitle: @t("Cómo llega el CSS"), next: "/docs/server/types", nextTitle: @t("Tipos"))

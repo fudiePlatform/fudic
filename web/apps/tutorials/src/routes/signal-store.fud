@@ -7,7 +7,6 @@
 <head>
   <title>Un signal compartido · Tutoriales de Fudic</title>
   <meta name="description" content="Un store de Fudic: un signal declarado en un módulo, que comparten todos los componentes que lo importan.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/signal-store">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Un signal compartido · Tutoriales de Fudic">
   <meta property="og:description" content="Dos productos y una insignia que cuentan el mismo carrito, con un signal en un módulo.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -65,13 +64,13 @@ npx fudic dev</code></pre>
 <p>En otra terminal, dentro de <code>my-app</code>, genera el producto:</p>
 
 <ui-code>
-<pre><code>npx fudic g component product --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component product --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>Sustituye su contenido por este. Cada producto recibe su nombre por prop y cuenta sus clics en un signal:</p>
 
 <ui-code .path="src/components/myapp-product/myapp-product.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
 
   const &#123; name = "" &#125; = props&lt;&#123; name?: string &#125;&gt;();
@@ -94,7 +93,7 @@ npx fudic dev</code></pre>
 <p>Escribe dos productos en la página:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-product/myapp-product.fud"&gt;
 
 &lt;head&gt;
@@ -113,7 +112,7 @@ npx fudic dev</code></pre>
 <p>Crea un fichero TypeScript con el carrito:</p>
 
 <ui-code .path="src/stores/cart.ts">
-<pre><code>import &#123; computed, signal &#125; from "@@fudic/core";
+<pre translate="no"><code>import &#123; computed, signal &#125; from "@@fudic/core";
 
 export const items = signal&lt;readonly string[]&gt;([]);
 export const count = computed(() =&gt; items().length);
@@ -134,7 +133,7 @@ export function add(name: string): void &#123;
 <p>En el producto, cambia el signal propio por el del store:</p>
 
 <ui-code .path="src/components/myapp-product/myapp-product.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; add, count &#125; from "../../stores/cart";
 
   const &#123; name = "" &#125; = props&lt;&#123; name?: string &#125;&gt;();
@@ -152,13 +151,13 @@ export function add(name: string): void &#123;
 <p>El carrito suele estar en la cabecera, en un componente sin botones. Genera una insignia:</p>
 
 <ui-code>
-<pre><code>npx fudic g component badge --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component badge --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>Sustituye su contenido por este. Solo importa <code>count</code> y lo pinta:</p>
 
 <ui-code .path="src/components/myapp-badge/myapp-badge.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; count &#125; from "../../stores/cart";
 &#125;
 
@@ -172,7 +171,7 @@ export function add(name: string): void &#123;
 <p>Escríbela encima de los productos:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;h1&gt;Home&lt;/h1&gt;
+<pre translate="no"><code>&lt;h1&gt;Home&lt;/h1&gt;
 &lt;myapp-badge&gt;&lt;/myapp-badge&gt;
 &lt;myapp-product .name="Coffee beans"&gt;&lt;/myapp-product&gt;
 &lt;myapp-product .name="Green tea"&gt;&lt;/myapp-product&gt;</code></pre>
@@ -180,7 +179,7 @@ export function add(name: string): void &#123;
 
 <p>Recarga y pulsa Add to cart dos veces: la insignia pasa de Cart (0) a Cart (2) sin que nadie la toque. Fudic ve que la insignia lee el store, y al despertar un producto que lo importa despierta antes a la insignia. En el código fuente (Ctrl+U) está ese mapa:</p>
 
-<pre class="output"><code>&lt;script type="application/json" id="fud-bus"&gt;&#123;"myapp-product":["myapp-badge"],"myapp-badge":["myapp-product"]&#125;&lt;/script&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;script type="application/json" id="fud-bus"&gt;&#123;"myapp-product":["myapp-badge"],"myapp-badge":["myapp-product"]&#125;&lt;/script&gt;</code></pre>
 
 <p>El servidor pinta el valor inicial del store, 0, y nada más: solo el navegador lo escribe. En el servidor un módulo se comparte entre todas las peticiones, y un store escrito allí pasaría el carrito de un usuario a otro. Lo cuenta <a href="/docs/reactivity#store">Compartir estado: el store</a>, en la página <a href="/docs/reactivity">Signals</a>.</p>
 
@@ -188,4 +187,4 @@ export function add(name: string): void &#123;
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/signal-store" target="_blank" rel="noopener">la solución de Un signal compartido, en GitHub</a>. Compara tu <code>cart.ts</code> y tus dos componentes con los suyos.</p>
 
-@render pager(prev: "/tutorials/signals", prevTitle: "Un contador con signals", next: "/tutorials/signal-props", nextTitle: "Valor o signal en una prop")
+@render pager(prev: "/tutorials/signals", prevTitle: @t("Un contador con signals"), next: "/tutorials/signal-props", nextTitle: @t("Valor o signal en una prop"))

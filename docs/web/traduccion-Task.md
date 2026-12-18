@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 19 / 25
+Spec: [traduccion.md](traduccion.md). Progreso: 20 / 25
 
 ## Relevo (2026-12-18, tarde) — léelo primero
 
@@ -15,7 +15,12 @@ en cualquier sitio de la vista y en el autocompletado; `t("…")` en el `@code`.
 `web/apps/site/src/routes/docs/i18n/urls.fud` (sus `og:` en texto, sin `canonical`, el paginador
 con `@t`). La sección «Decisión del 2026-12-18» de abajo manda sobre el traspaso anterior.
 
-**Siguiente: la tarea 5.1, y solo ella.** Reglas de Pedro para esta fase:
+**5.1 hecha (2026-12-18).** Siguiente, con orden de Pedro: la 5.2. Pedro no quiere una
+traducción literal mensaje a mensaje: el método (por página y con contexto, un agente por
+capítulo, un capítulo de prueba que revisa Pedro y una lectura final como lector inglés) está
+propuesto y falta pasarlo a [traduccion-catalogos.md](traduccion-catalogos.md).
+
+**La tarea 5.1** (hecha). Reglas de Pedro para esta fase:
 - **Una cosa cada vez.** Primero las páginas (5.1). Al acabarla, build y anclas en verde, commit y
   push, y **se para y se le dice a Pedro**. No se pasa a los catálogos (5.2) sin su orden.
 - **Agentes solo con su autorización, y nunca con Opus 5.5**: `model: "sonnet"` (o `haiku`). Pedro
@@ -165,10 +170,12 @@ Lo que el usuario ya resuelve con lo que hay no es hallazgo: el `lang` de un lay
 
 ## Fase 5 — La traducción
 
-- [ ] 5.1 Las páginas de las tres apps y de `@web/ui`. En cada una: quitar el `canonical` propio,
+- [x] 5.1 Las páginas de las tres apps y de `@web/ui`. En cada una: quitar el `canonical` propio,
   poner `@t("…")` en los títulos del paginador y `translate="no"` en los `<pre>` sin texto para
-  una persona. Nada más. Se pueden repartir entre agentes, con esa única instrucción, **cuando
-  Pedro lo autorice**.
+  una persona. Nada más. Hecho con cuatro agentes sonnet (autorizados por Pedro): los 1.600 `<pre>`
+  son código o salida de terminal, y todos llevan `translate="no"`. Salió el hallazgo 167
+  (`@t("…(…)…")` en un `@render` era `FUD0895`), resuelto con su test. Las tres builds y las
+  anclas (`broken: 0`) en verde.
 - [ ] 5.2 `pnpm translate` en `web/apps/site`, `web/apps/mcp` y `web/apps/tutorials`. Después,
   rellenar los catálogos `en`. Las instrucciones y el glosario para los agentes están en
   [traduccion-catalogos.md](traduccion-catalogos.md); a cada agente se le da su lote de ficheros

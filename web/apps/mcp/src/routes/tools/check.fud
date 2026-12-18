@@ -6,7 +6,6 @@
 <head>
   <title>fudic_check · Fudic</title>
   <meta name="description" content="fudic_check, la herramienta del MCP de Fudic: lo que diría el build, sin construir. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/check">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_check · Fudic">
   <meta property="og:description" content="fudic_check, la herramienta del MCP de Fudic: lo que diría el build, sin construir. Sus argumentos y una llamada real con su respuesta.">
@@ -49,11 +48,11 @@
 <p>Con una función <code>get</code> que recibe un tipo entero, que no cabe en una URL:</p>
 
 <ui-code>
-<pre><code>fudic_check &#123; "paths": [ "src/routes" ] &#125;</code></pre>
+<pre translate="no"><code>fudic_check &#123; "paths": [ "src/routes" ] &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "summary": &#123;
     "errors": 1,
     "warnings": 0,
@@ -83,4 +82,4 @@
 
 <p>Un código de Fudic se explica una sola vez, en <code>codes</code>: su título, por qué pasa y cómo se arregla. Un código <code>TS</code> es el mensaje de TypeScript, en su posición dentro del <code>.fud</code>.</p>
 
-@render pager(prev: "/mcp/tools/add", prevTitle: "fudic_add", next: "/mcp/tools/fix", nextTitle: "fudic_fix")
+@render pager(prev: "/mcp/tools/add", prevTitle: @t("fudic_add"), next: "/mcp/tools/fix", nextTitle: @t("fudic_fix"))

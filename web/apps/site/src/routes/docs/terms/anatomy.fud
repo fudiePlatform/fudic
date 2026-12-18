@@ -6,7 +6,6 @@
 <head>
   <title>Referencia de un término · Fudic</title>
   <meta name="description" content="Todo lo que puede llevar un término del .fudspec: cada campo de meta, lo que recibe y devuelve run, el ctx entero, cómo ejecuta Fudic cada bloque y sus códigos.">
-  <link rel="canonical" href="https://fudic.dev/docs/terms/anatomy">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Referencia de un término · Fudic">
   <meta property="og:description" content="meta, run, el ctx entero y cómo se ejecuta cada bloque.">
@@ -50,7 +49,7 @@
 <h2 id="run"><code>run</code></h2>
 
 <ui-code>
-<pre><code>run(ctx: TermContext, args: Record&lt;string, string | number&gt;): Promise&lt;&#123; pass: boolean; evidence: … &#125;&gt;</code></pre>
+<pre translate="no"><code>run(ctx: TermContext, args: Record&lt;string, string | number&gt;): Promise&lt;&#123; pass: boolean; evidence: … &#125;&gt;</code></pre>
 </ui-code>
 
 <ul>
@@ -109,4 +108,4 @@
   <li><strong>Los tiempos</strong> (5 segundos, cada 50 ms) son fijos.</li>
 </ul>
 
-@render pager(prev: "/docs/terms/sharing", prevTitle: "Sustituir y compartir", next: "/docs/configuration", nextTitle: "fudic.json")
+@render pager(prev: "/docs/terms/sharing", prevTitle: @t("Sustituir y compartir"), next: "/docs/configuration", nextTitle: @t("fudic.json"))

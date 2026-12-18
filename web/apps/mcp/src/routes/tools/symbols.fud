@@ -6,7 +6,6 @@
 <head>
   <title>fudic_symbols · Fudic</title>
   <meta name="description" content="fudic_symbols, la herramienta del MCP de Fudic: rutas, componentes, tipos, funciones, middlewares, pipes y tokens. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/symbols">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_symbols · Fudic">
   <meta property="og:description" content="fudic_symbols, la herramienta del MCP de Fudic: rutas, componentes, tipos, funciones, middlewares, pipes y tokens. Sus argumentos y una llamada real con su respuesta.">
@@ -46,11 +45,11 @@
 <h2 id="example">Ejemplo</h2>
 
 <ui-code>
-<pre><code>fudic_symbols &#123; "kind": "components" &#125;</code></pre>
+<pre translate="no"><code>fudic_symbols &#123; "kind": "components" &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "symbols": [
     &#123;
       "kind": "components",
@@ -66,4 +65,4 @@
 
 <p>Antes de escribir estilos, el modelo pide <code>{ "kind": "tokens" }</code> y usa solo esos nombres.</p>
 
-@render pager(prev: "/mcp/tools/format", prevTitle: "fudic_format", next: "/mcp/tools/describe", nextTitle: "fudic_describe")
+@render pager(prev: "/mcp/tools/format", prevTitle: @t("fudic_format"), next: "/mcp/tools/describe", nextTitle: @t("fudic_describe"))

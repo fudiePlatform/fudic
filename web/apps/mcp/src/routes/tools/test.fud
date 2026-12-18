@@ -6,7 +6,6 @@
 <head>
   <title>fudic_test · Fudic</title>
   <meta name="description" content="fudic_test, la herramienta del MCP de Fudic: los tests unitarios. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/test">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_test · Fudic">
   <meta property="og:description" content="fudic_test, la herramienta del MCP de Fudic: los tests unitarios. Sus argumentos y una llamada real con su respuesta.">
@@ -48,11 +47,11 @@
 <h2 id="example">Ejemplo</h2>
 
 <ui-code>
-<pre><code>fudic_test &#123;&#125;</code></pre>
+<pre translate="no"><code>fudic_test &#123;&#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "summary": &#123;
     "pass": 4,
     "fail": 0,
@@ -68,4 +67,4 @@
 
 <p>La diferencia entre fallar y estar roto es la del <a href="/mcp/phases">rojo por la razón correcta</a>.</p>
 
-@render pager(prev: "/mcp/tools/contract", prevTitle: "fudic_contract", next: "/mcp/tools/spec-run", nextTitle: "fudic_spec_run")
+@render pager(prev: "/mcp/tools/contract", prevTitle: @t("fudic_contract"), next: "/mcp/tools/spec-run", nextTitle: @t("fudic_spec_run"))

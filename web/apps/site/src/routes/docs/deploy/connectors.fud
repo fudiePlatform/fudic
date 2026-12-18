@@ -6,7 +6,6 @@
 <head>
   <title>Conectores · Fudic</title>
   <meta name="description" content="Un conector publica una app de Fudic en una plataforma: decide qué sirve la plataforma como fichero, qué su función, y en qué formato van las cabeceras. Se añade con fudic add.">
-  <link rel="canonical" href="https://fudic.dev/docs/deploy/connectors">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Conectores · Fudic">
   <meta property="og:description" content="Qué es un conector de Fudic, cuáles hay y cómo se añade a una app.">
@@ -62,13 +61,13 @@
 <p>A una app que ya tienes:</p>
 
 <ui-code>
-<pre><code>fudic add cloudflare</code></pre>
+<pre translate="no"><code>fudic add cloudflare</code></pre>
 </ui-code>
 
 <p>A una app nueva, con <code>--target</code>:</p>
 
 <ui-code>
-<pre><code>fudic new my-app --target cloudflare</code></pre>
+<pre translate="no"><code>fudic new my-app --target cloudflare</code></pre>
 </ui-code>
 
 <p><code>fudic add</code> escribe <code>deploy</code> en <code>fudic.json</code>, instala el conector y su herramienta, y deja los ficheros que la plataforma necesita. En un workspace, <code>--project</code> elige la app y <code>--group</code> el grupo. Lo explica <a href="/docs/deploy#groups">Grupos</a>.</p>
@@ -76,7 +75,7 @@
 <p>El conector de otro se instala primero con el gestor de paquetes, y después <code>fudic add</code> lo reconoce por el nombre de su paquete:</p>
 
 <ui-code>
-<pre><code>pnpm add -D @@acme/fudic-host
+<pre translate="no"><code>pnpm add -D @@acme/fudic-host
 fudic add @@acme/fudic-host</code></pre>
 </ui-code>
 
@@ -87,13 +86,13 @@ fudic add @@acme/fudic-host</code></pre>
 <p>Con <code>--env</code>, <code>fudic deploy</code> publica en otro entorno de la plataforma, como uno de pruebas, en vez de en el de por defecto. Qué es un entorno lo decide cada conector. En Cloudflare, es uno de los que declara tu fichero de Wrangler.</p>
 
 <ui-code>
-<pre><code>fudic deploy --env staging</code></pre>
+<pre translate="no"><code>fudic deploy --env staging</code></pre>
 </ui-code>
 
 <p>Tras publicar, <code>fudic deploy</code> enseña la versión publicada y el comando que la deshace, si la plataforma los tiene:</p>
 
 <ui-code>
-<pre><code>▸ fudic (staging)  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
+<pre translate="no"><code>▸ fudic (staging)  publishing to cloudflare (@@fudic/cloudflare 0.0.1)
   …
   https://fudic-staging.pedrohurt.workers.dev
   version 5d0efe03-5f9f-43af-89fd-a4e9381dc839  ·  to undo: npx wrangler rollback --name fudic-staging</code></pre>
@@ -125,4 +124,4 @@ fudic add @@acme/fudic-host</code></pre>
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener"><code>Cache-Control</code></a>: lo que cada fichero dice a la caché de la plataforma.</li>
 </ul>
 
-@render pager(prev: "/docs/deploy", prevTitle: "Publicar una app", next: "/docs/deploy/connectors/cloudflare", nextTitle: "Cloudflare")
+@render pager(prev: "/docs/deploy", prevTitle: @t("Publicar una app"), next: "/docs/deploy/connectors/cloudflare", nextTitle: @t("Cloudflare"))

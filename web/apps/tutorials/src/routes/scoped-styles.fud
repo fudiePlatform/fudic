@@ -7,7 +7,6 @@
 <head>
   <title>El &lt;style&gt; del componente · Tutoriales de Fudic</title>
   <meta name="description" content="El CSS de un componente de Fudic: un style aislado en los dos sentidos, una custom property que cruza la frontera y una sola copia de la hoja por página.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/scoped-styles">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El &lt;style&gt; del componente · Tutoriales de Fudic">
   <meta property="og:description" content="Un componente con su propio CSS, aislado de la página, y un color que le llega desde fuera.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -65,7 +64,7 @@ npx fudic dev</code></pre>
 <p>En otra terminal, dentro de <code>my-app</code>:</p>
 
 <ui-code>
-<pre><code>npx fudic g component badge --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component badge --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>La CLI crea <code>&lt;myapp-badge&gt;</code> en <code>src/components/myapp-badge/</code> y lo enlaza desde la página de inicio. Su <code>.fud</code> nace con un <code>&lt;style&gt;</code> vacío en el <code>&lt;head&gt;</code>: es el sitio del CSS del componente.</p>
@@ -75,7 +74,7 @@ npx fudic dev</code></pre>
 <p>Sustituye el contenido del componente por una insignia redonda y morada:</p>
 
 <ui-code .path="src/components/myapp-badge/myapp-badge.fud">
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   &lt;style&gt;
     :host &#123; display: inline-block; &#125;
     .label &#123;
@@ -99,7 +98,7 @@ npx fudic dev</code></pre>
 <p>Ahora la página. Dale su propia regla <code>.label</code>, un párrafo con esa clase y una insignia:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-badge/myapp-badge.fud"&gt;
 
 &lt;head&gt;
@@ -130,13 +129,13 @@ npx fudic dev</code></pre>
 <p>Cambia el fondo para que lea <code>--badge-color</code>, con el morado si nadie lo da:</p>
 
 <ui-code .path="src/components/myapp-badge/myapp-badge.fud">
-<pre><code>      background: var(--badge-color, rebeccapurple);</code></pre>
+<pre translate="no"><code>      background: var(--badge-color, rebeccapurple);</code></pre>
 </ui-code>
 
 <p>Y en la página, añade una segunda insignia que lo dé con el atributo <code>style</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;p&gt;&lt;myapp-badge&gt;New&lt;/myapp-badge&gt; &lt;myapp-badge style="--badge-color: seagreen"&gt;Done&lt;/myapp-badge&gt;&lt;/p&gt;</code></pre>
+<pre translate="no"><code>&lt;p&gt;&lt;myapp-badge&gt;New&lt;/myapp-badge&gt; &lt;myapp-badge style="--badge-color: seagreen"&gt;Done&lt;/myapp-badge&gt;&lt;/p&gt;</code></pre>
 </ui-code>
 
 <p>Guarda: New sigue morada y Done sale verde. El componente decide qué se puede cambiar desde fuera, y la página solo da el valor.</p>
@@ -147,7 +146,7 @@ npx fudic dev</code></pre>
 
 <p>Abre el código fuente con Ctrl+U. Ordenado aquí para leerlo mejor, al final del <code>&lt;head&gt;</code> y en el <code>&lt;body&gt;</code> está esto:</p>
 
-<pre class="output"><code>&lt;style type="module" specifier="myapp-badge"&gt;:host&#123;display:inline-block;&#125;.label&#123;padding:0.125rem 0.5rem;border-radius:1rem;color:white;background:var(--badge-color, rebeccapurple);&#125;&lt;/style&gt;
+<pre class="output" translate="no"><code>&lt;style type="module" specifier="myapp-badge"&gt;:host&#123;display:inline-block;&#125;.label&#123;padding:0.125rem 0.5rem;border-radius:1rem;color:white;background:var(--badge-color, rebeccapurple);&#125;&lt;/style&gt;
 …
 &lt;myapp-badge data-fud-adopt="base myapp-badge"&gt;
   &lt;template shadowrootmode="open" shadowrootadoptedstylesheets="base myapp-badge"&gt;&lt;span class="label"&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/span&gt;&lt;/template&gt;New
@@ -165,12 +164,12 @@ npx fudic dev</code></pre>
 <p>Las instancias pueden compartir la hoja porque es la misma para todas: el <code>&lt;style&gt;</code> no cambia. Compruébalo escribiendo una expresión en él:</p>
 
 <ui-code .path="src/components/myapp-badge/myapp-badge.fud">
-<pre><code>      background: @@color;</code></pre>
+<pre translate="no"><code>      background: @@color;</code></pre>
 </ui-code>
 
 <p>Al guardar, la terminal de <code>fudic dev</code> lo rechaza, y el navegador enseña el mismo error:</p>
 
-<pre class="output"><code>  my-app   src/components/myapp-badge/myapp-badge.fud:8:19 - error FUD0132: Razor is not allowed inside &lt;style&gt;: its body is plain CSS. Write what changes in the markup (style=, style:, class:)
+<pre class="output" translate="no"><code>  my-app   src/components/myapp-badge/myapp-badge.fud:8:19 - error FUD0132: Razor is not allowed inside &lt;style&gt;: its body is plain CSS. Write what changes in the markup (style=, style:, class:)
   my-app     8        background: @@color;
   my-app                          ──────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD0132
@@ -184,4 +183,4 @@ npx fudic dev</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/scoped-styles" target="_blank" rel="noopener">la solución de El &lt;style&gt; del componente, en GitHub</a>. Compara tu <code>myapp-badge.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/client-components", prevTitle: "Componentes creados en el navegador", next: "/tutorials/global-styles", nextTitle: "Tema global y hojas compartidas")
+@render pager(prev: "/tutorials/client-components", prevTitle: @t("Componentes creados en el navegador"), next: "/tutorials/global-styles", nextTitle: @t("Tema global y hojas compartidas"))

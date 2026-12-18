@@ -6,7 +6,6 @@
 <head>
   <title>La marca · Fudic</title>
   <meta name="description" content="La marca de una app de Fudic es su favicon, su fuente y sus tokens: ficheros del proyecto que el layout enlaza con un link estándar. Cómo cambiarlos, quitar la fuente o recortar otra.">
-  <link rel="canonical" href="https://fudic.dev/docs/styles/brand">
   <meta property="og:type" content="article">
   <meta property="og:title" content="La marca · Fudic">
   <meta property="og:description" content="El favicon, la fuente y los tokens, ficheros del proyecto: cambiarlos, quitar la fuente o recortar otra.">
@@ -43,7 +42,7 @@
 <p><code>fudic new</code> escribe la marca en <code>src/brand/</code>:</p>
 
 <ui-code>
-<pre><code>src/brand/
+<pre translate="no"><code>src/brand/
   favicon.svg
   fonts.css
   fonts/inter-tight-wght-400-600.woff2
@@ -54,7 +53,7 @@
 <p>El layout que crea <code>fudic new</code> la enlaza con cuatro líneas:</p>
 
 <ui-code .path="src/layouts/_layout.fud">
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   &lt;link rel="icon" href="../brand/favicon.svg"&gt;
   &lt;link
     rel="preload"
@@ -82,7 +81,7 @@
 <p>Los tokens son variables CSS, como <code>--guide-accent</code>, que la guía usa en cada elemento que pinta. <code>@@fudic/guide</code> trae la lista completa en su <code>tokens.css</code>. El <code>tokens.css</code> de la marca repite solo los que deciden cómo se ve tu app: los colores, las fuentes, los radios y las sombras. Al lado de cada uno dice dónde se usa y el contraste que tiene que cumplir:</p>
 
 <ui-code .path="src/brand/tokens.css">
-<pre><code>:root &#123;
+<pre translate="no"><code>:root &#123;
   --guide-ink: light-dark(#141413, #eeece4); /* body text: 4.5:1 on surface and raised */
   --guide-accent: light-dark(#a9472a, #e99a7e); /* links and primary buttons: 4.5:1 on surface and raised */
   --guide-radius-md: 0.75rem; /* buttons, inputs, selects, pre, popovers */
@@ -107,7 +106,7 @@
 <p><code>fonts.css</code> declara dos <code>@@font-face</code>. El primero es la fuente. El segundo, <code>Inter Tight Fallback</code>, es Arial ajustada a las medidas de Inter Tight con <code>size-adjust</code> y los <code>*-override</code>, para que el texto no se mueva cuando llega la fuente:</p>
 
 <ui-code .path="src/brand/fonts.css">
-<pre><code>@@font-face &#123;
+<pre translate="no"><code>@@font-face &#123;
   font-family: "Inter Tight";
   font-weight: 400 600;
   font-display: swap;
@@ -134,7 +133,7 @@
 <p>Otra fuente se pone en el mismo sitio: el fichero en <code>src/brand/fonts/</code>, su <code>@@font-face</code> en <code>fonts.css</code> y su nombre en el <code>preload</code> del layout. Para que la guía la use, cambia su token en <code>tokens.css</code>:</p>
 
 <ui-code .path="src/brand/tokens.css">
-<pre><code>:root &#123;
+<pre translate="no"><code>:root &#123;
   --guide-font-sans: "Brand Sans", Arial, sans-serif;
 &#125;</code></pre>
 </ui-code>
@@ -142,7 +141,7 @@
 <p>Una fuente variable entera suele pesar más de 300 KB. Para recortarla como Inter Tight se usa <a href="https://fonttools.readthedocs.io/en/latest/" target="_blank" rel="noopener">fontTools</a> (<code>pip install fonttools brotli</code>). El primer comando limita el eje de peso; el segundo deja solo los caracteres que usas y escribe el WOFF2:</p>
 
 <ui-code>
-<pre><code>fonttools varLib.instancer InterTight[wght].ttf wght=400:600 -o inst.ttf
+<pre translate="no"><code>fonttools varLib.instancer InterTight[wght].ttf wght=400:600 -o inst.ttf
 pyftsubset inst.ttf --flavor=woff2 --no-hinting --desubroutinize \
   --layout-features=kern,liga,calt,ccmp,locl,mark,mkmk \
   --unicodes="U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2190-2193,U+2212" \
@@ -160,7 +159,7 @@ pyftsubset inst.ttf --flavor=woff2 --no-hinting --desubroutinize \
 <p>En un workspace, la marca es de todo el workspace. <code>fudic new --workspace</code> la crea como la librería <code>libs/brand</code>, y todas las apps y librerías dependen de ella. Los layouts la enlazan por nombre de paquete, que en un <code>.fud</code> se escribe con <code>@@@@</code>:</p>
 
 <ui-code .path="apps/web/src/layouts/_layout.fud">
-<pre><code>&lt;link rel="icon" href="@@@@acme/brand/favicon.svg"&gt;
+<pre translate="no"><code>&lt;link rel="icon" href="@@@@acme/brand/favicon.svg"&gt;
 &lt;link
   rel="preload"
   href="@@@@acme/brand/fonts/inter-tight-wght-400-600.woff2"
@@ -184,4 +183,4 @@ pyftsubset inst.ttf --flavor=woff2 --no-hinting --desubroutinize \
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@font-face/size-adjust" target="_blank" rel="noopener"><code>size-adjust</code></a>: la fuente de respaldo con las medidas de la otra.</li>
 </ul>
 
-@render pager(prev: "/docs/styles/guide", prevTitle: "La guía de estilos", next: "/docs/styles/delivery", nextTitle: "Cómo llega el CSS")
+@render pager(prev: "/docs/styles/guide", prevTitle: @t("La guía de estilos"), next: "/docs/styles/delivery", nextTitle: @t("Cómo llega el CSS"))

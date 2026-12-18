@@ -6,7 +6,6 @@
 <head>
   <title>&#64;fudic/di · Fudic</title>
   <meta name="description" content="Referencia de &#64;fudic/di: Service, inject, provide, token y publish, con sus opciones y el orden en que se resuelve un servicio.">
-  <link rel="canonical" href="https://fudic.dev/docs/reference/di">
   <meta property="og:type" content="article">
   <meta property="og:title" content="&#64;fudic/di · Fudic">
   <meta property="og:description" content="Service, inject, provide, token y publish.">
@@ -37,19 +36,19 @@
 <p>Inyección de dependencias: una clase o un token se registra una vez y se pide donde haga falta, en el navegador y en el servidor. Guía: <a href="/docs/di">Inyección de dependencias</a>.</p>
 
 <ui-code>
-<pre><code>import &#123; Service, inject, provide, token, publish &#125; from "@@fudic/di";</code></pre>
+<pre translate="no"><code>import &#123; Service, inject, provide, token, publish &#125; from "@@fudic/di";</code></pre>
 </ui-code>
 
 <h2 id="service"><code>Service</code></h2>
 
 <ui-code>
-<pre><code>Service&lt;T extends abstract new () =&gt; unknown&gt;(target: T): T</code></pre>
+<pre translate="no"><code>Service&lt;T extends abstract new () =&gt; unknown&gt;(target: T): T</code></pre>
 </ui-code>
 
 <p>Registra una clase en la raíz, con una instancia por contenedor raíz. Devuelve la clase tal cual. Es un decorador de clase estándar, pero las herramientas aún no lo transforman, así que se llama debajo de la clase. El constructor de la clase no recibe argumentos: lo que necesita lo pide con <code>inject</code> en sus campos.</p>
 
 <ui-code>
-<pre><code>export class Cart &#123;
+<pre translate="no"><code>export class Cart &#123;
   private readonly log = inject(Logger);
   …
 &#125;
@@ -59,7 +58,7 @@ Service(Cart);</code></pre>
 <h2 id="inject"><code>inject</code></h2>
 
 <ui-code>
-<pre><code>inject&lt;T&gt;(provider: Provider&lt;T&gt;): T
+<pre translate="no"><code>inject&lt;T&gt;(provider: Provider&lt;T&gt;): T
 inject&lt;T&gt;(provider: Provider&lt;T&gt;, options: &#123; optional: true &#125;): T | undefined</code></pre>
 </ui-code>
 
@@ -77,7 +76,7 @@ inject&lt;T&gt;(provider: Provider&lt;T&gt;, options: &#123; optional: true &#12
 <h2 id="provide"><code>provide</code></h2>
 
 <ui-code>
-<pre><code>provide&lt;T&gt;(provider: Provider&lt;T&gt;, factory: () =&gt; T, options?: &#123; transient?: true &#125;): void</code></pre>
+<pre translate="no"><code>provide&lt;T&gt;(provider: Provider&lt;T&gt;, factory: () =&gt; T, options?: &#123; transient?: true &#125;): void</code></pre>
 </ui-code>
 
 <p>Registra cómo se construye algo. Guía: <a href="/docs/di/providers">Proveedores</a>.</p>
@@ -89,7 +88,7 @@ inject&lt;T&gt;(provider: Provider&lt;T&gt;, options: &#123; optional: true &#12
 </ul>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; provide &#125; from "@@fudic/di";
   import &#123; Cart &#125; from "../services/cart";
 
@@ -100,25 +99,25 @@ inject&lt;T&gt;(provider: Provider&lt;T&gt;, options: &#123; optional: true &#12
 <h2 id="token"><code>token</code></h2>
 
 <ui-code>
-<pre><code>token&lt;T&gt;(name: string): Token&lt;T&gt;</code></pre>
+<pre translate="no"><code>token&lt;T&gt;(name: string): Token&lt;T&gt;</code></pre>
 </ui-code>
 
 <p>Una clave tipada para algo que no es una clase: una configuración, una lista. El nombre tiene que ser único en la ruta, porque es la clave con la que viaja lo publicado.</p>
 
 <ui-code>
-<pre><code>export const LINES = token&lt;readonly string[]&gt;("lines");</code></pre>
+<pre translate="no"><code>export const LINES = token&lt;readonly string[]&gt;("lines");</code></pre>
 </ui-code>
 
 <h2 id="publish"><code>publish</code></h2>
 
 <ui-code>
-<pre><code>publish&lt;T&gt;(token: Token&lt;T&gt;, value: T): void</code></pre>
+<pre translate="no"><code>publish&lt;T&gt;(token: Token&lt;T&gt;, value: T): void</code></pre>
 </ui-code>
 
 <p>Deja un valor para el navegador. Se llama en el servidor, durante una petición. El valor viaja con la página y los dos lados construyen sus servicios a partir de él. Viajan valores, nunca instancias. Fuera de una petición, lanza un error. Guía: <a href="/docs/di/server#publish">En el servidor</a>.</p>
 
 <ui-code>
-<pre><code>load.handle(async () =&gt; &#123;
+<pre translate="no"><code>load.handle(async () =&gt; &#123;
   const lines = await readLines();
   publish(LINES, lines);
   return &#123; … &#125;;
@@ -134,4 +133,4 @@ inject&lt;T&gt;(provider: Provider&lt;T&gt;, options: &#123; optional: true &#12
   <li><strong><code>createRoot</code>, <code>createChild</code>, <code>destroy</code>, <code>injectFrom</code>, <code>provideIn</code>, <code>publishIn</code>, <code>seedOf</code> y <code>setAmbient</code></strong> los usan el compilador y el servidor. El compilador convierte cada <code>inject</code> y <code>provide</code> de un <code>@@code</code> en una de ellas.</li>
 </ul>
 
-@render pager(prev: "/docs/reference/forms", prevTitle: "@fudic/forms", next: "/docs/reference/i18n", nextTitle: "@fudic/i18n")
+@render pager(prev: "/docs/reference/forms", prevTitle: @t("@fudic/forms"), next: "/docs/reference/i18n", nextTitle: @t("@fudic/i18n"))

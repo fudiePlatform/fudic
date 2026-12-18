@@ -6,7 +6,6 @@
 <head>
   <title>Sustituir y compartir · Fudic</title>
   <meta name="description" content="Dónde busca Fudic los términos del .fudspec, cómo se sustituye uno de Fudic en un proyecto y cómo se reutiliza código entre las apps y librerías de un workspace.">
-  <link rel="canonical" href="https://fudic.dev/docs/terms/sharing">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Sustituir y compartir · Fudic">
   <meta property="og:description" content="Sustituir un término de Fudic y reutilizar código entre proyectos.">
@@ -47,7 +46,7 @@
 <p>Si tu producto necesita que un paso de Fudic se comporte de otra forma, se escribe uno con su nombre. Por ejemplo, un <code>text</code> que ignora mayúsculas:</p>
 
 <ui-code>
-<pre><code>export const meta = &#123;
+<pre translate="no"><code>export const meta = &#123;
   name: 'text',
   block: 'then',
   params: [
@@ -72,7 +71,7 @@ export async function run(ctx, &#123; target, expected &#125;) &#123;
 <p>Un término es de su proyecto. Lo que se comparte es el código: el término lo carga Vite y puede importar de otro paquete del workspace. La lógica va en una librería, y cada proyecto deja un término de pocas líneas que la llama:</p>
 
 <ui-code>
-<pre><code>import &#123; cartCount &#125; from '@@acme/test-helpers';
+<pre translate="no"><code>import &#123; cartCount &#125; from '@@acme/test-helpers';
 
 export const meta = &#123; name: 'cart-has', block: 'then', params: [&#123; name: 'count', type: 'number' &#125;] &#125;;
 
@@ -84,4 +83,4 @@ export async function run(ctx, &#123; count &#125;) &#123;
 
 <p><code>meta</code> se escribe literal en cada proyecto, porque es lo que lee el editor.</p>
 
-@render pager(prev: "/docs/terms/bench", prevTitle: "Lo que comparten tus términos", next: "/docs/terms/anatomy", nextTitle: "Referencia de un término")
+@render pager(prev: "/docs/terms/bench", prevTitle: @t("Lo que comparten tus términos"), next: "/docs/terms/anatomy", nextTitle: @t("Referencia de un término"))

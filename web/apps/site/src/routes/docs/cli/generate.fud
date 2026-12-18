@@ -6,7 +6,6 @@
 <head>
   <title>fudic generate · Fudic</title>
   <meta name="description" content="fudic generate añade una pieza a un proyecto: un componente, una página, un layout, un servicio, un formulario y más.">
-  <link rel="canonical" href="https://fudic.dev/docs/cli/generate">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic generate · Fudic">
   <meta property="og:description" content="fudic generate añade una pieza a un proyecto: un componente, una página, un layout, un servicio, un formulario y más.">
@@ -34,7 +33,7 @@
 <p>Añade una pieza a un proyecto: la app o la librería en la que estás, o la que nombra <code>--project</code>. Cada tipo tiene su página, con sus opciones.</p>
 
 <ui-code>
-<pre><code>fudic generate &lt;type&gt; &lt;name&gt;</code></pre>
+<pre translate="no"><code>fudic generate &lt;type&gt; &lt;name&gt;</code></pre>
 </ui-code>
 
 <p>Su alias es <code>fudic g</code>.</p>
@@ -78,8 +77,8 @@
 <h2 id="examples">Ejemplos</h2>
 
 <ui-code>
-<pre><code>fudic g component button --project ui
+<pre translate="no"><code>fudic g component button --project ui
 fudic g page about</code></pre>
 </ui-code>
 
-@render pager(prev: "/docs/cli/new", prevTitle: "fudic new", next: "/docs/cli/generate/component", nextTitle: "fudic generate component")
+@render pager(prev: "/docs/cli/new", prevTitle: @t("fudic new"), next: "/docs/cli/generate/component", nextTitle: @t("fudic generate component"))

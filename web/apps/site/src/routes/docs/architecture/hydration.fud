@@ -6,7 +6,6 @@
 <head>
   <title>Cuándo despierta un componente · Fudic</title>
   <meta name="description" content="La arquitectura de la hidratación en Fudic: qué componentes envían JavaScript, cómo viaja su estado dentro del HTML y los cuatro momentos en que despiertan, sin perder ningún clic.">
-  <link rel="canonical" href="https://fudic.dev/docs/architecture/hydration">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Cuándo despierta un componente · Fudic">
   <meta property="og:description" content="La página llega pintada; cada componente interactivo trae su estado en el HTML y despierta cuando hace falta.">
@@ -118,4 +117,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/fetchpriority" target="_blank" rel="noopener"><code>fetchpriority</code></a>: la prioridad baja de una precarga.</li>
 </ul>
 
-@render pager(prev: "/docs/architecture", prevTitle: "Dónde se pinta", next: "/docs/architecture/server", nextTitle: "La frontera con el servidor")
+@render pager(prev: "/docs/architecture", prevTitle: @t("Dónde se pinta"), next: "/docs/architecture/server", nextTitle: @t("La frontera con el servidor"))

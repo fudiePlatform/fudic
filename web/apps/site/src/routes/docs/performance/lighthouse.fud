@@ -5,7 +5,6 @@
 <head>
   <title>Medir con Lighthouse · Fudic</title>
   <meta name="description" content="Medir una app de Fudic con Lighthouse: sobre el build y no sobre fudic dev, en móvil y en escritorio, y lo que llevó a esta documentación a 100/100/100/100.">
-  <link rel="canonical" href="https://fudic.dev/docs/performance/lighthouse">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Medir con Lighthouse · Fudic">
   <meta property="og:description" content="Cómo se mide, y lo que llevó a esta documentación a 100/100/100/100.">
@@ -79,4 +78,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@@font-face" target="_blank" rel="noopener"><code>@@font-face</code></a>: cómo se declara una fuente propia.</li>
 </ul>
 
-@render pager(prev: "/docs/performance/caching", prevTitle: "Las cachés del navegador", next: "/docs/security", nextTitle: "Lo que trae de serie")
+@render pager(prev: "/docs/performance/caching", prevTitle: @t("Las cachés del navegador"), next: "/docs/security", nextTitle: @t("Lo que trae de serie"))

@@ -6,7 +6,6 @@
 <head>
   <title>fudic_fix · Fudic</title>
   <meta name="description" content="fudic_fix, la herramienta del MCP de Fudic: aplica las reparaciones que tienen una sola opción. Sus argumentos y una llamada real con su respuesta.">
-  <link rel="canonical" href="https://fudic.dev/mcp/tools/fix">
   <meta property="og:type" content="article">
   <meta property="og:title" content="fudic_fix · Fudic">
   <meta property="og:description" content="fudic_fix, la herramienta del MCP de Fudic: aplica las reparaciones que tienen una sola opción. Sus argumentos y una llamada real con su respuesta.">
@@ -50,11 +49,11 @@
 <p>Un error sin reparación automática queda en la respuesta, con su porqué y su arreglo:</p>
 
 <ui-code>
-<pre><code>fudic_fix &#123; "dryRun": true &#125;</code></pre>
+<pre translate="no"><code>fudic_fix &#123; "dryRun": true &#125;</code></pre>
 </ui-code>
 
 <ui-code>
-<pre><code>&#123;
+<pre translate="no"><code>&#123;
   "applied": [],
   "diff": "",
   "summary": &#123;
@@ -86,4 +85,4 @@
 
 <p>Un diagnóstico con varias reparaciones vuelve en <code>options</code>, con el título de cada una, para que el modelo elija y la escriba.</p>
 
-@render pager(prev: "/mcp/tools/check", prevTitle: "fudic_check", next: "/mcp/tools/format", nextTitle: "fudic_format")
+@render pager(prev: "/mcp/tools/check", prevTitle: @t("fudic_check"), next: "/mcp/tools/format", nextTitle: @t("fudic_format"))

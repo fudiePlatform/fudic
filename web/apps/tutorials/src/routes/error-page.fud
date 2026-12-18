@@ -7,7 +7,6 @@
 <head>
   <title>Tu página de error · Tutoriales de Fudic</title>
   <meta name="description" content="Crea la página de error de tu app de Fudic con la CLI: un 404 con tu layout, un enlace para volver, un 403 con su motivo y lo que un 500 no enseña en producción.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/error-page">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Tu página de error · Tutoriales de Fudic">
   <meta property="og:description" content="Un 404, un 403 y un 500 con el aspecto de tu app, y el status de verdad.">
@@ -52,7 +51,7 @@
 <h2 id="create">1. Crea la app y rompe un enlace</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic g page about</code></pre>
 </ui-code>
@@ -60,7 +59,7 @@ npx fudic g page about</code></pre>
 <p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Pon en About un enlace a una página que no existe:</p>
 
 <ui-code .path="src/routes/about.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 
 &lt;head&gt;
   &lt;title&gt;About&lt;/title&gt;
@@ -75,15 +74,15 @@ npx fudic g page about</code></pre>
 <h2 id="error-page">2. Tu página de error</h2>
 
 <ui-code>
-<pre><code>npx fudic g error-page</code></pre>
+<pre translate="no"><code>npx fudic g error-page</code></pre>
 </ui-code>
 
-<pre class="output"><code>Created src/routes/_error.fud in my-app
+<pre class="output" translate="no"><code>Created src/routes/_error.fud in my-app
   layout     ../layouts/_layout.fud</code></pre>
 
 <p>La CLI escribe <code>src/routes/_error.fud</code>, con el mismo layout que las demás páginas:</p>
 
-<pre class="output"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre class="output" translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;head&gt;
   &lt;title&gt;@@data.status · @@data.title&lt;/title&gt;
 &lt;/head&gt;
@@ -100,7 +99,7 @@ npx fudic g page about</code></pre>
 
 <p>Es una página como las demás, pero sin URL propia: el guion bajo la saca de las rutas, y <code>/_error</code> no existe. Su <code>data</code> es el error que la trae. Vuelve a About y pulsa el enlace:</p>
 
-<pre class="output"><code>404 · Not Found
+<pre class="output" translate="no"><code>404 · Not Found
 Back</code></pre>
 
 <ul>
@@ -113,7 +112,7 @@ Back</code></pre>
 <p>La página de error también se pinta cuando el servidor no puede pintar una página. Crea una con datos del servidor:</p>
 
 <ui-code>
-<pre><code>npx fudic g page admin --server</code></pre>
+<pre translate="no"><code>npx fudic g page admin --server</code></pre>
 </ui-code>
 
 <p>La CLI añade <code>@@fudic/http</code> al proyecto y lo instala; <code>fudic dev</code> lo ve sin volver a arrancarlo.</p>
@@ -121,7 +120,7 @@ Back</code></pre>
 <p>Y haz que su <code>load</code>, el código que calcula sus datos, la rechace con <code>forbidden()</code> y un motivo:</p>
 
 <ui-code .path="src/server/routes/admin.ts">
-<pre><code>import &#123; forbidden &#125; from '@@fudic/http';
+<pre translate="no"><code>import &#123; forbidden &#125; from '@@fudic/http';
 import &#123; load &#125; from 'fudic:routes/admin';
 
 load.handle(() =&gt; &#123;
@@ -131,14 +130,14 @@ load.handle(() =&gt; &#123;
 
 <p>Abre <code>http://localhost:5173/admin</code>:</p>
 
-<pre class="output"><code>403 · Forbidden
+<pre class="output" translate="no"><code>403 · Forbidden
 Only editors can open this page.
 Home</code></pre>
 
 <p>El motivo llega en <code>data.detail</code>, y el status es 403. <code>@@fudic/http</code> trae también <code>badRequest</code>, <code>unauthorized</code>, <code>notFound</code> y <code>conflict</code>, cada uno con su status. El test que escribió la CLI espera un 200; cámbialo para que espere el 403:</p>
 
 <ui-code .path="src/routes/admin.test.ts">
-<pre><code>import &#123; expect, test &#125; from 'vitest';
+<pre translate="no"><code>import &#123; expect, test &#125; from 'vitest';
 import &#123; visit &#125; from '@@fudic/testing';
 
 test('answers 403 to /admin', async () =&gt; &#123;
@@ -152,7 +151,7 @@ test('answers 403 to /admin', async () =&gt; &#123;
 <p>Un fallo que nadie esperaba no es un <code>forbidden</code>: es un error cualquiera, con un mensaje pensado para ti. Cambia el <code>load</code> de Admin:</p>
 
 <ui-code .path="src/server/routes/admin.ts">
-<pre><code>import &#123; load &#125; from 'fudic:routes/admin';
+<pre translate="no"><code>import &#123; load &#125; from 'fudic:routes/admin';
 
 load.handle(() =&gt; &#123;
   throw new Error('cannot reach db.internal:5432');
@@ -161,14 +160,14 @@ load.handle(() =&gt; &#123;
 
 <p>En <code>fudic dev</code>, <code>/admin</code> dice «500 · Internal Server Error» y, debajo, el mensaje, que te ayuda a encontrar el fallo. La terminal escribe el error con su pila:</p>
 
-<pre class="output"><code>my-app   23:01:35 [vite] Error: cannot reach db.internal:5432
+<pre class="output" translate="no"><code>my-app   23:01:35 [vite] Error: cannot reach db.internal:5432
 my-app       at eval (…/src/server/routes/admin.ts:4:9)
 …</code></pre>
 
 <p>Ahora detén <code>fudic dev</code>, construye la app y sírvela como en producción:</p>
 
 <ui-code>
-<pre><code>npx fudic build
+<pre translate="no"><code>npx fudic build
 npx fudic preview</code></pre>
 </ui-code>
 
@@ -180,4 +179,4 @@ npx fudic preview</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/error-page" target="_blank" rel="noopener">la solución de Tu página de error, en GitHub</a>. Compara tu <code>_error.fud</code> y tu <code>src/server/routes/admin.ts</code> con los suyos.</p>
 
-@render pager(prev: "/tutorials/dynamic-routes", prevTitle: "Rutas con parámetro", next: "/tutorials/route-data", nextTitle: "Datos del servidor para la página")
+@render pager(prev: "/tutorials/dynamic-routes", prevTitle: @t("Rutas con parámetro"), next: "/tutorials/route-data", nextTitle: @t("Datos del servidor para la página"))

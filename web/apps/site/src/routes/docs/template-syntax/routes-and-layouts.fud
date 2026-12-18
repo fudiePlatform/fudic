@@ -6,7 +6,6 @@
 <head>
   <title>Rutas y layouts · Fudic</title>
   <meta name="description" content="Rutas y layouts en Fudic: la página, el documento en el que se pinta, sus huecos y sus secciones.">
-  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/routes-and-layouts">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Rutas y layouts · Fudic">
   <meta property="og:description" content="La página, el documento en el que se pinta, sus huecos y sus secciones.">
@@ -42,7 +41,7 @@
 <p>Una ruta es un <code>.fud</code> dentro de <code>src/routes/</code>, y su URL sale de dónde está: <code>src/routes/about.fud</code> es <code>/about</code>. Se crea con <code>fudic g page about</code>.</p>
 
 <ui-code>
-<pre><code>&lt;link rel="layout" href="../../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../../layouts/_layout.fud"&gt;
 
 &lt;head&gt;
   &lt;title&gt;Blog&lt;/title&gt;
@@ -72,7 +71,7 @@
 <p>Un layout es un documento completo con <strong>huecos</strong>, en <code>src/layouts/</code>:</p>
 
 <ui-code>
-<pre><code>&lt;!DOCTYPE html&gt;
+<pre translate="no"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
@@ -99,7 +98,7 @@
 <p>Lo habitual es que la maquetación (la rejilla, el lateral) sea un componente con sus estilos. El layout lo pone en su <code>&lt;body&gt;</code> y dice en qué slot cae cada hueco:</p>
 
 <ui-code>
-<pre><code>&lt;body&gt;
+<pre translate="no"><code>&lt;body&gt;
   &lt;myapp-frame&gt;
     @@RenderSection(nav, slot: "nav")
     @@RenderBody(slot: "content")
@@ -114,7 +113,7 @@
 <p>Un layout puede recibir valores de cada ruta. Los declara con <code>props</code> en un <code>@@code</code> dentro de su <code>&lt;head&gt;</code>:</p>
 
 <ui-code>
-<pre><code>&lt;head&gt;
+<pre translate="no"><code>&lt;head&gt;
   @@code &#123;
     const &#123; area = "Docs" &#125; = props&lt;&#123; area?: string &#125;&gt;();
   &#125;
@@ -131,4 +130,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/slot" target="_blank" rel="noopener"><code>&lt;slot&gt;</code></a>: lo que coloca cada hueco en el componente del layout.</li>
 </ul>
 
-@render pager(prev: "/docs/template-syntax/components", prevTitle: "Componentes", next: "/docs/template-syntax/snippets", nextTitle: "Snippets")
+@render pager(prev: "/docs/template-syntax/components", prevTitle: @t("Componentes"), next: "/docs/template-syntax/snippets", nextTitle: @t("Snippets"))

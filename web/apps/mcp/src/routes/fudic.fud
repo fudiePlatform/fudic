@@ -6,7 +6,6 @@
 <head>
   <title>Qué es Fudic · Fudic</title>
   <meta name="description" content="Fudic es un framework de UI hecho de estándares: HTML, CSS y TypeScript. Lo único propio es la sintaxis de las plantillas, y por eso un modelo no puede inventarlo: lo aprende del MCP.">
-  <link rel="canonical" href="https://fudic.dev/mcp/fudic">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Qué es Fudic · Fudic">
   <meta property="og:description" content="Un framework de UI hecho de HTML, CSS y TypeScript estándar, con una sintaxis de plantillas propia.">
@@ -38,7 +37,7 @@
 <p>Este es un botón de una tienda, entero:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   /** A button for the actions of the shop. Its text is the default slot. */
   const &#123; variant = 'primary', disabled = false &#125; = props&lt;&#123;
     variant?: 'primary' | 'secondary';
@@ -88,4 +87,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting" target="_blank" rel="noopener">CSS nesting</a>: las reglas dentro de otras, como <code>&amp;.secondary</code>.</li>
 </ul>
 
-@render pager(prev: "/mcp/", prevTitle: "Trabajar con el MCP", next: "/mcp/conversation", nextTitle: "Una conversación de principio a fin")
+@render pager(prev: "/mcp/", prevTitle: @t("Trabajar con el MCP"), next: "/mcp/conversation", nextTitle: @t("Una conversación de principio a fin"))

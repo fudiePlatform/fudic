@@ -8,7 +8,6 @@
 <head>
   <title>Spread y resto de props · Tutoriales de Fudic</title>
   <meta name="description" content="Recoge con ...rest las props que un componente de Fudic no nombra y pásalas a un input, y pasa un objeto entero como props con un spread.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/spread-and-rest">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Spread y resto de props · Tutoriales de Fudic">
   <meta property="og:description" content="El resto de las props hacia un input, y un objeto entero como props con un spread.">
@@ -53,7 +52,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -65,13 +64,13 @@ npx fudic dev</code></pre>
 <p>En otra terminal, dentro de <code>my-app</code>, genera un campo de formulario:</p>
 
 <ui-code>
-<pre><code>npx fudic g component field --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component field --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>Sustituye su contenido por este:</p>
 
 <ui-code .path="src/components/myapp-field/myapp-field.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   const &#123; label, ...rest &#125; = props&lt;&#123;
     label: string;
     placeholder?: string;
@@ -99,7 +98,7 @@ npx fudic dev</code></pre>
 <p>Al guardar, la terminal de <code>fudic dev</code> marca el fixture con un <code>TS2322</code>, <code>Property 'label' is missing</code>. <code>label</code> es obligatoria, y el fixture que generó la CLI monta el campo sin props. Dale las cuatro:</p>
 
 <ui-code .path="src/components/myapp-field/myapp-field.fixture.ts">
-<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+<pre translate="no"><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
 import type &#123; $Props &#125; from './myapp-field.fud';
 
 export default &#123;
@@ -110,12 +109,12 @@ export default &#123;
 <p>El campo solo usa <code>label</code> por su nombre. Las otras tres props llegan reunidas en <code>rest</code>, y <code>&lt;input ...rest&gt;</code> las escribe en el input. Úsalo en la página, debajo del título:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;myapp-field .label="Name" .placeholder="Ana" .required=true .maxlength=20&gt;&lt;/myapp-field&gt;</code></pre>
+<pre translate="no"><code>&lt;myapp-field .label="Name" .placeholder="Ana" .required=true .maxlength=20&gt;&lt;/myapp-field&gt;</code></pre>
 </ui-code>
 
 <p>En el código fuente (Ctrl+U), el input llega con las tres:</p>
 
-<pre class="output"><code>&lt;label&gt;Name &lt;input maxlength="20" placeholder="Ana" required=""&gt;&lt;/label&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;label&gt;Name &lt;input maxlength="20" placeholder="Ana" required=""&gt;&lt;/label&gt;</code></pre>
 
 <p>En un elemento nativo, cada clave del resto se escribe como un atributo, con las mismas reglas que en <a href="/tutorials/attributes-and-classes">Atributos, propiedades y clases</a>: <code>true</code> deja <code>required</code> vacío. Si mañana el campo admite <code>autocomplete</code>, basta con declararlo en <code>props&lt;T&gt;()</code>: el input lo recibe sin tocar el markup.</p>
 
@@ -124,14 +123,14 @@ export default &#123;
 <p>Ahora el camino contrario: un objeto entero que se reparte en props. Genera una tarjeta de producto y una tienda que las lista, y para <code>fudic dev</code> con Ctrl+C mientras escribes este paso. Con el servidor en marcha, el <code>.fudapi</code> nuevo de la tienda no se ve hasta reiniciarlo:</p>
 
 <ui-code>
-<pre><code>npx fudic g component product
+<pre translate="no"><code>npx fudic g component product
 npx fudic g component shop --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>La tarjeta declara tres props:</p>
 
 <ui-code .path="src/components/myapp-product/myapp-product.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   const &#123; name, price = 0, badge = "" &#125; = props&lt;&#123;
     name: string;
     price?: number;
@@ -161,7 +160,7 @@ npx fudic g component shop --in src/routes/index.fud</code></pre>
 <p>Y su fixture, con el nombre, que es obligatorio:</p>
 
 <ui-code .path="src/components/myapp-product/myapp-product.fixture.ts">
-<pre><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
+<pre translate="no"><code>import type &#123; Fixtures &#125; from '@@fudic/terms';
 import type &#123; $Props &#125; from './myapp-product.fud';
 
 export default &#123;
@@ -172,7 +171,7 @@ export default &#123;
 <p>La tienda tiene una lista de productos. Un objeto en la plantilla necesita un tipo que entienda cualquier servidor, no solo uno de JavaScript, así que el tipo del producto se declara en un fichero <code>.fudapi</code> junto al componente. Créalo:</p>
 
 <ui-code .path="src/components/myapp-shop/myapp-shop.fudapi">
-<pre><code>type Product
+<pre translate="no"><code>type Product
   id     str
   name   str
   price  i32?
@@ -182,7 +181,7 @@ export default &#123;
 <p>Y la tienda, que lo enlaza con <code>&lt;link rel="server"&gt;</code> e importa el tipo:</p>
 
 <ui-code .path="src/components/myapp-shop/myapp-shop.fud">
-<pre><code>&lt;link rel="server" href="./myapp-shop.fudapi"&gt;
+<pre translate="no"><code>&lt;link rel="server" href="./myapp-shop.fudapi"&gt;
 &lt;link rel="component" href="../myapp-product/myapp-product.fud"&gt;
 
 @@code &#123;
@@ -218,7 +217,7 @@ export default &#123;
 <p>Pon la tienda en la página, debajo del campo, y vuelve a arrancar <code>npx fudic dev</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;myapp-shop&gt;&lt;/myapp-shop&gt;</code></pre>
+<pre translate="no"><code>&lt;myapp-shop&gt;&lt;/myapp-shop&gt;</code></pre>
 </ui-code>
 
 <p>El lenguaje de los <code>.fudapi</code>, con todos sus tipos, está en <a href="/docs/reference/fudapi">El lenguaje .fudapi</a>.</p>
@@ -227,7 +226,7 @@ export default &#123;
 
 <p>La página enseña tres tarjetas:</p>
 
-<pre class="output"><code>Keyboard · $49 Sale
+<pre class="output" translate="no"><code>Keyboard · $49 Sale
 Mouse · $19 Sale
 Mouse pad · $0 Sale</code></pre>
 
@@ -247,4 +246,4 @@ Mouse pad · $0 Sale</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/spread-and-rest" target="_blank" rel="noopener">la solución de Spread y resto de props, en GitHub</a>. Compara tu <code>myapp-shop.fud</code> con el suyo.</p>
 
-@render pager(prev: "/tutorials/attributes-and-classes", prevTitle: "Atributos, propiedades y clases", next: "/tutorials/ref", nextTitle: "Referencias con ref")
+@render pager(prev: "/tutorials/attributes-and-classes", prevTitle: @t("Atributos, propiedades y clases"), next: "/tutorials/ref", nextTitle: @t("Referencias con ref"))

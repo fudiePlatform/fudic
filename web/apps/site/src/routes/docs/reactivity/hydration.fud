@@ -7,7 +7,6 @@
 <head>
   <title>Hidratación · Fudic</title>
   <meta name="description" content="Cómo se hidrata un componente de Fudic: solo los que lo necesitan, con su código descargado al entrar en pantalla y sin perder ningún clic.">
-  <link rel="canonical" href="https://fudic.dev/docs/reactivity/hydration">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Hidratación · Fudic">
   <meta property="og:description" content="Solo se hidrata lo que lo necesita, y solo se descarga lo que entra en pantalla.">
@@ -75,7 +74,7 @@
 <p>Para engancharse al HTML, el componente necesita los valores con los que se pintó. El servidor los escribe al final de la página:</p>
 
 <ui-code>
-<pre><code>&lt;myapp-counter&gt;
+<pre translate="no"><code>&lt;myapp-counter&gt;
   &lt;template shadowrootmode="open"&gt;
     &lt;button&gt;+1&lt;/button&gt;
     &lt;output&gt;10&lt;/output&gt;
@@ -103,4 +102,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback" target="_blank" rel="noopener"><code>requestIdleCallback()</code></a>: cómo sabe el runtime que el navegador está libre.</li>
 </ul>
 
-@render pager(prev: "/docs/reactivity/lifecycle", prevTitle: "Ciclo de vida", next: "/docs/styles", nextTitle: "El CSS de un componente")
+@render pager(prev: "/docs/reactivity/lifecycle", prevTitle: @t("Ciclo de vida"), next: "/docs/styles", nextTitle: @t("El CSS de un componente"))

@@ -7,7 +7,6 @@
 <head>
   <title>@@await · Fudic</title>
   <meta name="description" content="@@await en Fudic: la página sale en cuanto llegan los datos rápidos, y cada bloque se pinta cuando llega su dato, sin JavaScript. Y el estándar que lo emitirá: template for.">
-  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/await">
   <meta property="og:type" content="article">
   <meta property="og:title" content="@@await · Fudic">
   <meta property="og:description" content="La página sale en cuanto llegan los datos rápidos, y cada bloque se pinta cuando llega su dato.">
@@ -42,7 +41,7 @@
 <p>En el <code>.fudapi</code> de la página, un campo marcado con <code>later</code> llega después (<a href="/docs/routing/data">Los datos de la página</a>):</p>
 
 <ui-code>
-<pre><code>load ssr
+<pre translate="no"><code>load ssr
   title    str
   summary  Summary  later</code></pre>
 </ui-code>
@@ -50,7 +49,7 @@
 <p>El servidor lo devuelve como una promesa, sin esperarla:</p>
 
 <ui-code>
-<pre><code>load.handle(() =&gt; (&#123;
+<pre translate="no"><code>load.handle(() =&gt; (&#123;
   title: 'Panel',
   summary: stats.monthly(),
 &#125;));</code></pre>
@@ -59,7 +58,7 @@
 <p>Y la vista lo espera donde lo pinta:</p>
 
 <ui-code>
-<pre><code>&lt;h1&gt;@@data.title&lt;/h1&gt;
+<pre translate="no"><code>&lt;h1&gt;@@data.title&lt;/h1&gt;
 
 @@await data.summary &#123;
   &lt;p&gt;@@data.summary.active of @@data.summary.total active&lt;/p&gt;
@@ -96,7 +95,7 @@
 <p>Otros frameworks pintan cada bloque en cuanto llega, sin esperar al anterior: lo envían al final y lo mueven a su sitio con un script. Fudic no usa ese script, porque el estándar ya trae la pieza: el atributo <a href="https://html.spec.whatwg.org/multipage/scripting.html#attr-template-for" target="_blank" rel="noopener"><code>for</code></a> de <code>&lt;template&gt;</code>. El navegador coloca el contenido en su hueco, llegue cuando llegue:</p>
 
 <ui-code>
-<pre><code>&lt;section&gt;
+<pre translate="no"><code>&lt;section&gt;
   &lt;?start name="summary"&gt;Loading…&lt;?end&gt;
 &lt;/section&gt;
 
@@ -116,4 +115,4 @@
   <li><a href="https://github.com/WICG/declarative-partial-updates/blob/main/patching-explainer.md" target="_blank" rel="noopener">El explicador de la propuesta</a>, en el WICG.</li>
 </ul>
 
-@render pager(prev: "/docs/template-syntax/expressions", prevTitle: "Expresiones y control de flujo", next: "/docs/template-syntax/attributes-and-properties", nextTitle: "Atributos y propiedades")
+@render pager(prev: "/docs/template-syntax/expressions", prevTitle: @t("Expresiones y control de flujo"), next: "/docs/template-syntax/attributes-and-properties", nextTitle: @t("Atributos y propiedades"))

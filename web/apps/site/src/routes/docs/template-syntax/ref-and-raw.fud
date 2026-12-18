@@ -7,7 +7,6 @@
 <head>
   <title>ref y @@raw · Fudic</title>
   <meta name="description" content="ref y @@raw en Fudic: el elemento en una variable, para el foco o un dialog, y HTML avalado con trustedHtml.">
-  <link rel="canonical" href="https://fudic.dev/docs/template-syntax/ref-and-raw">
   <meta property="og:type" content="article">
   <meta property="og:title" content="ref y @@raw · Fudic">
   <meta property="og:description" content="El elemento en una variable, y HTML avalado con trustedHtml.">
@@ -39,7 +38,7 @@
 <p>Algunas cosas necesitan el elemento: darle el foco, abrir un <code>&lt;dialog&gt;</code>, pasárselo a una librería. Declara una variable en <code>@@code</code> y apúntala con <code>ref</code>:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   let dialog: HTMLDialogElement | null = null;
 &#125;
 
@@ -62,7 +61,7 @@
 <p>Lo que escribe una expresión siempre llega como texto. Para escribir un valor como HTML está <code>@@raw</code>. El valor se marca antes en el <code>@@code</code>:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; trustedHtml &#125; from "@@fudic/dom";
 
   const body = trustedHtml("&lt;p&gt;Written by &lt;em&gt;us&lt;/em&gt;.&lt;/p&gt;");
@@ -94,4 +93,4 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API" target="_blank" rel="noopener">Trusted Types API</a>: cómo el navegador bloquea el HTML que no pasa por una política.</li>
 </ul>
 
-@render pager(prev: "/docs/template-syntax/events", prevTitle: "Eventos", next: "/docs/reactivity", nextTitle: "Signals")
+@render pager(prev: "/docs/template-syntax/events", prevTitle: @t("Eventos"), next: "/docs/reactivity", nextTitle: @t("Signals"))

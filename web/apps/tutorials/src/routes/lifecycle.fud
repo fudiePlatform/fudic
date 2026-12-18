@@ -7,7 +7,6 @@
 <head>
   <title>El ciclo de vida · Tutoriales de Fudic</title>
   <meta name="description" content="Los hooks del ciclo de vida de un componente de Fudic, vistos en la consola: afterHydrate, afterCreate, onConnect, onDisconnect y onDispose.">
-  <link rel="canonical" href="https://fudic.dev/tutorials/lifecycle">
   <meta property="og:type" content="article">
   <meta property="og:title" content="El ciclo de vida · Tutoriales de Fudic">
   <meta property="og:description" content="Un componente que mide su ancho, entra y sale de la página, y otro que espera a un gesto.">
@@ -52,7 +51,7 @@
 <h2 id="create">1. Crea la app</h2>
 
 <ui-code>
-<pre><code>npx @@fudic/cli new my-app --bare
+<pre translate="no"><code>npx @@fudic/cli new my-app --bare
 cd my-app
 npx fudic dev</code></pre>
 </ui-code>
@@ -64,13 +63,13 @@ npx fudic dev</code></pre>
 <p>En otra terminal, dentro de <code>my-app</code>:</p>
 
 <ui-code>
-<pre><code>npx fudic g component width --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component width --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <p>Sustituye el contenido del componente por este:</p>
 
 <ui-code .path="src/components/myapp-width/myapp-width.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
 
   const width = signal(0);
@@ -115,7 +114,7 @@ npx fudic dev</code></pre>
 <p>Pon el componente dentro de un <code>@@if</code> que un botón abre y cierra:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
+<pre translate="no"><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-width/myapp-width.fud"&gt;
 
 @@code &#123;
@@ -141,12 +140,12 @@ npx fudic dev</code></pre>
 
 <p>Abre la consola del navegador con F12 y recarga. Sin tocar nada, la consola escribe:</p>
 
-<pre class="output"><code>afterHydrate
+<pre class="output" translate="no"><code>afterHydrate
 onConnect</code></pre>
 
 <p>Y el componente dice su ancho. Estrecha la ventana: el número baja. Pulsa Show or hide dos veces, para quitar el componente y volver a ponerlo:</p>
 
-<pre class="output"><code>onDisconnect
+<pre class="output" translate="no"><code>onDisconnect
 onDispose
 afterCreate
 onConnect</code></pre>
@@ -162,11 +161,11 @@ onConnect</code></pre>
 <p><code>afterHydrate</code> y <code>onConnect</code> tienen que ejecutarse aunque nadie toque nada, así que el componente se activa al cargar. Uno sin ellos espera a su primer gesto. Genera otro:</p>
 
 <ui-code>
-<pre><code>npx fudic g component later --in src/routes/index.fud</code></pre>
+<pre translate="no"><code>npx fudic g component later --in src/routes/index.fud</code></pre>
 </ui-code>
 
 <ui-code .path="src/components/myapp-later/myapp-later.fud">
-<pre><code>@@code &#123;
+<pre translate="no"><code>@@code &#123;
   import &#123; signal &#125; from "@@fudic/core";
 
   const clicks = signal(0);
@@ -189,12 +188,12 @@ onConnect</code></pre>
 <p>Escríbelo en la página, encima del <code>@@if</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
-<pre><code>&lt;myapp-later&gt;&lt;/myapp-later&gt;</code></pre>
+<pre translate="no"><code>&lt;myapp-later&gt;&lt;/myapp-later&gt;</code></pre>
 </ui-code>
 
 <p>Recarga. La consola solo escribe lo de <code>myapp-width</code>. Pulsa Wake me up: aparece <code>later: awake</code> y el botón dice Wake me up (1). En el código fuente, la lista de lo que se activa al cargar solo nombra al primero:</p>
 
-<pre class="output"><code>&lt;script type="application/json" id="fud-eager"&gt;["myapp-width"]&lt;/script&gt;</code></pre>
+<pre class="output" translate="no"><code>&lt;script type="application/json" id="fud-eager"&gt;["myapp-width"]&lt;/script&gt;</code></pre>
 
 <p>Por eso, usa <code>onConnect</code> y <code>afterHydrate</code> solo para lo que tiene que pasar sin que nadie toque nada. Todos los hooks, también los de una página, están en <a href="/docs/reactivity/lifecycle">Ciclo de vida</a>.</p>
 
@@ -202,4 +201,4 @@ onConnect</code></pre>
 
 <p>El proyecto terminado está en <a href="https://github.com/fudiePlatform/fudic/tree/main/tutorials/lifecycle" target="_blank" rel="noopener">la solución de El ciclo de vida, en GitHub</a>. Compara tus dos componentes con los suyos.</p>
 
-@render pager(prev: "/tutorials/route-signals", prevTitle: "Un signal en la página", next: "/tutorials/hydration", nextTitle: "Hidratación guiada por el gesto")
+@render pager(prev: "/tutorials/route-signals", prevTitle: @t("Un signal en la página"), next: "/tutorials/hydration", nextTitle: @t("Hidratación guiada por el gesto"))

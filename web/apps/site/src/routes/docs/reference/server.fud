@@ -6,7 +6,6 @@
 <head>
   <title>&#64;fudic/server · Fudic</title>
   <meta name="description" content="Referencia de &#64;fudic/server: createServer y sus opciones, FudicServer, y el adaptador de Node con nodeApp, nodeMiddleware, staticPages, staticFiles y diskSpool.">
-  <link rel="canonical" href="https://fudic.dev/docs/reference/server">
   <meta property="og:type" content="article">
   <meta property="og:title" content="&#64;fudic/server · Fudic">
   <meta property="og:description" content="createServer, sus opciones y el adaptador de Node.">
@@ -38,7 +37,7 @@
 <h2 id="create-server"><code>createServer</code></h2>
 
 <ui-code>
-<pre><code>createServer(app: ServerApp, options?: ServerOptions): FudicServer</code></pre>
+<pre translate="no"><code>createServer(app: ServerApp, options?: ServerOptions): FudicServer</code></pre>
 </ui-code>
 
 <p><code>app</code> la construye el build: es <code>createApp(&#123; prerendered &#125;)</code>, que exporta el <code>server.mjs</code> que el build escribe en <code>.fudic/edge</code>. Ese módulo exporta también <code>config</code>, la sección <code>serve</code> de <code>fudic.json</code>.</p>
@@ -74,7 +73,7 @@
 <p><code>@@fudic/server/node</code> lo monta en un servidor de Node, o como middleware de Connect, Express o Vite. Guía: <a href="/docs/server/running#node">Ponerlo en marcha</a>.</p>
 
 <ui-code>
-<pre><code>import &#123; createServer as listen &#125; from "node:http";
+<pre translate="no"><code>import &#123; createServer as listen &#125; from "node:http";
 import &#123; createServer &#125; from "@@fudic/server";
 import &#123; diskSpool, nodeApp, staticPages &#125; from "@@fudic/server/node";
 import &#123; config, createApp &#125; from "./.fudic/edge/server.mjs";
@@ -103,4 +102,4 @@ listen(nodeApp(server, "dist")).listen(3000);</code></pre>
   <li><strong>El resto de exports</strong> (<code>matchRoute</code>, <code>renderPage</code>, los ayudantes de errores e idiomas, <code>publicRequest</code>; y en <code>/node</code>, <code>toRequest</code>, <code>sendResponse</code>…) son para escribir otro adaptador.</li>
 </ul>
 
-@render pager(prev: "/docs/reference/http", prevTitle: "@fudic/http", next: "/docs/reference/deploy", nextTitle: "@fudic/deploy")
+@render pager(prev: "/docs/reference/http", prevTitle: @t("@fudic/http"), next: "/docs/reference/deploy", nextTitle: @t("@fudic/deploy"))
