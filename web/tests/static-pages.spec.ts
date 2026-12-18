@@ -26,6 +26,9 @@ function sample(app: string, step: number): readonly string[] {
 
 const PAGES = [...sample('site', 12), ...sample('mcp', 8), ...sample('tutorials', 15)];
 
+/** A page without its language's prefix only sends the reader on, with a `<meta>` refresh. */
+const REFRESH = /<meta http-equiv="refresh"/u;
+
 /** What a page did while it loaded: the policy's violations, the Trusted Types policies, the elements defined. */
 interface Seen {
   readonly violations: readonly string[];
@@ -67,9 +70,12 @@ test.describe('the website as plain files (criterion 5)', () => {
       expect(response?.status(), path).toBe(200);
       // Plain files: the policy is the page's own, not the server's.
       expect(response?.headers()['content-security-policy'], path).toBeUndefined();
-      const html = await response!.text();
+      // Asked apart: a redirect page is gone, and its body with it, by the time it would be read.
+      const html = await (await page.request.get(path)).text();
       expect(html, path).toMatch(/<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="[^"]*script-src 'self'/iu);
       expect(html, path).not.toContain('__FUDIC_NONCE__');
+      // A redirect: what is watched is the page it lands on, in the reader's language.
+      if (REFRESH.test(html)) await page.waitForURL((url) => url.pathname !== path);
       await page.waitForLoadState('networkidle');
       const seen = await seenOn(page);
       expect(seen.violations, path).toEqual([]);
@@ -88,7 +94,9 @@ test.describe('the website as plain files (criterion 5)', () => {
   });
 
   test('the policy of the <meta> lets the fudic Trusted Types policy be created, and no other', async ({ page }) => {
-    await page.goto(PAGES[0]!);
+    // A page that stays: one in a language, not the redirect to it.
+    await page.goto(PAGES.find((path) => /^\/(?:[a-z]+\/)?(?:en|es)(?:\/|$)/u.test(path))!);
+    await page.waitForLoadState('networkidle');
     const made = await page.evaluate(() => {
       const tt = (window as unknown as { trustedTypes?: { createPolicy: (name: string, rules: unknown) => unknown } }).trustedTypes;
       if (tt === undefined) return 'no trusted types';

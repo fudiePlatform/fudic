@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 21 / 25
+Spec: [traduccion.md](traduccion.md). Progreso: 23 / 25
 
 ## Relevo (2026-12-18, tarde) — léelo primero
 
@@ -15,8 +15,9 @@ en cualquier sitio de la vista y en el autocompletado; `t("…")` en el `@code`.
 `web/apps/site/src/routes/docs/i18n/urls.fud` (sus `og:` en texto, sin `canonical`, el paginador
 con `@t`). La sección «Decisión del 2026-12-18» de abajo manda sobre el traspaso anterior.
 
-**5.1 y 5.2 hechas (2026-12-18).** Siguiente: 5.3, que Pedro lea `/en/` y `/es/` en el
-navegador (las tres builds ya pasan). El método de la traducción (por página y con contexto, no
+**Fases 5 y 6 hechas (2026-12-18).** La web traducida está publicada en
+`fudic.pedrohurt.workers.dev` (fudic.dev aún no está en Cloudflare). Siguiente: el cierre, con el
+workflow `close`, cuando Pedro lo pida. El método de la traducción (por página y con contexto, no
 mensaje a mensaje) está en [traduccion-catalogos.md](traduccion-catalogos.md).
 
 **La tarea 5.1** (hecha). Reglas de Pedro para esta fase:
@@ -188,12 +189,18 @@ Lo que el usuario ya resuelve con lo que hay no es hallazgo: el `lang` de un lay
   (también con la autorización de Pedro). El modelo de un catálogo terminado es
   `web/apps/site/src/locales/en/routes/docs/i18n/urls.json`. Lo de `@web/ui` se traduce en cada
   app (`src/locales/en/libs/ui/…`).
-- [ ] 5.3 `pnpm build` de las tres apps. Comprobar que `/es/<página>` pinta lo mismo que la web de
+- [x] 5.3 Pedro la leyó publicada en `fudic.pedrohurt.workers.dev` (2026-12-18) y la da por buena.
+  Publicarla sacó el hallazgo 168 (`_headers` de Cloudflare), resuelto. Era: `pnpm build` de las tres apps. Comprobar que `/es/<página>` pinta lo mismo que la web de
   hoy, y que `/en/<página>` sale en inglés, `og:` incluidas.
 
 ## Fase 6 — Pruebas de la web
 
-- [ ] 6.1 `fudic add i18n` cambió los `visit('/x')` de los tests de las páginas a `/en/x`, que
+- [x] 6.1 Hecho el 2026-12-18. Los tests que miran texto visitan `/es/x` y esperan los enlaces con
+  su prefijo (`/tutorials/es/x`); los de snippets, que se pintan en el primer idioma, esperan el
+  inglés; `write.test.ts` lee `<pre translate="no">`; el e2e espera a que una página sin prefijo
+  llegue a la de su idioma. Salió el hallazgo 169 (en un test, el idioma iba delante de la base),
+  resuelto. site 169, mcp 30 y tutorials 169 tests en verde, e2e 9/9 en Chrome, Edge y Firefox.
+  Era: `fudic add i18n` cambió los `visit('/x')` de los tests de las páginas a `/en/x`, que
   esperan texto en español. Hay que dejarlos al día: o visitan `/es/x`, o esperan el inglés.
   También `spec` y los e2e de `web/tests`.
 

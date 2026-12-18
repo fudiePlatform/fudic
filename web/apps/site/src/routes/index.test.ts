@@ -1,11 +1,11 @@
 import { expect, test } from 'vitest';
 import { visit } from '@fudic/testing';
 
-test('answers /en/ with the headline and the two ways in', async () => {
-  const page = await visit('/en/');
+test('answers /es/ with the headline and the two ways in', async () => {
+  const page = await visit('/es/');
   expect(page.status).toBe(200);
   expect(page.document.querySelector('h1')?.textContent).toContain('Lo que aprendes con Fudic es la web');
-  expect(page.document.querySelector('a.start')?.getAttribute('href')).toBe('/docs/getting-started');
+  expect(page.document.querySelector('a.start')?.getAttribute('href')).toBe('/es/docs/getting-started');
   expect(page.document.querySelector('ui-command')).not.toBeNull();
 });
 

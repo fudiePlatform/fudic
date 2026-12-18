@@ -2,13 +2,13 @@ import { expect, test } from 'vitest';
 import { visit } from '@fudic/testing';
 
 test('answers /signal-store, opening with its level and its objectives', async () => {
-  const page = await visit('/en/signal-store');
+  const page = await visit('/es/signal-store');
   expect(page.status).toBe(200);
   expect(page.getByRole('heading', { level: 1 })).toHaveTextContent('Un signal compartido');
   expect(page.getByRole('heading', { name: 'Objetivos' })).toBeInTheDocument();
 });
 
 test('the menu marks it as the current tutorial', async () => {
-  const page = await visit('/en/signal-store');
-  expect(page.getByRole('link', { current: 'page' })).toHaveAttribute('href', '/tutorials/signal-store');
+  const page = await visit('/es/signal-store');
+  expect(page.getByRole('link', { current: 'page' })).toHaveAttribute('href', '/tutorials/es/signal-store');
 });

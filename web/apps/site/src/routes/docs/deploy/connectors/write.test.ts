@@ -3,10 +3,10 @@ import { describe, expect, test } from 'vitest';
 import { visit } from '@fudic/testing';
 
 test('answers /docs/deploy/connectors/write, the menu marking it', async () => {
-  const page = await visit('/en/docs/deploy/connectors/write');
+  const page = await visit('/es/docs/deploy/connectors/write');
   expect(page.status).toBe(200);
   expect(page.getByRole('heading', { level: 1 })).toHaveTextContent('Escribir un conector');
-  expect(page.getByRole('link', { current: 'page' })).toHaveAttribute('href', '/docs/deploy/connectors/write');
+  expect(page.getByRole('link', { current: 'page' })).toHaveAttribute('href', '/es/docs/deploy/connectors/write');
 });
 
 /**
@@ -28,14 +28,15 @@ describe('the code of «Escribir un conector» is the example’s', () => {
       .replaceAll('@@', '@')
       .replaceAll('&amp;', '&');
 
-  const blocks = [...PAGE.matchAll(/<ui-code \.path="([^"]+)"( data-excerpt)?>\s*<pre><code>([\s\S]*?)<\/code><\/pre>\s*<\/ui-code>/gu)].map(
+  // A block's `<pre>` says it is not to be translated: `<pre translate="no">`.
+  const blocks = [...PAGE.matchAll(/<ui-code \.path="([^"]+)"( data-excerpt)?>\s*<pre translate="no"><code>([\s\S]*?)<\/code><\/pre>\s*<\/ui-code>/gu)].map(
     ([, path, excerpt, code]) => ({ path: path!, excerpt: excerpt !== undefined, code: unescaped(code!) }),
   );
   const file = (path: string): string => readFileSync(new URL(path, EXAMPLE), 'utf8');
 
   test('every block with a path is one of these; the others are commands to type', () => {
     expect(blocks.length).toBe(PAGE.split('<ui-code .path=').length - 1);
-    for (const [, code] of PAGE.matchAll(/<ui-code>\s*<pre><code>([\s\S]*?)<\/code><\/pre>/gu)) {
+    for (const [, code] of PAGE.matchAll(/<ui-code>\s*<pre translate="no"><code>([\s\S]*?)<\/code><\/pre>/gu)) {
       for (const line of unescaped(code!).split('\n')) expect(line).toMatch(/^(?:pnpm|fudic|node|curl) /u);
     }
   });
