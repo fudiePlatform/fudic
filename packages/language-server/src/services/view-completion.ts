@@ -17,7 +17,7 @@
 
 import type { CompletionItem } from '@volar/language-service';
 import { CompletionItemKind } from 'vscode-languageserver-protocol';
-import type { Region } from '@fudic/compiler';
+import { IMPLICIT_T, type Region } from '@fudic/compiler';
 import { isReactive } from '@fudic/typecheck';
 import type * as ts from 'typescript';
 import { directiveContextAt, expressionValueContextAt, memberContextAt } from './position.js';
@@ -138,7 +138,8 @@ export function portableItems(
 
   const inScope = checker === undefined || file === undefined ? undefined : scopeTypes(checker, nodeAt(file, program.projected));
   return items.filter((item) => {
-    if (KEPT_WORDS.has(item.label) || functions.has(item.label)) return true;
+    // `t`, the one function the view calls anywhere (finding 166), declared or imported.
+    if (KEPT_WORDS.has(item.label) || functions.has(item.label) || item.label === IMPLICIT_T) return true;
     if (!isLocal(item)) return false;
     const type = inScope?.get(item.label);
     if (type === undefined || checker === undefined) return !callableKind(item);
