@@ -2,7 +2,36 @@
 
 Spec: [traduccion.md](traduccion.md). Progreso: 19 / 25
 
-## Traspaso (2026-12-18) — léelo antes de tocar nada
+## Relevo (2026-12-18, tarde) — léelo primero
+
+**Dónde está.** Rama `worktree-web-traducir-ingles`, todo commiteado y empujado (último:
+`docs(web-i18n): the i18n chapters…`). Sin `close` lanzado: se lanza solo al cierre. Fases 1–4
+hechas (hallazgos 155–166 resueltos, con tests, docs y tutoriales). La extensión instalada en VS
+Code es la de esta rama (`pnpm --filter fudic-vscode install:vsix` la reinstala).
+
+**Lo que ya funciona (decisión de abajo, ya implementada).** `i18nMeta` en `fudic.json` (las tres
+apps la tienen: `og:title`, `og:description` y `og:url`); `t` sin import en un `.fud`; `@t("…")`
+en cualquier sitio de la vista y en el autocompletado; `t("…")` en el `@code`. Ejemplo hecho:
+`web/apps/site/src/routes/docs/i18n/urls.fud` (sus `og:` en texto, sin `canonical`, el paginador
+con `@t`). La sección «Decisión del 2026-12-18» de abajo manda sobre el traspaso anterior.
+
+**Siguiente: la tarea 5.1, y solo ella.** Reglas de Pedro para esta fase:
+- **Una cosa cada vez.** Primero las páginas (5.1). Al acabarla, build y anclas en verde, commit y
+  push, y **se para y se le dice a Pedro**. No se pasa a los catálogos (5.2) sin su orden.
+- **Agentes solo con su autorización, y nunca con Opus 5.5**: `model: "sonnet"` (o `haiku`). Pedro
+  aún no ha autorizado lanzarlos: pregúntale antes.
+- 5.1 en cada `.fud` de `web/apps/{site,mcp,tutorials}/src/routes` y `web/libs/ui/src` (256): quitar
+  `<link rel="canonical" …>` del `<head>`; en `@render pager(…)` pasar `prevTitle: "X"` y
+  `nextTitle: "Y"` a `prevTitle: @t("X")`, `nextTitle: @t("Y")`; `translate="no"` en los `<pre>`
+  sin texto para una persona (código, salidas de terminal). Nada más: los `og:` se quedan.
+  Comprobación: `pnpm --filter @web/site build` (y `@web/mcp`, `@web/tutorials`),
+  `node .claude/skills/capitulo-web/scripts/anchors.cjs web` → `broken: 0`.
+
+**Tras la 5.1 (con orden de Pedro):** 5.2 `pnpm translate` en las tres apps y los catálogos `en`
+([traduccion-catalogos.md](traduccion-catalogos.md)); 5.3 build y comprobar `/en/` y `/es/`;
+fase 6, los tests de la web; cierre con `close`.
+
+## Traspaso (2026-12-18) — histórico
 
 **Dónde se trabaja.** Worktree `.claude/worktrees/web-traducir-ingles`, rama
 `worktree-web-traducir-ingles`. Cuatro commits sobre `main`, nada empujado. Ya tiene `pnpm install`
