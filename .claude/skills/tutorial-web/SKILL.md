@@ -104,8 +104,8 @@ El modelo es `web/apps/tutorials/src/routes/first-component.fud`: cópialo y cam
 <link rel="component" href="@web/ui/ui-note.fud">   (solo si usa <ui-note>)
 <link rel="component" href="@web/ui/ui-toc.fud">
 
-<head> título «<Título> · Tutoriales de Fudic», description, canonical y og:url en
-       https://fudic.dev/tutorials/<slug> </head>
+<head> título «<Título> · Tutoriales de Fudic», description y og:url en
+       https://fudic.dev/tutorials/<slug>; sin canonical, que escribe Fudic por idioma </head>
 
 @section nav { @render <categoría>Nav("<slug>") }      ← a la izquierda, los tutoriales
 @section toc { <ui-toc>… Objetivos, 1. …, Solución </ui-toc> }   ← a la derecha, los pasos

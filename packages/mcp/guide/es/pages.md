@@ -571,8 +571,13 @@ o "Respect Strong ETags" en una Cache Rule.
 
 `"locales": ["en", "es"]` y `"site": "https://example.com"` en `fudic.json` construyen cada página
 por locale, bajo `/en/…` y `/es/…`; el primero es el idioma del código. Los nodos de texto y
-atributos como `title`, `alt` no necesitan marca; un texto dentro de un valor (una prop, un módulo `.ts`)
-va en `t()` de `@fudic/i18n`: `.title=@t("About")`. `fudic translate` escribe
+atributos como `title`, `alt` no necesitan marca, ni `<meta name="description">`; un texto dentro de
+un valor (una prop, un argumento de `@render`, el `@code`) va en `t()`, que un `.fud` llama sin
+importarla: `.title=@t("About")` en la vista, `t("About")` en el `@code`. Un módulo `.ts` la importa
+de `@fudic/i18n`. Un fichero que declara su propia `t` se queda con la suya. Las `<meta>` de Open
+Graph y Twitter se nombran en `fudic.json`: `"i18nMeta": { "text": ["og:title", "og:description"],
+"url": ["og:url"] }` (lo escribe `fudic add i18n`); las de `url` reciben el idioma como un enlace.
+No escribas `<link rel="canonical">`: fudic lo escribe por locale. `fudic translate` escribe
 `src/locales/<locale>/…json`, textos de `.fudapi` incluidos; rellena cada `translation`.
 
 Comprueba con `fudic_check`. Temas relacionados: view, components, fudapi, testing.

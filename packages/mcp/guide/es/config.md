@@ -18,6 +18,7 @@ conoce es `FUD0725`, y también lo es un valor con otra forma.
 | `styles` | `{ "nombre": "ruta.css" }` | `{}` | Las hojas que un componente puede adoptar por nombre en el `shadowrootadoptedstylesheets` de su template raíz. |
 | `locales` | etiquetas BCP 47, al menos una | `["en"]` | Los idiomas de la app; el primero es el idioma en que está escrito el código. Ver `pages`. |
 | `site` | un origen, `https://example.com` | ninguno | Dónde se publica la app: las URL absolutas de `canonical` y `hreflang`. |
+| `i18nMeta` | `{ "text": [nombres], "url": [nombres] }` | ninguno | Las `<meta>` que se traducen además de `description`, por `name` o `property`: `text` como `og:title`, `url` como `og:url` (recibe el idioma). Ver `pages`. |
 | `server` | una carpeta del proyecto | `"src/server"` | Dónde viven los handlers de los `.fudapi`: código que solo corre en el servidor. |
 | `browser` | una carpeta del proyecto | `"src/browser"` | Dónde vive el código que corre en el navegador. |
 | `pipes` | una carpeta del proyecto | `"src/pipes"` | Dónde viven los pipes: su `.fudapi` y su implementación. |

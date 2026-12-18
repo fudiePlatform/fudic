@@ -19,17 +19,28 @@ served under its prefix (`/es/about`, `/en/about`), and `/` or a page asked with
 prefix of the page they are on.
 
 Every page carries its `canonical` and one `hreflang` link per locale, plus `x-default` on the
-page without a prefix, all as absolute URLs. `site` is the origin they are written on; a build
-in two or more locales requires it. `pnpm dev` uses the origin of each request instead.
+page without a prefix, all as absolute URLs: a page writes no `canonical` of its own. `site` is the
+origin they are written on; a build in two or more locales requires it. `pnpm dev` uses the
+origin of each request instead. An absolute link to `site` gets its prefix too.
 
 ## Extract and translate
 
-Text nodes and the translatable attributes (`title`, `alt`, `placeholder`, `aria-label`…) are
-messages with nothing to mark. Where the compiler cannot tell text from a value — a prop, a
-`.ts` module — wrap it in `t()`:
+Text nodes, the translatable attributes (`title`, `alt`, `placeholder`, `aria-label`…) and
+`<meta name="description">` are messages with nothing to mark. The `<meta>` HTML does not know,
+like Open Graph's, are named once in `fudic.json` (`fudic add i18n` writes Open Graph's and
+Twitter's):
+
+```jsonc
+"i18nMeta": { "text": ["og:title", "og:description"], "url": ["og:url"] }
+```
+
+`text` ones are translated; the URL of `url` ones gets the language like a link.
+
+Where the compiler cannot tell text from a value — a prop, an argument of `@render`, `@code`, a
+`.ts` module — wrap it in `t()`. A `.fud` calls it without importing it, `@t("…")` anywhere in
+the view, and a file that declares a `t` of its own keeps it:
 
 ```html
-@code { import { t } from '@fudic/i18n'; }
 <app-card .title=@t("Acerca de")></app-card>
 ```
 

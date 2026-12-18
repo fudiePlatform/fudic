@@ -112,7 +112,6 @@ es también prueba de la CLI, y lo que no se pueda crear con ella se anota en
 <head>
   <title>Nombre de la página · Fudic</title>
   <meta name="description" content="…">
-  <link rel="canonical" href="https://fudic.dev/docs/…">
   <meta property="og:type" content="article">
   <meta property="og:title" content="…">
   <meta property="og:description" content="…">
@@ -129,6 +128,11 @@ es también prueba de la CLI, y lo que no se pueda crear con ella se anota en
 <h2 id="mdn">El estándar, en MDN</h2>   ← tres o cuatro enlaces, cada uno con una frase
 ```
 
+- **Sin `<link rel="canonical">`**: la web tiene dos idiomas y Fudic lo escribe con el de cada
+  página. `og:title`, `og:description` y `og:url` se traducen solos (`i18nMeta` de `fudic.json`);
+  el `og:url` se escribe sin idioma, `https://fudic.dev/docs/…`.
+- **Textos que el compilador no distingue de un valor** (el argumento de un `@render`, una prop),
+  con `@t("…")`, sin importarla: `@render pager(…, prevTitle: @t("Los catálogos"), …)`.
 - **Ejemplos**: `<ui-code .path="src/…">` con `<pre><code>…</code></pre>`. `<ui-note>` para una nota;
   `.kind="tip"` o `.kind="important"` si hace falta. `<ol class="flow">` para pasos numerados.
 - **Escapes en un `.fud`**: `@` del texto o de un ejemplo se escribe `@@`. Dentro de un atributo
@@ -169,7 +173,7 @@ cuenta) y §2 (cómo dirigir un modelo). Todo lo anterior vale igual, con estas 
 1. **Dónde vive.** La app es `web/apps/mcp`, subapp del mismo dominio en `fudic.dev/mcp`. Las
    páginas se crean con `fudic g page` desde `web/apps/mcp`. El índice, el estado y el registro
    son los de `docs/web/mcp/README.md` (§3 y su registro), no los del README general.
-2. **URLs y menú.** La canónica y `og:url` son `https://fudic.dev/mcp/…`. El menú no es
+2. **URLs y menú.** `og:url` es `https://fudic.dev/mcp/…` (la canónica la escribe Fudic). El menú no es
    `docsNav`: es el snippet del MCP en `web/libs/ui/src/snippets/site.fud`. Sin componentes
    propios: se usan los de `ui` (`ui-code`, `ui-note`, `ui-toc`…); si falta uno, se añade a `ui`.
 3. **El código que se lee** es `packages/mcp`: `src/server.ts`, `src/project-tools.ts` y

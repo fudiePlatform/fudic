@@ -186,15 +186,11 @@ Total: 1,20 €</code></pre>
 
 <p>Todo está en español menos «Your cart». No es un despiste: el valor de una prop no se traduce solo. Un string que se pasa a un componente puede ser un texto, como un título, o un valor, como <code>"highlight"</code> o <code>"EUR"</code>, y el compilador no puede saber cuál es. Traducir un valor rompería el componente, así que Fudic solo traduce lo que tú marcas.</p>
 
-<p>Se marca con <code>t()</code>, de <code>@@fudic/i18n</code>:</p>
+<p>Se marca con <code>@@t()</code>. En un <code>.fud</code> no hace falta importarla, y el editor la ofrece al escribir <code>@@</code>:</p>
 
 <ui-code .path="src/routes/index.fud">
 <pre><code>&lt;link rel="layout" href="../layouts/_layout.fud"&gt;
 &lt;link rel="component" href="../components/myapp-cart/myapp-cart.fud"&gt;
-
-@@code &#123;
-  import &#123; t &#125; from "@@fudic/i18n";
-&#125;
 
 &lt;head&gt;
   &lt;title&gt;Home&lt;/title&gt;
@@ -221,17 +217,17 @@ Total: 1,20 €</code></pre>
   <li><strong>Recibe siempre un string escrito tal cual.</strong> <code>fudic translate</code> lee el código sin ejecutarlo, así que con una variable, <code>t(label)</code>, no hay texto que extraer.</li>
 </ul>
 
-<p>Prueba lo último: escribe <code>const label = "Your cart";</code> en el <code>@@code</code> y <code>.title=@@t(label)</code>. La página responde <code>500</code>, y la terminal de <code>fudic dev</code> dice por qué:</p>
+<p>Prueba lo último: añade <code>@@code &#123; const label = "Your cart"; &#125;</code> tras los <code>&lt;link&gt;</code> y escribe <code>.title=@@t(label)</code>. La página responde <code>500</code>, y la terminal de <code>fudic dev</code> dice por qué:</p>
 
-<pre class="output"><code>  my-app   src/routes/index.fud:14:23 - error FUD1020: `t()` takes a string literal as its first argument: a computed message cannot be extracted or translated
-  my-app     14  &lt;myapp-cart .title=@@t(label)&gt;&lt;/myapp-cart&gt;
+<pre class="output"><code>  my-app   src/routes/index.fud:11:23 - error FUD1020: `t()` takes a string literal as its first argument: a computed message cannot be extracted or translated
+  my-app     11  &lt;myapp-cart .title=@@t(label)&gt;&lt;/myapp-cart&gt;
   my-app                               ─────
   my-app     https://fudic.dev/docs/reference/diagnostics/FUD1020
   my-app   the typecheck failed: 1 error in 1 file</code></pre>
 
 <p><code>npx fudic translate</code> da el mismo error, termina sin cambiar el catálogo de la página y «Tu carrito» sigue ahí. Vuelve a <code>t("Your cart")</code> y la terminal de <code>fudic dev</code> dice <code>the typecheck is clean again</code>.</p>
 
-<p>En la vista no hace falta <code>t()</code>, porque el texto que se pinta ya se traduce solo. Fuera de ella sí: en una prop, como aquí, y en un módulo <code>.ts</code>, donde además admite huecos. Los dos casos están en <a href="/docs/i18n/code">Textos en el código</a>, y los plurales y <code>select</code>, en <a href="/docs/i18n/catalogs">Los catálogos</a>.</p>
+<p>En el texto de la vista no hace falta <code>@@t()</code>, porque el texto que se pinta ya se traduce solo. Fuera de él sí: en una prop, como aquí, en el argumento de un <code>@@render</code>, y en el <code>@@code</code> o un módulo <code>.ts</code>, donde además admite huecos. Un <code>.ts</code> sí la importa, de <code>@@fudic/i18n</code>. Los dos casos están en <a href="/docs/i18n/code">Textos en el código</a>, y los plurales y <code>select</code>, en <a href="/docs/i18n/catalogs">Los catálogos</a>.</p>
 
 <h2 id="solution">Solución</h2>
 

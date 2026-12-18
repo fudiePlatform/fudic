@@ -568,8 +568,13 @@ make Cloudflare drop the `ETag`: they go off in its zone, or "Respect Strong ETa
 
 `"locales": ["en", "es"]` and `"site": "https://example.com"` in `fudic.json` build each page
 per locale, under `/en/…` and `/es/…`; the first is the code's language. Text nodes and
-attributes like `title`, `alt` need no marking; a text inside a value (a prop, a `.ts` module)
-goes in `t()` of `@fudic/i18n`: `.title=@t("About")`. `fudic translate` writes
+attributes like `title`, `alt` need no marking, nor `<meta name="description">`; a text inside a
+value (a prop, an argument of `@render`, `@code`) goes in `t()`, which a `.fud` calls without
+importing it: `.title=@t("About")` in the view, `t("About")` in `@code`. A `.ts` module imports
+it from `@fudic/i18n`. A file that declares a `t` of its own keeps it. The `<meta>` of Open Graph
+and Twitter are named in `fudic.json`: `"i18nMeta": { "text": ["og:title", "og:description"],
+"url": ["og:url"] }` (`fudic add i18n` writes it); `url` ones take the language like a link. Do
+not write `<link rel="canonical">`: fudic writes it per locale. `fudic translate` writes
 `src/locales/<locale>/…json`, `.fudapi` texts included; fill in each `translation`.
 
 Check with `fudic_check`. Related topics: view, components, fudapi, testing.

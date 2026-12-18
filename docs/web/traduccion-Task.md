@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 18 / 25
+Spec: [traduccion.md](traduccion.md). Progreso: 19 / 25
 
 ## Traspaso (2026-12-18) — léelo antes de tocar nada
 
@@ -129,7 +129,7 @@ Lo que el usuario ya resuelve con lo que hay no es hallazgo: el `lang` de un lay
   `compiler/test/semantic/view-portable.test.ts` (`<p>@(t("x"))</p>` ya no es `FUD1140`).
 - [x] 4.4 Ejemplo para Pedro: `urls.fud` en su forma sencilla, con sus `og:` y `@t()` en el
   paginador, en `/en/` y `/es/`. Con su ok, los tests de cada uno y los hallazgos marcados.
-- [ ] 4.5 Documentación: «Idiomas y URLs», «El código», la referencia de `@fudic/i18n` y los campos
+- [x] 4.5 Documentación: «Idiomas y URLs», «El código», la referencia de `@fudic/i18n` y los campos
   de `fudic.json` en la web; la guía del MCP (`pages.md`, `view.md`, `components.md` y sus `es/`);
   el README de `@fudic/i18n`; los tutoriales `two-languages`, `localized-urls` y
   `plurals-and-formats` con su solución en `tutorials/`.

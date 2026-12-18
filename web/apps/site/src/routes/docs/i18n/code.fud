@@ -5,7 +5,7 @@
 
 <head>
   <title>Textos en el código · Fudic</title>
-  <meta name="description" content="Textos en el código en Fudic: t() marca los textos de una prop o de un módulo TypeScript, los del .fudapi se traducen solos, y el contenido de los datos se elige con locale.">
+  <meta name="description" content="Textos en el código en Fudic: t() marca los textos de una prop, de un snippet o de un módulo TypeScript, sin importarla en un .fud; los del .fudapi se traducen solos, y el contenido de los datos se elige con locale.">
   <link rel="canonical" href="https://fudic.dev/docs/i18n/code">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Textos en el código · Fudic">
@@ -23,7 +23,7 @@
     <details class="toggle"><summary>En esta página</summary></details>
       <ul>
         <li><a href="#t">t()</a></li>
-        <li><a href="#props">En una prop</a></li>
+        <li><a href="#props">En una prop o un snippet</a></li>
         <li><a href="#typescript">En TypeScript</a></li>
         <li><a href="#fudapi">Los textos del .fudapi</a></li>
         <li><a href="#content">El contenido de los datos</a></li>
@@ -34,29 +34,33 @@
 
 <h1>Textos en el código</h1>
 
-<p>En una prop y en el código TypeScript, el compilador no puede saber si un string es un texto o un valor, así que los textos se marcan con <code>t()</code>. Los textos del <code>.fudapi</code> se traducen sin marcar nada, y el contenido que llega de los datos se elige por idioma con <code>locale</code>.</p>
+<p>En una prop, en el argumento de un <code>@@render</code> y en el código TypeScript, el compilador no puede saber si un string es un texto o un valor, así que los textos se marcan con <code>t()</code>. En la vista se escribe <code>@@t("…")</code> y en el <code>@@code</code>, <code>t("…")</code>, sin importarla. Los textos del <code>.fudapi</code> se traducen sin marcar nada, y el contenido que llega de los datos se elige por idioma con <code>locale</code>.</p>
 
 <h2 id="t"><code>t()</code></h2>
 
-<p><code>t()</code> recibe el texto en el idioma del código y devuelve el del idioma de la página. Viene de <code>@@fudic/i18n</code>, y el compilador la sustituye por el texto traducido: en el navegador no queda ninguna llamada.</p>
+<p><code>t()</code> recibe el texto en el idioma del código y devuelve el del idioma de la página. El compilador la sustituye por el texto traducido: en el navegador no queda ninguna llamada.</p>
 
-<h2 id="props">En una prop</h2>
+<p>En un <code>.fud</code> no se importa. Fudic la declara, como <code>props&lt;T&gt;()</code>, y el editor la ofrece tras <code>@@</code> igual que <code>@@data</code>. En la vista vale en cualquier sitio donde se escribe una expresión: el texto, un atributo, una prop o un argumento.</p>
+
+<h2 id="props">En una prop o un snippet</h2>
 
 <p>El valor de una prop puede ser un texto, como un título, o un valor, como <code>"highlight"</code>. El compilador solo lo traduce si se marca:</p>
 
 <ui-code>
-<pre><code>@@code &#123;
-  import &#123; t &#125; from "@@fudic/i18n";
-&#125;
-
-&lt;app-card .title=@@t("About") .variant="highlight"&gt;&lt;/app-card&gt;</code></pre>
+<pre><code>&lt;app-card .title=@@t("About") .variant="highlight"&gt;&lt;/app-card&gt;</code></pre>
 </ui-code>
 
-<p>El título se traduce; <code>"highlight"</code> sigue igual en todos los idiomas.</p>
+<p>El título se traduce; <code>"highlight"</code> sigue igual en todos los idiomas. El argumento de un <code>@@render</code> es una prop del snippet, y se marca igual:</p>
+
+<ui-code>
+<pre><code>@@render pager(prev: "/docs/i18n", prevTitle: @@t("Translating an app"))</code></pre>
+</ui-code>
+
+<p><code>prev</code> es una URL y no se traduce. <code>prevTitle</code> es el texto del enlace.</p>
 
 <h2 id="typescript">En TypeScript</h2>
 
-<p>En un módulo <code>.ts</code> de la app, <code>t()</code> funciona igual. Un hueco se escribe <code>&#123;name&#125;</code> y su valor va en el segundo argumento:</p>
+<p>En el <code>@@code</code> de un <code>.fud</code>, <code>t()</code> se usa sin importarla. Un módulo <code>.ts</code> de la app la importa de <code>@@fudic/i18n</code>, y funciona igual. Un hueco se escribe <code>&#123;name&#125;</code> y su valor va en el segundo argumento:</p>
 
 <ui-code>
 <pre><code>import &#123; t &#125; from "@@fudic/i18n";
@@ -106,9 +110,11 @@ export function titleOf(slug: string): string &#123;
 <h2 id="details">Detalles</h2>
 
 <ul>
-  <li><strong>En la vista, <code>t()</code> es legal pero sobra</strong>: el texto que se pinta ya se traduce solo.</li>
+  <li><strong>En el texto de la vista, <code>@@t("…")</code> vale pero sobra</strong>: el texto que se pinta ya se traduce solo.</li>
+  <li><strong>Sin <code>@@</code>, <code>t("…")</code> en la vista es texto</strong>: la página pinta <code>t("…")</code> tal cual.</li>
+  <li><strong>Un fichero que declara su propia <code>t</code></strong>, en un import, una constante, un parámetro o una variable de bucle, se queda con la suya, y el compilador no la toca. Para usar las dos, la de Fudic se importa con otro nombre.</li>
   <li><strong>Un mensaje de <code>t()</code> no lleva etiquetas</strong>, porque devuelve un string. Puede llevar plurales (<a href="/docs/i18n/catalogs#plural">Plurales</a>).</li>
-  <li><strong><a href="/docs/reference/diagnostics/FUD1020"><code>FUD1020</code></a></strong> es el error de un <code>t()</code> cuyo texto no es un string escrito tal cual, o al que le falta la clave de un hueco.</li>
+  <li><strong><a href="/docs/reference/diagnostics/FUD1020"><code>FUD1020</code></a></strong> es el error de un <code>t()</code> cuyo texto no es un string escrito tal cual, al que le falta la clave de un hueco, o de un <code>t</code> que se pasa como valor en vez de llamarla.</li>
 </ul>
 
 @render pager(prev: "/docs/i18n", prevTitle: "Traducir una app", next: "/docs/i18n/catalogs", nextTitle: "Los catálogos")

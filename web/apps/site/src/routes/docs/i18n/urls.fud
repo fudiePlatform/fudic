@@ -51,7 +51,7 @@
 
 <h2 id="links">Enlaces y selector de idioma</h2>
 
-<p>Un enlace que empieza por <code>/</code> recibe el prefijo de la página en que está. En una página en inglés, <code>&lt;a href="/about"&gt;</code> va a <code>/en/about</code>, así que los enlaces se escriben una vez para todos los idiomas.</p>
+<p>Un enlace que empieza por <code>/</code> recibe el prefijo de la página en que está. En una página en inglés, <code>&lt;a href="/about"&gt;</code> va a <code>/en/about</code>, así que los enlaces se escriben una vez para todos los idiomas. Un enlace absoluto al <code>site</code> de la app, como <code>https://example.com/about</code>, lo recibe igual.</p>
 
 <p>Un enlace que ya lleva un prefijo se queda como está. Así se escribe un selector de idioma:</p>
 
@@ -85,7 +85,16 @@
   <li><strong>Un buscador enseña a cada persona la versión de su idioma</strong>, y no cuenta las demás como contenido duplicado (<a href="https://developers.google.com/search/docs/specialty/international/localized-versions" target="_blank" rel="noopener">las versiones localizadas, según Google</a>).</li>
   <li><strong><code>x-default</code></strong> es la página sin prefijo, la que redirige según el idioma.</li>
   <li><strong>Las URL son absolutas</strong>, sobre el <code>site</code> de <code>fudic.json</code>. En <code>fudic dev</code>, sobre el origen de cada petición.</li>
+  <li><strong>La página no escribe su <code>canonical</code></strong>: el de Fudic ya lleva el idioma, y dos se contradicen.</li>
 </ul>
+
+<p>Lo que comparte un enlace, como el <code>og:url</code> de Open Graph, es una <code>&lt;meta&gt;</code> que el estándar HTML no conoce. Si su nombre está en la lista <code>url</code> del <code>i18nMeta</code> de <code>fudic.json</code>, su URL recibe el idioma como un enlace:</p>
+
+<ui-code>
+<pre translate="no"><code>&lt;meta property="og:url" content="https://example.com/about"&gt;</code></pre>
+</ui-code>
+
+<p>En la página en inglés, Fudic escribe <code>https://example.com/en/about</code>. Una URL absoluta recibe el idioma si es del <code>site</code> de la app; una de otro origen se queda como está.</p>
 
 <h2 id="testing">Probarlo</h2>
 

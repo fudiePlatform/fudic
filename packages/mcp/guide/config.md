@@ -18,6 +18,7 @@ At the root of every app and library. Every key is optional; a key fudic does no
 | `styles` | `{ "name": "path.css" }` | `{}` | The sheets a component may adopt by name in the `shadowrootadoptedstylesheets` of its root template. |
 | `locales` | BCP 47 tags, at least one | `["en"]` | The languages of the app; the first is the one the code is written in. See `pages`. |
 | `site` | an origin, `https://example.com` | none | Where the app is published: the absolute URLs of `canonical` and `hreflang`. |
+| `i18nMeta` | `{ "text": [names], "url": [names] }` | none | The `<meta>` translated beyond `description`, by `name` or `property`: `text` like `og:title`, `url` like `og:url` (gets the language). See `pages`. |
 | `server` | a folder of the project | `"src/server"` | Where the handlers of the `.fudapi` live: code that only runs on the server. |
 | `browser` | a folder of the project | `"src/browser"` | Where the code that runs in the browser lives. |
 | `pipes` | a folder of the project | `"src/pipes"` | Where the pipes live: their `.fudapi` and their implementation. |

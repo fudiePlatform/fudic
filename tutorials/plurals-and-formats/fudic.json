@@ -6,5 +6,18 @@
   "browser": "src/browser",
   "baseline": "widely",
   "locales": ["en", "es"],
-  "site": "https://example.com"
+  "site": "https://example.com",
+  "i18nMeta": {
+    "text": [
+      "og:title",
+      "og:description",
+      "og:image:alt",
+      "twitter:title",
+      "twitter:description",
+      "twitter:image:alt"
+    ],
+    "url": [
+      "og:url"
+    ]
+  }
 }

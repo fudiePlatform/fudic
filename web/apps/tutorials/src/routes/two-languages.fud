@@ -62,10 +62,11 @@ npx fudic add i18n --locales en,es</code></pre>
   Installed dependencies (pnpm)
   locales en, es in fudic.json: fudic translate writes their catalogs
   site https://example.com in fudic.json: change it to your domain before you deploy
+  i18nMeta in fudic.json: the Open Graph and Twitter &lt;meta&gt; translated, og:url with the language
   src/layouts/_layout.fud: no lang on &lt;html&gt;, fudic writes the locale of each page
   src/routes/index.test.ts: its visits go to /en/, the first locale</code></pre>
 
-<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El comando instala <code>@@fudic/i18n</code> y escribe <code>"locales": ["en", "es"]</code> en <code>fudic.json</code>. El orden importa. El primero es el idioma en que escribes el código, así que los textos de tus <code>.fud</code> van en inglés, y el español es su traducción. Las otras tres líneas las verás en los pasos 4 y 5.</p>
+<p>Con <code>--bare</code>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El comando instala <code>@@fudic/i18n</code> y escribe <code>"locales": ["en", "es"]</code> en <code>fudic.json</code>. El orden importa. El primero es el idioma en que escribes el código, así que los textos de tus <code>.fud</code> van en inglés, y el español es su traducción. <code>i18nMeta</code> nombra las <code>&lt;meta&gt;</code> de Open Graph y Twitter, lo que enseña un enlace compartido, para que también se traduzcan. Las otras tres líneas las verás en los pasos 4 y 5.</p>
 
 <h2 id="page">2. Escribe la página</h2>
 

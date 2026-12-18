@@ -62,7 +62,11 @@
 <pre><code>&#123;
   "kind": "app",
   "locales": ["es", "en"],
-  "site": "https://example.com"
+  "site": "https://example.com",
+  "i18nMeta": &#123;
+    "text": ["og:title", "og:description", "og:image:alt", "twitter:title", "twitter:description", "twitter:image:alt"],
+    "url": ["og:url"]
+  &#125;
 &#125;</code></pre>
 </ui-code>
 
@@ -70,6 +74,7 @@
   <li><strong>El primero es el idioma en que está escrito el código.</strong> En este ejemplo, los textos de los <code>.fud</code> están en español, y el inglés es una traducción.</li>
   <li><strong>Si el código está en otro, lo dice <code>sourceLocale</code>.</strong> El primero de <code>locales</code> es también el idioma por defecto: el de quien no pide ninguno de los otros. Con <code>"locales": ["en", "es"]</code> y <code>"sourceLocale": "es"</code>, el código está en español y quien llega sin preferencia ve la web en inglés.</li>
   <li><strong><code>site</code> es el origen en que se publica la app.</strong> Con dos idiomas o más, el build lo necesita para escribir las URL absolutas de cada versión (<a href="/docs/i18n/urls#alternates">Las otras versiones de una página</a>).</li>
+  <li><strong><code>i18nMeta</code> son las <code>&lt;meta&gt;</code> que el proyecto traduce</strong> además de la descripción. Las de la lista <code>text</code> son texto, como el título de Open Graph que enseña un enlace compartido. Las de <code>url</code> son una URL de la app, que recibe el idioma como un enlace. <code>fudic add i18n</code> la escribe con las de Open Graph y Twitter, y el proyecto la cambia a su gusto.</li>
 </ul>
 
 <h2 id="what">Lo que se traduce solo</h2>
@@ -79,6 +84,7 @@
 <ul>
   <li><strong>El texto</strong> que tiene al menos una letra. Un número o un signo suelto no se traduce.</li>
   <li><strong>Los atributos que lee una persona</strong>: <code>title</code>, <code>alt</code>, <code>placeholder</code>, <code>aria-label</code> y los demás de la lista del estándar HTML y de ARIA.</li>
+  <li><strong>La descripción de la página</strong>, <code>&lt;meta name="description"&gt;</code>, y las <code>&lt;meta&gt;</code> que el proyecto nombra en <code>i18nMeta</code>. Open Graph y Twitter no son HTML, así que el estándar no las cuenta como texto, y por eso las nombra el proyecto.</li>
   <li><strong>Los textos fijos de una expresión que se pinta</strong>: los dos lados de <code>@@(done ? "Done" : "Pending")</code>.</li>
 </ul>
 
@@ -93,7 +99,7 @@
 
 <p>Aquí se traducen el <code>placeholder</code> y el <code>aria-label</code>. El nombre de la tienda no, porque está bajo <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/translate" target="_blank" rel="noopener"><code>translate="no"</code></a>, el atributo estándar que también respetan los traductores del navegador.</p>
 
-<p>Tampoco se traducen el CSS, los <code>&lt;script&gt;</code>, <code>@@raw</code>, los comentarios ni el valor de una prop. Un string que se pasa a un componente puede ser un texto o un valor, así que, si es un texto, se marca con <code>t()</code> (<a href="/docs/i18n/code">Textos en el código</a>).</p>
+<p>Tampoco se traducen el CSS, los <code>&lt;script&gt;</code>, <code>@@raw</code>, los comentarios, el valor de una prop ni el argumento de un <code>@@render</code>. Un string que se pasa a un componente o a un snippet puede ser un texto o un valor que se compara en un <code>@@if</code>. Si es un texto, se marca con <code>@@t("…")</code>, que no hace falta importar. Lo explica <a href="/docs/i18n/code">Textos en el código</a>.</p>
 
 <h2 id="sentence">La unidad es la frase</h2>
 

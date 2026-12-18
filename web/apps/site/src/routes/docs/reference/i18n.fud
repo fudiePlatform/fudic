@@ -42,15 +42,17 @@
 type MessageArg = string | number | bigint</code></pre>
 </ui-code>
 
-<p>Recibe un texto en el idioma en que está escrito el código y devuelve su traducción. Se usa en el <code>@@code</code>, como valor de una prop y en los módulos <code>.ts</code> de la app. Guía: <a href="/docs/i18n/code#t">Idiomas en el código</a>.</p>
+<p>Recibe un texto en el idioma en que está escrito el código y devuelve su traducción. Se usa en el <code>@@code</code>, en cualquier sitio de la vista como <code>@@t("…")</code> y en los módulos <code>.ts</code> de la app. Guía: <a href="/docs/i18n/code#t">Idiomas en el código</a>.</p>
 
 <ul>
   <li><strong><code>message</code></strong> es un texto fijo, no una variable: es lo que extrae <code>fudic translate</code>.</li>
   <li>Si el mensaje tiene huecos, <strong><code>args</code></strong> es un objeto escrito en la propia llamada, con una clave por hueco.</li>
+  <li><strong>En un <code>.fud</code> no se importa</strong>: la declara <code>fudic-globals.d.ts</code>. Un fichero que declara su propia <code>t</code> se queda con la suya. Un módulo <code>.ts</code> la importa.</li>
 </ul>
 
 <ui-code>
-<pre><code>import &#123; t &#125; from "@@fudic/i18n";
+<pre><code>// src/server/posts.ts
+import &#123; t &#125; from "@@fudic/i18n";
 
 throw notFound(t("There is no post called &#123;slug&#125;", &#123; slug &#125;));</code></pre>
 </ui-code>
@@ -73,12 +75,12 @@ throw notFound(t("There is no post called &#123;slug&#125;", &#123; slug &#125;)
 
 <h2 id="links">Los enlaces</h2>
 
-<p>En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <code>href</code> que empieza por <code>/</code>: <code>/blog</code> se escribe <code>/es/blog</code> en la versión en español. Guía: <a href="/docs/i18n/urls#links">URLs por idioma</a>.</p>
+<p>En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <code>href</code> que empieza por <code>/</code>: <code>/blog</code> se escribe <code>/es/blog</code> en la versión en español. Hace lo mismo con una URL absoluta del <code>site</code> de la app, y con el <code>content</code> de las <code>&lt;meta&gt;</code> de la lista <code>url</code> de <code>i18nMeta</code>, como <code>og:url</code>. Guía: <a href="/docs/i18n/urls#links">URLs por idioma</a>.</p>
 
 <p>Deja como están:</p>
 
 <ul>
-  <li>las URLs que no empiezan por <code>/</code>, o que empiezan por <code>//</code>;</li>
+  <li>las URLs que no empiezan por <code>/</code>, o que empiezan por <code>//</code>, salvo las del <code>site</code>;</li>
   <li>las que ya llevan uno de los idiomas del proyecto;</li>
   <li>las de los ficheros de Fudic, y las que terminan en un fichero con extensión.</li>
 </ul>
@@ -87,7 +89,7 @@ throw notFound(t("There is no post called &#123;slug&#125;", &#123; slug &#125;)
 
 <ul>
   <li><strong>Si un módulo no pasa por el compilador</strong>, <code>t</code> lanza <code>compiled away: this module was not compiled for a locale</code>.</li>
-  <li><strong>Los diagnósticos</strong>: <a href="/docs/reference/diagnostics/FUD1020"><code>FUD1020</code></a>, un <code>t()</code> que no se puede extraer; <a href="/docs/reference/diagnostics/FUD1022"><code>FUD1022</code></a>, falta una traducción; <a href="/docs/reference/diagnostics/FUD1024"><code>FUD1024</code></a>, una traducción no válida; <a href="/docs/reference/diagnostics/FUD1025"><code>FUD1025</code></a>, el mismo texto con huecos distintos.</li>
+  <li><strong>Los diagnósticos</strong>: <a href="/docs/reference/diagnostics/FUD1020"><code>FUD1020</code></a>, un <code>t()</code> que no se puede extraer o un <code>t</code> que no se llama; <a href="/docs/reference/diagnostics/FUD1022"><code>FUD1022</code></a>, falta una traducción; <a href="/docs/reference/diagnostics/FUD1024"><code>FUD1024</code></a>, una traducción no válida; <a href="/docs/reference/diagnostics/FUD1025"><code>FUD1025</code></a>, el mismo texto con huecos distintos.</li>
   <li><strong><code>$message</code> y <code>$href</code></strong> los llama el código que genera el compilador. Las funciones de catálogo (<code>parseCatalog</code>, <code>mergeCatalog</code>…) las usan <code>fudic translate</code> y el editor.</li>
 </ul>
 
