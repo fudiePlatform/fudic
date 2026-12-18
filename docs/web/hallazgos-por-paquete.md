@@ -19,13 +19,13 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 38 | 33 |  | 5 |
-| @fudic/i18n | 2 | 1 |  | 1 |
-| @fudic/language-core: proyección y tipos | 5 | 4 |  | 1 |
+| @fudic/compiler | 38 | 37 |  | 1 |
+| @fudic/i18n | 2 | 2 |  | 0 |
+| @fudic/language-core: proyección y tipos | 5 | 5 |  | 0 |
 | @fudic/typecheck | 6 | 6 |  | 0 |
 | @fudic/vite | 32 | 32 |  | 0 |
 | @fudic/formatter | 1 | 1 |  | 0 |
-| @fudic/config | 9 | 7 |  | 2 |
+| @fudic/config | 9 | 9 |  | 0 |
 | @fudic/server | 6 | 6 |  | 0 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
@@ -36,14 +36,14 @@ aparece.
 | @fudic/di | 2 | 2 |  | 0 |
 | @fudic/testing | 12 | 12 |  | 0 |
 | @fudic/spec y @fudic/workbench | 7 | 7 |  | 0 |
-| @fudic/cli | 52 | 51 |  | 1 |
+| @fudic/cli | 52 | 52 |  | 0 |
 | @fudic/mcp | 12 | 12 |  | 0 |
-| @fudic/language-server | 5 | 4 |  | 1 |
+| @fudic/language-server | 5 | 5 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | @fudic/cloudflare | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **235** | **224** |  | **11** |
+| **Total** | **235** | **234** |  | **1** |
 
 ## Cómo se arreglan
 
@@ -135,17 +135,17 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 160 | Un enlace dinámico dentro de un `@snippet` rompe la página: `$href is not defined` |
 | ✅ 161 | Una constante del `@code` que solo lee el `<head>` de una ruta no existe al pintarla |
 | ✅ 162 | `t()` en el argumento de un `@render` es `FUD1140` |
-| 163 | Las `meta` de Open Graph y Twitter no se traducen: el proyecto las nombra en `fudic.json` (→ `config`; → `cli`: `fudic add i18n`; → la guía del MCP y la web) |
-| 164 | `og:url` se queda sin el idioma: las `meta` con URL, en `fudic.json` (→ `config`; → `i18n`: `$href` con `site`) |
-| 165 | `t` hay que importarla en cada `.fud`: declarada en `fudic-globals.d.ts`, sin import (→ `language-core`) |
-| 166 | `@t("…")` en cualquier sitio de la vista, no solo en una prop (→ `language-server`: el autocompletado tras `@`) |
+| ✅ 163 | Las `meta` de Open Graph y Twitter no se traducen: el proyecto las nombra en `fudic.json` (→ `config`; → `cli`: `fudic add i18n`; → la guía del MCP y la web) |
+| ✅ 164 | `og:url` se queda sin el idioma: las `meta` con URL, en `fudic.json` (→ `config`; → `i18n`: `$href` con `site`) |
+| ✅ 165 | `t` hay que importarla en cada `.fud`: declarada en `fudic-globals.d.ts`, sin import (→ `language-core`) |
+| ✅ 166 | `@t("…")` en cualquier sitio de la vista, no solo en una prop (→ `language-server`: el autocompletado tras `@`) |
 
 ### @fudic/i18n (2)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 157 | Un enlace a otra app del mismo dominio pierde el idioma (→ `config`: la lectura del workspace; → `vite`: los `base` del grupo) |
-| 164 | `$href` pone el idioma en una URL absoluta del `site` (desde `compiler`) |
+| ✅ 164 | `$href` pone el idioma en una URL absoluta del `site` (desde `compiler`) |
 
 ### @fudic/language-core: proyección y tipos (5)
 
@@ -155,7 +155,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 56 | Los argumentos con nombre de un snippet acaban en el parámetro equivocado |
 | ✅ 58 | Errores con los tipos internos `$Missing`, `$Slots` y `$Scalar` |
 | ✅ 64 | Leer un `ref` en la plantilla da un error que manda al `.fudapi` |
-| 165 | `t` en `fudic-globals.d.ts`, con su autocompletado (desde `compiler`) |
+| ✅ 165 | `t` en `fudic-globals.d.ts`, con su autocompletado (desde `compiler`) |
 
 ### @fudic/typecheck (6)
 
@@ -222,8 +222,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 100 | Un `baseline` mal escrito trae un `FUD0726` falso; `"2024"` entre comillas (→ `vite`: el `FUD1524` de antes de fallar) |
 | ✅ CLI-3 | La plantilla de `page.headers` sin Service Worker (→ `cli`) |
 | ✅ 158 | Con el código en un idioma que no es el primero de `locales`, `fudic translate` lo da todo por hecho y por pendiente: `sourceLocale` (→ `cli`) |
-| 163 | Las `meta` que el proyecto traduce, leídas de `fudic.json` y en su schema (desde `compiler`) |
-| 164 | Las `meta` cuya URL lleva el idioma, leídas de `fudic.json` y en su schema (desde `compiler`) |
+| ✅ 163 | Las `meta` que el proyecto traduce, leídas de `fudic.json` y en su schema (desde `compiler`) |
+| ✅ 164 | Las `meta` cuya URL lleva el idioma, leídas de `fudic.json` y en su schema (desde `compiler`) |
 
 ### @fudic/server (6)
 
@@ -382,7 +382,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-47 | `fudic spec` falla sin decir por qué cuando pnpm no puede instalar antes de ejecutar |
 | ✅ CLI-48 | `add i18n` cambia la URL del test pero no su nombre |
 | ✅ CLI-49 | El test de `fudic g component` montaba sin props y fallaba en cuanto había una obligatoria: monta con el caso `base` del fixture |
-| 163 | `fudic add i18n` escribe las `meta` de Open Graph y Twitter en `fudic.json` (desde `compiler`) |
+| ✅ 163 | `fudic add i18n` escribe las `meta` de Open Graph y Twitter en `fudic.json` (desde `compiler`) |
 
 ### @fudic/mcp (12)
 
@@ -409,7 +409,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 137 | La bombilla de un slot mal escrito propone primero el que menos se parece (→ `api`: su distancia) |
 | ✅ 98 | `FUD1547` no ofrece quitar lo que debilita la política; `FUD1545` sale una vez en el build y dos en el editor |
 | ✅ 99 | `FUD1555` no ofrece «Explain» ni «Use textContent» (→ `compiler`: `FUD1140` con `signal(trustedHtml(""))`) |
-| 166 | Tras `@` en la vista, el autocompletado ofrece `t` (desde `compiler`) |
+| ✅ 166 | Tras `@` en la vista, el autocompletado ofrece `t` (desde `compiler`) |
 
 ### @fudic/vscode (1)
 

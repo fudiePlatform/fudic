@@ -239,6 +239,40 @@ describe('readProjectConfig', () => {
       });
     });
 
+    describe('i18nMeta (findings 163 and 164)', () => {
+      it('is absent when the file declares none', () => {
+        expect(readProjectConfig(ROOT, io('{"locales":["en","es"]}')).config).not.toHaveProperty('i18nMeta');
+      });
+
+      it('takes its two lists, trimmed and lowercased, and an absent list as empty', () => {
+        const result = readProjectConfig(ROOT, io('{"i18nMeta":{"text":[" OG:Title ","twitter:title"]}}'));
+        expect(result.diagnostics).toEqual([]);
+        expect(result.config?.i18nMeta).toEqual({ text: ['og:title', 'twitter:title'], url: [] });
+        expect(readProjectConfig(ROOT, io('{"i18nMeta":{"url":["og:url"]}}')).config?.i18nMeta).toEqual({ text: [], url: ['og:url'] });
+      });
+
+      it.each([
+        ['not an object', '[]', 'it is not an object'],
+        ['null', 'null', 'it is not an object'],
+        ['another key', '{"txt":[]}', '"txt" is not "text" or "url"'],
+        ['a list that is not one', '{"text":"og:title"}', '"text" is not a list'],
+        ['an empty name', '{"url":[" "]}', '"url" holds " ", which is not a name'],
+        ['a name that is not text', '{"text":[1]}', '"text" holds 1, which is not a name'],
+        ['a name twice, in two lists', '{"text":["og:url"],"url":["OG:URL"]}', '"og:url" is named twice'],
+      ])('%s is FUD0725 problem i18n-meta', (_case, value, reason) => {
+        const text = `{"i18nMeta":${value}}`;
+        const result = readProjectConfig(ROOT, io(text));
+
+        expect(result.config).toBeNull();
+        const d = result.diagnostics[0]!;
+        expect(d.code).toBe('FUD0725');
+        expect(d.message).toBe(
+          `fudic.json "i18nMeta" must be { "text"?: ["og:title", …], "url"?: ["og:url", …] }, the name or property of each <meta>, each in one list: ${reason}`,
+        );
+        expect(text.slice(d.span!.start, d.span!.end)).toBe('"i18nMeta"');
+      });
+    });
+
     it('a bad locales does not rescue the other fields, and adds to their diagnostics', () => {
       const result = readProjectConfig(ROOT, io('{"id":"Shop","locales":[]}'));
 

@@ -304,6 +304,12 @@ describe('catalogs, read and never written (§4.10)', () => {
   it('hands the compile the bases of the apps of the origin, / when it is given none (finding 157)', () => {
     expect(new Catalogs(root, ['es', 'en'], false).compileFor('en').bases).toEqual(['/']);
     expect(new Catalogs(root, ['es', 'en'], false, ['/mcp/', '/']).compileFor('en').bases).toEqual(['/mcp/', '/']);
+    // The site and the <meta> of the project travel to the compile (findings 163 and 164).
+    const meta = { text: ['og:title'], url: ['og:url'] };
+    const full = new Catalogs(root, ['es', 'en'], false, ['/'], 'https://example.com', meta).compileFor('en');
+    expect([full.site, full.meta]).toEqual(['https://example.com', meta]);
+    expect(new Catalogs(root, ['es', 'en'], false).compileFor('en')).not.toHaveProperty('site');
+    expect(new Catalogs(root, ['es', 'en'], false).compileFor('en')).not.toHaveProperty('meta');
   });
 
   it('a build reads each once; dev, on every compile', () => {

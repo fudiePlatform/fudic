@@ -33,9 +33,9 @@ describe('FUD1020: a t() the extraction cannot use', () => {
     expect(found(source)).toEqual([['FUD1020', '"Hola {name}"']]);
   });
 
-  it('nothing when nothing is imported from @fudic/i18n', () => {
+  it('nothing for a t of the file\'s own; a t without an import is fudic\'s (finding 165)', () => {
     expect(found(component('<p>@t(v)</p>', '@code { const t = (s: string) => s; }\n'))).toEqual([]);
-    expect(found(component('<p>@t(v)</p>'))).toEqual([]);
+    expect(found(component('<p>@t(v)</p>'))).toEqual([['FUD1020', 'v']]);
   });
 
   it('a valid call is fine', () => {

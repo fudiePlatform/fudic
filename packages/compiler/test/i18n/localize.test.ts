@@ -254,6 +254,18 @@ describe('t() (§4.3): always rewritten', () => {
     const out = whole(component('<p>x</p>', "@code { import { t } from '@fudic/i18n'; const e = t('Error'); }\n"), { Error: 'Oops' });
     expect(out).toContain('const e = (`Oops`);');
   });
+
+  it('without an import (finding 165): in the view, in an attribute and in @code, and nothing is imported', () => {
+    const out = whole(component('<p title=@t("Hola")>@t("Hola")</p>', "@code { const e = t('Error'); }\n"), { Hola: 'Hello', Error: 'Oops' });
+    expect(out).toContain('<p title=@(`Hello`)>@(`Hello`)</p>');
+    expect(out).toContain('const e = (`Oops`);');
+    expect(out).not.toContain('import');
+  });
+
+  it('a file with a t of its own keeps its calls as written', () => {
+    const code = '@code { const t = (s: string) => s.toUpperCase(); }\n';
+    expect(view('<p>@t("Hola")</p>', { Hola: 'Hello' }, code)).toBe('<p>@t("Hola")</p>');
+  });
 });
 
 describe('pipes, format() and locale (§4.4, SDD-71 §4.2)', () => {
@@ -367,6 +379,49 @@ describe('the document (§4.7, §4.8)', () => {
 
     it('a dynamic href carries them to $href', () => {
       expect(whole(component('<a href=@u>x</a>'), {}, at())).toContain('@($href((u),`en`,[`es`,`en`],[`/mcp/`,`/`]))');
+    });
+  });
+
+  describe('the <meta> of the project (findings 163 and 164)', () => {
+    const PAGE = (head: string): string => `<head>\n${head}\n</head>\n<p>x</p>\n`;
+    const meta = { text: ['og:title'], url: ['og:url', 'twitter:url'] };
+    const page = (head: string, i18n: LocaleCompile): string =>
+      localizeSource(PAGE(head), 'src/routes/about.fud', i18n).source.split('\n</head>')[0]!.replace('<head>\n', '');
+    const withMeta = (table: Table, site?: string): LocaleCompile => ({
+      ...i18nOf(table),
+      meta,
+      ...(site === undefined ? {} : { site }),
+    });
+
+    it('a meta of the text list is translated like description; one off the list stays', () => {
+      const head = '<meta property="og:title" content="Hola">\n<meta property="og:type" content="Hola">';
+      expect(page(head, withMeta({ Hola: 'Hello' }))).toBe('<meta property="og:title" content="Hello">\n<meta property="og:type" content="Hola">');
+      expect(page(head, i18nOf({ Hola: 'Hello' }))).toBe(head);
+    });
+
+    it('a meta of the url list takes the language: a path, and an absolute URL of the site', () => {
+      const head =
+        '<meta property="og:url" content="https://example.com/about">\n<meta name="twitter:url" content="/about">\n' +
+        '<meta property="og:image" content="https://example.com/a.png">\n<meta property="og:url" content="https://other.org/about">';
+      expect(page(head, withMeta({}, 'https://example.com'))).toBe(
+        '<meta property="og:url" content="https://example.com/en/about">\n<meta name="twitter:url" content="/en/about">\n' +
+          '<meta property="og:image" content="https://example.com/a.png">\n<meta property="og:url" content="https://other.org/about">',
+      );
+      // Without the site, an absolute URL is another origin's.
+      expect(page('<meta property="og:url" content="https://example.com/about">', withMeta({}))).toBe(
+        '<meta property="og:url" content="https://example.com/about">',
+      );
+    });
+
+    it('a dynamic URL of the list goes through $href with the site, and imports it', () => {
+      const out = localizeSource(PAGE('<meta property="og:url" content=@url>'), 'src/routes/about.fud', withMeta({}, 'https://example.com')).source;
+      expect(out).toContain('<meta property="og:url" content=@($href((url),`en`,[`es`,`en`],[`/`],`https://example.com`))>');
+      expect(out).toContain("import { $href } from '@fudic/i18n';");
+    });
+
+    it('a meta named by nothing the list knows, or with no content, is left alone', () => {
+      const head = '<meta property="og:url">\n<meta charset="utf-8">\n<meta property=@p content="/x">';
+      expect(page(head, withMeta({}, 'https://example.com'))).toBe(head);
     });
   });
 

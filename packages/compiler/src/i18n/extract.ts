@@ -16,6 +16,7 @@ import { parseDocument } from '../html/index.js';
 import { JsBatch, type FragmentId, type JsFragmentKind, type OxcNode } from '../oxc/index.js';
 import { documentRoots, walk } from '../semantic/index.js';
 import { keyExpression } from '../control/index.js';
+import type { SnippetDeclNode } from '../snippet/index.js';
 import type { Diagnostic, ParseResult, Span } from '../types/index.js';
 import { withDiagnostics } from '../types/index.js';
 import { FUD0170 } from '@fudic/diagnostics';
@@ -103,6 +104,10 @@ export function batchOf(source: string, document: StructuredDocument): DocumentB
   };
 
   walk(documentRoots(document), {
+    // A snippet's parameters, wherever it is declared: a `t` among them is the file's own.
+    enterBlock: (owner) => {
+      if (owner.type === 'snippet') add((owner as SnippetDeclNode).signature, 'params');
+    },
     interpolation: (expr) => add(expr.expr),
     binding: (expr) => add(expr.expr),
     inlineCode: (node) => add(node.group.inner, 'block-statements'),
@@ -125,8 +130,6 @@ export function batchOf(source: string, document: StructuredDocument): DocumentB
       add(node.header.inner, kind);
     },
   });
-  // A snippet's parameters: a `t` among them is the file's own, and keeps `t()` the user's.
-  for (const snippet of document.snippets) add(snippet.signature, 'params');
   const viewIds = [...ids];
   const codeIds = (document.code?.parts ?? []).map((part) => {
     const id = batch.add('module-statements', part.js);

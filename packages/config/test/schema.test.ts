@@ -15,12 +15,23 @@ describe('the schema of fudic.json', () => {
   it('names every key the reader knows, and no other', () => {
     expect(Object.keys(props).sort()).toEqual(
       [
-        'api', 'baseline', 'browser', 'css', 'deploy', 'diagnostics', 'earlyHints', 'globalStyles', 'guide', 'id', 'kind',
-        'locales', 'pipes', 'prefix', 'serve', 'server', 'site', 'sourceLocale', 'styles',
+        'api', 'baseline', 'browser', 'css', 'deploy', 'diagnostics', 'earlyHints', 'globalStyles', 'guide', 'i18nMeta', 'id',
+        'kind', 'locales', 'pipes', 'prefix', 'serve', 'server', 'site', 'sourceLocale', 'styles',
       ].sort(),
     );
     expect(schema.additionalProperties).toBe(false);
     expect(props['id']!.pattern).toBe('^[a-z][a-z0-9-]*$');
+  });
+
+  it('i18nMeta: two lists of names, with Open Graph and Twitter as what the editor completes', () => {
+    const meta = props['i18nMeta']!;
+    expect(meta['additionalProperties']).toBe(false);
+    for (const list of ['text', 'url']) {
+      const items = meta.properties![list]!['items'] as { readonly examples: readonly string[] };
+      expect(meta.properties![list]!['uniqueItems']).toBe(true);
+      expect(items.examples).toContain('og:title');
+      expect(items.examples).toContain('og:url');
+    }
   });
 
   it('SDD-92: deploy takes a target, a group like an id, and the target’s own object', () => {

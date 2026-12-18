@@ -75,6 +75,23 @@ describe('$href (§4.8)', () => {
     });
   });
 
+  describe('with the site, an absolute URL of it (finding 164)', () => {
+    const SITE = 'https://example.com';
+
+    it('takes the language on its path, as a path does', () => {
+      expect($href(`${SITE}/about?x#y`, 'en', LOCALES, ['/'], SITE)).toBe(`${SITE}/en/about?x#y`);
+      expect($href(SITE, 'en', LOCALES, ['/'], SITE)).toBe(`${SITE}/en/`);
+      expect($href(`${SITE}/mcp/tools`, 'en', LOCALES, ['/mcp/', '/'], SITE)).toBe(`${SITE}/mcp/en/tools`);
+    });
+
+    it('leaves another origin, what only begins like the site, and a file as they are', () => {
+      for (const value of ['https://other.org/about', `${SITE}.evil/about`, `${SITE}/a.png`, `${SITE}/es/about`]) {
+        expect($href(value, 'en', LOCALES, ['/'], SITE)).toBe(value);
+      }
+      expect($href(`${SITE}/about`, 'en', LOCALES)).toBe(`${SITE}/about`);
+    });
+  });
+
   it('uses the locales it is given', () => {
     expect($href('/fr/about', 'en', ['en', 'fr'])).toBe('/fr/about');
     expect($href('/fr/about', 'en', ['en'])).toBe('/en/fr/about');

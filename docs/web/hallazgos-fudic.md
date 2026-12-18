@@ -3187,6 +3187,15 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que el proyecto diga en `fudic.json`, una vez, qué otras `meta` son
   texto para una persona. Por defecto, solo las del estándar. Un `@t("…")` en el `content` sigue
   mandando, y `translate="no"` deja una `meta` sin traducir aunque esté en la lista.
+- **Resuelto el 2026-12-18.** `"i18nMeta": { "text": ["og:title", …] }` en `fudic.json`, con su
+  schema (el editor completa Open Graph y Twitter) y `FUD0725` si no es una lista de nombres. La
+  `meta` se compara por su `name` o su `property`. La extracción, la compilación de cada idioma,
+  `fudic translate` y la ayuda del editor la leen; `fudic add i18n` la escribe con las de Open
+  Graph y Twitter. `keywords` sigue fuera, como decidió el SDD-58 (`compiler/test/i18n/extract.test.ts`,
+  `vocabulary.test.ts`, `localize.test.ts`, `config/test/read.test.ts`, `schema.test.ts`,
+  `cli/test/translate.test.ts`, `workspace/add-and-pieces.test.ts`,
+  `language-server/test/translations.test.ts`, `vite/test/i18n.test.ts`). En `/en/` la web
+  pinta `og:title` y `og:description` en inglés.
 
 ## 164. `og:url` se queda sin el idioma
 
@@ -3196,6 +3205,11 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Qué debería hacer.** Que el proyecto diga también qué `meta` llevan una URL, y que esa URL
   reciba el idioma como un enlace: una ruta que empieza por `/`, o una URL absoluta del `site`
   de la app.
+- **Resuelto el 2026-12-18.** `"i18nMeta": { "url": ["og:url"] }`: su `content` pasa por `$href`,
+  que ahora recibe el `site` y pone el idioma tras el `base` de una URL absoluta de él, al
+  compilar si es fijo y en el navegador si es dinámico (`i18n/test/href.test.ts`,
+  `compiler/test/i18n/localize.test.ts`). La web da `https://fudic.dev/en/docs/i18n/urls` en
+  `/en/`.
 
 ## 165. `t` hay que importarla en cada `.fud`
 
@@ -3207,6 +3221,12 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   `fudic-globals.d.ts`, ofrecida por el autocompletado, y sin import. Si el fichero declara o
   importa su propia `t`, gana la suya. Toda app tiene un idioma (SDD-71), así que `t` vale en
   cualquiera; en una de un idioma, su texto es el texto.
+- **Resuelto el 2026-12-18.** `t` está declarada en `fudic-globals.d.ts` con una línea de ayuda.
+  Un `.fud` que no declara ninguna `t` (ni import, ni constante, ni parámetro, ni variable de
+  bucle o de snippet) la llama sin importarla, y el compilador la reemplaza como la importada.
+  `t` usada como valor, sin llamarla, es `FUD1020` (`compiler/test/i18n/extract.test.ts`,
+  `localize.test.ts`, `semantic/translations.test.ts`, `view-portable.test.ts`,
+  `language-core/test/globals-attrs.test.ts`). El paginador de la web usa `@t` sin import.
 
 ## 166. En la vista, `@t("…")` vale en unos sitios y en otros es `FUD1140`, y el autocompletado no la ofrece
 
@@ -3219,3 +3239,8 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
   atributos, props, argumentos de `@render`), ofrecida tras `@` como `@data`; en el `@code`,
   `t("…")`. Su texto se reemplaza al compilar cada idioma, así que es un literal en todos los
   sitios.
+- **Resuelto el 2026-12-18.** La vista admite `t()` en cualquier sitio, y el autocompletado tras
+  `@` la ofrece con `data`: estaba en los nombres de la vista, pero el filtro de lo que admite la
+  vista la quitaba con los demás globales (`compiler/test/semantic/view-portable.test.ts`,
+  `language-server/test/acceptance/completion.test.ts`). Corrige la decisión 161 y el SDD-61, que
+  solo la admitían en una prop.

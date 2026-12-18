@@ -62,7 +62,6 @@ describe('calls (criterion 2, §3.3)', () => {
     expect(portable('<p>@(formatea(1))</p>')).toEqual(['FUD1140 formatea']);
     expect(portable('<p>@(String(a))</p>')).toEqual(['FUD1140 String']);
     expect(portable('<p>@(f?.())</p>', 'const f = count;')).toEqual(['FUD1140 f']);
-    expect(portable('<p>@(t("x"))</p>')).toEqual(['FUD1140 t']);
     expect(portable('<p>@((a || b)())</p>')).toEqual(['FUD1140 (a || b)']);
   });
 
@@ -82,6 +81,25 @@ describe('calls (criterion 2, §3.3)', () => {
     };
     expect(said('@t("Hola")')).toEqual([]);
     expect(said('@formatea(1)')).toEqual(['FUD1140 formatea']);
+  });
+
+  it('t() anywhere in the view: text, an attribute, a prop, an argument (finding 166)', () => {
+    expect(portable('<p>@t("Hola") @(t("x"))</p><p title=@t("Hola {n}", { n: a })>y</p>')).toEqual([]);
+    expect(portable('<p>@t("Hola", { [k]: a })</p>')).toEqual(['FUD1143 [k]: a']);
+  });
+
+  it('t() without an import is fudic\'s, in a file that declares no t of its own (finding 165)', () => {
+    const snippet = '@snippet titulo(texto: string) { <h2>@texto</h2> }\n';
+    const template = '<p>@t("Hola")</p><p title=@t("Hola")>y</p>@render titulo(texto: @t("Hola"))';
+    const said = (code: string): readonly string[] => {
+      const text = `${snippet}@code { ${code} }\n<x-a><template shadowrootmode="open">${template}</template></x-a>`;
+      return analyze({ ...viewInput(text), apis: FORMS })
+        .diagnostics.filter((d) => OWN.test(d.code))
+        .map((d) => `${d.code} ${text.slice(d.span.start, d.span.end)}`);
+    };
+    expect(said('const a = 1;')).toEqual([]);
+    // Its own t is a function of the `@code`, and calling it is what the view does not port.
+    expect(said('const t = (s: string) => s;')).toEqual(['FUD1140 t', 'FUD1140 t', 'FUD1140 t']);
   });
 
   it("a server function's url(args) is a link, anywhere in the view (SDD-81 §3.4)", () => {

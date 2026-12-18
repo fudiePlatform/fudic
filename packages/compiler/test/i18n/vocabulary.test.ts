@@ -1,11 +1,13 @@
 import { compileMessage } from '@fudic/i18n';
 import { describe, expect, it } from 'vitest';
 import { atConstructs } from '../../src/constructs.js';
-import { parseDocument, type ElementNode } from '../../src/html/index.js';
+import { parseDocument, type Attribute, type ElementNode } from '../../src/html/index.js';
 import {
   LETTER,
   PHRASING,
   escapeIcu,
+  localizedMetaUrl,
+  metaName,
   normalizeSpace,
   staticAttr,
   translatableAttr,
@@ -94,6 +96,33 @@ describe('translatableAttr (§4.1.2)', () => {
     expect(translatable('<meta name="keywords" content="x">', 'content')).toBe(false);
     expect(translatable('<meta content="x">', 'content')).toBe(false);
     expect(translatable('<div name="description" content="x"></div>', 'content')).toBe(false);
+  });
+
+  describe('the <meta> of the project (findings 163 and 164)', () => {
+    const meta = { text: ['og:title'], url: ['og:url'] };
+    const attrOf = (html: string, name: string): [ElementNode, Attribute] => {
+      const element = el(html);
+      return [element, element.attributes.find((a) => a.name === name)!];
+    };
+
+    it('metaName: the name, or the property Open Graph writes, lowercased; nothing for another element', () => {
+      expect(metaName(el('<meta name="Twitter:Title" content="x">'))).toBe('twitter:title');
+      expect(metaName(el('<meta property="og:title" content="x">'))).toBe('og:title');
+      expect(metaName(el('<meta content="x">'))).toBeUndefined();
+      expect(metaName(el('<div property="og:title"></div>'))).toBeUndefined();
+    });
+
+    it('content is text for the names of the text list, and a URL for those of the url list', () => {
+      expect(translatableAttr(...attrOf('<meta property="og:title" content="x">', 'content'), meta)).toBe(true);
+      expect(translatableAttr(...attrOf('<meta property="og:url" content="x">', 'content'), meta)).toBe(false);
+      expect(translatableAttr(...attrOf('<meta property="og:title" content="x">', 'content'))).toBe(false);
+      expect(translatableAttr(...attrOf('<meta property="og:title" content="x">', 'property'), meta)).toBe(false);
+      expect(localizedMetaUrl(...attrOf('<meta property="og:url" content="x">', 'content'), meta)).toBe(true);
+      expect(localizedMetaUrl(...attrOf('<meta property="og:title" content="x">', 'content'), meta)).toBe(false);
+      expect(localizedMetaUrl(...attrOf('<meta property="og:url" content="x">', 'content'))).toBe(false);
+      expect(localizedMetaUrl(...attrOf('<meta property="og:url" content="x">', 'property'), meta)).toBe(false);
+      expect(localizedMetaUrl(...attrOf('<meta content="x">', 'content'), meta)).toBe(false);
+    });
   });
 
   it.each(['class', 'id', 'href', 'name', 'style', 'data-title', 'translate'])('%s is not in the list', (name) => {

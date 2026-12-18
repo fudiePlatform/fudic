@@ -422,7 +422,8 @@ class Collector {
           named.add(child(node, 'local')!).add(child(node, 'imported')!);
         } else if (node.type === 'MemberExpression' && node['computed'] !== true) {
           named.add(child(node, 'property')!);
-        } else if (node.type === 'Property' && node['computed'] !== true && node['shorthand'] !== true) {
+        } else if (node.type === 'Property' && node['computed'] !== true) {
+          // `{ t }` spells the key and reads the value: two nodes, and only the second is a read.
           named.add(child(node, 'key')!);
         }
       });

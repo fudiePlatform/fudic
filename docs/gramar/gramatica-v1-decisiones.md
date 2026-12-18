@@ -1310,12 +1310,16 @@ reordenar huecos y etiquetas, y el emit construye la tira en su orden.
 **161.** **`t()` solo donde un string puede no ser texto** (SDD-58 §4.3): el valor de una prop y el
 código TS. El primer argumento es un string literal (`FUD1020`). *Por qué no `t()` en todas
 partes: una regla para el desarrollador, no una por caso (Pedro, 2026-10-15).*
+*Corregido por el hallazgo 166 (2026-12-18): la regla que vale para el desarrollador es la otra,
+`@t("…")` en cualquier sitio de la vista y `t("…")` en el `@code`, y sin import en un `.fud`
+(hallazgo 165). Limitarla a una prop daba `FUD1140` en un `<h2>@t("…")</h2>` y la aceptaba en un
+argumento de `@render`.*
 
 **162.** **La vista es una lista blanca portable** (SDD-61 §3.2–§3.8). Solo vale lo que el
 compilador baja con la misma semántica a TS, C#, Java, Go, Rust y Python: literales, nombres de la
 vista, `undefined` como único global, los operadores de §3.4, campos e índices, plantillas sin
 etiqueta, desestructuración de objetos con resto, y una sola llamada: leer un valor reactivo (más
-`t()` en una prop). Fuera `new`, los métodos de cualquier prototipo, los globales, los literales
+`t()`, en una prop y, desde el hallazgo 166, en cualquier sitio). Fuera `new`, los métodos de cualquier prototipo, los globales, los literales
 de objeto y de lista y la sintaxis de TS (`FUD1140`–`FUD1148`). `@{ }` solo declara y reasigna. El
 spread de un nativo escribe sus atributos ordenados por nombre en el sitio del primer spread.
 Enmienda la 137, la 138 y la 141; `FUD0911` queda retirado.

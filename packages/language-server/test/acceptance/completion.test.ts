@@ -423,6 +423,18 @@ describe('BUG-16 §6.8–§6.13 — the dot and the at-sign, asked the way an ed
     expect(names(items)).toContain('tone');
   });
 
+  it('finding 166: `@` offers t beside data, in the text and in an attribute, without an import', async () => {
+    const base = fixtureText(SLUG);
+    for (const [marked, trigger] of [
+      [base.replace('<h1>@data.title</h1>', '<h1>@|</h1>'), '@'],
+      [base.replace('<h1>@data.title</h1>', '<h1 title=@|>x</h1>'), '@'],
+    ] as const) {
+      const offered = labels(await completeTyping(SLUG, marked, trigger));
+      expect(offered).toContain('@data');
+      expect(offered).toContain('@t');
+    }
+  });
+
   it('§6.8 — and the item does not eat the dot', async () => {
     const text = `${ROUTE}<article>\n  <app-badge .`;
     const source = `${text}></app-badge>\n</article>\n`;

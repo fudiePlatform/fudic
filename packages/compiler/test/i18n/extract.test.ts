@@ -505,9 +505,88 @@ describe('t() (§4.3)', () => {
     expect(extract(component('<p>@t("Hola {")</p>', IMPORT_T)).diagnostics).toEqual([]);
   });
 
-  it('with only format imported, no call is looked at', () => {
+  it('with only format imported, t is still fudic\'s: its calls are looked at (finding 165)', () => {
     const source = component('<p>@t(x)</p>', "@code { import { format } from '@fudic/core'; }\n");
+    expect(extract(source).diagnostics.map((d) => [d.code, slice(source, d.span!)])).toEqual([['FUD1020', 'x']]);
+  });
+});
+
+describe('t without an import (finding 165)', () => {
+  it('a .fud calls t without importing it: in the view and in @code', () => {
+    const source = component('<p>@t("Hola")</p>', '@code { const titulo = t("Adiós"); }\n');
+    // In source order: the `@code` is written before the template.
+    expect(extract(source).value.map((m) => [m.source, m.origin])).toEqual([
+      ['Adiós', 't'],
+      ['Hola', 't'],
+    ]);
+  });
+
+  it('a file that declares a t of its own anywhere keeps it: no call of it is a message', () => {
+    const own = [
+      "@code { import { t } from './mine.ts'; const a = t('x'); }\n",
+      "@code { const t = (s: string) => s; const a = t('x'); }\n",
+      "@code { function t(s: string) { return s; } const a = t('x'); }\n",
+      "@code { const f = (t: (s: string) => string) => t('x'); }\n",
+      "@code { try { } catch (t) { } const a = t('x'); }\n",
+      "@code { class t { } }\n",
+    ];
+    for (const code of own) expect({ code, value: extract(component('<p>@t("x")</p>', code)).value }).toEqual({ code, value: [] });
+    for (const body of [
+      '@foreach (const t of xs) { <p>@t("x")</p> }',
+      '@{ const t = (s: string) => s; } <p>@t("x")</p>',
+      '@snippet fila(t: (s: string) => string) { <p>@t("x")</p> }',
+    ]) {
+      expect({ body, value: extract(component(body)).value }).toEqual({ body, value: [] });
+    }
+  });
+
+  it('a t that is not a pattern of the declaration keeps fudic\'s', () => {
+    const source = component('<p>@t("x")</p>', '@code { const o = { t: 1 }; const n = o.t; const { a = 1 } = o as never; }\n');
+    expect(sources(source)).toEqual(['x']);
+  });
+
+  it('FUD1020: t read as a value and not called, imported or not', () => {
+    const passed = component('<p>x</p>', '@code { const f = [1].map(t); const g = { t }; }\n');
+    expect(extract(passed).diagnostics.map((d) => [d.code, slice(passed, d.span!)])).toEqual([
+      ['FUD1020', 't'],
+      ['FUD1020', 't'],
+    ]);
+    expect(extract(passed).diagnostics[0]!.message).toContain('`t` is called');
+    const imported = component('<p>x</p>', "@code { import { t as tr } from '@fudic/i18n'; const f = tr; }\n");
+    expect(extract(imported).diagnostics.map((d) => slice(imported, d.span!))).toEqual(['tr']);
+  });
+
+  it('a key, a member and the names of an import are no reads of t', () => {
+    const source = component('<p>x</p>', "@code { import { t } from '@fudic/i18n'; const o = { t: 1, [t('k')]: 2 }; const n = o.t; }\n");
     expect(extract(source).diagnostics).toEqual([]);
+  });
+});
+
+describe('the <meta> of the project (finding 163)', () => {
+  const PAGE = (head: string): string => `<head>\n${head}\n</head>\n<p>x</p>\n`;
+  const meta = { text: ['og:title', 'twitter:title'], url: ['og:url'] };
+  const metaSources = (head: string, options = { meta }): readonly string[] =>
+    extractMessages(PAGE(head), 'src/routes/index.fud', options)
+      .value.filter((m) => m.origin === 'attribute')
+      .map((m) => m.source);
+
+  it('only HTML\'s description without the list; with it, those it names by name or property', () => {
+    const head =
+      '<meta name="description" content="Uno">\n<meta property="og:title" content="Dos">\n' +
+      '<meta name="twitter:title" content="Tres">\n<meta name="keywords" content="Cuatro">\n<meta property="og:type" content="Cinco">';
+    expect(metaSources(head, {} as { meta: typeof meta })).toEqual(['Uno']);
+    expect(metaSources(head)).toEqual(['Uno', 'Dos', 'Tres']);
+  });
+
+  it('translate="no" keeps a meta of the list as written, and t() in its content is the message', () => {
+    expect(metaSources('<meta property="og:title" content="Dos" translate="no">')).toEqual([]);
+    const source = PAGE('<meta property="og:title" content=@t("Dos")>');
+    expect(extractMessages(source, 'src/routes/index.fud', { meta }).value.map((m) => [m.source, m.origin])).toContainEqual(['Dos', 't']);
+    expect(metaSources('<meta property="og:title" content=@t("Dos")>')).toEqual([]);
+  });
+
+  it('a meta named by an expression, or a URL of the list, is no text', () => {
+    expect(metaSources('<meta property=@p content="Dos">\n<meta property="og:url" content="https://example.com/a">')).toEqual([]);
   });
 });
 

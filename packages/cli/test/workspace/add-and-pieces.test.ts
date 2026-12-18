@@ -14,6 +14,13 @@ import { captureStreams, MemoryFs, RecordingRunner } from '../helpers.js';
 const ROOT = '/w';
 const SHOP = `${ROOT}/shop`;
 
+/** The `i18nMeta` `add i18n` writes, as it writes it (findings 163 and 164). */
+const SHARED_LINK_META = {
+  text: ['og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'],
+  url: ['og:url'],
+};
+const META_JSON = `  "i18nMeta": ${JSON.stringify(SHARED_LINK_META, null, 2).replace(/\n/gu, '\n  ')}`;
+
 interface Ran {
   readonly code: number;
   readonly out: string;
@@ -123,6 +130,7 @@ Added @fudic/i18n 0.0.1 to web
   Installed dependencies (pnpm)
   locales es, en in fudic.json: fudic translate writes their catalogs
   site https://example.com in fudic.json: change it to your domain before you deploy
+  i18nMeta in fudic.json: the Open Graph and Twitter <meta> translated, og:url with the language
   src/layouts/_layout.fud: no lang on <html>, fudic writes the locale of each page
   src/routes/index.test.ts: its visits go to /es/, the first locale
 `);
@@ -131,7 +139,7 @@ Added @fudic/i18n 0.0.1 to web
     // And its name says the URL it visits (CLI-48).
     expect(fs.at('shop/apps/web/src/routes/index.test.ts')).toContain("test('answers /es/'");
     expect(fs.at('shop/apps/web/src/routes/other.test.ts')).toBe(other);
-    expect(json(fs, 'shop/apps/web/fudic.json')).toEqual({ id: 'web', kind: 'app', prefix: 'web', server: 'src/server', browser: 'src/browser', baseline: 'widely', locales: ['es', 'en'], site: 'https://example.com' });
+    expect(json(fs, 'shop/apps/web/fudic.json')).toEqual({ id: 'web', kind: 'app', prefix: 'web', server: 'src/server', browser: 'src/browser', baseline: 'widely', locales: ['es', 'en'], site: 'https://example.com', i18nMeta: SHARED_LINK_META });
     // The page's locale is the `lang` of its <html>: the layout no longer says "en" (CLI-29).
     expect(fs.at('shop/apps/web/src/layouts/_layout.fud')).toContain('<html>\n');
     // On one line, as fudic new writes a list (CLI-30).
@@ -149,7 +157,9 @@ Added @fudic/i18n 0.0.1 to web
     fs.write(config, '{\n  "id": "web",\n  "kind": "app",\n  "globalStyles": { "base": "src/base.css" },\n  "site": "https://shop.test"\n}\n');
     const kept = await ok(fs, 'add', 'i18n', '--locales', 'es,en', '--project', 'web', '--cwd', SHOP);
     expect(kept.out).not.toContain('site ');
-    expect(fs.at('shop/apps/web/fudic.json')).toBe('{\n  "id": "web",\n  "kind": "app",\n  "globalStyles": { "base": "src/base.css" },\n  "site": "https://shop.test",\n  "locales": ["es", "en"]\n}\n');
+    expect(fs.at('shop/apps/web/fudic.json')).toBe(
+      `{\n  "id": "web",\n  "kind": "app",\n  "globalStyles": { "base": "src/base.css" },\n  "site": "https://shop.test",\n  "locales": ["es", "en"],\n${META_JSON}\n}\n`,
+    );
 
     // The layout has no lang any more: a second time leaves it alone.
     expect(kept.out).toContain('src/layouts/_layout.fud: no lang');
@@ -157,7 +167,14 @@ Added @fudic/i18n 0.0.1 to web
     const given = await ok(fs, 'add', 'i18n', '--locales', 'es', '--site', 'https://tienda.test', '--project', 'web', '--cwd', SHOP);
     expect(given.out).toContain('  site https://tienda.test in fudic.json\n');
     expect(given.out).not.toContain('_layout.fud');
-    expect(fs.at('shop/apps/web/fudic.json')).toBe('{\n  "id": "web",\n  "kind": "app",\n  "styles": {},\n  "locales": ["es"],\n  "site": "https://tienda.test"\n}\n');
+    expect(fs.at('shop/apps/web/fudic.json')).toBe(
+      `{\n  "id": "web",\n  "kind": "app",\n  "styles": {},\n  "locales": ["es"],\n  "site": "https://tienda.test",\n${META_JSON}\n}\n`,
+    );
+    // One the project already wrote is its own: kept, and not announced again.
+    fs.write(config, '{\n  "id": "web",\n  "i18nMeta": { "text": ["og:title"] }\n}\n');
+    const own = await ok(fs, 'add', 'i18n', '--locales', 'es', '--project', 'web', '--cwd', SHOP);
+    expect(own.out).not.toContain('i18nMeta');
+    expect(fs.at('shop/apps/web/fudic.json')).toContain('"i18nMeta": { "text": ["og:title"] }');
     expect(parseArgs(['add', 'forms', '--site', 'https://x.test'])).toMatchObject({ kind: 'error' });
   });
 

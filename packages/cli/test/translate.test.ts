@@ -127,6 +127,19 @@ describe('the catalogs it writes', () => {
     ]);
   });
 
+  it('finding 163: the <meta> the project names in i18nMeta are messages; without it, only description', async () => {
+    const page = '<head>\n<meta name="description" content="Una">\n<meta property="og:title" content="Dos">\n</head>\n<p>x</p>\n';
+    const config = { id: 'demo', kind: 'app', prefix: 'app', locales: ['es', 'en'] };
+    const plain = project({ 'src/routes/index.fud': page }, JSON.stringify(config));
+    await translate(plain);
+    expect(entry(plain, 'en', 'routes/index.fud', 'Una')).toBeDefined();
+    expect(entry(plain, 'en', 'routes/index.fud', 'Dos')).toBeUndefined();
+
+    const named = project({ 'src/routes/index.fud': page }, JSON.stringify({ ...config, i18nMeta: { text: ['og:title'] } }));
+    await translate(named);
+    expect(entry(named, 'en', 'routes/index.fud', 'Dos')).toBeDefined();
+  });
+
   it('where is the file, never the line, and holes keep their expression', async () => {
     const fs = project({ 'src/components/app-hello.fud': GREETING });
     await translate(fs);

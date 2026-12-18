@@ -52,6 +52,7 @@ fija el HTML esperado de cada fila, y cada runtime futuro tiene que dar los mism
 1. **Lista blanca, nunca negra.** Lo que no está en §3 es error.
 2. **La única llamada de la vista es leer un valor reactivo:** una señal, un `computed` o un
    `Readable` de forms, sin argumentos. Además, `t()` como valor de una prop (decisión 161).
+   *Corregido por el hallazgo 166 (2026-12-18): `t()` en cualquier sitio de la vista.*
 3. **Nada de `new` ni de métodos de ningún prototipo**, tampoco `new Date`, salvo las cinco
    operaciones de colección del punto 12. Ningún global salvo `undefined`.
 4. **`.length` vale en listas y en texto.** Para pintar «no hay ninguno», los tres bucles llevan

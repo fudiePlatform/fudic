@@ -54,6 +54,15 @@ describe('Translations', () => {
     expect(translationsMarkdown(found!)).toBe('es: Cerrar  \nen: Close');
   });
 
+  it('finding 163: a <meta> of the i18nMeta of fudic.json is a message to hover; off the list, none', () => {
+    const PAGE = '/w/app/src/routes/index.fud';
+    const page = '<head>\n<meta property="og:title" content="Portada">\n</head>\n<p>x</p>\n';
+    const at = page.indexOf('Portada') + 1;
+    const named = workspace({ '/w/app/fudic.json': '{ "kind": "app", "locales": ["es", "en"], "i18nMeta": { "text": ["og:title"] } }', [PAGE]: page });
+    expect(new Translations(memoryFs(named)).at(PAGE, page, at)?.message.source).toBe('Portada');
+    expect(new Translations(memoryFs(workspace({ [PAGE]: page }))).at(PAGE, page, at)).toBeUndefined();
+  });
+
   it('marks what is missing, empty or unreadable with a dash', () => {
     const files = workspace({
       '/w/app/src/locales/es/components/app-card.json': JSON.stringify({ 'app-card': entry('Cerrar', '') }),

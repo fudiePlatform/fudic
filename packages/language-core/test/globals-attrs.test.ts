@@ -128,3 +128,22 @@ describe('the native event attributes (SDD-51, decision 139)', () => {
     expect(only!.text).toBe('onclick');
   });
 });
+
+describe('t, which a .fud calls without importing it (finding 165)', () => {
+  it('takes a literal and the object of its holes, and gives a string', () => {
+    expect(check(`const a: string = t('Hola'); const b: string = t('Hola {n}', { n: 1, m: 'x', k: 2n });`)).toEqual([]);
+  });
+
+  it('a hole of another type, or no message, is the checker\'s error', () => {
+    expect(check(`t('Hola {n}', { n: true });`).map((c) => c.code)).toEqual([2322]);
+    expect(check(`t();`).map((c) => c.code)).toEqual([2554]);
+  });
+
+  it('a file that declares its own t shadows it', () => {
+    expect(check(`export {}; const t = (n: number) => n; t(1);`)).toEqual([]);
+  });
+
+  it('keeps its one line of help in the user\'s copy', () => {
+    expect(GLOBALS_DTS).toContain("/** A text for a person, in the page's language");
+  });
+});

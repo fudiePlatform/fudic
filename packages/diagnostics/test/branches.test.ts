@@ -135,6 +135,10 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
     c.FUD0725({ file: F, problem: 'source-locale', value: 'fr', locales: ['en', 'es'] }),
     'fudic.json "sourceLocale" must be one of "locales" (en, es); it is "fr"',
   ],
+  [
+    c.FUD0725({ file: F, problem: 'i18n-meta', reason: '"txt" is not "text" or "url"' }),
+    'fudic.json "i18nMeta" must be { "text"?: ["og:title", …], "url"?: ["og:url", …] }, the name or property of each <meta>, each in one list: "txt" is not "text" or "url"',
+  ],
   [c.FUD0725({ file: F, problem: 'site', reason: 'it has a path' }), 'fudic.json "site" must be the origin of an http(s) URL, like "https://example.com": it has a path'],
   [c.FUD0725({ file: F, problem: 'folder', field: 'server', reason: 'it is absolute' }), 'fudic.json "server" must be a folder inside the project, like "src/server": it is absolute'],
   [c.FUD0725({ file: F, problem: 'guide', reason: '"sheet" or "pieces" is missing' }), 'fudic.json "guide" must be { "sheet": "guide.css" } (a whole guide) or { "pieces": "src/guide" } (files that replace the guide\'s), with an optional "icon" and paths inside the project: "sheet" or "pieces" is missing'],
@@ -179,6 +183,7 @@ const CASES: readonly (readonly [FudDiagnostic, string])[] = [
   [c.FUD0895({ span: S, form: 'group' }), 'an argument written `@( … )` is that group'],
   [c.FUD0895({ span: S, form: 'path' }), 'an argument after a bare `@` is a name or a path'],
   [c.FUD1020({ span: S, problem: 'not-literal' }), '`t()` takes a string literal as its first argument'],
+  [c.FUD1020({ span: S, problem: 'not-called' }), '`t` is called where its text goes, `t("…")`: passed as a value it has no message'],
   [c.FUD1020({ span: S, problem: 'holes', missing: ['name', 'count'] }), 'a key for every hole of its message: missing `name`, `count`'],
   [c.FUD1063({ span: S, keyword: 'type' }), '`type` needs a name'],
   [c.FUD1063({ span: S, keyword: 'validity', values: ['rules', 'interacted'] }), '`validity` needs a value: `rules`, `interacted`'],
