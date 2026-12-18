@@ -3257,3 +3257,17 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-12-18.** Los argumentos de cada llamada los lee el mismo balanceador que
   `@( … )`, así que una cadena o una llamada anidada no cortan el camino; lo que siga a la
   llamada sigue siendo `FUD0895` (`compiler/test/snippet/parser.test.ts`).
+
+## 168. Una app en dos idiomas no cabe en el `_headers` de Cloudflare
+
+- **Qué pasó.** Al publicar la web traducida con el workflow `deploy-web`: `FUD1612: the headers
+  of group "fudic" need 526 rules in _headers, and Cloudflare takes 100`. Reproducido en local con
+  `fudic deploy --dry-run`. Cada idioma carga su propio bundle, así que las páginas de `/en/` llevan
+  un `Link` y las de `/es/` otro. El plan de cabeceras solo buscaba el `Link` común de toda la app:
+  ganaban las páginas sin prefijo (solo redirigen, sin `Link`), y cada página traducida se quedaba
+  con una regla propia.
+- **Qué debería hacer.** Pocas reglas para lo que muchas páginas comparten, también por carpeta:
+  `/en/**` y `/es/**`, y una regla exacta solo para la página que se sale de su carpeta.
+- **Resuelto el 2026-12-18.** El plan busca el `Link` de la mayoría también en cada carpeta, y le
+  da una regla cuando ahorra reglas; la web pasa de 526 a 46
+  (`deploy/test/headers.test.ts`).

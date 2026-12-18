@@ -88,6 +88,33 @@ describe('headerPlan: one app', () => {
     });
   });
 
+  it('a folder whose pages share another Link has one rule for it, not one per page: an app in two languages', () => {
+    const LINK_EN = '</fudic-main-en.js>; rel=modulepreload';
+    const LINK_ES = '</fudic-main-es.js>; rel=modulepreload';
+    const pages = [
+      // The pages without a prefix only redirect: no Link.
+      ...['/', '/docs', '/docs/a', '/docs/b'].map((path) => ({ path, static: true, link: [] })),
+      ...['/en', '/en/docs', '/en/docs/a', '/en/docs/b'].map((path) => ({ path, static: true, link: [LINK_EN] })),
+      ...['/es', '/es/docs', '/es/docs/a', '/es/docs/b'].map((path) => ({ path, static: true, link: [LINK_ES] })),
+      { path: '/en/play', static: true, link: [LINK_B] },
+    ];
+    const twoLanguages = app({ pages });
+    const rules = headerPlan(unit([twoLanguages])).rules;
+    expect(rules.find((r) => r.pattern === '/en/**')!.headers).toEqual({ Link: LINK_EN });
+    expect(rules.find((r) => r.pattern === '/es/**')!.headers).toEqual({ Link: LINK_ES });
+    // Only what differs from its folder has a rule of its own: the homes and /en/play.
+    const exact = rules.filter((r) => !r.pattern.includes('*') && r.headers['Link'] !== undefined).map((r) => r.pattern);
+    expect(exact.sort()).toEqual(['/en', '/en/play', '/es']);
+    for (const page of pages) expect(headersFor({ rules, diagnostics: [] }, page.path)['Link'] ?? '').toBe(page.link.join(', '));
+  });
+
+  it('a folder with a single page of its own Link: an exact rule, no folder rule', () => {
+    const lone = app({ pages: [{ path: '/', static: true, link: [LINK_A] }, { path: '/a', static: true, link: [LINK_A] }, { path: '/x/y', static: true, link: [LINK_B] }] });
+    const rules = headerPlan(unit([lone])).rules;
+    expect(rules.map((r) => r.pattern)).not.toContain('/x/**');
+    expect(rules.find((r) => r.pattern === '/x/y')!.headers).toEqual({ Link: LINK_B });
+  });
+
   it('most pages without a Link: no Link on the app rule', () => {
     const quiet = app({ pages: [{ path: '/', static: true, link: [] }, { path: '/a', static: true, link: [] }, { path: '/b', static: true, link: [LINK_A] }] });
     const rules = headerPlan(unit([quiet])).rules;

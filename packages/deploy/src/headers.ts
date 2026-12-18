@@ -5,7 +5,8 @@
  *  - `pageHeaders` of each app over all of it: a host cannot tell a page from a file, so a header
  *    `assets.headers` writes with another value where a page is would be wrong (`FUD1620`). A rule
  *    of `assets.headers` no page matches covers only files, and turns them off;
- *  - the `Link` most of an app's pages carry, and an exact rule for each page that carries another;
+ *  - the `Link` most of an app's pages carry, the one most pages of a folder carry when that saves
+ *    rules, and an exact rule for each page that carries another;
  *  - `sw.headers` for the Service Worker, and `no-cache` for it and the manifest (SDD-20 §4.11).
  *
  * An app under another app's `base` (`/mcp/` under `/`) turns off, under its own, every header the
@@ -25,13 +26,15 @@ const namesOf = (headers: Readonly<Record<string, string>>): readonly string[] =
 /** The `Link` of `link`, as one header value. */
 const linkValue = (link: readonly string[]): string => link.join(', ');
 
-/** The value most pages of `app` carry as their `Link`; `''` when most carry none. */
-function commonLink(app: BuiltApp): string {
+/** How many of `values` are each value, in the order they first appear. */
+function tally(values: readonly string[]): ReadonlyMap<string, number> {
   const counts = new Map<string, number>();
-  for (const page of app.pages) {
-    const value = linkValue(page.link);
-    counts.set(value, (counts.get(value) ?? 0) + 1);
-  }
+  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+  return counts;
+}
+
+/** The value most of `values` are; on a tie, the first to appear; `''` when there is none. */
+function mostCommon(counts: ReadonlyMap<string, number>): string {
   let best = '';
   let most = 0;
   for (const [value, count] of counts) {
@@ -41,6 +44,41 @@ function commonLink(app: BuiltApp): string {
     }
   }
   return best;
+}
+
+/** The folders the pages are in, the root's excepted, shallowest first: `/en/docs/a` → `/en/`, `/en/docs/`. */
+function foldersOf(paths: readonly string[]): readonly string[] {
+  const folders = new Set<string>();
+  for (const path of paths) {
+    const parts = path.split('/');
+    for (let end = 2; end < parts.length; end += 1) folders.add(`${parts.slice(0, end).join('/')}/`);
+  }
+  return [...folders].sort((a, b) => a.split('/').length - b.split('/').length);
+}
+
+/**
+ * The `Link` of `app`'s pages as few rules: the value most pages carry for the whole app, the one
+ * most pages of a folder carry for that folder when it saves rules (an app in two languages loads
+ * one bundle per language: `/en/**` and `/es/**`), and an exact rule for each page that carries
+ * another than its folder.
+ */
+function linkRules(app: BuiltApp): { readonly common: string; readonly rules: readonly (readonly [string, string])[] } {
+  const pages = app.pages.map((page) => ({ path: page.path, link: linkValue(page.link) }));
+  const common = mostCommon(tally(pages.map((page) => page.link)));
+  const inherited = new Map(pages.map((page) => [page.path, common]));
+  const rules: (readonly [string, string])[] = [];
+  for (const folder of foldersOf(pages.map((page) => page.path))) {
+    const inside = pages.filter((page) => globMatches(`${folder}**`, page.path));
+    const counts = tally(inside.map((page) => page.link));
+    const best = mostCommon(counts);
+    const parent = inherited.get(inside[0]!.path)!;
+    // A folder rule costs one rule and saves one per page that then needs none.
+    if (counts.get(best)! - (counts.get(parent) ?? 0) < 2) continue;
+    rules.push([`${folder}**`, best]);
+    for (const page of inside) inherited.set(page.path, best);
+  }
+  for (const page of pages) if (page.link !== inherited.get(page.path)) rules.push([page.path, page.link]);
+  return { common, rules };
 }
 
 /** `assets.headers` and `pageHeaders` against each other, where a page is: `FUD1620` for each clash. */
@@ -69,11 +107,8 @@ function appRules(app: BuiltApp): HeaderRule[] {
   if (app.ownFiles.worker !== undefined) {
     add(underBase(app.base, app.ownFiles.worker), { ...app.swHeaders, 'Cache-Control': 'no-cache', 'Service-Worker-Allowed': app.base });
   }
-  const link = commonLink(app);
-  for (const page of app.pages) {
-    const value = linkValue(page.link);
-    if (value !== link) add(underBase(app.base, page.path), { Link: value });
-  }
+  const { common: link, rules: links } = linkRules(app);
+  for (const [pattern, value] of links) add(underBase(app.base, pattern), { Link: value });
   const pageOnly = { ...app.pageHeaders, ...(link === '' ? {} : { Link: link }) };
   // A rule no page matches (`/assets/**`) covers only files: there what only the pages carry is
   // off, as on a server that tells a page from a file. What `assets.headers` writes stays.
