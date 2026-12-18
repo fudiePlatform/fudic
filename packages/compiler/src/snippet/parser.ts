@@ -55,8 +55,9 @@ import type {
  * Everything else reads the scope and goes behind an `@`.
  */
 const LITERAL_ARG = /^(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`[^`$]*`|-?\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?|true|false|null)$/u;
-/** What a bare `@` may lead: a name and its path, each segment optionally called — `@count()`. */
-const IMPLICIT_ARG = /^@[A-Za-z_$][\w$]*(?:\([^()]*\))?(?:\??\.[A-Za-z_$][\w$]*(?:\([^()]*\))?)*$/u;
+/** The first character of a segment of the path a bare `@` leads, and the rest of it. */
+const NAME_START = /[A-Za-z_$]/u;
+const NAME_PART = /[\w$]/u;
 const WHITESPACE = /\s/u;
 /**
  * A snippet name. Narrower than a tag name (decision 41, which allows hyphens) and narrower
@@ -335,11 +336,35 @@ class SnippetParser {
         }
         return span(value.start + 1, value.end);
       }
-      if (!IMPLICIT_ARG.test(text)) this.#diagnostics.push(FUD0895({ span: value, form: 'path' }));
+      if (!this.#isPath(value)) this.#diagnostics.push(FUD0895({ span: value, form: 'path' }));
       return span(value.start + 1, value.end);
     }
     if (!LITERAL_ARG.test(text)) this.#diagnostics.push(FUD0894({ span: value }));
     return value;
+  }
+
+  /**
+   * Whether what follows the `@` of `value` is a name and its path, each segment optionally
+   * called — `@count()`, `@post.title`, `@t("Values with @(…)")`. The arguments of a call are
+   * read by the balancer, so a string or a nested call inside them is not cut.
+   */
+  #isPath(value: Span): boolean {
+    const source = this.#source;
+    let i = value.start + 1;
+    for (;;) {
+      if (i >= value.end || !NAME_START.test(source.charAt(i))) return false;
+      i += 1;
+      while (i < value.end && NAME_PART.test(source.charAt(i))) i += 1;
+      while (i < value.end && source.charAt(i) === '(') {
+        const call = scanBalanced(source, i, ')');
+        if (call.value.span.end > value.end) return false;
+        i = call.value.span.end;
+      }
+      if (i === value.end) return true;
+      if (source.startsWith('?.', i)) i += 2;
+      else if (source.charAt(i) === '.') i += 1;
+      else return false;
+    }
   }
 
   /**

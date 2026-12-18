@@ -226,6 +226,19 @@ describe('@render: the invocation (§4.7)', () => {
       expect(values('@(a) b').codes).toEqual(['FUD0895']);
       expect(values('@(a) b').values).toEqual(['(a) b']);
     });
+
+    it('takes a call whose arguments hold parentheses as a path: @t("Values with @(…)")', () => {
+      expect(values('@t("Values with @(…)")').codes).toEqual([]);
+      expect(values('@t("Plurals and t()")').values).toEqual(['t("Plurals and t()")']);
+      expect(values('@a.b(f(1), ")").c(g())').codes).toEqual([]);
+      expect(values('@t("x")(1)').codes).toEqual([]);
+    });
+
+    it('still reports FUD0895 when more than a path follows a call, or a call never closes', () => {
+      expect(values('@t("x") + b').codes).toEqual(['FUD0895']);
+      expect(values('@t("x").').codes).toEqual(['FUD0895']);
+      expect(values('@t(').codes).toContain('FUD0895');
+    });
   });
 
   it('reports a missing argument list (FUD0821)', () => {
