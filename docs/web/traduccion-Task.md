@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 20 / 25
+Spec: [traduccion.md](traduccion.md). Progreso: 21 / 25
 
 ## Relevo (2026-12-18, tarde) — léelo primero
 
@@ -15,10 +15,9 @@ en cualquier sitio de la vista y en el autocompletado; `t("…")` en el `@code`.
 `web/apps/site/src/routes/docs/i18n/urls.fud` (sus `og:` en texto, sin `canonical`, el paginador
 con `@t`). La sección «Decisión del 2026-12-18» de abajo manda sobre el traspaso anterior.
 
-**5.1 hecha (2026-12-18).** Siguiente, con orden de Pedro: la 5.2. Pedro no quiere una
-traducción literal mensaje a mensaje: el método (por página y con contexto, un agente por
-capítulo, un capítulo de prueba que revisa Pedro y una lectura final como lector inglés) está
-propuesto y falta pasarlo a [traduccion-catalogos.md](traduccion-catalogos.md).
+**5.1 y 5.2 hechas (2026-12-18).** Siguiente: 5.3, que Pedro lea `/en/` y `/es/` en el
+navegador (las tres builds ya pasan). El método de la traducción (por página y con contexto, no
+mensaje a mensaje) está en [traduccion-catalogos.md](traduccion-catalogos.md).
 
 **La tarea 5.1** (hecha). Reglas de Pedro para esta fase:
 - **Una cosa cada vez.** Primero las páginas (5.1). Al acabarla, build y anclas en verde, commit y
@@ -176,7 +175,14 @@ Lo que el usuario ya resuelve con lo que hay no es hallazgo: el `lang` de un lay
   son código o salida de terminal, y todos llevan `translate="no"`. Salió el hallazgo 167
   (`@t("…(…)…")` en un `@render` era `FUD0895`), resuelto con su test. Las tres builds y las
   anclas (`broken: 0`) en verde.
-- [ ] 5.2 `pnpm translate` en `web/apps/site`, `web/apps/mcp` y `web/apps/tutorials`. Después,
+- [x] 5.2 Hecho el 2026-12-18 con el método por página de
+  [traduccion-catalogos.md](traduccion-catalogos.md): nueve agentes sonnet por capítulos, con los
+  nombres del menú fijados antes; dos repasos de enlaces (cada enlace con el título de su destino) y
+  los títulos de los tutoriales en gerundio. Salieron textos que no pasaban por los catálogos y se
+  pusieron con `@t`: la lista lateral y las categorías de tutoriales, sus niveles y «N tutoriales»
+  (un plural); y el aviso de enlace externo del CSS, con `:lang(es)`. Las tres apps: 10.935
+  mensajes, 0 sin traducir, 0 inválidos; los SVG, sin español.
+  Lo de antes: `pnpm translate` en `web/apps/site`, `web/apps/mcp` y `web/apps/tutorials`. Después,
   rellenar los catálogos `en`. Las instrucciones y el glosario para los agentes están en
   [traduccion-catalogos.md](traduccion-catalogos.md); a cada agente se le da su lote de ficheros
   (también con la autorización de Pedro). El modelo de un catálogo terminado es

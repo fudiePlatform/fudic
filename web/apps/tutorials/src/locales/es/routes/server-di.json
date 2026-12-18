@@ -1,0 +1,244 @@
+{
+  "routes/server-di.fud": {
+    "5845350e": {
+      "source": "Proveedores en el servidor, por petición · Tutoriales de Fudic",
+      "translation": "Proveedores en el servidor, por petición · Tutoriales de Fudic",
+      "where": "src/routes/server-di.fud",
+      "at": 0
+    },
+    "4abc4531": {
+      "source": "Construye un servicio de Fudic con un valor que publica el load, comprueba con dos peticiones a la vez que cada una tiene su instancia, y que el navegador construye la suya con el mismo valor.",
+      "translation": "Construye un servicio de Fudic con un valor que publica el load, comprueba con dos peticiones a la vez que cada una tiene su instancia, y que el navegador construye la suya con el mismo valor.",
+      "where": "src/routes/server-di.fud",
+      "at": 1
+    },
+    "cba030b2": {
+      "source": "Una sesión por petición en el servidor, y la misma en el navegador, sin que viaje el objeto.",
+      "translation": "Una sesión por petición en el servidor, y la misma en el navegador, sin que viaje el objeto.",
+      "where": "src/routes/server-di.fud",
+      "at": 2
+    },
+    "7e0c495d": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/server-di.fud",
+      "at": 3
+    },
+    "0448de70": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/server-di.fud",
+      "at": 4
+    },
+    "40de30c5": {
+      "source": "1. Crea la app y sus piezas",
+      "translation": "1. Crea la app y sus piezas",
+      "where": "src/routes/server-di.fud",
+      "at": 5
+    },
+    "f85a0c1f": {
+      "source": "2. Una sesión hecha de un valor publicado",
+      "translation": "2. Una sesión hecha de un valor publicado",
+      "where": "src/routes/server-di.fud",
+      "at": 6
+    },
+    "404dbf75": {
+      "source": "3. Dos peticiones a la vez",
+      "translation": "3. Dos peticiones a la vez",
+      "where": "src/routes/server-di.fud",
+      "at": 7
+    },
+    "7086b903": {
+      "source": "4. El valor viaja al navegador",
+      "translation": "4. El valor viaja al navegador",
+      "where": "src/routes/server-di.fud",
+      "at": 8
+    },
+    "dde6f411": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/server-di.fud",
+      "at": 9
+    },
+    "63ecc609": {
+      "source": "Avanzado",
+      "translation": "Avanzado",
+      "where": "src/routes/server-di.fud",
+      "at": 10
+    },
+    "9eb83bba": {
+      "source": "Inyección de dependencias",
+      "translation": "Inyección de dependencias",
+      "where": "src/routes/server-di.fud",
+      "at": 11
+    },
+    "8dedfb83": {
+      "source": "Proveedores en el servidor, por petición",
+      "translation": "Proveedores en el servidor, por petición",
+      "where": "src/routes/server-di.fud",
+      "at": 12
+    },
+    "a5fca5cf": {
+      "source": "Haces una sesión que el servidor construye para cada petición con el nombre del visitante, y que el navegador vuelve a construir igual, sin que el objeto viaje.",
+      "translation": "Haces una sesión que el servidor construye para cada petición con el nombre del visitante, y que el navegador vuelve a construir igual, sin que el objeto viaje.",
+      "where": "src/routes/server-di.fud",
+      "at": 13
+    },
+    "9108b2f9": {
+      "source": "Publicar un valor desde el <0>load</0> con <1>publish</1>, bajo un token.",
+      "translation": "Publicar un valor desde el <0>load</0> con <1>publish</1>, bajo un token.",
+      "where": "src/routes/server-di.fud",
+      "at": 14
+    },
+    "9472ea06": {
+      "source": "Ver que cada petición tiene sus propias instancias, aunque haya un <0>await</0> por medio.",
+      "translation": "Ver que cada petición tiene sus propias instancias, aunque haya un <0>await</0> por medio.",
+      "where": "src/routes/server-di.fud",
+      "at": 15
+    },
+    "ce406adc": {
+      "source": "Ver que al navegador viaja el valor, y que con él construye la misma sesión.",
+      "translation": "Ver que al navegador viaja el valor, y que con él construye la misma sesión.",
+      "where": "src/routes/server-di.fud",
+      "at": 16
+    },
+    "afe92077": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0> 7.68 o posterior. Un servicio para toda la página está en <1>Un servicio inyectado</1>, y el <2>load</2> de una página, en <3>Los datos de la página</3>.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0> 7.68 o posterior. Un servicio para toda la página está en <1>Un servicio inyectado</1>, y el <2>load</2> de una página, en <3>Los datos de la página</3>.",
+      "where": "src/routes/server-di.fud",
+      "at": 17
+    },
+    "ee3c697c": {
+      "source": "Una sesión para toda la página, el contrato de la página de inicio con su <0>load</0> y el saludo, enlazado desde esa página:",
+      "translation": "Una sesión para toda la página, el contrato de la página de inicio con su <0>load</0> y el saludo, enlazado desde esa página:",
+      "where": "src/routes/server-di.fud",
+      "at": 18
+    },
+    "df2407ee": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida.",
+      "where": "src/routes/server-di.fud",
+      "at": 19
+    },
+    "2671e275": {
+      "source": "La sesión no recibe el nombre por constructor: lo pide con <0>inject</0> a un token, el valor con nombre que el servidor publica. Si nadie lo publica, es <1>guest</1>:",
+      "translation": "La sesión no recibe el nombre por constructor: lo pide con <0>inject</0> a un token, el valor con nombre que el servidor publica. Si nadie lo publica, es <1>guest</1>:",
+      "where": "src/routes/server-di.fud",
+      "at": 20
+    },
+    "4468b50f": {
+      "source": "El <0>load</0> lee el nombre de la URL, espera un segundo, como si consultara una base de datos, y lo publica bajo <1>USER</1>. Es <2>ssr</2> porque cambia en cada petición:",
+      "translation": "El <0>load</0> lee el nombre de la URL, espera un segundo, como si consultara una base de datos, y lo publica bajo <1>USER</1>. Es <2>ssr</2> porque cambia en cada petición:",
+      "where": "src/routes/server-di.fud",
+      "at": 21
+    },
+    "4524ab00": {
+      "source": "El saludo pide la sesión:",
+      "translation": "El saludo pide la sesión:",
+      "where": "src/routes/server-di.fud",
+      "at": 22
+    },
+    "10b52223": {
+      "source": "Escribe el saludo en la página, debajo del título:",
+      "translation": "Escribe el saludo en la página, debajo del título:",
+      "where": "src/routes/server-di.fud",
+      "at": 23
+    },
+    "4109d2a3": {
+      "source": "Arranca <0>npx fudic dev</0> y pide la página como Ana:",
+      "translation": "Arranca <0>npx fudic dev</0> y pide la página como Ana:",
+      "where": "src/routes/server-di.fud",
+      "at": 24
+    },
+    "b12bf5a2": {
+      "source": "<0>publish</0> llega después del <1>await</1>, y aun así la sesión lo encuentra: el contenedor de la petición la sigue a través de cada <2>await</2>.",
+      "translation": "<0>publish</0> llega después del <1>await</1>, y aun así la sesión lo encuentra: el contenedor de la petición la sigue a través de cada <2>await</2>.",
+      "where": "src/routes/server-di.fud",
+      "at": 25
+    },
+    "f2b6ccb5": {
+      "source": "En el servidor, cada petición tiene su propio contenedor raíz, donde viven sus instancias. Pide la página como Ana y como Luis a la vez:",
+      "translation": "En el servidor, cada petición tiene su propio contenedor raíz, donde viven sus instancias. Pide la página como Ana y como Luis a la vez:",
+      "where": "src/routes/server-di.fud",
+      "at": 26
+    },
+    "8ff698d3": {
+      "source": "Las dos respuestas llegan en algo más de un segundo, así que las dos peticiones esperaban a la vez, y cada una saludó a su visitante. El orden de las dos líneas puede cambiar.",
+      "translation": "Las dos respuestas llegan en algo más de un segundo, así que las dos peticiones esperaban a la vez, y cada una saludó a su visitante. El orden de las dos líneas puede cambiar.",
+      "where": "src/routes/server-di.fud",
+      "at": 27
+    },
+    "dbc28132": {
+      "source": "Mira qué pasaría con una variable de módulo. Cambia el servicio y el <0>load</0> por estos, que están mal a propósito:",
+      "translation": "Mira qué pasaría con una variable de módulo. Cambia el servicio y el <0>load</0> por estos, que están mal a propósito:",
+      "where": "src/routes/server-di.fud",
+      "at": 28
+    },
+    "9a8674ad": {
+      "source": "Repite el mismo <0>curl</0>:",
+      "translation": "Repite el mismo <0>curl</0>:",
+      "where": "src/routes/server-di.fud",
+      "at": 29
+    },
+    "93e7f064": {
+      "source": "Ana recibe la página de Luis. Una variable de módulo la comparten todas las peticiones del proceso, y la de Luis escribió encima mientras la de Ana esperaba. Puede salir Ana dos veces: gana la última que llega. Vuelve a poner los dos ficheros del paso 2.",
+      "translation": "Ana recibe la página de Luis. Una variable de módulo la comparten todas las peticiones del proceso, y la de Luis escribió encima mientras la de Ana esperaba. Puede salir Ana dos veces: gana la última que llega. Vuelve a poner los dos ficheros del paso 2.",
+      "where": "src/routes/server-di.fud",
+      "at": 30
+    },
+    "b14f7e8f": {
+      "source": "Abre <0>http://localhost:5173/?user=Ana</0> y pulsa <1>Wave</1>:",
+      "translation": "Abre <0>http://localhost:5173/?user=Ana</0> y pulsa <1>Wave</1>:",
+      "where": "src/routes/server-di.fud",
+      "at": 31
+    },
+    "43abb1a7": {
+      "source": "La sesión del navegador también se llama Ana, y nadie le pasó el objeto del servidor. Abre el código fuente con <0>Ctrl</0>+<1>U</1>. Al final está lo que se publicó, con el nombre del token como clave:",
+      "translation": "La sesión del navegador también se llama Ana, y nadie le pasó el objeto del servidor. Abre el código fuente con <0>Ctrl</0>+<1>U</1>. Al final está lo que se publicó, con el nombre del token como clave:",
+      "where": "src/routes/server-di.fud",
+      "at": 32
+    },
+    "7727e29e": {
+      "source": "<0>Viajan valores, no instancias.</0> El navegador construye su propia sesión, y su <1>inject(USER)</1> encuentra el valor que publicó el servidor.",
+      "translation": "<0>Viajan valores, no instancias.</0> El navegador construye su propia sesión, y su <1>inject(USER)</1> encuentra el valor que publicó el servidor.",
+      "where": "src/routes/server-di.fud",
+      "at": 33
+    },
+    "94f6a65f": {
+      "source": "<0>Solo cruza lo que se publica</0>, como JSON dentro de la página. Una conexión a la base de datos o una clave que el servidor inyecte nunca llegan al navegador.",
+      "translation": "<0>Solo cruza lo que se publica</0>, como JSON dentro de la página. Una conexión a la base de datos o una clave que el servidor inyecte nunca llegan al navegador.",
+      "where": "src/routes/server-di.fud",
+      "at": 34
+    },
+    "2654acbd": {
+      "source": "<0>El nombre del token es la clave</0>, así que no se puede repetir en una misma ruta.",
+      "translation": "<0>El nombre del token es la clave</0>, así que no se puede repetir en una misma ruta.",
+      "where": "src/routes/server-di.fud",
+      "at": 35
+    },
+    "06063317": {
+      "source": "Cómo cambiar un servicio por otro en las pruebas, desde el fixture de un <0>.fudspec</0>, está en <1>Servidor y navegador</1>.",
+      "translation": "Cómo cambiar un servicio por otro en las pruebas, desde el fixture de un <0>.fudspec</0>, está en <1>Servidor y navegador</1>.",
+      "where": "src/routes/server-di.fud",
+      "at": 36
+    },
+    "8e919c6d": {
+      "source": "El proyecto terminado está en <0>la solución de Proveedores en el servidor, por petición, en GitHub</0>. Compara tu <1>session.service.ts</1> y tu <2>src/server/routes/index.ts</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Proveedores en el servidor, por petición, en GitHub</0>. Compara tu <1>session.service.ts</1> y tu <2>src/server/routes/index.ts</2> con los suyos.",
+      "where": "src/routes/server-di.fud",
+      "at": 37
+    },
+    "006b360d": {
+      "source": "Un servicio compartido por quien no se ve",
+      "translation": "Un servicio compartido por quien no se ve",
+      "where": "src/routes/server-di.fud",
+      "at": 38
+    },
+    "26f85621": {
+      "source": "Tu app en dos idiomas",
+      "translation": "Tu app en dos idiomas",
+      "where": "src/routes/server-di.fud",
+      "at": 39
+    }
+  }
+}

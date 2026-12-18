@@ -2,203 +2,225 @@
   "routes/docs/styles/shared.fud": {
     "28517156": {
       "source": "El compilador añade las de <0>globalStyles</0> delante y la hoja del propio componente al final, para que gane: <1>\"base panel app-counter\"</1>.",
+      "translation": "The compiler puts those from <0>globalStyles</0> first and the component's own stylesheet last, so that it wins: <1>\"base panel app-counter\"</1>.",
       "where": "src/routes/docs/styles/shared.fud",
-      "at": 25
+      "at": 22
     },
     "32257811": {
       "source": "Las custom properties son la excepción: se declaran en la hoja de la página y, como se heredan, llegan también a los componentes.",
+      "translation": "Custom properties are the exception: you declare them in the page's stylesheet and, because they are inherited, they reach the components too.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 15
     },
     "35984976": {
       "source": "No van en una hoja de componente, porque dentro de un shadow root <0>:root</0> no casa con nada. Fudic avisa si lo intentas (<1><2>FUD0743</2></1>).",
+      "translation": "They do not go in a component stylesheet, because inside a shadow root <0>:root</0> matches nothing. Fudic warns you if you try (<1><2>FUD0743</2></1>).",
       "where": "src/routes/docs/styles/shared.fud",
-      "at": 30
+      "at": 25
     },
     "c1c938eb": {
       "source": "Hojas compartidas · Fudic",
+      "translation": "Shared stylesheets · Fudic",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 0
     },
     "c18e987c": {
       "source": "Cómo se comparte CSS en Fudic: una hoja para la página, hojas para los componentes declaradas en fudic.json, y los tokens en el :root de la página.",
+      "translation": "How CSS is shared in Fudic: one stylesheet for the page, stylesheets for components declared in fudic.json, and the tokens in the page's :root.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 1
     },
     "44c03878": {
       "source": "Una hoja para la página, hojas para los componentes y los tokens en el :root.",
+      "translation": "One stylesheet for the page, stylesheets for components, and the tokens in the :root.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 2
     },
     "53e07b1d": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 3
     },
     "db8e2698": {
       "source": "Dos sitios, dos hojas",
+      "translation": "Two places, two stylesheets",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 4
     },
     "120fac20": {
       "source": "La hoja de la página",
+      "translation": "The page's stylesheet",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 5
     },
     "b2b610c0": {
       "source": "Hojas para los componentes",
+      "translation": "Stylesheets for components",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 6
     },
     "e8613352": {
       "source": "Los tokens, en la página",
+      "translation": "Tokens belong on the page",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 7
     },
     "17a4eeb9": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 8
     },
     "c336436b": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 9
     },
     "11425a13": {
       "source": "Hojas compartidas",
+      "translation": "Shared stylesheets",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 10
     },
     "d3f5a20d": {
       "source": "El CSS que comparten varias páginas o varios componentes va en hojas compartidas. Como el CSS de la página no entra en los componentes, hay una hoja para cada lado.",
+      "translation": "CSS shared by several pages or several components goes in shared stylesheets. Since the page's CSS does not reach into components, there is one stylesheet for each side.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 11
     },
     "ec7c7432": {
       "source": "El CSS de la página no entra en los componentes (<0>El CSS de un componente</0>). Por eso hay dos clases de hoja compartida:",
+      "translation": "The page's CSS does not reach into components (<0>A component's CSS</0>). That is why there are two kinds of shared stylesheet:",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 12
     },
     "e392e3d3": {
       "source": "<0>La hoja de la página</0> estiliza el texto, los encabezados y todo lo que no está dentro de un componente.",
+      "translation": "<0>The page's stylesheet</0> styles the text, the headings and everything that is not inside a component.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 13
     },
     "77c6550a": {
       "source": "<0>Las hojas de los componentes</0> se declaran en <1>fudic.json</1>, y los componentes las adoptan.",
+      "translation": "<0>Component stylesheets</0> are declared in <1>fudic.json</1>, and components adopt them.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 14
     },
     "851c1e26": {
       "source": "Es un <0><link rel=\"stylesheet\"></0> estándar en el <1><head></1> de un layout, y estiliza todas las páginas que lo usan:",
+      "translation": "It is a standard <0><link rel=\"stylesheet\"></0> in a layout's <1><head></1>, and it styles every page that uses the layout:",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 16
     },
-    "56d8a4cf": {
-      "source": "<head>\n  <link rel=\"stylesheet\" href=\"../styles/docs.css\">\n</head>",
+    "be3f8661": {
+      "source": "<0>fudic g layout</0> crea esa hoja en <1>src/styles/</1> y la enlaza. El <2>href</2> es relativo al <3>.fud</3>. El <4><style></4> del <5><head></5> de una página o de un layout también es CSS de la página. Con <6>fudic:css</6> en el layout, todas esas hojas llegan juntas en una sola (<7>Una hoja por página</7>).",
+      "translation": "<0>fudic g layout</0> creates that stylesheet in <1>src/styles/</1> and links it. The <2>href</2> is relative to the <3>.fud</3> file. The <4><style></4> in the <5><head></5> of a page or a layout is page CSS too. With <6>fudic:css</6> in the layout, all those stylesheets arrive together as one (<7>One stylesheet per page</7>).",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 17
     },
-    "be3f8661": {
-      "source": "<0>fudic g layout</0> crea esa hoja en <1>src/styles/</1> y la enlaza. El <2>href</2> es relativo al <3>.fud</3>. El <4><style></4> del <5><head></5> de una página o de un layout también es CSS de la página. Con <6>fudic:css</6> en el layout, todas esas hojas llegan juntas en una sola (<7>Una hoja por página</7>).",
+    "b621974c": {
+      "source": "Se declaran en <0>fudic.json</0>, con un nombre, en uno de dos campos:",
+      "translation": "You declare them in <0>fudic.json</0>, with a name, in one of two fields:",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 18
     },
-    "b621974c": {
-      "source": "Se declaran en <0>fudic.json</0>, con un nombre, en uno de dos campos:",
+    "dccdc3ef": {
+      "source": "<0><1>globalStyles</1></0>: las adoptan todos los componentes.",
+      "translation": "<0><1>globalStyles</1></0>: every component adopts them.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 19
     },
-    "dccdc3ef": {
-      "source": "<0><1>globalStyles</1></0>: las adoptan todos los componentes.",
+    "d8e8b802": {
+      "source": "<0><1>styles</1></0>: las adopta el componente que las nombra.",
+      "translation": "<0><1>styles</1></0>: the component that names them adopts them.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 20
     },
-    "d8e8b802": {
-      "source": "<0><1>styles</1></0>: las adopta el componente que las nombra.",
+    "4012e9a9": {
+      "source": "Un componente nombra las de <0>styles</0> en <1>shadowrootadoptedstylesheets</1>:",
+      "translation": "A component names those from <0>styles</0> in <1>shadowrootadoptedstylesheets</1>:",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 21
     },
-    "3cd8b41d": {
-      "source": "'{'\n  \"globalStyles\": '{' \"base\": \"src/styles/base.css\" '}',\n  \"styles\": '{' \"panel\": \"src/styles/panel.css\" '}'\n'}'",
-      "where": "src/routes/docs/styles/shared.fud",
-      "at": 22
-    },
-    "4012e9a9": {
-      "source": "Un componente nombra las de <0>styles</0> en <1>shadowrootadoptedstylesheets</1>:",
+    "d92eb588": {
+      "source": "Pon muy poco en <0>globalStyles</0>, porque llega a todos los componentes. En <1>@fudic/guide</1> solo está <2>base</2>, con el <3>box-sizing</3>.",
+      "translation": "Put very little in <0>globalStyles</0>, because it reaches every component. In <1>@fudic/guide</1> there is only <2>base</2>, with the <3>box-sizing</3>.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 23
     },
-    "b8ca05ee": {
-      "source": "<app-counter>\n  <template shadowrootmode=\"open\" shadowrootadoptedstylesheets=\"panel\">\n    <div class=\"panel\">…</div>\n  </template>\n</app-counter>",
+    "b0ed9a71": {
+      "source": "Los valores de diseño (colores, espacios) son custom properties en el <0>:root</0> de la hoja de la página. Se heredan, así que los componentes los usan sin declararlos:",
+      "translation": "Design values (colors, spacing) are custom properties in the <0>:root</0> of the page's stylesheet. They are inherited, so components use them without declaring them:",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 24
     },
-    "d92eb588": {
-      "source": "Pon muy poco en <0>globalStyles</0>, porque llega a todos los componentes. En <1>@fudic/guide</1> solo está <2>base</2>, con el <3>box-sizing</3>.",
+    "adf09e76": {
+      "source": "Como se heredan, una zona de la página puede cambiarlos. Todo lo que hay dentro de esa zona usa el valor nuevo, también los componentes: <0>.promo '{' --guide-accent: #2e6b3a; '}'</0>.",
+      "translation": "Because they are inherited, an area of the page can override them. Everything inside that area uses the new value, components included: <0>.promo '{' --guide-accent: #2e6b3a; '}'</0>.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 26
     },
-    "b0ed9a71": {
-      "source": "Los valores de diseño (colores, espacios) son custom properties en el <0>:root</0> de la hoja de la página. Se heredan, así que los componentes los usan sin declararlos:",
+    "533fda9c": {
+      "source": "<0>fudic g style name</0> crea una hoja y la añade a <1>globalStyles</1>; con <2>--chosen</2>, a <3>styles</3>.",
+      "translation": "<0>fudic g style name</0> creates a stylesheet and adds it to <1>globalStyles</1>; with <2>--chosen</2>, to <3>styles</3>.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 27
     },
-    "310491cb": {
-      "source": ":root '{'\n  --gap: 0.75rem;\n'}'",
+    "afafa2a0": {
+      "source": "Las <0>globalStyles</0> de las librerías van antes que las del proyecto.",
+      "translation": "A library's <0>globalStyles</0> come before the project's.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 28
     },
-    "a6a53f2e": {
-      "source": ".panel '{'\n  padding: var(--gap);\n'}'",
+    "ebe623f8": {
+      "source": "Un nombre que no existe (<0><1>FUD0744</1></0>) o repetido (<2><3>FUD0741</3></2>) es un error.",
+      "translation": "A name that does not exist (<0><1>FUD0744</1></0>) or is repeated (<2><3>FUD0741</3></2>) is an error.",
       "where": "src/routes/docs/styles/shared.fud",
       "at": 29
     },
-    "adf09e76": {
-      "source": "Como se heredan, una zona de la página puede cambiarlos. Todo lo que hay dentro de esa zona usa el valor nuevo, también los componentes: <0>.promo '{' --guide-accent: #2e6b3a; '}'</0>.",
-      "where": "src/routes/docs/styles/shared.fud",
-      "at": 31
-    },
-    "533fda9c": {
-      "source": "<0>fudic g style name</0> crea una hoja y la añade a <1>globalStyles</1>; con <2>--chosen</2>, a <3>styles</3>.",
-      "where": "src/routes/docs/styles/shared.fud",
-      "at": 32
-    },
-    "afafa2a0": {
-      "source": "Las <0>globalStyles</0> de las librerías van antes que las del proyecto.",
-      "where": "src/routes/docs/styles/shared.fud",
-      "at": 33
-    },
-    "ebe623f8": {
-      "source": "Un nombre que no existe (<0><1>FUD0744</1></0>) o repetido (<2><3>FUD0741</3></2>) es un error.",
-      "where": "src/routes/docs/styles/shared.fud",
-      "at": 34
-    },
     "352051a8": {
       "source": "Una hoja de componente no puede tener <0>@import</0> (<1><2>FUD0854</2></1>): el estándar no lo carga en una hoja adoptada.",
+      "translation": "A component stylesheet cannot have <0>@import</0> (<1><2>FUD0854</2></1>): the standard does not load it in an adopted stylesheet.",
       "where": "src/routes/docs/styles/shared.fud",
-      "at": 35
+      "at": 30
     },
     "2665a1c0": {
       "source": "En un layout sin <0>fudic:css</0>, <1>href=\"./site.css?inline\"</1> pone la hoja de la página dentro del HTML, en un <2><style></2>. Con el marcador, lo decide el marcador.",
+      "translation": "In a layout without <0>fudic:css</0>, <1>href=\"./site.css?inline\"</1> puts the page's stylesheet inside the HTML, in a <2><style></2>. With the marker, the marker decides.",
       "where": "src/routes/docs/styles/shared.fud",
-      "at": 36
+      "at": 31
     },
     "8735a2b3": {
       "source": "<0><1><link rel=\"stylesheet\"></1></0>: la hoja de la página.",
+      "translation": "<0><1><link rel=\"stylesheet\"></1></0>: the page's stylesheet.",
       "where": "src/routes/docs/styles/shared.fud",
-      "at": 37
+      "at": 32
     },
     "1ad26d69": {
       "source": "<0><1>ShadowRoot.adoptedStyleSheets</1></0>: las hojas que adopta un componente.",
+      "translation": "<0><1>ShadowRoot.adoptedStyleSheets</1></0>: the stylesheets a component adopts.",
       "where": "src/routes/docs/styles/shared.fud",
-      "at": 38
+      "at": 33
     },
     "f11869c0": {
       "source": "<0>Custom properties</0>: por qué un token de la página llega a un componente.",
+      "translation": "<0>Custom properties</0>: why a page token reaches a component.",
       "where": "src/routes/docs/styles/shared.fud",
-      "at": 39
+      "at": 34
+    },
+    "f318fa42": {
+      "source": "El CSS de un componente",
+      "translation": "A component's CSS",
+      "where": "src/routes/docs/styles/shared.fud",
+      "at": 35
+    },
+    "577327dc": {
+      "source": "La guía de estilos",
+      "translation": "The style guide",
+      "where": "src/routes/docs/styles/shared.fud",
+      "at": 36
     }
   }
 }

@@ -2,268 +2,315 @@
   "routes/docs/security/headers.fud": {
     "44265862": {
       "source": "Las cabeceras de seguridad en Fudic: tres ficheros de texto en la raíz de la app, page.headers, sw.headers y assets.headers, que el editor comprueba mientras escribes. Referrer-Policy, COOP, HSTS y Permissions-Policy.",
+      "translation": "Security headers in Fudic: three text files at the root of the app, page.headers, sw.headers and assets.headers, which the editor checks as you type. Referrer-Policy, COOP, HSTS and Permissions-Policy.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 1
     },
     "55698147": {
       "source": "Las cabeceras",
+      "translation": "The headers",
       "where": "src/routes/docs/security/headers.fud",
       "at": 13
     },
     "71301534": {
       "source": "Las cabeceras de seguridad no se escriben en código: viven en tres ficheros de texto en la raíz de la app. El editor los comprueba mientras escribes, y el servidor y el Service Worker los leen tal cual.",
+      "translation": "Security headers are not written in code: they live in three text files at the root of the app. The editor checks them as you type, and the server and the Service Worker read them as they are.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 14
     },
     "ccab56c8": {
       "source": "Las cabeceras · Fudic",
+      "translation": "The headers · Fudic",
       "where": "src/routes/docs/security/headers.fud",
       "at": 0
     },
     "e34a66a4": {
       "source": "Las cabeceras de seguridad, en tres ficheros de texto que el editor comprueba.",
+      "translation": "Security headers, in three text files the editor checks.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 2
     },
     "7a55c5d3": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/security/headers.fud",
       "at": 3
     },
     "7364c98f": {
       "source": "Tres ficheros",
+      "translation": "Three files",
       "where": "src/routes/docs/security/headers.fud",
       "at": 4
     },
     "9610cdb9": {
       "source": "El formato",
+      "translation": "The format",
       "where": "src/routes/docs/security/headers.fud",
       "at": 5
     },
     "16a06785": {
       "source": "Lo que trae page.headers",
+      "translation": "What page.headers includes",
       "where": "src/routes/docs/security/headers.fud",
       "at": 6
     },
     "eb9d88bf": {
       "source": "HTTP Observatory",
+      "translation": "HTTP Observatory",
       "where": "src/routes/docs/security/headers.fud",
       "at": 7
     },
     "110b08ce": {
       "source": "Añadir una cabecera",
+      "translation": "Adding a header",
       "where": "src/routes/docs/security/headers.fud",
       "at": 8
     },
     "2cad96f0": {
       "source": "Las que pone Fudic",
+      "translation": "The ones Fudic sets",
       "where": "src/routes/docs/security/headers.fud",
       "at": 9
     },
     "a5bc23c5": {
       "source": "En el 103",
+      "translation": "In the 103",
       "where": "src/routes/docs/security/headers.fud",
       "at": 10
     },
     "f467dd49": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/security/headers.fud",
       "at": 11
     },
     "678b870d": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/security/headers.fud",
       "at": 12
     },
     "e419994a": {
       "source": "<0><1>page.headers</1></0>: las cabeceras de cada página. Las manda el servidor, y también el Service Worker cuando es él quien pinta la página.",
+      "translation": "<0><1>page.headers</1></0>: the headers of every page. The server sends them, and so does the Service Worker when it is the one rendering the page.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 15
     },
     "54a348d2": {
       "source": "<0><1>sw.headers</1></0>: las del propio Service Worker, que tiene su política aparte (<2>Las cabeceras del Service Worker</2>).",
+      "translation": "<0><1>sw.headers</1></0>: those of the Service Worker itself, which has its own separate policy (<2>The Service Worker's headers</2>).",
       "where": "src/routes/docs/security/headers.fud",
       "at": 16
     },
     "e63a85ac": {
       "source": "<0><1>assets.headers</1></0>: las de los ficheros estáticos, por ruta. Casi siempre, cuánto guardarlos en caché (<2>Las cachés del navegador</2>).",
+      "translation": "<0><1>assets.headers</1></0>: those of static files, by path. Almost always, how long to cache them (<2>The browser's caches</2>).",
       "where": "src/routes/docs/security/headers.fud",
       "at": 17
     },
     "da3d54e0": {
       "source": "<0>fudic new</0> crea los tres. Si borras uno, Fudic usa su plantilla y la app no se queda sin cabeceras. Un fichero con errores, en cambio, no vuelve a la plantilla: el editor y el build dicen dónde está el error.",
+      "translation": "<0>fudic new</0> creates all three. If you delete one, Fudic uses its template and the app is never left without headers. A file with errors, however, does not fall back to the template: the editor and the build tell you where the error is.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 18
     },
     "e8b9f815": {
       "source": "Son texto y no código de Node. El servidor de Fudic hoy está implementado en TypeScript; los de C#, Java, Go, Rust y Python están diseñados para leer los mismos ficheros.",
+      "translation": "They are text, not Node code. Fudic's server is implemented in TypeScript today; the C#, Java, Go, Rust and Python ones are designed to read the same files.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 19
     },
-    "bdc317aa": {
-      "source": "# The headers of every page.\n\nReferrer-Policy: strict-origin-when-cross-origin\nContent-Security-Policy:\n  default-src ''self''\n  object-src ''none''",
+    "71978b7d": {
+      "source": "<0><1>Name: value</1></0>, desde la primera columna.",
+      "translation": "<0><1>Name: value</1></0>, starting at the first column.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 20
     },
-    "71978b7d": {
-      "source": "<0><1>Name: value</1></0>, desde la primera columna.",
+    "e779d311": {
+      "source": "<0>Una línea sangrada continúa</0> la cabecera de arriba. Fudic las une con el separador de esa cabecera: <1>; </1> en la CSP, <2>, </2> en <3>Cache-Control</3>.",
+      "translation": "<0>An indented line continues</0> the header above it. Fudic joins them with that header's separator: <1>; </1> in the CSP, <2>, </2> in <3>Cache-Control</3>.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 21
     },
-    "e779d311": {
-      "source": "<0>Una línea sangrada continúa</0> la cabecera de arriba. Fudic las une con el separador de esa cabecera: <1>; </1> en la CSP, <2>, </2> en <3>Cache-Control</3>.",
+    "839c159a": {
+      "source": "<0><1>#</1></0> empieza un comentario, en su propia línea.",
+      "translation": "<0><1>#</1></0> starts a comment, on its own line.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 22
     },
-    "839c159a": {
-      "source": "<0><1>#</1></0> empieza un comentario, en su propia línea.",
+    "845dfa2a": {
+      "source": "En <0>assets.headers</0>, una ruta en la primera columna abre un bloque y sus cabeceras van sangradas debajo. Varias rutas, una debajo de otra, comparten el mismo bloque; una ruta sin cabeceras debajo es un error, y una coma no separa rutas: <1>/assets/**,/_fudic/**</1> es una sola ruta, y da un aviso. Si varias rutas casan, gana la más concreta, cabecera a cabecera. Una cabecera con el valor vacío no se envía.",
+      "translation": "In <0>assets.headers</0>, a path in the first column opens a block, and its headers go indented below it. Several paths, one under another, share the same block; a path with no headers below it is an error, and a comma does not separate paths: <1>/assets/**,/_fudic/**</1> is a single path, and produces a warning. If several paths match, the most specific one wins, header by header. A header with an empty value is not sent.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 23
     },
-    "845dfa2a": {
-      "source": "En <0>assets.headers</0>, una ruta en la primera columna abre un bloque y sus cabeceras van sangradas debajo. Varias rutas, una debajo de otra, comparten el mismo bloque; una ruta sin cabeceras debajo es un error, y una coma no separa rutas: <1>/assets/**,/_fudic/**</1> es una sola ruta, y da un aviso. Si varias rutas casan, gana la más concreta, cabecera a cabecera. Una cabecera con el valor vacío no se envía.",
+    "e51058aa": {
+      "source": "Lo que trae <0>page.headers</0>",
+      "translation": "What <0>page.headers</0> includes",
       "where": "src/routes/docs/security/headers.fud",
       "at": 24
     },
-    "e51058aa": {
-      "source": "Lo que trae <0>page.headers</0>",
+    "8f54b507": {
+      "source": "Además de la CSP, que tiene su página (<0>La CSP</0>), la plantilla trae seis cabeceras:",
+      "translation": "Besides the CSP, which has its own page (<0>The CSP</0>), the template includes six headers:",
       "where": "src/routes/docs/security/headers.fud",
       "at": 25
     },
-    "8f54b507": {
-      "source": "Además de la CSP, que tiene su página (<0>La CSP</0>), la plantilla trae seis cabeceras:",
+    "997df5f2": {
+      "source": "<0><1>Referrer-Policy</1></0>: con ella, el navegador solo le dice a otra web de qué origen viene el usuario, no de qué página. Dentro de tu web sí manda la ruta, y Fudic la usa para saber a dónde vuelve <2>back</2> en la <3>página de error</3>.",
+      "translation": "<0><1>Referrer-Policy</1></0>: with it, the browser only tells another site which origin the user comes from, not which page. Within your site it does send the path, and Fudic uses it to know where <2>back</2> goes on the <3>error page</3>.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 26
     },
-    "d25b2d93": {
-      "source": "Referrer-Policy: strict-origin-when-cross-origin\nCross-Origin-Opener-Policy: same-origin\nCross-Origin-Embedder-Policy: credentialless\nCross-Origin-Resource-Policy: same-origin\nX-Content-Type-Options: nosniff\nStrict-Transport-Security: max-age=63072000; includeSubDomains; preload",
+    "e260648e": {
+      "source": "<0><1>Cross-Origin-Opener-Policy</1></0>: una ventana de otra web que abras desde la tuya, o que abra la tuya, no puede tocar tu página por <2>window.opener</2>.",
+      "translation": "<0><1>Cross-Origin-Opener-Policy</1></0>: a window from another site that you open from yours, or that opens yours, cannot touch your page through <2>window.opener</2>.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 27
     },
-    "997df5f2": {
-      "source": "<0><1>Referrer-Policy</1></0>: con ella, el navegador solo le dice a otra web de qué origen viene el usuario, no de qué página. Dentro de tu web sí manda la ruta, y Fudic la usa para saber a dónde vuelve <2>back</2> en la <3>página de error</3>.",
+    "94dd703e": {
+      "source": "<0><1>Cross-Origin-Embedder-Policy</1></0>: con <2>credentialless</2>, lo que la página carga de otro origen llega sin cookies, así que otra web no puede responder con datos de la sesión de tu usuario. Las imágenes y las fuentes de un CDN siguen cargando. Un <3><iframe></3> de otra web, como un vídeo o un mapa, solo carga si esa web también manda la cabecera: si tu página incrusta uno que no la manda, quita la línea.",
+      "translation": "<0><1>Cross-Origin-Embedder-Policy</1></0>: with <2>credentialless</2>, whatever the page loads from another origin arrives without cookies, so another site cannot respond with data from your user's session. Images and fonts from a CDN still load. An <3><iframe></3> from another site, such as a video or a map, only loads if that site sends the header too: if your page embeds one that does not, remove the line.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 28
     },
-    "e260648e": {
-      "source": "<0><1>Cross-Origin-Opener-Policy</1></0>: una ventana de otra web que abras desde la tuya, o que abra la tuya, no puede tocar tu página por <2>window.opener</2>.",
+    "5e6f2f11": {
+      "source": "<0><1>Cross-Origin-Resource-Policy</1></0>: con <2>same-origin</2>, solo tus páginas pueden cargar tus respuestas. <3>assets.headers</3> la trae también en <4>/**</4>, para tus ficheros. Si otras webs tienen que usar tus imágenes o tus scripts, cámbiala a <5>cross-origin</5> en esas rutas.",
+      "translation": "<0><1>Cross-Origin-Resource-Policy</1></0>: with <2>same-origin</2>, only your pages can load your responses. <3>assets.headers</3> includes it too, on <4>/**</4>, for your files. If other sites need to use your images or scripts, change it to <5>cross-origin</5> on those paths.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 29
     },
-    "94dd703e": {
-      "source": "<0><1>Cross-Origin-Embedder-Policy</1></0>: con <2>credentialless</2>, lo que la página carga de otro origen llega sin cookies, así que otra web no puede responder con datos de la sesión de tu usuario. Las imágenes y las fuentes de un CDN siguen cargando. Un <3><iframe></3> de otra web, como un vídeo o un mapa, solo carga si esa web también manda la cabecera: si tu página incrusta uno que no la manda, quita la línea.",
+    "5a7e7fea": {
+      "source": "<0><1>X-Content-Type-Options</1></0>: con <2>nosniff</2>, el navegador se fía del <3>Content-Type</3> y no adivina el tipo de un fichero, así que no ejecuta como script algo que no se sirvió como tal. Cuenta sobre todo en los scripts y las hojas de estilo, y por eso <4>assets.headers</4> también la trae, en <5>/**</5>.",
+      "translation": "<0><1>X-Content-Type-Options</1></0>: with <2>nosniff</2>, the browser trusts the <3>Content-Type</3> and does not guess a file's type, so it does not run as a script something that was not served as one. It matters most for scripts and stylesheets, which is why <4>assets.headers</4> includes it too, on <5>/**</5>.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 30
     },
-    "5e6f2f11": {
-      "source": "<0><1>Cross-Origin-Resource-Policy</1></0>: con <2>same-origin</2>, solo tus páginas pueden cargar tus respuestas. <3>assets.headers</3> la trae también en <4>/**</4>, para tus ficheros. Si otras webs tienen que usar tus imágenes o tus scripts, cámbiala a <5>cross-origin</5> en esas rutas.",
+    "1274c780": {
+      "source": "<0><1>Strict-Transport-Security</1></0>: durante dos años, el navegador solo entra por HTTPS, también en los subdominios. Con <2>preload</2>, puedes apuntar el dominio en la <3>lista de precarga</3> que traen los navegadores, y así ni la primera visita va por HTTP. Fudic solo la manda en las respuestas por HTTPS. Detrás de un proxy que habla HTTPS con el navegador y HTTP con tu app, como Cloudflare, Fudic solo sabe que la petición llegó por HTTPS si activas <4>serve.trustProxy</4> (<5>El servidor</5>). Nunca la manda a la propia máquina (<6>localhost</6> o <7>127.0.0.1</7>), ni con <8>fudic preview --https</8>: el navegador la guardaría para todos sus puertos, y <9>fudic dev</9>, que va por HTTP, dejaría de abrirse.",
+      "translation": "<0><1>Strict-Transport-Security</1></0>: for two years, the browser only connects over HTTPS, subdomains included. With <2>preload</2>, you can submit the domain to the <3>preload list</3> that browsers ship, so even the first visit does not go over HTTP. Fudic only sends it on HTTPS responses. Behind a proxy that speaks HTTPS with the browser and HTTP with your app, such as Cloudflare, Fudic only knows the request arrived over HTTPS if you enable <4>serve.trustProxy</4> (<5>The server</5>). It never sends it to the local machine (<6>localhost</6> or <7>127.0.0.1</7>), not even with <8>fudic preview --https</8>: the browser would store it for all its ports, and <9>fudic dev</9>, which runs over HTTP, would stop opening.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 31
     },
-    "5a7e7fea": {
-      "source": "<0><1>X-Content-Type-Options</1></0>: con <2>nosniff</2>, el navegador se fía del <3>Content-Type</3> y no adivina el tipo de un fichero, así que no ejecuta como script algo que no se sirvió como tal. Cuenta sobre todo en los scripts y las hojas de estilo, y por eso <4>assets.headers</4> también la trae, en <5>/**</5>.",
+    "8c618119": {
+      "source": "<0>HTTP Observatory</0>, de Mozilla, mide las cabeceras de seguridad de una web. Parte de 100, resta lo que falta y suma por lo que va más allá. Una app de Fudic con la plantilla, servida en HTTPS, saca 150 (A+) y pasa los 12 tests. Lo que queda hasta su máximo:",
+      "translation": "Mozilla's <0>HTTP Observatory</0> scores a site's security headers. It starts at 100, subtracts for what is missing and adds for going beyond the basics. A Fudic app built from the template, served over HTTPS, scores 150 (A+) and passes all 12 tests. What remains up to the maximum:",
       "where": "src/routes/docs/security/headers.fud",
       "at": 32
     },
-    "1274c780": {
-      "source": "<0><1>Strict-Transport-Security</1></0>: durante dos años, el navegador solo entra por HTTPS, también en los subdominios. Con <2>preload</2>, puedes apuntar el dominio en la <3>lista de precarga</3> que traen los navegadores, y así ni la primera visita va por HTTP. Fudic solo la manda en las respuestas por HTTPS. Detrás de un proxy que habla HTTPS con el navegador y HTTP con tu app, como Cloudflare, Fudic solo sabe que la petición llegó por HTTPS si activas <4>serve.trustProxy</4> (<5>El servidor</5>). Nunca la manda a la propia máquina (<6>localhost</6> o <7>127.0.0.1</7>), ni con <8>fudic preview --https</8>: el navegador la guardaría para todos sus puertos, y <9>fudic dev</9>, que va por HTTP, dejaría de abrirse.",
+    "58fb9925": {
+      "source": "<0>La integridad de los scripts</0>, 5 puntos. Observatory los suma si cada <1><script src></1> lleva el atributo <2>integrity</2>, y Fudic no lo pone. Todos sus scripts son del propio origen y llevan el hash del contenido en el nombre, y un <3>Link</3> no puede llevar <4>integrity</4>, así que el runtime no podría anunciarse antes que la página.",
+      "translation": "<0>Script integrity</0>, 5 points. Observatory awards them if every <1><script src></1> has the <2>integrity</2> attribute, and Fudic does not set it. All its scripts come from the same origin and carry the content hash in their name, and a <3>Link</3> cannot carry <4>integrity</4>, so the runtime could not be announced ahead of the page.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 33
     },
-    "8c618119": {
-      "source": "<0>HTTP Observatory</0>, de Mozilla, mide las cabeceras de seguridad de una web. Parte de 100, resta lo que falta y suma por lo que va más allá. Una app de Fudic con la plantilla, servida en HTTPS, saca 150 (A+) y pasa los 12 tests. Lo que queda hasta su máximo:",
+    "bfb57d28": {
+      "source": "<0>La lista de precarga de HSTS</0>, 5 puntos más. Hay que dar de alta el dominio en la <1>lista de precarga</1>, con el dominio de verdad ya publicado.",
+      "translation": "<0>The HSTS preload list</0>, 5 more points. You have to register the domain in the <1>preload list</1>, with the real domain already deployed.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 34
     },
-    "58fb9925": {
-      "source": "<0>La integridad de los scripts</0>, 5 puntos. Observatory los suma si cada <1><script src></1> lleva el atributo <2>integrity</2>, y Fudic no lo pone. Todos sus scripts son del propio origen y llevan el hash del contenido en el nombre, y un <3>Link</3> no puede llevar <4>integrity</4>, así que el runtime no podría anunciarse antes que la página.",
+    "95f52d2b": {
+      "source": "<0>Las cookies</0>, otros 5. Solo cuentan si la página pone alguna, y entonces tienen que ir con <1>Secure</1>, <2>HttpOnly</2> y <3>SameSite</3>, que es como Fudic las escribe (<4>Sesión y cookies</4>). Una página sin cookies no los suma.",
+      "translation": "<0>Cookies</0>, another 5. They only count if the page sets any, and then they must carry <1>Secure</1>, <2>HttpOnly</2> and <3>SameSite</3>, which is how Fudic writes them (<4>Session and cookies</4>). A page without cookies does not earn them.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 35
     },
-    "bfb57d28": {
-      "source": "<0>La lista de precarga de HSTS</0>, 5 puntos más. Hay que dar de alta el dominio en la <1>lista de precarga</1>, con el dominio de verdad ya publicado.",
+    "cb8662cd": {
+      "source": "Para medirlo en local, sirve la app con <0><1>fudic preview --https</1></0>: Observatory necesita una dirección pública, así que hace falta un túnel delante.",
+      "translation": "To measure it locally, serve the app with <0><1>fudic preview --https</1></0>: Observatory needs a public address, so you need a tunnel in front.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 36
     },
-    "95f52d2b": {
-      "source": "<0>Las cookies</0>, otros 5. Solo cuentan si la página pone alguna, y entonces tienen que ir con <1>Secure</1>, <2>HttpOnly</2> y <3>SameSite</3>, que es como Fudic las escribe (<4>Sesión y cookies</4>). Una página sin cookies no los suma.",
+    "e4494fc3": {
+      "source": "Una cabecera nueva es una línea más. Por ejemplo, <0>Permissions-Policy</0> apaga la cámara y la ubicación para la página y para todo lo que cargue:",
+      "translation": "A new header is just one more line. For example, <0>Permissions-Policy</0> turns off the camera and location for the page and for everything it loads:",
       "where": "src/routes/docs/security/headers.fud",
       "at": 37
     },
-    "cb8662cd": {
-      "source": "Para medirlo en local, sirve la app con <0><1>fudic preview --https</1></0>: Observatory necesita una dirección pública, así que hace falta un túnel delante.",
+    "e9d07dd6": {
+      "source": "Los paréntesis vacíos son «nadie». Dentro solo caben <0>*</0>, <1>self</1>, <2>src</2> y orígenes entre comillas dobles, como <3>\"https://example.com\"</3>. Escribir <4>camera=none</4> no apaga la cámara, porque el navegador descarta lo que no entiende: es un error, y el mensaje propone <5>camera=()</5>.",
+      "translation": "Empty parentheses mean \"nobody\". Inside them you can only put <0>*</0>, <1>self</1>, <2>src</2> and origins in double quotes, such as <3>\"https://example.com\"</3>. Writing <4>camera=none</4> does not turn the camera off, because the browser discards what it does not understand: it is an error, and the message suggests <5>camera=()</5>.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 38
     },
-    "e4494fc3": {
-      "source": "Una cabecera nueva es una línea más. Por ejemplo, <0>Permissions-Policy</0> apaga la cámara y la ubicación para la página y para todo lo que cargue:",
+    "4ec8bc2b": {
+      "source": "El editor conoce las cabeceras de seguridad más habituales: comprueba su valor, completa los que son de una lista cerrada y avisa de lo que debilita la página. Una cabecera que no conoce también vale: de ella solo comprueba el nombre.",
+      "translation": "The editor knows the most common security headers: it checks their value, completes those with a closed list of values and warns about anything that weakens the page. A header it does not know is accepted too: it only checks the name.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 39
     },
-    "62d5ca5e": {
-      "source": "Permissions-Policy: camera=(), geolocation=()",
+    "7c18aefb": {
+      "source": "Algunas cabeceras las pone Fudic en cada respuesta, y escribirlas en un <0>.headers</0> es un error: <1>Content-Type</1>, <2>Content-Length</2>, <3>Location</3>, <4>Set-Cookie</4> y, en las páginas, <5>Link</5>. Las cookies se ponen desde el servidor (<6>Sesión y cookies</6>).",
+      "translation": "Fudic sets some headers on every response, and writing them in a <0>.headers</0> file is an error: <1>Content-Type</1>, <2>Content-Length</2>, <3>Location</3>, <4>Set-Cookie</4> and, on pages, <5>Link</5>. Cookies are set from the server (<6>Session and cookies</6>).",
       "where": "src/routes/docs/security/headers.fud",
       "at": 40
     },
-    "e9d07dd6": {
-      "source": "Los paréntesis vacíos son «nadie». Dentro solo caben <0>*</0>, <1>self</1>, <2>src</2> y orígenes entre comillas dobles, como <3>\"https://example.com\"</3>. Escribir <4>camera=none</4> no apaga la cámara, porque el navegador descarta lo que no entiende: es un error, y el mensaje propone <5>camera=()</5>.",
+    "6c3128b9": {
+      "source": "La respuesta <0>103</0> que se adelanta a la página lleva solo la CSP y <1>Referrer-Policy</1>, con el mismo nonce que la página: son las que deciden si el navegador puede descargar lo que se le anuncia (<2>Early hints</2>). Una página pintada en el build lleva su política dentro, en un <3><meta></3>, y su <4>103</4> lleva la cabecera que comparten todas esas páginas (<5>La CSP</5>).",
+      "translation": "The <0>103</0> response that is sent ahead of the page carries only the CSP and <1>Referrer-Policy</1>, with the same nonce as the page: they are the ones that decide whether the browser may download what is announced to it (<2>Early hints</2>). A page rendered at build time carries its policy inside, in a <3><meta></3>, and its <4>103</4> carries the header all those pages share (<5>The CSP</5>).",
       "where": "src/routes/docs/security/headers.fud",
       "at": 41
     },
-    "4ec8bc2b": {
-      "source": "El editor conoce las cabeceras de seguridad más habituales: comprueba su valor, completa los que son de una lista cerrada y avisa de lo que debilita la página. Una cabecera que no conoce también vale: de ella solo comprueba el nombre.",
+    "914a659c": {
+      "source": "<0>En el editor</0>, una línea que no se entiende es <1><2>FUD1540</2></1>, un nombre no válido o repetido <3><4>FUD1541</4></3>, una cabecera de Fudic <5><6>FUD1542</6></5> y un valor que la cabecera no admite <7><8>FUD1543</8></7>.",
+      "translation": "<0>In the editor</0>, a line that cannot be understood is <1><2>FUD1540</2></1>, an invalid or repeated name is <3><4>FUD1541</4></3>, a Fudic-managed header is <5><6>FUD1542</6></5> and a value the header does not accept is <7><8>FUD1543</8></7>.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 42
     },
-    "7c18aefb": {
-      "source": "Algunas cabeceras las pone Fudic en cada respuesta, y escribirlas en un <0>.headers</0> es un error: <1>Content-Type</1>, <2>Content-Length</2>, <3>Location</3>, <4>Set-Cookie</4> y, en las páginas, <5>Link</5>. Las cookies se ponen desde el servidor (<6>Sesión y cookies</6>).",
+    "94d8f687": {
+      "source": "<0>Un <1>Referrer-Policy</1></0> que no manda la ruta (<2>no-referrer</2>, <3>origin</3>, <4>strict-origin</4>) deja vacío <5>back</5>: <6><7>FUD1549</7></6>.",
+      "translation": "<0>A <1>Referrer-Policy</1></0> that does not send the path (<2>no-referrer</2>, <3>origin</3>, <4>strict-origin</4>) leaves <5>back</5> empty: <6><7>FUD1549</7></6>.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 43
     },
-    "6c3128b9": {
-      "source": "La respuesta <0>103</0> que se adelanta a la página lleva solo la CSP y <1>Referrer-Policy</1>, con el mismo nonce que la página: son las que deciden si el navegador puede descargar lo que se le anuncia (<2>Early hints</2>). Una página pintada en el build lleva su política dentro, en un <3><meta></3>, y su <4>103</4> lleva la cabecera que comparten todas esas páginas (<5>La CSP</5>).",
+    "ca787e24": {
+      "source": "<0><1>preload</1></0> sin un <2>max-age</2> de un año o más, o sin <3>includeSubDomains</3>, no entra en la lista: <4><5>FUD1550</5></4>.",
+      "translation": "<0><1>preload</1></0> without a <2>max-age</2> of one year or more, or without <3>includeSubDomains</3>, does not qualify for the list: <4><5>FUD1550</5></4>.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 44
     },
-    "914a659c": {
-      "source": "<0>En el editor</0>, una línea que no se entiende es <1><2>FUD1540</2></1>, un nombre no válido o repetido <3><4>FUD1541</4></3>, una cabecera de Fudic <5><6>FUD1542</6></5> y un valor que la cabecera no admite <7><8>FUD1543</8></7>.",
+    "04d4fe5c": {
+      "source": "<0>Un <1>.headers</1> no se aplica a nada</0> en una librería, porque nadie la sirve, ni un <2>sw.headers</2> en una app sin <3>sw.json</3>: <4><5>FUD1554</5></4>.",
+      "translation": "<0>A <1>.headers</1> file that applies to nothing</0> in a library, because nobody serves it, or a <2>sw.headers</2> in an app without <3>sw.json</3>: <4><5>FUD1554</5></4>.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 45
     },
-    "94d8f687": {
-      "source": "<0>Un <1>Referrer-Policy</1></0> que no manda la ruta (<2>no-referrer</2>, <3>origin</3>, <4>strict-origin</4>) deja vacío <5>back</5>: <6><7>FUD1549</7></6>.",
+    "edd7368f": {
+      "source": "<0><1>Referrer-Policy</1></0>: qué cuenta el navegador de la página de la que vienes.",
+      "translation": "<0><1>Referrer-Policy</1></0>: what the browser reveals about the page you come from.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 46
     },
-    "ca787e24": {
-      "source": "<0><1>preload</1></0> sin un <2>max-age</2> de un año o más, o sin <3>includeSubDomains</3>, no entra en la lista: <4><5>FUD1550</5></4>.",
+    "679c132d": {
+      "source": "<0><1>Cross-Origin-Opener-Policy</1></0>: las ventanas que comparten, o no, su contexto.",
+      "translation": "<0><1>Cross-Origin-Opener-Policy</1></0>: whether windows share their context or not.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 47
     },
-    "04d4fe5c": {
-      "source": "<0>Un <1>.headers</1> no se aplica a nada</0> en una librería, porque nadie la sirve, ni un <2>sw.headers</2> en una app sin <3>sw.json</3>: <4><5>FUD1554</5></4>.",
+    "fb921e12": {
+      "source": "<0><1>Strict-Transport-Security</1></0>: solo HTTPS, y la lista de precarga.",
+      "translation": "<0><1>Strict-Transport-Security</1></0>: HTTPS only, and the preload list.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 48
     },
-    "edd7368f": {
-      "source": "<0><1>Referrer-Policy</1></0>: qué cuenta el navegador de la página de la que vienes.",
+    "809478fd": {
+      "source": "<0><1>Permissions-Policy</1></0>: qué funciones del navegador puede usar la página.",
+      "translation": "<0><1>Permissions-Policy</1></0>: which browser features the page may use.",
       "where": "src/routes/docs/security/headers.fud",
       "at": 49
     },
-    "679c132d": {
-      "source": "<0><1>Cross-Origin-Opener-Policy</1></0>: las ventanas que comparten, o no, su contexto.",
+    "b855ddbb": {
+      "source": "Lo que trae de serie",
+      "translation": "What comes built in",
       "where": "src/routes/docs/security/headers.fud",
       "at": 50
     },
-    "fb921e12": {
-      "source": "<0><1>Strict-Transport-Security</1></0>: solo HTTPS, y la lista de precarga.",
+    "8f628f6b": {
+      "source": "La CSP",
+      "translation": "The CSP",
       "where": "src/routes/docs/security/headers.fud",
       "at": 51
-    },
-    "809478fd": {
-      "source": "<0><1>Permissions-Policy</1></0>: qué funciones del navegador puede usar la página.",
-      "where": "src/routes/docs/security/headers.fud",
-      "at": 52
     }
   }
 }

@@ -1,0 +1,256 @@
+{
+  "routes/dynamic-routes.fud": {
+    "44657248": {
+      "source": "<0>npx fudic test</0> pasa los cuatro tests del proyecto.",
+      "translation": "<0>npx fudic test</0> passes the project''s four tests.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 30
+    },
+    "8cf03784": {
+      "source": "Rutas con parámetro · Tutoriales de Fudic",
+      "translation": "Routes with a parameter · Fudic tutorials",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 0
+    },
+    "736bae8b": {
+      "source": "Una página de Fudic que responde a muchas URL: blog/[slug], el parámetro leído en el servidor, un 404 para lo que no existe y un segmento fijo que gana.",
+      "translation": "A Fudic page that answers many URLs: blog/[slug], the parameter read on the server, a 404 for what does not exist and a fixed segment that wins.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 1
+    },
+    "4561c10f": {
+      "source": "Un fichero blog/[slug].fud para todos los artículos del blog.",
+      "translation": "One blog/[slug].fud file for all the blog''s posts.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 2
+    },
+    "7700cbf6": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 3
+    },
+    "eec328c1": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 4
+    },
+    "b6165b95": {
+      "source": "1. Crea la app y la página",
+      "translation": "1. Create the app and the page",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 5
+    },
+    "297f2a76": {
+      "source": "2. Lee el parámetro",
+      "translation": "2. Read the parameter",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 6
+    },
+    "f7152675": {
+      "source": "3. Lo que no existe",
+      "translation": "3. What does not exist",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 7
+    },
+    "0d6db28b": {
+      "source": "4. Un segmento fijo gana",
+      "translation": "4. A fixed segment wins",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 8
+    },
+    "39bb3299": {
+      "source": "5. Una página por artículo, en el build",
+      "translation": "5. One page per post, at build time",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 9
+    },
+    "a3a50334": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 10
+    },
+    "9cc24b7f": {
+      "source": "Principiante",
+      "translation": "Beginner",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 11
+    },
+    "63d97e5c": {
+      "source": "Rutas y layouts",
+      "translation": "Routes and layouts",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 12
+    },
+    "b02e7ea4": {
+      "source": "Rutas con parámetro",
+      "translation": "Routes with a parameter",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 13
+    },
+    "f1ed607d": {
+      "source": "Escribes una sola página para todos los artículos de un blog, <0>/blog/hello</0>, <1>/blog/routing</1> y los que vengan, respondes 404 a los que no existen y haces que el build escriba una página por artículo.",
+      "translation": "You write a single page for all the posts of a blog, <0>/blog/hello</0>, <1>/blog/routing</1> and any that come later, respond with a 404 to the ones that do not exist, and make the build write one page per post.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 14
+    },
+    "eb0d0657": {
+      "source": "Crear una página con un parámetro en la URL, <0>blog/[slug].fud</0>.",
+      "translation": "Create a page with a parameter in the URL, <0>blog/[slug].fud</0>.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 15
+    },
+    "dc1671c9": {
+      "source": "Leer el parámetro en el servidor, ya tipado.",
+      "translation": "Read the parameter on the server, already typed.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 16
+    },
+    "02e7a577": {
+      "source": "Responder 404 cuando el valor no existe, y saber qué ruta gana si dos encajan.",
+      "translation": "Respond with a 404 when the value does not exist, and know which route wins when two match.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 17
+    },
+    "05b39b34": {
+      "source": "Decirle al build qué valores tiene el parámetro, con <0>paths</0>.",
+      "translation": "Tell the build which values the parameter can take, with <0>paths</0>.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 18
+    },
+    "06cbd1aa": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 19
+    },
+    "09812b81": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>:slug</1> es el parámetro, y el fichero se llama <2>[slug].fud</2>: un segmento entre corchetes casa con cualquier valor en esa posición. Con <3>--server</3>, la página trae datos del servidor, y la CLI añade al proyecto <4>@fudic/http</4>, el paquete que los sirve, y lo instala. La página pinta un título:",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. <1>:slug</1> is the parameter, and the file is called <2>[slug].fud</2>: a segment in square brackets matches any value in that position. With <3>--server</3>, the page comes with server data, and the CLI adds <4>@fudic/http</4>, the package that serves it, to the project and installs it. The page renders a title:",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 20
+    },
+    "e9a61df9": {
+      "source": "<0>data</0> son los datos que el servidor calcula para la página. Se declaran en <1>[slug].fudapi</1>, aquí solo <2>title</2>, y se calculan en <3>src/server/routes/blog/[slug].ts</3>, que de momento devuelve siempre <4>Untitled</4>.",
+      "translation": "<0>data</0> is the data the server computes for the page. It is declared in <1>[slug].fudapi</1>, here only <2>title</2>, and computed in <3>src/server/routes/blog/[slug].ts</3>, which for now always returns <4>Untitled</4>.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 21
+    },
+    "e01d658f": {
+      "source": "El servidor recibe el valor del parámetro en <0>ctx.params</0>. Pon el slug en el título:",
+      "translation": "The server receives the parameter''s value in <0>ctx.params</0>. Put the slug in the title:",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 22
+    },
+    "33349e6f": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/blog/hello</1>: el título dice «Post: hello». Prueba <2>/blog/fudic-routing</2>, y la misma página dice «Post: fudic-routing». En cambio, <3>/blog</3> y <4>/blog/a/b</4> responden 404: el parámetro ocupa un segmento entero, ni uno más ni uno menos.",
+      "translation": "Start <0>npx fudic dev</0> and open <1>http://localhost:5173/blog/hello</1>: the title reads \"Post: hello\". Try <2>/blog/fudic-routing</2>, and the same page reads \"Post: fudic-routing\". By contrast, <3>/blog</3> and <4>/blog/a/b</4> respond with a 404: the parameter takes up exactly one segment, no more and no fewer.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 23
+    },
+    "7522affb": {
+      "source": "<0>ctx.params</0> está tipado con los parámetros de la ruta. Escribe <1>ctx.params.id</1> y guarda:",
+      "translation": "<0>ctx.params</0> is typed with the route''s parameters. Write <1>ctx.params.id</1> and save:",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 24
+    },
+    "2b885346": {
+      "source": "El editor lo subraya igual. Si renombras el fichero, el tipo cambia con él.",
+      "translation": "The editor underlines it too. If you rename the file, the type changes with it.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 25
+    },
+    "5d86d431": {
+      "source": "Un blog no tiene un artículo para cada palabra. Busca el slug entre los que hay y, si no está, lanza <0>notFound()</0>:",
+      "translation": "A blog does not have a post for every word. Look the slug up among the ones that exist and, if it is not there, throw <0>notFound()</0>:",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 26
+    },
+    "a34ef43b": {
+      "source": "Guarda y prueba tres URL:",
+      "translation": "Save and try three URLs:",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 27
+    },
+    "ea3ad064": {
+      "source": "La página no se pinta, y <0>/blog/nope</0> responde un 404 de verdad, el que un buscador necesita para no indexarla. Sin una página de error propia, Fudic pinta una mínima. La tuya llega en el tutorial siguiente.",
+      "translation": "The page is not rendered, and <0>/blog/nope</0> responds with a real 404, the kind a search engine needs in order not to index it. Without an error page of your own, Fudic renders a minimal one. Yours comes in the next tutorial.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 28
+    },
+    "b44b1747": {
+      "source": "El test que escribió la CLI visita <0>/blog/example</0>, que ahora es un 404. Cámbialo por un slug que exista, y comprueba de paso el 404:",
+      "translation": "The test the CLI wrote visits <0>/blog/example</0>, which is now a 404. Change it to a slug that exists, and check the 404 while you are at it:",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 29
+    },
+    "1676ad62": {
+      "source": "La página para escribir un artículo nuevo estaría en <0>/blog/new</0>, una URL que también encaja con <1>[slug]</1>. Créala:",
+      "translation": "The page for writing a new post would live at <0>/blog/new</0>, a URL that also matches <1>[slug]</1>. Create it:",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 31
+    },
+    "301ea613": {
+      "source": "Abre <0>http://localhost:5173/blog/new</0>: dice «New», no responde 404. Cuando dos rutas encajan, gana la que tiene un segmento fijo, y <1>new</1> nunca llega a <2>[slug]</2>. <3>/blog/hello</3> sigue en su página.",
+      "translation": "Open <0>http://localhost:5173/blog/new</0>: it reads \"New\", not a 404. When two routes match, the one with a fixed segment wins, and <1>new</1> never reaches <2>[slug]</2>. <3>/blog/hello</3> stays on its page.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 32
+    },
+    "6e0eed27": {
+      "source": "Construye la app con <0>npx fudic build</0> y mira qué páginas escribe en <1>dist</1>:",
+      "translation": "Build the app with <0>npx fudic build</0> and see which pages it writes to <1>dist</1>:",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 33
+    },
+    "278e3b31": {
+      "source": "Ningún artículo. El build no sabe qué valores puede tener <0>[slug]</0>, así que <1>/blog/hello</1> se pinta cuando alguien la pide. Si los artículos solo cambian cuando publicas, el build puede escribirlos todos de antemano. Para eso, la página dice sus valores con <2>paths</2>, en el contrato:",
+      "translation": "No posts. The build does not know which values <0>[slug]</0> can take, so <1>/blog/hello</1> is rendered when someone requests it. If the posts only change when you deploy, the build can write them all in advance. For that, the page declares its values with <2>paths</2>, in the contract:",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 34
+    },
+    "676fb8f9": {
+      "source": "Su handler devuelve la lista de slugs. Añádelo al final del fichero del servidor, e impórtalo junto a <0>load</0>:",
+      "translation": "Its handler returns the list of slugs. Add it at the end of the server file, and import it alongside <0>load</0>:",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 35
+    },
+    "a13cd28c": {
+      "source": "Vuelve a construir:",
+      "translation": "Build again:",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 36
+    },
+    "b63d1b1e": {
+      "source": "El build ha ejecutado <0>load</0> una vez por slug y ha guardado cada página ya pintada: <1>dist/blog/hello/index.html</1> trae dentro su <2><h1>Hello, world</h1></2>. Con <3>paths</3>, la página pasa a pintarse en el build, sin declarar nada más. Sírvela con <4>npx fudic preview</4>: <5>/blog/hello</5> y <6>/blog/routing</6> salen de su fichero, y <7>/blog/nope</7> sigue respondiendo 404.",
+      "translation": "The build ran <0>load</0> once per slug and saved each page already rendered: <1>dist/blog/hello/index.html</1> contains its <2><h1>Hello, world</h1></2>. With <3>paths</3>, the page is rendered at build time, without declaring anything else. Serve it with <4>npx fudic preview</4>: <5>/blog/hello</5> and <6>/blog/routing</6> come from their files, and <7>/blog/nope</7> still responds with a 404.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 37
+    },
+    "5df8773f": {
+      "source": "Cómo sale cada URL de su fichero está en <0>Rutas por carpetas</0>, y todo lo que el servidor le puede dar a una página, <1>paths</1> incluido, en <2>Los datos de la página</2>. Cuándo se pinta cada página, en <3>Cuándo se pinta: los modos</3>. El comando, en <4>fudic generate page</4>.",
+      "translation": "How each URL comes from its file is covered in <0>Folder-based routes</0>, and everything the server can give a page, <1>paths</1> included, in <2>The page''s data</2>. When each page is rendered is covered in <3>When it renders: the modes</3>. The command is covered in <4>fudic generate page</4>.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 38
+    },
+    "9e49b6bd": {
+      "source": "El proyecto terminado está en <0>la solución de Rutas con parámetro, en GitHub</0>. Compara tu <1>src/server/routes/blog/[slug].ts</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to Routes with a parameter on GitHub</0>. Compare your <1>src/server/routes/blog/[slug].ts</1> with theirs.",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 39
+    },
+    "bcfa8763": {
+      "source": "Páginas y un layout",
+      "translation": "Pages and a layout",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 40
+    },
+    "3099d8de": {
+      "source": "Tu página de error",
+      "translation": "Your error page",
+      "where": "src/routes/dynamic-routes.fud",
+      "at": 41
+    }
+  }
+}

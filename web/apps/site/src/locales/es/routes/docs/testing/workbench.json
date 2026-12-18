@@ -90,129 +90,129 @@
       "where": "src/routes/docs/testing/workbench.fud",
       "at": 14
     },
-    "b44afc88": {
-      "source": "criterion marks-the-tab\n  when\n    click role:tab/\"Tab B\"\n  then\n    attribute role:tab/\"Tab B\" aria-selected \"true\"",
-      "translation": "criterion marks-the-tab\n  when\n    click role:tab/\"Tab B\"\n  then\n    attribute role:tab/\"Tab B\" aria-selected \"true\"",
-      "where": "src/routes/docs/testing/workbench.fud",
-      "at": 15
-    },
     "1ea91b1d": {
       "source": "Al guardar, el workbench lo ejecuta:",
       "translation": "Al guardar, el workbench lo ejecuta:",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 16
+      "at": 15
     },
     "abcc4828": {
       "source": "El workbench de app-tabs: dos de tres criterios pasan. La tarjeta de marks-the-tab, en rojo, enseña el clic en Tab B, el paso que falla, aria-selected esperado true y obtenido ninguno, y dos capturas, antes y después del clic, con un recuadro en la pestaña que se pulsó.",
       "translation": "El workbench de app-tabs: dos de tres criterios pasan. La tarjeta de marks-the-tab, en rojo, enseña el clic en Tab B, el paso que falla, aria-selected esperado true y obtenido ninguno, y dos capturas, antes y después del clic, con un recuadro en la pestaña que se pulsó.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 17
+      "at": 16
     },
     "56962eba": {
       "source": "Un criterio en rojo: el paso que falla, lo esperado contra lo obtenido y lo que vio el navegador.",
       "translation": "Un criterio en rojo: el paso que falla, lo esperado contra lo obtenido y lo que vio el navegador.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 18
+      "at": 17
     },
     "3c43bf46": {
       "source": "<0>Cada criterio es una tarjeta</0> con su veredicto. Los que fallan van primero.",
       "translation": "<0>Cada criterio es una tarjeta</0> con su veredicto. Los que fallan van primero.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 19
+      "at": 18
     },
     "df1c9631": {
       "source": "<0>El paso que falla</0> sale en rojo, con lo que esperaba (<1>aria-selected=\"true\"</1>) contra lo que encontró: ningún <2>aria-selected</2>.",
       "translation": "<0>El paso que falla</0> sale en rojo, con lo que esperaba (<1>aria-selected=\"true\"</1>) contra lo que encontró: ningún <2>aria-selected</2>.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 20
+      "at": 19
     },
     "e7b7f169": {
       "source": "<0>Dos capturas</0>, antes del primer <1>when</1> y al final, con un recuadro en cada elemento que tocó un paso. Aquí se ve que el clic llegó y el panel cambió: lo que falta es el atributo.",
       "translation": "<0>Dos capturas</0>, antes del primer <1>when</1> y al final, con un recuadro en cada elemento que tocó un paso. Aquí se ve que el clic llegó y el panel cambió: lo que falta es el atributo.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 21
+      "at": 20
     },
     "29b2fac3": {
       "source": "El arreglo va en el componente: cada pestaña dice si es la elegida.",
       "translation": "El arreglo va en el componente: cada pestaña dice si es la elegida.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 22
-    },
-    "306c0da9": {
-      "source": "<button role=\"tab\" aria-selected=@(active() === 0 ? \"true\" : \"false\") @click=@pickA>Tab A</button>\n<button role=\"tab\" aria-selected=@(active() === 1 ? \"true\" : \"false\") @click=@pickB>Tab B</button>",
-      "translation": "<button role=\"tab\" aria-selected=@(active() === 0 ? \"true\" : \"false\") @click=@pickA>Tab A</button>\n<button role=\"tab\" aria-selected=@(active() === 1 ? \"true\" : \"false\") @click=@pickB>Tab B</button>",
-      "where": "src/routes/docs/testing/workbench.fud",
-      "at": 23
+      "at": 21
     },
     "1c9f6b73": {
       "source": "Al guardar, la tarjeta se pone en verde. <0>aria-selected</0> lleva el texto <1>\"true\"</1> o <2>\"false\"</2>, como pide ARIA.",
       "translation": "Al guardar, la tarjeta se pone en verde. <0>aria-selected</0> lleva el texto <1>\"true\"</1> o <2>\"false\"</2>, como pide ARIA.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 24
+      "at": 22
     },
     "61c6093a": {
       "source": "<0>Live</0> abre viva la página del criterio, en el estado en que la dejó el último paso: puedes pulsar, escribir y mirarla con las herramientas del navegador. Es el componente de verdad, no una captura.",
       "translation": "<0>Live</0> abre viva la página del criterio, en el estado en que la dejó el último paso: puedes pulsar, escribir y mirarla con las herramientas del navegador. Es el componente de verdad, no una captura.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 25
+      "at": 23
     },
     "38e3c390": {
       "source": "Los criterios se vuelven a ejecutar al guardar el <0>.fud</0>, un componente que enlaza, el <1>.fudspec</1>, el fixture o un paso propio.",
       "translation": "Los criterios se vuelven a ejecutar al guardar el <0>.fud</0>, un componente que enlaza, el <1>.fudspec</1>, el fixture o un paso propio.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 26
+      "at": 24
     },
     "4ab9306c": {
       "source": "<0><1>r</1></0> los ejecuta todos, y <2><3>f</3></2> solo los que fallaron.",
       "translation": "<0><1>r</1></0> los ejecuta todos, y <2><3>f</3></2> solo los que fallaron.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 27
+      "at": 25
     },
     "1354809c": {
       "source": "<0>Pin</0> en una tarjeta hace que al guardar solo se ejecute ese criterio, el que estás arreglando.",
       "translation": "<0>Pin</0> en una tarjeta hace que al guardar solo se ejecute ese criterio, el que estás arreglando.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 28
+      "at": 26
     },
     "bbe9a2b7": {
       "source": "<0>Pause</0> deja de ejecutar al guardar; al quitar la pausa, ejecuta una vez si guardaste algo.",
       "translation": "<0>Pause</0> deja de ejecutar al guardar; al quitar la pausa, ejecuta una vez si guardaste algo.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 29
+      "at": 27
     },
     "a60c9e8b": {
       "source": "<0><1>j</1> y <2>k</2></0> pasan de una tarjeta a otra, <3>Enter</3> la abre y <4>l</4> abre Live.",
       "translation": "<0><1>j</1> y <2>k</2></0> pasan de una tarjeta a otra, <3>Enter</3> la abre y <4>l</4> abre Live.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 30
+      "at": 28
     },
     "8f5b9fa3": {
       "source": "El <0>.fudspec</0> lleva una marca en el margen de cada criterio, verde o roja, y un «▶ Run» encima para ejecutar solo ese. Los que fallan salen en el panel Problems, y la barra de estado dice cuántos pasan: <1>app-tabs 2/3</1>.",
       "translation": "El <0>.fudspec</0> lleva una marca en el margen de cada criterio, verde o roja, y un «▶ Run» encima para ejecutar solo ese. Los que fallan salen en el panel Problems, y la barra de estado dice cuántos pasan: <1>app-tabs 2/3</1>.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 31
+      "at": 29
     },
     "10cda412": {
       "source": "<0>Un solo proceso</0> sirve todos los componentes del proyecto: abrir el segundo no arranca nada. Al cerrar la última pestaña se para, y el navegador con él.",
       "translation": "<0>Un solo proceso</0> sirve todos los componentes del proyecto: abrir el segundo no arranca nada. Al cerrar la última pestaña se para, y el navegador con él.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 32
+      "at": 30
     },
     "189c5f5f": {
       "source": "<0>«Open in browser»</0> abre la misma página del workbench en tu navegador.",
       "translation": "<0>«Open in browser»</0> abre la misma página del workbench en tu navegador.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 33
+      "at": 31
     },
     "dfb4f25a": {
       "source": "<0>Si un elemento falla</0>, el informe dice también la línea del <1>.fud</1> que lo escribió.",
       "translation": "<0>Si un elemento falla</0>, el informe dice también la línea del <1>.fud</1> que lo escribió.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 34
+      "at": 32
     },
     "d21df19e": {
       "source": "<0>El workbench no abre un layout</0> ni una ruta sin su <1>.fudspec</1>: <2><3>FUD0970</3></2>. Sin navegador, <4><5>FUD0975</5></4>.",
       "translation": "<0>El workbench no abre un layout</0> ni una ruta sin su <1>.fudspec</1>: <2><3>FUD0970</3></2>. Sin navegador, <4><5>FUD0975</5></4>.",
+      "where": "src/routes/docs/testing/workbench.fud",
+      "at": 33
+    },
+    "d74edeff": {
+      "source": "Criterios",
+      "translation": "Criterios",
+      "where": "src/routes/docs/testing/workbench.fud",
+      "at": 34
+    },
+    "9b20cdec": {
+      "source": "Páginas y flujos",
+      "translation": "Páginas y flujos",
       "where": "src/routes/docs/testing/workbench.fud",
       "at": 35
     }

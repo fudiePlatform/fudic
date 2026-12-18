@@ -2,338 +2,381 @@
   "routes/docs/reactivity.fud": {
     "31067979": {
       "source": "Los signals aún no son parte de JavaScript: hay una <0>propuesta en el TC39</0>, el comité que mantiene JavaScript. Mientras llega, Fudic trae los suyos en <1>@fudic/core</1>.",
+      "translation": "Signals are not part of JavaScript yet: there is a <0>proposal at TC39</0>, the committee that maintains JavaScript. Until it lands, Fudic ships its own in <1>@fudic/core</1>.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 14
     },
     "48218197": {
       "source": "Signals · Fudic",
+      "translation": "Signals · Fudic",
       "where": "src/routes/docs/reactivity.fud",
       "at": 0
     },
     "88543252": {
       "source": "Si vienes de Angular, ya conoces la API: sus signals también se leen llamándolos y se escriben con <0>set</0>.",
+      "translation": "If you come from Angular, you already know the API: its signals are also read by calling them and written with <0>set</0>.",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 49
+      "at": 43
     },
     "edaa0212": {
       "source": "La reactividad de Fudic: signal, computed y effect, qué hace el servidor con ellos y cómo compartir estado entre componentes con un store.",
+      "translation": "Reactivity in Fudic: signal, computed and effect, what the server does with them, and how to share state between components with a store.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 1
     },
     "9849a26a": {
       "source": "signal, computed y effect en Fudic, y el patrón store.",
+      "translation": "signal, computed and effect in Fudic, and the store pattern.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 2
     },
     "3d1806f4": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/reactivity.fud",
       "at": 3
     },
     "0b59c525": {
       "source": "signal: un valor que avisa",
+      "translation": "signal: a value that notifies",
       "where": "src/routes/docs/reactivity.fud",
       "at": 4
     },
     "d16b0943": {
       "source": "computed: un valor derivado",
+      "translation": "computed: a derived value",
       "where": "src/routes/docs/reactivity.fud",
       "at": 5
     },
     "bed3d070": {
       "source": "effect: hacer algo cuando cambia",
+      "translation": "effect: doing something when it changes",
       "where": "src/routes/docs/reactivity.fud",
       "at": 6
     },
     "ce3de2e9": {
       "source": "En el servidor",
+      "translation": "On the server",
       "where": "src/routes/docs/reactivity.fud",
       "at": 7
     },
     "21f82964": {
       "source": "Compartir estado: el store",
+      "translation": "Sharing state: the store",
       "where": "src/routes/docs/reactivity.fud",
       "at": 8
     },
     "e4404d32": {
       "source": "batch, untrack y now",
+      "translation": "batch, untrack and now",
       "where": "src/routes/docs/reactivity.fud",
       "at": 9
     },
     "88fe1060": {
       "source": "Si vienes de otro framework",
+      "translation": "Coming from another framework",
       "where": "src/routes/docs/reactivity.fud",
       "at": 10
     },
     "4f00ac1d": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/reactivity.fud",
       "at": 11
     },
     "02fad19e": {
       "source": "Signals",
+      "translation": "Signals",
       "where": "src/routes/docs/reactivity.fud",
       "at": 12
     },
     "d44540d5": {
       "source": "Cuando algo cambia, un componente de Fudic no se vuelve a pintar entero: solo se actualiza lo que lee el valor que ha cambiado. No hay DOM virtual. La pieza que lo hace posible es el <0>signal</0>.",
+      "translation": "When something changes, a Fudic component does not re-render entirely: only what reads the changed value is updated. There is no virtual DOM. The piece that makes this possible is the <0>signal</0>.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 13
     },
     "a956e698": {
       "source": "<0>signal</0>: un valor que avisa",
+      "translation": "<0>signal</0>: a value that notifies",
       "where": "src/routes/docs/reactivity.fud",
       "at": 15
     },
-    "480a3669": {
-      "source": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const price = signal(12);\n  const quantity = signal(1);\n  const total = computed(() => price() * quantity());\n\n  function more() '{'\n    quantity.set(quantity() + 1);\n  '}'\n'}'\n\n<myapp-order>\n  <template shadowrootmode=\"open\">\n    <p>@quantity() × @price() € = @total() €</p>\n    <button type=\"button\" @click=@more>+1</button>\n  </template>\n</myapp-order>",
+    "a1e64c49": {
+      "source": "Se lee llamándolo: <0>quantity()</0>. Quien lo lee queda suscrito.",
+      "translation": "You read it by calling it: <0>quantity()</0>. Whatever reads it becomes subscribed.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 16
     },
-    "a1e64c49": {
-      "source": "Se lee llamándolo: <0>quantity()</0>. Quien lo lee queda suscrito.",
+    "ddb0ee17": {
+      "source": "Se escribe con <0>set</0>: <1>quantity.set(2)</1>. Todo lo suscrito se actualiza.",
+      "translation": "You write it with <0>set</0>: <1>quantity.set(2)</1>. Everything subscribed updates.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 17
     },
-    "ddb0ee17": {
-      "source": "Se escribe con <0>set</0>: <1>quantity.set(2)</1>. Todo lo suscrito se actualiza.",
+    "c009cb87": {
+      "source": "Avisa cuando recibe un valor nuevo. Cambiar una lista por dentro (<0>items().push(x)</0>) no avisa; escribe una lista nueva: <1>items.set([...items(), x])</1>.",
+      "translation": "It notifies when it receives a new value. Mutating a list in place (<0>items().push(x)</0>) does not notify; write a new list instead: <1>items.set([...items(), x])</1>.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 18
     },
-    "c009cb87": {
-      "source": "Avisa cuando recibe un valor nuevo. Cambiar una lista por dentro (<0>items().push(x)</0>) no avisa; escribe una lista nueva: <1>items.set([...items(), x])</1>.",
+    "7489c7fb": {
+      "source": "<0>computed</0>: un valor derivado",
+      "translation": "<0>computed</0>: a derived value",
       "where": "src/routes/docs/reactivity.fud",
       "at": 19
     },
-    "7489c7fb": {
-      "source": "<0>computed</0>: un valor derivado",
+    "a26a2f3e": {
+      "source": "Se calcula a partir de otros signals y se recalcula solo cuando cambian. No tiene <0>set</0>:",
+      "translation": "It is calculated from other signals and recalculated only when they change. It has no <0>set</0>:",
       "where": "src/routes/docs/reactivity.fud",
       "at": 20
     },
-    "a26a2f3e": {
-      "source": "Se calcula a partir de otros signals y se recalcula solo cuando cambian. No tiene <0>set</0>:",
+    "90114f43": {
+      "source": "Si la plantilla lee un <0>computed</0>, el servidor también lo calcula, y ese servidor puede no ser Node (<1>vistas políglotas</1>). Por eso se escribe como una expresión de la plantilla: una flecha sin llaves y la <2>lista de operaciones de la vista</2>. Un <3>find</3>, por ejemplo, da error (<4><5>FUD1140</5></4>); en su lugar se escribe <6>filter(…)[0]</6>.",
+      "translation": "If the template reads a <0>computed</0>, the server calculates it too, and that server may not be Node (<1>polyglot views</1>). That is why it is written like a template expression: an arrow function without braces and the <2>view's list of operations</2>. A <3>find</3>, for example, gives an error (<4><5>FUD1140</5></4>); write <6>filter(…)[0]</6> instead.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 21
     },
-    "d2342f9b": {
-      "source": "const freeShipping = computed(() => total() > 100);",
+    "7e39cd9f": {
+      "source": "Un <0>computed</0> que la plantilla no lee es TypeScript libre.",
+      "translation": "A <0>computed</0> that the template does not read is free-form TypeScript.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 22
     },
-    "90114f43": {
-      "source": "Si la plantilla lee un <0>computed</0>, el servidor también lo calcula, y ese servidor puede no ser Node (<1>vistas políglotas</1>). Por eso se escribe como una expresión de la plantilla: una flecha sin llaves y la <2>lista de operaciones de la vista</2>. Un <3>find</3>, por ejemplo, da error (<4><5>FUD1140</5></4>); en su lugar se escribe <6>filter(…)[0]</6>.",
+    "2073246b": {
+      "source": "<0>effect</0>: hacer algo cuando cambia",
+      "translation": "<0>effect</0>: doing something when it changes",
       "where": "src/routes/docs/reactivity.fud",
       "at": 23
     },
-    "7e39cd9f": {
-      "source": "Un <0>computed</0> que la plantilla no lee es TypeScript libre.",
+    "97f9578f": {
+      "source": "Ejecuta una función, y la repite cada vez que cambia algo de lo que leyó. Sirve para tocar lo que está fuera del componente: el título del documento, el almacenamiento del navegador, una librería de terceros.",
+      "translation": "It runs a function, and runs it again every time something it read changes. It is for touching what lives outside the component: the document title, the browser's storage, a third-party library.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 24
     },
-    "2073246b": {
-      "source": "<0>effect</0>: hacer algo cuando cambia",
+    "204a30ae": {
+      "source": "<0>Para reaccionar solo a algunos valores</0>, pásalos como segundo argumento: <1>effect(fn, [quantity])</1>. Con <2>[]</2>, se ejecuta una vez.",
+      "translation": "<0>To react to only some values</0>, pass them as the second argument: <1>effect(fn, [quantity])</1>. With <2>[]</2>, it runs once.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 25
     },
-    "97f9578f": {
-      "source": "Ejecuta una función, y la repite cada vez que cambia algo de lo que leyó. Sirve para tocar lo que está fuera del componente: el título del documento, el almacenamiento del navegador, una librería de terceros.",
+    "6e36f8ee": {
+      "source": "<0>La función que devuelve es su limpieza</0>, y se ejecuta antes de cada repetición y al final.",
+      "translation": "<0>The function it returns is its cleanup</0>, and it runs before each re-run and at the end.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 26
     },
-    "25da3791": {
-      "source": "effect(() => '{'\n  document.title = `Order: $'{'total()'}' €`;\n'}');",
+    "00ce651f": {
+      "source": "<0>Muere con el componente</0> si se escribe en <1>@code</1> (<2>Ciclo de vida</2>).",
+      "translation": "<0>It dies with the component</0> if it is written in the <1>@code</1> (<2>Lifecycle</2>).",
       "where": "src/routes/docs/reactivity.fud",
       "at": 27
     },
-    "204a30ae": {
-      "source": "<0>Para reaccionar solo a algunos valores</0>, pásalos como segundo argumento: <1>effect(fn, [quantity])</1>. Con <2>[]</2>, se ejecuta una vez.",
+    "da3ca26f": {
+      "source": "<0>Hace que el componente se hidrate al cargar la página</0>, porque tiene que estar escuchando desde el principio (<1>Hidratación</1>).",
+      "translation": "<0>It makes the component hydrate when the page loads</0>, because it has to be listening from the start (<1>Hydration</1>).",
       "where": "src/routes/docs/reactivity.fud",
       "at": 28
     },
-    "6e36f8ee": {
-      "source": "<0>La función que devuelve es su limpieza</0>, y se ejecuta antes de cada repetición y al final.",
+    "a895cc71": {
+      "source": "El servidor pinta la página una vez y la envía, así que nada reacciona:",
+      "translation": "The server renders the page once and sends it, so nothing reacts:",
       "where": "src/routes/docs/reactivity.fud",
       "at": 29
     },
-    "00ce651f": {
-      "source": "<0>Muere con el componente</0> si se escribe en <1>@code</1> (<2>Ciclo de vida</2>).",
+    "c2f75a9a": {
+      "source": "un signal es su valor inicial;",
+      "translation": "a signal is its initial value;",
       "where": "src/routes/docs/reactivity.fud",
       "at": 30
     },
-    "da3ca26f": {
-      "source": "<0>Hace que el componente se hidrate al cargar la página</0>, porque tiene que estar escuchando desde el principio (<1>Hidratación</1>).",
+    "a262933c": {
+      "source": "un <0>computed</0> se calcula una vez;",
+      "translation": "a <0>computed</0> is calculated once;",
       "where": "src/routes/docs/reactivity.fud",
       "at": 31
     },
-    "9031e072": {
-      "source": "effect(() => '{'\n  const timer = setInterval(refresh, 60_000);\n  return () => clearInterval(timer);\n'}', []);",
+    "069eb552": {
+      "source": "un <0>effect</0> no se ejecuta, así que puede usar <1>document</1> o <2>window</2> sin comprobar si está en el navegador.",
+      "translation": "an <0>effect</0> does not run, so it can use <1>document</1> or <2>window</2> without checking whether it is in the browser.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 32
     },
-    "a895cc71": {
-      "source": "El servidor pinta la página una vez y la envía, así que nada reacciona:",
+    "d0fec6cb": {
+      "source": "El navegador recibe la página con esos valores y no los vuelve a calcular.",
+      "translation": "The browser receives the page with those values and does not calculate them again.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 33
     },
-    "c2f75a9a": {
-      "source": "un signal es su valor inicial;",
+    "a5d0068c": {
+      "source": "Un signal declarado en un módulo es el mismo para todos los componentes que lo importan. Es lo que se llama un <0>store</0>:",
+      "translation": "A signal declared in a module is the same for every component that imports it. This is what is called a <0>store</0>:",
       "where": "src/routes/docs/reactivity.fud",
       "at": 34
     },
-    "a262933c": {
-      "source": "un <0>computed</0> se calcula una vez;",
+    "4420e8e5": {
+      "source": "Cualquier otro componente que llame a <0>add</0> actualiza este contador, aunque no se conozcan.",
+      "translation": "Any other component that calls <0>add</0> updates this counter, even if they do not know each other.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 35
     },
-    "069eb552": {
-      "source": "un <0>effect</0> no se ejecuta, así que puede usar <1>document</1> o <2>window</2> sin comprobar si está en el navegador.",
+    "080ff84c": {
+      "source": "<0>Hay un store por página</0>, porque el módulo se carga una vez por página.",
+      "translation": "<0>There is one store per page</0>, because the module loads once per page.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 36
     },
-    "d0fec6cb": {
-      "source": "El navegador recibe la página con esos valores y no los vuelve a calcular.",
+    "d74af1bb": {
+      "source": "<0>Solo lo escribe el navegador.</0> En el servidor, un módulo se comparte entre todas las peticiones, y un store escrito allí pasaría datos de un usuario a otro.",
+      "translation": "<0>Only the browser writes it.</0> On the server, a module is shared across all requests, and a store written there would leak data from one user to another.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 37
     },
-    "a5d0068c": {
-      "source": "Un signal declarado en un módulo es el mismo para todos los componentes que lo importan. Es lo que se llama un <0>store</0>:",
+    "63f575a7": {
+      "source": "<0>Vive lo que vive la página.</0> Para guardarlo entre visitas, mira el ejemplo del <1>ciclo de una página</1>.",
+      "translation": "<0>It lives as long as the page does.</0> To keep it between visits, see the example in <1>a page's lifecycle</1>.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 38
     },
-    "cd3e3ec9": {
-      "source": "import '{' computed, signal '}' from \"@fudic/core\";\n\nexport const items = signal<readonly string[]>([]);\nexport const count = computed(() => items().length);\n\nexport function add(name: string): void '{'\n  items.set([...items(), name]);\n'}'",
+    "0ec30f9a": {
+      "source": "<0>batch</0>, <1>untrack</1> y <2>now</2>",
+      "translation": "<0>batch</0>, <1>untrack</1> and <2>now</2>",
       "where": "src/routes/docs/reactivity.fud",
       "at": 39
     },
-    "0663c9da": {
-      "source": "@code '{'\n  import '{' count '}' from \"../../stores/cart\";\n'}'\n\n<myapp-cart-badge>\n  <template shadowrootmode=\"open\">\n    <span>Cart (@count())</span>\n  </template>\n</myapp-cart-badge>",
+    "f5b87fe2": {
+      "source": "<0>batch(fn)</0> agrupa varias escrituras, y los efectos se ejecutan una sola vez, al final.",
+      "translation": "<0>batch(fn)</0> groups several writes, and the effects run only once, at the end.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 40
     },
-    "4420e8e5": {
-      "source": "Cualquier otro componente que llame a <0>add</0> actualiza este contador, aunque no se conozcan.",
+    "c688fdf2": {
+      "source": "<0>untrack(fn)</0> lee un signal sin suscribirse.",
+      "translation": "<0>untrack(fn)</0> reads a signal without subscribing to it.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 41
     },
-    "080ff84c": {
-      "source": "<0>Hay un store por página</0>, porque el módulo se carga una vez por página.",
+    "283eb3e5": {
+      "source": "<0>signal(now())</0> guarda «ahora». El servidor y el navegador leen el mismo instante, cosa que <1>new Date()</1> no conseguiría.",
+      "translation": "<0>signal(now())</0> stores \"now\". The server and the browser read the same instant, which <1>new Date()</1> could not achieve.",
       "where": "src/routes/docs/reactivity.fud",
       "at": 42
     },
-    "d74af1bb": {
-      "source": "<0>Solo lo escribe el navegador.</0> En el servidor, un módulo se comparte entre todas las peticiones, y un store escrito allí pasaría datos de un usuario a otro.",
-      "where": "src/routes/docs/reactivity.fud",
-      "at": 43
-    },
-    "63f575a7": {
-      "source": "<0>Vive lo que vive la página.</0> Para guardarlo entre visitas, mira el ejemplo del <1>ciclo de una página</1>.",
+    "1ebb139a": {
+      "source": "React",
+      "translation": "React",
       "where": "src/routes/docs/reactivity.fud",
       "at": 44
     },
-    "0ec30f9a": {
-      "source": "<0>batch</0>, <1>untrack</1> y <2>now</2>",
+    "f09f04b3": {
+      "source": "Vue",
+      "translation": "Vue",
       "where": "src/routes/docs/reactivity.fud",
       "at": 45
     },
-    "f5b87fe2": {
-      "source": "<0>batch(fn)</0> agrupa varias escrituras, y los efectos se ejecutan una sola vez, al final.",
+    "2ca14f63": {
+      "source": "Fudic",
+      "translation": "Fudic",
       "where": "src/routes/docs/reactivity.fud",
       "at": 46
     },
-    "c688fdf2": {
-      "source": "<0>untrack(fn)</0> lee un signal sin suscribirse.",
+    "028fe8e8": {
+      "source": "useState(0)",
+      "translation": "useState(0)",
       "where": "src/routes/docs/reactivity.fud",
       "at": 47
     },
-    "283eb3e5": {
-      "source": "<0>signal(now())</0> guarda «ahora». El servidor y el navegador leen el mismo instante, cosa que <1>new Date()</1> no conseguiría.",
+    "c31c9701": {
+      "source": "ref(0)",
+      "translation": "ref(0)",
       "where": "src/routes/docs/reactivity.fud",
       "at": 48
     },
-    "1ebb139a": {
-      "source": "React",
-      "where": "src/routes/docs/reactivity.fud",
-      "at": 50
-    },
-    "f09f04b3": {
-      "source": "Vue",
-      "where": "src/routes/docs/reactivity.fud",
-      "at": 51
-    },
-    "2ca14f63": {
-      "source": "Fudic",
-      "where": "src/routes/docs/reactivity.fud",
-      "at": 52
-    },
-    "028fe8e8": {
-      "source": "useState(0)",
-      "where": "src/routes/docs/reactivity.fud",
-      "at": 53
-    },
-    "c31c9701": {
-      "source": "ref(0)",
-      "where": "src/routes/docs/reactivity.fud",
-      "at": 54
-    },
     "acdfb3ea": {
       "source": "signal(0)",
+      "translation": "signal(0)",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 55
+      "at": 49
     },
     "bf8019a9": {
       "source": "useMemo(() => …, [a])",
+      "translation": "useMemo(() => …, [a])",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 56
+      "at": 50
     },
     "4261c560": {
       "source": "computed(() => …)",
+      "translation": "computed(() => …)",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 57
+      "at": 51
     },
     "724a63f3": {
       "source": "useEffect(fn, [a])",
+      "translation": "useEffect(fn, [a])",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 58
+      "at": 52
     },
     "b72d3db0": {
       "source": "watch(a, fn)",
+      "translation": "watch(a, fn)",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 59
+      "at": 53
     },
     "e6ccc2d7": {
       "source": "effect(fn, [a])",
+      "translation": "effect(fn, [a])",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 60
+      "at": 54
     },
     "71fe2df6": {
       "source": "un contexto o una librería de estado",
+      "translation": "a context or a state library",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 61
+      "at": 55
     },
     "663d81d6": {
       "source": "Pinia",
+      "translation": "Pinia",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 62
+      "at": 56
     },
     "0b1beb7b": {
       "source": "un módulo que exporta signals",
+      "translation": "a module that exports signals",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 63
+      "at": 57
     },
     "9afb03b8": {
       "source": "La diferencia de fondo: en React, un cambio vuelve a ejecutar el componente entero. En Fudic, <0>@code</0> se ejecuta una vez.",
+      "translation": "The underlying difference: in React, a change re-runs the whole component. In Fudic, the <0>@code</0> runs once.",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 64
+      "at": 58
     },
     "a35b2710": {
       "source": "<0>Módulos de JavaScript</0>: por qué un store se carga una vez por página.",
+      "translation": "<0>JavaScript modules</0>: why a store loads once per page.",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 65
+      "at": 59
     },
     "ba13d86f": {
       "source": "<0>La propuesta de signals del TC39</0>, que aún no está en MDN porque no es estándar.",
+      "translation": "<0>The TC39 signals proposal</0>, which is not on MDN yet because it is not a standard.",
       "where": "src/routes/docs/reactivity.fud",
-      "at": 66
+      "at": 60
+    },
+    "d03b3d63": {
+      "source": "ref y @raw",
+      "translation": "ref and @raw",
+      "where": "src/routes/docs/reactivity.fud",
+      "at": 61
+    },
+    "c04bb722": {
+      "source": "Ciclo de vida",
+      "translation": "Lifecycle",
+      "where": "src/routes/docs/reactivity.fud",
+      "at": 62
     }
   }
 }

@@ -1,0 +1,232 @@
+{
+  "routes/signal-store.fud": {
+    "21800013": {
+      "source": "El carrito suele estar en la cabecera, en un componente sin botones. Genera una insignia:",
+      "translation": "The cart usually sits in the header, in a component with no buttons. Generate a badge:",
+      "where": "src/routes/signal-store.fud",
+      "at": 30
+    },
+    "871d5144": {
+      "source": "Un signal compartido · Tutoriales de Fudic",
+      "translation": "A shared signal · Fudic tutorials",
+      "where": "src/routes/signal-store.fud",
+      "at": 0
+    },
+    "22b18e59": {
+      "source": "Un store de Fudic: un signal declarado en un módulo, que comparten todos los componentes que lo importan.",
+      "translation": "A Fudic store: a signal declared in a module, shared by every component that imports it.",
+      "where": "src/routes/signal-store.fud",
+      "at": 1
+    },
+    "d768b15f": {
+      "source": "Dos productos y una insignia que cuentan el mismo carrito, con un signal en un módulo.",
+      "translation": "Two products and a badge that count the same cart, with a signal in a module.",
+      "where": "src/routes/signal-store.fud",
+      "at": 2
+    },
+    "79f7a211": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/signal-store.fud",
+      "at": 3
+    },
+    "6ea10635": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/signal-store.fud",
+      "at": 4
+    },
+    "58c54ec9": {
+      "source": "1. Crea la app",
+      "translation": "1. Create the app",
+      "where": "src/routes/signal-store.fud",
+      "at": 5
+    },
+    "ecf4f8ba": {
+      "source": "2. Un signal en cada componente",
+      "translation": "2. A signal in each component",
+      "where": "src/routes/signal-store.fud",
+      "at": 6
+    },
+    "01badc10": {
+      "source": "3. Lleva el signal a un módulo",
+      "translation": "3. Move the signal to a module",
+      "where": "src/routes/signal-store.fud",
+      "at": 7
+    },
+    "987413c7": {
+      "source": "4. Úsalo desde el componente",
+      "translation": "4. Use it from the component",
+      "where": "src/routes/signal-store.fud",
+      "at": 8
+    },
+    "f8eb6e9f": {
+      "source": "5. Un componente que solo lo lee",
+      "translation": "5. A component that only reads it",
+      "where": "src/routes/signal-store.fud",
+      "at": 9
+    },
+    "a4b6335b": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/signal-store.fud",
+      "at": 10
+    },
+    "44b68c17": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/signal-store.fud",
+      "at": 11
+    },
+    "7d6e92cd": {
+      "source": "Reactividad",
+      "translation": "Reactivity",
+      "where": "src/routes/signal-store.fud",
+      "at": 12
+    },
+    "df835dac": {
+      "source": "Un signal compartido",
+      "translation": "A shared signal",
+      "where": "src/routes/signal-store.fud",
+      "at": 13
+    },
+    "514634b1": {
+      "source": "Haces dos productos con un botón Add to cart. Primero cada uno cuenta lo suyo; luego los dos cuentan el mismo carrito, porque el signal vive en un módulo y no en el componente. Al final, una insignia que solo lee el carrito lo sigue también.",
+      "translation": "You build two products with an Add to cart button. First each one counts its own; then both count the same cart, because the signal lives in a module and not in the component. Finally, a badge that only reads the cart follows it too.",
+      "where": "src/routes/signal-store.fud",
+      "at": 14
+    },
+    "a3e21555": {
+      "source": "Ver que un signal declarado en un componente es de cada instancia.",
+      "translation": "See that a signal declared in a component belongs to each instance.",
+      "where": "src/routes/signal-store.fud",
+      "at": 15
+    },
+    "082d8de2": {
+      "source": "Declarar un store: un módulo que exporta signals y las funciones que los cambian.",
+      "translation": "Declare a store: a module that exports signals and the functions that change them.",
+      "where": "src/routes/signal-store.fud",
+      "at": 16
+    },
+    "c83c5ba2": {
+      "source": "Importarlo desde un componente que lo escribe y desde otro que solo lo lee.",
+      "translation": "Import it from a component that writes to it and from another that only reads it.",
+      "where": "src/routes/signal-store.fud",
+      "at": 17
+    },
+    "dc100693": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/signal-store.fud",
+      "at": 18
+    },
+    "42b8b009": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. Open <1>http://localhost:5173/</1> and keep the terminal in view. If this is your first time, <2>Your first app</2> walks through each command.",
+      "where": "src/routes/signal-store.fud",
+      "at": 19
+    },
+    "272a2762": {
+      "source": "En otra terminal, dentro de <0>my-app</0>, genera el producto:",
+      "translation": "In another terminal, inside <0>my-app</0>, generate the product:",
+      "where": "src/routes/signal-store.fud",
+      "at": 20
+    },
+    "8c1dc5b5": {
+      "source": "Sustituye su contenido por este. Cada producto recibe su nombre por prop y cuenta sus clics en un signal:",
+      "translation": "Replace its content with this. Each product receives its name as a prop and counts its clicks in a signal:",
+      "where": "src/routes/signal-store.fud",
+      "at": 21
+    },
+    "b55bd493": {
+      "source": "Escribe dos productos en la página:",
+      "translation": "Write two products in the page:",
+      "where": "src/routes/signal-store.fud",
+      "at": 22
+    },
+    "8cf216e8": {
+      "source": "Pulsa Add to cart en Coffee beans. Ese producto dice Items in your cart: 1, y Green tea sigue en 0. Cada instancia ejecuta su <0>@code</0> y tiene su propio <1>count</1>. Para un carrito, eso está mal: el carrito es uno.",
+      "translation": "Click Add to cart on Coffee beans. That product says Items in your cart: 1, and Green tea stays at 0. Each instance runs its own <0>@code</0> and has its own <1>count</1>. For a cart, that is wrong: there is only one cart.",
+      "where": "src/routes/signal-store.fud",
+      "at": 23
+    },
+    "513c0d8b": {
+      "source": "Crea un fichero TypeScript con el carrito:",
+      "translation": "Create a TypeScript file with the cart:",
+      "where": "src/routes/signal-store.fud",
+      "at": 24
+    },
+    "cbfbab1b": {
+      "source": "<0>Un módulo se carga una vez por página</0>, así que <1>items</1> es el mismo para todos los que lo importen. Es lo que se llama un store.",
+      "translation": "<0>A module is loaded once per page</0>, so <1>items</1> is the same for everything that imports it. This is what is called a store.",
+      "where": "src/routes/signal-store.fud",
+      "at": 25
+    },
+    "e0f39e21": {
+      "source": "<0><1>add</1> escribe una lista nueva.</0> Un signal avisa cuando recibe un valor nuevo; un <2>items().push(name)</2> cambiaría la lista por dentro y no avisaría a nadie.",
+      "translation": "<0><1>add</1> writes a new list.</0> A signal notifies when it receives a new value; an <2>items().push(name)</2> would change the list from the inside and notify nobody.",
+      "where": "src/routes/signal-store.fud",
+      "at": 26
+    },
+    "f644cab4": {
+      "source": "<0><1>count</1> es un <2>computed</2></0>: se recalcula cada vez que cambia <3>items</3>.",
+      "translation": "<0><1>count</1> is a <2>computed</2></0>: it recalculates every time <3>items</3> changes.",
+      "where": "src/routes/signal-store.fud",
+      "at": 27
+    },
+    "8e6bf2fd": {
+      "source": "En el producto, cambia el signal propio por el del store:",
+      "translation": "In the product, replace the local signal with the store''s:",
+      "where": "src/routes/signal-store.fud",
+      "at": 28
+    },
+    "0e09bb92": {
+      "source": "La plantilla no cambia: sigue leyendo <0>@count()</0>. Pulsa Add to cart en Coffee beans y luego en Green tea. Los dos productos dicen Items in your cart: 1 tras el primer clic, y 2 tras el segundo.",
+      "translation": "The template doesn''t change: it still reads <0>@count()</0>. Click Add to cart on Coffee beans and then on Green tea. Both products say Items in your cart: 1 after the first click, and 2 after the second.",
+      "where": "src/routes/signal-store.fud",
+      "at": 29
+    },
+    "e6f57a5a": {
+      "source": "Sustituye su contenido por este. Solo importa <0>count</0> y lo pinta:",
+      "translation": "Replace its content with this. It only imports <0>count</0> and renders it:",
+      "where": "src/routes/signal-store.fud",
+      "at": 31
+    },
+    "5759ba69": {
+      "source": "Escríbela encima de los productos:",
+      "translation": "Write it above the products:",
+      "where": "src/routes/signal-store.fud",
+      "at": 32
+    },
+    "bff3f845": {
+      "source": "Recarga y pulsa Add to cart dos veces: la insignia pasa de Cart (0) a Cart (2) sin que nadie la toque. Fudic ve que la insignia lee el store, y al despertar un producto que lo importa despierta antes a la insignia. En el código fuente (Ctrl+U) está ese mapa:",
+      "translation": "Reload and click Add to cart twice: the badge goes from Cart (0) to Cart (2) without anyone touching it. Fudic sees that the badge reads the store, and when it wakes up a product that imports it, it wakes up the badge first. That map is in the page source (Ctrl+U):",
+      "where": "src/routes/signal-store.fud",
+      "at": 33
+    },
+    "b1b51fd9": {
+      "source": "El servidor pinta el valor inicial del store, 0, y nada más: solo el navegador lo escribe. En el servidor un módulo se comparte entre todas las peticiones, y un store escrito allí pasaría el carrito de un usuario a otro. Lo cuenta <0>Compartir estado: el store</0>, en la página <1>Signals</1>.",
+      "translation": "The server renders the store''s initial value, 0, and nothing more: only the browser writes to it. On the server a module is shared across all requests, and a store written to there would pass one user''s cart to another. <0>Sharing state: the store</0>, on the <1>Signals</1> page, explains this.",
+      "where": "src/routes/signal-store.fud",
+      "at": 34
+    },
+    "bf07dc55": {
+      "source": "El proyecto terminado está en <0>la solución de Un signal compartido, en GitHub</0>. Compara tu <1>cart.ts</1> y tus dos componentes con los suyos.",
+      "translation": "The finished project is in <0>the solution to A shared signal on GitHub</0>. Compare your <1>cart.ts</1> and your two components with the ones in the solution.",
+      "where": "src/routes/signal-store.fud",
+      "at": 35
+    },
+    "c1170244": {
+      "source": "Un contador con signals",
+      "translation": "A counter with signals",
+      "where": "src/routes/signal-store.fud",
+      "at": 36
+    },
+    "e7d1c211": {
+      "source": "Valor o signal en una prop",
+      "translation": "A value or a signal in a prop",
+      "where": "src/routes/signal-store.fud",
+      "at": 37
+    }
+  }
+}

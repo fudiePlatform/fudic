@@ -2,168 +2,207 @@
   "routes/docs/reactivity/hydration.fud": {
     "32514747": {
       "source": "Hidratación",
+      "translation": "Hydration",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 11
     },
     "50094730": {
       "source": "Por eso, usa <0>effect</0> u <1>onConnect</1> solo para lo que tiene que pasar sin que nadie toque nada. Para lo demás, basta un handler.",
+      "translation": "So use <0>effect</0> or <1>onConnect</1> only for what has to happen without anyone touching anything. For everything else, a handler is enough.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 19
     },
     "e60f7c24": {
       "source": "Hidratación · Fudic",
+      "translation": "Hydration · Fudic",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 0
     },
     "0011ca0b": {
       "source": "Cómo se hidrata un componente de Fudic: solo los que lo necesitan, con su código descargado al entrar en pantalla y sin perder ningún clic.",
+      "translation": "How a Fudic component hydrates: only the ones that need it, with their code downloaded when they enter the screen and without losing a single click.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 1
     },
     "17dcd98a": {
       "source": "Solo se hidrata lo que lo necesita, y solo se descarga lo que entra en pantalla.",
+      "translation": "Only what needs it is hydrated, and only what enters the screen is downloaded.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 2
     },
     "8bc5eb44": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 3
     },
     "8c360487": {
       "source": "Qué se hidrata",
+      "translation": "What gets hydrated",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 4
     },
     "d5f91e10": {
       "source": "Cuándo",
+      "translation": "When",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 5
     },
     "d29744b3": {
       "source": "Cuándo empieza el runtime",
+      "translation": "When the runtime starts",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 6
     },
     "bf223c0d": {
       "source": "Ningún clic se pierde",
+      "translation": "No click is lost",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 7
     },
     "15a49e33": {
       "source": "El estado viaja con el HTML",
+      "translation": "State travels with the HTML",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 8
     },
     "c1afcd9f": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 9
     },
     "bcda5de9": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 10
     },
     "6c8726ae": {
       "source": "Una página de Fudic llega del servidor ya pintada, con Declarative Shadow DOM, y se ve sin ejecutar JavaScript. Pero aún no responde: el botón está, y su clic no hace nada.",
+      "translation": "A Fudic page arrives from the server already rendered, with Declarative Shadow DOM, and displays without running any JavaScript. But it does not respond yet: the button is there, and clicking it does nothing.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 12
     },
     "0753a370": {
       "source": "<0>Hidratar</0> es darle vida: cargar el código del componente y engancharlo al HTML que ya existe, sin volver a pintarlo.",
+      "translation": "To <0>hydrate</0> is to bring it to life: load the component's code and attach it to the HTML that already exists, without rendering it again.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 13
     },
     "083f8172": {
       "source": "Solo lo que tiene algo que hacer en el navegador: un componente con signals, eventos, un <0>effect</0> o un hook del ciclo de vida.",
+      "translation": "Only what has something to do in the browser: a component with signals, events, an <0>effect</0> or a lifecycle hook.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 14
     },
     "3c5106ea": {
       "source": "Lo demás se queda en HTML y CSS. Una tarjeta o un pie de página no descargan JavaScript, y una página sin nada que hidratar no carga ni el runtime de Fudic.",
+      "translation": "Everything else stays as HTML and CSS. A card or a footer downloads no JavaScript, and a page with nothing to hydrate does not even load Fudic's runtime.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 15
     },
     "4f3d6c09": {
       "source": "<0>Cuando entra en pantalla, su código se descarga</0>, en segundo plano y sin que el usuario haga nada. Si el componente está en el pie de la página y el usuario nunca llega hasta allí, su código no se descarga.",
+      "translation": "<0>When it enters the screen, its code is downloaded</0>, in the background and without the user doing anything. If the component is in the page footer and the user never gets there, its code is never downloaded.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 16
     },
     "e4af3e30": {
       "source": "<0>En su primera interacción, se hidrata</0>: un clic, una tecla o el foco. Como el código ya está descargado, responde al momento.",
+      "translation": "<0>On its first interaction, it hydrates</0>: a click, a key press or focus. Since the code is already downloaded, it responds instantly.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 17
     },
     "88d59323": {
       "source": "La excepción es el componente que tiene que estar escuchando desde el principio, como un reloj que avanza solo. Si tiene un <0>effect</0> en su <1>@code</1>, o un <2>beforeHydrate</2>, <3>afterHydrate</3> u <4>onConnect</4>, se hidrata al cargar la página.",
+      "translation": "The exception is a component that has to be listening from the start, such as a clock that ticks by itself. If it has an <0>effect</0> in its <1>@code</1>, or a <2>beforeHydrate</2>, <3>afterHydrate</3> or <4>onConnect</4>, it hydrates when the page loads.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 18
     },
     "dcc7f245": {
       "source": "El runtime de Fudic no trabaja hasta que el navegador está libre. Al cargarse solo pone sus escuchadores de clics y teclas. Lee la página, despierta lo que tiene que estar despierto al cargar y empieza a vigilar la pantalla cuando el navegador ya no tiene nada que hacer. La página ya está pintada, así que nadie espera por él.",
+      "translation": "Fudic's runtime does no work until the browser is idle. When it loads, it only sets up its click and key listeners. It reads the page, wakes up what has to be awake on load, and starts watching the screen once the browser has nothing left to do. The page is already rendered, so nobody waits for it.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 20
     },
     "06f3645c": {
       "source": "Un gesto que llega antes no espera a ese momento: arranca el runtime en el acto.",
+      "translation": "A gesture that arrives earlier does not wait for that moment: it starts the runtime right away.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 21
     },
     "fee48f0b": {
       "source": "Si el primer clic llega antes de que termine la descarga, Fudic lo guarda, descarga el código, hidrata el componente y repite el clic. El contador pasa de 10 a 11 en ese primer clic, no en el segundo.",
+      "translation": "If the first click arrives before the download finishes, Fudic holds it, downloads the code, hydrates the component and replays the click. The counter goes from 10 to 11 on that first click, not on the second.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 22
     },
     "c2bed975": {
       "source": "Con un formulario pasa lo mismo. Si se envía antes de que sus controles hayan despertado, el envío espera a que despierten y se repite. Sus valores llegan completos.",
+      "translation": "The same happens with a form. If it is submitted before its controls have woken up, the submission waits for them to wake up and is replayed. Its values arrive complete.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 23
     },
     "bfd05ac2": {
       "source": "Para engancharse al HTML, el componente necesita los valores con los que se pintó. El servidor los escribe al final de la página:",
+      "translation": "To attach to the HTML, the component needs the values it was rendered with. The server writes them at the end of the page:",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 24
     },
-    "606fe6ec": {
-      "source": "<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button>+1</button>\n    <output>10</output>\n  </template>\n</myapp-counter>\n\n<script type=\"application/json\" id=\"fud-state\">[[0,1],[10]]</script>",
+    "05663cd7": {
+      "source": "Cada instancia lee sus valores y arranca con ellos, sin recalcular nada.",
+      "translation": "Each instance reads its values and starts with them, without recalculating anything.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 25
     },
-    "05663cd7": {
-      "source": "Cada instancia lee sus valores y arranca con ellos, sin recalcular nada.",
+    "449dd139": {
+      "source": "<0>El código va por tag.</0> Cada componente es un fichero aparte. Al hidratarse el primer <1><myapp-counter></1>, todas las instancias de la página quedan listas, sin descargar nada más.",
+      "translation": "<0>Code is delivered per tag.</0> Each component is a separate file. When the first <1><myapp-counter></1> hydrates, every instance on the page is ready, with nothing more to download.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 26
     },
-    "449dd139": {
-      "source": "<0>El código va por tag.</0> Cada componente es un fichero aparte. Al hidratarse el primer <1><myapp-counter></1>, todas las instancias de la página quedan listas, sin descargar nada más.",
+    "d2424e60": {
+      "source": "<0>Los hijos van antes que el padre.</0> Cuando el padre se engancha, sus hijos ya responden.",
+      "translation": "<0>Children go before the parent.</0> By the time the parent attaches, its children already respond.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 27
     },
-    "d2424e60": {
-      "source": "<0>Los hijos van antes que el padre.</0> Cuando el padre se engancha, sus hijos ya responden.",
+    "7fe269fe": {
+      "source": "<0>Con <1><2>@await</2></1></0>, la página llega en partes, y un componente se puede hidratar en cuanto llega la suya.",
+      "translation": "<0>With <1><2>@await</2></1></0>, the page arrives in parts, and a component can hydrate as soon as its part arrives.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 28
     },
-    "7fe269fe": {
-      "source": "<0>Con <1><2>@await</2></1></0>, la página llega en partes, y un componente se puede hidratar en cuanto llega la suya.",
+    "849f573d": {
+      "source": "<0>Declarative Shadow DOM</0>: por qué el componente se ve antes de hidratarse.",
+      "translation": "<0>Declarative Shadow DOM</0>: why the component is visible before it hydrates.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 29
     },
-    "849f573d": {
-      "source": "<0>Declarative Shadow DOM</0>: por qué el componente se ve antes de hidratarse.",
+    "b1537236": {
+      "source": "<0><1>customElements.define()</1></0>: registrar un tag activa todas sus instancias.",
+      "translation": "<0><1>customElements.define()</1></0>: registering a tag activates all its instances.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 30
     },
-    "b1537236": {
-      "source": "<0><1>customElements.define()</1></0>: registrar un tag activa todas sus instancias.",
+    "c33cfe29": {
+      "source": "<0><1>requestIdleCallback()</1></0>: cómo sabe el runtime que el navegador está libre.",
+      "translation": "<0><1>requestIdleCallback()</1></0>: how the runtime knows the browser is idle.",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 31
     },
-    "c33cfe29": {
-      "source": "<0><1>requestIdleCallback()</1></0>: cómo sabe el runtime que el navegador está libre.",
+    "2bee37f0": {
+      "source": "Ciclo de vida",
+      "translation": "Lifecycle",
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 32
+    },
+    "b6e976e5": {
+      "source": "El CSS de un componente",
+      "translation": "A component's CSS",
+      "where": "src/routes/docs/reactivity/hydration.fud",
+      "at": 33
     }
   }
 }

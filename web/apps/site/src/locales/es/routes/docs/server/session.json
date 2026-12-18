@@ -84,59 +84,65 @@
       "where": "src/routes/docs/server/session.fud",
       "at": 13
     },
-    "93b57b54": {
-      "source": "import '{' deleteCookie, setCookie '}' from \"@fudic/http\";\n\nlogin.handle((ctx) => '{'\n  setCookie(ctx, SESSION_COOKIE, sessions.open(ctx.args.user));\n'}');\n\nlogout.handle((ctx) => '{'\n  deleteCookie(ctx, SESSION_COOKIE);\n'}');",
-      "translation": "import '{' deleteCookie, setCookie '}' from \"@fudic/http\";\n\nlogin.handle((ctx) => '{'\n  setCookie(ctx, SESSION_COOKIE, sessions.open(ctx.args.user));\n'}');\n\nlogout.handle((ctx) => '{'\n  deleteCookie(ctx, SESSION_COOKIE);\n'}');",
-      "where": "src/routes/docs/server/session.fud",
-      "at": 14
-    },
     "b8b0dd49": {
       "source": "Sin opciones, la cookie sale segura: <0>HttpOnly</0>, <1>Secure</1> (solo por HTTPS), <2>SameSite=Lax</2> (no viaja en peticiones de otra web) y <3>Path=/</3>. En <4>fudic dev</4> y en la preview, sin HTTPS, Fudic quita <5>Secure</5>, para que la app funcione también desde otro dispositivo de tu red.",
       "translation": "Sin opciones, la cookie sale segura: <0>HttpOnly</0>, <1>Secure</1> (solo por HTTPS), <2>SameSite=Lax</2> (no viaja en peticiones de otra web) y <3>Path=/</3>. En <4>fudic dev</4> y en la preview, sin HTTPS, Fudic quita <5>Secure</5>, para que la app funcione también desde otro dispositivo de tu red.",
       "where": "src/routes/docs/server/session.fud",
-      "at": 15
+      "at": 14
     },
     "e94fea3a": {
       "source": "Se lee en el servidor con <0>ctx.cookies.get(SESSION_COOKIE)</0>. Lo habitual es leerla una vez en un middleware y dejar el usuario en el <1>ctx</1> (<2>Middlewares y cadena</2>).",
       "translation": "Se lee en el servidor con <0>ctx.cookies.get(SESSION_COOKIE)</0>. Lo habitual es leerla una vez en un middleware y dejar el usuario en el <1>ctx</1> (<2>Middlewares y cadena</2>).",
       "where": "src/routes/docs/server/session.fud",
-      "at": 16
+      "at": 15
     },
     "ec46ac51": {
       "source": "Con <0>invalidates</0> en <1>login</1> y <2>logout</2>, la página se repinta con el usuario nuevo al terminar la llamada.",
       "translation": "Con <0>invalidates</0> en <1>login</1> y <2>logout</2>, la página se repinta con el usuario nuevo al terminar la llamada.",
       "where": "src/routes/docs/server/session.fud",
-      "at": 17
+      "at": 16
     },
     "f26af5d6": {
       "source": "Una respuesta que depende de quién la pide no puede guardarla ninguna caché: la página de Ana acabaría en la pantalla de Luis. Si un handler, un <0>load</0> o un middleware lee las cookies, Fudic manda la respuesta con <1>Cache-Control: private, no-store</1>, y ni el navegador, ni un CDN, ni el Service Worker la guardan.",
       "translation": "Una respuesta que depende de quién la pide no puede guardarla ninguna caché: la página de Ana acabaría en la pantalla de Luis. Si un handler, un <0>load</0> o un middleware lee las cookies, Fudic manda la respuesta con <1>Cache-Control: private, no-store</1>, y ni el navegador, ni un CDN, ni el Service Worker la guardan.",
       "where": "src/routes/docs/server/session.fud",
-      "at": 18
+      "at": 17
     },
     "39f3c3db": {
       "source": "Por la misma razón, una página cuyo <0>load</0> lee la sesión no se puede pintar en el build, porque sería igual para todos. El build se para (<1><2>FUD1300</2></1>), y la solución es pintarla en cada petición, con <3>load ssr</3> (<4>Cuándo se pinta: los modos</4>).",
       "translation": "Por la misma razón, una página cuyo <0>load</0> lee la sesión no se puede pintar en el build, porque sería igual para todos. El build se para (<1><2>FUD1300</2></1>), y la solución es pintarla en cada petición, con <3>load ssr</3> (<4>Cuándo se pinta: los modos</4>).",
       "where": "src/routes/docs/server/session.fud",
-      "at": 19
+      "at": 18
     },
     "f8fd2218": {
       "source": "Para que una llamada sin sesión lleve a entrar en vez de a la página de error, usa <0>routes 403 /login</0> en <1><2>error-pages</2></1>. Contra las llamadas desde otra web, usa <3><4>csrf</4></3>.",
       "translation": "Para que una llamada sin sesión lleve a entrar en vez de a la página de error, usa <0>routes 403 /login</0> en <1><2>error-pages</2></1>. Contra las llamadas desde otra web, usa <3><4>csrf</4></3>.",
       "where": "src/routes/docs/server/session.fud",
-      "at": 20
+      "at": 19
     },
     "a5d2cbfb": {
       "source": "<0><1>Set-Cookie</1></0>: los atributos de una cookie.",
       "translation": "<0><1>Set-Cookie</1></0>: los atributos de una cookie.",
       "where": "src/routes/docs/server/session.fud",
-      "at": 21
+      "at": 20
     },
     "316ca924": {
       "source": "<0><1>Cache-Control</1></0>: qué significan <2>private</2> y <3>no-store</3>.",
       "translation": "<0><1>Cache-Control</1></0>: qué significan <2>private</2> y <3>no-store</3>.",
       "where": "src/routes/docs/server/session.fud",
+      "at": 21
+    },
+    "99d58433": {
+      "source": "Pipes",
+      "translation": "Pipes",
+      "where": "src/routes/docs/server/session.fud",
       "at": 22
+    },
+    "2cb6b794": {
+      "source": "El servidor",
+      "translation": "El servidor",
+      "where": "src/routes/docs/server/session.fud",
+      "at": 23
     }
   }
 }

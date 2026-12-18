@@ -1,0 +1,208 @@
+{
+  "routes/history.fud": {
+    "10087680": {
+      "source": "Avanzado",
+      "translation": "Avanzado",
+      "where": "src/routes/history.fud",
+      "at": 10
+    },
+    "6ea8cdf3": {
+      "source": "Aprobar y aceptar: el historial de una pieza · Tutoriales de Fudic",
+      "translation": "Aprobar y aceptar: el historial de una pieza · Tutoriales de Fudic",
+      "where": "src/routes/history.fud",
+      "at": 0
+    },
+    "c0d2d59c": {
+      "source": "Aprueba los criterios de un componente con fudic approve, mira cómo caduca la aprobación al cambiarlos, apunta la aceptación del cliente con fudic accept y léelo todo con fudic history.",
+      "translation": "Aprueba los criterios de un componente con fudic approve, mira cómo caduca la aprobación al cambiarlos, apunta la aceptación del cliente con fudic accept y léelo todo con fudic history.",
+      "where": "src/routes/history.fud",
+      "at": 1
+    },
+    "556fd346": {
+      "source": "Quién aprobó los criterios, si siguen valiendo y qué versión aceptó el cliente.",
+      "translation": "Quién aprobó los criterios, si siguen valiendo y qué versión aceptó el cliente.",
+      "where": "src/routes/history.fud",
+      "at": 2
+    },
+    "3622a6fb": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/history.fud",
+      "at": 3
+    },
+    "4a94175d": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/history.fud",
+      "at": 4
+    },
+    "d337a605": {
+      "source": "1. Un componente con sus criterios",
+      "translation": "1. Un componente con sus criterios",
+      "where": "src/routes/history.fud",
+      "at": 5
+    },
+    "cb94450b": {
+      "source": "2. Aprueba los criterios",
+      "translation": "2. Aprueba los criterios",
+      "where": "src/routes/history.fud",
+      "at": 6
+    },
+    "ee0ca40e": {
+      "source": "3. Cambia un criterio",
+      "translation": "3. Cambia un criterio",
+      "where": "src/routes/history.fud",
+      "at": 7
+    },
+    "6e33ecd1": {
+      "source": "4. Apunta la aceptación del cliente",
+      "translation": "4. Apunta la aceptación del cliente",
+      "where": "src/routes/history.fud",
+      "at": 8
+    },
+    "e9bb0301": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/history.fud",
+      "at": 9
+    },
+    "afeaab4f": {
+      "source": "Tests",
+      "translation": "Tests",
+      "where": "src/routes/history.fud",
+      "at": 11
+    },
+    "559ed7bc": {
+      "source": "Aprobar y aceptar: el historial de una pieza",
+      "translation": "Aprobar y aceptar: el historial de una pieza",
+      "where": "src/routes/history.fud",
+      "at": 12
+    },
+    "11bed2d8": {
+      "source": "Apruebas los criterios de un contador, ves cómo la aprobación caduca cuando alguien los cambia y dejas apuntado qué versión aceptó el cliente.",
+      "translation": "Apruebas los criterios de un contador, ves cómo la aprobación caduca cuando alguien los cambia y dejas apuntado qué versión aceptó el cliente.",
+      "where": "src/routes/history.fud",
+      "at": 13
+    },
+    "922a2274": {
+      "source": "Aprobar los criterios de una pieza con <0>fudic approve</0>.",
+      "translation": "Aprobar los criterios de una pieza con <0>fudic approve</0>.",
+      "where": "src/routes/history.fud",
+      "at": 14
+    },
+    "27174c96": {
+      "source": "Saber con <0>fudic history</0> si una aprobación sigue valiendo.",
+      "translation": "Saber con <0>fudic history</0> si una aprobación sigue valiendo.",
+      "where": "src/routes/history.fud",
+      "at": 15
+    },
+    "5a20f43f": {
+      "source": "Apuntar la aceptación del cliente con <0>fudic accept</0>, con su etiqueta de git.",
+      "translation": "Apuntar la aceptación del cliente con <0>fudic accept</0>, con su etiqueta de git.",
+      "where": "src/routes/history.fud",
+      "at": 16
+    },
+    "e0fae722": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y git.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y git.",
+      "where": "src/routes/history.fud",
+      "at": 17
+    },
+    "a0c479f7": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador. <1>fudic new</1> deja el proyecto en un repositorio de git con su primer commit. Escribe un contador:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador. <1>fudic new</1> deja el proyecto en un repositorio de git con su primer commit. Escribe un contador:",
+      "where": "src/routes/history.fud",
+      "at": 18
+    },
+    "28879f21": {
+      "source": "Y su criterio, lo que el contador tiene que hacer:",
+      "translation": "Y su criterio, lo que el contador tiene que hacer:",
+      "where": "src/routes/history.fud",
+      "at": 19
+    },
+    "d5082454": {
+      "source": "<0>fudic history</0> resume en una línea el estado de la pieza: si sus criterios están aprobados, cómo salieron sus tests y sus criterios, y si el cliente la aceptó.",
+      "translation": "<0>fudic history</0> resume en una línea el estado de la pieza: si sus criterios están aprobados, cómo salieron sus tests y sus criterios, y si el cliente la aceptó.",
+      "where": "src/routes/history.fud",
+      "at": 20
+    },
+    "a73e7263": {
+      "source": "Los criterios son el acuerdo de lo que la pieza tiene que hacer. Quien los revisa, los aprueba:",
+      "translation": "Los criterios son el acuerdo de lo que la pieza tiene que hacer. Quien los revisa, los aprueba:",
+      "where": "src/routes/history.fud",
+      "at": 21
+    },
+    "3428d50d": {
+      "source": "El <0>.fudlog</0> es el historial de la pieza, un fichero de texto junto a ella que solo crece. La primera línea dice quién aprobó y cuándo:",
+      "translation": "El <0>.fudlog</0> es el historial de la pieza, un fichero de texto junto a ella que solo crece. La primera línea dice quién aprobó y cuándo:",
+      "where": "src/routes/history.fud",
+      "at": 22
+    },
+    "f197e303": {
+      "source": "Lleva la hora, el commit, tu nombre de git (aquí, <0>ana</0>), cuántos criterios aprobaste y un <1>hash</1>, una huella del <2>.fudspec</2> y su fixture en ese momento.",
+      "translation": "Lleva la hora, el commit, tu nombre de git (aquí, <0>ana</0>), cuántos criterios aprobaste y un <1>hash</1>, una huella del <2>.fudspec</2> y su fixture en ese momento.",
+      "where": "src/routes/history.fud",
+      "at": 23
+    },
+    "7bd77a98": {
+      "source": "Añade un criterio:",
+      "translation": "Añade un criterio:",
+      "where": "src/routes/history.fud",
+      "at": 24
+    },
+    "68de8d82": {
+      "source": "La huella del <0>.fudspec</0> ya no es la que se aprobó, así que la aprobación caduca. Un criterio nuevo, o uno que alguien relaja para que pase, vuelve a necesitar el visto bueno. Revísalo y apruébalo otra vez:",
+      "translation": "La huella del <0>.fudspec</0> ya no es la que se aprobó, así que la aprobación caduca. Un criterio nuevo, o uno que alguien relaja para que pase, vuelve a necesitar el visto bueno. Revísalo y apruébalo otra vez:",
+      "where": "src/routes/history.fud",
+      "at": 25
+    },
+    "b95321a3": {
+      "source": "Ahora ejecuta los criterios y los tests. Cada ejecución se apunta en el <0>.fudlog</0>:",
+      "translation": "Ahora ejecuta los criterios y los tests. Cada ejecución se apunta en el <0>.fudlog</0>:",
+      "where": "src/routes/history.fud",
+      "at": 26
+    },
+    "43a649d7": {
+      "source": "Lo mismo pasa cuando un agente los ejecuta con el MCP de Fudic, como enseña <0>Construir con tu agente usando el MCP de Fudic</0>.",
+      "translation": "Lo mismo pasa cuando un agente los ejecuta con el MCP de Fudic, como enseña <0>Construir con tu agente usando el MCP de Fudic</0>.",
+      "where": "src/routes/history.fud",
+      "at": 27
+    },
+    "32a6a948": {
+      "source": "Cuando el cliente da por buena la pieza, se apunta lo que dijo y la versión exacta que vio. Guarda primero los cambios en un commit:",
+      "translation": "Cuando el cliente da por buena la pieza, se apunta lo que dijo y la versión exacta que vio. Guarda primero los cambios en un commit:",
+      "where": "src/routes/history.fud",
+      "at": 28
+    },
+    "5a749a5c": {
+      "source": "<0>accept</0> pone en el commit actual la etiqueta de git <1>accepted/myapp-counter/2026-12-10</1>. Meses después, esa etiqueta dice qué versión exacta se aceptó. El <2>.fudlog</2> tiene ya cinco líneas: las dos aprobaciones, las dos ejecuciones y la aceptación:",
+      "translation": "<0>accept</0> pone en el commit actual la etiqueta de git <1>accepted/myapp-counter/2026-12-10</1>. Meses después, esa etiqueta dice qué versión exacta se aceptó. El <2>.fudlog</2> tiene ya cinco líneas: las dos aprobaciones, las dos ejecuciones y la aceptación:",
+      "where": "src/routes/history.fud",
+      "at": 29
+    },
+    "e28dbad9": {
+      "source": "El <0>.fudlog</0> se guarda en git como cualquier otro fichero, así que haz un último commit con él. En un pull request, quien revisa ve quién aprobó qué. Lo cuenta <1>Historial y aprobación</1>.",
+      "translation": "El <0>.fudlog</0> se guarda en git como cualquier otro fichero, así que haz un último commit con él. En un pull request, quien revisa ve quién aprobó qué. Lo cuenta <1>Historial y aprobación</1>.",
+      "where": "src/routes/history.fud",
+      "at": 30
+    },
+    "b67d4a1c": {
+      "source": "El proyecto terminado está en <0>la solución de Aprobar y aceptar: el historial de una pieza, en GitHub</0>, con su <1>.fudlog</1>.",
+      "translation": "El proyecto terminado está en <0>la solución de Aprobar y aceptar: el historial de una pieza, en GitHub</0>, con su <1>.fudlog</1>.",
+      "where": "src/routes/history.fud",
+      "at": 31
+    },
+    "bd485970": {
+      "source": "Un flujo entre páginas",
+      "translation": "Un flujo entre páginas",
+      "where": "src/routes/history.fud",
+      "at": 32
+    },
+    "9f862e5b": {
+      "source": "Baseline: qué navegadores soportas",
+      "translation": "Baseline: qué navegadores soportas",
+      "where": "src/routes/history.fud",
+      "at": 33
+    }
+  }
+}

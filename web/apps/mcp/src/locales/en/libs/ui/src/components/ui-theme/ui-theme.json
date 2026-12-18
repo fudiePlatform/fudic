@@ -1,0 +1,10 @@
+{
+  "ui-theme": {
+    "57589546": {
+      "source": "Tema oscuro",
+      "translation": "Dark theme",
+      "where": "../../libs/ui/src/components/ui-theme/ui-theme.fud",
+      "at": 0
+    }
+  }
+}

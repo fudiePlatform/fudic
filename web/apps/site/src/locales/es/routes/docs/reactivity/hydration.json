@@ -150,53 +150,59 @@
       "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 24
     },
-    "606fe6ec": {
-      "source": "<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button>+1</button>\n    <output>10</output>\n  </template>\n</myapp-counter>\n\n<script type=\"application/json\" id=\"fud-state\">[[0,1],[10]]</script>",
-      "translation": "<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button>+1</button>\n    <output>10</output>\n  </template>\n</myapp-counter>\n\n<script type=\"application/json\" id=\"fud-state\">[[0,1],[10]]</script>",
-      "where": "src/routes/docs/reactivity/hydration.fud",
-      "at": 25
-    },
     "05663cd7": {
       "source": "Cada instancia lee sus valores y arranca con ellos, sin recalcular nada.",
       "translation": "Cada instancia lee sus valores y arranca con ellos, sin recalcular nada.",
       "where": "src/routes/docs/reactivity/hydration.fud",
-      "at": 26
+      "at": 25
     },
     "449dd139": {
       "source": "<0>El código va por tag.</0> Cada componente es un fichero aparte. Al hidratarse el primer <1><myapp-counter></1>, todas las instancias de la página quedan listas, sin descargar nada más.",
       "translation": "<0>El código va por tag.</0> Cada componente es un fichero aparte. Al hidratarse el primer <1><myapp-counter></1>, todas las instancias de la página quedan listas, sin descargar nada más.",
       "where": "src/routes/docs/reactivity/hydration.fud",
-      "at": 27
+      "at": 26
     },
     "d2424e60": {
       "source": "<0>Los hijos van antes que el padre.</0> Cuando el padre se engancha, sus hijos ya responden.",
       "translation": "<0>Los hijos van antes que el padre.</0> Cuando el padre se engancha, sus hijos ya responden.",
       "where": "src/routes/docs/reactivity/hydration.fud",
-      "at": 28
+      "at": 27
     },
     "7fe269fe": {
       "source": "<0>Con <1><2>@await</2></1></0>, la página llega en partes, y un componente se puede hidratar en cuanto llega la suya.",
       "translation": "<0>Con <1><2>@await</2></1></0>, la página llega en partes, y un componente se puede hidratar en cuanto llega la suya.",
       "where": "src/routes/docs/reactivity/hydration.fud",
-      "at": 29
+      "at": 28
     },
     "849f573d": {
       "source": "<0>Declarative Shadow DOM</0>: por qué el componente se ve antes de hidratarse.",
       "translation": "<0>Declarative Shadow DOM</0>: por qué el componente se ve antes de hidratarse.",
       "where": "src/routes/docs/reactivity/hydration.fud",
-      "at": 30
+      "at": 29
     },
     "b1537236": {
       "source": "<0><1>customElements.define()</1></0>: registrar un tag activa todas sus instancias.",
       "translation": "<0><1>customElements.define()</1></0>: registrar un tag activa todas sus instancias.",
       "where": "src/routes/docs/reactivity/hydration.fud",
-      "at": 31
+      "at": 30
     },
     "c33cfe29": {
       "source": "<0><1>requestIdleCallback()</1></0>: cómo sabe el runtime que el navegador está libre.",
       "translation": "<0><1>requestIdleCallback()</1></0>: cómo sabe el runtime que el navegador está libre.",
       "where": "src/routes/docs/reactivity/hydration.fud",
+      "at": 31
+    },
+    "2bee37f0": {
+      "source": "Ciclo de vida",
+      "translation": "Ciclo de vida",
+      "where": "src/routes/docs/reactivity/hydration.fud",
       "at": 32
+    },
+    "b6e976e5": {
+      "source": "El CSS de un componente",
+      "translation": "El CSS de un componente",
+      "where": "src/routes/docs/reactivity/hydration.fud",
+      "at": 33
     }
   }
 }

@@ -78,69 +78,69 @@
       "where": "src/routes/docs/editors/other.fud",
       "at": 12
     },
-    "96fb3f2c": {
-      "source": "pnpm add -D @fudic/language-server\nfudic-language-server --stdio",
-      "translation": "pnpm add -D @fudic/language-server\nfudic-language-server --stdio",
-      "where": "src/routes/docs/editors/other.fud",
-      "at": 13
-    },
     "3694e1f1": {
       "source": "El editor lo arranca y le habla por la entrada y la salida estándar. También admite <0>--node-ipc</0> y <1>--socket=<puerto></1>.",
       "translation": "El editor lo arranca y le habla por la entrada y la salida estándar. También admite <0>--node-ipc</0> y <1>--socket=<puerto></1>.",
       "where": "src/routes/docs/editors/other.fud",
-      "at": 14
+      "at": 13
     },
     "10eb66f6": {
       "source": "Al iniciarse, el editor le pasa la ruta absoluta del TypeScript del proyecto en <0>typescript.tsdk</0>, para que compruebe los tipos con la misma versión que el build. Sin ella usa el TypeScript que trae el paquete.",
       "translation": "Al iniciarse, el editor le pasa la ruta absoluta del TypeScript del proyecto en <0>typescript.tsdk</0>, para que compruebe los tipos con la misma versión que el build. Sin ella usa el TypeScript que trae el paquete.",
       "where": "src/routes/docs/editors/other.fud",
-      "at": 15
+      "at": 14
     },
     "f2da988f": {
       "source": "Con Neovim 0.11 o posterior:",
       "translation": "Con Neovim 0.11 o posterior:",
       "where": "src/routes/docs/editors/other.fud",
-      "at": 16
-    },
-    "952da2db": {
-      "source": "vim.filetype.add('{' extension = '{' fud = \"fudic\", fudapi = \"fudapi\", fudspec = \"fudspec\" '}' '}')\n\nvim.lsp.config(\"fudic\", '{'\n  cmd = '{' \"fudic-language-server\", \"--stdio\" '}',\n  filetypes = '{' \"fudic\", \"fudapi\", \"fudspec\" '}',\n  root_markers = '{' \"fudic.json\", \"package.json\" '}',\n  before_init = function(params, config)\n    params.initializationOptions = '{'\n      typescript = '{' tsdk = config.root_dir .. \"/node_modules/typescript/lib\" '}',\n    '}'\n  end,\n'}')\nvim.lsp.enable(\"fudic\")",
-      "translation": "vim.filetype.add('{' extension = '{' fud = \"fudic\", fudapi = \"fudapi\", fudspec = \"fudspec\" '}' '}')\n\nvim.lsp.config(\"fudic\", '{'\n  cmd = '{' \"fudic-language-server\", \"--stdio\" '}',\n  filetypes = '{' \"fudic\", \"fudapi\", \"fudspec\" '}',\n  root_markers = '{' \"fudic.json\", \"package.json\" '}',\n  before_init = function(params, config)\n    params.initializationOptions = '{'\n      typescript = '{' tsdk = config.root_dir .. \"/node_modules/typescript/lib\" '}',\n    '}'\n  end,\n'}')\nvim.lsp.enable(\"fudic\")",
-      "where": "src/routes/docs/editors/other.fud",
-      "at": 17
+      "at": 15
     },
     "15a1b10b": {
       "source": "En otro editor es lo mismo: la orden, los tipos de fichero y el <0>tsdk</0>.",
       "translation": "En otro editor es lo mismo: la orden, los tipos de fichero y el <0>tsdk</0>.",
       "where": "src/routes/docs/editors/other.fud",
-      "at": 18
+      "at": 16
     },
     "3cce85aa": {
       "source": "<0>El workbench</0>, que abre una vista al lado del editor (<1>El workbench</1>). Fuera de VS Code, los criterios se ejecutan con <2>fudic spec</2>.",
       "translation": "<0>El workbench</0>, que abre una vista al lado del editor (<1>El workbench</1>). Fuera de VS Code, los criterios se ejecutan con <2>fudic spec</2>.",
       "where": "src/routes/docs/editors/other.fud",
-      "at": 19
+      "at": 17
     },
     "8e29dd23": {
       "source": "<0>Las órdenes de los enlaces del <1>.fudapi</1></0>, como ver los tipos generados. En otros editores los enlaces también salen, pero las órdenes que lanzan son de la extensión.",
       "translation": "<0>Las órdenes de los enlaces del <1>.fudapi</1></0>, como ver los tipos generados. En otros editores los enlaces también salen, pero las órdenes que lanzan son de la extensión.",
       "where": "src/routes/docs/editors/other.fud",
-      "at": 20
+      "at": 18
     },
     "93931c14": {
       "source": "<0>El coloreado del fichero recién abierto</0>, antes de que responda el servidor, y la barra de estado.",
       "translation": "<0>El coloreado del fichero recién abierto</0>, antes de que responda el servidor, y la barra de estado.",
       "where": "src/routes/docs/editors/other.fud",
-      "at": 21
+      "at": 19
     },
     "49c1c847": {
       "source": "<0><1><template></1></0>: con <2>shadowrootmode</2>, el elemento con el que empieza cada componente, y el que lee el servidor.",
       "translation": "<0><1><template></1></0>: con <2>shadowrootmode</2>, el elemento con el que empieza cada componente, y el que lee el servidor.",
       "where": "src/routes/docs/editors/other.fud",
-      "at": 22
+      "at": 20
     },
     "7a84699d": {
       "source": "<0>Módulos de JavaScript</0>: lo que el servidor le enseña a TypeScript de cada <1>.fud</1>.",
       "translation": "<0>Módulos de JavaScript</0>: lo que el servidor le enseña a TypeScript de cada <1>.fud</1>.",
+      "where": "src/routes/docs/editors/other.fud",
+      "at": 21
+    },
+    "b44ec124": {
+      "source": "Snippets, órdenes y ajustes",
+      "translation": "Snippets, órdenes y ajustes",
+      "where": "src/routes/docs/editors/other.fud",
+      "at": 22
+    },
+    "254c5dd2": {
+      "source": "La CLI",
+      "translation": "La CLI",
       "where": "src/routes/docs/editors/other.fud",
       "at": 23
     }

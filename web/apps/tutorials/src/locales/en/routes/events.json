@@ -1,0 +1,250 @@
+{
+  "routes/events.fud": {
+    "0c483ece": {
+      "source": "Responder a un clic · Tutoriales de Fudic",
+      "translation": "Responding to a click · Fudic tutorials",
+      "where": "src/routes/events.fud",
+      "at": 0
+    },
+    "7068be16": {
+      "source": "Escucha eventos en un componente de Fudic con @click y @input, y lee el valor de un campo con $value, ya con su tipo.",
+      "translation": "Listen for events in a Fudic component with @click and @input, and read a field''s value with $value, already typed.",
+      "where": "src/routes/events.fud",
+      "at": 1
+    },
+    "487d5507": {
+      "source": "Un botón que cuenta sus clics y un campo que cuenta los caracteres que quedan.",
+      "translation": "A button that counts its clicks and a field that counts the characters left.",
+      "where": "src/routes/events.fud",
+      "at": 2
+    },
+    "9de1fbcb": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/events.fud",
+      "at": 3
+    },
+    "ddcc2d86": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/events.fud",
+      "at": 4
+    },
+    "3438b6a7": {
+      "source": "1. Crea la app",
+      "translation": "1. Create the app",
+      "where": "src/routes/events.fud",
+      "at": 5
+    },
+    "710a8e12": {
+      "source": "2. Genera el componente",
+      "translation": "2. Generate the component",
+      "where": "src/routes/events.fud",
+      "at": 6
+    },
+    "2269b176": {
+      "source": "3. Escucha un clic",
+      "translation": "3. Listen for a click",
+      "where": "src/routes/events.fud",
+      "at": 7
+    },
+    "f6e4f7b1": {
+      "source": "4. Lee el valor de un campo",
+      "translation": "4. Read a field''s value",
+      "where": "src/routes/events.fud",
+      "at": 8
+    },
+    "3cea318e": {
+      "source": "5. El valor llega con su tipo",
+      "translation": "5. The value arrives with its type",
+      "where": "src/routes/events.fud",
+      "at": 9
+    },
+    "e4ebd070": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/events.fud",
+      "at": 10
+    },
+    "2e63d753": {
+      "source": "Principiante",
+      "translation": "Beginner",
+      "where": "src/routes/events.fud",
+      "at": 11
+    },
+    "582e3dc2": {
+      "source": "Eventos",
+      "translation": "Events",
+      "where": "src/routes/events.fud",
+      "at": 12
+    },
+    "e858b195": {
+      "source": "Responder a un clic",
+      "translation": "Responding to a click",
+      "where": "src/routes/events.fud",
+      "at": 13
+    },
+    "9b8e0407": {
+      "source": "Haces un botón que cuenta sus clics y un campo que dice cuántos caracteres quedan. Los dos escuchan un evento con <0>@</0> delante de su nombre.",
+      "translation": "You build a button that counts its clicks and a field that shows how many characters are left. Both listen for an event with <0>@</0> in front of its name.",
+      "where": "src/routes/events.fud",
+      "at": 14
+    },
+    "f2545d5e": {
+      "source": "Conectar un evento con una función del componente, con <0>@click=@like</0>.",
+      "translation": "Connect an event to a component function, with <0>@click=@like</0>.",
+      "where": "src/routes/events.fud",
+      "at": 15
+    },
+    "19ab80a2": {
+      "source": "Pasarle a la función tus propios valores, entre ellos <0>$value</0>, el valor del campo.",
+      "translation": "Pass the function your own values, including <0>$value</0>, the field''s value.",
+      "where": "src/routes/events.fud",
+      "at": 16
+    },
+    "7a6445c2": {
+      "source": "Ver que el typecheck comprueba el tipo de ese valor.",
+      "translation": "See that the typecheck verifies the type of that value.",
+      "where": "src/routes/events.fud",
+      "at": 17
+    },
+    "d6dfc3ec": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/events.fud",
+      "at": 18
+    },
+    "66c883aa": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. Open <1>http://localhost:5173/</1> and keep the terminal in view. If this is your first time, <2>Your first app</2> explains each command.",
+      "where": "src/routes/events.fud",
+      "at": 19
+    },
+    "26fa409f": {
+      "source": "En otra terminal, dentro de <0>my-app</0>:",
+      "translation": "In another terminal, inside <0>my-app</0>:",
+      "where": "src/routes/events.fud",
+      "at": 20
+    },
+    "5a4d8ef5": {
+      "source": "La CLI crea <0><myapp-like></0> en <1>src/components/myapp-like/</1> y lo enlaza desde la página de inicio. Qué es cada fichero lo cuenta <2>Tu primer componente</2>.",
+      "translation": "The CLI creates <0><myapp-like></0> in <1>src/components/myapp-like/</1> and links it from the home page. <2>Your first component</2> explains what each file is.",
+      "where": "src/routes/events.fud",
+      "at": 21
+    },
+    "2740673d": {
+      "source": "Sustituye el contenido del componente por este:",
+      "translation": "Replace the content of the component with this:",
+      "where": "src/routes/events.fud",
+      "at": 22
+    },
+    "4707b656": {
+      "source": "Y escribe el tag debajo del título de la página:",
+      "translation": "And write the tag below the page title:",
+      "where": "src/routes/events.fud",
+      "at": 23
+    },
+    "8487d510": {
+      "source": "Pulsa el botón tres veces: dice Like (3).",
+      "translation": "Press the button three times: it reads Like (3).",
+      "where": "src/routes/events.fud",
+      "at": 24
+    },
+    "b92bd613": {
+      "source": "<0><1>@click=@like</1> conecta el evento <2>click</2> con la función <3>like</3>.</0> Vale cualquier evento del DOM con el mismo patrón: <4>@input</4>, <5>@keydown</5>, <6>@submit</6>…",
+      "translation": "<0><1>@click=@like</1> connects the <2>click</2> event to the <3>like</3> function.</0> Any DOM event works with the same pattern: <4>@input</4>, <5>@keydown</5>, <6>@submit</6>…",
+      "where": "src/routes/events.fud",
+      "at": 25
+    },
+    "1f616eba": {
+      "source": "<0>Con el nombre solo, la función recibe el evento.</0> Aquí es un <1><2>MouseEvent</2></1> estándar, y <3>currentTarget</3> es el botón.",
+      "translation": "<0>With just the name, the function receives the event.</0> Here it is a standard <1><2>MouseEvent</2></1>, and <3>currentTarget</3> is the button.",
+      "where": "src/routes/events.fud",
+      "at": 26
+    },
+    "2993fe7f": {
+      "source": "<0>La función es TypeScript completo.</0> Solo se ejecuta en el navegador, así que puede tocar el DOM. El servidor pinta el botón sin el <1>@click</1>, y el script del componente lo conecta al llegar.",
+      "translation": "<0>The function is full TypeScript.</0> It only runs in the browser, so it can touch the DOM. The server renders the button without the <1>@click</1>, and the component''s script wires it up when it arrives.",
+      "where": "src/routes/events.fud",
+      "at": 27
+    },
+    "5649270e": {
+      "source": "<0>El primer clic no se pierde.</0> Ese clic despierta el componente, que baja su script, y se cuenta en cuanto llega.",
+      "translation": "<0>The first click is not lost.</0> That click wakes up the component, which downloads its script, and the click is counted as soon as the script arrives.",
+      "where": "src/routes/events.fud",
+      "at": 28
+    },
+    "0dddcfcc": {
+      "source": "Añade un campo para un comentario de 40 caracteres como mucho, y un contador de los que quedan. El <0>@code</0> gana una variable y una función:",
+      "translation": "Add a field for a comment of at most 40 characters, and a counter for the characters left. The <0>@code</0> gains a variable and a function:",
+      "where": "src/routes/events.fud",
+      "at": 29
+    },
+    "5bfb55be": {
+      "source": "Escribe «Nice work» en el campo: el contador baja con cada tecla y se queda en 31.",
+      "translation": "Type \"Nice work\" in the field: the counter goes down with every keystroke and ends at 31.",
+      "where": "src/routes/events.fud",
+      "at": 30
+    },
+    "a29df593": {
+      "source": "<0><1>@count($value)</1> es una llamada con tus valores.</0> La función recibe lo que le pasas, no el evento. Si también lo quieres, <2>$event</2> es el evento: <3>@count($value, $event)</3>.",
+      "translation": "<0><1>@count($value)</1> is a call with your own values.</0> The function receives what you pass it, not the event. If you want the event as well, <2>$event</2> is the event: <3>@count($value, $event)</3>.",
+      "where": "src/routes/events.fud",
+      "at": 31
+    },
+    "dd85fec1": {
+      "source": "<0><1>$value</1> es el valor del campo.</0> Te ahorra escribir <2>(event.target as HTMLInputElement).value</2>.",
+      "translation": "<0><1>$value</1> is the field''s value.</0> It saves you from writing <2>(event.target as HTMLInputElement).value</2>.",
+      "where": "src/routes/events.fud",
+      "at": 32
+    },
+    "14dae2a9": {
+      "source": "<0><1>ref=\"@left\"</1> guarda el <2><output></2> en la variable <3>left</3></0>, y así la función puede escribir en él. Lo cuenta <4>Referencias con ref</4>.",
+      "translation": "<0><1>ref=\"@left\"</1> stores the <2><output></2> in the <3>left</3> variable</0>, so the function can write to it. <4>References with ref</4> explains this.",
+      "where": "src/routes/events.fud",
+      "at": 33
+    },
+    "5346e1ef": {
+      "source": "<0>$value</0> no es siempre un texto: depende del campo. Cambia el campo a uno de números:",
+      "translation": "<0>$value</0> is not always a string: it depends on the field. Change the field to a number field:",
+      "where": "src/routes/events.fud",
+      "at": 34
+    },
+    "4d69e2be": {
+      "source": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza:",
+      "translation": "When you save, the <0>fudic dev</0> terminal rejects it:",
+      "where": "src/routes/events.fud",
+      "at": 35
+    },
+    "aca99a97": {
+      "source": "En un campo de números, <0>$value</0> es un <1>number</1>, o <2>null</2> si está vacío, y <3>count</3> espera un <4>string</4>. En una casilla de verificación es un <5>boolean</5>. El editor subraya el mismo error. Quita el <6>type=\"number\"</6> y el componente vuelve a funcionar.",
+      "translation": "In a number field, <0>$value</0> is a <1>number</1>, or <2>null</2> when empty, and <3>count</3> expects a <4>string</4>. In a checkbox it is a <5>boolean</5>. The editor underlines the same error. Remove the <6>type=\"number\"</6> and the component works again.",
+      "where": "src/routes/events.fud",
+      "at": 36
+    },
+    "6f9f36f6": {
+      "source": "Todo lo que admite un manejador está en <0>Eventos</0>, y <1>$value</1>, en su apartado <2>$value: el valor del control</2>.",
+      "translation": "Everything a handler accepts is covered in <0>Events</0>, and <1>$value</1> in its section <2>$value: the control''s value</2>.",
+      "where": "src/routes/events.fud",
+      "at": 37
+    },
+    "99e43f59": {
+      "source": "El proyecto terminado está en <0>la solución de Responder a un clic, en GitHub</0>. Compara tu <1>myapp-like.fud</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to Responding to a click on GitHub</0>. Compare your <1>myapp-like.fud</1> with theirs.",
+      "where": "src/routes/events.fud",
+      "at": 38
+    },
+    "45ed9f26": {
+      "source": "URLs en atributos",
+      "translation": "URLs in attributes",
+      "where": "src/routes/events.fud",
+      "at": 39
+    },
+    "9055ce2e": {
+      "source": "Delegación de eventos",
+      "translation": "Event delegation",
+      "where": "src/routes/events.fud",
+      "at": 40
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "routes/showcase.fud": {
+    "62394384": {
+      "source": "Escribes los casos de una insignia una sola vez, y de ellos salen una página que los enseña todos y los criterios que los prueban.",
+      "translation": "Escribes los casos de una insignia una sola vez, y de ellos salen una página que los enseña todos y los criterios que los prueban.",
+      "where": "src/routes/showcase.fud",
+      "at": 13
+    },
+    "1b1f1eae": {
+      "source": "Un showcase de cada componente · Tutoriales de Fudic",
+      "translation": "Un showcase de cada componente · Tutoriales de Fudic",
+      "where": "src/routes/showcase.fud",
+      "at": 0
+    },
+    "193604b6": {
+      "source": "Escribe los casos de un componente en su fixture y genera con fudic g showcase una página que los enseña todos. Los criterios del .fudspec usan esos mismos casos.",
+      "translation": "Escribe los casos de un componente en su fixture y genera con fudic g showcase una página que los enseña todos. Los criterios del .fudspec usan esos mismos casos.",
+      "where": "src/routes/showcase.fud",
+      "at": 1
+    },
+    "6dd2f04f": {
+      "source": "Un fixture con los casos, una página que los enseña y criterios que los prueban.",
+      "translation": "Un fixture con los casos, una página que los enseña y criterios que los prueban.",
+      "where": "src/routes/showcase.fud",
+      "at": 2
+    },
+    "93fdccef": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/showcase.fud",
+      "at": 3
+    },
+    "3859aae4": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/showcase.fud",
+      "at": 4
+    },
+    "038a5224": {
+      "source": "1. Escribe los casos del componente",
+      "translation": "1. Escribe los casos del componente",
+      "where": "src/routes/showcase.fud",
+      "at": 5
+    },
+    "e5ce7d27": {
+      "source": "2. Genera el showcase",
+      "translation": "2. Genera el showcase",
+      "where": "src/routes/showcase.fud",
+      "at": 6
+    },
+    "2de60628": {
+      "source": "3. Prueba cada caso",
+      "translation": "3. Prueba cada caso",
+      "where": "src/routes/showcase.fud",
+      "at": 7
+    },
+    "58a49830": {
+      "source": "4. Añade un caso",
+      "translation": "4. Añade un caso",
+      "where": "src/routes/showcase.fud",
+      "at": 8
+    },
+    "c656f717": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/showcase.fud",
+      "at": 9
+    },
+    "8ed0e8b6": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/showcase.fud",
+      "at": 10
+    },
+    "18ec3aa5": {
+      "source": "Tests",
+      "translation": "Tests",
+      "where": "src/routes/showcase.fud",
+      "at": 11
+    },
+    "456a5fb4": {
+      "source": "Un showcase de cada componente",
+      "translation": "Un showcase de cada componente",
+      "where": "src/routes/showcase.fud",
+      "at": 12
+    },
+    "bb90c7c1": {
+      "source": "Escribir los casos de un componente en su fixture.",
+      "translation": "Escribir los casos de un componente en su fixture.",
+      "where": "src/routes/showcase.fud",
+      "at": 14
+    },
+    "8b0df34e": {
+      "source": "Generar con <0>fudic g showcase</0> una página con cada caso.",
+      "translation": "Generar con <0>fudic g showcase</0> una página con cada caso.",
+      "where": "src/routes/showcase.fud",
+      "at": 15
+    },
+    "19a136b2": {
+      "source": "Usar esos mismos casos en los criterios del <0>.fudspec</0>.",
+      "translation": "Usar esos mismos casos en los criterios del <0>.fudspec</0>.",
+      "where": "src/routes/showcase.fud",
+      "at": 16
+    },
+    "8f67849f": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/showcase.fud",
+      "at": 17
+    },
+    "7cdf4fd3": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Escribe una insignia con un texto y un tono:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Escribe una insignia con un texto y un tono:",
+      "where": "src/routes/showcase.fud",
+      "at": 18
+    },
+    "4dacc012": {
+      "source": "El fixture es el fichero con los casos del componente: cada caso tiene un nombre y las props con las que se monta. La CLI lo dejó con <0>base</0>. Añade un caso de aviso:",
+      "translation": "El fixture es el fichero con los casos del componente: cada caso tiene un nombre y las props con las que se monta. La CLI lo dejó con <0>base</0>. Añade un caso de aviso:",
+      "where": "src/routes/showcase.fud",
+      "at": 19
+    },
+    "14bc619e": {
+      "source": "El test que dejó la CLI monta la insignia sin props, y ahora <0>text</0> es obligatoria. Dale el caso <1>base</1> del fixture:",
+      "translation": "El test que dejó la CLI monta la insignia sin props, y ahora <0>text</0> es obligatoria. Dale el caso <1>base</1> del fixture:",
+      "where": "src/routes/showcase.fud",
+      "at": 20
+    },
+    "6cff03b3": {
+      "source": "Un showcase es una página por componente con un bloque por caso, y un índice que las enlaza. Arranca <0>npx fudic dev</0> y abre <1>/showcase/myapp-badge</1>. Verás dos bloques, <2>base</2> con la insignia azul «New» y <3>warning</3> con la amarilla «Few left».",
+      "translation": "Un showcase es una página por componente con un bloque por caso, y un índice que las enlaza. Arranca <0>npx fudic dev</0> y abre <1>/showcase/myapp-badge</1>. Verás dos bloques, <2>base</2> con la insignia azul «New» y <3>warning</3> con la amarilla «Few left».",
+      "where": "src/routes/showcase.fud",
+      "at": 21
+    },
+    "718e4b63": {
+      "source": "La página generada importa el fixture y monta el componente con cada caso. Empieza con un aviso:",
+      "translation": "La página generada importa el fixture y monta el componente con cada caso. Empieza con un aviso:",
+      "where": "src/routes/showcase.fud",
+      "at": 22
+    },
+    "19e83cce": {
+      "source": "Los criterios del <0>.fudspec</0> montan el componente con los mismos casos: <1>props warning</1> es el caso <2>warning</2> del fixture. Cambia el criterio que dejó la CLI por estos dos:",
+      "translation": "Los criterios del <0>.fudspec</0> montan el componente con los mismos casos: <1>props warning</1> es el caso <2>warning</2> del fixture. Cambia el criterio que dejó la CLI por estos dos:",
+      "where": "src/routes/showcase.fud",
+      "at": 23
+    },
+    "33ee1af3": {
+      "source": "Lo que ves en el showcase es exactamente lo que prueban los criterios, porque salen del mismo fichero.",
+      "translation": "Lo que ves en el showcase es exactamente lo que prueban los criterios, porque salen del mismo fichero.",
+      "where": "src/routes/showcase.fud",
+      "at": 24
+    },
+    "1f33f536": {
+      "source": "El showcase no se entera por su cuenta, ni con <0>fudic dev</0> en marcha. Vuelve a generarlo:",
+      "translation": "El showcase no se entera por su cuenta, ni con <0>fudic dev</0> en marcha. Vuelve a generarlo:",
+      "where": "src/routes/showcase.fud",
+      "at": 25
+    },
+    "1340566d": {
+      "source": "Recarga <0>/showcase/myapp-badge</0> y sale el bloque <1>sold-out</1>. Pruébalo con un criterio más:",
+      "translation": "Recarga <0>/showcase/myapp-badge</0> y sale el bloque <1>sold-out</1>. Pruébalo con un criterio más:",
+      "where": "src/routes/showcase.fud",
+      "at": 26
+    },
+    "1bd58561": {
+      "source": "El workbench del editor usa el mismo fixture para enseñar el componente mientras lo escribes. Lo cuenta <0>El workbench</0>.",
+      "translation": "El workbench del editor usa el mismo fixture para enseñar el componente mientras lo escribes. Lo cuenta <0>El workbench</0>.",
+      "where": "src/routes/showcase.fud",
+      "at": 27
+    },
+    "caaa605a": {
+      "source": "El proyecto terminado está en <0>la solución de Un showcase de cada componente, en GitHub</0>.",
+      "translation": "El proyecto terminado está en <0>la solución de Un showcase de cada componente, en GitHub</0>.",
+      "where": "src/routes/showcase.fud",
+      "at": 28
+    },
+    "59a3748b": {
+      "source": "Tu primer paso propio en un .fudspec",
+      "translation": "Tu primer paso propio en un .fudspec",
+      "where": "src/routes/showcase.fud",
+      "at": 29
+    },
+    "708f48c0": {
+      "source": "Un flujo entre páginas",
+      "translation": "Un flujo entre páginas",
+      "where": "src/routes/showcase.fud",
+      "at": 30
+    }
+  }
+}

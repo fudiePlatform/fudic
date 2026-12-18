@@ -108,9 +108,9 @@
       "where": "src/routes/docs/i18n/urls.fud",
       "at": 17
     },
-    "e84947b6": {
-      "source": "Un enlace que empieza por <0>/</0> recibe el prefijo de la página en que está. En una página en inglés, <1><a href=\"/about\"></1> va a <2>/en/about</2>, así que los enlaces se escriben una vez para todos los idiomas.",
-      "translation": "Un enlace que empieza por <0>/</0> recibe el prefijo de la página en que está. En una página en inglés, <1><a href=\"/about\"></1> va a <2>/en/about</2>, así que los enlaces se escriben una vez para todos los idiomas.",
+    "3761b375": {
+      "source": "Un enlace que empieza por <0>/</0> recibe el prefijo de la página en que está. En una página en inglés, <1><a href=\"/about\"></1> va a <2>/en/about</2>, así que los enlaces se escriben una vez para todos los idiomas. Un enlace absoluto al <3>site</3> de la app, como <4>https://example.com/about</4>, lo recibe igual.",
+      "translation": "Un enlace que empieza por <0>/</0> recibe el prefijo de la página en que está. En una página en inglés, <1><a href=\"/about\"></1> va a <2>/en/about</2>, así que los enlaces se escriben una vez para todos los idiomas. Un enlace absoluto al <3>site</3> de la app, como <4>https://example.com/about</4>, lo recibe igual.",
       "where": "src/routes/docs/i18n/urls.fud",
       "at": 18
     },
@@ -168,77 +168,95 @@
       "where": "src/routes/docs/i18n/urls.fud",
       "at": 27
     },
+    "edf86627": {
+      "source": "<0>La página no escribe su <1>canonical</1></0>: el de Fudic ya lleva el idioma, y dos se contradicen.",
+      "translation": "<0>La página no escribe su <1>canonical</1></0>: el de Fudic ya lleva el idioma, y dos se contradicen.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 28
+    },
+    "bbb2dca2": {
+      "source": "Lo que comparte un enlace, como el <0>og:url</0> de Open Graph, es una <1><meta></1> que el estándar HTML no conoce. Si su nombre está en la lista <2>url</2> del <3>i18nMeta</3> de <4>fudic.json</4>, su URL recibe el idioma como un enlace:",
+      "translation": "Lo que comparte un enlace, como el <0>og:url</0> de Open Graph, es una <1><meta></1> que el estándar HTML no conoce. Si su nombre está en la lista <2>url</2> del <3>i18nMeta</3> de <4>fudic.json</4>, su URL recibe el idioma como un enlace:",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 29
+    },
+    "ff8b01ab": {
+      "source": "En la página en inglés, Fudic escribe <0>https://example.com/en/about</0>. Una URL absoluta recibe el idioma si es del <1>site</1> de la app; una de otro origen se queda como está.",
+      "translation": "En la página en inglés, Fudic escribe <0>https://example.com/en/about</0>. Una URL absoluta recibe el idioma si es del <1>site</1> de la app; una de otro origen se queda como está.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 30
+    },
     "018dc685": {
       "source": "Un criterio del <0>.fudspec</0> puede decir qué idioma habla el navegador, con <1>locale</1>. El workbench lo ejecuta en un navegador de verdad, así que se prueba la redirección real:",
       "translation": "Un criterio del <0>.fudspec</0> puede decir qué idioma habla el navegador, con <1>locale</1>. El workbench lo ejecuta en un navegador de verdad, así que se prueba la redirección real:",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 28
+      "at": 31
     },
     "f9e7914a": {
       "source": "<0>fudic spec</0> lo ejecuta junto al resto de criterios, y en VS Code el workbench (Ctrl+K V) lo repite en cada guardado.",
       "translation": "<0>fudic spec</0> lo ejecuta junto al resto de criterios, y en VS Code el workbench (Ctrl+K V) lo repite en cada guardado.",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 29
+      "at": 32
     },
     "469c9af8": {
       "source": "<0>No reciben prefijo</0> los enlaces que empiezan por <1>//</1> o por <2>/_fudic/</2>, ni los que acaban en un fichero, como <3>/guide.pdf</3>. Un <4>action</4> de <5><form></5> sigue la misma regla que un enlace.",
       "translation": "<0>No reciben prefijo</0> los enlaces que empiezan por <1>//</1> o por <2>/_fudic/</2>, ni los que acaban en un fichero, como <3>/guide.pdf</3>. Un <4>action</4> de <5><form></5> sigue la misma regla que un enlace.",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 30
+      "at": 33
     },
     "d5b1a4c6": {
       "source": "<0><1>paths()</1> se llama una vez por idioma</0>, y puede devolver slugs distintos en cada uno leyendo <2>locale</2> (<3>El contenido de los datos</3>).",
       "translation": "<0><1>paths()</1> se llama una vez por idioma</0>, y puede devolver slugs distintos en cada uno leyendo <2>locale</2> (<3>El contenido de los datos</3>).",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 31
+      "at": 34
     },
     "9835fe27": {
       "source": "<0>La página de error también existe por idioma</0>, y una página que falla pinta la de su idioma (<1>La página de error</1>).",
       "translation": "<0>La página de error también existe por idioma</0>, y una página que falla pinta la de su idioma (<1>La página de error</1>).",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 32
+      "at": 35
     },
     "adf13a23": {
       "source": "<0>Si hay dos idiomas o más y falta <1>site</1></0>, el build se detiene con <2><3>FUD1027</3></2>.",
       "translation": "<0>Si hay dos idiomas o más y falta <1>site</1></0>, el build se detiene con <2><3>FUD1027</3></2>.",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 33
+      "at": 36
     },
     "743a5b60": {
       "source": "<0><1>Accept-Language</1></0>: los idiomas que prefiere el navegador.",
       "translation": "<0><1>Accept-Language</1></0>: los idiomas que prefiere el navegador.",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 34
+      "at": 37
     },
     "36affe76": {
       "source": "<0><1>lang</1></0>: el idioma de la página.",
       "translation": "<0><1>lang</1></0>: el idioma de la página.",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 35
+      "at": 38
     },
     "39b04271": {
       "source": "<0><1>dir</1></0>: la dirección del texto.",
       "translation": "<0><1>dir</1></0>: la dirección del texto.",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 36
+      "at": 39
     },
     "f98af38b": {
       "source": "<0><1>rel=\"alternate\"</1></0>: otra versión de la página, con <2>hreflang</2>.",
       "translation": "<0><1>rel=\"alternate\"</1></0>: otra versión de la página, con <2>hreflang</2>.",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 37
+      "at": 40
     },
     "0a40d04a": {
       "source": "Los catálogos",
       "translation": "Los catálogos",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 38
+      "at": 41
     },
     "0d07aa10": {
       "source": "Servicios",
       "translation": "Servicios",
       "where": "src/routes/docs/i18n/urls.fud",
-      "at": 39
+      "at": 42
     }
   }
 }

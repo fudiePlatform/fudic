@@ -1,0 +1,214 @@
+{
+  "routes/cloudflare.fud": {
+    "16693017": {
+      "source": "El destino queda en <0>fudic.json</0>, en <1>\"deploy\": '{' \"target\": \"cloudflare\" '}'</1>. <2>Wrangler</2> es la CLI de Cloudflare, y Fudic la usa por debajo. El fichero <3>wrangler.jsonc</3> es tuyo, para lo que es de tu cuenta, como un dominio o tus variables:",
+      "translation": "El destino queda en <0>fudic.json</0>, en <1>\"deploy\": '{' \"target\": \"cloudflare\" '}'</1>. <2>Wrangler</2> es la CLI de Cloudflare, y Fudic la usa por debajo. El fichero <3>wrangler.jsonc</3> es tuyo, para lo que es de tu cuenta, como un dominio o tus variables:",
+      "where": "src/routes/cloudflare.fud",
+      "at": 20
+    },
+    "74581460": {
+      "source": "Publicar en Cloudflare · Tutoriales de Fudic",
+      "translation": "Publicar en Cloudflare · Tutoriales de Fudic",
+      "where": "src/routes/cloudflare.fud",
+      "at": 0
+    },
+    "f5c31ecd": {
+      "source": "Prepara una app de Fudic para Cloudflare con fudic add cloudflare, pruébala en local como la serviría Cloudflare con fudic preview y publícala con fudic deploy.",
+      "translation": "Prepara una app de Fudic para Cloudflare con fudic add cloudflare, pruébala en local como la serviría Cloudflare con fudic preview y publícala con fudic deploy.",
+      "where": "src/routes/cloudflare.fud",
+      "at": 1
+    },
+    "5ff13127": {
+      "source": "Una app nueva, publicada en Cloudflare con tres comandos de la CLI.",
+      "translation": "Una app nueva, publicada en Cloudflare con tres comandos de la CLI.",
+      "where": "src/routes/cloudflare.fud",
+      "at": 2
+    },
+    "ee2f0500": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/cloudflare.fud",
+      "at": 3
+    },
+    "7fb79313": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/cloudflare.fud",
+      "at": 4
+    },
+    "d1aef3cf": {
+      "source": "1. Añade Cloudflare",
+      "translation": "1. Añade Cloudflare",
+      "where": "src/routes/cloudflare.fud",
+      "at": 5
+    },
+    "33ba8ded": {
+      "source": "2. Construye",
+      "translation": "2. Construye",
+      "where": "src/routes/cloudflare.fud",
+      "at": 6
+    },
+    "50fff7c3": {
+      "source": "3. Pruébala como en Cloudflare",
+      "translation": "3. Pruébala como en Cloudflare",
+      "where": "src/routes/cloudflare.fud",
+      "at": 7
+    },
+    "56d6da40": {
+      "source": "4. Publica",
+      "translation": "4. Publica",
+      "where": "src/routes/cloudflare.fud",
+      "at": 8
+    },
+    "987da12e": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/cloudflare.fud",
+      "at": 9
+    },
+    "f4b80a32": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/cloudflare.fud",
+      "at": 10
+    },
+    "fcca007e": {
+      "source": "Proyecto y build",
+      "translation": "Proyecto y build",
+      "where": "src/routes/cloudflare.fud",
+      "at": 11
+    },
+    "92cb3922": {
+      "source": "Publicar en Cloudflare",
+      "translation": "Publicar en Cloudflare",
+      "where": "src/routes/cloudflare.fud",
+      "at": 12
+    },
+    "daafcd5e": {
+      "source": "Preparas una app nueva para Cloudflare, la pruebas en tu máquina tal como la serviría Cloudflare y la publicas con un comando.",
+      "translation": "Preparas una app nueva para Cloudflare, la pruebas en tu máquina tal como la serviría Cloudflare y la publicas con un comando.",
+      "where": "src/routes/cloudflare.fud",
+      "at": 13
+    },
+    "5db91efc": {
+      "source": "Elegir Cloudflare como destino de una app con <0>fudic add</0>.",
+      "translation": "Elegir Cloudflare como destino de una app con <0>fudic add</0>.",
+      "where": "src/routes/cloudflare.fud",
+      "at": 14
+    },
+    "1791b540": {
+      "source": "Ver qué deja el build: páginas terminadas y un Worker para lo demás.",
+      "translation": "Ver qué deja el build: páginas terminadas y un Worker para lo demás.",
+      "where": "src/routes/cloudflare.fud",
+      "at": 15
+    },
+    "fb184ec0": {
+      "source": "Probarla en local con <0>fudic preview</0> y publicarla con <1>fudic deploy</1>.",
+      "translation": "Probarla en local con <0>fudic preview</0> y publicarla con <1>fudic deploy</1>.",
+      "where": "src/routes/cloudflare.fud",
+      "at": 16
+    },
+    "e4970767": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y una cuenta de Cloudflare; el plan gratuito basta.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y una cuenta de Cloudflare; el plan gratuito basta.",
+      "where": "src/routes/cloudflare.fud",
+      "at": 17
+    },
+    "322449bb": {
+      "source": "Crea una app y dile que se publica en Cloudflare:",
+      "translation": "Crea una app y dile que se publica en Cloudflare:",
+      "where": "src/routes/cloudflare.fud",
+      "at": 18
+    },
+    "e081c389": {
+      "source": "La CLI cuenta lo que ha cambiado:",
+      "translation": "La CLI cuenta lo que ha cambiado:",
+      "where": "src/routes/cloudflare.fud",
+      "at": 19
+    },
+    "ffb0815a": {
+      "source": "Después del build de siempre, la CLI prepara la app para Cloudflare:",
+      "translation": "Después del build de siempre, la CLI prepara la app para Cloudflare:",
+      "where": "src/routes/cloudflare.fud",
+      "at": 21
+    },
+    "ca1b86e0": {
+      "source": "La portada se pinta en el build, así que sale terminada en <0>dist/index.html</0>, con su CSP en un <1><meta></1> al principio del <2><head></2>. Esa página no necesita servidor: Cloudflare la sirve como un fichero, igual que los scripts y la fuente. Lo que se pinta en cada petición va al Worker, el servidor de Cloudflare, en <3>.fudic/cloudflare/my-app/worker.mjs</3>. El build también escribe <4>worker-configuration.d.ts</4>, los tipos de tu <5>wrangler.jsonc</5>. Cómo se reparte una app entre ficheros y servidor está en <6>Publicar una app</6>.",
+      "translation": "La portada se pinta en el build, así que sale terminada en <0>dist/index.html</0>, con su CSP en un <1><meta></1> al principio del <2><head></2>. Esa página no necesita servidor: Cloudflare la sirve como un fichero, igual que los scripts y la fuente. Lo que se pinta en cada petición va al Worker, el servidor de Cloudflare, en <3>.fudic/cloudflare/my-app/worker.mjs</3>. El build también escribe <4>worker-configuration.d.ts</4>, los tipos de tu <5>wrangler.jsonc</5>. Cómo se reparte una app entre ficheros y servidor está en <6>Publicar una app</6>.",
+      "where": "src/routes/cloudflare.fud",
+      "at": 22
+    },
+    "146c6d45": {
+      "source": "La preview sirve lo preparado con Wrangler en tu máquina, como lo serviría Cloudflare:",
+      "translation": "La preview sirve lo preparado con Wrangler en tu máquina, como lo serviría Cloudflare:",
+      "where": "src/routes/cloudflare.fud",
+      "at": 23
+    },
+    "90ed5fd2": {
+      "source": "En otra terminal, pide las cabeceras de la portada:",
+      "translation": "En otra terminal, pide las cabeceras de la portada:",
+      "where": "src/routes/cloudflare.fud",
+      "at": 24
+    },
+    "acda234d": {
+      "source": "Entre ellas están estas:",
+      "translation": "Entre ellas están estas:",
+      "where": "src/routes/cloudflare.fud",
+      "at": 25
+    },
+    "ac90b540": {
+      "source": "La CSP completa va en el <0><meta></0> de la página. La de la cabecera es corta y estricta, con lo que un <1><meta></1> no puede decir, como <2>frame-ancestors</2>. El navegador cumple las dos. El <3>etag</3> es la huella de la página. Pídela otra vez con ella, como hace el navegador al volver:",
+      "translation": "La CSP completa va en el <0><meta></0> de la página. La de la cabecera es corta y estricta, con lo que un <1><meta></1> no puede decir, como <2>frame-ancestors</2>. El navegador cumple las dos. El <3>etag</3> es la huella de la página. Pídela otra vez con ella, como hace el navegador al volver:",
+      "where": "src/routes/cloudflare.fud",
+      "at": 26
+    },
+    "f90c79b3": {
+      "source": "Un <0>304</0> no lleva cuerpo: el navegador usa la copia que ya tiene. Para la preview con Ctrl+C. Las dos CSP están explicadas en <1>La CSP</1>.",
+      "translation": "Un <0>304</0> no lleva cuerpo: el navegador usa la copia que ya tiene. Para la preview con Ctrl+C. Las dos CSP están explicadas en <1>La CSP</1>.",
+      "where": "src/routes/cloudflare.fud",
+      "at": 27
+    },
+    "9b24f4a8": {
+      "source": "Entra en tu cuenta de Cloudflare. Wrangler abre el navegador para que lo autorices:",
+      "translation": "Entra en tu cuenta de Cloudflare. Wrangler abre el navegador para que lo autorices:",
+      "where": "src/routes/cloudflare.fud",
+      "at": 28
+    },
+    "ab093812": {
+      "source": "Antes de publicar, mira qué se publicaría:",
+      "translation": "Antes de publicar, mira qué se publicaría:",
+      "where": "src/routes/cloudflare.fud",
+      "at": 29
+    },
+    "218f0faa": {
+      "source": "La app se publica como un Worker que se llama como ella, con sus 20 ficheros. Publícala:",
+      "translation": "La app se publica como un Worker que se llama como ella, con sus 20 ficheros. Publícala:",
+      "where": "src/routes/cloudflare.fud",
+      "at": 30
+    },
+    "1351a8a3": {
+      "source": "La CLI construye, publica con Wrangler y termina con la URL de tu app en <0>workers.dev</0>. Ábrela: es la misma portada de la preview. Para servirla en tu dominio, para el secreto de las sesiones y para los límites del plan gratuito, sigue con <1>Cloudflare</1>. Las opciones del comando están en <2><3>fudic deploy</3></2>.",
+      "translation": "La CLI construye, publica con Wrangler y termina con la URL de tu app en <0>workers.dev</0>. Ábrela: es la misma portada de la preview. Para servirla en tu dominio, para el secreto de las sesiones y para los límites del plan gratuito, sigue con <1>Cloudflare</1>. Las opciones del comando están en <2><3>fudic deploy</3></2>.",
+      "where": "src/routes/cloudflare.fud",
+      "at": 31
+    },
+    "46eec387": {
+      "source": "El proyecto terminado está en <0>la solución de Publicar en Cloudflare, en GitHub</0>. Compara tu <1>fudic.json</1> y tu <2>wrangler.jsonc</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Publicar en Cloudflare, en GitHub</0>. Compara tu <1>fudic.json</1> y tu <2>wrangler.jsonc</2> con los suyos.",
+      "where": "src/routes/cloudflare.fud",
+      "at": 32
+    },
+    "771a2abb": {
+      "source": "Baseline: qué navegadores soportas",
+      "translation": "Baseline: qué navegadores soportas",
+      "where": "src/routes/cloudflare.fud",
+      "at": 33
+    },
+    "4fa7385d": {
+      "source": "Dos apps y una librería",
+      "translation": "Dos apps y una librería",
+      "where": "src/routes/cloudflare.fud",
+      "at": 34
+    }
+  }
+}

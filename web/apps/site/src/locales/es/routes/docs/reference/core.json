@@ -1,11 +1,5 @@
 {
   "routes/docs/reference/core.fud": {
-    "12799487": {
-      "source": "date(options: Intl.DateTimeFormatOptions & '{' timeZone: string '}'): Pipe<Date | number>",
-      "translation": "date(options: Intl.DateTimeFormatOptions & '{' timeZone: string '}'): Pipe<Date | number>",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 83
-    },
     "97005483": {
       "source": "@fudic/core",
       "translation": "@fudic/core",
@@ -84,611 +78,449 @@
       "where": "src/routes/docs/reference/core.fud",
       "at": 12
     },
-    "b5e0bf82": {
-      "source": "import '{' signal, computed, effect, task '}' from \"@fudic/core\";",
-      "translation": "import '{' signal, computed, effect, task '}' from \"@fudic/core\";",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 13
-    },
     "50d1f039": {
       "source": "signal",
       "translation": "signal",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 14
-    },
-    "025eea5a": {
-      "source": "signal<T>(initial: T): Signal<T>",
-      "translation": "signal<T>(initial: T): Signal<T>",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 15
+      "at": 13
     },
     "e530e55a": {
       "source": "Un valor reactivo. El servidor pinta cada signal con su <0>initial</0>. En el navegador, todo lo que lo lee se actualiza cuando el signal cambia. Guía: <1>Reactividad</1>.",
       "translation": "Un valor reactivo. El servidor pinta cada signal con su <0>initial</0>. En el navegador, todo lo que lo lee se actualiza cuando el signal cambia. Guía: <1>Reactividad</1>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 16
+      "at": 14
     },
     "8e1db41d": {
       "source": "<0><1>count()</1></0> lo lee. Dentro de un <2>effect</2> o un <3>computed</3>, la lectura queda registrada como dependencia.",
       "translation": "<0><1>count()</1></0> lo lee. Dentro de un <2>effect</2> o un <3>computed</3>, la lectura queda registrada como dependencia.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 17
+      "at": 15
     },
     "09a74d85": {
       "source": "<0><1>count.set(v)</1></0> lo escribe. Solo avisa si el valor nuevo es distinto según <2><3>Object.is</3></2>.",
       "translation": "<0><1>count.set(v)</1></0> lo escribe. Solo avisa si el valor nuevo es distinto según <2><3>Object.is</3></2>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 18
+      "at": 16
     },
     "575eb7f1": {
       "source": "No tiene más miembros. Para leer sin registrar la dependencia, usa <0><1>untrack</1></0>.",
       "translation": "No tiene más miembros. Para leer sin registrar la dependencia, usa <0><1>untrack</1></0>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 19
+      "at": 17
     },
     "74b1d7cc": {
       "source": "computed",
       "translation": "computed",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 20
-    },
-    "50fc00da": {
-      "source": "computed<T>(fn: () => T): Computed<T>",
-      "translation": "computed<T>(fn: () => T): Computed<T>",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 21
+      "at": 18
     },
     "090cbdfb": {
       "source": "Un valor derivado. Se calcula al leerlo, y solo si cambió alguna de las fuentes que leyó la última vez. Un <0>computed</0> que nadie lee no se ejecuta nunca. No hay que liberarlo. Guía: <1>Reactividad</1>.",
       "translation": "Un valor derivado. Se calcula al leerlo, y solo si cambió alguna de las fuentes que leyó la última vez. Un <0>computed</0> que nadie lee no se ejecuta nunca. No hay que liberarlo. Guía: <1>Reactividad</1>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 22
-    },
-    "2b780f6f": {
-      "source": "const double = computed(() => value() * 2);",
-      "translation": "const double = computed(() => value() * 2);",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 23
+      "at": 19
     },
     "fedece62": {
       "source": "Su único miembro es la lectura, <0>double()</0>. Si el resultado no cambia, quien depende de él no se entera.",
       "translation": "Su único miembro es la lectura, <0>double()</0>. Si el resultado no cambia, quien depende de él no se entera.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 24
+      "at": 20
     },
     "ea09f91e": {
       "source": "Readable",
       "translation": "Readable",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 25
-    },
-    "e2406538": {
-      "source": "type Readable<T> = () => T",
-      "translation": "type Readable<T> = () => T",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 26
+      "at": 21
     },
     "876bebd2": {
       "source": "Cualquier cosa que se lee de forma reactiva: un <0>signal</0> o un <1>computed</1>. Es el tipo de las dependencias de <2>effect</2> y de cada lectura de un <3>Task</3>.",
       "translation": "Cualquier cosa que se lee de forma reactiva: un <0>signal</0> o un <1>computed</1>. Es el tipo de las dependencias de <2>effect</2> y de cada lectura de un <3>Task</3>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 27
+      "at": 22
     },
     "938f49b8": {
       "source": "batch",
       "translation": "batch",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 28
-    },
-    "ab8241eb": {
-      "source": "batch<T>(fn: () => T): T",
-      "translation": "batch<T>(fn: () => T): T",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 29
+      "at": 23
     },
     "f3137218": {
       "source": "Agrupa varias escrituras: quien depende de ellas se ejecuta una vez, al salir del <0>batch</0> más externo. Dentro del <1>batch</1>, las lecturas ya ven los valores nuevos. Aunque <2>fn</2> lance, quien depende de esas escrituras recibe el aviso igual. Devuelve lo que devuelve <3>fn</3>. Guía: <4>Reactividad</4>.",
       "translation": "Agrupa varias escrituras: quien depende de ellas se ejecuta una vez, al salir del <0>batch</0> más externo. Dentro del <1>batch</1>, las lecturas ya ven los valores nuevos. Aunque <2>fn</2> lance, quien depende de esas escrituras recibe el aviso igual. Devuelve lo que devuelve <3>fn</3>. Guía: <4>Reactividad</4>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 30
-    },
-    "c9f4e81c": {
-      "source": "batch(() => '{'\n  first.set(\"Ada\");\n  last.set(\"Lovelace\");\n'}');",
-      "translation": "batch(() => '{'\n  first.set(\"Ada\");\n  last.set(\"Lovelace\");\n'}');",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 31
+      "at": 24
     },
     "6eec190f": {
       "source": "untrack",
       "translation": "untrack",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 32
-    },
-    "bea37773": {
-      "source": "untrack<T>(fn: () => T): T",
-      "translation": "untrack<T>(fn: () => T): T",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 33
+      "at": 25
     },
     "58a1dc58": {
       "source": "Ejecuta <0>fn</0> sin registrar lo que lee como dependencia. Devuelve lo que devuelve <1>fn</1>.",
       "translation": "Ejecuta <0>fn</0> sin registrar lo que lee como dependencia. Devuelve lo que devuelve <1>fn</1>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 34
-    },
-    "cc422602": {
-      "source": "effect(() => log(a() + untrack(() => b())));   // re-runs when a changes, not b",
-      "translation": "effect(() => log(a() + untrack(() => b())));   // re-runs when a changes, not b",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 35
+      "at": 26
     },
     "d7e65c61": {
       "source": "effect",
       "translation": "effect",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 36
-    },
-    "86f5abc1": {
-      "source": "effect(fn: () => void | Cleanup, deps?: readonly Readable<unknown>[]): () => void",
-      "translation": "effect(fn: () => void | Cleanup, deps?: readonly Readable<unknown>[]): () => void",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 37
+      "at": 27
     },
     "d8ae3265": {
       "source": "Ejecuta <0>fn</0> en el navegador nada más crearse, y otra vez cada vez que cambia algo de lo que depende. El servidor nunca lo ejecuta. Guía: <1>Reactividad</1>.",
       "translation": "Ejecuta <0>fn</0> en el navegador nada más crearse, y otra vez cada vez que cambia algo de lo que depende. El servidor nunca lo ejecuta. Guía: <1>Reactividad</1>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 38
+      "at": 28
     },
     "06a7b29f": {
       "source": "<0><1>fn</1></0> puede devolver una función de limpieza, que se ejecuta antes de cada repetición y al final.",
       "translation": "<0><1>fn</1></0> puede devolver una función de limpieza, que se ejecuta antes de cada repetición y al final.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 39
+      "at": 29
     },
     "091a0c13": {
       "source": "<0><1>deps</1></0>, si se da, fija de qué depende: cuentan solo esas fuentes, no lo que lea <2>fn</2>. Con <3>[]</3>, se ejecuta una vez.",
       "translation": "<0><1>deps</1></0>, si se da, fija de qué depende: cuentan solo esas fuentes, no lo que lea <2>fn</2>. Con <3>[]</3>, se ejecuta una vez.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 40
+      "at": 30
     },
     "8b755030": {
       "source": "<0>Devuelve</0> la función que lo para y ejecuta la limpieza pendiente.",
       "translation": "<0>Devuelve</0> la función que lo para y ejecuta la limpieza pendiente.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 41
-    },
-    "56a07db0": {
-      "source": "effect(() => '{'\n  const id = setInterval(() => current.set(new Date()), 1000);\n  return () => clearInterval(id);\n'}');",
-      "translation": "effect(() => '{'\n  const id = setInterval(() => current.set(new Date()), 1000);\n  return () => clearInterval(id);\n'}');",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 42
+      "at": 31
     },
     "7c390467": {
       "source": "Un efecto creado en el nivel superior del <0>@code</0> muere con su componente. Un efecto que escribe un signal que él mismo lee entra en bucle: a las 100 vueltas encadenadas, lanza un error.",
       "translation": "Un efecto creado en el nivel superior del <0>@code</0> muere con su componente. Un efecto que escribe un signal que él mismo lee entra en bucle: a las 100 vueltas encadenadas, lanza un error.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 43
+      "at": 32
     },
     "8bbb983e": {
       "source": "Cleanup",
       "translation": "Cleanup",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 44
-    },
-    "0b43c16b": {
-      "source": "type Cleanup = () => void",
-      "translation": "type Cleanup = () => void",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 45
+      "at": 33
     },
     "76f0daff": {
       "source": "Lo que puede devolver el cuerpo de un <0>effect</0>.",
       "translation": "Lo que puede devolver el cuerpo de un <0>effect</0>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 46
+      "at": 34
     },
     "93ab8e9c": {
       "source": "task",
       "translation": "task",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 47
-    },
-    "986e57b4": {
-      "source": "task<A, R>(fn: Callable<A, R>, source?: () => A, options?: TaskOptions<R>): Task<A, R>",
-      "translation": "task<A, R>(fn: Callable<A, R>, source?: () => A, options?: TaskOptions<R>): Task<A, R>",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 48
+      "at": 35
     },
     "2ac04efc": {
       "source": "Envuelve una llamada, normalmente una función de servidor, con su estado reactivo, su cancelación y su orden. Recibe la función, no una llamada. Guía: <0>La tarea</0>.",
       "translation": "Envuelve una llamada, normalmente una función de servidor, con su estado reactivo, su cancelación y su orden. Recibe la función, no una llamada. Guía: <0>La tarea</0>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 49
+      "at": 36
     },
     "b8b6943d": {
       "source": "<0><1>fn</1></0>: lo que se llama. Recibe los argumentos y <2>'{' signal, onProgress '}'</2>.",
       "translation": "<0><1>fn</1></0>: lo que se llama. Recibe los argumentos y <2>'{' signal, onProgress '}'</2>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 50
+      "at": 37
     },
     "7dec9511": {
       "source": "<0><1>source</1></0>: una función que devuelve los argumentos. Cada vez que cambia algo de lo que lee, la tarea hace la llamada sola. Crearla no hace ninguna llamada.",
       "translation": "<0><1>source</1></0>: una función que devuelve los argumentos. Cada vez que cambia algo de lo que lee, la tarea hace la llamada sola. Crearla no hace ninguna llamada.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 51
+      "at": 38
     },
     "014ad072": {
       "source": "<0><1>options</1></0>: <2><3>TaskOptions</3></2>. Con <4>initial</4>, <5>value()</5> deja de poder ser <6>undefined</6>.",
       "translation": "<0><1>options</1></0>: <2><3>TaskOptions</3></2>. Con <4>initial</4>, <5>value()</5> deja de poder ser <6>undefined</6>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 52
-    },
-    "2afa2ae6": {
-      "source": "@code '{'\n  import '{' signal, task '}' from \"@fudic/core\";\n\n  const query = signal(\"\");\n  const found = task(search, () => ('{' q: query() '}'), '{' initial: [] '}');\n  const saving = task(save);\n'}'",
-      "translation": "@code '{'\n  import '{' signal, task '}' from \"@fudic/core\";\n\n  const query = signal(\"\");\n  const found = task(search, () => ('{' q: query() '}'), '{' initial: [] '}');\n  const saving = task(save);\n'}'",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 53
+      "at": 39
     },
     "c2d5fa6d": {
       "source": "En el servidor una tarea nunca hace la llamada: <0>state()</0> es <1>\"idle\"</1> y <2>value()</2>, su <3>initial</3>. Creada en el nivel superior del <4>@code</4>, se cancela cuando muere su componente.",
       "translation": "En el servidor una tarea nunca hace la llamada: <0>state()</0> es <1>\"idle\"</1> y <2>value()</2>, su <3>initial</3>. Creada en el nivel superior del <4>@code</4>, se cancela cuando muere su componente.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 54
+      "at": 40
     },
     "5fed0ce3": {
       "source": "Task",
       "translation": "Task",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 55
+      "at": 41
     },
     "1166f782": {
       "source": "Lo que devuelve <0>task</0>. Cada lectura es reactiva y se puede usar en la vista.",
       "translation": "Lo que devuelve <0>task</0>. Cada lectura es reactiva y se puede usar en la vista.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 56
+      "at": 42
     },
     "2d24a0ed": {
       "source": "<0><1>value()</1></0>: la última respuesta que llegó, o <2>initial</2>. Se mantiene mientras hay otra llamada en curso.",
       "translation": "<0><1>value()</1></0>: la última respuesta que llegó, o <2>initial</2>. Se mantiene mientras hay otra llamada en curso.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 57
+      "at": 43
     },
     "bd5e7744": {
       "source": "<0><1>state()</1></0>: <2>\"idle\"</2>, <3>\"pending\"</3>, <4>\"done\"</4>, <5>\"cancelled\"</5> o <6>\"failed\"</6>.",
       "translation": "<0><1>state()</1></0>: <2>\"idle\"</2>, <3>\"pending\"</3>, <4>\"done\"</4>, <5>\"cancelled\"</5> o <6>\"failed\"</6>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 58
+      "at": 44
     },
     "4d3be55d": {
       "source": "<0><1>pending()</1></0>: si hay una llamada en curso.",
       "translation": "<0><1>pending()</1></0>: si hay una llamada en curso.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 59
+      "at": 45
     },
     "13cdcda9": {
       "source": "<0><1>progress()</1></0>: los bytes que mueve la llamada actual, <2><3>TaskProgress</3></2>, o <4>null</4>.",
       "translation": "<0><1>progress()</1></0>: los bytes que mueve la llamada actual, <2><3>TaskProgress</3></2>, o <4>null</4>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 60
+      "at": 46
     },
     "2e162300": {
       "source": "<0><1>error()</1></0>: con qué falló la última llamada terminada, o <2>undefined</2>.",
       "translation": "<0><1>error()</1></0>: con qué falló la última llamada terminada, o <2>undefined</2>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 61
+      "at": 47
     },
     "c1d2a9fd": {
       "source": "<0><1>message()</1></0>: el <2>message</2> de ese error, o <3>\"\"</3> si salió bien.",
       "translation": "<0><1>message()</1></0>: el <2>message</2> de ese error, o <3>\"\"</3> si salió bien.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 62
+      "at": 48
     },
     "64948f7d": {
       "source": "<0><1>run(args)</1></0>: lanza una llamada y devuelve una promesa con su <2><3>TaskResult</3></2>. Nunca rechaza.",
       "translation": "<0><1>run(args)</1></0>: lanza una llamada y devuelve una promesa con su <2><3>TaskResult</3></2>. Nunca rechaza.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 63
+      "at": 49
     },
     "756fe0b3": {
       "source": "<0><1>cancel()</1></0>: aborta la llamada en curso y descarta las que esperan.",
       "translation": "<0><1>cancel()</1></0>: aborta la llamada en curso y descarta las que esperan.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 64
+      "at": 50
     },
     "3f264dee": {
       "source": "TaskResult",
       "translation": "TaskResult",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 65
+      "at": 51
     },
     "8c7c9575": {
       "source": "Lo que resuelve <0>run</0>. Basta con mirar <1>ok</1>:",
       "translation": "Lo que resuelve <0>run</0>. Basta con mirar <1>ok</1>:",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 66
-    },
-    "a688ef37": {
-      "source": "'{' ok: true,  status: \"done\",      value: R '}'\n'{' ok: false, status: \"failed\",    error: unknown '}'\n'{' ok: false, status: \"cancelled\" '}'",
-      "translation": "'{' ok: true,  status: \"done\",      value: R '}'\n'{' ok: false, status: \"failed\",    error: unknown '}'\n'{' ok: false, status: \"cancelled\" '}'",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 67
-    },
-    "f43ebce4": {
-      "source": "const r = await saving.run('{' id, active '}');\nif (!r.ok) undo(id);",
-      "translation": "const r = await saving.run('{' id, active '}');\nif (!r.ok) undo(id);",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 68
+      "at": 52
     },
     "79b46581": {
       "source": "TaskOptions",
       "translation": "TaskOptions",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 69
+      "at": 53
     },
     "fc03a487": {
       "source": "<0><1>mode</1></0>: <2>\"latest\"</2> o <3>\"queue\"</3>, el <4>TaskMode</4>. Con <5>\"latest\"</5>, una llamada nueva aborta la que está en curso, y la respuesta de una llamada sustituida nunca se escribe. Con <6>\"queue\"</6>, cada llamada espera a que termine la anterior, y ninguna se pierde. Por defecto, <7>\"latest\"</7> para un <8>GET</8> y <9>\"queue\"</9> para <10>POST</10>, <11>PUT</11>, <12>PATCH</12> y <13>DELETE</13>.",
       "translation": "<0><1>mode</1></0>: <2>\"latest\"</2> o <3>\"queue\"</3>, el <4>TaskMode</4>. Con <5>\"latest\"</5>, una llamada nueva aborta la que está en curso, y la respuesta de una llamada sustituida nunca se escribe. Con <6>\"queue\"</6>, cada llamada espera a que termine la anterior, y ninguna se pierde. Por defecto, <7>\"latest\"</7> para un <8>GET</8> y <9>\"queue\"</9> para <10>POST</10>, <11>PUT</11>, <12>PATCH</12> y <13>DELETE</13>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 70
+      "at": 54
     },
     "86ff6101": {
       "source": "<0><1>initial</1></0>: lo que devuelve <2>value()</2> antes de la primera respuesta. Por defecto, <3>undefined</3>.",
       "translation": "<0><1>initial</1></0>: lo que devuelve <2>value()</2> antes de la primera respuesta. Por defecto, <3>undefined</3>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 71
+      "at": 55
     },
     "cfe58c18": {
       "source": "<0>Callable</0> y <1>CallSignals</1>",
       "translation": "<0>Callable</0> y <1>CallSignals</1>",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 72
-    },
-    "c369341d": {
-      "source": "type Callable<A, R> = ((args: A, options: CallSignals) => Promise<R>) & '{' readonly method?: string '}'\n\ninterface CallSignals '{'\n  signal: AbortSignal;\n  onProgress?: (progress: TaskProgress | null) => void;\n'}'",
-      "translation": "type Callable<A, R> = ((args: A, options: CallSignals) => Promise<R>) & '{' readonly method?: string '}'\n\ninterface CallSignals '{'\n  signal: AbortSignal;\n  onProgress?: (progress: TaskProgress | null) => void;\n'}'",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 73
+      "at": 56
     },
     "8a6a9123": {
       "source": "Una función de servidor ya es un <0>Callable</0>, con su verbo HTTP en <1>method</1>. Una función propia también vale: si respeta <2>signal</2>, se puede cancelar.",
       "translation": "Una función de servidor ya es un <0>Callable</0>, con su verbo HTTP en <1>method</1>. Una función propia también vale: si respeta <2>signal</2>, se puede cancelar.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 74
+      "at": 57
     },
     "92d7cfdd": {
       "source": "TaskProgress",
       "translation": "TaskProgress",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 75
-    },
-    "d3d04e11": {
-      "source": "interface TaskProgress '{'\n  loaded: number;\n  total: number | null;    // null when the size is unknown\n  phase: \"up\" | \"down\";\n'}'",
-      "translation": "interface TaskProgress '{'\n  loaded: number;\n  total: number | null;    // null when the size is unknown\n  phase: \"up\" | \"down\";\n'}'",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 76
+      "at": 58
     },
     "1a399dfa": {
       "source": "now",
       "translation": "now",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 77
-    },
-    "7fd8ca28": {
-      "source": "now(): Date",
-      "translation": "now(): Date",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 78
+      "at": 59
     },
     "0f20ef80": {
       "source": "El instante actual. En el <0>@code</0> de un <1>.fud</1> solo puede ser el argumento entero de un <2>signal</2>. El servidor lo calcula una vez por render y el valor viaja con la página; el navegador lo lee de ahí sin volver a llamar a <3>now</3>. En cualquier otro sitio del <4>@code</4> da <5><6>FUD0912</6></5>. Guía: <7>Reactividad</7>.",
       "translation": "El instante actual. En el <0>@code</0> de un <1>.fud</1> solo puede ser el argumento entero de un <2>signal</2>. El servidor lo calcula una vez por render y el valor viaja con la página; el navegador lo lee de ahí sin volver a llamar a <3>now</3>. En cualquier otro sitio del <4>@code</4> da <5><6>FUD0912</6></5>. Guía: <7>Reactividad</7>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 79
-    },
-    "00fb2bb4": {
-      "source": "const current = signal(now());",
-      "translation": "const current = signal(now());",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 80
+      "at": 60
     },
     "ba56f67e": {
       "source": "Un pipe formatea un valor como texto para un idioma: en la vista, <0>@(x | p)</0>. Los seis de <1>@fudic/core</1> usan el <2><3>Intl</3></2> estándar. Sus opciones son datos, así que otro backend puede formatear igual con su propia ICU. Guía: <4>Pipes</4>.",
       "translation": "Un pipe formatea un valor como texto para un idioma: en la vista, <0>@(x | p)</0>. Los seis de <1>@fudic/core</1> usan el <2><3>Intl</3></2> estándar. Sus opciones son datos, así que otro backend puede formatear igual con su propia ICU. Guía: <4>Pipes</4>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 81
+      "at": 61
     },
     "ce544b58": {
       "source": "date",
       "translation": "date",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 82
+      "at": 62
     },
     "57c46a10": {
       "source": "<0>timeZone</0> es obligatorio, para que el servidor y el navegador pinten la misma hora.",
       "translation": "<0>timeZone</0> es obligatorio, para que el servidor y el navegador pinten la misma hora.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 84
-    },
-    "f720e69b": {
-      "source": "const time = date('{' timeStyle: \"medium\", timeZone: \"Europe/Madrid\" '}');\n…\n<time>@(current() | time)</time>",
-      "translation": "const time = date('{' timeStyle: \"medium\", timeZone: \"Europe/Madrid\" '}');\n…\n<time>@(current() | time)</time>",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 85
+      "at": 63
     },
     "3eed8500": {
       "source": "<0>number</0>, <1>currency</1> y <2>percent</2>",
       "translation": "<0>number</0>, <1>currency</1> y <2>percent</2>",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 86
-    },
-    "1e7d9204": {
-      "source": "number(options?: Intl.NumberFormatOptions): Pipe<number | bigint>\ncurrency(code: string, options?: Intl.NumberFormatOptions): Pipe<number | bigint>\npercent(options?: Intl.NumberFormatOptions): Pipe<number>",
-      "translation": "number(options?: Intl.NumberFormatOptions): Pipe<number | bigint>\ncurrency(code: string, options?: Intl.NumberFormatOptions): Pipe<number | bigint>\npercent(options?: Intl.NumberFormatOptions): Pipe<number>",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 87
+      "at": 64
     },
     "655252b1": {
       "source": "<0><1>number()</1></0>: <2>1234.5</2> sale <3>1,234.5</3> en inglés.",
       "translation": "<0><1>number()</1></0>: <2>1234.5</2> sale <3>1,234.5</3> en inglés.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 88
+      "at": 65
     },
     "ecd5bea0": {
       "source": "<0><1>currency(\"EUR\")</1></0>: <2>3.5</2> sale <3>3,50 €</3> en español y <4>€3.50</4> en inglés. Fija <5>style</5> y <6>currency</6>.",
       "translation": "<0><1>currency(\"EUR\")</1></0>: <2>3.5</2> sale <3>3,50 €</3> en español y <4>€3.50</4> en inglés. Fija <5>style</5> y <6>currency</6>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 89
+      "at": 66
     },
     "3f983fb0": {
       "source": "<0><1>percent()</1></0>: <2>0.25</2> sale <3>25%</3>. Fija <4>style</4>.",
       "translation": "<0><1>percent()</1></0>: <2>0.25</2> sale <3>25%</3>. Fija <4>style</4>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 90
+      "at": 67
     },
     "79251b38": {
       "source": "relativeTime",
       "translation": "relativeTime",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 91
-    },
-    "006d4d96": {
-      "source": "relativeTime(unit: Intl.RelativeTimeFormatUnit, options?: Intl.RelativeTimeFormatOptions): Pipe<number>",
-      "translation": "relativeTime(unit: Intl.RelativeTimeFormatUnit, options?: Intl.RelativeTimeFormatOptions): Pipe<number>",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 92
+      "at": 68
     },
     "ff98068e": {
       "source": "<0>relativeTime(\"day\")</0> pinta <1>-1</1> como <2>1 day ago</2>; con <3>'{' numeric: \"auto\" '}'</3>, <4>yesterday</4>.",
       "translation": "<0>relativeTime(\"day\")</0> pinta <1>-1</1> como <2>1 day ago</2>; con <3>'{' numeric: \"auto\" '}'</3>, <4>yesterday</4>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 93
+      "at": 69
     },
     "186a54f2": {
       "source": "list",
       "translation": "list",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 94
-    },
-    "15d65bbd": {
-      "source": "list(options?: Intl.ListFormatOptions): Pipe<readonly string[]>",
-      "translation": "list(options?: Intl.ListFormatOptions): Pipe<readonly string[]>",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 95
+      "at": 70
     },
     "83b310aa": {
       "source": "<0>list()</0> pinta <1>[\"a\", \"b\", \"c\"]</1> como <2>a, b, and c</2>; <3>list('{' type: \"disjunction\" '}')</3> en español, <4>a o b</4>.",
       "translation": "<0>list()</0> pinta <1>[\"a\", \"b\", \"c\"]</1> como <2>a, b, and c</2>; <3>list('{' type: \"disjunction\" '}')</3> en español, <4>a o b</4>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 96
+      "at": 71
     },
     "683e7d8a": {
       "source": "Pipe",
       "translation": "Pipe",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 97
-    },
-    "72f4f0d0": {
-      "source": "interface Pipe<T> '{'\n  kind: \"date\" | \"number\" | \"currency\" | \"percent\" | \"relative-time\" | \"list\" | \"pipe\";\n  name?: string;\n  options: Readonly<Record<string, unknown>>;\n  format(value: T, locale: string): string;\n'}'",
-      "translation": "interface Pipe<T> '{'\n  kind: \"date\" | \"number\" | \"currency\" | \"percent\" | \"relative-time\" | \"list\" | \"pipe\";\n  name?: string;\n  options: Readonly<Record<string, unknown>>;\n  format(value: T, locale: string): string;\n'}'",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 98
+      "at": 72
     },
     "40cb61e1": {
       "source": "Un pipe del proyecto, declarado en un <0>.fudapi</0>, tiene <1>kind</1> <2>\"pipe\"</2> y su nombre en <3>name</3>.",
       "translation": "Un pipe del proyecto, declarado en un <0>.fudapi</0>, tiene <1>kind</1> <2>\"pipe\"</2> y su nombre en <3>name</3>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 99
+      "at": 73
     },
     "0742f1f5": {
       "source": "locale",
       "translation": "locale",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 100
-    },
-    "ac5d5c21": {
-      "source": "const locale: string",
-      "translation": "const locale: string",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 101
+      "at": 74
     },
     "fc5f0bc9": {
       "source": "El idioma de la página. En el <0>.fud</0> y en los módulos <1>.ts</1> de la app, el compilador cambia cada uso por el texto fijo del idioma, <2>\"en\"</2> o <3>\"es\"</3>. Guía: <4>Idiomas en el código</4>.",
       "translation": "El idioma de la página. En el <0>.fud</0> y en los módulos <1>.ts</1> de la app, el compilador cambia cada uso por el texto fijo del idioma, <2>\"en\"</2> o <3>\"es\"</3>. Guía: <4>Idiomas en el código</4>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 102
+      "at": 75
     },
     "3873a02c": {
       "source": "format",
       "translation": "format",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 103
-    },
-    "2b520471": {
-      "source": "format<T>(value: T, pipe: Pipe<T>): string",
-      "translation": "format<T>(value: T, pipe: Pipe<T>): string",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 104
+      "at": 76
     },
     "470e90c3": {
       "source": "Aplica un pipe desde el código: lo mismo que <0>@(x | p)</0> en la vista. El compilador lo cambia por <1>pipe.format(value, \"en\")</1>.",
       "translation": "Aplica un pipe desde el código: lo mismo que <0>@(x | p)</0> en la vista. El compilador lo cambia por <1>pipe.format(value, \"en\")</1>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 105
-    },
-    "bf31316f": {
-      "source": "const total = format(2, currency(\"USD\"));   // \"$2.00\"",
-      "translation": "const total = format(2, currency(\"USD\"));   // \"$2.00\"",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 106
+      "at": 77
     },
     "f015bfa4": {
       "source": "Siete funciones del <0>@code</0> que no se importan: <1>beforeHydrate</1>, <2>afterHydrate</2>, <3>beforeCreate</3>, <4>afterCreate</4>, <5>onConnect</5>, <6>onDisconnect</6> y <7>onDispose</7>. Guía: <8>El ciclo de vida</8>.",
       "translation": "Siete funciones del <0>@code</0> que no se importan: <1>beforeHydrate</1>, <2>afterHydrate</2>, <3>beforeCreate</3>, <4>afterCreate</4>, <5>onConnect</5>, <6>onDisconnect</6> y <7>onDispose</7>. Guía: <8>El ciclo de vida</8>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 107
-    },
-    "711f8d92": {
-      "source": "beforeHydrate(fn: (host: HTMLElement) => void): void\nafterHydrate(fn: (host: HTMLElement) => void | (() => void) | Promise<void>): void\nbeforeCreate(fn: (host: HTMLElement) => void): void\nafterCreate(fn: (host: HTMLElement) => void | (() => void) | Promise<void>): void\nonConnect(fn: (host: HTMLElement) => void | (() => void) | Promise<void>): void\nonDisconnect(fn: (host: HTMLElement) => void): void\nonDispose(fn: (host: HTMLElement) => void): void",
-      "translation": "beforeHydrate(fn: (host: HTMLElement) => void): void\nafterHydrate(fn: (host: HTMLElement) => void | (() => void) | Promise<void>): void\nbeforeCreate(fn: (host: HTMLElement) => void): void\nafterCreate(fn: (host: HTMLElement) => void | (() => void) | Promise<void>): void\nonConnect(fn: (host: HTMLElement) => void | (() => void) | Promise<void>): void\nonDisconnect(fn: (host: HTMLElement) => void): void\nonDispose(fn: (host: HTMLElement) => void): void",
-      "where": "src/routes/docs/reference/core.fud",
-      "at": 108
+      "at": 78
     },
     "d755043d": {
       "source": "<0><1>host</1></0> es el elemento del componente, o el <2><body></2> en una ruta o un layout.",
       "translation": "<0><1>host</1></0> es el elemento del componente, o el <2><body></2> en una ruta o un layout.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 109
+      "at": 79
     },
     "9eb0babe": {
       "source": "<0>La función que devuelven</0> <1>afterHydrate</1>, <2>afterCreate</2> y <3>onConnect</3> es su limpieza. Una promesa no se espera.",
       "translation": "<0>La función que devuelven</0> <1>afterHydrate</1>, <2>afterCreate</2> y <3>onConnect</3> es su limpieza. Una promesa no se espera.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 110
+      "at": 80
     },
     "f5d55fb5": {
       "source": "<0>El orden</0>: un componente que pintó el servidor pasa por <1>beforeHydrate</1>, <2>afterHydrate</2> y <3>onConnect</3>; uno creado en el navegador, por <4>beforeCreate</4>, <5>afterCreate</5> y <6>onConnect</6>. Al quitarlo, <7>onDisconnect</7> y, en la siguiente microtarea, <8>onDispose</8>. Si solo se mueve, <9>onDisconnect</9> y <10>onConnect</10>.",
       "translation": "<0>El orden</0>: un componente que pintó el servidor pasa por <1>beforeHydrate</1>, <2>afterHydrate</2> y <3>onConnect</3>; uno creado en el navegador, por <4>beforeCreate</4>, <5>afterCreate</5> y <6>onConnect</6>. Al quitarlo, <7>onDisconnect</7> y, en la siguiente microtarea, <8>onDispose</8>. Si solo se mueve, <9>onDisconnect</9> y <10>onConnect</10>.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 111
+      "at": 81
     },
     "ae6e44f4": {
       "source": "<0>Los hooks</0> van en el nivel superior del <1>@code</1> (<2><3>FUD1560</3></2>). Una ruta o un layout no tienen <4>beforeCreate</4> ni <5>afterCreate</5>, porque nunca se crean en el navegador (<6><7>FUD1561</7></6>). Declarar algo con el nombre de un hook lo tapa (<8><9>FUD1562</9></8>).",
       "translation": "<0>Los hooks</0> van en el nivel superior del <1>@code</1> (<2><3>FUD1560</3></2>). Una ruta o un layout no tienen <4>beforeCreate</4> ni <5>afterCreate</5>, porque nunca se crean en el navegador (<6><7>FUD1561</7></6>). Declarar algo con el nombre de un hook lo tapa (<8><9>FUD1562</9></8>).",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 112
+      "at": 82
     },
     "897aaaa9": {
       "source": "<0>El resto de exports</0> de <1>@fudic/core</1> (<2>FudicElement</2>, <3>installHydration</3>, <4>painted</4>, <5>owned</5>, <6>hooks</6>, <7>subscribe</7>, <8>written</8>, <9>onStaleData</9>, los bloques de hidratación y los canales de precalentado) los usa el código que genera el compilador. Tu código no los necesita.",
       "translation": "<0>El resto de exports</0> de <1>@fudic/core</1> (<2>FudicElement</2>, <3>installHydration</3>, <4>painted</4>, <5>owned</5>, <6>hooks</6>, <7>subscribe</7>, <8>written</8>, <9>onStaleData</9>, los bloques de hidratación y los canales de precalentado) los usa el código que genera el compilador. Tu código no los necesita.",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 113
+      "at": 83
     },
     "669bb9bf": {
       "source": "<0>El modo de render</0> de una ruta no se elige en <1>@fudic/core</1>: es la línea <2>load</2> de su <3>.fudapi</3> (<4>Los modos</4>).",
       "translation": "<0>El modo de render</0> de una ruta no se elige en <1>@fudic/core</1>: es la línea <2>load</2> de su <3>.fudapi</3> (<4>Los modos</4>).",
       "where": "src/routes/docs/reference/core.fud",
-      "at": 114
+      "at": 84
+    },
+    "d995191c": {
+      "source": "La referencia",
+      "translation": "La referencia",
+      "where": "src/routes/docs/reference/core.fud",
+      "at": 85
+    },
+    "74db26bf": {
+      "source": "@fudic/dom",
+      "translation": "@fudic/dom",
+      "where": "src/routes/docs/reference/core.fud",
+      "at": 86
     }
   }
 }

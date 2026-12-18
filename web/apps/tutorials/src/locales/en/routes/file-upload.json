@@ -1,0 +1,232 @@
+{
+  "routes/file-upload.fud": {
+    "34090281": {
+      "source": "Añades a un formulario un campo para subir hasta tres PDF, con sus reglas de número, tipo y tamaño, y los recibes en una función de servidor.",
+      "translation": "You add to a form a field for uploading up to three PDFs, with rules for count, type and size, and receive them in a server function.",
+      "where": "src/routes/file-upload.fud",
+      "at": 13
+    },
+    "6f2949bb": {
+      "source": "Subir ficheros · Tutoriales de Fudic",
+      "translation": "Uploading files · Fudic tutorials",
+      "where": "src/routes/file-upload.fud",
+      "at": 0
+    },
+    "94e78c4d": {
+      "source": "Un campo de ficheros en un formulario de Fudic: sus reglas de número, tipo y tamaño, que el navegador comprueba sin subir nada, y la subida en multipart a una función de servidor.",
+      "translation": "A file field in a Fudic form: its rules for count, type and size, which the browser checks without uploading anything, and the multipart upload to a server function.",
+      "where": "src/routes/file-upload.fud",
+      "at": 1
+    },
+    "03f60926": {
+      "source": "Ficheros en un formulario de Fudic: reglas, comprobación en el navegador y subida al servidor.",
+      "translation": "Files in a Fudic form: rules, checking in the browser and uploading to the server.",
+      "where": "src/routes/file-upload.fud",
+      "at": 2
+    },
+    "3ba762b3": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/file-upload.fud",
+      "at": 3
+    },
+    "f897eb7a": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/file-upload.fud",
+      "at": 4
+    },
+    "3a61d373": {
+      "source": "1. Crea la app y su contrato",
+      "translation": "1. Create the app and its contract",
+      "where": "src/routes/file-upload.fud",
+      "at": 5
+    },
+    "0799e11d": {
+      "source": "2. Un campo de ficheros",
+      "translation": "2. A file field",
+      "where": "src/routes/file-upload.fud",
+      "at": 6
+    },
+    "c7e67ae7": {
+      "source": "3. La vista y el handler",
+      "translation": "3. The view and the handler",
+      "where": "src/routes/file-upload.fud",
+      "at": 7
+    },
+    "f5d9be24": {
+      "source": "4. Pruébalo",
+      "translation": "4. Try it",
+      "where": "src/routes/file-upload.fud",
+      "at": 8
+    },
+    "115e3fb8": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/file-upload.fud",
+      "at": 9
+    },
+    "d739057e": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/file-upload.fud",
+      "at": 10
+    },
+    "64796ee0": {
+      "source": "Formularios",
+      "translation": "Forms",
+      "where": "src/routes/file-upload.fud",
+      "at": 11
+    },
+    "22d5d58a": {
+      "source": "Subir ficheros",
+      "translation": "Uploading files",
+      "where": "src/routes/file-upload.fud",
+      "at": 12
+    },
+    "bf3777be": {
+      "source": "Declarar un campo de ficheros con sus reglas.",
+      "translation": "Declare a file field with its rules.",
+      "where": "src/routes/file-upload.fud",
+      "at": 14
+    },
+    "a0f40dfd": {
+      "source": "Ver que el navegador las comprueba al elegir, sin subir nada.",
+      "translation": "See that the browser checks them when you choose, without uploading anything.",
+      "where": "src/routes/file-upload.fud",
+      "at": 15
+    },
+    "b48cd3fe": {
+      "source": "Recibir los ficheros en el handler de una función.",
+      "translation": "Receive the files in a function''s handler.",
+      "where": "src/routes/file-upload.fud",
+      "at": 16
+    },
+    "23c3962a": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Cómo se envía un formulario a una función está en <0>Enviar al servidor</0>.",
+      "translation": "You need Node.js 22.12 or later and pnpm. How to submit a form to a function is covered in <0>Submitting to the server</0>.",
+      "where": "src/routes/file-upload.fud",
+      "at": 17
+    },
+    "c8892a22": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> crea el contrato de la página (<2>index.fudapi</2>) y su código de servidor (<3>src/server/routes/index.ts</3>), y <4>fudic add forms</4> añade los formularios. Cada uno instala lo que añade.",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. <1>fudic g api</1> creates the page''s contract (<2>index.fudapi</2>) and its server code (<3>src/server/routes/index.ts</3>), and <4>fudic add forms</4> adds forms. Each one installs what it adds.",
+      "where": "src/routes/file-upload.fud",
+      "at": 18
+    },
+    "01a36bd3": {
+      "source": "Sustituye el contrato por una función que recibe un formulario con un solo campo, una lista de ficheros:",
+      "translation": "Replace the contract with a function that receives a form with a single field, a list of files:",
+      "where": "src/routes/file-upload.fud",
+      "at": 19
+    },
+    "3a055d3f": {
+      "source": "<0><1>file[]</1></0> es una lista de ficheros. Para uno solo existe <2>file</2>, y <3>file?</3> si es opcional.",
+      "translation": "<0><1>file[]</1></0> is a list of files. For a single file there is <2>file</2>, and <3>file?</3> if it is optional.",
+      "where": "src/routes/file-upload.fud",
+      "at": 20
+    },
+    "65c8d06e": {
+      "source": "<0><1>max-length</1></0>, en una lista, cuenta ficheros.",
+      "translation": "<0><1>max-length</1></0>, on a list, counts files.",
+      "where": "src/routes/file-upload.fud",
+      "at": 21
+    },
+    "d8e771b1": {
+      "source": "<0><1>accept</1></0> comprueba el tipo, con la misma sintaxis que el atributo <2>accept</2> de HTML.",
+      "translation": "<0><1>accept</1></0> checks the type, with the same syntax as the HTML <2>accept</2> attribute.",
+      "where": "src/routes/file-upload.fud",
+      "at": 22
+    },
+    "db421766": {
+      "source": "<0><1>max-size</1></0> limita el tamaño de cada fichero.",
+      "translation": "<0><1>max-size</1></0> limits the size of each file.",
+      "where": "src/routes/file-upload.fud",
+      "at": 23
+    },
+    "45143c90": {
+      "source": "En la página, el campo se enlaza a un <0><input type=\"file\"></0>, con <1>multiple</1> para poder elegir varios:",
+      "translation": "In the page, the field is bound to an <0><input type=\"file\"></0>, with <1>multiple</1> so the user can choose several:",
+      "where": "src/routes/file-upload.fud",
+      "at": 24
+    },
+    "6817d151": {
+      "source": "En el handler, cada fichero es un <0><1>File</1></0> estándar, ya comprobado. Por ahora, escribe en la terminal el nombre y el tamaño de cada uno:",
+      "translation": "In the handler, each file is a standard <0><1>File</1></0>, already checked. For now, print the name and size of each one in the terminal:",
+      "where": "src/routes/file-upload.fud",
+      "at": 25
+    },
+    "5ea48bee": {
+      "source": "Para guardarlo de verdad, un <0>File</0> se lee con su <1>stream()</1>, sin cargarlo entero en memoria. Arranca <2>npx fudic dev</2>, abre <3>http://localhost:5173/</3> y mira el código fuente con Ctrl+U:",
+      "translation": "To really save it, read a <0>File</0> with its <1>stream()</1>, without loading it entirely into memory. Start <2>npx fudic dev</2>, open <3>http://localhost:5173/</3> and look at the page source with Ctrl+U:",
+      "where": "src/routes/file-upload.fud",
+      "at": 26
+    },
+    "1c3e99f3": {
+      "source": "El compilador ha copiado en el <0><input></0> el <1>accept</1> de la regla, así que el diálogo del sistema ya solo enseña los PDF.",
+      "translation": "The compiler has copied the rule''s <1>accept</1> onto the <0><input></0>, so the system dialog now shows only PDFs.",
+      "where": "src/routes/file-upload.fud",
+      "at": 27
+    },
+    "8562b735": {
+      "source": "Con la pestaña Red de las herramientas del navegador a la vista:",
+      "translation": "With the Network tab of the browser''s developer tools in view:",
+      "where": "src/routes/file-upload.fud",
+      "at": 28
+    },
+    "84b1b05e": {
+      "source": "<0>Pulsa Attach sin elegir nada.</0> «Choose at least one file.».",
+      "translation": "<0>Press Attach without choosing anything.</0> \"Choose at least one file.\"",
+      "where": "src/routes/file-upload.fud",
+      "at": 29
+    },
+    "42e18f1e": {
+      "source": "<0>Elige cuatro PDF.</0> «At most 3 files.», en cuanto los eliges.",
+      "translation": "<0>Choose four PDFs.</0> \"At most 3 files.\", as soon as you choose them.",
+      "where": "src/routes/file-upload.fud",
+      "at": 30
+    },
+    "a6be8555": {
+      "source": "<0>Elige un PDF de más de un megabyte.</0> «Each one, at most 1 MB.».",
+      "translation": "<0>Choose a PDF larger than a megabyte.</0> \"Each one, at most 1 MB.\"",
+      "where": "src/routes/file-upload.fud",
+      "at": 31
+    },
+    "3765dad8": {
+      "source": "<0>Elige un PNG</0>, cambiando el filtro del diálogo para que enseñe todos los archivos. «Only PDF files.».",
+      "translation": "<0>Choose a PNG</0>, changing the dialog''s filter to show all files. \"Only PDF files.\"",
+      "where": "src/routes/file-upload.fud",
+      "at": 32
+    },
+    "e774645f": {
+      "source": "En ninguno de los cuatro casos aparece una petición en la pestaña Red: el navegador comprueba las reglas al elegir, sin subir ni un byte. Ahora elige dos PDF pequeños y pulsa Attach. Sale un <0>POST</0> a <1>/_fudic/fn/routes/index/attach</1> en <2>multipart/form-data</2>, que responde <3>204</3>, y en la terminal de <4>fudic dev</4>, una línea por fichero:",
+      "translation": "In none of the four cases does a request appear in the Network tab: the browser checks the rules when you choose, without uploading a single byte. Now choose two small PDFs and press Attach. A <0>POST</0> goes out to <1>/_fudic/fn/routes/index/attach</1> as <2>multipart/form-data</2>, which responds <3>204</3>, and the <4>fudic dev</4> terminal prints one line per file:",
+      "where": "src/routes/file-upload.fud",
+      "at": 33
+    },
+    "7e536a28": {
+      "source": "Un formulario con ficheros sube en <0>multipart/form-data</0>, una parte por fichero, y el servidor vuelve a comprobar las reglas, como con cualquier formulario. Una barra de progreso con <1>$progress()</1>, cancelar la subida y los límites del servidor en <2>fudic.json</2> están en <3>Ficheros</3>.",
+      "translation": "A form with files uploads as <0>multipart/form-data</0>, one part per file, and the server checks the rules again, as with any form. A progress bar with <1>$progress()</1>, canceling the upload and the server limits in <2>fudic.json</2> are covered in <3>Files</3>.",
+      "where": "src/routes/file-upload.fud",
+      "at": 34
+    },
+    "6f674663": {
+      "source": "El proyecto terminado está en <0>la solución de Subir ficheros, en GitHub</0>. Compara tu <1>index.fudapi</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to Uploading files on GitHub</0>. Compare your <1>index.fudapi</1> with theirs.",
+      "where": "src/routes/file-upload.fud",
+      "at": 35
+    },
+    "5298fd89": {
+      "source": "Enviar al servidor",
+      "translation": "Submitting to the server",
+      "where": "src/routes/file-upload.fud",
+      "at": 36
+    },
+    "78bafe60": {
+      "source": "Eventos del formulario",
+      "translation": "Form events",
+      "where": "src/routes/file-upload.fud",
+      "at": 37
+    }
+  }
+}

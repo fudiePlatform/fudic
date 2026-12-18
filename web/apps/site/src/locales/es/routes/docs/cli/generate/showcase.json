@@ -60,99 +60,99 @@
       "where": "src/routes/docs/cli/generate/showcase.fud",
       "at": 9
     },
-    "1f5eff2a": {
-      "source": "fudic generate showcase [<library>]",
-      "translation": "fudic generate showcase [<library>]",
-      "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 10
-    },
     "4000a18e": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 11
+      "at": 10
     },
     "70a70121": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 12
+      "at": 11
     },
     "83af87b6": {
       "source": "<library>",
       "translation": "<library>",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 13
+      "at": 12
     },
     "953907e2": {
       "source": "En un workspace, la librería que se enseña: <0>ui</0>.",
       "translation": "En un workspace, la librería que se enseña: <0>ui</0>.",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 14
+      "at": 13
     },
     "f7ab999a": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 15
+      "at": 14
     },
     "70d707ab": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 16
+      "at": 15
     },
     "2df15dd1": {
       "source": "--app <name>",
       "translation": "--app <name>",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 17
+      "at": 16
     },
     "e14ab57e": {
       "source": "La app que enseña la librería. Por defecto, <0>showcase</0>. Si esa app no existe, la crea.",
       "translation": "La app que enseña la librería. Por defecto, <0>showcase</0>. Si esa app no existe, la crea.",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 18
+      "at": 17
     },
     "7bc31a00": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 19
+      "at": 18
     },
     "895d66a4": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 20
+      "at": 19
     },
     "fd18c073": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 21
-    },
-    "135e1d99": {
-      "source": "fudic g showcase ui\nfudic g showcase",
-      "translation": "fudic g showcase ui\nfudic g showcase",
-      "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 22
+      "at": 20
     },
     "4e9bbf51": {
       "source": "Ejecuta los fixtures para saber qué enseñar, así que necesita las dependencias del proyecto instaladas.",
       "translation": "Ejecuta los fixtures para saber qué enseñar, así que necesita las dependencias del proyecto instaladas.",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 23
+      "at": 21
     },
     "3289e76b": {
       "source": "Cuando cambia un fixture, hay que volver a ejecutar el comando, que reescribe las páginas que generó. <0>fudic dev</0> no lo hace por su cuenta.",
       "translation": "Cuando cambia un fixture, hay que volver a ejecutar el comando, que reescribe las páginas que generó. <0>fudic dev</0> no lo hace por su cuenta.",
       "where": "src/routes/docs/cli/generate/showcase.fud",
-      "at": 24
+      "at": 22
     },
     "ebe8b141": {
       "source": "<0>Las props de cada caso</0>: el fixture del que sale cada bloque.",
       "translation": "<0>Las props de cada caso</0>: el fixture del que sale cada bloque.",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 23
+    },
+    "33fecfdc": {
+      "source": "fudic generate api",
+      "translation": "fudic generate api",
+      "where": "src/routes/docs/cli/generate/showcase.fud",
+      "at": 24
+    },
+    "db9b1df8": {
+      "source": "fudic generate error-page",
+      "translation": "fudic generate error-page",
       "where": "src/routes/docs/cli/generate/showcase.fud",
       "at": 25
     }

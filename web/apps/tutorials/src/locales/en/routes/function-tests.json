@@ -1,0 +1,214 @@
+{
+  "routes/function-tests.fud": {
+    "83778079": {
+      "source": "1. Escribe dos funciones y un middleware",
+      "translation": "1. Write two functions and a middleware",
+      "where": "src/routes/function-tests.fud",
+      "at": 5
+    },
+    "94552296": {
+      "source": "<0>use auth</0> vale para las funciones de un fichero. La cadena de <1>src/http.fudapi</1> vale para todas las de la app, y se ejecuta antes. Crea una que cierre la app por mantenimiento:",
+      "translation": "<0>use auth</0> applies to the functions in one file. The chain in <1>src/http.fudapi</1> applies to all the functions in the app, and runs first. Create one that closes the app for maintenance:",
+      "where": "src/routes/function-tests.fud",
+      "at": 28
+    },
+    "83cb4e85": {
+      "source": "Probar funciones de servidor y middlewares · Tutoriales de Fudic",
+      "translation": "Testing server functions and middlewares · Fudic tutorials",
+      "where": "src/routes/function-tests.fud",
+      "at": 0
+    },
+    "ae991dae": {
+      "source": "Llama a una función de servidor desde un test, con su middleware de verdad y la cookie de la sesión. Después prueba la página que la usa con un clic, y simula un fallo del servidor con respondProblem.",
+      "translation": "Call a server function from a test, with its real middleware and the session cookie. Then test the page that uses it with a click, and simulate a server failure with respondProblem.",
+      "where": "src/routes/function-tests.fud",
+      "at": 1
+    },
+    "74e03191": {
+      "source": "La función sola, la página con un clic y el servidor que falla.",
+      "translation": "The function on its own, the page with a click and the server that fails.",
+      "where": "src/routes/function-tests.fud",
+      "at": 2
+    },
+    "d0912c66": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/function-tests.fud",
+      "at": 3
+    },
+    "ebe9c7d5": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/function-tests.fud",
+      "at": 4
+    },
+    "fbe44297": {
+      "source": "2. Llama a la función desde el test",
+      "translation": "2. Call the function from the test",
+      "where": "src/routes/function-tests.fud",
+      "at": 6
+    },
+    "1d825a0a": {
+      "source": "3. Prueba la página con un clic",
+      "translation": "3. Test the page with a click",
+      "where": "src/routes/function-tests.fud",
+      "at": 7
+    },
+    "ab0135f8": {
+      "source": "4. Haz que el servidor falle",
+      "translation": "4. Make the server fail",
+      "where": "src/routes/function-tests.fud",
+      "at": 8
+    },
+    "a4450c2d": {
+      "source": "5. Prueba la cadena de toda la app",
+      "translation": "5. Test the app-wide chain",
+      "where": "src/routes/function-tests.fud",
+      "at": 9
+    },
+    "a7130bef": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/function-tests.fud",
+      "at": 10
+    },
+    "feb8d78b": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/function-tests.fud",
+      "at": 11
+    },
+    "3fb34f1f": {
+      "source": "Tests",
+      "translation": "Tests",
+      "where": "src/routes/function-tests.fud",
+      "at": 12
+    },
+    "97ef897e": {
+      "source": "Probar funciones de servidor y middlewares",
+      "translation": "Testing server functions and middlewares",
+      "where": "src/routes/function-tests.fud",
+      "at": 13
+    },
+    "e32d9f3d": {
+      "source": "Pruebas una función que solo responde a quien ha entrado: primero sola, después desde la página que la usa y, al final, con el servidor caído.",
+      "translation": "You test a function that only responds to someone who has logged in: first on its own, then from the page that uses it and, finally, with the server down.",
+      "where": "src/routes/function-tests.fud",
+      "at": 14
+    },
+    "2cac4356": {
+      "source": "Llamar a una función de servidor desde un test, con su middleware ejecutándose de verdad.",
+      "translation": "Call a server function from a test, with its middleware actually running.",
+      "where": "src/routes/function-tests.fud",
+      "at": 15
+    },
+    "8d13a4b8": {
+      "source": "Probar la página que la usa: el clic, la respuesta y el error.",
+      "translation": "Test the page that uses it: the click, the response and the error.",
+      "where": "src/routes/function-tests.fud",
+      "at": 16
+    },
+    "b3515761": {
+      "source": "Simular una respuesta del servidor con <0>fetch</0> y <1>respondProblem</1>.",
+      "translation": "Simulate a server response with <0>fetch</0> and <1>respondProblem</1>.",
+      "where": "src/routes/function-tests.fud",
+      "at": 17
+    },
+    "22674a7e": {
+      "source": "Probar un middleware de la cadena global, la que pasa por todas las funciones de la app.",
+      "translation": "Test a middleware of the global chain, the one every function in the app goes through.",
+      "where": "src/routes/function-tests.fud",
+      "at": 18
+    },
+    "3f763518": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/function-tests.fud",
+      "at": 19
+    },
+    "9c6b4f2b": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>g api</1> le da a la portada su <2>.fudapi</2> y su handler. Cambia el contrato por dos funciones: <3>login</3> entra con un nombre y <4>secret</4> devuelve un texto. La cadena <5>use auth</5> hace que todas pasen por el middleware <6>auth</6>, salvo <7>login</7>, que se lo salta:",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. <1>g api</1> gives the front page its <2>.fudapi</2> and its handler. Replace the contract with two functions: <3>login</3> logs in with a name and <4>secret</4> returns a string. The <5>use auth</5> chain makes all of them go through the <6>auth</6> middleware, except <7>login</7>, which skips it:",
+      "where": "src/routes/function-tests.fud",
+      "at": 20
+    },
+    "500f0167": {
+      "source": "Un middleware es un paso que se ejecuta antes de la función. <0>auth</0> lee la cookie de la sesión, y si no hay, responde 401:",
+      "translation": "A middleware is a step that runs before the function. <0>auth</0> reads the session cookie, and if there is none, responds with 401:",
+      "where": "src/routes/function-tests.fud",
+      "at": 21
+    },
+    "ed170a25": {
+      "source": "Y la portada, con un botón que llama a <0>secret</0> y dos párrafos, uno para la respuesta y otro para el error:",
+      "translation": "And the front page, with a button that calls <0>secret</0> and two paragraphs, one for the response and one for the error:",
+      "where": "src/routes/function-tests.fud",
+      "at": 22
+    },
+    "08e70e26": {
+      "source": "Un test importa la función de <0>fudic:routes/index</0>, igual que la página, y la llama. Añade estos dos debajo del test que dejó la CLI, y sus <1>import</1> arriba:",
+      "translation": "A test imports the function from <0>fudic:routes/index</0>, just like the page does, and calls it. Add these two below the test the CLI left, and their <1>import</1> lines at the top:",
+      "where": "src/routes/function-tests.fud",
+      "at": 23
+    },
+    "4cb890c8": {
+      "source": "No se simula nada. La llamada recorre el mismo camino que en el navegador: sale de la función, llega a un servidor en memoria, pasa por <0>auth</0> y llega al handler. La cookie que pone <1>login</1> viaja con las llamadas siguientes del mismo test, y cada test empieza sin ella.",
+      "translation": "Nothing is mocked. The call follows the same path as in the browser: it leaves the function, reaches an in-memory server, goes through <0>auth</0> and reaches the handler. The cookie that <1>login</1> sets travels with the following calls of the same test, and each test starts without it.",
+      "where": "src/routes/function-tests.fud",
+      "at": 24
+    },
+    "ad08c92a": {
+      "source": "<0>page.click</0> espera a que la llamada vuelva y la página se pinte. El segundo test no entra, y el 401 de <1>auth</1> llega a la página como el mensaje del error.",
+      "translation": "<0>page.click</0> waits for the call to return and the page to render. The second test does not log in, and the 401 from <1>auth</1> reaches the page as the error message.",
+      "where": "src/routes/function-tests.fud",
+      "at": 25
+    },
+    "1ba85159": {
+      "source": "Un servidor caído no se puede provocar con los datos. Con <0>fetch</0>, <1>visit</1> responde a cada llamada con lo que devuelves tú, y <2>respondProblem</2> escribe un error en el formato de la función:",
+      "translation": "You cannot cause a server outage with the data. With <0>fetch</0>, <1>visit</1> answers every call with whatever you return, and <2>respondProblem</2> writes an error in the function''s format:",
+      "where": "src/routes/function-tests.fud",
+      "at": 26
+    },
+    "8241d008": {
+      "source": "Añade <0>respondProblem</0> al <1>import</1> de <2>@fudic/testing</2>.",
+      "translation": "Add <0>respondProblem</0> to the <1>import</1> from <2>@fudic/testing</2>.",
+      "where": "src/routes/function-tests.fud",
+      "at": 27
+    },
+    "7a1796ca": {
+      "source": "Para probar la app cerrada, el test simula <0>isClosed</0>. Va en un fichero propio, porque <1>vi.mock</1> cambia el módulo en todo el fichero, y los tests de antes necesitan la app abierta:",
+      "translation": "To test the closed app, the test mocks <0>isClosed</0>. It goes in its own file, because <1>vi.mock</1> replaces the module for the whole file, and the earlier tests need the app open:",
+      "where": "src/routes/function-tests.fud",
+      "at": 29
+    },
+    "d4bcc603": {
+      "source": "<0>login</0> se salta <1>auth</1> con <2>skip auth</2>, pero no la cadena global, que va antes. Los tests de antes siguen pasando, porque en su fichero <3>isClosed</3> devuelve <4>false</4>.",
+      "translation": "<0>login</0> skips <1>auth</1> with <2>skip auth</2>, but not the global chain, which runs first. The earlier tests still pass, because in their file <3>isClosed</3> returns <4>false</4>.",
+      "where": "src/routes/function-tests.fud",
+      "at": 30
+    },
+    "2780faf7": {
+      "source": "Las funciones del <0>.fudapi</0> de un componente se prueban igual, con <1>mount</1> en vez de <2>visit</2>. Lo cuenta <3>Tests unitarios</3>.",
+      "translation": "The functions in a component''s <0>.fudapi</0> are tested the same way, with <1>mount</1> instead of <2>visit</2>. <3>Unit tests</3> explains how.",
+      "where": "src/routes/function-tests.fud",
+      "at": 31
+    },
+    "0d69db3c": {
+      "source": "El proyecto terminado está en <0>la solución de Probar funciones de servidor y middlewares, en GitHub</0>.",
+      "translation": "The finished project is in <0>the solution to Testing server functions and middlewares on GitHub</0>.",
+      "where": "src/routes/function-tests.fud",
+      "at": 32
+    },
+    "a2ad3787": {
+      "source": "Probar el load de una página",
+      "translation": "Testing a page''s load",
+      "where": "src/routes/function-tests.fud",
+      "at": 33
+    },
+    "a49304fb": {
+      "source": "Probar un formulario y sus reglas",
+      "translation": "Testing a form and its rules",
+      "where": "src/routes/function-tests.fud",
+      "at": 34
+    }
+  }
+}

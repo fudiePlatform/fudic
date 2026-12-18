@@ -1,0 +1,220 @@
+{
+  "routes/live-search.fud": {
+    "e18c308b": {
+      "source": "Una búsqueda que sigue a un signal · Tutoriales de Fudic",
+      "translation": "Una búsqueda que sigue a un signal · Tutoriales de Fudic",
+      "where": "src/routes/live-search.fud",
+      "at": 0
+    },
+    "6139bba3": {
+      "source": "Una búsqueda de Fudic que llama al servidor sola cada vez que cambia un signal, con task y una fuente: cada tecla cancela la búsqueda anterior, también en el servidor, y siempre gana la última.",
+      "translation": "Una búsqueda de Fudic que llama al servidor sola cada vez que cambia un signal, con task y una fuente: cada tecla cancela la búsqueda anterior, también en el servidor, y siempre gana la última.",
+      "where": "src/routes/live-search.fud",
+      "at": 1
+    },
+    "8ebec065": {
+      "source": "task con una fuente: busca a cada tecla y cancela la búsqueda anterior.",
+      "translation": "task con una fuente: busca a cada tecla y cancela la búsqueda anterior.",
+      "where": "src/routes/live-search.fud",
+      "at": 2
+    },
+    "b54e210e": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/live-search.fud",
+      "at": 3
+    },
+    "1c3462f4": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/live-search.fud",
+      "at": 4
+    },
+    "f26a054e": {
+      "source": "1. Crea la app y su contrato",
+      "translation": "1. Crea la app y su contrato",
+      "where": "src/routes/live-search.fud",
+      "at": 5
+    },
+    "0d3fcdae": {
+      "source": "2. Una búsqueda lenta",
+      "translation": "2. Una búsqueda lenta",
+      "where": "src/routes/live-search.fud",
+      "at": 6
+    },
+    "13a7d71b": {
+      "source": "3. Una tarea con fuente",
+      "translation": "3. Una tarea con fuente",
+      "where": "src/routes/live-search.fud",
+      "at": 7
+    },
+    "da061922": {
+      "source": "4. Gana la última",
+      "translation": "4. Gana la última",
+      "where": "src/routes/live-search.fud",
+      "at": 8
+    },
+    "345cb456": {
+      "source": "5. También en el servidor",
+      "translation": "5. También en el servidor",
+      "where": "src/routes/live-search.fud",
+      "at": 9
+    },
+    "bbe0772e": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/live-search.fud",
+      "at": 10
+    },
+    "8042074d": {
+      "source": "Avanzado",
+      "translation": "Avanzado",
+      "where": "src/routes/live-search.fud",
+      "at": 11
+    },
+    "c7877d48": {
+      "source": "Servidor",
+      "translation": "Servidor",
+      "where": "src/routes/live-search.fud",
+      "at": 12
+    },
+    "4d21d17d": {
+      "source": "Una búsqueda que sigue a un signal",
+      "translation": "Una búsqueda que sigue a un signal",
+      "where": "src/routes/live-search.fud",
+      "at": 13
+    },
+    "41a7dabd": {
+      "source": "Haces una búsqueda que pregunta al servidor a cada tecla, sin escribir ningún manejador que la lance: la tarea mira un signal y llama sola cuando cambia, cancelando la pregunta anterior.",
+      "translation": "Haces una búsqueda que pregunta al servidor a cada tecla, sin escribir ningún manejador que la lance: la tarea mira un signal y llama sola cuando cambia, cancelando la pregunta anterior.",
+      "where": "src/routes/live-search.fud",
+      "at": 14
+    },
+    "d32b6890": {
+      "source": "Dar a <0>task</0> una fuente: la función que dice con qué argumentos llamar.",
+      "translation": "Dar a <0>task</0> una fuente: la función que dice con qué argumentos llamar.",
+      "where": "src/routes/live-search.fud",
+      "at": 15
+    },
+    "308a5372": {
+      "source": "Pintar lo que había antes de la primera búsqueda, con <0>initial</0>.",
+      "translation": "Pintar lo que había antes de la primera búsqueda, con <0>initial</0>.",
+      "where": "src/routes/live-search.fud",
+      "at": 16
+    },
+    "2f391121": {
+      "source": "Ver cómo cada búsqueda nueva cancela la anterior, en el navegador y en el servidor.",
+      "translation": "Ver cómo cada búsqueda nueva cancela la anterior, en el navegador y en el servidor.",
+      "where": "src/routes/live-search.fud",
+      "at": 17
+    },
+    "fa3c43b2": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Sigue a <0>El estado de una llamada con task</0>, que cuenta <1>run</1>, <2>pending()</2> y <3>value()</3>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Sigue a <0>El estado de una llamada con task</0>, que cuenta <1>run</1>, <2>pending()</2> y <3>value()</3>.",
+      "where": "src/routes/live-search.fud",
+      "at": 18
+    },
+    "645e5977": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su contrato y su código de servidor, y añade <2>@fudic/http</2> al proyecto.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su contrato y su código de servidor, y añade <2>@fudic/http</2> al proyecto.",
+      "where": "src/routes/live-search.fud",
+      "at": 19
+    },
+    "dec4f5d7": {
+      "source": "La página trae el catálogo entero con <0>load</0>, y una función busca en él por nombre:",
+      "translation": "La página trae el catálogo entero con <0>load</0>, y una función busca en él por nombre:",
+      "where": "src/routes/live-search.fud",
+      "at": 20
+    },
+    "4f3b8384": {
+      "source": "La búsqueda tarda medio segundo, para que dé tiempo a escribir antes de que responda. Escribe en la terminal cada búsqueda que empieza y cada una que se cancela: <0>ctx.signal</0> es un <1>AbortSignal</1> estándar, que se aborta si el navegador deja de esperar la respuesta.",
+      "translation": "La búsqueda tarda medio segundo, para que dé tiempo a escribir antes de que responda. Escribe en la terminal cada búsqueda que empieza y cada una que se cancela: <0>ctx.signal</0> es un <1>AbortSignal</1> estándar, que se aborta si el navegador deja de esperar la respuesta.",
+      "where": "src/routes/live-search.fud",
+      "at": 21
+    },
+    "ff43471f": {
+      "source": "En <0>el tutorial de <1>task</1></0>, la tarea llamaba cuando tú le decías, con <2>run</2>. Aquí recibe un segundo argumento, su <3>fuente</3>: una función que devuelve los argumentos de la llamada. La tarea llama sola cada vez que cambia un signal que lee esa función:",
+      "translation": "En <0>el tutorial de <1>task</1></0>, la tarea llamaba cuando tú le decías, con <2>run</2>. Aquí recibe un segundo argumento, su <3>fuente</3>: una función que devuelve los argumentos de la llamada. La tarea llama sola cada vez que cambia un signal que lee esa función:",
+      "where": "src/routes/live-search.fud",
+      "at": 22
+    },
+    "405602d3": {
+      "source": "<0><1>() => ('{' q: query() '}')</1></0> lee <2>query</2>. Cada vez que el campo cambia el signal, la tarea busca con el texto nuevo.",
+      "translation": "<0><1>() => ('{' q: query() '}')</1></0> lee <2>query</2>. Cada vez que el campo cambia el signal, la tarea busca con el texto nuevo.",
+      "where": "src/routes/live-search.fud",
+      "at": 23
+    },
+    "832ad026": {
+      "source": "<0><1>initial</1></0> es lo que devuelve <2>value()</2> antes de la primera respuesta: el catálogo entero que trajo <3>load</3>. Así la página sale pintada del servidor con los cuatro productos, sin esperar a ninguna búsqueda.",
+      "translation": "<0><1>initial</1></0> es lo que devuelve <2>value()</2> antes de la primera respuesta: el catálogo entero que trajo <3>load</3>. Así la página sale pintada del servidor con los cuatro productos, sin esperar a ninguna búsqueda.",
+      "where": "src/routes/live-search.fud",
+      "at": 24
+    },
+    "b1e7ca7d": {
+      "source": "<0><1>aria-live=\"polite\"</1></0> hace que un lector de pantalla anuncie «Searching…» sin interrumpir.",
+      "translation": "<0><1>aria-live=\"polite\"</1></0> hace que un lector de pantalla anuncie «Searching…» sin interrumpir.",
+      "where": "src/routes/live-search.fud",
+      "at": 25
+    },
+    "e18195a9": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>: los cuatro productos. Escribe «tea» y quedan Green tea y Black tea.",
+      "translation": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>: los cuatro productos. Escribe «tea» y quedan Green tea y Black tea.",
+      "where": "src/routes/live-search.fud",
+      "at": 26
+    },
+    "0c275560": {
+      "source": "Abre la pestaña Red de las herramientas del navegador, borra el campo y escribe «tea» deprisa. Salen tres peticiones a <0>search</0>, una por tecla: <1>?q=t</1>, <2>?q=te</2> y <3>?q=tea</3>. Las dos primeras aparecen canceladas, y solo la última responde.",
+      "translation": "Abre la pestaña Red de las herramientas del navegador, borra el campo y escribe «tea» deprisa. Salen tres peticiones a <0>search</0>, una por tecla: <1>?q=t</1>, <2>?q=te</2> y <3>?q=tea</3>. Las dos primeras aparecen canceladas, y solo la última responde.",
+      "where": "src/routes/live-search.fud",
+      "at": 27
+    },
+    "3926887a": {
+      "source": "Es lo que hace una tarea con un <0>get</0>: una llamada nueva cancela la que está en marcha, porque solo interesa la respuesta a lo último que se escribió. Sin eso, una respuesta lenta a «t» podría llegar después de la de «tea» y pintar la lista equivocada. Mientras tanto, <1>value()</1> conserva la lista anterior, así que no parpadea.",
+      "translation": "Es lo que hace una tarea con un <0>get</0>: una llamada nueva cancela la que está en marcha, porque solo interesa la respuesta a lo último que se escribió. Sin eso, una respuesta lenta a «t» podría llegar después de la de «tea» y pintar la lista equivocada. Mientras tanto, <1>value()</1> conserva la lista anterior, así que no parpadea.",
+      "where": "src/routes/live-search.fud",
+      "at": 28
+    },
+    "6dd5bfe5": {
+      "source": "Con un <0>post</0>, un <1>put</1>, un <2>patch</2> o un <3>delete</3> haría lo contrario: las llamadas esperan en fila, como viste con <4>rename</4> en el tutorial de <5>task</5>.",
+      "translation": "Con un <0>post</0>, un <1>put</1>, un <2>patch</2> o un <3>delete</3> haría lo contrario: las llamadas esperan en fila, como viste con <4>rename</4> en el tutorial de <5>task</5>.",
+      "where": "src/routes/live-search.fud",
+      "at": 29
+    },
+    "69cabb7e": {
+      "source": "La cancelación no se queda en el navegador: el servidor deja de trabajar en una búsqueda que ya nadie espera. Mira la terminal de <0>fudic dev</0>. Al escribir «tea» deprisa, contó esto:",
+      "translation": "La cancelación no se queda en el navegador: el servidor deja de trabajar en una búsqueda que ya nadie espera. Mira la terminal de <0>fudic dev</0>. Al escribir «tea» deprisa, contó esto:",
+      "where": "src/routes/live-search.fud",
+      "at": 30
+    },
+    "4b331fea": {
+      "source": "Cada búsqueda nueva aborta el <0>ctx.signal</0> de la anterior, y lo mismo pasa tras <1>npx fudic build</1> y <2>npx fudic preview</2>. Pásaselo a lo que tarda, como un <3>fetch</3> a otro servicio o una consulta a la base de datos que lo acepte, y también dejará de trabajar. <4>found.cancel()</4> cancela la búsqueda en marcha a mano, por ejemplo con un botón «Stop».",
+      "translation": "Cada búsqueda nueva aborta el <0>ctx.signal</0> de la anterior, y lo mismo pasa tras <1>npx fudic build</1> y <2>npx fudic preview</2>. Pásaselo a lo que tarda, como un <3>fetch</3> a otro servicio o una consulta a la base de datos que lo acepte, y también dejará de trabajar. <4>found.cancel()</4> cancela la búsqueda en marcha a mano, por ejemplo con un botón «Stop».",
+      "where": "src/routes/live-search.fud",
+      "at": 31
+    },
+    "9282dfc9": {
+      "source": "Todo lo que admite una tarea está en <0>task</0>, y la cancelación de una llamada, en <1>Funciones de servidor</1>.",
+      "translation": "Todo lo que admite una tarea está en <0>task</0>, y la cancelación de una llamada, en <1>Funciones de servidor</1>.",
+      "where": "src/routes/live-search.fud",
+      "at": 32
+    },
+    "dab45d2c": {
+      "source": "El proyecto terminado está en <0>la solución de Una búsqueda que sigue a un signal, en GitHub</0>. Compara tu <1>index.fudapi</1>, tu <2>src/server/routes/index.ts</2> y tu <3>index.fud</3> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Una búsqueda que sigue a un signal, en GitHub</0>. Compara tu <1>index.fudapi</1>, tu <2>src/server/routes/index.ts</2> y tu <3>index.fud</3> con los suyos.",
+      "where": "src/routes/live-search.fud",
+      "at": 33
+    },
+    "f6bce521": {
+      "source": "Sesión con una cookie",
+      "translation": "Sesión con una cookie",
+      "where": "src/routes/live-search.fud",
+      "at": 34
+    },
+    "bb5fcbb8": {
+      "source": "Arrancarlo en Node",
+      "translation": "Arrancarlo en Node",
+      "where": "src/routes/live-search.fud",
+      "at": 35
+    }
+  }
+}

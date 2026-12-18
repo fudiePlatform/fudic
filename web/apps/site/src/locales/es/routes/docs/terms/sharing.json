@@ -78,33 +78,33 @@
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 12
     },
-    "ec6b8cb4": {
-      "source": "export const meta = '{'\n  name: ''text'',\n  block: ''then'',\n  params: [\n    '{' name: ''target'', type: ''element'' '}',\n    '{' name: ''expected'', type: ''string'' '}',\n  ],\n  describe: ('{' target, expected '}') => `$'{'target'}' says \"$'{'expected'}'\", in any case`,\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term[''run'']'}' */\nexport async function run(ctx, '{' target, expected '}') '{'\n  const actual = await ctx.text(ctx.locate(String(target)));\n  const pass = actual.toLowerCase().includes(String(expected).toLowerCase());\n  return '{' pass, evidence: '{' expected: `contains \"$'{'expected'}'\"`, actual: `\"$'{'actual'}'\"` '}' '}';\n'}'",
-      "translation": "export const meta = '{'\n  name: ''text'',\n  block: ''then'',\n  params: [\n    '{' name: ''target'', type: ''element'' '}',\n    '{' name: ''expected'', type: ''string'' '}',\n  ],\n  describe: ('{' target, expected '}') => `$'{'target'}' says \"$'{'expected'}'\", in any case`,\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term[''run'']'}' */\nexport async function run(ctx, '{' target, expected '}') '{'\n  const actual = await ctx.text(ctx.locate(String(target)));\n  const pass = actual.toLowerCase().includes(String(expected).toLowerCase());\n  return '{' pass, evidence: '{' expected: `contains \"$'{'expected'}'\"`, actual: `\"$'{'actual'}'\"` '}' '}';\n'}'",
-      "where": "src/routes/docs/terms/sharing.fud",
-      "at": 13
-    },
     "b3a9cd88": {
       "source": "Desde ese momento, cada <0>text</0> de los <1>.fudspec</1> del proyecto usa el tuyo, y el editor lleva a tu fichero. Si quieres partir de uno de Fudic, los tienes en <2>node_modules/@fudic/terms/terms</2>.",
       "translation": "Desde ese momento, cada <0>text</0> de los <1>.fudspec</1> del proyecto usa el tuyo, y el editor lleva a tu fichero. Si quieres partir de uno de Fudic, los tienes en <2>node_modules/@fudic/terms/terms</2>.",
       "where": "src/routes/docs/terms/sharing.fud",
-      "at": 14
+      "at": 13
     },
     "3f3bb43c": {
       "source": "Un término es de su proyecto. Lo que se comparte es el código: el término lo carga Vite y puede importar de otro paquete del workspace. La lógica va en una librería, y cada proyecto deja un término de pocas líneas que la llama:",
       "translation": "Un término es de su proyecto. Lo que se comparte es el código: el término lo carga Vite y puede importar de otro paquete del workspace. La lógica va en una librería, y cada proyecto deja un término de pocas líneas que la llama:",
       "where": "src/routes/docs/terms/sharing.fud",
-      "at": 15
-    },
-    "cbc918c2": {
-      "source": "import '{' cartCount '}' from ''@acme/test-helpers'';\n\nexport const meta = '{' name: ''cart-has'', block: ''then'', params: ['{' name: ''count'', type: ''number'' '}'] '}';\n\nexport async function run(ctx, '{' count '}') '{'\n  const actual = await cartCount(ctx);\n  return '{' pass: actual === count, evidence: '{' expected: String(count), actual: String(actual) '}' '}';\n'}'",
-      "translation": "import '{' cartCount '}' from ''@acme/test-helpers'';\n\nexport const meta = '{' name: ''cart-has'', block: ''then'', params: ['{' name: ''count'', type: ''number'' '}'] '}';\n\nexport async function run(ctx, '{' count '}') '{'\n  const actual = await cartCount(ctx);\n  return '{' pass: actual === count, evidence: '{' expected: String(count), actual: String(actual) '}' '}';\n'}'",
-      "where": "src/routes/docs/terms/sharing.fud",
-      "at": 16
+      "at": 14
     },
     "ac75be31": {
       "source": "<0>meta</0> se escribe literal en cada proyecto, porque es lo que lee el editor.",
       "translation": "<0>meta</0> se escribe literal en cada proyecto, porque es lo que lee el editor.",
+      "where": "src/routes/docs/terms/sharing.fud",
+      "at": 15
+    },
+    "e6655d06": {
+      "source": "Lo que comparten tus términos",
+      "translation": "Lo que comparten tus términos",
+      "where": "src/routes/docs/terms/sharing.fud",
+      "at": 16
+    },
+    "086c1082": {
+      "source": "Referencia de un término",
+      "translation": "Referencia de un término",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 17
     }

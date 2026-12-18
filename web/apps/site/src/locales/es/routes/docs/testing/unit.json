@@ -78,131 +78,119 @@
       "where": "src/routes/docs/testing/unit.fud",
       "at": 12
     },
-    "9a5c2009": {
-      "source": "import '{' expect, test '}' from \"vitest\";\nimport '{' mount '}' from \"@fudic/testing\";\nimport * as AppCounter from \"./app-counter.fud\";\n\ntest(\"adds on click\", async () => '{'\n  const t = await mount(AppCounter, '{' props: '{' start: 2 '}' '}');\n  await t.click(t.getByRole(\"button\", '{' name: \"+\" '}'));\n  expect(t.getByRole(\"status\")).toHaveTextContent(\"3\");\n'}');",
-      "translation": "import '{' expect, test '}' from \"vitest\";\nimport '{' mount '}' from \"@fudic/testing\";\nimport * as AppCounter from \"./app-counter.fud\";\n\ntest(\"adds on click\", async () => '{'\n  const t = await mount(AppCounter, '{' props: '{' start: 2 '}' '}');\n  await t.click(t.getByRole(\"button\", '{' name: \"+\" '}'));\n  expect(t.getByRole(\"status\")).toHaveTextContent(\"3\");\n'}');",
-      "where": "src/routes/docs/testing/unit.fud",
-      "at": 13
-    },
     "06423ddb": {
       "source": "<0><1>mount</1></0> pasa el componente por el servidor, aplica su shadow DOM declarativo e instala la hidratación. Como en el navegador, el primer clic cuenta aunque aún no se haya hidratado.",
       "translation": "<0><1>mount</1></0> pasa el componente por el servidor, aplica su shadow DOM declarativo e instala la hidratación. Como en el navegador, el primer clic cuenta aunque aún no se haya hidratado.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 14
+      "at": 13
     },
     "f326bf52": {
       "source": "<0>Las búsquedas</0> son las de <1>Testing Library</1>, por rol y nombre, y entran en el shadow DOM de los hijos.",
       "translation": "<0>Las búsquedas</0> son las de <1>Testing Library</1>, por rol y nombre, y entran en el shadow DOM de los hijos.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 15
+      "at": 14
     },
     "bb900636": {
       "source": "<0>Un gesto</0> como <1>t.click</1> espera a que acabe todo lo que puso en marcha: peticiones, código y microtareas.",
       "translation": "<0>Un gesto</0> como <1>t.click</1> espera a que acabe todo lo que puso en marcha: peticiones, código y microtareas.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 16
+      "at": 15
     },
     "3883d9d8": {
       "source": "<0><1>t.props('{' … '}')</1></0> cambia las props como lo haría el padre.",
       "translation": "<0><1>t.props('{' … '}')</1></0> cambia las props como lo haría el padre.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 17
+      "at": 16
     },
     "1b2a9fc0": {
       "source": "<0>fudic g component</0> deja un test así junto al componente, y <1>fudic new</1> deja Vitest configurado.",
       "translation": "<0>fudic g component</0> deja un test así junto al componente, y <1>fudic new</1> deja Vitest configurado.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 18
+      "at": 17
     },
     "5a35476d": {
       "source": "Solo se simula lo que simulas tú. Una llamada pasa por la cadena del navegador, el formato de la red, los middlewares y la validación del servidor, y llega a tu handler. Para cambiar lo que ve el servidor, simula el módulo de datos:",
       "translation": "Solo se simula lo que simulas tú. Una llamada pasa por la cadena del navegador, el formato de la red, los middlewares y la validación del servidor, y llega a tu handler. Para cambiar lo que ve el servidor, simula el módulo de datos:",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 19
-    },
-    "df4be3fe": {
-      "source": "vi.mock(\"../data/aliases\", () => ('{' aliasTaken: async (alias: string) => alias === \"admin\" '}'));",
-      "translation": "vi.mock(\"../data/aliases\", () => ('{' aliasTaken: async (alias: string) => alias === \"admin\" '}'));",
-      "where": "src/routes/docs/testing/unit.fud",
-      "at": 20
+      "at": 18
     },
     "eaf94917": {
       "source": "<0><1>fetch: (request) => Response</1></0> en <2>mount</2> ocupa el lugar del servidor en ese test. Sirve para probar un <3>500</3> o un fallo de red.",
       "translation": "<0><1>fetch: (request) => Response</1></0> en <2>mount</2> ocupa el lugar del servidor en ese test. Sirve para probar un <3>500</3> o un fallo de red.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 21
+      "at": 19
     },
     "25cd411c": {
       "source": "<0><1>providers: ['{' provide, use '}']</1></0> cambia un servicio, en el navegador y en el servidor (<2>Otro servicio en las pruebas</2>).",
       "translation": "<0><1>providers: ['{' provide, use '}']</1></0> cambia un servicio, en el navegador y en el servidor (<2>Otro servicio en las pruebas</2>).",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 22
-    },
-    "d4b517e7": {
-      "source": "const page = await visit(\"/users\");\nexpect(page.status).toBe(200);\n\nconst empty = await visit(\"/users\", '{' fixture: \"nobody\" '}');",
-      "translation": "const page = await visit(\"/users\");\nexpect(page.status).toBe(200);\n\nconst empty = await visit(\"/users\", '{' fixture: \"nobody\" '}');",
-      "where": "src/routes/docs/testing/unit.fud",
-      "at": 23
+      "at": 20
     },
     "cf38195d": {
       "source": "<0>visit</0> ejecuta el <1>load</1> de verdad. Con <2>fixture</2>, usa en su lugar los datos del fixture de la ruta, el mismo que usa su <3>.fudspec</3> (<4>Páginas y flujos</4>). Si <5>load</5> falla, pinta la página de error con su estado, como en <6>fudic dev</6>.",
       "translation": "<0>visit</0> ejecuta el <1>load</1> de verdad. Con <2>fixture</2>, usa en su lugar los datos del fixture de la ruta, el mismo que usa su <3>.fudspec</3> (<4>Páginas y flujos</4>). Si <5>load</5> falla, pinta la página de error con su estado, como en <6>fudic dev</6>.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 24
+      "at": 21
     },
     "3154c3b4": {
       "source": "<0>clientGraphOf</0> recorre lo que descargaría el navegador, sin ejecutarlo. Sirve para comprobar que el código de servidor no se cuela en el navegador:",
       "translation": "<0>clientGraphOf</0> recorre lo que descargaría el navegador, sin ejecutarlo. Sirve para comprobar que el código de servidor no se cuela en el navegador:",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 25
-    },
-    "19f107a2": {
-      "source": "const graph = await clientGraphOf(UserForm);\nexpect(graph).not.toReach(\"src/data/aliases.ts\");",
-      "translation": "const graph = await clientGraphOf(UserForm);\nexpect(graph).not.toReach(\"src/data/aliases.ts\");",
-      "where": "src/routes/docs/testing/unit.fud",
-      "at": 26
+      "at": 22
     },
     "9670c0ed": {
       "source": "Ejecutarlos: <0>fudic test</0>",
       "translation": "Ejecutarlos: <0>fudic test</0>",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 27
+      "at": 23
     },
     "480e0e5a": {
       "source": "<0>fudic test</0> ejecuta los <1>src/**/*.test.ts</1> del proyecto; desde la raíz de un workspace, los de todos sus proyectos.",
       "translation": "<0>fudic test</0> ejecuta los <1>src/**/*.test.ts</1> del proyecto; desde la raíz de un workspace, los de todos sus proyectos.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 28
+      "at": 24
     },
     "0baeeda8": {
       "source": "happy-dom no calcula el layout, no tiene foco de verdad y no sigue las referencias ARIA entre shadow roots. Por eso se prueban en un <0>.fudspec</0>, en un navegador de verdad: un ancho mínimo, un elemento visible, a dónde va el foco o lo que lee un lector de pantalla. El test unitario queda para la lógica: lo que calcula un componente, lo que envía un formulario, lo que devuelve un <1>load</1>.",
       "translation": "happy-dom no calcula el layout, no tiene foco de verdad y no sigue las referencias ARIA entre shadow roots. Por eso se prueban en un <0>.fudspec</0>, en un navegador de verdad: un ancho mínimo, un elemento visible, a dónde va el foco o lo que lee un lector de pantalla. El test unitario queda para la lógica: lo que calcula un componente, lo que envía un formulario, lo que devuelve un <1>load</1>.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 29
+      "at": 25
     },
     "22201ce4": {
       "source": "<0><1>via: \"client\"</1></0> en <2>mount</2> crea el elemento como lo crea un padre en el navegador, sin pasar por el servidor. Así acepta cualquier valor como prop.",
       "translation": "<0><1>via: \"client\"</1></0> en <2>mount</2> crea el elemento como lo crea un padre en el navegador, sin pasar por el servidor. Así acepta cualquier valor como prop.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 30
+      "at": 26
     },
     "4f847d82": {
       "source": "<0><1>outline(host)</1></0> escribe el árbol de accesibilidad del componente, como lo encuentra un lector de pantalla: <2>- button \"Save\" [disabled]</2>.",
       "translation": "<0><1>outline(host)</1></0> escribe el árbol de accesibilidad del componente, como lo encuentra un lector de pantalla: <2>- button \"Save\" [disabled]</2>.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 31
+      "at": 27
     },
     "f513c4cb": {
       "source": "<0>El estado de un módulo</0>, como un formulario o un signal global, se comparte entre los tests de un fichero: reinícialo en un <1>beforeEach</1>, por ejemplo con <2>form.$reset()</2>.",
       "translation": "<0>El estado de un módulo</0>, como un formulario o un signal global, se comparte entre los tests de un fichero: reinícialo en un <1>beforeEach</1>, por ejemplo con <2>form.$reset()</2>.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 32
+      "at": 28
     },
     "bb9fffcb": {
       "source": "<0>Un <1>.fud</1> con errores</0> hace fallar el test al importarlo, con los diagnósticos como los imprime el build.",
       "translation": "<0>Un <1>.fud</1> con errores</0> hace fallar el test al importarlo, con los diagnósticos como los imprime el build.",
       "where": "src/routes/docs/testing/unit.fud",
-      "at": 33
+      "at": 29
+    },
+    "86832fc4": {
+      "source": "Páginas y flujos",
+      "translation": "Páginas y flujos",
+      "where": "src/routes/docs/testing/unit.fud",
+      "at": 30
+    },
+    "ee29b844": {
+      "source": "Historial y aprobación",
+      "translation": "Historial y aprobación",
+      "where": "src/routes/docs/testing/unit.fud",
+      "at": 31
     }
   }
 }

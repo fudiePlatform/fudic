@@ -1,0 +1,208 @@
+{
+  "routes/observatory.fud": {
+    "94826269": {
+      "source": "1. Crea la app y sírvela",
+      "translation": "1. Crea la app y sírvela",
+      "where": "src/routes/observatory.fud",
+      "at": 5
+    },
+    "83d26979": {
+      "source": "Medir con HTTP Observatory · Tutoriales de Fudic",
+      "translation": "Medir con HTTP Observatory · Tutoriales de Fudic",
+      "where": "src/routes/observatory.fud",
+      "at": 0
+    },
+    "e3863ee8": {
+      "source": "Mide las cabeceras de seguridad de una app de Fudic con HTTP Observatory de MDN: un túnel de Cloudflare hasta la preview, la nota que da, por qué falta HSTS detrás de un proxy y cómo llegar a un A+ con todos los tests.",
+      "translation": "Mide las cabeceras de seguridad de una app de Fudic con HTTP Observatory de MDN: un túnel de Cloudflare hasta la preview, la nota que da, por qué falta HSTS detrás de un proxy y cómo llegar a un A+ con todos los tests.",
+      "where": "src/routes/observatory.fud",
+      "at": 1
+    },
+    "e33e1117": {
+      "source": "Un túnel hasta tu preview, la nota de HTTP Observatory y lo que falta para pasar todos sus tests.",
+      "translation": "Un túnel hasta tu preview, la nota de HTTP Observatory y lo que falta para pasar todos sus tests.",
+      "where": "src/routes/observatory.fud",
+      "at": 2
+    },
+    "2458270b": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/observatory.fud",
+      "at": 3
+    },
+    "ab150f48": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/observatory.fud",
+      "at": 4
+    },
+    "7abd6c05": {
+      "source": "2. Un túnel con HTTPS",
+      "translation": "2. Un túnel con HTTPS",
+      "where": "src/routes/observatory.fud",
+      "at": 6
+    },
+    "d52256b1": {
+      "source": "3. La primera nota",
+      "translation": "3. La primera nota",
+      "where": "src/routes/observatory.fud",
+      "at": 7
+    },
+    "05dfa523": {
+      "source": "4. Detrás de un proxy",
+      "translation": "4. Detrás de un proxy",
+      "where": "src/routes/observatory.fud",
+      "at": 8
+    },
+    "ce317a8b": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/observatory.fud",
+      "at": 9
+    },
+    "4945cbfa": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/observatory.fud",
+      "at": 10
+    },
+    "4edfad1e": {
+      "source": "Seguridad",
+      "translation": "Seguridad",
+      "where": "src/routes/observatory.fud",
+      "at": 11
+    },
+    "0146a098": {
+      "source": "Medir con HTTP Observatory",
+      "translation": "Medir con HTTP Observatory",
+      "where": "src/routes/observatory.fud",
+      "at": 12
+    },
+    "95c91f79": {
+      "source": "Abres un túnel hasta la preview de tu app, la mides con HTTP Observatory y corriges lo que le falta hasta pasar todos sus tests.",
+      "translation": "Abres un túnel hasta la preview de tu app, la mides con HTTP Observatory y corriges lo que le falta hasta pasar todos sus tests.",
+      "where": "src/routes/observatory.fud",
+      "at": 13
+    },
+    "de91880e": {
+      "source": "Medir las cabeceras de seguridad de tu app antes de desplegarla.",
+      "translation": "Medir las cabeceras de seguridad de tu app antes de desplegarla.",
+      "where": "src/routes/observatory.fud",
+      "at": 14
+    },
+    "103b52b2": {
+      "source": "Entender por qué una app detrás de un proxy necesita <0>serve.trustProxy</0>.",
+      "translation": "Entender por qué una app detrás de un proxy necesita <0>serve.trustProxy</0>.",
+      "where": "src/routes/observatory.fud",
+      "at": 15
+    },
+    "caba39b4": {
+      "source": "Llegar a un A+ con todos los tests pasados.",
+      "translation": "Llegar a un A+ con todos los tests pasados.",
+      "where": "src/routes/observatory.fud",
+      "at": 16
+    },
+    "55a0aa28": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm, <0>curl</0> y <1><2>cloudflared</2></1>, el cliente de los túneles de Cloudflare. No hace falta cuenta.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm, <0>curl</0> y <1><2>cloudflared</2></1>, el cliente de los túneles de Cloudflare. No hace falta cuenta.",
+      "where": "src/routes/observatory.fud",
+      "at": 17
+    },
+    "84d876fc": {
+      "source": "<0>HTTP Observatory</0> es la herramienta de MDN que puntúa las cabeceras de seguridad de una web. Mide lo que se despliega, así que sirve el build:",
+      "translation": "<0>HTTP Observatory</0> es la herramienta de MDN que puntúa las cabeceras de seguridad de una web. Mide lo que se despliega, así que sirve el build:",
+      "where": "src/routes/observatory.fud",
+      "at": 18
+    },
+    "45f2ab99": {
+      "source": "Observatory analiza tu web desde internet, por HTTPS y con un certificado de verdad, y no puede llegar a <0>localhost</0>. Un túnel rápido de Cloudflare le da a tu preview una dirección pública con HTTPS. En otra terminal:",
+      "translation": "Observatory analiza tu web desde internet, por HTTPS y con un certificado de verdad, y no puede llegar a <0>localhost</0>. Un túnel rápido de Cloudflare le da a tu preview una dirección pública con HTTPS. En otra terminal:",
+      "where": "src/routes/observatory.fud",
+      "at": 19
+    },
+    "41afeac8": {
+      "source": "Entre sus mensajes, <0>cloudflared</0> escribe la dirección del túnel, una distinta cada vez:",
+      "translation": "Entre sus mensajes, <0>cloudflared</0> escribe la dirección del túnel, una distinta cada vez:",
+      "where": "src/routes/observatory.fud",
+      "at": 20
+    },
+    "df230233": {
+      "source": "Ábrela en el navegador. En vez de tu app sale un aviso de Vite:",
+      "translation": "Ábrela en el navegador. En vez de tu app sale un aviso de Vite:",
+      "where": "src/routes/observatory.fud",
+      "at": 21
+    },
+    "0df4ad24": {
+      "source": "La preview solo responde a los nombres que conoce, para que otra web no la use a tus espaldas. Permite los de los túneles:",
+      "translation": "La preview solo responde a los nombres que conoce, para que otra web no la use a tus espaldas. Permite los de los túneles:",
+      "where": "src/routes/observatory.fud",
+      "at": 22
+    },
+    "4a74e3c2": {
+      "source": "Para la preview con Ctrl+C y vuelve a arrancarla con <0>npx fudic preview</0>. El túnel sigue abierto, y ahora la dirección enseña tu app.",
+      "translation": "Para la preview con Ctrl+C y vuelve a arrancarla con <0>npx fudic preview</0>. El túnel sigue abierto, y ahora la dirección enseña tu app.",
+      "where": "src/routes/observatory.fud",
+      "at": 23
+    },
+    "22ab3787": {
+      "source": "Abre <0>HTTP Observatory</0>, escribe el nombre del túnel (sin <1>https://</1>) y analízalo. La misma prueba se puede lanzar desde la terminal, con su API:",
+      "translation": "Abre <0>HTTP Observatory</0>, escribe el nombre del túnel (sin <1>https://</1>) y analízalo. La misma prueba se puede lanzar desde la terminal, con su API:",
+      "where": "src/routes/observatory.fud",
+      "at": 24
+    },
+    "a79460fd": {
+      "source": "Una B+. La web dice qué test falla: <0>Strict-Transport-Security</0> no llega. Compruébalo:",
+      "translation": "Una B+. La web dice qué test falla: <0>Strict-Transport-Security</0> no llega. Compruébalo:",
+      "where": "src/routes/observatory.fud",
+      "at": 25
+    },
+    "b731be13": {
+      "source": "La respuesta trae la CSP, <0>referrer-policy</0> y las tres <1>cross-origin-…</1>, pero no <2>strict-transport-security</2>. Cloudflare habla HTTPS con el navegador y HTTP con tu preview, y Fudic solo manda HSTS por HTTPS. Por HTTP no tendría sentido, porque cualquiera en medio podría quitarla. La terminal de la preview ya lo había avisado con la primera petición del túnel:",
+      "translation": "La respuesta trae la CSP, <0>referrer-policy</0> y las tres <1>cross-origin-…</1>, pero no <2>strict-transport-security</2>. Cloudflare habla HTTPS con el navegador y HTTP con tu preview, y Fudic solo manda HSTS por HTTPS. Por HTTP no tendría sentido, porque cualquiera en medio podría quitarla. La terminal de la preview ya lo había avisado con la primera petición del túnel:",
+      "where": "src/routes/observatory.fud",
+      "at": 26
+    },
+    "9b21e34c": {
+      "source": "Cloudflare, como cualquier proxy, cuenta en sus propias cabeceras cómo le llegó la petición, también que fue por HTTPS. Fudic no las lee salvo que se lo pidas, porque cualquier cliente puede inventárselas. Añade <0>serve</0> al final de <1>fudic.json</1>:",
+      "translation": "Cloudflare, como cualquier proxy, cuenta en sus propias cabeceras cómo le llegó la petición, también que fue por HTTPS. Fudic no las lee salvo que se lo pidas, porque cualquier cliente puede inventárselas. Añade <0>serve</0> al final de <1>fudic.json</1>:",
+      "where": "src/routes/observatory.fud",
+      "at": 27
+    },
+    "1f7eebf3": {
+      "source": "Actívalo solo cuando la app esté detrás de un proxy en el que confíes, como aquí. Para la preview, constrúyela y sírvela otra vez, y repite el análisis:",
+      "translation": "Actívalo solo cuando la app esté detrás de un proxy en el que confíes, como aquí. Para la preview, constrúyela y sírvela otra vez, y repite el análisis:",
+      "where": "src/routes/observatory.fud",
+      "at": 28
+    },
+    "4bb9fc07": {
+      "source": "Un A+ con 150, y los doce tests pasados. Observatory suma por encima de 100 lo que va más allá del mínimo, y casi todo lo pone la plantilla de <0>page.headers</0>: la CSP con <1>default-src ''none''</1>, las tres <2>Cross-Origin-…</2>, <3>Referrer-Policy</3> y <4>frame-ancestors</4>. Los 15 puntos que faltan hasta su máximo son la integridad de los scripts, la lista de precarga de HSTS y las cookies, y por qué no se suman lo cuenta <5>Las cabeceras</5>.",
+      "translation": "Un A+ con 150, y los doce tests pasados. Observatory suma por encima de 100 lo que va más allá del mínimo, y casi todo lo pone la plantilla de <0>page.headers</0>: la CSP con <1>default-src ''none''</1>, las tres <2>Cross-Origin-…</2>, <3>Referrer-Policy</3> y <4>frame-ancestors</4>. Los 15 puntos que faltan hasta su máximo son la integridad de los scripts, la lista de precarga de HSTS y las cookies, y por qué no se suman lo cuenta <5>Las cabeceras</5>.",
+      "where": "src/routes/observatory.fud",
+      "at": 29
+    },
+    "02c73e28": {
+      "source": "Al acabar, cierra el túnel con Ctrl+C, porque mientras está abierto cualquiera puede ver tu preview. En producción, la redirección de HTTP a HTTPS y el certificado los pone tu hosting, como aquí los ha puesto Cloudflare. Qué hace cada cabecera está en <0>Las cabeceras</0>, y <1>serve.trustProxy</1>, en <2>El servidor</2>.",
+      "translation": "Al acabar, cierra el túnel con Ctrl+C, porque mientras está abierto cualquiera puede ver tu preview. En producción, la redirección de HTTP a HTTPS y el certificado los pone tu hosting, como aquí los ha puesto Cloudflare. Qué hace cada cabecera está en <0>Las cabeceras</0>, y <1>serve.trustProxy</1>, en <2>El servidor</2>.",
+      "where": "src/routes/observatory.fud",
+      "at": 30
+    },
+    "f9441e49": {
+      "source": "El proyecto terminado está en <0>la solución de Medir con HTTP Observatory, en GitHub</0>. Compara tu <1>fudic.json</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Medir con HTTP Observatory, en GitHub</0>. Compara tu <1>fudic.json</1> con el suyo.",
+      "where": "src/routes/observatory.fud",
+      "at": 31
+    },
+    "c228b8cb": {
+      "source": "Cabeceras de seguridad",
+      "translation": "Cabeceras de seguridad",
+      "where": "src/routes/observatory.fud",
+      "at": 32
+    },
+    "e83b0c9e": {
+      "source": "Content Security Policy",
+      "translation": "Content Security Policy",
+      "where": "src/routes/observatory.fud",
+      "at": 33
+    }
+  }
+}

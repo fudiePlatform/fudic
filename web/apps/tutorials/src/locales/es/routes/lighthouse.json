@@ -1,0 +1,286 @@
+{
+  "routes/lighthouse.fud": {
+    "ebdacd61": {
+      "source": "Un 100 en Lighthouse · Tutoriales de Fudic",
+      "translation": "Un 100 en Lighthouse · Tutoriales de Fudic",
+      "where": "src/routes/lighthouse.fud",
+      "at": 0
+    },
+    "b8d94955": {
+      "source": "Lleva una app de Fudic a 100 en los cuatro apartados de Lighthouse: medir el build y no fudic dev, la meta description, el alt y el tamaño de una imagen, el texto de un enlace y lo que cuesta la fuente en móvil.",
+      "translation": "Lleva una app de Fudic a 100 en los cuatro apartados de Lighthouse: medir el build y no fudic dev, la meta description, el alt y el tamaño de una imagen, el texto de un enlace y lo que cuesta la fuente en móvil.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 1
+    },
+    "2fc9fa07": {
+      "source": "Mide tu app con Lighthouse y corrige lo que baja la nota, hasta 100 en móvil y escritorio.",
+      "translation": "Mide tu app con Lighthouse y corrige lo que baja la nota, hasta 100 en móvil y escritorio.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 2
+    },
+    "3f9a77dc": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/lighthouse.fud",
+      "at": 3
+    },
+    "b6bf8fcf": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/lighthouse.fud",
+      "at": 4
+    },
+    "dc16935a": {
+      "source": "1. Mide fudic dev, para ver por qué no",
+      "translation": "1. Mide fudic dev, para ver por qué no",
+      "where": "src/routes/lighthouse.fud",
+      "at": 5
+    },
+    "a4ec0fa9": {
+      "source": "2. Mide el build",
+      "translation": "2. Mide el build",
+      "where": "src/routes/lighthouse.fud",
+      "at": 6
+    },
+    "cf49c15a": {
+      "source": "3. Contenido de verdad",
+      "translation": "3. Contenido de verdad",
+      "where": "src/routes/lighthouse.fud",
+      "at": 7
+    },
+    "7e4069bb": {
+      "source": "4. La fuente, en móvil",
+      "translation": "4. La fuente, en móvil",
+      "where": "src/routes/lighthouse.fud",
+      "at": 8
+    },
+    "11e7c7ed": {
+      "source": "5. Escritorio, y lo que no mide",
+      "translation": "5. Escritorio, y lo que no mide",
+      "where": "src/routes/lighthouse.fud",
+      "at": 9
+    },
+    "22c9e2b9": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/lighthouse.fud",
+      "at": 10
+    },
+    "acbbd2e7": {
+      "source": "Avanzado",
+      "translation": "Avanzado",
+      "where": "src/routes/lighthouse.fud",
+      "at": 11
+    },
+    "1d4f8add": {
+      "source": "Rendimiento",
+      "translation": "Rendimiento",
+      "where": "src/routes/lighthouse.fud",
+      "at": 12
+    },
+    "4b4cb7f3": {
+      "source": "Un 100 en Lighthouse",
+      "translation": "Un 100 en Lighthouse",
+      "where": "src/routes/lighthouse.fud",
+      "at": 13
+    },
+    "13bec572": {
+      "source": "Mides tu app con Lighthouse y corriges, uno a uno, los fallos que le bajan la nota, hasta sacar 100 en sus cuatro apartados.",
+      "translation": "Mides tu app con Lighthouse y corriges, uno a uno, los fallos que le bajan la nota, hasta sacar 100 en sus cuatro apartados.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 14
+    },
+    "6c8161ed": {
+      "source": "Medir lo que se despliega, y no el servidor de desarrollo.",
+      "translation": "Medir lo que se despliega, y no el servidor de desarrollo.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 15
+    },
+    "30e97d7f": {
+      "source": "Corregir los fallos de accesibilidad y SEO más comunes de una página.",
+      "translation": "Corregir los fallos de accesibilidad y SEO más comunes de una página.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 16
+    },
+    "d42ca13b": {
+      "source": "Ver cuánto pesa una fuente en la nota de móvil.",
+      "translation": "Ver cuánto pesa una fuente en la nota de móvil.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 17
+    },
+    "2a351cfd": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y Google Chrome.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y Google Chrome.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 18
+    },
+    "5d50cafa": {
+      "source": "1. Mide <0>fudic dev</0>, para ver por qué no",
+      "translation": "1. Mide <0>fudic dev</0>, para ver por qué no",
+      "where": "src/routes/lighthouse.fud",
+      "at": 19
+    },
+    "529e7038": {
+      "source": "Lighthouse mide una página en cuatro apartados: rendimiento, accesibilidad, buenas prácticas y SEO. Crea una app y arráncala como mientras trabajas en ella:",
+      "translation": "Lighthouse mide una página en cuatro apartados: rendimiento, accesibilidad, buenas prácticas y SEO. Crea una app y arráncala como mientras trabajas en ella:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 20
+    },
+    "ddb3315b": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. En otra terminal, mídela con la CLI de Lighthouse. Abre Chrome, analiza la página como un móvil y enseña el informe:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. En otra terminal, mídela con la CLI de Lighthouse. Abre Chrome, analiza la página como un móvil y enseña el informe:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 21
+    },
+    "82eb00a6": {
+      "source": "Rendimiento entre 97 y 100 según la pasada, accesibilidad 100, buenas prácticas 100 y SEO 90. Aun con 100, el informe pide en rendimiento, con sus títulos en inglés:",
+      "translation": "Rendimiento entre 97 y 100 según la pasada, accesibilidad 100, buenas prácticas 100 y SEO 90. Aun con 100, el informe pide en rendimiento, con sus títulos en inglés:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 22
+    },
+    "b55f2053": {
+      "source": "Nada de eso es de tu app. <0>fudic dev</0> sirve el código sin empaquetar ni minificar y lo recompila al pedirlo, para que cada cambio se vea al guardar. Para el servidor con Ctrl+C.",
+      "translation": "Nada de eso es de tu app. <0>fudic dev</0> sirve el código sin empaquetar ni minificar y lo recompila al pedirlo, para que cada cambio se vea al guardar. Para el servidor con Ctrl+C.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 23
+    },
+    "afc17383": {
+      "source": "Construye la app y sirve el build, que es lo que verá quien la visite:",
+      "translation": "Construye la app y sirve el build, que es lo que verá quien la visite:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 24
+    },
+    "b900c9be": {
+      "source": "Mídela otra vez, ahora en el puerto de la preview:",
+      "translation": "Mídela otra vez, ahora en el puerto de la preview:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 25
+    },
+    "d0b4e2b8": {
+      "source": "Rendimiento 100, con el primer pintado en 0,6 segundos, accesibilidad 100, buenas prácticas 100 y SEO 90. Lo único que falla:",
+      "translation": "Rendimiento 100, con el primer pintado en 0,6 segundos, accesibilidad 100, buenas prácticas 100 y SEO 90. Lo único que falla:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 26
+    },
+    "66996ca0": {
+      "source": "Es el resumen que enseña un buscador bajo el título. Añádelo en el <0><head></0> de la página:",
+      "translation": "Es el resumen que enseña un buscador bajo el título. Añádelo en el <0><head></0> de la página:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 27
+    },
+    "888b75d5": {
+      "source": "Para la preview, construye, sírvela otra vez y mide: 100 en los cuatro.",
+      "translation": "Para la preview, construye, sírvela otra vez y mide: 100 en los cuatro.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 28
+    },
+    "e6203414": {
+      "source": "Una página con un título siempre saca buena nota. Dale una imagen y un enlace. Guarda una imagen en <0>public/coffee.svg</0>:",
+      "translation": "Una página con un título siempre saca buena nota. Dale una imagen y un enlace. Guarda una imagen en <0>public/coffee.svg</0>:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 29
+    },
+    "c02687d0": {
+      "source": "Crea la página a la que va el enlace:",
+      "translation": "Crea la página a la que va el enlace:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 30
+    },
+    "999ee11e": {
+      "source": "Y escribe esto debajo del <0><h1></0> de la portada:",
+      "translation": "Y escribe esto debajo del <0><h1></0> de la portada:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 31
+    },
+    "fb620d7d": {
+      "source": "Construye, sirve y mide. Accesibilidad baja a 87 y SEO a 82, por tres fallos:",
+      "translation": "Construye, sirve y mide. Accesibilidad baja a 87 y SEO a 82, por tres fallos:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 32
+    },
+    "963ac028": {
+      "source": "<0>Sin <1>alt</1></0>, un lector de pantalla no sabe qué enseña la imagen, y un buscador tampoco.",
+      "translation": "<0>Sin <1>alt</1></0>, un lector de pantalla no sabe qué enseña la imagen, y un buscador tampoco.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 33
+    },
+    "abadbef0": {
+      "source": "<0>Sin <1>width</1> y <2>height</2></0>, el navegador no reserva su hueco y el texto de debajo salta cuando llega la imagen.",
+      "translation": "<0>Sin <1>width</1> y <2>height</2></0>, el navegador no reserva su hueco y el texto de debajo salta cuando llega la imagen.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 34
+    },
+    "ee90f9b3": {
+      "source": "<0>«here»</0> no dice adónde va el enlace. Quien recorre los enlaces de una página, con un lector de pantalla o un buscador, oye solo eso.",
+      "translation": "<0>«here»</0> no dice adónde va el enlace. Quien recorre los enlaces de una página, con un lector de pantalla o un buscador, oye solo eso.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 35
+    },
+    "fbd44d30": {
+      "source": "Corrige los tres:",
+      "translation": "Corrige los tres:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 36
+    },
+    "6bebd5dd": {
+      "source": "Construye, sirve y mide: accesibilidad y SEO vuelven a 100, y rendimiento sigue en 100:",
+      "translation": "Construye, sirve y mide: accesibilidad y SEO vuelven a 100, y rendimiento sigue en 100:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 37
+    },
+    "b363285a": {
+      "source": "Lighthouse simula un móvil lento con una red 4G mala, y el primer pintado de la página con texto es el mismo que el de la página con solo su título, 0,6 segundos. El texto se pinta con la fuente de la marca, Inter Tight, que no lo retrasa. El principio de <0>src/brand/fonts.css</0> cuenta por qué:",
+      "translation": "Lighthouse simula un móvil lento con una red 4G mala, y el primer pintado de la página con texto es el mismo que el de la página con solo su título, 0,6 segundos. El texto se pinta con la fuente de la marca, Inter Tight, que no lo retrasa. El principio de <0>src/brand/fonts.css</0> cuenta por qué:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 38
+    },
+    "c75960e8": {
+      "source": "La fuente completa de Inter pesa unos 350 KB, y en móvil el primer pintado la esperaría. Recortada a lo que usa la página, son 23 KB. La precarga llega en la cabecera <0>Link</0> de la respuesta, así que el navegador la pide antes de leer el HTML. Compruébalo:",
+      "translation": "La fuente completa de Inter pesa unos 350 KB, y en móvil el primer pintado la esperaría. Recortada a lo que usa la página, son 23 KB. La precarga llega en la cabecera <0>Link</0> de la respuesta, así que el navegador la pide antes de leer el HTML. Compruébalo:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 39
+    },
+    "f02ddd2f": {
+      "source": "Si cambias de fuente, recórtala a los pesos y caracteres que uses y precárgala igual: es lo que hace esta web, contado en <0>Lo que movió la nota</0>. Para usar la fuente del sistema, el mismo comentario dice qué borrar.",
+      "translation": "Si cambias de fuente, recórtala a los pesos y caracteres que uses y precárgala igual: es lo que hace esta web, contado en <0>Lo que movió la nota</0>. Para usar la fuente del sistema, el mismo comentario dice qué borrar.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 40
+    },
+    "f651a146": {
+      "source": "Por defecto, Lighthouse mide como un móvil. Para escritorio:",
+      "translation": "Por defecto, Lighthouse mide como un móvil. Para escritorio:",
+      "where": "src/routes/lighthouse.fud",
+      "at": 41
+    },
+    "ffbc1f41": {
+      "source": "100 en los cuatro, con el primer pintado en 0,2 segundos. Lo mismo sale en la pestaña Lighthouse de las herramientas de Chrome, en una ventana de incógnito para que no cuenten las extensiones.",
+      "translation": "100 en los cuatro, con el primer pintado en 0,2 segundos. Lo mismo sale en la pestaña Lighthouse de las herramientas de Chrome, en una ventana de incógnito para que no cuenten las extensiones.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 42
+    },
+    "ab73de73": {
+      "source": "Lighthouse carga la página y no toca nada, así que no mide lo que tarda en responder a un clic, el INP. Ese se mide usándola, como cuenta <0>El INP, interactuando</0>. Al acabar, para la preview con Ctrl+C.",
+      "translation": "Lighthouse carga la página y no toca nada, así que no mide lo que tarda en responder a un clic, el INP. Ese se mide usándola, como cuenta <0>El INP, interactuando</0>. Al acabar, para la preview con Ctrl+C.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 43
+    },
+    "db64fda7": {
+      "source": "El proyecto terminado está en <0>la solución de Un 100 en Lighthouse, en GitHub</0>. Compara tu <1>src/routes/index.fud</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Un 100 en Lighthouse, en GitHub</0>. Compara tu <1>src/routes/index.fud</1> con el suyo.",
+      "where": "src/routes/lighthouse.fud",
+      "at": 44
+    },
+    "abd4ebce": {
+      "source": "Caché HTTP de páginas y assets",
+      "translation": "Caché HTTP de páginas y assets",
+      "where": "src/routes/lighthouse.fud",
+      "at": 45
+    },
+    "ec63dbef": {
+      "source": "Probar un componente",
+      "translation": "Probar un componente",
+      "where": "src/routes/lighthouse.fud",
+      "at": 46
+    }
+  }
+}

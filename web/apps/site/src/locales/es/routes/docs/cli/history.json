@@ -60,95 +60,89 @@
       "where": "src/routes/docs/cli/history.fud",
       "at": 9
     },
-    "7495baad": {
-      "source": "fudic history <piece>",
-      "translation": "fudic history <piece>",
-      "where": "src/routes/docs/cli/history.fud",
-      "at": 10
-    },
     "9c8a69f4": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 11
+      "at": 10
     },
     "10ba6440": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 12
+      "at": 11
     },
     "4d414033": {
       "source": "<piece>",
       "translation": "<piece>",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 13
+      "at": 12
     },
     "defdf831": {
       "source": "El <0>.fud</0> de un componente o de una ruta, o su carpeta.",
       "translation": "El <0>.fud</0> de un componente o de una ruta, o su carpeta.",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 14
+      "at": 13
     },
     "f055ffa5": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 15
+      "at": 14
     },
     "3a94ec6d": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 16
+      "at": 15
     },
     "433c2b36": {
       "source": "--json",
       "translation": "--json",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 17
+      "at": 16
     },
     "ca8a8196": {
       "source": "El estado entero, en JSON.",
       "translation": "El estado entero, en JSON.",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 18
+      "at": 17
     },
     "f605e756": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 19
-    },
-    "697f3b35": {
-      "source": "fudic history src/components/shop-cart\nfudic history src/routes/blog --json",
-      "translation": "fudic history src/components/shop-cart\nfudic history src/routes/blog --json",
-      "where": "src/routes/docs/cli/history.fud",
-      "at": 20
+      "at": 18
     },
     "d1762251": {
       "source": "Una pieza recién creada:",
       "translation": "Una pieza recién creada:",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 21
-    },
-    "9aa60455": {
-      "source": "fudic history src/components/shop-cart\nshop-cart  not approved · tests not run · spec not run",
-      "translation": "fudic history src/components/shop-cart\nshop-cart  not approved · tests not run · spec not run",
-      "where": "src/routes/docs/cli/history.fud",
-      "at": 22
+      "at": 19
     },
     "472fca64": {
       "source": "Cuando hay historial, cada parte dice algo así: <0>approved by ana (valid)</0> o <1>(expired)</1>, y <2>tests pass 6/6</2>. <3>spec stale (was pass)</3> significa que los criterios pasaron, pero los ficheros han cambiado desde entonces.",
       "translation": "Cuando hay historial, cada parte dice algo así: <0>approved by ana (valid)</0> o <1>(expired)</1>, y <2>tests pass 6/6</2>. <3>spec stale (was pass)</3> significa que los criterios pasaron, pero los ficheros han cambiado desde entonces.",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 23
+      "at": 20
     },
     "061f743e": {
       "source": "<0>¿Sigue valiendo?</0>: cómo se calcula el estado.",
       "translation": "<0>¿Sigue valiendo?</0>: cómo se calcula el estado.",
       "where": "src/routes/docs/cli/history.fud",
-      "at": 24
+      "at": 21
+    },
+    "74b9a60c": {
+      "source": "fudic accept",
+      "translation": "fudic accept",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 22
+    },
+    "7e76331f": {
+      "source": "El formateador",
+      "translation": "El formateador",
+      "where": "src/routes/docs/cli/history.fud",
+      "at": 23
     }
   }
 }

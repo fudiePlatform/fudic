@@ -1,0 +1,226 @@
+{
+  "routes/error-page.fud": {
+    "cb60307b": {
+      "source": "Tu página de error · Tutoriales de Fudic",
+      "translation": "Your error page · Fudic tutorials",
+      "where": "src/routes/error-page.fud",
+      "at": 0
+    },
+    "3b6f6695": {
+      "source": "Crea la página de error de tu app de Fudic con la CLI: un 404 con tu layout, un enlace para volver, un 403 con su motivo y lo que un 500 no enseña en producción.",
+      "translation": "Create your Fudic app''s error page with the CLI: a 404 with your layout, a link back, a 403 with its reason and what a 500 does not reveal in production.",
+      "where": "src/routes/error-page.fud",
+      "at": 1
+    },
+    "6dd8fe8a": {
+      "source": "Un 404, un 403 y un 500 con el aspecto de tu app, y el status de verdad.",
+      "translation": "A 404, a 403 and a 500 that look like your app, with the real status.",
+      "where": "src/routes/error-page.fud",
+      "at": 2
+    },
+    "4b6ad21f": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/error-page.fud",
+      "at": 3
+    },
+    "d758a421": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/error-page.fud",
+      "at": 4
+    },
+    "f8ffdf91": {
+      "source": "1. Crea la app y rompe un enlace",
+      "translation": "1. Create the app and break a link",
+      "where": "src/routes/error-page.fud",
+      "at": 5
+    },
+    "e26f8825": {
+      "source": "2. Tu página de error",
+      "translation": "2. Your error page",
+      "where": "src/routes/error-page.fud",
+      "at": 6
+    },
+    "05fd5f52": {
+      "source": "3. Un error con su motivo",
+      "translation": "3. An error with its reason",
+      "where": "src/routes/error-page.fud",
+      "at": 7
+    },
+    "d96df2f8": {
+      "source": "4. Lo que un error no enseña",
+      "translation": "4. What an error does not reveal",
+      "where": "src/routes/error-page.fud",
+      "at": 8
+    },
+    "886ea03b": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/error-page.fud",
+      "at": 9
+    },
+    "11243e5f": {
+      "source": "Principiante",
+      "translation": "Beginner",
+      "where": "src/routes/error-page.fud",
+      "at": 10
+    },
+    "7119eade": {
+      "source": "Rutas y layouts",
+      "translation": "Routes and layouts",
+      "where": "src/routes/error-page.fud",
+      "at": 11
+    },
+    "eb7717bb": {
+      "source": "Tu página de error",
+      "translation": "Your error page",
+      "where": "src/routes/error-page.fud",
+      "at": 12
+    },
+    "3e6e9943": {
+      "source": "Cambias la página mínima que Fudic enseña ante un error por la tuya, con tu layout, un enlace para volver y el motivo del error cuando lo hay.",
+      "translation": "You replace the minimal page Fudic shows on an error with your own, with your layout, a link back and the reason for the error when there is one.",
+      "where": "src/routes/error-page.fud",
+      "at": 13
+    },
+    "423e7cd3": {
+      "source": "Crear la página de error con <0>fudic g error-page</0>.",
+      "translation": "Create the error page with <0>fudic g error-page</0>.",
+      "where": "src/routes/error-page.fud",
+      "at": 14
+    },
+    "b0e49997": {
+      "source": "Leer en ella el error que la trae: su status, su motivo y de dónde venía el usuario.",
+      "translation": "Read in it the error that brought the user there: its status, its reason and where the user came from.",
+      "where": "src/routes/error-page.fud",
+      "at": 15
+    },
+    "8e80e76a": {
+      "source": "Saber qué enseña un error en desarrollo y qué en producción.",
+      "translation": "Know what an error shows in development and what it shows in production.",
+      "where": "src/routes/error-page.fud",
+      "at": 16
+    },
+    "5e5c88fa": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/error-page.fud",
+      "at": 17
+    },
+    "43279da5": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Pon en About un enlace a una página que no existe:",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. In About, add a link to a page that does not exist:",
+      "where": "src/routes/error-page.fud",
+      "at": 18
+    },
+    "7c005b38": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/about</1> y pulsa el enlace. Sale la página mínima de Fudic, un «404» y un «Not Found» sin estilos ni layout. Funciona, pero no parece tu app.",
+      "translation": "Start <0>npx fudic dev</0>, open <1>http://localhost:5173/about</1> and click the link. Fudic''s minimal page appears, a \"404\" and a \"Not Found\" with no styles or layout. It works, but it does not look like your app.",
+      "where": "src/routes/error-page.fud",
+      "at": 19
+    },
+    "f7b493b7": {
+      "source": "La CLI escribe <0>src/routes/_error.fud</0>, con el mismo layout que las demás páginas:",
+      "translation": "The CLI writes <0>src/routes/_error.fud</0>, with the same layout as your other pages:",
+      "where": "src/routes/error-page.fud",
+      "at": 20
+    },
+    "1505d9a3": {
+      "source": "Es una página como las demás, pero sin URL propia: el guion bajo la saca de las rutas, y <0>/_error</0> no existe. Su <1>data</1> es el error que la trae. Vuelve a About y pulsa el enlace:",
+      "translation": "It is a page like the others, but without a URL of its own: the leading underscore takes it out of the routes, and <0>/_error</0> does not exist. Its <1>data</1> is the error that brought the user there. Go back to About and click the link:",
+      "where": "src/routes/error-page.fud",
+      "at": 21
+    },
+    "b634e724": {
+      "source": "<0>El status sigue siendo 404.</0> Míralo en la pestaña Red: la página de error se pinta en la URL que falló, <1>/team</1>, y un buscador sabe que no existe.",
+      "translation": "<0>The status is still 404.</0> Check it in the Network tab: the error page is rendered at the URL that failed, <1>/team</1>, and a search engine knows it does not exist.",
+      "where": "src/routes/error-page.fud",
+      "at": 22
+    },
+    "57e079cf": {
+      "source": "<0>«Back» lleva a <1>/about</1>,</0> la página de la que venías. Sale de la cabecera <2>Referer</2> que envía el navegador, y solo si es de tu app. Escribe <3>http://localhost:5173/team</3> en la barra de direcciones: como no vienes de ninguna página, dice «Home».",
+      "translation": "<0>\"Back\" goes to <1>/about</1>,</0> the page you came from. It comes from the <2>Referer</2> header the browser sends, and only if it belongs to your app. Type <3>http://localhost:5173/team</3> in the address bar: since you are not coming from any page, it says \"Home\".",
+      "where": "src/routes/error-page.fud",
+      "at": 23
+    },
+    "e7c44069": {
+      "source": "La página de error también se pinta cuando el servidor no puede pintar una página. Crea una con datos del servidor:",
+      "translation": "The error page is also rendered when the server cannot render a page. Create one with server data:",
+      "where": "src/routes/error-page.fud",
+      "at": 24
+    },
+    "46a1eee8": {
+      "source": "La CLI añade <0>@fudic/http</0> al proyecto y lo instala; <1>fudic dev</1> lo ve sin volver a arrancarlo.",
+      "translation": "The CLI adds <0>@fudic/http</0> to the project and installs it; <1>fudic dev</1> picks it up without restarting.",
+      "where": "src/routes/error-page.fud",
+      "at": 25
+    },
+    "4ff2df8a": {
+      "source": "Y haz que su <0>load</0>, el código que calcula sus datos, la rechace con <1>forbidden()</1> y un motivo:",
+      "translation": "And make its <0>load</0>, the code that computes its data, reject the request with <1>forbidden()</1> and a reason:",
+      "where": "src/routes/error-page.fud",
+      "at": 26
+    },
+    "314a1618": {
+      "source": "Abre <0>http://localhost:5173/admin</0>:",
+      "translation": "Open <0>http://localhost:5173/admin</0>:",
+      "where": "src/routes/error-page.fud",
+      "at": 27
+    },
+    "69063d28": {
+      "source": "El motivo llega en <0>data.detail</0>, y el status es 403. <1>@fudic/http</1> trae también <2>badRequest</2>, <3>unauthorized</3>, <4>notFound</4> y <5>conflict</5>, cada uno con su status. El test que escribió la CLI espera un 200; cámbialo para que espere el 403:",
+      "translation": "The reason arrives in <0>data.detail</0>, and the status is 403. <1>@fudic/http</1> also provides <2>badRequest</2>, <3>unauthorized</3>, <4>notFound</4> and <5>conflict</5>, each with its own status. The test the CLI wrote expects a 200; change it to expect the 403:",
+      "where": "src/routes/error-page.fud",
+      "at": 28
+    },
+    "f43cacc2": {
+      "source": "Un fallo que nadie esperaba no es un <0>forbidden</0>: es un error cualquiera, con un mensaje pensado para ti. Cambia el <1>load</1> de Admin:",
+      "translation": "A failure nobody expected is not a <0>forbidden</0>: it is an ordinary error, with a message meant for you. Change Admin''s <1>load</1>:",
+      "where": "src/routes/error-page.fud",
+      "at": 29
+    },
+    "0e82b28a": {
+      "source": "En <0>fudic dev</0>, <1>/admin</1> dice «500 · Internal Server Error» y, debajo, el mensaje, que te ayuda a encontrar el fallo. La terminal escribe el error con su pila:",
+      "translation": "In <0>fudic dev</0>, <1>/admin</1> says \"500 · Internal Server Error\" and, below it, the message, which helps you find the failure. The terminal prints the error with its stack:",
+      "where": "src/routes/error-page.fud",
+      "at": 30
+    },
+    "6cd740a8": {
+      "source": "Ahora detén <0>fudic dev</0>, construye la app y sírvela como en producción:",
+      "translation": "Now stop <0>fudic dev</0>, build the app and serve it as in production:",
+      "where": "src/routes/error-page.fud",
+      "at": 31
+    },
+    "8728faa7": {
+      "source": "En <0>http://localhost:4173/admin</0> sale el mismo 500 sin el mensaje. Lo que dice un error cualquiera, como el nombre de un servidor interno, nunca llega al usuario, pero la terminal de <1>fudic preview</1> sigue escribiéndolo con su pila. Lo que dices a propósito, con <2>forbidden(''…'')</2> y los demás, sí llega al usuario. Vuelve a dejar el <3>forbidden</3> en <4>admin.ts</4>.",
+      "translation": "At <0>http://localhost:4173/admin</0> you get the same 500 without the message. What an ordinary error says, such as the name of an internal server, never reaches the user, but the <1>fudic preview</1> terminal still prints it with its stack. What you say on purpose, with <2>forbidden(''…'')</2> and the others, does reach the user. Put the <3>forbidden</3> back in <4>admin.ts</4>.",
+      "where": "src/routes/error-page.fud",
+      "at": 32
+    },
+    "aa57aba7": {
+      "source": "Qué más trae <0>data</0> y cuándo se pinta la página está en <1>La página de error</1>. El comando, en <2>fudic generate error-page</2>.",
+      "translation": "What else <0>data</0> contains and when the page is rendered are covered in <1>The error page</1>. The command is covered in <2>fudic generate error-page</2>.",
+      "where": "src/routes/error-page.fud",
+      "at": 33
+    },
+    "d910b8cf": {
+      "source": "El proyecto terminado está en <0>la solución de Tu página de error, en GitHub</0>. Compara tu <1>_error.fud</1> y tu <2>src/server/routes/admin.ts</2> con los suyos.",
+      "translation": "The finished project is in <0>the solution to Your error page on GitHub</0>. Compare your <1>_error.fud</1> and <2>src/server/routes/admin.ts</2> with theirs.",
+      "where": "src/routes/error-page.fud",
+      "at": 34
+    },
+    "0004a162": {
+      "source": "Rutas con parámetro",
+      "translation": "Routes with a parameter",
+      "where": "src/routes/error-page.fud",
+      "at": 35
+    },
+    "850fc934": {
+      "source": "Datos del servidor para la página",
+      "translation": "Server data for the page",
+      "where": "src/routes/error-page.fud",
+      "at": 36
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "routes/attributes-and-classes.fud": {
+    "57674270": {
+      "source": "El proyecto terminado está en <0>la solución de Atributos, propiedades y clases, en GitHub</0>. Compara tu <1>index.fud</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to Attributes, properties and classes on GitHub</0>. Compare your <1>index.fud</1> with theirs.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 36
+    },
+    "4f632cf5": {
+      "source": "Atributos, propiedades y clases · Tutoriales de Fudic",
+      "translation": "Attributes, properties and classes · Fudic tutorials",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 0
+    },
+    "08b7dde1": {
+      "source": "Da valor a los atributos con expresiones en una plantilla de Fudic, enciende clases con class: y cambia un estilo con style: en lugar de una expresión dentro del style.",
+      "translation": "Set attributes from expressions in a Fudic template, switch classes on with class: and change a style with style: instead of putting an expression inside style.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 1
+    },
+    "c730e07f": {
+      "source": "Atributos con expresiones, atributos booleanos, clases con class: y un estilo que cambia con style:.",
+      "translation": "Attributes with expressions, boolean attributes, classes with class: and a style that changes with style:.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 2
+    },
+    "83fe38fe": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 3
+    },
+    "2438c5b1": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 4
+    },
+    "1cd3582d": {
+      "source": "1. Crea la app",
+      "translation": "1. Create the app",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 5
+    },
+    "54889ab0": {
+      "source": "2. Atributos con expresiones",
+      "translation": "2. Attributes with expressions",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 6
+    },
+    "6f6132a8": {
+      "source": "3. Enciende clases",
+      "translation": "3. Switch classes on",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 7
+    },
+    "9ecf036c": {
+      "source": "4. Un estilo que cambia",
+      "translation": "4. A style that changes",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 8
+    },
+    "9746a6da": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 9
+    },
+    "72138ae2": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 10
+    },
+    "0b703799": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Template syntax",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 11
+    },
+    "40ef13af": {
+      "source": "Atributos, propiedades y clases",
+      "translation": "Attributes, properties and classes",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 12
+    },
+    "78911a65": {
+      "source": "Das valor a un enlace y a dos botones con expresiones, tachas una tarea con una clase que se enciende sola y pintas otra con un color que sale del código.",
+      "translation": "You set a link and two buttons from expressions, strike through a task with a class that switches on by itself, and color another with a value that comes from your code.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 13
+    },
+    "3593b8da": {
+      "source": "Dar valor a un atributo con <0>@</0>, solo o mezclado con texto, y saber qué hace un atributo booleano con <1>true</1> y <2>false</2>.",
+      "translation": "Set an attribute from an expression with <0>@</0>, alone or mixed with text, and know what a boolean attribute does with <1>true</1> and <2>false</2>.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 14
+    },
+    "8c12d6a7": {
+      "source": "Distinguir un atributo de una propiedad del DOM.",
+      "translation": "Tell an attribute from a DOM property.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 15
+    },
+    "ee56e495": {
+      "source": "Encender y apagar una clase con <0>class:</0>, y escribir una propiedad de estilo con <1>style:</1>.",
+      "translation": "Switch a class on and off with <0>class:</0>, and write a style property with <1>style:</1>.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 16
+    },
+    "fd2f33a9": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 17
+    },
+    "5b27b15e": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. Open <1>http://localhost:5173/</1> and keep the terminal in view. If this is your first time, <2>Your first app</2> explains each command.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 18
+    },
+    "ff3f891a": {
+      "source": "Sustituye la página de inicio por esta:",
+      "translation": "Replace the home page with this one:",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 19
+    },
+    "176a80df": {
+      "source": "Guarda y abre el código fuente con Ctrl+U:",
+      "translation": "Save and open the page source with Ctrl+U:",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 20
+    },
+    "4d726c7e": {
+      "source": "<0><1>title=@title</1> toma todo su valor de la expresión.</0> Si el valor mezcla texto y expresión, como el <2>href</2>, va entre comillas.",
+      "translation": "<0><1>title=@title</1> takes its whole value from the expression.</0> If the value mixes text and an expression, like the <2>href</2>, it goes in quotes.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 21
+    },
+    "63c35797": {
+      "source": "<0>Un atributo booleano sigue al valor.</0> Con <1>true</1> se escribe vacío, y el botón Publish queda desactivado. Con <2>false</2> desaparece, y Save no lleva <3>disabled</3>.",
+      "translation": "<0>A boolean attribute follows the value.</0> With <1>true</1> it is written empty, and the Publish button is disabled. With <2>false</2> it disappears, and Save has no <3>disabled</3>.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 22
+    },
+    "9a9911a4": {
+      "source": "El punto que usaste para pasar props a un componente, en un elemento nativo, asigna una propiedad del DOM: <0><input type=\"checkbox\" .indeterminate=@partial></0>. Una propiedad no está en el HTML, así que solo existe en el navegador. El input llega como <1><input type=\"checkbox\"></1>, y la página trae un script pequeño que asigna la propiedad al cargar. Para que algo se vea antes de que corra ningún script, usa el atributo.",
+      "translation": "The dot you used to pass props to a component assigns a DOM property when you put it on a native element: <0><input type=\"checkbox\" .indeterminate=@partial></0>. A property is not part of the HTML, so it only exists in the browser. The input arrives as <1><input type=\"checkbox\"></1>, and the page includes a small script that assigns the property on load. If something has to show before any script runs, use the attribute.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 23
+    },
+    "0dc5c0cc": {
+      "source": "Añade dos tareas al <0>@code</0>, debajo de <1>published</1>:",
+      "translation": "Add two tasks to the <0>@code</0>, below <1>published</1>:",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 24
+    },
+    "626c9849": {
+      "source": "Un estilo para las tareas hechas, en el <0><head></0>:",
+      "translation": "A style for finished tasks, in the <0><head></0>:",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 25
+    },
+    "784f7946": {
+      "source": "Y la lista, al final de la página:",
+      "translation": "And the list, at the end of the page:",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 26
+    },
+    "3a02544b": {
+      "source": "Buy bread sale tachada. En el código fuente:",
+      "translation": "Buy bread comes out struck through. In the page source:",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 27
+    },
+    "9faa1621": {
+      "source": "<0><1>class:done=@condición</1> enciende la clase <2>done</2></0> cuando la condición es <3>true</3>, y la quita cuando es <4>false</4>.",
+      "translation": "<0><1>class:done=@condición</1> switches the <2>done</2> class on</0> when the condition is <3>true</3>, and removes it when it is <4>false</4>.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 28
+    },
+    "53da7953": {
+      "source": "<0>No pisa la clase fija.</0> <1>task</1> sigue en las dos tareas, y <2>done</2> se suma a la que toca.",
+      "translation": "<0>It does not overwrite the fixed class.</0> <1>task</1> stays on both tasks, and <2>done</2> is added to the one that needs it.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 29
+    },
+    "c77e1e31": {
+      "source": "Fudic solo toca las clases que escribe él. Cuando la condición cambie en el navegador, quitará o pondrá <0>done</0> sin tocar <1>task</1> ni las que añada otro código. Las clases están en <2>Atributos y propiedades</2>.",
+      "translation": "Fudic only touches the classes it writes itself. When the condition changes in the browser, it will add or remove <0>done</0> without touching <1>task</1> or any class that other code adds. Classes are covered in <2>Attributes and properties</2>.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 30
+    },
+    "c31ebdee": {
+      "source": "Pinta de rojo la tarea pendiente con un <0>style</0> que lee un color del <1>@code</1>:",
+      "translation": "Color the pending task red with a <0>style</0> that reads a color from the <1>@code</1>:",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 31
+    },
+    "33134c33": {
+      "source": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza:",
+      "translation": "When you save, the <0>fudic dev</0> terminal rejects it:",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 32
+    },
+    "4cccdb8a": {
+      "source": "Un <0>style</0> fijo funciona como en cualquier HTML, pero con una expresión dentro, un valor que llega de fuera podría cargar una URL o romper la página. En el editor, la bombilla ofrece «Explain FUD0915», y la explicación propone <1>style:prop</1>. Escribe la propiedad <2>color</2> así, en lugar del <3>style</3>:",
+      "translation": "A fixed <0>style</0> works as in any HTML, but with an expression inside it, a value that comes from outside could load a URL or break the page. In the editor, the lightbulb offers \"Explain FUD0915\", and the explanation suggests <1>style:prop</1>. Write the <2>color</2> property like this, instead of the <3>style</3>:",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 33
+    },
+    "bce50453": {
+      "source": "La terminal vuelve a <0>the typecheck is clean again</0>, y en el código fuente:",
+      "translation": "The terminal is back to <0>the typecheck is clean again</0>, and in the page source:",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 34
+    },
+    "b4d5708a": {
+      "source": "Write the report sale en rojo. <0>style:color</0> escribe solo esa propiedad, y Fudic la comprueba antes: un valor con <1>url(…)</1>, un <2>;</2> o llaves no se escribe. Como <3>class:</3>, un elemento lleva tantos <4>style:</4> como necesite. Los atributos, con las URLs que vienen de una expresión, están en <5>Atributos y propiedades</5>.",
+      "translation": "Write the report comes out red. <0>style:color</0> writes only that property, and Fudic checks it first: a value with <1>url(…)</1>, a <2>;</2> or braces is not written. Like <3>class:</3>, an element can have as many <4>style:</4> as it needs. Attributes, including URLs that come from an expression, are covered in <5>Attributes and properties</5>.",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 35
+    },
+    "10895d95": {
+      "source": "Crear un snippet",
+      "translation": "Creating a snippet",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 37
+    },
+    "f273f5de": {
+      "source": "Spread y resto de props",
+      "translation": "Spread and rest props",
+      "where": "src/routes/attributes-and-classes.fud",
+      "at": 38
+    }
+  }
+}

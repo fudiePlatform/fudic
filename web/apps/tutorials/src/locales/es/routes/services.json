@@ -1,0 +1,214 @@
+{
+  "routes/services.fud": {
+    "30bf576c": {
+      "source": "Un servicio inyectado · Tutoriales de Fudic",
+      "translation": "Un servicio inyectado · Tutoriales de Fudic",
+      "where": "src/routes/services.fud",
+      "at": 0
+    },
+    "0b1a021f": {
+      "source": "Crea con fudic g service un carrito de Fudic, pídelo con inject() desde dos productos y comprueba que los dos comparten la misma instancia, y qué pasa si nadie lo registra.",
+      "translation": "Crea con fudic g service un carrito de Fudic, pídelo con inject() desde dos productos y comprueba que los dos comparten la misma instancia, y qué pasa si nadie lo registra.",
+      "where": "src/routes/services.fud",
+      "at": 1
+    },
+    "cfed3553": {
+      "source": "Un carrito que dos componentes comparten sin pasárselo de prop en prop.",
+      "translation": "Un carrito que dos componentes comparten sin pasárselo de prop en prop.",
+      "where": "src/routes/services.fud",
+      "at": 2
+    },
+    "b85b358a": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/services.fud",
+      "at": 3
+    },
+    "acda6fb1": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/services.fud",
+      "at": 4
+    },
+    "e49f35bc": {
+      "source": "1. Crea la app y el servicio",
+      "translation": "1. Crea la app y el servicio",
+      "where": "src/routes/services.fud",
+      "at": 5
+    },
+    "ac15e2d5": {
+      "source": "2. Escribe el carrito",
+      "translation": "2. Escribe el carrito",
+      "where": "src/routes/services.fud",
+      "at": 6
+    },
+    "7244714e": {
+      "source": "3. Pídelo desde un componente",
+      "translation": "3. Pídelo desde un componente",
+      "where": "src/routes/services.fud",
+      "at": 7
+    },
+    "c7a34709": {
+      "source": "4. Si nadie lo registra",
+      "translation": "4. Si nadie lo registra",
+      "where": "src/routes/services.fud",
+      "at": 8
+    },
+    "55ddb846": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/services.fud",
+      "at": 9
+    },
+    "77bda7b1": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/services.fud",
+      "at": 10
+    },
+    "cea02198": {
+      "source": "Inyección de dependencias",
+      "translation": "Inyección de dependencias",
+      "where": "src/routes/services.fud",
+      "at": 11
+    },
+    "bfa4aa40": {
+      "source": "Un servicio inyectado",
+      "translation": "Un servicio inyectado",
+      "where": "src/routes/services.fud",
+      "at": 12
+    },
+    "0c63025f": {
+      "source": "Haces un carrito que dos productos comparten sin pasárselo de prop en prop: cada uno lo pide con <0>inject()</0> y los dos reciben el mismo.",
+      "translation": "Haces un carrito que dos productos comparten sin pasárselo de prop en prop: cada uno lo pide con <0>inject()</0> y los dos reciben el mismo.",
+      "where": "src/routes/services.fud",
+      "at": 13
+    },
+    "4c7e19ed": {
+      "source": "Crear un servicio con <0>fudic g service</0>.",
+      "translation": "Crear un servicio con <0>fudic g service</0>.",
+      "where": "src/routes/services.fud",
+      "at": 14
+    },
+    "96c06d2b": {
+      "source": "Pedirlo desde un componente con <0>inject()</0>.",
+      "translation": "Pedirlo desde un componente con <0>inject()</0>.",
+      "where": "src/routes/services.fud",
+      "at": 15
+    },
+    "2f72a270": {
+      "source": "Saber qué lo registra para toda la página, y qué pasa si falta.",
+      "translation": "Saber qué lo registra para toda la página, y qué pasa si falta.",
+      "where": "src/routes/services.fud",
+      "at": 16
+    },
+    "02faf125": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Usa <0>props</0> y <1>signal</1>, que cuentan <2>Pasar datos a un hijo</2> y <3>Un contador con signals</3>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Usa <0>props</0> y <1>signal</1>, que cuentan <2>Pasar datos a un hijo</2> y <3>Un contador con signals</3>.",
+      "where": "src/routes/services.fud",
+      "at": 17
+    },
+    "e77de4a7": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La inyección de dependencias de Fudic está en <1>@fudic/di</1>, un paquete aparte. La CLI lo añade al proyecto la primera vez que creas un servicio, y lo instala.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La inyección de dependencias de Fudic está en <1>@fudic/di</1>, un paquete aparte. La CLI lo añade al proyecto la primera vez que creas un servicio, y lo instala.",
+      "where": "src/routes/services.fud",
+      "at": 18
+    },
+    "199de63d": {
+      "source": "Un servicio es una clase normal de TypeScript. La que ha generado la CLI está vacía. Dale una lista de productos en un signal y un método que añade uno:",
+      "translation": "Un servicio es una clase normal de TypeScript. La que ha generado la CLI está vacía. Dale una lista de productos en un signal y un método que añade uno:",
+      "where": "src/routes/services.fud",
+      "at": 19
+    },
+    "cf73b7c0": {
+      "source": "La última línea es la que importa: <0>Service(Cart)</0> registra la clase en la raíz, así que toda la página comparte una sola instancia. Es un decorador estándar de JavaScript que hoy se llama como una función, debajo de la clase. Cuando las herramientas de build los transformen, se podrá escribir <1>@Service</1> encima.",
+      "translation": "La última línea es la que importa: <0>Service(Cart)</0> registra la clase en la raíz, así que toda la página comparte una sola instancia. Es un decorador estándar de JavaScript que hoy se llama como una función, debajo de la clase. Cuando las herramientas de build los transformen, se podrá escribir <1>@Service</1> encima.",
+      "where": "src/routes/services.fud",
+      "at": 20
+    },
+    "3b7fd975": {
+      "source": "Genera el producto y arranca el servidor:",
+      "translation": "Genera el producto y arranca el servidor:",
+      "where": "src/routes/services.fud",
+      "at": 21
+    },
+    "2b8f45be": {
+      "source": "El producto recibe su nombre por prop y pide el carrito con <0>inject(Cart)</0>. El botón añade el producto, y la plantilla pinta cuántos hay en el carrito:",
+      "translation": "El producto recibe su nombre por prop y pide el carrito con <0>inject(Cart)</0>. El botón añade el producto, y la plantilla pinta cuántos hay en el carrito:",
+      "where": "src/routes/services.fud",
+      "at": 22
+    },
+    "70d74126": {
+      "source": "Pon dos productos en la página:",
+      "translation": "Pon dos productos en la página:",
+      "where": "src/routes/services.fud",
+      "at": 23
+    },
+    "bc679480": {
+      "source": "Abre <0>http://localhost:5173/</0>. Los dos productos dicen <1>Items in your cart: 0</1>. Pulsa <2>Add to cart</2> en Coffee beans: Green tea también pasa a 1, aunque no lo has tocado. Pulsa en Green tea y otra vez en Coffee beans:",
+      "translation": "Abre <0>http://localhost:5173/</0>. Los dos productos dicen <1>Items in your cart: 0</1>. Pulsa <2>Add to cart</2> en Coffee beans: Green tea también pasa a 1, aunque no lo has tocado. Pulsa en Green tea y otra vez en Coffee beans:",
+      "where": "src/routes/services.fud",
+      "at": 24
+    },
+    "82ec3be1": {
+      "source": "Los dos productos recibieron el mismo <0>Cart</0>, aunque ninguno se lo pasó al otro, y los dos se repintan cuando cambia su signal.",
+      "translation": "Los dos productos recibieron el mismo <0>Cart</0>, aunque ninguno se lo pasó al otro, y los dos se repintan cuando cambia su signal.",
+      "where": "src/routes/services.fud",
+      "at": 25
+    },
+    "758f7415": {
+      "source": "<0>Se pide lo que se usa, donde se usa.</0> Nadie escribe un constructor con parámetros ni mantiene su orden.",
+      "translation": "<0>Se pide lo que se usa, donde se usa.</0> Nadie escribe un constructor con parámetros ni mantiene su orden.",
+      "where": "src/routes/services.fud",
+      "at": 26
+    },
+    "9c118838": {
+      "source": "<0>Inyectar hace que el componente se hidrate</0>, porque usa un objeto que vive en el navegador. Una página sin <1>inject</1> no descarga nada de <2>@fudic/di</2>.",
+      "translation": "<0>Inyectar hace que el componente se hidrate</0>, porque usa un objeto que vive en el navegador. Una página sin <1>inject</1> no descarga nada de <2>@fudic/di</2>.",
+      "where": "src/routes/services.fud",
+      "at": 27
+    },
+    "aa322d4b": {
+      "source": "<0>El carrito vive lo que vive la página.</0> Recarga y empieza vacío. En el servidor, cada petición tiene el suyo, así que un visitante nunca ve el de otro.",
+      "translation": "<0>El carrito vive lo que vive la página.</0> Recarga y empieza vacío. En el servidor, cada petición tiene el suyo, así que un visitante nunca ve el de otro.",
+      "where": "src/routes/services.fud",
+      "at": 28
+    },
+    "b2013262": {
+      "source": "Borra la línea <0>Service(Cart);</0> del servicio y guarda. El editor subraya el <1>Cart</1> de <2>inject(Cart)</2> en el producto, y la terminal de <3>fudic dev</3> dice por qué:",
+      "translation": "Borra la línea <0>Service(Cart);</0> del servicio y guarda. El editor subraya el <1>Cart</1> de <2>inject(Cart)</2> en el producto, y la terminal de <3>fudic dev</3> dice por qué:",
+      "where": "src/routes/services.fud",
+      "at": 29
+    },
+    "fd45dc88": {
+      "source": "Si recargas, la página responde <0>500</0> con el mismo error, y <1>npx fudic build</1> también falla con él. Para darle un <2>Cart</2> al producto, alguien tiene que registrarlo: su módulo con <3>Service</3> o con <4>provide</4>, o un componente por encima. Vuelve a poner la línea, y la terminal dice <5>the typecheck is clean again</5>.",
+      "translation": "Si recargas, la página responde <0>500</0> con el mismo error, y <1>npx fudic build</1> también falla con él. Para darle un <2>Cart</2> al producto, alguien tiene que registrarlo: su módulo con <3>Service</3> o con <4>provide</4>, o un componente por encima. Vuelve a poner la línea, y la terminal dice <5>the typecheck is clean again</5>.",
+      "where": "src/routes/services.fud",
+      "at": 30
+    },
+    "b2113774": {
+      "source": "Lo que no es una clase, como una URL o una configuración, se registra con un token. Los tokens, y cómo un servicio pide otro, están en <0>Servicios</0>.",
+      "translation": "Lo que no es una clase, como una URL o una configuración, se registra con un token. Los tokens, y cómo un servicio pide otro, están en <0>Servicios</0>.",
+      "where": "src/routes/services.fud",
+      "at": 31
+    },
+    "058874d9": {
+      "source": "El proyecto terminado está en <0>la solución de Un servicio inyectado, en GitHub</0>. Compara tu <1>cart.service.ts</1> y tu <2>myapp-product.fud</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Un servicio inyectado, en GitHub</0>. Compara tu <1>cart.service.ts</1> y tu <2>myapp-product.fud</2> con los suyos.",
+      "where": "src/routes/services.fud",
+      "at": 32
+    },
+    "074b50b1": {
+      "source": "Arrancarlo en Node",
+      "translation": "Arrancarlo en Node",
+      "where": "src/routes/services.fud",
+      "at": 33
+    },
+    "ea92a8f7": {
+      "source": "Un servicio compartido por quien no se ve",
+      "translation": "Un servicio compartido por quien no se ve",
+      "where": "src/routes/services.fud",
+      "at": 34
+    }
+  }
+}

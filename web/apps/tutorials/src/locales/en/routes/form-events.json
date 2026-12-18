@@ -1,0 +1,232 @@
+{
+  "routes/form-events.fud": {
+    "5985e3b9": {
+      "source": "Eventos del formulario · Tutoriales de Fudic",
+      "translation": "Form events · Fudic tutorials",
+      "where": "src/routes/form-events.fud",
+      "at": 0
+    },
+    "b5e1aa19": {
+      "source": "fudic:result y fudic:error: enseña en la página lo que respondió la función de servidor de un formulario de Fudic, y avisa cuando la llamada falla.",
+      "translation": "fudic:result and fudic:error: show on the page what the server function of a Fudic form responded, and report when the call fails.",
+      "where": "src/routes/form-events.fud",
+      "at": 1
+    },
+    "157cec96": {
+      "source": "Lo que respondió el servidor, y lo que falló, en un formulario de Fudic.",
+      "translation": "What the server responded, and what failed, in a Fudic form.",
+      "where": "src/routes/form-events.fud",
+      "at": 2
+    },
+    "cf2e5b91": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/form-events.fud",
+      "at": 3
+    },
+    "66dd0e04": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/form-events.fud",
+      "at": 4
+    },
+    "3952b044": {
+      "source": "1. Crea la app y su contrato",
+      "translation": "1. Create the app and its contract",
+      "where": "src/routes/form-events.fud",
+      "at": 5
+    },
+    "c7a10b6a": {
+      "source": "2. Una función que responde",
+      "translation": "2. A function that responds",
+      "where": "src/routes/form-events.fud",
+      "at": 6
+    },
+    "8166fd66": {
+      "source": "3. Lo que respondió: fudic:result",
+      "translation": "3. What it responded: fudic:result",
+      "where": "src/routes/form-events.fud",
+      "at": 7
+    },
+    "a15b5576": {
+      "source": "4. Lo que falló: fudic:error",
+      "translation": "4. What failed: fudic:error",
+      "where": "src/routes/form-events.fud",
+      "at": 8
+    },
+    "e1519415": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/form-events.fud",
+      "at": 9
+    },
+    "4b9c1230": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/form-events.fud",
+      "at": 10
+    },
+    "7c55dd21": {
+      "source": "Formularios",
+      "translation": "Forms",
+      "where": "src/routes/form-events.fud",
+      "at": 11
+    },
+    "dc439e76": {
+      "source": "Eventos del formulario",
+      "translation": "Form events",
+      "where": "src/routes/form-events.fud",
+      "at": 12
+    },
+    "2068736a": {
+      "source": "Enseñas en la página lo que respondió el servidor al enviar un formulario, vacías el formulario y avisas al usuario cuando la llamada falla.",
+      "translation": "You show on the page what the server responded when a form was submitted, clear the form and notify the user when the call fails.",
+      "where": "src/routes/form-events.fud",
+      "at": 13
+    },
+    "11f74612": {
+      "source": "Declarar lo que devuelve la función de un formulario.",
+      "translation": "Declare what a form''s function returns.",
+      "where": "src/routes/form-events.fud",
+      "at": 14
+    },
+    "17165dbf": {
+      "source": "Recibirlo en la página con <0>@fudic:result</0>.",
+      "translation": "Receive it on the page with <0>@fudic:result</0>.",
+      "where": "src/routes/form-events.fud",
+      "at": 15
+    },
+    "2646c879": {
+      "source": "Responder a una llamada que falla con <0>@fudic:error</0>.",
+      "translation": "Handle a failing call with <0>@fudic:error</0>.",
+      "where": "src/routes/form-events.fud",
+      "at": 16
+    },
+    "d3333852": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Cómo se envía un formulario a una función está en <0>Enviar al servidor</0>.",
+      "translation": "You need Node.js 22.12 or later and pnpm. How to submit a form to a function is covered in <0>Submitting to the server</0>.",
+      "where": "src/routes/form-events.fud",
+      "at": 17
+    },
+    "f0534f15": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> crea el contrato de la página (<2>index.fudapi</2>) y su código de servidor (<3>src/server/routes/index.ts</3>), y <4>fudic add forms</4> añade los formularios. Cada uno instala lo que añade.",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. <1>fudic g api</1> creates the page''s contract (<2>index.fudapi</2>) and its server code (<3>src/server/routes/index.ts</3>), and <4>fudic add forms</4> adds forms. Each one installs what it adds.",
+      "where": "src/routes/form-events.fud",
+      "at": 18
+    },
+    "765cb107": {
+      "source": "La función recibe un email y responde con la suscripción que ha creado. Lo que devuelve se declara con <0>-></0> y un tipo:",
+      "translation": "The function receives an email and responds with the subscription it created. What it returns is declared with <0>-></0> and a type:",
+      "where": "src/routes/form-events.fud",
+      "at": 19
+    },
+    "6d419b7e": {
+      "source": "El handler da a cada suscripción un número. Para poder ver un fallo, finge que el servidor de correo no responde con los emails de <0>example.org</0>:",
+      "translation": "The handler gives each subscription a number. To be able to see a failure, it pretends the mail server does not respond for <0>example.org</0> emails:",
+      "where": "src/routes/form-events.fud",
+      "at": 20
+    },
+    "0f67ed17": {
+      "source": "3. Lo que respondió: <0>fudic:result</0>",
+      "translation": "3. What it responded: <0>fudic:result</0>",
+      "where": "src/routes/form-events.fud",
+      "at": 21
+    },
+    "9e860d6e": {
+      "source": "Cuando el servidor responde bien, el <0><form></0> lanza <1>fudic:result</1>, y su manejador recibe lo que devolvió la función:",
+      "translation": "When the server responds successfully, the <0><form></0> fires <1>fudic:result</1>, and its handler receives what the function returned:",
+      "where": "src/routes/form-events.fud",
+      "at": 22
+    },
+    "76167fc6": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1>, escribe <2>ada@example.com</2> y pulsa Subscribe. Debajo del formulario aparece:",
+      "translation": "Start <0>npx fudic dev</0>, open <1>http://localhost:5173/</1>, type <2>ada@example.com</2> and press Subscribe. Below the form you will see:",
+      "where": "src/routes/form-events.fud",
+      "at": 23
+    },
+    "cf053b24": {
+      "source": "Y el campo se vacía. Suscribe otro email y sale con el número 2.",
+      "translation": "And the field is cleared. Subscribe another email and it comes out with number 2.",
+      "where": "src/routes/form-events.fud",
+      "at": 24
+    },
+    "79e3dbc4": {
+      "source": "<0><1>subscription</1> es la respuesta del servidor,</0> con el tipo de su <2>.fudapi</2>: por eso trae el número, que el usuario nunca escribió.",
+      "translation": "<0><1>subscription</1> is the server''s response,</0> with the type from its <2>.fudapi</2>: that is why it includes the number, which the user never typed.",
+      "where": "src/routes/form-events.fud",
+      "at": 25
+    },
+    "83aa1a8b": {
+      "source": "<0><1>$reset()</1></0> devuelve el formulario a sus valores iniciales y borra sus errores.",
+      "translation": "<0><1>$reset()</1></0> returns the form to its initial values and clears its errors.",
+      "where": "src/routes/form-events.fud",
+      "at": 26
+    },
+    "13844dce": {
+      "source": "<0><1>role=\"status\"</1></0> hace que un lector de pantalla anuncie el aviso cuando cambia, sin mover el foco.",
+      "translation": "<0><1>role=\"status\"</1></0> makes a screen reader announce the notice when it changes, without moving focus.",
+      "where": "src/routes/form-events.fud",
+      "at": 27
+    },
+    "0918f7a5": {
+      "source": "4. Lo que falló: <0>fudic:error</0>",
+      "translation": "4. What failed: <0>fudic:error</0>",
+      "where": "src/routes/form-events.fud",
+      "at": 28
+    },
+    "cf39136a": {
+      "source": "Escribe <0>ada@example.org</0> y pulsa Subscribe. La función responde <1>500</1> y el navegador sale del formulario a la página de error de la app, la de ese <2>500</2>. La terminal de <3>fudic dev</3> enseña la excepción del handler con su pila:",
+      "translation": "Type <0>ada@example.org</0> and press Subscribe. The function responds <1>500</1> and the browser leaves the form for the app''s error page, the one for that <2>500</2>. The <3>fudic dev</3> terminal shows the handler''s exception with its stack:",
+      "where": "src/routes/form-events.fud",
+      "at": 29
+    },
+    "059e29ae": {
+      "source": "Cuando la llamada falla, el <0><form></0> lanza <1>fudic:error</1>. Si nadie lo recoge, el error lleva a la página de error, y el usuario pierde lo que escribió. Añade su manejador, para que el error se quede en la página:",
+      "translation": "When the call fails, the <0><form></0> fires <1>fudic:error</1>. If nobody handles it, the error leads to the error page, and the user loses what they typed. Add its handler, so the error stays on the page:",
+      "where": "src/routes/form-events.fud",
+      "at": 30
+    },
+    "10b06684": {
+      "source": "Y escúchalo en el <0><form></0>:",
+      "translation": "And listen for it on the <0><form></0>:",
+      "where": "src/routes/form-events.fud",
+      "at": 31
+    },
+    "d55d296e": {
+      "source": "Vuelve a enviar <0>ada@example.org</0>:",
+      "translation": "Submit <0>ada@example.org</0> again:",
+      "where": "src/routes/form-events.fud",
+      "at": 32
+    },
+    "7975d950": {
+      "source": "El email se queda en el campo, para que el usuario pueda volver a intentarlo. <0>failed</0> recibe un <1>Error</1>, y si viene del servidor es un <2>HttpError</2>, con su <3>status</3>. No enseñes el mensaje del error al usuario: en desarrollo trae el texto de la excepción del servidor, y en producción el servidor no lo envía.",
+      "translation": "The email stays in the field, so the user can try again. <0>failed</0> receives an <1>Error</1>, and if it comes from the server it is an <2>HttpError</2>, with its <3>status</3>. Do not show the error message to the user: in development it carries the text of the server exception, and in production the server does not send it.",
+      "where": "src/routes/form-events.fud",
+      "at": 33
+    },
+    "0b2daa7e": {
+      "source": "Qué errores se quedan en el formulario sin lanzar ningún evento, y cómo cruzan los dos eventos el shadow DOM de un componente, para que la página que lo usa se entere de lo que respondió el servidor, está en <0>Resultado y error</0>.",
+      "translation": "Which errors stay in the form without firing any event, and how both events cross a component''s shadow DOM so that the page using it learns what the server responded, are covered in <0>Result and error</0>.",
+      "where": "src/routes/form-events.fud",
+      "at": 34
+    },
+    "e20bdbea": {
+      "source": "El proyecto terminado está en <0>la solución de Eventos del formulario, en GitHub</0>. Compara tu <1>index.fud</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to Form events on GitHub</0>. Compare your <1>index.fud</1> with theirs.",
+      "where": "src/routes/form-events.fud",
+      "at": 35
+    },
+    "79f1a523": {
+      "source": "Subir ficheros",
+      "translation": "Uploading files",
+      "where": "src/routes/form-events.fud",
+      "at": 36
+    },
+    "015a8cc5": {
+      "source": "Un control form-associated",
+      "translation": "A form-associated control",
+      "where": "src/routes/form-events.fud",
+      "at": 37
+    }
+  }
+}

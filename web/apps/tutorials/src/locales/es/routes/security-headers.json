@@ -1,0 +1,250 @@
+{
+  "routes/security-headers.fud": {
+    "56e0e37d": {
+      "source": "Cabeceras de seguridad · Tutoriales de Fudic",
+      "translation": "Cabeceras de seguridad · Tutoriales de Fudic",
+      "where": "src/routes/security-headers.fud",
+      "at": 0
+    },
+    "f194a737": {
+      "source": "Las cabeceras de seguridad de una app de Fudic: dónde están, cómo se ven en la respuesta, cómo se añade una nueva, qué hace el editor con un valor mal escrito y por qué Strict-Transport-Security solo sale por HTTPS.",
+      "translation": "Las cabeceras de seguridad de una app de Fudic: dónde están, cómo se ven en la respuesta, cómo se añade una nueva, qué hace el editor con un valor mal escrito y por qué Strict-Transport-Security solo sale por HTTPS.",
+      "where": "src/routes/security-headers.fud",
+      "at": 1
+    },
+    "dea7d5e3": {
+      "source": "Las cabeceras de seguridad viven en page.headers: míralas en la respuesta, añade una y deja que el editor la compruebe.",
+      "translation": "Las cabeceras de seguridad viven en page.headers: míralas en la respuesta, añade una y deja que el editor la compruebe.",
+      "where": "src/routes/security-headers.fud",
+      "at": 2
+    },
+    "6b74ce2e": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/security-headers.fud",
+      "at": 3
+    },
+    "f1bef5a0": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/security-headers.fud",
+      "at": 4
+    },
+    "ece1986e": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/security-headers.fud",
+      "at": 5
+    },
+    "41047dac": {
+      "source": "2. Las cabeceras en la respuesta",
+      "translation": "2. Las cabeceras en la respuesta",
+      "where": "src/routes/security-headers.fud",
+      "at": 6
+    },
+    "1071c172": {
+      "source": "3. Añade una cabecera",
+      "translation": "3. Añade una cabecera",
+      "where": "src/routes/security-headers.fud",
+      "at": 7
+    },
+    "605970e9": {
+      "source": "4. Un valor que no vale",
+      "translation": "4. Un valor que no vale",
+      "where": "src/routes/security-headers.fud",
+      "at": 8
+    },
+    "41637f8f": {
+      "source": "5. Por HTTPS",
+      "translation": "5. Por HTTPS",
+      "where": "src/routes/security-headers.fud",
+      "at": 9
+    },
+    "c4eb5b64": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/security-headers.fud",
+      "at": 10
+    },
+    "3d61087d": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/security-headers.fud",
+      "at": 11
+    },
+    "c8e636af": {
+      "source": "Seguridad",
+      "translation": "Seguridad",
+      "where": "src/routes/security-headers.fud",
+      "at": 12
+    },
+    "d1e589d2": {
+      "source": "Cabeceras de seguridad",
+      "translation": "Cabeceras de seguridad",
+      "where": "src/routes/security-headers.fud",
+      "at": 13
+    },
+    "4cfb1657": {
+      "source": "Miras las cabeceras de seguridad que trae una app nueva, añades una y ves cómo el editor y el build comprueban lo que escribes.",
+      "translation": "Miras las cabeceras de seguridad que trae una app nueva, añades una y ves cómo el editor y el build comprueban lo que escribes.",
+      "where": "src/routes/security-headers.fud",
+      "at": 14
+    },
+    "15c0a07a": {
+      "source": "Saber dónde están las cabeceras de seguridad de cada página y verlas en la respuesta.",
+      "translation": "Saber dónde están las cabeceras de seguridad de cada página y verlas en la respuesta.",
+      "where": "src/routes/security-headers.fud",
+      "at": 15
+    },
+    "b3128ceb": {
+      "source": "Añadir una cabecera nueva sin tocar código.",
+      "translation": "Añadir una cabecera nueva sin tocar código.",
+      "where": "src/routes/security-headers.fud",
+      "at": 16
+    },
+    "fc3c9e4d": {
+      "source": "Entender por qué <0>Strict-Transport-Security</0> solo sale por HTTPS, y nunca desde tu máquina.",
+      "translation": "Entender por qué <0>Strict-Transport-Security</0> solo sale por HTTPS, y nunca desde tu máquina.",
+      "where": "src/routes/security-headers.fud",
+      "at": 17
+    },
+    "9c17b22c": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>.",
+      "where": "src/routes/security-headers.fud",
+      "at": 18
+    },
+    "06984b21": {
+      "source": "En la raíz de la app hay un fichero <0>page.headers</0>. Son las cabeceras que lleva cada página, escritas como texto:",
+      "translation": "En la raíz de la app hay un fichero <0>page.headers</0>. Son las cabeceras que lleva cada página, escritas como texto:",
+      "where": "src/routes/security-headers.fud",
+      "at": 19
+    },
+    "e4e112d5": {
+      "source": "Cada cabecera es una línea <0>Name: value</0>, y una línea sangrada continúa la de arriba. La Content Security Policy tiene su propio tutorial, <1>Content Security Policy</1>. Este va de las otras seis:",
+      "translation": "Cada cabecera es una línea <0>Name: value</0>, y una línea sangrada continúa la de arriba. La Content Security Policy tiene su propio tutorial, <1>Content Security Policy</1>. Este va de las otras seis:",
+      "where": "src/routes/security-headers.fud",
+      "at": 20
+    },
+    "763a03fb": {
+      "source": "<0>Referrer-Policy</0> no cuenta a otras webs de qué página viene el usuario.",
+      "translation": "<0>Referrer-Policy</0> no cuenta a otras webs de qué página viene el usuario.",
+      "where": "src/routes/security-headers.fud",
+      "at": 21
+    },
+    "df063063": {
+      "source": "<0>Cross-Origin-Opener-Policy</0> impide que una ventana de otra web toque la tuya.",
+      "translation": "<0>Cross-Origin-Opener-Policy</0> impide que una ventana de otra web toque la tuya.",
+      "where": "src/routes/security-headers.fud",
+      "at": 22
+    },
+    "487a2252": {
+      "source": "<0>Cross-Origin-Embedder-Policy</0> carga sin cookies lo que la página pide a otro origen.",
+      "translation": "<0>Cross-Origin-Embedder-Policy</0> carga sin cookies lo que la página pide a otro origen.",
+      "where": "src/routes/security-headers.fud",
+      "at": 23
+    },
+    "9d85495e": {
+      "source": "<0>Cross-Origin-Resource-Policy</0> solo deja a tus páginas cargar tus respuestas.",
+      "translation": "<0>Cross-Origin-Resource-Policy</0> solo deja a tus páginas cargar tus respuestas.",
+      "where": "src/routes/security-headers.fud",
+      "at": 24
+    },
+    "b7c234a8": {
+      "source": "<0>X-Content-Type-Options</0> no deja que el navegador adivine el tipo de un fichero.",
+      "translation": "<0>X-Content-Type-Options</0> no deja que el navegador adivine el tipo de un fichero.",
+      "where": "src/routes/security-headers.fud",
+      "at": 25
+    },
+    "9b6013e9": {
+      "source": "<0>Strict-Transport-Security</0> obliga al navegador a entrar siempre por HTTPS.",
+      "translation": "<0>Strict-Transport-Security</0> obliga al navegador a entrar siempre por HTTPS.",
+      "where": "src/routes/security-headers.fud",
+      "at": 26
+    },
+    "b4868e1f": {
+      "source": "En otra terminal, pide solo las cabeceras de la portada:",
+      "translation": "En otra terminal, pide solo las cabeceras de la portada:",
+      "where": "src/routes/security-headers.fud",
+      "at": 27
+    },
+    "7ed2648a": {
+      "source": "Están las tres <0>cross-origin-…</0>, <1>referrer-policy</1> y <2>x-content-type-options</2>, tal como las escribe <3>page.headers</3>. Faltan dos. La CSP no sale en <4>fudic dev</4>, porque el cliente de Vite que recarga la página no lleva nonce. <5>Strict-Transport-Security</5> solo sale en las respuestas por HTTPS, y lo verás en el paso 5.",
+      "translation": "Están las tres <0>cross-origin-…</0>, <1>referrer-policy</1> y <2>x-content-type-options</2>, tal como las escribe <3>page.headers</3>. Faltan dos. La CSP no sale en <4>fudic dev</4>, porque el cliente de Vite que recarga la página no lleva nonce. <5>Strict-Transport-Security</5> solo sale en las respuestas por HTTPS, y lo verás en el paso 5.",
+      "where": "src/routes/security-headers.fud",
+      "at": 28
+    },
+    "9221df75": {
+      "source": "Una cabecera nueva es una línea más. <0>Permissions-Policy</0> apaga la cámara y la ubicación para la página y para todo lo que cargue. Añádela al final, con <1>fudic dev</1> en marcha:",
+      "translation": "Una cabecera nueva es una línea más. <0>Permissions-Policy</0> apaga la cámara y la ubicación para la página y para todo lo que cargue. Añádela al final, con <1>fudic dev</1> en marcha:",
+      "where": "src/routes/security-headers.fud",
+      "at": 29
+    },
+    "39a61cd6": {
+      "source": "Guarda y repite el <0>curl</0>. La respuesta lleva ya la cabecera nueva, sin reiniciar nada:",
+      "translation": "Guarda y repite el <0>curl</0>. La respuesta lleva ya la cabecera nueva, sin reiniciar nada:",
+      "where": "src/routes/security-headers.fud",
+      "at": 30
+    },
+    "e9e54540": {
+      "source": "Los paréntesis vacíos son «nadie». Para apagar la cámara es fácil escribir otra cosa, como en la CSP, donde se dice <0>''none''</0>. Escríbela así:",
+      "translation": "Los paréntesis vacíos son «nadie». Para apagar la cámara es fácil escribir otra cosa, como en la CSP, donde se dice <0>''none''</0>. Escríbela así:",
+      "where": "src/routes/security-headers.fud",
+      "at": 31
+    },
+    "4f40f2a0": {
+      "source": "Guarda. La terminal de <0>fudic dev</0> lo dice:",
+      "translation": "Guarda. La terminal de <0>fudic dev</0> lo dice:",
+      "where": "src/routes/security-headers.fud",
+      "at": 32
+    },
+    "3c865a65": {
+      "source": "Dentro de los paréntesis solo caben <0>*</0>, <1>self</1>, <2>src</2> y orígenes entre comillas dobles. El navegador descarta lo que no entiende, así que <3>camera=none</3> no apagaría la cámara. Mientras el error siga, <4>fudic dev</4> sirve la página sin esa línea: repite el <5>curl</5> y <6>permissions-policy</6> ya no sale. El editor subraya <7>camera=none</7> con el mismo error, y la bombilla ofrece «Explain FUD1543». <8>npx fudic build</8> también se para en él, así que un valor que no vale nunca llega a producción. Vuelve a escribir <9>camera=()</9> y guarda.",
+      "translation": "Dentro de los paréntesis solo caben <0>*</0>, <1>self</1>, <2>src</2> y orígenes entre comillas dobles. El navegador descarta lo que no entiende, así que <3>camera=none</3> no apagaría la cámara. Mientras el error siga, <4>fudic dev</4> sirve la página sin esa línea: repite el <5>curl</5> y <6>permissions-policy</6> ya no sale. El editor subraya <7>camera=none</7> con el mismo error, y la bombilla ofrece «Explain FUD1543». <8>npx fudic build</8> también se para en él, así que un valor que no vale nunca llega a producción. Vuelve a escribir <9>camera=()</9> y guarda.",
+      "where": "src/routes/security-headers.fud",
+      "at": 33
+    },
+    "8fd66e6e": {
+      "source": "El editor conoce las cabeceras de seguridad más habituales y comprueba su valor. De una cabecera que no conoce solo comprueba el nombre.",
+      "translation": "El editor conoce las cabeceras de seguridad más habituales y comprueba su valor. De una cabecera que no conoce solo comprueba el nombre.",
+      "where": "src/routes/security-headers.fud",
+      "at": 34
+    },
+    "649523e0": {
+      "source": "Para <0>fudic dev</0> con Ctrl+C. <1>Strict-Transport-Security</1> solo sale por HTTPS. Construye la app y sírvela con <2>--https</2>:",
+      "translation": "Para <0>fudic dev</0> con Ctrl+C. <1>Strict-Transport-Security</1> solo sale por HTTPS. Construye la app y sírvela con <2>--https</2>:",
+      "where": "src/routes/security-headers.fud",
+      "at": 35
+    },
+    "09202c13": {
+      "source": "La preview sirve en HTTPS y HTTP/2 con un certificado de desarrollo para <0>localhost</0>, que Fudic crea la primera vez. Para que el navegador lo acepte sin avisos, <1>npx fudic cert --trust</1> lo hace de confianza una vez. Pide otra vez las cabeceras. <2>-k</2> acepta el certificado aunque <3>curl</3> no lo conozca:",
+      "translation": "La preview sirve en HTTPS y HTTP/2 con un certificado de desarrollo para <0>localhost</0>, que Fudic crea la primera vez. Para que el navegador lo acepte sin avisos, <1>npx fudic cert --trust</1> lo hace de confianza una vez. Pide otra vez las cabeceras. <2>-k</2> acepta el certificado aunque <3>curl</3> no lo conozca:",
+      "where": "src/routes/security-headers.fud",
+      "at": 36
+    },
+    "26a6b1e5": {
+      "source": "La CSP sale, porque esto es el build. La portada se pinta en el build, así que lleva su política completa en un <0><meta></0> dentro de la página, y la cabecera es una segunda política, corta: lo cuenta <1>Content Security Policy</1>. <2>strict-transport-security</2> le dice al navegador que, durante dos años, entre solo por HTTPS, también en los subdominios. Por HTTP no tendría sentido, porque cualquiera en medio podría quitarla, así que Fudic solo la manda por HTTPS. Y aquí tampoco sale, aunque sea HTTPS: Fudic no la manda a tu propia máquina, porque el navegador la guardaría para todos los puertos de <3>localhost</3> y <4>fudic dev</4>, que va por HTTP, dejaría de abrirse. Con tu dominio sí sale, y lo ves en <5>Medir con HTTP Observatory</5>. Qué hace cada cabecera, y las que pone Fudic por su cuenta, está en <6>Las cabeceras</6>.",
+      "translation": "La CSP sale, porque esto es el build. La portada se pinta en el build, así que lleva su política completa en un <0><meta></0> dentro de la página, y la cabecera es una segunda política, corta: lo cuenta <1>Content Security Policy</1>. <2>strict-transport-security</2> le dice al navegador que, durante dos años, entre solo por HTTPS, también en los subdominios. Por HTTP no tendría sentido, porque cualquiera en medio podría quitarla, así que Fudic solo la manda por HTTPS. Y aquí tampoco sale, aunque sea HTTPS: Fudic no la manda a tu propia máquina, porque el navegador la guardaría para todos los puertos de <3>localhost</3> y <4>fudic dev</4>, que va por HTTP, dejaría de abrirse. Con tu dominio sí sale, y lo ves en <5>Medir con HTTP Observatory</5>. Qué hace cada cabecera, y las que pone Fudic por su cuenta, está en <6>Las cabeceras</6>.",
+      "where": "src/routes/security-headers.fud",
+      "at": 37
+    },
+    "04e04d95": {
+      "source": "El proyecto terminado está en <0>la solución de Cabeceras de seguridad, en GitHub</0>. Compara tu <1>page.headers</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Cabeceras de seguridad, en GitHub</0>. Compara tu <1>page.headers</1> con el suyo.",
+      "where": "src/routes/security-headers.fud",
+      "at": 38
+    },
+    "6bc8ec5b": {
+      "source": "Render isomórfico: el mismo HTML en tres sitios",
+      "translation": "Render isomórfico: el mismo HTML en tres sitios",
+      "where": "src/routes/security-headers.fud",
+      "at": 39
+    },
+    "759906e6": {
+      "source": "Medir con HTTP Observatory",
+      "translation": "Medir con HTTP Observatory",
+      "where": "src/routes/security-headers.fud",
+      "at": 40
+    }
+  }
+}

@@ -2,141 +2,169 @@
   "routes/docs/cli/generate/sw.fud": {
     "477e1974": {
       "source": "fudic generate sw · Fudic",
+      "translation": "fudic generate sw · Fudic",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 0
     },
     "c8621104": {
       "source": "fudic generate sw le da Service Worker a una app que empezó sin él: escribe su sw.json y su sw.headers. Todas sus opciones.",
+      "translation": "fudic generate sw gives a Service Worker to an app that started without one: it writes its sw.json and its sw.headers. All its options.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 1
     },
     "2522d067": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 2
     },
     "b529a8a7": {
       "source": "Opciones",
+      "translation": "Options",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 3
     },
     "1a664d70": {
       "source": "Ejemplos",
+      "translation": "Examples",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 4
     },
     "afe76bfd": {
       "source": "Lo que escribe",
+      "translation": "What it writes",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 5
     },
     "a961b0ba": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 6
     },
     "357985ee": {
       "source": "En la guía",
+      "translation": "In the guide",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 7
     },
     "103261fb": {
       "source": "fudic generate sw",
+      "translation": "fudic generate sw",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 8
     },
     "35f4a535": {
       "source": "Le da Service Worker a una app que empezó sin él. Escribe los dos ficheros que escribe <0>fudic new --sw</0>: <1>sw.json</1>, lo que cachea, y <2>sw.headers</2>, las cabeceras con las que se sirve.",
+      "translation": "Gives a Service Worker to an app that started without one. It writes the two files that <0>fudic new --sw</0> writes: <1>sw.json</1>, what it caches, and <2>sw.headers</2>, the headers it is served with.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 9
     },
     "4aa96196": {
       "source": "Opción",
+      "translation": "Option",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 10
     },
     "bc2d08c3": {
       "source": "Qué hace",
+      "translation": "What it does",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 11
     },
     "93795d19": {
       "source": "--project <name>",
+      "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 12
     },
     "971e031e": {
       "source": "La app donde se crea. Por defecto, en la que estás.",
+      "translation": "The app to create it in. Defaults to the one you are in.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 13
     },
     "dfc728bb": {
       "source": "--dry-run",
+      "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 14
     },
     "2aac6606": {
       "source": "Enseña lo que crearía, sin escribir nada.",
+      "translation": "Shows what it would create, without writing anything.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 15
     },
     "434b26f5": {
       "source": "--force",
+      "translation": "--force",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 16
     },
     "baba047d": {
       "source": "Vuelve a escribir los dos ficheros aunque ya existan, con lo que trae <0>fudic new --sw</0>.",
+      "translation": "Writes the two files again even if they already exist, with what <0>fudic new --sw</0> provides.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 17
     },
     "744fe95e": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "The options common to all commands also work: <0>--json</0>, <1>--cwd</1> and <2>--help</2>. They are explained in <3>Options of every command</3>.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 18
     },
-    "c12300ab": {
-      "source": "fudic g sw\nfudic g sw --project admin",
+    "8bdb45a9": {
+      "source": "No hace falta nada más: con <0>sw.json</0> en la raíz, el build genera <1>/fudic-sw.js</1> y las páginas lo registran (<2>Tenerlo o no</2>).",
+      "translation": "Nothing else is needed: with <0>sw.json</0> at the root, the build generates <1>/fudic-sw.js</1> and the pages register it (<2>Whether to have one</2>).",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 19
     },
-    "23892ab5": {
-      "source": "fudic g sw\n\nService Worker for shop\n  sw.json     what it caches\n  sw.headers  the headers of /fudic-sw.js\n  the build emits /fudic-sw.js and every page registers it",
+    "16dc81e5": {
+      "source": "Si la app ya tiene los dos ficheros, no escribe nada y lo dice (<0><1>FUD0789</1></0>). Con <2>--force</2> los vuelve a escribir.",
+      "translation": "If the app already has both files, it writes nothing and says so (<0><1>FUD0789</1></0>). With <2>--force</2> it writes them again.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 20
     },
-    "8bdb45a9": {
-      "source": "No hace falta nada más: con <0>sw.json</0> en la raíz, el build genera <1>/fudic-sw.js</1> y las páginas lo registran (<2>Tenerlo o no</2>).",
+    "112902b5": {
+      "source": "Si solo tiene uno, lo deja como está y escribe el otro.",
+      "translation": "If it has only one, it leaves it as it is and writes the other.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 21
     },
-    "16dc81e5": {
-      "source": "Si la app ya tiene los dos ficheros, no escribe nada y lo dice (<0><1>FUD0789</1></0>). Con <2>--force</2> los vuelve a escribir.",
+    "f0e45cfd": {
+      "source": "En una librería no escribe nada (<0><1>FUD0788</1></0>): una librería no se sirve, así que el Service Worker es de las apps que la usan.",
+      "translation": "In a library it writes nothing (<0><1>FUD0788</1></0>): a library is not served, so the Service Worker belongs to the apps that use it.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 22
     },
-    "112902b5": {
-      "source": "Si solo tiene uno, lo deja como está y escribe el otro.",
+    "26caff18": {
+      "source": "<0>Qué hace el Service Worker</0>: qué pinta y cuándo.",
+      "translation": "<0>What the Service Worker does</0>: what it renders and when.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 23
     },
-    "f0e45cfd": {
-      "source": "En una librería no escribe nada (<0><1>FUD0788</1></0>): una librería no se sirve, así que el Service Worker es de las apps que la usan.",
+    "ed200935": {
+      "source": "<0><1>sw.json</1></0>: sus campos, uno a uno.",
+      "translation": "<0><1>sw.json</1></0>: its fields, one by one.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 24
     },
-    "26caff18": {
-      "source": "<0>Qué hace el Service Worker</0>: qué pinta y cuándo.",
+    "9010d529": {
+      "source": "<0>Las cabeceras del Service Worker</0>: lo que hay en <1>sw.headers</1>.",
+      "translation": "<0>The Service Worker''s headers</0>: what is in <1>sw.headers</1>.",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 25
     },
-    "ed200935": {
-      "source": "<0><1>sw.json</1></0>: sus campos, uno a uno.",
+    "17c92940": {
+      "source": "fudic generate error-page",
+      "translation": "fudic generate error-page",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 26
     },
-    "9010d529": {
-      "source": "<0>Las cabeceras del Service Worker</0>: lo que hay en <1>sw.headers</1>.",
+    "4ae0acdb": {
+      "source": "fudic add",
+      "translation": "fudic add",
       "where": "src/routes/docs/cli/generate/sw.fud",
       "at": 27
     }

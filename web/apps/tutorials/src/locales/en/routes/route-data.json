@@ -1,0 +1,238 @@
+{
+  "routes/route-data.fud": {
+    "a2366840": {
+      "source": "Datos del servidor para la página · Tutoriales de Fudic",
+      "translation": "Server data for the page · Fudic tutorials",
+      "where": "src/routes/route-data.fud",
+      "at": 0
+    },
+    "581a348c": {
+      "source": "Declara los datos de una página de Fudic con sus tipos, calcúlalos en el servidor con load, píntalos con data y fíltralos por la query string.",
+      "translation": "Declare the data of a Fudic page with its types, compute it on the server with load, render it with data, and filter it by the query string.",
+      "where": "src/routes/route-data.fud",
+      "at": 1
+    },
+    "8044b7f3": {
+      "source": "Un contrato con tipos, un load en el servidor y data en la página.",
+      "translation": "A typed contract, a load on the server and data in the page.",
+      "where": "src/routes/route-data.fud",
+      "at": 2
+    },
+    "8da07075": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/route-data.fud",
+      "at": 3
+    },
+    "4a9ea7b1": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/route-data.fud",
+      "at": 4
+    },
+    "7fea227f": {
+      "source": "1. Crea la app y la página",
+      "translation": "1. Create the app and the page",
+      "where": "src/routes/route-data.fud",
+      "at": 5
+    },
+    "777859c0": {
+      "source": "2. Declara los datos",
+      "translation": "2. Declare the data",
+      "where": "src/routes/route-data.fud",
+      "at": 6
+    },
+    "68b2ada5": {
+      "source": "3. Píntalos",
+      "translation": "3. Render it",
+      "where": "src/routes/route-data.fud",
+      "at": 7
+    },
+    "d4e71bab": {
+      "source": "4. Datos que dependen de la URL",
+      "translation": "4. Data that depends on the URL",
+      "where": "src/routes/route-data.fud",
+      "at": 8
+    },
+    "9af9d91d": {
+      "source": "5. Datos para el layout",
+      "translation": "5. Data for the layout",
+      "where": "src/routes/route-data.fud",
+      "at": 9
+    },
+    "e8605b2f": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/route-data.fud",
+      "at": 10
+    },
+    "f8199be2": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/route-data.fud",
+      "at": 11
+    },
+    "4f38e984": {
+      "source": "Rutas y layouts",
+      "translation": "Routes and layouts",
+      "where": "src/routes/route-data.fud",
+      "at": 12
+    },
+    "bb6dd0f6": {
+      "source": "Datos del servidor para la página",
+      "translation": "Server data for the page",
+      "where": "src/routes/route-data.fud",
+      "at": 13
+    },
+    "84424ca5": {
+      "source": "Pintas la lista de artículos de un blog con datos que calcula el servidor, tipados de punta a punta, la filtras por una etiqueta que llega en la URL y llevas el título hasta la cabecera del layout.",
+      "translation": "You render a blog''s list of posts with data computed by the server, typed end to end, filter it by a tag that arrives in the URL, and carry the title up to the layout''s header.",
+      "where": "src/routes/route-data.fud",
+      "at": 14
+    },
+    "986fb5e9": {
+      "source": "Declarar los datos de una página, con sus tipos, en su <0>.fudapi</0>.",
+      "translation": "Declare a page''s data, with its types, in its <0>.fudapi</0>.",
+      "where": "src/routes/route-data.fud",
+      "at": 15
+    },
+    "ae928e1b": {
+      "source": "Calcularlos en el servidor con <0>load</0> y pintarlos con <1>data</1>.",
+      "translation": "Compute it on the server with <0>load</0> and render it with <1>data</1>.",
+      "where": "src/routes/route-data.fud",
+      "at": 16
+    },
+    "d5dbc531": {
+      "source": "Leer la query string de la petición con <0>ctx.url</0>.",
+      "translation": "Read the request''s query string with <0>ctx.url</0>.",
+      "where": "src/routes/route-data.fud",
+      "at": 17
+    },
+    "6f70d0a5": {
+      "source": "Dar datos al layout desde la página, con <0>layout</0>.",
+      "translation": "Give data to the layout from the page, with <0>layout</0>.",
+      "where": "src/routes/route-data.fud",
+      "at": 18
+    },
+    "85bb4f1e": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Una página con parámetro en la URL está en <0>Rutas con parámetro</0>.",
+      "translation": "You need Node.js 22.12 or later and pnpm. A page with a parameter in the URL is covered in <0>Routes with a parameter</0>.",
+      "where": "src/routes/route-data.fud",
+      "at": 19
+    },
+    "9518519b": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Una página con datos son tres ficheros: la página (<1>blog.fud</1>), el contrato que dice qué datos tiene (<2>blog.fudapi</2>) y el código del servidor que los calcula (<3>src/server/routes/blog.ts</3>). La CLI añade además <4>@fudic/http</4> al proyecto y lo instala.",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. A page with data takes three files: the page (<1>blog.fud</1>), the contract that says what data it has (<2>blog.fudapi</2>) and the server code that computes it (<3>src/server/routes/blog.ts</3>). The CLI also adds <4>@fudic/http</4> to the project and installs it.",
+      "where": "src/routes/route-data.fud",
+      "at": 20
+    },
+    "7a2d2cf6": {
+      "source": "En el contrato, <0>load</0> lista los datos de la página con su tipo. Un tipo propio, como un artículo, se declara con <1>type</1>:",
+      "translation": "In the contract, <0>load</0> lists the page''s data with its type. A custom type, like a post, is declared with <1>type</1>:",
+      "where": "src/routes/route-data.fud",
+      "at": 21
+    },
+    "35369a36": {
+      "source": "<0>str</0> es un texto, y <1>Post[]</1>, una lista de artículos. Calcúlalos en el servidor. Aquí la lista está escrita a mano; en una app de verdad saldría de una base de datos:",
+      "translation": "<0>str</0> is text, and <1>Post[]</1> is a list of posts. Compute them on the server. Here the list is written by hand; in a real app it would come from a database:",
+      "where": "src/routes/route-data.fud",
+      "at": 22
+    },
+    "03b552c3": {
+      "source": "<0>load.handle</0> recibe la función que devuelve los datos, y su tipo sale del contrato: si a un artículo le falta <1>tag</1>, el typecheck falla aquí mismo. Este código solo se ejecuta en el servidor.",
+      "translation": "<0>load.handle</0> takes the function that returns the data, and its type comes from the contract: if a post is missing <1>tag</1>, the typecheck fails right here. This code only runs on the server.",
+      "where": "src/routes/route-data.fud",
+      "at": 23
+    },
+    "782f406c": {
+      "source": "La página lee los datos como <0>data</0>, sin importarlos:",
+      "translation": "The page reads the data as <0>data</0>, without importing it:",
+      "where": "src/routes/route-data.fud",
+      "at": 24
+    },
+    "b72394de": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/blog</1>: el título y los tres artículos, cada uno con su etiqueta. <2><link rel=\"server\"></2> enlaza el contrato, y con él <3>data</3> está tipado. Cambia <4>@post.tag</4> por <5>@post.author</5> y guarda:",
+      "translation": "Start <0>npx fudic dev</0> and open <1>http://localhost:5173/blog</1>: the title and the three posts, each with its tag. <2><link rel=\"server\"></2> links the contract, and with it <3>data</3> is typed. Change <4>@post.tag</4> to <5>@post.author</5> and save:",
+      "where": "src/routes/route-data.fud",
+      "at": 25
+    },
+    "3023d86c": {
+      "source": "El editor lo subraya igual. Vuelve a escribir <0>@post.tag</0>.",
+      "translation": "The editor underlines it too. Write <0>@post.tag</0> again.",
+      "where": "src/routes/route-data.fud",
+      "at": 26
+    },
+    "56c00837": {
+      "source": "Filtra por etiqueta con la query string: <0>/blog?tag=guides</0>. El servidor recibe la URL de la petición en <1>ctx.url</1>, y <2>searchParams</2> la lee:",
+      "translation": "Filter by tag with the query string: <0>/blog?tag=guides</0>. The server receives the request''s URL in <1>ctx.url</1>, and <2>searchParams</2> reads it:",
+      "where": "src/routes/route-data.fud",
+      "at": 27
+    },
+    "86656a3d": {
+      "source": "Convierte cada etiqueta en un enlace a su filtro, y añade un <0>@empty</0> para cuando no hay ninguno:",
+      "translation": "Turn each tag into a link to its filter, and add an <0>@empty</0> for when there are none:",
+      "where": "src/routes/route-data.fud",
+      "at": 28
+    },
+    "78e27123": {
+      "source": "Pulsa <0>guides</0>: la página dice «Blog: guides», con dos artículos. Prueba <1>/blog?tag=nothing</1>, y sale «No posts with that tag.».",
+      "translation": "Click <0>guides</0>: the page says \"Blog: guides\", with two posts. Try <1>/blog?tag=nothing</1>, and \"No posts with that tag.\" appears.",
+      "where": "src/routes/route-data.fud",
+      "at": 29
+    },
+    "4ecd56af": {
+      "source": "El layout también puede pintar datos de la página, como el nombre de la sección en su cabecera. Primero los declara, con <0>props</0> en un <1>@code</1> dentro de su <2><head></2>:",
+      "translation": "The layout can also render data from the page, like the section name in its header. First it declares them, with <0>props</0> in a <1>@code</1> inside its <2><head></2>:",
+      "where": "src/routes/route-data.fud",
+      "at": 30
+    },
+    "2973738e": {
+      "source": "El resto del <0><head></0>, la marca de la app y <1>@RenderHead()</1>, se queda como está. Guarda: todas las páginas dicen «My app › Home», el valor por defecto. La página del blog le da otro desde su contrato, con <2>layout</2>, al final de <3>blog.fudapi</3>:",
+      "translation": "The rest of the <0><head></0>, the app''s brand and <1>@RenderHead()</1>, stays as it is. Save: every page says \"My app › Home\", the default value. The blog page gives it another from its contract, with <2>layout</2>, at the end of <3>blog.fudapi</3>:",
+      "where": "src/routes/route-data.fud",
+      "at": 31
+    },
+    "ca853de8": {
+      "source": "<0>layout</0> no lista campos: sus tipos son las props que declara el layout. Su handler se ejecuta después de <1>load</1> y recibe sus datos. Añádelo al final del fichero del servidor, e impórtalo junto a <2>load</2>:",
+      "translation": "<0>layout</0> doesn''t list fields: its types are the props the layout declares. Its handler runs after <1>load</1> and receives its data. Add it at the end of the server file, and import it next to <2>load</2>:",
+      "where": "src/routes/route-data.fud",
+      "at": 32
+    },
+    "6ef572ec": {
+      "source": "La cabecera de <0>/blog</0> dice «My app › Blog», y la de <1>/blog?tag=guides</1>, «My app › Blog: guides». La de <2>/</2> sigue en «Home». El handler está tipado con las props del layout: devuelve <3>areaa</3> y guarda.",
+      "translation": "The header of <0>/blog</0> says \"My app › Blog\", and that of <1>/blog?tag=guides</1> says \"My app › Blog: guides\". The one for <2>/</2> still says \"Home\". The handler is typed with the layout''s props: return <3>areaa</3> and save.",
+      "where": "src/routes/route-data.fud",
+      "at": 33
+    },
+    "5b541154": {
+      "source": "Vuelve a escribir <0>area</0>. No llames a la prop <1>section</1>: en el markup, <2>@section</2> no pinta su valor, sino que abre una sección, y el layout da <3>FUD0427</3>.",
+      "translation": "Write <0>area</0> again. Don''t name the prop <1>section</1>: in the markup, <2>@section</2> doesn''t render its value but opens a section, and the layout gives <3>FUD0427</3>.",
+      "where": "src/routes/route-data.fud",
+      "at": 34
+    },
+    "3e05ae32": {
+      "source": "Además de <0>url</0>, <1>ctx</1> trae <2>params</2>, <3>cookies</3> y <4>headers</4>, y el resto de lo que admite un <5>load</5>, también <6>layout</6>, está en <7>Los datos de la página</7>. Las props de un layout, en <8>Rutas y layouts</8>. Cuándo se pinta una página con datos, en <9>Cuándo se pinta: los modos</9>.",
+      "translation": "Besides <0>url</0>, <1>ctx</1> carries <2>params</2>, <3>cookies</3> and <4>headers</4>, and everything else a <5>load</5> accepts, <6>layout</6> included, is covered in <7>The page''s data</7>. A layout''s props are covered in <8>Routes and layouts</8>. When a page with data is rendered is covered in <9>When it renders: the modes</9>.",
+      "where": "src/routes/route-data.fud",
+      "at": 35
+    },
+    "379f4640": {
+      "source": "El proyecto terminado está en <0>la solución de Datos del servidor para la página, en GitHub</0>. Compara tu <1>blog.fudapi</1>, tu <2>src/server/routes/blog.ts</2> y tu <3>_layout.fud</3> con los suyos.",
+      "translation": "The finished project is in <0>the solution to Server data for the page on GitHub</0>. Compare your <1>blog.fudapi</1>, your <2>src/server/routes/blog.ts</2> and your <3>_layout.fud</3> with the ones in the solution.",
+      "where": "src/routes/route-data.fud",
+      "at": 36
+    },
+    "389f7b6c": {
+      "source": "Tu página de error",
+      "translation": "Your error page",
+      "where": "src/routes/route-data.fud",
+      "at": 37
+    },
+    "a8ac2912": {
+      "source": "Varios layouts",
+      "translation": "Multiple layouts",
+      "where": "src/routes/route-data.fud",
+      "at": 38
+    }
+  }
+}

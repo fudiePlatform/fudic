@@ -4,7 +4,13 @@
       "source": "--end-of-line <lf|crlf|auto>",
       "translation": "--end-of-line <lf|crlf|auto>",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 28
+      "at": 27
+    },
+    "75558857": {
+      "source": "fudic cert",
+      "translation": "fudic cert",
+      "where": "src/routes/docs/cli/fmt.fud",
+      "at": 36
     },
     "d34e0b9c": {
       "source": "fudic fmt · Fudic",
@@ -72,167 +78,155 @@
       "where": "src/routes/docs/cli/fmt.fud",
       "at": 10
     },
-    "7934777b": {
-      "source": "fudic fmt [path…]",
-      "translation": "fudic fmt [path…]",
-      "where": "src/routes/docs/cli/fmt.fud",
-      "at": 11
-    },
     "b6a9cf87": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 12
+      "at": 11
     },
     "1e0799eb": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 13
+      "at": 12
     },
     "bb8cf80e": {
       "source": "[path…]",
       "translation": "[path…]",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 14
+      "at": 13
     },
     "dc8b9c48": {
       "source": "Ficheros o carpetas. Sin ninguno, la carpeta en la que estás.",
       "translation": "Ficheros o carpetas. Sin ninguno, la carpeta en la que estás.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 15
+      "at": 14
     },
     "ebc5a5f5": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 16
+      "at": 15
     },
     "5763e6d8": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 17
+      "at": 16
     },
     "1e6b68a5": {
       "source": "--check",
       "translation": "--check",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 18
+      "at": 17
     },
     "66f4406a": {
       "source": "No escribe nada, y falla si algún fichero no está formateado. Para la integración continua.",
       "translation": "No escribe nada, y falla si algún fichero no está formateado. Para la integración continua.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 19
+      "at": 18
     },
     "dd10fbc8": {
       "source": "--print-width <n>",
       "translation": "--print-width <n>",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 20
+      "at": 19
     },
     "7410f03c": {
       "source": "La columna a partir de la cual parte las líneas. Por defecto, 100.",
       "translation": "La columna a partir de la cual parte las líneas. Por defecto, 100.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 21
+      "at": 20
     },
     "17eea3b6": {
       "source": "--tab-width <n>",
       "translation": "--tab-width <n>",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 22
+      "at": 21
     },
     "a3ec824c": {
       "source": "Espacios por nivel de sangría. Por defecto, 2.",
       "translation": "Espacios por nivel de sangría. Por defecto, 2.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 23
+      "at": 22
     },
     "6ccde7c9": {
       "source": "--use-tabs",
       "translation": "--use-tabs",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 24
+      "at": 23
     },
     "cfc435fb": {
       "source": "Sangra con tabuladores.",
       "translation": "Sangra con tabuladores.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 25
+      "at": 24
     },
     "ff739a2f": {
       "source": "--quote <double|single>",
       "translation": "--quote <double|single>",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 26
+      "at": 25
     },
     "ff5470f3": {
       "source": "Las comillas de los atributos. Por defecto, <0>double</0>.",
       "translation": "Las comillas de los atributos. Por defecto, <0>double</0>.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 27
+      "at": 26
     },
     "dd6ecbd1": {
       "source": "El final de línea. Por defecto, <0>lf</0>. Con <1>auto</1>, el que ya usa cada fichero.",
       "translation": "El final de línea. Por defecto, <0>lf</0>. Con <1>auto</1>, el que ya usa cada fichero.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 29
+      "at": 28
     },
     "970b306f": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 30
+      "at": 29
     },
     "ac56abf7": {
       "source": "Enseña el diff de cada fichero, sin escribir nada.",
       "translation": "Enseña el diff de cada fichero, sin escribir nada.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 31
+      "at": 30
     },
     "b8a33fa0": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 32
-    },
-    "ed8eac7c": {
-      "source": "fudic fmt\nfudic fmt src --check",
-      "translation": "fudic fmt\nfudic fmt src --check",
-      "where": "src/routes/docs/cli/fmt.fud",
-      "at": 33
-    },
-    "d895306f": {
-      "source": "fudic fmt src --check\n  would format  src/components/shop-cart/shop-cart.fud",
-      "translation": "fudic fmt src --check\n  would format  src/components/shop-cart/shop-cart.fud",
-      "where": "src/routes/docs/cli/fmt.fud",
-      "at": 34
+      "at": 31
     },
     "be5a30a0": {
       "source": "Sale con código 1 si algún fichero está sin formatear, y con 0 si todos lo están.",
       "translation": "Sale con código 1 si algún fichero está sin formatear, y con 0 si todos lo están.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 35
+      "at": 32
     },
     "df789b5c": {
       "source": "Las opciones de ancho, sangría, comillas y final de línea son para el <0>.fud</0>. El <1>.fudspec</1> y el <2>.fudapi</2> tienen una forma fija.",
       "translation": "Las opciones de ancho, sangría, comillas y final de línea son para el <0>.fud</0>. El <1>.fudspec</1> y el <2>.fudapi</2> tienen una forma fija.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 36
+      "at": 33
     },
     "b74810d4": {
       "source": "Un fichero que no se puede leer no se toca: se dice qué le pasa, y el comando sale con código 2.",
       "translation": "Un fichero que no se puede leer no se toca: se dice qué le pasa, y el comando sale con código 2.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 37
+      "at": 34
     },
     "57f0836b": {
       "source": "<0>El formateador</0>: lo que formatea, en el editor y en la terminal.",
       "translation": "<0>El formateador</0>: lo que formatea, en el editor y en la terminal.",
       "where": "src/routes/docs/cli/fmt.fud",
-      "at": 38
+      "at": 35
+    },
+    "8bb23fea": {
+      "source": "fudic translate",
+      "translation": "fudic translate",
+      "where": "src/routes/docs/cli/fmt.fud",
+      "at": 37
     }
   }
 }

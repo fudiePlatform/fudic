@@ -2,51 +2,61 @@
   "routes/docs/reference/diagnostics/[code].fud": {
     "40dc57d7": {
       "source": "Diagnóstico no encontrado · Fudic",
+      "translation": "Diagnostic not found · Fudic",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
       "at": 0
     },
     "3769ab18": {
       "source": "No hay ningún diagnóstico de Fudic con ese código.",
+      "translation": "There is no Fudic diagnostic with that code.",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
       "at": 1
     },
     "72c3b4f2": {
       "source": "Qué significa este diagnóstico de Fudic y cómo se arregla.",
+      "translation": "What this Fudic diagnostic means and how to fix it.",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
       "at": 2
     },
     "d5cbaeb2": {
       "source": "Código",
+      "translation": "Code",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
       "at": 3
     },
     "f112bf10": {
       "source": "FUD0010",
+      "translation": "FUD0010",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
       "at": 4
     },
     "a550a2d2": {
       "source": "Buscar",
+      "translation": "Search",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
       "at": 5
     },
     "db2f8964": {
       "source": "Fix",
+      "translation": "Fix",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
       "at": 6
     },
     "2c3763ae": {
       "source": "Replaced by",
+      "translation": "Replaced by",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
       "at": 7
     },
     "d2fdf792": {
       "source": "Diagnóstico no encontrado",
+      "translation": "Diagnostic not found",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
       "at": 8
     },
     "117e55b8": {
       "source": "No hay ningún diagnóstico <0>{asked}</0>. Un código es <1>FUD</1> y cuatro cifras, como <2>FUD0010</2>.",
+      "translation": "There is no diagnostic <0>{asked}</0>. A code is <1>FUD</1> and four digits, like <2>FUD0010</2>.",
       "holes": {
         "asked": "data.asked"
       },
@@ -55,6 +65,7 @@
     },
     "38fea5e0": {
       "source": "Todos los diagnósticos: de dónde salen y cómo se buscan",
+      "translation": "All diagnostics: where they come from and how to search them",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
       "at": 10
     }

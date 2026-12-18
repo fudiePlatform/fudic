@@ -1,0 +1,118 @@
+{
+  "routes/tools/format.fud": {
+    "43507648": {
+      "source": "Tipo",
+      "translation": "Type",
+      "where": "src/routes/tools/format.fud",
+      "at": 8
+    },
+    "521bed74": {
+      "source": "fudic_format · Fudic",
+      "translation": "fudic_format · Fudic",
+      "where": "src/routes/tools/format.fud",
+      "at": 0
+    },
+    "00cfece5": {
+      "source": "fudic_format, la herramienta del MCP de Fudic: formatea como fudic fmt. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_format, a tool of the Fudic MCP: formats like fudic fmt. Its arguments and a real call with its response.",
+      "where": "src/routes/tools/format.fud",
+      "at": 1
+    },
+    "d616500f": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/tools/format.fud",
+      "at": 2
+    },
+    "6842b068": {
+      "source": "Argumentos",
+      "translation": "Arguments",
+      "where": "src/routes/tools/format.fud",
+      "at": 3
+    },
+    "51a729f3": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/tools/format.fud",
+      "at": 4
+    },
+    "8cfa6bbe": {
+      "source": "fudic_format",
+      "translation": "fudic_format",
+      "where": "src/routes/tools/format.fud",
+      "at": 5
+    },
+    "f5c7f378": {
+      "source": "<0>fudic_format</0> formatea los <1>.fud</1>, <2>.fudspec</2> y <3>.fudapi</3> como <4><5>fudic fmt</5></4>, y responde el diff.",
+      "translation": "<0>fudic_format</0> formats <1>.fud</1>, <2>.fudspec</2> and <3>.fudapi</3> files like <4><5>fudic fmt</5></4>, and responds with the diff.",
+      "where": "src/routes/tools/format.fud",
+      "at": 6
+    },
+    "5e04e114": {
+      "source": "Argumento",
+      "translation": "Argument",
+      "where": "src/routes/tools/format.fud",
+      "at": 7
+    },
+    "956b4960": {
+      "source": "Qué es",
+      "translation": "What it is",
+      "where": "src/routes/tools/format.fud",
+      "at": 9
+    },
+    "3f6b478f": {
+      "source": "paths",
+      "translation": "paths",
+      "where": "src/routes/tools/format.fud",
+      "at": 10
+    },
+    "65982d15": {
+      "source": "opcional",
+      "translation": "optional",
+      "where": "src/routes/tools/format.fud",
+      "at": 11
+    },
+    "9dadac79": {
+      "source": "lista",
+      "translation": "list",
+      "where": "src/routes/tools/format.fud",
+      "at": 12
+    },
+    "ff5cde2f": {
+      "source": "Ficheros o carpetas. Sin ellos, el proyecto entero.",
+      "translation": "Files or folders. Without them, the whole project.",
+      "where": "src/routes/tools/format.fud",
+      "at": 13
+    },
+    "fd1f963f": {
+      "source": "dryRun",
+      "translation": "dryRun",
+      "where": "src/routes/tools/format.fud",
+      "at": 14
+    },
+    "fdc5cebc": {
+      "source": "booleano",
+      "translation": "boolean",
+      "where": "src/routes/tools/format.fud",
+      "at": 15
+    },
+    "58e5a4f5": {
+      "source": "Solo dice qué cambiaría. Por defecto, <0>false</0>.",
+      "translation": "Only reports what it would change. <0>false</0> by default.",
+      "where": "src/routes/tools/format.fud",
+      "at": 16
+    },
+    "2449f7ac": {
+      "source": "fudic_fix",
+      "translation": "fudic_fix",
+      "where": "src/routes/tools/format.fud",
+      "at": 17
+    },
+    "24ff615c": {
+      "source": "fudic_symbols",
+      "translation": "fudic_symbols",
+      "where": "src/routes/tools/format.fud",
+      "at": 18
+    }
+  }
+}

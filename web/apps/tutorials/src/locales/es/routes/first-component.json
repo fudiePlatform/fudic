@@ -1,0 +1,250 @@
+{
+  "routes/first-component.fud": {
+    "20093931": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/first-component.fud",
+      "at": 3
+    },
+    "56645762": {
+      "source": "<0>Es <1>Declarative Shadow DOM</1>.</0> El navegador lo pinta mientras lee la página, sin JavaScript.",
+      "translation": "<0>Es <1>Declarative Shadow DOM</1>.</0> El navegador lo pinta mientras lee la página, sin JavaScript.",
+      "where": "src/routes/first-component.fud",
+      "at": 35
+    },
+    "96847375": {
+      "source": "Crea un componente de Fudic con la CLI, dale markup y estilos, úsalo en una página y mira cómo llega al navegador, ya pintado.",
+      "translation": "Crea un componente de Fudic con la CLI, dale markup y estilos, úsalo en una página y mira cómo llega al navegador, ya pintado.",
+      "where": "src/routes/first-component.fud",
+      "at": 1
+    },
+    "8c8ed1d3": {
+      "source": "Tu primer componente · Tutoriales de Fudic",
+      "translation": "Tu primer componente · Tutoriales de Fudic",
+      "where": "src/routes/first-component.fud",
+      "at": 0
+    },
+    "0fb65edb": {
+      "source": "Crea un componente con la CLI, úsalo en una página y mira cómo llega, ya pintado.",
+      "translation": "Crea un componente con la CLI, úsalo en una página y mira cómo llega, ya pintado.",
+      "where": "src/routes/first-component.fud",
+      "at": 2
+    },
+    "8b705bd5": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/first-component.fud",
+      "at": 4
+    },
+    "d2155511": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/first-component.fud",
+      "at": 5
+    },
+    "16d43174": {
+      "source": "2. Genera el componente",
+      "translation": "2. Genera el componente",
+      "where": "src/routes/first-component.fud",
+      "at": 6
+    },
+    "3222e6b9": {
+      "source": "3. Escríbelo",
+      "translation": "3. Escríbelo",
+      "where": "src/routes/first-component.fud",
+      "at": 7
+    },
+    "7251a0b8": {
+      "source": "4. Úsalo en la página",
+      "translation": "4. Úsalo en la página",
+      "where": "src/routes/first-component.fud",
+      "at": 8
+    },
+    "64ca0b65": {
+      "source": "5. Mira lo que llega",
+      "translation": "5. Mira lo que llega",
+      "where": "src/routes/first-component.fud",
+      "at": 9
+    },
+    "5210570e": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/first-component.fud",
+      "at": 10
+    },
+    "3853dd6d": {
+      "source": "Principiante",
+      "translation": "Principiante",
+      "where": "src/routes/first-component.fud",
+      "at": 11
+    },
+    "082a1bd5": {
+      "source": "Primeros pasos",
+      "translation": "Primeros pasos",
+      "where": "src/routes/first-component.fud",
+      "at": 12
+    },
+    "2c1c31fa": {
+      "source": "Tu primer componente",
+      "translation": "Tu primer componente",
+      "where": "src/routes/first-component.fud",
+      "at": 13
+    },
+    "5a89d762": {
+      "source": "Creas un componente con la CLI, le das markup y estilos, lo usas en la página de inicio y ves cómo llega al navegador.",
+      "translation": "Creas un componente con la CLI, le das markup y estilos, lo usas en la página de inicio y ves cómo llega al navegador.",
+      "where": "src/routes/first-component.fud",
+      "at": 14
+    },
+    "8c4b88b8": {
+      "source": "Crear un componente con <0>fudic g component</0> y saber qué es cada fichero que escribe.",
+      "translation": "Crear un componente con <0>fudic g component</0> y saber qué es cada fichero que escribe.",
+      "where": "src/routes/first-component.fud",
+      "at": 15
+    },
+    "0456f460": {
+      "source": "Darle markup y estilos que solo le afectan a él.",
+      "translation": "Darle markup y estilos que solo le afectan a él.",
+      "where": "src/routes/first-component.fud",
+      "at": 16
+    },
+    "55e3bdb4": {
+      "source": "Usarlo en una página y ver que llega pintado, sin JavaScript.",
+      "translation": "Usarlo en una página y ver que llega pintado, sin JavaScript.",
+      "where": "src/routes/first-component.fud",
+      "at": 17
+    },
+    "c0f78604": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/first-component.fud",
+      "at": 18
+    },
+    "b4eedfcf": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal abierta. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal abierta. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "where": "src/routes/first-component.fud",
+      "at": 19
+    },
+    "0fdcf197": {
+      "source": "En otra terminal, dentro de <0>my-app</0>:",
+      "translation": "En otra terminal, dentro de <0>my-app</0>:",
+      "where": "src/routes/first-component.fud",
+      "at": 20
+    },
+    "633eab28": {
+      "source": "<0>El nombre lleva el prefijo de la app.</0> <1>card</1> pasa a ser <2><myapp-card></2>, porque el estándar exige un guion en todo <3>custom element</3>. El prefijo está en <4>fudic.json</4>.",
+      "translation": "<0>El nombre lleva el prefijo de la app.</0> <1>card</1> pasa a ser <2><myapp-card></2>, porque el estándar exige un guion en todo <3>custom element</3>. El prefijo está en <4>fudic.json</4>.",
+      "where": "src/routes/first-component.fud",
+      "at": 21
+    },
+    "d89ad703": {
+      "source": "<0>Cada componente tiene su carpeta</0>, con el componente, su test unitario, sus criterios de aceptación y las props con las que se prueban.",
+      "translation": "<0>Cada componente tiene su carpeta</0>, con el componente, su test unitario, sus criterios de aceptación y las props con las que se prueban.",
+      "where": "src/routes/first-component.fud",
+      "at": 22
+    },
+    "9ba18858": {
+      "source": "<0><1>--in</1> lo enlaza desde la página.</0> La CLI añade a <2>index.fud</2> la línea <3><link rel=\"component\"></3> que lo declara.",
+      "translation": "<0><1>--in</1> lo enlaza desde la página.</0> La CLI añade a <2>index.fud</2> la línea <3><link rel=\"component\"></3> que lo declara.",
+      "where": "src/routes/first-component.fud",
+      "at": 23
+    },
+    "33308bfc": {
+      "source": "Todas las opciones están en la página de <0><1>fudic generate component</1></0>.",
+      "translation": "Todas las opciones están en la página de <0><1>fudic generate component</1></0>.",
+      "where": "src/routes/first-component.fud",
+      "at": 24
+    },
+    "46937d7f": {
+      "source": "Sustituye el contenido del componente por este:",
+      "translation": "Sustituye el contenido del componente por este:",
+      "where": "src/routes/first-component.fud",
+      "at": 25
+    },
+    "638aeda1": {
+      "source": "<0>El tag envuelve un <1><template shadowrootmode></1>.</0> Lo de dentro es el shadow DOM del componente: su propio árbol, separado del resto de la página.",
+      "translation": "<0>El tag envuelve un <1><template shadowrootmode></1>.</0> Lo de dentro es el shadow DOM del componente: su propio árbol, separado del resto de la página.",
+      "where": "src/routes/first-component.fud",
+      "at": 26
+    },
+    "54f3b41c": {
+      "source": "<0>El <1><style></1> solo afecta al componente.</0> Su <2>.card</2> no choca con ninguna otra <3>.card</3> de la página.",
+      "translation": "<0>El <1><style></1> solo afecta al componente.</0> Su <2>.card</2> no choca con ninguna otra <3>.card</3> de la página.",
+      "where": "src/routes/first-component.fud",
+      "at": 27
+    },
+    "32f9d6b1": {
+      "source": "<0><1>shadowrootadoptedstylesheets=\"p\"</1></0> le da a su párrafo el aspecto de los párrafos de la página, porque adopta la hoja <2>p</2> de la guía de estilos.",
+      "translation": "<0><1>shadowrootadoptedstylesheets=\"p\"</1></0> le da a su párrafo el aspecto de los párrafos de la página, porque adopta la hoja <2>p</2> de la guía de estilos.",
+      "where": "src/routes/first-component.fud",
+      "at": 28
+    },
+    "1fd6e6f7": {
+      "source": "Sin <0>p</0> en <1>shadowrootadoptedstylesheets</1>, el párrafo no se parecería al de la página, y <2>fudic dev</2> lo avisa en la terminal cuando pinta la página que usa el componente:",
+      "translation": "Sin <0>p</0> en <1>shadowrootadoptedstylesheets</1>, el párrafo no se parecería al de la página, y <2>fudic dev</2> lo avisa en la terminal cuando pinta la página que usa el componente:",
+      "where": "src/routes/first-component.fud",
+      "at": 29
+    },
+    "40ba8f61": {
+      "source": "La forma de un componente se explica en <0>Componentes</0>, y sus estilos en <1>El CSS de un componente</1>.",
+      "translation": "La forma de un componente se explica en <0>Componentes</0>, y sus estilos en <1>El CSS de un componente</1>.",
+      "where": "src/routes/first-component.fud",
+      "at": 30
+    },
+    "c504e183": {
+      "source": "La CLI ya puso el <0><link rel=\"component\"></0>. Escribe el tag debajo del título:",
+      "translation": "La CLI ya puso el <0><link rel=\"component\"></0>. Escribe el tag debajo del título:",
+      "where": "src/routes/first-component.fud",
+      "at": 31
+    },
+    "1ea3bf64": {
+      "source": "Guarda. El navegador se recarga y la tarjeta aparece bajo el título.",
+      "translation": "Guarda. El navegador se recarga y la tarjeta aparece bajo el título.",
+      "where": "src/routes/first-component.fud",
+      "at": 32
+    },
+    "56906c74": {
+      "source": "El <0><h1></0> se queda en la página, no dentro del componente. Así es la página la que decide el nivel de cada encabezado y mantiene el orden <1>h1</1>, <2>h2</2>, <3>h3</3>.",
+      "translation": "El <0><h1></0> se queda en la página, no dentro del componente. Así es la página la que decide el nivel de cada encabezado y mantiene el orden <1>h1</1>, <2>h2</2>, <3>h3</3>.",
+      "where": "src/routes/first-component.fud",
+      "at": 33
+    },
+    "9d0c7077": {
+      "source": "Abre el código fuente con Ctrl+U. El componente llega así, ordenado aquí para leerlo mejor:",
+      "translation": "Abre el código fuente con Ctrl+U. El componente llega así, ordenado aquí para leerlo mejor:",
+      "where": "src/routes/first-component.fud",
+      "at": 34
+    },
+    "4441fd45": {
+      "source": "<0>Fudic ha añadido dos hojas.</0> <1>base</1> es la base de la guía de estilos, y <2>myapp-card</2> es el <3><style></3> del componente.",
+      "translation": "<0>Fudic ha añadido dos hojas.</0> <1>base</1> es la base de la guía de estilos, y <2>myapp-card</2> es el <3><style></3> del componente.",
+      "where": "src/routes/first-component.fud",
+      "at": 36
+    },
+    "ccc635ff": {
+      "source": "<0>No llega ningún script del componente.</0> Un componente sin estado ni eventos se queda en HTML y CSS.",
+      "translation": "<0>No llega ningún script del componente.</0> Un componente sin estado ni eventos se queda en HTML y CSS.",
+      "where": "src/routes/first-component.fud",
+      "at": 37
+    },
+    "f4fce928": {
+      "source": "El proyecto terminado está en <0>la solución de Tu primer componente, en GitHub</0>. Compara tu <1>myapp-card.fud</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Tu primer componente, en GitHub</0>. Compara tu <1>myapp-card.fud</1> con el suyo.",
+      "where": "src/routes/first-component.fud",
+      "at": 38
+    },
+    "593edade": {
+      "source": "Tu primera app",
+      "translation": "Tu primera app",
+      "where": "src/routes/first-component.fud",
+      "at": 39
+    },
+    "5e9638a6": {
+      "source": "El editor a tu favor",
+      "translation": "El editor a tu favor",
+      "where": "src/routes/first-component.fud",
+      "at": 40
+    }
+  }
+}

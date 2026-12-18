@@ -1,0 +1,220 @@
+{
+  "routes/session.fud": {
+    "ef3f803e": {
+      "source": "Sesión con una cookie · Tutoriales de Fudic",
+      "translation": "Sesión con una cookie · Tutoriales de Fudic",
+      "where": "src/routes/session.fud",
+      "at": 0
+    },
+    "867be9cb": {
+      "source": "Pinta la página de Fudic con el usuario de la cookie de sesión desde la primera petición, mira que la respuesta sale privada, y entra y sal con invalidates para que se repinte sin recargar.",
+      "translation": "Pinta la página de Fudic con el usuario de la cookie de sesión desde la primera petición, mira que la respuesta sale privada, y entra y sal con invalidates para que se repinte sin recargar.",
+      "where": "src/routes/session.fud",
+      "at": 1
+    },
+    "801c77a9": {
+      "source": "La página sabe quién entra, su respuesta es privada y se repinta al entrar y salir.",
+      "translation": "La página sabe quién entra, su respuesta es privada y se repinta al entrar y salir.",
+      "where": "src/routes/session.fud",
+      "at": 2
+    },
+    "28f5c9b9": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/session.fud",
+      "at": 3
+    },
+    "adc25674": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/session.fud",
+      "at": 4
+    },
+    "cbb61716": {
+      "source": "1. Crea la app y su contrato",
+      "translation": "1. Crea la app y su contrato",
+      "where": "src/routes/session.fud",
+      "at": 5
+    },
+    "01ee4a80": {
+      "source": "2. La página sabe quién entra",
+      "translation": "2. La página sabe quién entra",
+      "where": "src/routes/session.fud",
+      "at": 6
+    },
+    "9fa324ae": {
+      "source": "3. Una respuesta privada",
+      "translation": "3. Una respuesta privada",
+      "where": "src/routes/session.fud",
+      "at": 7
+    },
+    "aa10692b": {
+      "source": "4. Entrar y salir",
+      "translation": "4. Entrar y salir",
+      "where": "src/routes/session.fud",
+      "at": 8
+    },
+    "b70d6378": {
+      "source": "5. Que la página se repinte",
+      "translation": "5. Que la página se repinte",
+      "where": "src/routes/session.fud",
+      "at": 9
+    },
+    "1e431404": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/session.fud",
+      "at": 10
+    },
+    "bef75bd9": {
+      "source": "Avanzado",
+      "translation": "Avanzado",
+      "where": "src/routes/session.fud",
+      "at": 11
+    },
+    "be87e88b": {
+      "source": "Servidor",
+      "translation": "Servidor",
+      "where": "src/routes/session.fud",
+      "at": 12
+    },
+    "37ffd091": {
+      "source": "Sesión con una cookie",
+      "translation": "Sesión con una cookie",
+      "where": "src/routes/session.fud",
+      "at": 13
+    },
+    "68901df1": {
+      "source": "Haces que la página salude al usuario desde la primera petición, sin esperar a ningún JavaScript, y que cambie sola al entrar y al salir.",
+      "translation": "Haces que la página salude al usuario desde la primera petición, sin esperar a ningún JavaScript, y que cambie sola al entrar y al salir.",
+      "where": "src/routes/session.fud",
+      "at": 14
+    },
+    "51e170ca": {
+      "source": "Leer la cookie de sesión en el <0>load</0> de una página.",
+      "translation": "Leer la cookie de sesión en el <0>load</0> de una página.",
+      "where": "src/routes/session.fud",
+      "at": 15
+    },
+    "62fd8d21": {
+      "source": "Saber por qué esa respuesta sale privada, y por qué no se puede pintar en el build.",
+      "translation": "Saber por qué esa respuesta sale privada, y por qué no se puede pintar en el build.",
+      "where": "src/routes/session.fud",
+      "at": 16
+    },
+    "0b8762a6": {
+      "source": "Repintar la página al entrar y al salir, con <0>invalidates</0>.",
+      "translation": "Repintar la página al entrar y al salir, con <0>invalidates</0>.",
+      "where": "src/routes/session.fud",
+      "at": 17
+    },
+    "419d16f9": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>. Una cookie de sesión leída por un middleware está en <1>Un middleware de login</1>.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>. Una cookie de sesión leída por un middleware está en <1>Un middleware de login</1>.",
+      "where": "src/routes/session.fud",
+      "at": 18
+    },
+    "d959efea": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su contrato y su código de servidor, y añade <2>@fudic/http</2> al proyecto.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su contrato y su código de servidor, y añade <2>@fudic/http</2> al proyecto.",
+      "where": "src/routes/session.fud",
+      "at": 19
+    },
+    "cecf9e73": {
+      "source": "La sesión es una cookie que pone el servidor y que el navegador manda solo en cada petición, también en la primera. Por eso el <0>load</0> de la página la puede leer y pintar ya el nombre. Declara el usuario como un texto, vacío si no hay nadie:",
+      "translation": "La sesión es una cookie que pone el servidor y que el navegador manda solo en cada petición, también en la primera. Por eso el <0>load</0> de la página la puede leer y pintar ya el nombre. Declara el usuario como un texto, vacío si no hay nadie:",
+      "where": "src/routes/session.fud",
+      "at": 20
+    },
+    "c791037f": {
+      "source": "Arranca <0>npx fudic dev</0> y pide la página con <1>curl</1>, primero sin cookie y después con ella:",
+      "translation": "Arranca <0>npx fudic dev</0> y pide la página con <1>curl</1>, primero sin cookie y después con ella:",
+      "where": "src/routes/session.fud",
+      "at": 21
+    },
+    "c28abcba": {
+      "source": "El saludo llega ya en el HTML: <0>curl</0> no ejecuta JavaScript.",
+      "translation": "El saludo llega ya en el HTML: <0>curl</0> no ejecuta JavaScript.",
+      "where": "src/routes/session.fud",
+      "at": 22
+    },
+    "4488a662": {
+      "source": "La página de Ana no puede acabar en la pantalla de Luis. Mira las cabeceras de la respuesta:",
+      "translation": "La página de Ana no puede acabar en la pantalla de Luis. Mira las cabeceras de la respuesta:",
+      "where": "src/routes/session.fud",
+      "at": 23
+    },
+    "b957dd4f": {
+      "source": "No lo has escrito tú: como el <0>load</0> lee las cookies, Fudic manda la respuesta como privada, y ni el navegador, ni un CDN, ni el Service Worker la guardan. Por la misma razón, la página no se puede pintar en el build, que daría el mismo HTML a todos. Prueba a pedirlo con <1>load ssg</1> y ejecuta <2>npx fudic build</2>:",
+      "translation": "No lo has escrito tú: como el <0>load</0> lee las cookies, Fudic manda la respuesta como privada, y ni el navegador, ni un CDN, ni el Service Worker la guardan. Por la misma razón, la página no se puede pintar en el build, que daría el mismo HTML a todos. Prueba a pedirlo con <1>load ssg</1> y ejecuta <2>npx fudic build</2>:",
+      "where": "src/routes/session.fud",
+      "at": 24
+    },
+    "ca8f7fbe": {
+      "source": "Vuelve a dejarlo en <0>load</0>, sin modo.",
+      "translation": "Vuelve a dejarlo en <0>load</0>, sin modo.",
+      "where": "src/routes/session.fud",
+      "at": 25
+    },
+    "7832233f": {
+      "source": "Dos funciones: <0>login</0> pone la cookie con <1>setCookie</1>, y <2>logout</2> la quita con <3>deleteCookie</3>, las dos de <4>@fudic/http</4>. Añádelas al contrato:",
+      "translation": "Dos funciones: <0>login</0> pone la cookie con <1>setCookie</1>, y <2>logout</2> la quita con <3>deleteCookie</3>, las dos de <4>@fudic/http</4>. Añádelas al contrato:",
+      "where": "src/routes/session.fud",
+      "at": 26
+    },
+    "671ba18b": {
+      "source": "Y un botón para cada una en la página:",
+      "translation": "Y un botón para cada una en la página:",
+      "where": "src/routes/session.fud",
+      "at": 27
+    },
+    "40f4463b": {
+      "source": "Abre <0>http://localhost:5173/</0> y pulsa <1>Sign in as Ana</1>. La llamada responde <2>204</2> y la cookie ya está en el navegador, pero la página sigue diciendo «Nobody is signed in.». Recarga y sale «Hello, Ana.». Los datos de la página se calcularon antes de entrar, y nadie le ha dicho que se han quedado viejos.",
+      "translation": "Abre <0>http://localhost:5173/</0> y pulsa <1>Sign in as Ana</1>. La llamada responde <2>204</2> y la cookie ya está en el navegador, pero la página sigue diciendo «Nobody is signed in.». Recarga y sale «Hello, Ana.». Los datos de la página se calcularon antes de entrar, y nadie le ha dicho que se han quedado viejos.",
+      "where": "src/routes/session.fud",
+      "at": 28
+    },
+    "ddbfb014": {
+      "source": "<0>invalidates</0> dice qué páginas se quedan viejas cuando una función sale bien. Las dos cambian lo que ve <1>/</1>:",
+      "translation": "<0>invalidates</0> dice qué páginas se quedan viejas cuando una función sale bien. Las dos cambian lo que ve <1>/</1>:",
+      "where": "src/routes/session.fud",
+      "at": 29
+    },
+    "0f96d187": {
+      "source": "Pulsa <0>Sign out</0> y después <1>Sign in as Ana</1>. Ahora la página cambia sola, sin recargar. En la pestaña Red verás, justo después del <2>POST</2> a <3>/_fudic/fn/routes/index/login</3>, un <4>GET</4> a <5>/_fudic/data/</5>: la página pide sus datos nuevos y se repinta con ellos.",
+      "translation": "Pulsa <0>Sign out</0> y después <1>Sign in as Ana</1>. Ahora la página cambia sola, sin recargar. En la pestaña Red verás, justo después del <2>POST</2> a <3>/_fudic/fn/routes/index/login</3>, un <4>GET</4> a <5>/_fudic/data/</5>: la página pide sus datos nuevos y se repinta con ellos.",
+      "where": "src/routes/session.fud",
+      "at": 30
+    },
+    "2d40924c": {
+      "source": "Esos datos también salen con <0>cache-control: private, no-store</0>. Todo funciona igual tras <1>npx fudic build</1> y <2>npx fudic preview</2>: con otra cookie, cada recarga pinta a su usuario.",
+      "translation": "Esos datos también salen con <0>cache-control: private, no-store</0>. Todo funciona igual tras <1>npx fudic build</1> y <2>npx fudic preview</2>: con otra cookie, cada recarga pinta a su usuario.",
+      "where": "src/routes/session.fud",
+      "at": 31
+    },
+    "222bdf33": {
+      "source": "Aquí la cookie guarda el nombre tal cual. En una app de verdad guardaría un identificador de sesión firmado. Las opciones de la cookie (sale <0>HttpOnly</0> y <1>SameSite=Lax</1> sin pedirlo, y <2>Secure</2> cuando se sirve por HTTPS) están en <3>Sesión y cookies</3>, y <4>invalidates</4>, en <5>Funciones de servidor</5>.",
+      "translation": "Aquí la cookie guarda el nombre tal cual. En una app de verdad guardaría un identificador de sesión firmado. Las opciones de la cookie (sale <0>HttpOnly</0> y <1>SameSite=Lax</1> sin pedirlo, y <2>Secure</2> cuando se sirve por HTTPS) están en <3>Sesión y cookies</3>, y <4>invalidates</4>, en <5>Funciones de servidor</5>.",
+      "where": "src/routes/session.fud",
+      "at": 32
+    },
+    "406223c2": {
+      "source": "El proyecto terminado está en <0>la solución de Sesión con una cookie, en GitHub</0>. Compara tu <1>index.fudapi</1>, tu <2>src/server/routes/index.ts</2> y tu <3>index.fud</3> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Sesión con una cookie, en GitHub</0>. Compara tu <1>index.fudapi</1>, tu <2>src/server/routes/index.ts</2> y tu <3>index.fud</3> con los suyos.",
+      "where": "src/routes/session.fud",
+      "at": 33
+    },
+    "9f75132b": {
+      "source": "Los pipes de Fudic, y uno propio",
+      "translation": "Los pipes de Fudic, y uno propio",
+      "where": "src/routes/session.fud",
+      "at": 34
+    },
+    "2411f961": {
+      "source": "Una búsqueda que sigue a un signal",
+      "translation": "Una búsqueda que sigue a un signal",
+      "where": "src/routes/session.fud",
+      "at": 35
+    }
+  }
+}

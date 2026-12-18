@@ -1,0 +1,214 @@
+{
+  "routes/server-types.fud": {
+    "591e6687": {
+      "source": "Tipos compartidos · Tutoriales de Fudic",
+      "translation": "Tipos compartidos · Tutoriales de Fudic",
+      "where": "src/routes/server-types.fud",
+      "at": 0
+    },
+    "43e84089": {
+      "source": "Declara un type y un enum de Fudic una sola vez en el .fudapi y úsalos con su tipo en el servidor y en la página, con campos opcionales y errores en los dos lados.",
+      "translation": "Declara un type y un enum de Fudic una sola vez en el .fudapi y úsalos con su tipo en el servidor y en la página, con campos opcionales y errores en los dos lados.",
+      "where": "src/routes/server-types.fud",
+      "at": 1
+    },
+    "57e46684": {
+      "source": "Un type y un enum declarados una vez, tipados en el servidor y en la página.",
+      "translation": "Un type y un enum declarados una vez, tipados en el servidor y en la página.",
+      "where": "src/routes/server-types.fud",
+      "at": 2
+    },
+    "b81ccc74": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/server-types.fud",
+      "at": 3
+    },
+    "e62140b0": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/server-types.fud",
+      "at": 4
+    },
+    "81c2f6c5": {
+      "source": "1. Crea la app y su contrato",
+      "translation": "1. Crea la app y su contrato",
+      "where": "src/routes/server-types.fud",
+      "at": 5
+    },
+    "66df816b": {
+      "source": "2. Un tipo y un enum",
+      "translation": "2. Un tipo y un enum",
+      "where": "src/routes/server-types.fud",
+      "at": 6
+    },
+    "fb8965ef": {
+      "source": "3. El mismo tipo en los dos lados",
+      "translation": "3. El mismo tipo en los dos lados",
+      "where": "src/routes/server-types.fud",
+      "at": 7
+    },
+    "c3bac9f5": {
+      "source": "4. Un campo opcional",
+      "translation": "4. Un campo opcional",
+      "where": "src/routes/server-types.fud",
+      "at": 8
+    },
+    "f5eac6a7": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/server-types.fud",
+      "at": 9
+    },
+    "f378f84b": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/server-types.fud",
+      "at": 10
+    },
+    "4fbcf95c": {
+      "source": "Servidor",
+      "translation": "Servidor",
+      "where": "src/routes/server-types.fud",
+      "at": 11
+    },
+    "c20708b2": {
+      "source": "Tipos compartidos",
+      "translation": "Tipos compartidos",
+      "where": "src/routes/server-types.fud",
+      "at": 12
+    },
+    "35b32fbe": {
+      "source": "Declaras un pedido y sus estados una sola vez, en el contrato, y el servidor que los calcula y la página que los pinta comparten ese tipo: un error en cualquiera de los dos lados sale antes de ejecutar nada.",
+      "translation": "Declaras un pedido y sus estados una sola vez, en el contrato, y el servidor que los calcula y la página que los pinta comparten ese tipo: un error en cualquiera de los dos lados sale antes de ejecutar nada.",
+      "where": "src/routes/server-types.fud",
+      "at": 13
+    },
+    "d0a217d5": {
+      "source": "Declarar un tipo con <0>type</0> y una lista cerrada de valores con <1>enum</1>.",
+      "translation": "Declarar un tipo con <0>type</0> y una lista cerrada de valores con <1>enum</1>.",
+      "where": "src/routes/server-types.fud",
+      "at": 14
+    },
+    "afff9079": {
+      "source": "Usarlos en el servidor con <0>import type</0>, y en la página, sin importar nada.",
+      "translation": "Usarlos en el servidor con <0>import type</0>, y en la página, sin importar nada.",
+      "where": "src/routes/server-types.fud",
+      "at": 15
+    },
+    "aa286120": {
+      "source": "Declarar un campo opcional y pintarlo solo cuando llega.",
+      "translation": "Declarar un campo opcional y pintarlo solo cuando llega.",
+      "where": "src/routes/server-types.fud",
+      "at": 16
+    },
+    "b13362cb": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Los datos de una página con <0>load</0> están en <1>Datos del servidor para la página</1>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Los datos de una página con <0>load</0> están en <1>Datos del servidor para la página</1>.",
+      "where": "src/routes/server-types.fud",
+      "at": 17
+    },
+    "e5ba9062": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su contrato y su código de servidor, y añade <2>@fudic/http</2> al proyecto.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su contrato y su código de servidor, y añade <2>@fudic/http</2> al proyecto.",
+      "where": "src/routes/server-types.fud",
+      "at": 18
+    },
+    "578065c8": {
+      "source": "Un pedido tiene un número, un artículo y un estado, que solo puede ser «pendiente» o «enviado». El pedido es un <0>type</0>, con un campo por línea, y su estado, un <1>enum</1>, con un valor por línea:",
+      "translation": "Un pedido tiene un número, un artículo y un estado, que solo puede ser «pendiente» o «enviado». El pedido es un <0>type</0>, con un campo por línea, y su estado, un <1>enum</1>, con un valor por línea:",
+      "where": "src/routes/server-types.fud",
+      "at": 19
+    },
+    "d4934f6c": {
+      "source": "Fudic convierte cada declaración en un tipo de TypeScript, que el servidor importa con <0>import type</0> del módulo del contrato. Escribe los pedidos en una constante con ese tipo, como si vinieran de una base de datos:",
+      "translation": "Fudic convierte cada declaración en un tipo de TypeScript, que el servidor importa con <0>import type</0> del módulo del contrato. Escribe los pedidos en una constante con ese tipo, como si vinieran de una base de datos:",
+      "where": "src/routes/server-types.fud",
+      "at": 20
+    },
+    "e6a0e7c5": {
+      "source": "La página los recibe en <0>data</0>, sin importar nada:",
+      "translation": "La página los recibe en <0>data</0>, sin importar nada:",
+      "where": "src/routes/server-types.fud",
+      "at": 21
+    },
+    "bb1e4eea": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>: «#1 Green tea: on its way» y «#2 Coffee: waiting».",
+      "translation": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>: «#1 Green tea: on its way» y «#2 Coffee: waiting».",
+      "where": "src/routes/server-types.fud",
+      "at": 22
+    },
+    "15c2d48d": {
+      "source": "En TypeScript, el <0>enum</0> es la unión de sus valores: <1>''pending'' | ''shipped''</1>. Da al segundo pedido un estado que no existe, <2>status: ''lost''</2>, y guarda:",
+      "translation": "En TypeScript, el <0>enum</0> es la unión de sus valores: <1>''pending'' | ''shipped''</1>. Da al segundo pedido un estado que no existe, <2>status: ''lost''</2>, y guarda:",
+      "where": "src/routes/server-types.fud",
+      "at": 23
+    },
+    "810b2f23": {
+      "source": "Vuelve a <0>''pending''</0>. Ahora equivócate en la página: compara con <1>\"sent\"</1> en vez de <2>\"shipped\"</2>:",
+      "translation": "Vuelve a <0>''pending''</0>. Ahora equivócate en la página: compara con <1>\"sent\"</1> en vez de <2>\"shipped\"</2>:",
+      "where": "src/routes/server-types.fud",
+      "at": 24
+    },
+    "aa65bb82": {
+      "source": "Es el mismo <0>Status</0> en los dos lados, porque los dos salen del contrato. Si mañana añades un estado al <1>enum</1>, el servidor y la página lo conocen a la vez. Vuelve a escribir <2>\"shipped\"</2>.",
+      "translation": "Es el mismo <0>Status</0> en los dos lados, porque los dos salen del contrato. Si mañana añades un estado al <1>enum</1>, el servidor y la página lo conocen a la vez. Vuelve a escribir <2>\"shipped\"</2>.",
+      "where": "src/routes/server-types.fud",
+      "at": 25
+    },
+    "ac3c4593": {
+      "source": "Los tipos no se quedan en el editor: el servidor también comprueba los que le llegan, y rechaza con un <0>400</0> lo que no cumple. Lo viste con los argumentos en <1>Una API con su .fudapi</1>.",
+      "translation": "Los tipos no se quedan en el editor: el servidor también comprueba los que le llegan, y rechaza con un <0>400</0> lo que no cumple. Lo viste con los argumentos en <1>Una API con su .fudapi</1>.",
+      "where": "src/routes/server-types.fud",
+      "at": 26
+    },
+    "e5e91944": {
+      "source": "Algunos pedidos llevan una nota. Un <0>?</0> tras el tipo dice que el campo puede faltar:",
+      "translation": "Algunos pedidos llevan una nota. Un <0>?</0> tras el tipo dice que el campo puede faltar:",
+      "where": "src/routes/server-types.fud",
+      "at": 27
+    },
+    "35a09298": {
+      "source": "Dale una nota solo al segundo pedido:",
+      "translation": "Dale una nota solo al segundo pedido:",
+      "where": "src/routes/server-types.fud",
+      "at": 28
+    },
+    "7a9fc3e9": {
+      "source": "En TypeScript, <0>note</0> es <1>note?: string</1>. Pintarla tal cual dejaría un <2><small></2> vacío en el primer pedido, así que píntala solo cuando llega:",
+      "translation": "En TypeScript, <0>note</0> es <1>note?: string</1>. Pintarla tal cual dejaría un <2><small></2> vacío en el primer pedido, así que píntala solo cuando llega:",
+      "where": "src/routes/server-types.fud",
+      "at": 29
+    },
+    "ddfb33fe": {
+      "source": "El café sale con «Gift wrap», y el té, sin nada más. Funciona igual tras <0>npx fudic build</0> y <1>npx fudic preview</1>.",
+      "translation": "El café sale con «Gift wrap», y el té, sin nada más. Funciona igual tras <0>npx fudic build</0> y <1>npx fudic preview</1>.",
+      "where": "src/routes/server-types.fud",
+      "at": 30
+    },
+    "b1f51c9c": {
+      "source": "Los tipos de un <0>.fudapi</0> son del proyecto entero: cualquier otro contrato usa <1>Order</1> sin importarlo. Los demás tipos (listas, mapas, fechas, ficheros) están en <2>Tipos</2>.",
+      "translation": "Los tipos de un <0>.fudapi</0> son del proyecto entero: cualquier otro contrato usa <1>Order</1> sin importarlo. Los demás tipos (listas, mapas, fechas, ficheros) están en <2>Tipos</2>.",
+      "where": "src/routes/server-types.fud",
+      "at": 31
+    },
+    "acd1edfc": {
+      "source": "El proyecto terminado está en <0>la solución de Tipos compartidos, en GitHub</0>. Compara tu <1>index.fudapi</1>, tu <2>src/server/routes/index.ts</2> y tu <3>index.fud</3> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Tipos compartidos, en GitHub</0>. Compara tu <1>index.fudapi</1>, tu <2>src/server/routes/index.ts</2> y tu <3>index.fud</3> con los suyos.",
+      "where": "src/routes/server-types.fud",
+      "at": 32
+    },
+    "87a59362": {
+      "source": "Una API con su .fudapi",
+      "translation": "Una API con su .fudapi",
+      "where": "src/routes/server-types.fud",
+      "at": 33
+    },
+    "5ecd3114": {
+      "source": "Un middleware de login",
+      "translation": "Un middleware de login",
+      "where": "src/routes/server-types.fud",
+      "at": 34
+    }
+  }
+}

@@ -2,16 +2,19 @@
   "../../libs/ui/src/layouts/docs.fud": {
     "45eede79": {
       "source": "Saltar al contenido",
+      "translation": "Skip to content",
       "where": "../../libs/ui/src/layouts/docs.fud",
       "at": 0
     },
     "73dcd157": {
       "source": "Capítulos",
+      "translation": "Chapters",
       "where": "../../libs/ui/src/layouts/docs.fud",
       "at": 1
     },
     "85b0579d": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "../../libs/ui/src/layouts/docs.fud",
       "at": 2
     }

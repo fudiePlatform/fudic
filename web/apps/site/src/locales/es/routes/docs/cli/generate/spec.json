@@ -66,149 +66,143 @@
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 10
     },
-    "d159d75a": {
-      "source": "fudic generate spec <component | route>",
-      "translation": "fudic generate spec <component | route>",
-      "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 11
-    },
     "2f27462a": {
       "source": "Su alias es <0>fudic g s</0>.",
       "translation": "Su alias es <0>fudic g s</0>.",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 12
+      "at": 11
     },
     "b80666a7": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 13
+      "at": 12
     },
     "ff6a9843": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 14
+      "at": 13
     },
     "041b11d4": {
       "source": "<component>",
       "translation": "<component>",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 15
+      "at": 14
     },
     "66d02469": {
       "source": "Su nombre sin el prefijo, o su tag: <0>button</0> o <1>shop-button</1>.",
       "translation": "Su nombre sin el prefijo, o su tag: <0>button</0> o <1>shop-button</1>.",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 16
+      "at": 15
     },
     "8e4d9dbb": {
       "source": "<route>",
       "translation": "<route>",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 17
+      "at": 16
     },
     "9f84d0cc": {
       "source": "Una página, como está en <0>src/routes</0>: <1>/users</1>, <2>/blog/[slug]</2> o <3>/</3>.",
       "translation": "Una página, como está en <0>src/routes</0>: <1>/users</1>, <2>/blog/[slug]</2> o <3>/</3>.",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 18
+      "at": 17
     },
     "5420f76f": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 19
+      "at": 18
     },
     "8fc92182": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 20
+      "at": 19
     },
     "6e3d19cc": {
       "source": "--project <name>",
       "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 21
+      "at": 20
     },
     "7552a790": {
       "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
       "translation": "La app o la librería donde se crea. Por defecto, en la que estás.",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 22
+      "at": 21
     },
     "58c7ac6a": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 23
+      "at": 22
     },
     "3a640eb3": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 24
+      "at": 23
     },
     "f09f3805": {
       "source": "--force",
       "translation": "--force",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 25
+      "at": 24
     },
     "78791c09": {
       "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "translation": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 26
+      "at": 25
     },
     "c843b5d4": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 27
-    },
-    "f3d6b7a7": {
-      "source": "fudic g spec button --project ui\nfudic g s /users",
-      "translation": "fudic g spec button --project ui\nfudic g s /users",
-      "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 28
+      "at": 26
     },
     "1a96366b": {
       "source": "Los criterios que escribe para un componente:",
       "translation": "Los criterios que escribe para un componente:",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 29
-    },
-    "4c2eb3a1": {
-      "source": "component shop-button\n\ncriterion renders\n  given\n    props base\n  then\n    present shop-button",
-      "translation": "component shop-button\n\ncriterion renders\n  given\n    props base\n  then\n    present shop-button",
-      "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 30
+      "at": 27
     },
     "13bcfd3c": {
       "source": "El fixture de un componente lleva las props con las que lo montan los criterios. Si el componente no existe, también crea el componente.",
       "translation": "El fixture de un componente lleva las props con las que lo montan los criterios. Si el componente no existe, también crea el componente.",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 31
+      "at": 28
     },
     "4f7d3c3e": {
       "source": "El fixture de una página lleva una muestra de lo que devuelve su <0>load</0> y sus <1>paths</1>, si los tiene. Todavía no sustituye ninguna llamada: lo que el fixture no nombra se ejecuta de verdad.",
       "translation": "El fixture de una página lleva una muestra de lo que devuelve su <0>load</0> y sus <1>paths</1>, si los tiene. Todavía no sustituye ninguna llamada: lo que el fixture no nombra se ejecuta de verdad.",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 32
+      "at": 29
     },
     "2247d5fb": {
       "source": "<0>Criterios</0>: cómo se escribe un <1>.fudspec</1>.",
       "translation": "<0>Criterios</0>: cómo se escribe un <1>.fudspec</1>.",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 33
+      "at": 30
     },
     "97128a00": {
       "source": "<0>Páginas y flujos</0>: el fixture de una página.",
       "translation": "<0>Páginas y flujos</0>: el fixture de una página.",
       "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 34
+      "at": 31
+    },
+    "655a62cb": {
+      "source": "fudic generate snippet",
+      "translation": "fudic generate snippet",
+      "where": "src/routes/docs/cli/generate/spec.fud",
+      "at": 32
+    },
+    "70c229a8": {
+      "source": "fudic generate flow",
+      "translation": "fudic generate flow",
+      "where": "src/routes/docs/cli/generate/spec.fud",
+      "at": 33
     }
   }
 }

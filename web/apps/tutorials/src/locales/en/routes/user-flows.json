@@ -1,0 +1,184 @@
+{
+  "routes/user-flows.fud": {
+    "810a475e": {
+      "source": "Un flujo entre páginas · Tutoriales de Fudic",
+      "translation": "A flow across pages · Fudic tutorials",
+      "where": "src/routes/user-flows.fud",
+      "at": 0
+    },
+    "5bfbfe26": {
+      "source": "Prueba con fudic g flow lo que cruza varias páginas: entrar en la portada y verlo en la cuenta, con el servidor de verdad. Y con as, que otra persona no ve la sesión de la primera.",
+      "translation": "Use fudic g flow to test what spans several pages: signing in on the home page and seeing it in the account page, with the real server. And with as, check that another person doesn''t see the first person''s session.",
+      "where": "src/routes/user-flows.fud",
+      "at": 1
+    },
+    "d2862454": {
+      "source": "Entrar en una página y comprobarlo en otra, con una y con dos personas.",
+      "translation": "Sign in on one page and check it on another, with one person and with two.",
+      "where": "src/routes/user-flows.fud",
+      "at": 2
+    },
+    "6334b665": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/user-flows.fud",
+      "at": 3
+    },
+    "0363d86f": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/user-flows.fud",
+      "at": 4
+    },
+    "b3265fd4": {
+      "source": "1. Dos páginas que comparten la sesión",
+      "translation": "1. Two pages that share the session",
+      "where": "src/routes/user-flows.fud",
+      "at": 5
+    },
+    "cb3bbfb6": {
+      "source": "2. Escribe el flujo",
+      "translation": "2. Write the flow",
+      "where": "src/routes/user-flows.fud",
+      "at": 6
+    },
+    "405965bd": {
+      "source": "3. Una segunda persona",
+      "translation": "3. A second person",
+      "where": "src/routes/user-flows.fud",
+      "at": 7
+    },
+    "39a9f742": {
+      "source": "4. Lee un fallo",
+      "translation": "4. Read a failure",
+      "where": "src/routes/user-flows.fud",
+      "at": 8
+    },
+    "40cf070a": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/user-flows.fud",
+      "at": 9
+    },
+    "c8922d27": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/routes/user-flows.fud",
+      "at": 10
+    },
+    "a6b785fc": {
+      "source": "Tests",
+      "translation": "Tests",
+      "where": "src/routes/user-flows.fud",
+      "at": 11
+    },
+    "8302b734": {
+      "source": "Un flujo entre páginas",
+      "translation": "A flow across pages",
+      "where": "src/routes/user-flows.fud",
+      "at": 12
+    },
+    "c8372fa5": {
+      "source": "Pruebas un recorrido de dos páginas: alguien entra en la portada y la página de su cuenta le saluda por su nombre. Después compruebas que otra persona no ve esa sesión.",
+      "translation": "You test a journey across two pages: someone signs in on the home page and their account page greets them by name. Then you check that another person doesn''t see that session.",
+      "where": "src/routes/user-flows.fud",
+      "at": 13
+    },
+    "f4ee888d": {
+      "source": "Crear un flujo con <0>fudic g flow</0> y escribir un criterio que cruza páginas con <1>go</1>.",
+      "translation": "Create a flow with <0>fudic g flow</0> and write a criterion that spans pages with <1>go</1>.",
+      "where": "src/routes/user-flows.fud",
+      "at": 14
+    },
+    "338838c1": {
+      "source": "Probar con <0>as</0> lo que ve una segunda persona, con su propio navegador.",
+      "translation": "Use <0>as</0> to test what a second person sees, with their own browser.",
+      "where": "src/routes/user-flows.fud",
+      "at": 15
+    },
+    "08ece55a": {
+      "source": "Leer el fallo de un flujo en <0>fudic spec</0>.",
+      "translation": "Read a flow''s failure in <0>fudic spec</0>.",
+      "where": "src/routes/user-flows.fud",
+      "at": 16
+    },
+    "08364d19": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/user-flows.fud",
+      "at": 17
+    },
+    "2dd9e022": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>g api</1> le da a la portada su <2>.fudapi</2> y su handler, y <3>g page account --server</3> crea la página de la cuenta con los suyos. La portada tiene un botón que entra como Ana. La función <4>login</4> guarda su nombre en la cookie <5>session</5>:",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. <1>g api</1> gives the home page its <2>.fudapi</2> and its handler, and <3>g page account --server</3> creates the account page with its own. The home page has a button that signs in as Ana. The <4>login</4> function stores her name in the <5>session</5> cookie:",
+      "where": "src/routes/user-flows.fud",
+      "at": 18
+    },
+    "1c66cda7": {
+      "source": "La cuenta lee la cookie en su <0>load</0> y saluda a quien haya entrado:",
+      "translation": "The account page reads the cookie in its <0>load</0> and greets whoever has signed in:",
+      "where": "src/routes/user-flows.fud",
+      "at": 19
+    },
+    "839c5f05": {
+      "source": "El criterio de un componente o de una página se queda en esa pieza. Un flujo es un criterio que va de una página a otra, con el servidor de verdad. Así se prueba que lo que pasa en una página se ve en la siguiente:",
+      "translation": "The criterion of a component or a page stays within that piece. A flow is a criterion that goes from one page to another, with the real server. That is how you test that what happens on one page shows up on the next:",
+      "where": "src/routes/user-flows.fud",
+      "at": 20
+    },
+    "f75d1ff6": {
+      "source": "<0>url /</0> dice en qué página empieza. <1>click</1> entra como Ana, y <2>go /account</2> navega a la cuenta en el mismo navegador, con la cookie que acaba de recibir.",
+      "translation": "<0>url /</0> says which page it starts on. <1>click</1> signs in as Ana, and <2>go /account</2> navigates to the account page in the same browser, with the cookie it has just received.",
+      "where": "src/routes/user-flows.fud",
+      "at": 21
+    },
+    "6dd2e6a1": {
+      "source": "El fixture que dejó la CLI, <0>sign-in.fixture.ts</0>, sirve para cambiar servicios del servidor por otros de prueba. Este flujo no lo necesita, y lo explica <1>Páginas y flujos</1>.",
+      "translation": "The fixture the CLI left, <0>sign-in.fixture.ts</0>, is used to swap server services for test ones. This flow doesn''t need it, and <1>Pages and flows</1> explains it.",
+      "where": "src/routes/user-flows.fud",
+      "at": 22
+    },
+    "130a3264": {
+      "source": "Con <0>as</0>, los pasos siguientes los hace otra persona, con su propio navegador y sus propias cookies. Añade un criterio en el que Luis abre la cuenta después de que Ana haya entrado:",
+      "translation": "With <0>as</0>, the following steps are performed by another person, with their own browser and their own cookies. Add a criterion in which Luis opens the account page after Ana has signed in:",
+      "where": "src/routes/user-flows.fud",
+      "at": 23
+    },
+    "823223b0": {
+      "source": "Luis no ve la sesión de Ana, porque la cookie vive en el navegador de Ana. Cada criterio empieza además con navegadores nuevos, así que el segundo no hereda nada del primero.",
+      "translation": "Luis doesn''t see Ana''s session, because the cookie lives in Ana''s browser. Each criterion also starts with fresh browsers, so the second one inherits nothing from the first.",
+      "where": "src/routes/user-flows.fud",
+      "at": 24
+    },
+    "ed29befe": {
+      "source": "Cambia el saludo de la cuenta por <0>Welcome, @data.user.</0> y vuelve a ejecutar <1>npx fudic spec</1>:",
+      "translation": "Change the account greeting to <0>Welcome, @data.user.</0> and run <1>npx fudic spec</1> again:",
+      "where": "src/routes/user-flows.fud",
+      "at": 25
+    },
+    "099c3a66": {
+      "source": "Falla el paso que no se cumple, con lo que esperaba y lo que encontró. El primer criterio tarda casi nueve segundos porque Fudic vuelve a leer un <0>then</0> durante cinco antes de darlo por fallido. Deja el saludo como estaba.",
+      "translation": "The step that isn''t met fails, with what it expected and what it found. The first criterion takes almost nine seconds because Fudic keeps re-reading a <0>then</0> for five before giving up on it. Put the greeting back as it was.",
+      "where": "src/routes/user-flows.fud",
+      "at": 26
+    },
+    "63bfe72f": {
+      "source": "El proyecto terminado está en <0>la solución de Un flujo entre páginas, en GitHub</0>.",
+      "translation": "The finished project is in <0>the solution to A flow across pages on GitHub</0>.",
+      "where": "src/routes/user-flows.fud",
+      "at": 27
+    },
+    "c681a158": {
+      "source": "Un showcase de cada componente",
+      "translation": "A showcase of every component",
+      "where": "src/routes/user-flows.fud",
+      "at": 28
+    },
+    "dbde4239": {
+      "source": "Aprobar y aceptar: el historial de una pieza",
+      "translation": "Approving and accepting: a piece''s history",
+      "where": "src/routes/user-flows.fud",
+      "at": 29
+    }
+  }
+}

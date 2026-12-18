@@ -2,118 +2,153 @@
   "routes/docs/reference.fud": {
     "a14d3c18": {
       "source": "La referencia · Fudic",
+      "translation": "The reference · Fudic",
       "where": "src/routes/docs/reference.fud",
       "at": 0
     },
     "b188fe9a": {
       "source": "La API de cada paquete de Fudic que usa una app, miembro a miembro, y la gramática completa del .fudapi y del .fudspec.",
+      "translation": "The API of every Fudic package an app uses, member by member, and the complete grammar of .fudapi and .fudspec.",
       "where": "src/routes/docs/reference.fud",
       "at": 1
     },
     "4a480928": {
       "source": "Cada paquete de Fudic, miembro a miembro, y la gramática del .fudapi y del .fudspec.",
+      "translation": "Every Fudic package, member by member, and the grammar of .fudapi and .fudspec.",
       "where": "src/routes/docs/reference.fud",
       "at": 2
     },
     "1a0941bb": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/reference.fud",
       "at": 3
     },
     "c34d8bd7": {
       "source": "Los paquetes",
+      "translation": "The packages",
       "where": "src/routes/docs/reference.fud",
       "at": 4
     },
     "27cdf1ac": {
       "source": "Los lenguajes",
+      "translation": "The languages",
       "where": "src/routes/docs/reference.fud",
       "at": 5
     },
     "6feee9c6": {
       "source": "Los diagnósticos",
+      "translation": "The diagnostics",
       "where": "src/routes/docs/reference.fud",
       "at": 6
     },
     "b56ecc55": {
       "source": "La referencia",
+      "translation": "The reference",
       "where": "src/routes/docs/reference.fud",
       "at": 7
     },
     "0f94b6d2": {
       "source": "La referencia recoge cada export que usa una app: su firma, qué hace y sus opciones. La guía explica cómo se usa cada cosa; esta parte dice exactamente qué hay. Cada entrada enlaza a la página de la guía que la explica.",
+      "translation": "The reference lists every export an app uses: its signature, what it does and its options. The guide explains how to use each thing; this part says exactly what exists. Each entry links to the guide page that explains it.",
       "where": "src/routes/docs/reference.fud",
       "at": 8
     },
     "8572b12c": {
       "source": "Solo están los paquetes que importa quien hace una app, y el contrato que importa quien escribe un conector. El compilador, el plugin de Vite, el language server y el resto son piezas internas: los usa Fudic, no tu código.",
+      "translation": "It covers only the packages that someone building an app imports, and the contract that someone writing a connector imports. The compiler, the Vite plugin, the language server and the rest are internal pieces: Fudic uses them, your code does not.",
       "where": "src/routes/docs/reference.fud",
       "at": 9
     },
     "71bcccc4": {
       "source": "<0><1>@fudic/core</1></0>: signals, efectos, tareas, pipes y el ciclo de vida, en el navegador.",
+      "translation": "<0><1>@fudic/core</1></0>: signals, effects, tasks, pipes and the lifecycle, in the browser.",
       "where": "src/routes/docs/reference.fud",
       "at": 10
     },
     "166f11b3": {
       "source": "<0><1>@fudic/dom</1></0>: eventos que cruzan el shadow DOM y los valores de confianza para HTML y URLs.",
+      "translation": "<0><1>@fudic/dom</1></0>: events that cross the shadow DOM, and trusted values for HTML and URLs.",
       "where": "src/routes/docs/reference.fud",
       "at": 11
     },
     "67a0020c": {
       "source": "<0><1>@fudic/forms</1></0>: el objeto formulario que genera el <2>.fudapi</2> y lo que la vista enlaza.",
+      "translation": "<0><1>@fudic/forms</1></0>: the form object that the <2>.fudapi</2> generates, and what the view binds.",
       "where": "src/routes/docs/reference.fud",
       "at": 12
     },
     "05411921": {
       "source": "<0><1>@fudic/di</1></0>: servicios, tokens y contenedores.",
+      "translation": "<0><1>@fudic/di</1></0>: services, tokens and containers.",
       "where": "src/routes/docs/reference.fud",
       "at": 13
     },
     "d6c13438": {
       "source": "<0><1>@fudic/i18n</1></0>: textos traducidos y URLs por idioma.",
+      "translation": "<0><1>@fudic/i18n</1></0>: translated text and URLs per language.",
       "where": "src/routes/docs/reference.fud",
       "at": 14
     },
     "d5a09b0b": {
       "source": "<0><1>@fudic/http</1></0>: el <2>ctx</2> de un handler, los middlewares, los errores HTTP y las cookies.",
+      "translation": "<0><1>@fudic/http</1></0>: a handler's <2>ctx</2>, middlewares, HTTP errors and cookies.",
       "where": "src/routes/docs/reference.fud",
       "at": 15
     },
     "5aecae76": {
       "source": "<0><1>@fudic/server</1></0>: servir una app ya construida, en Node o detrás de cualquier adaptador.",
+      "translation": "<0><1>@fudic/server</1></0>: serving an app that is already built, on Node or behind any adapter.",
       "where": "src/routes/docs/reference.fud",
       "at": 16
     },
     "807c149e": {
       "source": "<0><1>@fudic/deploy</1></0>: el contrato de un conector, para escribir uno que publique en otra plataforma.",
+      "translation": "<0><1>@fudic/deploy</1></0>: a connector's contract, for writing one that deploys to another platform.",
       "where": "src/routes/docs/reference.fud",
       "at": 17
     },
     "3406ceef": {
       "source": "<0><1>@fudic/testing</1></0>: montar un componente o visitar una ruta en un test unitario.",
+      "translation": "<0><1>@fudic/testing</1></0>: mounting a component or visiting a route in a unit test.",
       "where": "src/routes/docs/reference.fud",
       "at": 18
     },
     "ff11d6f7": {
       "source": "<0>El lenguaje <1>.fudapi</1></0>: el contrato del servidor de una ruta o un componente, declaración a declaración.",
+      "translation": "<0>The <1>.fudapi</1> language</0>: the server contract of a route or a component, declaration by declaration.",
       "where": "src/routes/docs/reference.fud",
       "at": 19
     },
     "40cf557b": {
       "source": "<0>El lenguaje <1>.fudspec</1></0>: los criterios de aceptación de un componente o una página, y los términos que los ejecutan.",
+      "translation": "<0>The <1>.fudspec</1> language</0>: the acceptance criteria of a component or a page, and the terms that run them.",
       "where": "src/routes/docs/reference.fud",
       "at": 20
     },
     "441eb44a": {
       "source": "La sintaxis del <0>.fud</0> está en la guía, empezando por <1>El lenguaje .fud</1>.",
+      "translation": "The syntax of <0>.fud</0> is in the guide, starting with <1>The .fud language</1>.",
       "where": "src/routes/docs/reference.fud",
       "at": 21
     },
     "05b47fa3": {
       "source": "Cada código <0>FUDnnnn</0> que ves en el editor o en la terminal tiene su explicación en <1>Diagnósticos</1>, con un buscador.",
+      "translation": "Every <0>FUDnnnn</0> code you see in the editor or in the terminal is explained in <1>Diagnostics</1>, with a search box.",
       "where": "src/routes/docs/reference.fud",
       "at": 22
+    },
+    "25effbaa": {
+      "source": "El formateador",
+      "translation": "The formatter",
+      "where": "src/routes/docs/reference.fud",
+      "at": 23
+    },
+    "58968c86": {
+      "source": "@fudic/core",
+      "translation": "@fudic/core",
+      "where": "src/routes/docs/reference.fud",
+      "at": 24
     }
   }
 }

@@ -2,123 +2,153 @@
   "routes/docs/cli/dev.fud": {
     "f9c34c4e": {
       "source": "fudic dev · Fudic",
+      "translation": "fudic dev · Fudic",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 0
     },
     "cfda5228": {
       "source": "fudic dev sirve todas las apps del workspace en un solo puerto, cada una en su URL base, mientras trabajas.",
+      "translation": "fudic dev serves all the apps of the workspace on a single port, each at its base URL, while you work.",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 1
     },
     "8e312d04": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 2
     },
     "2d380162": {
       "source": "Opciones",
+      "translation": "Options",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 3
     },
     "9ee1e52b": {
       "source": "En HTTPS",
+      "translation": "Over HTTPS",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 4
     },
     "09ee0c37": {
       "source": "Ejemplos",
+      "translation": "Examples",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 5
     },
     "ce4e1543": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 6
     },
     "35a3dec7": {
       "source": "En la guía",
+      "translation": "In the guide",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 7
     },
     "53cc3a7e": {
       "source": "fudic dev",
+      "translation": "fudic dev",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 8
     },
     "21eaedb8": {
       "source": "Sirve todas las apps del workspace en un solo puerto, cada una en su URL base, mientras trabajas: <0>/</0> es una app y <1>/admin/</1> otra. Si lo ejecutas dentro de una app, sirve solo esa app.",
+      "translation": "Serves all the apps of the workspace on a single port, each at its base URL, while you work: <0>/</0> is one app and <1>/admin/</1> another. If you run it inside an app, it serves only that app.",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 9
     },
     "afa792d1": {
       "source": "Opción",
+      "translation": "Option",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 10
     },
     "d630bb4e": {
       "source": "Qué hace",
+      "translation": "What it does",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 11
     },
     "955984be": {
       "source": "--project <name>",
+      "translation": "--project <name>",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 12
     },
     "239b8cf4": {
       "source": "Solo esa app.",
+      "translation": "Only that app.",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 13
     },
     "d98afdb8": {
       "source": "--port <n>",
+      "translation": "--port <n>",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 14
     },
     "9caa358a": {
       "source": "El puerto. Por defecto, 5173. Si otro servidor ya lo tiene, por IPv4 o por IPv6, sirve en el siguiente libre y lo dice.",
+      "translation": "The port. Defaults to 5173. If another server already has it, over IPv4 or IPv6, it serves on the next free one and tells you.",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 15
     },
     "bc0851b7": {
       "source": "--https",
+      "translation": "--https",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 16
     },
     "3e2d4136": {
       "source": "Sirve en HTTPS y HTTP/2 con el certificado de <0><1>fudic cert</1></0>, que crea si no existe.",
+      "translation": "Serves over HTTPS and HTTP/2 with the certificate from <0><1>fudic cert</1></0>, which it creates if it does not exist.",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 17
     },
     "341a8546": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "The options common to all commands also work: <0>--json</0>, <1>--cwd</1> and <2>--help</2>. They are explained in <3>Options of every command</3>.",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 18
     },
     "053884d1": {
       "source": "Con <0>--https</0>, el proxy de delante sirve en HTTPS y HTTP/2, y cada app de detrás sabe que el navegador llega así. Las páginas mandan entonces lo que solo sale por HTTPS, como <1><2>Strict-Transport-Security</2></1>, y el <3>103</3> de <4>Early hints</4>, que solo va por HTTP/2. Para que el navegador no avise, el sistema tiene que confiar en el certificado: <5>fudic cert --trust</5> lo hace una vez.",
+      "translation": "With <0>--https</0>, the proxy in front serves over HTTPS and HTTP/2, and each app behind it knows the browser arrives that way. The pages then send what only goes out over HTTPS, such as <1><2>Strict-Transport-Security</2></1>, and the <3>103</3> of <4>Early hints</4>, which only travels over HTTP/2. For the browser not to warn you, the system has to trust the certificate: <5>fudic cert --trust</5> does it once.",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 19
     },
-    "4854780a": {
-      "source": "fudic dev\nfudic dev --project admin\nfudic dev --port 3000\nfudic dev --https",
+    "32ca0a21": {
+      "source": "Cada app corre su propio Vite, con su configuración, en un puerto libre que no hace falta conocer. Delante hay un proxy que manda cada petición a la app con la URL base más larga que encaja: <0>/admin/x</0> va a <1>admin</1> antes que a la app de <2>/</2>.",
+      "translation": "Each app runs its own Vite, with its own configuration, on a free port you do not need to know. In front sits a proxy that sends each request to the app with the longest base URL that matches: <0>/admin/x</0> goes to <1>admin</1> before the app at <2>/</2>.",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 20
     },
-    "32ca0a21": {
-      "source": "Cada app corre su propio Vite, con su configuración, en un puerto libre que no hace falta conocer. Delante hay un proxy que manda cada petición a la app con la URL base más larga que encaja: <0>/admin/x</0> va a <1>admin</1> antes que a la app de <2>/</2>.",
+    "218baf94": {
+      "source": "El runtime de Fudic se sirve en <0>/_fudic/</0> y pertenece al origen, no a una app. Lo sirve la primera app que lo tiene.",
+      "translation": "The Fudic runtime is served at <0>/_fudic/</0> and belongs to the origin, not to an app. The first app that has it serves it.",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 21
     },
-    "218baf94": {
-      "source": "El runtime de Fudic se sirve en <0>/_fudic/</0> y pertenece al origen, no a una app. Lo sirve la primera app que lo tiene.",
+    "b57be4ce": {
+      "source": "<0>En desarrollo</0>: qué pasa en cada petición y al guardar.",
+      "translation": "<0>In development</0>: what happens on each request and on save.",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 22
     },
-    "b57be4ce": {
-      "source": "<0>En desarrollo</0>: qué pasa en cada petición y al guardar.",
+    "83b881c3": {
+      "source": "fudic add",
+      "translation": "fudic add",
       "where": "src/routes/docs/cli/dev.fud",
       "at": 23
+    },
+    "528ab84e": {
+      "source": "fudic preview",
+      "translation": "fudic preview",
+      "where": "src/routes/docs/cli/dev.fud",
+      "at": 24
     }
   }
 }

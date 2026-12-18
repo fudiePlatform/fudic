@@ -1,11 +1,5 @@
 {
   "routes/docs/cli/accept.fud": {
-    "51839429": {
-      "source": "fudic accept <piece> \"<text>\"",
-      "translation": "fudic accept <piece> \"<text>\"",
-      "where": "src/routes/docs/cli/accept.fud",
-      "at": 10
-    },
     "adeba063": {
       "source": "fudic accept · Fudic",
       "translation": "fudic accept · Fudic",
@@ -70,83 +64,89 @@
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 11
+      "at": 10
     },
     "af842bca": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 12
+      "at": 11
     },
     "e3ee38c7": {
       "source": "<piece>",
       "translation": "<piece>",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 13
+      "at": 12
     },
     "4a2f4a0f": {
       "source": "El <0>.fud</0> de un componente o de una ruta, o su carpeta.",
       "translation": "El <0>.fud</0> de un componente o de una ruta, o su carpeta.",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 14
+      "at": 13
     },
     "aa6e0a70": {
       "source": "<text>",
       "translation": "<text>",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 15
+      "at": 14
     },
     "662307b6": {
       "source": "Lo que dijo el cliente.",
       "translation": "Lo que dijo el cliente.",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 16
+      "at": 15
     },
     "e47eb9c5": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 17
+      "at": 16
     },
     "44e27c5b": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 18
+      "at": 17
     },
     "a8f68f70": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 19
+      "at": 18
     },
     "3a069821": {
       "source": "Enseña la línea del <0>.fudlog</0> y la etiqueta, sin escribir ninguna.",
       "translation": "Enseña la línea del <0>.fudlog</0> y la etiqueta, sin escribir ninguna.",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 20
+      "at": 19
     },
     "bb7b5ff3": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 21
-    },
-    "0a09879a": {
-      "source": "fudic accept src/components/shop-cart \"Client accepted it\"\nfudic accept src/routes/blog \"Approved in the demo\" --dry-run",
-      "translation": "fudic accept src/components/shop-cart \"Client accepted it\"\nfudic accept src/routes/blog \"Approved in the demo\" --dry-run",
-      "where": "src/routes/docs/cli/accept.fud",
-      "at": 22
+      "at": 20
     },
     "1538bded": {
       "source": "La etiqueta de <0>src/components/shop-cart</0>, aceptado el 23 de noviembre de 2026, es <1>accepted/shop-cart/2026-11-23</1>.",
       "translation": "La etiqueta de <0>src/components/shop-cart</0>, aceptado el 23 de noviembre de 2026, es <1>accepted/shop-cart/2026-11-23</1>.",
       "where": "src/routes/docs/cli/accept.fud",
-      "at": 23
+      "at": 21
     },
     "60d9bbb5": {
       "source": "<0>La aceptación del cliente</0>: qué queda en el <1>.fudlog</1> y en git.",
       "translation": "<0>La aceptación del cliente</0>: qué queda en el <1>.fudlog</1> y en git.",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 22
+    },
+    "d9b4f07b": {
+      "source": "fudic approve",
+      "translation": "fudic approve",
+      "where": "src/routes/docs/cli/accept.fud",
+      "at": 23
+    },
+    "e1395026": {
+      "source": "fudic history",
+      "translation": "fudic history",
       "where": "src/routes/docs/cli/accept.fud",
       "at": 24
     }

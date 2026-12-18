@@ -1,0 +1,226 @@
+{
+  "routes/custom-terms.fud": {
+    "84319684": {
+      "source": "Escribes un criterio como lo diría una persona, <0>adds 3</0> y <1>shows 3</1>, y creas los dos pasos que le faltan a Fudic para entenderlo.",
+      "translation": "Escribes un criterio como lo diría una persona, <0>adds 3</0> y <1>shows 3</1>, y creas los dos pasos que le faltan a Fudic para entenderlo.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 13
+    },
+    "6a96e960": {
+      "source": "Tu primer paso propio en un .fudspec · Tutoriales de Fudic",
+      "translation": "Tu primer paso propio en un .fudspec · Tutoriales de Fudic",
+      "where": "src/routes/custom-terms.fud",
+      "at": 0
+    },
+    "9e43ce96": {
+      "source": "Un criterio con tres clics y un texto se convierte en adds 3 y shows 3: dos pasos propios creados con fudic g term, de diez líneas cada uno, que se reutilizan en el siguiente criterio.",
+      "translation": "Un criterio con tres clics y un texto se convierte en adds 3 y shows 3: dos pasos propios creados con fudic g term, de diez líneas cada uno, que se reutilizan en el siguiente criterio.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 1
+    },
+    "02bcb08e": {
+      "source": "Escribe el criterio como lo dirías, y crea los pasos que faltan.",
+      "translation": "Escribe el criterio como lo dirías, y crea los pasos que faltan.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 2
+    },
+    "f4a40227": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/custom-terms.fud",
+      "at": 3
+    },
+    "df4ac89c": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/custom-terms.fud",
+      "at": 4
+    },
+    "8bff5a87": {
+      "source": "1. Un contador y su criterio",
+      "translation": "1. Un contador y su criterio",
+      "where": "src/routes/custom-terms.fud",
+      "at": 5
+    },
+    "8982bc55": {
+      "source": "2. Escríbelo como lo dirías",
+      "translation": "2. Escríbelo como lo dirías",
+      "where": "src/routes/custom-terms.fud",
+      "at": 6
+    },
+    "9265f086": {
+      "source": "3. Crea el paso que actúa",
+      "translation": "3. Crea el paso que actúa",
+      "where": "src/routes/custom-terms.fud",
+      "at": 7
+    },
+    "c8c2517d": {
+      "source": "4. Crea el paso que comprueba",
+      "translation": "4. Crea el paso que comprueba",
+      "where": "src/routes/custom-terms.fud",
+      "at": 8
+    },
+    "77dab47e": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/custom-terms.fud",
+      "at": 9
+    },
+    "8ca932e0": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/custom-terms.fud",
+      "at": 10
+    },
+    "5b199af5": {
+      "source": "Tests",
+      "translation": "Tests",
+      "where": "src/routes/custom-terms.fud",
+      "at": 11
+    },
+    "984fc6b9": {
+      "source": "Tu primer paso propio en un .fudspec",
+      "translation": "Tu primer paso propio en un .fudspec",
+      "where": "src/routes/custom-terms.fud",
+      "at": 12
+    },
+    "63c81768": {
+      "source": "Escribir un criterio de <0>.fudspec</0> con los pasos de Fudic y ejecutarlo con <1>fudic spec</1>.",
+      "translation": "Escribir un criterio de <0>.fudspec</0> con los pasos de Fudic y ejecutarlo con <1>fudic spec</1>.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 14
+    },
+    "54a21258": {
+      "source": "Crear un paso propio que actúa y otro que comprueba, con <0>fudic g term</0>.",
+      "translation": "Crear un paso propio que actúa y otro que comprueba, con <0>fudic g term</0>.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 15
+    },
+    "9f85ff03": {
+      "source": "Leer lo que dice <0>fudic spec</0> cuando tu paso no se cumple.",
+      "translation": "Leer lo que dice <0>fudic spec</0> cuando tu paso no se cumple.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 16
+    },
+    "d38fc399": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 17
+    },
+    "e9a4d4c0": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador. Escribe un contador con un botón que suma uno:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador. Escribe un contador con un botón que suma uno:",
+      "where": "src/routes/custom-terms.fud",
+      "at": 18
+    },
+    "253bc9b0": {
+      "source": "Un criterio dice qué tiene que pasar, y Fudic lo comprueba en un navegador de verdad. La CLI dejó uno al lado del componente. Cámbialo por este, que pulsa tres veces y mira el número:",
+      "translation": "Un criterio dice qué tiene que pasar, y Fudic lo comprueba en un navegador de verdad. La CLI dejó uno al lado del componente. Cámbialo por este, que pulsa tres veces y mira el número:",
+      "where": "src/routes/custom-terms.fud",
+      "at": 19
+    },
+    "a3bc8e25": {
+      "source": "<0>given</0> prepara el componente, con las props de <1>base</1>. <2>when</2> dice lo que hace el usuario y <3>then</3>, lo que debe verse. Cada línea es un paso, y <4>click</4> y <5>text</5> son dos de los que trae Fudic.",
+      "translation": "<0>given</0> prepara el componente, con las props de <1>base</1>. <2>when</2> dice lo que hace el usuario y <3>then</3>, lo que debe verse. Cada línea es un paso, y <4>click</4> y <5>text</5> son dos de los que trae Fudic.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 20
+    },
+    "3b70f32d": {
+      "source": "El criterio funciona, pero dice cómo está hecha la pantalla: tres clics en un botón y el texto de un <0><output></0>. Quien pidió el contador diría «suma 3 y enseña 3». Escríbelo así:",
+      "translation": "El criterio funciona, pero dice cómo está hecha la pantalla: tres clics en un botón y el texto de un <0><output></0>. Quien pidió el contador diría «suma 3 y enseña 3». Escríbelo así:",
+      "where": "src/routes/custom-terms.fud",
+      "at": 21
+    },
+    "1c00f0b1": {
+      "source": "<0>fudic spec</0> no los conoce todavía:",
+      "translation": "<0>fudic spec</0> no los conoce todavía:",
+      "where": "src/routes/custom-terms.fud",
+      "at": 22
+    },
+    "c988e923": {
+      "source": "El editor los subraya con el mismo error, y su bombilla ofrece crear cada uno. Aquí se crean con la CLI, que deja escoger el nombre y el tipo de cada argumento.",
+      "translation": "El editor los subraya con el mismo error, y su bombilla ofrece crear cada uno. Aquí se crean con la CLI, que deja escoger el nombre y el tipo de cada argumento.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 23
+    },
+    "7d2efaeb": {
+      "source": "La CLI crea <0>fudic/terms/when/adds.js</0>. Un paso propio es eso, un fichero de JavaScript: <1>meta</1> dice cómo se escribe y <2>run</2>, qué hace. Rellénalo así:",
+      "translation": "La CLI crea <0>fudic/terms/when/adds.js</0>. Un paso propio es eso, un fichero de JavaScript: <1>meta</1> dice cómo se escribe y <2>run</2>, qué hace. Rellénalo así:",
+      "where": "src/routes/custom-terms.fud",
+      "at": 24
+    },
+    "ac02c5a6": {
+      "source": "<0>times</0> llega como número, porque su tipo es <1>number</1>.",
+      "translation": "<0>times</0> llega como número, porque su tipo es <1>number</1>.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 25
+    },
+    "b345d667": {
+      "source": "<0>ctx.locate</0> busca el botón con la misma referencia que usaba el criterio.",
+      "translation": "<0>ctx.locate</0> busca el botón con la misma referencia que usaba el criterio.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 26
+    },
+    "e510c899": {
+      "source": "<0>ctx.act</0> pulsa y espera a que el contador termine de responder antes del clic siguiente.",
+      "translation": "<0>ctx.act</0> pulsa y espera a que el contador termine de responder antes del clic siguiente.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 27
+    },
+    "5199570d": {
+      "source": "<0>describe</0> es la frase que sale en los informes, y <1>evidence</1>, lo que hizo el paso.",
+      "translation": "<0>describe</0> es la frase que sale en los informes, y <1>evidence</1>, lo que hizo el paso.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 28
+    },
+    "6e468fa6": {
+      "source": "Un paso de <0>then</0> mira la página y devuelve <1>pass</1>, si se cumple, y <2>evidence</2>, lo que esperaba frente a lo que encontró:",
+      "translation": "Un paso de <0>then</0> mira la página y devuelve <1>pass</1>, si se cumple, y <2>evidence</2>, lo que esperaba frente a lo que encontró:",
+      "where": "src/routes/custom-terms.fud",
+      "at": 29
+    },
+    "a2f738fb": {
+      "source": "Ejecuta <0>npx fudic spec</0> y el criterio vuelve a pasar:",
+      "translation": "Ejecuta <0>npx fudic spec</0> y el criterio vuelve a pasar:",
+      "where": "src/routes/custom-terms.fud",
+      "at": 30
+    },
+    "08ad997d": {
+      "source": "Para ver qué pasa cuando no se cumple, cambia <0>count() + 1</0> por <1>count() + 2</1> en el componente y ejecútalo otra vez:",
+      "translation": "Para ver qué pasa cuando no se cumple, cambia <0>count() + 1</0> por <1>count() + 2</1> en el componente y ejecútalo otra vez:",
+      "where": "src/routes/custom-terms.fud",
+      "at": 31
+    },
+    "c3e2074c": {
+      "source": "El fallo se lee con la frase de <0>describe</0> y con la <1>evidence</1> de tu paso. Deja el <2>+ 1</2> como estaba. Desde ahora, cada criterio nuevo del contador se escribe con tus dos pasos:",
+      "translation": "El fallo se lee con la frase de <0>describe</0> y con la <1>evidence</1> de tu paso. Deja el <2>+ 1</2> como estaba. Desde ahora, cada criterio nuevo del contador se escribe con tus dos pasos:",
+      "where": "src/routes/custom-terms.fud",
+      "at": 32
+    },
+    "075804b6": {
+      "source": "Si mañana el botón cambia de texto, se arregla <0>adds.js</0> y no cada criterio. Cuándo merece la pena un paso propio, y uno que prepara antes de abrir la página, está en <1>Tus propios pasos</1>.",
+      "translation": "Si mañana el botón cambia de texto, se arregla <0>adds.js</0> y no cada criterio. Cuándo merece la pena un paso propio, y uno que prepara antes de abrir la página, está en <1>Tus propios pasos</1>.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 33
+    },
+    "da5b0436": {
+      "source": "El proyecto terminado está en <0>la solución de Tu primer paso propio en un .fudspec, en GitHub</0>.",
+      "translation": "El proyecto terminado está en <0>la solución de Tu primer paso propio en un .fudspec, en GitHub</0>.",
+      "where": "src/routes/custom-terms.fud",
+      "at": 34
+    },
+    "795e9eeb": {
+      "source": "Probar un formulario y sus reglas",
+      "translation": "Probar un formulario y sus reglas",
+      "where": "src/routes/custom-terms.fud",
+      "at": 35
+    },
+    "407a23dd": {
+      "source": "Un showcase de cada componente",
+      "translation": "Un showcase de cada componente",
+      "where": "src/routes/custom-terms.fud",
+      "at": 36
+    }
+  }
+}

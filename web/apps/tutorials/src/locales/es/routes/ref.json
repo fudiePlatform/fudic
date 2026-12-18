@@ -1,0 +1,256 @@
+{
+  "routes/ref.fud": {
+    "47490828": {
+      "source": "El proyecto terminado está en <0>la solución de Referencias con ref, en GitHub</0>. Compara tu <1>myapp-confirm.fud</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Referencias con ref, en GitHub</0>. Compara tu <1>myapp-confirm.fud</1> con el suyo.",
+      "where": "src/routes/ref.fud",
+      "at": 39
+    },
+    "60211352": {
+      "source": "<0>ref</0>, con su hermano <1>@raw</1>, está en <2>ref y @raw</2>.",
+      "translation": "<0>ref</0>, con su hermano <1>@raw</1>, está en <2>ref y @raw</2>.",
+      "where": "src/routes/ref.fud",
+      "at": 38
+    },
+    "a8fcb37e": {
+      "source": "Referencias con ref · Tutoriales de Fudic",
+      "translation": "Referencias con ref · Tutoriales de Fudic",
+      "where": "src/routes/ref.fud",
+      "at": 0
+    },
+    "0ac782e0": {
+      "source": "Guarda un elemento de un componente de Fudic en una variable con ref y ábrelo desde un manejador: un diálogo de confirmación con el <dialog> estándar.",
+      "translation": "Guarda un elemento de un componente de Fudic en una variable con ref y ábrelo desde un manejador: un diálogo de confirmación con el <dialog> estándar.",
+      "where": "src/routes/ref.fud",
+      "at": 1
+    },
+    "968e3520": {
+      "source": "Un diálogo de confirmación: el elemento en una variable con ref, y abierto desde un clic.",
+      "translation": "Un diálogo de confirmación: el elemento en una variable con ref, y abierto desde un clic.",
+      "where": "src/routes/ref.fud",
+      "at": 2
+    },
+    "08d1da24": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/ref.fud",
+      "at": 3
+    },
+    "99f24e76": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/ref.fud",
+      "at": 4
+    },
+    "69a19687": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/ref.fud",
+      "at": 5
+    },
+    "03031cfb": {
+      "source": "2. Genera el componente",
+      "translation": "2. Genera el componente",
+      "where": "src/routes/ref.fud",
+      "at": 6
+    },
+    "198fdb76": {
+      "source": "3. Apunta el diálogo con ref",
+      "translation": "3. Apunta el diálogo con ref",
+      "where": "src/routes/ref.fud",
+      "at": 7
+    },
+    "9439d952": {
+      "source": "4. Pruébalo",
+      "translation": "4. Pruébalo",
+      "where": "src/routes/ref.fud",
+      "at": 8
+    },
+    "822af363": {
+      "source": "5. Un ref en un bucle",
+      "translation": "5. Un ref en un bucle",
+      "where": "src/routes/ref.fud",
+      "at": 9
+    },
+    "803c4487": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/ref.fud",
+      "at": 10
+    },
+    "a2393a9f": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/ref.fud",
+      "at": 11
+    },
+    "52566e38": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Sintaxis de plantilla",
+      "where": "src/routes/ref.fud",
+      "at": 12
+    },
+    "d57772f3": {
+      "source": "Referencias con ref",
+      "translation": "Referencias con ref",
+      "where": "src/routes/ref.fud",
+      "at": 13
+    },
+    "215d6308": {
+      "source": "Haces un botón que abre un diálogo de confirmación. Para abrirlo hace falta el elemento <0><dialog></0>, y <1>ref</1> te lo da en una variable.",
+      "translation": "Haces un botón que abre un diálogo de confirmación. Para abrirlo hace falta el elemento <0><dialog></0>, y <1>ref</1> te lo da en una variable.",
+      "where": "src/routes/ref.fud",
+      "at": 14
+    },
+    "a789dedc": {
+      "source": "Guardar un elemento en una variable con <0>ref=\"@variable\"</0>.",
+      "translation": "Guardar un elemento en una variable con <0>ref=\"@variable\"</0>.",
+      "where": "src/routes/ref.fud",
+      "at": 15
+    },
+    "9c7e940a": {
+      "source": "Usarlo desde un manejador de eventos, que es donde existe.",
+      "translation": "Usarlo desde un manejador de eventos, que es donde existe.",
+      "where": "src/routes/ref.fud",
+      "at": 16
+    },
+    "454bd65b": {
+      "source": "Saber por qué <0>ref</0> no va dentro de un bucle.",
+      "translation": "Saber por qué <0>ref</0> no va dentro de un bucle.",
+      "where": "src/routes/ref.fud",
+      "at": 17
+    },
+    "1ea50d3d": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/ref.fud",
+      "at": 18
+    },
+    "dc636138": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "where": "src/routes/ref.fud",
+      "at": 19
+    },
+    "306204c0": {
+      "source": "En otra terminal, dentro de <0>my-app</0>:",
+      "translation": "En otra terminal, dentro de <0>my-app</0>:",
+      "where": "src/routes/ref.fud",
+      "at": 20
+    },
+    "65f5cc08": {
+      "source": "La CLI crea <0><myapp-confirm></0> en <1>src/components/myapp-confirm/</1> y lo enlaza desde la página de inicio. Qué es cada fichero lo cuenta <2>Tu primer componente</2>.",
+      "translation": "La CLI crea <0><myapp-confirm></0> en <1>src/components/myapp-confirm/</1> y lo enlaza desde la página de inicio. Qué es cada fichero lo cuenta <2>Tu primer componente</2>.",
+      "where": "src/routes/ref.fud",
+      "at": 21
+    },
+    "4be36705": {
+      "source": "Sustituye el contenido del componente por este:",
+      "translation": "Sustituye el contenido del componente por este:",
+      "where": "src/routes/ref.fud",
+      "at": 22
+    },
+    "3325f39b": {
+      "source": "<0>La variable es tuya.</0> La declaras en el <1>@code</1>, con su tipo y empezando en <2>null</2>, y <3>ref=\"@dialog\"</3> le asigna el elemento.",
+      "translation": "<0>La variable es tuya.</0> La declaras en el <1>@code</1>, con su tipo y empezando en <2>null</2>, y <3>ref=\"@dialog\"</3> le asigna el elemento.",
+      "where": "src/routes/ref.fud",
+      "at": 23
+    },
+    "f6746a1f": {
+      "source": "<0><1>@click=@open</1> llama a <2>open</2> al pulsar el botón.</0> Los eventos tienen su propio tutorial; aquí basta con saber que el manejador corre en el navegador, donde el elemento existe.",
+      "translation": "<0><1>@click=@open</1> llama a <2>open</2> al pulsar el botón.</0> Los eventos tienen su propio tutorial; aquí basta con saber que el manejador corre en el navegador, donde el elemento existe.",
+      "where": "src/routes/ref.fud",
+      "at": 24
+    },
+    "e2ec081c": {
+      "source": "<0><1>showModal()</1> es del estándar</0>, como todo el <2><3><dialog></3></2>. Para cerrarlo no hace falta código: un <4><form method=\"dialog\"></4> lo cierra al enviarse.",
+      "translation": "<0><1>showModal()</1> es del estándar</0>, como todo el <2><3><dialog></3></2>. Para cerrarlo no hace falta código: un <4><form method=\"dialog\"></4> lo cierra al enviarse.",
+      "where": "src/routes/ref.fud",
+      "at": 25
+    },
+    "a746d5a2": {
+      "source": "<0>El diálogo adopta la hoja <1>dialog</1> de la guía de estilos</0>, así que se ve como el resto de la app sin escribir CSS.",
+      "translation": "<0>El diálogo adopta la hoja <1>dialog</1> de la guía de estilos</0>, así que se ve como el resto de la app sin escribir CSS.",
+      "where": "src/routes/ref.fud",
+      "at": 26
+    },
+    "adbb2a66": {
+      "source": "La CLI ya puso el <0><link rel=\"component\"></0>. Escribe el tag debajo del título:",
+      "translation": "La CLI ya puso el <0><link rel=\"component\"></0>. Escribe el tag debajo del título:",
+      "where": "src/routes/ref.fud",
+      "at": 27
+    },
+    "bcaf939d": {
+      "source": "Pulsa Delete account: el diálogo se abre encima de la página y no deja usar el resto hasta cerrarlo. Cancel lo cierra.",
+      "translation": "Pulsa Delete account: el diálogo se abre encima de la página y no deja usar el resto hasta cerrarlo. Cancel lo cierra.",
+      "where": "src/routes/ref.fud",
+      "at": 28
+    },
+    "13f8149c": {
+      "source": "Abre el código fuente con Ctrl+U. El componente llega así, ordenado aquí para leerlo mejor:",
+      "translation": "Abre el código fuente con Ctrl+U. El componente llega así, ordenado aquí para leerlo mejor:",
+      "where": "src/routes/ref.fud",
+      "at": 29
+    },
+    "fae05cdc": {
+      "source": "<0>Ni el <1>ref</1> ni el <2>@click</2> llegan al HTML.</0> El servidor pinta el botón y el diálogo como HTML estándar.",
+      "translation": "<0>Ni el <1>ref</1> ni el <2>@click</2> llegan al HTML.</0> El servidor pinta el botón y el diálogo como HTML estándar.",
+      "where": "src/routes/ref.fud",
+      "at": 30
+    },
+    "760b95cf": {
+      "source": "<0><1>data-fud-id</1> marca un componente que se hidrata.</0> Como tiene un manejador, Fudic manda su script, que en el navegador conecta el clic y le asigna a <2>dialog</2> su elemento.",
+      "translation": "<0><1>data-fud-id</1> marca un componente que se hidrata.</0> Como tiene un manejador, Fudic manda su script, que en el navegador conecta el clic y le asigna a <2>dialog</2> su elemento.",
+      "where": "src/routes/ref.fud",
+      "at": 31
+    },
+    "27c960b1": {
+      "source": "El servidor que pinta la plantilla no tiene elementos. Pruébalo: escribe <0><p>@dialog</p></0> debajo del botón. Al guardar, la terminal de <1>fudic dev</1> lo rechaza:",
+      "translation": "El servidor que pinta la plantilla no tiene elementos. Pruébalo: escribe <0><p>@dialog</p></0> debajo del botón. Al guardar, la terminal de <1>fudic dev</1> lo rechaza:",
+      "where": "src/routes/ref.fud",
+      "at": 32
+    },
+    "85e80568": {
+      "source": "Una referencia solo se usa en manejadores y efectos, nunca en la plantilla. Quita el <0><p></0> y el componente vuelve a funcionar.",
+      "translation": "Una referencia solo se usa en manejadores y efectos, nunca en la plantilla. Quita el <0><p></0> y el componente vuelve a funcionar.",
+      "where": "src/routes/ref.fud",
+      "at": 33
+    },
+    "fb5baba4": {
+      "source": "Prueba a guardar con <0>ref</0> una fila de una lista. Añade al <1>@code</1>:",
+      "translation": "Prueba a guardar con <0>ref</0> una fila de una lista. Añade al <1>@code</1>:",
+      "where": "src/routes/ref.fud",
+      "at": 34
+    },
+    "4fe3bfcc": {
+      "source": "Y la lista, encima del <0><dialog></0>:",
+      "translation": "Y la lista, encima del <0><dialog></0>:",
+      "where": "src/routes/ref.fud",
+      "at": 35
+    },
+    "da0956f5": {
+      "source": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza:",
+      "translation": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza:",
+      "where": "src/routes/ref.fud",
+      "at": 36
+    },
+    "763e165c": {
+      "source": "Un <0>ref</0> nombra un solo elemento, y dentro de un bucle tendría que nombrar uno por fila. Para actuar sobre una fila, se escucha el evento en la lista y se mira qué fila lo lanzó: es la <1>delegación de eventos</1>. Quita la lista y la variable <2>item</2>, y el componente vuelve a funcionar.",
+      "translation": "Un <0>ref</0> nombra un solo elemento, y dentro de un bucle tendría que nombrar uno por fila. Para actuar sobre una fila, se escucha el evento en la lista y se mira qué fila lo lanzó: es la <1>delegación de eventos</1>. Quita la lista y la variable <2>item</2>, y el componente vuelve a funcionar.",
+      "where": "src/routes/ref.fud",
+      "at": 37
+    },
+    "8b335f01": {
+      "source": "Spread y resto de props",
+      "translation": "Spread y resto de props",
+      "where": "src/routes/ref.fud",
+      "at": 40
+    },
+    "16f1177b": {
+      "source": "HTML sin escapar con @raw",
+      "translation": "HTML sin escapar con @raw",
+      "where": "src/routes/ref.fud",
+      "at": 41
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "routes/tools/status.fud": {
+    "364c049f": {
+      "source": "fudic_status · Fudic",
+      "translation": "fudic_status · Fudic",
+      "where": "src/routes/tools/status.fud",
+      "at": 0
+    },
+    "2a3fe5ac": {
+      "source": "fudic_status, la herramienta del MCP de Fudic: dónde está el proyecto y el siguiente paso. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_status, a tool of the Fudic MCP: where the project stands and the next step. Its arguments and a real call with its response.",
+      "where": "src/routes/tools/status.fud",
+      "at": 1
+    },
+    "8612cc5b": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/tools/status.fud",
+      "at": 2
+    },
+    "da4ad8f4": {
+      "source": "Argumentos",
+      "translation": "Arguments",
+      "where": "src/routes/tools/status.fud",
+      "at": 3
+    },
+    "fa986390": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/tools/status.fud",
+      "at": 4
+    },
+    "deca2db5": {
+      "source": "fudic_status",
+      "translation": "fudic_status",
+      "where": "src/routes/tools/status.fud",
+      "at": 5
+    },
+    "15c21387": {
+      "source": "<0>fudic_status</0> lee los ficheros, el historial de cada pieza y los diagnósticos, y responde la fase de cada componente y de cada ruta y <1>next</1>, una sola cosa que hacer. Es la primera llamada de cualquier tarea.",
+      "translation": "<0>fudic_status</0> reads the files, each piece's history and the diagnostics, and responds with the phase of every component and route, plus <1>next</1>, a single thing to do. It is the first call of any task.",
+      "where": "src/routes/tools/status.fud",
+      "at": 6
+    },
+    "ca47acd1": {
+      "source": "No tiene argumentos.",
+      "translation": "It takes no arguments.",
+      "where": "src/routes/tools/status.fud",
+      "at": 7
+    },
+    "82a61244": {
+      "source": "En un proyecto recién creado con <0>fudic new shop</0>:",
+      "translation": "In a project just created with <0>fudic new shop</0>:",
+      "where": "src/routes/tools/status.fud",
+      "at": 8
+    },
+    "d1c88bd8": {
+      "source": "Una app con un destino donde publicarse lleva además su <0>deploy</0> en <1>project</1>, con el grupo con el que sale. En un workspace, <2>deploy</2> es una lista, con cada app que tiene uno:",
+      "translation": "An app with a target to deploy to also carries its <0>deploy</0> in <1>project</1>, with the group it ships with. In a workspace, <2>deploy</2> is a list, with every app that has one:",
+      "where": "src/routes/tools/status.fud",
+      "at": 9
+    },
+    "a6861e16": {
+      "source": "El modelo no publica: <0>fudic deploy</0> lo lanza quien tiene la sesión de la plataforma (<1>Publicar una app</1>).",
+      "translation": "The model doesn't deploy: <0>fudic deploy</0> is run by whoever holds the platform session (<1>Deploying an app</1>).",
+      "where": "src/routes/tools/status.fud",
+      "at": 10
+    },
+    "2841a568": {
+      "source": "En una carpeta sin proyecto, <0>phase</0> es <1>\"none\"</1> y <2>next</2> dice qué preguntar para crearlo con <3><4>fudic_new</4></3>. Las fases y lo que hace el modelo en cada una las cuenta <5>Las fases de una pieza</5>.",
+      "translation": "In a folder with no project, <0>phase</0> is <1>\"none\"</1> and <2>next</2> says what to ask in order to create one with <3><4>fudic_new</4></3>. <5>The phases of a piece</5> describes the phases and what the model does in each.",
+      "where": "src/routes/tools/status.fud",
+      "at": 11
+    },
+    "b86a1a8e": {
+      "source": "Las herramientas",
+      "translation": "The tools",
+      "where": "src/routes/tools/status.fud",
+      "at": 12
+    },
+    "f7005d6f": {
+      "source": "fudic_guide",
+      "translation": "fudic_guide",
+      "where": "src/routes/tools/status.fud",
+      "at": 13
+    }
+  }
+}

@@ -60,143 +60,137 @@
       "where": "src/routes/docs/cli/generate/service.fud",
       "at": 9
     },
-    "2cf661d2": {
-      "source": "fudic generate service <name>",
-      "translation": "fudic generate service <name>",
-      "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 10
-    },
     "7cfcaa2f": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 11
+      "at": 10
     },
     "c6d3d60f": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 12
+      "at": 11
     },
     "e0dd2d3b": {
       "source": "<name>",
       "translation": "<name>",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 13
+      "at": 12
     },
     "e9e535d1": {
       "source": "<0>cart</0> es la clase <1>Cart</1> en <2>src/services/cart.service.ts</2>.",
       "translation": "<0>cart</0> es la clase <1>Cart</1> en <2>src/services/cart.service.ts</2>.",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 14
+      "at": 13
     },
     "8f97713e": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 15
+      "at": 14
     },
     "f545239c": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 16
+      "at": 15
     },
     "028a5e61": {
       "source": "--project <name>",
       "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 17
+      "at": 16
     },
     "c13a4c21": {
       "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
       "translation": "La app o la librería donde se crea. Por defecto, en la que estás.",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 18
+      "at": 17
     },
     "a4093590": {
       "source": "--provided",
       "translation": "--provided",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 19
+      "at": 18
     },
     "d108d341": {
       "source": "El servicio no es único para toda la app: lo provee un componente con <0>provide()</0>.",
       "translation": "El servicio no es único para toda la app: lo provee un componente con <0>provide()</0>.",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 20
+      "at": 19
     },
     "8122d22c": {
       "source": "--skip-test",
       "translation": "--skip-test",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 21
+      "at": 20
     },
     "3c7cfd89": {
       "source": "Sin test unitario.",
       "translation": "Sin test unitario.",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 22
+      "at": 21
     },
     "ef9d2d11": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 23
+      "at": 22
     },
     "3bf0718b": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 24
+      "at": 23
     },
     "cca035b6": {
       "source": "--force",
       "translation": "--force",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 25
+      "at": 24
     },
     "34a4ddf4": {
       "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "translation": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 26
+      "at": 25
     },
     "c352e3a3": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 27
-    },
-    "e9930efa": {
-      "source": "fudic g service cart --project web\nfudic g service wizard --provided",
-      "translation": "fudic g service cart --project web\nfudic g service wizard --provided",
-      "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 28
+      "at": 26
     },
     "81e4bf5a": {
       "source": "El servicio que escribe <0>fudic g service cart</0>:",
       "translation": "El servicio que escribe <0>fudic g service cart</0>:",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 29
-    },
-    "0f58f5f1": {
-      "source": "import '{' Service '}' from ''@fudic/di'';\n\n// One for the whole app: inject(Cart) gives every component the same instance.\nexport class Cart '{}'\nService(Cart);",
-      "translation": "import '{' Service '}' from ''@fudic/di'';\n\n// One for the whole app: inject(Cart) gives every component the same instance.\nexport class Cart '{}'\nService(Cart);",
-      "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 30
+      "at": 27
     },
     "58414f9b": {
       "source": "<0>Servicios</0>: <1>Service</1>, <2>inject</2> y lo demás.",
       "translation": "<0>Servicios</0>: <1>Service</1>, <2>inject</2> y lo demás.",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 31
+      "at": 28
     },
     "37370de2": {
       "source": "<0>Dueños y subárboles</0>: el servicio que provee un componente, el de <1>--provided</1>.",
       "translation": "<0>Dueños y subárboles</0>: el servicio que provee un componente, el de <1>--provided</1>.",
       "where": "src/routes/docs/cli/generate/service.fud",
-      "at": 32
+      "at": 29
+    },
+    "bcb1c4e5": {
+      "source": "fudic generate guide",
+      "translation": "fudic generate guide",
+      "where": "src/routes/docs/cli/generate/service.fud",
+      "at": 30
+    },
+    "b3767163": {
+      "source": "fudic generate form",
+      "translation": "fudic generate form",
+      "where": "src/routes/docs/cli/generate/service.fud",
+      "at": 31
     }
   }
 }

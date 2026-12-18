@@ -1,0 +1,166 @@
+{
+  "routes/tools/add.fud": {
+    "ee1aedc3": {
+      "source": "fudic_add · Fudic",
+      "translation": "fudic_add · Fudic",
+      "where": "src/routes/tools/add.fud",
+      "at": 0
+    },
+    "ba47b054": {
+      "source": "fudic_add, la herramienta del MCP de Fudic: añade un módulo o una librería del workspace, como fudic add. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_add, a tool of the Fudic MCP: adds a module or a workspace library, like fudic add. Its arguments and a real call with its response.",
+      "where": "src/routes/tools/add.fud",
+      "at": 1
+    },
+    "a55afa93": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/tools/add.fud",
+      "at": 2
+    },
+    "d85baa4d": {
+      "source": "Argumentos",
+      "translation": "Arguments",
+      "where": "src/routes/tools/add.fud",
+      "at": 3
+    },
+    "a4d67794": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/tools/add.fud",
+      "at": 4
+    },
+    "caa63a2a": {
+      "source": "fudic_add",
+      "translation": "fudic_add",
+      "where": "src/routes/tools/add.fud",
+      "at": 5
+    },
+    "748b3661": {
+      "source": "<0>fudic_add</0> añade al proyecto <1>di</1>, <2>forms</2>, <3>http</3>, <4>i18n</4>, una librería del workspace o un destino donde publicar, igual que <5><6>fudic add</6></5>, y lo instala.",
+      "translation": "<0>fudic_add</0> adds <1>di</1>, <2>forms</2>, <3>http</3>, <4>i18n</4>, a workspace library or a deploy target to the project, just like <5><6>fudic add</6></5>, and installs it.",
+      "where": "src/routes/tools/add.fud",
+      "at": 6
+    },
+    "d767c705": {
+      "source": "Argumento",
+      "translation": "Argument",
+      "where": "src/routes/tools/add.fud",
+      "at": 7
+    },
+    "bf580cef": {
+      "source": "Tipo",
+      "translation": "Type",
+      "where": "src/routes/tools/add.fud",
+      "at": 8
+    },
+    "1f4a293e": {
+      "source": "Qué es",
+      "translation": "What it is",
+      "where": "src/routes/tools/add.fud",
+      "at": 9
+    },
+    "f852f1a0": {
+      "source": "module",
+      "translation": "module",
+      "where": "src/routes/tools/add.fud",
+      "at": 10
+    },
+    "b04613b7": {
+      "source": "texto",
+      "translation": "text",
+      "where": "src/routes/tools/add.fud",
+      "at": 11
+    },
+    "f810a52a": {
+      "source": "<0>di</0>, <1>forms</1>, <2>http</2>, <3>i18n</3>, el nombre de una librería del workspace, o un destino: <4>static</4>, <5>cloudflare</5> o el paquete de un conector instalado en el proyecto (<6>Conectores</6>).",
+      "translation": "<0>di</0>, <1>forms</1>, <2>http</2>, <3>i18n</3>, the name of a workspace library, or a target: <4>static</4>, <5>cloudflare</5> or the package of a connector installed in the project (<6>Connectors</6>).",
+      "where": "src/routes/tools/add.fud",
+      "at": 12
+    },
+    "2b89b6be": {
+      "source": "project",
+      "translation": "project",
+      "where": "src/routes/tools/add.fud",
+      "at": 13
+    },
+    "e35669ab": {
+      "source": "opcional",
+      "translation": "optional",
+      "where": "src/routes/tools/add.fud",
+      "at": 14
+    },
+    "0d9b2cf1": {
+      "source": "En un workspace, la app o la librería que lo recibe.",
+      "translation": "In a workspace, the app or library that receives it.",
+      "where": "src/routes/tools/add.fud",
+      "at": 15
+    },
+    "058e55d8": {
+      "source": "group",
+      "translation": "group",
+      "where": "src/routes/tools/add.fud",
+      "at": 16
+    },
+    "245dd873": {
+      "source": "Con un destino, el grupo de apps que se publican juntas. Por defecto, el <0>id</0> de la app.",
+      "translation": "With a target, the group of apps that are deployed together. By default, the app's <0>id</0>.",
+      "where": "src/routes/tools/add.fud",
+      "at": 17
+    },
+    "4fd1391d": {
+      "source": "locales",
+      "translation": "locales",
+      "where": "src/routes/tools/add.fud",
+      "at": 18
+    },
+    "9192c741": {
+      "source": "lista",
+      "translation": "list",
+      "where": "src/routes/tools/add.fud",
+      "at": 19
+    },
+    "83f3e2b3": {
+      "source": "Con <0>i18n</0>, los idiomas. El primero es el de por defecto.",
+      "translation": "With <0>i18n</0>, the languages. The first one is the default.",
+      "where": "src/routes/tools/add.fud",
+      "at": 20
+    },
+    "fe8784d3": {
+      "source": "dryRun",
+      "translation": "dryRun",
+      "where": "src/routes/tools/add.fud",
+      "at": 21
+    },
+    "b4393695": {
+      "source": "booleano",
+      "translation": "boolean",
+      "where": "src/routes/tools/add.fud",
+      "at": 22
+    },
+    "cdb260f3": {
+      "source": "Solo dice qué escribiría y qué ejecutaría. Por defecto, <0>false</0>.",
+      "translation": "Only reports what it would write and run. <0>false</0> by default.",
+      "where": "src/routes/tools/add.fud",
+      "at": 23
+    },
+    "f457e4bc": {
+      "source": "Las reglas de un argumento, como <0>min-length</0>, son de <1>@fudic/forms</1>:",
+      "translation": "An argument's rules, such as <0>min-length</0>, come from <1>@fudic/forms</1>:",
+      "where": "src/routes/tools/add.fud",
+      "at": 24
+    },
+    "7f4b0fd4": {
+      "source": "fudic_generate",
+      "translation": "fudic_generate",
+      "where": "src/routes/tools/add.fud",
+      "at": 25
+    },
+    "562c9b7f": {
+      "source": "fudic_check",
+      "translation": "fudic_check",
+      "where": "src/routes/tools/add.fud",
+      "at": 26
+    }
+  }
+}

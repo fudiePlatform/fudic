@@ -2,193 +2,183 @@
   "routes/docs/terms.fud": {
     "70336023": {
       "source": "<0>Cuando el criterio no se entiende.</0> Una referencia de tres niveles dice dónde está algo. Un término le pone nombre.",
+      "translation": "<0>When the criterion is hard to follow.</0> A three-level reference says where something is. A term gives it a name.",
       "where": "src/routes/docs/terms.fud",
-      "at": 35
+      "at": 25
     },
     "a2c414ba": {
       "source": "Tus propios pasos · Fudic",
+      "translation": "Your own steps · Fudic",
       "where": "src/routes/docs/terms.fud",
       "at": 0
     },
     "79d5329a": {
       "source": "Un paso propio del .fudspec habla de tu producto, no de la pantalla: cart-has 1 en vez de contar elementos de una lista. Se crea con fudic g term y se escribe en dos líneas.",
+      "translation": "A custom step in a .fudspec talks about your product, not the screen: cart-has 1 instead of counting the items in a list. You create it with fudic g term and write it in two lines.",
       "where": "src/routes/docs/terms.fud",
       "at": 1
     },
     "d132f9ac": {
       "source": "Un paso propio para tus criterios, de la CLI al criterio en verde.",
+      "translation": "A custom step for your criteria, from the CLI to a green criterion.",
       "where": "src/routes/docs/terms.fud",
       "at": 2
     },
     "8ddd7bcb": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/terms.fud",
       "at": 3
     },
     "8dae3aac": {
       "source": "El mismo criterio, dos veces",
+      "translation": "The same criterion, twice",
       "where": "src/routes/docs/terms.fud",
       "at": 4
     },
     "f34b2bbf": {
       "source": "1. Crearlo",
+      "translation": "1. Create it",
       "where": "src/routes/docs/terms.fud",
       "at": 5
     },
     "92c5de9a": {
       "source": "2. Escribir lo que comprueba",
+      "translation": "2. Write what it checks",
       "where": "src/routes/docs/terms.fud",
       "at": 6
     },
     "7add6f7f": {
       "source": "3. Ejecutarlo",
+      "translation": "3. Run it",
       "where": "src/routes/docs/terms.fud",
       "at": 7
     },
     "9a31b0fa": {
       "source": "En el editor",
+      "translation": "In the editor",
       "where": "src/routes/docs/terms.fud",
       "at": 8
     },
     "dfc8bfb1": {
       "source": "Cuándo escribir uno",
+      "translation": "When to write one",
       "where": "src/routes/docs/terms.fud",
       "at": 9
     },
     "fe1d91c3": {
       "source": "Tus propios pasos",
+      "translation": "Your own steps",
       "where": "src/routes/docs/terms.fud",
       "at": 10
     },
     "03333b51": {
       "source": "Un criterio se escribe con pasos como <0>click</0>, <1>text</1> o <2>count</2>. Fudic trae unos cincuenta, y todos hablan de la pantalla: un botón, un texto, cuántos elementos hay. Un paso propio habla de tu producto, como «el carrito tiene un libro». Fudic lo llama <3>término</3>, y es un fichero de JavaScript de diez líneas.",
+      "translation": "You write a criterion with steps such as <0>click</0>, <1>text</1> or <2>count</2>. Fudic ships about fifty, and they all talk about the screen: a button, a piece of text, how many elements there are. A custom step talks about your product, like \"the cart has one book\". Fudic calls it a <3>term</3>, and it is a ten-line JavaScript file.",
       "where": "src/routes/docs/terms.fud",
       "at": 11
     },
     "885c20f2": {
       "source": "Una tienda con un botón «Add to cart» en cada libro y un carrito. Con los pasos de Fudic, el criterio cuenta los elementos de la lista del carrito:",
+      "translation": "Take a shop with an \"Add to cart\" button on every book, and a cart. With Fudic''s own steps, the criterion counts the items in the cart''s list:",
       "where": "src/routes/docs/terms.fud",
       "at": 12
     },
-    "c51ddb4d": {
-      "source": "page /shop\n\ncriterion adding-a-book\n  when\n    click role:article/\"The Hobbit\">role:button/\"Add to cart\"\n  then\n    count role:region/\"Cart\">role:listitem 1",
+    "2725876f": {
+      "source": "Con un término propio, <0>cart-has</0>, el <1>then</1> dice lo que tiene que pasar:",
+      "translation": "With a custom term, <0>cart-has</0>, the <1>then</1> says what has to happen:",
       "where": "src/routes/docs/terms.fud",
       "at": 13
     },
-    "2725876f": {
-      "source": "Con un término propio, <0>cart-has</0>, el <1>then</1> dice lo que tiene que pasar:",
+    "fee2515b": {
+      "source": "El primer criterio dice cómo está hecha la pantalla, y el segundo dice qué espera quien pidió la tienda. Si mañana el carrito deja de ser una lista, se cambia <0>cart-has.js</0> y no cada criterio que cuenta libros.",
+      "translation": "The first criterion says how the screen is built, and the second says what the person who asked for the shop expects. If the cart stops being a list tomorrow, you change <0>cart-has.js</0> and not every criterion that counts books.",
       "where": "src/routes/docs/terms.fud",
       "at": 14
     },
-    "f3679550": {
-      "source": "then\n    cart-has 1",
+    "9b78a4bd": {
+      "source": "<0>then</0> es el bloque donde se usa el paso, <1>cart-has</1> es su nombre y <2>--param count:number</2> le da un argumento, un número. La CLI escribe el fichero en <3>fudic/terms/then/cart-has.js</3>:",
+      "translation": "<0>then</0> is the block where the step is used, <1>cart-has</1> is its name, and <2>--param count:number</2> gives it an argument, a number. The CLI writes the file to <3>fudic/terms/then/cart-has.js</3>:",
       "where": "src/routes/docs/terms.fud",
       "at": 15
     },
-    "fee2515b": {
-      "source": "El primer criterio dice cómo está hecha la pantalla, y el segundo dice qué espera quien pidió la tienda. Si mañana el carrito deja de ser una lista, se cambia <0>cart-has.js</0> y no cada criterio que cuenta libros.",
+    "c797f8ec": {
+      "source": "<0>meta</0> dice cómo se escribe el paso y <1>run</1> dice qué hace. La línea del comentario le da tipos a <2>run</2> para que el editor complete lo que escribes. Recién creado, el término falla siempre, para que nunca pase por accidente:",
+      "translation": "<0>meta</0> says how the step is written and <1>run</1> says what it does. The comment line gives <2>run</2> its types, so the editor can complete what you type. Right after it is created, the term always fails, so it can never pass by accident:",
       "where": "src/routes/docs/terms.fud",
       "at": 16
     },
-    "cc1b4369": {
-      "source": "fudic g term then cart-has --param count:number",
+    "732316d6": {
+      "source": "Solo se toca <0>run</0>. Recibe <1>ctx</1>, con la página abierta en el navegador, y los argumentos por su nombre. Devuelve <2>pass</2>, que dice si se cumple, y <3>evidence</3>, que dice qué encontró:",
+      "translation": "You only edit <0>run</0>. It receives <1>ctx</1>, with the page open in the browser, and the arguments by name. It returns <2>pass</2>, which says whether the step holds, and <3>evidence</3>, which says what it found:",
       "where": "src/routes/docs/terms.fud",
       "at": 17
     },
-    "9b78a4bd": {
-      "source": "<0>then</0> es el bloque donde se usa el paso, <1>cart-has</1> es su nombre y <2>--param count:number</2> le da un argumento, un número. La CLI escribe el fichero en <3>fudic/terms/then/cart-has.js</3>:",
+    "8a6c4850": {
+      "source": "<0>ctx.locate</0> busca con las mismas referencias que un criterio, también dentro de los componentes. Devuelve un <1>Locator de Playwright</1>, la herramienta con la que Fudic maneja el navegador, y <2>count()</2> es uno de sus métodos. <3>count</3> llega ya como número, porque su tipo es <4>number</4>.",
+      "translation": "<0>ctx.locate</0> searches with the same references as a criterion, including inside components. It returns a <1>Playwright Locator</1>, the tool Fudic uses to drive the browser, and <2>count()</2> is one of its methods. <3>count</3> already arrives as a number, because its type is <4>number</4>.",
       "where": "src/routes/docs/terms.fud",
       "at": 18
     },
-    "e9c1a5d6": {
-      "source": "export const meta = '{'\n  name: ''cart-has'',\n  block: ''then'',\n  params: [\n    '{' name: ''count'', type: ''number'' '}',\n  ],\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term<string>[''run'']'}' */\nexport async function run(ctx, '{' count '}') '{'\n  return '{' pass: false, evidence: ''not implemented'' '}';\n'}'",
+    "8cbdab59": {
+      "source": "No hace falta esperar a que el carrito se pinte. Si un <0>then</0> no se cumple, Fudic lo vuelve a leer durante 5 segundos antes de darlo por fallido.",
+      "translation": "You don''t need to wait for the cart to render. If a <0>then</0> doesn''t hold, Fudic reads it again for 5 seconds before it counts it as failed.",
       "where": "src/routes/docs/terms.fud",
       "at": 19
     },
-    "c797f8ec": {
-      "source": "<0>meta</0> dice cómo se escribe el paso y <1>run</1> dice qué hace. La línea del comentario le da tipos a <2>run</2> para que el editor complete lo que escribes. Recién creado, el término falla siempre, para que nunca pase por accidente:",
+    "1337cd1f": {
+      "source": "Para que un fallo se lea como una frase, se añade <0>describe</0> a <1>meta</1>. Recibe los argumentos y devuelve el texto del paso:",
+      "translation": "To make a failure read like a sentence, add <0>describe</0> to <1>meta</1>. It receives the arguments and returns the text of the step:",
       "where": "src/routes/docs/terms.fud",
       "at": 20
     },
-    "60d44cc7": {
-      "source": "✗ adding-a-book  6080 ms\n      then cart-has 1\n        got  not implemented",
+    "660fbbe6": {
+      "source": "Con <0>cart-has 2</0> y un solo libro en el carrito, <1>fudic spec</1> enseña la frase y lo que esperaba frente a lo que encontró:",
+      "translation": "With <0>cart-has 2</0> and a single book in the cart, <1>fudic spec</1> shows the sentence, and what it expected against what it found:",
       "where": "src/routes/docs/terms.fud",
       "at": 21
     },
-    "732316d6": {
-      "source": "Solo se toca <0>run</0>. Recibe <1>ctx</1>, con la página abierta en el navegador, y los argumentos por su nombre. Devuelve <2>pass</2>, que dice si se cumple, y <3>evidence</3>, que dice qué encontró:",
+    "91718f7c": {
+      "source": "El workbench enseña lo mismo, con la captura de la página. Lo explica <0>El workbench</0>.",
+      "translation": "The workbench shows the same, with a capture of the page. <0>The workbench</0> explains it.",
       "where": "src/routes/docs/terms.fud",
       "at": 22
     },
-    "3f1638ad": {
-      "source": "export async function run(ctx, '{' count '}') '{'\n  const actual = await ctx.locate(''role:region/\"Cart\">role:listitem'').count();\n  return '{' pass: actual === count, evidence: '{' expected: String(count), actual: String(actual) '}' '}';\n'}'",
+    "c6426816": {
+      "source": "Desde que el fichero existe, el editor ofrece <0>cart-has</0> al escribir un <1>.fudspec</1> y subraya un <2>cart-has</2> sin número. Un paso que no existe sale subrayado con <3><4>FUD0940</4></3>, y la bombilla ofrece crear su fichero, con un argumento de texto por cada uno que lleve la línea.",
+      "translation": "As soon as the file exists, the editor offers <0>cart-has</0> when you write a <1>.fudspec</1> and underlines a <2>cart-has</2> without a number. A step that doesn''t exist is underlined with <3><4>FUD0940</4></3>, and the light bulb offers to create its file, with one text argument for each one on the line.",
       "where": "src/routes/docs/terms.fud",
       "at": 23
     },
-    "8a6c4850": {
-      "source": "<0>ctx.locate</0> busca con las mismas referencias que un criterio, también dentro de los componentes. Devuelve un <1>Locator de Playwright</1>, la herramienta con la que Fudic maneja el navegador, y <2>count()</2> es uno de sus métodos. <3>count</3> llega ya como número, porque su tipo es <4>number</4>.",
+    "2c870988": {
+      "source": "<0>Cuando una secuencia se repite.</0> Si varios criterios empiezan con los mismos pasos para entrar como un usuario, esos pasos son un término.",
+      "translation": "<0>When a sequence repeats.</0> If several criteria start with the same steps to get in as a user, those steps are a term.",
       "where": "src/routes/docs/terms.fud",
       "at": 24
     },
-    "0a8b7876": {
-      "source": "fudic spec",
-      "where": "src/routes/docs/terms.fud",
-      "at": 25
-    },
-    "83b6b928": {
-      "source": "page-shop\n  ✓ adding-a-book  1147 ms",
+    "de2e28e8": {
+      "source": "<0>Cuando los pasos de Fudic no llegan.</0> El <1>localStorage</1>, un <2><canvas></2> o arrastrar y soltar se escriben en un término, que tiene a mano la página entera de Playwright.",
+      "translation": "<0>When Fudic''s steps fall short.</0> <1>localStorage</1>, a <2><canvas></2> or drag and drop are written in a term, which has the whole Playwright page at hand.",
       "where": "src/routes/docs/terms.fud",
       "at": 26
     },
-    "8cbdab59": {
-      "source": "No hace falta esperar a que el carrito se pinte. Si un <0>then</0> no se cumple, Fudic lo vuelve a leer durante 5 segundos antes de darlo por fallido.",
+    "996465bb": {
+      "source": "Un término que solo cambia el nombre de uno de Fudic, como <0>click-button</0> en vez de <1>click role:button</1>, no aporta nada. Un término propio dice algo de tu producto.",
+      "translation": "A term that only renames one of Fudic''s, like <0>click-button</0> instead of <1>click role:button</1>, adds nothing. A custom term says something about your product.",
       "where": "src/routes/docs/terms.fud",
       "at": 27
     },
-    "1337cd1f": {
-      "source": "Para que un fallo se lea como una frase, se añade <0>describe</0> a <1>meta</1>. Recibe los argumentos y devuelve el texto del paso:",
+    "2f553178": {
+      "source": "Historial y aprobación",
+      "translation": "History and approval",
       "where": "src/routes/docs/terms.fud",
       "at": 28
     },
-    "e398052e": {
-      "source": "describe: ('{' count '}') => `the cart has $'{'count'}' items`,",
+    "90bd9b06": {
+      "source": "Preparar y actuar",
+      "translation": "Arrange and act",
       "where": "src/routes/docs/terms.fud",
       "at": 29
-    },
-    "660fbbe6": {
-      "source": "Con <0>cart-has 2</0> y un solo libro en el carrito, <1>fudic spec</1> enseña la frase y lo que esperaba frente a lo que encontró:",
-      "where": "src/routes/docs/terms.fud",
-      "at": 30
-    },
-    "097feba0": {
-      "source": "✗ adding-a-book  6148 ms\n      then the cart has 2 items\n        expected  2\n        actual    1",
-      "where": "src/routes/docs/terms.fud",
-      "at": 31
-    },
-    "91718f7c": {
-      "source": "El workbench enseña lo mismo, con la captura de la página. Lo explica <0>El workbench</0>.",
-      "where": "src/routes/docs/terms.fud",
-      "at": 32
-    },
-    "c6426816": {
-      "source": "Desde que el fichero existe, el editor ofrece <0>cart-has</0> al escribir un <1>.fudspec</1> y subraya un <2>cart-has</2> sin número. Un paso que no existe sale subrayado con <3><4>FUD0940</4></3>, y la bombilla ofrece crear su fichero, con un argumento de texto por cada uno que lleve la línea.",
-      "where": "src/routes/docs/terms.fud",
-      "at": 33
-    },
-    "2c870988": {
-      "source": "<0>Cuando una secuencia se repite.</0> Si varios criterios empiezan con los mismos pasos para entrar como un usuario, esos pasos son un término.",
-      "where": "src/routes/docs/terms.fud",
-      "at": 34
-    },
-    "de2e28e8": {
-      "source": "<0>Cuando los pasos de Fudic no llegan.</0> El <1>localStorage</1>, un <2><canvas></2> o arrastrar y soltar se escriben en un término, que tiene a mano la página entera de Playwright.",
-      "where": "src/routes/docs/terms.fud",
-      "at": 36
-    },
-    "996465bb": {
-      "source": "Un término que solo cambia el nombre de uno de Fudic, como <0>click-button</0> en vez de <1>click role:button</1>, no aporta nada. Un término propio dice algo de tu producto.",
-      "where": "src/routes/docs/terms.fud",
-      "at": 37
     }
   }
 }

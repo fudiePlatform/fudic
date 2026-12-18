@@ -1,5 +1,11 @@
 {
   "routes/docs/architecture.fud": {
+    "76954048": {
+      "source": "Cuándo despierta un componente",
+      "translation": "Cuándo despierta un componente",
+      "where": "src/routes/docs/architecture.fud",
+      "at": 43
+    },
     "f13ddf5e": {
       "source": "Dónde se pinta · Fudic",
       "translation": "Dónde se pinta · Fudic",
@@ -251,6 +257,12 @@
       "translation": "<0><1>script-src</1></0>: hashes y nonces en la Content Security Policy.",
       "where": "src/routes/docs/architecture.fud",
       "at": 41
+    },
+    "15ecd17f": {
+      "source": "Empezar con Fudic",
+      "translation": "Empezar con Fudic",
+      "where": "src/routes/docs/architecture.fud",
+      "at": 42
     }
   }
 }

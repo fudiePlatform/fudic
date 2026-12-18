@@ -126,113 +126,101 @@
       "where": "src/routes/docs/deploy.fud",
       "at": 20
     },
-    "feb4c35d": {
-      "source": "'{'\n  \"id\": \"my-app\",\n  \"deploy\": '{'\n    \"target\": \"cloudflare\"\n  '}'\n'}'",
-      "translation": "'{'\n  \"id\": \"my-app\",\n  \"deploy\": '{'\n    \"target\": \"cloudflare\"\n  '}'\n'}'",
-      "where": "src/routes/docs/deploy.fud",
-      "at": 21
-    },
     "d53134b6": {
       "source": "<0>fudic deploy</0> compila, prepara y publica. Con <1>--dry-run</1> hace todo menos publicar y dice qué publicaría:",
       "translation": "<0>fudic deploy</0> compila, prepara y publica. Con <1>--dry-run</1> hace todo menos publicar y dice qué publicaría:",
       "where": "src/routes/docs/deploy.fud",
-      "at": 22
-    },
-    "3aaf871a": {
-      "source": "fudic deploy --dry-run",
-      "translation": "fudic deploy --dry-run",
-      "where": "src/routes/docs/deploy.fud",
-      "at": 23
-    },
-    "7c21b9d6": {
-      "source": "fudic build · 1 project · 1 passed · 7.0 s\n  prepared my-app · / · .fudic/cloudflare/my-app\n▸ my-app  would publish to cloudflare\n  Worker \"my-app\": / · 20 files\n  nothing published: wrangler deploy --config .fudic/cloudflare/my-app/wrangler.json",
-      "translation": "fudic build · 1 project · 1 passed · 7.0 s\n  prepared my-app · / · .fudic/cloudflare/my-app\n▸ my-app  would publish to cloudflare\n  Worker \"my-app\": / · 20 files\n  nothing published: wrangler deploy --config .fudic/cloudflare/my-app/wrangler.json",
-      "where": "src/routes/docs/deploy.fud",
-      "at": 24
+      "at": 21
     },
     "549e613e": {
       "source": "<0>fudic build</0> también prepara la app para su destino y comprueba que cabe en él, y <1>fudic preview</1> la sirve como la serviría esa plataforma. Así un problema de la plataforma sale al compilar, no al publicar. Cada destino tiene su conector (<2>Conectores</2>).",
       "translation": "<0>fudic build</0> también prepara la app para su destino y comprueba que cabe en él, y <1>fudic preview</1> la sirve como la serviría esa plataforma. Así un problema de la plataforma sale al compilar, no al publicar. Cada destino tiene su conector (<2>Conectores</2>).",
       "where": "src/routes/docs/deploy.fud",
-      "at": 25
+      "at": 22
     },
     "ac3f5a67": {
       "source": "Las apps de un grupo se publican juntas: en Cloudflare, un grupo es un Worker. Por defecto, cada app es su propio grupo, con el nombre de su <0>id</0>. Para que varias apps de un workspace compartan uno, dales el mismo <1>group</1>:",
       "translation": "Las apps de un grupo se publican juntas: en Cloudflare, un grupo es un Worker. Por defecto, cada app es su propio grupo, con el nombre de su <0>id</0>. Para que varias apps de un workspace compartan uno, dales el mismo <1>group</1>:",
       "where": "src/routes/docs/deploy.fud",
-      "at": 26
-    },
-    "6e4e5fda": {
-      "source": "\"deploy\": '{' \"target\": \"cloudflare\", \"group\": \"shop\" '}'",
-      "translation": "\"deploy\": '{' \"target\": \"cloudflare\", \"group\": \"shop\" '}'",
-      "where": "src/routes/docs/deploy.fud",
-      "at": 27
+      "at": 23
     },
     "d5d1727b": {
       "source": "Cada app del grupo va bajo su <0>base</0> de Vite. El runtime de Fudic va una sola vez en <1>/_fudic/</1>, en la raíz del origen, con el de todas las apps que se publican juntas. Dos grupos que comparten dominio se publican a la vez, con <2>fudic deploy</2> desde la carpeta que los contiene, y cada uno lleva el runtime de los dos.",
       "translation": "Cada app del grupo va bajo su <0>base</0> de Vite. El runtime de Fudic va una sola vez en <1>/_fudic/</1>, en la raíz del origen, con el de todas las apps que se publican juntas. Dos grupos que comparten dominio se publican a la vez, con <2>fudic deploy</2> desde la carpeta que los contiene, y cada uno lleva el runtime de los dos.",
       "where": "src/routes/docs/deploy.fud",
-      "at": 28
+      "at": 24
     },
     "cd7578de": {
       "source": "<0>fudic deploy --project admin</0> publica el grupo de esa app entero.",
       "translation": "<0>fudic deploy --project admin</0> publica el grupo de esa app entero.",
       "where": "src/routes/docs/deploy.fud",
-      "at": 29
+      "at": 25
     },
     "4f5144d3": {
       "source": "Lo que se publica de tu código y del runtime de Fudic lleva source maps solo si los pides, con <0>build.sourcemap</0> de Vite. Por defecto no se publica ninguno. Lo cuenta <1>El build y la preview</1>.",
       "translation": "Lo que se publica de tu código y del runtime de Fudic lleva source maps solo si los pides, con <0>build.sourcemap</0> de Vite. Por defecto no se publica ninguno. Lo cuenta <1>El build y la preview</1>.",
       "where": "src/routes/docs/deploy.fud",
-      "at": 30
+      "at": 26
     },
     "1dbca72f": {
       "source": "<0><1>fudic deploy</1> sin ninguna app con <2>deploy</2></0>, o con <3>\"target\": \"static\"</3>, es <4><5>FUD1610</5></4>: <6>dist/</6> ya se publica en cualquier servidor de ficheros.",
       "translation": "<0><1>fudic deploy</1> sin ninguna app con <2>deploy</2></0>, o con <3>\"target\": \"static\"</3>, es <4><5>FUD1610</5></4>: <6>dist/</6> ya se publica en cualquier servidor de ficheros.",
       "where": "src/routes/docs/deploy.fud",
-      "at": 31
+      "at": 27
     },
     "0aff1c0b": {
       "source": "<0>Un destino sin su conector instalado</0> es <1><2>FUD1615</2></1>, con el comando que lo instala.",
       "translation": "<0>Un destino sin su conector instalado</0> es <1><2>FUD1615</2></1>, con el comando que lo instala.",
       "where": "src/routes/docs/deploy.fud",
-      "at": 32
+      "at": 28
     },
     "d023b76a": {
       "source": "<0>Dos apps de un grupo con el mismo <1>base</1></0> son <2><3>FUD1614</3></2>.",
       "translation": "<0>Dos apps de un grupo con el mismo <1>base</1></0> son <2><3>FUD1614</3></2>.",
       "where": "src/routes/docs/deploy.fud",
-      "at": 33
+      "at": 29
     },
     "66371cd1": {
       "source": "<0>Una cabecera que <1>page.headers</1> y <2>assets.headers</2> escriben con valores distintos</0> es <3><4>FUD1620</4></3>: un host que sirve las páginas como ficheros no puede distinguir una página de otro fichero.",
       "translation": "<0>Una cabecera que <1>page.headers</1> y <2>assets.headers</2> escriben con valores distintos</0> es <3><4>FUD1620</4></3>: un host que sirve las páginas como ficheros no puede distinguir una página de otro fichero.",
       "where": "src/routes/docs/deploy.fud",
-      "at": 34
+      "at": 30
     },
     "2167c346": {
       "source": "<0>Con <1>prerender: false</1></0> en el plugin de Vite, ninguna página sale del build: todas pasan por el servidor, y la app se publica igual.",
       "translation": "<0>Con <1>prerender: false</1></0> en el plugin de Vite, ninguna página sale del build: todas pasan por el servidor, y la app se publica igual.",
       "where": "src/routes/docs/deploy.fud",
-      "at": 35
+      "at": 31
     },
     "fb4ceff7": {
       "source": "<0>HTTP caching</0>: cómo guardan las páginas el navegador y el host.",
       "translation": "<0>HTTP caching</0>: cómo guardan las páginas el navegador y el host.",
       "where": "src/routes/docs/deploy.fud",
-      "at": 36
+      "at": 32
     },
     "7e404a3c": {
       "source": "<0><1>ETag</1></0>: lo que permite contestar <2>304</2>.",
       "translation": "<0><1>ETag</1></0>: lo que permite contestar <2>304</2>.",
       "where": "src/routes/docs/deploy.fud",
-      "at": 37
+      "at": 33
     },
     "e21eedd3": {
       "source": "<0><1><meta http-equiv></1></0>: la CSP dentro de la página.",
       "translation": "<0><1><meta http-equiv></1></0>: la CSP dentro de la página.",
       "where": "src/routes/docs/deploy.fud",
-      "at": 38
+      "at": 34
+    },
+    "87d5d6b4": {
+      "source": "El build y la preview",
+      "translation": "El build y la preview",
+      "where": "src/routes/docs/deploy.fud",
+      "at": 35
+    },
+    "3632fe12": {
+      "source": "Conectores",
+      "translation": "Conectores",
+      "where": "src/routes/docs/deploy.fud",
+      "at": 36
     }
   }
 }

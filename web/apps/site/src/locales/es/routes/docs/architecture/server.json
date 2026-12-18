@@ -245,6 +245,18 @@
       "translation": "<0><1>Set-Cookie</1></0>: qué hacen <2>HttpOnly</2>, <3>Secure</3> y <4>SameSite</4>.",
       "where": "src/routes/docs/architecture/server.fud",
       "at": 40
+    },
+    "01ad9b98": {
+      "source": "Cuándo despierta un componente",
+      "translation": "Cuándo despierta un componente",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 41
+    },
+    "e55fd091": {
+      "source": "Sintaxis de plantillas",
+      "translation": "Sintaxis de plantillas",
+      "where": "src/routes/docs/architecture/server.fud",
+      "at": 42
     }
   }
 }

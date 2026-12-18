@@ -2,263 +2,309 @@
   "routes/docs/cli/new.fud": {
     "58947571": {
       "source": "La carpeta, y el nombre de la app o del workspace.",
+      "translation": "The folder, and the name of the app or the workspace.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 14
+      "at": 13
     },
     "698f943c": {
       "source": "fudic new · Fudic",
+      "translation": "fudic new · Fudic",
       "where": "src/routes/docs/cli/new.fud",
       "at": 0
     },
     "42b46ec2": {
       "source": "fudic new crea una app o un workspace: su marca, sus dependencias y el primer commit. Todas sus opciones.",
+      "translation": "fudic new creates an app or a workspace: its brand, its dependencies and the first commit. All its options.",
       "where": "src/routes/docs/cli/new.fud",
       "at": 1
     },
     "d639e570": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/cli/new.fud",
       "at": 2
     },
     "a61557e1": {
       "source": "Argumentos",
+      "translation": "Arguments",
       "where": "src/routes/docs/cli/new.fud",
       "at": 3
     },
     "b81d9db1": {
       "source": "Opciones",
+      "translation": "Options",
       "where": "src/routes/docs/cli/new.fud",
       "at": 4
     },
     "53ec10e5": {
       "source": "Ejemplos",
+      "translation": "Examples",
       "where": "src/routes/docs/cli/new.fud",
       "at": 5
     },
     "59345b55": {
       "source": "Lo que escribe",
+      "translation": "What it writes",
       "where": "src/routes/docs/cli/new.fud",
       "at": 6
     },
     "cd42af71": {
       "source": "En la guía",
+      "translation": "In the guide",
       "where": "src/routes/docs/cli/new.fud",
       "at": 7
     },
     "c523a714": {
       "source": "fudic new",
+      "translation": "fudic new",
       "where": "src/routes/docs/cli/new.fud",
       "at": 8
     },
     "d51c6654": {
       "source": "Crea una app en una carpeta nueva, con su marca en <0>src/brand/</0>, instala sus dependencias y hace el primer commit. La app depende de <1>@fudic/guide</1>, la guía de estilos. Con <2>--workspace</2> crea un workspace en lugar de una app: un solo repo con <3>apps/</3> y <4>libs/</4>, con la marca en la librería <5>libs/brand</5> y con las apps y librerías que nombres.",
+      "translation": "Creates an app in a new folder, with its brand in <0>src/brand/</0>, installs its dependencies and makes the first commit. The app depends on <1>@fudic/guide</1>, the style guide. With <2>--workspace</2> it creates a workspace instead of an app: a single repo with <3>apps/</3> and <4>libs/</4>, with the brand in the <5>libs/brand</5> library and with the apps and libraries you name.",
       "where": "src/routes/docs/cli/new.fud",
       "at": 9
     },
-    "c942c7d3": {
-      "source": "fudic new <name>",
+    "6944f1c4": {
+      "source": "Argumento",
+      "translation": "Argument",
       "where": "src/routes/docs/cli/new.fud",
       "at": 10
     },
-    "6944f1c4": {
-      "source": "Argumento",
+    "f46bb907": {
+      "source": "Qué es",
+      "translation": "What it is",
       "where": "src/routes/docs/cli/new.fud",
       "at": 11
     },
-    "f46bb907": {
-      "source": "Qué es",
+    "39b18d99": {
+      "source": "<name>",
+      "translation": "<name>",
       "where": "src/routes/docs/cli/new.fud",
       "at": 12
     },
-    "39b18d99": {
-      "source": "<name>",
-      "where": "src/routes/docs/cli/new.fud",
-      "at": 13
-    },
     "e728dd19": {
       "source": "Opción",
+      "translation": "Option",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 15
+      "at": 14
     },
     "6753e104": {
       "source": "Qué hace",
+      "translation": "What it does",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 16
+      "at": 15
     },
     "6a1e8647": {
       "source": "--workspace",
+      "translation": "--workspace",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 17
+      "at": 16
     },
     "fe883da1": {
       "source": "Crea un workspace en vez de una app: <0>apps/</0>, <1>libs/</1> y la marca en <2>libs/brand</2>, de la que dependen todas las apps y librerías.",
+      "translation": "Creates a workspace instead of an app: <0>apps/</0>, <1>libs/</1> and the brand in <2>libs/brand</2>, which every app and library depends on.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 18
+      "at": 17
     },
     "925eb546": {
       "source": "--app <name>",
+      "translation": "--app <name>",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 19
+      "at": 18
     },
     "6189d3bc": {
       "source": "Con <0>--workspace</0>, la primera app del workspace, que se sirve en <1>/</1>.",
+      "translation": "With <0>--workspace</0>, the first app of the workspace, served at <1>/</1>.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 20
+      "at": 19
     },
     "52993de1": {
       "source": "--lib <name>",
+      "translation": "--lib <name>",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 21
+      "at": 20
     },
     "7a87d538": {
       "source": "Con <0>--workspace</0>, una librería en <1>libs/</1>. Se repite para crear varias.",
+      "translation": "With <0>--workspace</0>, a library in <1>libs/</1>. Repeat it to create several.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 22
+      "at": 21
     },
     "43fc273e": {
       "source": "--uses <lib>",
+      "translation": "--uses <lib>",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 23
+      "at": 22
     },
     "7682b16f": {
       "source": "Con <0>--app</0>, crea también esa librería y hace que la app la use. Se repite.",
+      "translation": "With <0>--app</0>, also creates that library and makes the app use it. Repeatable.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 24
+      "at": 23
     },
     "ab1ecff5": {
       "source": "--id <id>",
+      "translation": "--id <id>",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 25
+      "at": 24
     },
     "0b61c598": {
       "source": "La identidad de la app para sus cachés. Por defecto, su nombre. No la cambies cuando la app ya esté publicada.",
+      "translation": "The identity of the app for its caches. Defaults to its name. Do not change it once the app is deployed.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 26
+      "at": 25
     },
     "3aa980ea": {
       "source": "--prefix <p>",
+      "translation": "--prefix <p>",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 27
+      "at": 26
     },
     "f8ef9c78": {
       "source": "Lo que convierte <0>button</0> en <1><p-button></1>. Por defecto, el nombre de la app.",
+      "translation": "What turns <0>button</0> into <1><p-button></1>. Defaults to the name of the app.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 28
+      "at": 27
     },
     "a47c84a9": {
       "source": "--layout <name|href>",
+      "translation": "--layout <name|href>",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 29
+      "at": 28
     },
     "4e008dc9": {
       "source": "Si es un nombre, crea un layout propio de la app; por defecto, <0>_layout</0>. Si es un href, la app usa ese layout de una librería, como <1>@shop/ui/layouts/main.fud</1>.",
+      "translation": "If it is a name, creates a layout specific to the app; the default is <0>_layout</0>. If it is an href, the app uses that layout from a library, such as <1>@shop/ui/layouts/main.fud</1>.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 30
+      "at": 29
     },
     "ed7786e0": {
       "source": "--locale <tag>",
+      "translation": "--locale <tag>",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 31
+      "at": 30
     },
     "eef2a2e4": {
       "source": "El idioma de la app, una etiqueta BCP 47 como <0>es</0> o <1>en-GB</1>. Por defecto, <2>en</2>.",
+      "translation": "The language of the app, a BCP 47 tag such as <0>es</0> or <1>en-GB</1>. Defaults to <2>en</2>.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 32
+      "at": 31
     },
     "79e771d5": {
       "source": "--target <name>",
+      "translation": "--target <name>",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 33
+      "at": 32
     },
     "27c53122": {
       "source": "Dónde se publica: <0>static</0>, el valor por defecto, o <1>cloudflare</1>. Con un conector, tras instalar ejecuta <2>fudic add <name></2> en la app nueva (<3>Conectores</3>).",
+      "translation": "Where it is deployed: <0>static</0>, the default, or <1>cloudflare</1>. With a connector, after installing, run <2>fudic add <name></2> in the new app (<3>Connectors</3>).",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 34
+      "at": 33
     },
     "5bb7e4af": {
       "source": "--pm <pnpm|npm|yarn>",
+      "translation": "--pm <pnpm|npm|yarn>",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 35
+      "at": 34
     },
     "7e26b8f6": {
       "source": "El gestor de paquetes. Por defecto, <0>pnpm</0>.",
+      "translation": "The package manager. Defaults to <0>pnpm</0>.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 36
+      "at": 35
     },
     "bb79e8d3": {
       "source": "--no-install",
+      "translation": "--no-install",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 37
+      "at": 36
     },
     "bae923fe": {
       "source": "No instala las dependencias.",
+      "translation": "Does not install the dependencies.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 38
+      "at": 37
     },
     "a35f0fa1": {
       "source": "--no-git",
+      "translation": "--no-git",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 39
+      "at": 38
     },
     "9660b0c5": {
       "source": "Sin repositorio git y sin primer commit.",
+      "translation": "No git repository and no first commit.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 40
+      "at": 39
     },
     "eb6cbb2f": {
       "source": "--sw",
+      "translation": "--sw",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 41
+      "at": 40
     },
     "70fca58f": {
       "source": "Con Service Worker: escribe <0>sw.json</0> y <1>sw.headers</1>. Sin ella la app empieza sin él, y <2><3>fudic g sw</3></2> se lo añade después.",
+      "translation": "With a Service Worker: writes <0>sw.json</0> and <1>sw.headers</1>. Without it, the app starts without one, and <2><3>fudic g sw</3></2> adds it later.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 42
+      "at": 41
     },
     "0c9d1198": {
       "source": "--dry-run",
+      "translation": "--dry-run",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 43
+      "at": 42
     },
     "dcd7bdc7": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "translation": "Shows what it would create and what it would change, without writing anything.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 44
+      "at": 43
     },
     "dd373fb5": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "The options common to all commands also work: <0>--json</0>, <1>--cwd</1> and <2>--help</2>. They are explained in <3>Options of every command</3>.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 45
-    },
-    "95edb4f4": {
-      "source": "fudic new shop --locale es\nfudic new shop --target cloudflare\nfudic new shop --workspace --lib ui\nfudic new acme --workspace --app web --lib ui",
-      "where": "src/routes/docs/cli/new.fud",
-      "at": 46
+      "at": 44
     },
     "a1bc7a3b": {
       "source": "Una app, con <0>--dry-run</0>:",
+      "translation": "An app, with <0>--dry-run</0>:",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 47
-    },
-    "d05b4b31": {
-      "source": "fudic new shop --dry-run\ndry run — nothing written\n  create  shop/package.json\n  create  shop/vite.config.ts\n  …\n  create  shop/fudic.json\n  …\n  create  shop/page.headers\n  create  shop/assets.headers\n  create  shop/src/layouts/_layout.fud\n  create  shop/src/layouts/_layout.test.ts\n  create  shop/src/routes/index.fud\n  create  shop/src/routes/index.test.ts\n  …\n  create  shop/src/brand/favicon.svg\n  create  shop/src/brand/fonts.css\n  create  shop/src/brand/fonts/OFL-InterTight.txt\n  create  shop/src/brand/fonts/inter-tight-wght-400-600.woff2 (22.2 KB)\n  create  shop/src/brand/tokens.css\n  run     pnpm install (in shop)\n  run     git init -b main (in shop)\n  run     git add -A (in shop)\n  run     git commit -m chore: create app shop (in shop)",
-      "where": "src/routes/docs/cli/new.fud",
-      "at": 48
+      "at": 45
     },
     "169438b5": {
       "source": "El layout enlaza la marca y pone el CSS de la página dentro del HTML con <0>fudic:css?inline</0>. Lo explican <1>La marca</1> y <2>Una hoja por página</2>. Lo que hay en el resto de ficheros está en <3>Lo que genera Fudic</3>.",
+      "translation": "The layout links the brand and puts the page''s CSS inside the HTML with <0>fudic:css?inline</0>. <1>The brand</1> and <2>One stylesheet per page</2> explain it. What the rest of the files contain is in <3>What Fudic generates</3>.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 49
+      "at": 46
     },
     "a9becb5d": {
       "source": "<0>Crea tu app</0>: el primer proyecto, paso a paso.",
+      "translation": "<0>Create your app</0>: the first project, step by step.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 50
+      "at": 47
     },
     "3e71ed6b": {
       "source": "<0><1>fudic.json</1></0>: lo que guarda <2>id</2>, <3>prefix</3> y el resto.",
+      "translation": "<0><1>fudic.json</1></0>: what <2>id</2>, <3>prefix</3> and the rest hold.",
       "where": "src/routes/docs/cli/new.fud",
-      "at": 51
+      "at": 48
+    },
+    "70cb3cc4": {
+      "source": "La CLI",
+      "translation": "The CLI",
+      "where": "src/routes/docs/cli/new.fud",
+      "at": 49
+    },
+    "cb35c72c": {
+      "source": "fudic generate",
+      "translation": "fudic generate",
+      "where": "src/routes/docs/cli/new.fud",
+      "at": 50
     }
   }
 }

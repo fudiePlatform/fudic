@@ -1,0 +1,232 @@
+{
+  "routes/hydration.fud": {
+    "80242093": {
+      "source": "La nota no aparece nunca en la pestaña Red. Abre el código fuente con Ctrl+U y compárala con el contador:",
+      "translation": "The note never appears in the Network tab. Open the page source with Ctrl+U and compare it with the counter:",
+      "where": "src/routes/hydration.fud",
+      "at": 31
+    },
+    "ae82cf21": {
+      "source": "Hidratación guiada por el gesto · Tutoriales de Fudic",
+      "translation": "Gesture-driven hydration · Fudic tutorials",
+      "where": "src/routes/hydration.fud",
+      "at": 0
+    },
+    "47d6e8a4": {
+      "source": "Mira en la pestaña Red cuándo baja el código de cada componente de Fudic: el estático nunca, el visible al cargar, el de abajo al acercarse, y el clic se sirve de la caché.",
+      "translation": "See in the Network tab when the code of each Fudic component downloads: the static one never, the visible one on load, the one further down as you approach it, and the click is served from the cache.",
+      "where": "src/routes/hydration.fud",
+      "at": 1
+    },
+    "4425d723": {
+      "source": "Tres componentes y la pestaña Red: qué se descarga, cuándo y quién lo pide.",
+      "translation": "Three components and the Network tab: what is downloaded, when and who requests it.",
+      "where": "src/routes/hydration.fud",
+      "at": 2
+    },
+    "cd4e5750": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/hydration.fud",
+      "at": 3
+    },
+    "b25aaeef": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/hydration.fud",
+      "at": 4
+    },
+    "27b5aef1": {
+      "source": "1. Crea la app y tres componentes",
+      "translation": "1. Create the app and three components",
+      "where": "src/routes/hydration.fud",
+      "at": 5
+    },
+    "beff8a0a": {
+      "source": "2. Uno arriba y otro abajo",
+      "translation": "2. One at the top and one at the bottom",
+      "where": "src/routes/hydration.fud",
+      "at": 6
+    },
+    "1f663a09": {
+      "source": "3. Construye y sirve el build",
+      "translation": "3. Build and serve the build",
+      "where": "src/routes/hydration.fud",
+      "at": 7
+    },
+    "8861c615": {
+      "source": "4. Mira la pestaña Red",
+      "translation": "4. Look at the Network tab",
+      "where": "src/routes/hydration.fud",
+      "at": 8
+    },
+    "a8307288": {
+      "source": "5. Lo que no se hidrata",
+      "translation": "5. What does not hydrate",
+      "where": "src/routes/hydration.fud",
+      "at": 9
+    },
+    "b29599a9": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/hydration.fud",
+      "at": 10
+    },
+    "caaa9773": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/routes/hydration.fud",
+      "at": 11
+    },
+    "c24455e5": {
+      "source": "Reactividad",
+      "translation": "Reactivity",
+      "where": "src/routes/hydration.fud",
+      "at": 12
+    },
+    "5c603636": {
+      "source": "Hidratación guiada por el gesto",
+      "translation": "Gesture-driven hydration",
+      "where": "src/routes/hydration.fud",
+      "at": 13
+    },
+    "062de5c1": {
+      "source": "Pones en una página una nota estática, un contador visible y otro botón muy abajo. Con la pestaña Red de Chrome ves cuándo baja el código de cada uno, y que el clic no espera a la red.",
+      "translation": "You put a static note, a visible counter and another button far down on a page. With Chrome''s Network tab you see when each one''s code downloads, and that the click does not wait for the network.",
+      "where": "src/routes/hydration.fud",
+      "at": 14
+    },
+    "362538f1": {
+      "source": "Saber qué componentes descargan JavaScript y cuáles se quedan en HTML y CSS.",
+      "translation": "Know which components download JavaScript and which stay plain HTML and CSS.",
+      "where": "src/routes/hydration.fud",
+      "at": 15
+    },
+    "84ca8439": {
+      "source": "Ver que el código de un componente baja cuando entra en pantalla, no antes.",
+      "translation": "See that a component''s code downloads when it comes into view, not before.",
+      "where": "src/routes/hydration.fud",
+      "at": 16
+    },
+    "5c443f9b": {
+      "source": "Comprobar que el primer clic se sirve de la caché del service worker.",
+      "translation": "Check that the first click is served from the service worker''s cache.",
+      "where": "src/routes/hydration.fud",
+      "at": 17
+    },
+    "2bdd75e3": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y Chrome o Edge.",
+      "translation": "You need Node.js 22.12 or later, pnpm and Chrome or Edge.",
+      "where": "src/routes/hydration.fud",
+      "at": 18
+    },
+    "e2aef714": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <1>--sw</1>, la app lleva un service worker, que es quien descarga el código en segundo plano. Sustituye el contenido de cada componente. La nota no tiene nada que hacer en el navegador:",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. With <1>--sw</1>, the app includes a service worker, which is what downloads the code in the background. Replace the content of each component. The note has nothing to do in the browser:",
+      "where": "src/routes/hydration.fud",
+      "at": 19
+    },
+    "d21d77a3": {
+      "source": "El contador empieza en 10:",
+      "translation": "The counter starts at 10:",
+      "where": "src/routes/hydration.fud",
+      "at": 20
+    },
+    "fc05d442": {
+      "source": "Y un botón de me gusta, que irá al final de la página:",
+      "translation": "And a like button, which will go at the end of the page:",
+      "where": "src/routes/hydration.fud",
+      "at": 21
+    },
+    "e8b460ab": {
+      "source": "Un párrafo alto deja el me gusta por debajo del pliegue, fuera de la pantalla al cargar:",
+      "translation": "A tall paragraph puts the like button below the fold, off screen on load:",
+      "where": "src/routes/hydration.fud",
+      "at": 22
+    },
+    "6a46fd93": {
+      "source": "<0>fudic dev</0> no arranca el service worker. Mídelo sobre el build:",
+      "translation": "<0>fudic dev</0> does not start the service worker. Measure it on the build:",
+      "where": "src/routes/hydration.fud",
+      "at": 23
+    },
+    "937af5fd": {
+      "source": "No abras la página todavía. Lo que hace <0>fudic preview</0> lo cuenta <1>Tu primera app</1>.",
+      "translation": "Do not open the page yet. What <0>fudic preview</0> does is explained in <1>Your first app</1>.",
+      "where": "src/routes/hydration.fud",
+      "at": 24
+    },
+    "365a3963": {
+      "source": "Abre una ventana de incógnito con Ctrl+Mayús+N, para que el service worker empiece con la caché vacía. Abre las herramientas con F12, ve a la pestaña Red (Network), escribe <0>/h/</0> en el filtro y entra en <1>http://localhost:4173/</1>. Los ficheros de <2>/assets/h/</2> son el código de cada componente, uno por tag.",
+      "translation": "Open an incognito window with Ctrl+Shift+N, so the service worker starts with an empty cache. Open the developer tools with F12, go to the Network tab, type <0>/h/</0> in the filter and go to <1>http://localhost:4173/</1>. The files in <2>/assets/h/</2> are the code of each component, one per tag.",
+      "where": "src/routes/hydration.fud",
+      "at": 25
+    },
+    "0c68ea1d": {
+      "source": "<0>Al cargar</0> aparece <1>myapp-counter-….js</1>, pedido por el service worker: el contador está en pantalla y su código se guarda en caché sin que hagas nada. No aparecen ni <2>myapp-note</2> ni <3>myapp-likes</3>.",
+      "translation": "<0>On load</0>, <1>myapp-counter-….js</1> appears, requested by the service worker: the counter is on screen and its code is cached without you doing anything. Neither <2>myapp-note</2> nor <3>myapp-likes</3> appears.",
+      "where": "src/routes/hydration.fud",
+      "at": 26
+    },
+    "79a86c9b": {
+      "source": "<0>Pulsa Count: 10.</0> Pasa a 11 en ese primer clic. La página pide <1>myapp-counter-….js</1>, y llega del service worker, no de la red: ya estaba en caché.",
+      "translation": "<0>Press Count: 10.</0> It goes to 11 on that first click. The page requests <1>myapp-counter-….js</1>, and it comes from the service worker, not the network: it was already cached.",
+      "where": "src/routes/hydration.fud",
+      "at": 27
+    },
+    "602ff2cb": {
+      "source": "<0>Baja hasta Like (0).</0> Al entrar en pantalla aparece <1>myapp-likes-….js</1>, también pedido por el service worker.",
+      "translation": "<0>Scroll down to Like (0).</0> When it comes into view, <1>myapp-likes-….js</1> appears, also requested by the service worker.",
+      "where": "src/routes/hydration.fud",
+      "at": 28
+    },
+    "a3850c68": {
+      "source": "<0>Pulsa Like (0).</0> Pasa a 1, con su código servido otra vez desde la caché.",
+      "translation": "<0>Press Like (0).</0> It goes to 1, with its code served from the cache again.",
+      "where": "src/routes/hydration.fud",
+      "at": 29
+    },
+    "59670b49": {
+      "source": "Si el usuario nunca baja hasta el final, el código del me gusta no se descarga. Si el primer clic llega antes de que termine una descarga, Fudic lo guarda, hidrata el componente y lo repite: el clic no se pierde.",
+      "translation": "If the user never scrolls to the bottom, the like button''s code is never downloaded. If the first click arrives before a download finishes, Fudic holds on to it, hydrates the component and replays it: the click is not lost.",
+      "where": "src/routes/hydration.fud",
+      "at": 30
+    },
+    "54cfd526": {
+      "source": "<0><1>data-fud-id</1> marca lo que se hidrata.</0> Solo lo lleva un componente con algo que hacer en el navegador: signals, eventos, un <2>effect</2> o un hook. La nota no lo lleva: se queda en HTML y CSS.",
+      "translation": "<0><1>data-fud-id</1> marks what hydrates.</0> Only a component with something to do in the browser carries it: signals, events, an <2>effect</2> or a hook. The note does not: it stays plain HTML and CSS.",
+      "where": "src/routes/hydration.fud",
+      "at": 32
+    },
+    "69f31baf": {
+      "source": "<0><1>fud-state</1> lleva los valores con los que se pintó cada componente</0>, para que se enganche al HTML sin volver a calcularlo.",
+      "translation": "<0><1>fud-state</1> carries the values each component was rendered with</0>, so it can attach to the HTML without recomputing it.",
+      "where": "src/routes/hydration.fud",
+      "at": 33
+    },
+    "7bc74b33": {
+      "source": "Cuándo se hidrata cada componente, y por qué, está en <0>Hidratación</0>.",
+      "translation": "When each component hydrates, and why, is covered in <0>Hydration</0>.",
+      "where": "src/routes/hydration.fud",
+      "at": 34
+    },
+    "35220e36": {
+      "source": "El proyecto terminado está en <0>la solución de Hidratación guiada por el gesto, en GitHub</0>. Compara tus componentes y tu página con los suyos.",
+      "translation": "The finished project is in <0>the solution to Gesture-driven hydration on GitHub</0>. Compare your components and your page with theirs.",
+      "where": "src/routes/hydration.fud",
+      "at": 35
+    },
+    "f2638df6": {
+      "source": "El ciclo de vida",
+      "translation": "The lifecycle",
+      "where": "src/routes/hydration.fud",
+      "at": 36
+    },
+    "8bc71d45": {
+      "source": "Componentes creados en el navegador",
+      "translation": "Components created in the browser",
+      "where": "src/routes/hydration.fud",
+      "at": 37
+    }
+  }
+}

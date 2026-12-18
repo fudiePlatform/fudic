@@ -131,6 +131,18 @@
       "translation": "<0>Using custom elements</0>: el tag propio de cada componente.",
       "where": "src/routes/docs/coming-from.fud",
       "at": 21
+    },
+    "04acf9cd": {
+      "source": "Empezar con Fudic",
+      "translation": "Empezar con Fudic",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 22
+    },
+    "181aee77": {
+      "source": "Vienes de React",
+      "translation": "Vienes de React",
+      "where": "src/routes/docs/coming-from.fud",
+      "at": 23
     }
   }
 }

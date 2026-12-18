@@ -2,158 +2,177 @@
   "routes/docs/cli/generate/rule.fud": {
     "e5c05533": {
       "source": "fudic generate rule · Fudic",
+      "translation": "fudic generate rule · Fudic",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 0
     },
     "fea2ee33": {
       "source": "fudic generate rule declara una regla de validación en un .fudapi y escribe su check donde se ejecuta. Todas sus opciones.",
+      "translation": "fudic generate rule declares a validation rule in a .fudapi and writes its check where it runs. All its options.",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 1
     },
     "4deaaef0": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 2
     },
     "2cff1479": {
       "source": "Argumentos",
+      "translation": "Arguments",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 3
     },
     "7aca4fb9": {
       "source": "Opciones",
+      "translation": "Options",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 4
     },
     "f4baa713": {
       "source": "Ejemplos",
+      "translation": "Examples",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 5
     },
     "328a3d26": {
       "source": "Lo que escribe",
+      "translation": "What it writes",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 6
     },
     "9ddf2515": {
       "source": "En la guía",
+      "translation": "In the guide",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 7
     },
     "19b95dca": {
       "source": "fudic generate rule",
+      "translation": "fudic generate rule",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 8
     },
     "9a5ea4bf": {
       "source": "Declara una regla de validación en <0>src/rules/<name>.fudapi</0>, sobre un campo de texto y con su propio nombre como código de error, y escribe su <1>check</1> donde se ejecuta: en <2>src/browser</2> si la ejecutan los dos lados, en <3>src/server</3> si solo la ejecuta el servidor. Un campo de un formulario la usa con el texto de su error: <4><name> \"…\"</4>.",
+      "translation": "Declares a validation rule in <0>src/rules/<name>.fudapi</0>, on a text field and with its own name as the error code, and writes its <1>check</1> where it runs: in <2>src/browser</2> if both sides run it, in <3>src/server</3> if only the server runs it. A form field uses it with the text of its error: <4><name> \"…\"</4>.",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 9
     },
-    "e08d6c12": {
-      "source": "fudic generate rule <name> [--runs both|server|remote]",
+    "b795d6c3": {
+      "source": "Argumento",
+      "translation": "Argument",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 10
     },
-    "b795d6c3": {
-      "source": "Argumento",
+    "9ac73ee3": {
+      "source": "Qué es",
+      "translation": "What it is",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 11
     },
-    "9ac73ee3": {
-      "source": "Qué es",
+    "0907414b": {
+      "source": "<name>",
+      "translation": "<name>",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 12
     },
-    "0907414b": {
-      "source": "<name>",
+    "e7d955a6": {
+      "source": "En minúsculas y con guiones: <0>alias-taken</0> es <1>src/rules/alias-taken.fudapi</1>, y su <2>check</2> se llama <3>aliasTaken</3>.",
+      "translation": "Lowercase, with hyphens: <0>alias-taken</0> becomes <1>src/rules/alias-taken.fudapi</1>, and its <2>check</2> is called <3>aliasTaken</3>.",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 13
     },
-    "e7d955a6": {
-      "source": "En minúsculas y con guiones: <0>alias-taken</0> es <1>src/rules/alias-taken.fudapi</1>, y su <2>check</2> se llama <3>aliasTaken</3>.",
+    "ea27c0f8": {
+      "source": "Opción",
+      "translation": "Option",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 14
     },
-    "ea27c0f8": {
-      "source": "Opción",
+    "b959fb74": {
+      "source": "Qué hace",
+      "translation": "What it does",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 15
     },
-    "b959fb74": {
-      "source": "Qué hace",
+    "194837bb": {
+      "source": "--runs <where>",
+      "translation": "--runs <where>",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 16
     },
-    "194837bb": {
-      "source": "--runs <where>",
+    "2b78c975": {
+      "source": "Dónde se ejecuta. <0>both</0>: en el navegador mientras se escribe y en el servidor al enviar. <1>server</1>: solo en el servidor, al enviar. <2>remote</2>: en el servidor, y el navegador se la pregunta mientras se escribe. Por defecto, <3>both</3>.",
+      "translation": "Where it runs. <0>both</0>: in the browser while the user types and on the server on submit. <1>server</1>: only on the server, on submit. <2>remote</2>: on the server, and the browser asks it while the user types. Defaults to <3>both</3>.",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 17
     },
-    "2b78c975": {
-      "source": "Dónde se ejecuta. <0>both</0>: en el navegador mientras se escribe y en el servidor al enviar. <1>server</1>: solo en el servidor, al enviar. <2>remote</2>: en el servidor, y el navegador se la pregunta mientras se escribe. Por defecto, <3>both</3>.",
+    "6d2106a9": {
+      "source": "--project <name>",
+      "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 18
     },
-    "6d2106a9": {
-      "source": "--project <name>",
+    "279f3b23": {
+      "source": "La app donde se crea. Por defecto, en la que estás. En una librería no se genera todavía.",
+      "translation": "The app to create it in. Defaults to the one you are in. It cannot be generated in a library yet.",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 19
     },
-    "279f3b23": {
-      "source": "La app donde se crea. Por defecto, en la que estás. En una librería no se genera todavía.",
+    "290d3d3e": {
+      "source": "--dry-run",
+      "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 20
     },
-    "290d3d3e": {
-      "source": "--dry-run",
+    "8a8b92d1": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "translation": "Shows what it would create and what it would change, without writing anything.",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 21
     },
-    "8a8b92d1": {
-      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+    "49cb5623": {
+      "source": "--force",
+      "translation": "--force",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 22
     },
-    "49cb5623": {
-      "source": "--force",
+    "dc0e2d83": {
+      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "translation": "Overwrites the files that already exist. Without it, if any file exists, it writes none.",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 23
     },
-    "dc0e2d83": {
-      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+    "737b3fc7": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "The options common to all commands also work: <0>--json</0>, <1>--cwd</1> and <2>--help</2>. They are explained in <3>Options of every command</3>.",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 24
     },
-    "737b3fc7": {
-      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+    "4a8171da": {
+      "source": "La declaración y el <0>check</0> que escribe <1>fudic g rule alias-taken --runs remote</1>. Si la app no tiene <2>@fudic/forms</2>, lo añade e instala; si la regla la ejecuta el servidor, también <3>@fudic/http</3>:",
+      "translation": "The declaration and the <0>check</0> that <1>fudic g rule alias-taken --runs remote</1> writes. If the app does not have <2>@fudic/forms</2>, it adds and installs it; if the server runs the rule, it does the same with <3>@fudic/http</3>:",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 25
     },
-    "261c9352": {
-      "source": "fudic g rule no-spaces\nfudic g rule alias-taken --runs remote",
+    "f1c4a7d2": {
+      "source": "<0>Reglas y patrones</0>: dónde se ejecuta una regla, sus parámetros y las que trae Fudic.",
+      "translation": "<0>Rules and patterns</0>: where a rule runs, its parameters and the ones Fudic ships with.",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 26
     },
-    "4a8171da": {
-      "source": "La declaración y el <0>check</0> que escribe <1>fudic g rule alias-taken --runs remote</1>. Si la app no tiene <2>@fudic/forms</2>, lo añade e instala; si la regla la ejecuta el servidor, también <3>@fudic/http</3>:",
+    "695d765c": {
+      "source": "fudic generate middleware",
+      "translation": "fudic generate middleware",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 27
     },
-    "60d96ce0": {
-      "source": "# What alias-taken checks. A field of a form uses it with the text of its error: alias-taken  \"…\".\nrule alias-taken\n  on field str\n  runs remote\n  fails alias-taken",
+    "e56c624e": {
+      "source": "fudic generate style",
+      "translation": "fudic generate style",
       "where": "src/routes/docs/cli/generate/rule.fud",
       "at": 28
-    },
-    "22fd5267": {
-      "source": "import '{' aliasTaken '}' from ''fudic:rules/alias-taken'';\n\n// Whether the value is valid: true lets it through, false fails it with alias-taken.\naliasTaken.check((value) => value !== '''');",
-      "where": "src/routes/docs/cli/generate/rule.fud",
-      "at": 29
-    },
-    "f1c4a7d2": {
-      "source": "<0>Reglas y patrones</0>: dónde se ejecuta una regla, sus parámetros y las que trae Fudic.",
-      "where": "src/routes/docs/cli/generate/rule.fud",
-      "at": 30
     }
   }
 }

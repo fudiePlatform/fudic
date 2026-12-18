@@ -66,59 +66,65 @@
       "where": "src/routes/docs/service-worker/headers.fud",
       "at": 10
     },
-    "d56a2717": {
-      "source": "# The headers of /fudic-sw.js. A Service Worker does not inherit the page''s policy.\n# ''unsafe-eval'' is what lets it link the route chunks: without it the worker installs\n# but paints no page, and every page goes to the server.\n\nContent-Security-Policy:\n  default-src ''self''\n  script-src ''self'' ''unsafe-eval''",
-      "translation": "# The headers of /fudic-sw.js. A Service Worker does not inherit the page''s policy.\n# ''unsafe-eval'' is what lets it link the route chunks: without it the worker installs\n# but paints no page, and every page goes to the server.\n\nContent-Security-Policy:\n  default-src ''self''\n  script-src ''self'' ''unsafe-eval''",
-      "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 11
-    },
     "ae1997ac": {
       "source": "El formato es el de <0>page.headers</0> y <1>assets.headers</1>: una cabecera por línea, continuaciones sangradas y <2>#</2> para los comentarios (<3>Las cabeceras</3>).",
       "translation": "El formato es el de <0>page.headers</0> y <1>assets.headers</1>: una cabecera por línea, continuaciones sangradas y <2>#</2> para los comentarios (<3>Las cabeceras</3>).",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 12
+      "at": 11
     },
     "19eecac4": {
       "source": "Por qué <0>''unsafe-eval''</0>",
       "translation": "Por qué <0>''unsafe-eval''</0>",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 13
+      "at": 12
     },
     "f3b5ad6d": {
       "source": "Es una limitación del estándar: un Service Worker no puede cargar módulos con <0>import()</0>, y <1>importScripts()</1> solo funciona mientras se instala. Para cargar el código de una ruta cuando se visita, Fudic lo evalúa con <2>new Function</2>.",
       "translation": "Es una limitación del estándar: un Service Worker no puede cargar módulos con <0>import()</0>, y <1>importScripts()</1> solo funciona mientras se instala. Para cargar el código de una ruta cuando se visita, Fudic lo evalúa con <2>new Function</2>.",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 14
+      "at": 13
     },
     "4807f764": {
       "source": "El permiso vale solo dentro del Service Worker. La página sigue sin <0>''unsafe-eval''</0>, y ponerlo en <1>page.headers</1> da un aviso.",
       "translation": "El permiso vale solo dentro del Service Worker. La página sigue sin <0>''unsafe-eval''</0>, y ponerlo en <1>page.headers</1> da un aviso.",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 15
+      "at": 14
     },
     "7cf57632": {
       "source": "Sin <0>''unsafe-eval''</0>, el Service Worker se instala pero no pinta ninguna página, y todas las navegaciones van al servidor. El build avisa (<1><2>FUD1548</2></1>).",
       "translation": "Sin <0>''unsafe-eval''</0>, el Service Worker se instala pero no pinta ninguna página, y todas las navegaciones van al servidor. El build avisa (<1><2>FUD1548</2></1>).",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 16
+      "at": 15
     },
     "81586c35": {
       "source": "Un <0>sw.headers</0> sin <1>sw.json</1> sobra, y avisa (<2><3>FUD1554</3></2>).",
       "translation": "Un <0>sw.headers</0> sin <1>sw.json</1> sobra, y avisa (<2><3>FUD1554</3></2>).",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 17
+      "at": 16
     },
     "12e7aa2e": {
       "source": "<0><1>importScripts()</1></0>: por qué un Service Worker no carga módulos cuando quiere.",
       "translation": "<0><1>importScripts()</1></0>: por qué un Service Worker no carga módulos cuando quiere.",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 18
+      "at": 17
     },
     "057e2c40": {
       "source": "<0><1>script-src</1></0> y <2>''unsafe-eval''</2>.",
       "translation": "<0><1>script-src</1></0> y <2>''unsafe-eval''</2>.",
       "where": "src/routes/docs/service-worker/headers.fud",
+      "at": 18
+    },
+    "9cdb957a": {
+      "source": "Render isomórfico",
+      "translation": "Render isomórfico",
+      "where": "src/routes/docs/service-worker/headers.fud",
       "at": 19
+    },
+    "5e7fd605": {
+      "source": "Traducir una app",
+      "translation": "Traducir una app",
+      "where": "src/routes/docs/service-worker/headers.fud",
+      "at": 20
     }
   }
 }

@@ -1,0 +1,250 @@
+{
+  "routes/two-languages.fud": {
+    "29121529": {
+      "source": "Ver cada idioma en su URL, con su <0>lang</0>, y construir la app.",
+      "translation": "See each language at its own URL, with its <0>lang</0>, and build the app.",
+      "where": "src/routes/two-languages.fud",
+      "at": 17
+    },
+    "48043813": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El comando instala <1>@fudic/i18n</1> y escribe <2>\"locales\": [\"en\", \"es\"]</2> en <3>fudic.json</3>. El orden importa. El primero es el idioma en que escribes el código, así que los textos de tus <4>.fud</4> van en inglés, y el español es su traducción. <5>i18nMeta</5> nombra las <6><meta></6> de Open Graph y Twitter, lo que enseña un enlace compartido, para que también se traduzcan. Las otras tres líneas las verás en los pasos 4 y 5.",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. The command installs <1>@fudic/i18n</1> and writes <2>\"locales\": [\"en\", \"es\"]</2> into <3>fudic.json</3>. The order matters. The first one is the language you write the code in, so the texts in your <4>.fud</4> files are in English, and Spanish is their translation. <5>i18nMeta</5> names the Open Graph and Twitter <6><meta></6> tags, what a shared link shows, so that they are translated too. You will see the other three lines in steps 4 and 5.",
+      "where": "src/routes/two-languages.fud",
+      "at": 19
+    },
+    "a87c4991": {
+      "source": "Tu app en dos idiomas · Tutoriales de Fudic",
+      "translation": "Your app in two languages · Fudic tutorials",
+      "where": "src/routes/two-languages.fud",
+      "at": 0
+    },
+    "e08cfa4c": {
+      "source": "Añade un segundo idioma a una app de Fudic con fudic add i18n, extrae sus textos con fudic translate, tradúcelos en su catálogo y sirve cada idioma en su URL.",
+      "translation": "Add a second language to a Fudic app with fudic add i18n, extract its texts with fudic translate, translate them in its catalog, and serve each language at its own URL.",
+      "where": "src/routes/two-languages.fud",
+      "at": 1
+    },
+    "b3adb684": {
+      "source": "Una página en inglés y en español, sin marcar los textos que se traducen.",
+      "translation": "A page in English and Spanish, without marking the texts to translate.",
+      "where": "src/routes/two-languages.fud",
+      "at": 2
+    },
+    "73df1626": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/two-languages.fud",
+      "at": 3
+    },
+    "da47acd1": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/two-languages.fud",
+      "at": 4
+    },
+    "501e2cdf": {
+      "source": "1. Crea la app con dos idiomas",
+      "translation": "1. Create the app with two languages",
+      "where": "src/routes/two-languages.fud",
+      "at": 5
+    },
+    "b1520dc1": {
+      "source": "2. Escribe la página",
+      "translation": "2. Write the page",
+      "where": "src/routes/two-languages.fud",
+      "at": 6
+    },
+    "75f8a3c4": {
+      "source": "3. Extrae los textos y tradúcelos",
+      "translation": "3. Extract the texts and translate them",
+      "where": "src/routes/two-languages.fud",
+      "at": 7
+    },
+    "b45fce87": {
+      "source": "4. El idioma de la página",
+      "translation": "4. The page''s language",
+      "where": "src/routes/two-languages.fud",
+      "at": 8
+    },
+    "20ef3e81": {
+      "source": "5. Constrúyela y pruébala",
+      "translation": "5. Build it and try it",
+      "where": "src/routes/two-languages.fud",
+      "at": 9
+    },
+    "3f134d81": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/two-languages.fud",
+      "at": 10
+    },
+    "e6a38da5": {
+      "source": "Principiante",
+      "translation": "Beginner",
+      "where": "src/routes/two-languages.fud",
+      "at": 11
+    },
+    "f5712bc6": {
+      "source": "Internacionalización",
+      "translation": "Internationalization",
+      "where": "src/routes/two-languages.fud",
+      "at": 12
+    },
+    "eebd7dfd": {
+      "source": "Tu app en dos idiomas",
+      "translation": "Your app in two languages",
+      "where": "src/routes/two-languages.fud",
+      "at": 13
+    },
+    "0adc0366": {
+      "source": "Traduces una página al español sin marcar los textos que se traducen: Fudic saca los mensajes, tú escribes la traducción y cada idioma sale en su propia URL.",
+      "translation": "You translate a page into Spanish without marking the texts to translate: Fudic extracts the messages, you write the translation, and each language is served at its own URL.",
+      "where": "src/routes/two-languages.fud",
+      "at": 14
+    },
+    "773be6f2": {
+      "source": "Declarar los idiomas de la app con <0>fudic add i18n</0>.",
+      "translation": "Declare the app''s languages with <0>fudic add i18n</0>.",
+      "where": "src/routes/two-languages.fud",
+      "at": 15
+    },
+    "0078ff10": {
+      "source": "Extraer los textos con <0>fudic translate</0> y traducirlos en su catálogo.",
+      "translation": "Extract the texts with <0>fudic translate</0> and translate them in their catalog.",
+      "where": "src/routes/two-languages.fud",
+      "at": 16
+    },
+    "a4700ce9": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/two-languages.fud",
+      "at": 18
+    },
+    "4de28f8b": {
+      "source": "Escribe la portada como siempre, en inglés, sin marcar nada:",
+      "translation": "Write the home page as usual, in English, without marking anything:",
+      "where": "src/routes/two-languages.fud",
+      "at": 20
+    },
+    "f7cf6c2f": {
+      "source": "El nombre de la tienda lleva <0>translate=\"no\"</0>, el atributo estándar de HTML que dice que un trozo no se traduce. Es lo único que marcas.",
+      "translation": "The shop''s name carries <0>translate=\"no\"</0>, the standard HTML attribute that says a piece of text isn''t translated. It is the only thing you mark.",
+      "where": "src/routes/two-languages.fud",
+      "at": 21
+    },
+    "2d801815": {
+      "source": "Arranca el servidor:",
+      "translation": "Start the server:",
+      "where": "src/routes/two-languages.fud",
+      "at": 22
+    },
+    "10e2c02f": {
+      "source": "Abre <0>http://localhost:5173/</0>. El navegador acaba en <1>/en/</1> o en <2>/es/</2>, según el idioma que tenga configurado. Con dos idiomas, cada página existe una vez por idioma, bajo su prefijo, y la dirección sin prefijo redirige a la que mejor encaja. Cambia a mano a <3>/es/</3>: la página sigue en inglés, porque aún no hay nada traducido.",
+      "translation": "Open <0>http://localhost:5173/</0>. The browser ends up at <1>/en/</1> or <2>/es/</2>, depending on its configured language. With two languages, each page exists once per language, under its prefix, and the address without a prefix redirects to the one that fits best. Switch by hand to <3>/es/</3>: the page is still in English, because nothing is translated yet.",
+      "where": "src/routes/two-languages.fud",
+      "at": 23
+    },
+    "d4adf08e": {
+      "source": "Con el servidor en marcha, abre otra terminal y ejecuta:",
+      "translation": "With the server running, open another terminal and run:",
+      "where": "src/routes/two-languages.fud",
+      "at": 24
+    },
+    "92b773b8": {
+      "source": "Primero avisa con un <0>FUD1022</0> por cada mensaje que aún no tiene traducción al español. Después escribe los catálogos y hace el recuento:",
+      "translation": "First it warns with a <0>FUD1022</0> for each message that has no Spanish translation yet. Then it writes the catalogs and prints the count:",
+      "where": "src/routes/two-languages.fud",
+      "at": 25
+    },
+    "970f4dbd": {
+      "source": "Ha encontrado cuatro mensajes: el título, el encabezado, la frase y el <0>placeholder</0>. Todo lo que la página pinta como texto se traduce solo, y también los atributos que lee una persona, como <1>placeholder</1>, <2>title</2>, <3>alt</3> o <4>aria-label</4>. «Sunrise Coffee» no está, porque va bajo <5>translate=\"no\"</5>: Fudic no lo extrae, y los traductores del navegador, que respetan el mismo atributo, tampoco lo tocan. El catálogo de inglés ya viene relleno, porque es el idioma del código. El de español trae cada mensaje sin traducir. Así llega la frase:",
+      "translation": "It found four messages: the title, the heading, the sentence and the <0>placeholder</0>. Everything the page renders as text is translated automatically, and so are the attributes a person reads, like <1>placeholder</1>, <2>title</2>, <3>alt</3> or <4>aria-label</4>. \"Sunrise Coffee\" isn''t there, because it is under <5>translate=\"no\"</5>: Fudic doesn''t extract it, and browser translators, which respect the same attribute, don''t touch it either. The English catalog comes already filled in, because it is the language of the code. The Spanish one has each message untranslated. This is how the sentence arrives:",
+      "where": "src/routes/two-languages.fud",
+      "at": 26
+    },
+    "5b923d92": {
+      "source": "Es una sola frase, con el <0><b></0> convertido en <1>'<'0>…'<'/0></1> y la expresión en el hueco <2>'{'name'}'</2>, para que la traducción pueda moverlos de sitio. Añade a cada mensaje un campo <3>translation</3>, lo único que se edita:",
+      "translation": "It is a single sentence, with the <0><b></0> turned into <1>'<'0>…'<'/0></1> and the expression into the hole <2>'{'name'}'</2>, so that the translation can move them around. Add a <3>translation</3> field to each message, the only thing you edit:",
+      "where": "src/routes/two-languages.fud",
+      "at": 27
+    },
+    "4ca14d75": {
+      "source": "Guarda el catálogo. <0>/es/</0> se recarga sola, y ya sale en español:",
+      "translation": "Save the catalog. <0>/es/</0> reloads by itself, and it now appears in Spanish:",
+      "where": "src/routes/two-languages.fud",
+      "at": 28
+    },
+    "3e874968": {
+      "source": "El cuadro de búsqueda dice «Busca en la tienda», y el nombre de la tienda sigue igual. A partir de ahora, cada cambio que guardes en el catálogo recarga la página. Si vuelves a ejecutar <0>npx fudic translate</0>, el recuento confirma que no falta nada:",
+      "translation": "The search box says \"Busca en la tienda\", and the shop''s name stays the same. From now on, every change you save in the catalog reloads the page. If you run <0>npx fudic translate</0> again, the count confirms that nothing is missing:",
+      "where": "src/routes/two-languages.fud",
+      "at": 29
+    },
+    "a041b3f2": {
+      "source": "El formato del catálogo, y qué pasa cuando un texto cambia, están en <0>Los catálogos</0>.",
+      "translation": "The catalog format, and what happens when a text changes, are covered in <0>Catalogs</0>.",
+      "where": "src/routes/two-languages.fud",
+      "at": 30
+    },
+    "516c5576": {
+      "source": "Mira el código fuente de <0>/es/</0>. Fudic ha escrito el idioma de la página en el <1><html></1>, y en el <2><head></2> un enlace a sí misma y uno a cada una de las otras versiones:",
+      "translation": "Look at the page source of <0>/es/</0>. Fudic has written the page''s language on the <1><html></1>, and in the <2><head></2> a link to itself and one to each of the other versions:",
+      "where": "src/routes/two-languages.fud",
+      "at": 31
+    },
+    "80c3569e": {
+      "source": "En <0>/en/</0>, el mismo layout sale con <1>lang=\"en\"</1>. Lo que escribe el layout manda, por eso <2>fudic add i18n</2> le quitó el <3>lang=\"en\"</3> que traía de <4>fudic new</4>: con él, <5>/es/</5> diría que está en inglés, y el lector de pantalla leería el español con la voz inglesa. Los enlaces sirven para que un buscador enseñe a cada persona la versión de su idioma. Los prefijos, los enlaces y el selector de idioma están en <6>Idiomas y URLs</6>.",
+      "translation": "On <0>/en/</0>, the same layout comes out with <1>lang=\"en\"</1>. What the layout writes takes precedence, which is why <2>fudic add i18n</2> removed the <3>lang=\"en\"</3> it came with from <4>fudic new</4>: with it, <5>/es/</5> would claim to be in English, and the screen reader would read the Spanish with an English voice. The links let a search engine show each person the version in their language. The prefixes, the links and the language switcher are covered in <6>Languages and URLs</6>.",
+      "where": "src/routes/two-languages.fud",
+      "at": 32
+    },
+    "b8b42485": {
+      "source": "Entre lo que escribe en <0>dist/</0> están las dos versiones de la página, y una tercera sin prefijo:",
+      "translation": "Among what it writes to <0>dist/</0> are the two versions of the page, and a third one without a prefix:",
+      "where": "src/routes/two-languages.fud",
+      "at": 33
+    },
+    "32330fdc": {
+      "source": "En una página estática no hay servidor que mire el idioma del navegador, así que <0>dist/index.html</0> lleva siempre al primero de la lista, <1>/en/</1>.",
+      "translation": "A static page has no server to look at the browser''s language, so <0>dist/index.html</0> always leads to the first one in the list, <1>/en/</1>.",
+      "where": "src/routes/two-languages.fud",
+      "at": 34
+    },
+    "dd0f04e7": {
+      "source": "En <0>fudic dev</0>, los enlaces del paso anterior salían del origen de cada petición. Una página que se genera al construir no tiene petición, así que el build los escribe sobre el <1>site</1> de <2>fudic.json</2>, el que puso <3>fudic add i18n</3>: en <4>dist/es/index.html</4> dicen <5>https://example.com/es/</5>. Antes de publicar, cámbialo por tu dominio.",
+      "translation": "In <0>fudic dev</0>, the links from the previous step came from each request''s origin. A page generated at build time has no request, so the build writes them from the <1>site</1> in <2>fudic.json</2>, the one <3>fudic add i18n</3> set: in <4>dist/es/index.html</4> they say <5>https://example.com/es/</5>. Before you deploy, change it to your own domain.",
+      "where": "src/routes/two-languages.fud",
+      "at": 35
+    },
+    "d3758497": {
+      "source": "Falta el test del español. El de <0>fudic new</0>, que <1>fudic add i18n</1> pasó a <2>/en/</2>, solo mira que la portada responde. <3>/</3> ya no es una página, solo una redirección: <4>visit(''/'')</4> diría <5>visit(''/''): redirected with 302 to /en/ — visit that URL instead</5>. Cámbialo por uno que visite cada idioma y mire su título:",
+      "translation": "The Spanish test is missing. The one from <0>fudic new</0>, which <1>fudic add i18n</1> moved to <2>/en/</2>, only checks that the home page responds. <3>/</3> is no longer a page, just a redirect: <4>visit(''/'')</4> would say <5>visit(''/''): redirected with 302 to /en/ — visit that URL instead</5>. Replace it with one that visits each language and checks its title:",
+      "where": "src/routes/two-languages.fud",
+      "at": 36
+    },
+    "fcc8347f": {
+      "source": "<0>npx fudic test</0> pasa. Por qué Fudic traduce al compilar, y no mientras pinta como React, Vue o Angular, está en <1>Traducir una app</1>.",
+      "translation": "<0>npx fudic test</0> passes. Why Fudic translates at compile time, and not while rendering like React, Vue or Angular, is covered in <1>Translating an app</1>.",
+      "where": "src/routes/two-languages.fud",
+      "at": 37
+    },
+    "e7e32ba1": {
+      "source": "El proyecto terminado está en <0>la solución de Tu app en dos idiomas, en GitHub</0>. Compara tu catálogo de español y tu <1>fudic.json</1> con los suyos.",
+      "translation": "The finished project is in <0>the solution to Your app in two languages on GitHub</0>. Compare your Spanish catalog and your <1>fudic.json</1> with the ones in the solution.",
+      "where": "src/routes/two-languages.fud",
+      "at": 38
+    },
+    "819bd15e": {
+      "source": "Proveedores en el servidor, por petición",
+      "translation": "Providers on the server, per request",
+      "where": "src/routes/two-languages.fud",
+      "at": 39
+    },
+    "c4f2e3b7": {
+      "source": "URLs con idioma y un selector",
+      "translation": "Language URLs and a language picker",
+      "where": "src/routes/two-languages.fud",
+      "at": 40
+    }
+  }
+}

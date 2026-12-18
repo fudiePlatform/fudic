@@ -1,0 +1,106 @@
+{
+  "routes/tools/symbols.fud": {
+    "3e4f7359": {
+      "source": "fudic_symbols · Fudic",
+      "translation": "fudic_symbols · Fudic",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 0
+    },
+    "6a429131": {
+      "source": "fudic_symbols, la herramienta del MCP de Fudic: rutas, componentes, tipos, funciones, middlewares, pipes y tokens. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_symbols, a tool of the Fudic MCP: routes, components, types, functions, middlewares, pipes and tokens. Its arguments and a real call with its response.",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 1
+    },
+    "8ee7b1bc": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 2
+    },
+    "4941540f": {
+      "source": "Argumentos",
+      "translation": "Arguments",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 3
+    },
+    "88a7c69d": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 4
+    },
+    "78681a31": {
+      "source": "fudic_symbols",
+      "translation": "fudic_symbols",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 5
+    },
+    "c49d5e49": {
+      "source": "<0>fudic_symbols</0> lista lo que tiene el proyecto y sus librerías: rutas, componentes, tipos, funciones, middlewares, pipes y tokens, cada uno con dónde está y su documentación. Una función sale <1>connected</1> si su handler está escrito y <2>missing</2> si no.",
+      "translation": "<0>fudic_symbols</0> lists what the project and its libraries contain: routes, components, types, functions, middlewares, pipes and tokens, each with where it lives and its documentation. A function shows as <1>connected</1> if its handler is written and as <2>missing</2> if not.",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 6
+    },
+    "a342679c": {
+      "source": "Argumento",
+      "translation": "Argument",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 7
+    },
+    "9c1ff010": {
+      "source": "Tipo",
+      "translation": "Type",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 8
+    },
+    "8aef1b6b": {
+      "source": "Qué es",
+      "translation": "What it is",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 9
+    },
+    "5a2152f7": {
+      "source": "kind",
+      "translation": "kind",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 10
+    },
+    "2d95b043": {
+      "source": "opcional",
+      "translation": "optional",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 11
+    },
+    "a35d897e": {
+      "source": "<0>routes</0>, <1>components</1>, <2>types</2>, <3>functions</3>, <4>middlewares</4>, <5>pipes</5>, <6>tokens</6>",
+      "translation": "<0>routes</0>, <1>components</1>, <2>types</2>, <3>functions</3>, <4>middlewares</4>, <5>pipes</5>, <6>tokens</6>",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 12
+    },
+    "286019a7": {
+      "source": "Un solo tipo. Sin él, todos.",
+      "translation": "A single kind. Without it, all of them.",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 13
+    },
+    "cbc3a725": {
+      "source": "Antes de escribir estilos, el modelo pide <0>'{' \"kind\": \"tokens\" '}'</0> y usa solo esos nombres.",
+      "translation": "Before writing styles, the model asks for <0>'{' \"kind\": \"tokens\" '}'</0> and uses only those names.",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 14
+    },
+    "b83c62a5": {
+      "source": "fudic_format",
+      "translation": "fudic_format",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 15
+    },
+    "1d9a6086": {
+      "source": "fudic_describe",
+      "translation": "fudic_describe",
+      "where": "src/routes/tools/symbols.fud",
+      "at": 16
+    }
+  }
+}

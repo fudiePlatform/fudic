@@ -4,13 +4,13 @@
       "source": "HSTS",
       "translation": "HSTS",
       "where": "src/routes/index.fud",
-      "at": 63
+      "at": 61
     },
     "96952533": {
       "source": "Una web ajena no puede llamar a tus funciones de servidor con las cookies del usuario. Lo pone <0>fudic add http</0>.",
       "translation": "Una web ajena no puede llamar a tus funciones de servidor con las cookies del usuario. Lo pone <0>fudic add http</0>.",
       "where": "src/routes/index.fud",
-      "at": 66
+      "at": 64
     },
     "d82bc3e2": {
       "source": "Fudic: lo que aprendes es la web, no Fudic",
@@ -144,329 +144,317 @@
       "where": "src/routes/index.fud",
       "at": 21
     },
-    "c735382e": {
-      "source": "<0>@code</0> '{'\n  <1>import</1> '{' signal '}' <2>from</2> <3>\"@fudic/core\"</3>;\n\n  <4>const</4> n = signal(<5>0</5>);\n  <6>function</6> inc() '{' n.set(n() + <7>1</7>); '}'\n'}'\n\n<head>\n  <style>output '{' min-inline-size: 2ch; '}'</style>\n</head>\n\n<myapp-counter>\n  <template shadowrootmode=<8>\"open\"</8>>\n    <button <9>@click</9>=<10>@inc</10>>+1</button>\n    <output><11>@n()</11></output>\n  </template>\n</myapp-counter>",
-      "translation": "<0>@code</0> '{'\n  <1>import</1> '{' signal '}' <2>from</2> <3>\"@fudic/core\"</3>;\n\n  <4>const</4> n = signal(<5>0</5>);\n  <6>function</6> inc() '{' n.set(n() + <7>1</7>); '}'\n'}'\n\n<head>\n  <style>output '{' min-inline-size: 2ch; '}'</style>\n</head>\n\n<myapp-counter>\n  <template shadowrootmode=<8>\"open\"</8>>\n    <button <9>@click</9>=<10>@inc</10>>+1</button>\n    <output><11>@n()</11></output>\n  </template>\n</myapp-counter>",
-      "where": "src/routes/index.fud",
-      "at": 22
-    },
     "f0c5a228": {
       "source": "GET /",
       "translation": "GET /",
       "where": "src/routes/index.fud",
-      "at": 23
+      "at": 22
     },
     "b219513e": {
       "source": "Pintado sin JavaScript",
       "translation": "Pintado sin JavaScript",
       "where": "src/routes/index.fud",
-      "at": 24
-    },
-    "f8124493": {
-      "source": "<myapp-counter>\n  <template shadowrootmode=<0>\"open\"</0>\n            shadowrootadoptedstylesheets=<1>\"base myapp-counter\"</1>>\n    <button>+1</button>\n    <output>0</output>\n  </template>\n</myapp-counter>\n\n<2><!-- Simplified. The counter comes alive\n     on the first click. --></2>",
-      "translation": "<myapp-counter>\n  <template shadowrootmode=<0>\"open\"</0>\n            shadowrootadoptedstylesheets=<1>\"base myapp-counter\"</1>>\n    <button>+1</button>\n    <output>0</output>\n  </template>\n</myapp-counter>\n\n<2><!-- Simplified. The counter comes alive\n     on the first click. --></2>",
-      "where": "src/routes/index.fud",
-      "at": 25
+      "at": 23
     },
     "dde7ae59": {
       "source": "HTML ya pintado",
       "translation": "HTML ya pintado",
       "where": "src/routes/index.fud",
-      "at": 26
+      "at": 24
     },
     "890ac893": {
       "source": "El servidor pinta cada componente con Declarative Shadow DOM, un estándar: se ve antes de que cargue nada.",
       "translation": "El servidor pinta cada componente con Declarative Shadow DOM, un estándar: se ve antes de que cargue nada.",
       "where": "src/routes/index.fud",
-      "at": 27
+      "at": 25
     },
     "cd3bdd0f": {
       "source": "JavaScript solo donde hace falta",
       "translation": "JavaScript solo donde hace falta",
       "where": "src/routes/index.fud",
-      "at": 28
+      "at": 26
     },
     "374207b4": {
       "source": "Un componente sin estado ni eventos se queda en HTML y CSS. El resto se activa con el primer clic.",
       "translation": "Un componente sin estado ni eventos se queda en HTML y CSS. El resto se activa con el primer clic.",
       "where": "src/routes/index.fud",
-      "at": 29
+      "at": 27
     },
     "69400a5c": {
       "source": "Ningún clic se pierde",
       "translation": "Ningún clic se pierde",
       "where": "src/routes/index.fud",
-      "at": 30
+      "at": 28
     },
     "e5b00209": {
       "source": "Lo que pulsas mientras el código llega se guarda y se repite.",
       "translation": "Lo que pulsas mientras el código llega se guarda y se repite.",
       "where": "src/routes/index.fud",
-      "at": 31
+      "at": 29
     },
     "86c545fa": {
       "source": "Solo el CSS que usas",
       "translation": "Solo el CSS que usas",
       "where": "src/routes/index.fud",
-      "at": 32
+      "at": 30
     },
     "a7be82b2": {
       "source": "Cada página recibe las reglas que de verdad pinta.",
       "translation": "Cada página recibe las reglas que de verdad pinta.",
       "where": "src/routes/index.fud",
-      "at": 33
+      "at": 31
     },
     "4e7c3f89": {
       "source": "¿Vienes de React, Angular, Vue o Web Components? <0>Cada concepto, traducido a Fudic</0>.",
       "translation": "¿Vienes de React, Angular, Vue o Web Components? <0>Cada concepto, traducido a Fudic</0>.",
       "where": "src/routes/index.fud",
-      "at": 34
+      "at": 32
     },
     "0eff4a7b": {
       "source": "Hecho para escribirse con un LLM.",
       "translation": "Hecho para escribirse con un LLM.",
       "where": "src/routes/index.fud",
-      "at": 35
+      "at": 33
     },
     "910b6883": {
       "source": "Ningún modelo conoce Fudic, y no le hace falta: casi todo es la web que ya conoce, y el resto se lo enseña el MCP.",
       "translation": "Ningún modelo conoce Fudic, y no le hace falta: casi todo es la web que ya conoce, y el resto se lo enseña el MCP.",
       "where": "src/routes/index.fud",
-      "at": 36
+      "at": 34
     },
     "9bd12e95": {
       "source": "fudic_guide",
       "translation": "fudic_guide",
       "where": "src/routes/index.fud",
-      "at": 37
+      "at": 35
     },
     "cba3ca5e": {
       "source": "No escribe de memoria",
       "translation": "No escribe de memoria",
       "where": "src/routes/index.fud",
-      "at": 38
+      "at": 36
     },
     "1b0cdf8b": {
       "source": "Lee la guía de tu versión de Fudic antes de escribir, en vez de imitar lo que vio en otros frameworks.",
       "translation": "Lee la guía de tu versión de Fudic antes de escribir, en vez de imitar lo que vio en otros frameworks.",
       "where": "src/routes/index.fud",
-      "at": 39
+      "at": 37
     },
     "487524f2": {
       "source": "fudic_check",
       "translation": "fudic_check",
       "where": "src/routes/index.fud",
-      "at": 40
+      "at": 38
     },
     "ce3effc6": {
       "source": "Lo comprueba con tu compilador",
       "translation": "Lo comprueba con tu compilador",
       "where": "src/routes/index.fud",
-      "at": 41
+      "at": 39
     },
     "83edb1f3": {
       "source": "Cada cambio pasa por el mismo compilador que tu build, y el modelo corrige cada error antes de seguir.",
       "translation": "Cada cambio pasa por el mismo compilador que tu build, y el modelo corrige cada error antes de seguir.",
       "where": "src/routes/index.fud",
-      "at": 42
+      "at": 40
     },
     "59173aa5": {
       "source": ".fudspec",
       "translation": ".fudspec",
       "where": "src/routes/index.fud",
-      "at": 43
+      "at": 41
     },
     "4a62eedd": {
       "source": "Lo demuestra, y tú decides",
       "translation": "Lo demuestra, y tú decides",
       "where": "src/routes/index.fud",
-      "at": 44
+      "at": 42
     },
     "81aba2af": {
       "source": "Criterios de aceptación que se ejecutan en un navegador de verdad. Nada queda aprobado hasta que lo dices tú.",
       "translation": "Criterios de aceptación que se ejecutan en un navegador de verdad. Nada queda aprobado hasta que lo dices tú.",
       "where": "src/routes/index.fud",
-      "at": 45
+      "at": 43
     },
     "c47601f8": {
       "source": "Claude Code, Copilot, Cursor, Codex, Gemini CLI, Windsurf, Antigravity: cualquier agente con MCP. <0>Trabajar con el MCP</0>.",
       "translation": "Claude Code, Copilot, Cursor, Codex, Gemini CLI, Windsurf, Antigravity: cualquier agente con MCP. <0>Trabajar con el MCP</0>.",
       "where": "src/routes/index.fud",
-      "at": 46
+      "at": 44
     },
     "f3587a72": {
       "source": "100 en los cuatro. También en móvil.",
       "translation": "100 en los cuatro. También en móvil.",
       "where": "src/routes/index.fud",
-      "at": 47
+      "at": 45
     },
     "e72274a6": {
       "source": "Rendimiento",
       "translation": "Rendimiento",
       "where": "src/routes/index.fud",
-      "at": 48
+      "at": 46
     },
     "5fbc8e70": {
       "source": "Accesibilidad",
       "translation": "Accesibilidad",
       "where": "src/routes/index.fud",
-      "at": 49
+      "at": 47
     },
     "da16692c": {
       "source": "Buenas prácticas",
       "translation": "Buenas prácticas",
       "where": "src/routes/index.fud",
-      "at": 50
+      "at": 48
     },
     "e53e1664": {
       "source": "SEO",
       "translation": "SEO",
       "where": "src/routes/index.fud",
-      "at": 51
+      "at": 49
     },
     "1f35d13d": {
       "source": "Medido con Lighthouse en todas las páginas de esta web, en móvil y en escritorio. En móvil, con el HTML comprimido, como lo sirve cualquier hosting. <0>Cómo se mide y qué movió la nota</0>.",
       "translation": "Medido con Lighthouse en todas las páginas de esta web, en móvil y en escritorio. En móvil, con el HTML comprimido, como lo sirve cualquier hosting. <0>Cómo se mide y qué movió la nota</0>.",
       "where": "src/routes/index.fud",
-      "at": 52
+      "at": 50
     },
     "141eee27": {
       "source": "Segura antes de tu primera línea.",
       "translation": "Segura antes de tu primera línea.",
       "where": "src/routes/index.fud",
-      "at": 53
+      "at": 51
     },
     "b6ad3187": {
       "source": "<0>fudic new</0> deja puestas las protecciones estándar del navegador, y el editor te avisa si debilitas una.",
       "translation": "<0>fudic new</0> deja puestas las protecciones estándar del navegador, y el editor te avisa si debilitas una.",
       "where": "src/routes/index.fud",
-      "at": 54
+      "at": 52
     },
     "a52db2e0": {
       "source": "Content Security Policy con nonce",
       "translation": "Content Security Policy con nonce",
       "where": "src/routes/index.fud",
-      "at": 55
+      "at": 53
     },
     "a6c243b1": {
       "source": "Un script que alguien consiga colar no se ejecuta.",
       "translation": "Un script que alguien consiga colar no se ejecuta.",
       "where": "src/routes/index.fud",
-      "at": 56
+      "at": 54
     },
     "eb37982b": {
       "source": "Trusted Types",
       "translation": "Trusted Types",
       "where": "src/routes/index.fud",
-      "at": 57
+      "at": 55
     },
     "17e2cbd8": {
       "source": "El navegador rechaza el HTML que no pasa por una política.",
       "translation": "El navegador rechaza el HTML que no pasa por una política.",
       "where": "src/routes/index.fud",
-      "at": 58
+      "at": 56
     },
     "989f363f": {
       "source": "Cookie de sesión <0>HttpOnly</0>",
       "translation": "Cookie de sesión <0>HttpOnly</0>",
       "where": "src/routes/index.fud",
-      "at": 59
+      "at": 57
     },
     "dd9faec2": {
       "source": "Con <0>Secure</0> y <1>SameSite</1>: un script inyectado no tiene qué robar.",
       "translation": "Con <0>Secure</0> y <1>SameSite</1>: un script inyectado no tiene qué robar.",
       "where": "src/routes/index.fud",
-      "at": 60
+      "at": 58
     },
     "784f90ee": {
       "source": "<0>frame-ancestors</0> y COOP",
       "translation": "<0>frame-ancestors</0> y COOP",
       "where": "src/routes/index.fud",
-      "at": 61
+      "at": 59
     },
     "e9eac5bd": {
       "source": "Nadie mete tu página dentro de otra.",
       "translation": "Nadie mete tu página dentro de otra.",
       "where": "src/routes/index.fud",
-      "at": 62
+      "at": 60
     },
     "84ebc2a9": {
       "source": "El navegador entra siempre por HTTPS.",
       "translation": "El navegador entra siempre por HTTPS.",
       "where": "src/routes/index.fud",
-      "at": 64
+      "at": 62
     },
     "8677aade": {
       "source": "CSRF, en las funciones de servidor",
       "translation": "CSRF, en las funciones de servidor",
       "where": "src/routes/index.fud",
-      "at": 65
+      "at": 63
     },
     "9ebd01be": {
       "source": "<0>Lo que trae de serie, ataque por ataque</0>.",
       "translation": "<0>Lo que trae de serie, ataque por ataque</0>.",
       "where": "src/routes/index.fud",
-      "at": 67
+      "at": 65
     },
     "900389d5": {
       "source": "En camino",
       "translation": "En camino",
       "where": "src/routes/index.fud",
-      "at": 68
+      "at": 66
     },
     "92fa705b": {
       "source": "Una vista, el backend que ya tienes.",
       "translation": "Una vista, el backend que ya tienes.",
       "where": "src/routes/index.fud",
-      "at": 69
+      "at": 67
     },
     "af74aa7a": {
       "source": "La vista de un <0>.fud</0> solo admite lo que se traduce a otros lenguajes con el mismo resultado. Hoy se pinta en Node. El siguiente paso es pintarla en tu servidor de siempre, con su interfaz generada desde el contrato, y sin Node.",
       "translation": "La vista de un <0>.fud</0> solo admite lo que se traduce a otros lenguajes con el mismo resultado. Hoy se pinta en Node. El siguiente paso es pintarla en tu servidor de siempre, con su interfaz generada desde el contrato, y sin Node.",
       "where": "src/routes/index.fud",
-      "at": 70
+      "at": 68
     },
     "1952884f": {
       "source": "Lenguajes de servidor",
       "translation": "Lenguajes de servidor",
       "where": "src/routes/index.fud",
-      "at": 71
+      "at": 69
     },
     "45f34e3e": {
       "source": "TypeScript <0>· hoy</0>",
       "translation": "TypeScript <0>· hoy</0>",
       "where": "src/routes/index.fud",
-      "at": 72
+      "at": 70
     },
     "347452c7": {
       "source": "C#",
       "translation": "C#",
       "where": "src/routes/index.fud",
-      "at": 73
+      "at": 71
     },
     "625b610c": {
       "source": "Java",
       "translation": "Java",
       "where": "src/routes/index.fud",
-      "at": 74
+      "at": 72
     },
     "2d64eed8": {
       "source": "Go",
       "translation": "Go",
       "where": "src/routes/index.fud",
-      "at": 75
+      "at": 73
     },
     "48469e88": {
       "source": "Rust",
       "translation": "Rust",
       "where": "src/routes/index.fud",
-      "at": 76
+      "at": 74
     },
     "a917b7eb": {
       "source": "Python",
       "translation": "Python",
       "where": "src/routes/index.fud",
-      "at": 77
+      "at": 75
     }
   }
 }

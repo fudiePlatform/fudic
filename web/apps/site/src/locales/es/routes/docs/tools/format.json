@@ -72,89 +72,77 @@
       "where": "src/routes/docs/tools/format.fud",
       "at": 11
     },
-    "a465cd66": {
-      "source": "<head>\n<style>\n:host'{'display:block'}'\n  ul'{'margin:0;padding:0'}'\n</style>\n</head>\n<shop-cart>\n<template shadowrootmode=\"open\">\n<ul>\n@foreach (const item of items) '{'\n<li class=''line''>@item.name <span>@item.price</span></li>\n'}'\n</ul>\n@if (items.length===0) '{'<p>Empty cart</p>'}'\n</template>\n</shop-cart>\n@code '{'\nlet items:'{'name:string,price:number'}'[]=[]\n'}'",
-      "translation": "<head>\n<style>\n:host'{'display:block'}'\n  ul'{'margin:0;padding:0'}'\n</style>\n</head>\n<shop-cart>\n<template shadowrootmode=\"open\">\n<ul>\n@foreach (const item of items) '{'\n<li class=''line''>@item.name <span>@item.price</span></li>\n'}'\n</ul>\n@if (items.length===0) '{'<p>Empty cart</p>'}'\n</template>\n</shop-cart>\n@code '{'\nlet items:'{'name:string,price:number'}'[]=[]\n'}'",
-      "where": "src/routes/docs/tools/format.fud",
-      "at": 12
-    },
     "90d55cd5": {
       "source": "Después de <0>fudic fmt</0>:",
       "translation": "Después de <0>fudic fmt</0>:",
       "where": "src/routes/docs/tools/format.fud",
-      "at": 13
-    },
-    "0ad29500": {
-      "source": "<head>\n  <style>\n    :host '{'\n      display: block;\n    '}'\n    ul '{'\n      margin: 0;\n      padding: 0;\n    '}'\n  </style>\n</head>\n<shop-cart>\n  <template shadowrootmode=\"open\">\n    <ul>\n      @foreach (const item of items) '{'\n        <li class=\"line\">@item.name <span>@item.price</span></li>\n      '}'\n    </ul>\n    @if (items.length === 0) '{'<p>Empty cart</p>'}'\n  </template>\n</shop-cart>\n@code '{'\n  let items: '{' name: string; price: number '}'[] = [];\n'}'",
-      "translation": "<head>\n  <style>\n    :host '{'\n      display: block;\n    '}'\n    ul '{'\n      margin: 0;\n      padding: 0;\n    '}'\n  </style>\n</head>\n<shop-cart>\n  <template shadowrootmode=\"open\">\n    <ul>\n      @foreach (const item of items) '{'\n        <li class=\"line\">@item.name <span>@item.price</span></li>\n      '}'\n    </ul>\n    @if (items.length === 0) '{'<p>Empty cart</p>'}'\n  </template>\n</shop-cart>\n@code '{'\n  let items: '{' name: string; price: number '}'[] = [];\n'}'",
-      "where": "src/routes/docs/tools/format.fud",
-      "at": 14
+      "at": 12
     },
     "d1f4850d": {
       "source": "Sangra el markup y el contenido de cada bloque, ordena el CSS en una declaración por línea, pone comillas dobles en los atributos y formatea el TypeScript.",
       "translation": "Sangra el markup y el contenido de cada bloque, ordena el CSS en una declaración por línea, pone comillas dobles en los atributos y formatea el TypeScript.",
       "where": "src/routes/docs/tools/format.fud",
-      "at": 15
-    },
-    "220172e7": {
-      "source": "fudic fmt                 # everything under the folder you are in\nfudic fmt src/components  # only there\nfudic fmt --dry-run       # show the diff, write nothing",
-      "translation": "fudic fmt                 # everything under the folder you are in\nfudic fmt src/components  # only there\nfudic fmt --dry-run       # show the diff, write nothing",
-      "where": "src/routes/docs/tools/format.fud",
-      "at": 16
+      "at": 13
     },
     "d2258c73": {
       "source": "Cada opción se explica en <0>la página de <1>fudic fmt</1></0>. En el editor no hay nada que lanzar: la extensión formatea al guardar (<2>Escribir con el editor</2>).",
       "translation": "Cada opción se explica en <0>la página de <1>fudic fmt</1></0>. En el editor no hay nada que lanzar: la extensión formatea al guardar (<2>Escribir con el editor</2>).",
       "where": "src/routes/docs/tools/format.fud",
-      "at": 17
+      "at": 14
     },
     "84afcd95": {
       "source": "Con <0>--check</0> no escribe nada: dice qué ficheros están sin formatear y sale con código 1.",
       "translation": "Con <0>--check</0> no escribe nada: dice qué ficheros están sin formatear y sale con código 1.",
       "where": "src/routes/docs/tools/format.fud",
-      "at": 18
-    },
-    "646c34b6": {
-      "source": "fudic fmt src --check\n  would format  src/components/shop-cart/shop-cart.fud",
-      "translation": "fudic fmt src --check\n  would format  src/components/shop-cart/shop-cart.fud",
-      "where": "src/routes/docs/tools/format.fud",
-      "at": 19
+      "at": 15
     },
     "e8b5d8c6": {
       "source": "Si un fichero no se puede leer, sale con código 2, para distinguir «sin formatear» de «roto».",
       "translation": "Si un fichero no se puede leer, sale con código 2, para distinguir «sin formatear» de «roto».",
       "where": "src/routes/docs/tools/format.fud",
-      "at": 20
+      "at": 16
     },
     "d97d6e99": {
       "source": "Por defecto, líneas de hasta 100 columnas, dos espacios de sangría, comillas dobles y final de línea <0>lf</0>. En la terminal se cambian con <1>--print-width</1>, <2>--tab-width</2>, <3>--use-tabs</3>, <4>--quote</4> y <5>--end-of-line</5>.",
       "translation": "Por defecto, líneas de hasta 100 columnas, dos espacios de sangría, comillas dobles y final de línea <0>lf</0>. En la terminal se cambian con <1>--print-width</1>, <2>--tab-width</2>, <3>--use-tabs</3>, <4>--quote</4> y <5>--end-of-line</5>.",
       "where": "src/routes/docs/tools/format.fud",
-      "at": 21
+      "at": 17
     },
     "49e039df": {
       "source": "En el editor, la sangría sale de sus ajustes, <0>editor.tabSize</0> y <1>editor.insertSpaces</1>, que la extensión pone a dos espacios para estos ficheros. El final de línea es el que ya usa el fichero.",
       "translation": "En el editor, la sangría sale de sus ajustes, <0>editor.tabSize</0> y <1>editor.insertSpaces</1>, que la extensión pone a dos espacios para estos ficheros. El final de línea es el que ya usa el fichero.",
       "where": "src/routes/docs/tools/format.fud",
-      "at": 22
+      "at": 18
     },
     "c9dd3b45": {
       "source": "El <0>.fudapi</0> y el <1>.fudspec</1> tienen una forma fija, sin opciones: se leen igual en cualquier proyecto.",
       "translation": "El <0>.fudapi</0> y el <1>.fudspec</1> tienen una forma fija, sin opciones: se leen igual en cualquier proyecto.",
       "where": "src/routes/docs/tools/format.fud",
-      "at": 23
+      "at": 19
     },
     "9da918d3": {
       "source": "Un fichero que no se puede leer no se formatea: se dice qué le pasa y se deja como está. Nunca se reescribe a partir de un árbol a medias.",
       "translation": "Un fichero que no se puede leer no se formatea: se dice qué le pasa y se deja como está. Nunca se reescribe a partir de un árbol a medias.",
       "where": "src/routes/docs/tools/format.fud",
-      "at": 24
+      "at": 20
     },
     "031f8b90": {
       "source": "Una expresión que no se puede leer, como un <0>@(…)</0> a medio escribir, se deja tal cual, y se formatea el resto del fichero.",
       "translation": "Una expresión que no se puede leer, como un <0>@(…)</0> a medio escribir, se deja tal cual, y se formatea el resto del fichero.",
       "where": "src/routes/docs/tools/format.fud",
-      "at": 25
+      "at": 21
+    },
+    "d16648c9": {
+      "source": "fudic history",
+      "translation": "fudic history",
+      "where": "src/routes/docs/tools/format.fud",
+      "at": 22
+    },
+    "6606a14d": {
+      "source": "La referencia",
+      "translation": "La referencia",
+      "where": "src/routes/docs/tools/format.fud",
+      "at": 23
     }
   }
 }

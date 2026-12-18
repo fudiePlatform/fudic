@@ -84,161 +84,155 @@
       "where": "src/routes/docs/styles.fud",
       "at": 13
     },
-    "efba624a": {
-      "source": "<head>\n  <style>\n    :host '{' display: block; '}'\n    .title '{' font-weight: 600; '}'\n  </style>\n</head>\n\n<myapp-card>\n  <template shadowrootmode=\"open\">\n    <p class=\"title\"><slot name=\"title\"></slot></p>\n    <slot></slot>\n  </template>\n</myapp-card>",
-      "translation": "<head>\n  <style>\n    :host '{' display: block; '}'\n    .title '{' font-weight: 600; '}'\n  </style>\n</head>\n\n<myapp-card>\n  <template shadowrootmode=\"open\">\n    <p class=\"title\"><slot name=\"title\"></slot></p>\n    <slot></slot>\n  </template>\n</myapp-card>",
-      "where": "src/routes/docs/styles.fud",
-      "at": 14
-    },
     "5ba5a969": {
       "source": "Ese <0>.title</0> solo afecta al componente, y ningún <1>.title</1> de la página le afecta a él. Lo consigue el <2>shadow DOM</2>: el <3><template shadowrootmode></3> crea un shadow root. El CSS de dentro no sale de él, y el de fuera no entra.",
       "translation": "Ese <0>.title</0> solo afecta al componente, y ningún <1>.title</1> de la página le afecta a él. Lo consigue el <2>shadow DOM</2>: el <3><template shadowrootmode></3> crea un shadow root. El CSS de dentro no sale de él, y el de fuera no entra.",
       "where": "src/routes/docs/styles.fud",
-      "at": 15
+      "at": 14
     },
     "7361990d": {
       "source": "El aislamiento tiene cinco excepciones, todas del estándar:",
       "translation": "El aislamiento tiene cinco excepciones, todas del estándar:",
       "where": "src/routes/docs/styles.fud",
-      "at": 16
+      "at": 15
     },
     "d4ca2145": {
       "source": "<0>La herencia.</0> <1>color</1>, <2>font-family</2> y las demás propiedades que se heredan pasan de la página al componente.",
       "translation": "<0>La herencia.</0> <1>color</1>, <2>font-family</2> y las demás propiedades que se heredan pasan de la página al componente.",
       "where": "src/routes/docs/styles.fud",
-      "at": 17
+      "at": 16
     },
     "5b7b7157": {
       "source": "<0>Las <1>custom properties</1></0> (<2>--name</2>) también se heredan. Son la forma de pasar colores y espacios a un componente.",
       "translation": "<0>Las <1>custom properties</1></0> (<2>--name</2>) también se heredan. Son la forma de pasar colores y espacios a un componente.",
       "where": "src/routes/docs/styles.fud",
-      "at": 18
+      "at": 17
     },
     "6cbb538d": {
       "source": "<0><1><2>:host</2></1></0> es, desde dentro, el propio tag del componente.",
       "translation": "<0><1><2>:host</2></1></0> es, desde dentro, el propio tag del componente.",
       "where": "src/routes/docs/styles.fud",
-      "at": 19
+      "at": 18
     },
     "cc2b9a38": {
       "source": "<0><1><2>::slotted()</2></1></0> estiliza, desde dentro, lo que la página pone en un <3><slot></3>.",
       "translation": "<0><1><2>::slotted()</2></1></0> estiliza, desde dentro, lo que la página pone en un <3><slot></3>.",
       "where": "src/routes/docs/styles.fud",
-      "at": 20
+      "at": 19
     },
     "e4c57775": {
       "source": "<0><1><2>::part()</2></1></0> estiliza, desde fuera, los elementos que el componente marca con <3>part</3>.",
       "translation": "<0><1><2>::part()</2></1></0> estiliza, desde fuera, los elementos que el componente marca con <3>part</3>.",
       "where": "src/routes/docs/styles.fud",
-      "at": 21
+      "at": 20
     },
     "8a952e04": {
       "source": "Este ejemplo usa dos de ellas. El componente marca su barra con <0>part=\"bar\"</0> y lee su ancho de <1>--progress</1>. La página le da forma con <2>::part()</2> y valor con <3>--progress</3>:",
       "translation": "Este ejemplo usa dos de ellas. El componente marca su barra con <0>part=\"bar\"</0> y lee su ancho de <1>--progress</1>. La página le da forma con <2>::part()</2> y valor con <3>--progress</3>:",
       "where": "src/routes/docs/styles.fud",
-      "at": 22
-    },
-    "ce9337de": {
-      "source": "<head>\n  <style>\n    myapp-progress::part(bar) '{' block-size: 4px; '}'\n  </style>\n</head>\n\n<myapp-progress style=\"--progress: 40%\"></myapp-progress>",
-      "translation": "<head>\n  <style>\n    myapp-progress::part(bar) '{' block-size: 4px; '}'\n  </style>\n</head>\n\n<myapp-progress style=\"--progress: 40%\"></myapp-progress>",
-      "where": "src/routes/docs/styles.fud",
-      "at": 23
+      "at": 21
     },
     "4b584388": {
       "source": "Si cada instancia llevara su CSS, cien tarjetas serían cien copias del mismo <0><style></0>. Fudic lo escribe una vez en el <1><head></1>, con un nombre, y cada instancia lo adopta por ese nombre:",
       "translation": "Si cada instancia llevara su CSS, cien tarjetas serían cien copias del mismo <0><style></0>. Fudic lo escribe una vez en el <1><head></1>, con un nombre, y cada instancia lo adopta por ese nombre:",
       "where": "src/routes/docs/styles.fud",
-      "at": 24
-    },
-    "8830f382": {
-      "source": "<head>\n  <style type=\"module\" specifier=\"myapp-card\">…</style>\n</head>\n\n<myapp-card>\n  <template shadowrootmode=\"open\" shadowrootadoptedstylesheets=\"myapp-card\">…</template>\n</myapp-card>\n<myapp-card>\n  <template shadowrootmode=\"open\" shadowrootadoptedstylesheets=\"myapp-card\">…</template>\n</myapp-card>",
-      "translation": "<head>\n  <style type=\"module\" specifier=\"myapp-card\">…</style>\n</head>\n\n<myapp-card>\n  <template shadowrootmode=\"open\" shadowrootadoptedstylesheets=\"myapp-card\">…</template>\n</myapp-card>\n<myapp-card>\n  <template shadowrootmode=\"open\" shadowrootadoptedstylesheets=\"myapp-card\">…</template>\n</myapp-card>",
-      "where": "src/routes/docs/styles.fud",
-      "at": 25
+      "at": 22
     },
     "c051cbfd": {
       "source": "El navegador parsea la hoja una vez y todas las instancias la comparten. El componente llega del servidor ya con su estilo, sin esperar a ninguna petición.",
       "translation": "El navegador parsea la hoja una vez y todas las instancias la comparten. El componente llega del servidor ya con su estilo, sin esperar a ninguna petición.",
       "where": "src/routes/docs/styles.fud",
-      "at": 26
+      "at": 23
     },
     "ca3c9965": {
       "source": "Esta es la pieza que el estándar aún no tiene, y Fudic la cubre con un polyfill: un script pequeño en el <0><head></0>.",
       "translation": "Esta es la pieza que el estándar aún no tiene, y Fudic la cubre con un polyfill: un script pequeño en el <0><head></0>.",
       "where": "src/routes/docs/styles.fud",
-      "at": 27
+      "at": 24
     },
     "f2dee2be": {
       "source": "El polyfill sigue la primera propuesta para compartir hojas sin JavaScript. Parte de los <0>módulos CSS</0>, estándar desde 2021 (<1>whatwg/html#4898</1>). En 2024, Microsoft propuso <2>declarar el módulo en la página</2> con <3>specifier</3> y adoptarlo con <4>shadowrootadoptedstylesheets</4>. Llevó la propuesta al WHATWG (<5>whatwg/html#10673</5>). Cuando el estándar quede definido, Fudic seguirá su forma, y cuando los navegadores lo traigan, quitará el polyfill.",
       "translation": "El polyfill sigue la primera propuesta para compartir hojas sin JavaScript. Parte de los <0>módulos CSS</0>, estándar desde 2021 (<1>whatwg/html#4898</1>). En 2024, Microsoft propuso <2>declarar el módulo en la página</2> con <3>specifier</3> y adoptarlo con <4>shadowrootadoptedstylesheets</4>. Llevó la propuesta al WHATWG (<5>whatwg/html#10673</5>). Cuando el estándar quede definido, Fudic seguirá su forma, y cuando los navegadores lo traigan, quitará el polyfill.",
       "where": "src/routes/docs/styles.fud",
-      "at": 28
+      "at": 25
     },
     "a23b00d5": {
       "source": "Si prefieres no usar el polyfill, <0>css: \"link\"</0> en <1>fudic.json</1> entrega cada hoja como un fichero, con un <2><link rel=\"stylesheet\"></2> estándar (<3>Cómo llega el CSS</3>).",
       "translation": "Si prefieres no usar el polyfill, <0>css: \"link\"</0> en <1>fudic.json</1> entrega cada hoja como un fichero, con un <2><link rel=\"stylesheet\"></2> estándar (<3>Cómo llega el CSS</3>).",
       "where": "src/routes/docs/styles.fud",
-      "at": 29
+      "at": 26
     },
     "ca3ee4a2": {
       "source": "El <0><style></0> no cambia",
       "translation": "El <0><style></0> no cambia",
       "where": "src/routes/docs/styles.fud",
-      "at": 30
+      "at": 27
     },
     "7abf65a1": {
       "source": "En el markup, la <0>@</0> abre una expresión. En el <1><style></1>, no: allí solo puede empezar una at-rule de CSS, como <2>@media</2>. Escribir una expresión es un error (<3><4>FUD0132</4></3>).",
       "translation": "En el markup, la <0>@</0> abre una expresión. En el <1><style></1>, no: allí solo puede empezar una at-rule de CSS, como <2>@media</2>. Escribir una expresión es un error (<3><4>FUD0132</4></3>).",
       "where": "src/routes/docs/styles.fud",
-      "at": 31
+      "at": 28
     },
     "050d9887": {
       "source": "Lo que cambia con el estado va en el markup: <0>class:</0> elige entre reglas que el <1><style></1> ya tiene (<2>Atributos y propiedades</2>). Como el CSS no cambia, Fudic sabe al compilar qué reglas usa cada página y envía solo esas (<3>Solo el CSS que se usa</3>).",
       "translation": "Lo que cambia con el estado va en el markup: <0>class:</0> elige entre reglas que el <1><style></1> ya tiene (<2>Atributos y propiedades</2>). Como el CSS no cambia, Fudic sabe al compilar qué reglas usa cada página y envía solo esas (<3>Solo el CSS que se usa</3>).",
       "where": "src/routes/docs/styles.fud",
-      "at": 32
+      "at": 29
     },
     "cc257d66": {
       "source": "El atributo <0>style</0>",
       "translation": "El atributo <0>style</0>",
       "where": "src/routes/docs/styles.fud",
-      "at": 33
+      "at": 30
     },
     "f99e286e": {
       "source": "El atributo <0>style</0> estándar funciona donde quieras y llega al navegador tal cual. Su mejor uso es dar un valor a una custom property en una instancia, como <1>--progress</1> en el ejemplo de arriba.",
       "translation": "El atributo <0>style</0> estándar funciona donde quieras y llega al navegador tal cual. Su mejor uso es dar un valor a una custom property en una instancia, como <1>--progress</1> en el ejemplo de arriba.",
       "where": "src/routes/docs/styles.fud",
-      "at": 34
+      "at": 31
     },
     "4a25aa45": {
       "source": "Ten en cuenta la <0>Content Security Policy</0>: el <1>page.headers</1> que crea <2>fudic new</2> permite los estilos en línea. Si quitas <3>''unsafe-inline''</3> de <4><5>style-src-attr</5></4>, el navegador ignora todo <6>style=\"…\"</6>.",
       "translation": "Ten en cuenta la <0>Content Security Policy</0>: el <1>page.headers</1> que crea <2>fudic new</2> permite los estilos en línea. Si quitas <3>''unsafe-inline''</3> de <4><5>style-src-attr</5></4>, el navegador ignora todo <6>style=\"…\"</6>.",
       "where": "src/routes/docs/styles.fud",
-      "at": 35
+      "at": 32
     },
     "e8b216a8": {
       "source": "<0>Usar shadow DOM</0>: el aislamiento.",
       "translation": "<0>Usar shadow DOM</0>: el aislamiento.",
       "where": "src/routes/docs/styles.fud",
-      "at": 36
+      "at": 33
     },
     "424d4da2": {
       "source": "<0>Custom properties</0>: los valores que cruzan el shadow root.",
       "translation": "<0>Custom properties</0>: los valores que cruzan el shadow root.",
       "where": "src/routes/docs/styles.fud",
-      "at": 37
+      "at": 34
     },
     "90222c17": {
       "source": "<0><1>exportparts</1></0>: las piezas de un componente dentro de otro.",
       "translation": "<0><1>exportparts</1></0>: las piezas de un componente dentro de otro.",
       "where": "src/routes/docs/styles.fud",
-      "at": 38
+      "at": 35
     },
     "396f9034": {
       "source": "<0><1>ShadowRoot.adoptedStyleSheets</1></0>: una hoja para muchos shadow roots.",
       "translation": "<0><1>ShadowRoot.adoptedStyleSheets</1></0>: una hoja para muchos shadow roots.",
       "where": "src/routes/docs/styles.fud",
-      "at": 39
+      "at": 36
+    },
+    "26c9b729": {
+      "source": "Hidratación",
+      "translation": "Hidratación",
+      "where": "src/routes/docs/styles.fud",
+      "at": 37
+    },
+    "9120f5a0": {
+      "source": "Hojas compartidas",
+      "translation": "Hojas compartidas",
+      "where": "src/routes/docs/styles.fud",
+      "at": 38
     }
   }
 }

@@ -1,0 +1,244 @@
+{
+  "routes/first-form.fud": {
+    "e924b66c": {
+      "source": "Un formulario con binding · Tutoriales de Fudic",
+      "translation": "Un formulario con binding · Tutoriales de Fudic",
+      "where": "src/routes/first-form.fud",
+      "at": 0
+    },
+    "1aa75089": {
+      "source": "Crea con fudic g form un formulario de contacto, declara sus campos y sus reglas en un .fudapi, enlázalo a un form estándar y pruébalo en el navegador y en un test.",
+      "translation": "Crea con fudic g form un formulario de contacto, declara sus campos y sus reglas en un .fudapi, enlázalo a un form estándar y pruébalo en el navegador y en un test.",
+      "where": "src/routes/first-form.fud",
+      "at": 1
+    },
+    "a5ac6eda": {
+      "source": "Tu primer formulario de Fudic: declarado una vez, enlazado a HTML estándar y probado.",
+      "translation": "Tu primer formulario de Fudic: declarado una vez, enlazado a HTML estándar y probado.",
+      "where": "src/routes/first-form.fud",
+      "at": 2
+    },
+    "a34b664a": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/first-form.fud",
+      "at": 3
+    },
+    "1935be48": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/first-form.fud",
+      "at": 4
+    },
+    "10b5407e": {
+      "source": "1. Crea la app y el formulario",
+      "translation": "1. Crea la app y el formulario",
+      "where": "src/routes/first-form.fud",
+      "at": 5
+    },
+    "7afdf3ce": {
+      "source": "2. Declara los campos",
+      "translation": "2. Declara los campos",
+      "where": "src/routes/first-form.fud",
+      "at": 6
+    },
+    "623bed38": {
+      "source": "3. Enlázalo a la página",
+      "translation": "3. Enlázalo a la página",
+      "where": "src/routes/first-form.fud",
+      "at": 7
+    },
+    "12291bae": {
+      "source": "4. Pruébalo en el navegador",
+      "translation": "4. Pruébalo en el navegador",
+      "where": "src/routes/first-form.fud",
+      "at": 8
+    },
+    "91d44dbf": {
+      "source": "5. Y en un test",
+      "translation": "5. Y en un test",
+      "where": "src/routes/first-form.fud",
+      "at": 9
+    },
+    "0e37c0f4": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/first-form.fud",
+      "at": 10
+    },
+    "03cf4e95": {
+      "source": "Principiante",
+      "translation": "Principiante",
+      "where": "src/routes/first-form.fud",
+      "at": 11
+    },
+    "b67eea44": {
+      "source": "Formularios",
+      "translation": "Formularios",
+      "where": "src/routes/first-form.fud",
+      "at": 12
+    },
+    "baebb86d": {
+      "source": "Un formulario con binding",
+      "translation": "Un formulario con binding",
+      "where": "src/routes/first-form.fud",
+      "at": 13
+    },
+    "0535d818": {
+      "source": "Creas un formulario de contacto con nombre y email: declaras sus campos y sus reglas una vez, lo enlazas a un <0><form></0> estándar y ves sus errores en el navegador y en un test.",
+      "translation": "Creas un formulario de contacto con nombre y email: declaras sus campos y sus reglas una vez, lo enlazas a un <0><form></0> estándar y ves sus errores en el navegador y en un test.",
+      "where": "src/routes/first-form.fud",
+      "at": 14
+    },
+    "20b02b75": {
+      "source": "Crear un formulario con <0>fudic g form</0> y declarar sus campos con sus reglas.",
+      "translation": "Crear un formulario con <0>fudic g form</0> y declarar sus campos con sus reglas.",
+      "where": "src/routes/first-form.fud",
+      "at": 15
+    },
+    "66b77a0f": {
+      "source": "Enlazarlo a la página con <0>control</0> y <1>error</1>.",
+      "translation": "Enlazarlo a la página con <0>control</0> y <1>error</1>.",
+      "where": "src/routes/first-form.fud",
+      "at": 16
+    },
+    "ada98128": {
+      "source": "Ver cuándo aparece cada error, y probar el formulario sin navegador.",
+      "translation": "Ver cuándo aparece cada error, y probar el formulario sin navegador.",
+      "where": "src/routes/first-form.fud",
+      "at": 17
+    },
+    "eed1cc98": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/first-form.fud",
+      "at": 18
+    },
+    "40afa682": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea el formulario en <1>src/forms/</1>, con su test, y añade a la app los dos paquetes que necesita: el de formularios y <2>@fudic/http</2>, del que depende.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea el formulario en <1>src/forms/</1>, con su test, y añade a la app los dos paquetes que necesita: el de formularios y <2>@fudic/http</2>, del que depende.",
+      "where": "src/routes/first-form.fud",
+      "at": 19
+    },
+    "e53960d3": {
+      "source": "Un formulario de Fudic no se escribe en la página: se declara en un <0>.fudapi</0>, y el navegador y el servidor lo construyen desde esa declaración. Cada campo lleva su tipo y su valor inicial, y debajo, sus reglas con el texto de su error. Sustituye el que ha creado la CLI por este:",
+      "translation": "Un formulario de Fudic no se escribe en la página: se declara en un <0>.fudapi</0>, y el navegador y el servidor lo construyen desde esa declaración. Cada campo lleva su tipo y su valor inicial, y debajo, sus reglas con el texto de su error. Sustituye el que ha creado la CLI por este:",
+      "where": "src/routes/first-form.fud",
+      "at": 20
+    },
+    "b5ae2839": {
+      "source": "<0><1>str = \"\"</1></0> es un texto que empieza vacío.",
+      "translation": "<0><1>str = \"\"</1></0> es un texto que empieza vacío.",
+      "where": "src/routes/first-form.fud",
+      "at": 21
+    },
+    "1a2751f5": {
+      "source": "<0><1>required</1></0> pide un valor, y <2><3>pattern email</3></2>, que el texto sea un email, con la misma regla que usa el navegador en un <4><input type=\"email\"></4>.",
+      "translation": "<0><1>required</1></0> pide un valor, y <2><3>pattern email</3></2>, que el texto sea un email, con la misma regla que usa el navegador en un <4><input type=\"email\"></4>.",
+      "where": "src/routes/first-form.fud",
+      "at": 22
+    },
+    "8877b761": {
+      "source": "<0>Las reglas se comprueban en orden,</0> y la comprobación se para en la primera que falla. Un email vacío dice «Enter your email.», no las dos cosas.",
+      "translation": "<0>Las reglas se comprueban en orden,</0> y la comprobación se para en la primera que falla. Un email vacío dice «Enter your email.», no las dos cosas.",
+      "where": "src/routes/first-form.fud",
+      "at": 23
+    },
+    "c78a5019": {
+      "source": "La página enlaza el <0>.fudapi</0> con <1><link rel=\"server\"></1>, y escribe un <2><form></2> normal, con un atributo más en cada elemento:",
+      "translation": "La página enlaza el <0>.fudapi</0> con <1><link rel=\"server\"></1>, y escribe un <2><form></2> normal, con un atributo más en cada elemento:",
+      "where": "src/routes/first-form.fud",
+      "at": 24
+    },
+    "a02cfef6": {
+      "source": "<0><1>control</1></0> enlaza el formulario al <2><form></2>, y cada campo a su <3><input></3>, en los dos sentidos.",
+      "translation": "<0><1>control</1></0> enlaza el formulario al <2><form></2>, y cada campo a su <3><input></3>, en los dos sentidos.",
+      "where": "src/routes/first-form.fud",
+      "at": 25
+    },
+    "472e762d": {
+      "source": "<0><1>error</1></0> marca dónde se pinta el error de un campo. Lo pones tú: el compilador no inventa elementos.",
+      "translation": "<0><1>error</1></0> marca dónde se pinta el error de un campo. Lo pones tú: el compilador no inventa elementos.",
+      "where": "src/routes/first-form.fud",
+      "at": 26
+    },
+    "7a32d10c": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1> y mira el código fuente con Ctrl+U:",
+      "translation": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1> y mira el código fuente con Ctrl+U:",
+      "where": "src/routes/first-form.fud",
+      "at": 27
+    },
+    "83de7411": {
+      "source": "El compilador ha dado un <0>id</0> a cada <1><small></1> y ha escrito en su campo el <2>aria-describedby</2> que apunta a él, para que un lector de pantalla lea el error al llegar al campo. Y ha puesto <3>novalidate</3>, para que la validación del navegador no se adelante a la tuya. Todo eso sale ya del servidor, antes de cargar JavaScript.",
+      "translation": "El compilador ha dado un <0>id</0> a cada <1><small></1> y ha escrito en su campo el <2>aria-describedby</2> que apunta a él, para que un lector de pantalla lea el error al llegar al campo. Y ha puesto <3>novalidate</3>, para que la validación del navegador no se adelante a la tuya. Todo eso sale ya del servidor, antes de cargar JavaScript.",
+      "where": "src/routes/first-form.fud",
+      "at": 28
+    },
+    "4ce2816d": {
+      "source": "<0>Entra en Name y sal sin escribir.</0> Aparece «Enter your name.», y el campo lleva <1>aria-invalid=\"true\"</1>.",
+      "translation": "<0>Entra en Name y sal sin escribir.</0> Aparece «Enter your name.», y el campo lleva <1>aria-invalid=\"true\"</1>.",
+      "where": "src/routes/first-form.fud",
+      "at": 29
+    },
+    "6914eb4b": {
+      "source": "<0>Escribe una letra.</0> El error se va en esa misma tecla. Bórrala y vuelve.",
+      "translation": "<0>Escribe una letra.</0> El error se va en esa misma tecla. Bórrala y vuelve.",
+      "where": "src/routes/first-form.fud",
+      "at": 30
+    },
+    "bb5568c5": {
+      "source": "<0>Escribe <1>ada</1> en Email y sal.</0> Aparece «That email does not look valid.».",
+      "translation": "<0>Escribe <1>ada</1> en Email y sal.</0> Aparece «That email does not look valid.».",
+      "where": "src/routes/first-form.fud",
+      "at": 31
+    },
+    "b86fa08a": {
+      "source": "<0>Recarga y pulsa Send con todo vacío.</0> No se envía nada: salen los dos errores y el foco va a Name, el primer campo que falla.",
+      "translation": "<0>Recarga y pulsa Send con todo vacío.</0> No se envía nada: salen los dos errores y el foco va a Name, el primer campo que falla.",
+      "where": "src/routes/first-form.fud",
+      "at": 32
+    },
+    "7c531e9b": {
+      "source": "Un campo se valida al salir de él, y después en cada cambio. Así el error no aparece mientras escribes por primera vez, y se va en cuanto lo corriges. Con los dos campos bien, Send envía el formulario como cualquier <0><form></0>, y la página se recarga. Cómo se manda a una función del servidor está en <1>Enviar al servidor</1>.",
+      "translation": "Un campo se valida al salir de él, y después en cada cambio. Así el error no aparece mientras escribes por primera vez, y se va en cuanto lo corriges. Con los dos campos bien, Send envía el formulario como cualquier <0><form></0>, y la página se recarga. Cómo se manda a una función del servidor está en <1>Enviar al servidor</1>.",
+      "where": "src/routes/first-form.fud",
+      "at": 33
+    },
+    "f5734932": {
+      "source": "El formulario no tiene DOM, así que se prueba sin navegador. Ejecuta los tests de la app:",
+      "translation": "El formulario no tiene DOM, así que se prueba sin navegador. Ejecuta los tests de la app:",
+      "where": "src/routes/first-form.fud",
+      "at": 34
+    },
+    "53cf52c3": {
+      "source": "El test que creó la CLI solo escribe el nombre, y ahora el email también es obligatorio. Cámbialo para que pruebe los dos campos:",
+      "translation": "El test que creó la CLI solo escribe el nombre, y ahora el email también es obligatorio. Cámbialo para que pruebe los dos campos:",
+      "where": "src/routes/first-form.fud",
+      "at": 35
+    },
+    "fb7e479a": {
+      "source": "Un campo se escribe con <0>set</0> y se lee llamándolo, como un signal. <1>message()</1> da el texto de su error, y <2>$validate()</2> valida el formulario entero. Todo lo que tiene un formulario está en <3>El formulario</3>, y los tres atributos de la vista, en <4>Enlazar la vista</4>.",
+      "translation": "Un campo se escribe con <0>set</0> y se lee llamándolo, como un signal. <1>message()</1> da el texto de su error, y <2>$validate()</2> valida el formulario entero. Todo lo que tiene un formulario está en <3>El formulario</3>, y los tres atributos de la vista, en <4>Enlazar la vista</4>.",
+      "where": "src/routes/first-form.fud",
+      "at": 36
+    },
+    "1e1e5afd": {
+      "source": "El proyecto terminado está en <0>la solución de Un formulario con binding, en GitHub</0>. Compara tu <1>contact.fudapi</1> y tu <2>index.fud</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Un formulario con binding, en GitHub</0>. Compara tu <1>contact.fudapi</1> y tu <2>index.fud</2> con los suyos.",
+      "where": "src/routes/first-form.fud",
+      "at": 37
+    },
+    "9e7f8433": {
+      "source": "Early hints",
+      "translation": "Early hints",
+      "where": "src/routes/first-form.fud",
+      "at": 38
+    },
+    "8bbab03e": {
+      "source": "Validación y mensajes de error",
+      "translation": "Validación y mensajes de error",
+      "where": "src/routes/first-form.fud",
+      "at": 39
+    }
+  }
+}

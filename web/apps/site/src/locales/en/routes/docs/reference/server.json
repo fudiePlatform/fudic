@@ -2,176 +2,211 @@
   "routes/docs/reference/server.fud": {
     "29489425": {
       "source": "<0><1>secret</1></0>: la clave que firma el token CSRF de <2>use csrf</2> con <3>token true</3>. En producción se le da con <4>FUDIC_SECRET</4>; en desarrollo, sin ella, se crea una por proceso.",
+      "translation": "<0><1>secret</1></0>: the key that signs the CSRF token of <2>use csrf</2> with <3>token true</3>. In production you provide it with <4>FUDIC_SECRET</4>; in development, without it, one is created per process.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 17
+      "at": 16
     },
     "44978386": {
       "source": "<0><1>nodeApp(server, dir)</1></0>: la app entera, en su orden: las páginas, después los ficheros de <2>dir</2> y, al final, la página de error con un <3>404</3> para la navegación a la que nadie respondió. Sirve como manejador de <4>node:http</4> o como middleware <5>(req, res, next)</5>; con <6>next</6>, le pasa lo que queda sin responder.",
+      "translation": "<0><1>nodeApp(server, dir)</1></0>: the whole app, in order: the pages, then the files in <2>dir</2> and, last, the error page with a <3>404</3> for a navigation nobody answered. It works as a <4>node:http</4> handler or as <5>(req, res, next)</5> middleware; with <6>next</6>, it passes on whatever is left unanswered.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 28
+      "at": 26
     },
     "324d89ec": {
       "source": "@fudic/server · Fudic",
+      "translation": "@fudic/server · Fudic",
       "where": "src/routes/docs/reference/server.fud",
       "at": 0
     },
     "f142a774": {
       "source": "Referencia de @fudic/server: createServer y sus opciones, FudicServer, y el adaptador de Node con nodeApp, nodeMiddleware, staticPages, staticFiles y diskSpool.",
+      "translation": "Reference for @fudic/server: createServer and its options, FudicServer, and the Node adapter with nodeApp, nodeMiddleware, staticPages, staticFiles and diskSpool.",
       "where": "src/routes/docs/reference/server.fud",
       "at": 1
     },
     "0cad22a7": {
       "source": "createServer, sus opciones y el adaptador de Node.",
+      "translation": "createServer, its options and the Node adapter.",
       "where": "src/routes/docs/reference/server.fud",
       "at": 2
     },
     "7abb26cf": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/reference/server.fud",
       "at": 3
     },
     "b95091f8": {
       "source": "createServer",
+      "translation": "createServer",
       "where": "src/routes/docs/reference/server.fud",
       "at": 4
     },
     "237c3e06": {
       "source": "ServerOptions",
+      "translation": "ServerOptions",
       "where": "src/routes/docs/reference/server.fud",
       "at": 5
     },
     "5c1dfaf0": {
       "source": "FudicServer",
+      "translation": "FudicServer",
       "where": "src/routes/docs/reference/server.fud",
       "at": 6
     },
     "4efc04e5": {
       "source": "En Node",
+      "translation": "On Node",
       "where": "src/routes/docs/reference/server.fud",
       "at": 7
     },
     "e7d2f2b2": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/reference/server.fud",
       "at": 8
     },
     "a82bc5cc": {
       "source": "@fudic/server",
+      "translation": "@fudic/server",
       "where": "src/routes/docs/reference/server.fud",
       "at": 9
     },
     "0c857149": {
       "source": "Sirve una app ya construida: recibe un <0><1>Request</1></0> estándar y devuelve un <2><3>Response</3></2>. Es el mismo código en <4>fudic dev</4>, en <5>fudic preview</5> y detrás de cualquier adaptador. Hoy el adaptador es Node; la vista y el <6>.fudapi</6> están diseñados para servirse también desde otros lenguajes. Guía: <7>Ponerlo en marcha</7>.",
+      "translation": "Serves an app that is already built: it takes a standard <0><1>Request</1></0> and returns a <2><3>Response</3></2>. It is the same code in <4>fudic dev</4>, in <5>fudic preview</5> and behind any adapter. Today the adapter is Node; the view and the <6>.fudapi</6> are designed to be served from other languages as well. Guide: <7>Getting it running</7>.",
       "where": "src/routes/docs/reference/server.fud",
       "at": 10
     },
-    "9817d5a8": {
-      "source": "createServer(app: ServerApp, options?: ServerOptions): FudicServer",
+    "b9941c4f": {
+      "source": "<0>app</0> la construye el build: es <1>createApp('{' prerendered '}')</1>, que exporta el <2>server.mjs</2> que el build escribe en <3>.fudic/edge</3>. Ese módulo exporta también <4>config</4>, la sección <5>serve</5> de <6>fudic.json</6>.",
+      "translation": "<0>app</0> is built by the build: it is <1>createApp('{' prerendered '}')</1>, exported by the <2>server.mjs</2> that the build writes in <3>.fudic/edge</3>. That module also exports <4>config</4>, the <5>serve</5> section of <6>fudic.json</6>.",
       "where": "src/routes/docs/reference/server.fud",
       "at": 11
     },
-    "b9941c4f": {
-      "source": "<0>app</0> la construye el build: es <1>createApp('{' prerendered '}')</1>, que exporta el <2>server.mjs</2> que el build escribe en <3>.fudic/edge</3>. Ese módulo exporta también <4>config</4>, la sección <5>serve</5> de <6>fudic.json</6>.",
+    "8489ae9f": {
+      "source": "Para cada petición responde, en orden: las funciones de servidor, las páginas de las rutas, ya pintadas o pintadas en ese momento, y la página de error en su propia URL. Si la petición no es suya, como la de un fichero estático, devuelve <0>null</0> para que la atienda quien monta el servidor.",
+      "translation": "For each request it answers, in order: the server functions, the pages of the routes, either already rendered or rendered on the spot, and the error page at its own URL. If the request is not its own, such as one for a static file, it returns <0>null</0> so that whoever mounts the server handles it.",
       "where": "src/routes/docs/reference/server.fud",
       "at": 12
     },
-    "8489ae9f": {
-      "source": "Para cada petición responde, en orden: las funciones de servidor, las páginas de las rutas, ya pintadas o pintadas en ese momento, y la página de error en su propia URL. Si la petición no es suya, como la de un fichero estático, devuelve <0>null</0> para que la atienda quien monta el servidor.",
+    "22b9185a": {
+      "source": "Todas son opcionales, y por defecto valen lo que necesita producción.",
+      "translation": "All of them are optional, and their defaults are what production needs.",
       "where": "src/routes/docs/reference/server.fud",
       "at": 13
     },
-    "22b9185a": {
-      "source": "Todas son opcionales, y por defecto valen lo que necesita producción.",
+    "c0a5cee3": {
+      "source": "<0><1>trustProxy</1></0>: lee la URL pública de <2>Forwarded</2> o de <3>X-Forwarded-Proto</3> y <4>X-Forwarded-Host</4>. Por defecto, <5>false</5>. Guía: <6>Seguridad</6>.",
+      "translation": "<0><1>trustProxy</1></0>: reads the public URL from <2>Forwarded</2> or from <3>X-Forwarded-Proto</3> and <4>X-Forwarded-Host</4>. The default is <5>false</5>. Guide: <6>Security</6>.",
       "where": "src/routes/docs/reference/server.fud",
       "at": 14
     },
-    "c0a5cee3": {
-      "source": "<0><1>trustProxy</1></0>: lee la URL pública de <2>Forwarded</2> o de <3>X-Forwarded-Proto</3> y <4>X-Forwarded-Host</4>. Por defecto, <5>false</5>. Guía: <6>Seguridad</6>.",
+    "609b51ea": {
+      "source": "<0><1>secureCookies</1></0>: si las cookies llevan <2>Secure</2> por defecto. Por defecto, <3>true</3>; <4>fudic dev</4> y <5>fudic preview</5> sin HTTPS lo ponen a <6>false</6>.",
+      "translation": "<0><1>secureCookies</1></0>: whether cookies are <2>Secure</2> by default. The default is <3>true</3>; <4>fudic dev</4> and <5>fudic preview</5> without HTTPS set it to <6>false</6>.",
       "where": "src/routes/docs/reference/server.fud",
       "at": 15
     },
-    "609b51ea": {
-      "source": "<0><1>secureCookies</1></0>: si las cookies llevan <2>Secure</2> por defecto. Por defecto, <3>true</3>; <4>fudic dev</4> y <5>fudic preview</5> sin HTTPS lo ponen a <6>false</6>.",
-      "where": "src/routes/docs/reference/server.fud",
-      "at": 16
-    },
     "2995375c": {
       "source": "<0><1>uploads</1></0>: los límites de una llamada con ficheros. Por defecto, <2>maxFileSize</2> 10 MB por fichero, <3>maxFiles</3> 20 y <4>maxArgs</4> 1 MB para el resto. Superar cualquiera de ellos responde con un <5>413</5>. Guía: <6>Ficheros</6>.",
+      "translation": "<0><1>uploads</1></0>: the limits of a call with files. By default, <2>maxFileSize</2> is 10 MB per file, <3>maxFiles</3> is 20 and <4>maxArgs</4> is 1 MB for the rest. Exceeding any of them responds with a <5>413</5>. Guide: <6>Files</6>.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 18
+      "at": 17
     },
     "0f9a9941": {
       "source": "<0><1>spool</1></0>: dónde esperan los ficheros subidos. Por defecto, en memoria; en Node, <2><3>diskSpool</3></2>.",
+      "translation": "<0><1>spool</1></0>: where uploaded files wait. By default, in memory; on Node, <2><3>diskSpool</3></2>.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 19
+      "at": 18
     },
     "1d824c9b": {
       "source": "<0><1>onError</1></0>: recibe cada error que no es un <2>HttpError</2>, para registrarlo.",
+      "translation": "<0><1>onError</1></0>: receives every error that is not an <2>HttpError</2>, so you can log it.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 20
+      "at": 19
     },
     "e5a7f9ca": {
       "source": "<0><1>dev</1></0>: con <2>true</2>, un <3>500</3> lleva el mensaje del error. Por defecto, <4>false</4>.",
+      "translation": "<0><1>dev</1></0>: with <2>true</2>, a <3>500</3> carries the error message. The default is <4>false</4>.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 21
+      "at": 20
     },
     "c33ec13d": {
       "source": "<0>trustProxy</0> y <1>uploads</1> se escriben en el <2>serve</2> de <3>fudic.json</3> (<4>Estilos, idiomas y servidor</4>); el resto se pasa al montar el servidor.",
+      "translation": "<0>trustProxy</0> and <1>uploads</1> are written in the <2>serve</2> of <3>fudic.json</3> (<4>Styles, languages and server</4>); the rest are passed when the server is mounted.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 22
+      "at": 21
     },
     "8633a630": {
       "source": "<0><1>fetch(request, hooks?)</1></0>: la respuesta de la app, o <2>null</2> si la URL no es suya. <3>hooks.earlyHints</3> recibe una vez las cabeceras del <4>103</4>.",
+      "translation": "<0><1>fetch(request, hooks?)</1></0>: the app's response, or <2>null</2> if the URL is not its own. <3>hooks.earlyHints</3> receives the <4>103</4> headers once.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 23
+      "at": 22
     },
     "06a6cada": {
       "source": "<0><1>notFound(request, hooks?)</1></0>: la página de error con un <2>404</2>, para una navegación a la que nada respondió. <3>null</3> si no es un <4>GET</4> o un <5>HEAD</5> que pide HTML.",
+      "translation": "<0><1>notFound(request, hooks?)</1></0>: the error page with a <2>404</2>, for a navigation nothing answered. <3>null</3> if it is not a <4>GET</4> or a <5>HEAD</5> that asks for HTML.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 24
+      "at": 23
     },
     "b3eeb24b": {
       "source": "<0><1>staticHeaders(request)</1></0>: las cabeceras de <2>assets.headers</2> para un fichero estático, o <3>null</3>.",
+      "translation": "<0><1>staticHeaders(request)</1></0>: the <2>assets.headers</2> headers for a static file, or <3>null</3>.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 25
+      "at": 24
     },
     "9db829f9": {
       "source": "<0>@fudic/server/node</0> lo monta en un servidor de Node, o como middleware de Connect, Express o Vite. Guía: <1>Ponerlo en marcha</1>.",
+      "translation": "<0>@fudic/server/node</0> mounts it on a Node server, or as middleware for Connect, Express or Vite. Guide: <1>Getting it running</1>.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 26
-    },
-    "57b0f27d": {
-      "source": "import '{' createServer as listen '}' from \"node:http\";\nimport '{' createServer '}' from \"@fudic/server\";\nimport '{' diskSpool, nodeApp, staticPages '}' from \"@fudic/server/node\";\nimport '{' config, createApp '}' from \"./.fudic/edge/server.mjs\";\n\nconst app = createApp('{' prerendered: staticPages(\"dist\") '}');\nconst server = createServer(app, '{'\n  ...config,\n  spool: diskSpool,\n  secret: process.env.FUDIC_SECRET,\n'}');\nlisten(nodeApp(server, \"dist\")).listen(3000);",
-      "where": "src/routes/docs/reference/server.fud",
-      "at": 27
+      "at": 25
     },
     "4b1f18fc": {
       "source": "<0><1>nodeMiddleware(server, '{' notFound? '}')</1></0>: un middleware <2>(req, res, next)</2>. Envía el <3>103 Early Hints</3> en HTTP/2. Con <4>notFound: true</4>, una petición a la que nada respondió recibe la página de error; si no, pone las cabeceras de los estáticos y llama a <5>next()</5>.",
+      "translation": "<0><1>nodeMiddleware(server, '{' notFound? '}')</1></0>: an <2>(req, res, next)</2> middleware. It sends the <3>103 Early Hints</3> on HTTP/2. With <4>notFound: true</4>, a request nothing answered gets the error page; otherwise it sets the headers of static files and calls <5>next()</5>.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 29
+      "at": 27
     },
     "a0fc27ce": {
       "source": "<0><1>staticPages(dir)</1></0>: lee las páginas que pintó el build, los <2>index.html</2> de <3>dist</3>.",
+      "translation": "<0><1>staticPages(dir)</1></0>: reads the pages the build rendered, the <2>index.html</2> files in <3>dist</3>.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 30
+      "at": 28
     },
     "e43d95ab": {
       "source": "<0><1>staticFiles(dir)</1></0>: sirve los ficheros de <2>dist</2> con su tipo. Para montarlo a mano, va entre <3>nodeMiddleware(server)</3> y <4>nodeMiddleware(server, '{' notFound: true '}')</4>, como hace <5>nodeApp</5>.",
+      "translation": "<0><1>staticFiles(dir)</1></0>: serves the files in <2>dist</2> with their type. To mount it by hand, put it between <3>nodeMiddleware(server)</3> and <4>nodeMiddleware(server, '{' notFound: true '}')</4>, as <5>nodeApp</5> does.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 31
+      "at": 29
     },
     "8d8eda3e": {
       "source": "<0><1>diskSpool</1></0>: los ficheros subidos esperan en ficheros temporales, que se borran al terminar.",
+      "translation": "<0><1>diskSpool</1></0>: uploaded files wait in temporary files, which are deleted when the request ends.",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 32
+      "at": 30
     },
     "9bbcc83e": {
       "source": "<0><1>fudic preview</1></0> hace esto mismo con <2>secret</2> aleatorio si no hay <3>FUDIC_SECRET</3> (<4>El build y la preview</4>).",
+      "translation": "<0><1>fudic preview</1></0> does the same with a random <2>secret</2> if there is no <3>FUDIC_SECRET</3> (<4>Build and preview</4>).",
       "where": "src/routes/docs/reference/server.fud",
-      "at": 33
+      "at": 31
     },
     "aa30994d": {
       "source": "<0>El resto de exports</0> (<1>matchRoute</1>, <2>renderPage</2>, los ayudantes de errores e idiomas, <3>publicRequest</3>; y en <4>/node</4>, <5>toRequest</5>, <6>sendResponse</6>…) son para escribir otro adaptador.",
+      "translation": "<0>The rest of the exports</0> (<1>matchRoute</1>, <2>renderPage</2>, the error and language helpers, <3>publicRequest</3>; and in <4>/node</4>, <5>toRequest</5>, <6>sendResponse</6>…) are for writing another adapter.",
+      "where": "src/routes/docs/reference/server.fud",
+      "at": 32
+    },
+    "3456f106": {
+      "source": "@fudic/http",
+      "translation": "@fudic/http",
+      "where": "src/routes/docs/reference/server.fud",
+      "at": 33
+    },
+    "a7d31cb6": {
+      "source": "@fudic/deploy",
+      "translation": "@fudic/deploy",
       "where": "src/routes/docs/reference/server.fud",
       "at": 34
     }

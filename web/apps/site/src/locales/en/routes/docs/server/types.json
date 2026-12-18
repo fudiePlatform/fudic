@@ -2,313 +2,363 @@
   "routes/docs/server/types.fud": {
     "86976590": {
       "source": "i32",
+      "translation": "i32",
       "where": "src/routes/docs/server/types.fud",
       "at": 28
     },
     "1ff5a56c": {
       "source": "Tipos · Fudic",
+      "translation": "Types · Fudic",
       "where": "src/routes/docs/server/types.fud",
       "at": 0
     },
     "b47f8b97": {
       "source": "Los tipos del contrato .fudapi de Fudic: primitivos con ancho, listas, opcionales, mapas, type y enum, comprobados al cruzar entre el navegador y el servidor.",
+      "translation": "The types of the Fudic .fudapi contract: primitives with a width, lists, optionals, maps, type and enum, checked as they cross between the browser and the server.",
       "where": "src/routes/docs/server/types.fud",
       "at": 1
     },
     "45da8c84": {
       "source": "Primitivos, listas, opcionales, mapas, type y enum en el contrato .fudapi.",
+      "translation": "Primitives, lists, optionals, maps, type and enum in the .fudapi contract.",
       "where": "src/routes/docs/server/types.fud",
       "at": 2
     },
     "f25e4c9c": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/server/types.fud",
       "at": 3
     },
     "3839dfe9": {
       "source": "Los primitivos",
+      "translation": "Primitives",
       "where": "src/routes/docs/server/types.fud",
       "at": 4
     },
     "1bc8d7ed": {
       "source": "Listas, opcionales y mapas",
+      "translation": "Lists, optionals and maps",
       "where": "src/routes/docs/server/types.fud",
       "at": 5
     },
     "7ef237b9": {
       "source": "type y enum",
+      "translation": "type and enum",
       "where": "src/routes/docs/server/types.fud",
       "at": 6
     },
     "1dc6f0ef": {
       "source": "Se comprueban al cruzar",
+      "translation": "They are checked on crossing",
       "where": "src/routes/docs/server/types.fud",
       "at": 7
     },
     "4b7cfc00": {
       "source": "Ficheros",
+      "translation": "Files",
       "where": "src/routes/docs/server/types.fud",
       "at": 8
     },
     "cdb553e7": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/server/types.fud",
       "at": 9
     },
     "a9ddb5ba": {
       "source": "Tipos",
+      "translation": "Types",
       "where": "src/routes/docs/server/types.fud",
       "at": 10
     },
     "77928b29": {
       "source": "Cada campo y cada argumento de un <0>.fudapi</0> lleva un tipo. Con él, Fudic genera el tipo de TypeScript que ven el handler y la vista, y comprueba el valor cada vez que cruza entre el navegador y el servidor.",
+      "translation": "Every field and every argument of a <0>.fudapi</0> has a type. From it, Fudic generates the TypeScript type that the handler and the view see, and checks the value every time it crosses between the browser and the server.",
       "where": "src/routes/docs/server/types.fud",
       "at": 11
     },
     "f9032b22": {
       "source": "Tipo",
+      "translation": "Type",
       "where": "src/routes/docs/server/types.fud",
       "at": 12
     },
     "0d9abe84": {
       "source": "En TypeScript",
+      "translation": "In TypeScript",
       "where": "src/routes/docs/server/types.fud",
       "at": 13
     },
     "bf1c16f8": {
       "source": "Qué es",
+      "translation": "What it is",
       "where": "src/routes/docs/server/types.fud",
       "at": 14
     },
     "7665fccc": {
       "source": "str",
+      "translation": "str",
       "where": "src/routes/docs/server/types.fud",
       "at": 15
     },
     "60eba68a": {
       "source": "string",
+      "translation": "string",
       "where": "src/routes/docs/server/types.fud",
       "at": 16
     },
     "536d8b15": {
       "source": "un texto",
+      "translation": "a text",
       "where": "src/routes/docs/server/types.fud",
       "at": 17
     },
     "14d20e88": {
       "source": "bool",
+      "translation": "bool",
       "where": "src/routes/docs/server/types.fud",
       "at": 18
     },
     "1996c508": {
       "source": "boolean",
+      "translation": "boolean",
       "where": "src/routes/docs/server/types.fud",
       "at": 19
     },
     "4be45070": {
       "source": "<0>true</0> o <1>false</1>",
+      "translation": "<0>true</0> or <1>false</1>",
       "where": "src/routes/docs/server/types.fud",
       "at": 20
     },
     "48cb63bf": {
       "source": "u8",
+      "translation": "u8",
       "where": "src/routes/docs/server/types.fud",
       "at": 21
     },
     "e851c61a": {
       "source": "u16",
+      "translation": "u16",
       "where": "src/routes/docs/server/types.fud",
       "at": 22
     },
     "89849b82": {
       "source": "u32",
+      "translation": "u32",
       "where": "src/routes/docs/server/types.fud",
       "at": 23
     },
     "940b40e2": {
       "source": "number",
+      "translation": "number",
       "where": "src/routes/docs/server/types.fud",
       "at": 24
     },
     "764fad8e": {
       "source": "enteros sin signo de 8, 16 y 32 bits",
+      "translation": "8-, 16- and 32-bit unsigned integers",
       "where": "src/routes/docs/server/types.fud",
       "at": 25
     },
     "ee78be41": {
       "source": "i8",
+      "translation": "i8",
       "where": "src/routes/docs/server/types.fud",
       "at": 26
     },
     "d1d1ce8a": {
       "source": "i16",
+      "translation": "i16",
       "where": "src/routes/docs/server/types.fud",
       "at": 27
     },
     "991eb830": {
       "source": "enteros con signo",
+      "translation": "signed integers",
       "where": "src/routes/docs/server/types.fud",
       "at": 29
     },
     "b09bac87": {
       "source": "f32",
+      "translation": "f32",
       "where": "src/routes/docs/server/types.fud",
       "at": 30
     },
     "0585acda": {
       "source": "f64",
+      "translation": "f64",
       "where": "src/routes/docs/server/types.fud",
       "at": 31
     },
     "97b16fc8": {
       "source": "números con decimales",
+      "translation": "numbers with decimals",
       "where": "src/routes/docs/server/types.fud",
       "at": 32
     },
     "6b2bba08": {
       "source": "date",
+      "translation": "date",
       "where": "src/routes/docs/server/types.fud",
       "at": 33
     },
     "5762d39d": {
       "source": "Date",
+      "translation": "Date",
       "where": "src/routes/docs/server/types.fud",
       "at": 34
     },
     "5f847e4b": {
       "source": "un instante",
+      "translation": "a point in time",
       "where": "src/routes/docs/server/types.fud",
       "at": 35
     },
     "04b1609d": {
       "source": "uuid",
+      "translation": "uuid",
       "where": "src/routes/docs/server/types.fud",
       "at": 36
     },
     "ec6b3bae": {
       "source": "un UUID",
+      "translation": "a UUID",
       "where": "src/routes/docs/server/types.fud",
       "at": 37
     },
     "6032a451": {
       "source": "html",
+      "translation": "html",
       "where": "src/routes/docs/server/types.fud",
       "at": 38
     },
     "dc9a8d83": {
       "source": "TrustedHTML",
+      "translation": "TrustedHTML",
       "where": "src/routes/docs/server/types.fud",
       "at": 39
     },
     "effaa67f": {
       "source": "HTML del que responde el servidor: llega marcado y <0><1>@raw</1></0> lo escribe como HTML. El handler lo puede devolver como texto",
+      "translation": "HTML the server vouches for: it arrives marked, and <0><1>@raw</1></0> writes it as HTML. The handler can return it as text",
       "where": "src/routes/docs/server/types.fud",
       "at": 40
     },
     "fdb7555f": {
       "source": "file",
+      "translation": "file",
       "where": "src/routes/docs/server/types.fud",
       "at": 41
     },
     "842dd9eb": {
       "source": "File",
+      "translation": "File",
       "where": "src/routes/docs/server/types.fud",
       "at": 42
     },
     "2a770d01": {
       "source": "un fichero (abajo)",
+      "translation": "a file (below)",
       "where": "src/routes/docs/server/types.fud",
       "at": 43
     },
     "612123d8": {
       "source": "No hay un tipo <0>number</0>: cada número dice su ancho. Un backend en otro lenguaje necesita saberlo. Además, el ancho ya valida: un <1>u8</1> que recibe <2>300</2> se rechaza.",
+      "translation": "There is no <0>number</0> type: each number states its width. A backend in another language needs to know it. The width also validates: a <1>u8</1> that receives <2>300</2> is rejected.",
       "where": "src/routes/docs/server/types.fud",
       "at": 44
     },
-    "3cf703fa": {
-      "source": "load\n  tags     str[]          # a list\n  author   Author?        # optional: it may be missing\n  stock    map str i32    # a dictionary from str to i32",
+    "a53e266b": {
+      "source": "La clave de un mapa es <0>str</0>, <1>uuid</1> o un entero.",
+      "translation": "The key of a map is <0>str</0>, <1>uuid</1> or an integer.",
       "where": "src/routes/docs/server/types.fud",
       "at": 45
     },
-    "a53e266b": {
-      "source": "La clave de un mapa es <0>str</0>, <1>uuid</1> o un entero.",
+    "5f83045a": {
+      "source": "<0>type</0> y <1>enum</1>",
+      "translation": "<0>type</0> and <1>enum</1>",
       "where": "src/routes/docs/server/types.fud",
       "at": 46
     },
-    "5f83045a": {
-      "source": "<0>type</0> y <1>enum</1>",
+    "72c30c59": {
+      "source": "Un <0>type</0> es un tipo con nombre, con un campo por línea. Un <1>enum</1>, un valor de una lista cerrada:",
+      "translation": "A <0>type</0> is a named type, with one field per line. An <1>enum</1> is a value from a closed list:",
       "where": "src/routes/docs/server/types.fud",
       "at": 47
     },
-    "72c30c59": {
-      "source": "Un <0>type</0> es un tipo con nombre, con un campo por línea. Un <1>enum</1>, un valor de una lista cerrada:",
+    "3fe89b56": {
+      "source": "Los dos son del proyecto: cualquier <0>.fudapi</0> los usa sin importarlos. En TypeScript, el <1>enum</1> es la unión de sus valores, <2>\"info\" | \"warning\"</2>.",
+      "translation": "Both belong to the project: any <0>.fudapi</0> uses them without importing them. In TypeScript, the <1>enum</1> is the union of its values, <2>\"info\" | \"warning\"</2>.",
       "where": "src/routes/docs/server/types.fud",
       "at": 48
     },
-    "cb3b7fb2": {
-      "source": "type Person\n  id      i32\n  name    str\n  # Shown in the editor when you hover over `tone`.\n  tone    Tone\n\nenum Tone\n  info\n  warning",
+    "c6d668d4": {
+      "source": "Un valor se comprueba cada vez que pasa de un lado al otro: en el navegador antes de enviarlo, y en el servidor al recibirlo. Si no cumple, el servidor responde <0>400</0> sin llegar al handler. Así, el handler recibe valores que ya cumplen el contrato.",
+      "translation": "A value is checked every time it passes from one side to the other: in the browser before it is sent, and on the server when it is received. If it doesn''t comply, the server responds <0>400</0> without reaching the handler. So the handler only receives values that already meet the contract.",
       "where": "src/routes/docs/server/types.fud",
       "at": 49
     },
-    "3fe89b56": {
-      "source": "Los dos son del proyecto: cualquier <0>.fudapi</0> los usa sin importarlos. En TypeScript, el <1>enum</1> es la unión de sus valores, <2>\"info\" | \"warning\"</2>.",
+    "74e23924": {
+      "source": "Un argumento puede llevar además reglas de validación debajo, con la misma doble comprobación:",
+      "translation": "An argument can also carry validation rules below it, with the same double check:",
       "where": "src/routes/docs/server/types.fud",
       "at": 50
     },
-    "c6d668d4": {
-      "source": "Un valor se comprueba cada vez que pasa de un lado al otro: en el navegador antes de enviarlo, y en el servidor al recibirlo. Si no cumple, el servidor responde <0>400</0> sin llegar al handler. Así, el handler recibe valores que ya cumplen el contrato.",
+    "0141306f": {
+      "source": "En un argumento valen las reglas que trae Fudic (<0>el catálogo</0>). Los tamaños llevan unidad: <1>500kb</1>, <2>2mb</2>.",
+      "translation": "On an argument, the rules Fudic ships with work (<0>the catalog</0>). Sizes carry a unit: <1>500kb</1>, <2>2mb</2>.",
       "where": "src/routes/docs/server/types.fud",
       "at": 51
     },
-    "74e23924": {
-      "source": "Un argumento puede llevar además reglas de validación debajo, con la misma doble comprobación:",
+    "f419fcbb": {
+      "source": "<0>file</0>, <1>file?</1> y <2>file[]</2> caben en dos sitios:",
+      "translation": "<0>file</0>, <1>file?</1> and <2>file[]</2> fit in two places:",
       "where": "src/routes/docs/server/types.fud",
       "at": 52
     },
-    "527ba285": {
-      "source": "get search\n  q  str\n    max-length 80\n  -> Person[]",
+    "13e9e186": {
+      "source": "<0>En los argumentos de un <1>post</1>, <2>put</2>, <3>patch</3> o <4>delete</4></0>, y en un formulario. La llamada sube como <5>multipart/form-data</5>.",
+      "translation": "<0>In the arguments of a <1>post</1>, <2>put</2>, <3>patch</3> or <4>delete</4></0>, and in a form. The call is uploaded as <5>multipart/form-data</5>.",
       "where": "src/routes/docs/server/types.fud",
       "at": 53
     },
-    "0141306f": {
-      "source": "En un argumento valen las reglas que trae Fudic (<0>el catálogo</0>). Los tamaños llevan unidad: <1>500kb</1>, <2>2mb</2>.",
+    "5d486230": {
+      "source": "<0>En la respuesta de cualquier función</0>: <1>-> file</1> devuelve el fichero, con su tipo y su nombre.",
+      "translation": "<0>In the response of any function</0>: <1>-> file</1> returns the file, with its type and its name.",
       "where": "src/routes/docs/server/types.fud",
       "at": 54
     },
-    "f419fcbb": {
-      "source": "<0>file</0>, <1>file?</1> y <2>file[]</2> caben en dos sitios:",
+    "75171aa3": {
+      "source": "No caben en los datos de una página ni en un <0>get</0>, cuyos argumentos viajan en la URL. Tampoco en el parámetro de una regla.",
+      "translation": "They don''t fit in a page''s data or in a <0>get</0>, whose arguments travel in the URL. Nor in a rule''s parameter.",
       "where": "src/routes/docs/server/types.fud",
       "at": 55
     },
-    "13e9e186": {
-      "source": "<0>En los argumentos de un <1>post</1>, <2>put</2>, <3>patch</3> o <4>delete</4></0>, y en un formulario. La llamada sube como <5>multipart/form-data</5>.",
+    "bf44b2e3": {
+      "source": "<0><1>File</1></0>: lo que recibe un handler y lo que devuelve <2>-> file</2>.",
+      "translation": "<0><1>File</1></0>: what a handler receives and what <2>-> file</2> returns.",
       "where": "src/routes/docs/server/types.fud",
       "at": 56
     },
-    "5d486230": {
-      "source": "<0>En la respuesta de cualquier función</0>: <1>-> file</1> devuelve el fichero, con su tipo y su nombre.",
+    "f027c05b": {
+      "source": "<0><1>accept</1></0>: la sintaxis de la regla del mismo nombre.",
+      "translation": "<0><1>accept</1></0>: the syntax of the rule of the same name.",
       "where": "src/routes/docs/server/types.fud",
       "at": 57
     },
-    "14b6ccbb": {
-      "source": "post upload\n  photo  file\n    max-size 2mb\n    accept \"image/png, image/jpeg\"",
+    "05f1ff77": {
+      "source": "El contrato .fudapi",
+      "translation": "The .fudapi contract",
       "where": "src/routes/docs/server/types.fud",
       "at": 58
     },
-    "75171aa3": {
-      "source": "No caben en los datos de una página ni en un <0>get</0>, cuyos argumentos viajan en la URL. Tampoco en el parámetro de una regla.",
+    "b24abfac": {
+      "source": "Funciones de servidor",
+      "translation": "Server functions",
       "where": "src/routes/docs/server/types.fud",
       "at": 59
-    },
-    "bf44b2e3": {
-      "source": "<0><1>File</1></0>: lo que recibe un handler y lo que devuelve <2>-> file</2>.",
-      "where": "src/routes/docs/server/types.fud",
-      "at": 60
-    },
-    "f027c05b": {
-      "source": "<0><1>accept</1></0>: la sintaxis de la regla del mismo nombre.",
-      "where": "src/routes/docs/server/types.fud",
-      "at": 61
     }
   }
 }

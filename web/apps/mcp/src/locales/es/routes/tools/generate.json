@@ -1,0 +1,196 @@
+{
+  "routes/tools/generate.fud": {
+    "4112c4b4": {
+      "source": "fudic_generate · Fudic",
+      "translation": "fudic_generate · Fudic",
+      "where": "src/routes/tools/generate.fud",
+      "at": 0
+    },
+    "edeb3f08": {
+      "source": "fudic_generate, la herramienta del MCP de Fudic: crea una pieza como fudic generate. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_generate, la herramienta del MCP de Fudic: crea una pieza como fudic generate. Sus argumentos y una llamada real con su respuesta.",
+      "where": "src/routes/tools/generate.fud",
+      "at": 1
+    },
+    "d1e07886": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/tools/generate.fud",
+      "at": 2
+    },
+    "05062c26": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/tools/generate.fud",
+      "at": 3
+    },
+    "1526898a": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/tools/generate.fud",
+      "at": 4
+    },
+    "35e1af69": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/tools/generate.fud",
+      "at": 5
+    },
+    "b8face96": {
+      "source": "fudic_generate",
+      "translation": "fudic_generate",
+      "where": "src/routes/tools/generate.fud",
+      "at": 6
+    },
+    "bb176951": {
+      "source": "<0>fudic_generate</0> crea una pieza exactamente como <1><2>fudic generate</2></1>: la carpeta, el tag, el test, el <3>.fudspec</3> y su fixture. El modelo nunca escribe estos ficheros desde cero.",
+      "translation": "<0>fudic_generate</0> crea una pieza exactamente como <1><2>fudic generate</2></1>: la carpeta, el tag, el test, el <3>.fudspec</3> y su fixture. El modelo nunca escribe estos ficheros desde cero.",
+      "where": "src/routes/tools/generate.fud",
+      "at": 7
+    },
+    "1b3d2dfe": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/tools/generate.fud",
+      "at": 8
+    },
+    "f8dbfa7f": {
+      "source": "Tipo",
+      "translation": "Tipo",
+      "where": "src/routes/tools/generate.fud",
+      "at": 9
+    },
+    "d15a88c6": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/tools/generate.fud",
+      "at": 10
+    },
+    "bc7ca0bc": {
+      "source": "kind",
+      "translation": "kind",
+      "where": "src/routes/tools/generate.fud",
+      "at": 11
+    },
+    "f94ae42e": {
+      "source": "<0>component</0>, <1>page</1>, <2>layout</2>, <3>snippet</3>, <4>app</4>, <5>lib</5>, <6>guide</6>, <7>spec</7>, <8>flow</8>, <9>term</9>, <10>api</10>, <11>showcase</11>, <12>service</12>, <13>form</13>, <14>pipe</14>, <15>style</15>, <16>error-page</16>, <17>sw</17>",
+      "translation": "<0>component</0>, <1>page</1>, <2>layout</2>, <3>snippet</3>, <4>app</4>, <5>lib</5>, <6>guide</6>, <7>spec</7>, <8>flow</8>, <9>term</9>, <10>api</10>, <11>showcase</11>, <12>service</12>, <13>form</13>, <14>pipe</14>, <15>style</15>, <16>error-page</16>, <17>sw</17>",
+      "where": "src/routes/tools/generate.fud",
+      "at": 12
+    },
+    "6b0cd317": {
+      "source": "Qué se crea.",
+      "translation": "Qué se crea.",
+      "where": "src/routes/tools/generate.fud",
+      "at": 13
+    },
+    "c6452a6a": {
+      "source": "name",
+      "translation": "name",
+      "where": "src/routes/tools/generate.fud",
+      "at": 14
+    },
+    "fc829fd6": {
+      "source": "opcional",
+      "translation": "opcional",
+      "where": "src/routes/tools/generate.fud",
+      "at": 15
+    },
+    "b8793f18": {
+      "source": "texto",
+      "translation": "texto",
+      "where": "src/routes/tools/generate.fud",
+      "at": 16
+    },
+    "d629e161": {
+      "source": "Su nombre: el tag de un componente, la ruta de una página (<0>products/[id]</0>).",
+      "translation": "Su nombre: el tag de un componente, la ruta de una página (<0>products/[id]</0>).",
+      "where": "src/routes/tools/generate.fud",
+      "at": 17
+    },
+    "88ee39d0": {
+      "source": "purpose",
+      "translation": "purpose",
+      "where": "src/routes/tools/generate.fud",
+      "at": 18
+    },
+    "d41fe5fe": {
+      "source": "En un componente y una página, lo que pidió la persona, en una frase. Queda en su historial.",
+      "translation": "En un componente y una página, lo que pidió la persona, en una frase. Queda en su historial.",
+      "where": "src/routes/tools/generate.fud",
+      "at": 19
+    },
+    "fafcac31": {
+      "source": "project",
+      "translation": "project",
+      "where": "src/routes/tools/generate.fud",
+      "at": 20
+    },
+    "febed298": {
+      "source": "En un workspace, la app o la librería en la que va.",
+      "translation": "En un workspace, la app o la librería en la que va.",
+      "where": "src/routes/tools/generate.fud",
+      "at": 21
+    },
+    "8fa5e5ef": {
+      "source": "server",
+      "translation": "server",
+      "where": "src/routes/tools/generate.fud",
+      "at": 22
+    },
+    "dc972053": {
+      "source": "booleano",
+      "translation": "booleano",
+      "where": "src/routes/tools/generate.fud",
+      "at": 23
+    },
+    "8dae9b52": {
+      "source": "En una página, la crea con su <0>.fudapi</0>.",
+      "translation": "En una página, la crea con su <0>.fudapi</0>.",
+      "where": "src/routes/tools/generate.fud",
+      "at": 24
+    },
+    "5becdf18": {
+      "source": "dryRun",
+      "translation": "dryRun",
+      "where": "src/routes/tools/generate.fud",
+      "at": 25
+    },
+    "c6aa5d28": {
+      "source": "Solo dice qué escribiría. Por defecto, <0>false</0>.",
+      "translation": "Solo dice qué escribiría. Por defecto, <0>false</0>.",
+      "where": "src/routes/tools/generate.fud",
+      "at": 26
+    },
+    "55005dcf": {
+      "source": "Los demás argumentos son las opciones de cada <0><1>fudic generate</1></0>, con el nombre en camelCase: <2>skipSpec</2> es <3>--skip-spec</3>.",
+      "translation": "Los demás argumentos son las opciones de cada <0><1>fudic generate</1></0>, con el nombre en camelCase: <2>skipSpec</2> es <3>--skip-spec</3>.",
+      "where": "src/routes/tools/generate.fud",
+      "at": 27
+    },
+    "362f80fb": {
+      "source": "<0>error-page</0> no lleva nombre. Una página enlaza el layout más cercano, y sin ninguno responde <1><2>FUD1582</2></1> y no escribe nada.",
+      "translation": "<0>error-page</0> no lleva nombre. Una página enlaza el layout más cercano, y sin ninguno responde <1><2>FUD1582</2></1> y no escribe nada.",
+      "where": "src/routes/tools/generate.fud",
+      "at": 28
+    },
+    "81e15486": {
+      "source": "<0>sw</0> tampoco: escribe el <1>sw.json</1> y el <2>sw.headers</2> de una app que empezó sin Service Worker. Si ya tiene los dos, responde <3><4>FUD0789</4></3> y no escribe nada.",
+      "translation": "<0>sw</0> tampoco: escribe el <1>sw.json</1> y el <2>sw.headers</2> de una app que empezó sin Service Worker. Si ya tiene los dos, responde <3><4>FUD0789</4></3> y no escribe nada.",
+      "where": "src/routes/tools/generate.fud",
+      "at": 29
+    },
+    "0ff7a913": {
+      "source": "fudic_new",
+      "translation": "fudic_new",
+      "where": "src/routes/tools/generate.fud",
+      "at": 30
+    },
+    "94b8216d": {
+      "source": "fudic_add",
+      "translation": "fudic_add",
+      "where": "src/routes/tools/generate.fud",
+      "at": 31
+    }
+  }
+}

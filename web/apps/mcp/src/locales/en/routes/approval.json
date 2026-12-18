@@ -1,0 +1,160 @@
+{
+  "routes/approval.fud": {
+    "43ce2665": {
+      "source": "Aprobar, caducar y reabrir · Fudic",
+      "translation": "Approve, expire and reopen · Fudic",
+      "where": "src/routes/approval.fud",
+      "at": 0
+    },
+    "ef295348": {
+      "source": "Con el MCP de Fudic, solo la persona aprueba los criterios de una pieza y el aspecto de un componente. El MCP lo apunta en el historial y da la aprobación por caducada en cuanto cambia lo aprobado.",
+      "translation": "With the Fudic MCP, only the person approves a piece's criteria and a component's look. The MCP records it in the history and treats the approval as expired as soon as what was approved changes.",
+      "where": "src/routes/approval.fud",
+      "at": 1
+    },
+    "e3d72be4": {
+      "source": "Qué aprueba la persona, cuándo caduca una aprobación y cómo se reabre una pieza terminada.",
+      "translation": "What the person approves, when an approval expires and how a finished piece is reopened.",
+      "where": "src/routes/approval.fud",
+      "at": 2
+    },
+    "6044f329": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/approval.fud",
+      "at": 3
+    },
+    "8a6a399e": {
+      "source": "Aprobar los criterios",
+      "translation": "Approving the criteria",
+      "where": "src/routes/approval.fud",
+      "at": 4
+    },
+    "7f1d8dda": {
+      "source": "Cuándo caduca",
+      "translation": "When it expires",
+      "where": "src/routes/approval.fud",
+      "at": 5
+    },
+    "b7c87967": {
+      "source": "Aprobar el aspecto",
+      "translation": "Approving the look",
+      "where": "src/routes/approval.fud",
+      "at": 6
+    },
+    "70eb9f63": {
+      "source": "Aceptar, reabrir y terminar",
+      "translation": "Accepting, reopening and finishing",
+      "where": "src/routes/approval.fud",
+      "at": 7
+    },
+    "ded89d97": {
+      "source": "Detalles",
+      "translation": "Details",
+      "where": "src/routes/approval.fud",
+      "at": 8
+    },
+    "116106ed": {
+      "source": "Aprobar, caducar y reabrir",
+      "translation": "Approve, expire and reopen",
+      "where": "src/routes/approval.fud",
+      "at": 9
+    },
+    "1428f949": {
+      "source": "Dos decisiones son solo tuyas: que los criterios de una pieza son los buenos y que un componente se ve bien. El modelo las apunta en el historial de la pieza cuando tú las tomas en la conversación, y el MCP las da por caducadas en cuanto cambia lo que aprobaste.",
+      "translation": "Two decisions are yours alone: that a piece's criteria are the right ones, and that a component looks right. The model records them in the piece's history when you make them in the conversation, and the MCP treats them as expired as soon as what you approved changes.",
+      "where": "src/routes/approval.fud",
+      "at": 10
+    },
+    "e060a6dc": {
+      "source": "Los criterios del <0>.fudspec</0> y los casos de su fixture se aprueban juntos. Cuando dices que sí, el modelo llama a <1>fudic_record</1>, que hace lo mismo que <2><3>fudic approve</3></2> en la terminal. En el <4>.fudlog</4> de la pieza queda tu nombre de git, cuántos criterios aprobaste y una huella de lo aprobado, un hash que cambia si cambia cualquier letra:",
+      "translation": "The criteria in the <0>.fudspec</0> and the cases in its fixture are approved together. When you say yes, the model calls <1>fudic_record</1>, which does the same as <2><3>fudic approve</3></2> in the terminal. The piece's <4>.fudlog</4> then holds your git name, how many criteria you approved and a fingerprint of what was approved, a hash that changes if any single letter changes:",
+      "where": "src/routes/approval.fud",
+      "at": 11
+    },
+    "5c6a004e": {
+      "source": "El <0>.fudlog</0> es el historial de la pieza: un fichero de texto en git que solo crece. Lo explica <1>Historial y aprobación</1>.",
+      "translation": "The <0>.fudlog</0> is the piece's history: a text file in git that only grows. <1>History and approval</1> explains it.",
+      "where": "src/routes/approval.fud",
+      "at": 12
+    },
+    "1a56cf72": {
+      "source": "Si el <0>.fudspec</0> o su fixture cambian después de aprobarlos, la aprobación caduca. Entonces el modelo tiene que enseñarte qué cambió y volver a preguntarte. Así ningún criterio cambia sin que lo sepas, ni uno nuevo ni uno que se relaja para que pase.",
+      "translation": "If the <0>.fudspec</0> or its fixture change after being approved, the approval expires. The model then has to show you what changed and ask you again. That way no criterion changes without your knowing, whether it is a new one or one relaxed to make it pass.",
+      "where": "src/routes/approval.fud",
+      "at": 13
+    },
+    "a71f7384": {
+      "source": "Un componente se aprueba también por cómo se ve. <0>fudic_look</0> pinta cada caso de su fixture en un navegador, guarda una captura de cada uno y la compara con la del último aspecto aprobado. El modelo te enseña las capturas, y si dices que sí, lo apunta.",
+      "translation": "A component is also approved by how it looks. <0>fudic_look</0> renders each case of its fixture in a browser, saves a screenshot of each and compares it with the one from the last approved look. The model shows you the screenshots, and if you say yes, it records it.",
+      "where": "src/routes/approval.fud",
+      "at": 14
+    },
+    "719d18bd": {
+      "source": "El aspecto aprobado caduca cuando cambia un fichero que puede cambiar cómo se dibuja el componente: su <0>.fud</0>, lo que enlaza o importa, o el CSS común a todo el proyecto. Si el componente ya estaba terminado, se reabre, y el modelo vuelve a pasar sus pruebas y a enseñarte las capturas.",
+      "translation": "The approved look expires when a file changes that could change how the component is drawn: its <0>.fud</0>, whatever it links or imports, or the CSS shared by the whole project. If the component was already finished, it reopens, and the model runs its tests again and shows you the screenshots.",
+      "where": "src/routes/approval.fud",
+      "at": 15
+    },
+    "51b80bd5": {
+      "source": "Ver no es aprobar. El modelo te puede enseñar una pieza o la app entera tantas veces como quieras, y nada queda aprobado hasta que lo dices tú.",
+      "translation": "Seeing is not approving. The model can show you a piece or the whole app as many times as you like, and nothing is approved until you say so.",
+      "where": "src/routes/approval.fud",
+      "at": 16
+    },
+    "9cc492ad": {
+      "source": "El historial guarda tres cosas más. Las dos primeras las apunta el modelo solo cuando tú lo dices, y con tus palabras:",
+      "translation": "The history keeps three more things. The model records the first two only when you say so, and in your words:",
+      "where": "src/routes/approval.fud",
+      "at": 17
+    },
+    "a6757d05": {
+      "source": "<0><1>accepted</1>.</0> El cliente aceptó la pieza. Hace lo mismo que <2><3>fudic accept</3></2>.",
+      "translation": "<0><1>accepted</1>.</0> The client accepted the piece. It does the same as <2><3>fudic accept</3></2>.",
+      "where": "src/routes/approval.fud",
+      "at": 18
+    },
+    "33f6ab43": {
+      "source": "<0><1>reopened</1>.</0> Pides cambiar una pieza terminada, y el texto dice por qué.",
+      "translation": "<0><1>reopened</1>.</0> You ask to change a finished piece, and the text says why.",
+      "where": "src/routes/approval.fud",
+      "at": 19
+    },
+    "85454a80": {
+      "source": "<0><1>done</1>.</0> La pieza pasó por todas sus fases.",
+      "translation": "<0><1>done</1>.</0> The piece went through all its phases.",
+      "where": "src/routes/approval.fud",
+      "at": 20
+    },
+    "1a581c30": {
+      "source": "El historial de una pieza se lee también desde la terminal, sin el MCP, con <0><1>fudic history</1></0>.",
+      "translation": "You can also read a piece's history from the terminal, without the MCP, with <0><1>fudic history</1></0>.",
+      "where": "src/routes/approval.fud",
+      "at": 21
+    },
+    "af24d996": {
+      "source": "<0>Un aspecto sin enseñar.</0> Si el modelo apunta un aspecto sin haber hecho las capturas de los ficheros tal como están, el MCP responde <1><2>FUD1427</2></1> y no escribe nada.",
+      "translation": "<0>A look never shown.</0> If the model records a look without having taken screenshots of the files as they currently are, the MCP answers <1><2>FUD1427</2></1> and writes nothing.",
+      "where": "src/routes/approval.fud",
+      "at": 22
+    },
+    "e28512bd": {
+      "source": "<0>Las capturas</0> se guardan en <1>.fudic/looks/</1>, que no va a git.",
+      "translation": "<0>The screenshots</0> are saved in <1>.fudic/looks/</1>, which doesn't go into git.",
+      "where": "src/routes/approval.fud",
+      "at": 23
+    },
+    "6d2ca3a4": {
+      "source": "Las fases de una pieza",
+      "translation": "The phases of a piece",
+      "where": "src/routes/approval.fud",
+      "at": 24
+    },
+    "a0d53d22": {
+      "source": "Lo que genera la CLI",
+      "translation": "What the CLI generates",
+      "where": "src/routes/approval.fud",
+      "at": 25
+    }
+  }
+}

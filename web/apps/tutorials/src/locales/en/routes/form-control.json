@@ -1,0 +1,226 @@
+{
+  "routes/form-control.fud": {
+    "406ed00c": {
+      "source": "Un control form-associated · Tutoriales de Fudic",
+      "translation": "A form-associated control · Fudic tutorials",
+      "where": "src/routes/form-control.fud",
+      "at": 0
+    },
+    "70e41bc0": {
+      "source": "Convierte un componente de Fudic en un campo de verdad con formassociated: su label, su error, su validez y su foco, como un input nativo.",
+      "translation": "Turn a Fudic component into a real field with formassociated: its label, error, validity and focus, just like a native input.",
+      "where": "src/routes/form-control.fud",
+      "at": 1
+    },
+    "ac829714": {
+      "source": "Un componente que el navegador y los lectores de pantalla tratan como un campo.",
+      "translation": "A component that the browser and screen readers treat as a field.",
+      "where": "src/routes/form-control.fud",
+      "at": 2
+    },
+    "78eebc65": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/form-control.fud",
+      "at": 3
+    },
+    "f0917905": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/form-control.fud",
+      "at": 4
+    },
+    "7b61fa5e": {
+      "source": "1. Crea la app y el formulario",
+      "translation": "1. Create the app and the form",
+      "where": "src/routes/form-control.fud",
+      "at": 5
+    },
+    "6814b618": {
+      "source": "2. El componente",
+      "translation": "2. The component",
+      "where": "src/routes/form-control.fud",
+      "at": 6
+    },
+    "bd778d34": {
+      "source": "3. Úsalo como un input",
+      "translation": "3. Use it like an input",
+      "where": "src/routes/form-control.fud",
+      "at": 7
+    },
+    "2a403585": {
+      "source": "4. Comprueba que es un campo",
+      "translation": "4. Check that it is a field",
+      "where": "src/routes/form-control.fud",
+      "at": 8
+    },
+    "34fae299": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/form-control.fud",
+      "at": 9
+    },
+    "0721e137": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/routes/form-control.fud",
+      "at": 10
+    },
+    "de4e813d": {
+      "source": "Formularios",
+      "translation": "Forms",
+      "where": "src/routes/form-control.fud",
+      "at": 11
+    },
+    "c8a22467": {
+      "source": "Un control form-associated",
+      "translation": "A form-associated control",
+      "where": "src/routes/form-control.fud",
+      "at": 12
+    },
+    "49292d98": {
+      "source": "Haces un componente con un <0><input></0> dentro y lo conviertes en un campo de verdad: su label, su error, su validez y su foco funcionan como en un input nativo.",
+      "translation": "You build a component with an <0><input></0> inside and turn it into a real field: its label, error, validity and focus work as in a native input.",
+      "where": "src/routes/form-control.fud",
+      "at": 13
+    },
+    "beb96083": {
+      "source": "Marcar un componente como <0>formassociated</0> y pasarle un campo con <1>control</1>.",
+      "translation": "Mark a component as <0>formassociated</0> and pass it a field with <1>control</1>.",
+      "where": "src/routes/form-control.fud",
+      "at": 14
+    },
+    "7a51e9ed": {
+      "source": "Llevar el label de la página al <0><input></0> de dentro con <1>shadowrootreferencetarget</1>.",
+      "translation": "Carry the page''s label through to the <0><input></0> inside with <1>shadowrootreferencetarget</1>.",
+      "where": "src/routes/form-control.fud",
+      "at": 15
+    },
+    "07109b63": {
+      "source": "Comprobar que el navegador lo trata como un campo, y saber lo que cuesta.",
+      "translation": "Check that the browser treats it as a field, and know what it costs.",
+      "where": "src/routes/form-control.fud",
+      "at": 16
+    },
+    "56a8f4a1": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Conviene haber hecho <0>Un formulario con binding</0>.",
+      "translation": "You need Node.js 22.12 or later and pnpm. It helps to have done <0>A form with binding</0> first.",
+      "where": "src/routes/form-control.fud",
+      "at": 17
+    },
+    "269727de": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea el formulario sin su test y añade los dos paquetes que necesita, el de formularios y <1>@fudic/http</1>. Declara un solo campo, el alias:",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. The CLI creates the form without its test and adds the two packages it needs, the forms package and <1>@fudic/http</1>. Declare a single field, the alias:",
+      "where": "src/routes/form-control.fud",
+      "at": 18
+    },
+    "2da78900": {
+      "source": "Un campo para el alias con una <0>@</0> delante, que no se escribe. Créalo sin test ni criterios, enlazado ya desde la página:",
+      "translation": "A field for the alias with an <0>@</0> in front of it, which the user does not type. Create it without a test or criteria, already linked from the page:",
+      "where": "src/routes/form-control.fud",
+      "at": 19
+    },
+    "47ffc997": {
+      "source": "Para el navegador, un componente con un <0><input></0> dentro no es un campo: un <1><label for></1> de la página no llega al <2><input></2> de dentro, y el componente no tiene validez. Escribe el componente con dos atributos más en su <3><template></3>:",
+      "translation": "To the browser, a component with an <0><input></0> inside is not a field: a <1><label for></1> on the page does not reach the <2><input></2> inside, and the component has no validity. Write the component with two more attributes on its <3><template></3>:",
+      "where": "src/routes/form-control.fud",
+      "at": 20
+    },
+    "d796224c": {
+      "source": "<0><1>ctrl</1></0> es el campo que le pasa la página. Su tipo, <2>Control</2>, viene de <3>@fudic/forms</3>, y el componente lo enlaza a su <4><input></4> con <5>control</5>, como haría una página.",
+      "translation": "<0><1>ctrl</1></0> is the field the page passes to it. Its type, <2>Control</2>, comes from <3>@fudic/forms</3>, and the component binds it to its <4><input></4> with <5>control</5>, as a page would.",
+      "where": "src/routes/form-control.fud",
+      "at": 21
+    },
+    "2880572b": {
+      "source": "<0><1>formassociated</1></0> es un marcador de Fudic: el componente entrega su valor y su validez al formulario y pasa el foco al <2><input></2> de dentro, con las APIs estándar de los <3>form-associated custom elements</3>.",
+      "translation": "<0><1>formassociated</1></0> is a Fudic marker: the component hands its value and validity to the form and passes focus to the <2><input></2> inside, using the standard APIs of <3>form-associated custom elements</3>.",
+      "where": "src/routes/form-control.fud",
+      "at": 22
+    },
+    "11ec6101": {
+      "source": "<0><1>shadowrootreferencetarget=\"field\"</1></0> es HTML estándar: lo que apunta al tag del componente, como un <2><label for></2>, sigue hasta el elemento de dentro con <3>id=\"field\"</3>.",
+      "translation": "<0><1>shadowrootreferencetarget=\"field\"</1></0> is standard HTML: whatever points at the component''s tag, such as a <2><label for></2>, is followed through to the element inside with <3>id=\"field\"</3>.",
+      "where": "src/routes/form-control.fud",
+      "at": 23
+    },
+    "1cd69b10": {
+      "source": "<0><1>shadowrootadoptedstylesheets=\"input\"</1></0> adopta la hoja del <2>input</2> de la guía de estilos, para que el campo se vea como los de la página.",
+      "translation": "<0><1>shadowrootadoptedstylesheets=\"input\"</1></0> adopts the style guide''s <2>input</2> stylesheet, so the field looks like the ones on the page.",
+      "where": "src/routes/form-control.fud",
+      "at": 24
+    },
+    "eddc5fda": {
+      "source": "La página escribe fuera el label y el error, igual que con un <0><input></0>, y le pasa el campo con <1>control</1>:",
+      "translation": "The page writes the label and the error outside, just as it would with an <0><input></0>, and passes it the field with <1>control</1>:",
+      "where": "src/routes/form-control.fud",
+      "at": 25
+    },
+    "f9ba1252": {
+      "source": "El <0>id</0> lo pone la página en el tag, y el label apunta a él. El <1>id=\"field\"</1> de dentro no choca con nada: los <2>id</2> de un shadow root son locales a él. Arranca <3>npx fudic dev</3>, abre <4>http://localhost:5173/</4> y mira el código fuente con Ctrl+U:",
+      "translation": "The page puts the <0>id</0> on the tag, and the label points to it. The <1>id=\"field\"</1> inside does not clash with anything: the <2>id</2>s of a shadow root are local to it. Start <3>npx fudic dev</3>, open <4>http://localhost:5173/</4> and look at the page source with Ctrl+U:",
+      "where": "src/routes/form-control.fud",
+      "at": 26
+    },
+    "fcc2f1d6": {
+      "source": "El <0>aria-describedby</0> del error está en el tag, como en un input, y <1>formassociated</1> se ha convertido en <2>shadowrootdelegatesfocus</2>, el atributo estándar que pasa el foco al primer elemento enfocable de dentro.",
+      "translation": "The error''s <0>aria-describedby</0> is on the tag, as on an input, and <1>formassociated</1> has become <2>shadowrootdelegatesfocus</2>, the standard attribute that passes focus to the first focusable element inside.",
+      "where": "src/routes/form-control.fud",
+      "at": 27
+    },
+    "6c5a71e1": {
+      "source": "<0>Pulsa en el texto «Alias».</0> El cursor aparece en el <1><input></1> de dentro del componente, como con un label nativo.",
+      "translation": "<0>Click the text \"Alias\".</0> The cursor appears in the <1><input></1> inside the component, as with a native label.",
+      "where": "src/routes/form-control.fud",
+      "at": 28
+    },
+    "1f2cb8cd": {
+      "source": "<0>Pulsa Save con el campo vacío.</0> Sale «Choose an alias.» y el foco entra en el campo.",
+      "translation": "<0>Press Save with the field empty.</0> \"Choose an alias.\" appears and focus moves into the field.",
+      "where": "src/routes/form-control.fud",
+      "at": 29
+    },
+    "f6f118d3": {
+      "source": "<0>Escribe <1>ad</1> y sal.</0> «At least 3 characters.». Añade una <2>a</2> y el error se va.",
+      "translation": "<0>Type <1>ad</1> and leave.</0> \"At least 3 characters.\" Add an <2>a</2> and the error goes away.",
+      "where": "src/routes/form-control.fud",
+      "at": 30
+    },
+    "e1923568": {
+      "source": "En la pestaña Accesibilidad de las herramientas del navegador, el <0><input></0> de dentro tiene de nombre «Alias», y mientras hay error, el texto del error como descripción y <1>invalid</1> a <2>true</2>: un lector de pantalla lo lee como cualquier campo. Y el componente cumple <3>:invalid</3>, así que se puede pintar desde fuera con CSS.",
+      "translation": "In the Accessibility tab of the browser''s developer tools, the <0><input></0> inside has the name \"Alias\", and while there is an error, the error text as its description and <1>invalid</1> set to <2>true</2>: a screen reader reads it like any other field. And the component matches <3>:invalid</3>, so it can be styled from outside with CSS.",
+      "where": "src/routes/form-control.fud",
+      "at": 31
+    },
+    "88ae0105": {
+      "source": "Lo que cuesta: un componente normal se hidrata en su primera interacción, y uno con <0>formassociated</0>, al cargar la página, porque sin su código no es un campo. En la pestaña Red, <1>myapp-input.js</1> se descarga antes de que toques nada. Úsalo cuando un campo lo necesite de verdad, y para lo demás, un <2><input></2> nativo.",
+      "translation": "What it costs: a regular component hydrates on its first interaction, while one with <0>formassociated</0> hydrates when the page loads, because without its code it is not a field. In the Network tab, <1>myapp-input.js</1> is downloaded before you touch anything. Use it when a field really needs it, and for everything else, a native <2><input></2>.",
+      "where": "src/routes/form-control.fud",
+      "at": 32
+    },
+    "ed53fc2c": {
+      "source": "<0>shadowrootreferencetarget</0> hoy solo lo tiene Chrome. En los demás navegadores, Fudic hace de respaldo con otras APIs estándar, y tu HTML no cambia. Cómo funciona el respaldo y cómo se decora el label con un componente está en <1>Controles form-associated</1>.",
+      "translation": "<0>shadowrootreferencetarget</0> is currently supported only by Chrome. In other browsers, Fudic provides a fallback with other standard APIs, and your HTML does not change. How the fallback works and how to decorate the label with a component are covered in <1>Form-associated controls</1>.",
+      "where": "src/routes/form-control.fud",
+      "at": 33
+    },
+    "efa7d2da": {
+      "source": "El proyecto terminado está en <0>la solución de Un control form-associated, en GitHub</0>. Compara tu <1>myapp-input.fud</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to A form-associated control on GitHub</0>. Compare your <1>myapp-input.fud</1> with theirs.",
+      "where": "src/routes/form-control.fud",
+      "at": 34
+    },
+    "d2415fad": {
+      "source": "Eventos del formulario",
+      "translation": "Form events",
+      "where": "src/routes/form-control.fud",
+      "at": 35
+    },
+    "3823c148": {
+      "source": "Reglas y patrones propios",
+      "translation": "Your own rules and patterns",
+      "where": "src/routes/form-control.fud",
+      "at": 36
+    }
+  }
+}

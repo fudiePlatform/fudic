@@ -1,0 +1,100 @@
+{
+  "routes/tools/contract.fud": {
+    "7125e288": {
+      "source": "fudic_contract · Fudic",
+      "translation": "fudic_contract · Fudic",
+      "where": "src/routes/tools/contract.fud",
+      "at": 0
+    },
+    "40ab59cb": {
+      "source": "fudic_contract, la herramienta del MCP de Fudic: lo que pide implementar un .fudapi, y un esqueleto. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_contract, a tool of the Fudic MCP: what a .fudapi asks you to implement, and a skeleton. Its arguments and a real call with its response.",
+      "where": "src/routes/tools/contract.fud",
+      "at": 1
+    },
+    "cf0e9307": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/tools/contract.fud",
+      "at": 2
+    },
+    "34b51fd3": {
+      "source": "Argumentos",
+      "translation": "Arguments",
+      "where": "src/routes/tools/contract.fud",
+      "at": 3
+    },
+    "b674361f": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/tools/contract.fud",
+      "at": 4
+    },
+    "3b448267": {
+      "source": "fudic_contract",
+      "translation": "fudic_contract",
+      "where": "src/routes/tools/contract.fud",
+      "at": 5
+    },
+    "04b49d59": {
+      "source": "<0>fudic_contract</0> lista cada declaración de un <1>.fudapi</1> que necesita un handler: su firma en TypeScript, el fichero en el que va y si está escrito. Para lo que falta, responde un esqueleto que compila. Lo cuenta <2>Servidor</2>.",
+      "translation": "<0>fudic_contract</0> lists every declaration of a <1>.fudapi</1> that needs a handler: its TypeScript signature, the file it goes in and whether it is written. For what is missing, it responds with a skeleton that compiles. <2>Server and data</2> explains it.",
+      "where": "src/routes/tools/contract.fud",
+      "at": 6
+    },
+    "1b424e3a": {
+      "source": "Argumento",
+      "translation": "Argument",
+      "where": "src/routes/tools/contract.fud",
+      "at": 7
+    },
+    "f296b4c0": {
+      "source": "Tipo",
+      "translation": "Type",
+      "where": "src/routes/tools/contract.fud",
+      "at": 8
+    },
+    "166bfbe4": {
+      "source": "Qué es",
+      "translation": "What it is",
+      "where": "src/routes/tools/contract.fud",
+      "at": 9
+    },
+    "b682962e": {
+      "source": "id",
+      "translation": "id",
+      "where": "src/routes/tools/contract.fud",
+      "at": 10
+    },
+    "bb5a17a3": {
+      "source": "texto",
+      "translation": "text",
+      "where": "src/routes/tools/contract.fud",
+      "at": 11
+    },
+    "a8707fdb": {
+      "source": "El id del <0>.fudapi</0>: su ruta bajo <1>src/</1>, sin la extensión (<2>routes/products</2>).",
+      "translation": "The id of the <0>.fudapi</0>: its path under <1>src/</1>, without the extension (<2>routes/products</2>).",
+      "where": "src/routes/tools/contract.fud",
+      "at": 12
+    },
+    "70573d4f": {
+      "source": "Con la función <0>search</0> recién declarada y sin handler:",
+      "translation": "With the <0>search</0> function just declared and no handler yet:",
+      "where": "src/routes/tools/contract.fud",
+      "at": 13
+    },
+    "3918fc29": {
+      "source": "fudic_describe",
+      "translation": "fudic_describe",
+      "where": "src/routes/tools/contract.fud",
+      "at": 14
+    },
+    "3baa92d4": {
+      "source": "fudic_test",
+      "translation": "fudic_test",
+      "where": "src/routes/tools/contract.fud",
+      "at": 15
+    }
+  }
+}

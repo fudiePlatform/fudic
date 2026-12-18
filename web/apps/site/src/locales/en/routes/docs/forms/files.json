@@ -2,158 +2,177 @@
   "routes/docs/forms/files.fud": {
     "5bde393e": {
       "source": "Ficheros · Fudic",
+      "translation": "Files · Fudic",
       "where": "src/routes/docs/forms/files.fud",
       "at": 0
     },
     "25fa45a6": {
       "source": "Campos de fichero en un formulario de Fudic: sus reglas, cómo suben, los límites del servidor, el progreso de la subida y cómo se cancela.",
+      "translation": "File fields in a Fudic form: their rules, how they upload, the server's limits, upload progress and how to cancel.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 1
     },
     "8a633921": {
       "source": "Subir ficheros con un formulario de Fudic: reglas, límites, progreso y cancelación.",
+      "translation": "Uploading files with a Fudic form: rules, limits, progress and cancellation.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 2
     },
     "8210e4e4": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/forms/files.fud",
       "at": 3
     },
     "31cd39b2": {
       "source": "Un campo de fichero",
+      "translation": "A file field",
       "where": "src/routes/docs/forms/files.fud",
       "at": 4
     },
     "d6967590": {
       "source": "En la vista",
+      "translation": "In the view",
       "where": "src/routes/docs/forms/files.fud",
       "at": 5
     },
     "44b52955": {
       "source": "Cómo suben",
+      "translation": "How they upload",
       "where": "src/routes/docs/forms/files.fud",
       "at": 6
     },
     "e08d9b17": {
       "source": "Los límites del servidor",
+      "translation": "The server's limits",
       "where": "src/routes/docs/forms/files.fud",
       "at": 7
     },
     "76c7bcb7": {
       "source": "Progreso y cancelación",
+      "translation": "Progress and cancellation",
       "where": "src/routes/docs/forms/files.fud",
       "at": 8
     },
     "be0071f2": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/forms/files.fud",
       "at": 9
     },
     "6f640ddf": {
       "source": "Ficheros",
+      "translation": "Files",
       "where": "src/routes/docs/forms/files.fud",
       "at": 10
     },
     "127c49ba": {
       "source": "Un fichero es un campo más del formulario, con su tipo y sus reglas. Lo que cambia es el envío: el fichero sube sin cargarse entero en memoria, y la vista puede enseñar cuánto lleva subido y cancelar la subida.",
+      "translation": "A file is just another field of the form, with its type and its rules. What changes is the submission: the file uploads without being loaded entirely into memory, and the view can show how much has been uploaded and cancel the upload.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 11
     },
     "1e5e689b": {
       "source": "Hay tres tipos: <0>file</0> (uno), <1>file?</1> (uno, opcional) y <2>file[]</2> (una lista). Sus reglas:",
+      "translation": "There are three types: <0>file</0> (one), <1>file?</1> (one, optional) and <2>file[]</2> (a list). Their rules:",
       "where": "src/routes/docs/forms/files.fud",
       "at": 12
     },
-    "17b973c7": {
-      "source": "form personForm\n  avatar  file?\n    accept \"image/png, image/jpeg\"  \"It must be a PNG or a JPEG.\"\n    max-size 2mb                     \"At most '{'n'}'.\"",
+    "c189f908": {
+      "source": "<0>accept</0> comprueba el tipo, con la sintaxis del atributo <1><2>accept</2></1> de HTML.",
+      "translation": "<0>accept</0> checks the type, using the syntax of the HTML <1><2>accept</2></1> attribute.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 13
     },
-    "c189f908": {
-      "source": "<0>accept</0> comprueba el tipo, con la sintaxis del atributo <1><2>accept</2></1> de HTML.",
+    "da6091b1": {
+      "source": "<0>max-size</0> limita el tamaño de cada fichero.",
+      "translation": "<0>max-size</0> limits the size of each file.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 14
     },
-    "da6091b1": {
-      "source": "<0>max-size</0> limita el tamaño de cada fichero.",
+    "8d7e4d19": {
+      "source": "En una lista, <0>min-length</0> y <1>max-length</1> limitan cuántos.",
+      "translation": "In a list, <0>min-length</0> and <1>max-length</1> limit how many.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 15
     },
-    "8d7e4d19": {
-      "source": "En una lista, <0>min-length</0> y <1>max-length</1> limitan cuántos.",
+    "a753ea1a": {
+      "source": "El navegador las comprueba cuando el usuario elige el fichero, sin subir nada. El servidor las vuelve a comprobar mientras lee, y corta en el byte que pasa del límite.",
+      "translation": "The browser checks them when the user picks the file, before uploading anything. The server checks them again while reading, and cuts off at the byte that exceeds the limit.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 16
     },
-    "a753ea1a": {
-      "source": "El navegador las comprueba cuando el usuario elige el fichero, sin subir nada. El servidor las vuelve a comprobar mientras lee, y corta en el byte que pasa del límite.",
+    "50710df7": {
+      "source": "El compilador copia el <0>accept</0> de la regla en el <1><input></1>, así que el diálogo del sistema solo enseña los ficheros que valen.",
+      "translation": "The compiler copies the rule's <0>accept</0> to the <1><input></1>, so the system dialog only shows the files that qualify.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 17
     },
-    "8b097d1c": {
-      "source": "<form control=@attachForm form:=@attach>\n  <label for=\"docs\">Documents</label>\n  <input id=\"docs\" type=\"file\" multiple control=@attachForm.docs>\n  <small error=@attachForm.docs></small>\n  <button type=\"submit\">Attach</button>\n</form>",
+    "4ef7f91d": {
+      "source": "Un formulario con ficheros sube como <0><1>multipart/form-data</1></0>: una parte con los demás campos, en el mismo formato que recibe la función, y otra parte por cada fichero.",
+      "translation": "A form with files uploads as <0><1>multipart/form-data</1></0>: one part with the other fields, in the same format the function receives, and one more part per file.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 18
     },
-    "50710df7": {
-      "source": "El compilador copia el <0>accept</0> de la regla en el <1><input></1>, así que el diálogo del sistema solo enseña los ficheros que valen.",
+    "9d3536c0": {
+      "source": "Ni el navegador ni el servidor cargan un fichero entero en memoria: lo leen a medida que pasa. En el handler, cada fichero es un <0>File</0> estándar, ya comprobado, que se puede guardar con su <1>stream()</1>.",
+      "translation": "Neither the browser nor the server loads a whole file into memory: they read it as it streams through. In the handler, each file is a standard <0>File</0>, already checked, which you can save with its <1>stream()</1>.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 19
     },
-    "4ef7f91d": {
-      "source": "Un formulario con ficheros sube como <0><1>multipart/form-data</1></0>: una parte con los demás campos, en el mismo formato que recibe la función, y otra parte por cada fichero.",
+    "6360feac": {
+      "source": "Por defecto, el servidor acepta ficheros de hasta 10 MB y hasta 20 por llamada. Se cambia en <0>fudic.json</0>:",
+      "translation": "By default, the server accepts files of up to 10 MB and up to 20 per call. Change this in <0>fudic.json</0>:",
       "where": "src/routes/docs/forms/files.fud",
       "at": 20
     },
-    "9d3536c0": {
-      "source": "Ni el navegador ni el servidor cargan un fichero entero en memoria: lo leen a medida que pasa. En el handler, cada fichero es un <0>File</0> estándar, ya comprobado, que se puede guardar con su <1>stream()</1>.",
+    "3ab6b854": {
+      "source": "Si un fichero pasa un límite, el servidor deja de leer y responde <0>413</0>. Si el <1>catches</1> del formulario incluye <2>413</2>, el error se pinta en él.",
+      "translation": "If a file exceeds a limit, the server stops reading and responds <0>413</0>. If the form's <1>catches</1> includes <2>413</2>, the error renders in the form.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 21
     },
-    "6360feac": {
-      "source": "Por defecto, el servidor acepta ficheros de hasta 10 MB y hasta 20 por llamada. Se cambia en <0>fudic.json</0>:",
+    "4a8a21c7": {
+      "source": "Mientras sube, <0>$progress()</0> dice cuánto lleva, y <1>$cancel()</1> corta la subida:",
+      "translation": "While it uploads, <0>$progress()</0> tells you how far along it is, and <1>$cancel()</1> stops the upload:",
       "where": "src/routes/docs/forms/files.fud",
       "at": 22
     },
-    "51b5a47c": {
-      "source": "'{'\n  \"serve\": '{'\n    \"uploads\": '{' \"maxFileSize\": \"50mb\", \"maxFiles\": 10 '}'\n  '}'\n'}'",
+    "9bc7b302": {
+      "source": "Al cancelar, el navegador deja de enviar bytes y el servidor tira lo que ya había recibido. No se lanza ni <0>fudic:result</0> ni <1>fudic:error</1>.",
+      "translation": "On cancel, the browser stops sending bytes and the server discards what it had already received. Neither <0>fudic:result</0> nor <1>fudic:error</1> fires.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 23
     },
-    "3ab6b854": {
-      "source": "Si un fichero pasa un límite, el servidor deja de leer y responde <0>413</0>. Si el <1>catches</1> del formulario incluye <2>413</2>, el error se pinta en él.",
+    "64f03009": {
+      "source": "<0><1><input type=\"file\"></1></0>: el campo para elegir ficheros.",
+      "translation": "<0><1><input type=\"file\"></1></0>: the field for choosing files.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 24
     },
-    "4a8a21c7": {
-      "source": "Mientras sube, <0>$progress()</0> dice cuánto lleva, y <1>$cancel()</1> corta la subida:",
+    "fc9634fb": {
+      "source": "<0><1>File</1></0>: el fichero en el navegador y en el handler.",
+      "translation": "<0><1>File</1></0>: the file in the browser and in the handler.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 25
     },
-    "a8bac73b": {
-      "source": "@if (attachForm.$progress() !== null) '{'\n  <progress aria-label=\"Uploading\"\n            value=@(attachForm.$progress()?.loaded)\n            max=@(attachForm.$progress()?.total)></progress>\n  <button type=\"button\" @click=@cancel>Cancel</button>\n'}'",
+    "82a15267": {
+      "source": "<0><1><progress></1></0>: la barra de progreso.",
+      "translation": "<0><1><progress></1></0>: the progress bar.",
       "where": "src/routes/docs/forms/files.fud",
       "at": 26
     },
-    "9bc7b302": {
-      "source": "Al cancelar, el navegador deja de enviar bytes y el servidor tira lo que ya había recibido. No se lanza ni <0>fudic:result</0> ni <1>fudic:error</1>.",
+    "819fe6a4": {
+      "source": "Resultado y error",
+      "translation": "Result and error",
       "where": "src/routes/docs/forms/files.fud",
       "at": 27
     },
-    "64f03009": {
-      "source": "<0><1><input type=\"file\"></1></0>: el campo para elegir ficheros.",
+    "10a92b30": {
+      "source": "Controles form-associated",
+      "translation": "Form-associated controls",
       "where": "src/routes/docs/forms/files.fud",
       "at": 28
-    },
-    "fc9634fb": {
-      "source": "<0><1>File</1></0>: el fichero en el navegador y en el handler.",
-      "where": "src/routes/docs/forms/files.fud",
-      "at": 29
-    },
-    "82a15267": {
-      "source": "<0><1><progress></1></0>: la barra de progreso.",
-      "where": "src/routes/docs/forms/files.fud",
-      "at": 30
     }
   }
 }

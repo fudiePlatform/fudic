@@ -60,131 +60,119 @@
       "where": "src/routes/docs/cli/generate/pipe.fud",
       "at": 9
     },
-    "6c88a274": {
-      "source": "fudic generate pipe <name>",
-      "translation": "fudic generate pipe <name>",
-      "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 10
-    },
     "8e4b4ee4": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 11
+      "at": 10
     },
     "4842167a": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 12
+      "at": 11
     },
     "ad57f502": {
       "source": "<name>",
       "translation": "<name>",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 13
+      "at": 12
     },
     "eba9835e": {
       "source": "<0>truncate</0> es el pipe <1>truncate</1> en <2>src/pipes/truncate.fudapi</2>.",
       "translation": "<0>truncate</0> es el pipe <1>truncate</1> en <2>src/pipes/truncate.fudapi</2>.",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 14
+      "at": 13
     },
     "771706bb": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 15
+      "at": 14
     },
     "056b9538": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 16
+      "at": 15
     },
     "99b97e6c": {
       "source": "--on <type>",
       "translation": "--on <type>",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 17
+      "at": 16
     },
     "dcfde861": {
       "source": "Lo que formatea: un tipo del <0>.fudapi</0>. Por defecto, <1>str</1>.",
       "translation": "Lo que formatea: un tipo del <0>.fudapi</0>. Por defecto, <1>str</1>.",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 18
+      "at": 17
     },
     "6375930d": {
       "source": "--project <name>",
       "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 19
+      "at": 18
     },
     "4e6ab621": {
       "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
       "translation": "La app o la librería donde se crea. Por defecto, en la que estás.",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 20
+      "at": 19
     },
     "87e351ca": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 21
+      "at": 20
     },
     "47329c53": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 22
+      "at": 21
     },
     "f9af17a6": {
       "source": "--force",
       "translation": "--force",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 23
+      "at": 22
     },
     "14f69e92": {
       "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "translation": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 24
+      "at": 23
     },
     "af4e0965": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 25
-    },
-    "59eedd6f": {
-      "source": "fudic g pipe truncate\nfudic g pipe initials --on Person --project ui",
-      "translation": "fudic g pipe truncate\nfudic g pipe initials --on Person --project ui",
-      "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 26
+      "at": 24
     },
     "a03dfe15": {
       "source": "El contrato y la implementación que escribe <0>fudic g pipe truncate</0>:",
       "translation": "El contrato y la implementación que escribe <0>fudic g pipe truncate</0>:",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 27
-    },
-    "c41a9c31": {
-      "source": "pipe truncate\n  on str",
-      "translation": "pipe truncate\n  on str",
-      "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 28
-    },
-    "a73227dd": {
-      "source": "import '{' truncate '}' from ''fudic:pipes/truncate'';\n\nexport default truncate.implement((value, locale) => value);",
-      "translation": "import '{' truncate '}' from ''fudic:pipes/truncate'';\n\nexport default truncate.implement((value, locale) => value);",
-      "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 29
+      "at": 25
     },
     "c5808d98": {
       "source": "<0>Pipes</0>: qué es un pipe y los que trae Fudic de serie.",
       "translation": "<0>Pipes</0>: qué es un pipe y los que trae Fudic de serie.",
       "where": "src/routes/docs/cli/generate/pipe.fud",
-      "at": 30
+      "at": 26
+    },
+    "06982496": {
+      "source": "fudic generate form",
+      "translation": "fudic generate form",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 27
+    },
+    "0365c3c9": {
+      "source": "fudic generate middleware",
+      "translation": "fudic generate middleware",
+      "where": "src/routes/docs/cli/generate/pipe.fud",
+      "at": 28
     }
   }
 }

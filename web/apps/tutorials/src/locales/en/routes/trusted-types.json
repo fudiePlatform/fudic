@@ -1,0 +1,214 @@
+{
+  "routes/trusted-types.fud": {
+    "7ddedbbd": {
+      "source": "Trusted Types · Tutoriales de Fudic",
+      "translation": "Trusted Types · Fudic tutorials",
+      "where": "src/routes/trusted-types.fud",
+      "at": 0
+    },
+    "fdae902a": {
+      "source": "Trusted Types en una app de Fudic: el aviso del editor ante un innerHTML con texto, el navegador que lo bloquea, y las dos salidas, textContent para el texto y @raw con trustedHtml para el HTML de tu app.",
+      "translation": "Trusted Types in a Fudic app: the editor''s warning on an innerHTML with text, the browser blocking it, and the two ways out, textContent for text and @raw with trustedHtml for your app''s HTML.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 1
+    },
+    "3995ab14": {
+      "source": "Un innerHTML con texto lo bloquea el navegador. Mira el aviso, el bloqueo y las dos formas de hacerlo bien.",
+      "translation": "The browser blocks an innerHTML with text. See the warning, the block and the two right ways to do it.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 2
+    },
+    "e69ddd58": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/trusted-types.fud",
+      "at": 3
+    },
+    "13c29f5b": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/trusted-types.fud",
+      "at": 4
+    },
+    "623ff957": {
+      "source": "1. Un aviso con innerHTML",
+      "translation": "1. A warning with innerHTML",
+      "where": "src/routes/trusted-types.fud",
+      "at": 5
+    },
+    "6fdbc686": {
+      "source": "2. El navegador lo bloquea",
+      "translation": "2. The browser blocks it",
+      "where": "src/routes/trusted-types.fud",
+      "at": 6
+    },
+    "6af36df9": {
+      "source": "3. Si es texto",
+      "translation": "3. If it is text",
+      "where": "src/routes/trusted-types.fud",
+      "at": 7
+    },
+    "1bc63d2d": {
+      "source": "4. Si es HTML",
+      "translation": "4. If it is HTML",
+      "where": "src/routes/trusted-types.fud",
+      "at": 8
+    },
+    "48e0d617": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/trusted-types.fud",
+      "at": 9
+    },
+    "5dcc6e4a": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/routes/trusted-types.fud",
+      "at": 10
+    },
+    "397116b9": {
+      "source": "Seguridad",
+      "translation": "Security",
+      "where": "src/routes/trusted-types.fud",
+      "at": 11
+    },
+    "574c5359": {
+      "source": "Trusted Types",
+      "translation": "Trusted Types",
+      "where": "src/routes/trusted-types.fud",
+      "at": 12
+    },
+    "880d5745": {
+      "source": "Escribes un componente que pinta un mensaje con <0>innerHTML</0>, ves cómo el editor avisa y el navegador lo bloquea, y lo arreglas de las dos formas que valen.",
+      "translation": "You write a component that renders a message with <0>innerHTML</0>, see how the editor warns you and the browser blocks it, and fix it in the two ways that work.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 13
+    },
+    "40b6d7e3": {
+      "source": "Entender qué bloquean los Trusted Types estándar y por qué.",
+      "translation": "Understand what the standard Trusted Types block, and why.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 14
+    },
+    "f44b0398": {
+      "source": "Reconocer el aviso del editor antes de que falle en el navegador.",
+      "translation": "Recognize the editor''s warning before it fails in the browser.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 15
+    },
+    "3248858b": {
+      "source": "Elegir entre <0>textContent</0> y <1>@raw</1> con <2>trustedHtml</2>.",
+      "translation": "Choose between <0>textContent</0> and <1>@raw</1> with <2>trustedHtml</2>.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 16
+    },
+    "b4fd2475": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y Chrome o Edge.",
+      "translation": "You need Node.js 22.12 or later, pnpm, and Chrome or Edge.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 17
+    },
+    "ce7d8c3e": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El componente tiene un botón que escribe un mensaje en un párrafo, con <1>innerHTML</1>:",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. The component has a button that writes a message into a paragraph, with <1>innerHTML</1>:",
+      "where": "src/routes/trusted-types.fud",
+      "at": 18
+    },
+    "4469aa39": {
+      "source": "Ponlo en la página, debajo del título:",
+      "translation": "Put it in the page, below the title:",
+      "where": "src/routes/trusted-types.fud",
+      "at": 19
+    },
+    "08cb9875": {
+      "source": "El editor subraya <0>box.innerHTML = message</0> con un aviso:",
+      "translation": "The editor underlines <0>box.innerHTML = message</0> with a warning:",
+      "where": "src/routes/trusted-types.fud",
+      "at": 20
+    },
+    "2ed10551": {
+      "source": "La CSP de <0>page.headers</0> trae dos líneas que activan los Trusted Types:",
+      "translation": "The CSP in <0>page.headers</0> carries two lines that enable Trusted Types:",
+      "where": "src/routes/trusted-types.fud",
+      "at": 21
+    },
+    "8f34f5ba": {
+      "source": "Con ellas, el navegador no acepta un texto en <0>innerHTML</0>, ni en ningún otro sitio donde un texto se convierte en HTML o en código. Solo acepta un objeto creado por una política con nombre, y la única que vale es <1>fudic</1>.",
+      "translation": "With them, the browser doesn''t accept a string in <0>innerHTML</0>, or anywhere else a string is turned into HTML or code. It only accepts an object created by a named policy, and the only one allowed is <1>fudic</1>.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 22
+    },
+    "85d7bfd6": {
+      "source": "La CSP no sale en <0>fudic dev</0>, así que se prueba con el build:",
+      "translation": "The CSP isn''t sent in <0>fudic dev</0>, so you test with the build:",
+      "where": "src/routes/trusted-types.fud",
+      "at": 23
+    },
+    "a146b852": {
+      "source": "El build repite el aviso:",
+      "translation": "The build repeats the warning:",
+      "where": "src/routes/trusted-types.fud",
+      "at": 24
+    },
+    "e78c5771": {
+      "source": "Abre <0>http://localhost:4173/</0> con la consola de las herramientas de desarrollo abierta y pulsa Save. El párrafo se queda vacío, y la consola dice por qué:",
+      "translation": "Open <0>http://localhost:4173/</0> with the DevTools console open and click Save. The paragraph stays empty, and the console says why:",
+      "where": "src/routes/trusted-types.fud",
+      "at": 25
+    },
+    "5892c945": {
+      "source": "Si <0>message</0> viniera de un usuario, con un <1><img onerror=…></1> dentro, este bloqueo es lo que impediría que su código se ejecute en tu página.",
+      "translation": "If <0>message</0> came from a user, with an <1><img onerror=…></1> inside, this block is what would stop their code from running on your page.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 26
+    },
+    "8ec36154": {
+      "source": "Casi siempre, lo que se quiere escribir es texto. Para eso está <0>textContent</0>, que no interpreta nada. La bombilla del aviso lo cambia por ti con «Use textContent», o escríbelo a mano:",
+      "translation": "Most of the time, what you want to write is text. That is what <0>textContent</0> is for, since it interprets nothing. The warning''s lightbulb changes it for you with \"Use textContent\", or write it by hand:",
+      "where": "src/routes/trusted-types.fud",
+      "at": 27
+    },
+    "e0cfc1b2": {
+      "source": "El aviso desaparece del editor y del build. Para la preview, construye y sirve otra vez, y pulsa Save. El párrafo dice <0>Saved <b>3</b> changes</0>, con las etiquetas a la vista: es texto, no HTML.",
+      "translation": "The warning disappears from the editor and the build. For the preview, build and serve again, and click Save. The paragraph says <0>Saved <b>3</b> changes</0>, with the tags in plain view: it is text, not HTML.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 28
+    },
+    "a3ea252f": {
+      "source": "Si el mensaje es HTML de tu app y quieres la negrita, no lo escribas a mano en el DOM: márcalo con <0>trustedHtml</0> y píntalo con <1>@raw</1> en la plantilla. Un signal decide cuándo se ve:",
+      "translation": "If the message is HTML from your app and you want the bold text, don''t write it by hand into the DOM: mark it with <0>trustedHtml</0> and render it with <1>@raw</1> in the template. A signal decides when it shows:",
+      "where": "src/routes/trusted-types.fud",
+      "at": 29
+    },
+    "dd01fb8b": {
+      "source": "Construye, sirve y pulsa Save. El párrafo dice «Saved <0>3</0> changes» con el 3 en negrita, y la consola no dice nada. <1>@raw</1> pasa el HTML por la política <2>fudic</2>, así que el navegador lo acepta. Fudic no limpia ese HTML: si viene de tus usuarios, límpialo antes de marcarlo. Cuándo usar <3>@raw</3> está en <4>HTML sin escapar con @raw</4>.",
+      "translation": "Build, serve and click Save. The paragraph says \"Saved <0>3</0> changes\" with the 3 in bold, and the console says nothing. <1>@raw</1> passes the HTML through the <2>fudic</2> policy, so the browser accepts it. Fudic doesn''t sanitize that HTML: if it comes from your users, sanitize it before marking it. When to use <3>@raw</3> is covered in <4>Unescaped HTML with @raw</4>.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 30
+    },
+    "f5bf0b13": {
+      "source": "Si una librería pinta HTML con su propia política, añade su nombre a <0>trusted-types</0>, detrás de <1>fudic</1>. Todo esto, y dónde busca Fudic el aviso, está en <2>HTML seguro</2>.",
+      "translation": "If a library renders HTML with its own policy, add its name to <0>trusted-types</0>, after <1>fudic</1>. All of this, and where Fudic looks for the warning, is covered in <2>Safe HTML</2>.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 31
+    },
+    "f1f642dc": {
+      "source": "El proyecto terminado está en <0>la solución de Trusted Types, en GitHub</0>. Compara tu componente con el suyo.",
+      "translation": "The finished project is in <0>the solution to Trusted Types on GitHub</0>. Compare your component with the one in the solution.",
+      "where": "src/routes/trusted-types.fud",
+      "at": 32
+    },
+    "bad8e71b": {
+      "source": "Content Security Policy",
+      "translation": "Content Security Policy",
+      "where": "src/routes/trusted-types.fud",
+      "at": 33
+    },
+    "bc5e5366": {
+      "source": "Caché HTTP de páginas y assets",
+      "translation": "HTTP caching for pages and assets",
+      "where": "src/routes/trusted-types.fud",
+      "at": 34
+    }
+  }
+}

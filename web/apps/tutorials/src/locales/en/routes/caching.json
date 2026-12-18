@@ -1,0 +1,256 @@
+{
+  "routes/caching.fud": {
+    "64655736": {
+      "source": "Las cabeceras viajan dentro del build, y la preview las lee al arrancar. Construye y sírvela otra vez:",
+      "translation": "The headers travel inside the build, and the preview reads them on startup. Build and serve it again:",
+      "where": "src/routes/caching.fud",
+      "at": 28
+    },
+    "90391615": {
+      "source": "Para la preview y cambia el color del favicon. En <0>src/brand/favicon.svg</0>, el primer <1>fill</1> es el fondo: cámbialo de <2>#ff4f5a</2> a marrón café.",
+      "translation": "Stop the preview and change the favicon''s color. In <0>src/brand/favicon.svg</0>, the first <1>fill</1> is the background: change it from <2>#ff4f5a</2> to coffee brown.",
+      "where": "src/routes/caching.fud",
+      "at": 31
+    },
+    "db74e93e": {
+      "source": "Caché HTTP de páginas y assets · Tutoriales de Fudic",
+      "translation": "HTTP caching for pages and assets · Fudic tutorials",
+      "where": "src/routes/caching.fud",
+      "at": 0
+    },
+    "5084f5cd": {
+      "source": "La caché HTTP de una app de Fudic, medida con curl: los ficheros con hash guardados un año, la página que se pide siempre, la revalidación con 304 y el aviso FUD1552 sobre un fichero sin hash.",
+      "translation": "The HTTP cache of a Fudic app, measured with curl: hashed files cached for a year, the page that is always requested, revalidation with 304 and the FUD1552 warning about a file without a hash.",
+      "where": "src/routes/caching.fud",
+      "at": 1
+    },
+    "d31a761c": {
+      "source": "Qué guarda el navegador de tu app, cuánto tiempo, y cómo se lo dices en assets.headers.",
+      "translation": "What the browser stores from your app, for how long, and how you tell it in assets.headers.",
+      "where": "src/routes/caching.fud",
+      "at": 2
+    },
+    "d4cf7be4": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/caching.fud",
+      "at": 3
+    },
+    "5b91a642": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/caching.fud",
+      "at": 4
+    },
+    "10b570a9": {
+      "source": "1. Crea la app y constrúyela",
+      "translation": "1. Create the app and build it",
+      "where": "src/routes/caching.fud",
+      "at": 5
+    },
+    "f1ff0bbf": {
+      "source": "2. Lo que dice cada respuesta",
+      "translation": "2. What each response says",
+      "where": "src/routes/caching.fud",
+      "at": 6
+    },
+    "1904ea09": {
+      "source": "3. Guardar y preguntar: el 304",
+      "translation": "3. Store and ask: the 304",
+      "where": "src/routes/caching.fud",
+      "at": 7
+    },
+    "f4f8218e": {
+      "source": "4. Por qué un año es seguro",
+      "translation": "4. Why a year is safe",
+      "where": "src/routes/caching.fud",
+      "at": 8
+    },
+    "5899465e": {
+      "source": "5. Un fichero sin hash",
+      "translation": "5. A file without a hash",
+      "where": "src/routes/caching.fud",
+      "at": 9
+    },
+    "1d7562be": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/caching.fud",
+      "at": 10
+    },
+    "339887c1": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/routes/caching.fud",
+      "at": 11
+    },
+    "c6c23953": {
+      "source": "Rendimiento",
+      "translation": "Performance",
+      "where": "src/routes/caching.fud",
+      "at": 12
+    },
+    "65d57f07": {
+      "source": "Caché HTTP de páginas y assets",
+      "translation": "HTTP caching for pages and assets",
+      "where": "src/routes/caching.fud",
+      "at": 13
+    },
+    "a5421a4a": {
+      "source": "Mides con <0>curl</0> qué guarda el navegador de cada fichero de tu app, y lo cambias en <1>assets.headers</1>.",
+      "translation": "You use <0>curl</0> to measure what the browser stores for each file of your app, and you change it in <1>assets.headers</1>.",
+      "where": "src/routes/caching.fud",
+      "at": 14
+    },
+    "d000f7d2": {
+      "source": "Leer la cabecera <0>Cache-Control</0> de una página y de sus ficheros.",
+      "translation": "Read the <0>Cache-Control</0> header of a page and its files.",
+      "where": "src/routes/caching.fud",
+      "at": 15
+    },
+    "be8c9808": {
+      "source": "Saber por qué lo que lleva hash en el nombre se guarda un año, y lo demás pregunta con un 304.",
+      "translation": "Understand why anything with a hash in its name is stored for a year, while everything else asks with a 304.",
+      "where": "src/routes/caching.fud",
+      "at": 16
+    },
+    "86ba0327": {
+      "source": "Reconocer el aviso <0>FUD1552</0> sobre un fichero que cambia sin cambiar de nombre.",
+      "translation": "Recognize the <0>FUD1552</0> warning about a file that changes without changing its name.",
+      "where": "src/routes/caching.fud",
+      "at": 17
+    },
+    "e4a4f7ce": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>.",
+      "translation": "You need Node.js 22.12 or later, pnpm and <0>curl</0>.",
+      "where": "src/routes/caching.fud",
+      "at": 18
+    },
+    "126e194b": {
+      "source": "La caché se mide sobre el build, que es lo que se despliega:",
+      "translation": "You measure the cache on the build, because that is what you deploy:",
+      "where": "src/routes/caching.fud",
+      "at": 19
+    },
+    "35e4a96a": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El build escribe en <1>dist/</1> los ficheros de la marca con un trozo de su contenido en el nombre, el <2>hash</2>:",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. The build writes the brand files to <1>dist/</1> with a piece of their content in the name, the <2>hash</2>:",
+      "where": "src/routes/caching.fud",
+      "at": 20
+    },
+    "e9571d8c": {
+      "source": "Si el contenido cambia, cambia el nombre. Por eso un fichero con hash se puede guardar para siempre: la versión nueva llegará con otra URL. El CSS viaja dentro de la página. Una página con componentes suma el runtime de Fudic, en <0>/_fudic/</0>, con el hash en el nombre de la carpeta, y sus scripts, <1>/fudic-main-…js</1> y <2>/fudic-boot-…js</2>. Tus nombres pueden ser otros si tu versión de Fudic no es la misma.",
+      "translation": "If the content changes, the name changes. That is why a file with a hash can be stored forever: the new version arrives under a different URL. The CSS travels inside the page. A page with components adds the Fudic runtime, in <0>/_fudic/</0>, with the hash in the folder name, and its scripts, <1>/fudic-main-…js</1> and <2>/fudic-boot-…js</2>. Your names may differ if your version of Fudic is not the same.",
+      "where": "src/routes/caching.fud",
+      "at": 21
+    },
+    "e525a01d": {
+      "source": "Sirve el build:",
+      "translation": "Serve the build:",
+      "where": "src/routes/caching.fud",
+      "at": 22
+    },
+    "abf62e45": {
+      "source": "En otra terminal, pide las cabeceras del favicon, con el nombre que te haya dado tu build:",
+      "translation": "In another terminal, request the favicon''s headers, using the name your build gave it:",
+      "where": "src/routes/caching.fud",
+      "at": 23
+    },
+    "aaa43f6e": {
+      "source": "<0>max-age=31536000</0> es un año en segundos, e <1>immutable</1> le dice al navegador que no pregunte ni al recargar. La fuente, <2>/assets/inter-tight-wght-400-600-2y8XCkcG.woff2</2>, sale con el mismo año. Abre <3>assets.headers</3>, en la raíz de la app, para ver de dónde sale cada valor:",
+      "translation": "<0>max-age=31536000</0> is a year in seconds, and <1>immutable</1> tells the browser not to ask, even on reload. The font, <2>/assets/inter-tight-wght-400-600-2y8XCkcG.woff2</2>, goes out with the same year. Open <3>assets.headers</3>, in the root of the app, to see where each value comes from:",
+      "where": "src/routes/caching.fud",
+      "at": 24
+    },
+    "08ec964b": {
+      "source": "<0>**</0> vale cualquier cosa, también varias carpetas, y <1>*</1> un trozo del nombre, sin cruzar una <2>/</2>. Las cuatro rutas, una debajo de otra, comparten la cabecera sangrada debajo de la última: son todo lo que el build nombra con hash. Lo demás cae en <3>/**</3>, que también lleva <4>nosniff</4>: el navegador no adivina el tipo de un fichero por su contenido.",
+      "translation": "<0>**</0> matches anything, including several folders, and <1>*</1> matches part of a name, without crossing a <2>/</2>. The four paths, one under the other, share the indented header below the last one: they are everything the build names with a hash. Everything else falls under <3>/**</3>, which also carries <4>nosniff</4>: the browser does not guess a file''s type from its content.",
+      "where": "src/routes/caching.fud",
+      "at": 25
+    },
+    "3468060b": {
+      "source": "La página no es un fichero estático y no pasa por <0>assets.headers</0>: con <1>curl -sI http://localhost:4173/</1> verás que no trae <2>Cache-Control</2>, pero sí un <3>etag</3>. El navegador la pregunta en cada visita, y mientras no cambie el servidor le contesta con el <4>304</4> del paso siguiente, sin volver a mandarla (<5>Las páginas pintadas en el build</5>).",
+      "translation": "The page is not a static file and does not go through <0>assets.headers</0>: with <1>curl -sI http://localhost:4173/</1> you will see that it has no <2>Cache-Control</2>, but it does have an <3>etag</3>. The browser asks for it on every visit, and as long as it has not changed the server answers with the <4>304</4> of the next step, without sending it again (<5>Pages rendered at build time</5>).",
+      "where": "src/routes/caching.fud",
+      "at": 26
+    },
+    "19f9662a": {
+      "source": "Lo que pones en <0>public/</0> se copia tal cual, sin hash. Para la preview con Ctrl+C y crea una lista de precios:",
+      "translation": "Whatever you put in <0>public/</0> is copied as it is, without a hash. Stop the preview with Ctrl+C and create a price list:",
+      "where": "src/routes/caching.fud",
+      "at": 27
+    },
+    "34dbd861": {
+      "source": "Le toca la regla de <0>/**</0>, <1>no-cache</1>, que no quiere decir «no guardar»: el navegador guarda el fichero, pero antes de usarlo pregunta al servidor si ha cambiado, con el <2>etag</2> que recibió. Haz tú esa pregunta, con el <3>etag</3> de tu respuesta:",
+      "translation": "It gets the <0>/**</0> rule, <1>no-cache</1>, which does not mean \"do not store\": the browser stores the file, but before using it asks the server whether it has changed, with the <2>etag</2> it received. Ask that question yourself, with the <3>etag</3> from your response:",
+      "where": "src/routes/caching.fud",
+      "at": 29
+    },
+    "7d3fc328": {
+      "source": "Un <0>304</0>, sin cuerpo: «el que tienes sigue valiendo». Es barato, pero sigue siendo un viaje al servidor antes de poder usarlo, y en una red móvil se nota. Con un <1>etag</1> que no es el actual, la respuesta es un <2>200</2> con el fichero entero. Lo que lleva hash se ahorra ese viaje.",
+      "translation": "A <0>304</0>, with no body: \"the one you have is still good\". It is cheap, but it is still a trip to the server before you can use the file, and on a mobile network you notice it. With an <1>etag</1> that is not the current one, the response is a <2>200</2> with the whole file. Anything with a hash skips that trip.",
+      "where": "src/routes/caching.fud",
+      "at": 30
+    },
+    "fcf3a462": {
+      "source": "Construye otra vez con <0>npx fudic build</0>:",
+      "translation": "Build again with <0>npx fudic build</0>:",
+      "where": "src/routes/caching.fud",
+      "at": 32
+    },
+    "4a37714a": {
+      "source": "El favicon tiene nombre nuevo, y la página, que se pregunta en cada visita, ya enlaza a él. El navegador pedirá la URL nueva, aunque guarde la vieja un año. La fuente no ha cambiado y conserva su nombre: quien ya la tenía no la vuelve a descargar.",
+      "translation": "The favicon has a new name, and the page, which is checked on every visit, already links to it. The browser will request the new URL, even though it keeps the old one for a year. The font has not changed and keeps its name: anyone who already had it does not download it again.",
+      "where": "src/routes/caching.fud",
+      "at": 33
+    },
+    "d5806aa5": {
+      "source": "Los precios cambian poco. Dales un día de caché, al final de <0>assets.headers</0>:",
+      "translation": "Prices rarely change. Give them a day of cache, at the end of <0>assets.headers</0>:",
+      "where": "src/routes/caching.fud",
+      "at": 34
+    },
+    "114fc4af": {
+      "source": "Construye. El build avisa:",
+      "translation": "Build. The build warns:",
+      "where": "src/routes/caching.fud",
+      "at": 35
+    },
+    "78f95a0a": {
+      "source": "Si mañana cambias un precio, quien ya tenía el fichero seguirá viendo el viejo hasta que pase el día, porque la URL es la misma. Para un fichero sin hash, una caché corta:",
+      "translation": "If you change a price tomorrow, anyone who already had the file will keep seeing the old one until the day is over, because the URL is the same. For a file without a hash, use a short cache:",
+      "where": "src/routes/caching.fud",
+      "at": 36
+    },
+    "b278efe1": {
+      "source": "Cinco minutos, y el build ya no avisa. Sirve la preview y comprueba la cabecera con <0>curl -sI http://localhost:4173/prices.json</0>:",
+      "translation": "Five minutes, and the build no longer warns. Serve the preview and check the header with <0>curl -sI http://localhost:4173/prices.json</0>:",
+      "where": "src/routes/caching.fud",
+      "at": 37
+    },
+    "64d6e453": {
+      "source": "El aviso sale a partir de un día, o con <0>immutable</0>. Qué es cada caché del navegador, también la del Service Worker y la de ida y vuelta, está en <1>Las cachés del navegador</1>. Al acabar, para la preview con Ctrl+C.",
+      "translation": "The warning appears from one day up, or with <0>immutable</0>. What each browser cache is, including the Service Worker''s and the back-and-forward one, is covered in <1>The browser''s caches</1>. When you are done, stop the preview with Ctrl+C.",
+      "where": "src/routes/caching.fud",
+      "at": 38
+    },
+    "b4a0d989": {
+      "source": "El proyecto terminado está en <0>la solución de Caché HTTP de páginas y assets, en GitHub</0>. Compara tu <1>assets.headers</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to HTTP caching for pages and assets on GitHub</0>. Compare your <1>assets.headers</1> with theirs.",
+      "where": "src/routes/caching.fud",
+      "at": 39
+    },
+    "16878d80": {
+      "source": "Trusted Types",
+      "translation": "Trusted Types",
+      "where": "src/routes/caching.fud",
+      "at": 40
+    },
+    "60f9351b": {
+      "source": "Un 100 en Lighthouse",
+      "translation": "A 100 in Lighthouse",
+      "where": "src/routes/caching.fud",
+      "at": 41
+    }
+  }
+}

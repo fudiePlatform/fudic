@@ -1,0 +1,226 @@
+{
+  "routes/route-events.fud": {
+    "20986661": {
+      "source": "Un bus entre componentes",
+      "translation": "A bus between components",
+      "where": "src/routes/route-events.fud",
+      "at": 35
+    },
+    "46811152": {
+      "source": "4. Quién oye qué",
+      "translation": "4. Who hears what",
+      "where": "src/routes/route-events.fud",
+      "at": 8
+    },
+    "93293479": {
+      "source": "Pulsa Click me tres veces: el número llega a 3.",
+      "translation": "Click the Click me button three times: the number reaches 3.",
+      "where": "src/routes/route-events.fud",
+      "at": 20
+    },
+    "2d2feb0d": {
+      "source": "Manejadores en la ruta · Tutoriales de Fudic",
+      "translation": "Handlers in the route · Fudic tutorials",
+      "where": "src/routes/route-events.fud",
+      "at": 0
+    },
+    "98efb5ad": {
+      "source": "Un manejador de eventos escrito en la página de Fudic, sin componente, y la diferencia entre escuchar en el host de un componente y en su shadow root.",
+      "translation": "An event handler written in a Fudic page, with no component, and the difference between listening on a component''s host and on its shadow root.",
+      "where": "src/routes/route-events.fud",
+      "at": 1
+    },
+    "f696976f": {
+      "source": "Un clic atendido por la página, y un componente que escucha en dos sitios: su host y su shadow root.",
+      "translation": "A click handled by the page, and a component that listens in two places: its host and its shadow root.",
+      "where": "src/routes/route-events.fud",
+      "at": 2
+    },
+    "6d5b542d": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/route-events.fud",
+      "at": 3
+    },
+    "9eba2f0c": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/route-events.fud",
+      "at": 4
+    },
+    "be9d4d16": {
+      "source": "1. Crea la app",
+      "translation": "1. Create the app",
+      "where": "src/routes/route-events.fud",
+      "at": 5
+    },
+    "12a79bab": {
+      "source": "2. Un manejador en la página",
+      "translation": "2. A handler in the page",
+      "where": "src/routes/route-events.fud",
+      "at": 6
+    },
+    "181223c4": {
+      "source": "3. Un componente que escucha en dos sitios",
+      "translation": "3. A component that listens in two places",
+      "where": "src/routes/route-events.fud",
+      "at": 7
+    },
+    "07d4d328": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/route-events.fud",
+      "at": 9
+    },
+    "70070f79": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/route-events.fud",
+      "at": 10
+    },
+    "052548bb": {
+      "source": "Eventos",
+      "translation": "Events",
+      "where": "src/routes/route-events.fud",
+      "at": 11
+    },
+    "2bb67506": {
+      "source": "Manejadores en la ruta",
+      "translation": "Handlers in the route",
+      "where": "src/routes/route-events.fud",
+      "at": 12
+    },
+    "d95b66aa": {
+      "source": "Escribes un manejador en la propia página, sin ningún componente. Luego haces un componente que escucha los mismos eventos en su host y en su shadow root, y miras en la consola cuál oye cada uno.",
+      "translation": "You write a handler in the page itself, with no component. Then you build a component that listens for the same events on its host and on its shadow root, and check in the console which one hears what.",
+      "where": "src/routes/route-events.fud",
+      "at": 13
+    },
+    "db05bb85": {
+      "source": "Atender un evento desde el <0>@code</0> de una página.",
+      "translation": "Handle an event from a page''s <0>@code</0>.",
+      "where": "src/routes/route-events.fud",
+      "at": 14
+    },
+    "7dfdec39": {
+      "source": "Escuchar en el host de un componente y en su shadow root.",
+      "translation": "Listen on a component''s host and on its shadow root.",
+      "where": "src/routes/route-events.fud",
+      "at": 15
+    },
+    "5ab980ab": {
+      "source": "Saber qué eventos salen del shadow root y cuáles se quedan dentro.",
+      "translation": "Know which events leave the shadow root and which stay inside.",
+      "where": "src/routes/route-events.fud",
+      "at": 16
+    },
+    "6e9f183a": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/route-events.fud",
+      "at": 17
+    },
+    "945ad03b": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. Open <1>http://localhost:5173/</1> and keep the terminal in view. If this is your first time, <2>Your first app</2> walks through each command.",
+      "where": "src/routes/route-events.fud",
+      "at": 18
+    },
+    "ca2c6fb8": {
+      "source": "Una página también tiene su <0>@code</0>, y sus funciones atienden eventos igual que las de un componente. Sustituye la página de inicio por esta:",
+      "translation": "A page has its own <0>@code</0> too, and its functions handle events just like a component''s do. Replace the home page with this one:",
+      "where": "src/routes/route-events.fud",
+      "at": 19
+    },
+    "15d4d2d1": {
+      "source": "<0>No hace falta un componente para un clic.</0> La página recibe su propio script, con sus manejadores.",
+      "translation": "<0>You don''t need a component for a click.</0> The page gets its own script, with its handlers.",
+      "where": "src/routes/route-events.fud",
+      "at": 21
+    },
+    "ca7f156a": {
+      "source": "<0>El botón está en el light DOM</0>, el del documento, porque una página no tiene shadow root. El <1>ref</1> funciona igual que en un componente.",
+      "translation": "<0>The button is in the light DOM</0>, the document''s, because a page has no shadow root. The <1>ref</1> works just as it does in a component.",
+      "where": "src/routes/route-events.fud",
+      "at": 22
+    },
+    "f8a2fbe2": {
+      "source": "Genera un buscador, en otra terminal dentro de <0>my-app</0>:",
+      "translation": "Generate a search component, in another terminal inside <0>my-app</0>:",
+      "where": "src/routes/route-events.fud",
+      "at": 23
+    },
+    "b330c340": {
+      "source": "Escribe el tag al final de la página, debajo del <0><p></0>:",
+      "translation": "Write the tag at the end of the page, below the <0><p></0>:",
+      "where": "src/routes/route-events.fud",
+      "at": 24
+    },
+    "5d55c835": {
+      "source": "Y sustituye el contenido del componente por este, que escucha <0>click</0> y <1>change</1> en dos sitios:",
+      "translation": "And replace the component''s content with this, which listens for <0>click</0> and <1>change</1> in two places:",
+      "where": "src/routes/route-events.fud",
+      "at": 25
+    },
+    "545af133": {
+      "source": "<0>Un evento en el tag del componente escucha en el host</0>, el elemento que ve la página.",
+      "translation": "<0>An event on the component''s tag listens on the host</0>, the element the page sees.",
+      "where": "src/routes/route-events.fud",
+      "at": 26
+    },
+    "35cee0ab": {
+      "source": "<0>Uno en el <1><template></1> escucha en el shadow root</0>, donde vive lo de dentro.",
+      "translation": "<0>One on the <1><template></1> listens on the shadow root</0>, where the inside content lives.",
+      "where": "src/routes/route-events.fud",
+      "at": 27
+    },
+    "48578d18": {
+      "source": "Abre la consola del navegador con F12. Pulsa Search:",
+      "translation": "Open the browser console with F12. Click Search:",
+      "where": "src/routes/route-events.fud",
+      "at": 28
+    },
+    "35d03f95": {
+      "source": "Escribe «shoes» en el campo y pulsa Search otra vez. Al salir del campo, el navegador lanza <0>change</0>:",
+      "translation": "Type \"shoes\" in the field and click Search again. When you leave the field, the browser fires <0>change</0>:",
+      "where": "src/routes/route-events.fud",
+      "at": 29
+    },
+    "60d9e0af": {
+      "source": "<0>El clic lo oyen los dos.</0> Primero el shadow root, que está dentro, y luego el host, de camino a la página.",
+      "translation": "<0>Both hear the click.</0> First the shadow root, which is inside, and then the host, on its way up to the page.",
+      "where": "src/routes/route-events.fud",
+      "at": 30
+    },
+    "a5c97455": {
+      "source": "<0>El <1>change</1> solo lo oye el shadow root.</0> Es un evento que no cruza el borde del componente: no es <2><3>composed</3></2>. Los eventos de los gestos (<4>click</4>, <5>input</5>, <6>keydown</6>) salen; <7>change</7> y <8>submit</8>, no.",
+      "translation": "<0>Only the shadow root hears <1>change</1>.</0> It is an event that doesn''t cross the component''s boundary: it isn''t <2><3>composed</3></2>. Gesture events (<4>click</4>, <5>input</5>, <6>keydown</6>) get out; <7>change</7> and <8>submit</8> don''t.",
+      "where": "src/routes/route-events.fud",
+      "at": 31
+    },
+    "ba416783": {
+      "source": "<0>El host es el sitio para lo que quieres oír o parar</0> antes de que llegue a la página, con <1>stopPropagation()</1>. El shadow root, para todo lo que pasa dentro, salga o no.",
+      "translation": "<0>The host is the place for what you want to hear or stop</0> before it reaches the page, with <1>stopPropagation()</1>. The shadow root is for everything that happens inside, whether it gets out or not.",
+      "where": "src/routes/route-events.fud",
+      "at": 32
+    },
+    "33d1c380": {
+      "source": "El host y lo que se escribe en él están en <0>El host</0>, en la página <1>Componentes</1>.",
+      "translation": "The host and what you write on it are covered in <0>The host</0>, on the <1>Components</1> page.",
+      "where": "src/routes/route-events.fud",
+      "at": 33
+    },
+    "9b680296": {
+      "source": "El proyecto terminado está en <0>la solución de Manejadores en la ruta, en GitHub</0>. Compara tu página y tu <1>myapp-search.fud</1> con los suyos.",
+      "translation": "The finished project is in <0>the solution to Handlers in the route on GitHub</0>. Compare your page and your <1>myapp-search.fud</1> with the ones in the solution.",
+      "where": "src/routes/route-events.fud",
+      "at": 34
+    },
+    "d9c285e7": {
+      "source": "Un contador con signals",
+      "translation": "A counter with signals",
+      "where": "src/routes/route-events.fud",
+      "at": 36
+    }
+  }
+}

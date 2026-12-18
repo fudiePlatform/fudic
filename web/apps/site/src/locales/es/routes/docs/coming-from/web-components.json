@@ -16,7 +16,7 @@
       "source": "En el navegador, los tres son un custom element con su shadow root.",
       "translation": "En el navegador, los tres son un custom element con su shadow root.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 70
+      "at": 67
     },
     "2208857f": {
       "source": "Vienes de Web Components · Fudic",
@@ -384,71 +384,65 @@
       "where": "src/routes/docs/coming-from/web-components.fud",
       "at": 62
     },
-    "312d74fd": {
-      "source": "class MyCounter extends HTMLElement '{'\n  #count = 0;\n\n  connectedCallback() '{'\n    this.#count = Number(this.getAttribute(\"start\") ?? 0);\n    const root = this.attachShadow('{' mode: \"open\" '}');\n    root.innerHTML = `\n      <button type=\"button\">+1</button>\n      <output></output>\n      <p hidden>That is a lot.</p>`;\n    root.querySelector(\"button\").addEventListener(\"click\", () => '{'\n      this.#count++;\n      this.#render();\n    '}');\n    this.#render();\n  '}'\n\n  #render() '{'\n    this.shadowRoot.querySelector(\"output\").textContent = String(this.#count);\n    this.shadowRoot.querySelector(\"p\").hidden = this.#count < 10;\n  '}'\n'}'\n\ncustomElements.define(\"my-counter\", MyCounter);",
-      "translation": "class MyCounter extends HTMLElement '{'\n  #count = 0;\n\n  connectedCallback() '{'\n    this.#count = Number(this.getAttribute(\"start\") ?? 0);\n    const root = this.attachShadow('{' mode: \"open\" '}');\n    root.innerHTML = `\n      <button type=\"button\">+1</button>\n      <output></output>\n      <p hidden>That is a lot.</p>`;\n    root.querySelector(\"button\").addEventListener(\"click\", () => '{'\n      this.#count++;\n      this.#render();\n    '}');\n    this.#render();\n  '}'\n\n  #render() '{'\n    this.shadowRoot.querySelector(\"output\").textContent = String(this.#count);\n    this.shadowRoot.querySelector(\"p\").hidden = this.#count < 10;\n  '}'\n'}'\n\ncustomElements.define(\"my-counter\", MyCounter);",
-      "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 63
-    },
     "ba57fc8a": {
       "source": "Con Lit:",
       "translation": "Con Lit:",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 64
-    },
-    "5b0f17e7": {
-      "source": "import '{' LitElement, html, nothing '}' from \"lit\";\nimport '{' customElement, property, state '}' from \"lit/decorators.js\";\n\n@customElement(\"my-counter\")\nexport class MyCounter extends LitElement '{'\n  @property('{' type: Number '}') start = 0;\n  @state() private count?: number;\n\n  render() '{'\n    const count = this.count ?? this.start;\n    return html`\n      <button type=\"button\" @click=$'{'() => (this.count = count + 1)'}'>+1</button>\n      <output>$'{'count'}'</output>\n      $'{'count >= 10 ? html`<p>That is a lot.</p>` : nothing'}'\n    `;\n  '}'\n'}'",
-      "translation": "import '{' LitElement, html, nothing '}' from \"lit\";\nimport '{' customElement, property, state '}' from \"lit/decorators.js\";\n\n@customElement(\"my-counter\")\nexport class MyCounter extends LitElement '{'\n  @property('{' type: Number '}') start = 0;\n  @state() private count?: number;\n\n  render() '{'\n    const count = this.count ?? this.start;\n    return html`\n      <button type=\"button\" @click=$'{'() => (this.count = count + 1)'}'>+1</button>\n      <output>$'{'count'}'</output>\n      $'{'count >= 10 ? html`<p>That is a lot.</p>` : nothing'}'\n    `;\n  '}'\n'}'",
-      "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 65
+      "at": 63
     },
     "b6d0edef": {
       "source": "En Fudic:",
       "translation": "En Fudic:",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 66
-    },
-    "7d94ff90": {
-      "source": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
-      "translation": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
-      "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 67
+      "at": 64
     },
     "84d34328": {
       "source": "El nativo y el de Lit crean su shadow root en el navegador, así que hasta que carga su script la página muestra un hueco.",
       "translation": "El nativo y el de Lit crean su shadow root en el navegador, así que hasta que carga su script la página muestra un hueco.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 68
+      "at": 65
     },
     "a9d64a64": {
       "source": "El de Fudic llega del servidor ya pintado, con su número, y su script llega cuando el contador entra en pantalla.",
       "translation": "El de Fudic llega del servidor ya pintado, con su número, y su script llega cuando el contador entra en pantalla.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 69
+      "at": 66
     },
     "0af8934c": {
       "source": "<0>Si publicas una librería de componentes</0> para que otros la usen en sus apps de React, Angular o Vue. Fudic es un framework de apps: compila juntos las páginas, los componentes y el servidor. Lit está hecho para publicar componentes sueltos.",
       "translation": "<0>Si publicas una librería de componentes</0> para que otros la usen en sus apps de React, Angular o Vue. Fudic es un framework de apps: compila juntos las páginas, los componentes y el servidor. Lit está hecho para publicar componentes sueltos.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 71
+      "at": 68
     },
     "4a441119": {
       "source": "<0>Declarative Shadow DOM</0>: el shadow root que escribe Fudic en el HTML.",
       "translation": "<0>Declarative Shadow DOM</0>: el shadow root que escribe Fudic en el HTML.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 72
+      "at": 69
     },
     "6cb39508": {
       "source": "<0>Using custom elements</0>: lo que es cada componente de Fudic en el navegador.",
       "translation": "<0>Using custom elements</0>: lo que es cada componente de Fudic en el navegador.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 73
+      "at": 70
     },
     "3efc227b": {
       "source": "<0><1>ElementInternals</1></0>: lo que hay debajo de <2>formassociated</2>.",
       "translation": "<0><1>ElementInternals</1></0>: lo que hay debajo de <2>formassociated</2>.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 74
+      "at": 71
+    },
+    "5699fd66": {
+      "source": "Vienes de Vue",
+      "translation": "Vienes de Vue",
+      "where": "src/routes/docs/coming-from/web-components.fud",
+      "at": 72
+    },
+    "8758d7c3": {
+      "source": "Dónde se pinta",
+      "translation": "Dónde se pinta",
+      "where": "src/routes/docs/coming-from/web-components.fud",
+      "at": 73
     }
   }
 }

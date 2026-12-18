@@ -1,0 +1,160 @@
+{
+  "routes/project.fud": {
+    "75627465": {
+      "source": "<0><1>.mcp.json</1></0> dice cómo arrancar el MCP. Lo lee Claude Code. Para otro agente, <2>fudic add agent</2> escribe el suyo: está en <3>Desde un agente</3>.",
+      "translation": "<0><1>.mcp.json</1></0> says how to start the MCP. Claude Code reads it. For another agent, <2>fudic add agent</2> writes its own file: it is covered in <3>From an agent</3>.",
+      "where": "src/routes/project.fud",
+      "at": 12
+    },
+    "4fe695e3": {
+      "source": "Lo que genera la CLI · Fudic",
+      "translation": "What the CLI generates · Fudic",
+      "where": "src/routes/project.fud",
+      "at": 0
+    },
+    "94848d66": {
+      "source": "fudic new deja el proyecto listo para un agente: el MCP instalado, .mcp.json, AGENTS.md y CLAUDE.md. Qué dice cada fichero, qué añadir a AGENTS.md y las instrucciones que el MCP le manda al modelo.",
+      "translation": "fudic new leaves the project ready for an agent: the MCP installed, .mcp.json, AGENTS.md and CLAUDE.md. What each file says, what to add to AGENTS.md and the instructions the MCP sends the model.",
+      "where": "src/routes/project.fud",
+      "at": 1
+    },
+    "49f3b7e1": {
+      "source": "Los ficheros que fudic new deja para un agente y lo que el MCP le dice al modelo al empezar.",
+      "translation": "The files fudic new leaves for an agent, and what the MCP tells the model at the start.",
+      "where": "src/routes/project.fud",
+      "at": 2
+    },
+    "f02f9d98": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/project.fud",
+      "at": 3
+    },
+    "720d8b77": {
+      "source": "Los ficheros",
+      "translation": "The files",
+      "where": "src/routes/project.fud",
+      "at": 4
+    },
+    "3630d403": {
+      "source": "AGENTS.md",
+      "translation": "AGENTS.md",
+      "where": "src/routes/project.fud",
+      "at": 5
+    },
+    "649f1b8b": {
+      "source": "Lo que el MCP le dice al modelo",
+      "translation": "What the MCP tells the model",
+      "where": "src/routes/project.fud",
+      "at": 6
+    },
+    "acf6b0de": {
+      "source": "Un proyecto creado antes",
+      "translation": "A project created earlier",
+      "where": "src/routes/project.fud",
+      "at": 7
+    },
+    "51fe0db0": {
+      "source": "El estándar",
+      "translation": "The standard",
+      "where": "src/routes/project.fud",
+      "at": 8
+    },
+    "56f5773c": {
+      "source": "Lo que genera la CLI",
+      "translation": "What the CLI generates",
+      "where": "src/routes/project.fud",
+      "at": 9
+    },
+    "1e758f07": {
+      "source": "<0><1>fudic new</1></0> deja el proyecto listo para trabajar con un agente. Al empezar, el modelo lee dos cosas de Fudic: el <2>AGENTS.md</2> del proyecto y las instrucciones que le manda el MCP.",
+      "translation": "<0><1>fudic new</1></0> leaves the project ready to work with an agent. At the start, the model reads two things about Fudic: the project's <2>AGENTS.md</2> and the instructions the MCP sends it.",
+      "where": "src/routes/project.fud",
+      "at": 10
+    },
+    "9d1126f3": {
+      "source": "<0><1>@fudic/mcp</1></0> se instala con la misma versión que el resto de Fudic, así que el MCP comprueba con el mismo compilador que usa tu proyecto al compilar.",
+      "translation": "<0><1>@fudic/mcp</1></0> is installed at the same version as the rest of Fudic, so the MCP checks with the same compiler your project uses to build.",
+      "where": "src/routes/project.fud",
+      "at": 11
+    },
+    "78944f16": {
+      "source": "<0><1>AGENTS.md</1></0> es el fichero estándar que leen Codex, Copilot, Cursor y otros agentes al abrir un proyecto.",
+      "translation": "<0><1>AGENTS.md</1></0> is the standard file that Codex, Copilot, Cursor and other agents read when they open a project.",
+      "where": "src/routes/project.fud",
+      "at": 13
+    },
+    "03c70b28": {
+      "source": "<0><1>CLAUDE.md</1></0> solo dice <2>@AGENTS.md</2>, para que Claude Code lea el mismo fichero que los demás.",
+      "translation": "<0><1>CLAUDE.md</1></0> only says <2>@AGENTS.md</2>, so that Claude Code reads the same file as the others.",
+      "where": "src/routes/project.fud",
+      "at": 14
+    },
+    "b3783775": {
+      "source": "En un workspace, un repositorio con varias apps y librerías, los cuatro van en la raíz, y las apps y librerías de dentro no llevan los suyos.",
+      "translation": "In a workspace, a repository with several apps and libraries, all four go in the root, and the apps and libraries inside don't carry their own.",
+      "where": "src/routes/project.fud",
+      "at": 15
+    },
+    "a2d6997b": {
+      "source": "La primera línea le dice al modelo que no conoce Fudic. La segunda, que use el MCP y empiece por <0>fudic_status</0>, y en qué ficheros está configurado: <1>fudic add agent</1> la cambia cuando añades o quitas un agente. Todo lo demás lo aprende del MCP.",
+      "translation": "The first line tells the model that it doesn't know Fudic. The second tells it to use the MCP and start with <0>fudic_status</0>, and says which files configure it: <1>fudic add agent</1> changes that line when you add or remove an agent. The model learns everything else from the MCP.",
+      "where": "src/routes/project.fud",
+      "at": 16
+    },
+    "62137a0b": {
+      "source": "El fichero es tuyo. Añádele lo que es de tu equipo, como el idioma en el que te habla el modelo, las normas de tu repositorio o para quién es la app. No le añadas reglas de Fudic: la guía del MCP viaja con tu versión de Fudic, y una regla copiada se queda atrás cuando Fudic cambia.",
+      "translation": "The file is yours. Add what belongs to your team, such as the language the model speaks to you in, your repository's conventions or who the app is for. Don't add Fudic rules to it: the MCP's guide travels with your version of Fudic, and a copied rule falls behind when Fudic changes.",
+      "where": "src/routes/project.fud",
+      "at": 17
+    },
+    "057ab587": {
+      "source": "Al conectarse, el MCP manda estas siete líneas, y el agente las añade a lo que el modelo lee antes de la conversación:",
+      "translation": "On connecting, the MCP sends these seven lines, and the agent adds them to what the model reads before the conversation:",
+      "where": "src/routes/project.fud",
+      "at": 18
+    },
+    "fe9e3476": {
+      "source": "Le piden al modelo que no escriba Fudic de memoria y que empiece por <0>fudic_status</0>. También le piden que lea la guía antes de escribir, que cree los ficheros con las herramientas del MCP, que corrija cada error antes de seguir y que no apruebe nada por ti. Desde un chat no hay <1>AGENTS.md</1>, y estas siete líneas bastan.",
+      "translation": "They ask the model not to write Fudic from memory and to start with <0>fudic_status</0>. They also ask it to read the guide before writing, to create files with the MCP's tools, to fix every error before moving on and not to approve anything for you. From a chat there is no <1>AGENTS.md</1>, and these seven lines are enough.",
+      "where": "src/routes/project.fud",
+      "at": 19
+    },
+    "939519d7": {
+      "source": "En un proyecto creado antes de que existiera el MCP, instala el paquete, escribe a mano el <0>AGENTS.md</0> de arriba y deja que la CLI escriba el fichero de tu agente:",
+      "translation": "In a project created before the MCP existed, install the package, write the <0>AGENTS.md</0> above by hand and let the CLI write your agent's file:",
+      "where": "src/routes/project.fud",
+      "at": 20
+    },
+    "2a61f758": {
+      "source": "<0>AGENTS.md</0>: el formato abierto del fichero que leen los agentes, y la lista de los que lo usan.",
+      "translation": "<0>AGENTS.md</0>: the open format of the file agents read, and the list of agents that use it.",
+      "where": "src/routes/project.fud",
+      "at": 21
+    },
+    "87baa78f": {
+      "source": "<0>Lifecycle</0>: cómo se conectan un agente y un servidor MCP, y dónde manda el servidor sus instrucciones.",
+      "translation": "<0>Lifecycle</0>: how an agent and an MCP server connect, and where the server sends its instructions.",
+      "where": "src/routes/project.fud",
+      "at": 22
+    },
+    "8e3b1460": {
+      "source": "<0>La memoria de Claude Code</0>: cómo lee Claude Code su <1>CLAUDE.md</1> y cómo importa otro fichero con <2>@</2>.",
+      "translation": "<0>Claude Code's memory</0>: how Claude Code reads its <1>CLAUDE.md</1> and how it imports another file with <2>@</2>.",
+      "where": "src/routes/project.fud",
+      "at": 23
+    },
+    "071fb2f5": {
+      "source": "Aprobar, caducar y reabrir",
+      "translation": "Approve, expire and reopen",
+      "where": "src/routes/project.fud",
+      "at": 24
+    },
+    "cfa56a42": {
+      "source": "Las herramientas",
+      "translation": "The tools",
+      "where": "src/routes/project.fud",
+      "at": 25
+    }
+  }
+}

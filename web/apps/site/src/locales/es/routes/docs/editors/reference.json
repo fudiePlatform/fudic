@@ -677,6 +677,18 @@
       "translation": "Para los ficheros de Fudic, la extensión también deja puestos dos espacios de sangría y el formato al guardar.",
       "where": "src/routes/docs/editors/reference.fud",
       "at": 112
+    },
+    "41b908fc": {
+      "source": "Escribir con el editor",
+      "translation": "Escribir con el editor",
+      "where": "src/routes/docs/editors/reference.fud",
+      "at": 113
+    },
+    "7dc6eed5": {
+      "source": "Otros editores",
+      "translation": "Otros editores",
+      "where": "src/routes/docs/editors/reference.fud",
+      "at": 114
     }
   }
 }

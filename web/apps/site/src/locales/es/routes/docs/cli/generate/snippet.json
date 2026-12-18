@@ -66,137 +66,131 @@
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 10
     },
-    "31bb0eef": {
-      "source": "fudic generate snippet <file> <name>",
-      "translation": "fudic generate snippet <file> <name>",
-      "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 11
-    },
     "201cd894": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 12
+      "at": 11
     },
     "c77203a3": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 13
+      "at": 12
     },
     "348ee747": {
       "source": "<file>",
       "translation": "<file>",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 14
+      "at": 13
     },
     "8978411a": {
       "source": "El fichero de snippets, en kebab-case: <0>ui</0> es <1>src/snippets/ui.fud</1>.",
       "translation": "El fichero de snippets, en kebab-case: <0>ui</0> es <1>src/snippets/ui.fud</1>.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 15
+      "at": 14
     },
     "5af9e056": {
       "source": "<name>",
       "translation": "<name>",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 16
+      "at": 15
     },
     "a06b03bb": {
       "source": "Lo que llama <0>@render</0>: letras, dígitos y <1>_</1>, como <2>productCard</2>.",
       "translation": "Lo que llama <0>@render</0>: letras, dígitos y <1>_</1>, como <2>productCard</2>.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 17
+      "at": 16
     },
     "2503dee1": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 18
+      "at": 17
     },
     "65a45b4d": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 19
+      "at": 18
     },
     "c3d13649": {
       "source": "--project <name>",
       "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 20
+      "at": 19
     },
     "62600fa0": {
       "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
       "translation": "La app o la librería donde se crea. Por defecto, en la que estás.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 21
+      "at": 20
     },
     "76d65ec3": {
       "source": "--dir <path>",
       "translation": "--dir <path>",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 22
+      "at": 21
     },
     "185ed170": {
       "source": "Otra carpeta para el fichero. Por defecto, <0>src/snippets</0>.",
       "translation": "Otra carpeta para el fichero. Por defecto, <0>src/snippets</0>.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 23
+      "at": 22
     },
     "8dba0a59": {
       "source": "--skip-test",
       "translation": "--skip-test",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 24
+      "at": 23
     },
     "26d5fbb1": {
       "source": "Sin test unitario.",
       "translation": "Sin test unitario.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 25
+      "at": 24
     },
     "fe5ca07a": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 26
+      "at": 25
     },
     "c28b2b55": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 27
+      "at": 26
     },
     "f8c32197": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 28
-    },
-    "0d471ad9": {
-      "source": "fudic g snippet ui productCard --project ui\nfudic g snippet fields textField",
-      "translation": "fudic g snippet ui productCard --project ui\nfudic g snippet fields textField",
-      "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 29
-    },
-    "df728aec": {
-      "source": "fudic g snippet ui productCard --dry-run\ndry run — nothing written\n  create  src/snippets/ui.fud\n  create  src/snippets/ui.test.ts",
-      "translation": "fudic g snippet ui productCard --dry-run\ndry run — nothing written\n  create  src/snippets/ui.fud\n  create  src/snippets/ui.test.ts",
-      "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 30
+      "at": 27
     },
     "bed1a21d": {
       "source": "En una librería, las apps enlazan el fichero por el nombre del paquete: <0><link rel=\"snippet\" href=\"@shop/ui/snippets/ui.fud\"></0>.",
       "translation": "En una librería, las apps enlazan el fichero por el nombre del paquete: <0><link rel=\"snippet\" href=\"@shop/ui/snippets/ui.fud\"></0>.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 31
+      "at": 28
     },
     "05bb45df": {
       "source": "<0>Snippets</0>: qué es un snippet y cómo se pinta.",
       "translation": "<0>Snippets</0>: qué es un snippet y cómo se pinta.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 32
+      "at": 29
+    },
+    "ecd955c7": {
+      "source": "fudic generate style",
+      "translation": "fudic generate style",
+      "where": "src/routes/docs/cli/generate/snippet.fud",
+      "at": 30
+    },
+    "3bb0d8b1": {
+      "source": "fudic generate spec",
+      "translation": "fudic generate spec",
+      "where": "src/routes/docs/cli/generate/snippet.fud",
+      "at": 31
     }
   }
 }

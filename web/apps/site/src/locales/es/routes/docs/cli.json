@@ -4,7 +4,7 @@
       "source": "<0><1>generate component</1></0>: un componente en su carpeta, con su test unitario, sus criterios y su fixture.",
       "translation": "<0><1>generate component</1></0>: un componente en su carpeta, con su test unitario, sus criterios y su fixture.",
       "where": "src/routes/docs/cli.fud",
-      "at": 28
+      "at": 27
     },
     "50839907": {
       "source": "Un workspace, de principio a fin",
@@ -16,13 +16,13 @@
       "source": "<0><1>fudic build</1></0>: construye cada app, o la que estás, en su <2>dist/</2>.",
       "translation": "<0><1>fudic build</1></0>: construye cada app, o la que estás, en su <2>dist/</2>.",
       "where": "src/routes/docs/cli.fud",
-      "at": 52
+      "at": 51
     },
     "64937166": {
       "source": "<0><1>generate rule</1></0>: una regla de validación, con su declaración y su <2>check</2>.",
       "translation": "<0><1>generate rule</1></0>: una regla de validación, con su declaración y su <2>check</2>.",
       "where": "src/routes/docs/cli.fud",
-      "at": 38
+      "at": 37
     },
     "e87d7b98": {
       "source": "La CLI · Fudic",
@@ -108,401 +108,395 @@
       "where": "src/routes/docs/cli.fud",
       "at": 14
     },
-    "1174657d": {
-      "source": "npx @fudic/cli new shop",
-      "translation": "npx @fudic/cli new shop",
-      "where": "src/routes/docs/cli.fud",
-      "at": 15
-    },
     "19d10d2a": {
       "source": "<0>fudic new</0> deja la CLI en el proyecto como dependencia de desarrollo. Dentro, se usa con <1>npx fudic</1>, o desde los scripts de <2>package.json</2>.",
       "translation": "<0>fudic new</0> deja la CLI en el proyecto como dependencia de desarrollo. Dentro, se usa con <1>npx fudic</1>, o desde los scripts de <2>package.json</2>.",
       "where": "src/routes/docs/cli.fud",
-      "at": 16
+      "at": 15
     },
     "39e105ff": {
       "source": "<0>fudic --help</0> enseña todos los comandos, y <1>fudic <comando> --help</1> enseña las opciones de uno. Es lo mismo que cuentan esta página y la de cada comando.",
       "translation": "<0>fudic --help</0> enseña todos los comandos, y <1>fudic <comando> --help</1> enseña las opciones de uno. Es lo mismo que cuentan esta página y la de cada comando.",
       "where": "src/routes/docs/cli.fud",
-      "at": 17
+      "at": 16
     },
     "e6a3e636": {
       "source": "La ayuda y los mensajes usan estas cuatro palabras, siempre con este sentido:",
       "translation": "La ayuda y los mensajes usan estas cuatro palabras, siempre con este sentido:",
       "where": "src/routes/docs/cli.fud",
-      "at": 18
+      "at": 17
     },
     "bf9955fc": {
       "source": "<0>App</0>: lo que se sirve. Tiene páginas y una URL base, como <1>/</1> o <2>/admin/</2>.",
       "translation": "<0>App</0>: lo que se sirve. Tiene páginas y una URL base, como <1>/</1> o <2>/admin/</2>.",
       "where": "src/routes/docs/cli.fud",
-      "at": 19
+      "at": 18
     },
     "e1a95b25": {
       "source": "<0>Librería</0>: componentes que tus apps usan. No se sirve.",
       "translation": "<0>Librería</0>: componentes que tus apps usan. No se sirve.",
       "where": "src/routes/docs/cli.fud",
-      "at": 20
+      "at": 19
     },
     "9104fa84": {
       "source": "<0>Workspace</0>: un solo repo con <1>apps/</1> y <2>libs/</2>.",
       "translation": "<0>Workspace</0>: un solo repo con <1>apps/</1> y <2>libs/</2>.",
       "where": "src/routes/docs/cli.fud",
-      "at": 21
+      "at": 20
     },
     "8a5363c6": {
       "source": "<0>Proyecto</0>: una app o una librería. Dentro de un workspace, <1>--project</1> elige una.",
       "translation": "<0>Proyecto</0>: una app o una librería. Dentro de un workspace, <1>--project</1> elige una.",
       "where": "src/routes/docs/cli.fud",
-      "at": 22
+      "at": 21
     },
     "2aee121f": {
       "source": "Cada comando enlaza a su página, con todas sus opciones explicadas y lo que escribe.",
       "translation": "Cada comando enlaza a su página, con todas sus opciones explicadas y lo que escribe.",
       "where": "src/routes/docs/cli.fud",
-      "at": 23
+      "at": 22
     },
     "92a25060": {
       "source": "Empezar",
       "translation": "Empezar",
       "where": "src/routes/docs/cli.fud",
-      "at": 24
+      "at": 23
     },
     "bc44c384": {
       "source": "<0><1>fudic new</1></0>: crea una app, o con <2>--workspace</2>, un workspace con varias apps y librerías.",
       "translation": "<0><1>fudic new</1></0>: crea una app, o con <2>--workspace</2>, un workspace con varias apps y librerías.",
       "where": "src/routes/docs/cli.fud",
-      "at": 25
+      "at": 24
     },
     "3ec42fb7": {
       "source": "Añadir a un proyecto",
       "translation": "Añadir a un proyecto",
       "where": "src/routes/docs/cli.fud",
-      "at": 26
+      "at": 25
     },
     "9e0972b9": {
       "source": "<0>fudic generate</0>, o <1>fudic g</1>, añade una pieza al proyecto en el que estás. Estos son sus tipos; <2>la página de <3>fudic generate</3></2> los reúne todos:",
       "translation": "<0>fudic generate</0>, o <1>fudic g</1>, añade una pieza al proyecto en el que estás. Estos son sus tipos; <2>la página de <3>fudic generate</3></2> los reúne todos:",
       "where": "src/routes/docs/cli.fud",
-      "at": 27
+      "at": 26
     },
     "406e9b90": {
       "source": "<0><1>generate page</1></0>: una página y su test unitario.",
       "translation": "<0><1>generate page</1></0>: una página y su test unitario.",
       "where": "src/routes/docs/cli.fud",
-      "at": 29
+      "at": 28
     },
     "598fd7ba": {
       "source": "<0><1>generate layout</1></0>: un layout, su hoja y su test unitario.",
       "translation": "<0><1>generate layout</1></0>: un layout, su hoja y su test unitario.",
       "where": "src/routes/docs/cli.fud",
-      "at": 30
+      "at": 29
     },
     "0f1012dd": {
       "source": "<0><1>generate app</1></0>: otra app en el workspace.",
       "translation": "<0><1>generate app</1></0>: otra app en el workspace.",
       "where": "src/routes/docs/cli.fud",
-      "at": 31
+      "at": 30
     },
     "e3af0c15": {
       "source": "<0><1>generate lib</1></0>: una librería de componentes en el workspace.",
       "translation": "<0><1>generate lib</1></0>: una librería de componentes en el workspace.",
       "where": "src/routes/docs/cli.fud",
-      "at": 32
+      "at": 31
     },
     "30068c19": {
       "source": "<0><1>generate guide</1></0>: copia al proyecto la guía de estilos entera, para cambiarla.",
       "translation": "<0><1>generate guide</1></0>: copia al proyecto la guía de estilos entera, para cambiarla.",
       "where": "src/routes/docs/cli.fud",
-      "at": 33
+      "at": 32
     },
     "80cd4290": {
       "source": "<0><1>generate service</1></0>: un servicio que se pide con <2>inject()</2>.",
       "translation": "<0><1>generate service</1></0>: un servicio que se pide con <2>inject()</2>.",
       "where": "src/routes/docs/cli.fud",
-      "at": 34
+      "at": 33
     },
     "90e8c4aa": {
       "source": "<0><1>generate form</1></0>: un formulario y su test unitario.",
       "translation": "<0><1>generate form</1></0>: un formulario y su test unitario.",
       "where": "src/routes/docs/cli.fud",
-      "at": 35
+      "at": 34
     },
     "98cd8321": {
       "source": "<0><1>generate pipe</1></0>: un pipe, con su contrato y su implementación.",
       "translation": "<0><1>generate pipe</1></0>: un pipe, con su contrato y su implementación.",
       "where": "src/routes/docs/cli.fud",
-      "at": 36
+      "at": 35
     },
     "1e310c2b": {
       "source": "<0><1>generate middleware</1></0>: un middleware, con su declaración y sus mitades.",
       "translation": "<0><1>generate middleware</1></0>: un middleware, con su declaración y sus mitades.",
       "where": "src/routes/docs/cli.fud",
-      "at": 37
+      "at": 36
     },
     "61dedc89": {
       "source": "<0><1>generate style</1></0>: una hoja del proyecto, global o para los componentes que la eligen.",
       "translation": "<0><1>generate style</1></0>: una hoja del proyecto, global o para los componentes que la eligen.",
       "where": "src/routes/docs/cli.fud",
-      "at": 39
+      "at": 38
     },
     "ffa512a4": {
       "source": "<0><1>generate snippet</1></0>: un snippet en un fichero de snippets.",
       "translation": "<0><1>generate snippet</1></0>: un snippet en un fichero de snippets.",
       "where": "src/routes/docs/cli.fud",
-      "at": 40
+      "at": 39
     },
     "318ea828": {
       "source": "<0><1>generate spec</1></0>: los criterios <2>.fudspec</2> de un componente o de una página.",
       "translation": "<0><1>generate spec</1></0>: los criterios <2>.fudspec</2> de un componente o de una página.",
       "where": "src/routes/docs/cli.fud",
-      "at": 41
+      "at": 40
     },
     "d5b20bfb": {
       "source": "<0><1>generate flow</1></0>: los criterios de un flujo entre páginas.",
       "translation": "<0><1>generate flow</1></0>: los criterios de un flujo entre páginas.",
       "where": "src/routes/docs/cli.fud",
-      "at": 42
+      "at": 41
     },
     "b0b6c0e0": {
       "source": "<0><1>generate term</1></0>: un paso propio para los criterios.",
       "translation": "<0><1>generate term</1></0>: un paso propio para los criterios.",
       "where": "src/routes/docs/cli.fud",
-      "at": 43
+      "at": 42
     },
     "df3955fc": {
       "source": "<0><1>generate api</1></0>: el servidor de una ruta o de un componente.",
       "translation": "<0><1>generate api</1></0>: el servidor de una ruta o de un componente.",
       "where": "src/routes/docs/cli.fud",
-      "at": 44
+      "at": 43
     },
     "57b42c95": {
       "source": "<0><1>generate showcase</1></0>: una página por componente con cada caso de su fixture.",
       "translation": "<0><1>generate showcase</1></0>: una página por componente con cada caso de su fixture.",
       "where": "src/routes/docs/cli.fud",
-      "at": 45
+      "at": 44
     },
     "c4898b59": {
       "source": "<0><1>generate error-page</1></0>: la página de error.",
       "translation": "<0><1>generate error-page</1></0>: la página de error.",
       "where": "src/routes/docs/cli.fud",
-      "at": 46
+      "at": 45
     },
     "d35e63aa": {
       "source": "<0><1>generate sw</1></0>: el Service Worker de una app.",
       "translation": "<0><1>generate sw</1></0>: el Service Worker de una app.",
       "where": "src/routes/docs/cli.fud",
-      "at": 47
+      "at": 46
     },
     "04bb4209": {
       "source": "<0><1>fudic add</1></0>: un módulo opcional (<2>di</2>, <3>forms</3>, <4>http</4>, <5>i18n</5>) o una librería del workspace.",
       "translation": "<0><1>fudic add</1></0>: un módulo opcional (<2>di</2>, <3>forms</3>, <4>http</4>, <5>i18n</5>) o una librería del workspace.",
       "where": "src/routes/docs/cli.fud",
-      "at": 48
+      "at": 47
     },
     "6eb2e3a5": {
       "source": "Ejecutar",
       "translation": "Ejecutar",
       "where": "src/routes/docs/cli.fud",
-      "at": 49
+      "at": 48
     },
     "e99fc438": {
       "source": "<0><1>fudic dev</1></0>: sirve todas las apps en un solo puerto, cada una en su URL base.",
       "translation": "<0><1>fudic dev</1></0>: sirve todas las apps en un solo puerto, cada una en su URL base.",
       "where": "src/routes/docs/cli.fud",
-      "at": 50
+      "at": 49
     },
     "455838f0": {
       "source": "<0><1>fudic preview</1></0>: lo mismo, con el build de cada app.",
       "translation": "<0><1>fudic preview</1></0>: lo mismo, con el build de cada app.",
       "where": "src/routes/docs/cli.fud",
-      "at": 51
+      "at": 50
     },
     "96bed51a": {
       "source": "<0><1>fudic deploy</1></0>: publica cada app con <2>deploy</2> en su destino.",
       "translation": "<0><1>fudic deploy</1></0>: publica cada app con <2>deploy</2> en su destino.",
       "where": "src/routes/docs/cli.fud",
-      "at": 53
+      "at": 52
     },
     "d35af7b4": {
       "source": "<0><1>fudic test</1></0>: ejecuta los tests unitarios.",
       "translation": "<0><1>fudic test</1></0>: ejecuta los tests unitarios.",
       "where": "src/routes/docs/cli.fud",
-      "at": 54
+      "at": 53
     },
     "9599b506": {
       "source": "<0><1>fudic spec</1></0>: ejecuta los criterios <2>.fudspec</2> en un navegador.",
       "translation": "<0><1>fudic spec</1></0>: ejecuta los criterios <2>.fudspec</2> en un navegador.",
       "where": "src/routes/docs/cli.fud",
-      "at": 55
+      "at": 54
     },
     "f0a76a2f": {
       "source": "<0><1>fudic cert</1></0>: el certificado para <2>localhost</2> con el que <3>dev</3> y <4>preview</4> sirven en HTTPS.",
       "translation": "<0><1>fudic cert</1></0>: el certificado para <2>localhost</2> con el que <3>dev</3> y <4>preview</4> sirven en HTTPS.",
       "where": "src/routes/docs/cli.fud",
-      "at": 56
+      "at": 55
     },
     "a38ea163": {
       "source": "Mantener",
       "translation": "Mantener",
       "where": "src/routes/docs/cli.fud",
-      "at": 57
+      "at": 56
     },
     "f87e4010": {
       "source": "<0><1>fudic fmt</1></0>: formatea los <2>.fud</2>, <3>.fudspec</3> y <4>.fudapi</4>.",
       "translation": "<0><1>fudic fmt</1></0>: formatea los <2>.fud</2>, <3>.fudspec</3> y <4>.fudapi</4>.",
       "where": "src/routes/docs/cli.fud",
-      "at": 58
+      "at": 57
     },
     "bf8fda24": {
       "source": "<0><1>fudic translate</1></0>: extrae a <2>src/locales/</2> los textos que hay que traducir.",
       "translation": "<0><1>fudic translate</1></0>: extrae a <2>src/locales/</2> los textos que hay que traducir.",
       "where": "src/routes/docs/cli.fud",
-      "at": 59
+      "at": 58
     },
     "ba4509da": {
       "source": "La guía de estilos",
       "translation": "La guía de estilos",
       "where": "src/routes/docs/cli.fud",
-      "at": 60
+      "at": 59
     },
     "e985396b": {
       "source": "<0><1>fudic guide</1></0>: <2>list</2> enseña las piezas de la guía y de dónde sale cada una; <3>eject</3> copia al proyecto las que quieras cambiar.",
       "translation": "<0><1>fudic guide</1></0>: <2>list</2> enseña las piezas de la guía y de dónde sale cada una; <3>eject</3> copia al proyecto las que quieras cambiar.",
       "where": "src/routes/docs/cli.fud",
-      "at": 61
+      "at": 60
     },
     "c75ed056": {
       "source": "El historial de una pieza",
       "translation": "El historial de una pieza",
       "where": "src/routes/docs/cli.fud",
-      "at": 62
+      "at": 61
     },
     "dd18a681": {
       "source": "<0><1>fudic approve</1></0>: aprueba sus criterios y sus props.",
       "translation": "<0><1>fudic approve</1></0>: aprueba sus criterios y sus props.",
       "where": "src/routes/docs/cli.fud",
-      "at": 63
+      "at": 62
     },
     "19a03f74": {
       "source": "<0><1>fudic accept</1></0>: apunta que el cliente la aceptó, y etiqueta el commit.",
       "translation": "<0><1>fudic accept</1></0>: apunta que el cliente la aceptó, y etiqueta el commit.",
       "where": "src/routes/docs/cli.fud",
-      "at": 64
+      "at": 63
     },
     "d9b67d66": {
       "source": "<0><1>fudic history</1></0>: dice si su aprobación y sus últimas ejecuciones siguen valiendo.",
       "translation": "<0><1>fudic history</1></0>: dice si su aprobación y sus últimas ejecuciones siguen valiendo.",
       "where": "src/routes/docs/cli.fud",
-      "at": 65
+      "at": 64
     },
     "ba23e295": {
       "source": "Un workspace con una app y una librería, y un botón en la librería. Con <0>--dry-run</0>, el último comando enseña lo que haría sin escribir nada:",
       "translation": "Un workspace con una app y una librería, y un botón en la librería. Con <0>--dry-run</0>, el último comando enseña lo que haría sin escribir nada:",
       "where": "src/routes/docs/cli.fud",
-      "at": 66
-    },
-    "08b0578a": {
-      "source": "fudic new acme --workspace --app web --lib ui\ncd acme\nfudic g component button --project ui --dry-run\ndry run — nothing written\n  create  libs/ui/src/components/ui-button/ui-button.fud\n  create  libs/ui/src/components/ui-button/ui-button.test.ts\n  create  libs/ui/src/components/ui-button/ui-button.fudspec\n  create  libs/ui/src/components/ui-button/ui-button.fixture.ts\n  delete  libs/ui/src/components/.gitkeep",
-      "translation": "fudic new acme --workspace --app web --lib ui\ncd acme\nfudic g component button --project ui --dry-run\ndry run — nothing written\n  create  libs/ui/src/components/ui-button/ui-button.fud\n  create  libs/ui/src/components/ui-button/ui-button.test.ts\n  create  libs/ui/src/components/ui-button/ui-button.fudspec\n  create  libs/ui/src/components/ui-button/ui-button.fixture.ts\n  delete  libs/ui/src/components/.gitkeep",
-      "where": "src/routes/docs/cli.fud",
-      "at": 67
+      "at": 65
     },
     "6c766ea0": {
       "source": "<0>button</0> se ha convertido en <1>ui-button</1>, con el prefijo de la librería delante. El estándar exige un guion en el nombre de un custom element, y el prefijo lo pone por ti.",
       "translation": "<0>button</0> se ha convertido en <1>ui-button</1>, con el prefijo de la librería delante. El estándar exige un guion en el nombre de un custom element, y el prefijo lo pone por ti.",
       "where": "src/routes/docs/cli.fud",
-      "at": 68
+      "at": 66
     },
     "c4184fe9": {
       "source": "Desde la raíz, <0>fudic dev</0> sirve la app, <1>fudic spec</1> ejecuta los criterios de los dos proyectos y <2>fudic test</2>, sus tests.",
       "translation": "Desde la raíz, <0>fudic dev</0> sirve la app, <1>fudic spec</1> ejecuta los criterios de los dos proyectos y <2>fudic test</2>, sus tests.",
       "where": "src/routes/docs/cli.fud",
-      "at": 69
+      "at": 67
     },
     "d1978c9b": {
       "source": "<0><1>--project <name></1></0>: el proyecto sobre el que actúa, por el nombre de su carpeta. Solo cuentan las carpetas que lista el <2>packages</2> del <3>pnpm-workspace.yaml</3>. Si dos proyectos se llaman igual, gana el más cercano a donde estás; si ninguno lo es, no elige y dice dónde está cada uno. Sin ella, actúa sobre el proyecto del <4>fudic.json</4> más cercano, buscando hacia arriba desde donde estás. Nunca elige uno por su cuenta.",
       "translation": "<0><1>--project <name></1></0>: el proyecto sobre el que actúa, por el nombre de su carpeta. Solo cuentan las carpetas que lista el <2>packages</2> del <3>pnpm-workspace.yaml</3>. Si dos proyectos se llaman igual, gana el más cercano a donde estás; si ninguno lo es, no elige y dice dónde está cada uno. Sin ella, actúa sobre el proyecto del <4>fudic.json</4> más cercano, buscando hacia arriba desde donde estás. Nunca elige uno por su cuenta.",
       "where": "src/routes/docs/cli.fud",
-      "at": 70
+      "at": 68
     },
     "baeb808e": {
       "source": "<0><1>--dry-run</1></0>: enseña los ficheros que crearía, cambiaría o borraría, con el diff de los que cambian, y no escribe nada. Un fichero que quedaría igual no sale.",
       "translation": "<0><1>--dry-run</1></0>: enseña los ficheros que crearía, cambiaría o borraría, con el diff de los que cambian, y no escribe nada. Un fichero que quedaría igual no sale.",
       "where": "src/routes/docs/cli.fud",
-      "at": 71
+      "at": 69
     },
     "5cfe76f4": {
       "source": "<0><1>--force</1></0>: sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "translation": "<0><1>--force</1></0>: sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "where": "src/routes/docs/cli.fud",
-      "at": 72
+      "at": 70
     },
     "36565ce2": {
       "source": "<0><1>--json</1></0>: lo que haría, en JSON y con el contenido de cada fichero, para que lo lea otro programa. Los mensajes para personas van entonces a la salida de error.",
       "translation": "<0><1>--json</1></0>: lo que haría, en JSON y con el contenido de cada fichero, para que lo lea otro programa. Los mensajes para personas van entonces a la salida de error.",
       "where": "src/routes/docs/cli.fud",
-      "at": 73
+      "at": 71
     },
     "3f34bb6a": {
       "source": "<0><1>--cwd <path></1></0>: ejecuta el comando como si estuvieras en esa carpeta.",
       "translation": "<0><1>--cwd <path></1></0>: ejecuta el comando como si estuvieras en esa carpeta.",
       "where": "src/routes/docs/cli.fud",
-      "at": 74
+      "at": 72
     },
     "04fa21b6": {
       "source": "<0><1>--help</1></0>: la ayuda del comando.",
       "translation": "<0><1>--help</1></0>: la ayuda del comando.",
       "where": "src/routes/docs/cli.fud",
-      "at": 75
+      "at": 73
     },
     "7ee73a9d": {
       "source": "<0>fudic --version</0> (o <1>fudic -v</1>) escribe solo la versión de la CLI.",
       "translation": "<0>fudic --version</0> (o <1>fudic -v</1>) escribe solo la versión de la CLI.",
       "where": "src/routes/docs/cli.fud",
-      "at": 76
+      "at": 74
     },
     "c6d980b9": {
       "source": "Un error dice qué pasó, cómo seguir y dónde está la ayuda del comando, pero no enseña la ayuda entera:",
       "translation": "Un error dice qué pasó, cómo seguir y dónde está la ayuda del comando, pero no enseña la ayuda entera:",
       "where": "src/routes/docs/cli.fud",
-      "at": 77
-    },
-    "aaa10b47": {
-      "source": "fudic g component\n\nerror  fudic generate component needs a name\n       e.g. fudic g component button\n\n\"fudic generate component --help\" for more.",
-      "translation": "fudic g component\n\nerror  fudic generate component needs a name\n       e.g. fudic g component button\n\n\"fudic generate component --help\" for more.",
-      "where": "src/routes/docs/cli.fud",
-      "at": 78
+      "at": 75
     },
     "3fc4ca76": {
       "source": "El código de salida es 0 si todo fue bien, 1 si no pudo hacer lo que se le pidió y 2 si no puede leer un fichero de código que tenía que leer. Un script o la integración continua deciden con eso.",
       "translation": "El código de salida es 0 si todo fue bien, 1 si no pudo hacer lo que se le pidió y 2 si no puede leer un fichero de código que tenía que leer. Un script o la integración continua deciden con eso.",
       "where": "src/routes/docs/cli.fud",
-      "at": 79
+      "at": 76
     },
     "dbeb9e1a": {
       "source": "El build lo hace Vite, y se lanza con <0>fudic build</0>. Antes de empaquetar, comprueba los tipos de todo el proyecto; lo explica <1>El build y la preview</1>. En desarrollo, los mismos tipos se comprueban en vivo, como cuenta <2>En desarrollo</2>. El aviso de lo que aún no está en Baseline se configura en <3>Baseline</3>.",
       "translation": "El build lo hace Vite, y se lanza con <0>fudic build</0>. Antes de empaquetar, comprueba los tipos de todo el proyecto; lo explica <1>El build y la preview</1>. En desarrollo, los mismos tipos se comprueban en vivo, como cuenta <2>En desarrollo</2>. El aviso de lo que aún no está en Baseline se configura en <3>Baseline</3>.",
       "where": "src/routes/docs/cli.fud",
-      "at": 80
+      "at": 77
     },
     "4f8b1a9a": {
       "source": "<0><1>customElements.define()</1></0>: por qué el nombre de un componente lleva un guion.",
       "translation": "<0><1>customElements.define()</1></0>: por qué el nombre de un componente lleva un guion.",
       "where": "src/routes/docs/cli.fud",
-      "at": 81
+      "at": 78
     },
     "c4acb4fb": {
       "source": "<0>Etiquetas de idioma BCP 47</0>: lo que esperan <1>--locale</1> y <2>--locales</2>.",
       "translation": "<0>Etiquetas de idioma BCP 47</0>: lo que esperan <1>--locale</1> y <2>--locales</2>.",
       "where": "src/routes/docs/cli.fud",
-      "at": 82
+      "at": 79
     },
     "bfd6ee0b": {
       "source": "<0><1>shadowrootmode</1></0>: el <2><template></2> que escribe cada componente nuevo.",
       "translation": "<0><1>shadowrootmode</1></0>: el <2><template></2> que escribe cada componente nuevo.",
       "where": "src/routes/docs/cli.fud",
-      "at": 83
+      "at": 80
+    },
+    "37af3796": {
+      "source": "Otros editores",
+      "translation": "Otros editores",
+      "where": "src/routes/docs/cli.fud",
+      "at": 81
+    },
+    "f5a6a383": {
+      "source": "fudic new",
+      "translation": "fudic new",
+      "where": "src/routes/docs/cli.fud",
+      "at": 82
     }
   }
 }

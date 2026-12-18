@@ -1,0 +1,208 @@
+{
+  "routes/isomorphic.fud": {
+    "24439061": {
+      "source": "<0>width</0> se muestra, así que se ejecuta también en el servidor y en el service worker, donde no hay <1>window</1>. Fudic lo detecta al compilar, y el editor subraya <2>window</2> con el mismo error. El mensaje dice qué hacer: dale al signal un valor fijo y pon el de verdad en un <3>afterHydrate</3>, que solo se ejecuta en el navegador:",
+      "translation": "<0>width</0> is displayed, so it also runs on the server and in the service worker, where there is no <1>window</1>. Fudic detects this at compile time, and the editor underlines <2>window</2> with the same error. The message says what to do: give the signal a fixed value and set the real one in an <3>afterHydrate</3>, which only runs in the browser:",
+      "where": "src/routes/isomorphic.fud",
+      "at": 24
+    },
+    "ae440a42": {
+      "source": "Render isomórfico: el mismo HTML en tres sitios · Tutoriales de Fudic",
+      "translation": "Isomorphic rendering: the same HTML in three places · Fudic tutorials",
+      "where": "src/routes/isomorphic.fud",
+      "at": 0
+    },
+    "5a5b9b68": {
+      "source": "Un componente de Fudic pintado por el servidor, por el build y por el service worker, con el mismo HTML en los tres: qué parte de su código se ejecuta al pintar y qué hacer con window.",
+      "translation": "A Fudic component rendered by the server, by the build and by the service worker, with the same HTML in all three: which part of its code runs when rendering and what to do about window.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 1
+    },
+    "f96499a1": {
+      "source": "El servidor, el build y el service worker pintan el mismo HTML. Lo que necesita el navegador va después.",
+      "translation": "The server, the build and the service worker render the same HTML. What needs the browser comes later.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 2
+    },
+    "8dd8d011": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/isomorphic.fud",
+      "at": 3
+    },
+    "ea64ea38": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/isomorphic.fud",
+      "at": 4
+    },
+    "5645c6a2": {
+      "source": "1. Crea la app y un contador",
+      "translation": "1. Create the app and a counter",
+      "where": "src/routes/isomorphic.fud",
+      "at": 5
+    },
+    "46ddee14": {
+      "source": "2. Lo que pinta el servidor",
+      "translation": "2. What the server renders",
+      "where": "src/routes/isomorphic.fud",
+      "at": 6
+    },
+    "ab0fba9e": {
+      "source": "3. Una API del navegador",
+      "translation": "3. A browser API",
+      "where": "src/routes/isomorphic.fud",
+      "at": 7
+    },
+    "f5e8f971": {
+      "source": "4. El build y el service worker",
+      "translation": "4. The build and the service worker",
+      "where": "src/routes/isomorphic.fud",
+      "at": 8
+    },
+    "69fdffd5": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/isomorphic.fud",
+      "at": 9
+    },
+    "d086dbbd": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/routes/isomorphic.fud",
+      "at": 10
+    },
+    "c82253d3": {
+      "source": "Service worker",
+      "translation": "Service Worker",
+      "where": "src/routes/isomorphic.fud",
+      "at": 11
+    },
+    "fbf064aa": {
+      "source": "Render isomórfico: el mismo HTML en tres sitios",
+      "translation": "Isomorphic rendering: the same HTML in three places",
+      "where": "src/routes/isomorphic.fud",
+      "at": 12
+    },
+    "574909a6": {
+      "source": "Escribes un contador y comparas el HTML que pintan de él el servidor, el build y el service worker. Es el mismo en los tres, y lo que solo existe en el navegador se queda para después.",
+      "translation": "You write a counter and compare the HTML that the server, the build and the service worker render for it. It is the same in all three, and whatever exists only in the browser is left for later.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 13
+    },
+    "f365028b": {
+      "source": "Saber qué parte del <0>@code</0> se ejecuta al pintar y qué parte solo en el navegador.",
+      "translation": "Know which part of the <0>@code</0> runs when rendering and which part only in the browser.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 14
+    },
+    "17e3e680": {
+      "source": "Usar <0>window</0> sin romper el HTML del servidor.",
+      "translation": "Use <0>window</0> without breaking the server''s HTML.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 15
+    },
+    "0302a160": {
+      "source": "Comprobar que el servidor, el build y el service worker escriben el mismo HTML.",
+      "translation": "Check that the server, the build and the service worker write the same HTML.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 16
+    },
+    "7ad8b42e": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y Chrome o Edge.",
+      "translation": "You need Node.js 22.12 or later, pnpm and Chrome or Edge.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 17
+    },
+    "653ad9e3": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <1>--sw</1>, la app nace con service worker, el tercer sitio que pinta. El contador muestra un número y su doble, pone el número en el título de la pestaña y suma uno con cada clic:",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. With <1>--sw</1>, the app is created with a service worker, the third place that renders. The counter shows a number and its double, puts the number in the tab title and adds one on each click:",
+      "where": "src/routes/isomorphic.fud",
+      "at": 18
+    },
+    "e8126002": {
+      "source": "Ponlo en la página, debajo del título:",
+      "translation": "Put it on the page, below the title:",
+      "where": "src/routes/isomorphic.fud",
+      "at": 19
+    },
+    "f3b124ac": {
+      "source": "Abre <0>http://localhost:5173/</0>. El botón dice 1 · 2, la pestaña dice «1 items» y cada clic suma uno. Ahora abre el código fuente con Ctrl+U, que es el HTML tal como lo envió el servidor:",
+      "translation": "Open <0>http://localhost:5173/</0>. The button reads 1 · 2, the tab says \"1 items\" and each click adds one. Now open the page source with Ctrl+U, which is the HTML exactly as the server sent it:",
+      "where": "src/routes/isomorphic.fud",
+      "at": 20
+    },
+    "703194ed": {
+      "source": "El botón llega pintado con 1 · 2, pero el título sigue siendo Home. Al pintar, Fudic solo ejecuta lo que el HTML muestra: <0>count</0> y <1>double</1>. El <2>effect</2> toca <3>document</3>, y <4>add</4> solo se llama al hacer clic, así que los dos se quedan para el navegador, donde se ejecutan al hidratarse el componente.",
+      "translation": "The button arrives rendered with 1 · 2, but the title is still Home. When rendering, Fudic only runs what the HTML displays: <0>count</0> and <1>double</1>. The <2>effect</2> touches <3>document</3>, and <4>add</4> is only called on click, so both are left for the browser, where they run when the component hydrates.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 21
+    },
+    "28f2b210": {
+      "source": "Enseña también el ancho de la ventana. Añade un signal con <0>window.innerWidth</0> y muéstralo en un párrafo:",
+      "translation": "Show the window width too. Add a signal with <0>window.innerWidth</0> and display it in a paragraph:",
+      "where": "src/routes/isomorphic.fud",
+      "at": 22
+    },
+    "8281b5c3": {
+      "source": "Guarda. La página da un error, y la terminal dice por qué:",
+      "translation": "Save. The page shows an error, and the terminal says why:",
+      "where": "src/routes/isomorphic.fud",
+      "at": 23
+    },
+    "b50c88a6": {
+      "source": "Guarda: la página enseña el ancho de tu ventana, y el código fuente, <0><p>Window: 0px</p></0>. Los hooks del ciclo de vida, como <1>afterHydrate</1>, están en <2>El ciclo de vida</2>.",
+      "translation": "Save: the page shows your window''s width, and the page source shows <0><p>Window: 0px</p></0>. Lifecycle hooks, such as <1>afterHydrate</1>, are covered in <2>The lifecycle</2>.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 25
+    },
+    "f415fbe6": {
+      "source": "Para <0>fudic dev</0> con Ctrl+C. La página no tiene datos, así que es <1>ssg</1>: la pinta el build, una vez, y la guarda en un fichero. Constrúyela:",
+      "translation": "Stop <0>fudic dev</0> with Ctrl+C. The page has no data, so it is <1>ssg</1>: the build renders it once and saves it to a file. Build it:",
+      "where": "src/routes/isomorphic.fud",
+      "at": 26
+    },
+    "0f3df58e": {
+      "source": "Abre <0>dist/index.html</0>. Su <1><main></1> es el mismo que envió el servidor:",
+      "translation": "Open <0>dist/index.html</0>. Its <1><main></1> is the same one the server sent:",
+      "where": "src/routes/isomorphic.fud",
+      "at": 27
+    },
+    "596411d0": {
+      "source": "Falta el tercer sitio. Sirve el build:",
+      "translation": "The third place is still missing. Serve the build:",
+      "where": "src/routes/isomorphic.fud",
+      "at": 28
+    },
+    "482af60d": {
+      "source": "Abre <0>http://localhost:4173/</0> con la pestaña Red (Network) abierta y recarga. Esta vez el documento lo pinta el service worker en tu navegador: su fila dice <1>(ServiceWorker)</1> en la columna Tamaño (Size). Pulsa en ella y abre Respuesta (Response). El <2><main></2> vuelve a ser el mismo, con su 1 · 2 y su <3>Window: 0px</3>.",
+      "translation": "Open <0>http://localhost:4173/</0> with the Network tab open and reload. This time the service worker renders the document in your browser: its row says <1>(ServiceWorker)</1> in the Size column. Click it and open Response. The <2><main></2> is the same again, with its 1 · 2 and its <3>Window: 0px</3>.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 29
+    },
+    "a5b84dad": {
+      "source": "Los tres sitios ejecutan el mismo código y escriben el mismo HTML. Por eso una página pasa de un modo a otro sin tocar su <0>.fud</0>. Qué se ejecuta en cada uno, y las reglas para que pinte igual, están en <1>Render isomórfico</1>.",
+      "translation": "All three places run the same code and write the same HTML. That is why a page can move from one mode to another without touching its <0>.fud</0> file. What runs in each one, and the rules for rendering the same output, are covered in <1>Isomorphic rendering</1>.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 30
+    },
+    "1d8692f5": {
+      "source": "El proyecto terminado está en <0>la solución de Render isomórfico, en GitHub</0>. Compara tu componente con el suyo.",
+      "translation": "The finished project is in <0>the solution to Isomorphic rendering on GitHub</0>. Compare your component with theirs.",
+      "where": "src/routes/isomorphic.fud",
+      "at": 31
+    },
+    "8fdbe084": {
+      "source": "Funcionar sin red: estrategias de caché",
+      "translation": "Working offline: caching strategies",
+      "where": "src/routes/isomorphic.fud",
+      "at": 32
+    },
+    "6e5ff5c9": {
+      "source": "Cabeceras de seguridad",
+      "translation": "Security headers",
+      "where": "src/routes/isomorphic.fud",
+      "at": 33
+    }
+  }
+}

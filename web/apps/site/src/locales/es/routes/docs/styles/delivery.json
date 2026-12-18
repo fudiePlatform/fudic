@@ -132,179 +132,173 @@
       "where": "src/routes/docs/styles/delivery.fud",
       "at": 21
     },
-    "7d31acfd": {
-      "source": "<head>\n  <link rel=\"stylesheet\" href=\"../brand/fonts.css\">\n  <link rel=\"stylesheet\" href=\"../brand/tokens.css\">\n  <link rel=\"stylesheet\" href=\"../styles/site.css\">\n  <link rel=\"stylesheet\" href=\"fudic:css?inline\">\n  …\n</head>",
-      "translation": "<head>\n  <link rel=\"stylesheet\" href=\"../brand/fonts.css\">\n  <link rel=\"stylesheet\" href=\"../brand/tokens.css\">\n  <link rel=\"stylesheet\" href=\"../styles/site.css\">\n  <link rel=\"stylesheet\" href=\"fudic:css?inline\">\n  …\n</head>",
-      "where": "src/routes/docs/styles/delivery.fud",
-      "at": 22
-    },
     "48c6a1e3": {
       "source": "<0><1>fudic:css?inline</1></0> escribe la hoja dentro del HTML, en un <2><style></2> con el nonce de la página. Es lo que pone <3>fudic new</3>. La página se pinta sin esperar a ninguna petición.",
       "translation": "<0><1>fudic:css?inline</1></0> escribe la hoja dentro del HTML, en un <2><style></2> con el nonce de la página. Es lo que pone <3>fudic new</3>. La página se pinta sin esperar a ninguna petición.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 23
+      "at": 22
     },
     "a522a15b": {
       "source": "<0><1>fudic:css</1></0> la publica como un fichero con hash en el nombre, enlazado con un <2><link></2>. Dos rutas que juntan exactamente el mismo CSS comparten el fichero.",
       "translation": "<0><1>fudic:css</1></0> la publica como un fichero con hash en el nombre, enlazado con un <2><link></2>. Dos rutas que juntan exactamente el mismo CSS comparten el fichero.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 24
+      "at": 23
     },
     "f9256cee": {
       "source": "Entran los <0><link rel=\"stylesheet\"></0> y los <1><style></1> del <2><head></2> del layout y de la ruta, escritos antes o después del marcador. Van en el orden de la cascada: la guía primero, luego el layout y luego la ruta, cada uno en el orden en que están escritos. Un <3><link media=\"print\"></3> entra dentro de un <4>@media print</4>.",
       "translation": "Entran los <0><link rel=\"stylesheet\"></0> y los <1><style></1> del <2><head></2> del layout y de la ruta, escritos antes o después del marcador. Van en el orden de la cascada: la guía primero, luego el layout y luego la ruta, cada uno en el orden en que están escritos. Un <3><link media=\"print\"></3> entra dentro de un <4>@media print</4>.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 25
+      "at": 24
     },
     "a7a460f2": {
       "source": "Juntarlo no pierde caché. Cada hoja ya se poda para cada página, así que dos páginas casi nunca comparten un fichero de la guía. Separadas, solo serían más peticiones antes de pintar.",
       "translation": "Juntarlo no pierde caché. Cada hoja ya se poda para cada página, así que dos páginas casi nunca comparten un fichero de la guía. Separadas, solo serían más peticiones antes de pintar.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 26
+      "at": 25
     },
     "d4fe7058": {
       "source": "Sin marcador, cada hoja llega en su propio <0><link></0>, con la guía delante de las del layout.",
       "translation": "Sin marcador, cada hoja llega en su propio <0><link></0>, con la guía delante de las del layout.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 27
+      "at": 26
     },
     "07d3d3a6": {
       "source": "El campo <0>css</0> de <1>fudic.json</1> decide cómo llega el CSS de los componentes:",
       "translation": "El campo <0>css</0> de <1>fudic.json</1> decide cómo llega el CSS de los componentes:",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 28
+      "at": 27
     },
     "fd011204": {
       "source": "<0><1>\"inline\"</1></0>, por defecto: va dentro del HTML, una vez por página, y los componentes lo adoptan con el polyfill (<2>Una copia por página</2>). La página se pinta con su estilo sin esperar a ninguna petición, pero el CSS no se guarda en la caché.",
       "translation": "<0><1>\"inline\"</1></0>, por defecto: va dentro del HTML, una vez por página, y los componentes lo adoptan con el polyfill (<2>Una copia por página</2>). La página se pinta con su estilo sin esperar a ninguna petición, pero el CSS no se guarda en la caché.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 29
+      "at": 28
     },
     "1d337ef0": {
       "source": "<0><1>\"link\"</1></0>: cada hoja es un fichero, enlazado con un <2><link rel=\"stylesheet\"></2> dentro de cada componente. Es HTML estándar y no necesita polyfill. Los ficheros se guardan en la caché, a cambio de más peticiones en la primera visita.",
       "translation": "<0><1>\"link\"</1></0>: cada hoja es un fichero, enlazado con un <2><link rel=\"stylesheet\"></2> dentro de cada componente. Es HTML estándar y no necesita polyfill. Los ficheros se guardan en la caché, a cambio de más peticiones en la primera visita.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 30
-    },
-    "8218e0b8": {
-      "source": "<app-counter>\n  <template shadowrootmode=\"open\">\n    <link rel=\"stylesheet\" href=\"/assets/app-counter-Cd34.css\">\n    …\n  </template>\n</app-counter>",
-      "translation": "<app-counter>\n  <template shadowrootmode=\"open\">\n    <link rel=\"stylesheet\" href=\"/assets/app-counter-Cd34.css\">\n    …\n  </template>\n</app-counter>",
-      "where": "src/routes/docs/styles/delivery.fud",
-      "at": 31
+      "at": 29
     },
     "dd39e7c6": {
       "source": "El campo <0>css</0> no cambia la hoja de la página: esa la decide el marcador.",
       "translation": "El campo <0>css</0> no cambia la hoja de la página: esa la decide el marcador.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 32
+      "at": 30
     },
     "5f8a080d": {
       "source": "Cada página lleva sus <0>Early hints</0>: lo que el navegador puede empezar a pedir antes de que llegue el HTML. Fudic las escribe en este orden:",
       "translation": "Cada página lleva sus <0>Early hints</0>: lo que el navegador puede empezar a pedir antes de que llegue el HTML. Fudic las escribe en este orden:",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 33
+      "at": 31
     },
     "db35a330": {
       "source": "La hoja de la página, si va enlazada con <0>fudic:css</0>. Con <1>?inline</1> no hay hoja que pedir.",
       "translation": "La hoja de la página, si va enlazada con <0>fudic:css</0>. Con <1>?inline</1> no hay hoja que pedir.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 34
+      "at": 32
     },
     "0efdc8b9": {
       "source": "Las fuentes que el <0><head></0> precarga, con su <1>type</1> y su <2>crossorigin</2>. Sin ellos, el navegador descargaría la fuente dos veces.",
       "translation": "Las fuentes que el <0><head></0> precarga, con su <1>type</1> y su <2>crossorigin</2>. Sin ellos, el navegador descargaría la fuente dos veces.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 35
+      "at": 33
     },
     "61205b25": {
       "source": "Los módulos de JavaScript con los que arranca la página.",
       "translation": "Los módulos de JavaScript con los que arranca la página.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 36
+      "at": 34
     },
     "c097c469": {
       "source": "Esta misma página, que lleva la hoja dentro del HTML, anuncia primero su fuente:",
       "translation": "Esta misma página, que lleva la hoja dentro del HTML, anuncia primero su fuente:",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 37
-    },
-    "08c200df": {
-      "source": "</assets/inter-tight-wght-400-600-2y8XCkcG.woff2>; rel=preload; as=font; type=\"font/woff2\"; crossorigin\n</fudic-main-86b198fd-3bb6a088.js>; rel=modulepreload\n</_fudic/0.0.1-50088915/core/hydrate.js>; rel=modulepreload\n…",
-      "translation": "</assets/inter-tight-wght-400-600-2y8XCkcG.woff2>; rel=preload; as=font; type=\"font/woff2\"; crossorigin\n</fudic-main-86b198fd-3bb6a088.js>; rel=modulepreload\n</_fudic/0.0.1-50088915/core/hydrate.js>; rel=modulepreload\n…",
-      "where": "src/routes/docs/styles/delivery.fud",
-      "at": 38
+      "at": 35
     },
     "c9d49694": {
       "source": "El favicon y el manifest no van en las early hints. El navegador pide el favicon tarde, y adelantarlo competiría con lo que la página necesita para pintarse.",
       "translation": "El favicon y el manifest no van en las early hints. El navegador pide el favicon tarde, y adelantarlo competiría con lo que la página necesita para pintarse.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 39
+      "at": 36
     },
     "4088b9ea": {
       "source": "Se quedan fuera de la hoja juntada, en su sitio, una hoja de otro origen, una de <0>public/</0> y un <1><link></1> con otros atributos además de <2>rel</2>, <3>href</3> y <4>media</4>, como <5>title</5>.",
       "translation": "Se quedan fuera de la hoja juntada, en su sitio, una hoja de otro origen, una de <0>public/</0> y un <1><link></1> con otros atributos además de <2>rel</2>, <3>href</3> y <4>media</4>, como <5>title</5>.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 40
+      "at": 37
     },
     "136c3464": {
       "source": "El marcador va una sola vez por página, en el <0><head></0> de un layout. Dos marcadores, o uno en una ruta o en un componente, son un error (<1><2>FUD1591</2></1>).",
       "translation": "El marcador va una sola vez por página, en el <0><head></0> de un layout. Dos marcadores, o uno en una ruta o en un componente, son un error (<1><2>FUD1591</2></1>).",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 41
+      "at": 38
     },
     "c8c22106": {
       "source": "Con <0>?inline</0>, la CSP de <1>page.headers</1> tiene que dejar pasar el <2><style></2> con nonce. La que crea <3>fudic new</3> ya lo hace, y el build avisa si la tuya no (<4><5>FUD1545</5></4>).",
       "translation": "Con <0>?inline</0>, la CSP de <1>page.headers</1> tiene que dejar pasar el <2><style></2> con nonce. La que crea <3>fudic new</3> ya lo hace, y el build avisa si la tuya no (<4><5>FUD1545</5></4>).",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 42
+      "at": 39
     },
     "d331b2e6": {
       "source": "Un <0>@import</0> relativo en una hoja de la página se mete en su sitio durante el build, sin petición aparte. Uno a una URL externa se queda como está, sin quitarle nada (<1><2>FUD0850</2></1>).",
       "translation": "Un <0>@import</0> relativo en una hoja de la página se mete en su sitio durante el build, sin petición aparte. Uno a una URL externa se queda como está, sin quitarle nada (<1><2>FUD0850</2></1>).",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 43
+      "at": 40
     },
     "ce3e10ce": {
       "source": "Cada <0>url()</0> se resuelve desde el fichero que lo escribe, así que las hojas de una librería funcionan igual en la app que las usa. En la hoja dentro del HTML, el <1>url()</1> se reescribe a la URL pública del fichero.",
       "translation": "Cada <0>url()</0> se resuelve desde el fichero que lo escribe, así que las hojas de una librería funcionan igual en la app que las usa. En la hoja dentro del HTML, el <1>url()</1> se reescribe a la URL pública del fichero.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 44
+      "at": 41
     },
     "162f8585": {
       "source": "Con <0>\"link\"</0>, las hojas de los componentes también van en las early hints.",
       "translation": "Con <0>\"link\"</0>, las hojas de los componentes también van en las early hints.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 45
+      "at": 42
     },
     "027982c6": {
       "source": "El campo <0>baseline</0> de <1>fudic.json</1> fija qué navegadores cubres, y Fudic avisa si usas CSS más nuevo (<2><3>FUD1524</3></2>).",
       "translation": "El campo <0>baseline</0> de <1>fudic.json</1> fija qué navegadores cubres, y Fudic avisa si usas CSS más nuevo (<2><3>FUD1524</3></2>).",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 46
+      "at": 43
     },
     "a86d49f8": {
       "source": "<0><1><link rel=\"stylesheet\"></1></0>: la hoja como fichero, también dentro de un shadow root.",
       "translation": "<0><1><link rel=\"stylesheet\"></1></0>: la hoja como fichero, también dentro de un shadow root.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 47
+      "at": 44
     },
     "ed335afa": {
       "source": "<0><1>103 Early Hints</1></0> y la cabecera <2><3>Link</3></2>.",
       "translation": "<0><1>103 Early Hints</1></0> y la cabecera <2><3>Link</3></2>.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 48
+      "at": 45
     },
     "47bc4d0a": {
       "source": "<0><1>@import</1></0> y <2><3>url()</3></2>.",
       "translation": "<0><1>@import</1></0> y <2><3>url()</3></2>.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 49
+      "at": 46
     },
     "56930e83": {
       "source": "<0>Baseline</0>: qué funciona en todos los navegadores principales.",
       "translation": "<0>Baseline</0>: qué funciona en todos los navegadores principales.",
       "where": "src/routes/docs/styles/delivery.fud",
-      "at": 50
+      "at": 47
+    },
+    "1d97121c": {
+      "source": "La marca",
+      "translation": "La marca",
+      "where": "src/routes/docs/styles/delivery.fud",
+      "at": 48
+    },
+    "466a616e": {
+      "source": "El contrato .fudapi",
+      "translation": "El contrato .fudapi",
+      "where": "src/routes/docs/styles/delivery.fud",
+      "at": 49
     }
   }
 }

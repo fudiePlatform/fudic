@@ -1,0 +1,220 @@
+{
+  "routes/pipes.fud": {
+    "50544638": {
+      "source": "Probarlo con su test unitario.",
+      "translation": "Probarlo con su test unitario.",
+      "where": "src/routes/pipes.fud",
+      "at": 16
+    },
+    "f509cb10": {
+      "source": "Los pipes de Fudic, y uno propio · Tutoriales de Fudic",
+      "translation": "Los pipes de Fudic, y uno propio · Tutoriales de Fudic",
+      "where": "src/routes/pipes.fud",
+      "at": 0
+    },
+    "270fb40d": {
+      "source": "Formatea una fecha y una lista con los pipes date y list de Fudic, que pintan lo mismo en el servidor y en el navegador, y crea un pipe propio con fudic g pipe, con su test.",
+      "translation": "Formatea una fecha y una lista con los pipes date y list de Fudic, que pintan lo mismo en el servidor y en el navegador, y crea un pipe propio con fudic g pipe, con su test.",
+      "where": "src/routes/pipes.fud",
+      "at": 1
+    },
+    "0050521c": {
+      "source": "date, list y un pipe propio creado con fudic g pipe.",
+      "translation": "date, list y un pipe propio creado con fudic g pipe.",
+      "where": "src/routes/pipes.fud",
+      "at": 2
+    },
+    "89698c0e": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/pipes.fud",
+      "at": 3
+    },
+    "e90d0d43": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/pipes.fud",
+      "at": 4
+    },
+    "d278a630": {
+      "source": "1. Crea la app y sus datos",
+      "translation": "1. Crea la app y sus datos",
+      "where": "src/routes/pipes.fud",
+      "at": 5
+    },
+    "6af2275b": {
+      "source": "2. Una fecha y una lista",
+      "translation": "2. Una fecha y una lista",
+      "where": "src/routes/pipes.fud",
+      "at": 6
+    },
+    "e492e586": {
+      "source": "3. Un pipe propio",
+      "translation": "3. Un pipe propio",
+      "where": "src/routes/pipes.fud",
+      "at": 7
+    },
+    "0db8c090": {
+      "source": "4. Su test",
+      "translation": "4. Su test",
+      "where": "src/routes/pipes.fud",
+      "at": 8
+    },
+    "8f6543f3": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/pipes.fud",
+      "at": 9
+    },
+    "cbf4f485": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/pipes.fud",
+      "at": 10
+    },
+    "09b33050": {
+      "source": "Servidor",
+      "translation": "Servidor",
+      "where": "src/routes/pipes.fud",
+      "at": 11
+    },
+    "4feaadac": {
+      "source": "Los pipes de Fudic, y uno propio",
+      "translation": "Los pipes de Fudic, y uno propio",
+      "where": "src/routes/pipes.fud",
+      "at": 12
+    },
+    "d4b166ae": {
+      "source": "Pintas la fecha y las etiquetas de un artículo con dos pipes de Fudic, y las iniciales de su autor con uno que escribes tú.",
+      "translation": "Pintas la fecha y las etiquetas de un artículo con dos pipes de Fudic, y las iniciales de su autor con uno que escribes tú.",
+      "where": "src/routes/pipes.fud",
+      "at": 13
+    },
+    "d8a0d7a2": {
+      "source": "Formatear valores en la vista con los pipes <0>date</0> y <1>list</1>.",
+      "translation": "Formatear valores en la vista con los pipes <0>date</0> y <1>list</1>.",
+      "where": "src/routes/pipes.fud",
+      "at": 14
+    },
+    "0d444ade": {
+      "source": "Crear un pipe propio con <0>fudic g pipe</0> e implementarlo.",
+      "translation": "Crear un pipe propio con <0>fudic g pipe</0> e implementarlo.",
+      "where": "src/routes/pipes.fud",
+      "at": 15
+    },
+    "648b3c03": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Un pipe en una expresión, <0>currency</0>, sale en <1>Pintar valores con @(…)</1>, y los datos de la página, en <2>Datos del servidor para la página</2>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Un pipe en una expresión, <0>currency</0>, sale en <1>Pintar valores con @(…)</1>, y los datos de la página, en <2>Datos del servidor para la página</2>.",
+      "where": "src/routes/pipes.fud",
+      "at": 17
+    },
+    "8f86f963": {
+      "source": "Un pipe convierte un valor en el texto que se pinta, en el idioma de la página, y da el mismo texto en el servidor y en el navegador. Para tener algo que formatear, la página de inicio enseña un artículo que llega del servidor:",
+      "translation": "Un pipe convierte un valor en el texto que se pinta, en el idioma de la página, y da el mismo texto en el servidor y en el navegador. Para tener algo que formatear, la página de inicio enseña un artículo que llega del servidor:",
+      "where": "src/routes/pipes.fud",
+      "at": 18
+    },
+    "ecb4ceaa": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su contrato y su código de servidor. Escribe en ellos el artículo:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su contrato y su código de servidor. Escribe en ellos el artículo:",
+      "where": "src/routes/pipes.fud",
+      "at": 19
+    },
+    "650f8556": {
+      "source": "<0>@fudic/core</0> trae seis pipes, sobre <1>Intl</1>, el estándar de JavaScript para formatear según el idioma. Cada uno se configura una vez en el <2>@code</2> y se aplica en la vista con <3>|</3>:",
+      "translation": "<0>@fudic/core</0> trae seis pipes, sobre <1>Intl</1>, el estándar de JavaScript para formatear según el idioma. Cada uno se configura una vez en el <2>@code</2> y se aplica en la vista con <3>|</3>:",
+      "where": "src/routes/pipes.fud",
+      "at": 20
+    },
+    "fc488120": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>:",
+      "translation": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>:",
+      "where": "src/routes/pipes.fud",
+      "at": 21
+    },
+    "88332a7b": {
+      "source": "Las opciones de <0>date</0> son las de <1>Intl.DateTimeFormat</1>, con una diferencia: <2>timeZone</2> es obligatoria. Quítala y guarda:",
+      "translation": "Las opciones de <0>date</0> son las de <1>Intl.DateTimeFormat</1>, con una diferencia: <2>timeZone</2> es obligatoria. Quítala y guarda:",
+      "where": "src/routes/pipes.fud",
+      "at": 22
+    },
+    "abf97368": {
+      "source": "Sin ella, el servidor pintaría la fecha en su zona horaria, y el navegador, en la del usuario: la misma fecha podría salir con dos días distintos. Vuelve a ponerla. El idioma, en cambio, no se le pasa al pipe: lo pone la página.",
+      "translation": "Sin ella, el servidor pintaría la fecha en su zona horaria, y el navegador, en la del usuario: la misma fecha podría salir con dos días distintos. Vuelve a ponerla. El idioma, en cambio, no se le pasa al pipe: lo pone la página.",
+      "where": "src/routes/pipes.fud",
+      "at": 23
+    },
+    "b933d190": {
+      "source": "Para un formato que <0>Intl</0> no trae, como las iniciales de un nombre, crea un pipe:",
+      "translation": "Para un formato que <0>Intl</0> no trae, como las iniciales de un nombre, crea un pipe:",
+      "where": "src/routes/pipes.fud",
+      "at": 24
+    },
+    "8607ff51": {
+      "source": "El contrato dice qué formatea: un <0>str</0>. Añádele un comentario encima, que el editor enseña al pasar el ratón:",
+      "translation": "El contrato dice qué formatea: un <0>str</0>. Añádele un comentario encima, que el editor enseña al pasar el ratón:",
+      "where": "src/routes/pipes.fud",
+      "at": 25
+    },
+    "6dea3bbe": {
+      "source": "La implementación recibe el valor y el idioma de la página. Usa ese idioma para pasar a mayúsculas, porque no todos los idiomas lo hacen igual:",
+      "translation": "La implementación recibe el valor y el idioma de la página. Usa ese idioma para pasar a mayúsculas, porque no todos los idiomas lo hacen igual:",
+      "where": "src/routes/pipes.fud",
+      "at": 26
+    },
+    "66bc3964": {
+      "source": "<0>src/pipes</0> no es ni de servidor ni de navegador: su código se ejecuta en los dos. Impórtalo en la página y úsalo como los de Fudic:",
+      "translation": "<0>src/pipes</0> no es ni de servidor ni de navegador: su código se ejecuta en los dos. Impórtalo en la página y úsalo como los de Fudic:",
+      "where": "src/routes/pipes.fud",
+      "at": 27
+    },
+    "b4bd7439": {
+      "source": "La línea empieza ahora por «AL».",
+      "translation": "La línea empieza ahora por «AL».",
+      "where": "src/routes/pipes.fud",
+      "at": 28
+    },
+    "46d9e1ee": {
+      "source": "La CLI dejó un test para el pipe. Ejecuta los tests del proyecto:",
+      "translation": "La CLI dejó un test para el pipe. Ejecuta los tests del proyecto:",
+      "where": "src/routes/pipes.fud",
+      "at": 29
+    },
+    "2023e704": {
+      "source": "El test generado espera que el pipe devuelva el valor tal cual, que es lo que hacía antes de implementarlo. Cámbialo por lo que debe hacer ahora:",
+      "translation": "El test generado espera que el pipe devuelva el valor tal cual, que es lo que hacía antes de implementarlo. Cámbialo por lo que debe hacer ahora:",
+      "where": "src/routes/pipes.fud",
+      "at": 30
+    },
+    "f90fa750": {
+      "source": "Con <0>npx fudic test</0> otra vez, pasan los tres tests. <1>format</1> es la misma función que usa la vista, así que el test prueba lo que se pinta. Todo sale igual tras <2>npx fudic build</2> y <3>npx fudic preview</3>.",
+      "translation": "Con <0>npx fudic test</0> otra vez, pasan los tres tests. <1>format</1> es la misma función que usa la vista, así que el test prueba lo que se pinta. Todo sale igual tras <2>npx fudic build</2> y <3>npx fudic preview</3>.",
+      "where": "src/routes/pipes.fud",
+      "at": 31
+    },
+    "563cc47c": {
+      "source": "Los seis pipes de Fudic y los pipes con parámetros están en <0>Pipes</0>.",
+      "translation": "Los seis pipes de Fudic y los pipes con parámetros están en <0>Pipes</0>.",
+      "where": "src/routes/pipes.fud",
+      "at": 32
+    },
+    "472d97d4": {
+      "source": "El proyecto terminado está en <0>la solución de Los pipes de Fudic, y uno propio, en GitHub</0>. Compara tu <1>src/pipes/</1> y tu <2>index.fud</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Los pipes de Fudic, y uno propio, en GitHub</0>. Compara tu <1>src/pipes/</1> y tu <2>index.fud</2> con los suyos.",
+      "where": "src/routes/pipes.fud",
+      "at": 33
+    },
+    "9a31e8ad": {
+      "source": "Un middleware de login",
+      "translation": "Un middleware de login",
+      "where": "src/routes/pipes.fud",
+      "at": 34
+    },
+    "d9a4397f": {
+      "source": "Sesión con una cookie",
+      "translation": "Sesión con una cookie",
+      "where": "src/routes/pipes.fud",
+      "at": 35
+    }
+  }
+}

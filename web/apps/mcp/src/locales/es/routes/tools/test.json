@@ -1,0 +1,136 @@
+{
+  "routes/tools/test.fud": {
+    "ccba8ba6": {
+      "source": "fudic_test · Fudic",
+      "translation": "fudic_test · Fudic",
+      "where": "src/routes/tools/test.fud",
+      "at": 0
+    },
+    "1180fa30": {
+      "source": "fudic_test, la herramienta del MCP de Fudic: los tests unitarios. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_test, la herramienta del MCP de Fudic: los tests unitarios. Sus argumentos y una llamada real con su respuesta.",
+      "where": "src/routes/tools/test.fud",
+      "at": 1
+    },
+    "c3004532": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/tools/test.fud",
+      "at": 2
+    },
+    "22bc3a2d": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/tools/test.fud",
+      "at": 3
+    },
+    "900e8ea0": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/tools/test.fud",
+      "at": 4
+    },
+    "a778f512": {
+      "source": "fudic_test",
+      "translation": "fudic_test",
+      "where": "src/routes/tools/test.fud",
+      "at": 5
+    },
+    "71b26460": {
+      "source": "<0>fudic_test</0> ejecuta los tests unitarios del proyecto y apunta la ejecución en el historial de cada pieza. Cuenta los que pasan, los que fallan, porque la comprobación dijo que no, y los rotos, que no llegaron a comprobar nada. Solo detalla lo que no pasó.",
+      "translation": "<0>fudic_test</0> ejecuta los tests unitarios del proyecto y apunta la ejecución en el historial de cada pieza. Cuenta los que pasan, los que fallan, porque la comprobación dijo que no, y los rotos, que no llegaron a comprobar nada. Solo detalla lo que no pasó.",
+      "where": "src/routes/tools/test.fud",
+      "at": 6
+    },
+    "48dc036c": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/tools/test.fud",
+      "at": 7
+    },
+    "f61c7257": {
+      "source": "Tipo",
+      "translation": "Tipo",
+      "where": "src/routes/tools/test.fud",
+      "at": 8
+    },
+    "9430584f": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/tools/test.fud",
+      "at": 9
+    },
+    "97ad79fb": {
+      "source": "paths",
+      "translation": "paths",
+      "where": "src/routes/tools/test.fud",
+      "at": 10
+    },
+    "854e47bc": {
+      "source": "opcional",
+      "translation": "opcional",
+      "where": "src/routes/tools/test.fud",
+      "at": 11
+    },
+    "f0ab99fa": {
+      "source": "lista",
+      "translation": "lista",
+      "where": "src/routes/tools/test.fud",
+      "at": 12
+    },
+    "f383350f": {
+      "source": "Ficheros o carpetas de tests. Sin ellos, todos.",
+      "translation": "Ficheros o carpetas de tests. Sin ellos, todos.",
+      "where": "src/routes/tools/test.fud",
+      "at": 13
+    },
+    "ff931057": {
+      "source": "names",
+      "translation": "names",
+      "where": "src/routes/tools/test.fud",
+      "at": 14
+    },
+    "3e5f2d07": {
+      "source": "Solo los tests cuyo nombre completo contiene uno de estos.",
+      "translation": "Solo los tests cuyo nombre completo contiene uno de estos.",
+      "where": "src/routes/tools/test.fud",
+      "at": 15
+    },
+    "60fb570d": {
+      "source": "failing",
+      "translation": "failing",
+      "where": "src/routes/tools/test.fud",
+      "at": 16
+    },
+    "72e98a34": {
+      "source": "booleano",
+      "translation": "booleano",
+      "where": "src/routes/tools/test.fud",
+      "at": 17
+    },
+    "37faa59d": {
+      "source": "Solo lo que no pasó en la última ejecución. Por defecto, <0>false</0>.",
+      "translation": "Solo lo que no pasó en la última ejecución. Por defecto, <0>false</0>.",
+      "where": "src/routes/tools/test.fud",
+      "at": 18
+    },
+    "b933c69f": {
+      "source": "La diferencia entre fallar y estar roto es la del <0>rojo por la razón correcta</0>.",
+      "translation": "La diferencia entre fallar y estar roto es la del <0>rojo por la razón correcta</0>.",
+      "where": "src/routes/tools/test.fud",
+      "at": 19
+    },
+    "69cb74e1": {
+      "source": "fudic_contract",
+      "translation": "fudic_contract",
+      "where": "src/routes/tools/test.fud",
+      "at": 20
+    },
+    "d1d3cfbb": {
+      "source": "fudic_spec_run",
+      "translation": "fudic_spec_run",
+      "where": "src/routes/tools/test.fud",
+      "at": 21
+    }
+  }
+}

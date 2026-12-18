@@ -1,0 +1,268 @@
+{
+  "routes/page-maps.fud": {
+    "64886508": {
+      "source": "Lo que la página le cuenta al runtime · Tutoriales de Fudic",
+      "translation": "Lo que la página le cuenta al runtime · Tutoriales de Fudic",
+      "where": "src/routes/page-maps.fud",
+      "at": 0
+    },
+    "7109ee9c": {
+      "source": "Los bloques JSON que el servidor de Fudic escribe al final de la página, fud-state y fud-tree, y lo que el runtime hace con ellos al primer clic.",
+      "translation": "Los bloques JSON que el servidor de Fudic escribe al final de la página, fud-state y fud-tree, y lo que el runtime hace con ellos al primer clic.",
+      "where": "src/routes/page-maps.fud",
+      "at": 1
+    },
+    "2254da8b": {
+      "source": "Quién se hidrata, con qué valores y en qué orden, leído en el código fuente.",
+      "translation": "Quién se hidrata, con qué valores y en qué orden, leído en el código fuente.",
+      "where": "src/routes/page-maps.fud",
+      "at": 2
+    },
+    "7b405e76": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/page-maps.fud",
+      "at": 3
+    },
+    "959445a3": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/page-maps.fud",
+      "at": 4
+    },
+    "4222adbd": {
+      "source": "1. Crea la app y un contador",
+      "translation": "1. Crea la app y un contador",
+      "where": "src/routes/page-maps.fud",
+      "at": 5
+    },
+    "0fcb33e2": {
+      "source": "2. Los valores de cada instancia",
+      "translation": "2. Los valores de cada instancia",
+      "where": "src/routes/page-maps.fud",
+      "at": 6
+    },
+    "050da25b": {
+      "source": "3. Un componente dentro de otro",
+      "translation": "3. Un componente dentro de otro",
+      "where": "src/routes/page-maps.fud",
+      "at": 7
+    },
+    "759f2f88": {
+      "source": "4. Lo que hace el runtime con ellos",
+      "translation": "4. Lo que hace el runtime con ellos",
+      "where": "src/routes/page-maps.fud",
+      "at": 8
+    },
+    "c38c1073": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/page-maps.fud",
+      "at": 9
+    },
+    "0c3a41dd": {
+      "source": "Avanzado",
+      "translation": "Avanzado",
+      "where": "src/routes/page-maps.fud",
+      "at": 10
+    },
+    "e5c69965": {
+      "source": "Rutas y layouts",
+      "translation": "Rutas y layouts",
+      "where": "src/routes/page-maps.fud",
+      "at": 11
+    },
+    "8e347663": {
+      "source": "Lo que la página le cuenta al runtime",
+      "translation": "Lo que la página le cuenta al runtime",
+      "where": "src/routes/page-maps.fud",
+      "at": 12
+    },
+    "8e86ce8d": {
+      "source": "Lees en el código fuente los bloques que el servidor escribe al final de la página para que el runtime sepa qué hidratar, con qué valores y en qué orden, y compruebas qué hace con ellos al primer clic.",
+      "translation": "Lees en el código fuente los bloques que el servidor escribe al final de la página para que el runtime sepa qué hidratar, con qué valores y en qué orden, y compruebas qué hace con ellos al primer clic.",
+      "where": "src/routes/page-maps.fud",
+      "at": 13
+    },
+    "c11be19b": {
+      "source": "Leer <0>fud-state</0>: los valores con los que se pintó cada componente.",
+      "translation": "Leer <0>fud-state</0>: los valores con los que se pintó cada componente.",
+      "where": "src/routes/page-maps.fud",
+      "at": 14
+    },
+    "172c3ab8": {
+      "source": "Leer <0>fud-tree</0>: qué componente monta a cuál.",
+      "translation": "Leer <0>fud-tree</0>: qué componente monta a cuál.",
+      "where": "src/routes/page-maps.fud",
+      "at": 15
+    },
+    "046591d0": {
+      "source": "Ver en la pestaña Red qué código descarga la página, y cuándo.",
+      "translation": "Ver en la pestaña Red qué código descarga la página, y cuándo.",
+      "where": "src/routes/page-maps.fud",
+      "at": 16
+    },
+    "848e1faa": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Qué es hidratar está en <0>Hidratación guiada por el gesto</0>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Qué es hidratar está en <0>Hidratación guiada por el gesto</0>.",
+      "where": "src/routes/page-maps.fud",
+      "at": 17
+    },
+    "ef8356ba": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador. El tuyo arranca en el valor que le pasan:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador. El tuyo arranca en el valor que le pasan:",
+      "where": "src/routes/page-maps.fud",
+      "at": 18
+    },
+    "51f11e6e": {
+      "source": "<0>start</0> es obligatoria, así que el fixture que generó la CLI, que lo monta sin props, ya no vale: dale un valor, o el typecheck lo marca con un <1>TS2322</1>. El test que generó la CLI monta el componente con ese mismo caso, así que no hay que tocarlo.",
+      "translation": "<0>start</0> es obligatoria, así que el fixture que generó la CLI, que lo monta sin props, ya no vale: dale un valor, o el typecheck lo marca con un <1>TS2322</1>. El test que generó la CLI monta el componente con ese mismo caso, así que no hay que tocarlo.",
+      "where": "src/routes/page-maps.fud",
+      "at": 19
+    },
+    "5aab6b2e": {
+      "source": "Ponlo dos veces en la página, cada uno con su valor:",
+      "translation": "Ponlo dos veces en la página, cada uno con su valor:",
+      "where": "src/routes/page-maps.fud",
+      "at": 20
+    },
+    "ac6f1cbf": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1> y mira el código fuente con Ctrl+U. Cada contador llega pintado, con su número, y al final del <2><body></2> hay un bloque JSON:",
+      "translation": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1> y mira el código fuente con Ctrl+U. Cada contador llega pintado, con su número, y al final del <2><body></2> hay un bloque JSON:",
+      "where": "src/routes/page-maps.fud",
+      "at": 21
+    },
+    "c5ed85df": {
+      "source": "Para engancharse al HTML sin volver a pintarlo, cada contador necesita el valor con el que lo pintó el servidor. Eso es <0>fud-state</0>, dos listas:",
+      "translation": "Para engancharse al HTML sin volver a pintarlo, cada contador necesita el valor con el que lo pintó el servidor. Eso es <0>fud-state</0>, dos listas:",
+      "where": "src/routes/page-maps.fud",
+      "at": 22
+    },
+    "25e17fad": {
+      "source": "<0>La segunda son los valores</0>, las props de todos los componentes en orden: <1>1</1> y <2>10</2>.",
+      "translation": "<0>La segunda son los valores</0>, las props de todos los componentes en orden: <1>1</1> y <2>10</2>.",
+      "where": "src/routes/page-maps.fud",
+      "at": 23
+    },
+    "e122ce2a": {
+      "source": "<0>La primera dice dónde empieza cada uno.</0> El <1>data-fud-id</1> de cada host es su posición: el contador <2>0</2> lee de la posición 0 a la 1, y el <3>1</3>, de la 1 a la 2. Por eso tiene un número más que contadores.",
+      "translation": "<0>La primera dice dónde empieza cada uno.</0> El <1>data-fud-id</1> de cada host es su posición: el contador <2>0</2> lee de la posición 0 a la 1, y el <3>1</3>, de la 1 a la 2. Por eso tiene un número más que contadores.",
+      "where": "src/routes/page-maps.fud",
+      "at": 24
+    },
+    "98d5427c": {
+      "source": "No hay nombres de props ni objetos: solo lo justo para que cada instancia arranque con su valor.",
+      "translation": "No hay nombres de props ni objetos: solo lo justo para que cada instancia arranque con su valor.",
+      "where": "src/routes/page-maps.fud",
+      "at": 25
+    },
+    "658ec804": {
+      "source": "Crea un panel que monta su propio contador y lo puede ocultar:",
+      "translation": "Crea un panel que monta su propio contador y lo puede ocultar:",
+      "where": "src/routes/page-maps.fud",
+      "at": 26
+    },
+    "feb42e46": {
+      "source": "Su fixture, con las dos props obligatorias:",
+      "translation": "Su fixture, con las dos props obligatorias:",
+      "where": "src/routes/page-maps.fud",
+      "at": 27
+    },
+    "d5817055": {
+      "source": "Añádelo a la página, después de los dos contadores, con su <0><link rel=\"component\"></0> arriba:",
+      "translation": "Añádelo a la página, después de los dos contadores, con su <0><link rel=\"component\"></0> arriba:",
+      "where": "src/routes/page-maps.fud",
+      "at": 28
+    },
+    "36a1abc8": {
+      "source": "Guarda y vuelve a mirar el final del código fuente:",
+      "translation": "Guarda y vuelve a mirar el final del código fuente:",
+      "where": "src/routes/page-maps.fud",
+      "at": 29
+    },
+    "c7604701": {
+      "source": "<0><1>fud-state</1> crece:</0> el panel, que es el host <2>2</2>, ocupa dos posiciones (su texto y su <3>100</3>), y el contador que monta, el <4>3</4>, una.",
+      "translation": "<0><1>fud-state</1> crece:</0> el panel, que es el host <2>2</2>, ocupa dos posiciones (su texto y su <3>100</3>), y el contador que monta, el <4>3</4>, una.",
+      "where": "src/routes/page-maps.fud",
+      "at": 30
+    },
+    "80ccc25b": {
+      "source": "<0><1>fud-tree</1> dice quién monta a quién:</0> <2>myapp-panel</2> pinta <3>myapp-counter</3> en su shadow root. Va por tag, no por instancia, y lo calcula el compilador: con doscientos paneles sería igual de corto.",
+      "translation": "<0><1>fud-tree</1> dice quién monta a quién:</0> <2>myapp-panel</2> pinta <3>myapp-counter</3> en su shadow root. Va por tag, no por instancia, y lo calcula el compilador: con doscientos paneles sería igual de corto.",
+      "where": "src/routes/page-maps.fud",
+      "at": 31
+    },
+    "35eca089": {
+      "source": "<0>fud-tree</0> solo lista componentes que se hidratan. Si el panel no tuviera su botón, no tendría nada que hacer en el navegador, y el bloque no saldría.",
+      "translation": "<0>fud-tree</0> solo lista componentes que se hidratan. Si el panel no tuviera su botón, no tendría nada que hacer en el navegador, y el bloque no saldría.",
+      "where": "src/routes/page-maps.fud",
+      "at": 32
+    },
+    "4eaa3beb": {
+      "source": "Construye la app y sírvela como en producción, para ver las descargas de verdad:",
+      "translation": "Construye la app y sírvela como en producción, para ver las descargas de verdad:",
+      "where": "src/routes/page-maps.fud",
+      "at": 33
+    },
+    "dd5a9d23": {
+      "source": "Abre <0>http://localhost:4173/</0> con la pestaña Red abierta y filtra por JS. Al cargar baja el runtime y, detrás, el código de los dos componentes:",
+      "translation": "Abre <0>http://localhost:4173/</0> con la pestaña Red abierta y filtra por JS. Al cargar baja el runtime y, detrás, el código de los dos componentes:",
+      "where": "src/routes/page-maps.fud",
+      "at": 34
+    },
+    "4abae61d": {
+      "source": "Los tres hosts están en pantalla, así que el runtime adelanta su código, con prioridad baja, para que el primer clic no espere a la red. Pero no lo ejecuta. En la consola, <0>customElements.get(\"myapp-panel\") !== undefined</0> responde <1>false</1>: los hosts siguen sin definir, y aun así se ven pintados, porque su HTML llegó completo.",
+      "translation": "Los tres hosts están en pantalla, así que el runtime adelanta su código, con prioridad baja, para que el primer clic no espere a la red. Pero no lo ejecuta. En la consola, <0>customElements.get(\"myapp-panel\") !== undefined</0> responde <1>false</1>: los hosts siguen sin definir, y aun así se ven pintados, porque su HTML llegó completo.",
+      "where": "src/routes/page-maps.fud",
+      "at": 35
+    },
+    "ae12fc72": {
+      "source": "Pulsa Hide en el panel. No baja nada más, y la misma línea en la consola responde ahora <0>true</0>.",
+      "translation": "Pulsa Hide en el panel. No baja nada más, y la misma línea en la consola responde ahora <0>true</0>.",
+      "where": "src/routes/page-maps.fud",
+      "at": 36
+    },
+    "8ea02a05": {
+      "source": "<0>El hijo se define antes que el padre.</0> El runtime lee en <1>fud-tree</1> que el panel monta un contador, y lo prepara primero. Cuando el panel se engancha, su hijo ya responde.",
+      "translation": "<0>El hijo se define antes que el padre.</0> El runtime lee en <1>fud-tree</1> que el panel monta un contador, y lo prepara primero. Cuando el panel se engancha, su hijo ya responde.",
+      "where": "src/routes/page-maps.fud",
+      "at": 37
+    },
+    "6d4f3ca6": {
+      "source": "<0>El código va por tag.</0> Con <1>myapp-counter</1> definido, los tres contadores quedan listos, también los dos de la página, sin descargar nada más.",
+      "translation": "<0>El código va por tag.</0> Con <1>myapp-counter</1> definido, los tres contadores quedan listos, también los dos de la página, sin descargar nada más.",
+      "where": "src/routes/page-maps.fud",
+      "at": 38
+    },
+    "095e64e2": {
+      "source": "<0>Cada uno arranca donde estaba.</0> Pulsa +1 en el primer contador: pasa a 2, porque leyó su <1>1</1> de <2>fud-state</2>.",
+      "translation": "<0>Cada uno arranca donde estaba.</0> Pulsa +1 en el primer contador: pasa a 2, porque leyó su <1>1</1> de <2>fud-state</2>.",
+      "where": "src/routes/page-maps.fud",
+      "at": 39
+    },
+    "91e7f168": {
+      "source": "Hay más bloques. Un componente que emite a otro por un bus añade <0>fud-bus</0>, que sale en <1>Un bus entre componentes</1>, y uno que se hidrata al cargar, <2>fud-eager</2>, que sale en <3>El ciclo de vida</3>. Cuándo se hidrata cada componente está en <4>Hidratación</4>.",
+      "translation": "Hay más bloques. Un componente que emite a otro por un bus añade <0>fud-bus</0>, que sale en <1>Un bus entre componentes</1>, y uno que se hidrata al cargar, <2>fud-eager</2>, que sale en <3>El ciclo de vida</3>. Cuándo se hidrata cada componente está en <4>Hidratación</4>.",
+      "where": "src/routes/page-maps.fud",
+      "at": 40
+    },
+    "a6a502a8": {
+      "source": "El proyecto terminado está en <0>la solución de Lo que la página le cuenta al runtime, en GitHub</0>. Compara tu <1>myapp-panel.fud</1> y tu <2>index.fud</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Lo que la página le cuenta al runtime, en GitHub</0>. Compara tu <1>myapp-panel.fud</1> y tu <2>index.fud</2> con los suyos.",
+      "where": "src/routes/page-maps.fud",
+      "at": 41
+    },
+    "a68301f8": {
+      "source": "Páginas lentas",
+      "translation": "Páginas lentas",
+      "where": "src/routes/page-maps.fud",
+      "at": 42
+    },
+    "413d4071": {
+      "source": "Early hints",
+      "translation": "Early hints",
+      "where": "src/routes/page-maps.fud",
+      "at": 43
+    }
+  }
+}

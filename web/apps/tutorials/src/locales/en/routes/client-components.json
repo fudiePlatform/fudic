@@ -1,0 +1,184 @@
+{
+  "routes/client-components.fud": {
+    "286eb3a1": {
+      "source": "Componentes creados en el navegador · Tutoriales de Fudic",
+      "translation": "Components created in the browser · Fudic tutorials",
+      "where": "src/routes/client-components.fud",
+      "at": 0
+    },
+    "26e61d8f": {
+      "source": "Componentes de Fudic que el servidor no pintó: los crea un @foreach en el navegador, responden igual que los demás y conservan su estado al reordenarse.",
+      "translation": "Fudic components the server did not render: a @foreach creates them in the browser, they respond like any other and keep their state when reordered.",
+      "where": "src/routes/client-components.fud",
+      "at": 1
+    },
+    "4610d029": {
+      "source": "Una lista que crece en el navegador, con componentes vivos que se mueven sin rehacerse.",
+      "translation": "A list that grows in the browser, with live components that move without being rebuilt.",
+      "where": "src/routes/client-components.fud",
+      "at": 2
+    },
+    "1e01ce52": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/client-components.fud",
+      "at": 3
+    },
+    "d9250145": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/client-components.fud",
+      "at": 4
+    },
+    "ed3787e9": {
+      "source": "1. Crea la app y el componente",
+      "translation": "1. Create the app and the component",
+      "where": "src/routes/client-components.fud",
+      "at": 5
+    },
+    "a3209f32": {
+      "source": "2. Una lista que crece",
+      "translation": "2. A list that grows",
+      "where": "src/routes/client-components.fud",
+      "at": 6
+    },
+    "ce3dd2a9": {
+      "source": "3. Vivos desde que nacen",
+      "translation": "3. Live from the moment they are born",
+      "where": "src/routes/client-components.fud",
+      "at": 7
+    },
+    "36292bbd": {
+      "source": "4. Se mueven, no se rehacen",
+      "translation": "4. They move, they are not rebuilt",
+      "where": "src/routes/client-components.fud",
+      "at": 8
+    },
+    "689e680e": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/client-components.fud",
+      "at": 9
+    },
+    "d452035d": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/routes/client-components.fud",
+      "at": 10
+    },
+    "ea57f515": {
+      "source": "Reactividad",
+      "translation": "Reactivity",
+      "where": "src/routes/client-components.fud",
+      "at": 11
+    },
+    "06ea95d6": {
+      "source": "Componentes creados en el navegador",
+      "translation": "Components created in the browser",
+      "where": "src/routes/client-components.fud",
+      "at": 12
+    },
+    "0030625a": {
+      "source": "Haces una lista de botones con su propio contador. El servidor pinta el primero; los demás los crea el navegador al pulsar Add, y funcionan igual.",
+      "translation": "You build a list of buttons, each with its own counter. The server renders the first one; the browser creates the rest when you press Add, and they work the same.",
+      "where": "src/routes/client-components.fud",
+      "at": 13
+    },
+    "712f8e14": {
+      "source": "Ver la diferencia entre un componente que se hidrata y uno que crea el navegador.",
+      "translation": "See the difference between a component that hydrates and one that the browser creates.",
+      "where": "src/routes/client-components.fud",
+      "at": 14
+    },
+    "3c8884bc": {
+      "source": "Comprobar que los dos responden igual, con <0>afterHydrate</0> y <1>afterCreate</1>.",
+      "translation": "Check that both respond the same way, with <0>afterHydrate</0> and <1>afterCreate</1>.",
+      "where": "src/routes/client-components.fud",
+      "at": 15
+    },
+    "0e4c52d1": {
+      "source": "Ver que un <0>@foreach</0> con <1>key</1> mueve los componentes sin perder su estado.",
+      "translation": "See that a <0>@foreach</0> with <1>key</1> moves components without losing their state.",
+      "where": "src/routes/client-components.fud",
+      "at": 16
+    },
+    "4f547c2a": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/client-components.fud",
+      "at": 17
+    },
+    "6305a56c": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Sustituye el contenido del componente. Cada elemento recibe su etiqueta por prop, cuenta sus clics y anota en la consola cómo nació:",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. Replace the content of the component. Each item receives its label as a prop, counts its clicks and logs to the console how it was born:",
+      "where": "src/routes/client-components.fud",
+      "at": 18
+    },
+    "129f50d7": {
+      "source": "La página guarda las etiquetas en un signal y pinta un <0><myapp-item></0> por cada una:",
+      "translation": "The page keeps the labels in a signal and renders a <0><myapp-item></0> for each one:",
+      "where": "src/routes/client-components.fud",
+      "at": 19
+    },
+    "a6f808de": {
+      "source": "Abre el código fuente con Ctrl+U. El servidor solo pintó el primero:",
+      "translation": "Open the page source with Ctrl+U. The server rendered only the first one:",
+      "where": "src/routes/client-components.fud",
+      "at": 20
+    },
+    "5210c065": {
+      "source": "Los comentarios vacíos marcan dónde empieza y acaba el bucle, para que el navegador sepa dónde poner las filas nuevas.",
+      "translation": "The empty comments mark where the loop starts and ends, so the browser knows where to put the new rows.",
+      "where": "src/routes/client-components.fud",
+      "at": 21
+    },
+    "01edb959": {
+      "source": "Abre la consola con F12 y recarga. La consola escribe <0>First: hydrated</0>: el componente que vino del servidor se engancha a su HTML. Pulsa Add dos veces:",
+      "translation": "Open the console with F12 and reload. The console logs <0>First: hydrated</0>: the component that came from the server attaches to its HTML. Press Add twice:",
+      "where": "src/routes/client-components.fud",
+      "at": 22
+    },
+    "2b535d01": {
+      "source": "Nadie escribió Item 2 ni Item 3 en el HTML. El navegador los crea desde la plantilla del componente, con su shadow root. Pulsa cada botón: los tres cuentan sus clics igual, porque hidratarse y crearse acaban en el mismo sitio.",
+      "translation": "Nobody wrote Item 2 or Item 3 in the HTML. The browser creates them from the component''s template, with its shadow root. Press each button: all three count their clicks the same way, because hydrating and being created end up in the same place.",
+      "where": "src/routes/client-components.fud",
+      "at": 23
+    },
+    "f4a3d88b": {
+      "source": "Pulsa First una vez, Item 2 dos veces e Item 3 tres veces. Los botones dicen First · 1, Item 2 · 2 e Item 3 · 3. Pulsa Reverse:",
+      "translation": "Press First once, Item 2 twice and Item 3 three times. The buttons read First · 1, Item 2 · 2 and Item 3 · 3. Press Reverse:",
+      "where": "src/routes/client-components.fud",
+      "at": 24
+    },
+    "2e3f34f8": {
+      "source": "Cada uno conserva su cuenta, y la consola no escribe nada: ningún componente se ha creado de nuevo. El <0>key (label)</0> le dice al <1>@foreach</1> qué fila es cuál, así que mueve los elementos en vez de rehacerlos. Sin <2>key</2>, Fudic ni siquiera compila el bucle.",
+      "translation": "Each one keeps its count, and the console logs nothing: no component has been created again. The <0>key (label)</0> tells the <1>@foreach</1> which row is which, so it moves the elements instead of rebuilding them. Without <2>key</2>, Fudic does not even compile the loop.",
+      "where": "src/routes/client-components.fud",
+      "at": 25
+    },
+    "d291f8c8": {
+      "source": "El orden de los hooks en cada caso está en <0>En un componente</0>, en la página <1>Ciclo de vida</1>.",
+      "translation": "The order of the hooks in each case is covered in <0>In a component</0>, on the <1>Lifecycle</1> page.",
+      "where": "src/routes/client-components.fud",
+      "at": 26
+    },
+    "cc2e5b8a": {
+      "source": "El proyecto terminado está en <0>la solución de Componentes creados en el navegador, en GitHub</0>. Compara tu página y tu <1>myapp-item.fud</1> con los suyos.",
+      "translation": "The finished project is in <0>the solution to Components created in the browser on GitHub</0>. Compare your page and your <1>myapp-item.fud</1> with theirs.",
+      "where": "src/routes/client-components.fud",
+      "at": 27
+    },
+    "72d04d24": {
+      "source": "Hidratación guiada por el gesto",
+      "translation": "Gesture-driven hydration",
+      "where": "src/routes/client-components.fud",
+      "at": 28
+    },
+    "3ea88803": {
+      "source": "El <style> del componente",
+      "translation": "The component''s <style>",
+      "where": "src/routes/client-components.fud",
+      "at": 29
+    }
+  }
+}

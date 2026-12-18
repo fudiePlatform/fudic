@@ -2,243 +2,285 @@
   "routes/docs/configuration/sw-json.fud": {
     "61189265": {
       "source": "Es un error (<0><1>FUD0390</1></0>) que <2>sw.json</2> no sea JSON, que le falte <3>shell</3> o que tenga un recurso sin <4>pattern</4> o con una <5>policy</5> que no existe. Si el fichero no se lee, la app sale sin Service Worker. Si falla un recurso, solo se descarta ese.",
+      "translation": "It is an error (<0><1>FUD0390</1></0>) if <2>sw.json</2> is not JSON, lacks <3>shell</3>, or has a resource without a <4>pattern</4> or with a <5>policy</5> that does not exist. If the file cannot be read, the app ships without a Service Worker. If one resource fails, only that one is discarded.",
       "where": "src/routes/docs/configuration/sw-json.fud",
-      "at": 40
+      "at": 37
     },
     "61857592": {
       "source": "shell",
+      "translation": "shell",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 5
     },
     "82653081": {
       "source": "El fichero",
+      "translation": "The file",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 4
     },
     "66fabac3": {
       "source": "sw.json · Fudic",
+      "translation": "sw.json · Fudic",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 0
     },
     "6295c118": {
       "source": "sw.json, campo a campo: shell, resources con pattern, policy, ttl y maxEntries, y dev. Qué activa, cómo nombra sus cachés y lo que se comprueba.",
+      "translation": "sw.json, field by field: shell, resources with pattern, policy, ttl and maxEntries, and dev. What it enables, how it names its caches and what is checked.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 1
     },
     "68af8c86": {
       "source": "La configuración del Service Worker, campo a campo.",
+      "translation": "The Service Worker configuration, field by field.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 2
     },
     "e14cbaab": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 3
     },
     "bf7eb9f6": {
       "source": "resources",
+      "translation": "resources",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 6
     },
     "0f414e68": {
       "source": "dev",
+      "translation": "dev",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 7
     },
     "662edb21": {
       "source": "El id y las cachés",
+      "translation": "The id and the caches",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 8
     },
     "eb45e72f": {
       "source": "sw.headers",
+      "translation": "sw.headers",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 9
     },
     "b1a5d381": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 10
     },
     "a6506f40": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 11
     },
     "8eee0338": {
       "source": "sw.json",
+      "translation": "sw.json",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 12
     },
     "2c4c5ac1": {
       "source": "<0>sw.json</0> configura el Service Worker de la app y va en su raíz, junto a <1>fudic.json</1>. Basta con tenerlo para activar el Service Worker: sin <2>sw.json</2>, la app no lo tiene y todo lo sirve el servidor.",
+      "translation": "<0>sw.json</0> configures the app's Service Worker and goes at its root, next to <1>fudic.json</1>. Having it is enough to enable the Service Worker: without <2>sw.json</2>, the app has none and the server serves everything.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 13
     },
     "3044ad6f": {
       "source": "Una app nueva no lo trae. Lo escriben <0>fudic new --sw</0> al crearla o <1><2>fudic g sw</2></1> después, junto con <3>sw.headers</3>.",
+      "translation": "A new app does not come with one. <0>fudic new --sw</0> writes it when creating the app, or <1><2>fudic g sw</2></1> afterwards, together with <3>sw.headers</3>.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 14
     },
     "dca85aff": {
       "source": "Este es el que escribe <0>fudic new</0>:",
+      "translation": "This is the one <0>fudic new</0> writes:",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 15
     },
-    "57ffd418": {
-      "source": "'{'\n  \"shell\": [],\n  \"resources\": '{'\n    \"assets\": '{'\n      \"pattern\": \"/assets/**\",\n      \"policy\": \"cache-first\",\n      \"ttl\": null,\n      \"maxEntries\": 200\n    '}'\n  '}',\n  \"dev\": \"off\"\n'}'",
+    "ccde561a": {
+      "source": "Tiene tres campos. Lo que se guarda de cada página no está aquí, sino en la línea <0>load</0> de la propia página (<1>Datos y páginas en caché</1>).",
+      "translation": "It has three fields. What is stored for each page is not here, but in the page's own <0>load</0> line (<1>Cached data and pages</1>).",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 16
     },
-    "ccde561a": {
-      "source": "Tiene tres campos. Lo que se guarda de cada página no está aquí, sino en la línea <0>load</0> de la propia página (<1>Datos y páginas en caché</1>).",
+    "a51284a3": {
+      "source": "Las URLs que el Service Worker descarga al instalarse y que después sirve siempre desde su caché. Es el único campo obligatorio, y una lista vacía vale.",
+      "translation": "The URLs that the Service Worker downloads when it installs and then always serves from its cache. It is the only required field, and an empty list is valid.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 17
     },
-    "a51284a3": {
-      "source": "Las URLs que el Service Worker descarga al instalarse y que después sirve siempre desde su caché. Es el único campo obligatorio, y una lista vacía vale.",
+    "6ffd0b44": {
+      "source": "El manifiesto de rutas y el JavaScript de arranque ya los añade Fudic. Aquí van tus propios ficheros que tienen que estar disponibles desde el primer momento, como una imagen que se ve sin conexión. Son URLs exactas, sin patrones.",
+      "translation": "Fudic already adds the route manifest and the startup JavaScript. This is where your own files go that must be available from the very start, such as an image that shows offline. They are exact URLs, without patterns.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 18
     },
-    "00a87363": {
-      "source": "\"shell\": [\"/offline.svg\", \"/offline.css\"]",
+    "bd7b8186": {
+      "source": "Cómo se guardan los ficheros que no son páginas: imágenes, hojas, fuentes, JavaScript. Cada entrada tiene un nombre libre y cuatro campos:",
+      "translation": "How files that are not pages are stored: images, stylesheets, fonts, JavaScript. Each entry has a free-form name and four fields:",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 19
     },
-    "6ffd0b44": {
-      "source": "El manifiesto de rutas y el JavaScript de arranque ya los añade Fudic. Aquí van tus propios ficheros que tienen que estar disponibles desde el primer momento, como una imagen que se ve sin conexión. Son URLs exactas, sin patrones.",
+    "da0803a5": {
+      "source": "<0><1>pattern</1></0>, obligatorio: las URLs a las que se aplica. <2>*</2> casa con lo que haya dentro de un segmento de la ruta, y <3>**</3>, con varios segmentos.",
+      "translation": "<0><1>pattern</1></0>, required: the URLs it applies to. <2>*</2> matches whatever is inside one path segment, and <3>**</3> matches several segments.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 20
     },
-    "bd7b8186": {
-      "source": "Cómo se guardan los ficheros que no son páginas: imágenes, hojas, fuentes, JavaScript. Cada entrada tiene un nombre libre y cuatro campos:",
+    "408f3a72": {
+      "source": "<0><1>policy</1></0>, obligatorio: de dónde sale la respuesta (<2>Las políticas</2>).",
+      "translation": "<0><1>policy</1></0>, required: where the response comes from (<2>Policies</2>).",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 21
     },
-    "da0803a5": {
-      "source": "<0><1>pattern</1></0>, obligatorio: las URLs a las que se aplica. <2>*</2> casa con lo que haya dentro de un segmento de la ruta, y <3>**</3>, con varios segmentos.",
+    "6e2edf70": {
+      "source": "<0>cache-first</0>: de la caché mientras vale; si no, de la red, y se guarda.",
+      "translation": "<0>cache-first</0>: from the cache while it is valid; otherwise from the network, and it is stored.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 22
     },
-    "408f3a72": {
-      "source": "<0><1>policy</1></0>, obligatorio: de dónde sale la respuesta (<2>Las políticas</2>).",
+    "cb81b64f": {
+      "source": "<0>network-first</0>: de la red; de la caché solo si la red falla.",
+      "translation": "<0>network-first</0>: from the network; from the cache only if the network fails.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 23
     },
-    "6e2edf70": {
-      "source": "<0>cache-first</0>: de la caché mientras vale; si no, de la red, y se guarda.",
+    "1e1c96c1": {
+      "source": "<0>stale-while-revalidate</0>: de la caché al momento y, si ha caducado, se renueva por detrás para la próxima vez.",
+      "translation": "<0>stale-while-revalidate</0>: from the cache immediately and, if it has expired, refreshed in the background for next time.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 24
     },
-    "cb81b64f": {
-      "source": "<0>network-first</0>: de la red; de la caché solo si la red falla.",
+    "6188709c": {
+      "source": "<0>network-only</0>: siempre de la red, sin guardar nada.",
+      "translation": "<0>network-only</0>: always from the network, storing nothing.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 25
     },
-    "1e1c96c1": {
-      "source": "<0>stale-while-revalidate</0>: de la caché al momento y, si ha caducado, se renueva por detrás para la próxima vez.",
+    "0057d43b": {
+      "source": "<0><1>ttl</1></0>: cuánto vale lo guardado, con un número y una unidad (<2>30s</2>, <3>5m</3>, <4>2h</4>, <5>7d</5>). Con <6>null</6>, o si no se escribe, vale para siempre.",
+      "translation": "<0><1>ttl</1></0>: how long what is stored stays valid, with a number and a unit (<2>30s</2>, <3>5m</3>, <4>2h</4>, <5>7d</5>). With <6>null</6>, or if omitted, it stays valid forever.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 26
     },
-    "6188709c": {
-      "source": "<0>network-only</0>: siempre de la red, sin guardar nada.",
+    "a05d6e7c": {
+      "source": "<0><1>maxEntries</1></0>: cuántos ficheros guarda como mucho. Al pasarse, borra los más antiguos. Si no se escribe, no hay límite.",
+      "translation": "<0><1>maxEntries</1></0>: the most files it stores. When it goes over, it deletes the oldest. If omitted, there is no limit.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 27
     },
-    "0057d43b": {
-      "source": "<0><1>ttl</1></0>: cuánto vale lo guardado, con un número y una unidad (<2>30s</2>, <3>5m</3>, <4>2h</4>, <5>7d</5>). Con <6>null</6>, o si no se escribe, vale para siempre.",
+    "96eb0886": {
+      "source": "Gana el primer patrón que casa, en el orden en que están escritos, así que los más concretos van primero:",
+      "translation": "The first pattern that matches wins, in the order they are written, so the most specific ones go first:",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 28
     },
-    "a05d6e7c": {
-      "source": "<0><1>maxEntries</1></0>: cuántos ficheros guarda como mucho. Al pasarse, borra los más antiguos. Si no se escribe, no hay límite.",
+    "f6c440c2": {
+      "source": "Los ficheros de <0>/assets/</0> llevan un hash en el nombre: un contenido nuevo es un nombre nuevo, así que nunca caducan. Por eso la entrada de la plantilla es <1>cache-first</1> sin <2>ttl</2>.",
+      "translation": "The files in <0>/assets/</0> have a hash in their name: new content means a new name, so they never expire. That is why the template's entry is <1>cache-first</1> with no <2>ttl</2>.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 29
     },
-    "96eb0886": {
-      "source": "Gana el primer patrón que casa, en el orden en que están escritos, así que los más concretos van primero:",
+    "60add481": {
+      "source": "El patrón se escribe sin el <0>base</0> de la app, como las rutas de <1>assets.headers</1>: en una app servida en <2>/admin/</2>, <3>/assets/**</3> se aplica a <4>/admin/assets/…</4>.",
+      "translation": "The pattern is written without the app's <0>base</0>, like the routes in <1>assets.headers</1>: in an app served at <2>/admin/</2>, <3>/assets/**</3> applies to <4>/admin/assets/…</4>.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 30
     },
-    "69b49304": {
-      "source": "\"resources\": '{'\n  \"avatars\": '{' \"pattern\": \"/img/avatars/*\", \"policy\": \"stale-while-revalidate\", \"ttl\": \"1d\", \"maxEntries\": 100 '}',\n  \"images\": '{' \"pattern\": \"/img/**\", \"policy\": \"cache-first\", \"ttl\": \"30d\" '}',\n  \"assets\": '{' \"pattern\": \"/assets/**\", \"policy\": \"cache-first\", \"ttl\": null, \"maxEntries\": 200 '}'\n'}'",
+    "e01ddc14": {
+      "source": "<0><1>\"off\"</1></0>, por defecto: en <2>fudic dev</2> no se registra. Lo que ves es siempre lo último que guardaste, sin una caché en medio.",
+      "translation": "<0><1>\"off\"</1></0>, the default: in <2>fudic dev</2> it is not registered. What you see is always the last thing you saved, with no cache in between.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 31
     },
-    "f6c440c2": {
-      "source": "Los ficheros de <0>/assets/</0> llevan un hash en el nombre: un contenido nuevo es un nombre nuevo, así que nunca caducan. Por eso la entrada de la plantilla es <1>cache-first</1> sin <2>ttl</2>.",
+    "c05a6fee": {
+      "source": "<0><1>\"preview\"</1></0>: se registra también en desarrollo, para probarlo sin construir.",
+      "translation": "<0><1>\"preview\"</1></0>: it is also registered in development, to try it without building.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 32
     },
-    "60add481": {
-      "source": "El patrón se escribe sin el <0>base</0> de la app, como las rutas de <1>assets.headers</1>: en una app servida en <2>/admin/</2>, <3>/assets/**</3> se aplica a <4>/admin/assets/…</4>.",
+    "2ad7028d": {
+      "source": "Las cachés del Service Worker llevan en el nombre el <0>id</0> de <1>fudic.json</1> y el del build. Así dos apps en el mismo dominio no se pisan: cada una borra solo sus cachés viejas. Por eso un <2>sw.json</2> exige un <3>id</3> (<4><5>FUD0726</5></4>).",
+      "translation": "The Service Worker's caches carry in their name the <0>id</0> from <1>fudic.json</1> and the build's id. That way two apps on the same domain do not step on each other: each deletes only its own old caches. That is why a <2>sw.json</2> requires an <3>id</3> (<4><5>FUD0726</5></4>).",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 33
     },
-    "e01ddc14": {
-      "source": "<0><1>\"off\"</1></0>, por defecto: en <2>fudic dev</2> no se registra. Lo que ves es siempre lo último que guardaste, sin una caché en medio.",
+    "05967076": {
+      "source": "El <0>id</0> no se cambia nunca una vez publicado. Con otro, el Service Worker trataría como ajenas las cachés de la misma app, y se quedarían ocupando espacio en el navegador de cada usuario.",
+      "translation": "Never change the <0>id</0> once deployed. With a different one, the Service Worker would treat the same app's caches as foreign, and they would stay taking up space in each user's browser.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 34
     },
-    "c05a6fee": {
-      "source": "<0><1>\"preview\"</1></0>: se registra también en desarrollo, para probarlo sin construir.",
+    "51c23102": {
+      "source": "Junto a <0>sw.json</0> va <1>sw.headers</1>, con las cabeceras del propio Service Worker, <2>/fudic-sw.js</2>. Su CSP necesita <3>''unsafe-eval''</3>, y es la única que lo permite (<4>Las cabeceras del Service Worker</4>). El formato es el de los tres ficheros de cabeceras (<5>Las cabeceras</5>).",
+      "translation": "Next to <0>sw.json</0> goes <1>sw.headers</1>, with the headers of the Service Worker itself, <2>/fudic-sw.js</2>. Its CSP needs <3>''unsafe-eval''</3>, and it is the only one that allows it (<4>The Service Worker's headers</4>). The format is that of the three headers files (<5>The headers</5>).",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 35
     },
-    "2ad7028d": {
-      "source": "Las cachés del Service Worker llevan en el nombre el <0>id</0> de <1>fudic.json</1> y el del build. Así dos apps en el mismo dominio no se pisan: cada una borra solo sus cachés viejas. Por eso un <2>sw.json</2> exige un <3>id</3> (<4><5>FUD0726</5></4>).",
+    "42b38232": {
+      "source": "La clave de la caché es la URL, y solo la URL: no se mira <0>Vary</0>. Si una respuesta cambia según una cabecera de la petición, como <1>Accept-Language</1>, eso tiene que ir en la URL.",
+      "translation": "The cache key is the URL, and only the URL: <0>Vary</0> is not consulted. If a response changes according to a request header, such as <1>Accept-Language</1>, that has to go in the URL.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 36
     },
-    "05967076": {
-      "source": "El <0>id</0> no se cambia nunca una vez publicado. Con otro, el Service Worker trataría como ajenas las cachés de la misma app, y se quedarían ocupando espacio en el navegador de cada usuario.",
-      "where": "src/routes/docs/configuration/sw-json.fud",
-      "at": 37
-    },
-    "51c23102": {
-      "source": "Junto a <0>sw.json</0> va <1>sw.headers</1>, con las cabeceras del propio Service Worker, <2>/fudic-sw.js</2>. Su CSP necesita <3>''unsafe-eval''</3>, y es la única que lo permite (<4>Las cabeceras del Service Worker</4>). El formato es el de los tres ficheros de cabeceras (<5>Las cabeceras</5>).",
+    "081465ea": {
+      "source": "Una URL de <0>shell</0> que el build no produce es un aviso (<1><2>FUD0391</2></1>): el Service Worker no podría instalarse en el navegador.",
+      "translation": "A <0>shell</0> URL that the build does not produce is a warning (<1><2>FUD0391</2></1>): the Service Worker could not install in the browser.",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 38
     },
-    "42b38232": {
-      "source": "La clave de la caché es la URL, y solo la URL: no se mira <0>Vary</0>. Si una respuesta cambia según una cabecera de la petición, como <1>Accept-Language</1>, eso tiene que ir en la URL.",
+    "ac588b59": {
+      "source": "Un <0>ttl</0> que no se entiende es un aviso, y esa entrada se descarta (<1><2>FUD0392</2></1>).",
+      "translation": "A <0>ttl</0> that cannot be understood is a warning, and that entry is discarded (<1><2>FUD0392</2></1>).",
       "where": "src/routes/docs/configuration/sw-json.fud",
       "at": 39
     },
-    "081465ea": {
-      "source": "Una URL de <0>shell</0> que el build no produce es un aviso (<1><2>FUD0391</2></1>): el Service Worker no podría instalarse en el navegador.",
-      "where": "src/routes/docs/configuration/sw-json.fud",
-      "at": 41
-    },
-    "ac588b59": {
-      "source": "Un <0>ttl</0> que no se entiende es un aviso, y esa entrada se descarta (<1><2>FUD0392</2></1>).",
-      "where": "src/routes/docs/configuration/sw-json.fud",
-      "at": 42
-    },
     "0f77f303": {
       "source": "Un valor de <0>dev</0> que no es <1>\"preview\"</1> se lee como <2>\"off\"</2>.",
+      "translation": "A <0>dev</0> value that is not <1>\"preview\"</1> is read as <2>\"off\"</2>.",
       "where": "src/routes/docs/configuration/sw-json.fud",
-      "at": 43
+      "at": 40
     },
     "5ba1694c": {
       "source": "Un <0>sw.headers</0> sin <1>sw.json</1> sobra, y avisa (<2><3>FUD1554</3></2>).",
+      "translation": "A <0>sw.headers</0> without <1>sw.json</1> is superfluous, and warns (<2><3>FUD1554</3></2>).",
       "where": "src/routes/docs/configuration/sw-json.fud",
-      "at": 44
+      "at": 41
     },
     "78655edf": {
       "source": "<0>Service Worker API</0>: qué es un Service Worker.",
+      "translation": "<0>Service Worker API</0>: what a Service Worker is.",
       "where": "src/routes/docs/configuration/sw-json.fud",
-      "at": 45
+      "at": 42
     },
     "fe6d626a": {
       "source": "<0><1>Cache</1></0>: donde guarda lo que descarga.",
+      "translation": "<0><1>Cache</1></0>: where it stores what it downloads.",
       "where": "src/routes/docs/configuration/sw-json.fud",
-      "at": 46
+      "at": 43
     },
     "f8879fad": {
       "source": "<0><1>Vary</1></0>: la cabecera que la caché no mira.",
+      "translation": "<0><1>Vary</1></0>: the header the cache does not look at.",
       "where": "src/routes/docs/configuration/sw-json.fud",
-      "at": 47
+      "at": 44
+    },
+    "f6dcccc4": {
+      "source": "Baseline",
+      "translation": "Baseline",
+      "where": "src/routes/docs/configuration/sw-json.fud",
+      "at": 45
+    },
+    "67afd971": {
+      "source": "Lo que genera Fudic",
+      "translation": "What Fudic generates",
+      "where": "src/routes/docs/configuration/sw-json.fud",
+      "at": 46
     }
   }
 }

@@ -102,27 +102,27 @@
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 16
     },
-    "4fe350f5": {
-      "source": "fudic g guide\nfudic g guide --project web",
-      "translation": "fudic g guide\nfudic g guide --project web",
-      "where": "src/routes/docs/cli/generate/guide.fud",
-      "at": 17
-    },
-    "c46fc76c": {
-      "source": "fudic g guide --dry-run\ndry run — nothing written\n  create  src/guide/tokens.css\n  create  src/guide/document.css\n  create  src/guide/base.css\n  create  src/guide/h1.css\n  create  src/guide/h2.css\n  …\n  modify  fudic.json",
-      "translation": "fudic g guide --dry-run\ndry run — nothing written\n  create  src/guide/tokens.css\n  create  src/guide/document.css\n  create  src/guide/base.css\n  create  src/guide/h1.css\n  create  src/guide/h2.css\n  …\n  modify  fudic.json",
-      "where": "src/routes/docs/cli/generate/guide.fud",
-      "at": 18
-    },
     "aa03c040": {
       "source": "Copiar la guía entera solo hace falta para cambiar casi todo. Para cambiar unas pocas piezas, <0>fudic guide eject input tokens</0> copia solo esas, y las demás se siguen actualizando con <1>@fudic/guide</1>. La fuente y el favicon no están en la guía: son <2>la marca</2> del proyecto.",
       "translation": "Copiar la guía entera solo hace falta para cambiar casi todo. Para cambiar unas pocas piezas, <0>fudic guide eject input tokens</0> copia solo esas, y las demás se siguen actualizando con <1>@fudic/guide</1>. La fuente y el favicon no están en la guía: son <2>la marca</2> del proyecto.",
       "where": "src/routes/docs/cli/generate/guide.fud",
-      "at": 19
+      "at": 17
     },
     "130bdc45": {
       "source": "<0>Hacer tuya una pieza</0>: qué cambia en la página y en los componentes.",
       "translation": "<0>Hacer tuya una pieza</0>: qué cambia en la página y en los componentes.",
+      "where": "src/routes/docs/cli/generate/guide.fud",
+      "at": 18
+    },
+    "163ddab2": {
+      "source": "fudic generate lib",
+      "translation": "fudic generate lib",
+      "where": "src/routes/docs/cli/generate/guide.fud",
+      "at": 19
+    },
+    "ee00583f": {
+      "source": "fudic generate service",
+      "translation": "fudic generate service",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 20
     }

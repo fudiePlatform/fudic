@@ -2,141 +2,169 @@
   "routes/docs/vite/dev.fud": {
     "dc910e70": {
       "source": "En desarrollo · Fudic",
+      "translation": "In development · Fudic",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 0
     },
     "fdf45984": {
       "source": "fudic dev pinta cada página en cada petición, comprueba los tipos en vivo y no sirve una página con errores: en su lugar sale el error, con la línea que marca el editor.",
+      "translation": "fudic dev renders each page on every request, type-checks live, and doesn''t serve a page with errors: the error is shown instead, with the line the editor flags.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 1
     },
     "beba043c": {
       "source": "Cada página en cada petición, con los tipos comprobados en vivo.",
+      "translation": "Each page on every request, with types checked live.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 2
     },
     "623af047": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 3
     },
     "0c9c3947": {
       "source": "Cada página, en cada petición",
+      "translation": "Each page, on every request",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 4
     },
     "a201cc0f": {
       "source": "Los tipos, en vivo",
+      "translation": "Types, live",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 5
     },
     "42a2a855": {
       "source": "Al guardar",
+      "translation": "On save",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 6
     },
     "ade77227": {
       "source": "Lo que no hay en desarrollo",
+      "translation": "What doesn''t exist in development",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 7
     },
     "d5c3f262": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 8
     },
     "c6714799": {
       "source": "En desarrollo",
+      "translation": "In development",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 9
     },
     "d27721f7": {
       "source": "<0>fudic dev</0> arranca el Vite de cada app y pinta cada página en el servidor, en cada petición. Comprueba los tipos mientras escribes, y una página con errores no se sirve.",
+      "translation": "<0>fudic dev</0> starts the Vite of each app and server-renders every page, on every request. It checks types as you write, and a page with errors isn''t served.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 10
     },
-    "ef9bb180": {
-      "source": "fudic dev                    # every app of the workspace, on port 5173\nfudic dev --project admin    # only that app\nfudic dev --port 3000",
+    "e2743b67": {
+      "source": "En desarrollo no hay build: cada página se compila y se pinta cuando la pides, sea cual sea su modo. Una <0>ssg</0> ejecuta su <1>load</1> en cada petición, como una <2>ssr</2>, así que ves siempre lo último que guardaste.",
+      "translation": "In development there is no build: each page is compiled and rendered when you request it, whatever its mode. An <0>ssg</0> page runs its <1>load</1> on every request, like an <2>ssr</2> one, so you always see the last thing you saved.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 11
     },
-    "e2743b67": {
-      "source": "En desarrollo no hay build: cada página se compila y se pinta cuando la pides, sea cual sea su modo. Una <0>ssg</0> ejecuta su <1>load</1> en cada petición, como una <2>ssr</2>, así que ves siempre lo último que guardaste.",
+    "abb2a378": {
+      "source": "El servidor es el mismo que en producción (<0>El servidor</0>): atiende las funciones del <1>.fudapi</1>, los datos de las páginas y la página de error. La página sale en streaming, igual que en producción.",
+      "translation": "The server is the same as in production (<0>The server</0>): it handles the <1>.fudapi</1> functions, the pages'' data and the error page. The page is streamed, just as in production.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 12
     },
-    "abb2a378": {
-      "source": "El servidor es el mismo que en producción (<0>El servidor</0>): atiende las funciones del <1>.fudapi</1>, los datos de las páginas y la página de error. La página sale en streaming, igual que en producción.",
+    "21cf7ee5": {
+      "source": "Al arrancar, <0>fudic dev</0> comprueba los tipos de todo el proyecto: los <1>.fud</1>, los <2>.ts</2> y los <3>.fudapi</3>. Después vuelve a comprobar cada fichero que guardas.",
+      "translation": "On startup, <0>fudic dev</0> type-checks the whole project: the <1>.fud</1>, <2>.ts</2> and <3>.fudapi</3> files. Afterwards it checks again each file you save.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 13
     },
-    "21cf7ee5": {
-      "source": "Al arrancar, <0>fudic dev</0> comprueba los tipos de todo el proyecto: los <1>.fud</1>, los <2>.ts</2> y los <3>.fudapi</3>. Después vuelve a comprobar cada fichero que guardas.",
+    "d185fed1": {
+      "source": "Con un error así, la página no se pinta. En su lugar, el navegador enseña el error con su fichero y su línea, los mismos que marca el editor. En la terminal sale entero. El error de un componente bloquea también las páginas que lo usan.",
+      "translation": "With an error like that, the page isn''t rendered. Instead, the browser shows the error with its file and line, the same ones the editor flags. In the terminal it appears in full. A component''s error also blocks the pages that use it.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 14
     },
-    "c29b9051": {
-      "source": "<p>@data.user.nmae</p>",
+    "e629dd60": {
+      "source": "Cuando lo arreglas y guardas, la página vuelve sola, sin recargar a mano.",
+      "translation": "When you fix it and save, the page comes back on its own, without a manual reload.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 15
     },
-    "d185fed1": {
-      "source": "Con un error así, la página no se pinta. En su lugar, el navegador enseña el error con su fichero y su línea, los mismos que marca el editor. En la terminal sale entero. El error de un componente bloquea también las páginas que lo usan.",
+    "4ee43eb7": {
+      "source": "<0>Un <1>.fud</1> o un <2>.ts</2></0>: el navegador recarga la página. También recarga si el cambio solo afecta al servidor, como un layout o el <3>.ts</3> que usa un handler.",
+      "translation": "<0>A <1>.fud</1> or a <2>.ts</2></0>: the browser reloads the page. It also reloads if the change only affects the server, such as a layout or the <3>.ts</3> that a handler uses.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 16
     },
-    "e629dd60": {
-      "source": "Cuando lo arreglas y guardas, la página vuelve sola, sin recargar a mano.",
+    "0baf5652": {
+      "source": "<0>Un <1>.fudapi</1></0>: se regeneran sus tipos, y el editor los ve sin reiniciar nada.",
+      "translation": "<0>A <1>.fudapi</1></0>: its types are regenerated, and the editor sees them without restarting anything.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 17
     },
-    "4ee43eb7": {
-      "source": "<0>Un <1>.fud</1> o un <2>.ts</2></0>: el navegador recarga la página. También recarga si el cambio solo afecta al servidor, como un layout o el <3>.ts</3> que usa un handler.",
+    "86b43e61": {
+      "source": "<0>Los <1>.headers</1></0>: valen desde la petición siguiente. Si uno tiene un error, sale en la terminal y el servidor sigue.",
+      "translation": "<0>The <1>.headers</1> files</0>: they apply from the next request. If one has an error, it appears in the terminal and the server keeps running.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 18
     },
-    "0baf5652": {
-      "source": "<0>Un <1>.fudapi</1></0>: se regeneran sus tipos, y el editor los ve sin reiniciar nada.",
+    "9210b8eb": {
+      "source": "<0>Los catálogos de idiomas</0>: se leen de nuevo en cada compilación (<1>Los catálogos</1>).",
+      "translation": "<0>The language catalogs</0>: they are read again on every compilation (<1>Catalogs</1>).",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 19
     },
-    "86b43e61": {
-      "source": "<0>Los <1>.headers</1></0>: valen desde la petición siguiente. Si uno tiene un error, sale en la terminal y el servidor sigue.",
+    "a9f2442c": {
+      "source": "<0>Una página nueva</0>: tiene ruta en la petición siguiente.",
+      "translation": "<0>A new page</0>: it has a route from the next request.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 20
     },
-    "9210b8eb": {
-      "source": "<0>Los catálogos de idiomas</0>: se leen de nuevo en cada compilación (<1>Los catálogos</1>).",
+    "d5e3cad1": {
+      "source": "<0>El Service Worker</0> no se registra, para que no haya una caché entre lo que guardas y lo que ves. Con <1>\"dev\": \"preview\"</1> en <2>sw.json</2> se registra también en desarrollo (<3><4>sw.json</4></3>).",
+      "translation": "<0>The Service Worker</0> isn''t registered, so there is no cache between what you save and what you see. With <1>\"dev\": \"preview\"</1> in <2>sw.json</2> it is registered in development too (<3><4>sw.json</4></3>).",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 21
     },
-    "a9f2442c": {
-      "source": "<0>Una página nueva</0>: tiene ruta en la petición siguiente.",
+    "37080beb": {
+      "source": "<0>La CSP</0> de las páginas no se manda, porque el script de Vite que recarga la página no lleva nonce (<1>La CSP</1>).",
+      "translation": "<0>The pages'' CSP</0> isn''t sent, because the Vite script that reloads the page has no nonce (<1>The CSP</1>).",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 22
     },
-    "d5e3cad1": {
-      "source": "<0>El Service Worker</0> no se registra, para que no haya una caché entre lo que guardas y lo que ves. Con <1>\"dev\": \"preview\"</1> en <2>sw.json</2> se registra también en desarrollo (<3><4>sw.json</4></3>).",
+    "08f8cd6c": {
+      "source": "Todo eso se prueba con la preview del build, que sirve lo mismo que producción (<0>La preview</0>).",
+      "translation": "All of that is tested with the build''s preview, which serves the same as production (<0>The preview</0>).",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 23
     },
-    "37080beb": {
-      "source": "<0>La CSP</0> de las páginas no se manda, porque el script de Vite que recarga la página no lleva nonce (<1>La CSP</1>).",
+    "858366c6": {
+      "source": "<0>Streams API</0>: cómo llega una página en partes, también en desarrollo.",
+      "translation": "<0>Streams API</0>: how a page arrives in parts, in development too.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 24
     },
-    "08f8cd6c": {
-      "source": "Todo eso se prueba con la preview del build, que sirve lo mismo que producción (<0>La preview</0>).",
+    "f243e705": {
+      "source": "<0><1>WebSocket</1></0>: el canal por el que Vite avisa al navegador de que recargue o enseñe un error.",
+      "translation": "<0><1>WebSocket</1></0>: the channel Vite uses to tell the browser to reload or show an error.",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 25
     },
-    "858366c6": {
-      "source": "<0>Streams API</0>: cómo llega una página en partes, también en desarrollo.",
+    "a490f252": {
+      "source": "El plugin",
+      "translation": "The plugin",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 26
     },
-    "f243e705": {
-      "source": "<0><1>WebSocket</1></0>: el canal por el que Vite avisa al navegador de que recargue o enseñe un error.",
+    "7f50e493": {
+      "source": "El build y la preview",
+      "translation": "Build and preview",
       "where": "src/routes/docs/vite/dev.fud",
       "at": 27
     }

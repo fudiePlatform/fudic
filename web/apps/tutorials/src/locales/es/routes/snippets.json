@@ -1,0 +1,226 @@
+{
+  "routes/snippets.fud": {
+    "45ed67b7": {
+      "source": "Crear un snippet · Tutoriales de Fudic",
+      "translation": "Crear un snippet · Tutoriales de Fudic",
+      "where": "src/routes/snippets.fud",
+      "at": 0
+    },
+    "3bbb270e": {
+      "source": "Declara un snippet de Fudic en una página, pásale valores de la página con @ y llévalo a un fichero propio con fudic g snippet para usarlo desde cualquier página.",
+      "translation": "Declara un snippet de Fudic en una página, pásale valores de la página con @ y llévalo a un fichero propio con fudic g snippet para usarlo desde cualquier página.",
+      "where": "src/routes/snippets.fud",
+      "at": 1
+    },
+    "c20b7d49": {
+      "source": "Un snippet declarado en la página, con valores de la página, y compartido en su propio fichero.",
+      "translation": "Un snippet declarado en la página, con valores de la página, y compartido en su propio fichero.",
+      "where": "src/routes/snippets.fud",
+      "at": 2
+    },
+    "0ca540a8": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/snippets.fud",
+      "at": 3
+    },
+    "bbe6264a": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/snippets.fud",
+      "at": 4
+    },
+    "77a2f6f8": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/snippets.fud",
+      "at": 5
+    },
+    "64b7643b": {
+      "source": "2. Declara un snippet",
+      "translation": "2. Declara un snippet",
+      "where": "src/routes/snippets.fud",
+      "at": 6
+    },
+    "790b654e": {
+      "source": "3. Pásale valores de la página",
+      "translation": "3. Pásale valores de la página",
+      "where": "src/routes/snippets.fud",
+      "at": 7
+    },
+    "ac5732ff": {
+      "source": "4. Compártelo en su fichero",
+      "translation": "4. Compártelo en su fichero",
+      "where": "src/routes/snippets.fud",
+      "at": 8
+    },
+    "3a17abc9": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/snippets.fud",
+      "at": 9
+    },
+    "271929f9": {
+      "source": "Principiante",
+      "translation": "Principiante",
+      "where": "src/routes/snippets.fud",
+      "at": 10
+    },
+    "e85689fe": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Sintaxis de plantilla",
+      "where": "src/routes/snippets.fud",
+      "at": 11
+    },
+    "680fc774": {
+      "source": "Crear un snippet",
+      "translation": "Crear un snippet",
+      "where": "src/routes/snippets.fud",
+      "at": 12
+    },
+    "12c71278": {
+      "source": "Escribes una ficha de plan con un snippet que pinta cada fila, le pasas un valor de la página y lo llevas a su propio fichero para que lo use cualquier página.",
+      "translation": "Escribes una ficha de plan con un snippet que pinta cada fila, le pasas un valor de la página y lo llevas a su propio fichero para que lo use cualquier página.",
+      "where": "src/routes/snippets.fud",
+      "at": 13
+    },
+    "18b5b92c": {
+      "source": "Declarar un snippet con <0>@snippet</0> y usarlo con <1>@render</1>.",
+      "translation": "Declarar un snippet con <0>@snippet</0> y usarlo con <1>@render</1>.",
+      "where": "src/routes/snippets.fud",
+      "at": 14
+    },
+    "41a6add8": {
+      "source": "Pasarle un texto fijo tal cual, y un valor de la página con <0>@</0>.",
+      "translation": "Pasarle un texto fijo tal cual, y un valor de la página con <0>@</0>.",
+      "where": "src/routes/snippets.fud",
+      "at": 15
+    },
+    "84cafa5d": {
+      "source": "Compartirlo en un fichero de snippets, creado con <0>fudic g snippet</0>.",
+      "translation": "Compartirlo en un fichero de snippets, creado con <0>fudic g snippet</0>.",
+      "where": "src/routes/snippets.fud",
+      "at": 16
+    },
+    "314471e2": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/snippets.fud",
+      "at": 17
+    },
+    "9238635b": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "where": "src/routes/snippets.fud",
+      "at": 18
+    },
+    "9fd35f23": {
+      "source": "Un snippet es un trozo de markup con nombre y parámetros, para no repetirlo. Sustituye la página de inicio por esta:",
+      "translation": "Un snippet es un trozo de markup con nombre y parámetros, para no repetirlo. Sustituye la página de inicio por esta:",
+      "where": "src/routes/snippets.fud",
+      "at": 19
+    },
+    "01f2d0bb": {
+      "source": "Guarda y abre el código fuente con Ctrl+U. La lista llega así, ordenada aquí para leerla mejor:",
+      "translation": "Guarda y abre el código fuente con Ctrl+U. La lista llega así, ordenada aquí para leerla mejor:",
+      "where": "src/routes/snippets.fud",
+      "at": 20
+    },
+    "2846abfb": {
+      "source": "<0><1>@snippet</1> lo declara</0>, con sus parámetros tipados, y <2>@render</2> lo usa. La declaración puede ir donde quieras del fichero, también después de usarlo.",
+      "translation": "<0><1>@snippet</1> lo declara</0>, con sus parámetros tipados, y <2>@render</2> lo usa. La declaración puede ir donde quieras del fichero, también después de usarlo.",
+      "where": "src/routes/snippets.fud",
+      "at": 21
+    },
+    "714cf28a": {
+      "source": "<0>No es un componente.</0> El compilador copia su markup donde se usa: no hay tag propio, ni shadow DOM, ni JavaScript. Llega el mismo HTML que si hubieras escrito las dos filas a mano.",
+      "translation": "<0>No es un componente.</0> El compilador copia su markup donde se usa: no hay tag propio, ni shadow DOM, ni JavaScript. Llega el mismo HTML que si hubieras escrito las dos filas a mano.",
+      "where": "src/routes/snippets.fud",
+      "at": 22
+    },
+    "97ad2752": {
+      "source": "Añade un precio al <0>@code</0> y una tercera fila que lo use:",
+      "translation": "Añade un precio al <0>@code</0> y una tercera fila que lo use:",
+      "where": "src/routes/snippets.fud",
+      "at": 23
+    },
+    "cafe78a4": {
+      "source": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza:",
+      "translation": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza:",
+      "where": "src/routes/snippets.fud",
+      "at": 24
+    },
+    "837c0aa6": {
+      "source": "Un texto fijo, como <0>\"Price\"</0>, se pasa tal cual. Un valor de la página se pasa con <1>@</1> delante, como en el resto de la plantilla. En el editor, la bombilla lo corrige con «Write @price»:",
+      "translation": "Un texto fijo, como <0>\"Price\"</0>, se pasa tal cual. Un valor de la página se pasa con <1>@</1> delante, como en el resto de la plantilla. En el editor, la bombilla lo corrige con «Write @price»:",
+      "where": "src/routes/snippets.fud",
+      "at": 25
+    },
+    "3b4c9f19": {
+      "source": "Y la lista gana su tercera fila, <0>Price</0> con <1>$9 a month</1>.",
+      "translation": "Y la lista gana su tercera fila, <0>Price</0> con <1>$9 a month</1>.",
+      "where": "src/routes/snippets.fud",
+      "at": 26
+    },
+    "b0bc2e91": {
+      "source": "Un snippet declarado en una página solo lo usa esa página. Para usarlo desde cualquiera, va en un fichero de snippets. Créalo con la CLI:",
+      "translation": "Un snippet declarado en una página solo lo usa esa página. Para usarlo desde cualquiera, va en un fichero de snippets. Créalo con la CLI:",
+      "where": "src/routes/snippets.fud",
+      "at": 27
+    },
+    "27beb8a8": {
+      "source": "Lleva a <0>ui.fud</0> el snippet de la página, en lugar del que generó la CLI:",
+      "translation": "Lleva a <0>ui.fud</0> el snippet de la página, en lugar del que generó la CLI:",
+      "where": "src/routes/snippets.fud",
+      "at": 28
+    },
+    "43aea0fc": {
+      "source": "En la página, quita la declaración y enlaza el fichero con <0><link rel=\"snippet\"></0>:",
+      "translation": "En la página, quita la declaración y enlaza el fichero con <0><link rel=\"snippet\"></0>:",
+      "where": "src/routes/snippets.fud",
+      "at": 29
+    },
+    "7fe68a8c": {
+      "source": "La página se ve igual que antes, pero el snippet ya está a mano de cualquier página o layout que enlace <0>ui.fud</0>.",
+      "translation": "La página se ve igual que antes, pero el snippet ya está a mano de cualquier página o layout que enlace <0>ui.fud</0>.",
+      "where": "src/routes/snippets.fud",
+      "at": 30
+    },
+    "8d2f1afc": {
+      "source": "El test que generó la CLI busca el <0>.row</0> del snippet de muestra. Cámbialo para que pruebe el tuyo, y <1>npx fudic test</1> pasa:",
+      "translation": "El test que generó la CLI busca el <0>.row</0> del snippet de muestra. Cámbialo para que pruebe el tuyo, y <1>npx fudic test</1> pasa:",
+      "where": "src/routes/snippets.fud",
+      "at": 31
+    },
+    "5fc154d2": {
+      "source": "Un snippet no tiene estilos propios: toma los del sitio donde se usa. Si necesitas estado, eventos, estilos propios o slots, lo que quieres es un componente.",
+      "translation": "Un snippet no tiene estilos propios: toma los del sitio donde se usa. Si necesitas estado, eventos, estilos propios o slots, lo que quieres es un componente.",
+      "where": "src/routes/snippets.fud",
+      "at": 32
+    },
+    "2f6e704e": {
+      "source": "Los snippets, con los valores por defecto, los argumentos por nombre y el prefijo para dos snippets que se llaman igual, están en <0>Snippets</0>. Las opciones de la CLI, en <1><2>fudic generate snippet</2></1>.",
+      "translation": "Los snippets, con los valores por defecto, los argumentos por nombre y el prefijo para dos snippets que se llaman igual, están en <0>Snippets</0>. Las opciones de la CLI, en <1><2>fudic generate snippet</2></1>.",
+      "where": "src/routes/snippets.fud",
+      "at": 33
+    },
+    "fb919378": {
+      "source": "El proyecto terminado está en <0>la solución de Crear un snippet, en GitHub</0>. Compara tu <1>ui.fud</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Crear un snippet, en GitHub</0>. Compara tu <1>ui.fud</1> con el suyo.",
+      "where": "src/routes/snippets.fud",
+      "at": 34
+    },
+    "46a133ef": {
+      "source": "Contenido por slot",
+      "translation": "Contenido por slot",
+      "where": "src/routes/snippets.fud",
+      "at": 35
+    },
+    "907ee085": {
+      "source": "Atributos, propiedades y clases",
+      "translation": "Atributos, propiedades y clases",
+      "where": "src/routes/snippets.fud",
+      "at": 36
+    }
+  }
+}

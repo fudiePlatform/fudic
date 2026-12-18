@@ -1,0 +1,238 @@
+{
+  "routes/service-worker.fud": {
+    "a376af50": {
+      "source": "Arrancar el service worker · Tutoriales de Fudic",
+      "translation": "Arrancar el service worker · Tutoriales de Fudic",
+      "where": "src/routes/service-worker.fud",
+      "at": 0
+    },
+    "60198d6c": {
+      "source": "Construye una app de Fudic, mira en Chrome su service worker y sus cachés, y comprueba que la segunda visita a una página ya no sale del servidor.",
+      "translation": "Construye una app de Fudic, mira en Chrome su service worker y sus cachés, y comprueba que la segunda visita a una página ya no sale del servidor.",
+      "where": "src/routes/service-worker.fud",
+      "at": 1
+    },
+    "5fc86b69": {
+      "source": "El service worker de Fudic en marcha: dónde verlo, qué guarda y cómo se renueva con cada build.",
+      "translation": "El service worker de Fudic en marcha: dónde verlo, qué guarda y cómo se renueva con cada build.",
+      "where": "src/routes/service-worker.fud",
+      "at": 2
+    },
+    "1b4d90b8": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/service-worker.fud",
+      "at": 3
+    },
+    "f28cc1d1": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/service-worker.fud",
+      "at": 4
+    },
+    "0142b5ed": {
+      "source": "1. Crea la app y una segunda página",
+      "translation": "1. Crea la app y una segunda página",
+      "where": "src/routes/service-worker.fud",
+      "at": 5
+    },
+    "282b5fd7": {
+      "source": "2. Construye y sirve el build",
+      "translation": "2. Construye y sirve el build",
+      "where": "src/routes/service-worker.fud",
+      "at": 6
+    },
+    "877c1712": {
+      "source": "3. Míralo en Chrome",
+      "translation": "3. Míralo en Chrome",
+      "where": "src/routes/service-worker.fud",
+      "at": 7
+    },
+    "bcc0dfd8": {
+      "source": "4. La segunda visita",
+      "translation": "4. La segunda visita",
+      "where": "src/routes/service-worker.fud",
+      "at": 8
+    },
+    "bfa6e9ab": {
+      "source": "5. Un build nuevo",
+      "translation": "5. Un build nuevo",
+      "where": "src/routes/service-worker.fud",
+      "at": 9
+    },
+    "819a71e9": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/service-worker.fud",
+      "at": 10
+    },
+    "e4288db4": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/service-worker.fud",
+      "at": 11
+    },
+    "3fca2105": {
+      "source": "Service worker",
+      "translation": "Service worker",
+      "where": "src/routes/service-worker.fud",
+      "at": 12
+    },
+    "79863a24": {
+      "source": "Arrancar el service worker",
+      "translation": "Arrancar el service worker",
+      "where": "src/routes/service-worker.fud",
+      "at": 13
+    },
+    "5481e07e": {
+      "source": "Construyes una app con dos páginas, ves su service worker en Chrome y compruebas que, desde la segunda visita, cada página la pinta él y no el servidor.",
+      "translation": "Construyes una app con dos páginas, ves su service worker en Chrome y compruebas que, desde la segunda visita, cada página la pinta él y no el servidor.",
+      "where": "src/routes/service-worker.fud",
+      "at": 14
+    },
+    "a7dd991e": {
+      "source": "Saber qué fichero activa el service worker y dónde se registra.",
+      "translation": "Saber qué fichero activa el service worker y dónde se registra.",
+      "where": "src/routes/service-worker.fud",
+      "at": 15
+    },
+    "7f919abb": {
+      "source": "Ver en Chrome el service worker y las cachés que llena.",
+      "translation": "Ver en Chrome el service worker y las cachés que llena.",
+      "where": "src/routes/service-worker.fud",
+      "at": 16
+    },
+    "977f39d2": {
+      "source": "Comprobar qué visitas pinta él y cómo se renueva con un build nuevo.",
+      "translation": "Comprobar qué visitas pinta él y cómo se renueva con un build nuevo.",
+      "where": "src/routes/service-worker.fud",
+      "at": 17
+    },
+    "db751929": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y Chrome o Edge.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y Chrome o Edge.",
+      "where": "src/routes/service-worker.fud",
+      "at": 18
+    },
+    "15401dc6": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Un service worker es un script estándar que el navegador instala para un sitio y que se pone entre la página y la red. Una app nueva no lo trae, y <1>fudic g sw</1> se lo añade:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Un service worker es un script estándar que el navegador instala para un sitio y que se pone entre la página y la red. Una app nueva no lo trae, y <1>fudic g sw</1> se lo añade:",
+      "where": "src/routes/service-worker.fud",
+      "at": 19
+    },
+    "887c3e8c": {
+      "source": "Basta con que exista <0>sw.json</0> para activarlo. Con <1>fudic new my-app --sw</1> la app habría nacido con los dos ficheros. Este es <2>sw.json</2>:",
+      "translation": "Basta con que exista <0>sw.json</0> para activarlo. Con <1>fudic new my-app --sw</1> la app habría nacido con los dos ficheros. Este es <2>sw.json</2>:",
+      "where": "src/routes/service-worker.fud",
+      "at": 20
+    },
+    "f43ebb48": {
+      "source": "No hace falta tocarlo. Qué significa cada campo está en <0>sw.json</0>.",
+      "translation": "No hace falta tocarlo. Qué significa cada campo está en <0>sw.json</0>.",
+      "where": "src/routes/service-worker.fud",
+      "at": 21
+    },
+    "837d7f71": {
+      "source": "Con <0>\"dev\": \"off\"</0>, <1>fudic dev</1> no lo registra, para que lo que ves sea siempre lo último que guardaste. Para verlo, construye la app y sírvela:",
+      "translation": "Con <0>\"dev\": \"off\"</0>, <1>fudic dev</1> no lo registra, para que lo que ves sea siempre lo último que guardaste. Para verlo, construye la app y sírvela:",
+      "where": "src/routes/service-worker.fud",
+      "at": 22
+    },
+    "a1b0f841": {
+      "source": "Entre los ficheros del build están el propio service worker y el código de cada página, que él usará para pintarlas:",
+      "translation": "Entre los ficheros del build están el propio service worker y el código de cada página, que él usará para pintarlas:",
+      "where": "src/routes/service-worker.fud",
+      "at": 23
+    },
+    "c3a6b130": {
+      "source": "Abre <0>http://localhost:4173/</0>. Lo que hace <1>fudic preview</1> lo cuenta <2>Tu primera app</2>.",
+      "translation": "Abre <0>http://localhost:4173/</0>. Lo que hace <1>fudic preview</1> lo cuenta <2>Tu primera app</2>.",
+      "where": "src/routes/service-worker.fud",
+      "at": 24
+    },
+    "15a839cc": {
+      "source": "Abre las herramientas de Chrome con F12 y ve a la pestaña Aplicación (Application).",
+      "translation": "Abre las herramientas de Chrome con F12 y ve a la pestaña Aplicación (Application).",
+      "where": "src/routes/service-worker.fud",
+      "at": 25
+    },
+    "9f70cacf": {
+      "source": "<0>En Service workers</0> está <1>fudic-sw.js</1>, activado y en marcha. Lo ha registrado la página al cargar, sin que hagas nada.",
+      "translation": "<0>En Service workers</0> está <1>fudic-sw.js</1>, activado y en marcha. Lo ha registrado la página al cargar, sin que hagas nada.",
+      "where": "src/routes/service-worker.fud",
+      "at": 26
+    },
+    "a1055709": {
+      "source": "<0>En Almacenamiento en caché</0> (Cache storage) hay cinco cachés:",
+      "translation": "<0>En Almacenamiento en caché</0> (Cache storage) hay cinco cachés:",
+      "where": "src/routes/service-worker.fud",
+      "at": 27
+    },
+    "99b4db9a": {
+      "source": "Las de la app llevan el <0>id</0> de <1>fudic.json</1> y el del build, así que dos apps del mismo dominio no se pisan. La del runtime lleva su versión. Abre <2>routes-my-app-…</2>: ya tiene <3>_layout-4164c81a.js</3> e <4>index-4164c81a.js</4>, el código de la página que estás viendo. El de <5>about</5> no está, porque no la has visitado. Al instalarse no descarga la app entera.",
+      "translation": "Las de la app llevan el <0>id</0> de <1>fudic.json</1> y el del build, así que dos apps del mismo dominio no se pisan. La del runtime lleva su versión. Abre <2>routes-my-app-…</2>: ya tiene <3>_layout-4164c81a.js</3> e <4>index-4164c81a.js</4>, el código de la página que estás viendo. El de <5>about</5> no está, porque no la has visitado. Al instalarse no descarga la app entera.",
+      "where": "src/routes/service-worker.fud",
+      "at": 28
+    },
+    "238b9dce": {
+      "source": "Ve a la pestaña Red (Network) y abre <0>http://localhost:4173/about</0>. La primera vez, el documento <1>about</1> lo envía el servidor, y el service worker descarga <2>about-4164c81a.js</2> para la próxima.",
+      "translation": "Ve a la pestaña Red (Network) y abre <0>http://localhost:4173/about</0>. La primera vez, el documento <1>about</1> lo envía el servidor, y el service worker descarga <2>about-4164c81a.js</2> para la próxima.",
+      "where": "src/routes/service-worker.fud",
+      "at": 29
+    },
+    "73aa2836": {
+      "source": "Recarga la página. La fila del documento <0>about</0> dice ahora <1>(ServiceWorker)</1> en la columna Tamaño (Size): la página la ha pintado el service worker, en tu navegador, con el mismo código que el servidor y sin llegar a él. Lo mismo pasa al volver a <2>/</2>.",
+      "translation": "Recarga la página. La fila del documento <0>about</0> dice ahora <1>(ServiceWorker)</1> en la columna Tamaño (Size): la página la ha pintado el service worker, en tu navegador, con el mismo código que el servidor y sin llegar a él. Lo mismo pasa al volver a <2>/</2>.",
+      "where": "src/routes/service-worker.fud",
+      "at": 30
+    },
+    "5c4344b9": {
+      "source": "Qué páginas puede pintar y cuáles deja pasar al servidor está en <0>Qué hace el Service Worker</0>.",
+      "translation": "Qué páginas puede pintar y cuáles deja pasar al servidor está en <0>Qué hace el Service Worker</0>.",
+      "where": "src/routes/service-worker.fud",
+      "at": 31
+    },
+    "db316fa7": {
+      "source": "Cambia el título de la página, sin parar <0>fudic preview</0>:",
+      "translation": "Cambia el título de la página, sin parar <0>fudic preview</0>:",
+      "where": "src/routes/service-worker.fud",
+      "at": 32
+    },
+    "776459fe": {
+      "source": "Y construye otra vez, en otra terminal:",
+      "translation": "Y construye otra vez, en otra terminal:",
+      "where": "src/routes/service-worker.fud",
+      "at": 33
+    },
+    "9ac37c14": {
+      "source": "El código de cada página sale ahora con otro id, <0>about-a2ed126a.js</0>. Recarga <1>/about</1>. Sigue diciendo About: esa recarga la ha atendido el service worker de antes, y es al cargar cuando el navegador descubre que hay uno nuevo y lo instala. Recarga otra vez y sale About us.",
+      "translation": "El código de cada página sale ahora con otro id, <0>about-a2ed126a.js</0>. Recarga <1>/about</1>. Sigue diciendo About: esa recarga la ha atendido el service worker de antes, y es al cargar cuando el navegador descubre que hay uno nuevo y lo instala. Recarga otra vez y sale About us.",
+      "where": "src/routes/service-worker.fud",
+      "at": 34
+    },
+    "fa2513e6": {
+      "source": "En Almacenamiento en caché, las cachés llevan ya el id del build nuevo, y las del anterior han desaparecido. Cada build tiene las suyas, así que nunca se mezcla el código de uno con los datos de otro. Lo cuenta <0>Un despliegue nuevo</0>.",
+      "translation": "En Almacenamiento en caché, las cachés llevan ya el id del build nuevo, y las del anterior han desaparecido. Cada build tiene las suyas, así que nunca se mezcla el código de uno con los datos de otro. Lo cuenta <0>Un despliegue nuevo</0>.",
+      "where": "src/routes/service-worker.fud",
+      "at": 35
+    },
+    "c0cacac8": {
+      "source": "El proyecto terminado está en <0>la solución de Arrancar el service worker, en GitHub</0>. Compara tu <1>src/routes/about.fud</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Arrancar el service worker, en GitHub</0>. Compara tu <1>src/routes/about.fud</1> con el suyo.",
+      "where": "src/routes/service-worker.fud",
+      "at": 36
+    },
+    "21045e43": {
+      "source": "Plurales, moneda y t()",
+      "translation": "Plurales, moneda y t()",
+      "where": "src/routes/service-worker.fud",
+      "at": 37
+    },
+    "4fba0594": {
+      "source": "Funcionar sin red: estrategias de caché",
+      "translation": "Funcionar sin red: estrategias de caché",
+      "where": "src/routes/service-worker.fud",
+      "at": 38
+    }
+  }
+}

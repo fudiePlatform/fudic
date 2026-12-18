@@ -2,118 +2,147 @@
   "routes/docs/cli/preview.fud": {
     "c05c4789": {
       "source": "fudic preview · Fudic",
+      "translation": "fudic preview · Fudic",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 0
     },
     "9e2e6e30": {
       "source": "fudic preview sirve el build de cada app en un solo puerto, que es lo que desplegarías.",
+      "translation": "fudic preview serves the build of each app on a single port, which is what you would deploy.",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 1
     },
     "e6c732b0": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 2
     },
     "a014957a": {
       "source": "Opciones",
+      "translation": "Options",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 3
     },
     "a3476164": {
       "source": "En HTTPS",
+      "translation": "Over HTTPS",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 4
     },
     "8b88571a": {
       "source": "Con un destino",
+      "translation": "With a target",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 5
     },
     "03a2a7cb": {
       "source": "Ejemplos",
+      "translation": "Examples",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 6
     },
     "27d98edb": {
       "source": "En la guía",
+      "translation": "In the guide",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 7
     },
     "e54645a3": {
       "source": "fudic preview",
+      "translation": "fudic preview",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 8
     },
     "88b5b5f8": {
       "source": "Hace lo mismo que <0>fudic dev</0>, pero sirve el build de cada app, que es lo que desplegarías. Antes hay que construir con <1><2>fudic build</2></1>.",
+      "translation": "Does the same as <0>fudic dev</0>, but serves the build of each app, which is what you would deploy. You have to build first with <1><2>fudic build</2></1>.",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 9
     },
     "a7322879": {
       "source": "Opción",
+      "translation": "Option",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 10
     },
     "962149c8": {
       "source": "Qué hace",
+      "translation": "What it does",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 11
     },
     "e1e8010a": {
       "source": "--project <name>",
+      "translation": "--project <name>",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 12
     },
     "3e2c328e": {
       "source": "Solo esa app.",
+      "translation": "Only that app.",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 13
     },
     "cf5c3ed0": {
       "source": "--port <n>",
+      "translation": "--port <n>",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 14
     },
     "6c7388ed": {
       "source": "El puerto. Por defecto, 4173. Si otro servidor ya lo tiene, por IPv4 o por IPv6, sirve en el siguiente libre y lo dice.",
+      "translation": "The port. Defaults to 4173. If another server already has it, over IPv4 or IPv6, it serves on the next free one and tells you.",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 15
     },
     "9644c7fb": {
       "source": "--https",
+      "translation": "--https",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 16
     },
     "899d3dec": {
       "source": "Sirve en HTTPS y HTTP/2 con el certificado de <0><1>fudic cert</1></0>, que crea si no existe.",
+      "translation": "Serves over HTTPS and HTTP/2 with the certificate from <0><1>fudic cert</1></0>, which it creates if it does not exist.",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 17
     },
     "1a2f5abf": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "The options common to all commands also work: <0>--json</0>, <1>--cwd</1> and <2>--help</2>. They are explained in <3>Options of every command</3>.",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 18
     },
     "6f472856": {
       "source": "Con <0>--https</0>, el proxy de delante sirve en HTTPS y HTTP/2, y cada app de detrás sabe que el navegador llega así. Así Lighthouse mide en local lo mismo que medirá en producción. Las páginas mandan lo que solo sale por HTTPS, como <1><2>Strict-Transport-Security</2></1>, y el <3>103</3> de <4>Early hints</4>, que solo va por HTTP/2. Para que el navegador no avise, el sistema tiene que confiar en el certificado: <5>fudic cert --trust</5> lo hace una vez.",
+      "translation": "With <0>--https</0>, the proxy in front serves over HTTPS and HTTP/2, and each app behind it knows the browser arrives that way. This way Lighthouse measures locally the same thing it will measure in production. The pages send what only goes out over HTTPS, such as <1><2>Strict-Transport-Security</2></1>, and the <3>103</3> of <4>Early hints</4>, which only travels over HTTP/2. For the browser not to warn you, the system has to trust the certificate: <5>fudic cert --trust</5> does it once.",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 19
     },
     "8ba4b80b": {
       "source": "Una app con <0>deploy</0> en <1>fudic.json</1> se sirve como la serviría su plataforma, detrás del mismo proxy. En Cloudflare, con <2>wrangler dev</2>: las páginas salen de los ficheros y el resto, del Worker (<3>Cloudflare</3>). Las apps de un grupo comparten un mismo servidor.",
+      "translation": "An app with <0>deploy</0> in <1>fudic.json</1> is served the way its platform would serve it, behind the same proxy. On Cloudflare, with <2>wrangler dev</2>: the pages come from the files and everything else from the Worker (<3>Cloudflare</3>). The apps of a group share a single server.",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 20
     },
-    "9eb5f933": {
-      "source": "fudic preview\nfudic build && fudic preview\nfudic preview --port 8080\nfudic preview --https",
+    "6a9c0aa6": {
+      "source": "<0>La preview</0>: lo que sirve y lo que se prueba en ella.",
+      "translation": "<0>The preview</0>: what it serves and what you test in it.",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 21
     },
-    "6a9c0aa6": {
-      "source": "<0>La preview</0>: lo que sirve y lo que se prueba en ella.",
+    "26a64051": {
+      "source": "fudic dev",
+      "translation": "fudic dev",
       "where": "src/routes/docs/cli/preview.fud",
       "at": 22
+    },
+    "50306c51": {
+      "source": "fudic build",
+      "translation": "fudic build",
+      "where": "src/routes/docs/cli/preview.fud",
+      "at": 23
     }
   }
 }

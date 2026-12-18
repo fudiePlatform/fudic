@@ -1,0 +1,238 @@
+{
+  "routes/early-hints.fud": {
+    "70397728": {
+      "source": "Qué pistas lleva cada página, también la de error, y cuándo se envía el <0>103</0> está en <1>Early hints</1>.",
+      "translation": "Qué pistas lleva cada página, también la de error, y cuándo se envía el <0>103</0> está en <1>Early hints</1>.",
+      "where": "src/routes/early-hints.fud",
+      "at": 35
+    },
+    "995c82c4": {
+      "source": "Early hints · Tutoriales de Fudic",
+      "translation": "Early hints · Tutoriales de Fudic",
+      "where": "src/routes/early-hints.fud",
+      "at": 0
+    },
+    "a54e49af": {
+      "source": "Las pistas que una página de Fudic envía antes de estar pintada: la cabecera Link en cada respuesta y el 103 Early Hints por HTTP/2, medidos con curl.",
+      "translation": "Las pistas que una página de Fudic envía antes de estar pintada: la cabecera Link en cada respuesta y el 103 Early Hints por HTTP/2, medidos con curl.",
+      "where": "src/routes/early-hints.fud",
+      "at": 1
+    },
+    "df435e89": {
+      "source": "Un 103 con lo que la página va a necesitar, dos segundos antes que la página.",
+      "translation": "Un 103 con lo que la página va a necesitar, dos segundos antes que la página.",
+      "where": "src/routes/early-hints.fud",
+      "at": 2
+    },
+    "f5db7c8b": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/early-hints.fud",
+      "at": 3
+    },
+    "147b0758": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/early-hints.fud",
+      "at": 4
+    },
+    "3a09f1e8": {
+      "source": "1. Crea la app y una página lenta",
+      "translation": "1. Crea la app y una página lenta",
+      "where": "src/routes/early-hints.fud",
+      "at": 5
+    },
+    "6f300718": {
+      "source": "2. Las pistas de la página",
+      "translation": "2. Las pistas de la página",
+      "where": "src/routes/early-hints.fud",
+      "at": 6
+    },
+    "a32b7a64": {
+      "source": "3. El 103, por HTTP/2",
+      "translation": "3. El 103, por HTTP/2",
+      "where": "src/routes/early-hints.fud",
+      "at": 7
+    },
+    "dbc3df06": {
+      "source": "4. Apagarlo",
+      "translation": "4. Apagarlo",
+      "where": "src/routes/early-hints.fud",
+      "at": 8
+    },
+    "83db5ef4": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/early-hints.fud",
+      "at": 9
+    },
+    "96129b06": {
+      "source": "Avanzado",
+      "translation": "Avanzado",
+      "where": "src/routes/early-hints.fud",
+      "at": 10
+    },
+    "86424b00": {
+      "source": "Rutas y layouts",
+      "translation": "Rutas y layouts",
+      "where": "src/routes/early-hints.fud",
+      "at": 11
+    },
+    "1770ca4d": {
+      "source": "Early hints",
+      "translation": "Early hints",
+      "where": "src/routes/early-hints.fud",
+      "at": 12
+    },
+    "c161b53a": {
+      "source": "Mientras el servidor espera los datos de una página lenta, le dice al navegador qué ficheros va a necesitar. Ves esas pistas en la respuesta y el <0>103 Early Hints</0> que llega antes que ella.",
+      "translation": "Mientras el servidor espera los datos de una página lenta, le dice al navegador qué ficheros va a necesitar. Ves esas pistas en la respuesta y el <0>103 Early Hints</0> que llega antes que ella.",
+      "where": "src/routes/early-hints.fud",
+      "at": 13
+    },
+    "896db560": {
+      "source": "Encontrar las pistas de una página en su cabecera <0>Link</0>.",
+      "translation": "Encontrar las pistas de una página en su cabecera <0>Link</0>.",
+      "where": "src/routes/early-hints.fud",
+      "at": 14
+    },
+    "58ba168e": {
+      "source": "Servir la app por HTTP/2 y ver el <0>103</0> que llega antes que la página.",
+      "translation": "Servir la app por HTTP/2 y ver el <0>103</0> que llega antes que la página.",
+      "where": "src/routes/early-hints.fud",
+      "at": 15
+    },
+    "c61a1cce": {
+      "source": "Apagarlas desde <0>fudic.json</0>.",
+      "translation": "Apagarlas desde <0>fudic.json</0>.",
+      "where": "src/routes/early-hints.fud",
+      "at": 16
+    },
+    "a2e52737": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>. Una página lenta en <1>ssr</1> está en <2>Páginas lentas</2>.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>. Una página lenta en <1>ssr</1> está en <2>Páginas lentas</2>.",
+      "where": "src/routes/early-hints.fud",
+      "at": 17
+    },
+    "17f917a3": {
+      "source": "La página se pinta en cada petición, y su dato tarda dos segundos:",
+      "translation": "La página se pinta en cada petición, y su dato tarda dos segundos:",
+      "where": "src/routes/early-hints.fud",
+      "at": 18
+    },
+    "6630962a": {
+      "source": "Las pistas se calculan en el build, así que se ven en la app construida:",
+      "translation": "Las pistas se calculan en el build, así que se ven en la app construida:",
+      "where": "src/routes/early-hints.fud",
+      "at": 19
+    },
+    "c2e5cba0": {
+      "source": "En otra terminal, pide las cabeceras de la página:",
+      "translation": "En otra terminal, pide las cabeceras de la página:",
+      "where": "src/routes/early-hints.fud",
+      "at": 20
+    },
+    "2745c9ee": {
+      "source": "La cabecera <0>Link</0> lista lo que la página necesita antes de pintarse: aquí, la fuente de la app, para precargarla (<1>preload</1>). El CSS ya viaja dentro de la página, y esta no tiene componentes. El build lo sabe sin pintar la página, por eso el servidor tiene la lista antes que los datos.",
+      "translation": "La cabecera <0>Link</0> lista lo que la página necesita antes de pintarse: aquí, la fuente de la app, para precargarla (<1>preload</1>). El CSS ya viaja dentro de la página, y esta no tiene componentes. El build lo sabe sin pintar la página, por eso el servidor tiene la lista antes que los datos.",
+      "where": "src/routes/early-hints.fud",
+      "at": 21
+    },
+    "84e8f1c9": {
+      "source": "La página de bienvenida, en <0>/</0>, tiene un contador, y su lista suma los módulos del runtime (<1>modulepreload</1>):",
+      "translation": "La página de bienvenida, en <0>/</0>, tiene un contador, y su lista suma los módulos del runtime (<1>modulepreload</1>):",
+      "where": "src/routes/early-hints.fud",
+      "at": 22
+    },
+    "85adf16a": {
+      "source": "<0>Sin prioridad, lo que escucha los gestos.</0> <1>fudic-main</1>, el script de entrada de la página, va el primero, y detrás los tres módulos que ponen en marcha el runtime, que recoge el primer clic aunque llegue enseguida.",
+      "translation": "<0>Sin prioridad, lo que escucha los gestos.</0> <1>fudic-main</1>, el script de entrada de la página, va el primero, y detrás los tres módulos que ponen en marcha el runtime, que recoge el primer clic aunque llegue enseguida.",
+      "where": "src/routes/early-hints.fud",
+      "at": 23
+    },
+    "80c3b751": {
+      "source": "<0>Con <1>fetchpriority=low</1>, el resto del runtime.</0> Se usa cuando el navegador queda libre, después de pintar, así que no compite con lo que se ve.",
+      "translation": "<0>Con <1>fetchpriority=low</1>, el resto del runtime.</0> Se usa cuando el navegador queda libre, después de pintar, así que no compite con lo que se ve.",
+      "where": "src/routes/early-hints.fud",
+      "at": 24
+    },
+    "ad7f9320": {
+      "source": "Pero la lista de <0>/report</0> llega con la respuesta, a los dos segundos, cuando el navegador ya tiene el HTML y la misma lista dentro. Para que sirva de algo tiene que llegar antes, en un <1>103</1>. Fudic solo lo envía por HTTP/2 o superior, porque los clientes y los proxies de HTTP/1.1 no saben qué hacer con él. Para <2>fudic preview</2> con Ctrl+C.",
+      "translation": "Pero la lista de <0>/report</0> llega con la respuesta, a los dos segundos, cuando el navegador ya tiene el HTML y la misma lista dentro. Para que sirva de algo tiene que llegar antes, en un <1>103</1>. Fudic solo lo envía por HTTP/2 o superior, porque los clientes y los proxies de HTTP/1.1 no saben qué hacer con él. Para <2>fudic preview</2> con Ctrl+C.",
+      "where": "src/routes/early-hints.fud",
+      "at": 25
+    },
+    "e658e240": {
+      "source": "Los navegadores solo hablan HTTP/2 con HTTPS. Sirve la app con <0>--https</0>:",
+      "translation": "Los navegadores solo hablan HTTP/2 con HTTPS. Sirve la app con <0>--https</0>:",
+      "where": "src/routes/early-hints.fud",
+      "at": 26
+    },
+    "fee99149": {
+      "source": "La preview sirve en HTTPS y HTTP/2 con un certificado de desarrollo para <0>localhost</0>, que Fudic crea la primera vez. El aviso dice que tu sistema aún no confía en él: para el navegador, <1>npx fudic cert --trust</1> lo hace de confianza una vez, y a <2>curl</2> le basta <3>-k</3>.",
+      "translation": "La preview sirve en HTTPS y HTTP/2 con un certificado de desarrollo para <0>localhost</0>, que Fudic crea la primera vez. El aviso dice que tu sistema aún no confía en él: para el navegador, <1>npx fudic cert --trust</1> lo hace de confianza una vez, y a <2>curl</2> le basta <3>-k</3>.",
+      "where": "src/routes/early-hints.fud",
+      "at": 27
+    },
+    "8d1f6a3f": {
+      "source": "Pide la página como lo haría un navegador al navegar, por HTTP/2. <0>sec-fetch-mode: navigate</0> es la cabecera de una navegación:",
+      "translation": "Pide la página como lo haría un navegador al navegar, por HTTP/2. <0>sec-fetch-mode: navigate</0> es la cabecera de una navegación:",
+      "where": "src/routes/early-hints.fud",
+      "at": 28
+    },
+    "a8b327c6": {
+      "source": "<0>Dos respuestas a una petición.</0> El <1>103</1> sale al momento, y el <2>200</2>, con la página, dos segundos después: mientras tanto, el navegador puede ir descargando la fuente.",
+      "translation": "<0>Dos respuestas a una petición.</0> El <1>103</1> sale al momento, y el <2>200</2>, con la página, dos segundos después: mientras tanto, el navegador puede ir descargando la fuente.",
+      "where": "src/routes/early-hints.fud",
+      "at": 29
+    },
+    "8c649943": {
+      "source": "<0>El <1>103</1> lleva también la seguridad de la página:</0> su <2>Content-Security-Policy</2> y su <3>Referrer-Policy</3>, para que lo que se descarga antes cumpla las mismas reglas.",
+      "translation": "<0>El <1>103</1> lleva también la seguridad de la página:</0> su <2>Content-Security-Policy</2> y su <3>Referrer-Policy</3>, para que lo que se descarga antes cumpla las mismas reglas.",
+      "where": "src/routes/early-hints.fud",
+      "at": 30
+    },
+    "32a3ee08": {
+      "source": "Sin <0>sec-fetch-mode: navigate</0> no hay <1>103</1>: un <2>fetch</2> de una página no lo necesita. Pide <3>/</3> de la misma forma y su <4>103</4> lleva la misma lista que su cabecera <5>Link</5>, con las mismas prioridades.",
+      "translation": "Sin <0>sec-fetch-mode: navigate</0> no hay <1>103</1>: un <2>fetch</2> de una página no lo necesita. Pide <3>/</3> de la misma forma y su <4>103</4> lleva la misma lista que su cabecera <5>Link</5>, con las mismas prioridades.",
+      "where": "src/routes/early-hints.fud",
+      "at": 31
+    },
+    "7924b0e0": {
+      "source": "Las early hints vienen activadas, porque no le cuestan nada a la página. Se apagan en <0>fudic.json</0>:",
+      "translation": "Las early hints vienen activadas, porque no le cuestan nada a la página. Se apagan en <0>fudic.json</0>:",
+      "where": "src/routes/early-hints.fud",
+      "at": 32
+    },
+    "776c1c7a": {
+      "source": "Para <0>fudic preview</0> con Ctrl+C, vuelve a construir con <1>npx fudic build</1>, sirve con <2>npx fudic preview --https</2> y repite el <3>curl</3>:",
+      "translation": "Para <0>fudic preview</0> con Ctrl+C, vuelve a construir con <1>npx fudic build</1>, sirve con <2>npx fudic preview --https</2> y repite el <3>curl</3>:",
+      "where": "src/routes/early-hints.fud",
+      "at": 33
+    },
+    "a5854c0d": {
+      "source": "Ni <0>103</0> ni cabecera <1>Link</1>. Quita esa línea de <2>fudic.json</2>, y la coma de la anterior, para dejarlas como estaban.",
+      "translation": "Ni <0>103</0> ni cabecera <1>Link</1>. Quita esa línea de <2>fudic.json</2>, y la coma de la anterior, para dejarlas como estaban.",
+      "where": "src/routes/early-hints.fud",
+      "at": 34
+    },
+    "85de1bb7": {
+      "source": "El proyecto terminado está en <0>la solución de Early hints, en GitHub</0>, con las early hints activadas. Compara tu <1>fudic.json</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Early hints, en GitHub</0>, con las early hints activadas. Compara tu <1>fudic.json</1> con el suyo.",
+      "where": "src/routes/early-hints.fud",
+      "at": 36
+    },
+    "5aceafc5": {
+      "source": "Lo que la página le cuenta al runtime",
+      "translation": "Lo que la página le cuenta al runtime",
+      "where": "src/routes/early-hints.fud",
+      "at": 37
+    },
+    "cf454740": {
+      "source": "Un formulario con binding",
+      "translation": "Un formulario con binding",
+      "where": "src/routes/early-hints.fud",
+      "at": 38
+    }
+  }
+}

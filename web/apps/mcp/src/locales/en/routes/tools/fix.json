@@ -1,0 +1,142 @@
+{
+  "routes/tools/fix.fud": {
+    "269e98d7": {
+      "source": "fudic_fix · Fudic",
+      "translation": "fudic_fix · Fudic",
+      "where": "src/routes/tools/fix.fud",
+      "at": 0
+    },
+    "4755a5fc": {
+      "source": "fudic_fix, la herramienta del MCP de Fudic: aplica las reparaciones que tienen una sola opción. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_fix, a tool of the Fudic MCP: applies the fixes that have a single option. Its arguments and a real call with its response.",
+      "where": "src/routes/tools/fix.fud",
+      "at": 1
+    },
+    "aa22b351": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/tools/fix.fud",
+      "at": 2
+    },
+    "7875f319": {
+      "source": "Argumentos",
+      "translation": "Arguments",
+      "where": "src/routes/tools/fix.fud",
+      "at": 3
+    },
+    "29f73145": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/tools/fix.fud",
+      "at": 4
+    },
+    "eab8928d": {
+      "source": "fudic_fix",
+      "translation": "fudic_fix",
+      "where": "src/routes/tools/fix.fud",
+      "at": 5
+    },
+    "cfe8d124": {
+      "source": "<0>fudic_fix</0> aplica las reparaciones que tienen una sola opción, las que haría el editor sin preguntar. Después comprueba otra vez y repite, hasta cinco vueltas. Responde lo aplicado, el diff y lo que queda.",
+      "translation": "<0>fudic_fix</0> applies the fixes that have a single option, the ones the editor would apply without asking. Then it checks again and repeats, up to five rounds. It responds with what was applied, the diff and what remains.",
+      "where": "src/routes/tools/fix.fud",
+      "at": 6
+    },
+    "cdf0a2ca": {
+      "source": "Argumento",
+      "translation": "Argument",
+      "where": "src/routes/tools/fix.fud",
+      "at": 7
+    },
+    "4098a50a": {
+      "source": "Tipo",
+      "translation": "Type",
+      "where": "src/routes/tools/fix.fud",
+      "at": 8
+    },
+    "7690ab00": {
+      "source": "Qué es",
+      "translation": "What it is",
+      "where": "src/routes/tools/fix.fud",
+      "at": 9
+    },
+    "01491c05": {
+      "source": "paths",
+      "translation": "paths",
+      "where": "src/routes/tools/fix.fud",
+      "at": 10
+    },
+    "e72d96a5": {
+      "source": "opcional",
+      "translation": "optional",
+      "where": "src/routes/tools/fix.fud",
+      "at": 11
+    },
+    "3b3d577b": {
+      "source": "lista",
+      "translation": "list",
+      "where": "src/routes/tools/fix.fud",
+      "at": 12
+    },
+    "be2b6a9a": {
+      "source": "Ficheros o carpetas. Sin ellos, el proyecto entero.",
+      "translation": "Files or folders. Without them, the whole project.",
+      "where": "src/routes/tools/fix.fud",
+      "at": 13
+    },
+    "b31779c0": {
+      "source": "codes",
+      "translation": "codes",
+      "where": "src/routes/tools/fix.fud",
+      "at": 14
+    },
+    "4265b9b8": {
+      "source": "Solo estos códigos.",
+      "translation": "Only these codes.",
+      "where": "src/routes/tools/fix.fud",
+      "at": 15
+    },
+    "b327d433": {
+      "source": "dryRun",
+      "translation": "dryRun",
+      "where": "src/routes/tools/fix.fud",
+      "at": 16
+    },
+    "fbf532ea": {
+      "source": "booleano",
+      "translation": "boolean",
+      "where": "src/routes/tools/fix.fud",
+      "at": 17
+    },
+    "4c095b56": {
+      "source": "Solo dice qué cambiaría. Por defecto, <0>false</0>.",
+      "translation": "Only reports what it would change. <0>false</0> by default.",
+      "where": "src/routes/tools/fix.fud",
+      "at": 18
+    },
+    "ca47aa06": {
+      "source": "Un error sin reparación automática queda en la respuesta, con su porqué y su arreglo:",
+      "translation": "An error with no automatic fix stays in the response, with its cause and its remedy:",
+      "where": "src/routes/tools/fix.fud",
+      "at": 19
+    },
+    "3ff0ecf4": {
+      "source": "Un diagnóstico con varias reparaciones vuelve en <0>options</0>, con el título de cada una, para que el modelo elija y la escriba.",
+      "translation": "A diagnostic with several fixes comes back in <0>options</0>, with the title of each one, so the model can choose one and write it.",
+      "where": "src/routes/tools/fix.fud",
+      "at": 20
+    },
+    "74592e6b": {
+      "source": "fudic_check",
+      "translation": "fudic_check",
+      "where": "src/routes/tools/fix.fud",
+      "at": 21
+    },
+    "5250af4e": {
+      "source": "fudic_format",
+      "translation": "fudic_format",
+      "where": "src/routes/tools/fix.fud",
+      "at": 22
+    }
+  }
+}

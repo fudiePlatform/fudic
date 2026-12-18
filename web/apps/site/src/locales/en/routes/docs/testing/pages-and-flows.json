@@ -1,189 +1,208 @@
 {
   "routes/docs/testing/pages-and-flows.fud": {
-    "53919568": {
-      "source": "criterion luis-does-not-see-ana\n  given\n    services two-people\n    url /sign-in\n  when\n    type role:textbox/\"User\" \"ana\"\n    click role:button/\"Sign in\"\n    as luis\n    go /account\n  then\n    text main \"You are not signed in.\"\n    as main\n    text main \"Hello, Ana.\"",
-      "where": "src/routes/docs/testing/pages-and-flows.fud",
-      "at": 31
-    },
     "a470659b": {
       "source": "Páginas y flujos · Fudic",
+      "translation": "Pages and flows · Fudic",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 0
     },
     "77ef946b": {
       "source": "Criterios de páginas y flujos en Fudic. page abre una ruta por su URL con su layout: lo que nombra el fixture es falso y el resto es real. flow recorre varias páginas contra el servidor de verdad.",
+      "translation": "Page and flow criteria in Fudic. page opens a route by its URL with its layout: what the fixture names is fake and the rest is real. flow walks through several pages against the real server.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 1
     },
     "2088158a": {
       "source": "Una ruta con sus datos falsos, o varias páginas contra el servidor de verdad.",
+      "translation": "A route with fake data, or several pages against the real server.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 2
     },
     "fbb1c178": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 3
     },
     "a22908ba": {
       "source": "Una página",
+      "translation": "A page",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 4
     },
     "5b02fb5b": {
       "source": "Lo que el fixture nombra es falso",
+      "translation": "What the fixture names is fake",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 5
     },
     "ca83b44d": {
       "source": "Lo que se envió",
+      "translation": "What was sent",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 6
     },
     "8e275505": {
       "source": "Rutas con parámetros",
+      "translation": "Routes with parameters",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 7
     },
     "8436da09": {
       "source": "Un flujo",
+      "translation": "A flow",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 8
     },
     "5d71ef26": {
       "source": "Dos personas a la vez",
+      "translation": "Two people at once",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 9
     },
     "9433032e": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 10
     },
     "dc78cf8b": {
       "source": "Páginas y flujos",
+      "translation": "Pages and flows",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 11
     },
     "62a8e796": {
       "source": "Un <0>.fudspec</0> de página abre una ruta por su URL, con su layout. Lo que nombra su fixture, un fichero de datos de prueba, es falso; lo demás es real. Uno de flujo recorre varias páginas contra el servidor de verdad, como lo haría un usuario.",
+      "translation": "A page <0>.fudspec</0> opens a route by its URL, with its layout. What its fixture names, a file of test data, is fake; everything else is real. A flow one walks through several pages against the real server, as a user would.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 12
     },
     "4096776e": {
       "source": "El <0>.fudspec</0> va junto a la ruta y empieza por <1>page</1> y la ruta tal como está en disco:",
+      "translation": "The <0>.fudspec</0> sits next to the route and starts with <1>page</1> and the route as it is on disk:",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 13
     },
-    "d2619be4": {
-      "source": "page /users\n\ncriterion lists-the-people\n  given\n    data two-people\n  then\n    count role:button/\"Delete\" 2\n    text role:row/~\"Ana\" \"ana@example.com\"\n\ncriterion searches-as-you-type\n  given\n    data two-people\n    answers finds-luis\n  when\n    type role:searchbox/\"Search by name\" \"lu\"\n  then\n    text role:listitem \"Luis\"\n    sent search q \"lu\"\n\ncriterion down-shows-the-error\n  given\n    data down\n  then\n    status 503",
+    "a998cf05": {
+      "source": "<0>fudic g spec /users</0> lo crea, con un fixture que ya trae una muestra de lo que devuelve su <1>load</1>.",
+      "translation": "<0>fudic g spec /users</0> creates it, with a fixture that already includes a sample of what its <1>load</1> returns.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 14
     },
-    "a998cf05": {
-      "source": "<0>fudic g spec /users</0> lo crea, con un fixture que ya trae una muestra de lo que devuelve su <1>load</1>.",
+    "8b34ab0c": {
+      "source": "<0><1>data</1></0> ocupa el lugar de <2>load</2>: <3>data two-people</3> pinta la página con esos datos. El layout sí se ejecuta, con ellos.",
+      "translation": "<0><1>data</1></0> takes the place of <2>load</2>: <3>data two-people</3> renders the page with that data. The layout does run, with it.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 15
     },
-    "cf8e4c9b": {
-      "source": "import type '{' Fixtures, Person '}' from \"fudic:routes/users\";\nimport '{' fails, later, redirects '}' from \"@fudic/spec\";\n\nconst ana: Person = '{' id: 1, name: \"Ana\", email: \"ana@example.com\", … '}';\nconst luis: Person = '{' id: 2, name: \"Luis\", email: \"luis@example.com\", … '}';\n\nexport default '{'\n  data: '{'\n    \"two-people\": '{' users: [ana, luis] '}',\n    down: fails(503, \"the database does not answer\"),\n    \"signed-out\": redirects(\"/sign-in\"),\n  '}',\n  calls: '{'\n    \"finds-luis\": '{' search: [luis] '}',\n    searching: '{' search: later.never() '}',\n  '}',\n'}' satisfies Fixtures;",
+    "ac65015f": {
+      "source": "<0><1>calls</1></0> da la respuesta de funciones de servidor sin ejecutarlas: con <2>answers finds-luis</2>, <3>search</3> devuelve <4>[luis]</4>. Las que no nombra se ejecutan de verdad.",
+      "translation": "<0><1>calls</1></0> supplies the response of server functions without running them: with <2>answers finds-luis</2>, <3>search</3> returns <4>[luis]</4>. The ones it does not name run for real.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 16
     },
-    "8b34ab0c": {
-      "source": "<0><1>data</1></0> ocupa el lugar de <2>load</2>: <3>data two-people</3> pinta la página con esos datos. El layout sí se ejecuta, con ellos.",
+    "41b94357": {
+      "source": "<0><1>fails</1></0>, <2><3>redirects</3></2> y <4><5>later</5></4> dicen cómo responden los datos o la función: con un error, con una redirección o tarde. <6>later.never()</6> no responde nunca, para comprobar lo que se ve mientras espera.",
+      "translation": "<0><1>fails</1></0>, <2><3>redirects</3></2> and <4><5>later</5></4> say how the data or the function responds: with an error, with a redirect or late. <6>later.never()</6> never responds, to check what is shown while waiting.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 17
     },
-    "ac65015f": {
-      "source": "<0><1>calls</1></0> da la respuesta de funciones de servidor sin ejecutarlas: con <2>answers finds-luis</2>, <3>search</3> devuelve <4>[luis]</4>. Las que no nombra se ejecutan de verdad.",
+    "0994798d": {
+      "source": "El fixture lleva el tipo que genera el <0>.fudapi</0> de la ruta. El editor marca unos datos que no son los de su <1>load</1> o una función que la página no puede llamar (<2>El contrato <3>.fudapi</3></2>).",
+      "translation": "The fixture carries the type the route's <0>.fudapi</0> generates. The editor flags data that is not what its <1>load</1> returns, or a function the page cannot call (<2>The <3>.fudapi</3> contract</2>).",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 18
     },
-    "41b94357": {
-      "source": "<0><1>fails</1></0>, <2><3>redirects</3></2> y <4><5>later</5></4> dicen cómo responden los datos o la función: con un error, con una redirección o tarde. <6>later.never()</6> no responde nunca, para comprobar lo que se ve mientras espera.",
+    "7d23b894": {
+      "source": "<0><1>sent search q \"lu\"</1></0>: la última llamada a <2>search</2> llevó <3>q</3> igual a <4>\"lu\"</4>.",
+      "translation": "<0><1>sent search q \"lu\"</1></0>: the last call to <2>search</2> carried <3>q</3> equal to <4>\"lu\"</4>.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 19
     },
-    "0994798d": {
-      "source": "El fixture lleva el tipo que genera el <0>.fudapi</0> de la ruta. El editor marca unos datos que no son los de su <1>load</1> o una función que la página no puede llamar (<2>El contrato <3>.fudapi</3></2>).",
+    "ef014f78": {
+      "source": "<0><1>called save 1</1></0>: <2>save</2> se llamó una vez, tanto si respondió el fixture como si se ejecutó de verdad.",
+      "translation": "<0><1>called save 1</1></0>: <2>save</2> was called once, whether the fixture answered or it actually ran.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 20
     },
-    "7d23b894": {
-      "source": "<0><1>sent search q \"lu\"</1></0>: la última llamada a <2>search</2> llevó <3>q</3> igual a <4>\"lu\"</4>.",
+    "a380963b": {
+      "source": "<0><1>status 503</1></0> y <2><3>url /sign-in</3></2>: el estado de la página y dónde acabó, también tras una redirección.",
+      "translation": "<0><1>status 503</1></0> and <2><3>url /sign-in</3></2>: the page's status and where it ended up, also after a redirect.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 21
     },
-    "ef014f78": {
-      "source": "<0><1>called save 1</1></0>: <2>save</2> se llamó una vez, tanto si respondió el fixture como si se ejecutó de verdad.",
+    "f78fe210": {
+      "source": "<0><1>not-reloaded</1></0>: el envío no recargó la página.",
+      "translation": "<0><1>not-reloaded</1></0>: the submission did not reload the page.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 22
     },
-    "a380963b": {
-      "source": "<0><1>status 503</1></0> y <2><3>url /sign-in</3></2>: el estado de la página y dónde acabó, también tras una redirección.",
+    "701119f2": {
+      "source": "Una ruta como <0>/blog/[slug]</0> se abre de dos formas: con <1>path</1> y uno de los valores de su <2>paths</2>, o con <3>url</3> y una URL cualquiera:",
+      "translation": "A route such as <0>/blog/[slug]</0> can be opened in two ways: with <1>path</1> and one of the values of its <2>paths</2>, or with <3>url</3> and any URL:",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 23
     },
-    "f78fe210": {
-      "source": "<0><1>not-reloaded</1></0>: el envío no recargó la página.",
+    "dcb0a2e0": {
+      "source": "Un flujo prueba lo que cruza varias páginas: entrar, crear algo y encontrarlo después. Vive en <0>src/flows</0> y lo crea <1>fudic g flow sign-up</1>. Aquí el servidor es el de verdad:",
+      "translation": "A flow tests what spans several pages: signing in, creating something and finding it afterwards. It lives in <0>src/flows</0> and <1>fudic g flow sign-up</1> creates it. Here the server is the real one:",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 24
     },
-    "701119f2": {
-      "source": "Una ruta como <0>/blog/[slug]</0> se abre de dos formas: con <1>path</1> y uno de los valores de su <2>paths</2>, o con <3>url</3> y una URL cualquiera:",
+    "a7c5c972": {
+      "source": "Su fixture solo cambia servicios: <0>services two-people</0> pone un almacén en memoria en lugar de la base de datos (<1>Otro servicio en las pruebas</1>). Cada criterio recibe su propia instancia, así que lo que crea uno no lo ve otro, y el orden de los criterios no importa.",
+      "translation": "Its fixture only replaces services: <0>services two-people</0> puts an in-memory store in place of the database (<1>A different service in tests</1>). Each criterion gets its own instance, so what one creates is not seen by another, and the order of the criteria does not matter.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 25
     },
-    "2db6a7e6": {
-      "source": "page /blog/[slug]\n\ncriterion unknown-slug\n  given\n    url /blog/not-there\n    data missing\n  then\n    text h1 \"Post not found\"",
+    "1a729fdd": {
+      "source": "Con <0>as</0>, los pasos que siguen los hace otra persona, con su navegador y sus cookies. Así se prueba que una persona no ve lo de otra:",
+      "translation": "With <0>as</0>, the steps that follow are performed by another person, with their own browser and cookies. That is how you test that one person does not see another's data:",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 26
     },
-    "dcb0a2e0": {
-      "source": "Un flujo prueba lo que cruza varias páginas: entrar, crear algo y encontrarlo después. Vive en <0>src/flows</0> y lo crea <1>fudic g flow sign-up</1>. Aquí el servidor es el de verdad:",
+    "6529b384": {
+      "source": "<0>as main</0> vuelve a la primera persona.",
+      "translation": "<0>as main</0> goes back to the first person.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 27
     },
-    "60c4ef34": {
-      "source": "flow sign-up\n\ncriterion created-user-is-found\n  given\n    services two-people\n    url /sign-in\n  when\n    type role:textbox/\"User\" \"ana\"\n    click role:button/\"Sign in\"\n    go /users/new\n    type role:textbox/\"Name\" \"Marta\"\n    click role:button/\"Create\"\n  then\n    text role:status/\"Sign-up\" \"Saved: Marta\"\n  when\n    go /users\n    type role:searchbox/\"Search by name\" \"mar\"\n  then\n    count role:listitem 1",
+    "d2ba1fc6": {
+      "source": "<0><1>cookie</1></0> en <2>given</2> pone una cookie antes de abrir, por ejemplo una sesión de verdad: <3>cookie session ana</3>.",
+      "translation": "<0><1>cookie</1></0> in <2>given</2> sets a cookie before opening, for example a real session: <3>cookie session ana</3>.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 28
     },
-    "a7c5c972": {
-      "source": "Su fixture solo cambia servicios: <0>services two-people</0> pone un almacén en memoria en lugar de la base de datos (<1>Otro servicio en las pruebas</1>). Cada criterio recibe su propia instancia, así que lo que crea uno no lo ve otro, y el orden de los criterios no importa.",
+    "cf2c4f4b": {
+      "source": "<0><1>offline</1></0> en <2>given</2> abre sin red, para probar el <3>Service Worker</3>; en <4>when</4>, <5>offline</5> y <6>online</6> cortan y devuelven la red a mitad del criterio.",
+      "translation": "<0><1>offline</1></0> in <2>given</2> opens without a network, to test the <3>Service Worker</3>; in <4>when</4>, <5>offline</5> and <6>online</6> cut and restore the network midway through the criterion.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 29
     },
-    "1a729fdd": {
-      "source": "Con <0>as</0>, los pasos que siguen los hace otra persona, con su navegador y sus cookies. Así se prueba que una persona no ve lo de otra:",
+    "7e8d3763": {
+      "source": "<0><1>fails(0, \"network\")</1></0> en un flujo simula que la llamada no llega: un fallo de red.",
+      "translation": "<0><1>fails(0, \"network\")</1></0> in a flow simulates a call that never arrives: a network failure.",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 30
     },
-    "6529b384": {
-      "source": "<0>as main</0> vuelve a la primera persona.",
+    "00487284": {
+      "source": "<0>Un fichero</0> se sube con <1>upload</1>. Un fixture devuelve uno con <2>file(\"./fixtures/people.csv\")</2>, y <3>downloaded \"people.csv\"</3> comprueba la descarga.",
+      "translation": "<0>A file</0> is uploaded with <1>upload</1>. A fixture returns one with <2>file(\"./fixtures/people.csv\")</2>, and <3>downloaded \"people.csv\"</3> checks the download.",
+      "where": "src/routes/docs/testing/pages-and-flows.fud",
+      "at": 31
+    },
+    "08f166f4": {
+      "source": "El workbench",
+      "translation": "The workbench",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 32
     },
-    "d2ba1fc6": {
-      "source": "<0><1>cookie</1></0> en <2>given</2> pone una cookie antes de abrir, por ejemplo una sesión de verdad: <3>cookie session ana</3>.",
+    "3136327a": {
+      "source": "Tests unitarios",
+      "translation": "Unit tests",
       "where": "src/routes/docs/testing/pages-and-flows.fud",
       "at": 33
-    },
-    "cf2c4f4b": {
-      "source": "<0><1>offline</1></0> en <2>given</2> abre sin red, para probar el <3>Service Worker</3>; en <4>when</4>, <5>offline</5> y <6>online</6> cortan y devuelven la red a mitad del criterio.",
-      "where": "src/routes/docs/testing/pages-and-flows.fud",
-      "at": 34
-    },
-    "7e8d3763": {
-      "source": "<0><1>fails(0, \"network\")</1></0> en un flujo simula que la llamada no llega: un fallo de red.",
-      "where": "src/routes/docs/testing/pages-and-flows.fud",
-      "at": 35
-    },
-    "00487284": {
-      "source": "<0>Un fichero</0> se sube con <1>upload</1>. Un fixture devuelve uno con <2>file(\"./fixtures/people.csv\")</2>, y <3>downloaded \"people.csv\"</3> comprueba la descarga.",
-      "where": "src/routes/docs/testing/pages-and-flows.fud",
-      "at": 36
     }
   }
 }

@@ -1,0 +1,268 @@
+{
+  "snippets/mcp.fud": {
+    "f694156d": {
+      "source": "Tú",
+      "translation": "You",
+      "where": "src/snippets/mcp.fud",
+      "at": 0
+    },
+    "35a2e278": {
+      "source": "Quiero una tienda",
+      "translation": "I want a shop",
+      "where": "src/snippets/mcp.fud",
+      "at": 1
+    },
+    "3b89f5c5": {
+      "source": "con un buscador",
+      "translation": "with a search box",
+      "where": "src/snippets/mcp.fud",
+      "at": 2
+    },
+    "5f42b7ec": {
+      "source": "apruebo",
+      "translation": "approved",
+      "where": "src/snippets/mcp.fud",
+      "at": 3
+    },
+    "432c2f69": {
+      "source": "El modelo",
+      "translation": "The model",
+      "where": "src/snippets/mcp.fud",
+      "at": 4
+    },
+    "a87e62ed": {
+      "source": "MCP",
+      "translation": "MCP",
+      "where": "src/snippets/mcp.fud",
+      "at": 5
+    },
+    "a50fe0c7": {
+      "source": "guía · fases",
+      "translation": "guide · phases",
+      "where": "src/snippets/mcp.fud",
+      "at": 6
+    },
+    "606b9715": {
+      "source": "compilador",
+      "translation": "compiler",
+      "where": "src/snippets/mcp.fud",
+      "at": 7
+    },
+    "e10bc433": {
+      "source": "shop/",
+      "translation": "shop/",
+      "where": "src/snippets/mcp.fud",
+      "at": 8
+    },
+    "31310dfe": {
+      "source": "Tu proyecto",
+      "translation": "Your project",
+      "where": "src/snippets/mcp.fud",
+      "at": 9
+    },
+    "ded9b293": {
+      "source": "Quiero una tienda con un botón,",
+      "translation": "I want a shop with a button,",
+      "where": "src/snippets/mcp.fud",
+      "at": 10
+    },
+    "d869a17c": {
+      "source": "una tarjeta y un buscador",
+      "translation": "a card and a search box",
+      "where": "src/snippets/mcp.fud",
+      "at": 11
+    },
+    "d1c03d92": {
+      "source": "¿Qué hace el botón",
+      "translation": "What should the button",
+      "where": "src/snippets/mcp.fud",
+      "at": 12
+    },
+    "9ce7c76b": {
+      "source": "cuando lo pulsas?",
+      "translation": "do when you click it?",
+      "where": "src/snippets/mcp.fud",
+      "at": 13
+    },
+    "ea98f228": {
+      "source": "propón tú",
+      "translation": "you suggest",
+      "where": "src/snippets/mcp.fud",
+      "at": 14
+    },
+    "9eca8927": {
+      "source": "una pieza",
+      "translation": "one piece",
+      "where": "src/snippets/mcp.fud",
+      "at": 15
+    },
+    "2bc44336": {
+      "source": "cada vez",
+      "translation": "at a time",
+      "where": "src/snippets/mcp.fud",
+      "at": 16
+    },
+    "e955d14d": {
+      "source": "Aa",
+      "translation": "Aa",
+      "where": "src/snippets/mcp.fud",
+      "at": 17
+    },
+    "efc22fc6": {
+      "source": "Inter Tight",
+      "translation": "Inter Tight",
+      "where": "src/snippets/mcp.fud",
+      "at": 18
+    },
+    "604d47fa": {
+      "source": "tokens.css",
+      "translation": "tokens.css",
+      "where": "src/snippets/mcp.fud",
+      "at": 19
+    },
+    "7ba9f8e2": {
+      "source": "ui-button.fudspec",
+      "translation": "ui-button.fudspec",
+      "where": "src/snippets/mcp.fud",
+      "at": 20
+    },
+    "e621aab4": {
+      "source": "se ve con su texto",
+      "translation": "shows its label",
+      "where": "src/snippets/mcp.fud",
+      "at": 21
+    },
+    "9f5a156c": {
+      "source": "avisa al pulsarlo",
+      "translation": "fires on click",
+      "where": "src/snippets/mcp.fud",
+      "at": 22
+    },
+    "13549d33": {
+      "source": "deshabilitado, no",
+      "translation": "disabled, no",
+      "where": "src/snippets/mcp.fud",
+      "at": 23
+    },
+    "8e1ea4e9": {
+      "source": "responde",
+      "translation": "response",
+      "where": "src/snippets/mcp.fud",
+      "at": 24
+    },
+    "d4c8c348": {
+      "source": "ui-button.test.ts",
+      "translation": "ui-button.test.ts",
+      "where": "src/snippets/mcp.fud",
+      "at": 25
+    },
+    "91a97b14": {
+      "source": "ui-button.fud",
+      "translation": "ui-button.fud",
+      "where": "src/snippets/mcp.fud",
+      "at": 26
+    },
+    "2f54b0d8": {
+      "source": "ui-button.md",
+      "translation": "ui-button.md",
+      "where": "src/snippets/mcp.fud",
+      "at": 27
+    },
+    "dafd08c9": {
+      "source": "todo pasa",
+      "translation": "all pass",
+      "where": "src/snippets/mcp.fud",
+      "at": 28
+    },
+    "d0fc58fd": {
+      "source": "Comprar",
+      "translation": "Buy",
+      "where": "src/snippets/mcp.fud",
+      "at": 29
+    },
+    "a20bf7fc": {
+      "source": "activado",
+      "translation": "enabled",
+      "where": "src/snippets/mcp.fud",
+      "at": 30
+    },
+    "8883f338": {
+      "source": "deshabilitado",
+      "translation": "disabled",
+      "where": "src/snippets/mcp.fud",
+      "at": 31
+    },
+    "893f952d": {
+      "source": "el botón, más grande",
+      "translation": "a bigger button",
+      "where": "src/snippets/mcp.fud",
+      "at": 32
+    },
+    "ac256246": {
+      "source": "botón",
+      "translation": "button",
+      "where": "src/snippets/mcp.fud",
+      "at": 33
+    },
+    "42e690cf": {
+      "source": "tarjeta",
+      "translation": "card",
+      "where": "src/snippets/mcp.fud",
+      "at": 34
+    },
+    "b256a558": {
+      "source": "buscador",
+      "translation": "search",
+      "where": "src/snippets/mcp.fud",
+      "at": 35
+    },
+    "1eea8f33": {
+      "source": "guía de tu versión",
+      "translation": "guide for your version",
+      "where": "src/snippets/mcp.fud",
+      "at": 36
+    },
+    "7c1010ac": {
+      "source": "✓ 0 errores",
+      "translation": "✓ 0 errors",
+      "where": "src/snippets/mcp.fud",
+      "at": 37
+    },
+    "7ab3bc2f": {
+      "source": "$ rm -rf",
+      "translation": "$ rm -rf",
+      "where": "src/snippets/mcp.fud",
+      "at": 38
+    },
+    "0803ad14": {
+      "source": "$ curl …",
+      "translation": "$ curl …",
+      "where": "src/snippets/mcp.fud",
+      "at": 39
+    },
+    "532d9762": {
+      "source": "no ejecuta",
+      "translation": "never runs",
+      "where": "src/snippets/mcp.fud",
+      "at": 40
+    },
+    "176bd65b": {
+      "source": "comandos",
+      "translation": "commands",
+      "where": "src/snippets/mcp.fud",
+      "at": 41
+    },
+    "3ff74dc1": {
+      "source": "el modelo",
+      "translation": "the model",
+      "where": "src/snippets/mcp.fud",
+      "at": 42
+    },
+    "72f30d73": {
+      "source": "fudic_status: siguiente paso",
+      "translation": "fudic_status: next step",
+      "where": "src/snippets/mcp.fud",
+      "at": 43
+    }
+  }
+}

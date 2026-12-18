@@ -492,69 +492,69 @@
       "where": "src/routes/docs/coming-from/vue.fud",
       "at": 81
     },
-    "172e088a": {
-      "source": "<script setup lang=\"ts\">\nimport '{' computed, ref '}' from \"vue\";\n\nconst '{' start = 0 '}' = defineProps<'{' start?: number '}'>();\nconst count = ref(start);\nconst many = computed(() => count.value >= 10);\n</script>\n\n<template>\n  <button type=\"button\" @click=\"count++\">+1</button>\n  <output>'{{' count '}}'</output>\n  <p v-if=\"many\">That is a lot.</p>\n</template>",
-      "translation": "<script setup lang=\"ts\">\nimport '{' computed, ref '}' from \"vue\";\n\nconst '{' start = 0 '}' = defineProps<'{' start?: number '}'>();\nconst count = ref(start);\nconst many = computed(() => count.value >= 10);\n</script>\n\n<template>\n  <button type=\"button\" @click=\"count++\">+1</button>\n  <output>'{{' count '}}'</output>\n  <p v-if=\"many\">That is a lot.</p>\n</template>",
-      "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 82
-    },
     "fef2e8aa": {
       "source": "En Fudic:",
       "translation": "En Fudic:",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 83
-    },
-    "5cbaabfb": {
-      "source": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
-      "translation": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
-      "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 84
+      "at": 82
     },
     "997b9412": {
       "source": "El <0><template></0> de Vue pasa a ser el tag del componente, que envuelve un <1><template shadowrootmode></1>. Se usa como <2><myapp-counter .start=10></2>.",
       "translation": "El <0><template></0> de Vue pasa a ser el tag del componente, que envuelve un <1><template shadowrootmode></1>. Se usa como <2><myapp-counter .start=10></2>.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 85
+      "at": 83
     },
     "bef18dc8": {
       "source": "El handler es una función del <0>@code</0>. Un <1>count++</1> en la plantilla no cabe, porque un signal se escribe con <2>set</2>.",
       "translation": "El handler es una función del <0>@code</0>. Un <1>count++</1> en la plantilla no cabe, porque un signal se escribe con <2>set</2>.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 86
+      "at": 84
     },
     "0df986c1": {
       "source": "El servidor envía el contador ya pintado, con su número. El código del botón llega cuando el contador entra en pantalla.",
       "translation": "El servidor envía el contador ya pintado, con su número. El código del botón llega cuando el contador entra en pantalla.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 87
+      "at": 85
     },
     "2b89abc4": {
       "source": "<0>Si tu app es una sola pantalla con mucho estado en el cliente</0>, como un editor que nunca cambia de página. El fuerte de Fudic son las páginas que llegan pintadas del servidor.",
       "translation": "<0>Si tu app es una sola pantalla con mucho estado en el cliente</0>, como un editor que nunca cambia de página. El fuerte de Fudic son las páginas que llegan pintadas del servidor.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 88
+      "at": 86
     },
     "424ca301": {
       "source": "<0>Si tu interfaz descansa en una librería de componentes de Vue</0>, como Vuetify. En Fudic tendrías que escribir esos componentes.",
       "translation": "<0>Si tu interfaz descansa en una librería de componentes de Vue</0>, como Vuetify. En Fudic tendrías que escribir esos componentes.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 89
+      "at": 87
     },
     "2ce615c8": {
       "source": "<0>Usar shadow DOM</0>: lo que hace el papel de <1>scoped</1>.",
       "translation": "<0>Usar shadow DOM</0>: lo que hace el papel de <1>scoped</1>.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 90
+      "at": 88
     },
     "9d63d0d1": {
       "source": "<0>Using templates and slots</0>: los slots del estándar, en los que se inspiran los de Vue.",
       "translation": "<0>Using templates and slots</0>: los slots del estándar, en los que se inspiran los de Vue.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 91
+      "at": 89
     },
     "3429a489": {
       "source": "<0><1>::part()</1></0>: dar estilo a un componente desde fuera, sin <2>:deep()</2>.",
       "translation": "<0><1>::part()</1></0>: dar estilo a un componente desde fuera, sin <2>:deep()</2>.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 90
+    },
+    "23a74d62": {
+      "source": "Vienes de Angular",
+      "translation": "Vienes de Angular",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 91
+    },
+    "a8554d51": {
+      "source": "Vienes de Web Components",
+      "translation": "Vienes de Web Components",
       "where": "src/routes/docs/coming-from/vue.fud",
       "at": 92
     }

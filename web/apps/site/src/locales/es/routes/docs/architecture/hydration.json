@@ -263,6 +263,18 @@
       "translation": "<0><1>fetchpriority</1></0>: la prioridad baja de una precarga.",
       "where": "src/routes/docs/architecture/hydration.fud",
       "at": 43
+    },
+    "aa63c561": {
+      "source": "Dónde se pinta",
+      "translation": "Dónde se pinta",
+      "where": "src/routes/docs/architecture/hydration.fud",
+      "at": 44
+    },
+    "792690a8": {
+      "source": "La frontera con el servidor",
+      "translation": "La frontera con el servidor",
+      "where": "src/routes/docs/architecture/hydration.fud",
+      "at": 45
     }
   }
 }

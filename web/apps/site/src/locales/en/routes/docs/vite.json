@@ -2,168 +2,195 @@
   "routes/docs/vite.fud": {
     "299aad72": {
       "source": "El plugin de Vite · Fudic",
+      "translation": "The Vite plugin · Fudic",
       "where": "src/routes/docs/vite.fud",
       "at": 0
     },
     "e888202c": {
       "source": "@fudic/vite: Vite sirve y empaqueta, Fudic compila los .fud. Sin opciones basta; con ellas se cambia la carpeta de rutas, el modo por defecto o el prerender.",
+      "translation": "@fudic/vite: Vite serves and bundles, Fudic compiles the .fud files. It works with no options; with them you change the routes folder, the default mode or the prerender.",
       "where": "src/routes/docs/vite.fud",
       "at": 1
     },
     "082a96b3": {
       "source": "Vite sirve y empaqueta, Fudic compila los .fud.",
+      "translation": "Vite serves and bundles, Fudic compiles the .fud files.",
       "where": "src/routes/docs/vite.fud",
       "at": 2
     },
     "163f13e1": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/vite.fud",
       "at": 3
     },
     "b013576e": {
       "source": "Vite sirve, Fudic compila",
+      "translation": "Vite serves, Fudic compiles",
       "where": "src/routes/docs/vite.fud",
       "at": 4
     },
     "64653e62": {
       "source": "Lo que lee de Vite",
+      "translation": "What it reads from Vite",
       "where": "src/routes/docs/vite.fud",
       "at": 5
     },
     "698a378d": {
       "source": "Las opciones",
+      "translation": "The options",
       "where": "src/routes/docs/vite.fud",
       "at": 6
     },
     "fbfec72e": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/vite.fud",
       "at": 7
     },
     "1713acc8": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/vite.fud",
       "at": 8
     },
     "d27f997f": {
       "source": "El plugin",
+      "translation": "The plugin",
       "where": "src/routes/docs/vite.fud",
       "at": 9
     },
     "45d1fc2a": {
       "source": "<0>Vite</0> es el servidor de desarrollo y el empaquetador de una app de Fudic. <1>@fudic/vite</1> es el plugin que le enseña los <2>.fud</2>: los compila, encuentra las rutas, prerenderiza las páginas y construye el servidor y el Service Worker.",
+      "translation": "<0>Vite</0> is the development server and the bundler of a Fudic app. <1>@fudic/vite</1> is the plugin that teaches it about <2>.fud</2> files: it compiles them, finds the routes, prerenders the pages, and builds the server and the Service Worker.",
       "where": "src/routes/docs/vite.fud",
       "at": 10
     },
     "a6caba81": {
       "source": "<0>fudic new</0> deja este <1>vite.config.ts</1>, y no hace falta nada más:",
+      "translation": "<0>fudic new</0> leaves you this <1>vite.config.ts</1>, and nothing more is needed:",
       "where": "src/routes/docs/vite.fud",
       "at": 11
     },
-    "de026f8c": {
-      "source": "import '{' defineConfig '}' from \"vite\";\nimport '{' fudic '}' from \"@fudic/vite\";\n\nexport default defineConfig('{'\n  plugins: [fudic()],\n'}');",
+    "0b037f09": {
+      "source": "Vite nunca lee un <0>.fud</0>: lo hace el compilador de Fudic. A Vite le llega JavaScript estándar, que resuelve, empaqueta y nombra con un hash como cualquier otro módulo. Por eso los demás plugins de Vite siguen funcionando.",
+      "translation": "Vite never reads a <0>.fud</0>: Fudic''s compiler does. What reaches Vite is standard JavaScript, which it resolves, bundles and names with a hash like any other module. That is why other Vite plugins keep working.",
       "where": "src/routes/docs/vite.fud",
       "at": 12
     },
-    "0b037f09": {
-      "source": "Vite nunca lee un <0>.fud</0>: lo hace el compilador de Fudic. A Vite le llega JavaScript estándar, que resuelve, empaqueta y nombra con un hash como cualquier otro módulo. Por eso los demás plugins de Vite siguen funcionando.",
+    "2506a852": {
+      "source": "Lo que ya se configura en Vite no se repite en las opciones de Fudic. El plugin lee estos campos de la configuración de Vite:",
+      "translation": "What is already configured in Vite isn''t repeated in Fudic''s options. The plugin reads these fields from the Vite configuration:",
       "where": "src/routes/docs/vite.fud",
       "at": 13
     },
-    "2506a852": {
-      "source": "Lo que ya se configura en Vite no se repite en las opciones de Fudic. El plugin lee estos campos de la configuración de Vite:",
+    "5031cfea": {
+      "source": "<0><1>base</1></0>: la URL bajo la que se sirve la app. Llega a cada enlace, a cada fichero y al Service Worker.",
+      "translation": "<0><1>base</1></0>: the URL the app is served under. It reaches every link, every file and the Service Worker.",
       "where": "src/routes/docs/vite.fud",
       "at": 14
     },
-    "5031cfea": {
-      "source": "<0><1>base</1></0>: la URL bajo la que se sirve la app. Llega a cada enlace, a cada fichero y al Service Worker.",
+    "0ff07b64": {
+      "source": "<0><1>build.outDir</1></0>: dónde se escribe el build, <2>dist</2> por defecto.",
+      "translation": "<0><1>build.outDir</1></0>: where the build is written, <2>dist</2> by default.",
       "where": "src/routes/docs/vite.fud",
       "at": 15
     },
-    "0ff07b64": {
-      "source": "<0><1>build.outDir</1></0>: dónde se escribe el build, <2>dist</2> por defecto.",
+    "48fa6e75": {
+      "source": "<0><1>build.sourcemap</1> y <2>build.minify</2></0>: valen también para el Service Worker, que tiene su propio build.",
+      "translation": "<0><1>build.sourcemap</1> and <2>build.minify</2></0>: they apply to the Service Worker too, which has its own build.",
       "where": "src/routes/docs/vite.fud",
       "at": 16
     },
-    "48fa6e75": {
-      "source": "<0><1>build.sourcemap</1> y <2>build.minify</2></0>: valen también para el Service Worker, que tiene su propio build.",
+    "146d62a7": {
+      "source": "<0><1>build.target</1></0>: si no lo pones, sale de tu Baseline (<2>El <3>build.target</3> de Vite</2>).",
+      "translation": "<0><1>build.target</1></0>: if you don''t set it, it comes from your Baseline (<2>Vite''s <3>build.target</3></2>).",
       "where": "src/routes/docs/vite.fud",
       "at": 17
     },
-    "146d62a7": {
-      "source": "<0><1>build.target</1></0>: si no lo pones, sale de tu Baseline (<2>El <3>build.target</3> de Vite</2>).",
+    "9b20b5cb": {
+      "source": "Una app servida bajo <0>/admin/</0>:",
+      "translation": "An app served under <0>/admin/</0>:",
       "where": "src/routes/docs/vite.fud",
       "at": 18
     },
-    "9b20b5cb": {
-      "source": "Una app servida bajo <0>/admin/</0>:",
+    "7a6e454a": {
+      "source": "<0>fudic dev</0> lee ese <1>base</1> para servir cada app del workspace en su sitio, una en <2>/</2> y otra en <3>/admin/</3>, en el mismo puerto.",
+      "translation": "<0>fudic dev</0> reads that <1>base</1> to serve each app of the workspace in its place, one at <2>/</2> and another at <3>/admin/</3>, on the same port.",
       "where": "src/routes/docs/vite.fud",
       "at": 19
     },
-    "e8455a97": {
-      "source": "export default defineConfig('{'\n  base: \"/admin/\",\n  plugins: [fudic()],\n'}');",
+    "d9031d7a": {
+      "source": "<0><1>routesDir</1></0>: la carpeta de las páginas, relativa al proyecto. Por defecto, <2>src/routes</2> (<3>Rutas por carpetas</3>).",
+      "translation": "<0><1>routesDir</1></0>: the folder of the pages, relative to the project. By default, <2>src/routes</2> (<3>Folder-based routes</3>).",
       "where": "src/routes/docs/vite.fud",
       "at": 20
     },
-    "7a6e454a": {
-      "source": "<0>fudic dev</0> lee ese <1>base</1> para servir cada app del workspace en su sitio, una en <2>/</2> y otra en <3>/admin/</3>, en el mismo puerto.",
+    "cf50be70": {
+      "source": "<0><1>prerender</1></0>: con <2>false</2>, el build no escribe ninguna página. Las que serían <3>ssg</3> se pintan cuando alguien las pide, y el build acaba antes. Por defecto, <4>true</4>.",
+      "translation": "<0><1>prerender</1></0>: with <2>false</2>, the build writes no pages. The ones that would be <3>ssg</3> are rendered when someone requests them, and the build finishes sooner. Default: <4>true</4>.",
       "where": "src/routes/docs/vite.fud",
       "at": 21
     },
-    "65bc55bf": {
-      "source": "fudic('{'\n  routesDir: \"pages\",\n  prerender: true,\n  paramFallback: \"notFound\",\n  defaults: '{'\n    \"/admin\": '{' mode: \"ssr\" '}',\n    \"/drafts/:id\": '{' mode: \"exclude\" '}',\n  '}',\n'}')",
+    "47ea2b27": {
+      "source": "<0><1>paramFallback</1></0>: qué pasa cuando la URL trae un valor de parámetro que <2>paths</2> no dio. Con <3>\"lazy\"</3>, por defecto, la página se pinta cuando alguien la pide. Con <4>\"notFound\"</4>, responde la página de error con un <5>404</5> (<6>Los modos</6>).",
+      "translation": "<0><1>paramFallback</1></0>: what happens when the URL carries a parameter value that <2>paths</2> didn''t provide. With <3>\"lazy\"</3>, the default, the page is rendered when someone requests it. With <4>\"notFound\"</4>, the error page responds with a <5>404</5> (<6>The modes</6>).",
       "where": "src/routes/docs/vite.fud",
       "at": 22
     },
-    "d9031d7a": {
-      "source": "<0><1>routesDir</1></0>: la carpeta de las páginas, relativa al proyecto. Por defecto, <2>src/routes</2> (<3>Rutas por carpetas</3>).",
+    "b527c6c5": {
+      "source": "<0><1>defaults</1></0>: el modo que reciben, según su patrón, las rutas que no declaran ninguno. Además de <2>ssg</2>, <3>ssr</3> y <4>sw</4>, admite <5>exclude</5>, que deja la ruta fuera del build.",
+      "translation": "<0><1>defaults</1></0>: the mode that routes get, by pattern, when they declare none. Besides <2>ssg</2>, <3>ssr</3> and <4>sw</4>, it accepts <5>exclude</5>, which leaves the route out of the build.",
       "where": "src/routes/docs/vite.fud",
       "at": 23
     },
-    "cf50be70": {
-      "source": "<0><1>prerender</1></0>: con <2>false</2>, el build no escribe ninguna página. Las que serían <3>ssg</3> se pintan cuando alguien las pide, y el build acaba antes. Por defecto, <4>true</4>.",
+    "c5bdccae": {
+      "source": "<0>defaults</0> no manda sobre la página: si su <1>.fudapi</1> declara un modo en la línea de <2>load</2>, gana ese (<3>Cuándo se pinta: los modos</3>). Sirve para fijar el modo de un grupo de rutas sin tocarlas una a una.",
+      "translation": "<0>defaults</0> doesn''t override the page: if its <1>.fudapi</1> declares a mode on the <2>load</2> line, that one wins (<3>When it renders: the modes</3>). It is useful for setting the mode of a group of routes without touching them one by one.",
       "where": "src/routes/docs/vite.fud",
       "at": 24
     },
-    "47ea2b27": {
-      "source": "<0><1>paramFallback</1></0>: qué pasa cuando la URL trae un valor de parámetro que <2>paths</2> no dio. Con <3>\"lazy\"</3>, por defecto, la página se pinta cuando alguien la pide. Con <4>\"notFound\"</4>, responde la página de error con un <5>404</5> (<6>Los modos</6>).",
+    "4b150ddf": {
+      "source": "<0><1>manifestUrl</1></0>: dónde se publica el manifiesto de rutas. Por defecto, <2>fudic-routes.json</2> bajo el <3>base</3>. Tiene que ser absoluta, porque la página y el Service Worker la leen desde sitios distintos (<4><5>FUD0365</5></4>).",
+      "translation": "<0><1>manifestUrl</1></0>: where the route manifest is published. By default, <2>fudic-routes.json</2> under the <3>base</3>. It has to be absolute, because the page and the Service Worker read it from different places (<4><5>FUD0365</5></4>).",
       "where": "src/routes/docs/vite.fud",
       "at": 25
     },
-    "b527c6c5": {
-      "source": "<0><1>defaults</1></0>: el modo que reciben, según su patrón, las rutas que no declaran ninguno. Además de <2>ssg</2>, <3>ssr</3> y <4>sw</4>, admite <5>exclude</5>, que deja la ruta fuera del build.",
+    "1ad2e8d9": {
+      "source": "<0><1>sw: false</1></0> construye la app sin Service Worker, como si no tuviera <2>sw.json</2>. Sirve para comparar las dos formas de la misma app: haces un build con Service Worker y otro sin él. Para que el segundo no pise el servidor del primero, dale otra carpeta con <3><4>edgeDir</4></3>, que por defecto es <5>.fudic/edge</5>.",
+      "translation": "<0><1>sw: false</1></0> builds the app without a Service Worker, as if it had no <2>sw.json</2>. It is useful for comparing the two forms of the same app: you make one build with a Service Worker and another without. So that the second doesn''t overwrite the first one''s server, give it another folder with <3><4>edgeDir</4></3>, which is <5>.fudic/edge</5> by default.",
       "where": "src/routes/docs/vite.fud",
       "at": 26
     },
-    "c5bdccae": {
-      "source": "<0>defaults</0> no manda sobre la página: si su <1>.fudapi</1> declara un modo en la línea de <2>load</2>, gana ese (<3>Cuándo se pinta: los modos</3>). Sirve para fijar el modo de un grupo de rutas sin tocarlas una a una.",
+    "bb621ceb": {
+      "source": "Una ruta que declara su modo y además está en <0>defaults</0> da un aviso, <1><2>FUD0397</2></1>: la entrada de <3>defaults</3> no hace nada.",
+      "translation": "A route that declares its mode and is also in <0>defaults</0> gives a warning, <1><2>FUD0397</2></1>: the <3>defaults</3> entry does nothing.",
       "where": "src/routes/docs/vite.fud",
       "at": 27
     },
-    "4b150ddf": {
-      "source": "<0><1>manifestUrl</1></0>: dónde se publica el manifiesto de rutas. Por defecto, <2>fudic-routes.json</2> bajo el <3>base</3>. Tiene que ser absoluta, porque la página y el Service Worker la leen desde sitios distintos (<4><5>FUD0365</5></4>).",
+    "409b7f73": {
+      "source": "<0>Módulos de JavaScript</0>: lo que Vite recibe de cada <1>.fud</1>.",
+      "translation": "<0>JavaScript modules</0>: what Vite receives from each <1>.fud</1>.",
       "where": "src/routes/docs/vite.fud",
       "at": 28
     },
-    "1ad2e8d9": {
-      "source": "<0><1>sw: false</1></0> construye la app sin Service Worker, como si no tuviera <2>sw.json</2>. Sirve para comparar las dos formas de la misma app: haces un build con Service Worker y otro sin él. Para que el segundo no pise el servidor del primero, dale otra carpeta con <3><4>edgeDir</4></3>, que por defecto es <5>.fudic/edge</5>.",
+    "ceda8b2c": {
+      "source": "<0><1><base></1></0>: el elemento estándar para la URL base de un documento. El <2>base</2> de Vite no lo usa: reescribe cada URL en el build.",
+      "translation": "<0><1><base></1></0>: the standard element for a document''s base URL. Vite''s <2>base</2> doesn''t use it: it rewrites every URL in the build.",
       "where": "src/routes/docs/vite.fud",
       "at": 29
     },
-    "bb621ceb": {
-      "source": "Una ruta que declara su modo y además está en <0>defaults</0> da un aviso, <1><2>FUD0397</2></1>: la entrada de <3>defaults</3> no hace nada.",
+    "bc9e4dd7": {
+      "source": "Lo que genera Fudic",
+      "translation": "What Fudic generates",
       "where": "src/routes/docs/vite.fud",
       "at": 30
     },
-    "409b7f73": {
-      "source": "<0>Módulos de JavaScript</0>: lo que Vite recibe de cada <1>.fud</1>.",
+    "b1d3f366": {
+      "source": "En desarrollo",
+      "translation": "In development",
       "where": "src/routes/docs/vite.fud",
       "at": 31
-    },
-    "ceda8b2c": {
-      "source": "<0><1><base></1></0>: el elemento estándar para la URL base de un documento. El <2>base</2> de Vite no lo usa: reescribe cada URL en el build.",
-      "where": "src/routes/docs/vite.fud",
-      "at": 32
     }
   }
 }

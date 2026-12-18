@@ -2,183 +2,207 @@
   "routes/docs/cli/deploy.fud": {
     "21975655": {
       "source": "fudic deploy · Fudic",
+      "translation": "fudic deploy · Fudic",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 0
     },
-    "32517318": {
-      "source": "'{'\n  \"groups\": [\n    '{'\n      \"group\": \"basic\",\n      \"target\": \"cloudflare\",\n      \"connector\": '{'\n        \"name\": \"@fudic/cloudflare\",\n        \"version\": \"0.0.1\"\n      '}',\n      \"urls\": [],\n      \"diagnostics\": []\n    '}'\n  ]\n'}'",
-      "where": "src/routes/docs/cli/deploy.fud",
-      "at": 27
-    },
     "7c0f5d58": {
       "source": "fudic deploy construye, prepara y publica cada app con deploy en fudic.json, con el conector de su destino. Con --dry-run hace todo menos publicar.",
+      "translation": "fudic deploy builds, prepares and deploys each app that has deploy in fudic.json, using the connector of its target. With --dry-run it does everything except deploy.",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 1
     },
     "8687ef88": {
       "source": "fudic deploy construye, prepara y publica cada app con deploy en fudic.json, con el conector de su destino.",
+      "translation": "fudic deploy builds, prepares and deploys each app that has deploy in fudic.json, using the connector of its target.",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 2
     },
     "2c58809d": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 3
     },
     "7afe1dde": {
       "source": "Opciones",
+      "translation": "Options",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 4
     },
     "c3fb173c": {
       "source": "Ejemplos",
+      "translation": "Examples",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 5
     },
     "0b62b936": {
       "source": "Lo que dice",
+      "translation": "What it prints",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 6
     },
     "c06cd75c": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 7
     },
     "a349f278": {
       "source": "En la guía",
+      "translation": "In the guide",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 8
     },
     "08698b58": {
       "source": "fudic deploy",
+      "translation": "fudic deploy",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 9
     },
     "270d5ce2": {
       "source": "Construye, prepara y publica cada app con <0>deploy</0> en su <1>fudic.json</1>, con el conector de su destino. Desde la raíz de un workspace, publica todos los grupos.",
+      "translation": "Builds, prepares and deploys each app that has <0>deploy</0> in its <1>fudic.json</1>, using the connector of its target. From the root of a workspace, it deploys all the groups.",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 10
     },
     "b2eeddcd": {
       "source": "Opción",
+      "translation": "Option",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 11
     },
     "772d189e": {
       "source": "Qué hace",
+      "translation": "What it does",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 12
     },
     "f9cdbdf9": {
       "source": "--project <name>",
+      "translation": "--project <name>",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 13
     },
     "f74378a5": {
       "source": "El grupo de esa app, entero.",
+      "translation": "The whole group of that app.",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 14
     },
     "51d55c90": {
       "source": "--env <name>",
+      "translation": "--env <name>",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 15
     },
     "301614c7": {
       "source": "Publica en ese entorno de la plataforma en vez de en el de por defecto. En Cloudflare, uno que declare el fichero de Wrangler.",
+      "translation": "Deploys to that environment of the platform instead of the default one. On Cloudflare, one that the Wrangler file declares.",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 16
     },
     "b0e9caca": {
       "source": "--dry-run",
+      "translation": "--dry-run",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 17
     },
     "38e1f9f7": {
       "source": "Hace todo menos publicar, y dice qué publicaría.",
+      "translation": "Does everything except deploy, and tells you what it would deploy.",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 18
     },
     "97d933e5": {
       "source": "--json",
+      "translation": "--json",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 19
     },
     "f1bb6b05": {
       "source": "Escribe en la salida estándar solo el resultado, en JSON. Todo lo demás, el build incluido, va a la salida de errores.",
+      "translation": "Writes only the result to the standard output, as JSON. Everything else, the build included, goes to the error output.",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 20
     },
     "afc40d47": {
       "source": "Sirven además <0>--cwd</0> y <1>--help</1>, explicadas en <2>Opciones de todos los comandos</2>.",
+      "translation": "<0>--cwd</0> and <1>--help</1> also work, as explained in <2>Options of every command</2>.",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 21
     },
-    "1e41def4": {
-      "source": "fudic deploy\nfudic deploy --dry-run\nfudic deploy --project admin\nfudic deploy --env staging\nfudic deploy --json > deployed.json",
+    "415eb802": {
+      "source": "Cada grupo sale con su conector y su versión, sus <0>base</0> y lo que publicaría. Sin <1>--dry-run</1>, la plataforma publica, y cada grupo dice sus URLs, la versión publicada y el comando que la deshace. Con <2>--env</2>, el entorno va junto al grupo:",
+      "translation": "Each group is listed with its connector and its version, its <0>base</0> values and what it would deploy. Without <1>--dry-run</1>, the platform deploys, and each group prints its URLs, the deployed version and the command that undoes it. With <2>--env</2>, the environment appears next to the group:",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 22
     },
-    "eb5613d7": {
-      "source": "fudic deploy --dry-run\n…\nfudic build · 1 project · 1 passed · 11.7 s\n  prepared basic with cloudflare (@fudic/cloudflare 0.0.1) · / · .fudic/cloudflare/basic\n\n▸ basic  would publish to cloudflare (@fudic/cloudflare 0.0.1)\n  Worker \"basic\": / · 461 files · uploads in R2 \"basic-uploads\"\n  nothing published: wrangler deploy --config .fudic/cloudflare/basic/wrangler.json",
+    "7eb8df8e": {
+      "source": "Con <0>--json</0>, la salida estándar es solo esto:",
+      "translation": "With <0>--json</0>, the standard output is only this:",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 23
     },
-    "415eb802": {
-      "source": "Cada grupo sale con su conector y su versión, sus <0>base</0> y lo que publicaría. Sin <1>--dry-run</1>, la plataforma publica, y cada grupo dice sus URLs, la versión publicada y el comando que la deshace. Con <2>--env</2>, el entorno va junto al grupo:",
+    "1969072c": {
+      "source": "Cada grupo lleva además <0>env</0> si se publicó en un entorno, y <1>version</1> y <2>undo</2> si el conector los dio. Si se detiene antes de publicar, por un build que falla o nada que publicar, escribe <3>'{' \"groups\": [] '}'</3> y sale con 1.",
+      "translation": "Each group also carries <0>env</0> if it was deployed to an environment, and <1>version</1> and <2>undo</2> if the connector provided them. If it stops before deploying, because a build fails or there is nothing to deploy, it writes <3>'{' \"groups\": [] '}'</3> and exits with 1.",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 24
     },
-    "e39d1fe5": {
-      "source": "▸ basic (staging)  would publish to cloudflare (@fudic/cloudflare 0.0.1)\n  Worker \"basic-staging\": / · 461 files · uploads in R2 \"basic-uploads-staging\"\n  nothing published: wrangler deploy --config .fudic/cloudflare/basic/wrangler.json --env staging",
+    "366e783c": {
+      "source": "La sesión es la de la plataforma. En Cloudflare, la de Wrangler: <0>npx wrangler login</0>, o <1>CLOUDFLARE_API_TOKEN</1> en CI.",
+      "translation": "The session is the platform''s. On Cloudflare, Wrangler''s: <0>npx wrangler login</0>, or <1>CLOUDFLARE_API_TOKEN</1> in CI.",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 25
     },
-    "7eb8df8e": {
-      "source": "Con <0>--json</0>, la salida estándar es solo esto:",
+    "6cd406c6": {
+      "source": "Sin ninguna app con <0>deploy</0>, o con <1>\"target\": \"static\"</1>, termina con <2><3>FUD1610</3></2> y sale con 1.",
+      "translation": "With no app that has <0>deploy</0>, or with <1>\"target\": \"static\"</1>, it ends with <2><3>FUD1610</3></2> and exits with 1.",
       "where": "src/routes/docs/cli/deploy.fud",
       "at": 26
     },
-    "1969072c": {
-      "source": "Cada grupo lleva además <0>env</0> si se publicó en un entorno, y <1>version</1> y <2>undo</2> si el conector los dio. Si se detiene antes de publicar, por un build que falla o nada que publicar, escribe <3>'{' \"groups\": [] '}'</3> y sale con 1.",
-      "where": "src/routes/docs/cli/deploy.fud",
-      "at": 28
-    },
-    "366e783c": {
-      "source": "La sesión es la de la plataforma. En Cloudflare, la de Wrangler: <0>npx wrangler login</0>, o <1>CLOUDFLARE_API_TOKEN</1> en CI.",
-      "where": "src/routes/docs/cli/deploy.fud",
-      "at": 29
-    },
-    "6cd406c6": {
-      "source": "Sin ninguna app con <0>deploy</0>, o con <1>\"target\": \"static\"</1>, termina con <2><3>FUD1610</3></2> y sale con 1.",
-      "where": "src/routes/docs/cli/deploy.fud",
-      "at": 30
-    },
     "0df9b8a5": {
       "source": "Si el build o la preparación fallan, no publica nada.",
+      "translation": "If the build or the preparation fails, it deploys nothing.",
       "where": "src/routes/docs/cli/deploy.fud",
-      "at": 31
+      "at": 27
     },
     "6b3c6f09": {
       "source": "Un entorno que el fichero de Wrangler no declara es <0><1>FUD1631</1></0>: <2>environment \"nope\" is not declared in wrangler.jsonc: it declares staging</2>.",
+      "translation": "An environment that the Wrangler file does not declare is <0><1>FUD1631</1></0>: <2>environment \"nope\" is not declared in wrangler.jsonc: it declares staging</2>.",
       "where": "src/routes/docs/cli/deploy.fud",
-      "at": 32
+      "at": 28
     },
     "53c025c5": {
       "source": "Un conector escrito para otra versión del contrato es <0><1>FUD1630</1></0>.",
+      "translation": "A connector written for another version of the contract is <0><1>FUD1630</1></0>.",
       "where": "src/routes/docs/cli/deploy.fud",
-      "at": 33
+      "at": 29
     },
     "c7f18f49": {
       "source": "<0>Publicar una app</0>: qué sirve el host, qué el servidor, y los grupos.",
+      "translation": "<0>Deploying an app</0>: what the host serves, what the server serves, and the groups.",
       "where": "src/routes/docs/cli/deploy.fud",
-      "at": 34
+      "at": 30
     },
     "148712a4": {
       "source": "<0>Cloudflare</0>: el conector y su configuración.",
+      "translation": "<0>Cloudflare</0>: the connector and its configuration.",
       "where": "src/routes/docs/cli/deploy.fud",
-      "at": 35
+      "at": 31
+    },
+    "8070c315": {
+      "source": "fudic build",
+      "translation": "fudic build",
+      "where": "src/routes/docs/cli/deploy.fud",
+      "at": 32
+    },
+    "902aad25": {
+      "source": "fudic test",
+      "translation": "fudic test",
+      "where": "src/routes/docs/cli/deploy.fud",
+      "at": 33
     }
   }
 }

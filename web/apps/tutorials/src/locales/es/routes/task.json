@@ -1,0 +1,268 @@
+{
+  "routes/task.fud": {
+    "23218036": {
+      "source": "La vista no ha cambiado nada a mano: lee la tarea, y la tarea avisa cuando cambia. Lo que se lee de una tarea:",
+      "translation": "La vista no ha cambiado nada a mano: lee la tarea, y la tarea avisa cuando cambia. Lo que se lee de una tarea:",
+      "where": "src/routes/task.fud",
+      "at": 26
+    },
+    "55033347": {
+      "source": "El estado de una llamada con task · Tutoriales de Fudic",
+      "translation": "El estado de una llamada con task · Tutoriales de Fudic",
+      "where": "src/routes/task.fud",
+      "at": 0
+    },
+    "b88f8889": {
+      "source": "Envuelve una función de servidor de Fudic con task y pinta, sin try ni variables de estado, si la llamada está en marcha, su último valor y su error, con los cambios en fila.",
+      "translation": "Envuelve una función de servidor de Fudic con task y pinta, sin try ni variables de estado, si la llamada está en marcha, su último valor y su error, con los cambios en fila.",
+      "where": "src/routes/task.fud",
+      "at": 1
+    },
+    "5ccb4fd1": {
+      "source": "En marcha, valor y error de una función de servidor, como signals.",
+      "translation": "En marcha, valor y error de una función de servidor, como signals.",
+      "where": "src/routes/task.fud",
+      "at": 2
+    },
+    "7cc2e310": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/task.fud",
+      "at": 3
+    },
+    "fa18f904": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/task.fud",
+      "at": 4
+    },
+    "018195e1": {
+      "source": "1. Crea la app y su contrato",
+      "translation": "1. Crea la app y su contrato",
+      "where": "src/routes/task.fud",
+      "at": 5
+    },
+    "608ebd66": {
+      "source": "2. Una función que tarda",
+      "translation": "2. Una función que tarda",
+      "where": "src/routes/task.fud",
+      "at": 6
+    },
+    "d8ccb48f": {
+      "source": "3. Llámala con task",
+      "translation": "3. Llámala con task",
+      "where": "src/routes/task.fud",
+      "at": 7
+    },
+    "2911481c": {
+      "source": "4. El error, sin try",
+      "translation": "4. El error, sin try",
+      "where": "src/routes/task.fud",
+      "at": 8
+    },
+    "3ea3828a": {
+      "source": "5. Dos clics seguidos",
+      "translation": "5. Dos clics seguidos",
+      "where": "src/routes/task.fud",
+      "at": 9
+    },
+    "c104e24d": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/task.fud",
+      "at": 10
+    },
+    "620282e4": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/task.fud",
+      "at": 11
+    },
+    "6928cb89": {
+      "source": "Servidor",
+      "translation": "Servidor",
+      "where": "src/routes/task.fud",
+      "at": 12
+    },
+    "9cc2c1e8": {
+      "source": "El estado de una llamada con <0>task</0>",
+      "translation": "El estado de una llamada con <0>task</0>",
+      "where": "src/routes/task.fud",
+      "at": 13
+    },
+    "4f7a87c0": {
+      "source": "Llamas desde un botón a una función de servidor que tarda un segundo, y la página enseña sola que está guardando, el último valor y el error, sin un <0>try</0> ni una variable de estado escrita a mano.",
+      "translation": "Llamas desde un botón a una función de servidor que tarda un segundo, y la página enseña sola que está guardando, el último valor y el error, sin un <0>try</0> ni una variable de estado escrita a mano.",
+      "where": "src/routes/task.fud",
+      "at": 14
+    },
+    "bf8a0b3b": {
+      "source": "Envolver una función de servidor con <0>task</0> y llamarla con <1>run</1>.",
+      "translation": "Envolver una función de servidor con <0>task</0> y llamarla con <1>run</1>.",
+      "where": "src/routes/task.fud",
+      "at": 15
+    },
+    "17d59a41": {
+      "source": "Pintar si la llamada está en marcha, su último valor y su error: <0>pending()</0>, <1>value()</1> y <2>message()</2>.",
+      "translation": "Pintar si la llamada está en marcha, su último valor y su error: <0>pending()</0>, <1>value()</1> y <2>message()</2>.",
+      "where": "src/routes/task.fud",
+      "at": 16
+    },
+    "69cf75b1": {
+      "source": "Saber qué hace una tarea con dos llamadas seguidas.",
+      "translation": "Saber qué hace una tarea con dos llamadas seguidas.",
+      "where": "src/routes/task.fud",
+      "at": 17
+    },
+    "7956f098": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Cómo se declara y se llama una función de servidor está en <0>Funciones de servidor</0>, y los signals, en <1>Un contador con signals</1>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Cómo se declara y se llama una función de servidor está en <0>Funciones de servidor</0>, y los signals, en <1>Un contador con signals</1>.",
+      "where": "src/routes/task.fud",
+      "at": 18
+    },
+    "94772ffb": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Tiene ya su contrato y su código de servidor, y el proyecto, <1>@fudic/http</1> instalado.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Tiene ya su contrato y su código de servidor, y el proyecto, <1>@fudic/http</1> instalado.",
+      "where": "src/routes/task.fud",
+      "at": 19
+    },
+    "f08ecd07": {
+      "source": "Una función que cambia el nombre de la tienda. Como cambia datos, es un <0>put</0>:",
+      "translation": "Una función que cambia el nombre de la tienda. Como cambia datos, es un <0>put</0>:",
+      "where": "src/routes/task.fud",
+      "at": 20
+    },
+    "7313cdcf": {
+      "source": "Su handler espera un segundo, como una base de datos lenta, y escribe en la terminal cuándo empieza y cuándo acaba cada llamada:",
+      "translation": "Su handler espera un segundo, como una base de datos lenta, y escribe en la terminal cuándo empieza y cuándo acaba cada llamada:",
+      "where": "src/routes/task.fud",
+      "at": 21
+    },
+    "11a35643": {
+      "source": "Con un <0>await rename(…)</0>, como en el tutorial anterior, tendrías la respuesta. Pero durante ese segundo la página no sabe que hay una llamada en marcha, y para enseñarlo harían falta un signal más, un <1>try</1> y un <2>finally</2> en cada llamada.",
+      "translation": "Con un <0>await rename(…)</0>, como en el tutorial anterior, tendrías la respuesta. Pero durante ese segundo la página no sabe que hay una llamada en marcha, y para enseñarlo harían falta un signal más, un <1>try</1> y un <2>finally</2> en cada llamada.",
+      "where": "src/routes/task.fud",
+      "at": 22
+    },
+    "258413aa": {
+      "source": "3. Llámala con <0>task</0>",
+      "translation": "3. Llámala con <0>task</0>",
+      "where": "src/routes/task.fud",
+      "at": 23
+    },
+    "f30a89a1": {
+      "source": "<0>task</0>, de <1>@fudic/core</1>, envuelve la función y lleva su estado como signals. Recibe la función, sin llamarla, y la llamas cuando quieras con <2>run</2> y sus argumentos:",
+      "translation": "<0>task</0>, de <1>@fudic/core</1>, envuelve la función y lleva su estado como signals. Recibe la función, sin llamarla, y la llamas cuando quieras con <2>run</2> y sus argumentos:",
+      "where": "src/routes/task.fud",
+      "at": 24
+    },
+    "d9e06b25": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1>, escribe «Corner Shop» y pulsa <2>Save</2>. Durante un segundo el botón está desactivado y sale «Saving…»; después, «Current name: Corner Shop». La terminal lo cuenta desde el servidor:",
+      "translation": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1>, escribe «Corner Shop» y pulsa <2>Save</2>. Durante un segundo el botón está desactivado y sale «Saving…»; después, «Current name: Corner Shop». La terminal lo cuenta desde el servidor:",
+      "where": "src/routes/task.fud",
+      "at": 25
+    },
+    "dc815a8d": {
+      "source": "<0><1>pending()</1></0>: si hay una llamada en marcha. Desactiva el botón y enseña «Saving…».",
+      "translation": "<0><1>pending()</1></0>: si hay una llamada en marcha. Desactiva el botón y enseña «Saving…».",
+      "where": "src/routes/task.fud",
+      "at": 27
+    },
+    "d7a248ad": {
+      "source": "<0><1>value()</1></0>: la última respuesta. Antes de la primera es <2>undefined</2>, de ahí el <3>?? \"none\"</3>. Mientras llega la siguiente, se queda la anterior, así que nada parpadea.",
+      "translation": "<0><1>value()</1></0>: la última respuesta. Antes de la primera es <2>undefined</2>, de ahí el <3>?? \"none\"</3>. Mientras llega la siguiente, se queda la anterior, así que nada parpadea.",
+      "where": "src/routes/task.fud",
+      "at": 28
+    },
+    "0b834267": {
+      "source": "<0><1>message()</1></0>: el texto del último error, o <2>\"\"</2>. Lo usa el paso siguiente.",
+      "translation": "<0><1>message()</1></0>: el texto del último error, o <2>\"\"</2>. Lo usa el paso siguiente.",
+      "where": "src/routes/task.fud",
+      "at": 29
+    },
+    "88247b99": {
+      "source": "<0>run</0> devuelve una promesa, pero aquí nadie la espera: el <1>void</1> lo dice. La página no necesita la respuesta porque la lee de <2>value()</2>. En el servidor la tarea nunca llama: la página sale pintada con «Current name: none», y la llamada sale del navegador.",
+      "translation": "<0>run</0> devuelve una promesa, pero aquí nadie la espera: el <1>void</1> lo dice. La página no necesita la respuesta porque la lee de <2>value()</2>. En el servidor la tarea nunca llama: la página sale pintada con «Current name: none», y la llamada sale del navegador.",
+      "where": "src/routes/task.fud",
+      "at": 30
+    },
+    "1f4a853d": {
+      "source": "4. El error, sin <0>try</0>",
+      "translation": "4. El error, sin <0>try</0>",
+      "where": "src/routes/task.fud",
+      "at": 31
+    },
+    "361eaa25": {
+      "source": "Haz que el servidor rechace un nombre. Declara el error en la función con <0>fails</0>: su código, su status y el texto que verá el usuario:",
+      "translation": "Haz que el servidor rechace un nombre. Declara el error en la función con <0>fails</0>: su código, su status y el texto que verá el usuario:",
+      "where": "src/routes/task.fud",
+      "at": 32
+    },
+    "56a4a0a6": {
+      "source": "El contrato genera <0>RenameFails</0>, con una función por código. Lánzala en el handler cuando el nombre sea «Admin»:",
+      "translation": "El contrato genera <0>RenameFails</0>, con una función por código. Lánzala en el handler cuando el nombre sea «Admin»:",
+      "where": "src/routes/task.fud",
+      "at": 33
+    },
+    "ebe06a58": {
+      "source": "Y pinta <0>message()</0> al final de la página, en un <1>role=\"alert\"</1> para que un lector de pantalla lo anuncie:",
+      "translation": "Y pinta <0>message()</0> al final de la página, en un <1>role=\"alert\"</1> para que un lector de pantalla lo anuncie:",
+      "where": "src/routes/task.fud",
+      "at": 34
+    },
+    "891af0a3": {
+      "source": "Guarda «Corner Shop» y después «Admin». La petición responde <0>409</0> y sale «That name is taken.», mientras «Current name» sigue en «Corner Shop». Guarda «Corner Shop» otra vez: el mensaje desaparece.",
+      "translation": "Guarda «Corner Shop» y después «Admin». La petición responde <0>409</0> y sale «That name is taken.», mientras «Current name» sigue en «Corner Shop». Guarda «Corner Shop» otra vez: el mensaje desaparece.",
+      "where": "src/routes/task.fud",
+      "at": 35
+    },
+    "efce962b": {
+      "source": "No hay ningún <0>try</0>, porque <1>run</1> nunca lanza: el error queda en la tarea. La respuesta lleva el código, <2>taken</2>, en la cabecera <3>fud-code</3>, y el navegador pinta el texto de ese código desde el contrato, así que se traduce con la página.",
+      "translation": "No hay ningún <0>try</0>, porque <1>run</1> nunca lanza: el error queda en la tarea. La respuesta lleva el código, <2>taken</2>, en la cabecera <3>fud-code</3>, y el navegador pinta el texto de ese código desde el contrato, así que se traduce con la página.",
+      "where": "src/routes/task.fud",
+      "at": 36
+    },
+    "c35ad95e": {
+      "source": "¿Qué pasa si el usuario guarda dos veces antes de que responda la primera? Para verlo, quita del botón <0>disabled=@saving.pending()</0>. Escribe «One», pulsa <1>Save</1>, cambia a «Two» enseguida y pulsa otra vez:",
+      "translation": "¿Qué pasa si el usuario guarda dos veces antes de que responda la primera? Para verlo, quita del botón <0>disabled=@saving.pending()</0>. Escribe «One», pulsa <1>Save</1>, cambia a «Two» enseguida y pulsa otra vez:",
+      "where": "src/routes/task.fud",
+      "at": 37
+    },
+    "e75f4ef5": {
+      "source": "Las llamadas van en fila: «Two» no sale hasta que «One» ha respondido, y acaba en «Current name: Two». Una tarea pone en fila las llamadas a un <0>post</0>, <1>put</1>, <2>patch</2> o <3>delete</3>, porque son cambios: si se adelantaran unas a otras, la base de datos y la pantalla acabarían diciendo cosas distintas. A un <4>get</4> le hace lo contrario: la llamada nueva cancela la anterior, porque solo interesa la última respuesta. Lo verás en <5>Una búsqueda que sigue a un signal</5>.",
+      "translation": "Las llamadas van en fila: «Two» no sale hasta que «One» ha respondido, y acaba en «Current name: Two». Una tarea pone en fila las llamadas a un <0>post</0>, <1>put</1>, <2>patch</2> o <3>delete</3>, porque son cambios: si se adelantaran unas a otras, la base de datos y la pantalla acabarían diciendo cosas distintas. A un <4>get</4> le hace lo contrario: la llamada nueva cancela la anterior, porque solo interesa la última respuesta. Lo verás en <5>Una búsqueda que sigue a un signal</5>.",
+      "where": "src/routes/task.fud",
+      "at": 38
+    },
+    "ce84d78f": {
+      "source": "Vuelve a poner el <0>disabled</0>: en fila nada se pierde, pero el usuario tampoco tiene por qué guardar dos veces.",
+      "translation": "Vuelve a poner el <0>disabled</0>: en fila nada se pierde, pero el usuario tampoco tiene por qué guardar dos veces.",
+      "where": "src/routes/task.fud",
+      "at": 39
+    },
+    "a8986715": {
+      "source": "Una tarea hace algo más. <0>saving.cancel()</0> aborta la llamada en marcha, también en el servidor. Y si esperas a <1>run</1>, te dice cómo acabó esa llamada, con <2>ok</2>, sin lanzar nunca: así se escribe un cambio optimista, el que se pinta antes de que responda el servidor y se deshace si falla. Todo está en <3>task</3>, y los errores con <4>fails</4>, en <5>Funciones de servidor</5>.",
+      "translation": "Una tarea hace algo más. <0>saving.cancel()</0> aborta la llamada en marcha, también en el servidor. Y si esperas a <1>run</1>, te dice cómo acabó esa llamada, con <2>ok</2>, sin lanzar nunca: así se escribe un cambio optimista, el que se pinta antes de que responda el servidor y se deshace si falla. Todo está en <3>task</3>, y los errores con <4>fails</4>, en <5>Funciones de servidor</5>.",
+      "where": "src/routes/task.fud",
+      "at": 40
+    },
+    "1055a0bb": {
+      "source": "El proyecto terminado está en <0>la solución de El estado de una llamada con task, en GitHub</0>. Compara tu <1>index.fudapi</1>, tu <2>src/server/routes/index.ts</2> y tu <3>index.fud</3> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de El estado de una llamada con task, en GitHub</0>. Compara tu <1>index.fudapi</1>, tu <2>src/server/routes/index.ts</2> y tu <3>index.fud</3> con los suyos.",
+      "where": "src/routes/task.fud",
+      "at": 41
+    },
+    "86fd1ea8": {
+      "source": "Funciones de servidor",
+      "translation": "Funciones de servidor",
+      "where": "src/routes/task.fud",
+      "at": 42
+    },
+    "32d87efa": {
+      "source": "Una API con su .fudapi",
+      "translation": "Una API con su .fudapi",
+      "where": "src/routes/task.fud",
+      "at": 43
+    }
+  }
+}

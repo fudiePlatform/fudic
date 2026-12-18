@@ -66,197 +66,191 @@
       "where": "src/routes/docs/cli/generate/app.fud",
       "at": 10
     },
-    "6b4625dd": {
-      "source": "fudic generate app <name>",
-      "translation": "fudic generate app <name>",
-      "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 11
-    },
     "5fc6289d": {
       "source": "Su alias es <0>fudic g a</0>.",
       "translation": "Su alias es <0>fudic g a</0>.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 12
+      "at": 11
     },
     "155cdaf7": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 13
+      "at": 12
     },
     "5c52fe66": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 14
+      "at": 13
     },
     "cfb86a36": {
       "source": "<name>",
       "translation": "<name>",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 15
+      "at": 14
     },
     "fbbb63a5": {
       "source": "La carpeta y el nombre de la app.",
       "translation": "La carpeta y el nombre de la app.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 16
+      "at": 15
     },
     "0c8f121c": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 17
+      "at": 16
     },
     "da654049": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 18
+      "at": 17
     },
     "ec39647a": {
       "source": "--base <path>",
       "translation": "--base <path>",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 19
+      "at": 18
     },
     "8e4ccfae": {
       "source": "La URL en la que se sirve. Por defecto, <0>/<name>/</0>.",
       "translation": "La URL en la que se sirve. Por defecto, <0>/<name>/</0>.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 20
+      "at": 19
     },
     "d5ff9cb9": {
       "source": "--uses <lib>",
       "translation": "--uses <lib>",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 21
+      "at": 20
     },
     "ed0dc892": {
       "source": "Una librería del workspace que usa. Se repite.",
       "translation": "Una librería del workspace que usa. Se repite.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 22
+      "at": 21
     },
     "90a8543f": {
       "source": "--prefix <p>",
       "translation": "--prefix <p>",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 23
+      "at": 22
     },
     "64e499f9": {
       "source": "Lo que convierte <0>button</0> en <1><p-button></1>. Por defecto, el nombre de la app.",
       "translation": "Lo que convierte <0>button</0> en <1><p-button></1>. Por defecto, el nombre de la app.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 24
+      "at": 23
     },
     "7ba6350c": {
       "source": "--layout <name|href>",
       "translation": "--layout <name|href>",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 25
+      "at": 24
     },
     "3ab92e6c": {
       "source": "Si es un nombre, crea un layout propio de la app; por defecto, <0>_layout</0>. Si es un href, la app usa ese layout de una librería.",
       "translation": "Si es un nombre, crea un layout propio de la app; por defecto, <0>_layout</0>. Si es un href, la app usa ese layout de una librería.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 26
+      "at": 25
     },
     "0b8c3c28": {
       "source": "--locale <tag>",
       "translation": "--locale <tag>",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 27
+      "at": 26
     },
     "f29f441c": {
       "source": "Su idioma, una etiqueta BCP 47. Por defecto, <0>en</0>.",
       "translation": "Su idioma, una etiqueta BCP 47. Por defecto, <0>en</0>.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 28
+      "at": 27
     },
     "7ff28896": {
       "source": "--id <id>",
       "translation": "--id <id>",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 29
+      "at": 28
     },
     "81e88386": {
       "source": "La identidad de la app para sus cachés. Por defecto, su nombre. No la cambies cuando la app ya esté publicada.",
       "translation": "La identidad de la app para sus cachés. Por defecto, su nombre. No la cambies cuando la app ya esté publicada.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 30
+      "at": 29
     },
     "a83e8f48": {
       "source": "--dir <path>",
       "translation": "--dir <path>",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 31
+      "at": 30
     },
     "cad6a0be": {
       "source": "Otra carpeta del workspace. Por defecto, <0>apps</0>.",
       "translation": "Otra carpeta del workspace. Por defecto, <0>apps</0>.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 32
+      "at": 31
     },
     "6763929b": {
       "source": "--sw",
       "translation": "--sw",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 33
+      "at": 32
     },
     "15d88316": {
       "source": "Con Service Worker: escribe <0>sw.json</0> y <1>sw.headers</1>. Sin ella la app empieza sin él, y <2><3>fudic g sw</3></2> se lo añade después.",
       "translation": "Con Service Worker: escribe <0>sw.json</0> y <1>sw.headers</1>. Sin ella la app empieza sin él, y <2><3>fudic g sw</3></2> se lo añade después.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 34
+      "at": 33
     },
     "19acc434": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 35
+      "at": 34
     },
     "647d6e7b": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 36
+      "at": 35
     },
     "4800a44e": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 37
-    },
-    "ce1e89ff": {
-      "source": "fudic g app admin --uses ui\nfudic g app admin --layout @shop/ui/layouts/main.fud",
-      "translation": "fudic g app admin --uses ui\nfudic g app admin --layout @shop/ui/layouts/main.fud",
-      "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 38
-    },
-    "a9391381": {
-      "source": "fudic g app admin --uses ui --dry-run\ndry run — nothing written\n  create  apps/admin/package.json\n  create  apps/admin/vite.config.ts\n  …\n  create  apps/admin/fudic.json\n  create  apps/admin/page.headers\n  create  apps/admin/assets.headers\n  create  apps/admin/src/layouts/_layout.fud\n  create  apps/admin/src/routes/index.fud\n  …\n  run     pnpm install (in .)",
-      "translation": "fudic g app admin --uses ui --dry-run\ndry run — nothing written\n  create  apps/admin/package.json\n  create  apps/admin/vite.config.ts\n  …\n  create  apps/admin/fudic.json\n  create  apps/admin/page.headers\n  create  apps/admin/assets.headers\n  create  apps/admin/src/layouts/_layout.fud\n  create  apps/admin/src/routes/index.fud\n  …\n  run     pnpm install (in .)",
-      "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 39
+      "at": 36
     },
     "b36c4d5c": {
       "source": "Solo funciona dentro de un workspace. Fuera, dice que crees uno con <0>fudic new <name> --workspace</0>.",
       "translation": "Solo funciona dentro de un workspace. Fuera, dice que crees uno con <0>fudic new <name> --workspace</0>.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 40
+      "at": 37
     },
     "c836661c": {
       "source": "La carpeta <0>apps/</0> es la más cercana a donde ejecutas el comando. Si el workspace tiene un grupo de apps más abajo, por ejemplo en <1>web/apps/</1>, la app nueva se crea con ellas: con su <2>tsconfig.base.json</2> y su scope de npm. Si no hay ninguna, se crea en la raíz.",
       "translation": "La carpeta <0>apps/</0> es la más cercana a donde ejecutas el comando. Si el workspace tiene un grupo de apps más abajo, por ejemplo en <1>web/apps/</1>, la app nueva se crea con ellas: con su <2>tsconfig.base.json</2> y su scope de npm. Si no hay ninguna, se crea en la raíz.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 41
+      "at": 38
     },
     "a095c1c4": {
       "source": "<0><1>fudic dev</1></0>: todas las apps del workspace en un solo puerto.",
       "translation": "<0><1>fudic dev</1></0>: todas las apps del workspace en un solo puerto.",
       "where": "src/routes/docs/cli/generate/app.fud",
-      "at": 42
+      "at": 39
+    },
+    "f15b1514": {
+      "source": "fudic generate layout",
+      "translation": "fudic generate layout",
+      "where": "src/routes/docs/cli/generate/app.fud",
+      "at": 40
+    },
+    "789cf43b": {
+      "source": "fudic generate lib",
+      "translation": "fudic generate lib",
+      "where": "src/routes/docs/cli/generate/app.fud",
+      "at": 41
     }
   }
 }

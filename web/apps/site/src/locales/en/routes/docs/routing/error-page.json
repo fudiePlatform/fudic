@@ -2,133 +2,165 @@
   "routes/docs/routing/error-page.fud": {
     "80398861": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 3
     },
     "9e93495a": {
       "source": "La página de error · Fudic",
+      "translation": "The error page · Fudic",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 0
     },
     "0e8e8f25": {
       "source": "La página de error de Fudic: un _error.fud con layout, sin URL propia, que pinta un 404, un load que falla o una llamada que falla sin que nadie recoja el error.",
+      "translation": "Fudic's error page: an _error.fud with a layout and no URL of its own, which renders a 404, a failing load, or a failing call whose error nobody catches.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 1
     },
     "02defb2b": {
       "source": "Un _error.fud para el 404, el load que falla y la llamada cuyo error nadie recoge.",
+      "translation": "An _error.fud for the 404, the failing load and the call whose error nobody catches.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 2
     },
     "a8719e42": {
       "source": "_error.fud",
+      "translation": "_error.fud",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 4
     },
     "b8588810": {
       "source": "Su data",
+      "translation": "Its data",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 5
     },
     "b8bf4c94": {
       "source": "Cuándo se pinta",
+      "translation": "When it renders",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 6
     },
     "8cb16985": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 7
     },
     "74f7b51d": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 8
     },
     "6935de85": {
       "source": "La página de error",
+      "translation": "The error page",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 9
     },
     "bc077fac": {
       "source": "La página de error de una app es <0>src/routes/_error.fud</0>, y la crea <1>fudic g error-page</1>. Es una página como las demás, pero sin URL propia: se pinta en la URL que falló, con el status del error. Así un buscador que pide <2>/blog/no-existe</2> recibe un <3>404</3> de verdad.",
+      "translation": "An app's error page is <0>src/routes/_error.fud</0>, and <1>fudic g error-page</1> creates it. It is a page like any other, but with no URL of its own: it renders at the URL that failed, with the error's status. That way a search engine requesting <2>/blog/no-existe</2> receives a real <3>404</3>.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 10
     },
-    "e413d395": {
-      "source": "<link rel=\"layout\" href=\"../layouts/_layout.fud\">\n\n<h1>@data.status · @data.title</h1>\n@if (data.back !== undefined) '{'\n  <p><a href=@data.back>Go back</a></p>\n'}' else '{'\n  <p><a href=@data.home>Go to the home page</a></p>\n'}'",
+    "b5a04893": {
+      "source": "Sin <0>_error.fud</0>, Fudic usa una página mínima propia.",
+      "translation": "Without an <0>_error.fud</0>, Fudic uses a minimal page of its own.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 11
     },
-    "b5a04893": {
-      "source": "Sin <0>_error.fud</0>, Fudic usa una página mínima propia.",
+    "af1b874e": {
+      "source": "Su <0>data</0>",
+      "translation": "Its <0>data</0>",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 12
     },
-    "af1b874e": {
-      "source": "Su <0>data</0>",
+    "124569d5": {
+      "source": "Su <0>data</0> es el error que la trae aquí:",
+      "translation": "Its <0>data</0> is the error that brought it here:",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 13
     },
-    "124569d5": {
-      "source": "Su <0>data</0> es el error que la trae aquí:",
+    "b6aae9f4": {
+      "source": "<0>status</0> y <1>title</1>: <2>404</2> y <3>Not Found</3>, por ejemplo.",
+      "translation": "<0>status</0> and <1>title</1>: <2>404</2> and <3>Not Found</3>, for example.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 14
     },
-    "b6aae9f4": {
-      "source": "<0>status</0> y <1>title</1>: <2>404</2> y <3>Not Found</3>, por ejemplo.",
+    "455dd307": {
+      "source": "<0>detail</0>: el texto del error, si lo tiene, como el de <1>notFound(\"…\")</1>.",
+      "translation": "<0>detail</0>: the error's text, if it has one, such as the one in <1>notFound(\"…\")</1>.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 15
     },
-    "455dd307": {
-      "source": "<0>detail</0>: el texto del error, si lo tiene, como el de <1>notFound(\"…\")</1>.",
+    "8a2e6fcd": {
+      "source": "<0>back</0>: la página de esta app de la que venía el usuario, si la hay. Sale de la cabecera <1>Referer</1>, nunca de la URL.",
+      "translation": "<0>back</0>: the page of this app the user came from, if there is one. It comes from the <1>Referer</1> header, never from the URL.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 16
     },
-    "8a2e6fcd": {
-      "source": "<0>back</0>: la página de esta app de la que venía el usuario, si la hay. Sale de la cabecera <1>Referer</1>, nunca de la URL.",
+    "1c1e528f": {
+      "source": "<0>home</0>: el inicio de la app.",
+      "translation": "<0>home</0>: the app's home page.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 17
     },
-    "1c1e528f": {
-      "source": "<0>home</0>: el inicio de la app.",
+    "d2bb12f5": {
+      "source": "<0>Una URL que no encaja con ninguna ruta</0>: un <1>404</1>.",
+      "translation": "<0>A URL that matches no route</0>: a <1>404</1>.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 18
     },
-    "d2bb12f5": {
-      "source": "<0>Una URL que no encaja con ninguna ruta</0>: un <1>404</1>.",
+    "18c6f978": {
+      "source": "<0>Un <1>load</1> que lanza</0>: el status del error, o un <2>500</2> (<3>Los datos de la página</3>).",
+      "translation": "<0>A <1>load</1> that throws</0>: the error's status, or a <2>500</2> (<3>The page's data</3>).",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 19
     },
-    "18c6f978": {
-      "source": "<0>Un <1>load</1> que lanza</0>: el status del error, o un <2>500</2> (<3>Los datos de la página</3>).",
+    "28566bb3": {
+      "source": "<0>Una llamada que falla sin que nadie recoja el error</0>, con <1><2>error-pages</2></1> en la cadena: el navegador va a la página de error.",
+      "translation": "<0>A call that fails with nobody catching the error</0>, with <1><2>error-pages</2></1> in the chain: the browser goes to the error page.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 20
     },
-    "28566bb3": {
-      "source": "<0>Una llamada que falla sin que nadie recoja el error</0>, con <1><2>error-pages</2></1> en la cadena: el navegador va a la página de error.",
+    "bdf4ddfc": {
+      "source": "Necesita un layout. Si el layout tiene props, se las da un <0>_error.fudapi</0> con <1>layout</1>, como en una ruta (<2>Los datos de la página</2>). <3>layout</3> es lo único que puede declarar un <4>_error.fudapi</4>.",
+      "translation": "It needs a layout. If the layout has props, an <0>_error.fudapi</0> supplies them with <1>layout</1>, as in a route (<2>The page's data</2>). <3>layout</3> is the only thing an <4>_error.fudapi</4> can declare.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 21
     },
-    "bdf4ddfc": {
-      "source": "Necesita un layout. Si el layout tiene props, se las da un <0>_error.fudapi</0> con <1>layout</1>, como en una ruta (<2>Los datos de la página</2>). <3>layout</3> es lo único que puede declarar un <4>_error.fudapi</4>.",
+    "67dfa0d6": {
+      "source": "En un workspace, la página de error puede vivir en una librería compartida (<0>fudic g error-page --project ui</0>). Toda app que dependa de ella y no tenga la suya la usa.",
+      "translation": "In a workspace, the error page can live in a shared library (<0>fudic g error-page --project ui</0>). Every app that depends on it and has none of its own uses it.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 22
     },
-    "67dfa0d6": {
-      "source": "En un workspace, la página de error puede vivir en una librería compartida (<0>fudic g error-page --project ui</0>). Toda app que dependa de ella y no tenga la suya la usa.",
+    "0bb7a30a": {
+      "source": "<0>Códigos de status HTTP</0>: el <1>404</1> y los demás.",
+      "translation": "<0>HTTP status codes</0>: the <1>404</1> and the others.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 23
     },
-    "0bb7a30a": {
-      "source": "<0>Códigos de status HTTP</0>: el <1>404</1> y los demás.",
+    "6682166a": {
+      "source": "<0><1>Referer</1></0>: de donde sale <2>back</2>.",
+      "translation": "<0><1>Referer</1></0>: where <2>back</2> comes from.",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 24
     },
-    "6682166a": {
-      "source": "<0><1>Referer</1></0>: de donde sale <2>back</2>.",
+    "803e87a2": {
+      "source": "Cuándo se pinta: los modos",
+      "translation": "When it renders: the modes",
       "where": "src/routes/docs/routing/error-page.fud",
       "at": 25
+    },
+    "a4a4dc46": {
+      "source": "Early hints",
+      "translation": "Early hints",
+      "where": "src/routes/docs/routing/error-page.fud",
+      "at": 26
     }
   }
 }

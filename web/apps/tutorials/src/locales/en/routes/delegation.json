@@ -1,0 +1,220 @@
+{
+  "routes/delegation.fud": {
+    "8e394fc0": {
+      "source": "Delegación de eventos · Tutoriales de Fudic",
+      "translation": "Event delegation · Fudic tutorials",
+      "where": "src/routes/delegation.fud",
+      "at": 0
+    },
+    "2bed2050": {
+      "source": "Un solo listener para toda una lista en Fudic: el aviso FUD1380, delegate: en cada fila y los listeners contados en la consola de Chrome.",
+      "translation": "A single listener for a whole list in Fudic: the FUD1380 warning, delegate: on each row and the listeners counted in the Chrome console.",
+      "where": "src/routes/delegation.fud",
+      "at": 1
+    },
+    "1ecd915a": {
+      "source": "Cinco botones con un listener cada uno, y luego uno solo para todos, medido.",
+      "translation": "Five buttons with one listener each, then a single listener for all of them, measured.",
+      "where": "src/routes/delegation.fud",
+      "at": 2
+    },
+    "10e83b97": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/delegation.fud",
+      "at": 3
+    },
+    "4f719f6f": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/delegation.fud",
+      "at": 4
+    },
+    "828af473": {
+      "source": "1. Crea la app",
+      "translation": "1. Create the app",
+      "where": "src/routes/delegation.fud",
+      "at": 5
+    },
+    "739d22cb": {
+      "source": "2. Genera el componente",
+      "translation": "2. Generate the component",
+      "where": "src/routes/delegation.fud",
+      "at": 6
+    },
+    "878de167": {
+      "source": "3. Un clic por botón",
+      "translation": "3. One click handler per button",
+      "where": "src/routes/delegation.fud",
+      "at": 7
+    },
+    "da2fe4a7": {
+      "source": "4. Cuenta los listeners",
+      "translation": "4. Count the listeners",
+      "where": "src/routes/delegation.fud",
+      "at": 8
+    },
+    "fb515411": {
+      "source": "5. Delega",
+      "translation": "5. Delegate",
+      "where": "src/routes/delegation.fud",
+      "at": 9
+    },
+    "1a86aa21": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/delegation.fud",
+      "at": 10
+    },
+    "8a57b9e0": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/delegation.fud",
+      "at": 11
+    },
+    "d562fbd9": {
+      "source": "Eventos",
+      "translation": "Events",
+      "where": "src/routes/delegation.fud",
+      "at": 12
+    },
+    "b5850ad0": {
+      "source": "Delegación de eventos",
+      "translation": "Event delegation",
+      "where": "src/routes/delegation.fud",
+      "at": 13
+    },
+    "32f53e7d": {
+      "source": "Haces un selector de tallas con un botón por talla. Primero cada botón lleva su listener; luego un solo listener atiende a todos, y lo mides en la consola del navegador.",
+      "translation": "You build a size picker with one button per size. First each button has its own listener; then a single listener serves them all, and you measure it in the browser console.",
+      "where": "src/routes/delegation.fud",
+      "at": 14
+    },
+    "ac1ce583": {
+      "source": "Entender el aviso <0>FUD1380</0> de un <1>@click</1> dentro de un bucle.",
+      "translation": "Understand the <0>FUD1380</0> warning for a <1>@click</1> inside a loop.",
+      "where": "src/routes/delegation.fud",
+      "at": 15
+    },
+    "3501532b": {
+      "source": "Delegar: un <0>@click</0> fuera del bucle y <1>delegate:</1> en cada fila.",
+      "translation": "Delegate: a <0>@click</0> outside the loop and <1>delegate:</1> on each row.",
+      "where": "src/routes/delegation.fud",
+      "at": 16
+    },
+    "417f181e": {
+      "source": "Contar los listeners de un componente con las herramientas de Chrome.",
+      "translation": "Count a component''s listeners with Chrome''s developer tools.",
+      "where": "src/routes/delegation.fud",
+      "at": 17
+    },
+    "6eb8b385": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y Chrome o Edge.",
+      "translation": "You need Node.js 22.12 or later, pnpm and Chrome or Edge.",
+      "where": "src/routes/delegation.fud",
+      "at": 18
+    },
+    "0aa21c87": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. Open <1>http://localhost:5173/</1> and keep the terminal in view. If this is your first time, <2>Your first app</2> explains each command.",
+      "where": "src/routes/delegation.fud",
+      "at": 19
+    },
+    "90c86a17": {
+      "source": "En otra terminal, dentro de <0>my-app</0>:",
+      "translation": "In another terminal, inside <0>my-app</0>:",
+      "where": "src/routes/delegation.fud",
+      "at": 20
+    },
+    "c06b2954": {
+      "source": "La CLI crea <0><myapp-sizes></0> en <1>src/components/myapp-sizes/</1> y lo enlaza desde la página de inicio. Escribe el tag debajo del título:",
+      "translation": "The CLI creates <0><myapp-sizes></0> in <1>src/components/myapp-sizes/</1> and links it from the home page. Write the tag below the title:",
+      "where": "src/routes/delegation.fud",
+      "at": 21
+    },
+    "6f594f42": {
+      "source": "Escribe el componente como saldría a la primera, con un <0>@click</0> en cada botón del bucle:",
+      "translation": "Write the component the way it would come out on the first try, with a <0>@click</0> on each button in the loop:",
+      "where": "src/routes/delegation.fud",
+      "at": 22
+    },
+    "eb0f1dc2": {
+      "source": "Funciona: pulsa M y debajo pone Size: M. Pero la terminal de <0>fudic dev</0> avisa:",
+      "translation": "It works: press M and below it reads Size: M. But the <0>fudic dev</0> terminal warns:",
+      "where": "src/routes/delegation.fud",
+      "at": 23
+    },
+    "b5838953": {
+      "source": "Es un aviso, no un error: la página sigue funcionando. El editor lo subraya igual, y su bombilla ofrece explicarlo o silenciarlo.",
+      "translation": "It is a warning, not an error: the page keeps working. The editor underlines it too, and its lightbulb offers to explain it or silence it.",
+      "where": "src/routes/delegation.fud",
+      "at": 24
+    },
+    "1080cfc8": {
+      "source": "Pulsa cualquier talla para que el componente se hidrate. Abre las herramientas de Chrome con F12, ve a la pestaña Console y pega esta línea:",
+      "translation": "Press any size so the component hydrates. Open Chrome''s developer tools with F12, go to the Console tab and paste this line:",
+      "where": "src/routes/delegation.fud",
+      "at": 25
+    },
+    "e9b4f9ce": {
+      "source": "Responde <0>5</0>: cinco elementos del componente tienen un listener de <1>click</1>, uno por botón. <2><3>getEventListeners</3></2> es una utilidad de la consola de Chrome, no de la página. Con cinco tallas no pesa; con una tabla de mil filas son mil listeners, y cada fila que entra o sale pone o quita el suyo.",
+      "translation": "It answers <0>5</0>: five elements of the component have a <1>click</1> listener, one per button. <2><3>getEventListeners</3></2> is a Chrome console utility, not part of the page. With five sizes it costs nothing; with a table of a thousand rows that is a thousand listeners, and every row that enters or leaves adds or removes its own.",
+      "where": "src/routes/delegation.fud",
+      "at": 26
+    },
+    "9249ee3a": {
+      "source": "Lleva el <0>@click</0> a la <1><ul></1> que envuelve el bucle, y marca cada botón con <2>delegate:size</2>:",
+      "translation": "Move the <0>@click</0> to the <1><ul></1> that wraps the loop, and mark each button with <2>delegate:size</2>:",
+      "where": "src/routes/delegation.fud",
+      "at": 27
+    },
+    "ead61586": {
+      "source": "El aviso desaparece. Recarga la página, pulsa una talla y pega otra vez la línea en la consola: ahora responde <0>1</0>.",
+      "translation": "The warning goes away. Reload the page, press a size and paste the line into the console again: now it answers <0>1</0>.",
+      "where": "src/routes/delegation.fud",
+      "at": 28
+    },
+    "47c88ed3": {
+      "source": "<0><1>delegate:size=\"click\"</1> marca el botón</0> como fila del bucle para el evento <2>click</2>. <3>size</3> es el nombre de la variable del bucle.",
+      "translation": "<0><1>delegate:size=\"click\"</1> marks the button</0> as a row of the loop for the <2>click</2> event. <3>size</3> is the name of the loop variable.",
+      "where": "src/routes/delegation.fud",
+      "at": 29
+    },
+    "27db28c3": {
+      "source": "<0><1>@pick(size)</1> está fuera del bucle, pero recibe la talla del botón pulsado</0>, con su tipo. No hace falta un <2>data-*</2> ni buscar el índice.",
+      "translation": "<0><1>@pick(size)</1> is outside the loop, but it receives the size of the button that was pressed</0>, with its type. You do not need a <2>data-*</2> attribute or an index lookup.",
+      "where": "src/routes/delegation.fud",
+      "at": 30
+    },
+    "c5319099": {
+      "source": "<0>Un clic fuera de un botón marcado no llama a <1>pick</1>.</0> Pulsa el hueco a la derecha de XL: la talla no cambia.",
+      "translation": "<0>A click outside a marked button does not call <1>pick</1>.</0> Click the gap to the right of XL: the size does not change.",
+      "where": "src/routes/delegation.fud",
+      "at": 31
+    },
+    "e4c76c79": {
+      "source": "Si cada fila tuviera dos botones con el mismo evento, cada manejador llevaría un nombre. Lo cuenta <0>Eventos en una lista</0>, en la página <1>Eventos</1>.",
+      "translation": "If each row had two buttons with the same event, each handler would get its own name. <0>Events in a list</0>, on the <1>Events</1> page, explains how.",
+      "where": "src/routes/delegation.fud",
+      "at": 32
+    },
+    "737b15a2": {
+      "source": "El proyecto terminado está en <0>la solución de Delegación de eventos, en GitHub</0>. Compara tu <1>myapp-sizes.fud</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to Event delegation on GitHub</0>. Compare your <1>myapp-sizes.fud</1> with theirs.",
+      "where": "src/routes/delegation.fud",
+      "at": 33
+    },
+    "1190039e": {
+      "source": "Responder a un clic",
+      "translation": "Responding to a click",
+      "where": "src/routes/delegation.fud",
+      "at": 34
+    },
+    "a68ae7a7": {
+      "source": "Un bus entre componentes",
+      "translation": "A bus between components",
+      "where": "src/routes/delegation.fud",
+      "at": 35
+    }
+  }
+}

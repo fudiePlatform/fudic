@@ -2,291 +2,349 @@
   "routes/docs/editors/writing.fud": {
     "57fee60d": {
       "source": "Escribir con el editor · Fudic",
+      "translation": "Writing with the editor · Fudic",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 0
     },
     "f1d122af": {
       "source": "El editor lee un .fud como un solo lenguaje: los tipos llegan al markup, cada componente se explica al pasar el ratón y la bombilla arregla lo que se puede arreglar.",
+      "translation": "The editor reads a .fud as a single language: types reach the markup, every component explains itself on hover, and the light bulb fixes whatever can be fixed.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 1
     },
     "47deb350": {
       "source": "Un .fud, un solo lenguaje: tipos, componentes y arreglos rápidos.",
+      "translation": "One .fud, one language: types, components and quick fixes.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 2
     },
     "1db4169a": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 3
     },
     "e8dad011": {
       "source": "Un solo lenguaje",
+      "translation": "One language",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 4
     },
     "87b8205b": {
       "source": "Componentes",
+      "translation": "Components",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 5
     },
     "09fcc1ef": {
       "source": "CSS y tokens",
+      "translation": "CSS and tokens",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 6
     },
     "eced3ba9": {
       "source": "En un <0>.fudapi</0>",
+      "translation": "In a <0>.fudapi</0>",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 7
     },
     "ea19ad83": {
       "source": "En un <0>.fudspec</0>",
+      "translation": "In a <0>.fudspec</0>",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 8
     },
     "5673c3fc": {
       "source": "Los <0>.headers</0> y <1>fudic.json</1>",
+      "translation": "The <0>.headers</0> files and <1>fudic.json</1>",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 9
     },
     "a16ed879": {
       "source": "La bombilla",
+      "translation": "The light bulb",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 10
     },
     "f95e389c": {
       "source": "Formato",
+      "translation": "Formatting",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 11
     },
     "33a40494": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 12
     },
     "68342f30": {
       "source": "Escribir con el editor",
+      "translation": "Writing with the editor",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 13
     },
     "ad4f135c": {
       "source": "Un <0>.fud</0> mezcla HTML, CSS y TypeScript, y el editor lo lee como un solo lenguaje. Los tipos llegan al markup, cada componente se explica al pasar el ratón y la bombilla arregla lo que se puede arreglar sin riesgo.",
+      "translation": "A <0>.fud</0> mixes HTML, CSS and TypeScript, and the editor reads it as a single language. Types reach the markup, every component explains itself on hover, and the light bulb safely fixes whatever can be fixed.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 14
     },
     "e13cca83": {
       "source": "Los datos de la página salen de su <0>.fudapi</0>, y el editor los conoce en el markup:",
+      "translation": "The page's data comes from its <0>.fudapi</0>, and the editor knows it in the markup:",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 15
     },
-    "52a660bd": {
-      "source": "<h1>@data.title</h1>\n@foreach (const post of data.posts) key (post.slug) '{'\n  <h2>@post.titel</h2>\n'}'",
+    "9df3e9f8": {
+      "source": "Al escribir <0>data.</0>, completa los campos de <1>load</1>. <2>post.titel</2> sale subrayado en esa línea del <3>.fud</3>, con el error de TypeScript, y no en un fichero generado que nunca has visto. <4>F12</4> sobre un campo lleva al <5>.fudapi</5>.",
+      "translation": "When you type <0>data.</0>, it completes the fields of <1>load</1>. <2>post.titel</2> is underlined on that line of the <3>.fud</3>, with the TypeScript error, and not in a generated file you have never seen. <4>F12</4> on a field takes you to the <5>.fudapi</5>.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 16
     },
-    "9df3e9f8": {
-      "source": "Al escribir <0>data.</0>, completa los campos de <1>load</1>. <2>post.titel</2> sale subrayado en esa línea del <3>.fud</3>, con el error de TypeScript, y no en un fichero generado que nunca has visto. <4>F12</4> sobre un campo lleva al <5>.fudapi</5>.",
+    "9ada70d3": {
+      "source": "Los errores son los mismos que da el build, y cada código enlaza a su explicación.",
+      "translation": "The errors are the same ones the build reports, and each code links to its explanation.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 17
     },
-    "9ada70d3": {
-      "source": "Los errores son los mismos que da el build, y cada código enlaza a su explicación.",
+    "1f43f702": {
+      "source": "<0>Al escribir <1><app-card </1></0>, completa las props que declara ese componente, con sus tipos. Una expresión en el valor de una prop se completa con el tipo de esa prop.",
+      "translation": "<0>When you type <1><app-card </1></0>, it completes the props that component declares, with their types. An expression in a prop's value is completed with the type of that prop.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 18
     },
-    "1f43f702": {
-      "source": "<0>Al escribir <1><app-card </1></0>, completa las props que declara ese componente, con sus tipos. Una expresión en el valor de una prop se completa con el tipo de esa prop.",
+    "25c4ae63": {
+      "source": "<0>Al pasar el ratón por el tag</0>, sale una tarjeta con lo que hay que saber para usarlo. Trae su descripción y cada prop con su tipo, su valor por defecto y su documentación. También sus slots, los eventos que emite y lo que llevan, sus parts y los tokens que lee. Si viene de una librería, dice de cuál.",
+      "translation": "<0>Hover over the tag</0> and a card shows what you need to know to use it: its description and each prop with its type, default value and documentation. It also lists its slots, the events it emits and what they carry, its parts and the tokens it reads. If it comes from a library, it says which one.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 19
     },
-    "25c4ae63": {
-      "source": "<0>Al pasar el ratón por el tag</0>, sale una tarjeta con lo que hay que saber para usarlo. Trae su descripción y cada prop con su tipo, su valor por defecto y su documentación. También sus slots, los eventos que emite y lo que llevan, sus parts y los tokens que lee. Si viene de una librería, dice de cuál.",
+    "1fab5218": {
+      "source": "<0><1>F12</1></0> sobre el tag abre su fichero, y <2>Buscar todas las referencias</2> lista dónde se usa, en tu proyecto y en tus librerías.",
+      "translation": "<0><1>F12</1></0> on the tag opens its file, and <2>Find All References</2> lists where it is used, in your project and in your libraries.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 20
     },
-    "1fab5218": {
-      "source": "<0><1>F12</1></0> sobre el tag abre su fichero, y <2>Buscar todas las referencias</2> lista dónde se usa, en tu proyecto y en tus librerías.",
+    "de47b0c4": {
+      "source": "<0>Dentro de <1>href=\"\"</1></0> de un <2><link rel=\"component\"></2>, la lista de lo que puedes enlazar: tus ficheros por su ruta relativa y los de una librería por el nombre de su paquete.",
+      "translation": "<0>Inside the <1>href=\"\"</1></0> of a <2><link rel=\"component\"></2>, you get the list of what you can link: your files by their relative path and a library's files by the name of its package.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 21
     },
-    "de47b0c4": {
-      "source": "<0>Dentro de <1>href=\"\"</1></0> de un <2><link rel=\"component\"></2>, la lista de lo que puedes enlazar: tus ficheros por su ruta relativa y los de una librería por el nombre de su paquete.",
+    "bf86c58c": {
+      "source": "Los componentes también se distinguen de los tags nativos por el color: <0><app-card></0> y <1><article></1> no se pintan igual.",
+      "translation": "Components are also told apart from native tags by color: <0><app-card></0> and <1><article></1> are not highlighted the same way.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 22
     },
-    "bf86c58c": {
-      "source": "Los componentes también se distinguen de los tags nativos por el color: <0><app-card></0> y <1><article></1> no se pintan igual.",
+    "d36a4061": {
+      "source": "La tarjeta de ciclo-demo al pasar el ratón por su tag: su descripción, las props name y state con su tipo, su valor por defecto y su documentación, y el token --radius-box que lee.",
+      "translation": "The ciclo-demo card on hovering over its tag: its description, the name and state props with their type, default value and documentation, and the --radius-box token it reads.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 23
     },
-    "d36a4061": {
-      "source": "La tarjeta de ciclo-demo al pasar el ratón por su tag: su descripción, las props name y state con su tipo, su valor por defecto y su documentación, y el token --radius-box que lee.",
+    "58636e5c": {
+      "source": "La tarjeta de un componente: su descripción, sus props y los tokens que lee.",
+      "translation": "A component's card: its description, its props and the tokens it reads.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 24
     },
-    "58636e5c": {
-      "source": "La tarjeta de un componente: su descripción, sus props y los tokens que lee.",
+    "5306af6e": {
+      "source": "Dentro del <0><style></0> de un <1>.fud</1> funciona el completado estándar de CSS. Tras <2>var(--</2>, además, los tokens de tus hojas y de las de tus librerías, con su valor:",
+      "translation": "Inside the <0><style></0> of a <1>.fud</1>, standard CSS completion works. After <2>var(--</2>, you also get the tokens from your stylesheets and your libraries' stylesheets, with their value:",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 25
     },
-    "5306af6e": {
-      "source": "Dentro del <0><style></0> de un <1>.fud</1> funciona el completado estándar de CSS. Tras <2>var(--</2>, además, los tokens de tus hojas y de las de tus librerías, con su valor:",
+    "7ebc1a35": {
+      "source": "Al pasar el ratón por un token, dice de dónde viene; <0>F12</0> abre la hoja que lo declara. En el markup funciona Emmet: <1>ul>li*3</1> y <2>Tab</2>.",
+      "translation": "Hover over a token to see where it comes from; <0>F12</0> opens the stylesheet that declares it. Emmet works in the markup: <1>ul>li*3</1> and <2>Tab</2>.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 26
     },
-    "3451ff62": {
-      "source": ":host '{'\n  padding: var(--space-m);\n  color: var(--color-text);\n'}'",
+    "f8b2ad90": {
+      "source": "Dentro de un style, al escribir color: var( se abre la lista de tokens del proyecto: --brand, --line, --pad-box, --pad-field, --radius, --radius-box y --surface.",
+      "translation": "Inside a style, typing color: var( opens the list of the project's tokens: --brand, --line, --pad-box, --pad-field, --radius, --radius-box and --surface.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 27
     },
-    "7ebc1a35": {
-      "source": "Al pasar el ratón por un token, dice de dónde viene; <0>F12</0> abre la hoja que lo declara. En el markup funciona Emmet: <1>ul>li*3</1> y <2>Tab</2>.",
+    "476719b8": {
+      "source": "Los tokens del proyecto, al escribir <0>var(</0>.",
+      "translation": "The project's tokens, as you type <0>var(</0>.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 28
     },
-    "f8b2ad90": {
-      "source": "Dentro de un style, al escribir color: var( se abre la lista de tokens del proyecto: --brand, --line, --pad-box, --pad-field, --radius, --radius-box y --surface.",
+    "0f3e6733": {
+      "source": "<0>Completado</0> de cada declaración y cada cláusula, y de los tipos del proyecto.",
+      "translation": "<0>Completion</0> of every declaration and every clause, and of the project's types.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 29
     },
-    "476719b8": {
-      "source": "Los tokens del proyecto, al escribir <0>var(</0>.",
+    "c3bd89b7": {
+      "source": "<0>Encima de cada declaración</0>, quién la implementa: un enlace al <1>.ts</1> de su handler, o <2>not implemented</2> si aún no lo tiene.",
+      "translation": "<0>Above each declaration</0>, who implements it: a link to the <1>.ts</1> of its handler, or <2>not implemented</2> if it does not have one yet.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 30
     },
-    "0f3e6733": {
-      "source": "<0>Completado</0> de cada declaración y cada cláusula, y de los tipos del proyecto.",
+    "2cda00fe": {
+      "source": "<0>En la primera línea</0>, lo que genera el fichero: los tipos, el módulo de servidor y el del navegador, y cómo volver a generarlos.",
+      "translation": "<0>On the first line</0>, what the file generates: the types, the server module and the browser module, and how to generate them again.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 31
     },
-    "c3bd89b7": {
-      "source": "<0>Encima de cada declaración</0>, quién la implementa: un enlace al <1>.ts</1> de su handler, o <2>not implemented</2> si aún no lo tiene.",
+    "13f4353e": {
+      "source": "<0>Al pasar el ratón</0> por una regla, un <1>catches</1> o un fichero, explica qué hace; <2>F12</2> y las referencias funcionan de un contrato a otro.",
+      "translation": "<0>Hovering</0> over a rule, a <1>catches</1> or a file explains what it does; <2>F12</2> and references work from one contract to another.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 32
     },
-    "2cda00fe": {
-      "source": "<0>En la primera línea</0>, lo que genera el fichero: los tipos, el módulo de servidor y el del navegador, y cómo volver a generarlos.",
+    "4a9edc4d": {
+      "source": "Un .fudapi con sus enlaces: en la primera línea Types, Server, Browser y Regenerate; encima de load, login, logout y search, implemented in src/server/users.ts.",
+      "translation": "A .fudapi with its links: Types, Server, Browser and Regenerate on the first line; implemented in src/server/users.ts above load, login, logout and search.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 33
     },
-    "13f4353e": {
-      "source": "<0>Al pasar el ratón</0> por una regla, un <1>catches</1> o un fichero, explica qué hace; <2>F12</2> y las referencias funcionan de un contrato a otro.",
+    "1c252a8b": {
+      "source": "Lo que genera el contrato, arriba, y quién implementa cada declaración.",
+      "translation": "What the contract generates, at the top, and who implements each declaration.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 34
     },
-    "4a9edc4d": {
-      "source": "Un .fudapi con sus enlaces: en la primera línea Types, Server, Browser y Regenerate; encima de load, login, logout y search, implemented in src/server/users.ts.",
+    "4cb5faa9": {
+      "source": "<0>Ctrl+K V</0> abre el workbench al lado del editor. Enseña el componente o la página, ejecuta sus criterios en un navegador de verdad en cada guardado y ofrece <1>Live</1> para tocarlo a mano (<2>El workbench</2>). El mismo botón está en la barra del editor de un <3>.fud</3>.",
+      "translation": "<0>Ctrl+K V</0> opens the workbench next to the editor. It shows the component or the page, runs its criteria in a real browser on every save and offers <1>Live</1> to try it by hand (<2>The workbench</2>). The same button is in the editor bar of a <3>.fud</3>.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 35
     },
-    "1c252a8b": {
-      "source": "Lo que genera el contrato, arriba, y quién implementa cada declaración.",
+    "b0a5362a": {
+      "source": "Encima de la primera línea salen <0>Run all</0> y <1>Run failing</1>, que ejecutan todos los criterios o los que fallan. Encima de cada criterio sale <2>Run</2>, que ejecuta solo ese. Todo se ejecuta en el workbench.",
+      "translation": "Above the first line you get <0>Run all</0> and <1>Run failing</1>, which run all the criteria or only the failing ones. Above each criterion you get <2>Run</2>, which runs just that one. Everything runs in the workbench.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 36
     },
-    "4cb5faa9": {
-      "source": "<0>Ctrl+K V</0> abre el workbench al lado del editor. Enseña el componente o la página, ejecuta sus criterios en un navegador de verdad en cada guardado y ofrece <1>Live</1> para tocarlo a mano (<2>El workbench</2>). El mismo botón está en la barra del editor de un <3>.fud</3>.",
+    "16713d71": {
+      "source": "El .fudspec de app-card con sus enlaces: Run all y Run failing sobre la línea component, y Run encima de cada uno de sus tres criterios.",
+      "translation": "The app-card .fudspec with its links: Run all and Run failing above the component line, and Run above each of its three criteria.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 37
     },
-    "b0a5362a": {
-      "source": "Encima de la primera línea salen <0>Run all</0> y <1>Run failing</1>, que ejecutan todos los criterios o los que fallan. Encima de cada criterio sale <2>Run</2>, que ejecuta solo ese. Todo se ejecuta en el workbench.",
+    "49c75c17": {
+      "source": "Ejecutar los criterios desde el propio <0>.fudspec</0>.",
+      "translation": "Running the criteria from the <0>.fudspec</0> itself.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 38
     },
-    "16713d71": {
-      "source": "El .fudspec de app-card con sus enlaces: Run all y Run failing sobre la línea component, y Run encima de cada uno de sus tres criterios.",
+    "b729a074": {
+      "source": "Al escribir, completa los tags, las rutas, los pasos con sus parámetros y los nombres del fixture. Si un criterio nombra un paso o un fixture que no existe, la bombilla lo crea.",
+      "translation": "As you type, it completes tags, routes, steps with their parameters and fixture names. If a criterion names a step or a fixture that does not exist, the light bulb creates it.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 39
     },
-    "49c75c17": {
-      "source": "Ejecutar los criterios desde el propio <0>.fudspec</0>.",
+    "02c5d902": {
+      "source": "<0><1>page.headers</1>, <2>sw.headers</2> y <3>assets.headers</3></0>: completado, ayuda y errores, con el mismo lector que el build (<4>Las cabeceras</4>).",
+      "translation": "<0><1>page.headers</1>, <2>sw.headers</2> and <3>assets.headers</3></0>: completion, help and errors, using the same reader as the build (<4>The headers</4>).",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 40
     },
-    "b729a074": {
-      "source": "Al escribir, completa los tags, las rutas, los pasos con sus parámetros y los nombres del fixture. Si un criterio nombra un paso o un fixture que no existe, la bombilla lo crea.",
+    "2abe6b76": {
+      "source": "<0><1>fudic.json</1></0>: cada campo se completa y se explica, y un valor que no vale sale subrayado (<2>El schema en el editor</2>).",
+      "translation": "<0><1>fudic.json</1></0>: every field is completed and explained, and an invalid value is underlined (<2>The schema in the editor</2>).",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 41
     },
-    "02c5d902": {
-      "source": "<0><1>page.headers</1>, <2>sw.headers</2> y <3>assets.headers</3></0>: completado, ayuda y errores, con el mismo lector que el build (<4>Las cabeceras</4>).",
+    "697a1760": {
+      "source": "Cuando un error tiene un arreglo seguro, aparece la bombilla; también la abre <0>Ctrl+.</0>. Algunos:",
+      "translation": "When an error has a safe fix, the light bulb appears; <0>Ctrl+.</0> opens it too. Some examples:",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 42
     },
-    "2abe6b76": {
-      "source": "<0><1>fudic.json</1></0>: cada campo se completa y se explica, y un valor que no vale sale subrayado (<2>El schema en el editor</2>).",
+    "8661f49e": {
+      "source": "Un tag sin su <0><link rel=\"component\"></0>: <1>Add <link rel=\"component\"> for <app-card></1>.",
+      "translation": "A tag without its <0><link rel=\"component\"></0>: <1>Add <link rel=\"component\"> for <app-card></1>.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 43
     },
-    "697a1760": {
-      "source": "Cuando un error tiene un arreglo seguro, aparece la bombilla; también la abre <0>Ctrl+.</0>. Algunos:",
+    "3e0f1b5b": {
+      "source": "Un <0>@foreach</0> sin <1>key</1>: <2>Add key (post.slug)</2>.",
+      "translation": "A <0>@foreach</0> without a <1>key</1>: <2>Add key (post.slug)</2>.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 44
     },
-    "8661f49e": {
-      "source": "Un tag sin su <0><link rel=\"component\"></0>: <1>Add <link rel=\"component\"> for <app-card></1>.",
+    "f64508a6": {
+      "source": "Un componente sin sus props obligatorias: <0>Add the required props of <app-card></0>.",
+      "translation": "A component without its required props: <0>Add the required props of <app-card></0>.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 45
     },
-    "3e0f1b5b": {
-      "source": "Un <0>@foreach</0> sin <1>key</1>: <2>Add key (post.slug)</2>.",
+    "3e16fa5f": {
+      "source": "Un enlace a un fichero que no existe: <0>Create components/app-card.fud</0>.",
+      "translation": "A link to a file that does not exist: <0>Create components/app-card.fud</0>.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 46
     },
-    "f64508a6": {
-      "source": "Un componente sin sus props obligatorias: <0>Add the required props of <app-card></0>.",
+    "6c8ad4d4": {
+      "source": "CSS fuera de tu Baseline: <0>Wrap in @supports selector(…)</0> (<1>Baseline</1>).",
+      "translation": "CSS outside your Baseline: <0>Wrap in @supports selector(…)</0> (<1>Baseline</1>).",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 47
     },
-    "3e16fa5f": {
-      "source": "Un enlace a un fichero que no existe: <0>Create components/app-card.fud</0>.",
+    "2b5c623d": {
+      "source": "Un aviso que quieres callar: <0>Silence FUDnnnn on this line</0>, y después <1>Write the reason</1> (<2>Diagnósticos</2>).",
+      "translation": "A warning you want to silence: <0>Silence FUDnnnn on this line</0>, and then <1>Write the reason</1> (<2>Diagnostics</2>).",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 48
     },
-    "6c8ad4d4": {
-      "source": "CSS fuera de tu Baseline: <0>Wrap in @supports selector(…)</0> (<1>Baseline</1>).",
+    "d0f771a8": {
+      "source": "Junto a los arreglos, <0>Explain FUDnnnn</0> abre la explicación del código en el propio editor. Si hay varios arreglos posibles, eliges tú. Si ninguno es seguro, no aparece ninguno.",
+      "translation": "Next to the fixes, <0>Explain FUDnnnn</0> opens the explanation of the code in the editor itself. If several fixes are possible, you choose. If none is safe, none appears.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 49
     },
-    "2b5c623d": {
-      "source": "Un aviso que quieres callar: <0>Silence FUDnnnn on this line</0>, y después <1>Write the reason</1> (<2>Diagnósticos</2>).",
+    "34a15ccf": {
+      "source": "Un site-nav subrayado en rojo porque falta su enlace. La bombilla ofrece Explain FUD0191 y Add link rel component for site-nav.",
+      "translation": "A site-nav underlined in red because its link is missing. The light bulb offers Explain FUD0191 and Add link rel component for site-nav.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 50
     },
-    "d0f771a8": {
-      "source": "Junto a los arreglos, <0>Explain FUDnnnn</0> abre la explicación del código en el propio editor. Si hay varios arreglos posibles, eliges tú. Si ninguno es seguro, no aparece ninguno.",
+    "19bdebbf": {
+      "source": "Un componente sin su <0><link></0>: la explicación del código y el arreglo.",
+      "translation": "A component without its <0><link></0>: the code's explanation and the fix.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 51
     },
-    "34a15ccf": {
-      "source": "Un site-nav subrayado en rojo porque falta su enlace. La bombilla ofrece Explain FUD0191 y Add link rel component for site-nav.",
+    "229facae": {
+      "source": "La extensión formatea los <0>.fud</0>, los <1>.fudapi</1> y los <2>.fudspec</2> al guardar: el markup, las directivas, el TypeScript y el CSS de dentro, de una pasada. Es el mismo formateador que usa la CLI.",
+      "translation": "The extension formats <0>.fud</0>, <1>.fudapi</1> and <2>.fudspec</2> files on save: the markup, the directives, and the TypeScript and CSS inside, in a single pass. It is the same formatter the CLI uses.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 52
     },
-    "19bdebbf": {
-      "source": "Un componente sin su <0><link></0>: la explicación del código y el arreglo.",
+    "f058f79a": {
+      "source": "<0>Propiedades personalizadas de CSS</0>: los tokens que completa tras <1>var(--</1>.",
+      "translation": "<0>CSS custom properties</0>: the tokens it completes after <1>var(--</1>.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 53
     },
-    "229facae": {
-      "source": "La extensión formatea los <0>.fud</0>, los <1>.fudapi</1> y los <2>.fudspec</2> al guardar: el markup, las directivas, el TypeScript y el CSS de dentro, de una pasada. Es el mismo formateador que usa la CLI.",
+    "5ca0aab0": {
+      "source": "<0><1>@supports</1></0>: lo que escribe la bombilla para el CSS fuera de tu Baseline.",
+      "translation": "<0><1>@supports</1></0>: what the light bulb writes for CSS outside your Baseline.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 54
     },
-    "f058f79a": {
-      "source": "<0>Propiedades personalizadas de CSS</0>: los tokens que completa tras <1>var(--</1>.",
+    "8bd3708c": {
+      "source": "<0><1><slot></1></0>: los huecos que enseña la tarjeta de un componente.",
+      "translation": "<0><1><slot></1></0>: the slots a component's card shows.",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 55
     },
-    "5ca0aab0": {
-      "source": "<0><1>@supports</1></0>: lo que escribe la bombilla para el CSS fuera de tu Baseline.",
+    "c105a26c": {
+      "source": "VS Code y compatibles",
+      "translation": "VS Code and compatible editors",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 56
     },
-    "8bd3708c": {
-      "source": "<0><1><slot></1></0>: los huecos que enseña la tarjeta de un componente.",
+    "5a420513": {
+      "source": "Snippets, órdenes y ajustes",
+      "translation": "Snippets, commands and settings",
       "where": "src/routes/docs/editors/writing.fud",
       "at": 57
     }

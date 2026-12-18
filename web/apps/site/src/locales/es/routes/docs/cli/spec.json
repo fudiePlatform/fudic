@@ -84,41 +84,47 @@
       "where": "src/routes/docs/cli/spec.fud",
       "at": 13
     },
-    "6e4ee595": {
-      "source": "fudic spec\nfudic spec --project ui",
-      "translation": "fudic spec\nfudic spec --project ui",
-      "where": "src/routes/docs/cli/spec.fud",
-      "at": 14
-    },
     "4652d2ac": {
       "source": "Desde la raíz, ejecuta los proyectos uno detrás de otro, porque cada uno abre un navegador. No se detiene en el primero que falla.",
       "translation": "Desde la raíz, ejecuta los proyectos uno detrás de otro, porque cada uno abre un navegador. No se detiene en el primero que falla.",
       "where": "src/routes/docs/cli/spec.fud",
-      "at": 15
+      "at": 14
     },
     "66dde62d": {
       "source": "Cómo salieron los criterios de cada pieza queda en su <0>.fudlog</0>, y <1><2>fudic history</2></1> lo enseña.",
       "translation": "Cómo salieron los criterios de cada pieza queda en su <0>.fudlog</0>, y <1><2>fudic history</2></1> lo enseña.",
       "where": "src/routes/docs/cli/spec.fud",
-      "at": 16
+      "at": 15
     },
     "2169e0f5": {
       "source": "Mientras escribes, los mismos criterios se ejecutan en el workbench del editor en cada guardado. <0>fudic spec</0> es para la terminal y la integración continua.",
       "translation": "Mientras escribes, los mismos criterios se ejecutan en el workbench del editor en cada guardado. <0>fudic spec</0> es para la terminal y la integración continua.",
       "where": "src/routes/docs/cli/spec.fud",
-      "at": 17
+      "at": 16
     },
     "0732c421": {
       "source": "<0>Ejecutarlo: <1>fudic spec</1></0>: lo que enseña cuando un criterio falla.",
       "translation": "<0>Ejecutarlo: <1>fudic spec</1></0>: lo que enseña cuando un criterio falla.",
       "where": "src/routes/docs/cli/spec.fud",
-      "at": 18
+      "at": 17
     },
     "831e36bc": {
       "source": "<0>El workbench</0>: los criterios en el editor.",
       "translation": "<0>El workbench</0>: los criterios en el editor.",
       "where": "src/routes/docs/cli/spec.fud",
+      "at": 18
+    },
+    "4afaac7d": {
+      "source": "fudic test",
+      "translation": "fudic test",
+      "where": "src/routes/docs/cli/spec.fud",
       "at": 19
+    },
+    "5f5f5814": {
+      "source": "fudic cert",
+      "translation": "fudic cert",
+      "where": "src/routes/docs/cli/spec.fud",
+      "at": 20
     }
   }
 }

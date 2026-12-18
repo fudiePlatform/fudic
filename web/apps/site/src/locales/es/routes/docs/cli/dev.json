@@ -120,29 +120,35 @@
       "where": "src/routes/docs/cli/dev.fud",
       "at": 19
     },
-    "4854780a": {
-      "source": "fudic dev\nfudic dev --project admin\nfudic dev --port 3000\nfudic dev --https",
-      "translation": "fudic dev\nfudic dev --project admin\nfudic dev --port 3000\nfudic dev --https",
-      "where": "src/routes/docs/cli/dev.fud",
-      "at": 20
-    },
     "32ca0a21": {
       "source": "Cada app corre su propio Vite, con su configuración, en un puerto libre que no hace falta conocer. Delante hay un proxy que manda cada petición a la app con la URL base más larga que encaja: <0>/admin/x</0> va a <1>admin</1> antes que a la app de <2>/</2>.",
       "translation": "Cada app corre su propio Vite, con su configuración, en un puerto libre que no hace falta conocer. Delante hay un proxy que manda cada petición a la app con la URL base más larga que encaja: <0>/admin/x</0> va a <1>admin</1> antes que a la app de <2>/</2>.",
       "where": "src/routes/docs/cli/dev.fud",
-      "at": 21
+      "at": 20
     },
     "218baf94": {
       "source": "El runtime de Fudic se sirve en <0>/_fudic/</0> y pertenece al origen, no a una app. Lo sirve la primera app que lo tiene.",
       "translation": "El runtime de Fudic se sirve en <0>/_fudic/</0> y pertenece al origen, no a una app. Lo sirve la primera app que lo tiene.",
       "where": "src/routes/docs/cli/dev.fud",
-      "at": 22
+      "at": 21
     },
     "b57be4ce": {
       "source": "<0>En desarrollo</0>: qué pasa en cada petición y al guardar.",
       "translation": "<0>En desarrollo</0>: qué pasa en cada petición y al guardar.",
       "where": "src/routes/docs/cli/dev.fud",
+      "at": 22
+    },
+    "83b881c3": {
+      "source": "fudic add",
+      "translation": "fudic add",
+      "where": "src/routes/docs/cli/dev.fud",
       "at": 23
+    },
+    "528ab84e": {
+      "source": "fudic preview",
+      "translation": "fudic preview",
+      "where": "src/routes/docs/cli/dev.fud",
+      "at": 24
     }
   }
 }

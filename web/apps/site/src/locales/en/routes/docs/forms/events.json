@@ -2,123 +2,141 @@
   "routes/docs/forms/events.fud": {
     "6370612e": {
       "source": "Resultado y error · Fudic",
+      "translation": "Result and error · Fudic",
       "where": "src/routes/docs/forms/events.fud",
       "at": 0
     },
     "4a7012f6": {
       "source": "fudic:result y fudic:error, los dos eventos de un formulario de Fudic: llevan lo que respondió el servidor, con su tipo, y cruzan el shadow DOM hasta la página.",
+      "translation": "fudic:result and fudic:error, the two events of a Fudic form: they carry what the server responded, with its type, and cross the shadow DOM up to the page.",
       "where": "src/routes/docs/forms/events.fud",
       "at": 1
     },
     "140ea215": {
       "source": "Dos eventos que cruzan el shadow DOM: la página se entera de lo que el servidor respondió.",
+      "translation": "Two events that cross the shadow DOM: the page learns what the server responded.",
       "where": "src/routes/docs/forms/events.fud",
       "at": 2
     },
     "470b2ff0": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/forms/events.fud",
       "at": 3
     },
     "880549bb": {
       "source": "fudic:result",
+      "translation": "fudic:result",
       "where": "src/routes/docs/forms/events.fud",
       "at": 4
     },
     "87e59c9e": {
       "source": "fudic:error",
+      "translation": "fudic:error",
       "where": "src/routes/docs/forms/events.fud",
       "at": 5
     },
     "c795edcc": {
       "source": "Cruzan el shadow DOM",
+      "translation": "They cross the shadow DOM",
       "where": "src/routes/docs/forms/events.fud",
       "at": 6
     },
     "690bdcfc": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/forms/events.fud",
       "at": 7
     },
     "e2f89c90": {
       "source": "Resultado y error",
+      "translation": "Result and error",
       "where": "src/routes/docs/forms/events.fud",
       "at": 8
     },
     "5d42141d": {
       "source": "Un formulario enviado con <0>form:=</0> (<1>Enviar al servidor</1>) termina con uno de dos eventos en el <2><form></2>:",
+      "translation": "A form submitted with <0>form:=</0> (<1>Submitting to the server</1>) ends with one of two events on the <2><form></2>:",
       "where": "src/routes/docs/forms/events.fud",
       "at": 9
     },
     "2dad0f5e": {
       "source": "<0>fudic:result</0>: el servidor respondió bien. El handler recibe lo que devolvió la función.",
+      "translation": "<0>fudic:result</0>: the server responded successfully. The handler receives what the function returned.",
       "where": "src/routes/docs/forms/events.fud",
       "at": 10
     },
     "2d2defe9": {
       "source": "<0>fudic:error</0>: la llamada falló. El handler recibe un <1>Error</1>.",
+      "translation": "<0>fudic:error</0>: the call failed. The handler receives an <1>Error</1>.",
       "where": "src/routes/docs/forms/events.fud",
       "at": 11
     },
     "762a4050": {
       "source": "Los errores que recoge el <0>catches</0> del formulario no lanzan ninguno de los dos eventos: ya están pintados en el formulario (<1>Los errores que se quedan en el formulario</1>).",
+      "translation": "Errors that the form's <0>catches</0> picks up fire neither of the two events: they are already rendered in the form (<1>Errors that stay in the form</1>).",
       "where": "src/routes/docs/forms/events.fud",
       "at": 12
     },
-    "54b80481": {
-      "source": "@code '{'\n  function done(person: Person) '{'\n    notice.set(`Saved with id $'{'person.id'}'.`);\n    personForm.$reset();\n  '}'\n'}'\n\n<form control=@personForm form:=@save @fudic:result=@done>\n  …\n</form>",
+    "78c2c648": {
+      "source": "<0>person</0> es lo que devolvió <1>save</1>, con el tipo que declara su <2>.fudapi</2>. Es el valor del servidor, no el que escribió el usuario: por eso trae el <3>id</3> que asignó la base de datos.",
+      "translation": "<0>person</0> is what <1>save</1> returned, with the type its <2>.fudapi</2> declares. It is the server's value, not the one the user typed: that is why it carries the <3>id</3> the database assigned.",
       "where": "src/routes/docs/forms/events.fud",
       "at": 13
     },
-    "78c2c648": {
-      "source": "<0>person</0> es lo que devolvió <1>save</1>, con el tipo que declara su <2>.fudapi</2>. Es el valor del servidor, no el que escribió el usuario: por eso trae el <3>id</3> que asignó la base de datos.",
+    "9042093b": {
+      "source": "<0>failed</0> recibe un <1>Error</1>. Si el error viene del servidor, es un <2>HttpError</2>, con su <3>status</3>. Un <4>@fudic:error</4> recoge el error y la página se queda donde está. Si nadie lo recoge, el error lleva a la página de error de su <5>status</5>. Un manejador escrito a mano con <6>addEventListener</6> lo recoge llamando a <7>event.preventDefault()</7>.",
+      "translation": "<0>failed</0> receives an <1>Error</1>. If the error comes from the server, it is an <2>HttpError</2>, with its <3>status</3>. A <4>@fudic:error</4> handler catches the error and the page stays where it is. If nobody catches it, the error leads to the error page for its <5>status</5>. A handler written by hand with <6>addEventListener</6> catches it by calling <7>event.preventDefault()</7>.",
       "where": "src/routes/docs/forms/events.fud",
       "at": 14
     },
-    "0a62bd00": {
-      "source": "<form control=@personForm form:=@save @fudic:error=@failed>",
+    "c97ea662": {
+      "source": "Los dos eventos son <0><1>CustomEvent</1></0> estándar que salen del componente y suben por la página. Así, la página que usa un componente con un formulario se entera de lo que respondió el servidor sin que el componente haga nada:",
+      "translation": "Both events are standard <0><1>CustomEvent</1></0>s that leave the component and bubble up the page. This way, a page that uses a component containing a form learns what the server responded without the component doing anything:",
       "where": "src/routes/docs/forms/events.fud",
       "at": 15
     },
-    "9042093b": {
-      "source": "<0>failed</0> recibe un <1>Error</1>. Si el error viene del servidor, es un <2>HttpError</2>, con su <3>status</3>. Un <4>@fudic:error</4> recoge el error y la página se queda donde está. Si nadie lo recoge, el error lleva a la página de error de su <5>status</5>. Un manejador escrito a mano con <6>addEventListener</6> lo recoge llamando a <7>event.preventDefault()</7>.",
+    "78977a13": {
+      "source": "La persona aparece en la lista solo cuando el servidor dice que sí, con su <0>id</0> real y sin volver a pedir la lista. El componente no sabe nada de la lista.",
+      "translation": "The person appears in the list only when the server says yes, with its real <0>id</0> and without fetching the list again. The component knows nothing about the list.",
       "where": "src/routes/docs/forms/events.fud",
       "at": 16
     },
-    "c97ea662": {
-      "source": "Los dos eventos son <0><1>CustomEvent</1></0> estándar que salen del componente y suben por la página. Así, la página que usa un componente con un formulario se entera de lo que respondió el servidor sin que el componente haga nada:",
+    "d60c14f9": {
+      "source": "En React se pasaría una función de componente en componente, y en Vue o Angular habría que reemitir el evento en cada nivel. Aquí lo hace el DOM.",
+      "translation": "In React you would pass a function down from component to component, and in Vue or Angular you would have to re-emit the event at each level. Here the DOM does it.",
       "where": "src/routes/docs/forms/events.fud",
       "at": 17
     },
-    "f21529e3": {
-      "source": "@code '{'\n  const people = signal(data.users);\n\n  function added(person: Person) '{'\n    people.set([...people(), person]);\n  '}'\n'}'\n\n<user-form @fudic:result=@added></user-form>",
+    "4b4f2870": {
+      "source": "Si necesitas el evento entero, escribe el handler como una llamada: <0>@fudic:result=@added($event.detail)</0>.",
+      "translation": "If you need the whole event, write the handler as a call: <0>@fudic:result=@added($event.detail)</0>.",
       "where": "src/routes/docs/forms/events.fud",
       "at": 18
     },
-    "78977a13": {
-      "source": "La persona aparece en la lista solo cuando el servidor dice que sí, con su <0>id</0> real y sin volver a pedir la lista. El componente no sabe nada de la lista.",
+    "a61b57d2": {
+      "source": "<0><1>CustomEvent</1></0>: un evento propio con un dato.",
+      "translation": "<0><1>CustomEvent</1></0>: a custom event that carries data.",
       "where": "src/routes/docs/forms/events.fud",
       "at": 19
     },
-    "d60c14f9": {
-      "source": "En React se pasaría una función de componente en componente, y en Vue o Angular habría que reemitir el evento en cada nivel. Aquí lo hace el DOM.",
+    "5c9ff64f": {
+      "source": "<0><1>Event.composed</1></0>: cómo un evento sale de un shadow root.",
+      "translation": "<0><1>Event.composed</1></0>: how an event leaves a shadow root.",
       "where": "src/routes/docs/forms/events.fud",
       "at": 20
     },
-    "4b4f2870": {
-      "source": "Si necesitas el evento entero, escribe el handler como una llamada: <0>@fudic:result=@added($event.detail)</0>.",
+    "6149e1ba": {
+      "source": "Enviar al servidor",
+      "translation": "Submitting to the server",
       "where": "src/routes/docs/forms/events.fud",
       "at": 21
     },
-    "a61b57d2": {
-      "source": "<0><1>CustomEvent</1></0>: un evento propio con un dato.",
+    "30b5e5ad": {
+      "source": "Ficheros",
+      "translation": "Files",
       "where": "src/routes/docs/forms/events.fud",
       "at": 22
-    },
-    "5c9ff64f": {
-      "source": "<0><1>Event.composed</1></0>: cómo un evento sale de un shadow root.",
-      "where": "src/routes/docs/forms/events.fud",
-      "at": 23
     }
   }
 }

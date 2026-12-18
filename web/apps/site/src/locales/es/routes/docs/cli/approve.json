@@ -60,83 +60,77 @@
       "where": "src/routes/docs/cli/approve.fud",
       "at": 9
     },
-    "540af021": {
-      "source": "fudic approve <piece>",
-      "translation": "fudic approve <piece>",
-      "where": "src/routes/docs/cli/approve.fud",
-      "at": 10
-    },
     "2a1b77e2": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/approve.fud",
-      "at": 11
+      "at": 10
     },
     "d9056591": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/approve.fud",
-      "at": 12
+      "at": 11
     },
     "2308dddb": {
       "source": "<piece>",
       "translation": "<piece>",
       "where": "src/routes/docs/cli/approve.fud",
-      "at": 13
+      "at": 12
     },
     "6c622715": {
       "source": "El <0>.fud</0> de un componente o de una ruta, o su carpeta.",
       "translation": "El <0>.fud</0> de un componente o de una ruta, o su carpeta.",
       "where": "src/routes/docs/cli/approve.fud",
-      "at": 14
+      "at": 13
     },
     "bf2df1b6": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/approve.fud",
-      "at": 15
+      "at": 14
     },
     "fca75f97": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/approve.fud",
-      "at": 16
+      "at": 15
     },
     "8dad5d15": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/approve.fud",
-      "at": 17
+      "at": 16
     },
     "f2c98467": {
       "source": "Enseña lo que haría, sin escribir nada.",
       "translation": "Enseña lo que haría, sin escribir nada.",
       "where": "src/routes/docs/cli/approve.fud",
-      "at": 18
+      "at": 17
     },
     "a6859259": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/approve.fud",
-      "at": 19
-    },
-    "b24ef092": {
-      "source": "fudic approve src/components/shop-cart\nfudic approve src/routes/blog/index.fud",
-      "translation": "fudic approve src/components/shop-cart\nfudic approve src/routes/blog/index.fud",
-      "where": "src/routes/docs/cli/approve.fud",
-      "at": 20
-    },
-    "e3d18ad1": {
-      "source": "fudic approve src/components/shop-cart --dry-run\ndry run — nothing written\n  create  src/components/shop-cart/shop-cart.fudlog",
-      "translation": "fudic approve src/components/shop-cart --dry-run\ndry run — nothing written\n  create  src/components/shop-cart/shop-cart.fudlog",
-      "where": "src/routes/docs/cli/approve.fud",
-      "at": 21
+      "at": 18
     },
     "03be7295": {
       "source": "<0>Aprobar los criterios</0>: qué guarda la aprobación y cuándo caduca.",
       "translation": "<0>Aprobar los criterios</0>: qué guarda la aprobación y cuándo caduca.",
       "where": "src/routes/docs/cli/approve.fud",
-      "at": 22
+      "at": 19
+    },
+    "93bdc70d": {
+      "source": "fudic guide",
+      "translation": "fudic guide",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 20
+    },
+    "2b012f12": {
+      "source": "fudic accept",
+      "translation": "fudic accept",
+      "where": "src/routes/docs/cli/approve.fud",
+      "at": 21
     }
   }
 }

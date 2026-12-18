@@ -2,106 +2,127 @@
   "routes/docs/cli/generate/guide.fud": {
     "38179681": {
       "source": "fudic generate guide · Fudic",
+      "translation": "fudic generate guide · Fudic",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 0
     },
     "d14041e1": {
       "source": "fudic generate guide copia al proyecto todos los ficheros de la guía de estilos, para cambiarlos. Es lo mismo que fudic guide eject --all.",
+      "translation": "fudic generate guide copies all the files of the style guide into the project, so you can change them. It is the same as fudic guide eject --all.",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 1
     },
     "2d3c8bcd": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 2
     },
     "d965bd55": {
       "source": "Opciones",
+      "translation": "Options",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 3
     },
     "4fc9a833": {
       "source": "Ejemplos",
+      "translation": "Examples",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 4
     },
     "3eff6102": {
       "source": "Lo que escribe",
+      "translation": "What it writes",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 5
     },
     "fa9bdcc5": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 6
     },
     "f4a0e2a2": {
       "source": "En la guía",
+      "translation": "In the guide",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 7
     },
     "d91e3a78": {
       "source": "fudic generate guide",
+      "translation": "fudic generate guide",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 8
     },
     "f01909b7": {
       "source": "Copia al proyecto todos los ficheros de <0>@fudic/guide</0>, para cambiarlos. Es lo mismo que <1><2>fudic guide eject --all</2></1>: el proyecto sigue dependiendo de <3>@fudic/guide</3>, y cada copia sustituye al fichero con el mismo nombre.",
+      "translation": "Copies all the files of <0>@fudic/guide</0> into the project, so you can change them. It is the same as <1><2>fudic guide eject --all</2></1>: the project still depends on <3>@fudic/guide</3>, and each copy replaces the file with the same name.",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 9
     },
     "e78b8d22": {
       "source": "Opción",
+      "translation": "Option",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 10
     },
     "b8366793": {
       "source": "Qué hace",
+      "translation": "What it does",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 11
     },
     "80db784d": {
       "source": "--project <name>",
+      "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 12
     },
     "1720a194": {
       "source": "En un workspace, el proyecto al que se copia. Por defecto, la librería que declara <0>guide.pieces</0>: la <1>libs/brand</1> que crea <2>fudic new --workspace</2>.",
+      "translation": "In a workspace, the project to copy into. Defaults to the library that declares <0>guide.pieces</0>: the <1>libs/brand</1> that <2>fudic new --workspace</2> creates.",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 13
     },
     "fc367487": {
       "source": "--dry-run",
+      "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 14
     },
     "56e51c3b": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "translation": "Shows what it would create and what it would change, without writing anything.",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 15
     },
     "53480c35": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "The options common to all commands also work: <0>--json</0>, <1>--cwd</1> and <2>--help</2>. They are explained in <3>Options of every command</3>.",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 16
     },
-    "4fe350f5": {
-      "source": "fudic g guide\nfudic g guide --project web",
+    "aa03c040": {
+      "source": "Copiar la guía entera solo hace falta para cambiar casi todo. Para cambiar unas pocas piezas, <0>fudic guide eject input tokens</0> copia solo esas, y las demás se siguen actualizando con <1>@fudic/guide</1>. La fuente y el favicon no están en la guía: son <2>la marca</2> del proyecto.",
+      "translation": "You only need to copy the whole guide if you want to change almost everything. To change a few pieces, <0>fudic guide eject input tokens</0> copies only those, and the others keep updating with <1>@fudic/guide</1>. The font and the favicon are not part of the guide: they are the project''s <2>brand</2>.",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 17
     },
-    "c46fc76c": {
-      "source": "fudic g guide --dry-run\ndry run — nothing written\n  create  src/guide/tokens.css\n  create  src/guide/document.css\n  create  src/guide/base.css\n  create  src/guide/h1.css\n  create  src/guide/h2.css\n  …\n  modify  fudic.json",
+    "130bdc45": {
+      "source": "<0>Hacer tuya una pieza</0>: qué cambia en la página y en los componentes.",
+      "translation": "<0>Making a piece your own</0>: what changes in the page and in the components.",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 18
     },
-    "aa03c040": {
-      "source": "Copiar la guía entera solo hace falta para cambiar casi todo. Para cambiar unas pocas piezas, <0>fudic guide eject input tokens</0> copia solo esas, y las demás se siguen actualizando con <1>@fudic/guide</1>. La fuente y el favicon no están en la guía: son <2>la marca</2> del proyecto.",
+    "163ddab2": {
+      "source": "fudic generate lib",
+      "translation": "fudic generate lib",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 19
     },
-    "130bdc45": {
-      "source": "<0>Hacer tuya una pieza</0>: qué cambia en la página y en los componentes.",
+    "ee00583f": {
+      "source": "fudic generate service",
+      "translation": "fudic generate service",
       "where": "src/routes/docs/cli/generate/guide.fud",
       "at": 20
     }

@@ -1,0 +1,220 @@
+{
+  "routes/first-app.fud": {
+    "41161212": {
+      "source": "3. Cambia la página de inicio",
+      "translation": "3. Change the home page",
+      "where": "src/routes/first-app.fud",
+      "at": 7
+    },
+    "44703649": {
+      "source": "Abre <0>http://localhost:5173/</0>. Verás la página de bienvenida, con el título «Your app is ready» y un contador. Deja la terminal abierta, porque <1>fudic dev</1> vuelve a pintar la página cada vez que guardas un fichero. Lo cuenta la página de <2><3>fudic dev</3></2>.",
+      "translation": "Open <0>http://localhost:5173/</0>. You will see the welcome page, with the title \"Your app is ready\" and a counter. Leave the terminal open, because <1>fudic dev</1> renders the page again every time you save a file. The <2><3>fudic dev</3></2> page covers this.",
+      "where": "src/routes/first-app.fud",
+      "at": 21
+    },
+    "f57e519d": {
+      "source": "Tu primera app · Tutoriales de Fudic",
+      "translation": "Your first app · Fudic tutorials",
+      "where": "src/routes/first-app.fud",
+      "at": 0
+    },
+    "80565d15": {
+      "source": "Crea una app de Fudic con su CLI, arráncala, cambia su página de inicio y sirve la versión que desplegarías.",
+      "translation": "Create a Fudic app with its CLI, start it, change its home page and serve the version you would deploy.",
+      "where": "src/routes/first-app.fud",
+      "at": 1
+    },
+    "6f7559e5": {
+      "source": "Crea una app con la CLI, arráncala, cambia su página de inicio y sirve su build.",
+      "translation": "Create an app with the CLI, start it, change its home page and serve its build.",
+      "where": "src/routes/first-app.fud",
+      "at": 2
+    },
+    "e1fb379f": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/first-app.fud",
+      "at": 3
+    },
+    "62f6d4b3": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/first-app.fud",
+      "at": 4
+    },
+    "81f4e237": {
+      "source": "1. Crea la app",
+      "translation": "1. Create the app",
+      "where": "src/routes/first-app.fud",
+      "at": 5
+    },
+    "e67da26e": {
+      "source": "2. Arráncala",
+      "translation": "2. Start it",
+      "where": "src/routes/first-app.fud",
+      "at": 6
+    },
+    "911a747f": {
+      "source": "4. Mira lo que llega",
+      "translation": "4. See what arrives",
+      "where": "src/routes/first-app.fud",
+      "at": 8
+    },
+    "337a877f": {
+      "source": "5. Sirve el build",
+      "translation": "5. Serve the build",
+      "where": "src/routes/first-app.fud",
+      "at": 9
+    },
+    "e228aea7": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/first-app.fud",
+      "at": 10
+    },
+    "b3acfc5f": {
+      "source": "Principiante",
+      "translation": "Beginner",
+      "where": "src/routes/first-app.fud",
+      "at": 11
+    },
+    "6c96479d": {
+      "source": "Primeros pasos",
+      "translation": "First steps",
+      "where": "src/routes/first-app.fud",
+      "at": 12
+    },
+    "d033453f": {
+      "source": "Tu primera app",
+      "translation": "Your first app",
+      "where": "src/routes/first-app.fud",
+      "at": 13
+    },
+    "b3bb07eb": {
+      "source": "Creas una app de Fudic con su CLI, la arrancas, cambias su página de inicio y sirves la versión que desplegarías.",
+      "translation": "You create a Fudic app with its CLI, start it, change its home page and serve the version you would deploy.",
+      "where": "src/routes/first-app.fud",
+      "at": 14
+    },
+    "36408ee4": {
+      "source": "Crear una app con <0>fudic new</0>.",
+      "translation": "Create an app with <0>fudic new</0>.",
+      "where": "src/routes/first-app.fud",
+      "at": 15
+    },
+    "203c1ec5": {
+      "source": "Arrancarla con <0>fudic dev</0> y ver cada cambio al guardar.",
+      "translation": "Start it with <0>fudic dev</0> and see every change when you save.",
+      "where": "src/routes/first-app.fud",
+      "at": 16
+    },
+    "d00e029d": {
+      "source": "Construirla con <0>fudic build</0> y servir el build con <1>fudic preview</1>.",
+      "translation": "Build it with <0>fudic build</0> and serve the build with <1>fudic preview</1>.",
+      "where": "src/routes/first-app.fud",
+      "at": 17
+    },
+    "26cb1f4c": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/first-app.fud",
+      "at": 18
+    },
+    "4b6b4e6d": {
+      "source": "La CLI crea la carpeta <0>my-app</0> con una página de bienvenida, un layout y la marca de la app en <1>src/brand/</1>, que son su favicon, su fuente y sus colores. Después instala las dependencias y hace el primer commit. Sus opciones están en la página de <2><3>fudic new</3></2>.",
+      "translation": "The CLI creates the <0>my-app</0> folder with a welcome page, a layout and the app''s brand in <1>src/brand/</1>, which is its favicon, its font and its colors. Then it installs the dependencies and makes the first commit. Its options are covered on the <2><3>fudic new</3></2> page.",
+      "where": "src/routes/first-app.fud",
+      "at": 19
+    },
+    "4d20a0d1": {
+      "source": "La terminal dice dónde está la app:",
+      "translation": "The terminal tells you where the app is:",
+      "where": "src/routes/first-app.fud",
+      "at": 20
+    },
+    "f46d8b10": {
+      "source": "Cada <0>.fud</0> de <1>src/routes/</1> es una página, y su URL sale de dónde está el fichero. La página de inicio es <2>index.fud</2>. Sustituye su contenido por este:",
+      "translation": "Each <0>.fud</0> file in <1>src/routes/</1> is a page, and its URL comes from where the file is. The home page is <2>index.fud</2>. Replace its content with this:",
+      "where": "src/routes/first-app.fud",
+      "at": 22
+    },
+    "58ace46a": {
+      "source": "<0><link rel=\"layout\"></0> enlaza el layout: el documento completo, con su <1><html></1> y su <2><head></2>, en el que se pinta la página.",
+      "translation": "<0><link rel=\"layout\"></0> links the layout: the complete document, with its <1><html></1> and its <2><head></2>, in which the page is rendered.",
+      "where": "src/routes/first-app.fud",
+      "at": 23
+    },
+    "9b3a0bca": {
+      "source": "<0>@code</0> es TypeScript. El servidor lo ejecuta al pintar la página, y <1>@name</1> escribe el valor de <2>name</2> en el HTML.",
+      "translation": "<0>@code</0> is TypeScript. The server runs it when it renders the page, and <1>@name</1> writes the value of <2>name</2> into the HTML.",
+      "where": "src/routes/first-app.fud",
+      "at": 24
+    },
+    "838090a5": {
+      "source": "El <0><head></0> de la página añade su título y su descripción al <1><head></1> del layout.",
+      "translation": "The page''s <0><head></0> adds its title and description to the layout''s <1><head></1>.",
+      "where": "src/routes/first-app.fud",
+      "at": 25
+    },
+    "0ece8975": {
+      "source": "Guarda. El navegador se recarga solo y muestra «Hello, Fudic». La terminal lo confirma:",
+      "translation": "Save. The browser reloads by itself and shows \"Hello, Fudic\". The terminal confirms it:",
+      "where": "src/routes/first-app.fud",
+      "at": 26
+    },
+    "fe7131b9": {
+      "source": "El contador de la bienvenida era un componente, en <0>src/components/myapp-counter/</0>. Ya no lo usa ninguna página, así que bórralo:",
+      "translation": "The welcome page''s counter was a component, in <0>src/components/myapp-counter/</0>. No page uses it any more, so delete it:",
+      "where": "src/routes/first-app.fud",
+      "at": 27
+    },
+    "c709d28a": {
+      "source": "Las páginas y los layouts se explican en <0>Rutas y layouts</0>, y lo que se escribe con <1>@</1> en <2>Expresiones y control de flujo</2>.",
+      "translation": "Pages and layouts are explained in <0>Routes and layouts</0>, and what you write with <1>@</1> in <2>Expressions and control flow</2>.",
+      "where": "src/routes/first-app.fud",
+      "at": 28
+    },
+    "6cb116d0": {
+      "source": "Abre el código fuente de la página con Ctrl+U. Dentro del <0><body></0> está esto:",
+      "translation": "Open the page source with Ctrl+U. Inside the <0><body></0> you will find this:",
+      "where": "src/routes/first-app.fud",
+      "at": 29
+    },
+    "88fbe66e": {
+      "source": "No queda ni <0>@code</0> ni <1>@name</1>. El servidor los ha resuelto, y el navegador recibe HTML estándar.",
+      "translation": "There is no <0>@code</0> or <1>@name</1> left. The server has resolved them, and the browser receives standard HTML.",
+      "where": "src/routes/first-app.fud",
+      "at": 30
+    },
+    "70cc15be": {
+      "source": "Detén <0>fudic dev</0> con Ctrl+C. Construye la app y sirve el resultado:",
+      "translation": "Stop <0>fudic dev</0> with Ctrl+C. Build the app and serve the result:",
+      "where": "src/routes/first-app.fud",
+      "at": 31
+    },
+    "f7ba4016": {
+      "source": "Abre <0>http://localhost:4173/</0>. Es la misma página, pero servida desde <1>dist/</1>, que es lo que desplegarías. Ahora llega además con las cabeceras de <2>page.headers</2>, entre ellas su Content Security Policy. Lo cuenta <3>El build y la preview</3>.",
+      "translation": "Open <0>http://localhost:4173/</0>. It is the same page, but served from <1>dist/</1>, which is what you would deploy. Now it also arrives with the headers from <2>page.headers</2>, including its Content Security Policy. <3>Build and preview</3> explains this.",
+      "where": "src/routes/first-app.fud",
+      "at": 32
+    },
+    "adc6c316": {
+      "source": "El proyecto terminado está en <0>la solución de Tu primera app, en GitHub</0>. Compara tu <1>src/routes/index.fud</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to Your first app on GitHub</0>. Compare your <1>src/routes/index.fud</1> with theirs.",
+      "where": "src/routes/first-app.fud",
+      "at": 33
+    },
+    "a6f133ed": {
+      "source": "Todas las categorías",
+      "translation": "All categories",
+      "where": "src/routes/first-app.fud",
+      "at": 34
+    },
+    "65f84d20": {
+      "source": "Tu primer componente",
+      "translation": "Your first component",
+      "where": "src/routes/first-app.fud",
+      "at": 35
+    }
+  }
+}

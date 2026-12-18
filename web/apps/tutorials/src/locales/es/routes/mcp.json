@@ -1,0 +1,274 @@
+{
+  "routes/mcp.fud": {
+    "63112081": {
+      "source": "El proyecto terminado está en <0>la solución de Construir con tu agente usando el MCP de Fudic, en GitHub</0>, con el historial de la pieza en su <1>.fudlog</1>. Tu componente será distinto, porque lo escribe tu agente, pero pasará por las mismas fases.",
+      "translation": "El proyecto terminado está en <0>la solución de Construir con tu agente usando el MCP de Fudic, en GitHub</0>, con el historial de la pieza en su <1>.fudlog</1>. Tu componente será distinto, porque lo escribe tu agente, pero pasará por las mismas fases.",
+      "where": "src/routes/mcp.fud",
+      "at": 42
+    },
+    "77683818": {
+      "source": "Deja la portada para luego y empieza por un componente pequeño. Pídelo como se lo pedirías a una persona:",
+      "translation": "Deja la portada para luego y empieza por un componente pequeño. Pídelo como se lo pedirías a una persona:",
+      "where": "src/routes/mcp.fud",
+      "at": 26
+    },
+    "c145ffe4": {
+      "source": "Construir con tu agente usando el MCP de Fudic · Tutoriales de Fudic",
+      "translation": "Construir con tu agente usando el MCP de Fudic · Tutoriales de Fudic",
+      "where": "src/routes/mcp.fud",
+      "at": 0
+    },
+    "c4531fa0": {
+      "source": "Conecta tu agente al MCP de Fudic, comprueba la conexión con fudic_status y lleva un componente de la petición a terminado: apruebas sus criterios y su aspecto, y el modelo hace el resto.",
+      "translation": "Conecta tu agente al MCP de Fudic, comprueba la conexión con fudic_status y lleva un componente de la petición a terminado: apruebas sus criterios y su aspecto, y el modelo hace el resto.",
+      "where": "src/routes/mcp.fud",
+      "at": 1
+    },
+    "db3d2093": {
+      "source": "Pide un componente con tus palabras, aprueba lo que es tuyo y deja que el modelo escriba las pruebas y el código.",
+      "translation": "Pide un componente con tus palabras, aprueba lo que es tuyo y deja que el modelo escriba las pruebas y el código.",
+      "where": "src/routes/mcp.fud",
+      "at": 2
+    },
+    "e6ae8f99": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/mcp.fud",
+      "at": 3
+    },
+    "943b0b40": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/mcp.fud",
+      "at": 4
+    },
+    "0fe7019f": {
+      "source": "1. Crea la app y abre tu agente",
+      "translation": "1. Crea la app y abre tu agente",
+      "where": "src/routes/mcp.fud",
+      "at": 5
+    },
+    "a0a0066d": {
+      "source": "2. Comprueba que está conectado",
+      "translation": "2. Comprueba que está conectado",
+      "where": "src/routes/mcp.fud",
+      "at": 6
+    },
+    "05a627c3": {
+      "source": "3. Pide una pieza y aprueba sus criterios",
+      "translation": "3. Pide una pieza y aprueba sus criterios",
+      "where": "src/routes/mcp.fud",
+      "at": 7
+    },
+    "0b367b82": {
+      "source": "4. Deja que trabaje, y vigílalo",
+      "translation": "4. Deja que trabaje, y vigílalo",
+      "where": "src/routes/mcp.fud",
+      "at": 8
+    },
+    "98a7bfde": {
+      "source": "5. Aprueba cómo se ve",
+      "translation": "5. Aprueba cómo se ve",
+      "where": "src/routes/mcp.fud",
+      "at": 9
+    },
+    "1b02360e": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/mcp.fud",
+      "at": 10
+    },
+    "fa4a5f6e": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/mcp.fud",
+      "at": 11
+    },
+    "c18ac33f": {
+      "source": "Agentes",
+      "translation": "Agentes",
+      "where": "src/routes/mcp.fud",
+      "at": 12
+    },
+    "e3d49680": {
+      "source": "Construir con tu agente usando el MCP de Fudic",
+      "translation": "Construir con tu agente usando el MCP de Fudic",
+      "where": "src/routes/mcp.fud",
+      "at": 13
+    },
+    "1412a2d6": {
+      "source": "Pides un componente a tu agente con tus palabras, apruebas sus criterios y su aspecto, y el modelo escribe las pruebas y el código hasta dejarlo terminado.",
+      "translation": "Pides un componente a tu agente con tus palabras, apruebas sus criterios y su aspecto, y el modelo escribe las pruebas y el código hasta dejarlo terminado.",
+      "where": "src/routes/mcp.fud",
+      "at": 14
+    },
+    "a3c9b4ae": {
+      "source": "Conectar tu agente al MCP de Fudic y comprobar que lo usa.",
+      "translation": "Conectar tu agente al MCP de Fudic y comprobar que lo usa.",
+      "where": "src/routes/mcp.fud",
+      "at": 15
+    },
+    "555a3fd9": {
+      "source": "Llevar un componente de la petición a terminado, decidiendo solo lo que es tuyo.",
+      "translation": "Llevar un componente de la petición a terminado, decidiendo solo lo que es tuyo.",
+      "where": "src/routes/mcp.fud",
+      "at": 16
+    },
+    "34e97f48": {
+      "source": "Ver cómo el MCP frena al modelo cuando cambia un test, y leer el historial de la pieza.",
+      "translation": "Ver cómo el MCP frena al modelo cuando cambia un test, y leer el historial de la pieza.",
+      "where": "src/routes/mcp.fud",
+      "at": 17
+    },
+    "f6d2ea07": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm, git y un agente, como <0>Claude Code</0>.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm, git y un agente, como <0>Claude Code</0>.",
+      "where": "src/routes/mcp.fud",
+      "at": 18
+    },
+    "75bc66de": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI deja el MCP instalado y configurado. Un MCP es un servidor que da herramientas a un modelo, y el de Fudic le enseña Fudic y comprueba cada paso que da. <1>.mcp.json</1> le dice a Claude Code cómo arrancarlo:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI deja el MCP instalado y configurado. Un MCP es un servidor que da herramientas a un modelo, y el de Fudic le enseña Fudic y comprueba cada paso que da. <1>.mcp.json</1> le dice a Claude Code cómo arrancarlo:",
+      "where": "src/routes/mcp.fud",
+      "at": 19
+    },
+    "d14ff549": {
+      "source": "Y <0>AGENTS.md</0>, el fichero que lee un agente al abrir el proyecto, le dice que lo use:",
+      "translation": "Y <0>AGENTS.md</0>, el fichero que lee un agente al abrir el proyecto, le dice que lo use:",
+      "where": "src/routes/mcp.fud",
+      "at": 20
+    },
+    "455b8f7b": {
+      "source": "Con Claude Code, abre la carpeta <0>my-app</0>, ejecuta <1>claude</1> y aprueba el servidor <2>fudic</2> cuando te lo pida. Copilot en VS Code, Cursor, Windsurf, Antigravity, Gemini CLI y Codex leen otro fichero, y la CLI lo escribe. Con Cursor, por ejemplo:",
+      "translation": "Con Claude Code, abre la carpeta <0>my-app</0>, ejecuta <1>claude</1> y aprueba el servidor <2>fudic</2> cuando te lo pida. Copilot en VS Code, Cursor, Windsurf, Antigravity, Gemini CLI y Codex leen otro fichero, y la CLI lo escribe. Con Cursor, por ejemplo:",
+      "where": "src/routes/mcp.fud",
+      "at": 21
+    },
+    "8d41c1ff": {
+      "source": "El nombre de cada agente y lo que pide cada uno están en <0>Desde un agente</0>.",
+      "translation": "El nombre de cada agente y lo que pide cada uno están en <0>Desde un agente</0>.",
+      "where": "src/routes/mcp.fud",
+      "at": 22
+    },
+    "5b1e93fe": {
+      "source": "Escribe en el agente:",
+      "translation": "Escribe en el agente:",
+      "where": "src/routes/mcp.fud",
+      "at": 23
+    },
+    "57e3faa7": {
+      "source": "<0>fudic_status</0> es la herramienta que dice dónde está el proyecto y qué toca ahora. Si el agente la encuentra, responde con el nombre de tu proyecto. Esto es lo que recibe:",
+      "translation": "<0>fudic_status</0> es la herramienta que dice dónde está el proyecto y qué toca ahora. Si el agente la encuentra, responde con el nombre de tu proyecto. Esto es lo que recibe:",
+      "where": "src/routes/mcp.fud",
+      "at": 24
+    },
+    "f06fb5ed": {
+      "source": "Cada componente y cada página es una pieza, y cada pieza pasa por unas fases en orden. La portada está en la primera, <0>criteria</0>, y <1>next</1> le dice al modelo el siguiente paso: preguntarte qué tiene que hacer. El agente te lo pregunta con sus palabras.",
+      "translation": "Cada componente y cada página es una pieza, y cada pieza pasa por unas fases en orden. La portada está en la primera, <0>criteria</0>, y <1>next</1> le dice al modelo el siguiente paso: preguntarte qué tiene que hacer. El agente te lo pregunta con sus palabras.",
+      "where": "src/routes/mcp.fud",
+      "at": 25
+    },
+    "b8cd653f": {
+      "source": "El modelo lee la guía de Fudic que trae el MCP y crea el componente con <0>fudic_generate</0>, que le responde lo mismo que <1>fudic g component</1>:",
+      "translation": "El modelo lee la guía de Fudic que trae el MCP y crea el componente con <0>fudic_generate</0>, que le responde lo mismo que <1>fudic g component</1>:",
+      "where": "src/routes/mcp.fud",
+      "at": 27
+    },
+    "4bdab51b": {
+      "source": "El tag lleva el prefijo del proyecto, <0>myapp-</0>. Si el modelo pide <1>stock-status</1> a secas, el MCP no crea nada y le responde <2>FUD1412</2> con el nombre bueno. Con el componente creado, <3>fudic_status</3> le pide algo antes que los criterios:",
+      "translation": "El tag lleva el prefijo del proyecto, <0>myapp-</0>. Si el modelo pide <1>stock-status</1> a secas, el MCP no crea nada y le responde <2>FUD1412</2> con el nombre bueno. Con el componente creado, <3>fudic_status</3> le pide algo antes que los criterios:",
+      "where": "src/routes/mcp.fud",
+      "at": 28
+    },
+    "fabfe000": {
+      "source": "Los tokens son los colores, espacios y tamaños de la guía de estilos, y el modelo te los enseña antes de usarlos. Después te propone las props y los criterios del componente, lo que tiene que cumplir: aquí, una prop <0>inStock</0> y un criterio por caso. Tu agente usará otras palabras y quizá otros nombres. Lee los criterios como lo comprobarías tú, mirando o tocando la pieza, y pide lo que falte. Cuando estén bien, apruébalo todo:",
+      "translation": "Los tokens son los colores, espacios y tamaños de la guía de estilos, y el modelo te los enseña antes de usarlos. Después te propone las props y los criterios del componente, lo que tiene que cumplir: aquí, una prop <0>inStock</0> y un criterio por caso. Tu agente usará otras palabras y quizá otros nombres. Lee los criterios como lo comprobarías tú, mirando o tocando la pieza, y pide lo que falte. Cuando estén bien, apruébalo todo:",
+      "where": "src/routes/mcp.fud",
+      "at": 29
+    },
+    "8bdfc0da": {
+      "source": "El modelo los escribe en el <0>.fudspec</0> del componente, que comprueba cada criterio en un navegador:",
+      "translation": "El modelo los escribe en el <0>.fudspec</0> del componente, que comprueba cada criterio en un navegador:",
+      "where": "src/routes/mcp.fud",
+      "at": 30
+    },
+    "375a1ad6": {
+      "source": "Y apunta tu aprobación en su historial, el <0>.fudlog</0>, con tu nombre de git. El MCP le pide esperar a tu sí antes de apuntarla: esa decisión es solo tuya.",
+      "translation": "Y apunta tu aprobación en su historial, el <0>.fudlog</0>, con tu nombre de git. El MCP le pide esperar a tu sí antes de apuntarla: esa decisión es solo tuya.",
+      "where": "src/routes/mcp.fud",
+      "at": 31
+    },
+    "1afd5abb": {
+      "source": "Ahora trabaja el modelo, sin preguntarte. Escribe los tests unitarios y comprueba que fallan, porque el componente aún no hace nada. Después escribe el <0>.fud</0> hasta que pasan los tests y los criterios. En esa fase, los tests son el juez: el modelo cambia el componente, no las pruebas.",
+      "translation": "Ahora trabaja el modelo, sin preguntarte. Escribe los tests unitarios y comprueba que fallan, porque el componente aún no hace nada. Después escribe el <0>.fud</0> hasta que pasan los tests y los criterios. En esa fase, los tests son el juez: el modelo cambia el componente, no las pruebas.",
+      "where": "src/routes/mcp.fud",
+      "at": 32
+    },
+    "7c56efcc": {
+      "source": "En esta ejecución, con el componente ya escrito, los dos tests seguían fallando: leían <0>t.host.textContent</0>, el texto del propio elemento, y el contenido está dentro de su shadow root. El modelo cambió los tests a <1>t.root</1>, y el MCP se lo dijo al volver a ejecutarlos:",
+      "translation": "En esta ejecución, con el componente ya escrito, los dos tests seguían fallando: leían <0>t.host.textContent</0>, el texto del propio elemento, y el contenido está dentro de su shadow root. El modelo cambió los tests a <1>t.root</1>, y el MCP se lo dijo al volver a ejecutarlos:",
+      "where": "src/routes/mcp.fud",
+      "at": 33
+    },
+    "de045584": {
+      "source": "Así que el modelo te enseña el cambio y por qué lo hizo, y espera. Esta vez el test estaba mal y el arreglo es bueno. Díselo, y pide ver el resultado:",
+      "translation": "Así que el modelo te enseña el cambio y por qué lo hizo, y espera. Esta vez el test estaba mal y el arreglo es bueno. Díselo, y pide ver el resultado:",
+      "where": "src/routes/mcp.fud",
+      "at": 34
+    },
+    "5fe2b704": {
+      "source": "Si el modelo se salta un paso que el MCP le pide, hay frases para devolverlo al camino en <0>Trabajar con el MCP</0>.",
+      "translation": "Si el modelo se salta un paso que el MCP le pide, hay frases para devolverlo al camino en <0>Trabajar con el MCP</0>.",
+      "where": "src/routes/mcp.fud",
+      "at": 35
+    },
+    "a032ec40": {
+      "source": "El modelo llama a <0>fudic_look</0>, que pinta cada caso del componente en un navegador y guarda una captura de cada uno, y te las enseña:",
+      "translation": "El modelo llama a <0>fudic_look</0>, que pinta cada caso del componente en un navegador y guarda una captura de cada uno, y te las enseña:",
+      "where": "src/routes/mcp.fud",
+      "at": 36
+    },
+    "b345aa77": {
+      "source": "Las dos capturas son texto sin estilo, y no es lo que se quería:",
+      "translation": "Las dos capturas son texto sin estilo, y no es lo que se quería:",
+      "where": "src/routes/mcp.fud",
+      "at": 37
+    },
+    "d8f0ef18": {
+      "source": "El modelo cambia el CSS con los tokens que aprobaste (<0>--guide-success</0> y <1>--guide-raised</1>), vuelve a pasar los tests y los criterios, y repite las capturas: una insignia verde, con el texto en blanco, y otra gris clara. Ver no es aprobar. Cuando te guste, dilo:",
+      "translation": "El modelo cambia el CSS con los tokens que aprobaste (<0>--guide-success</0> y <1>--guide-raised</1>), vuelve a pasar los tests y los criterios, y repite las capturas: una insignia verde, con el texto en blanco, y otra gris clara. Ver no es aprobar. Cuando te guste, dilo:",
+      "where": "src/routes/mcp.fud",
+      "at": 38
+    },
+    "5d87a35e": {
+      "source": "El modelo apunta el aspecto y marca el componente como terminado; el MCP comprueba de paso que el componente y su prop tienen su documentación. Compruébalo tú en la terminal, sin el agente:",
+      "translation": "El modelo apunta el aspecto y marca el componente como terminado; el MCP comprueba de paso que el componente y su prop tienen su documentación. Compruébalo tú en la terminal, sin el agente:",
+      "where": "src/routes/mcp.fud",
+      "at": 39
+    },
+    "3996f428": {
+      "source": "El historial guarda todo el recorrido, con tus decisiones en medio:",
+      "translation": "El historial guarda todo el recorrido, con tus decisiones en medio:",
+      "where": "src/routes/mcp.fud",
+      "at": 40
+    },
+    "e76a3d81": {
+      "source": "Cada línea <0>tests</0> lleva al final el hash del fichero de tests. Cuando pasa de <1>c2cb87015742</1> a <2>57ac26de2171</2> es el cambio del paso 4, y por eso el MCP lo vio. Si mañana cambia el <3>.fudspec</3> o el aspecto del componente, la aprobación caduca y el modelo te vuelve a preguntar. Qué hace cada fase está en <4>Las fases de una pieza</4>, y cuándo caduca lo que apruebas, en <5>Aprobar, caducar y reabrir</5>.",
+      "translation": "Cada línea <0>tests</0> lleva al final el hash del fichero de tests. Cuando pasa de <1>c2cb87015742</1> a <2>57ac26de2171</2> es el cambio del paso 4, y por eso el MCP lo vio. Si mañana cambia el <3>.fudspec</3> o el aspecto del componente, la aprobación caduca y el modelo te vuelve a preguntar. Qué hace cada fase está en <4>Las fases de una pieza</4>, y cuándo caduca lo que apruebas, en <5>Aprobar, caducar y reabrir</5>.",
+      "where": "src/routes/mcp.fud",
+      "at": 41
+    },
+    "1f843646": {
+      "source": "Dos apps y una librería",
+      "translation": "Dos apps y una librería",
+      "where": "src/routes/mcp.fud",
+      "at": 43
+    },
+    "5a46c2d9": {
+      "source": "Todas las categorías",
+      "translation": "Todas las categorías",
+      "where": "src/routes/mcp.fud",
+      "at": 44
+    }
+  }
+}

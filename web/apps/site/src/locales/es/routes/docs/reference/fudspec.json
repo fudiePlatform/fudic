@@ -4,13 +4,13 @@
       "source": "<0><1>min-width</1></0> y <2><3>min-height</3></2> <4><target> <px></4>: su tamaño mínimo.",
       "translation": "<0><1>min-width</1></0> y <2><3>min-height</3></2> <4><target> <px></4>: su tamaño mínimo.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 81
+      "at": 74
     },
     "83089621": {
       "source": "<0><1>number</1></0>: un número.",
       "translation": "<0><1>number</1></0>: un número.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 37
+      "at": 33
     },
     "6bf4903b": {
       "source": "El lenguaje .fudspec · Fudic",
@@ -102,455 +102,425 @@
       "where": "src/routes/docs/reference/fudspec.fud",
       "at": 14
     },
-    "d3c93a1d": {
-      "source": "component app-counter\n\ncriterion adds-one\n  given\n    props from-two\n  when\n    click role:button/\"+1\"\n  then\n    text output \"3\"",
-      "translation": "component app-counter\n\ncriterion adds-one\n  given\n    props from-two\n  when\n    click role:button/\"+1\"\n  then\n    text output \"3\"",
-      "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 15
-    },
     "239cc388": {
       "source": "<0>La sangría</0> es exactamente de 0, 2 o 4 espacios: la cabecera y <1>criterion</1> en 0, los bloques en 2, los pasos en 4. Otra cosa es <2><3>FUD0921</3></2>.",
       "translation": "<0>La sangría</0> es exactamente de 0, 2 o 4 espacios: la cabecera y <1>criterion</1> en 0, los bloques en 2, los pasos en 4. Otra cosa es <2><3>FUD0921</3></2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 16
+      "at": 15
     },
     "742625db": {
       "source": "<0>Las palabras</0> se separan con espacios; un texto va entre comillas, con <1>\\\"</1> y <2>\\\\</2> como escapes.",
       "translation": "<0>Las palabras</0> se separan con espacios; un texto va entre comillas, con <1>\\\"</1> y <2>\\\\</2> como escapes.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 17
+      "at": 16
     },
     "da8b0bd5": {
       "source": "<0><1>#</1></0> al empezar una palabra comenta el resto de la línea, también al final de un paso. <2>fud-disable</2> se escribe ahí.",
       "translation": "<0><1>#</1></0> al empezar una palabra comenta el resto de la línea, también al final de un paso. <2>fud-disable</2> se escribe ahí.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 18
+      "at": 17
     },
     "1bc9eb08": {
       "source": "La primera línea dice qué se prueba. Hay una por fichero.",
       "translation": "La primera línea dice qué se prueba. Hay una por fichero.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 19
+      "at": 18
     },
     "ae527703": {
       "source": "<0><1>component <tag></1></0>: un componente, en <2><tag>.fudspec</2> al lado de su <3>.fud</3>.",
       "translation": "<0><1>component <tag></1></0>: un componente, en <2><tag>.fudspec</2> al lado de su <3>.fud</3>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 20
+      "at": 19
     },
     "b9f32c31": {
       "source": "<0><1>page <route></1></0>: una página, con la ruta como en disco: <2>/</2>, <3>/users</3>, <4>/blog/[slug]</4>.",
       "translation": "<0><1>page <route></1></0>: una página, con la ruta como en disco: <2>/</2>, <3>/users</3>, <4>/blog/[slug]</4>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 21
+      "at": 20
     },
     "ac6b7fb0": {
       "source": "<0><1>flow <name></1></0>: un recorrido por varias páginas, en <2>src/flows/<name>.fudspec</2>.",
       "translation": "<0><1>flow <name></1></0>: un recorrido por varias páginas, en <2>src/flows/<name>.fudspec</2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 22
-    },
-    "73250c4a": {
-      "source": "criterion <slug>\n  given\n    …\n  when\n    …\n  then\n    …",
-      "translation": "criterion <slug>\n  given\n    …\n  when\n    …\n  then\n    …",
-      "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 23
+      "at": 21
     },
     "494779d1": {
       "source": "<0><1>criterion</1></0>: un criterio, con un nombre único en el fichero.",
       "translation": "<0><1>criterion</1></0>: un criterio, con un nombre único en el fichero.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 24
+      "at": 22
     },
     "92eeb3cc": {
       "source": "<0><1>given</1></0>: cómo empieza el criterio. Hay como mucho uno, y va el primero.",
       "translation": "<0><1>given</1></0>: cómo empieza el criterio. Hay como mucho uno, y va el primero.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 25
+      "at": 23
     },
     "c9d2d9fd": {
       "source": "<0><1>when</1></0> y <2><3>then</3></2>: lo que hace el usuario y lo que tiene que pasar. Se alternan, y el criterio termina siempre en <4>then</4> (<5><6>FUD0933</6></5>).",
       "translation": "<0><1>when</1></0> y <2><3>then</3></2>: lo que hace el usuario y lo que tiene que pasar. Se alternan, y el criterio termina siempre en <4>then</4> (<5><6>FUD0933</6></5>).",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 26
+      "at": 24
     },
     "727192eb": {
       "source": "Un bloque no puede quedar vacío, ni ir dos del mismo tipo seguidos.",
       "translation": "Un bloque no puede quedar vacío, ni ir dos del mismo tipo seguidos.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 27
-    },
-    "940e06a9": {
-      "source": "<term> <arg>…",
-      "translation": "<term> <arg>…",
-      "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 28
+      "at": 25
     },
     "bb686e31": {
       "source": "Un paso es un término y sus argumentos. El nombre del término va sin comillas, y un nombre en camelCase se lee en kebab-case: <0>minHeight</0> es <1>min-height</1>.",
       "translation": "Un paso es un término y sus argumentos. El nombre del término va sin comillas, y un nombre en camelCase se lee en kebab-case: <0>minHeight</0> es <1>min-height</1>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 29
+      "at": 26
     },
     "034da2bf": {
       "source": "Un argumento es una palabra (<0>2</0>, <1>/sign-in</1>, <2>app-card</2>), un texto entre comillas o una referencia a un elemento. La referencia es una cadena de partes separadas por <3>></3>. Cada parte se busca dentro de la anterior, entrando en los shadow roots:",
       "translation": "Un argumento es una palabra (<0>2</0>, <1>/sign-in</1>, <2>app-card</2>), un texto entre comillas o una referencia a un elemento. La referencia es una cadena de partes separadas por <3>></3>. Cada parte se busca dentro de la anterior, entrando en los shadow roots:",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 30
+      "at": 27
     },
     "d67d39fe": {
       "source": "<0><1>app-tabs</1></0>: por su tag.",
       "translation": "<0><1>app-tabs</1></0>: por su tag.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 31
+      "at": 28
     },
     "3c362d17": {
       "source": "<0><1>role:button</1></0>: por su rol <2>ARIA</2>.",
       "translation": "<0><1>role:button</1></0>: por su rol <2>ARIA</2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 32
+      "at": 29
     },
     "e317439e": {
       "source": "<0><1>role:button/\"Save\"</1></0>: por su rol y su nombre accesible exacto.",
       "translation": "<0><1>role:button/\"Save\"</1></0>: por su rol y su nombre accesible exacto.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 33
+      "at": 30
     },
     "c242a287": {
       "source": "<0><1>role:row/~\"Ada\"</1></0>: por su rol y un nombre que contiene ese texto.",
       "translation": "<0><1>role:row/~\"Ada\"</1></0>: por su rol y un nombre que contiene ese texto.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 34
-    },
-    "7477c2b5": {
-      "source": "when\n    uncheck role:row/~\"Ada\">role:checkbox/\"Active\"\n  then\n    checked role:row/~\"Ada\">role:checkbox/\"Active\"",
-      "translation": "when\n    uncheck role:row/~\"Ada\">role:checkbox/\"Active\"\n  then\n    checked role:row/~\"Ada\">role:checkbox/\"Active\"",
-      "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 35
+      "at": 31
     },
     "cdd2309b": {
       "source": "Cada parámetro de un término tiene su tipo, y acepta unas formas (<0><1>FUD0948</1></0>):",
       "translation": "Cada parámetro de un término tiene su tipo, y acepta unas formas (<0><1>FUD0948</1></0>):",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 36
+      "at": 32
     },
     "8bd89623": {
       "source": "<0><1>string</1></0>: una palabra o un texto.",
       "translation": "<0><1>string</1></0>: una palabra o un texto.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 38
+      "at": 34
     },
     "6b7a5eee": {
       "source": "<0><1>token</1></0>: una palabra.",
       "translation": "<0><1>token</1></0>: una palabra.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 39
+      "at": 35
     },
     "bb039f25": {
       "source": "<0><1>element</1></0>: una referencia, o un tag.",
       "translation": "<0><1>element</1></0>: una referencia, o un tag.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 40
+      "at": 36
     },
     "0637592f": {
       "source": "Las líneas de fixture van en <0>given</0> y dicen qué datos usa el criterio. Cada nombre que citan está en la fixture: <1><tag>.fixture.ts</1>, <2><route>.fixture.ts</2> (<3>index.fixture.ts</3> para <4>/</4>) o <5>src/flows/<name>.fixture.ts</5>. Guía: <6>Páginas y flujos</6>.",
       "translation": "Las líneas de fixture van en <0>given</0> y dicen qué datos usa el criterio. Cada nombre que citan está en la fixture: <1><tag>.fixture.ts</1>, <2><route>.fixture.ts</2> (<3>index.fixture.ts</3> para <4>/</4>) o <5>src/flows/<name>.fixture.ts</5>. Guía: <6>Páginas y flujos</6>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 41
+      "at": 37
     },
     "9eaffb7c": {
       "source": "<0><1>props <case></1></0>, en un componente: sus props. Obligatoria si tiene props obligatorias.",
       "translation": "<0><1>props <case></1></0>, en un componente: sus props. Obligatoria si tiene props obligatorias.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 42
+      "at": 38
     },
     "bcfb8b6c": {
       "source": "<0><1>data <name>…</1></0>, en una página: lo que devuelve <2>load</2>; el primero para la página y los siguientes para cada vez que pide sus datos otra vez.",
       "translation": "<0><1>data <name>…</1></0>, en una página: lo que devuelve <2>load</2>; el primero para la página y los siguientes para cada vez que pide sus datos otra vez.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 43
+      "at": 39
     },
     "9d7c126b": {
       "source": "<0><1>answers <name>…</1></0>, en una página o un flujo: lo que responden sus funciones, del grupo <2>calls</2>.",
       "translation": "<0><1>answers <name>…</1></0>, en una página o un flujo: lo que responden sus funciones, del grupo <2>calls</2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 44
+      "at": 40
     },
     "c6d2c037": {
       "source": "<0><1>services <name></1></0>, en una página o un flujo: servicios en lugar de los reales. En un componente: los servicios que en la app le provee un antecesor; su fixture los exporta aparte, <2>export const services = '{' … '}' satisfies Services</2>, y el banco los provee alrededor del componente.",
       "translation": "<0><1>services <name></1></0>, en una página o un flujo: servicios en lugar de los reales. En un componente: los servicios que en la app le provee un antecesor; su fixture los exporta aparte, <2>export const services = '{' … '}' satisfies Services</2>, y el banco los provee alrededor del componente.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 45
+      "at": 41
     },
     "31f0eaa2": {
       "source": "<0><1>path <value></1></0>, en una página: el valor del parámetro, uno de los que da <2>paths</2>.",
       "translation": "<0><1>path <value></1></0>, en una página: el valor del parámetro, uno de los que da <2>paths</2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 46
+      "at": 42
     },
     "91554a0b": {
       "source": "<0><1>url <url></1></0>, en una página o un flujo: la URL entera, con query.",
       "translation": "<0><1>url <url></1></0>, en una página o un flujo: la URL entera, con query.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 47
+      "at": 43
     },
     "18519fef": {
       "source": "Cada una va una vez. Una página con parámetros necesita <0>path</0> o <1>url</1> (<2><3>FUD1504</3></2>).",
       "translation": "Cada una va una vez. Una página con parámetros necesita <0>path</0> o <1>url</1> (<2><3>FUD1504</3></2>).",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 48
-    },
-    "914c1452": {
-      "source": "page /blog/[slug]\n\ncriterion lists-the-first-post\n  given\n    path declarative-shadow-dom\n  then\n    lists declarative-shadow-dom\n    attribute html lang \"en\"",
-      "translation": "page /blog/[slug]\n\ncriterion lists-the-first-post\n  given\n    path declarative-shadow-dom\n  then\n    lists declarative-shadow-dom\n    attribute html lang \"en\"",
-      "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 49
+      "at": 44
     },
     "004960f5": {
       "source": "<0>as <who></0>, en cualquier bloque: lo que sigue lo hace otra persona, con su navegador y sus cookies. <1>as main</1> vuelve a la primera. Sirve para probar lo que ve cada usuario en un flujo.",
       "translation": "<0>as <who></0>, en cualquier bloque: lo que sigue lo hace otra persona, con su navegador y sus cookies. <1>as main</1> vuelve a la primera. Sirve para probar lo que ve cada usuario en un flujo.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 50
-    },
-    "2c438459": {
-      "source": "when\n    as luis\n    go \"/users\"\n  then\n    count role:row 1",
-      "translation": "when\n    as luis\n    go \"/users\"\n  then\n    count role:row 1",
-      "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 51
+      "at": 45
     },
     "454e1474": {
       "source": "Un término es un fichero <0><block>/<name>.js</0>. Fudic los busca, en orden, en:",
       "translation": "Un término es un fichero <0><block>/<name>.js</0>. Fudic los busca, en orden, en:",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 52
+      "at": 46
     },
     "df706e02": {
       "source": "<0><1>fudic/terms/</1></0> del proyecto.",
       "translation": "<0><1>fudic/terms/</1></0> del proyecto.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 53
+      "at": 47
     },
     "b8e28bdf": {
       "source": "<0><1>@fudic/terms</1></0>, los que trae Fudic.",
       "translation": "<0><1>@fudic/terms</1></0>, los que trae Fudic.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 54
+      "at": 48
     },
     "ffc6e78c": {
       "source": "Gana el primero que tiene el fichero. El editor los lee sin ejecutarlos, así que su <0>meta</0> tiene que ser literal:",
       "translation": "Gana el primero que tiene el fichero. El editor los lee sin ejecutarlos, así que su <0>meta</0> tiene que ser literal:",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 55
-    },
-    "c63e92a6": {
-      "source": "export const meta = '{'\n  name: \"cart-has\",\n  block: \"then\",\n  params: ['{' name: \"count\", type: \"number\" '}'],\n  describe: ('{' count '}') => `the cart has $'{'count'}' items`,\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term[''run'']'}' */\nexport async function run(ctx, '{' count '}') '{'\n  const actual = await ctx.text(ctx.locate(''role:status/\"Cart\"''));\n  const expected = `$'{'count'}' items`;\n  return '{' pass: actual === expected, evidence: '{' expected, actual '}' '}';\n'}'",
-      "translation": "export const meta = '{'\n  name: \"cart-has\",\n  block: \"then\",\n  params: ['{' name: \"count\", type: \"number\" '}'],\n  describe: ('{' count '}') => `the cart has $'{'count'}' items`,\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term[''run'']'}' */\nexport async function run(ctx, '{' count '}') '{'\n  const actual = await ctx.text(ctx.locate(''role:status/\"Cart\"''));\n  const expected = `$'{'count'}' items`;\n  return '{' pass: actual === expected, evidence: '{' expected, actual '}' '}';\n'}'",
-      "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 56
+      "at": 49
     },
     "75eef300": {
       "source": "<0>run</0> recibe el <1>ctx</1> del criterio y los argumentos por nombre, y devuelve si pasa y la evidencia. <2>fudic g term</2> lo crea con los dos. Guía: <3>Tus propios pasos</3>.",
       "translation": "<0>run</0> recibe el <1>ctx</1> del criterio y los argumentos por nombre, y devuelve si pasa y la evidencia. <2>fudic g term</2> lo crea con los dos. Guía: <3>Tus propios pasos</3>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 57
+      "at": 50
     },
     "201dc62f": {
       "source": "En <0>given</0>",
       "translation": "En <0>given</0>",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 58
+      "at": 51
     },
     "2ac7d905": {
       "source": "<0><1>clock <at></1></0>: el reloj marca esa hora, <2>2026-11-08T10:00:00Z</2>.",
       "translation": "<0><1>clock <at></1></0>: el reloj marca esa hora, <2>2026-11-08T10:00:00Z</2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 59
+      "at": 52
     },
     "a75853ae": {
       "source": "<0><1>cookie <name> <value></1></0>: el navegador tiene esa cookie.",
       "translation": "<0><1>cookie <name> <value></1></0>: el navegador tiene esa cookie.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 60
+      "at": 53
     },
     "101470ea": {
       "source": "<0><1>locale <tag></1></0>: el idioma del navegador.",
       "translation": "<0><1>locale <tag></1></0>: el idioma del navegador.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 61
+      "at": 54
     },
     "e484946e": {
       "source": "<0><1>media <feature> <value></1></0>: una media query, como <2>prefers-color-scheme dark</2>.",
       "translation": "<0><1>media <feature> <value></1></0>: una media query, como <2>prefers-color-scheme dark</2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 62
+      "at": 55
     },
     "477bb3a7": {
       "source": "<0><1>offline</1></0>: sin red.",
       "translation": "<0><1>offline</1></0>: sin red.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 63
+      "at": 56
     },
     "21a51ec2": {
       "source": "<0><1>viewport <width> <height></1></0>: el tamaño de la ventana.",
       "translation": "<0><1>viewport <width> <height></1></0>: el tamaño de la ventana.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 64
+      "at": 57
     },
     "8b051d80": {
       "source": "En <0>when</0>",
       "translation": "En <0>when</0>",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 65
+      "at": 58
     },
     "3cdb1698": {
       "source": "<0><1>click</1></0>, <2><3>focus</3></2>, <4><5>hover</5></4>, <6><7>check</7></6> y <8><9>uncheck</9></8> <10><target></10>.",
       "translation": "<0><1>click</1></0>, <2><3>focus</3></2>, <4><5>hover</5></4>, <6><7>check</7></6> y <8><9>uncheck</9></8> <10><target></10>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 66
+      "at": 59
     },
     "a63fd2cd": {
       "source": "<0><1>type <target> <text></1></0>: escribe en un campo.",
       "translation": "<0><1>type <target> <text></1></0>: escribe en un campo.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 67
+      "at": 60
     },
     "0d91c485": {
       "source": "<0><1>press <target> <key></1></0>: pulsa una tecla, <2>Enter</2>.",
       "translation": "<0><1>press <target> <key></1></0>: pulsa una tecla, <2>Enter</2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 68
+      "at": 61
     },
     "bea63e55": {
       "source": "<0><1>select <target> <option></1></0>: elige una opción de un <2><select></2>.",
       "translation": "<0><1>select <target> <option></1></0>: elige una opción de un <2><select></2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 69
+      "at": 62
     },
     "0a7ddb6d": {
       "source": "<0><1>upload <target> <file></1></0>: sube un fichero, relativo a la carpeta del <2>.fudspec</2>.",
       "translation": "<0><1>upload <target> <file></1></0>: sube un fichero, relativo a la carpeta del <2>.fudspec</2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 70
+      "at": 63
     },
     "74fffb5e": {
       "source": "<0><1>set-attribute <target> <attribute> <value></1></0>: cambia un atributo.",
       "translation": "<0><1>set-attribute <target> <attribute> <value></1></0>: cambia un atributo.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 71
+      "at": 64
     },
     "c57ef5c7": {
       "source": "<0><1>go <url></1></0>, <2><3>back</3></2>, <4><5>forward</5></4> y <6><7>reload</7></6>: navega.",
       "translation": "<0><1>go <url></1></0>, <2><3>back</3></2>, <4><5>forward</5></4> y <6><7>reload</7></6>: navega.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 72
+      "at": 65
     },
     "d3432701": {
       "source": "<0><1>offline</1></0> y <2><3>online</3></2>: quita o devuelve la red.",
       "translation": "<0><1>offline</1></0> y <2><3>online</3></2>: quita o devuelve la red.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 73
+      "at": 66
     },
     "42ca9a05": {
       "source": "<0><1>wait <ms></1></0>: avanza el reloj del criterio.",
       "translation": "<0><1>wait <ms></1></0>: avanza el reloj del criterio.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 74
+      "at": 67
     },
     "2227e5fd": {
       "source": "En <0>then</0>",
       "translation": "En <0>then</0>",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 75
+      "at": 68
     },
     "b5a60abf": {
       "source": "<0><1>text <target> <expected></1></0>: el texto del elemento contiene <2><expected></2>.",
       "translation": "<0><1>text <target> <expected></1></0>: el texto del elemento contiene <2><expected></2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 76
+      "at": 69
     },
     "4bc0128f": {
       "source": "<0><1>value <target> <expected></1></0> y <2><3>attribute <target> <attribute> <expected></3></2>.",
       "translation": "<0><1>value <target> <expected></1></0> y <2><3>attribute <target> <attribute> <expected></3></2>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 77
+      "at": 70
     },
     "8e751290": {
       "source": "<0><1>visible</1></0>, <2><3>hidden</3></2>, <4><5>present</5></4>, <6><7>focused</7></6>, <8><9>enabled</9></8>, <10><11>disabled</11></10>, <12><13>checked</13></12> y <14><15>unchecked</15></14> <16><target></16>.",
       "translation": "<0><1>visible</1></0>, <2><3>hidden</3></2>, <4><5>present</5></4>, <6><7>focused</7></6>, <8><9>enabled</9></8>, <10><11>disabled</11></10>, <12><13>checked</13></12> y <14><15>unchecked</15></14> <16><target></16>.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 78
+      "at": 71
     },
     "b179f82d": {
       "source": "<0><1>count <target> <n></1></0>: cuántos hay. Con <2>0</2>, que no hay ninguno.",
       "translation": "<0><1>count <target> <n></1></0>: cuántos hay. Con <2>0</2>, que no hay ninguno.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 79
+      "at": 72
     },
     "32a6c91b": {
       "source": "<0><1>slotted <target> <slot></1></0>: en qué slot está; <2>none</2>, en ninguno.",
       "translation": "<0><1>slotted <target> <slot></1></0>: en qué slot está; <2>none</2>, en ninguno.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 80
+      "at": 73
     },
     "6c0dc05e": {
       "source": "<0><1>url <expected></1></0>, <2><3>title <expected></3></2>, <4><5>status <code></5></4> y <6><7>header <name> <expected></7></6>: de la página y su respuesta.",
       "translation": "<0><1>url <expected></1></0>, <2><3>title <expected></3></2>, <4><5>status <code></5></4> y <6><7>header <name> <expected></7></6>: de la página y su respuesta.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 82
+      "at": 75
     },
     "5705f2cd": {
       "source": "<0><1>called <fn> <times></1></0>: cuántas veces se llamó a una función de servidor.",
       "translation": "<0><1>called <fn> <times></1></0>: cuántas veces se llamó a una función de servidor.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 83
+      "at": 76
     },
     "876e322a": {
       "source": "<0><1>sent <fn> <field> <expected></1></0>: lo que se le mandó en un argumento.",
       "translation": "<0><1>sent <fn> <field> <expected></1></0>: lo que se le mandó en un argumento.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 84
+      "at": 77
     },
     "bed96646": {
       "source": "<0><1>requests <n></1></0>: cuántas peticiones hizo la página.",
       "translation": "<0><1>requests <n></1></0>: cuántas peticiones hizo la página.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 85
+      "at": 78
     },
     "dc3c5b0c": {
       "source": "<0><1>not-reloaded</1></0>: la página no se recargó.",
       "translation": "<0><1>not-reloaded</1></0>: la página no se recargó.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 86
+      "at": 79
     },
     "3ad7fb8b": {
       "source": "<0><1>downloaded <name></1></0>: se descargó un fichero con ese nombre.",
       "translation": "<0><1>downloaded <name></1></0>: se descargó un fichero con ese nombre.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 87
+      "at": 80
     },
     "e5914984": {
       "source": "<0><1>lists <value></1></0>: <2>paths</2> incluye ese valor.",
       "translation": "<0><1>lists <value></1></0>: <2>paths</2> incluye ese valor.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 88
+      "at": 81
     },
     "b19128c6": {
       "source": "<0>Los diagnósticos del <1>.fudspec</1></0>: <2><3>FUD0920</3></2> a <4><5>FUD0935</5></4>, la forma del fichero; <6><7>FUD0940</7></6> a <8><9>FUD0954</9></8>, términos y fixtures; <10><11>FUD1500</11></10> a <12><13>FUD1513</13></12>, páginas y flujos. Los más comunes: <14><15>FUD0940</15></14>, un término que no existe, con la lista de los que hay; <16><17>FUD0947</17></16> y <18><19>FUD0948</19></18>, sus argumentos; <20><21>FUD0950</21></20>, un nombre que no está en la fixture.",
       "translation": "<0>Los diagnósticos del <1>.fudspec</1></0>: <2><3>FUD0920</3></2> a <4><5>FUD0935</5></4>, la forma del fichero; <6><7>FUD0940</7></6> a <8><9>FUD0954</9></8>, términos y fixtures; <10><11>FUD1500</11></10> a <12><13>FUD1513</13></12>, páginas y flujos. Los más comunes: <14><15>FUD0940</15></14>, un término que no existe, con la lista de los que hay; <16><17>FUD0947</17></16> y <18><19>FUD0948</19></18>, sus argumentos; <20><21>FUD0950</21></20>, un nombre que no está en la fixture.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 89
+      "at": 82
     },
     "13e604c8": {
       "source": "<0>Una línea de fixture fuera de <1>given</1></0> se lee como término si hay uno con ese nombre en el bloque: <2>url</2> en <3>then</3> es el término.",
       "translation": "<0>Una línea de fixture fuera de <1>given</1></0> se lee como término si hay uno con ese nombre en el bloque: <2>url</2> en <3>then</3> es el término.",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 90
+      "at": 83
     },
     "0e509133": {
       "source": "<0>Un nombre de <1>as</1></0> no puede ser el de un término (<2><3>FUD1512</3></2>).",
       "translation": "<0>Un nombre de <1>as</1></0> no puede ser el de un término (<2><3>FUD1512</3></2>).",
       "where": "src/routes/docs/reference/fudspec.fud",
-      "at": 91
+      "at": 84
+    },
+    "4856fe04": {
+      "source": "El lenguaje .fudapi",
+      "translation": "El lenguaje .fudapi",
+      "where": "src/routes/docs/reference/fudspec.fud",
+      "at": 85
+    },
+    "b73e554a": {
+      "source": "Diagnósticos",
+      "translation": "Diagnósticos",
+      "where": "src/routes/docs/reference/fudspec.fud",
+      "at": 86
     }
   }
 }

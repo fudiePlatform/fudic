@@ -84,35 +84,41 @@
       "where": "src/routes/docs/cli/translate.fud",
       "at": 13
     },
-    "7291e409": {
-      "source": "fudic translate\nfudic translate --project web",
-      "translation": "fudic translate\nfudic translate --project web",
-      "where": "src/routes/docs/cli/translate.fud",
-      "at": 14
-    },
     "4d17f1a1": {
       "source": "Lee los <0>.fud</0>, <1>.fudapi</1> y <2>.ts</2> de <3>src</3>, y los de las librerías de Fudic de las que depende la app. Dos ejecuciones sobre el mismo código dan los mismos ficheros.",
       "translation": "Lee los <0>.fud</0>, <1>.fudapi</1> y <2>.ts</2> de <3>src</3>, y los de las librerías de Fudic de las que depende la app. Dos ejecuciones sobre el mismo código dan los mismos ficheros.",
       "where": "src/routes/docs/cli/translate.fud",
-      "at": 15
+      "at": 14
     },
     "b72cda34": {
       "source": "Una app en un solo idioma no tiene nada que traducir: hay que añadir los demás idiomas a <0>locales</0> en <1>fudic.json</1>, a mano o con <2>fudic add i18n --locales es,en</2>.",
       "translation": "Una app en un solo idioma no tiene nada que traducir: hay que añadir los demás idiomas a <0>locales</0> en <1>fudic.json</1>, a mano o con <2>fudic add i18n --locales es,en</2>.",
       "where": "src/routes/docs/cli/translate.fud",
-      "at": 16
+      "at": 15
     },
     "cda16dfd": {
       "source": "Ni <0>fudic dev</0> ni el build ejecutan <1>fudic translate</1>: los catálogos solo cambian cuando lo ejecutas tú.",
       "translation": "Ni <0>fudic dev</0> ni el build ejecutan <1>fudic translate</1>: los catálogos solo cambian cuando lo ejecutas tú.",
       "where": "src/routes/docs/cli/translate.fud",
-      "at": 17
+      "at": 16
     },
     "7cdbd48b": {
       "source": "<0>Los catálogos</0>: el formato de cada fichero, plurales y lo que falta.",
       "translation": "<0>Los catálogos</0>: el formato de cada fichero, plurales y lo que falta.",
       "where": "src/routes/docs/cli/translate.fud",
+      "at": 17
+    },
+    "c1472284": {
+      "source": "fudic fmt",
+      "translation": "fudic fmt",
+      "where": "src/routes/docs/cli/translate.fud",
       "at": 18
+    },
+    "a9130525": {
+      "source": "fudic guide",
+      "translation": "fudic guide",
+      "where": "src/routes/docs/cli/translate.fud",
+      "at": 19
     }
   }
 }

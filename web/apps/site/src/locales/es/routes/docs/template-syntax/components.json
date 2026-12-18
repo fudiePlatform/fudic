@@ -1,11 +1,5 @@
 {
   "routes/docs/template-syntax/components.fud": {
-    "37898394": {
-      "source": "@code '{'\n  const '{' text, tone = \"info\" '}' = props<'{'\n    /** What the alert says. */\n    text: string;\n    tone?: \"info\" | \"danger\";\n  '}'>();\n'}'\n\n<myapp-alert>\n  <template shadowrootmode=\"open\">\n    <p class=@tone>@text</p>\n  </template>\n</myapp-alert>",
-      "translation": "@code '{'\n  const '{' text, tone = \"info\" '}' = props<'{'\n    /** What the alert says. */\n    text: string;\n    tone?: \"info\" | \"danger\";\n  '}'>();\n'}'\n\n<myapp-alert>\n  <template shadowrootmode=\"open\">\n    <p class=@tone>@text</p>\n  </template>\n</myapp-alert>",
-      "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 20
-    },
     "77129498": {
       "source": "Props",
       "translation": "Props",
@@ -16,7 +10,7 @@
       "source": "<0>Si el padre pasa el valor de un signal</0> (<1>.text=@status()</1>), el hijo se actualiza cuando ese signal cambia.",
       "translation": "<0>Si el padre pasa el valor de un signal</0> (<1>.text=@status()</1>), el hijo se actualiza cuando ese signal cambia.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 25
+      "at": 22
     },
     "a9d4d0b9": {
       "source": "Componentes · Fudic",
@@ -84,227 +78,191 @@
       "where": "src/routes/docs/template-syntax/components.fud",
       "at": 11
     },
-    "0ca8b097": {
-      "source": "<link rel=\"component\" href=\"../myapp-badge/myapp-badge.fud\">\n\n@code '{'\n  const '{' tone = \"neutral\" '}' = props<'{' tone?: string '}'>();\n'}'\n\n<head>\n  <style>\n    .card '{' padding: 1rem; '}'\n  </style>\n</head>\n\n<myapp-card>\n  <template shadowrootmode=\"open\">\n    <article class=\"card\">\n      <myapp-badge .tone=@tone></myapp-badge>\n      <slot></slot>\n    </article>\n  </template>\n</myapp-card>",
-      "translation": "<link rel=\"component\" href=\"../myapp-badge/myapp-badge.fud\">\n\n@code '{'\n  const '{' tone = \"neutral\" '}' = props<'{' tone?: string '}'>();\n'}'\n\n<head>\n  <style>\n    .card '{' padding: 1rem; '}'\n  </style>\n</head>\n\n<myapp-card>\n  <template shadowrootmode=\"open\">\n    <article class=\"card\">\n      <myapp-badge .tone=@tone></myapp-badge>\n      <slot></slot>\n    </article>\n  </template>\n</myapp-card>",
-      "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 12
-    },
     "d854cd31": {
       "source": "De arriba abajo:",
       "translation": "De arriba abajo:",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 13
+      "at": 12
     },
     "fd8baa40": {
       "source": "<0><link rel=\"component\"></0>: los componentes que usa.",
       "translation": "<0><link rel=\"component\"></0>: los componentes que usa.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 14
+      "at": 13
     },
     "ac5c140d": {
       "source": "<0>@code</0>: su código, en TypeScript. Opcional.",
       "translation": "<0>@code</0>: su código, en TypeScript. Opcional.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 15
+      "at": 14
     },
     "f155e057": {
       "source": "<0><head></0>: sus estilos (<1>El CSS de un componente</1>). Opcional.",
       "translation": "<0><head></0>: sus estilos (<1>El CSS de un componente</1>). Opcional.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 16
+      "at": 15
     },
     "50af8da6": {
       "source": "Su tag, que envuelve un <0><template shadowrootmode></0>. Todo lo que pinta va dentro.",
       "translation": "Su tag, que envuelve un <0><template shadowrootmode></0>. Todo lo que pinta va dentro.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 17
+      "at": 16
     },
     "69c19ebd": {
       "source": "Un componente puede ser solo su tag con el <0><template></0>: HTML y CSS, sin JavaScript.",
       "translation": "Un componente puede ser solo su tag con el <0><template></0>: HTML y CSS, sin JavaScript.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 18
+      "at": 17
     },
     "f51c3624": {
       "source": "Las props son lo que el componente recibe de quien lo usa. Se declaran con <0>props<T>()</0>:",
       "translation": "Las props son lo que el componente recibe de quien lo usa. Se declaran con <0>props<T>()</0>:",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 19
+      "at": 18
     },
     "69b101fc": {
       "source": "Quien lo usa pasa cada prop con un punto delante. El punto la distingue de un atributo HTML:",
       "translation": "Quien lo usa pasa cada prop con un punto delante. El punto la distingue de un atributo HTML:",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 21
-    },
-    "e5d3d3bb": {
-      "source": "<myapp-alert .text=\"Saved\" .tone=\"info\"></myapp-alert>",
-      "translation": "<myapp-alert .text=\"Saved\" .tone=\"info\"></myapp-alert>",
-      "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 22
+      "at": 19
     },
     "0b92bc1d": {
       "source": "<0>Sin <1>?</1> es obligatoria.</0> Con <2>?</2> es opcional, y su valor por defecto se pone en la desestructuración.",
       "translation": "<0>Sin <1>?</1> es obligatoria.</0> Con <2>?</2> es opcional, y su valor por defecto se pone en la desestructuración.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 23
+      "at": 20
     },
     "dfdfbc64": {
       "source": "<0>El comentario <1>/** … */</1></0> de cada prop aparece en el editor al escribir el tag.",
       "translation": "<0>El comentario <1>/** … */</1></0> de cada prop aparece en el editor al escribir el tag.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 24
+      "at": 21
     },
     "558e25ee": {
       "source": "Para que el hijo cambie un valor del padre",
       "translation": "Para que el hijo cambie un valor del padre",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 26
+      "at": 23
     },
     "aa59d0d4": {
       "source": "Declara la prop como <0>Signal<T></0>. El padre pasa el signal sin llamarlo (<1>.value=@quantity</1>), y los dos comparten el mismo:",
       "translation": "Declara la prop como <0>Signal<T></0>. El padre pasa el signal sin llamarlo (<1>.value=@quantity</1>), y los dos comparten el mismo:",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 27
-    },
-    "4180fd95": {
-      "source": "@code '{'\n  import type '{' Signal '}' from \"@fudic/core\";\n\n  const '{' value '}' = props<'{' value: Signal<number> '}'>();\n'}'\n\n<myapp-stepper>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@(() => value.set(value() + 1))>+</button>\n  </template>\n</myapp-stepper>",
-      "translation": "@code '{'\n  import type '{' Signal '}' from \"@fudic/core\";\n\n  const '{' value '}' = props<'{' value: Signal<number> '}'>();\n'}'\n\n<myapp-stepper>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@(() => value.set(value() + 1))>+</button>\n  </template>\n</myapp-stepper>",
-      "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 28
+      "at": 24
     },
     "5f845612": {
       "source": "Para que el hijo avise al padre",
       "translation": "Para que el hijo avise al padre",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 29
+      "at": 25
     },
     "ccacd3dc": {
       "source": "El padre le pasa una función, sin llamarla, y el hijo la llama cuando toca:",
       "translation": "El padre le pasa una función, sin llamarla, y el hijo la llama cuando toca:",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 30
-    },
-    "b5536f59": {
-      "source": "<myapp-choice .options=@answers .onPick=@chosen></myapp-choice>",
-      "translation": "<myapp-choice .options=@answers .onPick=@chosen></myapp-choice>",
-      "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 31
+      "at": 26
     },
     "57fcfac1": {
       "source": "Para avisar a cualquiera de la página, no solo al padre, está el <0>bus de eventos</0>.",
       "translation": "Para avisar a cualquiera de la página, no solo al padre, está el <0>bus de eventos</0>.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 32
+      "at": 27
     },
     "6649b61e": {
       "source": "Un componente recibe markup de la página con <0><1><slot></1></0>, el mecanismo estándar del shadow DOM:",
       "translation": "Un componente recibe markup de la página con <0><1><slot></1></0>, el mecanismo estándar del shadow DOM:",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 33
-    },
-    "e3a4193b": {
-      "source": "<myapp-card>\n  <template shadowrootmode=\"open\">\n    <article>\n      <slot name=\"title\"></slot>\n      <slot></slot>\n    </article>\n  </template>\n</myapp-card>",
-      "translation": "<myapp-card>\n  <template shadowrootmode=\"open\">\n    <article>\n      <slot name=\"title\"></slot>\n      <slot></slot>\n    </article>\n  </template>\n</myapp-card>",
-      "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 34
-    },
-    "34a64772": {
-      "source": "<myapp-card>\n  <h2 slot=\"title\">Basic plan</h2>\n  <p>Everything you need to get started.</p>\n</myapp-card>",
-      "translation": "<myapp-card>\n  <h2 slot=\"title\">Basic plan</h2>\n  <p>Everything you need to get started.</p>\n</myapp-card>",
-      "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 35
+      "at": 28
     },
     "ce1f51a6": {
       "source": "El <0><h2></0> va al slot <1>title</1>, y el párrafo, al slot sin nombre. Lo que escribas dentro de un <2><slot></2> se ve si nadie lo rellena.",
       "translation": "El <0><h2></0> va al slot <1>title</1>, y el párrafo, al slot sin nombre. Lo que escribas dentro de un <2><slot></2> se ve si nadie lo rellena.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 36
+      "at": 29
     },
     "573f567e": {
       "source": "Los encabezados (<0>h1</0> a <1>h6</1>) nunca van dentro de un componente: los escribe la página, y el componente les deja un slot. Un encabezado escrito dentro tendría el mismo nivel en cualquier sitio, y una tarjeta con un <2><h2></2> rompería el orden de la página que la pusiera bajo un <3><h3></3>. Con el slot, cada página pone el nivel que le toca.",
       "translation": "Los encabezados (<0>h1</0> a <1>h6</1>) nunca van dentro de un componente: los escribe la página, y el componente les deja un slot. Un encabezado escrito dentro tendría el mismo nivel en cualquier sitio, y una tarjeta con un <2><h2></2> rompería el orden de la página que la pusiera bajo un <3><h3></3>. Con el slot, cada página pone el nivel que le toca.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 37
+      "at": 30
     },
     "d5716435": {
       "source": "El tag que envuelve el <0><template></0> es el <1>host</1>, el elemento que ve la página. Lo que escribas en él se aplica al propio componente: atributos, atributos con expresión y eventos.",
       "translation": "El tag que envuelve el <0><template></0> es el <1>host</1>, el elemento que ve la página. Lo que escribas en él se aplica al propio componente: atributos, atributos con expresión y eventos.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 38
-    },
-    "53d6d5c4": {
-      "source": "<myapp-switch role=\"switch\" tabindex=\"0\"\n  aria-checked=@(on() ? \"true\" : \"false\")\n  @click=@flip>\n  <template shadowrootmode=\"open\">\n    <span class=\"track\"></span>\n  </template>\n</myapp-switch>",
-      "translation": "<myapp-switch role=\"switch\" tabindex=\"0\"\n  aria-checked=@(on() ? \"true\" : \"false\")\n  @click=@flip>\n  <template shadowrootmode=\"open\">\n    <span class=\"track\"></span>\n  </template>\n</myapp-switch>",
-      "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 39
+      "at": 31
     },
     "48d53adc": {
       "source": "El servidor pinta el host con su <0>role</0> y su <1>aria-checked</1>, así que los lectores de pantalla anuncian bien el switch antes de que cargue ningún script. Al pulsarlo, <2>aria-checked</2> se actualiza solo.",
       "translation": "El servidor pinta el host con su <0>role</0> y su <1>aria-checked</1>, así que los lectores de pantalla anuncian bien el switch antes de que cargue ningún script. Al pulsarlo, <2>aria-checked</2> se actualiza solo.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 40
+      "at": 32
     },
     "f7aa22cb": {
       "source": "<0>Un atributo con <1>true</1></0> se escribe vacío, y con <2>false</2>, se quita. ARIA espera el texto <3>\"true\"</3> o <4>\"false\"</4>: escríbelo con un ternario, como arriba.",
       "translation": "<0>Un atributo con <1>true</1></0> se escribe vacío, y con <2>false</2>, se quita. ARIA espera el texto <3>\"true\"</3> o <4>\"false\"</4>: escríbelo con un ternario, como arriba.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 41
+      "at": 33
     },
     "94517aa4": {
       "source": "<0>El estilo del host</0> depende de sus atributos y se escribe con <1><2>:host()</2></1>, por ejemplo <3>:host([aria-checked=\"true\"])</3>.",
       "translation": "<0>El estilo del host</0> depende de sus atributos y se escribe con <1><2>:host()</2></1>, por ejemplo <3>:host([aria-checked=\"true\"])</3>.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 42
+      "at": 34
     },
     "bd8f9ad0": {
       "source": "<0>Un <1>@click</1> en el host</0> oye lo que pasa dentro del componente, y puede pararlo con <2>stopPropagation()</2> antes de que llegue a la página. Uno en el <3><template></3> oye solo lo de dentro.",
       "translation": "<0>Un <1>@click</1> en el host</0> oye lo que pasa dentro del componente, y puede pararlo con <2>stopPropagation()</2> antes de que llegue a la página. Uno en el <3><template></3> oye solo lo de dentro.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 43
+      "at": 35
     },
     "0601f0c2": {
       "source": "Si vienes de Angular, es la idea de <0>@HostBinding</0> y <1>@HostListener</1>, sin decoradores: el host es un tag que ves en la plantilla.",
       "translation": "Si vienes de Angular, es la idea de <0>@HostBinding</0> y <1>@HostListener</1>, sin decoradores: el host es un tag que ves en la plantilla.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 44
+      "at": 36
     },
     "8cdec345": {
       "source": "Se enlaza con <0><link rel=\"component\"></0> y se usa escribiendo su tag. Uno de una librería se enlaza por el nombre del paquete:",
       "translation": "Se enlaza con <0><link rel=\"component\"></0> y se usa escribiendo su tag. Uno de una librería se enlaza por el nombre del paquete:",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 45
-    },
-    "85ebc9b4": {
-      "source": "<link rel=\"component\" href=\"../myapp-card/myapp-card.fud\">\n<link rel=\"component\" href=\"@shop/ui/ui-button.fud\">",
-      "translation": "<link rel=\"component\" href=\"../myapp-card/myapp-card.fud\">\n<link rel=\"component\" href=\"@shop/ui/ui-button.fud\">",
-      "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 46
+      "at": 37
     },
     "8950314a": {
       "source": "<0>Using custom elements</0>: qué es un custom element.",
       "translation": "<0>Using custom elements</0>: qué es un custom element.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 47
+      "at": 38
     },
     "1be58e79": {
       "source": "<0>Using templates and slots</0>: cómo recibe un componente el contenido de la página.",
       "translation": "<0>Using templates and slots</0>: cómo recibe un componente el contenido de la página.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 48
+      "at": 39
     },
     "4dc3d9d1": {
       "source": "<0><1>:host</1></0>: el estilo del propio componente.",
       "translation": "<0><1>:host</1></0>: el estilo del propio componente.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 49
+      "at": 40
     },
     "cc8ccce9": {
       "source": "<0><1>Event.composedPath()</1></0>: el camino de un evento a través del shadow DOM.",
       "translation": "<0><1>Event.composedPath()</1></0>: el camino de un evento a través del shadow DOM.",
       "where": "src/routes/docs/template-syntax/components.fud",
-      "at": 50
+      "at": 41
+    },
+    "a8a4a4e4": {
+      "source": "Sintaxis de plantillas",
+      "translation": "Sintaxis de plantillas",
+      "where": "src/routes/docs/template-syntax/components.fud",
+      "at": 42
+    },
+    "2b88c5a2": {
+      "source": "Rutas y layouts",
+      "translation": "Rutas y layouts",
+      "where": "src/routes/docs/template-syntax/components.fud",
+      "at": 43
     }
   }
 }

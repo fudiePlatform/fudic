@@ -60,117 +60,117 @@
       "where": "src/routes/docs/reference/i18n.fud",
       "at": 9
     },
-    "8690d067": {
-      "source": "t(message: string, args?: Readonly<Record<string, MessageArg>>): string\n\ntype MessageArg = string | number | bigint",
-      "translation": "t(message: string, args?: Readonly<Record<string, MessageArg>>): string\n\ntype MessageArg = string | number | bigint",
+    "a57fe402": {
+      "source": "Recibe un texto en el idioma en que está escrito el código y devuelve su traducción. Se usa en el <0>@code</0>, en cualquier sitio de la vista como <1>@t(\"…\")</1> y en los módulos <2>.ts</2> de la app. Guía: <3>Idiomas en el código</3>.",
+      "translation": "Recibe un texto en el idioma en que está escrito el código y devuelve su traducción. Se usa en el <0>@code</0>, en cualquier sitio de la vista como <1>@t(\"…\")</1> y en los módulos <2>.ts</2> de la app. Guía: <3>Idiomas en el código</3>.",
       "where": "src/routes/docs/reference/i18n.fud",
       "at": 10
-    },
-    "791d3549": {
-      "source": "Recibe un texto en el idioma en que está escrito el código y devuelve su traducción. Se usa en el <0>@code</0>, como valor de una prop y en los módulos <1>.ts</1> de la app. Guía: <2>Idiomas en el código</2>.",
-      "translation": "Recibe un texto en el idioma en que está escrito el código y devuelve su traducción. Se usa en el <0>@code</0>, como valor de una prop y en los módulos <1>.ts</1> de la app. Guía: <2>Idiomas en el código</2>.",
-      "where": "src/routes/docs/reference/i18n.fud",
-      "at": 11
     },
     "48a88710": {
       "source": "<0><1>message</1></0> es un texto fijo, no una variable: es lo que extrae <2>fudic translate</2>.",
       "translation": "<0><1>message</1></0> es un texto fijo, no una variable: es lo que extrae <2>fudic translate</2>.",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 12
+      "at": 11
     },
     "e1028388": {
       "source": "Si el mensaje tiene huecos, <0><1>args</1></0> es un objeto escrito en la propia llamada, con una clave por hueco.",
       "translation": "Si el mensaje tiene huecos, <0><1>args</1></0> es un objeto escrito en la propia llamada, con una clave por hueco.",
       "where": "src/routes/docs/reference/i18n.fud",
+      "at": 12
+    },
+    "13a39c8e": {
+      "source": "<0>En un <1>.fud</1> no se importa</0>: la declara <2>fudic-globals.d.ts</2>. Un fichero que declara su propia <3>t</3> se queda con la suya. Un módulo <4>.ts</4> la importa.",
+      "translation": "<0>En un <1>.fud</1> no se importa</0>: la declara <2>fudic-globals.d.ts</2>. Un fichero que declara su propia <3>t</3> se queda con la suya. Un módulo <4>.ts</4> la importa.",
+      "where": "src/routes/docs/reference/i18n.fud",
       "at": 13
-    },
-    "c2e63cfa": {
-      "source": "import '{' t '}' from \"@fudic/i18n\";\n\nthrow notFound(t(\"There is no post called '{'slug'}'\", '{' slug '}'));",
-      "translation": "import '{' t '}' from \"@fudic/i18n\";\n\nthrow notFound(t(\"There is no post called '{'slug'}'\", '{' slug '}'));",
-      "where": "src/routes/docs/reference/i18n.fud",
-      "at": 14
-    },
-    "4051b35f": {
-      "source": "<app-banner .title=@t(\"Welcome back\")></app-banner>",
-      "translation": "<app-banner .title=@t(\"Welcome back\")></app-banner>",
-      "where": "src/routes/docs/reference/i18n.fud",
-      "at": 15
     },
     "42635cd0": {
       "source": "Un subconjunto del formato de mensajes <0>ICU</0>. Guía: <1>Catálogos</1>.",
       "translation": "Un subconjunto del formato de mensajes <0>ICU</0>. Guía: <1>Catálogos</1>.",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 16
+      "at": 14
     },
     "e80f0a76": {
       "source": "<0>Un hueco</0>: <1>'{'name'}'</1>.",
       "translation": "<0>Un hueco</0>: <1>'{'name'}'</1>.",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 17
+      "at": 15
     },
     "6b60e1ed": {
       "source": "<0>Un plural</0>: <1>'{'n, plural, =0 '{'no items'}' one '{'# item'}' other '{'# items'}}'</1>. Se elige primero un caso exacto <2>=N</2>; si no hay, la categoría de <3><4>Intl.PluralRules</4></3> del idioma; y si tampoco, <5>other</5>. <6>#</6> es el número, formateado para el idioma.",
       "translation": "<0>Un plural</0>: <1>'{'n, plural, =0 '{'no items'}' one '{'# item'}' other '{'# items'}}'</1>. Se elige primero un caso exacto <2>=N</2>; si no hay, la categoría de <3><4>Intl.PluralRules</4></3> del idioma; y si tampoco, <5>other</5>. <6>#</6> es el número, formateado para el idioma.",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 18
+      "at": 16
     },
     "0ad6d6ee": {
       "source": "<0>Una selección</0>: <1>'{'role, select, admin '{'Administrator'}' other '{'User'}}'</1>.",
       "translation": "<0>Una selección</0>: <1>'{'role, select, admin '{'Administrator'}' other '{'User'}}'</1>.",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 19
+      "at": 17
     },
     "3ee0a81a": {
       "source": "Un mensaje sin plural ni selección se convierte en un texto fijo al compilar; los demás eligen en el navegador.",
       "translation": "Un mensaje sin plural ni selección se convierte en un texto fijo al compilar; los demás eligen en el navegador.",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 20
+      "at": 18
     },
-    "b47cb75c": {
-      "source": "En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <0>href</0> que empieza por <1>/</1>: <2>/blog</2> se escribe <3>/es/blog</3> en la versión en español. Guía: <4>URLs por idioma</4>.",
-      "translation": "En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <0>href</0> que empieza por <1>/</1>: <2>/blog</2> se escribe <3>/es/blog</3> en la versión en español. Guía: <4>URLs por idioma</4>.",
+    "2c4b639a": {
+      "source": "En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <0>href</0> que empieza por <1>/</1>: <2>/blog</2> se escribe <3>/es/blog</3> en la versión en español. Hace lo mismo con una URL absoluta del <4>site</4> de la app, y con el <5>content</5> de las <6><meta></6> de la lista <7>url</7> de <8>i18nMeta</8>, como <9>og:url</9>. Guía: <10>URLs por idioma</10>.",
+      "translation": "En una app con varios idiomas, el compilador añade el prefijo del idioma a cada <0>href</0> que empieza por <1>/</1>: <2>/blog</2> se escribe <3>/es/blog</3> en la versión en español. Hace lo mismo con una URL absoluta del <4>site</4> de la app, y con el <5>content</5> de las <6><meta></6> de la lista <7>url</7> de <8>i18nMeta</8>, como <9>og:url</9>. Guía: <10>URLs por idioma</10>.",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 21
+      "at": 19
     },
     "8c4458fb": {
       "source": "Deja como están:",
       "translation": "Deja como están:",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 22
+      "at": 20
     },
-    "7e5073ae": {
-      "source": "las URLs que no empiezan por <0>/</0>, o que empiezan por <1>//</1>;",
-      "translation": "las URLs que no empiezan por <0>/</0>, o que empiezan por <1>//</1>;",
+    "486085c7": {
+      "source": "las URLs que no empiezan por <0>/</0>, o que empiezan por <1>//</1>, salvo las del <2>site</2>;",
+      "translation": "las URLs que no empiezan por <0>/</0>, o que empiezan por <1>//</1>, salvo las del <2>site</2>;",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 23
+      "at": 21
     },
     "9b492422": {
       "source": "las que ya llevan uno de los idiomas del proyecto;",
       "translation": "las que ya llevan uno de los idiomas del proyecto;",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 24
+      "at": 22
     },
     "624b0c72": {
       "source": "las de los ficheros de Fudic, y las que terminan en un fichero con extensión.",
       "translation": "las de los ficheros de Fudic, y las que terminan en un fichero con extensión.",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 25
+      "at": 23
     },
     "f9931906": {
       "source": "<0>Si un módulo no pasa por el compilador</0>, <1>t</1> lanza <2>compiled away: this module was not compiled for a locale</2>.",
       "translation": "<0>Si un módulo no pasa por el compilador</0>, <1>t</1> lanza <2>compiled away: this module was not compiled for a locale</2>.",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 26
+      "at": 24
     },
-    "333e6010": {
-      "source": "<0>Los diagnósticos</0>: <1><2>FUD1020</2></1>, un <3>t()</3> que no se puede extraer; <4><5>FUD1022</5></4>, falta una traducción; <6><7>FUD1024</7></6>, una traducción no válida; <8><9>FUD1025</9></8>, el mismo texto con huecos distintos.",
-      "translation": "<0>Los diagnósticos</0>: <1><2>FUD1020</2></1>, un <3>t()</3> que no se puede extraer; <4><5>FUD1022</5></4>, falta una traducción; <6><7>FUD1024</7></6>, una traducción no válida; <8><9>FUD1025</9></8>, el mismo texto con huecos distintos.",
+    "326d6967": {
+      "source": "<0>Los diagnósticos</0>: <1><2>FUD1020</2></1>, un <3>t()</3> que no se puede extraer o un <4>t</4> que no se llama; <5><6>FUD1022</6></5>, falta una traducción; <7><8>FUD1024</8></7>, una traducción no válida; <9><10>FUD1025</10></9>, el mismo texto con huecos distintos.",
+      "translation": "<0>Los diagnósticos</0>: <1><2>FUD1020</2></1>, un <3>t()</3> que no se puede extraer o un <4>t</4> que no se llama; <5><6>FUD1022</6></5>, falta una traducción; <7><8>FUD1024</8></7>, una traducción no válida; <9><10>FUD1025</10></9>, el mismo texto con huecos distintos.",
       "where": "src/routes/docs/reference/i18n.fud",
-      "at": 27
+      "at": 25
     },
     "43411a3c": {
       "source": "<0><1>$message</1> y <2>$href</2></0> los llama el código que genera el compilador. Las funciones de catálogo (<3>parseCatalog</3>, <4>mergeCatalog</4>…) las usan <5>fudic translate</5> y el editor.",
       "translation": "<0><1>$message</1> y <2>$href</2></0> los llama el código que genera el compilador. Las funciones de catálogo (<3>parseCatalog</3>, <4>mergeCatalog</4>…) las usan <5>fudic translate</5> y el editor.",
+      "where": "src/routes/docs/reference/i18n.fud",
+      "at": 26
+    },
+    "51b947a3": {
+      "source": "@fudic/di",
+      "translation": "@fudic/di",
+      "where": "src/routes/docs/reference/i18n.fud",
+      "at": 27
+    },
+    "f38d730c": {
+      "source": "@fudic/http",
+      "translation": "@fudic/http",
       "where": "src/routes/docs/reference/i18n.fud",
       "at": 28
     }

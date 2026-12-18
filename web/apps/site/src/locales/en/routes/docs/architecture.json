@@ -1,214 +1,268 @@
 {
   "routes/docs/architecture.fud": {
+    "76954048": {
+      "source": "Cuándo despierta un componente",
+      "translation": "When a component wakes up",
+      "where": "src/routes/docs/architecture.fud",
+      "at": 43
+    },
     "f13ddf5e": {
       "source": "Dónde se pinta · Fudic",
+      "translation": "Where it renders · Fudic",
       "where": "src/routes/docs/architecture.fud",
       "at": 0
     },
     "3e87eddf": {
       "source": "La arquitectura de Fudic: el compilador parte cada componente en HTML que pinta el servidor, JavaScript solo para lo interactivo, el CSS justo y un contrato con el servidor. Dónde y cuándo se pinta el HTML: una vez en el build o en cada petición.",
+      "translation": "Fudic''s architecture: the compiler splits each component into HTML that the server renders, JavaScript only for what is interactive, just the CSS you need and a contract with the server. Where and when the HTML renders: once at build time or on every request.",
       "where": "src/routes/docs/architecture.fud",
       "at": 1
     },
     "4f2a41da": {
       "source": "Un componente entra en el compilador y salen cuatro cosas, cada una a su sitio. El HTML lo pinta siempre el servidor.",
+      "translation": "A component goes into the compiler and four things come out, each going where it belongs. The HTML is always rendered by the server.",
       "where": "src/routes/docs/architecture.fud",
       "at": 2
     },
     "4bb738ae": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/architecture.fud",
       "at": 3
     },
     "d3620559": {
       "source": "Un componente, cuatro salidas",
+      "translation": "One component, four outputs",
       "where": "src/routes/docs/architecture.fud",
       "at": 4
     },
     "0e5d7909": {
       "source": "Una función, dos momentos",
+      "translation": "One function, two moments",
       "where": "src/routes/docs/architecture.fud",
       "at": 5
     },
     "c3cbdf81": {
       "source": "Cómo elige la ruta",
+      "translation": "How a route chooses",
       "where": "src/routes/docs/architecture.fud",
       "at": 6
     },
     "4cf666de": {
       "source": "Una petición, en el tiempo",
+      "translation": "A request, over time",
       "where": "src/routes/docs/architecture.fud",
       "at": 7
     },
     "19cc0240": {
       "source": "Si añades un Service Worker",
+      "translation": "If you add a Service Worker",
       "where": "src/routes/docs/architecture.fud",
       "at": 8
     },
     "219878df": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/architecture.fud",
       "at": 9
     },
     "33df6e0b": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/architecture.fud",
       "at": 10
     },
     "5fb90eee": {
       "source": "Dónde se pinta",
+      "translation": "Where it renders",
       "where": "src/routes/docs/architecture.fud",
       "at": 11
     },
     "cd46824b": {
       "source": "Fudic parte cada componente en el compilador y manda cada parte a su sitio. El HTML lo pinta el servidor, el JavaScript llega solo para lo interactivo, cada página recibe el CSS que pinta, y lo que se pide al servidor pasa por un contrato. Esta página cuenta la primera parte: dónde y cuándo se pinta el HTML.",
+      "translation": "Fudic''s compiler splits each component and sends each part where it belongs. The server renders the HTML, JavaScript arrives only for what is interactive, each page receives the CSS it renders, and whatever is requested from the server goes through a contract. This page covers the first part: where and when the HTML renders.",
       "where": "src/routes/docs/architecture.fud",
       "at": 12
     },
     "0b19dcab": {
       "source": "Un <0>.fud</0> entra en el compilador y salen cuatro cosas. Cada una tiene su página.",
+      "translation": "A <0>.fud</0> goes into the compiler and four things come out. Each has its own page.",
       "where": "src/routes/docs/architecture.fud",
       "at": 13
     },
     "85e7f235": {
       "source": "<0>El HTML</0>, con Declarative Shadow DOM, se ve antes de que cargue una línea de JavaScript. Es esta página.",
+      "translation": "<0>The HTML</0>, with Declarative Shadow DOM, is visible before a line of JavaScript loads. That is this page.",
       "where": "src/routes/docs/architecture.fud",
       "at": 14
     },
     "b2a4502e": {
       "source": "<0>Un chunk por tag</0> sale solo de los componentes que tienen algo que hacer en el navegador. Lo cuenta <1>Cuándo despierta un componente</1>.",
+      "translation": "<0>One chunk per tag</0> comes out only for components that have something to do in the browser. <1>When a component wakes up</1> covers it.",
       "where": "src/routes/docs/architecture.fud",
       "at": 15
     },
     "f5d5b740": {
       "source": "<0>El CSS de cada página</0> va en hojas adoptadas que comparten todos sus componentes. Lo cuenta <1>Cómo llega el CSS</1>.",
+      "translation": "<0>Each page''s CSS</0> goes in adopted stylesheets shared by all its components. <1>How the CSS arrives</1> covers it.",
       "where": "src/routes/docs/architecture.fud",
       "at": 16
     },
     "9a08cbf7": {
       "source": "<0>El contrato</0> con el servidor genera los dos lados de cada llamada. Lo cuenta <1>La frontera con el servidor</1>.",
+      "translation": "<0>The contract</0> with the server generates both sides of every call. <1>The server boundary</1> covers it.",
       "where": "src/routes/docs/architecture.fud",
       "at": 17
     },
     "09b2bc6d": {
       "source": "El compilador es el mismo en tu build, en el editor y en el MCP con el que un modelo escribe Fudic. Lo que marca uno lo marcan los tres.",
+      "translation": "The compiler is the same in your build, in the editor and in the MCP a model uses to write Fudic. What one flags, all three flag.",
       "where": "src/routes/docs/architecture.fud",
       "at": 18
     },
     "8de9f104": {
       "source": "De cada ruta sale una función de render. El servidor siempre es quien la ejecuta; lo que cambia es cuándo, y eso es el <0>modo</0> de la ruta.",
+      "translation": "Each route produces a render function. The server always runs it; what changes is when, and that is the route''s <0>mode</0>.",
       "where": "src/routes/docs/architecture.fud",
       "at": 19
     },
     "d84930b5": {
       "source": "La estrella marca dónde se ejecuta el render. Las dos filas mandan su <0>103</0> antes que la respuesta.",
+      "translation": "The star marks where the render runs. Both rows send their <0>103</0> before the response.",
       "where": "src/routes/docs/architecture.fud",
       "at": 20
     },
     "10d33008": {
       "source": "<0>ssg</0> pinta la página una vez, en el build, y la guarda en un fichero. El servidor envía ese fichero con los mismos bytes en cada visita. Por eso la Content Security Policy prueba sus scripts con hashes y no con un nonce, y por eso el servidor contesta <1>304</1>, sin cuerpo, cuando el navegador ya tiene esa versión.",
+      "translation": "<0>ssg</0> renders the page once, at build time, and saves it to a file. The server sends that file with the same bytes on every visit. That is why the Content Security Policy vouches for its scripts with hashes rather than a nonce, and why the server answers <1>304</1>, with no body, when the browser already has that version.",
       "where": "src/routes/docs/architecture.fud",
       "at": 21
     },
     "96b16b5f": {
       "source": "<0>ssr</0> pinta la página en cada petición, con los datos de quien la pide. Cada respuesta lleva su propio nonce y sale en streaming: el navegador pinta el principio mientras el servidor escribe el resto.",
+      "translation": "<0>ssr</0> renders the page on every request, with the data of whoever asks for it. Each response carries its own nonce and is streamed: the browser renders the beginning while the server writes the rest.",
       "where": "src/routes/docs/architecture.fud",
       "at": 22
     },
     "c7d4d334": {
       "source": "Los dos modos mandan primero un <0>103 Early Hints</0> con lo que la página va a necesitar, para que el navegador empiece a descargarlo antes de recibir el HTML. Lo cuenta <1>Early hints</1>.",
+      "translation": "Both modes first send a <0>103 Early Hints</0> with what the page is going to need, so the browser starts downloading it before it receives the HTML. <1>Early hints</1> covers it.",
       "where": "src/routes/docs/architecture.fud",
       "at": 23
     },
     "2d711e0e": {
       "source": "El modo se declara en la línea de <0>load</0> del <1>.fudapi</1> de la ruta, y gana lo declarado. Si la ruta no dice nada, Fudic deduce el modo como en una vía con tres agujas:",
+      "translation": "You declare the mode on the <0>load</0> line of the route''s <1>.fudapi</1>, and what is declared wins. If the route says nothing, Fudic infers the mode like a railway track with three switches:",
       "where": "src/routes/docs/architecture.fud",
       "at": 24
     },
     "fdb48c1c": {
       "source": "La ruta sale por la primera aguja que le corresponde. <0>ssr</0> se puede pedir siempre en la línea de <1>load</1>.",
+      "translation": "The route leaves through the first switch that applies to it. You can always ask for <0>ssr</0> on the <1>load</1> line.",
       "where": "src/routes/docs/architecture.fud",
       "at": 25
     },
     "6e9aa537": {
       "source": "La última estación es una ruta con parámetros que no los enumera con <0>paths</0>. Su modo es <1>sw</1>, y sin Service Worker el servidor la pinta en cada petición, como <2>ssr</2>. Lo cuenta <3>Cuándo se pinta: los modos</3>.",
+      "translation": "The last station is a route with parameters that doesn''t list them with <0>paths</0>. Its mode is <1>sw</1>, and without a Service Worker the server renders it on every request, like <2>ssr</2>. <3>When it renders: the modes</3> covers it.",
       "where": "src/routes/docs/architecture.fud",
       "at": 26
     },
     "382c3ad7": {
       "source": "Una página <0>ssr</0> no espera a tenerlo todo para responder.",
+      "translation": "An <0>ssr</0> page doesn''t wait until it has everything to respond.",
       "where": "src/routes/docs/architecture.fud",
       "at": 27
     },
     "5aa50426": {
       "source": "El <0>103</0> sale antes de que corra <1>load</1>, y los campos <2>later</2> llegan al final.",
+      "translation": "The <0>103</0> goes out before <1>load</1> runs, and the <2>later</2> fields arrive at the end.",
       "where": "src/routes/docs/architecture.fud",
       "at": 28
     },
     "c4df8cdb": {
       "source": "Llega la petición y el servidor manda el <0>103</0>. El navegador empieza a pedir el CSS, las fuentes y el runtime.",
+      "translation": "The request arrives and the server sends the <0>103</0>. The browser starts requesting the CSS, the fonts and the runtime.",
       "where": "src/routes/docs/architecture.fud",
       "at": 29
     },
     "aeaac1b0": {
       "source": "Corre <0>load</0>. Cuando termina, el status de la respuesta ya está decidido y sale la cabecera.",
+      "translation": "<0>load</0> runs. When it finishes, the response status is already decided and the header goes out.",
       "where": "src/routes/docs/architecture.fud",
       "at": 30
     },
     "b4fdf16b": {
       "source": "El HTML llega en trozos, y el navegador pinta cada trozo según llega.",
+      "translation": "The HTML arrives in chunks, and the browser renders each chunk as it arrives.",
       "where": "src/routes/docs/architecture.fud",
       "at": 31
     },
     "27abe912": {
       "source": "Los campos <0>later</0> de un <1><2>@await</2></1> llegan al final y rellenan su hueco.",
+      "translation": "The <0>later</0> fields of an <1><2>@await</2></1> arrive last and fill in their slot.",
       "where": "src/routes/docs/architecture.fud",
       "at": 32
     },
     "d0e58c90": {
       "source": "Una página <0>ssg</0> se ahorra todo el medio: el servidor manda el <1>103</1> y el fichero, o un <2>304</2> sin cuerpo.",
+      "translation": "An <0>ssg</0> page skips the whole middle: the server sends the <1>103</1> and the file, or a <2>304</2> with no body.",
       "where": "src/routes/docs/architecture.fud",
       "at": 33
     },
     "df42246a": {
       "source": "Con un <0><1>sw.json</1></0> en el proyecto hay un tercer sitio. El Service Worker guarda el código de las rutas y pinta él la página en el navegador, con la misma función de render, y al servidor solo le pide los datos. No viene de serie. Lo cuenta <2>Qué hace el Service Worker</2>.",
+      "translation": "With a <0><1>sw.json</1></0> in the project there is a third place. The Service Worker stores the routes'' code and renders the page itself in the browser, with the same render function, asking the server only for the data. It isn''t enabled by default. <2>What the Service Worker does</2> covers it.",
       "where": "src/routes/docs/architecture.fud",
       "at": 34
     },
     "2e218562": {
       "source": "Una página <0>ssg</0> con parámetros y sin <1>paths</1> no se puede pintar en el build. Fudic avisa con <2><3>FUD0398</3></2> y la trata como <4>sw</4>.",
+      "translation": "An <0>ssg</0> page with parameters and no <1>paths</1> can''t be rendered at build time. Fudic warns with <2><3>FUD0398</3></2> and treats it as <4>sw</4>.",
       "where": "src/routes/docs/architecture.fud",
       "at": 35
     },
     "1a7c3998": {
       "source": "Una página que lee la sesión no puede ser <0>ssg</0>, porque la sesión del build no es la de nadie. Es <1><2>FUD1300</2></1>.",
+      "translation": "A page that reads the session can''t be <0>ssg</0>, because the build''s session belongs to nobody. It is <1><2>FUD1300</2></1>.",
       "where": "src/routes/docs/architecture.fud",
       "at": 36
     },
     "8b4d1a10": {
       "source": "El streaming junta los bytes antes de enviarlos. Cuántos, lo dice <0>buffer</0> en la línea de <1>load</1>.",
+      "translation": "Streaming gathers bytes before sending them. How many is set by <0>buffer</0> on the <1>load</1> line.",
       "where": "src/routes/docs/architecture.fud",
       "at": 37
     },
     "7cd28b65": {
       "source": "<0>Declarative Shadow DOM</0>: por qué el HTML se ve sin JavaScript.",
+      "translation": "<0>Declarative Shadow DOM</0>: why the HTML is visible without JavaScript.",
       "where": "src/routes/docs/architecture.fud",
       "at": 38
     },
     "33eed635": {
       "source": "<0><1>103 Early Hints</1></0>: la respuesta que sale antes que la respuesta.",
+      "translation": "<0><1>103 Early Hints</1></0>: the response that goes out before the response.",
       "where": "src/routes/docs/architecture.fud",
       "at": 39
     },
     "23c917e4": {
       "source": "<0><1>ETag</1></0>: cómo sabe el servidor que puede contestar <2>304</2>.",
+      "translation": "<0><1>ETag</1></0>: how the server knows it can answer <2>304</2>.",
       "where": "src/routes/docs/architecture.fud",
       "at": 40
     },
     "4c6ce2c9": {
       "source": "<0><1>script-src</1></0>: hashes y nonces en la Content Security Policy.",
+      "translation": "<0><1>script-src</1></0>: hashes and nonces in the Content Security Policy.",
       "where": "src/routes/docs/architecture.fud",
       "at": 41
+    },
+    "15ecd17f": {
+      "source": "Empezar con Fudic",
+      "translation": "Getting started with Fudic",
+      "where": "src/routes/docs/architecture.fud",
+      "at": 42
     }
   }
 }

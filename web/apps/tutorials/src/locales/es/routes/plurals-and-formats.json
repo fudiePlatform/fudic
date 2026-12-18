@@ -1,0 +1,256 @@
+{
+  "routes/plurals-and-formats.fud": {
+    "13067888": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 4
+    },
+    "75650814": {
+      "source": "<0>Desaparece al compilar.</0> Cada página se compila una vez por idioma, y en cada versión <1>t(\"Your cart\")</1> se sustituye por el texto ya traducido. En el navegador no queda ninguna llamada.",
+      "translation": "<0>Desaparece al compilar.</0> Cada página se compila una vez por idioma, y en cada versión <1>t(\"Your cart\")</1> se sustituye por el texto ya traducido. En el navegador no queda ninguna llamada.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 34
+    },
+    "6f9bc0ee": {
+      "source": "Plurales, moneda y t() · Tutoriales de Fudic",
+      "translation": "Plurales, moneda y t() · Tutoriales de Fudic",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 0
+    },
+    "3ee9d438": {
+      "source": "Un carrito de Fudic en inglés y en español: un plural escrito en el catálogo, un precio con el formato de cada idioma y t() para traducir el texto de una prop.",
+      "translation": "Un carrito de Fudic en inglés y en español: un plural escrito en el catálogo, un precio con el formato de cada idioma y t() para traducir el texto de una prop.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 1
+    },
+    "8322b2ec": {
+      "source": "«1 café», «2 cafés», «1,20 €» y el texto de una prop, cada uno en su idioma.",
+      "translation": "«1 café», «2 cafés», «1,20 €» y el texto de una prop, cada uno en su idioma.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 2
+    },
+    "fe5b5f32": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 3
+    },
+    "9927a528": {
+      "source": "1. Crea la app y un carrito",
+      "translation": "1. Crea la app y un carrito",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 5
+    },
+    "d13bea13": {
+      "source": "2. Un plural en el catálogo",
+      "translation": "2. Un plural en el catálogo",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 6
+    },
+    "c471c0d8": {
+      "source": "3. El precio en cada idioma",
+      "translation": "3. El precio en cada idioma",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 7
+    },
+    "a71fc0c4": {
+      "source": "4. El texto de una prop, con t()",
+      "translation": "4. El texto de una prop, con t()",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 8
+    },
+    "d00e967d": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 9
+    },
+    "0eced07c": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 10
+    },
+    "687fddd4": {
+      "source": "Internacionalización",
+      "translation": "Internacionalización",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 11
+    },
+    "e3363616": {
+      "source": "Plurales, moneda y t()",
+      "translation": "Plurales, moneda y t()",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 12
+    },
+    "146642ae": {
+      "source": "Haces un carrito que dice «1 café» y «2 cafés», escribe el precio como se escribe en cada idioma, y traduce también el título que recibe por prop.",
+      "translation": "Haces un carrito que dice «1 café» y «2 cafés», escribe el precio como se escribe en cada idioma, y traduce también el título que recibe por prop.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 13
+    },
+    "f5672d6f": {
+      "source": "Escribir un plural en el catálogo, también en el idioma del código.",
+      "translation": "Escribir un plural en el catálogo, también en el idioma del código.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 14
+    },
+    "e9ac1374": {
+      "source": "Ver cómo un pipe formatea el precio según el idioma de la página.",
+      "translation": "Ver cómo un pipe formatea el precio según el idioma de la página.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 15
+    },
+    "e188066c": {
+      "source": "Saber qué no se traduce solo y marcarlo con <0>t()</0>.",
+      "translation": "Saber qué no se traduce solo y marcarlo con <0>t()</0>.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 16
+    },
+    "e6d33ba6": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Usa <0>signal</0>, <1>props</1>, el pipe <2>currency</2> y los catálogos, que cuentan <3>Un contador con signals</3>, <4>Pasar datos a un hijo</4>, <5>Los pipes de Fudic, y uno propio</5> y <6>Tu app en dos idiomas</6>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Usa <0>signal</0>, <1>props</1>, el pipe <2>currency</2> y los catálogos, que cuentan <3>Un contador con signals</3>, <4>Pasar datos a un hijo</4>, <5>Los pipes de Fudic, y uno propio</5> y <6>Tu app en dos idiomas</6>.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 17
+    },
+    "12d4af9a": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El carrito recibe un título por prop, suma un café con cada clic y escribe cuántos hay y el total:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El carrito recibe un título por prop, suma un café con cada clic y escribe cuántos hay y el total:",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 18
+    },
+    "2e20a6d1": {
+      "source": "Ponlo en la portada con su título:",
+      "translation": "Ponlo en la portada con su título:",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 19
+    },
+    "604c528c": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/en/</1> y pulsa <2>Add a coffee</2> una vez:",
+      "translation": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/en/</1> y pulsa <2>Add a coffee</2> una vez:",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 20
+    },
+    "22a6cb2f": {
+      "source": "«1 coffees» está mal. El código solo dice qué número se pinta; cómo se dice cada número lo decide el catálogo.",
+      "translation": "«1 coffees» está mal. El código solo dice qué número se pinta; cómo se dice cada número lo decide el catálogo.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 21
+    },
+    "7c49045a": {
+      "source": "El idioma del código también tiene catálogo, y es ahí donde «'{'n'}' coffees in the cart» se convierte en un plural en inglés. Cambia su <0>translation</0>:",
+      "translation": "El idioma del código también tiene catálogo, y es ahí donde «'{'n'}' coffees in the cart» se convierte en un plural en inglés. Cambia su <0>translation</0>:",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 22
+    },
+    "dc5453ec": {
+      "source": "Es el formato estándar de Unicode para mensajes, ICU MessageFormat. <0>plural</0> elige una forma según el número: <1>=0</1> es el cero exacto, <2>one</2> y <3>other</3> son las categorías del idioma, y <4>#</4> es el número ya formateado. El español tiene las mismas categorías que el inglés; otros idiomas tienen más, como <5>few</5> o <6>many</6>. Traduce el catálogo de español, con su propio plural:",
+      "translation": "Es el formato estándar de Unicode para mensajes, ICU MessageFormat. <0>plural</0> elige una forma según el número: <1>=0</1> es el cero exacto, <2>one</2> y <3>other</3> son las categorías del idioma, y <4>#</4> es el número ya formateado. El español tiene las mismas categorías que el inglés; otros idiomas tienen más, como <5>few</5> o <6>many</6>. Traduce el catálogo de español, con su propio plural:",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 23
+    },
+    "fa5e8ee8": {
+      "source": "Pon también <0>\"translation\": \"Inicio\"</0> al mensaje «Home» de <1>src/locales/es/routes/index.json</1>. Guarda los catálogos y pulsa dos veces en <2>/en/</2>:",
+      "translation": "Pon también <0>\"translation\": \"Inicio\"</0> al mensaje «Home» de <1>src/locales/es/routes/index.json</1>. Guarda los catálogos y pulsa dos veces en <2>/en/</2>:",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 24
+    },
+    "4f5fee69": {
+      "source": "El carrito se hidrata, así que la forma se elige en el navegador, con cada clic. Solo en ese caso la página descarga la pieza de <0>@fudic/i18n</0> que la elige. Un plural en una página sin JavaScript sale ya escrito en el HTML.",
+      "translation": "El carrito se hidrata, así que la forma se elige en el navegador, con cada clic. Solo en ese caso la página descarga la pieza de <0>@fudic/i18n</0> que la elige. Un plural en una página sin JavaScript sale ya escrito en el HTML.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 25
+    },
+    "41383e1d": {
+      "source": "Abre <0>/es/</0> y pulsa una vez:",
+      "translation": "Abre <0>/es/</0> y pulsa una vez:",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 26
+    },
+    "2aa2e57e": {
+      "source": "El catálogo no tocó el precio: el hueco <0>'{'arg1'}'</0> se quedó igual en las dos traducciones. Es el pipe <1>currency(\"EUR\")</1> el que escribe «€1.20» en inglés y «1,20 €» en español, con la coma y la posición del símbolo de cada idioma. Los pipes formatean con <2>Intl</2>, el estándar de JavaScript, en el idioma de la página. El pipe <3>date</3> hace lo mismo con las fechas.",
+      "translation": "El catálogo no tocó el precio: el hueco <0>'{'arg1'}'</0> se quedó igual en las dos traducciones. Es el pipe <1>currency(\"EUR\")</1> el que escribe «€1.20» en inglés y «1,20 €» en español, con la coma y la posición del símbolo de cada idioma. Los pipes formatean con <2>Intl</2>, el estándar de JavaScript, en el idioma de la página. El pipe <3>date</3> hace lo mismo con las fechas.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 27
+    },
+    "e07d566b": {
+      "source": "Todo está en español menos «Your cart». No es un despiste: el valor de una prop no se traduce solo. Un string que se pasa a un componente puede ser un texto, como un título, o un valor, como <0>\"highlight\"</0> o <1>\"EUR\"</1>, y el compilador no puede saber cuál es. Traducir un valor rompería el componente, así que Fudic solo traduce lo que tú marcas.",
+      "translation": "Todo está en español menos «Your cart». No es un despiste: el valor de una prop no se traduce solo. Un string que se pasa a un componente puede ser un texto, como un título, o un valor, como <0>\"highlight\"</0> o <1>\"EUR\"</1>, y el compilador no puede saber cuál es. Traducir un valor rompería el componente, así que Fudic solo traduce lo que tú marcas.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 28
+    },
+    "898f2872": {
+      "source": "Se marca con <0>@t()</0>. En un <1>.fud</1> no hace falta importarla, y el editor la ofrece al escribir <2>@</2>:",
+      "translation": "Se marca con <0>@t()</0>. En un <1>.fud</1> no hace falta importarla, y el editor la ofrece al escribir <2>@</2>:",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 29
+    },
+    "41d41f1f": {
+      "source": "Ejecuta <0>npx fudic translate</0>. Ahora encuentra un mensaje más:",
+      "translation": "Ejecuta <0>npx fudic translate</0>. Ahora encuentra un mensaje más:",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 30
+    },
+    "6e77f76f": {
+      "source": "Dale <0>\"translation\": \"Tu carrito\"</0> en <1>src/locales/es/routes/index.json</1> y recarga <2>/es/</2>. El título sale en español.",
+      "translation": "Dale <0>\"translation\": \"Tu carrito\"</0> en <1>src/locales/es/routes/index.json</1> y recarga <2>/es/</2>. El título sale en español.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 31
+    },
+    "8019351e": {
+      "source": "Lo que hace <0>t()</0>:",
+      "translation": "Lo que hace <0>t()</0>:",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 32
+    },
+    "3d1c9164": {
+      "source": "<0>Marca el texto para <1>fudic translate</1></0>, que lo añade al catálogo de la página que lo escribe.",
+      "translation": "<0>Marca el texto para <1>fudic translate</1></0>, que lo añade al catálogo de la página que lo escribe.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 33
+    },
+    "0272cc6e": {
+      "source": "<0>Recibe siempre un string escrito tal cual.</0> <1>fudic translate</1> lee el código sin ejecutarlo, así que con una variable, <2>t(label)</2>, no hay texto que extraer.",
+      "translation": "<0>Recibe siempre un string escrito tal cual.</0> <1>fudic translate</1> lee el código sin ejecutarlo, así que con una variable, <2>t(label)</2>, no hay texto que extraer.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 35
+    },
+    "5a09f2a0": {
+      "source": "Prueba lo último: añade <0>@code '{' const label = \"Your cart\"; '}'</0> tras los <1><link></1> y escribe <2>.title=@t(label)</2>. La página responde <3>500</3>, y la terminal de <4>fudic dev</4> dice por qué:",
+      "translation": "Prueba lo último: añade <0>@code '{' const label = \"Your cart\"; '}'</0> tras los <1><link></1> y escribe <2>.title=@t(label)</2>. La página responde <3>500</3>, y la terminal de <4>fudic dev</4> dice por qué:",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 36
+    },
+    "74b517bf": {
+      "source": "<0>npx fudic translate</0> da el mismo error, termina sin cambiar el catálogo de la página y «Tu carrito» sigue ahí. Vuelve a <1>t(\"Your cart\")</1> y la terminal de <2>fudic dev</2> dice <3>the typecheck is clean again</3>.",
+      "translation": "<0>npx fudic translate</0> da el mismo error, termina sin cambiar el catálogo de la página y «Tu carrito» sigue ahí. Vuelve a <1>t(\"Your cart\")</1> y la terminal de <2>fudic dev</2> dice <3>the typecheck is clean again</3>.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 37
+    },
+    "6b2230f5": {
+      "source": "En el texto de la vista no hace falta <0>@t()</0>, porque el texto que se pinta ya se traduce solo. Fuera de él sí: en una prop, como aquí, en el argumento de un <1>@render</1>, y en el <2>@code</2> o un módulo <3>.ts</3>, donde además admite huecos. Un <4>.ts</4> sí la importa, de <5>@fudic/i18n</5>. Los dos casos están en <6>Textos en el código</6>, y los plurales y <7>select</7>, en <8>Los catálogos</8>.",
+      "translation": "En el texto de la vista no hace falta <0>@t()</0>, porque el texto que se pinta ya se traduce solo. Fuera de él sí: en una prop, como aquí, en el argumento de un <1>@render</1>, y en el <2>@code</2> o un módulo <3>.ts</3>, donde además admite huecos. Un <4>.ts</4> sí la importa, de <5>@fudic/i18n</5>. Los dos casos están en <6>Textos en el código</6>, y los plurales y <7>select</7>, en <8>Los catálogos</8>.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 38
+    },
+    "f9b6ef4f": {
+      "source": "El proyecto terminado está en <0>la solución de Plurales, moneda y t(), en GitHub</0>. Compara tus dos catálogos del carrito y tu <1>index.fud</1> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Plurales, moneda y t(), en GitHub</0>. Compara tus dos catálogos del carrito y tu <1>index.fud</1> con los suyos.",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 39
+    },
+    "dcbae5ca": {
+      "source": "URLs con idioma y un selector",
+      "translation": "URLs con idioma y un selector",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 40
+    },
+    "5ca8a0ca": {
+      "source": "Arrancar el service worker",
+      "translation": "Arrancar el service worker",
+      "where": "src/routes/plurals-and-formats.fud",
+      "at": 41
+    }
+  }
+}

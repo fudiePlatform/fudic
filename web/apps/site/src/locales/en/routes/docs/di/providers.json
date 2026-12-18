@@ -2,138 +2,171 @@
   "routes/docs/di/providers.fud": {
     "41149493": {
       "source": "<0>Un componente que no provee ni inyecta</0> no crea su propio contenedor de servicios: sus hijos ven el de su dueño más cercano.",
+      "translation": "<0>A component that neither provides nor injects</0> doesn''t create its own service container: its children see the one from their nearest owner.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 24
+      "at": 23
     },
     "95081702": {
       "source": "Dueños y subárboles en Fudic: un componente que hace provide() es el dueño de un servicio para todo lo que tiene debajo, sin hidratarse, y cada descendiente recibe su instancia.",
+      "translation": "Owners and subtrees in Fudic: a component that calls provide() owns a service for everything beneath it, without hydrating, and each descendant receives its instance.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 1
     },
     "f706f8fa": {
       "source": "Dueños y subárboles · Fudic",
+      "translation": "Owners and subtrees · Fudic",
       "where": "src/routes/docs/di/providers.fud",
       "at": 0
     },
     "8f4f68c9": {
       "source": "Un componente que hace provide() es el dueño de un servicio para su subárbol.",
+      "translation": "A component that calls provide() owns a service for its subtree.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 2
     },
     "25e2705a": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/di/providers.fud",
       "at": 3
     },
     "0c288eb3": {
       "source": "Un componente dueño",
+      "translation": "An owner component",
       "where": "src/routes/docs/di/providers.fud",
       "at": 4
     },
     "f553a5ef": {
       "source": "Cómo se encuentra un servicio",
+      "translation": "How a service is found",
       "where": "src/routes/docs/di/providers.fud",
       "at": 5
     },
     "17313be9": {
       "source": "El dueño no se hidrata",
+      "translation": "The owner doesn''t hydrate",
       "where": "src/routes/docs/di/providers.fud",
       "at": 6
     },
     "79f48369": {
       "source": "Quién puede pedir qué",
+      "translation": "Who can request what",
       "where": "src/routes/docs/di/providers.fud",
       "at": 7
     },
     "c55af0e1": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/di/providers.fud",
       "at": 8
     },
     "54329b5e": {
       "source": "Dueños y subárboles",
+      "translation": "Owners and subtrees",
       "where": "src/routes/docs/di/providers.fud",
       "at": 9
     },
     "adadd7a9": {
       "source": "Un componente que hace <0>provide()</0> es el dueño de ese servicio para todo lo que tiene debajo. Cada descendiente que lo inyecta recibe la instancia de su dueño, no una global, así que dos partes de la página pueden tener cada una la suya.",
+      "translation": "A component that calls <0>provide()</0> owns that service for everything beneath it. Each descendant that injects it receives its owner''s instance, not a global one, so two parts of the page can each have their own.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 10
     },
     "be46887b": {
       "source": "Dos carritos en la misma página, el de la compra y el de la lista de deseos, cada uno con sus líneas. Aquí <0>Cart</0> no lleva <1>Service</1>: lo provee cada componente que lo necesita para su parte de la página.",
+      "translation": "Two carts on the same page, the shopping cart and the wishlist, each with its own lines. Here <0>Cart</0> has no <1>Service</1>: each component that needs it provides it for its part of the page.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 11
     },
-    "1e8e7d11": {
-      "source": "@code '{'\n  import '{' provide '}' from \"@fudic/di\";\n  import '{' Cart '}' from \"../../services/cart\";\n\n  provide(Cart, () => new Cart());\n'}'\n\n<app-shop>\n  <template shadowrootmode=\"open\">\n    <app-cart-lines></app-cart-lines>\n    <app-cart-total></app-cart-total>\n  </template>\n</app-shop>",
+    "ab1bc1e3": {
+      "source": "<0>app-cart-lines</0> y <1>app-cart-total</1> hacen <2>inject(Cart)</2> y reciben el mismo carrito, el de su <3>app-shop</3>. Otro <4>app-shop</4> en la página tendría el suyo.",
+      "translation": "<0>app-cart-lines</0> and <1>app-cart-total</1> call <2>inject(Cart)</2> and receive the same cart, the one from their <3>app-shop</3>. Another <4>app-shop</4> on the page would have its own.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 12
     },
-    "ab1bc1e3": {
-      "source": "<0>app-cart-lines</0> y <1>app-cart-total</1> hacen <2>inject(Cart)</2> y reciben el mismo carrito, el de su <3>app-shop</3>. Otro <4>app-shop</4> en la página tendría el suyo.",
+    "eee50764": {
+      "source": "Es el modelo de inyectores por elemento de Angular, sin la inyección por constructor.",
+      "translation": "It is Angular''s per-element injector model, without constructor injection.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 13
     },
-    "eee50764": {
-      "source": "Es el modelo de inyectores por elemento de Angular, sin la inyección por constructor.",
+    "67508a26": {
+      "source": "<0>inject(X)</0> sube desde el componente que lo pide:",
+      "translation": "<0>inject(X)</0> walks up from the component that requests it:",
       "where": "src/routes/docs/di/providers.fud",
       "at": 14
     },
-    "67508a26": {
-      "source": "<0>inject(X)</0> sube desde el componente que lo pide:",
+    "f4a9818a": {
+      "source": "Si un componente por encima provee <0>X</0>, el más cercano es el dueño y su instancia es la respuesta.",
+      "translation": "If a component above provides <0>X</0>, the nearest one is the owner and its instance is the answer.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 15
     },
-    "f4a9818a": {
-      "source": "Si un componente por encima provee <0>X</0>, el más cercano es el dueño y su instancia es la respuesta.",
+    "26ac4250": {
+      "source": "Si no, llega a la raíz, donde están los servicios registrados con <0>Service</0> o con un <1>provide</1> en un módulo.",
+      "translation": "If not, it reaches the root, where the services registered with <0>Service</0> or with a <1>provide</1> in a module live.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 16
     },
-    "26ac4250": {
-      "source": "Si no, llega a la raíz, donde están los servicios registrados con <0>Service</0> o con un <1>provide</1> en un módulo.",
+    "dfa37026": {
+      "source": "Si nadie lo registra, es un error que nombra lo que se pidió.",
+      "translation": "If nobody registers it, it is an error that names what was requested.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 17
     },
-    "dfa37026": {
-      "source": "Si nadie lo registra, es un error que nombra lo que se pidió.",
+    "666c16b8": {
+      "source": "La instancia se crea la primera vez que alguien la pide, y la comparten todos los que están debajo de su dueño.",
+      "translation": "The instance is created the first time anyone requests it, and everything beneath its owner shares it.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 18
     },
-    "666c16b8": {
-      "source": "La instancia se crea la primera vez que alguien la pide, y la comparten todos los que están debajo de su dueño.",
+    "5fae9adb": {
+      "source": "Proveer no hidrata: <0>app-shop</0> no inyecta nada, así que sigue sin JavaScript y no descarga su código. Solo se hidratan <1>app-cart-lines</1> y <2>app-cart-total</2>, que inyectan (<3>Hidratación</3>).",
+      "translation": "Providing doesn''t hydrate: <0>app-shop</0> injects nothing, so it stays free of JavaScript and doesn''t download its code. Only <1>app-cart-lines</1> and <2>app-cart-total</2>, which inject, hydrate (<3>Hydration</3>).",
       "where": "src/routes/docs/di/providers.fud",
       "at": 19
     },
-    "5fae9adb": {
-      "source": "Proveer no hidrata: <0>app-shop</0> no inyecta nada, así que sigue sin JavaScript y no descarga su código. Solo se hidratan <1>app-cart-lines</1> y <2>app-cart-total</2>, que inyectan (<3>Hidratación</3>).",
+    "7833056d": {
+      "source": "Por eso Fudic no busca al dueño subiendo por el DOM: el elemento de <0>app-shop</0> está en la página, pero nunca ejecutó una línea en el navegador. El servidor anota en la página quién es dueño de quién, y a partir de esa nota el navegador reconstruye los contenedores, el sitio donde vive la instancia de cada dueño.",
+      "translation": "That is why Fudic doesn''t look for the owner by walking up the DOM: the <0>app-shop</0> element is on the page, but it never ran a line in the browser. The server records in the page who owns what, and from that record the browser rebuilds the containers, the place where each owner''s instance lives.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 20
     },
-    "7833056d": {
-      "source": "Por eso Fudic no busca al dueño subiendo por el DOM: el elemento de <0>app-shop</0> está en la página, pero nunca ejecutó una línea en el navegador. El servidor anota en la página quién es dueño de quién, y a partir de esa nota el navegador reconstruye los contenedores, el sitio donde vive la instancia de cada dueño.",
+    "ac71197c": {
+      "source": "La instancia se crea en el contenedor de su dueño, y desde ahí solo ve lo que hay por encima. Un servicio de la raíz que inyecta <0>Cart</0> no lo encuentra, aunque quien pida ese servicio sea un componente de dentro de un <1>app-shop</1>. El error salta en el momento.",
+      "translation": "The instance is created in its owner''s container, and from there it only sees what is above it. A root service that injects <0>Cart</0> doesn''t find it, even if whoever requests that service is a component inside an <1>app-shop</1>. The error is thrown immediately.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 21
     },
-    "ac71197c": {
-      "source": "La instancia se crea en el contenedor de su dueño, y desde ahí solo ve lo que hay por encima. Un servicio de la raíz que inyecta <0>Cart</0> no lo encuentra, aunque quien pida ese servicio sea un componente de dentro de un <1>app-shop</1>. El error salta en el momento.",
+    "546b098f": {
+      "source": "Así nadie depende de algo que vive menos que él. Un servicio de toda la página que guardara el carrito de un <0>app-shop</0> lo seguiría usando cuando ese <1>app-shop</1> ya no exista.",
+      "translation": "This way nothing depends on something that lives shorter than it does. A page-wide service that held an <0>app-shop</0>''s cart would keep using it after that <1>app-shop</1> no longer exists.",
       "where": "src/routes/docs/di/providers.fud",
       "at": 22
     },
-    "546b098f": {
-      "source": "Así nadie depende de algo que vive menos que él. Un servicio de toda la página que guardara el carrito de un <0>app-shop</0> lo seguiría usando cuando ese <1>app-shop</1> ya no exista.",
-      "where": "src/routes/docs/di/providers.fud",
-      "at": 23
-    },
     "2351e310": {
       "source": "<0>Un <1>provide</1> en el <2>@code</2> de un componente</0> registra para ese componente y su subárbol; uno en un módulo <3>.ts</3>, en la raíz.",
+      "translation": "<0>A <1>provide</1> in a component''s <2>@code</2></0> registers for that component and its subtree; one in a <3>.ts</3> module registers at the root.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 25
+      "at": 24
     },
     "7b58c316": {
       "source": "<0><1><2>FUD0684</2></1></0> sale al compilar la página, en <3>fudic dev</3> y en el build, cuando un componente provee el mismo token dos veces: la segunda reemplazaría a la primera.",
+      "translation": "<0><1><2>FUD0684</2></1></0> appears when the page compiles, in <3>fudic dev</3> and in the build, when a component provides the same token twice: the second would replace the first.",
+      "where": "src/routes/docs/di/providers.fud",
+      "at": 25
+    },
+    "b8f9b677": {
+      "source": "Servicios",
+      "translation": "Services",
       "where": "src/routes/docs/di/providers.fud",
       "at": 26
+    },
+    "899b2927": {
+      "source": "Servidor y navegador",
+      "translation": "Server and browser",
+      "where": "src/routes/docs/di/providers.fud",
+      "at": 27
     }
   }
 }

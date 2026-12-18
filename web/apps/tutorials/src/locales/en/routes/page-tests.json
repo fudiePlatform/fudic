@@ -1,0 +1,214 @@
+{
+  "routes/page-tests.fud": {
+    "5881f3c0": {
+      "source": "Probar una página, su layout y un pipe · Tutoriales de Fudic",
+      "translation": "Testing a page, its layout and a pipe · Fudic tutorials",
+      "where": "src/routes/page-tests.fud",
+      "at": 0
+    },
+    "9bbac7bf": {
+      "source": "Pinta el layout solo con renderLayout, prueba un pipe propio en cada idioma con format y visita la página que los junta con visit.",
+      "translation": "Render the layout on its own with renderLayout, test a custom pipe in each language with format, and visit the page that brings them together with visit.",
+      "where": "src/routes/page-tests.fud",
+      "at": 1
+    },
+    "34e01965": {
+      "source": "renderLayout, format y visit: una prueba por pieza.",
+      "translation": "renderLayout, format and visit: one test per piece.",
+      "where": "src/routes/page-tests.fud",
+      "at": 2
+    },
+    "82c5dd25": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/page-tests.fud",
+      "at": 3
+    },
+    "c78d4184": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/page-tests.fud",
+      "at": 4
+    },
+    "5b81e623": {
+      "source": "1. Prueba el layout",
+      "translation": "1. Test the layout",
+      "where": "src/routes/page-tests.fud",
+      "at": 5
+    },
+    "3814b378": {
+      "source": "2. Prueba un pipe",
+      "translation": "2. Test a pipe",
+      "where": "src/routes/page-tests.fud",
+      "at": 6
+    },
+    "84a37fd4": {
+      "source": "3. Prueba la página entera",
+      "translation": "3. Test the whole page",
+      "where": "src/routes/page-tests.fud",
+      "at": 7
+    },
+    "a092029e": {
+      "source": "4. Ejecútalos",
+      "translation": "4. Run them",
+      "where": "src/routes/page-tests.fud",
+      "at": 8
+    },
+    "6de7b320": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/page-tests.fud",
+      "at": 9
+    },
+    "d8b2284e": {
+      "source": "Principiante",
+      "translation": "Beginner",
+      "where": "src/routes/page-tests.fud",
+      "at": 10
+    },
+    "5db48e44": {
+      "source": "Tests",
+      "translation": "Tests",
+      "where": "src/routes/page-tests.fud",
+      "at": 11
+    },
+    "75fad54c": {
+      "source": "Probar una página, su layout y un pipe",
+      "translation": "Testing a page, its layout and a pipe",
+      "where": "src/routes/page-tests.fud",
+      "at": 12
+    },
+    "fcbaec77": {
+      "source": "Pruebas cada pieza por separado: el layout, un pipe propio y la página que los junta.",
+      "translation": "You test each piece separately: the layout, a custom pipe, and the page that brings them together.",
+      "where": "src/routes/page-tests.fud",
+      "at": 13
+    },
+    "2948311f": {
+      "source": "Pintar un layout en un test con <0>renderLayout</0>, con un cuerpo de prueba.",
+      "translation": "Render a layout in a test with <0>renderLayout</0>, using a test body.",
+      "where": "src/routes/page-tests.fud",
+      "at": 14
+    },
+    "574c11bf": {
+      "source": "Probar un pipe propio con <0>format</0>, en más de un idioma.",
+      "translation": "Test a custom pipe with <0>format</0>, in more than one language.",
+      "where": "src/routes/page-tests.fud",
+      "at": 15
+    },
+    "7e526df9": {
+      "source": "Visitar una página con <0>visit</0> y comprobar su título, su encabezado y lo que pone el layout, y el 404 de una URL que no existe.",
+      "translation": "Visit a page with <0>visit</0> and check its title, its heading and what the layout adds, and the 404 of a URL that doesn''t exist.",
+      "where": "src/routes/page-tests.fud",
+      "at": 16
+    },
+    "772716c3": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/page-tests.fud",
+      "at": 17
+    },
+    "6dace3e6": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El layout es el marco de todas las páginas. Añádele un menú encima del <1><main></1>:",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. The layout is the frame of every page. Add a menu above the <1><main></1>:",
+      "where": "src/routes/page-tests.fud",
+      "at": 18
+    },
+    "26e0a7a3": {
+      "source": "<0>fudic new</0> ya dejó un test del layout, que comprueba que la página se pinta dentro. Añade otro para el menú:",
+      "translation": "<0>fudic new</0> already left a layout test, which checks that the page renders inside it. Add another one for the menu:",
+      "where": "src/routes/page-tests.fud",
+      "at": 19
+    },
+    "4011aec4": {
+      "source": "<0>renderLayout</0> pinta el layout sin ninguna página. En su lugar pone el HTML que le das en <1>body</1>, así que el test del layout no depende de ninguna página.",
+      "translation": "<0>renderLayout</0> renders the layout without any page. In its place it puts the HTML you pass as <1>body</1>, so the layout test doesn''t depend on any page.",
+      "where": "src/routes/page-tests.fud",
+      "at": 20
+    },
+    "3f15165e": {
+      "source": "Un pipe da formato a un valor en la vista, como <0>@(title | shout)</0>. Crea uno que lo pase a mayúsculas:",
+      "translation": "A pipe formats a value in the view, like <0>@(title | shout)</0>. Create one that turns it to uppercase:",
+      "where": "src/routes/page-tests.fud",
+      "at": 21
+    },
+    "cf8adacc": {
+      "source": "El contrato, <0>shout.fudapi</0>, dice que formatea textos. La implementación recibe el valor y el idioma de la página:",
+      "translation": "The contract, <0>shout.fudapi</0>, says it formats text. The implementation receives the value and the page''s language:",
+      "where": "src/routes/page-tests.fud",
+      "at": 22
+    },
+    "a4856794": {
+      "source": "Ejecuta <0>npx fudic test</0>. El test que dejó la CLI falla, porque comprobaba la implementación vacía, que devolvía el valor tal cual:",
+      "translation": "Run <0>npx fudic test</0>. The test the CLI left fails, because it checked the empty implementation, which returned the value unchanged:",
+      "where": "src/routes/page-tests.fud",
+      "at": 23
+    },
+    "3933da7d": {
+      "source": "Cámbialo por dos tests de verdad, uno en inglés y otro en turco:",
+      "translation": "Replace it with two real tests, one in English and one in Turkish:",
+      "where": "src/routes/page-tests.fud",
+      "at": 24
+    },
+    "11707d47": {
+      "source": "<0>format</0> ejecuta el pipe con un valor y un idioma, sin página ni navegador. En turco, la <1>i</1> minúscula tiene punto también en mayúscula, y el segundo test comprueba que el pipe usa el idioma que recibe.",
+      "translation": "<0>format</0> runs the pipe with a value and a language, with no page and no browser. In Turkish, the lowercase <1>i</1> keeps its dot in uppercase too, and the second test checks that the pipe uses the language it receives.",
+      "where": "src/routes/page-tests.fud",
+      "at": 25
+    },
+    "3058bb04": {
+      "source": "Escribe la página con un aviso que usa el pipe:",
+      "translation": "Write the page with a notice that uses the pipe:",
+      "where": "src/routes/page-tests.fud",
+      "at": 26
+    },
+    "34a193ba": {
+      "source": "La CLI dejó un test que comprueba que <0>/about</0> responde 200. Añade dos más debajo:",
+      "translation": "The CLI left a test that checks that <0>/about</0> responds with 200. Add two more below it:",
+      "where": "src/routes/page-tests.fud",
+      "at": 27
+    },
+    "bd6d09ac": {
+      "source": "<0>visit</0> pide la página por su URL y la pinta como lo haría <1>fudic dev</1>, con su layout alrededor. Por eso encuentra el enlace «Home», que no está en la página sino en el layout. <2>page.query</2> busca con un selector de CSS.",
+      "translation": "<0>visit</0> requests the page by its URL and renders it as <1>fudic dev</1> would, with its layout around it. That is why it finds the \"Home\" link, which is not in the page but in the layout. <2>page.query</2> searches with a CSS selector.",
+      "where": "src/routes/page-tests.fud",
+      "at": 28
+    },
+    "ee225941": {
+      "source": "Una URL sin página también se prueba. Añade un test al de la portada:",
+      "translation": "A URL with no page can be tested too. Add a test to the home page''s:",
+      "where": "src/routes/page-tests.fud",
+      "at": 29
+    },
+    "1bf647f2": {
+      "source": "<0>visit</0> responde como <1>fudic dev</1>: un <2>404</2> con la página de error. Si el proyecto tiene un <3>src/routes/_error.fud</3>, es la suya; si no, la mínima de Fudic, con «404» en su encabezado.",
+      "translation": "<0>visit</0> answers as <1>fudic dev</1> does: a <2>404</2> with the error page. If the project has a <3>src/routes/_error.fud</3>, that is the one used; if not, Fudic''s minimal one, with \"404\" in its heading.",
+      "where": "src/routes/page-tests.fud",
+      "at": 30
+    },
+    "4bfc2d73": {
+      "source": "Cada pieza tiene su test. Si mañana cambias el menú, falla el test del layout. Si cambias el pipe, falla el suyo. La página solo comprueba que todo está junto. Las tres funciones están en <0>Tests unitarios</0>.",
+      "translation": "Each piece has its own test. If you change the menu tomorrow, the layout test fails. If you change the pipe, its test fails. The page test only checks that everything fits together. The three functions are covered in <0>Unit tests</0>.",
+      "where": "src/routes/page-tests.fud",
+      "at": 31
+    },
+    "6e057767": {
+      "source": "El proyecto terminado está en <0>la solución de Probar una página, su layout y un pipe, en GitHub</0>.",
+      "translation": "The finished project is in <0>the solution to Testing a page, its layout and a pipe on GitHub</0>.",
+      "where": "src/routes/page-tests.fud",
+      "at": 32
+    },
+    "e06ce40c": {
+      "source": "Probar un componente",
+      "translation": "Testing a component",
+      "where": "src/routes/page-tests.fud",
+      "at": 33
+    },
+    "d8b90271": {
+      "source": "Probar el load de una página",
+      "translation": "Testing a page''s load",
+      "where": "src/routes/page-tests.fud",
+      "at": 34
+    }
+  }
+}

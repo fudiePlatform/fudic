@@ -1,0 +1,148 @@
+{
+  "routes/tools/spec-run.fud": {
+    "8694a78c": {
+      "source": "fudic_spec_run · Fudic",
+      "translation": "fudic_spec_run · Fudic",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 0
+    },
+    "26c2ce2c": {
+      "source": "fudic_spec_run, la herramienta del MCP de Fudic: los criterios de los .fudspec, en un navegador. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_spec_run, la herramienta del MCP de Fudic: los criterios de los .fudspec, en un navegador. Sus argumentos y una llamada real con su respuesta.",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 1
+    },
+    "7e21b8f6": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 2
+    },
+    "26aa1089": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 3
+    },
+    "a8d3e326": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 4
+    },
+    "197eefc5": {
+      "source": "fudic_spec_run",
+      "translation": "fudic_spec_run",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 5
+    },
+    "22a7852c": {
+      "source": "<0>fudic_spec_run</0> ejecuta los criterios de los <1>.fudspec</1> en un navegador de verdad y apunta la ejecución en el historial de cada pieza. De lo que no pasa, responde el paso en rojo, lo esperado y lo que salió, el elemento en su <2>.fud</2> y una captura. Es <3><4>fudic spec</4></3> para el modelo.",
+      "translation": "<0>fudic_spec_run</0> ejecuta los criterios de los <1>.fudspec</1> en un navegador de verdad y apunta la ejecución en el historial de cada pieza. De lo que no pasa, responde el paso en rojo, lo esperado y lo que salió, el elemento en su <2>.fud</2> y una captura. Es <3><4>fudic spec</4></3> para el modelo.",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 6
+    },
+    "c774e6cd": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 7
+    },
+    "8341d065": {
+      "source": "Tipo",
+      "translation": "Tipo",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 8
+    },
+    "9162098d": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 9
+    },
+    "fb743897": {
+      "source": "spec",
+      "translation": "spec",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 10
+    },
+    "dbd627c5": {
+      "source": "opcional",
+      "translation": "opcional",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 11
+    },
+    "7dab4826": {
+      "source": "texto",
+      "translation": "texto",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 12
+    },
+    "2ce1d8f3": {
+      "source": "Un tag, una ruta (<0>/blog/[slug]</0>), un flujo por su nombre o un <1>.fudspec</1>. Sin él, todos.",
+      "translation": "Un tag, una ruta (<0>/blog/[slug]</0>), un flujo por su nombre o un <1>.fudspec</1>. Sin él, todos.",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 13
+    },
+    "56a29345": {
+      "source": "criteria",
+      "translation": "criteria",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 14
+    },
+    "5e836e1a": {
+      "source": "lista",
+      "translation": "lista",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 15
+    },
+    "531a6919": {
+      "source": "Solo los criterios con estos ids.",
+      "translation": "Solo los criterios con estos ids.",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 16
+    },
+    "211c17e6": {
+      "source": "failing",
+      "translation": "failing",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 17
+    },
+    "f42788eb": {
+      "source": "booleano",
+      "translation": "booleano",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 18
+    },
+    "48271c73": {
+      "source": "Solo lo que no pasó en la última ejecución. Por defecto, <0>false</0>.",
+      "translation": "Solo lo que no pasó en la última ejecución. Por defecto, <0>false</0>.",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 19
+    },
+    "9cab6265": {
+      "source": "record",
+      "translation": "record",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 20
+    },
+    "5f09f3bc": {
+      "source": "Solo páginas y flujos: los ejecuta contra el servidor de verdad y escribe sus respuestas en sus fixtures. Por defecto, <0>false</0>.",
+      "translation": "Solo páginas y flujos: los ejecuta contra el servidor de verdad y escribe sus respuestas en sus fixtures. Por defecto, <0>false</0>.",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 21
+    },
+    "b9e3a79c": {
+      "source": "fudic_test",
+      "translation": "fudic_test",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 22
+    },
+    "3b8cd0cf": {
+      "source": "fudic_call",
+      "translation": "fudic_call",
+      "where": "src/routes/tools/spec-run.fud",
+      "at": 23
+    }
+  }
+}

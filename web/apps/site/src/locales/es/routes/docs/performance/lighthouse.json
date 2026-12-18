@@ -173,6 +173,18 @@
       "translation": "<0><1>@font-face</1></0>: cómo se declara una fuente propia.",
       "where": "src/routes/docs/performance/lighthouse.fud",
       "at": 28
+    },
+    "6206e3d0": {
+      "source": "Las cachés del navegador",
+      "translation": "Las cachés del navegador",
+      "where": "src/routes/docs/performance/lighthouse.fud",
+      "at": 29
+    },
+    "d2950421": {
+      "source": "Lo que trae de serie",
+      "translation": "Lo que trae de serie",
+      "where": "src/routes/docs/performance/lighthouse.fud",
+      "at": 30
     }
   }
 }

@@ -1,0 +1,94 @@
+{
+  "routes/tools/describe.fud": {
+    "312a6496": {
+      "source": "fudic_describe · Fudic",
+      "translation": "fudic_describe · Fudic",
+      "where": "src/routes/tools/describe.fud",
+      "at": 0
+    },
+    "62caaaab": {
+      "source": "fudic_describe, la herramienta del MCP de Fudic: una cosa del proyecto entera, con un ejemplo de uso que compila. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_describe, la herramienta del MCP de Fudic: una cosa del proyecto entera, con un ejemplo de uso que compila. Sus argumentos y una llamada real con su respuesta.",
+      "where": "src/routes/tools/describe.fud",
+      "at": 1
+    },
+    "2752e5bb": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/tools/describe.fud",
+      "at": 2
+    },
+    "d93c88f4": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/tools/describe.fud",
+      "at": 3
+    },
+    "92ff6490": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/tools/describe.fud",
+      "at": 4
+    },
+    "431dc37b": {
+      "source": "fudic_describe",
+      "translation": "fudic_describe",
+      "where": "src/routes/tools/describe.fud",
+      "at": 5
+    },
+    "e7aa1e65": {
+      "source": "<0>fudic_describe</0> responde una cosa del proyecto entera. De un componente da su enlace, sus props con tipo y valor por defecto, sus slots, eventos, partes y tokens, dónde se usa y un ejemplo de uso que compila. También describe una ruta, un tipo, una función o un token. El modelo lo llama antes de usar un componente, en vez de abrir su fichero.",
+      "translation": "<0>fudic_describe</0> responde una cosa del proyecto entera. De un componente da su enlace, sus props con tipo y valor por defecto, sus slots, eventos, partes y tokens, dónde se usa y un ejemplo de uso que compila. También describe una ruta, un tipo, una función o un token. El modelo lo llama antes de usar un componente, en vez de abrir su fichero.",
+      "where": "src/routes/tools/describe.fud",
+      "at": 6
+    },
+    "aaef58f5": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/tools/describe.fud",
+      "at": 7
+    },
+    "14fbfc20": {
+      "source": "Tipo",
+      "translation": "Tipo",
+      "where": "src/routes/tools/describe.fud",
+      "at": 8
+    },
+    "e93dd2c7": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/tools/describe.fud",
+      "at": 9
+    },
+    "679fb571": {
+      "source": "name",
+      "translation": "name",
+      "where": "src/routes/tools/describe.fud",
+      "at": 10
+    },
+    "dc0fc038": {
+      "source": "texto",
+      "translation": "texto",
+      "where": "src/routes/tools/describe.fud",
+      "at": 11
+    },
+    "5b8d00e7": {
+      "source": "Un tag, una ruta, un tipo, una función o un token, como los nombra <0>fudic_symbols</0>.",
+      "translation": "Un tag, una ruta, un tipo, una función o un token, como los nombra <0>fudic_symbols</0>.",
+      "where": "src/routes/tools/describe.fud",
+      "at": 12
+    },
+    "e50c2eba": {
+      "source": "fudic_symbols",
+      "translation": "fudic_symbols",
+      "where": "src/routes/tools/describe.fud",
+      "at": 13
+    },
+    "a99ada50": {
+      "source": "fudic_contract",
+      "translation": "fudic_contract",
+      "where": "src/routes/tools/describe.fud",
+      "at": 14
+    }
+  }
+}

@@ -2,351 +2,421 @@
   "snippets/home.fud": {
     "33610313": {
       "source": "t.titel",
+      "translation": "t.titel",
       "where": "src/snippets/home.fud",
       "at": 35
     },
     "6d274b1a": {
       "source": "<my-card>",
+      "translation": "<my-card>",
       "where": "src/snippets/home.fud",
       "at": 0
     },
     "6631b40c": {
       "source": "template",
+      "translation": "template",
       "where": "src/snippets/home.fud",
       "at": 1
     },
     "4fb527ce": {
       "source": "shadowrootmode",
+      "translation": "shadowrootmode",
       "where": "src/snippets/home.fud",
       "at": 2
     },
     "b9022949": {
       "source": "</my-card>",
+      "translation": "</my-card>",
       "where": "src/snippets/home.fud",
       "at": 3
     },
     "9fbdbb07": {
       "source": "Añade una lista",
+      "translation": "Add a task",
       "where": "src/snippets/home.fud",
       "at": 4
     },
     "96224cec": {
       "source": "de tareas",
+      "translation": "list",
       "where": "src/snippets/home.fud",
       "at": 5
     },
     "a36f7a6d": {
       "source": "MCP",
+      "translation": "MCP",
       "where": "src/snippets/home.fud",
       "at": 6
     },
     "9c643cbf": {
       "source": "fudic_guide",
+      "translation": "fudic_guide",
       "where": "src/snippets/home.fud",
       "at": 7
     },
     "fb37aaa1": {
       "source": "fudic_check",
+      "translation": "fudic_check",
       "where": "src/snippets/home.fud",
       "at": 8
     },
     "cf8a0e80": {
       "source": "ui-tasks.fud, 0 errores",
+      "translation": "ui-tasks.fud, 0 errors",
       "where": "src/snippets/home.fud",
       "at": 9
     },
     "061e45f6": {
       "source": "Rend.",
+      "translation": "Perf.",
       "where": "src/snippets/home.fud",
       "at": 10
     },
     "7503fadd": {
       "source": "Acces.",
+      "translation": "Access.",
       "where": "src/snippets/home.fud",
       "at": 11
     },
     "27fd3609": {
       "source": "Prácticas",
+      "translation": "Practices",
       "where": "src/snippets/home.fud",
       "at": 12
     },
     "0463258f": {
       "source": "SEO",
+      "translation": "SEO",
       "where": "src/snippets/home.fud",
       "at": 13
     },
     "e581e4db": {
       "source": "https://",
+      "translation": "https://",
       "where": "src/snippets/home.fud",
       "at": 14
     },
     "c78d08ae": {
       "source": "my-app.dev",
+      "translation": "my-app.dev",
       "where": "src/snippets/home.fud",
       "at": 15
     },
     "db53280d": {
       "source": "CSP",
+      "translation": "CSP",
       "where": "src/snippets/home.fud",
       "at": 16
     },
     "9d16aa56": {
       "source": "TT",
+      "translation": "TT",
       "where": "src/snippets/home.fud",
       "at": 17
     },
     "c88b21ee": {
       "source": "HSTS",
+      "translation": "HSTS",
       "where": "src/snippets/home.fud",
       "at": 18
     },
     "770b227a": {
       "source": "COOP",
+      "translation": "COOP",
       "where": "src/snippets/home.fud",
       "at": 19
     },
     "f699dce2": {
       "source": "CSRF",
+      "translation": "CSRF",
       "where": "src/snippets/home.fud",
       "at": 20
     },
     "df85b496": {
       "source": "HttpOnly",
+      "translation": "HttpOnly",
       "where": "src/snippets/home.fud",
       "at": 21
     },
     "db4ea07d": {
       "source": "card.fud",
+      "translation": "card.fud",
       "where": "src/snippets/home.fud",
       "at": 22
     },
     "e0ae2f25": {
       "source": "TypeScript",
+      "translation": "TypeScript",
       "where": "src/snippets/home.fud",
       "at": 23
     },
     "4bd95f95": {
       "source": "C#",
+      "translation": "C#",
       "where": "src/snippets/home.fud",
       "at": 24
     },
     "c634a3a9": {
       "source": "Java",
+      "translation": "Java",
       "where": "src/snippets/home.fud",
       "at": 25
     },
     "1a8a06bc": {
       "source": "Go",
+      "translation": "Go",
       "where": "src/snippets/home.fud",
       "at": 26
     },
     "8c4a42f1": {
       "source": "Rust",
+      "translation": "Rust",
       "where": "src/snippets/home.fud",
       "at": 27
     },
     "2c4c20d2": {
       "source": "Python",
+      "translation": "Python",
       "where": "src/snippets/home.fud",
       "at": 28
     },
     "a61a505d": {
       "source": "guía de tu versión",
+      "translation": "your version's guide",
       "where": "src/snippets/home.fud",
       "at": 29
     },
     "87af8303": {
       "source": "@if",
+      "translation": "@if",
       "where": "src/snippets/home.fud",
       "at": 30
     },
     "460c6f0d": {
       "source": "(open) '{'",
+      "translation": "(open) '{'",
       "where": "src/snippets/home.fud",
       "at": 31
     },
     "5685beca": {
       "source": "<ul>…</ul>",
+      "translation": "<ul>…</ul>",
       "where": "src/snippets/home.fud",
       "at": 32
     },
     "315a974f": {
       "source": "✓ como dice la guía",
+      "translation": "✓ as the guide says",
       "where": "src/snippets/home.fud",
       "at": 33
     },
     "9211db20": {
       "source": "<li>",
+      "translation": "<li>",
       "where": "src/snippets/home.fud",
       "at": 34
     },
     "ac9e8612": {
       "source": "</li>",
+      "translation": "</li>",
       "where": "src/snippets/home.fud",
       "at": 36
     },
     "7011f44e": {
       "source": "1 error",
+      "translation": "1 error",
       "where": "src/snippets/home.fud",
       "at": 37
     },
     "c408eeeb": {
       "source": "t.title",
+      "translation": "t.title",
       "where": "src/snippets/home.fud",
       "at": 38
     },
     "bf530aa3": {
       "source": "0 errores",
+      "translation": "0 errors",
       "where": "src/snippets/home.fud",
       "at": 39
     },
     "49fe95db": {
       "source": "añade una tarea",
+      "translation": "adds a task",
       "where": "src/snippets/home.fud",
       "at": 40
     },
     "05a45ca2": {
       "source": "la marca como hecha",
+      "translation": "marks it as done",
       "where": "src/snippets/home.fud",
       "at": 41
     },
     "f2f709eb": {
       "source": "la borra",
+      "translation": "deletes it",
       "where": "src/snippets/home.fud",
       "at": 42
     },
     "2ba84cf5": {
       "source": "3 de 3 criterios",
+      "translation": "3 of 3 criteria",
       "where": "src/snippets/home.fud",
       "at": 43
     },
     "e2ee28ff": {
       "source": "decides tú",
+      "translation": "you decide",
       "where": "src/snippets/home.fud",
       "at": 44
     },
     "a80c5274": {
       "source": "Aprobar",
+      "translation": "Approve",
       "where": "src/snippets/home.fud",
       "at": 45
     },
     "0b24eb68": {
       "source": "<script",
+      "translation": "<script",
       "where": "src/snippets/home.fud",
       "at": 46
     },
     "2013c53f": {
       "source": "nonce",
+      "translation": "nonce",
       "where": "src/snippets/home.fud",
       "at": 47
     },
     "6af0a70e": {
       "source": "\"k3f9a2\"",
+      "translation": "\"k3f9a2\"",
       "where": "src/snippets/home.fud",
       "at": 48
     },
     "f003a04b": {
       "source": "<script>robar()</script>",
+      "translation": "<script>steal()</script>",
       "where": "src/snippets/home.fud",
       "at": 49
     },
     "76b46eb6": {
       "source": "el.innerHTML = s",
+      "translation": "el.innerHTML = s",
       "where": "src/snippets/home.fud",
       "at": 50
     },
     "c759921c": {
       "source": "policy",
+      "translation": "policy",
       "where": "src/snippets/home.fud",
       "at": 51
     },
     "1200ab10": {
       "source": ".createHTML(s)",
+      "translation": ".createHTML(s)",
       "where": "src/snippets/home.fud",
       "at": 52
     },
     "5f6bd597": {
       "source": "rechazado",
+      "translation": "rejected",
       "where": "src/snippets/home.fud",
       "at": 53
     },
     "b050c253": {
       "source": "document.cookie",
+      "translation": "document.cookie",
       "where": "src/snippets/home.fud",
       "at": 54
     },
     "37b4849c": {
       "source": "Secure · SameSite",
+      "translation": "Secure · SameSite",
       "where": "src/snippets/home.fud",
       "at": 55
     },
     "4b9b30f1": {
       "source": "otra-web.com",
+      "translation": "other-site.com",
       "where": "src/snippets/home.fud",
       "at": 56
     },
     "64c4ecdd": {
       "source": "bloqueada",
+      "translation": "blocked",
       "where": "src/snippets/home.fud",
       "at": 57
     },
     "4563232b": {
       "source": "http://my-app",
+      "translation": "http://my-app",
       "where": "src/snippets/home.fud",
       "at": 58
     },
     "5b20fd08": {
       "source": "max-age=63072000",
+      "translation": "max-age=63072000",
       "where": "src/snippets/home.fud",
       "at": 59
     },
     "c5138e5e": {
       "source": "my-app",
+      "translation": "my-app",
       "where": "src/snippets/home.fud",
       "at": 60
     },
     "6fdf77ad": {
       "source": "save(t)",
+      "translation": "save(t)",
       "where": "src/snippets/home.fud",
       "at": 61
     },
     "fdff5d27": {
       "source": "@(title)",
+      "translation": "@(title)",
       "where": "src/snippets/home.fud",
       "at": 62
     },
     "5c591b1e": {
       "source": "contrato",
+      "translation": "contract",
       "where": "src/snippets/home.fud",
       "at": 63
     },
     "6aa3ef9e": {
       "source": "C#, generado",
+      "translation": "C#, generated",
       "where": "src/snippets/home.fud",
       "at": 64
     },
     "b76ccbe6": {
       "source": "record",
+      "translation": "record",
       "where": "src/snippets/home.fud",
       "at": 65
     },
     "d7b99d5c": {
       "source": "CardProps(",
+      "translation": "CardProps(",
       "where": "src/snippets/home.fud",
       "at": 66
     },
     "0bf8a982": {
       "source": "string",
+      "translation": "string",
       "where": "src/snippets/home.fud",
       "at": 67
     },
     "2ef7ac2c": {
       "source": "Title);",
+      "translation": "Title);",
       "where": "src/snippets/home.fud",
       "at": 68
     },
     "ff3e86f3": {
       "source": "sin Node",
+      "translation": "no Node",
       "where": "src/snippets/home.fud",
       "at": 69
     }

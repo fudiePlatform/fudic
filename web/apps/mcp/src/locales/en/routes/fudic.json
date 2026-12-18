@@ -1,0 +1,142 @@
+{
+  "routes/fudic.fud": {
+    "65954393": {
+      "source": "Por qué el modelo no puede inventarlo",
+      "translation": "Why the model can't make it up",
+      "where": "src/routes/fudic.fud",
+      "at": 5
+    },
+    "2f932c32": {
+      "source": "Qué es Fudic · Fudic",
+      "translation": "What Fudic is · Fudic",
+      "where": "src/routes/fudic.fud",
+      "at": 0
+    },
+    "eca06fd2": {
+      "source": "Fudic es un framework de UI hecho de estándares: HTML, CSS y TypeScript. Lo único propio es la sintaxis de las plantillas, y por eso un modelo no puede inventarlo: lo aprende del MCP.",
+      "translation": "Fudic is a UI framework built on standards: HTML, CSS and TypeScript. Only the template syntax is its own, which is why a model can't make it up: it learns it from the MCP.",
+      "where": "src/routes/fudic.fud",
+      "at": 1
+    },
+    "873f168b": {
+      "source": "Un framework de UI hecho de HTML, CSS y TypeScript estándar, con una sintaxis de plantillas propia.",
+      "translation": "A UI framework built on standard HTML, CSS and TypeScript, with a template syntax of its own.",
+      "where": "src/routes/fudic.fud",
+      "at": 2
+    },
+    "86d798d3": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/fudic.fud",
+      "at": 3
+    },
+    "a3f1a171": {
+      "source": "Un componente",
+      "translation": "A component",
+      "where": "src/routes/fudic.fud",
+      "at": 4
+    },
+    "cf70bdd4": {
+      "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
+      "where": "src/routes/fudic.fud",
+      "at": 6
+    },
+    "867e6aff": {
+      "source": "Qué es Fudic",
+      "translation": "What Fudic is",
+      "where": "src/routes/fudic.fud",
+      "at": 7
+    },
+    "27f03038": {
+      "source": "Fudic es un framework para construir la interfaz de una web. Casi todo lo que escribes es estándar: HTML, CSS y TypeScript. Lo único propio de Fudic es la sintaxis de las plantillas, la parte que lleva una <0>@</0>.",
+      "translation": "Fudic is a framework for building the interface of a website. Almost everything you write is standard: HTML, CSS and TypeScript. The only part that belongs to Fudic is the template syntax, the part that carries an <0>@</0>.",
+      "where": "src/routes/fudic.fud",
+      "at": 8
+    },
+    "14e4615b": {
+      "source": "Este es un botón de una tienda, entero:",
+      "translation": "Here is a shop button, in full:",
+      "where": "src/routes/fudic.fud",
+      "at": 9
+    },
+    "8372f19a": {
+      "source": "<0>HTML estándar.</0> <1><shop-button></1> es un custom element, y <2><template shadowrootmode></2> es Declarative Shadow DOM: el navegador monta el componente al leer el HTML, antes de ejecutar ningún script. <3><slot></3> es donde va el texto del botón.",
+      "translation": "<0>Standard HTML.</0> <1><shop-button></1> is a custom element, and <2><template shadowrootmode></2> is Declarative Shadow DOM: the browser builds the component as it reads the HTML, before running any script. <3><slot></3> is where the button's text goes.",
+      "where": "src/routes/fudic.fud",
+      "at": 10
+    },
+    "9d2c0cf5": {
+      "source": "<0>CSS estándar.</0> El <1><style></1> solo afecta al componente, porque el shadow DOM lo aísla del resto de la página. <2>var(--shop-accent)</2> lee un color del proyecto, guardado en una custom property de CSS.",
+      "translation": "<0>Standard CSS.</0> The <1><style></1> affects only the component, because the shadow DOM isolates it from the rest of the page. <2>var(--shop-accent)</2> reads a project color stored in a CSS custom property.",
+      "where": "src/routes/fudic.fud",
+      "at": 11
+    },
+    "99fb931f": {
+      "source": "<0>TypeScript estándar.</0> El bloque <1>@code</1> es TypeScript. <2>props</2> es una función de Fudic que declara las props, los datos que recibe el componente desde fuera, con su tipo.",
+      "translation": "<0>Standard TypeScript.</0> The <1>@code</1> block is TypeScript. <2>props</2> is a Fudic function that declares the props, the data the component receives from outside, with their types.",
+      "where": "src/routes/fudic.fud",
+      "at": 12
+    },
+    "db5c818c": {
+      "source": "<0>La sintaxis de Fudic.</0> <1>@disabled</1> escribe un valor, <2>@(…)</2> una expresión, y <3>class:secondary</3> pone la clase si la expresión es verdadera. Es lo único que no viene de un estándar.",
+      "translation": "<0>Fudic's syntax.</0> <1>@disabled</1> writes a value, <2>@(…)</2> an expression, and <3>class:secondary</3> adds the class when the expression is true. It is the only part that doesn't come from a standard.",
+      "where": "src/routes/fudic.fud",
+      "at": 13
+    },
+    "e950fab5": {
+      "source": "Fudic tiene además dos ficheros pequeños con un formato propio: el <0>.fudapi</0>, que declara lo que una página pide al servidor, y el <1>.fudspec</1>, que escribe los criterios que tiene que cumplir un componente. Los explican <2>Servidor</2> y <3>Pruebas</3>.",
+      "translation": "Fudic also has two small files with a format of their own: the <0>.fudapi</0>, which declares what a page asks of the server, and the <1>.fudspec</1>, which writes the criteria a component has to meet. They are explained in <2>Server and data</2> and <3>Testing</3>.",
+      "where": "src/routes/fudic.fud",
+      "at": 14
+    },
+    "1c522848": {
+      "source": "Un modelo de lenguaje conoce React, Angular y Vue porque los vio millones de veces al entrenarse. Fudic no lo ha visto nunca. Y como Fudic se parece a lo que conoce, el modelo tiende a escribir de memoria algo que casi funciona. Para escuchar un clic escribiría <0>onClick='{'inc'}'</0>, y en Fudic es <1>@click=@inc</1>.",
+      "translation": "A language model knows React, Angular and Vue because it saw them millions of times in training. It has never seen Fudic. And because Fudic looks like what the model knows, it tends to write from memory something that almost works. To listen for a click it would write <0>onClick='{'inc'}'</0>, and in Fudic it is <1>@click=@inc</1>.",
+      "where": "src/routes/fudic.fud",
+      "at": 15
+    },
+    "89f443fc": {
+      "source": "El compilador de Fudic rechaza lo que no es Fudic, y cada error sale con su línea y su explicación. Por eso el MCP le dice al modelo, antes de la primera frase, que no conoce Fudic, y le da la guía para aprenderlo y el compilador para comprobar cada cosa que escribe. El modelo escribe HTML, CSS y TypeScript, que ya conoce bien, y aprende del MCP la parte que es de Fudic.",
+      "translation": "The Fudic compiler rejects anything that isn't Fudic, and every error comes with its line and an explanation. So before its first sentence, the MCP tells the model that it doesn't know Fudic, and gives it the guide to learn it and the compiler to check everything it writes. The model writes HTML, CSS and TypeScript, which it already knows well, and learns the Fudic part from the MCP.",
+      "where": "src/routes/fudic.fud",
+      "at": 16
+    },
+    "7ceaae5c": {
+      "source": "La Documentación cuenta Fudic entero, empezando por <0>Primeros pasos</0>.",
+      "translation": "The Documentation covers all of Fudic, starting with <0>Getting started with Fudic</0>.",
+      "where": "src/routes/fudic.fud",
+      "at": 17
+    },
+    "80c1564a": {
+      "source": "<0>Custom elements</0>: los tags propios, como <1><shop-button></1>.",
+      "translation": "<0>Custom elements</0>: your own tags, like <1><shop-button></1>.",
+      "where": "src/routes/fudic.fud",
+      "at": 18
+    },
+    "55166c2d": {
+      "source": "<0>Shadow DOM</0>: el árbol aislado de un componente, y cómo se declara en HTML con <1>shadowrootmode</1>.",
+      "translation": "<0>Shadow DOM</0>: the isolated tree of a component, and how to declare it in HTML with <1>shadowrootmode</1>.",
+      "where": "src/routes/fudic.fud",
+      "at": 19
+    },
+    "896d23de": {
+      "source": "<0>CSS nesting</0>: las reglas dentro de otras, como <1>&.secondary</1>.",
+      "translation": "<0>CSS nesting</0>: rules inside other rules, like <1>&.secondary</1>.",
+      "where": "src/routes/fudic.fud",
+      "at": 20
+    },
+    "1971685f": {
+      "source": "Trabajar con el MCP",
+      "translation": "Working with the MCP",
+      "where": "src/routes/fudic.fud",
+      "at": 21
+    },
+    "13cbcb8c": {
+      "source": "Una conversación de principio a fin",
+      "translation": "A conversation from start to finish",
+      "where": "src/routes/fudic.fud",
+      "at": 22
+    }
+  }
+}

@@ -6,6 +6,12 @@
       "where": "src/routes/docs/reference/diagnostics.fud",
       "at": 1
     },
+    "97194741": {
+      "source": "El lenguaje .fudspec",
+      "translation": "El lenguaje .fudspec",
+      "where": "src/routes/docs/reference/diagnostics.fud",
+      "at": 19
+    },
     "13a70e60": {
       "source": "Diagnósticos · Fudic",
       "translation": "Diagnósticos · Fudic",

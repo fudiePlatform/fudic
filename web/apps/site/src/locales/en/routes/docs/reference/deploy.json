@@ -2,723 +2,795 @@
   "routes/docs/reference/deploy.fud": {
     "18946376": {
       "source": "Cada fichero del grupo, con la URL donde se sirve y lo que es. El <0>dist</0> de cada app va bajo su <1>base</1>, y el runtime de todas, una sola vez en la raíz.",
+      "translation": "Every file of the group, with the URL it is served at and what it is. Each app's <0>dist</0> goes under its <1>base</1>, and the runtime shared by all of them goes once at the root.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 57
+      "at": 54
     },
     "20222483": {
       "source": "<0><1>log(line)</1></0>: una línea para quien ejecuta el comando.",
+      "translation": "<0><1>log(line)</1></0>: a line for whoever runs the command.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 88
+      "at": 80
     },
     "45156216": {
       "source": "<0><1>root</1></0>: donde corre la CLI, la app o la raíz del workspace.",
+      "translation": "<0><1>root</1></0>: where the CLI runs, the app or the workspace root.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 87
+      "at": 79
     },
     "71932403": {
       "source": "<0><1>maxUpload</1></0>: el fichero más grande que puede enviar una llamada, en bytes. <2>0</2> sin subidas.",
+      "translation": "<0><1>maxUpload</1></0>: the largest file a call can send, in bytes. <2>0</2> when there are no uploads.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 47
+      "at": 45
     },
     "01fafeba": {
       "source": "@fudic/deploy · Fudic",
+      "translation": "@fudic/deploy · Fudic",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 0
     },
     "be718379": {
       "source": "Referencia de @fudic/deploy, el contrato de un conector: Connector y CONTRACT, lo que recibe (DeployUnit, BuiltApp), los ficheros y sus cabeceras (assetLayout, headerPlan, headersAt), DeployIo y lo que devuelve.",
+      "translation": "Reference for @fudic/deploy, a connector's contract: Connector and CONTRACT, what it receives (DeployUnit, BuiltApp), the files and their headers (assetLayout, headerPlan, headersAt), DeployIo and what it returns.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 1
     },
     "780d9102": {
       "source": "El contrato de un conector, export a export.",
+      "translation": "A connector's contract, export by export.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 2
     },
     "14d32089": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 3
     },
     "d3c311a6": {
       "source": "El conector",
+      "translation": "The connector",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 4
     },
     "a26cab90": {
       "source": "Lo que recibe",
+      "translation": "What it receives",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 5
     },
     "4df0ad58": {
       "source": "Los ficheros y sus cabeceras",
+      "translation": "The files and their headers",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 6
     },
     "28f55ade": {
       "source": "La máquina",
+      "translation": "The machine",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 7
     },
     "901b6f46": {
       "source": "Lo que devuelve",
+      "translation": "What it returns",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 8
     },
     "5a7ca078": {
       "source": "Ayudas",
+      "translation": "Helpers",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 9
     },
     "9d796b6c": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 10
     },
     "bedad800": {
       "source": "@fudic/deploy",
+      "translation": "@fudic/deploy",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 11
     },
     "2e3cae7e": {
       "source": "El contrato entre Fudic y un conector: lo que Fudic le da, lo que el conector hace con ello y lo que devuelve. No nombra ninguna plataforma. Un conector depende de este paquete; una app, no. Guía: <0>Escribir un conector</0>.",
+      "translation": "The contract between Fudic and a connector: what Fudic gives it, what the connector does with it and what it returns. It names no platform. A connector depends on this package; an app does not. Guide: <0>Writing a connector</0>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 12
     },
     "8b80efa9": {
       "source": "Connector",
+      "translation": "Connector",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 13
     },
     "b1529088": {
       "source": "Lo que exporta el paquete de un conector con el nombre <0>connector</0>.",
+      "translation": "What a connector's package exports under the name <0>connector</0>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 14
     },
-    "4dfe4198": {
-      "source": "interface Connector '{'\n  readonly target: string;\n  readonly contract: number;\n  readonly schema: JsonSchema;\n  external(id: string): boolean;\n  devAliases(root: string): Promise<Readonly<Record<string, string>>>;\n  prepare(unit: DeployUnit, io: DeployIo): Promise<Prepared>;\n  preview(prepared: Prepared, port: number, io: DeployIo): RunningPreview;\n  deploy(prepared: Prepared, io: DeployIo, options: DeployOptions): Promise<DeployResult>;\n  scaffold(project: ScaffoldInput): ScaffoldPlan;\n'}'",
+    "198c6f70": {
+      "source": "<0><1>target</1></0>: el nombre del paquete. Es lo que la app escribe en <2>deploy.target</2>. Los conectores de Fudic usan su nombre corto, como <3>cloudflare</3>.",
+      "translation": "<0><1>target</1></0>: the package name. It is what the app writes in <2>deploy.target</2>. Fudic's own connectors use their short name, such as <3>cloudflare</3>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 15
     },
-    "198c6f70": {
-      "source": "<0><1>target</1></0>: el nombre del paquete. Es lo que la app escribe en <2>deploy.target</2>. Los conectores de Fudic usan su nombre corto, como <3>cloudflare</3>.",
+    "080e9a7a": {
+      "source": "<0><1>contract</1></0>: el <2><3>CONTRACT</3></2> con el que se escribió el conector.",
+      "translation": "<0><1>contract</1></0>: the <2><3>CONTRACT</3></2> the connector was written against.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 16
     },
-    "080e9a7a": {
-      "source": "<0><1>contract</1></0>: el <2><3>CONTRACT</3></2> con el que se escribió el conector.",
+    "cb93a6d5": {
+      "source": "<0><1>schema</1></0>: el JSON Schema de las opciones que la app escribe bajo <2>deploy[\"<target>\"]</2> en <3>fudic.json</3>. Fudic las comprueba con él antes de llamar al conector.",
+      "translation": "<0><1>schema</1></0>: the JSON Schema of the options the app writes under <2>deploy[\"<target>\"]</2> in <3>fudic.json</3>. Fudic checks them against it before calling the connector.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 17
     },
-    "cb93a6d5": {
-      "source": "<0><1>schema</1></0>: el JSON Schema de las opciones que la app escribe bajo <2>deploy[\"<target>\"]</2> en <3>fudic.json</3>. Fudic las comprueba con él antes de llamar al conector.",
+    "f42c7e95": {
+      "source": "<0><1>external(id)</1></0>: si el build deja <2>id</2> como <3>import</3>, porque lo pone la plataforma, como <4>cloudflare:workers</4>.",
+      "translation": "<0><1>external(id)</1></0>: whether the build leaves <2>id</2> as an <3>import</3> because the platform provides it, as with <4>cloudflare:workers</4>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 18
     },
-    "f42c7e95": {
-      "source": "<0><1>external(id)</1></0>: si el build deja <2>id</2> como <3>import</3>, porque lo pone la plataforma, como <4>cloudflare:workers</4>.",
+    "036b27f1": {
+      "source": "<0><1>devAliases(root)</1></0>: con qué fichero se sustituye cada uno de esos módulos en Node, en <2>fudic dev</2> y en los tests.",
+      "translation": "<0><1>devAliases(root)</1></0>: which file replaces each of those modules on Node, in <2>fudic dev</2> and in tests.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 19
     },
-    "036b27f1": {
-      "source": "<0><1>devAliases(root)</1></0>: con qué fichero se sustituye cada uno de esos módulos en Node, en <2>fudic dev</2> y en los tests.",
+    "e544e63c": {
+      "source": "<0><1>prepare(unit, io)</1></0>: en <2>fudic build</2>, escribe lo que la plataforma se lleva y lo comprueba.",
+      "translation": "<0><1>prepare(unit, io)</1></0>: in <2>fudic build</2>, writes what the platform takes and checks it.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 20
     },
-    "e544e63c": {
-      "source": "<0><1>prepare(unit, io)</1></0>: en <2>fudic build</2>, escribe lo que la plataforma se lleva y lo comprueba.",
+    "fd8fd4db": {
+      "source": "<0><1>preview(prepared, port, io)</1></0>: en <2>fudic preview</2>, sirve lo preparado en <3>port</3> como lo serviría la plataforma.",
+      "translation": "<0><1>preview(prepared, port, io)</1></0>: in <2>fudic preview</2>, serves what was prepared on <3>port</3> the way the platform would serve it.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 21
     },
-    "fd8fd4db": {
-      "source": "<0><1>preview(prepared, port, io)</1></0>: en <2>fudic preview</2>, sirve lo preparado en <3>port</3> como lo serviría la plataforma.",
+    "cfd590fb": {
+      "source": "<0><1>deploy(prepared, io, options)</1></0>: en <2>fudic deploy</2>, publica lo preparado.",
+      "translation": "<0><1>deploy(prepared, io, options)</1></0>: in <2>fudic deploy</2>, deploys what was prepared.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 22
     },
-    "cfd590fb": {
-      "source": "<0><1>deploy(prepared, io, options)</1></0>: en <2>fudic deploy</2>, publica lo preparado.",
+    "b0ee9f04": {
+      "source": "<0><1>scaffold(project)</1></0>: en <2>fudic add</2>, dice qué ficheros y paquetes necesita la app. La CLI los escribe.",
+      "translation": "<0><1>scaffold(project)</1></0>: in <2>fudic add</2>, says which files and packages the app needs. The CLI writes them.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 23
     },
-    "b0ee9f04": {
-      "source": "<0><1>scaffold(project)</1></0>: en <2>fudic add</2>, dice qué ficheros y paquetes necesita la app. La CLI los escribe.",
+    "1dc23748": {
+      "source": "CONTRACT",
+      "translation": "CONTRACT",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 24
     },
-    "1dc23748": {
-      "source": "CONTRACT",
+    "4b62e993": {
+      "source": "La versión del contrato que habla esta copia del paquete. Un conector la importa y la pone en su <0>contract</0>, así lleva siempre la de la versión con la que se compiló. Fudic solo carga un conector que habla su misma versión. Sube solo cuando un cambio rompe: quitar o cambiar un campo de algo que el conector recibe o devuelve. Un campo opcional nuevo no la sube.",
+      "translation": "The version of the contract that this copy of the package speaks. A connector imports it and puts it in its <0>contract</0>, so it always carries the version it was compiled against. Fudic only loads a connector that speaks its own version. It goes up only when a change breaks something: removing or changing a field of something the connector receives or returns. A new optional field does not raise it.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 25
     },
-    "0153f7d2": {
-      "source": "const CONTRACT: number",
+    "994f8e0f": {
+      "source": "DeployUnit",
+      "translation": "DeployUnit",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 26
     },
-    "4b62e993": {
-      "source": "La versión del contrato que habla esta copia del paquete. Un conector la importa y la pone en su <0>contract</0>, así lleva siempre la de la versión con la que se compiló. Fudic solo carga un conector que habla su misma versión. Sube solo cuando un cambio rompe: quitar o cambiar un campo de algo que el conector recibe o devuelve. Un campo opcional nuevo no la sube.",
+    "d1c10bb4": {
+      "source": "Un grupo: las apps que salen juntas, las que tienen el mismo <0>deploy.group</0>.",
+      "translation": "A group: the apps that ship together, those with the same <0>deploy.group</0>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 27
     },
-    "994f8e0f": {
-      "source": "DeployUnit",
+    "b06f4b30": {
+      "source": "<0><1>name</1></0>: el nombre del grupo.",
+      "translation": "<0><1>name</1></0>: the name of the group.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 28
     },
-    "d1c10bb4": {
-      "source": "Un grupo: las apps que salen juntas, las que tienen el mismo <0>deploy.group</0>.",
+    "d9c06dce": {
+      "source": "<0><1>apps</1></0>: sus apps ya construidas, cada una un <2><3>BuiltApp</3></2>.",
+      "translation": "<0><1>apps</1></0>: its apps, already built, each one a <2><3>BuiltApp</3></2>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 29
     },
-    "b06f4b30": {
-      "source": "<0><1>name</1></0>: el nombre del grupo.",
+    "6cf2bc9e": {
+      "source": "<0><1>runtime</1></0>: las apps cuyo runtime lleva el grupo. Son todas las apps con <2>deploy</2> del proyecto, para que dos grupos en un mismo dominio respondan los dos a <3>/_fudic/</3>.",
+      "translation": "<0><1>runtime</1></0>: the apps whose runtime the group carries. They are all the project's apps with <2>deploy</2>, so that two groups on the same domain both answer <3>/_fudic/</3>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 30
     },
-    "d9c06dce": {
-      "source": "<0><1>apps</1></0>: sus apps ya construidas, cada una un <2><3>BuiltApp</3></2>.",
+    "4d02c5fc": {
+      "source": "BuiltApp",
+      "translation": "BuiltApp",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 31
     },
-    "6cf2bc9e": {
-      "source": "<0><1>runtime</1></0>: las apps cuyo runtime lleva el grupo. Son todas las apps con <2>deploy</2> del proyecto, para que dos grupos en un mismo dominio respondan los dos a <3>/_fudic/</3>.",
+    "807a058b": {
+      "source": "Una app tal como la deja el build en <0>.fudic/edge/deploy.json</0>.",
+      "translation": "An app as the build leaves it in <0>.fudic/edge/deploy.json</0>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 32
     },
-    "4d02c5fc": {
-      "source": "BuiltApp",
+    "6e74a272": {
+      "source": "<0><1>id</1></0>: el <2>id</2> de su <3>fudic.json</3>, o <4>''''</4> si no tiene.",
+      "translation": "<0><1>id</1></0>: the <2>id</2> in its <3>fudic.json</3>, or <4>''''</4> if it has none.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 33
     },
-    "807a058b": {
-      "source": "Una app tal como la deja el build en <0>.fudic/edge/deploy.json</0>.",
+    "41d637ea": {
+      "source": "<0><1>root</1></0>: la carpeta de la app.",
+      "translation": "<0><1>root</1></0>: the app's folder.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 34
     },
-    "6e74a272": {
-      "source": "<0><1>id</1></0>: el <2>id</2> de su <3>fudic.json</3>, o <4>''''</4> si no tiene.",
+    "0e6e3d31": {
+      "source": "<0><1>base</1></0>: la URL de la app, con la barra final, como <2>/</2> o <3>/admin/</3>.",
+      "translation": "<0><1>base</1></0>: the app's URL, with the trailing slash, such as <2>/</2> or <3>/admin/</3>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 35
     },
-    "41d637ea": {
-      "source": "<0><1>root</1></0>: la carpeta de la app.",
+    "28002dd8": {
+      "source": "<0><1>dist</1></0>: la carpeta del build, lo que se sirve bajo <2>base</2>.",
+      "translation": "<0><1>dist</1></0>: the build folder, what is served under <2>base</2>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 36
     },
-    "0e6e3d31": {
-      "source": "<0><1>base</1></0>: la URL de la app, con la barra final, como <2>/</2> o <3>/admin/</3>.",
+    "dc628344": {
+      "source": "<0><1>server</1></0>: <2>.fudic/edge/server.mjs</2>, el servidor de lo que se pinta en cada petición. Se monta con <3><4>@fudic/server</4></3>.",
+      "translation": "<0><1>server</1></0>: <2>.fudic/edge/server.mjs</2>, the server for what is rendered on each request. It is mounted with <3><4>@fudic/server</4></3>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 37
     },
-    "28002dd8": {
-      "source": "<0><1>dist</1></0>: la carpeta del build, lo que se sirve bajo <2>base</2>.",
+    "2884edfe": {
+      "source": "<0><1>runtimePrefix</1></0>: dónde viven el runtime y las librerías publicadas en el origen, <2>/_fudic/</2>.",
+      "translation": "<0><1>runtimePrefix</1></0>: where the runtime and the libraries published on the origin live, <2>/_fudic/</2>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 38
     },
-    "dc628344": {
-      "source": "<0><1>server</1></0>: <2>.fudic/edge/server.mjs</2>, el servidor de lo que se pinta en cada petición. Se monta con <3><4>@fudic/server</4></3>.",
+    "569f4cc1": {
+      "source": "<0><1>pages</1></0>: las páginas que escribió el build, cada una un <2><3>BuiltPage</3></2>.",
+      "translation": "<0><1>pages</1></0>: the pages the build wrote, each one a <2><3>BuiltPage</3></2>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 39
     },
-    "2884edfe": {
-      "source": "<0><1>runtimePrefix</1></0>: dónde viven el runtime y las librerías publicadas en el origen, <2>/_fudic/</2>.",
+    "9d0f1670": {
+      "source": "<0><1>pageHeaders</1></0>: las cabeceras de cada respuesta de página, además de su propio <2><meta></2>.",
+      "translation": "<0><1>pageHeaders</1></0>: the headers of every page response, in addition to the page's own <2><meta></2>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 40
     },
-    "569f4cc1": {
-      "source": "<0><1>pages</1></0>: las páginas que escribió el build, cada una un <2><3>BuiltPage</3></2>.",
+    "2bbf40bd": {
+      "source": "<0><1>assetsHeaders</1></0>: las reglas de <2>assets.headers</2> de la app.",
+      "translation": "<0><1>assetsHeaders</1></0>: the app's <2>assets.headers</2> rules.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 41
     },
-    "9d0f1670": {
-      "source": "<0><1>pageHeaders</1></0>: las cabeceras de cada respuesta de página, además de su propio <2><meta></2>.",
+    "858d5244": {
+      "source": "<0><1>swHeaders</1></0>: las de <2>sw.headers</2>, si la app tiene Service Worker.",
+      "translation": "<0><1>swHeaders</1></0>: those of <2>sw.headers</2>, if the app has a Service Worker.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 42
     },
-    "2bbf40bd": {
-      "source": "<0><1>assetsHeaders</1></0>: las reglas de <2>assets.headers</2> de la app.",
+    "abefa2e3": {
+      "source": "<0><1>ownFiles</1></0>: los ficheros que gobiernan las actualizaciones y nunca se cachean, el manifiesto (<2>manifest</2>) y el Service Worker (<3>worker</3>), por su ruta sin <4>base</4>.",
+      "translation": "<0><1>ownFiles</1></0>: the files that govern updates and are never cached, the manifest (<2>manifest</2>) and the Service Worker (<3>worker</3>), by their path without <4>base</4>.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 43
     },
-    "858d5244": {
-      "source": "<0><1>swHeaders</1></0>: las de <2>sw.headers</2>, si la app tiene Service Worker.",
+    "7f7889e1": {
+      "source": "<0><1>uploads</1></0>: si alguna función de la app recibe ficheros.",
+      "translation": "<0><1>uploads</1></0>: whether any function of the app receives files.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 44
     },
-    "abefa2e3": {
-      "source": "<0><1>ownFiles</1></0>: los ficheros que gobiernan las actualizaciones y nunca se cachean, el manifiesto (<2>manifest</2>) y el Service Worker (<3>worker</3>), por su ruta sin <4>base</4>.",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 45
-    },
-    "7f7889e1": {
-      "source": "<0><1>uploads</1></0>: si alguna función de la app recibe ficheros.",
+    "63ab477b": {
+      "source": "<0><1>maxUploadField</1></0>: dónde se escribe ese límite, para nombrarlo en un diagnóstico.",
+      "translation": "<0><1>maxUploadField</1></0>: where that limit is written, so a diagnostic can name it.",
       "where": "src/routes/docs/reference/deploy.fud",
       "at": 46
     },
-    "63ab477b": {
-      "source": "<0><1>maxUploadField</1></0>: dónde se escribe ese límite, para nombrarlo en un diagnóstico.",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 48
-    },
     "78a11eb6": {
       "source": "<0><1>deploy</1></0>: el <2>deploy</2> de su <3>fudic.json</3>: <4>target</4>, <5>group</5> y <6>options</6>, las opciones del conector.",
+      "translation": "<0><1>deploy</1></0>: the <2>deploy</2> of its <3>fudic.json</3>: <4>target</4>, <5>group</5> and <6>options</6>, the connector's options.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 49
+      "at": 47
     },
     "9d315510": {
       "source": "<0><1>sourcemap</1></0>: si la app pide source maps, con <2>build.sourcemap</2> de Vite. El conector publica los mapas de su servidor solo entonces.",
+      "translation": "<0><1>sourcemap</1></0>: whether the app asks for source maps, with Vite's <2>build.sourcemap</2>. The connector deploys its server's maps only then.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 50
+      "at": 48
     },
     "b785fc5a": {
       "source": "BuiltPage",
+      "translation": "BuiltPage",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 51
+      "at": 49
     },
     "584e3984": {
       "source": "<0><1>path</1></0>: su ruta sin <2>base</2>, como <3>/</3> o <4>/blog/hola</4>.",
+      "translation": "<0><1>path</1></0>: its route without <2>base</2>, such as <3>/</3> or <4>/blog/hello</4>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 52
+      "at": 50
     },
     "3eec76b0": {
       "source": "<0><1>static</1></0>: <2>true</2> si sale terminada del build. Con <3>false</3>, la página guarda la marca del nonce y solo la sirve un servidor que lo rellena.",
+      "translation": "<0><1>static</1></0>: <2>true</2> if it comes out of the build finished. With <3>false</3>, the page keeps the nonce placeholder and only a server that fills it in can serve it.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 53
+      "at": 51
     },
     "81d20f85": {
       "source": "<0><1>link</1></0>: los valores de su cabecera <2>Link</2>, lo que anuncian su respuesta y su <3>103</3>.",
+      "translation": "<0><1>link</1></0>: the values of its <2>Link</2> header, what its response and its <3>103</3> announce.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 54
+      "at": 52
     },
     "d4a17ec3": {
       "source": "assetLayout",
+      "translation": "assetLayout",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 55
-    },
-    "f243a394": {
-      "source": "assetLayout(unit: DeployUnit): readonly LaidFile[]",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 56
-    },
-    "f05535da": {
-      "source": "for (const file of assetLayout(unit)) '{'\n  copy(file.from, join(dir, file.path));\n'}'",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 58
+      "at": 53
     },
     "2bfa45f1": {
       "source": "LaidFile",
+      "translation": "LaidFile",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 59
+      "at": 55
     },
     "cab39216": {
       "source": "<0><1>from</1></0>: el fichero en el disco.",
+      "translation": "<0><1>from</1></0>: the file on disk.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 60
+      "at": 56
     },
     "fc5ff688": {
       "source": "<0><1>path</1></0>: la ruta de URL donde se sirve, con la <2>base</2> de su app delante, como <3>/about/index.html</3>.",
+      "translation": "<0><1>path</1></0>: the URL path it is served at, prefixed with its app's <2>base</2>, such as <3>/about/index.html</3>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 61
+      "at": 57
     },
     "f6f35423": {
       "source": "<0><1>kind</1></0>: lo que es, un <2><3>FileKind</3></2>.",
+      "translation": "<0><1>kind</1></0>: what it is, a <2><3>FileKind</3></2>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 62
+      "at": 58
     },
     "ceb19984": {
       "source": "<0><1>app</1></0>: la app de la que viene.",
+      "translation": "<0><1>app</1></0>: the app it comes from.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 63
+      "at": 59
     },
     "a7db73f4": {
       "source": "<0><1>page</1></0>: en una página, la ruta con la que se pide, como <2>/about</2>.",
+      "translation": "<0><1>page</1></0>: for a page, the route it is requested with, such as <2>/about</2>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 64
+      "at": 60
     },
     "15323e39": {
       "source": "FileKind",
+      "translation": "FileKind",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 65
-    },
-    "55f14a21": {
-      "source": "type FileKind = ''immutable'' | ''page'' | ''dynamic-page'' | ''own'' | ''other''",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 66
+      "at": 61
     },
     "046f06d9": {
       "source": "<0><1>immutable</1></0>: su nombre cambia con su contenido, como el runtime o lo que hay en <2>assets/</2>. Se puede cachear para siempre.",
+      "translation": "<0><1>immutable</1></0>: its name changes with its content, like the runtime or what is in <2>assets/</2>. It can be cached forever.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 67
+      "at": 62
     },
     "5b8b6254": {
       "source": "<0><1>page</1></0>: una página terminada en el build. La plataforma la sirve tal cual.",
+      "translation": "<0><1>page</1></0>: a page finished in the build. The platform serves it as is.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 68
+      "at": 63
     },
     "1a41b611": {
       "source": "<0><1>dynamic-page</1></0>: una página que el build pintó pero lleva un nonce por rellenar. Solo la sirve el servidor.",
+      "translation": "<0><1>dynamic-page</1></0>: a page the build rendered but that still has a nonce to fill in. Only the server serves it.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 69
+      "at": 64
     },
     "a7569b7c": {
       "source": "<0><1>own</1></0>: el manifiesto o el Service Worker, que nunca se cachean.",
+      "translation": "<0><1>own</1></0>: the manifest or the Service Worker, which are never cached.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 70
+      "at": 65
     },
     "002befcf": {
       "source": "<0><1>other</1></0>: el resto, como <2>/logo.svg</2>.",
+      "translation": "<0><1>other</1></0>: everything else, such as <2>/logo.svg</2>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 71
+      "at": 66
     },
     "55cab9e7": {
       "source": "headerPlan",
+      "translation": "headerPlan",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 72
-    },
-    "14afbad0": {
-      "source": "headerPlan(unit: DeployUnit): HeaderPlan",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 73
+      "at": 67
     },
     "ef3208d9": {
       "source": "Las cabeceras de cada fichero del grupo, como reglas en ningún formato de plataforma. Junta <0>assets.headers</0>, las cabeceras de página, el <1>Link</1> de cada página y <2>sw.headers</2>. Cada conector las traduce al formato de su plataforma, o las resuelve con <3><4>headersAt</4></3>.",
+      "translation": "The headers of every file in the group, as rules in no platform's format. It merges <0>assets.headers</0>, the page headers, each page's <1>Link</1> and <2>sw.headers</2>. Each connector translates them into its platform's format, or resolves them with <3><4>headersAt</4></3>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 74
+      "at": 68
     },
     "27b366c1": {
       "source": "HeaderPlan",
+      "translation": "HeaderPlan",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 75
+      "at": 69
     },
     "da6533a4": {
       "source": "<0><1>rules</1></0>: las reglas, de la más específica a la más general. Cada una es un <2><3>HeaderRule</3></2>.",
+      "translation": "<0><1>rules</1></0>: the rules, from the most specific to the most general. Each one is a <2><3>HeaderRule</3></2>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 76
+      "at": 70
     },
     "b0f9b654": {
       "source": "<0><1>diagnostics</1></0>: lo que encontró al juntarlas, como <2><3>FUD1620</3></2>.",
+      "translation": "<0><1>diagnostics</1></0>: what it found while merging them, such as <2><3>FUD1620</3></2>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 77
+      "at": 71
     },
     "bca7b9b9": {
       "source": "HeaderRule",
+      "translation": "HeaderRule",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 78
+      "at": 72
     },
     "7d758f23": {
       "source": "<0><1>pattern</1></0>: el patrón de URL, como <2>/**</2>, <3>/admin/assets/**</3> o <4>/about</4>.",
+      "translation": "<0><1>pattern</1></0>: the URL pattern, such as <2>/**</2>, <3>/admin/assets/**</3> or <4>/about</4>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 79
+      "at": 73
     },
     "e517cac3": {
       "source": "<0><1>headers</1></0>: sus cabeceras. Un valor <2>''''</2> dice que esa cabecera no sale en esas rutas, aunque una regla más general la ponga.",
+      "translation": "<0><1>headers</1></0>: its headers. A value of <2>''''</2> means that header is not sent on those routes, even if a more general rule sets it.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 80
+      "at": 74
     },
     "6f09d5f4": {
       "source": "headersAt",
+      "translation": "headersAt",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 81
-    },
-    "c00dbcaf": {
-      "source": "headersAt(plan: HeaderPlan, path: string): Readonly<Record<string, string>>",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 82
+      "at": 75
     },
     "3534adce": {
       "source": "Las cabeceras que manda para <0>path</0> una plataforma que sigue el plan. Para cada cabecera decide la primera regla que coincide con la ruta y la nombra. Las cabeceras con valor <1>''''</1> no salen.",
+      "translation": "The headers that a platform following the plan sends for <0>path</0>. For each header, the first rule that matches the route decides, and it is named. Headers with the value <1>''''</1> are not sent.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 83
-    },
-    "d16726b1": {
-      "source": "headersAt(headerPlan(unit), ''/about'')\n// '{' ''content-security-policy'': \"frame-ancestors ''none''\", link: ''</assets/…>; rel=preload; as=style'', … '}'",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 84
+      "at": 76
     },
     "0ec1f10c": {
       "source": "DeployIo",
+      "translation": "DeployIo",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 85
+      "at": 77
     },
     "64010dae": {
       "source": "Con lo que trabaja el conector. Todo comando va por aquí y nunca por <0>process</0>, así un test le da uno propio y comprueba qué se pidió.",
+      "translation": "What the connector works with. Every command goes through here and never through <0>process</0>, so a test can give it its own and check what was requested.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 86
+      "at": 78
     },
     "f6ba2fd7": {
       "source": "<0><1>run(command, args, options?)</1></0>: ejecuta un comando y espera a que termine. Devuelve un <2><3>CommandResult</3></2>. Sus opciones son <4>cwd</4>, <5>env</5> y <6>stream</6>, que enseña su salida mientras corre.",
+      "translation": "<0><1>run(command, args, options?)</1></0>: runs a command and waits for it to finish. It returns a <2><3>CommandResult</3></2>. Its options are <4>cwd</4>, <5>env</5> and <6>stream</6>, which shows its output while it runs.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 89
+      "at": 81
     },
     "2ee277ee": {
       "source": "<0><1>start(command, args, options)</1></0>: arranca un comando que corre hasta que se detiene, como un servidor local. Cada línea que escribe va a <2>options.line</2>. Devuelve un <3><4>RunningCommand</4></3>.",
+      "translation": "<0><1>start(command, args, options)</1></0>: starts a command that runs until it is stopped, such as a local server. Each line it writes goes to <2>options.line</2>. It returns a <3><4>RunningCommand</4></3>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 90
+      "at": 82
     },
     "1ee5976f": {
       "source": "CommandResult",
+      "translation": "CommandResult",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 91
+      "at": 83
     },
     "f92def3a": {
       "source": "<0><1>code</1></0>: el código de salida.",
+      "translation": "<0><1>code</1></0>: the exit code.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 92
+      "at": 84
     },
     "b95a5904": {
       "source": "<0><1>stdout</1></0> y <2><3>stderr</3></2>: lo que escribió en cada salida.",
+      "translation": "<0><1>stdout</1></0> and <2><3>stderr</3></2>: what it wrote to each output.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 93
+      "at": 85
     },
     "8508c524": {
       "source": "RunningCommand",
+      "translation": "RunningCommand",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 94
+      "at": 86
     },
     "c53811e7": {
       "source": "<0><1>exited</1></0>: se resuelve con el código de salida cuando el comando termina, por su cuenta o detenido.",
+      "translation": "<0><1>exited</1></0>: resolves with the exit code when the command ends, on its own or because it was stopped.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 95
+      "at": 87
     },
     "66988f3b": {
       "source": "<0><1>stop()</1></0>: lo detiene, y se resuelve cuando ha salido.",
+      "translation": "<0><1>stop()</1></0>: stops it, and resolves once it has exited.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 96
+      "at": 88
     },
     "d6955fa6": {
       "source": "Prepared",
+      "translation": "Prepared",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 97
+      "at": 89
     },
     "1c78b7ce": {
       "source": "Lo que devuelve <0>prepare</0>, y lo que reciben después <1>preview</1> y <2>deploy</2>.",
+      "translation": "What <0>prepare</0> returns, and what <1>preview</1> and <2>deploy</2> receive afterwards.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 98
+      "at": 90
     },
     "dcfba529": {
       "source": "<0><1>unit</1></0>: el grupo preparado.",
+      "translation": "<0><1>unit</1></0>: the prepared group.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 99
+      "at": 91
     },
     "eee183ae": {
       "source": "<0><1>dir</1></0>: la carpeta donde el conector escribió lo que se lleva la plataforma. Es del conector.",
+      "translation": "<0><1>dir</1></0>: the folder where the connector wrote what the platform takes. It belongs to the connector.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 100
+      "at": 92
     },
     "1351f1a9": {
       "source": "<0><1>diagnostics</1></0>: lo que encontró al comprobarlo. Un error detiene el build.",
+      "translation": "<0><1>diagnostics</1></0>: what it found while checking it. An error stops the build.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 101
+      "at": 93
     },
     "bde3da8e": {
       "source": "RunningPreview",
+      "translation": "RunningPreview",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 102
+      "at": 94
     },
     "b2275ec8": {
       "source": "<0><1>ready</1></0>: se resuelve con la URL cuando la preview responde, o se rechaza si se detiene antes.",
+      "translation": "<0><1>ready</1></0>: resolves with the URL when the preview responds, or rejects if it is stopped before that.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 103
+      "at": 95
     },
     "69710cc6": {
       "source": "<0><1>close()</1></0>: la detiene.",
+      "translation": "<0><1>close()</1></0>: stops it.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 104
+      "at": 96
     },
     "28078c8e": {
       "source": "DeployOptions",
+      "translation": "DeployOptions",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 105
+      "at": 97
     },
     "8e9dd030": {
       "source": "<0><1>dryRun</1></0>: con <2>true</2>, dice qué publicaría y no publica nada. Es <3>fudic deploy --dry-run</3>.",
+      "translation": "<0><1>dryRun</1></0>: with <2>true</2>, it says what it would deploy and deploys nothing. It is <3>fudic deploy --dry-run</3>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 106
+      "at": 98
     },
     "f7219a08": {
       "source": "<0><1>env</1></0>: el entorno de <2>fudic deploy --env <nombre></2>, donde publicar en vez del de por defecto. Qué es un entorno lo decide el conector.",
+      "translation": "<0><1>env</1></0>: the environment of <2>fudic deploy --env <name></2>, to deploy to instead of the default one. What an environment is, the connector decides.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 107
+      "at": 99
     },
     "74b99740": {
       "source": "DeployResult",
+      "translation": "DeployResult",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 108
+      "at": 100
     },
     "e587b855": {
       "source": "<0><1>urls</1></0>: las URLs públicas del grupo.",
+      "translation": "<0><1>urls</1></0>: the group's public URLs.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 109
+      "at": 101
     },
     "ed47e7c8": {
       "source": "<0><1>version</1></0>: el identificador de lo publicado en la plataforma, si lo tiene.",
+      "translation": "<0><1>version</1></0>: the identifier of what was deployed on the platform, if it has one.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 110
+      "at": 102
     },
     "8b226b58": {
       "source": "<0><1>undo</1></0>: el comando que vuelve a lo que había antes, tal como lo escribiría una persona. La CLI lo enseña tras publicar.",
+      "translation": "<0><1>undo</1></0>: the command that goes back to what was there before, written as a person would write it. The CLI shows it after deploying.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 111
+      "at": 103
     },
     "7c67fb04": {
       "source": "<0><1>diagnostics</1></0>: lo que pasó al publicar.",
+      "translation": "<0><1>diagnostics</1></0>: what happened while deploying.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 112
+      "at": 104
     },
     "3e164e20": {
       "source": "ScaffoldInput",
+      "translation": "ScaffoldInput",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 113
+      "at": 105
     },
     "ef845f27": {
       "source": "<0><1>id</1></0>: su <2>id</2>.",
+      "translation": "<0><1>id</1></0>: its <2>id</2>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 114
+      "at": 106
     },
     "fe582fc2": {
       "source": "<0><1>group</1></0>: su grupo.",
+      "translation": "<0><1>group</1></0>: its group.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 115
+      "at": 107
     },
     "fb2bdd85": {
       "source": "<0><1>workspace</1></0>: la raíz del workspace, si la app es una de varias.",
+      "translation": "<0><1>workspace</1></0>: the workspace root, if the app is one of several.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 116
+      "at": 108
     },
     "c135f653": {
       "source": "ScaffoldPlan",
+      "translation": "ScaffoldPlan",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 117
+      "at": 109
     },
     "aa126d0f": {
       "source": "<0><1>files</1></0>: los ficheros que se escriben, por ruta absoluta, con su <2>content</2> y una frase <3>about</3> que <4>fudic add</4> enseña. Uno que ya existe se deja como está.",
+      "translation": "<0><1>files</1></0>: the files to write, by absolute path, with their <2>content</2> and a sentence <3>about</3> that <4>fudic add</4> shows. One that already exists is left as it is.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 118
+      "at": 110
     },
     "5adce8a4": {
       "source": "<0><1>devDependencies</1></0>: los paquetes que se instalan, con su versión exacta.",
+      "translation": "<0><1>devDependencies</1></0>: the packages to install, with their exact version.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 119
+      "at": 111
     },
     "ea8a1ac7": {
       "source": "<0><1>types</1></0>: los ficheros de tipos que se añaden al <2>include</2> del <3>tsconfig.json</3>.",
+      "translation": "<0><1>types</1></0>: the type files added to the <2>include</2> of <3>tsconfig.json</3>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 120
+      "at": 112
     },
     "79cda170": {
       "source": "<0><1>allowBuilds</1></0>: los paquetes cuyos scripts de instalación deben correr.",
+      "translation": "<0><1>allowBuilds</1></0>: the packages whose install scripts must run.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 121
+      "at": 113
     },
     "fce577c0": {
       "source": "<0><1>ignored</1></0>: lo que git no debe guardar, las entradas <2>entries</2> del <3>.gitignore</3> de la carpeta <4>dir</4>.",
+      "translation": "<0><1>ignored</1></0>: what git must not track, the <2>entries</2> of the <3>.gitignore</3> in the <4>dir</4> folder.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 122
+      "at": 114
     },
     "2ecde244": {
       "source": "JsonSchema",
+      "translation": "JsonSchema",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 123
-    },
-    "7083611f": {
-      "source": "type JsonSchema = Readonly<Record<string, unknown>>",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 124
+      "at": 115
     },
     "ff5aa88d": {
       "source": "Un <0>JSON Schema</0>. Fudic lee <1>type</1>, <2>properties</2>, <3>required</3>, <4>additionalProperties</4>, <5>enum</5>, <6>pattern</6>, <7>minimum</7> y <8>anyOf</8>.",
+      "translation": "A <0>JSON Schema</0>. Fudic reads <1>type</1>, <2>properties</2>, <3>required</3>, <4>additionalProperties</4>, <5>enum</5>, <6>pattern</6>, <7>minimum</7> and <8>anyOf</8>.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 125
+      "at": 116
     },
     "add5ee3d": {
       "source": "importFromProject",
+      "translation": "importFromProject",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 126
-    },
-    "f96b7794": {
-      "source": "importFromProject(from: string, name: string): Promise<unknown>",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 127
+      "at": 117
     },
     "64d7cd06": {
       "source": "Importa el paquete <0>name</0> tal como lo instaló el proyecto en <1>from</1>, o da <2>undefined</2> si no lo tiene. La herramienta de la plataforma es del proyecto, y el conector la carga así en vez de traerla como dependencia suya.",
+      "translation": "Imports the package <0>name</0> as the project installed it in <1>from</1>, or gives <2>undefined</2> if it is not there. The platform's tool belongs to the project, and the connector loads it this way instead of bringing it as its own dependency.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 128
+      "at": 118
     },
     "969fcee7": {
       "source": "packageDir",
+      "translation": "packageDir",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 129
-    },
-    "b8ac06b1": {
-      "source": "packageDir(from: string, name: string): string | undefined",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 130
+      "at": 119
     },
     "266782b8": {
       "source": "La carpeta del paquete <0>name</0>, buscando en el <1>node_modules</1> más cercano desde <2>from</2> hacia arriba.",
+      "translation": "The folder of the package <0>name</0>, searching the nearest <1>node_modules</1> from <2>from</2> upwards.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 131
+      "at": 120
     },
     "efe8f8c0": {
       "source": "parseJsonc",
+      "translation": "parseJsonc",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 132
-    },
-    "688e970f": {
-      "source": "parseJsonc(text: string): Record<string, unknown>",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 133
+      "at": 121
     },
     "c01d9985": {
       "source": "El objeto de un fichero JSON con comentarios y comas finales, como los <0>.jsonc</0>.",
+      "translation": "The object of a JSON file with comments and trailing commas, like <0>.jsonc</0> files.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 134
+      "at": 122
     },
     "ce6c634f": {
       "source": "stripJsonc",
+      "translation": "stripJsonc",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 135
-    },
-    "9bda8489": {
-      "source": "stripJsonc(text: string): string",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 136
+      "at": 123
     },
     "25027a9c": {
       "source": "El mismo texto sin sus comentarios ni sus comas finales: JSON estándar. Las cadenas quedan como están.",
+      "translation": "The same text without its comments or trailing commas: standard JSON. Strings are left as they are.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 137
+      "at": 124
     },
     "d5ad7849": {
       "source": "shownPath",
+      "translation": "shownPath",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 138
-    },
-    "a554beed": {
-      "source": "shownPath(from: string, path: string): string",
-      "where": "src/routes/docs/reference/deploy.fud",
-      "at": 139
+      "at": 125
     },
     "d2341209": {
       "source": "Una ruta como la enseña un comando que corre en <0>from</0>: relativa y con <1>/</1> si está dentro, entera si está fuera.",
+      "translation": "A path as a command running in <0>from</0> would show it: relative and with <1>/</1> if it is inside, complete if it is outside.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 140
+      "at": 126
     },
     "e9e02935": {
       "source": "<0>Un conector que no habla el <1>CONTRACT</1> de Fudic</0> no se carga: es <2><3>FUD1630</3></2>, que dice qué actualizar.",
+      "translation": "<0>A connector that does not speak Fudic's <1>CONTRACT</1></0> is not loaded: that is <2><3>FUD1630</3></2>, which says what to update.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 141
+      "at": 127
     },
     "7c84e2e9": {
       "source": "<0>Un error del conector</0> va como diagnóstico en lo que devuelve, nunca como excepción: <1><2>FUD1622</2></1> con su mensaje, o <3><4>FUD1623</4></3> si es un aviso.",
+      "translation": "<0>A connector error</0> goes into what it returns as a diagnostic, never as an exception: <1><2>FUD1622</2></1> with its message, or <3><4>FUD1623</4></3> if it is a warning.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 142
+      "at": 128
     },
     "486ec70b": {
       "source": "<0><1>@fudic/deploy/host</1></0> es lo que usa Fudic para encontrar y cargar conectores. No es parte del contrato y un conector no lo importa.",
+      "translation": "<0><1>@fudic/deploy/host</1></0> is what Fudic uses to find and load connectors. It is not part of the contract, and a connector does not import it.",
       "where": "src/routes/docs/reference/deploy.fud",
-      "at": 143
+      "at": 129
+    },
+    "cd524704": {
+      "source": "@fudic/server",
+      "translation": "@fudic/server",
+      "where": "src/routes/docs/reference/deploy.fud",
+      "at": 130
+    },
+    "f62bac1c": {
+      "source": "@fudic/testing",
+      "translation": "@fudic/testing",
+      "where": "src/routes/docs/reference/deploy.fud",
+      "at": 131
     }
   }
 }

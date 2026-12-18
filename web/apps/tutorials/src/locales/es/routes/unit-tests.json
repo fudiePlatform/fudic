@@ -1,0 +1,196 @@
+{
+  "routes/unit-tests.fud": {
+    "89132324": {
+      "source": "Probar un componente",
+      "translation": "Probar un componente",
+      "where": "src/routes/unit-tests.fud",
+      "at": 12
+    },
+    "21d8fe7e": {
+      "source": "Probar un componente · Tutoriales de Fudic",
+      "translation": "Probar un componente · Tutoriales de Fudic",
+      "where": "src/routes/unit-tests.fud",
+      "at": 0
+    },
+    "3d82665a": {
+      "source": "Monta un componente en un test de Vitest con mount, búscalo por su rol, pulsa su botón y comprueba lo que pinta. Ejecútalo con fudic test y lee un fallo.",
+      "translation": "Monta un componente en un test de Vitest con mount, búscalo por su rol, pulsa su botón y comprueba lo que pinta. Ejecútalo con fudic test y lee un fallo.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 1
+    },
+    "283f1c3f": {
+      "source": "Un contador, dos tests y un fallo leído en la terminal.",
+      "translation": "Un contador, dos tests y un fallo leído en la terminal.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 2
+    },
+    "994d26c2": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/unit-tests.fud",
+      "at": 3
+    },
+    "dca722f3": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/unit-tests.fud",
+      "at": 4
+    },
+    "b4b59e3d": {
+      "source": "1. Crea el componente y su test",
+      "translation": "1. Crea el componente y su test",
+      "where": "src/routes/unit-tests.fud",
+      "at": 5
+    },
+    "fe9d8451": {
+      "source": "2. Escribe un contador",
+      "translation": "2. Escribe un contador",
+      "where": "src/routes/unit-tests.fud",
+      "at": 6
+    },
+    "e0b02f62": {
+      "source": "3. Prueba lo que pinta y un clic",
+      "translation": "3. Prueba lo que pinta y un clic",
+      "where": "src/routes/unit-tests.fud",
+      "at": 7
+    },
+    "c8556375": {
+      "source": "4. Rómpelo y lee el fallo",
+      "translation": "4. Rómpelo y lee el fallo",
+      "where": "src/routes/unit-tests.fud",
+      "at": 8
+    },
+    "38505b42": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/unit-tests.fud",
+      "at": 9
+    },
+    "70d2883d": {
+      "source": "Principiante",
+      "translation": "Principiante",
+      "where": "src/routes/unit-tests.fud",
+      "at": 10
+    },
+    "996099c9": {
+      "source": "Tests",
+      "translation": "Tests",
+      "where": "src/routes/unit-tests.fud",
+      "at": 11
+    },
+    "abac787d": {
+      "source": "Montas un contador en un test, pulsas su botón y compruebas el número que pinta.",
+      "translation": "Montas un contador en un test, pulsas su botón y compruebas el número que pinta.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 13
+    },
+    "9bb46c5c": {
+      "source": "Montar un componente en un test con <0>mount</0>, con y sin props.",
+      "translation": "Montar un componente en un test con <0>mount</0>, con y sin props.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 14
+    },
+    "fb5bcc7d": {
+      "source": "Buscar sus elementos por su rol y pulsar un botón.",
+      "translation": "Buscar sus elementos por su rol y pulsar un botón.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 15
+    },
+    "e46f9891": {
+      "source": "Ejecutar los tests con <0>fudic test</0> y leer un fallo.",
+      "translation": "Ejecutar los tests con <0>fudic test</0> y leer un fallo.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 16
+    },
+    "cfaa9f5d": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 17
+    },
+    "a6263188": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida, que ya tiene su propio contador:",
+      "where": "src/routes/unit-tests.fud",
+      "at": 18
+    },
+    "a21d6171": {
+      "source": "Junto al componente, la CLI deja un test unitario. Un test unitario es un fichero de <0>Vitest</0> que se ejecuta en Node, sin abrir un navegador. El que deja la CLI comprueba que el componente se monta:",
+      "translation": "Junto al componente, la CLI deja un test unitario. Un test unitario es un fichero de <0>Vitest</0> que se ejecuta en Node, sin abrir un navegador. El que deja la CLI comprueba que el componente se monta:",
+      "where": "src/routes/unit-tests.fud",
+      "at": 19
+    },
+    "cd79eed6": {
+      "source": "<0>mount</0> pasa el componente por el servidor, como en una página de verdad, y lo pone en un DOM simulado. <1>t.host</1> es el elemento <2><myapp-counter></2>.",
+      "translation": "<0>mount</0> pasa el componente por el servidor, como en una página de verdad, y lo pone en un DOM simulado. <1>t.host</1> es el elemento <2><myapp-counter></2>.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 20
+    },
+    "ecead6cc": {
+      "source": "Un botón que suma uno y un <0><output></0> con la cuenta, que empieza en la prop <1>start</1>:",
+      "translation": "Un botón que suma uno y un <0><output></0> con la cuenta, que empieza en la prop <1>start</1>:",
+      "where": "src/routes/unit-tests.fud",
+      "at": 21
+    },
+    "fb4f1f44": {
+      "source": "Cambia el test por estos dos:",
+      "translation": "Cambia el test por estos dos:",
+      "where": "src/routes/unit-tests.fud",
+      "at": 22
+    },
+    "06f6a05e": {
+      "source": "<0>getByRole</0> busca como lo hace un lector de pantalla, por el rol del elemento y su nombre, y entra en el shadow DOM. Un <1><output></1> tiene el rol <2>status</2>.",
+      "translation": "<0>getByRole</0> busca como lo hace un lector de pantalla, por el rol del elemento y su nombre, y entra en el shadow DOM. Un <1><output></1> tiene el rol <2>status</2>.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 23
+    },
+    "96a79abf": {
+      "source": "<0>props</0> le da al componente lo que le daría la página.",
+      "translation": "<0>props</0> le da al componente lo que le daría la página.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 24
+    },
+    "051aecf0": {
+      "source": "<0>t.click</0> pulsa el botón y espera a que el componente termine de responder. Después ya se puede comprobar el resultado.",
+      "translation": "<0>t.click</0> pulsa el botón y espera a que el componente termine de responder. Después ya se puede comprobar el resultado.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 25
+    },
+    "1674a0f4": {
+      "source": "Son cuatro tests porque <0>fudic new</0> dejó uno para la portada y otro para el layout.",
+      "translation": "Son cuatro tests porque <0>fudic new</0> dejó uno para la portada y otro para el layout.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 26
+    },
+    "e363e3a0": {
+      "source": "Un test sirve cuando falla. Cambia <0>count() + 1</0> por <1>count() + 2</1> en el componente y vuelve a ejecutar <2>npx fudic test</2>:",
+      "translation": "Un test sirve cuando falla. Cambia <0>count() + 1</0> por <1>count() + 2</1> en el componente y vuelve a ejecutar <2>npx fudic test</2>:",
+      "where": "src/routes/unit-tests.fud",
+      "at": 27
+    },
+    "b621e91a": {
+      "source": "El fallo dice qué test es, qué esperaba (<0>3</0>), qué encontró (<1>4</1>) y en qué línea. El otro test, <2>starts at 0</2>, sigue pasando, porque no pulsa. Deja el <3>+ 1</3> como estaba. Todo lo que puede hacer <4>mount</4> está en <5>Tests unitarios</5>.",
+      "translation": "El fallo dice qué test es, qué esperaba (<0>3</0>), qué encontró (<1>4</1>) y en qué línea. El otro test, <2>starts at 0</2>, sigue pasando, porque no pulsa. Deja el <3>+ 1</3> como estaba. Todo lo que puede hacer <4>mount</4> está en <5>Tests unitarios</5>.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 28
+    },
+    "000138e4": {
+      "source": "El proyecto terminado está en <0>la solución de Probar un componente, en GitHub</0>.",
+      "translation": "El proyecto terminado está en <0>la solución de Probar un componente, en GitHub</0>.",
+      "where": "src/routes/unit-tests.fud",
+      "at": 29
+    },
+    "6bc84146": {
+      "source": "Un 100 en Lighthouse",
+      "translation": "Un 100 en Lighthouse",
+      "where": "src/routes/unit-tests.fud",
+      "at": 30
+    },
+    "7acfe574": {
+      "source": "Probar una página, su layout y un pipe",
+      "translation": "Probar una página, su layout y un pipe",
+      "where": "src/routes/unit-tests.fud",
+      "at": 31
+    }
+  }
+}

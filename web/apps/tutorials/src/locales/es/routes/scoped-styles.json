@@ -1,0 +1,274 @@
+{
+  "routes/scoped-styles.fud": {
+    "21998872": {
+      "source": "Lo consigue el shadow DOM: el <0><template shadowrootmode></0> crea una frontera que el CSS no cruza, ni hacia fuera ni hacia dentro. No hace falta inventar nombres de clase que no se repitan.",
+      "translation": "Lo consigue el shadow DOM: el <0><template shadowrootmode></0> crea una frontera que el CSS no cruza, ni hacia fuera ni hacia dentro. No hace falta inventar nombres de clase que no se repitan.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 28
+    },
+    "605dbeb2": {
+      "source": "El <style> del componente · Tutoriales de Fudic",
+      "translation": "El <style> del componente · Tutoriales de Fudic",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 0
+    },
+    "e44caacf": {
+      "source": "El CSS de un componente de Fudic: un style aislado en los dos sentidos, una custom property que cruza la frontera y una sola copia de la hoja por página.",
+      "translation": "El CSS de un componente de Fudic: un style aislado en los dos sentidos, una custom property que cruza la frontera y una sola copia de la hoja por página.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 1
+    },
+    "e3e9cf01": {
+      "source": "Un componente con su propio CSS, aislado de la página, y un color que le llega desde fuera.",
+      "translation": "Un componente con su propio CSS, aislado de la página, y un color que le llega desde fuera.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 2
+    },
+    "345f8a9f": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 3
+    },
+    "c6226e1a": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 4
+    },
+    "a2ec13e7": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 5
+    },
+    "b8665ff8": {
+      "source": "2. Genera el componente",
+      "translation": "2. Genera el componente",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 6
+    },
+    "018ca0d5": {
+      "source": "3. Un estilo aislado",
+      "translation": "3. Un estilo aislado",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 7
+    },
+    "d496ca36": {
+      "source": "4. Un color desde fuera",
+      "translation": "4. Un color desde fuera",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 8
+    },
+    "45a13844": {
+      "source": "5. Una sola copia",
+      "translation": "5. Una sola copia",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 9
+    },
+    "fde1b977": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 10
+    },
+    "78a5af9f": {
+      "source": "Principiante",
+      "translation": "Principiante",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 11
+    },
+    "32b176f4": {
+      "source": "Estilos",
+      "translation": "Estilos",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 12
+    },
+    "b2152c0e": {
+      "source": "El <style> del componente",
+      "translation": "El <style> del componente",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 13
+    },
+    "c1851a64": {
+      "source": "Das a un componente su propio CSS y compruebas que no se mezcla con el de la página. Después le pasas un color desde fuera, y ves que la página recibe su hoja una sola vez.",
+      "translation": "Das a un componente su propio CSS y compruebas que no se mezcla con el de la página. Después le pasas un color desde fuera, y ves que la página recibe su hoja una sola vez.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 14
+    },
+    "c2a4b256": {
+      "source": "Estilizar un componente con el <0><style></0> de su <1><head></1>, sin que choque con la página.",
+      "translation": "Estilizar un componente con el <0><style></0> de su <1><head></1>, sin que choque con la página.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 15
+    },
+    "2175e8de": {
+      "source": "Pasarle un valor desde la página con una custom property.",
+      "translation": "Pasarle un valor desde la página con una custom property.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 16
+    },
+    "704cd38b": {
+      "source": "Ver que todas las instancias comparten una sola copia de su hoja, y por qué esa hoja no admite expresiones.",
+      "translation": "Ver que todas las instancias comparten una sola copia de su hoja, y por qué esa hoja no admite expresiones.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 17
+    },
+    "0e34eca7": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 18
+    },
+    "4bb7c810": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 19
+    },
+    "e88fe409": {
+      "source": "En otra terminal, dentro de <0>my-app</0>:",
+      "translation": "En otra terminal, dentro de <0>my-app</0>:",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 20
+    },
+    "30484d34": {
+      "source": "La CLI crea <0><myapp-badge></0> en <1>src/components/myapp-badge/</1> y lo enlaza desde la página de inicio. Su <2>.fud</2> nace con un <3><style></3> vacío en el <4><head></4>: es el sitio del CSS del componente.",
+      "translation": "La CLI crea <0><myapp-badge></0> en <1>src/components/myapp-badge/</1> y lo enlaza desde la página de inicio. Su <2>.fud</2> nace con un <3><style></3> vacío en el <4><head></4>: es el sitio del CSS del componente.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 21
+    },
+    "c7042ce1": {
+      "source": "Sustituye el contenido del componente por una insignia redonda y morada:",
+      "translation": "Sustituye el contenido del componente por una insignia redonda y morada:",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 22
+    },
+    "6d56e551": {
+      "source": "<0>:host</0> es el propio tag, <1><myapp-badge></1>, visto desde dentro. El texto que la página escribe entre sus etiquetas entra por el <2><slot></2> (<3>Contenido por slot</3>).",
+      "translation": "<0>:host</0> es el propio tag, <1><myapp-badge></1>, visto desde dentro. El texto que la página escribe entre sus etiquetas entra por el <2><slot></2> (<3>Contenido por slot</3>).",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 23
+    },
+    "c57aaee8": {
+      "source": "Ahora la página. Dale su propia regla <0>.label</0>, un párrafo con esa clase y una insignia:",
+      "translation": "Ahora la página. Dale su propia regla <0>.label</0>, un párrafo con esa clase y una insignia:",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 24
+    },
+    "a6d48784": {
+      "source": "Guarda. Las dos reglas <0>.label</0> no se tocan:",
+      "translation": "Guarda. Las dos reglas <0>.label</0> no se tocan:",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 25
+    },
+    "94c1f3d6": {
+      "source": "<0>El párrafo de la página sale subrayado y sin fondo.</0> El <1>.label</1> del componente no sale de él.",
+      "translation": "<0>El párrafo de la página sale subrayado y sin fondo.</0> El <1>.label</1> del componente no sale de él.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 26
+    },
+    "38d5fb10": {
+      "source": "<0>La insignia sale morada y sin subrayar.</0> El <1>.label</1> de la página no entra en ella.",
+      "translation": "<0>La insignia sale morada y sin subrayar.</0> El <1>.label</1> de la página no entra en ella.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 27
+    },
+    "334258b5": {
+      "source": "Algunas cosas sí cruzan la frontera. Las propiedades que se heredan, como la fuente, pasan de la página al componente: la insignia ya usa la fuente de la página. Las custom properties (<0>--nombre</0>) también se heredan, y son la forma de pasarle valores.",
+      "translation": "Algunas cosas sí cruzan la frontera. Las propiedades que se heredan, como la fuente, pasan de la página al componente: la insignia ya usa la fuente de la página. Las custom properties (<0>--nombre</0>) también se heredan, y son la forma de pasarle valores.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 29
+    },
+    "d2f9f893": {
+      "source": "Cambia el fondo para que lea <0>--badge-color</0>, con el morado si nadie lo da:",
+      "translation": "Cambia el fondo para que lea <0>--badge-color</0>, con el morado si nadie lo da:",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 30
+    },
+    "f813fa14": {
+      "source": "Y en la página, añade una segunda insignia que lo dé con el atributo <0>style</0>:",
+      "translation": "Y en la página, añade una segunda insignia que lo dé con el atributo <0>style</0>:",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 31
+    },
+    "5ac3fbe8": {
+      "source": "Guarda: New sigue morada y Done sale verde. El componente decide qué se puede cambiar desde fuera, y la página solo da el valor.",
+      "translation": "Guarda: New sigue morada y Done sale verde. El componente decide qué se puede cambiar desde fuera, y la página solo da el valor.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 32
+    },
+    "bdf66e67": {
+      "source": "Las cinco cosas que cruzan la frontera, entre ellas <0>::part()</0> y <1>::slotted()</1>, están en <2>Lo que cruza la frontera</2>.",
+      "translation": "Las cinco cosas que cruzan la frontera, entre ellas <0>::part()</0> y <1>::slotted()</1>, están en <2>Lo que cruza la frontera</2>.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 33
+    },
+    "5963200c": {
+      "source": "Abre el código fuente con Ctrl+U. Ordenado aquí para leerlo mejor, al final del <0><head></0> y en el <1><body></1> está esto:",
+      "translation": "Abre el código fuente con Ctrl+U. Ordenado aquí para leerlo mejor, al final del <0><head></0> y en el <1><body></1> está esto:",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 34
+    },
+    "9b3a4b61": {
+      "source": "<0>El <1><style></1> del componente llega una vez, con un nombre:</0> <2>specifier=\"myapp-badge\"</2>.",
+      "translation": "<0>El <1><style></1> del componente llega una vez, con un nombre:</0> <2>specifier=\"myapp-badge\"</2>.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 35
+    },
+    "3efc5eff": {
+      "source": "<0>Cada instancia lo adopta por ese nombre</0> en <1>shadowrootadoptedstylesheets</1>. Con cien insignias, la hoja seguiría llegando una vez.",
+      "translation": "<0>Cada instancia lo adopta por ese nombre</0> en <1>shadowrootadoptedstylesheets</1>. Con cien insignias, la hoja seguiría llegando una vez.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 36
+    },
+    "5dc1b480": {
+      "source": "<0><1>base</1> es la base de la guía de estilos,</0> que adoptan todos los componentes.",
+      "translation": "<0><1>base</1> es la base de la guía de estilos,</0> que adoptan todos los componentes.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 37
+    },
+    "51a2e0a8": {
+      "source": "Las instancias pueden compartir la hoja porque es la misma para todas: el <0><style></0> no cambia. Compruébalo escribiendo una expresión en él:",
+      "translation": "Las instancias pueden compartir la hoja porque es la misma para todas: el <0><style></0> no cambia. Compruébalo escribiendo una expresión en él:",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 38
+    },
+    "f01a7607": {
+      "source": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza, y el navegador enseña el mismo error:",
+      "translation": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza, y el navegador enseña el mismo error:",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 39
+    },
+    "4517366a": {
+      "source": "En el <0><style></0>, la <1>@</1> solo abre una at-rule de CSS, como <2>@media</2>. Lo que cambia va en el markup, como el <3>style=\"--badge-color: …\"</3> del paso 4. Vuelve a escribir <4>var(--badge-color, rebeccapurple)</4> y la terminal dice <5>the typecheck is clean again</5>.",
+      "translation": "En el <0><style></0>, la <1>@</1> solo abre una at-rule de CSS, como <2>@media</2>. Lo que cambia va en el markup, como el <3>style=\"--badge-color: …\"</3> del paso 4. Vuelve a escribir <4>var(--badge-color, rebeccapurple)</4> y la terminal dice <5>the typecheck is clean again</5>.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 40
+    },
+    "354ce167": {
+      "source": "Cómo llega la hoja a cada instancia, y el polyfill que lo hace posible hoy, está en <0>El CSS de un componente</0>.",
+      "translation": "Cómo llega la hoja a cada instancia, y el polyfill que lo hace posible hoy, está en <0>El CSS de un componente</0>.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 41
+    },
+    "255e903a": {
+      "source": "El proyecto terminado está en <0>la solución de El <style> del componente, en GitHub</0>. Compara tu <1>myapp-badge.fud</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de El <style> del componente, en GitHub</0>. Compara tu <1>myapp-badge.fud</1> con el suyo.",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 42
+    },
+    "ae30df5d": {
+      "source": "Componentes creados en el navegador",
+      "translation": "Componentes creados en el navegador",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 43
+    },
+    "49eadef0": {
+      "source": "Tema global y hojas compartidas",
+      "translation": "Tema global y hojas compartidas",
+      "where": "src/routes/scoped-styles.fud",
+      "at": 44
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "routes/middlewares.fud": {
+    "629e0e12": {
+      "source": "Un middleware de login · Tutoriales de Fudic",
+      "translation": "Un middleware de login · Tutoriales de Fudic",
+      "where": "src/routes/middlewares.fud",
+      "at": 0
+    },
+    "8e48b25a": {
+      "source": "Escribe un middleware de Fudic que lee la cookie de sesión y deja el usuario en el ctx, protege una función con use auth y todas las de un fichero con chain y skip.",
+      "translation": "Escribe un middleware de Fudic que lee la cookie de sesión y deja el usuario en el ctx, protege una función con use auth y todas las de un fichero con chain y skip.",
+      "where": "src/routes/middlewares.fud",
+      "at": 1
+    },
+    "0bd7d5ab": {
+      "source": "Un middleware que comprueba la sesión y deja el usuario en el ctx.",
+      "translation": "Un middleware que comprueba la sesión y deja el usuario en el ctx.",
+      "where": "src/routes/middlewares.fud",
+      "at": 2
+    },
+    "61ae1afe": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/middlewares.fud",
+      "at": 3
+    },
+    "6a794b8d": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/middlewares.fud",
+      "at": 4
+    },
+    "4b147944": {
+      "source": "1. Crea la app y su cadena",
+      "translation": "1. Crea la app y su cadena",
+      "where": "src/routes/middlewares.fud",
+      "at": 5
+    },
+    "300a6592": {
+      "source": "2. Escribe el middleware",
+      "translation": "2. Escribe el middleware",
+      "where": "src/routes/middlewares.fud",
+      "at": 6
+    },
+    "ade75ab0": {
+      "source": "3. Protege una función",
+      "translation": "3. Protege una función",
+      "where": "src/routes/middlewares.fud",
+      "at": 7
+    },
+    "847804a5": {
+      "source": "4. ctx.user, con su tipo",
+      "translation": "4. ctx.user, con su tipo",
+      "where": "src/routes/middlewares.fud",
+      "at": 8
+    },
+    "f6aba479": {
+      "source": "5. Todo el fichero, menos el login",
+      "translation": "5. Todo el fichero, menos el login",
+      "where": "src/routes/middlewares.fud",
+      "at": 9
+    },
+    "23bf5c2a": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/middlewares.fud",
+      "at": 10
+    },
+    "29ac574c": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/middlewares.fud",
+      "at": 11
+    },
+    "9dd87541": {
+      "source": "Servidor",
+      "translation": "Servidor",
+      "where": "src/routes/middlewares.fud",
+      "at": 12
+    },
+    "24431bd8": {
+      "source": "Un middleware de login",
+      "translation": "Un middleware de login",
+      "where": "src/routes/middlewares.fud",
+      "at": 13
+    },
+    "5cefad89": {
+      "source": "Escribes un middleware que mira quién llama antes de cada función protegida: sin sesión la rechaza, y con sesión le deja al handler el nombre del usuario.",
+      "translation": "Escribes un middleware que mira quién llama antes de cada función protegida: sin sesión la rechaza, y con sesión le deja al handler el nombre del usuario.",
+      "where": "src/routes/middlewares.fud",
+      "at": 14
+    },
+    "bba8288b": {
+      "source": "Declarar un middleware con su mitad de servidor y lo que deja en el <0>ctx</0>.",
+      "translation": "Declarar un middleware con su mitad de servidor y lo que deja en el <0>ctx</0>.",
+      "where": "src/routes/middlewares.fud",
+      "at": 15
+    },
+    "ce5b16cf": {
+      "source": "Ponerlo delante de una función con <0>use</0>, y de todas las de un fichero con <1>chain</1>.",
+      "translation": "Ponerlo delante de una función con <0>use</0>, y de todas las de un fichero con <1>chain</1>.",
+      "where": "src/routes/middlewares.fud",
+      "at": 16
+    },
+    "410d0b96": {
+      "source": "Quitárselo a una función con <0>skip</0>.",
+      "translation": "Quitárselo a una función con <0>skip</0>.",
+      "where": "src/routes/middlewares.fud",
+      "at": 17
+    },
+    "88e53f2d": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. La página llama a las funciones con <0>task</0>, que se cuenta en <1>El estado de una llamada con task</1>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. La página llama a las funciones con <0>task</0>, que se cuenta en <1>El estado de una llamada con task</1>.",
+      "where": "src/routes/middlewares.fud",
+      "at": 18
+    },
+    "f052f460": {
+      "source": "Un middleware es código que envuelve a una llamada: hace algo antes, la deja seguir y puede hacer algo después. Los middlewares de una llamada forman su <0>cadena</0>. Crea la app, el contrato de la página de inicio y la cadena global:",
+      "translation": "Un middleware es código que envuelve a una llamada: hace algo antes, la deja seguir y puede hacer algo después. Los middlewares de una llamada forman su <0>cadena</0>. Crea la app, el contrato de la página de inicio y la cadena global:",
+      "where": "src/routes/middlewares.fud",
+      "at": 19
+    },
+    "e1c898d8": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su contrato y su código de servidor, y <2>fudic add http</2> escribe la cadena global:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su contrato y su código de servidor, y <2>fudic add http</2> escribe la cadena global:",
+      "where": "src/routes/middlewares.fud",
+      "at": 20
+    },
+    "f048f59b": {
+      "source": "Es la cadena por la que pasan todas las funciones del proyecto. Trae <0>csrf</0>, un middleware de Fudic que impide que otra web llame a tus funciones con las cookies del usuario. Vas a usar una cookie para la sesión, así que déjalo ahí.",
+      "translation": "Es la cadena por la que pasan todas las funciones del proyecto. Trae <0>csrf</0>, un middleware de Fudic que impide que otra web llame a tus funciones con las cookies del usuario. Vas a usar una cookie para la sesión, así que déjalo ahí.",
+      "where": "src/routes/middlewares.fud",
+      "at": 21
+    },
+    "6c1720df": {
+      "source": "Un middleware se declara en un <0>.fudapi</0>, en <1>src/middlewares/</1>, y su código va aparte. La CLI crea los dos ficheros:",
+      "translation": "Un middleware se declara en un <0>.fudapi</0>, en <1>src/middlewares/</1>, y su código va aparte. La CLI crea los dos ficheros:",
+      "where": "src/routes/middlewares.fud",
+      "at": 22
+    },
+    "3b331232": {
+      "source": "Sin opciones, el middleware solo tiene mitad de servidor. Este deja en el <0>ctx</0> un <1>user</1>, que <2>adds</2> declara con su tipo:",
+      "translation": "Sin opciones, el middleware solo tiene mitad de servidor. Este deja en el <0>ctx</0> un <1>user</1>, que <2>adds</2> declara con su tipo:",
+      "where": "src/routes/middlewares.fud",
+      "at": 23
+    },
+    "8814a7e0": {
+      "source": "La mitad de servidor recibe el <0>ctx</0> y <1>next</1>, la llamada que envuelve. Sin cookie lanza <2>unauthorized</2>, un <3>401</3>, y con ella sigue con el usuario en el <4>ctx</4>:",
+      "translation": "La mitad de servidor recibe el <0>ctx</0> y <1>next</1>, la llamada que envuelve. Sin cookie lanza <2>unauthorized</2>, un <3>401</3>, y con ella sigue con el usuario en el <4>ctx</4>:",
+      "where": "src/routes/middlewares.fud",
+      "at": 24
+    },
+    "9a22437d": {
+      "source": "Aquí la cookie guarda el nombre tal cual, para que el ejemplo sea corto. En una app de verdad guardaría un identificador de sesión, y el middleware buscaría a quién pertenece.",
+      "translation": "Aquí la cookie guarda el nombre tal cual, para que el ejemplo sea corto. En una app de verdad guardaría un identificador de sesión, y el middleware buscaría a quién pertenece.",
+      "where": "src/routes/middlewares.fud",
+      "at": 25
+    },
+    "231d641b": {
+      "source": "Dos funciones: <0>login</0> pone la cookie, y <1>secret</1> solo responde a quien tiene sesión, porque lleva <2>use auth</2> debajo:",
+      "translation": "Dos funciones: <0>login</0> pone la cookie, y <1>secret</1> solo responde a quien tiene sesión, porque lleva <2>use auth</2> debajo:",
+      "where": "src/routes/middlewares.fud",
+      "at": 26
+    },
+    "cc9205e1": {
+      "source": "<0>setCookie</0>, de <1>@fudic/http</1>, escribe la cookie en la respuesta. El handler de <2>secret</2> lee el usuario que dejó el middleware:",
+      "translation": "<0>setCookie</0>, de <1>@fudic/http</1>, escribe la cookie en la respuesta. El handler de <2>secret</2> lee el usuario que dejó el middleware:",
+      "where": "src/routes/middlewares.fud",
+      "at": 27
+    },
+    "2e8f222c": {
+      "source": "La página tiene un botón para cada una. El secreto se lee con una tarea, que pinta su valor o su error:",
+      "translation": "La página tiene un botón para cada una. El secreto se lee con una tarea, que pinta su valor o su error:",
+      "where": "src/routes/middlewares.fud",
+      "at": 28
+    },
+    "189ae56d": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>. Pulsa <2>Read the secret</2>: la petición responde <3>401</3> y sale «Sign in first.», el mensaje del middleware. El handler de <4>secret</4> no ha llegado a ejecutarse. Pulsa <5>Sign in as Ana</5> y después otra vez <6>Read the secret</6>: «The code is 42, Ana.».",
+      "translation": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>. Pulsa <2>Read the secret</2>: la petición responde <3>401</3> y sale «Sign in first.», el mensaje del middleware. El handler de <4>secret</4> no ha llegado a ejecutarse. Pulsa <5>Sign in as Ana</5> y después otra vez <6>Read the secret</6>: «The code is 42, Ana.».",
+      "where": "src/routes/middlewares.fud",
+      "at": 29
+    },
+    "907fd96c": {
+      "source": "En la pestaña Aplicación de las herramientas del navegador verás la cookie <0>session</0> con <1>HttpOnly</1> y <2>SameSite=Lax</2>: el JavaScript de la página no la puede leer, y el navegador la manda solo en cada llamada.",
+      "translation": "En la pestaña Aplicación de las herramientas del navegador verás la cookie <0>session</0> con <1>HttpOnly</1> y <2>SameSite=Lax</2>: el JavaScript de la página no la puede leer, y el navegador la manda solo en cada llamada.",
+      "where": "src/routes/middlewares.fud",
+      "at": 30
+    },
+    "a575d220": {
+      "source": "4. <0>ctx.user</0>, con su tipo",
+      "translation": "4. <0>ctx.user</0>, con su tipo",
+      "where": "src/routes/middlewares.fud",
+      "at": 31
+    },
+    "7bd86cee": {
+      "source": "Solo las funciones con <0>use auth</0> ven <1>ctx.user</1>. Quita esa línea de <2>secret</2> y guarda:",
+      "translation": "Solo las funciones con <0>use auth</0> ven <1>ctx.user</1>. Quita esa línea de <2>secret</2> y guarda:",
+      "where": "src/routes/middlewares.fud",
+      "at": 32
+    },
+    "d4641db6": {
+      "source": "Así no se puede leer el usuario en una función que nadie protege. Vuelve a poner <0>use auth</0>.",
+      "translation": "Así no se puede leer el usuario en una función que nadie protege. Vuelve a poner <0>use auth</0>.",
+      "where": "src/routes/middlewares.fud",
+      "at": 33
+    },
+    "80eb401f": {
+      "source": "Si casi todas las funciones de un fichero necesitan sesión, ponlo una vez en la cadena del fichero, con <0>chain</0>, y quítaselo a la que no la necesita con <1>skip</1>:",
+      "translation": "Si casi todas las funciones de un fichero necesitan sesión, ponlo una vez en la cadena del fichero, con <0>chain</0>, y quítaselo a la que no la necesita con <1>skip</1>:",
+      "where": "src/routes/middlewares.fud",
+      "at": 34
+    },
+    "19326b04": {
+      "source": "Recarga la página y repite: el mismo <0>401</0>, el login y el secreto. Ahora quita <1>skip auth</1> del login. Al pulsar <2>Sign in as Ana</2>, el login también responde <3>401</3>: sin sesión no se puede pedir la sesión. Vuelve a ponerlo. Todo funciona igual tras <4>npx fudic build</4> y <5>npx fudic preview</5>.",
+      "translation": "Recarga la página y repite: el mismo <0>401</0>, el login y el secreto. Ahora quita <1>skip auth</1> del login. Al pulsar <2>Sign in as Ana</2>, el login también responde <3>401</3>: sin sesión no se puede pedir la sesión. Vuelve a ponerlo. Todo funciona igual tras <4>npx fudic build</4> y <5>npx fudic preview</5>.",
+      "where": "src/routes/middlewares.fud",
+      "at": 35
+    },
+    "1b662967": {
+      "source": "Una llamada pasa primero por la cadena global (<0>csrf</0>), luego por la del fichero (<1>auth</1>) y al final por la de la función. Las mitades de cliente, los parámetros y los otros middlewares de Fudic están en <2>Middlewares y cadena</2>, y la cookie de sesión, en <3>Sesión y cookies</3>.",
+      "translation": "Una llamada pasa primero por la cadena global (<0>csrf</0>), luego por la del fichero (<1>auth</1>) y al final por la de la función. Las mitades de cliente, los parámetros y los otros middlewares de Fudic están en <2>Middlewares y cadena</2>, y la cookie de sesión, en <3>Sesión y cookies</3>.",
+      "where": "src/routes/middlewares.fud",
+      "at": 36
+    },
+    "ae57ffdd": {
+      "source": "El proyecto terminado está en <0>la solución de Un middleware de login, en GitHub</0>. Compara tu <1>auth.fudapi</1>, tu <2>src/server/middlewares/auth.ts</2> y tu <3>index.fudapi</3> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Un middleware de login, en GitHub</0>. Compara tu <1>auth.fudapi</1>, tu <2>src/server/middlewares/auth.ts</2> y tu <3>index.fudapi</3> con los suyos.",
+      "where": "src/routes/middlewares.fud",
+      "at": 37
+    },
+    "bd13288e": {
+      "source": "Tipos compartidos",
+      "translation": "Tipos compartidos",
+      "where": "src/routes/middlewares.fud",
+      "at": 38
+    },
+    "8ffdde98": {
+      "source": "Los pipes de Fudic, y uno propio",
+      "translation": "Los pipes de Fudic, y uno propio",
+      "where": "src/routes/middlewares.fud",
+      "at": 39
+    }
+  }
+}

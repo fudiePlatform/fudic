@@ -1,0 +1,262 @@
+{
+  "routes/connect.fud": {
+    "76758c59": {
+      "source": "Desde un agente · Fudic",
+      "translation": "Desde un agente · Fudic",
+      "where": "src/routes/connect.fud",
+      "at": 0
+    },
+    "163d5222": {
+      "source": "Cómo conectar el MCP de Fudic a tu agente: Claude Code, VS Code con Copilot, Cursor, Antigravity, Windsurf, Codex, Gemini CLI o cualquier cliente que arranque un servidor MCP por stdio. El fichero de cada uno y cómo comprobar que está conectado.",
+      "translation": "Cómo conectar el MCP de Fudic a tu agente: Claude Code, VS Code con Copilot, Cursor, Antigravity, Windsurf, Codex, Gemini CLI o cualquier cliente que arranque un servidor MCP por stdio. El fichero de cada uno y cómo comprobar que está conectado.",
+      "where": "src/routes/connect.fud",
+      "at": 1
+    },
+    "5574ef01": {
+      "source": "El fichero de cada agente para arrancar el MCP de Fudic, y cómo comprobar que está conectado.",
+      "translation": "El fichero de cada agente para arrancar el MCP de Fudic, y cómo comprobar que está conectado.",
+      "where": "src/routes/connect.fud",
+      "at": 2
+    },
+    "6f6bab91": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/connect.fud",
+      "at": 3
+    },
+    "e151ecdb": {
+      "source": "El fichero de tu agente",
+      "translation": "El fichero de tu agente",
+      "where": "src/routes/connect.fud",
+      "at": 4
+    },
+    "b653e112": {
+      "source": "Comprobar que está conectado",
+      "translation": "Comprobar que está conectado",
+      "where": "src/routes/connect.fud",
+      "at": 5
+    },
+    "80e3d7cf": {
+      "source": "Claude Code",
+      "translation": "Claude Code",
+      "where": "src/routes/connect.fud",
+      "at": 6
+    },
+    "c7b6ce6d": {
+      "source": "VS Code",
+      "translation": "VS Code",
+      "where": "src/routes/connect.fud",
+      "at": 7
+    },
+    "0be07a90": {
+      "source": "Cursor",
+      "translation": "Cursor",
+      "where": "src/routes/connect.fud",
+      "at": 8
+    },
+    "c2483528": {
+      "source": "Antigravity",
+      "translation": "Antigravity",
+      "where": "src/routes/connect.fud",
+      "at": 9
+    },
+    "058f482e": {
+      "source": "Windsurf",
+      "translation": "Windsurf",
+      "where": "src/routes/connect.fud",
+      "at": 10
+    },
+    "ded7c8dd": {
+      "source": "Codex",
+      "translation": "Codex",
+      "where": "src/routes/connect.fud",
+      "at": 11
+    },
+    "d3a56ba4": {
+      "source": "Gemini CLI",
+      "translation": "Gemini CLI",
+      "where": "src/routes/connect.fud",
+      "at": 12
+    },
+    "06cb23a0": {
+      "source": "Un solo agente",
+      "translation": "Un solo agente",
+      "where": "src/routes/connect.fud",
+      "at": 13
+    },
+    "d264561e": {
+      "source": "Otros clientes",
+      "translation": "Otros clientes",
+      "where": "src/routes/connect.fud",
+      "at": 14
+    },
+    "bf9ecbd1": {
+      "source": "El estándar",
+      "translation": "El estándar",
+      "where": "src/routes/connect.fud",
+      "at": 15
+    },
+    "1660cfb4": {
+      "source": "Desde un agente",
+      "translation": "Desde un agente",
+      "where": "src/routes/connect.fud",
+      "at": 16
+    },
+    "d6bfd9d1": {
+      "source": "Tu agente arranca el MCP de Fudic como un programa más del proyecto, <0>pnpm exec fudic-mcp</0>, en la carpeta del proyecto. <1><2>fudic new</2></1> lo deja configurado para Claude Code. Cualquier otro agente necesita su propio fichero, y esta página da el de cada uno.",
+      "translation": "Tu agente arranca el MCP de Fudic como un programa más del proyecto, <0>pnpm exec fudic-mcp</0>, en la carpeta del proyecto. <1><2>fudic new</2></1> lo deja configurado para Claude Code. Cualquier otro agente necesita su propio fichero, y esta página da el de cada uno.",
+      "where": "src/routes/connect.fud",
+      "at": 17
+    },
+    "99ae1075": {
+      "source": "<0><1>fudic add agent</1></0> escribe el fichero del agente que nombras, en la raíz del proyecto, junto al <2>AGENTS.md</2>:",
+      "translation": "<0><1>fudic add agent</1></0> escribe el fichero del agente que nombras, en la raíz del proyecto, junto al <2>AGENTS.md</2>:",
+      "where": "src/routes/connect.fud",
+      "at": 18
+    },
+    "710a46ad": {
+      "source": "Los nombres son <0>claude</0>, <1>vscode</1>, <2>cursor</2>, <3>windsurf</3>, <4>antigravity</4>, <5>gemini</5> y <6>codex</6>. Si el fichero ya existe, conserva los demás servidores que tenga y solo añade el de Fudic. También actualiza la línea de <7>AGENTS.md</7> que dice dónde está configurado el MCP. Abajo está lo que escribe para cada agente, por si prefieres hacerlo a mano.",
+      "translation": "Los nombres son <0>claude</0>, <1>vscode</1>, <2>cursor</2>, <3>windsurf</3>, <4>antigravity</4>, <5>gemini</5> y <6>codex</6>. Si el fichero ya existe, conserva los demás servidores que tenga y solo añade el de Fudic. También actualiza la línea de <7>AGENTS.md</7> que dice dónde está configurado el MCP. Abajo está lo que escribe para cada agente, por si prefieres hacerlo a mano.",
+      "where": "src/routes/connect.fud",
+      "at": 19
+    },
+    "9a273c36": {
+      "source": "Pídele al agente: «Llama a <0>fudic_status</0>». Si responde con el nombre de tu proyecto, el MCP está conectado y arrancó en la carpeta correcta:",
+      "translation": "Pídele al agente: «Llama a <0>fudic_status</0>». Si responde con el nombre de tu proyecto, el MCP está conectado y arrancó en la carpeta correcta:",
+      "where": "src/routes/connect.fud",
+      "at": 20
+    },
+    "6c353df3": {
+      "source": "Si el agente no encuentra la herramienta, el servidor no ha arrancado. El panel de servidores de cada agente, que se nombra abajo, dice por qué.",
+      "translation": "Si el agente no encuentra la herramienta, el servidor no ha arrancado. El panel de servidores de cada agente, que se nombra abajo, dice por qué.",
+      "where": "src/routes/connect.fud",
+      "at": 21
+    },
+    "d0ba4220": {
+      "source": "Claude Code lee el <0>.mcp.json</0> que deja <1>fudic new</1>. Si lo borraste, <2>fudic add agent claude</2> lo vuelve a escribir:",
+      "translation": "Claude Code lee el <0>.mcp.json</0> que deja <1>fudic new</1>. Si lo borraste, <2>fudic add agent claude</2> lo vuelve a escribir:",
+      "where": "src/routes/connect.fud",
+      "at": 22
+    },
+    "e10b9bbc": {
+      "source": "Abre <0>claude</0> en la raíz del proyecto. La primera vez te pide que apruebes el servidor, y después <1>/mcp</1> lo lista como conectado.",
+      "translation": "Abre <0>claude</0> en la raíz del proyecto. La primera vez te pide que apruebes el servidor, y después <1>/mcp</1> lo lista como conectado.",
+      "where": "src/routes/connect.fud",
+      "at": 23
+    },
+    "0fad58a2": {
+      "source": "Copilot lee el mismo <0>.mcp.json</0> si activas el ajuste experimental <1>chat.mcp.workspaceRootConfig.enabled</1>. Sin ese ajuste, el servidor va en <2>.vscode/mcp.json</2>, que escribe <3>fudic add agent vscode</3>:",
+      "translation": "Copilot lee el mismo <0>.mcp.json</0> si activas el ajuste experimental <1>chat.mcp.workspaceRootConfig.enabled</1>. Sin ese ajuste, el servidor va en <2>.vscode/mcp.json</2>, que escribe <3>fudic add agent vscode</3>:",
+      "where": "src/routes/connect.fud",
+      "at": 24
+    },
+    "bc57d977": {
+      "source": "La orden <0>MCP: List Servers</0> de la paleta de comandos enseña su estado.",
+      "translation": "La orden <0>MCP: List Servers</0> de la paleta de comandos enseña su estado.",
+      "where": "src/routes/connect.fud",
+      "at": 25
+    },
+    "372b8898": {
+      "source": "<0>fudic add agent cursor</0> escribe <1>.cursor/mcp.json</1>:",
+      "translation": "<0>fudic add agent cursor</0> escribe <1>.cursor/mcp.json</1>:",
+      "where": "src/routes/connect.fud",
+      "at": 26
+    },
+    "d85dc2f8": {
+      "source": "El servidor se activa en <0>Customize</0>, en la barra lateral. Si no conecta, el canal <1>MCP Logs</1> del panel <2>Output</2> dice por qué.",
+      "translation": "El servidor se activa en <0>Customize</0>, en la barra lateral. Si no conecta, el canal <1>MCP Logs</1> del panel <2>Output</2> dice por qué.",
+      "where": "src/routes/connect.fud",
+      "at": 27
+    },
+    "e686e5f3": {
+      "source": "<0>fudic add agent antigravity</0> escribe <1>.agents/mcp_config.json</1>. <2>cwd</2> es la carpeta en la que arranca el servidor, y en ella va la ruta completa de tu proyecto en tu máquina:",
+      "translation": "<0>fudic add agent antigravity</0> escribe <1>.agents/mcp_config.json</1>. <2>cwd</2> es la carpeta en la que arranca el servidor, y en ella va la ruta completa de tu proyecto en tu máquina:",
+      "where": "src/routes/connect.fud",
+      "at": 28
+    },
+    "5f3dc94b": {
+      "source": "En el editor, el fichero se abre desde el menú «…» del panel del agente, en <0>MCP Servers</0> y luego <1>Manage MCP Servers</1>. En la terminal, <2>/mcp</2> enseña el estado de cada servidor. Desde junio de 2026, Antigravity CLI sustituye a Gemini CLI en las cuentas gratuitas, con este mismo fichero.",
+      "translation": "En el editor, el fichero se abre desde el menú «…» del panel del agente, en <0>MCP Servers</0> y luego <1>Manage MCP Servers</1>. En la terminal, <2>/mcp</2> enseña el estado de cada servidor. Desde junio de 2026, Antigravity CLI sustituye a Gemini CLI en las cuentas gratuitas, con este mismo fichero.",
+      "where": "src/routes/connect.fud",
+      "at": 29
+    },
+    "87e0db09": {
+      "source": "Windsurf se documenta hoy como Devin Desktop. <0>fudic add agent windsurf</0> escribe <1>.devin/mcp_config.json</1>:",
+      "translation": "Windsurf se documenta hoy como Devin Desktop. <0>fudic add agent windsurf</0> escribe <1>.devin/mcp_config.json</1>:",
+      "where": "src/routes/connect.fud",
+      "at": 30
+    },
+    "7cd4388b": {
+      "source": "Los servidores se listan en <0>Customize</0>, dentro de <1>MCPs</1>. Después de añadir uno, pulsa el botón de refrescar.",
+      "translation": "Los servidores se listan en <0>Customize</0>, dentro de <1>MCPs</1>. Después de añadir uno, pulsa el botón de refrescar.",
+      "where": "src/routes/connect.fud",
+      "at": 31
+    },
+    "21da7d3e": {
+      "source": "Codex usa un fichero TOML, <0>~/.codex/config.toml</0> o el <1>.codex/config.toml</1> de un proyecto de confianza. <2>fudic add agent codex</2> escribe el del proyecto. En <3>cwd</3>, la carpeta en la que arranca el servidor, va la ruta completa de tu proyecto en tu máquina:",
+      "translation": "Codex usa un fichero TOML, <0>~/.codex/config.toml</0> o el <1>.codex/config.toml</1> de un proyecto de confianza. <2>fudic add agent codex</2> escribe el del proyecto. En <3>cwd</3>, la carpeta en la que arranca el servidor, va la ruta completa de tu proyecto en tu máquina:",
+      "where": "src/routes/connect.fud",
+      "at": 32
+    },
+    "9c38c853": {
+      "source": "<0>codex mcp list</0> en la terminal, o <1>/mcp</1> en una sesión, enseña los servidores.",
+      "translation": "<0>codex mcp list</0> en la terminal, o <1>/mcp</1> en una sesión, enseña los servidores.",
+      "where": "src/routes/connect.fud",
+      "at": 33
+    },
+    "f02a6b17": {
+      "source": "<0>fudic add agent gemini</0> escribe <1>.gemini/settings.json</1>, también con la ruta del proyecto en <2>cwd</2>:",
+      "translation": "<0>fudic add agent gemini</0> escribe <1>.gemini/settings.json</1>, también con la ruta del proyecto en <2>cwd</2>:",
+      "where": "src/routes/connect.fud",
+      "at": 34
+    },
+    "434db8d5": {
+      "source": "<0>/mcp</0> en una sesión, o <1>gemini mcp list</1> en la terminal, enseña los servidores. En una carpeta que Gemini CLI no considera de confianza, el servidor sale desconectado hasta que ejecutas <2>gemini trust</2>.",
+      "translation": "<0>/mcp</0> en una sesión, o <1>gemini mcp list</1> en la terminal, enseña los servidores. En una carpeta que Gemini CLI no considera de confianza, el servidor sale desconectado hasta que ejecutas <2>gemini trust</2>.",
+      "where": "src/routes/connect.fud",
+      "at": 35
+    },
+    "dde106ad": {
+      "source": "Como <0>fudic new</0> configura Claude Code sin preguntar, al añadir otro agente la CLI te avisa de que Claude Code también arranca el MCP:",
+      "translation": "Como <0>fudic new</0> configura Claude Code sin preguntar, al añadir otro agente la CLI te avisa de que Claude Code también arranca el MCP:",
+      "where": "src/routes/connect.fud",
+      "at": 36
+    },
+    "95d54546": {
+      "source": "Con <0>--only</0>, quita el servidor de Fudic de los ficheros de los demás agentes. Un fichero que se queda vacío se borra, y también el <1>CLAUDE.md</1> que escribió <2>fudic new</2>. Si un fichero tiene otros servidores, esos se quedan.",
+      "translation": "Con <0>--only</0>, quita el servidor de Fudic de los ficheros de los demás agentes. Un fichero que se queda vacío se borra, y también el <1>CLAUDE.md</1> que escribió <2>fudic new</2>. Si un fichero tiene otros servidores, esos se quedan.",
+      "where": "src/routes/connect.fud",
+      "at": 37
+    },
+    "5ba8f398": {
+      "source": "Cualquier cliente que arranque un servidor MCP local sirve. Necesita el comando <0>pnpm</0>, los argumentos <1>exec fudic-mcp</1> y la carpeta del proyecto como carpeta de trabajo.",
+      "translation": "Cualquier cliente que arranque un servidor MCP local sirve. Necesita el comando <0>pnpm</0>, los argumentos <1>exec fudic-mcp</1> y la carpeta del proyecto como carpeta de trabajo.",
+      "where": "src/routes/connect.fud",
+      "at": 38
+    },
+    "19e4d9bd": {
+      "source": "<0>Transports</0>: cómo habla un agente con un servidor MCP local.",
+      "translation": "<0>Transports</0>: cómo habla un agente con un servidor MCP local.",
+      "where": "src/routes/connect.fud",
+      "at": 39
+    },
+    "4538ecb6": {
+      "source": "La documentación de cada agente, comprobada en noviembre de 2026: <0>Claude Code</0>, <1>VS Code</1>, <2>Cursor</2>, <3>Antigravity</3>, <4>Windsurf</4>, <5>Codex</5> y <6>Gemini CLI</6>. Si un formato cambia, manda la suya.",
+      "translation": "La documentación de cada agente, comprobada en noviembre de 2026: <0>Claude Code</0>, <1>VS Code</1>, <2>Cursor</2>, <3>Antigravity</3>, <4>Windsurf</4>, <5>Codex</5> y <6>Gemini CLI</6>. Si un formato cambia, manda la suya.",
+      "where": "src/routes/connect.fud",
+      "at": 40
+    },
+    "edcbcd00": {
+      "source": "Una conversación de principio a fin",
+      "translation": "Una conversación de principio a fin",
+      "where": "src/routes/connect.fud",
+      "at": 41
+    },
+    "b6c4ed53": {
+      "source": "Desde un chat",
+      "translation": "Desde un chat",
+      "where": "src/routes/connect.fud",
+      "at": 42
+    }
+  }
+}

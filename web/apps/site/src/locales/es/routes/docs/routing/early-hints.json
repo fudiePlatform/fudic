@@ -72,65 +72,71 @@
       "where": "src/routes/docs/routing/early-hints.fud",
       "at": 11
     },
-    "73d891e0": {
-      "source": "Link: </assets/tokens-BqSaBSRF.css>; rel=preload; as=style,\n      </fudic-boot-b0dcce6d.js>; rel=modulepreload",
-      "translation": "Link: </assets/tokens-BqSaBSRF.css>; rel=preload; as=style,\n      </fudic-boot-b0dcce6d.js>; rel=modulepreload",
-      "where": "src/routes/docs/routing/early-hints.fud",
-      "at": 12
-    },
     "b0330121": {
       "source": "Como se calculan en el build, el servidor no tiene que pintar la página para saberlas.",
       "translation": "Como se calculan en el build, el servidor no tiene que pintar la página para saberlas.",
       "where": "src/routes/docs/routing/early-hints.fud",
-      "at": 13
+      "at": 12
     },
     "629f4247": {
       "source": "La cabecera <0>Link</0>, siempre, en la respuesta de cada página.",
       "translation": "La cabecera <0>Link</0>, siempre, en la respuesta de cada página.",
       "where": "src/routes/docs/routing/early-hints.fud",
-      "at": 14
+      "at": 13
     },
     "b26ed728": {
       "source": "El <0>103</0>, en una navegación por HTTP/2 o superior. Un navegador que no lo entiende lo ignora.",
       "translation": "El <0>103</0>, en una navegación por HTTP/2 o superior. Un navegador que no lo entiende lo ignora.",
       "where": "src/routes/docs/routing/early-hints.fud",
-      "at": 15
+      "at": 14
     },
     "23e07561": {
       "source": "La <0>página de error</0> tiene sus propias pistas: un <1>404</1> también llega con su CSS precargado.",
       "translation": "La <0>página de error</0> tiene sus propias pistas: un <1>404</1> también llega con su CSS precargado.",
       "where": "src/routes/docs/routing/early-hints.fud",
-      "at": 16
+      "at": 15
     },
     "79df2354": {
       "source": "Solo las páginas llevan pistas, no las funciones de servidor ni los ficheros estáticos. El <0>103</0> lleva también la política de seguridad de la página.",
       "translation": "Solo las páginas llevan pistas, no las funciones de servidor ni los ficheros estáticos. El <0>103</0> lleva también la política de seguridad de la página.",
       "where": "src/routes/docs/routing/early-hints.fud",
-      "at": 17
+      "at": 16
     },
     "6678f0eb": {
       "source": "Para verlo, sirve la app por HTTP/2 con <0><1>fudic preview --https</1></0> y mira la pestaña Network de las herramientas del navegador: el CSS y el JavaScript salen con iniciador <2>early-hints</2>.",
       "translation": "Para verlo, sirve la app por HTTP/2 con <0><1>fudic preview --https</1></0> y mira la pestaña Network de las herramientas del navegador: el CSS y el JavaScript salen con iniciador <2>early-hints</2>.",
       "where": "src/routes/docs/routing/early-hints.fud",
-      "at": 18
+      "at": 17
     },
     "0c5083b1": {
       "source": "Las early hints están activadas por defecto, porque no cuestan nada a la página. Se apagan en <0>fudic.json</0> con <1>\"earlyHints\": false</1>.",
       "translation": "Las early hints están activadas por defecto, porque no cuestan nada a la página. Se apagan en <0>fudic.json</0> con <1>\"earlyHints\": false</1>.",
       "where": "src/routes/docs/routing/early-hints.fud",
-      "at": 19
+      "at": 18
     },
     "1ac4900e": {
       "source": "<0><1>103 Early Hints</1></0> y la cabecera <2><3>Link</3></2>.",
       "translation": "<0><1>103 Early Hints</1></0> y la cabecera <2><3>Link</3></2>.",
       "where": "src/routes/docs/routing/early-hints.fud",
-      "at": 20
+      "at": 19
     },
     "f820e825": {
       "source": "<0><1>rel=preload</1></0> y <2><3>rel=modulepreload</3></2>: lo que pide cada pista.",
       "translation": "<0><1>rel=preload</1></0> y <2><3>rel=modulepreload</3></2>: lo que pide cada pista.",
       "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 20
+    },
+    "df17d234": {
+      "source": "La página de error",
+      "translation": "La página de error",
+      "where": "src/routes/docs/routing/early-hints.fud",
       "at": 21
+    },
+    "a0f7dddf": {
+      "source": "El formulario",
+      "translation": "El formulario",
+      "where": "src/routes/docs/routing/early-hints.fud",
+      "at": 22
     }
   }
 }

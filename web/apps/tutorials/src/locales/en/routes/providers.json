@@ -1,0 +1,214 @@
+{
+  "routes/providers.fud": {
+    "350082e6": {
+      "source": "Un servicio compartido por quien no se ve · Tutoriales de Fudic",
+      "translation": "A service shared by an owner you never see · Fudic tutorials",
+      "where": "src/routes/providers.fud",
+      "at": 0
+    },
+    "4a804379": {
+      "source": "Haz que un componente de Fudic provea un carrito con provide() a los suyos, pon dos en la página, cada uno con su carrito, y comprueba que el dueño no descarga su código.",
+      "translation": "Make a Fudic component provide a cart to its own with provide(), put two on the page, each with its own cart, and check that the owner doesn''t download its code.",
+      "where": "src/routes/providers.fud",
+      "at": 1
+    },
+    "3aa55126": {
+      "source": "Dos tiendas en la misma página, cada una con su carrito, y un dueño que no se hidrata.",
+      "translation": "Two shops on the same page, each with its own cart, and an owner that doesn''t hydrate.",
+      "where": "src/routes/providers.fud",
+      "at": 2
+    },
+    "0fa230ef": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/providers.fud",
+      "at": 3
+    },
+    "b6fc6aac": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/providers.fud",
+      "at": 4
+    },
+    "4076b576": {
+      "source": "1. Crea la app y sus piezas",
+      "translation": "1. Create the app and its pieces",
+      "where": "src/routes/providers.fud",
+      "at": 5
+    },
+    "c8625d22": {
+      "source": "2. El producto pide el carrito",
+      "translation": "2. The product asks for the cart",
+      "where": "src/routes/providers.fud",
+      "at": 6
+    },
+    "9f045867": {
+      "source": "3. La tienda lo provee",
+      "translation": "3. The shop provides it",
+      "where": "src/routes/providers.fud",
+      "at": 7
+    },
+    "c6bc32c1": {
+      "source": "4. El dueño no se hidrata",
+      "translation": "4. The owner doesn''t hydrate",
+      "where": "src/routes/providers.fud",
+      "at": 8
+    },
+    "227f31f6": {
+      "source": "5. Proveerlo dos veces",
+      "translation": "5. Providing it twice",
+      "where": "src/routes/providers.fud",
+      "at": 9
+    },
+    "ccaa30af": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/providers.fud",
+      "at": 10
+    },
+    "b71e5fbd": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/providers.fud",
+      "at": 11
+    },
+    "9f6660f7": {
+      "source": "Inyección de dependencias",
+      "translation": "Dependency injection",
+      "where": "src/routes/providers.fud",
+      "at": 12
+    },
+    "34e093f0": {
+      "source": "Un servicio compartido por quien no se ve",
+      "translation": "A service shared by an owner you never see",
+      "where": "src/routes/providers.fud",
+      "at": 13
+    },
+    "35f86939": {
+      "source": "Pones dos tiendas en la misma página, la compra y la lista de deseos, y cada una da su propio carrito a los productos que tiene dentro.",
+      "translation": "You put two shops on the same page, the shopping cart and the wish list, and each one gives its own cart to the products inside it.",
+      "where": "src/routes/providers.fud",
+      "at": 14
+    },
+    "106ec163": {
+      "source": "Proveer un servicio desde un componente con <0>provide()</0>, para él y los que tiene debajo.",
+      "translation": "Provide a service from a component with <0>provide()</0>, for itself and the components below it.",
+      "where": "src/routes/providers.fud",
+      "at": 15
+    },
+    "1821cee4": {
+      "source": "Ver que cada dueño tiene su instancia, y que el dueño no se hidrata.",
+      "translation": "See that each owner has its own instance, and that the owner doesn''t hydrate.",
+      "where": "src/routes/providers.fud",
+      "at": 16
+    },
+    "7bcae57b": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Un servicio para toda la página, con <0>Service</0>, está en <1>Un servicio inyectado</1>.",
+      "translation": "You need Node.js 22.12 or later and pnpm. A page-wide service, with <0>Service</0>, is covered in <1>An injected service</1>.",
+      "where": "src/routes/providers.fud",
+      "at": 17
+    },
+    "3f21ba63": {
+      "source": "Esta vez el carrito no es de toda la página: lo provee un componente. Pídelo con <0>--provided</0>, y genera la tienda, enlazada desde la página de inicio, y el producto:",
+      "translation": "This time the cart isn''t page-wide: a component provides it. Ask for that with <0>--provided</0>, and it generates the shop, linked from the home page, and the product:",
+      "where": "src/routes/providers.fud",
+      "at": 18
+    },
+    "10fdad74": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. El producto va sin test ni criterios propios: solo tiene carrito dentro de una tienda, y el test de la tienda ya lo monta dentro.",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. The product comes without its own test or criteria: it only has a cart inside a shop, and the shop''s test already mounts it inside.",
+      "where": "src/routes/providers.fud",
+      "at": 19
+    },
+    "c3113f9f": {
+      "source": "El servicio sale sin <0>Service(Cart)</0>: nadie lo registra para toda la página. Dale una lista de productos en un signal y un método que añade uno:",
+      "translation": "The service comes without <0>Service(Cart)</0>: nobody registers it page-wide. Give it a list of products in a signal and a method that adds one:",
+      "where": "src/routes/providers.fud",
+      "at": 20
+    },
+    "e0b832d4": {
+      "source": "El producto no sabe quién le da el carrito: lo pide con <0>inject(Cart)</0>, como si fuera de toda la página.",
+      "translation": "The product doesn''t know who gives it the cart: it asks for it with <0>inject(Cart)</0>, as if it were page-wide.",
+      "where": "src/routes/providers.fud",
+      "at": 21
+    },
+    "8ca17d14": {
+      "source": "La tienda hace <0>provide(Cart, …)</0> con la función que crea el carrito. Así es la dueña del carrito para todo lo que tiene dentro:",
+      "translation": "The shop calls <0>provide(Cart, …)</0> with the function that creates the cart. That makes it the cart''s owner for everything inside it:",
+      "where": "src/routes/providers.fud",
+      "at": 22
+    },
+    "0b636463": {
+      "source": "Pon dos tiendas en la página:",
+      "translation": "Put two shops on the page:",
+      "where": "src/routes/providers.fud",
+      "at": 23
+    },
+    "fd882b2a": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>. En Shopping cart, pulsa <2>Add</2> en los dos productos. Después, en Wish list, pulsa <3>Add</3> en Green tea:",
+      "translation": "Start <0>npx fudic dev</0> and open <1>http://localhost:5173/</1>. In Shopping cart, click <2>Add</2> on both products. Then, in Wish list, click <3>Add</3> on Green tea:",
+      "where": "src/routes/providers.fud",
+      "at": 24
+    },
+    "10c00367": {
+      "source": "Los dos productos de Shopping cart comparten un carrito, y los de Wish list tienen otro, que empezó en 0. <0>inject(Cart)</0> sube desde el producto y se queda con el dueño más cercano, su tienda. La instancia se crea la primera vez que alguien la pide.",
+      "translation": "The two products in Shopping cart share one cart, and those in Wish list have another, which started at 0. <0>inject(Cart)</0> climbs up from the product and takes the nearest owner, its shop. The instance is created the first time someone asks for it.",
+      "where": "src/routes/providers.fud",
+      "at": 25
+    },
+    "198e31b7": {
+      "source": "La tienda provee pero no inyecta nada, ni tiene eventos ni signals. Abre el código fuente con <0>Ctrl</0>+<1>U</1>. Cada producto lleva <2>data-fud-id</2>, porque se hidrata. La tienda lleva otra marca:",
+      "translation": "The shop provides but injects nothing, and has no events or signals. Open the page source with <0>Ctrl</0>+<1>U</1>. Each product carries <2>data-fud-id</2>, because it hydrates. The shop carries a different mark:",
+      "where": "src/routes/providers.fud",
+      "at": 26
+    },
+    "a882239d": {
+      "source": "Y al final de la página, un bloque que dice dónde vive cada carrito:",
+      "translation": "And at the end of the page, a block that says where each cart lives:",
+      "where": "src/routes/providers.fud",
+      "at": 27
+    },
+    "5c870741": {
+      "source": "El navegador no encuentra al dueño subiendo por el DOM, porque la tienda nunca ejecuta una línea allí. El servidor anota quién es dueño de quién, y el navegador reconstruye con esa nota un contenedor por tienda. Tras <0>npx fudic build</0> y <1>npx fudic preview</1>, la pestaña Red solo descarga de la tienda su fábrica, <2>h/myapp-shop.ioc-….js</2>, y el trozo que llama al <3>provide</3>, <4>myapp-shop-….js</4>. El componente, <5>h/myapp-shop-….js</5>, no se descarga nunca.",
+      "translation": "The browser doesn''t find the owner by walking up the DOM, because the shop never runs a line of code there. The server records who owns what, and the browser uses that record to rebuild one container per shop. After <0>npx fudic build</0> and <1>npx fudic preview</1>, the Network tab downloads only the shop''s factory, <2>h/myapp-shop.ioc-….js</2>, and the chunk that calls <3>provide</3>, <4>myapp-shop-….js</4>. The component itself, <5>h/myapp-shop-….js</5>, is never downloaded.",
+      "where": "src/routes/providers.fud",
+      "at": 28
+    },
+    "0acd00a5": {
+      "source": "Copia la línea del <0>provide</0> en la tienda, para que salga dos veces, y guarda. El editor subraya el <1>Cart</1> del segundo <2>provide</2>, y la terminal de <3>fudic dev</3> dice por qué:",
+      "translation": "Copy the <0>provide</0> line in the shop so that it appears twice, and save. The editor underlines the <1>Cart</1> in the second <2>provide</2>, and the <3>fudic dev</3> terminal says why:",
+      "where": "src/routes/providers.fud",
+      "at": 29
+    },
+    "31a6b959": {
+      "source": "La segunda reemplazaría a la primera, así que una de las dos funciones no se ejecutaría nunca. Si recargas, la página responde <0>500</0> con el mismo error. Borra la copia, y la terminal dice <1>the typecheck is clean again</1>.",
+      "translation": "The second would replace the first, so one of the two functions would never run. If you reload, the page responds with a <0>500</0> and the same error. Delete the copy, and the terminal says <1>the typecheck is clean again</1>.",
+      "where": "src/routes/providers.fud",
+      "at": 30
+    },
+    "516075e1": {
+      "source": "Un servicio de toda la página no puede pedir el carrito de una tienda: viviría más que ella. Esa regla y cómo se busca un servicio están en <0>Dueños y subárboles</0>.",
+      "translation": "A page-wide service can''t ask for a shop''s cart: it would outlive the shop. That rule and how a service is looked up are covered in <0>Owners and subtrees</0>.",
+      "where": "src/routes/providers.fud",
+      "at": 31
+    },
+    "722e9f70": {
+      "source": "El proyecto terminado está en <0>la solución de Un servicio compartido por quien no se ve, en GitHub</0>. Compara tu <1>myapp-shop.fud</1> y tu <2>myapp-product.fud</2> con los suyos.",
+      "translation": "The finished project is in <0>the solution to A service shared by an owner you never see on GitHub</0>. Compare your <1>myapp-shop.fud</1> and your <2>myapp-product.fud</2> with the ones in the solution.",
+      "where": "src/routes/providers.fud",
+      "at": 32
+    },
+    "5f719a4a": {
+      "source": "Un servicio inyectado",
+      "translation": "An injected service",
+      "where": "src/routes/providers.fud",
+      "at": 33
+    },
+    "100458fa": {
+      "source": "Proveedores en el servidor, por petición",
+      "translation": "Providers on the server, per request",
+      "where": "src/routes/providers.fud",
+      "at": 34
+    }
+  }
+}

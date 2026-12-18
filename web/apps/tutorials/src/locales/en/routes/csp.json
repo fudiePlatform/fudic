@@ -1,0 +1,268 @@
+{
+  "routes/csp.fud": {
+    "27329327": {
+      "source": "Es la de <0>page.headers</0>, donde dice <1>script-src ''self'' ''nonce-'{'nonce'}''' ''unsafe-inline''</1>. Cada parte aprueba una clase de script:",
+      "translation": "It is the one from <0>page.headers</0>, where it says <1>script-src ''self'' ''nonce-'{'nonce'}''' ''unsafe-inline''</1>. Each part approves one kind of script:",
+      "where": "src/routes/csp.fud",
+      "at": 20
+    },
+    "9ed11076": {
+      "source": "Content Security Policy · Tutoriales de Fudic",
+      "translation": "Content Security Policy · Fudic tutorials",
+      "where": "src/routes/csp.fud",
+      "at": 0
+    },
+    "049d320f": {
+      "source": "La Content Security Policy de una app de Fudic: los hashes de una página pintada en el build y su 304, un script tuyo que se ejecuta, uno colado que el navegador bloquea, y lo que dicen el build y el editor si quitas el nonce o debilitas la política.",
+      "translation": "The Content Security Policy of a Fudic app: the hashes of a page rendered at build time and its 304, a script of your own that runs, an injected one that the browser blocks, and what the build and the editor say if you remove the nonce or weaken the policy.",
+      "where": "src/routes/csp.fud",
+      "at": 1
+    },
+    "54e778a8": {
+      "source": "Solo se ejecutan los scripts que Fudic ha puesto en la página. Míralo en el navegador, y deja que el build vigile la política.",
+      "translation": "Only the scripts Fudic put on the page run. See it in the browser, and let the build watch over the policy.",
+      "where": "src/routes/csp.fud",
+      "at": 2
+    },
+    "ca4ed3f6": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/csp.fud",
+      "at": 3
+    },
+    "f933f030": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/csp.fud",
+      "at": 4
+    },
+    "a6b24df5": {
+      "source": "1. La CSP de la portada",
+      "translation": "1. The front page''s CSP",
+      "where": "src/routes/csp.fud",
+      "at": 5
+    },
+    "973eebc1": {
+      "source": "2. Un script tuyo",
+      "translation": "2. A script of your own",
+      "where": "src/routes/csp.fud",
+      "at": 6
+    },
+    "ef5a08ca": {
+      "source": "3. Un script colado",
+      "translation": "3. An injected script",
+      "where": "src/routes/csp.fud",
+      "at": 7
+    },
+    "284c1630": {
+      "source": "4. Si quitas el nonce",
+      "translation": "4. If you remove the nonce",
+      "where": "src/routes/csp.fud",
+      "at": 8
+    },
+    "6e0ecd4f": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/csp.fud",
+      "at": 9
+    },
+    "5de9b6b7": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/routes/csp.fud",
+      "at": 10
+    },
+    "c56ff523": {
+      "source": "Seguridad",
+      "translation": "Security",
+      "where": "src/routes/csp.fud",
+      "at": 11
+    },
+    "25749bbf": {
+      "source": "Content Security Policy",
+      "translation": "Content Security Policy",
+      "where": "src/routes/csp.fud",
+      "at": 12
+    },
+    "ac5bdfb4": {
+      "source": "Ves cómo Fudic avala ante la CSP los scripts que pone en la página, compruebas que el navegador bloquea uno colado y dejas que el build te avise cuando la política se rompe o se debilita.",
+      "translation": "You see how Fudic vouches to the CSP for the scripts it puts on the page, check that the browser blocks an injected one, and let the build warn you when the policy breaks or gets weaker.",
+      "where": "src/routes/csp.fud",
+      "at": 13
+    },
+    "24e683f0": {
+      "source": "Entender qué son el nonce y el hash, y cuándo usa Fudic cada uno.",
+      "translation": "Understand what the nonce and the hash are, and when Fudic uses each one.",
+      "where": "src/routes/csp.fud",
+      "at": 14
+    },
+    "e921260f": {
+      "source": "Cargar un script tuyo sin tocar la política.",
+      "translation": "Load a script of your own without touching the policy.",
+      "where": "src/routes/csp.fud",
+      "at": 15
+    },
+    "7dcfd04b": {
+      "source": "Reconocer los avisos del build y del editor sobre la CSP.",
+      "translation": "Recognize the build''s and the editor''s warnings about the CSP.",
+      "where": "src/routes/csp.fud",
+      "at": 16
+    },
+    "eeada50c": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm, <0>curl</0> y Chrome o Edge.",
+      "translation": "You need Node.js 22.12 or later, pnpm, <0>curl</0> and Chrome or Edge.",
+      "where": "src/routes/csp.fud",
+      "at": 17
+    },
+    "954fa847": {
+      "source": "<0>fudic dev</0> no manda la CSP, porque el cliente de Vite que recarga la página no lleva nonce. La política se prueba con el build y la preview, que la mandan igual que en producción:",
+      "translation": "<0>fudic dev</0> does not send the CSP, because the Vite client that reloads the page carries no nonce. You test the policy with the build and the preview, which send it just as production does:",
+      "where": "src/routes/csp.fud",
+      "at": 18
+    },
+    "3c7c0be0": {
+      "source": "Abre <0>http://localhost:4173/</0> y su código fuente con Ctrl+U. La portada se pinta en el build, así que sale terminada, con su CSP en un <1><meta></1> justo detrás de <2><meta charset></2>:",
+      "translation": "Open <0>http://localhost:4173/</0> and its source with Ctrl+U. The front page is rendered in the build, so it comes out finished, with its CSP in a <1><meta></1> right after <2><meta charset></2>:",
+      "where": "src/routes/csp.fud",
+      "at": 19
+    },
+    "8e7fd72f": {
+      "source": "<0><1>''self''</1> deja pasar los ficheros de tu propio origen.</0> El runtime se carga con un <2><script src></2> normal, y él y todo lo que importa son ficheros de tu app, así que entran por aquí.",
+      "translation": "<0><1>''self''</1> lets through the files from your own origin.</0> The runtime loads with a regular <2><script src></2>, and it and everything it imports are files of your app, so they get in through here.",
+      "where": "src/routes/csp.fud",
+      "at": 21
+    },
+    "5f2a7f91": {
+      "source": "<0><1>''nonce-'{'nonce'}'''</1> es para los scripts en línea</0>, los que llevan el código dentro del <2><script></2>. En una página terminada, Fudic lo rellena con el hash de cada uno que puso en ella. Aquí hay uno, que da sus hojas de estilo a los componentes en los navegadores que aún no entienden <3>shadowrootadoptedstylesheets</3>. El navegador calcula el hash de cada script en línea antes de ejecutarlo, y solo ejecuta los de la lista.",
+      "translation": "<0><1>''nonce-'{'nonce'}'''</1> is for inline scripts</0>, the ones that carry their code inside the <2><script></2>. In a finished page, Fudic fills it in with the hash of each one it put there. Here there is one, which gives components their stylesheets in browsers that do not yet understand <3>shadowrootadoptedstylesheets</3>. The browser computes the hash of each inline script before running it, and only runs the ones on the list.",
+      "where": "src/routes/csp.fud",
+      "at": 22
+    },
+    "c14c4c99": {
+      "source": "<0><1>''unsafe-inline''</1> es para los navegadores anteriores al nonce y a los hashes.</0> Los demás lo ignoran cuando hay un hash al lado.",
+      "translation": "<0><1>''unsafe-inline''</1> is for browsers that predate nonces and hashes.</0> All the others ignore it when there is a hash next to it.",
+      "where": "src/routes/csp.fud",
+      "at": 23
+    },
+    "c7dbb1dd": {
+      "source": "En otra terminal, pide la portada dos veces y quédate con la cabecera de la CSP y el <0>etag</0>:",
+      "translation": "In another terminal, request the front page twice and keep the CSP header and the <0>etag</0>:",
+      "where": "src/routes/csp.fud",
+      "at": 24
+    },
+    "02985326": {
+      "source": "La cabecera es una segunda política, corta. Lleva lo que frena un script colado, y <0>frame-ancestors</0>, que un <1><meta></1> no admite. El navegador cumple las dos, así que un script solo se ejecuta si lo dejan pasar ambas.",
+      "translation": "The header is a second, short policy. It carries what stops an injected script, and <0>frame-ancestors</0>, which a <1><meta></1> does not support. The browser enforces both, so a script only runs if both let it through.",
+      "where": "src/routes/csp.fud",
+      "at": 25
+    },
+    "db00296f": {
+      "source": "Las dos respuestas son iguales, así que la página lleva un <0>etag</0>. Pide la portada como un navegador que ya la tiene:",
+      "translation": "The two responses are identical, which is why the page carries an <0>etag</0>. Request the front page as a browser that already has it would:",
+      "where": "src/routes/csp.fud",
+      "at": 26
+    },
+    "d8464b1b": {
+      "source": "El servidor no la vuelve a mandar. Una página que se pinta en cada petición no puede llevar hashes, porque cambia en cada visita: lleva la CSP en la cabecera, con un nonce, un valor al azar distinto en cada respuesta. Lo cuenta <0>La CSP</0>.",
+      "translation": "The server does not send it again. A page that is rendered on every request cannot carry hashes, because it changes on every visit: it carries the CSP in the header, with a nonce, a random value that is different in every response. <0>The CSP</0> explains this.",
+      "where": "src/routes/csp.fud",
+      "at": 27
+    },
+    "8aa0d426": {
+      "source": "Para la preview con Ctrl+C. Crea un script tuyo en <0>public/</0>, la carpeta de los ficheros que se sirven tal cual:",
+      "translation": "Stop the preview with Ctrl+C. Create a script of your own in <0>public/</0>, the folder for files that are served as they are:",
+      "where": "src/routes/csp.fud",
+      "at": 28
+    },
+    "126f60cd": {
+      "source": "Cárgalo al final de la portada, después del último <0></div></0>:",
+      "translation": "Load it at the end of the front page, after the last <0></div></0>:",
+      "where": "src/routes/csp.fud",
+      "at": 29
+    },
+    "9efed7fa": {
+      "source": "Abre la portada con la consola de las herramientas de desarrollo abierta. Dice <0>hello.js ran</0>, y el código fuente enseña tu script tal como lo escribiste:",
+      "translation": "Open the front page with the developer tools console open. It says <0>hello.js ran</0>, and the page source shows your script just as you wrote it:",
+      "where": "src/routes/csp.fud",
+      "at": 30
+    },
+    "f83e1aaf": {
+      "source": "No has tocado la política. <0>hello.js</0> es un fichero de tu origen, así que <1>''self''</1> lo deja pasar, igual que al runtime. Un script de otro dominio no entra hasta que añadas su origen a <2>script-src</2>.",
+      "translation": "You have not touched the policy. <0>hello.js</0> is a file from your origin, so <1>''self''</1> lets it through, just like the runtime. A script from another domain does not get in until you add its origin to <2>script-src</2>.",
+      "where": "src/routes/csp.fud",
+      "at": 31
+    },
+    "ec991c90": {
+      "source": "Ahora haz de atacante. Con la preview en marcha, abre <0>dist/index.html</0>, el HTML que sirve, y añade un script justo antes de <1></body></1>:",
+      "translation": "Now play the attacker. With the preview running, open <0>dist/index.html</0>, the HTML it serves, and add a script right before <1></body></1>:",
+      "where": "src/routes/csp.fud",
+      "at": 32
+    },
+    "dd6c8780": {
+      "source": "Recarga la portada. La consola dice <0>hello.js ran</0>, pero el script colado no se ejecuta. Lo bloquean las dos políticas, el <1><meta></1> y la cabecera, así que el error sale dos veces:",
+      "translation": "Reload the front page. The console says <0>hello.js ran</0>, but the injected script does not run. Both policies block it, the <1><meta></1> and the header, so the error appears twice:",
+      "where": "src/routes/csp.fud",
+      "at": 33
+    },
+    "530a8c3e": {
+      "source": "El build no lo puso, así que Fudic no lo avala: su hash no está en la lista. Es lo que le pasaría a un script que alguien consiguiera meter en tu página. <0>''self''</0> tampoco lo salva, porque solo vale para ficheros, no para el código escrito dentro de un <1><script></1>. Y <2>''unsafe-inline''</2> no cuenta, como dice el propio Chrome, porque hay un hash.",
+      "translation": "The build did not put it there, so Fudic does not vouch for it: its hash is not on the list. This is what would happen to any script someone managed to get into your page. <0>''self''</0> does not save it either, because it only applies to files, not to code written inside a <1><script></1>. And <2>''unsafe-inline''</2> does not count, as Chrome itself says, because there is a hash.",
+      "where": "src/routes/csp.fud",
+      "at": 34
+    },
+    "9323685b": {
+      "source": "Para la preview. Quita <0>''nonce-'{'nonce'}'''</0> de <1>script-src</1> en <2>page.headers</2>:",
+      "translation": "Stop the preview. Remove <0>''nonce-'{'nonce'}'''</0> from <1>script-src</1> in <2>page.headers</2>:",
+      "where": "src/routes/csp.fud",
+      "at": 35
+    },
+    "0b5ec7f9": {
+      "source": "El build termina, pero avisa. Sin un hash al lado, el navegador ya no ignora <0>''unsafe-inline''</0>, que deja pasar cualquier script en línea. Repite el paso 3 y el script colado se ejecuta: la consola dice <1>injected</1>.",
+      "translation": "The build finishes, but it warns. Without a hash next to it, the browser no longer ignores <0>''unsafe-inline''</0>, which lets any inline script through. Repeat step 3 and the injected script runs: the console says <1>injected</1>.",
+      "where": "src/routes/csp.fud",
+      "at": 36
+    },
+    "1c191fe7": {
+      "source": "El editor subraya <0>''unsafe-inline''</0> con el mismo aviso <1>FUD1547</1>, y la bombilla ofrece «Remove ''unsafe-inline''». Acéptala. Ahora <2>script-src</2> se queda en <3>''self''</3>, y el build se para:",
+      "translation": "The editor underlines <0>''unsafe-inline''</0> with the same <1>FUD1547</1> warning, and the lightbulb offers \"Remove ''unsafe-inline''\". Accept it. Now <2>script-src</2> is left with just <3>''self''</3>, and the build stops:",
+      "where": "src/routes/csp.fud",
+      "at": 37
+    },
+    "4b7c22cd": {
+      "source": "Sin <0>''nonce-'{'nonce'}'''</0>, Fudic no tiene dónde poner el hash del script en línea de las hojas de estilo, al que el error llama <1>the style polyfill</1>. El build sabe qué scripts pone en la página y lee la política como el navegador, así que se para antes de publicar una página que no funcionaría. Tu <2>hello.js</2> no sale en el error: es un fichero, y <3>''self''</3> lo sigue dejando pasar.",
+      "translation": "Without <0>''nonce-'{'nonce'}'''</0>, Fudic has nowhere to put the hash of the inline stylesheet script, which the error calls <1>the style polyfill</1>. The build knows which scripts it puts on the page and reads the policy like the browser does, so it stops before publishing a page that would not work. Your <2>hello.js</2> does not appear in the error: it is a file, and <3>''self''</3> still lets it through.",
+      "where": "src/routes/csp.fud",
+      "at": 38
+    },
+    "b1e8b43a": {
+      "source": "El editor subraya <0>script-src</0> con el mismo error <1>FUD1545</1>, y la bombilla ofrece «Add ''nonce-'{'nonce'}'''». Acéptala y vuelve a escribir <2>''unsafe-inline''</2> detrás, como estaba.",
+      "translation": "The editor underlines <0>script-src</0> with the same <1>FUD1545</1> error, and the lightbulb offers \"Add ''nonce-'{'nonce'}'''\". Accept it and type <2>''unsafe-inline''</2> after it again, as it was.",
+      "where": "src/routes/csp.fud",
+      "at": 39
+    },
+    "6c82142a": {
+      "source": "Lo que avisa el build, cómo se añade un origen a una directiva y la política aparte del service worker están en <0>La CSP</0>.",
+      "translation": "What the build warns about, how to add an origin to a directive and the service worker''s separate policy are covered in <0>The CSP</0>.",
+      "where": "src/routes/csp.fud",
+      "at": 40
+    },
+    "9aebc5a8": {
+      "source": "El proyecto terminado está en <0>la solución de Content Security Policy, en GitHub</0>. Compara tu página con la suya.",
+      "translation": "The finished project is in <0>the solution to Content Security Policy on GitHub</0>. Compare your page with theirs.",
+      "where": "src/routes/csp.fud",
+      "at": 41
+    },
+    "8126fe73": {
+      "source": "Medir con HTTP Observatory",
+      "translation": "Measuring with HTTP Observatory",
+      "where": "src/routes/csp.fud",
+      "at": 42
+    },
+    "54aab759": {
+      "source": "Trusted Types",
+      "translation": "Trusted Types",
+      "where": "src/routes/csp.fud",
+      "at": 43
+    }
+  }
+}

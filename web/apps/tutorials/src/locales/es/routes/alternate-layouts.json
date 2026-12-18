@@ -1,0 +1,214 @@
+{
+  "routes/alternate-layouts.fud": {
+    "347e43c7": {
+      "source": "Varios layouts · Tutoriales de Fudic",
+      "translation": "Varios layouts · Tutoriales de Fudic",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 0
+    },
+    "3eecdde0": {
+      "source": "Un segundo layout en tu app de Fudic, con la rejilla en un componente con slots y una sección que toda página tiene que rellenar.",
+      "translation": "Un segundo layout en tu app de Fudic, con la rejilla en un componente con slots y una sección que toda página tiene que rellenar.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 1
+    },
+    "98fbac89": {
+      "source": "Cada página elige su layout, y un layout puede ser un componente con slots.",
+      "translation": "Cada página elige su layout, y un layout puede ser un componente con slots.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 2
+    },
+    "77b5f81d": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 3
+    },
+    "f033e417": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 4
+    },
+    "fd5b5cae": {
+      "source": "1. Crea la app y otro layout",
+      "translation": "1. Crea la app y otro layout",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 5
+    },
+    "dbacf5f5": {
+      "source": "2. Una página con el otro layout",
+      "translation": "2. Una página con el otro layout",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 6
+    },
+    "a32bf735": {
+      "source": "3. El marco, en un componente",
+      "translation": "3. El marco, en un componente",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 7
+    },
+    "d3d3dd26": {
+      "source": "4. Una sección obligatoria",
+      "translation": "4. Una sección obligatoria",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 8
+    },
+    "a6fc5142": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 9
+    },
+    "88a86667": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 10
+    },
+    "5d350353": {
+      "source": "Rutas y layouts",
+      "translation": "Rutas y layouts",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 11
+    },
+    "93f018c1": {
+      "source": "Varios layouts",
+      "translation": "Varios layouts",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 12
+    },
+    "a505c9dd": {
+      "source": "Das a las páginas de una guía un layout propio, con un menú a la izquierda, mientras el resto de la app sigue con el suyo, y pones la rejilla en un componente.",
+      "translation": "Das a las páginas de una guía un layout propio, con un menú a la izquierda, mientras el resto de la app sigue con el suyo, y pones la rejilla en un componente.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 13
+    },
+    "2c89a0fd": {
+      "source": "Crear un segundo layout con <0>fudic g layout</0> y elegirlo desde una página.",
+      "translation": "Crear un segundo layout con <0>fudic g layout</0> y elegirlo desde una página.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 14
+    },
+    "f31961eb": {
+      "source": "Llevar la maquetación del layout a un componente, y decir en qué slot cae cada hueco.",
+      "translation": "Llevar la maquetación del layout a un componente, y decir en qué slot cae cada hueco.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 15
+    },
+    "46fa682e": {
+      "source": "Marcar una sección como obligatoria.",
+      "translation": "Marcar una sección como obligatoria.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 16
+    },
+    "1fbe0a70": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Los huecos de un layout están en <0>Páginas y un layout</0>, y los slots, en <1>Contenido por slot</1>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Los huecos de un layout están en <0>Páginas y un layout</0>, y los slots, en <1>Contenido por slot</1>.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 17
+    },
+    "5b32ad5d": {
+      "source": "La app ya tenía <0>_layout.fud</0>, el de la página de bienvenida. El nuevo, <1>docs.fud</1>, trae su propia hoja de estilos y un hueco <2>nav</2> antes del contenido:",
+      "translation": "La app ya tenía <0>_layout.fud</0>, el de la página de bienvenida. El nuevo, <1>docs.fud</1>, trae su propia hoja de estilos y un hueco <2>nav</2> antes del contenido:",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 18
+    },
+    "8642b8d7": {
+      "source": "Cada página elige su layout. La CLI enlaza el más cercano, <0>_layout.fud</0>, salvo que le digas otro:",
+      "translation": "Cada página elige su layout. La CLI enlaza el más cercano, <0>_layout.fud</0>, salvo que le digas otro:",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 19
+    },
+    "b8b536b2": {
+      "source": "La página enlaza <0>docs.fud</0> y trae su <1>@section nav</1> vacía. Rellénala:",
+      "translation": "La página enlaza <0>docs.fud</0> y trae su <1>@section nav</1> vacía. Rellénala:",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 20
+    },
+    "501601b6": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/guide</1>: los dos enlaces y, debajo, la página. <2>/</2> sigue con su layout, sin menú.",
+      "translation": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/guide</1>: los dos enlaces y, debajo, la página. <2>/</2> sigue con su layout, sin menú.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 21
+    },
+    "1aee3c8b": {
+      "source": "Para poner el menú a la izquierda hace falta una rejilla. Ponla en un componente, con un slot para cada hueco: la rejilla y su CSS van juntos, en su shadow root, y otro layout la puede usar igual.",
+      "translation": "Para poner el menú a la izquierda hace falta una rejilla. Ponla en un componente, con un slot para cada hueco: la rejilla y su CSS van juntos, en su shadow root, y otro layout la puede usar igual.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 22
+    },
+    "a4cd9197": {
+      "source": "El layout lo enlaza, lo pone en su <0><body></0> y dice en qué slot cae cada hueco:",
+      "translation": "El layout lo enlaza, lo pone en su <0><body></0> y dice en qué slot cae cada hueco:",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 23
+    },
+    "a39ff26c": {
+      "source": "El resto del <0><head></0> se queda como está, y el <1><main></1> deja su sitio al marco. Guarda: el menú queda a la izquierda, en una columna de 12rem. Abre el código fuente con Ctrl+U:",
+      "translation": "El resto del <0><head></0> se queda como está, y el <1><main></1> deja su sitio al marco. Guarda: el menú queda a la izquierda, en una columna de 12rem. Abre el código fuente con Ctrl+U:",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 24
+    },
+    "d8411f3c": {
+      "source": "Cada elemento de la página sale con su <0>slot</0>, y la página no lo ha escrito: lo pone el layout. La página no sabe qué slots tiene el marco, y su <1><h1></1> sigue en el documento, donde lo encuentran un buscador y un lector de pantalla.",
+      "translation": "Cada elemento de la página sale con su <0>slot</0>, y la página no lo ha escrito: lo pone el layout. La página no sabe qué slots tiene el marco, y su <1><h1></1> sigue en el documento, donde lo encuentran un buscador y un lector de pantalla.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 25
+    },
+    "ed10fb94": {
+      "source": "Una página de la guía sin menú se queda coja. Márcalo como obligatorio en el layout:",
+      "translation": "Una página de la guía sin menú se queda coja. Márcalo como obligatorio en el layout:",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 26
+    },
+    "fee9e1d3": {
+      "source": "Crea otra página de la guía y borra su <0>@section nav</0>:",
+      "translation": "Crea otra página de la guía y borra su <0>@section nav</0>:",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 27
+    },
+    "b6625e4d": {
+      "source": "Al guardarla sin la sección, la terminal de <0>fudic dev</0> dice qué falta:",
+      "translation": "Al guardarla sin la sección, la terminal de <0>fudic dev</0> dice qué falta:",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 28
+    },
+    "5b0759db": {
+      "source": "<0>/guide/install</0> enseña el mismo error en lugar de la página, y el editor subraya el <1><link rel=\"layout\"></1>. Su bombilla ofrece:",
+      "translation": "<0>/guide/install</0> enseña el mismo error en lugar de la página, y el editor subraya el <1><link rel=\"layout\"></1>. Su bombilla ofrece:",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 29
+    },
+    "1a51e618": {
+      "source": "Acéptala, o escribe tú la sección con sus enlaces: la terminal dice «the typecheck is clean again» y la página vuelve. El test que escribió la CLI para el layout también falla, porque lo pinta sin <0>nav</0>. Dale la sección, y comprueba de paso los slots:",
+      "translation": "Acéptala, o escribe tú la sección con sus enlaces: la terminal dice «the typecheck is clean again» y la página vuelve. El test que escribió la CLI para el layout también falla, porque lo pinta sin <0>nav</0>. Dale la sección, y comprueba de paso los slots:",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 30
+    },
+    "c0457971": {
+      "source": "Un layout con un componente, y las props que cada página le puede dar a su layout, están en <0>Rutas y layouts</0>. El comando, en <1>fudic generate layout</1>.",
+      "translation": "Un layout con un componente, y las props que cada página le puede dar a su layout, están en <0>Rutas y layouts</0>. El comando, en <1>fudic generate layout</1>.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 31
+    },
+    "088fd54c": {
+      "source": "El proyecto terminado está en <0>la solución de Varios layouts, en GitHub</0>. Compara tu <1>docs.fud</1> y tu <2>myapp-frame.fud</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Varios layouts, en GitHub</0>. Compara tu <1>docs.fud</1> y tu <2>myapp-frame.fud</2> con los suyos.",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 32
+    },
+    "09a40446": {
+      "source": "Datos del servidor para la página",
+      "translation": "Datos del servidor para la página",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 33
+    },
+    "67ae2118": {
+      "source": "Páginas lentas",
+      "translation": "Páginas lentas",
+      "where": "src/routes/alternate-layouts.fud",
+      "at": 34
+    }
+  }
+}

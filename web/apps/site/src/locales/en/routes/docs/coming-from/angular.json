@@ -2,516 +2,619 @@
   "routes/docs/coming-from/angular.fud": {
     "80739625": {
       "source": "La CLI",
+      "translation": "The CLI",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 86
     },
     "3ddb7fb9": {
       "source": "Vienes de Angular · Fudic",
+      "translation": "Coming from Angular · Fudic",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 0
     },
     "fda1771f": {
       "source": "De Angular a Fudic: el mismo control de flujo, los mismos signals y la misma inyección de dependencias. Cada concepto con su equivalente y su capítulo, lo que cambia y el mismo componente escrito en los dos.",
+      "translation": "From Angular to Fudic: the same control flow, the same signals and the same dependency injection. Each concept with its equivalent and its chapter, what changes, and the same component written in both.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 1
     },
     "3ffe8890": {
       "source": "Control de flujo, signals e inyección de dependencias, traducidos a Fudic.",
+      "translation": "Control flow, signals and dependency injection, translated to Fudic.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 2
     },
     "c2e5e377": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 3
     },
     "f6b0f697": {
       "source": "Equivalencias",
+      "translation": "Equivalents",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 4
     },
     "3d1691c6": {
       "source": "Lo que hay que desaprender",
+      "translation": "What to unlearn",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 5
     },
     "8a6f8d0d": {
       "source": "El mismo componente",
+      "translation": "The same component",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 6
     },
     "af9c9c98": {
       "source": "Cuándo no elegir Fudic",
+      "translation": "When not to choose Fudic",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 7
     },
     "00a35244": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 8
     },
     "3760aa4b": {
       "source": "Vienes de Angular",
+      "translation": "Coming from Angular",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 9
     },
     "fdc541d4": {
       "source": "De los frameworks dominantes, Angular es el más cercano a Fudic. El control de flujo se escribe con <0>@if</0>, los signals se leen llamándolos y los servicios se piden con <1>inject()</1>. La tabla se refiere a Angular 20 o posterior, a noviembre de 2026.",
+      "translation": "Of the dominant frameworks, Angular is the closest to Fudic. Control flow is written with <0>@if</0>, signals are read by calling them, and services are requested with <1>inject()</1>. The table refers to Angular 20 or later, as of November 2026.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 10
     },
     "1c793e45": {
       "source": "En Angular",
+      "translation": "In Angular",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 11
     },
     "1c976ae0": {
       "source": "En Fudic",
+      "translation": "In Fudic",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 12
     },
     "10c38292": {
       "source": "Dónde se explica",
+      "translation": "Where it is explained",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 13
     },
     "d08f706b": {
       "source": "<0>@Component</0> con su <1>selector</1>",
+      "translation": "<0>@Component</0> with its <1>selector</1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 14
     },
     "629d1e4e": {
       "source": "Un <0>.fud</0>: su tag es el selector y envuelve un <1><template shadowrootmode></1>",
+      "translation": "A <0>.fud</0>: its tag is the selector and wraps a <1><template shadowrootmode></1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 15
     },
     "5312c07b": {
       "source": "Componentes",
+      "translation": "Components",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 16
     },
     "4fa3c9a3": {
       "source": "'{{' value '}}'",
+      "translation": "'{{' value '}}'",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 17
     },
     "4ce844f1": {
       "source": "@value",
+      "translation": "@value",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 18
     },
     "821df6c0": {
       "source": "Expresiones y control de flujo",
+      "translation": "Expressions and control flow",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 19
     },
     "1849bd53": {
       "source": "<0>@if</0>, <1>@switch</1>",
+      "translation": "<0>@if</0>, <1>@switch</1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 20
     },
     "b2a72e27": {
       "source": "Condiciones",
+      "translation": "Conditions",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 21
     },
     "6da070f9": {
       "source": "<0>@for (…; track item.id)</0> y <1>@empty</1>",
+      "translation": "<0>@for (…; track item.id)</0> and <1>@empty</1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 22
     },
     "23b327bf": {
       "source": "<0>@foreach (…) key (item.id)</0> y <1>@empty</1>",
+      "translation": "<0>@foreach (…) key (item.id)</0> and <1>@empty</1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 23
     },
     "f5076f14": {
       "source": "Bucles",
+      "translation": "Loops",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 24
     },
     "cbb41234": {
       "source": "<0>[title]=\"x\"</0>, <1>[class.done]=\"x\"</1>",
+      "translation": "<0>[title]=\"x\"</0>, <1>[class.done]=\"x\"</1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 25
     },
     "58c35757": {
       "source": "<0>title=@x</0>, <1>class:done=@x</1>",
+      "translation": "<0>title=@x</0>, <1>class:done=@x</1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 26
     },
     "b2f14198": {
       "source": "Atributos y propiedades",
+      "translation": "Attributes and properties",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 27
     },
     "215daf73": {
       "source": "(click)=\"save()\"",
+      "translation": "(click)=\"save()\"",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 28
     },
     "fa87fe8e": {
       "source": "@click=@save",
+      "translation": "@click=@save",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 29
     },
     "d3a67cf3": {
       "source": "Eventos",
+      "translation": "Events",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 30
     },
     "c0e7a883": {
       "source": "input()",
+      "translation": "input()",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 31
     },
     "20bd0865": {
       "source": "<0>props<T>()</0>, y <1>.title=@x</1> al usarlo",
+      "translation": "<0>props<T>()</0>, and <1>.title=@x</1> when using it",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 32
     },
     "f5480cbc": {
       "source": "Props",
+      "translation": "Props",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 33
     },
     "8f536527": {
       "source": "model()",
+      "translation": "model()",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 34
     },
     "326f0c4a": {
       "source": "Una prop <0>Signal<T></0>",
+      "translation": "A <0>Signal<T></0> prop",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 35
     },
     "b6135abf": {
       "source": "Para que el hijo cambie un valor del padre",
+      "translation": "So the child can change a parent's value",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 36
     },
     "aad38777": {
       "source": "output()",
+      "translation": "output()",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 37
     },
     "c31d5197": {
       "source": "Una prop función, o el bus de eventos",
+      "translation": "A function prop, or the event bus",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 38
     },
     "bdf3ea86": {
       "source": "Para que el hijo avise al padre",
+      "translation": "So the child can notify the parent",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 39
     },
     "ffe0e8c2": {
       "source": "<ng-content select>",
+      "translation": "<ng-content select>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 40
     },
     "0b9d5f3d": {
       "source": "<slot name>",
+      "translation": "<slot name>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 41
     },
     "6752194b": {
       "source": "Slots",
+      "translation": "Slots",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 42
     },
     "cdaed5d6": {
       "source": "<0>host</0>, <1>@HostBinding</1>, <2>@HostListener</2>",
+      "translation": "<0>host</0>, <1>@HostBinding</1>, <2>@HostListener</2>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 43
     },
     "4a2d88ba": {
       "source": "Atributos y eventos en el tag del componente",
+      "translation": "Attributes and events on the component''s tag",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 44
     },
     "c75ddd7e": {
       "source": "El host",
+      "translation": "The host",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 45
     },
     "d2d9d753": {
       "source": "<0>signal</0>, <1>computed</1>, <2>effect</2>",
+      "translation": "<0>signal</0>, <1>computed</1>, <2>effect</2>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 46
     },
     "999521bd": {
       "source": "Signals",
+      "translation": "Signals",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 47
     },
     "b6788741": {
       "source": "<0>ngOnInit</0>, <1>ngOnDestroy</1>",
+      "translation": "<0>ngOnInit</0>, <1>ngOnDestroy</1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 48
     },
     "b9230542": {
       "source": "<0>afterHydrate</0>, <1>onDispose</1>",
+      "translation": "<0>afterHydrate</0>, <1>onDispose</1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 49
     },
     "659be75c": {
       "source": "Ciclo de vida",
+      "translation": "Lifecycle",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 50
     },
     "2fb0cc1e": {
       "source": "@Injectable('{' providedIn: \"root\" '}')",
+      "translation": "@Injectable('{' providedIn: \"root\" '}')",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 51
     },
     "d6a7fe4f": {
       "source": "Service(Logger)",
+      "translation": "Service(Logger)",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 52
     },
     "83f7ba69": {
       "source": "Servicios",
+      "translation": "Services",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 53
     },
     "784d7c87": {
       "source": "<0>inject()</0>, <1>InjectionToken</1>",
+      "translation": "<0>inject()</0>, <1>InjectionToken</1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 54
     },
     "85d57c5e": {
       "source": "<0>inject()</0>, <1>token<T>()</1>",
+      "translation": "<0>inject()</0>, <1>token<T>()</1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 55
     },
     "9f61ba40": {
       "source": "Tokens",
+      "translation": "Tokens",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 56
     },
     "be542f12": {
       "source": "<0>providers</0> de un componente",
+      "translation": "A component''s <0>providers</0>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 57
     },
     "7a8ecd4d": {
       "source": "<0>provide()</0> en su <1>@code</1>",
+      "translation": "<0>provide()</0> in its <1>@code</1>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 58
     },
     "cb4cc4d9": {
       "source": "Dueños y subárboles",
+      "translation": "Owners and subtrees",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 59
     },
     "18f1167f": {
       "source": "Pipes: <0>'{{' total | currency '}}'</0>",
+      "translation": "Pipes: <0>'{{' total | currency '}}'</0>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 60
     },
     "cf19cfde": {
       "source": "Pipes: <0>@(total() | euros)</0>",
+      "translation": "Pipes: <0>@(total() | euros)</0>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 61
     },
     "7f1a188a": {
       "source": "Pipes",
+      "translation": "Pipes",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 62
     },
     "056adcdd": {
       "source": "@defer (hydrate on interaction)",
+      "translation": "@defer (hydrate on interaction)",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 63
     },
     "513ce530": {
       "source": "Lo que hace cada componente, sin escribir nada",
+      "translation": "What every component does, without writing anything",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 64
     },
     "a615b419": {
       "source": "Hidratación",
+      "translation": "Hydration",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 65
     },
     "c67031be": {
       "source": "withEventReplay()",
+      "translation": "withEventReplay()",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 66
     },
     "d5ea4a8d": {
       "source": "De serie: ningún clic se pierde",
+      "translation": "Built in: no click is lost",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 67
     },
     "eef261b6": {
       "source": "Ningún clic se pierde",
+      "translation": "No click is lost",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 68
     },
     "328eedcc": {
       "source": "Angular Router",
+      "translation": "Angular Router",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 69
     },
     "6bf01ee9": {
       "source": "Una ruta por fichero y un <0><a href></0>",
+      "translation": "One route per file and an <0><a href></0>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 70
     },
     "2cd8bf48": {
       "source": "Rutas por carpetas",
+      "translation": "Folder-based routes",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 71
     },
     "981ce592": {
       "source": "HttpClient",
+      "translation": "HttpClient",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 72
     },
     "d091d96d": {
       "source": "Funciones del <0>.fudapi</0>, que se llaman como cualquier función",
+      "translation": "<0>.fudapi</0> functions, called like any other function",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 73
     },
     "5fe3ba57": {
       "source": "El contrato <0>.fudapi</0>",
+      "translation": "The <0>.fudapi</0> contract",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 74
     },
     "2355205d": {
       "source": "Reactive forms y <0>Validators</0>",
+      "translation": "Reactive forms and <0>Validators</0>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 75
     },
     "b5d165e0": {
       "source": "Un <0>form</0> en el <1>.fudapi</1>, y <2>control=@form.field</2>",
+      "translation": "A <0>form</0> in the <1>.fudapi</1>, and <2>control=@form.field</2>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 76
     },
     "8b69bc95": {
       "source": "El formulario",
+      "translation": "The form",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 77
     },
     "972d81fe": {
       "source": "ViewEncapsulation.ShadowDom",
+      "translation": "ViewEncapsulation.ShadowDom",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 78
     },
     "e30c5ed6": {
       "source": "Lo que hace siempre",
+      "translation": "What it always does",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 79
     },
     "573a296b": {
       "source": "El CSS de un componente",
+      "translation": "A component''s CSS",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 80
     },
     "44761d17": {
       "source": "@angular/localize",
+      "translation": "@angular/localize",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 81
     },
     "8d0c390d": {
       "source": "Una compilación por idioma, sin marcar los textos",
+      "translation": "One build per language, without marking the texts",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 82
     },
     "06d509f0": {
       "source": "Traducir una app",
+      "translation": "Translating an app",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 83
     },
     "8a8822a8": {
       "source": "<0>ng new</0>, <1>ng serve</1>, <2>ng generate</2>",
+      "translation": "<0>ng new</0>, <1>ng serve</1>, <2>ng generate</2>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 84
     },
     "cd6639c5": {
       "source": "<0>fudic new</0>, <1>fudic dev</1>, <2>fudic generate</2>",
+      "translation": "<0>fudic new</0>, <1>fudic dev</1>, <2>fudic generate</2>",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 85
     },
     "71e4a477": {
       "source": "<0>No hay clase ni decorador en el componente.</0> El componente es su markup, con su tag, y el <1>@code</1> se ejecuta una vez, como un constructor. Los servicios sí son clases, y se registran con <2>Service</2>, que es un decorador estándar de JavaScript. Lo explica <3>Un servicio</3>.",
+      "translation": "<0>There is no class or decorator on the component.</0> The component is its markup, with its tag, and the <1>@code</1> runs once, like a constructor. Services are classes, and you register them with <2>Service</2>, which is a standard JavaScript decorator. <3>A service</3> explains it.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 87
     },
     "338e774e": {
       "source": "<0>No hay <1>imports</1> en el componente.</0> Un componente que usa otro lo enlaza con un <2><link rel=\"component\"></2>. Lo explica <3>Usar otro componente</3>.",
+      "translation": "<0>There are no <1>imports</1> on the component.</0> A component that uses another one links it with a <2><link rel=\"component\"></2>. <3>Using another component</3> explains it.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 88
     },
     "94deedb3": {
       "source": "<0>La plantilla no llama a métodos.</0> Angular deja escribir <1>'{{' total() '}}'</1> con cualquier método. En Fudic, una expresión admite una lista cerrada de operaciones, para que la misma vista se pueda pintar en un servidor de otro lenguaje. La lógica va en un <2>computed</2>. La lista está en <3>Lo que admite una expresión</3>.",
+      "translation": "<0>The template doesn''t call methods.</0> Angular lets you write <1>'{{' total() '}}'</1> with any method. In Fudic, an expression accepts a closed list of operations, so the same view can be rendered by a server in another language. The logic goes in a <2>computed</2>. The list is in <3>What an expression accepts</3>.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 89
     },
     "2ca3a528": {
       "source": "<0>El shadow DOM no se puede atravesar.</0> No hay <1>::ng-deep</1>. El estilo entra en un componente por las custom properties y por <2>::part()</2>, las vías del estándar. Lo explica <3>Lo que cruza la frontera</3>.",
+      "translation": "<0>The shadow DOM can''t be pierced.</0> There is no <1>::ng-deep</1>. Style enters a component through custom properties and <2>::part()</2>, the routes the standard provides. <3>What crosses the boundary</3> explains it.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 90
     },
     "7d5ee564": {
       "source": "Un contador que empieza en el valor de una prop y avisa al pasar de diez. En Angular:",
+      "translation": "A counter that starts at the value of a prop and notifies you when it passes ten. In Angular:",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 91
     },
-    "2953f058": {
-      "source": "import '{' Component, computed, input, linkedSignal '}' from \"@angular/core\";\n\n@Component('{'\n  selector: \"app-counter\",\n  template: `\n    <button type=\"button\" (click)=\"inc()\">+1</button>\n    <output>'{{' count() '}}'</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  `,\n'}')\nexport class Counter '{'\n  readonly start = input(0);\n  readonly count = linkedSignal(() => this.start());\n  readonly many = computed(() => this.count() >= 10);\n\n  inc() '{'\n    this.count.update((n) => n + 1);\n  '}'\n'}'",
+    "f79db91d": {
+      "source": "En Fudic:",
+      "translation": "In Fudic:",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 92
     },
-    "f79db91d": {
-      "source": "En Fudic:",
+    "ef2755e5": {
+      "source": "El selector pasa a ser el tag que envuelve el <0><template></0>. Se usa como <1><myapp-counter .start=10></1>.",
+      "translation": "The selector becomes the tag that wraps the <0><template></0>. You use it as <1><myapp-counter .start=10></1>.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 93
     },
-    "1b69dff1": {
-      "source": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
+    "4363d8b9": {
+      "source": "El <0>@if</0> se escribe igual. <1>computed</1> también, sin <2>this</2>.",
+      "translation": "The <0>@if</0> is written the same way. So is <1>computed</1>, without <2>this</2>.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 94
     },
-    "ef2755e5": {
-      "source": "El selector pasa a ser el tag que envuelve el <0><template></0>. Se usa como <1><myapp-counter .start=10></1>.",
+    "5e268600": {
+      "source": "El servidor envía el contador ya pintado, con su número. El código del botón llega cuando el contador entra en pantalla.",
+      "translation": "The server sends the counter already rendered, with its number. The button''s code arrives when the counter enters the viewport.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 95
     },
-    "4363d8b9": {
-      "source": "El <0>@if</0> se escribe igual. <1>computed</1> también, sin <2>this</2>.",
+    "49c14f9f": {
+      "source": "<0>Si tu app es una sola pantalla con mucho estado en el cliente</0>, como un panel de gestión que nunca cambia de página. El fuerte de Fudic son las páginas que llegan pintadas del servidor.",
+      "translation": "<0>If your app is a single screen with a lot of client state</0>, like an admin panel that never changes page. Fudic''s strength is pages that arrive rendered from the server.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 96
     },
-    "5e268600": {
-      "source": "El servidor envía el contador ya pintado, con su número. El código del botón llega cuando el contador entra en pantalla.",
+    "c0026428": {
+      "source": "<0>Si tu interfaz descansa en Angular Material</0> o en otra librería de componentes de Angular. En Fudic tendrías que escribir esos componentes.",
+      "translation": "<0>If your interface relies on Angular Material</0> or another Angular component library. In Fudic you would have to write those components.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 97
     },
-    "49c14f9f": {
-      "source": "<0>Si tu app es una sola pantalla con mucho estado en el cliente</0>, como un panel de gestión que nunca cambia de página. El fuerte de Fudic son las páginas que llegan pintadas del servidor.",
+    "a8ab0c7e": {
+      "source": "<0>Usar shadow DOM</0>: lo que hay debajo de <1>ViewEncapsulation.ShadowDom</1>.",
+      "translation": "<0>Using shadow DOM</0>: what is underneath <1>ViewEncapsulation.ShadowDom</1>.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 98
     },
-    "c0026428": {
-      "source": "<0>Si tu interfaz descansa en Angular Material</0> o en otra librería de componentes de Angular. En Fudic tendrías que escribir esos componentes.",
+    "fea78b08": {
+      "source": "<0>Using templates and slots</0>: el estándar que hace de <1><ng-content></1>.",
+      "translation": "<0>Using templates and slots</0>: the standard that does the job of <1><ng-content></1>.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 99
     },
-    "a8ab0c7e": {
-      "source": "<0>Usar shadow DOM</0>: lo que hay debajo de <1>ViewEncapsulation.ShadowDom</1>.",
+    "75d0268d": {
+      "source": "<0><1>::part()</1></0>: dar estilo a un componente desde fuera, sin <2>::ng-deep</2>.",
+      "translation": "<0><1>::part()</1></0>: style a component from outside, without <2>::ng-deep</2>.",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 100
     },
-    "fea78b08": {
-      "source": "<0>Using templates and slots</0>: el estándar que hace de <1><ng-content></1>.",
+    "83fda344": {
+      "source": "Vienes de React",
+      "translation": "Coming from React",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 101
     },
-    "75d0268d": {
-      "source": "<0><1>::part()</1></0>: dar estilo a un componente desde fuera, sin <2>::ng-deep</2>.",
+    "b1a521d8": {
+      "source": "Vienes de Vue",
+      "translation": "Coming from Vue",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 102
     }

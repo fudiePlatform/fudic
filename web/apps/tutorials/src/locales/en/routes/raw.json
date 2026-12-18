@@ -1,0 +1,244 @@
+{
+  "routes/raw.fud": {
+    "83329498": {
+      "source": "2. Una expresión siempre es texto",
+      "translation": "2. An expression is always text",
+      "where": "src/routes/raw.fud",
+      "at": 6
+    },
+    "99572466": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. Open <1>http://localhost:5173/</1> and keep the terminal in view. If this is your first time, <2>Your first app</2> walks through each command.",
+      "where": "src/routes/raw.fud",
+      "at": 19
+    },
+    "20223e16": {
+      "source": "HTML sin escapar con @raw · Tutoriales de Fudic",
+      "translation": "Unescaped HTML with @raw · Fudic tutorials",
+      "where": "src/routes/raw.fud",
+      "at": 0
+    },
+    "3a6e2b52": {
+      "source": "Escribe HTML en una plantilla de Fudic con @raw y trustedHtml, mira por qué una expresión normal siempre llega como texto y cuándo no usar @raw.",
+      "translation": "Write HTML in a Fudic template with @raw and trustedHtml, see why a normal expression always arrives as text, and learn when not to use @raw.",
+      "where": "src/routes/raw.fud",
+      "at": 1
+    },
+    "c5cf55c2": {
+      "source": "@raw y trustedHtml para escribir HTML, y cuándo no usarlos.",
+      "translation": "@raw and trustedHtml for writing HTML, and when not to use them.",
+      "where": "src/routes/raw.fud",
+      "at": 2
+    },
+    "c667c995": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/raw.fud",
+      "at": 3
+    },
+    "2d758f5f": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/raw.fud",
+      "at": 4
+    },
+    "87fefc79": {
+      "source": "1. Crea la app",
+      "translation": "1. Create the app",
+      "where": "src/routes/raw.fud",
+      "at": 5
+    },
+    "3c67316b": {
+      "source": "3. Escribe HTML con @raw",
+      "translation": "3. Write HTML with @raw",
+      "where": "src/routes/raw.fud",
+      "at": 7
+    },
+    "a70efaa9": {
+      "source": "4. Las dos reglas de @raw",
+      "translation": "4. The two rules of @raw",
+      "where": "src/routes/raw.fud",
+      "at": 8
+    },
+    "90fd2b6d": {
+      "source": "5. Cuándo no usarlo",
+      "translation": "5. When not to use it",
+      "where": "src/routes/raw.fud",
+      "at": 9
+    },
+    "85adc556": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/raw.fud",
+      "at": 10
+    },
+    "f150c9f5": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/raw.fud",
+      "at": 11
+    },
+    "a690bb3b": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Template syntax",
+      "where": "src/routes/raw.fud",
+      "at": 12
+    },
+    "51c714d5": {
+      "source": "HTML sin escapar con <0>@raw</0>",
+      "translation": "Unescaped HTML with <0>@raw</0>",
+      "where": "src/routes/raw.fud",
+      "at": 13
+    },
+    "ed857b82": {
+      "source": "Escribes el mismo HTML dos veces, una como texto y otra con <0>@raw</0>, compruebas las dos reglas que Fudic le pone y ves cuándo no hay que usarlo.",
+      "translation": "You write the same HTML twice, once as text and once with <0>@raw</0>, check the two rules Fudic applies to it, and see when you shouldn''t use it.",
+      "where": "src/routes/raw.fud",
+      "at": 14
+    },
+    "c8212496": {
+      "source": "Ver que lo que escribe una expresión siempre llega como texto.",
+      "translation": "See that whatever an expression writes always arrives as text.",
+      "where": "src/routes/raw.fud",
+      "at": 15
+    },
+    "c3ae2211": {
+      "source": "Escribir HTML con <0>@raw</0> y un valor marcado con <1>trustedHtml</1>.",
+      "translation": "Write HTML with <0>@raw</0> and a value marked with <1>trustedHtml</1>.",
+      "where": "src/routes/raw.fud",
+      "at": 16
+    },
+    "ef46256f": {
+      "source": "Saber qué rechaza Fudic y por qué <0>trustedHtml</0> no sirve para lo que escribe un usuario.",
+      "translation": "Know what Fudic rejects and why <0>trustedHtml</0> isn''t for anything a user writes.",
+      "where": "src/routes/raw.fud",
+      "at": 17
+    },
+    "1ce8be88": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/raw.fud",
+      "at": 18
+    },
+    "d6831b80": {
+      "source": "Sustituye la página de inicio por esta:",
+      "translation": "Replace the home page with this one:",
+      "where": "src/routes/raw.fud",
+      "at": 20
+    },
+    "a179b1f6": {
+      "source": "La página enseña las etiquetas tal cual, <0>Written by <em>us</em>.</0>, sin cursiva. En el código fuente (Ctrl+U):",
+      "translation": "The page shows the tags as they are, <0>Written by <em>us</em>.</0>, with no italics. In the page source (Ctrl+U):",
+      "where": "src/routes/raw.fud",
+      "at": 21
+    },
+    "f3cfc545": {
+      "source": "Fudic escapa lo que escribe una expresión: un <0><</0> llega como <1>&lt;</1> y nunca se convierte en una etiqueta. Así, un nombre o un comentario que trae HTML no puede meter un script en tu página.",
+      "translation": "Fudic escapes what an expression writes: a <0><</0> arrives as <1>&lt;</1> and never becomes a tag. That way, a name or a comment that contains HTML can''t inject a script into your page.",
+      "where": "src/routes/raw.fud",
+      "at": 22
+    },
+    "6255ae5d": {
+      "source": "3. Escribe HTML con <0>@raw</0>",
+      "translation": "3. Write HTML with <0>@raw</0>",
+      "where": "src/routes/raw.fud",
+      "at": 23
+    },
+    "dfedb199": {
+      "source": "Cuando el HTML es tuyo, como un texto con formato que escribe tu equipo, lo marcas con <0>trustedHtml</0> y lo escribes con <1>@raw</1>. Cambia el <2>@code</2>:",
+      "translation": "When the HTML is yours, like formatted text written by your team, you mark it with <0>trustedHtml</0> and write it with <1>@raw</1>. Change the <2>@code</2>:",
+      "where": "src/routes/raw.fud",
+      "at": 24
+    },
+    "8c3fbb2a": {
+      "source": "Y añade al final de la página:",
+      "translation": "And add this at the end of the page:",
+      "where": "src/routes/raw.fud",
+      "at": 25
+    },
+    "f414eb75": {
+      "source": "Debajo del texto escapado sale la misma frase, ahora con <0>us</0> en cursiva. En el código fuente:",
+      "translation": "Below the escaped text, the same sentence appears, now with <0>us</0> in italics. In the page source:",
+      "where": "src/routes/raw.fud",
+      "at": 26
+    },
+    "21ad0f44": {
+      "source": "<0>trustedHtml(…)</0> es tu firma: «este HTML lo avalo yo». La marca va en el valor, en el <1>@code</1>, y <2>@raw</2> solo escribe valores que la llevan.",
+      "translation": "<0>trustedHtml(…)</0> is your signature: \"I vouch for this HTML\". The mark goes on the value, in the <1>@code</1>, and <2>@raw</2> only writes values that carry it.",
+      "where": "src/routes/raw.fud",
+      "at": 27
+    },
+    "9b7d145c": {
+      "source": "4. Las dos reglas de <0>@raw</0>",
+      "translation": "4. The two rules of <0>@raw</0>",
+      "where": "src/routes/raw.fud",
+      "at": 28
+    },
+    "a7f0e97a": {
+      "source": "Prueba a pasarle el string sin marcar. Añade al final:",
+      "translation": "Try passing it the unmarked string. Add this at the end:",
+      "where": "src/routes/raw.fud",
+      "at": 29
+    },
+    "be75858d": {
+      "source": "<0>note</0> es un <1>string</1>, sin la marca de <2>trustedHtml</2>, y el typecheck no lo deja pasar. Quita esa línea, y ahora pon un texto delante del <3>@raw</3> que funcionaba:",
+      "translation": "<0>note</0> is a <1>string</1>, without the <2>trustedHtml</2> mark, and the typecheck won''t let it through. Remove that line, and now put some text in front of the <3>@raw</3> that worked:",
+      "where": "src/routes/raw.fud",
+      "at": 30
+    },
+    "b48290ea": {
+      "source": "<0>@raw</0> es lo único que hay dentro de su elemento. Nadie sabe cuántos nodos va a escribir hasta que lo escribe, así que se queda con el elemento entero, y al hidratar Fudic no entra en él. Vuelve a <1><div>@raw(body)</div></1>.",
+      "translation": "<0>@raw</0> must be the only thing inside its element. Nobody knows how many nodes it will write until it writes them, so it takes over the whole element, and when hydrating, Fudic doesn''t go into it. Go back to <1><div>@raw(body)</div></1>.",
+      "where": "src/routes/raw.fud",
+      "at": 31
+    },
+    "3e335bb8": {
+      "source": "<0>trustedHtml</0> no limpia nada: marca el valor como seguro, no lo hace seguro. Nunca lo uses con algo que escribe un usuario, como un comentario o un perfil. Si tiene que llevar formato, límpialo antes en el servidor.",
+      "translation": "<0>trustedHtml</0> sanitizes nothing: it marks the value as safe, it doesn''t make it safe. Never use it with anything a user writes, like a comment or a profile. If it needs formatting, sanitize it on the server first.",
+      "where": "src/routes/raw.fud",
+      "at": 32
+    },
+    "7b1d2577": {
+      "source": "<0>Para texto, una expresión normal.</0> Si no necesitas etiquetas, <1>@note</1> es más seguro y más simple.",
+      "translation": "<0>For text, a normal expression.</0> If you don''t need tags, <1>@note</1> is safer and simpler.",
+      "where": "src/routes/raw.fud",
+      "at": 33
+    },
+    "5dfe8618": {
+      "source": "<0>Del servidor, solo lo que el contrato marca.</0> Un campo de tipo <1>html</1> en el <2>.fudapi</2> llega a la vista con la marca, y <3>@raw</3> lo pinta. Responde de él el servidor que lo sirve. Cualquier otro texto de los datos se escribe escapado. Los tipos del contrato están en <4>Tipos</4>.",
+      "translation": "<0>From the server, only what the contract marks.</0> A field of type <1>html</1> in the <2>.fudapi</2> reaches the view with the mark, and <3>@raw</3> renders it. The server that serves it vouches for it. Any other text in the data is written escaped. The contract''s types are covered in <4>Types</4>.",
+      "where": "src/routes/raw.fud",
+      "at": 34
+    },
+    "4f414aa9": {
+      "source": "<0>El navegador también vigila.</0> El <1>page.headers</1> de la app nueva lleva <2>require-trusted-types-for ''script''</2> y <3>trusted-types fudic</3>: los <4>Trusted Types</4> estándar rechazan un <5>innerHTML</5> escrito a mano, y <6>@raw</6> funciona porque pasa por la política de Fudic.",
+      "translation": "<0>The browser keeps watch too.</0> The new app''s <1>page.headers</1> carries <2>require-trusted-types-for ''script''</2> and <3>trusted-types fudic</3>: the standard <4>Trusted Types</4> reject a hand-written <5>innerHTML</5>, and <6>@raw</6> works because it goes through Fudic''s policy.",
+      "where": "src/routes/raw.fud",
+      "at": 35
+    },
+    "1ed66efe": {
+      "source": "<0>@raw</0> está en <1>ref y @raw</1>, y los Trusted Types, en <2>HTML seguro</2>.",
+      "translation": "<0>@raw</0> is covered in <1>ref and @raw</1>, and Trusted Types in <2>Safe HTML</2>.",
+      "where": "src/routes/raw.fud",
+      "at": 36
+    },
+    "49b5a1f1": {
+      "source": "El proyecto terminado está en <0>la solución de HTML sin escapar con @raw, en GitHub</0>. Compara tu <1>index.fud</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to Unescaped HTML with @raw on GitHub</0>. Compare your <1>index.fud</1> with the one in the solution.",
+      "where": "src/routes/raw.fud",
+      "at": 37
+    },
+    "641bb423": {
+      "source": "Referencias con ref",
+      "translation": "References with ref",
+      "where": "src/routes/raw.fud",
+      "at": 38
+    },
+    "87ed4f1b": {
+      "source": "Esperar datos con @await",
+      "translation": "Waiting for data with @await",
+      "where": "src/routes/raw.fud",
+      "at": 39
+    }
+  }
+}

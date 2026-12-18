@@ -1,0 +1,250 @@
+{
+  "routes/production-server.fud": {
+    "53179617": {
+      "source": "3. El servidor",
+      "translation": "3. El servidor",
+      "where": "src/routes/production-server.fud",
+      "at": 7
+    },
+    "57436852": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/production-server.fud",
+      "at": 3
+    },
+    "a191d01f": {
+      "source": "Arrancarlo en Node · Tutoriales de Fudic",
+      "translation": "Arrancarlo en Node · Tutoriales de Fudic",
+      "where": "src/routes/production-server.fud",
+      "at": 0
+    },
+    "361fb9c5": {
+      "source": "Sirve una app de Fudic ya construida con node:http y @fudic/server: la app, los ficheros del build y la página de error, en ese orden, con un script start.",
+      "translation": "Sirve una app de Fudic ya construida con node:http y @fudic/server: la app, los ficheros del build y la página de error, en ese orden, con un script start.",
+      "where": "src/routes/production-server.fud",
+      "at": 1
+    },
+    "d9eeb47a": {
+      "source": "La app construida, servida con node:http y @fudic/server.",
+      "translation": "La app construida, servida con node:http y @fudic/server.",
+      "where": "src/routes/production-server.fud",
+      "at": 2
+    },
+    "11de50c0": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/production-server.fud",
+      "at": 4
+    },
+    "ae67a21c": {
+      "source": "1. Una app con algo que servir",
+      "translation": "1. Una app con algo que servir",
+      "where": "src/routes/production-server.fud",
+      "at": 5
+    },
+    "46d9ff8c": {
+      "source": "2. Construye",
+      "translation": "2. Construye",
+      "where": "src/routes/production-server.fud",
+      "at": 6
+    },
+    "cf956b3e": {
+      "source": "4. Pruébalo",
+      "translation": "4. Pruébalo",
+      "where": "src/routes/production-server.fud",
+      "at": 8
+    },
+    "ae612a40": {
+      "source": "5. Un script start",
+      "translation": "5. Un script start",
+      "where": "src/routes/production-server.fud",
+      "at": 9
+    },
+    "3b965a7f": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/production-server.fud",
+      "at": 10
+    },
+    "a338083e": {
+      "source": "Avanzado",
+      "translation": "Avanzado",
+      "where": "src/routes/production-server.fud",
+      "at": 11
+    },
+    "da296be3": {
+      "source": "Servidor",
+      "translation": "Servidor",
+      "where": "src/routes/production-server.fud",
+      "at": 12
+    },
+    "8e77d05e": {
+      "source": "Arrancarlo en Node",
+      "translation": "Arrancarlo en Node",
+      "where": "src/routes/production-server.fud",
+      "at": 13
+    },
+    "82fe4a32": {
+      "source": "Sacas tu app de <0>fudic dev</0> y la sirves tú, con un fichero corto sobre el <1>node:http</1> de Node, como en producción.",
+      "translation": "Sacas tu app de <0>fudic dev</0> y la sirves tú, con un fichero corto sobre el <1>node:http</1> de Node, como en producción.",
+      "where": "src/routes/production-server.fud",
+      "at": 14
+    },
+    "064ffcaa": {
+      "source": "Saber qué deja el build para el servidor.",
+      "translation": "Saber qué deja el build para el servidor.",
+      "where": "src/routes/production-server.fud",
+      "at": 15
+    },
+    "dc42f821": {
+      "source": "Montar la app sobre <0>node:http</0> con <1>@fudic/server</1>: la app, los ficheros del build y la página de error, en ese orden.",
+      "translation": "Montar la app sobre <0>node:http</0> con <1>@fudic/server</1>: la app, los ficheros del build y la página de error, en ese orden.",
+      "where": "src/routes/production-server.fud",
+      "at": 16
+    },
+    "439b6552": {
+      "source": "Arrancarla con <0>pnpm start</0>, en el puerto que diga el entorno.",
+      "translation": "Arrancarla con <0>pnpm start</0>, en el puerto que diga el entorno.",
+      "where": "src/routes/production-server.fud",
+      "at": 17
+    },
+    "bf6b2926": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>. Los datos de una página están en <1>Datos del servidor para la página</1>.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>. Los datos de una página están en <1>Datos del servidor para la página</1>.",
+      "where": "src/routes/production-server.fud",
+      "at": 18
+    },
+    "81dfcaa2": {
+      "source": "Para ver cada tipo de respuesta, la app tiene una página que se pinta en cada petición y otra estática:",
+      "translation": "Para ver cada tipo de respuesta, la app tiene una página que se pinta en cada petición y otra estática:",
+      "where": "src/routes/production-server.fud",
+      "at": 19
+    },
+    "89a4018c": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Dale la hora del servidor:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Dale la hora del servidor:",
+      "where": "src/routes/production-server.fud",
+      "at": 20
+    },
+    "367671a7": {
+      "source": "El build deja dos carpetas:",
+      "translation": "El build deja dos carpetas:",
+      "where": "src/routes/production-server.fud",
+      "at": 21
+    },
+    "97298b40": {
+      "source": "<0><1>dist/</1></0>: lo que se sirve tal cual. Las páginas que ya pintó, como <2>dist/about/index.html</2>, y en <3>dist/assets/</3> la fuente y el icono. Esta app no ejecuta nada en el navegador; cuando una página lo hace, su JavaScript también va en <4>dist/assets/</4>, y el runtime de Fudic, en <5>dist/_fudic/</5>.",
+      "translation": "<0><1>dist/</1></0>: lo que se sirve tal cual. Las páginas que ya pintó, como <2>dist/about/index.html</2>, y en <3>dist/assets/</3> la fuente y el icono. Esta app no ejecuta nada en el navegador; cuando una página lo hace, su JavaScript también va en <4>dist/assets/</4>, y el runtime de Fudic, en <5>dist/_fudic/</5>.",
+      "where": "src/routes/production-server.fud",
+      "at": 22
+    },
+    "b6020108": {
+      "source": "<0><1>.fudic/edge/</1></0>: la app para el servidor. <2>server.mjs</2> lleva sus rutas, sus contratos y sus handlers, y exporta <3>createApp</3> y <4>config</4>.",
+      "translation": "<0><1>.fudic/edge/</1></0>: la app para el servidor. <2>server.mjs</2> lleva sus rutas, sus contratos y sus handlers, y exporta <3>createApp</3> y <4>config</4>.",
+      "where": "src/routes/production-server.fud",
+      "at": 23
+    },
+    "ed15e5b2": {
+      "source": "El servidor de Fudic está en un paquete aparte, que la app aún no tiene:",
+      "translation": "El servidor de Fudic está en un paquete aparte, que la app aún no tiene:",
+      "where": "src/routes/production-server.fud",
+      "at": 24
+    },
+    "8574d964": {
+      "source": "Escribe el servidor en la raíz del proyecto:",
+      "translation": "Escribe el servidor en la raíz del proyecto:",
+      "where": "src/routes/production-server.fud",
+      "at": 25
+    },
+    "039e2250": {
+      "source": "<0><1>createServer</1></0> convierte la app en una función que recibe un <2>Request</2> estándar y devuelve una <3>Response</3>, o <4>null</4> si la petición no es suya. <5>staticPages(dist)</5> le dice dónde están las páginas que ya pintó el build.",
+      "translation": "<0><1>createServer</1></0> convierte la app en una función que recibe un <2>Request</2> estándar y devuelve una <3>Response</3>, o <4>null</4> si la petición no es suya. <5>staticPages(dist)</5> le dice dónde están las páginas que ya pintó el build.",
+      "where": "src/routes/production-server.fud",
+      "at": 26
+    },
+    "f9a19ed7": {
+      "source": "<0><1>nodeMiddleware</1></0> la adapta a <2>node:http</2>: si la app no responde, pasa a la siguiente pieza.",
+      "translation": "<0><1>nodeMiddleware</1></0> la adapta a <2>node:http</2>: si la app no responde, pasa a la siguiente pieza.",
+      "where": "src/routes/production-server.fud",
+      "at": 27
+    },
+    "ea7fbc06": {
+      "source": "<0>El orden importa</0>: primero la app (páginas, datos y funciones), después los ficheros de <1>dist/</1> y, al final, con <2>notFound: true</2>, la página de error para lo que nadie ha respondido.",
+      "translation": "<0>El orden importa</0>: primero la app (páginas, datos y funciones), después los ficheros de <1>dist/</1> y, al final, con <2>notFound: true</2>, la página de error para lo que nadie ha respondido.",
+      "where": "src/routes/production-server.fud",
+      "at": 28
+    },
+    "ae5bb5c8": {
+      "source": "Arráncalo:",
+      "translation": "Arráncalo:",
+      "where": "src/routes/production-server.fud",
+      "at": 29
+    },
+    "84855bb5": {
+      "source": "Si no has construido antes, Node no arranca: <0>Error [ERR_MODULE_NOT_FOUND]: Cannot find module ''…/.fudic/edge/server.mjs''</0>.",
+      "translation": "Si no has construido antes, Node no arranca: <0>Error [ERR_MODULE_NOT_FOUND]: Cannot find module ''…/.fudic/edge/server.mjs''</0>.",
+      "where": "src/routes/production-server.fud",
+      "at": 30
+    },
+    "421ba411": {
+      "source": "Abre <0>http://localhost:3000/</0>: «Rendered by the server at …», con una hora nueva cada vez que recargas, porque es <1>ssr</1>. <2>/about</2> sale del HTML que ya pintó el build. Desde otra terminal, mira el resto:",
+      "translation": "Abre <0>http://localhost:3000/</0>: «Rendered by the server at …», con una hora nueva cada vez que recargas, porque es <1>ssr</1>. <2>/about</2> sale del HTML que ya pintó el build. Desde otra terminal, mira el resto:",
+      "where": "src/routes/production-server.fud",
+      "at": 31
+    },
+    "df7ffff6": {
+      "source": "Una URL que no existe responde la página de error de Fudic, con <0><title>404 Not Found</title></0>: la ha pintado la última pieza. Y un fichero del build sale con la caché que dice <1>assets.headers</1>:",
+      "translation": "Una URL que no existe responde la página de error de Fudic, con <0><title>404 Not Found</title></0>: la ha pintado la última pieza. Y un fichero del build sale con la caché que dice <1>assets.headers</1>:",
+      "where": "src/routes/production-server.fud",
+      "at": 32
+    },
+    "79ed4419": {
+      "source": "Es la cabecera de la fuente de <0>/assets/</0>, cuyo nombre lleva un hash y puede guardarse para siempre.",
+      "translation": "Es la cabecera de la fuente de <0>/assets/</0>, cuyo nombre lleva un hash y puede guardarse para siempre.",
+      "where": "src/routes/production-server.fud",
+      "at": 33
+    },
+    "7c658e1b": {
+      "source": "5. Un script <0>start</0>",
+      "translation": "5. Un script <0>start</0>",
+      "where": "src/routes/production-server.fud",
+      "at": 34
+    },
+    "8dee9b96": {
+      "source": "Para arrancarlo como cualquier app de Node, añade un script <0>start</0> al <1>package.json</1>:",
+      "translation": "Para arrancarlo como cualquier app de Node, añade un script <0>start</0> al <1>package.json</1>:",
+      "where": "src/routes/production-server.fud",
+      "at": 35
+    },
+    "2467c603": {
+      "source": "<0>pnpm start</0> lo arranca en el 3000, y <1>PORT=8080 pnpm start</1>, en el 8080: el puerto viene del entorno, como espera cualquier plataforma que aloje apps de Node. En producción, el despliegue es <2>npx fudic build</2> una vez y <3>pnpm start</3> en el servidor.",
+      "translation": "<0>pnpm start</0> lo arranca en el 3000, y <1>PORT=8080 pnpm start</1>, en el 8080: el puerto viene del entorno, como espera cualquier plataforma que aloje apps de Node. En producción, el despliegue es <2>npx fudic build</2> una vez y <3>pnpm start</3> en el servidor.",
+      "where": "src/routes/production-server.fud",
+      "at": 36
+    },
+    "51e3ad31": {
+      "source": "Los límites de las subidas, el proxy de confianza y las piezas para guardar ficheros en disco están en <0>El servidor</0>.",
+      "translation": "Los límites de las subidas, el proxy de confianza y las piezas para guardar ficheros en disco están en <0>El servidor</0>.",
+      "where": "src/routes/production-server.fud",
+      "at": 37
+    },
+    "e4666214": {
+      "source": "El proyecto terminado está en <0>la solución de Arrancarlo en Node, en GitHub</0>. Compara tu <1>server.mjs</1> y tu <2>package.json</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Arrancarlo en Node, en GitHub</0>. Compara tu <1>server.mjs</1> y tu <2>package.json</2> con los suyos.",
+      "where": "src/routes/production-server.fud",
+      "at": 38
+    },
+    "ca06934d": {
+      "source": "Una búsqueda que sigue a un signal",
+      "translation": "Una búsqueda que sigue a un signal",
+      "where": "src/routes/production-server.fud",
+      "at": 39
+    },
+    "f24da2c3": {
+      "source": "Un servicio inyectado",
+      "translation": "Un servicio inyectado",
+      "where": "src/routes/production-server.fud",
+      "at": 40
+    }
+  }
+}

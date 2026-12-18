@@ -1,0 +1,244 @@
+{
+  "routes/expressions.fud": {
+    "18366832": {
+      "source": "Nombres, operaciones, un pipe y cálculos sobre una lista, escritos en la plantilla.",
+      "translation": "Nombres, operaciones, un pipe y cálculos sobre una lista, escritos en la plantilla.",
+      "where": "src/routes/expressions.fud",
+      "at": 2
+    },
+    "38848693": {
+      "source": "Lo que admite una expresión, con las equivalencias de <0>find</0>, <1>some</1> o <2>slice</2>, está en <3>Expresiones y control de flujo</3>, y por qué la lista es cerrada, en <4>Sintaxis de plantillas</4>.",
+      "translation": "Lo que admite una expresión, con las equivalencias de <0>find</0>, <1>some</1> o <2>slice</2>, está en <3>Expresiones y control de flujo</3>, y por qué la lista es cerrada, en <4>Sintaxis de plantillas</4>.",
+      "where": "src/routes/expressions.fud",
+      "at": 36
+    },
+    "44041505": {
+      "source": "El proyecto terminado está en <0>la solución de Pintar valores con @(…), en GitHub</0>. Compara tu <1>index.fud</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Pintar valores con @(…), en GitHub</0>. Compara tu <1>index.fud</1> con el suyo.",
+      "where": "src/routes/expressions.fud",
+      "at": 37
+    },
+    "6465332e": {
+      "source": "Pintar valores con @(…) · Tutoriales de Fudic",
+      "translation": "Pintar valores con @(…) · Tutoriales de Fudic",
+      "where": "src/routes/expressions.fud",
+      "at": 0
+    },
+    "ff98638d": {
+      "source": "Escribe valores en una plantilla de Fudic: nombres, operaciones, un pipe que da formato y cálculos sobre una lista, y mira qué hace el compilador con lo que la vista no admite.",
+      "translation": "Escribe valores en una plantilla de Fudic: nombres, operaciones, un pipe que da formato y cálculos sobre una lista, y mira qué hace el compilador con lo que la vista no admite.",
+      "where": "src/routes/expressions.fud",
+      "at": 1
+    },
+    "b1809f96": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/expressions.fud",
+      "at": 3
+    },
+    "591b6556": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/expressions.fud",
+      "at": 4
+    },
+    "5edfc95c": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/expressions.fud",
+      "at": 5
+    },
+    "a0a72356": {
+      "source": "2. Escribe valores",
+      "translation": "2. Escribe valores",
+      "where": "src/routes/expressions.fud",
+      "at": 6
+    },
+    "a276a888": {
+      "source": "3. Dales formato",
+      "translation": "3. Dales formato",
+      "where": "src/routes/expressions.fud",
+      "at": 7
+    },
+    "81768ff0": {
+      "source": "4. Calcula sobre una lista",
+      "translation": "4. Calcula sobre una lista",
+      "where": "src/routes/expressions.fud",
+      "at": 8
+    },
+    "49ed4991": {
+      "source": "5. Lo que la vista no admite",
+      "translation": "5. Lo que la vista no admite",
+      "where": "src/routes/expressions.fud",
+      "at": 9
+    },
+    "d5fd7ecd": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/expressions.fud",
+      "at": 10
+    },
+    "4aacf43d": {
+      "source": "Principiante",
+      "translation": "Principiante",
+      "where": "src/routes/expressions.fud",
+      "at": 11
+    },
+    "2e065555": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Sintaxis de plantilla",
+      "where": "src/routes/expressions.fud",
+      "at": 12
+    },
+    "8ab79611": {
+      "source": "Pintar valores con <0>@(…)</0>",
+      "translation": "Pintar valores con <0>@(…)</0>",
+      "where": "src/routes/expressions.fud",
+      "at": 13
+    },
+    "1c7b0698": {
+      "source": "Escribes en la página de inicio nombres, operaciones, un precio con formato y cálculos sobre una lista, y ves qué hace Fudic cuando escribes algo que la vista no admite.",
+      "translation": "Escribes en la página de inicio nombres, operaciones, un precio con formato y cálculos sobre una lista, y ves qué hace Fudic cuando escribes algo que la vista no admite.",
+      "where": "src/routes/expressions.fud",
+      "at": 14
+    },
+    "355f6e4b": {
+      "source": "Escribir un valor con <0>@nombre</0> y una operación con <1>@(…)</1>.",
+      "translation": "Escribir un valor con <0>@nombre</0> y una operación con <1>@(…)</1>.",
+      "where": "src/routes/expressions.fud",
+      "at": 15
+    },
+    "36916e8c": {
+      "source": "Darle formato con un pipe.",
+      "translation": "Darle formato con un pipe.",
+      "where": "src/routes/expressions.fud",
+      "at": 16
+    },
+    "75e097d4": {
+      "source": "Contar, filtrar y sumar una lista sin salir de la plantilla, y saber qué hacer cuando el compilador rechaza una expresión.",
+      "translation": "Contar, filtrar y sumar una lista sin salir de la plantilla, y saber qué hacer cuando el compilador rechaza una expresión.",
+      "where": "src/routes/expressions.fud",
+      "at": 17
+    },
+    "eac5bfef": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/expressions.fud",
+      "at": 18
+    },
+    "18d2f607": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "where": "src/routes/expressions.fud",
+      "at": 19
+    },
+    "5bb8dc86": {
+      "source": "Sustituye la página de inicio por esta:",
+      "translation": "Sustituye la página de inicio por esta:",
+      "where": "src/routes/expressions.fud",
+      "at": 20
+    },
+    "eacf114d": {
+      "source": "Guarda, y el navegador se recarga con esto:",
+      "translation": "Guarda, y el navegador se recarga con esto:",
+      "where": "src/routes/expressions.fud",
+      "at": 21
+    },
+    "11b28406": {
+      "source": "<0><1>@name</1> escribe un nombre</0> declarado en el <2>@code</2>. El punto de <3>Ana.</3> no se lo lleva, porque detrás no hay otro nombre.",
+      "translation": "<0><1>@name</1> escribe un nombre</0> declarado en el <2>@code</2>. El punto de <3>Ana.</3> no se lo lleva, porque detrás no hay otro nombre.",
+      "where": "src/routes/expressions.fud",
+      "at": 22
+    },
+    "d7244e16": {
+      "source": "<0><1>@(…)</1> escribe una operación</0>: la aritmética, el ternario o una plantilla de texto. Los paréntesis marcan dónde acaba.",
+      "translation": "<0><1>@(…)</1> escribe una operación</0>: la aritmética, el ternario o una plantilla de texto. Los paréntesis marcan dónde acaba.",
+      "where": "src/routes/expressions.fud",
+      "at": 23
+    },
+    "3255bd33": {
+      "source": "<0>Lo que se escribe así llega como texto.</0> Si <1>name</1> llevara un <2><</2>, el navegador lo enseñaría tal cual, sin convertirlo en una etiqueta.",
+      "translation": "<0>Lo que se escribe así llega como texto.</0> Si <1>name</1> llevara un <2><</2>, el navegador lo enseñaría tal cual, sin convertirlo en una etiqueta.",
+      "where": "src/routes/expressions.fud",
+      "at": 24
+    },
+    "d94137bf": {
+      "source": "Cómo se escribe cada valor está en <0>Expresiones y control de flujo</0>.",
+      "translation": "Cómo se escribe cada valor está en <0>Expresiones y control de flujo</0>.",
+      "where": "src/routes/expressions.fud",
+      "at": 25
+    },
+    "fce7424e": {
+      "source": "Un pipe convierte un valor en texto con formato: una moneda, una fecha, un porcentaje. Se crea en el <0>@code</0> y se aplica con <1>|</1>. Cambia el <2>@code</2> y la línea del total:",
+      "translation": "Un pipe convierte un valor en texto con formato: una moneda, una fecha, un porcentaje. Se crea en el <0>@code</0> y se aplica con <1>|</1>. Cambia el <2>@code</2> y la línea del total:",
+      "where": "src/routes/expressions.fud",
+      "at": 26
+    },
+    "b267d6bb": {
+      "source": "El formato sigue el idioma de la página, que en la app recién creada es el inglés. Fudic trae pipes para fechas, números, monedas, porcentajes, tiempos relativos y listas, y puedes escribir los tuyos. Están todos en <0>Pipes</0>.",
+      "translation": "El formato sigue el idioma de la página, que en la app recién creada es el inglés. Fudic trae pipes para fechas, números, monedas, porcentajes, tiempos relativos y listas, y puedes escribir los tuyos. Están todos en <0>Pipes</0>.",
+      "where": "src/routes/expressions.fud",
+      "at": 27
+    },
+    "ae8aec52": {
+      "source": "Añade una lista de notas al <0>@code</0>, debajo de <1>euros</1>:",
+      "translation": "Añade una lista de notas al <0>@code</0>, debajo de <1>euros</1>:",
+      "where": "src/routes/expressions.fud",
+      "at": 28
+    },
+    "86a8d853": {
+      "source": "Y estas líneas al final de la página:",
+      "translation": "Y estas líneas al final de la página:",
+      "where": "src/routes/expressions.fud",
+      "at": 29
+    },
+    "3a359b56": {
+      "source": "Una lista se trabaja con cuatro operaciones y una propiedad: <0>filter</0>, <1>map</1>, <2>reduce</2>, <3>toSorted</3> y <4>.length</4>. Con ellas se cuenta, se filtra, se suma, se busca el máximo y se saca la media.",
+      "translation": "Una lista se trabaja con cuatro operaciones y una propiedad: <0>filter</0>, <1>map</1>, <2>reduce</2>, <3>toSorted</3> y <4>.length</4>. Con ellas se cuenta, se filtra, se suma, se busca el máximo y se saca la media.",
+      "where": "src/routes/expressions.fud",
+      "at": 30
+    },
+    "5fe37e13": {
+      "source": "Busca la primera nota por encima de 8 con <0>find</0>, como lo harías en JavaScript. Añade esta línea al final:",
+      "translation": "Busca la primera nota por encima de 8 con <0>find</0>, como lo harías en JavaScript. Añade esta línea al final:",
+      "where": "src/routes/expressions.fud",
+      "at": 31
+    },
+    "d685da57": {
+      "source": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza, y el navegador enseña el mismo error:",
+      "translation": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza, y el navegador enseña el mismo error:",
+      "where": "src/routes/expressions.fud",
+      "at": 32
+    },
+    "acb57948": {
+      "source": "La plantilla de Fudic no es JavaScript. Lo que escribes en ella se traduce al lenguaje de cualquier servidor, y por eso admite una lista cerrada de operaciones. <0>find</0> no está, pero se escribe con <1>filter</1>. Cambia la línea por esta:",
+      "translation": "La plantilla de Fudic no es JavaScript. Lo que escribes en ella se traduce al lenguaje de cualquier servidor, y por eso admite una lista cerrada de operaciones. <0>find</0> no está, pero se escribe con <1>filter</1>. Cambia la línea por esta:",
+      "where": "src/routes/expressions.fud",
+      "at": 33
+    },
+    "87e30eb5": {
+      "source": "Y la página enseña <0>Above 8: 9</0>. En el editor, el mismo error sale subrayado, y la bombilla ofrece «Explain FUD1140», que abre su explicación.",
+      "translation": "Y la página enseña <0>Above 8: 9</0>. En el editor, el mismo error sale subrayado, y la bombilla ofrece «Explain FUD1140», que abre su explicación.",
+      "where": "src/routes/expressions.fud",
+      "at": 34
+    },
+    "d1e65cb6": {
+      "source": "Un cálculo largo no se escribe en la plantilla. Se calcula en el <0>@code</0> y la plantilla solo lo lee.",
+      "translation": "Un cálculo largo no se escribe en la plantilla. Se calcula en el <0>@code</0> y la plantilla solo lo lee.",
+      "where": "src/routes/expressions.fud",
+      "at": 35
+    },
+    "d93658bb": {
+      "source": "El editor a tu favor",
+      "translation": "El editor a tu favor",
+      "where": "src/routes/expressions.fud",
+      "at": 38
+    },
+    "bb89097b": {
+      "source": "Condiciones y listas",
+      "translation": "Condiciones y listas",
+      "where": "src/routes/expressions.fud",
+      "at": 39
+    }
+  }
+}

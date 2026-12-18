@@ -2,203 +2,231 @@
   "routes/docs/server/rules.fud": {
     "85053143": {
       "source": "Se implementa con <0>check</0>, que recibe el valor y devuelve si es válido:",
+      "translation": "You implement it with <0>check</0>, which receives the value and returns whether it is valid:",
       "where": "src/routes/docs/server/rules.fud",
-      "at": 27
+      "at": 24
     },
     "16dc7588": {
       "source": "Reglas y patrones · Fudic",
+      "translation": "Rules and patterns · Fudic",
       "where": "src/routes/docs/server/rules.fud",
       "at": 0
     },
     "57b913a9": {
       "source": "Reglas y patrones en Fudic: validaciones con nombre que comparten el navegador y el servidor, las que trae Fudic y cómo escribir las tuyas.",
+      "translation": "Rules and patterns in Fudic: named validations shared by the browser and the server, the ones Fudic ships with and how to write your own.",
       "where": "src/routes/docs/server/rules.fud",
       "at": 1
     },
     "6a6215a5": {
       "source": "Validaciones que comparten el navegador y el servidor, y las que trae Fudic.",
+      "translation": "Validations shared by the browser and the server, and the ones Fudic ships with.",
       "where": "src/routes/docs/server/rules.fud",
       "at": 2
     },
     "ef841a37": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/server/rules.fud",
       "at": 3
     },
     "adae99d0": {
       "source": "Qué es una regla",
+      "translation": "What a rule is",
       "where": "src/routes/docs/server/rules.fud",
       "at": 4
     },
     "9d9d96e9": {
       "source": "Las que trae Fudic",
+      "translation": "The ones Fudic ships with",
       "where": "src/routes/docs/server/rules.fud",
       "at": 5
     },
     "bd0899ec": {
       "source": "Patrones",
+      "translation": "Patterns",
       "where": "src/routes/docs/server/rules.fud",
       "at": 6
     },
     "deb88500": {
       "source": "Escribir una regla",
+      "translation": "Writing a rule",
       "where": "src/routes/docs/server/rules.fud",
       "at": 7
     },
     "be9cf1c4": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/server/rules.fud",
       "at": 8
     },
     "a78577ea": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/server/rules.fud",
       "at": 9
     },
     "385b546b": {
       "source": "Reglas y patrones",
+      "translation": "Rules and patterns",
       "where": "src/routes/docs/server/rules.fud",
       "at": 10
     },
     "cec5212b": {
       "source": "Una regla es una validación con nombre: «obligatorio», «como mucho 60 letras», «este alias ya está cogido». Se escribe una vez y se ejecuta en el navegador, para avisar mientras se escribe, y en el servidor, que no se fía de lo que llega.",
+      "translation": "A rule is a named validation: \"required\", \"at most 60 letters\", \"this alias is already taken\". You write it once and it runs in the browser, to warn while the user types, and on the server, which doesn''t trust what arrives.",
       "where": "src/routes/docs/server/rules.fud",
       "at": 11
     },
     "14927b96": {
       "source": "Su sitio principal son los campos de un formulario, con el texto de su error (<0>Validación y validez</0>):",
+      "translation": "Their main place is the fields of a form, with the text of their error (<0>Validation and validity</0>):",
       "where": "src/routes/docs/server/rules.fud",
       "at": 12
     },
-    "01df3bea": {
-      "source": "form person\n  name  str = \"\"\n    required    \"Enter your name.\"\n    max-length 60 \"At most '{'n'}' letters.\"",
+    "9f524352": {
+      "source": "<0>'{'n'}'</0> en el texto sale como el parámetro de la regla, <1>60</1>. Las reglas que trae Fudic valen también en los argumentos de una función (<2>Tipos</2>).",
+      "translation": "<0>'{'n'}'</0> in the text comes out as the rule''s parameter, <1>60</1>. The rules Fudic ships with also work on a function''s arguments (<2>Types</2>).",
       "where": "src/routes/docs/server/rules.fud",
       "at": 13
     },
-    "9f524352": {
-      "source": "<0>'{'n'}'</0> en el texto sale como el parámetro de la regla, <1>60</1>. Las reglas que trae Fudic valen también en los argumentos de una función (<2>Tipos</2>).",
+    "ccf20ec8": {
+      "source": "<0>@fudic/forms</0> trae ocho reglas, las mismas que el HTML ya conoce:",
+      "translation": "<0>@fudic/forms</0> ships eight rules, the same ones HTML already knows:",
       "where": "src/routes/docs/server/rules.fud",
       "at": 14
     },
-    "ccf20ec8": {
-      "source": "<0>@fudic/forms</0> trae ocho reglas, las mismas que el HTML ya conoce:",
+    "ead40680": {
+      "source": "<0>required</0>: hay un valor. <1>\"\"</1> y una lista vacía no lo son.",
+      "translation": "<0>required</0>: there is a value. <1>\"\"</1> and an empty list don''t count.",
       "where": "src/routes/docs/server/rules.fud",
       "at": 15
     },
-    "ead40680": {
-      "source": "<0>required</0>: hay un valor. <1>\"\"</1> y una lista vacía no lo son.",
+    "fe1c1666": {
+      "source": "<0>min n</0> y <1>max n</1>: un número entre esos límites.",
+      "translation": "<0>min n</0> and <1>max n</1>: a number within those limits.",
       "where": "src/routes/docs/server/rules.fud",
       "at": 16
     },
-    "fe1c1666": {
-      "source": "<0>min n</0> y <1>max n</1>: un número entre esos límites.",
+    "82ee893e": {
+      "source": "<0>min-length n</0> y <1>max-length n</1>: los caracteres de un texto, o los elementos de una lista.",
+      "translation": "<0>min-length n</0> and <1>max-length n</1>: the characters of a text, or the elements of a list.",
       "where": "src/routes/docs/server/rules.fud",
       "at": 17
     },
-    "82ee893e": {
-      "source": "<0>min-length n</0> y <1>max-length n</1>: los caracteres de un texto, o los elementos de una lista.",
+    "f0c7086b": {
+      "source": "<0>pattern name</0>: el texto casa con un patrón.",
+      "translation": "<0>pattern name</0>: the text matches a pattern.",
       "where": "src/routes/docs/server/rules.fud",
       "at": 18
     },
-    "f0c7086b": {
-      "source": "<0>pattern name</0>: el texto casa con un patrón.",
+    "fcad8ce4": {
+      "source": "<0>max-size 2mb</0> y <1>accept \"image/png\"</1>: el tamaño y el tipo de un fichero.",
+      "translation": "<0>max-size 2mb</0> and <1>accept \"image/png\"</1>: the size and the type of a file.",
       "where": "src/routes/docs/server/rules.fud",
       "at": 19
     },
-    "fcad8ce4": {
-      "source": "<0>max-size 2mb</0> y <1>accept \"image/png\"</1>: el tamaño y el tipo de un fichero.",
+    "82f2c5b7": {
+      "source": "Salvo <0>required</0>, todas dejan pasar un campo vacío.",
+      "translation": "Except for <0>required</0>, all of them let an empty field pass.",
       "where": "src/routes/docs/server/rules.fud",
       "at": 20
     },
-    "82f2c5b7": {
-      "source": "Salvo <0>required</0>, todas dejan pasar un campo vacío.",
+    "2ec2e515": {
+      "source": "Un patrón es una expresión regular con nombre, para la regla <0>pattern</0>. Casa con el texto entero, sin escribir <1>^</1> ni <2>$</2>:",
+      "translation": "A pattern is a named regular expression, for the <0>pattern</0> rule. It matches the whole text, so you don''t write <1>^</1> or <2>$</2>:",
       "where": "src/routes/docs/server/rules.fud",
       "at": 21
     },
-    "2ec2e515": {
-      "source": "Un patrón es una expresión regular con nombre, para la regla <0>pattern</0>. Casa con el texto entero, sin escribir <1>^</1> ni <2>$</2>:",
+    "ccdf2046": {
+      "source": "Fudic trae uno, <0>email</0>: el mismo con el que el HTML valida un <1><input type=\"email\"></1>.",
+      "translation": "Fudic ships one, <0>email</0>: the same one HTML uses to validate an <1><input type=\"email\"></1>.",
       "where": "src/routes/docs/server/rules.fud",
       "at": 22
     },
-    "189c2829": {
-      "source": "pattern web-url  https?://.+",
+    "153d729a": {
+      "source": "Una regla propia se declara en un <0>.fudapi</0>, por convención en <1>src/rules/</1>. La declaración dice qué valida, dónde se ejecuta y con qué código falla:",
+      "translation": "You declare your own rule in a <0>.fudapi</0>, by convention in <1>src/rules/</1>. The declaration says what it validates, where it runs and which code it fails with:",
       "where": "src/routes/docs/server/rules.fud",
       "at": 23
     },
-    "ccdf2046": {
-      "source": "Fudic trae uno, <0>email</0>: el mismo con el que el HTML valida un <1><input type=\"email\"></1>.",
-      "where": "src/routes/docs/server/rules.fud",
-      "at": 24
-    },
-    "153d729a": {
-      "source": "Una regla propia se declara en un <0>.fudapi</0>, por convención en <1>src/rules/</1>. La declaración dice qué valida, dónde se ejecuta y con qué código falla:",
+    "9d6ba6be": {
+      "source": "<0>runs</0> dice dónde se ejecuta:",
+      "translation": "<0>runs</0> says where it runs:",
       "where": "src/routes/docs/server/rules.fud",
       "at": 25
     },
-    "dcb67d5a": {
-      "source": "# The alias is taken. Asked while the user types, and checked again on submit.\nrule alias-taken\n  on field str\n  runs remote\n  fails alias-taken",
+    "bd941b00": {
+      "source": "<0><1>both</1></0>: en el navegador mientras se escribe, y en el servidor al enviar. Sirve para lo que se comprueba solo con el valor. Se implementa en <2>src/browser</2>.",
+      "translation": "<0><1>both</1></0>: in the browser while the user types, and on the server on submit. It suits whatever can be checked from the value alone. You implement it in <2>src/browser</2>.",
       "where": "src/routes/docs/server/rules.fud",
       "at": 26
     },
-    "545a9a15": {
-      "source": "aliasTaken.check(async (value) => !(await aliases.exists(value)));",
-      "where": "src/routes/docs/server/rules.fud",
-      "at": 28
-    },
-    "9d6ba6be": {
-      "source": "<0>runs</0> dice dónde se ejecuta:",
-      "where": "src/routes/docs/server/rules.fud",
-      "at": 29
-    },
-    "bd941b00": {
-      "source": "<0><1>both</1></0>: en el navegador mientras se escribe, y en el servidor al enviar. Sirve para lo que se comprueba solo con el valor. Se implementa en <2>src/browser</2>.",
-      "where": "src/routes/docs/server/rules.fud",
-      "at": 30
-    },
     "18b6715d": {
       "source": "<0><1>server</1></0>: solo en el servidor, al enviar. Sirve para lo que necesita datos que no salen del servidor.",
+      "translation": "<0><1>server</1></0>: only on the server, on submit. It suits whatever needs data that never leaves the server.",
       "where": "src/routes/docs/server/rules.fud",
-      "at": 31
+      "at": 27
     },
     "67ed1b9a": {
       "source": "<0><1>remote</1></0>: como <2>server</2>, pero el navegador se la pregunta mientras se escribe, 300 ms después de la última tecla. Es la de «ese alias ya está cogido».",
+      "translation": "<0><1>remote</1></0>: like <2>server</2>, but the browser asks it while the user types, 300 ms after the last keystroke. This is the one for \"that alias is already taken\".",
       "where": "src/routes/docs/server/rules.fud",
-      "at": 32
+      "at": 28
     },
     "d555baae": {
       "source": "<0>fudic g rule name</0> escribe la declaración y su <1>check</1> en la carpeta que toca según <2>runs</2> (<3><4>fudic generate rule</4></3>).",
+      "translation": "<0>fudic g rule name</0> writes the declaration and its <1>check</1> in the right folder according to <2>runs</2> (<3><4>fudic generate rule</4></3>).",
       "where": "src/routes/docs/server/rules.fud",
-      "at": 33
+      "at": 29
     },
     "28736c45": {
       "source": "Una regla puede recibir parámetros con su tipo (<0>low i32</0>) y citarlos en su código: <1>fails between low high</1>. El texto los usa como <2>'{'low'}'</2>.",
+      "translation": "A rule can take parameters with their types (<0>low i32</0>) and cite them in its code: <1>fails between low high</1>. The text uses them as <2>'{'low'}'</2>.",
       "where": "src/routes/docs/server/rules.fud",
-      "at": 34
+      "at": 30
     },
     "28a4e280": {
       "source": "<0>on field</0> valida un campo; <1>on group</1>, un grupo de campos, como «las dos contraseñas coinciden»; <2>on form</2>, el formulario entero. Los errores de las de grupo y de formulario van en el <3>summary</3> del formulario (<4>Validación y validez</4>).",
+      "translation": "<0>on field</0> validates a field; <1>on group</1>, a group of fields, such as \"both passwords match\"; <2>on form</2>, the whole form. The errors of group and form rules go in the form''s <3>summary</3> (<4>Validation and validity</4>).",
       "where": "src/routes/docs/server/rules.fud",
-      "at": 35
+      "at": 31
     },
     "d313cb87": {
       "source": "Con <0>messages</0> se declara el texto por defecto de un código para todo el proyecto (<1>Los textos</1>).",
+      "translation": "With <0>messages</0> you declare the default text of a code for the whole project (<1>The messages</1>).",
       "where": "src/routes/docs/server/rules.fud",
-      "at": 36
+      "at": 32
     },
     "34c06532": {
       "source": "Una regla <0>server</0> o <1>remote</1> se llama como una función, y puede llevar <2>use</2> y <3>skip</3> para su cadena.",
+      "translation": "A <0>server</0> or <1>remote</1> rule is called like a function, and can take <2>use</2> and <3>skip</3> for its chain.",
       "where": "src/routes/docs/server/rules.fud",
-      "at": 37
+      "at": 33
     },
     "ec17a6d2": {
       "source": "<0>Validación de formularios</0>: las reglas que el HTML ya trae.",
+      "translation": "<0>Form validation</0>: the rules HTML already ships with.",
       "where": "src/routes/docs/server/rules.fud",
-      "at": 38
+      "at": 34
     },
     "60ebd7f5": {
       "source": "<0>Expresiones regulares</0>: la sintaxis de un patrón.",
+      "translation": "<0>Regular expressions</0>: the syntax of a pattern.",
       "where": "src/routes/docs/server/rules.fud",
-      "at": 39
+      "at": 35
+    },
+    "6e9e8294": {
+      "source": "Middlewares y cadena",
+      "translation": "Middlewares and chains",
+      "where": "src/routes/docs/server/rules.fud",
+      "at": 36
+    },
+    "da5534e8": {
+      "source": "Pipes",
+      "translation": "Pipes",
+      "where": "src/routes/docs/server/rules.fud",
+      "at": 37
     }
   }
 }

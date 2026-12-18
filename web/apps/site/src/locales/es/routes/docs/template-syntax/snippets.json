@@ -60,51 +60,51 @@
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 9
     },
-    "2850a92a": {
-      "source": "@snippet row(label: string, value: string) '{'\n  <dt>@label</dt>\n  <dd>@value</dd>\n'}'\n\n<dl>\n  @render row(\"Plan\", \"Basic\")\n  @render row(\"Price\", @plan.price)\n</dl>",
-      "translation": "@snippet row(label: string, value: string) '{'\n  <dt>@label</dt>\n  <dd>@value</dd>\n'}'\n\n<dl>\n  @render row(\"Plan\", \"Basic\")\n  @render row(\"Price\", @plan.price)\n</dl>",
-      "where": "src/routes/docs/template-syntax/snippets.fud",
-      "at": 10
-    },
     "6723f934": {
       "source": "Al usar el snippet, un texto fijo se pasa tal cual y un valor se pasa con <0>@</0>. Un parámetro puede tener valor por defecto (<1>tone: string = \"info\"</1>), y se le puede pasar un valor por su nombre (<2>tone: \"warning\"</2>).",
       "translation": "Al usar el snippet, un texto fijo se pasa tal cual y un valor se pasa con <0>@</0>. Un parámetro puede tener valor por defecto (<1>tone: string = \"info\"</1>), y se le puede pasar un valor por su nombre (<2>tone: \"warning\"</2>).",
       "where": "src/routes/docs/template-syntax/snippets.fud",
-      "at": 11
+      "at": 10
     },
     "7d6fc21d": {
       "source": "Un snippet que solo usa un fichero se declara en ese fichero. Para compartirlo, va en un fichero de snippets en <0>src/snippets/</0>, que se crea con <1>fudic g snippet ui priceTag</1>. Después se enlaza con <2><link rel=\"snippet\"></2>:",
       "translation": "Un snippet que solo usa un fichero se declara en ese fichero. Para compartirlo, va en un fichero de snippets en <0>src/snippets/</0>, que se crea con <1>fudic g snippet ui priceTag</1>. Después se enlaza con <2><link rel=\"snippet\"></2>:",
       "where": "src/routes/docs/template-syntax/snippets.fud",
-      "at": 12
-    },
-    "6f5e570f": {
-      "source": "<link rel=\"layout\" href=\"../layouts/_layout.fud\">\n<link rel=\"snippet\" href=\"../snippets/ui.fud\">\n\n@render priceTag(9)",
-      "translation": "<link rel=\"layout\" href=\"../layouts/_layout.fud\">\n<link rel=\"snippet\" href=\"../snippets/ui.fud\">\n\n@render priceTag(9)",
-      "where": "src/routes/docs/template-syntax/snippets.fud",
-      "at": 13
+      "at": 11
     },
     "1cc06142": {
       "source": "Si dos ficheros tienen un snippet con el mismo nombre, enlaza uno con un prefijo: <0><link rel=\"snippet\" href=\"…\" as=\"fields\"></0>, y úsalo como <1>@render fields.priceTag(…)</1>.",
       "translation": "Si dos ficheros tienen un snippet con el mismo nombre, enlaza uno con un prefijo: <0><link rel=\"snippet\" href=\"…\" as=\"fields\"></0>, y úsalo como <1>@render fields.priceTag(…)</1>.",
       "where": "src/routes/docs/template-syntax/snippets.fud",
-      "at": 14
+      "at": 12
     },
     "2fb46c20": {
       "source": "<0>Un snippet</0> para no repetir markup, sin coste: ni JavaScript ni shadow DOM.",
       "translation": "<0>Un snippet</0> para no repetir markup, sin coste: ni JavaScript ni shadow DOM.",
       "where": "src/routes/docs/template-syntax/snippets.fud",
-      "at": 15
+      "at": 13
     },
     "4cd5c1b2": {
       "source": "<0>Un componente</0> si necesitas estado, eventos, estilos propios o slots.",
       "translation": "<0>Un componente</0> si necesitas estado, eventos, estilos propios o slots.",
       "where": "src/routes/docs/template-syntax/snippets.fud",
-      "at": 16
+      "at": 14
     },
     "bb6b6a71": {
       "source": "Un snippet no tiene estilos: toma los del sitio donde se usa. Por eso, uno que pinta un encabezado solo se usa en una ruta o un layout, nunca dentro de un componente.",
       "translation": "Un snippet no tiene estilos: toma los del sitio donde se usa. Por eso, uno que pinta un encabezado solo se usa en una ruta o un layout, nunca dentro de un componente.",
+      "where": "src/routes/docs/template-syntax/snippets.fud",
+      "at": 15
+    },
+    "f2c4436a": {
+      "source": "Rutas y layouts",
+      "translation": "Rutas y layouts",
+      "where": "src/routes/docs/template-syntax/snippets.fud",
+      "at": 16
+    },
+    "47d64f14": {
+      "source": "Expresiones y control de flujo",
+      "translation": "Expresiones y control de flujo",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 17
     }

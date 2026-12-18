@@ -1,0 +1,238 @@
+{
+  "routes/await.fud": {
+    "abe87b83": {
+      "source": "Esperar datos con @await · Tutoriales de Fudic",
+      "translation": "Esperar datos con @await · Tutoriales de Fudic",
+      "where": "src/routes/await.fud",
+      "at": 0
+    },
+    "cac486c0": {
+      "source": "Envía la página de Fudic antes de tener todos sus datos: cada bloque @await se pinta cuando llega el suyo, en orden, con @catch para los errores y sin JavaScript.",
+      "translation": "Envía la página de Fudic antes de tener todos sus datos: cada bloque @await se pinta cuando llega el suyo, en orden, con @catch para los errores y sin JavaScript.",
+      "where": "src/routes/await.fud",
+      "at": 1
+    },
+    "ae38050f": {
+      "source": "La página sale en cuanto tiene lo rápido, y cada @await se pinta cuando llega su dato.",
+      "translation": "La página sale en cuanto tiene lo rápido, y cada @await se pinta cuando llega su dato.",
+      "where": "src/routes/await.fud",
+      "at": 2
+    },
+    "8ef5f716": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/await.fud",
+      "at": 3
+    },
+    "e328c911": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/await.fud",
+      "at": 4
+    },
+    "33296c92": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/await.fud",
+      "at": 5
+    },
+    "d891f2d0": {
+      "source": "2. Dale datos lentos a la página",
+      "translation": "2. Dale datos lentos a la página",
+      "where": "src/routes/await.fud",
+      "at": 6
+    },
+    "e25761ee": {
+      "source": "3. Espera un dato",
+      "translation": "3. Espera un dato",
+      "where": "src/routes/await.fud",
+      "at": 7
+    },
+    "67957a48": {
+      "source": "4. Cuando un dato falla",
+      "translation": "4. Cuando un dato falla",
+      "where": "src/routes/await.fud",
+      "at": 8
+    },
+    "f001fc5a": {
+      "source": "5. En orden",
+      "translation": "5. En orden",
+      "where": "src/routes/await.fud",
+      "at": 9
+    },
+    "d439a4e2": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/await.fud",
+      "at": 10
+    },
+    "2969be5d": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/await.fud",
+      "at": 11
+    },
+    "345939dc": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Sintaxis de plantilla",
+      "where": "src/routes/await.fud",
+      "at": 12
+    },
+    "c29e7367": {
+      "source": "Esperar datos con <0>@await</0>",
+      "translation": "Esperar datos con <0>@await</0>",
+      "where": "src/routes/await.fud",
+      "at": 13
+    },
+    "8019d59c": {
+      "source": "Haces un panel cuyo título sale al instante, mientras sus cifras tardan dos segundos y sus noticias fallan a los tres. Cada parte se pinta cuando llega, sin JavaScript.",
+      "translation": "Haces un panel cuyo título sale al instante, mientras sus cifras tardan dos segundos y sus noticias fallan a los tres. Cada parte se pinta cuando llega, sin JavaScript.",
+      "where": "src/routes/await.fud",
+      "at": 14
+    },
+    "d7ea52ad": {
+      "source": "Marcar con <0>later</0> los datos que pueden llegar después, y esperarlos en la vista con <1>@await</1>.",
+      "translation": "Marcar con <0>later</0> los datos que pueden llegar después, y esperarlos en la vista con <1>@await</1>.",
+      "where": "src/routes/await.fud",
+      "at": 15
+    },
+    "ee02cc91": {
+      "source": "Pintar un error con <0>@catch</0>, y saber por qué la página sigue respondiendo 200.",
+      "translation": "Pintar un error con <0>@catch</0>, y saber por qué la página sigue respondiendo 200.",
+      "where": "src/routes/await.fud",
+      "at": 16
+    },
+    "5bfaafbd": {
+      "source": "Saber en qué orden se pintan los bloques.",
+      "translation": "Saber en qué orden se pintan los bloques.",
+      "where": "src/routes/await.fud",
+      "at": 17
+    },
+    "8c188d6a": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/await.fud",
+      "at": 18
+    },
+    "acbf3505": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "where": "src/routes/await.fud",
+      "at": 19
+    },
+    "c592f398": {
+      "source": "Los datos de una página los da su servidor. En otra terminal, dentro de <0>my-app</0>, genéraselo a la página de inicio:",
+      "translation": "Los datos de una página los da su servidor. En otra terminal, dentro de <0>my-app</0>, genéraselo a la página de inicio:",
+      "where": "src/routes/await.fud",
+      "at": 20
+    },
+    "ed313a2d": {
+      "source": "La CLI crea el contrato de los datos (<0>index.fudapi</0>), el código que los calcula (<1>src/server/routes/index.ts</1>), enlaza el contrato desde la página, añade <2>@fudic/http</2> al <3>package.json</3> y lo instala. Sustituye el contrato por este:",
+      "translation": "La CLI crea el contrato de los datos (<0>index.fudapi</0>), el código que los calcula (<1>src/server/routes/index.ts</1>), enlaza el contrato desde la página, añade <2>@fudic/http</2> al <3>package.json</3> y lo instala. Sustituye el contrato por este:",
+      "where": "src/routes/await.fud",
+      "at": 21
+    },
+    "c87214d6": {
+      "source": "<0>later</0> marca un dato que puede llegar después que la página. Y el código, con dos datos lentos a propósito:",
+      "translation": "<0>later</0> marca un dato que puede llegar después que la página. Y el código, con dos datos lentos a propósito:",
+      "where": "src/routes/await.fud",
+      "at": 22
+    },
+    "39144dd4": {
+      "source": "<0>title</0> llega al momento. <1>stats</1> es una promesa que tarda dos segundos, y <2>news</2>, una que falla a los tres. El servidor no las espera: las devuelve tal cual. Cómo se escriben los datos de una página está en <3>Los datos de la página</3>.",
+      "translation": "<0>title</0> llega al momento. <1>stats</1> es una promesa que tarda dos segundos, y <2>news</2>, una que falla a los tres. El servidor no las espera: las devuelve tal cual. Cómo se escriben los datos de una página está en <3>Los datos de la página</3>.",
+      "where": "src/routes/await.fud",
+      "at": 23
+    },
+    "d501324a": {
+      "source": "Sustituye la página de inicio por esta:",
+      "translation": "Sustituye la página de inicio por esta:",
+      "where": "src/routes/await.fud",
+      "at": 24
+    },
+    "d505ade9": {
+      "source": "Recarga el navegador. <0>Dashboard</0> sale enseguida, y dos segundos después aparece debajo <1>87 of 120 users are active.</1> Leída como flujo, la respuesta llega así:",
+      "translation": "Recarga el navegador. <0>Dashboard</0> sale enseguida, y dos segundos después aparece debajo <1>87 of 120 users are active.</1> Leída como flujo, la respuesta llega así:",
+      "where": "src/routes/await.fud",
+      "at": 25
+    },
+    "7947a15a": {
+      "source": "<0>La página no espera a su dato más lento.</0> El servidor envía lo que ya tiene, y el bloque de <1>@await</1> llega en la misma respuesta cuando su promesa se resuelve.",
+      "translation": "<0>La página no espera a su dato más lento.</0> El servidor envía lo que ya tiene, y el bloque de <1>@await</1> llega en la misma respuesta cuando su promesa se resuelve.",
+      "where": "src/routes/await.fud",
+      "at": 26
+    },
+    "4138cd4e": {
+      "source": "<0>Dentro del bloque, <1>data.stats</1> ya es su valor.</0> Fuera no se puede leer, porque aún no ha llegado.",
+      "translation": "<0>Dentro del bloque, <1>data.stats</1> ya es su valor.</0> Fuera no se puede leer, porque aún no ha llegado.",
+      "where": "src/routes/await.fud",
+      "at": 27
+    },
+    "4bac3ce1": {
+      "source": "<0>No hay rama de «Cargando…».</0> Quitarla al llegar el dato necesitaría JavaScript. Para que la página no salte, resérvale el hueco con CSS, con una altura mínima.",
+      "translation": "<0>No hay rama de «Cargando…».</0> Quitarla al llegar el dato necesitaría JavaScript. Para que la página no salte, resérvale el hueco con CSS, con una altura mínima.",
+      "where": "src/routes/await.fud",
+      "at": 28
+    },
+    "40e54cc9": {
+      "source": "Añade al final un bloque para las noticias, con su <0>@catch</0>:",
+      "translation": "Añade al final un bloque para las noticias, con su <0>@catch</0>:",
+      "where": "src/routes/await.fud",
+      "at": 29
+    },
+    "332a5953": {
+      "source": "<0>El error se pinta en su sitio.</0> <1>e</1> trae el <2>status</2> y el <3>title</3> del error que lanzó el servidor, aquí un <4>notFound</4>. Sin <5>@catch</5>, el bloque no pintaría nada y la página seguiría.",
+      "translation": "<0>El error se pinta en su sitio.</0> <1>e</1> trae el <2>status</2> y el <3>title</3> del error que lanzó el servidor, aquí un <4>notFound</4>. Sin <5>@catch</5>, el bloque no pintaría nada y la página seguiría.",
+      "where": "src/routes/await.fud",
+      "at": 30
+    },
+    "6bcdbdb2": {
+      "source": "<0>La página responde 200 aunque un bloque falle.</0> Cuando sale el primer byte, el status ya está enviado y no se puede cambiar. Lo que decide si la página existe (que no se encuentre, que falte permiso, una redirección) se resuelve antes, en el servidor, sin <1>later</1>.",
+      "translation": "<0>La página responde 200 aunque un bloque falle.</0> Cuando sale el primer byte, el status ya está enviado y no se puede cambiar. Lo que decide si la página existe (que no se encuentre, que falte permiso, una redirección) se resuelve antes, en el servidor, sin <1>later</1>.",
+      "where": "src/routes/await.fud",
+      "at": 31
+    },
+    "10dfa31e": {
+      "source": "Pon el bloque de las noticias, el lento, encima del de las cifras:",
+      "translation": "Pon el bloque de las noticias, el lento, encima del de las cifras:",
+      "where": "src/routes/await.fud",
+      "at": 32
+    },
+    "d29a6fd7": {
+      "source": "Las cifras estaban listas a los dos segundos, pero ahora salen a los tres, junto a las noticias. Las promesas arrancan a la vez, y los bloques se pintan en el orden del documento: cada uno espera al anterior. Pon lo más lento al final, y deja los bloques como estaban.",
+      "translation": "Las cifras estaban listas a los dos segundos, pero ahora salen a los tres, junto a las noticias. Las promesas arrancan a la vez, y los bloques se pintan en el orden del documento: cada uno espera al anterior. Pon lo más lento al final, y deja los bloques como estaban.",
+      "where": "src/routes/await.fud",
+      "at": 33
+    },
+    "135fcae7": {
+      "source": "<0>@await</0> solo va en el cuerpo de una ruta. Un componente recibe el valor ya resuelto, como una prop.",
+      "translation": "<0>@await</0> solo va en el cuerpo de una ruta. Un componente recibe el valor ya resuelto, como una prop.",
+      "where": "src/routes/await.fud",
+      "at": 34
+    },
+    "b9dc33d5": {
+      "source": "<0>@await</0>, con la pieza del estándar que lo hará más rápido, está en <1>@await</1>. El comando, en <2><3>fudic generate api</3></2>.",
+      "translation": "<0>@await</0>, con la pieza del estándar que lo hará más rápido, está en <1>@await</1>. El comando, en <2><3>fudic generate api</3></2>.",
+      "where": "src/routes/await.fud",
+      "at": 35
+    },
+    "326e485b": {
+      "source": "El proyecto terminado está en <0>la solución de Esperar datos con @await, en GitHub</0>. Compara tu <1>index.fud</1> y tu <2>src/server/routes/index.ts</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Esperar datos con @await, en GitHub</0>. Compara tu <1>index.fud</1> y tu <2>src/server/routes/index.ts</2> con los suyos.",
+      "where": "src/routes/await.fud",
+      "at": 36
+    },
+    "930f71f9": {
+      "source": "HTML sin escapar con @raw",
+      "translation": "HTML sin escapar con @raw",
+      "where": "src/routes/await.fud",
+      "at": 37
+    },
+    "ff89188a": {
+      "source": "URLs en atributos",
+      "translation": "URLs en atributos",
+      "where": "src/routes/await.fud",
+      "at": 38
+    }
+  }
+}

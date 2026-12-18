@@ -66,113 +66,107 @@
       "where": "src/routes/docs/cli/generate/api.fud",
       "at": 10
     },
-    "c60f177d": {
-      "source": "fudic generate api <piece>",
-      "translation": "fudic generate api <piece>",
-      "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 11
-    },
     "d13e4b48": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 12
+      "at": 11
     },
     "2c879c05": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 13
+      "at": 12
     },
     "8cda2250": {
       "source": "<piece>",
       "translation": "<piece>",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 14
+      "at": 13
     },
     "4ef8afac": {
       "source": "La pieza, con su camino relativo al proyecto: el <0>.fud</0> de una ruta o de un componente, o la carpeta de un componente. Por ejemplo, <1>src/components/shop-cart</1> o <2>src/routes/about.fud</2>.",
       "translation": "La pieza, con su camino relativo al proyecto: el <0>.fud</0> de una ruta o de un componente, o la carpeta de un componente. Por ejemplo, <1>src/components/shop-cart</1> o <2>src/routes/about.fud</2>.",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 15
+      "at": 14
     },
     "1b80a585": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 16
+      "at": 15
     },
     "36c6a86c": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 17
+      "at": 16
     },
     "03cafd65": {
       "source": "--project <name>",
       "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 18
+      "at": 17
     },
     "2e82e4c4": {
       "source": "La app donde se crea. Por defecto, en la que estás.",
       "translation": "La app donde se crea. Por defecto, en la que estás.",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 19
+      "at": 18
     },
     "964201be": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 20
+      "at": 19
     },
     "164b6931": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 21
+      "at": 20
     },
     "eaf4ea05": {
       "source": "--force",
       "translation": "--force",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 22
+      "at": 21
     },
     "1d69634f": {
       "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "translation": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 23
+      "at": 22
     },
     "c6f98e0e": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 24
-    },
-    "3d62b5d7": {
-      "source": "fudic g api src/components/shop-cart\nfudic g api src/routes/about.fud --project web",
-      "translation": "fudic g api src/components/shop-cart\nfudic g api src/routes/about.fud --project web",
-      "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 25
-    },
-    "f2b894c6": {
-      "source": "fudic g api src/routes/about.fud --dry-run\ndry run — nothing written\n  create  src/routes/about.fudapi\n  create  src/server/routes/about.ts\n  modify  src/routes/about.fud\n  modify  package.json\n  run     pnpm install (in .)\n--- src/routes/about.fud\n+++ src/routes/about.fud\n@@ line 2 @@\n+<link rel=\"server\" href=\"./about.fudapi\">\n--- package.json\n+++ package.json\n@@ line 14 @@\n+    \"@fudic/http\": \"0.0.1\",",
-      "translation": "fudic g api src/routes/about.fud --dry-run\ndry run — nothing written\n  create  src/routes/about.fudapi\n  create  src/server/routes/about.ts\n  modify  src/routes/about.fud\n  modify  package.json\n  run     pnpm install (in .)\n--- src/routes/about.fud\n+++ src/routes/about.fud\n@@ line 2 @@\n+<link rel=\"server\" href=\"./about.fudapi\">\n--- package.json\n+++ package.json\n@@ line 14 @@\n+    \"@fudic/http\": \"0.0.1\",",
-      "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 26
+      "at": 23
     },
     "063f53d6": {
       "source": "Añade <0>@fudic/http</0> al proyecto si no lo tiene.",
       "translation": "Añade <0>@fudic/http</0> al proyecto si no lo tiene.",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 27
+      "at": 24
     },
     "7a1552e3": {
       "source": "<0>El contrato <1>.fudapi</1></0>: lo que se declara en él y cómo se implementa.",
       "translation": "<0>El contrato <1>.fudapi</1></0>: lo que se declara en él y cómo se implementa.",
       "where": "src/routes/docs/cli/generate/api.fud",
-      "at": 28
+      "at": 25
+    },
+    "85c8a649": {
+      "source": "fudic generate term",
+      "translation": "fudic generate term",
+      "where": "src/routes/docs/cli/generate/api.fud",
+      "at": 26
+    },
+    "f10c9b1c": {
+      "source": "fudic generate showcase",
+      "translation": "fudic generate showcase",
+      "where": "src/routes/docs/cli/generate/api.fud",
+      "at": 27
     }
   }
 }

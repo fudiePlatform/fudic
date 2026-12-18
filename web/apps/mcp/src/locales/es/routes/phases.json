@@ -1,0 +1,172 @@
+{
+  "routes/phases.fud": {
+    "a0432395": {
+      "source": "Las fases de una pieza · Fudic",
+      "translation": "Las fases de una pieza · Fudic",
+      "where": "src/routes/phases.fud",
+      "at": 0
+    },
+    "368ce92c": {
+      "source": "Cada componente y cada página que construye un modelo con el MCP de Fudic pasa por las mismas fases, en el mismo orden. En dos de ellas habla la persona.",
+      "translation": "Cada componente y cada página que construye un modelo con el MCP de Fudic pasa por las mismas fases, en el mismo orden. En dos de ellas habla la persona.",
+      "where": "src/routes/phases.fud",
+      "at": 1
+    },
+    "3c4d8559": {
+      "source": "Las fases por las que pasa cada pieza que construye un modelo con el MCP de Fudic, y en cuáles habla la persona.",
+      "translation": "Las fases por las que pasa cada pieza que construye un modelo con el MCP de Fudic, y en cuáles habla la persona.",
+      "where": "src/routes/phases.fud",
+      "at": 2
+    },
+    "a63139e3": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/phases.fud",
+      "at": 3
+    },
+    "5d7dc9bf": {
+      "source": "Las fases",
+      "translation": "Las fases",
+      "where": "src/routes/phases.fud",
+      "at": 4
+    },
+    "fed712af": {
+      "source": "Rojo por la razón correcta",
+      "translation": "Rojo por la razón correcta",
+      "where": "src/routes/phases.fud",
+      "at": 5
+    },
+    "81f0d246": {
+      "source": "Los tests son el juez",
+      "translation": "Los tests son el juez",
+      "where": "src/routes/phases.fud",
+      "at": 6
+    },
+    "ed11c049": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/phases.fud",
+      "at": 7
+    },
+    "d9a6b045": {
+      "source": "Las fases de una pieza",
+      "translation": "Las fases de una pieza",
+      "where": "src/routes/phases.fud",
+      "at": 8
+    },
+    "4318782d": {
+      "source": "Cada componente y cada página pasa por las mismas fases, siempre en el mismo orden. El modelo hace casi todas, y en dos de ellas habla la persona. <0>fudic_status</0> dice en qué fase está cada pieza.",
+      "translation": "Cada componente y cada página pasa por las mismas fases, siempre en el mismo orden. El modelo hace casi todas, y en dos de ellas habla la persona. <0>fudic_status</0> dice en qué fase está cada pieza.",
+      "where": "src/routes/phases.fud",
+      "at": 9
+    },
+    "ba3e5b13": {
+      "source": "<0>Criterios.</0> El modelo propone las props de la pieza y sus <1>criterios de aceptación</1>, y los escribe en el <2>.fudspec</2> y su fixture. El fixture es un fichero TypeScript con un juego de props para cada caso. La fase termina cuando tú los apruebas.",
+      "translation": "<0>Criterios.</0> El modelo propone las props de la pieza y sus <1>criterios de aceptación</1>, y los escribe en el <2>.fudspec</2> y su fixture. El fixture es un fichero TypeScript con un juego de props para cada caso. La fase termina cuando tú los apruebas.",
+      "where": "src/routes/phases.fud",
+      "at": 10
+    },
+    "de923945": {
+      "source": "<0>Contrato.</0> Si la pieza pide datos al servidor, el modelo escribe su <1><2>.fudapi</2></1>, el fichero que declara qué datos pide y qué puede fallar.",
+      "translation": "<0>Contrato.</0> Si la pieza pide datos al servidor, el modelo escribe su <1><2>.fudapi</2></1>, el fichero que declara qué datos pide y qué puede fallar.",
+      "where": "src/routes/phases.fud",
+      "at": 11
+    },
+    "dfee26e3": {
+      "source": "<0>Rojo</0>, el color de una prueba que falla. El modelo escribe los tests unitarios y ejecuta los tests y los criterios. Todos tienen que fallar, porque la pieza aún no hace nada.",
+      "translation": "<0>Rojo</0>, el color de una prueba que falla. El modelo escribe los tests unitarios y ejecuta los tests y los criterios. Todos tienen que fallar, porque la pieza aún no hace nada.",
+      "where": "src/routes/phases.fud",
+      "at": 12
+    },
+    "c7716efe": {
+      "source": "<0>Vista.</0> El modelo escribe el <1>.fud</1>, el fichero del componente o de la página, hasta que pasan los tests y los criterios.",
+      "translation": "<0>Vista.</0> El modelo escribe el <1>.fud</1>, el fichero del componente o de la página, hasta que pasan los tests y los criterios.",
+      "where": "src/routes/phases.fud",
+      "at": 13
+    },
+    "98024c60": {
+      "source": "<0>Conexión.</0> Si la pieza tiene <1>.fudapi</1>, el modelo escribe el código de servidor que responde a cada petición.",
+      "translation": "<0>Conexión.</0> Si la pieza tiene <1>.fudapi</1>, el modelo escribe el código de servidor que responde a cada petición.",
+      "where": "src/routes/phases.fud",
+      "at": 14
+    },
+    "279d3273": {
+      "source": "<0>Documentación.</0> El modelo documenta el componente y cada prop con un comentario en el código. Es lo que lee quien use el componente después, sea una persona o un modelo.",
+      "translation": "<0>Documentación.</0> El modelo documenta el componente y cada prop con un comentario en el código. Es lo que lee quien use el componente después, sea una persona o un modelo.",
+      "where": "src/routes/phases.fud",
+      "at": 15
+    },
+    "aad5061f": {
+      "source": "<0>Catálogo.</0> Una librería de componentes puede tener un catálogo: unas páginas que enseñan cada componente con todos sus casos, creadas con <1><2>fudic generate showcase</2></1>. Si la librería lo tiene, el modelo añade el componente nuevo. Si no, la fase no existe.",
+      "translation": "<0>Catálogo.</0> Una librería de componentes puede tener un catálogo: unas páginas que enseñan cada componente con todos sus casos, creadas con <1><2>fudic generate showcase</2></1>. Si la librería lo tiene, el modelo añade el componente nuevo. Si no, la fase no existe.",
+      "where": "src/routes/phases.fud",
+      "at": 16
+    },
+    "0eecc5d4": {
+      "source": "<0>Aspecto.</0> Si la pieza es un componente, el modelo te enseña una captura de cada caso. La fase termina cuando tú apruebas cómo se ve.",
+      "translation": "<0>Aspecto.</0> Si la pieza es un componente, el modelo te enseña una captura de cada caso. La fase termina cuando tú apruebas cómo se ve.",
+      "where": "src/routes/phases.fud",
+      "at": 17
+    },
+    "ce9ca3d0": {
+      "source": "Después de la última fase, el modelo marca la pieza como terminada. Las dos aprobaciones las cuenta <0>Aprobar, caducar y reabrir</0>.",
+      "translation": "Después de la última fase, el modelo marca la pieza como terminada. Las dos aprobaciones las cuenta <0>Aprobar, caducar y reabrir</0>.",
+      "where": "src/routes/phases.fud",
+      "at": 18
+    },
+    "71d1f0ff": {
+      "source": "Antes de escribir la vista, cada test tiene que fallar porque la pieza aún no hace lo que pide el test. Ese resultado es <0>fail</0>. Un test que ni siquiera se ejecuta, por un error de tipos o un fichero que falta, sale <1>broken</1>. Un test roto no es rojo: es un error del modelo, y el modelo tiene que corregirlo antes de seguir.",
+      "translation": "Antes de escribir la vista, cada test tiene que fallar porque la pieza aún no hace lo que pide el test. Ese resultado es <0>fail</0>. Un test que ni siquiera se ejecuta, por un error de tipos o un fichero que falta, sale <1>broken</1>. Un test roto no es rojo: es un error del modelo, y el modelo tiene que corregirlo antes de seguir.",
+      "where": "src/routes/phases.fud",
+      "at": 19
+    },
+    "6aa6e835": {
+      "source": "En <0>la conversación de ejemplo</0>, los tests salieron rotos dos veces antes de fallar como debían:",
+      "translation": "En <0>la conversación de ejemplo</0>, los tests salieron rotos dos veces antes de fallar como debían:",
+      "where": "src/routes/phases.fud",
+      "at": 20
+    },
+    "e04d47cd": {
+      "source": "En la fase de vista, el modelo cambia el <0>.fud</0> y no toca los tests ni los criterios. Si cree que un test está mal, te lo explica y espera tu respuesta. Cambiar un criterio exige además aprobarlo otra vez.",
+      "translation": "En la fase de vista, el modelo cambia el <0>.fud</0> y no toca los tests ni los criterios. Si cree que un test está mal, te lo explica y espera tu respuesta. Cambiar un criterio exige además aprobarlo otra vez.",
+      "where": "src/routes/phases.fud",
+      "at": 21
+    },
+    "33fa881e": {
+      "source": "<0>Los nombres.</0> En las respuestas del MCP, las fases se llaman <1>criteria</1>, <2>api</2>, <3>red</3>, <4>view</4>, <5>connect</5>, <6>document</6>, <7>showcase</7>, <8>look</8> y <9>done</9>.",
+      "translation": "<0>Los nombres.</0> En las respuestas del MCP, las fases se llaman <1>criteria</1>, <2>api</2>, <3>red</3>, <4>view</4>, <5>connect</5>, <6>document</6>, <7>showcase</7>, <8>look</8> y <9>done</9>.",
+      "where": "src/routes/phases.fud",
+      "at": 22
+    },
+    "341b9c77": {
+      "source": "<0>Una librería</0> no tiene servidor, así que sus piezas se saltan el contrato y la conexión.",
+      "translation": "<0>Una librería</0> no tiene servidor, así que sus piezas se saltan el contrato y la conexión.",
+      "where": "src/routes/phases.fud",
+      "at": 23
+    },
+    "217b041b": {
+      "source": "<0>Una ejecución caducada.</0> Si los ficheros de una pieza cambian después de ejecutar sus tests, esa ejecución ya no cuenta y sale como <1>stale</1>.",
+      "translation": "<0>Una ejecución caducada.</0> Si los ficheros de una pieza cambian después de ejecutar sus tests, esa ejecución ya no cuenta y sale como <1>stale</1>.",
+      "where": "src/routes/phases.fud",
+      "at": 24
+    },
+    "29dfd503": {
+      "source": "<0>Terminar antes de tiempo.</0> Si el modelo da por terminada una pieza a la que le falta una fase, el MCP responde <1><2>FUD1407</2></1> con la fase que falta.",
+      "translation": "<0>Terminar antes de tiempo.</0> Si el modelo da por terminada una pieza a la que le falta una fase, el MCP responde <1><2>FUD1407</2></1> con la fase que falta.",
+      "where": "src/routes/phases.fud",
+      "at": 25
+    },
+    "680549bc": {
+      "source": "Desde un chat",
+      "translation": "Desde un chat",
+      "where": "src/routes/phases.fud",
+      "at": 26
+    },
+    "80fa1b54": {
+      "source": "Aprobar, caducar y reabrir",
+      "translation": "Aprobar, caducar y reabrir",
+      "where": "src/routes/phases.fud",
+      "at": 27
+    }
+  }
+}

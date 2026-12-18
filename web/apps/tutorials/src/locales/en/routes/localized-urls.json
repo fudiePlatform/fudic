@@ -1,0 +1,232 @@
+{
+  "routes/localized-urls.fud": {
+    "18539944": {
+      "source": "Los tests que generó la CLI ya visitan cada página con su prefijo: <0>fudic add i18n</0> pasó el de la portada a <1>/en/</1>, y <2>fudic g page about</2>, en una app con dos idiomas, escribió el suyo con <3>/en/about</3>. Los de la solución visitan además <4>/es/</4> y <5>/es/about</5>. Lo que no recibe prefijo, como un enlace a un fichero, está en <6>Idiomas y URLs</6>.",
+      "translation": "The tests the CLI generated already visit each page with its prefix: <0>fudic add i18n</0> changed the front page''s to <1>/en/</1>, and <2>fudic g page about</2>, in an app with two languages, wrote its own with <3>/en/about</3>. The ones in the solution also visit <4>/es/</4> and <5>/es/about</5>. What does not get a prefix, such as a link to a file, is covered in <6>Languages and URLs</6>.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 34
+    },
+    "92711119": {
+      "source": "El navegador dice qué idiomas prefiere en la cabecera estándar <0>Accept-Language</0>, y Fudic elige el que mejor encaja: el mismo idioma y región, después el mismo idioma y, si no hay ninguno, el primero de <1>locales</1>. Con <2>fr-FR</2>, la misma petición lleva a <3>/en/about</3>, porque no hay francés y el inglés va primero. Una dirección con prefijo nunca redirige: <4>/en/about</4> responde <5>200</5> aunque el navegador prefiera el español, porque quien la pidió eligió ese idioma.",
+      "translation": "The browser states which languages it prefers in the standard <0>Accept-Language</0> header, and Fudic picks the best match: the same language and region, then the same language and, if there is none, the first one in <1>locales</1>. With <2>fr-FR</2>, the same request goes to <3>/en/about</3>, because there is no French and English comes first. An address with a prefix never redirects: <4>/en/about</4> responds <5>200</5> even if the browser prefers Spanish, because whoever requested it chose that language.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 33
+    },
+    "89bb1237": {
+      "source": "URLs con idioma y un selector · Tutoriales de Fudic",
+      "translation": "Language URLs and a language picker · Fudic tutorials",
+      "where": "src/routes/localized-urls.fud",
+      "at": 0
+    },
+    "0100fe5c": {
+      "source": "En una app de Fudic con dos idiomas, escribe los enlaces una vez para todos, añade un selector de idioma con translate=\"no\" y mira cómo la dirección sin prefijo elige el idioma del navegador.",
+      "translation": "In a Fudic app with two languages, write links once for all of them, add a language picker with translate=\"no\" and see how the address without a prefix picks the browser''s language.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 1
+    },
+    "6773092c": {
+      "source": "Enlaces que siguen al idioma de la página y un selector para cambiarlo.",
+      "translation": "Links that follow the page''s language and a picker to change it.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 2
+    },
+    "748eb4e3": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/localized-urls.fud",
+      "at": 3
+    },
+    "2de89e1c": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/localized-urls.fud",
+      "at": 4
+    },
+    "92ce6c49": {
+      "source": "1. Crea la app y una segunda página",
+      "translation": "1. Create the app and a second page",
+      "where": "src/routes/localized-urls.fud",
+      "at": 5
+    },
+    "49f58fbd": {
+      "source": "2. Enlaces que siguen al idioma",
+      "translation": "2. Links that follow the language",
+      "where": "src/routes/localized-urls.fud",
+      "at": 6
+    },
+    "010f1a11": {
+      "source": "3. Un selector de idioma",
+      "translation": "3. A language picker",
+      "where": "src/routes/localized-urls.fud",
+      "at": 7
+    },
+    "a0d7e198": {
+      "source": "4. Traduce el menú",
+      "translation": "4. Translate the menu",
+      "where": "src/routes/localized-urls.fud",
+      "at": 8
+    },
+    "c5546e49": {
+      "source": "5. La dirección sin prefijo",
+      "translation": "5. The address without a prefix",
+      "where": "src/routes/localized-urls.fud",
+      "at": 9
+    },
+    "e14a81d6": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/localized-urls.fud",
+      "at": 10
+    },
+    "999f8e35": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/localized-urls.fud",
+      "at": 11
+    },
+    "a0b8e7c7": {
+      "source": "Internacionalización",
+      "translation": "Internationalization",
+      "where": "src/routes/localized-urls.fud",
+      "at": 12
+    },
+    "3dbfc761": {
+      "source": "URLs con idioma y un selector",
+      "translation": "Language URLs and a language picker",
+      "where": "src/routes/localized-urls.fud",
+      "at": 13
+    },
+    "29f49965": {
+      "source": "Haces un menú que se escribe una vez y en cada idioma lleva a las páginas de ese idioma, y un selector para pasar de uno a otro.",
+      "translation": "You build a menu that is written once and, in each language, leads to the pages of that language, plus a picker to switch between them.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 14
+    },
+    "0f738042": {
+      "source": "Escribir enlaces que reciben solos el prefijo del idioma de la página.",
+      "translation": "Write links that automatically get the prefix of the page''s language.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 15
+    },
+    "60febfc1": {
+      "source": "Hacer un selector de idioma con <0>lang</0> y <1>translate=\"no\"</1>.",
+      "translation": "Build a language picker with <0>lang</0> and <1>translate=\"no\"</1>.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 16
+    },
+    "5701da65": {
+      "source": "Saber a qué idioma lleva la dirección sin prefijo.",
+      "translation": "Know which language the address without a prefix leads to.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 17
+    },
+    "909ef0fa": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Usa <0>fudic translate</0> y los catálogos, que cuenta <1>Tu app en dos idiomas</1>.",
+      "translation": "You need Node.js 22.12 or later and pnpm. It uses <0>fudic translate</0> and catalogs, which <1>Your app in two languages</1> explains.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 18
+    },
+    "8e74c497": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La app tiene dos idiomas, inglés el del código, y dos páginas, la portada y <1>about</1>. Cada página existe una vez por idioma, bajo su prefijo: <2>src/routes/about.fud</2> se sirve como <3>/en/about</3> y como <4>/es/about</4>. La ruta no cambia; Fudic pone el prefijo.",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. The app has two languages, English being the language of the code, and two pages, the front page and <1>about</1>. Each page exists once per language, under its prefix: <2>src/routes/about.fud</2> is served as <3>/en/about</3> and as <4>/es/about</4>. The route does not change; Fudic adds the prefix.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 19
+    },
+    "fbad137a": {
+      "source": "Escribe un menú en el <0><body></0> del layout, con enlaces normales que empiezan por <1>/</1>:",
+      "translation": "Write a menu in the layout''s <0><body></0>, with regular links that start with <1>/</1>:",
+      "where": "src/routes/localized-urls.fud",
+      "at": 20
+    },
+    "87e0c963": {
+      "source": "Arranca el servidor con <0>npx fudic dev</0>, abre <1>http://localhost:5173/es/about</1> y mira el código fuente. El <2><html></2> lleva el idioma de la página, porque <3>fudic add i18n</3> quitó el <4>lang=\"en\"</4> del layout, y el menú no lleva a <5>/about</5>:",
+      "translation": "Start the server with <0>npx fudic dev</0>, open <1>http://localhost:5173/es/about</1> and look at the page source. The <2><html></2> carries the page''s language, because <3>fudic add i18n</3> removed the <4>lang=\"en\"</4> from the layout, and the menu does not point to <5>/about</5>:",
+      "where": "src/routes/localized-urls.fud",
+      "at": 21
+    },
+    "c65c7ec1": {
+      "source": "Un enlace que empieza por <0>/</0> recibe el prefijo de la página en que está. En <1>/en/about</1>, el mismo menú lleva a <2>/en/</2> y a <3>/en/about</3>. Escribes los enlaces una vez, y quien entra en español sigue en español al navegar.",
+      "translation": "A link that starts with <0>/</0> gets the prefix of the page it is on. On <1>/en/about</1>, the same menu points to <2>/en/</2> and <3>/en/about</3>. You write the links once, and whoever enters in Spanish stays in Spanish while browsing.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 22
+    },
+    "fe039352": {
+      "source": "Para cambiar de idioma hace falta lo contrario: un enlace que lleve a otro prefijo. Un enlace que ya lleva prefijo se queda como está. Añade el selector debajo del menú:",
+      "translation": "To switch languages you need the opposite: a link that leads to another prefix. A link that already has a prefix stays as it is. Add the picker below the menu:",
+      "where": "src/routes/localized-urls.fud",
+      "at": 23
+    },
+    "026a521f": {
+      "source": "Recarga <0>/es/about</0>. Los dos enlaces del selector salen tal cual, sin un segundo prefijo:",
+      "translation": "Reload <0>/es/about</0>. The picker''s two links come out as written, without a second prefix:",
+      "where": "src/routes/localized-urls.fud",
+      "at": 24
+    },
+    "0844e9b0": {
+      "source": "El nombre de cada idioma se escribe en ese idioma, porque quien busca el español busca «Español», no «Spanish». Por eso lleva dos atributos estándar de HTML:",
+      "translation": "Each language''s name is written in that language, because someone looking for Spanish looks for \"Español\", not \"Spanish\". That is why it carries two standard HTML attributes:",
+      "where": "src/routes/localized-urls.fud",
+      "at": 25
+    },
+    "2f575fb1": {
+      "source": "<0><1>translate=\"no\"</1></0> dice que ese trozo no se traduce. Sin él, el inglés del código haría de «Español» un mensaje más, y en <2>/es/</2> acabaría traducido. Con él, Fudic no lo extrae, y tampoco lo tocan los traductores del navegador. Vale para todo el elemento y lo que tiene dentro.",
+      "translation": "<0><1>translate=\"no\"</1></0> says that this piece is not translated. Without it, the English in the code would turn \"Español\" into one more message, and on <2>/es/</2> it would end up translated. With it, Fudic does not extract it, and browser translators do not touch it either. It applies to the whole element and everything inside it.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 26
+    },
+    "f4c7dd9f": {
+      "source": "<0><1>lang</1></0> dice en qué idioma está cada nombre, para que el lector de pantalla diga «English» con la voz inglesa aunque la página esté en español.",
+      "translation": "<0><1>lang</1></0> says which language each name is in, so the screen reader says \"English\" with the English voice even though the page is in Spanish.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 27
+    },
+    "a9d48c29": {
+      "source": "Tres mensajes, uno por fichero. En cada página, el <0><title></0> y el <1><h1></1> dicen lo mismo, y un texto repetido en el mismo fichero se traduce una sola vez. El del layout es el menú entero, con sus dos enlaces como etiquetas. El selector no está: lo dejó fuera <2>translate=\"no\"</2>. Traduce el del layout:",
+      "translation": "Three messages, one per file. In each page, the <0><title></0> and the <1><h1></1> say the same thing, and text repeated in the same file is translated only once. The layout''s is the whole menu, with its two links as tags. The picker is not there: <2>translate=\"no\"</2> left it out. Translate the layout''s:",
+      "where": "src/routes/localized-urls.fud",
+      "at": 28
+    },
+    "b98880e8": {
+      "source": "Las etiquetas <0>'<'0></0> y <1>'<'1></1> son los dos <2><a></2>. Sus <3>href</3> no viajan al catálogo, así que quien traduce no puede romper un enlace. Rellena igual los otros dos: <4>\"translation\": \"Inicio\"</4> en <5>src/locales/es/routes/index.json</5> y <6>\"translation\": \"Quiénes somos\"</6> en <7>src/locales/es/routes/about.json</7>.",
+      "translation": "The tags <0>'<'0></0> and <1>'<'1></1> are the two <2><a></2> elements. Their <3>href</3> values do not travel to the catalog, so whoever translates cannot break a link. Fill in the other two the same way: <4>\"translation\": \"Inicio\"</4> in <5>src/locales/es/routes/index.json</5> and <6>\"translation\": \"Quiénes somos\"</6> in <7>src/locales/es/routes/about.json</7>.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 29
+    },
+    "6db688fb": {
+      "source": "Guarda los catálogos y mira otra vez el código fuente de <0>/es/about</0>:",
+      "translation": "Save the catalogs and look at the source of <0>/es/about</0> again:",
+      "where": "src/routes/localized-urls.fud",
+      "at": 30
+    },
+    "99c8c5c1": {
+      "source": "El menú está en español y el selector sigue igual. Pulsa <0>English</0> y llegas a <1>/en/</1>, con el menú en inglés y sus enlaces a <2>/en/…</2>.",
+      "translation": "The menu is in Spanish and the picker stays the same. Click <0>English</0> and you arrive at <1>/en/</1>, with the menu in English and its links pointing to <2>/en/…</2>.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 31
+    },
+    "40f961f5": {
+      "source": "Queda <0>/about</0>, sin idioma, que es lo que alguien escribe a mano o lo que enlaza otra web. Pídela como lo haría un navegador configurado en español de México:",
+      "translation": "That leaves <0>/about</0>, with no language, which is what someone types by hand or what another website links to. Request it the way a browser set to Mexican Spanish would:",
+      "where": "src/routes/localized-urls.fud",
+      "at": 32
+    },
+    "bcf6102f": {
+      "source": "El proyecto terminado está en <0>la solución de URLs con idioma y un selector, en GitHub</0>. Compara tu layout y tu catálogo del layout con los suyos.",
+      "translation": "The finished project is in <0>the solution to Language URLs and a language picker on GitHub</0>. Compare your layout and your layout catalog with theirs.",
+      "where": "src/routes/localized-urls.fud",
+      "at": 35
+    },
+    "fa3f0292": {
+      "source": "Tu app en dos idiomas",
+      "translation": "Your app in two languages",
+      "where": "src/routes/localized-urls.fud",
+      "at": 36
+    },
+    "5da7a7aa": {
+      "source": "Plurales, moneda y t()",
+      "translation": "Plurals, currency and t()",
+      "where": "src/routes/localized-urls.fud",
+      "at": 37
+    }
+  }
+}

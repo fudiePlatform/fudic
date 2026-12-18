@@ -1,0 +1,298 @@
+{
+  "routes/tools/guide.fud": {
+    "63475690": {
+      "source": "overview",
+      "translation": "overview",
+      "where": "src/routes/tools/guide.fud",
+      "at": 17
+    },
+    "d7358fb1": {
+      "source": "fudic_guide · Fudic",
+      "translation": "fudic_guide · Fudic",
+      "where": "src/routes/tools/guide.fud",
+      "at": 0
+    },
+    "48348f8c": {
+      "source": "fudic_guide, la herramienta del MCP de Fudic: un tema de la guía, o un código de diagnóstico explicado. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_guide, la herramienta del MCP de Fudic: un tema de la guía, o un código de diagnóstico explicado. Sus argumentos y una llamada real con su respuesta.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 1
+    },
+    "30b6ba8f": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/tools/guide.fud",
+      "at": 2
+    },
+    "6413aa22": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/tools/guide.fud",
+      "at": 3
+    },
+    "7d39b70c": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/tools/guide.fud",
+      "at": 4
+    },
+    "5f04aa92": {
+      "source": "Los temas",
+      "translation": "Los temas",
+      "where": "src/routes/tools/guide.fud",
+      "at": 5
+    },
+    "8223fd05": {
+      "source": "fudic_guide",
+      "translation": "fudic_guide",
+      "where": "src/routes/tools/guide.fud",
+      "at": 6
+    },
+    "40cd2daa": {
+      "source": "<0>fudic_guide</0> responde un tema de la guía que viaja con el paquete, o la explicación de un código de diagnóstico: por qué pasa y cómo se arregla. El modelo lee un tema antes de escribir por primera vez un tipo de fichero.",
+      "translation": "<0>fudic_guide</0> responde un tema de la guía que viaja con el paquete, o la explicación de un código de diagnóstico: por qué pasa y cómo se arregla. El modelo lee un tema antes de escribir por primera vez un tipo de fichero.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 7
+    },
+    "da0db04e": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/tools/guide.fud",
+      "at": 8
+    },
+    "b523d303": {
+      "source": "Tipo",
+      "translation": "Tipo",
+      "where": "src/routes/tools/guide.fud",
+      "at": 9
+    },
+    "8053ae78": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/tools/guide.fud",
+      "at": 10
+    },
+    "fa1eaf90": {
+      "source": "topic",
+      "translation": "topic",
+      "where": "src/routes/tools/guide.fud",
+      "at": 11
+    },
+    "dc821484": {
+      "source": "texto",
+      "translation": "texto",
+      "where": "src/routes/tools/guide.fud",
+      "at": 12
+    },
+    "4403dbed": {
+      "source": "Un tema de la tabla de abajo, o un código: <0>FUD</0> y cuatro cifras.",
+      "translation": "Un tema de la tabla de abajo, o un código: <0>FUD</0> y cuatro cifras.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 13
+    },
+    "0395f8e3": {
+      "source": "Tema",
+      "translation": "Tema",
+      "where": "src/routes/tools/guide.fud",
+      "at": 14
+    },
+    "d8615455": {
+      "source": "Lo que cuenta",
+      "translation": "Lo que cuenta",
+      "where": "src/routes/tools/guide.fud",
+      "at": 15
+    },
+    "55ebf844": {
+      "source": "En la Documentación",
+      "translation": "En la Documentación",
+      "where": "src/routes/tools/guide.fud",
+      "at": 16
+    },
+    "5ef2010f": {
+      "source": "Qué es Fudic, los ficheros de un proyecto y cómo se organizan una app, una librería y un workspace.",
+      "translation": "Qué es Fudic, los ficheros de un proyecto y cómo se organizan una app, una librería y un workspace.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 18
+    },
+    "2ccae165": {
+      "source": "Primeros pasos",
+      "translation": "Primeros pasos",
+      "where": "src/routes/tools/guide.fud",
+      "at": 19
+    },
+    "bdbbc2af": {
+      "source": "workflow",
+      "translation": "workflow",
+      "where": "src/routes/tools/guide.fud",
+      "at": 20
+    },
+    "f2b1e1e8": {
+      "source": "Las fases de una pieza, quién aprueba qué y el ciclo de escribir, comprobar y corregir.",
+      "translation": "Las fases de una pieza, quién aprueba qué y el ciclo de escribir, comprobar y corregir.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 21
+    },
+    "f615c60c": {
+      "source": "Las fases de una pieza",
+      "translation": "Las fases de una pieza",
+      "where": "src/routes/tools/guide.fud",
+      "at": 22
+    },
+    "ad2a2e60": {
+      "source": "components",
+      "translation": "components",
+      "where": "src/routes/tools/guide.fud",
+      "at": 23
+    },
+    "829d487f": {
+      "source": "La forma de un componente: props, slots, eventos y formularios.",
+      "translation": "La forma de un componente: props, slots, eventos y formularios.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 24
+    },
+    "8cd0e406": {
+      "source": "Sintaxis de plantillas",
+      "translation": "Sintaxis de plantillas",
+      "where": "src/routes/tools/guide.fud",
+      "at": 25
+    },
+    "d1ce74c8": {
+      "source": "pages",
+      "translation": "pages",
+      "where": "src/routes/tools/guide.fud",
+      "at": 26
+    },
+    "c31c72cb": {
+      "source": "Rutas, páginas y layouts: parámetros, <0>load</0>, secciones y sesiones.",
+      "translation": "Rutas, páginas y layouts: parámetros, <0>load</0>, secciones y sesiones.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 27
+    },
+    "2aaa7b1d": {
+      "source": "Rutas",
+      "translation": "Rutas",
+      "where": "src/routes/tools/guide.fud",
+      "at": 28
+    },
+    "2347a4b7": {
+      "source": "view",
+      "translation": "view",
+      "where": "src/routes/tools/guide.fud",
+      "at": 29
+    },
+    "e3ac0d66": {
+      "source": "Lo que puede escribir la vista en una expresión, una condición o un bucle.",
+      "translation": "Lo que puede escribir la vista en una expresión, una condición o un bucle.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 30
+    },
+    "5a196e78": {
+      "source": "fudapi",
+      "translation": "fudapi",
+      "where": "src/routes/tools/guide.fud",
+      "at": 31
+    },
+    "927e8d26": {
+      "source": "El contrato con el servidor y sus handlers.",
+      "translation": "El contrato con el servidor y sus handlers.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 32
+    },
+    "e69b3ec1": {
+      "source": "Servidor",
+      "translation": "Servidor",
+      "where": "src/routes/tools/guide.fud",
+      "at": 33
+    },
+    "dc08370b": {
+      "source": "fudspec",
+      "translation": "fudspec",
+      "where": "src/routes/tools/guide.fud",
+      "at": 34
+    },
+    "55c667ed": {
+      "source": "Los criterios de aceptación y sus fixtures.",
+      "translation": "Los criterios de aceptación y sus fixtures.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 35
+    },
+    "b9fdc069": {
+      "source": "Pruebas",
+      "translation": "Pruebas",
+      "where": "src/routes/tools/guide.fud",
+      "at": 36
+    },
+    "13e29e2b": {
+      "source": "testing",
+      "translation": "testing",
+      "where": "src/routes/tools/guide.fud",
+      "at": 37
+    },
+    "2325e00e": {
+      "source": "Los tests unitarios.",
+      "translation": "Los tests unitarios.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 38
+    },
+    "fcd2581c": {
+      "source": "Tests unitarios",
+      "translation": "Tests unitarios",
+      "where": "src/routes/tools/guide.fud",
+      "at": 39
+    },
+    "c1b99403": {
+      "source": "html-css",
+      "translation": "html-css",
+      "where": "src/routes/tools/guide.fud",
+      "at": 40
+    },
+    "1e87f17a": {
+      "source": "El subconjunto de HTML, el CSS con scope y los tokens.",
+      "translation": "El subconjunto de HTML, el CSS con scope y los tokens.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 41
+    },
+    "97ed9470": {
+      "source": "Estilos",
+      "translation": "Estilos",
+      "where": "src/routes/tools/guide.fud",
+      "at": 42
+    },
+    "5b10be30": {
+      "source": "config",
+      "translation": "config",
+      "where": "src/routes/tools/guide.fud",
+      "at": 43
+    },
+    "931a584a": {
+      "source": "<0>fudic.json</0>, <1>sw.json</1> y los <2>.headers</2> de una app.",
+      "translation": "<0>fudic.json</0>, <1>sw.json</1> y los <2>.headers</2> de una app.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 44
+    },
+    "b60233ef": {
+      "source": "Configuración",
+      "translation": "Configuración",
+      "where": "src/routes/tools/guide.fud",
+      "at": 45
+    },
+    "47999c41": {
+      "source": "La guía está en inglés, como todo lo que el MCP le dice al modelo.",
+      "translation": "La guía está en inglés, como todo lo que el MCP le dice al modelo.",
+      "where": "src/routes/tools/guide.fud",
+      "at": 46
+    },
+    "38eca654": {
+      "source": "fudic_status",
+      "translation": "fudic_status",
+      "where": "src/routes/tools/guide.fud",
+      "at": 47
+    },
+    "17947eb5": {
+      "source": "fudic_new",
+      "translation": "fudic_new",
+      "where": "src/routes/tools/guide.fud",
+      "at": 48
+    }
+  }
+}

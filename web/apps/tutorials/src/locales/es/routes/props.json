@@ -1,0 +1,268 @@
+{
+  "routes/props.fud": {
+    "57356896": {
+      "source": "Leer el error cuando falta una prop o su valor no es de su tipo, y dejar que la bombilla la escriba.",
+      "translation": "Leer el error cuando falta una prop o su valor no es de su tipo, y dejar que la bombilla la escriba.",
+      "where": "src/routes/props.fud",
+      "at": 17
+    },
+    "4023aa0a": {
+      "source": "Pasar datos a un hijo · Tutoriales de Fudic",
+      "translation": "Pasar datos a un hijo · Tutoriales de Fudic",
+      "where": "src/routes/props.fud",
+      "at": 0
+    },
+    "20ed4817": {
+      "source": "Declara las props de un componente de Fudic, pásaselas desde la página y mira cómo avisa el editor cuando falta una o no encaja.",
+      "translation": "Declara las props de un componente de Fudic, pásaselas desde la página y mira cómo avisa el editor cuando falta una o no encaja.",
+      "where": "src/routes/props.fud",
+      "at": 1
+    },
+    "e80eb670": {
+      "source": "Declara las props de un componente, pásaselas desde la página y deja que el editor las compruebe.",
+      "translation": "Declara las props de un componente, pásaselas desde la página y deja que el editor las compruebe.",
+      "where": "src/routes/props.fud",
+      "at": 2
+    },
+    "e379dd06": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/props.fud",
+      "at": 3
+    },
+    "d7286365": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/props.fud",
+      "at": 4
+    },
+    "f8e0f6e4": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/props.fud",
+      "at": 5
+    },
+    "dd1e8a20": {
+      "source": "2. Genera el componente",
+      "translation": "2. Genera el componente",
+      "where": "src/routes/props.fud",
+      "at": 6
+    },
+    "c38ed992": {
+      "source": "3. Declara sus props",
+      "translation": "3. Declara sus props",
+      "where": "src/routes/props.fud",
+      "at": 7
+    },
+    "8c0efb1c": {
+      "source": "4. Pásaselas desde la página",
+      "translation": "4. Pásaselas desde la página",
+      "where": "src/routes/props.fud",
+      "at": 8
+    },
+    "8de04e39": {
+      "source": "5. Cuando falta una o no encaja",
+      "translation": "5. Cuando falta una o no encaja",
+      "where": "src/routes/props.fud",
+      "at": 9
+    },
+    "9220c185": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/props.fud",
+      "at": 10
+    },
+    "8a8a5e94": {
+      "source": "Principiante",
+      "translation": "Principiante",
+      "where": "src/routes/props.fud",
+      "at": 11
+    },
+    "5229d2bb": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Sintaxis de plantilla",
+      "where": "src/routes/props.fud",
+      "at": 12
+    },
+    "ca1b3b6b": {
+      "source": "Pasar datos a un hijo",
+      "translation": "Pasar datos a un hijo",
+      "where": "src/routes/props.fud",
+      "at": 13
+    },
+    "929e7db1": {
+      "source": "Creas un aviso que recibe su texto y su color de quien lo usa, lo pones dos veces en la página con datos distintos y ves cómo te avisa Fudic cuando falta una prop o su valor no encaja.",
+      "translation": "Creas un aviso que recibe su texto y su color de quien lo usa, lo pones dos veces en la página con datos distintos y ves cómo te avisa Fudic cuando falta una prop o su valor no encaja.",
+      "where": "src/routes/props.fud",
+      "at": 14
+    },
+    "55ce0f34": {
+      "source": "Declarar las props de un componente con <0>props<T>()</0>, obligatorias y opcionales.",
+      "translation": "Declarar las props de un componente con <0>props<T>()</0>, obligatorias y opcionales.",
+      "where": "src/routes/props.fud",
+      "at": 15
+    },
+    "cfa69920": {
+      "source": "Pasárselas desde la página con un punto delante: <0>.text=\"…\"</0>.",
+      "translation": "Pasárselas desde la página con un punto delante: <0>.text=\"…\"</0>.",
+      "where": "src/routes/props.fud",
+      "at": 16
+    },
+    "e3b78b9c": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/props.fud",
+      "at": 18
+    },
+    "72a8f6d9": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Si es la primera vez, <1>Tu primera app</1> cuenta cada comando.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Si es la primera vez, <1>Tu primera app</1> cuenta cada comando.",
+      "where": "src/routes/props.fud",
+      "at": 19
+    },
+    "77ecbe3f": {
+      "source": "Qué es cada fichero lo cuenta <0>Tu primer componente</0>. Aquí tocas <1>myapp-alert.fud</1> y, cuando tenga una prop obligatoria, <2>myapp-alert.fixture.ts</2>.",
+      "translation": "Qué es cada fichero lo cuenta <0>Tu primer componente</0>. Aquí tocas <1>myapp-alert.fud</1> y, cuando tenga una prop obligatoria, <2>myapp-alert.fixture.ts</2>.",
+      "where": "src/routes/props.fud",
+      "at": 20
+    },
+    "7f8b3baa": {
+      "source": "Arranca ahora la app, con el componente ya creado. Si <0>fudic dev</0> está en marcha mientras se genera, su comprobación de tipos no ve el fixture nuevo hasta que lo reinicias.",
+      "translation": "Arranca ahora la app, con el componente ya creado. Si <0>fudic dev</0> está en marcha mientras se genera, su comprobación de tipos no ve el fixture nuevo hasta que lo reinicias.",
+      "where": "src/routes/props.fud",
+      "at": 21
+    },
+    "cd227e34": {
+      "source": "Abre <0>http://localhost:5173/</0> y deja la terminal a la vista. Al arrancar, la terminal avisa con <1>FUD0721</1> de que la página enlaza <2><myapp-alert></2> y aún no lo usa. El aviso desaparece en el paso 4.",
+      "translation": "Abre <0>http://localhost:5173/</0> y deja la terminal a la vista. Al arrancar, la terminal avisa con <1>FUD0721</1> de que la página enlaza <2><myapp-alert></2> y aún no lo usa. El aviso desaparece en el paso 4.",
+      "where": "src/routes/props.fud",
+      "at": 22
+    },
+    "f87cacd5": {
+      "source": "Sustituye el contenido del componente por este:",
+      "translation": "Sustituye el contenido del componente por este:",
+      "where": "src/routes/props.fud",
+      "at": 23
+    },
+    "7586919d": {
+      "source": "<0><1>props<T>()</1> declara lo que recibe</0> el componente, con un tipo de TypeScript. La desestructuración saca cada prop a su nombre.",
+      "translation": "<0><1>props<T>()</1> declara lo que recibe</0> el componente, con un tipo de TypeScript. La desestructuración saca cada prop a su nombre.",
+      "where": "src/routes/props.fud",
+      "at": 24
+    },
+    "689ef353": {
+      "source": "<0>Sin <1>?</1>, la prop es obligatoria.</0> <2>text</2> lo es: un aviso sin texto no tiene sentido.",
+      "translation": "<0>Sin <1>?</1>, la prop es obligatoria.</0> <2>text</2> lo es: un aviso sin texto no tiene sentido.",
+      "where": "src/routes/props.fud",
+      "at": 25
+    },
+    "56201eca": {
+      "source": "<0>Con <1>?</1>, es opcional</0>, y su valor por defecto va en la desestructuración: si nadie pasa <2>tone</2>, vale <3>\"info\"</3>.",
+      "translation": "<0>Con <1>?</1>, es opcional</0>, y su valor por defecto va en la desestructuración: si nadie pasa <2>tone</2>, vale <3>\"info\"</3>.",
+      "where": "src/routes/props.fud",
+      "at": 26
+    },
+    "be0c7734": {
+      "source": "<0>El comentario <1>/** … */</1></0> de cada prop lo enseña el editor al escribir el tag.",
+      "translation": "<0>El comentario <1>/** … */</1></0> de cada prop lo enseña el editor al escribir el tag.",
+      "where": "src/routes/props.fud",
+      "at": 27
+    },
+    "09adfba4": {
+      "source": "Al guardar, la terminal de <0>fudic dev</0> marca el fixture:",
+      "translation": "Al guardar, la terminal de <0>fudic dev</0> marca el fixture:",
+      "where": "src/routes/props.fud",
+      "at": 28
+    },
+    "4cdfd152": {
+      "source": "El fixture que generó la CLI monta el aviso sin props, y ahora <0>text</0> es obligatoria. Dale un texto:",
+      "translation": "El fixture que generó la CLI monta el aviso sin props, y ahora <0>text</0> es obligatoria. Dale un texto:",
+      "where": "src/routes/props.fud",
+      "at": 29
+    },
+    "c602baee": {
+      "source": "El fixture es con lo que los criterios de <0>myapp-alert.fudspec</0> montan el componente, y se comprueba con el tipo de sus props, como la página.",
+      "translation": "El fixture es con lo que los criterios de <0>myapp-alert.fudspec</0> montan el componente, y se comprueba con el tipo de sus props, como la página.",
+      "where": "src/routes/props.fud",
+      "at": 30
+    },
+    "8cfce72e": {
+      "source": "La CLI ya enlazó el componente desde la página. Añade dos avisos debajo del título:",
+      "translation": "La CLI ya enlazó el componente desde la página. Añade dos avisos debajo del título:",
+      "where": "src/routes/props.fud",
+      "at": 31
+    },
+    "ab526d37": {
+      "source": "Guarda, y salen los dos avisos: el primero con la raya azul, porque no lleva <0>tone</0> y toma el de por defecto, y el segundo con la raya roja.",
+      "translation": "Guarda, y salen los dos avisos: el primero con la raya azul, porque no lleva <0>tone</0> y toma el de por defecto, y el segundo con la raya roja.",
+      "where": "src/routes/props.fud",
+      "at": 32
+    },
+    "5008bf5e": {
+      "source": "<0>El punto delante marca una prop.</0> <1>.text</1> va al componente; sin el punto, <2>text</2> sería un atributo HTML del tag.",
+      "translation": "<0>El punto delante marca una prop.</0> <1>.text</1> va al componente; sin el punto, <2>text</2> sería un atributo HTML del tag.",
+      "where": "src/routes/props.fud",
+      "at": 33
+    },
+    "ffb23dfe": {
+      "source": "<0>El mismo componente, con datos distintos.</0> Cada uso recibe los suyos, y el componente no sabe nada de la página.",
+      "translation": "<0>El mismo componente, con datos distintos.</0> Cada uso recibe los suyos, y el componente no sabe nada de la página.",
+      "where": "src/routes/props.fud",
+      "at": 34
+    },
+    "da2ecb71": {
+      "source": "Las props, también las que el hijo puede cambiar o las funciones con las que avisa al padre, están en <0>Componentes</0>.",
+      "translation": "Las props, también las que el hijo puede cambiar o las funciones con las que avisa al padre, están en <0>Componentes</0>.",
+      "where": "src/routes/props.fud",
+      "at": 35
+    },
+    "5fb73ba4": {
+      "source": "Añade un tercer aviso sin texto:",
+      "translation": "Añade un tercer aviso sin texto:",
+      "where": "src/routes/props.fud",
+      "at": 36
+    },
+    "27df3c33": {
+      "source": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza:",
+      "translation": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza:",
+      "where": "src/routes/props.fud",
+      "at": 37
+    },
+    "fb92e923": {
+      "source": "Falta <0>text</0>, que es obligatoria. En el editor, el tag sale subrayado, y la bombilla ofrece «Add the required props of <myapp-alert>», que escribe <1>.text=\"\"</1>. Rellénalo, y prueba de paso un tono que el aviso no tiene:",
+      "translation": "Falta <0>text</0>, que es obligatoria. En el editor, el tag sale subrayado, y la bombilla ofrece «Add the required props of <myapp-alert>», que escribe <1>.text=\"\"</1>. Rellénalo, y prueba de paso un tono que el aviso no tiene:",
+      "where": "src/routes/props.fud",
+      "at": 38
+    },
+    "2bee6a6c": {
+      "source": "Ahora el texto está, pero <0>\"warning\"</0> no es uno de los tonos que acepta el aviso:",
+      "translation": "Ahora el texto está, pero <0>\"warning\"</0> no es uno de los tonos que acepta el aviso:",
+      "where": "src/routes/props.fud",
+      "at": 39
+    },
+    "bcf3823e": {
+      "source": "Las props se comprueban con su tipo, como cualquier llamada de TypeScript, y el error sale antes de abrir el navegador. Quita este tercer aviso y la página vuelve a funcionar.",
+      "translation": "Las props se comprueban con su tipo, como cualquier llamada de TypeScript, y el error sale antes de abrir el navegador. Quita este tercer aviso y la página vuelve a funcionar.",
+      "where": "src/routes/props.fud",
+      "at": 40
+    },
+    "ed546cf0": {
+      "source": "El proyecto terminado está en <0>la solución de Pasar datos a un hijo, en GitHub</0>. Compara tu <1>myapp-alert.fud</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Pasar datos a un hijo, en GitHub</0>. Compara tu <1>myapp-alert.fud</1> con el suyo.",
+      "where": "src/routes/props.fud",
+      "at": 41
+    },
+    "2be654cf": {
+      "source": "Condiciones y listas",
+      "translation": "Condiciones y listas",
+      "where": "src/routes/props.fud",
+      "at": 42
+    },
+    "b25cda7c": {
+      "source": "Contenido por slot",
+      "translation": "Contenido por slot",
+      "where": "src/routes/props.fud",
+      "at": 43
+    }
+  }
+}

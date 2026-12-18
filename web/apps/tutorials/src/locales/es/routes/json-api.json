@@ -1,0 +1,214 @@
+{
+  "routes/json-api.fud": {
+    "16733153": {
+      "source": "1. Crea la app y su contrato",
+      "translation": "1. Crea la app y su contrato",
+      "where": "src/routes/json-api.fud",
+      "at": 5
+    },
+    "0f1afb77": {
+      "source": "Una API con su .fudapi · Tutoriales de Fudic",
+      "translation": "Una API con su .fudapi · Tutoriales de Fudic",
+      "where": "src/routes/json-api.fud",
+      "at": 0
+    },
+    "0c572442": {
+      "source": "Publica funciones de servidor de Fudic en JSON con use json, llámalas con curl como lo haría cualquier cliente y mira cómo el contrato rechaza lo que no cumple sus tipos.",
+      "translation": "Publica funciones de servidor de Fudic en JSON con use json, llámalas con curl como lo haría cualquier cliente y mira cómo el contrato rechaza lo que no cumple sus tipos.",
+      "where": "src/routes/json-api.fud",
+      "at": 1
+    },
+    "53af014c": {
+      "source": "Funciones en JSON para cualquier cliente, con sus tipos comprobados.",
+      "translation": "Funciones en JSON para cualquier cliente, con sus tipos comprobados.",
+      "where": "src/routes/json-api.fud",
+      "at": 2
+    },
+    "a5797941": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/json-api.fud",
+      "at": 3
+    },
+    "932fee2b": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/json-api.fud",
+      "at": 4
+    },
+    "abb14901": {
+      "source": "2. Una búsqueda en JSON",
+      "translation": "2. Una búsqueda en JSON",
+      "where": "src/routes/json-api.fud",
+      "at": 6
+    },
+    "49dd7722": {
+      "source": "3. El contrato se comprueba",
+      "translation": "3. El contrato se comprueba",
+      "where": "src/routes/json-api.fud",
+      "at": 7
+    },
+    "6e8f1d4a": {
+      "source": "4. Una función que crea",
+      "translation": "4. Una función que crea",
+      "where": "src/routes/json-api.fud",
+      "at": 8
+    },
+    "0fecdf48": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/json-api.fud",
+      "at": 9
+    },
+    "d2231100": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/json-api.fud",
+      "at": 10
+    },
+    "ab82e657": {
+      "source": "Servidor",
+      "translation": "Servidor",
+      "where": "src/routes/json-api.fud",
+      "at": 11
+    },
+    "d6d29035": {
+      "source": "Una API con su <0>.fudapi</0>",
+      "translation": "Una API con su <0>.fudapi</0>",
+      "where": "src/routes/json-api.fud",
+      "at": 12
+    },
+    "6b22f430": {
+      "source": "Publicas la búsqueda y el alta de un catálogo en JSON, para que los llame cualquier cliente, otra app o un script, y lo pruebas con <0>curl</0>.",
+      "translation": "Publicas la búsqueda y el alta de un catálogo en JSON, para que los llame cualquier cliente, otra app o un script, y lo pruebas con <0>curl</0>.",
+      "where": "src/routes/json-api.fud",
+      "at": 13
+    },
+    "4d01f383": {
+      "source": "Publicar una función de servidor en JSON con <0>use json</0>.",
+      "translation": "Publicar una función de servidor en JSON con <0>use json</0>.",
+      "where": "src/routes/json-api.fud",
+      "at": 14
+    },
+    "faeb6956": {
+      "source": "Saber en qué URL vive cada función y cómo le llegan los argumentos.",
+      "translation": "Saber en qué URL vive cada función y cómo le llegan los argumentos.",
+      "where": "src/routes/json-api.fud",
+      "at": 15
+    },
+    "2fdce128": {
+      "source": "Ver cómo el servidor rechaza, antes de tu código, lo que no cumple el contrato.",
+      "translation": "Ver cómo el servidor rechaza, antes de tu código, lo que no cumple el contrato.",
+      "where": "src/routes/json-api.fud",
+      "at": 16
+    },
+    "e0ca5446": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>. Las funciones de servidor llamadas desde una página están en <1>Funciones de servidor</1>.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>. Las funciones de servidor llamadas desde una página están en <1>Funciones de servidor</1>.",
+      "where": "src/routes/json-api.fud",
+      "at": 17
+    },
+    "8bfd7fc4": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Las funciones viven en el <1>.fudapi</1> de una página o de un componente. Aquí, en el de la página de inicio.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Las funciones viven en el <1>.fudapi</1> de una página o de un componente. Aquí, en el de la página de inicio.",
+      "where": "src/routes/json-api.fud",
+      "at": 18
+    },
+    "f53a583e": {
+      "source": "Declara una búsqueda que devuelve productos, con <0>use json</0> debajo, y el tipo <1>Product</1>:",
+      "translation": "Declara una búsqueda que devuelve productos, con <0>use json</0> debajo, y el tipo <1>Product</1>:",
+      "where": "src/routes/json-api.fud",
+      "at": 19
+    },
+    "2c707759": {
+      "source": "<0>i32</0> es un entero, y <1>f64</1>, un número con decimales. Impleméntala con un catálogo en memoria:",
+      "translation": "<0>i32</0> es un entero, y <1>f64</1>, un número con decimales. Impleméntala con un catálogo en memoria:",
+      "where": "src/routes/json-api.fud",
+      "at": 20
+    },
+    "0ea68ce8": {
+      "source": "Arranca <0>npx fudic dev</0> y, en otra terminal, llámala:",
+      "translation": "Arranca <0>npx fudic dev</0> y, en otra terminal, llámala:",
+      "where": "src/routes/json-api.fud",
+      "at": 21
+    },
+    "46c719fd": {
+      "source": "La URL de una función es <0>/_fudic/fn/</0>, la ruta de su <1>.fudapi</1> dentro de <2>src/</2> y su nombre. Como es un <3>get</3>, los argumentos van en la query string.",
+      "translation": "La URL de una función es <0>/_fudic/fn/</0>, la ruta de su <1>.fudapi</1> dentro de <2>src/</2> y su nombre. Como es un <3>get</3>, los argumentos van en la query string.",
+      "where": "src/routes/json-api.fud",
+      "at": 22
+    },
+    "647991ce": {
+      "source": "Sin <0>use json</0>, la función viaja en <1>fud-bin</1>, el formato binario que usan las páginas de Fudic, y cada llamada lleva la firma del contrato en una cabecera, <2>fud-sig</2>. <3>curl</3> no la manda, así que recibiría un <4>412</4> en binario: «the page is older than the server». <5>use json</5> es lo que abre la función a cualquier cliente.",
+      "translation": "Sin <0>use json</0>, la función viaja en <1>fud-bin</1>, el formato binario que usan las páginas de Fudic, y cada llamada lleva la firma del contrato en una cabecera, <2>fud-sig</2>. <3>curl</3> no la manda, así que recibiría un <4>412</4> en binario: «the page is older than the server». <5>use json</5> es lo que abre la función a cualquier cliente.",
+      "where": "src/routes/json-api.fud",
+      "at": 23
+    },
+    "6ae5f903": {
+      "source": "Llama a la búsqueda sin <0>q</0>:",
+      "translation": "Llama a la búsqueda sin <0>q</0>:",
+      "where": "src/routes/json-api.fud",
+      "at": 24
+    },
+    "4f48636e": {
+      "source": "El handler no llega a ejecutarse: el servidor comprueba cada argumento contra el contrato y responde <0>400</0> si no cumple. El error sale en <1>application/problem+json</1>, el formato estándar de errores de una API HTTP. Por eso tu handler puede usar <2>ctx.args.q</2> sin comprobar que existe.",
+      "translation": "El handler no llega a ejecutarse: el servidor comprueba cada argumento contra el contrato y responde <0>400</0> si no cumple. El error sale en <1>application/problem+json</1>, el formato estándar de errores de una API HTTP. Por eso tu handler puede usar <2>ctx.args.q</2> sin comprobar que existe.",
+      "where": "src/routes/json-api.fud",
+      "at": 25
+    },
+    "b480b386": {
+      "source": "Añade al contrato una función que da de alta un producto. Como crea, es un <0>post</0>. Su nombre es un identificador, como en TypeScript: <1>addProduct</1>, no <2>add-product</2>.",
+      "translation": "Añade al contrato una función que da de alta un producto. Como crea, es un <0>post</0>. Su nombre es un identificador, como en TypeScript: <1>addProduct</1>, no <2>add-product</2>.",
+      "where": "src/routes/json-api.fud",
+      "at": 26
+    },
+    "405ddb48": {
+      "source": "Impórtala junto a <0>products</0> y añade su handler al final del fichero:",
+      "translation": "Impórtala junto a <0>products</0> y añade su handler al final del fichero:",
+      "where": "src/routes/json-api.fud",
+      "at": 27
+    },
+    "648ddae2": {
+      "source": "En un <0>post</0>, los argumentos van en el cuerpo, como un objeto JSON:",
+      "translation": "En un <0>post</0>, los argumentos van en el cuerpo, como un objeto JSON:",
+      "where": "src/routes/json-api.fud",
+      "at": 28
+    },
+    "46ec0cf2": {
+      "source": "Busca <0>?q=ma</0> y sale el mate. Ahora manda un precio que no es un número, <1>\"price\":\"cheap\"</1>:",
+      "translation": "Busca <0>?q=ma</0> y sale el mate. Ahora manda un precio que no es un número, <1>\"price\":\"cheap\"</1>:",
+      "where": "src/routes/json-api.fud",
+      "at": 29
+    },
+    "0b2024cc": {
+      "source": "El tipo <0>f64</0> del contrato ya valida. Y un <1>GET</1> a <2>addProduct</2> responde <3>405 Method Not Allowed</3>: cada función solo acepta su verbo. Todo funciona igual tras <4>npx fudic build</4> y <5>npx fudic preview</5>. El catálogo está en memoria, así que el mate desaparece al reiniciar el servidor.",
+      "translation": "El tipo <0>f64</0> del contrato ya valida. Y un <1>GET</1> a <2>addProduct</2> responde <3>405 Method Not Allowed</3>: cada función solo acepta su verbo. Todo funciona igual tras <4>npx fudic build</4> y <5>npx fudic preview</5>. El catálogo está en memoria, así que el mate desaparece al reiniciar el servidor.",
+      "where": "src/routes/json-api.fud",
+      "at": 30
+    },
+    "d052eabb": {
+      "source": "Cómo viaja cada llamada, en binario o en JSON, está en <0>Funciones de servidor</0>, y los tipos que admite un contrato, en <1>Tipos</1>.",
+      "translation": "Cómo viaja cada llamada, en binario o en JSON, está en <0>Funciones de servidor</0>, y los tipos que admite un contrato, en <1>Tipos</1>.",
+      "where": "src/routes/json-api.fud",
+      "at": 31
+    },
+    "ea5d0dc6": {
+      "source": "El proyecto terminado está en <0>la solución de Una API con su .fudapi, en GitHub</0>. Compara tu <1>index.fudapi</1> y tu <2>src/server/routes/index.ts</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Una API con su .fudapi, en GitHub</0>. Compara tu <1>index.fudapi</1> y tu <2>src/server/routes/index.ts</2> con los suyos.",
+      "where": "src/routes/json-api.fud",
+      "at": 32
+    },
+    "8799341d": {
+      "source": "El estado de una llamada con task",
+      "translation": "El estado de una llamada con task",
+      "where": "src/routes/json-api.fud",
+      "at": 33
+    },
+    "a42f4664": {
+      "source": "Tipos compartidos",
+      "translation": "Tipos compartidos",
+      "where": "src/routes/json-api.fud",
+      "at": 34
+    }
+  }
+}

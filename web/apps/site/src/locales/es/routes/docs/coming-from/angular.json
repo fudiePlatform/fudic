@@ -552,69 +552,69 @@
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 91
     },
-    "2953f058": {
-      "source": "import '{' Component, computed, input, linkedSignal '}' from \"@angular/core\";\n\n@Component('{'\n  selector: \"app-counter\",\n  template: `\n    <button type=\"button\" (click)=\"inc()\">+1</button>\n    <output>'{{' count() '}}'</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  `,\n'}')\nexport class Counter '{'\n  readonly start = input(0);\n  readonly count = linkedSignal(() => this.start());\n  readonly many = computed(() => this.count() >= 10);\n\n  inc() '{'\n    this.count.update((n) => n + 1);\n  '}'\n'}'",
-      "translation": "import '{' Component, computed, input, linkedSignal '}' from \"@angular/core\";\n\n@Component('{'\n  selector: \"app-counter\",\n  template: `\n    <button type=\"button\" (click)=\"inc()\">+1</button>\n    <output>'{{' count() '}}'</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  `,\n'}')\nexport class Counter '{'\n  readonly start = input(0);\n  readonly count = linkedSignal(() => this.start());\n  readonly many = computed(() => this.count() >= 10);\n\n  inc() '{'\n    this.count.update((n) => n + 1);\n  '}'\n'}'",
-      "where": "src/routes/docs/coming-from/angular.fud",
-      "at": 92
-    },
     "f79db91d": {
       "source": "En Fudic:",
       "translation": "En Fudic:",
       "where": "src/routes/docs/coming-from/angular.fud",
-      "at": 93
-    },
-    "1b69dff1": {
-      "source": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
-      "translation": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
-      "where": "src/routes/docs/coming-from/angular.fud",
-      "at": 94
+      "at": 92
     },
     "ef2755e5": {
       "source": "El selector pasa a ser el tag que envuelve el <0><template></0>. Se usa como <1><myapp-counter .start=10></1>.",
       "translation": "El selector pasa a ser el tag que envuelve el <0><template></0>. Se usa como <1><myapp-counter .start=10></1>.",
       "where": "src/routes/docs/coming-from/angular.fud",
-      "at": 95
+      "at": 93
     },
     "4363d8b9": {
       "source": "El <0>@if</0> se escribe igual. <1>computed</1> también, sin <2>this</2>.",
       "translation": "El <0>@if</0> se escribe igual. <1>computed</1> también, sin <2>this</2>.",
       "where": "src/routes/docs/coming-from/angular.fud",
-      "at": 96
+      "at": 94
     },
     "5e268600": {
       "source": "El servidor envía el contador ya pintado, con su número. El código del botón llega cuando el contador entra en pantalla.",
       "translation": "El servidor envía el contador ya pintado, con su número. El código del botón llega cuando el contador entra en pantalla.",
       "where": "src/routes/docs/coming-from/angular.fud",
-      "at": 97
+      "at": 95
     },
     "49c14f9f": {
       "source": "<0>Si tu app es una sola pantalla con mucho estado en el cliente</0>, como un panel de gestión que nunca cambia de página. El fuerte de Fudic son las páginas que llegan pintadas del servidor.",
       "translation": "<0>Si tu app es una sola pantalla con mucho estado en el cliente</0>, como un panel de gestión que nunca cambia de página. El fuerte de Fudic son las páginas que llegan pintadas del servidor.",
       "where": "src/routes/docs/coming-from/angular.fud",
-      "at": 98
+      "at": 96
     },
     "c0026428": {
       "source": "<0>Si tu interfaz descansa en Angular Material</0> o en otra librería de componentes de Angular. En Fudic tendrías que escribir esos componentes.",
       "translation": "<0>Si tu interfaz descansa en Angular Material</0> o en otra librería de componentes de Angular. En Fudic tendrías que escribir esos componentes.",
       "where": "src/routes/docs/coming-from/angular.fud",
-      "at": 99
+      "at": 97
     },
     "a8ab0c7e": {
       "source": "<0>Usar shadow DOM</0>: lo que hay debajo de <1>ViewEncapsulation.ShadowDom</1>.",
       "translation": "<0>Usar shadow DOM</0>: lo que hay debajo de <1>ViewEncapsulation.ShadowDom</1>.",
       "where": "src/routes/docs/coming-from/angular.fud",
-      "at": 100
+      "at": 98
     },
     "fea78b08": {
       "source": "<0>Using templates and slots</0>: el estándar que hace de <1><ng-content></1>.",
       "translation": "<0>Using templates and slots</0>: el estándar que hace de <1><ng-content></1>.",
       "where": "src/routes/docs/coming-from/angular.fud",
-      "at": 101
+      "at": 99
     },
     "75d0268d": {
       "source": "<0><1>::part()</1></0>: dar estilo a un componente desde fuera, sin <2>::ng-deep</2>.",
       "translation": "<0><1>::part()</1></0>: dar estilo a un componente desde fuera, sin <2>::ng-deep</2>.",
+      "where": "src/routes/docs/coming-from/angular.fud",
+      "at": 100
+    },
+    "83fda344": {
+      "source": "Vienes de React",
+      "translation": "Vienes de React",
+      "where": "src/routes/docs/coming-from/angular.fud",
+      "at": 101
+    },
+    "b1a521d8": {
+      "source": "Vienes de Vue",
+      "translation": "Vienes de Vue",
       "where": "src/routes/docs/coming-from/angular.fud",
       "at": 102
     }

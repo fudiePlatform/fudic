@@ -4,7 +4,7 @@
       "source": "<0>load</0>, <1>paths</1>, <2>layout</2>",
       "translation": "<0>load</0>, <1>paths</1>, <2>layout</2>",
       "where": "src/routes/docs/server.fud",
-      "at": 45
+      "at": 41
     },
     "13bd2732": {
       "source": "El contrato .fudapi · Fudic",
@@ -102,329 +102,311 @@
       "where": "src/routes/docs/server.fud",
       "at": 15
     },
-    "6e511090": {
-      "source": "const people = await search('{' q: \"mar\" '}');   // Person[]",
-      "translation": "const people = await search('{' q: \"mar\" '}');   // Person[]",
-      "where": "src/routes/docs/server.fud",
-      "at": 16
-    },
     "ab00bbee": {
       "source": "No escribes un <0>fetch</0>, ni una URL, ni cabeceras, ni cómo se serializan los datos, ni cómo se validan antes de salir, ni cómo se lee la respuesta o el error. Todo eso sale del contrato, y llega tipado al editor.",
       "translation": "No escribes un <0>fetch</0>, ni una URL, ni cabeceras, ni cómo se serializan los datos, ni cómo se validan antes de salir, ni cómo se lee la respuesta o el error. Todo eso sale del contrato, y llega tipado al editor.",
       "where": "src/routes/docs/server.fud",
-      "at": 17
+      "at": 16
     },
     "166d634c": {
       "source": "<0>2. El servidor no está atado a TypeScript.</0> El contrato no es código de ningún lenguaje: dice qué entra y qué sale, y cualquier backend que lo cumpla sirve a la misma página sin tocarla. Por eso el formato en que viajan las llamadas está documentado, y por eso la vista solo admite lo que se puede traducir a otros lenguajes (<1>Vistas políglotas</1>). Hoy el servidor que existe es el de TypeScript; C#, Java, Go, Rust y Python están diseñados.",
       "translation": "<0>2. El servidor no está atado a TypeScript.</0> El contrato no es código de ningún lenguaje: dice qué entra y qué sale, y cualquier backend que lo cumpla sirve a la misma página sin tocarla. Por eso el formato en que viajan las llamadas está documentado, y por eso la vista solo admite lo que se puede traducir a otros lenguajes (<1>Vistas políglotas</1>). Hoy el servidor que existe es el de TypeScript; C#, Java, Go, Rust y Python están diseñados.",
       "where": "src/routes/docs/server.fud",
-      "at": 18
+      "at": 17
     },
     "9b91d02e": {
       "source": "Además, el contrato se comprueba en los dos lados: un argumento que no cumple su tipo se rechaza en el navegador antes de salir, y otra vez en el servidor, que nunca se fía de lo que llega.",
       "translation": "Además, el contrato se comprueba en los dos lados: un argumento que no cumple su tipo se rechaza en el navegador antes de salir, y otra vez en el servidor, que nunca se fía de lo que llega.",
       "where": "src/routes/docs/server.fud",
-      "at": 19
+      "at": 18
     },
     "0c6c22f1": {
       "source": "Una página que lista personas y las busca. El contrato:",
       "translation": "Una página que lista personas y las busca. El contrato:",
       "where": "src/routes/docs/server.fud",
-      "at": 20
-    },
-    "ebc81a10": {
-      "source": "# The data of the page.\nload ssr\n  users  Person[]\n\n# Searches people by name.\nget search\n  q  str\n  -> Person[]\n\ntype Person\n  id    i32\n  name  str",
-      "translation": "# The data of the page.\nload ssr\n  users  Person[]\n\n# Searches people by name.\nget search\n  q  str\n  -> Person[]\n\ntype Person\n  id    i32\n  name  str",
-      "where": "src/routes/docs/server.fud",
-      "at": 21
+      "at": 19
     },
     "a380a9d3": {
       "source": "Quien lo cumple, en <0>src/server</0>:",
       "translation": "Quien lo cumple, en <0>src/server</0>:",
       "where": "src/routes/docs/server.fud",
-      "at": 22
-    },
-    "1a2df3b3": {
-      "source": "import '{' load, search '}' from \"fudic:routes/users\";\n\nload.handle(() => ('{' users: db.users.all() '}'));\nsearch.handle((ctx) => db.users.find(ctx.args.q));",
-      "translation": "import '{' load, search '}' from \"fudic:routes/users\";\n\nload.handle(() => ('{' users: db.users.all() '}'));\nsearch.handle((ctx) => db.users.find(ctx.args.q));",
-      "where": "src/routes/docs/server.fud",
-      "at": 23
+      "at": 20
     },
     "20afa107": {
       "source": "Y la página, que lo enlaza con <0><link rel=\"server\"></0> y lo usa sin importar nada:",
       "translation": "Y la página, que lo enlaza con <0><link rel=\"server\"></0> y lo usa sin importar nada:",
       "where": "src/routes/docs/server.fud",
-      "at": 24
-    },
-    "8f96d229": {
-      "source": "<link rel=\"layout\" href=\"../layouts/_layout.fud\">\n<link rel=\"server\" href=\"./users.fudapi\">\n\n<ul>\n  @foreach (const p of data.users) key (p.id) '{'\n    <li>@p.name</li>\n  '}'\n</ul>",
-      "translation": "<link rel=\"layout\" href=\"../layouts/_layout.fud\">\n<link rel=\"server\" href=\"./users.fudapi\">\n\n<ul>\n  @foreach (const p of data.users) key (p.id) '{'\n    <li>@p.name</li>\n  '}'\n</ul>",
-      "where": "src/routes/docs/server.fud",
-      "at": 25
+      "at": 21
     },
     "072e279b": {
       "source": "<0>data</0> y <1>search</1> llegan tipados del contrato: el editor marca como error un <2>p.fullName</2>, que <3>Person</3> no tiene, antes de compilar. Si el <4>@code</4> necesita un tipo, se importa: <5>import type '{' Person '}' from \"fudic:routes/users\"</5>.",
       "translation": "<0>data</0> y <1>search</1> llegan tipados del contrato: el editor marca como error un <2>p.fullName</2>, que <3>Person</3> no tiene, antes de compilar. Si el <4>@code</4> necesita un tipo, se importa: <5>import type '{' Person '}' from \"fudic:routes/users\"</5>.",
       "where": "src/routes/docs/server.fud",
-      "at": 26
+      "at": 22
     },
     "7dca642a": {
       "source": "Un <0>.fudapi</0> admite estas declaraciones. Cada una se desarrolla en su página:",
       "translation": "Un <0>.fudapi</0> admite estas declaraciones. Cada una se desarrolla en su página:",
       "where": "src/routes/docs/server.fud",
-      "at": 27
+      "at": 23
     },
     "1e5f7baf": {
       "source": "Declaración",
       "translation": "Declaración",
       "where": "src/routes/docs/server.fud",
-      "at": 28
+      "at": 24
     },
     "7b0f3bcc": {
       "source": "Dónde se explica",
       "translation": "Dónde se explica",
       "where": "src/routes/docs/server.fud",
-      "at": 29
+      "at": 25
     },
     "8e17a0b7": {
       "source": "<0>type</0>, <1>enum</1>",
       "translation": "<0>type</0>, <1>enum</1>",
       "where": "src/routes/docs/server.fud",
-      "at": 30
+      "at": 26
     },
     "f31deb25": {
       "source": "la forma de los datos",
       "translation": "la forma de los datos",
       "where": "src/routes/docs/server.fud",
-      "at": 31
+      "at": 27
     },
     "0716b6c6": {
       "source": "Tipos",
       "translation": "Tipos",
       "where": "src/routes/docs/server.fud",
-      "at": 32
+      "at": 28
     },
     "0081113c": {
       "source": "<0>get</0>, <1>post</1>, <2>put</2>, <3>patch</3>, <4>delete</4>",
       "translation": "<0>get</0>, <1>post</1>, <2>put</2>, <3>patch</3>, <4>delete</4>",
       "where": "src/routes/docs/server.fud",
-      "at": 33
+      "at": 29
     },
     "4dc62b7f": {
       "source": "una función que el navegador llama",
       "translation": "una función que el navegador llama",
       "where": "src/routes/docs/server.fud",
-      "at": 34
+      "at": 30
     },
     "a009942e": {
       "source": "Funciones de servidor",
       "translation": "Funciones de servidor",
       "where": "src/routes/docs/server.fud",
-      "at": 35
+      "at": 31
     },
     "bd2629c0": {
       "source": "<0>middleware</0>, <1>chain</1>",
       "translation": "<0>middleware</0>, <1>chain</1>",
       "where": "src/routes/docs/server.fud",
-      "at": 36
+      "at": 32
     },
     "d1c576f6": {
       "source": "lo que envuelve a cada llamada: sesión, CSRF, compresión…",
       "translation": "lo que envuelve a cada llamada: sesión, CSRF, compresión…",
       "where": "src/routes/docs/server.fud",
-      "at": 37
+      "at": 33
     },
     "858fd754": {
       "source": "Middlewares y cadena",
       "translation": "Middlewares y cadena",
       "where": "src/routes/docs/server.fud",
-      "at": 38
+      "at": 34
     },
     "b4d522cd": {
       "source": "<0>rule</0>, <1>pattern</1>",
       "translation": "<0>rule</0>, <1>pattern</1>",
       "where": "src/routes/docs/server.fud",
-      "at": 39
+      "at": 35
     },
     "efcc5006": {
       "source": "una validación con nombre, y una expresión regular con nombre",
       "translation": "una validación con nombre, y una expresión regular con nombre",
       "where": "src/routes/docs/server.fud",
-      "at": 40
+      "at": 36
     },
     "d0b5c74b": {
       "source": "Reglas y patrones",
       "translation": "Reglas y patrones",
       "where": "src/routes/docs/server.fud",
-      "at": 41
+      "at": 37
     },
     "a50439b8": {
       "source": "pipe",
       "translation": "pipe",
       "where": "src/routes/docs/server.fud",
-      "at": 42
+      "at": 38
     },
     "ffc613de": {
       "source": "un formato para la vista: una fecha, una moneda",
       "translation": "un formato para la vista: una fecha, una moneda",
       "where": "src/routes/docs/server.fud",
-      "at": 43
+      "at": 39
     },
     "a548ceae": {
       "source": "Pipes",
       "translation": "Pipes",
       "where": "src/routes/docs/server.fud",
-      "at": 44
+      "at": 40
     },
     "48ec656d": {
       "source": "los datos de una página, sus URL y las props de su layout",
       "translation": "los datos de una página, sus URL y las props de su layout",
       "where": "src/routes/docs/server.fud",
-      "at": 46
+      "at": 42
     },
     "85db3a28": {
       "source": "Los datos de la página",
       "translation": "Los datos de la página",
       "where": "src/routes/docs/server.fud",
-      "at": 47
+      "at": 43
     },
     "3ff34e82": {
       "source": "<0>form</0>, <1>messages</1>",
       "translation": "<0>form</0>, <1>messages</1>",
       "where": "src/routes/docs/server.fud",
-      "at": 48
+      "at": 44
     },
     "f00b280a": {
       "source": "un formulario y los textos de sus errores",
       "translation": "un formulario y los textos de sus errores",
       "where": "src/routes/docs/server.fud",
-      "at": 49
+      "at": 45
     },
     "cda611cf": {
       "source": "El formulario",
       "translation": "El formulario",
       "where": "src/routes/docs/server.fud",
-      "at": 50
+      "at": 46
     },
     "7bc51404": {
       "source": "Las llamadas viajan en un formato binario compacto que Fudic describe con el propio contrato, o en JSON si se pide con <0>use json</0> (<1>Cómo viaja una llamada</1>).",
       "translation": "Las llamadas viajan en un formato binario compacto que Fudic describe con el propio contrato, o en JSON si se pide con <0>use json</0> (<1>Cómo viaja una llamada</1>).",
       "where": "src/routes/docs/server.fud",
-      "at": 51
+      "at": 47
     },
     "831ddc36": {
       "source": "Cada <0>.fudapi</0> se convierte en un módulo que se llama <1>fudic:</1> seguido de su ruta dentro de <2>src/</2>, sin extensión. Así, <3>src/routes/users.fudapi</3> es <4>fudic:routes/users</4>. El módulo exporta una pieza por declaración, y cada pieza se implementa con su método:",
       "translation": "Cada <0>.fudapi</0> se convierte en un módulo que se llama <1>fudic:</1> seguido de su ruta dentro de <2>src/</2>, sin extensión. Así, <3>src/routes/users.fudapi</3> es <4>fudic:routes/users</4>. El módulo exporta una pieza por declaración, y cada pieza se implementa con su método:",
       "where": "src/routes/docs/server.fud",
-      "at": 52
+      "at": 48
     },
     "f31a13c6": {
       "source": "una función, <0>load</0>, <1>paths</1> o <2>layout</2>: <3>search.handle(fn)</3>, en <4>src/server</4>;",
       "translation": "una función, <0>load</0>, <1>paths</1> o <2>layout</2>: <3>search.handle(fn)</3>, en <4>src/server</4>;",
       "where": "src/routes/docs/server.fud",
-      "at": 53
+      "at": 49
     },
     "b60d6efb": {
       "source": "un middleware: <0>auth.server(fn)</0> en <1>src/server</1> y <2>auth.client(fn)</2> en <3>src/browser</3>;",
       "translation": "un middleware: <0>auth.server(fn)</0> en <1>src/server</1> y <2>auth.client(fn)</2> en <3>src/browser</3>;",
       "where": "src/routes/docs/server.fud",
-      "at": 54
+      "at": 50
     },
     "f236a0f9": {
       "source": "una regla: <0>aliasTaken.check(fn)</0>;",
       "translation": "una regla: <0>aliasTaken.check(fn)</0>;",
       "where": "src/routes/docs/server.fud",
-      "at": 55
+      "at": 51
     },
     "5aa661f7": {
       "source": "un pipe: <0>iniciales.implement(fn)</0>, en <1>src/pipes</1>;",
       "translation": "un pipe: <0>iniciales.implement(fn)</0>, en <1>src/pipes</1>;",
       "where": "src/routes/docs/server.fud",
-      "at": 56
+      "at": 52
     },
     "881ce97e": {
       "source": "<0>type</0>, <1>enum</1>, <2>form</2> y <3>pattern</3> no se implementan: son solo declaración.",
       "translation": "<0>type</0>, <1>enum</1>, <2>form</2> y <3>pattern</3> no se implementan: son solo declaración.",
       "where": "src/routes/docs/server.fud",
-      "at": 57
+      "at": 53
     },
     "a5485e29": {
       "source": "Los nombres en kebab-case del contrato son camelCase en TypeScript: <0>alias-taken</0> es <1>aliasTaken</1>. Fudic carga todos los ficheros de <2>src/server</2>, así que sus nombres son libres. Implementar algo dos veces, o en la carpeta equivocada, detiene el build.",
       "translation": "Los nombres en kebab-case del contrato son camelCase en TypeScript: <0>alias-taken</0> es <1>aliasTaken</1>. Fudic carga todos los ficheros de <2>src/server</2>, así que sus nombres son libres. Implementar algo dos veces, o en la carpeta equivocada, detiene el build.",
       "where": "src/routes/docs/server.fud",
-      "at": 58
+      "at": 54
     },
     "d59ab783": {
       "source": "<0>src/server</0> nunca llega al navegador. Lo que importa un handler (la base de datos, los secretos) se queda en el servidor.",
       "translation": "<0>src/server</0> nunca llega al navegador. Lo que importa un handler (la base de datos, los secretos) se queda en el servidor.",
       "where": "src/routes/docs/server.fud",
-      "at": 59
+      "at": 55
     },
     "789dec59": {
       "source": "<0>Junto a una ruta</0> (<1>src/routes/blog/[slug].fudapi</1>): sus datos y sus funciones.",
       "translation": "<0>Junto a una ruta</0> (<1>src/routes/blog/[slug].fudapi</1>): sus datos y sus funciones.",
       "where": "src/routes/docs/server.fud",
-      "at": 60
+      "at": 56
     },
     "23fc3ed2": {
       "source": "<0>Junto a un componente</0>: sus funciones y sus formularios, pero no <1>load</1>.",
       "translation": "<0>Junto a un componente</0>: sus funciones y sus formularios, pero no <1>load</1>.",
       "where": "src/routes/docs/server.fud",
-      "at": 61
+      "at": 57
     },
     "73c82451": {
       "source": "<0><1>src/http.fudapi</1></0>: la cadena de middlewares de todo el proyecto.",
       "translation": "<0><1>src/http.fudapi</1></0>: la cadena de middlewares de todo el proyecto.",
       "where": "src/routes/docs/server.fud",
-      "at": 62
+      "at": 58
     },
     "083a9006": {
       "source": "<0>Cualquier otro</0>, por convención en <1>src/forms/</1>, <2>src/rules/</2> o <3>src/pipes/</3>: lo que comparte todo el proyecto.",
       "translation": "<0>Cualquier otro</0>, por convención en <1>src/forms/</1>, <2>src/rules/</2> o <3>src/pipes/</3>: lo que comparte todo el proyecto.",
       "where": "src/routes/docs/server.fud",
-      "at": 63
+      "at": 59
     },
     "af6e5940": {
       "source": "Los tipos, formularios, reglas, middlewares y pipes son del proyecto: se usan desde cualquier <0>.fudapi</0> sin importarlos. Las funciones son de su fichero. Una librería publica los suyos en su carpeta <1>fudapi/</1>, y una app los ve en cuanto depende de ella.",
       "translation": "Los tipos, formularios, reglas, middlewares y pipes son del proyecto: se usan desde cualquier <0>.fudapi</0> sin importarlos. Las funciones son de su fichero. Una librería publica los suyos en su carpeta <1>fudapi/</1>, y una app los ve en cuanto depende de ella.",
       "where": "src/routes/docs/server.fud",
-      "at": 64
+      "at": 60
     },
     "a4bfa166": {
       "source": "Una declaración por línea, y lo que le pertenece, debajo, con dos espacios de sangría.",
       "translation": "Una declaración por línea, y lo que le pertenece, debajo, con dos espacios de sangría.",
       "where": "src/routes/docs/server.fud",
-      "at": 65
+      "at": 61
     },
     "aec45469": {
       "source": "<0>#</0> empieza un comentario. El que va justo encima de una declaración es su documentación, y el editor la enseña.",
       "translation": "<0>#</0> empieza un comentario. El que va justo encima de una declaración es su documentación, y el editor la enseña.",
       "where": "src/routes/docs/server.fud",
-      "at": 66
+      "at": 62
     },
     "93f6a553": {
       "source": "Los nombres de las funciones son identificadores, como en TypeScript (<0>searchJson</0>). Los de las reglas y los middlewares van en kebab-case (<1>alias-taken</1>), y los de tipo, en PascalCase (<2>Person</2>).",
       "translation": "Los nombres de las funciones son identificadores, como en TypeScript (<0>searchJson</0>). Los de las reglas y los middlewares van en kebab-case (<1>alias-taken</1>), y los de tipo, en PascalCase (<2>Person</2>).",
       "where": "src/routes/docs/server.fud",
-      "at": 67
+      "at": 63
     },
     "4c583300": {
       "source": "La CLI crea los ficheros: <0>fudic g api src/routes/users.fud</0> le añade un contrato a una ruta o un componente, <1>fudic g form person</1> crea un formulario y <2>fudic add http</2> crea la cadena global.",
       "translation": "La CLI crea los ficheros: <0>fudic g api src/routes/users.fud</0> le añade un contrato a una ruta o un componente, <1>fudic g form person</1> crea un formulario y <2>fudic add http</2> crea la cadena global.",
       "where": "src/routes/docs/server.fud",
-      "at": 68
+      "at": 64
     },
     "ab7d69d5": {
       "source": "<0>Métodos HTTP</0>: lo que significa cada verbo de una función.",
       "translation": "<0>Métodos HTTP</0>: lo que significa cada verbo de una función.",
       "where": "src/routes/docs/server.fud",
-      "at": 69
+      "at": 65
     },
     "4a7c706e": {
       "source": "<0>Fetch API</0>: lo que hace el navegador en cada llamada.",
       "translation": "<0>Fetch API</0>: lo que hace el navegador en cada llamada.",
       "where": "src/routes/docs/server.fud",
-      "at": 70
+      "at": 66
+    },
+    "fc65b0fb": {
+      "source": "Cómo llega el CSS",
+      "translation": "Cómo llega el CSS",
+      "where": "src/routes/docs/server.fud",
+      "at": 67
     }
   }
 }

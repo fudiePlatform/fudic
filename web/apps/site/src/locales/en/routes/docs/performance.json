@@ -2,198 +2,243 @@
   "routes/docs/performance.fud": {
     "54a91d13": {
       "source": "Qué la hace rápida · Fudic",
+      "translation": "What makes it fast · Fudic",
       "where": "src/routes/docs/performance.fud",
       "at": 0
     },
     "aa942675": {
       "source": "Qué hace rápida una página de Fudic: HTML y CSS estándar, JavaScript solo donde algo se toca, el CSS justo, early hints y el runtime en piezas que cada página pide.",
+      "translation": "What makes a Fudic page fast: standard HTML and CSS, JavaScript only where something is touched, just the CSS it needs, early hints, and the runtime in pieces that each page requests.",
       "where": "src/routes/docs/performance.fud",
       "at": 1
     },
     "16687a57": {
       "source": "Una página de Fudic es HTML y CSS; el JavaScript llega solo donde algo se toca.",
+      "translation": "A Fudic page is HTML and CSS; JavaScript arrives only where something is touched.",
       "where": "src/routes/docs/performance.fud",
       "at": 2
     },
     "01e4440d": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/performance.fud",
       "at": 3
     },
     "0b4809b3": {
       "source": "Lo que descarga esta página",
+      "translation": "What this page downloads",
       "where": "src/routes/docs/performance.fud",
       "at": 4
     },
     "7dbf8b5d": {
       "source": "El primer byte, cuanto antes",
+      "translation": "The first byte, as soon as possible",
       "where": "src/routes/docs/performance.fud",
       "at": 5
     },
     "11d37dcf": {
       "source": "HTML primero",
+      "translation": "HTML first",
       "where": "src/routes/docs/performance.fud",
       "at": 6
     },
     "18c84c42": {
       "source": "JavaScript solo donde se toca",
+      "translation": "JavaScript only where it is touched",
       "where": "src/routes/docs/performance.fud",
       "at": 7
     },
     "71363bd0": {
       "source": "El CSS justo",
+      "translation": "Just the CSS it needs",
       "where": "src/routes/docs/performance.fud",
       "at": 8
     },
     "12635a04": {
       "source": "Antes de que llegue el HTML",
+      "translation": "Before the HTML arrives",
       "where": "src/routes/docs/performance.fud",
       "at": 9
     },
     "7d23d119": {
       "source": "El runtime, en piezas",
+      "translation": "The runtime, in pieces",
       "where": "src/routes/docs/performance.fud",
       "at": 10
     },
     "1950e6d3": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/performance.fud",
       "at": 11
     },
     "4a63e608": {
       "source": "Qué la hace rápida",
+      "translation": "What makes it fast",
       "where": "src/routes/docs/performance.fud",
       "at": 12
     },
     "0e996f30": {
       "source": "Una página de Fudic es HTML y CSS estándar, y el JavaScript llega solo donde algo se toca. La rapidez no sale de optimizar después, sino de lo que la página no tiene que descargar ni ejecutar.",
+      "translation": "A Fudic page is standard HTML and CSS, and JavaScript arrives only where something is touched. The speed doesn''t come from optimizing afterwards, but from what the page doesn''t have to download or run.",
       "where": "src/routes/docs/performance.fud",
       "at": 13
     },
     "1a13e9df": {
       "source": "La página que estás leyendo, comprimida:",
+      "translation": "The page you are reading, compressed:",
       "where": "src/routes/docs/performance.fud",
       "at": 14
     },
     "7341c8d8": {
       "source": "<0>HTML</0>: 8 KB, con todo el texto y los componentes ya pintados.",
+      "translation": "<0>HTML</0>: 8 KB, with all the text and the components already rendered.",
       "where": "src/routes/docs/performance.fud",
       "at": 15
     },
     "0c2cd839": {
       "source": "<0>CSS</0>: 3 KB, en dos hojas.",
+      "translation": "<0>CSS</0>: 3 KB, in two stylesheets.",
       "where": "src/routes/docs/performance.fud",
       "at": 16
     },
     "44b3c8e2": {
       "source": "<0>Una fuente</0>: 23 KB, recortada a los caracteres que usa el sitio.",
+      "translation": "<0>One font</0>: 23 KB, trimmed to the characters the site uses.",
       "where": "src/routes/docs/performance.fud",
       "at": 17
     },
     "4e8761ee": {
       "source": "<0>JavaScript</0>: 12 KB, para un solo componente, el índice lateral, que marca la sección que lees mientras bajas.",
+      "translation": "<0>JavaScript</0>: 12 KB, for a single component, the side index, which highlights the section you are reading as you scroll down.",
       "where": "src/routes/docs/performance.fud",
       "at": 18
     },
     "affc7575": {
       "source": "Sin ese índice, la página no descargaría JavaScript.",
+      "translation": "Without that index, the page wouldn''t download any JavaScript.",
       "where": "src/routes/docs/performance.fud",
       "at": 19
     },
     "9d423b2f": {
       "source": "El TTFB es lo que tarda en llegar el primer byte de la respuesta. Nada de la página puede pintarse ni descargarse antes, así que todo lo demás se suma detrás. Fudic no espera a tener la página entera para empezar a enviarla: la escribe en stream, en los tres modos (<0>Cuándo se pinta</0>).",
+      "translation": "TTFB is the time it takes for the first byte of the response to arrive. Nothing on the page can be rendered or downloaded before it, so everything else adds up behind it. Fudic doesn''t wait until it has the whole page to start sending it: it streams it, in all three modes (<0>When it renders</0>).",
       "where": "src/routes/docs/performance.fud",
       "at": 20
     },
     "09768ec7": {
       "source": "<0><1>ssg</1></0>: la página ya está pintada en el build, y el servidor la envía sin ejecutar nada.",
+      "translation": "<0><1>ssg</1></0>: the page is already rendered at build time, and the server sends it without running anything.",
       "where": "src/routes/docs/performance.fud",
       "at": 21
     },
     "0d0b67e0": {
       "source": "<0><1>ssr</1></0>: el servidor envía el principio en cuanto lo tiene, sin esperar al final de la página.",
+      "translation": "<0><1>ssr</1></0>: the server sends the beginning as soon as it has it, without waiting for the end of the page.",
       "where": "src/routes/docs/performance.fud",
       "at": 22
     },
     "ffdb6744": {
       "source": "<0><1>sw</1></0>: el Service Worker pinta la página en el navegador y la entrega en stream igual que el servidor, sin pasar por la red.",
+      "translation": "<0><1>sw</1></0>: the Service Worker renders the page in the browser and streams it just like the server, without going through the network.",
       "where": "src/routes/docs/performance.fud",
       "at": 23
     },
     "54a1bd37": {
       "source": "Un dato lento no retrasa el primer byte. Con <0>@await</0>, la página sale con lo que ya tiene, y cada bloque se escribe en su sitio cuando llega su dato, sin JavaScript (<1><2>@await</2></1>):",
+      "translation": "A slow piece of data doesn''t delay the first byte. With <0>@await</0>, the page goes out with what it already has, and each block is written in place when its data arrives, without JavaScript (<1><2>@await</2></1>):",
       "where": "src/routes/docs/performance.fud",
       "at": 24
     },
-    "734e60dc": {
-      "source": "<h1>@data.title</h1>\n@await data.summary '{'\n  <p>@data.summary.active of @data.summary.total active</p>\n'}'",
+    "1b2583c6": {
+      "source": "El <0><h1></0> sale con el primer byte, y el navegador empieza a pintar y a descargar el CSS mientras el servidor sigue esperando el resumen.",
+      "translation": "The <0><h1></0> goes out with the first byte, and the browser starts rendering and downloading the CSS while the server is still waiting for the summary.",
       "where": "src/routes/docs/performance.fud",
       "at": 25
     },
-    "1b2583c6": {
-      "source": "El <0><h1></0> sale con el primer byte, y el navegador empieza a pintar y a descargar el CSS mientras el servidor sigue esperando el resumen.",
+    "f36a6d10": {
+      "source": "El HTML llega entero, con cada componente ya pintado dentro de su shadow DOM gracias a <0>Declarative Shadow DOM</0>. Lo envía el servidor, o el build si la página es estática. El navegador lo pinta según llega, sin esperar a ningún script. El LCP mide justo eso: cuándo se ve lo más grande de la página.",
+      "translation": "The HTML arrives whole, with each component already rendered inside its shadow DOM thanks to <0>Declarative Shadow DOM</0>. The server sends it, or the build does if the page is static. The browser renders it as it arrives, without waiting for any script. LCP measures exactly that: when the largest thing on the page becomes visible.",
       "where": "src/routes/docs/performance.fud",
       "at": 26
     },
-    "f36a6d10": {
-      "source": "El HTML llega entero, con cada componente ya pintado dentro de su shadow DOM gracias a <0>Declarative Shadow DOM</0>. Lo envía el servidor, o el build si la página es estática. El navegador lo pinta según llega, sin esperar a ningún script. El LCP mide justo eso: cuándo se ve lo más grande de la página.",
+    "b7aa63b0": {
+      "source": "En React, Vue o Angular la página arranca entera en el navegador antes de responder. En Fudic, un componente sin estado ni eventos no tiene JavaScript, y uno interactivo se hidrata la primera vez que alguien lo toca, sin perder ese primer clic (<0>Hidratación</0>).",
+      "translation": "In React, Vue or Angular the whole page boots in the browser before it responds. In Fudic, a component with no state or events has no JavaScript, and an interactive one hydrates the first time someone touches it, without losing that first click (<0>Hydration</0>).",
       "where": "src/routes/docs/performance.fud",
       "at": 27
     },
-    "b7aa63b0": {
-      "source": "En React, Vue o Angular la página arranca entera en el navegador antes de responder. En Fudic, un componente sin estado ni eventos no tiene JavaScript, y uno interactivo se hidrata la primera vez que alguien lo toca, sin perder ese primer clic (<0>Hidratación</0>).",
+    "a2322e4e": {
+      "source": "Solo arranca al cargar lo que tiene que hacer algo sin que nadie lo toque: un reloj, o este índice, que sigue el scroll. Por eso el navegador tiene poco que ejecutar cuando el usuario hace clic, y responde enseguida: es lo que mide el INP.",
+      "translation": "Only what has to do something without anyone touching it starts on load: a clock, or this index, which follows the scroll. That is why the browser has little to run when the user clicks, and responds right away: that is what INP measures.",
       "where": "src/routes/docs/performance.fud",
       "at": 28
     },
-    "a2322e4e": {
-      "source": "Solo arranca al cargar lo que tiene que hacer algo sin que nadie lo toque: un reloj, o este índice, que sigue el scroll. Por eso el navegador tiene poco que ejecutar cuando el usuario hace clic, y responde enseguida: es lo que mide el INP.",
+    "d7f3eeb3": {
+      "source": "Cada página recibe solo el CSS de los componentes que pinta, ya podado, y la hoja compartida de un componente se descarga una vez aunque aparezca muchas veces (<0>Cómo llega el CSS</0>).",
+      "translation": "Each page receives only the CSS of the components it renders, already pruned, and a component''s shared stylesheet is downloaded once even if it appears many times (<0>How the CSS arrives</0>).",
       "where": "src/routes/docs/performance.fud",
       "at": 29
     },
-    "d7f3eeb3": {
-      "source": "Cada página recibe solo el CSS de los componentes que pinta, ya podado, y la hoja compartida de un componente se descarga una vez aunque aparezca muchas veces (<0>Cómo llega el CSS</0>).",
+    "2cf57628": {
+      "source": "Como los componentes llegan pintados con su CSS, nada aparece después empujando el contenido: es lo que mide el CLS.",
+      "translation": "Because components arrive rendered with their CSS, nothing appears later and pushes the content around: that is what CLS measures.",
       "where": "src/routes/docs/performance.fud",
       "at": 30
     },
-    "2cf57628": {
-      "source": "Como los componentes llegan pintados con su CSS, nada aparece después empujando el contenido: es lo que mide el CLS.",
+    "2d7b329e": {
+      "source": "Fudic sabe en el build qué CSS y qué módulos necesita cada página, y el servidor lo anuncia con una respuesta estándar <0>103 Early Hints</0> antes de tener el HTML. Cuando llega la página, sus hojas y su JavaScript ya se están descargando (<1>Early hints</1>).",
+      "translation": "Fudic knows at build time which CSS and which modules each page needs, and the server announces them with a standard <0>103 Early Hints</0> response before it has the HTML. By the time the page arrives, its stylesheets and its JavaScript are already downloading (<1>Early hints</1>).",
       "where": "src/routes/docs/performance.fud",
       "at": 31
     },
-    "2d7b329e": {
-      "source": "Fudic sabe en el build qué CSS y qué módulos necesita cada página, y el servidor lo anuncia con una respuesta estándar <0>103 Early Hints</0> antes de tener el HTML. Cuando llega la página, sus hojas y su JavaScript ya se están descargando (<1>Early hints</1>).",
+    "5aaa4c61": {
+      "source": "El código de Fudic que llega al navegador no es un fichero único: son piezas pequeñas, y cada página pide solo las que usa. Una página sin formularios no descarga nada de formularios. Las piezas llevan la versión en la URL y se quedan en caché para siempre (<0>Las cachés del navegador</0>).",
+      "translation": "The Fudic code that reaches the browser isn''t a single file: it is small pieces, and each page requests only the ones it uses. A page without forms downloads nothing of the forms code. The pieces carry the version in the URL and stay in the cache forever (<0>The browser''s caches</0>).",
       "where": "src/routes/docs/performance.fud",
       "at": 32
     },
-    "5aaa4c61": {
-      "source": "El código de Fudic que llega al navegador no es un fichero único: son piezas pequeñas, y cada página pide solo las que usa. Una página sin formularios no descarga nada de formularios. Las piezas llevan la versión en la URL y se quedan en caché para siempre (<0>Las cachés del navegador</0>).",
+    "ee6cd309": {
+      "source": "Una librería de componentes se publica del mismo modo: se compila una vez por versión y la comparten todas las apps del sitio. Lo cuenta <0>Las librerías de componentes</0>.",
+      "translation": "A component library is published the same way: it is compiled once per version and shared by all the apps of the site. <0>Component libraries</0> explains how.",
       "where": "src/routes/docs/performance.fud",
       "at": 33
     },
-    "ee6cd309": {
-      "source": "Una librería de componentes se publica del mismo modo: se compila una vez por versión y la comparten todas las apps del sitio. Lo cuenta <0>Las librerías de componentes</0>.",
+    "a2ab5f6a": {
+      "source": "<0>LCP</0>: cuándo se pinta lo más grande de la página.",
+      "translation": "<0>LCP</0>: when the largest thing on the page is rendered.",
       "where": "src/routes/docs/performance.fud",
       "at": 34
     },
-    "a2ab5f6a": {
-      "source": "<0>LCP</0>: cuándo se pinta lo más grande de la página.",
+    "caeb71be": {
+      "source": "<0>INP</0>: cuánto tarda la página en responder a una interacción.",
+      "translation": "<0>INP</0>: how long the page takes to respond to an interaction.",
       "where": "src/routes/docs/performance.fud",
       "at": 35
     },
-    "caeb71be": {
-      "source": "<0>INP</0>: cuánto tarda la página en responder a una interacción.",
+    "3959a5ba": {
+      "source": "<0>CLS</0>: cuánto se mueve el contenido mientras carga.",
+      "translation": "<0>CLS</0>: how much the content moves while loading.",
       "where": "src/routes/docs/performance.fud",
       "at": 36
     },
-    "3959a5ba": {
-      "source": "<0>CLS</0>: cuánto se mueve el contenido mientras carga.",
+    "d5d26502": {
+      "source": "<0><1>103 Early Hints</1></0>: lo que conviene ir descargando.",
+      "translation": "<0><1>103 Early Hints</1></0>: what is worth downloading in the meantime.",
       "where": "src/routes/docs/performance.fud",
       "at": 37
     },
-    "d5d26502": {
-      "source": "<0><1>103 Early Hints</1></0>: lo que conviene ir descargando.",
+    "905caebb": {
+      "source": "Servidor y navegador",
+      "translation": "Server and browser",
       "where": "src/routes/docs/performance.fud",
       "at": 38
+    },
+    "b097592e": {
+      "source": "Las cachés del navegador",
+      "translation": "The browser''s caches",
+      "where": "src/routes/docs/performance.fud",
+      "at": 39
     }
   }
 }

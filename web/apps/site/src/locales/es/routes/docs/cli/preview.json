@@ -126,17 +126,23 @@
       "where": "src/routes/docs/cli/preview.fud",
       "at": 20
     },
-    "9eb5f933": {
-      "source": "fudic preview\nfudic build && fudic preview\nfudic preview --port 8080\nfudic preview --https",
-      "translation": "fudic preview\nfudic build && fudic preview\nfudic preview --port 8080\nfudic preview --https",
-      "where": "src/routes/docs/cli/preview.fud",
-      "at": 21
-    },
     "6a9c0aa6": {
       "source": "<0>La preview</0>: lo que sirve y lo que se prueba en ella.",
       "translation": "<0>La preview</0>: lo que sirve y lo que se prueba en ella.",
       "where": "src/routes/docs/cli/preview.fud",
+      "at": 21
+    },
+    "26a64051": {
+      "source": "fudic dev",
+      "translation": "fudic dev",
+      "where": "src/routes/docs/cli/preview.fud",
       "at": 22
+    },
+    "50306c51": {
+      "source": "fudic build",
+      "translation": "fudic build",
+      "where": "src/routes/docs/cli/preview.fud",
+      "at": 23
     }
   }
 }

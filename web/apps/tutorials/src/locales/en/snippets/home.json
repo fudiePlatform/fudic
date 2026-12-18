@@ -1,0 +1,385 @@
+{
+  "snippets/home.fud": {
+    "50440000": {
+      "source": "(t of tasks) '{'",
+      "translation": "(t of tasks) '{'",
+      "where": "src/snippets/home.fud",
+      "at": 11
+    },
+    "84278202": {
+      "source": "Api",
+      "translation": "Api",
+      "where": "src/snippets/home.fud",
+      "at": 34
+    },
+    "c1d4ab8c": {
+      "source": "{count, plural, one {# tutorial} other {# tutoriales}}",
+      "translation": "{count, plural, one {# tutorial} other {# tutorials}}",
+      "holes": {
+        "count": "count"
+      },
+      "where": "src/snippets/home.fud",
+      "at": 0
+    },
+    "8fd447b8": {
+      "source": "Niveles",
+      "translation": "Levels",
+      "where": "src/snippets/home.fud",
+      "at": 1
+    },
+    "123127ae": {
+      "source": "Principiante",
+      "translation": "Beginner",
+      "where": "src/snippets/home.fud",
+      "at": 2
+    },
+    "2ab476ff": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/snippets/home.fud",
+      "at": 3
+    },
+    "250ab1b8": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/snippets/home.fud",
+      "at": 4
+    },
+    "3292e2b5": {
+      "source": "En preparación",
+      "translation": "Coming soon",
+      "where": "src/snippets/home.fud",
+      "at": 5
+    },
+    "03f6b1d5": {
+      "source": "npm create fudic",
+      "translation": "npm create fudic",
+      "where": "src/snippets/home.fud",
+      "at": 6
+    },
+    "d56c79a8": {
+      "source": "fudic dev",
+      "translation": "fudic dev",
+      "where": "src/snippets/home.fud",
+      "at": 7
+    },
+    "6f7b9a8d": {
+      "source": "localhost:5173",
+      "translation": "localhost:5173",
+      "where": "src/snippets/home.fud",
+      "at": 8
+    },
+    "1a395769": {
+      "source": "<ul>",
+      "translation": "<ul>",
+      "where": "src/snippets/home.fud",
+      "at": 9
+    },
+    "82f27c14": {
+      "source": "@foreach",
+      "translation": "@foreach",
+      "where": "src/snippets/home.fud",
+      "at": 10
+    },
+    "9211db20": {
+      "source": "<li>",
+      "translation": "<li>",
+      "where": "src/snippets/home.fud",
+      "at": 12
+    },
+    "c408eeeb": {
+      "source": "t.title",
+      "translation": "t.title",
+      "where": "src/snippets/home.fud",
+      "at": 13
+    },
+    "ac9e8612": {
+      "source": "</li>",
+      "translation": "</li>",
+      "where": "src/snippets/home.fud",
+      "at": 14
+    },
+    "42c223a8": {
+      "source": "</ul>",
+      "translation": "</ul>",
+      "where": "src/snippets/home.fud",
+      "at": 15
+    },
+    "93cd497f": {
+      "source": "Pulsar",
+      "translation": "Click",
+      "where": "src/snippets/home.fud",
+      "at": 16
+    },
+    "fed84f3f": {
+      "source": "bus",
+      "translation": "bus",
+      "where": "src/snippets/home.fud",
+      "at": 17
+    },
+    "e0efd766": {
+      "source": "count",
+      "translation": "count",
+      "where": "src/snippets/home.fud",
+      "at": 18
+    },
+    "2b81bd0a": {
+      "source": "Total:",
+      "translation": "Total:",
+      "where": "src/snippets/home.fud",
+      "at": 19
+    },
+    "049578cc": {
+      "source": "Doble:",
+      "translation": "Double:",
+      "where": "src/snippets/home.fud",
+      "at": 20
+    },
+    "9f0eff67": {
+      "source": "#shadow-root",
+      "translation": "#shadow-root",
+      "where": "src/snippets/home.fud",
+      "at": 21
+    },
+    "a7841423": {
+      "source": "Botón",
+      "translation": "Button",
+      "where": "src/snippets/home.fud",
+      "at": 22
+    },
+    "0d559503": {
+      "source": "fuera",
+      "translation": "outside",
+      "where": "src/snippets/home.fud",
+      "at": 23
+    },
+    "8d1ed283": {
+      "source": ".btn '{' '}'",
+      "translation": ".btn '{' '}'",
+      "where": "src/snippets/home.fud",
+      "at": 24
+    },
+    "40cc611f": {
+      "source": "no le llega",
+      "translation": "doesn''t reach it",
+      "where": "src/snippets/home.fud",
+      "at": 25
+    },
+    "de1944f5": {
+      "source": "fudic.dev/posts/",
+      "translation": "fudic.dev/posts/",
+      "where": "src/snippets/home.fud",
+      "at": 26
+    },
+    "39c8b28a": {
+      "source": "@RenderBody()",
+      "translation": "@RenderBody()",
+      "where": "src/snippets/home.fud",
+      "at": 27
+    },
+    "b34a90d4": {
+      "source": "Email",
+      "translation": "Email",
+      "where": "src/snippets/home.fud",
+      "at": 28
+    },
+    "535174e2": {
+      "source": "Contraseña",
+      "translation": "Password",
+      "where": "src/snippets/home.fud",
+      "at": 29
+    },
+    "71ccb742": {
+      "source": "Mínimo 8 caracteres",
+      "translation": "At least 8 characters",
+      "where": "src/snippets/home.fud",
+      "at": 30
+    },
+    "62ce18c2": {
+      "source": "Enviar",
+      "translation": "Submit",
+      "where": "src/snippets/home.fud",
+      "at": 31
+    },
+    "d781a2e7": {
+      "source": "await save(t)",
+      "translation": "await save(t)",
+      "where": "src/snippets/home.fud",
+      "at": 32
+    },
+    "f132d88c": {
+      "source": "'{' ok: true '}'",
+      "translation": "'{' ok: true '}'",
+      "where": "src/snippets/home.fud",
+      "at": 33
+    },
+    "49d78833": {
+      "source": "Logger",
+      "translation": "Logger",
+      "where": "src/snippets/home.fud",
+      "at": 35
+    },
+    "b2f0b0b0": {
+      "source": "Reloj",
+      "translation": "Clock",
+      "where": "src/snippets/home.fud",
+      "at": 36
+    },
+    "8ec2d91b": {
+      "source": "<ui-tasks>",
+      "translation": "<ui-tasks>",
+      "where": "src/snippets/home.fud",
+      "at": 37
+    },
+    "ac099c9a": {
+      "source": "inject(Api)",
+      "translation": "inject(Api)",
+      "where": "src/snippets/home.fud",
+      "at": 38
+    },
+    "a1d9b764": {
+      "source": "/es/tareas",
+      "translation": "/es/tareas",
+      "where": "src/snippets/home.fud",
+      "at": 39
+    },
+    "494794ad": {
+      "source": "Tienes 3 tareas",
+      "translation": "Tienes 3 tareas",
+      "where": "src/snippets/home.fud",
+      "at": 40
+    },
+    "98751f2d": {
+      "source": "/en/tasks",
+      "translation": "/en/tasks",
+      "where": "src/snippets/home.fud",
+      "at": 41
+    },
+    "2f629810": {
+      "source": "You have 3 tasks",
+      "translation": "You have 3 tasks",
+      "where": "src/snippets/home.fud",
+      "at": 42
+    },
+    "f3fd9344": {
+      "source": "sw",
+      "translation": "sw",
+      "where": "src/snippets/home.fud",
+      "at": 43
+    },
+    "513b2dca": {
+      "source": "Content-Security-Policy",
+      "translation": "Content-Security-Policy",
+      "where": "src/snippets/home.fud",
+      "at": 44
+    },
+    "aa6464ce": {
+      "source": "script-src ''self''",
+      "translation": "script-src ''self''",
+      "where": "src/snippets/home.fud",
+      "at": 45
+    },
+    "6b6c70f2": {
+      "source": "X-Content-Type-Options",
+      "translation": "X-Content-Type-Options",
+      "where": "src/snippets/home.fud",
+      "at": 46
+    },
+    "66cf0853": {
+      "source": "nosniff",
+      "translation": "nosniff",
+      "where": "src/snippets/home.fud",
+      "at": 47
+    },
+    "c9280ab3": {
+      "source": "require-trusted-types-for",
+      "translation": "require-trusted-types-for",
+      "where": "src/snippets/home.fud",
+      "at": 48
+    },
+    "e9b53c18": {
+      "source": "Cache-Control",
+      "translation": "Cache-Control",
+      "where": "src/snippets/home.fud",
+      "at": 49
+    },
+    "5c2fdd43": {
+      "source": "max-age=31536000",
+      "translation": "max-age=31536000",
+      "where": "src/snippets/home.fud",
+      "at": 50
+    },
+    "28da40c9": {
+      "source": "immutable",
+      "translation": "immutable",
+      "where": "src/snippets/home.fud",
+      "at": 51
+    },
+    "aa04ed00": {
+      "source": "tasks.fudspec",
+      "translation": "tasks.fudspec",
+      "where": "src/snippets/home.fud",
+      "at": 52
+    },
+    "49fe95db": {
+      "source": "añade una tarea",
+      "translation": "adds a task",
+      "where": "src/snippets/home.fud",
+      "at": 53
+    },
+    "b20d3d39": {
+      "source": "avisa si falta el título",
+      "translation": "warns if the title is missing",
+      "where": "src/snippets/home.fud",
+      "at": 54
+    },
+    "fe2664bb": {
+      "source": "envía el formulario",
+      "translation": "submits the form",
+      "where": "src/snippets/home.fud",
+      "at": 55
+    },
+    "176a9d32": {
+      "source": "3 criterios cumplidos",
+      "translation": "3 criteria met",
+      "where": "src/snippets/home.fud",
+      "at": 56
+    },
+    "1fd33ff9": {
+      "source": "apps/web",
+      "translation": "apps/web",
+      "where": "src/snippets/home.fud",
+      "at": 57
+    },
+    "f2fde1cc": {
+      "source": "apps/admin",
+      "translation": "apps/admin",
+      "where": "src/snippets/home.fud",
+      "at": 58
+    },
+    "b40ca370": {
+      "source": "libs/ui",
+      "translation": "libs/ui",
+      "where": "src/snippets/home.fud",
+      "at": 59
+    },
+    "a36f7a6d": {
+      "source": "MCP",
+      "translation": "MCP",
+      "where": "src/snippets/home.fud",
+      "at": 60
+    },
+    "cfaa8e28": {
+      "source": "fudic_status",
+      "translation": "fudic_status",
+      "where": "src/snippets/home.fud",
+      "at": 61
+    },
+    "5ad8d9ac": {
+      "source": "app, rutas, componentes",
+      "translation": "app, routes, components",
+      "where": "src/snippets/home.fud",
+      "at": 62
+    }
+  }
+}

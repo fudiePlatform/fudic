@@ -1,0 +1,130 @@
+{
+  "routes/tools/read.fud": {
+    "c70f1b1f": {
+      "source": "fudic_read · Fudic",
+      "translation": "fudic_read · Fudic",
+      "where": "src/routes/tools/read.fud",
+      "at": 0
+    },
+    "5449f1c3": {
+      "source": "fudic_read, la herramienta del MCP de Fudic: un fichero, con sus números de línea. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_read, la herramienta del MCP de Fudic: un fichero, con sus números de línea. Sus argumentos y una llamada real con su respuesta.",
+      "where": "src/routes/tools/read.fud",
+      "at": 1
+    },
+    "ee55afeb": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/tools/read.fud",
+      "at": 2
+    },
+    "2d00294e": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/tools/read.fud",
+      "at": 3
+    },
+    "3ef91038": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/tools/read.fud",
+      "at": 4
+    },
+    "1df322fe": {
+      "source": "fudic_read",
+      "translation": "fudic_read",
+      "where": "src/routes/tools/read.fud",
+      "at": 5
+    },
+    "0305c48e": {
+      "source": "<0>fudic_read</0> lee un fichero del proyecto con sus números de línea. Solo existe <1>desde un chat</1>.",
+      "translation": "<0>fudic_read</0> lee un fichero del proyecto con sus números de línea. Solo existe <1>desde un chat</1>.",
+      "where": "src/routes/tools/read.fud",
+      "at": 6
+    },
+    "2eacbf8e": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/tools/read.fud",
+      "at": 7
+    },
+    "f3e29d26": {
+      "source": "Tipo",
+      "translation": "Tipo",
+      "where": "src/routes/tools/read.fud",
+      "at": 8
+    },
+    "25a41c0e": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/tools/read.fud",
+      "at": 9
+    },
+    "c2bee269": {
+      "source": "path",
+      "translation": "path",
+      "where": "src/routes/tools/read.fud",
+      "at": 10
+    },
+    "49d4dec1": {
+      "source": "texto",
+      "translation": "texto",
+      "where": "src/routes/tools/read.fud",
+      "at": 11
+    },
+    "332cbf67": {
+      "source": "Relativo a la raíz del proyecto.",
+      "translation": "Relativo a la raíz del proyecto.",
+      "where": "src/routes/tools/read.fud",
+      "at": 12
+    },
+    "7b895445": {
+      "source": "offset",
+      "translation": "offset",
+      "where": "src/routes/tools/read.fud",
+      "at": 13
+    },
+    "123dbd51": {
+      "source": "opcional",
+      "translation": "opcional",
+      "where": "src/routes/tools/read.fud",
+      "at": 14
+    },
+    "172c5709": {
+      "source": "entero",
+      "translation": "entero",
+      "where": "src/routes/tools/read.fud",
+      "at": 15
+    },
+    "4a8b37ca": {
+      "source": "La primera línea, desde 1. Por defecto, <0>1</0>.",
+      "translation": "La primera línea, desde 1. Por defecto, <0>1</0>.",
+      "where": "src/routes/tools/read.fud",
+      "at": 16
+    },
+    "5ce1e3be": {
+      "source": "limit",
+      "translation": "limit",
+      "where": "src/routes/tools/read.fud",
+      "at": 17
+    },
+    "9f66125e": {
+      "source": "Cuántas líneas. Por defecto, <0>400</0>.",
+      "translation": "Cuántas líneas. Por defecto, <0>400</0>.",
+      "where": "src/routes/tools/read.fud",
+      "at": 18
+    },
+    "4e386296": {
+      "source": "fudic_files",
+      "translation": "fudic_files",
+      "where": "src/routes/tools/read.fud",
+      "at": 19
+    },
+    "74a5f127": {
+      "source": "fudic_write",
+      "translation": "fudic_write",
+      "where": "src/routes/tools/read.fud",
+      "at": 20
+    }
+  }
+}

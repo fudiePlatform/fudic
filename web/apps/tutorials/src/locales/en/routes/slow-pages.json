@@ -1,0 +1,214 @@
+{
+  "routes/slow-pages.fud": {
+    "66162761": {
+      "source": "Los tres modos, el tercero (<0>sw</0>, que pinta el Service Worker en el navegador) y cuál elegir para cada página están en <1>Cuándo se pinta: los modos</1>.",
+      "translation": "The three modes, including the third one (<0>sw</0>, which the Service Worker renders in the browser), and which to choose for each page are covered in <1>When it renders: the modes</1>.",
+      "where": "src/routes/slow-pages.fud",
+      "at": 31
+    },
+    "4f68a1aa": {
+      "source": "Páginas lentas · Tutoriales de Fudic",
+      "translation": "Slow pages · Fudic tutorials",
+      "where": "src/routes/slow-pages.fud",
+      "at": 0
+    },
+    "354d7a2e": {
+      "source": "Una página de Fudic con un dato que tarda dos segundos: lo que espera el usuario en ssr, con el dato en streaming y con la página pintada en el build.",
+      "translation": "A Fudic page with a piece of data that takes two seconds: what the user waits with ssr, with the data streamed, and with the page rendered at build time.",
+      "where": "src/routes/slow-pages.fud",
+      "at": 1
+    },
+    "4bded9b1": {
+      "source": "El mismo dato lento, de dos segundos de espera a nueve milisegundos.",
+      "translation": "The same slow data, from a two-second wait down to nine milliseconds.",
+      "where": "src/routes/slow-pages.fud",
+      "at": 2
+    },
+    "9b5faa44": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/slow-pages.fud",
+      "at": 3
+    },
+    "ced681b0": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/slow-pages.fud",
+      "at": 4
+    },
+    "25f3ae65": {
+      "source": "1. Crea la app y una página lenta",
+      "translation": "1. Create the app and a slow page",
+      "where": "src/routes/slow-pages.fud",
+      "at": 5
+    },
+    "8f9e3e29": {
+      "source": "2. Mide la espera",
+      "translation": "2. Measure the wait",
+      "where": "src/routes/slow-pages.fud",
+      "at": 6
+    },
+    "3a9b32a6": {
+      "source": "3. Lo lento, después",
+      "translation": "3. The slow part, later",
+      "where": "src/routes/slow-pages.fud",
+      "at": 7
+    },
+    "3d8d793a": {
+      "source": "4. Lo que es igual para todos, en el build",
+      "translation": "4. What is the same for everyone, at build time",
+      "where": "src/routes/slow-pages.fud",
+      "at": 8
+    },
+    "aa3cc643": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/slow-pages.fud",
+      "at": 9
+    },
+    "00c4deda": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/routes/slow-pages.fud",
+      "at": 10
+    },
+    "b52afa02": {
+      "source": "Rutas y layouts",
+      "translation": "Routes and layouts",
+      "where": "src/routes/slow-pages.fud",
+      "at": 11
+    },
+    "d23e6b1f": {
+      "source": "Páginas lentas",
+      "translation": "Slow pages",
+      "where": "src/routes/slow-pages.fud",
+      "at": 12
+    },
+    "536567d3": {
+      "source": "Una página necesita un dato que tarda dos segundos. Mides cuánto espera el usuario y la bajas de dos segundos a unos milisegundos, primero enviando lo lento después y luego pintándola en el build.",
+      "translation": "A page needs a piece of data that takes two seconds. You measure how long the user waits and bring it down from two seconds to a few milliseconds, first by sending the slow part later and then by rendering the page at build time.",
+      "where": "src/routes/slow-pages.fud",
+      "at": 13
+    },
+    "c3b4e506": {
+      "source": "Medir cuándo llega el primer byte de una página.",
+      "translation": "Measure when the first byte of a page arrives.",
+      "where": "src/routes/slow-pages.fud",
+      "at": 14
+    },
+    "ec19d442": {
+      "source": "Sacar un dato lento del camino con <0>later</0> y <1>@await</1>, en streaming.",
+      "translation": "Get a slow piece of data out of the way with <0>later</0> and <1>@await</1>, streamed.",
+      "where": "src/routes/slow-pages.fud",
+      "at": 15
+    },
+    "8d7a218f": {
+      "source": "Elegir entre pintar en cada petición (<0>ssr</0>) o una vez en el build (<1>ssg</1>).",
+      "translation": "Choose between rendering on every request (<0>ssr</0>) or once at build time (<1>ssg</1>).",
+      "where": "src/routes/slow-pages.fud",
+      "at": 16
+    },
+    "4f2c95fb": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y <0>curl</0>. Los datos de una página están en <1>Datos del servidor para la página</1>, y <2>@await</2>, en <3>Esperar datos con @await</3>.",
+      "translation": "You need Node.js 22.12 or later, pnpm and <0>curl</0>. A page''s data is covered in <1>Server data for the page</1>, and <2>@await</2> in <3>Waiting for data with @await</3>.",
+      "where": "src/routes/slow-pages.fud",
+      "at": 17
+    },
+    "22de7044": {
+      "source": "La página pinta las ventas del mes, y su <0>load</0> se ejecuta en cada petición, <1>ssr</1>:",
+      "translation": "The page renders the month''s sales, and its <0>load</0> runs on every request, <1>ssr</1>:",
+      "where": "src/routes/slow-pages.fud",
+      "at": 18
+    },
+    "624ebd12": {
+      "source": "La consulta tarda dos segundos, como una base de datos lenta:",
+      "translation": "The query takes two seconds, like a slow database:",
+      "where": "src/routes/slow-pages.fud",
+      "at": 19
+    },
+    "00cb523f": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/report</1>: la pestaña se queda en blanco dos segundos, y luego sale todo de golpe. En otra terminal, pregunta a <2>curl</2> cuándo llega el primer byte y cuándo el último:",
+      "translation": "Start <0>npx fudic dev</0> and open <1>http://localhost:5173/report</1>: the tab stays blank for two seconds, and then everything appears at once. In another terminal, ask <2>curl</2> when the first byte arrives and when the last one does:",
+      "where": "src/routes/slow-pages.fud",
+      "at": 20
+    },
+    "8b0216dc": {
+      "source": "El servidor no envía nada hasta tener el dato, ni siquiera el <0><head></0>. Durante esos dos segundos el navegador no puede ni empezar a descargar la fuente que el <1><head></1> le pide. La primera petición tras guardar tarda algo más, porque <2>fudic dev</2> compila la página: mide la segunda.",
+      "translation": "The server sends nothing until it has the data, not even the <0><head></0>. During those two seconds the browser can''t even start downloading the font that the <1><head></1> asks for. The first request after saving takes a bit longer, because <2>fudic dev</2> compiles the page: measure the second one.",
+      "where": "src/routes/slow-pages.fud",
+      "at": 21
+    },
+    "244d3819": {
+      "source": "Marca el dato lento con <0>later</0>. Ya no retiene la página:",
+      "translation": "Mark the slow data with <0>later</0>. It no longer holds back the page:",
+      "where": "src/routes/slow-pages.fud",
+      "at": 22
+    },
+    "5d841bd2": {
+      "source": "El servidor lo devuelve como una promesa, sin esperarla:",
+      "translation": "The server returns it as a promise, without waiting for it:",
+      "where": "src/routes/slow-pages.fud",
+      "at": 23
+    },
+    "d647b197": {
+      "source": "Y la página lo pinta con <0>@await</0>, cuando llega:",
+      "translation": "And the page renders it with <0>@await</0>, when it arrives:",
+      "where": "src/routes/slow-pages.fud",
+      "at": 24
+    },
+    "9f5edab8": {
+      "source": "Recarga: «Report» sale al momento, y el total dos segundos después. Vuelve a medir:",
+      "translation": "Reload: \"Report\" appears right away, and the total two seconds later. Measure again:",
+      "where": "src/routes/slow-pages.fud",
+      "at": 25
+    },
+    "9a88d300": {
+      "source": "La respuesta tarda lo mismo en terminar, pero empieza en milisegundos: es la misma respuesta HTTP, enviada en streaming. El <0><head></0>, con su CSS, y el título llegan primero, y el navegador descarga la fuente mientras el servidor espera.",
+      "translation": "The response takes the same time to finish, but it starts within milliseconds: it is the same HTTP response, streamed. The <0><head></0>, with its CSS, and the title arrive first, and the browser downloads the font while the server waits.",
+      "where": "src/routes/slow-pages.fud",
+      "at": 26
+    },
+    "a67001a3": {
+      "source": "Si el total es el mismo para todos y solo cambia cuando publicas, no hace falta calcularlo en cada petición. Con <0>ssg</0>, el build ejecuta <1>load</1> una vez y guarda la página ya pintada. Deja el contrato, el servidor y la página como en el paso 1, con <2>ssg</2>:",
+      "translation": "If the total is the same for everyone and only changes when you deploy, there is no need to compute it on every request. With <0>ssg</0>, the build runs <1>load</1> once and stores the already rendered page. Leave the contract, the server and the page as in step 1, with <2>ssg</2>:",
+      "where": "src/routes/slow-pages.fud",
+      "at": 27
+    },
+    "2cb28a37": {
+      "source": "En <0>fudic dev</0> la página sigue tardando dos segundos, porque en desarrollo todo se pinta al pedirlo. Para <1>fudic dev</1> con Ctrl+C, construye la app y sírvela como en producción:",
+      "translation": "In <0>fudic dev</0> the page still takes two seconds, because in development everything is rendered on request. Stop <1>fudic dev</1> with Ctrl+C, build the app and serve it as in production:",
+      "where": "src/routes/slow-pages.fud",
+      "at": 28
+    },
+    "fe41c869": {
+      "source": "El build escribe <0>dist/report/index.html</0>, con «1234 sales this month.» ya dentro. Mide en el puerto de la preview:",
+      "translation": "The build writes <0>dist/report/index.html</0>, with \"1234 sales this month.\" already inside. Measure on the preview''s port:",
+      "where": "src/routes/slow-pages.fud",
+      "at": 29
+    },
+    "44b0e0aa": {
+      "source": "Quince milisegundos: el servidor envía un fichero, sin ejecutar nada. El precio es que el dato es el del momento del build. Para un dato que cambia con cada usuario, como su cuenta, se queda <0>ssr</0>, con lo lento en <1>later</1>.",
+      "translation": "Fifteen milliseconds: the server sends a file, without running anything. The price is that the data is from the moment of the build. For data that changes with each user, like their account, stay with <0>ssr</0>, with the slow part in <1>later</1>.",
+      "where": "src/routes/slow-pages.fud",
+      "at": 30
+    },
+    "7f66e009": {
+      "source": "El proyecto terminado está en <0>la solución de Páginas lentas, en GitHub</0>, con la página en <1>ssg</1>. Compara tu <2>report.fudapi</2> con el suyo.",
+      "translation": "The finished project is in <0>the solution to Slow pages on GitHub</0>, with the page in <1>ssg</1>. Compare your <2>report.fudapi</2> with the one in the solution.",
+      "where": "src/routes/slow-pages.fud",
+      "at": 32
+    },
+    "7cc8b783": {
+      "source": "Varios layouts",
+      "translation": "Multiple layouts",
+      "where": "src/routes/slow-pages.fud",
+      "at": 33
+    },
+    "2c1b9654": {
+      "source": "Lo que la página le cuenta al runtime",
+      "translation": "What the page tells the runtime",
+      "where": "src/routes/slow-pages.fud",
+      "at": 34
+    }
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "routes/tools.fud": {
+    "33286217": {
+      "source": "Ver",
+      "translation": "Ver",
+      "where": "src/routes/tools.fud",
+      "at": 43
+    },
+    "b5a0352d": {
+      "source": "Las herramientas · Fudic",
+      "translation": "Las herramientas · Fudic",
+      "where": "src/routes/tools.fud",
+      "at": 0
+    },
+    "404a40e1": {
+      "source": "Las 21 herramientas del MCP de Fudic, agrupadas por lo que hacen, y la forma común de sus respuestas: versión, commit, diagnósticos y el siguiente paso.",
+      "translation": "Las 21 herramientas del MCP de Fudic, agrupadas por lo que hacen, y la forma común de sus respuestas: versión, commit, diagnósticos y el siguiente paso.",
+      "where": "src/routes/tools.fud",
+      "at": 1
+    },
+    "1733ad76": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/tools.fud",
+      "at": 2
+    },
+    "4105200a": {
+      "source": "Por lo que hacen",
+      "translation": "Por lo que hacen",
+      "where": "src/routes/tools.fud",
+      "at": 3
+    },
+    "555d59e8": {
+      "source": "La respuesta",
+      "translation": "La respuesta",
+      "where": "src/routes/tools.fud",
+      "at": 4
+    },
+    "29651cb4": {
+      "source": "Cuando no puede",
+      "translation": "Cuando no puede",
+      "where": "src/routes/tools.fud",
+      "at": 5
+    },
+    "57af6195": {
+      "source": "Las herramientas",
+      "translation": "Las herramientas",
+      "where": "src/routes/tools.fud",
+      "at": 6
+    },
+    "0cc62ffd": {
+      "source": "El MCP ofrece 21 herramientas. Todas responden JSON con la misma forma, y las tres de ficheros solo existen cuando lo usa un chat.",
+      "translation": "El MCP ofrece 21 herramientas. Todas responden JSON con la misma forma, y las tres de ficheros solo existen cuando lo usa un chat.",
+      "where": "src/routes/tools.fud",
+      "at": 7
+    },
+    "1b4806b9": {
+      "source": "Herramienta",
+      "translation": "Herramienta",
+      "where": "src/routes/tools.fud",
+      "at": 8
+    },
+    "63cb5afc": {
+      "source": "Qué hace",
+      "translation": "Qué hace",
+      "where": "src/routes/tools.fud",
+      "at": 9
+    },
+    "964ea0a8": {
+      "source": "Orientarse",
+      "translation": "Orientarse",
+      "where": "src/routes/tools.fud",
+      "at": 10
+    },
+    "c88108ea": {
+      "source": "fudic_status",
+      "translation": "fudic_status",
+      "where": "src/routes/tools.fud",
+      "at": 11
+    },
+    "afe1d9b1": {
+      "source": "Dónde está el proyecto y el siguiente paso.",
+      "translation": "Dónde está el proyecto y el siguiente paso.",
+      "where": "src/routes/tools.fud",
+      "at": 12
+    },
+    "0927083b": {
+      "source": "fudic_guide",
+      "translation": "fudic_guide",
+      "where": "src/routes/tools.fud",
+      "at": 13
+    },
+    "657f0855": {
+      "source": "Un tema de la guía, o un código de diagnóstico explicado.",
+      "translation": "Un tema de la guía, o un código de diagnóstico explicado.",
+      "where": "src/routes/tools.fud",
+      "at": 14
+    },
+    "df5462a9": {
+      "source": "Crear",
+      "translation": "Crear",
+      "where": "src/routes/tools.fud",
+      "at": 15
+    },
+    "2a383ee1": {
+      "source": "fudic_new",
+      "translation": "fudic_new",
+      "where": "src/routes/tools.fud",
+      "at": 16
+    },
+    "204de536": {
+      "source": "Crea la app, o un workspace, en la carpeta del MCP.",
+      "translation": "Crea la app, o un workspace, en la carpeta del MCP.",
+      "where": "src/routes/tools.fud",
+      "at": 17
+    },
+    "07dd0127": {
+      "source": "fudic_generate",
+      "translation": "fudic_generate",
+      "where": "src/routes/tools.fud",
+      "at": 18
+    },
+    "9979b6c1": {
+      "source": "Crea una pieza como <0>fudic generate</0>.",
+      "translation": "Crea una pieza como <0>fudic generate</0>.",
+      "where": "src/routes/tools.fud",
+      "at": 19
+    },
+    "1d50b68b": {
+      "source": "fudic_add",
+      "translation": "fudic_add",
+      "where": "src/routes/tools.fud",
+      "at": 20
+    },
+    "a95d104b": {
+      "source": "Añade un módulo o una librería del workspace, como <0>fudic add</0>.",
+      "translation": "Añade un módulo o una librería del workspace, como <0>fudic add</0>.",
+      "where": "src/routes/tools.fud",
+      "at": 21
+    },
+    "4b704593": {
+      "source": "Comprobar y corregir",
+      "translation": "Comprobar y corregir",
+      "where": "src/routes/tools.fud",
+      "at": 22
+    },
+    "ac54dd70": {
+      "source": "fudic_check",
+      "translation": "fudic_check",
+      "where": "src/routes/tools.fud",
+      "at": 23
+    },
+    "f2fc3c70": {
+      "source": "Lo que diría el build, sin construir.",
+      "translation": "Lo que diría el build, sin construir.",
+      "where": "src/routes/tools.fud",
+      "at": 24
+    },
+    "5f1b4daf": {
+      "source": "fudic_fix",
+      "translation": "fudic_fix",
+      "where": "src/routes/tools.fud",
+      "at": 25
+    },
+    "7062b310": {
+      "source": "Aplica las reparaciones que tienen una sola opción.",
+      "translation": "Aplica las reparaciones que tienen una sola opción.",
+      "where": "src/routes/tools.fud",
+      "at": 26
+    },
+    "71f89f20": {
+      "source": "fudic_format",
+      "translation": "fudic_format",
+      "where": "src/routes/tools.fud",
+      "at": 27
+    },
+    "54eb0b2c": {
+      "source": "Formatea como <0>fudic fmt</0>.",
+      "translation": "Formatea como <0>fudic fmt</0>.",
+      "where": "src/routes/tools.fud",
+      "at": 28
+    },
+    "3483b83d": {
+      "source": "Conocer el proyecto",
+      "translation": "Conocer el proyecto",
+      "where": "src/routes/tools.fud",
+      "at": 29
+    },
+    "4263be45": {
+      "source": "fudic_symbols",
+      "translation": "fudic_symbols",
+      "where": "src/routes/tools.fud",
+      "at": 30
+    },
+    "9e5b21be": {
+      "source": "Rutas, componentes, tipos, funciones, middlewares, pipes y tokens.",
+      "translation": "Rutas, componentes, tipos, funciones, middlewares, pipes y tokens.",
+      "where": "src/routes/tools.fud",
+      "at": 31
+    },
+    "690bb740": {
+      "source": "fudic_describe",
+      "translation": "fudic_describe",
+      "where": "src/routes/tools.fud",
+      "at": 32
+    },
+    "9121977f": {
+      "source": "Una cosa del proyecto entera, con un ejemplo de uso que compila.",
+      "translation": "Una cosa del proyecto entera, con un ejemplo de uso que compila.",
+      "where": "src/routes/tools.fud",
+      "at": 33
+    },
+    "9f13fd44": {
+      "source": "fudic_contract",
+      "translation": "fudic_contract",
+      "where": "src/routes/tools.fud",
+      "at": 34
+    },
+    "23275f85": {
+      "source": "Lo que pide implementar un <0>.fudapi</0>, y un esqueleto.",
+      "translation": "Lo que pide implementar un <0>.fudapi</0>, y un esqueleto.",
+      "where": "src/routes/tools.fud",
+      "at": 35
+    },
+    "a04be1e3": {
+      "source": "Probar",
+      "translation": "Probar",
+      "where": "src/routes/tools.fud",
+      "at": 36
+    },
+    "9c10da3f": {
+      "source": "fudic_test",
+      "translation": "fudic_test",
+      "where": "src/routes/tools.fud",
+      "at": 37
+    },
+    "74fa87ac": {
+      "source": "Los tests unitarios.",
+      "translation": "Los tests unitarios.",
+      "where": "src/routes/tools.fud",
+      "at": 38
+    },
+    "f9e30001": {
+      "source": "fudic_spec_run",
+      "translation": "fudic_spec_run",
+      "where": "src/routes/tools.fud",
+      "at": 39
+    },
+    "8281117e": {
+      "source": "Los criterios de los <0>.fudspec</0>, en un navegador.",
+      "translation": "Los criterios de los <0>.fudspec</0>, en un navegador.",
+      "where": "src/routes/tools.fud",
+      "at": 40
+    },
+    "b52141ad": {
+      "source": "fudic_call",
+      "translation": "fudic_call",
+      "where": "src/routes/tools.fud",
+      "at": 41
+    },
+    "a498ff1e": {
+      "source": "Lo que responde una función de un <0>.fudapi</0>.",
+      "translation": "Lo que responde una función de un <0>.fudapi</0>.",
+      "where": "src/routes/tools.fud",
+      "at": 42
+    },
+    "a831f8b8": {
+      "source": "fudic_render",
+      "translation": "fudic_render",
+      "where": "src/routes/tools.fud",
+      "at": 44
+    },
+    "ec019ba4": {
+      "source": "Una pieza pintada: su estructura, su HTML o una captura.",
+      "translation": "Una pieza pintada: su estructura, su HTML o una captura.",
+      "where": "src/routes/tools.fud",
+      "at": 45
+    },
+    "85b2ea3d": {
+      "source": "fudic_preview",
+      "translation": "fudic_preview",
+      "where": "src/routes/tools.fud",
+      "at": 46
+    },
+    "92b3b583": {
+      "source": "La app entera, en una URL.",
+      "translation": "La app entera, en una URL.",
+      "where": "src/routes/tools.fud",
+      "at": 47
+    },
+    "33de94b5": {
+      "source": "fudic_look",
+      "translation": "fudic_look",
+      "where": "src/routes/tools.fud",
+      "at": 48
+    },
+    "899dc0e9": {
+      "source": "Cada caso de un componente fotografiado, junto al último aspecto aprobado.",
+      "translation": "Cada caso de un componente fotografiado, junto al último aspecto aprobado.",
+      "where": "src/routes/tools.fud",
+      "at": 49
+    },
+    "27255b93": {
+      "source": "Decidir",
+      "translation": "Decidir",
+      "where": "src/routes/tools.fud",
+      "at": 50
+    },
+    "1ffda69e": {
+      "source": "fudic_record",
+      "translation": "fudic_record",
+      "where": "src/routes/tools.fud",
+      "at": 51
+    },
+    "10e78888": {
+      "source": "Apunta en el historial de una pieza lo que decidió la persona.",
+      "translation": "Apunta en el historial de una pieza lo que decidió la persona.",
+      "where": "src/routes/tools.fud",
+      "at": 52
+    },
+    "a1486e6c": {
+      "source": "Ficheros, solo desde un chat",
+      "translation": "Ficheros, solo desde un chat",
+      "where": "src/routes/tools.fud",
+      "at": 53
+    },
+    "57c92b71": {
+      "source": "fudic_files",
+      "translation": "fudic_files",
+      "where": "src/routes/tools.fud",
+      "at": 54
+    },
+    "54ea7153": {
+      "source": "Los ficheros del proyecto.",
+      "translation": "Los ficheros del proyecto.",
+      "where": "src/routes/tools.fud",
+      "at": 55
+    },
+    "d3117e02": {
+      "source": "fudic_read",
+      "translation": "fudic_read",
+      "where": "src/routes/tools.fud",
+      "at": 56
+    },
+    "f31509df": {
+      "source": "Un fichero, con sus números de línea.",
+      "translation": "Un fichero, con sus números de línea.",
+      "where": "src/routes/tools.fud",
+      "at": 57
+    },
+    "d6b794ab": {
+      "source": "fudic_write",
+      "translation": "fudic_write",
+      "where": "src/routes/tools.fud",
+      "at": 58
+    },
+    "8f8eb855": {
+      "source": "Escribe un fichero y responde sus diagnósticos.",
+      "translation": "Escribe un fichero y responde sus diagnósticos.",
+      "where": "src/routes/tools.fud",
+      "at": 59
+    },
+    "6f958290": {
+      "source": "Cada respuesta empieza con la versión de Fudic del proyecto y el commit en el que está, sigue con lo que dice la herramienta y termina con sus diagnósticos y <0>next</0>, el siguiente paso en una frase, o <1>null</1>. Los ejemplos de cada herramienta omiten la versión y el commit.",
+      "translation": "Cada respuesta empieza con la versión de Fudic del proyecto y el commit en el que está, sigue con lo que dice la herramienta y termina con sus diagnósticos y <0>next</0>, el siguiente paso en una frase, o <1>null</1>. Los ejemplos de cada herramienta omiten la versión y el commit.",
+      "where": "src/routes/tools.fud",
+      "at": 60
+    },
+    "818fe4dd": {
+      "source": "Cada diagnóstico lleva su <0>file:line:column</0> en <1>at</1> y la línea en <2>quote</2>. Cada código de Fudic se explica una sola vez, en <3>codes</3>, con su título, por qué pasa y cómo se arregla. Su página está en <4>Diagnósticos</4>.",
+      "translation": "Cada diagnóstico lleva su <0>file:line:column</0> en <1>at</1> y la línea en <2>quote</2>. Cada código de Fudic se explica una sola vez, en <3>codes</3>, con su título, por qué pasa y cómo se arregla. Su página está en <4>Diagnósticos</4>.",
+      "where": "src/routes/tools.fud",
+      "at": 61
+    },
+    "391082d1": {
+      "source": "Una herramienta que no puede hacer lo que se le pide responde igual, con un diagnóstico que dice por qué, y no escribe nada. Dos valen para todas. <0><1>FUD1404</1></0> dice que en la carpeta no hay un proyecto de Fudic, y <2><3>FUD1400</3></2>, que una ruta sale del proyecto.",
+      "translation": "Una herramienta que no puede hacer lo que se le pide responde igual, con un diagnóstico que dice por qué, y no escribe nada. Dos valen para todas. <0><1>FUD1404</1></0> dice que en la carpeta no hay un proyecto de Fudic, y <2><3>FUD1400</3></2>, que una ruta sale del proyecto.",
+      "where": "src/routes/tools.fud",
+      "at": 62
+    },
+    "d3808946": {
+      "source": "Lo que genera la CLI",
+      "translation": "Lo que genera la CLI",
+      "where": "src/routes/tools.fud",
+      "at": 63
+    }
+  }
+}

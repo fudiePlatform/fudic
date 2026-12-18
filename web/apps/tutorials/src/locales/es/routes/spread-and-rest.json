@@ -1,0 +1,250 @@
+{
+  "routes/spread-and-rest.fud": {
+    "87115295": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 10
+    },
+    "d8bd8dcd": {
+      "source": "Spread y resto de props · Tutoriales de Fudic",
+      "translation": "Spread y resto de props · Tutoriales de Fudic",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 0
+    },
+    "76f1e1e3": {
+      "source": "Recoge con ...rest las props que un componente de Fudic no nombra y pásalas a un input, y pasa un objeto entero como props con un spread.",
+      "translation": "Recoge con ...rest las props que un componente de Fudic no nombra y pásalas a un input, y pasa un objeto entero como props con un spread.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 1
+    },
+    "6b5b22b7": {
+      "source": "El resto de las props hacia un input, y un objeto entero como props con un spread.",
+      "translation": "El resto de las props hacia un input, y un objeto entero como props con un spread.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 2
+    },
+    "e432270e": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 3
+    },
+    "d3b284a3": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 4
+    },
+    "17f33121": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 5
+    },
+    "4b0a764e": {
+      "source": "2. Recoge el resto",
+      "translation": "2. Recoge el resto",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 6
+    },
+    "c6a815fc": {
+      "source": "3. Pasa objetos enteros",
+      "translation": "3. Pasa objetos enteros",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 7
+    },
+    "fd1a4ff2": {
+      "source": "4. Lo que cruza y lo que no",
+      "translation": "4. Lo que cruza y lo que no",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 8
+    },
+    "a7e144e5": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 9
+    },
+    "05710dd0": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Sintaxis de plantilla",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 11
+    },
+    "ee51c395": {
+      "source": "Spread y resto de props",
+      "translation": "Spread y resto de props",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 12
+    },
+    "88eed0e6": {
+      "source": "Haces un campo de formulario que pasa a su <0><input></0> todo lo que no usa, y una tienda que pasa cada producto entero a su tarjeta. Si vienes de React, es el <1>'{'...props'}'</1> de JSX.",
+      "translation": "Haces un campo de formulario que pasa a su <0><input></0> todo lo que no usa, y una tienda que pasa cada producto entero a su tarjeta. Si vienes de React, es el <1>'{'...props'}'</1> de JSX.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 13
+    },
+    "c0151651": {
+      "source": "Recoger con <0>...rest</0> las props que un componente no nombra, y pasarlas a otro elemento.",
+      "translation": "Recoger con <0>...rest</0> las props que un componente no nombra, y pasarlas a otro elemento.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 14
+    },
+    "9bbb20b8": {
+      "source": "Pasar un objeto entero como props con <0>...objeto</0>.",
+      "translation": "Pasar un objeto entero como props con <0>...objeto</0>.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 15
+    },
+    "1619272b": {
+      "source": "Saber qué claves del objeto llegan al componente y cuál gana si una prop se escribe también a mano.",
+      "translation": "Saber qué claves del objeto llegan al componente y cuál gana si una prop se escribe también a mano.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 16
+    },
+    "88641ebb": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 17
+    },
+    "36ba11d2": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 18
+    },
+    "49df05b7": {
+      "source": "En otra terminal, dentro de <0>my-app</0>, genera un campo de formulario:",
+      "translation": "En otra terminal, dentro de <0>my-app</0>, genera un campo de formulario:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 19
+    },
+    "daaaf8fe": {
+      "source": "Sustituye su contenido por este:",
+      "translation": "Sustituye su contenido por este:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 20
+    },
+    "a836454e": {
+      "source": "Al guardar, la terminal de <0>fudic dev</0> marca el fixture con un <1>TS2322</1>, <2>Property ''label'' is missing</2>. <3>label</3> es obligatoria, y el fixture que generó la CLI monta el campo sin props. Dale las cuatro:",
+      "translation": "Al guardar, la terminal de <0>fudic dev</0> marca el fixture con un <1>TS2322</1>, <2>Property ''label'' is missing</2>. <3>label</3> es obligatoria, y el fixture que generó la CLI monta el campo sin props. Dale las cuatro:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 21
+    },
+    "fe3c4392": {
+      "source": "El campo solo usa <0>label</0> por su nombre. Las otras tres props llegan reunidas en <1>rest</1>, y <2><input ...rest></2> las escribe en el input. Úsalo en la página, debajo del título:",
+      "translation": "El campo solo usa <0>label</0> por su nombre. Las otras tres props llegan reunidas en <1>rest</1>, y <2><input ...rest></2> las escribe en el input. Úsalo en la página, debajo del título:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 22
+    },
+    "d1041af8": {
+      "source": "En el código fuente (Ctrl+U), el input llega con las tres:",
+      "translation": "En el código fuente (Ctrl+U), el input llega con las tres:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 23
+    },
+    "4a3df1f5": {
+      "source": "En un elemento nativo, cada clave del resto se escribe como un atributo, con las mismas reglas que en <0>Atributos, propiedades y clases</0>: <1>true</1> deja <2>required</2> vacío. Si mañana el campo admite <3>autocomplete</3>, basta con declararlo en <4>props<T>()</4>: el input lo recibe sin tocar el markup.",
+      "translation": "En un elemento nativo, cada clave del resto se escribe como un atributo, con las mismas reglas que en <0>Atributos, propiedades y clases</0>: <1>true</1> deja <2>required</2> vacío. Si mañana el campo admite <3>autocomplete</3>, basta con declararlo en <4>props<T>()</4>: el input lo recibe sin tocar el markup.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 24
+    },
+    "2c666c56": {
+      "source": "Ahora el camino contrario: un objeto entero que se reparte en props. Genera una tarjeta de producto y una tienda que las lista, y para <0>fudic dev</0> con Ctrl+C mientras escribes este paso. Con el servidor en marcha, el <1>.fudapi</1> nuevo de la tienda no se ve hasta reiniciarlo:",
+      "translation": "Ahora el camino contrario: un objeto entero que se reparte en props. Genera una tarjeta de producto y una tienda que las lista, y para <0>fudic dev</0> con Ctrl+C mientras escribes este paso. Con el servidor en marcha, el <1>.fudapi</1> nuevo de la tienda no se ve hasta reiniciarlo:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 25
+    },
+    "7845c2b5": {
+      "source": "La tarjeta declara tres props:",
+      "translation": "La tarjeta declara tres props:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 26
+    },
+    "ad40ca2a": {
+      "source": "Y su fixture, con el nombre, que es obligatorio:",
+      "translation": "Y su fixture, con el nombre, que es obligatorio:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 27
+    },
+    "64d7422f": {
+      "source": "La tienda tiene una lista de productos. Un objeto en la plantilla necesita un tipo que entienda cualquier servidor, no solo uno de JavaScript, así que el tipo del producto se declara en un fichero <0>.fudapi</0> junto al componente. Créalo:",
+      "translation": "La tienda tiene una lista de productos. Un objeto en la plantilla necesita un tipo que entienda cualquier servidor, no solo uno de JavaScript, así que el tipo del producto se declara en un fichero <0>.fudapi</0> junto al componente. Créalo:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 28
+    },
+    "ef5538a6": {
+      "source": "Y la tienda, que lo enlaza con <0><link rel=\"server\"></0> e importa el tipo:",
+      "translation": "Y la tienda, que lo enlaza con <0><link rel=\"server\"></0> e importa el tipo:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 29
+    },
+    "0b52407c": {
+      "source": "Pon la tienda en la página, debajo del campo, y vuelve a arrancar <0>npx fudic dev</0>:",
+      "translation": "Pon la tienda en la página, debajo del campo, y vuelve a arrancar <0>npx fudic dev</0>:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 30
+    },
+    "7d8eab37": {
+      "source": "El lenguaje de los <0>.fudapi</0>, con todos sus tipos, está en <1>El lenguaje .fudapi</1>.",
+      "translation": "El lenguaje de los <0>.fudapi</0>, con todos sus tipos, está en <1>El lenguaje .fudapi</1>.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 31
+    },
+    "62ba7521": {
+      "source": "La página enseña tres tarjetas:",
+      "translation": "La página enseña tres tarjetas:",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 32
+    },
+    "99e8da6a": {
+      "source": "<0>Solo cruzan las claves que la tarjeta declara.</0> <1>...product</1> se reparte contra los <2>props<T>()</2> de la tarjeta, no contra lo que trae el objeto: <3>name</3> y <4>price</4> llegan, y <5>id</5> y <6>sku</6> se quedan en la tienda.",
+      "translation": "<0>Solo cruzan las claves que la tarjeta declara.</0> <1>...product</1> se reparte contra los <2>props<T>()</2> de la tarjeta, no contra lo que trae el objeto: <3>name</3> y <4>price</4> llegan, y <5>id</5> y <6>sku</6> se quedan en la tienda.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 33
+    },
+    "b36cfe99": {
+      "source": "<0>Una prop escrita a mano gana al spread.</0> <1>.badge=\"Sale\"</1> llega a las tres, aunque ningún producto lo traiga.",
+      "translation": "<0>Una prop escrita a mano gana al spread.</0> <1>.badge=\"Sale\"</1> llega a las tres, aunque ningún producto lo traiga.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 34
+    },
+    "87ce6e2b": {
+      "source": "<0>Lo que falta toma su valor por defecto.</0> Mouse pad no trae <1>price</1>, y la tarjeta pinta <2>$0</2>.",
+      "translation": "<0>Lo que falta toma su valor por defecto.</0> Mouse pad no trae <1>price</1>, y la tarjeta pinta <2>$0</2>.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 35
+    },
+    "6cb02f14": {
+      "source": "Un resto se puede leer (<0>@rest.placeholder</0>), pasar a un tag o desestructurar otra vez, pero no recorrer: en otros lenguajes de servidor, un objeto no se recorre como en JavaScript.",
+      "translation": "Un resto se puede leer (<0>@rest.placeholder</0>), pasar a un tag o desestructurar otra vez, pero no recorrer: en otros lenguajes de servidor, un objeto no se recorre como en JavaScript.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 36
+    },
+    "5a39b7fa": {
+      "source": "El spread y el resto están en <0>Atributos y propiedades</0>.",
+      "translation": "El spread y el resto están en <0>Atributos y propiedades</0>.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 37
+    },
+    "2a369359": {
+      "source": "El proyecto terminado está en <0>la solución de Spread y resto de props, en GitHub</0>. Compara tu <1>myapp-shop.fud</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Spread y resto de props, en GitHub</0>. Compara tu <1>myapp-shop.fud</1> con el suyo.",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 38
+    },
+    "ebcf6d05": {
+      "source": "Atributos, propiedades y clases",
+      "translation": "Atributos, propiedades y clases",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 39
+    },
+    "f0c5141e": {
+      "source": "Referencias con ref",
+      "translation": "Referencias con ref",
+      "where": "src/routes/spread-and-rest.fud",
+      "at": 40
+    }
+  }
+}

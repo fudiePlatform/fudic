@@ -84,35 +84,41 @@
       "where": "src/routes/docs/cli/test.fud",
       "at": 13
     },
-    "de39bd09": {
-      "source": "fudic test\nfudic test --project ui",
-      "translation": "fudic test\nfudic test --project ui",
-      "where": "src/routes/docs/cli/test.fud",
-      "at": 14
-    },
     "ac21c3b7": {
       "source": "Desde la raíz ejecuta el script <0>test</0> de cada proyecto que lo tiene, en el orden del workspace. No para en el primero que falla: al final dice cómo fue cada uno.",
       "translation": "Desde la raíz ejecuta el script <0>test</0> de cada proyecto que lo tiene, en el orden del workspace. No para en el primero que falla: al final dice cómo fue cada uno.",
       "where": "src/routes/docs/cli/test.fud",
-      "at": 15
+      "at": 14
     },
     "d71cb6c3": {
       "source": "Si todos usan el <0>vitest run</0> que escribe <1>fudic new</1>, un solo Vitest los ejecuta juntos.",
       "translation": "Si todos usan el <0>vitest run</0> que escribe <1>fudic new</1>, un solo Vitest los ejecuta juntos.",
       "where": "src/routes/docs/cli/test.fud",
-      "at": 16
+      "at": 15
     },
     "e428e3e6": {
       "source": "Cómo salieron los tests de cada pieza queda en su <0>.fudlog</0>, y <1><2>fudic history</2></1> lo enseña. Con un script <3>test</3> propio no se apunta.",
       "translation": "Cómo salieron los tests de cada pieza queda en su <0>.fudlog</0>, y <1><2>fudic history</2></1> lo enseña. Con un script <3>test</3> propio no se apunta.",
       "where": "src/routes/docs/cli/test.fud",
-      "at": 17
+      "at": 16
     },
     "3e2d6dc0": {
       "source": "<0>Tests unitarios</0>: <1>mount</1>, <2>visit</2> y cuándo usar cada uno.",
       "translation": "<0>Tests unitarios</0>: <1>mount</1>, <2>visit</2> y cuándo usar cada uno.",
       "where": "src/routes/docs/cli/test.fud",
+      "at": 17
+    },
+    "3e97f872": {
+      "source": "fudic deploy",
+      "translation": "fudic deploy",
+      "where": "src/routes/docs/cli/test.fud",
       "at": 18
+    },
+    "3b511b84": {
+      "source": "fudic spec",
+      "translation": "fudic spec",
+      "where": "src/routes/docs/cli/test.fud",
+      "at": 19
     }
   }
 }

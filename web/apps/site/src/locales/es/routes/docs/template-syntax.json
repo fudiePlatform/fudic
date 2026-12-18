@@ -4,7 +4,7 @@
       "source": "La <0>@</0>, de un vistazo",
       "translation": "La <0>@</0>, de un vistazo",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 16
+      "at": 15
     },
     "add006a8": {
       "source": "Sintaxis de plantillas · Fudic",
@@ -78,311 +78,287 @@
       "where": "src/routes/docs/template-syntax.fud",
       "at": 11
     },
-    "8943120c": {
-      "source": "<ul>\n  @foreach (const post of posts) key (post.id) '{'\n    <li><a href=@post.url>@post.title</a></li>\n  '}'\n</ul>",
-      "translation": "<ul>\n  @foreach (const post of posts) key (post.id) '{'\n    <li><a href=@post.url>@post.title</a></li>\n  '}'\n</ul>",
-      "where": "src/routes/docs/template-syntax.fud",
-      "at": 12
-    },
     "413d45b2": {
       "source": "Esta forma de escribir plantillas se llama <0>Razor</0>. No es de Fudic: Microsoft la creó en 2010 y desde entonces es la sintaxis de ASP.NET Core y Blazor. Angular adoptó en 2023 la misma idea para su control de flujo (<1>@if</1>, <2>@for</2>).",
       "translation": "Esta forma de escribir plantillas se llama <0>Razor</0>. No es de Fudic: Microsoft la creó en 2010 y desde entonces es la sintaxis de ASP.NET Core y Blazor. Angular adoptó en 2023 la misma idea para su control de flujo (<1>@if</1>, <2>@for</2>).",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 13
+      "at": 12
     },
     "22a0f321": {
       "source": "Fudic la elige porque el HTML sigue siendo HTML. No hay directivas escondidas en atributos (<0>v-if</0>, <1>*ngIf</1>), ni HTML convertido en JavaScript (el <2>className</2> de JSX). La <3>@</3> marca dónde entra el código, y en ningún sitio más.",
       "translation": "Fudic la elige porque el HTML sigue siendo HTML. No hay directivas escondidas en atributos (<0>v-if</0>, <1>*ngIf</1>), ni HTML convertido en JavaScript (el <2>className</2> de JSX). La <3>@</3> marca dónde entra el código, y en ningún sitio más.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 14
+      "at": 13
     },
     "ff8b9bd7": {
       "source": "Fudic conserva la sintaxis de Razor (<0>@if</0>, <1>@foreach</1>, <2>@code</2>, <3>@RenderBody()</3>…) y cambia C# por <4>TypeScript</4>. El editor comprueba los tipos de la plantilla igual que los del código.",
       "translation": "Fudic conserva la sintaxis de Razor (<0>@if</0>, <1>@foreach</1>, <2>@code</2>, <3>@RenderBody()</3>…) y cambia C# por <4>TypeScript</4>. El editor comprueba los tipos de la plantilla igual que los del código.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 15
+      "at": 14
     },
     "ccf848cd": {
       "source": "Escribes",
       "translation": "Escribes",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 17
+      "at": 16
     },
     "fc47fa90": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 18
+      "at": 17
     },
     "45f10d57": {
       "source": "Dónde se explica",
       "translation": "Dónde se explica",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 19
+      "at": 18
     },
     "e9dd42a6": {
       "source": "<0>@post.title</0>, <1>@(a + b)</1>",
       "translation": "<0>@post.title</0>, <1>@(a + b)</1>",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 20
+      "at": 19
     },
     "c50db662": {
       "source": "escribe un valor",
       "translation": "escribe un valor",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 21
+      "at": 20
     },
     "c2958e13": {
       "source": "Expresiones",
       "translation": "Expresiones",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 22
+      "at": 21
     },
     "08facdbb": {
       "source": "<0>@if</0>, <1>@foreach</1>, <2>@switch</2>",
       "translation": "<0>@if</0>, <1>@foreach</1>, <2>@switch</2>",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 23
+      "at": 22
     },
     "8f3315a2": {
       "source": "control de flujo",
       "translation": "control de flujo",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 24
+      "at": 23
     },
     "5fc9c6ad": {
       "source": "<0>title=@x</0>, <1>.title=@x</1>",
       "translation": "<0>title=@x</0>, <1>.title=@x</1>",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 25
+      "at": 24
     },
     "f2a75d9f": {
       "source": "un atributo, una prop",
       "translation": "un atributo, una prop",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 26
+      "at": 25
     },
     "215b03be": {
       "source": "Atributos y propiedades",
       "translation": "Atributos y propiedades",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 27
+      "at": 26
     },
     "d8f2457c": {
       "source": "@click=@save",
       "translation": "@click=@save",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 28
+      "at": 27
     },
     "f24de867": {
       "source": "escucha un evento",
       "translation": "escucha un evento",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 29
+      "at": 28
     },
     "b52d06ec": {
       "source": "Eventos",
       "translation": "Eventos",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 30
+      "at": 29
     },
     "ad0eb8ca": {
       "source": "<0>ref=\"@field\"</0>, <1>@raw(html)</1>",
       "translation": "<0>ref=\"@field\"</0>, <1>@raw(html)</1>",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 31
+      "at": 30
     },
     "b3e1a315": {
       "source": "el elemento, HTML sin escapar",
       "translation": "el elemento, HTML sin escapar",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 32
+      "at": 31
     },
     "21727a02": {
       "source": "<0>ref</0> y <1>@raw</1>",
       "translation": "<0>ref</0> y <1>@raw</1>",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 33
+      "at": 32
     },
     "d2fb2c2c": {
       "source": "@render card(…)",
       "translation": "@render card(…)",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 34
+      "at": 33
     },
     "4a9b7200": {
       "source": "expande un snippet",
       "translation": "expande un snippet",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 35
+      "at": 34
     },
     "37c4703a": {
       "source": "Snippets",
       "translation": "Snippets",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 36
+      "at": 35
     },
     "ada15ba8": {
       "source": "@RenderBody()",
       "translation": "@RenderBody()",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 37
+      "at": 36
     },
     "ffc5cf2e": {
       "source": "el hueco de un layout",
       "translation": "el hueco de un layout",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 38
+      "at": 37
     },
     "35df69bd": {
       "source": "Rutas y layouts",
       "translation": "Rutas y layouts",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 39
+      "at": 38
     },
     "b6e033b0": {
       "source": "@await data.x '{' … '}'",
       "translation": "@await data.x '{' … '}'",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 40
+      "at": 39
     },
     "f0bc0023": {
       "source": "pinta cuando llega un dato",
       "translation": "pinta cuando llega un dato",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 41
+      "at": 40
     },
     "76eec25e": {
       "source": "@await",
       "translation": "@await",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 42
+      "at": 41
     },
     "6c18c1a3": {
       "source": "Una <0>@</0> pegada a una palabra, como en <1>ana@ejemplo.com</1>, es texto. Para una <2>@</2> suelta, escribe <3>@@</3>.",
       "translation": "Una <0>@</0> pegada a una palabra, como en <1>ana@ejemplo.com</1>, es texto. Para una <2>@</2> suelta, escribe <3>@@</3>.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 43
+      "at": 42
     },
     "362b31a6": {
       "source": "Las cuatro son ficheros <0>.fud</0>. El compilador distingue cada pieza por cómo empieza:",
       "translation": "Las cuatro son ficheros <0>.fud</0>. El compilador distingue cada pieza por cómo empieza:",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 44
+      "at": 43
     },
     "e9c4e42a": {
       "source": "<0>Componente</0>: empieza con su propio tag, que envuelve un <1><template shadowrootmode></1>. Es Declarative Shadow DOM estándar.",
       "translation": "<0>Componente</0>: empieza con su propio tag, que envuelve un <1><template shadowrootmode></1>. Es Declarative Shadow DOM estándar.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 45
+      "at": 44
     },
     "a94e777c": {
       "source": "<0>Ruta</0>: empieza con <1><link rel=\"layout\"></1>. Es una página, y su URL sale de dónde está el fichero.",
       "translation": "<0>Ruta</0>: empieza con <1><link rel=\"layout\"></1>. Es una página, y su URL sale de dónde está el fichero.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 46
+      "at": 45
     },
     "01f41a23": {
       "source": "<0>Layout</0>: empieza con <1><!DOCTYPE html></1>. Es el documento en el que se pinta cada ruta.",
       "translation": "<0>Layout</0>: empieza con <1><!DOCTYPE html></1>. Es el documento en el que se pinta cada ruta.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 47
+      "at": 46
     },
     "d41d7906": {
       "source": "<0>Snippet</0>: declara <1>@snippet name(…)</1>. Es un trozo de markup que se repite, sin JavaScript.",
       "translation": "<0>Snippet</0>: declara <1>@snippet name(…)</1>. Es un trozo de markup que se repite, sin JavaScript.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 48
-    },
-    "37c27aa4": {
-      "source": "<myapp-badge>\n  <template shadowrootmode=\"open\">\n    <span class=\"badge\"><slot></slot></span>\n  </template>\n</myapp-badge>",
-      "translation": "<myapp-badge>\n  <template shadowrootmode=\"open\">\n    <span class=\"badge\"><slot></slot></span>\n  </template>\n</myapp-badge>",
-      "where": "src/routes/docs/template-syntax.fud",
-      "at": 49
-    },
-    "027ed642": {
-      "source": "<link rel=\"layout\" href=\"../layouts/_layout.fud\">\n\n<h1>About us</h1>",
-      "translation": "<link rel=\"layout\" href=\"../layouts/_layout.fud\">\n\n<h1>About us</h1>",
-      "where": "src/routes/docs/template-syntax.fud",
-      "at": 50
+      "at": 47
     },
     "692d4ef8": {
       "source": "Cada pieza tiene su página: <0>Componentes</0>, <1>Rutas y layouts</1> y <2>Snippets</2>.",
       "translation": "Cada pieza tiene su página: <0>Componentes</0>, <1>Rutas y layouts</1> y <2>Snippets</2>.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 51
+      "at": 48
     },
     "2cda5332": {
       "source": "En la plantilla se pueden leer valores, compararlos, combinarlos y recorrer listas, pero solo se pueden llamar las funciones de una lista cerrada:",
       "translation": "En la plantilla se pueden leer valores, compararlos, combinarlos y recorrer listas, pero solo se pueden llamar las funciones de una lista cerrada:",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 52
-    },
-    "5d130925": {
-      "source": "<p>@(items().filter(i => i.done).length) done</p>   ✓\n<p>@items().find(i => i.done).title</p>             ✗ FUD1140",
-      "translation": "<p>@(items().filter(i => i.done).length) done</p>   ✓\n<p>@items().find(i => i.done).title</p>             ✗ FUD1140",
-      "where": "src/routes/docs/template-syntax.fud",
-      "at": 53
+      "at": 49
     },
     "ad748997": {
       "source": "La lógica va en el <0>@code</0>, en un <1>computed</1> o en los datos que trae el servidor. Los handlers de eventos no tienen esta limitación. La lista completa está en <2>Expresiones</2>.",
       "translation": "La lógica va en el <0>@code</0>, en un <1>computed</1> o en los datos que trae el servidor. Los handlers de eventos no tienen esta limitación. La lista completa está en <2>Expresiones</2>.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 54
+      "at": 50
     },
     "d71dc679": {
       "source": "Esa limitación existe para que una vista de Fudic se pueda pintar en servidores escritos en otros lenguajes. Hoy el servidor es Node. Los de C#, Java, Go, Rust y Python ya están diseñados.",
       "translation": "Esa limitación existe para que una vista de Fudic se pueda pintar en servidores escritos en otros lenguajes. Hoy el servidor es Node. Los de C#, Java, Go, Rust y Python ya están diseñados.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 55
+      "at": 51
     },
     "80b6a855": {
       "source": "En la vista solo entra lo que da el mismo resultado en los seis lenguajes: <0>filter</0>, <1>map</1>, <2>reduce</2>, <3>toSorted</3> y <4>.length</4> sí; <5>find</5> no. Para lo que cada lenguaje hace a su manera, como formatear una fecha o una moneda, Fudic trae un catálogo de pipes escrito para cada lenguaje.",
       "translation": "En la vista solo entra lo que da el mismo resultado en los seis lenguajes: <0>filter</0>, <1>map</1>, <2>reduce</2>, <3>toSorted</3> y <4>.length</4> sí; <5>find</5> no. Para lo que cada lenguaje hace a su manera, como formatear una fecha o una moneda, Fudic trae un catálogo de pipes escrito para cada lenguaje.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 56
+      "at": 52
     },
     "aa2fbc69": {
       "source": "Esta línea de un <0>.fud</0>:",
       "translation": "Esta línea de un <0>.fud</0>:",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 57
-    },
-    "33e9f095": {
-      "source": "const done = computed(() => tasks().filter(t => t.done).length);",
-      "translation": "const done = computed(() => tasks().filter(t => t.done).length);",
-      "where": "src/routes/docs/template-syntax.fud",
-      "at": 58
+      "at": 53
     },
     "cfaed0bd": {
       "source": "se traduciría así en C#:",
       "translation": "se traduciría así en C#:",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 59
-    },
-    "597727ff": {
-      "source": "var done = (double) tasks.Where(t => t.Done).ToList().Count;",
-      "translation": "var done = (double) tasks.Where(t => t.Done).ToList().Count;",
-      "where": "src/routes/docs/template-syntax.fud",
-      "at": 60
+      "at": 54
     },
     "db0a037f": {
       "source": "Solo se traduce lo que pinta el servidor. Lo que reacciona en el navegador (handlers, signals, hidratación) es siempre TypeScript.",
       "translation": "Solo se traduce lo que pinta el servidor. Lo que reacciona en el navegador (handlers, signals, hidratación) es siempre TypeScript.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 61
+      "at": 55
     },
     "7e61b272": {
       "source": "<0><1><template></1></0>: el elemento que envuelve el shadow DOM de cada componente.",
       "translation": "<0><1><template></1></0>: el elemento que envuelve el shadow DOM de cada componente.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 62
+      "at": 56
     },
     "505fbb76": {
       "source": "<0>Using custom elements</0>: por qué el tag de un componente lleva guion.",
       "translation": "<0>Using custom elements</0>: por qué el tag de un componente lleva guion.",
       "where": "src/routes/docs/template-syntax.fud",
-      "at": 63
+      "at": 57
+    },
+    "5634a147": {
+      "source": "La frontera con el servidor",
+      "translation": "La frontera con el servidor",
+      "where": "src/routes/docs/template-syntax.fud",
+      "at": 58
+    },
+    "1587b879": {
+      "source": "Componentes",
+      "translation": "Componentes",
+      "where": "src/routes/docs/template-syntax.fud",
+      "at": 59
     }
   }
 }

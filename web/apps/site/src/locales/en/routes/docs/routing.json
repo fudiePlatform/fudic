@@ -2,173 +2,219 @@
   "routes/docs/routing.fud": {
     "024c65cc": {
       "source": "Rutas por carpetas · Fudic",
+      "translation": "Folder-based routes · Fudic",
       "where": "src/routes/docs/routing.fud",
       "at": 0
     },
     "22846fbe": {
       "source": "Las rutas de Fudic salen de las carpetas: cada .fud de src/routes es una URL, con parámetros entre corchetes y la navegación estándar del navegador.",
+      "translation": "Fudic routes come from folders: each .fud file in src/routes is a URL, with parameters in square brackets and the browser's standard navigation.",
       "where": "src/routes/docs/routing.fud",
       "at": 1
     },
     "79773ecf": {
       "source": "Cada .fud de src/routes es una URL, con parámetros entre corchetes.",
+      "translation": "Each .fud file in src/routes is a URL, with parameters in square brackets.",
       "where": "src/routes/docs/routing.fud",
       "at": 2
     },
     "95fac00b": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/routing.fud",
       "at": 3
     },
     "05fdbd1e": {
       "source": "Un fichero, una URL",
+      "translation": "One file, one URL",
       "where": "src/routes/docs/routing.fud",
       "at": 4
     },
     "d86abf9f": {
       "source": "Parámetros",
+      "translation": "Parameters",
       "where": "src/routes/docs/routing.fud",
       "at": 5
     },
     "34ad9c66": {
       "source": "Navegar",
+      "translation": "Navigating",
       "where": "src/routes/docs/routing.fud",
       "at": 6
     },
     "afeeebd4": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/routing.fud",
       "at": 7
     },
     "f8656d13": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/routing.fud",
       "at": 8
     },
     "d5e34cea": {
       "source": "Rutas por carpetas",
+      "translation": "Folder-based routes",
       "where": "src/routes/docs/routing.fud",
       "at": 9
     },
     "060724fc": {
       "source": "En Fudic no hay tabla de rutas: cada <0>.fud</0> dentro de <1>src/routes/</1> es una página, y su URL sale de dónde está. Cómo se escribe una página se explica en <2>Rutas y layouts</2>. Sus datos se declaran en su <3>.fudapi</3> (<4>Los datos de la página</4>).",
+      "translation": "Fudic has no route table: each <0>.fud</0> file inside <1>src/routes/</1> is a page, and its URL comes from where it lives. How to write a page is explained in <2>Routes and layouts</2>. Its data is declared in its <3>.fudapi</3> (<4>The page's data</4>).",
       "where": "src/routes/docs/routing.fud",
       "at": 10
     },
     "9feb56aa": {
       "source": "Fichero",
+      "translation": "File",
       "where": "src/routes/docs/routing.fud",
       "at": 11
     },
     "c3da77bc": {
       "source": "URL",
+      "translation": "URL",
       "where": "src/routes/docs/routing.fud",
       "at": 12
     },
     "fd3b731e": {
       "source": "src/routes/index.fud",
+      "translation": "src/routes/index.fud",
       "where": "src/routes/docs/routing.fud",
       "at": 13
     },
     "dcf32283": {
       "source": "src/routes/about.fud",
+      "translation": "src/routes/about.fud",
       "where": "src/routes/docs/routing.fud",
       "at": 14
     },
     "4e094847": {
       "source": "/about",
+      "translation": "/about",
       "where": "src/routes/docs/routing.fud",
       "at": 15
     },
     "6853e81c": {
       "source": "src/routes/docs/index.fud",
+      "translation": "src/routes/docs/index.fud",
       "where": "src/routes/docs/routing.fud",
       "at": 16
     },
     "53d538e9": {
       "source": "/docs",
+      "translation": "/docs",
       "where": "src/routes/docs/routing.fud",
       "at": 17
     },
     "dde96c32": {
       "source": "src/routes/blog/[slug].fud",
+      "translation": "src/routes/blog/[slug].fud",
       "where": "src/routes/docs/routing.fud",
       "at": 18
     },
     "1e805edd": {
       "source": "/blog/any-post",
+      "translation": "/blog/any-post",
       "where": "src/routes/docs/routing.fud",
       "at": 19
     },
     "413bb4e1": {
       "source": "Una página se crea con la CLI: <0>fudic g page about</0>. Para una página con datos, <1>fudic g page blog/:slug --server</1> escribe también su <2>.fudapi</2>.",
+      "translation": "Create a page with the CLI: <0>fudic g page about</0>. For a page with data, <1>fudic g page blog/:slug --server</1> also writes its <2>.fudapi</2>.",
       "where": "src/routes/docs/routing.fud",
       "at": 20
     },
     "5f0fe05f": {
       "source": "Un segmento entre corchetes, como <0>[slug]</0>, es un <1>parámetro</1>: casa con cualquier valor en esa posición. La página lo lee en el servidor, en <2>ctx.params.slug</2> (<3>El ctx de load</3>).",
+      "translation": "A segment in square brackets, such as <0>[slug]</0>, is a <1>parameter</1>: it matches any value in that position. The page reads it on the server, in <2>ctx.params.slug</2> (<3>load's ctx</3>).",
       "where": "src/routes/docs/routing.fud",
       "at": 21
     },
     "6eae3174": {
       "source": "Si dos rutas encajan, como <0>blog/new.fud</0> y <1>blog/[slug].fud</1> con <2>/blog/new</2>, gana la que tiene un segmento fijo.",
+      "translation": "If two routes match, such as <0>blog/new.fud</0> and <1>blog/[slug].fud</1> for <2>/blog/new</2>, the one with a fixed segment wins.",
       "where": "src/routes/docs/routing.fud",
       "at": 22
     },
     "90a9b97f": {
       "source": "Se navega con un <0><a href></0> estándar. Fudic no tiene un router en el navegador: cada página es un documento completo, así que funciona todo lo que el navegador ya sabe hacer:",
+      "translation": "You navigate with a standard <0><a href></0>. Fudic has no router in the browser: each page is a complete document, so everything the browser already knows how to do works:",
       "where": "src/routes/docs/routing.fud",
       "at": 23
     },
     "bb5536fc": {
       "source": "el botón «atrás», que puede devolver la página tal como estaba desde la <0>bfcache</0>;",
+      "translation": "the Back button, which can restore the page exactly as it was from the <0>bfcache</0>;",
       "where": "src/routes/docs/routing.fud",
       "at": 24
     },
     "c9390c53": {
       "source": "abrir en otra pestaña, recargar o compartir la URL;",
+      "translation": "opening in another tab, reloading, or sharing the URL;",
       "where": "src/routes/docs/routing.fud",
       "at": 25
     },
     "8ae4c721": {
       "source": "un lector de pantalla, que anuncia la página nueva sin código extra.",
+      "translation": "a screen reader, which announces the new page with no extra code.",
       "where": "src/routes/docs/routing.fud",
       "at": 26
     },
     "e5ffe137": {
       "source": "La página llega pintada del servidor, y el runtime de Fudic queda en la caché del navegador. Con Service Worker, la siguiente página se pinta en el propio navegador (<0>Los modos</0>).",
+      "translation": "The page arrives rendered from the server, and Fudic's runtime stays in the browser's cache. With a Service Worker, the next page is rendered in the browser itself (<0>The modes</0>).",
       "where": "src/routes/docs/routing.fud",
       "at": 27
     },
     "062f43eb": {
       "source": "<0>index.fud</0> es la raíz de su carpeta. Una página y una carpeta pueden llamarse igual: <1>docs/styles.fud</1> es <2>/docs/styles</2>, y lo de <3>docs/styles/</3> cuelga de ella.",
+      "translation": "<0>index.fud</0> is the root of its folder. A page and a folder can share a name: <1>docs/styles.fud</1> is <2>/docs/styles</2>, and what is in <3>docs/styles/</3> hangs below it.",
       "where": "src/routes/docs/routing.fud",
       "at": 28
     },
     "781d9bd9": {
       "source": "Dos ficheros para la misma URL, como <0>about.fud</0> y <1>about/index.fud</1>, son un error (<2><3>FUD0361</3></2>).",
+      "translation": "Two files for the same URL, such as <0>about.fud</0> and <1>about/index.fud</1>, are an error (<2><3>FUD0361</3></2>).",
       "where": "src/routes/docs/routing.fud",
       "at": 29
     },
     "6b1eb98f": {
       "source": "Un parámetro ocupa un segmento entero. No hay parámetros opcionales ni parámetros que recojan varios segmentos.",
+      "translation": "A parameter takes a whole segment. There are no optional parameters and no parameters that capture several segments.",
       "where": "src/routes/docs/routing.fud",
       "at": 30
     },
     "dd7e751c": {
       "source": "<0>src/routes/_error.fud</0> no es una URL: es la <1>página de error</1>.",
+      "translation": "<0>src/routes/_error.fud</0> is not a URL: it is the <1>error page</1>.",
       "where": "src/routes/docs/routing.fud",
       "at": 31
     },
     "7931f337": {
       "source": "<0><1><a></1></0>: el enlace con el que se navega.",
+      "translation": "<0><1><a></1></0>: the link you navigate with.",
       "where": "src/routes/docs/routing.fud",
       "at": 32
     },
     "13d59134": {
       "source": "<0>URL Pattern API</0>: la sintaxis <1>:name</1> de los patrones de ruta, en el estándar.",
+      "translation": "<0>URL Pattern API</0>: the <1>:name</1> syntax of route patterns, in the standard.",
       "where": "src/routes/docs/routing.fud",
       "at": 33
+    },
+    "c8ed0894": {
+      "source": "El servidor",
+      "translation": "The server",
+      "where": "src/routes/docs/routing.fud",
+      "at": 34
+    },
+    "f70c4eed": {
+      "source": "Los datos de la página",
+      "translation": "The page's data",
+      "where": "src/routes/docs/routing.fud",
+      "at": 35
     }
   }
 }

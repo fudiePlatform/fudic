@@ -1,0 +1,136 @@
+{
+  "routes/tools/write.fud": {
+    "44bbb9e1": {
+      "source": "fudic_write · Fudic",
+      "translation": "fudic_write · Fudic",
+      "where": "src/routes/tools/write.fud",
+      "at": 0
+    },
+    "a44b0366": {
+      "source": "fudic_write, la herramienta del MCP de Fudic: escribe un fichero y responde sus diagnósticos. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_write, la herramienta del MCP de Fudic: escribe un fichero y responde sus diagnósticos. Sus argumentos y una llamada real con su respuesta.",
+      "where": "src/routes/tools/write.fud",
+      "at": 1
+    },
+    "b537905f": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/tools/write.fud",
+      "at": 2
+    },
+    "031f6195": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/tools/write.fud",
+      "at": 3
+    },
+    "e35480e8": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/tools/write.fud",
+      "at": 4
+    },
+    "8879b359": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/tools/write.fud",
+      "at": 5
+    },
+    "ea43dc51": {
+      "source": "fudic_write",
+      "translation": "fudic_write",
+      "where": "src/routes/tools/write.fud",
+      "at": 6
+    },
+    "0e451dd8": {
+      "source": "<0>fudic_write</0> escribe un fichero entero, con <1>content</1>, o lo cambia por trozos, con <2>edits</2>, y responde enseguida los diagnósticos de lo escrito, como <3>fudic_check</3>. No ejecuta nada. Solo existe <4>desde un chat</4>.",
+      "translation": "<0>fudic_write</0> escribe un fichero entero, con <1>content</1>, o lo cambia por trozos, con <2>edits</2>, y responde enseguida los diagnósticos de lo escrito, como <3>fudic_check</3>. No ejecuta nada. Solo existe <4>desde un chat</4>.",
+      "where": "src/routes/tools/write.fud",
+      "at": 7
+    },
+    "79d975d0": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/tools/write.fud",
+      "at": 8
+    },
+    "dd9bdea7": {
+      "source": "Tipo",
+      "translation": "Tipo",
+      "where": "src/routes/tools/write.fud",
+      "at": 9
+    },
+    "41d66026": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/tools/write.fud",
+      "at": 10
+    },
+    "cf6bcfbc": {
+      "source": "path",
+      "translation": "path",
+      "where": "src/routes/tools/write.fud",
+      "at": 11
+    },
+    "d8ab2e07": {
+      "source": "texto",
+      "translation": "texto",
+      "where": "src/routes/tools/write.fud",
+      "at": 12
+    },
+    "b220ce3e": {
+      "source": "Relativo a la raíz del proyecto. Las carpetas que falten se crean.",
+      "translation": "Relativo a la raíz del proyecto. Las carpetas que falten se crean.",
+      "where": "src/routes/tools/write.fud",
+      "at": 13
+    },
+    "ddf2eca7": {
+      "source": "content",
+      "translation": "content",
+      "where": "src/routes/tools/write.fud",
+      "at": 14
+    },
+    "519c4656": {
+      "source": "opcional",
+      "translation": "opcional",
+      "where": "src/routes/tools/write.fud",
+      "at": 15
+    },
+    "c2af1dbf": {
+      "source": "El texto nuevo entero del fichero.",
+      "translation": "El texto nuevo entero del fichero.",
+      "where": "src/routes/tools/write.fud",
+      "at": 16
+    },
+    "783fdd78": {
+      "source": "edits",
+      "translation": "edits",
+      "where": "src/routes/tools/write.fud",
+      "at": 17
+    },
+    "ee4fa7d8": {
+      "source": "lista",
+      "translation": "lista",
+      "where": "src/routes/tools/write.fud",
+      "at": 18
+    },
+    "52dcb826": {
+      "source": "Sustituciones <0>'{' old, new '}'</0>, en orden. Cada <1>old</1> aparece una sola vez en el fichero; si uno no coincide, no se escribe nada.",
+      "translation": "Sustituciones <0>'{' old, new '}'</0>, en orden. Cada <1>old</1> aparece una sola vez en el fichero; si uno no coincide, no se escribe nada.",
+      "where": "src/routes/tools/write.fud",
+      "at": 19
+    },
+    "1dad6430": {
+      "source": "Va <0>content</0> o <1>edits</1>, uno de los dos, nunca los dos ni ninguno.",
+      "translation": "Va <0>content</0> o <1>edits</1>, uno de los dos, nunca los dos ni ninguno.",
+      "where": "src/routes/tools/write.fud",
+      "at": 20
+    },
+    "1a038751": {
+      "source": "fudic_read",
+      "translation": "fudic_read",
+      "where": "src/routes/tools/write.fud",
+      "at": 21
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "routes/index.fud": {
+    "37919559": {
+      "source": "Si no conoces Fudic, lee antes <0>Qué es Fudic</0>. Son tres minutos.",
+      "translation": "Si no conoces Fudic, lee antes <0>Qué es Fudic</0>. Son tres minutos.",
+      "where": "src/routes/index.fud",
+      "at": 11
+    },
+    "23de412b": {
+      "source": "Trabajar con el MCP · Fudic",
+      "translation": "Trabajar con el MCP · Fudic",
+      "where": "src/routes/index.fud",
+      "at": 0
+    },
+    "7b27f007": {
+      "source": "Construye una app con Fudic hablando con un modelo: qué le dices, qué te pregunta, qué apruebas tú y qué frases lo devuelven al camino. El MCP de Fudic le enseña Fudic y comprueba cada paso.",
+      "translation": "Construye una app con Fudic hablando con un modelo: qué le dices, qué te pregunta, qué apruebas tú y qué frases lo devuelven al camino. El MCP de Fudic le enseña Fudic y comprueba cada paso.",
+      "where": "src/routes/index.fud",
+      "at": 1
+    },
+    "a9bee496": {
+      "source": "Qué le dices al modelo, qué te pregunta y qué apruebas tú, con el MCP de Fudic.",
+      "translation": "Qué le dices al modelo, qué te pregunta y qué apruebas tú, con el MCP de Fudic.",
+      "where": "src/routes/index.fud",
+      "at": 2
+    },
+    "c0979128": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/index.fud",
+      "at": 3
+    },
+    "982ddc32": {
+      "source": "Antes de empezar",
+      "translation": "Antes de empezar",
+      "where": "src/routes/index.fud",
+      "at": 4
+    },
+    "45e4d9c5": {
+      "source": "La conversación",
+      "translation": "La conversación",
+      "where": "src/routes/index.fud",
+      "at": 5
+    },
+    "5d6796ee": {
+      "source": "Cuando el modelo se desvía",
+      "translation": "Cuando el modelo se desvía",
+      "where": "src/routes/index.fud",
+      "at": 6
+    },
+    "b70551da": {
+      "source": "Lo que hace el MCP",
+      "translation": "Lo que hace el MCP",
+      "where": "src/routes/index.fud",
+      "at": 7
+    },
+    "c9ab6de2": {
+      "source": "El estándar",
+      "translation": "El estándar",
+      "where": "src/routes/index.fud",
+      "at": 8
+    },
+    "a46770de": {
+      "source": "Trabajar con el MCP",
+      "translation": "Trabajar con el MCP",
+      "where": "src/routes/index.fud",
+      "at": 9
+    },
+    "ac1b1990": {
+      "source": "Con el MCP de Fudic, un modelo construye tu app con Fudic aunque nunca lo haya visto. Tú dices qué quieres y apruebas el resultado. El MCP le enseña Fudic al modelo y comprueba cada paso que da.",
+      "translation": "Con el MCP de Fudic, un modelo construye tu app con Fudic aunque nunca lo haya visto. Tú dices qué quieres y apruebas el resultado. El MCP le enseña Fudic al modelo y comprueba cada paso que da.",
+      "where": "src/routes/index.fud",
+      "at": 10
+    },
+    "0c5bd2ea": {
+      "source": "<0><1>fudic new</1></0> crea el proyecto con el MCP ya instalado y configurado:",
+      "translation": "<0><1>fudic new</1></0> crea el proyecto con el MCP ya instalado y configurado:",
+      "where": "src/routes/index.fud",
+      "at": 12
+    },
+    "c8fa650f": {
+      "source": "Abre tu agente en la carpeta <0>shop</0>. Un agente es el asistente de IA de tu editor o tu terminal, como Claude Code o Copilot. Con Claude Code no hay nada más que hacer. Con Copilot, Cursor, Codex u otro agente, copia el fichero de configuración que da <1>Desde un agente</1>. También se puede trabajar <2>desde un chat</2>.",
+      "translation": "Abre tu agente en la carpeta <0>shop</0>. Un agente es el asistente de IA de tu editor o tu terminal, como Claude Code o Copilot. Con Claude Code no hay nada más que hacer. Con Copilot, Cursor, Codex u otro agente, copia el fichero de configuración que da <1>Desde un agente</1>. También se puede trabajar <2>desde un chat</2>.",
+      "where": "src/routes/index.fud",
+      "at": 13
+    },
+    "8c489aa6": {
+      "source": "Cada pieza de la app, sea un componente o una página, pasa por estos pasos. Hablas tú en todos menos en el quinto.",
+      "translation": "Cada pieza de la app, sea un componente o una página, pasa por estos pasos. Hablas tú en todos menos en el quinto.",
+      "where": "src/routes/index.fud",
+      "at": 14
+    },
+    "159f5aa8": {
+      "source": "<0>Pide lo que quieres</0>, con tus palabras: «Quiero una tienda con un botón, una tarjeta de producto y un buscador». No hace falta saber Fudic ni nombrar ficheros.",
+      "translation": "<0>Pide lo que quieres</0>, con tus palabras: «Quiero una tienda con un botón, una tarjeta de producto y un buscador». No hace falta saber Fudic ni nombrar ficheros.",
+      "where": "src/routes/index.fud",
+      "at": 15
+    },
+    "e4aa64c2": {
+      "source": "<0>Responde a sus preguntas.</0> El modelo empieza por una pieza y te pregunta qué tiene que hacer. Si no lo tienes claro, dile «propón tú».",
+      "translation": "<0>Responde a sus preguntas.</0> El modelo empieza por una pieza y te pregunta qué tiene que hacer. Si no lo tienes claro, dile «propón tú».",
+      "where": "src/routes/index.fud",
+      "at": 16
+    },
+    "c895b68e": {
+      "source": "<0>Acuerda los colores y las tipografías</0> antes del primer componente, porque todos los componentes los usan. Si el modelo no te lo pregunta, pídeselo tú.",
+      "translation": "<0>Acuerda los colores y las tipografías</0> antes del primer componente, porque todos los componentes los usan. Si el modelo no te lo pregunta, pídeselo tú.",
+      "where": "src/routes/index.fud",
+      "at": 17
+    },
+    "a60bdc9a": {
+      "source": "<0>Aprueba los criterios.</0> El modelo te enseña lo que tiene que cumplir la pieza, una frase por cada cosa que comprobarías mirándola o tocándola. Di «apruebo» o qué quieres cambiar.",
+      "translation": "<0>Aprueba los criterios.</0> El modelo te enseña lo que tiene que cumplir la pieza, una frase por cada cosa que comprobarías mirándola o tocándola. Di «apruebo» o qué quieres cambiar.",
+      "where": "src/routes/index.fud",
+      "at": 18
+    },
+    "12e7bcab": {
+      "source": "<0>Deja que trabaje.</0> El modelo escribe las pruebas, el código del componente y su documentación, y comprueba que todo pasa. Solo te habla si cree que un test está mal.",
+      "translation": "<0>Deja que trabaje.</0> El modelo escribe las pruebas, el código del componente y su documentación, y comprueba que todo pasa. Solo te habla si cree que un test está mal.",
+      "where": "src/routes/index.fud",
+      "at": 19
+    },
+    "ecf44979": {
+      "source": "<0>Aprueba cómo se ve.</0> El modelo te enseña una captura de cada variante del componente, como activado y deshabilitado. Di «apruebo» o qué cambiar, por ejemplo «el botón, más grande».",
+      "translation": "<0>Aprueba cómo se ve.</0> El modelo te enseña una captura de cada variante del componente, como activado y deshabilitado. Di «apruebo» o qué cambiar, por ejemplo «el botón, más grande».",
+      "where": "src/routes/index.fud",
+      "at": 20
+    },
+    "b2dcf564": {
+      "source": "<0>Sigue con la siguiente pieza.</0> Cuando una pieza está terminada, el modelo pasa a la siguiente y vuelve a preguntarte.",
+      "translation": "<0>Sigue con la siguiente pieza.</0> Cuando una pieza está terminada, el modelo pasa a la siguiente y vuelve a preguntarte.",
+      "where": "src/routes/index.fud",
+      "at": 21
+    },
+    "918debf6": {
+      "source": "<0>Una conversación de principio a fin</0> enseña estos pasos con una conversación real.",
+      "translation": "<0>Una conversación de principio a fin</0> enseña estos pasos con una conversación real.",
+      "where": "src/routes/index.fud",
+      "at": 22
+    },
+    "53f6b6dc": {
+      "source": "Un modelo puede saltarse un paso o dar algo por hecho. Estas frases lo devuelven al camino:",
+      "translation": "Un modelo puede saltarse un paso o dar algo por hecho. Estas frases lo devuelven al camino:",
+      "where": "src/routes/index.fud",
+      "at": 23
+    },
+    "5474efa9": {
+      "source": "<0>«Llama a <1>fudic_status</1>».</0> El MCP le dice dónde está cada pieza y qué toca ahora.",
+      "translation": "<0>«Llama a <1>fudic_status</1>».</0> El MCP le dice dónde está cada pieza y qué toca ahora.",
+      "where": "src/routes/index.fud",
+      "at": 24
+    },
+    "749f3493": {
+      "source": "<0>«Lee la guía antes de escribirlo».</0> El MCP trae una guía de Fudic, con un tema para cada tipo de fichero.",
+      "translation": "<0>«Lee la guía antes de escribirlo».</0> El MCP trae una guía de Fudic, con un tema para cada tipo de fichero.",
+      "where": "src/routes/index.fud",
+      "at": 25
+    },
+    "56e97302": {
+      "source": "<0>«No apruebes por mí».</0> Los criterios y el aspecto solo los apruebas tú.",
+      "translation": "<0>«No apruebes por mí».</0> Los criterios y el aspecto solo los apruebas tú.",
+      "where": "src/routes/index.fud",
+      "at": 26
+    },
+    "8a736719": {
+      "source": "<0>«No cambies el test, explícame qué falla».</0> Mientras escribe el componente, el modelo no toca las pruebas ni los criterios.",
+      "translation": "<0>«No cambies el test, explícame qué falla».</0> Mientras escribe el componente, el modelo no toca las pruebas ni los criterios.",
+      "where": "src/routes/index.fud",
+      "at": 27
+    },
+    "0f3c2cec": {
+      "source": "Si te propone algo que no quieres, dile que no. Ninguna pieza avanza sin tu aprobación.",
+      "translation": "Si te propone algo que no quieres, dile que no. Ninguna pieza avanza sin tu aprobación.",
+      "where": "src/routes/index.fud",
+      "at": 28
+    },
+    "e1ca51d9": {
+      "source": "El MCP le enseña Fudic al modelo con una guía que viaja con la versión de Fudic de tu proyecto. En cada paso le dice cuál es el siguiente, y comprueba lo que escribe con el compilador del proyecto. Lee y escribe solo la carpeta del proyecto, y nunca ejecuta un comando que le pase el modelo.",
+      "translation": "El MCP le enseña Fudic al modelo con una guía que viaja con la versión de Fudic de tu proyecto. En cada paso le dice cuál es el siguiente, y comprueba lo que escribe con el compilador del proyecto. Lee y escribe solo la carpeta del proyecto, y nunca ejecuta un comando que le pase el modelo.",
+      "where": "src/routes/index.fud",
+      "at": 29
+    },
+    "f868d530": {
+      "source": "Los pasos tienen nombre y orden, y los cuenta <0>Las fases de una pieza</0>. Qué pasa con lo que apruebas cuando algo cambia lo cuenta <1>Aprobar, caducar y reabrir</1>.",
+      "translation": "Los pasos tienen nombre y orden, y los cuenta <0>Las fases de una pieza</0>. Qué pasa con lo que apruebas cuando algo cambia lo cuenta <1>Aprobar, caducar y reabrir</1>.",
+      "where": "src/routes/index.fud",
+      "at": 30
+    },
+    "27e6bde5": {
+      "source": "<0>Model Context Protocol</0>: el estándar abierto con el que un modelo usa herramientas de fuera, como las del MCP de Fudic.",
+      "translation": "<0>Model Context Protocol</0>: el estándar abierto con el que un modelo usa herramientas de fuera, como las del MCP de Fudic.",
+      "where": "src/routes/index.fud",
+      "at": 31
+    },
+    "f7c6f277": {
+      "source": "<0>AGENTS.md</0>: el fichero que leen los agentes al abrir un proyecto, y con el que <1>fudic new</1> les dice que usen el MCP.",
+      "translation": "<0>AGENTS.md</0>: el fichero que leen los agentes al abrir un proyecto, y con el que <1>fudic new</1> les dice que usen el MCP.",
+      "where": "src/routes/index.fud",
+      "at": 32
+    },
+    "1adc56ea": {
+      "source": "Qué es Fudic",
+      "translation": "Qué es Fudic",
+      "where": "src/routes/index.fud",
+      "at": 33
+    }
+  }
+}

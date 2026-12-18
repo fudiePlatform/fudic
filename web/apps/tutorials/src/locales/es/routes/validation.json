@@ -1,0 +1,256 @@
+{
+  "routes/validation.fud": {
+    "fbaa917a": {
+      "source": "Validación y mensajes de error · Tutoriales de Fudic",
+      "translation": "Validación y mensajes de error · Tutoriales de Fudic",
+      "where": "src/routes/validation.fud",
+      "at": 0
+    },
+    "3fdae488": {
+      "source": "Varias reglas en un campo y su orden, el tipo que también valida, los textos de todo el proyecto con messages y un error que depende de dos campos, en un formulario de Fudic.",
+      "translation": "Varias reglas en un campo y su orden, el tipo que también valida, los textos de todo el proyecto con messages y un error que depende de dos campos, en un formulario de Fudic.",
+      "where": "src/routes/validation.fud",
+      "at": 1
+    },
+    "b5d477ee": {
+      "source": "Las reglas de un formulario de Fudic y el texto de cada error.",
+      "translation": "Las reglas de un formulario de Fudic y el texto de cada error.",
+      "where": "src/routes/validation.fud",
+      "at": 2
+    },
+    "ef9b7fa2": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/validation.fud",
+      "at": 3
+    },
+    "9dde5b43": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/validation.fud",
+      "at": 4
+    },
+    "95fe4a0a": {
+      "source": "1. Crea la app y el formulario",
+      "translation": "1. Crea la app y el formulario",
+      "where": "src/routes/validation.fud",
+      "at": 5
+    },
+    "749f9206": {
+      "source": "2. Varias reglas en un campo",
+      "translation": "2. Varias reglas en un campo",
+      "where": "src/routes/validation.fud",
+      "at": 6
+    },
+    "051487a2": {
+      "source": "3. El tipo también valida",
+      "translation": "3. El tipo también valida",
+      "where": "src/routes/validation.fud",
+      "at": 7
+    },
+    "18679ada": {
+      "source": "4. Los textos de todo el proyecto",
+      "translation": "4. Los textos de todo el proyecto",
+      "where": "src/routes/validation.fud",
+      "at": 8
+    },
+    "8fd3882b": {
+      "source": "5. Un error de dos campos",
+      "translation": "5. Un error de dos campos",
+      "where": "src/routes/validation.fud",
+      "at": 9
+    },
+    "859709b6": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/validation.fud",
+      "at": 10
+    },
+    "68dfaf9d": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/validation.fud",
+      "at": 11
+    },
+    "cfab9526": {
+      "source": "Formularios",
+      "translation": "Formularios",
+      "where": "src/routes/validation.fud",
+      "at": 12
+    },
+    "d22876ce": {
+      "source": "Validación y mensajes de error",
+      "translation": "Validación y mensajes de error",
+      "where": "src/routes/validation.fud",
+      "at": 13
+    },
+    "9593c50b": {
+      "source": "Das a un formulario de alta varias reglas por campo, escribes el texto de cada error una sola vez y añades una regla que compara dos campos.",
+      "translation": "Das a un formulario de alta varias reglas por campo, escribes el texto de cada error una sola vez y añades una regla que compara dos campos.",
+      "where": "src/routes/validation.fud",
+      "at": 14
+    },
+    "8b214c8f": {
+      "source": "Encadenar reglas en un campo y saber cuál de ellas da el error.",
+      "translation": "Encadenar reglas en un campo y saber cuál de ellas da el error.",
+      "where": "src/routes/validation.fud",
+      "at": 15
+    },
+    "dc63b2ad": {
+      "source": "Dar el texto de un error en la regla o para todo el proyecto.",
+      "translation": "Dar el texto de un error en la regla o para todo el proyecto.",
+      "where": "src/routes/validation.fud",
+      "at": 16
+    },
+    "4ba5d6d4": {
+      "source": "Escribir una regla que depende de dos campos.",
+      "translation": "Escribir una regla que depende de dos campos.",
+      "where": "src/routes/validation.fud",
+      "at": 17
+    },
+    "d934a801": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Si no has hecho ningún formulario, empieza por <0>Un formulario con binding</0>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Si no has hecho ningún formulario, empieza por <0>Un formulario con binding</0>.",
+      "where": "src/routes/validation.fud",
+      "at": 18
+    },
+    "5f0aa628": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <1>--skip-test</1>, la CLI no crea el test del formulario. Enlaza el formulario desde la página, con un campo para el nombre, otro para el alias y otro para la edad:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <1>--skip-test</1>, la CLI no crea el test del formulario. Enlaza el formulario desde la página, con un campo para el nombre, otro para el alias y otro para la edad:",
+      "where": "src/routes/validation.fud",
+      "at": 19
+    },
+    "3009aba0": {
+      "source": "Declara los tres campos. El alias lleva tres reglas, y la edad es un número:",
+      "translation": "Declara los tres campos. El alias lleva tres reglas, y la edad es un número:",
+      "where": "src/routes/validation.fud",
+      "at": 20
+    },
+    "eb317ea2": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1> y escribe en Alias, saliendo del campo cada vez:",
+      "translation": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1> y escribe en Alias, saliendo del campo cada vez:",
+      "where": "src/routes/validation.fud",
+      "at": 21
+    },
+    "5cac6e75": {
+      "source": "<0>Nada:</0> «Choose an alias.».",
+      "translation": "<0>Nada:</0> «Choose an alias.».",
+      "where": "src/routes/validation.fud",
+      "at": 22
+    },
+    "c6c254cf": {
+      "source": "<0><1>ad</1>:</0> «At least 3 characters.».",
+      "translation": "<0><1>ad</1>:</0> «At least 3 characters.».",
+      "where": "src/routes/validation.fud",
+      "at": 23
+    },
+    "9c2c6404": {
+      "source": "<0><1>ada</1>:</0> ningún error.",
+      "translation": "<0><1>ada</1>:</0> ningún error.",
+      "where": "src/routes/validation.fud",
+      "at": 24
+    },
+    "017d0d8c": {
+      "source": "<0><1>adalovelace99x</1>:</0> «At most 12 characters.».",
+      "translation": "<0><1>adalovelace99x</1>:</0> «At most 12 characters.».",
+      "where": "src/routes/validation.fud",
+      "at": 25
+    },
+    "9658c791": {
+      "source": "Las reglas se comprueban en orden, y la comprobación se para en la primera que falla: un campo enseña un solo error. <0>'{'n'}'</0> en el texto sale como el número de la regla. Salvo <1>required</1>, todas las reglas aceptan el campo vacío. Quita la línea <2>required</2> del alias y guarda: el alias vacío ya no da error, pero <3>ad</3> sigue diciendo «At least 3 characters.». El alias es opcional, y si se escribe tiene que medir de 3 a 12 caracteres. Vuelve a poner la línea.",
+      "translation": "Las reglas se comprueban en orden, y la comprobación se para en la primera que falla: un campo enseña un solo error. <0>'{'n'}'</0> en el texto sale como el número de la regla. Salvo <1>required</1>, todas las reglas aceptan el campo vacío. Quita la línea <2>required</2> del alias y guarda: el alias vacío ya no da error, pero <3>ad</3> sigue diciendo «At least 3 characters.». El alias es opcional, y si se escribe tiene que medir de 3 a 12 caracteres. Vuelve a poner la línea.",
+      "where": "src/routes/validation.fud",
+      "at": 26
+    },
+    "1081be08": {
+      "source": "Escribe <0>15</0> en Age y sal: «You must be at least 18.». Ahora escribe <1>300</1>. El error que sale es una sola palabra:",
+      "translation": "Escribe <0>15</0> en Age y sal: «You must be at least 18.». Ahora escribe <1>300</1>. El error que sale es una sola palabra:",
+      "where": "src/routes/validation.fud",
+      "at": 27
+    },
+    "edfd4daa": {
+      "source": "Ninguna regla tuya ha fallado. Ha fallado el tipo: un <0>u8</0> es un número de 0 a 255, así que rechaza 300 sin que escribas nada. Como no le has dado texto, el formulario enseña el código del error, <1>range</1>. Dale su texto en el campo:",
+      "translation": "Ninguna regla tuya ha fallado. Ha fallado el tipo: un <0>u8</0> es un número de 0 a 255, así que rechaza 300 sin que escribas nada. Como no le has dado texto, el formulario enseña el código del error, <1>range</1>. Dale su texto en el campo:",
+      "where": "src/routes/validation.fud",
+      "at": 28
+    },
+    "b0ec560c": {
+      "source": "Guarda y vuelve a probar con <0>300</0> o con <1>-4</1>: «Between 0 and 255.». <2>'{'min'}'</2> y <3>'{'max'}'</3> salen como los límites del tipo.",
+      "translation": "Guarda y vuelve a probar con <0>300</0> o con <1>-4</1>: «Between 0 and 255.». <2>'{'min'}'</2> y <3>'{'max'}'</3> salen como los límites del tipo.",
+      "where": "src/routes/validation.fud",
+      "at": 29
+    },
+    "ec4d9734": {
+      "source": "Escribir «Enter your name.», «Choose an alias.» y «Enter your age.» en cada campo obligatorio se repite en cada formulario, y lo mismo el texto de <0>range</0> en cada número. Un bloque <1>messages</1> da el texto de un código para todo el proyecto. Quita los textos de los tres <2>required</2> y la línea <3>range</3>, y añade el bloque al final del fichero:",
+      "translation": "Escribir «Enter your name.», «Choose an alias.» y «Enter your age.» en cada campo obligatorio se repite en cada formulario, y lo mismo el texto de <0>range</0> en cada número. Un bloque <1>messages</1> da el texto de un código para todo el proyecto. Quita los textos de los tres <2>required</2> y la línea <3>range</3>, y añade el bloque al final del fichero:",
+      "where": "src/routes/validation.fud",
+      "at": 30
+    },
+    "671c603d": {
+      "source": "Guarda, entra en Alias o en Age y sal sin escribir: los dos dicen «This field is required.». Escribe <0>300</0> en Age: sigue diciendo «Between 0 and 255.», con los límites de su tipo. El texto de un error se busca en este orden: el que va al lado de la regla, el del bloque <1>messages</1> y, si no hay ninguno, el propio código, como el <2>range</2> del paso anterior. Hay un solo bloque <3>messages</3> por proyecto.",
+      "translation": "Guarda, entra en Alias o en Age y sal sin escribir: los dos dicen «This field is required.». Escribe <0>300</0> en Age: sigue diciendo «Between 0 and 255.», con los límites de su tipo. El texto de un error se busca en este orden: el que va al lado de la regla, el del bloque <1>messages</1> y, si no hay ninguno, el propio código, como el <2>range</2> del paso anterior. Hay un solo bloque <3>messages</3> por proyecto.",
+      "where": "src/routes/validation.fud",
+      "at": 31
+    },
+    "dffe099e": {
+      "source": "«El alias no puede ser tu nombre» no es de un campo solo: depende de dos. Un error así va en el <0>summary</0> del formulario, con <1>require</1>, un código, la condición que tiene que cumplirse y su texto. Añádelo al final del formulario, antes de <2>messages</2>:",
+      "translation": "«El alias no puede ser tu nombre» no es de un campo solo: depende de dos. Un error así va en el <0>summary</0> del formulario, con <1>require</1>, un código, la condición que tiene que cumplirse y su texto. Añádelo al final del formulario, antes de <2>messages</2>:",
+      "where": "src/routes/validation.fud",
+      "at": 32
+    },
+    "6ef0492a": {
+      "source": "La condición dice qué tiene que ser verdad: el alias está vacío o es distinto del nombre. Admite comparaciones, <0>empty</0>, <1>length</1>, <2>contains</2>, <3>and</3>, <4>or</4> y <5>not</5>. El error no es de ningún campo, así que la página le da su sitio con un elemento con <6>summary</6>, encima del botón:",
+      "translation": "La condición dice qué tiene que ser verdad: el alias está vacío o es distinto del nombre. Admite comparaciones, <0>empty</0>, <1>length</1>, <2>contains</2>, <3>and</3>, <4>or</4> y <5>not</5>. El error no es de ningún campo, así que la página le da su sitio con un elemento con <6>summary</6>, encima del botón:",
+      "where": "src/routes/validation.fud",
+      "at": 33
+    },
+    "937cd024": {
+      "source": "Guarda y mira el código fuente con Ctrl+U. El compilador ha dado un <0>id</0> a la lista y la ha unido al formulario:",
+      "translation": "Guarda y mira el código fuente con Ctrl+U. El compilador ha dado un <0>id</0> a la lista y la ha unido al formulario:",
+      "where": "src/routes/validation.fud",
+      "at": 34
+    },
+    "4fc8f7b4": {
+      "source": "Con <0>aria-live</0>, un lector de pantalla lee la lista cuando cambia. Prueba:",
+      "translation": "Con <0>aria-live</0>, un lector de pantalla lee la lista cuando cambia. Prueba:",
+      "where": "src/routes/validation.fud",
+      "at": 35
+    },
+    "d9bf042d": {
+      "source": "<0>Escribe <1>ada</1> en Name y en Alias, una edad válida y pulsa Sign up.</0> No se envía, y encima del botón sale «The alias cannot be your name.».",
+      "translation": "<0>Escribe <1>ada</1> en Name y en Alias, una edad válida y pulsa Sign up.</0> No se envía, y encima del botón sale «The alias cannot be your name.».",
+      "where": "src/routes/validation.fud",
+      "at": 36
+    },
+    "bb4e0b39": {
+      "source": "<0>Cambia el alias a <1>ada99</1>.</0> El error se va.",
+      "translation": "<0>Cambia el alias a <1>ada99</1>.</0> El error se va.",
+      "where": "src/routes/validation.fud",
+      "at": 37
+    },
+    "ffd8a0dc": {
+      "source": "Si prefieres el error junto al campo, escribe <0>on alias</0> al final del <1>require</1>, y se pinta en el <2><small></2> de Alias. La lista con los errores de todos los campos, la validez silenciosa con <3>$valid()</3> y las reglas que se preguntan al servidor están en <4>Validación y validez</4>.",
+      "translation": "Si prefieres el error junto al campo, escribe <0>on alias</0> al final del <1>require</1>, y se pinta en el <2><small></2> de Alias. La lista con los errores de todos los campos, la validez silenciosa con <3>$valid()</3> y las reglas que se preguntan al servidor están en <4>Validación y validez</4>.",
+      "where": "src/routes/validation.fud",
+      "at": 38
+    },
+    "60bd36ed": {
+      "source": "El proyecto terminado está en <0>la solución de Validación y mensajes de error, en GitHub</0>. Compara tu <1>signup.fudapi</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Validación y mensajes de error, en GitHub</0>. Compara tu <1>signup.fudapi</1> con el suyo.",
+      "where": "src/routes/validation.fud",
+      "at": 39
+    },
+    "491bca16": {
+      "source": "Un formulario con binding",
+      "translation": "Un formulario con binding",
+      "where": "src/routes/validation.fud",
+      "at": 40
+    },
+    "89ade50c": {
+      "source": "Enviar al servidor",
+      "translation": "Enviar al servidor",
+      "where": "src/routes/validation.fud",
+      "at": 41
+    }
+  }
+}

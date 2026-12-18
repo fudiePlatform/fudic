@@ -1,0 +1,238 @@
+{
+  "routes/load-tests.fud": {
+    "3004aa23": {
+      "source": "Probar el load de una página · Tutoriales de Fudic",
+      "translation": "Probar el load de una página · Tutoriales de Fudic",
+      "where": "src/routes/load-tests.fud",
+      "at": 0
+    },
+    "9ec8542f": {
+      "source": "Prueba el load de una página con visit: con sus datos de verdad, con una lista vacía o un fallo simulados con vi.mock, con datos dados en el test y con un dato que llega más tarde.",
+      "translation": "Prueba el load de una página con visit: con sus datos de verdad, con una lista vacía o un fallo simulados con vi.mock, con datos dados en el test y con un dato que llega más tarde.",
+      "where": "src/routes/load-tests.fud",
+      "at": 1
+    },
+    "bbff6b06": {
+      "source": "El load de verdad, simulado, saltado y con un dato que llega tarde.",
+      "translation": "El load de verdad, simulado, saltado y con un dato que llega tarde.",
+      "where": "src/routes/load-tests.fud",
+      "at": 2
+    },
+    "23fc44cd": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/load-tests.fud",
+      "at": 3
+    },
+    "d0de37eb": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/load-tests.fud",
+      "at": 4
+    },
+    "de14882d": {
+      "source": "1. Crea una página con datos",
+      "translation": "1. Crea una página con datos",
+      "where": "src/routes/load-tests.fud",
+      "at": 5
+    },
+    "c91fc651": {
+      "source": "2. Prueba el load de verdad",
+      "translation": "2. Prueba el load de verdad",
+      "where": "src/routes/load-tests.fud",
+      "at": 6
+    },
+    "f2b556de": {
+      "source": "3. Cambia lo que devuelven los datos",
+      "translation": "3. Cambia lo que devuelven los datos",
+      "where": "src/routes/load-tests.fud",
+      "at": 7
+    },
+    "1e538142": {
+      "source": "4. Pinta la página sin load",
+      "translation": "4. Pinta la página sin load",
+      "where": "src/routes/load-tests.fud",
+      "at": 8
+    },
+    "9dec6b04": {
+      "source": "5. Prueba un dato que llega tarde",
+      "translation": "5. Prueba un dato que llega tarde",
+      "where": "src/routes/load-tests.fud",
+      "at": 9
+    },
+    "8ad1e444": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/load-tests.fud",
+      "at": 10
+    },
+    "d970b613": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/load-tests.fud",
+      "at": 11
+    },
+    "3a8a0526": {
+      "source": "Tests",
+      "translation": "Tests",
+      "where": "src/routes/load-tests.fud",
+      "at": 12
+    },
+    "954032e6": {
+      "source": "Probar el load de una página",
+      "translation": "Probar el load de una página",
+      "where": "src/routes/load-tests.fud",
+      "at": 13
+    },
+    "7b81472a": {
+      "source": "Pruebas una lista de libros que sale del servidor, con sus datos de verdad, vacía, cuando falla y con datos que le das tú, y con un dato que llega más tarde.",
+      "translation": "Pruebas una lista de libros que sale del servidor, con sus datos de verdad, vacía, cuando falla y con datos que le das tú, y con un dato que llega más tarde.",
+      "where": "src/routes/load-tests.fud",
+      "at": 14
+    },
+    "9a9d9e30": {
+      "source": "Probar el <0>load</0> de un <1>.fudapi</1> de verdad, con <2>visit</2>.",
+      "translation": "Probar el <0>load</0> de un <1>.fudapi</1> de verdad, con <2>visit</2>.",
+      "where": "src/routes/load-tests.fud",
+      "at": 15
+    },
+    "524be3d5": {
+      "source": "Simular el módulo de datos con <0>vi.mock</0> para probar una lista vacía y un fallo.",
+      "translation": "Simular el módulo de datos con <0>vi.mock</0> para probar una lista vacía y un fallo.",
+      "where": "src/routes/load-tests.fud",
+      "at": 16
+    },
+    "17c22d59": {
+      "source": "Pintar la página con datos dados en el test, sin ejecutar <0>load</0>.",
+      "translation": "Pintar la página con datos dados en el test, sin ejecutar <0>load</0>.",
+      "where": "src/routes/load-tests.fud",
+      "at": 17
+    },
+    "cab9788d": {
+      "source": "Probar un dato <0>later</0> y su <1>@catch</1>.",
+      "translation": "Probar un dato <0>later</0> y su <1>@catch</1>.",
+      "where": "src/routes/load-tests.fud",
+      "at": 18
+    },
+    "57f439a2": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/load-tests.fud",
+      "at": 19
+    },
+    "152049ae": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <1>--server</1>, la página tiene su <2>.fudapi</2>, el contrato con lo que lee del servidor, y el handler que lo cumple. Haz que lea una lista de libros:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <1>--server</1>, la página tiene su <2>.fudapi</2>, el contrato con lo que lee del servidor, y el handler que lo cumple. Haz que lea una lista de libros:",
+      "where": "src/routes/load-tests.fud",
+      "at": 20
+    },
+    "93f32489": {
+      "source": "Los libros salen de un módulo aparte. Hoy es una lista, y mañana será una base de datos:",
+      "translation": "Los libros salen de un módulo aparte. Hoy es una lista, y mañana será una base de datos:",
+      "where": "src/routes/load-tests.fud",
+      "at": 21
+    },
+    "93b17911": {
+      "source": "La CLI dejó un test que comprueba que <0>/books</0> responde 200. Añade otro debajo que mire la lista:",
+      "translation": "La CLI dejó un test que comprueba que <0>/books</0> responde 200. Añade otro debajo que mire la lista:",
+      "where": "src/routes/load-tests.fud",
+      "at": 22
+    },
+    "62964ab9": {
+      "source": "<0>getAllByRole</0> trae todos los elementos con ese rol, y cada <1><li></1> es un <2>listitem</2>. <3>visit</3> ejecuta el <4>load</4> de verdad, con su handler y su módulo de datos, y pinta la página con lo que devuelve. No hay que levantar ningún servidor.",
+      "translation": "<0>getAllByRole</0> trae todos los elementos con ese rol, y cada <1><li></1> es un <2>listitem</2>. <3>visit</3> ejecuta el <4>load</4> de verdad, con su handler y su módulo de datos, y pinta la página con lo que devuelve. No hay que levantar ningún servidor.",
+      "where": "src/routes/load-tests.fud",
+      "at": 23
+    },
+    "48bed49f": {
+      "source": "Para probar la lista vacía o un fallo, se simula el módulo de datos y no el <0>load</0>. Así el handler y el contrato siguen ejecutándose de verdad. Pon esto arriba del fichero de test, debajo de los <1>import</1>:",
+      "translation": "Para probar la lista vacía o un fallo, se simula el módulo de datos y no el <0>load</0>. Así el handler y el contrato siguen ejecutándose de verdad. Pon esto arriba del fichero de test, debajo de los <1>import</1>:",
+      "where": "src/routes/load-tests.fud",
+      "at": 24
+    },
+    "2a94b723": {
+      "source": "<0>vi.mock</0> cambia el módulo en todo el fichero. <1>vi.fn(real.allBooks)</1> sigue llamando a la función de verdad, así que los dos primeros tests no cambian. Cada test que lo necesite cambia una sola respuesta con <2>mockResolvedValueOnce</2> o <3>mockRejectedValueOnce</3>:",
+      "translation": "<0>vi.mock</0> cambia el módulo en todo el fichero. <1>vi.fn(real.allBooks)</1> sigue llamando a la función de verdad, así que los dos primeros tests no cambian. Cada test que lo necesite cambia una sola respuesta con <2>mockResolvedValueOnce</2> o <3>mockRejectedValueOnce</3>:",
+      "where": "src/routes/load-tests.fud",
+      "at": 25
+    },
+    "8696c9e1": {
+      "source": "Cuando <0>load</0> lanza, <1>visit</1> pinta la página de error con su estado, como haría <2>fudic dev</2>.",
+      "translation": "Cuando <0>load</0> lanza, <1>visit</1> pinta la página de error con su estado, como haría <2>fudic dev</2>.",
+      "where": "src/routes/load-tests.fud",
+      "at": 26
+    },
+    "092e2013": {
+      "source": "A veces solo interesa cómo pinta la página unos datos concretos. Con <0>data</0>, <1>visit</1> no ejecuta <2>load</2> y usa lo que le das:",
+      "translation": "A veces solo interesa cómo pinta la página unos datos concretos. Con <0>data</0>, <1>visit</1> no ejecuta <2>load</2> y usa lo que le das:",
+      "where": "src/routes/load-tests.fud",
+      "at": 27
+    },
+    "d4d42fc0": {
+      "source": "<0>mockClear</0> borra la cuenta de llamadas de los tests anteriores. La última línea comprueba que nadie leyó los libros. <1>data</1> tiene el tipo de lo que devuelve el <2>load</2> de <3>/books</3>: con <4>'{' bookz: [] '}'</4>, el editor subraya el error.",
+      "translation": "<0>mockClear</0> borra la cuenta de llamadas de los tests anteriores. La última línea comprueba que nadie leyó los libros. <1>data</1> tiene el tipo de lo que devuelve el <2>load</2> de <3>/books</3>: con <4>'{' bookz: [] '}'</4>, el editor subraya el error.",
+      "where": "src/routes/load-tests.fud",
+      "at": 28
+    },
+    "e3bba152": {
+      "source": "Un dato lento no tiene por qué retrasar la página. Con <0>later</0>, la página sale enseguida y ese dato se pinta cuando llega. Añade a <1>src/server/books.ts</1> un servicio que tarda dos segundos:",
+      "translation": "Un dato lento no tiene por qué retrasar la página. Con <0>later</0>, la página sale enseguida y ese dato se pinta cuando llega. Añade a <1>src/server/books.ts</1> un servicio que tarda dos segundos:",
+      "where": "src/routes/load-tests.fud",
+      "at": 29
+    },
+    "e4195ff0": {
+      "source": "Márcalo <0>later</0> en el contrato, y el handler lo devuelve como promesa, sin <1>await</1>:",
+      "translation": "Márcalo <0>later</0> en el contrato, y el handler lo devuelve como promesa, sin <1>await</1>:",
+      "where": "src/routes/load-tests.fud",
+      "at": 30
+    },
+    "ba684fa8": {
+      "source": "La página lo espera con <0>@await</0>, y <1>@catch</1> pinta otra cosa si falla. Añádelo al final de <2>books.fud</2>:",
+      "translation": "La página lo espera con <0>@await</0>, y <1>@catch</1> pinta otra cosa si falla. Añádelo al final de <2>books.fud</2>:",
+      "where": "src/routes/load-tests.fud",
+      "at": 31
+    },
+    "33b97c89": {
+      "source": "Con <0>npx fudic dev</0>, <1>/books</1> empieza a llegar a la décima de segundo y el best seller, a los dos. En el test no hace falta esperar dos segundos: simula también el servicio en el <2>vi.mock</2> del paso 3, y <3>visit</3> espera a que llegue el dato:",
+      "translation": "Con <0>npx fudic dev</0>, <1>/books</1> empieza a llegar a la décima de segundo y el best seller, a los dos. En el test no hace falta esperar dos segundos: simula también el servicio en el <2>vi.mock</2> del paso 3, y <3>visit</3> espera a que llegue el dato:",
+      "where": "src/routes/load-tests.fud",
+      "at": 32
+    },
+    "4fe2301d": {
+      "source": "El test del paso 4 tiene que dar ahora también el campo nuevo, como valor o como promesa. Cámbialo y añade dos tests al final:",
+      "translation": "El test del paso 4 tiene que dar ahora también el campo nuevo, como valor o como promesa. Cámbialo y añade dos tests al final:",
+      "where": "src/routes/load-tests.fud",
+      "at": 33
+    },
+    "5b756f4e": {
+      "source": "Cuando falla un dato <0>later</0>, la página ya ha salido con un 200: solo cambia ese trozo, que pinta su <1>@catch</1>. Por eso el último test espera un 200 y no un 500, como el de los libros.",
+      "translation": "Cuando falla un dato <0>later</0>, la página ya ha salido con un 200: solo cambia ese trozo, que pinta su <1>@catch</1>. Por eso el último test espera un 200 y no un 500, como el de los libros.",
+      "where": "src/routes/load-tests.fud",
+      "at": 34
+    },
+    "0b934943": {
+      "source": "Los mismos datos con nombre, compartidos con los criterios del <0>.fudspec</0>, se llaman fixture. Lo explica <1>Páginas y flujos</1>.",
+      "translation": "Los mismos datos con nombre, compartidos con los criterios del <0>.fudspec</0>, se llaman fixture. Lo explica <1>Páginas y flujos</1>.",
+      "where": "src/routes/load-tests.fud",
+      "at": 35
+    },
+    "368a091c": {
+      "source": "El proyecto terminado está en <0>la solución de Probar el load de una página, en GitHub</0>.",
+      "translation": "El proyecto terminado está en <0>la solución de Probar el load de una página, en GitHub</0>.",
+      "where": "src/routes/load-tests.fud",
+      "at": 36
+    },
+    "15891ad1": {
+      "source": "Probar una página, su layout y un pipe",
+      "translation": "Probar una página, su layout y un pipe",
+      "where": "src/routes/load-tests.fud",
+      "at": 37
+    },
+    "0e3371f3": {
+      "source": "Probar funciones de servidor y middlewares",
+      "translation": "Probar funciones de servidor y middlewares",
+      "where": "src/routes/load-tests.fud",
+      "at": 38
+    }
+  }
+}

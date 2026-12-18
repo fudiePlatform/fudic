@@ -2,148 +2,171 @@
   "routes/docs/cli/generate/style.fud": {
     "14250652": {
       "source": "<name>",
+      "translation": "<name>",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 13
+      "at": 12
     },
     "43957137": {
       "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "translation": "Overwrites the files that already exist. Without it, if any file exists, it writes none.",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 24
+      "at": 23
     },
     "72137243": {
       "source": "Ejemplos",
+      "translation": "Examples",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 5
     },
-    "76606249": {
-      "source": "fudic g style theme --dry-run\ndry run — nothing written\n  create  src/styles/theme.css\n  modify  fudic.json\n--- fudic.json\n+++ fudic.json\n…\n+  \"baseline\": \"widely\",\n+  \"globalStyles\": '{'\n+    \"theme\": \"src/styles/theme.css\"\n+  '}'\n+'}'",
-      "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 27
-    },
     "070a93d6": {
       "source": "fudic generate style · Fudic",
+      "translation": "fudic generate style · Fudic",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 0
     },
     "2e21edcc": {
       "source": "fudic generate style crea una hoja del proyecto y la añade a globalStyles o a styles de fudic.json. Todas sus opciones.",
+      "translation": "fudic generate style creates a project stylesheet and adds it to globalStyles or styles in fudic.json. All its options.",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 1
     },
     "d3a83c8d": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 2
     },
     "f9fd9b5a": {
       "source": "Argumentos",
+      "translation": "Arguments",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 3
     },
     "62c19f84": {
       "source": "Opciones",
+      "translation": "Options",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 4
     },
     "c1b4b21a": {
       "source": "Lo que escribe",
+      "translation": "What it writes",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 6
     },
     "220e450b": {
       "source": "En la guía",
+      "translation": "In the guide",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 7
     },
     "81e4429f": {
       "source": "fudic generate style",
+      "translation": "fudic generate style",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 8
     },
     "5e0b6620": {
       "source": "Crea la hoja <0><name>.css</0> en <1>src/styles/</1>, junto al resto del CSS del proyecto, y la añade a <2>globalStyles</2> de <3>fudic.json</3>: todos los componentes del proyecto la adoptan, después de las hojas de sus librerías. Con <4>--chosen</4> la añade a <5>styles</5>: solo la adoptan los componentes que la nombran en <6>shadowrootadoptedstylesheets</6>.",
+      "translation": "Creates the <0><name>.css</0> stylesheet in <1>src/styles/</1>, next to the rest of the project''s CSS, and adds it to <2>globalStyles</2> in <3>fudic.json</3>: every component of the project adopts it, after the stylesheets of its libraries. With <4>--chosen</4> it adds it to <5>styles</5> instead: only the components that name it in <6>shadowrootadoptedstylesheets</6> adopt it.",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 9
     },
-    "1830a6cf": {
-      "source": "fudic generate style <name> [--chosen]",
+    "b0def6ee": {
+      "source": "Argumento",
+      "translation": "Argument",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 10
     },
-    "b0def6ee": {
-      "source": "Argumento",
+    "d5238a44": {
+      "source": "Qué es",
+      "translation": "What it is",
       "where": "src/routes/docs/cli/generate/style.fud",
       "at": 11
     },
-    "d5238a44": {
-      "source": "Qué es",
-      "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 12
-    },
     "f3b81fe4": {
       "source": "Letras, dígitos y <0>_</0>, sin guion: <1>theme</1> es <2>src/styles/theme.css</2>.",
+      "translation": "Letters, digits and <0>_</0>, with no hyphen: <1>theme</1> becomes <2>src/styles/theme.css</2>.",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 14
+      "at": 13
     },
     "76cbcb71": {
       "source": "Opción",
+      "translation": "Option",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 15
+      "at": 14
     },
     "ae8f318e": {
       "source": "Qué hace",
+      "translation": "What it does",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 16
+      "at": 15
     },
     "b3564267": {
       "source": "--project <name>",
+      "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 17
+      "at": 16
     },
     "980d01c6": {
       "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
+      "translation": "The app or library to create it in. Defaults to the one you are in.",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 18
+      "at": 17
     },
     "90730a00": {
       "source": "--chosen",
+      "translation": "--chosen",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 19
+      "at": 18
     },
     "22e94396": {
       "source": "La añade a <0>styles</0> y no a <1>globalStyles</1>: la adoptan los componentes que la nombran.",
+      "translation": "Adds it to <0>styles</0> and not to <1>globalStyles</1>: the components that name it adopt it.",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 20
+      "at": 19
     },
     "a37ca613": {
       "source": "--dry-run",
+      "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 21
+      "at": 20
     },
     "09a6b048": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "translation": "Shows what it would create and what it would change, without writing anything.",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 22
+      "at": 21
     },
     "c4b1ba32": {
       "source": "--force",
+      "translation": "--force",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 23
+      "at": 22
     },
     "50f11940": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "The options common to all commands also work: <0>--json</0>, <1>--cwd</1> and <2>--help</2>. They are explained in <3>Options of every command</3>.",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 25
-    },
-    "587426f7": {
-      "source": "fudic g style theme\nfudic g style ui --project ui\nfudic g style panel --chosen",
-      "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 26
+      "at": 24
     },
     "49443f60": {
       "source": "<0>Hojas compartidas</0>: <1>globalStyles</1>, <2>styles</2> y los tokens.",
+      "translation": "<0>Shared stylesheets</0>: <1>globalStyles</1>, <2>styles</2> and the tokens.",
       "where": "src/routes/docs/cli/generate/style.fud",
-      "at": 28
+      "at": 25
+    },
+    "a8132ff7": {
+      "source": "fudic generate rule",
+      "translation": "fudic generate rule",
+      "where": "src/routes/docs/cli/generate/style.fud",
+      "at": 26
+    },
+    "d179d7f2": {
+      "source": "fudic generate snippet",
+      "translation": "fudic generate snippet",
+      "where": "src/routes/docs/cli/generate/style.fud",
+      "at": 27
     }
   }
 }

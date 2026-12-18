@@ -1,0 +1,214 @@
+{
+  "routes/safe-urls.fud": {
+    "a446a1ee": {
+      "source": "URLs en atributos · Tutoriales de Fudic",
+      "translation": "URLs in attributes · Fudic tutorials",
+      "where": "src/routes/safe-urls.fud",
+      "at": 0
+    },
+    "cfd3f0b9": {
+      "source": "Mira cómo la guarda de URLs de Fudic deja inerte un javascript: que llega en una expresión, cuándo no hace falta y cómo dejar pasar un esquema propio con trustedUrl.",
+      "translation": "See how Fudic''s URL guard neutralizes a javascript: URL that arrives in an expression, when it isn''t needed, and how to let a custom scheme through with trustedUrl.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 1
+    },
+    "0fb589c1": {
+      "source": "La guarda de URLs, el prefijo que la hace innecesaria y trustedUrl para un esquema propio.",
+      "translation": "The URL guard, the prefix that makes it unnecessary, and trustedUrl for a custom scheme.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 2
+    },
+    "c572bc9a": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/safe-urls.fud",
+      "at": 3
+    },
+    "479b52d9": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/safe-urls.fud",
+      "at": 4
+    },
+    "e793371f": {
+      "source": "1. Crea la app",
+      "translation": "1. Create the app",
+      "where": "src/routes/safe-urls.fud",
+      "at": 5
+    },
+    "a6dd993d": {
+      "source": "2. Una URL que llega de fuera",
+      "translation": "2. A URL that comes from outside",
+      "where": "src/routes/safe-urls.fud",
+      "at": 6
+    },
+    "8818218e": {
+      "source": "3. Cuando el texto fija el origen",
+      "translation": "3. When the text fixes the destination",
+      "where": "src/routes/safe-urls.fud",
+      "at": 7
+    },
+    "84b97986": {
+      "source": "4. Un esquema propio con trustedUrl",
+      "translation": "4. A custom scheme with trustedUrl",
+      "where": "src/routes/safe-urls.fud",
+      "at": 8
+    },
+    "82820f10": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/safe-urls.fud",
+      "at": 9
+    },
+    "7caf44c9": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/safe-urls.fud",
+      "at": 10
+    },
+    "55d4c54b": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Template syntax",
+      "where": "src/routes/safe-urls.fud",
+      "at": 11
+    },
+    "e40627e6": {
+      "source": "URLs en atributos",
+      "translation": "URLs in attributes",
+      "where": "src/routes/safe-urls.fud",
+      "at": 12
+    },
+    "50f7df33": {
+      "source": "Pintas los enlaces que escriben dos usuarios, uno bueno y otro con un <0>javascript:</0>, y ves qué hace Fudic con cada uno, cuándo no tiene que hacer nada y cómo dejar pasar un enlace a tu propia app.",
+      "translation": "You render the links written by two users, a well-behaved one and one with a <0>javascript:</0> URL, and see what Fudic does with each, when it doesn''t have to do anything, and how to let through a link to your own app.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 13
+    },
+    "80cc9d49": {
+      "source": "Ver cómo la guarda de URLs deja inerte una URL peligrosa que llega en una expresión.",
+      "translation": "See how the URL guard neutralizes a dangerous URL that arrives in an expression.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 14
+    },
+    "e3bdbdaa": {
+      "source": "Saber cuándo el propio texto del atributo hace innecesaria la guarda.",
+      "translation": "Know when the attribute''s own text makes the guard unnecessary.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 15
+    },
+    "f9c22009": {
+      "source": "Dejar pasar un esquema propio, como <0>myapp:</0>, con <1>trustedUrl</1>.",
+      "translation": "Let a custom scheme through, like <0>myapp:</0>, with <1>trustedUrl</1>.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 16
+    },
+    "67e9757a": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 17
+    },
+    "1cb13248": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. Open <1>http://localhost:5173/</1> and keep the terminal in view. If this is your first time, <2>Your first app</2> walks through each command.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 18
+    },
+    "93a6a86f": {
+      "source": "Imagina que cada usuario escribe la dirección de su web en su perfil. Ana pone una normal; Luis, una que ejecuta código al pulsarla. Sustituye la página de inicio por esta:",
+      "translation": "Imagine that each user enters their website address in their profile. Ana enters a normal one; Luis enters one that runs code when clicked. Replace the home page with this one:",
+      "where": "src/routes/safe-urls.fud",
+      "at": 19
+    },
+    "9338f708": {
+      "source": "Los dos enlaces se ven iguales, pero en el código fuente (Ctrl+U) no lo son:",
+      "translation": "The two links look the same, but in the page source (Ctrl+U) they aren''t:",
+      "where": "src/routes/safe-urls.fud",
+      "at": 20
+    },
+    "2dfc5bec": {
+      "source": "<0>Un <1>href</1> que sale entero de una expresión pasa por la guarda de URLs</0> antes de escribirse, igual en el servidor que en el navegador. No tienes que llamarla.",
+      "translation": "<0>An <1>href</1> that comes entirely from an expression goes through the URL guard</0> before it is written, the same on the server and in the browser. You don''t have to call it.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 21
+    },
+    "4e4a09d6": {
+      "source": "<0>Pasan</0> <1>http:</1>, <2>https:</2>, <3>mailto:</3>, <4>tel:</4> y las URLs relativas. <5>No pasan</5> <6>javascript:</6>, ni otro esquema, ni una URL que empieza por <7>//</7>, que lleva a otro sitio.",
+      "translation": "<0>Allowed:</0> <1>http:</1>, <2>https:</2>, <3>mailto:</3>, <4>tel:</4> and relative URLs. <5>Blocked:</5> <6>javascript:</6>, any other scheme, and a URL that starts with <7>//</7>, which leads to another site.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 22
+    },
+    "7cfccbd9": {
+      "source": "<0>Lo que no pasa se cambia por <1>about:blank</1></0>, una página en blanco. Pulsar el enlace de Luis no ejecuta nada.",
+      "translation": "<0>Whatever is blocked is replaced with <1>about:blank</1></0>, a blank page. Clicking Luis''s link runs nothing.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 23
+    },
+    "e7a8657c": {
+      "source": "Un <0>javascript:</0> escrito a mano en el atributo, <1>href=\"javascript:…\"</1>, ni siquiera compila: la terminal da el error <2>FUD0915</2>.",
+      "translation": "A <0>javascript:</0> URL written by hand in the attribute, <1>href=\"javascript:…\"</1>, doesn''t even compile: the terminal gives the error <2>FUD0915</2>.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 24
+    },
+    "24028a80": {
+      "source": "Ahora el enlace al perfil de Luis, con su nombre de usuario dentro de la ruta. Usa el mismo valor peligroso, para ver qué pasa. Añade al final:",
+      "translation": "Now the link to Luis''s profile, with his username inside the path. It uses the same dangerous value, so you can see what happens. Add this at the end:",
+      "where": "src/routes/safe-urls.fud",
+      "at": 25
+    },
+    "8cd618f1": {
+      "source": "Aquí la guarda no interviene, y no hace falta. El texto fijo, <0>/users/</0>, ya decide que el enlace va a una ruta de tu sitio: lo que venga detrás es parte de la ruta, y no hay nada que ejecutar. Lo mismo vale para un texto que empieza por <1>#</1>, <2>?</2>, <3>./</3> o por un esquema seguro como <4>https://example.com/</4>.",
+      "translation": "Here the guard doesn''t step in, and it doesn''t need to. The fixed text, <0>/users/</0>, already decides that the link goes to a path on your site: whatever follows is part of the path, and there is nothing to run. The same goes for text that starts with <1>#</1>, <2>?</2>, <3>./</3> or a safe scheme like <4>https://example.com/</4>.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 26
+    },
+    "6765ec05": {
+      "source": "Tu app tiene una versión de escritorio que se abre con enlaces <0>myapp:</0>. Añade uno al <1>@code</1>, debajo de <2>evil</2>:",
+      "translation": "Your app has a desktop version that opens with <0>myapp:</0> links. Add one to the <1>@code</1>, below <2>evil</2>:",
+      "where": "src/routes/safe-urls.fud",
+      "at": 27
+    },
+    "a062e9f7": {
+      "source": "Y el enlace, al final de la página:",
+      "translation": "And the link, at the end of the page:",
+      "where": "src/routes/safe-urls.fud",
+      "at": 28
+    },
+    "36be4eaf": {
+      "source": "La guarda no conoce <0>myapp:</0> y lo trata como cualquier esquema desconocido. Si la URL es tuya y la avalas, márcala con <1>trustedUrl</1>, de <2>@fudic/dom</2>:",
+      "translation": "The guard doesn''t know <0>myapp:</0> and treats it like any unknown scheme. If the URL is yours and you vouch for it, mark it with <1>trustedUrl</1>, from <2>@fudic/dom</2>:",
+      "where": "src/routes/safe-urls.fud",
+      "at": 29
+    },
+    "284ca2d6": {
+      "source": "La marca va en el valor, en el <0>@code</0>, donde la ve quien revisa el código. Ningún dato que llegue de fuera la lleva, así que la URL que escriba un usuario sigue pasando por la guarda.",
+      "translation": "The mark goes on the value, in the <0>@code</0>, where whoever reviews the code can see it. No data that arrives from outside carries it, so a URL that a user writes still goes through the guard.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 30
+    },
+    "264dcde0": {
+      "source": "Las URLs en atributos están en <0>Atributos y propiedades</0>, y la guarda completa, con <1>srcset</1> y las imágenes en <2>data:</2>, en <3>@fudic/dom</3>.",
+      "translation": "URLs in attributes are covered in <0>Attributes and properties</0>, and the full guard, including <1>srcset</1> and images in <2>data:</2>, in <3>@fudic/dom</3>.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 31
+    },
+    "cccecd58": {
+      "source": "El proyecto terminado está en <0>la solución de URLs en atributos, en GitHub</0>. Compara tu <1>index.fud</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to URLs in attributes on GitHub</0>. Compare your <1>index.fud</1> with the one in the solution.",
+      "where": "src/routes/safe-urls.fud",
+      "at": 32
+    },
+    "3183541e": {
+      "source": "Esperar datos con @await",
+      "translation": "Waiting for data with @await",
+      "where": "src/routes/safe-urls.fud",
+      "at": 33
+    },
+    "3e0a2c31": {
+      "source": "Responder a un clic",
+      "translation": "Responding to a click",
+      "where": "src/routes/safe-urls.fud",
+      "at": 34
+    }
+  }
+}

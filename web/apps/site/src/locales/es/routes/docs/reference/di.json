@@ -72,167 +72,119 @@
       "where": "src/routes/docs/reference/di.fud",
       "at": 11
     },
-    "cd9652d7": {
-      "source": "import '{' Service, inject, provide, token, publish '}' from \"@fudic/di\";",
-      "translation": "import '{' Service, inject, provide, token, publish '}' from \"@fudic/di\";",
-      "where": "src/routes/docs/reference/di.fud",
-      "at": 12
-    },
-    "ce146153": {
-      "source": "Service<T extends abstract new () => unknown>(target: T): T",
-      "translation": "Service<T extends abstract new () => unknown>(target: T): T",
-      "where": "src/routes/docs/reference/di.fud",
-      "at": 13
-    },
     "8d46f426": {
       "source": "Registra una clase en la raíz, con una instancia por contenedor raíz. Devuelve la clase tal cual. Es un decorador de clase estándar, pero las herramientas aún no lo transforman, así que se llama debajo de la clase. El constructor de la clase no recibe argumentos: lo que necesita lo pide con <0>inject</0> en sus campos.",
       "translation": "Registra una clase en la raíz, con una instancia por contenedor raíz. Devuelve la clase tal cual. Es un decorador de clase estándar, pero las herramientas aún no lo transforman, así que se llama debajo de la clase. El constructor de la clase no recibe argumentos: lo que necesita lo pide con <0>inject</0> en sus campos.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 14
-    },
-    "c7ecd415": {
-      "source": "export class Cart '{'\n  private readonly log = inject(Logger);\n  …\n'}'\nService(Cart);",
-      "translation": "export class Cart '{'\n  private readonly log = inject(Logger);\n  …\n'}'\nService(Cart);",
-      "where": "src/routes/docs/reference/di.fud",
-      "at": 15
-    },
-    "274490ae": {
-      "source": "inject<T>(provider: Provider<T>): T\ninject<T>(provider: Provider<T>, options: '{' optional: true '}'): T | undefined",
-      "translation": "inject<T>(provider: Provider<T>): T\ninject<T>(provider: Provider<T>, options: '{' optional: true '}'): T | undefined",
-      "where": "src/routes/docs/reference/di.fud",
-      "at": 16
+      "at": 12
     },
     "23cab649": {
       "source": "Pide una clase o un token. Guía: <0>Inyección de dependencias</0>.",
       "translation": "Pide una clase o un token. Guía: <0>Inyección de dependencias</0>.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 17
+      "at": 13
     },
     "3db0b52d": {
       "source": "<0>Dónde se puede llamar</0>: en el <1>@code</1> de un <2>.fud</2>, en los campos y el constructor de un servicio, y en un handler del servidor, donde resuelve con el contenedor de la petición.",
       "translation": "<0>Dónde se puede llamar</0>: en el <1>@code</1> de un <2>.fud</2>, en los campos y el constructor de un servicio, y en un handler del servidor, donde resuelve con el contenedor de la petición.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 18
+      "at": 14
     },
     "9921fc7a": {
       "source": "<0>El orden</0>: primero, el componente más cercano por encima que lo provee con <1>provide</1>; si no hay, la raíz (<2>Service</2> o <3>provide</3> en un módulo); y si es un token, lo que publicó el servidor con <4>publish</4>.",
       "translation": "<0>El orden</0>: primero, el componente más cercano por encima que lo provee con <1>provide</1>; si no hay, la raíz (<2>Service</2> o <3>provide</3> en un módulo); y si es un token, lo que publicó el servidor con <4>publish</4>.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 19
+      "at": 15
     },
     "2ccc2ae7": {
       "source": "<0>Si no lo encuentra</0>, lanza <1>no registration for <name></1>; con <2>'{' optional: true '}'</2>, devuelve <3>undefined</3>.",
       "translation": "<0>Si no lo encuentra</0>, lanza <1>no registration for <name></1>; con <2>'{' optional: true '}'</2>, devuelve <3>undefined</3>.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 20
+      "at": 16
     },
     "a09b0a58": {
       "source": "<0>Un ciclo</0> (<1>A</1> pide <2>B</2> y <3>B</3> pide <4>A</4>) lanza un error con la cadena.",
       "translation": "<0>Un ciclo</0> (<1>A</1> pide <2>B</2> y <3>B</3> pide <4>A</4>) lanza un error con la cadena.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 21
+      "at": 17
     },
     "9081be42": {
       "source": "Un componente que usa <0>inject</0> se hidrata.",
       "translation": "Un componente que usa <0>inject</0> se hidrata.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 22
-    },
-    "5cd4baad": {
-      "source": "provide<T>(provider: Provider<T>, factory: () => T, options?: '{' transient?: true '}'): void",
-      "translation": "provide<T>(provider: Provider<T>, factory: () => T, options?: '{' transient?: true '}'): void",
-      "where": "src/routes/docs/reference/di.fud",
-      "at": 23
+      "at": 18
     },
     "96c0ca38": {
       "source": "Registra cómo se construye algo. Guía: <0>Proveedores</0>.",
       "translation": "Registra cómo se construye algo. Guía: <0>Proveedores</0>.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 24
+      "at": 19
     },
     "4c7093ca": {
       "source": "<0>En un módulo <1>.ts</1></0>, en la raíz, como <2>Service</2> pero con su fábrica.",
       "translation": "<0>En un módulo <1>.ts</1></0>, en la raíz, como <2>Service</2> pero con su fábrica.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 25
+      "at": 20
     },
     "e467e3bd": {
       "source": "<0>En el <1>@code</1> de un componente</0>, para ese componente y todo lo que tiene dentro. Proveer no obliga a hidratar ese componente.",
       "translation": "<0>En el <1>@code</1> de un componente</0>, para ese componente y todo lo que tiene dentro. Proveer no obliga a hidratar ese componente.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 26
+      "at": 21
     },
     "bf66031e": {
       "source": "<0><1>transient</1></0>: una instancia nueva cada vez que se pide. Por defecto, una por contenedor.",
       "translation": "<0><1>transient</1></0>: una instancia nueva cada vez que se pide. Por defecto, una por contenedor.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 27
-    },
-    "5762c53d": {
-      "source": "@code '{'\n  import '{' provide '}' from \"@fudic/di\";\n  import '{' Cart '}' from \"../services/cart\";\n\n  provide(Cart, () => new Cart());\n'}'",
-      "translation": "@code '{'\n  import '{' provide '}' from \"@fudic/di\";\n  import '{' Cart '}' from \"../services/cart\";\n\n  provide(Cart, () => new Cart());\n'}'",
-      "where": "src/routes/docs/reference/di.fud",
-      "at": 28
-    },
-    "f0baefbf": {
-      "source": "token<T>(name: string): Token<T>",
-      "translation": "token<T>(name: string): Token<T>",
-      "where": "src/routes/docs/reference/di.fud",
-      "at": 29
+      "at": 22
     },
     "380c5fcf": {
       "source": "Una clave tipada para algo que no es una clase: una configuración, una lista. El nombre tiene que ser único en la ruta, porque es la clave con la que viaja lo publicado.",
       "translation": "Una clave tipada para algo que no es una clase: una configuración, una lista. El nombre tiene que ser único en la ruta, porque es la clave con la que viaja lo publicado.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 30
-    },
-    "77d5c5c7": {
-      "source": "export const LINES = token<readonly string[]>(\"lines\");",
-      "translation": "export const LINES = token<readonly string[]>(\"lines\");",
-      "where": "src/routes/docs/reference/di.fud",
-      "at": 31
-    },
-    "87a452fb": {
-      "source": "publish<T>(token: Token<T>, value: T): void",
-      "translation": "publish<T>(token: Token<T>, value: T): void",
-      "where": "src/routes/docs/reference/di.fud",
-      "at": 32
+      "at": 23
     },
     "a2bf4878": {
       "source": "Deja un valor para el navegador. Se llama en el servidor, durante una petición. El valor viaja con la página y los dos lados construyen sus servicios a partir de él. Viajan valores, nunca instancias. Fuera de una petición, lanza un error. Guía: <0>En el servidor</0>.",
       "translation": "Deja un valor para el navegador. Se llama en el servidor, durante una petición. El valor viaja con la página y los dos lados construyen sus servicios a partir de él. Viajan valores, nunca instancias. Fuera de una petición, lanza un error. Guía: <0>En el servidor</0>.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 33
-    },
-    "a7fe39b0": {
-      "source": "load.handle(async () => '{'\n  const lines = await readLines();\n  publish(LINES, lines);\n  return '{' … '}';\n'}');",
-      "translation": "load.handle(async () => '{'\n  const lines = await readLines();\n  publish(LINES, lines);\n  return '{' … '}';\n'}');",
-      "where": "src/routes/docs/reference/di.fud",
-      "at": 34
+      "at": 24
     },
     "ddcb8c18": {
       "source": "<0>Los tipos</0>: <1>Token<T></1> es <2>'{' name: string '}'</2>; <3>Provider<T></3>, una clase o un token; <4>InjectOptions</4> y <5>ProvideOptions</5>, las opciones de arriba.",
       "translation": "<0>Los tipos</0>: <1>Token<T></1> es <2>'{' name: string '}'</2>; <3>Provider<T></3>, una clase o un token; <4>InjectOptions</4> y <5>ProvideOptions</5>, las opciones de arriba.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 35
+      "at": 25
     },
     "d5970c74": {
       "source": "<0>En los tests</0>, un servicio se cambia con <1>providers</1> en <2>mount</2> y <3>visit</3> (<4><5>@fudic/testing</5></4>), o con el grupo <6>services</6> de una fixture.",
       "translation": "<0>En los tests</0>, un servicio se cambia con <1>providers</1> en <2>mount</2> y <3>visit</3> (<4><5>@fudic/testing</5></4>), o con el grupo <6>services</6> de una fixture.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 36
+      "at": 26
     },
     "4d925c8a": {
       "source": "<0>Los diagnósticos</0>: <1><2>FUD0680</2></1>, se inyecta una clase que nadie registra; <3><4>FUD0684</4></3>, el mismo proveedor dos veces en un <5>@code</5>.",
       "translation": "<0>Los diagnósticos</0>: <1><2>FUD0680</2></1>, se inyecta una clase que nadie registra; <3><4>FUD0684</4></3>, el mismo proveedor dos veces en un <5>@code</5>.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 37
+      "at": 27
     },
     "d7922f17": {
       "source": "<0><1>createRoot</1>, <2>createChild</2>, <3>destroy</3>, <4>injectFrom</4>, <5>provideIn</5>, <6>publishIn</6>, <7>seedOf</7> y <8>setAmbient</8></0> los usan el compilador y el servidor. El compilador convierte cada <9>inject</9> y <10>provide</10> de un <11>@code</11> en una de ellas.",
       "translation": "<0><1>createRoot</1>, <2>createChild</2>, <3>destroy</3>, <4>injectFrom</4>, <5>provideIn</5>, <6>publishIn</6>, <7>seedOf</7> y <8>setAmbient</8></0> los usan el compilador y el servidor. El compilador convierte cada <9>inject</9> y <10>provide</10> de un <11>@code</11> en una de ellas.",
       "where": "src/routes/docs/reference/di.fud",
-      "at": 38
+      "at": 28
+    },
+    "6e081673": {
+      "source": "@fudic/forms",
+      "translation": "@fudic/forms",
+      "where": "src/routes/docs/reference/di.fud",
+      "at": 29
+    },
+    "c53840de": {
+      "source": "@fudic/i18n",
+      "translation": "@fudic/i18n",
+      "where": "src/routes/docs/reference/di.fud",
+      "at": 30
     }
   }
 }

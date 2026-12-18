@@ -2,203 +2,219 @@
   "routes/docs/template-syntax/attributes-and-properties.fud": {
     "48863674": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 3
     },
     "65085074": {
       "source": "Si la expresión da un texto o un número, el atributo lleva ese valor. Si da <0>true</0>, el atributo se escribe vacío; si da <1>false</1> o <2>null</2>, se quita. Es lo que esperan los <3>atributos booleanos</3> como <4>disabled</4>.",
+      "translation": "If the expression gives a string or a number, the attribute takes that value. If it gives <0>true</0>, the attribute is written empty; if it gives <1>false</1> or <2>null</2>, it is removed. This is what <3>boolean attributes</3> such as <4>disabled</4> expect.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 14
+      "at": 13
     },
     "98620982": {
       "source": "Atributos",
+      "translation": "Attributes",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 4
     },
     "b398f68a": {
       "source": "Atributos y propiedades · Fudic",
+      "translation": "Attributes and properties · Fudic",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 0
     },
     "019fe896": {
       "source": "Atributos y propiedades en Fudic: atributos con expresión, clases, estilos en línea, propiedades del DOM, props de un componente, spread y resto.",
+      "translation": "Attributes and properties in Fudic: attributes with an expression, classes, inline styles, DOM properties, component props, spread and rest.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 1
     },
     "933e7ea8": {
       "source": "Atributos, clases, propiedades del DOM, props, spread y resto en Fudic.",
+      "translation": "Attributes, classes, DOM properties, props, spread and rest in Fudic.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 2
     },
     "94b5e83f": {
       "source": "Clases",
+      "translation": "Classes",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 5
     },
     "de415aaf": {
       "source": "Estilos en línea",
+      "translation": "Inline styles",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 6
     },
     "75b39102": {
       "source": "Propiedades y props: el punto",
+      "translation": "Properties and props: the dot",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 7
     },
     "4d2c0084": {
       "source": "Spread y resto",
+      "translation": "Spread and rest",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 8
     },
     "457ed978": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 9
     },
     "ad03bc7a": {
       "source": "Atributos y propiedades",
+      "translation": "Attributes and properties",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 10
     },
     "f1680acb": {
       "source": "El estándar distingue dos cosas: el <0>atributo</0>, que está en el HTML (<1><input value=\"hello\"></1>), y la <2>propiedad</2>, que está en el objeto del DOM (<3>input.value</3>). En Fudic, la diferencia se escribe con un punto.",
+      "translation": "The standard distinguishes two things: the <0>attribute</0>, which lives in the HTML (<1><input value=\"hello\"></1>), and the <2>property</2>, which lives on the DOM object (<3>input.value</3>). In Fudic, you write the difference with a dot.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 11
     },
     "bfb0c2a9": {
       "source": "Un atributo toma su valor de una expresión con <0>@</0>. Si el valor mezcla texto y expresión, va entre comillas:",
+      "translation": "An attribute takes its value from an expression with <0>@</0>. If the value mixes text and an expression, put it in quotes:",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
       "at": 12
     },
-    "6c08c8fc": {
-      "source": "<img src=@photo.url alt=@photo.caption>\n<a href=\"/blog/@post.slug\">@post.title</a>\n<button disabled=@saving()>Save</button>",
-      "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 13
-    },
     "b62ae2a8": {
       "source": "Un <0>href</0> o un <1>src</1> que viene de una expresión no puede usar <2>javascript:</2>: Fudic lo sustituye por una URL inerte.",
+      "translation": "An <0>href</0> or <1>src</1> that comes from an expression cannot use <2>javascript:</2>: Fudic replaces it with an inert URL.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 15
+      "at": 14
     },
     "fdf434dc": {
       "source": "Un <0>style</0> fijo funciona como en cualquier HTML, pero no admite expresiones (<1><2>FUD0915</2></1>). Lo que cambia con el estado va con <3>class:</3> o con <4><5>style:</5></4>.",
+      "translation": "A fixed <0>style</0> works as in any HTML, but it does not accept expressions (<1><2>FUD0915</2></1>). Whatever changes with the state goes with <3>class:</3> or <4><5>style:</5></4>.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 16
+      "at": 15
     },
     "27dc763c": {
       "source": "Para encender o apagar una clase se usa <0>class:name=@condition</0>:",
+      "translation": "To switch a class on or off, use <0>class:name=@condition</0>:",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 17
-    },
-    "3c775061": {
-      "source": "<li class=\"item\" class:done=@task.done>@task.title</li>",
-      "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 18
+      "at": 16
     },
     "4b98bd25": {
       "source": "Fudic solo toca las clases que escribe él: las que añada otro código se respetan.",
+      "translation": "Fudic only touches the classes it writes itself: classes added by other code are left alone.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 19
+      "at": 17
     },
     "2b8d9372": {
       "source": "<0>class:</0> va en los elementos de dentro del componente, no en su tag. Para dar estilo al propio componente, usa un atributo y <1><2>:host()</2></1>.",
+      "translation": "<0>class:</0> goes on the elements inside the component, not on its tag. To style the component itself, use an attribute and <1><2>:host()</2></1>.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 20
+      "at": 18
     },
     "141db134": {
       "source": "Una propiedad de CSS que cambia con el estado se escribe con <0>style:propiedad=@valor</0>:",
+      "translation": "A CSS property that changes with the state is written with <0>style:property=@value</0>:",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 21
-    },
-    "6e0c212c": {
-      "source": "<li class=\"task\" style:color=@color>@task.title</li>",
-      "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 22
+      "at": 19
     },
     "6dc3d0a2": {
       "source": "En el servidor sale dentro del atributo <0>style</0>, detrás de lo que tenga escrito a mano, y en el navegador se cambia con <1>style.setProperty</1>. Con <2>null</2>, <3>undefined</3> o <4>false</4>, la propiedad se quita. Un valor con <5>url(…)</5>, <6>;</6> o llaves no se escribe, porque colaría otra regla o cargaría algo de fuera.",
+      "translation": "On the server it comes out inside the <0>style</0> attribute, after whatever you wrote by hand, and in the browser it changes through <1>style.setProperty</1>. With <2>null</2>, <3>undefined</3> or <4>false</4>, the property is removed. A value with <5>url(…)</5>, <6>;</6> or braces is not written, because it would sneak in another rule or load something from outside.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 23
+      "at": 20
     },
     "4218b334": {
       "source": "Un atributo <0>style=\"…\"</0> necesita <1>style-src-attr ''unsafe-inline''</1> en la CSP, que la plantilla de <2>page.headers</2> ya trae (<3>La CSP</3>). Si el estilo es de una clase de casos, <4>class:</4> es más limpio.",
+      "translation": "A <0>style=\"…\"</0> attribute needs <1>style-src-attr ''unsafe-inline''</1> in the CSP, which the <2>page.headers</2> template already includes (<3>The CSP</3>). If the style belongs to a class of cases, <4>class:</4> is cleaner.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 24
+      "at": 21
     },
     "ea9f5ef1": {
       "source": "Un punto delante del nombre significa dos cosas, según el elemento:",
+      "translation": "A dot before the name means one of two things, depending on the element:",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 25
+      "at": 22
     },
     "671d6ca5": {
       "source": "<0>En un elemento nativo</0>, asigna una propiedad del DOM: <1><input type=\"checkbox\" .indeterminate=@partial()></1>. Una propiedad no está en el HTML, así que no se asigna hasta que el componente se hidrata en el navegador. Para que algo se vea desde el principio, usa el atributo.",
+      "translation": "<0>On a native element</0>, it sets a DOM property: <1><input type=\"checkbox\" .indeterminate=@partial()></1>. A property is not in the HTML, so it is not set until the component hydrates in the browser. For something to show from the start, use the attribute.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 26
+      "at": 23
     },
     "b3033748": {
       "source": "<0>En un componente</0>, pasa una de sus props (<1>Componentes</1>). El servidor ya pinta el componente con ella.",
+      "translation": "<0>On a component</0>, it passes one of its props (<1>Components</1>). The server already renders the component with it.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 27
-    },
-    "a836ac04": {
-      "source": "<myapp-alert .text=\"Saved\"></myapp-alert>      @* a string *@\n<myapp-pager .page=3 .loop=true></myapp-pager>  @* a number, a boolean *@\n<myapp-alert .text=@message></myapp-alert>     @* an expression *@",
-      "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 28
+      "at": 24
     },
     "e3b665b0": {
       "source": "Las comillas siempre son texto: <0>.page=\"3\"</0> es el string <1>\"3\"</1>.",
+      "translation": "Quotes always mean text: <0>.page=\"3\"</0> is the string <1>\"3\"</1>.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 29
+      "at": 25
     },
     "0b9ebed5": {
       "source": "En un formulario, <0>control=@form.field</0> enlaza el campo con su modelo, con validación (<1>Enlazar la vista</1>).",
+      "translation": "In a form, <0>control=@form.field</0> binds the field to its model, with validation (<1>Binding the view</1>).",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 30
+      "at": 26
     },
     "04ff8f28": {
       "source": "Si vienes de React, ya lo conoces: es el <0>'{'...props'}'</0> de JSX.",
+      "translation": "If you come from React, you already know it: it is JSX's <0>'{'...props'}'</0>.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 31
+      "at": 27
     },
     "8adf641f": {
       "source": "<0>Spread</0> pasa un objeto entero a un componente. Solo llegan las claves que el componente declara, y una prop escrita en el tag gana:",
+      "translation": "<0>Spread</0> passes a whole object to a component. Only the keys the component declares get through, and a prop written on the tag wins:",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 32
-    },
-    "f24f8eab": {
-      "source": "<myapp-product ...product .badge=\"Sale\"></myapp-product>",
-      "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 33
+      "at": 28
     },
     "9da061a1": {
       "source": "<0>Resto</0> recoge las props que no nombras, para pasarlas a otro elemento:",
+      "translation": "<0>Rest</0> collects the props you do not name, so you can pass them to another element:",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 34
-    },
-    "e2994f24": {
-      "source": "@code '{'\n  const '{' label, ...rest '}' = props<'{'\n    label: string;\n    placeholder?: string;\n    required?: boolean;\n  '}'>();\n'}'\n\n<myapp-field>\n  <template shadowrootmode=\"open\">\n    <label>@label <input ...rest></label>\n  </template>\n</myapp-field>",
-      "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 35
+      "at": 29
     },
     "3b5abe69": {
       "source": "<0><myapp-field .label=\"Name\" .required=true></0> pinta <1><input required></1>. En un elemento nativo, cada clave se escribe como un atributo; en un componente, como una prop.",
+      "translation": "<0><myapp-field .label=\"Name\" .required=true></0> renders <1><input required></1>. On a native element, each key is written as an attribute; on a component, as a prop.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 36
+      "at": 30
     },
     "7fcaf773": {
       "source": "Un resto se puede leer (<0>@rest.placeholder</0>), pasar a un tag o desestructurar otra vez. Lo que no se puede es recorrerlo (<1><2>FUD1147</2></1>), porque en otros lenguajes de servidor un objeto no se recorre como en JavaScript.",
+      "translation": "You can read a rest object (<0>@rest.placeholder</0>), pass it to a tag or destructure it again. What you cannot do is loop over it (<1><2>FUD1147</2></1>), because in other server languages an object is not iterated the way it is in JavaScript.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 37
+      "at": 31
     },
     "6350e741": {
       "source": "<0>Atributos de contenido frente a atributos IDL</0>: la diferencia entre atributo y propiedad.",
+      "translation": "<0>Content versus IDL attributes</0>: the difference between an attribute and a property.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 38
+      "at": 32
     },
     "a4d6dfaa": {
       "source": "<0><1>Element.classList</1></0>: encender y apagar clases sin tocar las demás.",
+      "translation": "<0><1>Element.classList</1></0>: switch classes on and off without touching the others.",
       "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
-      "at": 39
+      "at": 33
+    },
+    "451a109b": {
+      "source": "@await",
+      "translation": "@await",
+      "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
+      "at": 34
+    },
+    "71e1f4e4": {
+      "source": "Eventos",
+      "translation": "Events",
+      "where": "src/routes/docs/template-syntax/attributes-and-properties.fud",
+      "at": 35
     }
   }
 }

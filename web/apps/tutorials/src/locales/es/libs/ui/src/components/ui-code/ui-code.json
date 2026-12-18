@@ -1,0 +1,22 @@
+{
+  "ui-code": {
+    "2ef6c8f5": {
+      "source": "Copiado",
+      "translation": "Copiado",
+      "where": "../../libs/ui/src/components/ui-code/ui-code.fud",
+      "at": 0
+    },
+    "7a5b0d77": {
+      "source": "Copiar",
+      "translation": "Copiar",
+      "where": "../../libs/ui/src/components/ui-code/ui-code.fud",
+      "at": 1
+    },
+    "bc1affdb": {
+      "source": "Código copiado",
+      "translation": "Código copiado",
+      "where": "../../libs/ui/src/components/ui-code/ui-code.fud",
+      "at": 2
+    }
+  }
+}

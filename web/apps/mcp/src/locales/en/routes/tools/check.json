@@ -1,0 +1,130 @@
+{
+  "routes/tools/check.fud": {
+    "acc58aa5": {
+      "source": "fudic_check · Fudic",
+      "translation": "fudic_check · Fudic",
+      "where": "src/routes/tools/check.fud",
+      "at": 0
+    },
+    "1f686952": {
+      "source": "fudic_check, la herramienta del MCP de Fudic: lo que diría el build, sin construir. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_check, a tool of the Fudic MCP: what the build would say, without building. Its arguments and a real call with its response.",
+      "where": "src/routes/tools/check.fud",
+      "at": 1
+    },
+    "d6b2dcbe": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/tools/check.fud",
+      "at": 2
+    },
+    "0975fda3": {
+      "source": "Argumentos",
+      "translation": "Arguments",
+      "where": "src/routes/tools/check.fud",
+      "at": 3
+    },
+    "72febb23": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/tools/check.fud",
+      "at": 4
+    },
+    "e5641261": {
+      "source": "fudic_check",
+      "translation": "fudic_check",
+      "where": "src/routes/tools/check.fud",
+      "at": 5
+    },
+    "26deebd4": {
+      "source": "<0>fudic_check</0> comprueba el proyecto entero como lo haría el build, sin construir: los <1>.fud</1>, el TypeScript, los <2>.fudapi</2>, los <3>.fudspec</3> y los <4>.headers</4>. Cada diagnóstico lleva su <5>file:line:column</5> y la línea en la que está.",
+      "translation": "<0>fudic_check</0> checks the whole project the way the build would, without building: the <1>.fud</1> files, the TypeScript, the <2>.fudapi</2> files, the <3>.fudspec</3> files and the <4>.headers</4> files. Each diagnostic carries its <5>file:line:column</5> and the line it is on.",
+      "where": "src/routes/tools/check.fud",
+      "at": 6
+    },
+    "fa67aae2": {
+      "source": "Argumento",
+      "translation": "Argument",
+      "where": "src/routes/tools/check.fud",
+      "at": 7
+    },
+    "a9b463aa": {
+      "source": "Tipo",
+      "translation": "Type",
+      "where": "src/routes/tools/check.fud",
+      "at": 8
+    },
+    "35286c85": {
+      "source": "Qué es",
+      "translation": "What it is",
+      "where": "src/routes/tools/check.fud",
+      "at": 9
+    },
+    "0c172a92": {
+      "source": "paths",
+      "translation": "paths",
+      "where": "src/routes/tools/check.fud",
+      "at": 10
+    },
+    "77e7805d": {
+      "source": "opcional",
+      "translation": "optional",
+      "where": "src/routes/tools/check.fud",
+      "at": 11
+    },
+    "9b191d22": {
+      "source": "lista",
+      "translation": "list",
+      "where": "src/routes/tools/check.fud",
+      "at": 12
+    },
+    "98b2530d": {
+      "source": "Ficheros o carpetas de los que listar los diagnósticos. Siempre se comprueba el proyecto entero.",
+      "translation": "Files or folders to list the diagnostics of. The whole project is always checked.",
+      "where": "src/routes/tools/check.fud",
+      "at": 13
+    },
+    "3ee20243": {
+      "source": "limit",
+      "translation": "limit",
+      "where": "src/routes/tools/check.fud",
+      "at": 14
+    },
+    "73cba188": {
+      "source": "entero",
+      "translation": "integer",
+      "where": "src/routes/tools/check.fud",
+      "at": 15
+    },
+    "befbeebd": {
+      "source": "Cuántos diagnósticos listar como mucho. El resumen los cuenta todos. Por defecto, <0>20</0>.",
+      "translation": "The most diagnostics to list. The summary counts them all. <0>20</0> by default.",
+      "where": "src/routes/tools/check.fud",
+      "at": 16
+    },
+    "8c88efc3": {
+      "source": "Con una función <0>get</0> que recibe un tipo entero, que no cabe en una URL:",
+      "translation": "With a <0>get</0> function that takes a whole type, which can't fit in a URL:",
+      "where": "src/routes/tools/check.fud",
+      "at": 17
+    },
+    "036c0a75": {
+      "source": "Un código de Fudic se explica una sola vez, en <0>codes</0>: su título, por qué pasa y cómo se arregla. Un código <1>TS</1> es el mensaje de TypeScript, en su posición dentro del <2>.fud</2>.",
+      "translation": "A Fudic code is explained once, in <0>codes</0>: its title, why it happens and how to fix it. A <1>TS</1> code is the TypeScript message, at its position inside the <2>.fud</2>.",
+      "where": "src/routes/tools/check.fud",
+      "at": 18
+    },
+    "2bb585da": {
+      "source": "fudic_add",
+      "translation": "fudic_add",
+      "where": "src/routes/tools/check.fud",
+      "at": 19
+    },
+    "6a868df8": {
+      "source": "fudic_fix",
+      "translation": "fudic_fix",
+      "where": "src/routes/tools/check.fud",
+      "at": 20
+    }
+  }
+}

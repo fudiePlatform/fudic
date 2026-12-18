@@ -137,6 +137,18 @@
       "translation": "Cada código <0>FUDnnnn</0> que ves en el editor o en la terminal tiene su explicación en <1>Diagnósticos</1>, con un buscador.",
       "where": "src/routes/docs/reference.fud",
       "at": 22
+    },
+    "25effbaa": {
+      "source": "El formateador",
+      "translation": "El formateador",
+      "where": "src/routes/docs/reference.fud",
+      "at": 23
+    },
+    "58968c86": {
+      "source": "@fudic/core",
+      "translation": "@fudic/core",
+      "where": "src/routes/docs/reference.fud",
+      "at": 24
     }
   }
 }

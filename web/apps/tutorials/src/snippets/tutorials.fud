@@ -8,9 +8,9 @@
 @snippet tutorial(slug: string, title: string, level: string, current: string, written: boolean = true) {
   <li>
     @if (written) {
-      <a href=@("/tutorials/" + slug) aria-current=@(slug === current ? "page" : null)><span class="name">@title</span> <span class="level" data-level=@level>@(level === "beginner" ? "Principiante" : level === "intermediate" ? "Intermedio" : "Avanzado")</span></a>
+      <a href=@("/tutorials/" + slug) aria-current=@(slug === current ? "page" : null)><span class="name">@title</span> <span class="level" data-level=@level>@(level === "beginner" ? t("Principiante") : level === "intermediate" ? t("Intermedio") : t("Avanzado"))</span></a>
     } else {
-      <span class="soon"><span class="name">@title</span> <span class="level" data-level=@level>@(level === "beginner" ? "Principiante" : level === "intermediate" ? "Intermedio" : "Avanzado")</span> <span class="when">pronto</span></span>
+      <span class="soon"><span class="name">@title</span> <span class="level" data-level=@level>@(level === "beginner" ? t("Principiante") : level === "intermediate" ? t("Intermedio") : t("Avanzado"))</span> <span class="when">pronto</span></span>
     }
   </li>
 }
@@ -20,9 +20,9 @@
   <p class="nav-category">Primeros pasos</p>
   <details class="toggle"><summary>Tutoriales de Primeros pasos</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("first-app", "Tu primera app", "beginner", @current)
-    @render tutorial("first-component", "Tu primer componente", "beginner", @current)
-    @render tutorial("editor", "El editor a tu favor", "beginner", @current)
+    @render tutorial("first-app", @t("Tu primera app"), "beginner", @current)
+    @render tutorial("first-component", @t("Tu primer componente"), "beginner", @current)
+    @render tutorial("editor", @t("El editor a tu favor"), "beginner", @current)
   </ol>
 }
 
@@ -31,17 +31,17 @@
   <p class="nav-category">Sintaxis de plantilla</p>
   <details class="toggle"><summary>Tutoriales de Sintaxis de plantilla</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("expressions", "Pintar valores con @(…)", "beginner", @current)
-    @render tutorial("if-and-foreach", "Condiciones y listas", "beginner", @current)
-    @render tutorial("props", "Pasar datos a un hijo", "beginner", @current)
-    @render tutorial("slots", "Contenido por slot", "beginner", @current)
-    @render tutorial("snippets", "Crear un snippet", "beginner", @current)
-    @render tutorial("attributes-and-classes", "Atributos, propiedades y clases", "intermediate", @current)
-    @render tutorial("spread-and-rest", "Spread y resto de props", "intermediate", @current)
-    @render tutorial("ref", "Referencias con ref", "intermediate", @current)
-    @render tutorial("raw", "HTML sin escapar con @raw", "intermediate", @current)
-    @render tutorial("await", "Esperar datos con @await", "intermediate", @current)
-    @render tutorial("safe-urls", "URLs en atributos", "intermediate", @current)
+    @render tutorial("expressions", @t("Pintar valores con @(…)"), "beginner", @current)
+    @render tutorial("if-and-foreach", @t("Condiciones y listas"), "beginner", @current)
+    @render tutorial("props", @t("Pasar datos a un hijo"), "beginner", @current)
+    @render tutorial("slots", @t("Contenido por slot"), "beginner", @current)
+    @render tutorial("snippets", @t("Crear un snippet"), "beginner", @current)
+    @render tutorial("attributes-and-classes", @t("Atributos, propiedades y clases"), "intermediate", @current)
+    @render tutorial("spread-and-rest", @t("Spread y resto de props"), "intermediate", @current)
+    @render tutorial("ref", @t("Referencias con ref"), "intermediate", @current)
+    @render tutorial("raw", @t("HTML sin escapar con @raw"), "intermediate", @current)
+    @render tutorial("await", @t("Esperar datos con @await"), "intermediate", @current)
+    @render tutorial("safe-urls", @t("URLs en atributos"), "intermediate", @current)
   </ol>
 }
 
@@ -50,10 +50,10 @@
   <p class="nav-category">Eventos</p>
   <details class="toggle"><summary>Tutoriales de Eventos</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("events", "Responder a un clic", "beginner", @current)
-    @render tutorial("delegation", "Delegación de eventos", "intermediate", @current)
-    @render tutorial("event-bus", "Un bus entre componentes", "intermediate", @current)
-    @render tutorial("route-events", "Manejadores en la ruta", "intermediate", @current)
+    @render tutorial("events", @t("Responder a un clic"), "beginner", @current)
+    @render tutorial("delegation", @t("Delegación de eventos"), "intermediate", @current)
+    @render tutorial("event-bus", @t("Un bus entre componentes"), "intermediate", @current)
+    @render tutorial("route-events", @t("Manejadores en la ruta"), "intermediate", @current)
   </ol>
 }
 
@@ -62,13 +62,13 @@
   <p class="nav-category">Reactividad</p>
   <details class="toggle"><summary>Tutoriales de Reactividad</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("signals", "Un contador con signals", "beginner", @current)
-    @render tutorial("signal-store", "Un signal compartido", "intermediate", @current)
-    @render tutorial("signal-props", "Valor o signal en una prop", "intermediate", @current)
-    @render tutorial("route-signals", "Un signal en la página", "intermediate", @current)
-    @render tutorial("lifecycle", "El ciclo de vida", "intermediate", @current)
-    @render tutorial("hydration", "Hidratación guiada por el gesto", "advanced", @current)
-    @render tutorial("client-components", "Componentes creados en el navegador", "advanced", @current)
+    @render tutorial("signals", @t("Un contador con signals"), "beginner", @current)
+    @render tutorial("signal-store", @t("Un signal compartido"), "intermediate", @current)
+    @render tutorial("signal-props", @t("Valor o signal en una prop"), "intermediate", @current)
+    @render tutorial("route-signals", @t("Un signal en la página"), "intermediate", @current)
+    @render tutorial("lifecycle", @t("El ciclo de vida"), "intermediate", @current)
+    @render tutorial("hydration", @t("Hidratación guiada por el gesto"), "advanced", @current)
+    @render tutorial("client-components", @t("Componentes creados en el navegador"), "advanced", @current)
   </ol>
 }
 
@@ -77,9 +77,9 @@
   <p class="nav-category">Estilos</p>
   <details class="toggle"><summary>Tutoriales de Estilos</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("scoped-styles", "El <style> del componente", "beginner", @current)
-    @render tutorial("global-styles", "Tema global y hojas compartidas", "intermediate", @current)
-    @render tutorial("style-guide", "Tu guía de estilos", "intermediate", @current)
+    @render tutorial("scoped-styles", @t("El <style> del componente"), "beginner", @current)
+    @render tutorial("global-styles", @t("Tema global y hojas compartidas"), "intermediate", @current)
+    @render tutorial("style-guide", @t("Tu guía de estilos"), "intermediate", @current)
   </ol>
 }
 
@@ -88,14 +88,14 @@
   <p class="nav-category">Rutas y layouts</p>
   <details class="toggle"><summary>Tutoriales de Rutas y layouts</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("pages-and-layout", "Páginas y un layout", "beginner", @current)
-    @render tutorial("dynamic-routes", "Rutas con parámetro", "beginner", @current)
-    @render tutorial("error-page", "Tu página de error", "beginner", @current)
-    @render tutorial("route-data", "Datos del servidor para la página", "intermediate", @current)
-    @render tutorial("alternate-layouts", "Varios layouts", "intermediate", @current)
-    @render tutorial("slow-pages", "Páginas lentas", "advanced", @current)
-    @render tutorial("page-maps", "Lo que la página le cuenta al runtime", "advanced", @current)
-    @render tutorial("early-hints", "Early hints", "advanced", @current)
+    @render tutorial("pages-and-layout", @t("Páginas y un layout"), "beginner", @current)
+    @render tutorial("dynamic-routes", @t("Rutas con parámetro"), "beginner", @current)
+    @render tutorial("error-page", @t("Tu página de error"), "beginner", @current)
+    @render tutorial("route-data", @t("Datos del servidor para la página"), "intermediate", @current)
+    @render tutorial("alternate-layouts", @t("Varios layouts"), "intermediate", @current)
+    @render tutorial("slow-pages", @t("Páginas lentas"), "advanced", @current)
+    @render tutorial("page-maps", @t("Lo que la página le cuenta al runtime"), "advanced", @current)
+    @render tutorial("early-hints", @t("Early hints"), "advanced", @current)
   </ol>
 }
 
@@ -104,13 +104,13 @@
   <p class="nav-category">Formularios</p>
   <details class="toggle"><summary>Tutoriales de Formularios</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("first-form", "Un formulario con binding", "beginner", @current)
-    @render tutorial("validation", "Validación y mensajes de error", "intermediate", @current)
-    @render tutorial("submitting", "Enviar al servidor", "intermediate", @current)
-    @render tutorial("file-upload", "Subir ficheros", "intermediate", @current)
-    @render tutorial("form-events", "Eventos del formulario", "intermediate", @current)
-    @render tutorial("form-control", "Un control form-associated", "advanced", @current)
-    @render tutorial("custom-rules", "Reglas y patrones propios", "advanced", @current)
+    @render tutorial("first-form", @t("Un formulario con binding"), "beginner", @current)
+    @render tutorial("validation", @t("Validación y mensajes de error"), "intermediate", @current)
+    @render tutorial("submitting", @t("Enviar al servidor"), "intermediate", @current)
+    @render tutorial("file-upload", @t("Subir ficheros"), "intermediate", @current)
+    @render tutorial("form-events", @t("Eventos del formulario"), "intermediate", @current)
+    @render tutorial("form-control", @t("Un control form-associated"), "advanced", @current)
+    @render tutorial("custom-rules", @t("Reglas y patrones propios"), "advanced", @current)
   </ol>
 }
 
@@ -119,15 +119,15 @@
   <p class="nav-category">Servidor</p>
   <details class="toggle"><summary>Tutoriales de Servidor</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("server-functions", "Funciones de servidor", "intermediate", @current)
-    @render tutorial("task", "El estado de una llamada con task", "intermediate", @current)
-    @render tutorial("json-api", "Una API con su .fudapi", "intermediate", @current)
-    @render tutorial("server-types", "Tipos compartidos", "intermediate", @current)
-    @render tutorial("middlewares", "Un middleware de login", "intermediate", @current)
-    @render tutorial("pipes", "Los pipes de Fudic, y uno propio", "intermediate", @current)
-    @render tutorial("session", "Sesión con una cookie", "advanced", @current)
-    @render tutorial("live-search", "Una búsqueda que sigue a un signal", "advanced", @current)
-    @render tutorial("production-server", "Arrancarlo en Node", "advanced", @current)
+    @render tutorial("server-functions", @t("Funciones de servidor"), "intermediate", @current)
+    @render tutorial("task", @t("El estado de una llamada con task"), "intermediate", @current)
+    @render tutorial("json-api", @t("Una API con su .fudapi"), "intermediate", @current)
+    @render tutorial("server-types", @t("Tipos compartidos"), "intermediate", @current)
+    @render tutorial("middlewares", @t("Un middleware de login"), "intermediate", @current)
+    @render tutorial("pipes", @t("Los pipes de Fudic, y uno propio"), "intermediate", @current)
+    @render tutorial("session", @t("Sesión con una cookie"), "advanced", @current)
+    @render tutorial("live-search", @t("Una búsqueda que sigue a un signal"), "advanced", @current)
+    @render tutorial("production-server", @t("Arrancarlo en Node"), "advanced", @current)
   </ol>
 }
 
@@ -136,9 +136,9 @@
   <p class="nav-category">Inyección de dependencias</p>
   <details class="toggle"><summary>Tutoriales de Inyección de dependencias</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("services", "Un servicio inyectado", "intermediate", @current)
-    @render tutorial("providers", "Un servicio compartido por quien no se ve", "intermediate", @current)
-    @render tutorial("server-di", "Proveedores en el servidor, por petición", "advanced", @current)
+    @render tutorial("services", @t("Un servicio inyectado"), "intermediate", @current)
+    @render tutorial("providers", @t("Un servicio compartido por quien no se ve"), "intermediate", @current)
+    @render tutorial("server-di", @t("Proveedores en el servidor, por petición"), "advanced", @current)
   </ol>
 }
 
@@ -147,9 +147,9 @@
   <p class="nav-category">Internacionalización</p>
   <details class="toggle"><summary>Tutoriales de Internacionalización</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("two-languages", "Tu app en dos idiomas", "beginner", @current)
-    @render tutorial("localized-urls", "URLs con idioma y un selector", "intermediate", @current)
-    @render tutorial("plurals-and-formats", "Plurales, moneda y t()", "intermediate", @current)
+    @render tutorial("two-languages", @t("Tu app en dos idiomas"), "beginner", @current)
+    @render tutorial("localized-urls", @t("URLs con idioma y un selector"), "intermediate", @current)
+    @render tutorial("plurals-and-formats", @t("Plurales, moneda y t()"), "intermediate", @current)
   </ol>
 }
 
@@ -158,9 +158,9 @@
   <p class="nav-category">Service worker</p>
   <details class="toggle"><summary>Tutoriales de Service worker</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("service-worker", "Arrancar el service worker", "intermediate", @current)
-    @render tutorial("offline", "Funcionar sin red: estrategias de caché", "advanced", @current)
-    @render tutorial("isomorphic", "Render isomórfico: el mismo HTML en tres sitios", "advanced", @current)
+    @render tutorial("service-worker", @t("Arrancar el service worker"), "intermediate", @current)
+    @render tutorial("offline", @t("Funcionar sin red: estrategias de caché"), "advanced", @current)
+    @render tutorial("isomorphic", @t("Render isomórfico: el mismo HTML en tres sitios"), "advanced", @current)
   </ol>
 }
 
@@ -169,10 +169,10 @@
   <p class="nav-category">Seguridad</p>
   <details class="toggle"><summary>Tutoriales de Seguridad</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("security-headers", "Cabeceras de seguridad", "intermediate", @current)
-    @render tutorial("observatory", "Medir con HTTP Observatory", "intermediate", @current)
-    @render tutorial("csp", "Content Security Policy", "advanced", @current)
-    @render tutorial("trusted-types", "Trusted Types", "advanced", @current)
+    @render tutorial("security-headers", @t("Cabeceras de seguridad"), "intermediate", @current)
+    @render tutorial("observatory", @t("Medir con HTTP Observatory"), "intermediate", @current)
+    @render tutorial("csp", @t("Content Security Policy"), "advanced", @current)
+    @render tutorial("trusted-types", @t("Trusted Types"), "advanced", @current)
   </ol>
 }
 
@@ -181,8 +181,8 @@
   <p class="nav-category">Rendimiento</p>
   <details class="toggle"><summary>Tutoriales de Rendimiento</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("caching", "Caché HTTP de páginas y assets", "advanced", @current)
-    @render tutorial("lighthouse", "Un 100 en Lighthouse", "advanced", @current)
+    @render tutorial("caching", @t("Caché HTTP de páginas y assets"), "advanced", @current)
+    @render tutorial("lighthouse", @t("Un 100 en Lighthouse"), "advanced", @current)
   </ol>
 }
 
@@ -191,9 +191,9 @@
   <p class="nav-category">Proyecto y build</p>
   <details class="toggle"><summary>Tutoriales de Proyecto y build</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("baseline", "Baseline: qué navegadores soportas", "intermediate", @current)
-    @render tutorial("cloudflare", "Publicar en Cloudflare", "intermediate", @current)
-    @render tutorial("workspace", "Dos apps y una librería", "advanced", @current)
+    @render tutorial("baseline", @t("Baseline: qué navegadores soportas"), "intermediate", @current)
+    @render tutorial("cloudflare", @t("Publicar en Cloudflare"), "intermediate", @current)
+    @render tutorial("workspace", @t("Dos apps y una librería"), "advanced", @current)
   </ol>
 }
 
@@ -202,15 +202,15 @@
   <p class="nav-category">Tests</p>
   <details class="toggle"><summary>Tutoriales de Tests</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("unit-tests", "Probar un componente", "beginner", @current)
-    @render tutorial("page-tests", "Probar una página, su layout y un pipe", "beginner", @current)
-    @render tutorial("load-tests", "Probar el load de una página", "intermediate", @current)
-    @render tutorial("function-tests", "Probar funciones de servidor y middlewares", "intermediate", @current)
-    @render tutorial("form-tests", "Probar un formulario y sus reglas", "intermediate", @current)
-    @render tutorial("custom-terms", "Tu primer paso propio en un .fudspec", "intermediate", @current)
-    @render tutorial("showcase", "Un showcase de cada componente", "intermediate", @current)
-    @render tutorial("user-flows", "Un flujo entre páginas", "advanced", @current)
-    @render tutorial("history", "Aprobar y aceptar: el historial de una pieza", "advanced", @current)
+    @render tutorial("unit-tests", @t("Probar un componente"), "beginner", @current)
+    @render tutorial("page-tests", @t("Probar una página, su layout y un pipe"), "beginner", @current)
+    @render tutorial("load-tests", @t("Probar el load de una página"), "intermediate", @current)
+    @render tutorial("function-tests", @t("Probar funciones de servidor y middlewares"), "intermediate", @current)
+    @render tutorial("form-tests", @t("Probar un formulario y sus reglas"), "intermediate", @current)
+    @render tutorial("custom-terms", @t("Tu primer paso propio en un .fudspec"), "intermediate", @current)
+    @render tutorial("showcase", @t("Un showcase de cada componente"), "intermediate", @current)
+    @render tutorial("user-flows", @t("Un flujo entre páginas"), "advanced", @current)
+    @render tutorial("history", @t("Aprobar y aceptar: el historial de una pieza"), "advanced", @current)
   </ol>
 }
 
@@ -219,6 +219,6 @@
   <p class="nav-category">Agentes</p>
   <details class="toggle"><summary>Tutoriales de Agentes</summary></details>
   <ol class="tutorial-list">
-    @render tutorial("mcp", "Construir con tu agente usando el MCP de Fudic", "intermediate", @current)
+    @render tutorial("mcp", @t("Construir con tu agente usando el MCP de Fudic"), "intermediate", @current)
   </ol>
 }

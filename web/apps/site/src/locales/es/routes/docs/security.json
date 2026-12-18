@@ -167,6 +167,18 @@
       "translation": "<0>Clickjacking</0>: lo que impide <1>frame-ancestors</1>.",
       "where": "src/routes/docs/security.fud",
       "at": 27
+    },
+    "704e8864": {
+      "source": "Medir con Lighthouse",
+      "translation": "Medir con Lighthouse",
+      "where": "src/routes/docs/security.fud",
+      "at": 28
+    },
+    "a63c9df3": {
+      "source": "Las cabeceras",
+      "translation": "Las cabeceras",
+      "where": "src/routes/docs/security.fud",
+      "at": 29
     }
   }
 }

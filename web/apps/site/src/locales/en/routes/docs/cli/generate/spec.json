@@ -2,178 +2,207 @@
   "routes/docs/cli/generate/spec.fud": {
     "6e40d815": {
       "source": "fudic generate spec · Fudic",
+      "translation": "fudic generate spec · Fudic",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 0
     },
     "7e23fb48": {
       "source": "fudic generate spec escribe los criterios .fudspec de un componente o de una página, y su fixture. Todas sus opciones.",
+      "translation": "fudic generate spec writes the .fudspec criteria of a component or a page, and its fixture. All its options.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 1
     },
     "1324a331": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 2
     },
     "84d4585d": {
       "source": "Argumentos",
+      "translation": "Arguments",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 3
     },
     "e83a60fd": {
       "source": "Opciones",
+      "translation": "Options",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 4
     },
     "f28224a5": {
       "source": "Ejemplos",
+      "translation": "Examples",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 5
     },
     "dd7d8836": {
       "source": "Lo que escribe",
+      "translation": "What it writes",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 6
     },
     "31d3afa1": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 7
     },
     "30e0fc6c": {
       "source": "En la guía",
+      "translation": "In the guide",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 8
     },
     "7002bf57": {
       "source": "fudic generate spec",
+      "translation": "fudic generate spec",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 9
     },
     "463b3a2d": {
       "source": "Escribe los criterios <0>.fudspec</0> de un componente o de una página, y su fixture, junto a la pieza.",
+      "translation": "Writes the <0>.fudspec</0> criteria of a component or a page, and its fixture, next to the piece.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 10
     },
-    "d159d75a": {
-      "source": "fudic generate spec <component | route>",
+    "2f27462a": {
+      "source": "Su alias es <0>fudic g s</0>.",
+      "translation": "Its alias is <0>fudic g s</0>.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 11
     },
-    "2f27462a": {
-      "source": "Su alias es <0>fudic g s</0>.",
+    "b80666a7": {
+      "source": "Argumento",
+      "translation": "Argument",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 12
     },
-    "b80666a7": {
-      "source": "Argumento",
+    "ff6a9843": {
+      "source": "Qué es",
+      "translation": "What it is",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 13
     },
-    "ff6a9843": {
-      "source": "Qué es",
+    "041b11d4": {
+      "source": "<component>",
+      "translation": "<component>",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 14
     },
-    "041b11d4": {
-      "source": "<component>",
+    "66d02469": {
+      "source": "Su nombre sin el prefijo, o su tag: <0>button</0> o <1>shop-button</1>.",
+      "translation": "Its name without the prefix, or its tag: <0>button</0> or <1>shop-button</1>.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 15
     },
-    "66d02469": {
-      "source": "Su nombre sin el prefijo, o su tag: <0>button</0> o <1>shop-button</1>.",
+    "8e4d9dbb": {
+      "source": "<route>",
+      "translation": "<route>",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 16
     },
-    "8e4d9dbb": {
-      "source": "<route>",
+    "9f84d0cc": {
+      "source": "Una página, como está en <0>src/routes</0>: <1>/users</1>, <2>/blog/[slug]</2> o <3>/</3>.",
+      "translation": "A page, as it appears in <0>src/routes</0>: <1>/users</1>, <2>/blog/[slug]</2> or <3>/</3>.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 17
     },
-    "9f84d0cc": {
-      "source": "Una página, como está en <0>src/routes</0>: <1>/users</1>, <2>/blog/[slug]</2> o <3>/</3>.",
+    "5420f76f": {
+      "source": "Opción",
+      "translation": "Option",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 18
     },
-    "5420f76f": {
-      "source": "Opción",
+    "8fc92182": {
+      "source": "Qué hace",
+      "translation": "What it does",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 19
     },
-    "8fc92182": {
-      "source": "Qué hace",
+    "6e3d19cc": {
+      "source": "--project <name>",
+      "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 20
     },
-    "6e3d19cc": {
-      "source": "--project <name>",
+    "7552a790": {
+      "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
+      "translation": "The app or library to create it in. Defaults to the one you are in.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 21
     },
-    "7552a790": {
-      "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
+    "58c7ac6a": {
+      "source": "--dry-run",
+      "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 22
     },
-    "58c7ac6a": {
-      "source": "--dry-run",
+    "3a640eb3": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "translation": "Shows what it would create and what it would change, without writing anything.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 23
     },
-    "3a640eb3": {
-      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+    "f09f3805": {
+      "source": "--force",
+      "translation": "--force",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 24
     },
-    "f09f3805": {
-      "source": "--force",
+    "78791c09": {
+      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+      "translation": "Overwrites the files that already exist. Without it, if any file exists, it writes none.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 25
     },
-    "78791c09": {
-      "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
+    "c843b5d4": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "The options common to all commands also work: <0>--json</0>, <1>--cwd</1> and <2>--help</2>. They are explained in <3>Options of every command</3>.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 26
     },
-    "c843b5d4": {
-      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+    "1a96366b": {
+      "source": "Los criterios que escribe para un componente:",
+      "translation": "The criteria it writes for a component:",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 27
     },
-    "f3d6b7a7": {
-      "source": "fudic g spec button --project ui\nfudic g s /users",
+    "13bcfd3c": {
+      "source": "El fixture de un componente lleva las props con las que lo montan los criterios. Si el componente no existe, también crea el componente.",
+      "translation": "A component''s fixture holds the props the criteria mount it with. If the component does not exist, it creates the component too.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 28
     },
-    "1a96366b": {
-      "source": "Los criterios que escribe para un componente:",
+    "4f7d3c3e": {
+      "source": "El fixture de una página lleva una muestra de lo que devuelve su <0>load</0> y sus <1>paths</1>, si los tiene. Todavía no sustituye ninguna llamada: lo que el fixture no nombra se ejecuta de verdad.",
+      "translation": "A page''s fixture holds a sample of what its <0>load</0> and its <1>paths</1> return, if it has them. It does not replace any call yet: whatever the fixture does not name runs for real.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 29
     },
-    "4c2eb3a1": {
-      "source": "component shop-button\n\ncriterion renders\n  given\n    props base\n  then\n    present shop-button",
+    "2247d5fb": {
+      "source": "<0>Criterios</0>: cómo se escribe un <1>.fudspec</1>.",
+      "translation": "<0>Criteria</0>: how you write a <1>.fudspec</1>.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 30
     },
-    "13bcfd3c": {
-      "source": "El fixture de un componente lleva las props con las que lo montan los criterios. Si el componente no existe, también crea el componente.",
+    "97128a00": {
+      "source": "<0>Páginas y flujos</0>: el fixture de una página.",
+      "translation": "<0>Pages and flows</0>: a page''s fixture.",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 31
     },
-    "4f7d3c3e": {
-      "source": "El fixture de una página lleva una muestra de lo que devuelve su <0>load</0> y sus <1>paths</1>, si los tiene. Todavía no sustituye ninguna llamada: lo que el fixture no nombra se ejecuta de verdad.",
+    "655a62cb": {
+      "source": "fudic generate snippet",
+      "translation": "fudic generate snippet",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 32
     },
-    "2247d5fb": {
-      "source": "<0>Criterios</0>: cómo se escribe un <1>.fudspec</1>.",
+    "70c229a8": {
+      "source": "fudic generate flow",
+      "translation": "fudic generate flow",
       "where": "src/routes/docs/cli/generate/spec.fud",
       "at": 33
-    },
-    "97128a00": {
-      "source": "<0>Páginas y flujos</0>: el fixture de una página.",
-      "where": "src/routes/docs/cli/generate/spec.fud",
-      "at": 34
     }
   }
 }

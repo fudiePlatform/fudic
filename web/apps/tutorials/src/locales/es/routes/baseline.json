@@ -1,0 +1,268 @@
+{
+  "routes/baseline.fud": {
+    "c22b3783": {
+      "source": "Baseline: qué navegadores soportas · Tutoriales de Fudic",
+      "translation": "Baseline: qué navegadores soportas · Tutoriales de Fudic",
+      "where": "src/routes/baseline.fud",
+      "at": 0
+    },
+    "869c50fa": {
+      "source": "Decide a qué navegadores llega tu app de Fudic con baseline en fudic.json: el aviso FUD1524 de una función CSS demasiado nueva, protegerla con @supports, permitirla en allow y el mínimo que pide Fudic.",
+      "translation": "Decide a qué navegadores llega tu app de Fudic con baseline en fudic.json: el aviso FUD1524 de una función CSS demasiado nueva, protegerla con @supports, permitirla en allow y el mínimo que pide Fudic.",
+      "where": "src/routes/baseline.fud",
+      "at": 1
+    },
+    "1871dedd": {
+      "source": "Usa CSS nuevo sin dejar fuera a nadie: Fudic avisa de lo que no llega a tus navegadores y te da tres salidas.",
+      "translation": "Usa CSS nuevo sin dejar fuera a nadie: Fudic avisa de lo que no llega a tus navegadores y te da tres salidas.",
+      "where": "src/routes/baseline.fud",
+      "at": 2
+    },
+    "7f1cbe26": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/baseline.fud",
+      "at": 3
+    },
+    "b5a3891d": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/baseline.fud",
+      "at": 4
+    },
+    "33ee7b04": {
+      "source": "1. Crea la app y una nota",
+      "translation": "1. Crea la app y una nota",
+      "where": "src/routes/baseline.fud",
+      "at": 5
+    },
+    "5156210a": {
+      "source": "2. Una función que no llega",
+      "translation": "2. Una función que no llega",
+      "where": "src/routes/baseline.fud",
+      "at": 6
+    },
+    "cd6f269a": {
+      "source": "3. Protégela con @supports",
+      "translation": "3. Protégela con @supports",
+      "where": "src/routes/baseline.fud",
+      "at": 7
+    },
+    "519c1650": {
+      "source": "4. Permite otra en allow",
+      "translation": "4. Permite otra en allow",
+      "where": "src/routes/baseline.fud",
+      "at": 8
+    },
+    "568d19ef": {
+      "source": "5. Lo que necesita Fudic",
+      "translation": "5. Lo que necesita Fudic",
+      "where": "src/routes/baseline.fud",
+      "at": 9
+    },
+    "52830b2d": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/baseline.fud",
+      "at": 10
+    },
+    "38a0f83a": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/baseline.fud",
+      "at": 11
+    },
+    "7d24aecc": {
+      "source": "Proyecto y build",
+      "translation": "Proyecto y build",
+      "where": "src/routes/baseline.fud",
+      "at": 12
+    },
+    "6c1251e1": {
+      "source": "Baseline: qué navegadores soportas",
+      "translation": "Baseline: qué navegadores soportas",
+      "where": "src/routes/baseline.fud",
+      "at": 13
+    },
+    "b89fa2a4": {
+      "source": "Usas en un componente CSS más nuevo que los navegadores de tus usuarios, ves el aviso de Fudic y lo resuelves de las dos formas que tienes a mano.",
+      "translation": "Usas en un componente CSS más nuevo que los navegadores de tus usuarios, ves el aviso de Fudic y lo resuelves de las dos formas que tienes a mano.",
+      "where": "src/routes/baseline.fud",
+      "at": 14
+    },
+    "0cb9a94f": {
+      "source": "Saber qué navegadores pide tu app, con <0>baseline</0> en <1>fudic.json</1>.",
+      "translation": "Saber qué navegadores pide tu app, con <0>baseline</0> en <1>fudic.json</1>.",
+      "where": "src/routes/baseline.fud",
+      "at": 15
+    },
+    "11fbdd77": {
+      "source": "Proteger con <0>@supports</0> una función que no llega a todos, o permitirla en <1>allow</1>.",
+      "translation": "Proteger con <0>@supports</0> una función que no llega a todos, o permitirla en <1>allow</1>.",
+      "where": "src/routes/baseline.fud",
+      "at": 16
+    },
+    "dfc50af4": {
+      "source": "Conocer el mínimo de navegadores que necesita una app de Fudic.",
+      "translation": "Conocer el mínimo de navegadores que necesita una app de Fudic.",
+      "where": "src/routes/baseline.fud",
+      "at": 17
+    },
+    "75f1b6f1": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y un editor con la extensión de Fudic.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y un editor con la extensión de Fudic.",
+      "where": "src/routes/baseline.fud",
+      "at": 18
+    },
+    "20f212ff": {
+      "source": "Crea una app y añade a su portada un componente. Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida:",
+      "translation": "Crea una app y añade a su portada un componente. Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida:",
+      "where": "src/routes/baseline.fud",
+      "at": 19
+    },
+    "b24233bb": {
+      "source": "Haz de él una nota para escribir, con espacio para tres líneas:",
+      "translation": "Haz de él una nota para escribir, con espacio para tres líneas:",
+      "where": "src/routes/baseline.fud",
+      "at": 20
+    },
+    "872876a0": {
+      "source": "Ponlo en la portada, debajo del título:",
+      "translation": "Ponlo en la portada, debajo del título:",
+      "where": "src/routes/baseline.fud",
+      "at": 21
+    },
+    "6684e8d1": {
+      "source": "Arranca la app con <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>. Abre también <2>fudic.json</2>, en la raíz:",
+      "translation": "Arranca la app con <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>. Abre también <2>fudic.json</2>, en la raíz:",
+      "where": "src/routes/baseline.fud",
+      "at": 22
+    },
+    "81c2212b": {
+      "source": "<0>Baseline</0> dice desde cuándo una función de la plataforma funciona en Chrome, Edge, Firefox y Safari, en escritorio y en móvil. <1>\"widely\"</1> pide lo que funciona en todos ellos desde hace al menos 30 meses: llega a casi todos tus usuarios.",
+      "translation": "<0>Baseline</0> dice desde cuándo una función de la plataforma funciona en Chrome, Edge, Firefox y Safari, en escritorio y en móvil. <1>\"widely\"</1> pide lo que funciona en todos ellos desde hace al menos 30 meses: llega a casi todos tus usuarios.",
+      "where": "src/routes/baseline.fud",
+      "at": 23
+    },
+    "fbce6289": {
+      "source": "Escribir en una caja de tres líneas se queda corto. <0>field-sizing: content</0> hace que la caja crezca con el texto. Añádelo a la regla:",
+      "translation": "Escribir en una caja de tres líneas se queda corto. <0>field-sizing: content</0> hace que la caja crezca con el texto. Añádelo a la regla:",
+      "where": "src/routes/baseline.fud",
+      "at": 24
+    },
+    "bb2cbf0b": {
+      "source": "Guarda. La terminal de <0>fudic dev</0> avisa dos veces, una por la propiedad y otra por su valor:",
+      "translation": "Guarda. La terminal de <0>fudic dev</0> avisa dos veces, una por la propiedad y otra por su valor:",
+      "where": "src/routes/baseline.fud",
+      "at": 25
+    },
+    "c6488f4e": {
+      "source": "Safari y Firefox lo tienen desde 2026, así que no estará en <0>\"widely\"</0> hasta finales de 2028. En un navegador anterior, la línea se ignora y la caja no crece. El editor subraya las dos palabras, y su bombilla ofrece, entre otras, estas dos salidas:",
+      "translation": "Safari y Firefox lo tienen desde 2026, así que no estará en <0>\"widely\"</0> hasta finales de 2028. En un navegador anterior, la línea se ignora y la caja no crece. El editor subraya las dos palabras, y su bombilla ofrece, entre otras, estas dos salidas:",
+      "where": "src/routes/baseline.fud",
+      "at": 26
+    },
+    "59495cec": {
+      "source": "3. Protégela con <0>@supports</0>",
+      "translation": "3. Protégela con <0>@supports</0>",
+      "where": "src/routes/baseline.fud",
+      "at": 27
+    },
+    "1c9adc25": {
+      "source": "Elige «Move to @supports (field-sizing: content)». El editor saca la línea de la regla y la pone en un bloque aparte:",
+      "translation": "Elige «Move to @supports (field-sizing: content)». El editor saca la línea de la regla y la pone en un bloque aparte:",
+      "where": "src/routes/baseline.fud",
+      "at": 28
+    },
+    "897463a7": {
+      "source": "Guarda. Los avisos desaparecen del editor, y la terminal solo recarga la página:",
+      "translation": "Guarda. Los avisos desaparecen del editor, y la terminal solo recarga la página:",
+      "where": "src/routes/baseline.fud",
+      "at": 29
+    },
+    "ed189878": {
+      "source": "<0>@supports</0> aplica el bloque solo en el navegador que entiende <1>field-sizing: content</1>. Escribe cinco líneas en la nota: en Chrome la caja pasa de 77 a 146 píxeles de alto. En un navegador sin la función, la nota se queda en tres líneas con barra de desplazamiento, y se sigue pudiendo escribir. Lo protegido no avisa, porque no rompe nada.",
+      "translation": "<0>@supports</0> aplica el bloque solo en el navegador que entiende <1>field-sizing: content</1>. Escribe cinco líneas en la nota: en Chrome la caja pasa de 77 a 146 píxeles de alto. En un navegador sin la función, la nota se queda en tres líneas con barra de desplazamiento, y se sigue pudiendo escribir. Lo protegido no avisa, porque no rompe nada.",
+      "where": "src/routes/baseline.fud",
+      "at": 30
+    },
+    "d04a6a5c": {
+      "source": "4. Permite otra en <0>allow</0>",
+      "translation": "4. Permite otra en <0>allow</0>",
+      "where": "src/routes/baseline.fud",
+      "at": 31
+    },
+    "7c4449a3": {
+      "source": "Haz que la nota aparezca con un fundido. <0>@starting-style</0> da el estilo de partida de una transición. Añade estas dos reglas al principio del <1><style></1>:",
+      "translation": "Haz que la nota aparezca con un fundido. <0>@starting-style</0> da el estilo de partida de una transición. Añade estas dos reglas al principio del <1><style></1>:",
+      "where": "src/routes/baseline.fud",
+      "at": 32
+    },
+    "975017bb": {
+      "source": "Guarda, y la terminal avisa otra vez:",
+      "translation": "Guarda, y la terminal avisa otra vez:",
+      "where": "src/routes/baseline.fud",
+      "at": 33
+    },
+    "fe25bee7": {
+      "source": "Aquí no hay nada que proteger: en un navegador sin <0>@starting-style</0>, la nota sale sin fundido, y eso te vale. En la bombilla, elige «Allow starting-style in the project». El editor cambia <1>baseline</1> en <2>fudic.json</2>:",
+      "translation": "Aquí no hay nada que proteger: en un navegador sin <0>@starting-style</0>, la nota sale sin fundido, y eso te vale. En la bombilla, elige «Allow starting-style in the project». El editor cambia <1>baseline</1> en <2>fudic.json</2>:",
+      "where": "src/routes/baseline.fud",
+      "at": 34
+    },
+    "34adf088": {
+      "source": "<0>target</0> sigue siendo el nivel, y <1>allow</1>, la lista de funciones que usas a sabiendas por encima de él. Cada una lleva su id de <2>webstatus.dev</2>. <3>fudic dev</3> vuelve a comprobar el proyecto al cambiar <4>fudic.json</4>, y el aviso no sale más. Recarga la página: la nota aparece de opacidad 0 a 1 en medio segundo.",
+      "translation": "<0>target</0> sigue siendo el nivel, y <1>allow</1>, la lista de funciones que usas a sabiendas por encima de él. Cada una lleva su id de <2>webstatus.dev</2>. <3>fudic dev</3> vuelve a comprobar el proyecto al cambiar <4>fudic.json</4>, y el aviso no sale más. Recarga la página: la nota aparece de opacidad 0 a 1 en medio segundo.",
+      "where": "src/routes/baseline.fud",
+      "at": 35
+    },
+    "3d472e07": {
+      "source": "El nivel también puede ser <0>\"newly\"</0>, lo que ya funciona en todos aunque sea desde la última versión, o un año. Prueba con 2023, escrito como número, sin comillas:",
+      "translation": "El nivel también puede ser <0>\"newly\"</0>, lo que ya funciona en todos aunque sea desde la última versión, o un año. Prueba con 2023, escrito como número, sin comillas:",
+      "where": "src/routes/baseline.fud",
+      "at": 36
+    },
+    "bb131e5e": {
+      "source": "Para <0>fudic dev</0> con Ctrl+C y construye con <1>npx fudic build</1>. Avisa dos veces:",
+      "translation": "Para <0>fudic dev</0> con Ctrl+C y construye con <1>npx fudic build</1>. Avisa dos veces:",
+      "where": "src/routes/baseline.fud",
+      "at": 37
+    },
+    "054caee8": {
+      "source": "El primero enseña que la comprobación llega también a la guía de estilos, <0>@fudic/guide</0>, que usa <1>text-wrap</1>. El segundo es el mínimo de Fudic: cada página lleva su Declarative Shadow DOM, que ningún navegador tenía en todas partes antes de marzo de 2024, y ninguna página de Fudic funciona sin él. En <2>fudic.json</2>, el editor subraya <3>\"target\"</3> y su bombilla ofrece «Raise to 2024».",
+      "translation": "El primero enseña que la comprobación llega también a la guía de estilos, <0>@fudic/guide</0>, que usa <1>text-wrap</1>. El segundo es el mínimo de Fudic: cada página lleva su Declarative Shadow DOM, que ningún navegador tenía en todas partes antes de marzo de 2024, y ninguna página de Fudic funciona sin él. En <2>fudic.json</2>, el editor subraya <3>\"target\"</3> y su bombilla ofrece «Raise to 2024».",
+      "where": "src/routes/baseline.fud",
+      "at": 38
+    },
+    "b2c2a7da": {
+      "source": "Vuelve a <0>\"widely\"</0>, que ya está por encima de ese mínimo:",
+      "translation": "Vuelve a <0>\"widely\"</0>, que ya está por encima de ese mínimo:",
+      "where": "src/routes/baseline.fud",
+      "at": 39
+    },
+    "23c21c00": {
+      "source": "Cómo decide el nivel el JavaScript que sale del build y qué pasa con las librerías está en <0>Baseline</0>.",
+      "translation": "Cómo decide el nivel el JavaScript que sale del build y qué pasa con las librerías está en <0>Baseline</0>.",
+      "where": "src/routes/baseline.fud",
+      "at": 40
+    },
+    "abf5778a": {
+      "source": "El proyecto terminado está en <0>la solución de Baseline: qué navegadores soportas, en GitHub</0>. Compara tu nota y tu <1>fudic.json</1> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Baseline: qué navegadores soportas, en GitHub</0>. Compara tu nota y tu <1>fudic.json</1> con los suyos.",
+      "where": "src/routes/baseline.fud",
+      "at": 41
+    },
+    "1bc3b988": {
+      "source": "Aprobar y aceptar: el historial de una pieza",
+      "translation": "Aprobar y aceptar: el historial de una pieza",
+      "where": "src/routes/baseline.fud",
+      "at": 42
+    },
+    "f79519b9": {
+      "source": "Publicar en Cloudflare",
+      "translation": "Publicar en Cloudflare",
+      "where": "src/routes/baseline.fud",
+      "at": 43
+    }
+  }
+}

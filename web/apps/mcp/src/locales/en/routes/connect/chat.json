@@ -1,0 +1,118 @@
+{
+  "routes/connect/chat.fud": {
+    "6f89eccb": {
+      "source": "Desde un chat · Fudic",
+      "translation": "From a chat · Fudic",
+      "where": "src/routes/connect/chat.fud",
+      "at": 0
+    },
+    "a1ff461c": {
+      "source": "Desde un chat, como Claude en la web, el MCP de Fudic trabaja igual que con un agente. Cambian dos cosas: trae sus herramientas de ficheros y lo que construye el modelo se ve en la conversación.",
+      "translation": "From a chat, such as Claude on the web, the Fudic MCP works just as it does with an agent. Two things change: it brings its own file tools, and what the model builds shows up in the conversation.",
+      "where": "src/routes/connect/chat.fud",
+      "at": 1
+    },
+    "9f8bb3d6": {
+      "source": "El MCP de Fudic desde un chat: sus herramientas de ficheros, la pieza en la conversación y la app en una URL.",
+      "translation": "The Fudic MCP from a chat: its file tools, the piece in the conversation and the app at a URL.",
+      "where": "src/routes/connect/chat.fud",
+      "at": 2
+    },
+    "98676de1": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/connect/chat.fud",
+      "at": 3
+    },
+    "d9100444": {
+      "source": "Los ficheros",
+      "translation": "The files",
+      "where": "src/routes/connect/chat.fud",
+      "at": 4
+    },
+    "a2f1e512": {
+      "source": "Ver lo que construye",
+      "translation": "Seeing what it builds",
+      "where": "src/routes/connect/chat.fud",
+      "at": 5
+    },
+    "8ca67df1": {
+      "source": "La primera petición",
+      "translation": "The first request",
+      "where": "src/routes/connect/chat.fud",
+      "at": 6
+    },
+    "1a98fd1c": {
+      "source": "El estándar",
+      "translation": "The standard",
+      "where": "src/routes/connect/chat.fud",
+      "at": 7
+    },
+    "8acd8d7e": {
+      "source": "Desde un chat",
+      "translation": "From a chat",
+      "where": "src/routes/connect/chat.fud",
+      "at": 8
+    },
+    "a3464904": {
+      "source": "Desde un chat, como Claude en la web, se construye igual que con un agente: los mismos pasos y las mismas aprobaciones. Cambian dos cosas. El MCP trae sus propias herramientas para tus ficheros, y lo que construye el modelo se ve dentro de la conversación.",
+      "translation": "From a chat, such as Claude on the web, you build just as you do with an agent: the same steps and the same approvals. Two things change. The MCP brings its own tools for your files, and what the model builds appears inside the conversation.",
+      "where": "src/routes/connect/chat.fud",
+      "at": 9
+    },
+    "e78f66e8": {
+      "source": "Un chat se conecta desde los servidores de quien lo ofrece, así que necesita llegar hasta el proyecto en tu ordenador. Cómo se hace se explicará aquí cuando esté listo para usarse.",
+      "translation": "A chat connects from the servers of whoever provides it, so it needs to reach the project on your computer. How to do that will be explained here once it is ready to use.",
+      "where": "src/routes/connect/chat.fud",
+      "at": 10
+    },
+    "1967176f": {
+      "source": "Un chat no puede leer ni escribir en tu ordenador, así que el MCP añade tres herramientas que solo existen en un chat. <0><1>fudic_files</1></0> lista los ficheros del proyecto, <2><3>fudic_read</3></2> lee uno y <4><5>fudic_write</5></4> lo escribe. Las tres trabajan solo dentro de la carpeta del proyecto.",
+      "translation": "A chat can't read from or write to your computer, so the MCP adds three tools that exist only in a chat. <0><1>fudic_files</1></0> lists the project's files, <2><3>fudic_read</3></2> reads one and <4><5>fudic_write</5></4> writes one. All three work only inside the project folder.",
+      "where": "src/routes/connect/chat.fud",
+      "at": 11
+    },
+    "7d39858b": {
+      "source": "<0>fudic_write</0> responde en el momento con los errores de lo que acaba de escribir, así que el modelo los ve y los corrige sin pedirlo:",
+      "translation": "<0>fudic_write</0> answers right away with the errors in what it just wrote, so the model sees them and fixes them without being asked:",
+      "where": "src/routes/connect/chat.fud",
+      "at": 12
+    },
+    "cfc93095": {
+      "source": "Cuando pides ver un componente, el chat lo dibuja dentro de la conversación. Cuando pides ver la app entera, el modelo te da una URL que se abre en el navegador o en el móvil, y lo que escribe después se ve sin recargar.",
+      "translation": "When you ask to see a component, the chat renders it inside the conversation. When you ask to see the whole app, the model gives you a URL that opens in the browser or on your phone, and whatever it writes afterwards shows up without a reload.",
+      "where": "src/routes/connect/chat.fud",
+      "at": 13
+    },
+    "4c94c9ef": {
+      "source": "El MCP trae una petición ya escrita, <0>New fudic app</0>, que aparece en el menú del chat. Elegirla es pedirle al modelo que mire el proyecto y te pregunte solo lo que necesita. También puedes pedirlo con tus palabras, y a partir de ahí la conversación sigue <1>los pasos de siempre</1>.",
+      "translation": "The MCP ships a ready-made prompt, <0>New fudic app</0>, which appears in the chat's menu. Choosing it asks the model to look at the project and ask you only what it needs. You can also ask in your own words, and from there the conversation follows <1>the usual steps</1>.",
+      "where": "src/routes/connect/chat.fud",
+      "at": 14
+    },
+    "d98e28d1": {
+      "source": "<0>MCP Apps</0>: la extensión con la que un chat dibuja la pieza dentro de la conversación.",
+      "translation": "<0>MCP Apps</0>: the extension that lets a chat render the piece inside the conversation.",
+      "where": "src/routes/connect/chat.fud",
+      "at": 15
+    },
+    "30ee81de": {
+      "source": "<0>Custom connectors</0>: cómo se añade un servidor MCP remoto a Claude.",
+      "translation": "<0>Custom connectors</0>: how to add a remote MCP server to Claude.",
+      "where": "src/routes/connect/chat.fud",
+      "at": 16
+    },
+    "9512ae28": {
+      "source": "Desde un agente",
+      "translation": "From an agent",
+      "where": "src/routes/connect/chat.fud",
+      "at": 17
+    },
+    "d8efea10": {
+      "source": "Las fases de una pieza",
+      "translation": "The phases of a piece",
+      "where": "src/routes/connect/chat.fud",
+      "at": 18
+    }
+  }
+}

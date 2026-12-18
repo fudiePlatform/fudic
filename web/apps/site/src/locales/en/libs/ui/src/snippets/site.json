@@ -2,771 +2,925 @@
   "../../libs/ui/src/snippets/site.fud": {
     "b14591d7": {
       "source": "Fudic, inicio",
+      "translation": "Fudic, home",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 0
     },
     "6f77fec7": {
       "source": "<0>@</0>fudic",
+      "translation": "<0>@</0>fudic",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 1
     },
     "e021ee66": {
       "source": "Principal",
+      "translation": "Main",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 2
     },
     "0809d6ce": {
       "source": "Documentación",
+      "translation": "Documentation",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 3
     },
     "927698eb": {
       "source": "Tutoriales",
+      "translation": "Tutorials",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 4
     },
     "703cb928": {
       "source": "MCP",
+      "translation": "MCP",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 5
     },
     "0f300a58": {
       "source": "GitHub",
+      "translation": "GitHub",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 6
     },
     "0a225205": {
       "source": "Idioma",
+      "translation": "Language",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 7
     },
     "8115ad11": {
       "source": "<0>@</0>Lo que aprendes con Fudic es la web, no Fudic.",
+      "translation": "<0>@</0>What you learn with Fudic is the web, not Fudic.",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 8
     },
     "5f2b668e": {
       "source": "100 en Lighthouse, en móvil y escritorio · La seguridad del navegador, de serie · Solo estándares",
+      "translation": "100 on Lighthouse, on mobile and desktop · Browser security built in · Standards only",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 9
     },
     "abd1c2cc": {
       "source": "Pie de página",
+      "translation": "Footer",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 10
     },
     "fbfaf649": {
       "source": "Licencia MIT",
+      "translation": "MIT license",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 11
     },
     "a739b11d": {
       "source": "Anterior y siguiente",
+      "translation": "Previous and next",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 12
     },
     "f61a3a9b": {
       "source": "Anterior",
+      "translation": "Previous",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 13
     },
     "17144ce0": {
       "source": "Siguiente",
+      "translation": "Next",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 14
     },
     "461795c9": {
       "source": "Capítulos",
+      "translation": "Chapters",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 15
     },
     "9339a46e": {
       "source": "Empezar con Fudic",
+      "translation": "Getting started with Fudic",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 16
     },
     "d566fcb4": {
       "source": "Vienes de otro framework",
+      "translation": "Coming from another framework",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 17
     },
     "04d7f208": {
       "source": "Vienes de React",
+      "translation": "Coming from React",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 18
     },
     "cc503da7": {
       "source": "Vienes de Angular",
+      "translation": "Coming from Angular",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 19
     },
     "9b70c6af": {
       "source": "Vienes de Vue",
+      "translation": "Coming from Vue",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 20
     },
     "0b290902": {
       "source": "Vienes de Web Components",
+      "translation": "Coming from Web Components",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 21
     },
     "bda55d4a": {
       "source": "Arquitectura",
+      "translation": "Architecture",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 22
     },
     "8982992c": {
       "source": "Dónde se pinta",
+      "translation": "Where it renders",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 23
     },
     "71913f2c": {
       "source": "Cuándo despierta un componente",
+      "translation": "When a component wakes up",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 24
     },
     "c160546c": {
       "source": "La frontera con el servidor",
+      "translation": "The server boundary",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 25
     },
     "3b9eba0a": {
       "source": "El lenguaje <0>.fud</0>",
+      "translation": "The <0>.fud</0> language",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 26
     },
     "c8805a59": {
       "source": "Sintaxis de plantillas",
+      "translation": "Template syntax",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 27
     },
     "ad68bdb7": {
       "source": "Componentes",
+      "translation": "Components",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 28
     },
     "470b6c10": {
       "source": "Rutas y layouts",
+      "translation": "Routes and layouts",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 29
     },
     "02ce5ead": {
       "source": "Snippets",
+      "translation": "Snippets",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 30
     },
     "519ca320": {
       "source": "Expresiones y control de flujo",
+      "translation": "Expressions and control flow",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 31
     },
     "ac877766": {
       "source": "@await",
+      "translation": "@await",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 32
     },
     "503db2a5": {
       "source": "Atributos y propiedades",
+      "translation": "Attributes and properties",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 33
     },
     "c224ea4d": {
       "source": "Eventos",
+      "translation": "Events",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 34
     },
     "dfcbacac": {
       "source": "<0>ref</0> y <1>@raw</1>",
+      "translation": "<0>ref</0> and <1>@raw</1>",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 35
     },
     "2d8d78d6": {
       "source": "Reactividad y ciclo de vida",
+      "translation": "Reactivity and lifecycle",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 36
     },
     "5acdfedd": {
       "source": "Signals",
+      "translation": "Signals",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 37
     },
     "35806f56": {
       "source": "Ciclo de vida",
+      "translation": "Lifecycle",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 38
     },
     "56e08bc9": {
       "source": "Hidratación",
+      "translation": "Hydration",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 39
     },
     "e7270a09": {
       "source": "Estilos",
+      "translation": "Styles",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 40
     },
     "1446a638": {
       "source": "El CSS de un componente",
+      "translation": "A component''s CSS",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 41
     },
     "7732ce14": {
       "source": "Hojas compartidas",
+      "translation": "Shared stylesheets",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 42
     },
     "59d6fe43": {
       "source": "La guía de estilos",
+      "translation": "The style guide",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 43
     },
     "02339886": {
       "source": "La marca",
+      "translation": "The brand",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 44
     },
     "b201610c": {
       "source": "Cómo llega el CSS",
+      "translation": "How the CSS arrives",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 45
     },
     "85eb3100": {
       "source": "Servidor y datos",
+      "translation": "Server and data",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 46
     },
     "e462191a": {
       "source": "El contrato <0>.fudapi</0>",
+      "translation": "The <0>.fudapi</0> contract",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 47
     },
     "b5f30b98": {
       "source": "Tipos",
+      "translation": "Types",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 48
     },
     "e5fcc8b9": {
       "source": "Funciones de servidor",
+      "translation": "Server functions",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 49
     },
     "766acbba": {
       "source": "task",
+      "translation": "task",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 50
     },
     "f655afe3": {
       "source": "Middlewares y cadena",
+      "translation": "Middlewares and chains",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 51
     },
     "266253e7": {
       "source": "Reglas y patrones",
+      "translation": "Rules and patterns",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 52
     },
     "90aa1fa9": {
       "source": "Pipes",
+      "translation": "Pipes",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 53
     },
     "ceec4046": {
       "source": "Sesión y cookies",
+      "translation": "Session and cookies",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 54
     },
     "8822e93c": {
       "source": "El servidor",
+      "translation": "The server",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 55
     },
     "a9c2b2ce": {
       "source": "Páginas y rutas",
+      "translation": "Pages and routes",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 56
     },
     "27fdbbe8": {
       "source": "Rutas por carpetas",
+      "translation": "Folder-based routes",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 57
     },
     "6ef5a265": {
       "source": "Los datos de la página",
+      "translation": "The page''s data",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 58
     },
     "5bdea32a": {
       "source": "Cuándo se pinta: los modos",
+      "translation": "When it renders: the modes",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 59
     },
     "12ceaf20": {
       "source": "La página de error",
+      "translation": "The error page",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 60
     },
     "1b8313f4": {
       "source": "Early hints",
+      "translation": "Early hints",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 61
     },
     "5b83445a": {
       "source": "Formularios",
+      "translation": "Forms",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 62
     },
     "03abec08": {
       "source": "El formulario",
+      "translation": "The form",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 63
     },
     "06bb45a4": {
       "source": "Enlazar la vista",
+      "translation": "Binding the view",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 64
     },
     "8c889c11": {
       "source": "Validación y validez",
+      "translation": "Validation and validity",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 65
     },
     "a56c74bc": {
       "source": "Enviar al servidor",
+      "translation": "Submitting to the server",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 66
     },
     "7d2d9028": {
       "source": "Resultado y error",
+      "translation": "Result and error",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 67
     },
     "0466f5c6": {
       "source": "Ficheros",
+      "translation": "Files",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 68
     },
     "621b21b4": {
       "source": "Controles form-associated",
+      "translation": "Form-associated controls",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 69
     },
     "700c3188": {
       "source": "Service Worker",
+      "translation": "Service Worker",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 70
     },
     "3c5fab7e": {
       "source": "Qué hace",
+      "translation": "What it does",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 71
     },
     "bfe77570": {
       "source": "Datos y páginas en caché",
+      "translation": "Cached data and pages",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 72
     },
     "8f8ca61c": {
       "source": "Render isomórfico",
+      "translation": "Isomorphic rendering",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 73
     },
     "9ffe9921": {
       "source": "Las cabeceras del Service Worker",
+      "translation": "The Service Worker''s headers",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 74
     },
     "d07d35e0": {
       "source": "Internacionalización",
+      "translation": "Internationalization",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 75
     },
     "20d7ee8b": {
       "source": "Traducir una app",
+      "translation": "Translating an app",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 76
     },
     "e6958f32": {
       "source": "Textos en el código",
+      "translation": "Text in code",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 77
     },
     "7e0b8286": {
       "source": "Los catálogos",
+      "translation": "Catalogs",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 78
     },
     "5441a25e": {
       "source": "Idiomas y URLs",
+      "translation": "Languages and URLs",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 79
     },
     "23c0d8b1": {
       "source": "Inyección de dependencias",
+      "translation": "Dependency injection",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 80
     },
     "6b3e02f5": {
       "source": "Servicios",
+      "translation": "Services",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 81
     },
     "9e6136b0": {
       "source": "Dueños y subárboles",
+      "translation": "Owners and subtrees",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 82
     },
     "b483ade5": {
       "source": "Servidor y navegador",
+      "translation": "Server and browser",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 83
     },
     "1346f3c5": {
       "source": "Rendimiento",
+      "translation": "Performance",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 84
     },
     "00fb7551": {
       "source": "Qué la hace rápida",
+      "translation": "What makes it fast",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 85
     },
     "c8c8c129": {
       "source": "Las cachés del navegador",
+      "translation": "The browser''s caches",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 86
     },
     "73af2e4e": {
       "source": "Medir con Lighthouse",
+      "translation": "Measuring with Lighthouse",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 87
     },
     "11ea59ed": {
       "source": "Seguridad",
+      "translation": "Security",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 88
     },
     "e15aeb6f": {
       "source": "Lo que trae de serie",
+      "translation": "What comes built in",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 89
     },
     "9a9cc7f4": {
       "source": "Las cabeceras",
+      "translation": "The headers",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 90
     },
     "00d86d5f": {
       "source": "La CSP",
+      "translation": "The CSP",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 91
     },
     "df5dcd62": {
       "source": "HTML seguro",
+      "translation": "Safe HTML",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 92
     },
     "6ecb2413": {
       "source": "Pruebas",
+      "translation": "Testing",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 93
     },
     "9e729150": {
       "source": "Criterios",
+      "translation": "Criteria",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 94
     },
     "f05ce7b9": {
       "source": "El workbench",
+      "translation": "The workbench",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 95
     },
     "3b2cdd12": {
       "source": "Páginas y flujos",
+      "translation": "Pages and flows",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 96
     },
     "2c0454c9": {
       "source": "Tests unitarios",
+      "translation": "Unit tests",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 97
     },
     "dfc8d8aa": {
       "source": "Historial y aprobación",
+      "translation": "History and approval",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 98
     },
     "bcd4478a": {
       "source": "Términos propios",
+      "translation": "Custom terms",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 99
     },
     "0d5be002": {
       "source": "Tus propios pasos",
+      "translation": "Your own steps",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 100
     },
     "f296d801": {
       "source": "Preparar y actuar",
+      "translation": "Arrange and act",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 101
     },
     "4ef36c22": {
       "source": "Lo que comparten tus términos",
+      "translation": "What your terms share",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 102
     },
     "9da290f2": {
       "source": "Sustituir y compartir",
+      "translation": "Replacing and sharing",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 103
     },
     "05c6b805": {
       "source": "Referencia de un término",
+      "translation": "A term''s reference",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 104
     },
     "1b8bd915": {
       "source": "Configuración",
+      "translation": "Configuration",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 105
     },
     "f2fd6077": {
       "source": "fudic.json",
+      "translation": "fudic.json",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 106
     },
     "dbb2e367": {
       "source": "Estilos, idiomas y servidor",
+      "translation": "Styles, languages and server",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 107
     },
     "e36d09c0": {
       "source": "Diagnósticos",
+      "translation": "Diagnostics",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 108
     },
     "7094ad68": {
       "source": "Baseline",
+      "translation": "Baseline",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 109
     },
     "94376ff2": {
       "source": "sw.json",
+      "translation": "sw.json",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 110
     },
     "7ffd2d6f": {
       "source": "Lo que genera Fudic",
+      "translation": "What Fudic generates",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 111
     },
     "65a9a6de": {
       "source": "Plugin de Vite",
+      "translation": "Vite plugin",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 112
     },
     "6490b52c": {
       "source": "El plugin",
+      "translation": "The plugin",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 113
     },
     "a9cacd78": {
       "source": "En desarrollo",
+      "translation": "In development",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 114
     },
     "1d6200d9": {
       "source": "El build y la preview",
+      "translation": "Build and preview",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 115
     },
     "b42228e7": {
       "source": "Publicar",
+      "translation": "Deploying",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 116
     },
     "eabd154f": {
       "source": "Publicar una app",
+      "translation": "Deploying an app",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 117
     },
     "b761f837": {
       "source": "Conectores",
+      "translation": "Connectors",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 118
     },
     "60e927bb": {
       "source": "Cloudflare",
+      "translation": "Cloudflare",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 119
     },
     "ceb67335": {
       "source": "Escribir un conector",
+      "translation": "Writing a connector",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 120
     },
     "a14d89d2": {
       "source": "Editores",
+      "translation": "Editors",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 121
     },
     "e0cbaa66": {
       "source": "VS Code y compatibles",
+      "translation": "VS Code and compatible editors",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 122
     },
     "05400b57": {
       "source": "Escribir con el editor",
+      "translation": "Writing with the editor",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 123
     },
     "50eb487f": {
       "source": "Snippets, órdenes y ajustes",
+      "translation": "Snippets, commands and settings",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 124
     },
     "0823cbec": {
       "source": "Otros editores",
+      "translation": "Other editors",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 125
     },
     "f45f742d": {
       "source": "Herramientas",
+      "translation": "Tools",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 126
     },
     "830724a7": {
       "source": "La CLI",
+      "translation": "The CLI",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 127
     },
     "d5a7737e": {
       "source": "El formateador",
+      "translation": "The formatter",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 128
     },
     "10ff3731": {
       "source": "Referencia",
+      "translation": "Reference",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 129
     },
     "6053976e": {
       "source": "La referencia",
+      "translation": "The reference",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 130
     },
     "c51c4f95": {
       "source": "@fudic/core",
+      "translation": "@fudic/core",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 131
     },
     "802d9740": {
       "source": "@fudic/dom",
+      "translation": "@fudic/dom",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 132
     },
     "71dab156": {
       "source": "@fudic/forms",
+      "translation": "@fudic/forms",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 133
     },
     "bf0849b9": {
       "source": "@fudic/di",
+      "translation": "@fudic/di",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 134
     },
     "27fc053b": {
       "source": "@fudic/i18n",
+      "translation": "@fudic/i18n",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 135
     },
     "7bb2ae58": {
       "source": "@fudic/http",
+      "translation": "@fudic/http",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 136
     },
     "472ad5bb": {
       "source": "@fudic/server",
+      "translation": "@fudic/server",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 137
     },
     "d2d962b1": {
       "source": "@fudic/deploy",
+      "translation": "@fudic/deploy",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 138
     },
     "fd434e8d": {
       "source": "@fudic/testing",
+      "translation": "@fudic/testing",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 139
     },
     "57f5bf00": {
       "source": "El lenguaje <0>.fudapi</0>",
+      "translation": "The <0>.fudapi</0> language",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 140
     },
     "c45028a0": {
       "source": "El lenguaje <0>.fudspec</0>",
+      "translation": "The <0>.fudspec</0> language",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 141
     },
     "957a3b7e": {
       "source": "Páginas",
+      "translation": "Pages",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 142
     },
     "9c2555f7": {
       "source": "Trabajar con el MCP",
+      "translation": "Working with the MCP",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 143
     },
     "0b45f7ca": {
       "source": "Qué es Fudic",
+      "translation": "What Fudic is",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 144
     },
     "e2706bcd": {
       "source": "Una conversación de principio a fin",
+      "translation": "A conversation from start to finish",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 145
     },
     "50d20d10": {
       "source": "Conectarlo",
+      "translation": "Connecting it",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 146
     },
     "e35ca28c": {
       "source": "Desde un agente",
+      "translation": "From an agent",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 147
     },
     "dd305793": {
       "source": "Desde un chat",
+      "translation": "From a chat",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 148
     },
     "63aa4dd0": {
       "source": "Por dentro",
+      "translation": "Under the hood",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 149
     },
     "926cdba9": {
       "source": "Las fases de una pieza",
+      "translation": "The phases of a piece",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 150
     },
     "a3e2f00c": {
       "source": "Aprobar, caducar y reabrir",
+      "translation": "Approve, expire and reopen",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 151
     },
     "03edee36": {
       "source": "Lo que genera la CLI",
+      "translation": "What the CLI generates",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 152
     },
     "1dfcecc7": {
       "source": "Las herramientas",
+      "translation": "The tools",
       "where": "../../libs/ui/src/snippets/site.fud",
       "at": 153
     }

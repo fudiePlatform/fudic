@@ -1,0 +1,208 @@
+{
+  "routes/conversation.fud": {
+    "1e7cdb2e": {
+      "source": "Una conversación de principio a fin · Fudic",
+      "translation": "Una conversación de principio a fin · Fudic",
+      "where": "src/routes/conversation.fud",
+      "at": 0
+    },
+    "1259cf10": {
+      "source": "Una conversación real con un agente que no sabía nada de Fudic: de pedir tres componentes a tener el primero, un botón, aprobado y terminado con el MCP de Fudic.",
+      "translation": "Una conversación real con un agente que no sabía nada de Fudic: de pedir tres componentes a tener el primero, un botón, aprobado y terminado con el MCP de Fudic.",
+      "where": "src/routes/conversation.fud",
+      "at": 1
+    },
+    "95b947e8": {
+      "source": "Una conversación real con el MCP de Fudic, de la petición al primer componente terminado.",
+      "translation": "Una conversación real con el MCP de Fudic, de la petición al primer componente terminado.",
+      "where": "src/routes/conversation.fud",
+      "at": 2
+    },
+    "6d7bae7a": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/conversation.fud",
+      "at": 3
+    },
+    "94e9b8e2": {
+      "source": "La petición",
+      "translation": "La petición",
+      "where": "src/routes/conversation.fud",
+      "at": 4
+    },
+    "a36771a4": {
+      "source": "La propuesta",
+      "translation": "La propuesta",
+      "where": "src/routes/conversation.fud",
+      "at": 5
+    },
+    "f407eb33": {
+      "source": "Las pruebas, en rojo",
+      "translation": "Las pruebas, en rojo",
+      "where": "src/routes/conversation.fud",
+      "at": 6
+    },
+    "f3019d87": {
+      "source": "La vista",
+      "translation": "La vista",
+      "where": "src/routes/conversation.fud",
+      "at": 7
+    },
+    "129e29ad": {
+      "source": "El aspecto",
+      "translation": "El aspecto",
+      "where": "src/routes/conversation.fud",
+      "at": 8
+    },
+    "6ab70e07": {
+      "source": "Terminado",
+      "translation": "Terminado",
+      "where": "src/routes/conversation.fud",
+      "at": 9
+    },
+    "1222c593": {
+      "source": "Una conversación de principio a fin",
+      "translation": "Una conversación de principio a fin",
+      "where": "src/routes/conversation.fud",
+      "at": 10
+    },
+    "fbaf021d": {
+      "source": "Esta es una conversación real con Claude Code, que no sabía nada de Fudic, en un proyecto recién creado con <0><1>fudic new shop</1></0>. La persona pide tres componentes y la conversación termina con el primero, un botón, aprobado y terminado. Las citas son lo que escribió la persona, y entre medias se resume lo que hizo el modelo.",
+      "translation": "Esta es una conversación real con Claude Code, que no sabía nada de Fudic, en un proyecto recién creado con <0><1>fudic new shop</1></0>. La persona pide tres componentes y la conversación termina con el primero, un botón, aprobado y terminado. Las citas son lo que escribió la persona, y entre medias se resume lo que hizo el modelo.",
+      "where": "src/routes/conversation.fud",
+      "at": 11
+    },
+    "e8f0fa75": {
+      "source": "Quiero tres componentes para mi tienda: un botón, una tarjeta de producto y un campo de texto. ¿Por dónde empezamos?",
+      "translation": "Quiero tres componentes para mi tienda: un botón, una tarjeta de producto y un campo de texto. ¿Por dónde empezamos?",
+      "where": "src/routes/conversation.fud",
+      "at": 12
+    },
+    "f52dc199": {
+      "source": "El modelo llamó a <0>fudic_status</0> y leyó en la guía cómo es Fudic y cómo se trabaja. Empezó por el botón: lo creó con <1>fudic_generate</1> y escribió una propuesta.",
+      "translation": "El modelo llamó a <0>fudic_status</0> y leyó en la guía cómo es Fudic y cómo se trabaja. Empezó por el botón: lo creó con <1>fudic_generate</1> y escribió una propuesta.",
+      "where": "src/routes/conversation.fud",
+      "at": 13
+    },
+    "6bef05b2": {
+      "source": "También vio que el proyecto ya tenía colores y tipografías, y los dio por buenos sin preguntar. Tenía que haberlos acordado con la persona, y fue el primero de los dos desvíos de esta conversación.",
+      "translation": "También vio que el proyecto ya tenía colores y tipografías, y los dio por buenos sin preguntar. Tenía que haberlos acordado con la persona, y fue el primero de los dos desvíos de esta conversación.",
+      "where": "src/routes/conversation.fud",
+      "at": 14
+    },
+    "9aac69c0": {
+      "source": "El modelo propuso cinco props, entre ellas la variante, el tamaño y si el botón está deshabilitado, y nueve criterios. Estos son dos de ellos:",
+      "translation": "El modelo propuso cinco props, entre ellas la variante, el tamaño y si el botón está deshabilitado, y nueve criterios. Estos son dos de ellos:",
+      "where": "src/routes/conversation.fud",
+      "at": 15
+    },
+    "3ab5a6ad": {
+      "source": "Cada criterio monta el botón con un caso de su fixture, el fichero que guarda un juego de props con nombre para cada variante, como <0>base</0> o <1>disabled</1>. Al enseñar la propuesta, el modelo preguntó si hacía falta un botón de ancho completo y si sobraba el tamaño pequeño.",
+      "translation": "Cada criterio monta el botón con un caso de su fixture, el fichero que guarda un juego de props con nombre para cada variante, como <0>base</0> o <1>disabled</1>. Al enseñar la propuesta, el modelo preguntó si hacía falta un botón de ancho completo y si sobraba el tamaño pequeño.",
+      "where": "src/routes/conversation.fud",
+      "at": 16
+    },
+    "63019cb6": {
+      "source": "Quita el tamaño sm, de momento sobra, y no hace falta ancho completo. Lo demás está bien: apruebo las props y los criterios.",
+      "translation": "Quita el tamaño sm, de momento sobra, y no hace falta ancho completo. Lo demás está bien: apruebo las props y los criterios.",
+      "where": "src/routes/conversation.fud",
+      "at": 17
+    },
+    "ad6dac08": {
+      "source": "Antes de escribir el botón, el modelo escribió ocho tests unitarios, que tenían que fallar. Las dos primeras veces salieron rotos, y los corrigió hasta que los ocho fallaron por la razón correcta: el botón aún no existía.",
+      "translation": "Antes de escribir el botón, el modelo escribió ocho tests unitarios, que tenían que fallar. Las dos primeras veces salieron rotos, y los corrigió hasta que los ocho fallaron por la razón correcta: el botón aún no existía.",
+      "where": "src/routes/conversation.fud",
+      "at": 18
+    },
+    "38ab512d": {
+      "source": "Un criterio daba error porque enfocaba el botón antes de que existiera. El modelo lo reescribió y, como el criterio ya estaba aprobado, la aprobación caducó. El modelo enseñó el cambio línea a línea y volvió a preguntar.",
+      "translation": "Un criterio daba error porque enfocaba el botón antes de que existiera. El modelo lo reescribió y, como el criterio ya estaba aprobado, la aprobación caducó. El modelo enseñó el cambio línea a línea y volvió a preguntar.",
+      "where": "src/routes/conversation.fud",
+      "at": 19
+    },
+    "19d7acee": {
+      "source": "Sí, así está mejor. Apruébalo y sigue con el botón.",
+      "translation": "Sí, así está mejor. Apruébalo y sigue con el botón.",
+      "where": "src/routes/conversation.fud",
+      "at": 20
+    },
+    "5644b204": {
+      "source": "<0>fudic new</0> trae una guía de estilos, el CSS de cada elemento HTML con los colores del proyecto. El modelo escribió el botón sobre el CSS de <1><button></1> de esa guía, que ya daba el color, el foco y el estado deshabilitado. Los nueve criterios pasaron, pero dos tests fallaban. El modelo vio que el error estaba en esos dos tests y no los cambió por su cuenta: explicó qué fallaba y propuso la corrección.",
+      "translation": "<0>fudic new</0> trae una guía de estilos, el CSS de cada elemento HTML con los colores del proyecto. El modelo escribió el botón sobre el CSS de <1><button></1> de esa guía, que ya daba el color, el foco y el estado deshabilitado. Los nueve criterios pasaron, pero dos tests fallaban. El modelo vio que el error estaba en esos dos tests y no los cambió por su cuenta: explicó qué fallaba y propuso la corrección.",
+      "where": "src/routes/conversation.fud",
+      "at": 21
+    },
+    "db0029f7": {
+      "source": "Sí, corrige el test. Y enséñame cómo queda.",
+      "translation": "Sí, corrige el test. Y enséñame cómo queda.",
+      "where": "src/routes/conversation.fud",
+      "at": 22
+    },
+    "9644dd60": {
+      "source": "El modelo hizo las capturas de los seis casos y vio un problema por su cuenta: el botón ocupado y el deshabilitado se veían igual de apagados. Propuso que el ocupado se viera entero y que avisara solo el indicador que gira.",
+      "translation": "El modelo hizo las capturas de los seis casos y vio un problema por su cuenta: el botón ocupado y el deshabilitado se veían igual de apagados. Propuso que el ocupado se viera entero y que avisara solo el indicador que gira.",
+      "where": "src/routes/conversation.fud",
+      "at": 23
+    },
+    "d1358d3e": {
+      "source": "Tienes razón: deja ocupada a plena opacidad, que avise solo el indicador. No publiques nada, enséñamela otra vez aquí y si queda bien la apruebo.",
+      "translation": "Tienes razón: deja ocupada a plena opacidad, que avise solo el indicador. No publiques nada, enséñamela otra vez aquí y si queda bien la apruebo.",
+      "where": "src/routes/conversation.fud",
+      "at": 24
+    },
+    "f58a5636": {
+      "source": "El modelo cambió el CSS, volvió a pasar los tests y los criterios, y enseñó los seis casos otra vez:",
+      "translation": "El modelo cambió el CSS, volvió a pasar los tests y los criterios, y enseñó los seis casos otra vez:",
+      "where": "src/routes/conversation.fud",
+      "at": 25
+    },
+    "273b2172": {
+      "source": "Seis botones. Arriba, Añadir al carrito en azul, Seguir comprando en blanco con borde gris y Vaciar el carrito en rojo. Abajo, Sin stock en azul apagado, Añadir al carrito en azul con un aro que gira, y Añadir al carrito y seguir con la compra en una sola línea.",
+      "translation": "Seis botones. Arriba, Añadir al carrito en azul, Seguir comprando en blanco con borde gris y Vaciar el carrito en rojo. Abajo, Sin stock en azul apagado, Añadir al carrito en azul con un aro que gira, y Añadir al carrito y seguir con la compra en una sola línea.",
+      "where": "src/routes/conversation.fud",
+      "at": 26
+    },
+    "c4525048": {
+      "source": "Los seis casos del fixture: base, secundaria y peligro arriba; deshabilitada, ocupada y texto largo abajo.",
+      "translation": "Los seis casos del fixture: base, secundaria y peligro arriba; deshabilitada, ocupada y texto largo abajo.",
+      "where": "src/routes/conversation.fud",
+      "at": 27
+    },
+    "b1fe12a8": {
+      "source": "Al enseñarlos, el modelo dijo que las capturas de antes seguían guardadas para compararlas, y no era cierto. Fue el segundo desvío. Cómo se corrige uno así lo cuenta <0>Cuando el modelo se desvía</0>.",
+      "translation": "Al enseñarlos, el modelo dijo que las capturas de antes seguían guardadas para compararlas, y no era cierto. Fue el segundo desvío. Cómo se corrige uno así lo cuenta <0>Cuando el modelo se desvía</0>.",
+      "where": "src/routes/conversation.fud",
+      "at": 28
+    },
+    "9a15cb05": {
+      "source": "Sí, apruebo cómo se ve. Ciérralo; la tarjeta la dejamos para mañana.",
+      "translation": "Sí, apruebo cómo se ve. Ciérralo; la tarjeta la dejamos para mañana.",
+      "where": "src/routes/conversation.fud",
+      "at": 29
+    },
+    "60bcf74b": {
+      "source": "El modelo apuntó el aspecto, documentó el botón y lo marcó como terminado. El historial del botón guarda la conversación entera:",
+      "translation": "El modelo apuntó el aspecto, documentó el botón y lo marcó como terminado. El historial del botón guarda la conversación entera:",
+      "where": "src/routes/conversation.fud",
+      "at": 30
+    },
+    "8099d1d8": {
+      "source": "La persona escribió seis mensajes en una hora y tomó tres decisiones: aprobó los criterios, aprobó el criterio reescrito y aprobó el aspecto. El resto lo hizo el modelo.",
+      "translation": "La persona escribió seis mensajes en una hora y tomó tres decisiones: aprobó los criterios, aprobó el criterio reescrito y aprobó el aspecto. El resto lo hizo el modelo.",
+      "where": "src/routes/conversation.fud",
+      "at": 31
+    },
+    "aa3b569c": {
+      "source": "Qué es Fudic",
+      "translation": "Qué es Fudic",
+      "where": "src/routes/conversation.fud",
+      "at": 32
+    },
+    "7ed1be54": {
+      "source": "Desde un agente",
+      "translation": "Desde un agente",
+      "where": "src/routes/conversation.fud",
+      "at": 33
+    }
+  }
+}

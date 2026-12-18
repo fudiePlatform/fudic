@@ -4,7 +4,7 @@
       "source": "En <0>fudic dev</0> no se registra, para que lo que ves sea siempre lo último que guardaste.",
       "translation": "En <0>fudic dev</0> no se registra, para que lo que ves sea siempre lo último que guardaste.",
       "where": "src/routes/docs/service-worker.fud",
-      "at": 32
+      "at": 30
     },
     "e3fe00db": {
       "source": "Qué hace el Service Worker · Fudic",
@@ -174,69 +174,69 @@
       "where": "src/routes/docs/service-worker.fud",
       "at": 27
     },
-    "08119086": {
-      "source": "fudic new my-app --sw",
-      "translation": "fudic new my-app --sw",
-      "where": "src/routes/docs/service-worker.fud",
-      "at": 28
-    },
     "182405a4": {
       "source": "A una app que ya existe se le añade con <0>fudic g sw</0> (<1><2>fudic generate sw</2></1>). Las dos formas escriben los mismos dos ficheros, <3>sw.json</3> y <4>sw.headers</4>:",
       "translation": "A una app que ya existe se le añade con <0>fudic g sw</0> (<1><2>fudic generate sw</2></1>). Las dos formas escriben los mismos dos ficheros, <3>sw.json</3> y <4>sw.headers</4>:",
       "where": "src/routes/docs/service-worker.fud",
-      "at": 29
-    },
-    "64e08ae4": {
-      "source": "fudic g sw",
-      "translation": "fudic g sw",
-      "where": "src/routes/docs/service-worker.fud",
-      "at": 30
+      "at": 28
     },
     "7b0d47c6": {
       "source": "Para quitarlo, se borran <0>sw.json</0> y <1>sw.headers</1>. Sin Service Worker todo funciona igual, pintado por el servidor (<2>Sin Service Worker</2>). Esta web no lo tiene: sus páginas son <3>ssg</3> y cambian con cada despliegue.",
       "translation": "Para quitarlo, se borran <0>sw.json</0> y <1>sw.headers</1>. Sin Service Worker todo funciona igual, pintado por el servidor (<2>Sin Service Worker</2>). Esta web no lo tiene: sus páginas son <3>ssg</3> y cambian con cada despliegue.",
       "where": "src/routes/docs/service-worker.fud",
-      "at": 31
+      "at": 29
     },
     "a5a7574b": {
       "source": "Una página que pinta el Service Worker lleva las cabeceras de <0>page.headers</0> y su propio nonce, igual que si la mandara el servidor (<1>El nonce</1>).",
       "translation": "Una página que pinta el Service Worker lleva las cabeceras de <0>page.headers</0> y su propio nonce, igual que si la mandara el servidor (<1>El nonce</1>).",
       "where": "src/routes/docs/service-worker.fud",
-      "at": 33
+      "at": 31
     },
     "d92c9449": {
       "source": "Con <0>page persist</0>, sirve el HTML guardado de la URL en vez de pintarla (<1>Guardar el HTML</1>).",
       "translation": "Con <0>page persist</0>, sirve el HTML guardado de la URL en vez de pintarla (<1>Guardar el HTML</1>).",
       "where": "src/routes/docs/service-worker.fud",
-      "at": 34
+      "at": 32
     },
     "aad193a7": {
       "source": "También sirve desde su caché el runtime de Fudic, las URLs que lista <0>shell</0> y lo que casa con un patrón de <1>resources</1>.",
       "translation": "También sirve desde su caché el runtime de Fudic, las URLs que lista <0>shell</0> y lo que casa con un patrón de <1>resources</1>.",
       "where": "src/routes/docs/service-worker.fud",
-      "at": 35
+      "at": 33
     },
     "1123dddf": {
       "source": "Las funciones de servidor y el token de <0>csrf</0> no los toca nunca: van siempre a la red.",
       "translation": "Las funciones de servidor y el token de <0>csrf</0> no los toca nunca: van siempre a la red.",
       "where": "src/routes/docs/service-worker.fud",
-      "at": 36
+      "at": 34
     },
     "bc8df88e": {
       "source": "<0>Usar Service Workers</0>: instalar, activar y tomar el control.",
       "translation": "<0>Usar Service Workers</0>: instalar, activar y tomar el control.",
       "where": "src/routes/docs/service-worker.fud",
-      "at": 37
+      "at": 35
     },
     "c866a31f": {
       "source": "<0><1>Cache</1></0>: donde guarda el código y los datos.",
       "translation": "<0><1>Cache</1></0>: donde guarda el código y los datos.",
       "where": "src/routes/docs/service-worker.fud",
-      "at": 38
+      "at": 36
     },
     "2439e6fe": {
       "source": "<0><1>FetchEvent.respondWith()</1></0>: cómo responde a una navegación.",
       "translation": "<0><1>FetchEvent.respondWith()</1></0>: cómo responde a una navegación.",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 37
+    },
+    "03aa402a": {
+      "source": "Controles form-associated",
+      "translation": "Controles form-associated",
+      "where": "src/routes/docs/service-worker.fud",
+      "at": 38
+    },
+    "f3820ded": {
+      "source": "Datos y páginas en caché",
+      "translation": "Datos y páginas en caché",
       "where": "src/routes/docs/service-worker.fud",
       "at": 39
     }

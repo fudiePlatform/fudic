@@ -1,0 +1,220 @@
+{
+  "routes/submitting.fud": {
+    "28402559": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/submitting.fud",
+      "at": 9
+    },
+    "38674969": {
+      "source": "Envías un formulario de suscripción a una función de servidor, sin escribir ningún <0>fetch</0>, y compruebas que el servidor lo vuelve a validar antes de dárselo a tu código.",
+      "translation": "Envías un formulario de suscripción a una función de servidor, sin escribir ningún <0>fetch</0>, y compruebas que el servidor lo vuelve a validar antes de dárselo a tu código.",
+      "where": "src/routes/submitting.fud",
+      "at": 13
+    },
+    "cc95a8d1": {
+      "source": "Enviar al servidor · Tutoriales de Fudic",
+      "translation": "Enviar al servidor · Tutoriales de Fudic",
+      "where": "src/routes/submitting.fud",
+      "at": 0
+    },
+    "b6a9dfd2": {
+      "source": "Envía un formulario de Fudic a una función de servidor con form:=, recíbelo validado en su handler y comprueba con curl que el servidor vuelve a validar lo que llega.",
+      "translation": "Envía un formulario de Fudic a una función de servidor con form:=, recíbelo validado en su handler y comprueba con curl que el servidor vuelve a validar lo que llega.",
+      "where": "src/routes/submitting.fud",
+      "at": 1
+    },
+    "0608611e": {
+      "source": "Un formulario de Fudic enviado a una función de servidor, sin fetch y validado en los dos extremos.",
+      "translation": "Un formulario de Fudic enviado a una función de servidor, sin fetch y validado en los dos extremos.",
+      "where": "src/routes/submitting.fud",
+      "at": 2
+    },
+    "d0cd72c4": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/submitting.fud",
+      "at": 3
+    },
+    "e2038287": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/submitting.fud",
+      "at": 4
+    },
+    "7df06dae": {
+      "source": "1. Crea la app y su contrato",
+      "translation": "1. Crea la app y su contrato",
+      "where": "src/routes/submitting.fud",
+      "at": 5
+    },
+    "387f9dc7": {
+      "source": "2. Declara la función y su formulario",
+      "translation": "2. Declara la función y su formulario",
+      "where": "src/routes/submitting.fud",
+      "at": 6
+    },
+    "94b034d8": {
+      "source": "3. Recíbelo en el servidor",
+      "translation": "3. Recíbelo en el servidor",
+      "where": "src/routes/submitting.fud",
+      "at": 7
+    },
+    "a41e7c0f": {
+      "source": "4. El servidor no se fía",
+      "translation": "4. El servidor no se fía",
+      "where": "src/routes/submitting.fud",
+      "at": 8
+    },
+    "0de2f44a": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/submitting.fud",
+      "at": 10
+    },
+    "142a33fa": {
+      "source": "Formularios",
+      "translation": "Formularios",
+      "where": "src/routes/submitting.fud",
+      "at": 11
+    },
+    "79cc54cd": {
+      "source": "Enviar al servidor",
+      "translation": "Enviar al servidor",
+      "where": "src/routes/submitting.fud",
+      "at": 12
+    },
+    "1bc31357": {
+      "source": "Declarar una función de servidor que recibe un formulario.",
+      "translation": "Declarar una función de servidor que recibe un formulario.",
+      "where": "src/routes/submitting.fud",
+      "at": 14
+    },
+    "8e5456b9": {
+      "source": "Enviarlo desde la página con <0>form:=</0>, leerlo en el handler y llevar a otra página.",
+      "translation": "Enviarlo desde la página con <0>form:=</0>, leerlo en el handler y llevar a otra página.",
+      "where": "src/routes/submitting.fud",
+      "at": 15
+    },
+    "37e8ed29": {
+      "source": "Ver que el servidor rechaza lo que no cumple las reglas, venga de donde venga.",
+      "translation": "Ver que el servidor rechaza lo que no cumple las reglas, venga de donde venga.",
+      "where": "src/routes/submitting.fud",
+      "at": 16
+    },
+    "265b025c": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Si no has hecho ningún formulario, empieza por <0>Un formulario con binding</0>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Si no has hecho ningún formulario, empieza por <0>Un formulario con binding</0>.",
+      "where": "src/routes/submitting.fud",
+      "at": 17
+    },
+    "a174be47": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> crea el contrato de la página (<2>index.fudapi</2>), el código de servidor que lo implementa (<3>src/server/routes/index.ts</3>), enlaza el contrato desde la página y añade <4>@fudic/http</4> al <5>package.json</5> y lo instala. Añade también los formularios:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> crea el contrato de la página (<2>index.fudapi</2>), el código de servidor que lo implementa (<3>src/server/routes/index.ts</3>), enlaza el contrato desde la página y añade <4>@fudic/http</4> al <5>package.json</5> y lo instala. Añade también los formularios:",
+      "where": "src/routes/submitting.fud",
+      "at": 18
+    },
+    "f2a21eb4": {
+      "source": "La CLI ha escrito en el contrato unos datos de ejemplo para la página. Sustitúyelos por una función <0>post</0> que recibe un formulario, y por ese formulario:",
+      "translation": "La CLI ha escrito en el contrato unos datos de ejemplo para la página. Sustitúyelos por una función <0>post</0> que recibe un formulario, y por ese formulario:",
+      "where": "src/routes/submitting.fud",
+      "at": 19
+    },
+    "1dc29401": {
+      "source": "La función no lleva argumentos: recibe el formulario entero, con <0>form</0>. Como el formulario está en el mismo contrato que la función, el navegador y el servidor lo construyen desde la misma declaración.",
+      "translation": "La función no lleva argumentos: recibe el formulario entero, con <0>form</0>. Como el formulario está en el mismo contrato que la función, el navegador y el servidor lo construyen desde la misma declaración.",
+      "where": "src/routes/submitting.fud",
+      "at": 20
+    },
+    "e95bbf20": {
+      "source": "Tras suscribirse, la persona irá a una página de agradecimiento. Créala:",
+      "translation": "Tras suscribirse, la persona irá a una página de agradecimiento. Créala:",
+      "where": "src/routes/submitting.fud",
+      "at": 21
+    },
+    "5e742a9b": {
+      "source": "Sustituye el código de servidor por el handler de <0>subscribe</0>. Escribe en la terminal lo que recibe y lleva a <1>/thanks</1>:",
+      "translation": "Sustituye el código de servidor por el handler de <0>subscribe</0>. Escribe en la terminal lo que recibe y lleva a <1>/thanks</1>:",
+      "where": "src/routes/submitting.fud",
+      "at": 22
+    },
+    "a4f47b45": {
+      "source": "En el handler, el formulario está en <0>ctx.form</0>, ya validado y con sus tipos: <1>email</1> es un <2>string</2> que cumple las dos reglas. <3>throw redirect()</3> responde con una redirección, y la página la sigue. Ahora la página. <4>form:=@subscribe</4> hace que un envío válido llame a la función:",
+      "translation": "En el handler, el formulario está en <0>ctx.form</0>, ya validado y con sus tipos: <1>email</1> es un <2>string</2> que cumple las dos reglas. <3>throw redirect()</3> responde con una redirección, y la página la sigue. Ahora la página. <4>form:=@subscribe</4> hace que un envío válido llame a la función:",
+      "where": "src/routes/submitting.fud",
+      "at": 23
+    },
+    "f2900ebc": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1> con la pestaña Red de las herramientas del navegador a la vista, y prueba:",
+      "translation": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1> con la pestaña Red de las herramientas del navegador a la vista, y prueba:",
+      "where": "src/routes/submitting.fud",
+      "at": 24
+    },
+    "b9290e81": {
+      "source": "<0>Escribe <1>ada</1> y pulsa Subscribe.</0> Sale «That email does not look valid.» y en la pestaña Red no aparece ninguna petición: el navegador ya sabe que no vale.",
+      "translation": "<0>Escribe <1>ada</1> y pulsa Subscribe.</0> Sale «That email does not look valid.» y en la pestaña Red no aparece ninguna petición: el navegador ya sabe que no vale.",
+      "where": "src/routes/submitting.fud",
+      "at": 25
+    },
+    "039920e1": {
+      "source": "<0>Escribe <1>ada@example.com</1> y pulsa Subscribe.</0> En la pestaña Red aparece un <2>POST</2> a <3>/_fudic/fn/routes/index/subscribe</3> que responde <4>303</4>, y la página navega a <5>/thanks</5>. En la terminal de <6>fudic dev</6> sale la línea del handler:",
+      "translation": "<0>Escribe <1>ada@example.com</1> y pulsa Subscribe.</0> En la pestaña Red aparece un <2>POST</2> a <3>/_fudic/fn/routes/index/subscribe</3> que responde <4>303</4>, y la página navega a <5>/thanks</5>. En la terminal de <6>fudic dev</6> sale la línea del handler:",
+      "where": "src/routes/submitting.fud",
+      "at": 26
+    },
+    "8ee9ed20": {
+      "source": "No has escrito el <0>fetch</0>, ni la URL, ni la conversión de los datos: <1>form:=</1> llama a la función como si fuera local. El formulario viaja en el formato binario de Fudic, sin los nombres de los campos, que los dos extremos conocen por la declaración. Enseñar en la página lo que responde el servidor es el tutorial siguiente.",
+      "translation": "No has escrito el <0>fetch</0>, ni la URL, ni la conversión de los datos: <1>form:=</1> llama a la función como si fuera local. El formulario viaja en el formato binario de Fudic, sin los nombres de los campos, que los dos extremos conocen por la declaración. Enseñar en la página lo que responde el servidor es el tutorial siguiente.",
+      "where": "src/routes/submitting.fud",
+      "at": 27
+    },
+    "60f9bc66": {
+      "source": "La validación del navegador sirve para avisar antes, pero cualquiera puede llamar a la función sin pasar por tu página. Para probarlo con <0>curl</0>, haz que la función acepte también JSON, con <1>use json</1>:",
+      "translation": "La validación del navegador sirve para avisar antes, pero cualquiera puede llamar a la función sin pasar por tu página. Para probarlo con <0>curl</0>, haz que la función acepte también JSON, con <1>use json</1>:",
+      "where": "src/routes/submitting.fud",
+      "at": 28
+    },
+    "15f93e11": {
+      "source": "Guarda y llama a la función desde otra terminal, con un email que no vale (en Windows, desde Git Bash o WSL):",
+      "translation": "Guarda y llama a la función desde otra terminal, con un email que no vale (en Windows, desde Git Bash o WSL):",
+      "where": "src/routes/submitting.fud",
+      "at": 29
+    },
+    "65199ae8": {
+      "source": "El servidor ha validado con las mismas reglas que el navegador y ha respondido <0>422</0>, con la regla que falla en cada campo. El handler no se ha ejecutado: en la terminal de <1>fudic dev</1> no ha salido ninguna línea. Prueba ahora sin el campo, con <2>-d '''{}'''</2>:",
+      "translation": "El servidor ha validado con las mismas reglas que el navegador y ha respondido <0>422</0>, con la regla que falla en cada campo. El handler no se ha ejecutado: en la terminal de <1>fudic dev</1> no ha salido ninguna línea. Prueba ahora sin el campo, con <2>-d '''{}'''</2>:",
+      "where": "src/routes/submitting.fud",
+      "at": 30
+    },
+    "c89af67c": {
+      "source": "Un formulario al que le falta un campo es un <0>400</0>. Y con <1>-d '''{'\"email\":\"ada@example.com\"'}'''</1> la terminal escribe <2>[subscribe] ada@example.com</2>, y la función responde con la redirección del handler:",
+      "translation": "Un formulario al que le falta un campo es un <0>400</0>. Y con <1>-d '''{'\"email\":\"ada@example.com\"'}'''</1> la terminal escribe <2>[subscribe] ada@example.com</2>, y la función responde con la redirección del handler:",
+      "where": "src/routes/submitting.fud",
+      "at": 31
+    },
+    "bf37dc87": {
+      "source": "Cómo recoge la página los errores del servidor el formulario y cómo devuelves un error propio desde el handler está en <0>Enviar al servidor</0>.",
+      "translation": "Cómo recoge la página los errores del servidor el formulario y cómo devuelves un error propio desde el handler está en <0>Enviar al servidor</0>.",
+      "where": "src/routes/submitting.fud",
+      "at": 32
+    },
+    "57714f03": {
+      "source": "El proyecto terminado está en <0>la solución de Enviar al servidor, en GitHub</0>. Compara tu <1>index.fudapi</1> y tu <2>src/server/routes/index.ts</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Enviar al servidor, en GitHub</0>. Compara tu <1>index.fudapi</1> y tu <2>src/server/routes/index.ts</2> con los suyos.",
+      "where": "src/routes/submitting.fud",
+      "at": 33
+    },
+    "1a6f58e7": {
+      "source": "Validación y mensajes de error",
+      "translation": "Validación y mensajes de error",
+      "where": "src/routes/submitting.fud",
+      "at": 34
+    },
+    "5f7f5020": {
+      "source": "Subir ficheros",
+      "translation": "Subir ficheros",
+      "where": "src/routes/submitting.fud",
+      "at": 35
+    }
+  }
+}

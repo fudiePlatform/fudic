@@ -2,158 +2,177 @@
   "routes/docs/di.fud": {
     "91944208": {
       "source": "Servicios en Fudic: una clase que varios componentes comparten sin pasarla por props, pedida con inject() y sin constructores con parámetros. Tokens para lo que no es una clase.",
+      "translation": "Services in Fudic: a class that several components share without passing it through props, requested with inject() and with no constructor parameters. Tokens for whatever isn''t a class.",
       "where": "src/routes/docs/di.fud",
       "at": 1
     },
     "dc108a9d": {
       "source": "Servicios · Fudic",
+      "translation": "Services · Fudic",
       "where": "src/routes/docs/di.fud",
       "at": 0
     },
     "1ced387f": {
       "source": "Una clase que varios componentes comparten, pedida con inject().",
+      "translation": "A class that several components share, requested with inject().",
       "where": "src/routes/docs/di.fud",
       "at": 2
     },
     "90d7b1aa": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/di.fud",
       "at": 3
     },
     "78b51c05": {
       "source": "Un servicio",
+      "translation": "A service",
       "where": "src/routes/docs/di.fud",
       "at": 4
     },
     "bdf015d3": {
       "source": "Pedirlo con inject()",
+      "translation": "Requesting it with inject()",
       "where": "src/routes/docs/di.fud",
       "at": 5
     },
     "c47d168a": {
       "source": "Un servicio que usa otro",
+      "translation": "A service that uses another",
       "where": "src/routes/docs/di.fud",
       "at": 6
     },
     "9a993b29": {
       "source": "Lo que no es una clase: tokens",
+      "translation": "What isn''t a class: tokens",
       "where": "src/routes/docs/di.fud",
       "at": 7
     },
     "5ced7cfb": {
       "source": "Opcional y uno nuevo cada vez",
+      "translation": "Optional, and a new one every time",
       "where": "src/routes/docs/di.fud",
       "at": 8
     },
     "a62c072b": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/di.fud",
       "at": 9
     },
     "8cc48954": {
       "source": "Servicios",
+      "translation": "Services",
       "where": "src/routes/docs/di.fud",
       "at": 10
     },
     "facb6db7": {
       "source": "Un servicio es un objeto que varios componentes comparten sin pasárselo de prop en prop: un carrito, un registro de lo que pasa, el cliente de una API. Se registra una vez y cada componente lo pide con <0>inject()</0>.",
+      "translation": "A service is an object that several components share without handing it down from prop to prop: a shopping cart, a log of what happens, an API client. You register it once and each component requests it with <0>inject()</0>.",
       "where": "src/routes/docs/di.fud",
       "at": 11
     },
     "ce53986b": {
       "source": "Un servicio es una clase normal de TypeScript. <0>Service</0> la registra en la raíz, así que toda la página comparte una sola instancia:",
+      "translation": "A service is a regular TypeScript class. <0>Service</0> registers it at the root, so the whole page shares a single instance:",
       "where": "src/routes/docs/di.fud",
       "at": 12
     },
-    "af0666e1": {
-      "source": "import '{' Service '}' from \"@fudic/di\";\n\nexport class Logger '{'\n  readonly entries: string[] = [];\n\n  log(message: string): void '{'\n    this.entries.push(message);\n  '}'\n'}'\nService(Logger);",
+    "ded5557d": {
+      "source": "<0>Service</0> es un decorador estándar de JavaScript, de <1>la propuesta de decoradores</1> del TC39, que está en fase 3. Hoy las herramientas de build aún no transforman los decoradores estándar, así que se llama como una función, debajo de la clase. Cuando los transformen, se podrá escribir <2>@Service</2> encima de la clase. Es la misma función.",
+      "translation": "<0>Service</0> is a standard JavaScript decorator, from the TC39 <1>decorators proposal</1>, which is at stage 3. Build tools don''t yet transform standard decorators, so for now you call it as a function, below the class. Once they do, you will be able to write <2>@Service</2> above the class. It is the same function.",
       "where": "src/routes/docs/di.fud",
       "at": 13
     },
-    "ded5557d": {
-      "source": "<0>Service</0> es un decorador estándar de JavaScript, de <1>la propuesta de decoradores</1> del TC39, que está en fase 3. Hoy las herramientas de build aún no transforman los decoradores estándar, así que se llama como una función, debajo de la clase. Cuando los transformen, se podrá escribir <2>@Service</2> encima de la clase. Es la misma función.",
+    "1666edc1": {
+      "source": "Pedirlo con <0>inject()</0>",
+      "translation": "Requesting it with <0>inject()</0>",
       "where": "src/routes/docs/di.fud",
       "at": 14
     },
-    "1666edc1": {
-      "source": "Pedirlo con <0>inject()</0>",
+    "c39d45e6": {
+      "source": "Un componente lo pide en su <0>@code</0>:",
+      "translation": "A component requests it in its <0>@code</0>:",
       "where": "src/routes/docs/di.fud",
       "at": 15
     },
-    "c39d45e6": {
-      "source": "Un componente lo pide en su <0>@code</0>:",
+    "27b7436c": {
+      "source": "<0>Nadie escribe un constructor con parámetros</0>, ni mantiene su orden. Se pide lo que se usa, donde se usa.",
+      "translation": "<0>Nobody writes a constructor with parameters</0>, or keeps their order. You request what you use, where you use it.",
       "where": "src/routes/docs/di.fud",
       "at": 16
     },
-    "831e711d": {
-      "source": "@code '{'\n  import '{' inject '}' from \"@fudic/di\";\n  import '{' Logger '}' from \"../../services/logger\";\n\n  const logger = inject(Logger);\n'}'\n\n<app-log>\n  <template shadowrootmode=\"open\">\n    <p>@logger.entries.length entries</p>\n  </template>\n</app-log>",
+    "1fdad132": {
+      "source": "<0>Inyectar hace que el componente se hidrate</0>: usa un objeto que también vive en el navegador (<1>Hidratación</1>). Un componente que no inyecta nada sigue sin JavaScript.",
+      "translation": "<0>Injecting makes the component hydrate</0>: it uses an object that also lives in the browser (<1>Hydration</1>). A component that injects nothing stays free of JavaScript.",
       "where": "src/routes/docs/di.fud",
       "at": 17
     },
-    "27b7436c": {
-      "source": "<0>Nadie escribe un constructor con parámetros</0>, ni mantiene su orden. Se pide lo que se usa, donde se usa.",
+    "7b7481bd": {
+      "source": "Una página sin <0>inject</0> no descarga nada de <1>@fudic/di</1>.",
+      "translation": "A page without <0>inject</0> downloads nothing from <1>@fudic/di</1>.",
       "where": "src/routes/docs/di.fud",
       "at": 18
     },
-    "1fdad132": {
-      "source": "<0>Inyectar hace que el componente se hidrate</0>: usa un objeto que también vive en el navegador (<1>Hidratación</1>). Un componente que no inyecta nada sigue sin JavaScript.",
+    "9d97ad2a": {
+      "source": "Dentro de un servicio, <0>inject()</0> va en un campo de la clase:",
+      "translation": "Inside a service, <0>inject()</0> goes in a class field:",
       "where": "src/routes/docs/di.fud",
       "at": 19
     },
-    "7b7481bd": {
-      "source": "Una página sin <0>inject</0> no descarga nada de <1>@fudic/di</1>.",
+    "3d43dadb": {
+      "source": "Funciona porque el campo se inicializa mientras Fudic construye el servicio. Un <0>inject()</0> suelto en lo más alto de un módulo lanza un error: no sabría de qué página pedirlo. En el servidor, <1>inject()</1> también vale dentro de un handler (<2>Un contenedor por petición</2>).",
+      "translation": "This works because the field is initialized while Fudic builds the service. A stray <0>inject()</0> at the top level of a module throws an error: it wouldn''t know which page to request from. On the server, <1>inject()</1> also works inside a handler (<2>One container per request</2>).",
       "where": "src/routes/docs/di.fud",
       "at": 20
     },
-    "9d97ad2a": {
-      "source": "Dentro de un servicio, <0>inject()</0> va en un campo de la clase:",
+    "2cf4564f": {
+      "source": "Una URL, un número o una configuración no tienen clase con la que pedirlos. Se crea un token, que lleva su tipo:",
+      "translation": "A URL, a number or a configuration has no class to request it by. You create a token, which carries its type:",
       "where": "src/routes/docs/di.fud",
       "at": 21
     },
-    "ff9b26e1": {
-      "source": "import '{' inject, Service '}' from \"@fudic/di\";\nimport '{' Logger '}' from \"./logger\";\n\nexport class Cart '{'\n  readonly log = inject(Logger);\n  readonly lines: string[] = [];\n\n  add(line: string): void '{'\n    this.lines.push(line);\n    this.log.log(`added $'{'line'}'`);\n  '}'\n'}'\nService(Cart);",
+    "028f5f1a": {
+      "source": "<0>inject(API_URL)</0> devuelve un <1>string</1>. Dos tokens con el mismo nombre son distintos: lo que cuenta es el objeto, no el texto. <2>provide</2> registra en la raíz, como <3>Service</3>, pero con la función que crea el valor.",
+      "translation": "<0>inject(API_URL)</0> returns a <1>string</1>. Two tokens with the same name are different: what counts is the object, not the text. <2>provide</2> registers at the root, like <3>Service</3>, but with the function that creates the value.",
       "where": "src/routes/docs/di.fud",
       "at": 22
     },
-    "3d43dadb": {
-      "source": "Funciona porque el campo se inicializa mientras Fudic construye el servicio. Un <0>inject()</0> suelto en lo más alto de un módulo lanza un error: no sabría de qué página pedirlo. En el servidor, <1>inject()</1> también vale dentro de un handler (<2>Un contenedor por petición</2>).",
+    "2031f487": {
+      "source": "<0><1>inject(X, '{' optional: true '}')</1></0> devuelve <2>undefined</2> si nadie registró <3>X</3>, en vez de lanzar un error.",
+      "translation": "<0><1>inject(X, '{' optional: true '}')</1></0> returns <2>undefined</2> if nobody registered <3>X</3>, instead of throwing an error.",
       "where": "src/routes/docs/di.fud",
       "at": 23
     },
-    "2cf4564f": {
-      "source": "Una URL, un número o una configuración no tienen clase con la que pedirlos. Se crea un token, que lleva su tipo:",
+    "6c1a57c0": {
+      "source": "<0><1>provide(X, factory, '{' transient: true '}')</1></0> crea una instancia nueva cada vez que se pide, en vez de compartir una.",
+      "translation": "<0><1>provide(X, factory, '{' transient: true '}')</1></0> creates a new instance every time it is requested, instead of sharing one.",
       "where": "src/routes/docs/di.fud",
       "at": 24
     },
-    "c290a375": {
-      "source": "import '{' provide, token '}' from \"@fudic/di\";\n\nexport const API_URL = token<string>(\"api-url\");\n\nprovide(API_URL, () => \"https://api.example.com\");",
+    "e97d3ab7": {
+      "source": "<0>Un ciclo</0>, un servicio que acaba pidiéndose a sí mismo, lanza un error que nombra la cadena entera: <1>Panel -> Cart -> Panel</1>.",
+      "translation": "<0>A cycle</0>, a service that ends up requesting itself, throws an error that names the whole chain: <1>Panel -> Cart -> Panel</1>.",
       "where": "src/routes/docs/di.fud",
       "at": 25
     },
-    "028f5f1a": {
-      "source": "<0>inject(API_URL)</0> devuelve un <1>string</1>. Dos tokens con el mismo nombre son distintos: lo que cuenta es el objeto, no el texto. <2>provide</2> registra en la raíz, como <3>Service</3>, pero con la función que crea el valor.",
+    "391dd037": {
+      "source": "<0><1><2>FUD0680</2></1></0> sale al compilar la página, en <3>fudic dev</3> y en el build, cuando un componente inyecta una clase que nadie registra: ni su módulo ni ningún componente por encima.",
+      "translation": "<0><1><2>FUD0680</2></1></0> appears when the page compiles, in <3>fudic dev</3> and in the build, when a component injects a class that nobody registers: neither its module nor any component above it.",
       "where": "src/routes/docs/di.fud",
       "at": 26
     },
-    "2031f487": {
-      "source": "<0><1>inject(X, '{' optional: true '}')</1></0> devuelve <2>undefined</2> si nadie registró <3>X</3>, en vez de lanzar un error.",
+    "2c5fe5d5": {
+      "source": "Idiomas y URLs",
+      "translation": "Languages and URLs",
       "where": "src/routes/docs/di.fud",
       "at": 27
     },
-    "6c1a57c0": {
-      "source": "<0><1>provide(X, factory, '{' transient: true '}')</1></0> crea una instancia nueva cada vez que se pide, en vez de compartir una.",
+    "d5549398": {
+      "source": "Dueños y subárboles",
+      "translation": "Owners and subtrees",
       "where": "src/routes/docs/di.fud",
       "at": 28
-    },
-    "e97d3ab7": {
-      "source": "<0>Un ciclo</0>, un servicio que acaba pidiéndose a sí mismo, lanza un error que nombra la cadena entera: <1>Panel -> Cart -> Panel</1>.",
-      "where": "src/routes/docs/di.fud",
-      "at": 29
-    },
-    "391dd037": {
-      "source": "<0><1><2>FUD0680</2></1></0> sale al compilar la página, en <3>fudic dev</3> y en el build, cuando un componente inyecta una clase que nadie registra: ni su módulo ni ningún componente por encima.",
-      "where": "src/routes/docs/di.fud",
-      "at": 30
     }
   }
 }

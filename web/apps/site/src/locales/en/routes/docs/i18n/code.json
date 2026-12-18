@@ -2,158 +2,201 @@
   "routes/docs/i18n/code.fud": {
     "9950cba9": {
       "source": "Textos en el código · Fudic",
+      "translation": "Text in code · Fudic",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 0
     },
-    "6be6dc92": {
-      "source": "Textos en el código en Fudic: t() marca los textos de una prop o de un módulo TypeScript, los del .fudapi se traducen solos, y el contenido de los datos se elige con locale.",
+    "e6134366": {
+      "source": "Textos en el código en Fudic: t() marca los textos de una prop, de un snippet o de un módulo TypeScript, sin importarla en un .fud; los del .fudapi se traducen solos, y el contenido de los datos se elige con locale.",
+      "translation": "Text in code in Fudic: t() marks the text of a prop, a snippet or a TypeScript module, with no import in a .fud; text in the .fudapi is translated on its own, and the content of the data is chosen with locale.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 1
     },
     "e9c01224": {
       "source": "t() marca los textos que el compilador no puede distinguir de un valor.",
+      "translation": "t() marks the text that the compiler cannot tell apart from a value.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 2
     },
     "8a8cf600": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 3
     },
     "b8ba21d4": {
       "source": "t()",
+      "translation": "t()",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 4
     },
-    "8c316f96": {
-      "source": "En una prop",
+    "a4931484": {
+      "source": "En una prop o un snippet",
+      "translation": "In a prop or a snippet",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 5
     },
     "c9dca45d": {
       "source": "En TypeScript",
+      "translation": "In TypeScript",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 6
     },
     "e638fc32": {
       "source": "Los textos del .fudapi",
+      "translation": "Text in the .fudapi",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 7
     },
     "d090c509": {
       "source": "El contenido de los datos",
+      "translation": "The content of the data",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 8
     },
     "f82824e7": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 9
     },
     "1d8359d8": {
       "source": "Textos en el código",
+      "translation": "Text in code",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 10
     },
-    "86c78b0d": {
-      "source": "En una prop y en el código TypeScript, el compilador no puede saber si un string es un texto o un valor, así que los textos se marcan con <0>t()</0>. Los textos del <1>.fudapi</1> se traducen sin marcar nada, y el contenido que llega de los datos se elige por idioma con <2>locale</2>.",
+    "845ca8fc": {
+      "source": "En una prop, en el argumento de un <0>@render</0> y en el código TypeScript, el compilador no puede saber si un string es un texto o un valor, así que los textos se marcan con <1>t()</1>. En la vista se escribe <2>@t(\"…\")</2> y en el <3>@code</3>, <4>t(\"…\")</4>, sin importarla. Los textos del <5>.fudapi</5> se traducen sin marcar nada, y el contenido que llega de los datos se elige por idioma con <6>locale</6>.",
+      "translation": "In a prop, in the argument of a <0>@render</0> and in TypeScript code, the compiler cannot know whether a string is text or a value, so you mark text with <1>t()</1>. In the view you write <2>@t(\"…\")</2> and in the <3>@code</3>, <4>t(\"…\")</4>, with no import. Text in the <5>.fudapi</5> is translated without marking anything, and content that arrives from the data is chosen by language with <6>locale</6>.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 11
     },
-    "d87b1a99": {
-      "source": "<0>t()</0> recibe el texto en el idioma del código y devuelve el del idioma de la página. Viene de <1>@fudic/i18n</1>, y el compilador la sustituye por el texto traducido: en el navegador no queda ninguna llamada.",
+    "3b6e38be": {
+      "source": "<0>t()</0> recibe el texto en el idioma del código y devuelve el del idioma de la página. El compilador la sustituye por el texto traducido: en el navegador no queda ninguna llamada.",
+      "translation": "<0>t()</0> takes the text in the code's language and returns the text in the page's language. The compiler replaces it with the translated text: no call is left in the browser.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 12
     },
-    "ffbc10e1": {
-      "source": "El valor de una prop puede ser un texto, como un título, o un valor, como <0>\"highlight\"</0>. El compilador solo lo traduce si se marca:",
+    "3501fcc4": {
+      "source": "En un <0>.fud</0> no se importa. Fudic la declara, como <1>props<T>()</1>, y el editor la ofrece tras <2>@</2> igual que <3>@data</3>. En la vista vale en cualquier sitio donde se escribe una expresión: el texto, un atributo, una prop o un argumento.",
+      "translation": "In a <0>.fud</0> you do not import it. Fudic declares it, like <1>props<T>()</1>, and the editor offers it after <2>@</2> just like <3>@data</3>. In the view it works anywhere an expression is written: text, an attribute, a prop or an argument.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 13
     },
-    "d3fbd92e": {
-      "source": "@code '{'\n  import '{' t '}' from \"@fudic/i18n\";\n'}'\n\n<app-card .title=@t(\"About\") .variant=\"highlight\"></app-card>",
+    "ffbc10e1": {
+      "source": "El valor de una prop puede ser un texto, como un título, o un valor, como <0>\"highlight\"</0>. El compilador solo lo traduce si se marca:",
+      "translation": "A prop's value can be text, such as a title, or a value, such as <0>\"highlight\"</0>. The compiler only translates it if you mark it:",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 14
     },
-    "251506d7": {
-      "source": "El título se traduce; <0>\"highlight\"</0> sigue igual en todos los idiomas.",
+    "9b99894b": {
+      "source": "El título se traduce; <0>\"highlight\"</0> sigue igual en todos los idiomas. El argumento de un <1>@render</1> es una prop del snippet, y se marca igual:",
+      "translation": "The title is translated; <0>\"highlight\"</0> stays the same in every language. The argument of a <1>@render</1> is a prop of the snippet, and you mark it the same way:",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 15
     },
-    "9e44ba7d": {
-      "source": "En un módulo <0>.ts</0> de la app, <1>t()</1> funciona igual. Un hueco se escribe <2>'{'name'}'</2> y su valor va en el segundo argumento:",
+    "94741e27": {
+      "source": "<0>prev</0> es una URL y no se traduce. <1>prevTitle</1> es el texto del enlace.",
+      "translation": "<0>prev</0> is a URL and is not translated. <1>prevTitle</1> is the link text.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 16
     },
-    "82aaa264": {
-      "source": "import '{' t '}' from \"@fudic/i18n\";\n\nexport function notFound(slug: string): string '{'\n  return t(\"There is no post called '{'slug'}'\", '{' slug '}');\n'}'",
+    "7bf9a09a": {
+      "source": "En el <0>@code</0> de un <1>.fud</1>, <2>t()</2> se usa sin importarla. Un módulo <3>.ts</3> de la app la importa de <4>@fudic/i18n</4>, y funciona igual. Un hueco se escribe <5>'{'name'}'</5> y su valor va en el segundo argumento:",
+      "translation": "In the <0>@code</0> of a <1>.fud</1>, <2>t()</2> is used without importing it. A <3>.ts</3> module of the app imports it from <4>@fudic/i18n</4>, and it works the same. A hole is written <5>'{'name'}'</5> and its value goes in the second argument:",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 17
     },
     "e72957a2": {
       "source": "<0>El primer argumento es siempre un string escrito tal cual.</0> Una variable no vale: el comando que extrae los textos lee el código sin ejecutarlo.",
+      "translation": "<0>The first argument is always a string literal.</0> A variable will not do: the command that extracts the text reads the code without running it.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 18
     },
     "25176d10": {
       "source": "<0>Cada hueco necesita su clave</0> en el objeto del segundo argumento.",
+      "translation": "<0>Each hole needs its key</0> in the object of the second argument.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 19
     },
     "b3e6ffd8": {
       "source": "<0>El módulo se compila una vez por idioma</0>, como un componente, así que el servidor que pinta una página en inglés recibe el texto en inglés.",
+      "translation": "<0>The module is compiled once per language</0>, like a component, so the server that renders an English page gets the English text.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 20
     },
     "5fa64598": {
       "source": "Los textos del <0>.fudapi</0>",
+      "translation": "Text in the <0>.fudapi</0>",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 21
     },
     "1e5084ae": {
       "source": "Los textos de las reglas de un formulario y el <0>detail</0> de un <1>fails</1> también son mensajes, y no se marcan:",
+      "translation": "The text of a form's rules and the <0>detail</0> of a <1>fails</1> are messages too, and you do not mark them:",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 22
     },
-    "9d5fb799": {
-      "source": "form userForm\n  alias  str = \"\"\n    required              \"Choose an alias.\"\n    min-length 3          \"At least '{'n'}' characters.\"",
+    "e480169a": {
+      "source": "El navegador pinta «Choose an alias.» o «Elige un alias.» según la página (<0>Los textos de la validación</0>). El servidor nunca manda textos, solo códigos, así que no hay nada que traducir en él.",
+      "translation": "The browser renders \"Choose an alias.\" or \"Elige un alias.\" depending on the page (<0>The validation messages</0>). The server never sends text, only codes, so there is nothing to translate on it.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 23
     },
-    "e480169a": {
-      "source": "El navegador pinta «Choose an alias.» o «Elige un alias.» según la página (<0>Los textos de la validación</0>). El servidor nunca manda textos, solo códigos, así que no hay nada que traducir en él.",
+    "d4a352ac": {
+      "source": "El título de un artículo no es interfaz: es contenido, y llega de los datos en cada idioma. Para elegirlo está <0>locale</0>, el idioma de la página que se está pintando:",
+      "translation": "An article's title is not interface: it is content, and it arrives from the data in each language. To choose it there is <0>locale</0>, the language of the page being rendered:",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 24
     },
-    "d4a352ac": {
-      "source": "El título de un artículo no es interfaz: es contenido, y llega de los datos en cada idioma. Para elegirlo está <0>locale</0>, el idioma de la página que se está pintando:",
+    "b3a58567": {
+      "source": "Igual que <0>t()</0>, <1>locale</1> no es una variable que cambie: el compilador escribe en su lugar <2>\"es\"</2> o <3>\"en\"</3>. Un <4>load</4> o un <5>paths</5> que lo lee devuelve los datos de su idioma (<6>Los datos de la página</6>).",
+      "translation": "Like <0>t()</0>, <1>locale</1> is not a variable that changes: the compiler writes <2>\"es\"</2> or <3>\"en\"</3> in its place. A <4>load</4> or a <5>paths</5> that reads it returns the data for its language (<6>The page's data</6>).",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 25
     },
-    "248b4953": {
-      "source": "import '{' locale '}' from \"@fudic/core\";\n\nconst POSTS: Record<string, '{' title: Record<string, string> '}'> = '{'\n  hello: '{' title: '{' es: \"Hola, mundo\", en: \"Hello, world\" '}' '}',\n'}';\n\nexport function titleOf(slug: string): string '{'\n  return POSTS[slug]?.title[locale] ?? slug;\n'}'",
+    "d88113cf": {
+      "source": "<0>En el texto de la vista, <1>@t(\"…\")</1> vale pero sobra</0>: el texto que se pinta ya se traduce solo.",
+      "translation": "<0>In the view's text, <1>@t(\"…\")</1> works but is redundant</0>: rendered text is already translated on its own.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 26
     },
-    "b3a58567": {
-      "source": "Igual que <0>t()</0>, <1>locale</1> no es una variable que cambie: el compilador escribe en su lugar <2>\"es\"</2> o <3>\"en\"</3>. Un <4>load</4> o un <5>paths</5> que lo lee devuelve los datos de su idioma (<6>Los datos de la página</6>).",
+    "1de59b32": {
+      "source": "<0>Sin <1>@</1>, <2>t(\"…\")</2> en la vista es texto</0>: la página pinta <3>t(\"…\")</3> tal cual.",
+      "translation": "<0>Without <1>@</1>, <2>t(\"…\")</2> in the view is text</0>: the page renders <3>t(\"…\")</3> as is.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 27
     },
-    "df5af26b": {
-      "source": "<0>En la vista, <1>t()</1> es legal pero sobra</0>: el texto que se pinta ya se traduce solo.",
+    "b45d1bd2": {
+      "source": "<0>Un fichero que declara su propia <1>t</1></0>, en un import, una constante, un parámetro o una variable de bucle, se queda con la suya, y el compilador no la toca. Para usar las dos, la de Fudic se importa con otro nombre.",
+      "translation": "<0>A file that declares its own <1>t</1></0>, in an import, a constant, a parameter or a loop variable, keeps its own, and the compiler does not touch it. To use both, import Fudic's under another name.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 28
     },
     "e29739e3": {
       "source": "<0>Un mensaje de <1>t()</1> no lleva etiquetas</0>, porque devuelve un string. Puede llevar plurales (<2>Plurales</2>).",
+      "translation": "<0>A <1>t()</1> message has no tags</0>, because it returns a string. It can have plurals (<2>Plurals</2>).",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 29
     },
-    "37410ca0": {
-      "source": "<0><1><2>FUD1020</2></1></0> es el error de un <3>t()</3> cuyo texto no es un string escrito tal cual, o al que le falta la clave de un hueco.",
+    "fa859e15": {
+      "source": "<0><1><2>FUD1020</2></1></0> es el error de un <3>t()</3> cuyo texto no es un string escrito tal cual, al que le falta la clave de un hueco, o de un <4>t</4> que se pasa como valor en vez de llamarla.",
+      "translation": "<0><1><2>FUD1020</2></1></0> is the error for a <3>t()</3> whose text is not a string literal, that is missing a hole's key, or for a <4>t</4> that is passed as a value instead of being called.",
       "where": "src/routes/docs/i18n/code.fud",
       "at": 30
+    },
+    "1fe23976": {
+      "source": "Traducir una app",
+      "translation": "Translating an app",
+      "where": "src/routes/docs/i18n/code.fud",
+      "at": 31
+    },
+    "cc92c4f6": {
+      "source": "Los catálogos",
+      "translation": "Catalogs",
+      "where": "src/routes/docs/i18n/code.fud",
+      "at": 32
     }
   }
 }

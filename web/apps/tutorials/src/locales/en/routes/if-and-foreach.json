@@ -1,0 +1,220 @@
+{
+  "routes/if-and-foreach.fud": {
+    "68d8590a": {
+      "source": "Condiciones y listas · Tutoriales de Fudic",
+      "translation": "Conditions and lists · Fudic tutorials",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 0
+    },
+    "7973c804": {
+      "source": "Decide qué se pinta con @if y pinta una lista con @foreach en una plantilla de Fudic: la key de cada fila y lo que sale cuando la lista está vacía.",
+      "translation": "Decide what renders with @if and render a list with @foreach in a Fudic template: the key of each row and what appears when the list is empty.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 1
+    },
+    "c02f34b7": {
+      "source": "@if para decidir qué se pinta, @foreach para pintar una lista, con su key y su @empty.",
+      "translation": "@if to decide what renders, @foreach to render a list, with its key and its @empty.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 2
+    },
+    "233a2e05": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 3
+    },
+    "7ca95fa6": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 4
+    },
+    "5bfce2fd": {
+      "source": "1. Crea la app",
+      "translation": "1. Create the app",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 5
+    },
+    "713b365a": {
+      "source": "2. Decide qué se pinta",
+      "translation": "2. Decide what renders",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 6
+    },
+    "2f71cdbe": {
+      "source": "3. Pinta una lista",
+      "translation": "3. Render a list",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 7
+    },
+    "83628f87": {
+      "source": "4. Cuando la lista está vacía",
+      "translation": "4. When the list is empty",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 8
+    },
+    "4c124c97": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 9
+    },
+    "0d4e52fc": {
+      "source": "Principiante",
+      "translation": "Beginner",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 10
+    },
+    "ce0abee6": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Template syntax",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 11
+    },
+    "84ab19da": {
+      "source": "Condiciones y listas",
+      "translation": "Conditions and lists",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 12
+    },
+    "0cc4ae6a": {
+      "source": "Escribes en la página de inicio un aviso de existencias que cambia según un número y una lista de tareas, con su key y un mensaje para cuando no queda ninguna.",
+      "translation": "You write on the home page a stock notice that changes depending on a number, and a list of tasks, with its key and a message for when none are left.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 13
+    },
+    "26e91f83": {
+      "source": "Elegir qué se pinta con <0>@if</0>, <1>else if</1> y <2>else</2>.",
+      "translation": "Choose what renders with <0>@if</0>, <1>else if</1> and <2>else</2>.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 14
+    },
+    "943a2b4f": {
+      "source": "Pintar una lista con <0>@foreach</0> y saber por qué cada fila lleva una key.",
+      "translation": "Render a list with <0>@foreach</0> and understand why each row has a key.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 15
+    },
+    "1572f32e": {
+      "source": "Enseñar otra cosa cuando la lista está vacía, con <0>@empty</0>.",
+      "translation": "Show something else when the list is empty, with <0>@empty</0>.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 16
+    },
+    "ce0c5eeb": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 17
+    },
+    "4216c429": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. Open <1>http://localhost:5173/</1> and keep the terminal in view. If this is your first time, <2>Your first app</2> explains each command.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 18
+    },
+    "7c1e1ed0": {
+      "source": "Sustituye la página de inicio por esta:",
+      "translation": "Replace the home page with this one:",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 19
+    },
+    "032449b2": {
+      "source": "Guarda, y la página dice <0>Only 3 left.</0> Cambia <1>stock</1> a <2>0</2> y dirá <3>Sold out.</3>; a <4>12</4>, <5>In stock.</5>",
+      "translation": "Save, and the page says <0>Only 3 left.</0> Change <1>stock</1> to <2>0</2> and it will say <3>Sold out.</3>; to <4>12</4>, <5>In stock.</5>",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 20
+    },
+    "de1c0da8": {
+      "source": "<0>Solo llega al navegador la rama que se cumple.</0> El servidor decide al pintar la página, y las otras dos no aparecen en el HTML.",
+      "translation": "<0>Only the branch that matches reaches the browser.</0> The server decides when it renders the page, and the other two do not appear in the HTML.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 21
+    },
+    "95b62fc6": {
+      "source": "<0>La condición es un booleano</0>, como <1>stock === 0</1>. Un <2>@if (stock)</2> no vale, porque no todos los lenguajes de servidor deciden igual si un <3>0</3> o un <4>\"\"</4> cuentan como falso.",
+      "translation": "<0>The condition is a boolean</0>, like <1>stock === 0</1>. An <2>@if (stock)</2> is not valid, because not all server languages agree on whether a <3>0</3> or an <4>\"\"</4> counts as false.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 22
+    },
+    "2f26f402": {
+      "source": "El <0>: number</0> hace falta. Sin él, TypeScript da a <1>stock</1> el tipo exacto <2>3</2>, y la terminal rechaza la comparación con <3>0</3>:",
+      "translation": "The <0>: number</0> is required. Without it, TypeScript gives <1>stock</1> the exact type <2>3</2>, and the terminal rejects the comparison with <3>0</3>:",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 23
+    },
+    "3f85e101": {
+      "source": "Además de <0>@if</0> y <1>@foreach</1>, la plantilla tiene <2>@switch</2> para elegir entre varios valores, y <3>@for</3> y <4>@while</4> para recorrer con un índice o mientras se cumpla una condición. Están todos en <5>Expresiones y control de flujo</5>.",
+      "translation": "Besides <0>@if</0> and <1>@foreach</1>, the template has <2>@switch</2> to choose between several values, and <3>@for</3> and <4>@while</4> to loop with an index or while a condition holds. They are all covered in <5>Expressions and control flow</5>.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 24
+    },
+    "9c74e165": {
+      "source": "Añade la lista de tareas al <0>@code</0>, debajo de <1>stock</1>:",
+      "translation": "Add the task list to the <0>@code</0>, below <1>stock</1>:",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 25
+    },
+    "4be0ab2d": {
+      "source": "Y al final de la página, un <0>@foreach</0> que pinta una fila por tarea:",
+      "translation": "And at the end of the page, a <0>@foreach</0> that renders one row per task:",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 26
+    },
+    "f6171d96": {
+      "source": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza:",
+      "translation": "When you save, the <0>fudic dev</0> terminal rejects it:",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 27
+    },
+    "c62cde98": {
+      "source": "Todo bucle de Fudic dice cómo se identifica cada fila. Si la lista cambia, Fudic conserva, mueve o quita cada fila por su key, en vez de rehacer la lista entera y perder el foco o lo escrito. Aquí cada tarea es distinta, así que la propia tarea sirve de key. En el editor, la bombilla lo escribe por ti con «Add key (task)»:",
+      "translation": "Every Fudic loop says how each row is identified. When the list changes, Fudic keeps, moves or removes each row by its key, instead of rebuilding the whole list and losing focus or typed text. Here every task is different, so the task itself works as the key. In the editor, the lightbulb writes it for you with \"Add key (task)\":",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 28
+    },
+    "fc5edf14": {
+      "source": "Con una lista de objetos, la key es su identificador: <0>key (task.id)</0>. Los bucles, con <1>@for</1> y <2>@while</2>, están en <3>Expresiones y control de flujo</3>.",
+      "translation": "With a list of objects, the key is their identifier: <0>key (task.id)</0>. Loops, with <1>@for</1> and <2>@while</2>, are covered in <3>Expressions and control flow</3>.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 29
+    },
+    "de243b99": {
+      "source": "Añade un <0>@empty</0> detrás del bucle:",
+      "translation": "Add an <0>@empty</0> after the loop:",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 30
+    },
+    "b317c881": {
+      "source": "Para verlo, vacía la lista:",
+      "translation": "To see it, empty the list:",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 31
+    },
+    "187cda15": {
+      "source": "El bloque de <0>@empty</0> se pinta solo si la lista no tiene ninguna fila, y entonces se pinta solo él. Deja luego las tres tareas como estaban.",
+      "translation": "The <0>@empty</0> block renders only if the list has no rows, and then it is the only thing that renders. Afterwards, put the three tasks back as they were.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 32
+    },
+    "d4e769b3": {
+      "source": "El proyecto terminado está en <0>la solución de Condiciones y listas, en GitHub</0>. Compara tu <1>index.fud</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to Conditions and lists on GitHub</0>. Compare your <1>index.fud</1> with theirs.",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 33
+    },
+    "4752ed01": {
+      "source": "Pintar valores con @(…)",
+      "translation": "Rendering values with @(…)",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 34
+    },
+    "3598a839": {
+      "source": "Pasar datos a un hijo",
+      "translation": "Passing data to a child",
+      "where": "src/routes/if-and-foreach.fud",
+      "at": 35
+    }
+  }
+}

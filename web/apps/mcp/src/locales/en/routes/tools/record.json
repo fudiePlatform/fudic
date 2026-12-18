@@ -1,0 +1,160 @@
+{
+  "routes/tools/record.fud": {
+    "98a6db36": {
+      "source": "fudic_record · Fudic",
+      "translation": "fudic_record · Fudic",
+      "where": "src/routes/tools/record.fud",
+      "at": 0
+    },
+    "0e547b12": {
+      "source": "fudic_record, la herramienta del MCP de Fudic: apunta en el historial de una pieza lo que decidió la persona. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_record, a tool of the Fudic MCP: records in a piece's history what the person decided. Its arguments and a real call with its response.",
+      "where": "src/routes/tools/record.fud",
+      "at": 1
+    },
+    "0f8dd8dc": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/tools/record.fud",
+      "at": 2
+    },
+    "59a6c288": {
+      "source": "Argumentos",
+      "translation": "Arguments",
+      "where": "src/routes/tools/record.fud",
+      "at": 3
+    },
+    "126ac8ed": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/tools/record.fud",
+      "at": 4
+    },
+    "487f2a1c": {
+      "source": "Detalles",
+      "translation": "Details",
+      "where": "src/routes/tools/record.fud",
+      "at": 5
+    },
+    "d9a30435": {
+      "source": "fudic_record",
+      "translation": "fudic_record",
+      "where": "src/routes/tools/record.fud",
+      "at": 6
+    },
+    "9a072480": {
+      "source": "<0>fudic_record</0> escribe en el <1>.fudlog</1> de una pieza lo que decidió la persona, o que la pieza está terminada. Es la única herramienta que aprueba algo, y el modelo solo la llama cuando tú lo has dicho en la conversación.",
+      "translation": "<0>fudic_record</0> writes to a piece's <1>.fudlog</1> what the person decided, or that the piece is done. It is the only tool that approves anything, and the model calls it only when you have said so in the conversation.",
+      "where": "src/routes/tools/record.fud",
+      "at": 7
+    },
+    "d13f7d08": {
+      "source": "Argumento",
+      "translation": "Argument",
+      "where": "src/routes/tools/record.fud",
+      "at": 8
+    },
+    "0fbb11a6": {
+      "source": "Tipo",
+      "translation": "Type",
+      "where": "src/routes/tools/record.fud",
+      "at": 9
+    },
+    "e912d5b6": {
+      "source": "Qué es",
+      "translation": "What it is",
+      "where": "src/routes/tools/record.fud",
+      "at": 10
+    },
+    "cb054315": {
+      "source": "piece",
+      "translation": "piece",
+      "where": "src/routes/tools/record.fud",
+      "at": 11
+    },
+    "fdd4f6ac": {
+      "source": "texto",
+      "translation": "text",
+      "where": "src/routes/tools/record.fud",
+      "at": 12
+    },
+    "bf36670d": {
+      "source": "El <0>.fud</0> de un componente o de una ruta, o su carpeta.",
+      "translation": "The <0>.fud</0> of a component or a route, or its folder.",
+      "where": "src/routes/tools/record.fud",
+      "at": 13
+    },
+    "e2bb6dce": {
+      "source": "event",
+      "translation": "event",
+      "where": "src/routes/tools/record.fud",
+      "at": 14
+    },
+    "f7c7b381": {
+      "source": "<0>approved</0>, <1>accepted</1>, <2>reopened</2>, <3>look</3>, <4>done</4>",
+      "translation": "<0>approved</0>, <1>accepted</1>, <2>reopened</2>, <3>look</3>, <4>done</4>",
+      "where": "src/routes/tools/record.fud",
+      "at": 15
+    },
+    "4627c9a0": {
+      "source": "<0>approved</0>, los criterios; <1>look</1>, el aspecto; <2>accepted</2>, que el cliente la aceptó; <3>reopened</3>, un cambio en su contrato; <4>done</4>, todas las fases terminadas.",
+      "translation": "<0>approved</0>, the criteria; <1>look</1>, the look; <2>accepted</2>, the client accepted it; <3>reopened</3>, a change to its contract; <4>done</4>, all phases finished.",
+      "where": "src/routes/tools/record.fud",
+      "at": 16
+    },
+    "f00e3b7a": {
+      "source": "text",
+      "translation": "text",
+      "where": "src/routes/tools/record.fud",
+      "at": 17
+    },
+    "690c0147": {
+      "source": "opcional",
+      "translation": "optional",
+      "where": "src/routes/tools/record.fud",
+      "at": 18
+    },
+    "9e349ec6": {
+      "source": "Con <0>accepted</0> y <1>reopened</1>, lo que dijiste, con tus palabras.",
+      "translation": "With <0>accepted</0> and <1>reopened</1>, what you said, in your own words.",
+      "where": "src/routes/tools/record.fud",
+      "at": 19
+    },
+    "9b6c8d87": {
+      "source": "Sin un <0>fudic_look</0> de los ficheros tal como están, no escribe nada:",
+      "translation": "Without a <0>fudic_look</0> of the files as they currently are, it writes nothing:",
+      "where": "src/routes/tools/record.fud",
+      "at": 20
+    },
+    "ff26de74": {
+      "source": "Después de <0>fudic_look</0>:",
+      "translation": "After <0>fudic_look</0>:",
+      "where": "src/routes/tools/record.fud",
+      "at": 21
+    },
+    "06cd60ef": {
+      "source": "Qué significa cada evento y cuándo caduca lo cuenta <0>Aprobar, caducar y reabrir</0>. Leer el historial es cosa de <1><2>fudic history</2></1>.",
+      "translation": "<0>Approve, expire and reopen</0> explains what each event means and when it expires. To read the history, use <1><2>fudic history</2></1>.",
+      "where": "src/routes/tools/record.fud",
+      "at": 22
+    },
+    "d0e862eb": {
+      "source": "<0><1>FUD1427</1></0>: el aspecto no se ha enseñado. <2><3>FUD1407</3></2>: <4>done</4> con una fase pendiente, que la respuesta nombra.",
+      "translation": "<0><1>FUD1427</1></0>: the look hasn't been shown. <2><3>FUD1407</3></2>: <4>done</4> with a phase still pending, which the response names.",
+      "where": "src/routes/tools/record.fud",
+      "at": 23
+    },
+    "4c8dbc34": {
+      "source": "fudic_look",
+      "translation": "fudic_look",
+      "where": "src/routes/tools/record.fud",
+      "at": 24
+    },
+    "031a5f76": {
+      "source": "fudic_files",
+      "translation": "fudic_files",
+      "where": "src/routes/tools/record.fud",
+      "at": 25
+    }
+  }
+}

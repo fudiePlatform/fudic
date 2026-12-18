@@ -150,89 +150,95 @@
       "where": "src/routes/docs/performance.fud",
       "at": 24
     },
-    "734e60dc": {
-      "source": "<h1>@data.title</h1>\n@await data.summary '{'\n  <p>@data.summary.active of @data.summary.total active</p>\n'}'",
-      "translation": "<h1>@data.title</h1>\n@await data.summary '{'\n  <p>@data.summary.active of @data.summary.total active</p>\n'}'",
-      "where": "src/routes/docs/performance.fud",
-      "at": 25
-    },
     "1b2583c6": {
       "source": "El <0><h1></0> sale con el primer byte, y el navegador empieza a pintar y a descargar el CSS mientras el servidor sigue esperando el resumen.",
       "translation": "El <0><h1></0> sale con el primer byte, y el navegador empieza a pintar y a descargar el CSS mientras el servidor sigue esperando el resumen.",
       "where": "src/routes/docs/performance.fud",
-      "at": 26
+      "at": 25
     },
     "f36a6d10": {
       "source": "El HTML llega entero, con cada componente ya pintado dentro de su shadow DOM gracias a <0>Declarative Shadow DOM</0>. Lo envía el servidor, o el build si la página es estática. El navegador lo pinta según llega, sin esperar a ningún script. El LCP mide justo eso: cuándo se ve lo más grande de la página.",
       "translation": "El HTML llega entero, con cada componente ya pintado dentro de su shadow DOM gracias a <0>Declarative Shadow DOM</0>. Lo envía el servidor, o el build si la página es estática. El navegador lo pinta según llega, sin esperar a ningún script. El LCP mide justo eso: cuándo se ve lo más grande de la página.",
       "where": "src/routes/docs/performance.fud",
-      "at": 27
+      "at": 26
     },
     "b7aa63b0": {
       "source": "En React, Vue o Angular la página arranca entera en el navegador antes de responder. En Fudic, un componente sin estado ni eventos no tiene JavaScript, y uno interactivo se hidrata la primera vez que alguien lo toca, sin perder ese primer clic (<0>Hidratación</0>).",
       "translation": "En React, Vue o Angular la página arranca entera en el navegador antes de responder. En Fudic, un componente sin estado ni eventos no tiene JavaScript, y uno interactivo se hidrata la primera vez que alguien lo toca, sin perder ese primer clic (<0>Hidratación</0>).",
       "where": "src/routes/docs/performance.fud",
-      "at": 28
+      "at": 27
     },
     "a2322e4e": {
       "source": "Solo arranca al cargar lo que tiene que hacer algo sin que nadie lo toque: un reloj, o este índice, que sigue el scroll. Por eso el navegador tiene poco que ejecutar cuando el usuario hace clic, y responde enseguida: es lo que mide el INP.",
       "translation": "Solo arranca al cargar lo que tiene que hacer algo sin que nadie lo toque: un reloj, o este índice, que sigue el scroll. Por eso el navegador tiene poco que ejecutar cuando el usuario hace clic, y responde enseguida: es lo que mide el INP.",
       "where": "src/routes/docs/performance.fud",
-      "at": 29
+      "at": 28
     },
     "d7f3eeb3": {
       "source": "Cada página recibe solo el CSS de los componentes que pinta, ya podado, y la hoja compartida de un componente se descarga una vez aunque aparezca muchas veces (<0>Cómo llega el CSS</0>).",
       "translation": "Cada página recibe solo el CSS de los componentes que pinta, ya podado, y la hoja compartida de un componente se descarga una vez aunque aparezca muchas veces (<0>Cómo llega el CSS</0>).",
       "where": "src/routes/docs/performance.fud",
-      "at": 30
+      "at": 29
     },
     "2cf57628": {
       "source": "Como los componentes llegan pintados con su CSS, nada aparece después empujando el contenido: es lo que mide el CLS.",
       "translation": "Como los componentes llegan pintados con su CSS, nada aparece después empujando el contenido: es lo que mide el CLS.",
       "where": "src/routes/docs/performance.fud",
-      "at": 31
+      "at": 30
     },
     "2d7b329e": {
       "source": "Fudic sabe en el build qué CSS y qué módulos necesita cada página, y el servidor lo anuncia con una respuesta estándar <0>103 Early Hints</0> antes de tener el HTML. Cuando llega la página, sus hojas y su JavaScript ya se están descargando (<1>Early hints</1>).",
       "translation": "Fudic sabe en el build qué CSS y qué módulos necesita cada página, y el servidor lo anuncia con una respuesta estándar <0>103 Early Hints</0> antes de tener el HTML. Cuando llega la página, sus hojas y su JavaScript ya se están descargando (<1>Early hints</1>).",
       "where": "src/routes/docs/performance.fud",
-      "at": 32
+      "at": 31
     },
     "5aaa4c61": {
       "source": "El código de Fudic que llega al navegador no es un fichero único: son piezas pequeñas, y cada página pide solo las que usa. Una página sin formularios no descarga nada de formularios. Las piezas llevan la versión en la URL y se quedan en caché para siempre (<0>Las cachés del navegador</0>).",
       "translation": "El código de Fudic que llega al navegador no es un fichero único: son piezas pequeñas, y cada página pide solo las que usa. Una página sin formularios no descarga nada de formularios. Las piezas llevan la versión en la URL y se quedan en caché para siempre (<0>Las cachés del navegador</0>).",
       "where": "src/routes/docs/performance.fud",
-      "at": 33
+      "at": 32
     },
     "ee6cd309": {
       "source": "Una librería de componentes se publica del mismo modo: se compila una vez por versión y la comparten todas las apps del sitio. Lo cuenta <0>Las librerías de componentes</0>.",
       "translation": "Una librería de componentes se publica del mismo modo: se compila una vez por versión y la comparten todas las apps del sitio. Lo cuenta <0>Las librerías de componentes</0>.",
       "where": "src/routes/docs/performance.fud",
-      "at": 34
+      "at": 33
     },
     "a2ab5f6a": {
       "source": "<0>LCP</0>: cuándo se pinta lo más grande de la página.",
       "translation": "<0>LCP</0>: cuándo se pinta lo más grande de la página.",
       "where": "src/routes/docs/performance.fud",
-      "at": 35
+      "at": 34
     },
     "caeb71be": {
       "source": "<0>INP</0>: cuánto tarda la página en responder a una interacción.",
       "translation": "<0>INP</0>: cuánto tarda la página en responder a una interacción.",
       "where": "src/routes/docs/performance.fud",
-      "at": 36
+      "at": 35
     },
     "3959a5ba": {
       "source": "<0>CLS</0>: cuánto se mueve el contenido mientras carga.",
       "translation": "<0>CLS</0>: cuánto se mueve el contenido mientras carga.",
       "where": "src/routes/docs/performance.fud",
-      "at": 37
+      "at": 36
     },
     "d5d26502": {
       "source": "<0><1>103 Early Hints</1></0>: lo que conviene ir descargando.",
       "translation": "<0><1>103 Early Hints</1></0>: lo que conviene ir descargando.",
       "where": "src/routes/docs/performance.fud",
+      "at": 37
+    },
+    "905caebb": {
+      "source": "Servidor y navegador",
+      "translation": "Servidor y navegador",
+      "where": "src/routes/docs/performance.fud",
       "at": 38
+    },
+    "b097592e": {
+      "source": "Las cachés del navegador",
+      "translation": "Las cachés del navegador",
+      "where": "src/routes/docs/performance.fud",
+      "at": 39
     }
   }
 }

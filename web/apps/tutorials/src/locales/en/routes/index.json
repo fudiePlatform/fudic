@@ -1,0 +1,256 @@
+{
+  "routes/index.fud": {
+    "86762383": {
+      "source": "Internacionalización",
+      "translation": "Internationalization",
+      "where": "src/routes/index.fud",
+      "at": 28
+    },
+    "6eb6eedb": {
+      "source": "Tutoriales de Fudic: aprende haciéndolo",
+      "translation": "Fudic tutorials: learn by doing",
+      "where": "src/routes/index.fud",
+      "at": 0
+    },
+    "2904deff": {
+      "source": "Tutoriales de Fudic de principiante a avanzado: cada uno con su objetivo, unos pocos pasos con la CLI y el proyecto terminado en GitHub.",
+      "translation": "Fudic tutorials from beginner to advanced: each with its goal, a few steps with the CLI and the finished project on GitHub.",
+      "where": "src/routes/index.fud",
+      "at": 1
+    },
+    "1b4e4fad": {
+      "source": "De principiante a avanzado: un objetivo, unos pocos pasos con la CLI y el proyecto terminado.",
+      "translation": "From beginner to advanced: a goal, a few steps with the CLI and the finished project.",
+      "where": "src/routes/index.fud",
+      "at": 2
+    },
+    "f57349c9": {
+      "source": "Tutoriales",
+      "translation": "Tutorials",
+      "where": "src/routes/index.fud",
+      "at": 3
+    },
+    "666e2f9a": {
+      "source": "Aprende Fudic <0>haciéndolo.</0>",
+      "translation": "Learn Fudic <0>by doing it.</0>",
+      "where": "src/routes/index.fud",
+      "at": 4
+    },
+    "c231d780": {
+      "source": "Cada tutorial tiene un objetivo, unos pocos pasos con la CLI y el proyecto terminado para comparar. Dentro de cada categoría van de principiante a avanzado.",
+      "translation": "Each tutorial has a goal, a few steps with the CLI and the finished project to compare against. Within each category they go from beginner to advanced.",
+      "where": "src/routes/index.fud",
+      "at": 5
+    },
+    "08ab0ac6": {
+      "source": "Niveles",
+      "translation": "Levels",
+      "where": "src/routes/index.fud",
+      "at": 6
+    },
+    "76037fb9": {
+      "source": "Principiante",
+      "translation": "Beginner",
+      "where": "src/routes/index.fud",
+      "at": 7
+    },
+    "a93b2b37": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/index.fud",
+      "at": 8
+    },
+    "596fec6c": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/routes/index.fud",
+      "at": 9
+    },
+    "957497ab": {
+      "source": "Primeros pasos",
+      "translation": "First steps",
+      "where": "src/routes/index.fud",
+      "at": 10
+    },
+    "38bdfc43": {
+      "source": "Crea una app, tu primer componente, y deja que el editor te ayude.",
+      "translation": "Create an app and your first component, and let the editor help you.",
+      "where": "src/routes/index.fud",
+      "at": 11
+    },
+    "1cfd1ea3": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Template syntax",
+      "where": "src/routes/index.fud",
+      "at": 12
+    },
+    "a4ffd5c8": {
+      "source": "Valores, condiciones, listas, props, slots y snippets dentro de un .fud.",
+      "translation": "Values, conditions, lists, props, slots and snippets inside a .fud file.",
+      "where": "src/routes/index.fud",
+      "at": 13
+    },
+    "86f95e21": {
+      "source": "Eventos",
+      "translation": "Events",
+      "where": "src/routes/index.fud",
+      "at": 14
+    },
+    "157da3ef": {
+      "source": "Clics, delegación y un bus para que los componentes hablen entre sí.",
+      "translation": "Clicks, delegation and a bus so components can talk to each other.",
+      "where": "src/routes/index.fud",
+      "at": 15
+    },
+    "384753bb": {
+      "source": "Reactividad",
+      "translation": "Reactivity",
+      "where": "src/routes/index.fud",
+      "at": 16
+    },
+    "a1da235a": {
+      "source": "Signals, el ciclo de vida de un componente y la hidratación.",
+      "translation": "Signals, a component''s lifecycle and hydration.",
+      "where": "src/routes/index.fud",
+      "at": 17
+    },
+    "bc8425d3": {
+      "source": "Estilos",
+      "translation": "Styles",
+      "where": "src/routes/index.fud",
+      "at": 18
+    },
+    "5364bf1b": {
+      "source": "El CSS de un componente, el tema global y tu guía de estilos.",
+      "translation": "A component''s CSS, the global theme and your style guide.",
+      "where": "src/routes/index.fud",
+      "at": 19
+    },
+    "6c65a922": {
+      "source": "Rutas y layouts",
+      "translation": "Routes and layouts",
+      "where": "src/routes/index.fud",
+      "at": 20
+    },
+    "0b1ec774": {
+      "source": "Páginas, rutas con parámetro, layouts y la página de error.",
+      "translation": "Pages, routes with a parameter, layouts and the error page.",
+      "where": "src/routes/index.fud",
+      "at": 21
+    },
+    "fbc59288": {
+      "source": "Formularios",
+      "translation": "Forms",
+      "where": "src/routes/index.fud",
+      "at": 22
+    },
+    "3855f217": {
+      "source": "Binding, validación, envío, ficheros y controles propios.",
+      "translation": "Binding, validation, submitting, files and custom controls.",
+      "where": "src/routes/index.fud",
+      "at": 23
+    },
+    "4f170bab": {
+      "source": "Servidor",
+      "translation": "Server",
+      "where": "src/routes/index.fud",
+      "at": 24
+    },
+    "7b2c5854": {
+      "source": "Funciones de servidor y task, una API, middlewares, pipes y sesión.",
+      "translation": "Server functions and task, an API, middlewares, pipes and sessions.",
+      "where": "src/routes/index.fud",
+      "at": 25
+    },
+    "5ee7bf56": {
+      "source": "Inyección de dependencias",
+      "translation": "Dependency injection",
+      "where": "src/routes/index.fud",
+      "at": 26
+    },
+    "27149f55": {
+      "source": "Servicios inyectados, en el navegador y en el servidor.",
+      "translation": "Injected services, in the browser and on the server.",
+      "where": "src/routes/index.fud",
+      "at": 27
+    },
+    "79fcfc5a": {
+      "source": "Tu app en varios idiomas, con sus URLs, plurales y formatos.",
+      "translation": "Your app in several languages, with their URLs, plurals and formats.",
+      "where": "src/routes/index.fud",
+      "at": 29
+    },
+    "3a980ab5": {
+      "source": "Service worker",
+      "translation": "Service Worker",
+      "where": "src/routes/index.fud",
+      "at": 30
+    },
+    "e41f6bbe": {
+      "source": "Arráncalo, funciona sin red y pinta lo mismo que el servidor.",
+      "translation": "Start it, work offline and render the same HTML as the server.",
+      "where": "src/routes/index.fud",
+      "at": 31
+    },
+    "f0a5a314": {
+      "source": "Seguridad",
+      "translation": "Security",
+      "where": "src/routes/index.fud",
+      "at": 32
+    },
+    "bcd5bf50": {
+      "source": "Cabeceras de seguridad, HTTP Observatory, Content Security Policy y Trusted Types.",
+      "translation": "Security headers, HTTP Observatory, Content Security Policy and Trusted Types.",
+      "where": "src/routes/index.fud",
+      "at": 33
+    },
+    "e72274a6": {
+      "source": "Rendimiento",
+      "translation": "Performance",
+      "where": "src/routes/index.fud",
+      "at": 34
+    },
+    "9b805efd": {
+      "source": "La caché HTTP y un 100 en Lighthouse.",
+      "translation": "HTTP caching and a 100 in Lighthouse.",
+      "where": "src/routes/index.fud",
+      "at": 35
+    },
+    "003ddfe9": {
+      "source": "Tests",
+      "translation": "Tests",
+      "where": "src/routes/index.fud",
+      "at": 36
+    },
+    "29b10ee9": {
+      "source": "Prueba cada pieza y cada .fudapi, y escribe tus propios pasos de .fudspec.",
+      "translation": "Test every piece and every .fudapi, and write your own .fudspec steps.",
+      "where": "src/routes/index.fud",
+      "at": 37
+    },
+    "2e641578": {
+      "source": "Proyecto y build",
+      "translation": "Project and build",
+      "where": "src/routes/index.fud",
+      "at": 38
+    },
+    "eedc749d": {
+      "source": "Los navegadores que soportas, publicar la app en Cloudflare y un workspace con varias apps.",
+      "translation": "The browsers you support, deploying the app to Cloudflare and a workspace with several apps.",
+      "where": "src/routes/index.fud",
+      "at": 39
+    },
+    "309000d3": {
+      "source": "Agentes",
+      "translation": "Agents",
+      "where": "src/routes/index.fud",
+      "at": 40
+    },
+    "0b27e31a": {
+      "source": "Construye con tu agente y el MCP de Fudic.",
+      "translation": "Build with your agent and the Fudic MCP.",
+      "where": "src/routes/index.fud",
+      "at": 41
+    }
+  }
+}

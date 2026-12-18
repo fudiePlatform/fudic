@@ -1,0 +1,226 @@
+{
+  "routes/event-bus.fud": {
+    "24885843": {
+      "source": "Para avisar solo al padre no hace falta el bus: basta con pasarle una función al hijo. Las dos formas están en <0>El bus de eventos</0>, en la página <1>Eventos</1>.",
+      "translation": "To notify only the parent you do not need the bus: just pass a function to the child. Both approaches are covered in <0>The event bus</0>, on the <1>Events</1> page.",
+      "where": "src/routes/event-bus.fud",
+      "at": 33
+    },
+    "3e149a00": {
+      "source": "Un bus entre componentes · Tutoriales de Fudic",
+      "translation": "A bus between components · Fudic tutorials",
+      "where": "src/routes/event-bus.fud",
+      "at": 0
+    },
+    "d14cca64": {
+      "source": "Dos componentes de Fudic que no se conocen hablan por el bus de eventos: emit en uno, bus: en el otro, y el dato con su tipo.",
+      "translation": "Two Fudic components that do not know each other talk through the event bus: emit in one, bus: in the other, and the data with its type.",
+      "where": "src/routes/event-bus.fud",
+      "at": 1
+    },
+    "5e0b2133": {
+      "source": "Un producto avisa de que lo añaden y un carrito lo cuenta, sin estar uno dentro del otro.",
+      "translation": "A product announces that it is being added and a cart counts it, with neither one inside the other.",
+      "where": "src/routes/event-bus.fud",
+      "at": 2
+    },
+    "7cbac810": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/event-bus.fud",
+      "at": 3
+    },
+    "be9ee359": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/event-bus.fud",
+      "at": 4
+    },
+    "a52ff03d": {
+      "source": "1. Crea la app",
+      "translation": "1. Create the app",
+      "where": "src/routes/event-bus.fud",
+      "at": 5
+    },
+    "c973a218": {
+      "source": "2. Genera los dos componentes",
+      "translation": "2. Generate the two components",
+      "where": "src/routes/event-bus.fud",
+      "at": 6
+    },
+    "ddf70523": {
+      "source": "3. Anuncia el evento",
+      "translation": "3. Announce the event",
+      "where": "src/routes/event-bus.fud",
+      "at": 7
+    },
+    "a80ba5e2": {
+      "source": "4. Recíbelo en el carrito",
+      "translation": "4. Receive it in the cart",
+      "where": "src/routes/event-bus.fud",
+      "at": 8
+    },
+    "41f89c5f": {
+      "source": "5. El dato tiene tipo",
+      "translation": "5. The data has a type",
+      "where": "src/routes/event-bus.fud",
+      "at": 9
+    },
+    "cf5b46d7": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/event-bus.fud",
+      "at": 10
+    },
+    "57ef48da": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/event-bus.fud",
+      "at": 11
+    },
+    "7e1e8cbb": {
+      "source": "Eventos",
+      "translation": "Events",
+      "where": "src/routes/event-bus.fud",
+      "at": 12
+    },
+    "ef49a774": {
+      "source": "Un bus entre componentes",
+      "translation": "A bus between components",
+      "where": "src/routes/event-bus.fud",
+      "at": 13
+    },
+    "e52d0ee6": {
+      "source": "Haces un producto con un botón Add to cart y un carrito que cuenta lo que le añaden. Ninguno está dentro del otro: el producto anuncia el evento en el bus y el carrito lo recibe.",
+      "translation": "You build a product with an Add to cart button and a cart that counts what is added to it. Neither is inside the other: the product announces the event on the bus and the cart receives it.",
+      "where": "src/routes/event-bus.fud",
+      "at": 14
+    },
+    "bba1140b": {
+      "source": "Anunciar un evento con un dato con <0>emit</0>.",
+      "translation": "Announce an event with a piece of data using <0>emit</0>.",
+      "where": "src/routes/event-bus.fud",
+      "at": 15
+    },
+    "be1847af": {
+      "source": "Recibirlo en cualquier componente de la página con <0>bus:</0>.",
+      "translation": "Receive it in any component on the page with <0>bus:</0>.",
+      "where": "src/routes/event-bus.fud",
+      "at": 16
+    },
+    "136a1496": {
+      "source": "Ver que el typecheck comprueba el dato entre el que lo manda y el que lo recibe.",
+      "translation": "See that the typecheck checks the data between the component that sends it and the one that receives it.",
+      "where": "src/routes/event-bus.fud",
+      "at": 17
+    },
+    "056bef98": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/event-bus.fud",
+      "at": 18
+    },
+    "e449ed85": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. Open <1>http://localhost:5173/</1> and keep the terminal in view. If this is your first time, <2>Your first app</2> explains each command.",
+      "where": "src/routes/event-bus.fud",
+      "at": 19
+    },
+    "e4095c0c": {
+      "source": "En otra terminal, dentro de <0>my-app</0>:",
+      "translation": "In another terminal, inside <0>my-app</0>:",
+      "where": "src/routes/event-bus.fud",
+      "at": 20
+    },
+    "131d08c6": {
+      "source": "La CLI crea <0><myapp-product></0> y <1><myapp-cart></1> en <2>src/components/</2> y enlaza los dos desde la página de inicio. Escribe los tags debajo del título, uno al lado del otro:",
+      "translation": "The CLI creates <0><myapp-product></0> and <1><myapp-cart></1> in <2>src/components/</2> and links both from the home page. Write the tags below the title, side by side:",
+      "where": "src/routes/event-bus.fud",
+      "at": 21
+    },
+    "cb30fc01": {
+      "source": "El producto anuncia <0>cart-add</0> con su nombre cada vez que alguien pulsa el botón:",
+      "translation": "The product announces <0>cart-add</0> with its name every time someone presses the button:",
+      "where": "src/routes/event-bus.fud",
+      "at": 22
+    },
+    "c5b3b5f1": {
+      "source": "<0>emit</0> recibe el nombre del evento y el dato. El producto no sabe quién lo escucha, ni si lo escucha alguien.",
+      "translation": "<0>emit</0> takes the event name and the data. The product does not know who is listening, or whether anyone is.",
+      "where": "src/routes/event-bus.fud",
+      "at": 23
+    },
+    "2c2b32b3": {
+      "source": "Pulsa Add to cart tres veces: el carrito pasa de 0 a 3, y la consola del navegador (F12) escribe tres veces <0>Added: Coffee beans</0>.",
+      "translation": "Press Add to cart three times: the cart goes from 0 to 3, and the browser console (F12) logs <0>Added: Coffee beans</0> three times.",
+      "where": "src/routes/event-bus.fud",
+      "at": 24
+    },
+    "bba31c3e": {
+      "source": "<0><1>bus:cart-add=@added</1> recibe el evento</0>, y <2>added</2> recibe el dato: el nombre del producto, no el evento.",
+      "translation": "<0><1>bus:cart-add=@added</1> receives the event</0>, and <2>added</2> receives the data: the product name, not the event.",
+      "where": "src/routes/event-bus.fud",
+      "at": 25
+    },
+    "4c8c9b48": {
+      "source": "<0>El primer aviso no se pierde.</0> Al cargar la página ninguno de los dos componentes está hidratado; el primer clic despierta los dos, y el carrito cuenta ese clic.",
+      "translation": "<0>The first notification is not lost.</0> When the page loads, neither component is hydrated; the first click wakes up both, and the cart counts that click.",
+      "where": "src/routes/event-bus.fud",
+      "at": 26
+    },
+    "8ca5bd8b": {
+      "source": "<0>Por debajo es un <1><2>CustomEvent</2></1> estándar</0>, que cruza los shadow roots hasta el documento.",
+      "translation": "<0>Under the hood it is a standard <1><2>CustomEvent</2></1></0>, which crosses shadow roots up to the document.",
+      "where": "src/routes/event-bus.fud",
+      "at": 27
+    },
+    "325825d4": {
+      "source": "Abre el código fuente con Ctrl+U. Al final de la página está el mapa del bus, que dice quién anuncia y quién recibe:",
+      "translation": "Open the page source with Ctrl+U. At the end of the page is the bus map, which says who announces and who receives:",
+      "where": "src/routes/event-bus.fud",
+      "at": 28
+    },
+    "f0ac3702": {
+      "source": "Fudic lo saca de la plantilla al compilar, porque el nombre del evento es un texto literal en los dos lados.",
+      "translation": "Fudic extracts it from the template at compile time, because the event name is a literal string on both sides.",
+      "where": "src/routes/event-bus.fud",
+      "at": 29
+    },
+    "a453e237": {
+      "source": "Cambia el tipo que espera el carrito, como si el dato fuera un número:",
+      "translation": "Change the type the cart expects, as if the data were a number:",
+      "where": "src/routes/event-bus.fud",
+      "at": 30
+    },
+    "3b85f187": {
+      "source": "La terminal de <0>fudic dev</0> señala al producto, no al carrito:",
+      "translation": "The <0>fudic dev</0> terminal points at the product, not the cart:",
+      "where": "src/routes/event-bus.fud",
+      "at": 31
+    },
+    "2d3ce5b8": {
+      "source": "Quien recibe decide el tipo del dato, y el que lo anuncia tiene que cumplirlo. El editor subraya el mismo error en <0>myapp-product.fud</0>. Vuelve a poner <1>name: string</1> y el error desaparece.",
+      "translation": "The receiver decides the type of the data, and the announcer has to comply. The editor underlines the same error in <0>myapp-product.fud</0>. Put <1>name: string</1> back and the error goes away.",
+      "where": "src/routes/event-bus.fud",
+      "at": 32
+    },
+    "0f22dc93": {
+      "source": "El proyecto terminado está en <0>la solución de Un bus entre componentes, en GitHub</0>. Compara tus dos componentes con los suyos.",
+      "translation": "The finished project is in <0>the solution to A bus between components on GitHub</0>. Compare your two components with theirs.",
+      "where": "src/routes/event-bus.fud",
+      "at": 34
+    },
+    "c5077e43": {
+      "source": "Delegación de eventos",
+      "translation": "Event delegation",
+      "where": "src/routes/event-bus.fud",
+      "at": 35
+    },
+    "a04b21e2": {
+      "source": "Manejadores en la ruta",
+      "translation": "Handlers in the route",
+      "where": "src/routes/event-bus.fud",
+      "at": 36
+    }
+  }
+}

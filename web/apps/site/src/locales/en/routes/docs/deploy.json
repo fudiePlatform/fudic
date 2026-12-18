@@ -2,198 +2,225 @@
   "routes/docs/deploy.fud": {
     "c2955409": {
       "source": "Publicar una app · Fudic",
+      "translation": "Deploying an app · Fudic",
       "where": "src/routes/docs/deploy.fud",
       "at": 0
     },
     "65f1b5c3": {
       "source": "El build deja cada página terminada, con su CSP dentro, para cualquier servidor de ficheros. El servidor solo pinta lo que cambia en cada petición. fudic deploy publica la app con un conector.",
+      "translation": "The build leaves every page finished, with its CSP inside, ready for any file server. The server only renders what changes on each request. fudic deploy deploys the app with a connector.",
       "where": "src/routes/docs/deploy.fud",
       "at": 1
     },
     "3cf1c66a": {
       "source": "Qué sirve el host como fichero, qué pinta el servidor, y fudic deploy con sus conectores.",
+      "translation": "What the host serves as files, what the server renders, and fudic deploy with its connectors.",
       "where": "src/routes/docs/deploy.fud",
       "at": 2
     },
     "6ca0b19f": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/deploy.fud",
       "at": 3
     },
     "5e2ee666": {
       "source": "Ficheros y servidor",
+      "translation": "Files and server",
       "where": "src/routes/docs/deploy.fud",
       "at": 4
     },
     "784d7449": {
       "source": "Sin servidor",
+      "translation": "No server",
       "where": "src/routes/docs/deploy.fud",
       "at": 5
     },
     "90ee18ea": {
       "source": "fudic deploy",
+      "translation": "fudic deploy",
       "where": "src/routes/docs/deploy.fud",
       "at": 6
     },
     "68f93711": {
       "source": "Grupos",
+      "translation": "Groups",
       "where": "src/routes/docs/deploy.fud",
       "at": 7
     },
     "4927d092": {
       "source": "Los source maps",
+      "translation": "Source maps",
       "where": "src/routes/docs/deploy.fud",
       "at": 8
     },
     "e9cd1e2e": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/deploy.fud",
       "at": 9
     },
     "53b77557": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/deploy.fud",
       "at": 10
     },
     "1837d1e3": {
       "source": "Publicar una app",
+      "translation": "Deploying an app",
       "where": "src/routes/docs/deploy.fud",
       "at": 11
     },
     "7c7f8a97": {
       "source": "El build deja cada página pintada en el build terminada, con su CSP dentro, y cualquier servidor de ficheros la sirve tal cual. El servidor solo pinta lo que cambia en cada petición. <0>fudic deploy</0> publica la app en una plataforma con su conector.",
+      "translation": "The build leaves every page that is rendered at build time finished, with its CSP inside, and any file server serves it as is. The server only renders what changes on each request. <0>fudic deploy</0> deploys the app to a platform through its connector.",
       "where": "src/routes/docs/deploy.fud",
       "at": 12
     },
     "5e845b91": {
       "source": "Lo que el build escribe en <0>dist/</0> lo sirve el host como fichero, desde su caché, con su <1>ETag</1> y su <2>304</2>:",
+      "translation": "What the build writes to <0>dist/</0> is served by the host as files, from its cache, with its <1>ETag</1> and its <2>304</2>:",
       "where": "src/routes/docs/deploy.fud",
       "at": 13
     },
     "15362ab2": {
       "source": "<0>Las páginas pintadas en el build</0>, con su política en un <1><meta></1> (<2>La CSP</2>).",
+      "translation": "<0>The pages rendered at build time</0>, with their policy in a <1><meta></1> (<2>The CSP</2>).",
       "where": "src/routes/docs/deploy.fud",
       "at": 14
     },
     "fd0baa54": {
       "source": "<0>Los ficheros con hash</0>: el JavaScript, el CSS, las fuentes y el runtime de Fudic, bajo <1>/_fudic/</1>.",
+      "translation": "<0>The hashed files</0>: the JavaScript, the CSS, the fonts and Fudic's runtime, under <1>/_fudic/</1>.",
       "where": "src/routes/docs/deploy.fud",
       "at": 15
     },
     "b0249eb0": {
       "source": "<0>Los demás</0>: el favicon, <1>fudic-routes.json</1> y el Service Worker, si la app lo tiene.",
+      "translation": "<0>The rest</0>: the favicon, <1>fudic-routes.json</1> and the Service Worker, if the app has one.",
       "where": "src/routes/docs/deploy.fud",
       "at": 16
     },
     "7c5bb6d2": {
       "source": "El servidor recibe lo que no es un fichero: las rutas que se pintan en cada petición, las llamadas a las <0>funciones de servidor</0>, la página de error y el <1>404</1>. El código del servidor solo lleva esas rutas. Una página que ya está en <2>dist/</2> no necesita su código en producción.",
+      "translation": "The server receives whatever is not a file: the routes that render on each request, calls to <0>server functions</0>, the error page and the <1>404</1>. The server code only includes those routes. A page that is already in <2>dist/</2> does not need its code in production.",
       "where": "src/routes/docs/deploy.fud",
       "at": 17
     },
     "64c7694b": {
       "source": "Si todas las páginas de tu app se pintan en el build y la app no tiene funciones de servidor, <0>dist/</0> es la app entera. Súbela a cualquier host estático, sin ejecutar nada. Las cabeceras de toda la app, como <1>frame-ancestors</1> o HSTS, las configuras en ese host (<2>Las cabeceras</2>).",
+      "translation": "If every page of your app is rendered at build time and the app has no server functions, <0>dist/</0> is the whole app. Upload it to any static host; nothing needs to run. You configure the headers of the whole app, such as <1>frame-ancestors</1> or HSTS, on that host (<2>The headers</2>).",
       "where": "src/routes/docs/deploy.fud",
       "at": 18
     },
     "771c4f61": {
       "source": "Con rutas que se pintan en cada petición, la app necesita su servidor. En Node lo cuenta <0>El servidor</0>. En una plataforma, lo hace un conector.",
+      "translation": "With routes that render on each request, the app needs its server. <0>The server</0> covers Node. On a platform, a connector does it.",
       "where": "src/routes/docs/deploy.fud",
       "at": 19
     },
     "58e061d2": {
       "source": "La clave <0>deploy</0> de <1>fudic.json</1> dice a dónde va la app. <2>fudic add</2> la escribe y deja instalado su conector:",
+      "translation": "The <0>deploy</0> key of <1>fudic.json</1> says where the app goes. <2>fudic add</2> writes it and installs its connector:",
       "where": "src/routes/docs/deploy.fud",
       "at": 20
     },
-    "feb4c35d": {
-      "source": "'{'\n  \"id\": \"my-app\",\n  \"deploy\": '{'\n    \"target\": \"cloudflare\"\n  '}'\n'}'",
+    "d53134b6": {
+      "source": "<0>fudic deploy</0> compila, prepara y publica. Con <1>--dry-run</1> hace todo menos publicar y dice qué publicaría:",
+      "translation": "<0>fudic deploy</0> builds, prepares and deploys. With <1>--dry-run</1> it does everything except deploy and tells you what it would deploy:",
       "where": "src/routes/docs/deploy.fud",
       "at": 21
     },
-    "d53134b6": {
-      "source": "<0>fudic deploy</0> compila, prepara y publica. Con <1>--dry-run</1> hace todo menos publicar y dice qué publicaría:",
+    "549e613e": {
+      "source": "<0>fudic build</0> también prepara la app para su destino y comprueba que cabe en él, y <1>fudic preview</1> la sirve como la serviría esa plataforma. Así un problema de la plataforma sale al compilar, no al publicar. Cada destino tiene su conector (<2>Conectores</2>).",
+      "translation": "<0>fudic build</0> also prepares the app for its target and checks that it fits, and <1>fudic preview</1> serves it the way that platform would. That way a platform problem shows up at build time, not when you deploy. Each target has its own connector (<2>Connectors</2>).",
       "where": "src/routes/docs/deploy.fud",
       "at": 22
     },
-    "3aaf871a": {
-      "source": "fudic deploy --dry-run",
+    "ac3f5a67": {
+      "source": "Las apps de un grupo se publican juntas: en Cloudflare, un grupo es un Worker. Por defecto, cada app es su propio grupo, con el nombre de su <0>id</0>. Para que varias apps de un workspace compartan uno, dales el mismo <1>group</1>:",
+      "translation": "The apps of a group are deployed together: on Cloudflare, a group is a Worker. By default, each app is its own group, named after its <0>id</0>. To make several apps of a workspace share one, give them the same <1>group</1>:",
       "where": "src/routes/docs/deploy.fud",
       "at": 23
     },
-    "7c21b9d6": {
-      "source": "fudic build · 1 project · 1 passed · 7.0 s\n  prepared my-app · / · .fudic/cloudflare/my-app\n▸ my-app  would publish to cloudflare\n  Worker \"my-app\": / · 20 files\n  nothing published: wrangler deploy --config .fudic/cloudflare/my-app/wrangler.json",
+    "d5d1727b": {
+      "source": "Cada app del grupo va bajo su <0>base</0> de Vite. El runtime de Fudic va una sola vez en <1>/_fudic/</1>, en la raíz del origen, con el de todas las apps que se publican juntas. Dos grupos que comparten dominio se publican a la vez, con <2>fudic deploy</2> desde la carpeta que los contiene, y cada uno lleva el runtime de los dos.",
+      "translation": "Each app in the group lives under its Vite <0>base</0>. Fudic's runtime is included only once, at <1>/_fudic/</1> in the root of the origin, shared by all the apps deployed together. Two groups that share a domain are deployed at the same time, with <2>fudic deploy</2> run from the folder that contains them, and each one carries the runtime of both.",
       "where": "src/routes/docs/deploy.fud",
       "at": 24
     },
-    "549e613e": {
-      "source": "<0>fudic build</0> también prepara la app para su destino y comprueba que cabe en él, y <1>fudic preview</1> la sirve como la serviría esa plataforma. Así un problema de la plataforma sale al compilar, no al publicar. Cada destino tiene su conector (<2>Conectores</2>).",
+    "cd7578de": {
+      "source": "<0>fudic deploy --project admin</0> publica el grupo de esa app entero.",
+      "translation": "<0>fudic deploy --project admin</0> deploys that app's entire group.",
       "where": "src/routes/docs/deploy.fud",
       "at": 25
     },
-    "ac3f5a67": {
-      "source": "Las apps de un grupo se publican juntas: en Cloudflare, un grupo es un Worker. Por defecto, cada app es su propio grupo, con el nombre de su <0>id</0>. Para que varias apps de un workspace compartan uno, dales el mismo <1>group</1>:",
+    "4f5144d3": {
+      "source": "Lo que se publica de tu código y del runtime de Fudic lleva source maps solo si los pides, con <0>build.sourcemap</0> de Vite. Por defecto no se publica ninguno. Lo cuenta <1>El build y la preview</1>.",
+      "translation": "What gets deployed of your code and of Fudic's runtime includes source maps only if you ask for them, with Vite's <0>build.sourcemap</0>. By default none are deployed. <1>Build and preview</1> explains it.",
       "where": "src/routes/docs/deploy.fud",
       "at": 26
     },
-    "6e4e5fda": {
-      "source": "\"deploy\": '{' \"target\": \"cloudflare\", \"group\": \"shop\" '}'",
+    "1dbca72f": {
+      "source": "<0><1>fudic deploy</1> sin ninguna app con <2>deploy</2></0>, o con <3>\"target\": \"static\"</3>, es <4><5>FUD1610</5></4>: <6>dist/</6> ya se publica en cualquier servidor de ficheros.",
+      "translation": "<0><1>fudic deploy</1> with no app that has <2>deploy</2></0>, or with <3>\"target\": \"static\"</3>, is <4><5>FUD1610</5></4>: <6>dist/</6> can already be published on any file server.",
       "where": "src/routes/docs/deploy.fud",
       "at": 27
     },
-    "d5d1727b": {
-      "source": "Cada app del grupo va bajo su <0>base</0> de Vite. El runtime de Fudic va una sola vez en <1>/_fudic/</1>, en la raíz del origen, con el de todas las apps que se publican juntas. Dos grupos que comparten dominio se publican a la vez, con <2>fudic deploy</2> desde la carpeta que los contiene, y cada uno lleva el runtime de los dos.",
+    "0aff1c0b": {
+      "source": "<0>Un destino sin su conector instalado</0> es <1><2>FUD1615</2></1>, con el comando que lo instala.",
+      "translation": "<0>A target whose connector is not installed</0> is <1><2>FUD1615</2></1>, with the command that installs it.",
       "where": "src/routes/docs/deploy.fud",
       "at": 28
     },
-    "cd7578de": {
-      "source": "<0>fudic deploy --project admin</0> publica el grupo de esa app entero.",
+    "d023b76a": {
+      "source": "<0>Dos apps de un grupo con el mismo <1>base</1></0> son <2><3>FUD1614</3></2>.",
+      "translation": "<0>Two apps of a group with the same <1>base</1></0> are <2><3>FUD1614</3></2>.",
       "where": "src/routes/docs/deploy.fud",
       "at": 29
     },
-    "4f5144d3": {
-      "source": "Lo que se publica de tu código y del runtime de Fudic lleva source maps solo si los pides, con <0>build.sourcemap</0> de Vite. Por defecto no se publica ninguno. Lo cuenta <1>El build y la preview</1>.",
+    "66371cd1": {
+      "source": "<0>Una cabecera que <1>page.headers</1> y <2>assets.headers</2> escriben con valores distintos</0> es <3><4>FUD1620</4></3>: un host que sirve las páginas como ficheros no puede distinguir una página de otro fichero.",
+      "translation": "<0>A header that <1>page.headers</1> and <2>assets.headers</2> set to different values</0> is <3><4>FUD1620</4></3>: a host that serves pages as files cannot tell a page from any other file.",
       "where": "src/routes/docs/deploy.fud",
       "at": 30
     },
-    "1dbca72f": {
-      "source": "<0><1>fudic deploy</1> sin ninguna app con <2>deploy</2></0>, o con <3>\"target\": \"static\"</3>, es <4><5>FUD1610</5></4>: <6>dist/</6> ya se publica en cualquier servidor de ficheros.",
+    "2167c346": {
+      "source": "<0>Con <1>prerender: false</1></0> en el plugin de Vite, ninguna página sale del build: todas pasan por el servidor, y la app se publica igual.",
+      "translation": "<0>With <1>prerender: false</1></0> in the Vite plugin, no page comes out of the build: they all go through the server, and the app deploys all the same.",
       "where": "src/routes/docs/deploy.fud",
       "at": 31
     },
-    "0aff1c0b": {
-      "source": "<0>Un destino sin su conector instalado</0> es <1><2>FUD1615</2></1>, con el comando que lo instala.",
+    "fb4ceff7": {
+      "source": "<0>HTTP caching</0>: cómo guardan las páginas el navegador y el host.",
+      "translation": "<0>HTTP caching</0>: how the browser and the host store pages.",
       "where": "src/routes/docs/deploy.fud",
       "at": 32
     },
-    "d023b76a": {
-      "source": "<0>Dos apps de un grupo con el mismo <1>base</1></0> son <2><3>FUD1614</3></2>.",
+    "7e404a3c": {
+      "source": "<0><1>ETag</1></0>: lo que permite contestar <2>304</2>.",
+      "translation": "<0><1>ETag</1></0>: what makes it possible to answer <2>304</2>.",
       "where": "src/routes/docs/deploy.fud",
       "at": 33
     },
-    "66371cd1": {
-      "source": "<0>Una cabecera que <1>page.headers</1> y <2>assets.headers</2> escriben con valores distintos</0> es <3><4>FUD1620</4></3>: un host que sirve las páginas como ficheros no puede distinguir una página de otro fichero.",
+    "e21eedd3": {
+      "source": "<0><1><meta http-equiv></1></0>: la CSP dentro de la página.",
+      "translation": "<0><1><meta http-equiv></1></0>: the CSP inside the page.",
       "where": "src/routes/docs/deploy.fud",
       "at": 34
     },
-    "2167c346": {
-      "source": "<0>Con <1>prerender: false</1></0> en el plugin de Vite, ninguna página sale del build: todas pasan por el servidor, y la app se publica igual.",
+    "87d5d6b4": {
+      "source": "El build y la preview",
+      "translation": "Build and preview",
       "where": "src/routes/docs/deploy.fud",
       "at": 35
     },
-    "fb4ceff7": {
-      "source": "<0>HTTP caching</0>: cómo guardan las páginas el navegador y el host.",
+    "3632fe12": {
+      "source": "Conectores",
+      "translation": "Connectors",
       "where": "src/routes/docs/deploy.fud",
       "at": 36
-    },
-    "7e404a3c": {
-      "source": "<0><1>ETag</1></0>: lo que permite contestar <2>304</2>.",
-      "where": "src/routes/docs/deploy.fud",
-      "at": 37
-    },
-    "e21eedd3": {
-      "source": "<0><1><meta http-equiv></1></0>: la CSP dentro de la página.",
-      "where": "src/routes/docs/deploy.fud",
-      "at": 38
     }
   }
 }

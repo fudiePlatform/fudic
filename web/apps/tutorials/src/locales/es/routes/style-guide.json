@@ -1,0 +1,268 @@
+{
+  "routes/style-guide.fud": {
+    "68b30ef5": {
+      "source": "Tu guía de estilos · Tutoriales de Fudic",
+      "translation": "Tu guía de estilos · Tutoriales de Fudic",
+      "where": "src/routes/style-guide.fud",
+      "at": 0
+    },
+    "ca225321": {
+      "source": "Haz tuya la guía de estilos de una app de Fudic: cambia el favicon, quita la fuente, cambia los colores en los tokens de la marca y extrae input.css para cambiar los campos.",
+      "translation": "Haz tuya la guía de estilos de una app de Fudic: cambia el favicon, quita la fuente, cambia los colores en los tokens de la marca y extrae input.css para cambiar los campos.",
+      "where": "src/routes/style-guide.fud",
+      "at": 1
+    },
+    "cd9ff5cf": {
+      "source": "Tu favicon, tu fuente, tus colores y tus campos en la guía de estilos de una app de Fudic.",
+      "translation": "Tu favicon, tu fuente, tus colores y tus campos en la guía de estilos de una app de Fudic.",
+      "where": "src/routes/style-guide.fud",
+      "at": 2
+    },
+    "4e7de013": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/style-guide.fud",
+      "at": 3
+    },
+    "78d46d10": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/style-guide.fud",
+      "at": 4
+    },
+    "64b1deb9": {
+      "source": "1. Crea la app y mira su marca",
+      "translation": "1. Crea la app y mira su marca",
+      "where": "src/routes/style-guide.fud",
+      "at": 5
+    },
+    "0fef1c35": {
+      "source": "2. Tu favicon",
+      "translation": "2. Tu favicon",
+      "where": "src/routes/style-guide.fud",
+      "at": 6
+    },
+    "26c3553c": {
+      "source": "3. Sin fuente propia",
+      "translation": "3. Sin fuente propia",
+      "where": "src/routes/style-guide.fud",
+      "at": 7
+    },
+    "de04e26a": {
+      "source": "4. Tus colores",
+      "translation": "4. Tus colores",
+      "where": "src/routes/style-guide.fud",
+      "at": 8
+    },
+    "a0e66bb2": {
+      "source": "5. Tus campos",
+      "translation": "5. Tus campos",
+      "where": "src/routes/style-guide.fud",
+      "at": 9
+    },
+    "338b4e15": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/style-guide.fud",
+      "at": 10
+    },
+    "bfe7198e": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/style-guide.fud",
+      "at": 11
+    },
+    "4e16fc76": {
+      "source": "Estilos",
+      "translation": "Estilos",
+      "where": "src/routes/style-guide.fud",
+      "at": 12
+    },
+    "3ffdfef0": {
+      "source": "Tu guía de estilos",
+      "translation": "Tu guía de estilos",
+      "where": "src/routes/style-guide.fud",
+      "at": 13
+    },
+    "368e85a1": {
+      "source": "Haces tuya la guía de estilos de la app: cambias el favicon, quitas la fuente, cambias los colores en los tokens de la marca y sacas al proyecto solo la pieza que quieres cambiar, la de los campos.",
+      "translation": "Haces tuya la guía de estilos de la app: cambias el favicon, quitas la fuente, cambias los colores en los tokens de la marca y sacas al proyecto solo la pieza que quieres cambiar, la de los campos.",
+      "where": "src/routes/style-guide.fud",
+      "at": 14
+    },
+    "d3edbb07": {
+      "source": "Saber qué es de tu proyecto (la marca) y qué llega del paquete <0>@fudic/guide</0>.",
+      "translation": "Saber qué es de tu proyecto (la marca) y qué llega del paquete <0>@fudic/guide</0>.",
+      "where": "src/routes/style-guide.fud",
+      "at": 15
+    },
+    "beb1244b": {
+      "source": "Cambiar el favicon, quitar la fuente y cambiar los colores.",
+      "translation": "Cambiar el favicon, quitar la fuente y cambiar los colores.",
+      "where": "src/routes/style-guide.fud",
+      "at": 16
+    },
+    "432f3ee6": {
+      "source": "Extraer una pieza de la guía con <0>fudic guide eject</0> y cambiarla, mientras el resto sigue llegando del paquete.",
+      "translation": "Extraer una pieza de la guía con <0>fudic guide eject</0> y cambiarla, mientras el resto sigue llegando del paquete.",
+      "where": "src/routes/style-guide.fud",
+      "at": 17
+    },
+    "8949c760": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/style-guide.fud",
+      "at": 18
+    },
+    "4dc8b1a3": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La guía de estilos no está en tu proyecto: es el paquete <1>@fudic/guide</1>, la misma que usa fudic.dev, y llega a cada página por ser una dependencia. Lo que sí está en tu proyecto es la <2>marca</2>, en <3>src/brand/</3>: el favicon (<4>favicon.svg</4>), la fuente Inter Tight (<5>fonts.css</5> y la carpeta <6>fonts/</6>, con su licencia) y los tokens que deciden cómo se ve tu app (<7>tokens.css</7>). El layout los enlaza al principio de su <8><head></8>:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La guía de estilos no está en tu proyecto: es el paquete <1>@fudic/guide</1>, la misma que usa fudic.dev, y llega a cada página por ser una dependencia. Lo que sí está en tu proyecto es la <2>marca</2>, en <3>src/brand/</3>: el favicon (<4>favicon.svg</4>), la fuente Inter Tight (<5>fonts.css</5> y la carpeta <6>fonts/</6>, con su licencia) y los tokens que deciden cómo se ve tu app (<7>tokens.css</7>). El layout los enlaza al principio de su <8><head></8>:",
+      "where": "src/routes/style-guide.fud",
+      "at": 19
+    },
+    "cbce7e52": {
+      "source": "La última línea es un marcador: ahí junta Fudic todo el CSS de documento de la página (la guía, la fuente, los tokens y las hojas de la página) en una sola hoja, con solo las reglas que la página usa. Con <0>?inline</0>, esa hoja va dentro de la página, en un <1><style></1>.",
+      "translation": "La última línea es un marcador: ahí junta Fudic todo el CSS de documento de la página (la guía, la fuente, los tokens y las hojas de la página) en una sola hoja, con solo las reglas que la página usa. Con <0>?inline</0>, esa hoja va dentro de la página, en un <1><style></1>.",
+      "where": "src/routes/style-guide.fud",
+      "at": 20
+    },
+    "fae8cb29": {
+      "source": "Pon en la página un enlace, un campo y un botón, para ver la guía en ellos:",
+      "translation": "Pon en la página un enlace, un campo y un botón, para ver la guía en ellos:",
+      "where": "src/routes/style-guide.fud",
+      "at": 21
+    },
+    "c3bc6222": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>: el enlace y el botón llevan el color arcilla de la guía, y el campo, un borde gris redondeado. Con Ctrl+U, el <2><head></2> lleva el favicon, la precarga de la fuente y la hoja de la página:",
+      "translation": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>: el enlace y el botón llevan el color arcilla de la guía, y el campo, un borde gris redondeado. Con Ctrl+U, el <2><head></2> lleva el favicon, la precarga de la fuente y la hoja de la página:",
+      "where": "src/routes/style-guide.fud",
+      "at": 22
+    },
+    "7cf2577a": {
+      "source": "El favicon es un fichero tuyo, así que se cambia editándolo. En <0>src/brand/favicon.svg</0>, cambia el <1>fill</1> del primer <2><path></2>, el fondo rojo del icono, por un verde azulado:",
+      "translation": "El favicon es un fichero tuyo, así que se cambia editándolo. En <0>src/brand/favicon.svg</0>, cambia el <1>fill</1> del primer <2><path></2>, el fondo rojo del icono, por un verde azulado:",
+      "where": "src/routes/style-guide.fud",
+      "at": 23
+    },
+    "d4bc8a54": {
+      "source": "Guarda: la página se recarga y la pestaña del navegador lleva el icono verde azulado. En el código fuente, su nombre ha cambiado:",
+      "translation": "Guarda: la página se recarga y la pestaña del navegador lleva el icono verde azulado. En el código fuente, su nombre ha cambiado:",
+      "where": "src/routes/style-guide.fud",
+      "at": 24
+    },
+    "a6ff03fd": {
+      "source": "El nombre lleva un hash de su contenido. Así el navegador no se queda con el icono viejo en la caché. Para usar otro icono, se pone en su lugar y se cambia el <0>href</0> de su <1><link></1> en el layout.",
+      "translation": "El nombre lleva un hash de su contenido. Así el navegador no se queda con el icono viejo en la caché. Para usar otro icono, se pone en su lugar y se cambia el <0>href</0> de su <1><link></1> en el layout.",
+      "where": "src/routes/style-guide.fud",
+      "at": 25
+    },
+    "1cc88f19": {
+      "source": "Inter Tight pesa unos 23 KB, servidos desde tu propio origen. Si prefieres no descargar ninguna fuente, borra la carpeta de la fuente y su hoja:",
+      "translation": "Inter Tight pesa unos 23 KB, servidos desde tu propio origen. Si prefieres no descargar ninguna fuente, borra la carpeta de la fuente y su hoja:",
+      "where": "src/routes/style-guide.fud",
+      "at": 26
+    },
+    "01af8e7f": {
+      "source": "Y quita del layout los dos <0><link></0> que las enlazan, la precarga y la hoja. El principio del <1><head></1> queda así:",
+      "translation": "Y quita del layout los dos <0><link></0> que las enlazan, la precarga y la hoja. El principio del <1><head></1> queda así:",
+      "where": "src/routes/style-guide.fud",
+      "at": 27
+    },
+    "022d981e": {
+      "source": "Guarda: la página se recarga con una fuente del sistema, y en la pestaña Red de las herramientas del navegador ya no se pide ningún <0>.woff2</0>. Los tokens no necesitan cambios: su lista de fuentes nombra primero a Inter Tight, y si el proyecto no la declara, el navegador pasa a las siguientes, que acaban en Arial y la sans-serif del sistema.",
+      "translation": "Guarda: la página se recarga con una fuente del sistema, y en la pestaña Red de las herramientas del navegador ya no se pide ningún <0>.woff2</0>. Los tokens no necesitan cambios: su lista de fuentes nombra primero a Inter Tight, y si el proyecto no la declara, el navegador pasa a las siguientes, que acaban en Arial y la sans-serif del sistema.",
+      "where": "src/routes/style-guide.fud",
+      "at": 28
+    },
+    "771287c6": {
+      "source": "Los colores son tokens: custom properties, como <0>--guide-accent</0>, que la guía usa en cada elemento que pinta. <1>src/brand/tokens.css</1> repite los que deciden cómo se ve tu app, con los mismos valores que la guía, y al lado de cada uno dice dónde se usa y el contraste que tiene que cumplir. Cambia el acento y el anillo de foco por un verde azulado:",
+      "translation": "Los colores son tokens: custom properties, como <0>--guide-accent</0>, que la guía usa en cada elemento que pinta. <1>src/brand/tokens.css</1> repite los que deciden cómo se ve tu app, con los mismos valores que la guía, y al lado de cada uno dice dónde se usa y el contraste que tiene que cumplir. Cambia el acento y el anillo de foco por un verde azulado:",
+      "where": "src/routes/style-guide.fud",
+      "at": 29
+    },
+    "da6bd1cc": {
+      "source": "Guarda. El enlace y el botón son ahora verde azulado oscuro. Cambia tu sistema a modo oscuro: pasan a un verde azulado claro, y el texto del botón, a oscuro.",
+      "translation": "Guarda. El enlace y el botón son ahora verde azulado oscuro. Cambia tu sistema a modo oscuro: pasan a un verde azulado claro, y el texto del botón, a oscuro.",
+      "where": "src/routes/style-guide.fud",
+      "at": 30
+    },
+    "e9ce26e3": {
+      "source": "<0>La marca va detrás de la guía,</0> así que su <1>:root</1> gana y solo cambia lo que nombra. Para volver al valor de la guía, se borra la línea.",
+      "translation": "<0>La marca va detrás de la guía,</0> así que su <1>:root</1> gana y solo cambia lo que nombra. Para volver al valor de la guía, se borra la línea.",
+      "where": "src/routes/style-guide.fud",
+      "at": 31
+    },
+    "5b22bd73": {
+      "source": "<0><1>light-dark()</1> lleva dos valores:</0> el del modo claro y el del oscuro. El modo lo elige el sistema, porque la guía declara <2>color-scheme: light dark</2>.",
+      "translation": "<0><1>light-dark()</1> lleva dos valores:</0> el del modo claro y el del oscuro. El modo lo elige el sistema, porque la guía declara <2>color-scheme: light dark</2>.",
+      "where": "src/routes/style-guide.fud",
+      "at": 32
+    },
+    "44fcdc17": {
+      "source": "<0>El botón y el enlace leen el mismo token,</0> <1>--guide-accent</1>. Un cambio en un sitio cambia la app entera, también dentro de los componentes, porque las custom properties se heredan.",
+      "translation": "<0>El botón y el enlace leen el mismo token,</0> <1>--guide-accent</1>. Un cambio en un sitio cambia la app entera, también dentro de los componentes, porque las custom properties se heredan.",
+      "where": "src/routes/style-guide.fud",
+      "at": 33
+    },
+    "35ef9901": {
+      "source": "<0>Los colores de la guía cumplen el contraste de WCAG 2.2 AA en los dos modos.</0> Si pones los tuyos, comprueba el contraste de cada uno.",
+      "translation": "<0>Los colores de la guía cumplen el contraste de WCAG 2.2 AA en los dos modos.</0> Si pones los tuyos, comprueba el contraste de cada uno.",
+      "where": "src/routes/style-guide.fud",
+      "at": 34
+    },
+    "cafc4075": {
+      "source": "Ahora los campos: en vez de una caja, una línea debajo. Eso ya no es un token, sino una regla de la guía, y la guía está hecha de piezas, un fichero cada una. Para ver cuáles son, qué pinta cada una y de dónde viene:",
+      "translation": "Ahora los campos: en vez de una caja, una línea debajo. Eso ya no es un token, sino una regla de la guía, y la guía está hecha de piezas, un fichero cada una. Para ver cuáles son, qué pinta cada una y de dónde viene:",
+      "where": "src/routes/style-guide.fud",
+      "at": 35
+    },
+    "62263a60": {
+      "source": "Los campos están en <0>input</0>. Saca esa pieza al proyecto:",
+      "translation": "Los campos están en <0>input</0>. Saca esa pieza al proyecto:",
+      "where": "src/routes/style-guide.fud",
+      "at": 36
+    },
+    "7e01fe23": {
+      "source": "Ahora tienes <0>src/guide/input.css</0>, y <1>fudic.json</1> dice dónde están tus piezas. La copia sustituye entera a la pieza del mismo nombre de la guía, en la página y en todo componente que la adopte. Las demás piezas siguen llegando de <2>@fudic/guide</2> y se actualizan con él. Si vuelves a ejecutar <3>npx fudic guide list</3>, <4>input</4> ya viene de tu proyecto:",
+      "translation": "Ahora tienes <0>src/guide/input.css</0>, y <1>fudic.json</1> dice dónde están tus piezas. La copia sustituye entera a la pieza del mismo nombre de la guía, en la página y en todo componente que la adopte. Las demás piezas siguen llegando de <2>@fudic/guide</2> y se actualizan con él. Si vuelves a ejecutar <3>npx fudic guide list</3>, <4>input</4> ya viene de tu proyecto:",
+      "where": "src/routes/style-guide.fud",
+      "at": 37
+    },
+    "bcfdd362": {
+      "source": "En <0>input.css</0>, cambia el fondo y el borde de la segunda regla:",
+      "translation": "En <0>input.css</0>, cambia el fondo y el borde de la segunda regla:",
+      "where": "src/routes/style-guide.fud",
+      "at": 38
+    },
+    "07ba0275": {
+      "source": "Guarda: el campo es una línea gris, y al recorrerlo con Tab lleva el anillo de foco verde azulado del paso anterior. Las reglas de la pieza van dentro de <0>:where()</0>, que tiene especificidad cero: lo que escribas en el <1><style></1> de una página o de un componente le gana sin <2>!important</2>.",
+      "translation": "Guarda: el campo es una línea gris, y al recorrerlo con Tab lleva el anillo de foco verde azulado del paso anterior. Las reglas de la pieza van dentro de <0>:where()</0>, que tiene especificidad cero: lo que escribas en el <1><style></1> de una página o de un componente le gana sin <2>!important</2>.",
+      "where": "src/routes/style-guide.fud",
+      "at": 39
+    },
+    "4fa4368a": {
+      "source": "El favicon, la fuente y los tokens están en <0>La marca</0>. Cómo está hecha la guía, cómo la adopta un componente y cómo se extraen sus piezas desde el editor están en <1>La guía de estilos</1>.",
+      "translation": "El favicon, la fuente y los tokens están en <0>La marca</0>. Cómo está hecha la guía, cómo la adopta un componente y cómo se extraen sus piezas desde el editor están en <1>La guía de estilos</1>.",
+      "where": "src/routes/style-guide.fud",
+      "at": 40
+    },
+    "d4110394": {
+      "source": "El proyecto terminado está en <0>la solución de Tu guía de estilos, en GitHub</0>. Compara tus <1>src/brand/tokens.css</1> y <2>src/guide/input.css</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Tu guía de estilos, en GitHub</0>. Compara tus <1>src/brand/tokens.css</1> y <2>src/guide/input.css</2> con los suyos.",
+      "where": "src/routes/style-guide.fud",
+      "at": 41
+    },
+    "6ee1c505": {
+      "source": "Tema global y hojas compartidas",
+      "translation": "Tema global y hojas compartidas",
+      "where": "src/routes/style-guide.fud",
+      "at": 42
+    },
+    "e81b23b1": {
+      "source": "Páginas y un layout",
+      "translation": "Páginas y un layout",
+      "where": "src/routes/style-guide.fud",
+      "at": 43
+    }
+  }
+}

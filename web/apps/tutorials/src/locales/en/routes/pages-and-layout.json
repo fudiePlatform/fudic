@@ -1,0 +1,208 @@
+{
+  "routes/pages-and-layout.fud": {
+    "0968226a": {
+      "source": "Páginas y un layout · Tutoriales de Fudic",
+      "translation": "Pages and a layout · Fudic tutorials",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 0
+    },
+    "831e2b91": {
+      "source": "Crea páginas con la CLI de Fudic, ponles una cabecera común en el layout y rellena un hueco del layout desde una página.",
+      "translation": "Create pages with the Fudic CLI, give them a shared header in the layout, and fill a slot of the layout from a page.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 1
+    },
+    "2cf1b4c1": {
+      "source": "Cada fichero de src/routes es una URL, y el layout es el documento que comparten.",
+      "translation": "Every file in src/routes is a URL, and the layout is the document they share.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 2
+    },
+    "545296f5": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 3
+    },
+    "736d36af": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 4
+    },
+    "4528e2e4": {
+      "source": "1. Crea la app y una página",
+      "translation": "1. Create the app and a page",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 5
+    },
+    "ae233724": {
+      "source": "2. Lo que comparten todas",
+      "translation": "2. What every page shares",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 6
+    },
+    "5e640cf6": {
+      "source": "3. Un hueco en el layout",
+      "translation": "3. A slot in the layout",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 7
+    },
+    "fbb9a7df": {
+      "source": "4. Una página en una carpeta",
+      "translation": "4. A page in a folder",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 8
+    },
+    "0772b9c7": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 9
+    },
+    "d41063a2": {
+      "source": "Principiante",
+      "translation": "Beginner",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 10
+    },
+    "ab3e0aa4": {
+      "source": "Rutas y layouts",
+      "translation": "Routes and layouts",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 11
+    },
+    "3d807eb4": {
+      "source": "Páginas y un layout",
+      "translation": "Pages and a layout",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 12
+    },
+    "0f5ab57d": {
+      "source": "Creas dos páginas con la CLI, les das una cabecera común en el layout y abres en él un hueco que cada página rellena a su manera.",
+      "translation": "You create two pages with the CLI, give them a shared header in the layout, and open a slot in it that each page fills in its own way.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 13
+    },
+    "756751d4": {
+      "source": "Crear páginas con <0>fudic g page</0> y saber qué URL tiene cada una.",
+      "translation": "Create pages with <0>fudic g page</0> and know which URL each one gets.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 14
+    },
+    "1f005675": {
+      "source": "Poner en el layout lo que comparten todas las páginas.",
+      "translation": "Put in the layout what every page shares.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 15
+    },
+    "83c3521d": {
+      "source": "Abrir un hueco en el layout con <0>@RenderSection</0> y rellenarlo desde una página.",
+      "translation": "Open a slot in the layout with <0>@RenderSection</0> and fill it from a page.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 16
+    },
+    "1e387b6f": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 17
+    },
+    "901d767e": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Cada <1>.fud</1> de <2>src/routes/</2> es una página, y su URL sale de dónde está: <3>about.fud</3> es <4>/about</4>, igual que <5>index.fud</5> es <6>/</6>. La CLI escribe también su test. Dale un poco de contenido:",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. Every <1>.fud</1> in <2>src/routes/</2> is a page, and its URL comes from where it lives: <3>about.fud</3> is <4>/about</4>, just as <5>index.fud</5> is <6>/</6>. The CLI also writes its test. Give it some content:",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 18
+    },
+    "3d66ffa2": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/about</1>. La página empieza enlazando su layout, el documento en el que se pinta. Por eso no escribe <2><html></2> ni <3><body></3>, y su <4><head></4> se suma al del layout.",
+      "translation": "Start <0>npx fudic dev</0> and open <1>http://localhost:5173/about</1>. The page begins by linking its layout, the document it is rendered in. That is why it doesn''t write <2><html></2> or <3><body></3>, and its <4><head></4> is added to the layout''s.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 19
+    },
+    "2b189668": {
+      "source": "Lo que se repite en todas las páginas, como la cabecera, va en el layout, <0>src/layouts/_layout.fud</0>. Su <1><head></1> ya trae la marca de la app y acaba en <2>@RenderHead()</2>, el sitio del <3><head></3> de la página. Añade al <4><body></4> un menú con un enlace a cada página:",
+      "translation": "What repeats on every page, like the header, goes in the layout, <0>src/layouts/_layout.fud</0>. Its <1><head></1> already carries the app''s brand and ends with <2>@RenderHead()</2>, the place for the page''s <3><head></3>. Add to the <4><body></4> a menu with a link to each page:",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 20
+    },
+    "b55443f0": {
+      "source": "<0>@RenderBody()</0> es el sitio del contenido de la página. Guarda, pasa de Home a About con el menú y abre el código fuente de About con Ctrl+U:",
+      "translation": "<0>@RenderBody()</0> is where the page''s content goes. Save, go from Home to About using the menu, and open About''s page source with Ctrl+U:",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 21
+    },
+    "58bcec6c": {
+      "source": "El título y la descripción de la página están en el <0><head></0>, y su contenido, dentro de <1><main></1>. Cada clic carga un documento completo: Fudic no tiene un router en el navegador, así que el botón «atrás», abrir en otra pestaña o compartir la URL funcionan sin hacer nada.",
+      "translation": "The page''s title and description are in the <0><head></0>, and its content is inside <1><main></1>. Each click loads a full document: Fudic has no router in the browser, so the back button, opening in another tab and sharing the URL all work without any extra effort.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 22
+    },
+    "ec2e0702": {
+      "source": "Un layout puede tener más huecos que el del contenido. Abre uno con nombre, <0>aside</0>, debajo de <1><main></1>:",
+      "translation": "A layout can have more slots than the one for the content. Open a named one, <0>aside</0>, below <1><main></1>:",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 23
+    },
+    "1a831c13": {
+      "source": "Y rellénalo desde About con una <0>@section</0> del mismo nombre, al final del fichero:",
+      "translation": "And fill it from About with a <0>@section</0> of the same name, at the end of the file:",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 24
+    },
+    "db2a621c": {
+      "source": "La <0>@</0> del email se escribe dos veces, porque una sola empieza una expresión. Guarda y mira el código fuente de las dos páginas:",
+      "translation": "The <0>@</0> in the email is written twice, because a single one starts an expression. Save and look at the page source of both pages:",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 25
+    },
+    "9308d121": {
+      "source": "La sección de About cae en su hueco. Home no la rellena, y su hueco se queda vacío. Si una página tiene que rellenarlo siempre, el layout lo marca como obligatorio: <0>@RenderSection(aside, required: true)</0>.",
+      "translation": "About''s section lands in its slot. Home doesn''t fill it, and its slot stays empty. If a page must always fill it, the layout marks it as required: <0>@RenderSection(aside, required: true)</0>.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 26
+    },
+    "ee66babb": {
+      "source": "La carpeta forma parte de la URL: la página es <0>/docs/intro</0>. La CLI ya sabe que el layout tiene un hueco <1>aside</1>, y lo deja preparado, con la ruta al layout un nivel más arriba:",
+      "translation": "The folder is part of the URL: the page is <0>/docs/intro</0>. The CLI already knows the layout has an <1>aside</1> slot, and sets it up for you, with the path to the layout one level up:",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 27
+    },
+    "a91e97d5": {
+      "source": "Abre <0>http://localhost:5173/docs/intro</0>. En cambio, <1>/docs</1> responde 404, porque nadie ha creado <2>docs/index.fud</2>. Ahora escribe mal el nombre de la sección, <3>sidebar</3> en vez de <4>aside</4>, con un párrafo dentro, y guarda. La terminal de <5>fudic dev</5> avisa:",
+      "translation": "Open <0>http://localhost:5173/docs/intro</0>. <1>/docs</1>, on the other hand, responds with a 404, because nobody has created <2>docs/index.fud</2>. Now misspell the section name, <3>sidebar</3> instead of <4>aside</4>, with a paragraph inside, and save. The <5>fudic dev</5> terminal warns you:",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 28
+    },
+    "948ef6f6": {
+      "source": "El editor subraya la sección con el mismo aviso. La página se sigue pintando, pero sin el párrafo, que no tiene dónde caer. Vuelve a llamarla <0>aside</0> y escribe dentro el texto que quieras: sale en su hueco.",
+      "translation": "The editor underlines the section with the same warning. The page still renders, but without the paragraph, which has nowhere to go. Name it <0>aside</0> again and write whatever text you like inside: it shows up in its slot.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 29
+    },
+    "42f32a57": {
+      "source": "Cómo se escriben una página y un layout está en <0>Rutas y layouts</0>, y cómo sale la URL de cada fichero, en <1>Rutas por carpetas</1>. El aviso se explica en <2>FUD0429</2>.",
+      "translation": "How to write a page and a layout is covered in <0>Routes and layouts</0>, and how each file gets its URL, in <1>Folder-based routes</1>. The warning is explained in <2>FUD0429</2>.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 30
+    },
+    "e2ebdae5": {
+      "source": "El proyecto terminado está en <0>la solución de Páginas y un layout, en GitHub</0>. Compara tu <1>_layout.fud</1> y tu <2>about.fud</2> con los suyos.",
+      "translation": "The finished project is in <0>the solution to Pages and a layout on GitHub</0>. Compare your <1>_layout.fud</1> and your <2>about.fud</2> with the ones in the solution.",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 31
+    },
+    "8f56748f": {
+      "source": "Tu guía de estilos",
+      "translation": "Your style guide",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 32
+    },
+    "2b2c8092": {
+      "source": "Rutas con parámetro",
+      "translation": "Routes with a parameter",
+      "where": "src/routes/pages-and-layout.fud",
+      "at": 33
+    }
+  }
+}

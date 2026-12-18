@@ -1,0 +1,262 @@
+{
+  "routes/slots.fud": {
+    "63960315": {
+      "source": "Los slots, con el resto de la forma de un componente, están en <0>Componentes</0>.",
+      "translation": "Slots, along with the rest of a component''s shape, are covered in <0>Components</0>.",
+      "where": "src/routes/slots.fud",
+      "at": 36
+    },
+    "2f4ab276": {
+      "source": "Contenido por slot · Tutoriales de Fudic",
+      "translation": "Content through slots · Fudic tutorials",
+      "where": "src/routes/slots.fud",
+      "at": 0
+    },
+    "46abca5a": {
+      "source": "Crea un componente de Fudic que recibe markup de la página por slots, con nombre y por defecto, y deja los encabezados en la página, que decide su nivel.",
+      "translation": "Create a Fudic component that receives markup from the page through slots, named and default, and leaves headings in the page, which decides their level.",
+      "where": "src/routes/slots.fud",
+      "at": 1
+    },
+    "b0ba68ca": {
+      "source": "Un componente que recibe markup por slots, con los encabezados en la página.",
+      "translation": "A component that receives markup through slots, with the headings in the page.",
+      "where": "src/routes/slots.fud",
+      "at": 2
+    },
+    "4b6a0d8c": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/slots.fud",
+      "at": 3
+    },
+    "89e21b33": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/slots.fud",
+      "at": 4
+    },
+    "e069e91d": {
+      "source": "1. Crea la app",
+      "translation": "1. Create the app",
+      "where": "src/routes/slots.fud",
+      "at": 5
+    },
+    "c4db9ef8": {
+      "source": "2. Genera el componente con un slot",
+      "translation": "2. Generate the component with a slot",
+      "where": "src/routes/slots.fud",
+      "at": 6
+    },
+    "9b2bab0a": {
+      "source": "3. Dale tres slots",
+      "translation": "3. Give it three slots",
+      "where": "src/routes/slots.fud",
+      "at": 7
+    },
+    "b61eef41": {
+      "source": "4. Rellénalos desde la página",
+      "translation": "4. Fill them from the page",
+      "where": "src/routes/slots.fud",
+      "at": 8
+    },
+    "8ddab784": {
+      "source": "5. Un slot mal escrito",
+      "translation": "5. A misspelled slot",
+      "where": "src/routes/slots.fud",
+      "at": 9
+    },
+    "5ebf855d": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/slots.fud",
+      "at": 10
+    },
+    "4d8a6dcd": {
+      "source": "Principiante",
+      "translation": "Beginner",
+      "where": "src/routes/slots.fud",
+      "at": 11
+    },
+    "dc49031f": {
+      "source": "Sintaxis de plantilla",
+      "translation": "Template syntax",
+      "where": "src/routes/slots.fud",
+      "at": 12
+    },
+    "fbf5dab3": {
+      "source": "Contenido por slot",
+      "translation": "Content through slots",
+      "where": "src/routes/slots.fud",
+      "at": 13
+    },
+    "6625a221": {
+      "source": "Creas una tarjeta que recibe su título, su texto y su pie desde la página, la usas para dos planes de precios y ves por qué el encabezado se queda en la página.",
+      "translation": "You create a card that receives its title, its text and its footer from the page, use it for two pricing plans, and see why the heading stays in the page.",
+      "where": "src/routes/slots.fud",
+      "at": 14
+    },
+    "0b48bbff": {
+      "source": "Recibir markup de la página con <0><slot></0>: uno sin nombre y otros con nombre.",
+      "translation": "Receive markup from the page with <0><slot></0>: one unnamed and others named.",
+      "where": "src/routes/slots.fud",
+      "at": 15
+    },
+    "d978ed93": {
+      "source": "Darle a un slot un contenido por defecto, para cuando nadie lo rellena.",
+      "translation": "Give a slot default content, for when nobody fills it.",
+      "where": "src/routes/slots.fud",
+      "at": 16
+    },
+    "30e3ce7d": {
+      "source": "Dejar los encabezados en la página y pasárselos al componente por un slot.",
+      "translation": "Keep headings in the page and pass them to the component through a slot.",
+      "where": "src/routes/slots.fud",
+      "at": 17
+    },
+    "acb1c2ff": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/slots.fud",
+      "at": 18
+    },
+    "2e72a4a8": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Si es la primera vez, <1>Tu primera app</1> cuenta cada comando.",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. If this is your first time, <1>Your first app</1> walks through each command.",
+      "where": "src/routes/slots.fud",
+      "at": 19
+    },
+    "1184fbcd": {
+      "source": "Con <0>--slot</0>, el componente nace con un <1><slot></1> dentro:",
+      "translation": "With <0>--slot</0>, the component starts with a <1><slot></1> inside:",
+      "where": "src/routes/slots.fud",
+      "at": 20
+    },
+    "829b8c31": {
+      "source": "Un <0><1><slot></1></0> es el hueco donde el navegador pone lo que la página escribe dentro del tag. Es el mecanismo estándar del shadow DOM, no algo de Fudic.",
+      "translation": "A <0><1><slot></1></0> is the gap where the browser puts what the page writes inside the tag. It is the standard shadow DOM mechanism, not something specific to Fudic.",
+      "where": "src/routes/slots.fud",
+      "at": 21
+    },
+    "44945ea4": {
+      "source": "Arranca ahora la app, con el componente ya creado:",
+      "translation": "Start the app now, with the component already created:",
+      "where": "src/routes/slots.fud",
+      "at": 22
+    },
+    "d4793526": {
+      "source": "Abre <0>http://localhost:5173/</0> y deja la terminal a la vista. Al arrancar, la terminal avisa con <1>FUD0721</1> de que la página enlaza <2><myapp-card></2> y aún no lo usa. El aviso desaparece en el paso 4.",
+      "translation": "Open <0>http://localhost:5173/</0> and keep the terminal in view. On startup, the terminal warns with <1>FUD0721</1> that the page links <2><myapp-card></2> but doesn''t use it yet. The warning goes away in step 4.",
+      "where": "src/routes/slots.fud",
+      "at": 23
+    },
+    "1c042feb": {
+      "source": "Sustituye el contenido del componente por este:",
+      "translation": "Replace the component''s content with this:",
+      "where": "src/routes/slots.fud",
+      "at": 24
+    },
+    "250f8c4d": {
+      "source": "<0>Un slot con <1>name</1></0> recibe lo que la página marca con ese nombre. <2>title</2> será el encabezado de la tarjeta.",
+      "translation": "<0>A slot with a <1>name</1></0> receives what the page marks with that name. <2>title</2> will be the card''s heading.",
+      "where": "src/routes/slots.fud",
+      "at": 25
+    },
+    "273dfc19": {
+      "source": "<0>El slot sin nombre</0> recibe todo lo demás.",
+      "translation": "<0>The unnamed slot</0> receives everything else.",
+      "where": "src/routes/slots.fud",
+      "at": 26
+    },
+    "400d6d2b": {
+      "source": "<0>Lo que hay dentro de un slot es su contenido por defecto.</0> <1>No commitment.</1> se ve si la página no rellena <2>footer</2>.",
+      "translation": "<0>Whatever is inside a slot is its default content.</0> <1>No commitment.</1> shows if the page doesn''t fill <2>footer</2>.",
+      "where": "src/routes/slots.fud",
+      "at": 27
+    },
+    "b55edab7": {
+      "source": "<0><1>::slotted(h2)</1></0> da estilo, desde el componente, al <2><h2></2> que le llega por un slot.",
+      "translation": "<0><1>::slotted(h2)</1></0> styles, from the component, the <2><h2></2> that arrives through a slot.",
+      "where": "src/routes/slots.fud",
+      "at": 28
+    },
+    "a77cbbce": {
+      "source": "La CLI ya enlazó el componente. Sustituye la página de inicio por esta:",
+      "translation": "The CLI has already linked the component. Replace the home page with this one:",
+      "where": "src/routes/slots.fud",
+      "at": 29
+    },
+    "10647c72": {
+      "source": "Guarda, y salen dos tarjetas. La de Basic termina en <0>No commitment.</0>, el contenido por defecto, y la de Pro, en <1>Cancel any time.</1>, que es lo que le pasa la página.",
+      "translation": "Save, and two cards appear. The Basic one ends with <0>No commitment.</0>, the default content, and the Pro one with <1>Cancel any time.</1>, which is what the page passes it.",
+      "where": "src/routes/slots.fud",
+      "at": 30
+    },
+    "41fa40d7": {
+      "source": "Abre el código fuente con Ctrl+U. La tarjeta de Pro llega así, ordenada aquí para leerla mejor:",
+      "translation": "Open the page source with Ctrl+U. The Pro card arrives like this, tidied up here to make it easier to read:",
+      "where": "src/routes/slots.fud",
+      "at": 31
+    },
+    "3311a132": {
+      "source": "<0>El <1><h2></1> está fuera del <2><template></2></0>, en el documento de la página: lo que se llama light DOM. El slot solo decide dónde se ve.",
+      "translation": "<0>The <1><h2></1> is outside the <2><template></2></0>, in the page''s document: what is called the light DOM. The slot only decides where it appears.",
+      "where": "src/routes/slots.fud",
+      "at": 32
+    },
+    "cb119809": {
+      "source": "<0>Por eso la página decide su nivel.</0> Aquí es un <1><h2></1>; en otra página, bajo un <2><h2></2>, sería un <3><h3></3>. Escrito dentro de la tarjeta tendría el mismo nivel en todas, y rompería el orden de los encabezados de alguna.",
+      "translation": "<0>That is why the page decides its level.</0> Here it is an <1><h2></1>; on another page, under an <2><h2></2>, it would be an <3><h3></3>. Written inside the card, it would have the same level everywhere, and would break the heading order on some pages.",
+      "where": "src/routes/slots.fud",
+      "at": 33
+    },
+    "f95c0d75": {
+      "source": "<0>Lo que llega por un slot lleva los estilos de la página.</0> Los párrafos se ven como los de la página sin que la tarjeta adopte ninguna hoja.",
+      "translation": "<0>What arrives through a slot carries the page''s styles.</0> The paragraphs look like the page''s own without the card adopting any stylesheet.",
+      "where": "src/routes/slots.fud",
+      "at": 34
+    },
+    "28cf7ab8": {
+      "source": "Los encabezados (<0>h1</0> a <1>h6</1>) nunca van dentro de un componente. Los escribe la página, y el componente les deja un slot. Si escribes uno dentro, el editor lo subraya con <2>FUD1445</2>, y la bombilla «Replace <h2> with a slot for the page''s heading» lo cambia por un slot.",
+      "translation": "Headings (<0>h1</0> to <1>h6</1>) never go inside a component. The page writes them, and the component leaves a slot for them. If you write one inside, the editor underlines it with <2>FUD1445</2>, and the lightbulb \"Replace <h2> with a slot for the page''s heading\" turns it into a slot.",
+      "where": "src/routes/slots.fud",
+      "at": 35
+    },
+    "8191b9b7": {
+      "source": "Escribe mal el nombre del slot en la tarjeta de Pro:",
+      "translation": "Misspell the slot name in the Pro card:",
+      "where": "src/routes/slots.fud",
+      "at": 37
+    },
+    "63a341a5": {
+      "source": "En el navegador, ese encabezado ya no tendría dónde ir y no se vería. Fudic lo para antes, en la terminal de <0>fudic dev</0>:",
+      "translation": "In the browser, that heading would have nowhere to go and wouldn''t show. Fudic stops it earlier, in the <0>fudic dev</0> terminal:",
+      "where": "src/routes/slots.fud",
+      "at": 38
+    },
+    "f068e919": {
+      "source": "Fudic conoce los slots del componente, y <0>titel</0> no es uno de ellos. En el editor, la bombilla ofrece uno por cada slot con nombre, «Change to slot=\"footer\"» y «Change to slot=\"title\"». Elige el de <1>title</1> y la página vuelve a funcionar.",
+      "translation": "Fudic knows the component''s slots, and <0>titel</0> is not one of them. In the editor, the lightbulb offers one fix for each named slot: Change to slot=\"footer\" and Change to slot=\"title\". Choose the <1>title</1> one and the page works again.",
+      "where": "src/routes/slots.fud",
+      "at": 39
+    },
+    "bf69604a": {
+      "source": "El proyecto terminado está en <0>la solución de Contenido por slot, en GitHub</0>. Compara tu <1>myapp-card.fud</1> con el suyo.",
+      "translation": "The finished project is in <0>the solution to Content through slots on GitHub</0>. Compare your <1>myapp-card.fud</1> with the one in the solution.",
+      "where": "src/routes/slots.fud",
+      "at": 40
+    },
+    "9d311e8c": {
+      "source": "Pasar datos a un hijo",
+      "translation": "Passing data to a child",
+      "where": "src/routes/slots.fud",
+      "at": 41
+    },
+    "f9ec0820": {
+      "source": "Crear un snippet",
+      "translation": "Creating a snippet",
+      "where": "src/routes/slots.fud",
+      "at": 42
+    }
+  }
+}

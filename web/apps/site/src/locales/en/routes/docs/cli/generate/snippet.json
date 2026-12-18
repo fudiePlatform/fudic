@@ -2,168 +2,195 @@
   "routes/docs/cli/generate/snippet.fud": {
     "436ab7b0": {
       "source": "fudic generate snippet · Fudic",
+      "translation": "fudic generate snippet · Fudic",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 0
     },
     "e6a8e076": {
       "source": "fudic generate snippet añade un snippet a un fichero de snippets, y su test unitario. Todas sus opciones.",
+      "translation": "fudic generate snippet adds a snippet to a snippets file, and its unit test. All its options.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 1
     },
     "22df8623": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 2
     },
     "bbd6bef9": {
       "source": "Argumentos",
+      "translation": "Arguments",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 3
     },
     "c9c90de5": {
       "source": "Opciones",
+      "translation": "Options",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 4
     },
     "9ecd9aae": {
       "source": "Ejemplos",
+      "translation": "Examples",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 5
     },
     "49076aab": {
       "source": "Lo que escribe",
+      "translation": "What it writes",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 6
     },
     "754cb74b": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 7
     },
     "8dabbed1": {
       "source": "En la guía",
+      "translation": "In the guide",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 8
     },
     "20eeeeaf": {
       "source": "fudic generate snippet",
+      "translation": "fudic generate snippet",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 9
     },
     "db2686d8": {
       "source": "Añade un snippet a <0>src/snippets/<file>.fud</0> y su test unitario a <1><file>.test.ts</1>. Si el fichero aún no existe, lo crea con ese primer snippet.",
+      "translation": "Adds a snippet to <0>src/snippets/<file>.fud</0> and its unit test to <1><file>.test.ts</1>. If the file does not exist yet, it creates it with that first snippet.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 10
     },
-    "31bb0eef": {
-      "source": "fudic generate snippet <file> <name>",
+    "201cd894": {
+      "source": "Argumento",
+      "translation": "Argument",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 11
     },
-    "201cd894": {
-      "source": "Argumento",
+    "c77203a3": {
+      "source": "Qué es",
+      "translation": "What it is",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 12
     },
-    "c77203a3": {
-      "source": "Qué es",
+    "348ee747": {
+      "source": "<file>",
+      "translation": "<file>",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 13
     },
-    "348ee747": {
-      "source": "<file>",
+    "8978411a": {
+      "source": "El fichero de snippets, en kebab-case: <0>ui</0> es <1>src/snippets/ui.fud</1>.",
+      "translation": "The snippets file, in kebab-case: <0>ui</0> becomes <1>src/snippets/ui.fud</1>.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 14
     },
-    "8978411a": {
-      "source": "El fichero de snippets, en kebab-case: <0>ui</0> es <1>src/snippets/ui.fud</1>.",
+    "5af9e056": {
+      "source": "<name>",
+      "translation": "<name>",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 15
     },
-    "5af9e056": {
-      "source": "<name>",
+    "a06b03bb": {
+      "source": "Lo que llama <0>@render</0>: letras, dígitos y <1>_</1>, como <2>productCard</2>.",
+      "translation": "What <0>@render</0> calls: letters, digits and <1>_</1>, such as <2>productCard</2>.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 16
     },
-    "a06b03bb": {
-      "source": "Lo que llama <0>@render</0>: letras, dígitos y <1>_</1>, como <2>productCard</2>.",
+    "2503dee1": {
+      "source": "Opción",
+      "translation": "Option",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 17
     },
-    "2503dee1": {
-      "source": "Opción",
+    "65a45b4d": {
+      "source": "Qué hace",
+      "translation": "What it does",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 18
     },
-    "65a45b4d": {
-      "source": "Qué hace",
+    "c3d13649": {
+      "source": "--project <name>",
+      "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 19
     },
-    "c3d13649": {
-      "source": "--project <name>",
+    "62600fa0": {
+      "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
+      "translation": "The app or library to create it in. Defaults to the one you are in.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 20
     },
-    "62600fa0": {
-      "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
+    "76d65ec3": {
+      "source": "--dir <path>",
+      "translation": "--dir <path>",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 21
     },
-    "76d65ec3": {
-      "source": "--dir <path>",
+    "185ed170": {
+      "source": "Otra carpeta para el fichero. Por defecto, <0>src/snippets</0>.",
+      "translation": "A different folder for the file. Defaults to <0>src/snippets</0>.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 22
     },
-    "185ed170": {
-      "source": "Otra carpeta para el fichero. Por defecto, <0>src/snippets</0>.",
+    "8dba0a59": {
+      "source": "--skip-test",
+      "translation": "--skip-test",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 23
     },
-    "8dba0a59": {
-      "source": "--skip-test",
+    "26d5fbb1": {
+      "source": "Sin test unitario.",
+      "translation": "No unit test.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 24
     },
-    "26d5fbb1": {
-      "source": "Sin test unitario.",
+    "fe5ca07a": {
+      "source": "--dry-run",
+      "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 25
     },
-    "fe5ca07a": {
-      "source": "--dry-run",
+    "c28b2b55": {
+      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+      "translation": "Shows what it would create and what it would change, without writing anything.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 26
     },
-    "c28b2b55": {
-      "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
+    "f8c32197": {
+      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "The options common to all commands also work: <0>--json</0>, <1>--cwd</1> and <2>--help</2>. They are explained in <3>Options of every command</3>.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 27
     },
-    "f8c32197": {
-      "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+    "bed1a21d": {
+      "source": "En una librería, las apps enlazan el fichero por el nombre del paquete: <0><link rel=\"snippet\" href=\"@shop/ui/snippets/ui.fud\"></0>.",
+      "translation": "In a library, the apps link the file by the package name: <0><link rel=\"snippet\" href=\"@shop/ui/snippets/ui.fud\"></0>.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 28
     },
-    "0d471ad9": {
-      "source": "fudic g snippet ui productCard --project ui\nfudic g snippet fields textField",
+    "05bb45df": {
+      "source": "<0>Snippets</0>: qué es un snippet y cómo se pinta.",
+      "translation": "<0>Snippets</0>: what a snippet is and how it renders.",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 29
     },
-    "df728aec": {
-      "source": "fudic g snippet ui productCard --dry-run\ndry run — nothing written\n  create  src/snippets/ui.fud\n  create  src/snippets/ui.test.ts",
+    "ecd955c7": {
+      "source": "fudic generate style",
+      "translation": "fudic generate style",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 30
     },
-    "bed1a21d": {
-      "source": "En una librería, las apps enlazan el fichero por el nombre del paquete: <0><link rel=\"snippet\" href=\"@shop/ui/snippets/ui.fud\"></0>.",
+    "3bb0d8b1": {
+      "source": "fudic generate spec",
+      "translation": "fudic generate spec",
       "where": "src/routes/docs/cli/generate/snippet.fud",
       "at": 31
-    },
-    "05bb45df": {
-      "source": "<0>Snippets</0>: qué es un snippet y cómo se pinta.",
-      "where": "src/routes/docs/cli/generate/snippet.fud",
-      "at": 32
     }
   }
 }

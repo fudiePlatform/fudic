@@ -1,0 +1,136 @@
+{
+  "routes/tools/preview.fud": {
+    "38999625": {
+      "source": "Una URL concreta en la que abrir la app: <0>/products/42</0>.",
+      "translation": "A specific URL to open the app at: <0>/products/42</0>.",
+      "where": "src/routes/tools/preview.fud",
+      "at": 14
+    },
+    "664381a8": {
+      "source": "fudic_preview · Fudic",
+      "translation": "fudic_preview · Fudic",
+      "where": "src/routes/tools/preview.fud",
+      "at": 0
+    },
+    "c0b3fc82": {
+      "source": "fudic_preview, la herramienta del MCP de Fudic: la app entera, en una URL. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_preview, a tool of the Fudic MCP: the whole app, at a URL. Its arguments and a real call with its response.",
+      "where": "src/routes/tools/preview.fud",
+      "at": 1
+    },
+    "79e267e0": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/tools/preview.fud",
+      "at": 2
+    },
+    "8466b92d": {
+      "source": "Argumentos",
+      "translation": "Arguments",
+      "where": "src/routes/tools/preview.fud",
+      "at": 3
+    },
+    "d3ca7837": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/tools/preview.fud",
+      "at": 4
+    },
+    "6ecf12c0": {
+      "source": "Detalles",
+      "translation": "Details",
+      "where": "src/routes/tools/preview.fud",
+      "at": 5
+    },
+    "d1452274": {
+      "source": "fudic_preview",
+      "translation": "fudic_preview",
+      "where": "src/routes/tools/preview.fud",
+      "at": 6
+    },
+    "8735a15e": {
+      "source": "<0>fudic_preview</0> arranca la primera vez el servidor de desarrollo del proyecto y lo mantiene mientras el MCP sigue en marcha. Responde la URL y las rutas concretas que se pueden abrir. Lo que escribe el modelo se ve sin volver a llamar.",
+      "translation": "<0>fudic_preview</0> starts the project's development server the first time and keeps it running while the MCP is up. It responds with the URL and the specific routes you can open. What the model writes shows up without calling it again.",
+      "where": "src/routes/tools/preview.fud",
+      "at": 7
+    },
+    "96dc7c13": {
+      "source": "Argumento",
+      "translation": "Argument",
+      "where": "src/routes/tools/preview.fud",
+      "at": 8
+    },
+    "f42c4b04": {
+      "source": "Tipo",
+      "translation": "Type",
+      "where": "src/routes/tools/preview.fud",
+      "at": 9
+    },
+    "cd43bf74": {
+      "source": "Qué es",
+      "translation": "What it is",
+      "where": "src/routes/tools/preview.fud",
+      "at": 10
+    },
+    "d27a0471": {
+      "source": "route",
+      "translation": "route",
+      "where": "src/routes/tools/preview.fud",
+      "at": 11
+    },
+    "7ec2c74e": {
+      "source": "opcional",
+      "translation": "optional",
+      "where": "src/routes/tools/preview.fud",
+      "at": 12
+    },
+    "7bc880a9": {
+      "source": "texto",
+      "translation": "text",
+      "where": "src/routes/tools/preview.fud",
+      "at": 13
+    },
+    "c9904eaf": {
+      "source": "fixture",
+      "translation": "fixture",
+      "where": "src/routes/tools/preview.fud",
+      "at": 15
+    },
+    "0e616adf": {
+      "source": "objeto",
+      "translation": "object",
+      "where": "src/routes/tools/preview.fud",
+      "at": 16
+    },
+    "8380ead0": {
+      "source": "Lo que se le pide al fixture de la ruta: la app se abre con él, como en su <0>.fudspec</0>.",
+      "translation": "What is requested from the route's fixture: the app opens with it, as in its <0>.fudspec</0>.",
+      "where": "src/routes/tools/preview.fud",
+      "at": 17
+    },
+    "ba5edb6d": {
+      "source": "Desde un agente:",
+      "translation": "From an agent:",
+      "where": "src/routes/tools/preview.fud",
+      "at": 18
+    },
+    "295f60f1": {
+      "source": "Desde un agente, escucha en <0>127.0.0.1:4318</0>, o en el siguiente puerto libre. Desde un chat, la URL se abre también en el móvil.",
+      "translation": "From an agent, it listens on <0>127.0.0.1:4318</0>, or on the next free port. From a chat, the URL also opens on your phone.",
+      "where": "src/routes/tools/preview.fud",
+      "at": 19
+    },
+    "2e38eba7": {
+      "source": "fudic_render",
+      "translation": "fudic_render",
+      "where": "src/routes/tools/preview.fud",
+      "at": 20
+    },
+    "43f518bb": {
+      "source": "fudic_look",
+      "translation": "fudic_look",
+      "where": "src/routes/tools/preview.fud",
+      "at": 21
+    }
+  }
+}

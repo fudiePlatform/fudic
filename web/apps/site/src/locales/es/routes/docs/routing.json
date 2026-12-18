@@ -203,6 +203,18 @@
       "translation": "<0>URL Pattern API</0>: la sintaxis <1>:name</1> de los patrones de ruta, en el estándar.",
       "where": "src/routes/docs/routing.fud",
       "at": 33
+    },
+    "c8ed0894": {
+      "source": "El servidor",
+      "translation": "El servidor",
+      "where": "src/routes/docs/routing.fud",
+      "at": 34
+    },
+    "f70c4eed": {
+      "source": "Los datos de la página",
+      "translation": "Los datos de la página",
+      "where": "src/routes/docs/routing.fud",
+      "at": 35
     }
   }
 }

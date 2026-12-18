@@ -1,0 +1,184 @@
+{
+  "routes/tools/new.fud": {
+    "96e9a49d": {
+      "source": "fudic_new · Fudic",
+      "translation": "fudic_new · Fudic",
+      "where": "src/routes/tools/new.fud",
+      "at": 0
+    },
+    "945d586d": {
+      "source": "fudic_new, la herramienta del MCP de Fudic: crea la app, o un workspace, en la carpeta del MCP. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_new, la herramienta del MCP de Fudic: crea la app, o un workspace, en la carpeta del MCP. Sus argumentos y una llamada real con su respuesta.",
+      "where": "src/routes/tools/new.fud",
+      "at": 1
+    },
+    "f4d27435": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/tools/new.fud",
+      "at": 2
+    },
+    "22dfdbdd": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/tools/new.fud",
+      "at": 3
+    },
+    "a6493ebf": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/tools/new.fud",
+      "at": 4
+    },
+    "1b347318": {
+      "source": "fudic_new",
+      "translation": "fudic_new",
+      "where": "src/routes/tools/new.fud",
+      "at": 5
+    },
+    "486eed87": {
+      "source": "<0>fudic_new</0> crea una app, o un workspace, en la carpeta en la que arrancó el MCP, igual que <1><2>fudic new</2></1>, y la instala. Antes, el modelo pregunta para qué es y cómo se llama.",
+      "translation": "<0>fudic_new</0> crea una app, o un workspace, en la carpeta en la que arrancó el MCP, igual que <1><2>fudic new</2></1>, y la instala. Antes, el modelo pregunta para qué es y cómo se llama.",
+      "where": "src/routes/tools/new.fud",
+      "at": 6
+    },
+    "3078bc70": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/tools/new.fud",
+      "at": 7
+    },
+    "0365399d": {
+      "source": "Tipo",
+      "translation": "Tipo",
+      "where": "src/routes/tools/new.fud",
+      "at": 8
+    },
+    "2fb81122": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/tools/new.fud",
+      "at": 9
+    },
+    "d735235f": {
+      "source": "name",
+      "translation": "name",
+      "where": "src/routes/tools/new.fud",
+      "at": 10
+    },
+    "142ab897": {
+      "source": "texto",
+      "translation": "texto",
+      "where": "src/routes/tools/new.fud",
+      "at": 11
+    },
+    "4803a8ff": {
+      "source": "El nombre de la app o del workspace: el de su paquete y su <0>id</0>.",
+      "translation": "El nombre de la app o del workspace: el de su paquete y su <0>id</0>.",
+      "where": "src/routes/tools/new.fud",
+      "at": 12
+    },
+    "d3479165": {
+      "source": "workspace",
+      "translation": "workspace",
+      "where": "src/routes/tools/new.fud",
+      "at": 13
+    },
+    "4a514013": {
+      "source": "opcional",
+      "translation": "opcional",
+      "where": "src/routes/tools/new.fud",
+      "at": 14
+    },
+    "06e26d0f": {
+      "source": "booleano",
+      "translation": "booleano",
+      "where": "src/routes/tools/new.fud",
+      "at": 15
+    },
+    "37f05896": {
+      "source": "Crea un workspace en vez de una app.",
+      "translation": "Crea un workspace en vez de una app.",
+      "where": "src/routes/tools/new.fud",
+      "at": 16
+    },
+    "2e033845": {
+      "source": "app",
+      "translation": "app",
+      "where": "src/routes/tools/new.fud",
+      "at": 17
+    },
+    "5a481f1c": {
+      "source": "En un workspace, su primera app.",
+      "translation": "En un workspace, su primera app.",
+      "where": "src/routes/tools/new.fud",
+      "at": 18
+    },
+    "f95623da": {
+      "source": "lib",
+      "translation": "lib",
+      "where": "src/routes/tools/new.fud",
+      "at": 19
+    },
+    "840506e1": {
+      "source": "lista",
+      "translation": "lista",
+      "where": "src/routes/tools/new.fud",
+      "at": 20
+    },
+    "3affb08f": {
+      "source": "En un workspace, sus primeras librerías.",
+      "translation": "En un workspace, sus primeras librerías.",
+      "where": "src/routes/tools/new.fud",
+      "at": 21
+    },
+    "a5f1565e": {
+      "source": "prefix",
+      "translation": "prefix",
+      "where": "src/routes/tools/new.fud",
+      "at": 22
+    },
+    "e0a9897d": {
+      "source": "El prefijo de los tags de sus componentes. Por defecto, sale del nombre.",
+      "translation": "El prefijo de los tags de sus componentes. Por defecto, sale del nombre.",
+      "where": "src/routes/tools/new.fud",
+      "at": 23
+    },
+    "845b4804": {
+      "source": "dryRun",
+      "translation": "dryRun",
+      "where": "src/routes/tools/new.fud",
+      "at": 24
+    },
+    "4c1773d7": {
+      "source": "Solo dice qué escribiría y qué ejecutaría. Por defecto, <0>false</0>.",
+      "translation": "Solo dice qué escribiría y qué ejecutaría. Por defecto, <0>false</0>.",
+      "where": "src/routes/tools/new.fud",
+      "at": 25
+    },
+    "f5287a84": {
+      "source": "Los demás argumentos (<0>uses</0>, <1>id</1>, <2>layout</2>, <3>sw</3>, <4>target</4>, <5>locale</5>) son las opciones de <6><7>fudic new</7></6>, con el mismo nombre: <8>sw: true</8> es <9>--sw</9>, y la app empieza con Service Worker. Sin él, <10>fudic_generate</10> con <11>kind: \"sw\"</11> se lo añade después. <12>target: \"cloudflare\"</12> deja la app lista para publicarse en Cloudflare, como <13><14>fudic_add</14></13> con ese destino.",
+      "translation": "Los demás argumentos (<0>uses</0>, <1>id</1>, <2>layout</2>, <3>sw</3>, <4>target</4>, <5>locale</5>) son las opciones de <6><7>fudic new</7></6>, con el mismo nombre: <8>sw: true</8> es <9>--sw</9>, y la app empieza con Service Worker. Sin él, <10>fudic_generate</10> con <11>kind: \"sw\"</11> se lo añade después. <12>target: \"cloudflare\"</12> deja la app lista para publicarse en Cloudflare, como <13><14>fudic_add</14></13> con ese destino.",
+      "where": "src/routes/tools/new.fud",
+      "at": 26
+    },
+    "a6913125": {
+      "source": "En una carpeta vacía, sin escribir nada:",
+      "translation": "En una carpeta vacía, sin escribir nada:",
+      "where": "src/routes/tools/new.fud",
+      "at": 27
+    },
+    "460cfbd5": {
+      "source": "fudic_guide",
+      "translation": "fudic_guide",
+      "where": "src/routes/tools/new.fud",
+      "at": 28
+    },
+    "e8da21ff": {
+      "source": "fudic_generate",
+      "translation": "fudic_generate",
+      "where": "src/routes/tools/new.fud",
+      "at": 29
+    }
+  }
+}

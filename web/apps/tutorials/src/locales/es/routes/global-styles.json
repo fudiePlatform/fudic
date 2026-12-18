@@ -1,0 +1,274 @@
+{
+  "routes/global-styles.fud": {
+    "11927908": {
+      "source": "4. Una hoja que se elige",
+      "translation": "4. Una hoja que se elige",
+      "where": "src/routes/global-styles.fud",
+      "at": 8
+    },
+    "8a9c67c0": {
+      "source": "Tema global y hojas compartidas · Tutoriales de Fudic",
+      "translation": "Tema global y hojas compartidas · Tutoriales de Fudic",
+      "where": "src/routes/global-styles.fud",
+      "at": 0
+    },
+    "5fb92db4": {
+      "source": "Las hojas compartidas de Fudic: tokens en la hoja de la página que llegan a los componentes, una hoja para todos con fudic g style y otra que elige cada componente.",
+      "translation": "Las hojas compartidas de Fudic: tokens en la hoja de la página que llegan a los componentes, una hoja para todos con fudic g style y otra que elige cada componente.",
+      "where": "src/routes/global-styles.fud",
+      "at": 1
+    },
+    "f82961c8": {
+      "source": "Un color de marca para toda la app, una hoja que adoptan todos los componentes y otra que elige uno.",
+      "translation": "Un color de marca para toda la app, una hoja que adoptan todos los componentes y otra que elige uno.",
+      "where": "src/routes/global-styles.fud",
+      "at": 2
+    },
+    "21ac9982": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/global-styles.fud",
+      "at": 3
+    },
+    "d375689a": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/global-styles.fud",
+      "at": 4
+    },
+    "1feea21c": {
+      "source": "1. Crea la app y una tarjeta",
+      "translation": "1. Crea la app y una tarjeta",
+      "where": "src/routes/global-styles.fud",
+      "at": 5
+    },
+    "56f315af": {
+      "source": "2. Un token en la página",
+      "translation": "2. Un token en la página",
+      "where": "src/routes/global-styles.fud",
+      "at": 6
+    },
+    "378ae4b8": {
+      "source": "3. Una hoja para todos",
+      "translation": "3. Una hoja para todos",
+      "where": "src/routes/global-styles.fud",
+      "at": 7
+    },
+    "bd461e75": {
+      "source": "5. :root no entra",
+      "translation": "5. :root no entra",
+      "where": "src/routes/global-styles.fud",
+      "at": 9
+    },
+    "e7d527ef": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/global-styles.fud",
+      "at": 10
+    },
+    "6ebcbe9e": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/global-styles.fud",
+      "at": 11
+    },
+    "1d89384f": {
+      "source": "Estilos",
+      "translation": "Estilos",
+      "where": "src/routes/global-styles.fud",
+      "at": 12
+    },
+    "11eff409": {
+      "source": "Tema global y hojas compartidas",
+      "translation": "Tema global y hojas compartidas",
+      "where": "src/routes/global-styles.fud",
+      "at": 13
+    },
+    "1a3f1fcf": {
+      "source": "Das a toda la app un color de marca que llega a los componentes, creas una hoja que adoptan todos y otra que elige uno solo. Cada CSS compartido tiene su sitio, porque el de la página no entra en los componentes.",
+      "translation": "Das a toda la app un color de marca que llega a los componentes, creas una hoja que adoptan todos y otra que elige uno solo. Cada CSS compartido tiene su sitio, porque el de la página no entra en los componentes.",
+      "where": "src/routes/global-styles.fud",
+      "at": 14
+    },
+    "23815c01": {
+      "source": "Declarar tokens en la hoja de la página y usarlos dentro de un componente.",
+      "translation": "Declarar tokens en la hoja de la página y usarlos dentro de un componente.",
+      "where": "src/routes/global-styles.fud",
+      "at": 15
+    },
+    "41cb75ae": {
+      "source": "Crear con <0>fudic g style</0> una hoja que adoptan todos los componentes.",
+      "translation": "Crear con <0>fudic g style</0> una hoja que adoptan todos los componentes.",
+      "where": "src/routes/global-styles.fud",
+      "at": 16
+    },
+    "fb9f384a": {
+      "source": "Declarar en <0>fudic.json</0> una hoja que solo adopta el componente que la nombra.",
+      "translation": "Declarar en <0>fudic.json</0> una hoja que solo adopta el componente que la nombra.",
+      "where": "src/routes/global-styles.fud",
+      "at": 17
+    },
+    "1273709b": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/global-styles.fud",
+      "at": 18
+    },
+    "968c4b12": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea la app y <1><myapp-card></1> en <2>src/components/myapp-card/</2>, enlazado desde la página de inicio. Haz que la tarjeta pinte un borde con el color <3>--brand</3>, o gris si nadie lo da:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea la app y <1><myapp-card></1> en <2>src/components/myapp-card/</2>, enlazado desde la página de inicio. Haz que la tarjeta pinte un borde con el color <3>--brand</3>, o gris si nadie lo da:",
+      "where": "src/routes/global-styles.fud",
+      "at": 19
+    },
+    "2f51e048": {
+      "source": "Pon dos tarjetas en la página, la segunda dentro de una zona <0>promo</0>:",
+      "translation": "Pon dos tarjetas en la página, la segunda dentro de una zona <0>promo</0>:",
+      "where": "src/routes/global-styles.fud",
+      "at": 20
+    },
+    "19c27f7e": {
+      "source": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>: las dos tarjetas tienen el borde gris. Si es tu primer componente, <2>Tu primer componente</2> cuenta su forma.",
+      "translation": "Arranca <0>npx fudic dev</0> y abre <1>http://localhost:5173/</1>: las dos tarjetas tienen el borde gris. Si es tu primer componente, <2>Tu primer componente</2> cuenta su forma.",
+      "where": "src/routes/global-styles.fud",
+      "at": 21
+    },
+    "76420c31": {
+      "source": "Los valores de diseño de toda la app, como el color de marca, son custom properties en la hoja de la página. Créala:",
+      "translation": "Los valores de diseño de toda la app, como el color de marca, son custom properties en la hoja de la página. Créala:",
+      "where": "src/routes/global-styles.fud",
+      "at": 22
+    },
+    "f8bdda8a": {
+      "source": "Y enlázala en el <0><head></0> del layout, debajo de los tokens de la marca:",
+      "translation": "Y enlázala en el <0><head></0> del layout, debajo de los tokens de la marca:",
+      "where": "src/routes/global-styles.fud",
+      "at": 23
+    },
+    "ddc6cf71": {
+      "source": "Guarda: la primera tarjeta sale naranja y la de la zona <0>promo</0>, verde.",
+      "translation": "Guarda: la primera tarjeta sale naranja y la de la zona <0>promo</0>, verde.",
+      "where": "src/routes/global-styles.fud",
+      "at": 24
+    },
+    "54944d72": {
+      "source": "<0>El CSS de la página no entra en los componentes,</0> pero las custom properties se heredan, y cruzan la frontera.",
+      "translation": "<0>El CSS de la página no entra en los componentes,</0> pero las custom properties se heredan, y cruzan la frontera.",
+      "where": "src/routes/global-styles.fud",
+      "at": 25
+    },
+    "3a66166d": {
+      "source": "<0>Una zona puede cambiar un token,</0> y todo lo que hay dentro lo usa, también los componentes.",
+      "translation": "<0>Una zona puede cambiar un token,</0> y todo lo que hay dentro lo usa, también los componentes.",
+      "where": "src/routes/global-styles.fud",
+      "at": 26
+    },
+    "516b9f34": {
+      "source": "<0>Es un <1><link rel=\"stylesheet\"></1> estándar,</0> con el <2>href</2> relativo al <3>.fud</3>. Todas las páginas que usan el layout lo reciben.",
+      "translation": "<0>Es un <1><link rel=\"stylesheet\"></1> estándar,</0> con el <2>href</2> relativo al <3>.fud</3>. Todas las páginas que usan el layout lo reciben.",
+      "where": "src/routes/global-styles.fud",
+      "at": 27
+    },
+    "2cf0c056": {
+      "source": "Una regla que comparten todos los componentes no puede ir en la hoja de la página, porque no entraría. Va en una hoja de <0>globalStyles</0>. Con <1>fudic dev</1> en marcha, créala desde otra terminal:",
+      "translation": "Una regla que comparten todos los componentes no puede ir en la hoja de la página, porque no entraría. Va en una hoja de <0>globalStyles</0>. Con <1>fudic dev</1> en marcha, créala desde otra terminal:",
+      "where": "src/routes/global-styles.fud",
+      "at": 28
+    },
+    "f1aa5e95": {
+      "source": "La CLI crea <0>src/styles/theme.css</0> y la añade a <1>globalStyles</1> de <2>fudic.json</2>:",
+      "translation": "La CLI crea <0>src/styles/theme.css</0> y la añade a <1>globalStyles</1> de <2>fudic.json</2>:",
+      "where": "src/routes/global-styles.fud",
+      "at": 29
+    },
+    "1eb393c2": {
+      "source": "Sustituye su contenido por una regla para un texto secundario:",
+      "translation": "Sustituye su contenido por una regla para un texto secundario:",
+      "where": "src/routes/global-styles.fud",
+      "at": 30
+    },
+    "482a8d09": {
+      "source": "Úsala en la tarjeta con un párrafo debajo del <0><slot></0>. El componente no tiene ninguna regla <1>.muted</1>:",
+      "translation": "Úsala en la tarjeta con un párrafo debajo del <0><slot></0>. El componente no tiene ninguna regla <1>.muted</1>:",
+      "where": "src/routes/global-styles.fud",
+      "at": 31
+    },
+    "02bc2d4b": {
+      "source": "Guarda. El párrafo nuevo sale gris y más pequeño en las dos tarjetas. Con Ctrl+U se ve qué hojas adopta cada una:",
+      "translation": "Guarda. El párrafo nuevo sale gris y más pequeño en las dos tarjetas. Con Ctrl+U se ve qué hojas adopta cada una:",
+      "where": "src/routes/global-styles.fud",
+      "at": 32
+    },
+    "984d7fd3": {
+      "source": "Delante van <0>base</0>, la base de la guía de estilos, y las de <1>globalStyles</1>; después, las que nombra el componente, y al final su propio <2><style></2>, para que gane. Pon muy poco en <3>globalStyles</3>: llega a todos los componentes.",
+      "translation": "Delante van <0>base</0>, la base de la guía de estilos, y las de <1>globalStyles</1>; después, las que nombra el componente, y al final su propio <2><style></2>, para que gane. Pon muy poco en <3>globalStyles</3>: llega a todos los componentes.",
+      "where": "src/routes/global-styles.fud",
+      "at": 33
+    },
+    "99cdc0c3": {
+      "source": "Si una hoja solo la necesitan algunos componentes, se declara en <0>styles</0> y la adopta el que la nombra. Crea la hoja:",
+      "translation": "Si una hoja solo la necesitan algunos componentes, se declara en <0>styles</0> y la adopta el que la nombra. Crea la hoja:",
+      "where": "src/routes/global-styles.fud",
+      "at": 34
+    },
+    "a7714e4f": {
+      "source": "Declárala en <0>fudic.json</0>, después de <1>globalStyles</1>:",
+      "translation": "Declárala en <0>fudic.json</0>, después de <1>globalStyles</1>:",
+      "where": "src/routes/global-styles.fud",
+      "at": 35
+    },
+    "75dd33c3": {
+      "source": "La tarjeta la nombra en <0>shadowrootadoptedstylesheets</0>, y usa la clase:",
+      "translation": "La tarjeta la nombra en <0>shadowrootadoptedstylesheets</0>, y usa la clase:",
+      "where": "src/routes/global-styles.fud",
+      "at": 36
+    },
+    "cfaf71d9": {
+      "source": "Guarda: las dos tarjetas tienen el fondo amarillo, y adoptan <0>base theme p panel myapp-card</0>. Un componente que no nombre <1>panel</1> no la recibe.",
+      "translation": "Guarda: las dos tarjetas tienen el fondo amarillo, y adoptan <0>base theme p panel myapp-card</0>. Un componente que no nombre <1>panel</1> no la recibe.",
+      "where": "src/routes/global-styles.fud",
+      "at": 37
+    },
+    "07bbd654": {
+      "source": "Dentro de un shadow root no hay <0>:root</0>, así que un token en una hoja de componente no llega a nadie. Para comprobarlo, añade esta regla al final de <1>theme.css</1>:",
+      "translation": "Dentro de un shadow root no hay <0>:root</0>, así que un token en una hoja de componente no llega a nadie. Para comprobarlo, añade esta regla al final de <1>theme.css</1>:",
+      "where": "src/routes/global-styles.fud",
+      "at": 38
+    },
+    "be0e7cf9": {
+      "source": "Guarda. La terminal de <0>fudic dev</0> avisa:",
+      "translation": "Guarda. La terminal de <0>fudic dev</0> avisa:",
+      "where": "src/routes/global-styles.fud",
+      "at": 39
+    },
+    "ff1a1aa0": {
+      "source": "Las tarjetas siguen naranja y verde. El sitio de los tokens es el del paso 2, <0>src/styles/site.css</0>: quita la regla de <1>theme.css</1>.",
+      "translation": "Las tarjetas siguen naranja y verde. El sitio de los tokens es el del paso 2, <0>src/styles/site.css</0>: quita la regla de <1>theme.css</1>.",
+      "where": "src/routes/global-styles.fud",
+      "at": 40
+    },
+    "feb6b658": {
+      "source": "Las dos clases de hoja, y los detalles de cada una, están en <0>Hojas compartidas</0>. Cómo llega cada hoja a la página, en <1>Cómo llega el CSS</1>.",
+      "translation": "Las dos clases de hoja, y los detalles de cada una, están en <0>Hojas compartidas</0>. Cómo llega cada hoja a la página, en <1>Cómo llega el CSS</1>.",
+      "where": "src/routes/global-styles.fud",
+      "at": 41
+    },
+    "798041b8": {
+      "source": "El proyecto terminado está en <0>la solución de Tema global y hojas compartidas, en GitHub</0>. Compara tu <1>fudic.json</1> y tus hojas con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Tema global y hojas compartidas, en GitHub</0>. Compara tu <1>fudic.json</1> y tus hojas con los suyos.",
+      "where": "src/routes/global-styles.fud",
+      "at": 42
+    },
+    "d646d5c3": {
+      "source": "El <style> del componente",
+      "translation": "El <style> del componente",
+      "where": "src/routes/global-styles.fud",
+      "at": 43
+    },
+    "1a829d31": {
+      "source": "Tu guía de estilos",
+      "translation": "Tu guía de estilos",
+      "where": "src/routes/global-styles.fud",
+      "at": 44
+    }
+  }
+}

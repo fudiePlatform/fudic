@@ -2,103 +2,129 @@
   "routes/docs/cli/build.fud": {
     "594876b9": {
       "source": "fudic build · Fudic",
+      "translation": "fudic build · Fudic",
       "where": "src/routes/docs/cli/build.fud",
       "at": 0
     },
     "772344cc": {
       "source": "fudic build construye la app en la que estás, o todas las del workspace desde su raíz, y si falla dice por qué sin la pila de Vite.",
+      "translation": "fudic build builds the app you are in, or all the apps of the workspace from its root, and if it fails it says why, without the Vite stack trace.",
       "where": "src/routes/docs/cli/build.fud",
       "at": 1
     },
     "5a01a98a": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/cli/build.fud",
       "at": 2
     },
     "4bc3ca7c": {
       "source": "Opciones",
+      "translation": "Options",
       "where": "src/routes/docs/cli/build.fud",
       "at": 3
     },
     "56b02b9d": {
       "source": "Ejemplos",
+      "translation": "Examples",
       "where": "src/routes/docs/cli/build.fud",
       "at": 4
     },
     "55877a70": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/cli/build.fud",
       "at": 5
     },
     "9edbfdcf": {
       "source": "En la guía",
+      "translation": "In the guide",
       "where": "src/routes/docs/cli/build.fud",
       "at": 6
     },
     "da9d6c16": {
       "source": "fudic build",
+      "translation": "fudic build",
       "where": "src/routes/docs/cli/build.fud",
       "at": 7
     },
     "559ffc1d": {
       "source": "Construye la app en la que estás en su <0>dist/</0>, o todas las apps del workspace desde su raíz, una detrás de otra. Es lo que después sirve <1>fudic preview</1> y lo que se despliega.",
+      "translation": "Builds the app you are in into its <0>dist/</0>, or all the apps of the workspace from its root, one after another. It is what <1>fudic preview</1> serves afterwards and what gets deployed.",
       "where": "src/routes/docs/cli/build.fud",
       "at": 8
     },
     "f0ec9d3b": {
       "source": "Opción",
+      "translation": "Option",
       "where": "src/routes/docs/cli/build.fud",
       "at": 9
     },
     "bb5d0c0a": {
       "source": "Qué hace",
+      "translation": "What it does",
       "where": "src/routes/docs/cli/build.fud",
       "at": 10
     },
     "6e0c16a5": {
       "source": "--project <name>",
+      "translation": "--project <name>",
       "where": "src/routes/docs/cli/build.fud",
       "at": 11
     },
     "202b201f": {
       "source": "Solo esa app.",
+      "translation": "Only that app.",
       "where": "src/routes/docs/cli/build.fud",
       "at": 12
     },
     "14005c8d": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
+      "translation": "The options common to all commands also work: <0>--json</0>, <1>--cwd</1> and <2>--help</2>. They are explained in <3>Options of every command</3>.",
       "where": "src/routes/docs/cli/build.fud",
       "at": 13
     },
-    "34dee7a7": {
-      "source": "fudic build\nfudic build --project admin\nfudic build && fudic preview",
+    "73e8a92b": {
+      "source": "Desde la raíz ejecuta el script <0>build</0> de cada proyecto que lo tiene, en el orden del workspace. No para en el primero que falla: al final dice cómo fue cada uno.",
+      "translation": "From the root, it runs the <0>build</0> script of each project that has one, in workspace order. It does not stop at the first failure: at the end it reports how each one went.",
       "where": "src/routes/docs/cli/build.fud",
       "at": 14
     },
-    "73e8a92b": {
-      "source": "Desde la raíz ejecuta el script <0>build</0> de cada proyecto que lo tiene, en el orden del workspace. No para en el primero que falla: al final dice cómo fue cada uno.",
+    "12a30100": {
+      "source": "Con <0>deploy</0> en <1>fudic.json</1>, después de construir prepara cada grupo para su destino y comprueba que cabe en él. Un error ahí hace fallar el build (<2>Publicar una app</2>).",
+      "translation": "With <0>deploy</0> in <1>fudic.json</1>, after building it prepares each group for its target and checks that it fits. An error there fails the build (<2>Deploying an app</2>).",
       "where": "src/routes/docs/cli/build.fud",
       "at": 15
     },
-    "12a30100": {
-      "source": "Con <0>deploy</0> en <1>fudic.json</1>, después de construir prepara cada grupo para su destino y comprueba que cabe en él. Un error ahí hace fallar el build (<2>Publicar una app</2>).",
+    "af840b33": {
+      "source": "Una librería no se construye por su cuenta: publica sus <0>.fud</0> tal cual y las compilan las apps que la usan. Con <1>--project</1> sobre una librería, lo dice y termina sin error.",
+      "translation": "A library is not built on its own: it publishes its <0>.fud</0> files as they are, and the apps that use it compile them. With <1>--project</1> on a library, it says so and finishes without an error.",
       "where": "src/routes/docs/cli/build.fud",
       "at": 16
     },
-    "af840b33": {
-      "source": "Una librería no se construye por su cuenta: publica sus <0>.fud</0> tal cual y las compilan las apps que la usan. Con <1>--project</1> sobre una librería, lo dice y termina sin error.",
+    "b867a782": {
+      "source": "Si el build falla, dice el diagnóstico con su código, su sitio y su enlace, sin la pila de Rolldown y de Vite que imprime <0>vite build</0>. Eso pasa con el <1>vite build</1> que escribe <2>fudic new</2>; un script <3>build</3> propio se ejecuta tal como está escrito.",
+      "translation": "If the build fails, it prints the diagnostic with its code, its location and its link, without the Rolldown and Vite stack trace that <0>vite build</0> prints. This applies to the <1>vite build</1> that <2>fudic new</2> writes; a <3>build</3> script of your own runs exactly as written.",
       "where": "src/routes/docs/cli/build.fud",
       "at": 17
     },
-    "b867a782": {
-      "source": "Si el build falla, dice el diagnóstico con su código, su sitio y su enlace, sin la pila de Rolldown y de Vite que imprime <0>vite build</0>. Eso pasa con el <1>vite build</1> que escribe <2>fudic new</2>; un script <3>build</3> propio se ejecuta tal como está escrito.",
+    "0891a2c8": {
+      "source": "<0>El build y la preview</0>: lo que comprueba el build, lo que deja en <1>dist</1> y cómo se sirve.",
+      "translation": "<0>Build and preview</0>: what the build checks, what it leaves in <1>dist</1> and how it is served.",
       "where": "src/routes/docs/cli/build.fud",
       "at": 18
     },
-    "0891a2c8": {
-      "source": "<0>El build y la preview</0>: lo que comprueba el build, lo que deja en <1>dist</1> y cómo se sirve.",
+    "2e63c906": {
+      "source": "fudic preview",
+      "translation": "fudic preview",
       "where": "src/routes/docs/cli/build.fud",
       "at": 19
+    },
+    "4df008f3": {
+      "source": "fudic deploy",
+      "translation": "fudic deploy",
+      "where": "src/routes/docs/cli/build.fud",
+      "at": 20
     }
   }
 }

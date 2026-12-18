@@ -2,258 +2,297 @@
   "routes/docs/configuration.fud": {
     "24944773": {
       "source": "<0><1>globalStyles</1>, <2>styles</2>, <3>css</3> y <4>guide</4></0>: las hojas de estilo del proyecto y cómo llegan (<5>Estilos</5>).",
+      "translation": "<0><1>globalStyles</1>, <2>styles</2>, <3>css</3> and <4>guide</4></0>: the project's stylesheets and how they arrive (<5>Styles</5>).",
       "where": "src/routes/docs/configuration.fud",
-      "at": 39
+      "at": 35
     },
     "42859708": {
       "source": "<0>Usar custom elements</0>, en MDN: por qué el nombre de un componente lleva guion.",
+      "translation": "<0>Using custom elements</0>, on MDN: why a component's name contains a hyphen.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 49
+      "at": 45
     },
     "71152809": {
       "source": "El nombre del proyecto: minúsculas, números y guiones, empezando por una letra (<0>shop</0>, <1>admin-panel</1>).",
+      "translation": "The project's name: lowercase letters, numbers and hyphens, starting with a letter (<0>shop</0>, <1>admin-panel</1>).",
       "where": "src/routes/docs/configuration.fud",
-      "at": 23
+      "at": 20
     },
     "21e49964": {
       "source": "fudic.json · Fudic",
+      "translation": "fudic.json · Fudic",
       "where": "src/routes/docs/configuration.fud",
       "at": 0
     },
     "1f9358ca": {
       "source": "fudic.json dice qué es un proyecto de Fudic: su identidad, si es una app o una librería, el prefijo de sus componentes y dónde están sus carpetas.",
+      "translation": "fudic.json says what a Fudic project is: its identity, whether it is an app or a library, the prefix of its components and where its folders are.",
       "where": "src/routes/docs/configuration.fud",
       "at": 1
     },
     "fd714b4e": {
       "source": "Qué es un proyecto de Fudic y cómo se declara.",
+      "translation": "What a Fudic project is and how it is declared.",
       "where": "src/routes/docs/configuration.fud",
       "at": 2
     },
     "8ac801b3": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/configuration.fud",
       "at": 3
     },
     "cf122391": {
       "source": "Un fichero, un proyecto",
+      "translation": "One file, one project",
       "where": "src/routes/docs/configuration.fud",
       "at": 4
     },
     "b05d50a6": {
       "source": "Dos ejemplos",
+      "translation": "Two examples",
       "where": "src/routes/docs/configuration.fud",
       "at": 5
     },
     "fdbd8a49": {
       "source": "En el editor",
+      "translation": "In the editor",
       "where": "src/routes/docs/configuration.fud",
       "at": 6
     },
     "7fce9049": {
       "source": "id",
+      "translation": "id",
       "where": "src/routes/docs/configuration.fud",
       "at": 7
     },
     "85a7f1bd": {
       "source": "kind",
+      "translation": "kind",
       "where": "src/routes/docs/configuration.fud",
       "at": 8
     },
     "3a0ad95d": {
       "source": "prefix",
+      "translation": "prefix",
       "where": "src/routes/docs/configuration.fud",
       "at": 9
     },
     "49fe3a5b": {
       "source": "server, browser, pipes y api",
+      "translation": "server, browser, pipes and api",
       "where": "src/routes/docs/configuration.fud",
       "at": 10
     },
     "1e7c0a90": {
       "source": "Los demás campos",
+      "translation": "The other fields",
       "where": "src/routes/docs/configuration.fud",
       "at": 11
     },
     "90442c80": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/configuration.fud",
       "at": 12
     },
     "5db1a1e9": {
       "source": "El estándar",
+      "translation": "The standard",
       "where": "src/routes/docs/configuration.fud",
       "at": 13
     },
     "3b7d2f74": {
       "source": "fudic.json",
+      "translation": "fudic.json",
       "where": "src/routes/docs/configuration.fud",
       "at": 14
     },
     "885012cc": {
       "source": "<0>fudic.json</0> dice qué es un proyecto: cómo se llama, si es una app o una librería y cómo se compila. Todos sus campos son opcionales, y el que falta toma su valor por defecto.",
+      "translation": "<0>fudic.json</0> says what a project is: its name, whether it is an app or a library, and how it is compiled. All its fields are optional, and a missing one takes its default value.",
       "where": "src/routes/docs/configuration.fud",
       "at": 15
     },
     "114305e8": {
       "source": "Una carpeta con un <0>fudic.json</0> es un proyecto de Fudic. Cada fichero pertenece al proyecto del <1>fudic.json</1> más cercano por encima de él. En un workspace, cada app y cada librería tiene el suyo, y la raíz no tiene ninguno:",
+      "translation": "A folder with a <0>fudic.json</0> is a Fudic project. Each file belongs to the project of the nearest <1>fudic.json</1> above it. In a workspace, each app and each library has its own, and the root has none:",
       "where": "src/routes/docs/configuration.fud",
       "at": 16
     },
-    "524195cb": {
-      "source": "web/\n├── apps/site/fudic.json    ← an app\n└── libs/ui/fudic.json      ← a library the app uses",
+    "acb865e3": {
+      "source": "El build, la CLI y el editor lo leen con el mismo código, así que el editor entiende el fichero igual que el build.",
+      "translation": "The build, the CLI and the editor read it with the same code, so the editor understands the file exactly as the build does.",
       "where": "src/routes/docs/configuration.fud",
       "at": 17
     },
-    "acb865e3": {
-      "source": "El build, la CLI y el editor lo leen con el mismo código, así que el editor entiende el fichero igual que el build.",
+    "ae831438": {
+      "source": "Estos son los de esta web, el de la app y el de su librería de componentes:",
+      "translation": "These are the ones from this website, the app's and its component library's:",
       "where": "src/routes/docs/configuration.fud",
       "at": 18
     },
-    "ae831438": {
-      "source": "Estos son los de esta web, el de la app y el de su librería de componentes:",
+    "ec214178": {
+      "source": "La extensión de VS Code registra el <0>JSON Schema</0> de <1>fudic.json</1>. Al escribir, el editor completa cada campo, explica qué hace y subraya un valor que no vale. En <2>diagnostics</2> completa los códigos de Fudic, y en <3>baseline.allow</3>, las funciones de la plataforma.",
+      "translation": "The VS Code extension registers the <0>JSON Schema</0> of <1>fudic.json</1>. As you type, the editor completes each field, explains what it does and underlines an invalid value. In <2>diagnostics</2> it completes Fudic's codes, and in <3>baseline.allow</3>, the platform's functions.",
       "where": "src/routes/docs/configuration.fud",
       "at": 19
     },
-    "b6a8ff7f": {
-      "source": "'{'\n  \"id\": \"site\",\n  \"kind\": \"app\",\n  \"prefix\": \"site\",\n  \"server\": \"src/server\",\n  \"browser\": \"src/browser\",\n  \"baseline\": \"widely\"\n'}'",
-      "where": "src/routes/docs/configuration.fud",
-      "at": 20
-    },
-    "389e0cbe": {
-      "source": "'{'\n  \"kind\": \"lib\",\n  \"prefix\": \"ui\",\n  \"baseline\": \"widely\"\n'}'",
+    "624b9fbe": {
+      "source": "Una app lo necesita si tiene Service Worker. Sus cachés llevan el <0>id</0> en el nombre, y así dos apps del mismo dominio no se borran las cachés una a otra. Por eso no se cambia una vez publicado (<1>El id y las cachés</1>).",
+      "translation": "An app needs it if it has a Service Worker. Its caches carry the <0>id</0> in their name, so two apps on the same domain do not delete each other's caches. That is why it must not change once deployed (<1>The id and the caches</1>).",
       "where": "src/routes/docs/configuration.fud",
       "at": 21
     },
-    "ec214178": {
-      "source": "La extensión de VS Code registra el <0>JSON Schema</0> de <1>fudic.json</1>. Al escribir, el editor completa cada campo, explica qué hace y subraya un valor que no vale. En <2>diagnostics</2> completa los códigos de Fudic, y en <3>baseline.allow</3>, las funciones de la plataforma.",
+    "18a79ac3": {
+      "source": "<0><1>\"app\"</1></0>, por defecto: una aplicación que se sirve, con sus rutas, su servidor y sus cabeceras.",
+      "translation": "<0><1>\"app\"</1></0>, the default: an application that gets served, with its routes, its server and its headers.",
       "where": "src/routes/docs/configuration.fud",
       "at": 22
     },
-    "624b9fbe": {
-      "source": "Una app lo necesita si tiene Service Worker. Sus cachés llevan el <0>id</0> en el nombre, y así dos apps del mismo dominio no se borran las cachés una a otra. Por eso no se cambia una vez publicado (<1>El id y las cachés</1>).",
-      "where": "src/routes/docs/configuration.fud",
-      "at": 24
-    },
-    "18a79ac3": {
-      "source": "<0><1>\"app\"</1></0>, por defecto: una aplicación que se sirve, con sus rutas, su servidor y sus cabeceras.",
-      "where": "src/routes/docs/configuration.fud",
-      "at": 25
-    },
     "426dcc8c": {
       "source": "<0><1>\"lib\"</1></0>: una librería que usan otros proyectos. No se sirve sola, así que no lleva <2>.headers</2> ni <3>sw.json</3>. Sus componentes, sus hojas y sus contratos los usa la app que depende de ella.",
+      "translation": "<0><1>\"lib\"</1></0>: a library that other projects use. It is not served on its own, so it has no <2>.headers</2> or <3>sw.json</3>. Its components, stylesheets and contracts are used by the app that depends on it.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 26
+      "at": 23
     },
     "dbeb6f41": {
       "source": "Una app usa una librería con solo tenerla en las dependencias de su <0>package.json</0>. <1>fudic g lib</1> crea una en el workspace.",
+      "translation": "An app uses a library just by having it in the dependencies of its <0>package.json</0>. <1>fudic g lib</1> creates one in the workspace.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 27
+      "at": 24
     },
     "b40adffa": {
       "source": "El prefijo que la CLI y el editor proponen al crear un componente. Con <0>\"prefix\": \"shop\"</0>, <1>fudic g component card</1> crea <2><shop-card></2>.",
+      "translation": "The prefix that the CLI and the editor suggest when creating a component. With <0>\"prefix\": \"shop\"</0>, <1>fudic g component card</1> creates <2><shop-card></2>.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 28
+      "at": 25
     },
     "74d681a2": {
       "source": "Es una propuesta, no una regla: un nombre que ya lleva guion se respeta, y <0>fudic g component signal-counter</0> crea <1><signal-counter></1>. El prefijo se escribe sin guion, porque el guion lo pone Fudic.",
+      "translation": "It is a suggestion, not a rule: a name that already has a hyphen is respected, and <0>fudic g component signal-counter</0> creates <1><signal-counter></1>. You write the prefix without a hyphen, because Fudic adds the hyphen.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 29
+      "at": 26
     },
     "126f43d5": {
       "source": "El guion lo exige el estándar: el nombre de un <0>custom element</0> lo lleva para no chocar nunca con un elemento de HTML.",
+      "translation": "The standard requires the hyphen: the name of a <0>custom element</0> has one so that it never clashes with an HTML element.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 30
+      "at": 27
     },
     "8f00f74c": {
       "source": "<0>server</0>, <1>browser</1>, <2>pipes</2> y <3>api</3>",
+      "translation": "<0>server</0>, <1>browser</1>, <2>pipes</2> and <3>api</3>",
       "where": "src/routes/docs/configuration.fud",
-      "at": 31
+      "at": 28
     },
     "07f8052e": {
       "source": "Dónde están las carpetas que Fudic busca. Son rutas relativas al proyecto, y no pueden salir de él:",
+      "translation": "Where the folders that Fudic looks for are. They are paths relative to the project, and cannot leave it:",
       "where": "src/routes/docs/configuration.fud",
-      "at": 32
+      "at": 29
     },
     "17ce079b": {
       "source": "<0><1>server</1></0>, por defecto <2>src/server</2>: lo que corre solo en el servidor, como el código de las funciones de un <3>.fudapi</3> (<4>Funciones de servidor</4>).",
+      "translation": "<0><1>server</1></0>, <2>src/server</2> by default: what runs only on the server, such as the code of a <3>.fudapi</3>'s functions (<4>Server functions</4>).",
       "where": "src/routes/docs/configuration.fud",
-      "at": 33
+      "at": 30
     },
     "af81bb8b": {
       "source": "<0><1>browser</1></0>, por defecto <2>src/browser</2>: lo que corre en el navegador. El servidor también lo carga, para pintar la misma página.",
+      "translation": "<0><1>browser</1></0>, <2>src/browser</2> by default: what runs in the browser. The server loads it too, to render the same page.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 34
+      "at": 31
     },
     "70d59306": {
       "source": "<0><1>pipes</1></0>, por defecto <2>src/pipes</2>: los pipes del proyecto, cada uno con su <3>.fudapi</3> y su código (<4>Pipes</4>).",
+      "translation": "<0><1>pipes</1></0>, <2>src/pipes</2> by default: the project's pipes, each with its <3>.fudapi</3> and its code (<4>Pipes</4>).",
       "where": "src/routes/docs/configuration.fud",
-      "at": 35
+      "at": 32
     },
     "8195b146": {
       "source": "<0><1>api</1></0>, solo en una librería, por defecto <2>fudapi</2>: la carpeta de los <3>.fudapi</3> que publica. La app los lee de cada librería de la que depende.",
+      "translation": "<0><1>api</1></0>, only in a library, <2>fudapi</2> by default: the folder of the <3>.fudapi</3> files it publishes. The app reads them from each library it depends on.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 36
-    },
-    "e84886b6": {
-      "source": "'{'\n  \"server\": \"src/backend\",\n  \"browser\": \"src/client\"\n'}'",
-      "where": "src/routes/docs/configuration.fud",
-      "at": 37
+      "at": 33
     },
     "8148c19b": {
       "source": "Las demás carpetas son fijas: <0>src/routes</0>, <1>src/components</1>, <2>src/layouts</2> y <3>src/locales</3>.",
+      "translation": "The other folders are fixed: <0>src/routes</0>, <1>src/components</1>, <2>src/layouts</2> and <3>src/locales</3>.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 38
+      "at": 34
     },
     "17ba6a80": {
       "source": "<0><1>locales</1> y <2>site</2></0>: los idiomas de la app y dónde se publica (<3>Idiomas y publicación</3>).",
+      "translation": "<0><1>locales</1> and <2>site</2></0>: the app's languages and where it is deployed (<3>Languages and publishing</3>).",
       "where": "src/routes/docs/configuration.fud",
-      "at": 40
+      "at": 36
     },
     "bb7b322d": {
       "source": "<0><1>earlyHints</1> y <2>serve</2></0>: cómo se sirve (<3>Servir</3>).",
+      "translation": "<0><1>earlyHints</1> and <2>serve</2></0>: how it is served (<3>Serving</3>).",
       "where": "src/routes/docs/configuration.fud",
-      "at": 41
+      "at": 37
     },
     "628b6a6a": {
       "source": "<0><1>diagnostics</1></0>: cómo avisa cada código (<2>Diagnósticos</2>).",
+      "translation": "<0><1>diagnostics</1></0>: how each code reports (<2>Diagnostics</2>).",
       "where": "src/routes/docs/configuration.fud",
-      "at": 42
+      "at": 38
     },
     "48408c89": {
       "source": "<0><1>baseline</1></0>: a qué navegadores llega la app (<2>Baseline</2>).",
+      "translation": "<0><1>baseline</1></0>: which browsers the app targets (<2>Baseline</2>).",
       "where": "src/routes/docs/configuration.fud",
-      "at": 43
+      "at": 39
     },
     "582e2cc2": {
       "source": "El Service Worker se configura aparte, en <0>sw.json</0>, porque habla de cómo se despliega la app y no de qué es (<1><2>sw.json</2></1>).",
+      "translation": "The Service Worker is configured separately, in <0>sw.json</0>, because it is about how the app is deployed and not about what it is (<1><2>sw.json</2></1>).",
       "where": "src/routes/docs/configuration.fud",
-      "at": 44
+      "at": 40
     },
     "68c33d12": {
       "source": "Sin <0>fudic.json</0>, todo toma su valor por defecto, sin ningún aviso.",
+      "translation": "Without <0>fudic.json</0>, everything takes its default value, with no warning.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 45
+      "at": 41
     },
     "1fd972d6": {
       "source": "Un campo mal escrito invalida el fichero entero, no solo ese campo: el proyecto se compila como si no tuviera <0>fudic.json</0> hasta que se arregla (<1><2>FUD0725</2></1>). Un fichero aplicado a medias sería peor que ninguno.",
+      "translation": "A malformed field invalidates the whole file, not just that field: the project compiles as if it had no <0>fudic.json</0> until it is fixed (<1><2>FUD0725</2></1>). A file applied halfway would be worse than none.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 46
+      "at": 42
     },
     "027f31ee": {
       "source": "Un campo que Fudic no conoce lo subraya el editor.",
+      "translation": "The editor underlines a field that Fudic does not know.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 47
+      "at": 43
     },
     "1e28c53b": {
       "source": "Dos proyectos del workspace con el mismo <0>id</0> son un error (<1><2>FUD0724</2></1>), y un <3>sw.json</3> sin <4>id</4>, también (<5><6>FUD0726</6></5>).",
+      "translation": "Two projects in the workspace with the same <0>id</0> are an error (<1><2>FUD0724</2></1>), and so is a <3>sw.json</3> without an <4>id</4> (<5><6>FUD0726</6></5>).",
       "where": "src/routes/docs/configuration.fud",
-      "at": 48
+      "at": 44
     },
     "c7d190e2": {
       "source": "<0>JSON Schema</0>: con lo que el editor completa y valida <1>fudic.json</1>.",
+      "translation": "<0>JSON Schema</0>: what the editor uses to complete and validate <1>fudic.json</1>.",
       "where": "src/routes/docs/configuration.fud",
-      "at": 50
+      "at": 46
+    },
+    "4213e295": {
+      "source": "Referencia de un término",
+      "translation": "A term's reference",
+      "where": "src/routes/docs/configuration.fud",
+      "at": 47
+    },
+    "0f299101": {
+      "source": "Estilos, idiomas y servidor",
+      "translation": "Styles, languages and server",
+      "where": "src/routes/docs/configuration.fud",
+      "at": 48
     }
   }
 }

@@ -1,0 +1,154 @@
+{
+  "routes/tools/call.fud": {
+    "7eb38665": {
+      "source": "fudic_call · Fudic",
+      "translation": "fudic_call · Fudic",
+      "where": "src/routes/tools/call.fud",
+      "at": 0
+    },
+    "e032ea15": {
+      "source": "fudic_call, la herramienta del MCP de Fudic: lo que responde una función de un .fudapi. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_call, la herramienta del MCP de Fudic: lo que responde una función de un .fudapi. Sus argumentos y una llamada real con su respuesta.",
+      "where": "src/routes/tools/call.fud",
+      "at": 1
+    },
+    "68c27b8c": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/tools/call.fud",
+      "at": 2
+    },
+    "e49f2ccb": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/tools/call.fud",
+      "at": 3
+    },
+    "60e4a563": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/tools/call.fud",
+      "at": 4
+    },
+    "d964c8c6": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/tools/call.fud",
+      "at": 5
+    },
+    "5f879f23": {
+      "source": "fudic_call",
+      "translation": "fudic_call",
+      "where": "src/routes/tools/call.fud",
+      "at": 6
+    },
+    "9d9f4b1b": {
+      "source": "<0>fudic_call</0> hace a una función de un <1>.fudapi</1> la misma petición que haría la página, al servidor de desarrollo, pasando por sus middlewares, sus reglas y sus <2>fails</2>. Responde el status y el valor, o su <3>Problem</3>, que es una respuesta y no un error.",
+      "translation": "<0>fudic_call</0> hace a una función de un <1>.fudapi</1> la misma petición que haría la página, al servidor de desarrollo, pasando por sus middlewares, sus reglas y sus <2>fails</2>. Responde el status y el valor, o su <3>Problem</3>, que es una respuesta y no un error.",
+      "where": "src/routes/tools/call.fud",
+      "at": 7
+    },
+    "275b1375": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/tools/call.fud",
+      "at": 8
+    },
+    "e52ef33c": {
+      "source": "Tipo",
+      "translation": "Tipo",
+      "where": "src/routes/tools/call.fud",
+      "at": 9
+    },
+    "61fd782c": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/tools/call.fud",
+      "at": 10
+    },
+    "261019da": {
+      "source": "fn",
+      "translation": "fn",
+      "where": "src/routes/tools/call.fud",
+      "at": 11
+    },
+    "a9109851": {
+      "source": "texto",
+      "translation": "texto",
+      "where": "src/routes/tools/call.fud",
+      "at": 12
+    },
+    "359d3bd8": {
+      "source": "La función, como la nombra <0>fudic_symbols</0>: <1>routes/products.search</1>.",
+      "translation": "La función, como la nombra <0>fudic_symbols</0>: <1>routes/products.search</1>.",
+      "where": "src/routes/tools/call.fud",
+      "at": 13
+    },
+    "efe9b58c": {
+      "source": "args",
+      "translation": "args",
+      "where": "src/routes/tools/call.fud",
+      "at": 14
+    },
+    "b2493d26": {
+      "source": "opcional",
+      "translation": "opcional",
+      "where": "src/routes/tools/call.fud",
+      "at": 15
+    },
+    "0699b2e8": {
+      "source": "JSON",
+      "translation": "JSON",
+      "where": "src/routes/tools/call.fud",
+      "at": 16
+    },
+    "c0a99c28": {
+      "source": "Sus argumentos en JSON, con la forma de la firma que da <0>fudic_contract</0>.",
+      "translation": "Sus argumentos en JSON, con la forma de la firma que da <0>fudic_contract</0>.",
+      "where": "src/routes/tools/call.fud",
+      "at": 17
+    },
+    "ccce732d": {
+      "source": "params",
+      "translation": "params",
+      "where": "src/routes/tools/call.fud",
+      "at": 18
+    },
+    "159de726": {
+      "source": "objeto",
+      "translation": "objeto",
+      "where": "src/routes/tools/call.fud",
+      "at": 19
+    },
+    "8081d906": {
+      "source": "Los valores de los parámetros de la ruta: <0>'{' \"id\": \"42\" '}'</0> para <1>routes/products/[id]</1>.",
+      "translation": "Los valores de los parámetros de la ruta: <0>'{' \"id\": \"42\" '}'</0> para <1>routes/products/[id]</1>.",
+      "where": "src/routes/tools/call.fud",
+      "at": 20
+    },
+    "7f1c92bf": {
+      "source": "Con un argumento que no cumple su regla, <0>min-length 2</0>:",
+      "translation": "Con un argumento que no cumple su regla, <0>min-length 2</0>:",
+      "where": "src/routes/tools/call.fud",
+      "at": 21
+    },
+    "79462a62": {
+      "source": "La llamada va sin sesión: una función que necesita una responde su <0>401</0>.",
+      "translation": "La llamada va sin sesión: una función que necesita una responde su <0>401</0>.",
+      "where": "src/routes/tools/call.fud",
+      "at": 22
+    },
+    "be60a227": {
+      "source": "fudic_spec_run",
+      "translation": "fudic_spec_run",
+      "where": "src/routes/tools/call.fud",
+      "at": 23
+    },
+    "9cef9bf2": {
+      "source": "fudic_render",
+      "translation": "fudic_render",
+      "where": "src/routes/tools/call.fud",
+      "at": 24
+    }
+  }
+}

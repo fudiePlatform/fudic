@@ -4,7 +4,7 @@
       "source": "La app o la librería donde se crea. Por defecto, en la que estás.",
       "translation": "La app o la librería donde se crea. Por defecto, en la que estás.",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 23
+      "at": 22
     },
     "aa0e282c": {
       "source": "fudic generate term · Fudic",
@@ -66,137 +66,131 @@
       "where": "src/routes/docs/cli/generate/term.fud",
       "at": 9
     },
-    "aaf14a1e": {
-      "source": "fudic generate term <kind> <name>",
-      "translation": "fudic generate term <kind> <name>",
-      "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 10
-    },
     "dfdd2b48": {
       "source": "Su alias es <0>fudic g t</0>.",
       "translation": "Su alias es <0>fudic g t</0>.",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 11
+      "at": 10
     },
     "8d45288e": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 12
+      "at": 11
     },
     "24cc5f71": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 13
+      "at": 12
     },
     "9996cdb8": {
       "source": "<kind>",
       "translation": "<kind>",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 14
+      "at": 13
     },
     "799b34f2": {
       "source": "<0>given</0>, <1>when</1> o <2>then</2>. <3>given</3> dice cómo empieza, <4>when</4> dice lo que hace el usuario y <5>then</5> dice lo que se comprueba.",
       "translation": "<0>given</0>, <1>when</1> o <2>then</2>. <3>given</3> dice cómo empieza, <4>when</4> dice lo que hace el usuario y <5>then</5> dice lo que se comprueba.",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 15
+      "at": 14
     },
     "d96d96e5": {
       "source": "<name>",
       "translation": "<name>",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 16
+      "at": 15
     },
     "bfe78488": {
       "source": "El nombre del paso, que es lo que escriben los criterios, en kebab-case: <0>cart-has</0>.",
       "translation": "El nombre del paso, que es lo que escriben los criterios, en kebab-case: <0>cart-has</0>.",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 17
+      "at": 16
     },
     "6512eb82": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 18
+      "at": 17
     },
     "e1c25786": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 19
+      "at": 18
     },
     "e844c52d": {
       "source": "--param <name>:<type>",
       "translation": "--param <name>:<type>",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 20
+      "at": 19
     },
     "bea99c90": {
       "source": "Un parámetro, en orden. Se repite. <0><type></0> es <1>element</1>, <2>number</2>, <3>string</3> o <4>token</4>.",
       "translation": "Un parámetro, en orden. Se repite. <0><type></0> es <1>element</1>, <2>number</2>, <3>string</3> o <4>token</4>.",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 21
+      "at": 20
     },
     "28deffd9": {
       "source": "--project <name>",
       "translation": "--project <name>",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 22
+      "at": 21
     },
     "51cc9d98": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 24
+      "at": 23
     },
     "0908082a": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 25
+      "at": 24
     },
     "6ccae2bc": {
       "source": "--force",
       "translation": "--force",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 26
+      "at": 25
     },
     "e1ba0377": {
       "source": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "translation": "Sobrescribe los ficheros que ya existen. Sin ella, si alguno existe, no escribe ninguno.",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 27
+      "at": 26
     },
     "fa196813": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 28
-    },
-    "e2d64479": {
-      "source": "fudic g term then cart-has --param count:number\nfudic g t when log-in",
-      "translation": "fudic g term then cart-has --param count:number\nfudic g t when log-in",
-      "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 29
+      "at": 27
     },
     "d66b7247": {
       "source": "El paso que escribe <0>fudic g term then cart-has --param count:number</0>:",
       "translation": "El paso que escribe <0>fudic g term then cart-has --param count:number</0>:",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 30
-    },
-    "5b025923": {
-      "source": "export const meta = '{'\n  name: ''cart-has'',\n  block: ''then'',\n  params: [\n    '{' name: ''count'', type: ''number'' '}',\n  ],\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term<string>[''run'']'}' */\nexport async function run(ctx, '{' count '}') '{'\n  return '{' pass: false, evidence: ''not implemented'' '}';\n'}'",
-      "translation": "export const meta = '{'\n  name: ''cart-has'',\n  block: ''then'',\n  params: [\n    '{' name: ''count'', type: ''number'' '}',\n  ],\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term<string>[''run'']'}' */\nexport async function run(ctx, '{' count '}') '{'\n  return '{' pass: false, evidence: ''not implemented'' '}';\n'}'",
-      "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 31
+      "at": 28
     },
     "5a4e1218": {
       "source": "<0>Referencia de un término</0>: <1>meta</1>, <2>run</2> y <3>ctx</3>.",
       "translation": "<0>Referencia de un término</0>: <1>meta</1>, <2>run</2> y <3>ctx</3>.",
       "where": "src/routes/docs/cli/generate/term.fud",
-      "at": 32
+      "at": 29
+    },
+    "89c5b44b": {
+      "source": "fudic generate flow",
+      "translation": "fudic generate flow",
+      "where": "src/routes/docs/cli/generate/term.fud",
+      "at": 30
+    },
+    "c7f0dfbe": {
+      "source": "fudic generate api",
+      "translation": "fudic generate api",
+      "where": "src/routes/docs/cli/generate/term.fud",
+      "at": 31
     }
   }
 }

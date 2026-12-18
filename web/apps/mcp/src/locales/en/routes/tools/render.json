@@ -1,0 +1,214 @@
+{
+  "routes/tools/render.fud": {
+    "76d7e80a": {
+      "source": "fudic_render · Fudic",
+      "translation": "fudic_render · Fudic",
+      "where": "src/routes/tools/render.fud",
+      "at": 0
+    },
+    "426fb16b": {
+      "source": "fudic_render, la herramienta del MCP de Fudic: una pieza pintada: su estructura, su HTML o una captura. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_render, a tool of the Fudic MCP: a rendered piece, as its structure, its HTML or a screenshot. Its arguments and a real call with its response.",
+      "where": "src/routes/tools/render.fud",
+      "at": 1
+    },
+    "656dcdf3": {
+      "source": "En esta página",
+      "translation": "On this page",
+      "where": "src/routes/tools/render.fud",
+      "at": 2
+    },
+    "6970486e": {
+      "source": "Argumentos",
+      "translation": "Arguments",
+      "where": "src/routes/tools/render.fud",
+      "at": 3
+    },
+    "1f49dbb9": {
+      "source": "Ejemplo",
+      "translation": "Example",
+      "where": "src/routes/tools/render.fud",
+      "at": 4
+    },
+    "2e76b6e4": {
+      "source": "fudic_render",
+      "translation": "fudic_render",
+      "where": "src/routes/tools/render.fud",
+      "at": 5
+    },
+    "21b6b58d": {
+      "source": "<0>fudic_render</0> pinta una pieza al momento, sin arrancar ningún servidor. Responde su estructura accesible, que son los roles, nombres y estados con los que la encuentra un <1>.fudspec</1>, o su HTML con el Declarative Shadow DOM. Un componente se pinta con un caso de su fixture, y una ruta, por una URL concreta.",
+      "translation": "<0>fudic_render</0> renders a piece instantly, without starting any server. It responds with its accessible structure, meaning the roles, names and states a <1>.fudspec</1> uses to find things, or with its HTML including the Declarative Shadow DOM. A component is rendered with a case from its fixture, and a route through a specific URL.",
+      "where": "src/routes/tools/render.fud",
+      "at": 6
+    },
+    "4b4bb2c0": {
+      "source": "Argumento",
+      "translation": "Argument",
+      "where": "src/routes/tools/render.fud",
+      "at": 7
+    },
+    "b52912e4": {
+      "source": "Tipo",
+      "translation": "Type",
+      "where": "src/routes/tools/render.fud",
+      "at": 8
+    },
+    "314eaf8f": {
+      "source": "Qué es",
+      "translation": "What it is",
+      "where": "src/routes/tools/render.fud",
+      "at": 9
+    },
+    "c189a372": {
+      "source": "component",
+      "translation": "component",
+      "where": "src/routes/tools/render.fud",
+      "at": 10
+    },
+    "ac2cd3a7": {
+      "source": "opcional",
+      "translation": "optional",
+      "where": "src/routes/tools/render.fud",
+      "at": 11
+    },
+    "cd2bce8c": {
+      "source": "texto",
+      "translation": "text",
+      "where": "src/routes/tools/render.fud",
+      "at": 12
+    },
+    "75a30c9c": {
+      "source": "El tag de un componente.",
+      "translation": "A component's tag.",
+      "where": "src/routes/tools/render.fud",
+      "at": 13
+    },
+    "13680d99": {
+      "source": "route",
+      "translation": "route",
+      "where": "src/routes/tools/render.fud",
+      "at": 14
+    },
+    "2801eb05": {
+      "source": "Una URL concreta de una ruta: <0>/products/42</0>.",
+      "translation": "A specific URL of a route: <0>/products/42</0>.",
+      "where": "src/routes/tools/render.fud",
+      "at": 15
+    },
+    "ca3cea14": {
+      "source": "fixture",
+      "translation": "fixture",
+      "where": "src/routes/tools/render.fud",
+      "at": 16
+    },
+    "d8734568": {
+      "source": "texto u objeto",
+      "translation": "text or object",
+      "where": "src/routes/tools/render.fud",
+      "at": 17
+    },
+    "79d99dae": {
+      "source": "En un componente, un caso de su fixture. En una ruta, lo que se le pide a su fixture: <0>data</0>, <1>answers</1> y <2>services</2>.",
+      "translation": "For a component, a case from its fixture. For a route, what is requested from its fixture: <0>data</0>, <1>answers</1> and <2>services</2>.",
+      "where": "src/routes/tools/render.fud",
+      "at": 18
+    },
+    "e6902199": {
+      "source": "props",
+      "translation": "props",
+      "where": "src/routes/tools/render.fud",
+      "at": 19
+    },
+    "7489b43e": {
+      "source": "objeto",
+      "translation": "object",
+      "where": "src/routes/tools/render.fud",
+      "at": 20
+    },
+    "d30b496a": {
+      "source": "Props en JSON, encima del caso.",
+      "translation": "Props as JSON, applied on top of the case.",
+      "where": "src/routes/tools/render.fud",
+      "at": 21
+    },
+    "0d9c41fe": {
+      "source": "services",
+      "translation": "services",
+      "where": "src/routes/tools/render.fud",
+      "at": 22
+    },
+    "b8594b93": {
+      "source": "En un componente que inyecta lo que provee un antecesor, el grupo del <0>export const services</0> de su fixture que se le da. Sin él, el grupo que se llama como el caso, y si no, el único.",
+      "translation": "For a component that injects what an ancestor provides, the group from its fixture's <0>export const services</0> to hand it. Without it, the group named like the case, and failing that, the only one.",
+      "where": "src/routes/tools/render.fud",
+      "at": 23
+    },
+    "b101ebda": {
+      "source": "as",
+      "translation": "as",
+      "where": "src/routes/tools/render.fud",
+      "at": 24
+    },
+    "9cab7f07": {
+      "source": "<0>outline</0>, <1>html</1>",
+      "translation": "<0>outline</0>, <1>html</1>",
+      "where": "src/routes/tools/render.fud",
+      "at": 25
+    },
+    "6c20c7a1": {
+      "source": "<0>outline</0>, la estructura, o <1>html</1>. Por defecto, <2>\"outline\"</2>.",
+      "translation": "<0>outline</0>, the structure, or <1>html</1>. <2>\"outline\"</2> by default.",
+      "where": "src/routes/tools/render.fud",
+      "at": 26
+    },
+    "ac5fab76": {
+      "source": "select",
+      "translation": "select",
+      "where": "src/routes/tools/render.fud",
+      "at": 27
+    },
+    "f19bda74": {
+      "source": "Un selector CSS, que atraviesa los shadow roots, para responder solo una parte.",
+      "translation": "A CSS selector, which pierces shadow roots, to respond with only part of the output.",
+      "where": "src/routes/tools/render.fud",
+      "at": 28
+    },
+    "2d116fd0": {
+      "source": "engine",
+      "translation": "engine",
+      "where": "src/routes/tools/render.fud",
+      "at": 29
+    },
+    "0a5dcac5": {
+      "source": "<0>happy-dom</0>, <1>browser</1>",
+      "translation": "<0>happy-dom</0>, <1>browser</1>",
+      "where": "src/routes/tools/render.fud",
+      "at": 30
+    },
+    "2dae62de": {
+      "source": "<0>happy-dom</0>, el de los tests unitarios, o <1>browser</1>, un navegador de verdad, para cuando importan el CSS y la maquetación. Por defecto, <2>\"happy-dom\"</2>.",
+      "translation": "<0>happy-dom</0>, the one used by unit tests, or <1>browser</1>, a real browser, for when the CSS and the layout matter. <2>\"happy-dom\"</2> by default.",
+      "where": "src/routes/tools/render.fud",
+      "at": 31
+    },
+    "e084e277": {
+      "source": "En un navegador, con la captura. Desde un agente, la captura es un fichero; desde un chat, se dibuja en la conversación:",
+      "translation": "In a browser, with the screenshot. From an agent, the screenshot is a file; from a chat, it is drawn in the conversation:",
+      "where": "src/routes/tools/render.fud",
+      "at": 32
+    },
+    "79adc7f7": {
+      "source": "fudic_call",
+      "translation": "fudic_call",
+      "where": "src/routes/tools/render.fud",
+      "at": 33
+    },
+    "a7dcb374": {
+      "source": "fudic_preview",
+      "translation": "fudic_preview",
+      "where": "src/routes/tools/render.fud",
+      "at": 34
+    }
+  }
+}

@@ -2,173 +2,195 @@
   "routes/docs/testing/unit.fud": {
     "95518c3d": {
       "source": "Tests unitarios · Fudic",
+      "translation": "Unit tests · Fudic",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 0
     },
     "81e6894a": {
       "source": "Tests unitarios en Fudic con @fudic/testing y Vitest: montar un componente o visitar una ruta en happy-dom, con el HTML del servidor y la hidratación del navegador, y las funciones de servidor por la cadena real.",
+      "translation": "Unit tests in Fudic with @fudic/testing and Vitest: mount a component or visit a route in happy-dom, with the server's HTML and the browser's hydration, and server functions through the real chain.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 1
     },
     "b4c9f3e5": {
       "source": "Montar un componente o visitar una ruta en Vitest, con el HTML del servidor y la hidratación.",
+      "translation": "Mount a component or visit a route in Vitest, with the server's HTML and hydration.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 2
     },
     "7c4f0cce": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 3
     },
     "a1397ab7": {
       "source": "Montar un componente",
+      "translation": "Mounting a component",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 4
     },
     "b3903e41": {
       "source": "Las funciones de servidor",
+      "translation": "Server functions",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 5
     },
     "7f02ae83": {
       "source": "Visitar una ruta",
+      "translation": "Visiting a route",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 6
     },
     "857b5698": {
       "source": "Lo que descarga el navegador",
+      "translation": "What the browser downloads",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 7
     },
     "da2c2f74": {
       "source": "Ejecutarlos: fudic test",
+      "translation": "Running them: fudic test",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 8
     },
     "1ec7f647": {
       "source": "Test unitario o criterio",
+      "translation": "Unit test or criterion",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 9
     },
     "2c0d2087": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 10
     },
     "6574b1d2": {
       "source": "Tests unitarios",
+      "translation": "Unit tests",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 11
     },
     "6c619856": {
       "source": "Con <0>@fudic/testing</0>, un test de <1>Vitest</1> monta un componente o visita una ruta en happy-dom, un DOM simulado sin navegador. El HTML es el mismo que manda el servidor, y la hidratación, la misma que hace el navegador. Es rápido, y sirve para la lógica; lo que depende del layout o del foco va a un <2>criterio</2>.",
+      "translation": "With <0>@fudic/testing</0>, a <1>Vitest</1> test mounts a component or visits a route in happy-dom, a simulated DOM with no browser. The HTML is the same one the server sends, and the hydration is the same one the browser performs. It is fast and suited to logic; anything that depends on layout or focus belongs in a <2>criterion</2>.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 12
     },
-    "9a5c2009": {
-      "source": "import '{' expect, test '}' from \"vitest\";\nimport '{' mount '}' from \"@fudic/testing\";\nimport * as AppCounter from \"./app-counter.fud\";\n\ntest(\"adds on click\", async () => '{'\n  const t = await mount(AppCounter, '{' props: '{' start: 2 '}' '}');\n  await t.click(t.getByRole(\"button\", '{' name: \"+\" '}'));\n  expect(t.getByRole(\"status\")).toHaveTextContent(\"3\");\n'}');",
+    "06423ddb": {
+      "source": "<0><1>mount</1></0> pasa el componente por el servidor, aplica su shadow DOM declarativo e instala la hidratación. Como en el navegador, el primer clic cuenta aunque aún no se haya hidratado.",
+      "translation": "<0><1>mount</1></0> runs the component through the server, applies its declarative shadow DOM and sets up hydration. As in the browser, the first click counts even if the component has not hydrated yet.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 13
     },
-    "06423ddb": {
-      "source": "<0><1>mount</1></0> pasa el componente por el servidor, aplica su shadow DOM declarativo e instala la hidratación. Como en el navegador, el primer clic cuenta aunque aún no se haya hidratado.",
+    "f326bf52": {
+      "source": "<0>Las búsquedas</0> son las de <1>Testing Library</1>, por rol y nombre, y entran en el shadow DOM de los hijos.",
+      "translation": "<0>Queries</0> are those of <1>Testing Library</1>, by role and name, and they reach into the shadow DOM of children.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 14
     },
-    "f326bf52": {
-      "source": "<0>Las búsquedas</0> son las de <1>Testing Library</1>, por rol y nombre, y entran en el shadow DOM de los hijos.",
+    "bb900636": {
+      "source": "<0>Un gesto</0> como <1>t.click</1> espera a que acabe todo lo que puso en marcha: peticiones, código y microtareas.",
+      "translation": "<0>A gesture</0> such as <1>t.click</1> waits until everything it set in motion has finished: requests, code and microtasks.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 15
     },
-    "bb900636": {
-      "source": "<0>Un gesto</0> como <1>t.click</1> espera a que acabe todo lo que puso en marcha: peticiones, código y microtareas.",
+    "3883d9d8": {
+      "source": "<0><1>t.props('{' … '}')</1></0> cambia las props como lo haría el padre.",
+      "translation": "<0><1>t.props('{' … '}')</1></0> changes the props the way the parent would.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 16
     },
-    "3883d9d8": {
-      "source": "<0><1>t.props('{' … '}')</1></0> cambia las props como lo haría el padre.",
+    "1b2a9fc0": {
+      "source": "<0>fudic g component</0> deja un test así junto al componente, y <1>fudic new</1> deja Vitest configurado.",
+      "translation": "<0>fudic g component</0> creates a test like this next to the component, and <1>fudic new</1> sets up Vitest.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 17
     },
-    "1b2a9fc0": {
-      "source": "<0>fudic g component</0> deja un test así junto al componente, y <1>fudic new</1> deja Vitest configurado.",
+    "5a35476d": {
+      "source": "Solo se simula lo que simulas tú. Una llamada pasa por la cadena del navegador, el formato de la red, los middlewares y la validación del servidor, y llega a tu handler. Para cambiar lo que ve el servidor, simula el módulo de datos:",
+      "translation": "Only what you mock is mocked. A call goes through the browser's chain, the wire format, the middlewares and the server's validation, and reaches your handler. To change what the server sees, mock the data module:",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 18
     },
-    "5a35476d": {
-      "source": "Solo se simula lo que simulas tú. Una llamada pasa por la cadena del navegador, el formato de la red, los middlewares y la validación del servidor, y llega a tu handler. Para cambiar lo que ve el servidor, simula el módulo de datos:",
+    "eaf94917": {
+      "source": "<0><1>fetch: (request) => Response</1></0> en <2>mount</2> ocupa el lugar del servidor en ese test. Sirve para probar un <3>500</3> o un fallo de red.",
+      "translation": "<0><1>fetch: (request) => Response</1></0> in <2>mount</2> takes the server's place in that test. Use it to test a <3>500</3> or a network failure.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 19
     },
-    "df4be3fe": {
-      "source": "vi.mock(\"../data/aliases\", () => ('{' aliasTaken: async (alias: string) => alias === \"admin\" '}'));",
+    "25cd411c": {
+      "source": "<0><1>providers: ['{' provide, use '}']</1></0> cambia un servicio, en el navegador y en el servidor (<2>Otro servicio en las pruebas</2>).",
+      "translation": "<0><1>providers: ['{' provide, use '}']</1></0> replaces a service, in the browser and on the server (<2>A different service in tests</2>).",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 20
     },
-    "eaf94917": {
-      "source": "<0><1>fetch: (request) => Response</1></0> en <2>mount</2> ocupa el lugar del servidor en ese test. Sirve para probar un <3>500</3> o un fallo de red.",
+    "cf38195d": {
+      "source": "<0>visit</0> ejecuta el <1>load</1> de verdad. Con <2>fixture</2>, usa en su lugar los datos del fixture de la ruta, el mismo que usa su <3>.fudspec</3> (<4>Páginas y flujos</4>). Si <5>load</5> falla, pinta la página de error con su estado, como en <6>fudic dev</6>.",
+      "translation": "<0>visit</0> runs the real <1>load</1>. With <2>fixture</2>, it uses the route's fixture data instead, the same one its <3>.fudspec</3> uses (<4>Pages and flows</4>). If <5>load</5> fails, it renders the error page with its status, as in <6>fudic dev</6>.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 21
     },
-    "25cd411c": {
-      "source": "<0><1>providers: ['{' provide, use '}']</1></0> cambia un servicio, en el navegador y en el servidor (<2>Otro servicio en las pruebas</2>).",
+    "3154c3b4": {
+      "source": "<0>clientGraphOf</0> recorre lo que descargaría el navegador, sin ejecutarlo. Sirve para comprobar que el código de servidor no se cuela en el navegador:",
+      "translation": "<0>clientGraphOf</0> walks through what the browser would download, without running it. Use it to check that server code does not leak into the browser:",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 22
     },
-    "d4b517e7": {
-      "source": "const page = await visit(\"/users\");\nexpect(page.status).toBe(200);\n\nconst empty = await visit(\"/users\", '{' fixture: \"nobody\" '}');",
+    "9670c0ed": {
+      "source": "Ejecutarlos: <0>fudic test</0>",
+      "translation": "Running them: <0>fudic test</0>",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 23
     },
-    "cf38195d": {
-      "source": "<0>visit</0> ejecuta el <1>load</1> de verdad. Con <2>fixture</2>, usa en su lugar los datos del fixture de la ruta, el mismo que usa su <3>.fudspec</3> (<4>Páginas y flujos</4>). Si <5>load</5> falla, pinta la página de error con su estado, como en <6>fudic dev</6>.",
+    "480e0e5a": {
+      "source": "<0>fudic test</0> ejecuta los <1>src/**/*.test.ts</1> del proyecto; desde la raíz de un workspace, los de todos sus proyectos.",
+      "translation": "<0>fudic test</0> runs the project's <1>src/**/*.test.ts</1> files; from the root of a workspace, those of all its projects.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 24
     },
-    "3154c3b4": {
-      "source": "<0>clientGraphOf</0> recorre lo que descargaría el navegador, sin ejecutarlo. Sirve para comprobar que el código de servidor no se cuela en el navegador:",
+    "0baeeda8": {
+      "source": "happy-dom no calcula el layout, no tiene foco de verdad y no sigue las referencias ARIA entre shadow roots. Por eso se prueban en un <0>.fudspec</0>, en un navegador de verdad: un ancho mínimo, un elemento visible, a dónde va el foco o lo que lee un lector de pantalla. El test unitario queda para la lógica: lo que calcula un componente, lo que envía un formulario, lo que devuelve un <1>load</1>.",
+      "translation": "happy-dom does not compute layout, has no real focus and does not follow ARIA references across shadow roots. That is why those are tested in a <0>.fudspec</0>, in a real browser: a minimum width, a visible element, where focus goes or what a screen reader reads. Unit tests are for logic: what a component computes, what a form submits, what a <1>load</1> returns.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 25
     },
-    "19f107a2": {
-      "source": "const graph = await clientGraphOf(UserForm);\nexpect(graph).not.toReach(\"src/data/aliases.ts\");",
+    "22201ce4": {
+      "source": "<0><1>via: \"client\"</1></0> en <2>mount</2> crea el elemento como lo crea un padre en el navegador, sin pasar por el servidor. Así acepta cualquier valor como prop.",
+      "translation": "<0><1>via: \"client\"</1></0> in <2>mount</2> creates the element the way a parent creates it in the browser, without going through the server. That way it accepts any value as a prop.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 26
     },
-    "9670c0ed": {
-      "source": "Ejecutarlos: <0>fudic test</0>",
+    "4f847d82": {
+      "source": "<0><1>outline(host)</1></0> escribe el árbol de accesibilidad del componente, como lo encuentra un lector de pantalla: <2>- button \"Save\" [disabled]</2>.",
+      "translation": "<0><1>outline(host)</1></0> prints the component's accessibility tree, as a screen reader finds it: <2>- button \"Save\" [disabled]</2>.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 27
     },
-    "480e0e5a": {
-      "source": "<0>fudic test</0> ejecuta los <1>src/**/*.test.ts</1> del proyecto; desde la raíz de un workspace, los de todos sus proyectos.",
+    "f513c4cb": {
+      "source": "<0>El estado de un módulo</0>, como un formulario o un signal global, se comparte entre los tests de un fichero: reinícialo en un <1>beforeEach</1>, por ejemplo con <2>form.$reset()</2>.",
+      "translation": "<0>Module state</0>, such as a form or a global signal, is shared between the tests of a file: reset it in a <1>beforeEach</1>, for example with <2>form.$reset()</2>.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 28
     },
-    "0baeeda8": {
-      "source": "happy-dom no calcula el layout, no tiene foco de verdad y no sigue las referencias ARIA entre shadow roots. Por eso se prueban en un <0>.fudspec</0>, en un navegador de verdad: un ancho mínimo, un elemento visible, a dónde va el foco o lo que lee un lector de pantalla. El test unitario queda para la lógica: lo que calcula un componente, lo que envía un formulario, lo que devuelve un <1>load</1>.",
+    "bb9fffcb": {
+      "source": "<0>Un <1>.fud</1> con errores</0> hace fallar el test al importarlo, con los diagnósticos como los imprime el build.",
+      "translation": "<0>A <1>.fud</1> with errors</0> makes the test fail when it is imported, with the diagnostics as the build prints them.",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 29
     },
-    "22201ce4": {
-      "source": "<0><1>via: \"client\"</1></0> en <2>mount</2> crea el elemento como lo crea un padre en el navegador, sin pasar por el servidor. Así acepta cualquier valor como prop.",
+    "86832fc4": {
+      "source": "Páginas y flujos",
+      "translation": "Pages and flows",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 30
     },
-    "4f847d82": {
-      "source": "<0><1>outline(host)</1></0> escribe el árbol de accesibilidad del componente, como lo encuentra un lector de pantalla: <2>- button \"Save\" [disabled]</2>.",
+    "ee29b844": {
+      "source": "Historial y aprobación",
+      "translation": "History and approval",
       "where": "src/routes/docs/testing/unit.fud",
       "at": 31
-    },
-    "f513c4cb": {
-      "source": "<0>El estado de un módulo</0>, como un formulario o un signal global, se comparte entre los tests de un fichero: reinícialo en un <1>beforeEach</1>, por ejemplo con <2>form.$reset()</2>.",
-      "where": "src/routes/docs/testing/unit.fud",
-      "at": 32
-    },
-    "bb9fffcb": {
-      "source": "<0>Un <1>.fud</1> con errores</0> hace fallar el test al importarlo, con los diagnósticos como los imprime el build.",
-      "where": "src/routes/docs/testing/unit.fud",
-      "at": 33
     }
   }
 }

@@ -120,173 +120,161 @@
       "where": "src/routes/docs/server/middlewares.fud",
       "at": 19
     },
-    "72be181e": {
-      "source": "chain\n  use log\n  use error-pages\n    routes  403 /login\n  use csrf",
-      "translation": "chain\n  use log\n  use error-pages\n    routes  403 /login\n  use csrf",
-      "where": "src/routes/docs/server/middlewares.fud",
-      "at": 20
-    },
-    "3abeb257": {
-      "source": "delete remove\n  use auth\n  skip csrf\n  id  i32",
-      "translation": "delete remove\n  use auth\n  skip csrf\n  id  i32",
-      "where": "src/routes/docs/server/middlewares.fud",
-      "at": 21
-    },
     "f592ae99": {
       "source": "El primero de la lista es el más externo, el que envuelve a todos los demás. <0>use</0> añade uno al final, <1>skip</1> quita uno heredado, y <2>skip *</2>, todos. Fudic no pone ninguno por su cuenta: la cadena es la que está escrita.",
       "translation": "El primero de la lista es el más externo, el que envuelve a todos los demás. <0>use</0> añade uno al final, <1>skip</1> quita uno heredado, y <2>skip *</2>, todos. Fudic no pone ninguno por su cuenta: la cadena es la que está escrita.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 22
+      "at": 20
     },
     "53ce9a2c": {
       "source": "Se declara en un <0>.fudapi</0>, por convención en <1>src/middlewares/</1>, con sus mitades. Lo que deja en el <2>ctx</2> va en <3>adds</3>:",
       "translation": "Se declara en un <0>.fudapi</0>, por convención en <1>src/middlewares/</1>, con sus mitades. Lo que deja en el <2>ctx</2> va en <3>adds</3>:",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 23
-    },
-    "721167e1": {
-      "source": "# Who is calling. The server half reads the session cookie.\nmiddleware auth\n  server\n  adds\n    user  User",
-      "translation": "# Who is calling. The server half reads the session cookie.\nmiddleware auth\n  server\n  adds\n    user  User",
-      "where": "src/routes/docs/server/middlewares.fud",
-      "at": 24
+      "at": 21
     },
     "70fe2d2c": {
       "source": "Cada mitad se implementa en su carpeta (<0>src/server</0> o <1>src/browser</1>) con una función que recibe el <2>ctx</2> y <3>next</3>:",
       "translation": "Cada mitad se implementa en su carpeta (<0>src/server</0> o <1>src/browser</1>) con una función que recibe el <2>ctx</2> y <3>next</3>:",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 25
-    },
-    "95c6a3c6": {
-      "source": "auth.server((ctx, next) => '{'\n  const session = ctx.cookies.get(SESSION_COOKIE);\n  if (session === undefined) throw unauthorized();\n  return next(Object.assign(ctx, '{' user: sessions.verify(session) '}'));\n'}');",
-      "translation": "auth.server((ctx, next) => '{'\n  const session = ctx.cookies.get(SESSION_COOKIE);\n  if (session === undefined) throw unauthorized();\n  return next(Object.assign(ctx, '{' user: sessions.verify(session) '}'));\n'}');",
-      "where": "src/routes/docs/server/middlewares.fud",
-      "at": 26
+      "at": 22
     },
     "e1e525e4": {
       "source": "Una función con <0>use auth</0> lee <1>ctx.user</1> con su tipo, y una sin él no lo ve.",
       "translation": "Una función con <0>use auth</0> lee <1>ctx.user</1> con su tipo, y una sin él no lo ve.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 27
+      "at": 23
     },
     "d9b607b5": {
       "source": "Un middleware puede recibir parámetros, declarados con su tipo. Quien lo usa los escribe debajo del <0>use</0>, como <1>routes</1> en el ejemplo de la cadena. La implementación los recibe en un tercer argumento.",
       "translation": "Un middleware puede recibir parámetros, declarados con su tipo. Quien lo usa los escribe debajo del <0>use</0>, como <1>routes</1> en el ejemplo de la cadena. La implementación los recibe en un tercer argumento.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 28
+      "at": 24
     },
     "dd8b6248": {
       "source": "<0>@fudic/http</0> trae tres, que se usan por su nombre sin declararlos.",
       "translation": "<0>@fudic/http</0> trae tres, que se usan por su nombre sin declararlos.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 29
+      "at": 25
     },
     "78f90136": {
       "source": "csrf",
       "translation": "csrf",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 30
+      "at": 26
     },
     "072e4d9d": {
       "source": "Protege de una web ajena que llama a tus funciones con las cookies del usuario (<0>CSRF</0>). En el navegador pone una cabecera que otra web no puede poner, y en el servidor rechaza con <1>403</1> dos tipos de llamada: la que no es <2>get</2> y no lleva esa cabecera, y la que viene de otro sitio. <3>fudic add http</3> lo deja en la cadena global.",
       "translation": "Protege de una web ajena que llama a tus funciones con las cookies del usuario (<0>CSRF</0>). En el navegador pone una cabecera que otra web no puede poner, y en el servidor rechaza con <1>403</1> dos tipos de llamada: la que no es <2>get</2> y no lleva esa cabecera, y la que viene de otro sitio. <3>fudic add http</3> lo deja en la cadena global.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 31
+      "at": 27
     },
     "c27d48ea": {
       "source": "Con <0>token true</0> debajo, la cabecera lleva además un token firmado, que necesita un secreto en <1>FUDIC_SECRET</1>.",
       "translation": "Con <0>token true</0> debajo, la cabecera lleva además un token firmado, que necesita un secreto en <1>FUDIC_SECRET</1>.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 32
+      "at": 28
     },
     "4399804c": {
       "source": "error-pages",
       "translation": "error-pages",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 33
+      "at": 29
     },
     "2e6bd07d": {
       "source": "Decide qué hace el navegador con un error que nadie espera:",
       "translation": "Decide qué hace el navegador con un error que nadie espera:",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 34
+      "at": 30
     },
     "14c87f79": {
       "source": "Un status con ruta lleva a esa ruta: <0>routes 403 /login</0> manda a entrar a quien no tiene sesión.",
       "translation": "Un status con ruta lleva a esa ruta: <0>routes 403 /login</0> manda a entrar a quien no tiene sesión.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 35
+      "at": 31
     },
     "b75cf049": {
       "source": "Cualquier otro lleva a <0>la página de error</0>.",
       "translation": "Cualquier otro lleva a <0>la página de error</0>.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 36
+      "at": 32
     },
     "69e72467": {
       "source": "Una redirección se sigue.",
       "translation": "Una redirección se sigue.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 37
+      "at": 33
     },
     "09e679ce": {
       "source": "<0>error-pages</0> no toca los errores de un formulario ni los que la función declara en <1>catches</1>: llegan a quien llamó. Sin <2>error-pages</2>, todo error llega a quien llamó.",
       "translation": "<0>error-pages</0> no toca los errores de un formulario ni los que la función declara en <1>catches</1>: llegan a quien llamó. Sin <2>error-pages</2>, todo error llega a quien llamó.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 38
+      "at": 34
     },
     "4e9e2a96": {
       "source": "json",
       "translation": "json",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 39
+      "at": 35
     },
     "137458e8": {
       "source": "Es una marca: con <0>use json</0>, la función viaja en JSON en vez de en binario, para que la llame un cliente que no es una página de Fudic (<1>Cómo viaja una llamada</1>).",
       "translation": "Es una marca: con <0>use json</0>, la función viaja en JSON en vez de en binario, para que la llame un cliente que no es una página de Fudic (<1>Cómo viaja una llamada</1>).",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 40
+      "at": 36
     },
     "4f7ef735": {
       "source": "<0>fudic g middleware name</0> escribe la declaración y sus mitades vacías en su sitio (<1><2>fudic generate middleware</2></1>).",
       "translation": "<0>fudic g middleware name</0> escribe la declaración y sus mitades vacías en su sitio (<1><2>fudic generate middleware</2></1>).",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 41
+      "at": 37
     },
     "2c5d10d1": {
       "source": "<0>compress gzip 200</0>, en la cadena o en una función, comprime lo que sube el navegador cuando pasa de 200 bytes. Solo lo manda comprimido si sale más pequeño. <1>compress off</1> lo quita. Un formulario con ficheros nunca se comprime.",
       "translation": "<0>compress gzip 200</0>, en la cadena o en una función, comprime lo que sube el navegador cuando pasa de 200 bytes. Solo lo manda comprimido si sale más pequeño. <1>compress off</1> lo quita. Un formulario con ficheros nunca se comprime.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 42
+      "at": 38
     },
     "6cf20bfa": {
       "source": "Un middleware puede declarar sus propios <0>fails</0>, como una función.",
       "translation": "Un middleware puede declarar sus propios <0>fails</0>, como una función.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 43
+      "at": 39
     },
     "f033ee8a": {
       "source": "Una librería añade los suyos igual, en su carpeta <0>fudapi/</0>.",
       "translation": "Una librería añade los suyos igual, en su carpeta <0>fudapi/</0>.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 44
+      "at": 40
     },
     "fc917b28": {
       "source": "<0>Cross-site request forgery</0>: el ataque del que protege <1>csrf</1>.",
       "translation": "<0>Cross-site request forgery</0>: el ataque del que protege <1>csrf</1>.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 45
+      "at": 41
     },
     "27c168eb": {
       "source": "<0><1>Sec-Fetch-Site</1></0>: la cabecera que dice de dónde viene una petición.",
       "translation": "<0><1>Sec-Fetch-Site</1></0>: la cabecera que dice de dónde viene una petición.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 46
+      "at": 42
     },
     "8bff0391": {
       "source": "<0>Compression Streams API</0>: los formatos de <1>compress</1>.",
       "translation": "<0>Compression Streams API</0>: los formatos de <1>compress</1>.",
       "where": "src/routes/docs/server/middlewares.fud",
-      "at": 47
+      "at": 43
+    },
+    "ebdcec30": {
+      "source": "task",
+      "translation": "task",
+      "where": "src/routes/docs/server/middlewares.fud",
+      "at": 44
+    },
+    "cbca2288": {
+      "source": "Reglas y patrones",
+      "translation": "Reglas y patrones",
+      "where": "src/routes/docs/server/middlewares.fud",
+      "at": 45
     }
   }
 }

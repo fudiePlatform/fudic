@@ -1,0 +1,232 @@
+{
+  "routes/workspace.fud": {
+    "fe727132": {
+      "source": "Dos apps y una librería · Tutoriales de Fudic",
+      "translation": "Dos apps y una librería · Tutoriales de Fudic",
+      "where": "src/routes/workspace.fud",
+      "at": 0
+    },
+    "746a0f95": {
+      "source": "Crea un workspace de Fudic con fudic new --workspace, una librería con un componente, dos apps que lo usan con fudic add y fudic g app --uses, y sírvelas juntas en un solo puerto.",
+      "translation": "Crea un workspace de Fudic con fudic new --workspace, una librería con un componente, dos apps que lo usan con fudic add y fudic g app --uses, y sírvelas juntas en un solo puerto.",
+      "where": "src/routes/workspace.fud",
+      "at": 1
+    },
+    "99dbe190": {
+      "source": "Un repo con dos apps que comparten un componente: cámbialo una vez y cambia en las dos.",
+      "translation": "Un repo con dos apps que comparten un componente: cámbialo una vez y cambia en las dos.",
+      "where": "src/routes/workspace.fud",
+      "at": 2
+    },
+    "a23d46b4": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/workspace.fud",
+      "at": 3
+    },
+    "2a86a6bf": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/workspace.fud",
+      "at": 4
+    },
+    "d2d2fbbc": {
+      "source": "1. Crea el workspace",
+      "translation": "1. Crea el workspace",
+      "where": "src/routes/workspace.fud",
+      "at": 5
+    },
+    "a99e4cb6": {
+      "source": "2. Una librería con un componente",
+      "translation": "2. Una librería con un componente",
+      "where": "src/routes/workspace.fud",
+      "at": 6
+    },
+    "5ca8cbcb": {
+      "source": "3. La app usa la librería",
+      "translation": "3. La app usa la librería",
+      "where": "src/routes/workspace.fud",
+      "at": 7
+    },
+    "d7e5b779": {
+      "source": "4. Una segunda app",
+      "translation": "4. Una segunda app",
+      "where": "src/routes/workspace.fud",
+      "at": 8
+    },
+    "c39e4883": {
+      "source": "5. Las dos en un puerto",
+      "translation": "5. Las dos en un puerto",
+      "where": "src/routes/workspace.fud",
+      "at": 9
+    },
+    "38bc4d0f": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/workspace.fud",
+      "at": 10
+    },
+    "baf7692f": {
+      "source": "Avanzado",
+      "translation": "Avanzado",
+      "where": "src/routes/workspace.fud",
+      "at": 11
+    },
+    "7e0ba8ae": {
+      "source": "Proyecto y build",
+      "translation": "Proyecto y build",
+      "where": "src/routes/workspace.fud",
+      "at": 12
+    },
+    "f52c3d99": {
+      "source": "Dos apps y una librería",
+      "translation": "Dos apps y una librería",
+      "where": "src/routes/workspace.fud",
+      "at": 13
+    },
+    "9a4b90b0": {
+      "source": "Montas en un solo repo una tienda y su panel de administración, que comparten un componente de una librería, y los sirves juntos.",
+      "translation": "Montas en un solo repo una tienda y su panel de administración, que comparten un componente de una librería, y los sirves juntos.",
+      "where": "src/routes/workspace.fud",
+      "at": 14
+    },
+    "3c4c332b": {
+      "source": "Crear un workspace con varias apps y librerías.",
+      "translation": "Crear un workspace con varias apps y librerías.",
+      "where": "src/routes/workspace.fud",
+      "at": 15
+    },
+    "c9a3cf3a": {
+      "source": "Escribir un componente en una librería y usarlo desde dos apps.",
+      "translation": "Escribir un componente en una librería y usarlo desde dos apps.",
+      "where": "src/routes/workspace.fud",
+      "at": 16
+    },
+    "72e4feae": {
+      "source": "Arrancar, construir y probar todo el workspace con un comando.",
+      "translation": "Arrancar, construir y probar todo el workspace con un comando.",
+      "where": "src/routes/workspace.fud",
+      "at": 17
+    },
+    "7810d68e": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/workspace.fud",
+      "at": 18
+    },
+    "3d43a67a": {
+      "source": "Un workspace es un repo con varios proyectos: las apps en <0>apps/</0> y las librerías en <1>libs/</1>. Créalo con su primera app, la tienda:",
+      "translation": "Un workspace es un repo con varios proyectos: las apps en <0>apps/</0> y las librerías en <1>libs/</1>. Créalo con su primera app, la tienda:",
+      "where": "src/routes/workspace.fud",
+      "at": 19
+    },
+    "81138b5b": {
+      "source": "La CLI dice qué ha creado:",
+      "translation": "La CLI dice qué ha creado:",
+      "where": "src/routes/workspace.fud",
+      "at": 20
+    },
+    "2a21eb31": {
+      "source": "La marca ya no está dentro de la app: es la librería <0>libs/brand</0>, con el favicon y la fuente, para que todas las apps se vean igual. Cada proyecto es un paquete de pnpm con su nombre, <1>@shop/web</1> o <2>@shop/brand</2>, y <3>pnpm-workspace.yaml</3> los reúne. Las opciones de <4>--workspace</4> están en <5><6>fudic new</6></5>.",
+      "translation": "La marca ya no está dentro de la app: es la librería <0>libs/brand</0>, con el favicon y la fuente, para que todas las apps se vean igual. Cada proyecto es un paquete de pnpm con su nombre, <1>@shop/web</1> o <2>@shop/brand</2>, y <3>pnpm-workspace.yaml</3> los reúne. Las opciones de <4>--workspace</4> están en <5><6>fudic new</6></5>.",
+      "where": "src/routes/workspace.fud",
+      "at": 21
+    },
+    "21ad0ed4": {
+      "source": "Crea una librería para los componentes que compartirán las apps, y en ella una insignia:",
+      "translation": "Crea una librería para los componentes que compartirán las apps, y en ella una insignia:",
+      "where": "src/routes/workspace.fud",
+      "at": 22
+    },
+    "aeba79b8": {
+      "source": "El prefijo de la librería es su nombre, así que el componente es <0><ui-badge></0>. Haz de él una insignia azul que muestra lo que le pongas dentro, con un slot:",
+      "translation": "El prefijo de la librería es su nombre, así que el componente es <0><ui-badge></0>. Haz de él una insignia azul que muestra lo que le pongas dentro, con un slot:",
+      "where": "src/routes/workspace.fud",
+      "at": 23
+    },
+    "dcbf2af3": {
+      "source": "Una librería no se sirve: no tiene páginas ni URL. Sus componentes se prueban con sus propios tests, que puedes pasar con <0>npx fudic test --project ui</0>.",
+      "translation": "Una librería no se sirve: no tiene páginas ni URL. Sus componentes se prueban con sus propios tests, que puedes pasar con <0>npx fudic test --project ui</0>.",
+      "where": "src/routes/workspace.fud",
+      "at": 24
+    },
+    "d2d4c3f4": {
+      "source": "La tienda aún no conoce la librería. Añádesela:",
+      "translation": "La tienda aún no conoce la librería. Añádesela:",
+      "where": "src/routes/workspace.fud",
+      "at": 25
+    },
+    "1f0b3b0c": {
+      "source": "La CLI añade <0>\"@shop/ui\": \"workspace:*\"</0> a las dependencias de <1>apps/web/package.json</1>, y te da el enlace de cada componente de la librería. Úsalo en la portada de la tienda, que sustituye a la página de bienvenida. Borra también el contador que la acompaña, <2>apps/web/src/components/web-counter/</2>:",
+      "translation": "La CLI añade <0>\"@shop/ui\": \"workspace:*\"</0> a las dependencias de <1>apps/web/package.json</1>, y te da el enlace de cada componente de la librería. Úsalo en la portada de la tienda, que sustituye a la página de bienvenida. Borra también el contador que la acompaña, <2>apps/web/src/components/web-counter/</2>:",
+      "where": "src/routes/workspace.fud",
+      "at": 26
+    },
+    "09bf6df5": {
+      "source": "El <0>href</0> empieza por el nombre del paquete, no por una ruta: la app pide el componente a la librería como pediría cualquier paquete instalado.",
+      "translation": "El <0>href</0> empieza por el nombre del paquete, no por una ruta: la app pide el componente a la librería como pediría cualquier paquete instalado.",
+      "where": "src/routes/workspace.fud",
+      "at": 27
+    },
+    "c61128dc": {
+      "source": "Crea el panel de administración, que ya nace usando la librería:",
+      "translation": "Crea el panel de administración, que ya nace usando la librería:",
+      "where": "src/routes/workspace.fud",
+      "at": 28
+    },
+    "2415b680": {
+      "source": "La tienda se sirve en <0>/</0>, así que el panel va en <1>/admin/</1>. Pon la insignia en su portada:",
+      "translation": "La tienda se sirve en <0>/</0>, así que el panel va en <1>/admin/</1>. Pon la insignia en su portada:",
+      "where": "src/routes/workspace.fud",
+      "at": 29
+    },
+    "a94c2916": {
+      "source": "Desde la raíz del workspace, arranca todo:",
+      "translation": "Desde la raíz del workspace, arranca todo:",
+      "where": "src/routes/workspace.fud",
+      "at": 30
+    },
+    "742c846d": {
+      "source": "Abre <0>http://localhost:5173/</0> y <1>http://localhost:5173/admin/</1>: cada una con su insignia azul. Ahora cambia el color en la librería, de azul a verde:",
+      "translation": "Abre <0>http://localhost:5173/</0> y <1>http://localhost:5173/admin/</1>: cada una con su insignia azul. Ahora cambia el color en la librería, de azul a verde:",
+      "where": "src/routes/workspace.fud",
+      "at": 31
+    },
+    "3f9fe29d": {
+      "source": "Guarda. Las dos apps recargan la página, porque las dos usan el componente:",
+      "translation": "Guarda. Las dos apps recargan la página, porque las dos usan el componente:",
+      "where": "src/routes/workspace.fud",
+      "at": 32
+    },
+    "b69c9ab2": {
+      "source": "Las dos insignias son verdes. Para con Ctrl+C. Los demás comandos de la raíz también recorren el workspace entero. <0>npx fudic test</0> pasa los tests de los tres proyectos en una sola ejecución:",
+      "translation": "Las dos insignias son verdes. Para con Ctrl+C. Los demás comandos de la raíz también recorren el workspace entero. <0>npx fudic test</0> pasa los tests de los tres proyectos en una sola ejecución:",
+      "where": "src/routes/workspace.fud",
+      "at": 33
+    },
+    "f2bdd130": {
+      "source": "<0>npx fudic build</0> construye cada app en su <1>dist/</1>, <2>apps/web/dist</2> y <3>apps/admin/dist</3>, y <4>npx fudic preview</4> las sirve juntas en <5>http://localhost:4173/</5>, como <6>fudic dev</6>. Cómo comparte el puerto <7>fudic dev</7> está en <8><9>fudic dev</9></8>, y las opciones de cada comando, en <10><11>fudic generate app</11></10>, <12><13>fudic generate lib</13></12> y <14><15>fudic add</15></14>.",
+      "translation": "<0>npx fudic build</0> construye cada app en su <1>dist/</1>, <2>apps/web/dist</2> y <3>apps/admin/dist</3>, y <4>npx fudic preview</4> las sirve juntas en <5>http://localhost:4173/</5>, como <6>fudic dev</6>. Cómo comparte el puerto <7>fudic dev</7> está en <8><9>fudic dev</9></8>, y las opciones de cada comando, en <10><11>fudic generate app</11></10>, <12><13>fudic generate lib</13></12> y <14><15>fudic add</15></14>.",
+      "where": "src/routes/workspace.fud",
+      "at": 34
+    },
+    "cafdab76": {
+      "source": "El proyecto terminado está en <0>la solución de Dos apps y una librería, en GitHub</0>. Compara tus dos portadas y tu insignia con las suyas.",
+      "translation": "El proyecto terminado está en <0>la solución de Dos apps y una librería, en GitHub</0>. Compara tus dos portadas y tu insignia con las suyas.",
+      "where": "src/routes/workspace.fud",
+      "at": 35
+    },
+    "4a5053d5": {
+      "source": "Publicar en Cloudflare",
+      "translation": "Publicar en Cloudflare",
+      "where": "src/routes/workspace.fud",
+      "at": 36
+    },
+    "db535a3f": {
+      "source": "Construir con tu agente usando el MCP de Fudic",
+      "translation": "Construir con tu agente usando el MCP de Fudic",
+      "where": "src/routes/workspace.fud",
+      "at": 37
+    }
+  }
+}

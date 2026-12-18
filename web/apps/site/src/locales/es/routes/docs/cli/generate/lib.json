@@ -66,131 +66,125 @@
       "where": "src/routes/docs/cli/generate/lib.fud",
       "at": 10
     },
-    "0e07e743": {
-      "source": "fudic generate lib <name>",
-      "translation": "fudic generate lib <name>",
-      "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 11
-    },
     "d719b2ba": {
       "source": "Argumento",
       "translation": "Argumento",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 12
+      "at": 11
     },
     "4dbdb4e2": {
       "source": "Qué es",
       "translation": "Qué es",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 13
+      "at": 12
     },
     "df922f26": {
       "source": "<name>",
       "translation": "<name>",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 14
+      "at": 13
     },
     "6a40412e": {
       "source": "La carpeta y el nombre de la librería.",
       "translation": "La carpeta y el nombre de la librería.",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 15
+      "at": 14
     },
     "35664d20": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 16
+      "at": 15
     },
     "ebdcdf7c": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 17
+      "at": 16
     },
     "95934af4": {
       "source": "--prefix <p>",
       "translation": "--prefix <p>",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 18
+      "at": 17
     },
     "474a3cff": {
       "source": "Lo que convierte <0>button</0> en <1><p-button></1>. Por defecto, el nombre de la librería.",
       "translation": "Lo que convierte <0>button</0> en <1><p-button></1>. Por defecto, el nombre de la librería.",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 19
+      "at": 18
     },
     "3d680979": {
       "source": "--uses <lib>",
       "translation": "--uses <lib>",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 20
+      "at": 19
     },
     "fad19f38": {
       "source": "Otra librería del workspace que usa. Se repite.",
       "translation": "Otra librería del workspace que usa. Se repite.",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 21
+      "at": 20
     },
     "42c11a8e": {
       "source": "--dir <path>",
       "translation": "--dir <path>",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 22
+      "at": 21
     },
     "a92c4f90": {
       "source": "Otra carpeta del workspace. Por defecto, <0>libs</0>.",
       "translation": "Otra carpeta del workspace. Por defecto, <0>libs</0>.",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 23
+      "at": 22
     },
     "4d53c59d": {
       "source": "--dry-run",
       "translation": "--dry-run",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 24
+      "at": 23
     },
     "8c6df429": {
       "source": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "translation": "Enseña lo que crearía y lo que cambiaría, sin escribir nada.",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 25
+      "at": 24
     },
     "a9f0f6d5": {
       "source": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "translation": "Sirven además las opciones de todos los comandos: <0>--json</0>, <1>--cwd</1> y <2>--help</2>. Están explicadas en <3>Opciones de todos los comandos</3>.",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 26
-    },
-    "db376ca3": {
-      "source": "fudic g lib ui\nfudic g lib forms --uses ui",
-      "translation": "fudic g lib ui\nfudic g lib forms --uses ui",
-      "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 27
-    },
-    "2de5cccd": {
-      "source": "fudic g lib ui --dry-run\ndry run — nothing written\n  create  libs/ui/package.json\n  create  libs/ui/README.md\n  create  libs/ui/.gitignore\n  create  libs/ui/fudic.json\n  create  libs/ui/tsconfig.json\n  create  libs/ui/vitest.config.ts\n  create  libs/ui/src/fudic-env.d.ts\n  create  libs/ui/src/components/.gitkeep\n  run     pnpm install (in .)",
-      "translation": "fudic g lib ui --dry-run\ndry run — nothing written\n  create  libs/ui/package.json\n  create  libs/ui/README.md\n  create  libs/ui/.gitignore\n  create  libs/ui/fudic.json\n  create  libs/ui/tsconfig.json\n  create  libs/ui/vitest.config.ts\n  create  libs/ui/src/fudic-env.d.ts\n  create  libs/ui/src/components/.gitkeep\n  run     pnpm install (in .)",
-      "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 28
+      "at": 25
     },
     "171187db": {
       "source": "La carpeta <0>libs/</0> es la más cercana a donde ejecutas el comando, como el <1>apps/</1> de <2><3>fudic g app</3></2>; si no hay ninguna, la de la raíz.",
       "translation": "La carpeta <0>libs/</0> es la más cercana a donde ejecutas el comando, como el <1>apps/</1> de <2><3>fudic g app</3></2>; si no hay ninguna, la de la raíz.",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 29
+      "at": 26
     },
     "6d1538ae": {
       "source": "Para que una app use la librería, ejecuta <0>fudic add ui --project web</0>. Si la app aún no existe, créala con <1>fudic g app admin --uses ui</1>. Sus componentes se crean con <2>fudic g component button --project ui</2>.",
       "translation": "Para que una app use la librería, ejecuta <0>fudic add ui --project web</0>. Si la app aún no existe, créala con <1>fudic g app admin --uses ui</1>. Sus componentes se crean con <2>fudic g component button --project ui</2>.",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 30
+      "at": 27
     },
     "61e70279": {
       "source": "<0><1>fudic add</1></0>: para que una app use la librería.",
       "translation": "<0><1>fudic add</1></0>: para que una app use la librería.",
       "where": "src/routes/docs/cli/generate/lib.fud",
-      "at": 31
+      "at": 28
+    },
+    "45b6819a": {
+      "source": "fudic generate app",
+      "translation": "fudic generate app",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 29
+    },
+    "4bab26de": {
+      "source": "fudic generate guide",
+      "translation": "fudic generate guide",
+      "where": "src/routes/docs/cli/generate/lib.fud",
+      "at": 30
     }
   }
 }

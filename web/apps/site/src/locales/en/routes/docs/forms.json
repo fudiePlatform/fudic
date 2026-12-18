@@ -2,228 +2,261 @@
   "routes/docs/forms.fud": {
     "d6ee017d": {
       "source": "El formulario · Fudic",
+      "translation": "The form · Fudic",
       "where": "src/routes/docs/forms.fud",
       "at": 0
     },
     "fecf60f4": {
       "source": "Un formulario de Fudic se declara una vez en el .fudapi, con sus tipos y sus reglas, y el navegador y el servidor lo construyen desde esa misma declaración.",
+      "translation": "A Fudic form is declared once in the .fudapi, with its types and its rules, and the browser and the server both build it from that same declaration.",
       "where": "src/routes/docs/forms.fud",
       "at": 1
     },
     "988f8d99": {
       "source": "Una declaración, los dos extremos: el modelo de formularios de Fudic.",
+      "translation": "One declaration, both ends: Fudic's form model.",
       "where": "src/routes/docs/forms.fud",
       "at": 2
     },
     "a1c9285c": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/forms.fud",
       "at": 3
     },
     "06a0a2f7": {
       "source": "Una declaración, los dos extremos",
+      "translation": "One declaration, both ends",
       "where": "src/routes/docs/forms.fud",
       "at": 4
     },
     "5ad8448e": {
       "source": "Declararlo",
+      "translation": "Declaring it",
       "where": "src/routes/docs/forms.fud",
       "at": 5
     },
     "c45a1282": {
       "source": "El tipo de cada campo",
+      "translation": "The type of each field",
       "where": "src/routes/docs/forms.fud",
       "at": 6
     },
     "365eebea": {
       "source": "Grupos",
+      "translation": "Groups",
       "where": "src/routes/docs/forms.fud",
       "at": 7
     },
     "3022bf79": {
       "source": "Leerlo y escribirlo",
+      "translation": "Reading and writing it",
       "where": "src/routes/docs/forms.fud",
       "at": 8
     },
     "f7eb6e45": {
       "source": "El estado de un campo",
+      "translation": "A field's state",
       "where": "src/routes/docs/forms.fud",
       "at": 9
     },
     "d95f1939": {
       "source": "Probarlo",
+      "translation": "Testing it",
       "where": "src/routes/docs/forms.fud",
       "at": 10
     },
     "2a3997ee": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/forms.fud",
       "at": 11
     },
     "45653cf7": {
       "source": "El formulario",
+      "translation": "The form",
       "where": "src/routes/docs/forms.fud",
       "at": 12
     },
     "848c646b": {
       "source": "Un formulario de Fudic se declara con <0>form</0> en un <1>.fudapi</1>, junto a las funciones de servidor que lo reciben (<2>lo que se declara en un <3>.fudapi</3></2>). Sus reglas se declaran en el mismo fichero (<4>Reglas y patrones</4>). Enviarlo es como llamar a cualquier función de servidor: no hace falta <5>fetch</5> ni convertir datos. Los dos lados lo validan desde la misma declaración (<6>Por qué existe el <7>.fudapi</7></6>).",
+      "translation": "A Fudic form is declared with <0>form</0> in a <1>.fudapi</1>, next to the server functions that receive it (<2>what you declare in a <3>.fudapi</3></2>). Its rules are declared in the same file (<4>Rules and patterns</4>). Submitting it is like calling any server function: no <5>fetch</5> and no data conversion needed. Both sides validate it from the same declaration (<6>Why the <7>.fudapi</7> exists</6>).",
       "where": "src/routes/docs/forms.fud",
       "at": 13
     },
     "3e17240e": {
       "source": "No es un elemento ni un componente: es un modelo con campos, tipos, valores iniciales, reglas y textos de error. La vista lo enlaza a un <0><1><form></1></0> estándar, y el servidor lo usa para validar lo que llega.",
+      "translation": "It is neither an element nor a component: it is a model with fields, types, initial values, rules and error messages. The view binds it to a standard <0><1><form></1></0>, and the server uses it to validate what arrives.",
       "where": "src/routes/docs/forms.fud",
       "at": 14
     },
     "b6c83484": {
       "source": "Un formulario se valida dos veces: en el navegador, para avisar al usuario, y en el servidor, porque no puede fiarse de lo que llega. Las dos validaciones tienen que decir lo mismo.",
+      "translation": "A form is validated twice: in the browser, to alert the user, and on the server, which cannot trust what arrives. Both validations have to agree.",
       "where": "src/routes/docs/forms.fud",
       "at": 15
     },
     "5194ddeb": {
       "source": "En React, Vue o Angular, el esquema vive en el cliente (Zod, VeeValidate, los <0>Validators</0> de Angular), y el servidor escribe el suyo. En Fudic se declara una vez, y los dos extremos lo construyen desde esa declaración.",
+      "translation": "In React, Vue or Angular, the schema lives on the client (Zod, VeeValidate, Angular's <0>Validators</0>), and the server writes its own. In Fudic you declare it once, and both ends build from that declaration.",
       "where": "src/routes/docs/forms.fud",
       "at": 16
     },
     "b6e4f4e2": {
       "source": "<0>fudic g form person</0> lo crea en <1>src/forms/</1>, con su test. Cada campo lleva su tipo, su valor inicial y, debajo, sus reglas con el texto de su error:",
+      "translation": "<0>fudic g form person</0> creates it in <1>src/forms/</1>, with its test. Each field has its type, its initial value and, below it, its rules with their error messages:",
       "where": "src/routes/docs/forms.fud",
       "at": 17
     },
-    "6f2ac517": {
-      "source": "form personForm\n  name  str = \"\"\n    required             \"Enter the name.\"\n  email  str = \"\"\n    pattern email        \"That email does not look valid.\"\n  age  u8\n    min 18               \"Must be at least '{'n'}' years old.\"\n  active  bool = true",
+    "39dc897a": {
+      "source": "Las reglas se comprueban en orden y la comprobación se detiene en la primera que falla, así que un campo tiene un solo error (<0>Validación y validez</0>).",
+      "translation": "Rules are checked in order and checking stops at the first one that fails, so a field has a single error (<0>Validation and validity</0>).",
       "where": "src/routes/docs/forms.fud",
       "at": 18
     },
-    "39dc897a": {
-      "source": "Las reglas se comprueban en orden y la comprobación se detiene en la primera que falla, así que un campo tiene un solo error (<0>Validación y validez</0>).",
+    "06529c1b": {
+      "source": "Una vista ve el formulario cuando enlaza su <0>.fudapi</0>, con <1><link rel=\"server\" href=\"../forms/person.fudapi\"></1>. Desde TypeScript se importa: <2>import '{' personForm '}' from \"fudic:forms/person\"</2>.",
+      "translation": "A view sees the form when it links its <0>.fudapi</0>, with <1><link rel=\"server\" href=\"../forms/person.fudapi\"></1>. From TypeScript, you import it: <2>import '{' personForm '}' from \"fudic:forms/person\"</2>.",
       "where": "src/routes/docs/forms.fud",
       "at": 19
     },
-    "06529c1b": {
-      "source": "Una vista ve el formulario cuando enlaza su <0>.fudapi</0>, con <1><link rel=\"server\" href=\"../forms/person.fudapi\"></1>. Desde TypeScript se importa: <2>import '{' personForm '}' from \"fudic:forms/person\"</2>.",
+    "05808d4e": {
+      "source": "Los tipos son los del <0>.fudapi</0> (<1>Tipos</1>), y en un formulario hacen dos cosas:",
+      "translation": "The types are those of the <0>.fudapi</0> (<1>Types</1>), and in a form they do two things:",
       "where": "src/routes/docs/forms.fud",
       "at": 20
     },
-    "05808d4e": {
-      "source": "Los tipos son los del <0>.fudapi</0> (<1>Tipos</1>), y en un formulario hacen dos cosas:",
+    "814879e6": {
+      "source": "<0>Validan.</0> Un <1>u8</1> va de 0 a 255, así que rechaza 300 sin escribir ninguna regla. El texto de ese error se escribe con <2>range \"Between '{'min'}' and '{'max'}'.\"</2>.",
+      "translation": "<0>They validate.</0> A <1>u8</1> goes from 0 to 255, so it rejects 300 without any rule. The text of that error is written with <2>range \"Between '{'min'}' and '{'max'}'.\"</2>.",
       "where": "src/routes/docs/forms.fud",
       "at": 21
     },
-    "814879e6": {
-      "source": "<0>Validan.</0> Un <1>u8</1> va de 0 a 255, así que rechaza 300 sin escribir ninguna regla. El texto de ese error se escribe con <2>range \"Between '{'min'}' and '{'max'}'.\"</2>.",
+    "ce4ee8ae": {
+      "source": "<0>Deciden cómo viaja.</0> Un <1>u8</1> ocupa un byte al enviarse (<2>Enviar al servidor</2>).",
+      "translation": "<0>They decide how it travels.</0> A <1>u8</1> takes one byte when sent (<2>Submitting to the server</2>).",
       "where": "src/routes/docs/forms.fud",
       "at": 22
     },
-    "ce4ee8ae": {
-      "source": "<0>Deciden cómo viaja.</0> Un <1>u8</1> ocupa un byte al enviarse (<2>Enviar al servidor</2>).",
+    "b10c661e": {
+      "source": "Un campo sin <0>=</0> empieza vacío: <1>\"\"</1>, <2>null</2>, <3>false</3> o <4>[]</4>, según su tipo. Los ficheros tienen su página (<5>Ficheros</5>).",
+      "translation": "A field without <0>=</0> starts empty: <1>\"\"</1>, <2>null</2>, <3>false</3> or <4>[]</4>, depending on its type. Files have their own page (<5>Files</5>).",
       "where": "src/routes/docs/forms.fud",
       "at": 23
     },
-    "b10c661e": {
-      "source": "Un campo sin <0>=</0> empieza vacío: <1>\"\"</1>, <2>null</2>, <3>false</3> o <4>[]</4>, según su tipo. Los ficheros tienen su página (<5>Ficheros</5>).",
+    "8836cfba": {
+      "source": "Un grupo es un formulario dentro de otro, con sus propias reglas, como «las dos contraseñas coinciden». En la vista se enlaza a un <0><1><fieldset></1></0>:",
+      "translation": "A group is a form inside another form, with its own rules, such as \"both passwords match\". In the view, it is bound to a <0><1><fieldset></1></0>:",
       "where": "src/routes/docs/forms.fud",
       "at": 24
     },
-    "8836cfba": {
-      "source": "Un grupo es un formulario dentro de otro, con sus propias reglas, como «las dos contraseñas coinciden». En la vista se enlaza a un <0><1><fieldset></1></0>:",
+    "b12e33b9": {
+      "source": "Un campo se lee llamándolo y se escribe con <0>set</0>, como un <1>signal</1>:",
+      "translation": "You read a field by calling it and write it with <0>set</0>, like a <1>signal</1>:",
       "where": "src/routes/docs/forms.fud",
       "at": 25
     },
-    "655c5807": {
-      "source": "form userForm\n  access  group\n    password  str = \"\"\n    repeat    str = \"\"\n    summary\n      require mismatch  password == repeat  \"The passwords do not match.\"",
+    "2ad964a3": {
+      "source": "Los métodos del formulario entero empiezan por <0>$</0>, para no chocar con el nombre de ningún campo: <1>$value()</1>, <2>$valid()</2>, <3>$reset()</3>.",
+      "translation": "Methods of the whole form start with <0>$</0>, so they never clash with a field name: <1>$value()</1>, <2>$valid()</2>, <3>$reset()</3>.",
       "where": "src/routes/docs/forms.fud",
       "at": 26
     },
-    "b12e33b9": {
-      "source": "Un campo se lee llamándolo y se escribe con <0>set</0>, como un <1>signal</1>:",
+    "544d600d": {
+      "source": "<0>$set('{' … '}')</0> escribe todos los campos, y falla si falta uno.",
+      "translation": "<0>$set('{' … '}')</0> writes all the fields, and fails if one is missing.",
       "where": "src/routes/docs/forms.fud",
       "at": 27
     },
-    "f3223023": {
-      "source": "personForm.name.set(\"Ada\");\npersonForm.name();       // \"Ada\"\npersonForm.$value();     // '{' name: \"Ada\", email: \"\", age: null, active: true '}'",
+    "4d9074e7": {
+      "source": "<0>$patch('{' … '}')</0> escribe solo los que recibe.",
+      "translation": "<0>$patch('{' … '}')</0> writes only the ones it receives.",
       "where": "src/routes/docs/forms.fud",
       "at": 28
     },
-    "2ad964a3": {
-      "source": "Los métodos del formulario entero empiezan por <0>$</0>, para no chocar con el nombre de ningún campo: <1>$value()</1>, <2>$valid()</2>, <3>$reset()</3>.",
+    "df5ed118": {
+      "source": "<0>$reset()</0> vuelve a los valores iniciales y borra los errores.",
+      "translation": "<0>$reset()</0> goes back to the initial values and clears the errors.",
       "where": "src/routes/docs/forms.fud",
       "at": 29
     },
-    "544d600d": {
-      "source": "<0>$set('{' … '}')</0> escribe todos los campos, y falla si falta uno.",
+    "416905db": {
+      "source": "<0>$set</0> y <1>$patch</1> son operaciones distintas para que un objeto incompleto no vacíe en silencio los campos que faltan.",
+      "translation": "<0>$set</0> and <1>$patch</1> are separate operations so that an incomplete object does not silently empty the missing fields.",
       "where": "src/routes/docs/forms.fud",
       "at": 30
     },
-    "4d9074e7": {
-      "source": "<0>$patch('{' … '}')</0> escribe solo los que recibe.",
+    "7e73c18e": {
+      "source": "Cada campo tiene su propio estado, y cada dato se lee llamando a su función:",
+      "translation": "Each field has its own state, and you read each piece of it by calling its function:",
       "where": "src/routes/docs/forms.fud",
       "at": 31
     },
-    "df5ed118": {
-      "source": "<0>$reset()</0> vuelve a los valores iniciales y borra los errores.",
+    "d32bae18": {
+      "source": "<0>message()</0>: el texto de su error, o <1>\"\"</1>. <2>errors()</2> da el error con el código de la regla.",
+      "translation": "<0>message()</0>: the text of its error, or <1>\"\"</1>. <2>errors()</2> gives the error with the rule's code.",
       "where": "src/routes/docs/forms.fud",
       "at": 32
     },
-    "416905db": {
-      "source": "<0>$set</0> y <1>$patch</1> son operaciones distintas para que un objeto incompleto no vacíe en silencio los campos que faltan.",
+    "2c627581": {
+      "source": "<0>touched()</0>: si el usuario ya ha pasado por él.",
+      "translation": "<0>touched()</0>: whether the user has already visited it.",
       "where": "src/routes/docs/forms.fud",
       "at": 33
     },
-    "7e73c18e": {
-      "source": "Cada campo tiene su propio estado, y cada dato se lee llamando a su función:",
+    "974967a0": {
+      "source": "<0>dirty()</0>: si su valor ya no es el inicial.",
+      "translation": "<0>dirty()</0>: whether its value is no longer the initial one.",
       "where": "src/routes/docs/forms.fud",
       "at": 34
     },
-    "d32bae18": {
-      "source": "<0>message()</0>: el texto de su error, o <1>\"\"</1>. <2>errors()</2> da el error con el código de la regla.",
+    "cf9b7736": {
+      "source": "<0>valid()</0>: si cumple las reglas, sin mostrar nada (<1>Validez</1>).",
+      "translation": "<0>valid()</0>: whether it meets the rules, without showing anything (<1>Validity</1>).",
       "where": "src/routes/docs/forms.fud",
       "at": 35
     },
-    "2c627581": {
-      "source": "<0>touched()</0>: si el usuario ya ha pasado por él.",
+    "487cebde": {
+      "source": "<0>pending()</0>: si espera a una regla del servidor (<1>Reglas remotas</1>).",
+      "translation": "<0>pending()</0>: whether it is waiting for a server rule (<1>Remote rules</1>).",
       "where": "src/routes/docs/forms.fud",
       "at": 36
     },
-    "974967a0": {
-      "source": "<0>dirty()</0>: si su valor ya no es el inicial.",
+    "a0b91bf0": {
+      "source": "Un formulario no tiene DOM, así que el mismo modelo funciona en el navegador, en el servidor y en un test. El servidor valida cada envío sobre una copia nueva, para que dos peticiones no se pisen (<0>En el servidor</0>).",
+      "translation": "A form has no DOM, so the same model works in the browser, on the server and in a test. The server validates each submission on a fresh copy, so two requests do not step on each other (<0>On the server</0>).",
       "where": "src/routes/docs/forms.fud",
       "at": 37
     },
-    "cf9b7736": {
-      "source": "<0>valid()</0>: si cumple las reglas, sin mostrar nada (<1>Validez</1>).",
+    "08da1b14": {
+      "source": "Como no tiene DOM, se prueba sin navegador, con <0>fudic test</0>:",
+      "translation": "Since it has no DOM, you test it without a browser, with <0>fudic test</0>:",
       "where": "src/routes/docs/forms.fud",
       "at": 38
     },
-    "487cebde": {
-      "source": "<0>pending()</0>: si espera a una regla del servidor (<1>Reglas remotas</1>).",
+    "0babb1f5": {
+      "source": "<0>Formularios web</0>: la guía de los formularios del HTML.",
+      "translation": "<0>Web forms</0>: the guide to HTML forms.",
       "where": "src/routes/docs/forms.fud",
       "at": 39
     },
-    "a0b91bf0": {
-      "source": "Un formulario no tiene DOM, así que el mismo modelo funciona en el navegador, en el servidor y en un test. El servidor valida cada envío sobre una copia nueva, para que dos peticiones no se pisen (<0>En el servidor</0>).",
+    "92dff7bb": {
+      "source": "<0><1><fieldset></1></0>: agrupar campos con un nombre.",
+      "translation": "<0><1><fieldset></1></0>: group fields under a name.",
       "where": "src/routes/docs/forms.fud",
       "at": 40
     },
-    "08da1b14": {
-      "source": "Como no tiene DOM, se prueba sin navegador, con <0>fudic test</0>:",
+    "63a2f040": {
+      "source": "Early hints",
+      "translation": "Early hints",
       "where": "src/routes/docs/forms.fud",
       "at": 41
     },
-    "4ca0e744": {
-      "source": "import '{' expect, test '}' from \"vitest\";\nimport '{' personForm '}' from \"fudic:forms/person\";\n\ntest(\"asks for the name\", async () => '{'\n  expect(await personForm.$validate()).toBe(false);\n  personForm.name.set(\"Ada\");\n  expect(await personForm.$validate()).toBe(true);\n'}');",
+    "65c5791b": {
+      "source": "Enlazar la vista",
+      "translation": "Binding the view",
       "where": "src/routes/docs/forms.fud",
       "at": 42
-    },
-    "0babb1f5": {
-      "source": "<0>Formularios web</0>: la guía de los formularios del HTML.",
-      "where": "src/routes/docs/forms.fud",
-      "at": 43
-    },
-    "92dff7bb": {
-      "source": "<0><1><fieldset></1></0>: agrupar campos con un nombre.",
-      "where": "src/routes/docs/forms.fud",
-      "at": 44
     }
   }
 }

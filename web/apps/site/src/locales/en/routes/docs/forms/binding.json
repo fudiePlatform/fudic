@@ -2,188 +2,219 @@
   "routes/docs/forms/binding.fud": {
     "10107592": {
       "source": "<0>Si es válido</0> y el <1><form></1> tiene <2>form:=</2>, llama a la función de servidor (<3>Enviar al servidor</3>). Si no, se envía como cualquier <4><form></4>.",
+      "translation": "<0>If it is valid</0> and the <1><form></1> has <2>form:=</2>, it calls the server function (<3>Submitting to the server</3>). Otherwise, it submits like any <4><form></4>.",
       "where": "src/routes/docs/forms/binding.fud",
-      "at": 31
+      "at": 28
     },
     "40aac5b2": {
       "source": "Enlazar la vista · Fudic",
+      "translation": "Binding the view · Fudic",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 0
     },
     "c559a384": {
       "source": "control, error y summary: los tres atributos que enlazan un formulario de Fudic con su HTML, que ya sale accesible del servidor.",
+      "translation": "control, error and summary: the three attributes that bind a Fudic form to its HTML, which already leaves the server accessible.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 1
     },
     "b2d5b4b1": {
       "source": "Tres atributos enlazan un formulario de Fudic con su HTML, que ya sale accesible del servidor.",
+      "translation": "Three attributes bind a Fudic form to its HTML, which already leaves the server accessible.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 2
     },
     "8d28eae3": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 3
     },
     "9801155b": {
       "source": "Tres atributos",
+      "translation": "Three attributes",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 4
     },
     "849b0eba": {
       "source": "control",
+      "translation": "control",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 5
     },
     "e6906aab": {
       "source": "error",
+      "translation": "error",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 6
     },
     "3137224f": {
       "source": "summary",
+      "translation": "summary",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 7
     },
     "f4806999": {
       "source": "Cuándo se valida",
+      "translation": "When it validates",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 8
     },
     "52bc1bcb": {
       "source": "El envío",
+      "translation": "Submitting",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 9
     },
     "9745020d": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 10
     },
     "2b300390": {
       "source": "Enlazar la vista",
+      "translation": "Binding the view",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 11
     },
     "f045deab": {
       "source": "El formulario se declara en el <0>.fudapi</0> (<1>El formulario</1>), y la vista lo enlaza a HTML estándar con tres atributos. Tú escribes el markup, y el compilador añade lo necesario para que sea accesible desde el primer HTML que envía el servidor.",
+      "translation": "The form is declared in the <0>.fudapi</0> (<1>The form</1>), and the view binds it to standard HTML with three attributes. You write the markup, and the compiler adds what is needed for it to be accessible from the first HTML the server sends.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 12
     },
-    "2b3aa6c9": {
-      "source": "<form control=@userForm>\n  <div summary=@userForm fields></div>\n\n  <label for=\"name\">Name</label>\n  <input id=\"name\" type=\"text\" control=@userForm.name>\n  <small error=@userForm.name></small>\n\n  <button type=\"submit\">Save</button>\n</form>",
+    "4b30f2e6": {
+      "source": "<0>control</0> enlaza el formulario, un grupo o un campo.",
+      "translation": "<0>control</0> binds the form, a group or a field.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 13
     },
-    "4b30f2e6": {
-      "source": "<0>control</0> enlaza el formulario, un grupo o un campo.",
+    "e5abde57": {
+      "source": "<0>error</0> marca dónde se pinta el error de un campo.",
+      "translation": "<0>error</0> marks where a field's error renders.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 14
     },
-    "e5abde57": {
-      "source": "<0>error</0> marca dónde se pinta el error de un campo.",
+    "62cf4eb8": {
+      "source": "<0>summary</0> marca dónde se pinta la lista de errores de un formulario o un grupo.",
+      "translation": "<0>summary</0> marks where the list of errors of a form or a group renders.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 15
     },
-    "62cf4eb8": {
-      "source": "<0>summary</0> marca dónde se pinta la lista de errores de un formulario o un grupo.",
+    "eda148e4": {
+      "source": "El compilador no inventa elementos: el error va donde lo pones tú, y si no pones ninguno, no se pinta.",
+      "translation": "The compiler does not invent elements: the error goes where you put it, and if you put none, nothing renders.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 16
     },
-    "eda148e4": {
-      "source": "El compilador no inventa elementos: el error va donde lo pones tú, y si no pones ninguno, no se pinta.",
+    "cd6e768b": {
+      "source": "Enlaza en los dos sentidos: lo que escribe el usuario llega al campo, y lo que cambia el código llega al elemento. El valor que guarda depende del elemento. Un <0><input></0> de texto guarda texto, y uno <1>number</1> guarda un número o <2>null</2>. Un <3>checkbox</3> guarda un <4>bool</4>. Unos <5>radio</5> o un <6><select></6> guardan el <7>value</7> elegido, y un <8><input></8> <9>file</9> guarda el fichero (<10>Ficheros</10>).",
+      "translation": "It binds in both directions: what the user types reaches the field, and what the code changes reaches the element. The value it stores depends on the element. A text <0><input></0> stores text, and a <1>number</1> one stores a number or <2>null</2>. A <3>checkbox</3> stores a <4>bool</4>. A group of <5>radio</5> buttons or a <6><select></6> store the chosen <7>value</7>, and an <8><input></8> of type <9>file</9> stores the file (<10>Files</10>).",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 17
     },
-    "cd6e768b": {
-      "source": "Enlaza en los dos sentidos: lo que escribe el usuario llega al campo, y lo que cambia el código llega al elemento. El valor que guarda depende del elemento. Un <0><input></0> de texto guarda texto, y uno <1>number</1> guarda un número o <2>null</2>. Un <3>checkbox</3> guarda un <4>bool</4>. Unos <5>radio</5> o un <6><select></6> guardan el <7>value</7> elegido, y un <8><input></8> <9>file</9> guarda el fichero (<10>Ficheros</10>).",
+    "2069fea8": {
+      "source": "Puesto en el tag de un componente, <0>control</0> le pasa el campo, y el componente lo enlaza por dentro (<1>Controles form-associated</1>).",
+      "translation": "When put on a component's tag, <0>control</0> passes it the field, and the component binds it internally (<1>Form-associated controls</1>).",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 18
     },
-    "2069fea8": {
-      "source": "Puesto en el tag de un componente, <0>control</0> le pasa el campo, y el componente lo enlaza por dentro (<1>Controles form-associated</1>).",
+    "8fe9eacf": {
+      "source": "El compilador da un <0>id</0> al elemento del error y escribe en el campo el <1><2>aria-describedby</2></1> que apunta a él. Así, un lector de pantalla lee el error al llegar al campo:",
+      "translation": "The compiler gives the error element an <0>id</0> and writes on the field the <1><2>aria-describedby</2></1> that points to it. That way, a screen reader reads the error when it reaches the field:",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 19
     },
-    "8fe9eacf": {
-      "source": "El compilador da un <0>id</0> al elemento del error y escribe en el campo el <1><2>aria-describedby</2></1> que apunta a él. Así, un lector de pantalla lee el error al llegar al campo:",
+    "057085b1": {
+      "source": "Sin error, el elemento está vacío, y <0>:empty</0> lo oculta. Con error, el campo lleva <1>aria-invalid=\"true\"</1>, que también sirve para pintarlo en CSS.",
+      "translation": "With no error, the element is empty, and <0>:empty</0> hides it. With an error, the field carries <1>aria-invalid=\"true\"</1>, which you can also use to style it in CSS.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 20
     },
-    "cb22f8c0": {
-      "source": "<input id=\"name\" type=\"text\" aria-describedby=\"fud-e-userForm-name\">\n<small id=\"fud-e-userForm-name\"></small>",
+    "78b61d5e": {
+      "source": "Algunos errores no son de un campo, como «las contraseñas no coinciden» (<0>Validación y validez</0>). <1>summary</1> los pinta como una lista, y avisa al lector de pantalla sin mover el foco (<2>aria-live</2>).",
+      "translation": "Some errors do not belong to a field, such as \"the passwords do not match\" (<0>Validation and validity</0>). <1>summary</1> renders them as a list, and alerts the screen reader without moving the focus (<2>aria-live</2>).",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 21
     },
-    "057085b1": {
-      "source": "Sin error, el elemento está vacío, y <0>:empty</0> lo oculta. Con error, el campo lleva <1>aria-invalid=\"true\"</1>, que también sirve para pintarlo en CSS.",
+    "0d5f26f5": {
+      "source": "Con <0>fields</0>, tras un envío fallido, el resumen recibe el foco y lista también los errores de los campos, cada uno como un enlace a su campo. Es el patrón <1><2>error summary</2> del Gobierno británico</1>.",
+      "translation": "With <0>fields</0>, after a failed submission, the summary receives focus and also lists the fields' errors, each as a link to its field. It is the <1>UK Government's <2>error summary</2></1> pattern.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 22
     },
-    "78b61d5e": {
-      "source": "Algunos errores no son de un campo, como «las contraseñas no coinciden» (<0>Validación y validez</0>). <1>summary</1> los pinta como una lista, y avisa al lector de pantalla sin mover el foco (<2>aria-live</2>).",
+    "a8e5777f": {
+      "source": "Para pintar un resumen distinto, <0>$issues()</0> da lo mismo como datos: el mensaje de cada error y el enlace a su campo.",
+      "translation": "To render a different summary, <0>$issues()</0> gives the same thing as data: each error's message and the link to its field.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 23
     },
-    "0d5f26f5": {
-      "source": "Con <0>fields</0>, tras un envío fallido, el resumen recibe el foco y lista también los errores de los campos, cada uno como un enlace a su campo. Es el patrón <1><2>error summary</2> del Gobierno británico</1>.",
+    "2c9f4738": {
+      "source": "Por defecto, un campo se valida al salir de él, y después, en cada cambio. Así el error no aparece mientras el usuario escribe por primera vez, y se va en cuanto lo corrige. Se cambia con <0>validate-on</0> en el formulario, en un grupo o en un campo:",
+      "translation": "By default, a field is validated when the user leaves it, and after that on every change. This way the error does not appear while the user is typing for the first time, and it goes away as soon as they fix it. Change it with <0>validate-on</0> on the form, on a group or on a field:",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 24
     },
-    "a8e5777f": {
-      "source": "Para pintar un resumen distinto, <0>$issues()</0> da lo mismo como datos: el mensaje de cada error y el enlace a su campo.",
+    "5b8fd588": {
+      "source": "Los valores son <0>blur</0>, <1>input</1> y <2>submit</2>, y el que hay por defecto es <3>blur input</3>. Al enviar se valida siempre.",
+      "translation": "The values are <0>blur</0>, <1>input</1> and <2>submit</2>, and the default is <3>blur input</3>. Submitting always validates.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 25
     },
-    "2c9f4738": {
-      "source": "Por defecto, un campo se valida al salir de él, y después, en cada cambio. Así el error no aparece mientras el usuario escribe por primera vez, y se va en cuanto lo corrige. Se cambia con <0>validate-on</0> en el formulario, en un grupo o en un campo:",
+    "ec8f6159": {
+      "source": "Al enviar, el formulario valida todos los campos:",
+      "translation": "On submit, the form validates all the fields:",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 26
     },
-    "19b2be0a": {
-      "source": "form signup\n  validate-on submit\n  alias  str = \"\"\n    required",
+    "04a0fa4a": {
+      "source": "<0>Si hay errores</0>, no se envía. Se muestran todos, y el foco va al resumen o al primer campo que falla.",
+      "translation": "<0>If there are errors</0>, it is not submitted. All of them are shown, and the focus goes to the summary or to the first field that fails.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 27
     },
-    "5b8fd588": {
-      "source": "Los valores son <0>blur</0>, <1>input</1> y <2>submit</2>, y el que hay por defecto es <3>blur input</3>. Al enviar se valida siempre.",
-      "where": "src/routes/docs/forms/binding.fud",
-      "at": 28
-    },
-    "ec8f6159": {
-      "source": "Al enviar, el formulario valida todos los campos:",
+    "9bf06629": {
+      "source": "El compilador pone <0>novalidate</0> en el <1><form></1>, para que la validación del navegador no se adelante a la tuya.",
+      "translation": "The compiler puts <0>novalidate</0> on the <1><form></1>, so the browser's validation does not jump ahead of yours.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 29
     },
-    "04a0fa4a": {
-      "source": "<0>Si hay errores</0>, no se envía. Se muestran todos, y el foco va al resumen o al primer campo que falla.",
+    "498f40ba": {
+      "source": "Todo esto sale ya en el HTML del servidor: los <0>id</0>, los <1>aria-describedby</1> y los errores que el servidor conoce. El formulario es accesible antes de cargar JavaScript.",
+      "translation": "All of this is already in the server's HTML: the <0>id</0> values, the <1>aria-describedby</1> attributes and the errors the server knows about. The form is accessible before any JavaScript loads.",
       "where": "src/routes/docs/forms/binding.fud",
       "at": 30
     },
-    "9bf06629": {
-      "source": "El compilador pone <0>novalidate</0> en el <1><form></1>, para que la validación del navegador no se adelante a la tuya.",
-      "where": "src/routes/docs/forms/binding.fud",
-      "at": 32
-    },
-    "498f40ba": {
-      "source": "Todo esto sale ya en el HTML del servidor: los <0>id</0>, los <1>aria-describedby</1> y los errores que el servidor conoce. El formulario es accesible antes de cargar JavaScript.",
-      "where": "src/routes/docs/forms/binding.fud",
-      "at": 33
-    },
     "a984f06f": {
       "source": "<0><1><label></1></0> y su atributo <2>for</2>.",
+      "translation": "<0><1><label></1></0> and its <2>for</2> attribute.",
       "where": "src/routes/docs/forms/binding.fud",
-      "at": 34
+      "at": 31
     },
     "2de5e22b": {
       "source": "<0><1>aria-invalid</1></0>: el campo que no cumple sus reglas.",
+      "translation": "<0><1>aria-invalid</1></0>: the field that does not meet its rules.",
       "where": "src/routes/docs/forms/binding.fud",
-      "at": 35
+      "at": 32
     },
     "c870a26c": {
       "source": "<0>Regiones vivas</0>: cómo se anuncia un error sin mover el foco.",
+      "translation": "<0>Live regions</0>: how an error is announced without moving the focus.",
       "where": "src/routes/docs/forms/binding.fud",
-      "at": 36
+      "at": 33
+    },
+    "a01b7a34": {
+      "source": "El formulario",
+      "translation": "The form",
+      "where": "src/routes/docs/forms/binding.fud",
+      "at": 34
+    },
+    "93c176a0": {
+      "source": "Validación y validez",
+      "translation": "Validation and validity",
+      "where": "src/routes/docs/forms/binding.fud",
+      "at": 35
     }
   }
 }

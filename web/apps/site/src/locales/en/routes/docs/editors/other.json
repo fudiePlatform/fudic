@@ -2,121 +2,145 @@
   "routes/docs/editors/other.fud": {
     "def1f5bd": {
       "source": "Otros editores · Fudic",
+      "translation": "Other editors · Fudic",
       "where": "src/routes/docs/editors/other.fud",
       "at": 0
     },
     "ec962925": {
       "source": "Todo el IntelliSense de Fudic vive en un language server estándar: fudic-language-server --stdio funciona en Neovim y en cualquier editor con cliente LSP.",
+      "translation": "All of Fudic's IntelliSense lives in a standard language server: fudic-language-server --stdio works in Neovim and in any editor with an LSP client.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 1
     },
     "fa612957": {
       "source": "El language server de Fudic, en cualquier editor con cliente LSP.",
+      "translation": "Fudic's language server, in any editor with an LSP client.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 2
     },
     "23a5bc8d": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/editors/other.fud",
       "at": 3
     },
     "8fb39276": {
       "source": "Un language server estándar",
+      "translation": "A standard language server",
       "where": "src/routes/docs/editors/other.fud",
       "at": 4
     },
     "6fa98c3c": {
       "source": "Arrancarlo",
+      "translation": "Starting it",
       "where": "src/routes/docs/editors/other.fud",
       "at": 5
     },
     "fdd32f32": {
       "source": "Neovim",
+      "translation": "Neovim",
       "where": "src/routes/docs/editors/other.fud",
       "at": 6
     },
     "7329cc32": {
       "source": "Lo que solo tiene VS Code",
+      "translation": "What only VS Code has",
       "where": "src/routes/docs/editors/other.fud",
       "at": 7
     },
     "5bd8b762": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/editors/other.fud",
       "at": 8
     },
     "a7f57b9d": {
       "source": "Otros editores",
+      "translation": "Other editors",
       "where": "src/routes/docs/editors/other.fud",
       "at": 9
     },
     "3a2e2339": {
       "source": "Todo el IntelliSense de Fudic vive en un language server, no en la extensión de VS Code. Habla el protocolo estándar de los editores, así que funciona en cualquiera que tenga un cliente LSP.",
+      "translation": "All of Fudic's IntelliSense lives in a language server, not in the VS Code extension. It speaks the standard editor protocol, so it works in any editor that has an LSP client.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 10
     },
     "44d67b76": {
       "source": "El <0>Language Server Protocol</0> (LSP) es el estándar con el que un editor le pide a un programa aparte el completado, la ayuda, los errores o el formato de un lenguaje. Neovim, Helix, Emacs y Sublime Text tienen cliente.",
+      "translation": "The <0>Language Server Protocol</0> (LSP) is the standard an editor uses to ask a separate program for a language's completion, help, errors or formatting. Neovim, Helix, Emacs and Sublime Text all have a client.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 11
     },
     "4ad7a77d": {
       "source": "El de Fudic, <0>@fudic/language-server</0>, responde por los <1>.fud</1>, los <2>.fudapi</2>, los <3>.fudspec</3>, los <4>.headers</4> y <5>fudic.json</5>: lo mismo que cuenta <6>Escribir con el editor</6>.",
+      "translation": "Fudic's server, <0>@fudic/language-server</0>, handles <1>.fud</1>, <2>.fudapi</2>, <3>.fudspec</3> and <4>.headers</4> files and <5>fudic.json</5>: the same features <6>Writing with the editor</6> describes.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 12
     },
-    "96fb3f2c": {
-      "source": "pnpm add -D @fudic/language-server\nfudic-language-server --stdio",
+    "3694e1f1": {
+      "source": "El editor lo arranca y le habla por la entrada y la salida estándar. También admite <0>--node-ipc</0> y <1>--socket=<puerto></1>.",
+      "translation": "The editor starts it and talks to it over standard input and output. It also supports <0>--node-ipc</0> and <1>--socket=<port></1>.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 13
     },
-    "3694e1f1": {
-      "source": "El editor lo arranca y le habla por la entrada y la salida estándar. También admite <0>--node-ipc</0> y <1>--socket=<puerto></1>.",
+    "10eb66f6": {
+      "source": "Al iniciarse, el editor le pasa la ruta absoluta del TypeScript del proyecto en <0>typescript.tsdk</0>, para que compruebe los tipos con la misma versión que el build. Sin ella usa el TypeScript que trae el paquete.",
+      "translation": "On startup, the editor passes it the absolute path of the project's TypeScript in <0>typescript.tsdk</0>, so it checks types with the same version as the build. Without it, the server falls back to the TypeScript bundled with the package.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 14
     },
-    "10eb66f6": {
-      "source": "Al iniciarse, el editor le pasa la ruta absoluta del TypeScript del proyecto en <0>typescript.tsdk</0>, para que compruebe los tipos con la misma versión que el build. Sin ella usa el TypeScript que trae el paquete.",
+    "f2da988f": {
+      "source": "Con Neovim 0.11 o posterior:",
+      "translation": "With Neovim 0.11 or later:",
       "where": "src/routes/docs/editors/other.fud",
       "at": 15
     },
-    "f2da988f": {
-      "source": "Con Neovim 0.11 o posterior:",
+    "15a1b10b": {
+      "source": "En otro editor es lo mismo: la orden, los tipos de fichero y el <0>tsdk</0>.",
+      "translation": "In another editor it is the same: the command, the file types and the <0>tsdk</0>.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 16
     },
-    "952da2db": {
-      "source": "vim.filetype.add('{' extension = '{' fud = \"fudic\", fudapi = \"fudapi\", fudspec = \"fudspec\" '}' '}')\n\nvim.lsp.config(\"fudic\", '{'\n  cmd = '{' \"fudic-language-server\", \"--stdio\" '}',\n  filetypes = '{' \"fudic\", \"fudapi\", \"fudspec\" '}',\n  root_markers = '{' \"fudic.json\", \"package.json\" '}',\n  before_init = function(params, config)\n    params.initializationOptions = '{'\n      typescript = '{' tsdk = config.root_dir .. \"/node_modules/typescript/lib\" '}',\n    '}'\n  end,\n'}')\nvim.lsp.enable(\"fudic\")",
+    "3cce85aa": {
+      "source": "<0>El workbench</0>, que abre una vista al lado del editor (<1>El workbench</1>). Fuera de VS Code, los criterios se ejecutan con <2>fudic spec</2>.",
+      "translation": "<0>The workbench</0>, which opens a view next to the editor (<1>The workbench</1>). Outside VS Code, criteria run with <2>fudic spec</2>.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 17
     },
-    "15a1b10b": {
-      "source": "En otro editor es lo mismo: la orden, los tipos de fichero y el <0>tsdk</0>.",
+    "8e29dd23": {
+      "source": "<0>Las órdenes de los enlaces del <1>.fudapi</1></0>, como ver los tipos generados. En otros editores los enlaces también salen, pero las órdenes que lanzan son de la extensión.",
+      "translation": "<0>The commands behind the <1>.fudapi</1> links</0>, such as viewing the generated types. In other editors the links appear too, but the commands they trigger belong to the extension.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 18
     },
-    "3cce85aa": {
-      "source": "<0>El workbench</0>, que abre una vista al lado del editor (<1>El workbench</1>). Fuera de VS Code, los criterios se ejecutan con <2>fudic spec</2>.",
+    "93931c14": {
+      "source": "<0>El coloreado del fichero recién abierto</0>, antes de que responda el servidor, y la barra de estado.",
+      "translation": "<0>Highlighting of a freshly opened file</0>, before the server responds, and the status bar.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 19
     },
-    "8e29dd23": {
-      "source": "<0>Las órdenes de los enlaces del <1>.fudapi</1></0>, como ver los tipos generados. En otros editores los enlaces también salen, pero las órdenes que lanzan son de la extensión.",
+    "49c1c847": {
+      "source": "<0><1><template></1></0>: con <2>shadowrootmode</2>, el elemento con el que empieza cada componente, y el que lee el servidor.",
+      "translation": "<0><1><template></1></0>: with <2>shadowrootmode</2>, the element every component starts with, and the one the server reads.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 20
     },
-    "93931c14": {
-      "source": "<0>El coloreado del fichero recién abierto</0>, antes de que responda el servidor, y la barra de estado.",
+    "7a84699d": {
+      "source": "<0>Módulos de JavaScript</0>: lo que el servidor le enseña a TypeScript de cada <1>.fud</1>.",
+      "translation": "<0>JavaScript modules</0>: what the server shows TypeScript for each <1>.fud</1>.",
       "where": "src/routes/docs/editors/other.fud",
       "at": 21
     },
-    "49c1c847": {
-      "source": "<0><1><template></1></0>: con <2>shadowrootmode</2>, el elemento con el que empieza cada componente, y el que lee el servidor.",
+    "b44ec124": {
+      "source": "Snippets, órdenes y ajustes",
+      "translation": "Snippets, commands and settings",
       "where": "src/routes/docs/editors/other.fud",
       "at": 22
     },
-    "7a84699d": {
-      "source": "<0>Módulos de JavaScript</0>: lo que el servidor le enseña a TypeScript de cada <1>.fud</1>.",
+    "254c5dd2": {
+      "source": "La CLI",
+      "translation": "The CLI",
       "where": "src/routes/docs/editors/other.fud",
       "at": 23
     }

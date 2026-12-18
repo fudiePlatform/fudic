@@ -1,0 +1,214 @@
+{
+  "routes/server-functions.fud": {
+    "818f2aea": {
+      "source": "Funciones de servidor · Tutoriales de Fudic",
+      "translation": "Funciones de servidor · Tutoriales de Fudic",
+      "where": "src/routes/server-functions.fud",
+      "at": 0
+    },
+    "bd293c88": {
+      "source": "Declara una función de servidor de Fudic en el .fudapi, impleméntala con handle, llámala desde un clic como una función más y recoge su error con su status.",
+      "translation": "Declara una función de servidor de Fudic en el .fudapi, impleméntala con handle, llámala desde un clic como una función más y recoge su error con su status.",
+      "where": "src/routes/server-functions.fud",
+      "at": 1
+    },
+    "eff1cebd": {
+      "source": "Declarar, implementar y llamar a una función de servidor desde el navegador.",
+      "translation": "Declarar, implementar y llamar a una función de servidor desde el navegador.",
+      "where": "src/routes/server-functions.fud",
+      "at": 2
+    },
+    "7e44b9b5": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/server-functions.fud",
+      "at": 3
+    },
+    "285c0a5a": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/server-functions.fud",
+      "at": 4
+    },
+    "01743dc5": {
+      "source": "1. Crea la app y su contrato",
+      "translation": "1. Crea la app y su contrato",
+      "where": "src/routes/server-functions.fud",
+      "at": 5
+    },
+    "72516fa2": {
+      "source": "2. Declara e implementa la función",
+      "translation": "2. Declara e implementa la función",
+      "where": "src/routes/server-functions.fud",
+      "at": 6
+    },
+    "d1913ae4": {
+      "source": "3. Llámala desde un clic",
+      "translation": "3. Llámala desde un clic",
+      "where": "src/routes/server-functions.fud",
+      "at": 7
+    },
+    "4ed8b6ab": {
+      "source": "4. Cuando falla",
+      "translation": "4. Cuando falla",
+      "where": "src/routes/server-functions.fud",
+      "at": 8
+    },
+    "0ad6aa95": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/server-functions.fud",
+      "at": 9
+    },
+    "654fd324": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/server-functions.fud",
+      "at": 10
+    },
+    "0b52de64": {
+      "source": "Servidor",
+      "translation": "Servidor",
+      "where": "src/routes/server-functions.fud",
+      "at": 11
+    },
+    "e47c026b": {
+      "source": "Funciones de servidor",
+      "translation": "Funciones de servidor",
+      "where": "src/routes/server-functions.fud",
+      "at": 12
+    },
+    "4cc39842": {
+      "source": "Escribes una función que se ejecuta en el servidor y la llamas desde un botón de la página como si fuera tuya, sin escribir ningún <0>fetch</0>.",
+      "translation": "Escribes una función que se ejecuta en el servidor y la llamas desde un botón de la página como si fuera tuya, sin escribir ningún <0>fetch</0>.",
+      "where": "src/routes/server-functions.fud",
+      "at": 13
+    },
+    "2fb20f4c": {
+      "source": "Declarar una función de servidor en el <0>.fudapi</0>, con sus argumentos y lo que devuelve.",
+      "translation": "Declarar una función de servidor en el <0>.fudapi</0>, con sus argumentos y lo que devuelve.",
+      "where": "src/routes/server-functions.fud",
+      "at": 14
+    },
+    "a391a710": {
+      "source": "Implementarla en <0>src/server</0> con <1>handle</1>.",
+      "translation": "Implementarla en <0>src/server</0> con <1>handle</1>.",
+      "where": "src/routes/server-functions.fud",
+      "at": 15
+    },
+    "6daa57c6": {
+      "source": "Llamarla desde el navegador con <0>await</0>, y recoger su error con su status.",
+      "translation": "Llamarla desde el navegador con <0>await</0>, y recoger su error con su status.",
+      "where": "src/routes/server-functions.fud",
+      "at": 16
+    },
+    "5368e157": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Usa un signal para pintar la respuesta: si no los conoces, empieza por <0>Un contador con signals</0>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Usa un signal para pintar la respuesta: si no los conoces, empieza por <0>Un contador con signals</0>.",
+      "where": "src/routes/server-functions.fud",
+      "at": 17
+    },
+    "b714699e": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su servidor: el contrato (<2>index.fudapi</2>), el código que lo cumple (<3>src/server/routes/index.ts</3>) y el <4><link rel=\"server\"></4> que los enlaza desde la página. Añade además <5>@fudic/http</5> al proyecto y lo instala.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>fudic g api</1> le da su servidor: el contrato (<2>index.fudapi</2>), el código que lo cumple (<3>src/server/routes/index.ts</3>) y el <4><link rel=\"server\"></4> que los enlaza desde la página. Añade además <5>@fudic/http</5> al proyecto y lo instala.",
+      "where": "src/routes/server-functions.fud",
+      "at": 18
+    },
+    "07307084": {
+      "source": "El contrato dice qué funciones tiene la página: su verbo HTTP, su nombre, sus argumentos con su tipo y, tras <0>-></0>, lo que devuelve. Cambia todo el fichero por una función que saluda:",
+      "translation": "El contrato dice qué funciones tiene la página: su verbo HTTP, su nombre, sus argumentos con su tipo y, tras <0>-></0>, lo que devuelve. Cambia todo el fichero por una función que saluda:",
+      "where": "src/routes/server-functions.fud",
+      "at": 19
+    },
+    "ebe603a4": {
+      "source": "<0>get</0> porque solo lee, como en HTTP. Impleméntala en el servidor con <1>handle</1>, que recibe un <2>ctx</2> con los argumentos en <3>ctx.args</3>, ya con su tipo:",
+      "translation": "<0>get</0> porque solo lee, como en HTTP. Impleméntala en el servidor con <1>handle</1>, que recibe un <2>ctx</2> con los argumentos en <3>ctx.args</3>, ya con su tipo:",
+      "where": "src/routes/server-functions.fud",
+      "at": 20
+    },
+    "55e6c0f6": {
+      "source": "<0>fudic:routes/index</0> es el contrato convertido en módulo: exporta una pieza por cada declaración. Este fichero solo se ejecuta en el servidor y nunca llega al navegador, así que aquí irían la base de datos o los secretos.",
+      "translation": "<0>fudic:routes/index</0> es el contrato convertido en módulo: exporta una pieza por cada declaración. Este fichero solo se ejecuta en el servidor y nunca llega al navegador, así que aquí irían la base de datos o los secretos.",
+      "where": "src/routes/server-functions.fud",
+      "at": 21
+    },
+    "e84ec0a5": {
+      "source": "La página llama a <0>greet</0> por su nombre, sin importarla: la trae el <1><link rel=\"server\"></1>. Recibe un objeto con los argumentos y devuelve una promesa con la respuesta:",
+      "translation": "La página llama a <0>greet</0> por su nombre, sin importarla: la trae el <1><link rel=\"server\"></1>. Recibe un objeto con los argumentos y devuelve una promesa con la respuesta:",
+      "where": "src/routes/server-functions.fud",
+      "at": 22
+    },
+    "151b4351": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1>, escribe «Ana» y pulsa <2>Greet</2>: debajo sale «Hello, Ana!». En la pestaña Red de las herramientas del navegador verás la petición que ha hecho Fudic por ti: un <3>GET</3> a <4>/_fudic/fn/routes/index/greet?name=Ana</4>, que responde <5>200</5> con <6>application/fud+bin</6>.",
+      "translation": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1>, escribe «Ana» y pulsa <2>Greet</2>: debajo sale «Hello, Ana!». En la pestaña Red de las herramientas del navegador verás la petición que ha hecho Fudic por ti: un <3>GET</3> a <4>/_fudic/fn/routes/index/greet?name=Ana</4>, que responde <5>200</5> con <6>application/fud+bin</6>.",
+      "where": "src/routes/server-functions.fud",
+      "at": 23
+    },
+    "6daa3e06": {
+      "source": "Como es un <0>get</0>, el argumento viaja en la URL. La respuesta llega en <1>fud-bin</1>, el formato binario de Fudic: solo los valores, sin los nombres de los campos, porque el navegador y el servidor ya conocen el contrato.",
+      "translation": "Como es un <0>get</0>, el argumento viaja en la URL. La respuesta llega en <1>fud-bin</1>, el formato binario de Fudic: solo los valores, sin los nombres de los campos, porque el navegador y el servidor ya conocen el contrato.",
+      "where": "src/routes/server-functions.fud",
+      "at": 24
+    },
+    "1ab63c95": {
+      "source": "La llamada está tipada por ese contrato. Escribe <0>user</0> en vez de <1>name</1> y guarda:",
+      "translation": "La llamada está tipada por ese contrato. Escribe <0>user</0> en vez de <1>name</1> y guarda:",
+      "where": "src/routes/server-functions.fud",
+      "at": 25
+    },
+    "242254fc": {
+      "source": "El editor lo subraya igual. Vuelve a escribir <0>name</0>.",
+      "translation": "El editor lo subraya igual. Vuelve a escribir <0>name</0>.",
+      "where": "src/routes/server-functions.fud",
+      "at": 26
+    },
+    "ba91af91": {
+      "source": "Un handler falla lanzando un error de <0>@fudic/http</0>, con el status que le corresponde. Rechaza un nombre vacío con <1>badRequest</1>, un <2>400</2>:",
+      "translation": "Un handler falla lanzando un error de <0>@fudic/http</0>, con el status que le corresponde. Rechaza un nombre vacío con <1>badRequest</1>, un <2>400</2>:",
+      "where": "src/routes/server-functions.fud",
+      "at": 27
+    },
+    "5ed09f80": {
+      "source": "Recarga y pulsa <0>Greet</0> con el campo vacío. La petición responde <1>400</1> y la página no cambia: el <2>await</2> lanza el error, nadie lo recoge y solo lo ves en la terminal:",
+      "translation": "Recarga y pulsa <0>Greet</0> con el campo vacío. La petición responde <1>400</1> y la página no cambia: el <2>await</2> lanza el error, nadie lo recoge y solo lo ves en la terminal:",
+      "where": "src/routes/server-functions.fud",
+      "at": 28
+    },
+    "28fa0ce2": {
+      "source": "En el navegador, el <0>await</0> lanza el mismo error que el handler: un <1>HttpError</1>, con su <2>status</2> y su mensaje. Recógelo con un <3>try</3>:",
+      "translation": "En el navegador, el <0>await</0> lanza el mismo error que el handler: un <1>HttpError</1>, con su <2>status</2> y su mensaje. Recógelo con un <3>try</3>:",
+      "where": "src/routes/server-functions.fud",
+      "at": 29
+    },
+    "9db34abd": {
+      "source": "Pulsa otra vez con el campo vacío: sale «400: Write a name.». Con «Ana», «Hello, Ana!». Funciona igual tras <0>npx fudic build</0> y <1>npx fudic preview</1>. Un error cualquiera, que no sea de <2>@fudic/http</2>, llega como un <3>500</3>, y su mensaje solo en desarrollo.",
+      "translation": "Pulsa otra vez con el campo vacío: sale «400: Write a name.». Con «Ana», «Hello, Ana!». Funciona igual tras <0>npx fudic build</0> y <1>npx fudic preview</1>. Un error cualquiera, que no sea de <2>@fudic/http</2>, llega como un <3>500</3>, y su mensaje solo en desarrollo.",
+      "where": "src/routes/server-functions.fud",
+      "at": 30
+    },
+    "8554f6bf": {
+      "source": "Un <0>try</0> por llamada se hace largo en cuanto la página quiere enseñar también que la llamada está en marcha. Eso lo resuelve <1>task</1>, en <2>El estado de una llamada con task</2>. Todo lo que admite una función (el <3>ctx</3>, otros verbos, cómo viaja) está en <4>Funciones de servidor</4>, y el contrato entero, en <5>El contrato .fudapi</5>.",
+      "translation": "Un <0>try</0> por llamada se hace largo en cuanto la página quiere enseñar también que la llamada está en marcha. Eso lo resuelve <1>task</1>, en <2>El estado de una llamada con task</2>. Todo lo que admite una función (el <3>ctx</3>, otros verbos, cómo viaja) está en <4>Funciones de servidor</4>, y el contrato entero, en <5>El contrato .fudapi</5>.",
+      "where": "src/routes/server-functions.fud",
+      "at": 31
+    },
+    "6f75d8de": {
+      "source": "El proyecto terminado está en <0>la solución de Funciones de servidor, en GitHub</0>. Compara tu <1>index.fudapi</1>, tu <2>src/server/routes/index.ts</2> y tu <3>index.fud</3> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Funciones de servidor, en GitHub</0>. Compara tu <1>index.fudapi</1>, tu <2>src/server/routes/index.ts</2> y tu <3>index.fud</3> con los suyos.",
+      "where": "src/routes/server-functions.fud",
+      "at": 32
+    },
+    "6b725a24": {
+      "source": "Reglas y patrones propios",
+      "translation": "Reglas y patrones propios",
+      "where": "src/routes/server-functions.fud",
+      "at": 33
+    },
+    "c30dc96e": {
+      "source": "El estado de una llamada con task",
+      "translation": "El estado de una llamada con task",
+      "where": "src/routes/server-functions.fud",
+      "at": 34
+    }
+  }
+}

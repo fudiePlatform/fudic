@@ -1,0 +1,238 @@
+{
+  "routes/editor.fud": {
+    "18638971": {
+      "source": "Guarda. La extensión da formato al fichero al guardar, con el mismo formateador que la CLI. Desde la terminal se hace así:",
+      "translation": "Guarda. La extensión da formato al fichero al guardar, con el mismo formateador que la CLI. Desde la terminal se hace así:",
+      "where": "src/routes/editor.fud",
+      "at": 33
+    },
+    "67353001": {
+      "source": "La extensión se activa sola en cuanto el proyecto tiene un <0>.fud</0>. Cursor, Antigravity, Windsurf y VSCodium la instalan desde Open VSX. Lo cuenta <1>Instalarla</1>.",
+      "translation": "La extensión se activa sola en cuanto el proyecto tiene un <0>.fud</0>. Cursor, Antigravity, Windsurf y VSCodium la instalan desde Open VSX. Lo cuenta <1>Instalarla</1>.",
+      "where": "src/routes/editor.fud",
+      "at": 22
+    },
+    "70984878": {
+      "source": "El layout también cambia, aunque no lo hayas tocado: <0>fudic new</0> lo escribe con una línea más larga de lo que admite el formateador. La página queda así:",
+      "translation": "El layout también cambia, aunque no lo hayas tocado: <0>fudic new</0> lo escribe con una línea más larga de lo que admite el formateador. La página queda así:",
+      "where": "src/routes/editor.fud",
+      "at": 34
+    },
+    "7332f70f": {
+      "source": "El editor a tu favor · Tutoriales de Fudic",
+      "translation": "El editor a tu favor · Tutoriales de Fudic",
+      "where": "src/routes/editor.fud",
+      "at": 0
+    },
+    "8b058e03": {
+      "source": "Instala la extensión de Fudic para VS Code, mira un error mientras escribes, arréglalo con la bombilla, lee qué significa su código y da formato a un .fud.",
+      "translation": "Instala la extensión de Fudic para VS Code, mira un error mientras escribes, arréglalo con la bombilla, lee qué significa su código y da formato a un .fud.",
+      "where": "src/routes/editor.fud",
+      "at": 1
+    },
+    "53336f15": {
+      "source": "Un error mientras escribes, su arreglo con la bombilla, su explicación y el formato de un .fud.",
+      "translation": "Un error mientras escribes, su arreglo con la bombilla, su explicación y el formato de un .fud.",
+      "where": "src/routes/editor.fud",
+      "at": 2
+    },
+    "57e85d84": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/editor.fud",
+      "at": 3
+    },
+    "c9e1e4e0": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/editor.fud",
+      "at": 4
+    },
+    "55b11909": {
+      "source": "1. Instala la extensión",
+      "translation": "1. Instala la extensión",
+      "where": "src/routes/editor.fud",
+      "at": 5
+    },
+    "b48391a5": {
+      "source": "2. Provoca un error",
+      "translation": "2. Provoca un error",
+      "where": "src/routes/editor.fud",
+      "at": 6
+    },
+    "c47fa2df": {
+      "source": "3. Arréglalo con la bombilla",
+      "translation": "3. Arréglalo con la bombilla",
+      "where": "src/routes/editor.fud",
+      "at": 7
+    },
+    "3e2fbf1d": {
+      "source": "4. Lee qué significa",
+      "translation": "4. Lee qué significa",
+      "where": "src/routes/editor.fud",
+      "at": 8
+    },
+    "5d6c3478": {
+      "source": "5. Dale formato",
+      "translation": "5. Dale formato",
+      "where": "src/routes/editor.fud",
+      "at": 9
+    },
+    "edbc7463": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/editor.fud",
+      "at": 10
+    },
+    "092137cc": {
+      "source": "Principiante",
+      "translation": "Principiante",
+      "where": "src/routes/editor.fud",
+      "at": 11
+    },
+    "d754c541": {
+      "source": "Primeros pasos",
+      "translation": "Primeros pasos",
+      "where": "src/routes/editor.fud",
+      "at": 12
+    },
+    "a4558f69": {
+      "source": "El editor a tu favor",
+      "translation": "El editor a tu favor",
+      "where": "src/routes/editor.fud",
+      "at": 13
+    },
+    "e2f57b5d": {
+      "source": "Instalas la extensión de Fudic, cometes un error a propósito, lo arreglas con la bombilla y dejas que el editor dé formato al fichero.",
+      "translation": "Instalas la extensión de Fudic, cometes un error a propósito, lo arreglas con la bombilla y dejas que el editor dé formato al fichero.",
+      "where": "src/routes/editor.fud",
+      "at": 14
+    },
+    "c51e1901": {
+      "source": "Instalar la extensión de Fudic en VS Code.",
+      "translation": "Instalar la extensión de Fudic en VS Code.",
+      "where": "src/routes/editor.fud",
+      "at": 15
+    },
+    "dadb8b11": {
+      "source": "Ver un error mientras escribes y arreglarlo con la bombilla.",
+      "translation": "Ver un error mientras escribes y arreglarlo con la bombilla.",
+      "where": "src/routes/editor.fud",
+      "at": 16
+    },
+    "39cebc08": {
+      "source": "Leer qué significa un código <0>FUDnnnn</0> sin salir del editor.",
+      "translation": "Leer qué significa un código <0>FUDnnnn</0> sin salir del editor.",
+      "where": "src/routes/editor.fud",
+      "at": 17
+    },
+    "1ddf1bef": {
+      "source": "Dar formato a un <0>.fud</0>.",
+      "translation": "Dar formato a un <0>.fud</0>.",
+      "where": "src/routes/editor.fud",
+      "at": 18
+    },
+    "3a520375": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y VS Code, o un editor compatible como Cursor o Antigravity.",
+      "translation": "Necesitas Node.js 22.12 o posterior, pnpm y VS Code, o un editor compatible como Cursor o Antigravity.",
+      "where": "src/routes/editor.fud",
+      "at": 19
+    },
+    "0b79546c": {
+      "source": "Crea la app y ábrela en VS Code. Con <0>--bare</0>, su página de inicio trae solo su título, «Home», en vez de la página de bienvenida:",
+      "translation": "Crea la app y ábrela en VS Code. Con <0>--bare</0>, su página de inicio trae solo su título, «Home», en vez de la página de bienvenida:",
+      "where": "src/routes/editor.fud",
+      "at": 20
+    },
+    "e68ca5b9": {
+      "source": "Abre la paleta rápida con Ctrl+P y escribe:",
+      "translation": "Abre la paleta rápida con Ctrl+P y escribe:",
+      "where": "src/routes/editor.fud",
+      "at": 21
+    },
+    "e301e0fe": {
+      "source": "Crea un componente, esta vez sin enlazarlo desde ninguna página:",
+      "translation": "Crea un componente, esta vez sin enlazarlo desde ninguna página:",
+      "where": "src/routes/editor.fud",
+      "at": 23
+    },
+    "68300f0f": {
+      "source": "Ahora úsalo en la página de inicio, sin declararlo. Añade el tag al final:",
+      "translation": "Ahora úsalo en la página de inicio, sin declararlo. Añade el tag al final:",
+      "where": "src/routes/editor.fud",
+      "at": 24
+    },
+    "918c0ed7": {
+      "source": "El editor subraya <0><myapp-card></0> en rojo. Pasa el ratón por encima y verás el error, con su código, <1>FUD0191</1>:",
+      "translation": "El editor subraya <0><myapp-card></0> en rojo. Pasa el ratón por encima y verás el error, con su código, <1>FUD0191</1>:",
+      "where": "src/routes/editor.fud",
+      "at": 25
+    },
+    "12d712c9": {
+      "source": "Es el mismo error que daría <0>fudic dev</0> en la terminal. El editor lo enseña mientras escribes, sin esperar al build.",
+      "translation": "Es el mismo error que daría <0>fudic dev</0> en la terminal. El editor lo enseña mientras escribes, sin esperar al build.",
+      "where": "src/routes/editor.fud",
+      "at": 26
+    },
+    "e72af87b": {
+      "source": "Con el cursor sobre el tag, pulsa Ctrl+. para abrir la bombilla. Ofrece dos acciones:",
+      "translation": "Con el cursor sobre el tag, pulsa Ctrl+. para abrir la bombilla. Ofrece dos acciones:",
+      "where": "src/routes/editor.fud",
+      "at": 27
+    },
+    "a99f02eb": {
+      "source": "Elige <0>Add <link rel=\"component\"> for <myapp-card></0>. El editor escribe la línea que faltaba, justo después del layout, y el subrayado desaparece:",
+      "translation": "Elige <0>Add <link rel=\"component\"> for <myapp-card></0>. El editor escribe la línea que faltaba, justo después del layout, y el subrayado desaparece:",
+      "where": "src/routes/editor.fud",
+      "at": 28
+    },
+    "af5493b4": {
+      "source": "La bombilla solo aparece cuando el arreglo es seguro. Otros arreglos que ofrece están en <0>La bombilla</0>.",
+      "translation": "La bombilla solo aparece cuando el arreglo es seguro. Otros arreglos que ofrece están en <0>La bombilla</0>.",
+      "where": "src/routes/editor.fud",
+      "at": 29
+    },
+    "d5d45052": {
+      "source": "Cada error lleva un código. La otra acción de la bombilla, <0>Explain FUD0191</0>, abre su explicación en el propio editor: qué significa y cómo se arregla. Es la misma que tiene en la web, <1>la página de FUD0191</1>.",
+      "translation": "Cada error lleva un código. La otra acción de la bombilla, <0>Explain FUD0191</0>, abre su explicación en el propio editor: qué significa y cómo se arregla. Es la misma que tiene en la web, <1>la página de FUD0191</1>.",
+      "where": "src/routes/editor.fud",
+      "at": 30
+    },
+    "c85eafec": {
+      "source": "Todos los códigos están en <0>Diagnósticos</0>.",
+      "translation": "Todos los códigos están en <0>Diagnósticos</0>.",
+      "where": "src/routes/editor.fud",
+      "at": 31
+    },
+    "9dc9263e": {
+      "source": "Desordena la página a propósito: sangrías mal puestas y una lista torcida.",
+      "translation": "Desordena la página a propósito: sangrías mal puestas y una lista torcida.",
+      "where": "src/routes/editor.fud",
+      "at": 32
+    },
+    "c415f9ba": {
+      "source": "Las opciones del formateador, y cómo usarlo en la integración continua, están en <0>El formateador</0>.",
+      "translation": "Las opciones del formateador, y cómo usarlo en la integración continua, están en <0>El formateador</0>.",
+      "where": "src/routes/editor.fud",
+      "at": 35
+    },
+    "fce494b2": {
+      "source": "El proyecto terminado está en <0>la solución de El editor a tu favor, en GitHub</0>.",
+      "translation": "El proyecto terminado está en <0>la solución de El editor a tu favor, en GitHub</0>.",
+      "where": "src/routes/editor.fud",
+      "at": 36
+    },
+    "d98a4183": {
+      "source": "Tu primer componente",
+      "translation": "Tu primer componente",
+      "where": "src/routes/editor.fud",
+      "at": 37
+    },
+    "55f22c07": {
+      "source": "Pintar valores con @(…)",
+      "translation": "Pintar valores con @(…)",
+      "where": "src/routes/editor.fud",
+      "at": 38
+    }
+  }
+}

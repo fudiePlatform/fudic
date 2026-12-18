@@ -1,0 +1,238 @@
+{
+  "routes/signals.fud": {
+    "8a46dcd0": {
+      "source": "Un contador con signals · Tutoriales de Fudic",
+      "translation": "Un contador con signals · Tutoriales de Fudic",
+      "where": "src/routes/signals.fud",
+      "at": 0
+    },
+    "986b51bd": {
+      "source": "Un contador de Fudic con signal y computed: el valor se lee llamándolo, se escribe con set y la plantilla se actualiza sola.",
+      "translation": "Un contador de Fudic con signal y computed: el valor se lee llamándolo, se escribe con set y la plantilla se actualiza sola.",
+      "where": "src/routes/signals.fud",
+      "at": 1
+    },
+    "9d256e95": {
+      "source": "Un contador que se actualiza solo, con un valor derivado que lo sigue.",
+      "translation": "Un contador que se actualiza solo, con un valor derivado que lo sigue.",
+      "where": "src/routes/signals.fud",
+      "at": 2
+    },
+    "0be41c3e": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/signals.fud",
+      "at": 3
+    },
+    "a5703b4f": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/signals.fud",
+      "at": 4
+    },
+    "03d78c7b": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/signals.fud",
+      "at": 5
+    },
+    "6f51a635": {
+      "source": "2. Genera el componente",
+      "translation": "2. Genera el componente",
+      "where": "src/routes/signals.fud",
+      "at": 6
+    },
+    "b97e01d1": {
+      "source": "3. Un signal",
+      "translation": "3. Un signal",
+      "where": "src/routes/signals.fud",
+      "at": 7
+    },
+    "ec42892f": {
+      "source": "4. Un valor derivado",
+      "translation": "4. Un valor derivado",
+      "where": "src/routes/signals.fud",
+      "at": 8
+    },
+    "1288c312": {
+      "source": "5. Sin paréntesis",
+      "translation": "5. Sin paréntesis",
+      "where": "src/routes/signals.fud",
+      "at": 9
+    },
+    "40fd8b20": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/signals.fud",
+      "at": 10
+    },
+    "dd523200": {
+      "source": "Principiante",
+      "translation": "Principiante",
+      "where": "src/routes/signals.fud",
+      "at": 11
+    },
+    "82579e47": {
+      "source": "Reactividad",
+      "translation": "Reactividad",
+      "where": "src/routes/signals.fud",
+      "at": 12
+    },
+    "f04bce33": {
+      "source": "Un contador con signals",
+      "translation": "Un contador con signals",
+      "where": "src/routes/signals.fud",
+      "at": 13
+    },
+    "ed0b79fb": {
+      "source": "Haces un contador que se actualiza solo al pulsarlo, y un valor derivado que lo sigue. Los dos son signals: valores que avisan a quien los lee cuando cambian.",
+      "translation": "Haces un contador que se actualiza solo al pulsarlo, y un valor derivado que lo sigue. Los dos son signals: valores que avisan a quien los lee cuando cambian.",
+      "where": "src/routes/signals.fud",
+      "at": 14
+    },
+    "b4a4b1ff": {
+      "source": "Guardar un valor en un <0>signal</0>, leerlo llamándolo y escribirlo con <1>set</1>.",
+      "translation": "Guardar un valor en un <0>signal</0>, leerlo llamándolo y escribirlo con <1>set</1>.",
+      "where": "src/routes/signals.fud",
+      "at": 15
+    },
+    "b3e42dac": {
+      "source": "Derivar otro valor con <0>computed</0>.",
+      "translation": "Derivar otro valor con <0>computed</0>.",
+      "where": "src/routes/signals.fud",
+      "at": 16
+    },
+    "3232064c": {
+      "source": "Reconocer el error de un signal escrito sin paréntesis en la plantilla.",
+      "translation": "Reconocer el error de un signal escrito sin paréntesis en la plantilla.",
+      "where": "src/routes/signals.fud",
+      "at": 17
+    },
+    "74f40c35": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/signals.fud",
+      "at": 18
+    },
+    "d0b6dcf2": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "where": "src/routes/signals.fud",
+      "at": 19
+    },
+    "efeac198": {
+      "source": "En otra terminal, dentro de <0>my-app</0>:",
+      "translation": "En otra terminal, dentro de <0>my-app</0>:",
+      "where": "src/routes/signals.fud",
+      "at": 20
+    },
+    "b200d7b4": {
+      "source": "La CLI crea <0><myapp-counter></0> en <1>src/components/myapp-counter/</1> y lo enlaza desde la página de inicio. Escribe el tag debajo del título:",
+      "translation": "La CLI crea <0><myapp-counter></0> en <1>src/components/myapp-counter/</1> y lo enlaza desde la página de inicio. Escribe el tag debajo del título:",
+      "where": "src/routes/signals.fud",
+      "at": 21
+    },
+    "397ff677": {
+      "source": "Sustituye el contenido del componente por este:",
+      "translation": "Sustituye el contenido del componente por este:",
+      "where": "src/routes/signals.fud",
+      "at": 22
+    },
+    "ceb9e956": {
+      "source": "Pulsa +1 tres veces: el número pasa de 0 a 3.",
+      "translation": "Pulsa +1 tres veces: el número pasa de 0 a 3.",
+      "where": "src/routes/signals.fud",
+      "at": 23
+    },
+    "69db01c6": {
+      "source": "<0>signal(0)</0> crea un signal que empieza en 0.",
+      "translation": "<0>signal(0)</0> crea un signal que empieza en 0.",
+      "where": "src/routes/signals.fud",
+      "at": 24
+    },
+    "3dc6e4f6": {
+      "source": "<0>Se lee llamándolo: <1>count()</1>.</0> La plantilla que lo lee queda suscrita.",
+      "translation": "<0>Se lee llamándolo: <1>count()</1>.</0> La plantilla que lo lee queda suscrita.",
+      "where": "src/routes/signals.fud",
+      "at": 25
+    },
+    "5c481e7d": {
+      "source": "<0>Se escribe con <1>set</1>.</0> Al escribirlo, Fudic actualiza solo el texto del <2><output></2>: ni repinta el componente entero ni vuelve a ejecutar el <3>@code</3>, que corre una sola vez.",
+      "translation": "<0>Se escribe con <1>set</1>.</0> Al escribirlo, Fudic actualiza solo el texto del <2><output></2>: ni repinta el componente entero ni vuelve a ejecutar el <3>@code</3>, que corre una sola vez.",
+      "where": "src/routes/signals.fud",
+      "at": 26
+    },
+    "e8bd54f7": {
+      "source": "Abre el código fuente con Ctrl+U. El servidor ya pintó el valor inicial:",
+      "translation": "Abre el código fuente con Ctrl+U. El servidor ya pintó el valor inicial:",
+      "where": "src/routes/signals.fud",
+      "at": 27
+    },
+    "d9c43439": {
+      "source": "En el servidor nada reacciona: un signal es su valor inicial. El navegador recibe ese HTML, y el componente se engancha a él con el primer clic.",
+      "translation": "En el servidor nada reacciona: un signal es su valor inicial. El navegador recibe ese HTML, y el componente se engancha a él con el primer clic.",
+      "where": "src/routes/signals.fud",
+      "at": 28
+    },
+    "ebeb457a": {
+      "source": "Añade el doble del contador. Cambia la línea del <0>import</0>, declara <1>double</1> y escríbelo en la plantilla:",
+      "translation": "Añade el doble del contador. Cambia la línea del <0>import</0>, declara <1>double</1> y escríbelo en la plantilla:",
+      "where": "src/routes/signals.fud",
+      "at": 29
+    },
+    "de521c0d": {
+      "source": "Pulsa +1 tres veces: debajo pone Double: 6.",
+      "translation": "Pulsa +1 tres veces: debajo pone Double: 6.",
+      "where": "src/routes/signals.fud",
+      "at": 30
+    },
+    "9648516b": {
+      "source": "Un <0>computed</0> se calcula a partir de otros signals y se recalcula solo cuando cambian. Se lee igual, <1>double()</1>, pero no tiene <2>set</2>.",
+      "translation": "Un <0>computed</0> se calcula a partir de otros signals y se recalcula solo cuando cambian. Se lee igual, <1>double()</1>, pero no tiene <2>set</2>.",
+      "where": "src/routes/signals.fud",
+      "at": 31
+    },
+    "9b3f6e58": {
+      "source": "El error más común es escribir el signal en la plantilla sin llamarlo. Prueba:",
+      "translation": "El error más común es escribir el signal en la plantilla sin llamarlo. Prueba:",
+      "where": "src/routes/signals.fud",
+      "at": 32
+    },
+    "613faa3d": {
+      "source": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza:",
+      "translation": "Al guardar, la terminal de <0>fudic dev</0> lo rechaza:",
+      "where": "src/routes/signals.fud",
+      "at": 33
+    },
+    "4ca81a70": {
+      "source": "La plantilla recibe el signal, y lo que se puede pintar es su valor. El editor subraya el mismo <0>count</0>, y su bombilla ofrece «Call count()», que añade los paréntesis. Vuelve a escribir <1>@count()</1> y la terminal dice <2>the typecheck is clean again</2>.",
+      "translation": "La plantilla recibe el signal, y lo que se puede pintar es su valor. El editor subraya el mismo <0>count</0>, y su bombilla ofrece «Call count()», que añade los paréntesis. Vuelve a escribir <1>@count()</1> y la terminal dice <2>the typecheck is clean again</2>.",
+      "where": "src/routes/signals.fud",
+      "at": 34
+    },
+    "ea3bf41a": {
+      "source": "<0>signal</0>, <1>computed</1> y <2>effect</2>, el tercero, están en <3>Signals</3>.",
+      "translation": "<0>signal</0>, <1>computed</1> y <2>effect</2>, el tercero, están en <3>Signals</3>.",
+      "where": "src/routes/signals.fud",
+      "at": 35
+    },
+    "cd06fb4d": {
+      "source": "El proyecto terminado está en <0>la solución de Un contador con signals, en GitHub</0>. Compara tu <1>myapp-counter.fud</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Un contador con signals, en GitHub</0>. Compara tu <1>myapp-counter.fud</1> con el suyo.",
+      "where": "src/routes/signals.fud",
+      "at": 36
+    },
+    "e9622e15": {
+      "source": "Manejadores en la ruta",
+      "translation": "Manejadores en la ruta",
+      "where": "src/routes/signals.fud",
+      "at": 37
+    },
+    "b32dd560": {
+      "source": "Un signal compartido",
+      "translation": "Un signal compartido",
+      "where": "src/routes/signals.fud",
+      "at": 38
+    }
+  }
+}

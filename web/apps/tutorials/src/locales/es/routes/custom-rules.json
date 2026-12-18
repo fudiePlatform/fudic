@@ -1,0 +1,244 @@
+{
+  "routes/custom-rules.fud": {
+    "880a823b": {
+      "source": "Reglas y patrones propios · Tutoriales de Fudic",
+      "translation": "Reglas y patrones propios · Tutoriales de Fudic",
+      "where": "src/routes/custom-rules.fud",
+      "at": 0
+    },
+    "5d0e66f9": {
+      "source": "Un patrón con nombre y una regla propia que el navegador pregunta al servidor mientras el usuario escribe, con su indicador de espera, en un formulario de Fudic.",
+      "translation": "Un patrón con nombre y una regla propia que el navegador pregunta al servidor mientras el usuario escribe, con su indicador de espera, en un formulario de Fudic.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 1
+    },
+    "9c232300": {
+      "source": "Tus propias reglas de validación, también las que solo puede responder el servidor.",
+      "translation": "Tus propias reglas de validación, también las que solo puede responder el servidor.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 2
+    },
+    "6d943e40": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/custom-rules.fud",
+      "at": 3
+    },
+    "1e81f40a": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/custom-rules.fud",
+      "at": 4
+    },
+    "65e6b42b": {
+      "source": "1. Crea la app y el formulario",
+      "translation": "1. Crea la app y el formulario",
+      "where": "src/routes/custom-rules.fud",
+      "at": 5
+    },
+    "3fa6f615": {
+      "source": "2. Un patrón propio",
+      "translation": "2. Un patrón propio",
+      "where": "src/routes/custom-rules.fud",
+      "at": 6
+    },
+    "74f7f567": {
+      "source": "3. Una regla que responde el servidor",
+      "translation": "3. Una regla que responde el servidor",
+      "where": "src/routes/custom-rules.fud",
+      "at": 7
+    },
+    "292f164d": {
+      "source": "4. Mientras pregunta",
+      "translation": "4. Mientras pregunta",
+      "where": "src/routes/custom-rules.fud",
+      "at": 8
+    },
+    "05330f63": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/custom-rules.fud",
+      "at": 9
+    },
+    "5c46ee21": {
+      "source": "Avanzado",
+      "translation": "Avanzado",
+      "where": "src/routes/custom-rules.fud",
+      "at": 10
+    },
+    "3883fca3": {
+      "source": "Formularios",
+      "translation": "Formularios",
+      "where": "src/routes/custom-rules.fud",
+      "at": 11
+    },
+    "19eef247": {
+      "source": "Reglas y patrones propios",
+      "translation": "Reglas y patrones propios",
+      "where": "src/routes/custom-rules.fud",
+      "at": 12
+    },
+    "4e91e74b": {
+      "source": "Validas un alias con un patrón propio y con una regla que solo puede responder el servidor, «ese alias ya está cogido», que el navegador le pregunta mientras el usuario escribe.",
+      "translation": "Validas un alias con un patrón propio y con una regla que solo puede responder el servidor, «ese alias ya está cogido», que el navegador le pregunta mientras el usuario escribe.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 13
+    },
+    "fb71f29b": {
+      "source": "Declarar un patrón con nombre y usarlo en un campo.",
+      "translation": "Declarar un patrón con nombre y usarlo en un campo.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 14
+    },
+    "b890b116": {
+      "source": "Declarar una regla <0>remote</0> e implementarla en el servidor.",
+      "translation": "Declarar una regla <0>remote</0> e implementarla en el servidor.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 15
+    },
+    "2484f4b6": {
+      "source": "Enseñar que el campo espera la respuesta, con <0>pending()</0>.",
+      "translation": "Enseñar que el campo espera la respuesta, con <0>pending()</0>.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 16
+    },
+    "a67677eb": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm. Las reglas de serie están en <0>Validación y mensajes de error</0>.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm. Las reglas de serie están en <0>Validación y mensajes de error</0>.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 17
+    },
+    "ee4a4db3": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea el formulario sin su test y añade los dos paquetes que necesita, el de formularios y <1>@fudic/http</1>. Pon el formulario en la página, con un solo campo:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. La CLI crea el formulario sin su test y añade los dos paquetes que necesita, el de formularios y <1>@fudic/http</1>. Pon el formulario en la página, con un solo campo:",
+      "where": "src/routes/custom-rules.fud",
+      "at": 18
+    },
+    "d1bd51e8": {
+      "source": "Un patrón es una expresión regular con nombre, para la regla <0>pattern</0>. Las reglas y los patrones propios se declaran en un <1>.fudapi</1>, por convención en <2>src/rules/</2>. Crea este fichero a mano:",
+      "translation": "Un patrón es una expresión regular con nombre, para la regla <0>pattern</0>. Las reglas y los patrones propios se declaran en un <1>.fudapi</1>, por convención en <2>src/rules/</2>. Crea este fichero a mano:",
+      "where": "src/routes/custom-rules.fud",
+      "at": 19
+    },
+    "0adc3c89": {
+      "source": "El patrón casa con el texto entero, así que no hace falta escribir <0>^</0> ni <1>$</1>. Úsalo en el campo por su nombre:",
+      "translation": "El patrón casa con el texto entero, así que no hace falta escribir <0>^</0> ni <1>$</1>. Úsalo en el campo por su nombre:",
+      "where": "src/routes/custom-rules.fud",
+      "at": 20
+    },
+    "260283ee": {
+      "source": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1> y escribe en Alias, saliendo del campo cada vez. <2>Ada Lovelace</2> y <3>ada_99</3> dicen «Only lowercase letters, digits and hyphens.», y <4>ada-99</4> vale. El patrón lo comprueba el navegador, sin preguntar a nadie.",
+      "translation": "Arranca <0>npx fudic dev</0>, abre <1>http://localhost:5173/</1> y escribe en Alias, saliendo del campo cada vez. <2>Ada Lovelace</2> y <3>ada_99</3> dicen «Only lowercase letters, digits and hyphens.», y <4>ada-99</4> vale. El patrón lo comprueba el navegador, sin preguntar a nadie.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 21
+    },
+    "5104dd5f": {
+      "source": "Saber si un alias ya está cogido necesita la lista de alias, que no sale del servidor. Con <0>fudic dev</0> en marcha, crea la regla desde otra terminal:",
+      "translation": "Saber si un alias ya está cogido necesita la lista de alias, que no sale del servidor. Con <0>fudic dev</0> en marcha, crea la regla desde otra terminal:",
+      "where": "src/routes/custom-rules.fud",
+      "at": 22
+    },
+    "a9470790": {
+      "source": "La CLI escribe la declaración de la regla:",
+      "translation": "La CLI escribe la declaración de la regla:",
+      "where": "src/routes/custom-rules.fud",
+      "at": 23
+    },
+    "3098a270": {
+      "source": "<0><1>on field str</1></0>: valida un campo de texto.",
+      "translation": "<0><1>on field str</1></0>: valida un campo de texto.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 24
+    },
+    "b3af6c5b": {
+      "source": "<0><1>runs remote</1></0>: la regla se ejecuta en el servidor, y el navegador se la pregunta mientras el usuario escribe. Al enviar, el servidor la vuelve a ejecutar.",
+      "translation": "<0><1>runs remote</1></0>: la regla se ejecuta en el servidor, y el navegador se la pregunta mientras el usuario escribe. Al enviar, el servidor la vuelve a ejecutar.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 25
+    },
+    "440bb752": {
+      "source": "<0><1>fails alias-taken</1></0>: el código con el que falla, el que busca su texto.",
+      "translation": "<0><1>fails alias-taken</1></0>: el código con el que falla, el que busca su texto.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 26
+    },
+    "17a1daf8": {
+      "source": "Y su implementación en el servidor, con <0>check</0>, que recibe el valor y devuelve si es válido. La que escribe la CLI acepta cualquier valor que no esté vacío. Sustitúyela por la de verdad. La espera de un segundo hace de base de datos lenta, para que en el paso siguiente se vea la pregunta:",
+      "translation": "Y su implementación en el servidor, con <0>check</0>, que recibe el valor y devuelve si es válido. La que escribe la CLI acepta cualquier valor que no esté vacío. Sustitúyela por la de verdad. La espera de un segundo hace de base de datos lenta, para que en el paso siguiente se vea la pregunta:",
+      "where": "src/routes/custom-rules.fud",
+      "at": 27
+    },
+    "8daefc91": {
+      "source": "Y añádela al campo, después del patrón, con su texto:",
+      "translation": "Y añádela al campo, después del patrón, con su texto:",
+      "where": "src/routes/custom-rules.fud",
+      "at": 28
+    },
+    "8db26257": {
+      "source": "Guarda, escribe <0>ada</0> y sal del campo. Un segundo después aparece «That alias is already taken.». Cambia a <1>ada-99</1> y, tras otro segundo, el error se va. Si pulsas Sign up con <2>ada</2>, no se envía: el error está en el campo.",
+      "translation": "Guarda, escribe <0>ada</0> y sal del campo. Un segundo después aparece «That alias is already taken.». Cambia a <1>ada-99</1> y, tras otro segundo, el error se va. Si pulsas Sign up con <2>ada</2>, no se envía: el error está en el campo.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 29
+    },
+    "a4e64fdb": {
+      "source": "Como las reglas van en orden, con <0>Ada</0> falla antes el patrón y el servidor no llega a oír la pregunta.",
+      "translation": "Como las reglas van en orden, con <0>Ada</0> falla antes el patrón y el servidor no llega a oír la pregunta.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 30
+    },
+    "008169a5": {
+      "source": "Ese segundo de espera, el usuario no sabe si el alias vale. Mientras espera la respuesta, el campo está <0>pending()</0>, y la página lo puede enseñar:",
+      "translation": "Ese segundo de espera, el usuario no sabe si el alias vale. Mientras espera la respuesta, el campo está <0>pending()</0>, y la página lo puede enseñar:",
+      "where": "src/routes/custom-rules.fud",
+      "at": 31
+    },
+    "ae485f35": {
+      "source": "Guarda y abre la pestaña Red de las herramientas del navegador. Escribe <0>grac</0>, sal del campo, vuelve y añade una <1>e</1>:",
+      "translation": "Guarda y abre la pestaña Red de las herramientas del navegador. Escribe <0>grac</0>, sal del campo, vuelve y añade una <1>e</1>:",
+      "where": "src/routes/custom-rules.fud",
+      "at": 32
+    },
+    "09590435": {
+      "source": "<0>«Checking…» sale al momento,</0> y se va cuando llega la respuesta.",
+      "translation": "<0>«Checking…» sale al momento,</0> y se va cuando llega la respuesta.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 33
+    },
+    "0d20a1dc": {
+      "source": "<0>La pregunta sale cuando haces una pausa:</0> un <1>POST</1> a <2>/_fudic/rule/rules/aliases/alias-taken</2>, 300 ms después de la última tecla, no uno por tecla.",
+      "translation": "<0>La pregunta sale cuando haces una pausa:</0> un <1>POST</1> a <2>/_fudic/rule/rules/aliases/alias-taken</2>, 300 ms después de la última tecla, no uno por tecla.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 34
+    },
+    "3ad4fb07": {
+      "source": "<0>Una pregunta ya hecha no se repite.</0> Borra la <1>e</1> y vuelve a escribirla: el error sale sin ninguna petición nueva.",
+      "translation": "<0>Una pregunta ya hecha no se repite.</0> Borra la <1>e</1> y vuelve a escribirla: el error sale sin ninguna petición nueva.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 35
+    },
+    "c57f8246": {
+      "source": "Las reglas <0>both</0>, que se implementan en <1>src/browser</1> y corren en los dos lados, y las que reciben parámetros, están en <2>Reglas y patrones</2>.",
+      "translation": "Las reglas <0>both</0>, que se implementan en <1>src/browser</1> y corren en los dos lados, y las que reciben parámetros, están en <2>Reglas y patrones</2>.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 36
+    },
+    "5ae4428c": {
+      "source": "El proyecto terminado está en <0>la solución de Reglas y patrones propios, en GitHub</0>. Compara tu <1>aliases.fudapi</1> y tu <2>src/server/rules/alias-taken.ts</2> con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Reglas y patrones propios, en GitHub</0>. Compara tu <1>aliases.fudapi</1> y tu <2>src/server/rules/alias-taken.ts</2> con los suyos.",
+      "where": "src/routes/custom-rules.fud",
+      "at": 37
+    },
+    "2f3b1f65": {
+      "source": "Un control form-associated",
+      "translation": "Un control form-associated",
+      "where": "src/routes/custom-rules.fud",
+      "at": 38
+    },
+    "eb140c3f": {
+      "source": "Funciones de servidor",
+      "translation": "Funciones de servidor",
+      "where": "src/routes/custom-rules.fud",
+      "at": 39
+    }
+  }
+}

@@ -2,133 +2,147 @@
   "routes/docs/tools/format.fud": {
     "8fe5c9e5": {
       "source": "El formateador · Fudic",
+      "translation": "The formatter · Fudic",
       "where": "src/routes/docs/tools/format.fud",
       "at": 0
     },
     "a008d531": {
       "source": "El formateador de Fudic formatea los .fud, .fudapi y .fudspec: markup, directivas, TypeScript y CSS de una pasada. El mismo en el editor y en la terminal con fudic fmt, y en CI con --check.",
+      "translation": "The Fudic formatter formats .fud, .fudapi and .fudspec files: markup, directives, TypeScript and CSS in a single pass. It is the same in the editor and in the terminal with fudic fmt, and in CI with --check.",
       "where": "src/routes/docs/tools/format.fud",
       "at": 1
     },
     "63f7b553": {
       "source": "Un formateador para .fud, .fudapi y .fudspec, el mismo en el editor y en la terminal.",
+      "translation": "A formatter for .fud, .fudapi and .fudspec files, the same in the editor and in the terminal.",
       "where": "src/routes/docs/tools/format.fud",
       "at": 2
     },
     "ddaedfc1": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/tools/format.fud",
       "at": 3
     },
     "9c18eb61": {
       "source": "Lo que formatea",
+      "translation": "What it formats",
       "where": "src/routes/docs/tools/format.fud",
       "at": 4
     },
     "fa7f8714": {
       "source": "Desde la terminal",
+      "translation": "From the terminal",
       "where": "src/routes/docs/tools/format.fud",
       "at": 5
     },
     "eaef3ca3": {
       "source": "En la integración continua",
+      "translation": "In continuous integration",
       "where": "src/routes/docs/tools/format.fud",
       "at": 6
     },
     "44ae9bdb": {
       "source": "Las opciones",
+      "translation": "The options",
       "where": "src/routes/docs/tools/format.fud",
       "at": 7
     },
     "24530d53": {
       "source": "Detalles",
+      "translation": "Details",
       "where": "src/routes/docs/tools/format.fud",
       "at": 8
     },
     "d349415e": {
       "source": "El formateador",
+      "translation": "The formatter",
       "where": "src/routes/docs/tools/format.fud",
       "at": 9
     },
     "0d1868e0": {
       "source": "Fudic trae un formateador para los <0>.fud</0>, los <1>.fudapi</1> y los <2>.fudspec</2>. Es el mismo en el editor, al guardar, y en la terminal, con <3>fudic fmt</3>.",
+      "translation": "Fudic comes with a formatter for <0>.fud</0>, <1>.fudapi</1> and <2>.fudspec</2> files. It is the same in the editor, on save, and in the terminal, with <3>fudic fmt</3>.",
       "where": "src/routes/docs/tools/format.fud",
       "at": 10
     },
     "8d84bff3": {
       "source": "Un <0>.fud</0> mezcla cuatro lenguajes, y el formateador los trata de una pasada: el markup, las directivas con <1>@</1>, el TypeScript de <2>@code</2> y el CSS del <3><style></3>. Un componente escrito con prisa:",
+      "translation": "A <0>.fud</0> file mixes four languages, and the formatter handles them in a single pass: the markup, the directives with <1>@</1>, the TypeScript in <2>@code</2> and the CSS in <3><style></3>. A component written in a hurry:",
       "where": "src/routes/docs/tools/format.fud",
       "at": 11
     },
-    "a465cd66": {
-      "source": "<head>\n<style>\n:host'{'display:block'}'\n  ul'{'margin:0;padding:0'}'\n</style>\n</head>\n<shop-cart>\n<template shadowrootmode=\"open\">\n<ul>\n@foreach (const item of items) '{'\n<li class=''line''>@item.name <span>@item.price</span></li>\n'}'\n</ul>\n@if (items.length===0) '{'<p>Empty cart</p>'}'\n</template>\n</shop-cart>\n@code '{'\nlet items:'{'name:string,price:number'}'[]=[]\n'}'",
+    "90d55cd5": {
+      "source": "Después de <0>fudic fmt</0>:",
+      "translation": "After <0>fudic fmt</0>:",
       "where": "src/routes/docs/tools/format.fud",
       "at": 12
     },
-    "90d55cd5": {
-      "source": "Después de <0>fudic fmt</0>:",
+    "d1f4850d": {
+      "source": "Sangra el markup y el contenido de cada bloque, ordena el CSS en una declaración por línea, pone comillas dobles en los atributos y formatea el TypeScript.",
+      "translation": "It indents the markup and the content of each block, puts the CSS one declaration per line, uses double quotes in attributes and formats the TypeScript.",
       "where": "src/routes/docs/tools/format.fud",
       "at": 13
     },
-    "0ad29500": {
-      "source": "<head>\n  <style>\n    :host '{'\n      display: block;\n    '}'\n    ul '{'\n      margin: 0;\n      padding: 0;\n    '}'\n  </style>\n</head>\n<shop-cart>\n  <template shadowrootmode=\"open\">\n    <ul>\n      @foreach (const item of items) '{'\n        <li class=\"line\">@item.name <span>@item.price</span></li>\n      '}'\n    </ul>\n    @if (items.length === 0) '{'<p>Empty cart</p>'}'\n  </template>\n</shop-cart>\n@code '{'\n  let items: '{' name: string; price: number '}'[] = [];\n'}'",
+    "d2258c73": {
+      "source": "Cada opción se explica en <0>la página de <1>fudic fmt</1></0>. En el editor no hay nada que lanzar: la extensión formatea al guardar (<2>Escribir con el editor</2>).",
+      "translation": "Each option is explained on <0>the <1>fudic fmt</1> page</0>. In the editor there is nothing to launch: the extension formats on save (<2>Writing with the editor</2>).",
       "where": "src/routes/docs/tools/format.fud",
       "at": 14
     },
-    "d1f4850d": {
-      "source": "Sangra el markup y el contenido de cada bloque, ordena el CSS en una declaración por línea, pone comillas dobles en los atributos y formatea el TypeScript.",
+    "84afcd95": {
+      "source": "Con <0>--check</0> no escribe nada: dice qué ficheros están sin formatear y sale con código 1.",
+      "translation": "With <0>--check</0> it writes nothing: it lists the files that are not formatted and exits with code 1.",
       "where": "src/routes/docs/tools/format.fud",
       "at": 15
     },
-    "220172e7": {
-      "source": "fudic fmt                 # everything under the folder you are in\nfudic fmt src/components  # only there\nfudic fmt --dry-run       # show the diff, write nothing",
+    "e8b5d8c6": {
+      "source": "Si un fichero no se puede leer, sale con código 2, para distinguir «sin formatear» de «roto».",
+      "translation": "If a file cannot be read, it exits with code 2, to tell \"unformatted\" apart from \"broken\".",
       "where": "src/routes/docs/tools/format.fud",
       "at": 16
     },
-    "d2258c73": {
-      "source": "Cada opción se explica en <0>la página de <1>fudic fmt</1></0>. En el editor no hay nada que lanzar: la extensión formatea al guardar (<2>Escribir con el editor</2>).",
+    "d97d6e99": {
+      "source": "Por defecto, líneas de hasta 100 columnas, dos espacios de sangría, comillas dobles y final de línea <0>lf</0>. En la terminal se cambian con <1>--print-width</1>, <2>--tab-width</2>, <3>--use-tabs</3>, <4>--quote</4> y <5>--end-of-line</5>.",
+      "translation": "By default: lines of up to 100 columns, two-space indentation, double quotes and <0>lf</0> line endings. In the terminal you change them with <1>--print-width</1>, <2>--tab-width</2>, <3>--use-tabs</3>, <4>--quote</4> and <5>--end-of-line</5>.",
       "where": "src/routes/docs/tools/format.fud",
       "at": 17
     },
-    "84afcd95": {
-      "source": "Con <0>--check</0> no escribe nada: dice qué ficheros están sin formatear y sale con código 1.",
+    "49e039df": {
+      "source": "En el editor, la sangría sale de sus ajustes, <0>editor.tabSize</0> y <1>editor.insertSpaces</1>, que la extensión pone a dos espacios para estos ficheros. El final de línea es el que ya usa el fichero.",
+      "translation": "In the editor, the indentation comes from its settings, <0>editor.tabSize</0> and <1>editor.insertSpaces</1>, which the extension sets to two spaces for these files. The line ending is the one the file already uses.",
       "where": "src/routes/docs/tools/format.fud",
       "at": 18
     },
-    "646c34b6": {
-      "source": "fudic fmt src --check\n  would format  src/components/shop-cart/shop-cart.fud",
+    "c9dd3b45": {
+      "source": "El <0>.fudapi</0> y el <1>.fudspec</1> tienen una forma fija, sin opciones: se leen igual en cualquier proyecto.",
+      "translation": "<0>.fudapi</0> and <1>.fudspec</1> files have a fixed form, with no options: they read the same in any project.",
       "where": "src/routes/docs/tools/format.fud",
       "at": 19
     },
-    "e8b5d8c6": {
-      "source": "Si un fichero no se puede leer, sale con código 2, para distinguir «sin formatear» de «roto».",
+    "9da918d3": {
+      "source": "Un fichero que no se puede leer no se formatea: se dice qué le pasa y se deja como está. Nunca se reescribe a partir de un árbol a medias.",
+      "translation": "A file that cannot be read is not formatted: the formatter says what is wrong and leaves it as it is. It never rewrites from a half-parsed tree.",
       "where": "src/routes/docs/tools/format.fud",
       "at": 20
     },
-    "d97d6e99": {
-      "source": "Por defecto, líneas de hasta 100 columnas, dos espacios de sangría, comillas dobles y final de línea <0>lf</0>. En la terminal se cambian con <1>--print-width</1>, <2>--tab-width</2>, <3>--use-tabs</3>, <4>--quote</4> y <5>--end-of-line</5>.",
+    "031f8b90": {
+      "source": "Una expresión que no se puede leer, como un <0>@(…)</0> a medio escribir, se deja tal cual, y se formatea el resto del fichero.",
+      "translation": "An expression that cannot be read, such as a half-written <0>@(…)</0>, is left as it is, and the rest of the file is formatted.",
       "where": "src/routes/docs/tools/format.fud",
       "at": 21
     },
-    "49e039df": {
-      "source": "En el editor, la sangría sale de sus ajustes, <0>editor.tabSize</0> y <1>editor.insertSpaces</1>, que la extensión pone a dos espacios para estos ficheros. El final de línea es el que ya usa el fichero.",
+    "d16648c9": {
+      "source": "fudic history",
+      "translation": "fudic history",
       "where": "src/routes/docs/tools/format.fud",
       "at": 22
     },
-    "c9dd3b45": {
-      "source": "El <0>.fudapi</0> y el <1>.fudspec</1> tienen una forma fija, sin opciones: se leen igual en cualquier proyecto.",
+    "6606a14d": {
+      "source": "La referencia",
+      "translation": "The reference",
       "where": "src/routes/docs/tools/format.fud",
       "at": 23
-    },
-    "9da918d3": {
-      "source": "Un fichero que no se puede leer no se formatea: se dice qué le pasa y se deja como está. Nunca se reescribe a partir de un árbol a medias.",
-      "where": "src/routes/docs/tools/format.fud",
-      "at": 24
-    },
-    "031f8b90": {
-      "source": "Una expresión que no se puede leer, como un <0>@(…)</0> a medio escribir, se deja tal cual, y se formatea el resto del fichero.",
-      "where": "src/routes/docs/tools/format.fud",
-      "at": 25
     }
   }
 }

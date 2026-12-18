@@ -2,143 +2,183 @@
   "routes/docs/security.fud": {
     "43687120": {
       "source": "<0>Una expresión siempre escribe texto.</0> Un <1><script></1> en un comentario se ve como texto, no se ejecuta.",
+      "translation": "<0>An expression always writes text.</0> A <1><script></1> in a comment shows up as text; it does not run.",
       "where": "src/routes/docs/security.fud",
       "at": 15
     },
     "73112789": {
       "source": "<0>Los Trusted Types estándar</0> hacen que el navegador rechace cualquier HTML que no pase por una política con nombre (<1>HTML seguro</1>).",
+      "translation": "<0>The standard Trusted Types</0> make the browser reject any HTML that does not go through a named policy (<1>Safe HTML</1>).",
       "where": "src/routes/docs/security.fud",
       "at": 16
     },
     "46876f4b": {
       "source": "Lo que trae de serie · Fudic",
+      "translation": "What comes built in · Fudic",
       "where": "src/routes/docs/security.fud",
       "at": 0
     },
     "1c3a2d6a": {
       "source": "La seguridad de una app de Fudic: protegida de serie contra XSS, CSRF, clickjacking y robo de sesión, con los estándares del navegador y de HTTP, y avisos en el editor si la debilitas.",
+      "translation": "The security of a Fudic app: protected out of the box against XSS, CSRF, clickjacking and session theft, using browser and HTTP standards, with warnings in the editor if you weaken it.",
       "where": "src/routes/docs/security.fud",
       "at": 1
     },
     "a0fa7da2": {
       "source": "Una app de Fudic sale protegida contra los ataques más comunes de la web.",
+      "translation": "A Fudic app comes protected against the most common web attacks.",
       "where": "src/routes/docs/security.fud",
       "at": 2
     },
     "afb4c3e9": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/security.fud",
       "at": 3
     },
     "c1107378": {
       "source": "Código inyectado: XSS",
+      "translation": "Injected code: XSS",
       "where": "src/routes/docs/security.fud",
       "at": 4
     },
     "d09eacde": {
       "source": "Llamadas desde otra web: CSRF",
+      "translation": "Calls from another site: CSRF",
       "where": "src/routes/docs/security.fud",
       "at": 5
     },
     "5775f4b2": {
       "source": "La sesión",
+      "translation": "The session",
       "where": "src/routes/docs/security.fud",
       "at": 6
     },
     "665939ab": {
       "source": "Tu página dentro de otra",
+      "translation": "Your page inside another",
       "where": "src/routes/docs/security.fud",
       "at": 7
     },
     "430f8815": {
       "source": "Solo por HTTPS",
+      "translation": "HTTPS only",
       "where": "src/routes/docs/security.fud",
       "at": 8
     },
     "4eac1433": {
       "source": "Detrás de un proxy",
+      "translation": "Behind a proxy",
       "where": "src/routes/docs/security.fud",
       "at": 9
     },
     "694b971c": {
       "source": "Subidas",
+      "translation": "Uploads",
       "where": "src/routes/docs/security.fud",
       "at": 10
     },
     "ce77fbb1": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/security.fud",
       "at": 11
     },
     "9334d883": {
       "source": "Lo que trae de serie",
+      "translation": "What comes built in",
       "where": "src/routes/docs/security.fud",
       "at": 12
     },
     "5778cf5d": {
       "source": "Una app nueva de Fudic ya sale protegida contra los ataques más comunes de la web. Cada protección es un estándar del navegador o de HTTP: Fudic la deja puesta, y el editor avisa si la debilitas.",
+      "translation": "A new Fudic app is already protected against the most common web attacks. Each protection is a browser or HTTP standard: Fudic turns it on, and the editor warns you if you weaken it.",
       "where": "src/routes/docs/security.fud",
       "at": 13
     },
     "7900274d": {
       "source": "En un ataque <0>XSS</0> alguien consigue que tu página ejecute su script, casi siempre colando HTML en un texto que la página muestra: un comentario, un nombre de usuario. Ese script ve todo lo que ve el usuario. Fudic lo para en tres capas:",
+      "translation": "In an <0>XSS</0> attack, someone gets your page to run their script, almost always by slipping HTML into text the page displays: a comment, a username. That script sees everything the user sees. Fudic stops it in three layers:",
       "where": "src/routes/docs/security.fud",
       "at": 14
     },
     "dad9dd57": {
       "source": "<0>La Content Security Policy</0> solo deja ejecutar los scripts que ha puesto Fudic: los marca con el nonce de esa respuesta, un valor al azar que cambia cada vez, o, en una página pintada en el build, con su hash. Un script que alguien consiga colar no lleva ni lo uno ni lo otro, y no se ejecuta (<1>La CSP</1>).",
+      "translation": "<0>The Content Security Policy</0> only lets the scripts Fudic added run: it marks them with the nonce of that response, a random value that changes every time, or, on a page rendered at build time, with their hash. A script someone manages to slip in carries neither, and does not run (<1>The CSP</1>).",
       "where": "src/routes/docs/security.fud",
       "at": 17
     },
     "2fc71d76": {
       "source": "En un ataque <0>CSRF</0> una web ajena llama a tus funciones de servidor y el navegador añade por su cuenta las cookies del usuario. El middleware <1>csrf</1> rechaza esas llamadas, y <2>fudic add http</2> lo deja en la cadena global (<3>Middlewares y cadena</3>).",
+      "translation": "In a <0>CSRF</0> attack, another site calls your server functions and the browser adds the user's cookies on its own. The <1>csrf</1> middleware rejects those calls, and <2>fudic add http</2> puts it in the global chain (<3>Middlewares and chains</3>).",
       "where": "src/routes/docs/security.fud",
       "at": 18
     },
     "ba9c1185": {
       "source": "La sesión es una cookie <0>HttpOnly</0>: el JavaScript de la página no la puede leer, así que un script inyectado no tiene qué robar. Sale además <1>Secure</1> y <2>SameSite=Lax</2> sin que lo pidas (<3>Sesión y cookies</3>).",
+      "translation": "The session is an <0>HttpOnly</0> cookie: the page's JavaScript cannot read it, so an injected script has nothing to steal. It is also <1>Secure</1> and <2>SameSite=Lax</2> without you asking (<3>Session and cookies</3>).",
       "where": "src/routes/docs/security.fud",
       "at": 19
     },
     "1844575f": {
       "source": "En el <0>clickjacking</0> otra web carga la tuya en un <1><iframe></1> invisible y el usuario pulsa tus botones creyendo que pulsa los suyos. La CSP de la plantilla trae <2>frame-ancestors ''none''</2>, así que ninguna web puede meter la tuya en un marco. Con <3>Cross-Origin-Opener-Policy</3>, una ventana de otra web que abra la tuya tampoco puede tocarla (<4>Las cabeceras</4>).",
+      "translation": "In <0>clickjacking</0>, another site loads yours in an invisible <1><iframe></1> and the user clicks your buttons thinking they are clicking theirs. The template's CSP includes <2>frame-ancestors ''none''</2>, so no site can put yours in a frame. With <3>Cross-Origin-Opener-Policy</3>, a window from another site that opens yours cannot touch it either (<4>The headers</4>).",
       "where": "src/routes/docs/security.fud",
       "at": 20
     },
     "5a03f149": {
       "source": "La plantilla manda <0>Strict-Transport-Security</0>: después de la primera visita, el navegador entra siempre por HTTPS, aunque alguien escriba <1>http://</1> o siga un enlace viejo (<2>Las cabeceras</2>).",
+      "translation": "The template sends <0>Strict-Transport-Security</0>: after the first visit, the browser always connects over HTTPS, even if someone types <1>http://</1> or follows an old link (<2>The headers</2>).",
       "where": "src/routes/docs/security.fud",
       "at": 21
     },
     "86aec8d3": {
       "source": "Detrás de un proxy, la URL pública viaja en la cabecera <0>Forwarded</0>, que cualquier cliente puede inventarse. Con esa URL decide <1>csrf</1> si una llamada viene de otro sitio, y por ella sabe Fudic si la petición llegó por HTTPS, lo que decide si manda <2>Strict-Transport-Security</2>. Fudic no lee la cabecera salvo que actives <3>serve.trustProxy</3>, y solo debes activarlo detrás de un proxy en el que confíes (<4>El servidor</4>).",
+      "translation": "Behind a proxy, the public URL travels in the <0>Forwarded</0> header, which any client can make up. <1>csrf</1> uses that URL to decide whether a call comes from another site, and Fudic uses it to know whether the request arrived over HTTPS, which decides whether it sends <2>Strict-Transport-Security</2>. Fudic does not read the header unless you enable <3>serve.trustProxy</3>, and you should only enable it behind a proxy you trust (<4>The server</4>).",
       "where": "src/routes/docs/security.fud",
       "at": 22
     },
     "a41d4e05": {
       "source": "Una subida tiene límites: de serie, 10 MB por fichero y 20 ficheros por llamada. Si una subida pasa de uno de ellos, el servidor deja de leer y responde <0>413</0>, así que nadie puede llenarle la memoria o el disco (<1>Ficheros</1>).",
+      "translation": "An upload has limits: by default, 10 MB per file and 20 files per call. If an upload exceeds either, the server stops reading and responds <0>413</0>, so nobody can fill its memory or disk (<1>Files</1>).",
       "where": "src/routes/docs/security.fud",
       "at": 23
     },
     "6694a024": {
       "source": "<0>Seguridad web</0>: el mapa de los ataques y de lo que el navegador hace contra cada uno.",
+      "translation": "<0>Web security</0>: a map of the attacks and of what the browser does against each one.",
       "where": "src/routes/docs/security.fud",
       "at": 24
     },
     "e7186aa0": {
       "source": "<0>Cross-site scripting</0>: el ataque que paran el escape, los Trusted Types y la CSP.",
+      "translation": "<0>Cross-site scripting</0>: the attack that escaping, Trusted Types and the CSP stop.",
       "where": "src/routes/docs/security.fud",
       "at": 25
     },
     "efd33489": {
       "source": "<0>Cross-site request forgery</0>: el ataque del que protege <1>csrf</1>.",
+      "translation": "<0>Cross-site request forgery</0>: the attack <1>csrf</1> protects against.",
       "where": "src/routes/docs/security.fud",
       "at": 26
     },
     "11efe098": {
       "source": "<0>Clickjacking</0>: lo que impide <1>frame-ancestors</1>.",
+      "translation": "<0>Clickjacking</0>: what <1>frame-ancestors</1> prevents.",
       "where": "src/routes/docs/security.fud",
       "at": 27
+    },
+    "704e8864": {
+      "source": "Medir con Lighthouse",
+      "translation": "Measuring with Lighthouse",
+      "where": "src/routes/docs/security.fud",
+      "at": 28
+    },
+    "a63c9df3": {
+      "source": "Las cabeceras",
+      "translation": "The headers",
+      "where": "src/routes/docs/security.fud",
+      "at": 29
     }
   }
 }

@@ -2,213 +2,249 @@
   "routes/docs/i18n.fud": {
     "52e22316": {
       "source": "Traducir una app · Fudic",
+      "translation": "Translating an app · Fudic",
       "where": "src/routes/docs/i18n.fud",
       "at": 0
     },
     "9936ff77": {
       "source": "Traducir una app en Fudic: el texto se traduce al compilar, cada idioma tiene su propio HTML y una página sin JavaScript sigue sin JavaScript. Qué se traduce solo y por qué la unidad es la frase.",
+      "translation": "Translating an app in Fudic: text is translated at build time, each language has its own HTML, and a page without JavaScript stays without JavaScript. What gets translated on its own and why the unit is the sentence.",
       "where": "src/routes/docs/i18n.fud",
       "at": 1
     },
     "c0fb6a00": {
       "source": "El texto se traduce al compilar: cada idioma tiene su propio HTML.",
+      "translation": "Text is translated at build time: each language has its own HTML.",
       "where": "src/routes/docs/i18n.fud",
       "at": 2
     },
     "3ee391c0": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/i18n.fud",
       "at": 3
     },
     "d4e8c842": {
       "source": "Se traduce al compilar",
+      "translation": "Translated at build time",
       "where": "src/routes/docs/i18n.fud",
       "at": 4
     },
     "0dd2aa70": {
       "source": "Declarar los idiomas",
+      "translation": "Declaring the languages",
       "where": "src/routes/docs/i18n.fud",
       "at": 5
     },
     "b34254b2": {
       "source": "Lo que se traduce solo",
+      "translation": "What gets translated on its own",
       "where": "src/routes/docs/i18n.fud",
       "at": 6
     },
     "9b73ee0f": {
       "source": "La unidad es la frase",
+      "translation": "The unit is the sentence",
       "where": "src/routes/docs/i18n.fud",
       "at": 7
     },
     "2f0c0e3f": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/i18n.fud",
       "at": 8
     },
     "6b86d68d": {
       "source": "Traducir una app",
+      "translation": "Translating an app",
       "where": "src/routes/docs/i18n.fud",
       "at": 9
     },
     "2cd016e4": {
       "source": "En Fudic, el texto de una página se traduce al compilar. Cada idioma tiene su propio HTML con el texto ya dentro, y el texto que la vista pinta se traduce sin marcarlo.",
+      "translation": "In Fudic, a page's text is translated at build time. Each language has its own HTML with the text already inside, and the text the view renders is translated without marking it.",
       "where": "src/routes/docs/i18n.fud",
       "at": 10
     },
     "82472d71": {
       "source": "En React, Vue o Angular, una traducción suele ser una búsqueda en una tabla mientras se pinta: la página descarga la tabla y el código que la lee. En Fudic, cada componente y cada página se compilan una vez por idioma, con el texto traducido como una constante más. De ahí salen cuatro cosas:",
+      "translation": "In React, Vue or Angular, a translation is usually a table lookup made while rendering: the page downloads the table and the code that reads it. In Fudic, each component and each page is compiled once per language, with the translated text as just another constant. Four things follow:",
       "where": "src/routes/docs/i18n.fud",
       "at": 11
     },
     "900d3862": {
       "source": "<0>Una página sin JavaScript sigue sin JavaScript</0> en todos sus idiomas.",
+      "translation": "<0>A page without JavaScript stays without JavaScript</0> in every language.",
       "where": "src/routes/docs/i18n.fud",
       "at": 12
     },
     "48918edd": {
       "source": "<0>El navegador descarga solo su idioma</0>, nunca las traducciones de los demás.",
+      "translation": "<0>The browser downloads only its own language</0>, never the translations of the others.",
       "where": "src/routes/docs/i18n.fud",
       "at": 13
     },
     "b064fea0": {
       "source": "<0>El servidor, el Service Worker y el navegador escriben el mismo texto</0>, así que la hidratación no cambia nada.",
+      "translation": "<0>The server, the Service Worker and the browser write the same text</0>, so hydration changes nothing.",
       "where": "src/routes/docs/i18n.fud",
       "at": 14
     },
     "d8054871": {
       "source": "<0>Ningún módulo guarda el idioma en una variable</0>: no hay un idioma que cambiar mientras la página está abierta. Cambiar de idioma es ir a otra URL (<1>Idiomas y URLs</1>).",
+      "translation": "<0>No module stores the language in a variable</0>: there is no language to switch while the page is open. Switching languages means going to another URL (<1>Languages and URLs</1>).",
       "where": "src/routes/docs/i18n.fud",
       "at": 15
     },
     "996f8ff3": {
       "source": "El precio es tiempo de build y espacio en <0>dist</0>, que crecen con cada idioma. El usuario no paga nada.",
+      "translation": "The cost is build time and space in <0>dist</0>, which grow with each language. The user pays nothing.",
       "where": "src/routes/docs/i18n.fud",
       "at": 16
     },
     "34b04e42": {
       "source": "Toda app tiene un idioma: el de <0>fudic new --locale</0>, o inglés si no se dijo otro. Para traducirla a más, se añade el módulo con sus idiomas:",
+      "translation": "Every app has one language: the one from <0>fudic new --locale</0>, or English if none was given. To translate it into more, you add the module with its languages:",
       "where": "src/routes/docs/i18n.fud",
       "at": 17
     },
-    "fe3f545f": {
-      "source": "fudic add i18n --locales es,en",
+    "14589bca": {
+      "source": "Instala <0>@fudic/i18n</0> y escribe la lista en <1>fudic.json</1>:",
+      "translation": "Install <0>@fudic/i18n</0> and write the list in <1>fudic.json</1>:",
       "where": "src/routes/docs/i18n.fud",
       "at": 18
     },
-    "14589bca": {
-      "source": "Instala <0>@fudic/i18n</0> y escribe la lista en <1>fudic.json</1>:",
+    "eff82eb9": {
+      "source": "<0>El primero es el idioma en que está escrito el código.</0> En este ejemplo, los textos de los <1>.fud</1> están en español, y el inglés es una traducción.",
+      "translation": "<0>The first is the language the code is written in.</0> In this example, the text in the <1>.fud</1> files is in Spanish, and English is a translation.",
       "where": "src/routes/docs/i18n.fud",
       "at": 19
     },
-    "84c8450d": {
-      "source": "'{'\n  \"kind\": \"app\",\n  \"locales\": [\"es\", \"en\"],\n  \"site\": \"https://example.com\"\n'}'",
+    "3220e540": {
+      "source": "<0>Si el código está en otro, lo dice <1>sourceLocale</1>.</0> El primero de <2>locales</2> es también el idioma por defecto: el de quien no pide ninguno de los otros. Con <3>\"locales\": [\"en\", \"es\"]</3> y <4>\"sourceLocale\": \"es\"</4>, el código está en español y quien llega sin preferencia ve la web en inglés.",
+      "translation": "<0>If the code is in another language, <1>sourceLocale</1> says so.</0> The first of <2>locales</2> is also the default language: the one for visitors who ask for none of the others. With <3>\"locales\": [\"en\", \"es\"]</3> and <4>\"sourceLocale\": \"es\"</4>, the code is in Spanish and a visitor who arrives with no preference sees the site in English.",
       "where": "src/routes/docs/i18n.fud",
       "at": 20
     },
-    "eff82eb9": {
-      "source": "<0>El primero es el idioma en que está escrito el código.</0> En este ejemplo, los textos de los <1>.fud</1> están en español, y el inglés es una traducción.",
+    "dedb7131": {
+      "source": "<0><1>site</1> es el origen en que se publica la app.</0> Con dos idiomas o más, el build lo necesita para escribir las URL absolutas de cada versión (<2>Las otras versiones de una página</2>).",
+      "translation": "<0><1>site</1> is the origin the app is deployed to.</0> With two or more languages, the build needs it to write the absolute URLs of each version (<2>The other versions of a page</2>).",
       "where": "src/routes/docs/i18n.fud",
       "at": 21
     },
-    "3220e540": {
-      "source": "<0>Si el código está en otro, lo dice <1>sourceLocale</1>.</0> El primero de <2>locales</2> es también el idioma por defecto: el de quien no pide ninguno de los otros. Con <3>\"locales\": [\"en\", \"es\"]</3> y <4>\"sourceLocale\": \"es\"</4>, el código está en español y quien llega sin preferencia ve la web en inglés.",
+    "74558c84": {
+      "source": "<0><1>i18nMeta</1> son las <2><meta></2> que el proyecto traduce</0> además de la descripción. Las de la lista <3>text</3> son texto, como el título de Open Graph que enseña un enlace compartido. Las de <4>url</4> son una URL de la app, que recibe el idioma como un enlace. <5>fudic add i18n</5> la escribe con las de Open Graph y Twitter, y el proyecto la cambia a su gusto.",
+      "translation": "<0><1>i18nMeta</1> lists the <2><meta></2> tags the project translates</0> besides the description. Those in the <3>text</3> list are text, such as the Open Graph title shown by a shared link. Those in <4>url</4> are a URL of the app, which gets the language prefix like a link. <5>fudic add i18n</5> writes it with the Open Graph and Twitter ones, and the project changes it as it likes.",
       "where": "src/routes/docs/i18n.fud",
       "at": 22
     },
-    "dedb7131": {
-      "source": "<0><1>site</1> es el origen en que se publica la app.</0> Con dos idiomas o más, el build lo necesita para escribir las URL absolutas de cada versión (<2>Las otras versiones de una página</2>).",
+    "50b09e37": {
+      "source": "Todo lo que la vista pinta como texto es un mensaje que traducir, sin marcar nada:",
+      "translation": "Everything the view renders as text is a message to translate, with nothing to mark:",
       "where": "src/routes/docs/i18n.fud",
       "at": 23
     },
-    "50b09e37": {
-      "source": "Todo lo que la vista pinta como texto es un mensaje que traducir, sin marcar nada:",
+    "980082fe": {
+      "source": "<0>El texto</0> que tiene al menos una letra. Un número o un signo suelto no se traduce.",
+      "translation": "<0>Text</0> that has at least one letter. A lone number or symbol is not translated.",
       "where": "src/routes/docs/i18n.fud",
       "at": 24
     },
-    "980082fe": {
-      "source": "<0>El texto</0> que tiene al menos una letra. Un número o un signo suelto no se traduce.",
+    "79a9a2e9": {
+      "source": "<0>Los atributos que lee una persona</0>: <1>title</1>, <2>alt</2>, <3>placeholder</3>, <4>aria-label</4> y los demás de la lista del estándar HTML y de ARIA.",
+      "translation": "<0>Attributes a person reads</0>: <1>title</1>, <2>alt</2>, <3>placeholder</3>, <4>aria-label</4> and the rest of the list from the HTML and ARIA standards.",
       "where": "src/routes/docs/i18n.fud",
       "at": 25
     },
-    "79a9a2e9": {
-      "source": "<0>Los atributos que lee una persona</0>: <1>title</1>, <2>alt</2>, <3>placeholder</3>, <4>aria-label</4> y los demás de la lista del estándar HTML y de ARIA.",
+    "4e148651": {
+      "source": "<0>La descripción de la página</0>, <1><meta name=\"description\"></1>, y las <2><meta></2> que el proyecto nombra en <3>i18nMeta</3>. Open Graph y Twitter no son HTML, así que el estándar no las cuenta como texto, y por eso las nombra el proyecto.",
+      "translation": "<0>The page description</0>, <1><meta name=\"description\"></1>, and the <2><meta></2> tags the project names in <3>i18nMeta</3>. Open Graph and Twitter are not HTML, so the standard does not count them as text, which is why the project names them.",
       "where": "src/routes/docs/i18n.fud",
       "at": 26
     },
     "07d179da": {
       "source": "<0>Los textos fijos de una expresión que se pinta</0>: los dos lados de <1>@(done ? \"Done\" : \"Pending\")</1>.",
+      "translation": "<0>The fixed strings of an expression that is rendered</0>: both sides of <1>@(done ? \"Done\" : \"Pending\")</1>.",
       "where": "src/routes/docs/i18n.fud",
       "at": 27
     },
-    "b5e03b7a": {
-      "source": "<app-search>\n  <template shadowrootmode=\"open\">\n    <input type=\"search\" placeholder=\"Search the store\" aria-label=\"Search\">\n    <p translate=\"no\">Fudic Store</p>\n  </template>\n</app-search>",
+    "9dfc1bde": {
+      "source": "Aquí se traducen el <0>placeholder</0> y el <1>aria-label</1>. El nombre de la tienda no, porque está bajo <2><3>translate=\"no\"</3></2>, el atributo estándar que también respetan los traductores del navegador.",
+      "translation": "Here the <0>placeholder</0> and the <1>aria-label</1> are translated. The store name is not, because it is under <2><3>translate=\"no\"</3></2>, the standard attribute that browser translators respect too.",
       "where": "src/routes/docs/i18n.fud",
       "at": 28
     },
-    "9dfc1bde": {
-      "source": "Aquí se traducen el <0>placeholder</0> y el <1>aria-label</1>. El nombre de la tienda no, porque está bajo <2><3>translate=\"no\"</3></2>, el atributo estándar que también respetan los traductores del navegador.",
+    "98ae4c94": {
+      "source": "Tampoco se traducen el CSS, los <0><script></0>, <1>@raw</1>, los comentarios, el valor de una prop ni el argumento de un <2>@render</2>. Un string que se pasa a un componente o a un snippet puede ser un texto o un valor que se compara en un <3>@if</3>. Si es un texto, se marca con <4>@t(\"…\")</4>, que no hace falta importar. Lo explica <5>Textos en el código</5>.",
+      "translation": "CSS, <0><script></0>, <1>@raw</1>, comments, a prop's value and the argument of a <2>@render</2> are not translated either. A string passed to a component or a snippet can be text or a value compared in an <3>@if</3>. If it is text, mark it with <4>@t(\"…\")</4>, which needs no import. <5>Text in code</5> explains it.",
       "where": "src/routes/docs/i18n.fud",
       "at": 29
     },
-    "d16042cd": {
-      "source": "Tampoco se traducen el CSS, los <0><script></0>, <1>@raw</1>, los comentarios ni el valor de una prop. Un string que se pasa a un componente puede ser un texto o un valor, así que, si es un texto, se marca con <2>t()</2> (<3>Textos en el código</3>).",
+    "c6f146c2": {
+      "source": "Un mensaje no es cada trozo de texto, sino la frase entera, con lo que lleva dentro:",
+      "translation": "A message is not each piece of text but the whole sentence, with everything inside it:",
       "where": "src/routes/docs/i18n.fud",
       "at": 30
     },
-    "c6f146c2": {
-      "source": "Un mensaje no es cada trozo de texto, sino la frase entera, con lo que lleva dentro:",
+    "73fd000d": {
+      "source": "Es un solo mensaje:",
+      "translation": "It is a single message:",
       "where": "src/routes/docs/i18n.fud",
       "at": 31
     },
-    "6e6a4ba3": {
-      "source": "<p>Hello <b>@user.name</b>, you have @count messages</p>",
+    "de587f94": {
+      "source": "<0>Cada expresión es un hueco</0> con nombre: <1>@user.name</1> es <2>'{'name'}'</2>.",
+      "translation": "<0>Each expression is a named hole</0>: <1>@user.name</1> is <2>'{'name'}'</2>.",
       "where": "src/routes/docs/i18n.fud",
       "at": 32
     },
-    "73fd000d": {
-      "source": "Es un solo mensaje:",
+    "847e27c3": {
+      "source": "<0>Cada elemento de la frase es una etiqueta numerada</0>: <1><b></1> es <2>'<'0>…'<'/0></2>. Sus atributos no viajan: quien traduce mueve la etiqueta, no la reescribe.",
+      "translation": "<0>Each element of the sentence is a numbered tag</0>: <1><b></1> is <2>'<'0>…'<'/0></2>. Its attributes do not travel: the translator moves the tag, not rewrites it.",
       "where": "src/routes/docs/i18n.fud",
       "at": 33
     },
-    "654a31cd": {
-      "source": "Hello '<'0>'{'name'}<'/0>, you have '{'count'}' messages",
+    "96c88359": {
+      "source": "<0>El orden lo decide la traducción.</0> <1>'{'count'}' mensajes para '<'0>'{'name'}<'/0></1> es igual de válida, y la página se compila en ese orden.",
+      "translation": "<0>The translation decides the order.</0> <1>'{'count'}' messages for '<'0>'{'name'}<'/0></1> is just as valid, and the page is compiled in that order.",
       "where": "src/routes/docs/i18n.fud",
       "at": 34
     },
-    "de587f94": {
-      "source": "<0>Cada expresión es un hueco</0> con nombre: <1>@user.name</1> es <2>'{'name'}'</2>.",
+    "41cac409": {
+      "source": "Traducir trozo a trozo obliga a que todos los idiomas pongan las palabras en el mismo orden, y no lo hacen. Una frase termina donde empieza un elemento de bloque, un componente o un <0>@if</0>. Los elementos de texto, como <1><a></1>, <2><em></2> o <3><code></3>, quedan dentro de la frase.",
+      "translation": "Translating piece by piece forces every language to put the words in the same order, and they do not. A sentence ends where a block element, a component or an <0>@if</0> begins. Text-level elements, such as <1><a></1>, <2><em></2> or <3><code></3>, stay inside the sentence.",
       "where": "src/routes/docs/i18n.fud",
       "at": 35
     },
-    "847e27c3": {
-      "source": "<0>Cada elemento de la frase es una etiqueta numerada</0>: <1><b></1> es <2>'<'0>…'<'/0></2>. Sus atributos no viajan: quien traduce mueve la etiqueta, no la reescribe.",
+    "d049da94": {
+      "source": "<0><1>translate</1></0>: qué no se traduce.",
+      "translation": "<0><1>translate</1></0>: what is not translated.",
       "where": "src/routes/docs/i18n.fud",
       "at": 36
     },
-    "96c88359": {
-      "source": "<0>El orden lo decide la traducción.</0> <1>'{'count'}' mensajes para '<'0>'{'name'}<'/0></1> es igual de válida, y la página se compila en ese orden.",
+    "890f2cc5": {
+      "source": "<0><1>lang</1></0>: el idioma de un documento o de un trozo.",
+      "translation": "<0><1>lang</1></0>: the language of a document or of a piece of it.",
       "where": "src/routes/docs/i18n.fud",
       "at": 37
     },
-    "41cac409": {
-      "source": "Traducir trozo a trozo obliga a que todos los idiomas pongan las palabras en el mismo orden, y no lo hacen. Una frase termina donde empieza un elemento de bloque, un componente o un <0>@if</0>. Los elementos de texto, como <1><a></1>, <2><em></2> o <3><code></3>, quedan dentro de la frase.",
+    "43cd7894": {
+      "source": "<0><1>Intl</1></0>: lo que el estándar de JavaScript sabe de cada idioma, y en lo que se apoyan los pipes.",
+      "translation": "<0><1>Intl</1></0>: what the JavaScript standard knows about each language, and what pipes build on.",
       "where": "src/routes/docs/i18n.fud",
       "at": 38
     },
-    "d049da94": {
-      "source": "<0><1>translate</1></0>: qué no se traduce.",
+    "5277df3f": {
+      "source": "Las cabeceras del Service Worker",
+      "translation": "The Service Worker's headers",
       "where": "src/routes/docs/i18n.fud",
       "at": 39
     },
-    "890f2cc5": {
-      "source": "<0><1>lang</1></0>: el idioma de un documento o de un trozo.",
+    "e36b6e16": {
+      "source": "Textos en el código",
+      "translation": "Text in code",
       "where": "src/routes/docs/i18n.fud",
       "at": 40
-    },
-    "43cd7894": {
-      "source": "<0><1>Intl</1></0>: lo que el estándar de JavaScript sabe de cada idioma, y en lo que se apoyan los pipes.",
-      "where": "src/routes/docs/i18n.fud",
-      "at": 41
     }
   }
 }

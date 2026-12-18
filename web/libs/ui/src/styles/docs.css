@@ -304,9 +304,14 @@ ui-note > :last-child {
 
 a[target="_blank"]::after {
   content: "\2009\2197";
-  content: "\2009\2197" / " (se abre en otra pestaña)";
+  content: "\2009\2197" / " (opens in a new tab)";
   display: inline-block;
   font-size: 0.85em;
+}
+
+a[target="_blank"]:lang(es)::after {
+  content: "\2009\2197";
+  content: "\2009\2197" / " (se abre en otra pestaña)";
 }
 
 /* A flow: the steps of a round trip as an ordered list, one box per step and the side that runs it

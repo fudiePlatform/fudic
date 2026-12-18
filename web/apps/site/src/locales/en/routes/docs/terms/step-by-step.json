@@ -2,123 +2,123 @@
   "routes/docs/terms/step-by-step.fud": {
     "406281fe": {
       "source": "Preparar y actuar · Fudic",
+      "translation": "Arrange and act · Fudic",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 0
     },
     "3c78520c": {
       "source": "Un given propio prepara el navegador antes de abrir la página, como entrar con un usuario. Un when propio hace lo que haría el usuario y espera a que la página responda con ctx.act.",
+      "translation": "A custom given prepares the browser before the page opens, such as signing in as a user. A custom when does what the user would do and waits for the page to respond with ctx.act.",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 1
     },
     "5a695bf4": {
       "source": "Un given y un when propios, con lo que trae de nuevo cada uno.",
+      "translation": "A custom given and a custom when, and what each one adds.",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 2
     },
     "1b6fc141": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 3
     },
     "c81513ca": {
       "source": "El criterio",
+      "translation": "The criterion",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 4
     },
     "bc08cd66": {
       "source": "Un <0>given</0>: antes de abrir la página",
+      "translation": "A <0>given</0>: before the page opens",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 5
     },
     "1c88b2bc": {
       "source": "Un <0>when</0>: lo que hace el usuario",
+      "translation": "A <0>when</0>: what the user does",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 6
     },
     "90cc92d4": {
       "source": "Cuando no puede hacer su trabajo",
+      "translation": "When it can''t do its job",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 7
     },
     "a89f6def": {
       "source": "Preparar y actuar",
+      "translation": "Arrange and act",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 8
     },
     "26b93a84": {
       "source": "Un <0>then</0> mira la página. Los otros dos bloques la preparan y la usan: un <1>given</1> se ejecuta antes de abrirla, y un <2>when</2> hace lo que haría el usuario. Se escriben igual que el <3>then</3> de <4>Tus propios pasos</4>, con una diferencia en cada uno.",
+      "translation": "A <0>then</0> looks at the page. The other two blocks prepare it and use it: a <1>given</1> runs before the page opens, and a <2>when</2> does what the user would do. You write them like the <3>then</3> in <4>Your own steps</4>, with one difference in each.",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 9
     },
     "92f8b8fd": {
       "source": "La misma tienda, ahora con un usuario que ha entrado y un libro que se añade por su nombre:",
+      "translation": "The same shop, now with a signed-in user and a book that is added by name:",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 10
     },
-    "c305328c": {
-      "source": "page /shop\n\ncriterion adding-a-book\n  given\n    signed-in-as ana\n  when\n    add-to-cart \"The Hobbit\"\n  then\n    text h1 \"Hello, ana\"\n    cart-has 1",
+    "7758b366": {
+      "source": "Un <0>token</0> es una palabra sin comillas, como un nombre de usuario. Un <1>string</1> admite también un texto entre comillas, como un título con espacios.",
+      "translation": "A <0>token</0> is a word without quotes, like a username. A <1>string</1> also accepts quoted text, like a title with spaces.",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 11
     },
-    "cdf590eb": {
-      "source": "fudic g term given signed-in-as --param user:token\nfudic g term when add-to-cart --param product:string",
+    "7fd1be66": {
+      "source": "La tienda sabe quién ha entrado por la cookie <0>session</0>. <1>signed-in-as</1> la pone en el navegador, y cuando la página se abre ya viaja con la primera petición:",
+      "translation": "The shop knows who has signed in from the <0>session</0> cookie. <1>signed-in-as</1> sets it in the browser, so when the page opens it already travels with the first request:",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 12
     },
-    "7758b366": {
-      "source": "Un <0>token</0> es una palabra sin comillas, como un nombre de usuario. Un <1>string</1> admite también un texto entre comillas, como un título con espacios.",
+    "6e6cb226": {
+      "source": "<0>ctx.page</0> es la <1>página de Playwright</1>, que todavía no ha navegado. <2>ctx.url</2> es la dirección donde se abrirá. La cookie va a <3>/</3> para que viaje con todas las peticiones de la tienda.",
+      "translation": "<0>ctx.page</0> is the <1>Playwright page</1>, which hasn''t navigated yet. <2>ctx.url</2> is the address where it will open. The cookie is set on <3>/</3> so it travels with every request to the shop.",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 13
     },
-    "7fd1be66": {
-      "source": "La tienda sabe quién ha entrado por la cookie <0>session</0>. <1>signed-in-as</1> la pone en el navegador, y cuando la página se abre ya viaja con la primera petición:",
+    "cf6131ea": {
+      "source": "Un <0>when</0> hace el gesto dentro de <1>ctx.act</1>. Así Fudic espera a que la página termine de responder antes del paso siguiente:",
+      "translation": "A <0>when</0> performs the gesture inside <1>ctx.act</1>. That way Fudic waits for the page to finish responding before the next step:",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 14
     },
-    "131d3491": {
-      "source": "export const meta = '{'\n  name: ''signed-in-as'',\n  block: ''given'',\n  params: [\n    '{' name: ''user'', type: ''token'' '}',\n  ],\n  describe: ('{' user '}') => `$'{'user'}' is signed in`,\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term<string>[''run'']'}' */\nexport async function run(ctx, '{' user '}') '{'\n  await ctx.page.context().addCookies([\n    '{' name: ''session'', value: String(user), url: new URL(''/'', ctx.url).href '}',\n  ]);\n  return '{' pass: true, evidence: `session cookie for $'{'user'}'` '}';\n'}'",
+    "c9394302": {
+      "source": "La referencia al botón está aquí y no en cada criterio. Si el botón cambia de texto, se cambia esta línea. <0>ctx.act</0> recibe el elemento y el gesto, y espera a las peticiones que lanza el clic, al código que pinta el resultado y a que el componente se active si era su primer clic.",
+      "translation": "The reference to the button lives here and not in every criterion. If the button''s text changes, you change this one line. <0>ctx.act</0> takes the element and the gesture, and waits for the requests the click sends, for the code that renders the result, and for the component to activate if it was its first click.",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 15
     },
-    "6e6cb226": {
-      "source": "<0>ctx.page</0> es la <1>página de Playwright</1>, que todavía no ha navegado. <2>ctx.url</2> es la dirección donde se abrirá. La cookie va a <3>/</3> para que viaje con todas las peticiones de la tienda.",
+    "6ff31bdd": {
+      "source": "Un <0>given</0> o un <1>when</1> que no puede hacer su trabajo para el criterio en ese paso. Si devuelve <2>pass: false</2>, el criterio falla con la evidencia del paso. Si lanza un error, el criterio no puede terminar. Con <3>add-to-cart \"Emma\"</3>, un libro que la tienda no tiene, el clic espera 5 segundos al botón y lanza:",
+      "translation": "A <0>given</0> or a <1>when</1> that can''t do its job stops the criterion at that step. If it returns <2>pass: false</2>, the criterion fails with the step''s evidence. If it throws an error, the criterion can''t finish. With <3>add-to-cart \"Emma\"</3>, a book the shop doesn''t have, the click waits 5 seconds for the button and throws:",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 16
     },
-    "cf6131ea": {
-      "source": "Un <0>when</0> hace el gesto dentro de <1>ctx.act</1>. Así Fudic espera a que la página termine de responder antes del paso siguiente:",
+    "763e8ba8": {
+      "source": "El <0>!</0> marca un criterio que no pudo terminar. Un <1>✗</1> es un <2>then</2> que no se cumplió.",
+      "translation": "The <0>!</0> marks a criterion that couldn''t finish. A <1>✗</1> is a <2>then</2> that didn''t hold.",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 17
     },
-    "692ecd64": {
-      "source": "export const meta = '{'\n  name: ''add-to-cart'',\n  block: ''when'',\n  params: [\n    '{' name: ''product'', type: ''string'' '}',\n  ],\n  describe: ('{' product '}') => `the user adds \"$'{'product'}'\" to the cart`,\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term<string>[''run'']'}' */\nexport async function run(ctx, '{' product '}') '{'\n  const button = ctx.locate(`role:article/\"$'{'product'}'\">role:button/\"Add to cart\"`);\n  await ctx.act(button, () => button.click());\n  return '{' pass: true, evidence: `added $'{'product'}'` '}';\n'}'",
+    "e1f2cc16": {
+      "source": "Tus propios pasos",
+      "translation": "Your own steps",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 18
     },
-    "c9394302": {
-      "source": "La referencia al botón está aquí y no en cada criterio. Si el botón cambia de texto, se cambia esta línea. <0>ctx.act</0> recibe el elemento y el gesto, y espera a las peticiones que lanza el clic, al código que pinta el resultado y a que el componente se active si era su primer clic.",
+    "29cfd49f": {
+      "source": "Lo que comparten tus términos",
+      "translation": "What your terms share",
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 19
-    },
-    "bcd32f4d": {
-      "source": "page-shop\n  ✓ adding-a-book  1207 ms",
-      "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 20
-    },
-    "6ff31bdd": {
-      "source": "Un <0>given</0> o un <1>when</1> que no puede hacer su trabajo para el criterio en ese paso. Si devuelve <2>pass: false</2>, el criterio falla con la evidencia del paso. Si lanza un error, el criterio no puede terminar. Con <3>add-to-cart \"Emma\"</3>, un libro que la tienda no tiene, el clic espera 5 segundos al botón y lanza:",
-      "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 21
-    },
-    "abdb5764": {
-      "source": "page-shop\n  ! adding-a-book  5967 ms\n      when the user adds \"Emma\" to the cart\n        error: locator.evaluate: Timeout 5000ms exceeded.",
-      "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 22
-    },
-    "763e8ba8": {
-      "source": "El <0>!</0> marca un criterio que no pudo terminar. Un <1>✗</1> es un <2>then</2> que no se cumplió.",
-      "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 23
     }
   }
 }

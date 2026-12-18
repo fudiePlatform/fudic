@@ -2,143 +2,177 @@
   "routes/docs/service-worker/isomorphic.fud": {
     "81700225": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 8
     },
     "153bf893": {
       "source": "Render isomórfico · Fudic",
+      "translation": "Isomorphic rendering · Fudic",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 0
     },
     "815f05a6": {
       "source": "El render isomórfico de Fudic: el mismo código de cada página pinta al construir, en el servidor y en el Service Worker. Qué parte del @code se ejecuta al pintar y qué se queda en el navegador o en el servidor.",
+      "translation": "Fudic''s isomorphic rendering: the same code of each page renders at build time, on the server and in the Service Worker. Which part of the @code runs when rendering and which stays in the browser or on the server.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 1
     },
     "d897d9c4": {
       "source": "El mismo código pinta al construir, en el servidor y en el Service Worker.",
+      "translation": "The same code renders at build time, on the server and in the Service Worker.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 2
     },
     "8a383821": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 3
     },
     "d293e9ac": {
       "source": "Tres sitios, el mismo HTML",
+      "translation": "Three places, the same HTML",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 4
     },
     "a68fc2a2": {
       "source": "Lo que se ejecuta al pintar",
+      "translation": "What runs when rendering",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 5
     },
     "341e00dc": {
       "source": "Dónde va cada cosa",
+      "translation": "Where each thing goes",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 6
     },
     "641d00fa": {
       "source": "Para que pinte igual en todas partes",
+      "translation": "Rendering the same everywhere",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 7
     },
     "0206c0e7": {
       "source": "Render isomórfico",
+      "translation": "Isomorphic rendering",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 9
     },
     "3abb3fc6": {
       "source": "Una página de Fudic se pinta con el mismo código en tres sitios: al construir la web, en el servidor y en el Service Worker. Para que el HTML salga igual, al pintar solo se ejecuta la parte del <0>@code</0> que la página muestra.",
+      "translation": "A Fudic page is rendered with the same code in three places: when building the site, on the server and in the Service Worker. So that the HTML comes out the same, rendering only runs the part of the <0>@code</0> that the page displays.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 10
     },
     "af8df62b": {
       "source": "<0>Al construir</0>, si la página es <1>ssg</1>.",
+      "translation": "<0>At build time</0>, if the page is <1>ssg</1>.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 11
     },
     "26ebce9a": {
       "source": "<0>En el servidor</0>, cuando alguien la pide.",
+      "translation": "<0>On the server</0>, when someone requests it.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 12
     },
     "f076a888": {
       "source": "<0>En el Service Worker</0>, dentro del navegador del usuario.",
+      "translation": "<0>In the Service Worker</0>, inside the user''s browser.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 13
     },
     "a3ff98a1": {
       "source": "Por eso una página pasa de un modo a otro cambiando una palabra en su <0>.fudapi</0>, sin tocar su <1>.fud</1> (<2>Cuándo se pinta: los modos</2>).",
+      "translation": "That is why a page switches from one mode to another by changing one word in its <0>.fudapi</0>, without touching its <1>.fud</1> (<2>When it renders: the modes</2>).",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 14
     },
     "8b69cfc2": {
       "source": "En dos de esos tres sitios no hay navegador. Una página que lee <0>window.innerWidth</0> para mostrarlo falla en el servidor, donde <1>window</1> no existe.",
+      "translation": "Two of those three places have no browser. A page that reads <0>window.innerWidth</0> to display it fails on the server, where <1>window</1> doesn''t exist.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 15
     },
     "1fb4c652": {
       "source": "El compilador separa del <0>@code</0> lo que el HTML muestra: las props, los signals y los <1>computed</1> que aparecen en el markup, junto con todo lo que estos usan, y los servicios de <2>inject</2> y <3>provide</3>. Solo eso se ejecuta al pintar. Lo demás se queda para el navegador:",
+      "translation": "The compiler separates out of the <0>@code</0> what the HTML displays: the props, signals and <1>computed</1> values that appear in the markup, along with everything they use, and the services from <2>inject</2> and <3>provide</3>. Only that runs when rendering. The rest is left for the browser:",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 16
     },
-    "7ff709cd": {
-      "source": "@code '{'\n  import '{' signal, computed, effect '}' from \"@fudic/core\";\n\n  const count = signal(1);                       // painted: runs everywhere\n  const double = computed(() => count() * 2);    // painted: runs everywhere\n\n  effect(() => '{'                                 // browser only\n    document.title = `$'{'count()'}' items`;\n  '}');\n\n  function add() '{'                               // browser only: a handler\n    count.set(count() + 1);\n  '}'\n'}'\n\n<button type=\"button\" @click=@add>@count() · @double()</button>",
+    "3ea52569": {
+      "source": "El botón muestra <0>count</0> y <1>double</1>, así que esas dos líneas se ejecutan en los tres sitios. El <2>effect</2> toca <3>document</3>, y <4>add</4> solo se llama al hacer clic: ninguno de los dos hace falta para escribir el botón.",
+      "translation": "The button displays <0>count</0> and <1>double</1>, so those two lines run in all three places. The <2>effect</2> touches <3>document</3>, and <4>add</4> is only called on click: neither is needed to write the button.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 17
     },
-    "3ea52569": {
-      "source": "El botón muestra <0>count</0> y <1>double</1>, así que esas dos líneas se ejecutan en los tres sitios. El <2>effect</2> toca <3>document</3>, y <4>add</4> solo se llama al hacer clic: ninguno de los dos hace falta para escribir el botón.",
+    "016ef8dd": {
+      "source": "<0>Solo en el navegador</0>: los <1>effect</1>, los hooks del ciclo de vida (<2>Ciclo de vida</2>), los handlers de eventos y las llamadas de un <3>task</3>. Al pintar, un <4>task</4> muestra su valor <5>initial</5> (<6><7>task</7></6>). Aquí va todo lo que necesita <8>window</8>, <9>document</9> o el tamaño de la pantalla.",
+      "translation": "<0>Only in the browser</0>: <1>effect</1>s, lifecycle hooks (<2>Lifecycle</2>), event handlers and the calls of a <3>task</3>. When rendering, a <4>task</4> displays its <5>initial</5> value (<6><7>task</7></6>). Everything that needs <8>window</8>, <9>document</9> or the screen size goes here.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 18
     },
-    "016ef8dd": {
-      "source": "<0>Solo en el navegador</0>: los <1>effect</1>, los hooks del ciclo de vida (<2>Ciclo de vida</2>), los handlers de eventos y las llamadas de un <3>task</3>. Al pintar, un <4>task</4> muestra su valor <5>initial</5> (<6><7>task</7></6>). Aquí va todo lo que necesita <8>window</8>, <9>document</9> o el tamaño de la pantalla.",
+    "7c1abe83": {
+      "source": "<0>Solo en el servidor</0>: el código del <1>.fudapi</1>, como <2>load</2>, con la base de datos, los secretos y los ficheros. La página recibe su resultado como <3>data</3> (<4>Los datos de la página</4>). Ese código nunca llega al navegador: el Service Worker no ejecuta <5>load</5>, sino que pide su resultado al servidor.",
+      "translation": "<0>Only on the server</0>: the <1>.fudapi</1> code, such as <2>load</2>, with the database, the secrets and the files. The page receives its result as <3>data</3> (<4>The page''s data</4>). That code never reaches the browser: the Service Worker doesn''t run <5>load</5>, it requests its result from the server.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 19
     },
-    "7c1abe83": {
-      "source": "<0>Solo en el servidor</0>: el código del <1>.fudapi</1>, como <2>load</2>, con la base de datos, los secretos y los ficheros. La página recibe su resultado como <3>data</3> (<4>Los datos de la página</4>). Ese código nunca llega al navegador: el Service Worker no ejecuta <5>load</5>, sino que pide su resultado al servidor.",
+    "64d780ce": {
+      "source": "<0>Lo que el HTML muestra no usa APIs del navegador.</0> Dale a <1>signal(window.innerWidth)</1> un valor fijo al crearlo y ponle el de verdad en un <2>afterHydrate</2>.",
+      "translation": "<0>What the HTML displays doesn''t use browser APIs.</0> Give <1>signal(window.innerWidth)</1> a fixed value when you create it and set the real one in an <2>afterHydrate</2>.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 20
     },
-    "64d780ce": {
-      "source": "<0>Lo que el HTML muestra no usa APIs del navegador.</0> Dale a <1>signal(window.innerWidth)</1> un valor fijo al crearlo y ponle el de verdad en un <2>afterHydrate</2>.",
+    "4bfeeb14": {
+      "source": "<0>Las fechas y los números, con pipes.</0> <1>toLocaleDateString()</1> depende de la máquina; un pipe da el mismo texto en el servidor y en el navegador (<2>Pipes</2>).",
+      "translation": "<0>Dates and numbers, with pipes.</0> <1>toLocaleDateString()</1> depends on the machine; a pipe gives the same text on the server and in the browser (<2>Pipes</2>).",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 21
     },
-    "4bfeeb14": {
-      "source": "<0>Las fechas y los números, con pipes.</0> <1>toLocaleDateString()</1> depende de la máquina; un pipe da el mismo texto en el servidor y en el navegador (<2>Pipes</2>).",
+    "b0e277ff": {
+      "source": "<0>En el markup, solo las expresiones que Fudic admite</0> (<1>Expresiones y control de flujo</1>), que dan el mismo resultado en los tres sitios.",
+      "translation": "<0>In the markup, only the expressions Fudic supports</0> (<1>Expressions and control flow</1>), which give the same result in all three places.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 22
     },
-    "b0e277ff": {
-      "source": "<0>En el markup, solo las expresiones que Fudic admite</0> (<1>Expresiones y control de flujo</1>), que dan el mismo resultado en los tres sitios.",
+    "576f793f": {
+      "source": "<0>Una página que depende de quién la mira es <1>ssr</1>.</0> Al construir no hay usuario, y los datos de una página así no se guardan en el Service Worker (<2>Sesión y cookies</2>).",
+      "translation": "<0>A page that depends on who is looking at it is <1>ssr</1>.</0> There is no user at build time, and the data of such a page isn''t stored in the Service Worker (<2>Session and cookies</2>).",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 23
     },
-    "576f793f": {
-      "source": "<0>Una página que depende de quién la mira es <1>ssr</1>.</0> Al construir no hay usuario, y los datos de una página así no se guardan en el Service Worker (<2>Sesión y cookies</2>).",
+    "2f79be02": {
+      "source": "La página llega pintada, pero sin vida: el JavaScript de cada componente se ejecuta después en el navegador, en su primera interacción, o al cargar si tiene un <0>effect</0> (<1>Hidratación</1>).",
+      "translation": "The page arrives rendered, but inert: each component''s JavaScript runs afterwards in the browser, on its first interaction, or on load if it has an <0>effect</0> (<1>Hydration</1>).",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 24
     },
-    "2f79be02": {
-      "source": "La página llega pintada, pero sin vida: el JavaScript de cada componente se ejecuta después en el navegador, en su primera interacción, o al cargar si tiene un <0>effect</0> (<1>Hidratación</1>).",
+    "2828d955": {
+      "source": "<0>Declarative Shadow DOM</0>: el HTML que escriben los tres sitios.",
+      "translation": "<0>Declarative Shadow DOM</0>: the HTML all three places write.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 25
     },
-    "2828d955": {
-      "source": "<0>Declarative Shadow DOM</0>: el HTML que escriben los tres sitios.",
+    "dcdd770c": {
+      "source": "<0>Service Worker API</0>: donde ocurre el tercero.",
+      "translation": "<0>Service Worker API</0>: where the third one happens.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 26
     },
-    "dcdd770c": {
-      "source": "<0>Service Worker API</0>: donde ocurre el tercero.",
+    "bd4abb96": {
+      "source": "Datos y páginas en caché",
+      "translation": "Cached data and pages",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 27
+    },
+    "16e22d32": {
+      "source": "Las cabeceras del Service Worker",
+      "translation": "The Service Worker''s headers",
+      "where": "src/routes/docs/service-worker/isomorphic.fud",
+      "at": 28
     }
   }
 }

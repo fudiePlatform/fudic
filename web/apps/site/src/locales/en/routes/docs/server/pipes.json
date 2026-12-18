@@ -2,163 +2,183 @@
   "routes/docs/server/pipes.fud": {
     "63428399": {
       "source": "<0>Usa el idioma que recibes</0>, no uno fijo: no todos los idiomas pasan a mayúsculas igual.",
+      "translation": "<0>Use the language you receive</0>, not a fixed one: not every language uppercases the same way.",
       "where": "src/routes/docs/server/pipes.fud",
-      "at": 26
+      "at": 22
     },
     "2784836e": {
       "source": "Pipes · Fudic",
+      "translation": "Pipes · Fudic",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 0
     },
     "c4dd11a6": {
       "source": "Pipes en Fudic: los formatos que trae Fudic sobre Intl (fechas, números, monedas, porcentajes, tiempo relativo y listas) y cómo escribir uno propio que formatea igual en el servidor y en el navegador.",
+      "translation": "Pipes in Fudic: the formats Fudic ships on top of Intl (dates, numbers, currencies, percentages, relative time and lists) and how to write your own, which formats the same on the server and in the browser.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 1
     },
     "dce57914": {
       "source": "Los pipes de Fudic y cómo se escribe uno propio.",
+      "translation": "Fudic''s pipes and how to write your own.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 2
     },
     "c6d9bbbc": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 3
     },
     "7e774410": {
       "source": "Qué es un pipe",
+      "translation": "What a pipe is",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 4
     },
     "53791f91": {
       "source": "Los que trae Fudic",
+      "translation": "The ones Fudic ships with",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 5
     },
     "e8804ef9": {
       "source": "Escribir un pipe",
+      "translation": "Writing a pipe",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 6
     },
     "85b02cf6": {
       "source": "El estándar, en MDN",
+      "translation": "The standard, on MDN",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 7
     },
     "037f8db5": {
       "source": "Pipes",
+      "translation": "Pipes",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 8
     },
     "0d6fab3f": {
       "source": "Un pipe convierte un valor en el texto que se pinta, en el idioma de la página: <0>@(total() | euros)</0> escribe <1>1.234,50 €</1> en una página en español y <2>€1,234.50</2> en una en inglés. Se aplica en la vista con <3>|</3> (<4>Expresiones</4>).",
+      "translation": "A pipe turns a value into the text that gets rendered, in the page''s language: <0>@(total() | euros)</0> writes <1>1.234,50 €</1> on a Spanish page and <2>€1,234.50</2> on an English one. You apply it in the view with <3>|</3> (<4>Expressions</4>).",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 9
     },
     "06640094": {
       "source": "Da el mismo texto en el servidor y en el navegador. Un <0>toLocaleDateString()</0> escrito a mano depende de cada máquina, y la página cambiaría al hidratarse.",
+      "translation": "It produces the same text on the server and in the browser. A hand-written <0>toLocaleDateString()</0> depends on each machine, and the page would change when it hydrates.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 10
     },
     "841fc404": {
       "source": "<0>@fudic/core</0> trae seis, sobre <1><2>Intl</2></1>, el estándar de JavaScript para formatear según el idioma. Sus opciones son las de <3>Intl</3>:",
+      "translation": "<0>@fudic/core</0> ships six, built on <1><2>Intl</2></1>, the JavaScript standard for language-aware formatting. Their options are those of <3>Intl</3>:",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 11
     },
     "05262eb7": {
       "source": "<0>date(options)</0>: una fecha.",
+      "translation": "<0>date(options)</0>: a date.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 12
     },
     "ad40cf68": {
       "source": "<0>number(options)</0>: un número.",
+      "translation": "<0>number(options)</0>: a number.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 13
     },
     "ee25f500": {
       "source": "<0>currency(\"EUR\")</0>: un importe.",
+      "translation": "<0>currency(\"EUR\")</0>: an amount of money.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 14
     },
     "5b5fe5dc": {
       "source": "<0>percent()</0>: una fracción, <1>0.25</1> es «25 %».",
+      "translation": "<0>percent()</0>: a fraction, <1>0.25</1> is \"25%\".",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 15
     },
     "cccae9ec": {
       "source": "<0>relativeTime(\"day\")</0>: <1>-1</1> es «ayer».",
+      "translation": "<0>relativeTime(\"day\")</0>: <1>-1</1> is \"yesterday\".",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 16
     },
     "96f5bd3d": {
       "source": "<0>list()</0>: «Ana, Luis y Marta».",
+      "translation": "<0>list()</0>: \"Ana, Luis and Marta\".",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 17
     },
-    "a9e05e93": {
-      "source": "@code '{'\n  import '{' date '}' from \"@fudic/core\";\n\n  const day = date('{' dateStyle: \"long\", timeZone: \"Europe/Madrid\" '}');\n'}'\n\n<p>Published on @(post.published | day)</p>",
+    "64f9aac9": {
+      "source": "<0>date</0> exige <1>timeZone</1>: sin ella, el servidor y el navegador formatearían la misma fecha en zonas distintas.",
+      "translation": "<0>date</0> requires <1>timeZone</1>: without it, the server and the browser would format the same date in different time zones.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 18
     },
-    "64f9aac9": {
-      "source": "<0>date</0> exige <1>timeZone</1>: sin ella, el servidor y el navegador formatearían la misma fecha en zonas distintas.",
+    "28e52c10": {
+      "source": "El idioma no se le pasa al pipe: lo pone la página. Con varios idiomas, cada página se compila en el suyo.",
+      "translation": "You don''t pass the language to the pipe: the page provides it. With several languages, each page is compiled in its own.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 19
     },
-    "28e52c10": {
-      "source": "El idioma no se le pasa al pipe: lo pone la página. Con varios idiomas, cada página se compila en el suyo.",
+    "579e9af8": {
+      "source": "Para un formato que <0>Intl</0> no trae, <1>fudic g pipe initials --on str</1> crea tres ficheros en <2>src/pipes/</2>: la declaración, la implementación y su test.",
+      "translation": "For a format that <0>Intl</0> doesn''t provide, <1>fudic g pipe initials --on str</1> creates three files in <2>src/pipes/</2>: the declaration, the implementation and its test.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 20
     },
-    "579e9af8": {
-      "source": "Para un formato que <0>Intl</0> no trae, <1>fudic g pipe initials --on str</1> crea tres ficheros en <2>src/pipes/</2>: la declaración, la implementación y su test.",
+    "9b89cb66": {
+      "source": "<0><1>src/pipes</1> no es ni de servidor ni de navegador</0>: su código se ejecuta en los dos.",
+      "translation": "<0><1>src/pipes</1> is neither server nor browser code</0>: it runs in both.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 21
     },
-    "7496da39": {
-      "source": "# The initials of a name: \"ada lovelace\" → \"AL\".\npipe initials\n  on str",
-      "where": "src/routes/docs/server/pipes.fud",
-      "at": 22
-    },
-    "807a4f54": {
-      "source": "import '{' initials '}' from \"fudic:pipes/initials\";\n\nexport default initials.implement((value, locale) =>\n  value.split(/\\s+/u).map((w) => w.charAt(0).toLocaleUpperCase(locale)).join(\"\"),\n);",
+    "3d85ad2a": {
+      "source": "<0>Un pipe puede recibir parámetros</0>, declarados con su tipo (<1>max u16</1>). Entonces se configura como los de Fudic: <2>const corto = truncar('{' max: 40 '}')</2>.",
+      "translation": "<0>A pipe can take parameters</0>, declared with their types (<1>max u16</1>). You then configure it like Fudic''s own: <2>const corto = truncar('{' max: 40 '}')</2>.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 23
     },
-    "3d05c0ba": {
-      "source": "@code '{'\n  import initials from \"../pipes/initials\";\n'}'\n\n<span class=\"avatar\">@(user.name | initials)</span>",
+    "ef155bf9": {
+      "source": "<0>Una librería publica sus pipes igual</0>, y una app los importa por el nombre del paquete.",
+      "translation": "<0>A library publishes its pipes the same way</0>, and an app imports them by the package name.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 24
     },
-    "9b89cb66": {
-      "source": "<0><1>src/pipes</1> no es ni de servidor ni de navegador</0>: su código se ejecuta en los dos.",
+    "22cd2124": {
+      "source": "<0><1>Intl</1></0>: el formateo según el idioma.",
+      "translation": "<0><1>Intl</1></0>: language-aware formatting.",
       "where": "src/routes/docs/server/pipes.fud",
       "at": 25
     },
-    "3d85ad2a": {
-      "source": "<0>Un pipe puede recibir parámetros</0>, declarados con su tipo (<1>max u16</1>). Entonces se configura como los de Fudic: <2>const corto = truncar('{' max: 40 '}')</2>.",
-      "where": "src/routes/docs/server/pipes.fud",
-      "at": 27
-    },
-    "ef155bf9": {
-      "source": "<0>Una librería publica sus pipes igual</0>, y una app los importa por el nombre del paquete.",
-      "where": "src/routes/docs/server/pipes.fud",
-      "at": 28
-    },
-    "22cd2124": {
-      "source": "<0><1>Intl</1></0>: el formateo según el idioma.",
-      "where": "src/routes/docs/server/pipes.fud",
-      "at": 29
-    },
     "530d4b12": {
       "source": "<0><1>Intl.DateTimeFormat</1></0>: las opciones de <2>date</2>.",
+      "translation": "<0><1>Intl.DateTimeFormat</1></0>: the options of <2>date</2>.",
       "where": "src/routes/docs/server/pipes.fud",
-      "at": 30
+      "at": 26
     },
     "ecee565d": {
       "source": "<0><1>Intl.NumberFormat</1></0>: las de <2>number</2>, <3>currency</3> y <4>percent</4>.",
+      "translation": "<0><1>Intl.NumberFormat</1></0>: those of <2>number</2>, <3>currency</3> and <4>percent</4>.",
       "where": "src/routes/docs/server/pipes.fud",
-      "at": 31
+      "at": 27
+    },
+    "b2fc9673": {
+      "source": "Reglas y patrones",
+      "translation": "Rules and patterns",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 28
+    },
+    "a6f809ca": {
+      "source": "Sesión y cookies",
+      "translation": "Session and cookies",
+      "where": "src/routes/docs/server/pipes.fud",
+      "at": 29
     }
   }
 }

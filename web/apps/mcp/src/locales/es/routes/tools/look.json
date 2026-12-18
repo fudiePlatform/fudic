@@ -1,0 +1,136 @@
+{
+  "routes/tools/look.fud": {
+    "b8991421": {
+      "source": "fudic_look · Fudic",
+      "translation": "fudic_look · Fudic",
+      "where": "src/routes/tools/look.fud",
+      "at": 0
+    },
+    "2897cb44": {
+      "source": "fudic_look, la herramienta del MCP de Fudic: cada caso de un componente fotografiado, junto al último aspecto aprobado. Sus argumentos y una llamada real con su respuesta.",
+      "translation": "fudic_look, la herramienta del MCP de Fudic: cada caso de un componente fotografiado, junto al último aspecto aprobado. Sus argumentos y una llamada real con su respuesta.",
+      "where": "src/routes/tools/look.fud",
+      "at": 1
+    },
+    "2edeeef3": {
+      "source": "En esta página",
+      "translation": "En esta página",
+      "where": "src/routes/tools/look.fud",
+      "at": 2
+    },
+    "7f7ba47a": {
+      "source": "Argumentos",
+      "translation": "Argumentos",
+      "where": "src/routes/tools/look.fud",
+      "at": 3
+    },
+    "433d4a6c": {
+      "source": "Ejemplo",
+      "translation": "Ejemplo",
+      "where": "src/routes/tools/look.fud",
+      "at": 4
+    },
+    "d63dc951": {
+      "source": "Detalles",
+      "translation": "Detalles",
+      "where": "src/routes/tools/look.fud",
+      "at": 5
+    },
+    "73edbf8b": {
+      "source": "fudic_look",
+      "translation": "fudic_look",
+      "where": "src/routes/tools/look.fud",
+      "at": 6
+    },
+    "778b0e5c": {
+      "source": "<0>fudic_look</0> pinta cada caso del fixture de un componente en un navegador de verdad y lo fotografía junto al mismo caso del último aspecto aprobado: <1>new</1>, <2>same</2>, <3>changed</3> o <4>gone</4>. Cuándo caduca el aspecto lo cuenta <5>Aprobar, caducar y reabrir</5>.",
+      "translation": "<0>fudic_look</0> pinta cada caso del fixture de un componente en un navegador de verdad y lo fotografía junto al mismo caso del último aspecto aprobado: <1>new</1>, <2>same</2>, <3>changed</3> o <4>gone</4>. Cuándo caduca el aspecto lo cuenta <5>Aprobar, caducar y reabrir</5>.",
+      "where": "src/routes/tools/look.fud",
+      "at": 7
+    },
+    "98df5857": {
+      "source": "Argumento",
+      "translation": "Argumento",
+      "where": "src/routes/tools/look.fud",
+      "at": 8
+    },
+    "02a21165": {
+      "source": "Tipo",
+      "translation": "Tipo",
+      "where": "src/routes/tools/look.fud",
+      "at": 9
+    },
+    "b1a0358e": {
+      "source": "Qué es",
+      "translation": "Qué es",
+      "where": "src/routes/tools/look.fud",
+      "at": 10
+    },
+    "9677c849": {
+      "source": "piece",
+      "translation": "piece",
+      "where": "src/routes/tools/look.fud",
+      "at": 11
+    },
+    "e9f49e1d": {
+      "source": "texto",
+      "translation": "texto",
+      "where": "src/routes/tools/look.fud",
+      "at": 12
+    },
+    "cb3ca7f8": {
+      "source": "El <0>.fud</0> del componente, o su carpeta.",
+      "translation": "El <0>.fud</0> del componente, o su carpeta.",
+      "where": "src/routes/tools/look.fud",
+      "at": 13
+    },
+    "c68e2deb": {
+      "source": "cases",
+      "translation": "cases",
+      "where": "src/routes/tools/look.fud",
+      "at": 14
+    },
+    "a0533dbf": {
+      "source": "opcional",
+      "translation": "opcional",
+      "where": "src/routes/tools/look.fud",
+      "at": 15
+    },
+    "147e124c": {
+      "source": "lista",
+      "translation": "lista",
+      "where": "src/routes/tools/look.fud",
+      "at": 16
+    },
+    "d94a5775": {
+      "source": "Solo estos casos de su fixture.",
+      "translation": "Solo estos casos de su fixture.",
+      "where": "src/routes/tools/look.fud",
+      "at": 17
+    },
+    "e42e9419": {
+      "source": "Un botón que nunca se aprobó, desde un agente:",
+      "translation": "Un botón que nunca se aprobó, desde un agente:",
+      "where": "src/routes/tools/look.fud",
+      "at": 18
+    },
+    "ac54e4f5": {
+      "source": "Las capturas quedan en <0>.fudic/looks/<tag>/<hash>/</0>, que git ignora. El hash es de los ficheros que pueden cambiar cómo se dibuja, nunca de los píxeles.",
+      "translation": "Las capturas quedan en <0>.fudic/looks/<tag>/<hash>/</0>, que git ignora. El hash es de los ficheros que pueden cambiar cómo se dibuja, nunca de los píxeles.",
+      "where": "src/routes/tools/look.fud",
+      "at": 19
+    },
+    "ad638bb7": {
+      "source": "fudic_preview",
+      "translation": "fudic_preview",
+      "where": "src/routes/tools/look.fud",
+      "at": 20
+    },
+    "17d2d68a": {
+      "source": "fudic_record",
+      "translation": "fudic_record",
+      "where": "src/routes/tools/look.fud",
+      "at": 21
+    }
+  }
+}

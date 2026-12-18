@@ -1,0 +1,226 @@
+{
+  "routes/lifecycle.fud": {
+    "a695f6e0": {
+      "source": "El ciclo de vida · Tutoriales de Fudic",
+      "translation": "El ciclo de vida · Tutoriales de Fudic",
+      "where": "src/routes/lifecycle.fud",
+      "at": 0
+    },
+    "7a2adb5a": {
+      "source": "Los hooks del ciclo de vida de un componente de Fudic, vistos en la consola: afterHydrate, afterCreate, onConnect, onDisconnect y onDispose.",
+      "translation": "Los hooks del ciclo de vida de un componente de Fudic, vistos en la consola: afterHydrate, afterCreate, onConnect, onDisconnect y onDispose.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 1
+    },
+    "51971f0d": {
+      "source": "Un componente que mide su ancho, entra y sale de la página, y otro que espera a un gesto.",
+      "translation": "Un componente que mide su ancho, entra y sale de la página, y otro que espera a un gesto.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 2
+    },
+    "6e238b01": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/lifecycle.fud",
+      "at": 3
+    },
+    "5c188546": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/lifecycle.fud",
+      "at": 4
+    },
+    "e4b6a4fc": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/lifecycle.fud",
+      "at": 5
+    },
+    "58d4cab5": {
+      "source": "2. Un componente con hooks",
+      "translation": "2. Un componente con hooks",
+      "where": "src/routes/lifecycle.fud",
+      "at": 6
+    },
+    "3199febb": {
+      "source": "3. Que entre y salga",
+      "translation": "3. Que entre y salga",
+      "where": "src/routes/lifecycle.fud",
+      "at": 7
+    },
+    "54a01d3d": {
+      "source": "4. Uno que espera a un gesto",
+      "translation": "4. Uno que espera a un gesto",
+      "where": "src/routes/lifecycle.fud",
+      "at": 8
+    },
+    "e0f0d79b": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/lifecycle.fud",
+      "at": 9
+    },
+    "e9ede622": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/lifecycle.fud",
+      "at": 10
+    },
+    "3c8f9cdd": {
+      "source": "Reactividad",
+      "translation": "Reactividad",
+      "where": "src/routes/lifecycle.fud",
+      "at": 11
+    },
+    "c6af5570": {
+      "source": "El ciclo de vida",
+      "translation": "El ciclo de vida",
+      "where": "src/routes/lifecycle.fud",
+      "at": 12
+    },
+    "ea6eccd0": {
+      "source": "Haces un componente que mide su ancho mientras está en la página y anota en la consola cada momento de su vida. Luego lo haces entrar y salir, y lo comparas con uno que no se activa hasta que lo tocas.",
+      "translation": "Haces un componente que mide su ancho mientras está en la página y anota en la consola cada momento de su vida. Luego lo haces entrar y salir, y lo comparas con uno que no se activa hasta que lo tocas.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 13
+    },
+    "51272dd2": {
+      "source": "Usar <0>onConnect</0> y su limpieza para lo que depende de estar en la página.",
+      "translation": "Usar <0>onConnect</0> y su limpieza para lo que depende de estar en la página.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 14
+    },
+    "e2f6f2cf": {
+      "source": "Ver el orden de los hooks cuando el componente viene del servidor y cuando lo crea el navegador.",
+      "translation": "Ver el orden de los hooks cuando el componente viene del servidor y cuando lo crea el navegador.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 15
+    },
+    "7737f8f7": {
+      "source": "Saber qué hooks hacen que un componente se active al cargar.",
+      "translation": "Saber qué hooks hacen que un componente se active al cargar.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 16
+    },
+    "c75702fa": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 17
+    },
+    "81bcf567": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 18
+    },
+    "88812a9f": {
+      "source": "En otra terminal, dentro de <0>my-app</0>:",
+      "translation": "En otra terminal, dentro de <0>my-app</0>:",
+      "where": "src/routes/lifecycle.fud",
+      "at": 19
+    },
+    "6900e87a": {
+      "source": "Sustituye el contenido del componente por este:",
+      "translation": "Sustituye el contenido del componente por este:",
+      "where": "src/routes/lifecycle.fud",
+      "at": 20
+    },
+    "8e0a401f": {
+      "source": "<0>Los hooks son funciones de <1>@code</1> que no se importan.</0> Van en el nivel superior, nunca dentro de un <2>if</2> o de una función.",
+      "translation": "<0>Los hooks son funciones de <1>@code</1> que no se importan.</0> Van en el nivel superior, nunca dentro de un <2>if</2> o de una función.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 21
+    },
+    "037c2ff2": {
+      "source": "<0><1>onConnect</1> se ejecuta cada vez que el componente entra en la página.</0> Fudic le pasa <2>host</2>, el tag del componente, y aquí pone sobre él un <3><4>ResizeObserver</4></3>. El <5><style></5> lo muestra como bloque, para que ocupe todo el ancho.",
+      "translation": "<0><1>onConnect</1> se ejecuta cada vez que el componente entra en la página.</0> Fudic le pasa <2>host</2>, el tag del componente, y aquí pone sobre él un <3><4>ResizeObserver</4></3>. El <5><style></5> lo muestra como bloque, para que ocupe todo el ancho.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 22
+    },
+    "6daca58d": {
+      "source": "<0>La función que devuelve es su limpieza</0>, y se ejecuta al salir de la página: el observer no se queda mirando un elemento que ya no está.",
+      "translation": "<0>La función que devuelve es su limpieza</0>, y se ejecuta al salir de la página: el observer no se queda mirando un elemento que ya no está.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 23
+    },
+    "15eaee9c": {
+      "source": "Pon el componente dentro de un <0>@if</0> que un botón abre y cierra:",
+      "translation": "Pon el componente dentro de un <0>@if</0> que un botón abre y cierra:",
+      "where": "src/routes/lifecycle.fud",
+      "at": 24
+    },
+    "aaf91801": {
+      "source": "Abre la consola del navegador con F12 y recarga. Sin tocar nada, la consola escribe:",
+      "translation": "Abre la consola del navegador con F12 y recarga. Sin tocar nada, la consola escribe:",
+      "where": "src/routes/lifecycle.fud",
+      "at": 25
+    },
+    "2b0f9b64": {
+      "source": "Y el componente dice su ancho. Estrecha la ventana: el número baja. Pulsa Show or hide dos veces, para quitar el componente y volver a ponerlo:",
+      "translation": "Y el componente dice su ancho. Estrecha la ventana: el número baja. Pulsa Show or hide dos veces, para quitar el componente y volver a ponerlo:",
+      "where": "src/routes/lifecycle.fud",
+      "at": 26
+    },
+    "4abd0426": {
+      "source": "<0>El primero vino pintado del servidor</0>, así que se hidrata: <1>afterHydrate</1>, y luego <2>onConnect</2>.",
+      "translation": "<0>El primero vino pintado del servidor</0>, así que se hidrata: <1>afterHydrate</1>, y luego <2>onConnect</2>.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 27
+    },
+    "d66add78": {
+      "source": "<0>Al quitarlo</0>, <1>onDisconnect</1> y, justo después, <2>onDispose</2>: el componente se destruye.",
+      "translation": "<0>Al quitarlo</0>, <1>onDisconnect</1> y, justo después, <2>onDispose</2>: el componente se destruye.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 28
+    },
+    "3523d966": {
+      "source": "<0>El que vuelve lo crea el navegador</0>, porque el servidor no lo pintó: <1>afterCreate</1> en lugar de <2>afterHydrate</2>, y otra vez <3>onConnect</3>, con su observer nuevo. Adopta su <4><style></4> igual que el primero.",
+      "translation": "<0>El que vuelve lo crea el navegador</0>, porque el servidor no lo pintó: <1>afterCreate</1> en lugar de <2>afterHydrate</2>, y otra vez <3>onConnect</3>, con su observer nuevo. Adopta su <4><style></4> igual que el primero.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 29
+    },
+    "bc4bd626": {
+      "source": "<0>afterHydrate</0> y <1>onConnect</1> tienen que ejecutarse aunque nadie toque nada, así que el componente se activa al cargar. Uno sin ellos espera a su primer gesto. Genera otro:",
+      "translation": "<0>afterHydrate</0> y <1>onConnect</1> tienen que ejecutarse aunque nadie toque nada, así que el componente se activa al cargar. Uno sin ellos espera a su primer gesto. Genera otro:",
+      "where": "src/routes/lifecycle.fud",
+      "at": 30
+    },
+    "869711c5": {
+      "source": "Escríbelo en la página, encima del <0>@if</0>:",
+      "translation": "Escríbelo en la página, encima del <0>@if</0>:",
+      "where": "src/routes/lifecycle.fud",
+      "at": 31
+    },
+    "19239bcb": {
+      "source": "Recarga. La consola solo escribe lo de <0>myapp-width</0>. Pulsa Wake me up: aparece <1>later: awake</1> y el botón dice Wake me up (1). En el código fuente, la lista de lo que se activa al cargar solo nombra al primero:",
+      "translation": "Recarga. La consola solo escribe lo de <0>myapp-width</0>. Pulsa Wake me up: aparece <1>later: awake</1> y el botón dice Wake me up (1). En el código fuente, la lista de lo que se activa al cargar solo nombra al primero:",
+      "where": "src/routes/lifecycle.fud",
+      "at": 32
+    },
+    "5c6375d3": {
+      "source": "Por eso, usa <0>onConnect</0> y <1>afterHydrate</1> solo para lo que tiene que pasar sin que nadie toque nada. Todos los hooks, también los de una página, están en <2>Ciclo de vida</2>.",
+      "translation": "Por eso, usa <0>onConnect</0> y <1>afterHydrate</1> solo para lo que tiene que pasar sin que nadie toque nada. Todos los hooks, también los de una página, están en <2>Ciclo de vida</2>.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 33
+    },
+    "bdc70030": {
+      "source": "El proyecto terminado está en <0>la solución de El ciclo de vida, en GitHub</0>. Compara tus dos componentes con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de El ciclo de vida, en GitHub</0>. Compara tus dos componentes con los suyos.",
+      "where": "src/routes/lifecycle.fud",
+      "at": 34
+    },
+    "ee2ba84a": {
+      "source": "Un signal en la página",
+      "translation": "Un signal en la página",
+      "where": "src/routes/lifecycle.fud",
+      "at": 35
+    },
+    "28e676a2": {
+      "source": "Hidratación guiada por el gesto",
+      "translation": "Hidratación guiada por el gesto",
+      "where": "src/routes/lifecycle.fud",
+      "at": 36
+    }
+  }
+}

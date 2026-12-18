@@ -2,91 +2,109 @@
   "routes/docs/terms/sharing.fud": {
     "219d24b9": {
       "source": "Sustituir y compartir · Fudic",
+      "translation": "Replacing and sharing · Fudic",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 0
     },
     "ad9cbaed": {
       "source": "Dónde busca Fudic los términos del .fudspec, cómo se sustituye uno de Fudic en un proyecto y cómo se reutiliza código entre las apps y librerías de un workspace.",
+      "translation": "Where Fudic looks for the terms of a .fudspec, how to replace one of Fudic''s in a project, and how to reuse code across the apps and libraries of a workspace.",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 1
     },
     "26da7908": {
       "source": "Sustituir un término de Fudic y reutilizar código entre proyectos.",
+      "translation": "Replace a Fudic term and reuse code across projects.",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 2
     },
     "93a67814": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 3
     },
     "499e61c9": {
       "source": "Dónde se buscan",
+      "translation": "Where terms are looked up",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 4
     },
     "03e01385": {
       "source": "Sustituir uno de Fudic",
+      "translation": "Replacing one of Fudic''s",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 5
     },
     "c9284f40": {
       "source": "Entre proyectos",
+      "translation": "Across projects",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 6
     },
     "8a37dca9": {
       "source": "Sustituir y compartir",
+      "translation": "Replacing and sharing",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 7
     },
     "810684c4": {
       "source": "Cada proyecto tiene sus términos en su carpeta <0>fudic/terms</0>, y ganan a los que trae Fudic. Un término con el mismo nombre que uno de Fudic lo sustituye en ese proyecto. Entre proyectos no se comparten términos, pero sí el código que usan.",
+      "translation": "Each project keeps its terms in its own <0>fudic/terms</0> folder, and they win over the ones Fudic ships. A term with the same name as one of Fudic''s replaces it in that project. Terms aren''t shared across projects, but the code they use is.",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 8
     },
     "5516361b": {
       "source": "<0><1>fudic/terms/</1></0> del proyecto: la carpeta junto a su <2>fudic.json</2>.",
+      "translation": "The project''s <0><1>fudic/terms/</1></0>: the folder next to its <2>fudic.json</2>.",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 9
     },
     "b5b1e529": {
       "source": "<0><1>@fudic/terms</1></0>, los que trae Fudic.",
+      "translation": "<0><1>@fudic/terms</1></0>, the ones Fudic ships.",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 10
     },
     "c70d18b7": {
       "source": "Gana el primer sitio que tiene <0><block>/<name>.js</0>, y gana entero: un término no mezcla partes de los dos. Cada app y cada librería de un workspace es un proyecto con su carpeta. Los términos de una librería solo sirven a los <1>.fudspec</1> de esa librería.",
+      "translation": "The first place that has <0><block>/<name>.js</0> wins, and it wins entirely: a term never mixes parts of the two. Each app and each library in a workspace is a project with its own folder. The terms of a library only serve the <1>.fudspec</1> files of that library.",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 11
     },
     "df33f343": {
       "source": "Si tu producto necesita que un paso de Fudic se comporte de otra forma, se escribe uno con su nombre. Por ejemplo, un <0>text</0> que ignora mayúsculas:",
+      "translation": "If your product needs one of Fudic''s steps to behave differently, you write one with the same name. For example, a <0>text</0> that ignores case:",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 12
     },
-    "ec6b8cb4": {
-      "source": "export const meta = '{'\n  name: ''text'',\n  block: ''then'',\n  params: [\n    '{' name: ''target'', type: ''element'' '}',\n    '{' name: ''expected'', type: ''string'' '}',\n  ],\n  describe: ('{' target, expected '}') => `$'{'target'}' says \"$'{'expected'}'\", in any case`,\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term[''run'']'}' */\nexport async function run(ctx, '{' target, expected '}') '{'\n  const actual = await ctx.text(ctx.locate(String(target)));\n  const pass = actual.toLowerCase().includes(String(expected).toLowerCase());\n  return '{' pass, evidence: '{' expected: `contains \"$'{'expected'}'\"`, actual: `\"$'{'actual'}'\"` '}' '}';\n'}'",
+    "b3a9cd88": {
+      "source": "Desde ese momento, cada <0>text</0> de los <1>.fudspec</1> del proyecto usa el tuyo, y el editor lleva a tu fichero. Si quieres partir de uno de Fudic, los tienes en <2>node_modules/@fudic/terms/terms</2>.",
+      "translation": "From then on, every <0>text</0> in the project''s <1>.fudspec</1> files uses yours, and the editor takes you to your file. If you want to start from one of Fudic''s, you will find them in <2>node_modules/@fudic/terms/terms</2>.",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 13
     },
-    "b3a9cd88": {
-      "source": "Desde ese momento, cada <0>text</0> de los <1>.fudspec</1> del proyecto usa el tuyo, y el editor lleva a tu fichero. Si quieres partir de uno de Fudic, los tienes en <2>node_modules/@fudic/terms/terms</2>.",
+    "3f3bb43c": {
+      "source": "Un término es de su proyecto. Lo que se comparte es el código: el término lo carga Vite y puede importar de otro paquete del workspace. La lógica va en una librería, y cada proyecto deja un término de pocas líneas que la llama:",
+      "translation": "A term belongs to its project. What you share is the code: Vite loads the term, and it can import from another package of the workspace. The logic goes in a library, and each project keeps a term of a few lines that calls it:",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 14
     },
-    "3f3bb43c": {
-      "source": "Un término es de su proyecto. Lo que se comparte es el código: el término lo carga Vite y puede importar de otro paquete del workspace. La lógica va en una librería, y cada proyecto deja un término de pocas líneas que la llama:",
+    "ac75be31": {
+      "source": "<0>meta</0> se escribe literal en cada proyecto, porque es lo que lee el editor.",
+      "translation": "<0>meta</0> is written literally in each project, because it is what the editor reads.",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 15
     },
-    "cbc918c2": {
-      "source": "import '{' cartCount '}' from ''@acme/test-helpers'';\n\nexport const meta = '{' name: ''cart-has'', block: ''then'', params: ['{' name: ''count'', type: ''number'' '}'] '}';\n\nexport async function run(ctx, '{' count '}') '{'\n  const actual = await cartCount(ctx);\n  return '{' pass: actual === count, evidence: '{' expected: String(count), actual: String(actual) '}' '}';\n'}'",
+    "e6655d06": {
+      "source": "Lo que comparten tus términos",
+      "translation": "What your terms share",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 16
     },
-    "ac75be31": {
-      "source": "<0>meta</0> se escribe literal en cada proyecto, porque es lo que lee el editor.",
+    "086c1082": {
+      "source": "Referencia de un término",
+      "translation": "A term''s reference",
       "where": "src/routes/docs/terms/sharing.fud",
       "at": 17
     }

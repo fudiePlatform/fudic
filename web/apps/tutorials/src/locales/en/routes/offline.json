@@ -1,0 +1,262 @@
+{
+  "routes/offline.fud": {
+    "40029344": {
+      "source": "4. Para el servidor",
+      "translation": "4. Stop the server",
+      "where": "src/routes/offline.fud",
+      "at": 8
+    },
+    "b47a2143": {
+      "source": "Funcionar sin red: estrategias de caché · Tutoriales de Fudic",
+      "translation": "Working offline: caching strategies · Fudic tutorials",
+      "where": "src/routes/offline.fud",
+      "at": 0
+    },
+    "f311fa42": {
+      "source": "Dos páginas de Fudic con datos, una con cache-first y ttl y otra con network-first: mira cuándo pide cada una sus datos al servidor y cómo siguen viéndose con el servidor parado.",
+      "translation": "Two Fudic pages with data, one using cache-first and a ttl and the other using network-first: see when each one asks the server for its data, and how both keep showing with the server stopped.",
+      "where": "src/routes/offline.fud",
+      "at": 1
+    },
+    "332bb446": {
+      "source": "cache-first, network-first y un ttl: de dónde salen los datos de cada página, con red y sin ella.",
+      "translation": "cache-first, network-first and a ttl: where each page''s data comes from, with and without a network.",
+      "where": "src/routes/offline.fud",
+      "at": 2
+    },
+    "f788533b": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/offline.fud",
+      "at": 3
+    },
+    "a8f89f02": {
+      "source": "Objetivos",
+      "translation": "Goals",
+      "where": "src/routes/offline.fud",
+      "at": 4
+    },
+    "32c53107": {
+      "source": "1. Crea la app y dos páginas con datos",
+      "translation": "1. Create the app and two pages with data",
+      "where": "src/routes/offline.fud",
+      "at": 5
+    },
+    "5d6ca5f2": {
+      "source": "2. Una política para cada una",
+      "translation": "2. A policy for each one",
+      "where": "src/routes/offline.fud",
+      "at": 6
+    },
+    "5dfd138d": {
+      "source": "3. Compáralas en el build",
+      "translation": "3. Compare them in the build",
+      "where": "src/routes/offline.fud",
+      "at": 7
+    },
+    "5d39c28a": {
+      "source": "5. Las cabeceras del service worker",
+      "translation": "5. The service worker''s headers",
+      "where": "src/routes/offline.fud",
+      "at": 9
+    },
+    "d21ec9b5": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/offline.fud",
+      "at": 10
+    },
+    "e7a8e0d0": {
+      "source": "Avanzado",
+      "translation": "Advanced",
+      "where": "src/routes/offline.fud",
+      "at": 11
+    },
+    "a114fc3c": {
+      "source": "Service worker",
+      "translation": "Service Worker",
+      "where": "src/routes/offline.fud",
+      "at": 12
+    },
+    "14deb0a0": {
+      "source": "Funcionar sin red: estrategias de caché",
+      "translation": "Working offline: caching strategies",
+      "where": "src/routes/offline.fud",
+      "at": 13
+    },
+    "a9747052": {
+      "source": "Haces dos páginas que enseñan la hora a la que el servidor calculó sus datos, una con <0>cache-first</0> y otra con <1>network-first</1>. Ves cuándo pide cada una datos nuevos y que las dos se siguen viendo con el servidor parado.",
+      "translation": "You build two pages that show the time at which the server computed their data, one with <0>cache-first</0> and one with <1>network-first</1>. You see when each one asks for fresh data, and that both keep showing with the server stopped.",
+      "where": "src/routes/offline.fud",
+      "at": 14
+    },
+    "77ac94e8": {
+      "source": "Decir en el <0>.fudapi</0> cuánto valen los datos de una página y de dónde salen.",
+      "translation": "Say in the <0>.fudapi</0> how long a page''s data stays valid and where it comes from.",
+      "where": "src/routes/offline.fud",
+      "at": 15
+    },
+    "bb7976c7": {
+      "source": "Distinguir <0>cache-first</0> con <1>ttl</1> de <2>network-first</2>.",
+      "translation": "Tell <0>cache-first</0> with a <1>ttl</1> apart from <2>network-first</2>.",
+      "where": "src/routes/offline.fud",
+      "at": 16
+    },
+    "5d084dbc": {
+      "source": "Comprobar que una página ya visitada se pinta sin servidor.",
+      "translation": "Check that a page you have already visited renders without a server.",
+      "where": "src/routes/offline.fud",
+      "at": 17
+    },
+    "58a2d043": {
+      "source": "Necesitas Node.js 22.12 o posterior, pnpm y Chrome o Edge.",
+      "translation": "You need Node.js 22.12 or later, pnpm, and Chrome or Edge.",
+      "where": "src/routes/offline.fud",
+      "at": 18
+    },
+    "9b765318": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Con <1>--sw</1>, la app nace con Service Worker: <2>sw.json</2> y <3>sw.headers</3> en la raíz. Con <4>--server</4>, cada página tiene además su contrato (<5>.fudapi</5>) y el código del servidor que calcula sus datos. Cómo encajan los tres ficheros lo cuenta <6>Datos del servidor para la página</6>.",
+      "translation": "With <0>--bare</0>, the home page has only its title, \"Home\", instead of the welcome page. With <1>--sw</1>, the app starts with a Service Worker: <2>sw.json</2> and <3>sw.headers</3> in the root. With <4>--server</4>, each page also gets its contract (<5>.fudapi</5>) and the server code that computes its data. <6>Server data for the page</6> explains how the three files fit together.",
+      "where": "src/routes/offline.fud",
+      "at": 19
+    },
+    "56562fa8": {
+      "source": "Las dos páginas devuelven lo mismo: un título y la hora del servidor. Así verás en cada visita si los datos son nuevos o guardados.",
+      "translation": "Both pages return the same thing: a title and the server time. That way, on each visit you can tell whether the data is fresh or cached.",
+      "where": "src/routes/offline.fud",
+      "at": 20
+    },
+    "c6c1605a": {
+      "source": "Haz lo mismo en <0>src/server/routes/live.ts</0> y <1>src/routes/live.fud</1>, cambiando <2>news</2> por <3>live</3> y el título por <4>''Live''</4>.",
+      "translation": "Do the same in <0>src/server/routes/live.ts</0> and <1>src/routes/live.fud</1>, replacing <2>news</2> with <3>live</3> and the title with <4>''Live''</4>.",
+      "where": "src/routes/offline.fud",
+      "at": 21
+    },
+    "46c38d0b": {
+      "source": "El service worker guarda los datos de cada página, no su HTML, y la vuelve a pintar con ellos. La línea <0>load</0> del contrato dice cuánto valen y de dónde salen. Las noticias valen 10 segundos y salen de la caché mientras valen:",
+      "translation": "The service worker stores each page''s data, not its HTML, and renders the page again with it. The <0>load</0> line of the contract says how long the data stays valid and where it comes from. The news data is valid for 10 seconds and comes from the cache while it is:",
+      "where": "src/routes/offline.fud",
+      "at": 22
+    },
+    "5ce4d9ae": {
+      "source": "La página en directo pide siempre datos nuevos, y usa los guardados solo si la red falla:",
+      "translation": "The live page always asks for fresh data, and uses the cached data only if the network fails:",
+      "where": "src/routes/offline.fud",
+      "at": 23
+    },
+    "4e2df0da": {
+      "source": "<0>sw</0> es el modo: la página la pinta el service worker. Las cuatro políticas, y cuándo usar cada una, están en <1>Las políticas</1>.",
+      "translation": "<0>sw</0> is the mode: the service worker renders the page. The four policies, and when to use each one, are in <1>Policies</1>.",
+      "where": "src/routes/offline.fud",
+      "at": 24
+    },
+    "4a1e2064": {
+      "source": "<0>fudic dev</0> no registra el service worker, así que construye y sirve el build:",
+      "translation": "<0>fudic dev</0> doesn''t register the service worker, so build the app and serve the build:",
+      "where": "src/routes/offline.fud",
+      "at": 25
+    },
+    "e6feb3a4": {
+      "source": "Abre <0>http://localhost:4173/news</0> con la pestaña Red (Network) de las herramientas de Chrome abierta, y recarga varias veces:",
+      "translation": "Open <0>http://localhost:4173/news</0> with the Network tab of Chrome''s DevTools open, and reload several times:",
+      "where": "src/routes/offline.fud",
+      "at": 26
+    },
+    "8f4f4b5e": {
+      "source": "<0>La primera visita</0> la pinta el servidor. El service worker se guarda el código de la página.",
+      "translation": "<0>On the first visit</0> the server renders the page. The service worker stores the page''s code.",
+      "where": "src/routes/offline.fud",
+      "at": 27
+    },
+    "0ad686fe": {
+      "source": "<0>En la segunda</0> la pinta él, y para ello pide los datos al servidor en <1>/_fudic/data/news</1>. La hora avanza.",
+      "translation": "<0>On the second</0> the service worker renders it, and to do so it asks the server for the data at <1>/_fudic/data/news</1>. The time moves forward.",
+      "where": "src/routes/offline.fud",
+      "at": 28
+    },
+    "d3c0adac": {
+      "source": "<0>En las siguientes</0> no hay petición de datos y la hora no cambia: el service worker usa los guardados.",
+      "translation": "<0>On the following ones</0> there is no data request and the time doesn''t change: the service worker uses the stored data.",
+      "where": "src/routes/offline.fud",
+      "at": 29
+    },
+    "a689a331": {
+      "source": "<0>Pasados 10 segundos</0>, vuelve a pedir <1>/_fudic/data/news</1> y sale una hora nueva, que se queda otros 10 segundos.",
+      "translation": "<0>After 10 seconds</0>, it requests <1>/_fudic/data/news</1> again and a new time appears, which stays for another 10 seconds.",
+      "where": "src/routes/offline.fud",
+      "at": 30
+    },
+    "2e9fcfe1": {
+      "source": "Haz lo mismo en <0>http://localhost:4173/live</0>. Desde la segunda visita, cada recarga pide <1>/_fudic/data/live</1> y la hora cambia siempre.",
+      "translation": "Do the same at <0>http://localhost:4173/live</0>. From the second visit on, every reload requests <1>/_fudic/data/live</1> and the time always changes.",
+      "where": "src/routes/offline.fud",
+      "at": 31
+    },
+    "806f5dc6": {
+      "source": "Para <0>fudic preview</0> con Ctrl+C y recarga las dos páginas, también pasados más de 10 segundos:",
+      "translation": "Stop <0>fudic preview</0> with Ctrl+C and reload both pages, also after more than 10 seconds have passed:",
+      "where": "src/routes/offline.fud",
+      "at": 32
+    },
+    "0b7faa67": {
+      "source": "<0>News</0> sale con su última hora. Sus datos han caducado, la red no responde, y <1>cache-first</1> sirve los guardados aunque hayan caducado.",
+      "translation": "<0>News</0> shows with its last time. Its data has expired and the network doesn''t respond, so <1>cache-first</1> serves the stored data even though it has expired.",
+      "where": "src/routes/offline.fud",
+      "at": 33
+    },
+    "9eff2708": {
+      "source": "<0>Live</0> también sale, con la hora de su última recarga. En Red, <1>/_fudic/data/live</1> sale fallida: <2>network-first</2> lo ha intentado y ha usado lo guardado.",
+      "translation": "<0>Live</0> shows too, with the time of its last reload. In the Network tab, <1>/_fudic/data/live</1> appears as failed: <2>network-first</2> tried the network and fell back to the stored data.",
+      "where": "src/routes/offline.fud",
+      "at": 34
+    },
+    "2640e34a": {
+      "source": "<0>Home</0>, en <1>/</1>, sale igual. No tiene datos, y su código ya estaba guardado.",
+      "translation": "<0>Home</0>, at <1>/</1>, shows the same way. It has no data, and its code was already stored.",
+      "where": "src/routes/offline.fud",
+      "at": 35
+    },
+    "246c3408": {
+      "source": "Sin conexión se pinta toda página cuyo código y datos tiene guardados el service worker. Lo cuenta <0>La primera visita y las siguientes</0>.",
+      "translation": "Offline, the service worker renders every page whose code and data it has stored. <0>The first visit and the next ones</0> explains how.",
+      "where": "src/routes/offline.fud",
+      "at": 36
+    },
+    "2fe40f2c": {
+      "source": "Para pintar una página, el service worker carga su código cuando se visita, y eso necesita <0>''unsafe-eval''</0> en su Content Security Policy. Está en <1>sw.headers</1>, en la raíz:",
+      "translation": "To render a page, the service worker loads its code when the page is visited, and that needs <0>''unsafe-eval''</0> in its Content Security Policy. It is in <1>sw.headers</1>, in the root:",
+      "where": "src/routes/offline.fud",
+      "at": 37
+    },
+    "d6b08d3e": {
+      "source": "Quita <0>''unsafe-eval''</0> de la última línea y construye otra vez:",
+      "translation": "Remove <0>''unsafe-eval''</0> from the last line and build again:",
+      "where": "src/routes/offline.fud",
+      "at": 38
+    },
+    "540e883d": {
+      "source": "Con esa cabecera, el service worker se instala pero no pinta ninguna página: todas van al servidor. Vuelve a poner <0>''unsafe-eval''</0> y construye. El build sale con otro id, porque las cabeceras del service worker cuentan para él, así que un navegador que llegó a instalar el anterior, el que no podía pintar, lo cambia por el nuevo en su próxima visita. El permiso vale solo dentro del service worker, y la página sigue sin él. Por qué hace falta está en <1>Las cabeceras del Service Worker</1>.",
+      "translation": "With that header, the service worker installs but renders no page: every page goes to the server. Put <0>''unsafe-eval''</0> back and build. The build gets a different id, because the service worker''s headers count towards it, so a browser that installed the previous one, the one that couldn''t render, replaces it with the new one on its next visit. The permission applies only inside the service worker; the page still doesn''t have it. Why it is needed is explained in <1>The Service Worker''s headers</1>.",
+      "where": "src/routes/offline.fud",
+      "at": 39
+    },
+    "ce5744bc": {
+      "source": "El proyecto terminado está en <0>la solución de Funcionar sin red, en GitHub</0>. Compara tus dos <1>.fudapi</1> con los suyos.",
+      "translation": "The finished project is in <0>the solution to Working offline on GitHub</0>. Compare your two <1>.fudapi</1> files with the ones in the solution.",
+      "where": "src/routes/offline.fud",
+      "at": 40
+    },
+    "1a5a08f7": {
+      "source": "Arrancar el service worker",
+      "translation": "Starting the service worker",
+      "where": "src/routes/offline.fud",
+      "at": 41
+    },
+    "e7780f72": {
+      "source": "Render isomórfico: el mismo HTML en tres sitios",
+      "translation": "Isomorphic rendering: the same HTML in three places",
+      "where": "src/routes/offline.fud",
+      "at": 42
+    }
+  }
+}

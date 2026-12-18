@@ -66,191 +66,185 @@
       "where": "src/routes/docs/cli/cert.fud",
       "at": 10
     },
-    "c79cf5ac": {
-      "source": "fudic cert --trust",
-      "translation": "fudic cert --trust",
-      "where": "src/routes/docs/cli/cert.fud",
-      "at": 11
-    },
     "cae83366": {
       "source": "Hay un solo certificado por usuario, y vale para todos tus proyectos. Vive en <0>~/.fudic/https/</0>, nunca dentro de un proyecto, y solo vale para <1>localhost</1>, <2>127.0.0.1</2> y <3>::1</3>. Fudic lo crea por su cuenta, sin instalar nada: la clave y la firma salen del módulo <4>crypto</4> de Node. Dura un año, y se rehace solo cuando le quedan menos de 30 días.",
       "translation": "Hay un solo certificado por usuario, y vale para todos tus proyectos. Vive en <0>~/.fudic/https/</0>, nunca dentro de un proyecto, y solo vale para <1>localhost</1>, <2>127.0.0.1</2> y <3>::1</3>. Fudic lo crea por su cuenta, sin instalar nada: la clave y la firma salen del módulo <4>crypto</4> de Node. Dura un año, y se rehace solo cuando le quedan menos de 30 días.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 12
+      "at": 11
     },
     "6fbe6bb0": {
       "source": "Opción",
       "translation": "Opción",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 13
+      "at": 12
     },
     "bb07ec0e": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 14
+      "at": 13
     },
     "b7441b76": {
       "source": "(ninguna)",
       "translation": "(ninguna)",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 15
+      "at": 14
     },
     "99bde4e6": {
       "source": "Crea el certificado si no existe o va a caducar. Dice dónde está y si el sistema confía en él.",
       "translation": "Crea el certificado si no existe o va a caducar. Dice dónde está y si el sistema confía en él.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 16
+      "at": 15
     },
     "ca520ce1": {
       "source": "--trust",
       "translation": "--trust",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 17
+      "at": 16
     },
     "dead1c28": {
       "source": "Además, hace que el sistema y sus navegadores confíen en él. El sistema puede pedirte que lo confirmes.",
       "translation": "Además, hace que el sistema y sus navegadores confíen en él. El sistema puede pedirte que lo confirmes.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 18
+      "at": 17
     },
     "046e9760": {
       "source": "--check",
       "translation": "--check",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 19
+      "at": 18
     },
     "de9c4c31": {
       "source": "Solo dice si existe, hasta cuándo vale y si es de confianza. No crea nada. Sale con 1 si falta algo, para usarlo en un script.",
       "translation": "Solo dice si existe, hasta cuándo vale y si es de confianza. No crea nada. Sale con 1 si falta algo, para usarlo en un script.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 20
+      "at": 19
     },
     "b9ecfb5c": {
       "source": "--clean",
       "translation": "--clean",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 21
+      "at": 20
     },
     "cca4e8d8": {
       "source": "Lo quita de cada almacén de confianza y borra sus ficheros.",
       "translation": "Lo quita de cada almacén de confianza y borra sus ficheros.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 22
+      "at": 21
     },
     "91c35107": {
       "source": "--export <carpeta>",
       "translation": "--export <carpeta>",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 23
+      "at": 22
     },
     "898bd0c5": {
       "source": "Copia <0>localhost.crt</0> y <1>localhost.key</1> a esa carpeta, para dárselos a otra herramienta.",
       "translation": "Copia <0>localhost.crt</0> y <1>localhost.key</1> a esa carpeta, para dárselos a otra herramienta.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 24
+      "at": 23
     },
     "cc1b2a54": {
       "source": "Las opciones se usan de una en una. Sirven además las opciones de todos los comandos, explicadas en <0>Opciones de todos los comandos</0>.",
       "translation": "Las opciones se usan de una en una. Sirven además las opciones de todos los comandos, explicadas en <0>Opciones de todos los comandos</0>.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 25
+      "at": 24
     },
     "920a93ab": {
       "source": "Un certificado que el sistema no conoce funciona, pero el navegador marca la página como no segura y no guarda nada en su caché. Por eso <0>--trust</0> lo añade al almacén de confianza de tu usuario, con la herramienta del propio sistema:",
       "translation": "Un certificado que el sistema no conoce funciona, pero el navegador marca la página como no segura y no guarda nada en su caché. Por eso <0>--trust</0> lo añade al almacén de confianza de tu usuario, con la herramienta del propio sistema:",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 26
+      "at": 25
     },
     "e4b2c05b": {
       "source": "<0>Windows</0>: el almacén raíz de tu usuario, sin permisos de administrador. Windows pide confirmarlo en un cuadro. Chrome, Edge y Firefox leen ese almacén.",
       "translation": "<0>Windows</0>: el almacén raíz de tu usuario, sin permisos de administrador. Windows pide confirmarlo en un cuadro. Chrome, Edge y Firefox leen ese almacén.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 27
+      "at": 26
     },
     "3a065b49": {
       "source": "<0>macOS</0>: el llavero de inicio de sesión. El sistema pide tu contraseña.",
       "translation": "<0>macOS</0>: el llavero de inicio de sesión. El sistema pide tu contraseña.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 28
+      "at": 27
     },
     "c971deee": {
       "source": "<0>Linux</0>: una copia para OpenSSL y <1>curl</1>, que la leen si la variable <2>SSL_CERT_DIR</2> incluye su carpeta, y las bases de datos de Chrome y de cada perfil de Firefox. Para estas hace falta <3>certutil</3>, del paquete <4>libnss3-tools</4>; si no está, <5>--trust</5> lo dice y explica cómo instalarlo.",
       "translation": "<0>Linux</0>: una copia para OpenSSL y <1>curl</1>, que la leen si la variable <2>SSL_CERT_DIR</2> incluye su carpeta, y las bases de datos de Chrome y de cada perfil de Firefox. Para estas hace falta <3>certutil</3>, del paquete <4>libnss3-tools</4>; si no está, <5>--trust</5> lo dice y explica cómo instalarlo.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 29
+      "at": 28
     },
     "7c317e21": {
       "source": "Fudic nunca toca el almacén de confianza sin <0>--trust</0> o <1>--clean</1>. Si un perfil de Firefox en Windows o macOS tiene apagada la preferencia <2>security.enterprise_roots.enabled</2>, ese Firefox no lee el almacén del sistema: <3>--check</3> lo dice, y Fudic no cambia la configuración de Firefox.",
       "translation": "Fudic nunca toca el almacén de confianza sin <0>--trust</0> o <1>--clean</1>. Si un perfil de Firefox en Windows o macOS tiene apagada la preferencia <2>security.enterprise_roots.enabled</2>, ese Firefox no lee el almacén del sistema: <3>--check</3> lo dice, y Fudic no cambia la configuración de Firefox.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 30
+      "at": 29
     },
     "bf2c9b0d": {
       "source": "Así lo cuenta <0>--check</0> en Windows, con el certificado de confianza:",
       "translation": "Así lo cuenta <0>--check</0> en Windows, con el certificado de confianza:",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 31
-    },
-    "c9555cee": {
-      "source": "Certificate  C:\\Users\\ana\\.fudic\\https\\localhost.crt (valid until 2027-12-09)\n  Windows: trusted in the user''s Root store",
-      "translation": "Certificate  C:\\Users\\ana\\.fudic\\https\\localhost.crt (valid until 2027-12-09)\n  Windows: trusted in the user''s Root store",
-      "where": "src/routes/docs/cli/cert.fud",
-      "at": 32
-    },
-    "95b52dbb": {
-      "source": "fudic cert --trust\nfudic cert --check\nfudic cert --export ./certs",
-      "translation": "fudic cert --trust\nfudic cert --check\nfudic cert --export ./certs",
-      "where": "src/routes/docs/cli/cert.fud",
-      "at": 33
+      "at": 30
     },
     "8ffa9e1e": {
       "source": "<0>El certificado</0> usa una clave EC P-256 y se firma con ECDSA y SHA-256. Su sujeto es <1>CN=localhost, O=Fudic development</1>. No es una autoridad que pueda firmar otros nombres: solo vale para <2>localhost</2>.",
       "translation": "<0>El certificado</0> usa una clave EC P-256 y se firma con ECDSA y SHA-256. Su sujeto es <1>CN=localhost, O=Fudic development</1>. No es una autoridad que pueda firmar otros nombres: solo vale para <2>localhost</2>.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 34
+      "at": 31
     },
     "5d544e73": {
       "source": "<0>Al rehacerse</0>, el certificado nuevo es otro, y hay que volver a darle confianza con <1>--trust</1>. <2>fudic dev --https</2> te lo recuerda.",
       "translation": "<0>Al rehacerse</0>, el certificado nuevo es otro, y hay que volver a darle confianza con <1>--trust</1>. <2>fudic dev --https</2> te lo recuerda.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 35
+      "at": 32
     },
     "9cf78f30": {
       "source": "<0>Los avisos</0>: el certificado no se puede crear o leer, <1><2>FUD1600</2></1>. No es de confianza, <3><4>FUD1601</4></3>. <5>--trust</5> no pudo añadirlo, <6><7>FUD1602</7></6>. En Linux falta <8>certutil</8>, <9><10>FUD1603</10></9>.",
       "translation": "<0>Los avisos</0>: el certificado no se puede crear o leer, <1><2>FUD1600</2></1>. No es de confianza, <3><4>FUD1601</4></3>. <5>--trust</5> no pudo añadirlo, <6><7>FUD1602</7></6>. En Linux falta <8>certutil</8>, <9><10>FUD1603</10></9>.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 36
+      "at": 33
     },
     "251c82e8": {
       "source": "<0>Las cabeceras</0>: <1>Strict-Transport-Security</1>, que solo sale por HTTPS.",
       "translation": "<0>Las cabeceras</0>: <1>Strict-Transport-Security</1>, que solo sale por HTTPS.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 37
+      "at": 34
     },
     "364a7de0": {
       "source": "<0>Early hints</0>: el <1>103</1>, que solo va por HTTP/2.",
       "translation": "<0>Early hints</0>: el <1>103</1>, que solo va por HTTP/2.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 38
+      "at": 35
     },
     "ca3708a4": {
       "source": "<0>Secure contexts</0>: lo que el navegador solo permite por HTTPS, y por qué <1>localhost</1> es la excepción.",
       "translation": "<0>Secure contexts</0>: lo que el navegador solo permite por HTTPS, y por qué <1>localhost</1> es la excepción.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 39
+      "at": 36
     },
     "4293eaf2": {
       "source": "<0>HTTP/2</0>: el protocolo que el navegador solo habla con TLS.",
       "translation": "<0>HTTP/2</0>: el protocolo que el navegador solo habla con TLS.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 40
+      "at": 37
     },
     "21930af0": {
       "source": "<0><1>Strict-Transport-Security</1></0>: la cabecera que obliga a entrar por HTTPS.",
       "translation": "<0><1>Strict-Transport-Security</1></0>: la cabecera que obliga a entrar por HTTPS.",
       "where": "src/routes/docs/cli/cert.fud",
-      "at": 41
+      "at": 38
+    },
+    "c9513baf": {
+      "source": "fudic spec",
+      "translation": "fudic spec",
+      "where": "src/routes/docs/cli/cert.fud",
+      "at": 39
+    },
+    "5de67d1c": {
+      "source": "fudic fmt",
+      "translation": "fudic fmt",
+      "where": "src/routes/docs/cli/cert.fud",
+      "at": 40
     }
   }
 }

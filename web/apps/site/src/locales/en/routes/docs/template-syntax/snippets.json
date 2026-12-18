@@ -2,91 +2,109 @@
   "routes/docs/template-syntax/snippets.fud": {
     "b6aa6bb6": {
       "source": "Snippets · Fudic",
+      "translation": "Snippets · Fudic",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 0
     },
     "0086cd38": {
       "source": "Snippets en Fudic: un trozo de markup con nombre y parámetros que se expande al compilar, sin JavaScript ni shadow DOM.",
+      "translation": "Snippets in Fudic: a named piece of markup with parameters that expands at compile time, with no JavaScript or shadow DOM.",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 1
     },
     "bcb8058b": {
       "source": "Markup con nombre y parámetros, sin JavaScript ni shadow DOM.",
+      "translation": "Named markup with parameters, with no JavaScript or shadow DOM.",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 2
     },
     "0151151e": {
       "source": "En esta página",
+      "translation": "On this page",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 3
     },
     "0b705480": {
       "source": "Declarar y usar",
+      "translation": "Declaring and using",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 4
     },
     "83acc517": {
       "source": "Compartirlos",
+      "translation": "Sharing them",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 5
     },
     "fc21fd1a": {
       "source": "¿Snippet o componente?",
+      "translation": "Snippet or component?",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 6
     },
     "8d3e7a53": {
       "source": "Snippets",
+      "translation": "Snippets",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 7
     },
     "c7df189a": {
       "source": "Un snippet es un trozo de markup con nombre y parámetros, para no repetirlo. No es un componente: el compilador lo copia donde se usa, y al navegador llega el mismo HTML que si lo hubieras escrito a mano.",
+      "translation": "A snippet is a named piece of markup with parameters, so you do not have to repeat it. It is not a component: the compiler copies it wherever it is used, and the browser receives the same HTML as if you had written it by hand.",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 8
     },
     "09892ac2": {
       "source": "Se declara con <0>@snippet</0> y se usa con <1>@render</1>:",
+      "translation": "Declare it with <0>@snippet</0> and use it with <1>@render</1>:",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 9
     },
-    "2850a92a": {
-      "source": "@snippet row(label: string, value: string) '{'\n  <dt>@label</dt>\n  <dd>@value</dd>\n'}'\n\n<dl>\n  @render row(\"Plan\", \"Basic\")\n  @render row(\"Price\", @plan.price)\n</dl>",
+    "6723f934": {
+      "source": "Al usar el snippet, un texto fijo se pasa tal cual y un valor se pasa con <0>@</0>. Un parámetro puede tener valor por defecto (<1>tone: string = \"info\"</1>), y se le puede pasar un valor por su nombre (<2>tone: \"warning\"</2>).",
+      "translation": "When you use the snippet, fixed text is passed as is and a value is passed with <0>@</0>. A parameter can have a default value (<1>tone: string = \"info\"</1>), and you can pass a value by name (<2>tone: \"warning\"</2>).",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 10
     },
-    "6723f934": {
-      "source": "Al usar el snippet, un texto fijo se pasa tal cual y un valor se pasa con <0>@</0>. Un parámetro puede tener valor por defecto (<1>tone: string = \"info\"</1>), y se le puede pasar un valor por su nombre (<2>tone: \"warning\"</2>).",
+    "7d6fc21d": {
+      "source": "Un snippet que solo usa un fichero se declara en ese fichero. Para compartirlo, va en un fichero de snippets en <0>src/snippets/</0>, que se crea con <1>fudic g snippet ui priceTag</1>. Después se enlaza con <2><link rel=\"snippet\"></2>:",
+      "translation": "A snippet used by only one file is declared in that file. To share it, put it in a snippets file in <0>src/snippets/</0>, which you create with <1>fudic g snippet ui priceTag</1>. Then link it with <2><link rel=\"snippet\"></2>:",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 11
     },
-    "7d6fc21d": {
-      "source": "Un snippet que solo usa un fichero se declara en ese fichero. Para compartirlo, va en un fichero de snippets en <0>src/snippets/</0>, que se crea con <1>fudic g snippet ui priceTag</1>. Después se enlaza con <2><link rel=\"snippet\"></2>:",
+    "1cc06142": {
+      "source": "Si dos ficheros tienen un snippet con el mismo nombre, enlaza uno con un prefijo: <0><link rel=\"snippet\" href=\"…\" as=\"fields\"></0>, y úsalo como <1>@render fields.priceTag(…)</1>.",
+      "translation": "If two files have a snippet with the same name, link one with a prefix: <0><link rel=\"snippet\" href=\"…\" as=\"fields\"></0>, and use it as <1>@render fields.priceTag(…)</1>.",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 12
     },
-    "6f5e570f": {
-      "source": "<link rel=\"layout\" href=\"../layouts/_layout.fud\">\n<link rel=\"snippet\" href=\"../snippets/ui.fud\">\n\n@render priceTag(9)",
+    "2fb46c20": {
+      "source": "<0>Un snippet</0> para no repetir markup, sin coste: ni JavaScript ni shadow DOM.",
+      "translation": "<0>A snippet</0> to avoid repeating markup, at no cost: no JavaScript and no shadow DOM.",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 13
     },
-    "1cc06142": {
-      "source": "Si dos ficheros tienen un snippet con el mismo nombre, enlaza uno con un prefijo: <0><link rel=\"snippet\" href=\"…\" as=\"fields\"></0>, y úsalo como <1>@render fields.priceTag(…)</1>.",
+    "4cd5c1b2": {
+      "source": "<0>Un componente</0> si necesitas estado, eventos, estilos propios o slots.",
+      "translation": "<0>A component</0> if you need state, events, styles of its own or slots.",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 14
     },
-    "2fb46c20": {
-      "source": "<0>Un snippet</0> para no repetir markup, sin coste: ni JavaScript ni shadow DOM.",
+    "bb6b6a71": {
+      "source": "Un snippet no tiene estilos: toma los del sitio donde se usa. Por eso, uno que pinta un encabezado solo se usa en una ruta o un layout, nunca dentro de un componente.",
+      "translation": "A snippet has no styles: it takes those of the place where it is used. That is why a snippet that renders a heading is only used in a route or a layout, never inside a component.",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 15
     },
-    "4cd5c1b2": {
-      "source": "<0>Un componente</0> si necesitas estado, eventos, estilos propios o slots.",
+    "f2c4436a": {
+      "source": "Rutas y layouts",
+      "translation": "Routes and layouts",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 16
     },
-    "bb6b6a71": {
-      "source": "Un snippet no tiene estilos: toma los del sitio donde se usa. Por eso, uno que pinta un encabezado solo se usa en una ruta o un layout, nunca dentro de un componente.",
+    "47d64f14": {
+      "source": "Expresiones y control de flujo",
+      "translation": "Expressions and control flow",
       "where": "src/routes/docs/template-syntax/snippets.fud",
       "at": 17
     }

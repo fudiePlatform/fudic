@@ -1,0 +1,208 @@
+{
+  "routes/route-signals.fud": {
+    "28fb0c91": {
+      "source": "Un signal en la página · Tutoriales de Fudic",
+      "translation": "Un signal en la página · Tutoriales de Fudic",
+      "where": "src/routes/route-signals.fud",
+      "at": 0
+    },
+    "7f65559f": {
+      "source": "Signals en el código de una página de Fudic, sin ningún componente: una lista con @if y @foreach que se actualiza, y un effect que cuenta segundos.",
+      "translation": "Signals en el código de una página de Fudic, sin ningún componente: una lista con @if y @foreach que se actualiza, y un effect que cuenta segundos.",
+      "where": "src/routes/route-signals.fud",
+      "at": 1
+    },
+    "1fddf4bf": {
+      "source": "Una lista de tareas reactiva y un contador de segundos, escritos en la página.",
+      "translation": "Una lista de tareas reactiva y un contador de segundos, escritos en la página.",
+      "where": "src/routes/route-signals.fud",
+      "at": 2
+    },
+    "3b1f3401": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/route-signals.fud",
+      "at": 3
+    },
+    "a2c95f5d": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/route-signals.fud",
+      "at": 4
+    },
+    "376d4b25": {
+      "source": "1. Crea la app",
+      "translation": "1. Crea la app",
+      "where": "src/routes/route-signals.fud",
+      "at": 5
+    },
+    "73a18221": {
+      "source": "2. Una lista en la página",
+      "translation": "2. Una lista en la página",
+      "where": "src/routes/route-signals.fud",
+      "at": 6
+    },
+    "7ea2bc29": {
+      "source": "3. Algo que pasa sin tocar nada",
+      "translation": "3. Algo que pasa sin tocar nada",
+      "where": "src/routes/route-signals.fud",
+      "at": 7
+    },
+    "ea6efca3": {
+      "source": "4. Lo que llega al navegador",
+      "translation": "4. Lo que llega al navegador",
+      "where": "src/routes/route-signals.fud",
+      "at": 8
+    },
+    "4f46fff9": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/route-signals.fud",
+      "at": 9
+    },
+    "456cc2d5": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/route-signals.fud",
+      "at": 10
+    },
+    "b3cda45e": {
+      "source": "Reactividad",
+      "translation": "Reactividad",
+      "where": "src/routes/route-signals.fud",
+      "at": 11
+    },
+    "efc4038e": {
+      "source": "Un signal en la página",
+      "translation": "Un signal en la página",
+      "where": "src/routes/route-signals.fud",
+      "at": 12
+    },
+    "15bb1d20": {
+      "source": "Haces una lista de tareas que crece con un botón, y un contador de los segundos que llevas en la página. Todo en el <0>@code</0> de la página, sin ningún componente.",
+      "translation": "Haces una lista de tareas que crece con un botón, y un contador de los segundos que llevas en la página. Todo en el <0>@code</0> de la página, sin ningún componente.",
+      "where": "src/routes/route-signals.fud",
+      "at": 13
+    },
+    "ff00914c": {
+      "source": "Declarar signals en el <0>@code</0> de una página.",
+      "translation": "Declarar signals en el <0>@code</0> de una página.",
+      "where": "src/routes/route-signals.fud",
+      "at": 14
+    },
+    "6590dc5a": {
+      "source": "Ver que <0>@if</0> y <1>@foreach</1> siguen al signal que leen.",
+      "translation": "Ver que <0>@if</0> y <1>@foreach</1> siguen al signal que leen.",
+      "where": "src/routes/route-signals.fud",
+      "at": 15
+    },
+    "1fce7448": {
+      "source": "Hacer algo sin que nadie toque nada, con <0>effect</0>.",
+      "translation": "Hacer algo sin que nadie toque nada, con <0>effect</0>.",
+      "where": "src/routes/route-signals.fud",
+      "at": 16
+    },
+    "876a4300": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/route-signals.fud",
+      "at": 17
+    },
+    "bcb49eb7": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. Abre <1>http://localhost:5173/</1> y deja la terminal a la vista. Si es la primera vez, <2>Tu primera app</2> cuenta cada comando.",
+      "where": "src/routes/route-signals.fud",
+      "at": 18
+    },
+    "a75e402f": {
+      "source": "Sustituye la página de inicio por esta:",
+      "translation": "Sustituye la página de inicio por esta:",
+      "where": "src/routes/route-signals.fud",
+      "at": 19
+    },
+    "5713bea8": {
+      "source": "Pulsa Add a task dos veces. La lista gana Task 2 y Task 3, y encima aparece «That is a busy day.».",
+      "translation": "Pulsa Add a task dos veces. La lista gana Task 2 y Task 3, y encima aparece «That is a busy day.».",
+      "where": "src/routes/route-signals.fud",
+      "at": 20
+    },
+    "904ca8ea": {
+      "source": "<0>Una página escribe signals igual que un componente.</0> No hace falta un componente para tener estado.",
+      "translation": "<0>Una página escribe signals igual que un componente.</0> No hace falta un componente para tener estado.",
+      "where": "src/routes/route-signals.fud",
+      "at": 21
+    },
+    "46cf00f8": {
+      "source": "<0>El <1>@if</1> y el <2>@foreach</2> leen <3>tasks()</3> en su cabecera</0>, así que se vuelven a evaluar cuando cambia. El <4>@foreach</4> añade las filas nuevas sin rehacer las que ya estaban: para eso está el <5>key</5>.",
+      "translation": "<0>El <1>@if</1> y el <2>@foreach</2> leen <3>tasks()</3> en su cabecera</0>, así que se vuelven a evaluar cuando cambia. El <4>@foreach</4> añade las filas nuevas sin rehacer las que ya estaban: para eso está el <5>key</5>.",
+      "where": "src/routes/route-signals.fud",
+      "at": 22
+    },
+    "d7ed128c": {
+      "source": "Añade un contador de los segundos que llevas en la página. Cambia el <0>@code</0> y escribe el párrafo debajo del título:",
+      "translation": "Añade un contador de los segundos que llevas en la página. Cambia el <0>@code</0> y escribe el párrafo debajo del título:",
+      "where": "src/routes/route-signals.fud",
+      "at": 23
+    },
+    "f8a43340": {
+      "source": "Recarga la página y no toques nada: el número sube un segundo cada segundo.",
+      "translation": "Recarga la página y no toques nada: el número sube un segundo cada segundo.",
+      "where": "src/routes/route-signals.fud",
+      "at": 24
+    },
+    "5f23cc2a": {
+      "source": "<0><1>effect</1> ejecuta su función en el navegador.</0> Con <2>[]</2> como segundo argumento, se ejecuta una vez.",
+      "translation": "<0><1>effect</1> ejecuta su función en el navegador.</0> Con <2>[]</2> como segundo argumento, se ejecuta una vez.",
+      "where": "src/routes/route-signals.fud",
+      "at": 25
+    },
+    "c0efb60d": {
+      "source": "<0>La función que devuelve es su limpieza</0>: <1>clearInterval</1> para el temporizador cuando la página se va.",
+      "translation": "<0>La función que devuelve es su limpieza</0>: <1>clearInterval</1> para el temporizador cuando la página se va.",
+      "where": "src/routes/route-signals.fud",
+      "at": 26
+    },
+    "6180c3d9": {
+      "source": "<0>El servidor no ejecuta el <1>effect</1></0>, así que puede usar <2>setInterval</2>, <3>document</3> o <4>window</4> sin comprobar dónde está.",
+      "translation": "<0>El servidor no ejecuta el <1>effect</1></0>, así que puede usar <2>setInterval</2>, <3>document</3> o <4>window</4> sin comprobar dónde está.",
+      "where": "src/routes/route-signals.fud",
+      "at": 27
+    },
+    "a1faa112": {
+      "source": "Abre el código fuente con Ctrl+U. Al final del <0><body></0> está esta línea:",
+      "translation": "Abre el código fuente con Ctrl+U. Al final del <0><body></0> está esta línea:",
+      "where": "src/routes/route-signals.fud",
+      "at": 28
+    },
+    "1dde3511": {
+      "source": "Todo lo que hace un handler puede esperar a un gesto: el código baja con el primer clic. Un <0>effect</0> no, porque tiene que estar escuchando desde el principio. Por eso Fudic apunta la página, <1>index</1>, entre lo que se activa al cargar. Usa <2>effect</2> solo para lo que tiene que pasar sin que nadie toque nada.",
+      "translation": "Todo lo que hace un handler puede esperar a un gesto: el código baja con el primer clic. Un <0>effect</0> no, porque tiene que estar escuchando desde el principio. Por eso Fudic apunta la página, <1>index</1>, entre lo que se activa al cargar. Usa <2>effect</2> solo para lo que tiene que pasar sin que nadie toque nada.",
+      "where": "src/routes/route-signals.fud",
+      "at": 29
+    },
+    "585d0669": {
+      "source": "<0>effect</0> y su limpieza están en <1>effect: hacer algo cuando cambia</1>, en la página <2>Signals</2>.",
+      "translation": "<0>effect</0> y su limpieza están en <1>effect: hacer algo cuando cambia</1>, en la página <2>Signals</2>.",
+      "where": "src/routes/route-signals.fud",
+      "at": 30
+    },
+    "b032aa3f": {
+      "source": "El proyecto terminado está en <0>la solución de Un signal en la página, en GitHub</0>. Compara tu <1>src/routes/index.fud</1> con el suyo.",
+      "translation": "El proyecto terminado está en <0>la solución de Un signal en la página, en GitHub</0>. Compara tu <1>src/routes/index.fud</1> con el suyo.",
+      "where": "src/routes/route-signals.fud",
+      "at": 31
+    },
+    "3a6ad222": {
+      "source": "Valor o signal en una prop",
+      "translation": "Valor o signal en una prop",
+      "where": "src/routes/route-signals.fud",
+      "at": 32
+    },
+    "dec463e9": {
+      "source": "El ciclo de vida",
+      "translation": "El ciclo de vida",
+      "where": "src/routes/route-signals.fud",
+      "at": 33
+    }
+  }
+}

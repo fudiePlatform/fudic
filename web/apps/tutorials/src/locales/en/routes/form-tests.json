@@ -1,0 +1,220 @@
+{
+  "routes/form-tests.fud": {
+    "62b03c27": {
+      "source": "Probar un formulario y sus reglas · Tutoriales de Fudic",
+      "translation": "Testing a form and its rules · Fudic tutorials",
+      "where": "src/routes/form-tests.fud",
+      "at": 0
+    },
+    "b1ab883b": {
+      "source": "Prueba las reglas de un formulario sin página, con $validate y message, también la que pregunta al servidor. Después pruébalo en su página: el alias ocupado al salir del campo, y que el usuario se guarda al enviarlo.",
+      "translation": "Test a form''s rules without a page, with $validate and message, including the one that asks the server. Then test it on its page: the taken alias when leaving the field, and that the user is saved on submit.",
+      "where": "src/routes/form-tests.fud",
+      "at": 1
+    },
+    "8a2c0a89": {
+      "source": "Las reglas, sin página; el campo y el envío, en su página.",
+      "translation": "The rules, without a page; the field and the submit, on its page.",
+      "where": "src/routes/form-tests.fud",
+      "at": 2
+    },
+    "096e0c09": {
+      "source": "Pasos",
+      "translation": "Steps",
+      "where": "src/routes/form-tests.fud",
+      "at": 3
+    },
+    "66b9f812": {
+      "source": "Objetivos",
+      "translation": "Objectives",
+      "where": "src/routes/form-tests.fud",
+      "at": 4
+    },
+    "c2c607bf": {
+      "source": "1. Crea el formulario y sus reglas",
+      "translation": "1. Create the form and its rules",
+      "where": "src/routes/form-tests.fud",
+      "at": 5
+    },
+    "15fa4ce6": {
+      "source": "2. Prueba las reglas sin página",
+      "translation": "2. Test the rules without a page",
+      "where": "src/routes/form-tests.fud",
+      "at": 6
+    },
+    "1e2ea372": {
+      "source": "3. Envíalo al servidor",
+      "translation": "3. Submit it to the server",
+      "where": "src/routes/form-tests.fud",
+      "at": 7
+    },
+    "6fdb3915": {
+      "source": "4. Prueba el envío",
+      "translation": "4. Test the submit",
+      "where": "src/routes/form-tests.fud",
+      "at": 8
+    },
+    "6590b92a": {
+      "source": "Solución",
+      "translation": "Solution",
+      "where": "src/routes/form-tests.fud",
+      "at": 9
+    },
+    "8bd65d61": {
+      "source": "Intermedio",
+      "translation": "Intermediate",
+      "where": "src/routes/form-tests.fud",
+      "at": 10
+    },
+    "4899c646": {
+      "source": "Tests",
+      "translation": "Tests",
+      "where": "src/routes/form-tests.fud",
+      "at": 11
+    },
+    "84d5779b": {
+      "source": "Probar un formulario y sus reglas",
+      "translation": "Testing a form and its rules",
+      "where": "src/routes/form-tests.fud",
+      "at": 12
+    },
+    "847d9ca2": {
+      "source": "Pruebas un alta con un alias: sus reglas sin página, también la que solo puede comprobar el servidor, y después el formulario en su página.",
+      "translation": "You test a sign-up form with an alias: its rules without a page, including the one only the server can check, and then the form on its page.",
+      "where": "src/routes/form-tests.fud",
+      "at": 13
+    },
+    "9f4cf481": {
+      "source": "Probar las reglas de un formulario sin página, con <0>$validate</0> y <1>message</1>.",
+      "translation": "Test a form''s rules without a page, with <0>$validate</0> and <1>message</1>.",
+      "where": "src/routes/form-tests.fud",
+      "at": 14
+    },
+    "ce909028": {
+      "source": "Probar en la página una regla que pregunta al servidor, al salir del campo, y enviar el formulario con <0>page.submit</0>.",
+      "translation": "Test on the page a rule that asks the server when the field is left, and submit the form with <0>page.submit</0>.",
+      "where": "src/routes/form-tests.fud",
+      "at": 15
+    },
+    "df1af9f3": {
+      "source": "Comprobar que el handler guarda lo que llega, simulando el módulo de datos.",
+      "translation": "Check that the handler saves what it receives, by mocking the data module.",
+      "where": "src/routes/form-tests.fud",
+      "at": 16
+    },
+    "6c2f6d7e": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "You need Node.js 22.12 or later and pnpm.",
+      "where": "src/routes/form-tests.fud",
+      "at": 17
+    },
+    "98bb87ef": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. <1>g form</1> instala también <2>@fudic/http</2>, que lleva el formulario al servidor. Cambia el campo de ejemplo por <3>alias</3>, con tres reglas que se comprueban en orden:",
+      "translation": "With <0>--bare</0>, the home page contains only its title, \"Home\", instead of the welcome page. <1>g form</1> also installs <2>@fudic/http</2>, which carries the form to the server. Replace the example field with <3>alias</3>, with three rules that are checked in order:",
+      "where": "src/routes/form-tests.fud",
+      "at": 18
+    },
+    "98e7d5c9": {
+      "source": "<0>pattern alias</0> y <1>alias-taken</1> son tuyas. <2>runs remote</2> dice que <3>alias-taken</3> se comprueba en el servidor, donde está la lista de alias:",
+      "translation": "<0>pattern alias</0> and <1>alias-taken</1> are yours. <2>runs remote</2> says that <3>alias-taken</3> is checked on the server, where the list of aliases lives:",
+      "where": "src/routes/form-tests.fud",
+      "at": 19
+    },
+    "30e32ef0": {
+      "source": "Un formulario se importa de <0>fudic:forms/signup</0> y se valida sin pintarlo. Cambia el test que dejó la CLI por este:",
+      "translation": "A form is imported from <0>fudic:forms/signup</0> and validated without rendering it. Replace the test the CLI left with this one:",
+      "where": "src/routes/form-tests.fud",
+      "at": 20
+    },
+    "9d6aaa23": {
+      "source": "<0>$validate</0> ejecuta las reglas del navegador y dice si el formulario es válido.",
+      "translation": "<0>$validate</0> runs the browser rules and says whether the form is valid.",
+      "where": "src/routes/form-tests.fud",
+      "at": 21
+    },
+    "861470e9": {
+      "source": "<0>$validate('{' server: true '}')</0> ejecuta además las reglas <1>runs remote</1>. En un test, el servidor está en el mismo proceso, así que <2>alias-taken</2> pregunta a <3>src/server/rules.ts</3> sin red.",
+      "translation": "<0>$validate('{' server: true '}')</0> also runs the <1>runs remote</1> rules. In a test, the server is in the same process, so <2>alias-taken</2> asks <3>src/server/rules.ts</3> without a network.",
+      "where": "src/routes/form-tests.fud",
+      "at": 22
+    },
+    "aabb044d": {
+      "source": "<0>message</0> es el texto del error del campo, el mismo que verá el usuario.",
+      "translation": "<0>message</0> is the field''s error text, the same one the user will see.",
+      "where": "src/routes/form-tests.fud",
+      "at": 23
+    },
+    "de055508": {
+      "source": "<0>$reset</0> deja el formulario como recién creado. Hace falta porque el formulario es uno solo para todos los tests del fichero.",
+      "translation": "<0>$reset</0> leaves the form as if newly created. It is needed because there is a single form shared by all the tests in the file.",
+      "where": "src/routes/form-tests.fud",
+      "at": 24
+    },
+    "2ae3ba95": {
+      "source": "La portada tendrá una función <0>signup</0> que recibe el formulario. Antes de llegar al handler, el servidor comprueba otra vez todas sus reglas, también <1>alias-taken</1>:",
+      "translation": "The front page will have a <0>signup</0> function that receives the form. Before reaching the handler, the server checks all its rules again, <1>alias-taken</1> included:",
+      "where": "src/routes/form-tests.fud",
+      "at": 25
+    },
+    "6eed3dc6": {
+      "source": "<0>form:=@signup</0> hace que enviar el formulario llame a <1>signup</1>.",
+      "translation": "<0>form:=@signup</0> makes submitting the form call <1>signup</1>.",
+      "where": "src/routes/form-tests.fud",
+      "at": 26
+    },
+    "b25e8af6": {
+      "source": "Cambia el test de la portada por este. Simula <0>addUser</0> para saber si el handler guardó al usuario, y deja <1>aliasTaken</1> de verdad:",
+      "translation": "Replace the front page test with this one. It mocks <0>addUser</0> to know whether the handler saved the user, and leaves <1>aliasTaken</1> real:",
+      "where": "src/routes/form-tests.fud",
+      "at": 27
+    },
+    "7aa120d7": {
+      "source": "<0>page.type</0> escribe en el campo como lo haría el usuario, <1>page.blur</1> sale de él y <2>page.submit</2> envía el formulario.",
+      "translation": "<0>page.type</0> types in the field as the user would, <1>page.blur</1> leaves it and <2>page.submit</2> submits the form.",
+      "where": "src/routes/form-tests.fud",
+      "at": 28
+    },
+    "f5534c8c": {
+      "source": "Al salir del campo, <0>alias-taken</0> pregunta al servidor, como en el navegador. <1>expect.poll</1> repite la comprobación hasta que llega la respuesta.",
+      "translation": "When the field is left, <0>alias-taken</0> asks the server, as in the browser. <1>expect.poll</1> repeats the check until the response arrives.",
+      "where": "src/routes/form-tests.fud",
+      "at": 29
+    },
+    "db3691f1": {
+      "source": "<0>page.errorOf(''Alias'')</0> lee el error que se pinta en el campo con esa etiqueta, o <1>null</1> si no hay.",
+      "translation": "<0>page.errorOf(''Alias'')</0> reads the error rendered on the field with that label, or <1>null</1> if there is none.",
+      "where": "src/routes/form-tests.fud",
+      "at": 30
+    },
+    "f79e5c2b": {
+      "source": "Con <0>ada</0>, el envío no llega al handler y <1>addUser</1> no se llama. Con <2>ada-l</2>, sí.",
+      "translation": "With <0>ada</0>, the submit does not reach the handler and <1>addUser</1> is not called. With <2>ada-l</2>, it is.",
+      "where": "src/routes/form-tests.fud",
+      "at": 31
+    },
+    "6c175c80": {
+      "source": "Las reglas y sus textos están en <0>El formulario</0>, y cómo se prueba un componente de formulario, en <1>Tests unitarios</1>.",
+      "translation": "The rules and their texts are covered in <0>The form</0>, and how to test a form component in <1>Unit tests</1>.",
+      "where": "src/routes/form-tests.fud",
+      "at": 32
+    },
+    "35dc4be8": {
+      "source": "El proyecto terminado está en <0>la solución de Probar un formulario y sus reglas, en GitHub</0>.",
+      "translation": "The finished project is in <0>the solution to Testing a form and its rules on GitHub</0>.",
+      "where": "src/routes/form-tests.fud",
+      "at": 33
+    },
+    "91be0c11": {
+      "source": "Probar funciones de servidor y middlewares",
+      "translation": "Testing server functions and middlewares",
+      "where": "src/routes/form-tests.fud",
+      "at": 34
+    },
+    "f2bdd6ee": {
+      "source": "Tu primer paso propio en un .fudspec",
+      "translation": "Your first custom step in a .fudspec",
+      "where": "src/routes/form-tests.fud",
+      "at": 35
+    }
+  }
+}

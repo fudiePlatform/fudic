@@ -1,0 +1,244 @@
+{
+  "routes/signal-props.fud": {
+    "eeae9e27": {
+      "source": "Valor o signal en una prop · Tutoriales de Fudic",
+      "translation": "Valor o signal en una prop · Tutoriales de Fudic",
+      "where": "src/routes/signal-props.fud",
+      "at": 0
+    },
+    "c0ef1a7b": {
+      "source": "Pasa a un hijo de Fudic el valor de un signal o el signal entero: con el signal, el hijo puede derivar de él y escribirlo.",
+      "translation": "Pasa a un hijo de Fudic el valor de un signal o el signal entero: con el signal, el hijo puede derivar de él y escribirlo.",
+      "where": "src/routes/signal-props.fud",
+      "at": 1
+    },
+    "86b27ef1": {
+      "source": "Un contador que pasa a su hijo un número, y luego el signal entero.",
+      "translation": "Un contador que pasa a su hijo un número, y luego el signal entero.",
+      "where": "src/routes/signal-props.fud",
+      "at": 2
+    },
+    "56bcb9bc": {
+      "source": "Pasos",
+      "translation": "Pasos",
+      "where": "src/routes/signal-props.fud",
+      "at": 3
+    },
+    "5366e145": {
+      "source": "Objetivos",
+      "translation": "Objetivos",
+      "where": "src/routes/signal-props.fud",
+      "at": 4
+    },
+    "8c2bfc0b": {
+      "source": "1. Crea la app y los dos componentes",
+      "translation": "1. Crea la app y los dos componentes",
+      "where": "src/routes/signal-props.fud",
+      "at": 5
+    },
+    "465989de": {
+      "source": "2. Pasa el valor",
+      "translation": "2. Pasa el valor",
+      "where": "src/routes/signal-props.fud",
+      "at": 6
+    },
+    "8af5d644": {
+      "source": "3. Deriva en el hijo",
+      "translation": "3. Deriva en el hijo",
+      "where": "src/routes/signal-props.fud",
+      "at": 7
+    },
+    "c24745d4": {
+      "source": "4. Pasa el signal",
+      "translation": "4. Pasa el signal",
+      "where": "src/routes/signal-props.fud",
+      "at": 8
+    },
+    "75bfb9e8": {
+      "source": "5. El hijo escribe",
+      "translation": "5. El hijo escribe",
+      "where": "src/routes/signal-props.fud",
+      "at": 9
+    },
+    "034eb831": {
+      "source": "Solución",
+      "translation": "Solución",
+      "where": "src/routes/signal-props.fud",
+      "at": 10
+    },
+    "3779abb5": {
+      "source": "Intermedio",
+      "translation": "Intermedio",
+      "where": "src/routes/signal-props.fud",
+      "at": 11
+    },
+    "fac2babb": {
+      "source": "Reactividad",
+      "translation": "Reactividad",
+      "where": "src/routes/signal-props.fud",
+      "at": 12
+    },
+    "8e984bb2": {
+      "source": "Valor o signal en una prop",
+      "translation": "Valor o signal en una prop",
+      "where": "src/routes/signal-props.fud",
+      "at": 13
+    },
+    "76162b6a": {
+      "source": "Haces un contador que enseña su cuenta en un hijo. Primero le pasa el número; luego le pasa el signal entero, y el hijo puede calcular con él y cambiarlo.",
+      "translation": "Haces un contador que enseña su cuenta en un hijo. Primero le pasa el número; luego le pasa el signal entero, y el hijo puede calcular con él y cambiarlo.",
+      "where": "src/routes/signal-props.fud",
+      "at": 14
+    },
+    "87a8e004": {
+      "source": "Pasar el valor de un signal con <0>.value=@count()</0>.",
+      "translation": "Pasar el valor de un signal con <0>.value=@count()</0>.",
+      "where": "src/routes/signal-props.fud",
+      "at": 15
+    },
+    "7749bd27": {
+      "source": "Pasar el signal con <0>.value=@count</0>, a un hijo que declara <1>Signal<number></1>.",
+      "translation": "Pasar el signal con <0>.value=@count</0>, a un hijo que declara <1>Signal<number></1>.",
+      "where": "src/routes/signal-props.fud",
+      "at": 16
+    },
+    "b6e908b0": {
+      "source": "Saber cuándo hace falta cada uno.",
+      "translation": "Saber cuándo hace falta cada uno.",
+      "where": "src/routes/signal-props.fud",
+      "at": 17
+    },
+    "4cc8db20": {
+      "source": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "translation": "Necesitas Node.js 22.12 o posterior y pnpm.",
+      "where": "src/routes/signal-props.fud",
+      "at": 18
+    },
+    "87d3231d": {
+      "source": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. En otra terminal, dentro de <1>my-app</1>, genera el padre en la página de inicio y el hijo dentro del padre:",
+      "translation": "Con <0>--bare</0>, la página de inicio trae solo su título, «Home», en vez de la página de bienvenida. En otra terminal, dentro de <1>my-app</1>, genera el padre en la página de inicio y el hijo dentro del padre:",
+      "where": "src/routes/signal-props.fud",
+      "at": 19
+    },
+    "ec5b7864": {
+      "source": "Con <0>--in</0>, la CLI escribe el <1><link rel=\"component\"></1> en el fichero que le das: el del hijo queda en el padre. Escribe el padre en la página, debajo del título:",
+      "translation": "Con <0>--in</0>, la CLI escribe el <1><link rel=\"component\"></1> en el fichero que le das: el del hijo queda en el padre. Escribe el padre en la página, debajo del título:",
+      "where": "src/routes/signal-props.fud",
+      "at": 20
+    },
+    "c63eb5b9": {
+      "source": "El hijo recibe un número y lo enseña:",
+      "translation": "El hijo recibe un número y lo enseña:",
+      "where": "src/routes/signal-props.fud",
+      "at": 21
+    },
+    "c4935050": {
+      "source": "El padre tiene el signal y le pasa su valor:",
+      "translation": "El padre tiene el signal y le pasa su valor:",
+      "where": "src/routes/signal-props.fud",
+      "at": 22
+    },
+    "343265ef": {
+      "source": "Pulsa +1 tres veces: el padre y el hijo dicen 3. Con <0>.value=@count()</0> cruza un número, y el padre se lo vuelve a escribir al hijo cada vez que <1>count</1> cambia. Para enseñar un valor, basta.",
+      "translation": "Pulsa +1 tres veces: el padre y el hijo dicen 3. Con <0>.value=@count()</0> cruza un número, y el padre se lo vuelve a escribir al hijo cada vez que <1>count</1> cambia. Para enseñar un valor, basta.",
+      "where": "src/routes/signal-props.fud",
+      "at": 23
+    },
+    "ca631d47": {
+      "source": "Ahora el hijo quiere enseñar también el doble. Cámbialo así:",
+      "translation": "Ahora el hijo quiere enseñar también el doble. Cámbialo así:",
+      "where": "src/routes/signal-props.fud",
+      "at": 24
+    },
+    "1293c1f4": {
+      "source": "Pulsa +1 tres veces: el hijo dice «The child sees 3, and its double is 0». El doble no se mueve. El <0>@code</0> del hijo se ejecutó una vez, con <1>value</1> en 0, y un <2>computed</2> solo se recalcula cuando cambia un signal que lee. Aquí <3>value</3> es un número, no un signal.",
+      "translation": "Pulsa +1 tres veces: el hijo dice «The child sees 3, and its double is 0». El doble no se mueve. El <0>@code</0> del hijo se ejecutó una vez, con <1>value</1> en 0, y un <2>computed</2> solo se recalcula cuando cambia un signal que lee. Aquí <3>value</3> es un número, no un signal.",
+      "where": "src/routes/signal-props.fud",
+      "at": 25
+    },
+    "899c4fd8": {
+      "source": "Para derivar, el hijo necesita el signal. Declara la prop como <0>Signal<number></0> y léela llamándola:",
+      "translation": "Para derivar, el hijo necesita el signal. Declara la prop como <0>Signal<number></0> y léela llamándola:",
+      "where": "src/routes/signal-props.fud",
+      "at": 26
+    },
+    "1d9e7374": {
+      "source": "Al guardar, la terminal señala dos sitios que siguen sin dar el signal al hijo:",
+      "translation": "Al guardar, la terminal señala dos sitios que siguen sin dar el signal al hijo:",
+      "where": "src/routes/signal-props.fud",
+      "at": 27
+    },
+    "3781f203": {
+      "source": "El primero es el padre, que sigue pasando el valor. Quita los paréntesis:",
+      "translation": "El primero es el padre, que sigue pasando el valor. Quita los paréntesis:",
+      "where": "src/routes/signal-props.fud",
+      "at": 28
+    },
+    "36c25a76": {
+      "source": "El segundo es el fixture del hijo, que generó la CLI cuando el hijo no tenía props. Dale su signal:",
+      "translation": "El segundo es el fixture del hijo, que generó la CLI cuando el hijo no tenía props. Dale su signal:",
+      "where": "src/routes/signal-props.fud",
+      "at": 29
+    },
+    "e41c8214": {
+      "source": "Su test también lo monta sin props, y <0>npx fudic test</0> falla con <1>Error: mount(<myapp-display>) needs the prop \"value\": pass it in props</1>. Dale el mismo signal, con <2>via: ''client''</2>: un signal no viaja en el HTML del servidor, así que el test crea el hijo como lo crea el padre en el navegador.",
+      "translation": "Su test también lo monta sin props, y <0>npx fudic test</0> falla con <1>Error: mount(<myapp-display>) needs the prop \"value\": pass it in props</1>. Dale el mismo signal, con <2>via: ''client''</2>: un signal no viaja en el HTML del servidor, así que el test crea el hijo como lo crea el padre en el navegador.",
+      "where": "src/routes/signal-props.fud",
+      "at": 30
+    },
+    "a710be92": {
+      "source": "Pulsa +1 tres veces: «The child sees 3, and its double is 6». Padre e hijo comparten el mismo signal, sin copia. Lo que cruza lo decide el tipo que declara el hijo.",
+      "translation": "Pulsa +1 tres veces: «The child sees 3, and its double is 6». Padre e hijo comparten el mismo signal, sin copia. Lo que cruza lo decide el tipo que declara el hijo.",
+      "where": "src/routes/signal-props.fud",
+      "at": 31
+    },
+    "bb6de04d": {
+      "source": "Con el signal, el hijo también puede cambiarlo. Añade un botón que lo vuelva a 0:",
+      "translation": "Con el signal, el hijo también puede cambiarlo. Añade un botón que lo vuelva a 0:",
+      "where": "src/routes/signal-props.fud",
+      "at": 32
+    },
+    "1cf4ce3e": {
+      "source": "Sube el contador y pulsa Reset: el padre también vuelve a 0.",
+      "translation": "Sube el contador y pulsa Reset: el padre también vuelve a 0.",
+      "where": "src/routes/signal-props.fud",
+      "at": 33
+    },
+    "dfedda44": {
+      "source": "<0>Pasa el valor</0> cuando el hijo solo lo enseña.",
+      "translation": "<0>Pasa el valor</0> cuando el hijo solo lo enseña.",
+      "where": "src/routes/signal-props.fud",
+      "at": 34
+    },
+    "69efea70": {
+      "source": "<0>Pasa el signal</0> cuando el hijo deriva de él o lo cambia.",
+      "translation": "<0>Pasa el signal</0> cuando el hijo deriva de él o lo cambia.",
+      "where": "src/routes/signal-props.fud",
+      "at": 35
+    },
+    "164c4878": {
+      "source": "Las dos formas están en <0>Para que el hijo cambie un valor del padre</0>, en la página <1>Componentes</1>.",
+      "translation": "Las dos formas están en <0>Para que el hijo cambie un valor del padre</0>, en la página <1>Componentes</1>.",
+      "where": "src/routes/signal-props.fud",
+      "at": 36
+    },
+    "b4dd8985": {
+      "source": "El proyecto terminado está en <0>la solución de Valor o signal en una prop, en GitHub</0>. Compara tus dos componentes con los suyos.",
+      "translation": "El proyecto terminado está en <0>la solución de Valor o signal en una prop, en GitHub</0>. Compara tus dos componentes con los suyos.",
+      "where": "src/routes/signal-props.fud",
+      "at": 37
+    },
+    "6463fd03": {
+      "source": "Un signal compartido",
+      "translation": "Un signal compartido",
+      "where": "src/routes/signal-props.fud",
+      "at": 38
+    },
+    "16d036ed": {
+      "source": "Un signal en la página",
+      "translation": "Un signal en la página",
+      "where": "src/routes/signal-props.fud",
+      "at": 39
+    }
+  }
+}
