@@ -4,7 +4,7 @@ Resumen de la conversación del 2026-11-26 sobre [hallazgos-fudic.md](hallazgos-
 clasificación por paquete, cómo se van a arreglar y por qué los tests al 100 % no los cazaron.
 Del 84 al 106, los que salieron al terminar los tutoriales, se añadieron el 2026-11-27. Del 118 al
 121, los de las pruebas del MCP (`apptest`) y las opiniones de Claude y Grok, el 2026-12-03. Del 122 al
-124, el 2026-12-04. Del 155 al 162, los de traducir la web al inglés, el 2026-12-17 y el 18.
+124, el 2026-12-04. Del 155 al 165, los de traducir la web al inglés, el 2026-12-17 y el 18.
 
 Clasifica también los de [hallazgos-cli.md](hallazgos-cli.md), que tiene su propia numeración.
 Para distinguirlos, aquí llevan delante «CLI-»: «CLI-6» es el nº 6 de `hallazgos-cli.md`, y un
@@ -19,13 +19,13 @@ aparece.
 
 | Paquete | Total | ✅ | ◐ | Quedan |
 |---|---|---|---|---|
-| @fudic/compiler | 34 | 33 |  | 1 |
-| @fudic/i18n | 1 | 1 |  | 0 |
-| @fudic/language-core: proyección y tipos | 4 | 4 |  | 0 |
+| @fudic/compiler | 37 | 33 |  | 4 |
+| @fudic/i18n | 2 | 1 |  | 1 |
+| @fudic/language-core: proyección y tipos | 5 | 4 |  | 1 |
 | @fudic/typecheck | 6 | 6 |  | 0 |
 | @fudic/vite | 32 | 32 |  | 0 |
 | @fudic/formatter | 1 | 1 |  | 0 |
-| @fudic/config | 7 | 7 |  | 0 |
+| @fudic/config | 9 | 7 |  | 2 |
 | @fudic/server | 6 | 6 |  | 0 |
 | @fudic/transport | 5 | 5 |  | 0 |
 | @fudic/core | 4 | 4 |  | 0 |
@@ -36,14 +36,14 @@ aparece.
 | @fudic/di | 2 | 2 |  | 0 |
 | @fudic/testing | 12 | 12 |  | 0 |
 | @fudic/spec y @fudic/workbench | 7 | 7 |  | 0 |
-| @fudic/cli | 51 | 51 |  | 0 |
+| @fudic/cli | 52 | 51 |  | 1 |
 | @fudic/mcp | 12 | 12 |  | 0 |
 | @fudic/language-server | 4 | 4 |  | 0 |
 | @fudic/vscode | 1 | 1 |  | 0 |
 | @fudic/cloudflare | 1 | 1 |  | 0 |
 | examples/basic | 3 | 3 |  | 0 |
 | Documentación | 16 | 16 |  | 0 |
-| **Total** | **225** | **224** |  | **1** |
+| **Total** | **233** | **224** |  | **9** |
 
 ## Cómo se arreglan
 
@@ -66,7 +66,8 @@ Tres cosas a tener en cuenta:
   54 (`compiler` y `testing`), 70 (`testing` y `typecheck`), 68 (`compiler` y `core`), 73 (`compiler` y `vite`), 85 (`compiler` y `vite`), 86 (`testing`
   y `cli`), 87 (`core` y `compiler`), 88 (`testing` y `cli`), 95 (`cli`, `config` y `vite`),
   96 (`config` y `vite`), 108 (`compiler` y `vite`), 99 (`language-server` y `compiler`), 120 (`mcp` y `testing`), 100 (`config` y `vite`), CLI-3
-  (`cli` y `config`), CLI-26 (`cli` y `forms`) y CLI-30 (`cli` y `vite`).
+  (`cli` y `config`), CLI-26 (`cli` y `forms`), CLI-30 (`cli` y `vite`), 163 (`compiler`, `config`
+  y `cli`), 164 (`compiler`, `config` e `i18n`) y 165 (`compiler` y `language-core`).
 - **Decisiones pendientes de Pedro.** Hay que tomarlas antes de empezar el paquete (ver más abajo).
 - **Orden.** Primero un paquete pequeño, para fijar el ritmo (`api` o `transport`). Después `vite`,
   que es lo que más se nota en los tutoriales.
@@ -96,7 +97,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 
 ## Clasificación
 
-### @fudic/compiler (34)
+### @fudic/compiler (37)
 
 | Nº | Hallazgo |
 |---|---|
@@ -134,14 +135,18 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 160 | Un enlace dinámico dentro de un `@snippet` rompe la página: `$href is not defined` |
 | ✅ 161 | Una constante del `@code` que solo lee el `<head>` de una ruta no existe al pintarla |
 | ✅ 162 | `t()` en el argumento de un `@render` es `FUD1140` |
+| 163 | Las `meta` de Open Graph y Twitter no se traducen: el proyecto las nombra en `fudic.json` (→ `config`; → `cli`: `fudic add i18n`; → la guía del MCP y la web) |
+| 164 | `og:url` se queda sin el idioma: las `meta` con URL, en `fudic.json` (→ `config`; → `i18n`: `$href` con `site`) |
+| 165 | `t` hay que importarla en cada `.fud`: declarada en `fudic-globals.d.ts`, sin import (→ `language-core`) |
 
-### @fudic/i18n (1)
+### @fudic/i18n (2)
 
 | Nº | Hallazgo |
 |---|---|
 | ✅ 157 | Un enlace a otra app del mismo dominio pierde el idioma (→ `config`: la lectura del workspace; → `vite`: los `base` del grupo) |
+| 164 | `$href` pone el idioma en una URL absoluta del `site` (desde `compiler`) |
 
-### @fudic/language-core: proyección y tipos (4)
+### @fudic/language-core: proyección y tipos (5)
 
 | Nº | Hallazgo |
 |---|---|
@@ -149,6 +154,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 56 | Los argumentos con nombre de un snippet acaban en el parámetro equivocado |
 | ✅ 58 | Errores con los tipos internos `$Missing`, `$Slots` y `$Scalar` |
 | ✅ 64 | Leer un `ref` en la plantilla da un error que manda al `.fudapi` |
+| 165 | `t` en `fudic-globals.d.ts`, con su autocompletado (desde `compiler`) |
 
 ### @fudic/typecheck (6)
 
@@ -204,7 +210,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 |---|---|
 | ✅ 133 | `fudic fmt` cambia `@@` por `@` en un atributo |
 
-### @fudic/config (7)
+### @fudic/config (9)
 
 | Nº | Hallazgo |
 |---|---|
@@ -215,6 +221,8 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ 100 | Un `baseline` mal escrito trae un `FUD0726` falso; `"2024"` entre comillas (→ `vite`: el `FUD1524` de antes de fallar) |
 | ✅ CLI-3 | La plantilla de `page.headers` sin Service Worker (→ `cli`) |
 | ✅ 158 | Con el código en un idioma que no es el primero de `locales`, `fudic translate` lo da todo por hecho y por pendiente: `sourceLocale` (→ `cli`) |
+| 163 | Las `meta` que el proyecto traduce, leídas de `fudic.json` y en su schema (desde `compiler`) |
+| 164 | Las `meta` cuya URL lleva el idioma, leídas de `fudic.json` y en su schema (desde `compiler`) |
 
 ### @fudic/server (6)
 
@@ -373,6 +381,7 @@ Para él es el 75 % del trabajo que queda; el resto de hallazgos va después.
 | ✅ CLI-47 | `fudic spec` falla sin decir por qué cuando pnpm no puede instalar antes de ejecutar |
 | ✅ CLI-48 | `add i18n` cambia la URL del test pero no su nombre |
 | ✅ CLI-49 | El test de `fudic g component` montaba sin props y fallaba en cuanto había una obligatoria: monta con el caso `base` del fixture |
+| 163 | `fudic add i18n` escribe las `meta` de Open Graph y Twitter en `fudic.json` (desde `compiler`) |
 
 ### @fudic/mcp (12)
 

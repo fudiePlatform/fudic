@@ -3174,3 +3174,36 @@ Es el nº 9. La comprobación con un criterio del workbench está allí, en «Vu
 - **Resuelto el 2026-12-18.** Un argumento de `@render` se lee como el valor de una `.prop`
   (`packages/compiler/test/semantic/view-portable.test.ts`). El paginador de «Idiomas y URLs»
   dice «The catalogs» y «Services» en `/en/`.
+
+## 163. Las `meta` de Open Graph y Twitter no se traducen, y el proyecto no tiene forma de decirlo una vez
+
+- **Qué pasó.** La web tiene en sus 256 páginas `og:title` y `og:description`. Con dos idiomas,
+  `<meta name="description">` se traduce y `<meta property="og:description">` no. Fudic sigue la
+  lista de atributos traducibles del estándar HTML, que solo nombra el `content` de `description`
+  y de `keywords`, y Open Graph (Facebook, con `property`) o Twitter (con `name`) no son HTML. La
+  única salida era `t()` con su import en cada página: el mismo código repetido en 256 ficheros.
+  Meter la lista de Open Graph en el compilador sería imponer una opinión, y las plataformas
+  inventan más (`og:image:alt`, `twitter:title`…).
+- **Qué debería hacer.** Que el proyecto diga en `fudic.json`, una vez, qué otras `meta` son
+  texto para una persona. Por defecto, solo las del estándar. Un `@t("…")` en el `content` sigue
+  mandando, y `translate="no"` deja una `meta` sin traducir aunque esté en la lista.
+
+## 164. `og:url` se queda sin el idioma
+
+- **Qué pasó.** Fudic escribe el `canonical` y los `hreflang` de cada idioma, pero el `og:url`
+  que escribe la página se queda igual en `/en/` y en `/es/`, apuntando a la URL sin idioma. Los
+  enlaces (`href`, `action`) sí reciben el prefijo; una `meta` cuyo valor es una URL, no.
+- **Qué debería hacer.** Que el proyecto diga también qué `meta` llevan una URL, y que esa URL
+  reciba el idioma como un enlace: una ruta que empieza por `/`, o una URL absoluta del `site`
+  de la app.
+
+## 165. `t` hay que importarla en cada `.fud`
+
+- **Qué pasó.** Para marcar un texto que el compilador no distingue de un valor (un argumento de
+  `@render`, un `og:` con valor propio), cada `.fud` necesita `@code { import { t } from
+  '@fudic/i18n'; }`. `props<T>()` o `afterHydrate` se usan sin importar, declarados en
+  `fudic-globals.d.ts`; `t` no, y el editor no la ofrece hasta que se escribe el import.
+- **Qué debería hacer.** Que `t` esté en un `.fud` como `props`: declarada en
+  `fudic-globals.d.ts`, ofrecida por el autocompletado, y sin import. Si el fichero declara o
+  importa su propia `t`, gana la suya. Toda app tiene un idioma (SDD-71), así que `t` vale en
+  cualquiera; en una de un idioma, su texto es el texto.

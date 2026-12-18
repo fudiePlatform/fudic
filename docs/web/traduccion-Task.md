@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 14 / 21
+Spec: [traduccion.md](traduccion.md). Progreso: 14 / 25
 
 ## Traspaso (2026-12-18) — léelo antes de tocar nada
 
@@ -30,21 +30,40 @@ como en el último commit: el intento de la fase 4 con agentes se deshizo entero
    otra forma. Se paró y se deshizo. Regla: si un cambio se repite en cientos de páginas, el
    planteamiento está mal; se para y se busca dónde se resuelve una vez.
 
-**Decisión para seguir (tomada; no se vuelve a discutir).**
-- **Open Graph.** Se quitan `og:title` y `og:description` de las páginas. Repiten `<title>` y
-  `description`, que se traducen solos, y quien comparte un enlace usa esos dos cuando faltan las
-  `og:`. También se quitan `canonical` y `og:url`, porque los escribe Fudic con el idioma. Queda
-  `og:type` y `og:site_name`.
-- **Títulos del paginador.** `@render pager(prevTitle: "Los catálogos", …)` pasa un texto literal
-  que el snippet pinta tal cual. El compilador ya extrae solo un literal pintado
-  (`@(ok ? "sí" : "no")`, `messages.ts`, «literals in result position»). Hay que hacer que extraiga
-  también un literal pasado a un parámetro de `@render` que el snippet pinta como texto. Así las
-  páginas no cambian. Es la tarea 4.0. Hasta que esté, ni una página.
-- **`urls.fud` tiene que volver a la forma sencilla.** Hoy lleva el `@code` con `t()`, `cardTitle`,
-  `cardDescription` y `@t(…)` en el paginador. Se quita todo eso: sin `og:title` ni
-  `og:description`, y con el paginador escrito como estaba (`prevTitle: "Los catálogos"`).
-- **El arreglo del hallazgo 162 se queda.** Admite `t()` en un argumento de `@render`. Es correcto
-  aunque la web ya no lo use: un argumento es la prop de un snippet. No se revierte.
+**Decisión del 2026-12-18 (consensuada con Pedro; sustituye a la del traspaso).** La de antes
+partía de un dato falso: `og:description` no repite `description` en 199 de las 256 páginas. Y el
+criterio es otro: Fudic es un framework, y lo que se hace es un i18n potente para cualquier
+usuario, no un apaño para la web. Lo que haya que cambiar en las páginas, se cambia.
+
+- **Las `meta` que se traducen las dice el proyecto (hallazgo 163).** Fudic sigue el estándar HTML,
+  que solo traduce el `content` de `description` y `keywords`. Open Graph y Twitter no son HTML, y
+  las plataformas inventan más, así que el compilador no lleva una lista cerrada: el proyecto
+  añade las suyas en `fudic.json`, una vez. Se compara con el `name` o el `property` de la `meta`.
+  Prioridad: un `@t("…")` en el `content` manda siempre; luego `translate="no"`, que deja la `meta`
+  sin traducir aunque esté en la lista; luego la lista; luego el estándar. `fudic add i18n` la
+  escribe con las de Open Graph y Twitter, como plantilla que el usuario cambia. Va en el schema
+  de `fudic.json`, para que la extensión la complete y la valide.
+- **Las `meta` cuya URL lleva el idioma (hallazgo 164).** Fudic escribe el `canonical` con el
+  idioma, pero no el `og:url`. La misma configuración tiene una segunda lista, la de las `meta`
+  cuyo valor es una URL, que recibe el idioma como un `href`: una ruta que empieza por `/`, o una
+  URL absoluta del `site` de la app. Por defecto, vacía; `fudic add i18n` pone `og:url`.
+- **`t` sin importar (hallazgo 165).** Se declara en `fudic-globals.d.ts`, como `props<T>()` y los
+  hooks: el editor la ofrece en el autocompletado, con su ayuda, en `tsc` y en CI. El compilador
+  trata como la `t` de `@fudic/i18n` una `t` que el `.fud` no declara ni importa; si declara o
+  importa la suya, gana la suya, y el import explícito de hoy sigue valiendo. Toda app tiene un
+  idioma (SDD-71, que ya retiró el `FUD1021` de «app sin `locales`»), así que `t` vale en
+  cualquiera: en una de un idioma, su texto es el texto. Por eso no hay error «sin idiomas»: se
+  decidió así al ver que el compilador ya reescribe cada `t()` en toda app. Solo en un `.fud`: un
+  `.ts` la sigue importando, igual que pasa con `props`.
+- **Snippets: no se extrae el literal de un argumento de `@render` (la antigua 4.0 se descarta).**
+  Un literal pasado a un snippet puede ser un valor que el snippet compara en un `@if`, y
+  traducirlo lo rompería. El texto se marca con `@t("…")` en el argumento, que vale desde el 162.
+- **Las páginas.** Se quedan con sus `og:`. Pierden el `canonical` propio, que ya escribe Fudic
+  con el idioma. El paginador pasa sus títulos con `@t("…")`. `urls.fud` vuelve a no tener
+  `@code` ni constantes para Open Graph.
+- **GitHub.** Ni un `close` hasta el cierre.
+- **Agentes.** Las 256 páginas se pueden repartir entre agentes, pero no se lanzan sin la
+  autorización de Pedro.
 
 ## Reglas de Pedro que aplican aquí
 
@@ -88,27 +107,41 @@ Lo que el usuario ya resuelve con lo que hay no es hallazgo: el `lang` de un lay
   `<link rel="alternate" hreflang>` que Fudic escribe. Tiene su test.
 - [x] 3.2 `translate="no"` en los `<pre>` sin texto para una persona, probado en `urls.fud`.
 
-## Fase 4 — La traducción
+## Fase 4 — El i18n del framework (hallazgos 163–165)
 
-- [ ] 4.0 El compilador extrae el literal que se pasa a un parámetro de `@render` que el snippet
-  pinta como texto. Test en `packages/compiler/test/i18n/`. Hallazgo nuevo en los dos ficheros.
-  Comprobación: con `urls.fud` en su forma sencilla, `pnpm translate` en `web/apps/site` saca «Los
-  catálogos» y «Servicios» como mensajes, y el build los pinta en inglés en `/en/`.
-- [ ] 4.1 Las páginas de las tres apps y de `@web/ui`. En cada una: quitar `canonical`, `og:url`,
-  `og:title` y `og:description`, y poner `translate="no"` en los `<pre>` sin texto para una
-  persona. Nada más. Son ediciones pequeñas en 256 ficheros: se pueden repartir entre agentes, con
-  esa única instrucción.
-- [ ] 4.2 `pnpm translate` en `web/apps/site`, `web/apps/mcp` y `web/apps/tutorials`. Después,
+- [ ] 4.1 163: las `meta` que traduce el proyecto. `@fudic/config` lee la lista (y `FUD0725` si no
+  es una lista de textos), el schema de `fudic.json` la describe, el compilador la usa al extraer
+  y al compilar, y `fudic translate` y el editor ven los mismos mensajes. `fudic add i18n` la
+  escribe.
+- [ ] 4.2 164: las `meta` con URL. La segunda lista, el mismo camino; `$href` pone el idioma en una
+  URL absoluta del `site`, en el build y en el navegador.
+- [ ] 4.3 165: `t` en `fudic-globals.d.ts` y sin import en un `.fud`, con su autocompletado probado
+  en el servidor de lenguaje.
+- [ ] 4.4 Ejemplo para Pedro: `urls.fud` en su forma sencilla, con sus `og:` y `@t()` en el
+  paginador, en `/en/` y `/es/`. Con su ok, los tests de cada uno y los hallazgos marcados.
+- [ ] 4.5 Documentación: «Idiomas y URLs», «El código», la referencia de `@fudic/i18n` y los campos
+  de `fudic.json` en la web; la guía del MCP (`pages.md`, `view.md`, `components.md` y sus `es/`);
+  el README de `@fudic/i18n`; los tutoriales `two-languages`, `localized-urls` y
+  `plurals-and-formats` con su solución en `tutorials/`.
+
+## Fase 5 — La traducción
+
+- [ ] 5.1 Las páginas de las tres apps y de `@web/ui`. En cada una: quitar el `canonical` propio,
+  poner `@t("…")` en los títulos del paginador y `translate="no"` en los `<pre>` sin texto para
+  una persona. Nada más. Se pueden repartir entre agentes, con esa única instrucción, **cuando
+  Pedro lo autorice**.
+- [ ] 5.2 `pnpm translate` en `web/apps/site`, `web/apps/mcp` y `web/apps/tutorials`. Después,
   rellenar los catálogos `en`. Las instrucciones y el glosario para los agentes están en
-  [traduccion-catalogos.md](traduccion-catalogos.md); a cada agente se le da su lote de ficheros.
-  El modelo de un catálogo terminado es `web/apps/site/src/locales/en/routes/docs/i18n/urls.json`.
-  Lo de `@web/ui` se traduce en cada app (`src/locales/en/libs/ui/…`).
-- [ ] 4.3 `pnpm build` de las tres apps. Comprobar que `/es/<página>` pinta lo mismo que la web de
-  hoy, y que `/en/<página>` sale en inglés.
+  [traduccion-catalogos.md](traduccion-catalogos.md); a cada agente se le da su lote de ficheros
+  (también con la autorización de Pedro). El modelo de un catálogo terminado es
+  `web/apps/site/src/locales/en/routes/docs/i18n/urls.json`. Lo de `@web/ui` se traduce en cada
+  app (`src/locales/en/libs/ui/…`).
+- [ ] 5.3 `pnpm build` de las tres apps. Comprobar que `/es/<página>` pinta lo mismo que la web de
+  hoy, y que `/en/<página>` sale en inglés, `og:` incluidas.
 
-## Fase 5 — Pruebas de la web
+## Fase 6 — Pruebas de la web
 
-- [ ] 5.1 `fudic add i18n` cambió los `visit('/x')` de los tests de las páginas a `/en/x`, que
+- [ ] 6.1 `fudic add i18n` cambió los `visit('/x')` de los tests de las páginas a `/en/x`, que
   esperan texto en español. Hay que dejarlos al día: o visitan `/es/x`, o esperan el inglés.
   También `spec` y los e2e de `web/tests`.
 
