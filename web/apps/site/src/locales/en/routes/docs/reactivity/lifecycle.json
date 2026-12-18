@@ -10,275 +10,280 @@
       "where": "src/routes/docs/reactivity/lifecycle.fud",
       "at": 1
     },
+    "97f909e5": {
+      "source": "Los hooks de componente y de página en Fudic.",
+      "where": "src/routes/docs/reactivity/lifecycle.fud",
+      "at": 2
+    },
     "72e27fd2": {
       "source": "En esta página",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 2
+      "at": 3
     },
     "89bc8751": {
       "source": "Los hooks",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 3
+      "at": 4
     },
     "d6e9a676": {
       "source": "Cómo se escriben",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 4
+      "at": 5
     },
     "411f78c4": {
       "source": "En un componente",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 5
+      "at": 6
     },
     "c35cec4d": {
       "source": "En una página",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 6
+      "at": 7
     },
     "7f18687c": {
       "source": "Si vienes de otro framework",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 7
+      "at": 8
     },
     "c82d838f": {
       "source": "El estándar, en MDN",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 8
+      "at": 9
     },
     "745ee56e": {
       "source": "Ciclo de vida",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 9
+      "at": 10
     },
     "347b28da": {
       "source": "Casi todo lo que hace un componente se escribe como signals y plantilla. Lo que tiene que pasar en un momento concreto (al arrancar, al entrar en la página, al irse) va en un <0>hook del ciclo de vida</0>.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 10
+      "at": 11
     },
     "7100428e": {
       "source": "Hook",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 11
+      "at": 12
     },
     "8d50c6d3": {
       "source": "Cuándo se ejecuta",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 12
+      "at": 13
     },
     "d63eb1fb": {
       "source": "<0>beforeHydrate</0> / <1>afterHydrate</1>",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 13
+      "at": 14
     },
     "e821cc97": {
       "source": "Antes y después de hidratarse, si vino pintado del servidor.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 14
+      "at": 15
     },
     "b1d653a3": {
       "source": "<0>beforeCreate</0> / <1>afterCreate</1>",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 15
+      "at": 16
     },
     "bb3320d5": {
       "source": "Antes y después de crearse, si lo crea el navegador (por ejemplo, un <0>@if</0>).",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 16
+      "at": 17
     },
     "98b05f0a": {
       "source": "onConnect",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 17
+      "at": 18
     },
     "6c9f246f": {
       "source": "Cada vez que entra en la página.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 18
+      "at": 19
     },
     "19940b00": {
       "source": "onDisconnect",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 19
+      "at": 20
     },
     "ec4d9f21": {
       "source": "Cada vez que sale de la página.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 20
+      "at": 21
     },
     "6cfdd422": {
       "source": "onDispose",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 21
+      "at": 22
     },
     "b9f43a29": {
       "source": "Una vez, al destruirse.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 22
+      "at": 23
     },
     "5e0a8f00": {
       "source": "<0>onConnect</0> y <1>onDisconnect</1> son los <2>lifecycle callbacks</2> estándar de un custom element. Lo que añade Fudic es distinguir si el componente se hidrata o se crea, y limpiar solo lo que hay que limpiar.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 23
+      "at": 24
     },
     "aa6fe41f": {
       "source": "Son funciones de <0>@code</0> que no se importan. Cada hook recibe una función, y Fudic la ejecuta en su momento pasándole <1>host</1>, el tag del componente:",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 24
+      "at": 25
     },
     "33a1bb58": {
       "source": "@code '{'\n  import '{' signal '}' from \"@fudic/core\";\n\n  const width = signal(0);\n\n  onConnect((host) => '{'\n    const observer = new ResizeObserver(() => width.set(host.clientWidth));\n    observer.observe(host);\n    return () => observer.disconnect();\n  '}');\n'}'\n\n<myapp-size>\n  <template shadowrootmode=\"open\">\n    <output>@width() px</output>\n  </template>\n</myapp-size>",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 25
+      "at": 26
     },
     "7102cc16": {
       "source": "<0>Van en el nivel superior de <1>@code</1></0>, nunca dentro de un <2>if</2> o de una función (<3><4>FUD1560</4></3>).",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 26
+      "at": 27
     },
     "279a2b19": {
       "source": "<0>La función que devuelven es su limpieza.</0> En <1>onConnect</1> se ejecuta al salir de la página; en <2>afterHydrate</2> y <3>afterCreate</3>, al destruirse.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 27
+      "at": 28
     },
     "611c2458": {
       "source": "El servidor nunca los ejecuta.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 28
+      "at": 29
     },
     "e3877aa2": {
       "source": "<0>Pintado por el servidor:</0> <1>@code</1> → <2>beforeHydrate</2> → <3>afterHydrate</3> → <4>onConnect</4>.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 29
+      "at": 30
     },
     "8aafcce0": {
       "source": "<0>Creado por el navegador:</0> <1>@code</1> → <2>beforeCreate</2> → <3>afterCreate</3> → <4>onConnect</4>.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 30
+      "at": 31
     },
     "9243120d": {
       "source": "<0>Al quitarlo:</0> <1>onDisconnect</1> y, justo después, <2>onDispose</2>.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 31
+      "at": 32
     },
     "6317d306": {
       "source": "Un componente puede salir y volver sin destruirse, por ejemplo una fila de una lista que se reordena. Por eso lo que depende de estar en la página (un observer, un listener en <0>window</0>) va en <1>onConnect</1>.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 32
+      "at": 33
     },
     "3e69e0d2": {
       "source": "Los <0>effect</0> escritos en <1>@code</1> se destruyen con el componente, sin que tengas que hacer nada.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 33
+      "at": 34
     },
     "db630443": {
       "source": "<0>beforeHydrate</0>, <1>afterHydrate</1> y <2>onConnect</2> hacen que el componente se hidrate al cargar la página, y no en su primera interacción (<3>Hidratación</3>).",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 34
+      "at": 35
     },
     "df5c50e9": {
       "source": "Una ruta y su layout usan los mismos hooks, salvo <0>beforeCreate</0> y <1>afterCreate</1>, porque una página siempre viene del servidor. Su <2>host</2> es el <3><body></3>, y sus momentos son los del documento:",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 35
+      "at": 36
     },
     "7e172f16": {
       "source": "<0>afterHydrate</0>: la página ya responde.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 36
+      "at": 37
     },
     "47c4eb93": {
       "source": "<0>onConnect</0>: al cargar, y otra vez si vuelve con el botón «atrás» desde la <1>bfcache</1>.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 37
+      "at": 38
     },
     "8975a957": {
       "source": "<0>onDisconnect</0>: cada vez que el usuario se va.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 38
+      "at": 39
     },
     "c6bd22df": {
       "source": "<0>onDispose</0>: cuando se va y la página no va a volver.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 39
+      "at": 40
     },
     "d3fd3035": {
       "source": "Este ejemplo guarda un carrito en el navegador: lo lee al hidratar y lo guarda cada vez que cambia.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 40
+      "at": 41
     },
     "eef474cf": {
       "source": "@code '{'\n  import '{' effect '}' from \"@fudic/core\";\n  import '{' items '}' from \"../stores/cart\";\n  import '{' readList, saveList '}' from \"../stores/saved\";\n\n  let loaded = false;\n\n  effect(() => '{'\n    const now = items();\n    if (loaded) void saveList(\"cart\", now);\n  '}');\n\n  afterHydrate(async () => '{'\n    items.set(await readList(\"cart\"));\n    loaded = true;\n  '}');\n'}'",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 41
+      "at": 42
     },
     "da738674": {
       "source": "<0>readList</0> y <1>saveList</1> son dos funciones del proyecto sobre <2>IndexedDB</2>.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 42
+      "at": 43
     },
     "df1443be": {
       "source": "No confíes en <0>onDisconnect</0> para guardar: cuando el usuario se va, el navegador no espera a que termine una escritura o un <1>fetch</1>. Guarda cuando el dato cambia, como en el ejemplo.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 43
+      "at": 44
     },
     "42c424cc": {
       "source": "En lugar de…",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 44
+      "at": 45
     },
     "e71064ca": {
       "source": "Escribe",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 45
+      "at": 46
     },
     "9600e1b6": {
       "source": "<0>connectedCallback</0> / <1>disconnectedCallback</1>",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 46
+      "at": 47
     },
     "3fce53aa": {
       "source": "<0>onConnect</0> / <1>onDisconnect</1>",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 47
+      "at": 48
     },
     "726ca3ac": {
       "source": "<0>useEffect(fn, [])</0> de React",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 48
+      "at": 49
     },
     "9321dc57": {
       "source": "afterHydrate",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 49
+      "at": 50
     },
     "a72bf8fd": {
       "source": "<0>ngOnInit</0> / <1>ngOnDestroy</1> de Angular",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 50
+      "at": 51
     },
     "79beb4d4": {
       "source": "<0>afterHydrate</0> / <1>onDispose</1>",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 51
+      "at": 52
     },
     "d8008b66": {
       "source": "<0>onMounted</0> / <1>onUnmounted</1> de Vue",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 52
+      "at": 53
     },
     "6d6c115c": {
       "source": "<0>Custom element lifecycle callbacks</0>: en lo que se apoyan <1>onConnect</1> y <2>onDisconnect</2>.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 53
+      "at": 54
     },
     "935cd0cb": {
       "source": "<0>bfcache</0>: la página que vuelve con «atrás» sin recargarse.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 54
+      "at": 55
     },
     "fa5e1c5a": {
       "source": "<0><1>ResizeObserver</1></0>: el observer del ejemplo.",
       "where": "src/routes/docs/reactivity/lifecycle.fud",
-      "at": 55
+      "at": 56
     }
   }
 }

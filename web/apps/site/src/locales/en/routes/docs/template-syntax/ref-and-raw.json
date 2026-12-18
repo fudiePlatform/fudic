@@ -3,7 +3,7 @@
     "96573253": {
       "source": "Lo que escribe una expresión siempre llega como texto. Para escribir un valor como HTML está <0>@raw</0>. El valor se marca antes en el <1>@code</1>:",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 15
+      "at": 16
     },
     "63c7e61c": {
       "source": "ref y @raw · Fudic",
@@ -15,110 +15,115 @@
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
       "at": 1
     },
+    "7df179dc": {
+      "source": "El elemento en una variable, y HTML avalado con trustedHtml.",
+      "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
+      "at": 2
+    },
     "f2368591": {
       "source": "En esta página",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 2
+      "at": 3
     },
     "58ed5aa7": {
       "source": "ref: el elemento, en una variable",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 3
+      "at": 4
     },
     "ba858c9a": {
       "source": "@raw: escribir HTML",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 4
+      "at": 5
     },
     "fa8bd314": {
       "source": "El estándar, en MDN",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 5
+      "at": 6
     },
     "b2a332ec": {
       "source": "<0>ref</0> y <1>@raw</1>",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 6
+      "at": 7
     },
     "c0e4a02c": {
       "source": "Casi todo en una plantilla es declarativo. Para lo poco que no lo es hay dos salidas: <0>ref</0>, que da el elemento en una variable, y <1>@raw</1>, que escribe HTML.",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 7
+      "at": 8
     },
     "d939ee31": {
       "source": "<0>ref</0>: el elemento, en una variable",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 8
+      "at": 9
     },
     "4c9d2996": {
       "source": "Algunas cosas necesitan el elemento: darle el foco, abrir un <0><dialog></0>, pasárselo a una librería. Declara una variable en <1>@code</1> y apúntala con <2>ref</2>:",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 9
+      "at": 10
     },
     "f1d62631": {
       "source": "@code '{'\n  let dialog: HTMLDialogElement | null = null;\n'}'\n\n<myapp-confirm>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@(() => dialog?.showModal())>Delete account</button>\n    <dialog ref=\"@dialog\">…</dialog>\n  </template>\n</myapp-confirm>",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 10
+      "at": 11
     },
     "5be48237": {
       "source": "Vale <0>null</0> mientras el elemento no existe, por ejemplo dentro de un <1>@if</1> oculto.",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 11
+      "at": 12
     },
     "576cf91c": {
       "source": "Se usa en handlers y efectos, nunca en la plantilla, porque el servidor no tiene elementos.",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 12
+      "at": 13
     },
     "1d9b6f4b": {
       "source": "No va dentro de un bucle: para actuar sobre una fila, usa la <0>delegación</0>.",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 13
+      "at": 14
     },
     "9542babc": {
       "source": "<0>@raw</0>: escribir HTML",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 14
+      "at": 15
     },
     "a533af23": {
       "source": "@code '{'\n  import '{' trustedHtml '}' from \"@fudic/dom\";\n\n  const body = trustedHtml(\"<p>Written by <em>us</em>.</p>\");\n'}'\n\n<myapp-article>\n  <template shadowrootmode=\"open\">\n    <div class=\"body\">@raw(body)</div>\n  </template>\n</myapp-article>",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 16
+      "at": 17
     },
     "fa95a0f0": {
       "source": "<0>El valor tiene que venir de <1>trustedHtml(…)</1></0>, de <2>@fudic/dom</2>. Así dices «este HTML lo avalo yo». Con un string normal, el typecheck da un error.",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 17
+      "at": 18
     },
     "33b5cfe2": {
       "source": "<0>Un campo <1>html</1> del <2>.fudapi</2> ya llega marcado.</0> Declararlo <3>html</3> es decir que el servidor responde de ese HTML, así que <4>@raw(data.body)</4> lo escribe como HTML. Un campo <5>str</5> llega como texto y se escribe escapado.",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 18
+      "at": 19
     },
     "8ce78ee6": {
       "source": "<0>@raw</0> es lo único que hay dentro de su elemento.",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 19
+      "at": 20
     },
     "15f1078c": {
       "source": "<0>trustedHtml</0> no limpia nada: marca el valor como seguro, no lo hace seguro. Si el HTML lo escribe un usuario, límpialo antes en el servidor.",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 20
+      "at": 21
     },
     "cd0cbdb9": {
       "source": "Una app nueva trae activados los <0>Trusted Types</0> estándar: el navegador rechaza un <1>innerHTML</1> escrito a mano, y <2>@raw</2> funciona porque pasa por la política de Fudic.",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 21
+      "at": 22
     },
     "b6e35a46": {
       "source": "<0><1>HTMLDialogElement.showModal()</1></0>: un caso típico de <2>ref</2>.",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 22
+      "at": 23
     },
     "669a4710": {
       "source": "<0>Trusted Types API</0>: cómo el navegador bloquea el HTML que no pasa por una política.",
       "where": "src/routes/docs/template-syntax/ref-and-raw.fud",
-      "at": 23
+      "at": 24
     }
   }
 }

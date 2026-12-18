@@ -24,6 +24,7 @@ import type { Attribute } from '../html/index.js';
 import type { CatchBlock, ForNode, ForeachNode } from '../control/index.js';
 import type { SnippetDeclNode } from '../snippet/index.js';
 import { FORM_SEND_NAME, REF_NAME } from '../binding/index.js';
+import { fudI18nNames, IMPLICIT_T } from '../i18n/ast.js';
 import { loopHeaderNames, patternNames, type OxcNode } from '../oxc/index.js';
 import type { SemanticInput } from './model.js';
 import { documentRoots, walk } from './walk.js';
@@ -136,7 +137,11 @@ export function viewScope(input: SemanticInput, globals: ReadonlySet<string>): V
   const role: ReadonlySet<string> = data ? new Set(['data']) : new Set();
   const outer = (name: string): NameOrigin | undefined =>
     apis?.names.has(name) === true ? 'api' : role.has(name) ? 'role' : undefined;
-  return namesScope(codeNames(codeStatements(input)), collectFragments(input), globals, outer);
+  const statements = codeStatements(input);
+  const fragments = collectFragments(input);
+  // `t` without an import is `@fudic/i18n`'s, as if the `@code` imported it (finding 165).
+  const implicit = fudI18nNames(statements, [statements, ...fragments.map((f) => f.root)]).has(IMPLICIT_T);
+  return namesScope(codeNames(statements, implicit), fragments, globals, outer);
 }
 
 /**
@@ -489,12 +494,16 @@ interface CodeNames {
   readonly imports: ReadonlyMap<string, string>;
 }
 
-function codeNames(statements: readonly OxcNode[]): CodeNames {
+function codeNames(statements: readonly OxcNode[], implicitT = false): CodeNames {
   const neutral = new Set<string>();
   const neutralLets = new Set<string>();
   const functions = new Set<string>();
   const rests = new Set<string>();
   const imports = new Map<string, string>();
+  if (implicitT) {
+    neutral.add(IMPLICIT_T);
+    imports.set(IMPLICIT_T, `@fudic/i18n#${IMPLICIT_T}`);
+  }
   for (const statement of statements) {
     const declared = statementNames(statement);
     for (const name of functionNames(statement)) functions.add(name);

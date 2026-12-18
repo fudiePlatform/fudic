@@ -3,17 +3,17 @@
     "20214688": {
       "source": "@lit/localize",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 53
+      "at": 54
     },
     "64216612": {
       "source": "Lo mismo",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 39
+      "at": 40
     },
     "77195594": {
       "source": "En el navegador, los tres son un custom element con su shadow root.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 69
+      "at": 70
     },
     "2208857f": {
       "source": "Vienes de Web Components · Fudic",
@@ -25,350 +25,355 @@
       "where": "src/routes/docs/coming-from/web-components.fud",
       "at": 1
     },
+    "4951c341": {
+      "source": "Componentes web nativos y Lit: lo que hoy escribes a mano, Fudic lo escribe por ti.",
+      "where": "src/routes/docs/coming-from/web-components.fud",
+      "at": 2
+    },
     "f1f1b337": {
       "source": "En esta página",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 2
+      "at": 3
     },
     "08e912d1": {
       "source": "Lo que no cambia",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 3
+      "at": 4
     },
     "417255bd": {
       "source": "Equivalencias",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 4
+      "at": 5
     },
     "e6bede4e": {
       "source": "Lo que dejas de escribir",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 5
+      "at": 6
     },
     "d8a80a5e": {
       "source": "El mismo componente",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 6
+      "at": 7
     },
     "61832af9": {
       "source": "Cuándo no elegir Fudic",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 7
+      "at": 8
     },
     "fc8a9446": {
       "source": "El estándar, en MDN",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 8
+      "at": 9
     },
     "12fd0c80": {
       "source": "Vienes de Web Components",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 9
+      "at": 10
     },
     "6426d250": {
       "source": "Cada componente de Fudic es un custom element con Declarative Shadow DOM: el mismo estándar que ya usas, escribas componentes nativos o con Lit. Aquí no hay conceptos que traducir. Lo que cambia es lo que dejas de escribir a mano. La tabla se refiere a Lit 3, a noviembre de 2026.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 10
+      "at": 11
     },
     "b18a9614": {
       "source": "Todo lo que sabes del estándar sirve tal cual en Fudic:",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 11
+      "at": 12
     },
     "df799f41": {
       "source": "el tag con guion de cada componente;",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 12
+      "at": 13
     },
     "ca9aff31": {
       "source": "<0><slot></0>, <1>:host</1>, <2>::slotted()</2> y <3>::part()</3>;",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 13
+      "at": 14
     },
     "291277ea": {
       "source": "las custom properties, que cruzan el shadow root;",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 14
+      "at": 15
     },
     "9e1d67cb": {
       "source": "<0>CustomEvent</0>, con el que viajan los eventos de Fudic por la página;",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 15
+      "at": 16
     },
     "82e3b354": {
       "source": "<0>ElementInternals</0>, en el que se apoyan los componentes que son campos de un formulario.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 16
+      "at": 17
     },
     "4df320dc": {
       "source": "Nativo",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 17
+      "at": 18
     },
     "8c4e282a": {
       "source": "Lit",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 18
+      "at": 19
     },
     "f933a7e2": {
       "source": "En Fudic",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 19
+      "at": 20
     },
     "6b7219ca": {
       "source": "<0>customElements.define</0> y una clase",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 20
+      "at": 21
     },
     "208128f2": {
       "source": "<0>LitElement</0> y <1>@customElement</1>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 21
+      "at": 22
     },
     "2ba4bee1": {
       "source": "Un <0>.fud</0> con su tag. Lo explica <1>Componentes</1>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 22
+      "at": 23
     },
     "edfa018e": {
       "source": "attachShadow",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 23
+      "at": 24
     },
     "875f48a9": {
       "source": "<0>render()</0>, en el navegador",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 24
+      "at": 25
     },
     "7a6b2f42": {
       "source": "Un <0><template shadowrootmode></0> que el servidor envía pintado. Lo explica <1>Qué es Declarative Shadow DOM</1>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 25
+      "at": 26
     },
     "b3878a08": {
       "source": "<0>innerHTML</0> o clonar un <1><template></1>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 26
+      "at": 27
     },
     "ef3afc55": {
       "source": "html`…`",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 27
+      "at": 28
     },
     "1a815e1d": {
       "source": "La sintaxis <0>@</0>. Lo explica <1>Sintaxis de plantillas</1>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 28
+      "at": 29
     },
     "91fa7654": {
       "source": "<0>observedAttributes</0> y <1>attributeChangedCallback</1>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 29
+      "at": 30
     },
     "c681dfd3": {
       "source": "<0>@property</0> y <1>@state</1>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 30
+      "at": 31
     },
     "759e3651": {
       "source": "<0>props<T>()</0> y <1>signal</1>. Lo explica <2>Signals</2>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 31
+      "at": 32
     },
     "d8ad5746": {
       "source": "<0>connectedCallback</0>, <1>disconnectedCallback</1>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 32
+      "at": 33
     },
     "451a2969": {
       "source": "Los mismos, y <0>firstUpdated</0>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 33
+      "at": 34
     },
     "0f5ae587": {
       "source": "<0>onConnect</0>, <1>onDisconnect</1> y <2>afterHydrate</2>. Lo explica <3>Ciclo de vida</3>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 34
+      "at": 35
     },
     "725f6df4": {
       "source": "adoptedStyleSheets",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 35
+      "at": 36
     },
     "a95f76e5": {
       "source": "<0>static styles</0> y <1>css`…`</1>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 36
+      "at": 37
     },
     "4bb18618": {
       "source": "Un <0><style></0> en el <1><head></1> del <2>.fud</2>. Lo explica <3>El CSS de un componente</3>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 37
+      "at": 38
     },
     "a5175a21": {
       "source": "dispatchEvent(new CustomEvent(…))",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 38
+      "at": 39
     },
     "1a92dc4b": {
       "source": "<0>emit</0> y <1>bus:</1>. Lo explica <2>El bus de eventos</2>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 40
+      "at": 41
     },
     "0d810769": {
       "source": "Un evento que sube por el DOM",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 41
+      "at": 42
     },
     "764ad838": {
       "source": "@lit/context",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 42
+      "at": 43
     },
     "f0be209c": {
       "source": "<0>provide</0> e <1>inject</1>. Lo explica <2>Dueños y subárboles</2>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 43
+      "at": 44
     },
     "de71084c": {
       "source": "attachInternals()",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 44
+      "at": 45
     },
     "b3c195e3": {
       "source": "Lo mismo, a mano",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 45
+      "at": 46
     },
     "d55a3527": {
       "source": "El marcador <0>formassociated</0>. Lo explica <1>Controles form-associated</1>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 46
+      "at": 47
     },
     "d9a43b88": {
       "source": "Una promesa y su estado, a mano",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 47
+      "at": 48
     },
     "54fe1253": {
       "source": "@lit/task",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 48
+      "at": 49
     },
     "cb392065": {
       "source": "<0>@await</0>. Lo explica <1><2>@await</2></1>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 49
+      "at": 50
     },
     "3cf83e4b": {
       "source": "Sin pintado en el servidor",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 50
+      "at": 51
     },
     "28a68844": {
       "source": "@lit-labs/ssr",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 51
+      "at": 52
     },
     "725c75a3": {
       "source": "Siempre pintado en el servidor. Lo explica <0>Cuándo se pinta: los modos</0>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 52
+      "at": 53
     },
     "886b4700": {
       "source": "Una compilación por idioma. Lo explica <0>Traducir una app</0>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 54
+      "at": 55
     },
     "5e15d476": {
       "source": "El SSR de Lit está en <0>Lit Labs</0>, la familia de paquetes que el propio Lit llama experimentales.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 55
+      "at": 56
     },
     "d52e7f09": {
       "source": "<0>El shadow root en el servidor.</0> Fudic escribe el <1><template shadowrootmode></1> de cada componente con su contenido. El componente se ve antes de que cargue su código, y no hay un hueco en blanco hasta que se registra.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 56
+      "at": 57
     },
     "2d002b1a": {
       "source": "<0>La hidratación.</0> El componente se engancha al HTML que pintó el servidor, sin volver a pintarlo. Su código se descarga cuando entra en pantalla, y se activa en su primera interacción. Lo explica <1>Hidratación</1>.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 57
+      "at": 58
     },
     "8765270b": {
       "source": "<0>La sincronización del DOM.</0> No hay que copiar un atributo al estado ni el estado al DOM. Al cambiar un signal, se actualiza lo que lo lee.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 58
+      "at": 59
     },
     "555cc302": {
       "source": "<0>Una hoja por instancia.</0> Cien tarjetas comparten una sola copia de su CSS. Lo explica <1>Una copia por página</1>.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 59
+      "at": 60
     },
     "5b7a2ac2": {
       "source": "<0>El servidor.</0> Las rutas, los datos de cada página y las llamadas al servidor, tipadas desde un contrato. Lo explica <1>El contrato <2>.fudapi</2></1>.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 60
+      "at": 61
     },
     "40012c52": {
       "source": "Un contador que empieza en el valor de una prop y avisa al pasar de diez. Nativo:",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 61
+      "at": 62
     },
     "312d74fd": {
       "source": "class MyCounter extends HTMLElement '{'\n  #count = 0;\n\n  connectedCallback() '{'\n    this.#count = Number(this.getAttribute(\"start\") ?? 0);\n    const root = this.attachShadow('{' mode: \"open\" '}');\n    root.innerHTML = `\n      <button type=\"button\">+1</button>\n      <output></output>\n      <p hidden>That is a lot.</p>`;\n    root.querySelector(\"button\").addEventListener(\"click\", () => '{'\n      this.#count++;\n      this.#render();\n    '}');\n    this.#render();\n  '}'\n\n  #render() '{'\n    this.shadowRoot.querySelector(\"output\").textContent = String(this.#count);\n    this.shadowRoot.querySelector(\"p\").hidden = this.#count < 10;\n  '}'\n'}'\n\ncustomElements.define(\"my-counter\", MyCounter);",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 62
+      "at": 63
     },
     "ba57fc8a": {
       "source": "Con Lit:",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 63
+      "at": 64
     },
     "5b0f17e7": {
       "source": "import '{' LitElement, html, nothing '}' from \"lit\";\nimport '{' customElement, property, state '}' from \"lit/decorators.js\";\n\n@customElement(\"my-counter\")\nexport class MyCounter extends LitElement '{'\n  @property('{' type: Number '}') start = 0;\n  @state() private count?: number;\n\n  render() '{'\n    const count = this.count ?? this.start;\n    return html`\n      <button type=\"button\" @click=$'{'() => (this.count = count + 1)'}'>+1</button>\n      <output>$'{'count'}'</output>\n      $'{'count >= 10 ? html`<p>That is a lot.</p>` : nothing'}'\n    `;\n  '}'\n'}'",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 64
+      "at": 65
     },
     "b6d0edef": {
       "source": "En Fudic:",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 65
+      "at": 66
     },
     "7d94ff90": {
       "source": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 66
+      "at": 67
     },
     "84d34328": {
       "source": "El nativo y el de Lit crean su shadow root en el navegador, así que hasta que carga su script la página muestra un hueco.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 67
+      "at": 68
     },
     "a9d64a64": {
       "source": "El de Fudic llega del servidor ya pintado, con su número, y su script llega cuando el contador entra en pantalla.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 68
+      "at": 69
     },
     "0af8934c": {
       "source": "<0>Si publicas una librería de componentes</0> para que otros la usen en sus apps de React, Angular o Vue. Fudic es un framework de apps: compila juntos las páginas, los componentes y el servidor. Lit está hecho para publicar componentes sueltos.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 70
+      "at": 71
     },
     "4a441119": {
       "source": "<0>Declarative Shadow DOM</0>: el shadow root que escribe Fudic en el HTML.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 71
+      "at": 72
     },
     "6cb39508": {
       "source": "<0>Using custom elements</0>: lo que es cada componente de Fudic en el navegador.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 72
+      "at": 73
     },
     "3efc227b": {
       "source": "<0><1>ElementInternals</1></0>: lo que hay debajo de <2>formassociated</2>.",
       "where": "src/routes/docs/coming-from/web-components.fud",
-      "at": 73
+      "at": 74
     }
   }
 }

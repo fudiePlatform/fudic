@@ -3,12 +3,12 @@
     "41796262": {
       "source": "Dónde vive",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 3
+      "at": 4
     },
     "97976228": {
       "source": "<0><1>@font-face</1></0> y su <2><3>unicode-range</3></2>.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 45
+      "at": 46
     },
     "c3b680f7": {
       "source": "La marca · Fudic",
@@ -20,220 +20,225 @@
       "where": "src/routes/docs/styles/brand.fud",
       "at": 1
     },
+    "297ba118": {
+      "source": "El favicon, la fuente y los tokens, ficheros del proyecto: cambiarlos, quitar la fuente o recortar otra.",
+      "where": "src/routes/docs/styles/brand.fud",
+      "at": 2
+    },
     "2448bb9d": {
       "source": "En esta página",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 2
+      "at": 3
     },
     "f8ef38a7": {
       "source": "Cambiar el favicon",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 4
+      "at": 5
     },
     "4092fbc2": {
       "source": "Los tokens",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 5
+      "at": 6
     },
     "d745075d": {
       "source": "La fuente",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 6
+      "at": 7
     },
     "36cd6894": {
       "source": "Quitar la fuente",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 7
+      "at": 8
     },
     "55eaf76a": {
       "source": "Otra fuente",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 8
+      "at": 9
     },
     "64963a86": {
       "source": "En un workspace",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 9
+      "at": 10
     },
     "a31387a8": {
       "source": "El estándar, en MDN",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 10
+      "at": 11
     },
     "849fe5d9": {
       "source": "La marca",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 11
+      "at": 12
     },
     "677c0ab2": {
       "source": "La marca de una app es su favicon, su fuente y sus tokens: los colores, las fuentes y las formas que la hacen reconocible. Son ficheros de tu proyecto, no de la <0>guía de estilos</0>: el layout los enlaza con <1><link></1> estándar, y los cambias o los quitas como cualquier otro fichero.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 12
+      "at": 13
     },
     "c022342c": {
       "source": "<0>fudic new</0> escribe la marca en <1>src/brand/</1>:",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 13
+      "at": 14
     },
     "01c748c9": {
       "source": "src/brand/\n  favicon.svg\n  fonts.css\n  fonts/inter-tight-wght-400-600.woff2\n  fonts/OFL-InterTight.txt\n  tokens.css",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 14
+      "at": 15
     },
     "cc9a7f49": {
       "source": "El layout que crea <0>fudic new</0> la enlaza con cuatro líneas:",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 15
+      "at": 16
     },
     "3b545563": {
       "source": "<head>\n  <link rel=\"icon\" href=\"../brand/favicon.svg\">\n  <link\n    rel=\"preload\"\n    href=\"../brand/fonts/inter-tight-wght-400-600.woff2\"\n    as=\"font\"\n    type=\"font/woff2\"\n    crossorigin>\n  <link rel=\"stylesheet\" href=\"../brand/fonts.css\">\n  <link rel=\"stylesheet\" href=\"../brand/tokens.css\">\n  <link rel=\"stylesheet\" href=\"fudic:css?inline\">\n  …\n</head>",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 16
+      "at": 17
     },
     "625f6db7": {
       "source": "Los <0>href</0> son relativos al layout. En el build, cada fichero se publica con un hash en el nombre y el <1>href</1> se reescribe a esa URL. <2>fonts.css</2> y <3>tokens.css</3> no llegan como ficheros aparte: <4>fudic:css</4> los junta con la guía en la hoja de la página, como explica <5>Cómo llega el CSS</5>.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 17
+      "at": 18
     },
     "b691ccae": {
       "source": "Para cambiar el favicon, cambia el fichero <0>src/brand/favicon.svg</0>. Si tu icono es otro formato, como un PNG, pon el fichero en <1>src/brand/</1> y cambia el <2>href</2> del <3><link rel=\"icon\"></3>.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 18
+      "at": 19
     },
     "bbccbe56": {
       "source": "El favicon es un <0><link></0> como cualquier otro: Fudic no lo genera ni lo añade por su cuenta. Es el mismo en todas las páginas, y el navegador lo guarda en su caché.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 19
+      "at": 20
     },
     "1352036a": {
       "source": "Los tokens son variables CSS, como <0>--guide-accent</0>, que la guía usa en cada elemento que pinta. <1>@fudic/guide</1> trae la lista completa en su <2>tokens.css</2>. El <3>tokens.css</3> de la marca repite solo los que deciden cómo se ve tu app: los colores, las fuentes, los radios y las sombras. Al lado de cada uno dice dónde se usa y el contraste que tiene que cumplir:",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 20
+      "at": 21
     },
     "9f0b83b7": {
       "source": ":root '{'\n  --guide-ink: light-dark(#141413, #eeece4); /* body text: 4.5:1 on surface and raised */\n  --guide-accent: light-dark(#a9472a, #e99a7e); /* links and primary buttons: 4.5:1 on surface and raised */\n  --guide-radius-md: 0.75rem; /* buttons, inputs, selects, pre, popovers */\n  …\n'}'",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 21
+      "at": 22
     },
     "9bf61f31": {
       "source": "Una app nueva trae los mismos valores que la guía, así que se ve igual que ella. Para cambiar un color, cambia su línea; para volver al de la guía, bórrala. Cada color es un <0>light-dark()</0> con el valor del modo claro y el del oscuro: cambia los dos, y comprueba que el contraste sigue cumpliendo en los dos.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 22
+      "at": 23
     },
     "1cc21c26": {
       "source": "La hoja de la página pone la guía primero y la marca después. Un <0>:root</0> de la marca gana al de la guía porque va detrás, así que solo cambia lo que nombra. El resto de tokens, y los que la guía añada en versiones futuras, siguen llegando de <1>@fudic/guide</1>.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 23
+      "at": 24
     },
     "f43b0a1e": {
       "source": "La fuente de partida es <0>Inter Tight</0>, de código abierto, servida desde tu propio origen. Está recortada para pesar unos 22 KB:",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 24
+      "at": 25
     },
     "f5d44946": {
       "source": "El eje de peso va de 400 a 600, los tres pesos que nombran los tokens de la guía.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 25
+      "at": 26
     },
     "bdbc4527": {
       "source": "Los caracteres son los de Latin-1 y la puntuación tipográfica. Para cualquier otro, el navegador usa la fuente del sistema, y <0>unicode-range</0> se lo dice antes de descargar nada.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 26
+      "at": 27
     },
     "5106389b": {
       "source": "No hay cursiva: el navegador inclina las pocas letras que la piden.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 27
+      "at": 28
     },
     "ada7e200": {
       "source": "<0>fonts.css</0> declara dos <1>@font-face</1>. El primero es la fuente. El segundo, <2>Inter Tight Fallback</2>, es Arial ajustada a las medidas de Inter Tight con <3>size-adjust</3> y los <4>*-override</4>, para que el texto no se mueva cuando llega la fuente:",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 28
+      "at": 29
     },
     "f8675e73": {
       "source": "@font-face '{'\n  font-family: \"Inter Tight\";\n  font-weight: 400 600;\n  font-display: swap;\n  src: url(./fonts/inter-tight-wght-400-600.woff2) format(\"woff2\");\n  unicode-range: U+0020-007E, U+00A0-00FF, …;\n'}'\n\n@font-face '{'\n  font-family: \"Inter Tight Fallback\";\n  src: local(\"Arial\");\n  size-adjust: 96.39%;\n  …\n'}'",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 29
+      "at": 30
     },
     "c4821a5c": {
       "source": "La guía nombra las dos familias en su token <0>--guide-font-sans</0>, y termina en <1>Arial, sans-serif</1>. El <2><link rel=\"preload\"></2> del layout pide la fuente con el HTML, en vez de esperar a que llegue el CSS. Fudic, además, la anuncia en las early hints de cada página.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 30
+      "at": 31
     },
     "23299c51": {
       "source": "Para quitar la fuente, borra <0>src/brand/fonts/</0> y <1>src/brand/fonts.css</1>, y sus dos enlaces del layout: el <2>preload</2> y el <3>stylesheet</3>. La app se ve con la fuente del sistema, y la primera visita descarga 22 KB menos.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 31
+      "at": 32
     },
     "ab48d3a6": {
       "source": "Otra fuente se pone en el mismo sitio: el fichero en <0>src/brand/fonts/</0>, su <1>@font-face</1> en <2>fonts.css</2> y su nombre en el <3>preload</3> del layout. Para que la guía la use, cambia su token en <4>tokens.css</4>:",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 32
+      "at": 33
     },
     "17266e68": {
       "source": ":root '{'\n  --guide-font-sans: \"Brand Sans\", Arial, sans-serif;\n'}'",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 33
+      "at": 34
     },
     "b5c60688": {
       "source": "Una fuente variable entera suele pesar más de 300 KB. Para recortarla como Inter Tight se usa <0>fontTools</0> (<1>pip install fonttools brotli</1>). El primer comando limita el eje de peso; el segundo deja solo los caracteres que usas y escribe el WOFF2:",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 34
+      "at": 35
     },
     "f1a2752e": {
       "source": "fonttools varLib.instancer InterTight[wght].ttf wght=400:600 -o inst.ttf\npyftsubset inst.ttf --flavor=woff2 --no-hinting --desubroutinize \\\n  --layout-features=kern,liga,calt,ccmp,locl,mark,mkmk \\\n  --unicodes=\"U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2190-2193,U+2212\" \\\n  --output-file=inter-tight-wght-400-600.woff2",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 35
+      "at": 36
     },
     "30fc1661": {
       "source": "Un peso fuera del rango que dejaste, o un carácter fuera de <0>--unicodes</0>, exige recortar la fuente otra vez.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 36
+      "at": 37
     },
     "82b4d8f7": {
       "source": "El <0>unicode-range</0> del <1>@font-face</1> tiene que decir lo mismo que <2>--unicodes</2>.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 37
+      "at": 38
     },
     "b0766962": {
       "source": "Los valores de la fuente de respaldo salen de las medidas de cada fuente: con otra fuente, se recalculan.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 38
+      "at": 39
     },
     "00ffb988": {
       "source": "En un workspace, la marca es de todo el workspace. <0>fudic new --workspace</0> la crea como la librería <1>libs/brand</1>, y todas las apps y librerías dependen de ella. Los layouts la enlazan por nombre de paquete, que en un <2>.fud</2> se escribe con <3>@@</3>:",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 39
+      "at": 40
     },
     "f72cc218": {
       "source": "<link rel=\"icon\" href=\"@@acme/brand/favicon.svg\">\n<link\n  rel=\"preload\"\n  href=\"@@acme/brand/fonts/inter-tight-wght-400-600.woff2\"\n  as=\"font\"\n  type=\"font/woff2\"\n  crossorigin>\n<link rel=\"stylesheet\" href=\"@@acme/brand/fonts.css\">\n<link rel=\"stylesheet\" href=\"@@acme/brand/tokens.css\">",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 40
+      "at": 41
     },
     "e52a2162": {
       "source": "<0>libs/brand</0> es también donde el workspace guarda las piezas de la guía que hace suyas. Lo explica <1>Quién gana</1>.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 41
+      "at": 42
     },
     "c747fc41": {
       "source": "Una app con otra marca enlaza la suya en su propio layout. Es el layout el que decide qué marca lleva cada página.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 42
+      "at": 43
     },
     "48add3f7": {
       "source": "<0><1>rel=\"icon\"</1></0>: el favicon.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 43
+      "at": 44
     },
     "5c928314": {
       "source": "<0><1>rel=\"preload\"</1></0>: por qué una fuente precargada necesita <2>crossorigin</2>.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 44
+      "at": 45
     },
     "7332ebdc": {
       "source": "<0><1>size-adjust</1></0>: la fuente de respaldo con las medidas de la otra.",
       "where": "src/routes/docs/styles/brand.fud",
-      "at": 46
+      "at": 47
     }
   }
 }

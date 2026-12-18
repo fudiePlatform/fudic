@@ -65,6 +65,11 @@ export interface ProjectConfig {
    */
   readonly sourceLocale?: string;
   /**
+   * The `<meta>` the project translates beyond HTML's own, `description` and `keywords`: Open
+   * Graph, Twitter, whatever a platform reads. Absent when the file declares none.
+   */
+  readonly i18nMeta?: I18nMeta;
+  /**
    * The origin the app is published at (SDD-58), like `https://example.com`, without a trailing
    * slash. What the build writes into the absolute URLs of `canonical` and `hreflang`, which
    * a page written without a request has no other way to know. Absent when the file declares none.
@@ -115,6 +120,17 @@ export interface ProjectConfig {
    * `widely` with nothing allowed when the file declares none.
    */
   readonly baseline: BaselineConfig;
+}
+
+/**
+ * The `i18nMeta` of a `fudic.json`: `<meta>` named by their `name` or their `property`, lowercase,
+ * as HTML compares a metadata name.
+ */
+export interface I18nMeta {
+  /** Those whose `content` is text for a person: translated like `description`. */
+  readonly text: readonly string[];
+  /** Those whose `content` is a URL of the app: it takes the language like a link. */
+  readonly url: readonly string[];
 }
 
 /** The `guide` of a `fudic.json`. Paths relative to the project root, inside it. */
@@ -199,6 +215,7 @@ export function readProjectConfig(root: string, io: ConfigIo): ConfigResult {
   const styles = readStyleMap(fields, 'styles', ctx);
   const locales = readLocales(fields, ctx);
   const sourceLocale = readSourceLocale(fields, locales, ctx);
+  const i18nMeta = readI18nMeta(fields, ctx);
   const site = readSite(fields, ctx);
   const server = readFolder(fields, 'server', SERVER_DIR, ctx);
   const browser = readFolder(fields, 'browser', BROWSER_DIR, ctx);
@@ -254,6 +271,7 @@ export function readProjectConfig(root: string, io: ConfigIo): ConfigResult {
       styles,
       locales,
       ...(sourceLocale === undefined ? {} : { sourceLocale }),
+      ...(i18nMeta === undefined ? {} : { i18nMeta }),
       ...(site === undefined ? {} : { site }),
       server,
       browser,
@@ -393,6 +411,40 @@ function readSourceLocale(fields: Record<string, unknown>, locales: readonly str
     malformed({ problem: 'source-locale', value: String(value), locales }, fieldSpan(ctx.text, 'sourceLocale')),
   );
   return undefined;
+}
+
+/** The two lists of `i18nMeta`. */
+const I18N_META_KEYS: readonly (keyof I18nMeta)[] = ['text', 'url'];
+
+/**
+ * An absent `i18nMeta` stays absent; a present one is `{ text?, url? }`, each a list of names,
+ * lowercased, and a name in only one place: a `<meta>` is translated or localized, not both.
+ */
+function readI18nMeta(fields: Record<string, unknown>, ctx: Ctx): I18nMeta | undefined {
+  const value = fields['i18nMeta'];
+  if (value === undefined) return undefined;
+  const refuse = (reason: string): undefined => {
+    ctx.diagnostics.push(malformed({ problem: 'i18n-meta', reason }, fieldSpan(ctx.text, 'i18nMeta')));
+    return undefined;
+  };
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return refuse('it is not an object');
+  const object = value as Record<string, unknown>;
+  const other = Object.keys(object).find((key) => !(I18N_META_KEYS as readonly string[]).includes(key));
+  if (other !== undefined) return refuse(`"${other}" is not "text" or "url"`);
+  const seen = new Set<string>();
+  const lists: Record<string, string[]> = { text: [], url: [] };
+  for (const key of I18N_META_KEYS) {
+    const list = object[key] ?? [];
+    if (!Array.isArray(list)) return refuse(`"${key}" is not a list`);
+    for (const item of list as unknown[]) {
+      if (typeof item !== 'string' || item.trim() === '') return refuse(`"${key}" holds ${JSON.stringify(item)}, which is not a name`);
+      const name = item.trim().toLowerCase();
+      if (seen.has(name)) return refuse(`"${name}" is named twice`);
+      seen.add(name);
+      lists[key]!.push(name);
+    }
+  }
+  return { text: lists['text']!, url: lists['url']! };
 }
 
 /**

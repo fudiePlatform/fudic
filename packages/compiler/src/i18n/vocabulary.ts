@@ -3,6 +3,7 @@
  * phrasing elements a phrase can hold, and the attributes whose value is text for a person.
  */
 
+import type { I18nMeta } from '@fudic/config';
 import type { Attribute, ElementNode } from '../html/index.js';
 
 /** A message has at least one letter: text that is only spaces, digits or signs is not one. */
@@ -74,15 +75,39 @@ export function translateNo(el: ElementNode): boolean {
   return staticAttr(el, 'translate') === 'no';
 }
 
-/** Whether `attr` of `el` is text for a person, from the standard's list (§4.1). */
-export function translatableAttr(el: ElementNode, attr: Attribute): boolean {
+/** The `<meta>` whose `content` is text for a person by HTML's own list (§4.1). */
+const HTML_META: readonly string[] = ['description'];
+
+/**
+ * The name of a `<meta>`, as HTML compares one: its `name`, or the `property` Open Graph writes
+ * instead, lowercased. `undefined` for any other element, or a `<meta>` named by an expression.
+ */
+export function metaName(el: ElementNode): string | undefined {
+  if (el.name.toLowerCase() !== 'meta') return undefined;
+  return staticAttr(el, 'name') ?? staticAttr(el, 'property');
+}
+
+/**
+ * Whether `attr` of `el` is text for a person (§4.1): the standard's list, and the `<meta>` the
+ * project names in `i18nMeta.text`.
+ */
+export function translatableAttr(el: ElementNode, attr: Attribute, meta?: I18nMeta): boolean {
   if (typeof attr.name !== 'string') return false;
   const name = attr.name.toLowerCase();
   const element = el.name.toLowerCase();
   if (ANY_ELEMENT.has(name)) return true;
   if (ON_ELEMENT.get(name)?.has(element) === true) return true;
   if (name === 'value') return element === 'input' && BUTTON_INPUTS.has(staticAttr(el, 'type') ?? '');
-  return name === 'content' && element === 'meta' && staticAttr(el, 'name') === 'description';
+  if (name !== 'content') return false;
+  const named = metaName(el);
+  return named !== undefined && (HTML_META.includes(named) || meta?.text.includes(named) === true);
+}
+
+/** Whether `attr` of `el` is the URL of a `<meta>` the project names in `i18nMeta.url`. */
+export function localizedMetaUrl(el: ElementNode, attr: Attribute, meta?: I18nMeta): boolean {
+  if (typeof attr.name !== 'string' || attr.name.toLowerCase() !== 'content') return false;
+  const named = metaName(el);
+  return named !== undefined && meta?.url.includes(named) === true;
 }
 
 /** ICU-escape literal text: `'` doubled, `{`/`}` quoted, and a `<` that would read as a tag. */

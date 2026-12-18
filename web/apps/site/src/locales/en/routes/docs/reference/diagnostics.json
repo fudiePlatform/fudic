@@ -10,30 +10,35 @@
       "where": "src/routes/docs/reference/diagnostics.fud",
       "at": 0
     },
+    "df2cd791": {
+      "source": "Qué significa cada código FUD y cómo se arregla.",
+      "where": "src/routes/docs/reference/diagnostics.fud",
+      "at": 2
+    },
     "235c6f3e": {
       "source": "Diagnósticos",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 2
+      "at": 3
     },
     "bf2e6b4e": {
       "source": "Cada aviso de Fudic lleva un código, <0>FUD</0> y cuatro cifras, y cada código tiene su página: <1>/docs/reference/diagnostics/FUD0010</1>. La explicación sale del mismo fichero que leen el editor y el MCP de Fudic, y está en inglés.",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 3
+      "at": 4
     },
     "9677b3d2": {
       "source": "Código",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 4
+      "at": 5
     },
     "16709d9d": {
       "source": "FUD0010",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 5
+      "at": 6
     },
     "5b651419": {
       "source": "Buscar",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 6
+      "at": 7
     },
     "8ac1593d": {
       "source": "No hay ningún diagnóstico <0>{query}</0>. Un código es <1>FUD</1> y cuatro cifras, como <2>FUD0010</2>; también vale <3>10</3>.",
@@ -41,57 +46,57 @@
         "query": "data.query"
       },
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 7
+      "at": 8
     },
     "84a573c6": {
       "source": "De dónde sale",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 8
+      "at": 9
     },
     "e378243c": {
       "source": "<0>Del editor.</0> El código de cada aviso es un enlace a su página. La bombilla ofrece además «Explain FUDnnnn», que abre el mismo texto sin salir del editor (<1>Escribir con el editor</1>).",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 9
+      "at": 10
     },
     "f17b4299": {
       "source": "<0>De la terminal.</0> Cada error de <1>fudic dev</1>, del build o de la CLI termina con el mismo enlace.",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 10
+      "at": 11
     },
     "4c5aad3f": {
       "source": "<0>Del MCP.</0> Un agente lee la misma explicación por su código.",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 11
+      "at": 12
     },
     "c2034935": {
       "source": "Para saber qué nivel tiene cada aviso en tu proyecto y cómo silenciar uno en una línea, consulta <0>Diagnósticos de la configuración</0>.",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 12
+      "at": 13
     },
     "340150ef": {
       "source": "El estándar, en MDN",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 13
+      "at": 14
     },
     "e9256643": {
       "source": "<0><1><form method=\"get\"></1></0>: el buscador pone el código en la URL, sin una línea de JavaScript.",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 14
+      "at": 15
     },
     "9e779a0c": {
       "source": "<0><1><input type=\"search\"></1></0>: el campo del código.",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 15
+      "at": 16
     },
     "9d82ebf6": {
       "source": "<0><1>302 Found</1></0>: lo que responde el servidor para llevarte a la página del código.",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 16
+      "at": 17
     },
     "b98716a6": {
       "source": "<0><1>lang</1></0>: la explicación va marcada en inglés dentro de una página en español.",
       "where": "src/routes/docs/reference/diagnostics.fud",
-      "at": 17
+      "at": 18
     }
   }
 }

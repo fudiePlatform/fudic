@@ -3,7 +3,7 @@
     "30980096": {
       "source": "<0>Abre la página en una ventana de incógnito</0>, para que las extensiones del navegador no cuenten.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 15
+      "at": 16
     },
     "e94c0b4d": {
       "source": "Medir con Lighthouse · Fudic",
@@ -15,130 +15,135 @@
       "where": "src/routes/docs/performance/lighthouse.fud",
       "at": 1
     },
+    "09648099": {
+      "source": "Cómo se mide, y lo que llevó a esta documentación a 100/100/100/100.",
+      "where": "src/routes/docs/performance/lighthouse.fud",
+      "at": 2
+    },
     "562bf2f2": {
       "source": "En esta página",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 2
+      "at": 3
     },
     "9d0a0a2c": {
       "source": "Esta documentación",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 3
+      "at": 4
     },
     "f6c34679": {
       "source": "Cómo se mide",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 4
+      "at": 5
     },
     "9be9d7cd": {
       "source": "El INP, interactuando",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 5
+      "at": 6
     },
     "04c3389d": {
       "source": "Lo que movió la nota",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 6
+      "at": 7
     },
     "add55b5b": {
       "source": "El estándar, en MDN",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 7
+      "at": 8
     },
     "adf8daa0": {
       "source": "Medir con Lighthouse",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 8
+      "at": 9
     },
     "7e06dd98": {
       "source": "Lighthouse mide una página en cuatro apartados: rendimiento, accesibilidad, buenas prácticas y SEO. Esta documentación está hecha con Fudic y saca 100 en los cuatro, en móvil y en escritorio.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 9
+      "at": 10
     },
     "fbd37b12": {
       "source": "<0>Lighthouse</0>: 100/100/100/100 en móvil y en escritorio.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 10
+      "at": 11
     },
     "9c8939df": {
       "source": "<0>TTFB</0>: 2,47 ms hasta el primer byte, y 0,39 ms para descargar el resto, con <1>fudic preview</1> en local. Es el tiempo del propio servidor, sin la red de por medio (<2>El primer byte, cuanto antes</2>).",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 11
+      "at": 12
     },
     "91f38150": {
       "source": "<0>LCP</0>: 0,13 s en escritorio. Es cuándo se ve lo más grande de la página.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 12
+      "at": 13
     },
     "7f4ccf70": {
       "source": "<0>INP</0>: 16 ms, entre 8 y 32 según la interacción. Es lo que tarda la página en responder a un clic o una tecla; por debajo de 200 ms se considera bueno.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 13
+      "at": 14
     },
     "a62a7316": {
       "source": "<0>Construye la app</0> y sírvela con <1>fudic preview</1>. <2>fudic dev</2> no vale: sirve el código sin empaquetar y recompila en cada petición.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 14
+      "at": 15
     },
     "219f0589": {
       "source": "<0>En las herramientas de Chrome, la pestaña Lighthouse</0>: elige móvil o escritorio y analiza.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 16
+      "at": 17
     },
     "f80d638b": {
       "source": "El móvil es el difícil: Lighthouse simula un teléfono lento y una red 4G mala, y cada kilobyte se nota. En escritorio la red simulada es rápida.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 17
+      "at": 18
     },
     "a207e3a5": {
       "source": "Lighthouse también se ejecuta en la terminal, con <0>su CLI</0>, que sirve para repetir la medida tras cada cambio y comparar.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 18
+      "at": 19
     },
     "a1c30c01": {
       "source": "Lighthouse carga la página y no toca nada, así que no puede medir el INP. Se mide usándola: en la pestaña Performance de Chrome, las métricas en vivo enseñan el INP de cada clic mientras navegas por la página.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 19
+      "at": 20
     },
     "e7706662": {
       "source": "En Fudic el primer clic sobre un componente es el que lo hidrata, así que es el que conviene medir.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 20
+      "at": 21
     },
     "c0cb25ac": {
       "source": "Lo que Fudic no decide depende de cada app. En esta documentación, la nota dependió de tres cosas:",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 21
+      "at": 22
     },
     "1ddfdac3": {
       "source": "<0>Las fuentes.</0> Fueron lo que más pesaba en móvil: cuatro ficheros, 192 KB. Ahora es una sola fuente variable de 23 KB, recortada a los caracteres del sitio. El layout la precarga con <1><link rel=\"preload\"></1>, para que llegue con el HTML y no después del CSS.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 22
+      "at": 23
     },
     "d6dd3cab": {
       "source": "<0>Un solo componente al cargar.</0> El índice lateral es lo único que arranca sin que nadie lo toque. Con todo el JavaScript de la página bloqueado, la nota es la misma.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 23
+      "at": 24
     },
     "cf776294": {
       "source": "<0>Los textos de los enlaces.</0> La auditoría de SEO penaliza enlaces como «aquí», «más» o «empezar», que no dicen adónde van. El menú dice «Empezar con Fudic».",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 24
+      "at": 25
     },
     "d5e65e43": {
       "source": "<0>LCP</0> e <1>INP</1>: las dos métricas que más se notan.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 25
+      "at": 26
     },
     "ab776097": {
       "source": "<0><1>rel=preload</1></0>: descargar una fuente antes de que el CSS la pida.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 26
+      "at": 27
     },
     "d75fcc1a": {
       "source": "<0><1>@font-face</1></0>: cómo se declara una fuente propia.",
       "where": "src/routes/docs/performance/lighthouse.fud",
-      "at": 27
+      "at": 28
     }
   }
 }

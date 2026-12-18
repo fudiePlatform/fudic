@@ -3,17 +3,17 @@
     "29078942": {
       "source": "<0>validate-on</0>, <1>validity</1> y <2>catches</2> no son atributos: son líneas del <3>.fudapi</3> (<4>El lenguaje .fudapi</4>).",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 75
+      "at": 76
     },
     "94440179": {
       "source": "<0><1>$validate(options?)</1></0>: ejecuta las reglas, publica los errores y resuelve si es válido. <2><3>ValidateOptions</3></2>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 23
+      "at": 24
     },
     "97255321": {
       "source": "<0><1>validateOn()</1></0>: cuándo valida: con su propio <2>validate-on</2> o con el de su formulario.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 49
+      "at": 50
     },
     "7fc4d990": {
       "source": "@fudic/forms · Fudic",
@@ -25,375 +25,380 @@
       "where": "src/routes/docs/reference/forms.fud",
       "at": 1
     },
+    "60a41c44": {
+      "source": "El formulario y sus campos, miembro a miembro.",
+      "where": "src/routes/docs/reference/forms.fud",
+      "at": 2
+    },
     "9b984f94": {
       "source": "En esta página",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 2
+      "at": 3
     },
     "074663fb": {
       "source": "El formulario",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 3
+      "at": 4
     },
     "cd328f85": {
       "source": "Un campo",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 4
+      "at": 5
     },
     "7bb12fc9": {
       "source": "Los tipos",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 5
+      "at": 6
     },
     "4deb3a5f": {
       "source": "En la vista",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 6
+      "at": 7
     },
     "be0bd23f": {
       "source": "Detalles",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 7
+      "at": 8
     },
     "e1ff2dec": {
       "source": "@fudic/forms",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 8
+      "at": 9
     },
     "be08909d": {
       "source": "El formulario que declara un <0>.fudapi</0> llega ya hecho y se importa de <1>fudic:forms/<id></1>. Es un objeto con sus campos por nombre y una API cuyos miembros empiezan por <2>$</2>. De <3>@fudic/forms</3> solo se importan tipos. Guía: <4>El formulario</4>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 9
+      "at": 10
     },
     "91bb9d82": {
       "source": "@code '{'\n  import '{' userForm '}' from \"fudic:forms/user\";\n  import type '{' Issue '}' from \"@fudic/forms\";\n'}'",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 10
+      "at": 11
     },
     "7c337744": {
       "source": "<0>Form<S></0> es la API de abajo más cada campo por su nombre: <1>userForm.name</1>, <2>userForm.access.password</2>. Un grupo es otro formulario, con la misma API: <3>userForm.access.$valid()</3>. Lo que va con paréntesis es una lectura reactiva, y la vista solo puede usar lecturas (<4><5>FUD1140</5></4>).",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 11
+      "at": 12
     },
     "7e270700": {
       "source": "Leer",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 12
+      "at": 13
     },
     "40ac4b02": {
       "source": "<0><1>$value()</1></0>: el valor entero, por nombre.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 13
+      "at": 14
     },
     "d49f6557": {
       "source": "<0><1>$positional()</1></0>: el valor como array, en el orden en que se declaró; cada grupo es un array anidado. Un <2>undefined</2> sale como <3>null</3>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 14
+      "at": 15
     },
     "27c5b446": {
       "source": "<0><1>$fields()</1></0>: los nombres de los campos, en orden.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 15
+      "at": 16
     },
     "bbf70360": {
       "source": "<0><1>$schema</1></0>: la declaración tal cual. No es reactiva.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 16
+      "at": 17
     },
     "cb853b47": {
       "source": "Escribir",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 17
+      "at": 18
     },
     "88b29904": {
       "source": "<0><1>$set(value)</1></0>: lo escribe entero, por nombre o en array. Cuenta como una carga: el valor nuevo pasa a ser el de partida, así que ningún campo queda modificado ni tocado. También limpia los errores. Un campo que falta o sobra lanza un error antes de escribir nada.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 18
+      "at": 19
     },
     "e4ae81b7": {
       "source": "<0><1>$patch(value)</1></0>: escribe solo lo que trae, a cualquier profundidad. Los campos que cambia quedan modificados.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 19
+      "at": 20
     },
     "998d1bc1": {
       "source": "<0><1>$reset()</1></0>: vuelve a los valores declarados y limpia errores, tocados, modificados, el resumen y <2>$submitted</2>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 20
+      "at": 21
     },
     "26804b90": {
       "source": "<0><1>$touch()</1></0>: marca como tocados todos los campos.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 21
+      "at": 22
     },
     "e9959a62": {
       "source": "Validar",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 22
+      "at": 23
     },
     "caeb48f1": {
       "source": "<0><1>$valid()</1></0>: si se cumplen todas las reglas, según el <2>validity</2> de cada campo. No publica nada: sirve a la vista, pero no decide el envío.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 24
+      "at": 25
     },
     "2f274e96": {
       "source": "<0><1>$pending()</1></0>: si alguna regla asíncrona no ha contestado.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 25
+      "at": 26
     },
     "d0aff9d9": {
       "source": "<0><1>$errors()</1></0>: los errores de la última validación, por ruta (<2>\"access.password\"</2>), o <3>null</3>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 26
+      "at": 27
     },
     "1179690f": {
       "source": "<0><1>$setErrors(errors, summary?)</1></0>: publica errores que vienen de fuera, por ruta. Una ruta que no existe se ignora; <2>null</2> lo limpia todo.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 27
+      "at": 28
     },
     "97b4a8e8": {
       "source": "El resumen",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 28
+      "at": 29
     },
     "06052d9c": {
       "source": "<0><1>$summary()</1></0>: el error del propio formulario, el de sus reglas de resumen, o <2>null</2>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 29
+      "at": 30
     },
     "0340864d": {
       "source": "<0><1>$message()</1></0> y <2><3>$messages()</3></2>: <4>$message()</4> devuelve el primer texto de ese resumen, o <5>\"\"</5>, y <6>$messages()</6> los devuelve todos.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 30
+      "at": 31
     },
     "81f43f0b": {
       "source": "<0><1>$issues()</1></0>: los textos del resumen y, después de un envío, el error visible de cada campo, en orden. Cada uno es un <2><3>Issue</3></2>. Es lo que pinta un resumen con <4>fields</4>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 31
+      "at": 32
     },
     "189bcd7a": {
       "source": "El envío",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 32
+      "at": 33
     },
     "9597e91c": {
       "source": "<0><1>$submitted()</1></0>: si se intentó enviar.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 33
+      "at": 34
     },
     "4d4b5647": {
       "source": "<0><1>$progress()</1></0>: los bytes que mueve el envío de <2>form:=</2> en curso, <3>'{' loaded, total, phase '}'</3>, o <4>null</4>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 34
+      "at": 35
     },
     "53f5762e": {
       "source": "<0><1>$cancel()</1></0>: aborta ese envío, con la subida incluida. No llega resultado ni error.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 35
+      "at": 36
     },
     "dc5e92f6": {
       "source": "<0><1>$catches(status)</1></0>: si un rechazo con ese status se queda en el formulario. Por defecto, <2>400</2>, <3>409</3> y <4>422</4>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 36
+      "at": 37
     },
     "0b4eef05": {
       "source": "<0><1>$fresh()</1></0>: un formulario nuevo con la misma declaración, en su estado inicial. Es el que valida el servidor en cada petición.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 37
+      "at": 38
     },
     "dd9bc4e8": {
       "source": "<button type=\"submit\" disabled=@(!userForm.$valid())>Save</button>\n<progress max=\"1\" value=@(userForm.$progress()?.loaded ?? 0)></progress>",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 38
+      "at": 39
     },
     "9eea94ae": {
       "source": "Un campo es un <0>Control<T></0>. El que genera el <1>.fudapi</1> es un <2>TypedControl<T></2>, que además dice su tipo. Guía: <3>El formulario</3>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 39
+      "at": 40
     },
     "d3600161": {
       "source": "<0><1>name()</1></0>: lee el valor. Es la única forma de leerlo.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 40
+      "at": 41
     },
     "35b0a539": {
       "source": "<0><1>name.set(v)</1></0>: lo escribe. <2>undefined</2> se guarda como <3>null</3>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 41
+      "at": 42
     },
     "b0d2fc5d": {
       "source": "<0><1>message()</1></0>: el texto del error actual, o <2>\"\"</2>. Busca primero los textos del campo, luego los <3>messages</3> del proyecto y, si no hay, el código de la regla.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 42
+      "at": 43
     },
     "4f135a07": {
       "source": "<0><1>errors()</1></0>: los errores en bruto, como <2>'{' minLength: 3 '}'</2>, o <3>null</3>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 43
+      "at": 44
     },
     "56e7ecd9": {
       "source": "<0><1>valid()</1></0> y <2><3>pending()</3></2>: si es válido, según su <4>validity</4>, y si una regla asíncrona no ha contestado.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 44
+      "at": 45
     },
     "29a0f840": {
       "source": "<0><1>touched()</1></0> y <2><3>dirty()</3></2>: si el usuario pasó por él, y si su valor ya no es el de partida.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 45
+      "at": 46
     },
     "7f53cb7d": {
       "source": "<0><1>touch()</1></0>: lo marca como tocado.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 46
+      "at": 47
     },
     "4ac93903": {
       "source": "<0><1>reset(v?)</1></0>: vuelve al valor declarado, o a <2>v</2>, que pasa a ser el de partida.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 47
+      "at": 48
     },
     "766acba5": {
       "source": "<0><1>validate(options?)</1></0>: valida solo este campo.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 48
+      "at": 49
     },
     "fd327a0d": {
       "source": "<0><1>type</1></0>: <2>\"str\"</2>, <3>\"bool\"</3>, <4>\"date\"</4>, <5>\"file\"</5>, <6>\"file[]\"</6>, <7>\"arr\"</7> o uno de los numéricos (<8>\"u8\"</8>, <9>\"i32\"</9>, <10>\"f64\"</10>…). En un <11>arr</11>, <12>of</12> dice el tipo de cada elemento.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 50
+      "at": 51
     },
     "8a601147": {
       "source": "Un componente que hace de campo recibe el control como prop:",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 51
+      "at": 52
     },
     "a467a11d": {
       "source": "@code '{'\n  import type '{' Control '}' from \"@fudic/forms\";\n\n  const '{' ctrl '}' = props<'{' ctrl: Control<unknown> '}'>();\n'}'",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 52
+      "at": 53
     },
     "da150072": {
       "source": "Issue",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 53
+      "at": 54
     },
     "a414f70d": {
       "source": "interface Issue '{'\n  path: string;      // \"\" for the form''s own error\n  message: string;\n  href?: string;     // \"#id\" of the field, when it has one\n'}'",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 54
+      "at": 55
     },
     "45302c2a": {
       "source": "Una línea de <0>$issues()</0>. Guía: <1>Enlazar la vista</1>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 55
+      "at": 56
     },
     "bc393236": {
       "source": "<0>Errors</0> y <1>ErrorMap</1>",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 56
+      "at": 57
     },
     "54cb947e": {
       "source": "type Errors = Readonly<Record<string, unknown>>;      // '{' required: true '}'\ntype ErrorMap = Readonly<Record<string, Errors>>;     // '{' \"access.password\": '{' minLength: 8 '}' '}'",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 57
+      "at": 58
     },
     "310c055e": {
       "source": "Messages",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 58
+      "at": 59
     },
     "6713c015": {
       "source": "type Messages = Readonly<Record<string, (value: unknown) => string>>",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 59
+      "at": 60
     },
     "7efa3a2f": {
       "source": "Cada regla tiene su frase. Se escriben en el bloque <0>messages</0> del <1>.fudapi</1> (<2>Validación y validez</2>).",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 60
+      "at": 61
     },
     "343d35ed": {
       "source": "ValidateOptions",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 61
+      "at": 62
     },
     "e702c8ec": {
       "source": "<0><1>server</1></0>: si se ejecutan también las reglas que solo corren en el servidor. Por defecto, no.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 62
+      "at": 63
     },
     "bd9403d7": {
       "source": "<0><1>ctx</1></0>: el <2>ctx</2> de la petición, que se pasa a las reglas del servidor.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 63
+      "at": 64
     },
     "20ed0cff": {
       "source": "<0>DEFAULT_CATCHES</0>, <1>SERVER_RULE</1> y <2>errorText</2>",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 64
+      "at": 65
     },
     "83ec642e": {
       "source": "<0><1>DEFAULT_CATCHES</1></0>: <2>[400, 409, 422]</2>, los status que se quedan en el formulario si el <3>.fudapi</3> no dice otros con <4>catches</4>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 65
+      "at": 66
     },
     "edaa85fe": {
       "source": "<0><1>SERVER_RULE</1></0>: <2>\"server\"</2>, la regla con la que se publica un rechazo que no trae errores de campo. Su texto es el <3>detail</3> del problema, o su <4>title</4>; se cambia con una entrada <5>server</5> en <6>messages</6>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 66
+      "at": 67
     },
     "a8f58de2": {
       "source": "<0><1>errorText(errors)</1></0>: la frase de la primera regla que falla, con los textos del proyecto.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 67
+      "at": 68
     },
     "4dc0f100": {
       "source": "Los atributos que enlazan un formulario en un <0>.fud</0>. Guía: <1>Enlazar la vista</1> y <2>Enviar al servidor</2>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 68
+      "at": 69
     },
     "d607f9e6": {
       "source": "<0><1>control=@node</1></0>: en un <2><form></2>, el formulario; en un <3><input></3>, un <4><textarea></4> o un <5><select></5>, un campo, según su <6>type</6>; en un <7><fieldset></7> u otro elemento, un grupo; en un componente, se le pasa el control.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 69
+      "at": 70
     },
     "a9eb07f3": {
       "source": "<0><1>error=@control</1></0>: el elemento que muestra el error del campo. Fudic le pone un <2>id</2> y enlaza el campo con <3>aria-describedby</3> y <4>aria-invalid</4>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 70
+      "at": 71
     },
     "8f2ea37f": {
       "source": "<0><1>summary=@form</1></0>: el elemento que muestra el resumen como lista, con <2>aria-live=\"polite\"</2>. Con <3><4>fields</4></3>, muestra también el error de cada campo, enlazado, y recibe el foco tras un envío fallido.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 71
+      "at": 72
     },
     "84909abf": {
       "source": "<0><1>form:=@fn</1></0>: en el <2><form control></2>, envía a una función de servidor en vez de navegar.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 72
+      "at": 73
     },
     "5ce42b8f": {
       "source": "<0><1>@fudic:result</1></0> y <2><3>@fudic:error</3></2>: los eventos que lanza ese envío, con <4>bubbles</4> y <5>composed</5> (<6>Resultado y error</6>).",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 73
+      "at": 74
     },
     "e18f20d0": {
       "source": "<0><1>formassociated</1></0> y <2><3>shadowrootreferencetarget</3></2>: en el <4><template></4> raíz de un componente que hace de campo (<5>Controles form-associated</5>).",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 74
+      "at": 75
     },
     "7fd38609": {
       "source": "<0>Los errores de <1>control</1></0>: <2><3>FUD0590</3></2> a <4><5>FUD0595</5></4> (un elemento que no admite enlace, un campo enlazado dos veces, dentro de un bucle o fuera de su <6><form control></6>). Los de <7>error</7> y <8>summary</8>: <9><10>FUD0596</10></9> a <11><12>FUD0602</12></11>.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 76
+      "at": 77
     },
     "25767e72": {
       "source": "<0><1>$set</1> y <2>$patch</2></0> lanzan un <3>TypeError</3> o un <4>RangeError</4> con un valor que no encaja: son API del navegador, no del compilador.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 77
+      "at": 78
     },
     "70ff9bee": {
       "source": "<0>Los subpaths</0> <1>@fudic/forms/dom</1>, <2>/contract</2> y <3>/element</3> los usa el código que generan el compilador y el <4>.fudapi</4>. Tu código no los importa.",
       "where": "src/routes/docs/reference/forms.fud",
-      "at": 78
+      "at": 79
     }
   }
 }

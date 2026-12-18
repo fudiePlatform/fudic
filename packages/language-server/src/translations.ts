@@ -12,7 +12,7 @@
 
 import { API_EXTENSION, extractApiMessages } from '@fudic/api';
 import { extractMessages, type Message } from '@fudic/compiler';
-import { CONFIG_FILE, readProjectConfig } from '@fudic/config';
+import { CONFIG_FILE, readProjectConfig, type I18nMeta } from '@fudic/config';
 import { LOCALES_DIR } from '@fudic/conventions';
 import { catalogPathOf, parseCatalog, type Catalog } from '@fudic/i18n';
 import { toPosix } from '@fudic/typecheck';
@@ -29,6 +29,8 @@ export interface MessageTranslations {
 interface App {
   readonly root: string;
   readonly locales: readonly string[];
+  /** The `<meta>` it translates beyond HTML's own: what makes an `og:title` a message to hover. */
+  readonly meta?: I18nMeta;
 }
 
 /** What stands in for a missing translation (§4.11). */
@@ -66,7 +68,7 @@ export class Translations {
     const app = this.#appOf(file.slice(0, file.lastIndexOf('/')));
     if (app === null) return undefined;
 
-    const message = innermost(this.#messagesOf(file, source, app.root), offset);
+    const message = innermost(this.#messagesOf(file, source, app), offset);
     if (message === undefined) return undefined;
 
     return {
@@ -79,14 +81,15 @@ export class Translations {
     };
   }
 
-  #messagesOf(file: string, source: string, root: string): readonly Message[] {
+  #messagesOf(file: string, source: string, app: App): readonly Message[] {
     const known = this.#messages.get(file);
     if (known?.source === source) return known.messages;
     // Named as `fudic translate` names it: relative to the app's root, so the context — and
     // with it the key — is the catalog's.
     // A `.fudapi`'s texts are messages too (SDD-74 §4.5), with the same hover.
-    const name = file.slice(root.length + 1);
-    const messages = (file.endsWith(API_EXTENSION) ? extractApiMessages(source, name) : extractMessages(source, name)).value;
+    const name = file.slice(app.root.length + 1);
+    const options = app.meta === undefined ? {} : { meta: app.meta };
+    const messages = (file.endsWith(API_EXTENSION) ? extractApiMessages(source, name) : extractMessages(source, name, options)).value;
     this.#messages.set(file, { source, messages });
     return messages;
   }
@@ -115,8 +118,11 @@ export class Translations {
       visited.push(dir);
       const text = this.#scanner.readFile(`${dir}/${CONFIG_FILE}`);
       if (text !== undefined) {
-        const locales = readProjectConfig(dir, { exists: () => true, read: () => text }).config?.locales;
-        found = locales === undefined ? null : { root: dir, locales };
+        const config = readProjectConfig(dir, { exists: () => true, read: () => text }).config;
+        found =
+          config === null
+            ? null
+            : { root: dir, locales: config.locales, ...(config.i18nMeta === undefined ? {} : { meta: config.i18nMeta }) };
         break;
       }
       const up = dir.lastIndexOf('/');

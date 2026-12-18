@@ -10,170 +10,175 @@
       "where": "src/routes/docs/testing/workbench.fud",
       "at": 1
     },
+    "36b36320": {
+      "source": "Un componente y sus criterios, en verde o en rojo en cada guardado.",
+      "where": "src/routes/docs/testing/workbench.fud",
+      "at": 2
+    },
     "7819e2e8": {
       "source": "En esta página",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 2
+      "at": 3
     },
     "ba533bdd": {
       "source": "Abrirlo",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 3
+      "at": 4
     },
     "17dfc26b": {
       "source": "Leer un fallo",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 4
+      "at": 5
     },
     "868df9c2": {
       "source": "Live: tocarlo",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 5
+      "at": 6
     },
     "7a3980d1": {
       "source": "Mientras trabajas",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 6
+      "at": 7
     },
     "34803dff": {
       "source": "En el editor",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 7
+      "at": 8
     },
     "469f6120": {
       "source": "Detalles",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 8
+      "at": 9
     },
     "21d55c2e": {
       "source": "El workbench",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 9
+      "at": 10
     },
     "479766d0": {
       "source": "Con <0>Ctrl+K V</0> se abre, junto al editor, el componente con todos sus criterios. Se ejecutan en un navegador de verdad y se vuelven a ejecutar cada vez que guardas: escribes el criterio, lo ves en rojo, arreglas el componente y lo ves en verde, sin salir del editor.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 10
+      "at": 11
     },
     "f513999d": {
       "source": "Abre en VS Code el <0>.fud</0> de un componente, o su <1>.fudspec</1>, y pulsa <2>Ctrl+K V</2> (<3>Cmd+K V</3> en un Mac). También lo abren el icono de vista previa de la barra del editor y la orden <4>Fudic: Open Workbench</4>.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 11
+      "at": 12
     },
     "79998b64": {
       "source": "Necesita la extensión de Fudic para VS Code y un navegador: usa el Chrome del sistema, o Edge, que viene con Windows. Lo demás ya lo instaló <0>fudic new</0>. Funciona igual con un <1>.fudspec</1> de página o de flujo (<2>Páginas y flujos</2>).",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 12
+      "at": 13
     },
     "4871e2f8": {
       "source": "A <0>app-tabs</0> le añadimos un criterio: la pestaña que eliges tiene que decir que es la elegida.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 13
+      "at": 14
     },
     "b44afc88": {
       "source": "criterion marks-the-tab\n  when\n    click role:tab/\"Tab B\"\n  then\n    attribute role:tab/\"Tab B\" aria-selected \"true\"",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 14
+      "at": 15
     },
     "1ea91b1d": {
       "source": "Al guardar, el workbench lo ejecuta:",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 15
+      "at": 16
     },
     "abcc4828": {
       "source": "El workbench de app-tabs: dos de tres criterios pasan. La tarjeta de marks-the-tab, en rojo, enseña el clic en Tab B, el paso que falla, aria-selected esperado true y obtenido ninguno, y dos capturas, antes y después del clic, con un recuadro en la pestaña que se pulsó.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 16
+      "at": 17
     },
     "56962eba": {
       "source": "Un criterio en rojo: el paso que falla, lo esperado contra lo obtenido y lo que vio el navegador.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 17
+      "at": 18
     },
     "3c43bf46": {
       "source": "<0>Cada criterio es una tarjeta</0> con su veredicto. Los que fallan van primero.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 18
+      "at": 19
     },
     "df1c9631": {
       "source": "<0>El paso que falla</0> sale en rojo, con lo que esperaba (<1>aria-selected=\"true\"</1>) contra lo que encontró: ningún <2>aria-selected</2>.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 19
+      "at": 20
     },
     "e7b7f169": {
       "source": "<0>Dos capturas</0>, antes del primer <1>when</1> y al final, con un recuadro en cada elemento que tocó un paso. Aquí se ve que el clic llegó y el panel cambió: lo que falta es el atributo.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 20
+      "at": 21
     },
     "29b2fac3": {
       "source": "El arreglo va en el componente: cada pestaña dice si es la elegida.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 21
+      "at": 22
     },
     "306c0da9": {
       "source": "<button role=\"tab\" aria-selected=@(active() === 0 ? \"true\" : \"false\") @click=@pickA>Tab A</button>\n<button role=\"tab\" aria-selected=@(active() === 1 ? \"true\" : \"false\") @click=@pickB>Tab B</button>",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 22
+      "at": 23
     },
     "1c9f6b73": {
       "source": "Al guardar, la tarjeta se pone en verde. <0>aria-selected</0> lleva el texto <1>\"true\"</1> o <2>\"false\"</2>, como pide ARIA.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 23
+      "at": 24
     },
     "61c6093a": {
       "source": "<0>Live</0> abre viva la página del criterio, en el estado en que la dejó el último paso: puedes pulsar, escribir y mirarla con las herramientas del navegador. Es el componente de verdad, no una captura.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 24
+      "at": 25
     },
     "38e3c390": {
       "source": "Los criterios se vuelven a ejecutar al guardar el <0>.fud</0>, un componente que enlaza, el <1>.fudspec</1>, el fixture o un paso propio.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 25
+      "at": 26
     },
     "4ab9306c": {
       "source": "<0><1>r</1></0> los ejecuta todos, y <2><3>f</3></2> solo los que fallaron.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 26
+      "at": 27
     },
     "1354809c": {
       "source": "<0>Pin</0> en una tarjeta hace que al guardar solo se ejecute ese criterio, el que estás arreglando.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 27
+      "at": 28
     },
     "bbe9a2b7": {
       "source": "<0>Pause</0> deja de ejecutar al guardar; al quitar la pausa, ejecuta una vez si guardaste algo.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 28
+      "at": 29
     },
     "a60c9e8b": {
       "source": "<0><1>j</1> y <2>k</2></0> pasan de una tarjeta a otra, <3>Enter</3> la abre y <4>l</4> abre Live.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 29
+      "at": 30
     },
     "8f5b9fa3": {
       "source": "El <0>.fudspec</0> lleva una marca en el margen de cada criterio, verde o roja, y un «▶ Run» encima para ejecutar solo ese. Los que fallan salen en el panel Problems, y la barra de estado dice cuántos pasan: <1>app-tabs 2/3</1>.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 30
+      "at": 31
     },
     "10cda412": {
       "source": "<0>Un solo proceso</0> sirve todos los componentes del proyecto: abrir el segundo no arranca nada. Al cerrar la última pestaña se para, y el navegador con él.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 31
+      "at": 32
     },
     "189c5f5f": {
       "source": "<0>«Open in browser»</0> abre la misma página del workbench en tu navegador.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 32
+      "at": 33
     },
     "dfb4f25a": {
       "source": "<0>Si un elemento falla</0>, el informe dice también la línea del <1>.fud</1> que lo escribió.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 33
+      "at": 34
     },
     "d21df19e": {
       "source": "<0>El workbench no abre un layout</0> ni una ruta sin su <1>.fudspec</1>: <2><3>FUD0970</3></2>. Sin navegador, <4><5>FUD0975</5></4>.",
       "where": "src/routes/docs/testing/workbench.fud",
-      "at": 34
+      "at": 35
     }
   }
 }

@@ -10,6 +10,7 @@
  * Never throws: a node of a shape it does not expect is a node it does not translate.
  */
 
+import type { I18nMeta } from '@fudic/config';
 import { compileMessage, messageKey, shapeOf } from '@fudic/i18n';
 import { FUD1020, FUD1025 } from '@fudic/diagnostics';
 import type { RazorExpression } from '../at/index.js';
@@ -106,6 +107,8 @@ export interface MessageSource extends CallSource {
   readonly roots: readonly HtmlContent[];
   /** The AST of an expression of the view, by its span, or `undefined` when it has none. */
   astAt(at: Span): OxcNode | undefined;
+  /** The `<meta>` the project translates beyond HTML's own (`i18nMeta` of `fudic.json`). */
+  readonly meta?: I18nMeta;
 }
 
 /** A message before it has its ordinal. */
@@ -328,7 +331,7 @@ class Collector {
 
   #attributesOf(el: ElementNode): void {
     for (const attr of el.attributes) {
-      if (!translatableAttr(el, attr)) continue;
+      if (!translatableAttr(el, attr, this.#doc.meta)) continue;
       const parts = attr.value;
       for (const part of parts) if (part.type === 'razor-expression') this.#painted(part);
       if (!parts.some((p) => p.type === 'attribute-text' && LETTER.test(decodeEntities(p.value)))) continue;
@@ -403,12 +406,29 @@ class Collector {
     /** Source → how many keys the first call with it named: two shapes of one text is FUD1025. */
     const shapes = new Map<string, number>();
     const calls: OxcNode[] = [];
+    const isT = (node: OxcNode | undefined): boolean =>
+      node?.type === 'Identifier' && this.#src.imports.get(String(node['name'])) === 't';
+    // Every `t` the code reads, and those that are called or only spell a name: what is left is
+    // `t` passed as a value, which no call replaces (FUD1020).
+    const reads = new Set<OxcNode>();
+    const named = new Set<OxcNode>();
     for (const script of this.#src.scripts) {
       eachNode(script, (node) => {
-        if (node.type !== 'CallExpression') return;
-        const callee = unwrap(child(node, 'callee')!);
-        if (callee.type === 'Identifier' && this.#src.imports.get(String(callee['name'])) === 't') calls.push(node);
+        if (isT(node)) reads.add(node);
+        else if (node.type === 'CallExpression' && isT(unwrap(child(node, 'callee')!))) {
+          calls.push(node);
+          named.add(unwrap(child(node, 'callee')!));
+        } else if (node.type === 'ImportSpecifier') {
+          named.add(child(node, 'local')!).add(child(node, 'imported')!);
+        } else if (node.type === 'MemberExpression' && node['computed'] !== true) {
+          named.add(child(node, 'property')!);
+        } else if (node.type === 'Property' && node['computed'] !== true && node['shorthand'] !== true) {
+          named.add(child(node, 'key')!);
+        }
       });
+    }
+    for (const read of reads) {
+      if (!named.has(read)) this.#diagnostics.push(FUD1020({ span: this.#src.mapSpan(read.start, read.end), problem: 'not-called' }));
     }
     // In SOURCE order: the view's fragments come before `@code` in the batch, and «the second»
     // of FUD1025 is the second the author wrote.

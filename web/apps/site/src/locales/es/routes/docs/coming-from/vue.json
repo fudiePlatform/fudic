@@ -4,13 +4,13 @@
       "source": "Eventos",
       "translation": "Eventos",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 30
+      "at": 31
     },
     "76986907": {
       "source": "@foreach (…) key (item.id)",
       "translation": "@foreach (…) key (item.id)",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 23
+      "at": 24
     },
     "82d3e039": {
       "source": "Vienes de Vue · Fudic",
@@ -24,533 +24,539 @@
       "where": "src/routes/docs/coming-from/vue.fud",
       "at": 1
     },
+    "b7dba341": {
+      "source": "Componentes de fichero único, reactividad, provide e inject y Nuxt, traducidos a Fudic.",
+      "translation": "Componentes de fichero único, reactividad, provide e inject y Nuxt, traducidos a Fudic.",
+      "where": "src/routes/docs/coming-from/vue.fud",
+      "at": 2
+    },
     "c7ec9bdc": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 2
+      "at": 3
     },
     "62d0ef14": {
       "source": "Equivalencias",
       "translation": "Equivalencias",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 3
+      "at": 4
     },
     "0238ac60": {
       "source": "Lo que hay que desaprender",
       "translation": "Lo que hay que desaprender",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 4
+      "at": 5
     },
     "46f4b86a": {
       "source": "El mismo componente",
       "translation": "El mismo componente",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 5
+      "at": 6
     },
     "8b36cbe4": {
       "source": "Cuándo no elegir Fudic",
       "translation": "Cuándo no elegir Fudic",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 6
+      "at": 7
     },
     "0d9a999b": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 7
+      "at": 8
     },
     "6fd48b20": {
       "source": "Vienes de Vue",
       "translation": "Vienes de Vue",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 8
+      "at": 9
     },
     "bea4be29": {
       "source": "Un <0>.fud</0> es un componente de fichero único, como un <1>.vue</1>: el código, el markup y el estilo en el mismo fichero. Lo que cambia es que el markup es Declarative Shadow DOM estándar, y que el shadow DOM aísla el estilo. La tabla se refiere a Vue 3.5 y Nuxt, a noviembre de 2026.",
       "translation": "Un <0>.fud</0> es un componente de fichero único, como un <1>.vue</1>: el código, el markup y el estilo en el mismo fichero. Lo que cambia es que el markup es Declarative Shadow DOM estándar, y que el shadow DOM aísla el estilo. La tabla se refiere a Vue 3.5 y Nuxt, a noviembre de 2026.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 9
+      "at": 10
     },
     "63bf01c5": {
       "source": "En Vue",
       "translation": "En Vue",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 10
+      "at": 11
     },
     "6c6c8068": {
       "source": "En Fudic",
       "translation": "En Fudic",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 11
+      "at": 12
     },
     "dc897cc5": {
       "source": "Dónde se explica",
       "translation": "Dónde se explica",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 12
+      "at": 13
     },
     "dfb0883b": {
       "source": "Un <0>.vue</0>: <1><script setup></1>, <2><template></2>, <3><style scoped></3>",
       "translation": "Un <0>.vue</0>: <1><script setup></1>, <2><template></2>, <3><style scoped></3>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 13
+      "at": 14
     },
     "28449d04": {
       "source": "Un <0>.fud</0>: <1>@code</1>, el tag del componente con su <2><template shadowrootmode></2>, un <3><style></3> en el <4><head></4>",
       "translation": "Un <0>.fud</0>: <1>@code</1>, el tag del componente con su <2><template shadowrootmode></2>, un <3><style></3> en el <4><head></4>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 14
+      "at": 15
     },
     "a4879313": {
       "source": "Componentes",
       "translation": "Componentes",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 15
+      "at": 16
     },
     "0e73512c": {
       "source": "'{{' value '}}'",
       "translation": "'{{' value '}}'",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 16
+      "at": 17
     },
     "722707b1": {
       "source": "@value",
       "translation": "@value",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 17
+      "at": 18
     },
     "94783c6e": {
       "source": "Expresiones y control de flujo",
       "translation": "Expresiones y control de flujo",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 18
+      "at": 19
     },
     "133cfead": {
       "source": "<0>v-if</0>, <1>v-else-if</1>, <2>v-else</2>",
       "translation": "<0>v-if</0>, <1>v-else-if</1>, <2>v-else</2>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 19
+      "at": 20
     },
     "c24a734a": {
       "source": "<0>@if</0>, <1>else if</1>, <2>else</2>",
       "translation": "<0>@if</0>, <1>else if</1>, <2>else</2>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 20
+      "at": 21
     },
     "a308530c": {
       "source": "Condiciones",
       "translation": "Condiciones",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 21
+      "at": 22
     },
     "ac9ef8f1": {
       "source": "<0>v-for</0> con <1>:key</1>",
       "translation": "<0>v-for</0> con <1>:key</1>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 22
+      "at": 23
     },
     "2b49033f": {
       "source": "Bucles",
       "translation": "Bucles",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 24
+      "at": 25
     },
     "dd6034ed": {
       "source": "<0>:title=\"x\"</0>, <1>:class=\"'{' done '}'\"</1>",
       "translation": "<0>:title=\"x\"</0>, <1>:class=\"'{' done '}'\"</1>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 25
+      "at": 26
     },
     "8bbbece3": {
       "source": "<0>title=@x</0>, <1>class:done=@done</1>",
       "translation": "<0>title=@x</0>, <1>class:done=@done</1>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 26
+      "at": 27
     },
     "3545c9f5": {
       "source": "Atributos y propiedades",
       "translation": "Atributos y propiedades",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 27
+      "at": 28
     },
     "c55a6950": {
       "source": "@click=\"save\"",
       "translation": "@click=\"save\"",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 28
+      "at": 29
     },
     "868ec5ae": {
       "source": "@click=@save",
       "translation": "@click=@save",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 29
+      "at": 30
     },
     "923e6645": {
       "source": "defineProps",
       "translation": "defineProps",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 31
+      "at": 32
     },
     "266f3125": {
       "source": "<0>props<T>()</0>, con la misma desestructuración",
       "translation": "<0>props<T>()</0>, con la misma desestructuración",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 32
+      "at": 33
     },
     "5d2f7e73": {
       "source": "Props",
       "translation": "Props",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 33
+      "at": 34
     },
     "ca58493e": {
       "source": "defineModel",
       "translation": "defineModel",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 34
+      "at": 35
     },
     "2491ab55": {
       "source": "Una prop <0>Signal<T></0>",
       "translation": "Una prop <0>Signal<T></0>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 35
+      "at": 36
     },
     "3fa25f65": {
       "source": "Para que el hijo cambie un valor del padre",
       "translation": "Para que el hijo cambie un valor del padre",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 36
+      "at": 37
     },
     "4bfeb3f2": {
       "source": "defineEmits",
       "translation": "defineEmits",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 37
+      "at": 38
     },
     "1280dbaf": {
       "source": "Una prop función, o el bus de eventos",
       "translation": "Una prop función, o el bus de eventos",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 38
+      "at": 39
     },
     "0db65c4c": {
       "source": "Para que el hijo avise al padre",
       "translation": "Para que el hijo avise al padre",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 39
+      "at": 40
     },
     "8dc56c0d": {
       "source": "<0><slot name=\"title\"></0> y <1><template #title></1>",
       "translation": "<0><slot name=\"title\"></0> y <1><template #title></1>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 40
+      "at": 41
     },
     "ba0c42f9": {
       "source": "<0><slot name=\"title\"></0> y <1>slot=\"title\"</1>",
       "translation": "<0><slot name=\"title\"></0> y <1>slot=\"title\"</1>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 41
+      "at": 42
     },
     "ff867c79": {
       "source": "Slots",
       "translation": "Slots",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 42
+      "at": 43
     },
     "ebe82204": {
       "source": "<0>ref</0>, <1>computed</1>, <2>watch</2>",
       "translation": "<0>ref</0>, <1>computed</1>, <2>watch</2>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 43
+      "at": 44
     },
     "1335e8ca": {
       "source": "<0>signal</0>, <1>computed</1>, <2>effect</2>",
       "translation": "<0>signal</0>, <1>computed</1>, <2>effect</2>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 44
+      "at": 45
     },
     "0d33cf40": {
       "source": "Signals",
       "translation": "Signals",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 45
+      "at": 46
     },
     "0d061d79": {
       "source": "<0>onMounted</0>, <1>onUnmounted</1>",
       "translation": "<0>onMounted</0>, <1>onUnmounted</1>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 46
+      "at": 47
     },
     "e085af0f": {
       "source": "<0>afterHydrate</0>, <1>onDispose</1>",
       "translation": "<0>afterHydrate</0>, <1>onDispose</1>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 47
+      "at": 48
     },
     "b8b525ff": {
       "source": "Ciclo de vida",
       "translation": "Ciclo de vida",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 48
+      "at": 49
     },
     "04d327dd": {
       "source": "<0>provide</0> e <1>inject</1>",
       "translation": "<0>provide</0> e <1>inject</1>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 49
+      "at": 50
     },
     "d22e7798": {
       "source": "<0>provide</0> e <1>inject</1>, con una clase o un token",
       "translation": "<0>provide</0> e <1>inject</1>, con una clase o un token",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 50
+      "at": 51
     },
     "2cb16c98": {
       "source": "Dueños y subárboles",
       "translation": "Dueños y subárboles",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 51
+      "at": 52
     },
     "0a2c70b3": {
       "source": "Pinia",
       "translation": "Pinia",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 52
+      "at": 53
     },
     "f1c61f9a": {
       "source": "Un módulo que exporta signals",
       "translation": "Un módulo que exporta signals",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 53
+      "at": 54
     },
     "6be10128": {
       "source": "Compartir estado",
       "translation": "Compartir estado",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 54
+      "at": 55
     },
     "c598ac01": {
       "source": "<0>pages/blog/[slug].vue</0> de Nuxt",
       "translation": "<0>pages/blog/[slug].vue</0> de Nuxt",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 55
+      "at": 56
     },
     "ce561782": {
       "source": "src/routes/blog/[slug].fud",
       "translation": "src/routes/blog/[slug].fud",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 56
+      "at": 57
     },
     "aa12d96c": {
       "source": "Rutas por carpetas",
       "translation": "Rutas por carpetas",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 57
+      "at": 58
     },
     "21740ac0": {
       "source": "Vue Router",
       "translation": "Vue Router",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 58
+      "at": 59
     },
     "8142af5b": {
       "source": "Un <0><a href></0>, sin router en el navegador",
       "translation": "Un <0><a href></0>, sin router en el navegador",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 59
+      "at": 60
     },
     "148540a9": {
       "source": "Navegar",
       "translation": "Navegar",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 60
+      "at": 61
     },
     "593204c1": {
       "source": "<0>useFetch</0> y las rutas de servidor de Nuxt",
       "translation": "<0>useFetch</0> y las rutas de servidor de Nuxt",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 61
+      "at": 62
     },
     "86fe9e36": {
       "source": "El <0>.fudapi</0>: <1>load</1> y funciones de servidor",
       "translation": "El <0>.fudapi</0>: <1>load</1> y funciones de servidor",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 62
+      "at": 63
     },
     "291b4121": {
       "source": "El contrato <0>.fudapi</0>",
       "translation": "El contrato <0>.fudapi</0>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 63
+      "at": 64
     },
     "7b100467": {
       "source": "<0>v-model</0> y VeeValidate",
       "translation": "<0>v-model</0> y VeeValidate",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 64
+      "at": 65
     },
     "b3f7f9e3": {
       "source": "Un <0>form</0> en el <1>.fudapi</1>, y <2>control=@form.field</2>",
       "translation": "Un <0>form</0> en el <1>.fudapi</1>, y <2>control=@form.field</2>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 65
+      "at": 66
     },
     "55a067d8": {
       "source": "El formulario",
       "translation": "El formulario",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 66
+      "at": 67
     },
     "df2a2b9d": {
       "source": "vue-i18n",
       "translation": "vue-i18n",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 67
+      "at": 68
     },
     "5f4601ec": {
       "source": "Una compilación por idioma",
       "translation": "Una compilación por idioma",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 68
+      "at": 69
     },
     "0da1a76c": {
       "source": "Traducir una app",
       "translation": "Traducir una app",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 69
+      "at": 70
     },
     "9601fef2": {
       "source": "Vitest y Vue Test Utils",
       "translation": "Vitest y Vue Test Utils",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 70
+      "at": 71
     },
     "b2bf2c55": {
       "source": "<0>fudic test</0>, sobre Vitest, y <1>fudic spec</1>",
       "translation": "<0>fudic test</0>, sobre Vitest, y <1>fudic spec</1>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 71
+      "at": 72
     },
     "94078e9e": {
       "source": "Criterios",
       "translation": "Criterios",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 72
+      "at": 73
     },
     "8ea5dc43": {
       "source": "Vite",
       "translation": "Vite",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 73
+      "at": 74
     },
     "d7971cf3": {
       "source": "Vite, con el plugin de Fudic",
       "translation": "Vite, con el plugin de Fudic",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 74
+      "at": 75
     },
     "9c572a20": {
       "source": "El plugin de Vite",
       "translation": "El plugin de Vite",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 75
+      "at": 76
     },
     "4855972c": {
       "source": "<0>No hay <1>.value</1>.</0> Un signal se lee llamándolo, <2>count()</2>, y se escribe con <3>count.set(…)</3>, también en la plantilla.",
       "translation": "<0>No hay <1>.value</1>.</0> Un signal se lee llamándolo, <2>count()</2>, y se escribe con <3>count.set(…)</3>, también en la plantilla.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 76
+      "at": 77
     },
     "f396b746": {
       "source": "<0><1>scoped</1> pasa a ser shadow DOM.</0> Vue aísla el estilo añadiendo atributos a cada elemento. En Fudic lo aísla el navegador, y no hay <2>:deep()</2>. El estilo entra en un componente por las custom properties y por <3>::part()</3>. Lo explica <4>Lo que cruza la frontera</4>.",
       "translation": "<0><1>scoped</1> pasa a ser shadow DOM.</0> Vue aísla el estilo añadiendo atributos a cada elemento. En Fudic lo aísla el navegador, y no hay <2>:deep()</2>. El estilo entra en un componente por las custom properties y por <3>::part()</3>. Lo explica <4>Lo que cruza la frontera</4>.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 77
+      "at": 78
     },
     "b57ca6fd": {
       "source": "<0>La plantilla no llama a métodos.</0> En Fudic, una expresión admite una lista cerrada de operaciones, para que la misma vista se pueda pintar en un servidor de otro lenguaje. La lógica va en un <1>computed</1>. La lista está en <2>Lo que admite una expresión</2>.",
       "translation": "<0>La plantilla no llama a métodos.</0> En Fudic, una expresión admite una lista cerrada de operaciones, para que la misma vista se pueda pintar en un servidor de otro lenguaje. La lógica va en un <1>computed</1>. La lista está en <2>Lo que admite una expresión</2>.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 78
+      "at": 79
     },
     "a4ae6145": {
       "source": "<0>No se hidrata la página entera.</0> Cada componente se hidrata por su cuenta, en su primera interacción. Lo explica <1>Hidratación</1>.",
       "translation": "<0>No se hidrata la página entera.</0> Cada componente se hidrata por su cuenta, en su primera interacción. Lo explica <1>Hidratación</1>.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 79
+      "at": 80
     },
     "a2000ae8": {
       "source": "Un contador que empieza en el valor de una prop y avisa al pasar de diez. En Vue:",
       "translation": "Un contador que empieza en el valor de una prop y avisa al pasar de diez. En Vue:",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 80
+      "at": 81
     },
     "172e088a": {
       "source": "<script setup lang=\"ts\">\nimport '{' computed, ref '}' from \"vue\";\n\nconst '{' start = 0 '}' = defineProps<'{' start?: number '}'>();\nconst count = ref(start);\nconst many = computed(() => count.value >= 10);\n</script>\n\n<template>\n  <button type=\"button\" @click=\"count++\">+1</button>\n  <output>'{{' count '}}'</output>\n  <p v-if=\"many\">That is a lot.</p>\n</template>",
       "translation": "<script setup lang=\"ts\">\nimport '{' computed, ref '}' from \"vue\";\n\nconst '{' start = 0 '}' = defineProps<'{' start?: number '}'>();\nconst count = ref(start);\nconst many = computed(() => count.value >= 10);\n</script>\n\n<template>\n  <button type=\"button\" @click=\"count++\">+1</button>\n  <output>'{{' count '}}'</output>\n  <p v-if=\"many\">That is a lot.</p>\n</template>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 81
+      "at": 82
     },
     "fef2e8aa": {
       "source": "En Fudic:",
       "translation": "En Fudic:",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 82
+      "at": 83
     },
     "5cbaabfb": {
       "source": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
       "translation": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 83
+      "at": 84
     },
     "997b9412": {
       "source": "El <0><template></0> de Vue pasa a ser el tag del componente, que envuelve un <1><template shadowrootmode></1>. Se usa como <2><myapp-counter .start=10></2>.",
       "translation": "El <0><template></0> de Vue pasa a ser el tag del componente, que envuelve un <1><template shadowrootmode></1>. Se usa como <2><myapp-counter .start=10></2>.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 84
+      "at": 85
     },
     "bef18dc8": {
       "source": "El handler es una función del <0>@code</0>. Un <1>count++</1> en la plantilla no cabe, porque un signal se escribe con <2>set</2>.",
       "translation": "El handler es una función del <0>@code</0>. Un <1>count++</1> en la plantilla no cabe, porque un signal se escribe con <2>set</2>.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 85
+      "at": 86
     },
     "0df986c1": {
       "source": "El servidor envía el contador ya pintado, con su número. El código del botón llega cuando el contador entra en pantalla.",
       "translation": "El servidor envía el contador ya pintado, con su número. El código del botón llega cuando el contador entra en pantalla.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 86
+      "at": 87
     },
     "2b89abc4": {
       "source": "<0>Si tu app es una sola pantalla con mucho estado en el cliente</0>, como un editor que nunca cambia de página. El fuerte de Fudic son las páginas que llegan pintadas del servidor.",
       "translation": "<0>Si tu app es una sola pantalla con mucho estado en el cliente</0>, como un editor que nunca cambia de página. El fuerte de Fudic son las páginas que llegan pintadas del servidor.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 87
+      "at": 88
     },
     "424ca301": {
       "source": "<0>Si tu interfaz descansa en una librería de componentes de Vue</0>, como Vuetify. En Fudic tendrías que escribir esos componentes.",
       "translation": "<0>Si tu interfaz descansa en una librería de componentes de Vue</0>, como Vuetify. En Fudic tendrías que escribir esos componentes.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 88
+      "at": 89
     },
     "2ce615c8": {
       "source": "<0>Usar shadow DOM</0>: lo que hace el papel de <1>scoped</1>.",
       "translation": "<0>Usar shadow DOM</0>: lo que hace el papel de <1>scoped</1>.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 89
+      "at": 90
     },
     "9d63d0d1": {
       "source": "<0>Using templates and slots</0>: los slots del estándar, en los que se inspiran los de Vue.",
       "translation": "<0>Using templates and slots</0>: los slots del estándar, en los que se inspiran los de Vue.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 90
+      "at": 91
     },
     "3429a489": {
       "source": "<0><1>::part()</1></0>: dar estilo a un componente desde fuera, sin <2>:deep()</2>.",
       "translation": "<0><1>::part()</1></0>: dar estilo a un componente desde fuera, sin <2>:deep()</2>.",
       "where": "src/routes/docs/coming-from/vue.fud",
-      "at": 91
+      "at": 92
     }
   }
 }

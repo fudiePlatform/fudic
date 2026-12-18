@@ -3,20 +3,13 @@
 <link rel="component" href="@web/ui/ui-code.fud">
 <link rel="component" href="@web/ui/ui-toc.fud">
 
-@code {
-  import { t } from '@fudic/i18n';
-
-  // The card a shared link shows: Open Graph is not text HTML knows to translate.
-  const cardTitle = t("Idiomas y URLs · Fudic");
-  const cardDescription = t("Cada página vive bajo el prefijo de su idioma.");
-}
-
 <head>
   <title>Idiomas y URLs · Fudic</title>
   <meta name="description" content="Idiomas y URLs en Fudic: cada página vive bajo el prefijo de su idioma, / redirige según Accept-Language, los enlaces reciben el prefijo, y cada versión enlaza a las demás con hreflang.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content=@cardTitle>
-  <meta property="og:description" content=@cardDescription>
+  <meta property="og:title" content="Idiomas y URLs · Fudic">
+  <meta property="og:description" content="Cada página vive bajo el prefijo de su idioma.">
+  <meta property="og:url" content="https://fudic.dev/docs/i18n/urls">
   <meta property="og:site_name" content="Fudic">
 </head>
 

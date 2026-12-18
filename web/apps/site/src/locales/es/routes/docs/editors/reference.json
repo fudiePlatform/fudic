@@ -12,665 +12,671 @@
       "where": "src/routes/docs/editors/reference.fud",
       "at": 1
     },
+    "ea3ab420": {
+      "source": "La referencia de la extensión de Fudic para VS Code.",
+      "translation": "La referencia de la extensión de Fudic para VS Code.",
+      "where": "src/routes/docs/editors/reference.fud",
+      "at": 2
+    },
     "781ff8f3": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 2
+      "at": 3
     },
     "8b3b0a0c": {
       "source": "Snippets de <0>.fud</0>",
       "translation": "Snippets de <0>.fud</0>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 3
+      "at": 4
     },
     "3de99f7b": {
       "source": "Snippets de <0>.fudapi</0>",
       "translation": "Snippets de <0>.fudapi</0>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 4
+      "at": 5
     },
     "645007ee": {
       "source": "Snippets de <0>.fudspec</0>",
       "translation": "Snippets de <0>.fudspec</0>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 5
+      "at": 6
     },
     "7053f7f6": {
       "source": "Órdenes",
       "translation": "Órdenes",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 6
+      "at": 7
     },
     "d8431e6a": {
       "source": "Ajustes",
       "translation": "Ajustes",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 7
+      "at": 8
     },
     "3886e475": {
       "source": "Snippets, órdenes y ajustes",
       "translation": "Snippets, órdenes y ajustes",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 8
+      "at": 9
     },
     "b0d0d8e8": {
       "source": "Todo lo que añade la extensión de Fudic a VS Code. Cada snippet sale en el completado solo donde encaja: <0>@RenderBody</0> en un layout, <1>props</1> en un componente.",
       "translation": "Todo lo que añade la extensión de Fudic a VS Code. Cada snippet sale en el completado solo donde encaja: <0>@RenderBody</0> en un layout, <1>props</1> en un componente.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 9
+      "at": 10
     },
     "3a260d9f": {
       "source": "Snippet",
       "translation": "Snippet",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 10
+      "at": 11
     },
     "0dc21f72": {
       "source": "Escribe",
       "translation": "Escribe",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 11
+      "at": 12
     },
     "310faec5": {
       "source": "<0>component</0>, <1>route</1>, <2>layout</2>",
       "translation": "<0>component</0>, <1>route</1>, <2>layout</2>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 12
+      "at": 13
     },
     "c303a7fb": {
       "source": "El fichero entero, en un documento vacío.",
       "translation": "El fichero entero, en un documento vacío.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 13
+      "at": 14
     },
     "7b11a4c3": {
       "source": "<0>@if</0>, <1>@if else</1>, <2>@switch</2>",
       "translation": "<0>@if</0>, <1>@if else</1>, <2>@switch</2>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 14
+      "at": 15
     },
     "fdbd4024": {
       "source": "Una condición.",
       "translation": "Una condición.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 15
+      "at": 16
     },
     "82c1585b": {
       "source": "<0>@foreach</0>, <1>@for</1>, <2>@while</2>",
       "translation": "<0>@foreach</0>, <1>@for</1>, <2>@while</2>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 16
+      "at": 17
     },
     "411e5006": {
       "source": "Un bucle.",
       "translation": "Un bucle.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 17
+      "at": 18
     },
     "3adb5080": {
       "source": "@empty",
       "translation": "@empty",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 18
+      "at": 19
     },
     "73894fe4": {
       "source": "Lo que pinta el bucle cuando no da ninguna vuelta.",
       "translation": "Lo que pinta el bucle cuando no da ninguna vuelta.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 19
+      "at": 20
     },
     "395bc817": {
       "source": "<0>@await</0>, <1>@catch</1>",
       "translation": "<0>@await</0>, <1>@catch</1>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 20
+      "at": 21
     },
     "da929b20": {
       "source": "Una parte que se pinta cuando llega un campo <0>later</0>, y lo que se pinta si falla.",
       "translation": "Una parte que se pinta cuando llega un campo <0>later</0>, y lo que se pinta si falla.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 21
+      "at": 22
     },
     "d7ad86bc": {
       "source": "@code",
       "translation": "@code",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 22
+      "at": 23
     },
     "04eb6154": {
       "source": "El bloque de código, con lo que toca según sea componente, ruta o layout.",
       "translation": "El bloque de código, con lo que toca según sea componente, ruta o layout.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 23
+      "at": 24
     },
     "d7be4879": {
       "source": "props",
       "translation": "props",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 24
+      "at": 25
     },
     "67de8331": {
       "source": "El contrato de props de un componente, o las que un layout pide a sus rutas.",
       "translation": "El contrato de props de un componente, o las que un layout pide a sus rutas.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 25
+      "at": 26
     },
     "b66bbb74": {
       "source": "<0>link-component</0>, <1>link-snippet</1>, <2>link-layout</2>",
       "translation": "<0>link-component</0>, <1>link-snippet</1>, <2>link-layout</2>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 26
+      "at": 27
     },
     "efc5be81": {
       "source": "Un <0><link></0>, con el cursor en su <1>href</1> y la lista de ficheros abierta.",
       "translation": "Un <0><link></0>, con el cursor en su <1>href</1> y la lista de ficheros abierta.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 27
+      "at": 28
     },
     "9cc23c06": {
       "source": "@render",
       "translation": "@render",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 28
+      "at": 29
     },
     "dbeaf46c": {
       "source": "Pinta un snippet.",
       "translation": "Pinta un snippet.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 29
+      "at": 30
     },
     "bd4dd825": {
       "source": "@section",
       "translation": "@section",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 30
+      "at": 31
     },
     "511a5715": {
       "source": "Rellena un hueco del layout.",
       "translation": "Rellena un hueco del layout.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 31
+      "at": 32
     },
     "7059caa4": {
       "source": "<0>@RenderBody</0>, <1>@RenderHead</1>, <2>@RenderSection</2>",
       "translation": "<0>@RenderBody</0>, <1>@RenderHead</1>, <2>@RenderSection</2>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 32
+      "at": 33
     },
     "c9c297c7": {
       "source": "Los huecos de un layout: el cuerpo de la ruta, su parte del <0><head></0> y una sección.",
       "translation": "Los huecos de un layout: el cuerpo de la ruta, su parte del <0><head></0> y una sección.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 33
+      "at": 34
     },
     "57bc6aed": {
       "source": "<0>beforeHydrate</0>, <1>afterHydrate</1>",
       "translation": "<0>beforeHydrate</0>, <1>afterHydrate</1>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 34
+      "at": 35
     },
     "a13bf4d2": {
       "source": "Antes y después de adoptar lo que pintó el servidor.",
       "translation": "Antes y después de adoptar lo que pintó el servidor.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 35
+      "at": 36
     },
     "2767cef9": {
       "source": "<0>beforeCreate</0>, <1>afterCreate</1>",
       "translation": "<0>beforeCreate</0>, <1>afterCreate</1>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 36
+      "at": 37
     },
     "c917b767": {
       "source": "Antes y después de crearlo en el navegador. Solo en un componente.",
       "translation": "Antes y después de crearlo en el navegador. Solo en un componente.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 37
+      "at": 38
     },
     "4d0301d6": {
       "source": "onConnect",
       "translation": "onConnect",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 38
+      "at": 39
     },
     "03c5faaf": {
       "source": "Cada vez que entra en el documento, con el <0>return</0> de su limpieza.",
       "translation": "Cada vez que entra en el documento, con el <0>return</0> de su limpieza.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 39
+      "at": 40
     },
     "503b7b1b": {
       "source": "<0>onDisconnect</0>, <1>onDispose</1>",
       "translation": "<0>onDisconnect</0>, <1>onDispose</1>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 40
+      "at": 41
     },
     "bea30dcf": {
       "source": "Cada vez que sale del documento; una vez, al destruirse.",
       "translation": "Cada vez que sale del documento; una vez, al destruirse.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 41
+      "at": 42
     },
     "341f184f": {
       "source": "<0>get</0>, <1>post</1>, <2>put</2>, <3>patch</3>, <4>delete</4>",
       "translation": "<0>get</0>, <1>post</1>, <2>put</2>, <3>patch</3>, <4>delete</4>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 42
+      "at": 43
     },
     "6b2bb5f9": {
       "source": "Una función.",
       "translation": "Una función.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 43
+      "at": 44
     },
     "5c1ee729": {
       "source": "load",
       "translation": "load",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 44
+      "at": 45
     },
     "f847c47b": {
       "source": "Los datos de una página.",
       "translation": "Los datos de una página.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 45
+      "at": 46
     },
     "0dd100bb": {
       "source": "form",
       "translation": "form",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 46
+      "at": 47
     },
     "cef767ec": {
       "source": "Un formulario y sus reglas.",
       "translation": "Un formulario y sus reglas.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 47
+      "at": 48
     },
     "0c1b8724": {
       "source": "<0>type</0>, <1>enum</1>, <2>pattern</2>",
       "translation": "<0>type</0>, <1>enum</1>, <2>pattern</2>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 48
+      "at": 49
     },
     "d2dfb7ff": {
       "source": "Un tipo, un enum, un patrón con nombre.",
       "translation": "Un tipo, un enum, un patrón con nombre.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 49
+      "at": 50
     },
     "50cebd0f": {
       "source": "<0>rule</0>, <1>rule remote</1>",
       "translation": "<0>rule</0>, <1>rule remote</1>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 50
+      "at": 51
     },
     "7d15238a": {
       "source": "Una regla de validación; una que el navegador pregunta al servidor mientras escribes.",
       "translation": "Una regla de validación; una que el navegador pregunta al servidor mientras escribes.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 51
+      "at": 52
     },
     "7762888c": {
       "source": "<0>middleware</0>, <1>chain</1>, <2>use</2>",
       "translation": "<0>middleware</0>, <1>chain</1>, <2>use</2>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 52
+      "at": 53
     },
     "df4f46c6": {
       "source": "Un middleware; una cadena con los middlewares de todas las funciones de debajo; la línea que los ejecuta.",
       "translation": "Un middleware; una cadena con los middlewares de todas las funciones de debajo; la línea que los ejecuta.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 53
+      "at": 54
     },
     "9886f182": {
       "source": "pipe",
       "translation": "pipe",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 54
+      "at": 55
     },
     "c1307b45": {
       "source": "Un pipe.",
       "translation": "Un pipe.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 55
+      "at": 56
     },
     "ebfda8a7": {
       "source": "<0>fails</0>, <1>catches</1>, <2>invalidates</2>, <3>query</3>, <4>-></4>",
       "translation": "<0>fails</0>, <1>catches</1>, <2>invalidates</2>, <3>query</3>, <4>-></4>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 56
+      "at": 57
     },
     "521b2499": {
       "source": "Las cláusulas de una función.",
       "translation": "Las cláusulas de una función.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 57
+      "at": 58
     },
     "c2ba7600": {
       "source": "<0>summary</0>, <1>validate-on</1>",
       "translation": "<0>summary</0>, <1>validate-on</1>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 58
+      "at": 59
     },
     "b202fbb2": {
       "source": "Las cláusulas de un formulario.",
       "translation": "Las cláusulas de un formulario.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 59
+      "at": 60
     },
     "7d0df7c6": {
       "source": "<0>file argument</0>, <1>file field</1>",
       "translation": "<0>file argument</0>, <1>file field</1>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 60
+      "at": 61
     },
     "35d9a90f": {
       "source": "Un fichero, con sus reglas de tamaño y tipo.",
       "translation": "Un fichero, con sus reglas de tamaño y tipo.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 61
+      "at": 62
     },
     "781f1d89": {
       "source": "<0>component</0>, <1>page</1>, <2>flow</2>",
       "translation": "<0>component</0>, <1>page</1>, <2>flow</2>",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 62
+      "at": 63
     },
     "8fba212f": {
       "source": "La línea de cabecera. Propone la que toca según dónde esté el fichero.",
       "translation": "La línea de cabecera. Propone la que toca según dónde esté el fichero.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 63
+      "at": 64
     },
     "088f2077": {
       "source": "criterion",
       "translation": "criterion",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 64
+      "at": 65
     },
     "eec4c2b7": {
       "source": "Un criterio entero, con <0>given</0>, <1>when</1> y <2>then</2>.",
       "translation": "Un criterio entero, con <0>given</0>, <1>when</1> y <2>then</2>.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 65
+      "at": 66
     },
     "f08d9555": {
       "source": "Desde la paleta de órdenes, <0>Ctrl+Shift+P</0>:",
       "translation": "Desde la paleta de órdenes, <0>Ctrl+Shift+P</0>:",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 66
+      "at": 67
     },
     "84edfc6f": {
       "source": "Orden",
       "translation": "Orden",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 67
+      "at": 68
     },
     "44b0085d": {
       "source": "Qué hace",
       "translation": "Qué hace",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 68
+      "at": 69
     },
     "8dc72272": {
       "source": "<0>Fudic: Open Workbench</0> (<1>Ctrl+K V</1>)",
       "translation": "<0>Fudic: Open Workbench</0> (<1>Ctrl+K V</1>)",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 69
+      "at": 70
     },
     "8bbcaca6": {
       "source": "El workbench del <0>.fud</0> o el <1>.fudspec</1> abierto.",
       "translation": "El workbench del <0>.fud</0> o el <1>.fudspec</1> abierto.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 70
+      "at": 71
     },
     "6ef354f4": {
       "source": "Fudic: Format Document",
       "translation": "Fudic: Format Document",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 71
+      "at": 72
     },
     "538aa50b": {
       "source": "Formatea el fichero abierto.",
       "translation": "Formatea el fichero abierto.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 72
+      "at": 73
     },
     "71970bf7": {
       "source": "Fudic: Show API Types",
       "translation": "Fudic: Show API Types",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 73
+      "at": 74
     },
     "ace4412e": {
       "source": "Los tipos que genera el <0>.fudapi</0> abierto.",
       "translation": "Los tipos que genera el <0>.fudapi</0> abierto.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 74
+      "at": 75
     },
     "de0beeb5": {
       "source": "Fudic: Show API Server Module",
       "translation": "Fudic: Show API Server Module",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 75
+      "at": 76
     },
     "79aee806": {
       "source": "El módulo de servidor que genera.",
       "translation": "El módulo de servidor que genera.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 76
+      "at": 77
     },
     "2ba8f4ba": {
       "source": "Fudic: Show API Browser Module",
       "translation": "Fudic: Show API Browser Module",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 77
+      "at": 78
     },
     "da5e2101": {
       "source": "El módulo del navegador que genera.",
       "translation": "El módulo del navegador que genera.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 78
+      "at": 79
     },
     "ea2a6b6a": {
       "source": "Fudic: Regenerate API Types",
       "translation": "Fudic: Regenerate API Types",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 79
+      "at": 80
     },
     "d00a65dc": {
       "source": "Vuelve a escribir lo generado.",
       "translation": "Vuelve a escribir lo generado.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 80
+      "at": 81
     },
     "c1ebf633": {
       "source": "Fudic: Restart Language Server",
       "translation": "Fudic: Restart Language Server",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 81
+      "at": 82
     },
     "e8c45829": {
       "source": "Vuelve a leer los ajustes, el servidor y el TypeScript. Úsala tras instalar una dependencia o cambiar de rama.",
       "translation": "Vuelve a leer los ajustes, el servidor y el TypeScript. Úsala tras instalar una dependencia o cambiar de rama.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 82
+      "at": 83
     },
     "d5689240": {
       "source": "Fudic: Show Component Registry",
       "translation": "Fudic: Show Component Registry",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 83
+      "at": 84
     },
     "e541caf4": {
       "source": "Cada tag, su <0>href</0> y a qué fichero llega. Sirve para ver por qué un componente no se completa.",
       "translation": "Cada tag, su <0>href</0> y a qué fichero llega. Sirve para ver por qué un componente no se completa.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 84
+      "at": 85
     },
     "8c175165": {
       "source": "Fudic: Show Virtual Files",
       "translation": "Fudic: Show Virtual Files",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 85
+      "at": 86
     },
     "85edfe00": {
       "source": "Lo que el servidor le enseña a TypeScript. Para depurar.",
       "translation": "Lo que el servidor le enseña a TypeScript. Para depurar.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 86
+      "at": 87
     },
     "b1af1bf3": {
       "source": "Las cuatro de API también salen como enlaces en la primera línea del <0>.fudapi</0>.",
       "translation": "Las cuatro de API también salen como enlaces en la primera línea del <0>.fudapi</0>.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 87
+      "at": 88
     },
     "664d84bb": {
       "source": "Ajuste",
       "translation": "Ajuste",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 88
+      "at": 89
     },
     "bcadca11": {
       "source": "Por defecto",
       "translation": "Por defecto",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 89
+      "at": 90
     },
     "1a8eb64f": {
       "source": "fudic.templateDiagnostics",
       "translation": "fudic.templateDiagnostics",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 90
+      "at": 91
     },
     "00f7a636": {
       "source": "true",
       "translation": "true",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 91
+      "at": 92
     },
     "f828d2df": {
       "source": "Comprueba el markup contra sus tipos.",
       "translation": "Comprueba el markup contra sus tipos.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 92
+      "at": 93
     },
     "1f511b20": {
       "source": "fudic.format.enable",
       "translation": "fudic.format.enable",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 93
+      "at": 94
     },
     "253cb45b": {
       "source": "Deja que la extensión formatee los <0>.fud</0>.",
       "translation": "Deja que la extensión formatee los <0>.fud</0>.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 94
+      "at": 95
     },
     "0e83f425": {
       "source": "fudic.workbench.browser",
       "translation": "fudic.workbench.browser",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 95
+      "at": 96
     },
     "58c40841": {
       "source": "auto",
       "translation": "auto",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 96
+      "at": 97
     },
     "017702ad": {
       "source": "El navegador del workbench. <0>auto</0> prueba Chrome, después Edge y después el Chromium de Playwright.",
       "translation": "El navegador del workbench. <0>auto</0> prueba Chrome, después Edge y después el Chromium de Playwright.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 97
+      "at": 98
     },
     "2c56a76c": {
       "source": "fudic.workbench.workers",
       "translation": "fudic.workbench.workers",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 98
+      "at": 99
     },
     "e2bbf9e8": {
       "source": "Cuántos criterios ejecuta a la vez.",
       "translation": "Cuántos criterios ejecuta a la vez.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 99
+      "at": 100
     },
     "2776cb99": {
       "source": "fudic.workbench.node",
       "translation": "fudic.workbench.node",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 100
+      "at": 101
     },
     "82b1a954": {
       "source": "null",
       "translation": "null",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 101
+      "at": 102
     },
     "832556ab": {
       "source": "El Node que ejecuta el workbench. Vacío, el del <0>PATH</0>.",
       "translation": "El Node que ejecuta el workbench. Vacío, el del <0>PATH</0>.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 102
+      "at": 103
     },
     "fd25f891": {
       "source": "fudic.trace.server",
       "translation": "fudic.trace.server",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 103
+      "at": 104
     },
     "8d2846f0": {
       "source": "off",
       "translation": "off",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 104
+      "at": 105
     },
     "27c25d12": {
       "source": "Registra el tráfico con el language server.",
       "translation": "Registra el tráfico con el language server.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 105
+      "at": 106
     },
     "0a362cc6": {
       "source": "fudic.server.path",
       "translation": "fudic.server.path",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 106
+      "at": 107
     },
     "9cb974f7": {
       "source": "Usa otro language server en vez del que trae la extensión.",
       "translation": "Usa otro language server en vez del que trae la extensión.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 107
+      "at": 108
     },
     "7673b834": {
       "source": "fudic.exposeVirtualFiles",
       "translation": "fudic.exposeVirtualFiles",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 108
+      "at": 109
     },
     "c0313029": {
       "source": "false",
       "translation": "false",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 109
+      "at": 110
     },
     "3cf48489": {
       "source": "Enseña los ficheros virtuales que recibe TypeScript. Solo para depurar.",
       "translation": "Enseña los ficheros virtuales que recibe TypeScript. Solo para depurar.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 110
+      "at": 111
     },
     "d8d71b04": {
       "source": "Para los ficheros de Fudic, la extensión también deja puestos dos espacios de sangría y el formato al guardar.",
       "translation": "Para los ficheros de Fudic, la extensión también deja puestos dos espacios de sangría y el formato al guardar.",
       "where": "src/routes/docs/editors/reference.fud",
-      "at": 111
+      "at": 112
     }
   }
 }

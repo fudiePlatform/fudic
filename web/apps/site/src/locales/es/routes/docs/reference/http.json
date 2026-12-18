@@ -12,473 +12,479 @@
       "where": "src/routes/docs/reference/http.fud",
       "at": 1
     },
+    "4e9f7dbc": {
+      "source": "El ctx, los handlers, los middlewares, los errores y las cookies.",
+      "translation": "El ctx, los handlers, los middlewares, los errores y las cookies.",
+      "where": "src/routes/docs/reference/http.fud",
+      "at": 2
+    },
     "be807508": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 2
+      "at": 3
     },
     "d155cdde": {
       "source": "Los handlers",
       "translation": "Los handlers",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 3
+      "at": 4
     },
     "cd1eb3a2": {
       "source": "El <0>ctx</0>",
       "translation": "El <0>ctx</0>",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 4
+      "at": 5
     },
     "4f76fdeb": {
       "source": "Los middlewares",
       "translation": "Los middlewares",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 5
+      "at": 6
     },
     "94bc6576": {
       "source": "Llamar desde el navegador",
       "translation": "Llamar desde el navegador",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 6
+      "at": 7
     },
     "766797b8": {
       "source": "Los errores",
       "translation": "Los errores",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 7
+      "at": 8
     },
     "a5802c0e": {
       "source": "Las cookies",
       "translation": "Las cookies",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 8
+      "at": 9
     },
     "77223dc5": {
       "source": "Detalles",
       "translation": "Detalles",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 9
+      "at": 10
     },
     "5e104e36": {
       "source": "@fudic/http",
       "translation": "@fudic/http",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 10
+      "at": 11
     },
     "0d946dc5": {
       "source": "Lo que ve el código del servidor: el <0>ctx</0> de cada handler, los errores que se lanzan y las cookies. Las piezas que se implementan (<1>load</1>, cada función, cada middleware) llegan del módulo <2>fudic:<id></2> que genera su <3>.fudapi</3>. Guía: <4>Servidor y datos</4>.",
       "translation": "Lo que ve el código del servidor: el <0>ctx</0> de cada handler, los errores que se lanzan y las cookies. Las piezas que se implementan (<1>load</1>, cada función, cada middleware) llegan del módulo <2>fudic:<id></2> que genera su <3>.fudapi</3>. Guía: <4>Servidor y datos</4>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 11
+      "at": 12
     },
     "a51110e7": {
       "source": "import '{' notFound, redirect, setCookie '}' from \"@fudic/http\";",
       "translation": "import '{' notFound, redirect, setCookie '}' from \"@fudic/http\";",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 12
+      "at": 13
     },
     "5b6193fe": {
       "source": "Cada pieza del <0>.fudapi</0> se implementa con <1>.handle</1>, en un fichero de <2>src/server</2>. Implementarla dos veces, o fuera de esa carpeta, lanza un error. Una función sin handler responde <3>404</3>.",
       "translation": "Cada pieza del <0>.fudapi</0> se implementa con <1>.handle</1>, en un fichero de <2>src/server</2>. Implementarla dos veces, o fuera de esa carpeta, lanza un error. Una función sin handler responde <3>404</3>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 13
+      "at": 14
     },
     "089a7a39": {
       "source": "load.handle((ctx: LoadCtx) => LoadData | Promise<LoadData>)\npaths.handle(() => readonly string[] | Promise<readonly string[]>)\nlayout.handle((ctx, data) => LayoutProps | Promise<LayoutProps>)\nsave.handle((ctx: SaveCtx) => R | Promise<R>)",
       "translation": "load.handle((ctx: LoadCtx) => LoadData | Promise<LoadData>)\npaths.handle(() => readonly string[] | Promise<readonly string[]>)\nlayout.handle((ctx, data) => LayoutProps | Promise<LayoutProps>)\nsave.handle((ctx: SaveCtx) => R | Promise<R>)",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 14
+      "at": 15
     },
     "7454250b": {
       "source": "<0><1>load</1></0>: los datos de la página. Un campo <2>later</2> se devuelve como promesa. Guía: <3>Los datos de la página</3>.",
       "translation": "<0><1>load</1></0>: los datos de la página. Un campo <2>later</2> se devuelve como promesa. Guía: <3>Los datos de la página</3>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 15
+      "at": 16
     },
     "7760f706": {
       "source": "<0><1>paths</1></0>: los valores del parámetro que el build pinta como páginas.",
       "translation": "<0><1>paths</1></0>: los valores del parámetro que el build pinta como páginas.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 16
+      "at": 17
     },
     "8051ac23": {
       "source": "<0><1>layout</1></0>: las props del layout. Recibe lo que devolvió <2>load</2>; <3>undefined</3> si la ruta no tiene <4>load</4>; o la <5><6>ErrorPage</6></5> en <7>_error.fud</7>.",
       "translation": "<0><1>layout</1></0>: las props del layout. Recibe lo que devolvió <2>load</2>; <3>undefined</3> si la ruta no tiene <4>load</4>; o la <5><6>ErrorPage</6></5> en <7>_error.fud</7>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 17
+      "at": 18
     },
     "7e4d3970": {
       "source": "<0>Una función</0>: su <1>ctx.args</1> son los argumentos, <2>ctx.query</2> los de la query y, con <3>form</3>, <4>ctx.form</4> el formulario ya validado. Guía: <5>Funciones</5>.",
       "translation": "<0>Una función</0>: su <1>ctx.args</1> son los argumentos, <2>ctx.query</2> los de la query y, con <3>form</3>, <4>ctx.form</4> el formulario ya validado. Guía: <5>Funciones</5>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 18
+      "at": 19
     },
     "6a1c5607": {
       "source": "Por cada <0>fails</0>, el módulo exporta <1><Name>Fails</1>, con una función por código que devuelve el error:",
       "translation": "Por cada <0>fails</0>, el módulo exporta <1><Name>Fails</1>, con una función por código que devuelve el error:",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 19
+      "at": 20
     },
     "aeb63bd4": {
       "source": "import '{' save, SaveFails '}' from \"fudic:routes/users\";\n\nsave.handle(async (ctx) => '{'\n  if (ctx.args.id === ADA) throw SaveFails.protected();\n  await store(ctx.args);\n'}');",
       "translation": "import '{' save, SaveFails '}' from \"fudic:routes/users\";\n\nsave.handle(async (ctx) => '{'\n  if (ctx.args.id === ADA) throw SaveFails.protected();\n  await store(ctx.args);\n'}');",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 20
+      "at": 21
     },
     "c64a17ca": {
       "source": "Un middleware tiene una mitad para el servidor y otra para el navegador. <0>ServerContext</0> es lo que recibe cada handler y la mitad de servidor de cada middleware:",
       "translation": "Un middleware tiene una mitad para el servidor y otra para el navegador. <0>ServerContext</0> es lo que recibe cada handler y la mitad de servidor de cada middleware:",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 21
+      "at": 22
     },
     "affb6cb1": {
       "source": "<0><1>params</1></0>: los parámetros de la ruta. El tipo generado los nombra, <2>ctx.params.slug</2>.",
       "translation": "<0><1>params</1></0>: los parámetros de la ruta. El tipo generado los nombra, <2>ctx.params.slug</2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 22
+      "at": 23
     },
     "31f3443d": {
       "source": "<0><1>url</1></0>: la URL pedida, con su query string (<2><3>URL</3></2>).",
       "translation": "<0><1>url</1></0>: la URL pedida, con su query string (<2><3>URL</3></2>).",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 23
+      "at": 24
     },
     "0dc00d97": {
       "source": "<0><1>headers</1></0>: las cabeceras de la petición (<2><3>Headers</3></2>).",
       "translation": "<0><1>headers</1></0>: las cabeceras de la petición (<2><3>Headers</3></2>).",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 24
+      "at": 25
     },
     "ba1c822f": {
       "source": "<0><1>cookies</1></0>: las cookies de la petición, ya decodificadas, en un <2>ReadonlyMap</2>.",
       "translation": "<0><1>cookies</1></0>: las cookies de la petición, ya decodificadas, en un <2>ReadonlyMap</2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 25
+      "at": 26
     },
     "2735651b": {
       "source": "<0><1>response</1></0>: <2>'{' status, headers '}'</2> de la respuesta. <3>status</3> se puede escribir; las cabeceras que se añaden salen también si después se lanza un error.",
       "translation": "<0><1>response</1></0>: <2>'{' status, headers '}'</2> de la respuesta. <3>status</3> se puede escribir; las cabeceras que se añaden salen también si después se lanza un error.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 26
+      "at": 27
     },
     "d297fd50": {
       "source": "<0><1>signal</1></0>: se aborta cuando el navegador se va. En el build nunca se aborta.",
       "translation": "<0><1>signal</1></0>: se aborta cuando el navegador se va. En el build nunca se aborta.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 27
+      "at": 28
     },
     "55e48ed2": {
       "source": "<0><1>method</1></0>, <2><3>name</3></2> y <4><5>args</5></4>: el verbo, el nombre exportado (<6>save</6>, <7>load</7>) y los argumentos.",
       "translation": "<0><1>method</1></0>, <2><3>name</3></2> y <4><5>args</5></4>: el verbo, el nombre exportado (<6>save</6>, <7>load</7>) y los argumentos.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 28
+      "at": 29
     },
     "3770a6e0": {
       "source": "<0><1>side</1></0>: <2>\"server\"</2>.",
       "translation": "<0><1>side</1></0>: <2>\"server\"</2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 29
+      "at": 30
     },
     "8499c6be": {
       "source": "Leer la sesión hace privada la respuesta. Cualquier lectura de <0>ctx.cookies</0>, o de las cabeceras <1>cookie</1> o <2>authorization</2>, la envía con <3>Cache-Control: private, no-store</3>, salvo que el handler ponga su propia cabecera <4>Cache-Control</4>.",
       "translation": "Leer la sesión hace privada la respuesta. Cualquier lectura de <0>ctx.cookies</0>, o de las cabeceras <1>cookie</1> o <2>authorization</2>, la envía con <3>Cache-Control: private, no-store</3>, salvo que el handler ponga su propia cabecera <4>Cache-Control</4>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 30
+      "at": 31
     },
     "23f5ffb4": {
       "source": "<0>ClientContext</0> es el <1>ctx</1> de la mitad del navegador de un middleware. Tiene lo mismo, salvo <2>params</2>, <3>cookies</3> y <4>response</4>. Sus <5>headers</5> se pueden cambiar antes de enviar, y añade <6>catches</6>, con los status que la función deja a quien llama, y <7>base</7>, la de la app.",
       "translation": "<0>ClientContext</0> es el <1>ctx</1> de la mitad del navegador de un middleware. Tiene lo mismo, salvo <2>params</2>, <3>cookies</3> y <4>response</4>. Sus <5>headers</5> se pueden cambiar antes de enviar, y añade <6>catches</6>, con los status que la función deja a quien llama, y <7>base</7>, la de la app.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 31
+      "at": 32
     },
     "9014ecae": {
       "source": "Un middleware se declara en un <0>.fudapi</0> y cada mitad se implementa en su carpeta: <1>.server</1> en <2>src/server</2>, <3>.client</3> en <4>src/browser</4>. Guía: <5>Middlewares</5>.",
       "translation": "Un middleware se declara en un <0>.fudapi</0> y cada mitad se implementa en su carpeta: <1>.server</1> en <2>src/server</2>, <3>.client</3> en <4>src/browser</4>. Guía: <5>Middlewares</5>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 32
+      "at": 33
     },
     "723e227d": {
       "source": "import '{' log '}' from \"fudic:middlewares/log\";\n\nlog.server(async (ctx, next) => '{'\n  const start = performance.now();\n  try '{'\n    return await next(ctx);\n  '}' finally '{'\n    console.info(`$'{'ctx.method'}' $'{'ctx.name'}' $'{'Math.round(performance.now() - start)'}' ms`);\n  '}'\n'}');",
       "translation": "import '{' log '}' from \"fudic:middlewares/log\";\n\nlog.server(async (ctx, next) => '{'\n  const start = performance.now();\n  try '{'\n    return await next(ctx);\n  '}' finally '{'\n    console.info(`$'{'ctx.method'}' $'{'ctx.name'}' $'{'Math.round(performance.now() - start)'}' ms`);\n  '}'\n'}');",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 33
+      "at": 34
     },
     "5879848b": {
       "source": "<0><1>next(ctx)</1></0> llama al resto de la cadena y resuelve con lo que devolvió. Se puede llamar más de una vez.",
       "translation": "<0><1>next(ctx)</1></0> llama al resto de la cadena y resuelve con lo que devolvió. Se puede llamar más de una vez.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 34
+      "at": 35
     },
     "8314679d": {
       "source": "<0>Lo que declara <1>adds</1></0> se pasa en el <2>ctx</2>: <3>next(Object.assign(ctx, '{' user '}'))</3>. Los handlers que vienen después lo ven tipado.",
       "translation": "<0>Lo que declara <1>adds</1></0> se pasa en el <2>ctx</2>: <3>next(Object.assign(ctx, '{' user '}'))</3>. Los handlers que vienen después lo ven tipado.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 35
+      "at": 36
     },
     "920e5572": {
       "source": "<0>El tercer argumento</0> son los parámetros que le da cada <1>use</1>.",
       "translation": "<0>El tercer argumento</0> son los parámetros que le da cada <1>use</1>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 36
+      "at": 37
     },
     "8313be1d": {
       "source": "<0>Para tipar una mitad aparte</0>, el módulo exporta <1><Name>Server</1> y <2><Name>Client</2>.",
       "translation": "<0>Para tipar una mitad aparte</0>, el módulo exporta <1><Name>Server</1> y <2><Name>Client</2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 37
+      "at": 38
     },
     "fde33825": {
       "source": "En el navegador, una función del <0>.fudapi</0> es una función asíncrona, <1>ServerFunction</1>, con su verbo en <2>method</2>. Lo normal es pasarla a <3><4>task</4></3>.",
       "translation": "En el navegador, una función del <0>.fudapi</0> es una función asíncrona, <1>ServerFunction</1>, con su verbo en <2>method</2>. Lo normal es pasarla a <3><4>task</4></3>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 38
+      "at": 39
     },
     "8696c2a2": {
       "source": "save(args, options?: CallOptions): Promise<R>",
       "translation": "save(args, options?: CallOptions): Promise<R>",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 39
+      "at": 40
     },
     "c7b9d4c0": {
       "source": "<0><1>signal</1></0>: para cancelarla. No hay timeout.",
       "translation": "<0><1>signal</1></0>: para cancelarla. No hay timeout.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 40
+      "at": 41
     },
     "2d04d9e2": {
       "source": "<0><1>params</1></0>: los parámetros de la página, para una función de ruta. Por defecto, los de la página en la que está el navegador.",
       "translation": "<0><1>params</1></0>: los parámetros de la página, para una función de ruta. Por defecto, los de la página en la que está el navegador.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 41
+      "at": 42
     },
     "6bfd330d": {
       "source": "<0><1>onProgress</1></0>: recibe los bytes que se mueven, <2>'{' loaded, total, phase '}'</2>, y <3>null</3> al terminar.",
       "translation": "<0><1>onProgress</1></0>: recibe los bytes que se mueven, <2>'{' loaded, total, phase '}'</2>, y <3>null</3> al terminar.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 42
+      "at": 43
     },
     "fd28a397": {
       "source": "Una <0>get</0> tiene además <1>url(args?)</1>: la URL de la llamada, con la <2>base</2> y la firma, para un <3>href</3> o un <4>src</4>. Funciona también al pintar en el servidor. Guía: <5>Funciones</5>.",
       "translation": "Una <0>get</0> tiene además <1>url(args?)</1>: la URL de la llamada, con la <2>base</2> y la firma, para un <3>href</3> o un <4>src</4>. Funciona también al pintar en el servidor. Guía: <5>Funciones</5>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 43
+      "at": 44
     },
     "c092254b": {
       "source": "<img src=@avatar.url('{' id: p.id '}') alt=\"\">\n<a href=@exportCsv.url() download>Download</a>",
       "translation": "<img src=@avatar.url('{' id: p.id '}') alt=\"\">\n<a href=@exportCsv.url() download>Download</a>",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 44
+      "at": 45
     },
     "d9d1d894": {
       "source": "Lo que lanza un handler sale como un problema <0>RFC 9457</0> con su status. Cualquier otro error es un <1>500</1>, con su mensaje solo en desarrollo. Guía: <2>Funciones</2>.",
       "translation": "Lo que lanza un handler sale como un problema <0>RFC 9457</0> con su status. Cualquier otro error es un <1>500</1>, con su mensaje solo en desarrollo. Guía: <2>Funciones</2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 45
+      "at": 46
     },
     "9f2b9e1b": {
       "source": "<0>badRequest</0>, <1>unauthorized</1>, <2>forbidden</2>, <3>notFound</3> y <4>conflict</4>",
       "translation": "<0>badRequest</0>, <1>unauthorized</1>, <2>forbidden</2>, <3>notFound</3> y <4>conflict</4>",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 46
+      "at": 47
     },
     "27f12688": {
       "source": "notFound(detail?: string): HttpError",
       "translation": "notFound(detail?: string): HttpError",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 47
+      "at": 48
     },
     "904133b7": {
       "source": "Devuelven el error con su status: <0>400</0>, <1>401</1>, <2>403</2>, <3>404</3> y <4>409</4>. <5>detail</5> va al problema solo si se da.",
       "translation": "Devuelven el error con su status: <0>400</0>, <1>401</1>, <2>403</2>, <3>404</3> y <4>409</4>. <5>detail</5> va al problema solo si se da.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 48
+      "at": 49
     },
     "41bc1d39": {
       "source": "if (post === undefined) throw notFound(`no post \"$'{'ctx.params.slug'}'\"`);",
       "translation": "if (post === undefined) throw notFound(`no post \"$'{'ctx.params.slug'}'\"`);",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 49
+      "at": 50
     },
     "de2111f8": {
       "source": "redirect",
       "translation": "redirect",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 50
+      "at": 51
     },
     "edff7d1f": {
       "source": "redirect(location: string, status: 301 | 302 | 303 | 307 | 308 = 303): Redirect",
       "translation": "redirect(location: string, status: 301 | 302 | 303 | 307 | 308 = 303): Redirect",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 51
+      "at": 52
     },
     "ed6bceee": {
       "source": "Desde <0>load</0> o <1>layout</1>, es una redirección de verdad, con <2>Location</2>. Lanzada desde una función, la redirección viaja en el problema y la sigue el middleware <3>error-pages</3>. Sin ese middleware, quien llama recibe el <4>Redirect</4>. Las cookies puestas antes salen con la redirección.",
       "translation": "Desde <0>load</0> o <1>layout</1>, es una redirección de verdad, con <2>Location</2>. Lanzada desde una función, la redirección viaja en el problema y la sigue el middleware <3>error-pages</3>. Sin ese middleware, quien llama recibe el <4>Redirect</4>. Las cookies puestas antes salen con la redirección.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 52
+      "at": 53
     },
     "aedbf463": {
       "source": "<0>HttpError</0>, <1>ValidationError</1> y <2>Redirect</2>",
       "translation": "<0>HttpError</0>, <1>ValidationError</1> y <2>Redirect</2>",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 53
+      "at": 54
     },
     "3a09484f": {
       "source": "<0><1>new HttpError(problem)</1></0>: <2>status</2>, <3>problem</3> y <4>message</4>, que es el <5>detail</5> o el <6>title</6>. En el navegador llega la misma clase.",
       "translation": "<0><1>new HttpError(problem)</1></0>: <2>status</2>, <3>problem</3> y <4>message</4>, que es el <5>detail</5> o el <6>title</6>. En el navegador llega la misma clase.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 54
+      "at": 55
     },
     "bb8052e0": {
       "source": "<0><1>ValidationError</1></0>: un <2>422</2> con <3>errors</3> por campo y <4>summary</4>. Lo lanza el navegador antes de enviar un formulario que no valida, y el servidor si su copia no valida.",
       "translation": "<0><1>ValidationError</1></0>: un <2>422</2> con <3>errors</3> por campo y <4>summary</4>. Lo lanza el navegador antes de enviar un formulario que no valida, y el servidor si su copia no valida.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 55
+      "at": 56
     },
     "8350d8e1": {
       "source": "<0><1>Redirect</1></0>: añade <2>location</2>.",
       "translation": "<0><1>Redirect</1></0>: añade <2>location</2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 56
+      "at": 57
     },
     "da69af72": {
       "source": "Problem",
       "translation": "Problem",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 57
+      "at": 58
     },
     "9e5cb68d": {
       "source": "interface Problem '{'\n  status: number;\n  title: string;\n  detail?: string;\n  code?: string;               // a fails code, sent in the fud-code header\n  errors?: ErrorMap | null;\n  summary?: Errors | null;\n  location?: string;\n'}'",
       "translation": "interface Problem '{'\n  status: number;\n  title: string;\n  detail?: string;\n  code?: string;               // a fails code, sent in the fud-code header\n  errors?: ErrorMap | null;\n  summary?: Errors | null;\n  location?: string;\n'}'",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 58
+      "at": 59
     },
     "8a628306": {
       "source": "ErrorPage",
       "translation": "ErrorPage",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 59
+      "at": 60
     },
     "9e9c158e": {
       "source": "Los <0>data</0> de <1>_error.fud</1>. Guía: <2>La página de error</2>.",
       "translation": "Los <0>data</0> de <1>_error.fud</1>. Guía: <2>La página de error</2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 60
+      "at": 61
     },
     "ae6fc084": {
       "source": "<0><1>status</1></0> y <2><3>title</3></2>.",
       "translation": "<0><1>status</1></0> y <2><3>title</3></2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 61
+      "at": 62
     },
     "d7266b24": {
       "source": "<0><1>detail</1></0>: solo si el error se lanzó en la misma petición que pinta la página. Nunca se lee de la URL.",
       "translation": "<0><1>detail</1></0>: solo si el error se lanzó en la misma petición que pinta la página. Nunca se lee de la URL.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 62
+      "at": 63
     },
     "109b63c3": {
       "source": "<0><1>path</1></0>: la ruta pedida, sin el origen ni la <2>base</2>.",
       "translation": "<0><1>path</1></0>: la ruta pedida, sin el origen ni la <2>base</2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 63
+      "at": 64
     },
     "8ffa3a84": {
       "source": "<0><1>back</1></0>: de dónde venía, si es de la misma app.",
       "translation": "<0><1>back</1></0>: de dónde venía, si es de la misma app.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 64
+      "at": 65
     },
     "7cdadcdf": {
       "source": "<0><1>home</1></0>: la <2>base</2> de la app.",
       "translation": "<0><1>home</1></0>: la <2>base</2> de la app.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 65
+      "at": 66
     },
     "e25bd47b": {
       "source": "setCookie(ctx: ServerContext, name: string, value: string, options?: CookieOptions): void\ndeleteCookie(ctx: ServerContext, name: string, options?: '{' path?; domain?; secure? '}'): void",
       "translation": "setCookie(ctx: ServerContext, name: string, value: string, options?: CookieOptions): void\ndeleteCookie(ctx: ServerContext, name: string, options?: '{' path?; domain?; secure? '}'): void",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 66
+      "at": 67
     },
     "0a37e0d8": {
       "source": "<0>setCookie</0> añade un <1>Set-Cookie</1> a la respuesta, con el valor codificado. <2>deleteCookie</2> la borra: <3>path</3> y <4>domain</4> tienen que coincidir con los de la cookie. Guía: <5>La sesión</5>.",
       "translation": "<0>setCookie</0> añade un <1>Set-Cookie</1> a la respuesta, con el valor codificado. <2>deleteCookie</2> la borra: <3>path</3> y <4>domain</4> tienen que coincidir con los de la cookie. Guía: <5>La sesión</5>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 67
+      "at": 68
     },
     "6257cd33": {
       "source": "CookieOptions",
       "translation": "CookieOptions",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 68
+      "at": 69
     },
     "08adb98f": {
       "source": "<0><1>httpOnly</1></0>: por defecto, <2>true</2>.",
       "translation": "<0><1>httpOnly</1></0>: por defecto, <2>true</2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 69
+      "at": 70
     },
     "1424138d": {
       "source": "<0><1>sameSite</1></0>: <2>\"strict\"</2>, <3>\"lax\"</3> o <4>\"none\"</4>. Por defecto, <5>\"lax\"</5>.",
       "translation": "<0><1>sameSite</1></0>: <2>\"strict\"</2>, <3>\"lax\"</3> o <4>\"none\"</4>. Por defecto, <5>\"lax\"</5>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 70
+      "at": 71
     },
     "2152c3b9": {
       "source": "<0><1>secure</1></0>: por defecto, lo que diga el servidor (<2><3>secureCookies</3></2>). Siempre <4>true</4> con un nombre <5>__Host-</5> o <6>__Secure-</6>.",
       "translation": "<0><1>secure</1></0>: por defecto, lo que diga el servidor (<2><3>secureCookies</3></2>). Siempre <4>true</4> con un nombre <5>__Host-</5> o <6>__Secure-</6>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 71
+      "at": 72
     },
     "8c6a466c": {
       "source": "<0><1>path</1></0>: por defecto, <2>\"/\"</2>.",
       "translation": "<0><1>path</1></0>: por defecto, <2>\"/\"</2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 72
+      "at": 73
     },
     "247b06c5": {
       "source": "<0><1>maxAge</1></0> en segundos, o <2><3>expires</3></2>. Sin ninguno, dura lo que la sesión del navegador.",
       "translation": "<0><1>maxAge</1></0> en segundos, o <2><3>expires</3></2>. Sin ninguno, dura lo que la sesión del navegador.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 73
+      "at": 74
     },
     "f4d0aea2": {
       "source": "<0><1>domain</1></0>: sin él, solo este host.",
       "translation": "<0><1>domain</1></0>: sin él, solo este host.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 74
+      "at": 75
     },
     "45d91f91": {
       "source": "<0><1>partitioned</1></0>: por defecto, <2>false</2>.",
       "translation": "<0><1>partitioned</1></0>: por defecto, <2>false</2>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 75
+      "at": 76
     },
     "95ce9cf5": {
       "source": "Lanza un <0>TypeError</0> en tres casos: un nombre que no vale; <1>sameSite: \"none\"</1> o <2>partitioned</2> sin <3>secure</3>; y un nombre <4>__Host-</4> con <5>domain</5> o con un <6>path</6> distinto de <7>/</7>.",
       "translation": "Lanza un <0>TypeError</0> en tres casos: un nombre que no vale; <1>sameSite: \"none\"</1> o <2>partitioned</2> sin <3>secure</3>; y un nombre <4>__Host-</4> con <5>domain</5> o con un <6>path</6> distinto de <7>/</7>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 76
+      "at": 77
     },
     "be2763ab": {
       "source": "<0><1>serializeCookie</1></0> da el texto del <2>Set-Cookie</2> sin <3>ctx</3>.",
       "translation": "<0><1>serializeCookie</1></0> da el texto del <2>Set-Cookie</2> sin <3>ctx</3>.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 77
+      "at": 78
     },
     "80cebb6c": {
       "source": "<0><1>ErrorRoutes</1></0> es el tipo de <2>routes</2> en <3>use error-pages</3>: de status a ruta.",
       "translation": "<0><1>ErrorRoutes</1></0> es el tipo de <2>routes</2> en <3>use error-pages</3>: de status a ruta.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 78
+      "at": 79
     },
     "2f6f4dea": {
       "source": "<0>Los subpaths</0> <1>@fudic/http/contract</1>, <2>/server</2>, <3>/client</3> y <4>/wire</4> los usan el código generado, el plugin y los adaptadores.",
       "translation": "<0>Los subpaths</0> <1>@fudic/http/contract</1>, <2>/server</2>, <3>/client</3> y <4>/wire</4> los usan el código generado, el plugin y los adaptadores.",
       "where": "src/routes/docs/reference/http.fud",
-      "at": 79
+      "at": 80
     }
   }
 }

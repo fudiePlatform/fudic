@@ -4,7 +4,7 @@
       "source": "En una app sin Service Worker, las páginas <0>sw</0> las pinta el servidor en cada petición, como <1>ssr</1>. Así funcionan sin tocarlas. Esta web no tiene Service Worker.",
       "translation": "En una app sin Service Worker, las páginas <0>sw</0> las pinta el servidor en cada petición, como <1>ssr</1>. Así funcionan sin tocarlas. Esta web no tiene Service Worker.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 31
+      "at": 32
     },
     "81c2a1cb": {
       "source": "Cuándo se pinta: los modos · Fudic",
@@ -18,299 +18,305 @@
       "where": "src/routes/docs/routing/rendering.fud",
       "at": 1
     },
+    "d179e410": {
+      "source": "ssg, ssr y sw: dónde y cuándo se pinta cada página de Fudic.",
+      "translation": "ssg, ssr y sw: dónde y cuándo se pinta cada página de Fudic.",
+      "where": "src/routes/docs/routing/rendering.fud",
+      "at": 2
+    },
     "a8af377d": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 2
+      "at": 3
     },
     "58b94783": {
       "source": "Tres modos",
       "translation": "Tres modos",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 3
+      "at": 4
     },
     "66fe8adc": {
       "source": "ssg: en el build",
       "translation": "ssg: en el build",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 4
+      "at": 5
     },
     "2a9dc6ea": {
       "source": "ssr: en cada petición",
       "translation": "ssr: en cada petición",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 5
+      "at": 6
     },
     "f73930fc": {
       "source": "sw: en el navegador",
       "translation": "sw: en el navegador",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 6
+      "at": 7
     },
     "03bc65e5": {
       "source": "Si no se declara",
       "translation": "Si no se declara",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 7
+      "at": 8
     },
     "ba64fbf5": {
       "source": "Cuál elegir",
       "translation": "Cuál elegir",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 8
+      "at": 9
     },
     "66da54ab": {
       "source": "La línea de load, entera",
       "translation": "La línea de load, entera",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 9
+      "at": 10
     },
     "eaf1a92f": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 10
+      "at": 11
     },
     "7f4f1bf0": {
       "source": "Cuándo se pinta: los modos",
       "translation": "Cuándo se pinta: los modos",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 11
+      "at": 12
     },
     "5b6c39d4": {
       "source": "Toda página de Fudic llega al navegador ya pintada. Lo que cambia es quién la pinta y cuándo, y eso es su <0>modo</0>.",
       "translation": "Toda página de Fudic llega al navegador ya pintada. Lo que cambia es quién la pinta y cuándo, y eso es su <0>modo</0>.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 12
+      "at": 13
     },
     "2d32a485": {
       "source": "El modo se declara en la línea de <0>load</0> de su <1>.fudapi</1>:",
       "translation": "El modo se declara en la línea de <0>load</0> de su <1>.fudapi</1>:",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 13
+      "at": 14
     },
     "18de9432": {
       "source": "load ssr\n  users  Person[]",
       "translation": "load ssr\n  users  Person[]",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 14
+      "at": 15
     },
     "3a4f2325": {
       "source": "<0><1>ssg</1></0>: la pinta el build, una vez. Para lo que es igual para todos.",
       "translation": "<0><1>ssg</1></0>: la pinta el build, una vez. Para lo que es igual para todos.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 15
+      "at": 16
     },
     "a102ee48": {
       "source": "<0><1>ssr</1></0>: la pinta el servidor, en cada petición. Para lo que depende de quién la pide.",
       "translation": "<0><1>ssr</1></0>: la pinta el servidor, en cada petición. Para lo que depende de quién la pide.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 16
+      "at": 17
     },
     "1ccbf371": {
       "source": "<0><1>sw</1></0>: la pinta el Service Worker, en el navegador. Para lo que cambia, pero no a cada segundo.",
       "translation": "<0><1>sw</1></0>: la pinta el Service Worker, en el navegador. Para lo que cambia, pero no a cada segundo.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 17
+      "at": 18
     },
     "6a17feae": {
       "source": "<0>ssg</0>: en el build",
       "translation": "<0>ssg</0>: en el build",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 18
+      "at": 19
     },
     "8c0faf88": {
       "source": "El build ejecuta <0>load</0>, pinta la página y la guarda en un fichero, que el servidor envía tal cual. Es lo más rápido. Los datos son los del momento del build, así que una página que <1>lee la sesión</1> no puede ser <2>ssg</2> (<3><4>FUD1300</4></3>).",
       "translation": "El build ejecuta <0>load</0>, pinta la página y la guarda en un fichero, que el servidor envía tal cual. Es lo más rápido. Los datos son los del momento del build, así que una página que <1>lee la sesión</1> no puede ser <2>ssg</2> (<3><4>FUD1300</4></3>).",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 19
+      "at": 20
     },
     "a90d2c28": {
       "source": "Todas las páginas de esta documentación son <0>ssg</0>.",
       "translation": "Todas las páginas de esta documentación son <0>ssg</0>.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 20
+      "at": 21
     },
     "1d3fff53": {
       "source": "<0>ssr</0>: en cada petición",
       "translation": "<0>ssr</0>: en cada petición",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 21
+      "at": 22
     },
     "8f9ba658": {
       "source": "El servidor ejecuta <0>load</0> y pinta la página cada vez que alguien la pide. Es el modo de una página con sesión, con permisos o que enseña la hora.",
       "translation": "El servidor ejecuta <0>load</0> y pinta la página cada vez que alguien la pide. Es el modo de una página con sesión, con permisos o que enseña la hora.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 22
+      "at": 23
     },
     "f94fb8eb": {
       "source": "Sale en streaming: el principio llega en cuanto está, y los campos <0>later</0> después (<1><2>@await</2></1>). Mientras, el navegador ya descarga el CSS y el JavaScript (<3>Early hints</3>).",
       "translation": "Sale en streaming: el principio llega en cuanto está, y los campos <0>later</0> después (<1><2>@await</2></1>). Mientras, el navegador ya descarga el CSS y el JavaScript (<3>Early hints</3>).",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 23
+      "at": 24
     },
     "ac9c08b3": {
       "source": "<0>sw</0>: en el navegador",
       "translation": "<0>sw</0>: en el navegador",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 24
+      "at": 25
     },
     "c1edbc28": {
       "source": "Un <0>Service Worker</0> es un script estándar que se coloca entre la página y la red. Con <1>sw</1>, el de Fudic pinta la página en el navegador, con el mismo código que el servidor:",
       "translation": "Un <0>Service Worker</0> es un script estándar que se coloca entre la página y la red. Con <1>sw</1>, el de Fudic pinta la página en el navegador, con el mismo código que el servidor:",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 25
+      "at": 26
     },
     "2508c66a": {
       "source": "La primera visita la pinta el servidor, y el Service Worker se guarda el código de la página.",
       "translation": "La primera visita la pinta el servidor, y el Service Worker se guarda el código de la página.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 26
+      "at": 27
     },
     "209ac90b": {
       "source": "Después, el Service Worker pide los datos al servidor (que ejecuta <0>load</0>), los guarda y pinta él la página.",
       "translation": "Después, el Service Worker pide los datos al servidor (que ejecuta <0>load</0>), los guarda y pinta él la página.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 27
+      "at": 28
     },
     "9cd1e6cd": {
       "source": "Con los datos guardados, la página se pinta sin red, incluso sin conexión.",
       "translation": "Con los datos guardados, la página se pinta sin red, incluso sin conexión.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 28
+      "at": 29
     },
     "a8468099": {
       "source": "load sw ttl 5m cache-first\n  posts  Post[]",
       "translation": "load sw ttl 5m cache-first\n  posts  Post[]",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 29
+      "at": 30
     },
     "6961c299": {
       "source": "<0>ttl 5m cache-first</0> dice cuánto valen los datos guardados y cómo se usan (<1>Service Worker</1>). El Service Worker nunca ejecuta <2>load</2>, y nunca guarda una respuesta privada, como la que lee la sesión.",
       "translation": "<0>ttl 5m cache-first</0> dice cuánto valen los datos guardados y cómo se usan (<1>Service Worker</1>). El Service Worker nunca ejecuta <2>load</2>, y nunca guarda una respuesta privada, como la que lee la sesión.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 30
+      "at": 31
     },
     "25dc7f8e": {
       "source": "Sin parámetros y sin <0>load</0>: <1>ssg</1>.",
       "translation": "Sin parámetros y sin <0>load</0>: <1>ssg</1>.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 32
+      "at": 33
     },
     "631edaa6": {
       "source": "Con parámetros y con <0>paths</0>: <1>ssg</1>, una página por valor.",
       "translation": "Con parámetros y con <0>paths</0>: <1>ssg</1>, una página por valor.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 33
+      "at": 34
     },
     "554286d5": {
       "source": "En el resto de casos: <0>sw</0>.",
       "translation": "En el resto de casos: <0>sw</0>.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 34
+      "at": 35
     },
     "f3596cab": {
       "source": "<0>ssr</0> nunca se deduce: quien escribe una página con sesión lo sabe, y es mejor que lo diga.",
       "translation": "<0>ssr</0> nunca se deduce: quien escribe una página con sesión lo sabe, y es mejor que lo diga.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 35
+      "at": 36
     },
     "52ad55a1": {
       "source": "Con <0>paths</0> (<1>Los datos de la página</1>), el build escribe un HTML por cada valor. Un valor que <2>paths</2> no devolvió, como el de un artículo publicado después, se pinta cuando alguien lo pide.",
       "translation": "Con <0>paths</0> (<1>Los datos de la página</1>), el build escribe un HTML por cada valor. Un valor que <2>paths</2> no devolvió, como el de un artículo publicado después, se pinta cuando alguien lo pide.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 36
+      "at": 37
     },
     "2e453cb9": {
       "source": "La página",
       "translation": "La página",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 37
+      "at": 38
     },
     "662ab0f8": {
       "source": "Modo",
       "translation": "Modo",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 38
+      "at": 39
     },
     "22c97947": {
       "source": "Documentación, una landing, un aviso legal",
       "translation": "Documentación, una landing, un aviso legal",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 39
+      "at": 40
     },
     "3bb14018": {
       "source": "<0>ssg</0>, sin declarar nada",
       "translation": "<0>ssg</0>, sin declarar nada",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 40
+      "at": 41
     },
     "eabacda5": {
       "source": "Un blog, con una página por artículo",
       "translation": "Un blog, con una página por artículo",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 41
+      "at": 42
     },
     "89b6caea": {
       "source": "<0>ssg</0> con <1>paths</1>",
       "translation": "<0>ssg</0> con <1>paths</1>",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 42
+      "at": 43
     },
     "53cbd475": {
       "source": "Un listado que cambia cada pocos minutos",
       "translation": "Un listado que cambia cada pocos minutos",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 43
+      "at": 44
     },
     "8c27f35c": {
       "source": "<0>sw</0> con un <1>ttl</1>",
       "translation": "<0>sw</0> con un <1>ttl</1>",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 44
+      "at": 45
     },
     "726e4320": {
       "source": "La cuenta del usuario, un panel con permisos",
       "translation": "La cuenta del usuario, un panel con permisos",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 45
+      "at": 46
     },
     "d2004929": {
       "source": "ssr",
       "translation": "ssr",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 46
+      "at": 47
     },
     "93faf34f": {
       "source": "La línea de <0>load</0>, entera",
       "translation": "La línea de <0>load</0>, entera",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 47
+      "at": 48
     },
     "834d076f": {
       "source": "load [ssg|ssr|sw] [ttl <duration>] [<policy>] [page never|persist] [buffer <bytes>]",
       "translation": "load [ssg|ssr|sw] [ttl <duration>] [<policy>] [page never|persist] [buffer <bytes>]",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 48
+      "at": 49
     },
     "9d3c5306": {
       "source": "<0>ttl</0>, la política y <1>page</1> son del <2>Service Worker</2>. <3>buffer</3> es cuántos bytes junta el streaming antes de enviarlos.",
       "translation": "<0>ttl</0>, la política y <1>page</1> son del <2>Service Worker</2>. <3>buffer</3> es cuántos bytes junta el streaming antes de enviarlos.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 49
+      "at": 50
     },
     "6329e4a8": {
       "source": "<0>Service Worker API</0>: lo que pinta una página <1>sw</1>.",
       "translation": "<0>Service Worker API</0>: lo que pinta una página <1>sw</1>.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 50
+      "at": 51
     },
     "e78131d4": {
       "source": "<0><1>Cache-Control</1></0>: por qué una respuesta privada no se guarda.",
       "translation": "<0><1>Cache-Control</1></0>: por qué una respuesta privada no se guarda.",
       "where": "src/routes/docs/routing/rendering.fud",
-      "at": 51
+      "at": 52
     }
   }
 }

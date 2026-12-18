@@ -6,15 +6,15 @@
       "where": "src/routes/docs/i18n/urls.fud",
       "at": 0
     },
-    "27ffc964": {
-      "source": "Cada página vive bajo el prefijo de su idioma.",
-      "translation": "Every page lives under the prefix of its language.",
-      "where": "src/routes/docs/i18n/urls.fud",
-      "at": 1
-    },
     "bc5027df": {
       "source": "Idiomas y URLs en Fudic: cada página vive bajo el prefijo de su idioma, / redirige según Accept-Language, los enlaces reciben el prefijo, y cada versión enlaza a las demás con hreflang.",
       "translation": "Languages and URLs in Fudic: every page lives under the prefix of its language, / redirects by Accept-Language, links get the prefix, and every version links to the others with hreflang.",
+      "where": "src/routes/docs/i18n/urls.fud",
+      "at": 1
+    },
+    "27ffc964": {
+      "source": "Cada página vive bajo el prefijo de su idioma.",
+      "translation": "Every page lives under the prefix of its language.",
       "where": "src/routes/docs/i18n/urls.fud",
       "at": 2
     },

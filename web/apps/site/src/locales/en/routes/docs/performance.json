@@ -10,185 +10,190 @@
       "where": "src/routes/docs/performance.fud",
       "at": 1
     },
+    "16687a57": {
+      "source": "Una página de Fudic es HTML y CSS; el JavaScript llega solo donde algo se toca.",
+      "where": "src/routes/docs/performance.fud",
+      "at": 2
+    },
     "01e4440d": {
       "source": "En esta página",
       "where": "src/routes/docs/performance.fud",
-      "at": 2
+      "at": 3
     },
     "0b4809b3": {
       "source": "Lo que descarga esta página",
       "where": "src/routes/docs/performance.fud",
-      "at": 3
+      "at": 4
     },
     "7dbf8b5d": {
       "source": "El primer byte, cuanto antes",
       "where": "src/routes/docs/performance.fud",
-      "at": 4
+      "at": 5
     },
     "11d37dcf": {
       "source": "HTML primero",
       "where": "src/routes/docs/performance.fud",
-      "at": 5
+      "at": 6
     },
     "18c84c42": {
       "source": "JavaScript solo donde se toca",
       "where": "src/routes/docs/performance.fud",
-      "at": 6
+      "at": 7
     },
     "71363bd0": {
       "source": "El CSS justo",
       "where": "src/routes/docs/performance.fud",
-      "at": 7
+      "at": 8
     },
     "12635a04": {
       "source": "Antes de que llegue el HTML",
       "where": "src/routes/docs/performance.fud",
-      "at": 8
+      "at": 9
     },
     "7d23d119": {
       "source": "El runtime, en piezas",
       "where": "src/routes/docs/performance.fud",
-      "at": 9
+      "at": 10
     },
     "1950e6d3": {
       "source": "El estándar, en MDN",
       "where": "src/routes/docs/performance.fud",
-      "at": 10
+      "at": 11
     },
     "4a63e608": {
       "source": "Qué la hace rápida",
       "where": "src/routes/docs/performance.fud",
-      "at": 11
+      "at": 12
     },
     "0e996f30": {
       "source": "Una página de Fudic es HTML y CSS estándar, y el JavaScript llega solo donde algo se toca. La rapidez no sale de optimizar después, sino de lo que la página no tiene que descargar ni ejecutar.",
       "where": "src/routes/docs/performance.fud",
-      "at": 12
+      "at": 13
     },
     "1a13e9df": {
       "source": "La página que estás leyendo, comprimida:",
       "where": "src/routes/docs/performance.fud",
-      "at": 13
+      "at": 14
     },
     "7341c8d8": {
       "source": "<0>HTML</0>: 8 KB, con todo el texto y los componentes ya pintados.",
       "where": "src/routes/docs/performance.fud",
-      "at": 14
+      "at": 15
     },
     "0c2cd839": {
       "source": "<0>CSS</0>: 3 KB, en dos hojas.",
       "where": "src/routes/docs/performance.fud",
-      "at": 15
+      "at": 16
     },
     "44b3c8e2": {
       "source": "<0>Una fuente</0>: 23 KB, recortada a los caracteres que usa el sitio.",
       "where": "src/routes/docs/performance.fud",
-      "at": 16
+      "at": 17
     },
     "4e8761ee": {
       "source": "<0>JavaScript</0>: 12 KB, para un solo componente, el índice lateral, que marca la sección que lees mientras bajas.",
       "where": "src/routes/docs/performance.fud",
-      "at": 17
+      "at": 18
     },
     "affc7575": {
       "source": "Sin ese índice, la página no descargaría JavaScript.",
       "where": "src/routes/docs/performance.fud",
-      "at": 18
+      "at": 19
     },
     "9d423b2f": {
       "source": "El TTFB es lo que tarda en llegar el primer byte de la respuesta. Nada de la página puede pintarse ni descargarse antes, así que todo lo demás se suma detrás. Fudic no espera a tener la página entera para empezar a enviarla: la escribe en stream, en los tres modos (<0>Cuándo se pinta</0>).",
       "where": "src/routes/docs/performance.fud",
-      "at": 19
+      "at": 20
     },
     "09768ec7": {
       "source": "<0><1>ssg</1></0>: la página ya está pintada en el build, y el servidor la envía sin ejecutar nada.",
       "where": "src/routes/docs/performance.fud",
-      "at": 20
+      "at": 21
     },
     "0d0b67e0": {
       "source": "<0><1>ssr</1></0>: el servidor envía el principio en cuanto lo tiene, sin esperar al final de la página.",
       "where": "src/routes/docs/performance.fud",
-      "at": 21
+      "at": 22
     },
     "ffdb6744": {
       "source": "<0><1>sw</1></0>: el Service Worker pinta la página en el navegador y la entrega en stream igual que el servidor, sin pasar por la red.",
       "where": "src/routes/docs/performance.fud",
-      "at": 22
+      "at": 23
     },
     "54a1bd37": {
       "source": "Un dato lento no retrasa el primer byte. Con <0>@await</0>, la página sale con lo que ya tiene, y cada bloque se escribe en su sitio cuando llega su dato, sin JavaScript (<1><2>@await</2></1>):",
       "where": "src/routes/docs/performance.fud",
-      "at": 23
+      "at": 24
     },
     "734e60dc": {
       "source": "<h1>@data.title</h1>\n@await data.summary '{'\n  <p>@data.summary.active of @data.summary.total active</p>\n'}'",
       "where": "src/routes/docs/performance.fud",
-      "at": 24
+      "at": 25
     },
     "1b2583c6": {
       "source": "El <0><h1></0> sale con el primer byte, y el navegador empieza a pintar y a descargar el CSS mientras el servidor sigue esperando el resumen.",
       "where": "src/routes/docs/performance.fud",
-      "at": 25
+      "at": 26
     },
     "f36a6d10": {
       "source": "El HTML llega entero, con cada componente ya pintado dentro de su shadow DOM gracias a <0>Declarative Shadow DOM</0>. Lo envía el servidor, o el build si la página es estática. El navegador lo pinta según llega, sin esperar a ningún script. El LCP mide justo eso: cuándo se ve lo más grande de la página.",
       "where": "src/routes/docs/performance.fud",
-      "at": 26
+      "at": 27
     },
     "b7aa63b0": {
       "source": "En React, Vue o Angular la página arranca entera en el navegador antes de responder. En Fudic, un componente sin estado ni eventos no tiene JavaScript, y uno interactivo se hidrata la primera vez que alguien lo toca, sin perder ese primer clic (<0>Hidratación</0>).",
       "where": "src/routes/docs/performance.fud",
-      "at": 27
+      "at": 28
     },
     "a2322e4e": {
       "source": "Solo arranca al cargar lo que tiene que hacer algo sin que nadie lo toque: un reloj, o este índice, que sigue el scroll. Por eso el navegador tiene poco que ejecutar cuando el usuario hace clic, y responde enseguida: es lo que mide el INP.",
       "where": "src/routes/docs/performance.fud",
-      "at": 28
+      "at": 29
     },
     "d7f3eeb3": {
       "source": "Cada página recibe solo el CSS de los componentes que pinta, ya podado, y la hoja compartida de un componente se descarga una vez aunque aparezca muchas veces (<0>Cómo llega el CSS</0>).",
       "where": "src/routes/docs/performance.fud",
-      "at": 29
+      "at": 30
     },
     "2cf57628": {
       "source": "Como los componentes llegan pintados con su CSS, nada aparece después empujando el contenido: es lo que mide el CLS.",
       "where": "src/routes/docs/performance.fud",
-      "at": 30
+      "at": 31
     },
     "2d7b329e": {
       "source": "Fudic sabe en el build qué CSS y qué módulos necesita cada página, y el servidor lo anuncia con una respuesta estándar <0>103 Early Hints</0> antes de tener el HTML. Cuando llega la página, sus hojas y su JavaScript ya se están descargando (<1>Early hints</1>).",
       "where": "src/routes/docs/performance.fud",
-      "at": 31
+      "at": 32
     },
     "5aaa4c61": {
       "source": "El código de Fudic que llega al navegador no es un fichero único: son piezas pequeñas, y cada página pide solo las que usa. Una página sin formularios no descarga nada de formularios. Las piezas llevan la versión en la URL y se quedan en caché para siempre (<0>Las cachés del navegador</0>).",
       "where": "src/routes/docs/performance.fud",
-      "at": 32
+      "at": 33
     },
     "ee6cd309": {
       "source": "Una librería de componentes se publica del mismo modo: se compila una vez por versión y la comparten todas las apps del sitio. Lo cuenta <0>Las librerías de componentes</0>.",
       "where": "src/routes/docs/performance.fud",
-      "at": 33
+      "at": 34
     },
     "a2ab5f6a": {
       "source": "<0>LCP</0>: cuándo se pinta lo más grande de la página.",
       "where": "src/routes/docs/performance.fud",
-      "at": 34
+      "at": 35
     },
     "caeb71be": {
       "source": "<0>INP</0>: cuánto tarda la página en responder a una interacción.",
       "where": "src/routes/docs/performance.fud",
-      "at": 35
+      "at": 36
     },
     "3959a5ba": {
       "source": "<0>CLS</0>: cuánto se mueve el contenido mientras carga.",
       "where": "src/routes/docs/performance.fud",
-      "at": 36
+      "at": 37
     },
     "d5d26502": {
       "source": "<0><1>103 Early Hints</1></0>: lo que conviene ir descargando.",
       "where": "src/routes/docs/performance.fud",
-      "at": 37
+      "at": 38
     }
   }
 }

@@ -28,6 +28,7 @@ export {
   type ConfigIo,
   type ConfigResult,
   type GuideConfig,
+  type I18nMeta,
   type NamedStyle,
   type ProjectConfig,
 } from './read.js';

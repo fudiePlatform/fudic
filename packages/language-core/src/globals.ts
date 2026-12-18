@@ -13,8 +13,9 @@
  * compiler. A user identifier prefixed with `$` is already a semantic error, which is what
  * guarantees this scaffolding can never collide with verbatim user code.
  *
- * The one exception is `props`, which is user-facing vocabulary, not scaffolding: the user
- * writes `props<T>()` in `@code`.
+ * The exceptions are user-facing vocabulary, not scaffolding: `props`, which the user writes as
+ * `props<T>()` in `@code`, the lifecycle hooks, and `t`, which a `.fud` calls without importing
+ * it. A file that declares its own `t` shadows this one, and the compiler then leaves it alone.
  *
  * `$slot()` and `$intoSlot(name)` are the two sides of one thing and that is why they are two
  * names: `$slot` is the marker a `<slot>` leaves INSIDE a component, `$intoSlot` is what a
@@ -77,6 +78,9 @@ declare function afterCreate(fn: (host: HTMLElement) => $Cleanup): void;
 declare function onConnect(fn: (host: HTMLElement) => $Cleanup): void;
 declare function onDisconnect(fn: (host: HTMLElement) => void): void;
 declare function onDispose(fn: (host: HTMLElement) => void): void;
+
+/** A text for a person, in the page's language: \`t("Hello {name}", { name })\`, a literal and its holes. No import in a \`.fud\`. */
+declare function t(message: string, args?: Readonly<Record<string, string | number | bigint>>): string;
 
 type $Scalar = string | number | boolean | bigint | null | undefined;
 

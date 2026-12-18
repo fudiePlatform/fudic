@@ -8,7 +8,7 @@
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { groupBases, normalizeBase, type WorkspaceIo } from '@fudic/config';
+import { groupBases, normalizeBase, type I18nMeta, type WorkspaceIo } from '@fudic/config';
 import { join, relative } from 'node:path';
 import type { Plugin } from 'vite';
 import { localizedIo, translateScript, type LocaleCompile, type ResolveIo } from '@fudic/compiler';
@@ -202,6 +202,10 @@ export class Catalogs {
     private readonly fresh: boolean,
     /** The bases of the apps on the app's origin, longest first: where a link takes its language. */
     private readonly bases: readonly string[] = ['/'],
+    /** The origin the app is published at: an absolute URL of it takes its language too. */
+    private readonly site?: string,
+    /** The `<meta>` the project translates, or whose URL takes the language (`i18nMeta`). */
+    private readonly meta?: I18nMeta,
   ) {}
 
   /** The catalog of `locale`; empty when it is not there or cannot be read. */
@@ -226,6 +230,8 @@ export class Catalogs {
       locale,
       locales: this.locales,
       bases: this.bases,
+      ...(this.site === undefined ? {} : { site: this.site }),
+      ...(this.meta === undefined ? {} : { meta: this.meta }),
       relative: (path) => relative(this.root, path).replace(/\\/gu, '/'),
       translate: (message) => {
         const entry = Object.hasOwn(catalog, message.context) ? catalog[message.context]![message.key] : undefined;

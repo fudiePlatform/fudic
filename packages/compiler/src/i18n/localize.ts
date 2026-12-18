@@ -16,6 +16,7 @@
  * `fudic translate`'s.
  */
 
+import type { I18nMeta } from '@fudic/config';
 import { compileMessage, shapeOf, $href, type CompiledMessage, type MessagePart } from '@fudic/i18n';
 import type { RazorExpression } from '../at/index.js';
 import { atConstructs } from '../constructs.js';
@@ -26,10 +27,11 @@ import { parseDocument } from '../html/index.js';
 import type { OxcNode } from '../oxc/index.js';
 import { documentRoots, walk } from '../semantic/index.js';
 import { span, type Span } from '../types/index.js';
-import { child, children, eachNode, i18nImports, unwrap, type I18nName } from './ast.js';
+import { child, children, eachNode, fudI18nNames, i18nImports, unwrap, type I18nName } from './ast.js';
 import { batchOf } from './extract.js';
 import { contextOf } from './extract.js';
 import { collectMessages, type Message, type ViewMessages } from './messages.js';
+import { localizedMetaUrl } from './vocabulary.js';
 
 /** How a module is compiled for one locale. */
 export interface LocaleCompile {
@@ -41,6 +43,13 @@ export interface LocaleCompile {
    * takes its language after the base of the app it goes to. Absent, `['/']`.
    */
   readonly bases?: readonly string[];
+  /**
+   * The origin the app is published at (`site` of `fudic.json`): an absolute URL of it takes its
+   * language like a path does. Absent, only paths do.
+   */
+  readonly site?: string;
+  /** The `<meta>` translated, or taking the language, beyond HTML's own (`i18nMeta`). */
+  readonly meta?: I18nMeta;
   /** The text for a message in `locale`, or undefined when it is missing (§4.10). */
   readonly translate: (message: Message) => CompiledMessage | undefined;
   /**
@@ -74,7 +83,7 @@ export function localizeSource(source: string, file: string, i18n: LocaleCompile
   const html = parseDocument(source, { atConstructs });
   const document = structureDocument(source, html.value).value;
   const js = batchOf(source, document);
-  const imports = i18nImports(js.code);
+  const imports = fudI18nNames(js.code, js.scripts);
   const collected = collectMessages({
     source,
     context: contextOf(i18n.relative?.(file) ?? file, document),
@@ -83,6 +92,7 @@ export function localizeSource(source: string, file: string, i18n: LocaleCompile
     scripts: js.scripts,
     imports,
     mapSpan: js.mapSpan,
+    ...(i18n.meta === undefined ? {} : { meta: i18n.meta }),
   });
   const rewriter = new Rewriter(source, i18n, js.mapSpan);
   rewriter.messages(collected);
@@ -324,27 +334,32 @@ class Rewriter {
     if (added !== '') this.#edit(span(at, at), () => [{ text: added }]);
   }
 
-  /** `href`/`action` that start with `/` get the page's prefix (§4.8). */
+  /**
+   * `href`/`action` that start with `/` get the page's prefix (§4.8), and so does the `content` of
+   * a `<meta>` the project names in `i18nMeta.url`; with `site`, an absolute URL of it too.
+   */
   #link(el: ElementNode): void {
     const name = el.name.toLowerCase();
-    const attrName = name === 'a' || name === 'area' ? 'href' : name === 'form' ? 'action' : undefined;
+    const attrName = name === 'a' || name === 'area' ? 'href' : name === 'form' ? 'action' : name === 'meta' ? 'content' : undefined;
     if (attrName === undefined) return;
     const attr = el.attributes.find((a) => typeof a.name === 'string' && a.name.toLowerCase() === attrName);
     if (attr === undefined || attr.value.length === 0) return;
+    if (name === 'meta' && !localizedMetaUrl(el, attr, this.i18n.meta)) return;
     const parts = attr.value;
     const at = span(parts[0]!.span.start, parts.at(-1)!.span.end);
     const quote = this.#quoteOf(attr);
     if (parts.every((p) => p.type === 'attribute-text')) {
       const href = parts.map((p) => (p as { value: string }).value).join('');
-      const prefixed = $href(href, this.i18n.locale, this.i18n.locales, this.#bases);
+      const prefixed = $href(href, this.i18n.locale, this.i18n.locales, this.#bases, this.i18n.site);
       if (prefixed !== href) this.#edit(at, () => [{ text: attrText(prefixed, quote ?? '"') }]);
       return;
     }
     this.#runtime.add('$href');
+    const site = this.i18n.site === undefined ? '' : `,${jsString(this.i18n.site)}`;
     this.#edit(at, () => [
       { text: '@($href(' },
       ...this.#template(parts),
-      { text: `,${this.#locale},${jsValue(this.i18n.locales)},${jsValue(this.#bases)}))` },
+      { text: `,${this.#locale},${jsValue(this.i18n.locales)},${jsValue(this.#bases)}${site}))` },
     ]);
   }
 

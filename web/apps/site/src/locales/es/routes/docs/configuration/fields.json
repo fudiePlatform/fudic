@@ -1,5 +1,11 @@
 {
   "routes/docs/configuration/fields.fud": {
+    "93556904": {
+      "source": "Los campos de fudic.json para estilos, idiomas y servidor.",
+      "translation": "Los campos de fudic.json para estilos, idiomas y servidor.",
+      "where": "src/routes/docs/configuration/fields.fud",
+      "at": 2
+    },
     "38dee396": {
       "source": "Estilos, idiomas y servidor · Fudic",
       "translation": "Estilos, idiomas y servidor · Fudic",
@@ -16,223 +22,223 @@
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 2
+      "at": 3
     },
     "65702fe0": {
       "source": "Estilos",
       "translation": "Estilos",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 3
+      "at": 4
     },
     "3c2a068a": {
       "source": "Idiomas y publicación",
       "translation": "Idiomas y publicación",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 4
+      "at": 5
     },
     "8c35f23c": {
       "source": "Servir",
       "translation": "Servir",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 5
+      "at": 6
     },
     "270c51f4": {
       "source": "Detalles",
       "translation": "Detalles",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 6
+      "at": 7
     },
     "82cc5d24": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 7
+      "at": 8
     },
     "3d86f3ea": {
       "source": "Estilos, idiomas y servidor",
       "translation": "Estilos, idiomas y servidor",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 8
+      "at": 9
     },
     "1fdf5586": {
       "source": "Estos campos de <0>fudic.json</0> deciden qué CSS reciben los componentes, en qué idiomas sale la app y cómo se sirve. Cada uno trae su valor por defecto y un enlace a la página que lo explica a fondo.",
       "translation": "Estos campos de <0>fudic.json</0> deciden qué CSS reciben los componentes, en qué idiomas sale la app y cómo se sirve. Cada uno trae su valor por defecto y un enlace a la página que lo explica a fondo.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 9
+      "at": 10
     },
     "caa1c65a": {
       "source": "'{'\n  \"globalStyles\": '{' \"base\": \"src/styles/base.css\" '}',\n  \"styles\": '{' \"panel\": \"src/styles/panel.css\" '}',\n  \"css\": \"inline\"\n'}'",
       "translation": "'{'\n  \"globalStyles\": '{' \"base\": \"src/styles/base.css\" '}',\n  \"styles\": '{' \"panel\": \"src/styles/panel.css\" '}',\n  \"css\": \"inline\"\n'}'",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 10
+      "at": 11
     },
     "7d611e41": {
       "source": "<0><1>globalStyles</1></0>: las hojas que adoptan todos los componentes del proyecto, en el orden escrito y delante de las suyas. Cada una lleva un nombre y una ruta desde la raíz del proyecto. Pon aquí muy poco, porque llega a todos (<2>Hojas para los componentes</2>).",
       "translation": "<0><1>globalStyles</1></0>: las hojas que adoptan todos los componentes del proyecto, en el orden escrito y delante de las suyas. Cada una lleva un nombre y una ruta desde la raíz del proyecto. Pon aquí muy poco, porque llega a todos (<2>Hojas para los componentes</2>).",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 11
+      "at": 12
     },
     "49d945cd": {
       "source": "<0><1>styles</1></0>: las hojas que un componente puede adoptar si las nombra en el <2>shadowrootadoptedstylesheets</2> de su <3><template></3>. Se aplican después de las globales y antes del CSS del propio componente.",
       "translation": "<0><1>styles</1></0>: las hojas que un componente puede adoptar si las nombra en el <2>shadowrootadoptedstylesheets</2> de su <3><template></3>. Se aplican después de las globales y antes del CSS del propio componente.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 12
+      "at": 13
     },
     "71171e5b": {
       "source": "<0><1>css</1></0>: cómo llega el CSS de los componentes. <2>\"inline\"</2>, por defecto, lo escribe dentro del HTML, una vez por página; <3>\"link\"</3> lo entrega como ficheros, con un <4><link rel=\"stylesheet\"></4> (<5>El CSS de los componentes</5>).",
       "translation": "<0><1>css</1></0>: cómo llega el CSS de los componentes. <2>\"inline\"</2>, por defecto, lo escribe dentro del HTML, una vez por página; <3>\"link\"</3> lo entrega como ficheros, con un <4><link rel=\"stylesheet\"></4> (<5>El CSS de los componentes</5>).",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 13
+      "at": 14
     },
     "198d1dd3": {
       "source": "<0><1>guide</1></0>: la guía de estilos, con uno de dos campos. <2>pieces</2> es la carpeta de las piezas que el proyecto copió de la guía con <3>fudic guide eject</3>: cada fichero sustituye al de la guía con el mismo nombre. <4>sheet</4> va solo en una librería que es una guía completa, y es la hoja de entrada que reciben todas las páginas de la app que la usa. Los dos campos a la vez son un error (<5>Hacer tuya una pieza</5>).",
       "translation": "<0><1>guide</1></0>: la guía de estilos, con uno de dos campos. <2>pieces</2> es la carpeta de las piezas que el proyecto copió de la guía con <3>fudic guide eject</3>: cada fichero sustituye al de la guía con el mismo nombre. <4>sheet</4> va solo en una librería que es una guía completa, y es la hoja de entrada que reciben todas las páginas de la app que la usa. Los dos campos a la vez son un error (<5>Hacer tuya una pieza</5>).",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 14
+      "at": 15
     },
     "a713d275": {
       "source": "'{'\n  \"guide\": '{' \"pieces\": \"src/guide\" '}'\n'}'",
       "translation": "'{'\n  \"guide\": '{' \"pieces\": \"src/guide\" '}'\n'}'",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 15
+      "at": 16
     },
     "0fcf14f8": {
       "source": "El nombre de una hoja es el que usa el HTML para referirse a ella: letras, números y <0>_</0>, sin guion. El guion queda para los componentes, y así una hoja nunca se confunde con la de un componente.",
       "translation": "El nombre de una hoja es el que usa el HTML para referirse a ella: letras, números y <0>_</0>, sin guion. El guion queda para los componentes, y así una hoja nunca se confunde con la de un componente.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 16
+      "at": 17
     },
     "8ed2bca4": {
       "source": "'{'\n  \"locales\": [\"es\", \"en\"],\n  \"site\": \"https://example.com\"\n'}'",
       "translation": "'{'\n  \"locales\": [\"es\", \"en\"],\n  \"site\": \"https://example.com\"\n'}'",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 17
+      "at": 18
     },
     "e4b1172e": {
       "source": "<0><1>locales</1></0>: los idiomas de la app, como etiquetas <2>BCP 47</2>. El primero es el idioma por defecto, y el idioma en que está escrito el código salvo que <3>sourceLocale</3> diga otro. Por defecto, <4>[\"en\"]</4>. Lo escribe <5>fudic add i18n --locales es,en</5> (<6>Declarar los idiomas</6>).",
       "translation": "<0><1>locales</1></0>: los idiomas de la app, como etiquetas <2>BCP 47</2>. El primero es el idioma por defecto, y el idioma en que está escrito el código salvo que <3>sourceLocale</3> diga otro. Por defecto, <4>[\"en\"]</4>. Lo escribe <5>fudic add i18n --locales es,en</5> (<6>Declarar los idiomas</6>).",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 18
+      "at": 19
     },
     "98c339c3": {
       "source": "<0><1>sourceLocale</1></0>: el idioma en que está escrito el código, uno de <2>locales</2>, cuando no es el primero. Con <3>\"locales\": [\"en\", \"es\"]</3> y <4>\"sourceLocale\": \"es\"</4>, el código está en español y el idioma por defecto es el inglés.",
       "translation": "<0><1>sourceLocale</1></0>: el idioma en que está escrito el código, uno de <2>locales</2>, cuando no es el primero. Con <3>\"locales\": [\"en\", \"es\"]</3> y <4>\"sourceLocale\": \"es\"</4>, el código está en español y el idioma por defecto es el inglés.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 19
+      "at": 20
     },
     "8912baa7": {
       "source": "<0><1>site</1></0>: el origen en que se publica la app, sin ruta. El build lo usa para las URLs absolutas de <2>canonical</2> y <3>hreflang</3>, que una página prerenderizada no puede sacar de ninguna petición. Con dos idiomas o más, hace falta (<4>Las otras versiones de una página</4>).",
       "translation": "<0><1>site</1></0>: el origen en que se publica la app, sin ruta. El build lo usa para las URLs absolutas de <2>canonical</2> y <3>hreflang</3>, que una página prerenderizada no puede sacar de ninguna petición. Con dos idiomas o más, hace falta (<4>Las otras versiones de una página</4>).",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 20
+      "at": 21
     },
     "2d0f96cf": {
       "source": "Una app servida bajo una ruta, como <0>/shop/</0>, no la pone en <1>site</1>: va en el <2>base</2> de Vite.",
       "translation": "Una app servida bajo una ruta, como <0>/shop/</0>, no la pone en <1>site</1>: va en el <2>base</2> de Vite.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 21
+      "at": 22
     },
     "2b22cdb8": {
       "source": "'{'\n  \"earlyHints\": true,\n  \"serve\": '{'\n    \"trustProxy\": true,\n    \"uploads\": '{' \"maxFileSize\": \"50mb\", \"maxFiles\": 10, \"maxArgs\": \"2mb\" '}'\n  '}'\n'}'",
       "translation": "'{'\n  \"earlyHints\": true,\n  \"serve\": '{'\n    \"trustProxy\": true,\n    \"uploads\": '{' \"maxFileSize\": \"50mb\", \"maxFiles\": 10, \"maxArgs\": \"2mb\" '}'\n  '}'\n'}'",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 22
+      "at": 23
     },
     "80dd4a05": {
       "source": "<0><1>earlyHints</1></0>: si el servidor envía las pistas de cada página en un <2>103 Early Hints</2> antes de la respuesta. Por defecto, <3>true</3> (<4>Early hints</4>).",
       "translation": "<0><1>earlyHints</1></0>: si el servidor envía las pistas de cada página en un <2>103 Early Hints</2> antes de la respuesta. Por defecto, <3>true</3> (<4>Early hints</4>).",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 23
+      "at": 24
     },
     "2774ad27": {
       "source": "<0><1>serve.trustProxy</1></0>: con <2>true</2>, la URL pública de cada petición sale de las cabeceras <3>Forwarded</3> y <4>X-Forwarded-*</4> que añade el proxy. Por defecto no se leen. Actívalo solo detrás de un proxy en el que confíes (<5>El servidor</5>).",
       "translation": "<0><1>serve.trustProxy</1></0>: con <2>true</2>, la URL pública de cada petición sale de las cabeceras <3>Forwarded</3> y <4>X-Forwarded-*</4> que añade el proxy. Por defecto no se leen. Actívalo solo detrás de un proxy en el que confíes (<5>El servidor</5>).",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 24
+      "at": 25
     },
     "75ed088d": {
       "source": "<0><1>serve.uploads.maxFileSize</1></0>: el fichero más grande que acepta una subida. Por defecto, 10 MB (<2>Los límites del servidor</2>).",
       "translation": "<0><1>serve.uploads.maxFileSize</1></0>: el fichero más grande que acepta una subida. Por defecto, 10 MB (<2>Los límites del servidor</2>).",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 25
+      "at": 26
     },
     "f3c3f1e4": {
       "source": "<0><1>serve.uploads.maxFiles</1></0>: cuántos ficheros acepta una llamada. Por defecto, 20.",
       "translation": "<0><1>serve.uploads.maxFiles</1></0>: cuántos ficheros acepta una llamada. Por defecto, 20.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 26
+      "at": 27
     },
     "505d8950": {
       "source": "<0><1>serve.uploads.maxArgs</1></0>: lo que pueden ocupar los demás argumentos de una llamada con ficheros. Por defecto, 1 MB.",
       "translation": "<0><1>serve.uploads.maxArgs</1></0>: lo que pueden ocupar los demás argumentos de una llamada con ficheros. Por defecto, 1 MB.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 27
+      "at": 28
     },
     "eb3cdfa5": {
       "source": "Un tamaño es un número de bytes o un texto con su unidad: <0>\"500kb\"</0>, <1>\"50mb\"</1>, <2>\"1.5gb\"</2>, con 1 KB = 1024 bytes.",
       "translation": "Un tamaño es un número de bytes o un texto con su unidad: <0>\"500kb\"</0>, <1>\"50mb\"</1>, <2>\"1.5gb\"</2>, con 1 KB = 1024 bytes.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 28
+      "at": 29
     },
     "7e1b4056": {
       "source": "<0>globalStyles</0> y <1>styles</1> son objetos de nombre y ruta. Una lista de rutas no vale (<2><3>FUD0725</3></2>).",
       "translation": "<0>globalStyles</0> y <1>styles</1> son objetos de nombre y ruta. Una lista de rutas no vale (<2><3>FUD0725</3></2>).",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 29
+      "at": 30
     },
     "f0dbe13a": {
       "source": "Un nombre de hoja que se repite entre los dos campos es un error (<0><1>FUD0741</1></0>), y una ruta a un fichero que no existe, también (<2><3>FUD0740</3></2>).",
       "translation": "Un nombre de hoja que se repite entre los dos campos es un error (<0><1>FUD0741</1></0>), y una ruta a un fichero que no existe, también (<2><3>FUD0740</3></2>).",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 30
+      "at": 31
     },
     "d9a0310b": {
       "source": "Las etiquetas de <0>locales</0> se normalizan: <1>\"EN-us\"</1> se lee <2>\"en-US\"</2>, y dos formas de la misma etiqueta cuentan como repetida. Una lista vacía no vale: si se escribe el campo, tiene que decir qué idiomas.",
       "translation": "Las etiquetas de <0>locales</0> se normalizan: <1>\"EN-us\"</1> se lee <2>\"en-US\"</2>, y dos formas de la misma etiqueta cuentan como repetida. Una lista vacía no vale: si se escribe el campo, tiene que decir qué idiomas.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 31
+      "at": 32
     },
     "c889bfe2": {
       "source": "En una librería, <0>locales</0> no se usa: sus textos salen en los idiomas de la app que la compila.",
       "translation": "En una librería, <0>locales</0> no se usa: sus textos salen en los idiomas de la app que la compila.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 32
+      "at": 33
     },
     "826913fe": {
       "source": "<0>site</0> se guarda como lo escribe <1>URL.origin</1>: host en minúsculas, sin puerto por defecto y sin <2>/</2> final.",
       "translation": "<0>site</0> se guarda como lo escribe <1>URL.origin</1>: host en minúsculas, sin puerto por defecto y sin <2>/</2> final.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 33
+      "at": 34
     },
     "0c4425a3": {
       "source": "Un campo de <0>serve</0> mal escrito, o uno que no existe, es un error que lo nombra (<1><2>FUD1488</2></1>). Así una errata no deja el valor por defecto sin avisar, algo que solo se descubriría en producción.",
       "translation": "Un campo de <0>serve</0> mal escrito, o uno que no existe, es un error que lo nombra (<1><2>FUD1488</2></1>). Así una errata no deja el valor por defecto sin avisar, algo que solo se descubriría en producción.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 34
+      "at": 35
     },
     "6fd4431f": {
       "source": "<0>Etiquetas BCP 47</0>: cómo se escribe un idioma en <1>locales</1>.",
       "translation": "<0>Etiquetas BCP 47</0>: cómo se escribe un idioma en <1>locales</1>.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 35
+      "at": 36
     },
     "7f338a7c": {
       "source": "<0><1>URL.origin</1></0>: lo que se guarda de <2>site</2>.",
       "translation": "<0><1>URL.origin</1></0>: lo que se guarda de <2>site</2>.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 36
+      "at": 37
     },
     "4fcc9eb8": {
       "source": "<0><1>Forwarded</1></0>: la cabecera que lee <2>trustProxy</2>.",
       "translation": "<0><1>Forwarded</1></0>: la cabecera que lee <2>trustProxy</2>.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 37
+      "at": 38
     },
     "7b357c80": {
       "source": "<0><1>103 Early Hints</1></0>: lo que envía <2>earlyHints</2>.",
       "translation": "<0><1>103 Early Hints</1></0>: lo que envía <2>earlyHints</2>.",
       "where": "src/routes/docs/configuration/fields.fud",
-      "at": 38
+      "at": 39
     }
   }
 }

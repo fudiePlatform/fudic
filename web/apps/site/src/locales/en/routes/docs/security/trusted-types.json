@@ -10,160 +10,165 @@
       "where": "src/routes/docs/security/trusted-types.fud",
       "at": 1
     },
+    "b83a4d6b": {
+      "source": "Texto por defecto, HTML solo a propósito, y Trusted Types para cerrar las demás vías.",
+      "where": "src/routes/docs/security/trusted-types.fud",
+      "at": 2
+    },
     "8677131a": {
       "source": "En esta página",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 2
+      "at": 3
     },
     "122a01a9": {
       "source": "Una expresión escribe texto",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 3
+      "at": 4
     },
     "e98a6874": {
       "source": "HTML a propósito: @raw",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 4
+      "at": 5
     },
     "7ddda5be": {
       "source": "Trusted Types",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 5
+      "at": 6
     },
     "f80cb3f9": {
       "source": "El aviso del editor",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 6
+      "at": 7
     },
     "19a36985": {
       "source": "Detalles",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 7
+      "at": 8
     },
     "522598d4": {
       "source": "El estándar, en MDN",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 8
+      "at": 9
     },
     "a40a7e0c": {
       "source": "HTML seguro",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 9
+      "at": 10
     },
     "c9e8c3e2": {
       "source": "Una expresión siempre escribe texto. El HTML solo entra por <0>@raw</0>, con un valor que marcas tú, y los Trusted Types estándar hacen que el navegador rechace cualquier otra vía.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 10
+      "at": 11
     },
     "afcd69b4": {
       "source": "<p class=\"body\">@comment.body</p>",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 11
+      "at": 12
     },
     "a52e7913": {
       "source": "Si alguien escribe <0><img src=x onerror=…></0> en un comentario, la página lo enseña tal cual, como texto, y nada se ejecuta. Es igual en el servidor y en el navegador: no hay que acordarse de escapar.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 12
+      "at": 13
     },
     "24a362eb": {
       "source": "HTML a propósito: <0>@raw</0>",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 13
+      "at": 14
     },
     "abff0609": {
       "source": "Para escribir un valor como HTML está <0>@raw</0> (<1><2>ref</2> y <3>@raw</3></1>). Solo escribe HTML si el valor viene marcado; si no, lo escribe como texto, igual que una expresión. La marca la pone <4>trustedHtml(…)</4> en el <5>@code</5>, o el tipo <6>html</6> de un campo del <7>.fudapi</7>.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 14
+      "at": 15
     },
     "9c1255a0": {
       "source": "<0>La marca va en el valor</0>, no en la plantilla: quien crea el valor es quien responde de él.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 15
+      "at": 16
     },
     "477487b6": {
       "source": "<0>Un campo <1>html</1> del contrato llega marcado</0>, porque el servidor responde de él. Cualquier otro texto que llegue en una petición o en la respuesta de una función llega sin marcar.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 16
+      "at": 17
     },
     "fbd50d49": {
       "source": "<0>Fudic no limpia ese HTML.</0> Si viene de tus usuarios, límpialo antes de marcarlo.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 17
+      "at": 18
     },
     "8e630797": {
       "source": "Con <0>Trusted Types</0>, el navegador rechaza un texto en <1>innerHTML</1>, <2>insertAdjacentHTML</2>, <3>eval</3> y el resto de sitios donde un texto se convierte en código. Solo acepta un objeto creado por una política, y la CSP dice qué políticas valen. La de la plantilla lo activa:",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 18
+      "at": 19
     },
     "ab71b03d": {
       "source": "require-trusted-types-for ''script''\n  trusted-types fudic",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 19
+      "at": 20
     },
     "69d990ba": {
       "source": "Fudic tiene una sola política, <0>fudic</0>. Su runtime solo pinta HTML en dos sitios, y los dos pasan por ella: <1>@raw</1> y el <2>resumen de errores</2> de un formulario, que escapa cada mensaje. Fudic también la usa para la URL del Service Worker al registrarlo, y para la de cada script de módulo de una página prerenderizada, que se carga desde un script corto con su hash. Cualquier otra vía, en tu código o en una librería, la rechaza el navegador. En un navegador que aún no tiene Trusted Types, todo funciona igual, sin esa última barrera.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 20
+      "at": 21
     },
     "953e38d0": {
       "source": "El editor avisa antes de que lo haga el navegador. En el código que va al navegador, un texto en <0>innerHTML</0> es un aviso:",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 21
+      "at": 22
     },
     "8d62c28f": {
       "source": "export function notify(message: string): void '{'\n  const box = document.querySelector(\"#notice\")!;\n  box.innerHTML = message; // warning: Trusted Types will block this\n'}'",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 22
+      "at": 23
     },
     "00b86b5e": {
       "source": "Hay tres salidas, según lo que sea <0>message</0>:",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 23
+      "at": 24
     },
     "27c54ae8": {
       "source": "<0>Es texto</0>: <1>box.textContent = message</1>. Es lo más habitual.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 24
+      "at": 25
     },
     "ba5a5f81": {
       "source": "<0>Es HTML de tu app</0>: píntalo desde un componente con <1>@raw</1> y <2>trustedHtml</2>.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 25
+      "at": 26
     },
     "ecdcb7db": {
       "source": "<0>Lo pinta una librería</0> con su propia política: añade su nombre a <1>trusted-types</1>, detrás de <2>fudic</2>. Su documentación dice cómo se llama.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 26
+      "at": 27
     },
     "151a5f64": {
       "source": "<0>El aviso es <1><2>FUD1555</2></1></0>. Fudic lo busca en el <3>@code</3> de los <4>.fud</4> y en los módulos que carga el navegador, nunca en <5>src/server</5>. Solo lo da si <6>page.headers</6> pide Trusted Types.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 27
+      "at": 28
     },
     "d98ce2ec": {
       "source": "<0>Lo que decide es el tipo</0>: un objeto <1>TrustedHTML</1> de una política tuya no da aviso, y un campo <2>innerHTML</2> de un objeto tuyo tampoco.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 28
+      "at": 29
     },
     "2c256293": {
       "source": "<0>Trusted Types API</0>: políticas y objetos de confianza.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 29
+      "at": 30
     },
     "37ca8c21": {
       "source": "<0><1>require-trusted-types-for</1></0>: la directiva que los activa.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 30
+      "at": 31
     },
     "ab7979b6": {
       "source": "<0><1>trusted-types</1></0>: qué políticas valen.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 31
+      "at": 32
     },
     "17e06e06": {
       "source": "<0><1>textContent</1></0>: escribir texto, sin HTML.",
       "where": "src/routes/docs/security/trusted-types.fud",
-      "at": 32
+      "at": 33
     }
   }
 }

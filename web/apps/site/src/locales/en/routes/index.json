@@ -3,12 +3,12 @@
     "78028897": {
       "source": "HSTS",
       "where": "src/routes/index.fud",
-      "at": 62
+      "at": 63
     },
     "96952533": {
       "source": "Una web ajena no puede llamar a tus funciones de servidor con las cookies del usuario. Lo pone <0>fudic add http</0>.",
       "where": "src/routes/index.fud",
-      "at": 65
+      "at": 66
     },
     "d82bc3e2": {
       "source": "Fudic: lo que aprendes es la web, no Fudic",
@@ -20,370 +20,375 @@
       "where": "src/routes/index.fud",
       "at": 1
     },
+    "19d82fdc": {
+      "source": "Componentes web estándar pintados en el servidor: 100 en Lighthouse, seguridad de serie y un MCP para tu LLM.",
+      "where": "src/routes/index.fud",
+      "at": 2
+    },
     "d89bb67d": {
       "source": "Un framework de componentes web",
       "where": "src/routes/index.fud",
-      "at": 2
+      "at": 3
     },
     "991918dc": {
       "source": "Lo que aprendes con Fudic es la web, <0>no Fudic.</0>",
       "where": "src/routes/index.fud",
-      "at": 3
+      "at": 4
     },
     "384b73df": {
       "source": "HTML, CSS y TypeScript estándar, pintados en el servidor. Rápido, seguro desde el primer commit y con un MCP para que tu LLM lo escriba contigo.",
       "where": "src/routes/index.fud",
-      "at": 4
+      "at": 5
     },
     "dc6e1916": {
       "source": "Empezar con Fudic <0>→</0>",
       "where": "src/routes/index.fud",
-      "at": 5
+      "at": 6
     },
     "19443bd2": {
       "source": "Lo que trae Fudic",
       "where": "src/routes/index.fud",
-      "at": 6
+      "at": 7
     },
     "b65c8d74": {
       "source": "Solo estándares",
       "where": "src/routes/index.fud",
-      "at": 7
+      "at": 8
     },
     "534a1aa8": {
       "source": "Lo que aprendes te sirve fuera de Fudic",
       "where": "src/routes/index.fud",
-      "at": 8
+      "at": 9
     },
     "cf13b111": {
       "source": "Hecho para LLMs",
       "where": "src/routes/index.fud",
-      "at": 9
+      "at": 10
     },
     "adcaebba": {
       "source": "El MCP le enseña Fudic a tu modelo",
       "where": "src/routes/index.fud",
-      "at": 10
+      "at": 11
     },
     "4e31fc3b": {
       "source": "Lighthouse, en móvil y escritorio",
       "where": "src/routes/index.fud",
-      "at": 11
+      "at": 12
     },
     "b22b8abf": {
       "source": "Seguridad de serie",
       "where": "src/routes/index.fud",
-      "at": 12
+      "at": 13
     },
     "bb80523a": {
       "source": "CSP con nonce, Trusted Types, HSTS",
       "where": "src/routes/index.fud",
-      "at": 13
+      "at": 14
     },
     "9bdf9b5f": {
       "source": "Vista políglota",
       "where": "src/routes/index.fud",
-      "at": 14
+      "at": 15
     },
     "47cdb851": {
       "source": "C#, Java, Go, Rust y Python, en camino",
       "where": "src/routes/index.fud",
-      "at": 15
+      "at": 16
     },
     "e13dff52": {
       "source": "Lo que escribes es HTML. Lo que llega, también.",
       "where": "src/routes/index.fud",
-      "at": 16
+      "at": 17
     },
     "084b385d": {
       "source": "Declarative Shadow DOM, adopted stylesheets, módulos ES, CSP, Trusted Types: todo lo que no es la sintaxis de las vistas es la plataforma. Por eso cada página de la documentación termina en MDN.",
       "where": "src/routes/index.fud",
-      "at": 17
+      "at": 18
     },
     "ccb16a5b": {
       "source": "Un componente de Fudic y lo que recibe el navegador",
       "where": "src/routes/index.fud",
-      "at": 18
+      "at": 19
     },
     "6a37b2c4": {
       "source": "myapp-counter.fud",
       "where": "src/routes/index.fud",
-      "at": 19
+      "at": 20
     },
     "2a19e88f": {
       "source": "Lo que escribes",
       "where": "src/routes/index.fud",
-      "at": 20
+      "at": 21
     },
     "c735382e": {
       "source": "<0>@code</0> '{'\n  <1>import</1> '{' signal '}' <2>from</2> <3>\"@fudic/core\"</3>;\n\n  <4>const</4> n = signal(<5>0</5>);\n  <6>function</6> inc() '{' n.set(n() + <7>1</7>); '}'\n'}'\n\n<head>\n  <style>output '{' min-inline-size: 2ch; '}'</style>\n</head>\n\n<myapp-counter>\n  <template shadowrootmode=<8>\"open\"</8>>\n    <button <9>@click</9>=<10>@inc</10>>+1</button>\n    <output><11>@n()</11></output>\n  </template>\n</myapp-counter>",
       "where": "src/routes/index.fud",
-      "at": 21
+      "at": 22
     },
     "f0c5a228": {
       "source": "GET /",
       "where": "src/routes/index.fud",
-      "at": 22
+      "at": 23
     },
     "b219513e": {
       "source": "Pintado sin JavaScript",
       "where": "src/routes/index.fud",
-      "at": 23
+      "at": 24
     },
     "f8124493": {
       "source": "<myapp-counter>\n  <template shadowrootmode=<0>\"open\"</0>\n            shadowrootadoptedstylesheets=<1>\"base myapp-counter\"</1>>\n    <button>+1</button>\n    <output>0</output>\n  </template>\n</myapp-counter>\n\n<2><!-- Simplified. The counter comes alive\n     on the first click. --></2>",
       "where": "src/routes/index.fud",
-      "at": 24
+      "at": 25
     },
     "dde7ae59": {
       "source": "HTML ya pintado",
       "where": "src/routes/index.fud",
-      "at": 25
+      "at": 26
     },
     "890ac893": {
       "source": "El servidor pinta cada componente con Declarative Shadow DOM, un estándar: se ve antes de que cargue nada.",
       "where": "src/routes/index.fud",
-      "at": 26
+      "at": 27
     },
     "cd3bdd0f": {
       "source": "JavaScript solo donde hace falta",
       "where": "src/routes/index.fud",
-      "at": 27
+      "at": 28
     },
     "374207b4": {
       "source": "Un componente sin estado ni eventos se queda en HTML y CSS. El resto se activa con el primer clic.",
       "where": "src/routes/index.fud",
-      "at": 28
+      "at": 29
     },
     "69400a5c": {
       "source": "Ningún clic se pierde",
       "where": "src/routes/index.fud",
-      "at": 29
+      "at": 30
     },
     "e5b00209": {
       "source": "Lo que pulsas mientras el código llega se guarda y se repite.",
       "where": "src/routes/index.fud",
-      "at": 30
+      "at": 31
     },
     "86c545fa": {
       "source": "Solo el CSS que usas",
       "where": "src/routes/index.fud",
-      "at": 31
+      "at": 32
     },
     "a7be82b2": {
       "source": "Cada página recibe las reglas que de verdad pinta.",
       "where": "src/routes/index.fud",
-      "at": 32
+      "at": 33
     },
     "4e7c3f89": {
       "source": "¿Vienes de React, Angular, Vue o Web Components? <0>Cada concepto, traducido a Fudic</0>.",
       "where": "src/routes/index.fud",
-      "at": 33
+      "at": 34
     },
     "0eff4a7b": {
       "source": "Hecho para escribirse con un LLM.",
       "where": "src/routes/index.fud",
-      "at": 34
+      "at": 35
     },
     "910b6883": {
       "source": "Ningún modelo conoce Fudic, y no le hace falta: casi todo es la web que ya conoce, y el resto se lo enseña el MCP.",
       "where": "src/routes/index.fud",
-      "at": 35
+      "at": 36
     },
     "9bd12e95": {
       "source": "fudic_guide",
       "where": "src/routes/index.fud",
-      "at": 36
+      "at": 37
     },
     "cba3ca5e": {
       "source": "No escribe de memoria",
       "where": "src/routes/index.fud",
-      "at": 37
+      "at": 38
     },
     "1b0cdf8b": {
       "source": "Lee la guía de tu versión de Fudic antes de escribir, en vez de imitar lo que vio en otros frameworks.",
       "where": "src/routes/index.fud",
-      "at": 38
+      "at": 39
     },
     "487524f2": {
       "source": "fudic_check",
       "where": "src/routes/index.fud",
-      "at": 39
+      "at": 40
     },
     "ce3effc6": {
       "source": "Lo comprueba con tu compilador",
       "where": "src/routes/index.fud",
-      "at": 40
+      "at": 41
     },
     "83edb1f3": {
       "source": "Cada cambio pasa por el mismo compilador que tu build, y el modelo corrige cada error antes de seguir.",
       "where": "src/routes/index.fud",
-      "at": 41
+      "at": 42
     },
     "59173aa5": {
       "source": ".fudspec",
       "where": "src/routes/index.fud",
-      "at": 42
+      "at": 43
     },
     "4a62eedd": {
       "source": "Lo demuestra, y tú decides",
       "where": "src/routes/index.fud",
-      "at": 43
+      "at": 44
     },
     "81aba2af": {
       "source": "Criterios de aceptación que se ejecutan en un navegador de verdad. Nada queda aprobado hasta que lo dices tú.",
       "where": "src/routes/index.fud",
-      "at": 44
+      "at": 45
     },
     "c47601f8": {
       "source": "Claude Code, Copilot, Cursor, Codex, Gemini CLI, Windsurf, Antigravity: cualquier agente con MCP. <0>Trabajar con el MCP</0>.",
       "where": "src/routes/index.fud",
-      "at": 45
+      "at": 46
     },
     "f3587a72": {
       "source": "100 en los cuatro. También en móvil.",
       "where": "src/routes/index.fud",
-      "at": 46
+      "at": 47
     },
     "e72274a6": {
       "source": "Rendimiento",
       "where": "src/routes/index.fud",
-      "at": 47
+      "at": 48
     },
     "5fbc8e70": {
       "source": "Accesibilidad",
       "where": "src/routes/index.fud",
-      "at": 48
+      "at": 49
     },
     "da16692c": {
       "source": "Buenas prácticas",
       "where": "src/routes/index.fud",
-      "at": 49
+      "at": 50
     },
     "e53e1664": {
       "source": "SEO",
       "where": "src/routes/index.fud",
-      "at": 50
+      "at": 51
     },
     "1f35d13d": {
       "source": "Medido con Lighthouse en todas las páginas de esta web, en móvil y en escritorio. En móvil, con el HTML comprimido, como lo sirve cualquier hosting. <0>Cómo se mide y qué movió la nota</0>.",
       "where": "src/routes/index.fud",
-      "at": 51
+      "at": 52
     },
     "141eee27": {
       "source": "Segura antes de tu primera línea.",
       "where": "src/routes/index.fud",
-      "at": 52
+      "at": 53
     },
     "b6ad3187": {
       "source": "<0>fudic new</0> deja puestas las protecciones estándar del navegador, y el editor te avisa si debilitas una.",
       "where": "src/routes/index.fud",
-      "at": 53
+      "at": 54
     },
     "a52db2e0": {
       "source": "Content Security Policy con nonce",
       "where": "src/routes/index.fud",
-      "at": 54
+      "at": 55
     },
     "a6c243b1": {
       "source": "Un script que alguien consiga colar no se ejecuta.",
       "where": "src/routes/index.fud",
-      "at": 55
+      "at": 56
     },
     "eb37982b": {
       "source": "Trusted Types",
       "where": "src/routes/index.fud",
-      "at": 56
+      "at": 57
     },
     "17e2cbd8": {
       "source": "El navegador rechaza el HTML que no pasa por una política.",
       "where": "src/routes/index.fud",
-      "at": 57
+      "at": 58
     },
     "989f363f": {
       "source": "Cookie de sesión <0>HttpOnly</0>",
       "where": "src/routes/index.fud",
-      "at": 58
+      "at": 59
     },
     "dd9faec2": {
       "source": "Con <0>Secure</0> y <1>SameSite</1>: un script inyectado no tiene qué robar.",
       "where": "src/routes/index.fud",
-      "at": 59
+      "at": 60
     },
     "784f90ee": {
       "source": "<0>frame-ancestors</0> y COOP",
       "where": "src/routes/index.fud",
-      "at": 60
+      "at": 61
     },
     "e9eac5bd": {
       "source": "Nadie mete tu página dentro de otra.",
       "where": "src/routes/index.fud",
-      "at": 61
+      "at": 62
     },
     "84ebc2a9": {
       "source": "El navegador entra siempre por HTTPS.",
       "where": "src/routes/index.fud",
-      "at": 63
+      "at": 64
     },
     "8677aade": {
       "source": "CSRF, en las funciones de servidor",
       "where": "src/routes/index.fud",
-      "at": 64
+      "at": 65
     },
     "9ebd01be": {
       "source": "<0>Lo que trae de serie, ataque por ataque</0>.",
       "where": "src/routes/index.fud",
-      "at": 66
+      "at": 67
     },
     "900389d5": {
       "source": "En camino",
       "where": "src/routes/index.fud",
-      "at": 67
+      "at": 68
     },
     "92fa705b": {
       "source": "Una vista, el backend que ya tienes.",
       "where": "src/routes/index.fud",
-      "at": 68
+      "at": 69
     },
     "af74aa7a": {
       "source": "La vista de un <0>.fud</0> solo admite lo que se traduce a otros lenguajes con el mismo resultado. Hoy se pinta en Node. El siguiente paso es pintarla en tu servidor de siempre, con su interfaz generada desde el contrato, y sin Node.",
       "where": "src/routes/index.fud",
-      "at": 69
+      "at": 70
     },
     "1952884f": {
       "source": "Lenguajes de servidor",
       "where": "src/routes/index.fud",
-      "at": 70
+      "at": 71
     },
     "45f34e3e": {
       "source": "TypeScript <0>· hoy</0>",
       "where": "src/routes/index.fud",
-      "at": 71
+      "at": 72
     },
     "347452c7": {
       "source": "C#",
       "where": "src/routes/index.fud",
-      "at": 72
+      "at": 73
     },
     "625b610c": {
       "source": "Java",
       "where": "src/routes/index.fud",
-      "at": 73
+      "at": 74
     },
     "2d64eed8": {
       "source": "Go",
       "where": "src/routes/index.fud",
-      "at": 74
+      "at": 75
     },
     "48469e88": {
       "source": "Rust",
       "where": "src/routes/index.fud",
-      "at": 75
+      "at": 76
     },
     "a917b7eb": {
       "source": "Python",
       "where": "src/routes/index.fud",
-      "at": 76
+      "at": 77
     }
   }
 }

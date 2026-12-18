@@ -3,12 +3,12 @@
     "28882806": {
       "source": "Cada bloque trae sus datos de hidratación, así que sus componentes responden en cuanto llega el bloque, aunque el resto siga en camino.",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 24
+      "at": 25
     },
     "67353404": {
       "source": "En cuanto sale el primer byte, la respuesta ya es un <0>200</0> y no se puede cambiar. Por eso:",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 20
+      "at": 21
     },
     "b564c668": {
       "source": "@await · Fudic",
@@ -20,140 +20,145 @@
       "where": "src/routes/docs/template-syntax/await.fud",
       "at": 1
     },
+    "a0e132b7": {
+      "source": "La página sale en cuanto llegan los datos rápidos, y cada bloque se pinta cuando llega su dato.",
+      "where": "src/routes/docs/template-syntax/await.fud",
+      "at": 2
+    },
     "864eab5f": {
       "source": "En esta página",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 2
+      "at": 3
     },
     "2a9a9e56": {
       "source": "Cómo se usa",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 3
+      "at": 4
     },
     "dd3fb04d": {
       "source": "En orden",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 4
+      "at": 5
     },
     "596c2449": {
       "source": "Errores y status",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 5
+      "at": 6
     },
     "ffe235e1": {
       "source": "Dónde se puede usar",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 6
+      "at": 7
     },
     "4d4013f8": {
       "source": "El estándar: <template for>",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 7
+      "at": 8
     },
     "c88328a9": {
       "source": "El estándar, en MDN",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 8
+      "at": 9
     },
     "f8c7549b": {
       "source": "@await",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 9
+      "at": 10
     },
     "e331701f": {
       "source": "Una página que espera a todos sus datos no envía nada hasta que termina la consulta más lenta. Con <0>@await</0>, la página sale en cuanto tiene los datos rápidos, y cada bloque se pinta en su sitio cuando llega su dato, sin JavaScript.",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 10
+      "at": 11
     },
     "ad72123e": {
       "source": "En el <0>.fudapi</0> de la página, un campo marcado con <1>later</1> llega después (<2>Los datos de la página</2>):",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 11
+      "at": 12
     },
     "3dd6c368": {
       "source": "load ssr\n  title    str\n  summary  Summary  later",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 12
+      "at": 13
     },
     "4f76d05e": {
       "source": "El servidor lo devuelve como una promesa, sin esperarla:",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 13
+      "at": 14
     },
     "d6194757": {
       "source": "load.handle(() => ('{'\n  title: ''Panel'',\n  summary: stats.monthly(),\n'}'));",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 14
+      "at": 15
     },
     "61c79aa3": {
       "source": "Y la vista lo espera donde lo pinta:",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 15
+      "at": 16
     },
     "c50507d1": {
       "source": "<h1>@data.title</h1>\n\n@await data.summary '{'\n  <p>@data.summary.active of @data.summary.total active</p>\n'}' @catch (e) '{'\n  <p role=\"alert\">The summary could not be loaded.</p>\n'}'",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 16
+      "at": 17
     },
     "5355ac29": {
       "source": "El <0><h1></0> sale con el primer byte, y el resumen, cuando llega. Dentro del bloque, <1>data.summary</1> ya es su valor; fuera, no se puede leer.",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 17
+      "at": 18
     },
     "2ff514d4": {
       "source": "Las promesas arrancan todas a la vez, pero los bloques se pintan en el orden del documento: uno espera al anterior. Pon lo más lento al final.",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 18
+      "at": 19
     },
     "c199b848": {
       "source": "No hay rama de «Cargando…»: quitarla al llegar el dato necesitaría JavaScript. Para que la página no salte cuando llegue el dato, resérvale el hueco con CSS, por ejemplo con una altura mínima.",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 19
+      "at": 20
     },
     "248e81f3": {
       "source": "<0>Lo que decide si la página existe</0> (si no se encuentra, si falta permiso o si hay que redirigir) se resuelve en <1>load</1>, antes de devolver nada.",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 21
+      "at": 22
     },
     "d62dc253": {
       "source": "<0>Lo que falla en un campo <1>later</1></0> va al <2>@catch</2> de su bloque. Sin <3>@catch</3>, el bloque no pinta nada y la página sigue.",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 22
+      "at": 23
     },
     "331f4921": {
       "source": "Solo en el cuerpo de una ruta (<0><1>FUD1322</1></0>). Un componente recibe el valor ya resuelto, como una prop, así que no sabe si llegó antes o después.",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 23
+      "at": 24
     },
     "bbd65104": {
       "source": "El estándar: <0><template for></0>",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 25
+      "at": 26
     },
     "d0830b5e": {
       "source": "Otros frameworks pintan cada bloque en cuanto llega, sin esperar al anterior: lo envían al final y lo mueven a su sitio con un script. Fudic no usa ese script, porque el estándar ya trae la pieza: el atributo <0><1>for</1></0> de <2><template></2>. El navegador coloca el contenido en su hueco, llegue cuando llegue:",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 26
+      "at": 27
     },
     "acfd3d9c": {
       "source": "<section>\n  <?start name=\"summary\">Loading…<?end>\n</section>\n\n<template for=\"summary\">\n  <p>87 of 120 active.</p>\n</template>",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 27
+      "at": 28
     },
     "a72225dc": {
       "source": "<0><template for></0> ya está en el estándar, y Chrome y Edge traen el soporte inicial. Cuando esté en todos los navegadores, Fudic lo emitirá por debajo de <1>@await</1>, y tu vista no cambiará. Hasta entonces, Fudic pinta los bloques en orden, que funciona en cualquier navegador.",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 28
+      "at": 29
     },
     "abe82030": {
       "source": "<0><1><template for></1></0>: el contenido que el navegador coloca en su hueco.",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 29
+      "at": 30
     },
     "1953b258": {
       "source": "<0>El explicador de la propuesta</0>, en el WICG.",
       "where": "src/routes/docs/template-syntax/await.fud",
-      "at": 30
+      "at": 31
     }
   }
 }

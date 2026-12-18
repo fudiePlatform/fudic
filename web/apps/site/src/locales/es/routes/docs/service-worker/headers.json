@@ -12,107 +12,113 @@
       "where": "src/routes/docs/service-worker/headers.fud",
       "at": 1
     },
+    "2dd55915": {
+      "source": "sw.headers y la CSP del Service Worker de Fudic.",
+      "translation": "sw.headers y la CSP del Service Worker de Fudic.",
+      "where": "src/routes/docs/service-worker/headers.fud",
+      "at": 2
+    },
     "d1c34b9f": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 2
+      "at": 3
     },
     "dd4cf09a": {
       "source": "sw.headers",
       "translation": "sw.headers",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 3
+      "at": 4
     },
     "e2c86b51": {
       "source": "Por qué unsafe-eval",
       "translation": "Por qué unsafe-eval",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 4
+      "at": 5
     },
     "ea766751": {
       "source": "Detalles",
       "translation": "Detalles",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 5
+      "at": 6
     },
     "b751f5cf": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 6
+      "at": 7
     },
     "ebf6702f": {
       "source": "Las cabeceras del Service Worker",
       "translation": "Las cabeceras del Service Worker",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 7
+      "at": 8
     },
     "623424f0": {
       "source": "El Service Worker no hereda la política de seguridad de la página: tiene la suya, en <0>sw.headers</0>. Es la única que permite <1>''unsafe-eval''</1>, porque sin ese permiso no podría cargar el código de las rutas.",
       "translation": "El Service Worker no hereda la política de seguridad de la página: tiene la suya, en <0>sw.headers</0>. Es la única que permite <1>''unsafe-eval''</1>, porque sin ese permiso no podría cargar el código de las rutas.",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 8
+      "at": 9
     },
     "bd002853": {
       "source": "Va en la raíz de la app, junto a <0>sw.json</0>, y contiene las cabeceras con las que se sirve <1>/fudic-sw.js</1>. Este es el que escriben <2>fudic new --sw</2> y <3>fudic g sw</3>:",
       "translation": "Va en la raíz de la app, junto a <0>sw.json</0>, y contiene las cabeceras con las que se sirve <1>/fudic-sw.js</1>. Este es el que escriben <2>fudic new --sw</2> y <3>fudic g sw</3>:",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 9
+      "at": 10
     },
     "d56a2717": {
       "source": "# The headers of /fudic-sw.js. A Service Worker does not inherit the page''s policy.\n# ''unsafe-eval'' is what lets it link the route chunks: without it the worker installs\n# but paints no page, and every page goes to the server.\n\nContent-Security-Policy:\n  default-src ''self''\n  script-src ''self'' ''unsafe-eval''",
       "translation": "# The headers of /fudic-sw.js. A Service Worker does not inherit the page''s policy.\n# ''unsafe-eval'' is what lets it link the route chunks: without it the worker installs\n# but paints no page, and every page goes to the server.\n\nContent-Security-Policy:\n  default-src ''self''\n  script-src ''self'' ''unsafe-eval''",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 10
+      "at": 11
     },
     "ae1997ac": {
       "source": "El formato es el de <0>page.headers</0> y <1>assets.headers</1>: una cabecera por línea, continuaciones sangradas y <2>#</2> para los comentarios (<3>Las cabeceras</3>).",
       "translation": "El formato es el de <0>page.headers</0> y <1>assets.headers</1>: una cabecera por línea, continuaciones sangradas y <2>#</2> para los comentarios (<3>Las cabeceras</3>).",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 11
+      "at": 12
     },
     "19eecac4": {
       "source": "Por qué <0>''unsafe-eval''</0>",
       "translation": "Por qué <0>''unsafe-eval''</0>",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 12
+      "at": 13
     },
     "f3b5ad6d": {
       "source": "Es una limitación del estándar: un Service Worker no puede cargar módulos con <0>import()</0>, y <1>importScripts()</1> solo funciona mientras se instala. Para cargar el código de una ruta cuando se visita, Fudic lo evalúa con <2>new Function</2>.",
       "translation": "Es una limitación del estándar: un Service Worker no puede cargar módulos con <0>import()</0>, y <1>importScripts()</1> solo funciona mientras se instala. Para cargar el código de una ruta cuando se visita, Fudic lo evalúa con <2>new Function</2>.",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 13
+      "at": 14
     },
     "4807f764": {
       "source": "El permiso vale solo dentro del Service Worker. La página sigue sin <0>''unsafe-eval''</0>, y ponerlo en <1>page.headers</1> da un aviso.",
       "translation": "El permiso vale solo dentro del Service Worker. La página sigue sin <0>''unsafe-eval''</0>, y ponerlo en <1>page.headers</1> da un aviso.",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 14
+      "at": 15
     },
     "7cf57632": {
       "source": "Sin <0>''unsafe-eval''</0>, el Service Worker se instala pero no pinta ninguna página, y todas las navegaciones van al servidor. El build avisa (<1><2>FUD1548</2></1>).",
       "translation": "Sin <0>''unsafe-eval''</0>, el Service Worker se instala pero no pinta ninguna página, y todas las navegaciones van al servidor. El build avisa (<1><2>FUD1548</2></1>).",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 15
+      "at": 16
     },
     "81586c35": {
       "source": "Un <0>sw.headers</0> sin <1>sw.json</1> sobra, y avisa (<2><3>FUD1554</3></2>).",
       "translation": "Un <0>sw.headers</0> sin <1>sw.json</1> sobra, y avisa (<2><3>FUD1554</3></2>).",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 16
+      "at": 17
     },
     "12e7aa2e": {
       "source": "<0><1>importScripts()</1></0>: por qué un Service Worker no carga módulos cuando quiere.",
       "translation": "<0><1>importScripts()</1></0>: por qué un Service Worker no carga módulos cuando quiere.",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 17
+      "at": 18
     },
     "057e2c40": {
       "source": "<0><1>script-src</1></0> y <2>''unsafe-eval''</2>.",
       "translation": "<0><1>script-src</1></0> y <2>''unsafe-eval''</2>.",
       "where": "src/routes/docs/service-worker/headers.fud",
-      "at": 18
+      "at": 19
     }
   }
 }

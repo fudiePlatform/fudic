@@ -139,6 +139,8 @@ function extract(cwd: string, target: Target, io: ReadIo, diagnostics: PlanDiagn
     ]),
   ];
 
+  // The `<meta>` the app translates beyond HTML's own: its libraries' `.fud` too, as the app compiles them.
+  const meta = target.config.i18nMeta === undefined ? {} : { meta: target.config.i18nMeta };
   const found: Found[] = [];
   for (const absolute of files) {
     const source = io.read(absolute);
@@ -147,7 +149,7 @@ function extract(cwd: string, target: Target, io: ReadIo, diagnostics: PlanDiagn
     const name = relativeTo(target.path, absolute);
     const file = relativeTo(cwd, absolute);
     const result = absolute.endsWith('.fud')
-      ? extractMessages(source, name)
+      ? extractMessages(source, name, meta)
       : absolute.endsWith(API_EXTENSION)
         ? extractApiMessages(source, name)
         : extractScriptMessages(source, name);

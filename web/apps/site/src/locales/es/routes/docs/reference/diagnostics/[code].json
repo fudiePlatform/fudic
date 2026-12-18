@@ -12,41 +12,47 @@
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
       "at": 1
     },
+    "72c3b4f2": {
+      "source": "Qué significa este diagnóstico de Fudic y cómo se arregla.",
+      "translation": "Qué significa este diagnóstico de Fudic y cómo se arregla.",
+      "where": "src/routes/docs/reference/diagnostics/[code].fud",
+      "at": 2
+    },
     "d5cbaeb2": {
       "source": "Código",
       "translation": "Código",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
-      "at": 2
+      "at": 3
     },
     "f112bf10": {
       "source": "FUD0010",
       "translation": "FUD0010",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
-      "at": 3
+      "at": 4
     },
     "a550a2d2": {
       "source": "Buscar",
       "translation": "Buscar",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
-      "at": 4
+      "at": 5
     },
     "db2f8964": {
       "source": "Fix",
       "translation": "Fix",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
-      "at": 5
+      "at": 6
     },
     "2c3763ae": {
       "source": "Replaced by",
       "translation": "Replaced by",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
-      "at": 6
+      "at": 7
     },
     "d2fdf792": {
       "source": "Diagnóstico no encontrado",
       "translation": "Diagnóstico no encontrado",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
-      "at": 7
+      "at": 8
     },
     "117e55b8": {
       "source": "No hay ningún diagnóstico <0>{asked}</0>. Un código es <1>FUD</1> y cuatro cifras, como <2>FUD0010</2>.",
@@ -55,13 +61,13 @@
         "asked": "data.asked"
       },
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
-      "at": 8
+      "at": 9
     },
     "38fea5e0": {
       "source": "Todos los diagnósticos: de dónde salen y cómo se buscan",
       "translation": "Todos los diagnósticos: de dónde salen y cómo se buscan",
       "where": "src/routes/docs/reference/diagnostics/[code].fud",
-      "at": 9
+      "at": 10
     }
   }
 }

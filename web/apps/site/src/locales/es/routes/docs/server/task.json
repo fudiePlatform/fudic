@@ -12,155 +12,161 @@
       "where": "src/routes/docs/server/task.fud",
       "at": 1
     },
+    "71d68a9d": {
+      "source": "Una función de servidor con su estado como signals.",
+      "translation": "Una función de servidor con su estado como signals.",
+      "where": "src/routes/docs/server/task.fud",
+      "at": 2
+    },
     "9d7de66a": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/server/task.fud",
-      "at": 2
+      "at": 3
     },
     "6e249055": {
       "source": "Para qué",
       "translation": "Para qué",
       "where": "src/routes/docs/server/task.fud",
-      "at": 3
+      "at": 4
     },
     "1cc118d7": {
       "source": "Una búsqueda que sigue a un signal",
       "translation": "Una búsqueda que sigue a un signal",
       "where": "src/routes/docs/server/task.fud",
-      "at": 4
+      "at": 5
     },
     "2db0b445": {
       "source": "run: un cambio",
       "translation": "run: un cambio",
       "where": "src/routes/docs/server/task.fud",
-      "at": 5
+      "at": 6
     },
     "1ac9098c": {
       "source": "Cuánto vive",
       "translation": "Cuánto vive",
       "where": "src/routes/docs/server/task.fud",
-      "at": 6
+      "at": 7
     },
     "6c0a592a": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/server/task.fud",
-      "at": 7
+      "at": 8
     },
     "f0700132": {
       "source": "task",
       "translation": "task",
       "where": "src/routes/docs/server/task.fud",
-      "at": 8
+      "at": 9
     },
     "0ae26cc1": {
       "source": "Una llamada con <0>await</0> devuelve el valor, pero la vista necesita más: saber si la llamada sigue en marcha, enseñar el error y evitar que una búsqueda vieja pise a la nueva. <1>task</1>, de <2>@fudic/core</2>, envuelve una función y lleva todo eso como <3>signals</3>:",
       "translation": "Una llamada con <0>await</0> devuelve el valor, pero la vista necesita más: saber si la llamada sigue en marcha, enseñar el error y evitar que una búsqueda vieja pise a la nueva. <1>task</1>, de <2>@fudic/core</2>, envuelve una función y lleva todo eso como <3>signals</3>:",
       "where": "src/routes/docs/server/task.fud",
-      "at": 9
+      "at": 10
     },
     "03744225": {
       "source": "@code '{'\n  import '{' task '}' from \"@fudic/core\";\n\n  const saving = task(save);\n'}'\n\n<button type=\"button\" @click=@(() => saving.run('{' id: 3 '}')) disabled=@saving.pending()>\n  Save\n</button>\n<p role=\"alert\">@saving.message()</p>",
       "translation": "@code '{'\n  import '{' task '}' from \"@fudic/core\";\n\n  const saving = task(save);\n'}'\n\n<button type=\"button\" @click=@(() => saving.run('{' id: 3 '}')) disabled=@saving.pending()>\n  Save\n</button>\n<p role=\"alert\">@saving.message()</p>",
       "where": "src/routes/docs/server/task.fud",
-      "at": 10
+      "at": 11
     },
     "147e5941": {
       "source": "Lo que se lee:",
       "translation": "Lo que se lee:",
       "where": "src/routes/docs/server/task.fud",
-      "at": 11
+      "at": 12
     },
     "5fc9334f": {
       "source": "<0>value()</0>: la última respuesta. Se mantiene mientras llega la siguiente, para que una lista no se vacíe al buscar.",
       "translation": "<0>value()</0>: la última respuesta. Se mantiene mientras llega la siguiente, para que una lista no se vacíe al buscar.",
       "where": "src/routes/docs/server/task.fud",
-      "at": 12
+      "at": 13
     },
     "2e21c5bd": {
       "source": "<0>pending()</0>: si hay una llamada en marcha.",
       "translation": "<0>pending()</0>: si hay una llamada en marcha.",
       "where": "src/routes/docs/server/task.fud",
-      "at": 13
+      "at": 14
     },
     "0df62fdb": {
       "source": "<0>message()</0>: el mensaje del último error, o <1>\"\"</1>. El de un <2>fails</2> llega ya traducido (<3>Errores que se quedan en la página</3>).",
       "translation": "<0>message()</0>: el mensaje del último error, o <1>\"\"</1>. El de un <2>fails</2> llega ya traducido (<3>Errores que se quedan en la página</3>).",
       "where": "src/routes/docs/server/task.fud",
-      "at": 14
+      "at": 15
     },
     "12476afc": {
       "source": "<0>progress()</0>: los bytes subidos y bajados, para la barra de una subida.",
       "translation": "<0>progress()</0>: los bytes subidos y bajados, para la barra de una subida.",
       "where": "src/routes/docs/server/task.fud",
-      "at": 15
+      "at": 16
     },
     "0f606962": {
       "source": "El segundo argumento de <0>task</0> es una función que devuelve los argumentos de la llamada. La tarea llama sola cada vez que cambia un signal que lee esa función:",
       "translation": "El segundo argumento de <0>task</0> es una función que devuelve los argumentos de la llamada. La tarea llama sola cada vez que cambia un signal que lee esa función:",
       "where": "src/routes/docs/server/task.fud",
-      "at": 16
+      "at": 17
     },
     "dcc57039": {
       "source": "@code '{'\n  const query = signal(\"\");\n  const found = task(search, () => ('{' q: query() '}'), '{' initial: data.users '}');\n'}'\n\n<input type=\"search\" aria-label=\"Search\" @input=@(() => query.set($value))>\n@foreach (const p of found.value()) key (p.id) '{'\n  <p>@p.name</p>\n'}'",
       "translation": "@code '{'\n  const query = signal(\"\");\n  const found = task(search, () => ('{' q: query() '}'), '{' initial: data.users '}');\n'}'\n\n<input type=\"search\" aria-label=\"Search\" @input=@(() => query.set($value))>\n@foreach (const p of found.value()) key (p.id) '{'\n  <p>@p.name</p>\n'}'",
       "where": "src/routes/docs/server/task.fud",
-      "at": 17
+      "at": 18
     },
     "8fb7332d": {
       "source": "Cada tecla lanza una búsqueda y cancela la anterior, así que siempre gana la última. <0>initial</0> es lo que se pinta antes de la primera.",
       "translation": "Cada tecla lanza una búsqueda y cancela la anterior, así que siempre gana la última. <0>initial</0> es lo que se pinta antes de la primera.",
       "where": "src/routes/docs/server/task.fud",
-      "at": 18
+      "at": 19
     },
     "33ee9955": {
       "source": "<0>run</0>: un cambio",
       "translation": "<0>run</0>: un cambio",
       "where": "src/routes/docs/server/task.fud",
-      "at": 19
+      "at": 20
     },
     "81c7d4ba": {
       "source": "Sin fuente, la tarea llama cuando se lo pides, con <0>run(args)</0>. <1>run</1> nunca lanza. Devuelve <2>'{' ok: true, value '}'</2> si sale bien, <3>'{' ok: false, error '}'</3> si falla y <4>'{' ok: false '}'</4>, sin <5>error</5>, si se canceló (<6><7>TaskResult</7></6>). Así se escribe sin <8>try</8> un cambio optimista, el que se pinta antes de que responda el servidor:",
       "translation": "Sin fuente, la tarea llama cuando se lo pides, con <0>run(args)</0>. <1>run</1> nunca lanza. Devuelve <2>'{' ok: true, value '}'</2> si sale bien, <3>'{' ok: false, error '}'</3> si falla y <4>'{' ok: false '}'</4>, sin <5>error</5>, si se canceló (<6><7>TaskResult</7></6>). Así se escribe sin <8>try</8> un cambio optimista, el que se pinta antes de que responda el servidor:",
       "where": "src/routes/docs/server/task.fud",
-      "at": 20
+      "at": 21
     },
     "e6ba173d": {
       "source": "async function activate(p: Person, active: boolean) '{'\n  mark(p.id, active);                          // paint it first\n  const r = await saving.run('{' id: p.id, active '}');\n  if (!r.ok) mark(p.id, !active);              // undo it if the server says no\n'}'",
       "translation": "async function activate(p: Person, active: boolean) '{'\n  mark(p.id, active);                          // paint it first\n  const r = await saving.run('{' id: p.id, active '}');\n  if (!r.ok) mark(p.id, !active);              // undo it if the server says no\n'}'",
       "where": "src/routes/docs/server/task.fud",
-      "at": 21
+      "at": 22
     },
     "181e0694": {
       "source": "<0>Dos llamadas seguidas</0> a un <1>get</1>: la nueva cancela la anterior. Si son a un <2>post</2>, <3>put</3>, <4>patch</4> o <5>delete</5>, esperan en fila, y ningún cambio se pierde por pulsar dos veces.",
       "translation": "<0>Dos llamadas seguidas</0> a un <1>get</1>: la nueva cancela la anterior. Si son a un <2>post</2>, <3>put</3>, <4>patch</4> o <5>delete</5>, esperan en fila, y ningún cambio se pierde por pulsar dos veces.",
       "where": "src/routes/docs/server/task.fud",
-      "at": 22
+      "at": 23
     },
     "17135eb5": {
       "source": "<0><1>cancel()</1></0> aborta la llamada en marcha, también en el servidor.",
       "translation": "<0><1>cancel()</1></0> aborta la llamada en marcha, también en el servidor.",
       "where": "src/routes/docs/server/task.fud",
-      "at": 23
+      "at": 24
     },
     "43c51b8e": {
       "source": "Una tarea creada en <0>@code</0> es del componente: cuando el componente sale de la página, cancela lo que tiene en marcha. En el servidor nunca llama, y pinta <1>initial</1>.",
       "translation": "Una tarea creada en <0>@code</0> es del componente: cuando el componente sale de la página, cancela lo que tiene en marcha. En el servidor nunca llama, y pinta <1>initial</1>.",
       "where": "src/routes/docs/server/task.fud",
-      "at": 24
+      "at": 25
     },
     "795b1446": {
       "source": "<0><1>AbortController</1></0>: lo que usa <2>task</2> para cancelar.",
       "translation": "<0><1>AbortController</1></0>: lo que usa <2>task</2> para cancelar.",
       "where": "src/routes/docs/server/task.fud",
-      "at": 25
+      "at": 26
     },
     "40fd2b7e": {
       "source": "<0><1>aria-live</1></0>: anunciar «Buscando…» a un lector de pantalla.",
       "translation": "<0><1>aria-live</1></0>: anunciar «Buscando…» a un lector de pantalla.",
       "where": "src/routes/docs/server/task.fud",
-      "at": 26
+      "at": 27
     }
   }
 }

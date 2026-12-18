@@ -4,13 +4,13 @@
       "source": "Un texto sin plural sale ya escrito en el HTML. Un texto con plural dentro de un componente que se hidrata tiene que elegir su forma en el navegador. Solo en ese caso la página descarga la pieza de <0>@fudic/i18n</0> que hace esa elección.",
       "translation": "Un texto sin plural sale ya escrito en el HTML. Un texto con plural dentro de un componente que se hidrata tiene que elegir su forma en el navegador. Solo en ese caso la página descarga la pieza de <0>@fudic/i18n</0> que hace esa elección.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 26
+      "at": 27
     },
     "82044204": {
       "source": "Las traducciones viven en <0>src/locales</0>, en un JSON por fichero fuente y por idioma. Los escribe <1>fudic translate</1>, y quien traduce rellena el campo <2>translation</2> de cada mensaje. El build solo los lee.",
       "translation": "Las traducciones viven en <0>src/locales</0>, en un JSON por fichero fuente y por idioma. Los escribe <1>fudic translate</1>, y quien traduce rellena el campo <2>translation</2> de cada mensaje. El build solo los lee.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 12
+      "at": 13
     },
     "d6160865": {
       "source": "Los catálogos · Fudic",
@@ -24,221 +24,227 @@
       "where": "src/routes/docs/i18n/catalogs.fud",
       "at": 1
     },
+    "ba879eab": {
+      "source": "fudic translate escribe un JSON por fichero y por idioma.",
+      "translation": "fudic translate escribe un JSON por fichero y por idioma.",
+      "where": "src/routes/docs/i18n/catalogs.fud",
+      "at": 2
+    },
     "f2b8eb11": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 2
+      "at": 3
     },
     "3bfdf6c6": {
       "source": "fudic translate",
       "translation": "fudic translate",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 3
+      "at": 4
     },
     "1feaa573": {
       "source": "Un catálogo por fichero fuente",
       "translation": "Un catálogo por fichero fuente",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 4
+      "at": 5
     },
     "c6e4eecd": {
       "source": "Plurales",
       "translation": "Plurales",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 5
+      "at": 6
     },
     "47ed8d3b": {
       "source": "Lo que falta",
       "translation": "Lo que falta",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 6
+      "at": 7
     },
     "2cbc8389": {
       "source": "Un texto que cambia",
       "translation": "Un texto que cambia",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 7
+      "at": 8
     },
     "a6fc7454": {
       "source": "En el editor",
       "translation": "En el editor",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 8
+      "at": 9
     },
     "82500a04": {
       "source": "Detalles",
       "translation": "Detalles",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 9
+      "at": 10
     },
     "045e1b76": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 10
+      "at": 11
     },
     "a9049acf": {
       "source": "Los catálogos",
       "translation": "Los catálogos",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 11
+      "at": 12
     },
     "d2adeac2": {
       "source": "Recorre los <0>.fud</0>, los <1>.fudapi</1> y los <2>.ts</2> de la app y de sus librerías, saca los mensajes y los añade a los catálogos sin tocar lo que ya está traducido. Al terminar dice, por idioma, cuántos mensajes hay, cuántos son nuevos y cuántos faltan por traducir.",
       "translation": "Recorre los <0>.fud</0>, los <1>.fudapi</1> y los <2>.ts</2> de la app y de sus librerías, saca los mensajes y los añade a los catálogos sin tocar lo que ya está traducido. Al terminar dice, por idioma, cuántos mensajes hay, cuántos son nuevos y cuántos faltan por traducir.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 13
+      "at": 14
     },
     "a6d82d8a": {
       "source": "Es un comando aparte: <0>fudic dev</0> y el build no extraen nada ni escriben ningún catálogo. Se ejecuta cuando hay textos nuevos que traducir.",
       "translation": "Es un comando aparte: <0>fudic dev</0> y el build no extraen nada ni escriben ningún catálogo. Se ejecuta cuando hay textos nuevos que traducir.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 14
+      "at": 15
     },
     "950af764": {
       "source": "Los mensajes de <0>src/components/app-cart.fud</0> en español están en <1>src/locales/es/components/app-cart.json</1>. Dos personas que traducen componentes distintos nunca tocan el mismo fichero.",
       "translation": "Los mensajes de <0>src/components/app-cart.fud</0> en español están en <1>src/locales/es/components/app-cart.json</1>. Dos personas que traducen componentes distintos nunca tocan el mismo fichero.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 15
+      "at": 16
     },
     "c986ac88": {
       "source": "'{'\n  \"app-cart\": '{'\n    \"6cf49a24\": '{'\n      \"source\": \"Add a coffee\",\n      \"translation\": \"Añadir un café\",\n      \"where\": \"src/components/app-cart.fud\",\n      \"at\": 0\n    '}'\n  '}'\n'}'",
       "translation": "'{'\n  \"app-cart\": '{'\n    \"6cf49a24\": '{'\n      \"source\": \"Add a coffee\",\n      \"translation\": \"Añadir un café\",\n      \"where\": \"src/components/app-cart.fud\",\n      \"at\": 0\n    '}'\n  '}'\n'}'",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 16
+      "at": 17
     },
     "7783874a": {
       "source": "<0><1>source</1></0> es el texto en el idioma del código, y <2><3>translation</3></2> su traducción. <4>translation</4> es lo único que se edita.",
       "translation": "<0><1>source</1></0> es el texto en el idioma del código, y <2><3>translation</3></2> su traducción. <4>translation</4> es lo único que se edita.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 17
+      "at": 18
     },
     "074b815e": {
       "source": "<0>La clave sale del texto</0> y del componente en que está, así que un texto repetido en el mismo componente se traduce una sola vez.",
       "translation": "<0>La clave sale del texto</0> y del componente en que está, así que un texto repetido en el mismo componente se traduce una sola vez.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 18
+      "at": 19
     },
     "32f3d481": {
       "source": "<0><1>where</1> es el fichero, no la línea</0>: mover un texto no cambia el catálogo.",
       "translation": "<0><1>where</1> es el fichero, no la línea</0>: mover un texto no cambia el catálogo.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 19
+      "at": 20
     },
     "6acd2a6d": {
       "source": "Un mensaje se escribe en un subconjunto de <0>ICU MessageFormat</0>, el formato de Unicode para mensajes traducibles. Además de los huecos, tiene plurales y alternativas:",
       "translation": "Un mensaje se escribe en un subconjunto de <0>ICU MessageFormat</0>, el formato de Unicode para mensajes traducibles. Además de los huecos, tiene plurales y alternativas:",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 20
+      "at": 21
     },
     "6bacc591": {
       "source": "<p>@n() coffees in the cart</p>",
       "translation": "<p>@n() coffees in the cart</p>",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 21
+      "at": 22
     },
     "06b9e483": {
       "source": "\"source\": \"'{'n'}' coffees in the cart\",\n\"translation\": \"'{'n, plural, =0 '{'El carrito está vacío'}' one '{'# café en el carrito'}' other '{'# cafés en el carrito'}}'\"",
       "translation": "\"source\": \"'{'n'}' coffees in the cart\",\n\"translation\": \"'{'n, plural, =0 '{'El carrito está vacío'}' one '{'# café en el carrito'}' other '{'# cafés en el carrito'}}'\"",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 22
+      "at": 23
     },
     "74ace5a3": {
       "source": "<0><1>plural</1></0> elige por número. Las categorías (<2>one</2>, <3>few</3>, <4>many</4>, <5>other</5>…) son las del idioma, según <6><7>Intl.PluralRules</7></6>; <8>=0</8> es un número exacto y <9>#</9> el número formateado.",
       "translation": "<0><1>plural</1></0> elige por número. Las categorías (<2>one</2>, <3>few</3>, <4>many</4>, <5>other</5>…) son las del idioma, según <6><7>Intl.PluralRules</7></6>; <8>=0</8> es un número exacto y <9>#</9> el número formateado.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 23
+      "at": 24
     },
     "11b5f983": {
       "source": "<0><1>select</1></0> elige por un valor: <2>'{'role, select, admin '{'…'}' other '{'…'}}'</2>.",
       "translation": "<0><1>select</1></0> elige por un valor: <2>'{'role, select, admin '{'…'}' other '{'…'}}'</2>.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 24
+      "at": 25
     },
     "a9584642": {
       "source": "<0>El idioma del código también tiene catálogo.</0> Es donde «'{'n'}' coffees» se convierte en un plural en inglés: el código dice qué se pinta, y el catálogo cómo se dice.",
       "translation": "<0>El idioma del código también tiene catálogo.</0> Es donde «'{'n'}' coffees» se convierte en un plural en inglés: el código dice qué se pinta, y el catálogo cómo se dice.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 25
+      "at": 26
     },
     "ee480178": {
       "source": "El estándar aún no tiene un formateador de mensajes. <0><1>Intl.MessageFormat</1></0> es la propuesta del TC39 para añadirlo, sobre MessageFormat 2 de Unicode.",
       "translation": "El estándar aún no tiene un formateador de mensajes. <0><1>Intl.MessageFormat</1></0> es la propuesta del TC39 para añadirlo, sobre MessageFormat 2 de Unicode.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 27
+      "at": 28
     },
     "9c6e6997": {
       "source": "Un mensaje sin <0>translation</0> se pinta en el idioma del código. No es un error ni un aviso del build: una página a medio traducir funciona, y <1>fudic translate</1> dice qué falta.",
       "translation": "Un mensaje sin <0>translation</0> se pinta en el idioma del código. No es un error ni un aviso del build: una página a medio traducir funciona, y <1>fudic translate</1> dice qué falta.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 28
+      "at": 29
     },
     "c761c078": {
       "source": "Si cambias «Add a coffee» por «Add another coffee», la traducción no se pierde. <0>fudic translate</0> la conserva y añade <1>review</1> con el texto anterior:",
       "translation": "Si cambias «Add a coffee» por «Add another coffee», la traducción no se pierde. <0>fudic translate</0> la conserva y añade <1>review</1> con el texto anterior:",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 29
+      "at": 30
     },
     "fecce0c5": {
       "source": "\"source\": \"Add another coffee\",\n\"translation\": \"Añadir un café\",\n\"review\": \"Add a coffee\"",
       "translation": "\"source\": \"Add another coffee\",\n\"translation\": \"Añadir un café\",\n\"review\": \"Add a coffee\"",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 30
+      "at": 31
     },
     "f9da65d2": {
       "source": "Mientras tanto se usa la traducción que había. Quien traduce la revisa y borra <0>review</0>. Un mensaje que ya no existe se borra del catálogo; su traducción queda en el historial de git.",
       "translation": "Mientras tanto se usa la traducción que había. Quien traduce la revisa y borra <0>review</0>. Un mensaje que ya no existe se borra del catálogo; su traducción queda en el historial de git.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 31
+      "at": 32
     },
     "84a2f5fb": {
       "source": "En VS Code, el hover sobre un texto de un <0>.fud</0> enseña sus traducciones, una línea por idioma, y <1>—</1> donde falta. El editor vuelve a leer los catálogos cada vez que cambian.",
       "translation": "En VS Code, el hover sobre un texto de un <0>.fud</0> enseña sus traducciones, una línea por idioma, y <1>—</1> donde falta. El editor vuelve a leer los catálogos cada vez que cambian.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 32
+      "at": 33
     },
     "01d9d4c6": {
       "source": "<0>Una traducción con huecos o etiquetas distintos de los del original</0> es un error de <1>fudic translate</1>, <2><3>FUD1024</3></2>. El orden puede cambiar; el conjunto no.",
       "translation": "<0>Una traducción con huecos o etiquetas distintos de los del original</0> es un error de <1>fudic translate</1>, <2><3>FUD1024</3></2>. El orden puede cambiar; el conjunto no.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 33
+      "at": 34
     },
     "771b0af5": {
       "source": "<0>Un catálogo que no es JSON válido</0> es <1><2>FUD1023</2></1>, y <3>fudic translate</3> no lo reescribe, para no perder sus traducciones.",
       "translation": "<0>Un catálogo que no es JSON válido</0> es <1><2>FUD1023</2></1>, y <3>fudic translate</3> no lo reescribe, para no perder sus traducciones.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 34
+      "at": 35
     },
     "c7b51a2a": {
       "source": "<0>Un <1>t()</1> que no se puede extraer</0>, como <2>t(label)</2>, es <3><4>FUD1020</4></3>. <5>fudic translate</5> lo dice y deja como está el catálogo de ese fichero hasta que se arregle, para no borrar su traducción.",
       "translation": "<0>Un <1>t()</1> que no se puede extraer</0>, como <2>t(label)</2>, es <3><4>FUD1020</4></3>. <5>fudic translate</5> lo dice y deja como está el catálogo de ese fichero hasta que se arregle, para no borrar su traducción.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 35
+      "at": 36
     },
     "380685db": {
       "source": "<0>Un <1>'{'</1> o un <2>''</2> del texto</0> se escribe en el mensaje como en ICU: <3>'''{'''</3> y <4>''''</4>.",
       "translation": "<0>Un <1>'{'</1> o un <2>''</2> del texto</0> se escribe en el mensaje como en ICU: <3>'''{'''</3> y <4>''''</4>.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 36
+      "at": 37
     },
     "75111a9e": {
       "source": "<0>Con un solo idioma no hay catálogos.</0> <1>fudic translate</1> lo dice y no escribe nada.",
       "translation": "<0>Con un solo idioma no hay catálogos.</0> <1>fudic translate</1> lo dice y no escribe nada.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 37
+      "at": 38
     },
     "6add31cf": {
       "source": "<0><1>Intl.PluralRules</1></0>: las categorías de plural de cada idioma.",
       "translation": "<0><1>Intl.PluralRules</1></0>: las categorías de plural de cada idioma.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 38
+      "at": 39
     },
     "ef875cb8": {
       "source": "<0><1>Intl</1></0>: el formateo según el idioma.",
       "translation": "<0><1>Intl</1></0>: el formateo según el idioma.",
       "where": "src/routes/docs/i18n/catalogs.fud",
-      "at": 39
+      "at": 40
     }
   }
 }

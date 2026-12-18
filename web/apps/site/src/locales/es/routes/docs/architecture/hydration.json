@@ -4,13 +4,13 @@
       "source": "<0>Normal</0>: lo que importa <1>fudic-main.js</1>, que es lo que escucha el primer gesto. El <2>103 Early Hints</2> lleva la misma lista.",
       "translation": "<0>Normal</0>: lo que importa <1>fudic-main.js</1>, que es lo que escucha el primer gesto. El <2>103 Early Hints</2> lleva la misma lista.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 34
+      "at": 35
     },
     "53045903": {
       "source": "<0>fudic-main.js</0> escucha los eventos en fase de captura, sin descargar ningún componente. El resto de su trabajo espera a que el navegador esté libre.",
       "translation": "<0>fudic-main.js</0> escucha los eventos en fase de captura, sin descargar ningún componente. El resto de su trabajo espera a que el navegador esté libre.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 24
+      "at": 25
     },
     "3eb0d585": {
       "source": "Cuándo despierta un componente · Fudic",
@@ -24,239 +24,245 @@
       "where": "src/routes/docs/architecture/hydration.fud",
       "at": 1
     },
+    "ae9e8a71": {
+      "source": "La página llega pintada; cada componente interactivo trae su estado en el HTML y despierta cuando hace falta.",
+      "translation": "La página llega pintada; cada componente interactivo trae su estado en el HTML y despierta cuando hace falta.",
+      "where": "src/routes/docs/architecture/hydration.fud",
+      "at": 2
+    },
     "bb2e6169": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 2
+      "at": 3
     },
     "cbd9d20d": {
       "source": "Dos niveles: N1 y N3",
       "translation": "Dos niveles: N1 y N3",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 3
+      "at": 4
     },
     "c4376ae7": {
       "source": "El estado va en el HTML",
       "translation": "El estado va en el HTML",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 4
+      "at": 5
     },
     "13ad5501": {
       "source": "Cuatro momentos",
       "translation": "Cuatro momentos",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 5
+      "at": 6
     },
     "f345ed4c": {
       "source": "Lo que despierta al cargar",
       "translation": "Lo que despierta al cargar",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 6
+      "at": 7
     },
     "0feba75e": {
       "source": "El JavaScript que llega",
       "translation": "El JavaScript que llega",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 7
+      "at": 8
     },
     "7be97015": {
       "source": "Detalles",
       "translation": "Detalles",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 8
+      "at": 9
     },
     "35d1ae0e": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 9
+      "at": 10
     },
     "f9dc8b62": {
       "source": "Cuándo despierta un componente",
       "translation": "Cuándo despierta un componente",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 10
+      "at": 11
     },
     "bce37536": {
       "source": "La página llega pintada y se ve sin JavaScript. Cada componente interactivo trae su estado dentro del propio HTML y despierta cuando hace falta. El resto nunca descarga nada.",
       "translation": "La página llega pintada y se ve sin JavaScript. Cada componente interactivo trae su estado dentro del propio HTML y despierta cuando hace falta. El resto nunca descarga nada.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 11
+      "at": 12
     },
     "7f5d2aa3": {
       "source": "Un componente <0>N1</0> es HTML y CSS con Declarative Shadow DOM, y no ejecuta nada. Un componente <1>N3</1> es un custom element que despierta en el navegador: hereda de <2>FudicElement</2> y lleva un <3>data-fud-id</3> que lo identifica en la página.",
       "translation": "Un componente <0>N1</0> es HTML y CSS con Declarative Shadow DOM, y no ejecuta nada. Un componente <1>N3</1> es un custom element que despierta en el navegador: hereda de <2>FudicElement</2> y lleva un <3>data-fud-id</3> que lo identifica en la página.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 12
+      "at": 13
     },
     "2a3180a5": {
       "source": "Lo de borde discontinuo nunca ejecuta JavaScript; lo de arcilla despierta. A la derecha, lo que el servidor escribe al final de la página.",
       "translation": "Lo de borde discontinuo nunca ejecuta JavaScript; lo de arcilla despierta. A la derecha, lo que el servidor escribe al final de la página.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 13
+      "at": 14
     },
     "aafef44a": {
       "source": "El compilador decide el nivel. Un componente es N3 si tiene algo que solo vive en el navegador: signals, eventos, un <0>effect</0>, un <1>inject</1>, un <2>control</2> de formulario o funciones que recibe como prop. Ante la duda, elige N3: despertar de más cuesta un chunk, y despertar de menos deja un botón que no responde.",
       "translation": "El compilador decide el nivel. Un componente es N3 si tiene algo que solo vive en el navegador: signals, eventos, un <0>effect</0>, un <1>inject</1>, un <2>control</2> de formulario o funciones que recibe como prop. Ante la duda, elige N3: despertar de más cuesta un chunk, y despertar de menos deja un botón que no responde.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 14
+      "at": 15
     },
     "40bc9ab3": {
       "source": "Para engancharse al HTML sin volver a pintarlo, un componente N3 necesita los valores con los que se pintó. El servidor los escribe al final de la página, en bloques JSON que el navegador no ejecuta. Estos son los principales:",
       "translation": "Para engancharse al HTML sin volver a pintarlo, un componente N3 necesita los valores con los que se pintó. El servidor los escribe al final de la página, en bloques JSON que el navegador no ejecuta. Estos son los principales:",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 15
+      "at": 16
     },
     "cb3aba13": {
       "source": "<0>fud-state</0> guarda el estado de cada instancia, por su posición.",
       "translation": "<0>fud-state</0> guarda el estado de cada instancia, por su posición.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 16
+      "at": 17
     },
     "40b4da14": {
       "source": "<0>fud-tree</0> dice qué tags contiene cada tag, y <1>fud-bus</1>, quién escucha a quién.",
       "translation": "<0>fud-tree</0> dice qué tags contiene cada tag, y <1>fud-bus</1>, quién escucha a quién.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 17
+      "at": 18
     },
     "71d9d1b3": {
       "source": "<0>fud-ioc</0> lleva los valores que publica la inyección de dependencias.",
       "translation": "<0>fud-ioc</0> lleva los valores que publica la inyección de dependencias.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 18
+      "at": 19
     },
     "90ba93c8": {
       "source": "<0>fud-eager</0> dice qué despierta al cargar.",
       "translation": "<0>fud-eager</0> dice qué despierta al cargar.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 19
+      "at": 20
     },
     "1c7ee105": {
       "source": "<0>fud-route</0> y <1>fud-data</1> son de la propia ruta, cuando la ruta tiene código en el navegador.",
       "translation": "<0>fud-route</0> y <1>fud-data</1> son de la propia ruta, cuando la ruta tiene código en el navegador.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 20
+      "at": 21
     },
     "e017f88a": {
       "source": "Cada instancia lee sus valores y arranca con ellos, sin recalcular nada. Lo cuenta <0>Hidratación</0>.",
       "translation": "Cada instancia lee sus valores y arranca con ellos, sin recalcular nada. Lo cuenta <0>Hidratación</0>.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 21
+      "at": 22
     },
     "6f8c5c76": {
       "source": "La misma página en cuatro momentos.",
       "translation": "La misma página en cuatro momentos.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 22
+      "at": 23
     },
     "7d2ead28": {
       "source": "La página se ve y se lee. No se ha ejecutado JavaScript.",
       "translation": "La página se ve y se lee. No se ha ejecutado JavaScript.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 23
+      "at": 24
     },
     "2994d848": {
       "source": "Cuando la primera instancia de un tag entra en pantalla, el chunk de ese tag se descarga en segundo plano.",
       "translation": "Cuando la primera instancia de un tag entra en pantalla, el chunk de ese tag se descarga en segundo plano.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 25
+      "at": 26
     },
     "800dd4d8": {
       "source": "En el primer clic, tecla o foco, el componente despierta. Si su chunk aún no había llegado, Fudic cancela el evento, termina la descarga, despierta el componente y repite el evento: ningún clic se pierde.",
       "translation": "En el primer clic, tecla o foco, el componente despierta. Si su chunk aún no había llegado, Fudic cancela el evento, termina la descarga, despierta el componente y repite el evento: ningún clic se pierde.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 26
+      "at": 27
     },
     "9eef5a81": {
       "source": "El chunk se descarga una vez por tag, y cada instancia despierta por su cuenta. Cuando despierta un padre, sus hijos ya responden.",
       "translation": "El chunk se descarga una vez por tag, y cada instancia despierta por su cuenta. Cuando despierta un padre, sus hijos ya responden.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 27
+      "at": 28
     },
     "a71b53b8": {
       "source": "Algunos componentes no pueden esperar al primer gesto, y despiertan al cargar la página:",
       "translation": "Algunos componentes no pueden esperar al primer gesto, y despiertan al cargar la página:",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 28
+      "at": 29
     },
     "450dd57d": {
       "source": "los que tienen un <0>effect</0>, o un <1>beforeHydrate</1>, <2>afterHydrate</2> u <3>onConnect</3> (<4>Ciclo de vida</4>);",
       "translation": "los que tienen un <0>effect</0>, o un <1>beforeHydrate</1>, <2>afterHydrate</2> u <3>onConnect</3> (<4>Ciclo de vida</4>);",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 29
+      "at": 30
     },
     "7c102d64": {
       "source": "los controles de formulario, porque un control a medio despertar no tiene etiqueta ni validez (<0>Controles form-associated</0>).",
       "translation": "los controles de formulario, porque un control a medio despertar no tiene etiqueta ni validez (<0>Controles form-associated</0>).",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 30
+      "at": 31
     },
     "6292be79": {
       "source": "Despiertan cuando el navegador queda libre. Con cada uno despierta el componente más externo que lo contiene, y con él todo lo que este pinta dentro.",
       "translation": "Despiertan cuando el navegador queda libre. Con cada uno despierta el componente más externo que lo contiene, y con él todo lo que este pinta dentro.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 31
+      "at": 32
     },
     "20806bcc": {
       "source": "Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no carga ni el runtime. Lo cuenta <0>Qué la hace rápida</0>.",
       "translation": "Cada componente N3 es un chunk aparte, y el runtime de Fudic se sirve por piezas: cada ruta pide solo las que usa. Una página sin nada N3 no carga ni el runtime. Lo cuenta <0>Qué la hace rápida</0>.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 32
+      "at": 33
     },
     "c1def506": {
       "source": "El <0><head></0> precarga la página en dos prioridades:",
       "translation": "El <0><head></0> precarga la página en dos prioridades:",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 33
+      "at": 34
     },
     "c38becc6": {
       "source": "<0>Baja</0>: los chunks de lo que despierta al cargar, con sus piezas. Hacen falta cuando el navegador queda libre, no antes de pintar.",
       "translation": "<0>Baja</0>: los chunks de lo que despierta al cargar, con sus piezas. Hacen falta cuando el navegador queda libre, no antes de pintar.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 35
+      "at": 36
     },
     "486dae2a": {
       "source": "Lo que entra en pantalla después se descarga también en prioridad baja, cuando el navegador queda libre.",
       "translation": "Lo que entra en pantalla después se descarga también en prioridad baja, cuando el navegador queda libre.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 36
+      "at": 37
     },
     "6754fba7": {
       "source": "El <0>data-fud-id</0> lo asigna el render de la página, en orden, y solo a las instancias N3. Los atributos <1>data-fud-*</1> son de Fudic: escribir uno a mano es <2><3>FUD0294</3></2>.",
       "translation": "El <0>data-fud-id</0> lo asigna el render de la página, en orden, y solo a las instancias N3. Los atributos <1>data-fud-*</1> son de Fudic: escribir uno a mano es <2><3>FUD0294</3></2>.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 37
+      "at": 38
     },
     "8130e1c2": {
       "source": "<0>provide</0> no hace N3 a un componente: el que solo ofrece un servicio a sus hijos puede seguir siendo HTML.",
       "translation": "<0>provide</0> no hace N3 a un componente: el que solo ofrece un servicio a sus hijos puede seguir siendo HTML.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 38
+      "at": 39
     },
     "3f5d5bf9": {
       "source": "<0>Declarative Shadow DOM</0>: por qué el componente se ve antes de despertar.",
       "translation": "<0>Declarative Shadow DOM</0>: por qué el componente se ve antes de despertar.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 39
+      "at": 40
     },
     "5ab6100a": {
       "source": "<0><1>customElements.define()</1></0>: registrar un tag activa todas sus instancias.",
       "translation": "<0><1>customElements.define()</1></0>: registrar un tag activa todas sus instancias.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 40
+      "at": 41
     },
     "fae64825": {
       "source": "<0>La fase de captura</0>: dónde escucha Fudic el primer gesto.",
       "translation": "<0>La fase de captura</0>: dónde escucha Fudic el primer gesto.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 41
+      "at": 42
     },
     "edc58ec1": {
       "source": "<0><1>fetchpriority</1></0>: la prioridad baja de una precarga.",
       "translation": "<0><1>fetchpriority</1></0>: la prioridad baja de una precarga.",
       "where": "src/routes/docs/architecture/hydration.fud",
-      "at": 42
+      "at": 43
     }
   }
 }

@@ -12,167 +12,173 @@
       "where": "src/routes/docs/editors.fud",
       "at": 1
     },
+    "a7a20644": {
+      "source": "IntelliSense para todos los ficheros de una app de Fudic.",
+      "translation": "IntelliSense para todos los ficheros de una app de Fudic.",
+      "where": "src/routes/docs/editors.fud",
+      "at": 2
+    },
     "c3e53dae": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/editors.fud",
-      "at": 2
+      "at": 3
     },
     "f2a73165": {
       "source": "Qué te da",
       "translation": "Qué te da",
       "where": "src/routes/docs/editors.fud",
-      "at": 3
+      "at": 4
     },
     "4dbf1ccf": {
       "source": "Instalarla",
       "translation": "Instalarla",
       "where": "src/routes/docs/editors.fud",
-      "at": 4
+      "at": 5
     },
     "5f2ff690": {
       "source": "El TypeScript del proyecto",
       "translation": "El TypeScript del proyecto",
       "where": "src/routes/docs/editors.fud",
-      "at": 5
+      "at": 6
     },
     "19083c96": {
       "source": "La barra de estado",
       "translation": "La barra de estado",
       "where": "src/routes/docs/editors.fud",
-      "at": 6
+      "at": 7
     },
     "facbf74a": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/editors.fud",
-      "at": 7
+      "at": 8
     },
     "a1e5d828": {
       "source": "VS Code y compatibles",
       "translation": "VS Code y compatibles",
       "where": "src/routes/docs/editors.fud",
-      "at": 8
+      "at": 9
     },
     "85ae1e3c": {
       "source": "La extensión de Fudic da IntelliSense a todos los ficheros de una app: completado, ayuda al pasar el ratón, ir a la definición, referencias, errores mientras escribes, arreglos rápidos, formato, snippets y órdenes propias. Trae su propio language server, así que no hay nada más que instalar.",
       "translation": "La extensión de Fudic da IntelliSense a todos los ficheros de una app: completado, ayuda al pasar el ratón, ir a la definición, referencias, errores mientras escribes, arreglos rápidos, formato, snippets y órdenes propias. Trae su propio language server, así que no hay nada más que instalar.",
       "where": "src/routes/docs/editors.fud",
-      "at": 9
+      "at": 10
     },
     "8161fe22": {
       "source": "<0><1>.fud</1></0>: los componentes, sus props y sus eventos, los datos de la página, los tokens de CSS y los enlaces. El markup se comprueba con los tipos del <2>.fudapi</2> y del <3>@code</3>.",
       "translation": "<0><1>.fud</1></0>: los componentes, sus props y sus eventos, los datos de la página, los tokens de CSS y los enlaces. El markup se comprueba con los tipos del <2>.fudapi</2> y del <3>@code</3>.",
       "where": "src/routes/docs/editors.fud",
-      "at": 10
+      "at": 11
     },
     "7461006b": {
       "source": "<0><1>.fudapi</1></0>: cada declaración y cada cláusula, y encima de cada declaración, quién la implementa.",
       "translation": "<0><1>.fudapi</1></0>: cada declaración y cada cláusula, y encima de cada declaración, quién la implementa.",
       "where": "src/routes/docs/editors.fud",
-      "at": 11
+      "at": 12
     },
     "3dffc8b7": {
       "source": "<0><1>.fudspec</1></0>: los tags, las rutas, los pasos y los fixtures, y el workbench con <2>Ctrl+K V</2>.",
       "translation": "<0><1>.fudspec</1></0>: los tags, las rutas, los pasos y los fixtures, y el workbench con <2>Ctrl+K V</2>.",
       "where": "src/routes/docs/editors.fud",
-      "at": 12
+      "at": 13
     },
     "4ecc6419": {
       "source": "<0>Los <1>.headers</1> y <2>fudic.json</2></0>: completado, ayuda y errores en cada campo.",
       "translation": "<0>Los <1>.headers</1> y <2>fudic.json</2></0>: completado, ayuda y errores en cada campo.",
       "where": "src/routes/docs/editors.fud",
-      "at": 13
+      "at": 14
     },
     "8c79600b": {
       "source": "Cómo se nota al escribir está en <0>Escribir con el editor</0>. Todos los snippets, órdenes y ajustes, en <1>Snippets, órdenes y ajustes</1>.",
       "translation": "Cómo se nota al escribir está en <0>Escribir con el editor</0>. Todos los snippets, órdenes y ajustes, en <1>Snippets, órdenes y ajustes</1>.",
       "where": "src/routes/docs/editors.fud",
-      "at": 14
+      "at": 15
     },
     "8eb41438": {
       "source": "En VS Code, búscala como <0>Fudic</0> en la vista de extensiones, o desde la paleta de órdenes:",
       "translation": "En VS Code, búscala como <0>Fudic</0> en la vista de extensiones, o desde la paleta de órdenes:",
       "where": "src/routes/docs/editors.fud",
-      "at": 15
+      "at": 16
     },
     "49dea9f8": {
       "source": "ext install fudic.fudic-vscode",
       "translation": "ext install fudic.fudic-vscode",
       "where": "src/routes/docs/editors.fud",
-      "at": 16
+      "at": 17
     },
     "bb72bf1b": {
       "source": "Antigravity, Cursor, Windsurf y VSCodium instalan sus extensiones desde <0>Open VSX</0>, y la extensión de Fudic también está allí, la misma.",
       "translation": "Antigravity, Cursor, Windsurf y VSCodium instalan sus extensiones desde <0>Open VSX</0>, y la extensión de Fudic también está allí, la misma.",
       "where": "src/routes/docs/editors.fud",
-      "at": 17
+      "at": 18
     },
     "121a0f18": {
       "source": "Se activa sola en cuanto el proyecto tiene un <0>.fud</0>, un <1>.fudapi</1> o un <2>.fudspec</2>. Cada sistema operativo tiene su propia versión, porque el parser y el formateador son nativos; la tienda te da la tuya.",
       "translation": "Se activa sola en cuanto el proyecto tiene un <0>.fud</0>, un <1>.fudapi</1> o un <2>.fudspec</2>. Cada sistema operativo tiene su propia versión, porque el parser y el formateador son nativos; la tienda te da la tuya.",
       "where": "src/routes/docs/editors.fud",
-      "at": 18
+      "at": 19
     },
     "0b4bc70d": {
       "source": "La extensión comprueba los tipos con el TypeScript que tiene instalado tu proyecto, el mismo que usa el build. Así el editor y el build dicen siempre lo mismo. <0>fudic new</0> ya lo deja instalado.",
       "translation": "La extensión comprueba los tipos con el TypeScript que tiene instalado tu proyecto, el mismo que usa el build. Así el editor y el build dicen siempre lo mismo. <0>fudic new</0> ya lo deja instalado.",
       "where": "src/routes/docs/editors.fud",
-      "at": 19
+      "at": 20
     },
     "45020f94": {
       "source": "Si el proyecto no lo tiene, el HTML y el CSS siguen funcionando, y la barra de estado lo avisa. Lo que falta son los tipos, el completado de TypeScript y sus errores.",
       "translation": "Si el proyecto no lo tiene, el HTML y el CSS siguen funcionando, y la barra de estado lo avisa. Lo que falta son los tipos, el completado de TypeScript y sus errores.",
       "where": "src/routes/docs/editors.fud",
-      "at": 20
+      "at": 21
     },
     "6ff472fd": {
       "source": "Mientras tienes abierto un fichero de Fudic, la barra de estado dice cómo está el language server:",
       "translation": "Mientras tienes abierto un fichero de Fudic, la barra de estado dice cómo está el language server:",
       "where": "src/routes/docs/editors.fud",
-      "at": 21
+      "at": 22
     },
     "28e387d8": {
       "source": "<0><1>Fudic ✓</1></0>: listo.",
       "translation": "<0><1>Fudic ✓</1></0>: listo.",
       "where": "src/routes/docs/editors.fud",
-      "at": 22
+      "at": 23
     },
     "7aaec7f1": {
       "source": "<0><1>Fudic ⟳</1></0>: arrancando.",
       "translation": "<0><1>Fudic ⟳</1></0>: arrancando.",
       "where": "src/routes/docs/editors.fud",
-      "at": 23
+      "at": 24
     },
     "d81294b5": {
       "source": "<0><1>Fudic ⚠</1></0>: sin el TypeScript del proyecto. El HTML y el CSS funcionan.",
       "translation": "<0><1>Fudic ⚠</1></0>: sin el TypeScript del proyecto. El HTML y el CSS funcionan.",
       "where": "src/routes/docs/editors.fud",
-      "at": 24
+      "at": 25
     },
     "14495d8a": {
       "source": "<0><1>Fudic ✕</1></0>: parado.",
       "translation": "<0><1>Fudic ✕</1></0>: parado.",
       "where": "src/routes/docs/editors.fud",
-      "at": 25
+      "at": 26
     },
     "f8c57ab5": {
       "source": "Al pulsarla se abre la salida <0>Fudic</0>, con el motivo. Después de instalar una dependencia o cambiar de rama, <1>Fudic: Restart Language Server</1> lo vuelve a leer todo.",
       "translation": "Al pulsarla se abre la salida <0>Fudic</0>, con el motivo. Después de instalar una dependencia o cambiar de rama, <1>Fudic: Restart Language Server</1> lo vuelve a leer todo.",
       "where": "src/routes/docs/editors.fud",
-      "at": 26
+      "at": 27
     },
     "038d62cd": {
       "source": "<0>Shadow DOM</0>: lo que la extensión sabe leer en cada componente.",
       "translation": "<0>Shadow DOM</0>: lo que la extensión sabe leer en cada componente.",
       "where": "src/routes/docs/editors.fud",
-      "at": 27
+      "at": 28
     },
     "6d6f4ab9": {
       "source": "<0>Propiedades personalizadas de CSS</0>: los tokens que completa tras <1>var(--</1>.",
       "translation": "<0>Propiedades personalizadas de CSS</0>: los tokens que completa tras <1>var(--</1>.",
       "where": "src/routes/docs/editors.fud",
-      "at": 28
+      "at": 29
     }
   }
 }

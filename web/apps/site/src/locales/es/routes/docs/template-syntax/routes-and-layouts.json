@@ -12,185 +12,191 @@
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
       "at": 1
     },
+    "c7e210c5": {
+      "source": "La página, el documento en el que se pinta, sus huecos y sus secciones.",
+      "translation": "La página, el documento en el que se pinta, sus huecos y sus secciones.",
+      "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
+      "at": 2
+    },
     "c3b6c51d": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 2
+      "at": 3
     },
     "0a7f5fcb": {
       "source": "La ruta",
       "translation": "La ruta",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 3
+      "at": 4
     },
     "15514b74": {
       "source": "El layout",
       "translation": "El layout",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 4
+      "at": 5
     },
     "8af83da8": {
       "source": "Un layout con un componente",
       "translation": "Un layout con un componente",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 5
+      "at": 6
     },
     "f46b8b30": {
       "source": "Las props de un layout",
       "translation": "Las props de un layout",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 6
+      "at": 7
     },
     "ad27ddd5": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 7
+      "at": 8
     },
     "aa420bdf": {
       "source": "Rutas y layouts",
       "translation": "Rutas y layouts",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 8
+      "at": 9
     },
     "0f79cd16": {
       "source": "Una <0>ruta</0> es una página. Un <1>layout</1> es el documento en el que se pinta: el <2><html></2>, el <3><head></3>, la cabecera y el pie. Toda ruta enlaza un layout.",
       "translation": "Una <0>ruta</0> es una página. Un <1>layout</1> es el documento en el que se pinta: el <2><html></2>, el <3><head></3>, la cabecera y el pie. Toda ruta enlaza un layout.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 9
+      "at": 10
     },
     "4a535d55": {
       "source": "Esta página trata de cómo se escriben. Las URL con parámetros y los datos de cada página están en <0>Páginas y rutas</0>.",
       "translation": "Esta página trata de cómo se escriben. Las URL con parámetros y los datos de cada página están en <0>Páginas y rutas</0>.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 10
+      "at": 11
     },
     "e696f389": {
       "source": "Una ruta es un <0>.fud</0> dentro de <1>src/routes/</1>, y su URL sale de dónde está: <2>src/routes/about.fud</2> es <3>/about</3>. Se crea con <4>fudic g page about</4>.",
       "translation": "Una ruta es un <0>.fud</0> dentro de <1>src/routes/</1>, y su URL sale de dónde está: <2>src/routes/about.fud</2> es <3>/about</3>. Se crea con <4>fudic g page about</4>.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 11
+      "at": 12
     },
     "3312df50": {
       "source": "<link rel=\"layout\" href=\"../../layouts/_layout.fud\">\n\n<head>\n  <title>Blog</title>\n</head>\n\n<h1>Blog</h1>\n@foreach (const post of data.posts) key (post.slug) '{'\n  <h2><a href=@post.url>@post.title</a></h2>\n'}'\n\n@section aside '{'\n  <p>We write every two weeks.</p>\n'}'",
       "translation": "<link rel=\"layout\" href=\"../../layouts/_layout.fud\">\n\n<head>\n  <title>Blog</title>\n</head>\n\n<h1>Blog</h1>\n@foreach (const post of data.posts) key (post.slug) '{'\n  <h2><a href=@post.url>@post.title</a></h2>\n'}'\n\n@section aside '{'\n  <p>We write every two weeks.</p>\n'}'",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 12
+      "at": 13
     },
     "2ee6ec30": {
       "source": "<0>Empieza enlazando su layout.</0> Después pueden ir los componentes que usa y un <1>@code</1>, como en un componente.",
       "translation": "<0>Empieza enlazando su layout.</0> Después pueden ir los componentes que usa y un <1>@code</1>, como en un componente.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 13
+      "at": 14
     },
     "584a8bd4": {
       "source": "<0>Su <1><head></1></0> se suma al del layout: el título, la descripción…",
       "translation": "<0>Su <1><head></1></0> se suma al del layout: el título, la descripción…",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 14
+      "at": 15
     },
     "9c3b610b": {
       "source": "<0>Su contenido</0> es HTML. <1>data</1> son los datos que el servidor carga para la página.",
       "translation": "<0>Su contenido</0> es HTML. <1>data</1> son los datos que el servidor carga para la página.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 15
+      "at": 16
     },
     "1f217bb0": {
       "source": "<0>Sus secciones</0> (<1>@section</1>) rellenan otros huecos del layout.",
       "translation": "<0>Sus secciones</0> (<1>@section</1>) rellenan otros huecos del layout.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 16
+      "at": 17
     },
     "7cff1fca": {
       "source": "Una ruta nunca escribe <0><html></0> ni <1><body></1>: eso es del layout.",
       "translation": "Una ruta nunca escribe <0><html></0> ni <1><body></1>: eso es del layout.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 17
+      "at": 18
     },
     "e9a90f94": {
       "source": "Un layout es un documento completo con <0>huecos</0>, en <1>src/layouts/</1>:",
       "translation": "Un layout es un documento completo con <0>huecos</0>, en <1>src/layouts/</1>:",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 18
+      "at": 19
     },
     "a3215798": {
       "source": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <script type=\"module\" src=\"fudic:runtime\"></script>\n    @RenderHead()\n  </head>\n  <body>\n    <main>@RenderBody()</main>\n    <aside>@RenderSection(aside)</aside>\n  </body>\n</html>",
       "translation": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <script type=\"module\" src=\"fudic:runtime\"></script>\n    @RenderHead()\n  </head>\n  <body>\n    <main>@RenderBody()</main>\n    <aside>@RenderSection(aside)</aside>\n  </body>\n</html>",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 19
+      "at": 20
     },
     "625031f3": {
       "source": "<0>@RenderHead()</0>: el <1><head></1> de la ruta.",
       "translation": "<0>@RenderHead()</0>: el <1><head></1> de la ruta.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 20
+      "at": 21
     },
     "a8445096": {
       "source": "<0>@RenderBody()</0>: el contenido de la ruta. Hay exactamente uno.",
       "translation": "<0>@RenderBody()</0>: el contenido de la ruta. Hay exactamente uno.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 21
+      "at": 22
     },
     "bae1a149": {
       "source": "<0>@RenderSection(aside)</0>: lo que la ruta escribe en <1>@section aside</1>. Si la ruta no la rellena, se queda vacía, salvo que el layout la marque como obligatoria: <2>@RenderSection(aside, required: true)</2>.",
       "translation": "<0>@RenderSection(aside)</0>: lo que la ruta escribe en <1>@section aside</1>. Si la ruta no la rellena, se queda vacía, salvo que el layout la marque como obligatoria: <2>@RenderSection(aside, required: true)</2>.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 22
+      "at": 23
     },
     "0a71ca2e": {
       "source": "Un layout no enlaza otro layout. Lo que se repite entre layouts va en un componente.",
       "translation": "Un layout no enlaza otro layout. Lo que se repite entre layouts va en un componente.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 23
+      "at": 24
     },
     "7c17bbec": {
       "source": "Lo habitual es que la maquetación (la rejilla, el lateral) sea un componente con sus estilos. El layout lo pone en su <0><body></0> y dice en qué slot cae cada hueco:",
       "translation": "Lo habitual es que la maquetación (la rejilla, el lateral) sea un componente con sus estilos. El layout lo pone en su <0><body></0> y dice en qué slot cae cada hueco:",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 24
+      "at": 25
     },
     "813ce90a": {
       "source": "<body>\n  <myapp-frame>\n    @RenderSection(nav, slot: \"nav\")\n    @RenderBody(slot: \"content\")\n  </myapp-frame>\n</body>",
       "translation": "<body>\n  <myapp-frame>\n    @RenderSection(nav, slot: \"nav\")\n    @RenderBody(slot: \"content\")\n  </myapp-frame>\n</body>",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 25
+      "at": 26
     },
     "5cec0466": {
       "source": "Todo lo que la ruta escribe en ese hueco sale con <0>slot=\"content\"</0>, sin que la ruta tenga que saber qué slots tiene el componente. Los encabezados de la ruta siguen en el documento, como deben.",
       "translation": "Todo lo que la ruta escribe en ese hueco sale con <0>slot=\"content\"</0>, sin que la ruta tenga que saber qué slots tiene el componente. Los encabezados de la ruta siguen en el documento, como deben.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 26
+      "at": 27
     },
     "e2a40806": {
       "source": "Un layout puede recibir valores de cada ruta. Los declara con <0>props</0> en un <1>@code</1> dentro de su <2><head></2>:",
       "translation": "Un layout puede recibir valores de cada ruta. Los declara con <0>props</0> en un <1>@code</1> dentro de su <2><head></2>:",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 27
+      "at": 28
     },
     "5b19f5f8": {
       "source": "<head>\n  @code '{'\n    const '{' area = \"Docs\" '}' = props<'{' area?: string '}'>();\n  '}'\n  <meta property=\"article:section\" content=@area>\n</head>",
       "translation": "<head>\n  @code '{'\n    const '{' area = \"Docs\" '}' = props<'{' area?: string '}'>();\n  '}'\n  <meta property=\"article:section\" content=@area>\n</head>",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 28
+      "at": 29
     },
     "14af17a7": {
       "source": "La ruta se los pasa desde el servidor, con sus datos (<0>Los datos de la página</0>).",
       "translation": "La ruta se los pasa desde el servidor, con sus datos (<0>Los datos de la página</0>).",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 29
+      "at": 30
     },
     "a6017123": {
       "source": "<0><1><head></1></0>: lo que va en la cabecera de un documento.",
       "translation": "<0><1><head></1></0>: lo que va en la cabecera de un documento.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 30
+      "at": 31
     },
     "582ce75f": {
       "source": "<0><1><slot></1></0>: lo que coloca cada hueco en el componente del layout.",
       "translation": "<0><1><slot></1></0>: lo que coloca cada hueco en el componente del layout.",
       "where": "src/routes/docs/template-syntax/routes-and-layouts.fud",
-      "at": 31
+      "at": 32
     }
   }
 }

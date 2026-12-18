@@ -1,6 +1,6 @@
 # La web en inglés — Task
 
-Spec: [traduccion.md](traduccion.md). Progreso: 14 / 25
+Spec: [traduccion.md](traduccion.md). Progreso: 17 / 25
 
 ## Traspaso (2026-12-18) — léelo antes de tocar nada
 
@@ -109,14 +109,20 @@ Lo que el usuario ya resuelve con lo que hay no es hallazgo: el `lang` de un lay
 
 ## Fase 4 — El i18n del framework (hallazgos 163–165)
 
-- [ ] 4.1 163: las `meta` que traduce el proyecto. `@fudic/config` lee la lista (y `FUD0725` si no
+- [x] 4.1 163: las `meta` que traduce el proyecto. `@fudic/config` lee la lista (y `FUD0725` si no
   es una lista de textos), el schema de `fudic.json` la describe, el compilador la usa al extraer
   y al compilar, y `fudic translate` y el editor ven los mismos mensajes. `fudic add i18n` la
   escribe.
-- [ ] 4.2 164: las `meta` con URL. La segunda lista, el mismo camino; `$href` pone el idioma en una
+- [x] 4.2 164: las `meta` con URL. La segunda lista, el mismo camino; `$href` pone el idioma en una
   URL absoluta del `site`, en el build y en el navegador.
-- [ ] 4.3 165: `t` en `fudic-globals.d.ts` y sin import en un `.fud`, con su autocompletado probado
-  en el servidor de lenguaje.
+- [x] 4.3 165: `t` en `fudic-globals.d.ts` y sin import en un `.fud`, con su autocompletado probado
+  en el servidor de lenguaje. Un fichero que declara una `t` propia en cualquier sitio se queda
+  con la suya. `t` usada como valor, sin llamarla, es `FUD1020` («not-called»). `keywords` no
+  entra en la lista del estándar: el SDD-58 lo dejó fuera y un test lo fija.
+- Tests que fijan el comportamiento de antes y se reescriben con el ok de Pedro:
+  `compiler/test/i18n/extract.test.ts` («with only format imported, no call is looked at»: ahora
+  `t(x)` sin import es `FUD1020`), `config/test/schema.test.ts` (una clave más) y dos de
+  `cli/test/workspace/add-and-pieces.test.ts` (`add i18n` escribe `i18nMeta`).
 - [ ] 4.4 Ejemplo para Pedro: `urls.fud` en su forma sencilla, con sus `og:` y `@t()` en el
   paginador, en `/en/` y `/es/`. Con su ok, los tests de cada uno y los hallazgos marcados.
 - [ ] 4.5 Documentación: «Idiomas y URLs», «El código», la referencia de `@fudic/i18n` y los campos

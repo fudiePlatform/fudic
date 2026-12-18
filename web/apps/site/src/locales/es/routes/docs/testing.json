@@ -4,7 +4,7 @@
       "source": "Lo que un componente tiene que cumplir se escribe a su lado, en un <0>.fudspec</0>, con frases cortas: cómo empieza, qué hace el usuario y qué se tiene que ver. Cada criterio se ejecuta en un navegador de verdad, con su layout, su CSS y su foco.",
       "translation": "Lo que un componente tiene que cumplir se escribe a su lado, en un <0>.fudspec</0>, con frases cortas: cómo empieza, qué hace el usuario y qué se tiene que ver. Cada criterio se ejecuta en un navegador de verdad, con su layout, su CSS y su foco.",
       "where": "src/routes/docs/testing.fud",
-      "at": 11
+      "at": 12
     },
     "81521346": {
       "source": "Criterios de aceptación en Fudic: lo que un componente tiene que cumplir, escrito al lado en un .fudspec con given, when y then, y ejecutado en un navegador de verdad con fudic spec.",
@@ -18,257 +18,263 @@
       "where": "src/routes/docs/testing.fud",
       "at": 0
     },
+    "263b1284": {
+      "source": "Lo que un componente tiene que cumplir, en un .fudspec que se ejecuta en un navegador de verdad.",
+      "translation": "Lo que un componente tiene que cumplir, en un .fudspec que se ejecuta en un navegador de verdad.",
+      "where": "src/routes/docs/testing.fud",
+      "at": 2
+    },
     "f4fdbcef": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/testing.fud",
-      "at": 2
+      "at": 3
     },
     "c9e3277b": {
       "source": "Un criterio",
       "translation": "Un criterio",
       "where": "src/routes/docs/testing.fud",
-      "at": 3
+      "at": 4
     },
     "1420a052": {
       "source": "Nombrar un elemento",
       "translation": "Nombrar un elemento",
       "where": "src/routes/docs/testing.fud",
-      "at": 4
+      "at": 5
     },
     "52d6ca02": {
       "source": "Las props de cada caso",
       "translation": "Las props de cada caso",
       "where": "src/routes/docs/testing.fud",
-      "at": 5
+      "at": 6
     },
     "8e155918": {
       "source": "Crearlo",
       "translation": "Crearlo",
       "where": "src/routes/docs/testing.fud",
-      "at": 6
+      "at": 7
     },
     "b085db92": {
       "source": "Ejecutarlo: fudic spec",
       "translation": "Ejecutarlo: fudic spec",
       "where": "src/routes/docs/testing.fud",
-      "at": 7
+      "at": 8
     },
     "9e89efd8": {
       "source": "Detalles",
       "translation": "Detalles",
       "where": "src/routes/docs/testing.fud",
-      "at": 8
+      "at": 9
     },
     "1252a66f": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/testing.fud",
-      "at": 9
+      "at": 10
     },
     "1608bbac": {
       "source": "Criterios",
       "translation": "Criterios",
       "where": "src/routes/docs/testing.fud",
-      "at": 10
+      "at": 11
     },
     "86401bdc": {
       "source": "component app-tabs\n\n# The first tab is the one open when the page loads.\ncriterion starts-on-a\n  then\n    text role:tabpanel \"panel A\"\n\ncriterion switches-tab\n  when\n    click role:tab/\"Tab B\"\n  then\n    text role:tabpanel \"panel B\"",
       "translation": "component app-tabs\n\n# The first tab is the one open when the page loads.\ncriterion starts-on-a\n  then\n    text role:tabpanel \"panel A\"\n\ncriterion switches-tab\n  when\n    click role:tab/\"Tab B\"\n  then\n    text role:tabpanel \"panel B\"",
       "where": "src/routes/docs/testing.fud",
-      "at": 12
+      "at": 13
     },
     "c27c7e3a": {
       "source": "<0><1>component app-tabs</1></0> dice qué se prueba: el componente, montado solo.",
       "translation": "<0><1>component app-tabs</1></0> dice qué se prueba: el componente, montado solo.",
       "where": "src/routes/docs/testing.fud",
-      "at": 13
+      "at": 14
     },
     "8df8f8dc": {
       "source": "<0><1>criterion</1></0> abre un criterio, con un nombre en kebab-case que lo identifica en los resultados.",
       "translation": "<0><1>criterion</1></0> abre un criterio, con un nombre en kebab-case que lo identifica en los resultados.",
       "where": "src/routes/docs/testing.fud",
-      "at": 14
+      "at": 15
     },
     "85c2141d": {
       "source": "<0><1>given</1></0> dice cómo empieza, <2><3>when</3></2> lo que hace el usuario y <4><5>then</5></4> lo que se comprueba. <6>given</6> va primero y una sola vez; <7>when</7> y <8>then</8> se pueden alternar, y el criterio acaba en <9>then</9>.",
       "translation": "<0><1>given</1></0> dice cómo empieza, <2><3>when</3></2> lo que hace el usuario y <4><5>then</5></4> lo que se comprueba. <6>given</6> va primero y una sola vez; <7>when</7> y <8>then</8> se pueden alternar, y el criterio acaba en <9>then</9>.",
       "where": "src/routes/docs/testing.fud",
-      "at": 15
+      "at": 16
     },
     "90eba24c": {
       "source": "<0>Cada línea es un paso</0>: <1>click</1>, <2>type</2>, <3>press</3> para actuar; <4>text</4>, <5>visible</5>, <6>count</6>, <7>focused</7> para comprobar. Fudic trae unos cincuenta, y puedes escribir los tuyos (<8>Tus propios pasos</8>).",
       "translation": "<0>Cada línea es un paso</0>: <1>click</1>, <2>type</2>, <3>press</3> para actuar; <4>text</4>, <5>visible</5>, <6>count</6>, <7>focused</7> para comprobar. Fudic trae unos cincuenta, y puedes escribir los tuyos (<8>Tus propios pasos</8>).",
       "where": "src/routes/docs/testing.fud",
-      "at": 16
+      "at": 17
     },
     "3cacb45f": {
       "source": "El segundo criterio pasa aunque el componente aún no se haya hidratado: el primer clic nunca se pierde (<0>Hidratación</0>).",
       "translation": "El segundo criterio pasa aunque el componente aún no se haya hidratado: el primer clic nunca se pierde (<0>Hidratación</0>).",
       "where": "src/routes/docs/testing.fud",
-      "at": 17
+      "at": 18
     },
     "28d2548c": {
       "source": "Un paso nombra el elemento como lo encuentra una persona: por su <0>rol</0> y su nombre accesible, no por una clase ni un id.",
       "translation": "Un paso nombra el elemento como lo encuentra una persona: por su <0>rol</0> y su nombre accesible, no por una clase ni un id.",
       "where": "src/routes/docs/testing.fud",
-      "at": 18
+      "at": 19
     },
     "25a8e290": {
       "source": "<0><1>role:button/\"Save\"</1></0>: el botón que se llama exactamente «Save».",
       "translation": "<0><1>role:button/\"Save\"</1></0>: el botón que se llama exactamente «Save».",
       "where": "src/routes/docs/testing.fud",
-      "at": 19
+      "at": 20
     },
     "5b56f28f": {
       "source": "<0><1>role:row/~\"Ana\"</1></0>: la fila cuyo nombre contiene «Ana».",
       "translation": "<0><1>role:row/~\"Ana\"</1></0>: la fila cuyo nombre contiene «Ana».",
       "where": "src/routes/docs/testing.fud",
-      "at": 20
+      "at": 21
     },
     "6135dccc": {
       "source": "<0><1>role:row/~\"Ana\">role:button/\"Delete\"</1></0>: el botón «Delete» dentro de esa fila. Con <2>></2> se busca dentro del anterior.",
       "translation": "<0><1>role:row/~\"Ana\">role:button/\"Delete\"</1></0>: el botón «Delete» dentro de esa fila. Con <2>></2> se busca dentro del anterior.",
       "where": "src/routes/docs/testing.fud",
-      "at": 21
+      "at": 22
     },
     "386d188f": {
       "source": "<0><1>app-card</1></0>, <2>main</2>: una etiqueta, cuando no hay rol que valga.",
       "translation": "<0><1>app-card</1></0>, <2>main</2>: una etiqueta, cuando no hay rol que valga.",
       "where": "src/routes/docs/testing.fud",
-      "at": 22
+      "at": 23
     },
     "bb310c3e": {
       "source": "Las referencias atraviesan el shadow DOM. Y como buscan por rol, un botón sin nombre accesible no se puede nombrar: el criterio te obliga a que el componente sea accesible antes de probarlo.",
       "translation": "Las referencias atraviesan el shadow DOM. Y como buscan por rol, un botón sin nombre accesible no se puede nombrar: el criterio te obliga a que el componente sea accesible antes de probarlo.",
       "where": "src/routes/docs/testing.fud",
-      "at": 23
+      "at": 24
     },
     "80c98193": {
       "source": "Si el componente tiene props, cada caso se escribe con su nombre en un fixture, un fichero TypeScript junto al componente:",
       "translation": "Si el componente tiene props, cada caso se escribe con su nombre en un fixture, un fichero TypeScript junto al componente:",
       "where": "src/routes/docs/testing.fud",
-      "at": 24
+      "at": 25
     },
     "bd47f8ba": {
       "source": "import type '{' $Props '}' from \"./app-card.fud\";\n\nexport default '{'\n  \"long-title\": '{' title: \"A title long enough to wrap onto a second line\", href: \"/blog/long\" '}',\n  featured: '{' title: \"Featured\", href: \"/blog/featured\", variant: \"highlight\" '}',\n'}' satisfies Record<string, $Props>;",
       "translation": "import type '{' $Props '}' from \"./app-card.fud\";\n\nexport default '{'\n  \"long-title\": '{' title: \"A title long enough to wrap onto a second line\", href: \"/blog/long\" '}',\n  featured: '{' title: \"Featured\", href: \"/blog/featured\", variant: \"highlight\" '}',\n'}' satisfies Record<string, $Props>;",
       "where": "src/routes/docs/testing.fud",
-      "at": 25
+      "at": 26
     },
     "21446c03": {
       "source": "Un criterio elige su caso con <0>props</0>:",
       "translation": "Un criterio elige su caso con <0>props</0>:",
       "where": "src/routes/docs/testing.fud",
-      "at": 26
+      "at": 27
     },
     "47981a5c": {
       "source": "criterion long-title-is-visible\n  given\n    props long-title\n    viewport 360 640\n  then\n    visible app-card\n    text app-card \"A title long enough\"",
       "translation": "criterion long-title-is-visible\n  given\n    props long-title\n    viewport 360 640\n  then\n    visible app-card\n    text app-card \"A title long enough\"",
       "where": "src/routes/docs/testing.fud",
-      "at": 27
+      "at": 28
     },
     "7b2c7eeb": {
       "source": "El fixture es TypeScript con el tipo de las props: un caso al que le falta una prop obligatoria se marca en el editor.",
       "translation": "El fixture es TypeScript con el tipo de las props: un caso al que le falta una prop obligatoria se marca en el editor.",
       "where": "src/routes/docs/testing.fud",
-      "at": 28
+      "at": 29
     },
     "28767a3c": {
       "source": "Si el componente inyecta un servicio que en la app le provee un antecesor, en el banco no hay antecesor: el fixture lo da en <0>services</0>, un export aparte de los casos, y el criterio elige el grupo con <1>services</1>. El banco lo provee alrededor del componente, en el servidor y en el navegador:",
       "translation": "Si el componente inyecta un servicio que en la app le provee un antecesor, en el banco no hay antecesor: el fixture lo da en <0>services</0>, un export aparte de los casos, y el criterio elige el grupo con <1>services</1>. El banco lo provee alrededor del componente, en el servidor y en el navegador:",
       "where": "src/routes/docs/testing.fud",
-      "at": 29
+      "at": 30
     },
     "17d6ed3e": {
       "source": "import type '{' Services '}' from \"@fudic/spec\";\nimport '{' Cart '}' from \"../../services/cart.service\";\n\nexport const services = '{'\n  cart: ['{' provide: Cart, use: () => new Cart() '}'],\n'}' satisfies Services;",
       "translation": "import type '{' Services '}' from \"@fudic/spec\";\nimport '{' Cart '}' from \"../../services/cart.service\";\n\nexport const services = '{'\n  cart: ['{' provide: Cart, use: () => new Cart() '}'],\n'}' satisfies Services;",
       "where": "src/routes/docs/testing.fud",
-      "at": 30
+      "at": 31
     },
     "e22a487c": {
       "source": "criterion adds-to-cart\n  given\n    services cart\n  when\n    click role:button/\"Add\"\n  then\n    text app-product \"Items: 1\"",
       "translation": "criterion adds-to-cart\n  given\n    services cart\n  when\n    click role:button/\"Add\"\n  then\n    text app-product \"Items: 1\"",
       "where": "src/routes/docs/testing.fud",
-      "at": 31
+      "at": 32
     },
     "94f3947f": {
       "source": "<0>fudic g component</0> ya crea el <1>.fudspec</1> y su fixture junto al componente. Para un componente que no los tiene:",
       "translation": "<0>fudic g component</0> ya crea el <1>.fudspec</1> y su fixture junto al componente. Para un componente que no los tiene:",
       "where": "src/routes/docs/testing.fud",
-      "at": 32
+      "at": 33
     },
     "2a8be632": {
       "source": "fudic g spec app-card",
       "translation": "fudic g spec app-card",
       "where": "src/routes/docs/testing.fud",
-      "at": 33
+      "at": 34
     },
     "e373316a": {
       "source": "El editor comprueba cada línea mientras escribes y marca un paso que no existe, un argumento que no le toca o un caso que el fixture no tiene.",
       "translation": "El editor comprueba cada línea mientras escribes y marca un paso que no existe, un argumento que no le toca o un caso que el fixture no tiene.",
       "where": "src/routes/docs/testing.fud",
-      "at": 34
+      "at": 35
     },
     "b27046f0": {
       "source": "Ejecutarlo: <0>fudic spec</0>",
       "translation": "Ejecutarlo: <0>fudic spec</0>",
       "where": "src/routes/docs/testing.fud",
-      "at": 35
+      "at": 36
     },
     "a3d5f119": {
       "source": "Mientras trabajas, el <0>workbench</0> ejecuta los criterios en cada guardado. Desde la terminal, <1>fudic spec</1> ejecuta todos los del proyecto:",
       "translation": "Mientras trabajas, el <0>workbench</0> ejecuta los criterios en cada guardado. Desde la terminal, <1>fudic spec</1> ejecuta todos los del proyecto:",
       "where": "src/routes/docs/testing.fud",
-      "at": 36
+      "at": 37
     },
     "697d603d": {
       "source": "app-card\n  ✓ long-title-is-visible          252 ms\n  ✗ featured-on-variant            268 ms\n      then role:link/\"Featured\" is visible\n        expected  visible\n        actual    not there\n2 criteria · 1 pass · 1 fail · 0 error · 2.4 s · chrome",
       "translation": "app-card\n  ✓ long-title-is-visible          252 ms\n  ✗ featured-on-variant            268 ms\n      then role:link/\"Featured\" is visible\n        expected  visible\n        actual    not there\n2 criteria · 1 pass · 1 fail · 0 error · 2.4 s · chrome",
       "where": "src/routes/docs/testing.fud",
-      "at": 37
+      "at": 38
     },
     "259c87fe": {
       "source": "<0>fudic spec</0> solo termina con éxito si pasan todos, así que sirve tal cual como paso de CI. Usa el Chrome del sistema, o Edge, que viene con Windows.",
       "translation": "<0>fudic spec</0> solo termina con éxito si pasan todos, así que sirve tal cual como paso de CI. Usa el Chrome del sistema, o Edge, que viene con Windows.",
       "where": "src/routes/docs/testing.fud",
-      "at": 38
+      "at": 39
     },
     "0e2b9b3a": {
       "source": "<0>Una referencia, un elemento.</0> Si encuentra varios, el criterio no da veredicto y te dice cuántos: <1><2>FUD1203</2></1>. Solo <3>count</3> admite varios, o ninguno.",
       "translation": "<0>Una referencia, un elemento.</0> Si encuentra varios, el criterio no da veredicto y te dice cuántos: <1><2>FUD1203</2></1>. Solo <3>count</3> admite varios, o ninguno.",
       "where": "src/routes/docs/testing.fud",
-      "at": 39
+      "at": 40
     },
     "9ec8b260": {
       "source": "<0>Un <1>then</1> que no se cumple</0>, como un texto que nunca llega, se reintenta durante 5 segundos y el criterio falla con su evidencia. Un gesto sobre un elemento que nunca aparece detiene el criterio con <2><3>FUD1202</3></2>.",
       "translation": "<0>Un <1>then</1> que no se cumple</0>, como un texto que nunca llega, se reintenta durante 5 segundos y el criterio falla con su evidencia. Un gesto sobre un elemento que nunca aparece detiene el criterio con <2><3>FUD1202</3></2>.",
       "where": "src/routes/docs/testing.fud",
-      "at": 40
+      "at": 41
     },
     "9161f223": {
       "source": "<0><1>fudic fmt</1></0> ordena también los <2>.fudspec</2>: sangría de dos en dos y una línea en blanco entre criterios.",
       "translation": "<0><1>fudic fmt</1></0> ordena también los <2>.fudspec</2>: sangría de dos en dos y una línea en blanco entre criterios.",
       "where": "src/routes/docs/testing.fud",
-      "at": 41
+      "at": 42
     },
     "f8938c49": {
       "source": "<0>Roles de ARIA</0>: los que nombra <1>role:</1>.",
       "translation": "<0>Roles de ARIA</0>: los que nombra <1>role:</1>.",
       "where": "src/routes/docs/testing.fud",
-      "at": 42
+      "at": 43
     },
     "0dff6dcd": {
       "source": "<0>Nombre accesible</0>: de dónde sale el nombre entre comillas.",
       "translation": "<0>Nombre accesible</0>: de dónde sale el nombre entre comillas.",
       "where": "src/routes/docs/testing.fud",
-      "at": 43
+      "at": 44
     },
     "6405fadf": {
       "source": "<0>Qué es la accesibilidad</0>: por qué nombrar por rol es probar como una persona.",
       "translation": "<0>Qué es la accesibilidad</0>: por qué nombrar por rol es probar como una persona.",
       "where": "src/routes/docs/testing.fud",
-      "at": 44
+      "at": 45
     }
   }
 }

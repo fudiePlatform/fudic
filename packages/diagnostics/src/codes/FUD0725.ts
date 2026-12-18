@@ -52,6 +52,12 @@ export type FUD0725Problem =
       readonly value: string;
       readonly locales: readonly string[];
     }
+  /** `i18nMeta` that is not `{ text?, url? }` of distinct `<meta>` names. */
+  | {
+      readonly problem: 'i18n-meta';
+      /** What is wrong with it: not an object, another key, not a list of names, a repeated name. */
+      readonly reason: string;
+    }
   /** `site` that is not the origin of an http(s) URL (SDD-58). */
   | {
       readonly problem: 'site';
@@ -130,6 +136,11 @@ function describe(p: FUD0725Problem): string {
       return `fudic.json "locales" must be a non-empty array of distinct BCP 47 tags: ${p.reason}`;
     case 'source-locale':
       return `fudic.json "sourceLocale" must be one of "locales" (${p.locales.join(', ')}); it is ${JSON.stringify(p.value)}`;
+    case 'i18n-meta':
+      return (
+        'fudic.json "i18nMeta" must be { "text"?: ["og:title", …], "url"?: ["og:url", …] }, ' +
+        `the name or property of each <meta>, each in one list: ${p.reason}`
+      );
     case 'site':
       return `fudic.json "site" must be the origin of an http(s) URL, like "https://example.com": ${p.reason}`;
     case 'folder':

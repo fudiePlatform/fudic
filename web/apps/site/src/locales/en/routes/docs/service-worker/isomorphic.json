@@ -3,7 +3,7 @@
     "81700225": {
       "source": "El estándar, en MDN",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 7
+      "at": 8
     },
     "153bf893": {
       "source": "Render isomórfico · Fudic",
@@ -15,125 +15,130 @@
       "where": "src/routes/docs/service-worker/isomorphic.fud",
       "at": 1
     },
+    "d897d9c4": {
+      "source": "El mismo código pinta al construir, en el servidor y en el Service Worker.",
+      "where": "src/routes/docs/service-worker/isomorphic.fud",
+      "at": 2
+    },
     "8a383821": {
       "source": "En esta página",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 2
+      "at": 3
     },
     "d293e9ac": {
       "source": "Tres sitios, el mismo HTML",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 3
+      "at": 4
     },
     "a68fc2a2": {
       "source": "Lo que se ejecuta al pintar",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 4
+      "at": 5
     },
     "341e00dc": {
       "source": "Dónde va cada cosa",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 5
+      "at": 6
     },
     "641d00fa": {
       "source": "Para que pinte igual en todas partes",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 6
+      "at": 7
     },
     "0206c0e7": {
       "source": "Render isomórfico",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 8
+      "at": 9
     },
     "3abb3fc6": {
       "source": "Una página de Fudic se pinta con el mismo código en tres sitios: al construir la web, en el servidor y en el Service Worker. Para que el HTML salga igual, al pintar solo se ejecuta la parte del <0>@code</0> que la página muestra.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 9
+      "at": 10
     },
     "af8df62b": {
       "source": "<0>Al construir</0>, si la página es <1>ssg</1>.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 10
+      "at": 11
     },
     "26ebce9a": {
       "source": "<0>En el servidor</0>, cuando alguien la pide.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 11
+      "at": 12
     },
     "f076a888": {
       "source": "<0>En el Service Worker</0>, dentro del navegador del usuario.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 12
+      "at": 13
     },
     "a3ff98a1": {
       "source": "Por eso una página pasa de un modo a otro cambiando una palabra en su <0>.fudapi</0>, sin tocar su <1>.fud</1> (<2>Cuándo se pinta: los modos</2>).",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 13
+      "at": 14
     },
     "8b69cfc2": {
       "source": "En dos de esos tres sitios no hay navegador. Una página que lee <0>window.innerWidth</0> para mostrarlo falla en el servidor, donde <1>window</1> no existe.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 14
+      "at": 15
     },
     "1fb4c652": {
       "source": "El compilador separa del <0>@code</0> lo que el HTML muestra: las props, los signals y los <1>computed</1> que aparecen en el markup, junto con todo lo que estos usan, y los servicios de <2>inject</2> y <3>provide</3>. Solo eso se ejecuta al pintar. Lo demás se queda para el navegador:",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 15
+      "at": 16
     },
     "7ff709cd": {
       "source": "@code '{'\n  import '{' signal, computed, effect '}' from \"@fudic/core\";\n\n  const count = signal(1);                       // painted: runs everywhere\n  const double = computed(() => count() * 2);    // painted: runs everywhere\n\n  effect(() => '{'                                 // browser only\n    document.title = `$'{'count()'}' items`;\n  '}');\n\n  function add() '{'                               // browser only: a handler\n    count.set(count() + 1);\n  '}'\n'}'\n\n<button type=\"button\" @click=@add>@count() · @double()</button>",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 16
+      "at": 17
     },
     "3ea52569": {
       "source": "El botón muestra <0>count</0> y <1>double</1>, así que esas dos líneas se ejecutan en los tres sitios. El <2>effect</2> toca <3>document</3>, y <4>add</4> solo se llama al hacer clic: ninguno de los dos hace falta para escribir el botón.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 17
+      "at": 18
     },
     "016ef8dd": {
       "source": "<0>Solo en el navegador</0>: los <1>effect</1>, los hooks del ciclo de vida (<2>Ciclo de vida</2>), los handlers de eventos y las llamadas de un <3>task</3>. Al pintar, un <4>task</4> muestra su valor <5>initial</5> (<6><7>task</7></6>). Aquí va todo lo que necesita <8>window</8>, <9>document</9> o el tamaño de la pantalla.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 18
+      "at": 19
     },
     "7c1abe83": {
       "source": "<0>Solo en el servidor</0>: el código del <1>.fudapi</1>, como <2>load</2>, con la base de datos, los secretos y los ficheros. La página recibe su resultado como <3>data</3> (<4>Los datos de la página</4>). Ese código nunca llega al navegador: el Service Worker no ejecuta <5>load</5>, sino que pide su resultado al servidor.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 19
+      "at": 20
     },
     "64d780ce": {
       "source": "<0>Lo que el HTML muestra no usa APIs del navegador.</0> Dale a <1>signal(window.innerWidth)</1> un valor fijo al crearlo y ponle el de verdad en un <2>afterHydrate</2>.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 20
+      "at": 21
     },
     "4bfeeb14": {
       "source": "<0>Las fechas y los números, con pipes.</0> <1>toLocaleDateString()</1> depende de la máquina; un pipe da el mismo texto en el servidor y en el navegador (<2>Pipes</2>).",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 21
+      "at": 22
     },
     "b0e277ff": {
       "source": "<0>En el markup, solo las expresiones que Fudic admite</0> (<1>Expresiones y control de flujo</1>), que dan el mismo resultado en los tres sitios.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 22
+      "at": 23
     },
     "576f793f": {
       "source": "<0>Una página que depende de quién la mira es <1>ssr</1>.</0> Al construir no hay usuario, y los datos de una página así no se guardan en el Service Worker (<2>Sesión y cookies</2>).",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 23
+      "at": 24
     },
     "2f79be02": {
       "source": "La página llega pintada, pero sin vida: el JavaScript de cada componente se ejecuta después en el navegador, en su primera interacción, o al cargar si tiene un <0>effect</0> (<1>Hidratación</1>).",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 24
+      "at": 25
     },
     "2828d955": {
       "source": "<0>Declarative Shadow DOM</0>: el HTML que escriben los tres sitios.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 25
+      "at": 26
     },
     "dcdd770c": {
       "source": "<0>Service Worker API</0>: donde ocurre el tercero.",
       "where": "src/routes/docs/service-worker/isomorphic.fud",
-      "at": 26
+      "at": 27
     }
   }
 }

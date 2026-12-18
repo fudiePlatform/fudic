@@ -8,6 +8,7 @@
  */
 
 import { parseSync } from 'oxc-parser';
+import type { I18nMeta } from '@fudic/config';
 import { atConstructs } from '../constructs.js';
 import type { StructuredDocument } from '../document/index.js';
 import { structureDocument } from '../document/index.js';
@@ -18,7 +19,7 @@ import { keyExpression } from '../control/index.js';
 import type { Diagnostic, ParseResult, Span } from '../types/index.js';
 import { withDiagnostics } from '../types/index.js';
 import { FUD0170 } from '@fudic/diagnostics';
-import { i18nImports } from './ast.js';
+import { fudI18nNames, i18nImports } from './ast.js';
 import { collectMessages, collectScriptMessages, type Message } from './messages.js';
 
 /**
@@ -31,8 +32,13 @@ export function contextOf(file: string, document?: StructuredDocument): string {
   return file.replace(/^src\//u, '');
 }
 
+/** What the project says about its messages beyond the file: the `i18nMeta` of `fudic.json`. */
+export interface ExtractOptions {
+  readonly meta?: I18nMeta;
+}
+
 /** Messages of a `.fud`. Never throws: diagnostics come back with the partial result. */
-export function extractMessages(source: string, file: string): ParseResult<readonly Message[]> {
+export function extractMessages(source: string, file: string, options: ExtractOptions = {}): ParseResult<readonly Message[]> {
   const html = parseDocument(source, { atConstructs });
   const structured = structureDocument(source, html.value);
   const document = structured.value;
@@ -43,8 +49,9 @@ export function extractMessages(source: string, file: string): ParseResult<reado
     roots: documentRoots(document),
     astAt: js.astAt,
     scripts: js.scripts,
-    imports: i18nImports(js.code),
+    imports: fudI18nNames(js.code, js.scripts),
     mapSpan: js.mapSpan,
+    ...(options.meta === undefined ? {} : { meta: options.meta }),
   });
   return withDiagnostics(collected.messages, [
     ...html.diagnostics,
@@ -118,6 +125,8 @@ export function batchOf(source: string, document: StructuredDocument): DocumentB
       add(node.header.inner, kind);
     },
   });
+  // A snippet's parameters: a `t` among them is the file's own, and keeps `t()` the user's.
+  for (const snippet of document.snippets) add(snippet.signature, 'params');
   const viewIds = [...ids];
   const codeIds = (document.code?.parts ?? []).map((part) => {
     const id = batch.add('module-statements', part.js);

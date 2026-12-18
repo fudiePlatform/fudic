@@ -26,6 +26,21 @@ const styleMap = (description: string): Schema => ({
   additionalProperties: { type: 'string', description: 'The sheet, relative to the project root.' },
 });
 
+/**
+ * A list of `<meta>` names, with Open Graph and Twitter's offered as examples: the editor
+ * completes them, and any other name is as valid.
+ */
+const metaNames = (description: string): Schema => ({
+  type: 'array',
+  uniqueItems: true,
+  description,
+  items: {
+    type: 'string',
+    minLength: 1,
+    examples: ['og:title', 'og:description', 'og:image:alt', 'og:url', 'twitter:title', 'twitter:description', 'twitter:image:alt'],
+  },
+});
+
 /** A folder of the project, relative to it and inside it. */
 const folder = (description: string): Schema => ({ type: 'string', description });
 
@@ -115,6 +130,16 @@ export function projectConfigSchema(): Schema {
       sourceLocale: {
         type: 'string',
         description: 'The language the code is written in, one of `locales`. The first of `locales` when absent.',
+      },
+      i18nMeta: {
+        type: 'object',
+        description:
+          'The `<meta>` translated beyond HTML\'s own `description` and `keywords`, by their `name` or `property`.',
+        additionalProperties: false,
+        properties: {
+          text: metaNames('Those whose `content` is text for a person, like `og:title`: translated.'),
+          url: metaNames('Those whose `content` is a URL of the app, like `og:url`: it takes the language.'),
+        },
       },
       site: { type: 'string', format: 'uri', description: 'The origin the app is published at, like `https://example.com`.' },
       server: folder('Where the implementations that run only on the server live. `src/server` when absent.'),

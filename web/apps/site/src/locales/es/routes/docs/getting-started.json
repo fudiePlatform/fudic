@@ -4,13 +4,13 @@
       "source": "<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button>+1</button>\n    <output>10</output>\n  </template>\n</myapp-counter>",
       "translation": "<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button>+1</button>\n    <output>10</output>\n  </template>\n</myapp-counter>",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 19
+      "at": 20
     },
     "59891258": {
       "source": "<0>100/100/100/100 en <1>Lighthouse</1>, de serie.</0> Rendimiento, accesibilidad, buenas prácticas y SEO, sin optimizar nada al final.",
       "translation": "<0>100/100/100/100 en <1>Lighthouse</1>, de serie.</0> Rendimiento, accesibilidad, buenas prácticas y SEO, sin optimizar nada al final.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 23
+      "at": 24
     },
     "862542bd": {
       "source": "Empezar con Fudic",
@@ -24,461 +24,467 @@
       "where": "src/routes/docs/getting-started.fud",
       "at": 1
     },
+    "20357bb4": {
+      "source": "Componentes web estándar pintados en el servidor. Tu app y tu primer componente en cinco minutos.",
+      "translation": "Componentes web estándar pintados en el servidor. Tu app y tu primer componente en cinco minutos.",
+      "where": "src/routes/docs/getting-started.fud",
+      "at": 2
+    },
     "a7c7d90b": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 2
+      "at": 3
     },
     "ed233342": {
       "source": "Qué es Fudic",
       "translation": "Qué es Fudic",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 3
+      "at": 4
     },
     "d44bf9a4": {
       "source": "En cinco minutos",
       "translation": "En cinco minutos",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 4
+      "at": 5
     },
     "7be3e58d": {
       "source": "1. Crea tu app",
       "translation": "1. Crea tu app",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 5
+      "at": 6
     },
     "acf531b9": {
       "source": "2. Crea un componente",
       "translation": "2. Crea un componente",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 6
+      "at": 7
     },
     "4c44c6f1": {
       "source": "3. Dale vida",
       "translation": "3. Dale vida",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 7
+      "at": 8
     },
     "274e7b65": {
       "source": "4. Úsalo en la página",
       "translation": "4. Úsalo en la página",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 8
+      "at": 9
     },
     "71e90040": {
       "source": "5. Mira lo que llega",
       "translation": "5. Mira lo que llega",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 9
+      "at": 10
     },
     "8c098d0e": {
       "source": "Pruébalo",
       "translation": "Pruébalo",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 10
+      "at": 11
     },
     "be695c5e": {
       "source": "Qué hay dentro",
       "translation": "Qué hay dentro",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 11
+      "at": 12
     },
     "97cb3383": {
       "source": "Qué es Declarative Shadow DOM",
       "translation": "Qué es Declarative Shadow DOM",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 12
+      "at": 13
     },
     "11a4b4df": {
       "source": "Por qué existe Fudic",
       "translation": "Por qué existe Fudic",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 13
+      "at": 14
     },
     "8aa77c29": {
       "source": "Políglota",
       "translation": "Políglota",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 14
+      "at": 15
     },
     "bf366cff": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 15
+      "at": 16
     },
     "3305071c": {
       "source": "Fudic es un framework de <0><1>componentes web</1> estándar, pintados en el servidor</0>. Escribes esto:",
       "translation": "Fudic es un framework de <0><1>componentes web</1> estándar, pintados en el servidor</0>. Escribes esto:",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 16
+      "at": 17
     },
     "e03d79d0": {
       "source": "<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button @click=@inc>+1</button>\n    <output>@n()</output>\n  </template>\n</myapp-counter>",
       "translation": "<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button @click=@inc>+1</button>\n    <output>@n()</output>\n  </template>\n</myapp-counter>",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 17
+      "at": 18
     },
     "b38f5bb3": {
       "source": "Y el navegador recibe esto, ya pintado:",
       "translation": "Y el navegador recibe esto, ya pintado:",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 18
+      "at": 19
     },
     "accd3bac": {
       "source": "Es HTML estándar. El contador se ve con su 10 antes de que cargue una sola línea de JavaScript, y lo ven igual el usuario, los buscadores y los lectores de pantalla.",
       "translation": "Es HTML estándar. El contador se ve con su 10 antes de que cargue una sola línea de JavaScript, y lo ven igual el usuario, los buscadores y los lectores de pantalla.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 20
+      "at": 21
     },
     "8c937590": {
       "source": "<0>El HTML llega pintado.</0> Cada componente sale del servidor como <1>Declarative Shadow DOM</1>, que el navegador muestra mientras lee la página.",
       "translation": "<0>El HTML llega pintado.</0> Cada componente sale del servidor como <1>Declarative Shadow DOM</1>, que el navegador muestra mientras lee la página.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 21
+      "at": 22
     },
     "fa0057b1": {
       "source": "<0>El JavaScript llega solo donde hace falta.</0> Un componente sin estado ni eventos se queda en HTML y CSS. El que los tiene descarga su código cuando entra en pantalla y se activa al primer clic.",
       "translation": "<0>El JavaScript llega solo donde hace falta.</0> Un componente sin estado ni eventos se queda en HTML y CSS. El que los tiene descarga su código cuando entra en pantalla y se activa al primer clic.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 22
+      "at": 23
     },
     "b2e6436d": {
       "source": "<0>Tu servidor, en tu lenguaje.</0> Hoy el servidor de Fudic es Node. Pero las vistas y los contratos con el servidor están pensados para traducirse a C#, Java, Go, Rust y Python. Cuando lleguen esos servidores, podrás desplegar sin Node.",
       "translation": "<0>Tu servidor, en tu lenguaje.</0> Hoy el servidor de Fudic es Node. Pero las vistas y los contratos con el servidor están pensados para traducirse a C#, Java, Go, Rust y Python. Cuando lleguen esos servidores, podrás desplegar sin Node.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 24
+      "at": 25
     },
     "a15c2646": {
       "source": "Si vienes de React, Vue o Angular, casi todo te sonará, pero no hay JSX, ni DOM virtual, ni decoradores. El markup es HTML, los estilos son CSS y el código es TypeScript, los tres estándar. Cada concepto de tu framework tiene su equivalente en <0>Vienes de otro framework</0>.",
       "translation": "Si vienes de React, Vue o Angular, casi todo te sonará, pero no hay JSX, ni DOM virtual, ni decoradores. El markup es HTML, los estilos son CSS y el código es TypeScript, los tres estándar. Cada concepto de tu framework tiene su equivalente en <0>Vienes de otro framework</0>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 25
+      "at": 26
     },
     "af676014": {
       "source": "<0>Crea tu app</0> con la CLI y arráncala.",
       "translation": "<0>Crea tu app</0> con la CLI y arráncala.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 26
+      "at": 27
     },
     "d81f2bb7": {
       "source": "<0>Crea un componente</0>: la CLI lo enlaza a la página.",
       "translation": "<0>Crea un componente</0>: la CLI lo enlaza a la página.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 27
+      "at": 28
     },
     "b4f06bde": {
       "source": "<0>Dale vida</0> con un signal y un clic.",
       "translation": "<0>Dale vida</0> con un signal y un clic.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 28
+      "at": 29
     },
     "7dd68587": {
       "source": "<0>Úsalo en la página</0>, con su tag.",
       "translation": "<0>Úsalo en la página</0>, con su tag.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 29
+      "at": 30
     },
     "f2db0147": {
       "source": "<0>Mira lo que llega</0> al navegador: HTML, ya pintado.",
       "translation": "<0>Mira lo que llega</0> al navegador: HTML, ya pintado.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 30
+      "at": 31
     },
     "fcdfb1cb": {
       "source": "Solo necesitas <0>Node.js 22.12</0> o posterior y un editor. La extensión de Fudic para VS Code te da autocompletado y los errores mientras escribes.",
       "translation": "Solo necesitas <0>Node.js 22.12</0> o posterior y un editor. La extensión de Fudic para VS Code te da autocompletado y los errores mientras escribes.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 31
+      "at": 32
     },
     "3eb58043": {
       "source": "npx @fudic/cli new my-app\ncd my-app\nnpx fudic dev",
       "translation": "npx @fudic/cli new my-app\ncd my-app\nnpx fudic dev",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 32
+      "at": 33
     },
     "81648cb9": {
       "source": "Abre <0>http://localhost:5173/</0>: ahí está tu página de inicio. <1>fudic new --help</1> lista las opciones, como el idioma en el que nace la app.",
       "translation": "Abre <0>http://localhost:5173/</0>: ahí está tu página de inicio. <1>fudic new --help</1> lista las opciones, como el idioma en el que nace la app.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 33
+      "at": 34
     },
     "c23825a1": {
       "source": "npx fudic g component counter --in src/routes/index.fud",
       "translation": "npx fudic g component counter --in src/routes/index.fud",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 34
+      "at": 35
     },
     "6a21a8f2": {
       "source": "La CLI crea <0><myapp-counter></0> en <1>src/components/</1>, con su test, y lo enlaza desde la página de inicio. El nombre lleva el prefijo de la app porque el estándar exige un guion en todo <2>custom element</2>.",
       "translation": "La CLI crea <0><myapp-counter></0> en <1>src/components/</1>, con su test, y lo enlaza desde la página de inicio. El nombre lleva el prefijo de la app porque el estándar exige un guion en todo <2>custom element</2>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 35
+      "at": 36
     },
     "56b85d4c": {
       "source": "Ábrelo. Es el esqueleto de cualquier componente: su tag, que envuelve un <0><template shadowrootmode></0>, y sus estilos, en un <1><style></1>.",
       "translation": "Ábrelo. Es el esqueleto de cualquier componente: su tag, que envuelve un <0><template shadowrootmode></0>, y sus estilos, en un <1><style></1>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 36
+      "at": 37
     },
     "c7411898": {
       "source": "Sustituye su contenido por este:",
       "translation": "Sustituye su contenido por este:",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 37
+      "at": 38
     },
     "125ef6fe": {
       "source": "@code '{'\n  import '{' signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const n = signal(start);\n\n  function inc() '{'\n    n.set(n() + 1);\n  '}'\n'}'\n\n<head>\n  <style>\n    .counter '{' display: flex; gap: 0.75rem; align-items: center; '}'\n  </style>\n</head>\n\n<myapp-counter>\n  <template shadowrootmode=\"open\" shadowrootadoptedstylesheets=\"button output\">\n    <div class=\"counter\">\n      <button @click=@inc>+1</button>\n      <output>@n()</output>\n    </div>\n  </template>\n</myapp-counter>",
       "translation": "@code '{'\n  import '{' signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const n = signal(start);\n\n  function inc() '{'\n    n.set(n() + 1);\n  '}'\n'}'\n\n<head>\n  <style>\n    .counter '{' display: flex; gap: 0.75rem; align-items: center; '}'\n  </style>\n</head>\n\n<myapp-counter>\n  <template shadowrootmode=\"open\" shadowrootadoptedstylesheets=\"button output\">\n    <div class=\"counter\">\n      <button @click=@inc>+1</button>\n      <output>@n()</output>\n    </div>\n  </template>\n</myapp-counter>",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 38
+      "at": 39
     },
     "490b7bb3": {
       "source": "<0>@code</0> es TypeScript, y <1>props</1> declara lo que el componente recibe: un <2>start</2> que, si no llega, vale 0.",
       "translation": "<0>@code</0> es TypeScript, y <1>props</1> declara lo que el componente recibe: un <2>start</2> que, si no llega, vale 0.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 39
+      "at": 40
     },
     "03d59ec8": {
       "source": "<0>signal(start)</0> es un valor que avisa cuando cambia. Se lee con <1>n()</1> y se cambia con <2>n.set(…)</2>.",
       "translation": "<0>signal(start)</0> es un valor que avisa cuando cambia. Se lee con <1>n()</1> y se cambia con <2>n.set(…)</2>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 40
+      "at": 41
     },
     "8b96f03b": {
       "source": "<0>@click=@inc</0> conecta el clic con la función, y <1>@n()</1> escribe el valor, que se actualiza solo.",
       "translation": "<0>@click=@inc</0> conecta el clic con la función, y <1>@n()</1> escribe el valor, que se actualiza solo.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 41
+      "at": 42
     },
     "adddf3c1": {
       "source": "<0><style></0> es CSS que solo afecta al componente. <1>shadowrootadoptedstylesheets</1> le da a su botón el aspecto del resto de la app. Lo explica <2>El CSS de un componente</2>.",
       "translation": "<0><style></0> es CSS que solo afecta al componente. <1>shadowrootadoptedstylesheets</1> le da a su botón el aspecto del resto de la app. Lo explica <2>El CSS de un componente</2>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 42
+      "at": 43
     },
     "b3ba8962": {
       "source": "<link rel=\"layout\" href=\"../layouts/_layout.fud\">\n<link rel=\"component\" href=\"../components/myapp-counter/myapp-counter.fud\">\n\n<head>\n  <title>Home</title>\n</head>\n\n<h1>Home</h1>\n\n<myapp-counter .start=10></myapp-counter>",
       "translation": "<link rel=\"layout\" href=\"../layouts/_layout.fud\">\n<link rel=\"component\" href=\"../components/myapp-counter/myapp-counter.fud\">\n\n<head>\n  <title>Home</title>\n</head>\n\n<h1>Home</h1>\n\n<myapp-counter .start=10></myapp-counter>",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 43
+      "at": 44
     },
     "adb664f7": {
       "source": "El <0><link rel=\"component\"></0> lo puso la CLI. <1>.start=10</1> pasa la prop: el punto la distingue de un atributo HTML.",
       "translation": "El <0><link rel=\"component\"></0> lo puso la CLI. <1>.start=10</1> pasa la prop: el punto la distingue de un atributo HTML.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 44
+      "at": 45
     },
     "0a96b04a": {
       "source": "El <0><h1></0> está en la página, no dentro del componente. Los encabezados nunca van dentro de un componente: así la página decide su nivel y mantiene el orden <1>h1</1>, <2>h2</2>, <3>h3</3>.",
       "translation": "El <0><h1></0> está en la página, no dentro del componente. Los encabezados nunca van dentro de un componente: así la página decide su nivel y mantiene el orden <1>h1</1>, <2>h2</2>, <3>h3</3>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 45
+      "at": 46
     },
     "d9d69c7a": {
       "source": "Guarda, recarga y mira el código fuente de la página:",
       "translation": "Guarda, recarga y mira el código fuente de la página:",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 46
+      "at": 47
     },
     "00d3d997": {
       "source": "<h1>Home</h1>\n<myapp-counter>\n  <template shadowrootmode=\"open\" shadowrootadoptedstylesheets=\"base button output myapp-counter\">\n    <div class=\"counter\">\n      <button>+1</button>\n      <output>10</output>\n    </div>\n  </template>\n</myapp-counter>\n<script type=\"application/json\" id=\"fud-state\">[[0,1],[10]]</script>",
       "translation": "<h1>Home</h1>\n<myapp-counter>\n  <template shadowrootmode=\"open\" shadowrootadoptedstylesheets=\"base button output myapp-counter\">\n    <div class=\"counter\">\n      <button>+1</button>\n      <output>10</output>\n    </div>\n  </template>\n</myapp-counter>\n<script type=\"application/json\" id=\"fud-state\">[[0,1],[10]]</script>",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 47
+      "at": 48
     },
     "92a9bc8d": {
       "source": "<0>El contador ya marca 10.</0> Lo ha pintado el servidor.",
       "translation": "<0>El contador ya marca 10.</0> Lo ha pintado el servidor.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 48
+      "at": 49
     },
     "f8a8dcea": {
       "source": "<0>No queda nada de Fudic en el markup</0>: ni <1>@click</1> ni <2>@n()</2>. Es HTML estándar.",
       "translation": "<0>No queda nada de Fudic en el markup</0>: ni <1>@click</1> ni <2>@n()</2>. Es HTML estándar.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 49
+      "at": 50
     },
     "35ec20f3": {
       "source": "<0><1>fud-state</1></0> guarda los valores con los que se pintó, para que el componente se active sin recalcular nada.",
       "translation": "<0><1>fud-state</1></0> guarda los valores con los que se pintó, para que el componente se active sin recalcular nada.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 50
+      "at": 51
     },
     "f2bb32e2": {
       "source": "Pulsa el botón: el 10 pasa a 11. Aunque lo pulses antes de que llegue el código, el clic no se pierde. Lo explica <0>Hidratación</0>.",
       "translation": "Pulsa el botón: el 10 pasa a 11. Aunque lo pulses antes de que llegue el código, el clic no se pierde. Lo explica <0>Hidratación</0>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 51
+      "at": 52
     },
     "1aa2ad07": {
       "source": "Junto al componente, la CLI creó un <0>.fudspec</0>: sus <1>criterios de aceptación</1>, escritos en pasos que se leen como frases. Escribe en él lo que tiene que pasar:",
       "translation": "Junto al componente, la CLI creó un <0>.fudspec</0>: sus <1>criterios de aceptación</1>, escritos en pasos que se leen como frases. Escribe en él lo que tiene que pasar:",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 52
+      "at": 53
     },
     "bcc8389a": {
       "source": "component myapp-counter\n\ncriterion starts-at-ten\n  given\n    props ten\n  then\n    text output \"10\"\n\ncriterion adds-one-on-click\n  given\n    props ten\n  when\n    click role:button/\"+1\"\n  then\n    text output \"11\"",
       "translation": "component myapp-counter\n\ncriterion starts-at-ten\n  given\n    props ten\n  then\n    text output \"10\"\n\ncriterion adds-one-on-click\n  given\n    props ten\n  when\n    click role:button/\"+1\"\n  then\n    text output \"11\"",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 53
+      "at": 54
     },
     "faad582b": {
       "source": "<0>props ten</0> son las props con las que se monta el componente. Están en su fixture, al lado del <1>.fudspec</1>:",
       "translation": "<0>props ten</0> son las props con las que se monta el componente. Están en su fixture, al lado del <1>.fudspec</1>:",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 54
+      "at": 55
     },
     "68af4b07": {
       "source": "export default '{'\n  ten: '{' start: 10 '}',\n'}' satisfies Fixtures<$Props>;",
       "translation": "export default '{'\n  ten: '{' start: 10 '}',\n'}' satisfies Fixtures<$Props>;",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 55
+      "at": 56
     },
     "1d292586": {
       "source": "Ahora, con el <0>.fud</0> abierto en VS Code, pulsa <1>Ctrl+K V</1>. Al lado del editor se abre el <2>workbench</2>:",
       "translation": "Ahora, con el <0>.fud</0> abierto en VS Code, pulsa <1>Ctrl+K V</1>. Al lado del editor se abre el <2>workbench</2>:",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 56
+      "at": 57
     },
     "917b1954": {
       "source": "<0>Ves el componente.</0> Cada criterio es una tarjeta con sus pasos, su veredicto y una captura de lo que vio un navegador de verdad. En la captura, cada elemento que tocó un paso lleva un recuadro.",
       "translation": "<0>Ves el componente.</0> Cada criterio es una tarjeta con sus pasos, su veredicto y una captura de lo que vio un navegador de verdad. En la captura, cada elemento que tocó un paso lleva un recuadro.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 57
+      "at": 58
     },
     "010a4eab": {
       "source": "<0>Verde o rojo en cada guardado.</0> Cada vez que guardas el componente o un criterio, los criterios se vuelven a ejecutar. Los que fallan salen primero, con lo que se esperaba frente a lo que hubo.",
       "translation": "<0>Verde o rojo en cada guardado.</0> Cada vez que guardas el componente o un criterio, los criterios se vuelven a ejecutar. Los que fallan salen primero, con lo que se esperaba frente a lo que hubo.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 58
+      "at": 59
     },
     "2b074994": {
       "source": "<0>Lo puedes tocar.</0> <1>Live</1> abre el componente vivo, para pulsarlo tú.",
       "translation": "<0>Lo puedes tocar.</0> <1>Live</1> abre el componente vivo, para pulsarlo tú.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 59
+      "at": 60
     },
     "de929fbd": {
       "source": "Los mismos criterios se ejecutan con <0>npx fudic spec</0>, en la terminal o en la integración continua. Y para probar el código por dentro, la CLI creó también un test unitario, que se ejecuta con <1>npx fudic test</1>.",
       "translation": "Los mismos criterios se ejecutan con <0>npx fudic spec</0>, en la terminal o en la integración continua. Y para probar el código por dentro, la CLI creó también un test unitario, que se ejecuta con <1>npx fudic test</1>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 60
+      "at": 61
     },
     "4a8103af": {
       "source": "my-app/\n├── fudic.json        the app: its id and the prefix of its tags\n├── page.headers      the headers of every page, with its security policy\n├── vite.config.ts    the Fudic plugin; there is nothing else to configure\n└── src/\n    ├── routes/       the pages: index.fud is /\n    ├── layouts/      the document each page is painted in\n    ├── components/   your components\n    ├── guide/        the style guide: colors, dark mode, font\n    ├── server/       the code that only runs on the server\n    └── browser/      the code that only runs in the browser",
       "translation": "my-app/\n├── fudic.json        the app: its id and the prefix of its tags\n├── page.headers      the headers of every page, with its security policy\n├── vite.config.ts    the Fudic plugin; there is nothing else to configure\n└── src/\n    ├── routes/       the pages: index.fud is /\n    ├── layouts/      the document each page is painted in\n    ├── components/   your components\n    ├── guide/        the style guide: colors, dark mode, font\n    ├── server/       the code that only runs on the server\n    └── browser/      the code that only runs in the browser",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 61
+      "at": 62
     },
     "8dad50dd": {
       "source": "Una página es un <0>.fud</0> en <1>src/routes/</1>, y su URL sale de dónde está. Enlaza un layout, que es el documento completo con su <2><html></2> y su <3><head></3>. Lo explica <4>Rutas y layouts</4>.",
       "translation": "Una página es un <0>.fud</0> en <1>src/routes/</1>, y su URL sale de dónde está. Enlaza un layout, que es el documento completo con su <2><html></2> y su <3><head></3>. Lo explica <4>Rutas y layouts</4>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 62
+      "at": 63
     },
     "8e4b2185": {
       "source": "No cambies el <0>id</0> de <1>fudic.json</1> cuando la app ya tenga visitas. Si tiene Service Worker, nombra sus cachés con ese <2>id</2>. Si cambia, las cachés del <3>id</3> viejo se quedan para siempre en el navegador de cada visitante.",
       "translation": "No cambies el <0>id</0> de <1>fudic.json</1> cuando la app ya tenga visitas. Si tiene Service Worker, nombra sus cachés con ese <2>id</2>. Si cambia, las cachés del <3>id</3> viejo se quedan para siempre en el navegador de cada visitante.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 63
+      "at": 64
     },
     "943d2b18": {
       "source": "Un componente web necesita su propio markup y sus propios estilos, sin que la página los pise. Eso lo da el <0>shadow DOM</0>: un árbol que cuelga del componente, separado del resto del documento.",
       "translation": "Un componente web necesita su propio markup y sus propios estilos, sin que la página los pise. Eso lo da el <0>shadow DOM</0>: un árbol que cuelga del componente, separado del resto del documento.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 64
+      "at": 65
     },
     "678fdbbb": {
       "source": "Durante años, ese árbol solo se podía crear con JavaScript. Hasta que el script cargaba, el componente era un hueco en blanco, y un servidor no podía enviarlo pintado.",
       "translation": "Durante años, ese árbol solo se podía crear con JavaScript. Hasta que el script cargaba, el componente era un hueco en blanco, y un servidor no podía enviarlo pintado.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 65
+      "at": 66
     },
     "9f41e10d": {
       "source": "<0>Declarative Shadow DOM</0> lo escribe directamente en el HTML, con un <1><2><template shadowrootmode></2></1>. El navegador lo pinta mientras lee la página, sin JavaScript. Está en Chrome, Edge, Safari y Firefox desde 2024. Cada <3>.fud</3> compila exactamente a eso.",
       "translation": "<0>Declarative Shadow DOM</0> lo escribe directamente en el HTML, con un <1><2><template shadowrootmode></2></1>. El navegador lo pinta mientras lee la página, sin JavaScript. Está en Chrome, Edge, Safari y Firefox desde 2024. Cada <3>.fud</3> compila exactamente a eso.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 66
+      "at": 67
     },
     "ab032e27": {
       "source": "Los componentes web prometían algo que ningún framework podía dar: componentes del propio navegador, que no caducan con la moda. Pero al estándar le faltaban piezas, como pintarlos en el servidor, y los frameworks las cubrieron cada uno a su manera.",
       "translation": "Los componentes web prometían algo que ningún framework podía dar: componentes del propio navegador, que no caducan con la moda. Pero al estándar le faltaban piezas, como pintarlos en el servidor, y los frameworks las cubrieron cada uno a su manera.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 67
+      "at": 68
     },
     "f3b75fab": {
       "source": "Hoy esas piezas existen, y Fudic nace para usarlas:",
       "translation": "Hoy esas piezas existen, y Fudic nace para usarlas:",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 68
+      "at": 69
     },
     "b181a8e8": {
       "source": "<0>El estándar primero.</0> Lo que el navegador ya hace, Fudic no lo reinventa. Lo que está en camino, como <1>shadowrootadoptedstylesheets</1>, lo cubre con un polyfill pequeño que sobrará cuando llegue. Lo explica <2>Una copia por página</2>.",
       "translation": "<0>El estándar primero.</0> Lo que el navegador ya hace, Fudic no lo reinventa. Lo que está en camino, como <1>shadowrootadoptedstylesheets</1>, lo cubre con un polyfill pequeño que sobrará cuando llegue. Lo explica <2>Una copia por página</2>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 69
+      "at": 70
     },
     "299fd323": {
       "source": "<0>Componentes web pintados en el servidor</0>, siempre, no como opción avanzada.",
       "translation": "<0>Componentes web pintados en el servidor</0>, siempre, no como opción avanzada.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 70
+      "at": 71
     },
     "03f3345a": {
       "source": "<0>100/100/100/100 en Lighthouse</0>, de serie.",
       "translation": "<0>100/100/100/100 en Lighthouse</0>, de serie.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 71
+      "at": 72
     },
     "77615e49": {
       "source": "<0>Sin atarte a Node.</0> Muchas empresas no quieren poner Node en producción, y no deberían tener que hacerlo para pintar HTML.",
       "translation": "<0>Sin atarte a Node.</0> Muchas empresas no quieren poner Node en producción, y no deberían tener que hacerlo para pintar HTML.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 72
+      "at": 73
     },
     "b78f8aea": {
       "source": "Hoy, una app de Fudic se despliega en Node. Pero todo lo que ejecuta el servidor está diseñado para no depender de él:",
       "translation": "Hoy, una app de Fudic se despliega en Node. Pero todo lo que ejecuta el servidor está diseñado para no depender de él:",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 73
+      "at": 74
     },
     "27402eda": {
       "source": "<0>La vista</0> solo admite lo que se puede traducir a otros lenguajes con el mismo resultado. Así, el mismo <1>.fud</1> se podrá pintar en un servidor de C#, Java, Go, Rust o Python. Lo explica <2>Vistas políglotas</2>.",
       "translation": "<0>La vista</0> solo admite lo que se puede traducir a otros lenguajes con el mismo resultado. Así, el mismo <1>.fud</1> se podrá pintar en un servidor de C#, Java, Go, Rust o Python. Lo explica <2>Vistas políglotas</2>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 74
+      "at": 75
     },
     "03912e85": {
       "source": "<0>El contrato con el servidor</0>, el <1>.fudapi</1>, no es código de ningún lenguaje, y el formato en que viajan las llamadas está documentado. Cualquier backend que cumpla el contrato sirve a la misma página. Lo explica <2>Por qué existe el <3>.fudapi</3></2>.",
       "translation": "<0>El contrato con el servidor</0>, el <1>.fudapi</1>, no es código de ningún lenguaje, y el formato en que viajan las llamadas está documentado. Cualquier backend que cumpla el contrato sirve a la misma página. Lo explica <2>Por qué existe el <3>.fudapi</3></2>.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 75
+      "at": 76
     },
     "681bfb96": {
       "source": "Cuando esos servidores lleguen, podrás desplegar sin Node, en .NET o en la JVM, sin tocar una línea de tus páginas. Lo que corre en el navegador seguirá siendo TypeScript, como en cualquier web.",
       "translation": "Cuando esos servidores lleguen, podrás desplegar sin Node, en .NET o en la JVM, sin tocar una línea de tus páginas. Lo que corre en el navegador seguirá siendo TypeScript, como en cualquier web.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 76
+      "at": 77
     },
     "a16a48c4": {
       "source": "<0>Web Components</0>: los estándares que los forman.",
       "translation": "<0>Web Components</0>: los estándares que los forman.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 77
+      "at": 78
     },
     "0c356bf4": {
       "source": "<0>Declarative Shadow DOM</0>: el shadow DOM escrito en HTML.",
       "translation": "<0>Declarative Shadow DOM</0>: el shadow DOM escrito en HTML.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 78
+      "at": 79
     },
     "758f640f": {
       "source": "<0>Using custom elements</0>: etiquetas propias con su comportamiento.",
       "translation": "<0>Using custom elements</0>: etiquetas propias con su comportamiento.",
       "where": "src/routes/docs/getting-started.fud",
-      "at": 79
+      "at": 80
     }
   }
 }

@@ -10,400 +10,405 @@
       "where": "src/routes/docs/styles/guide.fud",
       "at": 1
     },
+    "3c12695d": {
+      "source": "Una hoja por elemento, reglas en :where(), y cada pieza se puede hacer propia sin perder las demás.",
+      "where": "src/routes/docs/styles/guide.fud",
+      "at": 2
+    },
     "70e274af": {
       "source": "En esta página",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 2
+      "at": 3
     },
     "771ad804": {
       "source": "Un paquete del que dependes",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 3
+      "at": 4
     },
     "a43d6ab0": {
       "source": "Una hoja por elemento",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 4
+      "at": 5
     },
     "e5f68858": {
       "source": "Siempre pierde",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 5
+      "at": 6
     },
     "c53a59ad": {
       "source": "Modo oscuro",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 6
+      "at": 7
     },
     "fadc87ee": {
       "source": "Las piezas de tu proyecto",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 7
+      "at": 8
     },
     "15ee535a": {
       "source": "Ver la guía",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 8
+      "at": 9
     },
     "372a2f8f": {
       "source": "Hacer tuya una pieza",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 9
+      "at": 10
     },
     "7df345da": {
       "source": "Quién gana",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 10
+      "at": 11
     },
     "d04d97e9": {
       "source": "Desde el editor",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 11
+      "at": 12
     },
     "13f61e0b": {
       "source": "Lo que traerá @sheet",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 12
+      "at": 13
     },
     "8b3bfbc5": {
       "source": "Detalles",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 13
+      "at": 14
     },
     "ce485546": {
       "source": "El estándar, en MDN",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 14
+      "at": 15
     },
     "fdca897d": {
       "source": "La guía de estilos",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 15
+      "at": 16
     },
     "f30af16a": {
       "source": "La guía de estilos es el aspecto de partida de una app: colores, espacios y el estilo de cada elemento HTML. Viene en el paquete <0>@fudic/guide</0>, y cualquier pieza de la guía se puede copiar al proyecto para cambiarla sin perder las demás.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 16
+      "at": 17
     },
     "dad4eec5": {
       "source": "<0>fudic new</0> añade <1>@fudic/guide</1> a las dependencias de la app. Con esa dependencia basta: toda página recibe la guía sin escribir ningún <2><link></2>, podada a lo que la página usa.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 17
+      "at": 18
     },
     "ac007892": {
       "source": "La guía no trae fuente ni favicon. Esos dos ficheros son la marca del proyecto, viven en tu proyecto y los enlaza el layout. Se explica en <0>La marca</0>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 18
+      "at": 19
     },
     "207a9a02": {
       "source": "La guía es un fichero por elemento (<0>h1.css</0>, <1>button.css</1>, <2>table.css</2>…), y <3>guide.css</3> los importa todos. Cada uno de esos ficheros es una <4>pieza</4>. El motivo de partirla así es el shadow DOM:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 19
+      "at": 20
     },
     "8852b6c2": {
       "source": "La página recibe la guía entera, pero esa hoja no entra en los componentes.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 20
+      "at": 21
     },
     "3e4990f7": {
       "source": "Dar la guía entera a cada componente sería enviar las reglas de las tablas para pintar un botón.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 21
+      "at": 22
     },
     "35164f57": {
       "source": "Así que cada componente adopta solo las piezas de los elementos que pinta. Cada pieza se llama como su fichero: <0>button.css</0> es <1>button</1>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 22
+      "at": 23
     },
     "7f40f189": {
       "source": "Las notas de esta web solo tienen párrafos, y adoptan solo <0>p</0>:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 23
+      "at": 24
     },
     "7a894256": {
       "source": "<ui-note>\n  <template shadowrootmode=\"open\" shadowrootadoptedstylesheets=\"p\">\n    <slot></slot>\n  </template>\n</ui-note>",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 24
+      "at": 25
     },
     "e1de50e6": {
       "source": "No tienes que llevar la lista a mano. El editor añade la pieza al escribir el elemento, y avisa si falta una (<0><1>FUD1440</1></0>) o si sobra (<2><3>FUD1441</3></2>). Las que sobran nunca las quita: puede que un script cree ese elemento más tarde.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 25
+      "at": 26
     },
     "ab57dca5": {
       "source": "La guía da valores por defecto, y un valor por defecto debe perder ante cualquier regla tuya. Por eso todas sus reglas van dentro de <0><1>:where()</1></0>, que tiene especificidad cero:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 26
+      "at": 27
     },
     "77a9152c": {
       "source": ":where(button) '{'\n  background: var(--guide-accent);\n'}'",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 27
+      "at": 28
     },
     "0ab417c2": {
       "source": "Un simple <0>button '{' … '}'</0> en tu componente le gana, sin <1>!important</1> y sin importar el orden de las hojas.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 28
+      "at": 29
     },
     "2e8e9777": {
       "source": "Los colores de la guía son tokens, custom properties de <0>tokens.css</0> escritas con <1><2>light-dark()</2></1>: un valor para el modo claro y otro para el oscuro.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 29
+      "at": 30
     },
     "b5ea66ae": {
       "source": ":root '{'\n  color-scheme: light dark;\n  --guide-ink: light-dark(#141413, #eeece4);\n  --guide-accent: light-dark(#a9472a, #e99a7e);\n'}'",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 30
+      "at": 31
     },
     "89881fce": {
       "source": "El modo lo elige el sistema. Para fijarlo en una zona, basta con <0>color-scheme</0>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 31
+      "at": 32
     },
     "c755b7fb": {
       "source": "Los colores de texto cumplen el contraste de <0>WCAG 2.2 AA</0> en los dos modos.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 32
+      "at": 33
     },
     "59fe013e": {
       "source": "Para cambiar el aspecto de la app, cambias los tokens, no las piezas. Los que deciden la marca están a la vista en el <0><1>tokens.css</1> de la marca</0>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 33
+      "at": 34
     },
     "53d1b09e": {
       "source": "<0>fudic guide list</0> enseña cada fichero de la guía que recibe el proyecto, qué pinta y de dónde sale:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 34
+      "at": 35
     },
     "b9fc257e": {
       "source": "fudic guide list\npiece       paints                                           from\ntokens      :root                                            @fudic/guide\ndocument    html, body                                       @fudic/guide\nbase        *, *::before, *::after                           @fudic/guide\nh1          h1                                               @fudic/guide\n…\ninput       input                                            @fudic/guide\nselect      select, optgroup, option                         @fudic/guide\n…\nguide       42 pieces                                        @fudic/guide",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 35
+      "at": 36
     },
     "999c3cc6": {
       "source": "Además de las piezas, la lista tiene cuatro ficheros que no pinta ningún elemento concreto: <0>tokens</0>, <1>document</1> (el <2>html</2> y el <3>body</3>), <4>base</4> (el <5>box-sizing</5>, que adoptan todos los componentes) y <6>guide</6>, la hoja que importa a las demás.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 36
+      "at": 37
     },
     "8aced0d3": {
       "source": "Antes de empezar una app se fijan sus colores, su fuente y sus formas, y es difícil recordar cómo quedan juntos sin verlos. <0>fudic dev</0> sirve una página con la guía tal como la reciben las páginas del proyecto, en <1>/_guide</1>. <2>fudic guide show</2> arranca <3>fudic dev</3> y te da su dirección:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 37
+      "at": 38
     },
     "10957ed0": {
       "source": "fudic guide show",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 38
+      "at": 39
     },
     "bedbaddf": {
       "source": "La página enseña:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 39
+      "at": 40
     },
     "d633655d": {
       "source": "El favicon a 16, 32, 64 y 180 píxeles, y los ficheros de la <0>marca</0>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 40
+      "at": 41
     },
     "80e8a4c8": {
       "source": "Cada color en modo claro y en modo oscuro, y el fichero del que sale su valor: <0>@fudic/guide</0>, el <1>tokens.css</1> de la marca o una pieza que copiaste.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 41
+      "at": 42
     },
     "2e67c7b4": {
       "source": "El contraste de cada pareja que la guía promete, medido en los dos modos, y si cumple <0>WCAG 2.2 AA</0>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 42
+      "at": 43
     },
     "2cbbade2": {
       "source": "La escala de texto, con cada tamaño a 360, 768 y 1200 píxeles de ancho. Los tres más grandes crecen con la pantalla, con <0><1>clamp()</1></0>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 43
+      "at": 44
     },
     "211f2855": {
       "source": "Las fuentes, los pesos, los espacios, los radios y las sombras.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 44
+      "at": 45
     },
     "b7d792bd": {
       "source": "Cada pieza pintada, con su origen. Las que copiaste al proyecto se ven resaltadas.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 45
+      "at": 46
     },
     "c0e7d86e": {
       "source": "La página se escribe a partir de los ficheros del proyecto, así que al guardar un cambio en la marca o en una pieza, se recarga con él. Es útil tenerla abierta en una pestaña mientras revisas una página de la app en otra.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 46
+      "at": 47
     },
     "be3ea4c6": {
       "source": "La página no es tuya: Fudic la vuelve a escribir cada vez, en la carpeta <0>.fudic/</0>, y no se edita. Solo la sirve <1>fudic dev</1>: el build no la publica, y no aparece en el manifiesto de rutas.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 47
+      "at": 48
     },
     "d12b4c22": {
       "source": "<0>fudic guide eject</0> copia al proyecto las piezas que nombras:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 48
+      "at": 49
     },
     "bea26a3d": {
       "source": "fudic guide eject input tokens\nExtracted input, tokens into src/guide\n\n  each file replaces the guide''s of the same name, in the page and in every component\n  the pieces you did not extract keep coming from the guide\n  fudic.json: \"guide\": '{' \"pieces\": \"src/guide\" '}'",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 49
+      "at": 50
     },
     "47b59415": {
       "source": "Desde ese momento, <0>src/guide/input.css</0> sustituye entero al <1>input.css</1> de <2>@fudic/guide</2>, en la página y en cada componente que adopta <3>input</3>. Las piezas que no copiaste siguen llegando del paquete, y se actualizan con él. En la lista, <4>from</4> dice ya <5>src/guide/input.css</5>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 50
+      "at": 51
     },
     "d1aae99b": {
       "source": "La carpeta la declara el campo <0>guide.pieces</0> de <1>fudic.json</1>, que el comando añade la primera vez:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 51
+      "at": 52
     },
     "2568937d": {
       "source": "'{'\n  \"guide\": '{' \"pieces\": \"src/guide\" '}'\n'}'",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 52
+      "at": 53
     },
     "9817ad70": {
       "source": "Sin nombres, en una terminal, <0>fudic guide eject</0> enseña la lista numerada, con las piezas que ya copiaste marcadas, y eliges por número o por nombre:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 53
+      "at": 54
     },
     "81b01762": {
       "source": "fudic guide eject\n     piece       paints                                           from\n  1  tokens      :root                                            src/guide/tokens.css   (extracted)\n  2  document    html, body                                       @fudic/guide\n…\n 33  input       input                                            src/guide/input.css   (extracted)\n 34  select      select, optgroup, option                         @fudic/guide\n…\nPieces to extract (numbers or names, separated by spaces; empty to cancel): button 34",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 54
+      "at": 55
     },
     "491a3db0": {
       "source": "<0><1>--all</1></0> copia todos los ficheros de la guía. <2>fudic g guide</2> hace lo mismo. El proyecto sigue dependiendo de <3>@fudic/guide</3>, y la página se ve igual que antes de copiar.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 55
+      "at": 56
     },
     "5eab21ee": {
       "source": "<0><1>guide</1></0> copia <2>guide.css</2>, que es la lista de piezas. Quitar un <3>@import</3> quita la pieza; añadir <4>@import \"./tag.css\"</4> crea una pieza <5>tag</5> nueva, en la misma carpeta, que un componente puede adoptar.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 56
+      "at": 57
     },
     "d26b50b1": {
       "source": "<0>Los iconos viajan con su pieza.</0> <1>select.css</1> dibuja su flecha con <2>url(./icons/arrow.svg)</2>, y <3>eject select</3> copia también <4>icons/arrow.svg</4>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 57
+      "at": 58
     },
     "27d41a0d": {
       "source": "Todas las opciones están en <0><1>fudic guide</1></0>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 58
+      "at": 59
     },
     "03b537ee": {
       "source": "Una página recibe siempre una sola guía: la de <0>@fudic/guide</0>, con las piezas copiadas encima. Si dos paquetes copian la misma pieza, gana el que depende del otro: la app gana a la librería, y la librería gana a <1>@fudic/guide</1>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 59
+      "at": 60
     },
     "0d6632a4": {
       "source": "En un workspace, la marca es la librería <0>libs/brand</0>, de la que dependen todas las apps y librerías. Por eso <1>fudic guide eject</1> copia ahí por defecto, y la pieza cambia en todo el workspace:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 60
+      "at": 61
     },
     "70464d73": {
       "source": "fudic guide eject input\nExtracted input into libs/brand/src/guide\n…",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 61
+      "at": 62
     },
     "0275b780": {
       "source": "Con <0>--project web</0>, la pieza se copia solo a esa app, y gana a la de <1>libs/brand</1>.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 62
+      "at": 63
     },
     "8c8ab0b0": {
       "source": "Un componente de una librería que adopta <0>input</0> recibe, en una página de la app, el <1>input</1> que ganó en esa app, igual que el resto de la página.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 63
+      "at": 64
     },
     "01e55b6b": {
       "source": "La extensión de VS Code ofrece lo mismo como acciones de código (la bombilla, o Ctrl+.):",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 64
+      "at": 65
     },
     "59adec6d": {
       "source": "<0>En una pieza de la guía</0>, la que abre «Ir a la definición» desde un componente: <1>Extract input.css into src/guide/ of this project</1>. Hace lo mismo que <2>fudic guide eject input</2> y abre la copia.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 65
+      "at": 66
     },
     "14aca7ef": {
       "source": "<0>En una página o un layout</0>, sobre un elemento que pinta una pieza, como un <1><input></1>: <2>Copy the guide''s styles for <input> into this page</2>. Copia las reglas de la pieza al <3><style></3> de la página, y lo crea si no existe. La guía sigue llegando, y esa página la pisa.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 66
+      "at": 67
     },
     "d1d38804": {
       "source": "<0>En un componente</0>, sobre un nombre de <1>shadowrootadoptedstylesheets</1>: <2>Copy the guide''s input into this component and stop adopting it</2>. Quita <3>input</3> del atributo y copia sus reglas al <4><style></4> del componente, delante de las suyas.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 67
+      "at": 68
     },
     "dab97130": {
       "source": "Las dos últimas acciones no sustituyen la pieza: suman reglas en un solo sitio. Para cambiarla en todo el proyecto, se copia el fichero con la primera.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 68
+      "at": 69
     },
     "78be32ba": {
       "source": "Lo que traerá <0>@sheet</0>",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 69
+      "at": 70
     },
     "a51d5be4": {
       "source": "La guía es un fichero por elemento porque hoy el estándar no permite nombrar varias hojas dentro de un fichero. La propuesta <0><1>@sheet</1></0> lo permitiría:",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 70
+      "at": 71
     },
     "e577916e": {
       "source": "@sheet button '{' :where(button) '{' … '}' '}'\n@sheet input  '{' :where(input) '{' … '}' '}'",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 71
+      "at": 72
     },
     "c219835d": {
       "source": "<0>@sheet</0> aún no es estándar: el CSS Working Group acordó incorporarla en 2025 (<1>w3c/csswg-drafts#11509</1>), pero ningún navegador la implementa. Cuando llegue, la guía podrá ser un solo fichero.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 72
+      "at": 73
     },
     "238231de": {
       "source": "Una pieza copiada no se actualiza con <0>@fudic/guide</0>: es tuya.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 73
+      "at": 74
     },
     "f142a0cc": {
       "source": "Un fichero de la carpeta de piezas que no sustituye a ninguno de la guía, ni lo importa un <0>guide.css</0> copiado, no llega a ninguna página (<1><2>FUD1590</2></1>).",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 74
+      "at": 75
     },
     "7faedcf4": {
       "source": "Dos librerías que copian la misma pieza, sin que una dependa de la otra, no tienen ganadora (<0><1>FUD1592</1></0>). Cópiala en la app que depende de las dos.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 75
+      "at": 76
     },
     "8a384df7": {
       "source": "Una pieza que ya está en la carpeta no se sobrescribe sin <0>--force</0> (<1><2>FUD0443</2></1>).",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 76
+      "at": 77
     },
     "c7a34dd9": {
       "source": "Una librería con su propia guía completa declara <0>guide.sheet</0> en vez de <1>guide.pieces</1>. <2>fudic add</2> la instala y quita <3>@fudic/guide</3>, porque dos guías completas en la misma app chocan (<4><5>FUD0741</5></4>).",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 77
+      "at": 78
     },
     "6d837d73": {
       "source": "<0>La especificidad</0>: por qué la guía siempre pierde.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 78
+      "at": 79
     },
     "53e18a8c": {
       "source": "<0><1>color-scheme</1></0>: el modo claro y el oscuro.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 79
+      "at": 80
     },
     "21903d08": {
       "source": "<0><1>@import</1></0>: cómo <2>guide.css</2> reúne sus piezas.",
       "where": "src/routes/docs/styles/guide.fud",
-      "at": 80
+      "at": 81
     }
   }
 }

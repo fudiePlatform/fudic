@@ -11,5 +11,6 @@
   },
   "locales": ["en", "es"],
   "sourceLocale": "es",
+  "i18nMeta": { "text": ["og:title", "og:description"], "url": ["og:url"] },
   "site": "https://fudic.dev"
 }

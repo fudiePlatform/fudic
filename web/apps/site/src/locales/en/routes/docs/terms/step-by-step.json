@@ -10,110 +10,115 @@
       "where": "src/routes/docs/terms/step-by-step.fud",
       "at": 1
     },
+    "5a695bf4": {
+      "source": "Un given y un when propios, con lo que trae de nuevo cada uno.",
+      "where": "src/routes/docs/terms/step-by-step.fud",
+      "at": 2
+    },
     "1b6fc141": {
       "source": "En esta página",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 2
+      "at": 3
     },
     "c81513ca": {
       "source": "El criterio",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 3
+      "at": 4
     },
     "bc08cd66": {
       "source": "Un <0>given</0>: antes de abrir la página",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 4
+      "at": 5
     },
     "1c88b2bc": {
       "source": "Un <0>when</0>: lo que hace el usuario",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 5
+      "at": 6
     },
     "90cc92d4": {
       "source": "Cuando no puede hacer su trabajo",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 6
+      "at": 7
     },
     "a89f6def": {
       "source": "Preparar y actuar",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 7
+      "at": 8
     },
     "26b93a84": {
       "source": "Un <0>then</0> mira la página. Los otros dos bloques la preparan y la usan: un <1>given</1> se ejecuta antes de abrirla, y un <2>when</2> hace lo que haría el usuario. Se escriben igual que el <3>then</3> de <4>Tus propios pasos</4>, con una diferencia en cada uno.",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 8
+      "at": 9
     },
     "92f8b8fd": {
       "source": "La misma tienda, ahora con un usuario que ha entrado y un libro que se añade por su nombre:",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 9
+      "at": 10
     },
     "c305328c": {
       "source": "page /shop\n\ncriterion adding-a-book\n  given\n    signed-in-as ana\n  when\n    add-to-cart \"The Hobbit\"\n  then\n    text h1 \"Hello, ana\"\n    cart-has 1",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 10
+      "at": 11
     },
     "cdf590eb": {
       "source": "fudic g term given signed-in-as --param user:token\nfudic g term when add-to-cart --param product:string",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 11
+      "at": 12
     },
     "7758b366": {
       "source": "Un <0>token</0> es una palabra sin comillas, como un nombre de usuario. Un <1>string</1> admite también un texto entre comillas, como un título con espacios.",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 12
+      "at": 13
     },
     "7fd1be66": {
       "source": "La tienda sabe quién ha entrado por la cookie <0>session</0>. <1>signed-in-as</1> la pone en el navegador, y cuando la página se abre ya viaja con la primera petición:",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 13
+      "at": 14
     },
     "131d3491": {
       "source": "export const meta = '{'\n  name: ''signed-in-as'',\n  block: ''given'',\n  params: [\n    '{' name: ''user'', type: ''token'' '}',\n  ],\n  describe: ('{' user '}') => `$'{'user'}' is signed in`,\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term<string>[''run'']'}' */\nexport async function run(ctx, '{' user '}') '{'\n  await ctx.page.context().addCookies([\n    '{' name: ''session'', value: String(user), url: new URL(''/'', ctx.url).href '}',\n  ]);\n  return '{' pass: true, evidence: `session cookie for $'{'user'}'` '}';\n'}'",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 14
+      "at": 15
     },
     "6e6cb226": {
       "source": "<0>ctx.page</0> es la <1>página de Playwright</1>, que todavía no ha navegado. <2>ctx.url</2> es la dirección donde se abrirá. La cookie va a <3>/</3> para que viaje con todas las peticiones de la tienda.",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 15
+      "at": 16
     },
     "cf6131ea": {
       "source": "Un <0>when</0> hace el gesto dentro de <1>ctx.act</1>. Así Fudic espera a que la página termine de responder antes del paso siguiente:",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 16
+      "at": 17
     },
     "692ecd64": {
       "source": "export const meta = '{'\n  name: ''add-to-cart'',\n  block: ''when'',\n  params: [\n    '{' name: ''product'', type: ''string'' '}',\n  ],\n  describe: ('{' product '}') => `the user adds \"$'{'product'}'\" to the cart`,\n'}';\n\n/** @type '{'import(''@fudic/terms'').Term<string>[''run'']'}' */\nexport async function run(ctx, '{' product '}') '{'\n  const button = ctx.locate(`role:article/\"$'{'product'}'\">role:button/\"Add to cart\"`);\n  await ctx.act(button, () => button.click());\n  return '{' pass: true, evidence: `added $'{'product'}'` '}';\n'}'",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 17
+      "at": 18
     },
     "c9394302": {
       "source": "La referencia al botón está aquí y no en cada criterio. Si el botón cambia de texto, se cambia esta línea. <0>ctx.act</0> recibe el elemento y el gesto, y espera a las peticiones que lanza el clic, al código que pinta el resultado y a que el componente se active si era su primer clic.",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 18
+      "at": 19
     },
     "bcd32f4d": {
       "source": "page-shop\n  ✓ adding-a-book  1207 ms",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 19
+      "at": 20
     },
     "6ff31bdd": {
       "source": "Un <0>given</0> o un <1>when</1> que no puede hacer su trabajo para el criterio en ese paso. Si devuelve <2>pass: false</2>, el criterio falla con la evidencia del paso. Si lanza un error, el criterio no puede terminar. Con <3>add-to-cart \"Emma\"</3>, un libro que la tienda no tiene, el clic espera 5 segundos al botón y lanza:",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 20
+      "at": 21
     },
     "abdb5764": {
       "source": "page-shop\n  ! adding-a-book  5967 ms\n      when the user adds \"Emma\" to the cart\n        error: locator.evaluate: Timeout 5000ms exceeded.",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 21
+      "at": 22
     },
     "763e8ba8": {
       "source": "El <0>!</0> marca un criterio que no pudo terminar. Un <1>✗</1> es un <2>then</2> que no se cumplió.",
       "where": "src/routes/docs/terms/step-by-step.fud",
-      "at": 22
+      "at": 23
     }
   }
 }

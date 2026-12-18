@@ -8,7 +8,7 @@
  * Errors about catalogs are `fudic translate`'s and never come from here.
  */
 
-import { i18nImports } from '../../i18n/ast.js';
+import { fudI18nNames } from '../../i18n/ast.js';
 import { collectCalls } from '../../i18n/messages.js';
 import { keyExpression } from '../../control/index.js';
 import type { OxcNode } from '../../oxc/index.js';
@@ -21,12 +21,10 @@ export const translations: Analyzer = {
   run(input, report) {
     const { view, code } = fragments(input);
     // A `@code` part is registered as `module-statements`: its AST is always the list.
-    const imports = i18nImports(code.flat() as readonly OxcNode[]);
-    if (imports.size > 0) {
-      collectCalls({ context: '', scripts: [...view, ...code], imports, mapSpan: input.js.mapSpan }).diagnostics.forEach(
-        report,
-      );
-    }
+    const scripts = [...view, ...code];
+    // `t` without an import too, as the extraction reads it (finding 165).
+    const imports = fudI18nNames(code.flat() as readonly OxcNode[], scripts);
+    collectCalls({ context: '', scripts, imports, mapSpan: input.js.mapSpan }).diagnostics.forEach(report);
   },
 };
 

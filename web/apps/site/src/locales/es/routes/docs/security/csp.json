@@ -4,13 +4,13 @@
       "source": "<0><1>style-src-attr</1></0>: los atributos <2>style=\"…\"</2>, que el nonce no puede cubrir y que los componentes pueden usar (<3>El CSS de un componente</3>). Es la única puerta en línea que queda abierta, y solo para ese atributo: una etiqueta <4><style></4> colada no se aplica.",
       "translation": "<0><1>style-src-attr</1></0>: los atributos <2>style=\"…\"</2>, que el nonce no puede cubrir y que los componentes pueden usar (<3>El CSS de un componente</3>). Es la única puerta en línea que queda abierta, y solo para ese atributo: una etiqueta <4><style></4> colada no se aplica.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 20
+      "at": 21
     },
     "81828957": {
       "source": "<0><1>frame-ancestors</1>, <2>report-uri</2> y <3>sandbox</3></0> solo valen en una cabecera, porque un <4><meta></4> no los admite.",
       "translation": "<0><1>frame-ancestors</1>, <2>report-uri</2> y <3>sandbox</3></0> solo valen en una cabecera, porque un <4><meta></4> no los admite.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 34
+      "at": 35
     },
     "ab6df980": {
       "source": "La CSP · Fudic",
@@ -24,347 +24,353 @@
       "where": "src/routes/docs/security/csp.fud",
       "at": 1
     },
+    "f462c969": {
+      "source": "Una CSP estricta con nonce, que el editor comprueba contra lo que Fudic pone en la página.",
+      "translation": "Una CSP estricta con nonce, que el editor comprueba contra lo que Fudic pone en la página.",
+      "where": "src/routes/docs/security/csp.fud",
+      "at": 2
+    },
     "07cdedee": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 2
+      "at": 3
     },
     "7d91b385": {
       "source": "Qué es una CSP",
       "translation": "Qué es una CSP",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 3
+      "at": 4
     },
     "6e049399": {
       "source": "La de la plantilla",
       "translation": "La de la plantilla",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 4
+      "at": 5
     },
     "33574a41": {
       "source": "El nonce",
       "translation": "El nonce",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 5
+      "at": 6
     },
     "a0eb736a": {
       "source": "Las páginas pintadas en el build",
       "translation": "Las páginas pintadas en el build",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 6
+      "at": 7
     },
     "e9c323ab": {
       "source": "Añadir un origen",
       "translation": "Añadir un origen",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 7
+      "at": 8
     },
     "c9322b91": {
       "source": "Lo que falta y lo que sobra",
       "translation": "Lo que falta y lo que sobra",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 8
+      "at": 9
     },
     "9876132c": {
       "source": "En desarrollo",
       "translation": "En desarrollo",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 9
+      "at": 10
     },
     "e1bcc417": {
       "source": "El Service Worker",
       "translation": "El Service Worker",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 10
+      "at": 11
     },
     "9450ef90": {
       "source": "Detalles",
       "translation": "Detalles",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 11
+      "at": 12
     },
     "2665fd5b": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 12
+      "at": 13
     },
     "8b112007": {
       "source": "La CSP",
       "translation": "La CSP",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 13
+      "at": 14
     },
     "e0f14fa1": {
       "source": "La plantilla trae una CSP estricta: no se carga nada que la política no nombre, los ficheros de script solo vienen del propio origen, y solo se ejecutan los scripts en línea y se aplican las etiquetas <0><style></0> que Fudic ha puesto. Una página que se pinta en cada petición los marca con un nonce nuevo en cada respuesta; una página pintada en el build, con su hash, y así sale igual en cada visita. Como el build sabe qué mete en la página, avisa de qué le falta a la política y de qué le sobra.",
       "translation": "La plantilla trae una CSP estricta: no se carga nada que la política no nombre, los ficheros de script solo vienen del propio origen, y solo se ejecutan los scripts en línea y se aplican las etiquetas <0><style></0> que Fudic ha puesto. Una página que se pinta en cada petición los marca con un nonce nuevo en cada respuesta; una página pintada en el build, con su hash, y así sale igual en cada visita. Como el build sabe qué mete en la página, avisa de qué le falta a la política y de qué le sobra.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 14
+      "at": 15
     },
     "0955adb8": {
       "source": "La <0>Content Security Policy</0> es una cabecera estándar que dice al navegador de dónde puede cargar cada cosa: scripts, estilos, imágenes. Lo que no permite no se carga, aunque esté en el HTML. Si alguien consigue colar un script en tu página, la CSP es lo que impide que se ejecute.",
       "translation": "La <0>Content Security Policy</0> es una cabecera estándar que dice al navegador de dónde puede cargar cada cosa: scripts, estilos, imágenes. Lo que no permite no se carga, aunque esté en el HTML. Si alguien consigue colar un script en tu página, la CSP es lo que impide que se ejecute.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 15
+      "at": 16
     },
     "f54daad3": {
       "source": "Content-Security-Policy:\n  default-src ''none''\n  script-src ''self'' ''nonce-'{'nonce'}''' ''unsafe-inline''\n  style-src ''self'' ''nonce-'{'nonce'}'''\n  style-src-attr ''unsafe-inline''\n  img-src ''self'' data:\n  font-src ''self''\n  connect-src ''self''\n  manifest-src ''self''\n  worker-src ''self''\n  form-action ''self''\n  object-src ''none''\n  base-uri ''none''\n  frame-ancestors ''none''\n  require-trusted-types-for ''script''\n  trusted-types fudic",
       "translation": "Content-Security-Policy:\n  default-src ''none''\n  script-src ''self'' ''nonce-'{'nonce'}''' ''unsafe-inline''\n  style-src ''self'' ''nonce-'{'nonce'}'''\n  style-src-attr ''unsafe-inline''\n  img-src ''self'' data:\n  font-src ''self''\n  connect-src ''self''\n  manifest-src ''self''\n  worker-src ''self''\n  form-action ''self''\n  object-src ''none''\n  base-uri ''none''\n  frame-ancestors ''none''\n  require-trusted-types-for ''script''\n  trusted-types fudic",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 16
+      "at": 17
     },
     "9f42265a": {
       "source": "<0><1>script-src</1></0>: los ficheros de script del propio origen, con todo lo que importan, y los scripts en línea con el nonce. Todos los scripts que carga Fudic, del runtime al código de cada ruta, son del propio origen, así que <2>''self''</2> les basta. <3>''unsafe-inline''</3> sirve solo a los navegadores anteriores al nonce: uno que conoce el nonce o los hashes lo ignora, y Fudic lo quita de una página sin ningún script que probar.",
       "translation": "<0><1>script-src</1></0>: los ficheros de script del propio origen, con todo lo que importan, y los scripts en línea con el nonce. Todos los scripts que carga Fudic, del runtime al código de cada ruta, son del propio origen, así que <2>''self''</2> les basta. <3>''unsafe-inline''</3> sirve solo a los navegadores anteriores al nonce: uno que conoce el nonce o los hashes lo ignora, y Fudic lo quita de una página sin ningún script que probar.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 17
+      "at": 18
     },
     "c878d325": {
       "source": "<0><1>default-src ''none''</1></0>: lo que la política no nombra no se carga. Cada tipo de recurso que usa la página tiene su directiva.",
       "translation": "<0><1>default-src ''none''</1></0>: lo que la política no nombra no se carga. Cada tipo de recurso que usa la página tiene su directiva.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 18
+      "at": 19
     },
     "9b7848f2": {
       "source": "<0><1>style-src</1></0>: las hojas del propio origen y las etiquetas <2><style></2> con el nonce, que Fudic escribe en las de cada componente.",
       "translation": "<0><1>style-src</1></0>: las hojas del propio origen y las etiquetas <2><style></2> con el nonce, que Fudic escribe en las de cada componente.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 19
+      "at": 20
     },
     "de7e5ecd": {
       "source": "<0><1>img-src</1>, <2>font-src</2>, <3>connect-src</3>, <4>manifest-src</4> y <5>worker-src</5></0>: las imágenes, las fuentes, las peticiones con <6>fetch</6>, el manifiesto y el Service Worker solo pueden venir del propio origen. Las imágenes pueden venir también de <7>data:</7>.",
       "translation": "<0><1>img-src</1>, <2>font-src</2>, <3>connect-src</3>, <4>manifest-src</4> y <5>worker-src</5></0>: las imágenes, las fuentes, las peticiones con <6>fetch</6>, el manifiesto y el Service Worker solo pueden venir del propio origen. Las imágenes pueden venir también de <7>data:</7>.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 21
+      "at": 22
     },
     "880ed9e7": {
       "source": "<0><1>form-action ''self''</1></0>: un formulario solo puede enviarse a tu propio origen.",
       "translation": "<0><1>form-action ''self''</1></0>: un formulario solo puede enviarse a tu propio origen.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 22
+      "at": 23
     },
     "c592a9b4": {
       "source": "<0><1>object-src</1>, <2>base-uri</2> y <3>frame-ancestors</3></0> a <4>''none''</4>: sin plugins, sin un <5><base></5> que cambie a dónde apuntan los enlaces y sin que otra web meta la tuya en un marco.",
       "translation": "<0><1>object-src</1>, <2>base-uri</2> y <3>frame-ancestors</3></0> a <4>''none''</4>: sin plugins, sin un <5><base></5> que cambie a dónde apuntan los enlaces y sin que otra web meta la tuya en un marco.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 23
+      "at": 24
     },
     "65d4c33b": {
       "source": "<0><1>require-trusted-types-for</1> y <2>trusted-types</2></0>: el HTML solo entra por una política con nombre (<3>HTML seguro</3>).",
       "translation": "<0><1>require-trusted-types-for</1> y <2>trusted-types</2></0>: el HTML solo entra por una política con nombre (<3>HTML seguro</3>).",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 24
+      "at": 25
     },
     "9c4d305a": {
       "source": "Es la política que pide Lighthouse en su auditoría de buenas prácticas, y la que más puntúa <0>HTTP Observatory</0>: junto con el resto de la plantilla, una app de Fudic saca 150 (A+), con los 12 tests en verde. Lo que falta hasta el máximo lo cuenta <1>Las cabeceras</1>.",
       "translation": "Es la política que pide Lighthouse en su auditoría de buenas prácticas, y la que más puntúa <0>HTTP Observatory</0>: junto con el resto de la plantilla, una app de Fudic saca 150 (A+), con los 12 tests en verde. Lo que falta hasta el máximo lo cuenta <1>Las cabeceras</1>.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 25
+      "at": 26
     },
     "85283eec": {
       "source": "Un <0>nonce</0> es un valor al azar que cambia en cada respuesta. En <1>page.headers</1> se escribe <2>''nonce-'{'nonce'}'''</2>, y Fudic lo rellena en la cabecera y en el atributo <3>nonce</3> de cada script y de cada <4><style></4> que pone: el runtime, el import map, el polyfill de estilos y los estilos de cada componente. Un script en línea o un estilo colado no sabe el nonce, así que no se ejecuta.",
       "translation": "Un <0>nonce</0> es un valor al azar que cambia en cada respuesta. En <1>page.headers</1> se escribe <2>''nonce-'{'nonce'}'''</2>, y Fudic lo rellena en la cabecera y en el atributo <3>nonce</3> de cada script y de cada <4><style></4> que pone: el runtime, el import map, el polyfill de estilos y los estilos de cada componente. Un script en línea o un estilo colado no sabe el nonce, así que no se ejecuta.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 26
+      "at": 27
     },
     "fb535690": {
       "source": "Las páginas que pinta el Service Worker también llevan un nonce nuevo cada vez.",
       "translation": "Las páginas que pinta el Service Worker también llevan un nonce nuevo cada vez.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 27
+      "at": 28
     },
     "9c4ff772": {
       "source": "Una página pintada en el build sale del build terminada, con su CSP dentro, y cualquier servidor de ficheros la sirve bien sin ejecutar nada. No lleva nonce: con uno nuevo en cada visita, el navegador tendría que bajarla entera cada vez. En su lugar, el build rellena <0>''nonce-'{'nonce'}'''</0> con el hash de cada script en línea y de cada <1><style></1> que Fudic puso en esa página, y escribe la política en un <2><meta></2> justo detrás de <3><meta charset></3>:",
       "translation": "Una página pintada en el build sale del build terminada, con su CSP dentro, y cualquier servidor de ficheros la sirve bien sin ejecutar nada. No lleva nonce: con uno nuevo en cada visita, el navegador tendría que bajarla entera cada vez. En su lugar, el build rellena <0>''nonce-'{'nonce'}'''</0> con el hash de cada script en línea y de cada <1><style></1> que Fudic puso en esa página, y escribe la política en un <2><meta></2> justo detrás de <3><meta charset></3>:",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 28
+      "at": 29
     },
     "a4bdf0a5": {
       "source": "<meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src ''none''; script-src ''self'' ''sha256-40flGW7j…'' ''sha256-veaHWA9u…'' ''unsafe-inline''; style-src ''self'' ''sha256-JMv4F6/i…'' …\">",
       "translation": "<meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src ''none''; script-src ''self'' ''sha256-40flGW7j…'' ''sha256-veaHWA9u…'' ''unsafe-inline''; style-src ''self'' ''sha256-JMv4F6/i…'' …\">",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 29
+      "at": 30
     },
     "696e1097": {
       "source": "Cada página lleva exactamente la suya. El hash de un script que solo usa una página solo aparece en la política de esa página. El navegador calcula el hash de cada script en línea antes de ejecutarlo y lo compara con la lista. Un script colado no tiene un hash de la lista, así que no se ejecuta, igual que sin el nonce.",
       "translation": "Cada página lleva exactamente la suya. El hash de un script que solo usa una página solo aparece en la política de esa página. El navegador calcula el hash de cada script en línea antes de ejecutarlo y lo compara con la lista. Un script colado no tiene un hash de la lista, así que no se ejecuta, igual que sin el nonce.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 30
+      "at": 31
     },
     "8cbf6688": {
       "source": "Las páginas pintadas en el build comparten además una cabecera <0>Content-Security-Policy</0>, la misma para todas, que manda quien sirve la página:",
       "translation": "Las páginas pintadas en el build comparten además una cabecera <0>Content-Security-Policy</0>, la misma para todas, que manda quien sirve la página:",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 31
+      "at": 32
     },
     "3bb22264": {
       "source": "script-src ''self'' ''sha256-40flGW7j…'' ''sha256-veaHWA9u…'' ''unsafe-inline''; object-src ''none''; base-uri ''none''; frame-ancestors ''none''",
       "translation": "script-src ''self'' ''sha256-40flGW7j…'' ''sha256-veaHWA9u…'' ''unsafe-inline''; object-src ''none''; base-uri ''none''; frame-ancestors ''none''",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 32
+      "at": 33
     },
     "6231210b": {
       "source": "<0><1>script-src</1>, <2>object-src</2> y <3>base-uri</3></0> son las directivas que frenan un script colado, con los hashes de los scripts en línea de todas las páginas de la app. Así la cabecera es estricta por sí misma, como pide Lighthouse a una página con la política en un <4><meta></4>. El navegador aplica las dos políticas, y un script solo se ejecuta si lo dejan pasar ambas: cada página sigue limitada a lo suyo.",
       "translation": "<0><1>script-src</1>, <2>object-src</2> y <3>base-uri</3></0> son las directivas que frenan un script colado, con los hashes de los scripts en línea de todas las páginas de la app. Así la cabecera es estricta por sí misma, como pide Lighthouse a una página con la política en un <4><meta></4>. El navegador aplica las dos políticas, y un script solo se ejecuta si lo dejan pasar ambas: cada página sigue limitada a lo suyo.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 33
+      "at": 34
     },
     "35d742df": {
       "source": "Como la página es la misma en cada visita, lleva un <0>ETag</0>, y a un navegador que ya la tiene el servidor le contesta <1>304 Not Modified</1>, sin volver a mandarla. Lo mismo hace un host de ficheros como Cloudflare (<2>Publicar una app</2>).",
       "translation": "Como la página es la misma en cada visita, lleva un <0>ETag</0>, y a un navegador que ya la tiene el servidor le contesta <1>304 Not Modified</1>, sin volver a mandarla. Lo mismo hace un host de ficheros como Cloudflare (<2>Publicar una app</2>).",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 35
+      "at": 36
     },
     "a3d7bbf5": {
       "source": "El script del runtime no está en la página, se carga de un fichero. Sale tal como está escrito, sin atributo <0>nonce</0>, y entra por <1>''self''</1> con todo lo que importa:",
       "translation": "El script del runtime no está en la página, se carga de un fichero. Sale tal como está escrito, sin atributo <0>nonce</0>, y entra por <1>''self''</1> con todo lo que importa:",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 36
+      "at": 37
     },
     "ec026b44": {
       "source": "<script type=\"module\" src=\"/fudic-main-a0fa9bbf-cfee5b49.js\"></script>",
       "translation": "<script type=\"module\" src=\"/fudic-main-a0fa9bbf-cfee5b49.js\"></script>",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 37
+      "at": 38
     },
     "f487968b": {
       "source": "Si tu política lleva <0>''strict-dynamic''</0>, el navegador ignora <1>''self''</1> y solo deja entrar un fichero de script con nonce. Entonces una página pintada en el build que carga un script de un fichero no puede salir terminada. El build la deja con nonce, y la sirve el servidor, con un nonce nuevo en cada visita y sin <2>304</2>.",
       "translation": "Si tu política lleva <0>''strict-dynamic''</0>, el navegador ignora <1>''self''</1> y solo deja entrar un fichero de script con nonce. Entonces una página pintada en el build que carga un script de un fichero no puede salir terminada. El build la deja con nonce, y la sirve el servidor, con un nonce nuevo en cada visita y sin <2>304</2>.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 38
+      "at": 39
     },
     "8b1c22bd": {
       "source": "Un <0><script></0> que escribas en el <1><head></1> de una página o de un layout recibe el nonce igual, venga de donde venga:",
       "translation": "Un <0><script></0> que escribas en el <1><head></1> de una página o de un layout recibe el nonce igual, venga de donde venga:",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 39
+      "at": 40
     },
     "ac2a82b9": {
       "source": "<head>\n  <title>Support</title>\n  <script type=\"module\" src=\"https://widgets.example.com/chat.js\"></script>\n</head>",
       "translation": "<head>\n  <title>Support</title>\n  <script type=\"module\" src=\"https://widgets.example.com/chat.js\"></script>\n</head>",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 40
+      "at": 41
     },
     "9bab57d3": {
       "source": "El nonce deja pasar ese script sin tocar <0>script-src</0>. En una página pintada en el build, el build solo la termina sin nonce si tu política ya deja entrar el script de otro host por sí misma. Si no, la página queda con nonce y la sirve el servidor, nueva en cada visita y sin <1>304</1>, y el script funciona igual. Para que vuelva a salir terminada, añade ese host a <2>script-src</2>. El editor avisa del host, porque deja pasar cualquier script que se sirva desde él.",
       "translation": "El nonce deja pasar ese script sin tocar <0>script-src</0>. En una página pintada en el build, el build solo la termina sin nonce si tu política ya deja entrar el script de otro host por sí misma. Si no, la página queda con nonce y la sirve el servidor, nueva en cada visita y sin <1>304</1>, y el script funciona igual. Para que vuelva a salir terminada, añade ese host a <2>script-src</2>. El editor avisa del host, porque deja pasar cualquier script que se sirva desde él.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 41
+      "at": 42
     },
     "6f90725b": {
       "source": "Lo que ese script pida después con <0>fetch</0> depende de <1>connect-src</1>, que en la plantilla solo deja el propio origen: si el script llama a su propio servidor, añade el host de ese servidor.",
       "translation": "Lo que ese script pida después con <0>fetch</0> depende de <1>connect-src</1>, que en la plantilla solo deja el propio origen: si el script llama a su propio servidor, añade el host de ese servidor.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 42
+      "at": 43
     },
     "f18c48ae": {
       "source": "Para permitir un origen de fuera, añade su host al final de la directiva que le toca. Para las imágenes de un CDN:",
       "translation": "Para permitir un origen de fuera, añade su host al final de la directiva que le toca. Para las imágenes de un CDN:",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 43
+      "at": 44
     },
     "0557eb21": {
       "source": "img-src ''self'' data: https://images.example.com",
       "translation": "img-src ''self'' data: https://images.example.com",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 44
+      "at": 45
     },
     "b418a574": {
       "source": "Con <0>default-src ''none''</0>, lo que no tiene directiva no se carga. Una fuente de un CDN va en <1>font-src</1>, un vídeo en <2>media-src</2>, un <3><iframe></3> en <4>frame-src</4> y un formulario que envía a otro sitio en <5>form-action</5>. El navegador lo dice en la consola, con la directiva que lo bloqueó.",
       "translation": "Con <0>default-src ''none''</0>, lo que no tiene directiva no se carga. Una fuente de un CDN va en <1>font-src</1>, un vídeo en <2>media-src</2>, un <3><iframe></3> en <4>frame-src</4> y un formulario que envía a otro sitio en <5>form-action</5>. El navegador lo dice en la consola, con la directiva que lo bloqueó.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 45
+      "at": 46
     },
     "d8dbca98": {
       "source": "Cada pieza de Fudic declara qué pone en la página: un script, un estilo en línea, la política de Trusted Types. El build junta lo que de verdad se ha puesto, lee la política como la lee el navegador y avisa de tres cosas, que el editor también enseña:",
       "translation": "Cada pieza de Fudic declara qué pone en la página: un script, un estilo en línea, la política de Trusted Types. El build junta lo que de verdad se ha puesto, lee la política como la lee el navegador y avisa de tres cosas, que el editor también enseña:",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 46
+      "at": 47
     },
     "d951afbc": {
       "source": "<0>Lo que la política bloquea</0> y Fudic necesita: si quitas <1>''nonce-'{'nonce'}'''</1> de <2>script-src</2>, es un error que nombra lo que dejaría de cargar, como el polyfill de estilos, que va en línea. La bombilla del editor lo vuelve a poner.",
       "translation": "<0>Lo que la política bloquea</0> y Fudic necesita: si quitas <1>''nonce-'{'nonce'}'''</1> de <2>script-src</2>, es un error que nombra lo que dejaría de cargar, como el polyfill de estilos, que va en línea. La bombilla del editor lo vuelve a poner.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 47
+      "at": 48
     },
     "44761f70": {
       "source": "<0>Lo que la debilita</0>: <1>''unsafe-eval''</1>, un host en <2>script-src</2> sin <3>''strict-dynamic''</3>, <4>''unsafe-inline''</4> sin nonce, o que falte <5>object-src</5>, <6>base-uri</6> o <7>frame-ancestors</7>.",
       "translation": "<0>Lo que la debilita</0>: <1>''unsafe-eval''</1>, un host en <2>script-src</2> sin <3>''strict-dynamic''</3>, <4>''unsafe-inline''</4> sin nonce, o que falte <5>object-src</5>, <6>base-uri</6> o <7>frame-ancestors</7>.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 48
+      "at": 49
     },
     "b68caab1": {
       "source": "<0>Lo que ya nada necesita</0>: si la página no pinta HTML ni carga scripts de módulo (ni el runtime, ni el registro del Service Worker, ni un <1><script type=\"module\" src></1> tuyo), <2>trusted-types fudic</2> sobra. La bombilla lo quita.",
       "translation": "<0>Lo que ya nada necesita</0>: si la página no pinta HTML ni carga scripts de módulo (ni el runtime, ni el registro del Service Worker, ni un <1><script type=\"module\" src></1> tuyo), <2>trusted-types fudic</2> sobra. La bombilla lo quita.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 49
+      "at": 50
     },
     "58c0e193": {
       "source": "El navegador ignora lo que la propia política deja sin efecto, y el editor también lo ignora: <0>''unsafe-inline''</0> junto a un nonce no da aviso.",
       "translation": "El navegador ignora lo que la propia política deja sin efecto, y el editor también lo ignora: <0>''unsafe-inline''</0> junto a un nonce no da aviso.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 50
+      "at": 51
     },
     "090c2c92": {
       "source": "<0>fudic dev</0> no manda la CSP de las páginas: el cliente de Vite que recarga la página no lleva nonce. La política se prueba con la preview del build, que la manda igual que en producción.",
       "translation": "<0>fudic dev</0> no manda la CSP de las páginas: el cliente de Vite que recarga la página no lleva nonce. La política se prueba con la preview del build, que la manda igual que en producción.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 51
+      "at": 52
     },
     "009ddf4d": {
       "source": "Un Service Worker no hereda la política de la página: tiene la suya en <0>sw.headers</0>, con el <1>''unsafe-eval''</1> que necesita para cargar el código de cada ruta (<2>Las cabeceras del Service Worker</2>). Ese permiso vale solo dentro del Service Worker, y en <3>page.headers</3> es un aviso.",
       "translation": "Un Service Worker no hereda la política de la página: tiene la suya en <0>sw.headers</0>, con el <1>''unsafe-eval''</1> que necesita para cargar el código de cada ruta (<2>Las cabeceras del Service Worker</2>). Ese permiso vale solo dentro del Service Worker, y en <3>page.headers</3> es un aviso.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 52
+      "at": 53
     },
     "587fbff1": {
       "source": "<0>Un nonce escrito a mano</0>, como <1>''nonce-abc123''</1>, es un error, <2><3>FUD1546</3></2>: un nonce que no cambia no protege nada. También lo es <4>'{'nonce'}'</4> fuera de la CSP de <5>page.headers</5>.",
       "translation": "<0>Un nonce escrito a mano</0>, como <1>''nonce-abc123''</1>, es un error, <2><3>FUD1546</3></2>: un nonce que no cambia no protege nada. También lo es <4>'{'nonce'}'</4> fuera de la CSP de <5>page.headers</5>.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 53
+      "at": 54
     },
     "5d7a333d": {
       "source": "<0>Los códigos</0> de los tres casos de arriba son <1><2>FUD1545</2></1> (bloquea), <3><4>FUD1547</4></3> (debilita) y <5><6>FUD1556</6></5> (sobra). Una directiva que no existe es <7><8>FUD1544</8></7>: el navegador la ignora.",
       "translation": "<0>Los códigos</0> de los tres casos de arriba son <1><2>FUD1545</2></1> (bloquea), <3><4>FUD1547</4></3> (debilita) y <5><6>FUD1556</6></5> (sobra). Una directiva que no existe es <7><8>FUD1544</8></7>: el navegador la ignora.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 54
+      "at": 55
     },
     "b2637d66": {
       "source": "<0>Sin <1>fudic</1> en <2>trusted-types</2></0>, el editor da <3><4>FUD1545</4></3>. Si la página sale así, el navegador no deja crear la política de Fudic, y la consola lo dice con un error que nombra la directiva que falta.",
       "translation": "<0>Sin <1>fudic</1> en <2>trusted-types</2></0>, el editor da <3><4>FUD1545</4></3>. Si la página sale así, el navegador no deja crear la política de Fudic, y la consola lo dice con un error que nombra la directiva que falta.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 55
+      "at": 56
     },
     "5e9e0bfc": {
       "source": "<0>Un <1><script type=\"application/ld+json\"></1></0> no lleva nonce: el navegador no lo ejecuta, y la política no lo mira.",
       "translation": "<0>Un <1><script type=\"application/ld+json\"></1></0> no lleva nonce: el navegador no lo ejecuta, y la política no lo mira.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 56
+      "at": 57
     },
     "b1d012a0": {
       "source": "<0>Content Security Policy</0>: la guía, con la CSP estricta basada en nonces.",
       "translation": "<0>Content Security Policy</0>: la guía, con la CSP estricta basada en nonces.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 57
+      "at": 58
     },
     "f9cfaa93": {
       "source": "<0><1>Content-Security-Policy</1></0>: todas las directivas.",
       "translation": "<0><1>Content-Security-Policy</1></0>: todas las directivas.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 58
+      "at": 59
     },
     "2b4c2203": {
       "source": "<0><1>script-src</1></0>: <2>''self''</2>, el nonce, los hashes y <3>''strict-dynamic''</3>.",
       "translation": "<0><1>script-src</1></0>: <2>''self''</2>, el nonce, los hashes y <3>''strict-dynamic''</3>.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 59
+      "at": 60
     },
     "7ebf8525": {
       "source": "<0><1>nonce</1></0>: el atributo que lleva cada script.",
       "translation": "<0><1>nonce</1></0>: el atributo que lleva cada script.",
       "where": "src/routes/docs/security/csp.fud",
-      "at": 60
+      "at": 61
     }
   }
 }

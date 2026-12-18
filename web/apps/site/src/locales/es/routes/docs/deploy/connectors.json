@@ -4,7 +4,7 @@
       "source": "Conectores",
       "translation": "Conectores",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 10
+      "at": 11
     },
     "447340dc": {
       "source": "Conectores · Fudic",
@@ -18,239 +18,245 @@
       "where": "src/routes/docs/deploy/connectors.fud",
       "at": 1
     },
+    "c70eb87b": {
+      "source": "Qué es un conector de Fudic, cuáles hay y cómo se añade a una app.",
+      "translation": "Qué es un conector de Fudic, cuáles hay y cómo se añade a una app.",
+      "where": "src/routes/docs/deploy/connectors.fud",
+      "at": 2
+    },
     "92e6366d": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 2
+      "at": 3
     },
     "9ca01af7": {
       "source": "Qué hace un conector",
       "translation": "Qué hace un conector",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 3
+      "at": 4
     },
     "70fc2758": {
       "source": "Los que hay",
       "translation": "Los que hay",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 4
+      "at": 5
     },
     "d1658fce": {
       "source": "Añadir uno",
       "translation": "Añadir uno",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 5
+      "at": 6
     },
     "042eccb3": {
       "source": "Entornos y deshacer",
       "translation": "Entornos y deshacer",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 6
+      "at": 7
     },
     "5500cb13": {
       "source": "Lo que puede hacer un conector",
       "translation": "Lo que puede hacer un conector",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 7
+      "at": 8
     },
     "cc70c283": {
       "source": "Detalles",
       "translation": "Detalles",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 8
+      "at": 9
     },
     "f8543de1": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 9
+      "at": 10
     },
     "2f001278": {
       "source": "Un conector publica una app de Fudic en una plataforma. Fudic le da la app compilada, con cada fichero y las cabeceras que le tocan, y el conector la deja como esa plataforma la quiere: qué sirve como fichero, qué pasa por su función y en qué formato van las cabeceras.",
       "translation": "Un conector publica una app de Fudic en una plataforma. Fudic le da la app compilada, con cada fichero y las cabeceras que le tocan, y el conector la deja como esa plataforma la quiere: qué sirve como fichero, qué pasa por su función y en qué formato van las cabeceras.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 11
+      "at": 12
     },
     "08ae1869": {
       "source": "Cada conector es un paquete de npm que se instala en el proyecto. Los de Fudic se llaman <0>@fudic/<destino></0>, y cualquiera puede escribir y publicar el suyo con el nombre que quiera. Con el conector instalado, los comandos de siempre trabajan para esa plataforma:",
       "translation": "Cada conector es un paquete de npm que se instala en el proyecto. Los de Fudic se llaman <0>@fudic/<destino></0>, y cualquiera puede escribir y publicar el suyo con el nombre que quiera. Con el conector instalado, los comandos de siempre trabajan para esa plataforma:",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 12
+      "at": 13
     },
     "74403a8a": {
       "source": "<0><1>fudic build</1></0> prepara la app para la plataforma y comprueba sus límites: el tamaño de la función, el número de ficheros, el cuerpo de una subida.",
       "translation": "<0><1>fudic build</1></0> prepara la app para la plataforma y comprueba sus límites: el tamaño de la función, el número de ficheros, el cuerpo de una subida.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 13
+      "at": 14
     },
     "38c9e130": {
       "source": "<0><1>fudic preview</1></0> la sirve como la serviría la plataforma, en tu máquina.",
       "translation": "<0><1>fudic preview</1></0> la sirve como la serviría la plataforma, en tu máquina.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 14
+      "at": 15
     },
     "08243547": {
       "source": "<0><1>fudic deploy</1></0> la publica con la herramienta de la plataforma y la sesión que ya tengas en ella.",
       "translation": "<0><1>fudic deploy</1></0> la publica con la herramienta de la plataforma y la sesión que ya tengas en ella.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 15
+      "at": 16
     },
     "49d98913": {
       "source": "Lo que es de tu cuenta, como el dominio, las variables o los servicios de la plataforma, sigue en el fichero de configuración de la plataforma, que es tuyo. Fudic solo fija lo que necesita para servir la app.",
       "translation": "Lo que es de tu cuenta, como el dominio, las variables o los servicios de la plataforma, sigue en el fichero de configuración de la plataforma, que es tuyo. Fudic solo fija lo que necesita para servir la app.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 16
+      "at": 17
     },
     "22d43964": {
       "source": "<0><1>Cloudflare</1></0>: los ficheros desde la caché de Cloudflare y un Worker para lo demás.",
       "translation": "<0><1>Cloudflare</1></0>: los ficheros desde la caché de Cloudflare y un Worker para lo demás.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 17
+      "at": 18
     },
     "32fda570": {
       "source": "<0><1>static</1></0>: no es un paquete. Dice que la app se publica copiando <2>dist/</2> a un host estático, y <3>fudic deploy</3> no tiene nada que hacer con ella.",
       "translation": "<0><1>static</1></0>: no es un paquete. Dice que la app se publica copiando <2>dist/</2> a un host estático, y <3>fudic deploy</3> no tiene nada que hacer con ella.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 18
+      "at": 19
     },
     "0ea72905": {
       "source": "<0>Los de otros</0>: cualquier paquete que exporte un conector. Se nombra por el nombre de su paquete, como <1>@acme/fudic-host</1>. Cómo se escribe uno está en <2>Escribir un conector</2>.",
       "translation": "<0>Los de otros</0>: cualquier paquete que exporte un conector. Se nombra por el nombre de su paquete, como <1>@acme/fudic-host</1>. Cómo se escribe uno está en <2>Escribir un conector</2>.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 19
+      "at": 20
     },
     "144b53b3": {
       "source": "A una app que ya tienes:",
       "translation": "A una app que ya tienes:",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 20
+      "at": 21
     },
     "c30b77f3": {
       "source": "fudic add cloudflare",
       "translation": "fudic add cloudflare",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 21
+      "at": 22
     },
     "cab5ae48": {
       "source": "A una app nueva, con <0>--target</0>:",
       "translation": "A una app nueva, con <0>--target</0>:",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 22
+      "at": 23
     },
     "df85f272": {
       "source": "fudic new my-app --target cloudflare",
       "translation": "fudic new my-app --target cloudflare",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 23
+      "at": 24
     },
     "7290e108": {
       "source": "<0>fudic add</0> escribe <1>deploy</1> en <2>fudic.json</2>, instala el conector y su herramienta, y deja los ficheros que la plataforma necesita. En un workspace, <3>--project</3> elige la app y <4>--group</4> el grupo. Lo explica <5>Grupos</5>.",
       "translation": "<0>fudic add</0> escribe <1>deploy</1> en <2>fudic.json</2>, instala el conector y su herramienta, y deja los ficheros que la plataforma necesita. En un workspace, <3>--project</3> elige la app y <4>--group</4> el grupo. Lo explica <5>Grupos</5>.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 24
+      "at": 25
     },
     "357004cc": {
       "source": "El conector de otro se instala primero con el gestor de paquetes, y después <0>fudic add</0> lo reconoce por el nombre de su paquete:",
       "translation": "El conector de otro se instala primero con el gestor de paquetes, y después <0>fudic add</0> lo reconoce por el nombre de su paquete:",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 25
+      "at": 26
     },
     "0e66531d": {
       "source": "pnpm add -D @acme/fudic-host\nfudic add @acme/fudic-host",
       "translation": "pnpm add -D @acme/fudic-host\nfudic add @acme/fudic-host",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 26
+      "at": 27
     },
     "b6ef55a1": {
       "source": "<0>fudic add</0> avisa en una línea cuando el conector no es de Fudic, y <1>fudic build</1>, <2>fudic preview</2> y <3>fudic deploy</3> dicen siempre qué conector usan y en qué versión.",
       "translation": "<0>fudic add</0> avisa en una línea cuando el conector no es de Fudic, y <1>fudic build</1>, <2>fudic preview</2> y <3>fudic deploy</3> dicen siempre qué conector usan y en qué versión.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 27
+      "at": 28
     },
     "f88ec806": {
       "source": "Con <0>--env</0>, <1>fudic deploy</1> publica en otro entorno de la plataforma, como uno de pruebas, en vez de en el de por defecto. Qué es un entorno lo decide cada conector. En Cloudflare, es uno de los que declara tu fichero de Wrangler.",
       "translation": "Con <0>--env</0>, <1>fudic deploy</1> publica en otro entorno de la plataforma, como uno de pruebas, en vez de en el de por defecto. Qué es un entorno lo decide cada conector. En Cloudflare, es uno de los que declara tu fichero de Wrangler.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 28
+      "at": 29
     },
     "3b1fb09c": {
       "source": "fudic deploy --env staging",
       "translation": "fudic deploy --env staging",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 29
+      "at": 30
     },
     "82961a3b": {
       "source": "Tras publicar, <0>fudic deploy</0> enseña la versión publicada y el comando que la deshace, si la plataforma los tiene:",
       "translation": "Tras publicar, <0>fudic deploy</0> enseña la versión publicada y el comando que la deshace, si la plataforma los tiene:",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 30
+      "at": 31
     },
     "74e5cceb": {
       "source": "▸ fudic (staging)  publishing to cloudflare (@fudic/cloudflare 0.0.1)\n  …\n  https://fudic-staging.pedrohurt.workers.dev\n  version 5d0efe03-5f9f-43af-89fd-a4e9381dc839  ·  to undo: npx wrangler rollback --name fudic-staging",
       "translation": "▸ fudic (staging)  publishing to cloudflare (@fudic/cloudflare 0.0.1)\n  …\n  https://fudic-staging.pedrohurt.workers.dev\n  version 5d0efe03-5f9f-43af-89fd-a4e9381dc839  ·  to undo: npx wrangler rollback --name fudic-staging",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 31
+      "at": 32
     },
     "fc44eb26": {
       "source": "Deshacer es cosa de la plataforma, y el comando es el suyo. Fudic solo lo dice.",
       "translation": "Deshacer es cosa de la plataforma, y el comando es el suyo. Fudic solo lo dice.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 32
+      "at": 33
     },
     "5da7c403": {
       "source": "Para un script o un CI, <0>--json</0> escribe en la salida estándar solo el resultado: cada grupo con su conector, sus URLs, su versión y su comando para deshacer. Todo lo demás va a la salida de errores. Hay un ejemplo completo en <1>Cloudflare</1>.",
       "translation": "Para un script o un CI, <0>--json</0> escribe en la salida estándar solo el resultado: cada grupo con su conector, sus URLs, su versión y su comando para deshacer. Todo lo demás va a la salida de errores. Hay un ejemplo completo en <1>Cloudflare</1>.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 33
+      "at": 34
     },
     "b40c6ab5": {
       "source": "Un conector es un paquete de npm que corre en la máquina de quien construye y publica, con sus permisos y con su sesión de la plataforma. Puede leer y escribir ficheros y lanzar comandos, como cualquier otra dependencia. Fudic no lo aísla. Le pide que todo comando pase por lo que Fudic le da, y eso sirve para probarlo, no para ponerle una barrera.",
       "translation": "Un conector es un paquete de npm que corre en la máquina de quien construye y publica, con sus permisos y con su sesión de la plataforma. Puede leer y escribir ficheros y lanzar comandos, como cualquier otra dependencia. Fudic no lo aísla. Le pide que todo comando pase por lo que Fudic le da, y eso sirve para probarlo, no para ponerle una barrera.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 34
+      "at": 35
     },
     "0c85960f": {
       "source": "Instala un conector como cualquier dependencia: uno de quien confías, a versión exacta.",
       "translation": "Instala un conector como cualquier dependencia: uno de quien confías, a versión exacta.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 35
+      "at": 36
     },
     "b142fa3e": {
       "source": "<0>Un conector escrito para otra versión del contrato</0> no se carga: es <1><2>FUD1630</2></1>, que dice si hay que actualizar el conector o Fudic.",
       "translation": "<0>Un conector escrito para otra versión del contrato</0> no se carga: es <1><2>FUD1630</2></1>, que dice si hay que actualizar el conector o Fudic.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 36
+      "at": 37
     },
     "7655dc16": {
       "source": "<0>Un destino que no es de Fudic ni un paquete instalado</0> es <1><2>FUD0447</2></1>, con la lista de los de Fudic.",
       "translation": "<0>Un destino que no es de Fudic ni un paquete instalado</0> es <1><2>FUD0447</2></1>, con la lista de los de Fudic.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 37
+      "at": 38
     },
     "20b3d7e3": {
       "source": "<0>Un destino de Fudic cuyo conector no está instalado</0> es <1><2>FUD1615</2></1>, con el comando que lo instala.",
       "translation": "<0>Un destino de Fudic cuyo conector no está instalado</0> es <1><2>FUD1615</2></1>, con el comando que lo instala.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 38
+      "at": 39
     },
     "c96a0d09": {
       "source": "<0>La clave del conector en <1>fudic.json</1></0>, como <2>deploy.cloudflare</2>, la comprueba el propio conector. Un valor que no admite es <3><4>FUD0725</4></3>, con su ruta.",
       "translation": "<0>La clave del conector en <1>fudic.json</1></0>, como <2>deploy.cloudflare</2>, la comprueba el propio conector. Un valor que no admite es <3><4>FUD0725</4></3>, con su ruta.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 39
+      "at": 40
     },
     "6b40e70e": {
       "source": "<0><1>Request</1></0> y <2><3>Response</3></2>: lo único que el servidor de Fudic necesita de una plataforma.",
       "translation": "<0><1>Request</1></0> y <2><3>Response</3></2>: lo único que el servidor de Fudic necesita de una plataforma.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 40
+      "at": 41
     },
     "bedc505c": {
       "source": "<0><1>Cache-Control</1></0>: lo que cada fichero dice a la caché de la plataforma.",
       "translation": "<0><1>Cache-Control</1></0>: lo que cada fichero dice a la caché de la plataforma.",
       "where": "src/routes/docs/deploy/connectors.fud",
-      "at": 41
+      "at": 42
     }
   }
 }

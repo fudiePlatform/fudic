@@ -4,19 +4,19 @@
       "source": "En React",
       "translation": "En React",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 10
+      "at": 11
     },
     "29323347": {
       "source": "El <0><myapp-counter></0> que envuelve el <1><template></1> es el tag del componente en la página. Se usa como <2><myapp-counter .start=10></2>.",
       "translation": "El <0><myapp-counter></0> que envuelve el <1><template></1> es el tag del componente en la página. Se usa como <2><myapp-counter .start=10></2>.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 79
+      "at": 80
     },
     "72321795": {
       "source": "Una compilación por idioma",
       "translation": "Una compilación por idioma",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 66
+      "at": 67
     },
     "9679347c": {
       "source": "Vienes de React · Fudic",
@@ -30,503 +30,509 @@
       "where": "src/routes/docs/coming-from/react.fud",
       "at": 1
     },
+    "77b02ce4": {
+      "source": "JSX, hooks, Context y Next.js, traducidos a Fudic.",
+      "translation": "JSX, hooks, Context y Next.js, traducidos a Fudic.",
+      "where": "src/routes/docs/coming-from/react.fud",
+      "at": 2
+    },
     "b32ee29c": {
       "source": "En esta página",
       "translation": "En esta página",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 2
+      "at": 3
     },
     "3016a5bf": {
       "source": "Equivalencias",
       "translation": "Equivalencias",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 3
+      "at": 4
     },
     "99a7893a": {
       "source": "Lo que hay que desaprender",
       "translation": "Lo que hay que desaprender",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 4
+      "at": 5
     },
     "0723af45": {
       "source": "El mismo componente",
       "translation": "El mismo componente",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 5
+      "at": 6
     },
     "68d2870a": {
       "source": "Cuándo no elegir Fudic",
       "translation": "Cuándo no elegir Fudic",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 6
+      "at": 7
     },
     "5064265b": {
       "source": "El estándar, en MDN",
       "translation": "El estándar, en MDN",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 7
+      "at": 8
     },
     "3e9cda13": {
       "source": "Vienes de React",
       "translation": "Vienes de React",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 8
+      "at": 9
     },
     "a6037eb5": {
       "source": "En Fudic, un componente es HTML estándar con huecos, no una función que devuelve JSX. El estado se guarda en signals, y el <0>@code</0> de un componente se ejecuta una sola vez. La tabla se refiere a React 19 y Next.js, a noviembre de 2026.",
       "translation": "En Fudic, un componente es HTML estándar con huecos, no una función que devuelve JSX. El estado se guarda en signals, y el <0>@code</0> de un componente se ejecuta una sola vez. La tabla se refiere a React 19 y Next.js, a noviembre de 2026.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 9
+      "at": 10
     },
     "69bde0e1": {
       "source": "En Fudic",
       "translation": "En Fudic",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 11
+      "at": 12
     },
     "34ee61c1": {
       "source": "Dónde se explica",
       "translation": "Dónde se explica",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 12
+      "at": 13
     },
     "f86dc0ac": {
       "source": "Una función que devuelve JSX",
       "translation": "Una función que devuelve JSX",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 13
+      "at": 14
     },
     "9697c56f": {
       "source": "Un <0>.fud</0>: su tag envuelve un <1><template shadowrootmode></1>",
       "translation": "Un <0>.fud</0>: su tag envuelve un <1><template shadowrootmode></1>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 14
+      "at": 15
     },
     "cf4ff3b3": {
       "source": "Componentes",
       "translation": "Componentes",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 15
+      "at": 16
     },
     "9413531d": {
       "source": "<0>'{'count'}'</0>, <1>'{'ok && …'}'</1>",
       "translation": "<0>'{'count'}'</0>, <1>'{'ok && …'}'</1>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 16
+      "at": 17
     },
     "2dfb8baa": {
       "source": "<0>@count()</0>, <1>@if (ok) '{' … '}'</1>",
       "translation": "<0>@count()</0>, <1>@if (ok) '{' … '}'</1>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 17
+      "at": 18
     },
     "1faa255a": {
       "source": "Expresiones y control de flujo",
       "translation": "Expresiones y control de flujo",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 18
+      "at": 19
     },
     "eb78b159": {
       "source": "<0>items.map(…)</0> con <1>key</1>",
       "translation": "<0>items.map(…)</0> con <1>key</1>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 19
+      "at": 20
     },
     "ddcb7fe6": {
       "source": "@foreach (…) key (item.id)",
       "translation": "@foreach (…) key (item.id)",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 20
+      "at": 21
     },
     "9ca491dc": {
       "source": "Bucles",
       "translation": "Bucles",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 21
+      "at": 22
     },
     "20cb4f3c": {
       "source": "<0>className</0>, <1>clsx</1>",
       "translation": "<0>className</0>, <1>clsx</1>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 22
+      "at": 23
     },
     "c1163178": {
       "source": "<0>class</0> y <1>class:done=@x</1>",
       "translation": "<0>class</0> y <1>class:done=@x</1>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 23
+      "at": 24
     },
     "bc01b5c8": {
       "source": "Atributos y propiedades",
       "translation": "Atributos y propiedades",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 24
+      "at": 25
     },
     "95f05224": {
       "source": "onClick='{'save'}'",
       "translation": "onClick='{'save'}'",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 25
+      "at": 26
     },
     "342d6c1a": {
       "source": "@click=@save",
       "translation": "@click=@save",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 26
+      "at": 27
     },
     "d72d2107": {
       "source": "Eventos",
       "translation": "Eventos",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 27
+      "at": 28
     },
     "7706ba17": {
       "source": "Props",
       "translation": "Props",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 28
+      "at": 29
     },
     "873b0955": {
       "source": "<0>props<T>()</0>, y <1>.title=@x</1> al usarlo",
       "translation": "<0>props<T>()</0>, y <1>.title=@x</1> al usarlo",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 29
+      "at": 30
     },
     "348d0101": {
       "source": "children",
       "translation": "children",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 30
+      "at": 31
     },
     "f357e59c": {
       "source": "<slot>",
       "translation": "<slot>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 31
+      "at": 32
     },
     "550aded4": {
       "source": "Slots",
       "translation": "Slots",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 32
+      "at": 33
     },
     "66aefeb6": {
       "source": "Una prop <0>onChange</0>",
       "translation": "Una prop <0>onChange</0>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 33
+      "at": 34
     },
     "22dfd9f2": {
       "source": "Igual: una prop función",
       "translation": "Igual: una prop función",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 34
+      "at": 35
     },
     "bc746bde": {
       "source": "Para que el hijo avise al padre",
       "translation": "Para que el hijo avise al padre",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 35
+      "at": 36
     },
     "eb7f3cb8": {
       "source": "<0>useState</0>, <1>useMemo</1>, <2>useEffect</2>",
       "translation": "<0>useState</0>, <1>useMemo</1>, <2>useEffect</2>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 36
+      "at": 37
     },
     "373acb1e": {
       "source": "<0>signal</0>, <1>computed</1>, <2>effect</2>",
       "translation": "<0>signal</0>, <1>computed</1>, <2>effect</2>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 37
+      "at": 38
     },
     "7111c3d2": {
       "source": "Signals",
       "translation": "Signals",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 38
+      "at": 39
     },
     "49c5139b": {
       "source": "useEffect(fn, [])",
       "translation": "useEffect(fn, [])",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 39
+      "at": 40
     },
     "7e943bb6": {
       "source": "afterHydrate",
       "translation": "afterHydrate",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 40
+      "at": 41
     },
     "e433b3a6": {
       "source": "Ciclo de vida",
       "translation": "Ciclo de vida",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 41
+      "at": 42
     },
     "fe366788": {
       "source": "Context",
       "translation": "Context",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 42
+      "at": 43
     },
     "997dede9": {
       "source": "<0>provide</0> e <1>inject</1>",
       "translation": "<0>provide</0> e <1>inject</1>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 43
+      "at": 44
     },
     "5ac34d05": {
       "source": "Dueños y subárboles",
       "translation": "Dueños y subárboles",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 44
+      "at": 45
     },
     "80bf39a9": {
       "source": "Redux, Zustand",
       "translation": "Redux, Zustand",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 45
+      "at": 46
     },
     "e5758214": {
       "source": "Un módulo que exporta signals",
       "translation": "Un módulo que exporta signals",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 46
+      "at": 47
     },
     "2eeb336d": {
       "source": "Compartir estado",
       "translation": "Compartir estado",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 47
+      "at": 48
     },
     "646925b6": {
       "source": "Suspense y streaming",
       "translation": "Suspense y streaming",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 48
+      "at": 49
     },
     "5586b61b": {
       "source": "@await",
       "translation": "@await",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 49
+      "at": 50
     },
     "87bd508e": {
       "source": "Server Components, Server Functions",
       "translation": "Server Components, Server Functions",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 50
+      "at": 51
     },
     "473b6f0e": {
       "source": "El <0>.fudapi</0>: <1>load</1> y funciones de servidor",
       "translation": "El <0>.fudapi</0>: <1>load</1> y funciones de servidor",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 51
+      "at": 52
     },
     "bd92168e": {
       "source": "El contrato <0>.fudapi</0>",
       "translation": "El contrato <0>.fudapi</0>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 52
+      "at": 53
     },
     "f4250be1": {
       "source": "app/blog/[slug]/page.tsx",
       "translation": "app/blog/[slug]/page.tsx",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 53
+      "at": 54
     },
     "e2c37f97": {
       "source": "src/routes/blog/[slug].fud",
       "translation": "src/routes/blog/[slug].fud",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 54
+      "at": 55
     },
     "592947ad": {
       "source": "Rutas por carpetas",
       "translation": "Rutas por carpetas",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 55
+      "at": 56
     },
     "aaec8960": {
       "source": "React Router",
       "translation": "React Router",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 56
+      "at": 57
     },
     "481cc73f": {
       "source": "Un <0><a href></0>, sin router en el navegador",
       "translation": "Un <0><a href></0>, sin router en el navegador",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 57
+      "at": 58
     },
     "f7ac2a2f": {
       "source": "Navegar",
       "translation": "Navegar",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 58
+      "at": 59
     },
     "62e7af56": {
       "source": "CSS Modules, CSS-in-JS",
       "translation": "CSS Modules, CSS-in-JS",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 59
+      "at": 60
     },
     "e8c94a5f": {
       "source": "El <0><style></0> del componente",
       "translation": "El <0><style></0> del componente",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 60
+      "at": 61
     },
     "04897d25": {
       "source": "El CSS de un componente",
       "translation": "El CSS de un componente",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 61
+      "at": 62
     },
     "e94d0547": {
       "source": "react-hook-form con Zod",
       "translation": "react-hook-form con Zod",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 62
+      "at": 63
     },
     "1e37da91": {
       "source": "Un <0>form</0> en el <1>.fudapi</1>",
       "translation": "Un <0>form</0> en el <1>.fudapi</1>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 63
+      "at": 64
     },
     "7e230133": {
       "source": "El formulario",
       "translation": "El formulario",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 64
+      "at": 65
     },
     "07f4a033": {
       "source": "react-intl, i18next",
       "translation": "react-intl, i18next",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 65
+      "at": 66
     },
     "c2958267": {
       "source": "Traducir una app",
       "translation": "Traducir una app",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 67
+      "at": 68
     },
     "1bdf37d2": {
       "source": "React Testing Library",
       "translation": "React Testing Library",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 68
+      "at": 69
     },
     "dd0b9b1a": {
       "source": "<0>fudic test</0>, con las mismas búsquedas por rol, y <1>fudic spec</1>",
       "translation": "<0>fudic test</0>, con las mismas búsquedas por rol, y <1>fudic spec</1>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 69
+      "at": 70
     },
     "20f27ff0": {
       "source": "Criterios",
       "translation": "Criterios",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 70
+      "at": 71
     },
     "6b7ef27d": {
       "source": "<0>El componente no se vuelve a ejecutar.</0> En React, cada cambio de estado ejecuta otra vez la función entera. En Fudic, el <1>@code</1> se ejecuta una vez, y al cambiar un signal solo se actualiza lo que lo lee. No hay reglas de los hooks, ni <2>useCallback</2>, ni <3>memo</3>.",
       "translation": "<0>El componente no se vuelve a ejecutar.</0> En React, cada cambio de estado ejecuta otra vez la función entera. En Fudic, el <1>@code</1> se ejecuta una vez, y al cambiar un signal solo se actualiza lo que lo lee. No hay reglas de los hooks, ni <2>useCallback</2>, ni <3>memo</3>.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 71
+      "at": 72
     },
     "aa0d9694": {
       "source": "<0>No hay DOM virtual.</0> El servidor pinta el HTML, y el navegador se engancha a él sin volver a pintarlo.",
       "translation": "<0>No hay DOM virtual.</0> El servidor pinta el HTML, y el navegador se engancha a él sin volver a pintarlo.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 72
+      "at": 73
     },
     "ce9a49f2": {
       "source": "<0>La vista no es JavaScript.</0> En JSX cabe cualquier expresión. En una plantilla de Fudic cabe una lista cerrada, para que la misma vista se pueda pintar en un servidor de otro lenguaje. Un <1>find</1> se escribe <2>filter(…)[0]</2>, y un cálculo largo va en un <3>computed</3>. La lista está en <4>Lo que admite una expresión</4>.",
       "translation": "<0>La vista no es JavaScript.</0> En JSX cabe cualquier expresión. En una plantilla de Fudic cabe una lista cerrada, para que la misma vista se pueda pintar en un servidor de otro lenguaje. Un <1>find</1> se escribe <2>filter(…)[0]</2>, y un cálculo largo va en un <3>computed</3>. La lista está en <4>Lo que admite una expresión</4>.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 73
+      "at": 74
     },
     "0f71b384": {
       "source": "<0>No se hidrata la página entera.</0> Cada componente se hidrata por su cuenta, en su primera interacción. Lo explica <1>Hidratación</1>.",
       "translation": "<0>No se hidrata la página entera.</0> Cada componente se hidrata por su cuenta, en su primera interacción. Lo explica <1>Hidratación</1>.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 74
+      "at": 75
     },
     "e27e0812": {
       "source": "Un contador que empieza en el valor de una prop y avisa al pasar de diez. En React:",
       "translation": "Un contador que empieza en el valor de una prop y avisa al pasar de diez. En React:",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 75
+      "at": 76
     },
     "46c7d0e5": {
       "source": "import '{' useState '}' from \"react\";\n\nexport function Counter('{' start = 0 '}': '{' start?: number '}') '{'\n  const [count, setCount] = useState(start);\n\n  return (\n    <>\n      <button type=\"button\" onClick='{'() => setCount(count + 1)'}'>+1</button>\n      <output>'{'count'}'</output>\n      '{'count >= 10 && <p>That is a lot.</p>'}'\n    </>\n  );\n'}'",
       "translation": "import '{' useState '}' from \"react\";\n\nexport function Counter('{' start = 0 '}': '{' start?: number '}') '{'\n  const [count, setCount] = useState(start);\n\n  return (\n    <>\n      <button type=\"button\" onClick='{'() => setCount(count + 1)'}'>+1</button>\n      <output>'{'count'}'</output>\n      '{'count >= 10 && <p>That is a lot.</p>'}'\n    </>\n  );\n'}'",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 76
+      "at": 77
     },
     "54f15831": {
       "source": "En Fudic:",
       "translation": "En Fudic:",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 77
+      "at": 78
     },
     "00549c18": {
       "source": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
       "translation": "@code '{'\n  import '{' computed, signal '}' from \"@fudic/core\";\n\n  const '{' start = 0 '}' = props<'{' start?: number '}'>();\n  const count = signal(start);\n  const many = computed(() => count() >= 10);\n\n  function inc() '{'\n    count.set(count() + 1);\n  '}'\n'}'\n\n<myapp-counter>\n  <template shadowrootmode=\"open\">\n    <button type=\"button\" @click=@inc>+1</button>\n    <output>@count()</output>\n    @if (many()) '{'\n      <p>That is a lot.</p>\n    '}'\n  </template>\n</myapp-counter>",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 78
+      "at": 79
     },
     "c754a837": {
       "source": "<0>signal(start)</0> hace el papel de <1>useState</1>. Se lee con <2>count()</2> y se escribe con <3>count.set(…)</3>.",
       "translation": "<0>signal(start)</0> hace el papel de <1>useState</1>. Se lee con <2>count()</2> y se escribe con <3>count.set(…)</3>.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 80
+      "at": 81
     },
     "18a0fc91": {
       "source": "El servidor envía el contador ya pintado, con su número. El código del botón llega cuando el contador entra en pantalla.",
       "translation": "El servidor envía el contador ya pintado, con su número. El código del botón llega cuando el contador entra en pantalla.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 81
+      "at": 82
     },
     "9e1c3d79": {
       "source": "<0>Si compartes código con una app móvil.</0> React Native reutiliza tus componentes y tu lógica. Fudic solo hace web.",
       "translation": "<0>Si compartes código con una app móvil.</0> React Native reutiliza tus componentes y tu lógica. Fudic solo hace web.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 82
+      "at": 83
     },
     "49d46ec7": {
       "source": "<0>Si tu app es una sola pantalla con mucho estado en el cliente</0>, como un editor gráfico. El fuerte de Fudic son las páginas que llegan pintadas del servidor.",
       "translation": "<0>Si tu app es una sola pantalla con mucho estado en el cliente</0>, como un editor gráfico. El fuerte de Fudic son las páginas que llegan pintadas del servidor.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 83
+      "at": 84
     },
     "19af097d": {
       "source": "<0>Si tu interfaz descansa en una librería de componentes de React</0>, como MUI. En Fudic tendrías que escribir esos componentes.",
       "translation": "<0>Si tu interfaz descansa en una librería de componentes de React</0>, como MUI. En Fudic tendrías que escribir esos componentes.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 84
+      "at": 85
     },
     "96d9bba8": {
       "source": "<0>Usar shadow DOM</0>: lo que aísla el CSS de cada componente, sin CSS Modules.",
       "translation": "<0>Usar shadow DOM</0>: lo que aísla el CSS de cada componente, sin CSS Modules.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 85
+      "at": 86
     },
     "b17a7a59": {
       "source": "<0>Using templates and slots</0>: el estándar que hace de <1>children</1>.",
       "translation": "<0>Using templates and slots</0>: el estándar que hace de <1>children</1>.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 86
+      "at": 87
     },
     "bea03175": {
       "source": "<0><1><a></1></0>: con lo que se navega, sin router.",
       "translation": "<0><1><a></1></0>: con lo que se navega, sin router.",
       "where": "src/routes/docs/coming-from/react.fud",
-      "at": 87
+      "at": 88
     }
   }
 }

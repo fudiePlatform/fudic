@@ -71,9 +71,13 @@ function addModule(module: string, pkg: string, target: Target, opts: AddOptions
     // The build writes the alternate links of each page with it, and stops without it (FUD1027):
     // written now, so the app builds from the start (CLI-30).
     const site = opts.site ?? (typeof config['site'] === 'string' ? undefined : EXAMPLE_SITE);
-    changes.push(configChange(target, { ...config, locales: opts.locales, ...(site === undefined ? {} : { site }) }, io));
+    // The <meta> of a shared link, which HTML does not know to translate: the project's to say,
+    // written as a start it changes. One it already wrote is kept.
+    const meta = config['i18nMeta'] === undefined ? { i18nMeta: SHARED_LINK_META } : {};
+    changes.push(configChange(target, { ...config, locales: opts.locales, ...(site === undefined ? {} : { site }), ...meta }, io));
     lines.push(`  locales ${opts.locales.join(', ')} in fudic.json: fudic translate writes their catalogs`);
     if (site !== undefined) lines.push(`  site ${site} in fudic.json${opts.site === undefined ? ': change it to your domain before you deploy' : ''}`);
+    if (config['i18nMeta'] === undefined) lines.push('  i18nMeta in fudic.json: the Open Graph and Twitter <meta> translated, og:url with the language');
     // The page's locale is the `lang` of its <html>; one the layout writes would win (CLI-29).
     for (const layout of langLayouts(target, opts.cwd, io)) {
       changes.push(layout.change);
@@ -105,6 +109,12 @@ function addModule(module: string, pkg: string, target: Target, opts: AddOptions
 
 /** The origin `add i18n` writes when it is given none. */
 const EXAMPLE_SITE = 'https://example.com';
+
+/** The `i18nMeta` `add i18n` writes: what Open Graph and Twitter show of a shared link. */
+const SHARED_LINK_META = {
+  text: ['og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'],
+  url: ['og:url'],
+};
 
 /** A `lang` on the `<html>` of a layout. */
 const HTML_LANG = /(<html\b[^>]*?)\s+lang\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/u;

@@ -3,7 +3,7 @@
     "41149493": {
       "source": "<0>Un componente que no provee ni inyecta</0> no crea su propio contenedor de servicios: sus hijos ven el de su dueño más cercano.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 23
+      "at": 24
     },
     "95081702": {
       "source": "Dueños y subárboles en Fudic: un componente que hace provide() es el dueño de un servicio para todo lo que tiene debajo, sin hidratarse, y cada descendiente recibe su instancia.",
@@ -15,120 +15,125 @@
       "where": "src/routes/docs/di/providers.fud",
       "at": 0
     },
+    "8f4f68c9": {
+      "source": "Un componente que hace provide() es el dueño de un servicio para su subárbol.",
+      "where": "src/routes/docs/di/providers.fud",
+      "at": 2
+    },
     "25e2705a": {
       "source": "En esta página",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 2
+      "at": 3
     },
     "0c288eb3": {
       "source": "Un componente dueño",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 3
+      "at": 4
     },
     "f553a5ef": {
       "source": "Cómo se encuentra un servicio",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 4
+      "at": 5
     },
     "17313be9": {
       "source": "El dueño no se hidrata",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 5
+      "at": 6
     },
     "79f48369": {
       "source": "Quién puede pedir qué",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 6
+      "at": 7
     },
     "c55af0e1": {
       "source": "Detalles",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 7
+      "at": 8
     },
     "54329b5e": {
       "source": "Dueños y subárboles",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 8
+      "at": 9
     },
     "adadd7a9": {
       "source": "Un componente que hace <0>provide()</0> es el dueño de ese servicio para todo lo que tiene debajo. Cada descendiente que lo inyecta recibe la instancia de su dueño, no una global, así que dos partes de la página pueden tener cada una la suya.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 9
+      "at": 10
     },
     "be46887b": {
       "source": "Dos carritos en la misma página, el de la compra y el de la lista de deseos, cada uno con sus líneas. Aquí <0>Cart</0> no lleva <1>Service</1>: lo provee cada componente que lo necesita para su parte de la página.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 10
+      "at": 11
     },
     "1e8e7d11": {
       "source": "@code '{'\n  import '{' provide '}' from \"@fudic/di\";\n  import '{' Cart '}' from \"../../services/cart\";\n\n  provide(Cart, () => new Cart());\n'}'\n\n<app-shop>\n  <template shadowrootmode=\"open\">\n    <app-cart-lines></app-cart-lines>\n    <app-cart-total></app-cart-total>\n  </template>\n</app-shop>",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 11
+      "at": 12
     },
     "ab1bc1e3": {
       "source": "<0>app-cart-lines</0> y <1>app-cart-total</1> hacen <2>inject(Cart)</2> y reciben el mismo carrito, el de su <3>app-shop</3>. Otro <4>app-shop</4> en la página tendría el suyo.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 12
+      "at": 13
     },
     "eee50764": {
       "source": "Es el modelo de inyectores por elemento de Angular, sin la inyección por constructor.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 13
+      "at": 14
     },
     "67508a26": {
       "source": "<0>inject(X)</0> sube desde el componente que lo pide:",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 14
+      "at": 15
     },
     "f4a9818a": {
       "source": "Si un componente por encima provee <0>X</0>, el más cercano es el dueño y su instancia es la respuesta.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 15
+      "at": 16
     },
     "26ac4250": {
       "source": "Si no, llega a la raíz, donde están los servicios registrados con <0>Service</0> o con un <1>provide</1> en un módulo.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 16
+      "at": 17
     },
     "dfa37026": {
       "source": "Si nadie lo registra, es un error que nombra lo que se pidió.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 17
+      "at": 18
     },
     "666c16b8": {
       "source": "La instancia se crea la primera vez que alguien la pide, y la comparten todos los que están debajo de su dueño.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 18
+      "at": 19
     },
     "5fae9adb": {
       "source": "Proveer no hidrata: <0>app-shop</0> no inyecta nada, así que sigue sin JavaScript y no descarga su código. Solo se hidratan <1>app-cart-lines</1> y <2>app-cart-total</2>, que inyectan (<3>Hidratación</3>).",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 19
+      "at": 20
     },
     "7833056d": {
       "source": "Por eso Fudic no busca al dueño subiendo por el DOM: el elemento de <0>app-shop</0> está en la página, pero nunca ejecutó una línea en el navegador. El servidor anota en la página quién es dueño de quién, y a partir de esa nota el navegador reconstruye los contenedores, el sitio donde vive la instancia de cada dueño.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 20
+      "at": 21
     },
     "ac71197c": {
       "source": "La instancia se crea en el contenedor de su dueño, y desde ahí solo ve lo que hay por encima. Un servicio de la raíz que inyecta <0>Cart</0> no lo encuentra, aunque quien pida ese servicio sea un componente de dentro de un <1>app-shop</1>. El error salta en el momento.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 21
+      "at": 22
     },
     "546b098f": {
       "source": "Así nadie depende de algo que vive menos que él. Un servicio de toda la página que guardara el carrito de un <0>app-shop</0> lo seguiría usando cuando ese <1>app-shop</1> ya no exista.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 22
+      "at": 23
     },
     "2351e310": {
       "source": "<0>Un <1>provide</1> en el <2>@code</2> de un componente</0> registra para ese componente y su subárbol; uno en un módulo <3>.ts</3>, en la raíz.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 24
+      "at": 25
     },
     "7b58c316": {
       "source": "<0><1><2>FUD0684</2></1></0> sale al compilar la página, en <3>fudic dev</3> y en el build, cuando un componente provee el mismo token dos veces: la segunda reemplazaría a la primera.",
       "where": "src/routes/docs/di/providers.fud",
-      "at": 25
+      "at": 26
     }
   }
 }
