@@ -624,3 +624,22 @@ una `<option>` sin `value` retenida hasta su cierre para decidir `selected` por 
 `StartTag.get(name)`, para que el hijo lea su id y su `data-fud-adopt`. Los trozos se entregan
 uno a uno y solo en `flush()`; ningún code point se parte; un trozo estático de `STREAM_BUFFER`
 bytes o más sale por referencia, y uno menor que no cabe se copia en un buffer nuevo.
+
+**Lo de `SsrDom` se mueve, no se copia (fase 1).** Las operaciones de atributos (`attr-ops.ts`),
+las reglas de la etiqueta de apertura y del `<template>` (`tags.ts`) y las porciones de
+hidratación (`slices.ts`) son ahora funciones y clases que usan a la vez `SsrDom`, el
+serializador del árbol y el escritor, así que mientras convivan escriben los mismos bytes por
+construcción. El `PageParts` del árbol pasa a llamarse `TreePageParts` hasta la fase 5: el nombre
+`PageParts` es ya el del escritor, y los dos comparten el bloque de cada parte (`PartBlocks`).
+
+**El polyfill se mueve en la fase 4, con el import que lo usa.** Moverlo en la fase 1 obligaba al
+compilador, que hasta la fase 4 lo escribe en línea, a depender en tiempo de ejecución de
+`@fudic/ssr` durante tres fases. Se mueve con la tarea 22, cuando el compilador pasa a emitir solo
+su import.
+
+**La forma de `renderRoute`.** `RouteModule` lleva `page`, `runtime`, `alternates` y, cuando hacen
+falta, `buffer`, `root` (el contenedor de la petición), `ioc` (si la página lo recibe) y `resolve`
+(la resolución de `data` y de las props del layout en el edge, que depende de `@fudic/http` y por
+eso la escribe el envoltorio de cada ruta). La página recibe `io` con `nonce`, `onError`,
+`runtime`, `alternates` y `head(inline)`, que es el cuerpo de la ranura `runtime` escrito una vez.
+La firma de la página pasa a ser `page(w, data, io, ioc, props)`.

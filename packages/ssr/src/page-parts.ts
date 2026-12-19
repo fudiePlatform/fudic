@@ -14,21 +14,22 @@
  * `data`. The marker tells the browser the parser has read the part whole. A comment, so it
  * renders nothing and is legal anywhere, inside a `<table>` as much as a `<ul>`.
  *
- * The block is text yielded in FRONT of the part, and not a node of the tree: when a part is
- * written its content is already built, and its state only exists once it is. Part 0's goes
- * right after the `<body>` start tag, so the browser reads it inside the body.
+ * A part is painted without yielding, so nothing of it has left when it ends, and its block —
+ * which only exists once the part is painted — is inserted IN FRONT of it. Part 0's goes right
+ * after the `<body>` start tag, so the browser reads it inside the body.
  */
 
-import type { SsrNode } from './tree.js';
-import type { SsrDom } from './ssr-dom.js';
 import { escapeJson } from './json-block.js';
-import { partSerializer, type PartSerializer } from './parts.js';
 import { publishedSeed } from './seed.js';
-import { FLUSH, type HtmlPiece } from './stream.js';
+import { statics } from './statics.js';
+import type { HydrationPart } from './slices.js';
 import type { IocNode } from './ioc.js';
+import type { HtmlWriter } from './writer.js';
 
 /** The marker that closes every part. */
 export const PART_END = '<!--fud-end-->';
+
+const [PART_END_BYTES] = statics(PART_END) as [Uint8Array];
 
 /** What a `later` field came to, as the wrapper settled it (SDD-70 §3.4). */
 export type Settled = { readonly ok: unknown } | { readonly error: unknown; readonly cause?: unknown };
@@ -42,11 +43,10 @@ export interface PagePartsOptions {
   readonly ioc?: IocNode;
 }
 
-export class PageParts {
-  readonly #dom: SsrDom;
-  readonly #body: SsrNode;
-  readonly #parts: PartSerializer;
+/** The block of each part, one after the other. */
+export class PartBlocks {
   readonly #options: PagePartsOptions;
+  readonly #state: () => HydrationPart;
   #index = 0;
   #fields: Record<string, Settled> = {};
   /** The container map last written: it is written again only when it grew. */
@@ -54,11 +54,9 @@ export class PageParts {
   /** The keys of the seed already published. */
   readonly #seeded = new Set<string>();
 
-  constructor(dom: SsrDom, body: SsrNode, options: PagePartsOptions) {
-    this.#dom = dom;
-    this.#body = body;
-    this.#parts = partSerializer(body);
+  constructor(options: PagePartsOptions, state: () => HydrationPart) {
     this.#options = options;
+    this.#state = state;
   }
 
   /** What a `later` field came to, for the block of the part being painted. */
@@ -67,38 +65,17 @@ export class PageParts {
     this.#fields[name] = 'ok' in settled ? { ok: settled.ok } : { error: settled.error };
   }
 
-  /**
-   * The part built so far, and `FLUSH`: it leaves before the page waits. `at` is where the
-   * page goes on appending: it and its ancestors stay open, and everything else is closed
-   * before the marker, so the marker lands right where the part ends.
-   */
-  *cut(at: SsrNode): Generator<HtmlPiece> {
-    yield* this.#write(at);
-    yield FLUSH;
-  }
-
-  /** The last part, and the rest of the body: the marker goes before the closing tags. */
-  *end(): Generator<HtmlPiece> {
-    yield* this.#write(this.#body);
-    yield* this.#parts.end();
-  }
-
-  *#write(at: SsrNode): Generator<string> {
-    const pieces = this.#parts.part(at);
-    // Part 0 opens the `<body>`, and its block goes inside it.
-    if (this.#index === 0) yield pieces.next().value as string;
+  /** The block of the part that ends now — `''` when it has nothing to say — and the next one starts. */
+  next(): string {
     const block = this.#block();
-    if (Object.keys(block).length > 0) {
-      yield `<script type="application/json" data-fud-part="${this.#index}">${escapeJson(JSON.stringify(block))}</script>`;
-    }
-    yield* pieces;
-    yield PART_END;
-    this.#index++;
+    const index = this.#index++;
+    if (Object.keys(block).length === 0) return '';
+    return `<script type="application/json" data-fud-part="${index}">${escapeJson(JSON.stringify(block))}</script>`;
   }
 
   #block(): Record<string, unknown> {
     const block: Record<string, unknown> = this.#index === 0 ? { ...this.#options.first } : {};
-    const state = this.#dom.hydrationPart();
+    const state = this.#state();
     if (state.offsets.length > 1) block['state'] = [state.first, state.offsets, state.data];
     if (Object.keys(this.#fields).length > 0) block['fields'] = this.#fields;
     this.#fields = {};
@@ -122,5 +99,42 @@ export class PageParts {
     const fresh = Object.entries(seed).filter(([key]) => !this.#seeded.has(key));
     for (const [key] of fresh) this.#seeded.add(key);
     if (fresh.length > 0) block['di'] = Object.fromEntries(fresh);
+  }
+}
+
+/** The parts of a page, written into its writer. */
+export class PageParts {
+  readonly #w: HtmlWriter;
+  readonly #blocks: PartBlocks;
+
+  constructor(w: HtmlWriter, options: PagePartsOptions) {
+    this.#w = w;
+    this.#blocks = new PartBlocks(options, () => w.hydrationPart());
+  }
+
+  /** Where part 0's block goes: called right after the `<body …>` start tag is written. */
+  begin(): void {
+    this.#w.mark();
+  }
+
+  /** What a `later` field came to, for the block of the part being painted. */
+  field(name: string, settled: Settled): void {
+    this.#blocks.field(name, settled);
+  }
+
+  /** The part painted so far leaves, with its block and its marker, before the page waits. */
+  cut(): void {
+    this.#close();
+    this.#w.flush();
+  }
+
+  /** The last part: its block and its marker. The closing tags the emit writes follow. */
+  end(): void {
+    this.#close();
+  }
+
+  #close(): void {
+    this.#w.insert(this.#blocks.next());
+    this.#w.s(PART_END_BYTES);
   }
 }

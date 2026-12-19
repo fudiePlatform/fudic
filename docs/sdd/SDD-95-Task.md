@@ -3,7 +3,7 @@
 > **SDD:** [SDD-95 — El servidor escribe bytes: plantilla con huecos, snippets como funciones y nada repetido en cada página](./SDD-95-el-servidor-escribe-bytes.md)
 > **Paquetes:** `@fudic/ssr` · `@fudic/compiler` · `@fudic/vite` · la web de fudic · los ejemplos
 > **Rama:** propia desde `main`, en un worktree aislado; commit y push por fase.
-> **Progreso:** 2 / 30 — `Listo` (2026-12-19).
+> **Progreso:** 7 / 30 — `Listo` (2026-12-19).
 >
 > **Orden.** Primero se mide y se guarda lo de hoy (fase 0), porque todo lo demás se compara con
 > eso. Después el escritor (fase 1), que no rompe nada porque nadie lo usa todavía. Luego el
@@ -27,21 +27,21 @@
 
 ## Fase 1 — El escritor (`@fudic/ssr`)
 
-- [ ] **3. `statics` y `HtmlWriter`** (§3.1, §4.1, §4.6): trozos codificados al cargar, buffers de
+- [x] **3. `statics` y `HtmlWriter`** (§3.1, §4.1, §4.6): trozos codificados al cargar, buffers de
   `STREAM_BUFFER`, trozo grande entregado sin copiar, huecos con `escapeText`/`escapeAttr` y
   `encodeInto`, `url` con `guardUrl`, `html` con `htmlOf`. Entrega a un `ReadableStream` con los
   puntos de envío de §4.6.
-- [ ] **4. `StartTag`** (§4.2): el mapa ordenado con `set`, `url`, `setAttrs`, `toggleClass`,
+- [x] **4. `StartTag`** (§4.2): el mapa ordenado con `set`, `url`, `setAttrs`, `toggleClass`,
   `setStyle`, `swapClass`, `remove` y `live`, con la semántica exacta de `SsrDom` (se mueven las
   funciones, no se copian), y la escritura con las reglas de `serialize.ts`. El `<select>` con
   valor vivo y el `selected` de sus `<option>`.
-- [ ] **5. Las porciones de hidratación en el escritor**: `claim`, `state`, `hydrationState` y
+- [x] **5. Las porciones de hidratación en el escritor**: `claim`, `state`, `hydrationState` y
   `hydrationPart`, trasladados de `SsrDom` con sus celdas, `wire` y su orden de ids.
-- [ ] **6. `PageParts` sobre el escritor** (§4.6): bloque, bytes de la parte y
+- [x] **6. `PageParts` sobre el escritor** (§4.6): bloque, bytes de la parte y
   `<!--fud-end-->`, sin árbol.
-- [ ] **7. `renderRoute` y `STYLE_POLYFILL`** (§3.1, §4.8): lo que hoy hacen `io`, `render`,
+- [x] **7. `renderRoute` y `STYLE_POLYFILL`** (§3.1, §4.8): lo que hoy hacen `io`, `render`,
   `$alternates` y la ranura `runtime` de cada módulo. El texto del polyfill pasa de
-  `@fudic/compiler` a `@fudic/ssr`.
+  `@fudic/compiler` a `@fudic/ssr` con la tarea 22 (§8.2).
 - [ ] **8. Tests de la fase**: lo nuevo de `@fudic/ssr` al 100 % en las cuatro métricas.
 
 ## Fase 2 — El emisor de servidor
