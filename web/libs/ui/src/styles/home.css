@@ -1,6 +1,6 @@
-/* The light DOM of the home page: one centred column, the headline and its three proofs, then a
-   block for each of them (the standard, the Lighthouse scores, the LLM, security) and the polyglot
-   band. Every value is a guide token, so the dark
+/* The light DOM of the home page: one centred column, the headline and its figures, then a block
+   for each of them (the standard, the LLM, the Lighthouse scores, security), the polyglot band and
+   what Fudic will stop sending. Every value is a guide token, so the dark
    mode needs nothing here; the code is on slate in both modes, like every code block. */
 
 .home {
@@ -141,6 +141,20 @@
   text-decoration: underline;
 }
 
+/* The site's figures: the number is what the reader keeps, so it is the largest line. */
+.home .proofs.figures strong {
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* The four scores are one figure: on one line, a little smaller so they fit. */
+.home .proofs.figures li:first-child strong {
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
 /* A block: its heading and one line, then what proves it. */
 
 .home .block {
@@ -234,6 +248,14 @@
   background: none;
   border: 0;
   border-radius: 0;
+}
+
+/* The note under the browser's pane: outside the code, so it is translated with the page. */
+.home .pane-note {
+  margin: 0;
+  padding: 0 var(--guide-space-5) var(--guide-space-5);
+  font-size: var(--guide-text-xs);
+  color: var(--guide-code-muted);
 }
 
 .home .demo .at { color: var(--guide-code-accent); }
@@ -630,6 +652,52 @@
 
 .home .langs .now span {
   color: var(--guide-brand-on-ink);
+}
+
+/* What Fudic will stop sending: one row per piece, and the standard that retires it. */
+
+.home .sunset {
+  display: grid;
+  inline-size: 100%;
+  max-width: 56rem;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+  list-style: none;
+}
+
+.home .sunset li {
+  display: grid;
+  gap: var(--guide-space-1);
+  margin: 0;
+  padding: var(--guide-space-4) var(--guide-space-2);
+  border-top: 1px solid var(--guide-rule);
+}
+
+.home .sunset li:last-child {
+  border-bottom: 1px solid var(--guide-rule);
+}
+
+.home .sunset strong {
+  font-weight: var(--guide-weight-medium);
+}
+
+.home .sunset span {
+  color: var(--guide-muted);
+}
+
+.home .block .note.sunset-close {
+  font-size: var(--guide-text-base);
+  font-style: italic;
+  color: var(--guide-ink);
+}
+
+@media (min-width: 40rem) {
+  .home .sunset li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--guide-space-5);
+    align-items: baseline;
+  }
 }
 
 /* A phone: the buttons fill the width. */

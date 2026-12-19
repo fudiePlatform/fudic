@@ -12,23 +12,23 @@
   <meta property="og:site_name" content="Fudic">
 </head>
 
-<p class="eyebrow">Un framework de componentes web</p>
+<p class="eyebrow">Un Backend for Frontend (BFF) construido sobre Web Components</p>
 
-<h1>Lo que aprendes con Fudic es la web, <em>no Fudic.</em></h1>
+<h1>Un framework diseñado para <em>desaparecer.</em></h1>
 
-<p class="lede">HTML, CSS y TypeScript estándar, pintados en el servidor. Rápido, seguro desde el primer commit y con un MCP para que tu LLM lo escriba contigo.</p>
+<p class="lede">Lo que aprendes es la web, no Fudic. Escribes estándares: HTML, CSS y TypeScript. El servidor lo pinta, el JavaScript llega solo donde un componente lo necesita, y cada pieza que la plataforma estandarice es una pieza que Fudic deja de enviar.</p>
 
 <div class="actions">
   <a class="start" href="/docs/getting-started">Empezar con Fudic <span class="arrow" aria-hidden="true">→</span></a>
   <ui-command .command=@("npx @fudic/cli new my-app")></ui-command>
 </div>
 
-<ul class="proofs" aria-label="Lo que trae Fudic">
-  <li><a href="#standard"><strong>Solo estándares</strong><span>Lo que aprendes te sirve fuera de Fudic</span>@render homeArt("standard")</a></li>
-  <li><a href="#llm"><strong>Hecho para LLMs</strong><span>El MCP le enseña Fudic a tu modelo</span>@render homeArt("llm")</a></li>
-  <li><a href="#performance"><strong>100 · 100 · 100 · 100</strong><span>Lighthouse, en móvil y escritorio</span>@render homeArt("performance")</a></li>
-  <li><a href="#security"><strong>Seguridad de serie</strong><span>CSP con nonce, Trusted Types, HSTS</span>@render homeArt("security")</a></li>
-  <li><a href="#polyglot"><strong>Vista políglota</strong><span>C#, Java, Go, Rust y Python, en camino</span>@render homeArt("polyglot")</a></li>
+<ul class="proofs figures" aria-label="Fudic, en cifras">
+  <li><a href="#performance"><strong>100 · 100 · 100 · 100</strong><span>Lighthouse, en móvil y escritorio</span>@render homeArt("lighthouse")</a></li>
+  <li><a href="#standard"><strong>2,57 KiB</strong><span>de JavaScript en la ruta crítica</span>@render homeArt("critical-js")</a></li>
+  <li><a href="#standard"><strong>0 JS</strong><span>en una página sin estado</span>@render homeArt("zero-js")</a></li>
+  <li><a href="#security"><strong>155/100 · A+</strong><span>Mozilla Observatory, 12 de 12 pruebas obligatorias</span>@render homeArt("observatory")</a></li>
+  <li><a href="#polyglot"><strong>Una vista, tu backend</strong><span>Hoy en TypeScript, con Node, Deno o Bun. En camino: C#, Java, Go, Rust y Python.</span>@render homeArt("polyglot")</a></li>
 </ul>
 
 <section class="block" aria-labelledby="standard">
@@ -67,16 +67,14 @@
     &lt;button&gt;+1&lt;/button&gt;
     &lt;output&gt;0&lt;/output&gt;
   &lt;/template&gt;
-&lt;/myapp-counter&gt;
-
-<span class="dim">&lt;!-- Simplified. The counter comes alive
-     on the first click. --&gt;</span></code></pre>
+&lt;/myapp-counter&gt;</code></pre>
+      <p class="pane-note">Simplificado. El contador se activa con la primera interacción.</p>
     </div>
   </div>
   <ul class="speed">
     <li><strong>HTML ya pintado</strong><span>El servidor pinta cada componente con Declarative Shadow DOM, un estándar: se ve antes de que cargue nada.</span></li>
-    <li><strong>JavaScript solo donde hace falta</strong><span>Un componente sin estado ni eventos se queda en HTML y CSS. El resto se activa con el primer clic.</span></li>
-    <li><strong>Ningún clic se pierde</strong><span>Lo que pulsas mientras el código llega se guarda y se repite.</span></li>
+    <li><strong>JavaScript solo donde hace falta</strong><span>Un componente sin estado ni eventos se queda en HTML y CSS. El resto se activa con la primera interacción.</span></li>
+    <li><strong>Ninguna interacción se pierde</strong><span>Lo que pulsas mientras el código llega se guarda y se repite.</span></li>
     <li><strong>Solo el CSS que usas</strong><span>Cada página recibe las reglas que de verdad pinta.</span></li>
   </ul>
 </section>
@@ -86,7 +84,7 @@
 
 <section class="block" aria-labelledby="llm">
   <div class="block-head">
-    <h2 id="llm">Hecho para escribirse con un LLM.</h2>
+    <h2 id="llm">Hecho para que lo escriba un LLM. Comprobado por un compilador.</h2>
     <p>Ningún modelo conoce Fudic, y no le hace falta: casi todo es la web que ya conoce, y el resto se lo enseña el MCP.</p>
   </div>
   <ul class="cards">
@@ -146,7 +144,7 @@
   <div class="poly-text">
     <span class="soon">En camino</span>
     <h2 id="polyglot">Una vista, el backend que ya tienes.</h2>
-    <p>La vista de un <code>.fud</code> solo admite lo que se traduce a otros lenguajes con el mismo resultado. Hoy se pinta en Node. El siguiente paso es pintarla en tu servidor de siempre, con su interfaz generada desde el contrato, y sin Node.</p>
+    <p>La vista de un <code>.fud</code> solo admite lo que se traduce a otros lenguajes con el mismo resultado. Hoy se pinta en TypeScript, con Node, Deno o Bun. El siguiente paso es pintarla en tu servidor de siempre, con su interfaz generada desde el contrato.</p>
     <ul class="langs" aria-label="Lenguajes de servidor">
       <li class="now">TypeScript <span>· hoy</span></li>
       <li>C#</li>
@@ -157,4 +155,16 @@
     </ul>
   </div>
   @render homeArt("contract")
+</section>
+
+<section class="block" aria-labelledby="sunset">
+  <div class="block-head">
+    <h2 id="sunset">Lo que Fudic dejará de enviar</h2>
+  </div>
+  <ul class="sunset">
+    <li><strong>Plantillas y control de flujo</strong><span>cuando DOM Parts o Template Instantiation lleguen al navegador</span></li>
+    <li><strong>Reactividad</strong><span>cuando las signals entren en el estándar</span></li>
+    <li><strong>El polyfill de las hojas adoptadas</strong><span>cuando su forma declarativa se estandarice</span></li>
+  </ul>
+  <p class="note sunset-close">Nadie más publica su propia fecha de caducidad, pieza a pieza.</p>
 </section>

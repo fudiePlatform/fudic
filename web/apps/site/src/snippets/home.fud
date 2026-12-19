@@ -4,6 +4,83 @@
 @snippet homeArt(name: string) {
   <div class="art">
     @switch (name) {
+      case "lighthouse":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="fs" x="14" y="12" width="66" height="108" rx="10"></rect>
+          <rect class="fm" x="39" y="18" width="16" height="3" rx="1.5"></rect>
+          <circle class="gauge thin" cx="32" cy="46" r="11"></circle>
+          <circle class="gauge thin" cx="62" cy="46" r="11"></circle>
+          <circle class="gauge thin" cx="32" cy="78" r="11"></circle>
+          <circle class="gauge thin" cx="62" cy="78" r="11"></circle>
+          <text class="tok strong tiny" x="32" y="49" text-anchor="middle">100</text>
+          <text class="tok strong tiny" x="62" y="49" text-anchor="middle">100</text>
+          <text class="tok strong tiny" x="32" y="81" text-anchor="middle">100</text>
+          <text class="tok strong tiny" x="62" y="81" text-anchor="middle">100</text>
+          <text class="tm tiny" x="47" y="108" text-anchor="middle">móvil</text>
+          <rect class="fs" x="96" y="18" width="128" height="80" rx="6"></rect>
+          <path class="fs" d="M86 104 h148 l-8 8 h-132 z"></path>
+          <circle class="gauge thin" cx="118" cy="50" r="11"></circle>
+          <circle class="gauge thin" cx="146" cy="50" r="11"></circle>
+          <circle class="gauge thin" cx="174" cy="50" r="11"></circle>
+          <circle class="gauge thin" cx="202" cy="50" r="11"></circle>
+          <text class="tok strong tiny" x="118" y="53" text-anchor="middle">100</text>
+          <text class="tok strong tiny" x="146" y="53" text-anchor="middle">100</text>
+          <text class="tok strong tiny" x="174" y="53" text-anchor="middle">100</text>
+          <text class="tok strong tiny" x="202" y="53" text-anchor="middle">100</text>
+          <text class="tm tiny" x="160" y="84" text-anchor="middle">escritorio</text>
+        </svg>
+      case "critical-js":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="code" x="12" y="14" width="216" height="104" rx="6"></rect>
+          <text class="mono cm tiny" x="24" y="32">la ruta crítica</text>
+          <text class="mono ct tiny" x="24" y="54">index.html</text>
+          <rect class="fa" x="92" y="48" width="56" height="8" rx="4"></rect>
+          <text class="mono cc tiny" x="24" y="74">JS</text>
+          <rect class="ok" x="148" y="68" width="12" height="8" rx="4"></rect>
+          <text class="mono cs tiny" x="166" y="75">2,57 KiB</text>
+          <line class="crl" x1="24" y1="86" x2="216" y2="86"></line>
+          <text class="mono cm tiny" x="24" y="104">al interactuar</text>
+          <rect class="fcr" x="160" y="98" width="56" height="8" rx="4"></rect>
+        </svg>
+      case "zero-js":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <rect class="fs" x="12" y="14" width="132" height="104" rx="6"></rect>
+          <line class="rl" x1="12" y1="28" x2="144" y2="28"></line>
+          <circle class="fm" cx="20" cy="21" r="2"></circle>
+          <circle class="fm" cx="27" cy="21" r="2"></circle>
+          <circle class="fm" cx="34" cy="21" r="2"></circle>
+          <rect class="fi" x="24" y="40" width="72" height="6" rx="3"></rect>
+          <rect class="fm" x="24" y="54" width="104" height="4" rx="2"></rect>
+          <rect class="fm" x="24" y="62" width="96" height="4" rx="2"></rect>
+          <rect class="fm" x="24" y="70" width="104" height="4" rx="2"></rect>
+          <rect class="fm" x="24" y="78" width="64" height="4" rx="2"></rect>
+          <rect class="fa" x="24" y="94" width="44" height="12" rx="6"></rect>
+          <rect class="code" x="152" y="14" width="76" height="104" rx="6"></rect>
+          <text class="mono ct tiny" x="160" y="32">HTML <tspan class="cs">✓</tspan></text>
+          <text class="mono ct tiny" x="160" y="46">CSS <tspan class="cs">✓</tspan></text>
+          <text class="mono cm tiny" x="160" y="60">&lt;script&gt;</text>
+          <line class="sko" x1="158" y1="57" x2="202" y2="57"></line>
+          <text class="mono cc score" x="190" y="96" text-anchor="middle">0</text>
+          <text class="mono cm tiny" x="190" y="110" text-anchor="middle">JS</text>
+        </svg>
+      case "observatory":
+        <svg viewBox="0 0 240 132" aria-hidden="true">
+          <circle class="ac halo" cx="60" cy="66" r="46"></circle>
+          <circle class="fb" cx="60" cy="66" r="40"></circle>
+          <text class="ton score" x="60" y="75" text-anchor="middle">A+</text>
+          <text class="score" x="116" y="44">155</text>
+          <text class="tm small" x="164" y="44">/100</text>
+          <circle class="ok" cx="122" cy="64" r="5"></circle>
+          <path class="tick thin" d="M119.5 64 l2 2 l4 -4.5"></path>
+          <text class="small" x="134" y="67">CSP</text>
+          <circle class="ok" cx="122" cy="82" r="5"></circle>
+          <path class="tick thin" d="M119.5 82 l2 2 l4 -4.5"></path>
+          <text class="small" x="134" y="85">HSTS</text>
+          <circle class="ok" cx="122" cy="100" r="5"></circle>
+          <path class="tick thin" d="M119.5 100 l2 2 l4 -4.5"></path>
+          <text class="small" x="134" y="103">Cookies</text>
+          <text class="mono tm tiny" x="116" y="120">12/12 obligatorias</text>
+        </svg>
       case "standard":
         <svg viewBox="0 0 240 132" aria-hidden="true">
           <rect class="code" x="12" y="18" width="124" height="96" rx="6"></rect>
@@ -239,7 +316,7 @@
           <text class="mono cm tiny" x="138" y="36">C#, generado</text>
           <text class="mono ct tiny" x="138" y="54"><tspan class="cc">record</tspan> CardProps(</text>
           <text class="mono ct tiny pre" x="138" y="68">  <tspan class="cc">string</tspan> Title);</text>
-          <text class="mono cs tiny" x="138" y="90">sin Node</text>
+          <text class="mono cs tiny" x="138" y="90">sin TypeScript</text>
         </svg>
     }
   </div>
